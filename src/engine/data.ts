@@ -1,0 +1,112 @@
+import type { Terrain, UnitType } from './types';
+
+export interface UnitStats {
+  label: string;
+  move: number;
+  minRange: number;
+  maxRange: number;
+  /** Indirect units cannot move and fire in the same turn, and never counterattack. */
+  indirect: boolean;
+  canCapture: boolean;
+  /** Rough worth used by the AI when weighing trades. */
+  value: number;
+  description: string;
+}
+
+export const UNIT_STATS: Record<UnitType, UnitStats> = {
+  infantry: {
+    label: 'Infantry',
+    move: 3,
+    minRange: 1,
+    maxRange: 1,
+    indirect: false,
+    canCapture: true,
+    value: 10,
+    description: 'The backbone of the army. Slow, sturdy, and the only arm that can seize objectives.',
+  },
+  cavalry: {
+    label: 'Cavalry',
+    move: 6,
+    minRange: 1,
+    maxRange: 1,
+    indirect: false,
+    canCapture: false,
+    value: 11,
+    description: 'Fast and deadly against guns and flanks, but suffers charging formed infantry in cover.',
+  },
+  artillery: {
+    label: 'Artillery',
+    move: 4,
+    minRange: 2,
+    maxRange: 3,
+    indirect: true,
+    canCapture: false,
+    value: 12,
+    description: 'Fires at range 2-3 (2-4 from a hill). Cannot move and fire in one turn. Helpless if caught at close range.',
+  },
+};
+
+/**
+ * Base damage (% of a full-strength defender) a full-strength attacker deals
+ * on open ground. Rows are attackers, columns are defenders.
+ */
+export const BASE_DAMAGE: Record<UnitType, Record<UnitType, number>> = {
+  infantry: { infantry: 40, cavalry: 45, artillery: 55 },
+  cavalry: { infantry: 30, cavalry: 40, artillery: 60 },
+  artillery: { infantry: 45, cavalry: 45, artillery: 40 },
+};
+
+export interface TerrainInfo {
+  label: string;
+  /** Defense stars: each star cuts damage taken by 10% per displayed HP of the defender... see rules.ts. */
+  defense: number;
+  /** Movement cost by unit type; Infinity = impassable. */
+  cost: Record<UnitType, number>;
+}
+
+const I = Infinity;
+
+export const TERRAIN: Record<Terrain, TerrainInfo> = {
+  plain: { label: 'Fields', defense: 1, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
+  road: { label: 'Road', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
+  rail: { label: 'Railroad', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
+  woods: { label: 'Woods', defense: 2, cost: { infantry: 1, cavalry: 2, artillery: 2 } },
+  hill: { label: 'Hill', defense: 3, cost: { infantry: 2, cavalry: 2, artillery: 2 } },
+  river: { label: 'Bull Run (creek)', defense: 0, cost: { infantry: I, cavalry: I, artillery: I } },
+  ford: { label: 'Ford', defense: 0, cost: { infantry: 2, cavalry: 2, artillery: 3 } },
+  bridge: { label: 'Bridge', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
+  house: { label: 'Farmhouse', defense: 2, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
+  town: { label: 'Village', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
+  objective: { label: 'Objective', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
+};
+
+/** Map legend used by scenario files. */
+export const MAP_LEGEND: Record<string, Terrain> = {
+  '.': 'plain',
+  '=': 'road',
+  '#': 'rail',
+  f: 'woods',
+  h: 'hill',
+  '~': 'river',
+  F: 'ford',
+  B: 'bridge',
+  o: 'house',
+  t: 'town',
+  '*': 'objective',
+};
+
+export const CAPTURE_POINTS = 20;
+
+/**
+ * Global lethality knob. Lower = longer, grindier battles.
+ * The quickest single lever for tuning how long a scenario lasts.
+ */
+export const DAMAGE_SCALE = 0.6;
+
+/**
+ * How much of the defender's pre-attack strength is used for its return fire.
+ * 0 = classic first-strike (defender fires back with what survives).
+ * 1 = fully simultaneous volleys. Civil War firefights were closer to 1, which
+ * makes frontal attacks costly and artillery preparation matter.
+ */
+export const SIMULTANEOUS_FIRE = 1;

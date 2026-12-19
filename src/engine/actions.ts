@@ -1,0 +1,55 @@
+// One entry point for applying a unit's full action (move + act), used by the
+// player UI, the AI and the headless simulator alike, so scripted events fire
+// the same way everywhere.
+
+import { attack, capture, fireEvents, getUnit, moveUnit, wait } from './rules';
+import type { ActionContext, AttackResult, GameState, Point, ScenarioEvent } from './types';
+
+export interface UnitAction {
+  unitId: string;
+  to: Point;
+  then: 'attack' | 'capture' | 'wait';
+  targetId?: string;
+}
+
+export interface ActionOutcome {
+  ok: boolean;
+  attack?: AttackResult;
+  captured?: boolean;
+  events: ScenarioEvent[];
+}
+
+export function performAction(state: GameState, action: UnitAction): ActionOutcome {
+  const unit = getUnit(state, action.unitId);
+  if (!unit || unit.acted || unit.side !== state.active || state.result) return { ok: false, events: [] };
+
+  const events: ScenarioEvent[] = [];
+  const startedAt = { x: unit.x, y: unit.y };
+  moveUnit(state, unit, action.to.x, action.to.y);
+  if (startedAt.x !== unit.x || startedAt.y !== unit.y) {
+    events.push(...fireEvents(state, 'afterAction', { kind: 'move', unit }));
+  }
+
+  let ctx: ActionContext = { kind: 'wait', unit };
+  const outcome: ActionOutcome = { ok: true, events };
+
+  if (action.then === 'attack' && action.targetId) {
+    const target = getUnit(state, action.targetId);
+    if (target) {
+      const res = attack(state, unit, target);
+      outcome.attack = res;
+      ctx = { kind: 'attack', unit, target, attackResult: res };
+    } else {
+      wait(state, unit);
+    }
+  } else if (action.then === 'capture') {
+    const res = capture(state, unit);
+    outcome.captured = res.done;
+    ctx = { kind: 'capture', unit };
+  } else {
+    wait(state, unit);
+  }
+
+  if (!state.result) events.push(...fireEvents(state, 'afterAction', ctx));
+  return outcome;
+}

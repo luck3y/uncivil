@@ -1,0 +1,496 @@
+import { BASE_DAMAGE, CAPTURE_POINTS, DAMAGE_SCALE, MAP_LEGEND, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from './data';
+import {
+  otherSide,
+  type ActionContext,
+  type AttackResult,
+  type GameEventTrigger,
+  type GameState,
+  type Point,
+  type Scenario,
+  type ScenarioEvent,
+  type Side,
+  type Terrain,
+  type Unit,
+  type UnitSpec,
+} from './types';
+
+// ---------------------------------------------------------------------------
+// Setup
+// ---------------------------------------------------------------------------
+
+export function parseMap(scenario: Scenario): Terrain[][] {
+  if (scenario.map.length !== scenario.height) {
+    throw new Error(`Map has ${scenario.map.length} rows, expected ${scenario.height}`);
+  }
+  return scenario.map.map((row, y) => {
+    if (row.length !== scenario.width) {
+      throw new Error(`Map row ${y} has ${row.length} columns, expected ${scenario.width}`);
+    }
+    return [...row].map((ch, x) => {
+      const t = MAP_LEGEND[ch];
+      if (!t) throw new Error(`Unknown map character '${ch}' at ${x},${y}`);
+      return t;
+    });
+  });
+}
+
+function makeUnit(spec: UnitSpec): Unit {
+  return {
+    id: spec.id,
+    side: spec.side,
+    type: spec.type,
+    name: spec.name,
+    leader: spec.leader,
+    x: spec.x,
+    y: spec.y,
+    hp: spec.hp ?? 100,
+    moved: false,
+    acted: false,
+    order: spec.order ?? { kind: 'attack' },
+    home: { x: spec.x, y: spec.y },
+  };
+}
+
+export function createGame(scenario: Scenario, seed = Date.now()): GameState {
+  const terrain = parseMap(scenario);
+  const units = scenario.units.map(makeUnit);
+  const fielded: Record<Side, number> = { union: 0, confederate: 0 };
+  for (const u of units) fielded[u.side] += u.hp;
+  return {
+    scenario,
+    terrain,
+    units,
+    objectives: scenario.objectives.map((o) => ({ ...o, capturePoints: CAPTURE_POINTS })),
+    turn: 1,
+    active: scenario.firstSide,
+    fielded,
+    firedEvents: new Set(),
+    result: null,
+    rngState: seed >>> 0 || 1,
+    nextUnitSerial: 1,
+    log: [],
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Queries
+// ---------------------------------------------------------------------------
+
+export const key = (x: number, y: number) => `${x},${y}`;
+
+export function rand(state: GameState): number {
+  // mulberry32: small, fast, seedable
+  let t = (state.rngState = (state.rngState + 0x6d2b79f5) >>> 0);
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+export const displayHp = (u: { hp: number }) => Math.ceil(u.hp / 10);
+
+export function inBounds(state: GameState, x: number, y: number): boolean {
+  return x >= 0 && y >= 0 && x < state.scenario.width && y < state.scenario.height;
+}
+
+export function terrainAt(state: GameState, x: number, y: number): Terrain {
+  return state.terrain[y][x];
+}
+
+export function unitAt(state: GameState, x: number, y: number): Unit | undefined {
+  return state.units.find((u) => u.x === x && u.y === y);
+}
+
+export function getUnit(state: GameState, id: string): Unit | undefined {
+  return state.units.find((u) => u.id === id);
+}
+
+export function objectiveAt(state: GameState, x: number, y: number) {
+  return state.objectives.find((o) => o.x === x && o.y === y);
+}
+
+export function manhattan(a: Point, b: Point): number {
+  return Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+}
+
+const DIRS = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+] as const;
+
+export function neighbors(state: GameState, x: number, y: number): Point[] {
+  const out: Point[] = [];
+  for (const [dx, dy] of DIRS) {
+    const nx = x + dx;
+    const ny = y + dy;
+    if (inBounds(state, nx, ny)) out.push({ x: nx, y: ny });
+  }
+  return out;
+}
+
+export interface ReachNode {
+  x: number;
+  y: number;
+  cost: number;
+  prev: string | null;
+}
+
+/**
+ * Tiles a unit can move to this turn. Units may pass through friends but not
+ * enemies, and may only stop on empty tiles (or stay where they are).
+ */
+export function reachableTiles(state: GameState, unit: Unit): Map<string, ReachNode> {
+  const all = fullReach(state, unit);
+  // Units can pass through friends but cannot stop on them (own tile is fine).
+  for (const [k, n] of all) {
+    const occ = unitAt(state, n.x, n.y);
+    if (occ && occ.id !== unit.id) all.delete(k);
+  }
+  return all;
+}
+
+/** Walk back from a destination to build the path (start excluded). */
+export function pathFromReach(
+  state: GameState,
+  unit: Unit,
+  reach: Map<string, ReachNode>,
+  x: number,
+  y: number,
+): Point[] {
+  // reachableTiles removes friend-occupied tiles, which may be on the path;
+  // rebuild a full map (without the deletion) to trace back reliably.
+  const full = fullReach(state, unit);
+  const path: Point[] = [];
+  let k: string | null = key(x, y);
+  if (!reach.has(k)) return path;
+  while (k) {
+    const n = full.get(k);
+    if (!n) break;
+    if (n.x === unit.x && n.y === unit.y) break;
+    path.unshift({ x: n.x, y: n.y });
+    k = n.prev;
+  }
+  return path;
+}
+
+function fullReach(state: GameState, unit: Unit): Map<string, ReachNode> {
+  const stats = UNIT_STATS[unit.type];
+  const all = new Map<string, ReachNode>();
+  const start: ReachNode = { x: unit.x, y: unit.y, cost: 0, prev: null };
+  all.set(key(unit.x, unit.y), start);
+  const frontier: ReachNode[] = [start];
+  while (frontier.length) {
+    frontier.sort((a, b) => a.cost - b.cost);
+    const cur = frontier.shift()!;
+    for (const n of neighbors(state, cur.x, cur.y)) {
+      const c = TERRAIN[terrainAt(state, n.x, n.y)].cost[unit.type];
+      if (!isFinite(c)) continue;
+      const occupant = unitAt(state, n.x, n.y);
+      if (occupant && occupant.side !== unit.side) continue;
+      const nc = cur.cost + c;
+      if (nc > stats.move) continue;
+      const k = key(n.x, n.y);
+      const existing = all.get(k);
+      if (existing && existing.cost <= nc) continue;
+      const node: ReachNode = { x: n.x, y: n.y, cost: nc, prev: key(cur.x, cur.y) };
+      all.set(k, node);
+      frontier.push(node);
+    }
+  }
+  return all;
+}
+
+export function attackRange(state: GameState, unit: Unit, from: Point): { min: number; max: number } {
+  const s = UNIT_STATS[unit.type];
+  let max = s.maxRange;
+  if (s.indirect && terrainAt(state, from.x, from.y) === 'hill') max += 1;
+  return { min: s.minRange, max };
+}
+
+/** Can this unit attack at all from `from`, given whether it has moved? */
+export function canFireFrom(unit: Unit, from: Point): boolean {
+  const s = UNIT_STATS[unit.type];
+  if (!s.indirect) return true;
+  // Indirect fire: only if the unit has not moved this turn and stays put.
+  return !unit.moved && from.x === unit.x && from.y === unit.y;
+}
+
+export function targetsFrom(state: GameState, unit: Unit, from: Point): Unit[] {
+  if (!canFireFrom(unit, from)) return [];
+  const { min, max } = attackRange(state, unit, from);
+  return state.units.filter((t) => {
+    if (t.side === unit.side) return false;
+    const d = manhattan(from, t);
+    return d >= min && d <= max;
+  });
+}
+
+/**
+ * Damage in strength points (0-100).
+ * damage% = (base + luck) * (attacker HP / 10) * (100 - defenseStars * defender HP) / 100
+ */
+export function computeDamage(
+  state: GameState,
+  attacker: Unit,
+  attackerHp: number,
+  defender: Unit,
+  defenderHp: number,
+  luck: number,
+): number {
+  const base = BASE_DAMAGE[attacker.type][defender.type];
+  if (base <= 0) return 0;
+  const aHp = Math.ceil(attackerHp / 10);
+  const dHp = Math.ceil(defenderHp / 10);
+  const stars = TERRAIN[terrainAt(state, defender.x, defender.y)].defense;
+  const raw = (base + luck) * DAMAGE_SCALE * (aHp / 10) * ((100 - stars * dHp) / 100);
+  return Math.max(0, Math.floor(raw));
+}
+
+
+/** Strength a defender fires back with, blending pre- and post-hit strength. */
+function returnFireHp(before: number, after: number): number {
+  return after + (before - after) * SIMULTANEOUS_FIRE;
+}
+
+export interface Forecast {
+  minDamage: number;
+  maxDamage: number;
+  /** Counter damage assuming the low-luck initial hit. */
+  counterMax: number;
+  canCounter: boolean;
+}
+
+export function canCounter(state: GameState, _attacker: Unit, attackerPos: Point, defender: Unit): boolean {
+  const ds = UNIT_STATS[defender.type];
+  if (ds.indirect) return false;
+  const { min, max } = attackRange(state, defender, defender);
+  const d = manhattan(attackerPos, defender);
+  return d >= min && d <= max;
+}
+
+/** Predict an attack as if the attacker stood at `from`. */
+export function forecast(state: GameState, attacker: Unit, defender: Unit, from: Point): Forecast {
+  const moved = { ...attacker, x: from.x, y: from.y };
+  const minDamage = computeDamage(state, moved, attacker.hp, defender, defender.hp, 0);
+  const maxDamage = computeDamage(state, moved, attacker.hp, defender, defender.hp, 9);
+  const counterOk = canCounter(state, moved, from, defender) && defender.hp - minDamage > 0;
+  let counterMax = 0;
+  if (counterOk) {
+    const left = defender.hp - minDamage;
+    counterMax = computeDamage(state, defender, returnFireHp(defender.hp, left), moved, attacker.hp, 9);
+  }
+  return { minDamage, maxDamage, counterMax, canCounter: counterOk };
+}
+
+// ---------------------------------------------------------------------------
+// Actions
+// ---------------------------------------------------------------------------
+
+export function activeUnits(state: GameState): Unit[] {
+  return state.units.filter((u) => u.side === state.active && !u.acted);
+}
+
+export function moveUnit(state: GameState, unit: Unit, x: number, y: number): void {
+  if (unit.x === x && unit.y === y) return;
+  unit.x = x;
+  unit.y = y;
+  unit.moved = true;
+  resetAbandonedCaptures(state);
+}
+
+export function attack(state: GameState, attacker: Unit, defender: Unit): AttackResult {
+  const luck = Math.floor(rand(state) * 10);
+  const before = defender.hp;
+  const damage = Math.min(defender.hp, computeDamage(state, attacker, attacker.hp, defender, defender.hp, luck));
+  defender.hp -= damage;
+  let counter = 0;
+  if (defender.hp > 0 && canCounter(state, attacker, attacker, defender)) {
+    const cluck = Math.floor(rand(state) * 10);
+    counter = Math.min(attacker.hp, computeDamage(state, defender, returnFireHp(before, defender.hp), attacker, attacker.hp, cluck));
+    attacker.hp -= counter;
+  }
+  const result: AttackResult = {
+    attackerId: attacker.id,
+    defenderId: defender.id,
+    damage,
+    counter,
+    defenderDestroyed: defender.hp <= 0,
+    attackerDestroyed: attacker.hp <= 0,
+  };
+  state.log.push(
+    `${attacker.name} attacks ${defender.name}: -${damage}${counter ? `, counter -${counter}` : ''}`,
+  );
+  attacker.acted = true;
+  attacker.moved = true;
+  state.units = state.units.filter((u) => u.hp > 0);
+  resetAbandonedCaptures(state);
+  checkVictory(state);
+  return result;
+}
+
+export function canCapture(state: GameState, unit: Unit): boolean {
+  if (!UNIT_STATS[unit.type].canCapture) return false;
+  const obj = objectiveAt(state, unit.x, unit.y);
+  return !!obj && obj.owner !== unit.side && obj.capturedBy === unit.side;
+}
+
+export function capture(state: GameState, unit: Unit): { done: boolean; left: number } {
+  const obj = objectiveAt(state, unit.x, unit.y);
+  if (!obj || !canCapture(state, unit)) return { done: false, left: obj?.capturePoints ?? 0 };
+  obj.capturePoints -= displayHp(unit);
+  unit.acted = true;
+  unit.moved = true;
+  let done = false;
+  if (obj.capturePoints <= 0) {
+    obj.capturePoints = 0;
+    obj.owner = unit.side;
+    done = true;
+    state.log.push(`${unit.name} seizes ${obj.name}!`);
+  } else {
+    state.log.push(`${unit.name} is taking ${obj.name} (${obj.capturePoints} left)`);
+  }
+  checkVictory(state);
+  return { done, left: obj.capturePoints };
+}
+
+export function wait(_state: GameState, unit: Unit): void {
+  unit.acted = true;
+  unit.moved = true;
+}
+
+function resetAbandonedCaptures(state: GameState): void {
+  for (const o of state.objectives) {
+    if (o.owner === o.capturedBy) continue;
+    const u = unitAt(state, o.x, o.y);
+    if (!u || u.side !== o.capturedBy) o.capturePoints = CAPTURE_POINTS;
+  }
+}
+
+/** Nearest free, passable tile to (x,y) for an arriving unit. */
+function freeTileNear(state: GameState, x: number, y: number, type: Unit['type']): Point | null {
+  for (let r = 0; r < 6; r++) {
+    for (let dy = -r; dy <= r; dy++) {
+      for (let dx = -r; dx <= r; dx++) {
+        if (Math.abs(dx) + Math.abs(dy) !== r) continue;
+        const nx = x + dx;
+        const ny = y + dy;
+        if (!inBounds(state, nx, ny)) continue;
+        if (!isFinite(TERRAIN[terrainAt(state, nx, ny)].cost[type])) continue;
+        if (unitAt(state, nx, ny)) continue;
+        return { x: nx, y: ny };
+      }
+    }
+  }
+  return null;
+}
+
+export interface TurnStartInfo {
+  arrived: Unit[];
+  events: ScenarioEvent[];
+}
+
+/** End the active side's turn and start the next one. */
+export function endTurn(state: GameState): TurnStartInfo {
+  if (state.result) return { arrived: [], events: [] };
+  const sc = state.scenario;
+  const next = otherSide(state.active);
+  if (next === sc.firstSide) {
+    if (state.turn >= sc.turnLimit) {
+      state.result = {
+        winner: sc.turnLimitWinner,
+        reason: 'turnLimit',
+        detail: `The day ends with the field in ${sc.turnLimitWinner === 'union' ? 'Union' : 'Confederate'} hands.`,
+      };
+      return { arrived: [], events: [] };
+    }
+    state.turn += 1;
+  }
+  state.active = next;
+  for (const u of state.units) {
+    if (u.side === next) {
+      u.moved = false;
+      u.acted = false;
+    }
+  }
+  const arrived: Unit[] = [];
+  for (const r of sc.reinforcements) {
+    if (r.turn !== state.turn || r.side !== next) continue;
+    for (const spec of r.units) {
+      if (getUnit(state, spec.id)) continue;
+      const spot = freeTileNear(state, spec.x, spec.y, spec.type);
+      if (!spot) continue;
+      const u = makeUnit({ ...spec, x: spot.x, y: spot.y });
+      state.units.push(u);
+      state.fielded[u.side] += u.hp;
+      arrived.push(u);
+    }
+  }
+  checkVictory(state);
+  const events = state.result ? [] : fireEvents(state, 'turnStart');
+  return { arrived, events };
+}
+
+// ---------------------------------------------------------------------------
+// Victory and scripted events
+// ---------------------------------------------------------------------------
+
+export function strength(state: GameState, side: Side): number {
+  return state.units.filter((u) => u.side === side).reduce((s, u) => s + u.hp, 0);
+}
+
+function pendingReinforcements(state: GameState, side: Side): boolean {
+  const sideStartedThisTurn = side === state.scenario.firstSide || state.active === side;
+  return state.scenario.reinforcements.some(
+    (r) => r.side === side && (r.turn > state.turn || (r.turn === state.turn && !sideStartedThisTurn)),
+  );
+}
+
+export function checkVictory(state: GameState): void {
+  if (state.result) return;
+  const sc = state.scenario;
+  for (const o of state.objectives) {
+    if (o.owner === o.capturedBy && o.owner !== sc.turnLimitWinner) {
+      state.result = { winner: o.owner, reason: 'objective', detail: `${o.name} has fallen.` };
+      return;
+    }
+  }
+  for (const side of ['union', 'confederate'] as Side[]) {
+    const left = strength(state, side);
+    if (left <= 0 && !pendingReinforcements(state, side)) {
+      state.result = {
+        winner: otherSide(side),
+        reason: 'annihilation',
+        detail: `The ${side === 'union' ? 'Union' : 'Confederate'} army has been destroyed.`,
+      };
+      return;
+    }
+    if (left < sc.routThreshold[side] * state.fielded[side]) {
+      state.result = {
+        winner: otherSide(side),
+        reason: 'rout',
+        detail: `The ${side === 'union' ? 'Union' : 'Confederate'} army breaks and flees the field.`,
+      };
+      return;
+    }
+  }
+}
+
+/** Fire every not-yet-fired event for this trigger whose condition holds. */
+export function fireEvents(state: GameState, trigger: GameEventTrigger, ctx?: ActionContext): ScenarioEvent[] {
+  const fired: ScenarioEvent[] = [];
+  for (const ev of state.scenario.events) {
+    if (ev.trigger !== trigger || state.firedEvents.has(ev.id)) continue;
+    let ok = false;
+    try {
+      ok = ev.when(state, ctx);
+    } catch {
+      ok = false;
+    }
+    if (ok) {
+      state.firedEvents.add(ev.id);
+      fired.push(ev);
+    }
+  }
+  return fired;
+}

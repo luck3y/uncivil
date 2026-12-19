@@ -1,0 +1,14 @@
+import * as Phaser from 'phaser';
+import { BattleScene } from './scenes/BattleScene';
+import { TitleScene } from './scenes/TitleScene';
+import { GAME_H, GAME_W } from './ui/theme';
+
+new Phaser.Game({
+  type: Phaser.AUTO,
+  parent: 'game',
+  width: GAME_W,
+  height: GAME_H,
+  backgroundColor: '#1b1712',
+  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+  scene: [TitleScene, BattleScene],
+});

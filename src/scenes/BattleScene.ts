@@ -1,0 +1,798 @@
+import * as Phaser from 'phaser';
+import { performAction, type UnitAction } from '../engine/actions';
+import { nextAIAction } from '../engine/ai';
+import { TERRAIN, UNIT_STATS } from '../engine/data';
+import {
+  attackRange,
+  canCapture,
+  createGame,
+  displayHp,
+  endTurn,
+  fireEvents,
+  forecast,
+  getUnit,
+  key,
+  manhattan,
+  pathFromReach,
+  reachableTiles,
+  strength,
+  targetsFrom,
+  terrainAt,
+  unitAt,
+  type ReachNode,
+} from '../engine/rules';
+import { otherSide, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type Unit } from '../engine/types';
+import { BULL_RUN } from '../scenario/bullrun';
+import { centerX, centerY, drawObjectiveFlag, drawTerrain, makePortrait, makeUnitCounter, tileX, tileY } from '../ui/draw';
+import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
+import { makeButton, panel, type Button } from '../ui/widgets';
+import type { PlayMode } from './TitleScene';
+
+type InputMode = 'idle' | 'selected' | 'menu' | 'targeting' | 'busy' | 'over';
+type Controller = 'human' | 'ai';
+
+const MOVE_MS = 90; // per tile
+const AI_PAUSE = 260;
+
+export class BattleScene extends Phaser.Scene {
+  private playMode: PlayMode = 'union';
+  private state!: GameState;
+  private controllers!: Record<Side, Controller>;
+
+  private overlay!: Phaser.GameObjects.Graphics;
+  private flags!: Phaser.GameObjects.Graphics;
+  private unitLayer!: Phaser.GameObjects.Container;
+  private views = new Map<string, Phaser.GameObjects.Container>();
+
+  private mode: InputMode = 'busy';
+  private selected: Unit | null = null;
+  private reach: Map<string, ReachNode> | null = null;
+  private dest: Point | null = null;
+  private targets: Unit[] = [];
+  private menu: Phaser.GameObjects.Container | null = null;
+  private enemyPreview: Map<string, ReachNode> | null = null;
+  private hover: Point | null = null;
+
+  // panel widgets
+  private headerText!: Phaser.GameObjects.Text;
+  private turnText!: Phaser.GameObjects.Text;
+  private barsG!: Phaser.GameObjects.Graphics;
+  private barText!: Phaser.GameObjects.Text;
+  private objText!: Phaser.GameObjects.Text;
+  private infoText!: Phaser.GameObjects.Text;
+  private logText!: Phaser.GameObjects.Text;
+  private endTurnBtn!: Button;
+
+  // dialog
+  private dialogLayer!: Phaser.GameObjects.Container;
+  private dialogResolve: (() => void) | null = null;
+  private dialogQueue: DialogLine[] = [];
+
+  constructor() {
+    super('battle');
+  }
+
+  init(data: { mode?: PlayMode }) {
+    this.playMode = data.mode ?? 'union';
+    this.views = new Map();
+    this.mode = 'busy';
+    this.selected = null;
+    this.reach = null;
+    this.dest = null;
+    this.targets = [];
+    this.menu = null;
+    this.enemyPreview = null;
+    this.hover = null;
+    this.dialogQueue = [];
+    this.dialogResolve = null;
+  }
+
+  create() {
+    this.state = createGame(BULL_RUN, Date.now());
+    const m = this.playMode;
+    this.controllers = {
+      union: m === 'union' || m === 'hotseat' ? 'human' : 'ai',
+      confederate: m === 'confederate' || m === 'hotseat' ? 'human' : 'ai',
+    };
+
+    this.cameras.main.setBackgroundColor(0x1b1712);
+    this.input.mouse?.disableContextMenu();
+
+    drawTerrain(this, this.state);
+    this.drawLabels();
+    this.flags = this.add.graphics();
+    this.overlay = this.add.graphics();
+    this.unitLayer = this.add.container(0, 0);
+    this.buildTopBar();
+    this.buildPanel();
+    this.buildDialog();
+    this.rebuildUnits();
+    this.refreshPanel();
+
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onPointerDown(p));
+    this.input.on('pointermove', (p: Phaser.Input.Pointer) => this.onPointerMove(p));
+    this.input.keyboard?.on('keydown-ESC', () => this.cancel());
+    this.input.keyboard?.on('keydown-E', () => this.tryEndTurn());
+    this.input.keyboard?.on('keydown-SPACE', () => this.advanceDialog());
+    this.input.keyboard?.on('keydown-ENTER', () => this.advanceDialog());
+
+    void this.opening();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Flow
+  // ---------------------------------------------------------------------------
+
+  private async opening() {
+    const sides: Side[] =
+      this.playMode === 'union' ? ['union'] : this.playMode === 'confederate' ? ['confederate'] : ['union', 'confederate'];
+    for (const s of sides) await this.showBriefing(s);
+    await this.playEvents(fireEvents(this.state, 'start'));
+    await this.beginTurn(fireEvents(this.state, 'turnStart'));
+  }
+
+  private async beginTurn(events: ScenarioEvent[], arrived: Unit[] = []) {
+    this.mode = 'busy';
+    this.refreshPanel();
+    await this.banner();
+    for (const u of arrived) {
+      const v = this.views.get(u.id);
+      if (v) this.tweens.add({ targets: v, scale: { from: 1.6, to: 1 }, duration: 500, ease: 'Back.Out' });
+    }
+    if (arrived.length) {
+      this.state.log.push(`${arrived.map((u) => u.name).join(', ')} arrive${arrived.length === 1 ? 's' : ''} on the field.`);
+      this.refreshPanel();
+    }
+    await this.playEvents(events);
+    if (this.state.result) return this.gameOver();
+    if (this.controllers[this.state.active] === 'ai') {
+      await this.runAI();
+    } else {
+      this.mode = 'idle';
+      this.refreshPanel();
+    }
+  }
+
+  private tryEndTurn() {
+    if (this.controllers[this.state.active] !== 'human') return;
+    if (this.mode !== 'idle' && this.mode !== 'selected') return;
+    this.clearSelection();
+    void this.advanceTurn();
+  }
+
+  private async advanceTurn() {
+    this.mode = 'busy';
+    const info = endTurn(this.state);
+    this.rebuildUnits();
+    this.refreshPanel();
+    if (this.state.result) return this.gameOver();
+    await this.beginTurn(info.events, info.arrived);
+  }
+
+  private async runAI() {
+    this.mode = 'busy';
+    this.refreshPanel();
+    for (;;) {
+      if (this.state.result) return this.gameOver();
+      const action = nextAIAction(this.state);
+      if (!action) break;
+      await this.execute(action, true);
+      await this.wait(AI_PAUSE);
+    }
+    await this.wait(300);
+    await this.advanceTurn();
+  }
+
+  /** Animate and apply one unit action. */
+  private async execute(action: UnitAction, animateMove: boolean) {
+    const unit = getUnit(this.state, action.unitId);
+    if (!unit) return;
+    if (animateMove) {
+      const path = pathFromReach(this.state, unit, reachableTiles(this.state, unit), action.to.x, action.to.y);
+      await this.animatePath(unit.id, path);
+    }
+    const attacker = { x: action.to.x, y: action.to.y };
+    const target = action.targetId ? getUnit(this.state, action.targetId) : undefined;
+    const targetPos = target ? { x: target.x, y: target.y } : null;
+    const outcome = performAction(this.state, action);
+    if (outcome.attack && targetPos) {
+      await this.animateAttack(attacker, targetPos, outcome.attack.damage, outcome.attack.counter, UNIT_STATS[unit.type].indirect);
+    }
+    if (action.then === 'capture') {
+      this.popText(centerX(attacker.x), centerY(attacker.y) - 10, outcome.captured ? 'Captured!' : 'Capturing…', '#f2d98c');
+    }
+    this.rebuildUnits();
+    this.refreshPanel();
+    await this.playEvents(outcome.events);
+    if (this.state.result) await this.gameOver();
+  }
+
+  private async gameOver() {
+    if (this.mode === 'over') return;
+    this.mode = 'over';
+    this.clearSelection();
+    const res = this.state.result!;
+    this.refreshPanel();
+    await this.wait(400);
+    await this.playDialog(this.state.scenario.outro[res.winner]);
+
+    const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
+    let headline = `${SIDE_COLORS[res.winner].name.toUpperCase()} VICTORY`;
+    if (human.length === 1) headline = human[0] === res.winner ? 'VICTORY' : 'DEFEAT';
+
+    const layer = this.add.container(0, 0).setDepth(200);
+    const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
+    layer.add(shade);
+    const w = 560;
+    const h = 260;
+    const x = (GAME_W - w) / 2;
+    const y = (GAME_H - h) / 2;
+    layer.add(panel(this, x, y, w, h));
+    layer.add(
+      this.add.text(GAME_W / 2, y + 50, headline, { fontFamily: FONT, fontSize: '36px', color: SIDE_COLORS[res.winner].css, fontStyle: 'bold' }).setOrigin(0.5),
+    );
+    const sub = `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${res.detail}`;
+    layer.add(this.add.text(GAME_W / 2, y + 115, sub, { fontFamily: FONT, fontSize: '18px', color: INK, align: 'center' }).setOrigin(0.5).setWordWrapWidth(w - 60));
+    layer.add(makeButton(this, x + 60, y + h - 76, 200, 48, 'Play again', () => this.scene.restart({ mode: this.playMode })));
+    layer.add(makeButton(this, x + w - 260, y + h - 76, 200, 48, 'Main menu', () => this.scene.start('title')));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Input
+  // ---------------------------------------------------------------------------
+
+  private tileFromPointer(p: Phaser.Input.Pointer): Point | null {
+    const x = Math.floor((p.worldX - MAP_X) / TILE);
+    const y = Math.floor((p.worldY - MAP_Y) / TILE);
+    if (x < 0 || y < 0 || x >= this.state.scenario.width || y >= this.state.scenario.height) return null;
+    return { x, y };
+  }
+
+  private onPointerMove(p: Phaser.Input.Pointer) {
+    const t = this.tileFromPointer(p);
+    if ((t?.x ?? -1) === this.hover?.x && (t?.y ?? -1) === this.hover?.y) return;
+    this.hover = t;
+    this.drawOverlay();
+    this.refreshInfo();
+  }
+
+  private onPointerDown(p: Phaser.Input.Pointer) {
+    if (this.dialogResolve) return; // dialog has its own click zone
+    if (p.rightButtonDown()) return this.cancel();
+    const t = this.tileFromPointer(p);
+    if (this.mode === 'busy' || this.mode === 'over') return;
+    if (this.controllers[this.state.active] !== 'human') return;
+
+    switch (this.mode) {
+      case 'idle': {
+        if (!t) return;
+        const u = unitAt(this.state, t.x, t.y);
+        if (u && u.side === this.state.active && !u.acted) return this.select(u);
+        if (u && u.side !== this.state.active) {
+          // show the enemy's movement range as a planning aid
+          this.enemyPreview = this.enemyPreview && this.selectedPreviewId === u.id ? null : reachableTiles(this.state, { ...u, moved: false });
+          this.selectedPreviewId = this.enemyPreview ? u.id : null;
+          this.drawOverlay();
+          return;
+        }
+        this.enemyPreview = null;
+        this.drawOverlay();
+        return;
+      }
+      case 'selected': {
+        if (!t || !this.selected || !this.reach) return this.clearSelection();
+        if (this.reach.has(key(t.x, t.y))) return void this.chooseDestination(t);
+        // clicking an enemy you can hit from where you stand
+        const other = unitAt(this.state, t.x, t.y);
+        if (other && other.side === this.state.active && !other.acted) return this.select(other);
+        return this.clearSelection();
+      }
+      case 'menu':
+        // clicks outside the menu go back a step
+        return this.cancel();
+      case 'targeting': {
+        if (!t) return this.cancel();
+        const target = this.targets.find((u) => u.x === t.x && u.y === t.y);
+        if (!target || !this.selected || !this.dest) return this.cancel();
+        const action: UnitAction = { unitId: this.selected.id, to: this.dest, then: 'attack', targetId: target.id };
+        this.finishHumanAction(action);
+        return;
+      }
+    }
+  }
+
+  private selectedPreviewId: string | null = null;
+
+  private select(u: Unit) {
+    this.selected = u;
+    this.reach = reachableTiles(this.state, u);
+    this.enemyPreview = null;
+    this.mode = 'selected';
+    this.drawOverlay();
+    this.refreshInfo();
+  }
+
+  private async chooseDestination(t: Point) {
+    if (!this.selected) return;
+    this.mode = 'busy';
+    const path = pathFromReach(this.state, this.selected, this.reach!, t.x, t.y);
+    await this.animatePath(this.selected.id, path);
+    this.dest = t;
+    this.mode = 'menu';
+    this.drawOverlay();
+    this.openMenu();
+  }
+
+  private openMenu() {
+    const u = this.selected!;
+    const d = this.dest!;
+    const moved = d.x !== u.x || d.y !== u.y;
+    const probe: Unit = { ...u, x: d.x, y: d.y, moved: u.moved || moved };
+    const targets = targetsFrom(this.state, probe, d);
+    const items: { label: string; fn: () => void }[] = [];
+    if (targets.length) items.push({ label: 'Attack', fn: () => this.startTargeting(targets) });
+    if (canCapture(this.state, probe)) {
+      items.push({ label: 'Capture', fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'capture' }) });
+    }
+    items.push({ label: 'Wait', fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'wait' }) });
+    items.push({ label: 'Cancel', fn: () => this.cancel() });
+
+    const w = 120;
+    const h = 36;
+    let mx = centerX(d.x) + TILE / 2 + 6;
+    if (mx + w > MAP_X + this.state.scenario.width * TILE) mx = centerX(d.x) - TILE / 2 - w - 6;
+    let my = centerY(d.y) - (items.length * (h + 4)) / 2;
+    my = Phaser.Math.Clamp(my, MAP_Y + 4, MAP_Y + this.state.scenario.height * TILE - items.length * (h + 4));
+    this.menu = this.add.container(0, 0).setDepth(50);
+    items.forEach((it, i) => this.menu!.add(makeButton(this, mx, my + i * (h + 4), w, h, it.label, it.fn)));
+    if (UNIT_STATS[u.type].indirect && moved) {
+      this.menu.add(
+        this.add
+          .text(mx, my + items.length * (h + 4) + 2, 'Guns cannot move\nand fire in one turn', { fontFamily: FONT, fontSize: '12px', color: '#efe3c2' })
+          .setStroke('#000', 3),
+      );
+    }
+  }
+
+  private closeMenu() {
+    this.menu?.destroy();
+    this.menu = null;
+  }
+
+  private startTargeting(targets: Unit[]) {
+    this.closeMenu();
+    this.targets = targets;
+    this.mode = 'targeting';
+    this.drawOverlay();
+    this.refreshInfo();
+  }
+
+  private finishHumanAction(action: UnitAction) {
+    this.closeMenu();
+    this.mode = 'busy';
+    this.targets = [];
+    this.selected = null;
+    this.reach = null;
+    this.dest = null;
+    this.overlay.clear();
+    void this.execute(action, false).then(() => {
+      if (this.state.result) return;
+      this.mode = 'idle';
+      this.drawOverlay();
+      this.refreshPanel();
+      // Auto end turn hint
+      if (!this.state.units.some((u) => u.side === this.state.active && !u.acted)) {
+        this.state.log.push('All units have acted. Press End Turn (E).');
+        this.refreshPanel();
+      }
+    });
+  }
+
+  private cancel() {
+    if (this.dialogResolve) return;
+    if (this.mode === 'targeting') {
+      this.targets = [];
+      this.mode = 'menu';
+      this.drawOverlay();
+      this.openMenu();
+      return;
+    }
+    if (this.mode === 'menu') {
+      this.closeMenu();
+      // snap the counter back
+      const u = this.selected;
+      if (u) this.views.get(u.id)?.setPosition(centerX(u.x), centerY(u.y));
+      this.dest = null;
+      this.mode = 'selected';
+      this.drawOverlay();
+      return;
+    }
+    if (this.mode === 'selected') return this.clearSelection();
+    if (this.mode === 'idle' && this.enemyPreview) {
+      this.enemyPreview = null;
+      this.drawOverlay();
+    }
+  }
+
+  private clearSelection() {
+    this.closeMenu();
+    if (this.selected) this.views.get(this.selected.id)?.setPosition(centerX(this.selected.x), centerY(this.selected.y));
+    this.selected = null;
+    this.reach = null;
+    this.dest = null;
+    this.targets = [];
+    this.enemyPreview = null;
+    if (this.mode !== 'busy' && this.mode !== 'over') this.mode = 'idle';
+    this.drawOverlay();
+    this.refreshInfo();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Drawing
+  // ---------------------------------------------------------------------------
+
+  private drawLabels() {
+    for (const l of this.state.scenario.labels) {
+      this.add
+        .text(MAP_X + (l.x + 0.5) * TILE, MAP_Y + (l.y + 0.5) * TILE - 18, l.text, {
+          fontFamily: FONT,
+          fontSize: '11px',
+          color: '#fff8e0',
+          fontStyle: 'italic',
+        })
+        .setOrigin(0.5)
+        .setStroke('#2b2419', 3)
+        .setAlpha(0.9)
+        .setDepth(5);
+    }
+  }
+
+  private rebuildUnits() {
+    for (const v of this.views.values()) v.destroy();
+    this.views.clear();
+    for (const u of this.state.units) {
+      const v = makeUnitCounter(this, u, u.side === this.state.active);
+      this.unitLayer.add(v);
+      this.views.set(u.id, v);
+    }
+    this.flags.clear();
+    for (const o of this.state.objectives) {
+      drawObjectiveFlag(this.flags, o.x, o.y, SIDE_COLORS[o.owner].main, o.capturePoints / 20);
+    }
+  }
+
+  private drawOverlay() {
+    const g = this.overlay;
+    g.clear();
+    const fillTile = (x: number, y: number, color: number, alpha: number) => g.fillStyle(color, alpha).fillRect(tileX(x) + 1, tileY(y) + 1, TILE - 2, TILE - 2);
+
+    if (this.enemyPreview) for (const n of this.enemyPreview.values()) fillTile(n.x, n.y, 0xd0402a, 0.28);
+
+    if (this.mode === 'selected' && this.reach && this.selected) {
+      for (const n of this.reach.values()) fillTile(n.x, n.y, 0x4a90e2, 0.38);
+      // guns that haven't moved show their firing range
+      const u = this.selected;
+      if (UNIT_STATS[u.type].indirect && !u.moved) {
+        const r = attackRange(this.state, u, u);
+        for (let y = 0; y < this.state.scenario.height; y++)
+          for (let x = 0; x < this.state.scenario.width; x++) {
+            const d = manhattan({ x, y }, u);
+            if (d >= r.min && d <= r.max) g.lineStyle(2, 0xd0402a, 0.7).strokeRect(tileX(x) + 3, tileY(y) + 3, TILE - 6, TILE - 6);
+          }
+      }
+    }
+    if (this.mode === 'targeting') {
+      for (const t of this.targets) fillTile(t.x, t.y, 0xd0402a, 0.5);
+    }
+    if (this.hover) {
+      g.lineStyle(2, 0xffffff, 0.9).strokeRect(tileX(this.hover.x) + 1, tileY(this.hover.y) + 1, TILE - 2, TILE - 2);
+    }
+  }
+
+  private async animatePath(unitId: string, path: Point[]) {
+    const v = this.views.get(unitId);
+    if (!v || !path.length) return;
+    v.setDepth(10);
+    for (const p of path) {
+      await this.tween({ targets: v, x: centerX(p.x), y: centerY(p.y), duration: MOVE_MS, ease: 'Linear' });
+    }
+    v.setDepth(0);
+  }
+
+  private async animateAttack(from: Point, to: Point, damage: number, counter: number, indirect: boolean) {
+    const g = this.add.graphics().setDepth(40);
+    if (indirect) {
+      // shell arc
+      const sx = centerX(from.x);
+      const sy = centerY(from.y);
+      const ex = centerX(to.x);
+      const ey = centerY(to.y);
+      const ball = this.add.circle(sx, sy, 4, 0x222222).setDepth(41);
+      await this.tween({
+        targets: ball,
+        duration: 380,
+        onUpdate: (tw: Phaser.Tweens.Tween) => {
+          const k = tw.progress;
+          ball.setPosition(sx + (ex - sx) * k, sy + (ey - sy) * k - Math.sin(k * Math.PI) * 50);
+        },
+        x: ex,
+      });
+      ball.destroy();
+    } else {
+      g.lineStyle(3, 0xfff1b0, 0.9).lineBetween(centerX(from.x), centerY(from.y), centerX(to.x), centerY(to.y));
+      await this.wait(120);
+    }
+    // smoke puff on the target
+    const puff = this.add.circle(centerX(to.x), centerY(to.y), 10, 0xdddddd, 0.85).setDepth(42);
+    void this.tween({ targets: puff, radius: 26, alpha: 0, duration: 500 }).then(() => puff.destroy());
+    this.popText(centerX(to.x), centerY(to.y) - 12, `-${damage}%`, '#ff6b5a');
+    this.cameras.main.shake(120, 0.003);
+    await this.wait(300);
+    if (counter > 0) {
+      g.clear();
+      g.lineStyle(3, 0xfff1b0, 0.9).lineBetween(centerX(to.x), centerY(to.y), centerX(from.x), centerY(from.y));
+      this.popText(centerX(from.x), centerY(from.y) - 12, `-${counter}%`, '#ff6b5a');
+      await this.wait(300);
+    }
+    g.destroy();
+  }
+
+  private popText(x: number, y: number, text: string, color: string) {
+    const t = this.add
+      .text(x, y, text, { fontFamily: FONT, fontSize: '18px', color, fontStyle: 'bold' })
+      .setOrigin(0.5)
+      .setStroke('#000000', 4)
+      .setDepth(60);
+    this.tweens.add({ targets: t, y: y - 26, alpha: 0, duration: 1000, delay: 250, onComplete: () => t.destroy() });
+  }
+
+  private async banner() {
+    const s = this.state.active;
+    const who = this.controllers[s] === 'human' ? (this.playMode === 'hotseat' ? `${SIDE_COLORS[s].name} player` : 'Your move') : 'Enemy move';
+    const label = `Turn ${this.state.turn} of ${this.state.scenario.turnLimit}  ·  ${SIDE_COLORS[s].name}  ·  ${who}`;
+    const mapW = this.state.scenario.width * TILE;
+    const cy = MAP_Y + (this.state.scenario.height * TILE) / 2;
+    const strip = this.add.rectangle(MAP_X + mapW / 2, cy, mapW, 70, SIDE_COLORS[s].dark, 0.85).setDepth(80).setAlpha(0);
+    const text = this.add
+      .text(MAP_X + mapW / 2, cy, label, { fontFamily: FONT, fontSize: '28px', color: '#ffffff', fontStyle: 'bold' })
+      .setOrigin(0.5)
+      .setDepth(81)
+      .setAlpha(0);
+    await this.tween({ targets: [strip, text], alpha: 1, duration: 220 });
+    await this.wait(this.playMode === 'watch' ? 450 : 750);
+    await this.tween({ targets: [strip, text], alpha: 0, duration: 220 });
+    strip.destroy();
+    text.destroy();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Panel
+  // ---------------------------------------------------------------------------
+
+  private buildTopBar() {
+    this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
+    this.add.text(14, 11, `${BULL_RUN.title}  ·  ${BULL_RUN.date}`, { fontFamily: FONT, fontSize: '20px', color: '#efe3c2', fontStyle: 'bold' });
+    this.add
+      .text(GAME_W - 14, 14, 'Click a unit to select  ·  click an enemy to see its range  ·  Right-click / Esc: back  ·  E: end turn', {
+        fontFamily: FONT,
+        fontSize: '13px',
+        color: '#cdbf98',
+      })
+      .setOrigin(1, 0);
+  }
+
+  private buildPanel() {
+    const x = PANEL_X;
+    const w = PANEL_W;
+    panel(this, x, MAP_Y, w, GAME_H - MAP_Y - 8);
+    this.headerText = this.add.text(x + 16, MAP_Y + 14, '', { fontFamily: FONT, fontSize: '22px', color: INK, fontStyle: 'bold' });
+    this.turnText = this.add.text(x + 16, MAP_Y + 44, '', { fontFamily: FONT, fontSize: '14px', color: INK });
+    this.barsG = this.add.graphics();
+    this.barText = this.add.text(x + 16, MAP_Y + 74, '', { fontFamily: FONT, fontSize: '13px', color: INK, lineSpacing: 14 });
+    this.objText = this.add.text(x + 16, MAP_Y + 150, '', { fontFamily: FONT, fontSize: '13px', color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
+    this.add.rectangle(x + 12, MAP_Y + 212, w - 24, 1, 0x8b7d5a).setOrigin(0);
+    this.infoText = this.add.text(x + 16, MAP_Y + 222, '', { fontFamily: FONT, fontSize: '14px', color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
+    this.add.rectangle(x + 12, MAP_Y + 432, w - 24, 1, 0x8b7d5a).setOrigin(0);
+    this.logText = this.add.text(x + 16, MAP_Y + 440, '', { fontFamily: FONT, fontSize: '12px', color: '#4a3f2c', lineSpacing: 2 }).setWordWrapWidth(w - 32);
+    this.endTurnBtn = makeButton(this, x + 14, GAME_H - 70, w - 120, 46, 'End Turn', () => this.tryEndTurn(), { fontSize: 20 });
+    makeButton(this, x + w - 98, GAME_H - 70, 84, 46, 'Menu', () => this.scene.start('title'), { fontSize: 15 });
+  }
+
+  private refreshPanel() {
+    const s = this.state.active;
+    const col = SIDE_COLORS[s];
+    this.headerText.setText(`${col.name} to move`).setColor(col.css);
+    const ctrl = this.controllers[s] === 'human' ? 'Human' : 'Computer';
+    this.turnText.setText(`Turn ${this.state.turn} of ${this.state.scenario.turnLimit}  ·  ${ctrl}`);
+
+    // strength bars with rout line
+    const g = this.barsG;
+    g.clear();
+    const bx = PANEL_X + 120;
+    const bw = PANEL_W - 140;
+    const lines: string[] = [];
+    (['union', 'confederate'] as Side[]).forEach((side, i) => {
+      const y = MAP_Y + 76 + i * 30;
+      const fielded = this.state.fielded[side];
+      const left = strength(this.state, side);
+      const frac = fielded ? left / fielded : 0;
+      g.fillStyle(0x2b2419, 0.25).fillRect(bx, y, bw, 14);
+      g.fillStyle(SIDE_COLORS[side].main, 1).fillRect(bx, y, bw * frac, 14);
+      const rx = bx + bw * this.state.scenario.routThreshold[side];
+      g.lineStyle(2, 0x9c2f2f, 1).lineBetween(rx, y - 3, rx, y + 17);
+      g.lineStyle(1, 0x2b2419, 1).strokeRect(bx, y, bw, 14);
+      lines.push(`${SIDE_COLORS[side].name} ${Math.round(frac * 100)}%`);
+    });
+    this.barText.setText(lines.join('\n'));
+
+    this.objText.setText(
+      'Objectives (red line on bars = rout point)\n' +
+        this.state.objectives
+          .map((o) => {
+            const status = o.owner === o.capturedBy ? 'TAKEN' : o.capturePoints < 20 ? `capture ${o.capturePoints}/20` : 'held';
+            return `★ ${o.name} (${status})`;
+          })
+          .join('\n'),
+    );
+
+    this.logText.setText(this.state.log.slice(-5).join('\n'));
+    const humanTurn = this.controllers[s] === 'human' && (this.mode === 'idle' || this.mode === 'selected');
+    this.endTurnBtn.setEnabled(humanTurn);
+    this.refreshInfo();
+  }
+
+  private refreshInfo() {
+    const out: string[] = [];
+    const h = this.hover;
+    if (this.mode === 'targeting' && h && this.selected && this.dest) {
+      const target = this.targets.find((t) => t.x === h.x && t.y === h.y);
+      if (target) {
+        const f = forecast(this.state, this.selected, target, this.dest);
+        out.push(`ATTACK FORECAST`);
+        out.push(`${this.selected.name}`);
+        out.push(`  vs ${target.name}`);
+        out.push(`Damage: ${f.minDamage}–${f.maxDamage}% (target has ${target.hp}%)`);
+        out.push(f.canCounter ? `Counterattack: up to ${f.counterMax}%` : 'No counterattack');
+        out.push('');
+      }
+    }
+    const focus = h ? unitAt(this.state, h.x, h.y) : this.selected;
+    if (focus) {
+      const st = UNIT_STATS[focus.type];
+      const r = attackRange(this.state, focus, focus);
+      out.push(`${focus.name}`);
+      out.push(`${focus.leader}`);
+      out.push(`${SIDE_COLORS[focus.side].name} ${st.label}  ·  Strength ${displayHp(focus)}/10`);
+      out.push(`Move ${st.move}  ·  Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}${focus.acted ? '  ·  done' : ''}`);
+      out.push(st.description);
+      out.push('');
+    }
+    if (h) {
+      const t = terrainAt(this.state, h.x, h.y);
+      const info = TERRAIN[t];
+      const obj = this.state.objectives.find((o) => o.x === h.x && o.y === h.y);
+      const name = obj ? obj.name : info.label;
+      const cost = (n: number) => (isFinite(n) ? String(n) : '–');
+      out.push(`${name}  ${'★'.repeat(info.defense)}${'☆'.repeat(Math.max(0, 3 - info.defense))}`);
+      out.push(`Move cost  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`);
+    } else if (!focus) {
+      out.push('Hover over the map for terrain and unit details.');
+    }
+    this.infoText.setText(out.join('\n'));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Dialog & briefing
+  // ---------------------------------------------------------------------------
+
+  private buildDialog() {
+    this.dialogLayer = this.add.container(0, 0).setDepth(100).setVisible(false);
+  }
+
+  private async playEvents(events: ScenarioEvent[]) {
+    for (const ev of events) {
+      const lines = typeof ev.lines === 'function' ? ev.lines(this.state) : ev.lines;
+      await this.playDialog(lines);
+    }
+  }
+
+  private playDialog(lines: DialogLine[]): Promise<void> {
+    if (!lines.length) return Promise.resolve();
+    this.dialogQueue = [...lines];
+    return new Promise((resolve) => {
+      this.dialogResolve = resolve;
+      this.showNextLine();
+    });
+  }
+
+  private showNextLine() {
+    const line = this.dialogQueue.shift();
+    this.dialogLayer.removeAll(true);
+    if (!line) {
+      this.dialogLayer.setVisible(false);
+      const r = this.dialogResolve;
+      this.dialogResolve = null;
+      r?.();
+      return;
+    }
+    const ch = this.state.scenario.characters.find((c) => c.id === line.speaker) ?? {
+      id: line.speaker,
+      name: line.speaker,
+      title: '',
+      side: 'neutral' as const,
+    };
+    const mapW = this.state.scenario.width * TILE;
+    const w = mapW - 24;
+    const h = 150;
+    const x = MAP_X + 12;
+    const y = MAP_Y + this.state.scenario.height * TILE - h - 12;
+
+    const blocker = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.15).setOrigin(0).setInteractive({ useHandCursor: true });
+    blocker.on('pointerdown', () => this.advanceDialog());
+    this.dialogLayer.add(blocker);
+    this.dialogLayer.add(panel(this, x, y, w, h));
+    if (ch.side !== 'neutral') {
+      this.dialogLayer.add(this.add.rectangle(x + 6, y + 6, 6, h - 12, SIDE_COLORS[ch.side].main).setOrigin(0));
+    }
+    this.dialogLayer.add(makePortrait(this, ch, x + 78, y + h / 2, 112));
+    const nameColor = ch.side === 'neutral' ? INK : SIDE_COLORS[ch.side].css;
+    this.dialogLayer.add(this.add.text(x + 150, y + 16, ch.name, { fontFamily: FONT, fontSize: '20px', color: nameColor, fontStyle: 'bold' }));
+    if (ch.title) this.dialogLayer.add(this.add.text(x + 150, y + 42, ch.title, { fontFamily: FONT, fontSize: '13px', color: '#6b5d42', fontStyle: 'italic' }));
+    const body = this.add
+      .text(x + 150, y + (ch.title ? 64 : 50), line.text, { fontFamily: FONT, fontSize: '17px', color: INK, lineSpacing: 4 })
+      .setWordWrapWidth(w - 175);
+    this.dialogLayer.add(body);
+    this.dialogLayer.add(
+      this.add.text(x + w - 14, y + h - 12, 'click or Space ▸', { fontFamily: FONT, fontSize: '12px', color: '#6b5d42' }).setOrigin(1, 1),
+    );
+    this.dialogLayer.setVisible(true);
+  }
+
+  private advanceDialog() {
+    if (!this.dialogResolve) return;
+    this.showNextLine();
+  }
+
+  private showBriefing(side: Side): Promise<void> {
+    return new Promise((resolve) => {
+      const layer = this.add.container(0, 0).setDepth(150);
+      layer.add(this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive());
+      const w = 760;
+      const h = 470;
+      const x = (GAME_W - w) / 2;
+      const y = (GAME_H - h) / 2;
+      layer.add(panel(this, x, y, w, h));
+      layer.add(this.add.rectangle(x + 8, y + 8, w - 16, 54, SIDE_COLORS[side].main).setOrigin(0));
+      layer.add(
+        this.add
+          .text(GAME_W / 2, y + 35, `Orders: ${SIDE_COLORS[side].name} Army`, { fontFamily: FONT, fontSize: '26px', color: '#ffffff', fontStyle: 'bold' })
+          .setOrigin(0.5),
+      );
+      const text = this.state.scenario.briefing[side].map((l) => `•  ${l}`).join('\n\n');
+      layer.add(this.add.text(x + 34, y + 84, text, { fontFamily: FONT, fontSize: '16px', color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 68));
+      const other = otherSide(side);
+      const vs = this.controllers[other] === 'ai' ? 'The computer commands the ' + SIDE_COLORS[other].name + ' army.' : '';
+      layer.add(this.add.text(x + 34, y + h - 92, vs, { fontFamily: FONT, fontSize: '14px', color: '#6b5d42', fontStyle: 'italic' }));
+      layer.add(
+        makeButton(this, GAME_W / 2 - 100, y + h - 66, 200, 48, this.playMode === 'watch' ? 'Continue' : 'To battle', () => {
+          layer.destroy();
+          resolve();
+        }, { fontSize: 20 }),
+      );
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Promise helpers
+  // ---------------------------------------------------------------------------
+
+  private wait(ms: number): Promise<void> {
+    return new Promise((r) => this.time.delayedCall(ms, () => r()));
+  }
+
+  private tween(cfg: Phaser.Types.Tweens.TweenBuilderConfig): Promise<void> {
+    return new Promise((r) => {
+      this.tweens.add({ ...cfg, onComplete: () => r() });
+    });
+  }
+}
