@@ -126,6 +126,8 @@ export class BattleScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-SPACE', () => this.advanceDialog());
     this.input.keyboard?.on('keydown-ENTER', () => this.advanceDialog());
 
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
+
     void this.opening();
   }
 
@@ -745,6 +747,7 @@ export class BattleScene extends Phaser.Scene {
     const line = this.dialogQueue.shift();
     this.dialogLayer.removeAll(true);
     if (!line) {
+      sfx.hush();
       this.dialogLayer.setVisible(false);
       const r = this.dialogResolve;
       this.dialogResolve = null;
@@ -757,6 +760,7 @@ export class BattleScene extends Phaser.Scene {
       title: '',
       side: 'neutral' as const,
     };
+    sfx.speak(line.text, this.voicePitch(line.speaker));
     const mapW = this.state.scenario.width * TILE;
     const w = mapW - 24;
     const h = 150;
@@ -782,6 +786,14 @@ export class BattleScene extends Phaser.Scene {
       this.add.text(x + w - 14, y + h - 12, 'click or Space ▸', { fontFamily: FONT, fontSize: '12px', color: '#6b5d42' }).setOrigin(1, 1),
     );
     this.dialogLayer.setVisible(true);
+  }
+
+  /** Each character keeps one voice; golden-ratio steps keep neighbours in the cast apart. */
+  private voicePitch(speaker: string): number {
+    const cast = this.state.scenario.characters;
+    const i = cast.findIndex((c) => c.id === speaker);
+    if (i < 0 || cast[i].side === 'neutral') return 92; // deep narrator
+    return 105 + 95 * ((i * 0.618) % 1);
   }
 
   private advanceDialog() {

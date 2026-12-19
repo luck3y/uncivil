@@ -102,6 +102,7 @@ or the **S** key, separately from the music. The setting is remembered in your b
 | Return fire | The defender's own weapons. Stronger units fire bigger volleys |
 | Unit destroyed | A falling drum ruffle |
 | Capturing | Drum roll, then a bugle call when the objective falls |
+| Dialog | A mumbled, made-up-language voice, with its own pitch for each character. Stops when you move on |
 | Turns, reinforcements, victory, defeat | Bugle calls and drums |
 
 The sounds are in `src/audio/sfx.ts`.

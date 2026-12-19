@@ -8,6 +8,16 @@ import { music } from './music';
 const STORAGE_KEY = 'uncivil.sfx';
 const VOLUME = 0.6;
 
+/** Mouth shapes for the mumbled dialog voices: the first two formants in Hz. */
+const VOWELS: Record<string, [number, number]> = {
+  a: [760, 1250],
+  e: [540, 1800],
+  i: [360, 2200],
+  o: [500, 900],
+  u: [370, 1000],
+  y: [400, 2000],
+};
+
 const rand = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
 
 interface NoiseOpts {
@@ -17,6 +27,7 @@ interface NoiseOpts {
   endFreq?: number;
   q?: number;
   attack?: number;
+  out?: AudioNode;
 }
 
 export class SfxSynth {
@@ -179,6 +190,64 @@ export class SfxSynth {
     for (const t of [0, 0.8, 1.6]) this.tone(at + t, 0.5, 0.5, 'sine', 80, 40);
   }
 
+  // ---- dialog -------------------------------------------------------------
+
+  /**
+   * Mumble a line in a made-up language: one blip per syllable, shaped by the
+   * line's own vowels, with rests at punctuation. Returns the voice's gain so
+   * the caller can cut it off.
+   */
+  talk(at: number, text: string, pitch: number): GainNode {
+    const voice = this.ctx.createGain();
+    voice.connect(this.out);
+    let t = at;
+    for (const sentence of text.match(/[^.!?;:]+[.!?;:]*/g) ?? []) {
+      const asks = sentence.includes('?');
+      const shouts = sentence.includes('!');
+      const bits = sentence.toLowerCase().match(/[^aeiouy\s,]*[aeiouy]+|[\s,]+/g) ?? [];
+      const count = bits.filter((b) => /[aeiouy]/.test(b)).length;
+      let n = 0;
+      for (const b of bits) {
+        const vowel = b.match(/[aeiouy]/)?.[0];
+        if (!vowel) {
+          t += b.includes(',') ? 0.14 : 0.025;
+          continue;
+        }
+        const k = n++ / Math.max(1, count - 1); // 0-1 through the sentence
+        // statements drift down, questions lift at the end
+        const tune = asks ? 0.95 + 0.4 * k ** 3 : 1.08 - 0.2 * k;
+        const f = pitch * tune * (shouts ? 1.18 : 1) * rand(0.92, 1.1);
+        const dur = rand(0.085, 0.12) * (n === count ? 1.5 : 1);
+        this.syllable(t, dur, shouts ? 1.1 : 0.9, f, VOWELS[vowel], /^[^aeiouy]/.test(b), voice);
+        t += dur;
+      }
+      t += 0.22;
+    }
+    return voice;
+  }
+
+  private syllable(at: number, dur: number, vol: number, f: number, formants: [number, number], consonant: boolean, out: AudioNode) {
+    const osc = this.ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(f * 1.06, at);
+    osc.frequency.linearRampToValueAtTime(f * 0.94, at + dur);
+    const env = this.envelope(at, dur, vol, 0.018, out);
+    formants.forEach((hz, i) => {
+      const filt = this.ctx.createBiquadFilter();
+      filt.type = 'bandpass';
+      filt.Q.value = 5;
+      // the mouth opens into the vowel: "wah"
+      filt.frequency.setValueAtTime(hz * 0.65, at);
+      filt.frequency.linearRampToValueAtTime(hz, at + dur * 0.4);
+      const g = this.ctx.createGain();
+      g.gain.value = i === 0 ? 1 : 0.5;
+      osc.connect(filt).connect(g).connect(env);
+    });
+    if (consonant) this.noise(at, 0.025, vol * 0.1, { type: 'bandpass', freq: rand(1500, 3200), q: 1.5, out });
+    osc.start(at);
+    osc.stop(at + dur + 0.01);
+  }
+
   // ---- building blocks ----------------------------------------------------
 
   /** Notes are [midi, seconds], played one after another. */
@@ -230,17 +299,17 @@ export class SfxSynth {
     filt.Q.value = o.q ?? 0.7;
     filt.frequency.setValueAtTime(o.freq, at);
     if (o.endFreq) filt.frequency.exponentialRampToValueAtTime(o.endFreq, at + dur);
-    src.connect(filt).connect(this.envelope(at, dur, vol, o.attack ?? 0.002));
+    src.connect(filt).connect(this.envelope(at, dur, vol, o.attack ?? 0.002, o.out));
     src.start(at, Math.random());
     src.stop(at + dur + 0.01);
   }
 
-  private envelope(at: number, dur: number, vol: number, attack: number): GainNode {
+  private envelope(at: number, dur: number, vol: number, attack: number, out = this.out): GainNode {
     const g = this.ctx.createGain();
     g.gain.setValueAtTime(0, at);
     g.gain.linearRampToValueAtTime(vol, at + attack);
     g.gain.exponentialRampToValueAtTime(0.001, at + dur);
-    g.connect(this.out);
+    g.connect(out);
     return g;
   }
 }
@@ -249,6 +318,7 @@ class SfxPlayer {
   private synth: SfxSynth | null = null;
   private master: GainNode | null = null;
   private enabled = true;
+  private voice: GainNode | null = null;
 
   constructor() {
     try {
@@ -272,6 +342,17 @@ class SfxPlayer {
     // cut off anything still sounding
     if (this.master) this.master.gain.value = this.enabled ? VOLUME : 0;
     this.play((s, t) => s.click(t));
+  }
+
+  /** Mumble a line of dialog, cutting off whoever was speaking. */
+  speak(text: string, pitch: number) {
+    this.hush();
+    this.play((s, t) => (this.voice = s.talk(t, text, pitch)));
+  }
+
+  hush() {
+    if (this.voice) this.voice.gain.setTargetAtTime(0, this.voice.context.currentTime, 0.015);
+    this.voice = null;
   }
 
   /** Play a sound now: `sfx.play((s, t) => s.explosion(t))`. Silent when off or before audio is unlocked. */
