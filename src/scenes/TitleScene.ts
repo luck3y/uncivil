@@ -6,7 +6,7 @@ import { addAudioControls } from '../ui/musicToggle';
 import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import type { Unit, UnitType, Side } from '../engine/types';
 import { makeUnitCounter } from '../ui/draw';
-import { getUnitStyle, setUnitStyle, type UnitStyle } from '../ui/settings';
+import { getDialogVoice, getUnitStyle, setDialogVoice, setUnitStyle, type DialogVoice, type UnitStyle } from '../ui/settings';
 import { makeButton, panel } from '../ui/widgets';
 
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
@@ -68,11 +68,12 @@ export class TitleScene extends Phaser.Scene {
     makeButton(this, GAME_W / 2 + 12, 434, bw, 44, 'Watch the computer play', () => start('watch'));
 
     this.buildStyleToggle();
+    this.buildVoiceToggle();
 
     this.add
       .text(
         GAME_W / 2,
-        GAME_H - 34,
+        GAME_H - 22,
         'A turn-based tactics game. Leaders and units are historical; dialog is dramatized. All art is drawn in code.',
         { fontFamily: FONT, fontSize: '14px', color: '#efe3c2' },
       )
@@ -89,31 +90,10 @@ export class TitleScene extends Phaser.Scene {
     this.add.text(x + 22, y + 18, 'Unit style', { fontFamily: FONT, fontSize: '17px', color: INK, fontStyle: 'bold' });
 
     let preview: Phaser.GameObjects.Container | null = null;
-    const options: { id: UnitStyle; label: string }[] = [
-      { id: 'modern', label: 'Modern' },
-      { id: 'traditional', label: 'Traditional' },
-    ];
-    const segW = 130;
-    const segH = 32;
-    const segX = x + w - 22 - segW * 2;
-    const segG = this.add.graphics();
-    const labels = options.map((o, i) =>
-      this.add
-        .text(segX + segW * i + segW / 2, y + 14 + segH / 2, o.label, { fontFamily: FONT, fontSize: '15px', color: INK, fontStyle: 'bold' })
-        .setOrigin(0.5),
-    );
     const caption = this.add.text(x + 22, y + 42, '', { fontFamily: FONT, fontSize: '13px', color: '#6b5d42', fontStyle: 'italic' });
 
     const render = () => {
       const cur = getUnitStyle();
-      segG.clear();
-      options.forEach((o, i) => {
-        const sx = segX + segW * i;
-        const on = o.id === cur;
-        segG.fillStyle(on ? 0x2b2419 : 0xefe3c2, 1).fillRoundedRect(sx, y + 14, segW, segH, i === 0 ? { tl: 6, bl: 6, tr: 0, br: 0 } : { tl: 0, bl: 0, tr: 6, br: 6 });
-        labels[i].setColor(on ? '#efe3c2' : INK);
-      });
-      segG.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(segX, y + 14, segW * 2, segH, 6);
       caption.setText(cur === 'modern' ? 'Illustrated soldiers, horsemen and guns.' : 'Classic wargame counters with NATO-style symbols.');
 
       preview?.destroy();
@@ -131,14 +111,56 @@ export class TitleScene extends Phaser.Scene {
         }
       }
     };
-    options.forEach((o, i) => {
-      const zone = this.add.zone(segX + segW * i + segW / 2, y + 14 + segH / 2, segW, segH).setInteractive({ useHandCursor: true });
-      zone.on('pointerdown', () => {
-        sfx.play((s, t) => s.beep(t));
-        setUnitStyle(o.id);
-        render();
-      });
+    this.addChoice<UnitStyle>(x + w - 22, y + 14, [['modern', 'Modern'], ['traditional', 'Traditional']], getUnitStyle, (id) => {
+      sfx.play((s, t) => s.beep(t));
+      setUnitStyle(id);
+      render();
     });
     render();
+  }
+
+  /** Mumbling / Speech switch for dialog. Choosing one plays a sample. */
+  private buildVoiceToggle() {
+    const y = 634;
+    const w = 540;
+    const x = (GAME_W - w) / 2;
+    panel(this, x, y, w, 42, 0.92);
+    this.add.text(x + 22, y + 21, 'Dialog voices', { fontFamily: FONT, fontSize: '17px', color: INK, fontStyle: 'bold' }).setOrigin(0, 0.5);
+    this.addChoice<DialogVoice>(x + w - 22, y + 5, [['mumble', 'Mumbling'], ['speech', 'Speech']], getDialogVoice, (id) => {
+      setDialogVoice(id);
+      sfx.speak('Form line of battle! Skirmishers, forward!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 });
+    });
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
+  }
+
+  /** A two-way switch whose right edge is at `right`. */
+  private addChoice<T extends string>(right: number, y: number, options: [T, string][], current: () => T, choose: (id: T) => void) {
+    const segW = 130;
+    const segH = 32;
+    const x = right - segW * 2;
+    const g = this.add.graphics();
+    const labels = options.map(([, label], i) =>
+      this.add
+        .text(x + segW * i + segW / 2, y + segH / 2, label, { fontFamily: FONT, fontSize: '15px', color: INK, fontStyle: 'bold' })
+        .setOrigin(0.5),
+    );
+    const draw = () => {
+      g.clear();
+      options.forEach(([id], i) => {
+        const on = id === current();
+        g.fillStyle(on ? 0x2b2419 : 0xefe3c2, 1).fillRoundedRect(x + segW * i, y, segW, segH, i === 0 ? { tl: 6, bl: 6, tr: 0, br: 0 } : { tl: 0, bl: 0, tr: 6, br: 6 });
+        labels[i].setColor(on ? '#efe3c2' : INK);
+      });
+      g.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(x, y, segW * 2, segH, 6);
+    };
+    options.forEach(([id], i) => {
+      const zone = this.add.zone(x + segW * i + segW / 2, y + segH / 2, segW, segH).setInteractive({ useHandCursor: true });
+      zone.on('pointerdown', () => {
+        music.unlock();
+        choose(id);
+        draw();
+      });
+    });
+    draw();
   }
 }

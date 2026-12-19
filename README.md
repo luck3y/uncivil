@@ -39,6 +39,15 @@ The title screen has a **Unit style** switch, remembered in your browser:
 
 Both are drawn in code: `src/ui/figures.ts` (modern) and `makeUnitCounter` in `src/ui/draw.ts` (traditional).
 
+## Dialog voices
+
+Choose how characters talk on the title screen, or press **V** during a battle:
+
+- **Mumbling** (default): a short burst of made-up language, synthesized live. Each character has their own pitch, size, speed and gravel.
+- **Speech:** the browser's text-to-speech reads the real line. The voices depend on the player's browser and device. If there are none, characters mumble instead.
+
+The **Sounds** button turns both off. The code is in `src/audio/sfx.ts` (`talk`) and `src/audio/speech.ts`.
+
 ## Portraits
 
 Each officer in the dialog has a cartoon portrait drawn in code, loosely based on
@@ -110,7 +119,7 @@ or the **S** key, separately from the music. The setting is remembered in your b
 | Return fire | The defender's own weapons. Stronger units fire bigger volleys |
 | Unit destroyed | A falling drum ruffle |
 | Capturing | Drum roll, then a bugle call when the objective falls |
-| Dialog | A mumbled, made-up-language voice, with its own pitch for each character. Stops when you move on |
+| Dialog | Mumbling or speech (see below) |
 | Selecting units, pressing buttons, ending the turn | A soft beep |
 | Turns, reinforcements, victory, defeat | Bugle calls and drums |
 

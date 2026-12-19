@@ -4,18 +4,35 @@
 
 import type { UnitType } from '../engine/types';
 import { music } from './music';
+import { getDialogVoice } from '../ui/settings';
+import { say, stopSaying } from './speech';
 
 const STORAGE_KEY = 'uncivil.sfx';
 const VOLUME = 0.6;
 
-/** Mouth shapes for the mumbled dialog voices: the first two formants in Hz. */
-const VOWELS: Record<string, [number, number]> = {
-  a: [760, 1250],
-  e: [540, 1800],
-  i: [360, 2200],
-  o: [500, 900],
-  u: [370, 1000],
-  y: [400, 2000],
+/** How a character sounds, for both mumbling and spoken dialog. */
+export interface Voice {
+  /** Resting pitch in Hz. */
+  pitch: number;
+  /** Below 1 is a big chest and head; above 1 is a small, squeaky one. */
+  size: number;
+  /** 1 is normal. */
+  speed: number;
+  /** Gravel in the voice, 0-1. */
+  rough: number;
+  /** Picks one of the browser's text-to-speech voices. */
+  seed: number;
+}
+
+/** Mouth shapes for mumbling: the first three formants in Hz. `m` is a closed mouth. */
+const MOUTH: Record<string, [number, number, number]> = {
+  a: [730, 1150, 2450],
+  e: [530, 1750, 2480],
+  i: [330, 2150, 2900],
+  o: [540, 880, 2400],
+  u: [350, 900, 2250],
+  y: [380, 1950, 2550],
+  m: [260, 1000, 2200],
 };
 
 const rand = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
@@ -188,59 +205,173 @@ export class SfxSynth {
   // ---- dialog -------------------------------------------------------------
 
   /**
-   * Mumble a line in a made-up language: one blip per syllable, shaped by the
-   * line's own vowels, with rests at punctuation. Returns the voice's gain so
-   * the caller can cut it off.
+   * Mumble a line the way game characters do: not the whole text, but a quick
+   * "hmm?", "hah!" or "mmh" and then a short run of gibberish made from its
+   * first syllables. It is one continuous voice whose mouth, pitch and loudness
+   * glide from sound to sound. Returns the gain so the caller can cut it off.
    */
-  talk(at: number, text: string, pitch: number): GainNode {
-    const voice = this.ctx.createGain();
-    voice.connect(this.out);
-    let t = at;
-    for (const sentence of text.match(/[^.!?;:]+[.!?;:]*/g) ?? []) {
-      const asks = sentence.includes('?');
-      const shouts = sentence.includes('!');
-      const bits = sentence.toLowerCase().match(/[^aeiouy\s,]*[aeiouy]+|[\s,]+/g) ?? [];
-      const count = bits.filter((b) => /[aeiouy]/.test(b)).length;
-      let n = 0;
-      for (const b of bits) {
-        const vowel = b.match(/[aeiouy]/)?.[0];
-        if (!vowel) {
-          t += b.includes(',') ? 0.14 : 0.025;
-          continue;
+  talk(at: number, text: string, v: Voice): GainNode {
+    const ctx = this.ctx;
+    const voice = ctx.createGain();
+    const muffle = ctx.createBiquadFilter();
+    muffle.type = 'lowpass';
+    muffle.frequency.value = 3600;
+    muffle.connect(voice).connect(this.out);
+
+    // the throat: a buzz, an octave-down growl and a little breath
+    const throat = ctx.createGain();
+    throat.gain.setValueAtTime(0, at);
+    const pitch = ctx.createConstantSource(); // in cents from the resting pitch
+    pitch.offset.setValueAtTime(0, at);
+    const wobble = ctx.createOscillator();
+    wobble.frequency.value = 6.5;
+    const wobbleDepth = ctx.createGain();
+    wobbleDepth.gain.value = 28;
+    wobble.connect(wobbleDepth);
+    const buzz = (freq: number, level: number) => {
+      const osc = ctx.createOscillator();
+      osc.type = 'sawtooth';
+      osc.frequency.value = freq;
+      pitch.connect(osc.detune);
+      wobbleDepth.connect(osc.detune);
+      const g = ctx.createGain();
+      g.gain.value = level;
+      osc.connect(g).connect(throat);
+      return osc;
+    };
+    const breath = ctx.createBufferSource();
+    breath.buffer = this.noiseBuf;
+    breath.loop = true;
+    const breathLevel = ctx.createGain();
+    breathLevel.gain.value = 0.05 + v.rough * 0.06;
+    breath.connect(breathLevel).connect(throat);
+    const sources = [buzz(v.pitch, 1), buzz(v.pitch / 2, v.rough * 0.8), breath, pitch, wobble];
+
+    // the mouth: three moving resonances, plus some chest
+    const formants = [1, 0.7, 0.3].map((level, i) => {
+      const f = ctx.createBiquadFilter();
+      f.type = 'bandpass';
+      f.Q.value = [4, 8, 9][i];
+      f.frequency.setValueAtTime(MOUTH.m[i] * v.size, at);
+      const g = ctx.createGain();
+      g.gain.value = level * 1.2;
+      throat.connect(f).connect(g).connect(muffle);
+      return f;
+    });
+    const chest = ctx.createBiquadFilter();
+    chest.type = 'lowpass';
+    chest.frequency.value = 260;
+    const chestLevel = ctx.createGain();
+    chestLevel.gain.value = 0.18;
+    throat.connect(chest).connect(chestLevel).connect(muffle);
+
+    let t = at + 0.01;
+    const cents = (ratio: number) => 1200 * Math.log2(ratio);
+    const shape = (m: string, quick = 0.022) =>
+      formants.forEach((f, i) => {
+        // lazy lips: every vowel leans a little toward "uh"
+        const lazy = m === 'm' ? MOUTH.m[i] : MOUTH[m][i] * 0.8 + [500, 1400, 2450][i] * 0.2;
+        f.frequency.setTargetAtTime(lazy * v.size, t, quick);
+      });
+    const loud = (level: number, quick = 0.012) => throat.gain.setTargetAtTime(level, t, quick);
+    const tune = (ratio: number, quick = 0.03) => pitch.offset.setTargetAtTime(cents(ratio), t, quick);
+    const hold = (dur: number) => (t += dur / v.speed);
+
+    const shouts = text.includes('!');
+    const asks = !shouts && text.includes('?');
+    const power = shouts ? 1 : 0.75;
+
+    // the opening noise
+    if (shouts) {
+      this.noise(t, 0.07, 0.12, { type: 'bandpass', freq: 1400 * v.size, q: 0.8, attack: 0.02, out: muffle }); // "h"
+      hold(0.04);
+      shape('a', 0.01);
+      tune(1.65, 0.015);
+      loud(1);
+      hold(0.1);
+      tune(1.15, 0.05);
+      hold(0.1);
+    } else {
+      shape('m');
+      tune(asks ? 0.95 : 1.2, 0.01);
+      loud(0.7, 0.02);
+      hold(0.09);
+      tune(asks ? 1.6 : 0.88, 0.06);
+      hold(asks ? 0.2 : 0.13);
+    }
+    loud(0, 0.015);
+    hold(0.09);
+
+    // gibberish from the line's own syllables: longer lines run on a bit longer
+    const all = text.toLowerCase().match(/[^aeiouy\s]*[aeiouy]+|[\s]+|[,.;:!?]+/g) ?? [];
+    const total = all.filter((b) => /[aeiouy]/.test(b)).length;
+    const count = Math.min(total, Math.max(4, Math.min(11, Math.round(3 + total / 5))));
+    let n = 0;
+    let wordStart = true;
+    for (const b of all) {
+      if (n >= count) break;
+      const vowel = b.match(/[aeiouy]/)?.[0];
+      if (!vowel) {
+        wordStart = true;
+        if (/[,.;:!?]/.test(b) && n > 0) {
+          loud(0, 0.02);
+          hold(0.1);
         }
-        const k = n++ / Math.max(1, count - 1); // 0-1 through the sentence
-        // statements drift down, questions lift at the end
-        const tune = asks ? 0.95 + 0.4 * k ** 3 : 1.08 - 0.2 * k;
-        const f = pitch * tune * (shouts ? 1.18 : 1) * rand(0.92, 1.1);
-        const dur = rand(0.085, 0.12) * (n === count ? 1.5 : 1);
-        this.syllable(t, dur, shouts ? 1.1 : 0.9, f, VOWELS[vowel], /^[^aeiouy]/.test(b), voice);
-        t += dur;
+        continue;
       }
-      t += 0.22;
+      const k = n / Math.max(1, count - 1); // 0-1 through the phrase
+      const final = n === count - 1;
+      const stress = wordStart && n % 2 === 0;
+      this.consonant(b[0], t, v, muffle, { shape, loud, hold });
+      shape(vowel);
+      loud((stress ? 1 : 0.7) * power);
+      // up on the stresses, sagging through the phrase, then a big finish
+      const drift = asks ? 0.95 + 0.25 * k : 1.2 - 0.3 * k;
+      tune(drift * (stress ? rand(1.2, 1.45) : rand(0.88, 1.05)) * (shouts ? 1.15 : 1), 0.022);
+      hold(rand(0.07, 0.1) * (stress ? 1.35 : 1));
+      if (final) {
+        tune(asks ? 1.7 : shouts ? 1.5 : 0.72, 0.05);
+        hold(0.14);
+        if (shouts) {
+          tune(0.95, 0.05);
+          hold(0.08);
+        }
+      }
+      wordStart = false;
+      n++;
+    }
+    loud(0, 0.03);
+    for (const s of sources) {
+      s.start(at);
+      s.stop(t + 0.25);
     }
     return voice;
   }
 
-  private syllable(at: number, dur: number, vol: number, f: number, formants: [number, number], consonant: boolean, out: AudioNode) {
-    const osc = this.ctx.createOscillator();
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(f * 1.06, at);
-    osc.frequency.linearRampToValueAtTime(f * 0.94, at + dur);
-    const env = this.envelope(at, dur, vol, 0.018, out);
-    formants.forEach((hz, i) => {
-      const filt = this.ctx.createBiquadFilter();
-      filt.type = 'bandpass';
-      filt.Q.value = 5;
-      // the mouth opens into the vowel: "wah"
-      filt.frequency.setValueAtTime(hz * 0.65, at);
-      filt.frequency.linearRampToValueAtTime(hz, at + dur * 0.4);
-      const g = this.ctx.createGain();
-      g.gain.value = i === 0 ? 1 : 0.5;
-      osc.connect(filt).connect(g).connect(env);
-    });
-    if (consonant) this.noise(at, 0.025, vol * 0.1, { type: 'bandpass', freq: rand(1500, 3200), q: 1.5, out });
-    osc.start(at);
-    osc.stop(at + dur + 0.01);
+  /** Close or narrow the mouth before a vowel, by the kind of consonant. */
+  private consonant(
+    c: string,
+    at: number,
+    v: Voice,
+    out: AudioNode,
+    mouth: { shape: (m: string, quick?: number) => void; loud: (level: number, quick?: number) => void; hold: (dur: number) => void },
+  ) {
+    if (/[bdgptkcq]/.test(c)) {
+      // stop: silence, then a pop
+      mouth.loud(0, 0.006);
+      mouth.shape('m', 0.008);
+      mouth.hold(0.038);
+      this.noise(at + 0.036 / v.speed, 0.022, 0.1, { type: 'bandpass', freq: (/[tdkc]/.test(c) ? 2600 : 900) * v.size, q: 1.2, out });
+    } else if (/[sfhvzxj]/.test(c)) {
+      mouth.loud(0.1, 0.01);
+      this.noise(at, 0.065, 0.07, { type: 'bandpass', freq: (/[szxj]/.test(c) ? 3400 : 1500) * v.size, q: 1, attack: 0.02, out });
+      mouth.hold(0.045);
+    } else if (/[mnlrw]/.test(c)) {
+      // hummed or liquid: never stops sounding
+      mouth.shape(/[mn]/.test(c) ? 'm' : 'u', 0.012);
+      mouth.loud(0.4, 0.012);
+      mouth.hold(0.05);
+    }
   }
 
   // ---- building blocks ----------------------------------------------------
@@ -329,6 +460,7 @@ class SfxPlayer {
 
   toggle() {
     this.enabled = !this.enabled;
+    if (!this.enabled) this.hush();
     try {
       localStorage.setItem(STORAGE_KEY, this.enabled ? 'on' : 'off');
     } catch {
@@ -339,13 +471,16 @@ class SfxPlayer {
     this.play((s, t) => s.beep(t));
   }
 
-  /** Mumble a line of dialog, cutting off whoever was speaking. */
-  speak(text: string, pitch: number) {
+  /** Voice a line of dialog as the player prefers, cutting off whoever was speaking. */
+  speak(text: string, voice: Voice) {
     this.hush();
-    this.play((s, t) => (this.voice = s.talk(t, text, pitch)));
+    if (!this.enabled) return;
+    if (getDialogVoice() === 'speech' && say(text, voice)) return;
+    this.play((s, t) => (this.voice = s.talk(t, text, voice)));
   }
 
   hush() {
+    stopSaying();
     if (this.voice) this.voice.gain.setTargetAtTime(0, this.voice.context.currentTime, 0.015);
     this.voice = null;
   }

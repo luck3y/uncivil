@@ -23,11 +23,12 @@ import {
 } from '../engine/rules';
 import { otherSide, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type Unit, type UnitType } from '../engine/types';
 import { music } from '../audio/music';
-import { sfx } from '../audio/sfx';
+import { sfx, type Voice } from '../audio/sfx';
 import { BULL_RUN } from '../scenario/bullrun';
 import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { makePortrait } from '../ui/portraits';
+import { getDialogVoice, setDialogVoice } from '../ui/settings';
 import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeButton, panel, type Button } from '../ui/widgets';
 import type { PlayMode } from './TitleScene';
@@ -79,6 +80,8 @@ export class BattleScene extends Phaser.Scene {
   private dialogLayer!: Phaser.GameObjects.Container;
   private dialogResolve: (() => void) | null = null;
   private dialogQueue: DialogLine[] = [];
+  private dialogLine: DialogLine | null = null;
+  private voiceLabel: Phaser.GameObjects.Text | null = null;
 
   constructor() {
     super('battle');
@@ -98,6 +101,8 @@ export class BattleScene extends Phaser.Scene {
     this.endWarning = [];
     this.dialogQueue = [];
     this.dialogResolve = null;
+    this.dialogLine = null;
+    this.voiceLabel = null;
   }
 
   create() {
@@ -131,6 +136,7 @@ export class BattleScene extends Phaser.Scene {
       sfx.play((s, t) => s.beep(t)); // the on-screen button beeps by itself
       this.tryEndTurn();
     });
+    this.input.keyboard?.on('keydown-V', () => this.toggleDialogVoice());
     this.input.keyboard?.on('keydown-SPACE', () => this.advanceDialog());
     this.input.keyboard?.on('keydown-ENTER', () => this.advanceDialog());
 
@@ -823,6 +829,8 @@ export class BattleScene extends Phaser.Scene {
   private showNextLine() {
     const line = this.dialogQueue.shift();
     this.dialogLayer.removeAll(true);
+    this.dialogLine = line ?? null;
+    this.voiceLabel = null;
     if (!line) {
       sfx.hush();
       this.dialogLayer.setVisible(false);
@@ -837,7 +845,7 @@ export class BattleScene extends Phaser.Scene {
       title: '',
       side: 'neutral' as const,
     };
-    sfx.speak(line.text, this.voicePitch(line.speaker));
+    sfx.speak(line.text, this.voiceOf(line.speaker));
     const mapW = this.state.scenario.width * TILE;
     const w = mapW - 24;
     const h = 150;
@@ -862,15 +870,35 @@ export class BattleScene extends Phaser.Scene {
     this.dialogLayer.add(
       this.add.text(x + w - 14, y + h - 12, 'click or Space ▸', { fontFamily: FONT, fontSize: '12px', color: '#6b5d42' }).setOrigin(1, 1),
     );
+    this.voiceLabel = this.add
+      .text(x + 150, y + h - 12, this.voiceLabelText(), { fontFamily: FONT, fontSize: '12px', color: '#6b5d42' })
+      .setOrigin(0, 1)
+      .setInteractive({ useHandCursor: true })
+      .on('pointerdown', () => this.toggleDialogVoice());
+    this.dialogLayer.add(this.voiceLabel);
     this.dialogLayer.setVisible(true);
   }
 
-  /** Each character keeps one voice; golden-ratio steps keep neighbours in the cast apart. */
-  private voicePitch(speaker: string): number {
+  /** Each character keeps one voice; irrational steps keep neighbours in the cast apart. */
+  private voiceOf(speaker: string): Voice {
     const cast = this.state.scenario.characters;
     const i = cast.findIndex((c) => c.id === speaker);
-    if (i < 0 || cast[i].side === 'neutral') return 92; // deep narrator
-    return 105 + 95 * ((i * 0.618) % 1);
+    if (i < 0 || cast[i].side === 'neutral') return { pitch: 84, size: 0.88, speed: 0.85, rough: 0.15, seed: 0 }; // deep, unhurried narrator
+    const a = (i * 0.618) % 1;
+    const b = (i * 0.414 + 0.3) % 1;
+    const c = (i * 0.732 + 0.6) % 1;
+    return { pitch: 88 * 2 ** (1.2 * a), size: 0.88 + 0.18 * a + 0.12 * b, speed: 0.95 + 0.3 * c, rough: 0.6 * b, seed: i };
+  }
+
+  /** Switch between mumbling and speech, repeating the current line in the new voice. */
+  private toggleDialogVoice() {
+    setDialogVoice(getDialogVoice() === 'speech' ? 'mumble' : 'speech');
+    this.voiceLabel?.setText(this.voiceLabelText());
+    if (this.dialogResolve && this.dialogLine) sfx.speak(this.dialogLine.text, this.voiceOf(this.dialogLine.speaker));
+  }
+
+  private voiceLabelText() {
+    return `Voices: ${getDialogVoice() === 'speech' ? 'speech' : 'mumbling'} (V to change)`;
   }
 
   private advanceDialog() {
