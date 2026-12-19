@@ -3,8 +3,8 @@
 A browser-based, turn-based tactics game in the spirit of the classic handheld
 war games, set in the American Civil War. Learn the basics at **Fort Sumter**, then
 fight **First Bull Run** (July 1861), **Shiloh** (April 1862), **Antietam**
-(September 1862), **Chancellorsville** (May 1863), **Gettysburg** (July 1863) and
-**Chickamauga** (September 1863), one at a time or as a campaign. Play either side against the computer, play two players on one
+(September 1862), **Chancellorsville** (May 1863), **Gettysburg** (July 1863),
+**Chickamauga** (September 1863) and **Chattanooga** (November 1863), one at a time or as a campaign. Play either side against the computer, play two players on one
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
@@ -179,6 +179,12 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 - **Union** wins by holding Snodgrass Hill through turn 14, or by breaking the Confederate army (below 17%).
 - Union reinforcements arrive on turns 2 to 6, and Granger's two brigades on turn 11. Confederates arrive every turn from 2 to 9.
 
+### Chattanooga victory conditions
+
+- **Union** wins by capturing Bragg's headquarters, or by breaking the Confederate army (below 15%).
+- **Confederates** win by holding the headquarters through turn 14, or by breaking the Union army (below 30%).
+- Union reinforcements arrive on turns 2, 3, 4, 5, 7 and 8; Confederate on turns 2, 3, 6, 7 and 8.
+
 ## Music
 
 Background music is synthesized live with the Web Audio API, so there are no audio files.
@@ -267,5 +273,6 @@ at roughly **45% Union / 55% Confederate**, averaging about 10 turns. Shiloh cam
 at 44% Union / 56% Confederate over 160 games, averaging about 11 turns. Antietam
 came out at 57% Union / 43% Confederate over 70 games, Chancellorsville at
 56% Union / 44% Confederate over 80, Gettysburg at 48% Union / 52% Confederate over 50,
-and Chickamauga at 48% Union / 52% Confederate over 60. Treat that as a smoke test for big imbalances only. The AI is simple, and the numbers react
+Chickamauga at 48% Union / 52% Confederate over 60, and Chattanooga at 58% Union /
+42% Confederate over 60. Treat that as a smoke test for big imbalances only. The AI is simple, and the numbers react
 strongly to small changes in how the AI behaves.

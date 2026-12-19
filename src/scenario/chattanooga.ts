@@ -1,0 +1,318 @@
+// Battles for Chattanooga, November 23-25, 1863
+//
+// One tile is very roughly half a mile; one unit is a brigade or a group of
+// batteries, and only about half of the brigades present are shown. North is up:
+// Chattanooga is in the northwest in a bend of the Tennessee, Lookout Mountain is
+// in the southwest, and Missionary Ridge runs down the east side of the map.
+// Bragg's headquarters sits on the crest. Here the Union attacks, and the clock
+// is on the Confederate side.
+//
+// Dialog is dramatized. Willich's "At Hell, I expect" and Granger's "all hell
+// can't stop them" are as they were remembered afterwards.
+//
+// Map legend:  .=fields  ==road  #=railroad  f=woods  h=hill  w=Tennessee River
+//              ~=creek  F=ford  B=bridge  s=breastworks  o=Cravens house
+//              t=Chattanooga  *=Bragg's headquarters
+
+import type { GameState, Scenario, Side } from '../engine/types';
+import { CHATTANOOGA_HISTORY } from './chattanoogaHistory';
+
+const unit = (s: GameState, id: string) => s.units.find((u) => u.id === id);
+const side = (s: GameState, sd: Side) => s.units.filter((u) => u.side === sd);
+const left = (s: GameState, sd: Side) => side(s, sd).reduce((a, u) => a + u.hp, 0) / s.fielded[sd];
+
+export const CHATTANOOGA: Scenario = {
+  id: 'chattanooga-1863',
+  title: 'Chattanooga',
+  date: 'November 23-25, 1863',
+  blurb:
+    'For two months a Union army has been starving in Chattanooga, with Bragg looking down on it from the heights. ' +
+    'Now Grant is here, and Sherman, and Hooker. It is time to break out, straight up a mountain if need be.',
+  history: CHATTANOOGA_HISTORY,
+  terrainNames: { river: 'Creek', lane: 'Breastworks', objective: "Bragg's headquarters" },
+  width: 22,
+  height: 15,
+  map: [
+    'f.fwwwwwwwwww..hf.~f.f',
+    'f.wwwwwwwwww...hh.~.f.',
+    '.fwwwwf....f...ss.~~f.',
+    'fww.tt#########hh##B##',
+    'fww.tt=..f...f..hf.~~f',
+    'ffw..t==..f..f..h..f~~',
+    '.fww...===h..f.fh.f..f',
+    'f..ww....=======*===..',
+    'fh.www..f...f..hh.=f.f',
+    'wwwwww~..f....f.h.=.f.',
+    'f~ho.f~..f..f...h.=f.f',
+    '.Fhh==F====.f...h.=.f.',
+    'fFhhhf~~f.=...f.hf=.f.',
+    '.Ffhhf.~.f====.fh.=.ff',
+    'f~fhhf.~~f..f======.f.',
+  ],
+  labels: [
+    { text: 'Tennessee River', x: 7, y: 1 },
+    { text: 'Chattanooga', x: 4, y: 3 },
+    { text: 'Billy Goat Hill', x: 14.6, y: 0 },
+    { text: 'Tunnel Hill', x: 16, y: 2 },
+    { text: 'Orchard Knob', x: 10, y: 6 },
+    { text: 'Missionary Ridge', x: 16, y: 5 },
+    { text: "Bragg's headquarters", x: 16, y: 7 },
+    { text: 'Cravens house', x: 3, y: 10 },
+    { text: 'Lookout Mountain', x: 3, y: 12 },
+    { text: 'Chattanooga Creek', x: 7, y: 12 },
+    { text: 'Rossville Gap', x: 16, y: 14 },
+  ],
+  firstSide: 'union',
+  turnLimit: 14,
+  turnLimitWinner: 'confederate',
+  routThreshold: { union: 0.3, confederate: 0.15 },
+  objectives: [{ id: 'bragghq', name: "Bragg's headquarters", x: 16, y: 7, owner: 'confederate', capturedBy: 'union' }],
+
+  units: [
+    // ---- Union: Thomas's Army of the Cumberland ----
+    { id: 'u_beatty', side: 'union', type: 'infantry', name: '3rd Brigade (S. Beatty)', leader: 'Brig. Gen. Samuel Beatty', x: 8, y: 4, hp: 81, order: { kind: 'defend', x: 10, y: 4, radius: 2, untilTurn: 7 } },
+    { id: 'u_willich', side: 'union', type: 'infantry', name: '1st Brigade (Willich)', leader: 'Brig. Gen. August Willich', x: 8, y: 5, hp: 90, order: { kind: 'defend', x: 10, y: 5, radius: 2, untilTurn: 7 } },
+    { id: 'u_hazen', side: 'union', type: 'infantry', name: '2nd Brigade (Hazen)', leader: 'Brig. Gen. William Hazen', x: 8, y: 6, hp: 90, order: { kind: 'defend', x: 10, y: 6, radius: 2, untilTurn: 7 } },
+    { id: 'u_harker', side: 'union', type: 'infantry', name: '3rd Brigade (Harker)', leader: 'Col. Charles Harker', x: 8, y: 7, hp: 90, order: { kind: 'defend', x: 9, y: 7, radius: 2, untilTurn: 7 } },
+    { id: 'u_wagner', side: 'union', type: 'infantry', name: '2nd Brigade (Wagner)', leader: 'Brig. Gen. George Wagner', x: 7, y: 6, hp: 90, order: { kind: 'defend', x: 9, y: 8, radius: 2, untilTurn: 7 } },
+    { id: 'u_fsherman', side: 'union', type: 'infantry', name: '1st Brigade (F. Sherman)', leader: 'Col. Francis T. Sherman', x: 8, y: 8, hp: 90, order: { kind: 'defend', x: 9, y: 9, radius: 2, untilTurn: 7 } },
+    { id: 'u_bridges', side: 'union', type: 'artillery', name: 'Orchard Knob Guns', leader: 'Capt. Lyman Bridges', x: 7, y: 5, hp: 90 },
+    { id: 'u_buschbeck', side: 'union', type: 'infantry', name: 'Howard\'s Men (Buschbeck)', leader: 'Col. Adolphus Buschbeck', x: 9, y: 3, hp: 81 },
+
+    // ---- Confederate: in the valley and on Lookout Mountain ----
+    { id: 'c_pickets', side: 'confederate', type: 'infantry', name: 'Orchard Knob Pickets', leader: 'Lt. Col. William Butler', x: 10, y: 6, hp: 50, order: { kind: 'defend', x: 15, y: 6, radius: 1 } },
+    { id: 'c_walthall', side: 'confederate', type: 'infantry', name: "Walthall's Mississippians", leader: 'Brig. Gen. Edward Walthall', x: 2, y: 11, hp: 88, order: { kind: 'defend', x: 3, y: 11, radius: 1, untilTurn: 7 } },
+    { id: 'c_moore', side: 'confederate', type: 'infantry', name: "Moore's Alabamians", leader: 'Brig. Gen. John C. Moore', x: 3, y: 12, hp: 88, order: { kind: 'defend', x: 4, y: 11, radius: 1, untilTurn: 8 } },
+    { id: 'c_pettus', side: 'confederate', type: 'infantry', name: "Pettus's Alabamians", leader: 'Brig. Gen. Edmund Pettus', x: 4, y: 13, hp: 100, order: { kind: 'defend', x: 4, y: 12, radius: 1, untilTurn: 8 } },
+    // ---- Confederate: on Missionary Ridge, from north to south ----
+    { id: 'c_jackson', side: 'confederate', type: 'infantry', name: "Jackson's Brigade", leader: 'Brig. Gen. John K. Jackson', x: 16, y: 4, hp: 100, order: { kind: 'defend', x: 16, y: 4, radius: 1 } },
+    { id: 'c_manigault', side: 'confederate', type: 'infantry', name: "Manigault's Brigade", leader: 'Brig. Gen. Arthur Manigault', x: 16, y: 5, hp: 100, order: { kind: 'defend', x: 16, y: 5, radius: 1 } },
+    { id: 'c_deas', side: 'confederate', type: 'infantry', name: "Deas's Alabamians", leader: 'Brig. Gen. Zachariah Deas', x: 16, y: 6, hp: 100, order: { kind: 'defend', x: 16, y: 6, radius: 1 } },
+    { id: 'c_tyler', side: 'confederate', type: 'infantry', name: "Bate's Brigade (Tyler)", leader: 'Col. R. C. Tyler', x: 16, y: 7, hp: 100, order: { kind: 'defend', x: 16, y: 7, radius: 0 } },
+    { id: 'c_finley', side: 'confederate', type: 'infantry', name: "Finley's Floridians", leader: 'Brig. Gen. Jesse Finley', x: 16, y: 8, hp: 100, order: { kind: 'defend', x: 16, y: 8, radius: 1 } },
+    { id: 'c_strahl', side: 'confederate', type: 'infantry', name: "Strahl's Tennesseans", leader: 'Brig. Gen. Otho Strahl', x: 16, y: 9, hp: 100, order: { kind: 'defend', x: 16, y: 9, radius: 1 } },
+    { id: 'c_stovall', side: 'confederate', type: 'infantry', name: "Stovall's Georgians", leader: 'Brig. Gen. Marcellus Stovall', x: 16, y: 10, hp: 100, order: { kind: 'defend', x: 16, y: 10, radius: 1 } },
+    { id: 'c_gibson', side: 'confederate', type: 'infantry', name: "Gibson's Louisianans", leader: 'Col. Randall Gibson', x: 16, y: 11, hp: 100, order: { kind: 'defend', x: 16, y: 11, radius: 2 } },
+    { id: 'c_cobb', side: 'confederate', type: 'artillery', name: "Cobb's Guns", leader: 'Capt. Robert Cobb', x: 17, y: 7, order: { kind: 'defend', x: 17, y: 7, radius: 0 } },
+  ],
+
+  reinforcements: [
+    {
+      turn: 2, side: 'union',
+      units: [
+        { id: 'u_turchin', side: 'union', type: 'infantry', name: '1st Brigade (Turchin)', leader: 'Brig. Gen. John Turchin', x: 7, y: 4, hp: 81, order: { kind: 'defend', x: 9, y: 4, radius: 2, untilTurn: 7 } },
+        { id: 'u_vanderveer', side: 'union', type: 'infantry', name: '2nd Brigade (Van Derveer)', leader: 'Col. Ferdinand Van Derveer', x: 7, y: 3, hp: 81, order: { kind: 'defend', x: 9, y: 3, radius: 2, untilTurn: 7 } },
+        { id: 'u_phelps', side: 'union', type: 'infantry', name: '3rd Brigade (Phelps)', leader: 'Col. Edward Phelps', x: 6, y: 3, hp: 81, order: { kind: 'defend', x: 8, y: 3, radius: 2, untilTurn: 7 } },
+        { id: 'u_carlin', side: 'union', type: 'infantry', name: '1st Brigade (Carlin)', leader: 'Brig. Gen. William Carlin', x: 6, y: 4, hp: 81, order: { kind: 'defend', x: 9, y: 10, radius: 2, untilTurn: 7 } },
+        { id: 'u_stoughton', side: 'union', type: 'infantry', name: '2nd Brigade (Stoughton)', leader: 'Col. William Stoughton', x: 6, y: 5, hp: 81, order: { kind: 'defend', x: 10, y: 10, radius: 2, untilTurn: 7 } },
+      ],
+    },
+    {
+      turn: 3, side: 'union',
+      units: [
+        { id: 'u_corse', side: 'union', type: 'infantry', name: '2nd Brigade (Corse)', leader: 'Brig. Gen. John Corse', x: 13, y: 0, hp: 90 },
+        { id: 'u_lightburn', side: 'union', type: 'infantry', name: '2nd Brigade (Lightburn)', leader: 'Brig. Gen. Joseph Lightburn', x: 14, y: 0, hp: 90 },
+        { id: 'u_loomis', side: 'union', type: 'infantry', name: '1st Brigade (Loomis)', leader: 'Col. John Loomis', x: 13, y: 1, hp: 90 },
+        { id: 'u_ireland', side: 'union', type: 'infantry', name: "Geary's New Yorkers (Ireland)", leader: 'Col. David Ireland', x: 0, y: 11, hp: 90 },
+        { id: 'u_cobham', side: 'union', type: 'infantry', name: "Geary's Pennsylvanians (Cobham)", leader: 'Col. George Cobham', x: 0, y: 12, hp: 81 },
+        { id: 'u_whitaker', side: 'union', type: 'infantry', name: '2nd Brigade (Whitaker)', leader: 'Brig. Gen. Walter Whitaker', x: 0, y: 13, hp: 90 },
+      ],
+    },
+    {
+      turn: 4, side: 'union',
+      units: [
+        { id: 'u_matthies', side: 'union', type: 'infantry', name: '3rd Brigade (Matthies)', leader: 'Brig. Gen. Charles Matthies', x: 13, y: 0, hp: 81 },
+        { id: 'u_raum', side: 'union', type: 'infantry', name: '2nd Brigade (Raum)', leader: 'Col. Green B. Raum', x: 12, y: 1, hp: 81 },
+      ],
+    },
+    { turn: 5, side: 'union', units: [{ id: 'u_callender', side: 'union', type: 'artillery', name: "Sherman's Guns", leader: 'Lt. Francis De Gress', x: 13, y: 0, hp: 90 }] },
+    { turn: 7, side: 'union', units: [{ id: 'u_woods', side: 'union', type: 'infantry', name: "Osterhaus's 1st Brigade (Woods)", leader: 'Brig. Gen. Charles Woods', x: 4, y: 10, hp: 90 }] },
+    { turn: 8, side: 'union', units: [{ id: 'u_williamson', side: 'union', type: 'infantry', name: "Osterhaus's 2nd Brigade (Williamson)", leader: 'Col. James Williamson', x: 4, y: 10, hp: 90 }] },
+    {
+      turn: 2, side: 'confederate',
+      units: [
+        { id: 'c_smith', side: 'confederate', type: 'infantry', name: 'Texas Brigade (Smith)', leader: 'Brig. Gen. James A. Smith', x: 18, y: 3, hp: 100, order: { kind: 'defend', x: 16, y: 2, radius: 1 } },
+        { id: 'c_swett', side: 'confederate', type: 'artillery', name: "Cleburne's Guns (Swett)", leader: 'Lt. Harvey Shannon', x: 17, y: 3, order: { kind: 'defend', x: 17, y: 2, radius: 1 } },
+        { id: 'c_govan', side: 'confederate', type: 'infantry', name: "Govan's Arkansans", leader: 'Col. Daniel Govan', x: 17, y: 4, hp: 100, order: { kind: 'defend', x: 15, y: 2, radius: 1 } },
+      ],
+    },
+    { turn: 3, side: 'confederate', units: [{ id: 'c_lowrey', side: 'confederate', type: 'infantry', name: "Lowrey's Brigade", leader: 'Brig. Gen. Mark Lowrey', x: 18, y: 3, hp: 100, order: { kind: 'defend', x: 17, y: 1, radius: 1 } }] },
+    { turn: 6, side: 'confederate', units: [{ id: 'c_maney', side: 'confederate', type: 'infantry', name: "Maney's Tennesseans", leader: 'Brig. Gen. George Maney', x: 18, y: 4, hp: 100, order: { kind: 'defend', x: 16, y: 3, radius: 1 } }] },
+    { turn: 7, side: 'confederate', units: [{ id: 'c_holtzclaw', side: 'confederate', type: 'infantry', name: "Clayton's Brigade (Holtzclaw)", leader: 'Col. James Holtzclaw', x: 16, y: 12, hp: 100, order: { kind: 'defend', x: 16, y: 13, radius: 1 } }] },
+    { turn: 8, side: 'confederate', units: [{ id: 'c_cumming', side: 'confederate', type: 'infantry', name: "Cumming's Georgians", leader: 'Brig. Gen. Alfred Cumming', x: 18, y: 6, hp: 100, order: { kind: 'defend', x: 17, y: 4, radius: 2 } }] },
+  ],
+
+  characters: [
+    { id: 'grant', name: 'Ulysses S. Grant', title: 'Maj. Gen., commanding in the West', side: 'union' },
+    { id: 'thomas', name: 'George H. Thomas', title: 'Maj. Gen., Army of the Cumberland', side: 'union', units: ['u_turchin', 'u_vanderveer', 'u_phelps', 'u_carlin', 'u_stoughton', 'u_bridges'] },
+    { id: 'sherman', name: 'William T. Sherman', title: 'Maj. Gen., Army of the Tennessee', side: 'union', units: ['u_corse', 'u_lightburn', 'u_loomis', 'u_matthies', 'u_raum', 'u_callender', 'u_buschbeck'] },
+    { id: 'hooker', name: 'Joseph Hooker', title: 'Maj. Gen., sent from the East', side: 'union', units: ['u_ireland', 'u_cobham', 'u_whitaker', 'u_woods', 'u_williamson'] },
+    { id: 'granger', name: 'Gordon Granger', title: 'Maj. Gen., Fourth Corps', side: 'union', units: ['u_beatty', 'u_willich', 'u_hazen'] },
+    { id: 'sheridan', name: 'Philip Sheridan', title: 'Maj. Gen., division commander', side: 'union', units: ['u_harker', 'u_wagner', 'u_fsherman'] },
+    { id: 'bragg', name: 'Braxton Bragg', title: 'Gen., Army of Tennessee', side: 'confederate', units: ['c_cobb', 'c_pickets', 'c_walthall', 'c_moore', 'c_pettus'] },
+    { id: 'hardee', name: 'William J. Hardee', title: 'Lt. Gen., right wing', side: 'confederate', units: ['c_jackson', 'c_maney', 'c_cumming'] },
+    { id: 'cleburne', name: 'Patrick Cleburne', title: 'Maj. Gen., division commander', side: 'confederate', units: ['c_smith', 'c_govan', 'c_lowrey', 'c_swett'] },
+    { id: 'breckinridge', name: 'John C. Breckinridge', title: 'Maj. Gen., left wing', side: 'confederate', units: ['c_manigault', 'c_deas', 'c_tyler', 'c_finley', 'c_strahl', 'c_stovall', 'c_gibson', 'c_holtzclaw'] },
+    { id: 'narrator', name: 'November 1863', title: '', side: 'neutral' },
+  ],
+
+  briefing: {
+    union: [
+      "You command Grant's army. This time you are the one who must attack, and the clock is against you.",
+      'Thomas has the center, facing the ridge. More of his men arrive on turn 2.',
+      'Sherman arrives in the north and Hooker in the southwest from turn 3. Use them to pull the enemy apart.',
+      "VICTORY: Capture Bragg's headquarters with infantry (capturing takes two or more turns), or break the Confederate army (reduce it below 15% strength).",
+      'DEFEAT: Fail to win within 14 turns, or fall below 30% strength.',
+    ],
+    confederate: [
+      "You command Bragg's army, on top of Missionary Ridge. The enemy has to come up to you.",
+      'Cleburne arrives in the north from turn 2. He must hold Tunnel Hill against Sherman.',
+      'Lookout Mountain is lightly held. Slow Hooker down there, then bring the men back to the ridge.',
+      "VICTORY: Hold Bragg's headquarters for 14 turns, or break the Union army (reduce it below 30% strength).",
+      'DEFEAT: Lose the headquarters, or fall below 15% strength.',
+      'Your line is long and thin, with few men to spare behind it.',
+    ],
+  },
+
+  events: [
+    {
+      id: 'intro',
+      trigger: 'start',
+      when: () => true,
+      lines: [
+        { speaker: 'narrator', text: 'November 23, outside Chattanooga. Bragg\'s men watch thousands of Union soldiers form up in perfect lines, and think it is a parade.' },
+        { speaker: 'grant', text: 'General Thomas, find out whether the enemy is still there.' },
+        { speaker: 'thomas', text: 'Take that little hill, Orchard Knob.' },
+        { speaker: 'breckinridge', text: 'A fine review, gentlemen. Wait. They are not stopping!' },
+      ],
+    },
+    {
+      id: 'above_clouds',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 4,
+      lines: [
+        { speaker: 'hooker', text: 'I was told only to make a show against the mountain. I mean to take it.' },
+        { speaker: 'narrator', text: 'Fog hides Lookout Mountain. Down in the valley men see only flashes above the mist. It will be called the Battle Above the Clouds.' },
+      ],
+    },
+    {
+      id: 'wrong_hill',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 6,
+      lines: [
+        { speaker: 'sherman', text: 'We have the north end of the ridge, and hardly lost a man.' },
+        { speaker: 'narrator', text: 'He does not. The map was wrong. There is a deep ravine in front of him, and Cleburne is on the other side of it.' },
+        { speaker: 'sherman', text: 'Then whose hill is that?' },
+      ],
+    },
+    {
+      id: 'eclipse',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 6,
+      lines: [
+        { speaker: 'narrator', text: 'In the night the moon goes dark in an eclipse. Soldiers on both sides call it a bad sign, each for the other army.' },
+        { speaker: 'hardee', text: 'Our line is too thin, General. We should fall back behind the creek while we can.' },
+        { speaker: 'breckinridge', text: 'If we cannot fight here, we cannot fight anywhere.' },
+        { speaker: 'bragg', text: 'We stay.' },
+      ],
+    },
+    {
+      id: 'tunnel_hill',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 8,
+      lines: [
+        { speaker: 'cleburne', text: "Four thousand of us, and Sherman's whole army. If you run out of cartridges, boys, roll rocks on them." },
+      ],
+    },
+    {
+      id: 'grant_waits',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 11,
+      lines: [
+        { speaker: 'grant', text: 'Sherman is having a hard time. We ought to go and help him.' },
+        { speaker: 'thomas', text: 'I would rather wait until Hooker is on their flank.' },
+        { speaker: 'grant', text: 'Order them to take the rifle pits at the foot of the ridge. Only the rifle pits.' },
+      ],
+    },
+    {
+      id: 'up_the_ridge',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 12,
+      lines: [
+        { speaker: 'narrator', text: 'Six guns fire the signal. The men take the rifle pits, and find that they cannot stay there under fire from the crest. So they go up.' },
+        { speaker: 'grant', text: 'Thomas, who ordered those men up the ridge?' },
+        { speaker: 'thomas', text: 'I do not know. I did not.' },
+        { speaker: 'granger', text: "When those fellows get started, all hell can't stop them." },
+        { speaker: 'sheridan', text: "Here's to you, General Bragg! Forward! Remember Chickamauga!" },
+      ],
+    },
+    {
+      id: 'bragg_shocked',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 12,
+      lines: [
+        { speaker: 'bragg', text: 'Here is your commander! Stand, men! Stand!' },
+        { speaker: 'narrator', text: 'Nobody listens to him. The guns on the crest cannot point down steeply enough to hit the men below.' },
+      ],
+    },
+    {
+      id: 'lookout_won',
+      trigger: 'afterAction',
+      when: (s) => s.turn >= 4 && s.turn < 10 && !unit(s, 'c_walthall') && !unit(s, 'c_moore'),
+      lines: [
+        { speaker: 'hooker', text: 'Lookout Mountain is ours! Send a flag up to the top, where everybody can see it.' },
+      ],
+    },
+    {
+      id: 'hq_taken',
+      trigger: 'afterAction',
+      when: (_s, ctx) => ctx?.kind === 'capture',
+      lines: [
+        { speaker: 'sheridan', text: 'We are on top of the ridge! Turn those guns around!' },
+        { speaker: 'bragg', text: 'My horse. Quickly.' },
+      ],
+    },
+    {
+      id: 'union_wavering',
+      trigger: 'afterAction',
+      when: (s) => s.turn > 4 && left(s, 'union') < 0.55,
+      lines: [
+        { speaker: 'sherman', text: 'They roll shells down the hill with lighted fuses. My men cannot get any farther.' },
+        { speaker: 'grant', text: 'Keep at it. He cannot be strong everywhere.' },
+      ],
+    },
+    {
+      id: 'confed_wavering',
+      trigger: 'afterAction',
+      when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
+      lines: [
+        { speaker: 'hardee', text: 'There is nothing left behind our line, General. Nothing.' },
+        { speaker: 'cleburne', text: 'We will hold our end of it.' },
+      ],
+    },
+  ],
+
+  edge: {
+    union: {
+      text: 'You beat Bragg at Chickamauga, so the army in Chattanooga is stronger: Hecker\'s brigade joins the attack from the start.',
+      unit: { id: 'u_hecker', side: 'union', type: 'infantry', name: "Schurz's Brigade (Hecker)", leader: 'Col. Friedrich Hecker', x: 8, y: 3, order: { kind: 'defend', x: 10, y: 7, radius: 2, untilTurn: 7 } },
+    },
+    confederate: {
+      text: 'After your win at Chickamauga, Bragg keeps more men here: Johnson\'s brigade does not leave for Knoxville with Longstreet.',
+      unit: { id: 'c_bjohnson', side: 'confederate', type: 'infantry', name: "Johnson's Tennesseans (Fulton)", leader: 'Col. John Fulton', x: 17, y: 8, hp: 100, order: { kind: 'defend', x: 17, y: 8, radius: 1 } },
+    },
+  },
+
+  outro: {
+    union: [
+      { speaker: 'sheridan', text: 'Over the top, and down the other side after them!' },
+      { speaker: 'grant', text: 'I never saw anything like it.' },
+      { speaker: 'narrator', text: 'In history the center of the ridge was stormed by soldiers who had only been told to take the bottom of it. Bragg resigned, Grant was soon given command of all the armies, and the road to Atlanta lay open.' },
+    ],
+    confederate: [
+      { speaker: 'bragg', text: 'They are going back down. They are going back to starve.' },
+      { speaker: 'cleburne', text: "They will try again, sir. That is Grant down there." },
+      { speaker: 'narrator', text: 'You changed history. In fact the ridge fell in about an hour. Only Cleburne held his ground all day, and then he covered the retreat of a beaten army.' },
+    ],
+  },
+};

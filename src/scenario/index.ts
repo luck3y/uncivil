@@ -5,6 +5,7 @@ import type { Scenario, Side } from '../engine/types';
 import { ANTIETAM } from './antietam';
 import { BULL_RUN } from './bullrun';
 import { CHANCELLORSVILLE } from './chancellorsville';
+import { CHATTANOOGA } from './chattanooga';
 import { CHICKAMAUGA } from './chickamauga';
 import { GETTYSBURG } from './gettysburg';
 import { SHILOH } from './shiloh';
@@ -13,11 +14,10 @@ import { SUMTER } from './sumter';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, CHANCELLORSVILLE, GETTYSBURG, CHICKAMAUGA];
+export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, CHANCELLORSVILLE, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [
-  { title: 'Chattanooga', date: 'November 1863' },
   { title: 'Five Forks', date: 'April 1865' },
 ];
 
@@ -60,5 +60,11 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "Lee is back in Virginia, and Vicksburg has fallen to Grant. Now William Rosecrans has slipped Braxton Bragg's army out of Chattanooga, the railroad gateway to Georgia, with hardly a shot. He thinks that Bragg is running away. He has spread his own army over forty miles of mountains to catch him.",
     confederate:
       "Lee is back in Virginia, and Vicksburg is lost, and with it the whole Mississippi. Bragg has had to give up Chattanooga too. But he is not running. He is waiting in the Georgia woods with fresh troops from everywhere, and Longstreet is on his way from Virginia over sixteen different railroads.",
+  },
+  [CHATTANOOGA.id]: {
+    union:
+      "The army is shut up in Chattanooga. Horses die by the thousand, and soldiers steal the corn that is meant for them. Then Grant arrives, with Sherman's men from Vicksburg and Hooker's from Virginia, and opens a new supply line that the soldiers call the Cracker Line. Now he wants Bragg off those hills.",
+    confederate:
+      "From Missionary Ridge and Lookout Mountain you look down on a trapped and hungry Union army. But Bragg's generals have asked President Davis to remove him, and Davis has refused. Longstreet has been sent away to Knoxville with a quarter of the army. And now Grant is in Chattanooga.",
   },
 };
