@@ -1,8 +1,8 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { getVolume, setVolume, type VolumeKind } from './settings';
-import { FONT, INK } from './theme';
+import { DIALOG_SECONDS, getAutoDialog, getDialogSeconds, getVolume, setAutoDialog, setDialogSeconds, setVolume, type VolumeKind } from './settings';
+import { FONT, INK, PAPER, PAPER_DARK } from './theme';
 import { makeSlider, panel } from './widgets';
 
 const BTN_W = 118;
@@ -43,28 +43,29 @@ function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: string | n
 }
 
 /**
- * "Volume", "Sounds" (S key) and "Music" (M key) buttons, side by side with the
+ * "Options", "Sounds" (S key) and "Music" (M key) buttons, side by side with the
  * music button at x, plus a caption that briefly names each tune as it starts.
- * `sampleSpeech` lets the player hear a new speech volume.
+ * `sampleSpeech` lets the player hear a new speech volume. Returns whether the
+ * options panel is open.
  * Cleans up its listener when the scene shuts down.
  */
-export function addAudioControls(scene: Phaser.Scene, x: number, y: number, captionX: number, captionY: number, sampleSpeech: () => void) {
-  let volume: ReturnType<typeof openVolume> | null = null;
-  const closeVolume = () => {
-    volume?.layer.destroy();
-    volume = null;
+export function addAudioControls(scene: Phaser.Scene, x: number, y: number, captionX: number, captionY: number, sampleSpeech: () => void): () => boolean {
+  let options: ReturnType<typeof openOptions> | null = null;
+  const closeOptions = () => {
+    options?.layer.destroy();
+    options = null;
   };
   const drawSounds = addToggle(scene, x - BTN_W - 8, y, 'S', () => (sfx.isEnabled ? 'Sounds: on' : 'Sounds: off'), () => {
     sfx.toggle();
-    volume?.refresh();
+    options?.refresh();
   });
   const draw = addToggle(scene, x, y, 'M', () => (music.isEnabled ? '♪ Music: on' : '♪ Music: off'), () => music.toggle());
-  addToggle(scene, x - 2 * (BTN_W + 8), y, null, () => 'Volume', () => {
-    if (volume) return closeVolume();
-    volume = openVolume(scene, x + BTN_W, y + BTN_H + 8, sampleSpeech, drawSounds);
+  addToggle(scene, x - 2 * (BTN_W + 8), y, null, () => 'Options', () => {
+    if (options) return closeOptions();
+    options = openOptions(scene, x + BTN_W, y + BTN_H + 8, sampleSpeech, drawSounds);
   });
-  // a click anywhere else closes the sliders
-  scene.input.on('pointerdown', closeVolume);
+  // a click anywhere else closes the panel
+  scene.input.on('pointerdown', closeOptions);
   // Browsers only allow audio after a user gesture.
   scene.input.on('pointerdown', () => music.unlock());
   scene.input.keyboard?.on('keydown', () => music.unlock());
@@ -76,7 +77,7 @@ export function addAudioControls(scene: Phaser.Scene, x: number, y: number, capt
     .setAlpha(0);
   const show = (title: string | null) => {
     draw();
-    volume?.refresh();
+    options?.refresh();
     if (!title) return;
     caption.setText(`♪ ${title}`).setAlpha(0);
     scene.tweens.killTweensOf(caption);
@@ -84,12 +85,15 @@ export function addAudioControls(scene: Phaser.Scene, x: number, y: number, capt
   };
   const off = music.onChange(show);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, off);
+  return () => options !== null;
 }
 
-/** The volume sliders, with their top right corner at (right, y). */
-function openVolume(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, drawSounds: () => void) {
-  const w = 284;
-  const h = 142;
+/** The options panel: volume sliders and auto dialog, with its top right corner at (right, y). */
+function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, drawSounds: () => void) {
+  const w = 310;
+  const h = 232;
+  const sliderX = 126;
+  const sliderW = 118;
   const x = right - w;
   const layer = scene.add.container(0, 0).setDepth(DEPTH + 10);
   const backing = scene.add.rectangle(x, y, w, h, 0x000000, 0).setOrigin(0).setInteractive();
@@ -102,11 +106,14 @@ function openVolume(scene: Phaser.Scene, right: number, y: number, sampleSpeech:
     ['sfx', 'Sounds', () => sfx.play((s, t) => s.strike(t, 'infantry', 0.5))],
     ['speech', 'Speech', sampleSpeech],
   ];
+  const rowY = (i: number) => y + 31 + i * 40 + (i > 2 ? 10 : 0); // a gap before the dialog options
+  const label = (cy: number, text: string) => scene.add.text(x + 16, cy, text, { fontFamily: FONT, fontSize: '15px', color: INK, fontStyle: 'bold' }).setOrigin(0, 0.5);
+  const valueText = (cy: number) => scene.add.text(right - 16, cy, '', { fontFamily: FONT, fontSize: '14px', color: INK }).setOrigin(1, 0.5);
   const redraws = rows.map(([kind, name, sample], i) => {
-    const cy = y + 31 + i * 40;
-    const percent = scene.add.text(right - 16, cy, '', { fontFamily: FONT, fontSize: '14px', color: INK }).setOrigin(1, 0.5);
+    const cy = rowY(i);
+    const percent = valueText(cy);
     const write = () => percent.setText(isOn(kind) ? `${Math.round(getVolume(kind) * 100)}%` : 'off');
-    const slider = makeSlider(scene, x + 84, cy, 128, {
+    const slider = makeSlider(scene, x + sliderX, cy, sliderW, {
       get: () => getVolume(kind),
       set: (v) => {
         setVolume(kind, v);
@@ -124,7 +131,7 @@ function openVolume(scene: Phaser.Scene, right: number, y: number, sampleSpeech:
       dimmed: () => !isOn(kind),
       onRelease: sample,
     });
-    layer.add([scene.add.text(x + 16, cy, name, { fontFamily: FONT, fontSize: '15px', color: INK, fontStyle: 'bold' }).setOrigin(0, 0.5), percent, slider]);
+    layer.add([label(cy, name), percent, slider]);
     write();
     return () => {
       slider.refresh();
@@ -132,5 +139,43 @@ function openVolume(scene: Phaser.Scene, right: number, y: number, sampleSpeech:
     };
   });
   const refresh = () => redraws.forEach((r) => r());
+
+  layer.add(scene.add.rectangle(x + 14, y + 133, w - 28, 1, 0x8b7d5a).setOrigin(0));
+  const seconds = valueText(rowY(4));
+  const writeSeconds = () => seconds.setText(`${getDialogSeconds()}s`);
+  const range = DIALOG_SECONDS.max - DIALOG_SECONDS.min;
+  const speed = makeSlider(scene, x + sliderX, rowY(4), sliderW, {
+    get: () => (getDialogSeconds() - DIALOG_SECONDS.min) / range,
+    set: (v) => {
+      setDialogSeconds(DIALOG_SECONDS.min + v * range);
+      writeSeconds();
+    },
+    dimmed: () => !getAutoDialog(),
+  });
+  writeSeconds();
+
+  const auto = valueText(rowY(3));
+  const pill = scene.add.graphics();
+  const drawAuto = () => {
+    const on = getAutoDialog();
+    const px = x + sliderX;
+    const py = rowY(3);
+    pill.clear();
+    pill.fillStyle(on ? 0x2f4e8c : PAPER_DARK, 1).fillRoundedRect(px, py - 10, 42, 20, 10);
+    pill.lineStyle(1.5, 0x2b2419, 1).strokeRoundedRect(px, py - 10, 42, 20, 10);
+    pill.fillStyle(PAPER, 1).fillCircle(px + (on ? 32 : 10), py, 8);
+    pill.lineStyle(1.5, 0x2b2419, 1).strokeCircle(px + (on ? 32 : 10), py, 8);
+    auto.setText(on ? 'on' : 'off');
+  };
+  drawAuto();
+  const zone = scene.add.zone(x + w / 2, rowY(3), w - 20, 30).setInteractive({ useHandCursor: true });
+  zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+    ev.stopPropagation();
+    sfx.play((s, t) => s.beep(t));
+    setAutoDialog(!getAutoDialog());
+    drawAuto();
+    speed.refresh();
+  });
+  layer.add([label(rowY(3), 'Auto dialog'), pill, auto, zone, label(rowY(4), 'Dialog speed'), seconds, speed]);
   return { layer, refresh };
 }

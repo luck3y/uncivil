@@ -73,6 +73,43 @@ export function setVolume(kind: VolumeKind, v: number) {
   }
 }
 
+/** Auto dialog: lines advance by themselves after `dialogSeconds`. */
+export const DIALOG_SECONDS = { min: 3, max: 7 };
+const AUTO_KEY = 'uncivil.autoDialog';
+const SECONDS_KEY = 'uncivil.dialogSeconds';
+let autoDialog = false;
+let dialogSeconds = 4;
+
+try {
+  autoDialog = localStorage.getItem(AUTO_KEY) === 'on';
+  const v = parseFloat(localStorage.getItem(SECONDS_KEY) ?? '');
+  if (v >= DIALOG_SECONDS.min && v <= DIALOG_SECONDS.max) dialogSeconds = v;
+} catch {
+  /* storage unavailable: keep defaults */
+}
+
+export const getAutoDialog = (): boolean => autoDialog;
+export const getDialogSeconds = (): number => dialogSeconds;
+
+export function setAutoDialog(on: boolean) {
+  autoDialog = on;
+  try {
+    localStorage.setItem(AUTO_KEY, on ? 'on' : 'off');
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Kept to half seconds between 3 and 7. */
+export function setDialogSeconds(v: number) {
+  dialogSeconds = Math.min(DIALOG_SECONDS.max, Math.max(DIALOG_SECONDS.min, Math.round(v * 2) / 2));
+  try {
+    localStorage.setItem(SECONDS_KEY, String(dialogSeconds));
+  } catch {
+    /* ignore */
+  }
+}
+
 /** How dialog sounds: made-up mumbling, or the browser's text-to-speech. */
 export type DialogVoice = 'mumble' | 'speech';
 

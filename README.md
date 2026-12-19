@@ -62,12 +62,18 @@ Enemy ranges and attack targets are striped as well as red. The tiles you can mo
 
 Both are drawn in code: `src/ui/figures.ts` (modern) and `makeUnitCounter` in `src/ui/draw.ts` (traditional).
 
-## Volume
+## Options
 
-The **Volume** button (top right, on the title screen and in battle) opens separate
-sliders for music, sounds and speech. Speech covers both mumbling and spoken dialog.
+The **Options** button (top right, on the title screen and in battle) opens separate
+volume sliders for music, sounds and speech. Speech covers both mumbling and spoken dialog.
 The settings are remembered in your browser. 100% is the normal loudness. The
 **Sounds** and **Music** buttons still mute: **Sounds** covers effects and speech.
+
+**Auto dialog** (off by default) moves dialog along by itself. A bar under the dialog
+box fills up, then the next line appears. **Dialog speed** sets how long each line
+stays up, from 3 to 7 seconds. With spoken dialog, a longer line stays until the voice
+has finished. You can still click or press **Space** to skip ahead,
+and the timer waits while the options are open.
 
 ## Dialog voices
 

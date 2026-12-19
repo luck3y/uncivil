@@ -17,6 +17,10 @@ function englishVoices(): SpeechSynthesisVoice[] {
 }
 
 let current = 0;
+/** Pieces of the current line still to be heard. Holding them also stops browsers losing their `onend`. */
+let unfinished: SpeechSynthesisUtterance[] = [];
+/** Some browsers never report the end of a line: past this time, treat it as finished. */
+let giveUpAt = 0;
 
 /** Read a line aloud, big and lively, at `volume` 0-1. Returns false if this browser can't. */
 export function say(text: string, voice: Voice, volume: number): boolean {
@@ -24,6 +28,7 @@ export function say(text: string, voice: Voice, volume: number): boolean {
   const voices = englishVoices();
   if (!synth || !voices.length) return false;
   const me = current;
+  giveUpAt = performance.now() + 4000 + text.length * 120;
   // The last sentence gets its own, livelier delivery. More pieces than that
   // sounds choppy, since voices pause after each one.
   const sentences = text.match(/[^.!?]+[.!?]*["']?\s*/g) ?? [text];
@@ -37,12 +42,18 @@ export function say(text: string, voice: Voice, volume: number): boolean {
     u.volume = volume;
     u.pitch = Math.min(2, pitch + (i ? 0.2 : 0) + (/[!?]/.test(part) ? 0.2 : 0));
     u.rate = 0.6 + 0.8 * voice.speed + (part.includes('!') ? 0.1 : 0);
+    u.onend = u.onerror = () => (unfinished = unfinished.filter((x) => x !== u));
+    unfinished.push(u);
     synth.speak(u);
   });
   return true;
 }
 
+/** Is a line still being read aloud? */
+export const isSaying = (): boolean => unfinished.length > 0 && performance.now() < giveUpAt;
+
 export function stopSaying() {
   current++;
+  unfinished = [];
   synth?.cancel();
 }

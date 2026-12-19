@@ -25,11 +25,12 @@ import {
 import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type Unit, type UnitType } from '../engine/types';
 import { music } from '../audio/music';
 import { sfx, type Voice } from '../audio/sfx';
+import { isSaying } from '../audio/speech';
 import { BULL_RUN } from '../scenario/bullrun';
 import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { makePortrait } from '../ui/portraits';
-import { getDialogVoice, getHistorical, setDialogVoice } from '../ui/settings';
+import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, setDialogVoice } from '../ui/settings';
 import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeButton, panel, type Button } from '../ui/widgets';
 import type { PlayMode } from './TitleScene';
@@ -87,6 +88,10 @@ export class BattleScene extends Phaser.Scene {
   private dialogLine: DialogLine | null = null;
   private voiceLabel: Phaser.GameObjects.Text | null = null;
   private speakerPulse: Phaser.Tweens.Tween | null = null;
+  /** Auto dialog: time the current line has been up, and the bar under the box that shows it. */
+  private lineMs = 0;
+  private lineTimer: { g: Phaser.GameObjects.Graphics; x: number; y: number; w: number } | null = null;
+  private optionsOpen: () => boolean = () => false;
 
   constructor() {
     super('battle');
@@ -110,6 +115,7 @@ export class BattleScene extends Phaser.Scene {
     this.dialogLine = null;
     this.voiceLabel = null;
     this.speakerPulse = null;
+    this.lineTimer = null;
   }
 
   create() {
@@ -775,7 +781,7 @@ export class BattleScene extends Phaser.Scene {
 
   private buildMusic() {
     music.play('battle');
-    addAudioControls(this, GAME_W - 134, 8, MAP_X + 10, MAP_Y + 8, () => {
+    this.optionsOpen = addAudioControls(this, GAME_W - 134, 8, MAP_X + 10, MAP_Y + 8, () => {
       if (!this.repeatLine()) sfx.speak('Steady, men. Hold your fire!', this.voiceOf('jackson'));
     });
   }
@@ -912,6 +918,8 @@ export class BattleScene extends Phaser.Scene {
     this.dialogLayer.removeAll(true);
     this.dialogLine = line ?? null;
     this.voiceLabel = null;
+    this.lineMs = 0;
+    this.lineTimer = null;
     if (!line) {
       sfx.hush();
       this.dialogLayer.setVisible(false);
@@ -934,12 +942,15 @@ export class BattleScene extends Phaser.Scene {
     const units = this.state.units.filter((u) => ch.units?.includes(u.id));
     // at the bottom of the map, unless that hides more of the speaker's units than the top would
     const top = MAP_Y + 12;
-    const bottom = MAP_Y + this.state.scenario.height * TILE - h - 12;
-    const hidden = (at: number) => units.filter((u) => tileY(u.y) < at + h && tileY(u.y) + TILE > at).length;
+    const bar = 14; // room for the auto dialog timer underneath
+    const bottom = MAP_Y + this.state.scenario.height * TILE - h - bar - 4;
+    const hidden = (at: number) => units.filter((u) => tileY(u.y) < at + h + bar && tileY(u.y) + TILE > at).length;
     const y = hidden(top) < hidden(bottom) ? top : bottom;
 
     const blocker = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.15).setOrigin(0).setInteractive({ useHandCursor: true });
-    blocker.on('pointerdown', () => this.advanceDialog());
+    blocker.on('pointerdown', () => {
+      if (!this.optionsOpen()) this.advanceDialog(); // otherwise the click just closes the options
+    });
     this.dialogLayer.add(blocker);
     this.highlightSpeaker(units);
     this.dialogLayer.add(panel(this, x, y, w, h));
@@ -963,6 +974,10 @@ export class BattleScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true })
       .on('pointerdown', () => this.toggleDialogVoice());
     this.dialogLayer.add(this.voiceLabel);
+    const timer = this.add.graphics();
+    this.dialogLayer.add(timer);
+    this.lineTimer = { g: timer, x, y: y + h + 6, w };
+    this.drawLineTimer();
     this.dialogLayer.setVisible(true);
   }
 
@@ -1001,12 +1016,31 @@ export class BattleScene extends Phaser.Scene {
   /** Say the line on screen again. False if nobody is talking. */
   private repeatLine(): boolean {
     if (!this.dialogResolve || !this.dialogLine) return false;
+    this.lineMs = 0; // full time to hear it again
     sfx.speak(this.dialogLine.text, this.voiceOf(this.dialogLine.speaker));
     return true;
   }
 
   private voiceLabelText() {
     return `Voices: ${getDialogVoice() === 'speech' ? 'speech' : 'mumbling'} (V to change)`;
+  }
+
+  /** Auto dialog: run the current line's timer, pausing while the options are open and letting a spoken line finish. */
+  update(_time: number, delta: number) {
+    if (!this.dialogResolve || !this.lineTimer) return;
+    if (getAutoDialog() && !this.optionsOpen()) this.lineMs += delta;
+    if (getAutoDialog() && !this.optionsOpen() && this.lineMs >= getDialogSeconds() * 1000 && !isSaying()) return this.advanceDialog();
+    this.drawLineTimer();
+  }
+
+  private drawLineTimer() {
+    if (!this.lineTimer) return;
+    const { g, x, y, w } = this.lineTimer;
+    g.clear();
+    if (!getAutoDialog()) return;
+    const done = w * Math.min(1, this.lineMs / (getDialogSeconds() * 1000));
+    g.fillStyle(0x2b2419, 1).fillRoundedRect(x, y, w, 8, 4);
+    if (done > 4) g.fillStyle(0xffd84a, 1).fillRoundedRect(x + 2, y + 2, done - 4, 4, Math.min(2, (done - 4) / 2));
   }
 
   private advanceDialog() {
