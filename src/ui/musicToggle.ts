@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { DIALOG_SECONDS, getAutoDialog, getDialogSeconds, getSkipDialog, getVolume, setAutoDialog, setDialogSeconds, setSkipDialog, setVolume, type VolumeKind } from './settings';
+import { DIALOG_SECONDS, getAutoDialog, getDialogSeconds, getSkipDialog, getSkipNotes, getVolume, setAutoDialog, setDialogSeconds, setSkipDialog, setSkipNotes, setVolume, type VolumeKind } from './settings';
 import { FONT, INK, PAPER, PAPER_DARK } from './theme';
 import { makeSlider, panel } from './widgets';
 
@@ -88,11 +88,11 @@ export function addAudioControls(scene: Phaser.Scene, x: number, y: number, capt
   return () => options !== null;
 }
 
-/** The options panel: volume sliders, auto dialog and skip dialog, with its top right corner at (right, y). */
+/** The options panel: volume sliders, auto dialog and what to skip, with its top right corner at (right, y). */
 function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, drawSounds: () => void) {
-  const w = 310;
-  const h = 272;
-  const sliderX = 126;
+  const w = 364;
+  const h = 312;
+  const sliderX = 180;
   const sliderW = 118;
   const x = right - w;
   const layer = scene.add.container(0, 0).setDepth(DEPTH + 10);
@@ -184,5 +184,6 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   });
   layer.add([label(rowY(4), 'Dialog speed'), seconds, speed]);
   addSwitch(5, 'Skip dialog', getSkipDialog, setSkipDialog);
+  addSwitch(6, 'Skip historical notes', getSkipNotes, setSkipNotes);
   return { layer, refresh };
 }

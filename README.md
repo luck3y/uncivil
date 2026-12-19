@@ -92,6 +92,10 @@ and the timer waits while the options are open.
 still get your orders before a battle, turn banners, the battle log, and the victory or
 defeat screen. The tutorial and the notes in historical mode are not skipped.
 
+**Skip historical notes** (off by default) does the same for the explanations in
+historical mode. Clicking a unit still draws the gold line to where it really went, and
+a watched battle still follows the real movements, just without stopping to explain them.
+
 ## Dialog voices
 
 Choose how characters talk on the title screen, or press **V** during a battle:

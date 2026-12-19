@@ -31,7 +31,7 @@ import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { makePortrait } from '../ui/portraits';
-import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, setDialogVoice } from '../ui/settings';
+import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, setDialogVoice } from '../ui/settings';
 import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeButton, panel, type Button } from '../ui/widgets';
 
@@ -80,6 +80,8 @@ export class BattleScene extends Phaser.Scene {
 
   /** Historical mode: the note and map route for the unit last clicked. */
   private historyLayer: Phaser.GameObjects.Container | null = null;
+  /** The explanation beside a clicked unit's route, which Skip historical notes hides. */
+  private historyNote: Phaser.GameObjects.Container | null = null;
   /** Watching in historical mode: the note now in the dialog box, and the notes already shown. */
   private note: { unit: Unit; move: HistoricalMove } | null = null;
   private notesSeen = new Set<string>();
@@ -135,6 +137,7 @@ export class BattleScene extends Phaser.Scene {
     this.hover = null;
     this.endWarning = [];
     this.historyLayer = null;
+    this.historyNote = null;
     this.note = null;
     this.notesSeen = new Set();
     this.dialogQueue = [];
@@ -417,6 +420,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Before a unit moves, say what it was really doing. Each note is shown once. */
   private async playNote(unitId: string) {
+    if (getSkipNotes()) return;
     const unit = getUnit(this.state, unitId);
     const move = this.replaying() && unit ? historicalMove(this.state, unit) : null;
     if (!unit || !move) return;
@@ -800,11 +804,14 @@ export class BattleScene extends Phaser.Scene {
     const y = MAP_Y + 420;
     const w = PANEL_W - 12;
     const h = GAME_H - 76 - y;
-    layer.add(panel(this, x, y, w, h));
-    layer.add(this.add.text(x + 12, y + 10, `What really happened · ${move.time}`, { fontFamily: FONT, fontSize: '14px', color: '#8a5a00', fontStyle: 'bold' }));
-    layer.add(this.add.text(x + 12, y + 31, end.note, { fontFamily: FONT, fontSize: '14px', color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 24));
+    const note = this.add.container(0, 0).setVisible(!getSkipNotes());
+    this.historyNote = note;
+    layer.add(note);
+    note.add(panel(this, x, y, w, h));
+    note.add(this.add.text(x + 12, y + 10, `What really happened · ${move.time}`, { fontFamily: FONT, fontSize: '14px', color: '#8a5a00', fontStyle: 'bold' }));
+    note.add(this.add.text(x + 12, y + 31, end.note, { fontFamily: FONT, fontSize: '14px', color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 24));
     const hint = !move.path.length ? 'It was here at this point.' : short ? 'The dot is as far as it can get this turn.' : 'The gold line leads to where it went.';
-    layer.add(
+    note.add(
       this.add
         .text(x + 12, y + h - 10, hint + (move.uncertain ? '\nPartly a guess: our sources say little.' : ''), { fontFamily: FONT, fontSize: '12px', color: '#6b5d42', fontStyle: 'italic' })
         .setOrigin(0, 1),
@@ -834,6 +841,7 @@ export class BattleScene extends Phaser.Scene {
   private clearHistory() {
     this.historyLayer?.destroy();
     this.historyLayer = null;
+    this.historyNote = null;
   }
 
   private async animatePath(unitId: string, path: Point[]) {
@@ -1209,9 +1217,11 @@ export class BattleScene extends Phaser.Scene {
 
   /** Auto dialog: run the current line's timer, pausing while the options are open and letting a spoken line finish. */
   update(_time: number, delta: number) {
+    this.historyNote?.setVisible(!getSkipNotes());
     if (!this.dialogResolve || !this.lineTimer) return;
-    if (this.telling && this.skippingStory() && !this.optionsOpen()) {
-      // switched on mid-conversation: drop the rest of it
+    const skipping = (this.telling && this.skippingStory()) || (this.note !== null && getSkipNotes());
+    if (skipping && !this.optionsOpen()) {
+      // switched on mid-conversation, or while a note is up: drop the rest of it
       this.dialogQueue = [];
       return this.advanceDialog();
     }

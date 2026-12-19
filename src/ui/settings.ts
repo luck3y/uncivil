@@ -121,6 +121,27 @@ export function setSkipDialog(on: boolean) {
   }
 }
 
+/** Skip historical notes: historical mode still shows where units really went, without the explanations. */
+const SKIP_NOTES_KEY = 'uncivil.skipNotes';
+let skipNotes = false;
+
+try {
+  skipNotes = localStorage.getItem(SKIP_NOTES_KEY) === 'on';
+} catch {
+  /* storage unavailable: keep default */
+}
+
+export const getSkipNotes = (): boolean => skipNotes;
+
+export function setSkipNotes(on: boolean) {
+  skipNotes = on;
+  try {
+    localStorage.setItem(SKIP_NOTES_KEY, on ? 'on' : 'off');
+  } catch {
+    /* ignore */
+  }
+}
+
 /** Kept to half seconds between 3 and 7. */
 export function setDialogSeconds(v: number) {
   dialogSeconds = Math.min(DIALOG_SECONDS.max, Math.max(DIALOG_SECONDS.min, Math.round(v * 2) / 2));
