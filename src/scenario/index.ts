@@ -5,17 +5,17 @@ import type { Scenario, Side } from '../engine/types';
 import { ANTIETAM } from './antietam';
 import { BULL_RUN } from './bullrun';
 import { CHANCELLORSVILLE } from './chancellorsville';
+import { GETTYSBURG } from './gettysburg';
 import { SHILOH } from './shiloh';
 import { SUMTER } from './sumter';
 
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, CHANCELLORSVILLE];
+export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, CHANCELLORSVILLE, GETTYSBURG];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [
-  { title: 'Gettysburg', date: 'July 1863' },
   { title: 'Chickamauga', date: 'September 1863' },
   { title: 'Chattanooga', date: 'November 1863' },
   { title: 'Five Forks', date: 'April 1865' },
@@ -48,5 +48,11 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "The winter was cruel. Thousands fell in front of a stone wall at Fredericksburg, and the army has yet another commander. But Joe Hooker has fed it, rested it and filled its ranks again. Now he has marched around Lee and crossed the Rappahannock behind him. Emancipation is the law, and the army needs a victory to make it real.",
     confederate:
       "At Fredericksburg in December, wave after wave of Union soldiers broke against your guns. Now spring has come, and Hooker has crossed the Rappahannock with twice your numbers while Longstreet is away looking for food. Lee does not mean to retreat. He has sent for Stonewall Jackson.",
+  },
+  [GETTYSBURG.id]: {
+    union:
+      "Lee is loose in Pennsylvania. His army is strung out for miles, living off Northern farms, and the whole North is frightened. Three days before the battle, Lincoln gives the army to George Meade, who is woken in his tent and thinks he is being arrested. Nobody plans to fight at Gettysburg.",
+    confederate:
+      "Stonewall Jackson is dead, but the army has never felt stronger. Lee has led it across the Potomac into Pennsylvania, to feed it on Northern corn and to win the battle that ends the war. His cavalry is missing, though, and he does not know how close the enemy is. Somebody has heard there are shoes in Gettysburg.",
   },
 };
