@@ -126,8 +126,8 @@ export interface HistoricalStep {
 export interface ScenarioHistory {
   /** Clock time of each turn, starting with turn 1. */
   times: string[];
-  /** By unit id. Steps are in turn order. `uncertain`: thinly documented, so partly guesswork. */
-  units: Record<string, { track: HistoricalStep[]; uncertain?: boolean }>;
+  /** By unit id. Steps are in turn order. `uncertain`: thinly documented, so partly guesswork. `lostOn`: the turn it was really wiped out. */
+  units: Record<string, { track: HistoricalStep[]; uncertain?: boolean; lostOn?: number }>;
 }
 
 export interface Scenario {

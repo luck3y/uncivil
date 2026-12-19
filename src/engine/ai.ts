@@ -23,7 +23,7 @@ import type { AIOrder, GameState, Point, Side, Unit, UnitType } from './types';
 const fieldCache = new WeakMap<object, Map<string, Map<string, number>>>();
 
 /** Movement-cost distance from every tile to the nearest goal, ignoring units. */
-function distanceField(state: GameState, type: UnitType, goals: Point[]): Map<string, number> {
+export function distanceField(state: GameState, type: UnitType, goals: Point[]): Map<string, number> {
   let perMap = fieldCache.get(state.terrain);
   if (!perMap) {
     perMap = new Map();

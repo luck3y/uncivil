@@ -42,6 +42,11 @@ thinly covered by the sources used (mainly the National Park Service's Manassas
 pages and booklet), so their routes are partly guesswork and the note says so. The
 data is in `src/scenario/bullrunHistory.ts`.
 
+With **Watch the computer play**, both armies follow their real movements instead of
+making their own plans. Before a unit moves, a note says what it was doing. Notes
+always move on by themselves, at the **Dialog speed** set under **Options**; click or
+press **Space** to skip one. Who wins each exchange of fire is still up to the game.
+
 ## Unit styles
 
 The title screen has a **Unit style** switch, remembered in your browser:

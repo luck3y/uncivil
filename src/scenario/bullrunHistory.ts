@@ -35,7 +35,7 @@ export const BULL_RUN_HISTORY: ScenarioHistory = {
       { turn: 13, x: 6, y: 3, note: 'Withdraws up the Sudley road.' },
       { turn: 14, x: 6, y: 1, note: 'Covers the crowd at Sudley Ford.' },
     ] },
-    u_griffin: { track: [
+    u_griffin: { lostOn: 11, track: [
       { turn: 1, x: 9, y: 1, note: 'Rolls toward Sudley Ford behind the infantry.' },
       { turn: 2, x: 7, y: 1, note: 'Crosses Sudley Ford.' },
       { turn: 3, x: 6, y: 2, note: 'Unlimbers to support the attack on Matthews Hill.' },
@@ -81,7 +81,7 @@ export const BULL_RUN_HISTORY: ScenarioHistory = {
       { turn: 13, x: 5, y: 4, note: 'Retreats north with the rest of the army.' },
       { turn: 14, x: 5, y: 2, note: 'Heads back toward Sudley Ford.' },
     ] },
-    u_ricketts: { track: [
+    u_ricketts: { lostOn: 11, track: [
       { turn: 1, x: 13, y: 1, note: 'At the tail of the flanking column.' },
       { turn: 2, x: 11, y: 1, note: 'Still waiting for the road to clear.' },
       { turn: 3, x: 9, y: 1, note: 'Nears Sudley Ford.' },

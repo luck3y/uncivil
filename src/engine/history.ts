@@ -1,7 +1,9 @@
 // Historical mode: what a unit really did at this point in the battle.
 
+import type { UnitAction } from './actions';
+import { distanceField } from './ai';
 import { TERRAIN } from './data';
-import { inBounds, key, neighbors, reachableTiles, terrainAt } from './rules';
+import { activeUnits, forecast, inBounds, key, neighbors, reachableTiles, targetsFrom, terrainAt } from './rules';
 import type { GameState, HistoricalStep, Point, Unit } from './types';
 
 export interface HistoricalMove {
@@ -16,11 +18,52 @@ export interface HistoricalMove {
   reach: number;
 }
 
+/** Where the unit was really heading this turn. */
+function historicalStep(state: GameState, unit: Unit): HistoricalStep | null {
+  const track = state.scenario.history?.units[unit.id]?.track;
+  return track ? (track.filter((s) => s.turn <= state.turn).pop() ?? track[0]) : null;
+}
+
+/**
+ * The next action for a computer side replaying history: every unit gets as
+ * close as it can to where it really was. Units that can reach their place go
+ * first, so a marching column clears the road for the units behind. Null when
+ * the side is done.
+ */
+export function nextHistoricalAction(state: GameState): UnitAction | null {
+  let best: { unit: Unit; to: Point; left: number } | null = null;
+  for (const unit of activeUnits(state)) {
+    const step = historicalStep(state, unit) ?? unit;
+    const field = distanceField(state, unit.type, [{ x: step.x, y: step.y }]);
+    const leftFrom = (p: Point) => field.get(key(p.x, p.y)) ?? 99;
+    let to: Point = { x: unit.x, y: unit.y };
+    for (const n of reachableTiles(state, unit).values()) if (leftFrom(n) < leftFrom(to)) to = { x: n.x, y: n.y };
+    if (!best || leftFrom(to) < best.left) best = { unit, to, left: leftFrom(to) };
+  }
+  if (!best) return null;
+  const { unit, to } = best;
+  const moved = { ...unit, x: to.x, y: to.y, moved: unit.moved || to.x !== unit.x || to.y !== unit.y };
+  // Fire on whoever is in reach, but not at a loss, and only wipe out units that were really lost.
+  const survived = (u: Unit) => state.turn < (state.scenario.history?.units[u.id]?.lostOn ?? Infinity);
+  let target: Unit | null = null;
+  let gain = 0;
+  for (const t of targetsFrom(state, moved, to)) {
+    const f = forecast(state, unit, t, to);
+    if ((f.maxDamage >= t.hp && survived(t)) || (f.counterMax >= unit.hp && survived(unit))) continue;
+    const g = (f.minDamage + f.maxDamage) / 2 - f.counterMax;
+    if (g > gain) {
+      gain = g;
+      target = t;
+    }
+  }
+  return target ? { unitId: unit.id, to, then: 'attack', targetId: target.id } : { unitId: unit.id, to, then: 'wait' };
+}
+
 export function historicalMove(state: GameState, unit: Unit): HistoricalMove | null {
   const history = state.scenario.history;
   const entry = history?.units[unit.id];
   if (!history || !entry) return null;
-  const step = entry.track.filter((s) => s.turn <= state.turn).pop() ?? entry.track[0];
+  const step = historicalStep(state, unit)!;
   const path = cheapestPath(state, unit, step);
   const tiles = reachableTiles(state, unit);
   let reach = path.length - 1;

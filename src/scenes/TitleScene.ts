@@ -95,7 +95,7 @@ export class TitleScene extends Phaser.Scene {
     const size = 20;
     const gap = 10;
     const label = this.add
-      .text(GAME_W / 2 + (size + gap) / 2, y, 'Historical mode: click one of your units to see what it really did next', {
+      .text(GAME_W / 2 + (size + gap) / 2, y, 'Historical mode: see what each unit really did next', {
         fontFamily: FONT,
         fontSize: '17px',
         color: INK,

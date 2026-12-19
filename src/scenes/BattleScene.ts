@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { performAction, type UnitAction } from '../engine/actions';
 import { nextAIAction } from '../engine/ai';
-import { historicalMove, historicalTime } from '../engine/history';
+import { historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
 import { TERRAIN, UNIT_STATS } from '../engine/data';
 import {
   attackRange,
@@ -70,6 +70,9 @@ export class BattleScene extends Phaser.Scene {
 
   /** Historical mode: the note and map route for the unit last clicked. */
   private historyLayer: Phaser.GameObjects.Container | null = null;
+  /** Watching in historical mode: the note now in the dialog box, and the notes already shown. */
+  private note: { unit: Unit; move: HistoricalMove } | null = null;
+  private notesSeen = new Set<string>();
 
   // panel widgets
   private headerText!: Phaser.GameObjects.Text;
@@ -110,6 +113,8 @@ export class BattleScene extends Phaser.Scene {
     this.hover = null;
     this.endWarning = [];
     this.historyLayer = null;
+    this.note = null;
+    this.notesSeen = new Set();
     this.dialogQueue = [];
     this.dialogResolve = null;
     this.dialogLine = null;
@@ -280,13 +285,35 @@ export class BattleScene extends Phaser.Scene {
     this.refreshPanel();
     for (;;) {
       if (this.state.result) return this.gameOver();
-      const action = nextAIAction(this.state);
+      const action = this.replaying() ? nextHistoricalAction(this.state) : nextAIAction(this.state);
       if (!action) break;
+      await this.playNote(action.unitId);
       await this.execute(action, true);
       await this.wait(AI_PAUSE);
     }
     await this.wait(300);
     await this.advanceTurn();
+  }
+
+  /** Watching in historical mode: both armies follow their real movements. */
+  private replaying(): boolean {
+    return this.playMode === 'watch' && getHistorical();
+  }
+
+  /** Before a unit moves, say what it was really doing. Each note is shown once. */
+  private async playNote(unitId: string) {
+    const unit = getUnit(this.state, unitId);
+    const move = this.replaying() && unit ? historicalMove(this.state, unit) : null;
+    if (!unit || !move) return;
+    const id = `${unit.id}@${move.step.turn}`;
+    if (this.notesSeen.has(id)) return;
+    this.notesSeen.add(id);
+    this.historyLayer = this.add.container(0, 0).setDepth(30);
+    this.drawRoute(this.historyLayer, unit, move);
+    this.note = { unit, move };
+    await this.playDialog([{ speaker: 'history', text: move.step.note }]);
+    this.note = null;
+    this.clearHistory();
   }
 
   /** Animate and apply one unit action. */
@@ -637,24 +664,9 @@ export class BattleScene extends Phaser.Scene {
     if (!move) return;
     const layer = this.add.container(0, 0).setDepth(30);
     this.historyLayer = layer;
-
-    const g = this.add.graphics();
-    layer.add(g);
-    const GOLD = 0xffd84a;
-    const DARK = 0x2b2419;
     const end = move.step;
-    const points = [{ x: u.x, y: u.y }, ...move.path].map((p) => ({ x: centerX(p.x), y: centerY(p.y) }));
-    for (const [width, color] of [[8, DARK], [4, GOLD]]) {
-      g.lineStyle(width, color, 0.9);
-      for (let i = 1; i < points.length; i++) g.lineBetween(points[i - 1].x, points[i - 1].y, points[i].x, points[i].y);
-    }
     const short = !u.acted && move.reach >= 0 && move.reach < move.path.length - 1;
-    if (short) {
-      const p = points[move.reach + 1];
-      g.fillStyle(DARK, 1).fillCircle(p.x, p.y, 9).fillStyle(GOLD, 1).fillCircle(p.x, p.y, 6.5);
-    }
-    g.lineStyle(6, DARK, 0.9).strokeRoundedRect(tileX(end.x), tileY(end.y), TILE, TILE, 6);
-    g.lineStyle(3, GOLD, 1).strokeRoundedRect(tileX(end.x), tileY(end.y), TILE, TILE, 6);
+    this.drawRoute(layer, u, move, short);
 
     // the note, over the battle log
     const x = PANEL_X + 6;
@@ -670,6 +682,26 @@ export class BattleScene extends Phaser.Scene {
         .text(x + 12, y + h - 10, hint + (move.uncertain ? '\nPartly a guess: our sources say little.' : ''), { fontFamily: FONT, fontSize: '12px', color: '#6b5d42', fontStyle: 'italic' })
         .setOrigin(0, 1),
     );
+  }
+
+  /** A gold line from a unit to where it really went, with a dot (`short`) at the furthest it can get this turn. */
+  private drawRoute(layer: Phaser.GameObjects.Container, u: Unit, move: HistoricalMove, short = false) {
+    const g = this.add.graphics();
+    layer.add(g);
+    const GOLD = 0xffd84a;
+    const DARK = 0x2b2419;
+    const end = move.step;
+    const points = [{ x: u.x, y: u.y }, ...move.path].map((p) => ({ x: centerX(p.x), y: centerY(p.y) }));
+    for (const [width, color] of [[8, DARK], [4, GOLD]]) {
+      g.lineStyle(width, color, 0.9);
+      for (let i = 1; i < points.length; i++) g.lineBetween(points[i - 1].x, points[i - 1].y, points[i].x, points[i].y);
+    }
+    if (short) {
+      const p = points[move.reach + 1];
+      g.fillStyle(DARK, 1).fillCircle(p.x, p.y, 9).fillStyle(GOLD, 1).fillCircle(p.x, p.y, 6.5);
+    }
+    g.lineStyle(6, DARK, 0.9).strokeRoundedRect(tileX(end.x), tileY(end.y), TILE, TILE, 6);
+    g.lineStyle(3, GOLD, 1).strokeRoundedRect(tileX(end.x), tileY(end.y), TILE, TILE, 6);
   }
 
   private clearHistory() {
@@ -928,26 +960,23 @@ export class BattleScene extends Phaser.Scene {
       r?.();
       return;
     }
-    const ch: Character = this.state.scenario.characters.find((c) => c.id === line.speaker) ?? {
-      id: line.speaker,
-      name: line.speaker,
-      title: '',
-      side: 'neutral',
-    };
+    const ch = this.note ? this.noteHeading(this.note) : this.characterOf(line.speaker);
     sfx.speak(line.text, this.voiceOf(line.speaker));
     const mapW = this.state.scenario.width * TILE;
     const w = mapW - 24;
     const h = 150;
     const x = MAP_X + 12;
     const units = this.state.units.filter((u) => ch.units?.includes(u.id));
-    // at the bottom of the map, unless that hides more of the speaker's units than the top would
+    const spots: Point[] = this.note ? [...units, this.note.move.step] : units; // keep the end of the route in view too
+    // at the bottom of the map, unless that hides more of what is being talked about than the top would
     const top = MAP_Y + 12;
     const bar = 14; // room for the auto dialog timer underneath
     const bottom = MAP_Y + this.state.scenario.height * TILE - h - bar - 4;
-    const hidden = (at: number) => units.filter((u) => tileY(u.y) < at + h + bar && tileY(u.y) + TILE > at).length;
+    const hidden = (at: number) => spots.filter((p) => tileY(p.y) < at + h + bar && tileY(p.y) + TILE > at).length;
     const y = hidden(top) < hidden(bottom) ? top : bottom;
 
-    const blocker = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.15).setOrigin(0).setInteractive({ useHandCursor: true });
+    // Notes come thick and fast: leave the side panel free, so Menu always works.
+    const blocker = this.add.rectangle(0, 0, this.note ? PANEL_X - 8 : GAME_W, GAME_H, 0x000000, 0.15).setOrigin(0).setInteractive({ useHandCursor: true });
     blocker.on('pointerdown', () => {
       if (!this.optionsOpen()) this.advanceDialog(); // otherwise the click just closes the options
     });
@@ -979,6 +1008,17 @@ export class BattleScene extends Phaser.Scene {
     this.lineTimer = { g: timer, x, y: y + h + 6, w };
     this.drawLineTimer();
     this.dialogLayer.setVisible(true);
+  }
+
+  private characterOf(speaker: string): Character {
+    return this.state.scenario.characters.find((c) => c.id === speaker) ?? { id: speaker, name: speaker, title: '', side: 'neutral' };
+  }
+
+  /** A note's dialog box shows the unit, with its commander's portrait if there is one. */
+  private noteHeading({ unit, move }: { unit: Unit; move: HistoricalMove }): Character {
+    const own = this.state.scenario.characters.find((c) => c.units?.length === 1 && c.units[0] === unit.id);
+    const title = `${unit.leader}  ·  What really happened, ${move.time}${move.uncertain ? '  ·  Partly a guess: our sources say little' : ''}`;
+    return { id: own?.id ?? unit.id, name: unit.name, title, side: unit.side, units: [unit.id] };
   }
 
   /** A slow pulse around the units led by whoever is speaking. Outline only: a tint makes Union blue look grey. */
@@ -1028,16 +1068,21 @@ export class BattleScene extends Phaser.Scene {
   /** Auto dialog: run the current line's timer, pausing while the options are open and letting a spoken line finish. */
   update(_time: number, delta: number) {
     if (!this.dialogResolve || !this.lineTimer) return;
-    if (getAutoDialog() && !this.optionsOpen()) this.lineMs += delta;
-    if (getAutoDialog() && !this.optionsOpen() && this.lineMs >= getDialogSeconds() * 1000 && !isSaying()) return this.advanceDialog();
+    if (this.autoAdvancing() && !this.optionsOpen()) this.lineMs += delta;
+    if (this.autoAdvancing() && !this.optionsOpen() && this.lineMs >= getDialogSeconds() * 1000 && !isSaying()) return this.advanceDialog();
     this.drawLineTimer();
+  }
+
+  /** Notes always move on by themselves, so a watched battle keeps going. */
+  private autoAdvancing(): boolean {
+    return getAutoDialog() || this.note !== null;
   }
 
   private drawLineTimer() {
     if (!this.lineTimer) return;
     const { g, x, y, w } = this.lineTimer;
     g.clear();
-    if (!getAutoDialog()) return;
+    if (!this.autoAdvancing()) return;
     const done = w * Math.min(1, this.lineMs / (getDialogSeconds() * 1000));
     g.fillStyle(0x2b2419, 1).fillRoundedRect(x, y, w, 8, 4);
     if (done > 4) g.fillStyle(0xffd84a, 1).fillRoundedRect(x + 2, y + 2, done - 4, 4, Math.min(2, (done - 4) / 2));
