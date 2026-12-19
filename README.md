@@ -46,8 +46,19 @@ data is in `src/scenario/bullrunHistory.ts`.
 
 The title screen has a **Unit style** switch, remembered in your browser:
 
-- **Modern** (default): illustrated figures (soldiers with kepis and muskets, a cavalryman with a raised saber, a bronze Napoleon gun with its crew) on a base plate in the army's colour. Union figures face west, Confederates east.
+- **Modern** (default): illustrated figures (soldiers with kepis and muskets, a cavalryman with a raised saber, a bronze Napoleon gun with its crew). Union figures face west, Confederates east.
 - **Traditional:** classic wargame counters with NATO-style branch symbols (infantry ✕, cavalry slash, artillery dot).
+
+You never need to tell colours apart to know whose unit is whose, in either style:
+
+| | Union | Confederate |
+| --- | --- | --- |
+| Tile shape | Square | Round |
+| Letter tag | U | C |
+| Objective flag | Plain | Swallow-tailed |
+| Colour | Blue | Red |
+
+Enemy ranges and attack targets are striped as well as red. The tiles you can move to are plain blue.
 
 Both are drawn in code: `src/ui/figures.ts` (modern) and `makeUnitCounter` in `src/ui/draw.ts` (traditional).
 
@@ -102,7 +113,7 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 - **Artillery** fires at range 2–3 (2–4 from a hill), can't move and fire in the same turn, never takes return fire, and is helpless if enemy infantry or cavalry reach it.
 - **Cavalry** is fast and deadly against guns, but weak against infantry in cover.
 - **Infantry** is the only arm that can **capture** objectives. Each turn on the tile removes its strength from 20 capture points. Moving off resets the count.
-- **Rout:** a side whose strength falls below its rout line (red mark on the strength bars) flees and loses.
+- **Rout:** a side whose strength falls below its rout line (black mark on the strength bars) flees and loses.
 
 ### Bull Run victory conditions
 

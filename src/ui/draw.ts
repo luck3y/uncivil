@@ -3,8 +3,8 @@
 
 import * as Phaser from 'phaser';
 import { displayHp, terrainAt } from '../engine/rules';
-import type { GameState, Terrain, Unit } from '../engine/types';
-import { makeUnitFigure } from './figures';
+import type { GameState, Side, Terrain, Unit } from '../engine/types';
+import { addSideTag, drawUnitTile, makeUnitFigure } from './figures';
 import { getUnitStyle } from './settings';
 import { FONT, MAP_X, MAP_Y, SIDE_COLORS, TERRAIN_COLORS as C, TILE } from './theme';
 
@@ -37,18 +37,18 @@ export function drawTerrain(scene: Phaser.Scene, state: GameState): Phaser.GameO
       const py = tileY(y);
       let base: number = hash(x, y) < 0.5 ? C.plain : C.plainAlt;
       if (t === 'woods') base = C.woods;
-      if (t === 'hill') base = C.hill;
-      if (isWater(t)) base = C.bank;
       g.fillStyle(base, 1);
       g.fillRect(px, py, TILE, TILE);
       if (t === 'plain' || t === 'road' || t === 'rail') {
-        // crop rows / grass ticks
-        g.lineStyle(1, 0x8f8748, 0.35);
-        const rows = hash(x, y, 1) < 0.5;
-        for (let i = 0; i < 4; i++) {
-          const o = 6 + i * 10;
-          if (rows) g.lineBetween(px + 3, py + o, px + TILE - 3, py + o);
-          else g.lineBetween(px + o, py + 3, px + o, py + TILE - 3);
+        // grass tufts, and wildflowers here and there
+        g.lineStyle(1.5, C.tuft, 0.8);
+        for (let i = 0; i < 5; i++) {
+          const tx = px + 4 + hash(x, y, i + 40) * 36;
+          const ty = py + 6 + hash(x, y, i + 60) * 34;
+          g.lineBetween(tx, ty, tx - 2, ty - 4).lineBetween(tx, ty, tx + 2, ty - 4);
+        }
+        if (hash(x, y, 77) < 0.3) {
+          [0xffffff, 0xffe066, 0xff9db0].forEach((color, i) => g.fillStyle(color, 1).fillCircle(px + 6 + hash(x, y, i + 80) * 32, py + 6 + hash(x, y, i + 90) * 32, 1.6));
         }
       }
     }
@@ -74,7 +74,7 @@ export function drawTerrain(scene: Phaser.Scene, state: GameState): Phaser.GameO
     if (last) g.lineBetween(centerX(last.x), centerY(last.y), centerX(last.x), tileY(last.y) + TILE);
     for (const p of water) g.fillStyle(color, 1).fillCircle(centerX(p.x), centerY(p.y), w / 2);
   };
-  drawRibbon(26, 0x6f6a3e);
+  drawRibbon(27, C.bank);
   drawRibbon(20, C.river);
   drawRibbon(6, C.riverLight);
 
@@ -130,19 +130,21 @@ export function drawTerrain(scene: Phaser.Scene, state: GameState): Phaser.GameO
       const cy = centerY(y);
       switch (t) {
         case 'woods':
-          for (let i = 0; i < 5; i++) {
-            const tx = px + 8 + hash(x, y, i + 2) * (TILE - 16);
-            const ty = py + 8 + hash(x, y, i + 9) * (TILE - 16);
-            const r = 6 + hash(x, y, i + 20) * 4;
-            g.fillStyle(C.woodsDark, 1).fillCircle(tx + 1, ty + 2, r);
-            g.fillStyle(0x6f8f45, 1).fillCircle(tx, ty, r - 1);
-          }
+          [[12, 14], [31, 12], [21, 23], [10, 32], [33, 31]].forEach(([ox, oy], i) => {
+            const tx = px + ox + hash(x, y, i + 2) * 4 - 2;
+            const ty = py + oy + hash(x, y, i + 9) * 4 - 2;
+            g.fillStyle(0x000000, 0.18).fillEllipse(tx + 3, ty + 8, 20, 9);
+            g.fillStyle(C.treeDark, 1).fillCircle(tx, ty, 9.5);
+            g.fillStyle(C.tree, 1).fillCircle(tx - 0.5, ty - 1, 8);
+            g.fillStyle(C.treeLight, 1).fillCircle(tx - 2.5, ty - 3.5, 4);
+          });
           break;
         case 'hill':
-          g.lineStyle(1.5, C.hillLine, 0.9);
-          g.strokeEllipse(cx, cy + 2, TILE - 6, TILE - 14);
-          g.strokeEllipse(cx, cy + 1, TILE - 18, TILE - 24);
-          g.fillStyle(C.hillLine, 0.5).fillEllipse(cx, cy, 8, 5);
+          g.fillStyle(0x000000, 0.16).fillEllipse(cx + 2, cy + 7, TILE, TILE - 12);
+          g.fillStyle(C.hillSide, 1).fillEllipse(cx, cy + 3, TILE - 2, TILE - 8);
+          g.fillStyle(C.hillTop, 1).fillEllipse(cx - 1, cy - 1, TILE - 7, TILE - 16);
+          g.fillStyle(C.hillCrest, 1).fillEllipse(cx - 4, cy - 6, TILE - 22, TILE - 31);
+          g.lineStyle(2, C.hillEdge, 1).strokeEllipse(cx, cy + 3, TILE - 2, TILE - 8);
           break;
         case 'ford':
           g.fillStyle(0xcfc6a0, 1);
@@ -172,7 +174,7 @@ export function drawTerrain(scene: Phaser.Scene, state: GameState): Phaser.GameO
   }
 
   // 5. Grid
-  g.lineStyle(1, C.grid, 0.12);
+  g.lineStyle(1, C.grid, 0.09);
   for (let x = 0; x <= width; x++) g.lineBetween(tileX(x), MAP_Y, tileX(x), tileY(height));
   for (let y = 0; y <= height; y++) g.lineBetween(MAP_X, tileY(y), tileX(width), tileY(y));
   g.lineStyle(3, 0x2b2419, 1).strokeRect(MAP_X, MAP_Y, width * TILE, height * TILE);
@@ -182,19 +184,23 @@ export function drawTerrain(scene: Phaser.Scene, state: GameState): Phaser.GameO
 function drawHouse(g: Phaser.GameObjects.Graphics, cx: number, cy: number, s: number) {
   const w = 18 * s;
   const h = 12 * s;
+  g.fillStyle(0x000000, 0.2).fillEllipse(cx + 2, cy + h / 2 + 1, w + 8, 7);
+  g.lineStyle(1.5, C.houseEdge, 1).strokeRect(cx - w / 2, cy - h / 2, w, h);
   g.fillStyle(C.house, 1).fillRect(cx - w / 2, cy - h / 2, w, h);
   g.fillStyle(C.roof, 1).fillTriangle(cx - w / 2 - 2, cy - h / 2, cx + w / 2 + 2, cy - h / 2, cx, cy - h / 2 - 8 * s);
-  g.fillStyle(0xf2d98c, 1).fillRect(cx - 2 * s, cy - 1 * s, 4 * s, 5 * s);
+  g.fillStyle(0x8a5a34, 1).fillRect(cx - 2 * s, cy - 1 * s, 4 * s, 5 * s);
 }
 
-/** Flag drawn on objective tiles, recoloured when ownership or capture changes. */
-export function drawObjectiveFlag(g: Phaser.GameObjects.Graphics, x: number, y: number, ownerColor: number, progress: number) {
+/** Flag on objective tiles: a plain one for the Union, swallow-tailed for the Confederates. */
+export function drawObjectiveFlag(g: Phaser.GameObjects.Graphics, x: number, y: number, owner: Side, progress: number) {
   const px = tileX(x) + TILE - 16;
   const py = tileY(y) + 6;
   g.lineStyle(3, 0xd4a017, 1).strokeRect(tileX(x) + 2, tileY(y) + 2, TILE - 4, TILE - 4);
   g.lineStyle(2, 0x2b2419, 1).lineBetween(px, py, px, py + 26);
-  g.fillStyle(ownerColor, 1).fillRect(px + 1, py, 12, 8);
-  g.lineStyle(1, 0x2b2419, 1).strokeRect(px + 1, py, 12, 8);
+  const tail = owner === 'confederate' ? 8 : 13;
+  const flag = [[1, 0], [13, 0], [tail, 4.5], [13, 9], [1, 9]].map(([dx, dy]) => new Phaser.Math.Vector2(px + dx, py + dy));
+  g.fillStyle(SIDE_COLORS[owner].main, 1).fillPoints(flag, true);
+  g.lineStyle(1, 0x2b2419, 1).strokePoints(flag, true);
   if (progress < 1) {
     // capture progress bar
     g.fillStyle(0x2b2419, 0.8).fillRect(tileX(x) + 4, tileY(y) + TILE - 8, TILE - 8, 5);
@@ -203,20 +209,14 @@ export function drawObjectiveFlag(g: Phaser.GameObjects.Graphics, x: number, y: 
 }
 
 /**
- * A unit counter: side-coloured block with a NATO-style branch symbol
+ * A unit counter: a tile in the side's colour and shape with a NATO-style branch symbol
  * (infantry X, cavalry slash, artillery dot) and strength when damaged.
  */
 export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true): Phaser.GameObjects.Container {
   if (getUnitStyle() === 'modern') return makeModernUnit(scene, u, dimIfActed);
-  const col = SIDE_COLORS[u.side];
   const c = scene.add.container(centerX(u.x), centerY(u.y));
   const g = scene.add.graphics();
-  const w = 36;
-  const h = 30;
-  g.fillStyle(0x000000, 0.35).fillRoundedRect(-w / 2 + 2, -h / 2 + 3, w, h, 4);
-  g.fillStyle(col.main, 1).fillRoundedRect(-w / 2, -h / 2, w, h, 4);
-  g.lineStyle(2, col.dark, 1).strokeRoundedRect(-w / 2, -h / 2, w, h, 4);
-  g.fillStyle(col.trim, 1).fillRect(-w / 2 + 2, -h / 2 + 2, w - 4, 3);
+  drawUnitTile(g, u.side, SIDE_COLORS[u.side].main);
   // symbol frame
   const fx = -11;
   const fy = -7;
@@ -233,15 +233,16 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true)
     g.fillStyle(0x1a1a1a, 1).fillCircle(fx + fw / 2, fy + fh / 2, 4);
   }
   c.add(g);
+  addSideTag(scene, c, u.side);
   const hp = displayHp(u);
   if (hp < 10) {
     const t = scene.add
-      .text(w / 2 - 2, h / 2 - 1, String(hp), { fontFamily: FONT, fontSize: '14px', color: '#ffffff', fontStyle: 'bold' })
+      .text(20, 21, String(hp), { fontFamily: FONT, fontSize: '14px', color: '#ffffff', fontStyle: 'bold' })
       .setOrigin(1, 1)
       .setStroke('#000000', 3);
     c.add(t);
   }
-  if (u.acted && dimIfActed) c.setAlpha(0.5);
+  if (u.acted && dimIfActed) c.setAlpha(0.65);
   return c;
 }
 
@@ -249,6 +250,7 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true)
 function makeModernUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phaser.GameObjects.Container {
   const c = scene.add.container(centerX(u.x), centerY(u.y));
   c.add(makeUnitFigure(scene, u.type, u.side));
+  addSideTag(scene, c, u.side);
   const hp = displayHp(u);
   if (hp < 10) {
     const b = scene.add.graphics();
@@ -261,6 +263,6 @@ function makeModernUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phas
         .setOrigin(0.5),
     );
   }
-  if (u.acted && dimIfActed) c.setAlpha(0.5);
+  if (u.acted && dimIfActed) c.setAlpha(0.65);
   return c;
 }

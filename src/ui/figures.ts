@@ -16,8 +16,8 @@ interface Palette {
 }
 
 const PALETTES: Record<Side, Palette> = {
-  union: { coat: 0x26407a, coatShade: 0x1a2c55, trousers: 0x7f9ccc, cap: 0x22386b, blanket: 0x2f4e8c },
-  confederate: { coat: 0x9a958a, coatShade: 0x6e695e, trousers: 0xa48f62, cap: 0x8b8578, blanket: 0x8a3030 },
+  union: { coat: 0x2554b8, coatShade: 0x183a86, trousers: 0x7fabef, cap: 0x1d4596, blanket: 0x2358c4 },
+  confederate: { coat: 0xa3a8b2, coatShade: 0x7d838e, trousers: 0xb98a4c, cap: 0x8b919d, blanket: 0xc23a2e },
 };
 
 const SKIN = 0xe3b78f;
@@ -148,29 +148,49 @@ function drawArtillery(g: Phaser.GameObjects.Graphics, pal: Palette) {
 }
 
 /**
- * Build a modern-style unit: a side-coloured base plate and the figure on it.
- * Returns the container; the caller adds strength badges on top.
+ * The tile under every unit. Each side has its own shape as well as its own
+ * colour, so nobody has to tell blue from red: Union square, Confederate round.
+ */
+export function drawUnitTile(g: Phaser.GameObjects.Graphics, side: Side, face: number) {
+  const layer = (color: number, alpha: number, half: number, dx = 0, dy = 0) => {
+    g.fillStyle(color, alpha);
+    if (side === 'union') g.fillRoundedRect(dx - half, dy - half, half * 2, half * 2, 5);
+    else g.fillCircle(dx, dy, half + 0.5);
+  };
+  layer(0x000000, 0.3, 20.5, 2, 3);
+  layer(0xffffff, 1, 21.5);
+  layer(SIDE_COLORS[side].main, 1, 20);
+  layer(face, 1, 16.5);
+}
+
+/** A small U or C on a unit, so its side never depends on colour. Bottom left, clear of place names and strength. */
+export function addSideTag(scene: Phaser.Scene, c: Phaser.GameObjects.Container, side: Side) {
+  const g = scene.add.graphics();
+  g.fillStyle(0xffffff, 1).fillRoundedRect(-22, 8, 14, 14, 3);
+  g.fillStyle(SIDE_COLORS[side].dark, 1).fillRoundedRect(-21, 9, 12, 12, 2);
+  const letter = scene.add
+    .text(-15, 15, side === 'union' ? 'U' : 'C', { fontFamily: 'Arial, sans-serif', fontSize: '11px', color: '#ffffff', fontStyle: 'bold' })
+    .setOrigin(0.5);
+  c.add([g, letter]);
+}
+
+/**
+ * Build a modern-style unit: the side's tile with a pale face and the figure
+ * on it. Returns the container; the caller adds the tag and strength badge.
  */
 export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side): Phaser.GameObjects.Container {
   const c = scene.add.container(0, 0);
-  const col = SIDE_COLORS[side];
-  const base = scene.add.graphics();
-  // faint token behind the figure so it reads against any terrain
-  base.fillStyle(col.light, 0.42).fillRoundedRect(-20, -21, 40, 42, 9);
-  base.lineStyle(1.5, col.dark, 0.55).strokeRoundedRect(-20, -21, 40, 42, 9);
-  base.fillStyle(0x000000, 0.28).fillEllipse(1, 16, 40, 10);
-  base.fillStyle(col.main, 1).fillEllipse(0, 14.5, 38, 10);
-  base.lineStyle(1.5, col.dark, 1).strokeEllipse(0, 14.5, 38, 10);
-  base.fillStyle(col.light, 0.5).fillEllipse(-4, 13, 22, 4);
-  c.add(base);
+  const tile = scene.add.graphics();
+  drawUnitTile(tile, side, side === 'union' ? 0xdceaff : 0xffe9d6);
+  c.add(tile);
 
   const g = scene.add.graphics();
   const pal = PALETTES[side];
   if (type === 'infantry') drawInfantry(g, pal);
   else if (type === 'cavalry') drawCavalry(g, pal);
   else drawArtillery(g, pal);
-  const k = type === 'cavalry' ? 0.86 : 1.1;
-  g.setScale(side === 'union' ? -k : k, k);
+  const k = type === 'cavalry' ? 0.81 : 1.03;
+  g.setScale(side === 'union' ? -k : k, k).setY(-1);
   c.add(g);
   return c;
 }

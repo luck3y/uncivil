@@ -577,7 +577,7 @@ export class BattleScene extends Phaser.Scene {
     }
     this.flags.clear();
     for (const o of this.state.objectives) {
-      drawObjectiveFlag(this.flags, o.x, o.y, SIDE_COLORS[o.owner].main, o.capturePoints / 20);
+      drawObjectiveFlag(this.flags, o.x, o.y, o.owner, o.capturePoints / 20);
     }
   }
 
@@ -586,10 +586,24 @@ export class BattleScene extends Phaser.Scene {
     g.clear();
     const fillTile = (x: number, y: number, color: number, alpha: number) => g.fillStyle(color, alpha).fillRect(tileX(x) + 1, tileY(y) + 1, TILE - 2, TILE - 2);
 
-    if (this.enemyPreview) for (const n of this.enemyPreview.values()) fillTile(n.x, n.y, 0xd0402a, 0.28);
+    // danger is striped as well as red, so it can't be mistaken for a move
+    const danger = (x: number, y: number) => {
+      fillTile(x, y, 0xd02a1a, 0.34);
+      const px = tileX(x) + 1;
+      const py = tileY(y) + 1;
+      const s = TILE - 2;
+      g.lineStyle(2, 0x6e0f08, 0.6);
+      for (const o of [14, 28]) g.lineBetween(px + o, py, px, py + o).lineBetween(px + s, py + o, px + o, py + s);
+      g.lineBetween(px + s, py, px, py + s);
+    };
+
+    if (this.enemyPreview) for (const n of this.enemyPreview.values()) danger(n.x, n.y);
 
     if (this.mode === 'selected' && this.reach && this.selected) {
-      for (const n of this.reach.values()) fillTile(n.x, n.y, 0x4a90e2, 0.38);
+      for (const n of this.reach.values()) {
+        fillTile(n.x, n.y, 0x2f6bff, 0.6);
+        g.lineStyle(1.5, 0xffffff, 0.8).strokeRect(tileX(n.x) + 2, tileY(n.y) + 2, TILE - 4, TILE - 4);
+      }
       // guns that haven't moved show their firing range
       const u = this.selected;
       if (UNIT_STATS[u.type].indirect && !u.moved) {
@@ -597,12 +611,12 @@ export class BattleScene extends Phaser.Scene {
         for (let y = 0; y < this.state.scenario.height; y++)
           for (let x = 0; x < this.state.scenario.width; x++) {
             const d = manhattan({ x, y }, u);
-            if (d >= r.min && d <= r.max) g.lineStyle(2, 0xd0402a, 0.7).strokeRect(tileX(x) + 3, tileY(y) + 3, TILE - 6, TILE - 6);
+            if (d >= r.min && d <= r.max) g.lineStyle(2.5, 0xb01c10, 0.9).strokeRect(tileX(x) + 3, tileY(y) + 3, TILE - 6, TILE - 6);
           }
       }
     }
     if (this.mode === 'targeting') {
-      for (const t of this.targets) fillTile(t.x, t.y, 0xd0402a, 0.5);
+      for (const t of this.targets) danger(t.x, t.y);
     }
     if (this.hover) {
       g.lineStyle(2, 0xffffff, 0.9).strokeRect(tileX(this.hover.x) + 1, tileY(this.hover.y) + 1, TILE - 2, TILE - 2);
@@ -805,14 +819,14 @@ export class BattleScene extends Phaser.Scene {
       g.fillStyle(0x2b2419, 0.25).fillRect(bx, y, bw, 14);
       g.fillStyle(SIDE_COLORS[side].main, 1).fillRect(bx, y, bw * frac, 14);
       const rx = bx + bw * this.state.scenario.routThreshold[side];
-      g.lineStyle(2, 0x9c2f2f, 1).lineBetween(rx, y - 3, rx, y + 17);
+      for (const [width, color] of [[6, 0xffffff], [3, 0x1a1a1a]]) g.lineStyle(width, color, 1).lineBetween(rx, y - 4, rx, y + 18);
       g.lineStyle(1, 0x2b2419, 1).strokeRect(bx, y, bw, 14);
       lines.push(`${SIDE_COLORS[side].name} ${Math.round(frac * 100)}%`);
     });
     this.barText.setText(lines.join('\n'));
 
     this.objText.setText(
-      'Objectives (red line on bars = rout point)\n' +
+      'Objectives (black line on bars = rout point)\n' +
         this.state.objectives
           .map((o) => {
             const status = o.owner === o.capturedBy ? 'TAKEN' : o.capturePoints < 20 ? `capture ${o.capturePoints}/20` : 'held';

@@ -20,14 +20,20 @@ export class TitleScene extends Phaser.Scene {
 
   create() {
     const g = this.add.graphics();
-    // backdrop: dusky sky over rolling fields
-    g.fillGradientStyle(0x3a2f24, 0x3a2f24, 0x8a6a3e, 0x8a6a3e, 1);
+    // backdrop: morning sky over rolling fields
+    g.fillGradientStyle(0x3f8fd6, 0x3f8fd6, 0xfbe6b4, 0xfbe6b4, 1);
     g.fillRect(0, 0, GAME_W, GAME_H * 0.62);
-    g.fillStyle(0x5d6a33, 1).fillRect(0, GAME_H * 0.62, GAME_W, GAME_H * 0.38);
-    g.fillStyle(0x4b5729, 1);
+    g.fillStyle(0x7fbd4c, 1).fillRect(0, GAME_H * 0.62, GAME_W, GAME_H * 0.38);
+    g.fillStyle(0x93cb5c, 1);
     for (let i = 0; i < 7; i++) g.fillEllipse(120 + i * 190, GAME_H * 0.63, 340, 70);
-    g.fillStyle(0x2f3a1a, 1);
-    for (let i = 0; i < 26; i++) g.fillCircle(30 + i * 50, GAME_H * 0.6 - (i % 3) * 6, 18 + (i % 4) * 3);
+    for (let i = 0; i < 26; i++) {
+      const x = 30 + i * 50;
+      const y = GAME_H * 0.6 - (i % 3) * 6;
+      const r = 18 + (i % 4) * 3;
+      g.fillStyle(0x235a2c, 1).fillCircle(x, y, r);
+      g.fillStyle(0x3f9440, 1).fillCircle(x - 1, y - 2, r - 3);
+      g.fillStyle(0x77c65a, 1).fillCircle(x - r * 0.3, y - r * 0.4, r * 0.4);
+    }
 
     this.add
       .text(GAME_W / 2, 92, 'UNCIVIL', { fontFamily: FONT, fontSize: '84px', color: '#efe3c2', fontStyle: 'bold' })
@@ -47,8 +53,9 @@ export class TitleScene extends Phaser.Scene {
     music.play('title');
     addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, sampleVoice);
     this.add
-      .text(GAME_W - 16, 50, 'Click anywhere to start the sound', { fontFamily: FONT, fontSize: '12px', color: '#cdbf98', fontStyle: 'italic' })
+      .text(GAME_W - 16, 50, 'Click anywhere to start the sound', { fontFamily: FONT, fontSize: '12px', color: '#fff8e0', fontStyle: 'italic' })
       .setOrigin(1, 0)
+      .setStroke('#1b1712', 3)
       .setName('musicHint');
     this.input.once('pointerdown', () => this.children.getByName('musicHint')?.destroy());
 
@@ -78,10 +85,9 @@ export class TitleScene extends Phaser.Scene {
         GAME_W / 2,
         GAME_H - 22,
         'A turn-based tactics game. Leaders and units are historical; dialog is dramatized. All art is drawn in code.',
-        { fontFamily: FONT, fontSize: '14px', color: '#efe3c2' },
+        { fontFamily: FONT, fontSize: '14px', color: INK },
       )
-      .setOrigin(0.5)
-      .setStroke('#1b1712', 4);
+      .setOrigin(0.5);
   }
 
   private buildHistoricalCheckbox() {
@@ -92,13 +98,14 @@ export class TitleScene extends Phaser.Scene {
       .text(GAME_W / 2 + (size + gap) / 2, y, 'Historical mode: click one of your units to see what it really did next', {
         fontFamily: FONT,
         fontSize: '17px',
-        color: '#efe3c2',
+        color: INK,
         fontStyle: 'bold',
       })
       .setOrigin(0.5)
-      .setStroke('#1b1712', 5);
+      .setDepth(1);
     const w = size + gap + label.width;
     const x = (GAME_W - w) / 2;
+    panel(this, x - 16, y - 16, w + 32, 32, 0.92);
     const g = this.add.graphics();
     const draw = () => {
       g.clear();
