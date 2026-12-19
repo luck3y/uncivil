@@ -31,7 +31,7 @@ import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS,
 import { makeButton, panel, type Button } from '../ui/widgets';
 import type { PlayMode } from './TitleScene';
 
-type InputMode = 'idle' | 'selected' | 'menu' | 'targeting' | 'busy' | 'over';
+type InputMode = 'idle' | 'selected' | 'menu' | 'targeting' | 'endWarning' | 'busy' | 'over';
 type Controller = 'human' | 'ai';
 
 const MOVE_MS = 90; // per tile
@@ -61,6 +61,8 @@ export class BattleScene extends Phaser.Scene {
   private menu: Phaser.GameObjects.Container | null = null;
   private enemyPreview: Map<string, ReachNode> | null = null;
   private hover: Point | null = null;
+  /** The "units can still act" panel and the highlights on those units. */
+  private endWarning: Phaser.GameObjects.GameObject[] = [];
 
   // panel widgets
   private headerText!: Phaser.GameObjects.Text;
@@ -92,6 +94,7 @@ export class BattleScene extends Phaser.Scene {
     this.menu = null;
     this.enemyPreview = null;
     this.hover = null;
+    this.endWarning = [];
     this.dialogQueue = [];
     this.dialogResolve = null;
   }
@@ -122,7 +125,11 @@ export class BattleScene extends Phaser.Scene {
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onPointerDown(p));
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => this.onPointerMove(p));
     this.input.keyboard?.on('keydown-ESC', () => this.cancel());
-    this.input.keyboard?.on('keydown-E', () => this.tryEndTurn());
+    this.input.keyboard?.on('keydown-E', () => {
+      if (!this.canEndTurn()) return;
+      sfx.play((s, t) => s.beep(t)); // the on-screen button beeps by itself
+      this.tryEndTurn();
+    });
     this.input.keyboard?.on('keydown-SPACE', () => this.advanceDialog());
     this.input.keyboard?.on('keydown-ENTER', () => this.advanceDialog());
 
@@ -168,11 +175,75 @@ export class BattleScene extends Phaser.Scene {
     }
   }
 
+  private canEndTurn(): boolean {
+    return this.controllers[this.state.active] === 'human' && ['idle', 'selected', 'endWarning'].includes(this.mode);
+  }
+
+  /** End the turn, but warn first if units can still act. Asking again goes ahead. */
   private tryEndTurn() {
-    if (this.controllers[this.state.active] !== 'human') return;
-    if (this.mode !== 'idle' && this.mode !== 'selected') return;
+    if (!this.canEndTurn()) return;
+    const confirmed = this.mode === 'endWarning';
+    this.closeEndWarning();
     this.clearSelection();
+    const ready = confirmed ? [] : this.unitsAbleToAct();
+    if (ready.length) return this.openEndWarning(ready);
     void this.advanceTurn();
+  }
+
+  /** The active side's units that could still move, attack or capture. */
+  private unitsAbleToAct(): Unit[] {
+    return this.state.units.filter(
+      (u) =>
+        u.side === this.state.active &&
+        !u.acted &&
+        (reachableTiles(this.state, u).size > 1 || targetsFrom(this.state, u, u).length > 0 || canCapture(this.state, u)),
+    );
+  }
+
+  private openEndWarning(ready: Unit[]) {
+    this.mode = 'endWarning';
+    this.refreshPanel();
+
+    const g = this.add.graphics().setDepth(30);
+    for (const u of ready) {
+      const x = tileX(u.x);
+      const y = tileY(u.y);
+      g.lineStyle(6, 0x2b2419, 0.9).strokeRoundedRect(x, y, TILE, TILE, 6);
+      g.lineStyle(3, 0xffd84a, 1).strokeRoundedRect(x, y, TILE, TILE, 6);
+    }
+    this.tweens.add({ targets: g, alpha: 0.35, duration: 450, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+
+    // Over the lower side panel, so it never hides a highlighted unit.
+    const x = PANEL_X;
+    const y = GAME_H - 218;
+    const w = PANEL_W;
+    const h = 210;
+    const layer = this.add.container(0, 0).setDepth(70);
+    // keeps clicks from reaching the buttons underneath
+    layer.add(this.add.rectangle(x, y, w, h, 0x000000, 0).setOrigin(0).setInteractive());
+    layer.add(panel(this, x, y, w, h));
+    const count = ready.length === 1 ? '1 unit can still act' : `${ready.length} units can still act`;
+    layer.add(this.add.text(x + w / 2, y + 26, count, { fontFamily: FONT, fontSize: '20px', color: '#9c2f2f', fontStyle: 'bold' }).setOrigin(0.5));
+    layer.add(
+      this.add
+        .text(x + w / 2, y + 62, 'Highlighted on the map. Click one to\ngive it orders, or end the turn anyway.', { fontFamily: FONT, fontSize: '14px', color: INK, align: 'center' })
+        .setOrigin(0.5),
+    );
+    layer.add(makeButton(this, x + 14, y + 94, w - 28, 44, 'End turn anyway (E)', () => this.tryEndTurn()));
+    // sits where End Turn was, so a double click doesn't end the turn
+    layer.add(makeButton(this, x + 14, y + 148, w - 28, 46, 'Keep playing (Esc)', () => this.cancel()));
+    this.endWarning = [g, layer];
+  }
+
+  private closeEndWarning() {
+    if (this.mode !== 'endWarning') return;
+    for (const o of this.endWarning) {
+      this.tweens.killTweensOf(o);
+      o.destroy();
+    }
+    this.endWarning = [];
+    this.mode = 'idle';
+    this.refreshPanel();
   }
 
   private async advanceTurn() {
@@ -284,6 +355,10 @@ export class BattleScene extends Phaser.Scene {
     const t = this.tileFromPointer(p);
     if (this.mode === 'busy' || this.mode === 'over') return;
     if (this.controllers[this.state.active] !== 'human') return;
+    if (this.mode === 'endWarning') {
+      if (!t) return;
+      this.closeEndWarning(); // then treat it as a normal click on the map
+    }
 
     switch (this.mode) {
       case 'idle': {
@@ -326,7 +401,7 @@ export class BattleScene extends Phaser.Scene {
   private selectedPreviewId: string | null = null;
 
   private select(u: Unit) {
-    sfx.play((s, t) => s.select(t));
+    sfx.play((s, t) => s.beep(t));
     this.selected = u;
     this.reach = reachableTiles(this.state, u);
     this.enemyPreview = null;
@@ -413,6 +488,7 @@ export class BattleScene extends Phaser.Scene {
 
   private cancel() {
     if (this.dialogResolve) return;
+    if (this.mode === 'endWarning') return this.closeEndWarning();
     if (this.mode === 'targeting') {
       this.targets = [];
       this.mode = 'menu';

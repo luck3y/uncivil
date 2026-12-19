@@ -134,7 +134,7 @@ export class TitleScene extends Phaser.Scene {
     options.forEach((o, i) => {
       const zone = this.add.zone(segX + segW * i + segW / 2, y + 14 + segH / 2, segW, segH).setInteractive({ useHandCursor: true });
       zone.on('pointerdown', () => {
-        sfx.play((s, t) => s.click(t));
+        sfx.play((s, t) => s.beep(t));
         setUnitStyle(o.id);
         render();
       });

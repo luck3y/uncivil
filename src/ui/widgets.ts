@@ -40,7 +40,7 @@ export function makeButton(
   zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
     ev.stopPropagation();
     if (!enabled) return;
-    sfx.play((s, t) => s.click(t));
+    sfx.play((s, t) => s.beep(t));
     onClick();
   });
   c.setEnabled = (on: boolean) => {

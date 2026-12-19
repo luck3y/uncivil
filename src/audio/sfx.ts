@@ -45,15 +45,10 @@ export class SfxSynth {
 
   // ---- interface ----------------------------------------------------------
 
-  click(at: number) {
-    this.tone(at, 0.05, 0.25, 'triangle', 900, 500);
-    this.noise(at, 0.02, 0.1, { type: 'highpass', freq: 3000 });
-  }
-
-  /** Two light snare taps: a unit comes to attention. */
-  select(at: number) {
-    this.snare(at, 0.16);
-    this.snare(at + 0.07, 0.26);
+  /** A soft beep for selecting units, pressing buttons and ending the turn. */
+  beep(at: number) {
+    this.tone(at, 0.16, 0.18, 'sine', 740, 740, 0.012);
+    this.tone(at, 0.1, 0.04, 'sine', 1480, 1480, 0.012);
   }
 
   // ---- movement -----------------------------------------------------------
@@ -341,7 +336,7 @@ class SfxPlayer {
     }
     // cut off anything still sounding
     if (this.master) this.master.gain.value = this.enabled ? VOLUME : 0;
-    this.play((s, t) => s.click(t));
+    this.play((s, t) => s.beep(t));
   }
 
   /** Mumble a line of dialog, cutting off whoever was speaking. */

@@ -51,6 +51,7 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 - Click one of your units to see where it can move (blue). Click a blue tile to move, then choose **Attack**, **Capture**, **Wait** or **Cancel**.
 - Click an enemy unit to see how far it can move (red). It's a good way to see where you'll be exposed.
 - **Right-click** or **Esc** goes back a step. **E** ends your turn. **Space** or a click advances dialog.
+- If you end your turn while units can still move, attack or capture, the game highlights them and asks first. Press **E** again to end the turn anyway.
 
 ### Rules in brief
 
@@ -103,6 +104,7 @@ or the **S** key, separately from the music. The setting is remembered in your b
 | Unit destroyed | A falling drum ruffle |
 | Capturing | Drum roll, then a bugle call when the objective falls |
 | Dialog | A mumbled, made-up-language voice, with its own pitch for each character. Stops when you move on |
+| Selecting units, pressing buttons, ending the turn | A soft beep |
 | Turns, reinforcements, victory, defeat | Bugle calls and drums |
 
 The sounds are in `src/audio/sfx.ts`.
