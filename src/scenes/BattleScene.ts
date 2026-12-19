@@ -22,7 +22,7 @@ import {
   unitAt,
   type ReachNode,
 } from '../engine/rules';
-import { otherSide, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type Unit, type UnitType } from '../engine/types';
+import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type Unit, type UnitType } from '../engine/types';
 import { music } from '../audio/music';
 import { sfx, type Voice } from '../audio/sfx';
 import { BULL_RUN } from '../scenario/bullrun';
@@ -86,6 +86,7 @@ export class BattleScene extends Phaser.Scene {
   private dialogQueue: DialogLine[] = [];
   private dialogLine: DialogLine | null = null;
   private voiceLabel: Phaser.GameObjects.Text | null = null;
+  private speakerPulse: Phaser.Tweens.Tween | null = null;
 
   constructor() {
     super('battle');
@@ -108,6 +109,7 @@ export class BattleScene extends Phaser.Scene {
     this.dialogResolve = null;
     this.dialogLine = null;
     this.voiceLabel = null;
+    this.speakerPulse = null;
   }
 
   create() {
@@ -889,6 +891,8 @@ export class BattleScene extends Phaser.Scene {
 
   private showNextLine() {
     const line = this.dialogQueue.shift();
+    this.speakerPulse?.stop();
+    this.speakerPulse = null;
     this.dialogLayer.removeAll(true);
     this.dialogLine = line ?? null;
     this.voiceLabel = null;
@@ -900,22 +904,28 @@ export class BattleScene extends Phaser.Scene {
       r?.();
       return;
     }
-    const ch = this.state.scenario.characters.find((c) => c.id === line.speaker) ?? {
+    const ch: Character = this.state.scenario.characters.find((c) => c.id === line.speaker) ?? {
       id: line.speaker,
       name: line.speaker,
       title: '',
-      side: 'neutral' as const,
+      side: 'neutral',
     };
     sfx.speak(line.text, this.voiceOf(line.speaker));
     const mapW = this.state.scenario.width * TILE;
     const w = mapW - 24;
     const h = 150;
     const x = MAP_X + 12;
-    const y = MAP_Y + this.state.scenario.height * TILE - h - 12;
+    const units = this.state.units.filter((u) => ch.units?.includes(u.id));
+    // at the bottom of the map, unless that hides more of the speaker's units than the top would
+    const top = MAP_Y + 12;
+    const bottom = MAP_Y + this.state.scenario.height * TILE - h - 12;
+    const hidden = (at: number) => units.filter((u) => tileY(u.y) < at + h && tileY(u.y) + TILE > at).length;
+    const y = hidden(top) < hidden(bottom) ? top : bottom;
 
     const blocker = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.15).setOrigin(0).setInteractive({ useHandCursor: true });
     blocker.on('pointerdown', () => this.advanceDialog());
     this.dialogLayer.add(blocker);
+    this.highlightSpeaker(units);
     this.dialogLayer.add(panel(this, x, y, w, h));
     if (ch.side !== 'neutral') {
       this.dialogLayer.add(this.add.rectangle(x + 6, y + 6, 6, h - 12, SIDE_COLORS[ch.side].main).setOrigin(0));
@@ -938,6 +948,20 @@ export class BattleScene extends Phaser.Scene {
       .on('pointerdown', () => this.toggleDialogVoice());
     this.dialogLayer.add(this.voiceLabel);
     this.dialogLayer.setVisible(true);
+  }
+
+  /** A slow pulse around the units led by whoever is speaking. Outline only: a tint makes Union blue look grey. */
+  private highlightSpeaker(units: Unit[]) {
+    if (!units.length) return;
+    const g = this.add.graphics();
+    for (const u of units) {
+      const x = tileX(u.x);
+      const y = tileY(u.y);
+      g.lineStyle(7, 0x2b2419, 0.9).strokeRoundedRect(x - 1, y - 1, TILE + 2, TILE + 2, 7);
+      g.lineStyle(4, 0xffd84a, 1).strokeRoundedRect(x - 1, y - 1, TILE + 2, TILE + 2, 7);
+    }
+    this.dialogLayer.add(g);
+    this.speakerPulse = this.tweens.add({ targets: g, alpha: 0.25, duration: 750, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
   }
 
   /** Each character keeps one voice; irrational steps keep neighbours in the cast apart. */

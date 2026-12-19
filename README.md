@@ -60,6 +60,13 @@ Choose how characters talk on the title screen, or press **V** during a battle:
 
 The **Sounds** button turns both off. The code is in `src/audio/sfx.ts` (`talk`) and `src/audio/speech.ts`.
 
+## Who is speaking
+
+While a commander talks, a gold outline gently flashes around their unit on the map. Division
+commanders light up every unit they lead. Army commanders and staff officers have
+no unit of their own, so nothing flashes for them. Set this with `units` in a
+scenario's `characters` list.
+
 ## Portraits
 
 Each officer in the dialog has a cartoon portrait drawn in code, loosely based on

@@ -89,6 +89,8 @@ export interface Character {
   name: string;
   title: string;
   side: Side | 'neutral';
+  /** Ids of the units this character leads, highlighted on the map while they speak. */
+  units?: string[];
 }
 
 export interface DialogLine {
