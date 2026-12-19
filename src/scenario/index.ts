@@ -7,6 +7,7 @@ import { BULL_RUN } from './bullrun';
 import { CHANCELLORSVILLE } from './chancellorsville';
 import { CHATTANOOGA } from './chattanooga';
 import { CHICKAMAUGA } from './chickamauga';
+import { FIVE_FORKS } from './fiveforks';
 import { GETTYSBURG } from './gettysburg';
 import { SHILOH } from './shiloh';
 import { SUMTER } from './sumter';
@@ -14,12 +15,10 @@ import { SUMTER } from './sumter';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, CHANCELLORSVILLE, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA];
+export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, CHANCELLORSVILLE, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
-export const PLANNED: { title: string; date: string }[] = [
-  { title: 'Five Forks', date: 'April 1865' },
-];
+export const PLANNED: { title: string; date: string }[] = [];
 
 export const battleById = (id: string): Scenario => [TUTORIAL, ...BATTLES].find((b) => b.id === id) ?? BULL_RUN;
 
@@ -66,5 +65,11 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "The army is shut up in Chattanooga. Horses die by the thousand, and soldiers steal the corn that is meant for them. Then Grant arrives, with Sherman's men from Vicksburg and Hooker's from Virginia, and opens a new supply line that the soldiers call the Cracker Line. Now he wants Bragg off those hills.",
     confederate:
       "From Missionary Ridge and Lookout Mountain you look down on a trapped and hungry Union army. But Bragg's generals have asked President Davis to remove him, and Davis has refused. Longstreet has been sent away to Knoxville with a quarter of the army. And now Grant is in Chattanooga.",
+  },
+  [FIVE_FORKS.id]: {
+    union:
+      "A year and a half has passed. Grant commands every Union army now. Sherman has taken Atlanta and marched to the sea, Lincoln has been elected again, and slavery is being voted out of the Constitution. Lee is pinned in his trenches at Petersburg, starving, with one railroad left. Sheridan is sent to take it.",
+    confederate:
+      "A year and a half has passed. Atlanta is gone, and Savannah, and Charleston. For nine months Lee has held Petersburg with fewer men every week, barefoot and living on a handful of corn. One railroad is still open. Lose the crossroads at Five Forks, and it is cut, and Richmond is lost with it.",
   },
 };
