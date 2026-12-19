@@ -16,6 +16,7 @@
 //              F=ford  B=bridge  o=farmhouse  t=village  *=objective
 
 import type { DialogLine, GameState, Scenario, Unit } from '../engine/types';
+import { BULL_RUN_HISTORY } from './bullrunHistory';
 
 /** Column of Bull Run in each row (west bank is x < riverX[y]). */
 const RIVER_X = [7, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
@@ -35,6 +36,7 @@ export const BULL_RUN: Scenario = {
   blurb:
     'Three months after Fort Sumter, General McDowell marches 35,000 untested volunteers against the Confederate army along Bull Run. ' +
     'Instead of attacking head-on, he sends a column on a long flanking march to cross upstream at Sudley Ford and roll up the Confederate left.',
+  history: BULL_RUN_HISTORY,
   width: 22,
   height: 15,
   map: [

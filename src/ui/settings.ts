@@ -23,6 +23,27 @@ export function setUnitStyle(s: UnitStyle) {
   }
 }
 
+/** Historical mode: clicking a unit shows what it really did next. */
+const HISTORY_KEY = 'uncivil.historical';
+let historical = false;
+
+try {
+  historical = localStorage.getItem(HISTORY_KEY) === 'on';
+} catch {
+  /* storage unavailable: keep default */
+}
+
+export const getHistorical = (): boolean => historical;
+
+export function setHistorical(on: boolean) {
+  historical = on;
+  try {
+    localStorage.setItem(HISTORY_KEY, on ? 'on' : 'off');
+  } catch {
+    /* ignore */
+  }
+}
+
 /** How dialog sounds: made-up mumbling, or the browser's text-to-speech. */
 export type DialogVoice = 'mumble' | 'speech';
 

@@ -30,6 +30,18 @@ Other commands:
 > folder syncs to OneDrive, consider excluding `node_modules` from sync
 > (or keeping the repo outside OneDrive and pushing to GitHub instead).
 
+## Historical mode
+
+Tick **Historical mode** on the title screen, then start any battle. Clicking one of
+your units draws a gold line to where it really went next, with a short note on what
+it was doing. You're free to ignore it. Each turn stands for a clock time between
+9 AM and 5 PM. The notes follow the clock, not how your own battle is going.
+
+Positions are approximate, because the map and turns are simplified. Some units are
+thinly covered by the sources used (mainly the National Park Service's Manassas
+pages and booklet), so their routes are partly guesswork and the note says so. The
+data is in `src/scenario/bullrunHistory.ts`.
+
 ## Unit styles
 
 The title screen has a **Unit style** switch, remembered in your browser:
@@ -135,8 +147,10 @@ src/
     rules.ts       Movement, combat, capture, turns, victory, scripted events
     actions.ts     One entry point to apply a unit action (UI, AI and sim share it)
     ai.ts          Computer opponent
+    history.ts     Looks up a unit's historical move
   scenario/
     bullrun.ts     Map, order of battle, reinforcements, objectives, dialog
+    bullrunHistory.ts  Where each unit really went, for historical mode
   audio/           Synthesized music (ABC reader, tune list, fife/drum player) and sound effects
   scenes/          Phaser scenes: title screen and battle
   ui/              Procedural drawing (map, counters, figures, portraits), theme, buttons, settings

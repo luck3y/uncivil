@@ -6,7 +6,7 @@ import { addAudioControls } from '../ui/musicToggle';
 import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import type { Unit, UnitType, Side } from '../engine/types';
 import { makeUnitCounter } from '../ui/draw';
-import { getDialogVoice, getUnitStyle, setDialogVoice, setUnitStyle, type DialogVoice, type UnitStyle } from '../ui/settings';
+import { getDialogVoice, getHistorical, getUnitStyle, setDialogVoice, setHistorical, setUnitStyle, type DialogVoice, type UnitStyle } from '../ui/settings';
 import { makeButton, panel } from '../ui/widgets';
 
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
@@ -56,17 +56,18 @@ export class TitleScene extends Phaser.Scene {
     };
     const bw = 360;
     const bx = GAME_W / 2 - bw - 12;
-    makeButton(this, bx, 360, bw, 60, 'Command the Union', () => start('union'), {
+    makeButton(this, bx, 342, bw, 60, 'Command the Union', () => start('union'), {
       fill: SIDE_COLORS.union.light,
       fontSize: 20,
     });
-    makeButton(this, GAME_W / 2 + 12, 360, bw, 60, 'Command the Confederacy', () => start('confederate'), {
+    makeButton(this, GAME_W / 2 + 12, 342, bw, 60, 'Command the Confederacy', () => start('confederate'), {
       fill: SIDE_COLORS.confederate.light,
       fontSize: 20,
     });
-    makeButton(this, bx, 434, bw, 44, 'Two players (same screen)', () => start('hotseat'));
-    makeButton(this, GAME_W / 2 + 12, 434, bw, 44, 'Watch the computer play', () => start('watch'));
+    makeButton(this, bx, 412, bw, 44, 'Two players (same screen)', () => start('hotseat'));
+    makeButton(this, GAME_W / 2 + 12, 412, bw, 44, 'Watch the computer play', () => start('watch'));
 
+    this.buildHistoricalCheckbox();
     this.buildStyleToggle();
     this.buildVoiceToggle();
 
@@ -79,6 +80,38 @@ export class TitleScene extends Phaser.Scene {
       )
       .setOrigin(0.5)
       .setStroke('#1b1712', 4);
+  }
+
+  private buildHistoricalCheckbox() {
+    const y = 478;
+    const size = 20;
+    const gap = 10;
+    const label = this.add
+      .text(GAME_W / 2 + (size + gap) / 2, y, 'Historical mode: click one of your units to see what it really did next', {
+        fontFamily: FONT,
+        fontSize: '17px',
+        color: '#efe3c2',
+        fontStyle: 'bold',
+      })
+      .setOrigin(0.5)
+      .setStroke('#1b1712', 5);
+    const w = size + gap + label.width;
+    const x = (GAME_W - w) / 2;
+    const g = this.add.graphics();
+    const draw = () => {
+      g.clear();
+      g.fillStyle(0xefe3c2, 1).fillRoundedRect(x, y - size / 2, size, size, 4);
+      g.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(x, y - size / 2, size, size, 4);
+      if (getHistorical()) g.lineStyle(3.5, 0x2f4e8c, 1).lineBetween(x + 4, y, x + 9, y + 5).lineBetween(x + 8, y + 5, x + 16, y - 5);
+    };
+    draw();
+    const zone = this.add.zone(GAME_W / 2, y, w + 12, 30).setInteractive({ useHandCursor: true });
+    zone.on('pointerdown', () => {
+      music.unlock();
+      sfx.play((s, t) => s.beep(t));
+      setHistorical(!getHistorical());
+      draw();
+    });
   }
 
   /** Modern / Traditional unit style switch with a live preview of all six units. */

@@ -113,6 +113,21 @@ export interface ScenarioEvent {
   lines: DialogLine[] | ((state: GameState) => DialogLine[]);
 }
 
+/** A unit's historical destination and what it was doing, from `turn` until its next step. */
+export interface HistoricalStep {
+  turn: number;
+  x: number;
+  y: number;
+  note: string;
+}
+
+export interface ScenarioHistory {
+  /** Clock time of each turn, starting with turn 1. */
+  times: string[];
+  /** By unit id. Steps are in turn order. `uncertain`: thinly documented, so partly guesswork. */
+  units: Record<string, { track: HistoricalStep[]; uncertain?: boolean }>;
+}
+
 export interface Scenario {
   id: string;
   title: string;
@@ -138,6 +153,8 @@ export interface Scenario {
   events: ScenarioEvent[];
   briefing: Record<Side, string[]>;
   outro: Record<Side, DialogLine[]>; // keyed by winning side
+  /** What really happened, for historical mode. */
+  history?: ScenarioHistory;
 }
 
 export interface AttackResult {

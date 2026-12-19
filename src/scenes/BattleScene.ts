@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import { performAction, type UnitAction } from '../engine/actions';
 import { nextAIAction } from '../engine/ai';
+import { historicalMove, historicalTime } from '../engine/history';
 import { TERRAIN, UNIT_STATS } from '../engine/data';
 import {
   attackRange,
@@ -28,7 +29,7 @@ import { BULL_RUN } from '../scenario/bullrun';
 import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { makePortrait } from '../ui/portraits';
-import { getDialogVoice, setDialogVoice } from '../ui/settings';
+import { getDialogVoice, getHistorical, setDialogVoice } from '../ui/settings';
 import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeButton, panel, type Button } from '../ui/widgets';
 import type { PlayMode } from './TitleScene';
@@ -66,6 +67,9 @@ export class BattleScene extends Phaser.Scene {
   /** The "units can still act" panel and the highlights on those units. */
   private endWarning: Phaser.GameObjects.GameObject[] = [];
 
+  /** Historical mode: the note and map route for the unit last clicked. */
+  private historyLayer: Phaser.GameObjects.Container | null = null;
+
   // panel widgets
   private headerText!: Phaser.GameObjects.Text;
   private turnText!: Phaser.GameObjects.Text;
@@ -99,6 +103,7 @@ export class BattleScene extends Phaser.Scene {
     this.enemyPreview = null;
     this.hover = null;
     this.endWarning = [];
+    this.historyLayer = null;
     this.dialogQueue = [];
     this.dialogResolve = null;
     this.dialogLine = null;
@@ -371,7 +376,9 @@ export class BattleScene extends Phaser.Scene {
       case 'idle': {
         if (!t) return;
         const u = unitAt(this.state, t.x, t.y);
+        this.clearHistory();
         if (u && u.side === this.state.active && !u.acted) return this.select(u);
+        if (u && u.side === this.state.active) this.showHistory(u); // done for the turn, but still worth reading about
         if (u && u.side !== this.state.active) {
           // show the enemy's movement range as a planning aid
           this.enemyPreview = this.enemyPreview && this.selectedPreviewId === u.id ? null : reachableTiles(this.state, { ...u, moved: false });
@@ -389,7 +396,9 @@ export class BattleScene extends Phaser.Scene {
         // clicking an enemy you can hit from where you stand
         const other = unitAt(this.state, t.x, t.y);
         if (other && other.side === this.state.active && !other.acted) return this.select(other);
-        return this.clearSelection();
+        this.clearSelection();
+        if (other && other.side === this.state.active) this.showHistory(other);
+        return;
       }
       case 'menu':
         // clicks outside the menu go back a step
@@ -413,6 +422,7 @@ export class BattleScene extends Phaser.Scene {
     this.reach = reachableTiles(this.state, u);
     this.enemyPreview = null;
     this.mode = 'selected';
+    this.showHistory(u);
     this.drawOverlay();
     this.refreshInfo();
   }
@@ -474,6 +484,7 @@ export class BattleScene extends Phaser.Scene {
 
   private finishHumanAction(action: UnitAction) {
     this.closeMenu();
+    this.clearHistory();
     this.mode = 'busy';
     this.targets = [];
     this.selected = null;
@@ -522,6 +533,7 @@ export class BattleScene extends Phaser.Scene {
 
   private clearSelection() {
     this.closeMenu();
+    this.clearHistory();
     if (this.selected) this.views.get(this.selected.id)?.setPosition(centerX(this.selected.x), centerY(this.selected.y));
     this.selected = null;
     this.reach = null;
@@ -593,6 +605,54 @@ export class BattleScene extends Phaser.Scene {
     if (this.hover) {
       g.lineStyle(2, 0xffffff, 0.9).strokeRect(tileX(this.hover.x) + 1, tileY(this.hover.y) + 1, TILE - 2, TILE - 2);
     }
+  }
+
+  /** Historical mode: mark where this unit really went and say what it was doing. */
+  private showHistory(u: Unit) {
+    this.clearHistory();
+    if (!getHistorical()) return;
+    const move = historicalMove(this.state, u);
+    if (!move) return;
+    const layer = this.add.container(0, 0).setDepth(30);
+    this.historyLayer = layer;
+
+    const g = this.add.graphics();
+    layer.add(g);
+    const GOLD = 0xffd84a;
+    const DARK = 0x2b2419;
+    const end = move.step;
+    const points = [{ x: u.x, y: u.y }, ...move.path].map((p) => ({ x: centerX(p.x), y: centerY(p.y) }));
+    for (const [width, color] of [[8, DARK], [4, GOLD]]) {
+      g.lineStyle(width, color, 0.9);
+      for (let i = 1; i < points.length; i++) g.lineBetween(points[i - 1].x, points[i - 1].y, points[i].x, points[i].y);
+    }
+    const short = !u.acted && move.reach >= 0 && move.reach < move.path.length - 1;
+    if (short) {
+      const p = points[move.reach + 1];
+      g.fillStyle(DARK, 1).fillCircle(p.x, p.y, 9).fillStyle(GOLD, 1).fillCircle(p.x, p.y, 6.5);
+    }
+    g.lineStyle(6, DARK, 0.9).strokeRoundedRect(tileX(end.x), tileY(end.y), TILE, TILE, 6);
+    g.lineStyle(3, GOLD, 1).strokeRoundedRect(tileX(end.x), tileY(end.y), TILE, TILE, 6);
+
+    // the note, over the battle log
+    const x = PANEL_X + 6;
+    const y = MAP_Y + 420;
+    const w = PANEL_W - 12;
+    const h = GAME_H - 76 - y;
+    layer.add(panel(this, x, y, w, h));
+    layer.add(this.add.text(x + 12, y + 10, `What really happened · ${move.time}`, { fontFamily: FONT, fontSize: '14px', color: '#8a5a00', fontStyle: 'bold' }));
+    layer.add(this.add.text(x + 12, y + 31, end.note, { fontFamily: FONT, fontSize: '14px', color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 24));
+    const hint = !move.path.length ? 'It was here at this point.' : short ? 'The dot is as far as it can get this turn.' : 'The gold line leads to where it went.';
+    layer.add(
+      this.add
+        .text(x + 12, y + h - 10, hint + (move.uncertain ? '\nPartly a guess: our sources say little.' : ''), { fontFamily: FONT, fontSize: '12px', color: '#6b5d42', fontStyle: 'italic' })
+        .setOrigin(0, 1),
+    );
+  }
+
+  private clearHistory() {
+    this.historyLayer?.destroy();
+    this.historyLayer = null;
   }
 
   private async animatePath(unitId: string, path: Point[]) {
@@ -724,7 +784,8 @@ export class BattleScene extends Phaser.Scene {
     const col = SIDE_COLORS[s];
     this.headerText.setText(`${col.name} to move`).setColor(col.css);
     const ctrl = this.controllers[s] === 'human' ? 'Human' : 'Computer';
-    this.turnText.setText(`Turn ${this.state.turn} of ${this.state.scenario.turnLimit}  ·  ${ctrl}`);
+    const clock = getHistorical() ? `  ·  ${historicalTime(this.state)}` : '';
+    this.turnText.setText(`Turn ${this.state.turn} of ${this.state.scenario.turnLimit}  ·  ${ctrl}${clock}`);
 
     // strength bars with rout line
     const g = this.barsG;
