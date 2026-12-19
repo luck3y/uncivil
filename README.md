@@ -39,6 +39,13 @@ The title screen has a **Unit style** switch, remembered in your browser:
 
 Both are drawn in code: `src/ui/figures.ts` (modern) and `makeUnitCounter` in `src/ui/draw.ts` (traditional).
 
+## Publishing
+
+Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
+(`.github/workflows/deploy.yml`). One-time setup in the GitHub repo:
+**Settings > Pages > Source: GitHub Actions**. The game is then at
+`https://<your-user>.github.io/<repo-name>/`.
+
 ## How to play
 
 - Click one of your units to see where it can move (blue). Click a blue tile to move, then choose **Attack**, **Capture**, **Wait** or **Cancel**.
