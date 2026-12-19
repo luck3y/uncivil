@@ -60,6 +60,11 @@ class MusicPlayer {
     return this.enabled;
   }
 
+  /** The game's one AudioContext, shared with the sound effects. Null until unlocked. */
+  get context(): AudioContext | null {
+    return this.ctx;
+  }
+
   get nowPlaying(): string | null {
     return this.enabled && this.tune ? this.tune.def.title : null;
   }

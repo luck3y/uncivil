@@ -6,7 +6,7 @@ war games, set in the American Civil War. The first scenario is **First Bull Run
 one screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
-period accounts. All art is drawn in code and the music is synthesized live, so there are no image or audio assets yet.
+period accounts. All art is drawn in code and the music and sound effects are synthesized live, so there are no image or audio assets yet.
 
 ## Running it
 
@@ -90,6 +90,22 @@ American Fife Music" (2000, from period bandsmen's tunebooks), O'Neill's *Music 
 Ireland* (1903, transcribed by Henrik Norbeck), and Ryan's Mammoth Collection (1883).
 To add a tune, paste its ABC into `src/audio/tunes.ts`.
 
+## Sound effects
+
+Sound effects are synthesized live too. Toggle them with the **Sounds** button
+or the **S** key, separately from the music. The setting is remembered in your browser.
+
+| Action | Sound |
+| --- | --- |
+| Moving | Infantry: marching feet. Cavalry: a gallop. Artillery: hooves and rumbling wheels. Fords add a splash |
+| Attacking | Infantry: a musket volley. Cavalry: hooves, pistols and sabers. Artillery: cannon, shell whistle and explosion |
+| Return fire | The defender's own weapons. Stronger units fire bigger volleys |
+| Unit destroyed | A falling drum ruffle |
+| Capturing | Drum roll, then a bugle call when the objective falls |
+| Turns, reinforcements, victory, defeat | Bugle calls and drums |
+
+The sounds are in `src/audio/sfx.ts`.
+
 ## Project layout
 
 ```
@@ -102,7 +118,7 @@ src/
     ai.ts          Computer opponent
   scenario/
     bullrun.ts     Map, order of battle, reinforcements, objectives, dialog
-  audio/           Synthesized music: ABC reader, tune list, fife/drum player
+  audio/           Synthesized music (ABC reader, tune list, fife/drum player) and sound effects
   scenes/          Phaser scenes: title screen and battle
   ui/              Procedural drawing (map, counters, figures), theme, buttons, settings
 scripts/

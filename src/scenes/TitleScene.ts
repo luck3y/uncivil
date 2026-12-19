@@ -1,7 +1,8 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
+import { sfx } from '../audio/sfx';
 import { BULL_RUN } from '../scenario/bullrun';
-import { addMusicControls } from '../ui/musicToggle';
+import { addAudioControls } from '../ui/musicToggle';
 import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import type { Unit, UnitType, Side } from '../engine/types';
 import { makeUnitCounter } from '../ui/draw';
@@ -42,9 +43,9 @@ export class TitleScene extends Phaser.Scene {
       .setWordWrapWidth(810);
 
     music.play('title');
-    addMusicControls(this, GAME_W - 134, 14, 16, GAME_H - 64);
+    addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64);
     this.add
-      .text(GAME_W - 16, 50, 'Click anywhere to start the music', { fontFamily: FONT, fontSize: '12px', color: '#cdbf98', fontStyle: 'italic' })
+      .text(GAME_W - 16, 50, 'Click anywhere to start the sound', { fontFamily: FONT, fontSize: '12px', color: '#cdbf98', fontStyle: 'italic' })
       .setOrigin(1, 0)
       .setName('musicHint');
     this.input.once('pointerdown', () => this.children.getByName('musicHint')?.destroy());
@@ -133,6 +134,7 @@ export class TitleScene extends Phaser.Scene {
     options.forEach((o, i) => {
       const zone = this.add.zone(segX + segW * i + segW / 2, y + 14 + segH / 2, segW, segH).setInteractive({ useHandCursor: true });
       zone.on('pointerdown', () => {
+        sfx.play((s, t) => s.click(t));
         setUnitStyle(o.id);
         render();
       });

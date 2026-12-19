@@ -21,10 +21,11 @@ import {
   unitAt,
   type ReachNode,
 } from '../engine/rules';
-import { otherSide, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type Unit } from '../engine/types';
+import { otherSide, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type Unit, type UnitType } from '../engine/types';
 import { music } from '../audio/music';
+import { sfx } from '../audio/sfx';
 import { BULL_RUN } from '../scenario/bullrun';
-import { addMusicControls } from '../ui/musicToggle';
+import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makePortrait, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeButton, panel, type Button } from '../ui/widgets';
@@ -35,6 +36,12 @@ type Controller = 'human' | 'ai';
 
 const MOVE_MS = 90; // per tile
 const AI_PAUSE = 260;
+const SHELL_MS = 380; // artillery shell flight
+
+interface Shooter {
+  type: UnitType;
+  power: number; // 0-1
+}
 
 export class BattleScene extends Phaser.Scene {
   private playMode: PlayMode = 'union';
@@ -137,7 +144,10 @@ export class BattleScene extends Phaser.Scene {
   private async beginTurn(events: ScenarioEvent[], arrived: Unit[] = []) {
     this.mode = 'busy';
     this.refreshPanel();
+    const human = this.controllers[this.state.active] === 'human';
+    sfx.play((s, t) => s.turn(t, human));
     await this.banner();
+    if (arrived.length) sfx.play((s, t) => s.reinforcements(t));
     for (const u of arrived) {
       const v = this.views.get(u.id);
       if (v) this.tweens.add({ targets: v, scale: { from: 1.6, to: 1 }, duration: 500, ease: 'Back.Out' });
@@ -197,11 +207,16 @@ export class BattleScene extends Phaser.Scene {
     const attacker = { x: action.to.x, y: action.to.y };
     const target = action.targetId ? getUnit(this.state, action.targetId) : undefined;
     const targetPos = target ? { x: target.x, y: target.y } : null;
+    // strengths before the exchange: both sides fire at full voice
+    const shooter = { type: unit.type, power: unit.hp / 100 };
+    const defender = target ? { type: target.type, power: target.hp / 100 } : shooter;
     const outcome = performAction(this.state, action);
     if (outcome.attack && targetPos) {
-      await this.animateAttack(attacker, targetPos, outcome.attack.damage, outcome.attack.counter, UNIT_STATS[unit.type].indirect);
+      await this.animateAttack(attacker, targetPos, outcome.attack.damage, outcome.attack.counter, shooter, defender);
+      if (outcome.attack.defenderDestroyed || outcome.attack.attackerDestroyed) sfx.play((s, t) => s.destroyed(t));
     }
     if (action.then === 'capture') {
+      sfx.play((s, t) => (outcome.captured ? s.captured(t) : s.capturing(t)));
       this.popText(centerX(attacker.x), centerY(attacker.y) - 10, outcome.captured ? 'Captured!' : 'Capturing…', '#f2d98c');
     }
     this.rebuildUnits();
@@ -216,12 +231,14 @@ export class BattleScene extends Phaser.Scene {
     this.clearSelection();
     const res = this.state.result!;
     this.refreshPanel();
-    await this.wait(400);
+    await this.wait(900); // let the capture call or last volley finish
+    const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
+    const lost = human.length === 1 && human[0] !== res.winner;
+    sfx.play((s, t) => (lost ? s.defeat(t) : s.victory(t)));
     await this.playDialog(this.state.scenario.outro[res.winner]);
 
-    const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
     let headline = `${SIDE_COLORS[res.winner].name.toUpperCase()} VICTORY`;
-    if (human.length === 1) headline = human[0] === res.winner ? 'VICTORY' : 'DEFEAT';
+    if (human.length === 1) headline = lost ? 'DEFEAT' : 'VICTORY';
 
     const layer = this.add.container(0, 0).setDepth(200);
     const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
@@ -307,6 +324,7 @@ export class BattleScene extends Phaser.Scene {
   private selectedPreviewId: string | null = null;
 
   private select(u: Unit) {
+    sfx.play((s, t) => s.select(t));
     this.selected = u;
     this.reach = reachableTiles(this.state, u);
     this.enemyPreview = null;
@@ -495,6 +513,11 @@ export class BattleScene extends Phaser.Scene {
   private async animatePath(unitId: string, path: Point[]) {
     const v = this.views.get(unitId);
     if (!v || !path.length) return;
+    const unit = getUnit(this.state, unitId);
+    if (unit) {
+      const splashes = path.flatMap((p, i) => (terrainAt(this.state, p.x, p.y) === 'ford' ? [(i * MOVE_MS) / 1000] : []));
+      sfx.play((s, t) => s.move(t, unit.type, (path.length * MOVE_MS) / 1000, splashes));
+    }
     v.setDepth(10);
     for (const p of path) {
       await this.tween({ targets: v, x: centerX(p.x), y: centerY(p.y), duration: MOVE_MS, ease: 'Linear' });
@@ -502,10 +525,12 @@ export class BattleScene extends Phaser.Scene {
     v.setDepth(0);
   }
 
-  private async animateAttack(from: Point, to: Point, damage: number, counter: number, indirect: boolean) {
+  private async animateAttack(from: Point, to: Point, damage: number, counter: number, attacker: Shooter, defender: Shooter) {
+    const indirect = UNIT_STATS[attacker.type].indirect;
     const g = this.add.graphics().setDepth(40);
     if (indirect) {
       // shell arc
+      sfx.play((s, t) => s.cannon(t, SHELL_MS / 1000));
       const sx = centerX(from.x);
       const sy = centerY(from.y);
       const ex = centerX(to.x);
@@ -513,7 +538,7 @@ export class BattleScene extends Phaser.Scene {
       const ball = this.add.circle(sx, sy, 4, 0x222222).setDepth(41);
       await this.tween({
         targets: ball,
-        duration: 380,
+        duration: SHELL_MS,
         onUpdate: (tw: Phaser.Tweens.Tween) => {
           const k = tw.progress;
           ball.setPosition(sx + (ex - sx) * k, sy + (ey - sy) * k - Math.sin(k * Math.PI) * 50);
@@ -521,7 +546,9 @@ export class BattleScene extends Phaser.Scene {
         x: ex,
       });
       ball.destroy();
+      sfx.play((s, t) => s.explosion(t));
     } else {
+      sfx.play((s, t) => s.strike(t, attacker.type, attacker.power));
       g.lineStyle(3, 0xfff1b0, 0.9).lineBetween(centerX(from.x), centerY(from.y), centerX(to.x), centerY(to.y));
       await this.wait(120);
     }
@@ -532,6 +559,7 @@ export class BattleScene extends Phaser.Scene {
     this.cameras.main.shake(120, 0.003);
     await this.wait(300);
     if (counter > 0) {
+      sfx.play((s, t) => s.strike(t, defender.type, defender.power));
       g.clear();
       g.lineStyle(3, 0xfff1b0, 0.9).lineBetween(centerX(to.x), centerY(to.y), centerX(from.x), centerY(from.y));
       this.popText(centerX(from.x), centerY(from.y) - 12, `-${counter}%`, '#ff6b5a');
@@ -576,7 +604,7 @@ export class BattleScene extends Phaser.Scene {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
     this.add.text(14, 11, `${BULL_RUN.title}  ·  ${BULL_RUN.date}`, { fontFamily: FONT, fontSize: '20px', color: '#efe3c2', fontStyle: 'bold' });
     this.add
-      .text(GAME_W - 150, 14, 'Click unit: select  ·  Click enemy: its range  ·  Esc / right-click: back  ·  E: end turn  ·  M: music', {
+      .text(GAME_W - 276, 14, 'Click unit: select  ·  Click enemy: its range  ·  Esc / right-click: back  ·  E: end turn  ·  M: music  ·  S: sounds', {
         fontFamily: FONT,
         fontSize: '13px',
         color: '#cdbf98',
@@ -586,7 +614,7 @@ export class BattleScene extends Phaser.Scene {
 
   private buildMusic() {
     music.play('battle');
-    addMusicControls(this, GAME_W - 134, 8, MAP_X + 10, MAP_Y + 8);
+    addAudioControls(this, GAME_W - 134, 8, MAP_X + 10, MAP_Y + 8);
   }
 
   private buildPanel() {

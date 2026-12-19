@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser';
+import { sfx } from '../audio/sfx';
 import { FONT, INK, PAPER, PAPER_DARK } from './theme';
 
 export interface Button extends Phaser.GameObjects.Container {
@@ -38,7 +39,9 @@ export function makeButton(
   zone.on('pointerout', () => draw(false, enabled));
   zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
     ev.stopPropagation();
-    if (enabled) onClick();
+    if (!enabled) return;
+    sfx.play((s, t) => s.click(t));
+    onClick();
   });
   c.setEnabled = (on: boolean) => {
     enabled = on;
