@@ -31,7 +31,7 @@ import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { makePortrait } from '../ui/portraits';
-import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, setDialogVoice } from '../ui/settings';
+import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, setDialogVoice } from '../ui/settings';
 import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeButton, panel, type Button } from '../ui/widgets';
 
@@ -104,6 +104,8 @@ export class BattleScene extends Phaser.Scene {
   private dialogResolve: (() => void) | null = null;
   private dialogQueue: DialogLine[] = [];
   private dialogLine: DialogLine | null = null;
+  /** The dialog now showing is story, which the Skip dialog option leaves out. */
+  private telling = false;
   private voiceLabel: Phaser.GameObjects.Text | null = null;
   private speakerPulse: Phaser.Tweens.Tween | null = null;
   /** Auto dialog: time the current line has been up, and the bar under the box that shows it. */
@@ -138,6 +140,7 @@ export class BattleScene extends Phaser.Scene {
     this.dialogQueue = [];
     this.dialogResolve = null;
     this.dialogLine = null;
+    this.telling = false;
     this.voiceLabel = null;
     this.speakerPulse = null;
     this.lineTimer = null;
@@ -468,7 +471,7 @@ export class BattleScene extends Phaser.Scene {
     const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
     const lost = human.length === 1 && human[0] !== res.winner;
     sfx.play((s, t) => (lost ? s.defeat(t) : s.victory(t)));
-    await this.playDialog(this.state.scenario.outro[res.winner]);
+    await this.playStory(this.state.scenario.outro[res.winner]);
 
     let headline = `${SIDE_COLORS[res.winner].name.toUpperCase()} VICTORY`;
     if (human.length === 1) headline = lost ? 'DEFEAT' : 'VICTORY';
@@ -1056,8 +1059,21 @@ export class BattleScene extends Phaser.Scene {
   private async playEvents(events: ScenarioEvent[]) {
     for (const ev of events) {
       const lines = typeof ev.lines === 'function' ? ev.lines(this.state) : ev.lines;
-      await this.playDialog(lines);
+      await this.playStory(lines);
     }
+  }
+
+  /** Dialog the player can choose to skip. */
+  private async playStory(lines: DialogLine[]) {
+    if (this.skippingStory()) return;
+    this.telling = true;
+    await this.playDialog(lines);
+    this.telling = false;
+  }
+
+  /** A tutorial needs its dialog, so it ignores the option. */
+  private skippingStory(): boolean {
+    return getSkipDialog() && !this.state.scenario.tutorial;
   }
 
   private playDialog(lines: DialogLine[]): Promise<void> {
@@ -1194,6 +1210,11 @@ export class BattleScene extends Phaser.Scene {
   /** Auto dialog: run the current line's timer, pausing while the options are open and letting a spoken line finish. */
   update(_time: number, delta: number) {
     if (!this.dialogResolve || !this.lineTimer) return;
+    if (this.telling && this.skippingStory() && !this.optionsOpen()) {
+      // switched on mid-conversation: drop the rest of it
+      this.dialogQueue = [];
+      return this.advanceDialog();
+    }
     if (this.autoAdvancing() && !this.optionsOpen()) this.lineMs += delta;
     if (this.autoAdvancing() && !this.optionsOpen() && this.lineMs >= getDialogSeconds() * 1000 && !isSaying()) return this.advanceDialog();
     this.drawLineTimer();

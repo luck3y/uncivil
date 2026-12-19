@@ -100,6 +100,27 @@ export function setAutoDialog(on: boolean) {
   }
 }
 
+/** Skip dialog: leave out the story conversations. Orders, results, lessons and historical notes stay. */
+const SKIP_KEY = 'uncivil.skipDialog';
+let skipDialog = false;
+
+try {
+  skipDialog = localStorage.getItem(SKIP_KEY) === 'on';
+} catch {
+  /* storage unavailable: keep default */
+}
+
+export const getSkipDialog = (): boolean => skipDialog;
+
+export function setSkipDialog(on: boolean) {
+  skipDialog = on;
+  try {
+    localStorage.setItem(SKIP_KEY, on ? 'on' : 'off');
+  } catch {
+    /* ignore */
+  }
+}
+
 /** Kept to half seconds between 3 and 7. */
 export function setDialogSeconds(v: number) {
   dialogSeconds = Math.min(DIALOG_SECONDS.max, Math.max(DIALOG_SECONDS.min, Math.round(v * 2) / 2));

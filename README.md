@@ -88,6 +88,10 @@ stays up, from 3 to 7 seconds. With spoken dialog, a longer line stays until the
 has finished. You can still click or press **Space** to skip ahead,
 and the timer waits while the options are open.
 
+**Skip dialog** (off by default) leaves out the conversations between commanders. You
+still get your orders before a battle, turn banners, the battle log, and the victory or
+defeat screen. The tutorial and the notes in historical mode are not skipped.
+
 ## Dialog voices
 
 Choose how characters talk on the title screen, or press **V** during a battle:

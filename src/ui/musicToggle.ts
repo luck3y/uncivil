@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { DIALOG_SECONDS, getAutoDialog, getDialogSeconds, getVolume, setAutoDialog, setDialogSeconds, setVolume, type VolumeKind } from './settings';
+import { DIALOG_SECONDS, getAutoDialog, getDialogSeconds, getSkipDialog, getVolume, setAutoDialog, setDialogSeconds, setSkipDialog, setVolume, type VolumeKind } from './settings';
 import { FONT, INK, PAPER, PAPER_DARK } from './theme';
 import { makeSlider, panel } from './widgets';
 
@@ -88,10 +88,10 @@ export function addAudioControls(scene: Phaser.Scene, x: number, y: number, capt
   return () => options !== null;
 }
 
-/** The options panel: volume sliders and auto dialog, with its top right corner at (right, y). */
+/** The options panel: volume sliders, auto dialog and skip dialog, with its top right corner at (right, y). */
 function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, drawSounds: () => void) {
   const w = 310;
-  const h = 232;
+  const h = 272;
   const sliderX = 126;
   const sliderW = 118;
   const x = right - w;
@@ -154,28 +154,35 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   });
   writeSeconds();
 
-  const auto = valueText(rowY(3));
-  const pill = scene.add.graphics();
-  const drawAuto = () => {
-    const on = getAutoDialog();
+  const addSwitch = (row: number, name: string, get: () => boolean, set: (on: boolean) => void) => {
     const px = x + sliderX;
-    const py = rowY(3);
-    pill.clear();
-    pill.fillStyle(on ? 0x2f4e8c : PAPER_DARK, 1).fillRoundedRect(px, py - 10, 42, 20, 10);
-    pill.lineStyle(1.5, 0x2b2419, 1).strokeRoundedRect(px, py - 10, 42, 20, 10);
-    pill.fillStyle(PAPER, 1).fillCircle(px + (on ? 32 : 10), py, 8);
-    pill.lineStyle(1.5, 0x2b2419, 1).strokeCircle(px + (on ? 32 : 10), py, 8);
-    auto.setText(on ? 'on' : 'off');
+    const py = rowY(row);
+    const state = valueText(py);
+    const pill = scene.add.graphics();
+    const draw = () => {
+      const on = get();
+      pill.clear();
+      pill.fillStyle(on ? 0x2f4e8c : PAPER_DARK, 1).fillRoundedRect(px, py - 10, 42, 20, 10);
+      pill.lineStyle(1.5, 0x2b2419, 1).strokeRoundedRect(px, py - 10, 42, 20, 10);
+      pill.fillStyle(PAPER, 1).fillCircle(px + (on ? 32 : 10), py, 8);
+      pill.lineStyle(1.5, 0x2b2419, 1).strokeCircle(px + (on ? 32 : 10), py, 8);
+      state.setText(on ? 'on' : 'off');
+    };
+    draw();
+    const zone = scene.add.zone(x + w / 2, py, w - 20, 30).setInteractive({ useHandCursor: true });
+    zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+      ev.stopPropagation();
+      sfx.play((s, t) => s.beep(t));
+      set(!get());
+      draw();
+    });
+    layer.add([label(py, name), pill, state, zone]);
   };
-  drawAuto();
-  const zone = scene.add.zone(x + w / 2, rowY(3), w - 20, 30).setInteractive({ useHandCursor: true });
-  zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
-    ev.stopPropagation();
-    sfx.play((s, t) => s.beep(t));
-    setAutoDialog(!getAutoDialog());
-    drawAuto();
+  addSwitch(3, 'Auto dialog', getAutoDialog, (on) => {
+    setAutoDialog(on);
     speed.refresh();
   });
-  layer.add([label(rowY(3), 'Auto dialog'), pill, auto, zone, label(rowY(4), 'Dialog speed'), seconds, speed]);
+  layer.add([label(rowY(4), 'Dialog speed'), seconds, speed]);
+  addSwitch(5, 'Skip dialog', getSkipDialog, setSkipDialog);
   return { layer, refresh };
 }
