@@ -1,5 +1,7 @@
 import * as Phaser from 'phaser';
+import { music } from '../audio/music';
 import { BULL_RUN } from '../scenario/bullrun';
+import { addMusicControls } from '../ui/musicToggle';
 import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, panel } from '../ui/widgets';
 
@@ -36,7 +38,18 @@ export class TitleScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setWordWrapWidth(810);
 
-    const start = (mode: PlayMode) => this.scene.start('battle', { mode });
+    music.play('title');
+    addMusicControls(this, GAME_W - 134, 14, 16, GAME_H - 64);
+    this.add
+      .text(GAME_W - 16, 50, 'Click anywhere to start the music', { fontFamily: FONT, fontSize: '12px', color: '#cdbf98', fontStyle: 'italic' })
+      .setOrigin(1, 0)
+      .setName('musicHint');
+    this.input.once('pointerdown', () => this.children.getByName('musicHint')?.destroy());
+
+    const start = (mode: PlayMode) => {
+      music.unlock();
+      this.scene.start('battle', { mode });
+    };
     const bw = 300;
     const bx = GAME_W / 2 - bw - 12;
     makeButton(this, bx, 370, bw, 64, 'Command the Union', () => start('union'), {

@@ -6,7 +6,7 @@ war games, set in the American Civil War. The first scenario is **First Bull Run
 one screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
-period accounts. All art is drawn in code, so there are no image assets yet.
+period accounts. All art is drawn in code and the music is synthesized live, so there are no image or audio assets yet.
 
 ## Running it
 
@@ -51,6 +51,29 @@ Other commands:
 - **Confederates** win by holding both objectives through turn 14, or by breaking the Union army (below 35%).
 - Confederate reinforcements arrive on turns 2, 5 and 7; one Union brigade arrives on turn 4.
 
+## Music
+
+Background music is synthesized live with the Web Audio API, so there are no audio files.
+Marches play as fife and drum; the title screen plays a slow air on a soft flute
+over a drone. Toggle it with the **Music** button or the **M** key. The setting is
+remembered in your browser. Browsers only start audio after a click or key press.
+
+| Where | Tune | Notes |
+| --- | --- | --- |
+| Title | The Minstrel Boy | Irish air, c. 1813; a favourite of the Irish Brigade |
+| Battle | When Johnny Comes Marching Home | Played from its melody "Johnny Fill Up the Bowl"; words by Gilmore, 1863 |
+| Battle | The Girl I Left Behind Me | The standard tune for regiments marching off |
+| Battle | John Brown's Body | 1861 camp song, later the Battle Hymn of the Republic (with a second fife part) |
+| Battle | Garryowen | Irish quickstep |
+| Battle | The Wearin' of the Green | Irish air common in 1860s fife books |
+| Battle | Rakes of Mallow | 18th-century quickstep |
+
+Battle tunes play in shuffled order. All melodies are public domain. The ABC
+transcriptions come from the music21 corpus: Jack Campin's tidied "Colonial and Civil War
+American Fife Music" (2000, from period bandsmen's tunebooks), O'Neill's *Music of
+Ireland* (1903, transcribed by Henrik Norbeck), and Ryan's Mammoth Collection (1883).
+To add a tune, paste its ABC into `src/audio/tunes.ts`.
+
 ## Project layout
 
 ```
@@ -63,6 +86,7 @@ src/
     ai.ts          Computer opponent
   scenario/
     bullrun.ts     Map, order of battle, reinforcements, objectives, dialog
+  audio/           Synthesized music: ABC reader, tune list, fife/drum player
   scenes/          Phaser scenes: title screen and battle
   ui/              Procedural drawing, theme, buttons
 scripts/

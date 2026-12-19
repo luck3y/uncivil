@@ -22,7 +22,9 @@ import {
   type ReachNode,
 } from '../engine/rules';
 import { otherSide, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type Unit } from '../engine/types';
+import { music } from '../audio/music';
 import { BULL_RUN } from '../scenario/bullrun';
+import { addMusicControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makePortrait, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeButton, panel, type Button } from '../ui/widgets';
@@ -104,6 +106,7 @@ export class BattleScene extends Phaser.Scene {
     this.overlay = this.add.graphics();
     this.unitLayer = this.add.container(0, 0);
     this.buildTopBar();
+    this.buildMusic();
     this.buildPanel();
     this.buildDialog();
     this.rebuildUnits();
@@ -573,12 +576,17 @@ export class BattleScene extends Phaser.Scene {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
     this.add.text(14, 11, `${BULL_RUN.title}  ·  ${BULL_RUN.date}`, { fontFamily: FONT, fontSize: '20px', color: '#efe3c2', fontStyle: 'bold' });
     this.add
-      .text(GAME_W - 14, 14, 'Click a unit to select  ·  click an enemy to see its range  ·  Right-click / Esc: back  ·  E: end turn', {
+      .text(GAME_W - 150, 14, 'Click unit: select  ·  Click enemy: its range  ·  Esc / right-click: back  ·  E: end turn  ·  M: music', {
         fontFamily: FONT,
         fontSize: '13px',
         color: '#cdbf98',
       })
       .setOrigin(1, 0);
+  }
+
+  private buildMusic() {
+    music.play('battle');
+    addMusicControls(this, GAME_W - 134, 8, MAP_X + 10, MAP_Y + 8);
   }
 
   private buildPanel() {
