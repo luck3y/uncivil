@@ -30,15 +30,16 @@ export class SelectScene extends Phaser.Scene {
     const x = 30;
     const w = 350;
     panel(this, x, 80, w, 560);
-    BATTLES.forEach((b, i) => makeButton(this, x + 16, 96 + i * 70, w - 32, 56, `${b.title}  ·  ${b.date}`, () => pick(i), { fontSize: 16 }));
+    const row = 64;
+    BATTLES.forEach((b, i) => makeButton(this, x + 16, 96 + i * row, w - 32, 50, `${b.title}  ·  ${b.date}`, () => pick(i), { fontSize: 15 }));
     const marks = this.add.graphics();
     const pick = (i: number) => {
       this.picked = i;
-      marks.clear().lineStyle(5, 0xd9a520, 1).strokeRoundedRect(x + 14, 94 + i * 70, w - 28, 60, 8);
+      marks.clear().lineStyle(5, 0xd9a520, 1).strokeRoundedRect(x + 14, 94 + i * row, w - 28, 54, 8);
       this.showDetail();
     };
-    const y = 96 + BATTLES.length * 70 + 14;
-    this.add.text(x + 22, y, 'Coming later', { fontFamily: FONT, fontSize: '17px', color: INK, fontStyle: 'bold' });
+    const y = 96 + BATTLES.length * row + 10;
+    if (PLANNED.length) this.add.text(x + 22, y, 'Coming later', { fontFamily: FONT, fontSize: '17px', color: INK, fontStyle: 'bold' });
     PLANNED.forEach((b, i) => {
       this.add.text(x + 22, y + 34 + i * 30, b.title, { fontFamily: FONT, fontSize: '16px', color: '#6b5d42' });
       this.add.text(x + w - 22, y + 36 + i * 30, b.date, { fontFamily: FONT, fontSize: '14px', color: '#6b5d42', fontStyle: 'italic' }).setOrigin(1, 0);

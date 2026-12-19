@@ -3,7 +3,7 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { campaignEdge, endCampaign, getCampaign, nextBattle, startCampaign, victories, type Campaign } from '../campaign';
 import type { Side } from '../engine/types';
-import { BATTLES, CAMPAIGN_STORY } from '../scenario/index';
+import { BATTLES, CAMPAIGN_STORY, PLANNED } from '../scenario/index';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
@@ -63,15 +63,20 @@ export class CampaignScene extends Phaser.Scene {
     const next = nextBattle(c);
 
     // the war so far
-    const cw = (W - 20 * (BATTLES.length - 1)) / BATTLES.length;
+    const gap = 8;
+    const cw = Math.min(220, (GAME_W - 60 + gap) / BATTLES.length - gap);
+    const x0 = (GAME_W + gap - BATTLES.length * (cw + gap)) / 2;
     BATTLES.forEach((b, i) => {
-      const x = X + i * (cw + 20);
-      const card = panel(this, x, 84, cw, 92);
-      if (b === next) card.lineStyle(5, 0xd9a520, 1).strokeRoundedRect(x, 84, cw, 92, 8);
-      this.text(x + 20, 98, b.title, 21, INK, 'bold');
-      this.text(x + 20, 130, b.date, 15, '#6b5d42', 'italic');
-      const status = b === next ? 'Next' : !(b.id in c.won) ? 'To come' : c.won[b.id] ? '★ Won' : '✕ Lost';
-      this.text(x + cw - 20, 130, status, 20, INK, 'bold').setOrigin(1, 0.5);
+      const x = x0 + i * (cw + gap);
+      const card = panel(this, x, 84, cw, 96);
+      if (b === next) card.lineStyle(5, 0xd9a520, 1).strokeRoundedRect(x, 84, cw, 96, 8);
+      const line = (y: number, text: string, size: number, color = INK, style = 'bold') => {
+        const t = this.text(x + cw / 2, y, text, size, color, style).setOrigin(0.5);
+        t.setScale(Math.min(1, (cw - 14) / t.width));
+      };
+      line(104, b.title, 18);
+      line(128, b.date, 13, '#6b5d42', 'italic');
+      line(156, b === next ? 'Next' : !(b.id in c.won) ? 'To come' : c.won[b.id] ? '★ Won' : '✕ Lost', 18);
     });
 
     panel(this, X, 196, W, 424);
@@ -96,7 +101,7 @@ export class CampaignScene extends Phaser.Scene {
             ? 'Some glory and some hard lessons. Your army is still in the field, and it trusts you.'
             : 'A hard start to the war. The men are still with you, and there will be other days.',
       );
-      body.push('The war has three more years to run. More battles are planned, and your campaign will pick up from here when they arrive.');
+      body.push(PLANNED.length ? 'The war is not over. More battles are planned, and your campaign will pick up from here when they arrive.' : 'The guns are quiet at last. However your battles went, the real war ended with the Union restored and slavery abolished.');
     }
     this.text(X + 36, 280, body.join('\n\n'), 18).setWordWrapWidth(W - 72);
 

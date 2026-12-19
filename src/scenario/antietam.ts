@@ -1,0 +1,334 @@
+// Battle of Antietam (Sharpsburg), September 17, 1862
+//
+// One tile is very roughly 500 yards; one unit is a brigade, a battalion of
+// guns or a cavalry brigade, and only about half of the brigades present are
+// shown. North is up: Lee's army stands between Antietam Creek and the Potomac
+// with Sharpsburg behind it. The Union attacks came one after another, from the
+// north in the morning, the center at midday and the south in the afternoon, so
+// most of McClellan's army arrives turn by turn.
+//
+// Dialog is dramatized. Hood's answer to Lee about his division is reported in
+// several period accounts.
+//
+// Map legend:  .=fields  ==road  f=woods  h=hill  ~=Antietam Creek  w=Potomac
+//              F=ford  B=bridge  s=sunken road  o=farmhouse  t=village  *=Sharpsburg
+
+import type { GameState, Scenario, Side } from '../engine/types';
+import { ANTIETAM_HISTORY } from './antietamHistory';
+
+const unit = (s: GameState, id: string) => s.units.find((u) => u.id === id);
+const side = (s: GameState, sd: Side) => s.units.filter((u) => u.side === sd);
+const left = (s: GameState, sd: Side) => side(s, sd).reduce((a, u) => a + u.hp, 0) / s.fielded[sd];
+
+export const ANTIETAM: Scenario = {
+  id: 'antietam-1862',
+  title: 'Antietam',
+  date: 'September 17, 1862',
+  blurb:
+    'Lee has carried the war into Maryland, and McClellan has caught him at Sharpsburg with the Potomac at his back. The Union army is far larger, ' +
+    'but it attacks one piece at a time. It becomes the bloodiest single day of the war.',
+  history: ANTIETAM_HISTORY,
+  terrainNames: { river: 'Antietam Creek', water: 'Potomac River', lane: 'Sunken road (Bloody Lane)', town: 'Village', objective: 'Sharpsburg' },
+  width: 22,
+  height: 15,
+  map: [
+    'w..f...=....=....~.f..',
+    'w......=ff..=f...~..f.',
+    'w.f.hh.=o...=...f~....',
+    'w...h..=...f=====B===.',
+    'w....ff=...==ff..~.f..',
+    'w...fff=.===f....~....',
+    'w...ffft==o..f..F..h..',
+    'w....f.=..h..o..F..f..',
+    '..f....=sssss...~.h...',
+    '...f..h=..h.=..~..hf..',
+    '..f...t*=======B======',
+    '========hh..fhh~f.f...',
+    'f..f...=======B===.f..',
+    '.f....f=.f.oh~.f......',
+    '...f..f=..f..F..f..f..',
+  ],
+  labels: [
+    { text: 'North Woods', x: 8.5, y: 1 },
+    { text: 'Nicodemus Heights', x: 4, y: 2 },
+    { text: 'Cornfield', x: 9, y: 3 },
+    { text: 'East Woods', x: 12, y: 4 },
+    { text: 'West Woods', x: 5, y: 5 },
+    { text: 'Dunker Church', x: 7, y: 6 },
+    { text: 'Mumma farm', x: 10.5, y: 6 },
+    { text: 'Roulette farm', x: 13.3, y: 7 },
+    { text: 'Bloody Lane', x: 10, y: 8 },
+    { text: 'Upper Bridge', x: 17, y: 3 },
+    { text: 'Middle Bridge', x: 15, y: 10 },
+    { text: "Burnside's Bridge", x: 14.2, y: 12 },
+    { text: "Snavely's Ford", x: 13.2, y: 14 },
+    { text: 'Sharpsburg', x: 6, y: 10 },
+    { text: "to Boteler's Ford", x: 1.5, y: 11 },
+    { text: 'Potomac', x: 0.5, y: 4 },
+  ],
+  firstSide: 'union',
+  turnLimit: 14,
+  turnLimitWinner: 'confederate',
+  routThreshold: { union: 0.22, confederate: 0.12 },
+  objectives: [{ id: 'sharpsburg', name: 'Sharpsburg', x: 7, y: 10, owner: 'confederate', capturedBy: 'union' }],
+
+  units: [
+    // ---- Union: Hooker's First Corps, in the north ----
+    { id: 'u_gibbon', side: 'union', type: 'infantry', name: 'Iron Brigade (Gibbon)', leader: 'Brig. Gen. John Gibbon', x: 7, y: 0 },
+    { id: 'u_patrick', side: 'union', type: 'infantry', name: '3rd Brigade (Patrick)', leader: 'Brig. Gen. Marsena Patrick', x: 6, y: 0 },
+    { id: 'u_duryee', side: 'union', type: 'infantry', name: '1st Brigade (Duryee)', leader: 'Brig. Gen. Abram Duryee', x: 10, y: 0 },
+    { id: 'u_hartsuff', side: 'union', type: 'infantry', name: '3rd Brigade (Hartsuff)', leader: 'Brig. Gen. George Hartsuff', x: 11, y: 0 },
+    { id: 'u_magilton', side: 'union', type: 'infantry', name: 'Pa. Reserves (Magilton)', leader: 'Lt. Col. Albert Magilton', x: 8, y: 0 },
+    { id: 'u_campbell', side: 'union', type: 'artillery', name: 'Battery B, 4th U.S.', leader: 'Capt. Joseph Campbell', x: 7, y: 1 },
+    // ---- Union: Burnside's Ninth Corps, at the lower bridge ----
+    { id: 'u_nagle', side: 'union', type: 'infantry', name: '1st Brigade (Nagle)', leader: 'Brig. Gen. James Nagle', x: 16, y: 12, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
+    { id: 'u_ferrero', side: 'union', type: 'infantry', name: '2nd Brigade (Ferrero)', leader: 'Col. Edward Ferrero', x: 17, y: 12, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
+    { id: 'u_christ', side: 'union', type: 'infantry', name: '1st Brigade (Christ)', leader: 'Col. Benjamin Christ', x: 18, y: 12, order: { kind: 'hold', radius: 1, untilTurn: 8 } },
+    { id: 'u_fairchild', side: 'union', type: 'infantry', name: '1st Brigade (Fairchild)', leader: 'Col. Harrison Fairchild', x: 16, y: 13, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
+    { id: 'u_harland', side: 'union', type: 'infantry', name: '2nd Brigade (Harland)', leader: 'Col. Edward Harland', x: 17, y: 13, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
+    { id: 'u_benjamin', side: 'union', type: 'artillery', name: "Benjamin's Battery", leader: '1st Lt. Samuel Benjamin', x: 17, y: 11, order: { kind: 'defend', x: 16, y: 11, radius: 2, untilTurn: 9 } },
+    // ---- Union: the center ----
+    { id: 'u_taft', side: 'union', type: 'artillery', name: 'Heavy Guns (Taft)', leader: 'Capt. Elijah Taft', x: 18, y: 9, order: { kind: 'defend', x: 16, y: 9, radius: 1, untilTurn: 9 } },
+    { id: 'u_farnsworth', side: 'union', type: 'cavalry', name: '2nd Brigade (Farnsworth)', leader: 'Col. John Farnsworth', x: 18, y: 10, hp: 70, order: { kind: 'hold', radius: 2, untilTurn: 9 } },
+
+    // ---- Confederate: Jackson's line, facing north ----
+    { id: 'c_douglass', side: 'confederate', type: 'infantry', name: "Lawton's Brigade (Douglass)", leader: 'Col. Marcellus Douglass', x: 9, y: 4, hp: 90, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_walker', side: 'confederate', type: 'infantry', name: "Trimble's Brigade (Walker)", leader: 'Col. James Walker', x: 11, y: 5, hp: 78, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_hays', side: 'confederate', type: 'infantry', name: 'Louisiana Tigers (Hays)', leader: 'Brig. Gen. Harry Hays', x: 8, y: 5, hp: 67, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_early', side: 'confederate', type: 'infantry', name: "Early's Brigade", leader: 'Brig. Gen. Jubal Early', x: 4, y: 4, hp: 100, order: { kind: 'defend', x: 5, y: 4, radius: 2 } },
+    { id: 'c_grigsby', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Grigsby)', leader: 'Col. Andrew Grigsby', x: 6, y: 3, hp: 67, order: { kind: 'defend', x: 6, y: 4, radius: 1 } },
+    { id: 'c_starke', side: 'confederate', type: 'infantry', name: "Starke's Brigade", leader: 'Brig. Gen. William Starke', x: 5, y: 4, hp: 90, order: { kind: 'defend', x: 6, y: 5, radius: 2 } },
+    { id: 'c_wofford', side: 'confederate', type: 'infantry', name: 'Texas Brigade (Wofford)', leader: 'Col. William Wofford', x: 6, y: 6, hp: 90, order: { kind: 'defend', x: 7, y: 5, radius: 2 } },
+    { id: 'c_law', side: 'confederate', type: 'infantry', name: "Law's Brigade", leader: 'Col. Evander Law', x: 5, y: 6, hp: 90, order: { kind: 'defend', x: 8, y: 5, radius: 2 } },
+    { id: 'c_pelham', side: 'confederate', type: 'artillery', name: 'Horse Artillery (Pelham)', leader: 'Capt. John Pelham', x: 4, y: 2, order: { kind: 'hold', radius: 1 } },
+    { id: 'c_flee', side: 'confederate', type: 'cavalry', name: "Fitz Lee's Cavalry", leader: 'Brig. Gen. Fitzhugh Lee', x: 3, y: 2, hp: 90, order: { kind: 'hold', radius: 3 } },
+    { id: 'c_sdlee', side: 'confederate', type: 'artillery', name: "S. D. Lee's Guns", leader: 'Col. Stephen D. Lee', x: 8, y: 7, order: { kind: 'defend', x: 8, y: 8, radius: 1 } },
+    // ---- Confederate: D. H. Hill, in the sunken road ----
+    { id: 'c_ripley', side: 'confederate', type: 'infantry', name: "Ripley's Brigade", leader: 'Brig. Gen. Roswell Ripley', x: 9, y: 6, hp: 90, order: { kind: 'defend', x: 9, y: 7, radius: 1 } },
+    { id: 'c_rodes', side: 'confederate', type: 'infantry', name: "Rodes's Brigade", leader: 'Brig. Gen. Robert Rodes', x: 10, y: 8, hp: 90, order: { kind: 'hold', radius: 1 } },
+    { id: 'c_gbanderson', side: 'confederate', type: 'infantry', name: "G. B. Anderson's Brigade", leader: 'Brig. Gen. George B. Anderson', x: 12, y: 8, hp: 90, order: { kind: 'hold', radius: 1 } },
+    // ---- Confederate: Longstreet's right ----
+    { id: 'c_gtanderson', side: 'confederate', type: 'infantry', name: "G. T. Anderson's Brigade", leader: 'Col. George T. Anderson', x: 8, y: 10, hp: 90, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_drayton', side: 'confederate', type: 'infantry', name: "Drayton's Brigade", leader: 'Brig. Gen. Thomas Drayton', x: 9, y: 11, hp: 78, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_kemper', side: 'confederate', type: 'infantry', name: "Kemper's Brigade", leader: 'Brig. Gen. James Kemper', x: 8, y: 12, hp: 67, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_walton', side: 'confederate', type: 'artillery', name: 'Washington Artillery', leader: 'Col. James Walton', x: 8, y: 11, order: { kind: 'hold', radius: 1 } },
+    { id: 'c_toombs', side: 'confederate', type: 'infantry', name: "Toombs's Georgians", leader: 'Brig. Gen. Robert Toombs', x: 13, y: 12, hp: 67, order: { kind: 'hold', radius: 1 } },
+    { id: 'c_ransom', side: 'confederate', type: 'infantry', name: "Ransom's Brigade", leader: 'Brig. Gen. Robert Ransom', x: 12, y: 14, hp: 100, order: { kind: 'hold', radius: 2 } },
+  ],
+
+  reinforcements: [
+    {
+      turn: 2, side: 'union',
+      units: [
+        { id: 'u_crawford', side: 'union', type: 'infantry', name: '1st Brigade (Crawford)', leader: 'Brig. Gen. Samuel Crawford', x: 12, y: 0 },
+        { id: 'u_gordon', side: 'union', type: 'infantry', name: '3rd Brigade (Gordon)', leader: 'Brig. Gen. George Gordon', x: 11, y: 0 },
+      ],
+    },
+    {
+      turn: 3, side: 'union',
+      units: [
+        { id: 'u_tyndale', side: 'union', type: 'infantry', name: '1st Brigade (Tyndale)', leader: 'Lt. Col. Hector Tyndale', x: 13, y: 0 },
+        { id: 'u_gorman', side: 'union', type: 'infantry', name: '1st Brigade (Gorman)', leader: 'Brig. Gen. Willis Gorman', x: 18, y: 3 },
+        { id: 'u_dana', side: 'union', type: 'infantry', name: '3rd Brigade (Dana)', leader: 'Brig. Gen. Napoleon Dana', x: 19, y: 3 },
+      ],
+    },
+    {
+      turn: 5, side: 'union',
+      units: [
+        { id: 'u_weber', side: 'union', type: 'infantry', name: '3rd Brigade (Weber)', leader: 'Brig. Gen. Max Weber', x: 17, y: 6 },
+        { id: 'u_kimball', side: 'union', type: 'infantry', name: '1st Brigade (Kimball)', leader: 'Brig. Gen. Nathan Kimball', x: 18, y: 6 },
+        { id: 'u_meagher', side: 'union', type: 'infantry', name: 'Irish Brigade (Meagher)', leader: 'Brig. Gen. Thomas Meagher', x: 17, y: 7 },
+        { id: 'u_caldwell', side: 'union', type: 'infantry', name: '1st Brigade (Caldwell)', leader: 'Brig. Gen. John Caldwell', x: 18, y: 7 },
+      ],
+    },
+    { turn: 8, side: 'union', units: [{ id: 'u_irwin', side: 'union', type: 'infantry', name: '3rd Brigade (Irwin)', leader: 'Col. William Irwin', x: 18, y: 3 }] },
+    {
+      turn: 4, side: 'confederate',
+      units: [
+        { id: 'c_barksdale', side: 'confederate', type: 'infantry', name: "Barksdale's Mississippians", leader: 'Brig. Gen. William Barksdale', x: 5, y: 9, hp: 90, order: { kind: 'defend', x: 6, y: 6, radius: 2 } },
+        { id: 'c_kershaw', side: 'confederate', type: 'infantry', name: "Kershaw's Brigade", leader: 'Brig. Gen. Joseph Kershaw', x: 4, y: 9, hp: 90, order: { kind: 'defend', x: 7, y: 7, radius: 2 } },
+      ],
+    },
+    { turn: 6, side: 'confederate', units: [{ id: 'c_wright', side: 'confederate', type: 'infantry', name: "Wright's Brigade", leader: 'Brig. Gen. Ambrose Wright', x: 7, y: 9, hp: 90, order: { kind: 'defend', x: 11, y: 8, radius: 1 } }] },
+    {
+      turn: 10, side: 'confederate',
+      units: [
+        { id: 'c_gregg', side: 'confederate', type: 'infantry', name: "Gregg's South Carolinians", leader: 'Brig. Gen. Maxcy Gregg', x: 2, y: 11, hp: 100, order: { kind: 'defend', x: 8, y: 12, radius: 3 } },
+        { id: 'c_archer', side: 'confederate', type: 'infantry', name: "Archer's Brigade", leader: 'Brig. Gen. James Archer', x: 1, y: 11, hp: 90, order: { kind: 'defend', x: 7, y: 11, radius: 3 } },
+      ],
+    },
+  ],
+
+  characters: [
+    { id: 'mcclellan', name: 'George B. McClellan', title: 'Maj. Gen., Army of the Potomac', side: 'union' },
+    { id: 'hooker', name: 'Joseph Hooker', title: 'Maj. Gen., First Corps', side: 'union', units: ['u_gibbon', 'u_patrick', 'u_duryee', 'u_hartsuff', 'u_magilton', 'u_campbell'] },
+    { id: 'mansfield', name: 'Joseph Mansfield', title: 'Maj. Gen., Twelfth Corps', side: 'union', units: ['u_crawford', 'u_gordon', 'u_tyndale'] },
+    { id: 'sumner', name: 'Edwin Sumner', title: 'Maj. Gen., Second Corps', side: 'union', units: ['u_gorman', 'u_dana', 'u_weber', 'u_kimball', 'u_meagher', 'u_caldwell'] },
+    { id: 'meagher', name: 'Thomas Francis Meagher', title: 'Brig. Gen., the Irish Brigade', side: 'union', units: ['u_meagher'] },
+    { id: 'burnside', name: 'Ambrose Burnside', title: 'Maj. Gen., commanding on the left', side: 'union', units: ['u_nagle', 'u_ferrero', 'u_christ', 'u_fairchild', 'u_harland', 'u_benjamin'] },
+    { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate' },
+    { id: 'jackson', name: 'Thomas "Stonewall" Jackson', title: 'Maj. Gen., commanding the left', side: 'confederate', units: ['c_douglass', 'c_walker', 'c_hays', 'c_early', 'c_grigsby', 'c_starke'] },
+    { id: 'longstreet', name: 'James Longstreet', title: 'Maj. Gen., commanding the right', side: 'confederate', units: ['c_gtanderson', 'c_drayton', 'c_kemper', 'c_walton', 'c_ransom', 'c_wright'] },
+    { id: 'hood', name: 'John Bell Hood', title: 'Brig. Gen., division commander', side: 'confederate', units: ['c_wofford', 'c_law'] },
+    { id: 'dhhill', name: 'D. H. Hill', title: 'Maj. Gen., holding the sunken road', side: 'confederate', units: ['c_ripley', 'c_rodes', 'c_gbanderson'] },
+    { id: 'toombs', name: 'Robert Toombs', title: 'Brig. Gen., at the lower bridge', side: 'confederate', units: ['c_toombs'] },
+    { id: 'aphill', name: 'A. P. Hill', title: 'Maj. Gen., the Light Division', side: 'confederate', units: ['c_gregg', 'c_archer'] },
+    { id: 'stuart', name: 'J. E. B. Stuart', title: 'Maj. Gen., cavalry', side: 'confederate', units: ['c_pelham', 'c_flee'] },
+    { id: 'narrator', name: 'September 17, 1862', title: '', side: 'neutral' },
+  ],
+
+  briefing: {
+    union: [
+      "You command McClellan's army. Lee waits with a creek before him and a river behind.",
+      'You outnumber him, but your corps come up one after another. The Twelfth Corps arrives on turns 2 and 3, the Second on turns 3 and 5.',
+      "The sunken road is a ready-made trench. Use your guns, or go around the end.",
+      'VICTORY: Capture Sharpsburg with infantry (capturing takes two or more turns), or break the Confederate army (reduce it below 12% strength).',
+      'DEFEAT: Fail to win within 14 turns, or fall below 22% strength.',
+      "Burnside can cross at the lower bridge or at Snavely's Ford. Hurry: A. P. Hill is marching from Harpers Ferry.",
+    ],
+    confederate: [
+      "You command Lee's army. You are outnumbered, with a river at your back.",
+      'The enemy will come from the north first, then the center, then the south. Move your men to meet each blow.',
+      'The West Woods and the sunken road are strong positions. Do not leave them without a reason.',
+      'VICTORY: Hold Sharpsburg for 14 turns, or break the Union army (reduce it below 22% strength).',
+      'DEFEAT: Lose Sharpsburg, or fall below 12% strength.',
+      "McLaws's men arrive on turn 4, R. H. Anderson's on turn 6, and A. P. Hill's division from Harpers Ferry on turn 10.",
+    ],
+  },
+
+  events: [
+    {
+      id: 'intro',
+      trigger: 'start',
+      when: () => true,
+      lines: [
+        { speaker: 'narrator', text: 'Dawn on the Antietam, after a night of drizzle. Two armies lie so close together that the pickets can hear each other talk.' },
+        { speaker: 'hooker', text: 'You see that little white church on the rise? That is where we are going. First Corps, forward!' },
+        { speaker: 'jackson', text: 'They will come through the corn. Let them get close.' },
+        { speaker: 'relee', text: 'We will make our stand on these hills. General Hill is still at Harpers Ferry. We must hold until he comes.' },
+      ],
+    },
+    {
+      id: 'cornfield',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 2 && !!(unit(s, 'c_wofford') || unit(s, 'c_law')),
+      lines: [
+        { speaker: 'narrator', text: "Miller's cornfield is being cut down by bullets as neatly as with a knife. It will change hands again and again before the morning is over." },
+        { speaker: 'jackson', text: 'General Hood, I need your division.' },
+        { speaker: 'hood', text: 'The men were just cooking their first hot meal in three days. They are in the mood to take it out on somebody.' },
+      ],
+    },
+    {
+      id: 'mansfield_up',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 3,
+      lines: [
+        { speaker: 'mansfield', text: 'Twelfth Corps, coming up on your left, General Hooker. Half of them have never been under fire.' },
+        { speaker: 'narrator', text: 'Minutes later Mansfield is shot in the chest. He dies the next morning. Hooker is hit in the foot and carried off the field.' },
+      ],
+    },
+    {
+      id: 'hood_dead',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 4 && side(s, 'confederate').filter((u) => u.id === 'c_wofford' || u.id === 'c_law').reduce((a, u) => a + u.hp, 0) < 110,
+      lines: [
+        { speaker: 'relee', text: 'General Hood, where is your division?' },
+        { speaker: 'hood', text: 'Dead on the field, sir.' },
+      ],
+    },
+    {
+      id: 'sumner_up',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 5,
+      lines: [
+        { speaker: 'sumner', text: 'Second Corps is over the creek. I will lead Sedgwick through the woods myself. The rest can follow.' },
+        { speaker: 'mcclellan', text: 'Good, good. But I must keep a reserve. Lee surely has a hundred thousand men behind those hills.' },
+        { speaker: 'narrator', text: 'He had fewer than half that. McClellan kept a large part of his army out of the fight all day.' },
+      ],
+    },
+    {
+      id: 'bloody_lane',
+      trigger: 'afterAction',
+      when: (s, ctx) => ctx?.kind === 'attack' && ctx.unit?.side === 'union' && !!ctx.target && s.terrain[ctx.target.y][ctx.target.x] === 'lane',
+      lines: (s) => [
+        { speaker: 'dhhill', text: 'Lie low in the road. Wait until you can see the buttons on their coats.' },
+        unit(s, 'u_meagher')
+          ? { speaker: 'meagher', text: 'Raise the colors, boys, and follow me!' }
+          : { speaker: 'sumner', text: 'Keep at them! They cannot stay in that ditch forever!' },
+        { speaker: 'narrator', text: 'By one in the afternoon the dead lie so thick in the sunken road that soldiers will call it Bloody Lane.' },
+      ],
+    },
+    {
+      id: 'burnside_bridge',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 7,
+      lines: [
+        { speaker: 'mcclellan', text: 'Tell General Burnside he must take that bridge, whatever it costs, and take it now.' },
+        { speaker: 'burnside', text: 'McClellan seems to think I am not trying my best to carry this bridge.' },
+        { speaker: 'toombs', text: "There's only a few hundred of us up here on the bluff. But they have to come at us four men wide." },
+      ],
+    },
+    {
+      id: 'aphill_up',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && !!unit(s, 'c_gregg'),
+      lines: [
+        { speaker: 'relee', text: 'Those troops on the Harpers Ferry road, what flag do they carry?' },
+        { speaker: 'aphill', text: 'Light Division, sir. Seventeen miles since this morning, and a good many have dropped by the road. Where do you want the rest?' },
+        { speaker: 'longstreet', text: 'On the right, and quickly. There is hardly anything left there to stop them.' },
+      ],
+    },
+    {
+      id: 'sharpsburg',
+      trigger: 'afterAction',
+      when: (_s, ctx) => ctx?.kind === 'capture',
+      lines: [
+        { speaker: 'burnside', text: 'Our flags are in the streets! Keep going and we cut them off from the river!' },
+        { speaker: 'relee', text: 'Every man to the town. If it goes, the army goes with it.' },
+      ],
+    },
+    {
+      id: 'confed_wavering',
+      trigger: 'afterAction',
+      when: (s) => left(s, 'confederate') < 0.45,
+      lines: [
+        { speaker: 'longstreet', text: 'My staff are working the guns themselves. I have never seen a line so thin.' },
+        { speaker: 'relee', text: 'It must hold until dark, General.' },
+      ],
+    },
+    {
+      id: 'union_wavering',
+      trigger: 'afterAction',
+      when: (s) => left(s, 'union') < 0.55,
+      lines: [
+        { speaker: 'sumner', text: 'My corps is cut to pieces. If we go in again and fail, there is nothing left between Lee and Washington.' },
+        { speaker: 'mcclellan', text: 'Then we must be careful. Very careful.' },
+      ],
+    },
+  ],
+
+  edge: {
+    union: {
+      text: "Your win at Shiloh brings fresh recruits east: Phelps's brigade joins Hooker's attack.",
+      unit: { id: 'u_phelps', side: 'union', type: 'infantry', name: '1st Brigade (Phelps)', leader: 'Col. Walter Phelps', x: 9, y: 0 },
+    },
+    confederate: {
+      text: "Your win at Shiloh lets Richmond spare more men: Garnett's brigade stands with Longstreet south of town.",
+      unit: { id: 'c_garnett', side: 'confederate', type: 'infantry', name: "Garnett's Brigade", leader: 'Brig. Gen. Richard Garnett', x: 10, y: 11, hp: 78, order: { kind: 'hold', radius: 2 } },
+    },
+  },
+
+  outro: {
+    union: [
+      { speaker: 'mcclellan', text: "Sharpsburg is ours, and Lee's army is broken against the river. We have saved Maryland." },
+      { speaker: 'relee', text: "Get what you can across Boteler's Ford. I will stay until the last wagon is over." },
+      { speaker: 'narrator', text: 'In history it was closer. Lee held the town until dark, and slipped back over the Potomac the following night. But his invasion was over, and Lincoln used the moment to announce the Emancipation Proclamation.' },
+    ],
+    confederate: [
+      { speaker: 'relee', text: 'We have held. The men have done all that men can do.' },
+      { speaker: 'mcclellan', text: 'I think it best not to renew the attack tomorrow. The army needs rest.' },
+      { speaker: 'narrator', text: 'This is how the real day ended: Lee still held Sharpsburg. About 23,000 men were killed, wounded or missing, the bloodiest single day of the war. Lee then went back to Virginia, so the North could call it a victory.' },
+      { speaker: 'narrator', text: 'Five days after the battle, Lincoln announced that from January 1, 1863, enslaved people in the rebelling states would be free. The war was no longer only about the Union.' },
+    ],
+  },
+};

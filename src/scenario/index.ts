@@ -2,6 +2,7 @@
 // the campaign and on the Select Battle screen.
 
 import type { Scenario, Side } from '../engine/types';
+import { ANTIETAM } from './antietam';
 import { BULL_RUN } from './bullrun';
 import { SHILOH } from './shiloh';
 import { SUMTER } from './sumter';
@@ -9,11 +10,10 @@ import { SUMTER } from './sumter';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, SHILOH];
+export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [
-  { title: 'Antietam', date: 'September 1862' },
   { title: 'Chancellorsville', date: 'May 1863' },
   { title: 'Gettysburg', date: 'July 1863' },
   { title: 'Chickamauga', date: 'September 1863' },
@@ -36,5 +36,11 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "Nine months later, the war has spread west. Grant has taken Forts Henry and Donelson and pushed deep into Tennessee. His army is camped at Pittsburg Landing, waiting for Buell. Nobody expects to be attacked.",
     confederate:
       'Nine months later, the war in the West is going badly. Forts Henry and Donelson are lost, and so is Nashville. Johnston has gathered every man he can at Corinth, to destroy Grant before Buell can reach him.',
+  },
+  [ANTIETAM.id]: {
+    union:
+      "In the East, McClellan's march on Richmond has failed, and the army has been beaten again at Bull Run. Now Lee has crossed the Potomac into Maryland. But a lost copy of his orders has been found wrapped around three cigars, and for once the Union knows where he is.",
+    confederate:
+      'In the East, Lee has driven McClellan from the gates of Richmond and won again at Bull Run. Now he has taken the war into Maryland. A victory on Northern soil might bring Britain and France to your side. But the army is tired, hungry and scattered, and McClellan is moving faster than he should.',
   },
 };

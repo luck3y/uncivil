@@ -52,6 +52,11 @@ const LOOKS: Record<string, Look> = {
   buell: { hair: GREY, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
   peabody: { face: 'round', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'worried' },
   webster: { hair: GREY, beard: 'whiskers', hat: 'kepi', brow: 'calm', lined: true },
+  mcclellan: { face: 'round', hair: DARK, style: 'wavy', beard: 'goatee', moustache: 'thick', hat: 'kepi', brow: 'worried' },
+  hooker: { hair: BROWN, style: 'wavy', beard: 'sideburns', brow: 'calm' },
+  mansfield: { hair: WHITE, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm', lined: true },
+  sumner: { face: 'gaunt', hair: WHITE, style: 'wavy', beard: 'full', moustache: 'droop', brow: 'stern', lined: true },
+  meagher: { face: 'round', hair: BROWN, style: 'wavy', moustache: 'thick', brow: 'stern' },
   // Confederate
   beauregard: { hair: BLACK_HAIR, beard: 'goatee', moustache: 'curled', hat: 'kepi', brow: 'calm' },
   johnston: { hair: GREY, style: 'bald', beard: 'goatee', moustache: 'thick', brow: 'calm', lined: true },
@@ -70,6 +75,12 @@ const LOOKS: Record<string, Look> = {
   ruggles: { face: 'gaunt', hair: WHITE, beard: 'long', moustache: 'thick', hat: 'kepi', brow: 'stern', lined: true },
   cleburne: { face: 'gaunt', hair: BROWN, beard: 'goatee', moustache: 'thick', hat: 'kepi', brow: 'calm' },
   forrest: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'goatee', moustache: 'thick', hat: 'slouch', brow: 'stern' },
+  relee: { hair: WHITE, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm', lined: true },
+  longstreet: { face: 'round', hair: BROWN, style: 'receding', beard: 'long', moustache: 'thick', brow: 'stern' },
+  hood: { face: 'gaunt', hair: AUBURN, style: 'wavy', beard: 'long', moustache: 'droop', brow: 'worried' },
+  dhhill: { face: 'gaunt', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
+  toombs: { face: 'round', hair: DARK, style: 'wavy', beard: 'goatee', brow: 'stern', lined: true },
+  aphill: { face: 'gaunt', hair: AUBURN, style: 'short', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'stern' },
   stuart: { hair: AUBURN, beard: 'long', moustache: 'curled', hat: 'plumed', brow: 'calm' },
 };
 const DEFAULT_LOOK: Look = { hair: BROWN, style: 'short', moustache: 'thick' };

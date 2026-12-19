@@ -2,9 +2,9 @@
 
 A browser-based, turn-based tactics game in the spirit of the classic handheld
 war games, set in the American Civil War. Learn the basics at **Fort Sumter**, then
-fight **First Bull Run** (July 21, 1861) and **Shiloh** (April 6-7, 1862), one at a
-time or as a campaign. Play either side against the computer, play two players on
-one screen, or watch the computer play itself.
+fight **First Bull Run** (July 1861), **Shiloh** (April 1862) and **Antietam**
+(September 1862), one at a time or as a campaign. Play either side against the
+computer, play two players on one screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
 period accounts. All art is drawn in code and the music and sound effects are synthesized live, so there are no image or audio assets yet.
@@ -47,8 +47,8 @@ Positions are approximate, because the map and turns are simplified. Some units 
 thinly covered by the sources used, so their routes are partly guesswork and the note
 says so. Bull Run relies mainly on the National Park Service's Manassas pages and
 booklet, and Shiloh on James Epperson's
-[Shiloh chronology](https://www.jfepperson.org/shiloh.htm) and Wikipedia. The data is
-in `src/scenario/bullrunHistory.ts` and `src/scenario/shilohHistory.ts`.
+[Shiloh chronology](https://www.jfepperson.org/shiloh.htm) and Wikipedia. Later battles
+rely mainly on Wikipedia. The data is in the `...History.ts` files in `src/scenario`.
 
 With **Watch the computer play**, both armies follow their real movements instead of
 making their own plans. Before a unit moves, a note says what it was doing. Notes
@@ -150,6 +150,12 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 - **Union** wins by holding the landing through turn 14, or by breaking the Confederate army (below 25%).
 - Confederate reinforcements arrive on turns 2 and 3; one Union brigade arrives on turn 10 and six more on turn 11.
 
+### Antietam victory conditions
+
+- **Union** wins by capturing Sharpsburg, or by breaking the Confederate army (below 12%).
+- **Confederates** win by holding Sharpsburg through turn 14, or by breaking the Union army (below 22%).
+- Union reinforcements arrive on turns 2, 3, 5 and 8; Confederate on turns 4, 6 and 10.
+
 ## Music
 
 Background music is synthesized live with the Web Audio API, so there are no audio files.
@@ -205,8 +211,8 @@ src/
   campaign.ts      Saved campaign progress
   scenario/
     index.ts       List of battles, and the campaign's story
-    bullrun.ts, shiloh.ts  Map, order of battle, reinforcements, objectives, dialog
-    bullrunHistory.ts, shilohHistory.ts  Where each unit really went, for historical mode
+    bullrun.ts, shiloh.ts, antietam.ts ...  Map, order of battle, reinforcements, objectives, dialog
+    ...History.ts  Where each unit really went, for historical mode
     sumter.ts      The tutorial: a small scenario plus its lesson steps
   audio/           Synthesized music (ABC reader, tune list, fife/drum player) and sound effects
   scenes/          Phaser scenes: title, battle selection, campaign and battle
@@ -235,6 +241,6 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 
 With the current settings, 1,000 computer-vs-computer games of Bull Run come out
 at roughly **45% Union / 55% Confederate**, averaging about 10 turns. Shiloh came out
-at 44% Union / 56% Confederate over 160 games, averaging about 11 turns. Treat that
-as a smoke test for big imbalances only. The AI is simple, and the numbers react
+at 44% Union / 56% Confederate over 160 games, averaging about 11 turns. Antietam
+came out at 57% Union / 43% Confederate over 70 games. Treat that as a smoke test for big imbalances only. The AI is simple, and the numbers react
 strongly to small changes in how the AI behaves.
