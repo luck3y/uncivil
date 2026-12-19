@@ -3,6 +3,7 @@
 // snare and bass drum; the title air gets a soft parlor flute with a drone.
 
 import { parseAbc, type ParsedTune } from './abc';
+import { loudness } from '../ui/settings';
 import { MARCHES, TITLE_TUNE, type TuneDef } from './tunes';
 
 type Playlist = 'title' | 'battle';
@@ -85,7 +86,7 @@ class MusicPlayer {
       if (!AC) return;
       this.ctx = new AC();
       this.master = this.ctx.createGain();
-      this.master.gain.value = this.enabled ? this.volume : 0;
+      this.master.gain.value = this.level();
       // gentle room: a short feedback delay
       const delay = this.ctx.createDelay();
       delay.delayTime.value = 0.13;
@@ -110,11 +111,19 @@ class MusicPlayer {
     } catch {
       /* ignore */
     }
-    if (this.ctx && this.master) {
-      this.master.gain.cancelScheduledValues(this.ctx.currentTime);
-      this.master.gain.setTargetAtTime(on ? this.volume : 0, this.ctx.currentTime, 0.15);
-    }
+    this.applyVolume(0.15);
     this.emit();
+  }
+
+  private level() {
+    return this.enabled ? this.volume * loudness('music') : 0;
+  }
+
+  /** Glide to the current volume setting. */
+  applyVolume(glide = 0.03) {
+    if (!this.ctx || !this.master) return;
+    this.master.gain.cancelScheduledValues(this.ctx.currentTime);
+    this.master.gain.setTargetAtTime(this.level(), this.ctx.currentTime, glide);
   }
 
   toggle() {

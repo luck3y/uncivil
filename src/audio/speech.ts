@@ -18,8 +18,8 @@ function englishVoices(): SpeechSynthesisVoice[] {
 
 let current = 0;
 
-/** Read a line aloud, big and lively. Returns false if this browser can't. */
-export function say(text: string, voice: Voice): boolean {
+/** Read a line aloud, big and lively, at `volume` 0-1. Returns false if this browser can't. */
+export function say(text: string, voice: Voice, volume: number): boolean {
   stopSaying();
   const voices = englishVoices();
   if (!synth || !voices.length) return false;
@@ -34,6 +34,7 @@ export function say(text: string, voice: Voice): boolean {
     const u = new SpeechSynthesisUtterance(part);
     u.voice = voices[voice.seed % voices.length];
     u.lang = u.voice.lang;
+    u.volume = volume;
     u.pitch = Math.min(2, pitch + (i ? 0.2 : 0) + (/[!?]/.test(part) ? 0.2 : 0));
     u.rate = 0.6 + 0.8 * voice.speed + (part.includes('!') ? 0.1 : 0);
     synth.speak(u);

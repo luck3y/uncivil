@@ -44,6 +44,35 @@ export function setHistorical(on: boolean) {
   }
 }
 
+/** Volume sliders, 0-1. Full is the normal loudness. */
+export type VolumeKind = 'music' | 'sfx' | 'speech';
+
+const VOLUME_KEY = 'uncivil.volume.';
+const volumes: Record<VolumeKind, number> = { music: 1, sfx: 1, speech: 1 };
+
+try {
+  for (const kind of Object.keys(volumes) as VolumeKind[]) {
+    const v = parseFloat(localStorage.getItem(VOLUME_KEY + kind) ?? '');
+    if (v >= 0 && v <= 1) volumes[kind] = v;
+  }
+} catch {
+  /* storage unavailable: keep defaults */
+}
+
+export const getVolume = (kind: VolumeKind): number => volumes[kind];
+
+/** The gain for a slider position. Squared, so equal steps sound about equal. */
+export const loudness = (kind: VolumeKind): number => volumes[kind] ** 2;
+
+export function setVolume(kind: VolumeKind, v: number) {
+  volumes[kind] = Math.min(1, Math.max(0, v));
+  try {
+    localStorage.setItem(VOLUME_KEY + kind, String(volumes[kind]));
+  } catch {
+    /* ignore */
+  }
+}
+
 /** How dialog sounds: made-up mumbling, or the browser's text-to-speech. */
 export type DialogVoice = 'mumble' | 'speech';
 

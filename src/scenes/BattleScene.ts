@@ -751,7 +751,7 @@ export class BattleScene extends Phaser.Scene {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
     this.add.text(14, 11, `${BULL_RUN.title}  ·  ${BULL_RUN.date}`, { fontFamily: FONT, fontSize: '20px', color: '#efe3c2', fontStyle: 'bold' });
     this.add
-      .text(GAME_W - 276, 14, 'Click unit: select  ·  Click enemy: its range  ·  Esc / right-click: back  ·  E: end turn  ·  M: music  ·  S: sounds', {
+      .text(GAME_W - 402, 14, 'Click unit: select  ·  Click enemy: its range  ·  Esc / right-click: back  ·  E: end turn', {
         fontFamily: FONT,
         fontSize: '13px',
         color: '#cdbf98',
@@ -761,7 +761,9 @@ export class BattleScene extends Phaser.Scene {
 
   private buildMusic() {
     music.play('battle');
-    addAudioControls(this, GAME_W - 134, 8, MAP_X + 10, MAP_Y + 8);
+    addAudioControls(this, GAME_W - 134, 8, MAP_X + 10, MAP_Y + 8, () => {
+      if (!this.repeatLine()) sfx.speak('Steady, men. Hold your fire!', this.voiceOf('jackson'));
+    });
   }
 
   private buildPanel() {
@@ -979,7 +981,14 @@ export class BattleScene extends Phaser.Scene {
   private toggleDialogVoice() {
     setDialogVoice(getDialogVoice() === 'speech' ? 'mumble' : 'speech');
     this.voiceLabel?.setText(this.voiceLabelText());
-    if (this.dialogResolve && this.dialogLine) sfx.speak(this.dialogLine.text, this.voiceOf(this.dialogLine.speaker));
+    this.repeatLine();
+  }
+
+  /** Say the line on screen again. False if nobody is talking. */
+  private repeatLine(): boolean {
+    if (!this.dialogResolve || !this.dialogLine) return false;
+    sfx.speak(this.dialogLine.text, this.voiceOf(this.dialogLine.speaker));
+    return true;
   }
 
   private voiceLabelText() {

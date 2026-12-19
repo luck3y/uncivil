@@ -11,6 +11,8 @@ import { makeButton, panel } from '../ui/widgets';
 
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
+const sampleVoice = () => sfx.speak('Form line of battle! Skirmishers, forward!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 });
+
 export class TitleScene extends Phaser.Scene {
   constructor() {
     super('title');
@@ -43,7 +45,7 @@ export class TitleScene extends Phaser.Scene {
       .setWordWrapWidth(810);
 
     music.play('title');
-    addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64);
+    addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, sampleVoice);
     this.add
       .text(GAME_W - 16, 50, 'Click anywhere to start the sound', { fontFamily: FONT, fontSize: '12px', color: '#cdbf98', fontStyle: 'italic' })
       .setOrigin(1, 0)
@@ -161,7 +163,7 @@ export class TitleScene extends Phaser.Scene {
     this.add.text(x + 22, y + 21, 'Dialog voices', { fontFamily: FONT, fontSize: '17px', color: INK, fontStyle: 'bold' }).setOrigin(0, 0.5);
     this.addChoice<DialogVoice>(x + w - 22, y + 5, [['mumble', 'Mumbling'], ['speech', 'Speech']], getDialogVoice, (id) => {
       setDialogVoice(id);
-      sfx.speak('Form line of battle! Skirmishers, forward!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 });
+      sampleVoice();
     });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
   }

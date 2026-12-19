@@ -51,6 +51,13 @@ The title screen has a **Unit style** switch, remembered in your browser:
 
 Both are drawn in code: `src/ui/figures.ts` (modern) and `makeUnitCounter` in `src/ui/draw.ts` (traditional).
 
+## Volume
+
+The **Volume** button (top right, on the title screen and in battle) opens separate
+sliders for music, sounds and speech. Speech covers both mumbling and spoken dialog.
+The settings are remembered in your browser. 100% is the normal loudness. The
+**Sounds** and **Music** buttons still mute: **Sounds** covers effects and speech.
+
 ## Dialog voices
 
 Choose how characters talk on the title screen, or press **V** during a battle:
@@ -138,7 +145,7 @@ or the **S** key, separately from the music. The setting is remembered in your b
 | Return fire | The defender's own weapons. Stronger units fire bigger volleys |
 | Unit destroyed | A falling drum ruffle |
 | Capturing | Drum roll, then a bugle call when the objective falls |
-| Dialog | Mumbling or speech (see below) |
+| Dialog | Mumbling or speech (see above) |
 | Selecting units, pressing buttons, ending the turn | A soft beep |
 | Turns, reinforcements, victory, defeat | Bugle calls and drums |
 

@@ -4,7 +4,7 @@
 
 import type { UnitType } from '../engine/types';
 import { music } from './music';
-import { getDialogVoice } from '../ui/settings';
+import { getDialogVoice, loudness } from '../ui/settings';
 import { say, stopSaying } from './speech';
 
 const STORAGE_KEY = 'uncivil.sfx';
@@ -441,8 +441,8 @@ export class SfxSynth {
 }
 
 class SfxPlayer {
-  private synth: SfxSynth | null = null;
-  private master: GainNode | null = null;
+  /** Effects and mumbling each have their own synth and gain, so their volumes are separate. */
+  private buses: Record<'sfx' | 'speech', { synth: SfxSynth; gain: GainNode }> | null = null;
   private enabled = true;
   private voice: GainNode | null = null;
 
@@ -459,24 +459,33 @@ class SfxPlayer {
   }
 
   toggle() {
-    this.enabled = !this.enabled;
-    if (!this.enabled) this.hush();
+    this.setEnabled(!this.enabled);
+    this.play((s, t) => s.beep(t));
+  }
+
+  setEnabled(on: boolean) {
+    this.enabled = on;
+    if (!on) this.hush();
     try {
       localStorage.setItem(STORAGE_KEY, this.enabled ? 'on' : 'off');
     } catch {
       /* ignore */
     }
-    // cut off anything still sounding
-    if (this.master) this.master.gain.value = this.enabled ? VOLUME : 0;
-    this.play((s, t) => s.beep(t));
+    this.applyVolume(); // when off, cuts off anything still sounding
+  }
+
+  /** Apply the current volume settings. A line already being read by text-to-speech keeps its volume. */
+  applyVolume() {
+    if (!this.buses) return;
+    for (const kind of ['sfx', 'speech'] as const) this.buses[kind].gain.gain.value = this.enabled ? VOLUME * loudness(kind) : 0;
   }
 
   /** Voice a line of dialog as the player prefers, cutting off whoever was speaking. */
   speak(text: string, voice: Voice) {
     this.hush();
-    if (!this.enabled) return;
-    if (getDialogVoice() === 'speech' && say(text, voice)) return;
-    this.play((s, t) => (this.voice = s.talk(t, text, voice)));
+    if (!this.enabled || !loudness('speech')) return;
+    if (getDialogVoice() === 'speech' && say(text, voice, loudness('speech'))) return;
+    this.play((s, t) => (this.voice = s.talk(t, text, voice)), 'speech');
   }
 
   hush() {
@@ -486,13 +495,11 @@ class SfxPlayer {
   }
 
   /** Play a sound now: `sfx.play((s, t) => s.explosion(t))`. Silent when off or before audio is unlocked. */
-  play(fn: (synth: SfxSynth, at: number) => void) {
+  play(fn: (synth: SfxSynth, at: number) => void, bus: 'sfx' | 'speech' = 'sfx') {
     const ctx = music.context;
     // A suspended context would save sounds up and play them all at once later.
     if (!this.enabled || !ctx || ctx.state !== 'running') return;
-    if (!this.synth) {
-      this.master = ctx.createGain();
-      this.master.gain.value = VOLUME;
+    if (!this.buses) {
       // Volleys stack many shots: catch the peaks, but keep big units louder than small ones.
       const limiter = ctx.createDynamicsCompressor();
       limiter.threshold.value = -9;
@@ -500,10 +507,16 @@ class SfxPlayer {
       limiter.ratio.value = 12;
       limiter.attack.value = 0.002;
       limiter.release.value = 0.12;
-      this.master.connect(limiter).connect(ctx.destination);
-      this.synth = new SfxSynth(ctx, this.master);
+      limiter.connect(ctx.destination);
+      const make = () => {
+        const gain = ctx.createGain();
+        gain.connect(limiter);
+        return { synth: new SfxSynth(ctx, gain), gain };
+      };
+      this.buses = { sfx: make(), speech: make() };
+      this.applyVolume();
     }
-    fn(this.synth, ctx.currentTime + 0.005);
+    fn(this.buses[bus].synth, ctx.currentTime + 0.005);
   }
 }
 
