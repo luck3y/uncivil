@@ -30,6 +30,15 @@ Other commands:
 > folder syncs to OneDrive, consider excluding `node_modules` from sync
 > (or keeping the repo outside OneDrive and pushing to GitHub instead).
 
+## Unit styles
+
+The title screen has a **Unit style** switch, remembered in your browser:
+
+- **Modern** (default): illustrated figures (soldiers with kepis and muskets, a cavalryman with a raised saber, a bronze Napoleon gun with its crew) on a base plate in the army's colour. Union figures face west, Confederates east.
+- **Traditional:** classic wargame counters with NATO-style branch symbols (infantry ✕, cavalry slash, artillery dot).
+
+Both are drawn in code: `src/ui/figures.ts` (modern) and `makeUnitCounter` in `src/ui/draw.ts` (traditional).
+
 ## How to play
 
 - Click one of your units to see where it can move (blue). Click a blue tile to move, then choose **Attack**, **Capture**, **Wait** or **Cancel**.
@@ -88,7 +97,7 @@ src/
     bullrun.ts     Map, order of battle, reinforcements, objectives, dialog
   audio/           Synthesized music: ABC reader, tune list, fife/drum player
   scenes/          Phaser scenes: title screen and battle
-  ui/              Procedural drawing, theme, buttons
+  ui/              Procedural drawing (map, counters, figures), theme, buttons, settings
 scripts/
   simulate.ts    Headless AI-vs-AI balance testing
 ```

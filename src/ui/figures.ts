@@ -1,0 +1,176 @@
+// "Modern" unit style: small pictorial figures drawn with Phaser Graphics.
+// Every figure is drawn facing right in a box roughly 44 px wide with the
+// ground line at y = +15; Union figures are mirrored to face left (west),
+// toward the enemy at Bull Run.
+
+import * as Phaser from 'phaser';
+import type { Side, UnitType } from '../engine/types';
+import { SIDE_COLORS } from './theme';
+
+interface Palette {
+  coat: number;
+  coatShade: number;
+  trousers: number;
+  cap: number;
+  blanket: number;
+}
+
+const PALETTES: Record<Side, Palette> = {
+  union: { coat: 0x26407a, coatShade: 0x1a2c55, trousers: 0x7f9ccc, cap: 0x22386b, blanket: 0x2f4e8c },
+  confederate: { coat: 0x9a958a, coatShade: 0x6e695e, trousers: 0xa48f62, cap: 0x8b8578, blanket: 0x8a3030 },
+};
+
+const SKIN = 0xe3b78f;
+const BLACK = 0x1a1a1a;
+const BRASS = 0xd4a017;
+const WOOD = 0x7a4a24;
+const WOOD_DARK = 0x553218;
+const STEEL = 0xc4c8cc;
+const BRONZE = 0x9a7330;
+const HORSE = 0x6b4423;
+const HORSE_DARK = 0x3e2614;
+
+/** Flat x,y list to the point array Graphics.fillPoints expects. */
+const pts = (...xy: number[]): Phaser.Math.Vector2[] => {
+  const out: Phaser.Math.Vector2[] = [];
+  for (let i = 0; i < xy.length; i += 2) out.push(new Phaser.Math.Vector2(xy[i], xy[i + 1]));
+  return out;
+};
+
+/** A soldier with feet at (x, y), `s` = scale. Rifle at right-shoulder shift. */
+function soldier(g: Phaser.GameObjects.Graphics, x: number, y: number, s: number, pal: Palette, shade = false, weapon: 'rifle' | 'rammer' = 'rifle') {
+  const coat = shade ? pal.coatShade : pal.coat;
+  // legs, mid-stride
+  g.lineStyle(3 * s, pal.trousers, 1);
+  g.lineBetween(x - 1 * s, y - 10 * s, x - 4 * s, y - 1 * s);
+  g.lineBetween(x + 1 * s, y - 10 * s, x + 3.5 * s, y - 1 * s);
+  g.fillStyle(BLACK, 1);
+  g.fillRect(x - 6 * s, y - 2 * s, 4 * s, 2 * s);
+  g.fillRect(x + 2.5 * s, y - 2 * s, 4 * s, 2 * s);
+  // coat (frock coat with skirt)
+  g.fillStyle(coat, 1);
+  g.fillRoundedRect(x - 4.5 * s, y - 21 * s, 9 * s, 12 * s, 2 * s);
+  g.fillPoints(pts(x - 4.5 * s, y - 11 * s, x + 4.5 * s, y - 11 * s, x + 5.5 * s, y - 7.5 * s, x - 5.5 * s, y - 7.5 * s), true);
+  // belt, buckle and white cross-belt
+  g.fillStyle(BLACK, 1).fillRect(x - 4.5 * s, y - 12 * s, 9 * s, 1.6 * s);
+  g.fillStyle(BRASS, 1).fillRect(x - 1 * s, y - 12.2 * s, 2 * s, 2 * s);
+  g.lineStyle(1.3 * s, 0xf0ead8, 0.9).lineBetween(x - 4 * s, y - 20 * s, x + 4 * s, y - 12.5 * s);
+  // head
+  g.fillStyle(SKIN, 1).fillCircle(x + 0.5 * s, y - 24 * s, 3.4 * s);
+  // kepi: crown slopes forward, black visor to the front (right)
+  g.fillStyle(pal.cap, 1);
+  g.fillPoints(pts(x - 3.2 * s, y - 25 * s, x + 3.6 * s, y - 25.5 * s, x + 2.2 * s, y - 30 * s, x - 3.6 * s, y - 29 * s), true);
+  g.fillStyle(BLACK, 1).fillRect(x + 2 * s, y - 26 * s, 3.4 * s, 1.3 * s);
+  // arm forward, hand on the weapon
+  g.lineStyle(2.6 * s, coat, 1).lineBetween(x + 1 * s, y - 19 * s, x + 4 * s, y - 14 * s);
+  g.fillStyle(SKIN, 1).fillCircle(x + 4.3 * s, y - 13.6 * s, 1.3 * s);
+  if (weapon === 'rifle') {
+    // musket on the shoulder, bayonet up and back
+    g.lineStyle(2.2 * s, WOOD, 1).lineBetween(x + 5 * s, y - 12 * s, x + 2 * s, y - 20 * s);
+    g.lineStyle(1.3 * s, 0x55585c, 1).lineBetween(x + 2 * s, y - 20 * s, x - 3 * s, y - 33 * s);
+    g.lineStyle(0.9 * s, STEEL, 1).lineBetween(x - 3 * s, y - 33 * s, x - 4.6 * s, y - 38 * s);
+  } else {
+    // artillery rammer staff
+    g.lineStyle(1.6 * s, WOOD, 1).lineBetween(x + 6 * s, y - 2 * s, x + 3 * s, y - 32 * s);
+    g.fillStyle(WOOD_DARK, 1).fillRect(x + 1.6 * s, y - 35 * s, 3 * s, 4 * s);
+  }
+}
+
+function drawInfantry(g: Phaser.GameObjects.Graphics, pal: Palette) {
+  soldier(g, -6, 13, 0.82, pal, true);
+  soldier(g, 4, 15, 0.92, pal);
+}
+
+function drawCavalry(g: Phaser.GameObjects.Graphics, pal: Palette) {
+  // tail
+  g.lineStyle(3.5, HORSE_DARK, 1).lineBetween(-13, -2, -18, 7);
+  // legs, galloping
+  g.lineStyle(3, HORSE, 1);
+  g.lineBetween(-9, 3, -14, 13);
+  g.lineBetween(-7, 4, -5, 14);
+  g.lineBetween(8, 3, 14, 11);
+  g.lineBetween(10, 3, 9, 14);
+  g.fillStyle(BLACK, 1);
+  for (const [hx, hy] of [[-15, 13], [-6, 14], [14, 11], [8.5, 14]]) g.fillRect(hx - 1.5, hy - 1, 3.5, 2);
+  // body
+  g.fillStyle(HORSE, 1).fillEllipse(0, -1, 28, 13);
+  g.fillStyle(HORSE_DARK, 0.35).fillEllipse(0, 3, 24, 5);
+  // neck and head
+  g.fillStyle(HORSE, 1);
+  g.fillPoints(pts(8, -6, 13, -3, 18, -12, 13, -16), true);
+  g.fillPoints(pts(13, -16, 18, -13, 24, -9, 23, -6, 17, -8), true);
+  g.fillStyle(HORSE_DARK, 1);
+  g.fillPoints(pts(13, -16, 15, -19, 16, -15), true); // ear
+  g.lineStyle(2, HORSE_DARK, 1).lineBetween(9, -7, 13, -16); // mane
+  g.fillStyle(BLACK, 1).fillCircle(18, -12, 0.9); // eye
+  // saddle blanket
+  g.fillStyle(pal.blanket, 1).fillRoundedRect(-5, -6, 10, 7, 1.5);
+  g.lineStyle(1, BRASS, 0.9).strokeRoundedRect(-5, -6, 10, 7, 1.5);
+  // rider
+  g.lineStyle(3, pal.trousers, 1).lineBetween(0, -7, 3, 1);
+  g.fillStyle(BLACK, 1).fillRect(2, 0, 3.5, 2.5); // boot
+  g.fillStyle(pal.coat, 1).fillRoundedRect(-3.5, -18, 7, 11, 2);
+  g.fillStyle(BLACK, 1).fillRect(-3.5, -9.5, 7, 1.4);
+  g.fillStyle(SKIN, 1).fillCircle(0.5, -21, 3.2);
+  g.fillStyle(pal.cap, 1).fillPoints(pts(-3, -22, 3.4, -22.5, 2, -27, -3.4, -26), true);
+  g.fillStyle(BLACK, 1).fillRect(2, -23, 3.2, 1.2);
+  // raised saber
+  g.lineStyle(2.4, pal.coat, 1).lineBetween(2, -16, 6, -21);
+  g.lineStyle(1.4, STEEL, 1).lineBetween(6, -21, 14, -33);
+  g.fillStyle(BRASS, 1).fillRect(4.6, -22.4, 3, 2.2);
+}
+
+function drawArtillery(g: Phaser.GameObjects.Graphics, pal: Palette) {
+  // gunner behind the piece
+  soldier(g, -13, 15, 0.72, pal, false, 'rammer');
+  // trail
+  g.lineStyle(4.5, WOOD, 1).lineBetween(1, 4, -15, 14);
+  g.lineStyle(1, WOOD_DARK, 1).lineBetween(1, 2, -15, 12);
+  // barrel (bronze Napoleon), slightly elevated, with muzzle swell
+  g.fillStyle(BRONZE, 1);
+  g.fillPoints(pts(-7, -1, 15, -7, 16, -3, -6, 4), true);
+  g.fillStyle(0xc39a4c, 1).fillPoints(pts(-6, -0.5, 15, -6.5, 15.3, -5.4, -5.7, 1.2), true); // highlight
+  g.fillStyle(BRONZE, 1).fillRect(14, -8, 3, 6.5);
+  g.fillStyle(BLACK, 1).fillCircle(17.2, -4.8, 1.2);
+  g.fillStyle(BRONZE, 1).fillCircle(-7.5, 1.5, 2.6); // cascabel
+  // wheel
+  const cx = 1;
+  const cy = 6;
+  const r = 9;
+  g.lineStyle(1.4, WOOD_DARK, 1);
+  for (let i = 0; i < 6; i++) {
+    const a = (i * Math.PI) / 6;
+    g.lineBetween(cx - Math.cos(a) * r, cy - Math.sin(a) * r, cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+  }
+  g.lineStyle(2.6, WOOD, 1).strokeCircle(cx, cy, r);
+  g.lineStyle(1, 0x3a3a3a, 1).strokeCircle(cx, cy, r + 1.2);
+  g.fillStyle(WOOD_DARK, 1).fillCircle(cx, cy, 2.2);
+}
+
+/**
+ * Build a modern-style unit: a side-coloured base plate and the figure on it.
+ * Returns the container; the caller adds strength badges on top.
+ */
+export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side): Phaser.GameObjects.Container {
+  const c = scene.add.container(0, 0);
+  const col = SIDE_COLORS[side];
+  const base = scene.add.graphics();
+  // faint token behind the figure so it reads against any terrain
+  base.fillStyle(col.light, 0.42).fillRoundedRect(-20, -21, 40, 42, 9);
+  base.lineStyle(1.5, col.dark, 0.55).strokeRoundedRect(-20, -21, 40, 42, 9);
+  base.fillStyle(0x000000, 0.28).fillEllipse(1, 16, 40, 10);
+  base.fillStyle(col.main, 1).fillEllipse(0, 14.5, 38, 10);
+  base.lineStyle(1.5, col.dark, 1).strokeEllipse(0, 14.5, 38, 10);
+  base.fillStyle(col.light, 0.5).fillEllipse(-4, 13, 22, 4);
+  c.add(base);
+
+  const g = scene.add.graphics();
+  const pal = PALETTES[side];
+  if (type === 'infantry') drawInfantry(g, pal);
+  else if (type === 'cavalry') drawCavalry(g, pal);
+  else drawArtillery(g, pal);
+  const k = type === 'cavalry' ? 0.86 : 1.1;
+  g.setScale(side === 'union' ? -k : k, k);
+  c.add(g);
+  return c;
+}

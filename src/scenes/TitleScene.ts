@@ -3,6 +3,9 @@ import { music } from '../audio/music';
 import { BULL_RUN } from '../scenario/bullrun';
 import { addMusicControls } from '../ui/musicToggle';
 import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
+import type { Unit, UnitType, Side } from '../engine/types';
+import { makeUnitCounter } from '../ui/draw';
+import { getUnitStyle, setUnitStyle, type UnitStyle } from '../ui/settings';
 import { makeButton, panel } from '../ui/widgets';
 
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
@@ -50,18 +53,20 @@ export class TitleScene extends Phaser.Scene {
       music.unlock();
       this.scene.start('battle', { mode });
     };
-    const bw = 300;
+    const bw = 360;
     const bx = GAME_W / 2 - bw - 12;
-    makeButton(this, bx, 370, bw, 64, 'Command the Union', () => start('union'), {
+    makeButton(this, bx, 360, bw, 60, 'Command the Union', () => start('union'), {
       fill: SIDE_COLORS.union.light,
-      fontSize: 22,
+      fontSize: 20,
     });
-    makeButton(this, GAME_W / 2 + 12, 370, bw, 64, 'Command the Confederacy', () => start('confederate'), {
+    makeButton(this, GAME_W / 2 + 12, 360, bw, 60, 'Command the Confederacy', () => start('confederate'), {
       fill: SIDE_COLORS.confederate.light,
-      fontSize: 22,
+      fontSize: 20,
     });
-    makeButton(this, bx, 452, bw, 46, 'Two players (same screen)', () => start('hotseat'));
-    makeButton(this, GAME_W / 2 + 12, 452, bw, 46, 'Watch the computer play', () => start('watch'));
+    makeButton(this, bx, 434, bw, 44, 'Two players (same screen)', () => start('hotseat'));
+    makeButton(this, GAME_W / 2 + 12, 434, bw, 44, 'Watch the computer play', () => start('watch'));
+
+    this.buildStyleToggle();
 
     this.add
       .text(
@@ -72,5 +77,66 @@ export class TitleScene extends Phaser.Scene {
       )
       .setOrigin(0.5)
       .setStroke('#1b1712', 4);
+  }
+
+  /** Modern / Traditional unit style switch with a live preview of all six units. */
+  private buildStyleToggle() {
+    const y = 500;
+    const w = 540;
+    const x = (GAME_W - w) / 2;
+    panel(this, x, y, w, 128, 0.92);
+    this.add.text(x + 22, y + 18, 'Unit style', { fontFamily: FONT, fontSize: '17px', color: INK, fontStyle: 'bold' });
+
+    let preview: Phaser.GameObjects.Container | null = null;
+    const options: { id: UnitStyle; label: string }[] = [
+      { id: 'modern', label: 'Modern' },
+      { id: 'traditional', label: 'Traditional' },
+    ];
+    const segW = 130;
+    const segH = 32;
+    const segX = x + w - 22 - segW * 2;
+    const segG = this.add.graphics();
+    const labels = options.map((o, i) =>
+      this.add
+        .text(segX + segW * i + segW / 2, y + 14 + segH / 2, o.label, { fontFamily: FONT, fontSize: '15px', color: INK, fontStyle: 'bold' })
+        .setOrigin(0.5),
+    );
+    const caption = this.add.text(x + 22, y + 42, '', { fontFamily: FONT, fontSize: '13px', color: '#6b5d42', fontStyle: 'italic' });
+
+    const render = () => {
+      const cur = getUnitStyle();
+      segG.clear();
+      options.forEach((o, i) => {
+        const sx = segX + segW * i;
+        const on = o.id === cur;
+        segG.fillStyle(on ? 0x2b2419 : 0xefe3c2, 1).fillRoundedRect(sx, y + 14, segW, segH, i === 0 ? { tl: 6, bl: 6, tr: 0, br: 0 } : { tl: 0, bl: 0, tr: 6, br: 6 });
+        labels[i].setColor(on ? '#efe3c2' : INK);
+      });
+      segG.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(segX, y + 14, segW * 2, segH, 6);
+      caption.setText(cur === 'modern' ? 'Illustrated soldiers, horsemen and guns.' : 'Classic wargame counters with NATO-style symbols.');
+
+      preview?.destroy();
+      preview = this.add.container(0, 0);
+      const types: UnitType[] = ['infantry', 'cavalry', 'artillery'];
+      const sides: Side[] = ['union', 'confederate'];
+      let i = 0;
+      for (const side of sides) {
+        for (const type of types) {
+          const fake = { id: `p${i}`, side, type, x: 0, y: 0, hp: 100, acted: false } as Unit;
+          const v = makeUnitCounter(this, fake);
+          v.setPosition(x + 60 + i * 84 + (side === 'confederate' ? 12 : 0), y + 88);
+          preview.add(v);
+          i++;
+        }
+      }
+    };
+    options.forEach((o, i) => {
+      const zone = this.add.zone(segX + segW * i + segW / 2, y + 14 + segH / 2, segW, segH).setInteractive({ useHandCursor: true });
+      zone.on('pointerdown', () => {
+        setUnitStyle(o.id);
+        render();
+      });
+    });
+    render();
   }
 }

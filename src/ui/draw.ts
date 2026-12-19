@@ -4,6 +4,8 @@
 import * as Phaser from 'phaser';
 import { displayHp, terrainAt } from '../engine/rules';
 import type { Character, GameState, Terrain, Unit } from '../engine/types';
+import { makeUnitFigure } from './figures';
+import { getUnitStyle } from './settings';
 import { FONT, MAP_X, MAP_Y, SIDE_COLORS, TERRAIN_COLORS as C, TILE } from './theme';
 
 /** Deterministic pseudo-random number in [0,1) for a tile, so decoration is stable. */
@@ -205,6 +207,7 @@ export function drawObjectiveFlag(g: Phaser.GameObjects.Graphics, x: number, y: 
  * (infantry X, cavalry slash, artillery dot) and strength when damaged.
  */
 export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true): Phaser.GameObjects.Container {
+  if (getUnitStyle() === 'modern') return makeModernUnit(scene, u, dimIfActed);
   const col = SIDE_COLORS[u.side];
   const c = scene.add.container(centerX(u.x), centerY(u.y));
   const g = scene.add.graphics();
@@ -237,6 +240,26 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true)
       .setOrigin(1, 1)
       .setStroke('#000000', 3);
     c.add(t);
+  }
+  if (u.acted && dimIfActed) c.setAlpha(0.5);
+  return c;
+}
+
+/** Modern style: pictorial figure on a coloured base, strength badge in the corner. */
+function makeModernUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phaser.GameObjects.Container {
+  const c = scene.add.container(centerX(u.x), centerY(u.y));
+  c.add(makeUnitFigure(scene, u.type, u.side));
+  const hp = displayHp(u);
+  if (hp < 10) {
+    const b = scene.add.graphics();
+    b.fillStyle(0x1a1a1a, 0.85).fillRoundedRect(8, 6, 13, 15, 3);
+    b.lineStyle(1, 0xffffff, 0.7).strokeRoundedRect(8, 6, 13, 15, 3);
+    c.add(b);
+    c.add(
+      scene.add
+        .text(14.5, 13.5, String(hp), { fontFamily: FONT, fontSize: '13px', color: '#ffffff', fontStyle: 'bold' })
+        .setOrigin(0.5),
+    );
   }
   if (u.acted && dimIfActed) c.setAlpha(0.5);
   return c;
