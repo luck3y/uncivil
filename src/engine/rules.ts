@@ -339,10 +339,10 @@ export function canCapture(state: GameState, unit: Unit): boolean {
   return !!obj && obj.owner !== unit.side && obj.capturedBy === unit.side;
 }
 
-export function capture(state: GameState, unit: Unit): { done: boolean; left: number } {
+export function capture(state: GameState, unit: Unit, outright = false): { done: boolean; left: number } {
   const obj = objectiveAt(state, unit.x, unit.y);
   if (!obj || !canCapture(state, unit)) return { done: false, left: obj?.capturePoints ?? 0 };
-  obj.capturePoints -= displayHp(unit);
+  obj.capturePoints -= outright ? obj.capturePoints : displayHp(unit);
   unit.acted = true;
   unit.moved = true;
   let done = false;

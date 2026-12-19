@@ -124,6 +124,8 @@ export interface HistoricalStep {
   x: number;
   y: number;
   note: string;
+  /** It took the objective here. A replay does this at once, after the rest of the side has moved. */
+  takes?: boolean;
 }
 
 export interface ScenarioHistory {

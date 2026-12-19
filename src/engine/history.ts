@@ -3,7 +3,7 @@
 import type { UnitAction } from './actions';
 import { distanceField } from './ai';
 import { TERRAIN } from './data';
-import { activeUnits, forecast, inBounds, key, neighbors, reachableTiles, targetsFrom, terrainAt } from './rules';
+import { activeUnits, canCapture, forecast, inBounds, key, neighbors, reachableTiles, targetsFrom, terrainAt } from './rules';
 import type { GameState, HistoricalStep, Point, Unit } from './types';
 
 export interface HistoricalMove {
@@ -31,6 +31,7 @@ function historicalStep(state: GameState, unit: Unit): HistoricalStep | null {
  * the side is done.
  */
 export function nextHistoricalAction(state: GameState): UnitAction | null {
+  const takes = (u: Unit) => historicalStep(state, u)?.takes === true;
   let best: { unit: Unit; to: Point; left: number } | null = null;
   for (const unit of activeUnits(state)) {
     const step = historicalStep(state, unit) ?? unit;
@@ -38,11 +39,13 @@ export function nextHistoricalAction(state: GameState): UnitAction | null {
     const leftFrom = (p: Point) => field.get(key(p.x, p.y)) ?? 99;
     let to: Point = { x: unit.x, y: unit.y };
     for (const n of reachableTiles(state, unit).values()) if (leftFrom(n) < leftFrom(to)) to = { x: n.x, y: n.y };
-    if (!best || leftFrom(to) < best.left) best = { unit, to, left: leftFrom(to) };
+    const left = leftFrom(to) + (takes(unit) ? 1000 : 0); // taking an objective can end the battle, so it comes last
+    if (!best || left < best.left) best = { unit, to, left };
   }
   if (!best) return null;
   const { unit, to } = best;
   const moved = { ...unit, x: to.x, y: to.y, moved: unit.moved || to.x !== unit.x || to.y !== unit.y };
+  if (takes(unit) && canCapture(state, moved)) return { unitId: unit.id, to, then: 'capture', outright: true };
   // Fire on whoever is in reach, but not at a loss, and only wipe out units that were really lost.
   const survived = (u: Unit) => state.turn < (state.scenario.history?.units[u.id]?.lostOn ?? Infinity);
   let target: Unit | null = null;

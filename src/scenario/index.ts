@@ -4,17 +4,17 @@
 import type { Scenario, Side } from '../engine/types';
 import { ANTIETAM } from './antietam';
 import { BULL_RUN } from './bullrun';
+import { CHANCELLORSVILLE } from './chancellorsville';
 import { SHILOH } from './shiloh';
 import { SUMTER } from './sumter';
 
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM];
+export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, CHANCELLORSVILLE];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [
-  { title: 'Chancellorsville', date: 'May 1863' },
   { title: 'Gettysburg', date: 'July 1863' },
   { title: 'Chickamauga', date: 'September 1863' },
   { title: 'Chattanooga', date: 'November 1863' },
@@ -42,5 +42,11 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "In the East, McClellan's march on Richmond has failed, and the army has been beaten again at Bull Run. Now Lee has crossed the Potomac into Maryland. But a lost copy of his orders has been found wrapped around three cigars, and for once the Union knows where he is.",
     confederate:
       'In the East, Lee has driven McClellan from the gates of Richmond and won again at Bull Run. Now he has taken the war into Maryland. A victory on Northern soil might bring Britain and France to your side. But the army is tired, hungry and scattered, and McClellan is moving faster than he should.',
+  },
+  [CHANCELLORSVILLE.id]: {
+    union:
+      "The winter was cruel. Thousands fell in front of a stone wall at Fredericksburg, and the army has yet another commander. But Joe Hooker has fed it, rested it and filled its ranks again. Now he has marched around Lee and crossed the Rappahannock behind him. Emancipation is the law, and the army needs a victory to make it real.",
+    confederate:
+      "At Fredericksburg in December, wave after wave of Union soldiers broke against your guns. Now spring has come, and Hooker has crossed the Rappahannock with twice your numbers while Longstreet is away looking for food. Lee does not mean to retreat. He has sent for Stonewall Jackson.",
   },
 };

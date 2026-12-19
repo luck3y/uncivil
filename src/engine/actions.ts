@@ -10,6 +10,8 @@ export interface UnitAction {
   to: Point;
   then: 'attack' | 'capture' | 'wait';
   targetId?: string;
+  /** Capture in one go, when replaying history. */
+  outright?: boolean;
 }
 
 export interface ActionOutcome {
@@ -43,7 +45,7 @@ export function performAction(state: GameState, action: UnitAction): ActionOutco
       wait(state, unit);
     }
   } else if (action.then === 'capture') {
-    const res = capture(state, unit);
+    const res = capture(state, unit, action.outright);
     outcome.captured = res.done;
     ctx = { kind: 'capture', unit };
   } else {

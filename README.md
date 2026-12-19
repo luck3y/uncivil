@@ -2,9 +2,10 @@
 
 A browser-based, turn-based tactics game in the spirit of the classic handheld
 war games, set in the American Civil War. Learn the basics at **Fort Sumter**, then
-fight **First Bull Run** (July 1861), **Shiloh** (April 1862) and **Antietam**
-(September 1862), one at a time or as a campaign. Play either side against the
-computer, play two players on one screen, or watch the computer play itself.
+fight **First Bull Run** (July 1861), **Shiloh** (April 1862), **Antietam**
+(September 1862) and **Chancellorsville** (May 1863), one at a
+time or as a campaign. Play either side against the computer, play two players on one
+screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
 period accounts. All art is drawn in code and the music and sound effects are synthesized live, so there are no image or audio assets yet.
@@ -160,6 +161,12 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 - **Confederates** win by holding Sharpsburg through turn 14, or by breaking the Union army (below 22%).
 - Union reinforcements arrive on turns 2, 3, 5 and 8; Confederate on turns 4, 6 and 10.
 
+### Chancellorsville victory conditions
+
+- **Confederates** win by capturing Chancellorsville, or by breaking the Union army (below 19%).
+- **Union** wins by holding Chancellorsville through turn 14, or by breaking the Confederate army (below 15%).
+- Jackson's corps arrives in the west on turns 5, 6 and 7. More Confederates come on turns 9 and 10, and two Union brigades on turn 9.
+
 ## Music
 
 Background music is synthesized live with the Web Audio API, so there are no audio files.
@@ -246,5 +253,6 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 With the current settings, 1,000 computer-vs-computer games of Bull Run come out
 at roughly **45% Union / 55% Confederate**, averaging about 10 turns. Shiloh came out
 at 44% Union / 56% Confederate over 160 games, averaging about 11 turns. Antietam
-came out at 57% Union / 43% Confederate over 70 games. Treat that as a smoke test for big imbalances only. The AI is simple, and the numbers react
+came out at 57% Union / 43% Confederate over 70 games, and Chancellorsville at
+56% Union / 44% Confederate over 80. Treat that as a smoke test for big imbalances only. The AI is simple, and the numbers react
 strongly to small changes in how the AI behaves.
