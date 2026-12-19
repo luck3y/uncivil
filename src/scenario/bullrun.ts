@@ -37,6 +37,7 @@ export const BULL_RUN: Scenario = {
     'Three months after Fort Sumter, General McDowell marches 35,000 untested volunteers against the Confederate army along Bull Run. ' +
     'Instead of attacking head-on, he sends a column on a long flanking march to cross upstream at Sudley Ford and roll up the Confederate left.',
   history: BULL_RUN_HISTORY,
+  terrainNames: { river: 'Bull Run (creek)' },
   width: 22,
   height: 15,
   map: [

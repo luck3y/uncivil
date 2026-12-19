@@ -42,7 +42,7 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     indirect: true,
     canCapture: false,
     value: 12,
-    description: 'Fires at range 2-3 (2-4 from a hill). Cannot move and fire in one turn. Helpless if caught at close range.',
+    description: 'Fires at range 2-3 (2-4 from a hill or fort). Cannot move and fire in one turn. Helpless if caught at close range.',
   },
 };
 
@@ -72,11 +72,14 @@ export const TERRAIN: Record<Terrain, TerrainInfo> = {
   rail: { label: 'Railroad', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
   woods: { label: 'Woods', defense: 2, cost: { infantry: 1, cavalry: 2, artillery: 2 } },
   hill: { label: 'Hill', defense: 3, cost: { infantry: 2, cavalry: 2, artillery: 2 } },
-  river: { label: 'Bull Run (creek)', defense: 0, cost: { infantry: I, cavalry: I, artillery: I } },
+  river: { label: 'Creek', defense: 0, cost: { infantry: I, cavalry: I, artillery: I } },
+  water: { label: 'Deep water', defense: 0, cost: { infantry: I, cavalry: I, artillery: I } },
   ford: { label: 'Ford', defense: 0, cost: { infantry: 2, cavalry: 2, artillery: 3 } },
   bridge: { label: 'Bridge', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
   house: { label: 'Farmhouse', defense: 2, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
   town: { label: 'Village', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
+  lane: { label: 'Sunken road', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
+  fort: { label: 'Fort wall', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
   objective: { label: 'Objective', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
 };
 
@@ -88,6 +91,9 @@ export const MAP_LEGEND: Record<string, Terrain> = {
   f: 'woods',
   h: 'hill',
   '~': 'river',
+  w: 'water',
+  s: 'lane',
+  W: 'fort',
   F: 'ford',
   B: 'bridge',
   o: 'house',

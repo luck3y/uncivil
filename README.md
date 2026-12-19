@@ -1,8 +1,9 @@
 # Uncivil
 
 A browser-based, turn-based tactics game in the spirit of the classic handheld
-war games, set in the American Civil War. The first scenario is **First Bull Run
-(July 21, 1861)**. Play either side against the computer, play two players on
+war games, set in the American Civil War. Learn the basics at **Fort Sumter**, then
+fight **First Bull Run** (July 21, 1861) and **Shiloh** (April 6-7, 1862), one at a
+time or as a campaign. Play either side against the computer, play two players on
 one screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
@@ -24,23 +25,30 @@ Other commands:
 | `npm run build` | Typecheck and build to `dist/` |
 | `npm run build:single` | Build one self-contained `dist-single/index.html` you can open or share |
 | `npm run typecheck` | TypeScript check only |
-| `npm run sim` | Play 200 computer-vs-computer battles and print win rates (`npm run sim -- 1000` for more, `npm run sim -- 1 -v` for one game with a log) |
+| `npm run sim` | Play 200 computer-vs-computer battles and print win rates (`npm run sim -- 1000` for more, `npm run sim -- 1 -v` for one game with a log, `npm run sim -- 200 shiloh` for another battle) |
 
 > **OneDrive note:** `node_modules/` holds thousands of small files. If this
 > folder syncs to OneDrive, consider excluding `node_modules` from sync
 > (or keeping the repo outside OneDrive and pushing to GitHub instead).
 
+## Ways to play
+
+- **Tutorial:** a guided lesson at Fort Sumter, from the Union side. It covers moving, close combat and artillery, one step at a time. The real battle was an artillery duel and nobody landed at the fort, so the boat party you fight is invented, and the game says so.
+- **Campaign:** lead one side through the battles in date order, with a short story before each. Win or lose, you go on to the next battle, but a win brings an extra brigade to the one after it. Progress is saved in your browser. If you fight a battle again, the latest result counts.
+- **Select battle:** pick any battle, then a side, two players, or watching the computer.
+
 ## Historical mode
 
-Tick **Historical mode** on the title screen, then start any battle. Clicking one of
+Tick **Historical mode** on the title or battle selection screen, then start any battle. Clicking one of
 your units draws a gold line to where it really went next, with a short note on what
-it was doing. You're free to ignore it. Each turn stands for a clock time between
-9 AM and 5 PM. The notes follow the clock, not how your own battle is going.
+it was doing. You're free to ignore it. Each turn stands for a clock time. The notes follow the clock, not how your own battle is going.
 
 Positions are approximate, because the map and turns are simplified. Some units are
-thinly covered by the sources used (mainly the National Park Service's Manassas
-pages and booklet), so their routes are partly guesswork and the note says so. The
-data is in `src/scenario/bullrunHistory.ts`.
+thinly covered by the sources used, so their routes are partly guesswork and the note
+says so. Bull Run relies mainly on the National Park Service's Manassas pages and
+booklet, and Shiloh on James Epperson's
+[Shiloh chronology](https://www.jfepperson.org/shiloh.htm) and Wikipedia. The data is
+in `src/scenario/bullrunHistory.ts` and `src/scenario/shilohHistory.ts`.
 
 With **Watch the computer play**, both armies follow their real movements instead of
 making their own plans. Before a unit moves, a note says what it was doing. Notes
@@ -121,7 +129,7 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 
 - **Strength** runs 1–10. Damage depends on unit type, attacker strength, and the defender's terrain (★ stars) multiplied by the defender's strength. Weakened units hit softer and benefit less from cover.
 - **Return fire is simultaneous.** Defenders fire back with their strength *before* the hit, so frontal attacks are costly.
-- **Artillery** fires at range 2–3 (2–4 from a hill), can't move and fire in the same turn, never takes return fire, and is helpless if enemy infantry or cavalry reach it.
+- **Artillery** fires at range 2–3 (2–4 from a hill or fort), can't move and fire in the same turn, never takes return fire, and is helpless if enemy infantry or cavalry reach it.
 - **Cavalry** is fast and deadly against guns, but weak against infantry in cover.
 - **Infantry** is the only arm that can **capture** objectives. Each turn on the tile removes its strength from 20 capture points. Moving off resets the count.
 - **Rout:** a side whose strength falls below its rout line (black mark on the strength bars) flees and loses.
@@ -131,6 +139,12 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 - **Union** wins by capturing Henry House Hill or Manassas Junction, or by breaking the Confederate army (below 20%).
 - **Confederates** win by holding both objectives through turn 14, or by breaking the Union army (below 35%).
 - Confederate reinforcements arrive on turns 2, 5 and 7; one Union brigade arrives on turn 4.
+
+### Shiloh victory conditions
+
+- **Confederates** win by capturing Pittsburg Landing, or by breaking the Union army (below 15%).
+- **Union** wins by holding the landing through turn 14, or by breaking the Confederate army (below 25%).
+- Confederate reinforcements arrive on turns 2 and 3; one Union brigade arrives on turn 10 and six more on turn 11.
 
 ## Music
 
@@ -184,11 +198,14 @@ src/
     actions.ts     One entry point to apply a unit action (UI, AI and sim share it)
     ai.ts          Computer opponent
     history.ts     Looks up a unit's historical move
+  campaign.ts      Saved campaign progress
   scenario/
-    bullrun.ts     Map, order of battle, reinforcements, objectives, dialog
-    bullrunHistory.ts  Where each unit really went, for historical mode
+    index.ts       List of battles, and the campaign's story
+    bullrun.ts, shiloh.ts  Map, order of battle, reinforcements, objectives, dialog
+    bullrunHistory.ts, shilohHistory.ts  Where each unit really went, for historical mode
+    sumter.ts      The tutorial: a small scenario plus its lesson steps
   audio/           Synthesized music (ABC reader, tune list, fife/drum player) and sound effects
-  scenes/          Phaser scenes: title screen and battle
+  scenes/          Phaser scenes: title, battle selection, campaign and battle
   ui/              Procedural drawing (map, counters, figures, portraits), theme, buttons, settings
 scripts/
   simulate.ts    Headless AI-vs-AI balance testing
@@ -196,9 +213,12 @@ scripts/
 
 ### Adding a scenario
 
-Copy `src/scenario/bullrun.ts`. Maps are arrays of strings using this legend:
+Copy `src/scenario/bullrun.ts` and add it to `BATTLES` and `CAMPAIGN_STORY` in
+`src/scenario/index.ts`. It then appears on the battle selection screen and in the
+campaign. `edge` is the unit a side gets for winning the battle before it. Maps are arrays of strings using this legend:
 `.` fields, `=` road, `#` railroad, `f` woods, `h` hill, `~` river, `F` ford,
-`B` bridge, `o` farmhouse, `t` village, `*` objective. Units get AI standing orders
+`B` bridge, `o` farmhouse, `t` village, `*` objective, `w` deep water,
+`s` sunken road, `W` fort wall. Units get AI standing orders
 (`attack`, `hold`, `defend`, optionally expiring on a turn). Dialog events fire
 on game start, at the start of a turn, or after an action, when their condition
 is true. Each event fires once.
@@ -210,6 +230,7 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 `routThreshold`, `turnLimit`, reinforcement timing, and unit strengths.
 
 With the current settings, 1,000 computer-vs-computer games of Bull Run come out
-at roughly **45% Union / 55% Confederate**, averaging about 10 turns. Treat that
+at roughly **45% Union / 55% Confederate**, averaging about 10 turns. Shiloh came out
+at 44% Union / 56% Confederate over 160 games, averaging about 11 turns. Treat that
 as a smoke test for big imbalances only. The AI is simple, and the numbers react
 strongly to small changes in how the AI behaves.

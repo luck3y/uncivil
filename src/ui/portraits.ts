@@ -40,6 +40,18 @@ const LOOKS: Record<string, Look> = {
   griffin: { face: 'gaunt', hair: DARK, moustache: 'droop', hat: 'kepi', brow: 'stern' },
   barry: { hair: GREY, beard: 'short', moustache: 'thick', hat: 'kepi', brow: 'calm' },
   howard: { hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
+  anderson: { hair: GREY, style: 'wavy', brow: 'worried', lined: true },
+  doubleday: { face: 'round', hair: DARK, style: 'wavy', moustache: 'thick', hat: 'kepi', brow: 'stern' },
+  seymour: { hair: BROWN, style: 'receding', beard: 'goatee', moustache: 'droop', brow: 'calm' },
+  jcdavis: { face: 'gaunt', hair: DARK, beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'stern' },
+  grant: { hair: BROWN, style: 'short', beard: 'short', moustache: 'thick', hat: 'slouch', brow: 'calm' },
+  prentiss: { face: 'gaunt', hair: DARK, style: 'receding', beard: 'whiskers', brow: 'stern' },
+  hurlbut: { face: 'round', hair: DARK, style: 'wavy', moustache: 'thick', brow: 'worried' },
+  whlwallace: { face: 'gaunt', hair: BROWN, style: 'short', beard: 'short', moustache: 'thick', brow: 'calm' },
+  lewwallace: { hair: BLACK_HAIR, style: 'wavy', beard: 'long', moustache: 'droop', brow: 'calm' },
+  buell: { hair: GREY, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
+  peabody: { face: 'round', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'worried' },
+  webster: { hair: GREY, beard: 'whiskers', hat: 'kepi', brow: 'calm', lined: true },
   // Confederate
   beauregard: { hair: BLACK_HAIR, beard: 'goatee', moustache: 'curled', hat: 'kepi', brow: 'calm' },
   johnston: { hair: GREY, style: 'bald', beard: 'goatee', moustache: 'thick', brow: 'calm', lined: true },
@@ -50,6 +62,14 @@ const LOOKS: Record<string, Look> = {
   kirbysmith: { hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', glasses: true, brow: 'calm' },
   early: { face: 'gaunt', hair: GREY, beard: 'long', moustache: 'droop', hat: 'slouch', brow: 'stern', lined: true },
   hampton: { face: 'round', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'stern' },
+  asjohnston: { hair: GREY, style: 'receding', moustache: 'thick', brow: 'stern', lined: true },
+  bragg: { face: 'gaunt', hair: GREY, style: 'wavy', beard: 'short', moustache: 'thick', brow: 'stern', lined: true },
+  hardee: { hair: GREY, style: 'short', beard: 'goatee', moustache: 'droop', brow: 'calm', lined: true },
+  polk: { face: 'round', hair: WHITE, style: 'receding', beard: 'sideburns', brow: 'calm', lined: true },
+  breckinridge: { hair: DARK, style: 'wavy', moustache: 'droop', brow: 'calm' },
+  ruggles: { face: 'gaunt', hair: WHITE, beard: 'long', moustache: 'thick', hat: 'kepi', brow: 'stern', lined: true },
+  cleburne: { face: 'gaunt', hair: BROWN, beard: 'goatee', moustache: 'thick', hat: 'kepi', brow: 'calm' },
+  forrest: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'goatee', moustache: 'thick', hat: 'slouch', brow: 'stern' },
   stuart: { hair: AUBURN, beard: 'long', moustache: 'curled', hat: 'plumed', brow: 'calm' },
 };
 const DEFAULT_LOOK: Look = { hair: BROWN, style: 'short', moustache: 'thick' };
@@ -265,7 +285,7 @@ function drawNewspaper(scene: Phaser.Scene, c: Phaser.GameObjects.Container, g: 
     c.add(scene.add.text(-2, y, s, { fontFamily: 'Georgia, "Times New Roman", serif', fontSize: `${size}px`, color: '#2b2419', fontStyle: 'bold' }).setOrigin(0.5).setResolution(2));
   text(-45, 'THE DAILY NEWS', 7);
   g.lineStyle(1, INK, 1).lineBetween(-36, -38, 32, -38).lineBetween(-36, -36, 32, -36);
-  text(-28, 'BULL RUN', 11.5);
+  text(-28, 'WAR NEWS', 11.5);
   // woodcut: the Stone Bridge
   g.fillStyle(0xe4d9b8, 1).fillRect(-34, -18, 64, 32);
   g.fillStyle(0xb9ab84, 1).fillEllipse(-16, 0, 32, 12).fillEllipse(14, 0, 34, 9);

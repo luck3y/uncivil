@@ -1,0 +1,40 @@
+// Every battle in the game, in date order. Add a new one here and it appears in
+// the campaign and on the Select Battle screen.
+
+import type { Scenario, Side } from '../engine/types';
+import { BULL_RUN } from './bullrun';
+import { SHILOH } from './shiloh';
+import { SUMTER } from './sumter';
+
+export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
+
+export const TUTORIAL: Scenario = SUMTER;
+export const BATTLES: Scenario[] = [BULL_RUN, SHILOH];
+
+/** Planned battles, shown as coming later. */
+export const PLANNED: { title: string; date: string }[] = [
+  { title: 'Antietam', date: 'September 1862' },
+  { title: 'Chancellorsville', date: 'May 1863' },
+  { title: 'Gettysburg', date: 'July 1863' },
+  { title: 'Chickamauga', date: 'September 1863' },
+  { title: 'Chattanooga', date: 'November 1863' },
+  { title: 'Five Forks', date: 'April 1865' },
+];
+
+export const battleById = (id: string): Scenario => [TUTORIAL, ...BATTLES].find((b) => b.id === id) ?? BULL_RUN;
+
+/** The campaign's story before each battle, told from one side. */
+export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
+  [BULL_RUN.id]: {
+    union:
+      'Fort Sumter has fallen, and the North wants an answer. Newspapers shout "On to Richmond!" and ninety-day volunteers are about to go home. Ready or not, the army marches for Manassas Junction.',
+    confederate:
+      'Fort Sumter is yours, and Virginia has joined the Confederacy. Now a Union army is marching on the railroad at Manassas Junction. Lose it, and the road to Richmond is open.',
+  },
+  [SHILOH.id]: {
+    union:
+      "Nine months later, the war has spread west. Grant has taken Forts Henry and Donelson and pushed deep into Tennessee. His army is camped at Pittsburg Landing, waiting for Buell. Nobody expects to be attacked.",
+    confederate:
+      'Nine months later, the war in the West is going badly. Forts Henry and Donelson are lost, and so is Nashville. Johnston has gathered every man he can at Corinth, to destroy Grant before Buell can reach him.',
+  },
+};

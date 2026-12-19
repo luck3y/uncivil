@@ -1,15 +1,16 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { BULL_RUN } from '../scenario/bullrun';
+import { getCampaign, nextBattle } from '../campaign';
+import { TUTORIAL } from '../scenario/index';
 import { addAudioControls } from '../ui/musicToggle';
 import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import type { Unit, UnitType, Side } from '../engine/types';
 import { makeUnitCounter } from '../ui/draw';
-import { getDialogVoice, getHistorical, getUnitStyle, setDialogVoice, setHistorical, setUnitStyle, type DialogVoice, type UnitStyle } from '../ui/settings';
+import { addHistoricalCheckbox, drawBackdrop } from '../ui/menu';
+import { getDialogVoice, getUnitStyle, setDialogVoice, setUnitStyle, type DialogVoice, type UnitStyle } from '../ui/settings';
 import { makeButton, panel } from '../ui/widgets';
-
-export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
+import type { BattleOptions } from './BattleScene';
 
 const sampleVoice = () => sfx.speak('Form line of battle! Skirmishers, forward!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 });
 
@@ -19,36 +20,16 @@ export class TitleScene extends Phaser.Scene {
   }
 
   create() {
-    const g = this.add.graphics();
-    // backdrop: morning sky over rolling fields
-    g.fillGradientStyle(0x3f8fd6, 0x3f8fd6, 0xfbe6b4, 0xfbe6b4, 1);
-    g.fillRect(0, 0, GAME_W, GAME_H * 0.62);
-    g.fillStyle(0x7fbd4c, 1).fillRect(0, GAME_H * 0.62, GAME_W, GAME_H * 0.38);
-    g.fillStyle(0x93cb5c, 1);
-    for (let i = 0; i < 7; i++) g.fillEllipse(120 + i * 190, GAME_H * 0.63, 340, 70);
-    for (let i = 0; i < 26; i++) {
-      const x = 30 + i * 50;
-      const y = GAME_H * 0.6 - (i % 3) * 6;
-      const r = 18 + (i % 4) * 3;
-      g.fillStyle(0x235a2c, 1).fillCircle(x, y, r);
-      g.fillStyle(0x3f9440, 1).fillCircle(x - 1, y - 2, r - 3);
-      g.fillStyle(0x77c65a, 1).fillCircle(x - r * 0.3, y - r * 0.4, r * 0.4);
-    }
+    drawBackdrop(this);
 
     this.add
       .text(GAME_W / 2, 92, 'UNCIVIL', { fontFamily: FONT, fontSize: '84px', color: '#efe3c2', fontStyle: 'bold' })
       .setOrigin(0.5)
       .setStroke('#1b1712', 8);
     this.add
-      .text(GAME_W / 2, 160, `${BULL_RUN.title}  ·  ${BULL_RUN.date}`, { fontFamily: FONT, fontSize: '28px', color: '#efe3c2', fontStyle: 'italic' })
+      .text(GAME_W / 2, 160, 'Battles of the American Civil War', { fontFamily: FONT, fontSize: '28px', color: '#efe3c2', fontStyle: 'italic' })
       .setOrigin(0.5)
       .setStroke('#1b1712', 5);
-
-    panel(this, GAME_W / 2 - 430, 210, 860, 120);
-    this.add
-      .text(GAME_W / 2, 270, BULL_RUN.blurb, { fontFamily: FONT, fontSize: '17px', color: INK, align: 'center', lineSpacing: 4 })
-      .setOrigin(0.5)
-      .setWordWrapWidth(810);
 
     music.play('title');
     addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, sampleVoice);
@@ -59,24 +40,20 @@ export class TitleScene extends Phaser.Scene {
       .setName('musicHint');
     this.input.once('pointerdown', () => this.children.getByName('musicHint')?.destroy());
 
-    const start = (mode: PlayMode) => {
+    const start = (scene: string, data?: BattleOptions) => {
       music.unlock();
-      this.scene.start('battle', { mode });
+      this.scene.start(scene, data);
     };
-    const bw = 360;
-    const bx = GAME_W / 2 - bw - 12;
-    makeButton(this, bx, 342, bw, 60, 'Command the Union', () => start('union'), {
-      fill: SIDE_COLORS.union.light,
-      fontSize: 20,
-    });
-    makeButton(this, GAME_W / 2 + 12, 342, bw, 60, 'Command the Confederacy', () => start('confederate'), {
-      fill: SIDE_COLORS.confederate.light,
-      fontSize: 20,
-    });
-    makeButton(this, bx, 412, bw, 44, 'Two players (same screen)', () => start('hotseat'));
-    makeButton(this, GAME_W / 2 + 12, 412, bw, 44, 'Watch the computer play', () => start('watch'));
+    const c = getCampaign();
+    const next = c && nextBattle(c);
+    const progress = c ? `\n\n${SIDE_COLORS[c.side].name} campaign: ${next ? `next is ${next.title}.` : 'complete.'}` : '';
+    this.addCard(0, 'Tutorial', 'New here? Defend Fort Sumter and learn to move, fight and use artillery.', 'Start the tutorial', () =>
+      start('battle', { battle: TUTORIAL.id, mode: 'union' }),
+    );
+    this.addCard(1, 'Campaign', `Lead one side through the war, battle by battle.${progress}`, c ? 'Continue campaign' : 'Start a campaign', () => start('campaign'));
+    this.addCard(2, 'Select battle', 'Fight any battle from either side, play a friend on the same screen, or watch the computer.', 'Choose a battle', () => start('select'));
 
-    this.buildHistoricalCheckbox();
+    addHistoricalCheckbox(this, GAME_W / 2, 478);
     this.buildStyleToggle();
     this.buildVoiceToggle();
 
@@ -90,37 +67,19 @@ export class TitleScene extends Phaser.Scene {
       .setOrigin(0.5);
   }
 
-  private buildHistoricalCheckbox() {
-    const y = 478;
-    const size = 20;
-    const gap = 10;
-    const label = this.add
-      .text(GAME_W / 2 + (size + gap) / 2, y, 'Historical mode: see what each unit really did next', {
-        fontFamily: FONT,
-        fontSize: '17px',
-        color: INK,
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setDepth(1);
-    const w = size + gap + label.width;
-    const x = (GAME_W - w) / 2;
-    panel(this, x - 16, y - 16, w + 32, 32, 0.92);
-    const g = this.add.graphics();
-    const draw = () => {
-      g.clear();
-      g.fillStyle(0xefe3c2, 1).fillRoundedRect(x, y - size / 2, size, size, 4);
-      g.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(x, y - size / 2, size, size, 4);
-      if (getHistorical()) g.lineStyle(3.5, 0x2f4e8c, 1).lineBetween(x + 4, y, x + 9, y + 5).lineBetween(x + 8, y + 5, x + 16, y - 5);
-    };
-    draw();
-    const zone = this.add.zone(GAME_W / 2, y, w + 12, 30).setInteractive({ useHandCursor: true });
-    zone.on('pointerdown', () => {
-      music.unlock();
-      sfx.play((s, t) => s.beep(t));
-      setHistorical(!getHistorical());
-      draw();
-    });
+  /** One of the three ways to play. */
+  private addCard(i: number, title: string, text: string, button: string, go: () => void) {
+    const w = 340;
+    const h = 236;
+    const x = (GAME_W - w) / 2 + (i - 1) * (w + 24);
+    const y = 206;
+    panel(this, x, y, w, h);
+    this.add.text(x + w / 2, y + 34, title, { fontFamily: FONT, fontSize: '28px', color: INK, fontStyle: 'bold' }).setOrigin(0.5);
+    this.add
+      .text(x + w / 2, y + 62, text, { fontFamily: FONT, fontSize: '16px', color: INK, align: 'center', lineSpacing: 3 })
+      .setOrigin(0.5, 0)
+      .setWordWrapWidth(w - 44);
+    makeButton(this, x + 24, y + h - 72, w - 48, 50, button, go, { fontSize: 19 });
   }
 
   /** Modern / Traditional unit style switch with a live preview of all six units. */

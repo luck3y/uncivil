@@ -22,21 +22,29 @@ import {
   unitAt,
   type ReachNode,
 } from '../engine/rules';
-import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type Unit, type UnitType } from '../engine/types';
+import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type TutorialStep, type Unit, type UnitType } from '../engine/types';
 import { music } from '../audio/music';
 import { sfx, type Voice } from '../audio/sfx';
 import { isSaying } from '../audio/speech';
-import { BULL_RUN } from '../scenario/bullrun';
+import { campaignEdge, getCampaign, recordBattle } from '../campaign';
+import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { makePortrait } from '../ui/portraits';
 import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, setDialogVoice } from '../ui/settings';
 import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeButton, panel, type Button } from '../ui/widgets';
-import type { PlayMode } from './TitleScene';
 
 type InputMode = 'idle' | 'selected' | 'menu' | 'targeting' | 'endWarning' | 'busy' | 'over';
 type Controller = 'human' | 'ai';
+
+export interface BattleOptions {
+  /** Scenario id. */
+  battle?: string;
+  mode?: PlayMode;
+  /** Part of the saved campaign: earlier wins help, and the result is recorded. */
+  campaign?: boolean;
+}
 
 const MOVE_MS = 90; // per tile
 const AI_PAUSE = 260;
@@ -49,6 +57,8 @@ interface Shooter {
 
 export class BattleScene extends Phaser.Scene {
   private playMode: PlayMode = 'union';
+  private battleId = BATTLES[0].id;
+  private campaign = false;
   private state!: GameState;
   private controllers!: Record<Side, Controller>;
 
@@ -73,6 +83,11 @@ export class BattleScene extends Phaser.Scene {
   /** Watching in historical mode: the note now in the dialog box, and the notes already shown. */
   private note: { unit: Unit; move: HistoricalMove } | null = null;
   private notesSeen = new Set<string>();
+
+  /** Tutorial: the step the player is on, its instructions and its outlines on the map. */
+  private step = 0;
+  private hintText: Phaser.GameObjects.Text | null = null;
+  private lessonG: Phaser.GameObjects.Graphics | null = null;
 
   // panel widgets
   private headerText!: Phaser.GameObjects.Text;
@@ -100,8 +115,13 @@ export class BattleScene extends Phaser.Scene {
     super('battle');
   }
 
-  init(data: { mode?: PlayMode }) {
+  init(data: BattleOptions) {
     this.playMode = data.mode ?? 'union';
+    this.battleId = data.battle ?? BATTLES[0].id;
+    this.campaign = data.campaign ?? false;
+    this.step = 0;
+    this.hintText = null;
+    this.lessonG = null;
     this.views = new Map();
     this.mode = 'busy';
     this.selected = null;
@@ -124,7 +144,10 @@ export class BattleScene extends Phaser.Scene {
   }
 
   create() {
-    this.state = createGame(BULL_RUN, Date.now());
+    const scenario = battleById(this.battleId);
+    const campaign = this.campaign ? getCampaign() : null;
+    const edge = campaign && campaignEdge(campaign, scenario);
+    this.state = createGame(scenario, Date.now(), edge ? [edge.unit] : []);
     const m = this.playMode;
     this.controllers = {
       union: m === 'union' || m === 'hotseat' ? 'human' : 'ai',
@@ -195,9 +218,87 @@ export class BattleScene extends Phaser.Scene {
     if (this.controllers[this.state.active] === 'ai') {
       await this.runAI();
     } else {
+      await this.showLesson();
       this.mode = 'idle';
       this.refreshPanel();
+      this.drawOverlay();
     }
+  }
+
+  // --- tutorial ---
+
+  private get lesson(): TutorialStep | null {
+    return this.state.scenario.tutorial?.steps[this.step] ?? null;
+  }
+
+  /** The unit task the player is on, if this is a tutorial step about a unit. */
+  private get unitTask() {
+    const task = this.lesson?.task;
+    return task && 'unit' in task ? task : null;
+  }
+
+  /** Explain the current step, then leave its instructions in the side panel. */
+  private async showLesson() {
+    const steps = this.state.scenario.tutorial?.steps;
+    if (!steps || !this.lesson) return;
+    if (!this.hintText) {
+      const x = PANEL_X + 6;
+      const y = MAP_Y + 436;
+      const h = GAME_H - 76 - y;
+      panel(this, x, y, PANEL_W - 12, h).setDepth(30).lineStyle(4, 0xd9a520, 1).strokeRoundedRect(x, y, PANEL_W - 12, h, 8);
+      this.hintText = this.add.text(x + 14, y + 12, '', { fontFamily: FONT, fontSize: '16px', color: INK, lineSpacing: 3 }).setWordWrapWidth(PANEL_W - 40).setDepth(31);
+      this.lessonG = this.add.graphics().setDepth(20);
+      this.tweens.add({ targets: this.lessonG, alpha: 0.35, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+    }
+    this.hintText.setText('');
+    this.lessonG!.clear();
+    await this.playDialog(this.lesson.lines);
+    this.hintText.setText(`Step ${this.step + 1} of ${steps.length}\n${this.lesson.hint}`);
+  }
+
+  /** Go on to the next step, or finish the lesson after the last one. */
+  private async nextLesson() {
+    do this.step++;
+    while (this.unitTask?.target && !getUnit(this.state, this.unitTask.target)); // its target is already beaten
+    if (this.lesson) return this.showLesson();
+    this.hintText?.setText('');
+    this.state.result = { winner: this.state.active, reason: 'lesson', detail: 'You know how to move, fight and use artillery.' };
+    await this.gameOver();
+  }
+
+  /** Remind a player who clicked something else where to look. */
+  private nudge(p: Point) {
+    this.popText(centerX(p.x), centerY(p.y), this.unitTask ? 'Follow the gold outline' : 'Press End Turn', '#ffd84a');
+  }
+
+  /** Gold outlines around what to click next. */
+  private drawLesson() {
+    const g = this.lessonG;
+    if (!g) return;
+    g.clear();
+    if (!this.lesson || this.dialogResolve || !['idle', 'selected', 'targeting'].includes(this.mode)) return;
+    const outline = (x: number, y: number, w: number, h: number) => {
+      g.lineStyle(7, 0x2b2419, 0.9).strokeRoundedRect(x - 1, y - 1, w + 2, h + 2, 7);
+      g.lineStyle(4, 0xffd84a, 1).strokeRoundedRect(x - 1, y - 1, w + 2, h + 2, 7);
+    };
+    const task = this.unitTask;
+    if (!task) return outline(PANEL_X + 14, GAME_H - 70, PANEL_W - 120, 46);
+    const at = this.mode === 'targeting' ? getUnit(this.state, task.target ?? '') : this.mode === 'selected' ? task.to : getUnit(this.state, task.unit);
+    if (at) outline(tileX(at.x), tileY(at.y), TILE, TILE);
+  }
+
+  /** The enemy's next scripted action in a tutorial, skipping any that can't be done. */
+  private nextScriptedAction(done: Set<string>): UnitAction | null {
+    for (const a of this.state.scenario.tutorial!.enemy[this.state.turn] ?? []) {
+      const unit = getUnit(this.state, a.unitId);
+      if (done.has(a.unitId) || !unit) continue;
+      done.add(a.unitId);
+      if (!reachableTiles(this.state, unit).has(key(a.to.x, a.to.y))) continue;
+      const moved = { ...unit, x: a.to.x, y: a.to.y, moved: a.to.x !== unit.x || a.to.y !== unit.y };
+      const hit = targetsFrom(this.state, moved, a.to).find((t) => t.id === a.targetId);
+      return { unitId: unit.id, to: a.to, then: hit ? 'attack' : 'wait', targetId: hit?.id };
+    }
+    return null;
   }
 
   private canEndTurn(): boolean {
@@ -207,6 +308,7 @@ export class BattleScene extends Phaser.Scene {
   /** End the turn, but warn first if units can still act. Asking again goes ahead. */
   private tryEndTurn() {
     if (!this.canEndTurn()) return;
+    if (this.unitTask) return this.nudge(this.unitTask.to);
     const confirmed = this.mode === 'endWarning';
     this.closeEndWarning();
     this.clearSelection();
@@ -273,6 +375,11 @@ export class BattleScene extends Phaser.Scene {
 
   private async advanceTurn() {
     this.mode = 'busy';
+    if (this.lesson && this.controllers[this.state.active] === 'human') {
+      this.step++;
+      this.hintText?.setText('Watch what the enemy does.');
+      this.lessonG?.clear();
+    }
     const info = endTurn(this.state);
     this.rebuildUnits();
     this.refreshPanel();
@@ -283,9 +390,14 @@ export class BattleScene extends Phaser.Scene {
   private async runAI() {
     this.mode = 'busy';
     this.refreshPanel();
+    const scripted = new Set<string>();
     for (;;) {
       if (this.state.result) return this.gameOver();
-      const action = this.replaying() ? nextHistoricalAction(this.state) : nextAIAction(this.state);
+      const action = this.state.scenario.tutorial
+        ? this.nextScriptedAction(scripted)
+        : this.replaying()
+          ? nextHistoricalAction(this.state)
+          : nextAIAction(this.state);
       if (!action) break;
       await this.playNote(action.unitId);
       await this.execute(action, true);
@@ -351,6 +463,7 @@ export class BattleScene extends Phaser.Scene {
     this.clearSelection();
     const res = this.state.result!;
     this.refreshPanel();
+    if (this.campaign) recordBattle(this.battleId, res.winner === this.playMode);
     await this.wait(900); // let the capture call or last volley finish
     const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
     const lost = human.length === 1 && human[0] !== res.winner;
@@ -359,6 +472,7 @@ export class BattleScene extends Phaser.Scene {
 
     let headline = `${SIDE_COLORS[res.winner].name.toUpperCase()} VICTORY`;
     if (human.length === 1) headline = lost ? 'DEFEAT' : 'VICTORY';
+    if (res.reason === 'lesson') headline = 'LESSON COMPLETE';
 
     const layer = this.add.container(0, 0).setDepth(200);
     const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
@@ -371,10 +485,12 @@ export class BattleScene extends Phaser.Scene {
     layer.add(
       this.add.text(GAME_W / 2, y + 50, headline, { fontFamily: FONT, fontSize: '36px', color: SIDE_COLORS[res.winner].css, fontStyle: 'bold' }).setOrigin(0.5),
     );
-    const sub = `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${res.detail}`;
+    const sub = res.reason === 'lesson' ? res.detail : `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${res.detail}`;
     layer.add(this.add.text(GAME_W / 2, y + 115, sub, { fontFamily: FONT, fontSize: '18px', color: INK, align: 'center' }).setOrigin(0.5).setWordWrapWidth(w - 60));
-    layer.add(makeButton(this, x + 60, y + h - 76, 200, 48, 'Play again', () => this.scene.restart({ mode: this.playMode })));
-    layer.add(makeButton(this, x + w - 260, y + h - 76, 200, 48, 'Main menu', () => this.scene.start('title')));
+    const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign };
+    layer.add(makeButton(this, x + 60, y + h - 76, 200, 48, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
+    const [label, next] = this.campaign ? ['Continue campaign', 'campaign'] : res.reason === 'lesson' ? ['Choose a battle', 'select'] : ['Main menu', 'title'];
+    layer.add(makeButton(this, x + w - 260, y + h - 76, 200, 48, label, () => this.scene.start(next)));
   }
 
   // ---------------------------------------------------------------------------
@@ -412,6 +528,7 @@ export class BattleScene extends Phaser.Scene {
         if (!t) return;
         const u = unitAt(this.state, t.x, t.y);
         this.clearHistory();
+        if (u && u.side === this.state.active && this.lesson && u.id !== this.unitTask?.unit) return this.nudge(t);
         if (u && u.side === this.state.active && !u.acted) return this.select(u);
         if (u && u.side === this.state.active) this.showHistory(u); // done for the turn, but still worth reading about
         if (u && u.side !== this.state.active) {
@@ -427,6 +544,8 @@ export class BattleScene extends Phaser.Scene {
       }
       case 'selected': {
         if (!t || !this.selected || !this.reach) return this.clearSelection();
+        const goal = this.unitTask?.to;
+        if (goal && (goal.x !== t.x || goal.y !== t.y)) return this.nudge(t);
         if (this.reach.has(key(t.x, t.y))) return void this.chooseDestination(t);
         // clicking an enemy you can hit from where you stand
         const other = unitAt(this.state, t.x, t.y);
@@ -442,6 +561,7 @@ export class BattleScene extends Phaser.Scene {
         if (!t) return this.cancel();
         const target = this.targets.find((u) => u.x === t.x && u.y === t.y);
         if (!target || !this.selected || !this.dest) return this.cancel();
+        if (this.unitTask && target.id !== this.unitTask.target) return this.nudge(t);
         const action: UnitAction = { unitId: this.selected.id, to: this.dest, then: 'attack', targetId: target.id };
         this.finishHumanAction(action);
         return;
@@ -480,11 +600,12 @@ export class BattleScene extends Phaser.Scene {
     const probe: Unit = { ...u, x: d.x, y: d.y, moved: u.moved || moved };
     const targets = targetsFrom(this.state, probe, d);
     const items: { label: string; fn: () => void }[] = [];
-    if (targets.length) items.push({ label: 'Attack', fn: () => this.startTargeting(targets) });
+    const task = this.unitTask; // a lesson offers only what it is teaching
+    if (targets.length && (!task || task.target)) items.push({ label: 'Attack', fn: () => this.startTargeting(targets) });
     if (canCapture(this.state, probe)) {
       items.push({ label: 'Capture', fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'capture' }) });
     }
-    items.push({ label: 'Wait', fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'wait' }) });
+    if (!task?.target) items.push({ label: 'Wait', fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'wait' }) });
     items.push({ label: 'Cancel', fn: () => this.cancel() });
 
     const w = 120;
@@ -526,13 +647,15 @@ export class BattleScene extends Phaser.Scene {
     this.reach = null;
     this.dest = null;
     this.overlay.clear();
-    void this.execute(action, false).then(() => {
+    void this.execute(action, false).then(async () => {
+      if (this.state.result) return;
+      if (this.lesson) await this.nextLesson();
       if (this.state.result) return;
       this.mode = 'idle';
       this.drawOverlay();
       this.refreshPanel();
       // Auto end turn hint
-      if (!this.state.units.some((u) => u.side === this.state.active && !u.acted)) {
+      if (!this.lesson && !this.state.units.some((u) => u.side === this.state.active && !u.acted)) {
         this.state.log.push('All units have acted. Press End Turn (E).');
         this.refreshPanel();
       }
@@ -615,6 +738,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private drawOverlay() {
+    this.drawLesson();
     const g = this.overlay;
     g.clear();
     const fillTile = (x: number, y: number, color: number, alpha: number) => g.fillStyle(color, alpha).fillRect(tileX(x) + 1, tileY(y) + 1, TILE - 2, TILE - 2);
@@ -801,7 +925,7 @@ export class BattleScene extends Phaser.Scene {
 
   private buildTopBar() {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
-    this.add.text(14, 11, `${BULL_RUN.title}  ·  ${BULL_RUN.date}`, { fontFamily: FONT, fontSize: '20px', color: '#efe3c2', fontStyle: 'bold' });
+    this.add.text(14, 11, `${this.state.scenario.title}  ·  ${this.state.scenario.date}`, { fontFamily: FONT, fontSize: '20px', color: '#efe3c2', fontStyle: 'bold' });
     this.add
       .text(GAME_W - 402, 14, 'Click unit: select  ·  Click enemy: its range  ·  Esc / right-click: back  ·  E: end turn', {
         fontFamily: FONT,
@@ -814,7 +938,7 @@ export class BattleScene extends Phaser.Scene {
   private buildMusic() {
     music.play('battle');
     this.optionsOpen = addAudioControls(this, GAME_W - 134, 8, MAP_X + 10, MAP_Y + 8, () => {
-      if (!this.repeatLine()) sfx.speak('Steady, men. Hold your fire!', this.voiceOf('jackson'));
+      if (!this.repeatLine()) sfx.speak('Steady, men. Hold your fire!', this.voiceOf(this.state.scenario.characters.find((c) => c.side === 'confederate')!.id));
     });
   }
 
@@ -840,7 +964,7 @@ export class BattleScene extends Phaser.Scene {
     const col = SIDE_COLORS[s];
     this.headerText.setText(`${col.name} to move`).setColor(col.css);
     const ctrl = this.controllers[s] === 'human' ? 'Human' : 'Computer';
-    const clock = getHistorical() ? `  ·  ${historicalTime(this.state)}` : '';
+    const clock = getHistorical() && this.state.scenario.history ? `  ·  ${historicalTime(this.state)}` : '';
     this.turnText.setText(`Turn ${this.state.turn} of ${this.state.scenario.turnLimit}  ·  ${ctrl}${clock}`);
 
     // strength bars with rout line
@@ -856,15 +980,17 @@ export class BattleScene extends Phaser.Scene {
       const frac = fielded ? left / fielded : 0;
       g.fillStyle(0x2b2419, 0.25).fillRect(bx, y, bw, 14);
       g.fillStyle(SIDE_COLORS[side].main, 1).fillRect(bx, y, bw * frac, 14);
-      const rx = bx + bw * this.state.scenario.routThreshold[side];
-      for (const [width, color] of [[6, 0xffffff], [3, 0x1a1a1a]]) g.lineStyle(width, color, 1).lineBetween(rx, y - 4, rx, y + 18);
+      const rout = this.state.scenario.routThreshold[side];
+      const rx = bx + bw * rout;
+      if (rout) for (const [width, color] of [[6, 0xffffff], [3, 0x1a1a1a]]) g.lineStyle(width, color, 1).lineBetween(rx, y - 4, rx, y + 18);
       g.lineStyle(1, 0x2b2419, 1).strokeRect(bx, y, bw, 14);
       lines.push(`${SIDE_COLORS[side].name} ${Math.round(frac * 100)}%`);
     });
     this.barText.setText(lines.join('\n'));
 
+    const heading = this.state.scenario.tutorial ? 'Tutorial: follow the instructions below.' : 'Objectives (black line on bars = rout point)';
     this.objText.setText(
-      'Objectives (black line on bars = rout point)\n' +
+      `${heading}\n` +
         this.state.objectives
           .map((o) => {
             const status = o.owner === o.capturedBy ? 'TAKEN' : o.capturePoints < 20 ? `capture ${o.capturePoints}/20` : 'held';
@@ -909,7 +1035,7 @@ export class BattleScene extends Phaser.Scene {
       const t = terrainAt(this.state, h.x, h.y);
       const info = TERRAIN[t];
       const obj = this.state.objectives.find((o) => o.x === h.x && o.y === h.y);
-      const name = obj ? obj.name : info.label;
+      const name = obj ? obj.name : (this.state.scenario.terrainNames?.[t] ?? info.label);
       const cost = (n: number) => (isFinite(n) ? String(n) : '–');
       out.push(`${name}  ${'★'.repeat(info.defense)}${'☆'.repeat(Math.max(0, 3 - info.defense))}`);
       out.push(`Move cost  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`);
@@ -1097,6 +1223,7 @@ export class BattleScene extends Phaser.Scene {
     return new Promise((resolve) => {
       const layer = this.add.container(0, 0).setDepth(150);
       layer.add(this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive());
+      const tutorial = !!this.state.scenario.tutorial;
       const w = 760;
       const h = 470;
       const x = (GAME_W - w) / 2;
@@ -1105,16 +1232,16 @@ export class BattleScene extends Phaser.Scene {
       layer.add(this.add.rectangle(x + 8, y + 8, w - 16, 54, SIDE_COLORS[side].main).setOrigin(0));
       layer.add(
         this.add
-          .text(GAME_W / 2, y + 35, `Orders: ${SIDE_COLORS[side].name} Army`, { fontFamily: FONT, fontSize: '26px', color: '#ffffff', fontStyle: 'bold' })
+          .text(GAME_W / 2, y + 35, tutorial ? `Tutorial: ${this.state.scenario.title}` : `Orders: ${SIDE_COLORS[side].name} Army`, { fontFamily: FONT, fontSize: '26px', color: '#ffffff', fontStyle: 'bold' })
           .setOrigin(0.5),
       );
       const text = this.state.scenario.briefing[side].map((l) => `•  ${l}`).join('\n\n');
       layer.add(this.add.text(x + 34, y + 84, text, { fontFamily: FONT, fontSize: '16px', color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 68));
       const other = otherSide(side);
-      const vs = this.controllers[other] === 'ai' ? 'The computer commands the ' + SIDE_COLORS[other].name + ' army.' : '';
+      const vs = this.controllers[other] === 'ai' && !tutorial ? 'The computer commands the ' + SIDE_COLORS[other].name + ' army.' : '';
       layer.add(this.add.text(x + 34, y + h - 92, vs, { fontFamily: FONT, fontSize: '14px', color: '#6b5d42', fontStyle: 'italic' }));
       layer.add(
-        makeButton(this, GAME_W / 2 - 100, y + h - 66, 200, 48, this.playMode === 'watch' ? 'Continue' : 'To battle', () => {
+        makeButton(this, GAME_W / 2 - 100, y + h - 66, 200, 48, this.playMode === 'watch' ? 'Continue' : tutorial ? 'Begin' : 'To battle', () => {
           layer.destroy();
           resolve();
         }, { fontSize: 20 }),

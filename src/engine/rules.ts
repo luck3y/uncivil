@@ -51,9 +51,10 @@ function makeUnit(spec: UnitSpec): Unit {
   };
 }
 
-export function createGame(scenario: Scenario, seed = Date.now()): GameState {
+/** `extra`: units on top of the scenario's own, such as a campaign bonus. */
+export function createGame(scenario: Scenario, seed = Date.now(), extra: UnitSpec[] = []): GameState {
   const terrain = parseMap(scenario);
-  const units = scenario.units.map(makeUnit);
+  const units = [...scenario.units, ...extra].map(makeUnit);
   const fielded: Record<Side, number> = { union: 0, confederate: 0 };
   for (const u of units) fielded[u.side] += u.hp;
   return {
@@ -201,10 +202,13 @@ function fullReach(state: GameState, unit: Unit): Map<string, ReachNode> {
   return all;
 }
 
+/** Guns on high ground reach one tile further. */
+export const isHigh = (t: Terrain): boolean => t === 'hill' || t === 'fort';
+
 export function attackRange(state: GameState, unit: Unit, from: Point): { min: number; max: number } {
   const s = UNIT_STATS[unit.type];
   let max = s.maxRange;
-  if (s.indirect && terrainAt(state, from.x, from.y) === 'hill') max += 1;
+  if (s.indirect && isHigh(terrainAt(state, from.x, from.y))) max += 1;
   return { min: s.minRange, max };
 }
 

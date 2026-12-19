@@ -14,11 +14,14 @@ export type Terrain =
   | 'woods'
   | 'hill'
   | 'river'
+  | 'water' // wide water: a harbor or a big river
   | 'ford'
   | 'bridge'
   | 'house' // farm buildings: good cover
   | 'town'
   | 'rail'
+  | 'lane' // a sunken road: a ready-made trench
+  | 'fort'
   | 'objective';
 
 export interface Point {
@@ -151,12 +154,33 @@ export interface Scenario {
   turnLimitWinner: Side;
   /** A side routs (loses) when its remaining strength falls below this fraction of what it has fielded. */
   routThreshold: Record<Side, number>;
+  /** What the water is called here, e.g. { river: 'Owl Creek' }. */
+  terrainNames?: Partial<Record<Terrain, string>>;
   characters: Character[];
   events: ScenarioEvent[];
   briefing: Record<Side, string[]>;
   outro: Record<Side, DialogLine[]>; // keyed by winning side
   /** What really happened, for historical mode. */
   history?: ScenarioHistory;
+  /** An extra unit for a side that won the previous battle of a campaign. */
+  edge?: Record<Side, { text: string; unit: UnitSpec }>;
+  /** A guided lesson: the player does each step in turn and the enemy follows a script. */
+  tutorial?: Tutorial;
+}
+
+export interface TutorialStep {
+  /** Spoken before the step. */
+  lines: DialogLine[];
+  /** What to do, shown until it is done. */
+  hint: string;
+  /** Either end the turn, or have `unit` go to `to` and then attack `target` or wait. */
+  task: { endTurn: true } | { unit: string; to: Point; target?: string };
+}
+
+export interface Tutorial {
+  steps: TutorialStep[];
+  /** The enemy's actions on each turn. Any that are no longer possible are skipped. */
+  enemy: Record<number, { unitId: string; to: Point; targetId?: string }[]>;
 }
 
 export interface AttackResult {
@@ -168,7 +192,7 @@ export interface AttackResult {
   attackerDestroyed: boolean;
 }
 
-export type WinReason = 'objective' | 'turnLimit' | 'rout' | 'annihilation';
+export type WinReason = 'objective' | 'turnLimit' | 'rout' | 'annihilation' | 'lesson';
 
 export interface GameResult {
   winner: Side;

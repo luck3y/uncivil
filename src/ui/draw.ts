@@ -20,7 +20,7 @@ export const tileY = (y: number) => MAP_Y + y * TILE;
 export const centerX = (x: number) => tileX(x) + TILE / 2;
 export const centerY = (y: number) => tileY(y) + TILE / 2;
 
-const isRoadLike = (t: Terrain) => t === 'road' || t === 'bridge' || t === 'house' || t === 'town' || t === 'objective' || t === 'ford';
+const isRoadLike = (t: Terrain) => t === 'road' || t === 'bridge' || t === 'house' || t === 'town' || t === 'objective' || t === 'ford' || t === 'lane';
 const isWater = (t: Terrain) => t === 'river' || t === 'ford' || t === 'bridge';
 
 export function drawTerrain(scene: Phaser.Scene, state: GameState): Phaser.GameObjects.Graphics {
@@ -37,6 +37,7 @@ export function drawTerrain(scene: Phaser.Scene, state: GameState): Phaser.GameO
       const py = tileY(y);
       let base: number = hash(x, y) < 0.5 ? C.plain : C.plainAlt;
       if (t === 'woods') base = C.woods;
+      if (t === 'water') base = C.river;
       g.fillStyle(base, 1);
       g.fillRect(px, py, TILE, TILE);
       if (t === 'plain' || t === 'road' || t === 'rail') {
@@ -54,24 +55,52 @@ export function drawTerrain(scene: Phaser.Scene, state: GameState): Phaser.GameO
     }
   }
 
-  // 2. River: a thick ribbon through the centres of all water tiles, row by row.
-  const water: { x: number; y: number }[] = [];
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) if (isWater(at(x, y)!)) water.push({ x, y });
-  water.sort((a, b) => a.y - b.y || a.x - b.x);
-  const drawRibbon = (w: number, color: number) => {
-    g.lineStyle(w, color, 1);
-    for (let i = 0; i < water.length - 1; i++) {
-      const a = water[i];
-      const b = water[i + 1];
-      if (Math.abs(a.x - b.x) <= 1 && Math.abs(a.y - b.y) <= 1) {
-        g.lineBetween(centerX(a.x), centerY(a.y), centerX(b.x), centerY(b.y));
+  // 2. Wide water gets a shoreline and ripples...
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (at(x, y) !== 'water') continue;
+      const px = tileX(x);
+      const py = tileY(y);
+      const dry = (dx: number, dy: number) => {
+        const n = at(x + dx, y + dy);
+        return n !== null && n !== 'water';
+      };
+      g.fillStyle(C.bank, 1);
+      if (dry(-1, 0)) g.fillRect(px, py, 4, TILE);
+      if (dry(1, 0)) g.fillRect(px + TILE - 4, py, 4, TILE);
+      if (dry(0, -1)) g.fillRect(px, py, TILE, 4);
+      if (dry(0, 1)) g.fillRect(px, py + TILE - 4, TILE, 4);
+      g.lineStyle(2, C.riverLight, 0.7);
+      for (let i = 0; i < 2; i++) {
+        const wx = px + 8 + hash(x, y, i + 20) * 18;
+        const wy = py + 12 + i * 18 + hash(x, y, i + 30) * 6;
+        g.lineBetween(wx, wy, wx + 5, wy - 2).lineBetween(wx + 5, wy - 2, wx + 10, wy);
       }
     }
-    // extend to map edges
-    const first = water[0];
-    const last = water[water.length - 1];
-    if (first) g.lineBetween(centerX(first.x), centerY(first.y), centerX(first.x), tileY(first.y));
-    if (last) g.lineBetween(centerX(last.x), centerY(last.y), centerX(last.x), tileY(last.y) + TILE);
+  }
+
+  // ...and creeks are a thick ribbon joining the centres of neighbouring tiles.
+  const water: { x: number; y: number }[] = [];
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) if (isWater(at(x, y)!)) water.push({ x, y });
+  const wet = (x: number, y: number) => {
+    const t = at(x, y);
+    return t !== null && isWater(t);
+  };
+  const drawRibbon = (w: number, color: number) => {
+    g.lineStyle(w, color, 1);
+    for (const { x, y } of water) {
+      const join = (dx: number, dy: number) => g.lineBetween(centerX(x), centerY(y), centerX(x) + (dx * TILE), centerY(y) + dy * TILE);
+      if (wet(x + 1, y)) join(1, 0);
+      if (wet(x, y + 1)) join(0, 1);
+      // diagonals only where the creek has no square corner to turn
+      for (const dx of [-1, 1]) if (wet(x + dx, y + 1) && !wet(x + dx, y) && !wet(x, y + 1)) join(dx, 1);
+      // run off the map, or out into wide water
+      for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) {
+        const n = at(x + dx, y + dy);
+        const links = [-1, 0, 1].flatMap((a) => [-1, 0, 1].map((b) => (a || b) && wet(x + a, y + b) ? 1 : 0)).reduce((a: number, b) => a + b, 0);
+        if (n === 'water' || (n === null && links === 1)) join(dx / 2, dy / 2);
+      }
+    }
     for (const p of water) g.fillStyle(color, 1).fillCircle(centerX(p.x), centerY(p.y), w / 2);
   };
   drawRibbon(27, C.bank);
@@ -88,8 +117,9 @@ export function drawTerrain(scene: Phaser.Scene, state: GameState): Phaser.GameO
         for (const [dx, dy] of [[1, 0], [0, 1]] as const) {
           const n = at(x + dx, y + dy);
           if (n && isRoadLike(n) && n !== 'ford') {
-            g.lineStyle(9, C.roadEdge, 1).lineBetween(cx, cy, centerX(x + dx), centerY(y + dy));
-            g.lineStyle(6, C.road, 1).lineBetween(cx, cy, centerX(x + dx), centerY(y + dy));
+            const sunk = t === 'lane' && n === 'lane';
+            g.lineStyle(sunk ? 18 : 9, sunk ? C.laneEdge : C.roadEdge, 1).lineBetween(cx, cy, centerX(x + dx), centerY(y + dy));
+            g.lineStyle(sunk ? 11 : 6, sunk ? C.lane : C.road, 1).lineBetween(cx, cy, centerX(x + dx), centerY(y + dy));
           }
         }
       }
@@ -155,6 +185,16 @@ export function drawTerrain(scene: Phaser.Scene, state: GameState): Phaser.GameO
           g.lineStyle(2, 0x4f4a40, 1).strokeRect(px + 2, cy - 8, TILE - 4, 16);
           g.lineStyle(1, 0x5f594d, 1);
           for (let i = 1; i < 5; i++) g.lineBetween(px + 2 + i * 8, cy - 8, px + 2 + i * 8, cy + 8);
+          break;
+        case 'fort':
+          g.fillStyle(0x000000, 0.2).fillRect(px + 2, py + 4, TILE, TILE);
+          g.fillStyle(C.wall, 1).fillRect(px, py, TILE, TILE);
+          g.lineStyle(1.5, C.wallLine, 0.7);
+          for (let i = 1; i < 4; i++) {
+            g.lineBetween(px, py + i * 11, px + TILE, py + i * 11);
+            for (const k of [0, 1]) g.lineBetween(px + 11 + k * 22 + (i % 2) * 11, py + i * 11, px + 11 + k * 22 + (i % 2) * 11, py + i * 11 + 11);
+          }
+          g.lineStyle(2.5, C.wallLine, 1).strokeRect(px + 1, py + 1, TILE - 2, TILE - 2);
           break;
         case 'house':
           drawHouse(g, cx, cy + 3, 1);

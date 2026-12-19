@@ -8,6 +8,7 @@ import { TERRAIN, UNIT_STATS } from './data';
 import {
   canCapture,
   forecast,
+  isHigh,
   key,
   manhattan,
   neighbors,
@@ -97,7 +98,7 @@ function threatAt(state: GameState, u: Unit, p: Point): number {
   for (const e of enemiesOf(state, u.side)) {
     const s = UNIT_STATS[e.type];
     const d = manhattan(e, p);
-    const reach = s.indirect ? s.maxRange + (terrainAt(state, e.x, e.y) === 'hill' ? 1 : 0) : s.move + s.maxRange;
+    const reach = s.indirect ? s.maxRange + (isHigh(terrainAt(state, e.x, e.y)) ? 1 : 0) : s.move + s.maxRange;
     if (d <= reach) t += e.hp / 100;
   }
   return t;
@@ -144,7 +145,7 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
       pos -= adjEnemies * 2.5;
       const inRange = enemies.some((e) => {
         const d = manhattan(e, tile);
-        return d >= 2 && d <= stats.maxRange + (terrainAt(state, tile.x, tile.y) === 'hill' ? 1 : 0);
+        return d >= 2 && d <= stats.maxRange + (isHigh(terrainAt(state, tile.x, tile.y)) ? 1 : 0);
       });
       if (inRange) pos += 2;
     } else {
