@@ -65,6 +65,12 @@ const LOOKS: Record<string, Look> = {
   reynolds: { face: 'gaunt', hair: DARK, style: 'short', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'calm' },
   hancock: { face: 'round', hair: BROWN, style: 'wavy', beard: 'goatee', moustache: 'thick', brow: 'stern' },
   chamberlain: { face: 'gaunt', hair: BROWN, style: 'receding', moustache: 'droop', brow: 'calm' },
+  rosecrans: { face: 'oval', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', brow: 'worried' },
+  garfield: { face: 'round', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'calm' },
+  thomas: { face: 'round', hair: GREY, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern', lined: true },
+  woodt: { face: 'oval', hair: DARK, style: 'short', beard: 'short', moustache: 'thick', hat: 'kepi', brow: 'stern' },
+  wilder: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'thick', hat: 'slouch', brow: 'calm' },
+  granger: { face: 'gaunt', hair: BLACK_HAIR, style: 'wavy', beard: 'short', moustache: 'droop', brow: 'stern' },
   // Confederate
   beauregard: { hair: BLACK_HAIR, beard: 'goatee', moustache: 'curled', hat: 'kepi', brow: 'calm' },
   johnston: { hair: GREY, style: 'bald', beard: 'goatee', moustache: 'thick', brow: 'calm', lined: true },
