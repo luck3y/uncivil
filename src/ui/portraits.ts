@@ -1,0 +1,312 @@
+// Cartoon portraits for the dialog box, drawn with Phaser Graphics like the
+// rest of the art. Each officer is loosely based on how the real person looked
+// in the 1860s: give a new character an entry in LOOKS to style them.
+//
+// Drawn on a 104 x 132 card centred on (0, 0). The face sits around (0, -10),
+// and `w` below is always half the width of the head.
+
+import * as Phaser from 'phaser';
+import type { Character } from '../engine/types';
+import { SIDE_COLORS } from './theme';
+
+interface Look {
+  face?: 'oval' | 'round' | 'gaunt';
+  hair: number;
+  style?: 'short' | 'wavy' | 'receding' | 'bald';
+  beard?: 'full' | 'long' | 'short' | 'goatee' | 'sideburns' | 'whiskers';
+  moustache?: 'thick' | 'droop' | 'curled';
+  hat?: 'kepi' | 'slouch' | 'plumed';
+  brow?: 'stern' | 'calm' | 'worried';
+  glasses?: boolean;
+  /** Forehead and cheek lines. */
+  lined?: boolean;
+}
+
+const BLACK_HAIR = 0x2c2420;
+const DARK = 0x46301f;
+const BROWN = 0x6b4527;
+const AUBURN = 0x9c4a22;
+const GREY = 0x8d8880;
+const WHITE = 0xd9d4c8;
+
+const LOOKS: Record<string, Look> = {
+  // Union
+  mcdowell: { face: 'round', hair: DARK, style: 'short', beard: 'goatee', moustache: 'thick', brow: 'worried' },
+  hunter: { hair: BLACK_HAIR, style: 'wavy', moustache: 'droop', brow: 'calm', lined: true },
+  heintzelman: { face: 'gaunt', hair: GREY, style: 'receding', beard: 'full', moustache: 'droop', brow: 'stern', lined: true },
+  tyler: { hair: WHITE, style: 'wavy', beard: 'whiskers', brow: 'stern', lined: true },
+  sherman: { face: 'gaunt', hair: AUBURN, style: 'short', beard: 'short', moustache: 'thick', brow: 'stern', lined: true },
+  burnside: { face: 'round', hair: DARK, style: 'bald', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
+  griffin: { face: 'gaunt', hair: DARK, moustache: 'droop', hat: 'kepi', brow: 'stern' },
+  barry: { hair: GREY, beard: 'short', moustache: 'thick', hat: 'kepi', brow: 'calm' },
+  howard: { hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
+  // Confederate
+  beauregard: { hair: BLACK_HAIR, beard: 'goatee', moustache: 'curled', hat: 'kepi', brow: 'calm' },
+  johnston: { hair: GREY, style: 'bald', beard: 'goatee', moustache: 'thick', brow: 'calm', lined: true },
+  jackson: { hair: DARK, beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'stern' },
+  bee: { hair: DARK, style: 'wavy', beard: 'goatee', moustache: 'droop', brow: 'worried' },
+  evans: { face: 'gaunt', hair: BLACK_HAIR, style: 'receding', beard: 'short', moustache: 'curled', brow: 'stern' },
+  alexander: { hair: BROWN, style: 'short', beard: 'short', moustache: 'thick', brow: 'calm' },
+  kirbysmith: { hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', glasses: true, brow: 'calm' },
+  early: { face: 'gaunt', hair: GREY, beard: 'long', moustache: 'droop', hat: 'slouch', brow: 'stern', lined: true },
+  hampton: { face: 'round', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'stern' },
+  stuart: { hair: AUBURN, beard: 'long', moustache: 'curled', hat: 'plumed', brow: 'calm' },
+};
+const DEFAULT_LOOK: Look = { hair: BROWN, style: 'short', moustache: 'thick' };
+
+const INK = 0x2b2419;
+const SKIN = 0xeabf98;
+const SKIN_SHADE = 0xcf9670;
+const GOLD = 0xd9a520;
+const BLACK = 0x1c1a18;
+
+const COATS = {
+  union: { coat: 0x2c4780, shade: 0x1d3160, collar: 0x1d3160 },
+  confederate: { coat: 0x9c978b, shade: 0x77726a, collar: 0xd8c48a },
+};
+
+type G = Phaser.GameObjects.Graphics;
+type Pt = [number, number];
+
+const vec = (p: Pt[]) => p.map(([x, y]) => new Phaser.Math.Vector2(x, y));
+const mirror = (p: Pt[]): Pt[] => p.map(([x, y]): Pt => [-x, y]);
+/** Right-hand half of an outline, listed from its top centre round to its bottom centre, made whole. */
+const both = (p: Pt[]): Pt[] => [...p, ...mirror(p).reverse()];
+
+/** Round off a closed outline: a curve through the midpoint of every edge. */
+function smooth(p: Pt[]): Pt[] {
+  const out: Pt[] = [];
+  const steps = 6;
+  p.forEach((c, i) => {
+    const a = p[(i + p.length - 1) % p.length];
+    const b = p[(i + 1) % p.length];
+    const s: Pt = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2];
+    const e: Pt = [(c[0] + b[0]) / 2, (c[1] + b[1]) / 2];
+    for (let k = 0; k < steps; k++) {
+      const t = k / steps;
+      const at = (j: 0 | 1) => (1 - t) ** 2 * s[j] + 2 * t * (1 - t) * c[j] + t * t * e[j];
+      out.push([at(0), at(1)]);
+    }
+  });
+  return out;
+}
+
+/** A filled shape with an ink outline. */
+function shape(g: G, p: Pt[], fill: number, opts: { sharp?: boolean; line?: number } = {}) {
+  const v = vec(opts.sharp ? p : smooth(p));
+  g.fillStyle(fill, 1).fillPoints(v, true);
+  g.lineStyle(opts.line ?? 1.6, INK, 1).strokePoints(v, true, true);
+}
+
+function stroke(g: G, p: Pt[], color: number, width: number, alpha = 1) {
+  g.lineStyle(width, color, alpha).strokePoints(vec(p), false);
+}
+
+const tint = (color: number, by: number) => {
+  const c = Phaser.Display.Color.IntegerToColor(color);
+  return (by > 0 ? c.lighten(by) : c.darken(-by)).color;
+};
+
+function drawUniform(g: G, ch: Character) {
+  const side = ch.side === 'confederate' ? 'confederate' : 'union';
+  const pal = COATS[side];
+  shape(g, [[-49, 63], [-48, 48], [-42, 40], [-28, 34], [-11, 28], [11, 28], [28, 34], [42, 40], [48, 48], [49, 63]], pal.coat, { sharp: true });
+  // sleeve folds and the line of the buttoned front
+  for (const s of [-1, 1]) stroke(g, [[s * 33, 63], [s * 35, 52]], pal.shade, 2);
+  const captain = /^(Capt|Maj|Lt)/.test(ch.title);
+  const xs = captain ? [0] : [-10, 10];
+  stroke(g, captain ? [[4, 32], [4, 63]] : [[14, 33], [15, 63]], pal.shade, 1.5);
+  for (const x of xs) for (const y of [39, 48, 57]) g.fillStyle(INK, 1).fillCircle(x, y, 2.9).fillStyle(GOLD, 1).fillCircle(x, y, 2.1);
+  // neck, shirt and standing collar
+  shape(g, [[-9, 8], [9, 8], [10, 26], [-10, 26]], SKIN_SHADE, { sharp: true, line: 0.8 });
+  shape(g, [[-11, 18], [0, 24], [11, 18], [12, 24], [-12, 24]], 0xf4eedc, { sharp: true, line: 0.8 });
+  shape(g, [[-13, 21], [0, 28], [13, 21], [14, 32], [0, 37], [-14, 32]], pal.collar, { sharp: true });
+  if (side === 'union') {
+    // gold-edged shoulder straps
+    for (const s of [-1, 1]) {
+      const strap: Pt[] = [[s * 22, 33], [s * 39, 40], [s * 37, 45], [s * 20, 38]];
+      g.fillStyle(BLACK, 1).fillPoints(vec(strap), true);
+      g.lineStyle(1.8, GOLD, 1).strokePoints(vec(strap), true, true);
+    }
+  } else {
+    // collar stars
+    for (const s of [-1, 1]) g.fillStyle(0xa8740c, 1).fillCircle(s * 6, 30, 1.7).fillCircle(s * 10.5, 28, 1.7);
+  }
+}
+
+function drawHair(g: G, w: number, look: Look) {
+  const c = look.hair;
+  if (look.hat || look.style === 'bald') {
+    for (const s of [-1, 1]) {
+      const p: Pt[] = [[w - 4, -27], [w + 4, -25], [w + 5, -14], [w + 3, -4], [w - 3, -8]];
+      shape(g, s === 1 ? p : mirror(p), c);
+    }
+    if (!look.hat) stroke(g, [[-7, -33], [-1, -35], [5, -34]], 0xffffff, 1.8, 0.45); // shine
+    return;
+  }
+  if (look.style === 'receding') {
+    shape(g, both([[0, -42], [w * 0.8, -41], [w + 5, -28], [w + 4, -4], [w - 3, -8], [w - 4, -27], [w * 0.55, -34], [0, -32]]), c);
+  } else if (look.style === 'wavy') {
+    // swept over from a side parting, full over the ears
+    shape(g, [[-9, -44], [6, -47], [w + 3, -40], [w + 8, -22], [w + 8, -2], [w + 1, 2], [w - 3, -14], [w - 5, -25], [4, -26], [-8, -34], [-w + 4, -25], [-w + 3, -14], [-w - 1, 2], [-w - 8, -2], [-w - 8, -22], [-w - 2, -40]], c);
+  } else {
+    shape(g, [[-6, -42], [8, -45], [w + 2, -37], [w + 4, -22], [w + 3, -5], [w - 3, -10], [w - 4, -24], [5, -28], [-7, -33], [-w + 3, -25], [-w + 3, -10], [-w - 3, -5], [-w - 4, -22], [-w - 2, -37]], c);
+  }
+  const hi = tint(c, 18);
+  if (look.style !== 'receding') stroke(g, [[-5, -38], [3, -40], [w - 3, -36], [w, -29]], hi, 1.6);
+}
+
+function drawBeard(g: G, w: number, look: Look) {
+  const c = look.hair;
+  const lo = tint(c, -18);
+  switch (look.beard) {
+    case 'full':
+    case 'long':
+    case 'short': {
+      const end = { short: 23, full: 33, long: 50 }[look.beard];
+      const wide = look.beard === 'short' ? 0 : 3;
+      shape(g, both([[0, 3], [w * 0.5, 3], [w * 0.72, -2], [w - 2, -12], [w + 2 + wide / 2, -10], [w + 2 + wide, 6], [w * 0.8 + wide, end - 10], [w * 0.35, end], [0, end + 2]]), c);
+      for (const x of [-9, -4, 1, 6, 11]) stroke(g, [[x * 0.9, end - 11], [x * 0.7, end - 4]], lo, 1.4);
+      break;
+    }
+    case 'goatee':
+      shape(g, both([[0, 11], [5, 11], [7, 15], [5, 23], [0, 29]]), c);
+      stroke(g, [[0, 16], [0, 23]], lo, 1.2);
+      break;
+    case 'sideburns':
+    case 'whiskers':
+      for (const s of [-1, 1]) {
+        const p: Pt[] =
+          look.beard === 'sideburns'
+            ? [[w - 3, -14], [w + 4, -14], [w + 8, 2], [w + 3, 17], [w * 0.6, 17], [w * 0.5, 9], [4, 7], [5, 2], [w * 0.6, 3]]
+            : [[w - 3, -14], [w + 4, -14], [w + 7, 0], [w + 1, 14], [w * 0.7, 9], [w * 0.8, -2]];
+        shape(g, s === 1 ? p : mirror(p), c);
+        stroke(g, [[s * (w + 1), -4], [s * (w + 2), 4], [s * (w - 1), 11]], lo, 1.3);
+      }
+      break;
+  }
+}
+
+function drawMoustache(g: G, look: Look) {
+  const half: Record<NonNullable<Look['moustache']>, Pt[]> = {
+    thick: [[0, 0], [7, 0], [13, 6], [12, 9], [5, 8], [0, 6]],
+    droop: [[0, 0], [8, 0], [14, 7], [14, 18], [10, 17], [8, 8], [0, 6]],
+    curled: [[0, 1], [7, 0], [13, 5], [20, 0], [19, 6], [12, 9], [5, 8], [0, 6]],
+  };
+  if (look.moustache) shape(g, both(half[look.moustache]), look.hair, { line: 1.3 });
+}
+
+function drawFace(g: G, w: number, look: Look) {
+  // ears and head
+  for (const s of [-1, 1]) g.fillStyle(SKIN_SHADE, 1).fillEllipse(s * w, -9, 8, 12).lineStyle(1.4, INK, 1).strokeEllipse(s * w, -9, 8, 12);
+  const jaw = look.face === 'gaunt' ? 0.62 : look.face === 'round' ? 0.95 : 0.8;
+  shape(g, both([[0, -40], [w * 0.9, -39], [w * 1.06, -20], [w * 1.02, -2], [w * jaw, 14], [w * 0.35, 21], [0, 21]]), SKIN);
+  // cheeks
+  g.fillStyle(0xd9806a, 0.28).fillCircle(-w * 0.6, -2, 4.5).fillCircle(w * 0.6, -2, 4.5);
+  if (look.lined) {
+    if (!look.hat) stroke(g, [[-8, -26], [0, -27], [8, -26]], SKIN_SHADE, 1.3);
+    for (const s of [-1, 1]) stroke(g, [[s * 5, -6.5], [s * 10, -6]], SKIN_SHADE, 1.3);
+  }
+  if (look.face === 'gaunt') for (const s of [-1, 1]) stroke(g, [[s * (w - 3), -4], [s * (w - 7), 5]], SKIN_SHADE, 1.6);
+}
+
+function drawFeatures(g: G, look: Look) {
+  // mouth: clear of the moustache, over any beard
+  if (!look.moustache) stroke(g, [[-6, 9], [0, 10], [6, 8.5]], INK, 1.6);
+  else if (look.beard && look.beard !== 'whiskers' && look.beard !== 'sideburns') g.fillStyle(0xb5654f, 1).fillEllipse(0, 9.5, 8, 2.8);
+  else stroke(g, [[-5, 11], [0, 11.6], [5, 11]], INK, 1.4);
+  // eyes
+  for (const s of [-1, 1]) {
+    g.fillStyle(0xfdfaf0, 1).fillEllipse(s * 7.5, -12, 8, 6);
+    g.lineStyle(1.1, INK, 1).strokeEllipse(s * 7.5, -12, 8, 6);
+    g.fillStyle(BLACK, 1).fillCircle(s * 7.5 + 1, -11.8, 2);
+    g.fillStyle(0xffffff, 1).fillCircle(s * 7.5 + 1.7, -12.6, 0.7);
+    // brow: [inner, outer] height
+    const [inner, outer] = { stern: [-15.5, -20], calm: [-18.5, -18.5], worried: [-20.5, -17] }[look.brow ?? 'calm'];
+    stroke(g, [[s * 3, inner], [s * 8, Math.min(inner, outer) - 0.6], [s * 12.5, outer]], tint(look.hair, -12), 2.6);
+  }
+  // nose
+  shape(g, [[-1.5, -13], [1.5, -13], [5.5, -1], [2, 2], [-3, 2], [-5, -1]], SKIN, { line: 0 });
+  stroke(g, [[2, -11], [4.6, -1.8], [2.5, 1], [-2.5, 1]], 0x8f5a3c, 1.5);
+  if (look.glasses) {
+    g.lineStyle(1.5, 0x55504a, 1).strokeEllipse(-7.5, -11.5, 12.5, 9.5).strokeEllipse(7.5, -11.5, 12.5, 9.5);
+    stroke(g, [[-1.5, -12], [1.5, -12]], 0x55504a, 1.5);
+  }
+}
+
+function drawHat(g: G, w: number, look: Look, coat: { coat: number; shade: number }) {
+  if (look.hat === 'kepi') {
+    // soft crown sagging forward over a stiff band and visor
+    shape(g, [[-w - 2, -25], [-w, -44], [-w + 4, -53], [w - 5, -55], [w + 2, -48], [w + 2, -25]], coat.coat);
+    shape(g, [[-w, -33], [w, -33], [w + 2, -25], [-w - 2, -25]], coat.shade, { sharp: true });
+    stroke(g, [[-w, -33.5], [w, -33.5]], GOLD, 1.6);
+    g.lineStyle(1.4, GOLD, 1).strokeEllipse(1, -47, w * 1.35, 7);
+    g.fillStyle(GOLD, 1).fillCircle(0, -38.5, 2.6);
+    shape(g, both([[0, -28], [w * 0.9, -28], [w + 3, -23], [w * 0.7, -19.5], [0, -21.5]]), BLACK);
+    return;
+  }
+  const felt = look.hat === 'plumed' ? 0x6f675c : 0x4a4038;
+  // feather behind the crown
+  if (look.hat === 'plumed') {
+    shape(g, [[w - 6, -30], [w + 6, -50], [w + 18, -60], [w + 28, -54], [w + 25, -40], [w + 12, -32]], 0x26221e);
+    stroke(g, [[w - 2, -32], [w + 9, -46], [w + 20, -54]], 0x6b635a, 1.4);
+  }
+  shape(g, [[-w - 1, -25], [-w + 3, -50], [-8, -60], [0, -54], [8, -60], [w - 3, -50], [w + 1, -25]], felt);
+  shape(g, [[-w + 1, -35], [w - 1, -35], [w + 1, -27], [-w - 1, -27]], look.hat === 'plumed' ? GOLD : BLACK, { sharp: true, line: 1 });
+  // wide brim, turned up at one side
+  shape(g, [[-w - 20, -24], [-w - 8, -31], [0, -28], [w + 8, -31], [w + 20, -30], [w + 14, -22], [0, -17], [-w - 12, -19]], felt);
+}
+
+/** The narrator speaks through the newspapers. */
+function drawNewspaper(scene: Phaser.Scene, c: Phaser.GameObjects.Container, g: G) {
+  shape(g, [[-36, -50], [40, -54], [42, 48], [-34, 52]], 0xd9cba4, { sharp: true });
+  shape(g, [[-40, -54], [36, -54], [36, 50], [-40, 50]], 0xf6efda, { sharp: true });
+  const text = (y: number, s: string, size: number) =>
+    c.add(scene.add.text(-2, y, s, { fontFamily: 'Georgia, "Times New Roman", serif', fontSize: `${size}px`, color: '#2b2419', fontStyle: 'bold' }).setOrigin(0.5).setResolution(2));
+  text(-45, 'THE DAILY NEWS', 7);
+  g.lineStyle(1, INK, 1).lineBetween(-36, -38, 32, -38).lineBetween(-36, -36, 32, -36);
+  text(-28, 'BULL RUN', 11.5);
+  // woodcut: the Stone Bridge
+  g.fillStyle(0xe4d9b8, 1).fillRect(-34, -18, 64, 32);
+  g.fillStyle(0xb9ab84, 1).fillEllipse(-16, 0, 32, 12).fillEllipse(14, 0, 34, 9);
+  g.fillStyle(0x8f8467, 1).fillRect(-34, 0, 64, 14);
+  g.fillStyle(0x5f563f, 1).fillRect(-30, -4, 56, 12);
+  g.fillStyle(0xcfc39d, 1);
+  for (const x of [-16, 12]) g.fillCircle(x, 8, 7);
+  g.fillStyle(0xcfc39d, 1).fillRect(-34, 8, 64, 6);
+  g.lineStyle(1.2, INK, 1).strokeRect(-34, -18, 64, 32);
+  g.lineStyle(1, 0x8b7d5a, 1);
+  for (let i = 0; i < 7; i++) {
+    const y = 20 + i * 4;
+    g.lineBetween(-34, y, -4, y).lineBetween(0, y, i === 6 ? 16 : 30, y);
+  }
+}
+
+/** A speaker's portrait card, `height` pixels tall and centred on (x, y). */
+export function makePortrait(scene: Phaser.Scene, ch: Character, x: number, y: number, height: number): Phaser.GameObjects.Container {
+  const c = scene.add.container(x, y);
+  const g = scene.add.graphics();
+  c.add(g);
+  const side = ch.side === 'neutral' ? null : SIDE_COLORS[ch.side];
+  g.fillStyle(0x000000, 0.25).fillRoundedRect(-49, -62, 104, 132, 6);
+  g.fillStyle(side ? side.light : 0xb7a67a, 1).fillRoundedRect(-52, -66, 104, 132, 6);
+  if (ch.side === 'neutral') {
+    drawNewspaper(scene, c, g);
+  } else {
+    // a studio backdrop, lighter behind the head
+    g.fillStyle(0xfff6dc, 0.22).fillEllipse(0, -10, 94, 104);
+    g.fillStyle(0xfff6dc, 0.25).fillEllipse(0, -12, 72, 84);
+    const look = LOOKS[ch.id] ?? DEFAULT_LOOK;
+    const w = { oval: 19, round: 21.5, gaunt: 17.5 }[look.face ?? 'oval'];
+    drawUniform(g, ch);
+    drawFace(g, w, look);
+    drawHair(g, w, look);
+    drawBeard(g, w, look);
+    drawMoustache(g, look);
+    drawFeatures(g, look);
+    if (look.hat) drawHat(g, w, look, COATS[ch.side]);
+  }
+  g.lineStyle(3, INK, 1).strokeRoundedRect(-52, -66, 104, 132, 6);
+  g.lineStyle(1, GOLD, 0.9).strokeRoundedRect(-49, -63, 98, 126, 4);
+  return c.setScale(height / 132);
+}

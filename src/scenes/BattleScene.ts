@@ -26,7 +26,8 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { BULL_RUN } from '../scenario/bullrun';
 import { addAudioControls } from '../ui/musicToggle';
-import { centerX, centerY, drawObjectiveFlag, drawTerrain, makePortrait, makeUnitCounter, tileX, tileY } from '../ui/draw';
+import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeUnitCounter, tileX, tileY } from '../ui/draw';
+import { makePortrait } from '../ui/portraits';
 import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeButton, panel, type Button } from '../ui/widgets';
 import type { PlayMode } from './TitleScene';
@@ -850,7 +851,7 @@ export class BattleScene extends Phaser.Scene {
     if (ch.side !== 'neutral') {
       this.dialogLayer.add(this.add.rectangle(x + 6, y + 6, 6, h - 12, SIDE_COLORS[ch.side].main).setOrigin(0));
     }
-    this.dialogLayer.add(makePortrait(this, ch, x + 78, y + h / 2, 112));
+    this.dialogLayer.add(makePortrait(this, ch, x + 80, y + h / 2, 132));
     const nameColor = ch.side === 'neutral' ? INK : SIDE_COLORS[ch.side].css;
     this.dialogLayer.add(this.add.text(x + 150, y + 16, ch.name, { fontFamily: FONT, fontSize: '20px', color: nameColor, fontStyle: 'bold' }));
     if (ch.title) this.dialogLayer.add(this.add.text(x + 150, y + 42, ch.title, { fontFamily: FONT, fontSize: '13px', color: '#6b5d42', fontStyle: 'italic' }));

@@ -39,6 +39,13 @@ The title screen has a **Unit style** switch, remembered in your browser:
 
 Both are drawn in code: `src/ui/figures.ts` (modern) and `makeUnitCounter` in `src/ui/draw.ts` (traditional).
 
+## Portraits
+
+Each officer in the dialog has a cartoon portrait drawn in code, loosely based on
+how the real person looked in the 1860s. The narrator is a newspaper. They are in
+`src/ui/portraits.ts`: to style a new character, add their id to `LOOKS` (hair,
+beard, moustache, hat and so on). Characters without an entry get a plain default.
+
 ## Publishing
 
 Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
@@ -123,7 +130,7 @@ src/
     bullrun.ts     Map, order of battle, reinforcements, objectives, dialog
   audio/           Synthesized music (ABC reader, tune list, fife/drum player) and sound effects
   scenes/          Phaser scenes: title screen and battle
-  ui/              Procedural drawing (map, counters, figures), theme, buttons, settings
+  ui/              Procedural drawing (map, counters, figures, portraits), theme, buttons, settings
 scripts/
   simulate.ts    Headless AI-vs-AI balance testing
 ```

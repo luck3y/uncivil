@@ -3,7 +3,7 @@
 
 import * as Phaser from 'phaser';
 import { displayHp, terrainAt } from '../engine/rules';
-import type { Character, GameState, Terrain, Unit } from '../engine/types';
+import type { GameState, Terrain, Unit } from '../engine/types';
 import { makeUnitFigure } from './figures';
 import { getUnitStyle } from './settings';
 import { FONT, MAP_X, MAP_Y, SIDE_COLORS, TERRAIN_COLORS as C, TILE } from './theme';
@@ -262,51 +262,5 @@ function makeModernUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phas
     );
   }
   if (u.acted && dimIfActed) c.setAlpha(0.5);
-  return c;
-}
-
-/** A simple bust portrait: background in side colour, silhouette, kepi and initials. */
-export function makePortrait(scene: Phaser.Scene, ch: Character, x: number, y: number, size: number): Phaser.GameObjects.Container {
-  const c = scene.add.container(x, y);
-  const g = scene.add.graphics();
-  const side = ch.side === 'neutral' ? null : SIDE_COLORS[ch.side];
-  const bg = side ? side.light : 0xcbbd93;
-  const coat = side ? side.main : 0x6b5e45;
-  const r = size / 2;
-  g.fillStyle(bg, 1).fillCircle(0, 0, r);
-  if (side) {
-    // shoulders & head
-    g.fillStyle(coat, 1).fillEllipse(0, r * 0.75, r * 1.6, r * 1.0);
-    g.fillStyle(0xd9b38c, 1).fillCircle(0, -r * 0.08, r * 0.34);
-    // beard (most officers of the day had one)
-    const bearded = hash(ch.name.length, ch.id.charCodeAt(0)) < 0.7;
-    if (bearded) g.fillStyle(0x5a4030, 1).fillEllipse(0, r * 0.12, r * 0.5, r * 0.32);
-    // kepi
-    g.fillStyle(coat, 1).fillRect(-r * 0.3, -r * 0.62, r * 0.6, r * 0.28);
-    g.fillStyle(0x1a1a1a, 1).fillRect(-r * 0.36, -r * 0.36, r * 0.6, r * 0.07);
-    // buttons
-    g.fillStyle(0xd4a017, 1).fillCircle(0, r * 0.5, 2).fillCircle(0, r * 0.7, 2);
-  } else {
-    // narrator: a dated page
-    g.fillStyle(0xf4eedc, 1).fillRect(-r * 0.5, -r * 0.6, r, r * 1.2);
-    g.lineStyle(1, 0x8b7d5a, 1);
-    for (let i = 0; i < 5; i++) g.lineBetween(-r * 0.38, -r * 0.4 + i * r * 0.2, r * 0.38, -r * 0.4 + i * r * 0.2);
-  }
-  g.lineStyle(3, 0x2b2419, 1).strokeCircle(0, 0, r);
-  c.add(g);
-  if (side) {
-    const initials = ch.name
-      .replace(/\./g, '')
-      .split(' ')
-      .filter((p) => p.length > 0)
-      .map((p) => p[0])
-      .join('')
-      .slice(0, 3);
-    const badge = scene.add
-      .text(r * 0.62, r * 0.62, initials, { fontFamily: FONT, fontSize: `${Math.round(size / 7)}px`, color: '#ffffff', fontStyle: 'bold' })
-      .setOrigin(0.5)
-      .setStroke('#000000', 3);
-    c.add(badge);
-  }
   return c;
 }
