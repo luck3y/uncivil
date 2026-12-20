@@ -1,0 +1,7 @@
+Scene: union victory
+====================
+
+Figures made with PixelLab (art/pixellab/scene-union-victory.png), background painted by art/pixellab/build_scenes.py. 344x192 pixels.
+
+Union soldiers cheer on a hilltop at sunset under a large United States flag, with a cannon and a broken fence.
+Shown after a battle that the Union wins.

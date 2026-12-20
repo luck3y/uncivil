@@ -1,0 +1,7 @@
+Scene: confederate victory
+==========================
+
+Figures made with PixelLab (art/pixellab/scene-confederate-victory.png), background painted by art/pixellab/build_scenes.py. 344x192 pixels.
+
+Tired Confederate soldiers rest along a stone wall at dusk, some waving their hats, with an officer on horseback and a cannon.
+Shown after a battle that the Confederacy wins.

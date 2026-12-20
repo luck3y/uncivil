@@ -10,6 +10,7 @@ import { makeUnitCounter } from '../ui/draw';
 import { loadEffects } from '../ui/effects';
 import { loadSoldiers } from '../ui/figures';
 import { loadPortraits } from '../ui/portraits';
+import { loadMoments } from '../ui/storyScene';
 import { loadMapTiles } from '../ui/mapart';
 import { addHistoricalCheckbox, drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
 import { getDialogVoice, getUnitStyle, setDialogVoice, setUnitStyle, type DialogVoice, type UnitStyle } from '../ui/settings';
@@ -27,6 +28,7 @@ export class TitleScene extends Phaser.Scene {
     loadMapTiles(this);
     loadSoldiers(this);
     loadEffects(this);
+    loadMoments(this);
     loadPortraits(this);
     loadBackdrop(this);
     loadInterface(this);

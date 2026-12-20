@@ -27,6 +27,9 @@ Union figures face left in the game, Confederate ones right. The cut-out figures
 `effects-sheet.png` has muskets, cannon, an explosion, dirt, dust, a splash and sabers in 64x64 cells. The game uses
 the whole sheet, from `src/assets/effects`.
 
+The `scene-*.png` pictures show a victory for each side, a defeat and the surrender. They have transparent
+backgrounds, which `build_scenes.py` paints for the copies in `src/assets/scenes`.
+
 `terrain-sheet.png` has hills, roads, rivers, bridges, farms, woods, towns and fieldworks in the same
 layout. The game's hills, woods and buildings are cut from it.
 

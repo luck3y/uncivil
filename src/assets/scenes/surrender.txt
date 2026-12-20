@@ -1,0 +1,7 @@
+Scene: surrender
+================
+
+Figures made with PixelLab (art/pixellab/scene-surrender.png), background painted by art/pixellab/build_scenes.py. 344x192 pixels.
+
+Lee (left, gray) and Grant (right, dark blue, writing) in the McLean parlor at Appomattox Court House, April 9, 1865.
+Shown at the end of a campaign.

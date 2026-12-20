@@ -37,6 +37,7 @@ import { annihilationVersion } from '../scenario/annihilation';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { hasEffects, playEffect } from '../ui/effects';
 import { makeMedal, makeStar } from '../ui/medal';
+import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeGhostUnit, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
@@ -597,6 +598,8 @@ export class BattleScene extends Phaser.Scene {
     this.refreshPanel();
     const left = (s: Side) => strength(this.state, s) / this.state.fielded[s];
     const record: BattleRecord = { ...res, turn: this.state.turn, left: { union: left('union'), confederate: left('confederate') } };
+    const before = this.campaign && getCampaign();
+    const unfinished = before && !!nextBattle(before);
     if (this.campaign) recordBattle(this.battleId, record);
     await this.wait(900); // let the capture call or last volley finish
     const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
@@ -614,30 +617,37 @@ export class BattleScene extends Phaser.Scene {
     const layer = this.add.container(0, 0).setDepth(200);
     const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
     layer.add(shade);
-    const w = 560;
-    const h = award ? 388 : 260;
+    const w = 1140;
+    const h = 446;
     const x = (GAME_W - w) / 2;
     const y = (GAME_H - h) / 2;
     layer.add(panel(this, x, y, w, h));
-    if (award) this.showAward(layer, award, res.winner, x, y + 116, w);
+    // the picture on the left, the result beside it
+    layer.add(makeMoment(this, lost ? 'defeat' : `${res.winner}-victory`, x + 28, y + 36, 2));
+    const rx = x + 28 + SCENE_W * 2 + 24;
+    const rw = x + w - 28 - rx;
+    const bottom = y + 36 + SCENE_H * 2 + 4;
+    if (award) this.showAward(layer, award, res.winner, rx, y + 124, rw);
     layer.add(plaque(this, GAME_W / 2, y, headline, res.winner === 'union' ? 'blue' : 'red', { size: 36, centred: true }));
     const sub = res.reason === 'lesson' ? res.detail : `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${res.detail}`;
-    layer.add(this.add.text(GAME_W / 2, y + (award ? 70 : 104), sub, { ...lettering(18), color: INK, align: 'center' }).setOrigin(0.5).setWordWrapWidth(w - 60));
+    layer.add(this.add.text(rx, y + 40, sub, { ...lettering(award ? 18 : 22), color: INK, lineSpacing: 3 }).setWordWrapWidth(rw));
     const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, annihilation: this.annihilation };
-    layer.add(makeButton(this, x + 60, y + h - 76, 200, 48, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
+    layer.add(makeButton(this, rx, bottom - 102, rw, 46, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
     const saved = this.campaign && getCampaign();
+    // the last battle of a campaign leads to the end of the war
+    const finale = !!unfinished && !!saved && !nextBattle(saved);
     const [label, next] = this.campaign ? [saved && !nextBattle(saved) ? 'Campaign results' : 'Continue campaign', 'campaign'] : ['Main menu', 'title'];
-    layer.add(makeButton(this, x + w - 260, y + h - 76, 200, 48, label, () => this.scene.start(next)));
+    layer.add(makeButton(this, rx, bottom - 48, rw, 46, label, () => this.scene.start(next, { ending: finale })));
   }
 
   /** The medal for a win, its stars one after another, and what the next star takes. */
   private showAward(layer: Phaser.GameObjects.Container, award: Award, side: Side, x: number, y: number, w: number) {
     const { win, first, before } = award;
-    const medal = makeMedal(this, this.battleId, win.stars, x + 120, y + 84, 4);
-    layer.add([this.add.rectangle(x + 34, y - 10, w - 68, 2, 0x8b7d5a).setOrigin(0), medal]);
+    const medal = makeMedal(this, this.battleId, win.stars, x + 62, y + 92, 4);
+    layer.add([this.add.rectangle(x, y - 6, w, 2, 0x8b7d5a).setOrigin(0), medal]);
     medal.setScale(0);
     this.tweens.add({ targets: medal, scale: 4, duration: 350, ease: 'Back.Out' });
-    const tx = x + 220;
+    const tx = x + 138;
     for (let i = 0; i < MAX_STARS; i++) {
       const at = tx + 28 + i * 56;
       layer.add(makeStar(this, false, at, y + 32, 4));
@@ -648,11 +658,11 @@ export class BattleScene extends Phaser.Scene {
     }
     const goals = goalsFor(this.battleId, side, this.annihilation);
     const next = goals?.[win.stars - 1];
-    const news = first ? 'New medal!' : before > win.stars ? `Your best is still ${before} stars.` : before === win.stars ? `${win.stars === 1 ? 'One star' : `${win.stars} stars`} again.` : 'A better score than before!';
+    const news = first ? 'New medal!' : before > win.stars ? `Your best: ${before} stars` : before === win.stars ? `${win.stars === 1 ? 'One star' : `${win.stars} stars`} again.` : 'A new best score!';
     const lines = [goals && `${win.left ?? 0}% of your army is still standing.`, next && `Keep ${next}% for ${win.stars + 1} stars.`].filter(Boolean).join('\n');
     layer.add([
       this.add.text(tx, y + 72, news, { ...lettering(20, 'bold'), color: INK }),
-      this.add.text(tx, y + 102, lines, { ...lettering(17), color: '#6b5d42', lineSpacing: 3 }).setWordWrapWidth(w - 250),
+      this.add.text(tx, y + 102, lines, { ...lettering(17), color: '#6b5d42', lineSpacing: 3 }).setWordWrapWidth(w - 138),
     ]);
   }
 

@@ -8,6 +8,7 @@ import { PAPERS } from '../scenario/papers';
 import { addAnnihilationCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
+import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, plaque, type PlaqueLook } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
@@ -43,7 +44,8 @@ export class CampaignScene extends Phaser.Scene {
     super('campaign');
   }
 
-  create() {
+  /** `ending` is set when the last battle has just been fought. */
+  create(data?: { ending?: boolean }) {
     this.reading = false;
     drawBackdrop(this);
     drawHeading(this, 'Campaign');
@@ -56,6 +58,32 @@ export class CampaignScene extends Phaser.Scene {
     const c = getCampaign();
     if (c) this.showProgress(c);
     else this.chooseSide();
+    if (c && !nextBattle(c) && data?.ending) this.showEnding();
+  }
+
+  /** The surrender, over the report. */
+  private showEnding() {
+    this.reading = true;
+    const k = 3;
+    const w = SCENE_W * k;
+    const x = (GAME_W - w) / 2;
+    const y = 16;
+    const layer = this.add.container(0, 0).setDepth(5000); // over the sound buttons too
+    const below = y + SCENE_H * k + 10;
+    const close = () => {
+      this.input.keyboard?.off('keydown-ENTER', close).off('keydown-SPACE', close);
+      layer.destroy();
+      this.time.delayedCall(0, () => (this.reading = false));
+    };
+    layer.add([
+      this.add.rectangle(0, 0, GAME_W, GAME_H, 0x14110d, 0.92).setOrigin(0).setInteractive(),
+      makeMoment(this, 'surrender', x, y, k),
+      panel(this, x - 4, below, w + 8, 112),
+      this.text(x + 22, below + 14, 'Appomattox Court House, April 9, 1865', 20, INK, 'bold'),
+      this.text(x + 22, below + 42, 'However your campaign went, this is how the real one ended. Lee surrendered his army to Grant, who let the men go home. The other Confederate armies soon gave up too. The Union was saved, and slavery was abolished.', 15).setLineSpacing(1).setWordWrapWidth(w - 290),
+      makeButton(this, x + w - 246, below + 32, 226, 50, 'See the results', close, { look: 'gold', fontSize: 19 }),
+    ]);
+    this.input.keyboard?.on('keydown-ENTER', close).on('keydown-SPACE', close);
   }
 
   private text(x: number, y: number, text: string, size: number, color = INK, style = '') {
@@ -267,5 +295,6 @@ export class CampaignScene extends Phaser.Scene {
     notes.push('However these battles went, the real war ended with the Union restored and slavery abolished.');
     this.text(GAME_W / 2, y + 18, notes.join(' '), 14, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
     makeButton(this, GAME_W / 2 - 140, GAME_H - 64, 280, 46, 'New campaign', () => this.newCampaign(), { fontSize: 21 });
+    makeButton(this, GAME_W - 270, GAME_H - 64, 240, 46, 'How the war ended', () => this.showEnding());
   }
 }

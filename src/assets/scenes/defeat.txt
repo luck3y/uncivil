@@ -1,0 +1,7 @@
+Scene: defeat
+=============
+
+Figures made with PixelLab (art/pixellab/scene-defeat.png), background painted by art/pixellab/build_scenes.py. 344x192 pixels.
+
+A column of soldiers in dark coats walks away down a muddy road in the rain, beside a wagon with a lantern.
+Shown to a player who has lost a battle, on either side.
