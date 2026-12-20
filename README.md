@@ -258,8 +258,10 @@ Nobody won the real battle, so here either side can win by taking a place.
 ## Music
 
 Background music is synthesized live with the Web Audio API, so there are no audio files.
-Marches play as fife and drum; the title screen plays a slow air on a soft flute
-over a drone. Toggle it with the **Music** button or the **M** key. The setting is
+Every tune opens with a lone voice: a fife for the marches, a soft flute for the slow air on
+the title screen. After two or three bars a string section takes the same melody over and opens
+it out, with distant drums under the marches. The chords are worked out from the melody
+(`src/audio/arrange.ts`). Toggle it with the **Music** button or the **M** key. The setting is
 remembered in your browser. Browsers only start audio after a click or key press.
 
 | Where | Tune | Notes |
@@ -314,7 +316,7 @@ src/
     ...History.ts  Where each unit really went, for historical mode
     annihilation.ts  Turns any battle into a fight to the last unit
     sumter.ts      The tutorial: a small scenario plus its lesson steps
-  audio/           Synthesized music (ABC reader, tune list, fife/drum player) and sound effects
+  audio/           Synthesized music (ABC reader, tune list, arranger, band, player) and sound effects
   scenes/          Phaser scenes: title, battle selection, campaign and battle
   ui/              Procedural drawing (map, counters, figures, portraits), theme, buttons, settings
 scripts/

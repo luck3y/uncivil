@@ -21,6 +21,9 @@ export interface ParsedTune {
   meter: { num: number; den: number };
   /** Length of the pickup (anacrusis) before the first full bar, in beats. */
   pickup: number;
+  /** Key note as a pitch class (C = 0), and whether the key is minor. */
+  tonic: number;
+  minor: boolean;
 }
 
 const LETTER_SEMITONE: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -183,5 +186,7 @@ export function parseAbc(abc: string): ParsedTune {
   }
   const barBeats = (meter.num * 4) / meter.den;
   const pick = pickup > 0 && pickup < barBeats - 1e-6 ? pickup : 0;
-  return { notes: notes.filter((n) => n.midi !== null || n.d > 0), length: t, meter, pickup: pick };
+  const k = /^([A-G])([b#]?)(m(?!aj))?/.exec(key.trim());
+  const tonic = k ? (LETTER_SEMITONE[k[1]] + (k[2] === '#' ? 1 : k[2] === 'b' ? -1 : 0) + 12) % 12 : 0;
+  return { notes: notes.filter((n) => n.midi !== null || n.d > 0), length: t, meter, pickup: pick, tonic, minor: !!k?.[3] };
 }
