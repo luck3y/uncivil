@@ -1,0 +1,11 @@
+Fort Sumter
+===========
+
+Made with PixelLab. One picture, 256x256 pixels, transparent around the fort.
+
+The whole fort from above, in 1861: red-brown brick walls with pale stone walkways on top,
+a cannon on each of the four corner towers, sandy parade ground inside with a few tufts of grass,
+dark wooden gate in the middle of the south wall, gray rocks around the outside.
+
+Season: spring (April 1861). No people, no flag and no water.
+The game uses src/assets/tiles/fort-sumter.png, which build_fort.py makes shorter to fit the map.
