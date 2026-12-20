@@ -34,7 +34,7 @@ The `medals-sheet-*.png` sheets have a medal for each battle and some extras. `b
 makes the bronze and silver ones for `src/assets/medals`, plus `honors.png` with the two campaign medals, the wreath and
 the medal box.
 
-`scrollbar-sheet.png` has the scrollbar pieces, which `build_scrollbar.py` cuts out for `src/assets/menu`.
+`scrollbar-sheet.png` has the scrollbar and slider pieces, which `build_scrollbar.py` cuts out for `src/assets/menu`.
 
 `build_soldiers.py` cuts a row of poses for each kind of unit out of the six soldier sheets, for `src/assets/units`.
 

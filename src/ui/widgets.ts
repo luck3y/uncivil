@@ -11,10 +11,25 @@ type Piece = keyof typeof PIECES;
 const CELL = 48;
 const BAR = 'scrollbar';
 const BAR_URL = new URL('../assets/menu/scrollbar.png', import.meta.url).href;
+const SLIDER = 'slider';
+const SLIDER_URL = new URL('../assets/menu/slider.png', import.meta.url).href;
 
 export function loadInterface(scene: Phaser.Scene) {
   if (!scene.textures.exists(SHEET)) scene.load.image(SHEET, SHEET_URL);
   if (!scene.textures.exists(BAR)) scene.load.image(BAR, BAR_URL);
+  if (!scene.textures.exists(SLIDER)) scene.load.image(SLIDER, SLIDER_URL);
+}
+
+/** Whether the pixel art slider is there, with its groove and knob named. */
+function hasSliderArt(scene: Phaser.Scene): boolean {
+  if (!scene.textures.exists(SLIDER) || scene.renderer.type !== Phaser.WEBGL) return false;
+  const texture = scene.textures.get(SLIDER);
+  if (!texture.has('groove')) {
+    texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    texture.add('groove', 0, 0, 0, 48, 24);
+    texture.add('knob', 0, 48, 0, 28, 31);
+  }
+  return true;
 }
 
 /** Whether the pixel art scrollbar is there, with its pieces named. */
@@ -157,14 +172,22 @@ export function makeSlider(
   opts: { get: () => number; set: (v: number) => void; dimmed?: () => boolean; onRelease?: () => void },
 ): Slider {
   const c = scene.add.container(x, y) as Slider;
+  const art = hasSliderArt(scene);
+  // a wooden groove that fills with gold up to a brass knob, or a plain bar
+  if (art) c.add(scene.add.nineslice(-6, -12, SLIDER, 'groove', w + 12, 24, 16, 16, 0, 0).setOrigin(0));
   const g = scene.add.graphics();
   c.add(g);
-  const knob = icon(scene, 'knob', 0, 0);
+  const knob = art ? scene.add.image(0, 0, SLIDER, 'knob') : icon(scene, 'knob', 0, 0);
   if (knob) c.add(knob);
   const draw = () => {
     const at = w * opts.get();
     const dim = opts.dimmed?.() ?? false;
     g.clear();
+    if (art) {
+      if (at > 8) g.fillStyle(dim ? 0x6b5d42 : 0xd9a520, 1).fillRect(8, -4, at - 8, 8).fillStyle(dim ? 0x8b7d5a : 0xffd84a, 1).fillRect(8, -4, at - 8, 2);
+      knob?.setX(Math.round(at)).setAlpha(dim ? 0.6 : 1);
+      return;
+    }
     g.fillStyle(PAPER_DARK, 1).fillRoundedRect(0, -4, w, 8, 4);
     if (at > 1) g.fillStyle(dim ? 0x8b7d5a : 0x2f4e8c, 1).fillRoundedRect(0, -4, at, 8, Math.min(4, at / 2));
     g.lineStyle(1.5, 0x2b2419, 1).strokeRoundedRect(0, -4, w, 8, 4);
