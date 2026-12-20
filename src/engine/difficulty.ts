@@ -1,0 +1,40 @@
+// How hard the computer plays. Normal is the game as it always was; the others change how hard the
+// computer's units hit and how well it chooses its moves. Only a battle against a human uses it: when the
+// computer plays both sides, or two people play, nothing changes.
+
+import type { GameState, Side } from './types';
+
+export type Difficulty = 'easy' | 'normal' | 'hard';
+
+export const DIFFICULTIES: Difficulty[] = ['easy', 'normal', 'hard'];
+
+let difficulty: Difficulty = 'normal';
+
+export const getDifficulty = (): Difficulty => difficulty;
+
+export function setDifficulty(d: Difficulty) {
+  difficulty = d;
+}
+
+/** How much harder the computer's units hit, and how much less the player's hit them. */
+const HITS: Record<Difficulty, { dealt: number; taken: number }> = {
+  easy: { dealt: 0.8, taken: 1.1 },
+  normal: { dealt: 1, taken: 1 },
+  hard: { dealt: 1.2, taken: 0.9 },
+};
+
+/** On Easy the computer weighs each move with this much guesswork, so it often picks a weaker one. */
+export const EASY_GUESSWORK = 6;
+
+const isComputer = (state: GameState, side: Side) => state.computer === side;
+
+/** What a hit from `attacker` on `defender` is multiplied by at this difficulty. */
+export function difficultyFactor(state: GameState, attacker: Side, defender: Side): number {
+  const h = HITS[difficulty];
+  if (isComputer(state, attacker)) return h.dealt;
+  if (isComputer(state, defender)) return h.taken;
+  return 1;
+}
+
+/** A word for the Options panel. */
+export const difficultyName = (d: Difficulty): string => d[0].toUpperCase() + d.slice(1);

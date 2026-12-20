@@ -1,6 +1,8 @@
 // Player preferences. Sound settings are remembered in the browser when storage is
 // available. Everything else goes back to its default each time the game loads.
 
+export { DIFFICULTIES, difficultyName, getDifficulty, setDifficulty, type Difficulty } from '../engine/difficulty';
+
 export type UnitStyle = 'modern' | 'traditional';
 
 let unitStyle: UnitStyle = 'modern';

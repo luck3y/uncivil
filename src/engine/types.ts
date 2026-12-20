@@ -247,5 +247,7 @@ export interface GameState {
   result: GameResult | null;
   rngState: number;
   nextUnitSerial: number;
+  /** The side the computer plays against a human, for the difficulty setting; unset when there is no such side. */
+  computer?: Side;
   log: string[];
 }

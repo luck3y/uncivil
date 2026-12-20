@@ -243,6 +243,8 @@ export class BattleScene extends Phaser.Scene {
       union: m === 'union' || m === 'hotseat' ? 'human' : 'ai',
       confederate: m === 'confederate' || m === 'hotseat' ? 'human' : 'ai',
     };
+    // the difficulty setting is for a battle against the computer, not for watching, two players or the tutorial
+    this.state.computer = scenario.tutorial ? undefined : m === 'union' ? 'confederate' : m === 'confederate' ? 'union' : undefined;
 
     void loadPictures(this, scenario.id); // ready by the time the battle is over
 

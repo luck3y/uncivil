@@ -2,9 +2,14 @@ Union horse artillery poses
 ===========================
 
 A row of seven 32x32 figures for the game's Union horse artillery, cut by
-art/pixellab/build_horse_artillery.py from art/pixellab/union-horse-artillery-sheet.png. Each is one of
-the sheet's two-cell gun teams (a limber and light gun behind a mounted driver in dark blue), shrunk to
-half size and turned to face left, toward the Confederates. No season.
+art/pixellab/build_horse_artillery.py from art/pixellab/union-horse-artillery-sheet.png at full size and
+turned to face left, toward the Confederates. Each is a light gun unlimbered beside a gunner on a brown
+horse, in dark blue. No season.
 
-  1-4  team galloping (sheet row 1)
-  5-7  team with an ammunition limber (sheet row 2)
+  1  sheet cell 2,7
+  2  sheet cell 4,7
+  3  sheet cell 6,7
+  4  sheet cell 7,7, the gunner facing out
+  5  sheet cell 2,8
+  6  sheet cell 3,8
+  7  sheet cell 7,8

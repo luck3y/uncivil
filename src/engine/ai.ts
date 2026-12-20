@@ -5,6 +5,7 @@
 
 import type { UnitAction } from './actions';
 import { TERRAIN, UNIT_STATS } from './data';
+import { EASY_GUESSWORK, getDifficulty } from './difficulty';
 import {
   canCapture,
   forecast,
@@ -125,6 +126,8 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
   const engaged = anchor ? enemies.some((e) => manhattan(e, anchor) <= radius + 2) : true;
 
   let best: Candidate = { action: { unitId: u.id, to: { x: u.x, y: u.y }, then: 'wait' }, score: -Infinity };
+  // on Easy, against a human, every choice is weighed with some guesswork
+  const guess = getDifficulty() === 'easy' && state.computer === u.side ? () => Math.random() * EASY_GUESSWORK : () => 0;
 
   for (const node of reach.values()) {
     const tile = { x: node.x, y: node.y };
@@ -165,7 +168,7 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
     const moved = { ...u, x: tile.x, y: tile.y };
     if (obj && canCapture(state, moved)) {
       const continuing = tile.x === u.x && tile.y === u.y && obj.capturePoints < 20;
-      const s = pos + (continuing ? 60 : 40);
+      const s = pos + (continuing ? 60 : 40) + guess();
       if (s > best.score) best = { action: { unitId: u.id, to: tile, then: 'capture' }, score: s };
     }
 
@@ -193,11 +196,12 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
       }
     }
     if (bestTarget) {
-      const s = pos + bestAttack + 1;
+      const s = pos + bestAttack + 1 + guess();
       if (s > best.score) best = { action: { unitId: u.id, to: tile, then: 'attack', targetId: bestTarget.id }, score: s };
     }
 
-    if (pos > best.score) best = { action: { unitId: u.id, to: tile, then: 'wait' }, score: pos };
+    const waiting = pos + guess();
+    if (waiting > best.score) best = { action: { unitId: u.id, to: tile, then: 'wait' }, score: waiting };
   }
   return best.action;
 }

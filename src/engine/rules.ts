@@ -1,4 +1,5 @@
 import { ATTACK_BONUS, DEFEND_BONUS, hasBonus, moveOf } from './bonus';
+import { difficultyFactor } from './difficulty';
 import { BASE_DAMAGE, CAPTURE_POINTS, DAMAGE_SCALE, MAP_LEGEND, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from './data';
 import {
   otherSide,
@@ -251,7 +252,7 @@ export function computeDamage(
   const aHp = Math.ceil(attackerHp / 10);
   const dHp = Math.ceil(defenderHp / 10);
   const stars = TERRAIN[terrainAt(state, defender.x, defender.y)].defense;
-  const lead = (hasBonus(state, attacker, 'attack') ? ATTACK_BONUS : 1) * (hasBonus(state, defender, 'defend') ? DEFEND_BONUS : 1);
+  const lead = (hasBonus(state, attacker, 'attack') ? ATTACK_BONUS : 1) * (hasBonus(state, defender, 'defend') ? DEFEND_BONUS : 1) * difficultyFactor(state, attacker.side, defender.side);
   const raw = (base + luck) * DAMAGE_SCALE * lead * (aHp / 10) * ((100 - stars * dHp) / 100);
   return Math.max(0, Math.floor(raw));
 }
