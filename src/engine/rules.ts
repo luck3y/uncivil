@@ -496,6 +496,16 @@ export function comingArrivals(state: GameState): Arrival[] {
   return out;
 }
 
+/** Coming units on the tiles where they would appear if they arrived right now. */
+export function previewArrival(state: GameState, specs: UnitSpec[]): Unit[] {
+  const ghosts: Unit[] = [];
+  for (const spec of specs) {
+    const spot = freeTileNear({ ...state, units: [...state.units, ...ghosts] }, spec.x, spec.y, spec.type);
+    if (spot) ghosts.push(makeUnit({ ...spec, ...spot }));
+  }
+  return ghosts;
+}
+
 /** Whether a side can be routed yet; some armies cannot before all of their men are up. */
 export function canRout(state: GameState, side: Side): boolean {
   return !(state.scenario.noRoutWhileWaiting?.includes(side) && pendingReinforcements(state, side));

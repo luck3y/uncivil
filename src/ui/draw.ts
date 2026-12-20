@@ -252,6 +252,27 @@ export function drawObjectiveFlag(g: Phaser.GameObjects.Graphics, x: number, y: 
  * A unit counter: a tile in the side's colour and shape with a NATO-style branch symbol
  * (infantry X, cavalry slash, artillery dot) and strength when damaged.
  */
+/** A see-through counter with a dashed outline, for a unit that has not arrived yet. */
+export function makeGhostUnit(scene: Phaser.Scene, u: Unit): Phaser.GameObjects.Container {
+  const c = scene.add.container(centerX(u.x), centerY(u.y));
+  c.add(makeUnitCounter(scene, u).setPosition(0, 0).setAlpha(0.75));
+  const g = scene.add.graphics();
+  for (const [width, color] of [[5, 0x1a1a1a], [2.5, 0xffffff]]) {
+    g.lineStyle(width, color, 1);
+    if (u.side === 'union') {
+      const r = 21;
+      for (const d of [-21, -6.5, 8]) {
+        g.lineBetween(d, -r, d + 13 * 0.7, -r).lineBetween(-d, r, -d - 13 * 0.7, r);
+        g.lineBetween(r, d, r, d + 13 * 0.7).lineBetween(-r, -d, -r, -d - 13 * 0.7);
+      }
+    } else {
+      for (let i = 0; i < 12; i++) g.beginPath().arc(0, 0, 21.5, (i * Math.PI) / 6, ((i + 0.6) * Math.PI) / 6).strokePath();
+    }
+  }
+  c.add(g);
+  return c;
+}
+
 /** An arrow at the map's edge for reinforcements: turns to go, in the side's shape, colour and letter. Gold when they are due next. */
 export function makeArrivalArrow(scene: Phaser.Scene, x: number, y: number, a: Arrival): Phaser.GameObjects.Container {
   const c = scene.add.container(centerX(x), centerY(y));

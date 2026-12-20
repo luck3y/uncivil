@@ -153,7 +153,7 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 - **Right-click** or **Esc** goes back a step. **E** ends your turn. **Space** or a click advances dialog.
 - If you end your turn while units can still move, attack or capture, the game highlights them and asks first. Press **E** again to end the turn anyway.
 
-- **Arrows at the map's edge** show where reinforcements are due within five turns. The number is the turns left, and the shape, color and letter show the side (square U for Union, round C for Confederate). Gold means next turn. Point at an arrow to see how many units are coming and where.
+- **Arrows at the map's edge** show where reinforcements are due within five turns. The number is the turns left, and the shape, color and letter show the side (square U for Union, round C for Confederate). Gold means next turn. Point at an arrow to see ghosts of the units that are coming, on the tiles where they are due.
 
 - **The Camp Courier** spins in after each battle to report how yours ended. If the real battle went the other way, or you destroyed a whole army, a second edition tells what really happened. Both link to the battle's Wikipedia page. The reports are in `src/scenario/papers.ts`, and the wartime pictures are listed with their sources in `src/assets/papers/CREDITS.md`.
 

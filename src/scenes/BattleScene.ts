@@ -18,6 +18,7 @@ import {
   manhattan,
   pathFromReach,
   pendingReinforcements,
+  previewArrival,
   reachableTiles,
   strength,
   targetsFrom,
@@ -35,7 +36,7 @@ import { annihilationVersion } from '../scenario/annihilation';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
 import { addAudioControls } from '../ui/musicToggle';
-import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeUnitCounter, tileX, tileY } from '../ui/draw';
+import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeGhostUnit, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { loadPictures, showNewspaper } from '../ui/newspaper';
 import { makePortrait } from '../ui/portraits';
 import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, setDialogVoice } from '../ui/settings';
@@ -87,7 +88,10 @@ export class BattleScene extends Phaser.Scene {
   private hover: Point | null = null;
   /** Arrows for coming reinforcements, and the edge tile each one is drawn on. */
   private arrivalLayer!: Phaser.GameObjects.Container;
-  private arrivals: (Arrival & { tile: Point })[] = [];
+  private arrivals: (Arrival & { tile: Point; arrow: Phaser.GameObjects.Container })[] = [];
+  /** Ghosts of the units behind the arrow being pointed at. */
+  private ghosts: Phaser.GameObjects.Container | null = null;
+  private ghostsOf: Arrival | null = null;
   /** The "units can still act" panel and the highlights on those units. */
   private endWarning: Phaser.GameObjects.GameObject[] = [];
 
@@ -150,6 +154,8 @@ export class BattleScene extends Phaser.Scene {
     this.enemyPreview = null;
     this.hover = null;
     this.endWarning = [];
+    this.ghosts = null;
+    this.ghostsOf = null;
     this.historyLayer = null;
     this.historyNote = null;
     this.note = null;
@@ -824,9 +830,30 @@ export class BattleScene extends Phaser.Scene {
       const free = (p: Point) => !unitAt(this.state, p.x, p.y) && !this.arrivals.some((b) => b.tile.x === p.x && b.tile.y === p.y);
       const spots = Array.from({ length: flat ? width : height }, (_, i) => i).sort((i, j) => Math.abs(i - a.along) - Math.abs(j - a.along));
       const tile = spots.map(tileAt).find(free) ?? tileAt(a.along);
-      this.arrivals.push({ ...a, tile });
-      this.arrivalLayer.add(makeArrivalArrow(this, tile.x, tile.y, a));
+      const arrow = makeArrivalArrow(this, tile.x, tile.y, a);
+      this.arrivals.push({ ...a, tile, arrow });
+      this.arrivalLayer.add(arrow);
     }
+    this.drawGhosts();
+  }
+
+  /** While an arrow is pointed at, show the units it stands for where they are due. */
+  private drawGhosts() {
+    const coming = this.hoveredArrival() ?? null;
+    if (coming === this.ghostsOf) return;
+    if (this.ghosts) {
+      this.tweens.killTweensOf(this.ghosts);
+      this.ghosts.destroy(true);
+      this.ghosts = null;
+    }
+    for (const a of this.arrivals) a.arrow.setVisible(true);
+    this.ghostsOf = coming;
+    if (!coming) return;
+    const units = previewArrival(this.state, coming.units);
+    this.ghosts = this.add.container(0, 0, units.map((u) => makeGhostUnit(this, u))).setDepth(5.5);
+    // an arrow would hide a ghost on its own tile; the side panel has its number
+    for (const a of this.arrivals) if (units.some((u) => u.x === a.tile.x && u.y === a.tile.y)) a.arrow.setVisible(false);
+    this.tweens.add({ targets: this.ghosts, alpha: { from: 1, to: 0.75 }, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
   }
 
   private hoveredArrival() {
@@ -872,8 +899,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.mode === 'targeting') {
       for (const t of this.targets) danger(t.x, t.y);
     }
-    const coming = this.hoveredArrival();
-    if (coming) for (const u of coming.units) g.lineStyle(3, SIDE_COLORS[coming.side].main, 1).strokeRect(tileX(u.x) + 3, tileY(u.y) + 3, TILE - 6, TILE - 6);
+    this.drawGhosts();
     if (this.hover) {
       g.lineStyle(2, 0xffffff, 0.9).strokeRect(tileX(this.hover.x) + 1, tileY(this.hover.y) + 1, TILE - 2, TILE - 2);
     }
@@ -1146,7 +1172,7 @@ export class BattleScene extends Phaser.Scene {
     if (coming) {
       const n = coming.units.length;
       const when = coming.turns === 0 ? 'later this turn' : coming.turns === 1 ? 'next turn' : `in ${coming.turns} turns`;
-      out.push(`${SIDE_COLORS[coming.side].name} reinforcements: ${n} unit${n > 1 ? 's' : ''} due ${when}, near the outlined tiles.`, '');
+      out.push(`${SIDE_COLORS[coming.side].name} reinforcements: ${n} unit${n > 1 ? 's' : ''} due ${when}, near the ghost units.`, '');
     }
     if (h) {
       const t = terrainAt(this.state, h.x, h.y);
