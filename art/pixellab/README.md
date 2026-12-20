@@ -38,5 +38,8 @@ sheets. Many tiles have a black line along the right or lower edge.
 camps, a field hospital, a burned house, a barn, a church with graves, a water mill and a signal tower, with
 more roads, creeks, bridges and railroads. Most pieces stop one pixel short of the edge. Not used yet.
 
-`build_terrain.py` cuts the map tiles in `src/assets/tiles/terrain.png` out of the other four sheets and mends
+`snow-sheet.png` has snowy and half-thawed ground, and trees, hills, houses, trenches, boulders and a frozen
+pond under snow. Not used yet.
+
+`build_terrain.py` cuts the map tiles in `src/assets/tiles/terrain.png` out of the ground, water, terrain and works sheets and mends
 their edges. It needs Python with Pillow.
