@@ -23,7 +23,7 @@ export class TitleScene extends Phaser.Scene {
     drawBackdrop(this);
 
     this.add
-      .text(GAME_W / 2, 92, 'UNCIVIL', { fontFamily: FONT, fontSize: '84px', color: '#efe3c2', fontStyle: 'bold' })
+      .text(GAME_W / 2, 92, 'MOST UNCIVIL', { fontFamily: FONT, fontSize: '84px', color: '#efe3c2', fontStyle: 'bold' })
       .setOrigin(0.5)
       .setStroke('#1b1712', 8);
     this.add

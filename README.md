@@ -1,4 +1,4 @@
-# Uncivil
+# Most Uncivil
 
 A browser-based, turn-based tactics game in the spirit of the classic handheld
 war games, set in the American Civil War. Learn the basics at **Fort Sumter**, then
