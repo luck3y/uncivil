@@ -1,6 +1,6 @@
 // Famous commanders lend the units they lead one small advantage each.
 
-import { COMMANDS, leaderOf, seatOf, type Command } from '../scenario/command';
+import { COMMANDS, leaderOf, seatOf, successors, type Command } from '../scenario/command';
 import { UNIT_STATS } from './data';
 import type { Character, GameState, Side, Unit } from './types';
 
@@ -99,7 +99,7 @@ const commandsOf = (() => {
  */
 function isPresent(state: GameState, ch: Character): boolean {
   const sc = state.scenario;
-  const theirs = commandsOf(state).filter(({ c, side }) => (!side || side === ch.side) && (sameMan(c.leader, ch.name) || (!!c.next && sameMan(c.next.leader, ch.name))));
+  const theirs = commandsOf(state).filter(({ c, side }) => (!side || side === ch.side) && (sameMan(c.leader, ch.name) || successors(c).some((s) => sameMan(s.leader, ch.name))));
   const withTheirMen = () => !!ch.units?.some((id) => state.units.some((u) => u.id === id));
   if (!theirs.length) return withTheirMen();
   return theirs.some(({ c }) => {

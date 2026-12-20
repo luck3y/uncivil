@@ -18,9 +18,18 @@ export interface Command {
   from?: string;
   /** ...and until this one. */
   until?: string;
-  /** Who takes over after an event. */
-  next?: { event: string; leader: string; at?: Point };
+  /** Who takes over after an event; a list when the command changes hands more than once, in order. */
+  next?: Succession | Succession[];
 }
+
+export interface Succession {
+  event: string;
+  leader: string;
+  at?: Point;
+}
+
+/** Everyone who takes over a command, in order. */
+export const successors = (c: Command): Succession[] => (!c.next ? [] : Array.isArray(c.next) ? c.next : [c.next]);
 
 type Extra = Partial<Pick<Command, 'at' | 'from' | 'until' | 'next'>>;
 
@@ -376,7 +385,8 @@ export const COMMANDS: Record<string, Command[]> = {
         div('1st Division', 'Wadsworth', 'u_meredith u_cutler'),
         div('2nd Division', 'Robinson', 'u_baxter'),
         div('3rd Division', 'Doubleday', 'u_stone u_stannard'),
-      ], { next: { event: 'second_day', leader: 'Newton' } }),
+        // Doubleday takes over when Reynolds falls on the first morning, and Newton on the second day
+      ], { next: [{ event: 'reynolds_up', leader: 'Doubleday' }, { event: 'second_day', leader: 'Newton' }] }),
       corps('II Corps', 'Hancock', 'u_hazard', [
         div('1st Division', 'Caldwell', 'u_kelly'),
         div('2nd Division', 'Gibbon', 'u_harrow u_webb'),
@@ -449,7 +459,8 @@ export const COMMANDS: Record<string, Command[]> = {
         div("Hood's Division", 'Law', 'c_sheffield c_robertson c_benning c_jenkins'),
         div("McLaws's Division", 'Kershaw', 'c_kershaw c_humphreys'),
         div("B. Johnson's Division", 'B. Johnson', 'c_fulton c_gregg'),
-      ]),
+        // Hood is shot in the breakthrough, and Law, his senior brigadier, leads his men on
+      ], { next: { event: 'breakthrough', leader: 'Law' } }),
       corps('Reserve Corps', 'W. H. T. Walker', '', [
         div("Liddell's Division", 'Liddell', 'c_govan c_walthall'),
         div("Gist's Division", 'Gist', 'c_wilson', { at: 'away' }),
@@ -794,10 +805,11 @@ export function chainOver(state: GameState, unitId: string): Command[] {
   return find(COMMANDS[state.scenario.id] ?? []) ?? [];
 }
 
-const takenOver = (state: GameState, c: Command) => !!c.next && state.firedEvents.has(c.next.event);
+/** The latest change of command so far, if any. */
+const takenOver = (state: GameState, c: Command): Succession | undefined => successors(c).filter((s) => state.firedEvents.has(s.event)).pop();
 
 /** Whoever is in command now. */
-export const leaderOf = (state: GameState, c: Command): string => (takenOver(state, c) ? c.next!.leader : c.leader);
+export const leaderOf = (state: GameState, c: Command): string => takenOver(state, c)?.leader ?? c.leader;
 
 /** E.g. "V Corps (Warren)", or just "Pickett's Division" when the name says it all. */
 function title(state: GameState, c: Command): string {
@@ -819,7 +831,7 @@ export function seatOf(state: GameState, c: Command): Unit | Point | null {
   if (c.at === 'away' || (c.from && !state.firedEvents.has(c.from)) || (c.until && state.firedEvents.has(c.until))) return null;
   const present = (list: string[]) => list.map((id) => state.units.find((u) => u.id === id)).filter((u): u is Unit => !!u);
   if (Array.isArray(c.at)) return present(c.at)[0] ?? null;
-  if (c.at) return (takenOver(state, c) && c.next!.at) || c.at;
+  if (c.at) return takenOver(state, c)?.at || c.at;
   const own = present(c.units)[0];
   if (own || !c.under.length) return own ?? null;
   // leave the division commanders their own units where there are enough to go round
