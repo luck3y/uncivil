@@ -70,8 +70,13 @@ export interface FrontPage {
   wikipedia: string;
   /** Label of the button that closes the paper. */
   next: string;
-  /** Another button, with a word of warning under it. */
-  extra?: { label: string; note: string; go: () => void };
+}
+
+/** Another button, with a word of warning under it. Pressing it puts the papers away. */
+export interface PaperExtra {
+  label: string;
+  note: string;
+  go: () => void;
 }
 
 /**
@@ -184,8 +189,20 @@ function print(scene: Phaser.Scene, page: FrontPage): Phaser.GameObjects.Contain
   return c;
 }
 
-/** Spin a front page onto the screen. Resolves when the player moves on. */
-export function showNewspaper(scene: Phaser.Scene, page: FrontPage): Promise<void> {
+/** Show front pages in turn, with a way back to the earlier ones. Resolves when the player leaves the last. */
+export async function showPapers(scene: Phaser.Scene, pages: FrontPage[], extra?: PaperExtra): Promise<void> {
+  const seen = new Set<number>();
+  let i = 0;
+  while (i < pages.length) {
+    const choice = await showPaper(scene, pages[i], i > 0, !seen.has(i), extra);
+    if (choice === 'extra') return extra!.go();
+    seen.add(i);
+    i += choice === 'back' ? -1 : 1;
+  }
+}
+
+/** Put one front page on the screen, spinning if it is new, until a button is pressed. */
+function showPaper(scene: Phaser.Scene, page: FrontPage, canGoBack: boolean, spin: boolean, extra?: PaperExtra): Promise<'next' | 'back' | 'extra'> {
   return new Promise((resolve) => {
     const layer = scene.add.container(0, 0).setDepth(200);
     layer.add(scene.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.6).setOrigin(0).setInteractive());
@@ -193,27 +210,30 @@ export function showNewspaper(scene: Phaser.Scene, page: FrontPage): Promise<voi
     layer.add(paper);
 
     const keys = scene.input.keyboard;
-    const close = () => {
-      keys?.off('keydown-SPACE', close);
-      keys?.off('keydown-ENTER', close);
+    const close = (choice: 'next' | 'back' | 'extra') => {
+      keys?.off('keydown-SPACE', next);
+      keys?.off('keydown-ENTER', next);
       layer.destroy(true);
-      resolve();
+      resolve(choice);
     };
+    const next = () => close('next');
     const landed = () => {
-      const { extra } = page;
-      const buttons: [string, () => void][] = [['Read more on Wikipedia', () => openPage(page.wikipedia)], [page.next, close]];
-      if (extra) buttons.splice(1, 0, [extra.label, () => (close(), extra.go())]);
+      const buttons: [string, () => void][] = [['Read more on Wikipedia', () => openPage(page.wikipedia)]];
+      if (extra) buttons.push([extra.label, () => close('extra')]);
+      if (canGoBack) buttons.push(['Back to the battle result', () => close('back')]);
+      buttons.push([page.next, next]);
       const w = 270;
       const gap = 20;
       const y = extra ? 648 : 655;
       const x0 = (GAME_W + gap - buttons.length * (w + gap)) / 2;
       buttons.forEach(([label, go], i) => layer.add(makeButton(scene, x0 + i * (w + gap), y, w, 46, label, go, { fontSize: 17 })));
       if (extra) layer.add(scene.add.text(GAME_W / 2, 707, extra.note, { fontFamily: FONT, fontSize: '13px', color: '#fff8e0', fontStyle: 'italic' }).setOrigin(0.5));
-      keys?.on('keydown-SPACE', close);
-      keys?.on('keydown-ENTER', close);
+      keys?.on('keydown-SPACE', next);
+      keys?.on('keydown-ENTER', next);
     };
     const tilt = -1.2;
     paper.setAngle(tilt);
+    if (!spin) return landed();
     sfx.play((s, t) => s.newspaper(t, 1.1));
     paper.setScale(0.02);
     scene.tweens.add({ targets: paper, scale: 1, duration: 1100, ease: 'Sine.In' });

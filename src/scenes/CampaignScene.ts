@@ -7,7 +7,7 @@ import { BATTLES, CAMPAIGN_STORY } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
 import { addAnnihilationCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
-import { frontPages, loadPictures, showNewspaper } from '../ui/newspaper';
+import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, panel } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
@@ -77,20 +77,16 @@ export class CampaignScene extends Phaser.Scene {
   private async readPaper(c: Campaign, b: Scenario) {
     this.reading = true;
     await loadPictures(this, b.id);
-    let replay = false;
     const extra = {
       label: c.side ? 'Fight it again' : 'Watch it again',
       note: 'The new result will replace this one in your campaign once the battle is over.',
       go: () => {
-        replay = true;
         const data: BattleOptions = { battle: b.id, mode: c.side ?? 'watch', campaign: true, annihilation: c.annihilation };
         this.scene.start('battle', data);
       },
     };
-    for (const page of frontPages(b, c.results[b.id], 'Back to the campaign')) {
-      if (replay || !this.scene.isActive()) return;
-      await showNewspaper(this, { ...page, extra });
-    }
+    if (!this.scene.isActive()) return;
+    await showPapers(this, frontPages(b, c.results[b.id], 'Back to the campaign'), extra);
     this.reading = false;
   }
 

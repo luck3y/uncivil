@@ -36,7 +36,7 @@ import { annihilationVersion } from '../scenario/annihilation';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeGhostUnit, makeUnitCounter, tileX, tileY } from '../ui/draw';
-import { frontPages, loadPictures, showNewspaper } from '../ui/newspaper';
+import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { makePortrait } from '../ui/portraits';
 import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, setDialogVoice } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
@@ -522,7 +522,7 @@ export class BattleScene extends Phaser.Scene {
     const lost = human.length === 1 && human[0] !== res.winner;
     sfx.play((s, t) => (lost ? s.defeat(t) : s.victory(t)));
     await this.playStory(this.state.scenario.outro[res.winner]);
-    for (const page of frontPages(this.state.scenario, record, 'Continue')) await showNewspaper(this, page);
+    await showPapers(this, frontPages(this.state.scenario, record, 'Continue'));
 
     let headline = `${SIDE_COLORS[res.winner].name.toUpperCase()} VICTORY`;
     if (human.length === 1) headline = lost ? 'DEFEAT' : 'VICTORY';
