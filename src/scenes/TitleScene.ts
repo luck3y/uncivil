@@ -46,11 +46,11 @@ export class TitleScene extends Phaser.Scene {
     };
     const c = getCampaign();
     const next = c && nextBattle(c);
-    const progress = c ? `\n\n${SIDE_COLORS[c.side].name} campaign: ${next ? `next is ${next.title}.` : 'complete.'}` : '';
+    const progress = c ? `\n${c.side ? SIDE_COLORS[c.side].name : 'Computer'} campaign: ${next ? `next is ${next.title}.` : 'complete.'}` : '';
     this.addCard(0, 'Tutorial', 'New here? Defend Fort Sumter and learn to move, fight and use artillery.', 'Start the tutorial', () =>
       start('battle', { battle: TUTORIAL.id, mode: 'union' }),
     );
-    this.addCard(1, 'Campaign', `Lead one side through the war, battle by battle.${progress}`, c ? 'Continue campaign' : 'Start a campaign', () => start('campaign'));
+    this.addCard(1, 'Campaign', `Lead one side through the war, or watch the computer play both.${progress}`, c ? 'Continue campaign' : 'Start a campaign', () => start('campaign'));
     this.addCard(2, 'Select battle', 'Fight any battle from either side, play a friend on the same screen, or watch the computer.', 'Choose a battle', () => start('select'));
 
     addHistoricalCheckbox(this, GAME_W / 2, 478);

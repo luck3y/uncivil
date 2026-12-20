@@ -28,7 +28,7 @@ import { otherSide, type Character, type DialogLine, type GameState, type Point,
 import { music } from '../audio/music';
 import { sfx, type Voice } from '../audio/sfx';
 import { isSaying } from '../audio/speech';
-import { campaignEdge, getCampaign, recordBattle } from '../campaign';
+import { campaignEdge, getCampaign, nextBattle, recordBattle } from '../campaign';
 import { annihilationVersion } from '../scenario/annihilation';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { addAudioControls } from '../ui/musicToggle';
@@ -482,7 +482,10 @@ export class BattleScene extends Phaser.Scene {
     this.clearSelection();
     const res = this.state.result!;
     this.refreshPanel();
-    if (this.campaign) recordBattle(this.battleId, res.winner === this.playMode);
+    if (this.campaign) {
+      const left = (s: Side) => strength(this.state, s) / this.state.fielded[s];
+      recordBattle(this.battleId, { winner: res.winner, reason: res.reason, turn: this.state.turn, left: { union: left('union'), confederate: left('confederate') } });
+    }
     await this.wait(900); // let the capture call or last volley finish
     const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
     const lost = human.length === 1 && human[0] !== res.winner;
@@ -508,7 +511,8 @@ export class BattleScene extends Phaser.Scene {
     layer.add(this.add.text(GAME_W / 2, y + 115, sub, { fontFamily: FONT, fontSize: '18px', color: INK, align: 'center' }).setOrigin(0.5).setWordWrapWidth(w - 60));
     const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, annihilation: this.annihilation };
     layer.add(makeButton(this, x + 60, y + h - 76, 200, 48, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
-    const [label, next] = this.campaign ? ['Continue campaign', 'campaign'] : res.reason === 'lesson' ? ['Choose a battle', 'select'] : ['Main menu', 'title'];
+    const saved = this.campaign && getCampaign();
+    const [label, next] = this.campaign ? [saved && !nextBattle(saved) ? 'Campaign results' : 'Continue campaign', 'campaign'] : res.reason === 'lesson' ? ['Choose a battle', 'select'] : ['Main menu', 'title'];
     layer.add(makeButton(this, x + w - 260, y + h - 76, 200, 48, label, () => this.scene.start(next)));
   }
 

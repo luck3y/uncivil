@@ -1,9 +1,9 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { campaignEdge, endCampaign, getCampaign, nextBattle, startCampaign, victories, type Campaign } from '../campaign';
-import type { Side } from '../engine/types';
-import { BATTLES, CAMPAIGN_STORY, PLANNED } from '../scenario/index';
+import { campaignEdge, endCampaign, getCampaign, LOSS_POINTS, nextBattle, pointsFor, standing, startCampaign, victories, WIN_POINTS, type Campaign } from '../campaign';
+import type { Side, WinReason } from '../engine/types';
+import { BATTLES, CAMPAIGN_STORY } from '../scenario/index';
 import { addAnnihilationCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
@@ -12,6 +12,18 @@ import type { BattleOptions } from './BattleScene';
 
 const X = 190;
 const W = GAME_W - 2 * X;
+/** Banner colour when no side is the player's. */
+const NEUTRAL = 0x4a3f2c;
+
+const HOW: Record<WinReason, string> = {
+  objective: 'Took the objective',
+  turnLimit: 'Held to the end',
+  rout: 'Broke the enemy army',
+  annihilation: 'Destroyed the enemy army',
+  lesson: '',
+};
+
+const campaignName = (c: Campaign): string => `${c.side ? SIDE_COLORS[c.side].name : 'Computer'}${c.annihilation ? ' annihilation' : ''} campaign`;
 
 /** Choose a side, then see the story and the score between battles. */
 export class CampaignScene extends Phaser.Scene {
@@ -38,31 +50,33 @@ export class CampaignScene extends Phaser.Scene {
   }
 
   private chooseSide() {
-    panel(this, X, 150, W, 400);
-    this.text(GAME_W / 2, 190, 'Which side will you lead?', 30, INK, 'bold').setOrigin(0.5);
+    panel(this, X, 130, W, 480);
+    this.text(GAME_W / 2, 170, 'Which side will you lead?', 30, INK, 'bold').setOrigin(0.5);
     this.text(
       GAME_W / 2,
-      232,
-      'You fight the battles in the order they happened. Win or lose, the war goes on to the next one, but a win brings extra troops to the battle after it. Your progress is saved in this browser.',
+      206,
+      `You fight the battles in the order they happened. Win or lose, the war goes on to the next one, but a win brings extra troops to the battle after it. Each win is worth ${WIN_POINTS} points and each loss ${LOSS_POINTS}, and the totals decide the campaign. Your progress is saved in this browser.`,
       18,
     )
       .setOrigin(0.5, 0)
       .setAlign('center')
       .setWordWrapWidth(W - 120);
     let annihilation = false;
-    addAnnihilationCheckbox(this, GAME_W / 2, 510, () => annihilation, (on) => (annihilation = on));
-    const pick = (side: Side) => {
+    addAnnihilationCheckbox(this, GAME_W / 2, 572, () => annihilation, (on) => (annihilation = on));
+    const pick = (side: Side | null) => {
       music.unlock();
       startCampaign(side, annihilation);
       this.scene.restart();
     };
     const bw = 390;
-    makeButton(this, GAME_W / 2 - bw - 12, 390, bw, 80, 'Lead the Union', () => pick('union'), { fill: SIDE_COLORS.union.light, fontSize: 22 });
-    makeButton(this, GAME_W / 2 + 12, 390, bw, 80, 'Lead the Confederacy', () => pick('confederate'), { fill: SIDE_COLORS.confederate.light, fontSize: 22 });
+    makeButton(this, GAME_W / 2 - bw - 12, 350, bw, 80, 'Lead the Union', () => pick('union'), { fill: SIDE_COLORS.union.light, fontSize: 22 });
+    makeButton(this, GAME_W / 2 + 12, 350, bw, 80, 'Lead the Confederacy', () => pick('confederate'), { fill: SIDE_COLORS.confederate.light, fontSize: 22 });
+    makeButton(this, GAME_W / 2 - bw - 12, 454, 2 * bw + 24, 64, 'Watch the computer play both sides', () => pick(null), { fontSize: 20 });
   }
 
   private showProgress(c: Campaign) {
     const next = nextBattle(c);
+    if (!next) return this.showReport(c);
 
     // the war so far
     const gap = 8;
@@ -78,53 +92,42 @@ export class CampaignScene extends Phaser.Scene {
       };
       line(104, b.title, 18);
       line(128, b.date, 13, '#6b5d42', 'italic');
-      line(156, b === next ? 'Next' : !(b.id in c.won) ? 'To come' : c.won[b.id] ? '★ Won' : '✕ Lost', 18);
+      const winner = c.results[b.id]?.winner;
+      if (!winner) line(156, b === next ? 'Next' : 'To come', 18);
+      else if (c.side) line(156, winner === c.side ? '★ Won' : '✕ Lost', 18);
+      else line(156, `★ ${SIDE_COLORS[winner].name}`, 18, SIDE_COLORS[winner].css);
     });
 
     panel(this, X, 196, W, 424);
-    this.add.rectangle(X + 8, 204, W - 16, 50, SIDE_COLORS[c.side].main).setOrigin(0);
-    const side = SIDE_COLORS[c.side].name + (c.annihilation ? ' annihilation' : '');
-    this.text(GAME_W / 2, 229, next ? `${side} campaign: ${next.title}` : `${side} campaign complete`, 25, '#ffffff', 'bold').setOrigin(0.5);
+    this.add.rectangle(X + 8, 204, W - 16, 50, c.side ? SIDE_COLORS[c.side].main : NEUTRAL).setOrigin(0);
+    this.text(GAME_W / 2, 229, `${campaignName(c)}: ${next.title}`, 25, '#ffffff', 'bold').setOrigin(0.5);
 
     const body: string[] = [];
-    if (next) {
-      const before = BATTLES[BATTLES.indexOf(next) - 1];
-      if (before) body.push(c.won[before.id] ? `${before.title} was a victory.` : `${before.title} was a defeat, but the war is not over.`);
-      body.push(CAMPAIGN_STORY[next.id][c.side]);
-      const edge = campaignEdge(c, next);
-      if (edge) body.push(`★ ${edge.text}`);
-    } else {
-      const won = victories(c);
-      body.push(`You won ${won} of ${BATTLES.length} battles.`);
-      body.push(
-        won === BATTLES.length
-          ? 'An unbroken run of victories. The newspapers are calling for your promotion.'
-          : won
-            ? 'Some glory and some hard lessons. Your army is still in the field, and it trusts you.'
-            : 'A hard start to the war. The men are still with you, and there will be other days.',
-      );
-      body.push(PLANNED.length ? 'The war is not over. More battles are planned, and your campaign will pick up from here when they arrive.' : 'The guns are quiet at last. However your battles went, the real war ended with the Union restored and slavery abolished.');
+    const before = BATTLES[BATTLES.indexOf(next) - 1];
+    const last = before && c.results[before.id];
+    if (last) {
+      if (!c.side) body.push(`The ${SIDE_COLORS[last.winner].name} army won at ${before.title}.`);
+      else body.push(last.winner === c.side ? `${before.title} was a victory.` : `${before.title} was a defeat, but the war is not over.`);
     }
-    this.text(X + 36, 280, body.join('\n\n'), 18).setWordWrapWidth(W - 72);
+    body.push(c.side ? CAMPAIGN_STORY[next.id][c.side] : next.blurb);
+    const edge = campaignEdge(c, next);
+    if (edge) body.push(c.side ? `★ ${edge.text}` : `★ ${edge.unit.name} joins the ${SIDE_COLORS[edge.side].name} army, as a reward for that win.`);
+    if (last) {
+      const { points } = standing(c);
+      body.push(`Campaign points: Union ${points.union}, Confederate ${points.confederate}`);
+    }
+    this.text(X + 36, 268, body.join('\n\n'), 18).setWordWrapWidth(W - 72);
 
-    const restart = () => {
-      endCampaign();
-      this.scene.restart();
-    };
-    if (!next) {
-      makeButton(this, GAME_W / 2 - 140, 546, 280, 56, 'New campaign', restart, { fontSize: 21 });
-      return;
-    }
     makeButton(
       this,
       GAME_W / 2 - 140,
-      546,
+      554,
       280,
       56,
-      'March to battle',
+      c.side ? 'March to battle' : 'Watch the battle',
       () => {
         music.unlock();
-        const data: BattleOptions = { battle: next.id, mode: c.side, campaign: true, annihilation: c.annihilation };
+        const data: BattleOptions = { battle: next.id, mode: c.side ?? 'watch', campaign: true, annihilation: c.annihilation };
         this.scene.start('battle', data);
       },
       { fontSize: 21 },
@@ -134,7 +137,52 @@ export class CampaignScene extends Phaser.Scene {
     const y = GAME_H - 64;
     const first = makeButton(this, x, y, 240, 46, 'Start over', () => {
       first.destroy();
-      makeButton(this, x, y, 240, 46, 'Erase progress? Click again', restart, { fontSize: 15 });
+      makeButton(this, x, y, 240, 46, 'Erase progress? Click again', () => this.newCampaign(), { fontSize: 15 });
     });
+  }
+
+  private newCampaign() {
+    endCampaign();
+    this.scene.restart();
+  }
+
+  /** Every battle's result, the points and who won the whole campaign. */
+  private showReport(c: Campaign) {
+    const { points, left, winner, tieBroken } = standing(c);
+    const x = 90;
+    const w = GAME_W - 2 * x;
+    panel(this, x, 80, w, 560);
+    this.add.rectangle(x + 8, 88, w - 16, 58, winner ? SIDE_COLORS[winner].main : NEUTRAL).setOrigin(0);
+    const score = winner === 'confederate' ? `${points.confederate} to ${points.union}` : `${points.union} to ${points.confederate}`;
+    const title = winner ? `The ${winner === 'union' ? 'Union' : 'Confederacy'} wins the campaign${tieBroken ? ' on a tiebreak' : ''}, ${score}` : `The campaign is a draw, ${score}`;
+    this.text(GAME_W / 2, 117, title, 28, '#ffffff', 'bold').setOrigin(0.5);
+
+    const cols = [x + 30, x + 230, x + 400, x + 640, x + 760, x + 870, x + 960, x + 1050];
+    const row = (y: number, cells: string[], size: number, color = INK, style = '') =>
+      cells.map((t, i) => this.text(cols[i], y, t, size, color, style).setOrigin(i < 3 ? 0 : 0.5, 0.5));
+    const GREY = '#6b5d42';
+    this.text((cols[4] + cols[5]) / 2, 164, 'Army left', 14, GREY, 'bold').setOrigin(0.5);
+    this.text((cols[6] + cols[7]) / 2, 164, 'Points', 14, GREY, 'bold').setOrigin(0.5);
+    row(184, ['Battle', 'Winner', 'How', 'Turn', 'Union', 'Conf.', 'Union', 'Conf.'], 14, GREY, 'bold');
+    const rule = this.add.graphics().lineStyle(1.5, 0x8b7d5a, 1);
+    const percent = (v?: number) => (v === undefined ? '–' : v > 0 && v < 0.01 ? '<1%' : `${Math.round(v * 100)}%`);
+    BATTLES.forEach((b, i) => {
+      const y = 214 + i * 33;
+      rule.lineBetween(x + 24, y - 16, x + w - 24, y - 16);
+      const r = c.results[b.id];
+      const cells = row(y, [b.title, `★ ${SIDE_COLORS[r.winner].name}`, r.reason ? HOW[r.reason] : '–', r.turn ? String(r.turn) : '–', percent(r.left?.union), percent(r.left?.confederate), String(pointsFor(r, 'union')), String(pointsFor(r, 'confederate'))], 17);
+      cells[0].setFontStyle('bold');
+      cells[1].setColor(SIDE_COLORS[r.winner].css).setFontStyle('bold');
+    });
+    const y = 214 + BATTLES.length * 33 + 2;
+    rule.lineStyle(3, 0x2b2419, 1).lineBetween(x + 24, y - 17, x + w - 24, y - 17);
+    row(y, ['Total', `Union ${victories(c, 'union')}, Confederate ${victories(c, 'confederate')}`, '', '', percent(left?.union), percent(left?.confederate), String(points.union), String(points.confederate)], 18, INK, 'bold');
+
+    const notes = [`${WIN_POINTS} points for a win, ${LOSS_POINTS} for a loss.`];
+    if (tieBroken) notes.push(`The points are level, so the side with more of its army left on average wins.`);
+    if (c.side) notes.push(`You led the ${SIDE_COLORS[c.side].name} side and won ${victories(c, c.side)} of ${BATTLES.length} battles.`);
+    notes.push('However these battles went, the real war ended with the Union restored and slavery abolished.');
+    this.text(GAME_W / 2, y + 24, notes.join(' '), 15, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
+    makeButton(this, GAME_W / 2 - 140, 576, 280, 50, 'New campaign', () => this.newCampaign(), { fontSize: 21 });
   }
 }

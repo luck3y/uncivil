@@ -36,7 +36,8 @@ Other commands:
 ## Ways to play
 
 - **Tutorial:** a guided lesson at Fort Sumter, from the Union side. It covers moving, close combat and artillery, one step at a time. The real battle was an artillery duel and nobody landed at the fort, so the boat party you fight is invented, and the game says so.
-- **Campaign:** lead one side through the battles in date order, with a short story before each. Win or lose, you go on to the next battle, but a win brings an extra brigade to the one after it. Progress is saved in your browser. If you fight a battle again, the latest result counts.
+- **Campaign:** lead one side through the battles in date order, with a short story before each. Win or lose, you go on to the next battle, but a win brings an extra brigade to the one after it. Progress is saved in your browser. If you fight a battle again, the latest result counts. You can also watch the computer play both sides of the whole campaign; then each battle's winner gets the extra brigade for the next one.
+  After the last battle, a report lists how every battle ended. A win is worth 3 points and a loss 1 (`WIN_POINTS` and `LOSS_POINTS` in `src/campaign.ts`), and the side with the higher total wins the campaign. If the points are level, it goes to the side that had more of its army left on average.
 - **Select battle:** pick any battle, then a side, two players, or watching the computer.
 
 ## Annihilation
@@ -257,7 +258,7 @@ src/
     actions.ts     One entry point to apply a unit action (UI, AI and sim share it)
     ai.ts          Computer opponent
     history.ts     Looks up a unit's historical move
-  campaign.ts      Saved campaign progress
+  campaign.ts      Saved campaign progress, points and the overall winner
   scenario/
     index.ts       List of battles, and the campaign's story
     bullrun.ts, shiloh.ts, antietam.ts ...  Map, order of battle, reinforcements, objectives, dialog
