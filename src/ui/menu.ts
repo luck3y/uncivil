@@ -7,8 +7,20 @@ import { getHistorical, setHistorical } from './settings';
 import { FONT, GAME_H, GAME_W, INK } from './theme';
 import { panel } from './widgets';
 
-/** Morning sky over rolling fields. */
+const BACKDROP = 'backdrop';
+const BACKDROP_URL = new URL('../assets/menu/backdrop.png', import.meta.url).href;
+
+export function loadBackdrop(scene: Phaser.Scene) {
+  if (!scene.textures.exists(BACKDROP)) scene.load.image(BACKDROP, BACKDROP_URL);
+}
+
+/** Morning over a farm road, or plain hills if the picture did not load. */
 export function drawBackdrop(scene: Phaser.Scene) {
+  if (scene.textures.exists(BACKDROP)) {
+    scene.textures.get(BACKDROP).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    scene.add.image(0, 0, BACKDROP).setOrigin(0).setDisplaySize(GAME_W, GAME_H);
+    return;
+  }
   const g = scene.add.graphics();
   g.fillGradientStyle(0x3f8fd6, 0x3f8fd6, 0xfbe6b4, 0xfbe6b4, 1);
   g.fillRect(0, 0, GAME_W, GAME_H * 0.62);

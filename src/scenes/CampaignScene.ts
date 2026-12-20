@@ -151,7 +151,7 @@ export class CampaignScene extends Phaser.Scene {
       if (winner) this.linkToPaper(c, b, x, top, cw, ch);
     });
     if (BATTLES.some((b) => c.results[b.id]))
-      this.text(GAME_W / 2, 640, 'Click a finished battle to read its newspaper or fight it again.', 15, INK, 'italic').setOrigin(0.5);
+      this.text(GAME_W / 2, 640, 'Click a finished battle to read its newspaper or fight it again.', 15, '#fff8e0', 'italic').setOrigin(0.5).setStroke('#1b1712', 4);
 
     panel(this, X, 226, W, 400);
     this.add.rectangle(X + 8, 234, W - 16, 46, c.side ? SIDE_COLORS[c.side].main : NEUTRAL).setOrigin(0);
