@@ -1,0 +1,24 @@
+Union sharpshooters
+===================
+
+Made with PixelLab. Berdan's Sharpshooters: Union riflemen in dark green frock coats and green kepis, with
+long rifles fitted with brass telescopic sights, facing right. No season.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Rows 1 and 2: kneeling and aiming, eight to a row
+  1,1  3,1  5,2  used in the game
+
+Rows 3 and 4: lying prone and aiming. Each rifle reaches into the next cell, so the game leaves these out.
+
+Rows 5 and 6: standing and aiming
+  1,5  4,5  5,5  1,6  2,6  4,6  5,6  standing in the open
+  2,5  7,5  7,6  beside a tree stump
+  3,5  8,5  3,6  6,6  8,6  resting the rifle on a fence post
+  6,5  beside a broken stump
+  1,5  4,5  2,6  5,6  used in the game
+
+Row 7: kneeling on one knee and aiming
+  1,7  4,7  7,7  used in the game
+
+Row 8: reloading, the rifle held upright or across the body
