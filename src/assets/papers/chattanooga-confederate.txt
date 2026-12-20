@@ -1,0 +1,11 @@
+Chattanooga: picture for a Confederate victory
+==============================================
+
+Shows:  Missionary Ridge, seen from Orchard Knob. Wartime photograph.
+Battle: Chattanooga, November 23-25, 1863
+Used:   in the newspaper after the battle, when the Confederate side wins
+By:     Mathew Brady collection, about 1860-1865, National Archives
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Missionary_Ridge_from_Orchard_Knob_-_NARA_-_524940.jpg
+
+A historical picture, not pixel art. Cropped, reduced and turned gray for the game.

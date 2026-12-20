@@ -1,0 +1,67 @@
+Portraits 1: 16 commanders
+==========================
+
+Made with PixelLab. This is the original sheet. Head and shoulders, facing right, transparent
+background. Union generals wear dark blue, Confederate ones gray unless noted. They are drawn to
+resemble the real men, not copied from photographs.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
+
+Row 1: Union
+  1,1  Ulysses S. Grant, Union
+       Looks: black slouch hat, short light brown beard
+       In:    Fort Donelson, Shiloh, Champion Hill, Chattanooga, The Wilderness, Spotsylvania, Cold Harbor, Five Forks (id: grant)
+  2,1  Philip Sheridan, Union
+       Looks: dark blue cap, black moustache and chin tuft
+       In:    Perryville, Stones River, Chattanooga, Cold Harbor, Cedar Creek, Five Forks (id: sheridan)
+  3,1  George H. Thomas, Union
+       Looks: thick gray hair and short gray beard
+       In:    Stones River, Chickamauga, Chattanooga, Nashville (id: thomas)
+  4,1  George G. Meade, Union
+       Looks: balding, gray beard, stern
+       In:    Fredericksburg, Chancellorsville, Gettysburg, The Wilderness, Spotsylvania, Cold Harbor (id: meade)
+
+Row 2: Union
+  1,2  Irvin McDowell, Union
+       Looks: round face, dark hair, dark moustache and chin tuft, worried
+       In:    First Bull Run, Second Bull Run (id: mcdowell)
+  2,2  Joseph Hooker, Union
+       Looks: blond wavy hair, clean-shaven, blue eyes
+       In:    Antietam, Fredericksburg, Chancellorsville, Chattanooga (id: hooker)
+  3,2  Winfield S. Hancock, Union
+       Looks: brown hair, brown moustache and chin beard
+       In:    Gettysburg, The Wilderness, Spotsylvania, Cold Harbor (id: hancock)
+  4,2  William T. Sherman, Union
+       Looks: red hair and short red beard, frowning
+       In:    First Bull Run, Shiloh, Chattanooga, Atlanta (id: sherman)
+
+Row 3: Confederate
+  1,3  Robert E. Lee, Confederate
+       Looks: white hair and short white beard
+       In:    Gaines's Mill, Second Bull Run, Antietam, Fredericksburg, Chancellorsville, Gettysburg, The Wilderness, Spotsylvania, Cold Harbor, Five Forks (id: relee)
+  2,3  John Bell Hood, Confederate
+       Looks: long blond hair and long blond beard, sad eyes
+       In:    Gaines's Mill, Second Bull Run, Antietam, Gettysburg, Chickamauga, Atlanta, Franklin, Nashville (id: hood)
+  3,3  Braxton Bragg, Confederate
+       Looks: dark gray hair, gray beard, heavy black eyebrows, scowling
+       In:    Shiloh, Perryville, Stones River, Chickamauga, Chattanooga (id: bragg)
+  4,3  James Longstreet, Confederate
+       Looks: brown hair and long full brown beard
+       In:    Gaines's Mill, Second Bull Run, Antietam, Fredericksburg, Gettysburg, Chickamauga, The Wilderness (id: longstreet)
+
+Row 4: Confederate
+  1,4  Benjamin F. Cheatham, Confederate
+       Looks: balding, large brown moustache
+       In:    Perryville, Stones River, Atlanta, Franklin, Nashville (id: cheatham)
+  2,4  P. G. T. Beauregard, Confederate
+       Looks: gray cap, black moustache and small chin tuft
+       In:    Fort Sumter, First Bull Run, Shiloh (id: beauregard)
+  3,4  Thomas "Stonewall" Jackson, Confederate
+       Looks: gray cap, long dark brown beard
+       In:    First Bull Run, Gaines's Mill, Second Bull Run, Antietam, Fredericksburg, Chancellorsville (id: jackson)
+  4,4  William J. Hardee, Confederate
+       Looks: gray hair, gray moustache and pointed chin beard
+       In:    Shiloh, Stones River, Chattanooga, Atlanta (id: hardee)
+
+The game copy differs a little from the original sheet: Jackson has pupils in his eyes, and a white
+fleck on Cheatham's forehead is gone.

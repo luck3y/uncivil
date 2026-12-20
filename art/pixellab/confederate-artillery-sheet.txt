@@ -1,0 +1,87 @@
+Confederate artillery
+=====================
+
+Made with PixelLab. Guns on brown carriages, gunners in gray or yellow-brown, and horses, facing
+right. No season.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Row 1: guns with gunners
+  1,1  bronze gun
+  2,1  bronze gun, gunner with a rammer
+  3,1  bronze gun, gunner behind it (used in the game)
+  4,1  iron gun, gunner crouching
+  5,1  bronze gun, gunner behind it
+  6,1  iron gun, gunner with a sword or tool raised
+  7,1  iron gun, gunner behind it
+  8,1  iron gun, gunner behind it
+
+Row 2: guns, wagons, horses
+  1,2  iron gun, gunner behind it
+  2,2  iron gun, gunner with a rammer
+  3,2  two gunners in yellow-brown, one with a rammer
+  4,2  gunner in yellow-brown pushing an ammunition chest
+  5,2  gun carriage without a gun
+  6,2  officer on a brown horse, pointing
+  7,2  black horse in harness
+  8,2  gunner kneeling behind an ammunition chest
+
+Row 3: guns with gunners
+  1,3  bronze gun
+  2,3  gunner with an upright rammer
+  3,3  bronze gun, gunner kneeling
+  4,3  iron gun, gunner behind it
+  5,3  two gunners, one firing a rifle
+  6,3  soldier firing a rifle
+  7,3  bronze gun raised high
+  8,3  iron gun with an open ammunition box
+
+Row 4: gunners
+  1,4  gunner with a rammer held up
+  2,4  gunner with a bucket or round
+  3,4  gunner with a rammer
+  4,4  gunner in yellow-brown by a gun carriage
+  5,4  brown horse in harness
+  6,4  officer saluting or shading his eyes
+  7,4  gunner in yellow-brown, saluting or holding his ear
+  8,4  gunner in yellow-brown, running
+
+Row 5: guns and horses
+  1,5  bronze gun
+  2,5  bronze gun
+  3,5  iron gun
+  4,5  iron gun, gunner behind it
+  5,5  iron gun
+  6,5  iron gun, gunner behind it
+  7,5  black horse in harness
+  8,5  bronze gun firing, with smoke
+
+Row 6: gunners
+  1,6  gunner with a rammer held up
+  2,6  gunner with a rammer
+  3,6  bearded gunner walking
+  4,6  bearded gunner holding a rammer across his body
+  5,6  gunner in a hat with a rammer
+  6,6  rider on a brown horse, smaller than the others
+  7,6  gunner running
+  8,6  officer in a hat, standing
+
+Row 7: wagons and horses
+  1,7  gunner with an ammunition wagon
+  2,7  black horse in harness
+  3,7  red-brown horse in harness
+  4,7  rider on a dark brown horse
+  5,7  bronze gun with a damaged wheel
+  6,7  rider on a brown horse
+  7,7  iron gun, gunner beside it
+  8,7  rider on a brown horse, battle flag
+
+Row 8: others
+  1,8  gunner with an ammunition box and a tool
+  2,8  gun carriage with a battle flag
+  3,8  black horse in harness
+  4,8  officer shading his eyes
+  5,8  gunner kneeling
+  6,8  officer shading his eyes
+  7,8  officer in a hat, standing
+  8,8  bronze gun, gunner behind it

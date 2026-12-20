@@ -1,0 +1,14 @@
+Large newspapers: four front pages
+==================================
+
+Made with PixelLab. Each page is 143x91 pixels. The game does not use these yet.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is about 172x96 pixels.
+
+Row 1
+  1,1  The New York Globe, "WAR!" (Union): portrait of a bearded Union general who looks like Grant, and a United States flag
+  2,1  The Southern Press, "VICTORY AT BULL RUN!" (Confederate): portrait of a white-bearded general who looks like Lee, and a battle flag. Lee commanded at Second Bull Run, not at the first
+
+Row 2
+  1,2  The Weekly Graphic, "THE GREAT BATTLE!" (either side): guns, infantry and smoke on a battlefield
+  2,2  The Daily Inquirer, "THE CAMPAIGN MAP" (either side): map with red and blue lines of march

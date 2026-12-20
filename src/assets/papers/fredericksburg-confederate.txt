@@ -1,0 +1,11 @@
+Fredericksburg: picture for a Confederate victory
+=================================================
+
+Shows:  General James Longstreet. Photograph, 1862.
+Battle: Fredericksburg, December 13, 1862
+Used:   in the newspaper after the battle, when the Confederate side wins
+By:     E. & H. T. Anthony, 1862
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:James_Longstreet_crop.png
+
+A historical picture, not pixel art. Cropped, reduced and turned gray for the game.

@@ -1,0 +1,91 @@
+Works: trenches, walls, fences and camps
+========================================
+
+Made with PixelLab. No snow: suits spring, summer and autumn unless a line says otherwise.
+Directions are the open ends of a piece, where it joins the next tile: north is up, east is right.
+The trenches on the game maps come from here.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Row 1: ground and fields
+  1,1  (empty, with a stray black line below)
+  2,1  green tufts, no ground behind them
+  3,1  a few specks, no ground behind them
+  4,1  plowed field, light brown (spring, autumn)
+  5,1  field with dark green young crops (spring)
+  6,1  ripe wheat field, golden (summer)
+  7,1  patches of bare dirt
+  8,1  trampled brown ground
+
+Row 2: dirt road
+  1,2  road, north-south
+  2,2  road, west-east
+  3,2  road, bend north-west
+  4,2  road, bend south-east
+  5,2  road, junction west-east-south
+  6,2  road, junction north-east-south
+  7,2  road, crossing
+  8,2  road fading out, open to the west
+
+Row 3: wheel ruts and sunken lanes, no ground between their sides
+  1,3  wheel ruts, north-south
+  2,3  wheel ruts, west-east
+  3,3  wheel ruts, bend north-west
+  4,3  wheel ruts, crossing
+  5,3  lane between banks with bushes, north-south
+  6,3  lane between banks with bushes, west-east
+  7,3  lane between banks with bushes, bend south-west
+  8,3  lane between banks with bushes, crossing
+
+Row 4: creek
+  1,4  creek, north-south
+  2,4  creek, west-east
+  3,4  creek, bend north-west
+  4,4  creek, bend south-east
+  5,4  creeks crossing
+  6,4  creeks crossing
+  7,4  creek ending in a small pool, open to the north and west
+  8,4  creek with rocks, north-south
+
+Row 5: fords and bridges
+  1,5  ford with stones: gray shallow creek west-east, road north-south
+  2,5  ford: gray shallow creek north-south, road west-east
+  3,5  wooden planks over the crossing of two creeks
+  4,5  wooden planks over the crossing of two creeks
+  5,5  dark covered bridge, north-south, over a creek west-east
+  6,5  stone arch bridge, west-east, over a creek north-south
+  7,5  iron truss bridge, west-east, over a creek north-south
+  8,5  creeks crossing, with rocks
+
+Row 6: railroad
+  1,6  railroad, north-south
+  2,6  railroad, west-east
+  3,6  railroad, bend north-west
+  4,6  railroad, bend south-east
+  5,6  railroad west-east over a road north-south
+  6,6  road, west-east
+  7,6  railroad, bend north-east
+  8,6  railroad ending, open to the west
+
+Row 7: trenches and walls
+  1,7  trench, west-east (used)
+  2,7  trench, north-south
+  3,7  short trench, west-east (used)
+  4,7  trench, corner north-east
+  5,7  stone wall, west-east, for example at Fredericksburg
+  6,7  stone wall, corner south-west
+  7,7  two rows of wooden fence, west-east
+  8,7  abatis, a tangle of sharpened branches
+
+Row 8: camps and ground to hold
+  1,8  camp, ring of tents around a fire
+  2,8  burned black ruin
+  3,8  round earth redoubt, open to the south
+  4,8  short log and earth breastwork, west-east
+  5,8  thick dark woods (summer)
+  6,8  pile of gray boulders, for example Devil's Den
+  7,8  round green hill, seen from above
+  8,8  scattered debris or torn earth
+
+Roads and creeks are a little narrower than in the other sheets. Many tiles have a black line along
+the right or lower edge.

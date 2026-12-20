@@ -1,0 +1,88 @@
+Confederate infantry
+====================
+
+Made with PixelLab. Foot soldiers in gray or butternut brown, facing right. No season.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Row 1: marching and firing
+  1,1  gray, slouch hat, marching, rifle on the shoulder
+  2,1  gray coat and brown trousers, hat, pack, walking
+  3,1  gray, hat, marching, rifle on the shoulder
+  4,1  gray, cap, walking, no rifle
+  5,1  gray, cap, standing, firing
+  6,1  gray, cap, standing, firing
+  7,1  gray, cap, standing, firing
+  8,1  gray, cap, bugler, walking
+
+Row 2: butternut soldiers, firing
+  1,2  butternut, hat, rifle held up
+  2,2  butternut, hat, rifle on the shoulder
+  3,2  butternut, hat, no rifle
+  4,2  butternut, cap, white strap, no rifle
+  5,2  gray, cap, standing, firing
+  6,2  gray, cap, stepping forward, firing
+  7,2  gray, cap, rifle held low
+  8,2  gray, cap, pack, bandaged face, walking
+
+Row 3: marching and kneeling
+  1,3  gray, hat, marching, rifle on the shoulder
+  2,3  gray, cap, pack, marching, rifle on the shoulder
+  3,3  gray, brown hat, marching, rifle on the shoulder
+  4,3  gray, brown hat, loading
+  5,3  gray, cap, kneeling, firing
+  6,3  gray, cap, kneeling, firing
+  7,3  butternut, cap, loading, rifle upright
+  8,3  gray, cap, loading
+
+Row 4: firing and loading
+  1,4  gray, brown hat, standing, firing
+  2,4  butternut, hat, loading, rifle upright
+  3,4  gray, brown hat, kneeling, firing
+  4,4  butternut, hat, holding a rammer or rifle upright
+  5,4  gray, brown hat, kneeling, firing
+  6,4  butternut, hat, kneeling, firing
+  7,4  gray, cap, kneeling, firing
+  8,4  butternut, hat, rifle upright
+
+Row 5: charging
+  1,5  gray, cap, charging, rifle forward
+  2,5  gray, brown hat, pack, rifle held up
+  3,5  gray, cap, pack, charging
+  4,5  gray, cap, pack, charging
+  5,5  gray, cap, pack, charging
+  6,5  butternut, hat, pack, charging
+  7,5  gray, brown hat, pack, charging (used in the game)
+  8,5  butternut, hat, charging
+
+Row 6: officers and flags
+  1,6  officer, cap, sword held low
+  2,6  officer, hat, hand raised
+  3,6  officer, red sash, pistol or sword pointed
+  4,6  officer, red sash, sword, pointing
+  5,6  battle flag bearer, flag flying
+  6,6  battle flag bearer, flag furled
+  7,6  battle flag bearer, flag flying
+  8,6  officer or sergeant, sword raised
+
+Row 7: musicians and standing
+  1,7  drummer
+  2,7  drummer
+  3,7  bugler
+  4,7  bugler
+  5,7  gray, cap, holding something small
+  6,7  butternut, hat, rifle held up
+  7,7  butternut coat, pack, rifle beside him
+  8,7  butternut, hat, rifle beside him
+
+Row 8: standing and wounded
+  1,8  gray, cap, pack, rifle beside him
+  2,8  gray, brown hat, pack, rifle beside him
+  3,8  gray, brown hat, rifle beside him
+  4,8  gray, cap, no rifle
+  5,8  gray, cap, rifle beside him
+  6,8  gray, cap, rifle beside him
+  7,8  wounded, bandaged head, arm in a sling
+  8,8  wounded, bandaged head
+
+A few cells have stray marks at the left edge from the rifle of the figure beside them.

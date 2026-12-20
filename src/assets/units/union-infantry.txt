@@ -1,0 +1,8 @@
+Union infantry
+==============
+
+Made with PixelLab. One figure, 32x32 pixels. No season.
+
+Union foot soldier in dark blue with a rifle, advancing.
+Faces left.
+From art/pixellab/union-infantry-sheet.png, column 7, row 1, mirrored.

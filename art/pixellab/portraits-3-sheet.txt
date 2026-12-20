@@ -1,0 +1,66 @@
+Portraits 3: 16 commanders
+==========================
+
+Made with PixelLab. This is the original sheet. Head and shoulders, facing right, transparent
+background. Union generals wear dark blue, Confederate ones gray unless noted. They are drawn to
+resemble the real men, not copied from photographs.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
+
+Row 1: Union
+  1,1  Oliver O. Howard, Union
+       Looks: wavy brown hair, full brown beard
+       In:    First Bull Run, Chancellorsville, Gettysburg (id: howard)
+  2,1  Horatio Wright, Union
+       Looks: dark brown slouch hat, full dark beard
+       In:    Cold Harbor, Cedar Creek (id: wright)
+  3,1  Gouverneur K. Warren, Union
+       Looks: short black hair, drooping black moustache, anxious
+       In:    The Wilderness, Spotsylvania, Five Forks (id: warren)
+  4,1  James B. McPherson, Union
+       Looks: high forehead, brown hair, neat brown beard
+       In:    Champion Hill, Atlanta (id: mcpherson)
+
+Row 2: Union
+  1,2  John A. Logan, Union
+       Looks: black slouch hat, long black hair, very large black moustache
+       In:    Champion Hill, Atlanta (id: logan)
+  2,2  George A. Custer, Union
+       Looks: wide hat, long reddish blond hair, blond moustache, red neckerchief
+       In:    Cedar Creek, Five Forks (id: custer)
+  3,2  John McClernand, Union
+       Looks: wavy dark hair, bushy dark beard
+       In:    Fort Donelson, Champion Hill (id: mcclernand)
+  4,2  James A. Garfield, Union
+       Looks: dark blue cap, light brown beard, smiling
+       In:    Chickamauga (id: garfield)
+
+Row 3: Confederate
+  1,3  Leonidas Polk, Confederate
+       Looks: white hair and long white side whiskers, clean-shaven chin
+       In:    Shiloh, Perryville, Chickamauga (id: polk)
+  2,3  Jubal Early, Confederate
+       Looks: gray hat with a black feather, long gray beard
+       In:    First Bull Run, Cedar Creek (id: early)
+  3,3  John C. Pemberton, Confederate
+       Looks: wavy dark hair, full dark beard, troubled
+       In:    Champion Hill (id: pemberton)
+  4,3  Ben McCulloch, Confederate
+       Looks: receding dark hair, dark beard, black civilian coat
+       In:    Wilson's Creek (id: mcculloch)
+
+Row 4: Confederate
+  1,4  Joseph E. Johnston, Confederate
+       Looks: bald on top, gray moustache and pointed chin beard
+       In:    First Bull Run (id: johnston)
+  2,4  Gideon Pillow, Confederate
+       Looks: thick gray hair, dark gray whiskers along the jaw
+       In:    Fort Donelson (id: pillow)
+  3,4  Sterling Price, Confederate
+       Looks: thick white hair, white side whiskers, ruddy face
+       In:    Wilson's Creek (id: price)
+  4,4  J. E. B. Stuart, Confederate
+       Looks: gray hat with a large black plume, huge reddish brown beard, laughing
+       In:    First Bull Run, Antietam, Fredericksburg, Chancellorsville (id: stuart)
+
+The game copy differs a little from the original sheet: Logan's skin is less orange.

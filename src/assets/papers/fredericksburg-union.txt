@@ -1,0 +1,11 @@
+Fredericksburg: picture for a Union victory
+===========================================
+
+Shows:  The charge of Humphreys's division. Drawn by Alfred Waud, 1862.
+Battle: Fredericksburg, December 13, 1862
+Used:   in the newspaper after the battle, when the Union side wins
+By:     Alfred R. Waud, 1862, Library of Congress
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:General_Humphrey_charging_Alfred_Waud.jpg
+
+A historical picture, not pixel art. Cropped, reduced and turned gray for the game.

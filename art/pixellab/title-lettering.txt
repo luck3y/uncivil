@@ -1,0 +1,10 @@
+Title lettering: MOST UNCIVIL
+=============================
+
+Made with PixelLab. The name of the game four times, 240 pixels wide, with a dark brown outline.
+Positions are pixel rows from the top.
+
+14-63    cream (used in the game)
+74-123   gold
+133-182  worn cream with dark specks
+191-243  MOST in navy blue, UNCIVIL in brick red, with a cream outline

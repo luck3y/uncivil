@@ -1,0 +1,11 @@
+The Wilderness: picture for a Union victory
+===========================================
+
+Shows:  Wounded men escape from the burning woods. Drawn there by Alfred Waud, 1864.
+Battle: The Wilderness, May 5-6, 1864
+Used:   in the newspaper after the battle, when the Union side wins
+By:     Alfred R. Waud, 1864, Library of Congress
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Wounded_escaping_from_the_burning_woods_of_the_Wilderness_LCCN2004660365.jpg
+
+A historical picture, not pixel art. Cropped, reduced and turned gray for the game.

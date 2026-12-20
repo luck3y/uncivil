@@ -1,0 +1,86 @@
+Confederate cavalry
+===================
+
+Made with PixelLab. Horsemen in gray, facing right. Flags are Confederate battle flags. No season.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Row 1
+  1,1  red-brown horse, hat, saber or carbine held up (used in the game)
+  2,1  red-brown horse, hat
+  3,1  gray horse, hat
+  4,1  red-brown horse, hat
+  5,1  black horse, dark hat, carbine
+  6,1  brown horse, cap, trotting
+  7,1  dark brown horse, cap
+  8,1  white horse, hat
+
+Row 2
+  1,2  black horse, hat
+  2,2  brown horse, cap
+  3,2  black horse, cap
+  4,2  brown horse, cap, trotting
+  5,2  chestnut horse, dark hat
+  6,2  dark gray horse, dark hat
+  7,2  white horse, battle flag
+  8,2  white horse, cap
+
+Row 3
+  1,3  red-brown horse, hat, saber raised
+  2,3  brown horse, cap, saber raised
+  3,3  chestnut horse, hat, carbine
+  4,3  brown horse, battle flag
+  5,3  black horse, cap
+  6,3  chestnut horse, cap, carbine
+  7,3  brown horse, hat, galloping
+  8,3  brown horse, hat, carbine, galloping
+
+Row 4
+  1,4  red-brown horse, hat
+  2,4  black horse, cap, saber raised
+  3,4  gray horse, hat
+  4,4  brown horse, bugler
+  5,4  white horse, carbine, trotting
+  6,4  black horse, battle flag
+  7,4  dark brown horse, trotting
+  8,4  brown horse, battle flag
+
+Row 5
+  1,5  red-brown horse, hat
+  2,5  brown horse, battle flag
+  3,5  brown horse, hat
+  4,5  dark brown horse, hat, carbine
+  5,5  brown horse, hat
+  6,5  brown horse, carbine, galloping
+  7,5  pale gray horse, carbine
+  8,5  white horse, pistol raised
+
+Row 6
+  1,6  chestnut horse, hat
+  2,6  dark brown horse, battle flag, pistol or carbine
+  3,6  dark brown horse, cap
+  4,6  black horse, hat
+  5,6  pale gray horse, hat
+  6,6  black horse, hat, carbine pointed
+  7,6  white horse, carbine raised
+  8,6  dark gray horse, carbine
+
+Row 7
+  1,7  chestnut horse, hat
+  2,7  dark brown horse, saber or carbine on the shoulder
+  3,7  chestnut horse, battle flag
+  4,7  dark brown horse, battle flag
+  5,7  white horse, hat, carbine pointed
+  6,7  chestnut horse, saber raised
+  7,7  chestnut horse, battle flag
+  8,7  black horse, hat
+
+Row 8
+  1,8  chestnut horse, hat
+  2,8  white horse, carbine
+  3,8  chestnut horse, a weapon raised on each side
+  4,8  chestnut horse, hat, carbine
+  5,8  white horse, hat
+  6,8  dark brown horse, hat
+  7,8  pale gray horse, hat
+  8,8  gray-brown horse, hat

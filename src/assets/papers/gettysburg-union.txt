@@ -1,0 +1,11 @@
+Gettysburg: picture for a Union victory
+=======================================
+
+Shows:  The crowd at Gettysburg in November 1863, when Lincoln gave his famous address.
+Battle: Gettysburg, July 1-3, 1863
+Used:   in the newspaper after the battle, when the Union side wins
+By:     Attributed to Mathew Brady, November 1863, National Archives
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Crowd_of_citizens,_soldiers,_and_etc._with_Lincoln_at_Gettysburg._-_NARA_-_529085_-crop.jpg
+
+A historical picture, not pixel art. Cropped, reduced and turned gray for the game.

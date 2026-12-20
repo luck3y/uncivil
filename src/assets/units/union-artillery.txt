@@ -1,0 +1,8 @@
+Union artillery
+===============
+
+Made with PixelLab. One figure, 32x32 pixels. No season.
+
+Union bronze gun on a red-brown carriage with one gunner in blue.
+Faces left.
+From art/pixellab/union-artillery-sheet.png, column 6, row 5, mirrored.

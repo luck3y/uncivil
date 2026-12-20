@@ -1,0 +1,89 @@
+Union infantry
+==============
+
+Made with PixelLab. Foot soldiers in dark blue coats and light blue trousers, facing right. No
+season.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Row 1: marching and attacking
+  1,1  marching with a pack, no rifle
+  2,1  marching with a pack, rifle held low
+  3,1  charging with a pack, rifle forward
+  4,1  marching, rifle on the shoulder
+  5,1  officer pointing
+  6,1  walking in a brown slouch hat, rifle forward
+  7,1  advancing, rifle held across the body (used in the game, mirrored)
+  8,1  advancing with a pack, rifle across the body
+
+Row 2: marching and attacking
+  1,2  marching with a pack, no rifle
+  2,2  charging with a pack, rifle forward
+  3,2  charging, rifle forward
+  4,2  standing, rifle held up
+  5,2  standing, rifle held across the body
+  6,2  brown slouch hat, rifle on the shoulder
+  7,2  standing in a brown slouch hat, no rifle
+  8,2  standing with a pack and a canteen
+
+Row 3: charging, flag, slouch hats
+  1,3  charging with a pack, bayonet level
+  2,3  advancing, rifle held up
+  3,3  standing with a pack, rifle held up
+  4,3  standing with a pack, no rifle
+  5,3  United States flag bearer, marching
+  6,3  standing, rifle held across the body
+  7,3  charging in a brown slouch hat, rifle forward
+  8,3  standing in a brown slouch hat, sword or pistol held low
+
+Row 4: flags, officers, drummer
+  1,4  standing, no rifle
+  2,4  bearer of a blue regimental flag
+  3,4  United States flag bearer, standing
+  4,4  officer with a sword at his side, pointing
+  5,4  officer with a sword, standing
+  6,4  standing, no rifle
+  7,4  drummer with a rifle on his back
+  8,4  standing, rifle on the shoulder
+
+Row 5: standing
+  1,5  standing, white strap, no rifle
+  2,5  long beard, pack, rifle beside him
+  3,5  standing with a pack, no rifle
+  4,5  standing with a pack, light beard, no rifle
+  5,5  officer with a sword at his side, pointing
+  6,5  standing, rifle on the shoulder
+  7,5  pointing back, rifle beside him
+  8,5  standing with a pack, rifle beside him
+
+Row 6: firing and loading
+  1,6  kneeling or crouching, firing
+  2,6  crouching, rifle level
+  3,6  crouching, firing
+  4,6  crouching, rifle level
+  5,6  holding up a red cartridge or signal
+  6,6  standing, rifle across the body
+  7,6  standing, rifle held up
+  8,6  standing with a pack, loading
+
+Row 7: guard, officer, drummer
+  1,7  standing guard, rifle with bayonet upright
+  2,7  standing guard with a pack, rifle upright
+  3,7  kneeling with a pack
+  4,7  standing guard, rifle upright
+  5,7  officer with a sword, holding field glasses
+  6,7  drummer
+  7,7  walking with a pack, no rifle
+  8,7  standing, no rifle
+
+Row 8: others
+  1,8  standing, no rifle
+  2,8  drummer
+  3,8  standing, rifle behind him
+  4,8  standing, rifle across the body
+  5,8  officer or sergeant standing
+  6,8  crouching, rifle held low
+  7,8  bugler
+  8,8  kneeling, no rifle
+
+A few cells have stray marks at the left edge from the rifle of the figure beside them.

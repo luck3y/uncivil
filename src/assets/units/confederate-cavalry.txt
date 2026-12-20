@@ -1,0 +1,8 @@
+Confederate cavalry
+===================
+
+Made with PixelLab. One figure, 32x32 pixels. No season.
+
+Confederate horseman in gray with a hat on a red-brown horse.
+Faces right.
+From art/pixellab/confederate-cavalry-sheet.png, column 1, row 1.

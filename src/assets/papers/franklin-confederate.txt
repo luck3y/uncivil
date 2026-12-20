@@ -1,0 +1,11 @@
+Franklin: picture for a Confederate victory
+===========================================
+
+Shows:  The battlefield from Hood's hill. From Battles and Leaders of the Civil War.
+Battle: Franklin, November 30, 1864
+Used:   in the newspaper after the battle, when the Confederate side wins
+By:     Battles and Leaders of the Civil War, 1880s
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Franklin_battlefield_Battles_and_Leaders.jpg
+
+A historical picture, not pixel art. Cropped, reduced and turned gray for the game.

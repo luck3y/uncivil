@@ -1,0 +1,5 @@
+Title: MOST UNCIVIL
+===================
+
+Made with PixelLab. 240x50 pixels, cream letters with a dark brown outline, shown at three times their size on the main menu.
+The first row of art/pixellab/title-lettering.png, without a few stray dark specks.

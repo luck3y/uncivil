@@ -1,0 +1,31 @@
+Small newspapers: 16 front pages
+================================
+
+Made with PixelLab. The narrator's pictures in dialogs. The names are the ones in
+src/ui/portraits.ts.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is about 86x48 pixels.
+
+Row 1
+  1,1  GAZETTE: portrait of a bearded officer in blue (used, name: officer)
+  2,1  THE CHRONICLE: map of the United States (not used)
+  3,1  WAR EXTRA!: soldiers skirmishing in a green field (used, name: skirmish)
+  4,1  THE DAILY: a dog or deer in a field (not used)
+
+Row 2
+  1,2  THE TIMES: horsemen riding (used, name: horsemen)
+  2,2  UNION NEWS: United States flag (used, name: flag)
+  3,2  WAR EXTRA!: two lines of infantry (used, name: infantry)
+  4,2  THE STAR: steam locomotive (used, name: train)
+
+Row 3
+  1,3  THE GAZETTE: ironclad gunboat (used, name: ironclad)
+  2,3  THE DAILY: cannon (used, name: gun)
+  3,3  THE CHRONICLE: army camp with tents (used, name: camp)
+  4,3  THE EXTRA: portrait of a bearded general in blue (used, name: general)
+
+Row 4
+  1,4  THE TIMES: United States flag, larger (not used)
+  2,4  WAR NEWS!: infantry charging with a flag (used, name: charge)
+  3,4  THE GLOBE: fort (used, name: fort)
+  4,4  THE DAILY: cavalry charging (used, name: cavalry)

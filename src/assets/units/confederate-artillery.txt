@@ -1,0 +1,8 @@
+Confederate artillery
+=====================
+
+Made with PixelLab. One figure, 32x32 pixels. No season.
+
+Confederate bronze gun on a brown carriage with one gunner in gray.
+Faces right.
+From art/pixellab/confederate-artillery-sheet.png, column 3, row 1.

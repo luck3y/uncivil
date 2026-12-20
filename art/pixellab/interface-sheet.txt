@@ -1,0 +1,28 @@
+Interface: panels, buttons and small controls
+=============================================
+
+Made with PixelLab. Positions are left,top to right,bottom in pixels.
+
+Panels
+  10,13 to 62,67      paper with brass corners (used)
+  70,13 to 124,68     paper in a wooden frame
+  132,13 to 185,67    dark walnut with a brass border
+  193,13 to 245,67    aged paper with a double line
+
+Light buttons
+  8,87 to 62,121      cream (used)
+  69,87 to 124,121    cream with a gold border (used when pointed at)
+  131,87 to 186,121   tan, pressed
+  193,87 to 247,121   gray (used when a button cannot be pressed)
+
+Colored buttons
+  8,144 to 62,178     brown (used for Options, Sounds and Music)
+  69,144 to 124,178   navy blue (used for the Union)
+  131,144 to 186,178  brick red (used for the Confederacy)
+  193,144 to 247,178  gold (used for Resume battle)
+
+Small controls
+  22,206 to 47,231    empty checkbox (used)
+  84,206 to 109,231   ticked checkbox (used)
+  149,208 to 169,229  brass knob (used on the sliders)
+  210,206 to 234,231  brass star

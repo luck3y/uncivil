@@ -1,0 +1,51 @@
+Portraits: 16 politicians
+=========================
+
+Made with PixelLab. Head and shoulders in civilian clothes, facing right, transparent background.
+The game does not use them yet. They are drawn to resemble the real people, not copied from
+photographs.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is about 64x64 pixels.
+
+Row 1: Union
+  1,1  Abraham Lincoln, Union: President
+       Looks: tall, gaunt, untidy black hair, black chin beard without a moustache
+  2,1  William H. Seward, Union: Secretary of State
+       Looks: gray hair, clean-shaven, large nose, sly smile
+  3,1  Edwin M. Stanton, Union: Secretary of War from 1862
+       Looks: small spectacles, long dark beard streaked with gray
+  4,1  Salmon P. Chase, Union: Secretary of the Treasury until 1864, then Chief Justice
+       Looks: large bald head, clean-shaven, stern
+
+Row 2: Union
+  1,2  Gideon Welles, Union: Secretary of the Navy
+       Looks: thick gray hair, huge white beard
+  2,2  Andrew Johnson, Union: Senator and military governor of Tennessee, Vice President and then President in 1865
+       Looks: dark gray hair, clean-shaven, deep scowl
+  3,2  Thaddeus Stevens, Union: Congressman from Pennsylvania, leader of the Radical Republicans
+       Looks: brown wig, heavy brows, clean-shaven, grim
+  4,2  Frederick Douglass, Union: abolitionist, writer and speaker, not an officeholder during the war
+       Looks: Black man with a large mane of black and gray hair, beard and moustache
+
+Row 3: Confederate
+  1,3  Jefferson Davis, Confederate: President
+       Looks: thin face, gray hair, small gray chin beard
+  2,3  Alexander H. Stephens, Confederate: Vice President
+       Looks: small, boyish pale face, dark hair, large dark eyes
+  3,3  Judah P. Benjamin, Confederate: Attorney General, Secretary of War, then Secretary of State
+       Looks: round face, curly black hair, short beard along the jaw, smiling
+  4,3  James A. Seddon, Confederate: Secretary of War, 1862 to 1865
+       Looks: black skullcap, long gray hair, gray chin beard, very thin
+
+Row 4: Confederate
+  1,4  Stephen R. Mallory, Confederate: Secretary of the Navy
+       Looks: plump, brown hair, beard along the jaw, smiling
+  2,4  Christopher G. Memminger, Confederate: Secretary of the Treasury until 1864
+       Looks: white hair, clean-shaven, severe
+  3,4  John H. Reagan, Confederate: Postmaster General
+       Looks: black hair, full black beard
+  4,4  Zebulon B. Vance, Confederate: Governor of North Carolina from 1862
+       Looks: long dark brown hair, thick moustache, grinning
+
+The rows are not exactly on the grid. From the top, they cover these pixel rows:
+6-69, 72-131, 133-194, 196-255

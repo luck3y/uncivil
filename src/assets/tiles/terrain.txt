@@ -1,0 +1,91 @@
+Map tiles used by the game
+==========================
+
+Made with PixelLab. Cut from the ground, water, terrain, works and snow sheets in art/pixellab by
+build_terrain.py. Directions are the open ends of a piece, where it joins the next tile: north is
+up, east is right. The game turns these pieces to make the other directions. The number in brackets
+is the one src/ui/mapart.ts uses.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Row 1
+  1,1  [0] grass
+  2,1  [1] grass
+  3,1  [2] grass
+  4,1  [3] grass
+  5,1  [4] grass
+  6,1  [5] grass
+  7,1  [6] grass
+  8,1  [7] grass
+
+Row 2
+  1,2  [8] dirt road, north-south
+  2,2  [9] dirt road, bend south-east
+  3,2  [10] dirt road, junction north-east-south
+  4,2  [11] dirt road, crossing
+  5,2  [12] dirt road, end open to the south
+  6,2  [13] sunken lane, north-south
+  7,2  [14] sunken lane, bend south-east
+  8,2  [15] sunken lane, junction north-east-south
+
+Row 3
+  1,3  [16] sunken lane, crossing
+  2,3  [17] sunken lane, end open to the south
+  3,3  [18] creek, north-south
+  4,3  [19] creek, bend south-east
+  5,3  [20] creek, junction north-east-south
+  6,3  [21] railroad, north-south
+  7,3  [22] railroad, bend south-east
+  8,3  [23] unfinished railroad, bed without rails, north-south (Second Bull Run)
+
+Row 4
+  1,4  [24] wooden bridge, west-east
+  2,4  [25] stone bridge, west-east
+  3,4  [26] low green hill
+  4,4  [27] hill with two peaks
+  5,4  [28] thick broadleaf woods (summer)
+  6,4  [29] mixed woods (summer)
+  7,4  [30] pines (all year)
+  8,4  [31] autumn trees (autumn)
+
+Row 5
+  1,5  [32] bare trees (winter without snow)
+  2,5  [33] log farmhouse
+  3,5  [34] red barn
+  4,5  [35] town buildings with shops
+  5,5  [36] two small wooden houses
+  6,5  [37] church
+  7,5  [38] courthouse, the place to be taken
+  8,5  [39] trench, west-east
+
+Row 6
+  1,6  [40] short trench
+  2,6  [41] snowy ground (winter)
+  3,6  [42] snowy ground (winter)
+  4,6  [43] snowy ground (winter)
+  5,6  [44] snowy ground (winter)
+  6,6  [45] pines under snow (winter)
+  7,6  [46] pines under snow (winter)
+  8,6  [47] pines under snow (winter)
+
+Row 7
+  1,7  [48] bare trees in snow (winter)
+  2,7  [49] bare trees in snow (winter)
+  3,7  [50] bare trees in snow (winter)
+  4,7  [51] small hill with snow (winter)
+  5,7  [52] small hill with snow (winter)
+  6,7  [53] rocky hill with snow (winter)
+  7,7  [54] log cabin under snow (winter)
+  8,7  [55] log cabin with a chimney under snow (winter)
+
+Row 8
+  1,8  [56] red barn under snow (winter)
+  2,8  [57] brick house under snow (winter)
+  3,8  [58] shop under snow (winter)
+  4,8  [59] church under snow (winter)
+  5,8  [60] courthouse under snow, the place to be taken (winter)
+  6,8  [61] trench in snow, west-east (winter)
+  7,8  [62] short trench in snow (winter)
+  8,8  [63] snowy ground without marks (winter)
+
+The snow tiles are for Fort Donelson.

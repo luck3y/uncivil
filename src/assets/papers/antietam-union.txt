@@ -1,0 +1,11 @@
+Antietam: picture for a Union victory
+=====================================
+
+Shows:  The charge across the Burnside Bridge, sketched by Edwin Forbes, 1862.
+Battle: Antietam, September 17, 1862
+Used:   in the newspaper after the battle, when the Union side wins
+By:     Edwin Forbes, 1862; restored by Adam Cuerden
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Edwin_Forbes_-_The_Charge_across_the_Burnside_Bridge.jpg
+
+A historical picture, not pixel art. Cropped, reduced and turned gray for the game.

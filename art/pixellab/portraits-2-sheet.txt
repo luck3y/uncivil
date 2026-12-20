@@ -1,0 +1,67 @@
+Portraits 2: 16 commanders
+==========================
+
+Made with PixelLab. This is the original sheet. Head and shoulders, facing right, transparent
+background. Union generals wear dark blue, Confederate ones gray unless noted. They are drawn to
+resemble the real men, not copied from photographs.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
+
+Row 1: Union
+  1,1  Ambrose Burnside, Union
+       Looks: bald, huge dark side whiskers joined to the moustache
+       In:    First Bull Run, Antietam, Fredericksburg (id: burnside)
+  2,1  Fitz John Porter, Union
+       Looks: dark hair, full dark beard
+       In:    Gaines's Mill, Second Bull Run (id: porter)
+  3,1  William Rosecrans, Union
+       Looks: reddish brown hair and short beard, big smile
+       In:    Stones River, Chickamauga (id: rosecrans)
+  4,1  Robert Anderson, Union
+       Looks: gray swept-back hair, clean-shaven, elderly
+       In:    Fort Sumter (id: anderson)
+
+Row 2: Union
+  1,2  Darius Couch, Union
+       Looks: receding brown hair, short brown beard, worried
+       In:    Fredericksburg, Chancellorsville (id: couch)
+  2,2  George B. McClellan, Union
+       Looks: dark blue cap, round face, small moustache and chin tuft
+       In:    Gaines's Mill, Antietam (id: mcclellan)
+  3,2  John Pope, Union
+       Looks: black hair and very large black beard
+       In:    Second Bull Run (id: pope)
+  4,2  Don Carlos Buell, Union
+       Looks: gray hair, short gray beard, stern
+       In:    Shiloh, Perryville (id: buell)
+
+Row 3: Confederate
+  1,3  A. P. Hill, Confederate
+       Looks: black hat, long red hair and red beard
+       In:    Gaines's Mill, Second Bull Run, Antietam, Gettysburg, The Wilderness (id: aphill)
+  2,3  John C. Breckinridge, Confederate
+       Looks: receding dark hair, very long black moustache
+       In:    Shiloh, Stones River, Chickamauga, Chattanooga, Cold Harbor (id: breckinridge)
+  3,3  Patrick Cleburne, Confederate
+       Looks: gray cap, brown moustache and chin beard
+       In:    Shiloh, Perryville, Chickamauga, Chattanooga, Atlanta, Franklin (id: cleburne)
+  4,3  John B. Gordon, Confederate
+       Looks: black hair, black moustache and pointed beard, fierce
+       In:    The Wilderness, Spotsylvania, Cedar Creek (id: gordon)
+
+Row 4: Confederate
+  1,4  George Pickett, Confederate
+       Looks: long black curls, black moustache and chin tuft
+       In:    Gettysburg, Five Forks (id: pickett)
+  2,4  Richard Ewell, Confederate
+       Looks: bald, wide staring eyes, brown beard and moustache
+       In:    Gettysburg, The Wilderness, Spotsylvania (id: ewell)
+  3,4  Simon B. Buckner, Confederate
+       Looks: wavy brown hair, curled moustache and chin beard
+       In:    Fort Donelson (id: buckner)
+  4,4  Nathan Bedford Forrest, Confederate
+       Looks: swept-back dark gray hair, gray chin beard, hard stare
+       In:    Fort Donelson, Shiloh, Chickamauga, Franklin (id: forrest)
+
+The game copy differs a little from the original sheet: Buell and Forrest have warmer skin. Anderson
+is Robert Anderson, who held Fort Sumter.

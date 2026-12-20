@@ -1,0 +1,12 @@
+Title background: the landscape behind the menus
+================================================
+
+Made with PixelLab. One picture, 344x192 pixels. The sky is transparent, apart from a few clouds.
+Season: late summer or early autumn.
+
+Left:   large oak, with a bronze cannon on its carriage in front of it
+Middle: dirt road winding from the lower right to the far fields, pines and broadleaf trees
+Right:  zigzag rail fence, white farmhouse with trees, wooded hills behind
+Front:  dark bushes along the lower edge
+
+No people and no flags. The game uses src/assets/menu/backdrop.png, which adds the sky.

@@ -1,0 +1,11 @@
+Chancellorsville: picture for a Confederate victory
+===================================================
+
+Shows:  Stonewall Jackson, photographed a week before the battle.
+Battle: Chancellorsville, May 2-3, 1863
+Used:   in the newspaper after the battle, when the Confederate side wins
+By:     Unknown photographer, April 26, 1863
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Stonewall_Jackson.jpg
+
+A historical picture, not pixel art. Cropped, reduced and turned gray for the game.

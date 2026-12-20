@@ -1,0 +1,11 @@
+Atlanta: picture for a Union victory
+====================================
+
+Shows:  The spot where General McPherson was killed. Photograph, 1864.
+Battle: Atlanta, July 22, 1864
+Used:   in the newspaper after the battle, when the Union side wins
+By:     Mathew Brady collection, 1864, National Archives
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Battlefield_of_Atlanta,_1864,_July_22,_where_Gen._McPherson_was_killed_-_NARA_-_528859.jpg
+
+A historical picture, not pixel art. Cropped, reduced and turned gray for the game.

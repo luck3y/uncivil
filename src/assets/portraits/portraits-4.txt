@@ -1,0 +1,67 @@
+Portraits 4: 16 commanders
+==========================
+
+Made with PixelLab. This is the copy used by the game. Head and shoulders, facing right, transparent
+background. Union generals wear dark blue, Confederate ones gray unless noted. They are drawn to
+resemble the real men, not copied from photographs.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
+
+Row 1: Union
+  1,1  Alexander McCook, Union
+       Looks: round face, curly dark brown hair, clean-shaven, grinning
+       In:    Perryville, Stones River (id: mccook)
+  2,1  Daniel Sickles, Union
+       Looks: receding dark hair, big dark moustache, small chin tuft
+       In:    Chancellorsville, Gettysburg (id: sickles)
+  3,1  Lew Wallace, Union
+       Looks: black hair, long pointed black beard
+       In:    Fort Donelson, Shiloh (id: lewwallace)
+  4,1  Franz Sigel, Union
+       Looks: dark swept-back hair, small round spectacles, moustache and chin beard
+       In:    Wilson's Creek, Second Bull Run (id: sigel)
+
+Row 2: Union
+  1,2  Nathaniel Lyon, Union
+       Looks: untidy sandy red hair and beard, fierce
+       In:    Wilson's Creek (id: lyon)
+  2,2  Edwin Sumner, Union
+       Looks: short white hair and beard, stern
+       In:    Antietam (id: sumner)
+  3,2  Thomas Francis Meagher, Union
+       Looks: dark blue cap with a green sprig, brown moustache, smiling
+       In:    Gaines's Mill, Antietam, Fredericksburg (id: meagher)
+  4,2  Joshua Chamberlain, Union
+       Looks: gray-brown hair, very long light brown moustache
+       In:    Gettysburg, Five Forks (id: chamberlain)
+
+Row 3: Confederate
+  1,3  Albert Sidney Johnston, Confederate
+       Looks: wavy dark gray hair, sweeping dark moustache
+       In:    Shiloh (id: asjohnston)
+  2,3  Richard H. Anderson, Confederate
+       Looks: receding brown hair, long full brown beard
+       In:    Spotsylvania, Cold Harbor (id: rhanderson)
+  3,3  Alexander P. Stewart, Confederate
+       Looks: neat gray hair, short gray beard
+       In:    Franklin, Nashville (id: apstewart)
+  4,3  Fitzhugh Lee, Confederate
+       Looks: gray slouch hat, enormous bushy brown beard, laughing with closed eyes
+       In:    Five Forks (id: fitzlee)
+
+Row 4: Confederate
+  1,4  William Loring, Confederate
+       Looks: gray cap, dark moustache and pointed chin beard
+       In:    Champion Hill (id: loring)
+  2,4  Stephen D. Lee, Confederate
+       Looks: short black hair, short full black beard
+       In:    Nashville (id: sdlee)
+  3,4  John B. Floyd, Confederate
+       Looks: heavy face, untidy dark gray hair, clean-shaven, nervous
+       In:    Fort Donelson (id: floyd)
+  4,4  John Bowen, Confederate
+       Looks: dark brown hair, moustache and long narrow chin beard
+       In:    Champion Hill (id: bowen)
+
+The original sheet shows Stephen D. Lee with dark brown skin by mistake. He was white, and the game
+copy corrects it.

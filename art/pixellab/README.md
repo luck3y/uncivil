@@ -5,7 +5,11 @@ The full sheets that the soldiers in the game are cut from. The game's author ge
 [terms of service](https://www.pixellab.ai/termsofservice) leave the ownership with the person who
 made them. They are kept here as a source of more figures, and are not part of the game itself.
 
-Each sheet is 256x256 pixels: 8 columns and 8 rows of 32x32 figures on a transparent background.
+Every image here and in `src/assets` has a text file of the same name beside it. It says who or what is in
+each position, with the side, the season and whether the game uses it. Search those files to find a person or a
+tile, and add one with every new image.
+
+Each sheet of soldiers is 256x256 pixels: 8 columns and 8 rows of 32x32 figures on a transparent background.
 A few pictures in the Union artillery sheet, such as the wagons, are wider than one cell.
 
 | Sheet | Figure in the game (column, row, from 1) |
@@ -61,6 +65,10 @@ Polk, Early, Pemberton, McCulloch; Joseph E. Johnston, Pillow, Price, Stuart.
 
 `portraits-4-sheet.png` has 16 more: McCook, Sickles, Lew Wallace, Sigel; Lyon, Sumner, Meagher, Chamberlain;
 Albert Sidney Johnston, Richard H. Anderson, A. P. Stewart, Fitzhugh Lee; Loring, Stephen D. Lee, Floyd, Bowen.
+
+`portraits-politicians-sheet.png` has 16 politicians, not used yet: Lincoln, Seward, Stanton, Chase; Welles, Andrew
+Johnson, Thaddeus Stevens, Frederick Douglass; Jefferson Davis, Alexander Stephens, Benjamin, Seddon; Mallory,
+Memminger, Reagan, Vance.
 
 `build_terrain.py` cuts the map tiles in `src/assets/tiles/terrain.png` out of the ground, water, terrain, works and snow sheets and mends
 their edges. It needs Python with Pillow.

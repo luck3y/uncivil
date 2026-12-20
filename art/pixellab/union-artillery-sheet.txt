@@ -1,0 +1,87 @@
+Union artillery
+===============
+
+Made with PixelLab. Guns on red-brown carriages, gunners in blue, wagons and horses, facing right
+unless noted. No season. A few pictures, such as the wagons, run over into the next cell.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Row 1: gunners
+  1,1  gunner holding two rammers
+  2,1  gunner carrying an ammunition box
+  3,1  gunner with a box and a round
+  4,1  gunner pointing
+  5,1  officer with field glasses
+  6,1  United States flag bearer
+  7,1  gunner saluting
+  8,1  gunner kneeling
+
+Row 2: guns alone
+  1,2  bronze gun
+  2,2  bronze gun with cannonballs
+  3,2  bronze gun with cannonballs
+  4,2  iron gun with cannonballs
+  5,2  iron gun
+  6,2  iron gun with cannonballs
+  7,2  iron gun with an open ammunition box
+  8,2  iron gun
+
+Row 3: guns with gunners
+  1,3  bronze gun
+  2,3  bronze gun, gunner in front
+  3,3  iron gun
+  4,3  bronze gun, gunner behind it
+  5,3  bronze gun, two gunners
+  6,3  iron gun, gunner behind it
+  7,3  iron gun, gunner aiming
+  8,3  iron gun, gunner, cannonball on the ground
+
+Row 4: firing
+  1,4  gunner pulling the firing cord
+  2,4  bronze gun with the firing cord
+  3,4  bronze gun
+  4,4  bronze gun firing
+  5,4  bronze gun, hot muzzle
+  6,4  iron gun, with sparks at the left
+  7,4  iron gun firing
+  8,4  iron gun, ball leaving the muzzle
+
+Row 5: guns with gunners
+  1,5  two gunners
+  2,5  bronze gun, gunner behind it
+  3,5  gunner with a long rammer
+  4,5  bronze gun, gunner and upright rammer
+  5,5  gunner pointing to the left
+  6,5  bronze gun, gunner behind it (used in the game, mirrored)
+  7,5  bronze gun, gunner with a hand to his head
+  8,5  iron gun
+
+Row 6: ammunition wagons
+  1,6  closed ammunition chest on wheels
+  2,6  wagon with cannonballs, gunner beside it
+  3,6  closed ammunition chest on wheels
+  4,6  wagon with a driver sitting on it
+  5,6  closed ammunition chest on wheels
+  6,6  long wooden wagon
+  7,6  wagon with a driver sitting on it
+  8,6  wagon with a gunner beside it
+
+Row 7: horses and wagons
+  1,7  brown horse in harness, facing left
+  2,7  brown horse in harness
+  3,7  wooden wagon
+  4,7  brown horse with a gunner
+  5,7  dark brown horse, facing left
+  6,7  wagon with two gunners
+  7,7  gray wagon
+  8,7  brown horse in harness
+
+Row 8: others
+  1,8  officer with a sword
+  2,8  signalman with a small United States flag
+  3,8  pile of cannonballs
+  4,8  gunner kneeling by cannonballs
+  5,8  gunner kneeling by a barrel or box, with a ball
+  6,8  bronze gun, two gunners
+  7,8  bronze gun with an upright rammer
+  8,8  bronze gun, two gunners
