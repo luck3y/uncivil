@@ -125,6 +125,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'antietam-confederate', caption: 'Lincoln visits McClellan at Antietam, two weeks after the battle. Photograph by Alexander Gardner.' },
     },
   },
+  'fredericksburg-1862': {
+    place: 'Fredericksburg, Virginia',
+    wikipedia: wiki('Battle_of_Fredericksburg'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: "LEE'S HILLS ARE TAKEN!",
+        deck: 'Burnside breaks through at Fredericksburg.',
+        text: "Few of the men who looked up at those hills this morning expected to stand on them tonight. General Burnside sent brigade after brigade over open fields, under more guns than anybody could count, and one of them at last got to the top.\n\nGeneral Lee's line is cut in two, and his army is on the road to Richmond. The president, who has had little good news this year, read the telegram three times.",
+      },
+      confederate: {
+        headline: 'BURNSIDE THROWN BACK!',
+        deck: 'Fourteen attacks, and not one reaches the stone wall.',
+        text: "From noon until dark they came out of the town, in perfect lines, with their flags flying, and were shot down in front of the stone wall below Marye's Heights. Our own men cheered their courage.\n\nIn the south the enemy found a gap in General Jackson's line, and for half an hour things looked bad. Then Early's men came through the woods. The Union army is back where it started, and the river is cold and wide.",
+      },
+    },
+    history: {
+      headline: 'BUTCHERY AT THE STONE WALL',
+      deck: 'One of the most one-sided battles of the war.',
+      text: "Meade's division broke into Jackson's line in the south, but nobody was sent to help it, and it was driven out again. In the north, seven divisions attacked the stone wall at Marye's Heights, one brigade after the other. No Union soldier reached it.\n\nThousands of wounded lay on the field through a freezing night. Burnside took his army back over the river two days later, and lost his command in January. \"If there is a worse place than hell, I am in it,\" said Lincoln.",
+      losses: 'Killed, wounded and missing: Union about 12,700, Confederate about 5,400.',
+    },
+    pictures: {
+      union: { file: 'fredericksburg-union', caption: "The charge of Humphreys's division. Drawn by Alfred Waud, 1862." },
+      confederate: { file: 'fredericksburg-confederate', caption: 'General James Longstreet. Photograph, 1862.' },
+    },
+  },
   'chancellorsville-1863': {
     place: 'Chancellorsville, Virginia',
     wikipedia: wiki('Battle_of_Chancellorsville'),

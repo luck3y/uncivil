@@ -10,6 +10,7 @@ import { CHANCELLORSVILLE } from './chancellorsville';
 import { CHATTANOOGA } from './chattanooga';
 import { CHICKAMAUGA } from './chickamauga';
 import { FIVE_FORKS } from './fiveforks';
+import { FREDERICKSBURG } from './fredericksburg';
 import { GETTYSBURG } from './gettysburg';
 import { SHILOH } from './shiloh';
 import { SUMTER } from './sumter';
@@ -18,7 +19,7 @@ import { WILDERNESS } from './wilderness';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, CHANCELLORSVILLE, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, FREDERICKSBURG, CHANCELLORSVILLE, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -44,6 +45,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "In the East, McClellan's march on Richmond has failed, and the army has been beaten again at Bull Run. Now Lee has crossed the Potomac into Maryland. But a lost copy of his orders has been found wrapped around three cigars, and for once the Union knows where he is.",
     confederate:
       'In the East, Lee has driven McClellan from the gates of Richmond and won again at Bull Run. Now he has taken the war into Maryland. A victory on Northern soil might bring Britain and France to your side. But the army is tired, hungry and scattered, and McClellan is moving faster than he should.',
+  },
+  [FREDERICKSBURG.id]: {
+    union:
+      "After Antietam, Lincoln promised freedom to the slaves of the rebel states, from New Year's Day. He has also lost patience with McClellan, and given the army to Ambrose Burnside, who told him twice that he was not the man for it. Burnside marched quickly to the Rappahannock. Then he waited seventeen days for his bridges, and Lee used every one of them.",
+    confederate:
+      "Lee's army has rested since Antietam, and it is bigger than it ever was. Lincoln has promised to free the slaves on New Year's Day, and has sent a new general to win him a battle first. Burnside is coming straight at you over the Rappahannock, and Lee can hardly believe his luck: he has had weeks to choose the hills on which to wait.",
   },
   [CHANCELLORSVILLE.id]: {
     union:

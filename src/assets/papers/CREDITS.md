@@ -21,6 +21,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `chickamauga-union.jpg` | Brady-Handy collection, about 1855-1865 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:George_Henry_Thomas_-_Brady-Handy.jpg>) |
 | `fiveforks-confederate.jpg` | Unknown photographer, undated | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:GeorgePickett.jpeg>) |
 | `fiveforks-union.jpg` | Brady and Handy, about 1855-1865 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Philip_Sheridan_01009a_restored.jpg>) |
+| `fredericksburg-confederate.jpg` | E. & H. T. Anthony, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:James_Longstreet_crop.png>) |
+| `fredericksburg-union.jpg` | Alfred R. Waud, 1862, Library of Congress | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:General_Humphrey_charging_Alfred_Waud.jpg>) |
 | `gettysburg-confederate.jpg` | Timothy H. O'Sullivan, July 1863; restored by Adam Cuerden | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Alfred_Waud_by_Timothy_H._O%27Sullivan.jpg>) |
 | `gettysburg-union.jpg` | Attributed to Mathew Brady, November 1863, National Archives | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Crowd_of_citizens,_soldiers,_and_etc._with_Lincoln_at_Gettysburg._-_NARA_-_529085_-crop.jpg>) |
 | `shiloh-confederate.jpg` | Wood engraving, 1862, Library of Congress | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:The_battle_of_Pittsburg_Landing_-_Retreat_of_Dressel%27s_battery,_Capt._Timony,_centre_of_national_position,_Sunday_morning,_April_6_LCCN2002736809.jpg>) |

@@ -84,6 +84,7 @@ const LOOKS: Record<string, Look> = {
   wright: { face: 'round', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'calm' },
   emory: { face: 'gaunt', hair: GREY, style: 'receding', beard: 'sideburns', moustache: 'thick', brow: 'stern', lined: true },
   hayes: { face: 'round', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'calm' },
+  franklin: { face: 'round', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'worried' },
   // Confederate
   beauregard: { hair: BLACK_HAIR, beard: 'goatee', moustache: 'curled', hat: 'kepi', brow: 'calm' },
   johnston: { hair: GREY, style: 'bald', beard: 'goatee', moustache: 'thick', brow: 'calm', lined: true },

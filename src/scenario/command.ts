@@ -119,6 +119,44 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 4, y: 11 } }),
   ],
 
+  'fredericksburg-1862': [
+    army('Army of the Potomac', 'Burnside', 'u_hunt', [
+      corps('II Corps', 'Couch', 'u_hazard', [
+        div('1st Division', 'Hancock', 'u_caldwell u_meagher u_zook'),
+        div('2nd Division', 'Howard', 'u_sully u_owen u_hall'),
+        div('3rd Division', 'French', 'u_kimball u_palmer u_andrews'),
+      ]),
+      corps('IX Corps', 'Willcox', 'u_hawkins', [div('2nd Division', 'Sturgis', 'u_nagle u_ferrero')]),
+      corps('Center Grand Division', 'Hooker', '', [
+        div('1st Division, III Corps', 'Birney', 'u_robinson u_ward u_berry'),
+        div('1st Division, V Corps', 'Griffin', 'u_barnes u_sweitzer u_stockton'),
+        div('3rd Division, V Corps', 'Humphreys', 'u_tyler u_allabach'),
+      ]),
+      corps('Left Grand Division', 'Franklin', 'u_torbert u_cake u_bayard', [
+        corps('I Corps', 'Reynolds', 'u_wainwright', [
+          div('1st Division', 'Doubleday', 'u_phelps u_meredith'),
+          div('2nd Division', 'Gibbon', 'u_root u_lyle u_taylor'),
+          div('3rd Division', 'Meade', 'u_sinclair u_magilton u_cfjackson'),
+        ]),
+      ]),
+    ], { at: 'away' }),
+    army('Army of Northern Virginia', 'R. E. Lee', '', [
+      corps('First Corps', 'Longstreet', 'c_walton c_alexander', [
+        div("McLaws's Division", 'McLaws', 'c_cobb c_kershaw c_barksdale c_semmes'),
+        div("Ransom's Division", 'Ransom', 'c_ransom c_cooke'),
+        div("R. H. Anderson's Division", 'R. H. Anderson', 'c_wilcox c_mahone'),
+        div("Pickett's Division", 'Pickett', 'c_kemper c_jenkins'),
+        div("Hood's Division", 'Hood', 'c_law c_robertson c_gtanderson'),
+      ]),
+      corps('Second Corps', 'Jackson', '', [
+        div('Light Division', 'A. P. Hill', 'c_pender c_lane c_archer c_gregg c_brock c_thomas c_rlwalker'),
+        div("Ewell's Division", 'Early', 'c_atkinson c_hoke c_jwalker'),
+        div("Jackson's Division", 'Taliaferro', 'c_paxton'),
+      ]),
+      corps('Cavalry', 'Stuart', 'c_fitzlee c_pelham'),
+    ], { at: { x: 5, y: 6 } }),
+  ],
+
   'chancellorsville-1863': [
     army('Army of the Potomac', 'Hooker', '', [
       corps('I Corps', 'Reynolds', '', [div('1st Division', 'Wadsworth', 'u_meredith'), div('2nd Division', 'Robinson', 'u_root')], { at: 'away' }),
