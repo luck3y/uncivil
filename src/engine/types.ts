@@ -154,6 +154,8 @@ export interface Scenario {
   /** The side named here wins when this many full turns have passed without a decision. */
   turnLimit: number;
   turnLimitWinner: Side;
+  /** Sides that cannot be routed while they still have reinforcements on the way. */
+  noRoutWhileWaiting?: Side[];
   /** A side routs (loses) when its remaining strength falls below this fraction of what it has fielded. */
   routThreshold: Record<Side, number>;
   /** What the water is called here, e.g. { river: 'Owl Creek' }. */

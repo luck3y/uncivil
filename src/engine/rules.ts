@@ -450,6 +450,11 @@ function pendingReinforcements(state: GameState, side: Side): boolean {
   );
 }
 
+/** Whether a side can be routed yet; some armies cannot before all of their men are up. */
+export function canRout(state: GameState, side: Side): boolean {
+  return !(state.scenario.noRoutWhileWaiting?.includes(side) && pendingReinforcements(state, side));
+}
+
 export function checkVictory(state: GameState): void {
   if (state.result) return;
   const sc = state.scenario;
@@ -469,7 +474,7 @@ export function checkVictory(state: GameState): void {
       };
       return;
     }
-    if (left < sc.routThreshold[side] * state.fielded[side]) {
+    if (canRout(state, side) && left < sc.routThreshold[side] * state.fielded[side]) {
       state.result = {
         winner: otherSide(side),
         reason: 'rout',

@@ -5,7 +5,7 @@
 // North is up: the fight starts on the ridges west of the town, and the Union
 // army then falls back to the high ground south of it, in the shape of a fish
 // hook from Culp's Hill around Cemetery Hill and down to the Round Tops. Three
-// days are squeezed into 14 turns. Rock Creek and the cavalry fight to the
+// days are squeezed into 17 turns. Rock Creek and the cavalry fight to the
 // east are left out.
 //
 // Dialog is dramatized. Reynolds's last order, Hood's protest, Armistead's
@@ -68,9 +68,10 @@ export const GETTYSBURG: Scenario = {
     { text: 'Chambersburg Pike', x: 2, y: 4 },
   ],
   firstSide: 'confederate',
-  turnLimit: 14,
+  turnLimit: 17,
   turnLimitWinner: 'union',
-  routThreshold: { union: 0.24, confederate: 0.17 },
+  noRoutWhileWaiting: ['union'],
+  routThreshold: { union: 0.23, confederate: 0.17 },
   objectives: [{ id: 'cemetery-hill', name: 'Cemetery Hill', x: 12, y: 7, owner: 'union', capturedBy: 'confederate' }],
 
   units: [
@@ -80,9 +81,9 @@ export const GETTYSBURG: Scenario = {
     { id: 'u_calef', side: 'union', type: 'artillery', name: "Calef's Battery", leader: '1st Lt. John Calef', x: 6, y: 4, hp: 70, order: { kind: 'hold', radius: 2 } },
 
     // ---- Confederate: Heth's division, A. P. Hill's corps ----
-    { id: 'c_archer', side: 'confederate', type: 'infantry', name: "Archer's Brigade", leader: 'Brig. Gen. James Archer', x: 1, y: 5, hp: 80 },
-    { id: 'c_davis', side: 'confederate', type: 'infantry', name: "Davis's Brigade", leader: 'Brig. Gen. Joseph Davis', x: 1, y: 3 },
-    { id: 'c_pegram', side: 'confederate', type: 'artillery', name: "Pegram's Battalion", leader: 'Maj. William Pegram', x: 1, y: 4 },
+    { id: 'c_archer', side: 'confederate', type: 'infantry', name: "Archer's Brigade", leader: 'Brig. Gen. James Archer', x: 1, y: 5, hp: 75 },
+    { id: 'c_davis', side: 'confederate', type: 'infantry', name: "Davis's Brigade", leader: 'Brig. Gen. Joseph Davis', x: 1, y: 3, hp: 94 },
+    { id: 'c_pegram', side: 'confederate', type: 'artillery', name: "Pegram's Battalion", leader: 'Maj. William Pegram', x: 1, y: 4, hp: 94 },
   ],
 
   reinforcements: [
@@ -128,51 +129,51 @@ export const GETTYSBURG: Scenario = {
     {
       turn: 2, side: 'confederate',
       units: [
-        { id: 'c_pettigrew', side: 'confederate', type: 'infantry', name: "Pettigrew's Brigade", leader: 'Brig. Gen. J. Johnston Pettigrew', x: 0, y: 4 },
-        { id: 'c_brock', side: 'confederate', type: 'infantry', name: "Brockenbrough's Brigade", leader: 'Col. John Brockenbrough', x: 0, y: 3, hp: 70 },
+        { id: 'c_pettigrew', side: 'confederate', type: 'infantry', name: "Pettigrew's Brigade", leader: 'Brig. Gen. J. Johnston Pettigrew', x: 0, y: 4, hp: 94 },
+        { id: 'c_brock', side: 'confederate', type: 'infantry', name: "Brockenbrough's Brigade", leader: 'Col. John Brockenbrough', x: 0, y: 3, hp: 66 },
       ],
     },
     {
       turn: 3, side: 'confederate',
       units: [
-        { id: 'c_perrin', side: 'confederate', type: 'infantry', name: "Perrin's South Carolinians", leader: 'Col. Abner Perrin', x: 0, y: 5 },
-        { id: 'c_scales', side: 'confederate', type: 'infantry', name: "Scales's Brigade", leader: 'Brig. Gen. Alfred Scales', x: 0, y: 3, hp: 90 },
-        { id: 'c_daniel', side: 'confederate', type: 'infantry', name: "Daniel's Brigade", leader: 'Brig. Gen. Junius Daniel', x: 6, y: 0 },
-        { id: 'c_iverson', side: 'confederate', type: 'infantry', name: "Iverson's Brigade", leader: 'Brig. Gen. Alfred Iverson', x: 7, y: 0, hp: 90 },
-        { id: 'c_doles', side: 'confederate', type: 'infantry', name: "Doles's Georgians", leader: 'Brig. Gen. George Doles', x: 11, y: 0, hp: 90 },
-        { id: 'c_carter', side: 'confederate', type: 'artillery', name: "Carter's Battalion", leader: 'Lt. Col. Thomas Carter', x: 8, y: 0 },
+        { id: 'c_perrin', side: 'confederate', type: 'infantry', name: "Perrin's South Carolinians", leader: 'Col. Abner Perrin', x: 0, y: 5, hp: 94 },
+        { id: 'c_scales', side: 'confederate', type: 'infantry', name: "Scales's Brigade", leader: 'Brig. Gen. Alfred Scales', x: 0, y: 3, hp: 85 },
+        { id: 'c_daniel', side: 'confederate', type: 'infantry', name: "Daniel's Brigade", leader: 'Brig. Gen. Junius Daniel', x: 6, y: 0, hp: 94 },
+        { id: 'c_iverson', side: 'confederate', type: 'infantry', name: "Iverson's Brigade", leader: 'Brig. Gen. Alfred Iverson', x: 7, y: 0, hp: 85 },
+        { id: 'c_doles', side: 'confederate', type: 'infantry', name: "Doles's Georgians", leader: 'Brig. Gen. George Doles', x: 11, y: 0, hp: 85 },
+        { id: 'c_carter', side: 'confederate', type: 'artillery', name: "Carter's Battalion", leader: 'Lt. Col. Thomas Carter', x: 8, y: 0, hp: 94 },
       ],
     },
     {
       turn: 4, side: 'confederate',
       units: [
-        { id: 'c_gordon', side: 'confederate', type: 'infantry', name: "Gordon's Georgians", leader: 'Brig. Gen. John B. Gordon', x: 15, y: 0 },
-        { id: 'c_hays', side: 'confederate', type: 'infantry', name: 'Louisiana Tigers (Hays)', leader: 'Brig. Gen. Harry Hays', x: 16, y: 0, hp: 90 },
-        { id: 'c_avery', side: 'confederate', type: 'infantry', name: "Hoke's Brigade (Avery)", leader: 'Col. Isaac Avery', x: 17, y: 0, hp: 90 },
+        { id: 'c_gordon', side: 'confederate', type: 'infantry', name: "Gordon's Georgians", leader: 'Brig. Gen. John B. Gordon', x: 15, y: 0, hp: 94 },
+        { id: 'c_hays', side: 'confederate', type: 'infantry', name: 'Louisiana Tigers (Hays)', leader: 'Brig. Gen. Harry Hays', x: 16, y: 0, hp: 85 },
+        { id: 'c_avery', side: 'confederate', type: 'infantry', name: "Hoke's Brigade (Avery)", leader: 'Col. Isaac Avery', x: 17, y: 0, hp: 85 },
       ],
     },
     {
       turn: 7, side: 'confederate',
       units: [
-        { id: 'c_law', side: 'confederate', type: 'infantry', name: "Law's Alabamians", leader: 'Brig. Gen. Evander Law', x: 4, y: 13 },
-        { id: 'c_robertson', side: 'confederate', type: 'infantry', name: 'Texas Brigade (Robertson)', leader: 'Brig. Gen. Jerome Robertson', x: 4, y: 12 },
-        { id: 'c_benning', side: 'confederate', type: 'infantry', name: "Benning's Georgians", leader: 'Brig. Gen. Henry Benning', x: 3, y: 12, hp: 90 },
-        { id: 'c_kershaw', side: 'confederate', type: 'infantry', name: "Kershaw's Brigade", leader: 'Brig. Gen. Joseph Kershaw', x: 4, y: 11 },
-        { id: 'c_barksdale', side: 'confederate', type: 'infantry', name: "Barksdale's Mississippians", leader: 'Brig. Gen. William Barksdale', x: 4, y: 10 },
-        { id: 'c_wilcox', side: 'confederate', type: 'infantry', name: "Wilcox's Brigade", leader: 'Brig. Gen. Cadmus Wilcox', x: 5, y: 8 },
-        { id: 'c_wright', side: 'confederate', type: 'infantry', name: "Wright's Georgians", leader: 'Brig. Gen. Ambrose Wright', x: 5, y: 7, hp: 90 },
-        { id: 'c_alexander', side: 'confederate', type: 'artillery', name: "Alexander's Battalion", leader: 'Col. E. Porter Alexander', x: 5, y: 11 },
-        { id: 'c_steuart', side: 'confederate', type: 'infantry', name: "Steuart's Brigade", leader: 'Brig. Gen. George Steuart', x: 19, y: 4 },
-        { id: 'c_jones', side: 'confederate', type: 'infantry', name: "Jones's Virginians", leader: 'Brig. Gen. John M. Jones', x: 18, y: 4, hp: 90 },
-        { id: 'c_nicholls', side: 'confederate', type: 'infantry', name: "Nicholls's Louisianans", leader: 'Col. Jesse Williams', x: 20, y: 4, hp: 80 },
+        { id: 'c_law', side: 'confederate', type: 'infantry', name: "Law's Alabamians", leader: 'Brig. Gen. Evander Law', x: 4, y: 13, hp: 94 },
+        { id: 'c_robertson', side: 'confederate', type: 'infantry', name: 'Texas Brigade (Robertson)', leader: 'Brig. Gen. Jerome Robertson', x: 4, y: 12, hp: 94 },
+        { id: 'c_benning', side: 'confederate', type: 'infantry', name: "Benning's Georgians", leader: 'Brig. Gen. Henry Benning', x: 3, y: 12, hp: 85 },
+        { id: 'c_kershaw', side: 'confederate', type: 'infantry', name: "Kershaw's Brigade", leader: 'Brig. Gen. Joseph Kershaw', x: 4, y: 11, hp: 94 },
+        { id: 'c_barksdale', side: 'confederate', type: 'infantry', name: "Barksdale's Mississippians", leader: 'Brig. Gen. William Barksdale', x: 4, y: 10, hp: 94 },
+        { id: 'c_wilcox', side: 'confederate', type: 'infantry', name: "Wilcox's Brigade", leader: 'Brig. Gen. Cadmus Wilcox', x: 5, y: 8, hp: 94 },
+        { id: 'c_wright', side: 'confederate', type: 'infantry', name: "Wright's Georgians", leader: 'Brig. Gen. Ambrose Wright', x: 5, y: 7, hp: 85 },
+        { id: 'c_alexander', side: 'confederate', type: 'artillery', name: "Alexander's Battalion", leader: 'Col. E. Porter Alexander', x: 5, y: 11, hp: 94 },
+        { id: 'c_steuart', side: 'confederate', type: 'infantry', name: "Steuart's Brigade", leader: 'Brig. Gen. George Steuart', x: 19, y: 4, hp: 94 },
+        { id: 'c_jones', side: 'confederate', type: 'infantry', name: "Jones's Virginians", leader: 'Brig. Gen. John M. Jones', x: 18, y: 4, hp: 85 },
+        { id: 'c_nicholls', side: 'confederate', type: 'infantry', name: "Nicholls's Louisianans", leader: 'Col. Jesse Williams', x: 20, y: 4, hp: 75 },
       ],
     },
     {
       turn: 11, side: 'confederate',
       units: [
-        { id: 'c_garnett', side: 'confederate', type: 'infantry', name: "Garnett's Brigade", leader: 'Brig. Gen. Richard Garnett', x: 5, y: 9, hp: 90 },
-        { id: 'c_armistead', side: 'confederate', type: 'infantry', name: "Armistead's Brigade", leader: 'Brig. Gen. Lewis Armistead', x: 4, y: 9 },
-        { id: 'c_kemper', side: 'confederate', type: 'infantry', name: "Kemper's Brigade", leader: 'Brig. Gen. James Kemper', x: 5, y: 10, hp: 90 },
+        { id: 'c_garnett', side: 'confederate', type: 'infantry', name: "Garnett's Brigade", leader: 'Brig. Gen. Richard Garnett', x: 5, y: 9, hp: 85 },
+        { id: 'c_armistead', side: 'confederate', type: 'infantry', name: "Armistead's Brigade", leader: 'Brig. Gen. Lewis Armistead', x: 4, y: 9, hp: 94 },
+        { id: 'c_kemper', side: 'confederate', type: 'infantry', name: "Kemper's Brigade", leader: 'Brig. Gen. James Kemper', x: 5, y: 10, hp: 85 },
       ],
     },
   ],
@@ -200,16 +201,16 @@ export const GETTYSBURG: Scenario = {
       "You command the Union army. At first that is only Buford's cavalry, standing in front of a whole Confederate corps.",
       'Buy time on the western ridges, then fall back through the town to the hills behind it. That ground is the real prize.',
       'Infantry arrives on turns 2 and 3, and most of the army on turn 7.',
-      'VICTORY: Hold Cemetery Hill for 14 turns, or break the Confederate army (reduce it below 17% strength).',
-      'DEFEAT: Lose Cemetery Hill, or fall below 24% strength.',
+      'VICTORY: Hold Cemetery Hill for 17 turns, or break the Confederate army (reduce it below 17% strength).',
+      'DEFEAT: Lose Cemetery Hill, or fall below 23% strength once the army is up on turn 7.',
       'The stone wall on Cemetery Ridge and the Round Tops are strong. Put men in them early.',
     ],
     confederate: [
       "You command Lee's army, deep in Pennsylvania. Your men are coming in from the west and the north.",
       'The enemy is weakest on the first day. What you do not take early, you will have to take from behind stone walls.',
       'Help arrives on turns 2, 3 and 4, then Longstreet on turn 7 and Pickett on turn 11.',
-      'VICTORY: Capture Cemetery Hill with infantry (capturing takes two or more turns), or break the Union army (reduce it below 24% strength).',
-      'DEFEAT: Fail to win within 14 turns, or fall below 17% strength.',
+      'VICTORY: Capture Cemetery Hill with infantry (capturing takes two or more turns), or break the Union army (reduce it below 23% strength, from turn 7 on).',
+      'DEFEAT: Fail to win within 17 turns, or fall below 17% strength.',
       'Use your guns before you send men across open fields.',
     ],
   },

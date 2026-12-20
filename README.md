@@ -159,25 +159,25 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 ### Antietam victory conditions
 
 - **Union** wins by capturing Sharpsburg, or by breaking the Confederate army (below 12%).
-- **Confederates** win by holding Sharpsburg through turn 14, or by breaking the Union army (below 22%).
+- **Confederates** win by holding Sharpsburg through turn 16, or by breaking the Union army (below 23%).
 - Union reinforcements arrive on turns 2, 3, 5 and 8; Confederate on turns 4, 6 and 10.
 
 ### Chancellorsville victory conditions
 
-- **Confederates** win by capturing Chancellorsville, or by breaking the Union army (below 19%).
-- **Union** wins by holding Chancellorsville through turn 14, or by breaking the Confederate army (below 15%).
+- **Confederates** win by capturing Chancellorsville, or by breaking the Union army (below 13%).
+- **Union** wins by holding Chancellorsville through turn 17, or by breaking the Confederate army (below 15%).
 - Jackson's corps arrives in the west on turns 5, 6 and 7. More Confederates come on turns 9 and 10, and two Union brigades on turn 9.
 
 ### Gettysburg victory conditions
 
-- **Confederates** win by capturing Cemetery Hill, or by breaking the Union army (below 24%).
-- **Union** wins by holding Cemetery Hill through turn 14, or by breaking the Confederate army (below 17%).
-- Union reinforcements arrive on turns 2, 3 and 7; Confederate on turns 2, 3, 4, 7 and 11.
+- **Confederates** win by capturing Cemetery Hill, or by breaking the Union army (below 23%).
+- **Union** wins by holding Cemetery Hill through turn 17, or by breaking the Confederate army (below 17%).
+- Union reinforcements arrive on turns 2, 3 and 7; Confederate on turns 2, 3, 4, 7 and 11. The Union army cannot be broken before turn 7.
 
 ### Chickamauga victory conditions
 
 - **Confederates** win by capturing Snodgrass Hill, or by breaking the Union army (below 14%).
-- **Union** wins by holding Snodgrass Hill through turn 14, or by breaking the Confederate army (below 17%).
+- **Union** wins by holding Snodgrass Hill through turn 17, or by breaking the Confederate army (below 17%).
 - Union reinforcements arrive on turns 2 to 6, and Granger's two brigades on turn 11. Confederates arrive every turn from 2 to 9.
 
 ### Chattanooga victory conditions
@@ -189,8 +189,8 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 ### Five Forks victory conditions
 
 - **Union** wins by capturing Five Forks, or by breaking the Confederate force (below 15%).
-- **Confederates** win by holding Five Forks through turn 14, or by breaking the Union force (below 20%).
-- Union reinforcements arrive on turns 2, 5, 6 and 7. The Confederates get none.
+- **Confederates** win by holding Five Forks through turn 18, or by breaking the Union force (below 20%).
+- Union reinforcements arrive on turns 2, 5, 6 and 7. The Confederates get none. The Union force cannot be broken before the last of them arrive.
 
 ## Music
 
@@ -277,9 +277,11 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 
 With the current settings, 1,000 computer-vs-computer games of Bull Run come out
 at roughly **45% Union / 55% Confederate**, averaging about 10 turns. Shiloh came out
-at 44% Union / 56% Confederate over 160 games, averaging about 11 turns. Antietam
-came out at 57% Union / 43% Confederate over 70 games, Chancellorsville at
-56% Union / 44% Confederate over 80, Gettysburg at 48% Union / 52% Confederate over 50,
-Chickamauga at 48% Union / 52% Confederate over 60, and Chattanooga and
-Five Forks at 58% Union / 42% Confederate over 60 each. Treat that as a smoke test for big imbalances only. The AI is simple, and the numbers react
+at 44% Union / 56% Confederate over 160 games, averaging about 11 turns. The share of games the
+attacker wins in the others: Antietam 51% and Chancellorsville 53% (150 games each), Gettysburg 55%,
+Chickamauga 48%, Chattanooga 62% and Five Forks 55% (60 each). Also look at *when* the attacker wins:
+if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side
+from being routed before its last reinforcements are up.
+
+Treat these numbers as a smoke test for big imbalances only. The AI is simple, and they react
 strongly to small changes in how the AI behaves.

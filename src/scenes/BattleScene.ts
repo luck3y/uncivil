@@ -6,6 +6,7 @@ import { TERRAIN, UNIT_STATS } from '../engine/data';
 import {
   attackRange,
   canCapture,
+  canRout,
   createGame,
   displayHp,
   endTurn,
@@ -150,7 +151,11 @@ export class BattleScene extends Phaser.Scene {
   }
 
   create() {
-    const scenario = battleById(this.battleId);
+    let scenario = battleById(this.battleId);
+    // A replay stops where the history does; the extra turns are for players.
+    if (this.playMode === 'watch' && getHistorical() && scenario.history) {
+      scenario = { ...scenario, turnLimit: Math.min(scenario.turnLimit, scenario.history.times.length) };
+    }
     const campaign = this.campaign ? getCampaign() : null;
     const edge = campaign && campaignEdge(campaign, scenario);
     this.state = createGame(scenario, Date.now(), edge ? [edge.unit] : []);
@@ -993,7 +998,7 @@ export class BattleScene extends Phaser.Scene {
       g.fillStyle(SIDE_COLORS[side].main, 1).fillRect(bx, y, bw * frac, 14);
       const rout = this.state.scenario.routThreshold[side];
       const rx = bx + bw * rout;
-      if (rout) for (const [width, color] of [[6, 0xffffff], [3, 0x1a1a1a]]) g.lineStyle(width, color, 1).lineBetween(rx, y - 4, rx, y + 18);
+      if (rout && canRout(this.state, side)) for (const [width, color] of [[6, 0xffffff], [3, 0x1a1a1a]]) g.lineStyle(width, color, 1).lineBetween(rx, y - 4, rx, y + 18);
       g.lineStyle(1, 0x2b2419, 1).strokeRect(bx, y, bw, 14);
       lines.push(`${SIDE_COLORS[side].name} ${Math.round(frac * 100)}%`);
     });
