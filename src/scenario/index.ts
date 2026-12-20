@@ -6,6 +6,7 @@ import { ANTIETAM } from './antietam';
 import { ATLANTA } from './atlanta';
 import { BULL_RUN } from './bullrun';
 import { CEDAR_CREEK } from './cedarcreek';
+import { CHAMPION_HILL } from './championhill';
 import { CHANCELLORSVILLE } from './chancellorsville';
 import { CHATTANOOGA } from './chattanooga';
 import { CHICKAMAUGA } from './chickamauga';
@@ -20,7 +21,7 @@ import { WILDERNESS } from './wilderness';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, SECOND_BULL_RUN, ANTIETAM, FREDERICKSBURG, CHANCELLORSVILLE, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, SECOND_BULL_RUN, ANTIETAM, FREDERICKSBURG, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -65,11 +66,17 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
     confederate:
       "At Fredericksburg in December, wave after wave of Union soldiers broke against your guns. Now spring has come, and Hooker has crossed the Rappahannock with twice your numbers while Longstreet is away looking for food. Lee does not mean to retreat. He has sent for Stonewall Jackson.",
   },
+  [CHAMPION_HILL.id]: {
+    union:
+      "In the West, Ulysses Grant has tried all winter to reach Vicksburg, the fortress that closes the Mississippi. Canals, swamps and back rivers have all failed. Now he has run his boats past the guns at night, crossed the river below the town, and marched inland with no supply line at all. He has won four battles in two weeks, and taken Jackson.",
+    confederate:
+      "In the West, Vicksburg still closes the Mississippi, but Grant is behind it, with an army that lives on Mississippi chickens. John Pemberton has two sets of orders. President Davis says that he must hold Vicksburg at any price. General Johnston says that he must come out and fight. He has tried to do a little of both.",
+  },
   [GETTYSBURG.id]: {
     union:
-      "Lee is loose in Pennsylvania. His army is strung out for miles, living off Northern farms, and the whole North is frightened. Three days before the battle, Lincoln gives the army to George Meade, who is woken in his tent and thinks he is being arrested. Nobody plans to fight at Gettysburg.",
+      "In the East, Lee is loose in Pennsylvania. His army is strung out for miles, living off Northern farms, and the whole North is frightened. Three days before the battle, Lincoln gives the army to George Meade, who is woken in his tent and thinks he is being arrested. Nobody plans to fight at Gettysburg.",
     confederate:
-      "Stonewall Jackson is dead, but the army has never felt stronger. Lee has led it across the Potomac into Pennsylvania, to feed it on Northern corn and to win the battle that ends the war. His cavalry is missing, though, and he does not know how close the enemy is. Somebody has heard there are shoes in Gettysburg.",
+      "In the East, Stonewall Jackson is dead, but the army has never felt stronger. Lee has led it across the Potomac into Pennsylvania, to feed it on Northern corn and to win the battle that ends the war. His cavalry is missing, though, and he does not know how close the enemy is. Somebody has heard there are shoes in Gettysburg.",
   },
   [CHICKAMAUGA.id]: {
     union:

@@ -206,6 +206,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'chancellorsville-confederate', caption: 'Stonewall Jackson, photographed a week before the battle.' },
     },
   },
+  'champion-hill-1863': {
+    place: 'near Edwards, Mississippi',
+    wikipedia: wiki('Battle_of_Champion_Hill'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'GRANT AT THE GATES!',
+        deck: 'Pemberton is beaten at Champion Hill. Vicksburg is next.',
+        text: "For three weeks nobody in Washington knew where General Grant was. Now we know. He has been winning battles. Today he took the great hill on the farm of the Champion family, lost it, and took it again.\n\nThe divisions of Hovey and Logan did most of the work. General McClernand reports that he would have done it too, if he had been asked more clearly.",
+      },
+      confederate: {
+        headline: 'GRANT IS STOPPED!',
+        deck: 'The road to Vicksburg is closed.',
+        text: "General Grant has marched a long way from his boats, with no bread and no wagons, and today he has found out why other generals do not do this. General Pemberton's men have thrown him off Champion Hill and kept the bridge behind them.\n\nBowen's Missourians charged right up to General Grant's own wagons. The Mississippi is still ours, and he has a long walk back to it.",
+      },
+    },
+    history: {
+      headline: 'THE HILL OF DEATH',
+      deck: 'Grant wins the battle that decides Vicksburg.',
+      text: "Grant's men took the hill at about one o'clock. Bowen's division took it back, and nearly reached Grant himself, but nobody came to help. Loring's division, two miles away, stayed where it was until too late. Fresh Union troops won the hill for good.\n\nPemberton fell back on Vicksburg without Loring, who marched away to the south. The town surrendered after a siege of 47 days, on July 4, 1863, the day after Gettysburg.",
+      losses: 'Killed, wounded and missing: Union about 2,450, Confederate about 3,850.',
+    },
+    pictures: {
+      union: { file: 'championhill-union', caption: "The battle of Champion Hill. Theodore Davis, Harper's Weekly, June 1863." },
+      confederate: { file: 'championhill-confederate', caption: 'General John C. Pemberton. Wartime photograph.' },
+    },
+  },
   'gettysburg-1863': {
     place: 'Gettysburg, Pennsylvania',
     wikipedia: wiki('Battle_of_Gettysburg'),

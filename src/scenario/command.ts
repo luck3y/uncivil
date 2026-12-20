@@ -239,6 +239,28 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: ['c_posey', 'c_wright', 'c_perry'] }),
   ],
 
+  'champion-hill-1863': [
+    army('Army of the Tennessee', 'Grant', '', [
+      corps('XIII Corps', 'McClernand', '', [
+        div('9th Division', 'Osterhaus', 'u_garrard u_lindsey u_osterguns'),
+        div('10th Division', 'A. J. Smith', 'u_burbridge u_landram u_ajguns'),
+        div('12th Division', 'Hovey', 'u_mcginnis u_slack u_hoveyguns'),
+        div('14th Division', 'Carr', 'u_benton u_lawler'),
+      ]),
+      corps('XV Corps', 'Sherman', '', [div('2nd Division', 'Blair', 'u_gasmith u_tksmith')]),
+      corps('XVII Corps', 'McPherson', '', [
+        div('3rd Division', 'Logan', 'u_jesmith u_leggett u_jdstevenson u_degolyer'),
+        div('6th Division', 'McArthur', 'u_ransom'),
+        div('7th Division', 'Crocker', 'u_sanborn u_holmes u_boomer u_dillon'),
+      ]),
+    ], { at: { x: 13, y: 2 } }),
+    army('Army of Vicksburg', 'Pemberton', 'c_wadams c_waul', [
+      div("Stevenson's Division", 'C. L. Stevenson', 'c_sdlee c_cumming c_barton c_awreynolds c_corput c_waddell'),
+      div("Bowen's Division", 'Bowen', 'c_cockrell c_green c_bowenguns'),
+      div("Loring's Division", 'Loring', 'c_featherston c_buford c_tilghman c_cowan'),
+    ], { at: { x: 9, y: 8 } }),
+  ],
+
   'gettysburg-1863': [
     army('Army of the Potomac', 'Meade', '', [
       corps('I Corps', 'Reynolds', 'u_wainwright', [
