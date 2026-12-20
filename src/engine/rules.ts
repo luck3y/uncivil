@@ -1,3 +1,4 @@
+import { ATTACK_BONUS, DEFEND_BONUS, hasBonus, moveOf } from './bonus';
 import { BASE_DAMAGE, CAPTURE_POINTS, DAMAGE_SCALE, MAP_LEGEND, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from './data';
 import {
   otherSide,
@@ -178,7 +179,7 @@ export function pathFromReach(
 }
 
 function fullReach(state: GameState, unit: Unit): Map<string, ReachNode> {
-  const stats = UNIT_STATS[unit.type];
+  const move = moveOf(state, unit);
   const all = new Map<string, ReachNode>();
   const start: ReachNode = { x: unit.x, y: unit.y, cost: 0, prev: null };
   all.set(key(unit.x, unit.y), start);
@@ -192,7 +193,7 @@ function fullReach(state: GameState, unit: Unit): Map<string, ReachNode> {
       const occupant = unitAt(state, n.x, n.y);
       if (occupant && occupant.side !== unit.side) continue;
       const nc = cur.cost + c;
-      if (nc > stats.move) continue;
+      if (nc > move) continue;
       const k = key(n.x, n.y);
       const existing = all.get(k);
       if (existing && existing.cost <= nc) continue;
@@ -211,6 +212,7 @@ export function attackRange(state: GameState, unit: Unit, from: Point): { min: n
   const s = UNIT_STATS[unit.type];
   let max = s.maxRange;
   if (s.indirect && isHigh(terrainAt(state, from.x, from.y))) max += 1;
+  if (hasBonus(state, unit, 'guns')) max += 1;
   return { min: s.minRange, max };
 }
 
@@ -249,7 +251,8 @@ export function computeDamage(
   const aHp = Math.ceil(attackerHp / 10);
   const dHp = Math.ceil(defenderHp / 10);
   const stars = TERRAIN[terrainAt(state, defender.x, defender.y)].defense;
-  const raw = (base + luck) * DAMAGE_SCALE * (aHp / 10) * ((100 - stars * dHp) / 100);
+  const lead = (hasBonus(state, attacker, 'attack') ? ATTACK_BONUS : 1) * (hasBonus(state, defender, 'defend') ? DEFEND_BONUS : 1);
+  const raw = (base + luck) * DAMAGE_SCALE * lead * (aHp / 10) * ((100 - stars * dHp) / 100);
   return Math.max(0, Math.floor(raw));
 }
 

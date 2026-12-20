@@ -6,6 +6,7 @@ import type { Story } from '../scenario/stories';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { openPage } from '../ui/newspaper';
+import { BONUSES, BONUS_EFFECT } from '../engine/bonus';
 import { makePortrait } from '../ui/portraits';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
@@ -175,6 +176,12 @@ export class GalleryScene extends Phaser.Scene {
     // a long career gets smaller lines, so that it stays above the buttons
     const size = p.about.length > 6 ? 14 : 16;
     let ty = y + 132;
+    const bonus = commander ? BONUSES[ch.id] : undefined;
+    if (bonus) {
+      const line = text(ty, `★ Battle bonus: ${bonus.name}, ${BONUS_EFFECT[bonus.kind]}${bonus.kind === 'guns' ? '' : ' for the units they lead'}`, size, '#8a5a00', 'bold');
+      layer.add(line);
+      ty += line.height + 8;
+    }
     for (const s of p.about) {
       const line = text(ty, s, size, INK);
       layer.add(line);

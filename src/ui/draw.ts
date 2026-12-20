@@ -3,6 +3,7 @@
 import * as Phaser from 'phaser';
 import { displayHp, type Arrival } from '../engine/rules';
 import type { GameState, Side, Unit } from '../engine/types';
+import { makeCorpsFlag } from './corps';
 import { addSideTag, drawUnitTile, makeUnitFigure } from './figures';
 import { addMap } from './mapart';
 import { getUnitStyle } from './settings';
@@ -92,8 +93,16 @@ export function makeArrivalArrow(scene: Phaser.Scene, x: number, y: number, a: A
   return c;
 }
 
-export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true): Phaser.GameObjects.Container {
-  if (getUnitStyle() === 'modern') return makeModernUnit(scene, u, dimIfActed);
+/** The corps a unit belongs to, flagged in its top right corner. */
+export type CorpsMark = { color: number; n: number };
+
+export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true, corps?: CorpsMark): Phaser.GameObjects.Container {
+  const c = getUnitStyle() === 'modern' ? makeModernUnit(scene, u, dimIfActed) : makeTraditionalUnit(scene, u, dimIfActed);
+  if (corps) c.add(makeCorpsFlag(scene, 14, -14, corps));
+  return c;
+}
+
+function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phaser.GameObjects.Container {
   const c = scene.add.container(centerX(u.x), centerY(u.y));
   const g = scene.add.graphics();
   drawUnitTile(g, u.side, SIDE_COLORS[u.side].main);

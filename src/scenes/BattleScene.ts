@@ -44,10 +44,12 @@ import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
 import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
+import { bonusOf, BONUS_EFFECT, commanderOf, moveOf } from '../engine/bonus';
+import { corpsLabel, corpsOf, makeCorpsFlag } from '../ui/corps';
 import { drawChain } from '../ui/chain';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, whereabouts, type Marker, type Place } from '../ui/whereabouts';
 import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
-import { makeButton, panel, type Button, plaque } from '../ui/widgets';
+import { makeButton, panel, type Button, plaque, stretched } from '../ui/widgets';
 
 type InputMode = 'idle' | 'selected' | 'menu' | 'targeting' | 'endWarning' | 'busy' | 'over';
 type Controller = 'human' | 'ai';
@@ -63,6 +65,8 @@ export interface BattleOptions {
 }
 
 const MOVE_MS = 90; // per tile
+/** Where the unit and terrain details end and the log begins, below the top of the map. */
+const INFO_END = 456;
 /** How far the name on a speech box sticks out above it. */
 const PLATE = 18;
 const LETTERS_PER_SECOND = 90;
@@ -136,6 +140,9 @@ export class BattleScene extends Phaser.Scene {
   private objRows: Phaser.GameObjects.Text[] = [];
   private objFlash: Phaser.GameObjects.Container | null = null;
   private infoText!: Phaser.GameObjects.Text;
+  /** The commander's portrait and name plate, or the corps key, above or below the info text. */
+  private infoPlate!: Phaser.GameObjects.Container;
+  private plateKey = '';
   private logText!: Phaser.GameObjects.Text;
   private endTurnBtn!: Button;
 
@@ -949,7 +956,7 @@ export class BattleScene extends Phaser.Scene {
     for (const v of this.views.values()) v.destroy();
     this.views.clear();
     for (const u of this.state.units) {
-      const v = makeUnitCounter(this, u, u.side === this.state.active);
+      const v = makeUnitCounter(this, u, u.side === this.state.active, corpsOf(this.state).byUnit.get(u.id));
       this.unitLayer.add(v);
       this.views.set(u.id, v);
       this.lastSeen.set(u.id, { x: u.x, y: u.y });
@@ -1273,8 +1280,10 @@ export class BattleScene extends Phaser.Scene {
     this.buildObjectiveRows(x + 16, MAP_Y + 169, w - 32);
     this.add.rectangle(x + 12, MAP_Y + 212, w - 24, 1, 0x8b7d5a).setOrigin(0);
     this.infoText = this.add.text(x + 16, MAP_Y + 222, '', { ...lettering(14), color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
-    this.add.rectangle(x + 12, MAP_Y + 432, w - 24, 1, 0x8b7d5a).setOrigin(0);
-    this.logText = this.add.text(x + 16, MAP_Y + 440, '', { ...lettering(12), color: '#4a3f2c', lineSpacing: 2 }).setWordWrapWidth(w - 32);
+    this.infoPlate = this.add.container(0, 0);
+    this.plateKey = '';
+    this.add.rectangle(x + 12, MAP_Y + INFO_END, w - 24, 1, 0x8b7d5a).setOrigin(0);
+    this.logText = this.add.text(x + 16, MAP_Y + INFO_END + 8, '', { ...lettering(12), color: '#4a3f2c', lineSpacing: 2 }).setWordWrapWidth(w - 32);
     this.endTurnBtn = makeButton(this, x + 14, GAME_H - 70, w - 146, 46, 'End Turn', () => this.tryEndTurn(), { fontSize: 20 });
     makeButton(this, x + w - 124, GAME_H - 70, 110, 46, 'Main Menu', () => this.askToLeave(), { fontSize: 15 });
   }
@@ -1372,6 +1381,7 @@ export class BattleScene extends Phaser.Scene {
     }
     const ghost = this.pinned && h ? this.ghostAt(h) : undefined;
     const focus = ghost ?? (h ? unitAt(this.state, h.x, h.y) : this.selected);
+    const top = MAP_Y + 222 + (focus ? this.showPlate(focus) : 0);
     if (focus) {
       const st = UNIT_STATS[focus.type];
       const r = attackRange(this.state, focus, focus);
@@ -1380,8 +1390,9 @@ export class BattleScene extends Phaser.Scene {
       if (command) out.push(command);
       out.push(`${focus.leader}`);
       out.push(`${SIDE_COLORS[focus.side].name} ${st.label}  ·  Strength ${displayHp(focus)}/10`);
-      out.push(`Move ${st.move}  ·  Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}${focus.acted ? '  ·  done' : ''}`);
-      out.push(ghost ? `Not here yet: due ${this.dueIn(this.pinned!)}.` : st.description);
+      out.push(`Move ${moveOf(this.state, focus)}  ·  Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}${focus.acted ? '  ·  done' : ''}`);
+      if (ghost) out.push(`Not here yet: due ${this.dueIn(this.pinned!)}.`);
+      else if (top === MAP_Y + 222) out.push(st.description);
       out.push('');
     }
     const coming = this.hoveredArrival();
@@ -1401,8 +1412,77 @@ export class BattleScene extends Phaser.Scene {
       out.push('Hover over the map for terrain and unit details.');
     }
     // smaller if need be, to stay clear of the log
-    this.infoText.setText(out.join('\n'));
-    for (const size of [17, 16, 15, 14]) if (this.infoText.setFontSize(size).height <= 208) break;
+    this.infoText.setText(out.join('\n')).setY(top);
+    const room = MAP_Y + INFO_END - 8 - top;
+    for (const size of [17, 16, 15, 14, 13]) if (this.infoText.setFontSize(size).height <= room) break;
+    if (!focus) this.showCorpsKey(this.infoText.y + this.infoText.height + 6);
+  }
+
+  /** The named commander over a unit: portrait, name plate, rank and any bonus. Returns the height used. */
+  private showPlate(u: Unit): number {
+    const ch = commanderOf(this.state, u);
+    const corps = corpsOf(this.state).byUnit.get(u.id);
+    const key = `u:${u.id}:${ch?.id}:${corps ? corpsLabel(this.state, corps) : ''}`;
+    const height = ch ? 68 : corps ? 24 : 0;
+    if (key === this.plateKey) return height;
+    this.plateKey = key;
+    this.infoPlate.removeAll(true);
+    const x = PANEL_X + 16;
+    const y = MAP_Y + 222;
+    const w = PANEL_W - 32;
+    if (!ch) {
+      if (corps) {
+        this.infoPlate.add(makeCorpsFlag(this, x + 7, y + 8, corps));
+        this.infoPlate.add(this.add.text(x + 20, y, corpsLabel(this.state, corps), { ...lettering(13, 'bold'), color: INK }));
+      }
+      return height;
+    }
+    this.infoPlate.add(makePortrait(this, ch, x + 23, y + 31, 60));
+    if (corps) this.infoPlate.add(makeCorpsFlag(this, x + 42, y + 4, corps));
+    const tx = x + 54;
+    const tw = w - 54;
+    const plate = stretched(this, 'brown', tx, y, tw, 26);
+    if (plate) this.infoPlate.add(plate);
+    else this.infoPlate.add(this.add.rectangle(tx, y, tw, 26, 0x3d3226).setOrigin(0).setStrokeStyle(1.5, 0xcdbf98));
+    const name = this.add.text(tx + tw / 2, y + 13, ch.name, { ...lettering(15, 'bold'), color: '#efe3c2' }).setOrigin(0.5);
+    name.setScale(Math.min(1, (tw - 14) / name.width));
+    const rank = this.add.text(tx + 2, y + 30, ch.title, { ...lettering(12), color: '#6b5d42' });
+    rank.setScale(Math.min(1, tw / rank.width));
+    this.infoPlate.add([name, rank]);
+    const b = bonusOf(this.state, u);
+    if (b) {
+      const line = this.add.text(tx + 2, y + 47, `★ ${b.name}: ${BONUS_EFFECT[b.kind]}`, { ...lettering(12, 'bold'), color: '#8a5a00' });
+      line.setScale(Math.min(1, tw / line.width));
+      this.infoPlate.add(line);
+    }
+    return height;
+  }
+
+  /** Which color is which corps, for the corps on the field now. */
+  private showCorpsKey(y: number) {
+    const { list, byUnit } = corpsOf(this.state);
+    const here = list.filter((e) => this.state.units.some((u) => byUnit.get(u.id) === e));
+    const key = `k:${here.map((e) => corpsLabel(this.state, e)).join('|')}:${Math.round(y)}`;
+    if (key === this.plateKey) return;
+    this.plateKey = key;
+    this.infoPlate.removeAll(true);
+    if (!here.length) return;
+    const x = PANEL_X + 16;
+    const w = PANEL_W - 32;
+    this.infoPlate.add(this.add.text(x, y, 'Corps', { ...lettering(13, 'bold'), color: INK }));
+    const room = MAP_Y + INFO_END - 6 - (y + 20);
+    (['union', 'confederate'] as Side[]).forEach((side, k) => {
+      const rows = here.filter((e) => e.side === side);
+      const step = Math.min(17, rows.length ? room / rows.length : 17);
+      rows.forEach((e, i) => {
+        const cx = x + k * (w / 2);
+        const cy = y + 20 + i * step;
+        this.infoPlate.add(makeCorpsFlag(this, cx + 7, cy + 7, e));
+        const t = this.add.text(cx + 18, cy, corpsLabel(this.state, e), { ...lettering(12), color: INK });
+        t.setScale(Math.min(1, step / 17, (w / 2 - 22) / t.width));
+        this.infoPlate.add(t);
+      });
+    });
   }
 
   private dueIn(a: Arrival): string {

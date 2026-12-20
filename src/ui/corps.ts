@@ -1,0 +1,66 @@
+// A color for each corps, so the units that fight together can be seen at a glance.
+
+import * as Phaser from 'phaser';
+import type { GameState, Side } from '../engine/types';
+import { chainOver, leaderOf, type Command } from '../scenario/command';
+import { lettering } from './theme';
+
+/** Bright, and far apart in lightness as well as hue, so they read on both sides' tiles. */
+export const CORPS_COLORS = [0xffd84a, 0x4fc25c, 0xf6f2e6, 0xf08a2c, 0xb07ae0, 0x3fd0e0, 0xf27bb0, 0x9a6a3a];
+
+export interface CorpsEntry {
+  side: Side;
+  command: Command;
+  color: number;
+  /** Marked on the map with this number too, for anyone who cannot tell the colors apart. */
+  n: number;
+}
+
+const cache = new Map<string, { byUnit: Map<string, CorpsEntry>; list: CorpsEntry[] }>();
+
+/** The command a unit's color comes from: its corps, or its division when it has no corps. */
+const groupOf = (state: GameState, id: string): Command | undefined => chainOver(state, id).find((c) => c.stars < 4);
+
+/** Every corps in the battle, including those still on the way, in the order their units are listed. */
+export function corpsOf(state: GameState) {
+  const id = state.scenario.id;
+  let found = cache.get(id);
+  if (found) return found;
+  const byUnit = new Map<string, CorpsEntry>();
+  const list: CorpsEntry[] = [];
+  const specs = [...state.scenario.units, ...state.scenario.reinforcements.flatMap((r) => r.units)];
+  for (const u of specs) {
+    const g = groupOf(state, u.id);
+    if (!g) continue;
+    let e = list.find((k) => k.command === g);
+    if (!e) {
+      const n = list.filter((k) => k.side === u.side).length;
+      // the two sides start at different colors, so that no two first corps look alike
+      const at = n + (u.side === 'confederate' ? 4 : 0);
+      list.push((e = { side: u.side, command: g, color: CORPS_COLORS[at % CORPS_COLORS.length], n: n + 1 }));
+    }
+    byUnit.set(u.id, e);
+  }
+  found = { byUnit, list };
+  cache.set(id, found);
+  return found;
+}
+
+/** A short name for the key: "V (Warren)", "Jackson's", or for a division the leader alone. */
+export function corpsLabel(state: GameState, e: CorpsEntry): string {
+  const leader = leaderOf(state, e.command);
+  const last = leader.split(' ').slice(-1)[0];
+  if (!/ Corps$|^Corps /.test(e.command.name)) return leader;
+  const base = e.command.name.replace(' Corps', '');
+  return base.includes("'s") ? base : `${base} (${last})`;
+}
+
+/** A small square flag in the corps color, with its number. Centred on (x, y). */
+export function makeCorpsFlag(scene: Phaser.Scene, x: number, y: number, e: { color: number; n: number }): Phaser.GameObjects.Container {
+  const g = scene.add.graphics();
+  g.fillStyle(0x1b1712, 1).fillRect(-7, -7, 14, 14);
+  g.fillStyle(e.color, 1).fillRect(-6, -6, 12, 12);
+  g.fillStyle(0xffffff, 0.35).fillRect(-6, -6, 12, 2);
+  const t = scene.add.text(0, 0.5, String(e.n), { ...lettering(10, 'bold'), color: '#1b1712' }).setOrigin(0.5);
+  return scene.add.container(x, y, [g, t]);
+}
