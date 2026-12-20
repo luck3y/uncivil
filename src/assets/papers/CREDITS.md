@@ -7,6 +7,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | --- | --- | --- | --- |
 | `antietam-confederate.jpg` | Alexander Gardner, October 3, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Lincoln_and_McClellan_1862-10-03.jpg>) |
 | `antietam-union.jpg` | Edwin Forbes, 1862; restored by Adam Cuerden | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Edwin_Forbes_-_The_Charge_across_the_Burnside_Bridge.jpg>) |
+| `atlanta-confederate.jpg` | Unknown photographer, about 1861-1865, Library of Congress | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:J.B._Hood_LCCN2002722867.jpg>) |
+| `atlanta-union.jpg` | Mathew Brady collection, 1864, National Archives | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battlefield_of_Atlanta,_1864,_July_22,_where_Gen._McPherson_was_killed_-_NARA_-_528859.jpg>) |
 | `bullrun-confederate.jpg` | Frank Vizetelly, 1861 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:The_stampede_from_Bull_Run.jpg>) |
 | `bullrun-union.jpg` | Harper's Weekly, August 10, 1861 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Gallant_Charge_of_the_Sixty-Ninth_Regiment,_New_York_State_Militia,_Upon_A_Rebel_Battery_At_the_Battle_of_Bull_Run,_Harper%27s_Weekly,_August_10,_1861.jpg>) |
 | `chancellorsville-confederate.jpg` | Unknown photographer, April 26, 1863 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Stonewall_Jackson.jpg>) |

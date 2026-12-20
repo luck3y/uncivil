@@ -264,7 +264,8 @@ export class BattleScene extends Phaser.Scene {
       if (v) this.tweens.add({ targets: v, scale: { from: 1.6, to: 1 }, duration: 500, ease: 'Back.Out' });
     }
     if (arrived.length) {
-      this.state.log.push(`${arrived.map((u) => u.name).join(', ')} arrive${arrived.length === 1 ? 's' : ''} on the field.`);
+      const who = arrived.length > 2 ? `${arrived.length} ${SIDE_COLORS[arrived[0].side].name} units` : arrived.map((u) => u.name).join(' and ');
+      this.state.log.push(`${who} arrive${arrived.length === 1 ? 's' : ''} on the field.`);
       this.refreshPanel();
     }
     await this.playEvents(events);
@@ -1207,7 +1208,11 @@ export class BattleScene extends Phaser.Scene {
       row.setText(`★ ${o.name} (${status})`);
     });
 
-    this.logText.setText(this.state.log.slice(-5).join('\n'));
+    // the latest messages, as many as fit above the buttons
+    for (let n = 5; n > 0; n--) {
+      this.logText.setText(this.state.log.slice(-n).join('\n'));
+      if (this.logText.y + this.logText.height < GAME_H - 74) break;
+    }
     const humanTurn = this.controllers[s] === 'human' && (this.mode === 'idle' || this.mode === 'selected');
     this.endTurnBtn.setEnabled(humanTurn);
     this.refreshInfo();

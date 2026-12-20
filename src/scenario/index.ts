@@ -3,6 +3,7 @@
 
 import type { Scenario, Side } from '../engine/types';
 import { ANTIETAM } from './antietam';
+import { ATLANTA } from './atlanta';
 import { BULL_RUN } from './bullrun';
 import { CHANCELLORSVILLE } from './chancellorsville';
 import { CHATTANOOGA } from './chattanooga';
@@ -16,7 +17,7 @@ import { WILDERNESS } from './wilderness';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, CHANCELLORSVILLE, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, CHANCELLORSVILLE, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -73,10 +74,16 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
     confederate:
       "The winter was long and hungry. Now a new man has come from the West, and he has nearly twice your numbers. \"That man will fight us every day and every hour,\" says Longstreet, who was at Grant's wedding. Lee lets him cross the Rapidan. He wants to catch him in the Wilderness, where Hooker was beaten a year ago, and where big armies get lost.",
   },
+  [ATLANTA.id]: {
+    union:
+      "While Grant fights Lee in Virginia, Sherman goes for Atlanta. From Chattanooga he has pushed Joe Johnston back a hundred miles, around one mountain after another. Now the church towers of the city are in sight. But it is an election year, the North is sick of war, and Lincoln expects to lose. He needs this city before November.",
+    confederate:
+      "Johnston has fallen back for a hundred miles, from the mountains to the edge of Atlanta. President Davis has had enough of it. He gives the army to John Bell Hood, who lost the use of an arm at Gettysburg and a leg at Chickamauga, and who has never liked to wait. Hold Atlanta until November, and Lincoln may lose the election, and the North its will to fight.",
+  },
   [FIVE_FORKS.id]: {
     union:
-      "Eleven months have passed. Grant has fought Lee all the way to Petersburg, and lost more men than Lee had. Sherman has taken Atlanta and marched to the sea, Lincoln has been elected again, and slavery is being voted out of the Constitution. Lee is pinned in his trenches at Petersburg, starving, with one railroad left. Sheridan is sent to take it.",
+      "Eight months have passed. Grant has fought Lee all the way to Petersburg, and lost more men than Lee had. Sherman has taken Atlanta and marched to the sea, Lincoln has been elected again, and slavery is being voted out of the Constitution. Lee is pinned in his trenches at Petersburg, starving, with one railroad left. Sheridan is sent to take it.",
     confederate:
-      "Eleven months have passed. Atlanta is gone, and Savannah, and Charleston. For nine months Lee has held Petersburg with fewer men every week, barefoot and living on a handful of corn. One railroad is still open. Lose the crossroads at Five Forks, and it is cut, and Richmond is lost with it.",
+      "Eight months have passed. Atlanta is gone, and Savannah, and Charleston. For nine months Lee has held Petersburg with fewer men every week, barefoot and living on a handful of corn. One railroad is still open. Lose the crossroads at Five Forks, and it is cut, and Richmond is lost with it.",
   },
 };

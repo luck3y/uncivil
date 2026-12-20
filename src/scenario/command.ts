@@ -334,6 +334,39 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 10, y: 10 } }),
   ],
 
+  'atlanta-1864': [
+    army('Army of the Tennessee', 'McPherson', '', [
+      corps('XV Corps', 'Logan', 'u_degress', [
+        div('1st Division', 'C. R. Woods', 'u_msmith u_williamson u_wangelin'),
+        div('2nd Division', 'M. L. Smith', 'u_lightburn u_martin', { next: { event: 'mcpherson_killed', leader: 'Lightburn' } }),
+        div('4th Division', 'Harrow', 'u_williams u_walcutt u_oliver'),
+      ], { next: { event: 'mcpherson_killed', leader: 'M. L. Smith' } }),
+      corps('XVI Corps', 'Dodge', 'u_laird', [
+        div('2nd Division', 'Sweeny', 'u_rice u_mersey'),
+        div('4th Division', 'Fuller', 'u_morrill u_sprague'),
+      ]),
+      corps('XVII Corps', 'Blair', '', [
+        div('3rd Division', 'Leggett', 'u_force u_scott u_malloy u_leggettguns'),
+        div('4th Division', 'Giles Smith', 'u_potts u_hall'),
+      ]),
+    ], { at: { x: 11, y: 6 }, next: { event: 'mcpherson_killed', leader: 'Logan', at: { x: 10, y: 5 } } }),
+    corps('XXIII Corps', 'Schofield', 'u_reilly u_barter', [], { at: 'away' }),
+    army('Army of Tennessee', 'Hood', 'c_militia', [
+      corps("Hardee's Corps", 'Hardee', 'c_msmith', [
+        div("Bate's Division", 'Bate', 'c_lewis c_finley c_tbsmith'),
+        div("Walker's Division", 'Walker', 'c_gist c_mercer c_stevens', { next: { event: 'hardee_attacks', leader: 'Mercer' } }),
+        div("Cleburne's Division", 'Cleburne', 'c_govan c_lowrey c_jasmith'),
+        div("Cheatham's Division", 'Maney', 'c_maney c_strahl c_magevney c_carter'),
+      ]),
+      corps("Hood's old Corps", 'Cheatham', 'c_beckham', [
+        div("Stevenson's Division", 'Stevenson', 'c_palmer c_cumming c_pettus'),
+        div("Hindman's Division", 'J. C. Brown', 'c_coltart c_manigault c_sharp c_benton'),
+        div("Clayton's Division", 'Clayton', 'c_stovall c_higley'),
+      ]),
+      corps('Cavalry Corps', 'Wheeler', 'c_allen c_iverson'),
+    ], { at: { x: 2, y: 8 } }),
+  ],
+
   'five-forks-1865': [
     army('Army of the Shenandoah', 'Sheridan', '', [
       corps('V Corps', 'Warren', '', [

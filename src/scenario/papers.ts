@@ -260,6 +260,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'wilderness-confederate', caption: 'Confederates take part of the burning log works on the Brock Road. After a sketch by Alfred Waud.' },
     },
   },
+  'atlanta-1864': {
+    place: 'Atlanta, Georgia',
+    wikipedia: wiki('Battle_of_Atlanta'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'HOOD BEATEN AT ATLANTA!',
+        deck: 'The Army of the Tennessee holds its hill, but loses its general.',
+        text: "General Hood came out of Atlanta with everything he had, and fell on General Sherman's army from two sides. By dark he had nothing to show for it. The men who fought on Bald Hill say that they jumped from one side of their trench to the other as the enemy came from the front and then from behind.\n\nGeneral McPherson is dead. Soldiers who never saw Sherman cry before saw it today.",
+      },
+      confederate: {
+        headline: 'SHERMAN THROWN BACK!',
+        deck: "Hood's night march saves the city.",
+        text: "General Hood said that he would fight for Atlanta, and he has. His men marched all night, came out of the woods behind Sherman's army and rolled up its flank. The hill from which Union guns were shelling our streets is in our hands.\n\nFamilies are coming up out of their cellars. In the North they vote in November, and a good many people there are tired of this war.",
+      },
+    },
+    history: {
+      headline: 'HOOD ATTACKS AND FAILS',
+      deck: 'Atlanta holds out for six more weeks, then falls.',
+      text: "Hardee's long night march brought him to the Union flank hours late, and by luck Dodge's corps had just stopped there for lunch. McPherson, riding over to close a gap, was shot by skirmishers. He was the only commander of a Union army to be killed in the war.\n\nCleburne's men fought for Bald Hill until dark. Cheatham broke through along the railroad, and Logan threw him out again.\n\nSherman took Atlanta on September 2. Two months later Lincoln was elected again.",
+      losses: 'Killed, wounded and missing: Union about 3,700, Confederate about 5,500.',
+    },
+    pictures: {
+      union: { file: 'atlanta-union', caption: 'The spot where General McPherson was killed. Photograph, 1864.' },
+      confederate: { file: 'atlanta-confederate', caption: 'General John Bell Hood. Wartime photograph.' },
+    },
+  },
   'five-forks-1865': {
     place: 'Dinwiddie County, Virginia',
     wikipedia: wiki('Battle_of_Five_Forks'),
