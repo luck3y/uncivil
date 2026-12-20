@@ -1,0 +1,63 @@
+Union horse artillery
+=====================
+
+Made with PixelLab. Light guns of the Union horse artillery, every gunner mounted, in dark blue jackets
+and kepis, facing right. No season. The gun teams in rows 1 and 2 are two cells wide; the rest are single
+32x32 figures, some a little off the grid.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Row 1: gun teams galloping, each two cells wide: a limber with its gun behind a mounted driver
+  1-2,1  team galloping (used in the game)
+  3-4,1  team galloping (used in the game)
+  5-6,1  team galloping (used in the game)
+  7-8,1  team galloping (used in the game)
+
+Row 2: gun teams at a walk, two cells wide, then lone riders
+  1-2,2  team with an ammunition limber (used in the game)
+  3-4,2  team with an ammunition limber (used in the game)
+  5-6,2  team with an ammunition limber (used in the game)
+  7,2    mounted gunner
+  8,2    mounted gunner
+
+Row 3: gunners working unlimbered guns
+  1-2,3  two gunners pushing a gun and limber
+  3-4,3  gunner at the wheel, gun aimed right
+  5-6,3  gunner kneeling beside a gun
+  7-8,3  gunner crouching behind a gun
+
+Row 4: gunners on foot
+  1,4  gunner standing
+  2,4  gunner with a carbine
+  3,4  gunner with a carbine
+  4,4  gunner with a carbine, aiming
+  5,4  gunner carrying an ammunition box, with a box at his feet
+  6,4  gunner beside an open ammunition chest
+  7,4  gunner with a rammer
+  8,4  gunner beside a gun wheel
+
+Row 5: guns in action
+  1-2,5  gunner with a rammer at a gun, and a gunner beside it
+  3-4,5  two gunners loading a gun
+  5-6,5  gunner sighting a gun
+  7-8,5  gunner ready beside a gun
+
+Rows 6 and 7: mounted gunners and officers
+  1,6  rider at a walk
+  2,6  officer pointing
+  3,6  officer waving his hat
+  4,6  rider
+  5,6  rider
+  6,6  bugler
+  7,6  rider
+  8,6  rider
+  1-8,7  riders at a walk
+
+Row 8: guns and gear
+  1,8    light gun on its carriage
+  2,8    gun carriage seen from behind
+  3,8    ammunition chest
+  4,8    iron ammunition chest
+  5-6,8  limber and gun
+  7,8    damaged gun carriage
+  8,8    two fallen gunners

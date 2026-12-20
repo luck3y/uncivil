@@ -20,6 +20,8 @@ A few pictures in the Union artillery sheet, such as the wagons, are wider than 
 | `confederate-infantry-sheet.png` | 7, 5 |
 | `confederate-cavalry-sheet.png` | 1, 1 |
 | `confederate-artillery-sheet.png` | 3, 1 |
+| `union-horse-artillery-sheet.png` | gun teams in rows 1 and 2, horse drawn over gun and shrunk, by `build_horse_artillery.py` |
+| `confederate-horse-artillery-sheet.png` | guns joined to riders from rows 1 and 2, shrunk, by `build_horse_artillery.py` |
 
 Union figures face left in the game, Confederate ones right. The cut-out figures are in
 `src/assets/units`.

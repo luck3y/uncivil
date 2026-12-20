@@ -1,0 +1,44 @@
+Confederate horse artillery
+===========================
+
+Made with PixelLab. Light guns of the Confederate horse artillery, every gunner mounted, in gray and
+butternut with slouch hats, facing right. No season. The gun teams in rows 1 and 2 are four cells long:
+gun, limber, and two mounted drivers.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Rows 1 and 2: gun teams, four cells each (the game joins each gun to one of its riders)
+  1,1  gun        2,1  limber     3,1  driver on a brown horse    4,1  driver on a brown horse
+  5,1  gun        6,1  limber     7,1  driver on a brown horse    8,1  driver on a brown horse
+  1,2  gun        2,2  limber     3,2  driver at a walk           4,2  driver at a walk
+  5,2  gun        6,2  limber     7,2  driver at a walk           8,2  driver at a walk
+
+Row 3: gunners on foot, two to a cell: standing, saluting, with rammers and shells, pointing
+
+Row 4: gunners at guns
+  1,4    light gun alone
+  2-8,4  a gunner with a gun: kneeling, sighting, ramming, pointing
+
+Rows 5 and 6: guns firing
+  1-5,5  gunners at guns
+  6-7,5  a gun fired, with a cloud of smoke, and the smoke drifting away
+  1-5,6  gunners at guns
+  6-7,6  a muzzle flash and smoke, and the smoke drifting away
+
+Row 7: mounted gunners and officers (a little below the grid)
+  1,7  officer waving his hat
+  2,7  officer with his hat raised high
+  3,7  rider saluting
+  4-8,7  riders
+
+Row 7, lower half, into row 8: riders, some with rammers or sponges over the shoulder
+
+Row 8, along the bottom edge: gear
+  1,8    limber
+  2,8    gun carriage
+  3,8    gun carriage from behind
+  4-5,8  two saddled horses without riders
+  6,8    ammunition chest
+  6-7,8  spare wheel
+  7,8    open chest
+  8,8    rammer, shells and sponges
