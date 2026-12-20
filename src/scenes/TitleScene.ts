@@ -61,7 +61,7 @@ export class TitleScene extends Phaser.Scene {
       .text(
         GAME_W / 2,
         GAME_H - 22,
-        'A turn-based tactics game. Leaders and units are historical; dialog is dramatized. All art is drawn in code.',
+        'A turn-based tactics game. Leaders and units are historical; dialog is dramatized. Art is drawn in code; newspaper pictures are from Wikimedia Commons.',
         { fontFamily: FONT, fontSize: '14px', color: INK },
       )
       .setOrigin(0.5);

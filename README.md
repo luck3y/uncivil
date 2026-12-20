@@ -9,7 +9,7 @@ fight **First Bull Run** (July 1861), **Shiloh** (April 1862), **Antietam**
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
-period accounts. All art is drawn in code and the music and sound effects are synthesized live, so there are no audio files. The only image files are the period pictures in the newspapers.
+period accounts. The game art is drawn in code and the music and sound effects are synthesized live, so there are no audio files. The only image files are the period pictures in the newspapers, from Wikimedia Commons.
 
 ## Running it
 
