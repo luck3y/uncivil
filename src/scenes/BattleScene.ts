@@ -643,10 +643,10 @@ export class BattleScene extends Phaser.Scene {
   /** The medal for a win, its stars one after another, and what the next star takes. */
   private showAward(layer: Phaser.GameObjects.Container, award: Award, side: Side, x: number, y: number, w: number) {
     const { win, first, before } = award;
-    const medal = makeMedal(this, this.battleId, win.stars, x + 62, y + 92, 4);
+    const medal = makeMedal(this, this.battleId, win.stars, x + 62, y + 94, 3);
     layer.add([this.add.rectangle(x, y - 6, w, 2, 0x8b7d5a).setOrigin(0), medal]);
     medal.setScale(0);
-    this.tweens.add({ targets: medal, scale: 4, duration: 350, ease: 'Back.Out' });
+    this.tweens.add({ targets: medal, scale: 3, duration: 350, ease: 'Back.Out' });
     const tx = x + 138;
     for (let i = 0; i < MAX_STARS; i++) {
       const at = tx + 28 + i * 56;

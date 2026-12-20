@@ -47,7 +47,7 @@ export class AchievementsScene extends Phaser.Scene {
       const y = TOP + Math.floor(i / COLS) * CELL_H;
       const earned = starsFor(b.id);
       const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - CELL_W / 2 + 3, y, CELL_W - 6, CELL_H - 4).setVisible(false);
-      makeMedal(this, b.id, earned, x, y + 68, 3);
+      makeMedal(this, b.id, earned, x, y + 68, 2);
       const name = this.add.text(x, y + 142, b.title, { ...lettering(14, 'bold'), color: earned ? INK : FAINT }).setOrigin(0.5);
       name.setScale(Math.min(1, (CELL_W - 12) / name.width));
       makeStars(this, earned, x, y + 164, 1.5);
@@ -86,7 +86,7 @@ export class AchievementsScene extends Phaser.Scene {
     shade.on('pointerdown', () => this.closeDetail());
     const earned = starsFor(b.id);
     layer.add([shade, this.add.zone(x, y, w, h).setOrigin(0).setInteractive(), panel(this, x, y, w, h)]);
-    layer.add([makeMedal(this, b.id, earned, x + 140, y + 160, 6), ...makeStars(this, earned, x + 140, y + 322, 3)]);
+    layer.add([makeMedal(this, b.id, earned, x + 140, y + 160, 4), ...makeStars(this, earned, x + 140, y + 322, 3)]);
 
     const tx = x + 270;
     const tw = w - 270 - 30;

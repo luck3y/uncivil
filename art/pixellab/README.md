@@ -30,6 +30,9 @@ the whole sheet, from `src/assets/effects`.
 The `scene-*.png` pictures show a victory for each side, a defeat and the surrender. They have transparent
 backgrounds, which `build_scenes.py` paints for the copies in `src/assets/scenes`.
 
+The `medals-sheet-*.png` sheets have a medal for each battle and some extras. `build_medals.py` cuts them out and
+makes the bronze and silver ones for `src/assets/medals`.
+
 `terrain-sheet.png` has hills, roads, rivers, bridges, farms, woods, towns and fieldworks in the same
 layout. The game's hills, woods and buildings are cut from it.
 
