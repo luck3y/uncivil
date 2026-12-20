@@ -7,12 +7,15 @@ import * as Phaser from 'phaser';
 import type { Side, UnitType } from '../engine/types';
 import { SIDE_COLORS } from './theme';
 
-// Units that have a pixel art figure (see assets/units/CREDITS.md). The others are drawn below.
+// Units that have a pixel art figure (see assets/units/CREDITS.md). The drawings below stand in if one does not load.
 // Each one faces the way its side does: Union figures left, Confederate ones right.
 const SPRITES: Record<string, string> = {
   'union-infantry': new URL('../assets/units/union-infantry.png', import.meta.url).href,
   'union-cavalry': new URL('../assets/units/union-cavalry.png', import.meta.url).href,
   'union-artillery': new URL('../assets/units/union-artillery.png', import.meta.url).href,
+  'confederate-infantry': new URL('../assets/units/confederate-infantry.png', import.meta.url).href,
+  'confederate-cavalry': new URL('../assets/units/confederate-cavalry.png', import.meta.url).href,
+  'confederate-artillery': new URL('../assets/units/confederate-artillery.png', import.meta.url).href,
 };
 const SPRITE_SIZE = 32;
 /** A figure is enlarged in hard-edged steps first, then shown smaller, so the pixels stay even. */
