@@ -122,6 +122,10 @@ export class BattleScene extends Phaser.Scene {
   private barsG!: Phaser.GameObjects.Graphics;
   private barText!: Phaser.GameObjects.Text;
   private objText!: Phaser.GameObjects.Text;
+  private routText!: Phaser.GameObjects.Text;
+  /** One line per objective in the side panel; pointing at one flashes the place on the map. */
+  private objRows: Phaser.GameObjects.Text[] = [];
+  private objFlash: Phaser.GameObjects.Container | null = null;
   private infoText!: Phaser.GameObjects.Text;
   private logText!: Phaser.GameObjects.Text;
   private endTurnBtn!: Button;
@@ -1126,13 +1130,36 @@ export class BattleScene extends Phaser.Scene {
     this.turnText = this.add.text(x + 16, MAP_Y + 44, '', { fontFamily: FONT, fontSize: '14px', color: INK });
     this.barsG = this.add.graphics();
     this.barText = this.add.text(x + 16, MAP_Y + 74, '', { fontFamily: FONT, fontSize: '13px', color: INK, lineSpacing: 14 });
+    this.routText = this.add.text(x + 16, MAP_Y + 129, '', { fontFamily: FONT, fontSize: '12px', color: '#6b5d42', fontStyle: 'italic' });
     this.objText = this.add.text(x + 16, MAP_Y + 150, '', { fontFamily: FONT, fontSize: '13px', color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
+    this.buildObjectiveRows(x + 16, MAP_Y + 169, w - 32);
     this.add.rectangle(x + 12, MAP_Y + 212, w - 24, 1, 0x8b7d5a).setOrigin(0);
     this.infoText = this.add.text(x + 16, MAP_Y + 222, '', { fontFamily: FONT, fontSize: '14px', color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
     this.add.rectangle(x + 12, MAP_Y + 432, w - 24, 1, 0x8b7d5a).setOrigin(0);
     this.logText = this.add.text(x + 16, MAP_Y + 440, '', { fontFamily: FONT, fontSize: '12px', color: '#4a3f2c', lineSpacing: 2 }).setWordWrapWidth(w - 32);
     this.endTurnBtn = makeButton(this, x + 14, GAME_H - 70, w - 120, 46, 'End Turn', () => this.tryEndTurn(), { fontSize: 20 });
     makeButton(this, x + w - 98, GAME_H - 70, 84, 46, 'Menu', () => this.scene.start('title'), { fontSize: 15 });
+  }
+
+  private buildObjectiveRows(x: number, y: number, w: number) {
+    this.objFlash = null;
+    this.objRows = this.state.objectives.map((o, i) => {
+      const row = this.add.text(x, y + i * 19, '', { fontFamily: FONT, fontSize: '13px', color: INK }).setFixedSize(w, 19).setInteractive({ useHandCursor: true });
+      const hide = () => {
+        if (this.objFlash) this.tweens.killTweensOf(this.objFlash);
+        this.objFlash?.destroy();
+        this.objFlash = null;
+        row.setColor(INK);
+      };
+      row.on('pointerover', () => {
+        hide();
+        row.setColor('#b4500a');
+        this.objFlash = drawPlaces(this, [{ x: o.x, y: o.y, name: o.name }]).setDepth(60);
+        this.tweens.add({ targets: this.objFlash, alpha: { from: 1, to: 0.15 }, duration: 320, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+      });
+      row.on('pointerout', hide);
+      return row;
+    });
   }
 
   private refreshPanel() {
@@ -1147,9 +1174,10 @@ export class BattleScene extends Phaser.Scene {
     // strength bars with rout line
     const g = this.barsG;
     g.clear();
-    const bx = PANEL_X + 120;
-    const bw = PANEL_W - 140;
+    const bx = PANEL_X + 128;
+    const bw = PANEL_W - 148;
     const lines: string[] = [];
+    let marks = false;
     (['union', 'confederate'] as Side[]).forEach((side, i) => {
       const y = MAP_Y + 76 + i * 30;
       const fielded = this.state.fielded[side];
@@ -1159,24 +1187,25 @@ export class BattleScene extends Phaser.Scene {
       g.fillStyle(SIDE_COLORS[side].main, 1).fillRect(bx, y, bw * frac, 14);
       const rout = this.state.scenario.routThreshold[side];
       const rx = bx + bw * rout;
-      if (rout && canRout(this.state, side)) for (const [width, color] of [[6, 0xffffff], [3, 0x1a1a1a]]) g.lineStyle(width, color, 1).lineBetween(rx, y - 4, rx, y + 18);
+      if (rout && canRout(this.state, side)) {
+        marks = true;
+        for (const [width, color] of [[6, 0xffffff], [3, 0x1a1a1a]]) g.lineStyle(width, color, 1).lineBetween(rx, y - 4, rx, y + 18);
+      }
       g.lineStyle(1, 0x2b2419, 1).strokeRect(bx, y, bw, 14);
       lines.push(`${SIDE_COLORS[side].name} ${Math.round(frac * 100)}%`);
     });
     this.barText.setText(lines.join('\n'));
+    this.routText.setText(marks ? 'Below its black mark, an army flees and loses.' : '');
 
-    const heading = this.state.scenario.tutorial ? 'Tutorial: follow the instructions below.' : 'Objectives (black line on bars = rout point)';
+    const heading = this.state.scenario.tutorial ? 'Tutorial: follow the instructions below.' : 'Objectives (point at one to find it)';
     const count = (sd: Side) => `★ ${SIDE_COLORS[sd].name} units left: ${this.state.units.filter((u) => u.side === sd).length}${pendingReinforcements(this.state, sd) ? ', more coming' : ''}`;
     if (this.state.scenario.annihilation) this.objText.setText(`Annihilation: destroy every enemy unit\n${count('union')}\n${count('confederate')}`);
-    else this.objText.setText(
-      `${heading}\n` +
-        this.state.objectives
-          .map((o) => {
-            const status = o.owner === o.capturedBy ? 'TAKEN' : o.capturePoints < 20 ? `capture ${o.capturePoints}/20` : 'held';
-            return `★ ${o.name} (${status})`;
-          })
-          .join('\n'),
-    );
+    else this.objText.setText(heading);
+    this.objRows.forEach((row, i) => {
+      const o = this.state.objectives[i];
+      const status = o.owner === o.capturedBy ? 'TAKEN' : o.capturePoints < 20 ? `capture ${o.capturePoints}/20` : 'held';
+      row.setText(`★ ${o.name} (${status})`);
+    });
 
     this.logText.setText(this.state.log.slice(-5).join('\n'));
     const humanTurn = this.controllers[s] === 'human' && (this.mode === 'idle' || this.mode === 'selected');
