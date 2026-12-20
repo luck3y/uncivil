@@ -15,7 +15,10 @@ POSES = {
     'confederate-cavalry': ('right', [(1, 1), (1, 3), (2, 3), (3, 3), (7, 3), (8, 3), (2, 4), (6, 5), (4, 3)]),
     'union-artillery': ('right', [(6, 5), (2, 5), (4, 3), (5, 3), (6, 3), (7, 3), (8, 3), (4, 5), (6, 8), (8, 8)]),
     'confederate-artillery': ('right', [(3, 1), (2, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1), (1, 2), (2, 2), (4, 3)]),
+    'union-sharpshooter': ('right', [(1, 1), (3, 1), (5, 2), (1, 5), (4, 5), (2, 6), (5, 6), (1, 7), (4, 7), (7, 7)]),
 }
+# kinds whose figures stand on the cell's bottom edge, lifted to stand where the infantry do
+FEET_AT = {'sharpshooter': 30}
 
 
 def clean(figure):
@@ -51,5 +54,9 @@ if __name__ == '__main__':
             figure = clean(sheet.crop(((col - 1) * 32, (r - 1) * 32, col * 32, r * 32)))
             if facing != wanted:
                 figure = figure.transpose(Image.FLIP_LEFT_RIGHT)
+            if kind in FEET_AT:
+                lift = figure.getbbox()[3] - FEET_AT[kind]
+                if lift > 0:
+                    figure = figure.crop((0, lift, 32, 32 + lift))
             row.paste(figure, (i * 32, 0))
         row.save(f'src/assets/units/{name}-poses.png', optimize=True)

@@ -27,6 +27,7 @@ const POSES: Record<string, string> = {
   'confederate-artillery': new URL('../assets/units/confederate-artillery-poses.png', import.meta.url).href,
   'union-horse': new URL('../assets/units/union-horse-poses.png', import.meta.url).href,
   'confederate-horse': new URL('../assets/units/confederate-horse-poses.png', import.meta.url).href,
+  'union-sharpshooter': new URL('../assets/units/union-sharpshooter-poses.png', import.meta.url).href,
 };
 /** Whose figures a kind of unit shows until it has its own. */
 const BORROWS: Partial<Record<UnitType, UnitType>> = { horse: 'artillery', sharpshooter: 'infantry' };
