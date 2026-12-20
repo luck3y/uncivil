@@ -1,0 +1,111 @@
+"""Cut the map tiles out of the PixelLab sheets: python art/pixellab/build_terrain.py (needs Pillow).
+
+Writes src/assets/tiles/terrain.png, 32x32 tiles, 8 to a row, in the order of TILES. The sheets are
+mended on the way: dark lines along tile edges go, and pieces that stop short of the edge are drawn out to it.
+"""
+from pathlib import Path
+from PIL import Image
+
+HERE = Path(__file__).parent
+S = 32
+GROUND, WATER, THINGS, WORKS = (Image.open(HERE / f'{n}-sheet.png').convert('RGBA') for n in ('ground', 'water', 'terrain', 'works'))
+
+
+def cut(sheet, col, row):
+    return sheet.crop(((col - 1) * S, (row - 1) * S, col * S, row * S))
+
+
+def mend(t):
+    """Replace a dark line along the right or lower edge by the pixels beside it."""
+    p = t.load()
+    dark = lambda q: q[3] > 128 and q[0] + q[1] + q[2] < 90
+    solid = lambda qs: [q for q in qs if q[3] > 128]
+    col = solid([p[S - 1, y] for y in range(S)])
+    if col and sum(map(dark, col)) > len(col) * 0.6:
+        for y in range(S):
+            p[S - 1, y] = p[S - 2, y]
+    row = solid([p[x, S - 1] for x in range(S)])
+    if row and sum(map(dark, row)) > len(row) * 0.6:
+        for x in range(S):
+            p[x, S - 1] = p[x, S - 2]
+    return t
+
+
+def stretch(t, sides='NESW', margin=2, dx=0, dy=0):
+    """Shift a piece, then draw its ends out to the edges of the tile."""
+    out = Image.new('RGBA', (S, S))
+    out.paste(t, (dx, dy))
+    p = out.load()
+    for k in range(S):
+        for i in range(margin):
+            if 'W' in sides and dx >= 0: p[i + dx if dx + i < S else i, k] = p[margin + dx, k]
+            if 'N' in sides and dy >= 0: p[k, i + dy if dy + i < S else i] = p[k, margin + dy]
+            if 'E' in sides: p[S - 1 - i, k] = p[min(S - 1, S - 1 - margin + min(dx, 0)), k] if dx >= 0 else p[S - 1 - margin + dx, k]
+            if 'S' in sides: p[k, S - 1 - i] = p[k, S - 1 - margin] if dy >= 0 else p[k, S - 1 - margin + dy]
+    return out
+
+
+def turn(t, quarters):
+    """Turn clockwise."""
+    return t.rotate(-90 * quarters)
+
+
+def lighter(t):
+    return t.point([min(255, int(v * k)) for k in (1.17, 1.22, 1.3) for v in range(256)] + list(range(256)))
+
+
+def bed_only(t):
+    """A railroad bed with ties but no rails: paint each rail with the pixels next to it."""
+    p = t.load()
+    for y in range(S):
+        xs = [x for x in range(S) if p[x, y][3] > 128]
+        if not xs:
+            continue
+        for x in range(10, 22):
+            p[x, y] = p[16, y]
+    return t
+
+
+def deck(t):
+    """Only the bridge itself, without the creek and the road at its ends."""
+    p = t.load()
+    for y in range(S):
+        for x in range(S):
+            if y < 7 or y > 24 or x < 6 or x > 25:
+                p[x, y] = (0, 0, 0, 0)
+    return t
+
+
+TILES = (
+    [lighter(mend(cut(GROUND, c, 1))) for c in range(1, 9)]
+    # Dirt road: north-south, south-east corner, north-east-south junction, crossing, end open to the south
+    + [mend(cut(GROUND, 1, 3)), mend(cut(GROUND, 3, 3)), stretch(mend(cut(GROUND, 1, 4)), 'E', 1), stretch(mend(cut(GROUND, 3, 4)), 'E', 1), mend(cut(GROUND, 4, 4))]
+    # Sunken lane, the same shapes
+    + [mend(cut(GROUND, 1, 7)), turn(mend(cut(GROUND, 3, 7)), 2), turn(mend(cut(GROUND, 8, 7)), 1), mend(cut(GROUND, 7, 7)), turn(mend(cut(GROUND, 4, 7)), 1)]
+    # Creek: north-south, south-east corner, junction
+    + [stretch(cut(WATER, 1, 4), 'NS'), None, stretch(cut(WATER, 7, 4), 'NES')]
+    # Railroad: north-south, south-east corner, and an unfinished one
+    + [stretch(cut(WATER, 1, 6), 'NS'), turn(stretch(cut(WATER, 3, 6), 'NW'), 2), bed_only(stretch(cut(WATER, 1, 7), 'NS'))]
+    # Bridges for a road from west to east: wood, stone
+    + [deck(cut(WATER, 3, 5)), cut(WATER, 5, 5)]
+    # Hills, summer woods, autumn woods, winter woods
+    + [cut(THINGS, 1, 1), cut(THINGS, 2, 1)]
+    + [cut(THINGS, 1, 6), cut(THINGS, 2, 6), cut(THINGS, 3, 6), cut(THINGS, 6, 6), cut(THINGS, 4, 6)]
+    # Farms, town houses, the place to be taken
+    + [cut(THINGS, 2, 5), cut(THINGS, 1, 5), cut(THINGS, 1, 7), cut(THINGS, 2, 7), cut(THINGS, 3, 7), cut(THINGS, 4, 7)]
+    # Trench from west to east, a short trench
+    + [stretch(cut(WORKS, 1, 7), 'EW', 1), cut(WORKS, 3, 7)]
+)
+# The creek's corner sits off the middle of its tile
+corner = cut(WATER, 4, 4)
+moved = Image.new('RGBA', (S, S))
+moved.paste(corner, (-6, 4))
+TILES[19] = turn(moved, 3)
+
+if __name__ == '__main__':
+    rows = -(-len(TILES) // 8)
+    sheet = Image.new('RGBA', (8 * S, rows * S))
+    for i, t in enumerate(TILES):
+        sheet.paste(t, (i % 8 * S, i // 8 * S))
+    sheet.save(HERE.parents[1] / 'src/assets/tiles/terrain.png', optimize=True)
+    print(len(TILES), 'tiles')

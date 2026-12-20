@@ -11,7 +11,7 @@ screen, or watch the computer play itself.
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
 period accounts. The music and sound effects are synthesized live, so there are no audio files. The soldiers, portraits and screens are drawn in code. The newspapers use period pictures from Wikimedia Commons.
 
-The map tiles are from [Toen's Medieval Strategy Sprite Pack](https://toen.itch.io/toens-medieval-strategy) by Andre Mari Coppola, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with changes. [Details](src/assets/tiles/CREDITS.md). The soldiers were generated with [PixelLab](https://www.pixellab.ai/). [Details](src/assets/units/CREDITS.md).
+The map tiles and the soldiers were generated with [PixelLab](https://www.pixellab.ai/). Details: [tiles](src/assets/tiles/CREDITS.md), [soldiers](src/assets/units/CREDITS.md).
 
 ## Running it
 

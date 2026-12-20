@@ -21,11 +21,11 @@ Union figures face left in the game, Confederate ones right. The cut-out figures
 `src/assets/units`.
 
 `terrain-sheet.png` has hills, roads, rivers, bridges, farms, woods, towns and fieldworks in the same
-layout. Nothing in the game is cut from it yet.
+layout. The game's hills, woods and buildings are cut from it.
 
 `ground-sheet.png` has grass, fields, dirt roads, rutted roads and sunken lanes. The roads leave each tile
 at pixels 10 to 21 and the lanes at about 6 to 25, so the pieces join up in any direction. Some tiles have
-a dark line along the right or lower edge, which has to be mended before use. Not used in the game yet.
+a dark line along the right or lower edge, which has to be mended before use.
 
 `water-sheet.png` has creeks, fords, bridges and railroads, with more roads and lanes. Most pieces stop
 two pixels short of the edge of their tile.
@@ -33,3 +33,6 @@ two pixels short of the edge of their tile.
 `works-sheet.png` has trenches, stone walls, fences, abatis, camps, boulders and a round hill, with more
 roads, creeks, bridges and railroads. Its roads and creeks are a little narrower than those in the other
 sheets. Many tiles have a black line along the right or lower edge.
+
+`build_terrain.py` cuts the map tiles in `src/assets/tiles/terrain.png` out of these four sheets and mends
+their edges. It needs Python with Pillow.
