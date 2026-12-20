@@ -66,6 +66,9 @@ Polk, Early, Pemberton, McCulloch; Joseph E. Johnston, Pillow, Price, Stuart.
 `portraits-4-sheet.png` has 16 more: McCook, Sickles, Lew Wallace, Sigel; Lyon, Sumner, Meagher, Chamberlain;
 Albert Sidney Johnston, Richard H. Anderson, A. P. Stewart, Fitzhugh Lee; Loring, Stephen D. Lee, Floyd, Bowen.
 
+`portraits-5-sheet.png` has 16 more: Buford, Reynolds, Sedgwick, Kearny; Schofield, Upton, Heintzelman, Doubleday;
+D. H. Hill, Armistead, Hampton, Wheeler; Rodes, Ramseur, E. Porter Alexander, Nathan Evans.
+
 `portraits-politicians-sheet.png` has 16 politicians, not used yet: Lincoln, Seward, Stanton, Chase; Welles, Andrew
 Johnson, Thaddeus Stevens, Frederick Douglass; Jefferson Davis, Alexander Stephens, Benjamin, Seddon; Mallory,
 Memminger, Reagan, Vance.
