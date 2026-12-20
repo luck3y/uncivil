@@ -3,7 +3,7 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { DIALOG_SECONDS, getAutoDialog, getDialogSeconds, getSkipDialog, getSkipNotes, getVolume, setAutoDialog, setDialogSeconds, setSkipDialog, setSkipNotes, setVolume, type VolumeKind } from './settings';
 import { FONT, INK, PAPER, PAPER_DARK } from './theme';
-import { makeSlider, panel } from './widgets';
+import { icon, makeSlider, panel, stretched } from './widgets';
 
 const BTN_W = 118;
 const BTN_H = 28;
@@ -13,14 +13,18 @@ const DEPTH = 110;
 /** A small button, optionally bound to a key. Returns a redraw function. */
 function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: string | null, text: () => string, toggle: () => void): () => void {
   const g = scene.add.graphics().setDepth(DEPTH);
+  const art = stretched(scene, 'brown', x, y, BTN_W, BTN_H)?.setDepth(DEPTH);
   const label = scene.add
     .text(x + BTN_W / 2, y + BTN_H / 2, '', { fontFamily: FONT, fontSize: '14px', color: '#efe3c2', fontStyle: 'bold' })
     .setOrigin(0.5)
     .setDepth(DEPTH + 1);
   const draw = (hover = false) => {
     g.clear();
-    g.fillStyle(hover ? 0x5a4a34 : 0x3d3226, 1).fillRoundedRect(x, y, BTN_W, BTN_H, 6);
-    g.lineStyle(1.5, 0xcdbf98, 0.8).strokeRoundedRect(x, y, BTN_W, BTN_H, 6);
+    label.setColor(hover ? '#ffd84a' : '#efe3c2');
+    if (!art) {
+      g.fillStyle(hover ? 0x5a4a34 : 0x3d3226, 1).fillRoundedRect(x, y, BTN_W, BTN_H, 6);
+      g.lineStyle(1.5, 0xcdbf98, 0.8).strokeRoundedRect(x, y, BTN_W, BTN_H, 6);
+    }
     label.setText(text());
   };
   draw();
@@ -168,14 +172,18 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     const py = rowY(row);
     const state = valueText(py);
     const pill = scene.add.graphics();
+    const box = icon(scene, 'box', px + 13, py);
+    const ticked = icon(scene, 'ticked', px + 13, py);
     const draw = () => {
       const on = get();
       pill.clear();
+      ticked?.setVisible(on);
+      state.setText(on ? 'on' : 'off');
+      if (box) return;
       pill.fillStyle(on ? 0x2f4e8c : PAPER_DARK, 1).fillRoundedRect(px, py - 10, 42, 20, 10);
       pill.lineStyle(1.5, 0x2b2419, 1).strokeRoundedRect(px, py - 10, 42, 20, 10);
       pill.fillStyle(PAPER, 1).fillCircle(px + (on ? 32 : 10), py, 8);
       pill.lineStyle(1.5, 0x2b2419, 1).strokeCircle(px + (on ? 32 : 10), py, 8);
-      state.setText(on ? 'on' : 'off');
     };
     draw();
     const zone = scene.add.zone(x + w / 2, py, w - 20, 30).setInteractive({ useHandCursor: true });
@@ -185,7 +193,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
       set(!get());
       draw();
     });
-    layer.add([label(py, name), pill, state, zone]);
+    layer.add([label(py, name), pill, ...(box && ticked ? [box, ticked] : []), state, zone]);
   };
   addSwitch(3, 'Auto dialog', getAutoDialog, (on) => {
     setAutoDialog(on);

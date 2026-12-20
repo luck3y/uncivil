@@ -364,7 +364,7 @@ export class BattleScene extends Phaser.Scene {
       const x = PANEL_X + 6;
       const y = MAP_Y + 436;
       const h = GAME_H - 76 - y;
-      panel(this, x, y, PANEL_W - 12, h).setDepth(30).lineStyle(4, 0xd9a520, 1).strokeRoundedRect(x, y, PANEL_W - 12, h, 8);
+      panel(this, x, y, PANEL_W - 12, h, 1, true).setDepth(30);
       this.hintText = this.add.text(x + 14, y + 12, '', { fontFamily: FONT, fontSize: '16px', color: INK, lineSpacing: 3 }).setWordWrapWidth(PANEL_W - 40).setDepth(31);
       this.lessonG = this.add.graphics().setDepth(20);
       this.tweens.add({ targets: this.lessonG, alpha: 0.35, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.InOut' });

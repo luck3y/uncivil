@@ -7,7 +7,7 @@ import { drawTerrain } from '../ui/draw';
 import { addAnnihilationCheckbox, addHistoricalCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { getAnnihilation, setAnnihilation } from '../ui/settings';
-import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, SIDE_COLORS, TILE } from '../ui/theme';
+import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, TILE } from '../ui/theme';
 import { makeButton, panel } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
 import { startBattle } from './resume';
@@ -47,7 +47,7 @@ export class SelectScene extends Phaser.Scene {
     const marks = this.add.graphics();
     const pick = (i: number) => {
       this.picked = i;
-      marks.clear().lineStyle(5, 0xd9a520, 1).strokeRoundedRect(place(i).bx - 2, place(i).by - 2, bw + 4, h + 4, 8);
+      marks.clear().lineStyle(4, 0xf0b92c, 1).strokeRect(place(i).bx, place(i).by, bw, h);
       this.showDetail();
     };
     const y = 96 + perCol * row + 10;
@@ -86,8 +86,8 @@ export class SelectScene extends Phaser.Scene {
     };
     const bw = 393;
     const right = x + bw + 16;
-    layer.add(makeButton(this, x, 436, bw, 70, 'Command the Union', () => start('union'), { fill: SIDE_COLORS.union.light, fontSize: 20 }));
-    layer.add(makeButton(this, right, 436, bw, 70, 'Command the Confederacy', () => start('confederate'), { fill: SIDE_COLORS.confederate.light, fontSize: 20 }));
+    layer.add(makeButton(this, x, 436, bw, 70, 'Command the Union', () => start('union'), { look: 'blue', fontSize: 20 }));
+    layer.add(makeButton(this, right, 436, bw, 70, 'Command the Confederacy', () => start('confederate'), { look: 'red', fontSize: 20 }));
     layer.add(makeButton(this, x, 524, bw, 54, 'Two players (same screen)', () => start('hotseat')));
     layer.add(makeButton(this, right, 524, bw, 54, 'Watch the computer play', () => start('watch')));
   }

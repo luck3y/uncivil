@@ -5,12 +5,16 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getHistorical, setHistorical } from './settings';
 import { FONT, GAME_H, GAME_W, INK } from './theme';
-import { panel } from './widgets';
+import { icon, panel } from './widgets';
 
 const BACKDROP = 'backdrop';
 const BACKDROP_URL = new URL('../assets/menu/backdrop.png', import.meta.url).href;
 
+const TITLE = 'title-lettering';
+const TITLE_URL = new URL('../assets/menu/title.png', import.meta.url).href;
+
 export function loadBackdrop(scene: Phaser.Scene) {
+  if (!scene.textures.exists(TITLE)) scene.load.image(TITLE, TITLE_URL);
   if (!scene.textures.exists(BACKDROP)) scene.load.image(BACKDROP, BACKDROP_URL);
 }
 
@@ -37,6 +41,16 @@ export function drawBackdrop(scene: Phaser.Scene) {
   }
 }
 
+/** The name of the game, with its top left corner at (x, y). */
+export function drawTitle(scene: Phaser.Scene, x: number, y: number) {
+  if (scene.textures.exists(TITLE)) {
+    scene.textures.get(TITLE).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    scene.add.image(x, y, TITLE).setOrigin(0).setScale(3);
+    return;
+  }
+  scene.add.text(x, y + 26, 'MOST UNCIVIL', { fontFamily: FONT, fontSize: '84px', color: '#efe3c2', fontStyle: 'bold' }).setStroke('#1b1712', 8);
+}
+
 /** Heading for a menu screen. */
 export function drawHeading(scene: Phaser.Scene, text: string) {
   scene.add.text(30, 14, text, { fontFamily: FONT, fontSize: '40px', color: '#efe3c2', fontStyle: 'bold' }).setStroke('#1b1712', 7);
@@ -53,7 +67,7 @@ export function addAnnihilationCheckbox(scene: Phaser.Scene, cx: number, y: numb
 }
 
 function addCheckbox(scene: Phaser.Scene, cx: number, y: number, text: string, get: () => boolean, set: (on: boolean) => void) {
-  const size = 20;
+  const size = 26;
   const gap = 10;
   const label = scene.add
     .text(cx + (size + gap) / 2, y, text, {
@@ -66,10 +80,14 @@ function addCheckbox(scene: Phaser.Scene, cx: number, y: number, text: string, g
     .setDepth(1);
   const w = size + gap + label.width;
   const x = cx - w / 2;
-  panel(scene, x - 16, y - 16, w + 32, 32, 0.92);
+  panel(scene, x - 14, y - 18, w + 32, 36, 0.92);
   const g = scene.add.graphics();
+  const box = icon(scene, 'box', x + size / 2, y);
+  const ticked = icon(scene, 'ticked', x + size / 2, y);
   const draw = () => {
     g.clear();
+    ticked?.setVisible(get());
+    if (box) return;
     g.fillStyle(0xefe3c2, 1).fillRoundedRect(x, y - size / 2, size, size, 4);
     g.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(x, y - size / 2, size, size, 4);
     if (get()) g.lineStyle(3.5, 0x2f4e8c, 1).lineBetween(x + 4, y, x + 9, y + 5).lineBetween(x + 8, y + 5, x + 16, y - 5);

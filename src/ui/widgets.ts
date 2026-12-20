@@ -1,6 +1,51 @@
 import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
-import { FONT, INK, PAPER, PAPER_DARK } from './theme';
+import { FONT, INK, PAPER, PAPER_DARK, SIDE_COLORS } from './theme';
+
+const SHEET = 'interface';
+const SHEET_URL = new URL('../assets/menu/interface.png', import.meta.url).href;
+/** Panels and buttons in the sheet, with the size of their corners; the icons after them, with their own size. */
+const PIECES = { panel: 18, cream: 12, pointed: 12, gray: 12, brown: 12, blue: 12, red: 12, gold: 12 };
+const ICONS = { box: [26, 26], ticked: [26, 26], knob: [21, 22] };
+type Piece = keyof typeof PIECES;
+const CELL = 48;
+
+export function loadInterface(scene: Phaser.Scene) {
+  if (!scene.textures.exists(SHEET)) scene.load.image(SHEET, SHEET_URL);
+}
+
+/** Whether the pixel art is there. Without it, or without WebGL, everything is drawn plainly. */
+function hasArt(scene: Phaser.Scene): boolean {
+  if (!scene.textures.exists(SHEET) || scene.renderer.type !== Phaser.WEBGL) return false;
+  const texture = scene.textures.get(SHEET);
+  if (!texture.has('panel')) {
+    texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    const pieces = Object.entries(PIECES);
+    pieces.forEach(([name, corner], i) => texture.add(name, 0, i * CELL, 0, corner * 2 + 8, corner * 2 + 8));
+    Object.entries(ICONS).forEach(([name, [w, h]], i) => texture.add(name, 0, (pieces.length + i) * CELL, 0, w, h));
+  }
+  return true;
+}
+
+/** A panel or button stretched to any size, with its top left corner at (x, y). Null without the pixel art. */
+export function stretched(scene: Phaser.Scene, piece: Piece, x: number, y: number, w: number, h: number): Phaser.GameObjects.NineSlice | null {
+  if (!hasArt(scene)) return null;
+  const k = PIECES[piece];
+  return scene.add.nineslice(Math.round(x), Math.round(y), SHEET, piece, Math.round(w), Math.round(h), k, k, k, k).setOrigin(0);
+}
+
+/** A small picture centred on (x, y). Null without the pixel art. */
+export function icon(scene: Phaser.Scene, name: keyof typeof ICONS, x: number, y: number): Phaser.GameObjects.Image | null {
+  return hasArt(scene) ? scene.add.image(Math.round(x), Math.round(y), SHEET, name) : null;
+}
+
+/** Colours a button can have, with the plain fill and the text that go with each. */
+const LOOKS = {
+  cream: { fill: PAPER, text: INK },
+  blue: { fill: SIDE_COLORS.union.light, text: INK },
+  red: { fill: SIDE_COLORS.confederate.light, text: INK },
+  gold: { fill: 0xffd84a, text: INK },
+};
 
 export interface Button extends Phaser.GameObjects.Container {
   setEnabled(on: boolean): Button;
@@ -15,23 +60,33 @@ export function makeButton(
   h: number,
   label: string,
   onClick: () => void,
-  opts: { fill?: number; textColor?: string; fontSize?: number } = {},
+  opts: { look?: keyof typeof LOOKS; fontSize?: number } = {},
 ): Button {
   const c = scene.add.container(x, y) as Button;
   const g = scene.add.graphics();
-  const fill = opts.fill ?? PAPER;
+  const look = opts.look ?? 'cream';
+  const art = stretched(scene, look, 0, 0, w, h);
+  const pointed = art && (look === 'cream' ? stretched(scene, 'pointed', 0, 0, w, h)! : scene.add.rectangle(4, 4, w - 8, h - 8, 0xffffff, 0.16).setOrigin(0));
+  const gray = art && stretched(scene, 'gray', 0, 0, w, h)!;
   const draw = (hover: boolean, enabled: boolean) => {
     g.clear();
+    if (art) {
+      g.fillStyle(0x000000, 0.3).fillRect(4, 4, w, h);
+      art.setVisible(enabled);
+      pointed!.setVisible(enabled && hover);
+      gray!.setVisible(!enabled);
+      return;
+    }
     g.fillStyle(0x000000, 0.3).fillRoundedRect(2, 3, w, h, 6);
-    g.fillStyle(enabled ? (hover ? 0xfff6d8 : fill) : PAPER_DARK, 1).fillRoundedRect(0, 0, w, h, 6);
+    g.fillStyle(enabled ? (hover ? 0xfff6d8 : LOOKS[look].fill) : PAPER_DARK, 1).fillRoundedRect(0, 0, w, h, 6);
     g.lineStyle(2, 0x2b2419, enabled ? 1 : 0.4).strokeRoundedRect(0, 0, w, h, 6);
   };
   let enabled = true;
   draw(false, true);
   const t = scene.add
-    .text(w / 2, h / 2, label, { fontFamily: FONT, fontSize: `${opts.fontSize ?? 16}px`, color: opts.textColor ?? INK, fontStyle: 'bold' })
+    .text(w / 2, h / 2, label, { fontFamily: FONT, fontSize: `${opts.fontSize ?? 16}px`, color: art && (look === 'blue' || look === 'red') ? '#fff8e0' : LOOKS[look].text, fontStyle: 'bold', align: 'center' })
     .setOrigin(0.5);
-  c.add([g, t]);
+  c.add([g, ...(art ? [art, pointed!, gray!] : []), t]);
   c.setSize(w, h);
   const zone = scene.add.zone(w / 2, h / 2, w, h).setInteractive({ useHandCursor: true });
   c.add(zone);
@@ -68,6 +123,8 @@ export function makeSlider(
   const c = scene.add.container(x, y) as Slider;
   const g = scene.add.graphics();
   c.add(g);
+  const knob = icon(scene, 'knob', 0, 0);
+  if (knob) c.add(knob);
   const draw = () => {
     const at = w * opts.get();
     const dim = opts.dimmed?.() ?? false;
@@ -75,8 +132,8 @@ export function makeSlider(
     g.fillStyle(PAPER_DARK, 1).fillRoundedRect(0, -4, w, 8, 4);
     if (at > 1) g.fillStyle(dim ? 0x8b7d5a : 0x2f4e8c, 1).fillRoundedRect(0, -4, at, 8, Math.min(4, at / 2));
     g.lineStyle(1.5, 0x2b2419, 1).strokeRoundedRect(0, -4, w, 8, 4);
-    g.fillStyle(PAPER, 1).fillCircle(at, 0, 9);
-    g.lineStyle(2, 0x2b2419, 1).strokeCircle(at, 0, 9);
+    if (knob) knob.setX(Math.round(at));
+    else g.fillStyle(PAPER, 1).fillCircle(at, 0, 9).lineStyle(2, 0x2b2419, 1).strokeCircle(at, 0, 9);
   };
   let dragging = false;
   const follow = (p: Phaser.Input.Pointer) => {
@@ -110,11 +167,20 @@ export function makeSlider(
   return c;
 }
 
-export function panel(scene: Phaser.Scene, x: number, y: number, w: number, h: number, alpha = 1): Phaser.GameObjects.Graphics {
+/** A sheet of paper for text and buttons. `marked` puts a gold line around it. */
+export function panel(scene: Phaser.Scene, x: number, y: number, w: number, h: number, alpha = 1, marked = false): Phaser.GameObjects.Container {
   const g = scene.add.graphics();
-  g.fillStyle(0x000000, 0.35 * alpha).fillRoundedRect(x + 3, y + 4, w, h, 8);
-  g.fillStyle(PAPER, alpha).fillRoundedRect(x, y, w, h, 8);
-  g.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(x, y, w, h, 8);
-  g.lineStyle(1, 0x8b7d5a, 0.6).strokeRoundedRect(x + 5, y + 5, w - 10, h - 10, 5);
-  return g;
+  const c = scene.add.container(0, 0, [g]);
+  const art = stretched(scene, h < 50 ? 'cream' : 'panel', x, y, w, h);
+  if (art) {
+    g.fillStyle(0x000000, 0.35).fillRect(x + 4, y + 4, w, h);
+    c.add(art);
+  } else {
+    g.fillStyle(0x000000, 0.35 * alpha).fillRoundedRect(x + 3, y + 4, w, h, 8);
+    g.fillStyle(PAPER, alpha).fillRoundedRect(x, y, w, h, 8);
+    g.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(x, y, w, h, 8);
+    g.lineStyle(1, 0x8b7d5a, 0.6).strokeRoundedRect(x + 5, y + 5, w - 10, h - 10, 5);
+  }
+  if (marked) c.add(scene.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x, y, w, h));
+  return c;
 }

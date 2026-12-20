@@ -10,9 +10,9 @@ import { makeUnitCounter } from '../ui/draw';
 import { loadSoldiers } from '../ui/figures';
 import { loadPortraits } from '../ui/portraits';
 import { loadMapTiles } from '../ui/mapart';
-import { addHistoricalCheckbox, drawBackdrop, loadBackdrop } from '../ui/menu';
+import { addHistoricalCheckbox, drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
 import { getDialogVoice, getUnitStyle, setDialogVoice, setUnitStyle, type DialogVoice, type UnitStyle } from '../ui/settings';
-import { makeButton, panel } from '../ui/widgets';
+import { loadInterface, makeButton, panel, stretched } from '../ui/widgets';
 import { resumeBattle, startBattle, waitingBattle } from './resume';
 
 const sampleVoice = () => sfx.speak('Form line of battle! Skirmishers, forward!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 });
@@ -27,24 +27,23 @@ export class TitleScene extends Phaser.Scene {
     loadSoldiers(this);
     loadPortraits(this);
     loadBackdrop(this);
+    loadInterface(this);
   }
 
   create() {
     drawBackdrop(this);
 
-    this.add
-      .text(GAME_W / 2, 92, 'MOST UNCIVIL', { fontFamily: FONT, fontSize: '84px', color: '#efe3c2', fontStyle: 'bold' })
-      .setOrigin(0.5)
-      .setStroke('#1b1712', 8);
+    drawTitle(this, 106, 12);
     const waiting = waitingBattle(this)?.progress;
     if (waiting) {
-      makeButton(this, GAME_W / 2 - 290, 142, 580, 50, `Resume battle: ${waiting.title}, ${waiting.turn}`, () => {
+      makeButton(this, 850, 124, 324, 64, `Resume battle\n${waiting.title}, ${waiting.turn}`, () => {
         music.unlock();
         resumeBattle(this);
-      }, { fontSize: 20, fill: 0xffd84a });
-    } else this.add
-      .text(GAME_W / 2, 160, 'Battles of the American Civil War', { fontFamily: FONT, fontSize: '28px', color: '#efe3c2', fontStyle: 'italic' })
-      .setOrigin(0.5)
+      }, { fontSize: 18, look: 'gold' });
+    }
+    this.add
+      .text(110, 182, 'Battles of the American Civil War', { fontFamily: FONT, fontSize: '28px', color: '#efe3c2', fontStyle: 'italic' })
+      .setOrigin(0, 0.5)
       .setStroke('#1b1712', 5);
 
     music.play('title');
@@ -158,6 +157,7 @@ export class TitleScene extends Phaser.Scene {
     const segH = 32;
     const x = right - segW * 2;
     const g = this.add.graphics();
+    const art = options.map((_o, i) => [stretched(this, 'cream', x + segW * i, y, segW, segH), stretched(this, 'brown', x + segW * i, y, segW, segH)]);
     const labels = options.map(([, label], i) =>
       this.add
         .text(x + segW * i + segW / 2, y + segH / 2, label, { fontFamily: FONT, fontSize: '15px', color: INK, fontStyle: 'bold' })
@@ -167,10 +167,12 @@ export class TitleScene extends Phaser.Scene {
       g.clear();
       options.forEach(([id], i) => {
         const on = id === current();
-        g.fillStyle(on ? 0x2b2419 : 0xefe3c2, 1).fillRoundedRect(x + segW * i, y, segW, segH, i === 0 ? { tl: 6, bl: 6, tr: 0, br: 0 } : { tl: 0, bl: 0, tr: 6, br: 6 });
+        art[i][0]?.setVisible(!on);
+        art[i][1]?.setVisible(on);
+        if (!art[i][0]) g.fillStyle(on ? 0x2b2419 : 0xefe3c2, 1).fillRoundedRect(x + segW * i, y, segW, segH, i === 0 ? { tl: 6, bl: 6, tr: 0, br: 0 } : { tl: 0, bl: 0, tr: 6, br: 6 });
         labels[i].setColor(on ? '#efe3c2' : INK);
       });
-      g.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(x, y, segW * 2, segH, 6);
+      if (!art[0][0]) g.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(x, y, segW * 2, segH, 6);
     };
     options.forEach(([id], i) => {
       const zone = this.add.zone(x + segW * i + segW / 2, y + segH / 2, segW, segH).setInteractive({ useHandCursor: true });

@@ -64,7 +64,7 @@ export class CampaignScene extends Phaser.Scene {
 
   /** Make an area open the newspaper of a battle that has been fought. */
   private linkToPaper(c: Campaign, b: Scenario, x: number, y: number, w: number, h: number) {
-    const glow = this.add.graphics().lineStyle(3, 0xd9a520, 1).strokeRoundedRect(x, y, w, h, 8).setVisible(false);
+    const glow = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x, y, w, h).setVisible(false);
     const zone = this.add.zone(x, y, w, h).setOrigin(0).setInteractive({ useHandCursor: true });
     zone.on('pointerover', () => glow.setVisible(true));
     zone.on('pointerout', () => glow.setVisible(false));
@@ -112,8 +112,8 @@ export class CampaignScene extends Phaser.Scene {
       this.scene.restart();
     };
     const bw = 390;
-    makeButton(this, GAME_W / 2 - bw - 12, 350, bw, 80, 'Lead the Union', () => pick('union'), { fill: SIDE_COLORS.union.light, fontSize: 22 });
-    makeButton(this, GAME_W / 2 + 12, 350, bw, 80, 'Lead the Confederacy', () => pick('confederate'), { fill: SIDE_COLORS.confederate.light, fontSize: 22 });
+    makeButton(this, GAME_W / 2 - bw - 12, 350, bw, 80, 'Lead the Union', () => pick('union'), { look: 'blue', fontSize: 22 });
+    makeButton(this, GAME_W / 2 + 12, 350, bw, 80, 'Lead the Confederacy', () => pick('confederate'), { look: 'red', fontSize: 22 });
     makeButton(this, GAME_W / 2 - bw - 12, 454, 2 * bw + 24, 64, 'Watch the computer play both sides', () => pick(null), { fontSize: 20 });
   }
 
@@ -127,27 +127,26 @@ export class CampaignScene extends Phaser.Scene {
     const small = rows > 2; // no room for dates
     const perRow = Math.ceil(BATTLES.length / rows);
     const cw = Math.min(220, (GAME_W - 60 + gap) / perRow - gap);
-    const ch = small ? 46 : 66;
+    const ch = small ? 48 : 66;
     BATTLES.forEach((b, i) => {
       const r = Math.floor(i / perRow);
       const count = Math.min(perRow, BATTLES.length - r * perRow);
       const x = (GAME_W + gap - count * (cw + gap)) / 2 + (i % perRow) * (cw + gap);
-      const top = (small ? 72 : 80) + r * (ch + (small ? 4 : 6));
-      const card = panel(this, x, top, cw, ch);
-      if (b === next) card.lineStyle(5, 0xd9a520, 1).strokeRoundedRect(x, top, cw, ch, 8);
+      const top = (small ? 68 : 80) + r * (ch + (small ? 3 : 6));
+      panel(this, x, top, cw, ch, 1, b === next);
       const line = (y: number, text: string, size: number, color = INK, style = 'bold') => {
         const t = this.text(x + cw / 2, top + y, text, size, color, style).setOrigin(0.5);
-        t.setScale(Math.min(1, (cw - 14) / t.width));
+        t.setScale(Math.min(1, (cw - 18) / t.width));
       };
-      line(small ? 11 : 12, b.title, small ? 15 : 16);
+      const note = c.results[b.id] ? historyNote(b.id, c.results[b.id].winner) : '';
+      line(small ? (note ? 13 : 15) : 12, b.title, small ? (note ? 13 : 14) : 16);
       if (!small) line(27, b.date, 12, '#6b5d42', 'italic');
       const winner = c.results[b.id]?.winner;
-      const note = winner ? historyNote(b.id, winner) : '';
-      const at = small ? (note ? 24 : 30) : note ? 41 : 46;
-      if (note) line(small ? 37 : 54, note, 11, '#6b5d42', 'italic');
-      if (!winner) line(at, b === next ? 'Next' : 'To come', 15);
-      else if (c.side) line(at, winner === c.side ? '★ Won' : '✕ Lost', small ? 13 : 15);
-      else line(at, `★ ${SIDE_COLORS[winner].name}`, small ? 13 : 15, SIDE_COLORS[winner].css);
+      const at = small ? (note ? 25 : 31) : note ? 41 : 46;
+      if (note) line(small ? 36 : 54, note, small ? 10 : 11, '#6b5d42', 'italic');
+      if (!winner) line(at, b === next ? 'Next' : 'To come', small ? 13 : 15);
+      else if (c.side) line(at, winner === c.side ? '★ Won' : '✕ Lost', small ? 12 : 15);
+      else line(at, `★ ${SIDE_COLORS[winner].name}`, small ? 12 : 15, SIDE_COLORS[winner].css);
       if (winner) this.linkToPaper(c, b, x, top, cw, ch);
     });
     if (BATTLES.some((b) => c.results[b.id]))
@@ -171,22 +170,22 @@ export class CampaignScene extends Phaser.Scene {
       const { points } = standing(c);
       body.push(`Campaign points: Union ${points.union}, Confederate ${points.confederate}`);
     }
-    this.text(X + 36, 292, body.join('\n\n'), 18).setWordWrapWidth(W - 72);
+    this.text(X + 36, 286, body.join('\n\n'), 18).setWordWrapWidth(W - 72);
 
     const waiting = waitingBattle(this)?.progress;
     const half = waiting?.campaign && waiting.id === next.id;
     if (half) {
-      makeButton(this, GAME_W / 2 - 290, 562, 280, 54, 'Resume battle', () => {
+      makeButton(this, GAME_W / 2 - 290, 564, 280, 52, 'Resume battle', () => {
         music.unlock();
         resumeBattle(this);
-      }, { fontSize: 21, fill: 0xffd84a });
+      }, { fontSize: 21, look: 'gold' });
     }
     makeButton(
       this,
       half ? GAME_W / 2 + 10 : GAME_W / 2 - 140,
-      562,
+      564,
       280,
-      54,
+      52,
       half ? 'Start it again' : c.side ? 'March to battle' : 'Watch the battle',
       () => {
         music.unlock();
