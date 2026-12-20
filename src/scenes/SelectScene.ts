@@ -10,6 +10,7 @@ import { getAnnihilation, setAnnihilation } from '../ui/settings';
 import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeButton, panel } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
+import { startBattle } from './resume';
 
 /** Pick any battle and how to play it. */
 export class SelectScene extends Phaser.Scene {
@@ -81,7 +82,7 @@ export class SelectScene extends Phaser.Scene {
     const start = (mode: PlayMode) => {
       music.unlock();
       const data: BattleOptions = { battle: battle.id, mode, annihilation: getAnnihilation() };
-      this.scene.start('battle', data);
+      startBattle(this, data);
     };
     const bw = 393;
     const right = x + bw + 16;

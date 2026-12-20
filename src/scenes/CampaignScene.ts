@@ -11,6 +11,7 @@ import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, panel } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
+import { dropBattle, resumeBattle, startBattle, waitingBattle } from './resume';
 
 const X = 190;
 const W = GAME_W - 2 * X;
@@ -83,7 +84,7 @@ export class CampaignScene extends Phaser.Scene {
       note: 'The new result will replace this one in your campaign once the battle is over.',
       go: () => {
         const data: BattleOptions = { battle: b.id, mode: c.side ?? 'watch', campaign: true, annihilation: c.annihilation };
-        this.scene.start('battle', data);
+        startBattle(this, data);
       },
     };
     if (!this.scene.isActive()) return;
@@ -172,17 +173,25 @@ export class CampaignScene extends Phaser.Scene {
     }
     this.text(X + 36, 292, body.join('\n\n'), 18).setWordWrapWidth(W - 72);
 
+    const waiting = waitingBattle(this)?.progress;
+    const half = waiting?.campaign && waiting.id === next.id;
+    if (half) {
+      makeButton(this, GAME_W / 2 - 290, 562, 280, 54, 'Resume battle', () => {
+        music.unlock();
+        resumeBattle(this);
+      }, { fontSize: 21, fill: 0xffd84a });
+    }
     makeButton(
       this,
-      GAME_W / 2 - 140,
+      half ? GAME_W / 2 + 10 : GAME_W / 2 - 140,
       562,
       280,
       54,
-      c.side ? 'March to battle' : 'Watch the battle',
+      half ? 'Start it again' : c.side ? 'March to battle' : 'Watch the battle',
       () => {
         music.unlock();
         const data: BattleOptions = { battle: next.id, mode: c.side ?? 'watch', campaign: true, annihilation: c.annihilation };
-        this.scene.start('battle', data);
+        startBattle(this, data);
       },
       { fontSize: 21 },
     );
@@ -196,6 +205,7 @@ export class CampaignScene extends Phaser.Scene {
   }
 
   private newCampaign() {
+    if (waitingBattle(this)?.progress.campaign) dropBattle(this); // it belongs to the old campaign
     endCampaign();
     this.scene.restart();
   }

@@ -84,7 +84,16 @@ export function addAudioControls(scene: Phaser.Scene, x: number, y: number, capt
     scene.tweens.add({ targets: caption, alpha: 1, duration: 600, yoyo: true, hold: 3200 });
   };
   const off = music.onChange(show);
-  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, off);
+  // the main menu has its own switches: show their state again when a battle is resumed
+  const redraw = () => {
+    draw();
+    drawSounds();
+  };
+  scene.events.on(Phaser.Scenes.Events.WAKE, redraw);
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+    off();
+    scene.events.off(Phaser.Scenes.Events.WAKE, redraw);
+  });
   return () => options !== null;
 }
 

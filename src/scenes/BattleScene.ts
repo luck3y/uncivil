@@ -38,7 +38,7 @@ import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeGhostUnit, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { makePortrait } from '../ui/portraits';
-import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, setDialogVoice } from '../ui/settings';
+import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
 import { drawChain } from '../ui/chain';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, whereabouts, type Marker, type Place } from '../ui/whereabouts';
@@ -146,6 +146,9 @@ export class BattleScene extends Phaser.Scene {
   private lineMs = 0;
   private lineTimer: { g: Phaser.GameObjects.Graphics; x: number; y: number; w: number } | null = null;
   private optionsOpen: () => boolean = () => false;
+  /** The "go back to the main menu?" question. The battle stands still while it is up. */
+  private leaving: Phaser.GameObjects.Container | null = null;
+  private styleShown: UnitStyle = 'modern';
 
   constructor() {
     super('battle');
@@ -187,6 +190,7 @@ export class BattleScene extends Phaser.Scene {
     this.linePulses = [];
     this.lastSeen = new Map();
     this.lineTimer = null;
+    this.leaving = null;
   }
 
   create() {
@@ -235,9 +239,69 @@ export class BattleScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-SPACE', () => this.advanceDialog());
     this.input.keyboard?.on('keydown-ENTER', () => this.advanceDialog());
 
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
+    const { SLEEP, WAKE, SHUTDOWN } = Phaser.Scenes.Events;
+    this.events.on(SLEEP, () => sfx.hush());
+    this.events.on(WAKE, () => this.comeBack());
+    this.events.once(SHUTDOWN, () => {
+      sfx.hush();
+      this.events.off(SLEEP).off(WAKE);
+    });
 
     void this.opening();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Leaving for the main menu and coming back
+  // ---------------------------------------------------------------------------
+
+  /** What the main menu and the campaign screen say about a battle that is waiting. */
+  get progress() {
+    return { id: this.battleId, title: this.state.scenario.title, turn: this.turnLabel().toLowerCase(), campaign: this.campaign };
+  }
+
+  private askToLeave() {
+    if (this.leaving) return;
+    if (this.state.result) {
+      this.scene.start('title'); // nothing left to come back to
+      return;
+    }
+    this.tweens.pauseAll();
+    this.time.paused = true;
+    const layer = (this.leaving = this.add.container(0, 0).setDepth(250));
+    const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
+    shade.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => ev.stopPropagation());
+    const w = 560;
+    const h = 220;
+    const x = (GAME_W - w) / 2;
+    const y = (GAME_H - h) / 2;
+    const title = this.add.text(GAME_W / 2, y + 44, 'Go back to the main menu?', { fontFamily: FONT, fontSize: '28px', color: INK, fontStyle: 'bold' }).setOrigin(0.5);
+    const text = this.add
+      .text(GAME_W / 2, y + 100, 'This battle will wait for you. You can resume it from the main menu until you start another battle or close the game.', { fontFamily: FONT, fontSize: '17px', color: INK, align: 'center', lineSpacing: 3 })
+      .setOrigin(0.5)
+      .setWordWrapWidth(w - 70);
+    const stay = makeButton(this, x + 30, y + h - 70, 240, 48, 'Keep fighting', () => this.stay(), { fontSize: 18 });
+    const go = makeButton(this, x + w - 270, y + h - 70, 240, 48, 'Main Menu', () => {
+      this.stay();
+      this.scene.switch('title');
+    }, { fontSize: 18 });
+    layer.add([shade, panel(this, x, y, w, h), title, text, stay, go]);
+  }
+
+  /** Close the question and let the battle go on. */
+  private stay() {
+    this.leaving?.destroy();
+    this.leaving = null;
+    this.tweens.resumeAll();
+    this.time.paused = false;
+  }
+
+  /** Resumed from the main menu, where the player may have changed some settings. */
+  private comeBack() {
+    music.play('battle');
+    this.voiceLabel?.setText(this.voiceLabelText());
+    this.lineMs = 0;
+    this.repeatLine();
+    if (this.styleShown !== getUnitStyle() && this.mode === 'idle') this.rebuildUnits(); // otherwise the next move redraws them
   }
 
   // ---------------------------------------------------------------------------
@@ -337,7 +401,7 @@ export class BattleScene extends Phaser.Scene {
       g.lineStyle(4, 0xffd84a, 1).strokeRoundedRect(x - 1, y - 1, w + 2, h + 2, 7);
     };
     const task = this.unitTask;
-    if (!task) return outline(PANEL_X + 14, GAME_H - 70, PANEL_W - 120, 46);
+    if (!task) return outline(PANEL_X + 14, GAME_H - 70, PANEL_W - 146, 46);
     const at = this.mode === 'targeting' ? getUnit(this.state, task.target ?? '') : this.mode === 'selected' ? task.to : getUnit(this.state, task.unit);
     if (at) outline(tileX(at.x), tileY(at.y), TILE, TILE);
   }
@@ -357,7 +421,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private canEndTurn(): boolean {
-    return this.controllers[this.state.active] === 'human' && ['idle', 'selected', 'endWarning'].includes(this.mode);
+    return !this.leaving && this.controllers[this.state.active] === 'human' && ['idle', 'selected', 'endWarning'].includes(this.mode);
   }
 
   /** End the turn, but warn first if units can still act. Asking again goes ahead. */
@@ -768,6 +832,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private cancel() {
+    if (this.leaving) return this.stay();
     if (this.dialogResolve) return;
     if (this.mode === 'endWarning') return this.closeEndWarning();
     if (this.mode === 'targeting') {
@@ -833,6 +898,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private rebuildUnits() {
+    this.styleShown = getUnitStyle();
     for (const v of this.views.values()) v.destroy();
     this.views.clear();
     for (const u of this.state.units) {
@@ -1138,8 +1204,8 @@ export class BattleScene extends Phaser.Scene {
     this.infoText = this.add.text(x + 16, MAP_Y + 222, '', { fontFamily: FONT, fontSize: '14px', color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
     this.add.rectangle(x + 12, MAP_Y + 432, w - 24, 1, 0x8b7d5a).setOrigin(0);
     this.logText = this.add.text(x + 16, MAP_Y + 440, '', { fontFamily: FONT, fontSize: '12px', color: '#4a3f2c', lineSpacing: 2 }).setWordWrapWidth(w - 32);
-    this.endTurnBtn = makeButton(this, x + 14, GAME_H - 70, w - 120, 46, 'End Turn', () => this.tryEndTurn(), { fontSize: 20 });
-    makeButton(this, x + w - 98, GAME_H - 70, 84, 46, 'Menu', () => this.scene.start('title'), { fontSize: 15 });
+    this.endTurnBtn = makeButton(this, x + 14, GAME_H - 70, w - 146, 46, 'End Turn', () => this.tryEndTurn(), { fontSize: 20 });
+    makeButton(this, x + w - 124, GAME_H - 70, 110, 46, 'Main Menu', () => this.askToLeave(), { fontSize: 15 });
   }
 
   private buildObjectiveRows(x: number, y: number, w: number) {
@@ -1455,6 +1521,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Auto dialog: run the current line's timer, pausing while the options are open and letting a spoken line finish. */
   update(_time: number, delta: number) {
+    if (this.leaving) return;
     this.historyNote?.setVisible(!getSkipNotes());
     if (!this.dialogResolve || !this.lineTimer) return;
     const skipping = (this.telling && this.skippingStory()) || (this.note !== null && getSkipNotes());
@@ -1484,7 +1551,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private advanceDialog() {
-    if (!this.dialogResolve) return;
+    if (!this.dialogResolve || this.leaving) return;
     this.showNextLine();
   }
 

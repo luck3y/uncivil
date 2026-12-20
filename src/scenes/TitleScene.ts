@@ -13,7 +13,7 @@ import { loadMapTiles } from '../ui/mapart';
 import { addHistoricalCheckbox, drawBackdrop } from '../ui/menu';
 import { getDialogVoice, getUnitStyle, setDialogVoice, setUnitStyle, type DialogVoice, type UnitStyle } from '../ui/settings';
 import { makeButton, panel } from '../ui/widgets';
-import type { BattleOptions } from './BattleScene';
+import { resumeBattle, startBattle, waitingBattle } from './resume';
 
 const sampleVoice = () => sfx.speak('Form line of battle! Skirmishers, forward!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 });
 
@@ -35,7 +35,13 @@ export class TitleScene extends Phaser.Scene {
       .text(GAME_W / 2, 92, 'MOST UNCIVIL', { fontFamily: FONT, fontSize: '84px', color: '#efe3c2', fontStyle: 'bold' })
       .setOrigin(0.5)
       .setStroke('#1b1712', 8);
-    this.add
+    const waiting = waitingBattle(this)?.progress;
+    if (waiting) {
+      makeButton(this, GAME_W / 2 - 290, 142, 580, 50, `Resume battle: ${waiting.title}, ${waiting.turn}`, () => {
+        music.unlock();
+        resumeBattle(this);
+      }, { fontSize: 20, fill: 0xffd84a });
+    } else this.add
       .text(GAME_W / 2, 160, 'Battles of the American Civil War', { fontFamily: FONT, fontSize: '28px', color: '#efe3c2', fontStyle: 'italic' })
       .setOrigin(0.5)
       .setStroke('#1b1712', 5);
@@ -49,16 +55,17 @@ export class TitleScene extends Phaser.Scene {
       .setName('musicHint');
     this.input.once('pointerdown', () => this.children.getByName('musicHint')?.destroy());
 
-    const start = (scene: string, data?: BattleOptions) => {
+    const start = (scene: string) => {
       music.unlock();
-      this.scene.start(scene, data);
+      this.scene.start(scene);
     };
     const c = getCampaign();
     const next = c && nextBattle(c);
     const progress = c ? `\n${c.side ? SIDE_COLORS[c.side].name : 'Computer'} campaign: ${next ? `next is ${next.title}.` : 'complete.'}` : '';
-    this.addCard(0, 'Tutorial', 'New here? Defend Fort Sumter and learn to move, fight and use artillery.', 'Start the tutorial', () =>
-      start('battle', { battle: TUTORIAL.id, mode: 'union' }),
-    );
+    this.addCard(0, 'Tutorial', 'New here? Defend Fort Sumter and learn to move, fight and use artillery.', 'Start the tutorial', () => {
+      music.unlock();
+      startBattle(this, { battle: TUTORIAL.id, mode: 'union' });
+    });
     this.addCard(1, 'Campaign', `Lead one side through the war, or watch the computer play both.${progress}`, c ? 'Continue campaign' : 'Start a campaign', () => start('campaign'));
     this.addCard(2, 'Select battle', 'Fight any battle from either side, play a friend on the same screen, or watch the computer.', 'Choose a battle', () => start('select'));
 
