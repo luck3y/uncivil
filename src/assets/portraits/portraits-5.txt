@@ -1,0 +1,66 @@
+Portraits 5: 16 commanders
+==========================
+
+Made with PixelLab. This is the copy used by the game. Head and shoulders, facing right, transparent
+background. Union generals wear dark blue, Confederate ones gray unless noted. They are drawn to
+resemble the real men, not copied from photographs.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
+
+Row 1: Union
+  1,1  John Buford, Union
+       Looks: black slouch hat, sandy hair, large tawny moustache, stubble
+       In:    Gettysburg (id: buford)
+  2,1  John Reynolds, Union
+       Looks: neat dark hair, trimmed full dark beard, serious
+       In:    Gettysburg (id: reynolds)
+  3,1  John Sedgwick, Union
+       Looks: curly brown hair, short full brown beard, smiling
+       In:    The Wilderness, Spotsylvania (id: sedgwick)
+  4,1  Philip Kearny, Union
+       Looks: red French cap, dark moustache and pointed chin beard
+       In:    Second Bull Run (id: kearny)
+
+Row 2: Union
+  1,2  John Schofield, Union
+       Looks: bald on top, long bushy brown beard
+       In:    Franklin, Nashville (id: schofield)
+  2,2  Emory Upton, Union
+       Looks: light brown hair, freckles, thin moustache and small chin tuft, young
+       In:    Spotsylvania, Cold Harbor (id: upton)
+  3,2  Samuel Heintzelman, Union
+       Looks: untidy gray hair, scraggly gray beard, grumpy
+       In:    First Bull Run (id: heintzelman)
+  4,2  Abner Doubleday, Union
+       Looks: thick dark wavy hair, heavy dark moustache, stout
+       In:    Fort Sumter (id: doubleday)
+
+Row 3: Confederate
+  1,3  D. H. Hill, Confederate
+       Looks: short dark hair, stubbly dark beard, sour
+       In:    Gaines's Mill, Antietam (id: dhhill)
+  2,3  Lewis Armistead, Confederate
+       Looks: black hat, gray hair, short gray beard, sad
+       In:    Gettysburg (id: armistead)
+  3,3  Wade Hampton, Confederate
+       Looks: thick dark hair, huge dark side whiskers joined to the moustache, bare chin
+       In:    First Bull Run (id: hampton)
+  4,3  Joseph Wheeler, Confederate
+       Looks: short black hair, full black beard, wide eyes, smiling
+       In:    Atlanta (id: wheeler)
+
+Row 4: Confederate
+  1,4  Robert Rodes, Confederate
+       Looks: blond hair, long drooping blond moustache
+       In:    Chancellorsville (id: rodes)
+  2,4  Stephen Ramseur, Confederate
+       Looks: high forehead, dark hair, full dark beard, large eyes
+       In:    Cedar Creek (id: ramseur)
+  3,4  E. Porter Alexander, Confederate
+       Looks: gray cap, brown moustache and chin beard, field glasses on a strap
+       In:    First Bull Run, Fredericksburg (id: alexander)
+  4,4  Nathan Evans, Confederate
+       Looks: balding, wild dark hair, black moustache and chin beard, reckless grin
+       In:    First Bull Run (id: evans)
+
+The game copy is the same as the original sheet.

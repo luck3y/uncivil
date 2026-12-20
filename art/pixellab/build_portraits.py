@@ -66,6 +66,8 @@ for y in range(3 * CELL, 3 * CELL + 50):
             fourth.putpixel((x, y), (new >> 16, new >> 8 & 255, new & 255, a))
 save(fourth, 4)
 
+save(load(5), 5)
+
 # The small newspapers, each centered in a cell of its own
 papers = Image.open(HERE / 'newspapers-small-sheet.png').convert('RGBA')
 W, H = 66, 48
