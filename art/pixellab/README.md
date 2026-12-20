@@ -69,6 +69,9 @@ Albert Sidney Johnston, Richard H. Anderson, A. P. Stewart, Fitzhugh Lee; Loring
 `portraits-5-sheet.png` has 16 more: Buford, Reynolds, Sedgwick, Kearny; Schofield, Upton, Heintzelman, Doubleday;
 D. H. Hill, Armistead, Hampton, Wheeler; Rodes, Ramseur, E. Porter Alexander, Nathan Evans.
 
+`portraits-officers-sheet.png` has 16 officers who are nobody in particular. `build_portraits.py` makes the last 51
+commanders out of them, with other hair and coats.
+
 `portraits-politicians-sheet.png` has 16 politicians, so far only in the gallery: Lincoln, Seward, Stanton, Chase; Welles, Andrew
 Johnson, Thaddeus Stevens, Frederick Douglass; Jefferson Davis, Alexander Stephens, Benjamin, Seddon; Mallory,
 Memminger, Reagan, Vance.

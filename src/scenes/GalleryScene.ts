@@ -94,9 +94,9 @@ export class GalleryScene extends Phaser.Scene {
       const y = TOP + Math.floor(i / COLS) * CELL_H;
       const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - 55, y + 1, 110, 138).setVisible(false);
       const name = this.add
-        .text(x, y + 143, p.character.name, { fontFamily: FONT, fontSize: '14px', color: INK, fontStyle: 'bold', align: 'center' })
+        .text(x, y + 143, p.character.name, { fontFamily: FONT, fontSize: '13px', color: INK, fontStyle: 'bold', align: 'center' })
         .setOrigin(0.5, 0)
-        .setWordWrapWidth(CELL_W + 4);
+        .setWordWrapWidth(CELL_W - 6);
       const zone = this.add.zone(x, y + CELL_H / 2, CELL_W - 6, CELL_H - 4).setInteractive({ useHandCursor: true });
       zone.on('pointerover', () => mark.setVisible(true));
       zone.on('pointerout', () => mark.setVisible(false));

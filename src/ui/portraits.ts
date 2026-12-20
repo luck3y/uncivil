@@ -164,8 +164,8 @@ const LOOKS: Record<string, Look> = {
   aphill: { face: 'gaunt', hair: AUBURN, style: 'short', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'stern' },
   stuart: { hair: AUBURN, beard: 'long', moustache: 'curled', hat: 'plumed', brow: 'calm' },
 };
-// Commanders who have a pixel art portrait, in the order of each sheet. Everyone else is drawn from LOOKS,
-// as is anyone whose sheet does not load.
+// Everyone's pixel art portraits, in the order of each sheet, four to a row. A commander who is new, or whose
+// sheet does not load, is drawn from LOOKS.
 const SHEETS: { key: string; url: string; who: string[] }[] = [
   {
     key: 'portraits-1',
@@ -215,6 +215,26 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'schofield', 'upton', 'heintzelman', 'doubleday',
       'dhhill', 'armistead', 'hampton', 'wheeler',
       'rodes', 'ramseur', 'alexander', 'evans',
+    ],
+  },
+  // officers who share 16 faces, with different hair and coats
+  {
+    key: 'portraits-officers',
+    url: new URL('../assets/portraits/portraits-officers.png', import.meta.url).href,
+    who: [
+      'ajsmith', 'barry', 'butterfield', 'cfsmith',
+      'cox', 'dodge', 'emory', 'franklin',
+      'getty', 'gibbon', 'granger', 'griffin',
+      'hayes', 'hazen', 'hovey', 'hunter',
+      'hurlbut', 'jcdavis', 'leggett', 'mansfield',
+      'mcarthur', 'opdycke', 'peabody', 'prentiss',
+      'schurz', 'seymour', 'stanley', 'starkweather',
+      'steedman', 'sturgis', 'totten', 'tyler',
+      'wadsworth', 'webster', 'wfsmith', 'whlwallace',
+      'wilder', 'wilson', 'woodt', 'bee',
+      'gregg', 'hoke', 'kirbysmith', 'mclaws',
+      'pearce', 'pegram', 'ruggles', 'stevenson',
+      'tilghman', 'toombs', 'weightman',
     ],
   },
   // these two are only in the gallery so far
