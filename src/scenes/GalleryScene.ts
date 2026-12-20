@@ -8,12 +8,11 @@ import { addAudioControls } from '../ui/musicToggle';
 import { openPage } from '../ui/newspaper';
 import { makePortrait } from '../ui/portraits';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
-import { makeButton, panel } from '../ui/widgets';
+import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 
 const COLS = 8;
 const ROWS = 3;
-const PER_PAGE = COLS * ROWS;
-const CELL_W = 148;
+const CELL_W = 145;
 const CELL_H = 182;
 const LEFT = 48;
 const TOP = 88;
@@ -29,7 +28,9 @@ const TABS: [Tab, string][] = [
 /** Every portrait in the game, with a closer look at each. */
 export class GalleryScene extends Phaser.Scene {
   private tab: Tab = 'union';
-  private page = 0;
+  /** The first row of portraits on the screen. */
+  private row = 0;
+  private bar!: Scrollbar;
   private people: Person[] = [];
   private grid: Phaser.GameObjects.Container | null = null;
   private detail: Phaser.GameObjects.Container | null = null;
@@ -42,7 +43,7 @@ export class GalleryScene extends Phaser.Scene {
     this.grid = null;
     this.detail = null;
     this.tab = 'union';
-    this.page = 0;
+    this.row = 0;
     this.people = everyone();
     drawBackdrop(this);
     drawHeading(this, 'Gallery');
@@ -54,9 +55,8 @@ export class GalleryScene extends Phaser.Scene {
     const marks = this.add.graphics().setDepth(1);
     const choose = (i: number) => {
       this.tab = TABS[i][0];
-      this.page = 0;
       marks.clear().lineStyle(4, 0xf0b92c, 1).strokeRect(222 + i * 166, 18, 158, 44);
-      this.showPage();
+      this.bar.reset(Math.ceil(this.shown().length / COLS));
     };
     TABS.forEach(([tab, name], i) => {
       const count = this.people.filter((p) => p.tab === tab).length;
@@ -64,13 +64,21 @@ export class GalleryScene extends Phaser.Scene {
     });
     makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
 
-    const step = (by: number) => (this.detail ? this.turnDetail(by) : this.turnPage(by));
-    this.input.keyboard?.on('keydown-LEFT', () => step(-1));
-    this.input.keyboard?.on('keydown-RIGHT', () => step(1));
-    this.input.keyboard?.on('keydown-ESC', () => (this.detail ? this.closeDetail() : this.scene.start('title')));
-    this.input.on('wheel', (_p: unknown, _o: unknown, _dx: number, dy: number) => {
-      if (!this.detail && dy) this.turnPage(Math.sign(dy));
+    this.bar = makeScrollbar(this, 1212, 92, 536, {
+      total: 1,
+      visible: ROWS,
+      onScroll: (row) => {
+        this.row = row;
+        this.showRows();
+      },
+      paused: () => !!this.detail,
     });
+    const step = (people: number, rows: number) => (this.detail ? this.turnDetail(people) : this.bar.scrollTo(this.row + rows));
+    this.input.keyboard?.on('keydown-LEFT', () => step(-1, -ROWS));
+    this.input.keyboard?.on('keydown-RIGHT', () => step(1, ROWS));
+    this.input.keyboard?.on('keydown-UP', () => step(-1, -1));
+    this.input.keyboard?.on('keydown-DOWN', () => step(1, 1));
+    this.input.keyboard?.on('keydown-ESC', () => (this.detail ? this.closeDetail() : this.scene.start('title')));
     choose(0);
   }
 
@@ -78,19 +86,13 @@ export class GalleryScene extends Phaser.Scene {
     return this.people.filter((p) => p.tab === this.tab);
   }
 
-  private turnPage(by: number) {
-    const page = Phaser.Math.Clamp(this.page + by, 0, Math.ceil(this.shown().length / PER_PAGE) - 1);
-    if (page === this.page) return;
-    this.page = page;
-    this.showPage();
-  }
-
-  private showPage() {
+  private showRows() {
     this.grid?.destroy();
     const grid = (this.grid = this.add.container(0, 0));
     const all = this.shown();
-    const pages = Math.ceil(all.length / PER_PAGE);
-    all.slice(this.page * PER_PAGE, (this.page + 1) * PER_PAGE).forEach((p, i) => {
+    const from = this.row * COLS;
+    const people = all.slice(from, from + ROWS * COLS);
+    people.forEach((p, i) => {
       const x = LEFT + (i % COLS) * CELL_W + CELL_W / 2;
       const y = TOP + Math.floor(i / COLS) * CELL_H;
       const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - 55, y + 1, 110, 138).setVisible(false);
@@ -108,16 +110,8 @@ export class GalleryScene extends Phaser.Scene {
       });
       grid.add([makePortrait(this, p.character, x, y + 70, 132), mark, name, zone]);
     });
-    const y = GAME_H - 64;
-    const back = makeButton(this, 440, y, 130, 46, 'Previous', () => this.turnPage(-1));
-    const next = makeButton(this, 710, y, 130, 46, 'Next', () => this.turnPage(1));
-    back.setEnabled(this.page > 0);
-    next.setEnabled(this.page < pages - 1);
-    grid.add([
-      back,
-      next,
-      this.add.text(GAME_W / 2, y + 23, `Page ${this.page + 1} of ${pages}`, { ...lettering(18, 'bold'), color: '#fff8e0' }).setOrigin(0.5).setStroke('#1b1712', 5),
-    ]);
+    const count = people.length < all.length ? `${from + 1}-${from + people.length} of ${all.length}` : `${all.length} people`;
+    grid.add(this.add.text(GAME_W / 2, GAME_H - 41, count, { ...lettering(18, 'bold'), color: '#fff8e0' }).setOrigin(0.5).setStroke('#1b1712', 5));
   }
 
   private closeDetail() {
@@ -145,10 +139,10 @@ export class GalleryScene extends Phaser.Scene {
     const all = this.shown();
     const at = all.findIndex((p) => p.character.id === this.detail?.name);
     const next = (at + by + all.length) % all.length;
-    if (Math.floor(next / PER_PAGE) !== this.page) {
-      this.page = Math.floor(next / PER_PAGE);
-      this.showPage();
-    }
+    // keep whoever it is in view behind the panel
+    const row = Math.floor(next / COLS);
+    if (row < this.row) this.bar.scrollTo(row);
+    else if (row >= this.row + ROWS) this.bar.scrollTo(row - ROWS + 1);
     this.showDetail(all[next]);
   }
 

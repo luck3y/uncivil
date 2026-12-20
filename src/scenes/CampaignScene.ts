@@ -9,7 +9,7 @@ import { addAnnihilationCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
-import { makeButton, panel, plaque, type PlaqueLook } from '../ui/widgets';
+import { makeButton, makeScrollbar, panel, plaque, type PlaqueLook } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
 import { dropBattle, resumeBattle, startBattle, waitingBattle } from './resume';
 
@@ -63,7 +63,7 @@ export class CampaignScene extends Phaser.Scene {
   }
 
   /** Make an area open the newspaper of a battle that has been fought. */
-  private linkToPaper(c: Campaign, b: Scenario, x: number, y: number, w: number, h: number) {
+  private linkToPaper(c: Campaign, b: Scenario, x: number, y: number, w: number, h: number): Phaser.GameObjects.GameObject[] {
     const glow = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x, y, w, h).setVisible(false);
     const zone = this.add.zone(x, y, w, h).setOrigin(0).setInteractive({ useHandCursor: true });
     zone.on('pointerover', () => glow.setVisible(true));
@@ -74,6 +74,7 @@ export class CampaignScene extends Phaser.Scene {
       sfx.play((s, t) => s.beep(t));
       void this.readPaper(c, b);
     });
+    return [glow, zone];
   }
 
   private async readPaper(c: Campaign, b: Scenario) {
@@ -219,7 +220,7 @@ export class CampaignScene extends Phaser.Scene {
     const title = winner ? `The ${winner === 'union' ? 'Union' : 'Confederacy'} wins the campaign${tieBroken ? ' on a tiebreak' : ''}, ${score}` : `The campaign is a draw, ${score}`;
     plaque(this, GAME_W / 2, 112, title, plateOf(winner), { size: 28, centred: true, max: w - 40 });
 
-    const cols = [x + 30, x + 185, x + 455, x + 660, x + 765, x + 870, x + 960, x + 1050];
+    const cols = [x + 30, x + 195, x + 465, x + 660, x + 755, x + 850, x + 935, x + 1015];
     const row = (y: number, cells: string[], size: number, color = INK, style = '') =>
       cells.map((t, i) => this.text(cols[i], y, t, size, color, style).setOrigin(i < 3 ? 0 : 0.5, 0.5));
     const GREY = '#6b5d42';
@@ -227,21 +228,36 @@ export class CampaignScene extends Phaser.Scene {
     this.text((cols[6] + cols[7]) / 2, 164, 'Points', 14, GREY, 'bold').setOrigin(0.5);
     row(184, ['Battle', 'Winner', 'How', 'Turn', 'Union', 'Conf.', 'Union', 'Conf.'], 14, GREY, 'bold');
     const rule = this.add.graphics().lineStyle(1.5, 0x8b7d5a, 1);
+    const right = x + w - 56; // the scrollbar is beyond
     const percent = (v?: number) => (v === undefined ? '–' : v > 0 && v < 0.01 ? '<1%' : `${Math.round(v * 100)}%`);
-    const rowH = Math.min(33, 352 / BATTLES.length);
-    const size = Math.min(15, Math.floor(rowH - 2));
-    BATTLES.forEach((b, i) => {
+    const shown = Math.min(12, BATTLES.length);
+    const rowH = 29;
+    const size = 16;
+    let list: Phaser.GameObjects.Container | null = null;
+    const addRow = (b: Scenario, i: number) => {
       const y = 198 + (i + 0.5) * rowH;
-      rule.lineBetween(x + 24, y - rowH / 2, x + w - 24, y - rowH / 2);
       const r = c.results[b.id];
       const cells = row(y, ['', '', r.reason ? HOW[r.reason] : '–', r.turn ? String(r.turn) : '–', percent(r.left?.union), percent(r.left?.confederate), String(pointsFor(r, 'union')), String(pointsFor(r, 'confederate'))], size);
       cells[0].setStyle(lettering(size, 'bold')).setText(b.title);
       cells[1].setStyle({ ...lettering(size, 'bold'), color: SIDE_COLORS[r.winner].css }).setText(`★ ${SIDE_COLORS[r.winner].name}`);
       const note = historyNote(b.id, r.winner);
-      if (note) this.text(cols[1] + cells[1].width + 6, y, note, Math.min(12, size), GREY, 'italic').setOrigin(0, 0.5);
-      this.linkToPaper(c, b, x + 22, y - rowH / 2, w - 44, rowH);
-    });
-    const y = 198 + BATTLES.length * rowH + 15;
+      list!.add(cells);
+      if (note) list!.add(this.text(cols[1] + cells[1].width + 6, y, note, 12, GREY, 'italic').setOrigin(0, 0.5));
+      list!.add(this.linkToPaper(c, b, x + 22, y - rowH / 2, right - x - 22, rowH));
+    };
+    let top = 0;
+    const showRows = (from: number) => {
+      top = from;
+      list?.destroy();
+      list = this.add.container(0, 0);
+      BATTLES.slice(from, from + shown).forEach(addRow);
+    };
+    for (let i = 0; i < shown; i++) rule.lineBetween(x + 24, 198 + i * rowH, right, 198 + i * rowH);
+    const bar = makeScrollbar(this, right + 12, 198, shown * rowH, { total: BATTLES.length, visible: shown, onScroll: showRows, paused: () => this.reading });
+    this.input.keyboard?.on('keydown-UP', () => this.reading || bar.scrollTo(top - 1));
+    this.input.keyboard?.on('keydown-DOWN', () => this.reading || bar.scrollTo(top + 1));
+    showRows(0);
+    const y = 198 + shown * rowH + 15;
     rule.lineStyle(3, 0x2b2419, 1).lineBetween(x + 24, y - 14, x + w - 24, y - 14);
     row(y, ['Total', `Union ${victories(c, 'union')}, Confederate ${victories(c, 'confederate')}`, '', '', percent(left?.union), percent(left?.confederate), String(points.union), String(points.confederate)], 18, INK, 'bold');
 

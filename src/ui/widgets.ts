@@ -186,6 +186,107 @@ export function makeSlider(
   return c;
 }
 
+export interface Scrollbar extends Phaser.GameObjects.Container {
+  /** Go to a row, as near as there is one. */
+  scrollTo(row: number): void;
+  /** Start again at the top of a list of another length. */
+  reset(total: number): void;
+}
+
+/**
+ * A scrollbar `h` high for a list that shows `visible` of its rows at a time.
+ * It has arrows, a block to drag, and a track to click, and follows the mouse
+ * wheel over the whole screen unless `paused`. It hides when everything fits.
+ * `onScroll` gets the first row to show.
+ */
+export function makeScrollbar(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  h: number,
+  opts: { total: number; visible: number; onScroll: (row: number) => void; paused?: () => boolean },
+): Scrollbar {
+  const W = 26;
+  const c = scene.add.container(x, y) as Scrollbar;
+  const { visible } = opts;
+  let total = opts.total;
+  let row = 0;
+  const last = () => Math.max(0, total - visible);
+  const room = h - 2 * W - 8; // for the block, between the arrows
+  const blockH = () => Math.max(40, Math.round((room * visible) / Math.max(total, visible)));
+  const track = scene.add.rectangle(3, W, W - 6, h - 2 * W, 0xb9a678).setOrigin(0).setStrokeStyle(2, 0x2b2419);
+  const trackZone = scene.add.zone(0, W, W, h - 2 * W).setOrigin(0).setInteractive({ useHandCursor: true });
+  const block = scene.add.container(0, 0);
+  const up = makeButton(scene, 0, 0, W, W, '', () => c.scrollTo(row - 1));
+  const down = makeButton(scene, 0, h - W, W, W, '', () => c.scrollTo(row + 1));
+  const arrow = (top: number, dir: number) => {
+    const g = scene.add.graphics().fillStyle(0x2b2419, 1);
+    for (let i = 0; i < 4; i++) g.fillRect(W / 2 - 2 * (i + 1), top + W / 2 + dir * (3 - i * 2) * -1 - 1, 4 * (i + 1), 2);
+    return g;
+  };
+  const arrows = [arrow(0, 1), arrow(h - W, -1)];
+  c.add([track, trackZone, block, up, down, ...arrows]);
+
+  const place = () => {
+    block.setY(W + 4 + (last() ? Math.round(((room - blockH()) * row) / last()) : 0));
+    up.setEnabled(row > 0);
+    down.setEnabled(row < last());
+    arrows[0].setAlpha(row > 0 ? 1 : 0.4);
+    arrows[1].setAlpha(row < last() ? 1 : 0.4);
+  };
+  const build = () => {
+    c.setVisible(last() > 0);
+    block.removeAll(true);
+    const bh = blockH();
+    block.add(stretched(scene, 'brown', 0, 0, W, bh) ?? scene.add.rectangle(0, 0, W, bh, 0x5a4a34).setOrigin(0).setStrokeStyle(2, 0x2b2419));
+    const mid = Math.round(bh / 2);
+    for (const d of [-5, 0, 5]) block.add(scene.add.rectangle(8, mid + d - 1, W - 16, 2, 0xe0d1a8).setOrigin(0));
+    place();
+  };
+  c.scrollTo = (to: number) => {
+    const next = Phaser.Math.Clamp(Math.round(to), 0, last());
+    if (next === row) return;
+    row = next;
+    place();
+    opts.onScroll(row);
+  };
+  c.reset = (n: number) => {
+    total = n;
+    row = 0;
+    build();
+    opts.onScroll(0);
+  };
+
+  // dragging keeps hold of the block where it was caught; a click on the track brings it there
+  let held: number | null = null;
+  const follow = (p: Phaser.Input.Pointer) => {
+    if (held === null || !last()) return;
+    c.scrollTo(((p.worldY - y - W - 4 - held) / (room - blockH())) * last());
+  };
+  trackZone.on('pointerdown', (p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+    ev.stopPropagation();
+    const inside = p.worldY - y - block.y;
+    held = inside >= 0 && inside <= blockH() ? inside : blockH() / 2;
+    follow(p);
+  });
+  const release = () => (held = null);
+  const wheel = (_p: unknown, _o: unknown, _dx: number, dy: number) => {
+    if (dy && c.visible && !opts.paused?.()) c.scrollTo(row + Math.sign(dy));
+  };
+  scene.input.on('pointermove', follow);
+  scene.input.on('pointerup', release);
+  scene.input.on('pointerupoutside', release);
+  scene.input.on('wheel', wheel);
+  c.once('destroy', () => {
+    scene.input?.off('pointermove', follow);
+    scene.input?.off('pointerup', release);
+    scene.input?.off('pointerupoutside', release);
+    scene.input?.off('wheel', wheel);
+  });
+  build();
+  return c;
+}
+
 /** A sheet of paper for text and buttons. `marked` puts a gold line around it. */
 export function panel(scene: Phaser.Scene, x: number, y: number, w: number, h: number, alpha = 1, marked = false): Phaser.GameObjects.Container {
   const g = scene.add.graphics();
