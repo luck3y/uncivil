@@ -34,5 +34,9 @@ two pixels short of the edge of their tile.
 roads, creeks, bridges and railroads. Its roads and creeks are a little narrower than those in the other
 sheets. Many tiles have a black line along the right or lower edge.
 
-`build_terrain.py` cuts the map tiles in `src/assets/tiles/terrain.png` out of these four sheets and mends
+`misc-sheet.png` has fields, a swamp, boulders, a slanting creek and road, log trenches, a round redoubt,
+camps, a field hospital, a burned house, a barn, a church with graves, a water mill and a signal tower, with
+more roads, creeks, bridges and railroads. Most pieces stop one pixel short of the edge. Not used yet.
+
+`build_terrain.py` cuts the map tiles in `src/assets/tiles/terrain.png` out of the other four sheets and mends
 their edges. It needs Python with Pillow.
