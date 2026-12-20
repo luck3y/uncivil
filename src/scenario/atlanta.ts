@@ -299,11 +299,11 @@ export const ATLANTA: Scenario = {
 
   edge: {
     union: {
-      text: "Because Grant won in the Wilderness, Lee cannot spare a man for Georgia, and Sherman need not hold back: Barter's brigade joins the line by the railroad.",
+      text: "Because Grant broke through at Spotsylvania, Lee cannot spare a man for Georgia, and Sherman need not hold back: Barter's brigade joins the line by the railroad.",
       unit: { id: 'u_barter', side: 'union', type: 'infantry', name: "Barter's Indiana Brigade", leader: 'Col. Richard Barter', x: 11, y: 4, hp: 80, order: { kind: 'defend', x: 10, y: 5, radius: 2 } },
     },
     confederate: {
-      text: "Because Grant was stopped in the Wilderness, Richmond can spare some men for Georgia: Palmer's Tennesseans join Cheatham.",
+      text: "Because Grant was stopped at Spotsylvania, Richmond can spare some men for Georgia: Palmer's Tennesseans join Cheatham.",
       unit: { id: 'c_palmer', side: 'confederate', type: 'infantry', name: "Brown's Tennesseans (Palmer)", leader: 'Col. Joseph Palmer', x: 4, y: 7, hp: 80, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
     },
   },

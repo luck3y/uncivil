@@ -546,6 +546,44 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 10, y: 10 } }),
   ],
 
+  'spotsylvania-1864': [
+    army('Army of the Potomac', 'Meade', '', [
+      corps('II Corps', 'Hancock', 'u_tidball', [
+        div('1st Division', 'Barlow', 'u_miles u_brooke'),
+        div('2nd Division', 'Gibbon', 'u_webb u_carroll'),
+        div('3rd Division', 'Birney', 'u_ward u_crocker'),
+      ]),
+      corps('V Corps', 'Warren', 'u_wainwright', [
+        div('1st Division', 'Griffin', 'u_ayres u_bartlett'),
+        div('4th Division', 'Cutler', 'u_cutler'),
+      ]),
+      corps('VI Corps', 'Sedgwick', 'u_cowan', [
+        div('1st Division', 'Wright', 'u_upton'),
+        div('2nd Division', 'Neill', 'u_wheaton u_lagrant u_edwards'),
+      ], { next: { event: 'elephant', leader: 'Wright' } }),
+    ], { at: { x: 2, y: 1 } }),
+    corps('IX Corps', 'Burnside', 'u_roemer', [
+      div('1st Division', 'Stevenson', 'u_leasure'),
+      div('2nd Division', 'Potter', 'u_curtin'),
+      div('3rd Division', 'Willcox', 'u_hartranft'),
+    ], { at: 'away' }),
+    army('Army of Northern Virginia', 'Lee', 'c_flee', [
+      corps('First Corps', 'Anderson', 'c_haskell', [
+        div("Kershaw's Division", 'Kershaw', 'c_henagan c_humphreys c_wofford'),
+        div("Field's Division", 'Field', 'c_gregg c_bratton'),
+      ]),
+      corps('Second Corps', 'Ewell', 'c_page', [
+        div("Rodes's Division", 'Rodes', 'c_doles c_daniel c_ramseur'),
+        div("Johnson's Division", 'E. Johnson', 'c_walker c_witcher c_steuart'),
+        div("Gordon's Division", 'Gordon', 'c_evans c_hoffman c_rjohnston'),
+      ]),
+      corps('Third Corps', 'Early', '', [
+        div("Wilcox's Division", 'Wilcox', 'c_lane c_scales c_mcgowan'),
+        div("Mahone's Division", 'Mahone', 'c_harris'),
+      ], { at: { x: 14, y: 11 } }),
+    ], { at: { x: 11, y: 10 } }),
+  ],
+
   'atlanta-1864': [
     army('Army of the Tennessee', 'McPherson', '', [
       corps('XV Corps', 'Logan', 'u_degress', [

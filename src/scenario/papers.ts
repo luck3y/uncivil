@@ -476,6 +476,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'wilderness-confederate', caption: 'Confederates take part of the burning log works on the Brock Road. After a sketch by Alfred Waud.' },
     },
   },
+  'spotsylvania-1864': {
+    place: 'Spotsylvania Court House, Virginia',
+    wikipedia: wiki('Battle_of_Spotsylvania_Court_House'),
+    realWinner: 'neither',
+    won: {
+      union: {
+        headline: 'LEE DRIVEN FROM HIS TRENCHES!',
+        deck: 'Grant takes the crossroads. It has not taken him all summer.',
+        text: "The great trench at Spotsylvania is broken, and our flag flies over the little court house. General Lee's army, which has not had a night's sleep since the Wilderness, is on the road again, and this time it is not in front.\n\nGeneral Grant was seen sitting on a log during the attack, cutting a stick to pieces with his knife. When the news came he asked for another stick.",
+      },
+      confederate: {
+        headline: 'THE MULE SHOE KICKS!',
+        deck: 'Grant runs against our trenches for five days, and they are still ours.',
+        text: "He came with a brigade, then with a corps, and then with everybody. General Lee's men stayed where they were, in mud up to their knees, and sent them back.\n\nGeneral Lee wished to lead the charge himself. His men would not move until he had promised to go to the rear. It is the only order that this army has ever refused him.",
+      },
+    },
+    history: {
+      headline: 'TWENTY HOURS AT THE BLOODY ANGLE',
+      deck: 'Nobody wins, and Grant marches south again.',
+      text: "At dawn on May 12 Hancock's corps came out of the fog and captured the tip of the Mule Shoe, with two generals and about three thousand men. Lee's reserves threw it back to the edge. There the two armies fought hand to hand in the rain until after midnight.\n\nLee fell back to a new line half a mile behind. Grant tried that one too, and then marched around it. He had told Washington that he would fight it out on this line if it took all summer. It took the spring of the next year as well.",
+      losses: 'Killed, wounded and missing: Union about 18,400, Confederate about 12,700.',
+    },
+    pictures: {
+      union: { file: 'spotsylvania-union', caption: "The Battle of Spotsylvania. Print by Kurz & Allison, 1888." },
+      confederate: { file: 'spotsylvania-confederate', caption: 'The mud at the Bloody Angle. After drawings by a soldier who was there.' },
+    },
+  },
   'atlanta-1864': {
     place: 'Atlanta, Georgia',
     wikipedia: wiki('Battle_of_Atlanta'),

@@ -42,6 +42,8 @@ const FILES: Record<string, string> = {
   'secondbullrun-union': new URL('../assets/papers/secondbullrun-union.jpg', import.meta.url).href,
   'shiloh-confederate': new URL('../assets/papers/shiloh-confederate.jpg', import.meta.url).href,
   'shiloh-union': new URL('../assets/papers/shiloh-union.jpg', import.meta.url).href,
+  'spotsylvania-confederate': new URL('../assets/papers/spotsylvania-confederate.jpg', import.meta.url).href,
+  'spotsylvania-union': new URL('../assets/papers/spotsylvania-union.jpg', import.meta.url).href,
   'stonesriver-confederate': new URL('../assets/papers/stonesriver-confederate.jpg', import.meta.url).href,
   'stonesriver-union': new URL('../assets/papers/stonesriver-union.jpg', import.meta.url).href,
   'sumter-confederate': new URL('../assets/papers/sumter-confederate.jpg', import.meta.url).href,

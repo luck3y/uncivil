@@ -21,12 +21,13 @@ import { SHILOH } from './shiloh';
 import { SUMTER } from './sumter';
 import { WILSONS_CREEK } from './wilsonscreek';
 import { STONES_RIVER } from './stonesriver';
+import { SPOTSYLVANIA } from './spotsylvania';
 import { WILDERNESS } from './wilderness';
 
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -130,6 +131,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "Grant has been put in command of all the armies of the Union, the first man since George Washington to hold his rank for good. He leaves the western armies to Sherman and travels east himself, to live in a tent beside Meade. On May 4 he crosses the Rapidan. His order is short: wherever Lee goes, there you will go also. But first he has to get through the Wilderness.",
     confederate:
       "The winter was long and hungry. Now a new man has come from the West, and he has nearly twice your numbers. \"That man will fight us every day and every hour,\" says Longstreet, who was at Grant's wedding. Lee lets him cross the Rapidan. He wants to catch him in the Wilderness, where Hooker was beaten a year ago, and where big armies get lost.",
+  },
+  [SPOTSYLVANIA.id]: {
+    union:
+      "Two days in the Wilderness have cost you more than seventeen thousand men. Every general before Grant turned back after such a fight. At the crossroads in the dark the column turns south, and the tired men begin to cheer. If they can reach Spotsylvania Court House first, they will stand between Lee and Richmond.",
+    confederate:
+      "The woods are still burning, and Grant is gone from your front. Others would think that he is going home. Lee does not. \"He will be at Spotsylvania,\" he says, and sends Longstreet's corps there under Richard Anderson, because Longstreet has been shot. They cannot find a place to rest that is not on fire, so they march all night.",
   },
   [ATLANTA.id]: {
     union:
