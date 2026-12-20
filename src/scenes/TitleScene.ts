@@ -95,7 +95,7 @@ export class TitleScene extends Phaser.Scene {
 
     const render = () => {
       const cur = getUnitStyle();
-      caption.setText(cur === 'modern' ? 'Illustrated soldiers, horsemen and guns.' : 'Classic wargame counters with NATO-style symbols.');
+      caption.setText(cur === 'modern' ? 'Soldiers, horsemen and guns.' : 'NATO-style wargame counters.');
 
       preview?.destroy();
       preview = this.add.container(0, 0);
