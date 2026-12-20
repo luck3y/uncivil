@@ -1,12 +1,12 @@
-// Cartoon portraits for the dialog box, drawn with Phaser Graphics like the
-// rest of the art. Each officer is loosely based on how the real person looked
+// Portraits for the dialog box: pixel art for the commanders in SHEETS, and
+// cartoons drawn with Phaser Graphics for the others. Each officer is loosely based on how the real person looked
 // in the 1860s: give a new character an entry in LOOKS to style them.
 //
 // Drawn on a 104 x 132 card centred on (0, 0). The face sits around (0, -10),
 // and `w` below is always half the width of the head.
 
 import * as Phaser from 'phaser';
-import type { Character } from '../engine/types';
+import type { Character, Side } from '../engine/types';
 import { SIDE_COLORS } from './theme';
 
 interface Look {
@@ -163,6 +163,48 @@ const LOOKS: Record<string, Look> = {
   aphill: { face: 'gaunt', hair: AUBURN, style: 'short', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'stern' },
   stuart: { hair: AUBURN, beard: 'long', moustache: 'curled', hat: 'plumed', brow: 'calm' },
 };
+// Commanders who have a pixel art portrait, in the order of each sheet. Everyone else is drawn from LOOKS,
+// as is anyone whose sheet does not load.
+const SHEETS: { key: string; url: string; who: string[] }[] = [
+  {
+    key: 'portraits-1',
+    url: new URL('../assets/portraits/portraits-1.png', import.meta.url).href,
+    who: [
+      'grant', 'sheridan', 'thomas', 'meade',
+      'mcdowell', 'hooker', 'hancock', 'sherman',
+      'relee', 'hood', 'bragg', 'longstreet',
+      'cheatham', 'beauregard', 'jackson', 'hardee',
+    ],
+  },
+];
+/** Size of one portrait in a sheet, and the part of it that fills a card at twice its size. */
+const CELL = 64;
+const CROP = { x: 9, y: 1, w: 49, h: 63 };
+
+export function loadPortraits(scene: Phaser.Scene) {
+  for (const s of SHEETS) if (!scene.textures.exists(s.key)) scene.load.image(s.key, s.url);
+}
+
+/** The pixel art portrait of a commander, or null without one. */
+function pixelPortrait(scene: Phaser.Scene, id: string): Phaser.GameObjects.Image | null {
+  const sheet = SHEETS.find((s) => s.who.includes(id));
+  if (!sheet || !scene.textures.exists(sheet.key)) return null;
+  const key = `portrait-${id}`;
+  if (!scene.textures.exists(key)) {
+    const canvas = document.createElement('canvas');
+    canvas.width = CROP.w * 2;
+    canvas.height = CROP.h * 2;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    ctx.imageSmoothingEnabled = false;
+    const i = sheet.who.indexOf(id);
+    const image = scene.textures.get(sheet.key).getSourceImage() as HTMLImageElement;
+    ctx.drawImage(image, (i % 4) * CELL + CROP.x, Math.floor(i / 4) * CELL + CROP.y, CROP.w, CROP.h, 0, 0, canvas.width, canvas.height);
+    scene.textures.addCanvas(key, canvas);
+  }
+  return scene.add.image(-CROP.w, -CROP.h, key).setOrigin(0);
+}
+
 const DEFAULT_LOOK: Look = { hair: BROWN, style: 'short', moustache: 'thick' };
 
 const INK = 0x2b2419;
@@ -393,6 +435,19 @@ function drawNewspaper(scene: Phaser.Scene, c: Phaser.GameObjects.Container, g: 
   }
 }
 
+/** An officer drawn from his entry in LOOKS. */
+function drawCartoon(g: G, ch: Character, side: Side) {
+  const look = LOOKS[ch.id] ?? DEFAULT_LOOK;
+  const w = { oval: 19, round: 21.5, gaunt: 17.5 }[look.face ?? 'oval'];
+  drawUniform(g, ch);
+  drawFace(g, w, look);
+  drawHair(g, w, look);
+  drawBeard(g, w, look);
+  drawMoustache(g, look);
+  drawFeatures(g, look);
+  if (look.hat) drawHat(g, w, look, COATS[side]);
+}
+
 /** A speaker's portrait card, `height` pixels tall and centred on (x, y). */
 export function makePortrait(scene: Phaser.Scene, ch: Character, x: number, y: number, height: number): Phaser.GameObjects.Container {
   const c = scene.add.container(x, y);
@@ -401,23 +456,19 @@ export function makePortrait(scene: Phaser.Scene, ch: Character, x: number, y: n
   const side = ch.side === 'neutral' ? null : SIDE_COLORS[ch.side];
   g.fillStyle(0x000000, 0.25).fillRoundedRect(-49, -62, 104, 132, 6);
   g.fillStyle(side ? side.light : 0xb7a67a, 1).fillRoundedRect(-52, -66, 104, 132, 6);
+  const photo = pixelPortrait(scene, ch.id);
   if (ch.side === 'neutral') {
     drawNewspaper(scene, c, g);
   } else {
     // a studio backdrop, lighter behind the head
     g.fillStyle(0xfff6dc, 0.22).fillEllipse(0, -10, 94, 104);
     g.fillStyle(0xfff6dc, 0.25).fillEllipse(0, -12, 72, 84);
-    const look = LOOKS[ch.id] ?? DEFAULT_LOOK;
-    const w = { oval: 19, round: 21.5, gaunt: 17.5 }[look.face ?? 'oval'];
-    drawUniform(g, ch);
-    drawFace(g, w, look);
-    drawHair(g, w, look);
-    drawBeard(g, w, look);
-    drawMoustache(g, look);
-    drawFeatures(g, look);
-    if (look.hat) drawHat(g, w, look, COATS[ch.side]);
+    if (!photo) drawCartoon(g, ch, ch.side);
   }
-  g.lineStyle(3, INK, 1).strokeRoundedRect(-52, -66, 104, 132, 6);
-  g.lineStyle(1, GOLD, 0.9).strokeRoundedRect(-49, -63, 98, 126, 4);
+  if (photo) c.add(photo);
+  const frame = scene.add.graphics();
+  c.add(frame);
+  frame.lineStyle(3, INK, 1).strokeRoundedRect(-52, -66, 104, 132, 6);
+  frame.lineStyle(1, GOLD, 0.9).strokeRoundedRect(-49, -63, 98, 126, 4);
   return c.setScale(height / 132);
 }

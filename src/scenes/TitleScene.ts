@@ -8,6 +8,7 @@ import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import type { Unit, UnitType, Side } from '../engine/types';
 import { makeUnitCounter } from '../ui/draw';
 import { loadSoldiers } from '../ui/figures';
+import { loadPortraits } from '../ui/portraits';
 import { loadMapTiles } from '../ui/mapart';
 import { addHistoricalCheckbox, drawBackdrop } from '../ui/menu';
 import { getDialogVoice, getUnitStyle, setDialogVoice, setUnitStyle, type DialogVoice, type UnitStyle } from '../ui/settings';
@@ -24,6 +25,7 @@ export class TitleScene extends Phaser.Scene {
   preload() {
     loadMapTiles(this);
     loadSoldiers(this);
+    loadPortraits(this);
   }
 
   create() {
@@ -68,7 +70,7 @@ export class TitleScene extends Phaser.Scene {
       .text(
         GAME_W / 2,
         GAME_H - 22,
-        'Leaders and units are historical; dialog is dramatized. Map tiles and soldiers made with PixelLab. Newspaper pictures from Wikimedia Commons.',
+        'Leaders and units are historical; dialog is dramatized. Maps, soldiers and portraits made with PixelLab. Newspaper pictures from Wikimedia Commons.',
         { fontFamily: FONT, fontSize: '14px', color: INK },
       )
       .setOrigin(0.5);
