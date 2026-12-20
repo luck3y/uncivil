@@ -287,6 +287,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'fredericksburg-confederate', caption: 'General James Longstreet. Photograph, 1862.' },
     },
   },
+  'stones-river-1862': {
+    place: 'Murfreesboro, Tennessee',
+    wikipedia: wiki('Battle_of_Stones_River'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'OLD ROSY HOLDS FAST!',
+        deck: "Bragg surprises our army at breakfast, and is sorry by supper.",
+        text: "On Wednesday morning General McCook's men lost their coffee, their camp and a good many cannon. By noon our army stood with its back to the only road home. There it stayed.\n\nColonel Hazen did not leave his little wood all day. General Thomas was asked to cover the retreat, said that there would not be one, and went back to sleep. We wish all of our readers a happy New Year.",
+      },
+      confederate: {
+        headline: 'A HAPPY NEW YEAR FROM BRAGG!',
+        deck: "Hardee's dawn attack cuts Rosecrans off from Nashville.",
+        text: "Ten thousand men walked out of the mist on Wednesday, so quietly that the enemy was still frying his bacon. They ate it for him. Then they folded up his whole line like a pocketknife, and took the road behind him.\n\nGeneral Rosecrans had planned to attack after breakfast. General Bragg has asked us to print that he thought of it first.",
+      },
+    },
+    history: {
+      headline: 'THIS ARMY DOES NOT RETREAT',
+      deck: 'Bragg wins the first day, and loses the battle.',
+      text: "At dawn on the last day of 1862 Hardee crushed the Union right and drove it back three miles. Sheridan's stand in the cedars won the time to build a new line along the pike. It held.\n\nTwo days later Breckinridge attacked a hill by the river, and 58 massed guns broke his division in less than an hour. Bragg retreated. Almost one man in three on the field had been lost.",
+      losses: 'Killed, wounded and missing: Union about 13,900, Confederate about 11,700.',
+    },
+    pictures: {
+      union: { file: 'stonesriver-union', caption: "Beatty's brigade at Stones River. Old print." },
+      confederate: { file: 'stonesriver-confederate', caption: 'General John C. Breckinridge. Photograph.' },
+    },
+  },
   'chancellorsville-1863': {
     place: 'Chancellorsville, Virginia',
     wikipedia: wiki('Battle_of_Chancellorsville'),

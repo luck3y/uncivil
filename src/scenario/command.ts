@@ -279,6 +279,36 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 5, y: 6 } }),
   ],
 
+  'stones-river-1862': [
+    army('XIV Corps', 'Rosecrans', 'u_morton', [
+      corps('Right Wing', 'A. McCook', 'u_zahm', [
+        div("Johnson's Division", 'R. Johnson', 'u_kirk u_willich u_baldwin'),
+        div("Davis's Division", 'J. C. Davis', 'u_post u_carlin'),
+        div("Sheridan's Division", 'Sheridan', 'u_schaefer u_sill u_roberts u_houghtaling'),
+      ]),
+      corps('Center', 'Thomas', 'u_walker', [
+        div("Rousseau's Division", 'Rousseau', 'u_shepherd u_scribner u_loomis'),
+        div("Negley's Division", 'Negley', 'u_miller u_stanley'),
+      ]),
+      corps('Left Wing', 'Crittenden', 'u_mendenhall', [
+        div("Palmer's Division", 'J. Palmer', 'u_cruft u_hazen u_grose'),
+        div("Wood's Division", 'T. Wood', 'u_wagner u_harker'),
+        div("Van Cleve's Division", 'Van Cleve', 'u_sbeatty u_fyffe'),
+      ]),
+    ], { at: { x: 9, y: 3 } }),
+    army('Army of Tennessee', 'Bragg', 'c_wharton', [
+      corps("Hardee's Corps", 'Hardee', 'c_darden', [
+        div("McCown's Division", 'McCown', 'c_ector c_rains c_mcnair'),
+        div("Cleburne's Division", 'Cleburne', 'c_lpolk c_liddell c_johnson c_wood'),
+        div("Breckinridge's Division", 'Breckinridge', 'c_hanson c_palmer c_adams c_cobb'),
+      ]),
+      corps("Polk's Corps", 'Polk', 'c_robertson', [
+        div("Withers's Division", 'Withers', 'c_loomis c_manigault c_anderson c_chalmers'),
+        div("Cheatham's Division", 'Cheatham', 'c_vaughan c_stewart c_donelson'),
+      ], { at: 'away' }),
+    ], { at: { x: 18, y: 12 } }),
+  ],
+
   'chancellorsville-1863': [
     army('Army of the Potomac', 'Hooker', '', [
       corps('I Corps', 'Reynolds', '', [div('1st Division', 'Wadsworth', 'u_meredith'), div('2nd Division', 'Robinson', 'u_root')], { at: 'away' }),

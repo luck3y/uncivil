@@ -20,12 +20,13 @@ import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
 import { SUMTER } from './sumter';
 import { WILSONS_CREEK } from './wilsonscreek';
+import { STONES_RIVER } from './stonesriver';
 import { WILDERNESS } from './wilderness';
 
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -87,6 +88,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "Back in the East, Lincoln has used the victory at Antietam to promise freedom to the slaves of the rebel states, from New Year's Day. He has also lost patience with McClellan, and given the army to Ambrose Burnside, who told him twice that he was not the man for it. Burnside marched quickly to the Rappahannock. Then he waited seventeen days for his bridges, and Lee used every one of them.",
     confederate:
       "Lee's army has rested since Antietam, and it is bigger than it ever was. Lincoln has promised to free the slaves on New Year's Day, and has sent a new general to win him a battle first. Burnside is coming straight at you over the Rappahannock, and Lee can hardly believe his luck: he has had weeks to choose the hills on which to wait.",
+  },
+  [STONES_RIVER.id]: {
+    union:
+      "Two weeks after Fredericksburg, Lincoln needs some good news before New Year's Day, when the slaves of the South are to be free. The only army that can still bring it is in Tennessee. It has a new general, William Rosecrans, whom the men call Old Rosy. He has marched out of Nashville in the rain, and has found Braxton Bragg at Murfreesboro.",
+    confederate:
+      "Two weeks after Fredericksburg, the Confederacy is winning in the East. In Tennessee, Braxton Bragg's army has spent Christmas at Murfreesboro, with dances and a general's wedding. Now William Rosecrans is coming from Nashville with more men than you have. Bragg does not want to wait for him.",
   },
   [CHANCELLORSVILLE.id]: {
     union:

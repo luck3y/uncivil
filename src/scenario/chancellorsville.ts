@@ -326,11 +326,11 @@ export const CHANCELLORSVILLE: Scenario = {
 
   edge: {
     union: {
-      text: "Your win at Fredericksburg brought in new volunteers: the Irish Brigade is back at full strength beside Couch's men.",
+      text: "Your win at Stones River brought in new volunteers: the Irish Brigade is back at full strength beside Couch's men.",
       unit: { id: 'u_meagher', side: 'union', type: 'infantry', name: 'Irish Brigade (Meagher)', leader: 'Brig. Gen. Thomas Meagher', x: 16, y: 6, hp: 95, order: { kind: 'hold', radius: 1 } },
     },
     confederate: {
-      text: "Your win at Fredericksburg means Longstreet can spare a brigade from Suffolk: Law's Alabamians are with Lee.",
+      text: "Your win at Stones River means that nobody has to go west, and Longstreet can spare a brigade: Law's Alabamians are with Lee.",
       unit: { id: 'c_law', side: 'confederate', type: 'infantry', name: "Law's Brigade", leader: 'Brig. Gen. Evander Law', x: 18, y: 10, order: { kind: 'hold', radius: 1, untilTurn: 8 } },
     },
   },

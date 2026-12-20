@@ -3,7 +3,7 @@
 A browser-based, turn-based tactics game in the spirit of the classic handheld
 war games, set in the American Civil War. Learn the basics at **Fort Sumter**, then
 fight **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Donelson** (February 1862), **Shiloh** (April 1862), **Gaines's Mill** (June 1862), **Second Bull Run** (August 1862), **Antietam**
-(September 1862), **Perryville** (October 1862), **Fredericksburg** (December 1862), **Chancellorsville** (May 1863), **Champion Hill** (May 1863), **Gettysburg** (July 1863),
+(September 1862), **Perryville** (October 1862), **Fredericksburg** (December 1862), **Stones River** (December 1862), **Chancellorsville** (May 1863), **Champion Hill** (May 1863), **Gettysburg** (July 1863),
 **Chickamauga** (September 1863), **Chattanooga** (November 1863), **The Wilderness**
 (May 1864), **Atlanta** (July 1864), **Cedar Creek** (October 1864) and **Five Forks** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
 screen, or watch the computer play itself.
@@ -223,6 +223,11 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 - **Confederates** win by holding both through turn 14, or by breaking the Union army (below 20%).
 - Union reinforcements cross the river on turns 5 and 7. The Union army cannot be broken before turn 7.
 
+### Stones River victory conditions
+
+- **Confederates** win by capturing the Nashville Pike, or by breaking the Union army (below 10%).
+- **Union** wins by holding the Nashville Pike through turn 14, by capturing Murfreesboro, or by breaking the Confederate army (below 10%).
+
 ### Chancellorsville victory conditions
 
 - **Confederates** win by capturing Chancellorsville, or by breaking the Union army (below 13%).
@@ -369,7 +374,7 @@ With the current settings, 1,000 computer-vs-computer games of Bull Run come out
 at roughly **45% Union / 55% Confederate**, averaging about 10 turns. Shiloh came out
 at 44% Union / 56% Confederate over 160 games, averaging about 11 turns. The share of games the
 attacker wins in the others: Antietam 51% and Chancellorsville 53% (150 games each), Gettysburg 55%,
-Chickamauga 48%, Chattanooga 62% and Five Forks 55% (60 each), Atlanta 40% and Cedar Creek 37% (40 each), Fredericksburg 50% (30), Second Bull Run 55% (40), Champion Hill 53% (40), Wilson's Creek 50% (40), Fort Donelson 37% (40), Gaines's Mill 50% (40), Perryville 53% (66). In the Wilderness, where both sides attack, the Union wins 45% (40 games). Also look at *when* the attacker wins:
+Chickamauga 48%, Chattanooga 62% and Five Forks 55% (60 each), Atlanta 40% and Cedar Creek 37% (40 each), Fredericksburg 50% (30), Second Bull Run 55% (40), Champion Hill 53% (40), Wilson's Creek 50% (40), Fort Donelson 37% (40), Gaines's Mill 50% (40), Perryville 53% (66), Stones River 42% (40). In the Wilderness, where both sides attack, the Union wins 45% (40 games). Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side
 from being routed before its last reinforcements are up.
 
