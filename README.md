@@ -73,7 +73,7 @@ press **Space** to skip one. Who wins each exchange of fire is still up to the g
 
 ## Unit styles
 
-The title screen has a **Unit style** switch, remembered in your browser:
+The title screen has a **Unit style** switch:
 
 - **Modern** (default): illustrated figures (soldiers with kepis and muskets, a cavalryman with a raised saber, a bronze Napoleon gun with its crew). Union figures face west, Confederates east.
 - **Traditional:** classic wargame counters with NATO-style branch symbols (infantry ✕, cavalry slash, artillery dot).
@@ -95,8 +95,12 @@ Both are drawn in code: `src/ui/figures.ts` (modern) and `makeUnitCounter` in `s
 
 The **Options** button (top right, on the title screen and in battle) opens separate
 volume sliders for music, sounds and speech. Speech covers both mumbling and spoken dialog.
-The settings are remembered in your browser. 100% is the normal loudness. The
+100% is the normal loudness. The
 **Sounds** and **Music** buttons still mute: **Sounds** covers effects and speech.
+
+Your browser remembers the sound settings: volumes, **Sounds** and **Music** on or off, and the
+dialog voice. Every other option goes back to its default each time the game loads. Campaign
+progress is kept.
 
 **Auto dialog** (off by default) moves dialog along by itself. A bar under the dialog
 box fills up, then the next line appears. **Dialog speed** sets how long each line
