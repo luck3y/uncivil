@@ -1,0 +1,177 @@
+import * as Phaser from 'phaser';
+import { music } from '../audio/music';
+import { sfx } from '../audio/sfx';
+import type { Side } from '../engine/types';
+import { everyone, type Person } from '../scenario/people';
+import { drawBackdrop, drawHeading } from '../ui/menu';
+import { addAudioControls } from '../ui/musicToggle';
+import { openPage } from '../ui/newspaper';
+import { makePortrait } from '../ui/portraits';
+import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
+import { makeButton, panel } from '../ui/widgets';
+
+const COLS = 8;
+const ROWS = 3;
+const PER_PAGE = COLS * ROWS;
+const CELL_W = 148;
+const CELL_H = 182;
+const LEFT = 48;
+const TOP = 88;
+const FAINT = '#6b5d42';
+
+/** Portraits of everyone in the game, with a closer look at each. */
+export class GalleryScene extends Phaser.Scene {
+  private side: Side = 'union';
+  private page = 0;
+  private people: Person[] = [];
+  private grid: Phaser.GameObjects.Container | null = null;
+  private detail: Phaser.GameObjects.Container | null = null;
+
+  constructor() {
+    super('gallery');
+  }
+
+  create() {
+    this.grid = null;
+    this.detail = null;
+    this.side = 'union';
+    this.page = 0;
+    this.people = everyone();
+    drawBackdrop(this);
+    drawHeading(this, 'Gallery');
+    music.play('title');
+    addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }));
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
+    panel(this, 30, 76, 1220, 568);
+
+    const marks = this.add.graphics().setDepth(1);
+    const sides: Side[] = ['union', 'confederate'];
+    const choose = (side: Side) => {
+      this.side = side;
+      this.page = 0;
+      marks.clear().lineStyle(4, 0xf0b92c, 1).strokeRect(250 + sides.indexOf(side) * 276, 18, 264, 44);
+      this.showPage();
+    };
+    sides.forEach((side, i) => {
+      const count = this.people.filter((p) => p.character.side === side).length;
+      makeButton(this, 250 + i * 276, 18, 264, 44, `${SIDE_COLORS[side].name} (${count})`, () => choose(side), { look: side === 'union' ? 'blue' : 'red', fontSize: 18 });
+    });
+    makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
+
+    const step = (by: number) => (this.detail ? this.turnDetail(by) : this.turnPage(by));
+    this.input.keyboard?.on('keydown-LEFT', () => step(-1));
+    this.input.keyboard?.on('keydown-RIGHT', () => step(1));
+    this.input.keyboard?.on('keydown-ESC', () => (this.detail ? this.closeDetail() : this.scene.start('title')));
+    this.input.on('wheel', (_p: unknown, _o: unknown, _dx: number, dy: number) => {
+      if (!this.detail && dy) this.turnPage(Math.sign(dy));
+    });
+    choose('union');
+  }
+
+  private shown(): Person[] {
+    return this.people.filter((p) => p.character.side === this.side);
+  }
+
+  private turnPage(by: number) {
+    const page = Phaser.Math.Clamp(this.page + by, 0, Math.ceil(this.shown().length / PER_PAGE) - 1);
+    if (page === this.page) return;
+    this.page = page;
+    this.showPage();
+  }
+
+  private showPage() {
+    this.grid?.destroy();
+    const grid = (this.grid = this.add.container(0, 0));
+    const all = this.shown();
+    const pages = Math.ceil(all.length / PER_PAGE);
+    all.slice(this.page * PER_PAGE, (this.page + 1) * PER_PAGE).forEach((p, i) => {
+      const x = LEFT + (i % COLS) * CELL_W + CELL_W / 2;
+      const y = TOP + Math.floor(i / COLS) * CELL_H;
+      const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - 55, y + 1, 110, 138).setVisible(false);
+      const name = this.add
+        .text(x, y + 143, p.character.name, { fontFamily: FONT, fontSize: '14px', color: INK, fontStyle: 'bold', align: 'center' })
+        .setOrigin(0.5, 0)
+        .setWordWrapWidth(CELL_W + 4);
+      const zone = this.add.zone(x, y + CELL_H / 2, CELL_W - 6, CELL_H - 4).setInteractive({ useHandCursor: true });
+      zone.on('pointerover', () => mark.setVisible(true));
+      zone.on('pointerout', () => mark.setVisible(false));
+      zone.on('pointerdown', () => {
+        music.unlock();
+        sfx.play((s, t) => s.beep(t));
+        this.showDetail(p);
+      });
+      grid.add([makePortrait(this, p.character, x, y + 70, 132), mark, name, zone]);
+    });
+    const y = GAME_H - 64;
+    const back = makeButton(this, 440, y, 130, 46, 'Previous', () => this.turnPage(-1));
+    const next = makeButton(this, 710, y, 130, 46, 'Next', () => this.turnPage(1));
+    back.setEnabled(this.page > 0);
+    next.setEnabled(this.page < pages - 1);
+    grid.add([
+      back,
+      next,
+      this.add.text(GAME_W / 2, y + 23, `Page ${this.page + 1} of ${pages}`, { fontFamily: FONT, fontSize: '18px', color: '#fff8e0', fontStyle: 'bold' }).setOrigin(0.5).setStroke('#1b1712', 5),
+    ]);
+  }
+
+  private closeDetail() {
+    this.detail?.destroy();
+    this.detail = null;
+  }
+
+  /** Everyone on this side in turn, round and round. */
+  private turnDetail(by: number) {
+    const all = this.shown();
+    const at = all.findIndex((p) => p.character.id === this.detail?.name);
+    const next = (at + by + all.length) % all.length;
+    if (Math.floor(next / PER_PAGE) !== this.page) {
+      this.page = Math.floor(next / PER_PAGE);
+      this.showPage();
+    }
+    this.showDetail(all[next]);
+  }
+
+  private showDetail(p: Person) {
+    this.closeDetail();
+    const ch = p.character;
+    const layer = (this.detail = this.add.container(0, 0).setDepth(50).setName(ch.id));
+    const w = 820;
+    const h = 470;
+    const x = (GAME_W - w) / 2;
+    const y = 112;
+    const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
+    shade.on('pointerdown', () => this.closeDetail());
+    const paper = this.add.zone(x, y, w, h).setOrigin(0).setInteractive();
+    layer.add([shade, paper, panel(this, x, y, w, h), makePortrait(this, ch, x + 134, y + 164, 264)]);
+
+    const tx = x + 268;
+    const tw = w - 268 - 30;
+    const side = SIDE_COLORS[ch.side === 'confederate' ? 'confederate' : 'union'];
+    const text = (ty: number, s: string, size: number, color: string, style = '') =>
+      this.add.text(tx, ty, s, { fontFamily: FONT, fontSize: `${size}px`, color, fontStyle: style, lineSpacing: 2 }).setWordWrapWidth(tw);
+    const name = text(y + 26, ch.name, 30, side.css, 'bold');
+    name.setScale(Math.min(1, tw / name.width));
+    layer.add([
+      name,
+      text(y + 68, [side.name, p.years].filter(Boolean).join('  ·  '), 17, FAINT, 'italic'),
+      text(y + 104, p.battles.length > 1 ? `In ${p.battles.length} battles` : 'In one battle', 17, INK, 'bold'),
+    ]);
+    // a long career gets smaller lines, so that it stays above the buttons
+    const size = p.battles.length > 6 ? 14 : 16;
+    let ty = y + 132;
+    for (const b of p.battles) {
+      const line = text(ty, `${b.title}: ${b.role}`, size, INK);
+      layer.add(line);
+      ty += line.height + (size === 16 ? 6 : 3);
+    }
+
+    const by = y + h - 72;
+    layer.add([
+      makeButton(this, x + 30, by, 120, 48, 'Previous', () => this.turnDetail(-1)),
+      makeButton(this, x + 162, by, 120, 48, 'Next', () => this.turnDetail(1)),
+      makeButton(this, x + w - 150, by, 120, 48, 'Close', () => this.closeDetail()),
+    ]);
+    const page = p.wikipedia;
+    if (page) layer.add(makeButton(this, x + 294, by, 364, 48, 'Find out more on Wikipedia', () => openPage(page), { look: 'gold', fontSize: 18 }));
+  }
+}

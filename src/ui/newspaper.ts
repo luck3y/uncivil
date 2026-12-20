@@ -156,7 +156,7 @@ export function frontPages(sc: Scenario, r: BattleRecord, last: string): FrontPa
 }
 
 /** Open a web page once the click that asked for it is over; browsers block it earlier on touch screens. */
-function openPage(url: string) {
+export function openPage(url: string) {
   window.addEventListener('pointerup', () => window.open(url, '_blank', 'noopener'), { once: true });
 }
 

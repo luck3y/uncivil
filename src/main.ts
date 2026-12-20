@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import { BattleScene } from './scenes/BattleScene';
 import { CampaignScene } from './scenes/CampaignScene';
+import { GalleryScene } from './scenes/GalleryScene';
 import { SelectScene } from './scenes/SelectScene';
 import { TitleScene } from './scenes/TitleScene';
 import { GAME_H, GAME_W } from './ui/theme';
@@ -12,5 +13,5 @@ new Phaser.Game({
   height: GAME_H,
   backgroundColor: '#1b1712',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [TitleScene, SelectScene, CampaignScene, BattleScene],
+  scene: [TitleScene, SelectScene, CampaignScene, GalleryScene, BattleScene],
 });
