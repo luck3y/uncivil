@@ -1,0 +1,6 @@
+# Soldiers
+
+The pictures here are single 32x32 figures from sheets that the game's author generated with
+[PixelLab](https://www.pixellab.ai/): an infantryman, a horseman, and a gun with its gunner.
+PixelLab's [terms of service](https://www.pixellab.ai/termsofservice) leave the ownership of
+generated pictures with the person who made them.

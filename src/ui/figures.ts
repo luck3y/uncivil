@@ -7,6 +7,41 @@ import * as Phaser from 'phaser';
 import type { Side, UnitType } from '../engine/types';
 import { SIDE_COLORS } from './theme';
 
+// Units that have a pixel art figure (see assets/units/CREDITS.md). The others are drawn below.
+// Each one faces the way its side does: Union figures left, Confederate ones right.
+const SPRITES: Record<string, string> = {
+  'union-infantry': new URL('../assets/units/union-infantry.png', import.meta.url).href,
+  'union-cavalry': new URL('../assets/units/union-cavalry.png', import.meta.url).href,
+  'union-artillery': new URL('../assets/units/union-artillery.png', import.meta.url).href,
+};
+const SPRITE_SIZE = 32;
+/** A figure is enlarged in hard-edged steps first, then shown smaller, so the pixels stay even. */
+const SPRITE_STEPS = 5;
+
+export function loadSoldiers(scene: Phaser.Scene) {
+  for (const key of Object.keys(SPRITES)) {
+    if (!scene.textures.exists(key)) scene.load.image(key, SPRITES[key]);
+  }
+}
+
+/** The pixel art figure of a unit, or null without one. */
+function spriteFigure(scene: Phaser.Scene, type: UnitType, side: Side): Phaser.GameObjects.Image | null {
+  const key = `${side}-${type}`;
+  if (!scene.textures.exists(key)) return null;
+  const big = `${key}-big`;
+  if (!scene.textures.exists(big)) {
+    const px = SPRITE_SIZE * SPRITE_STEPS;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = px;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(scene.textures.get(key).getSourceImage() as HTMLImageElement, 0, 0, px, px);
+    scene.textures.addCanvas(big, canvas);
+  }
+  return scene.add.image(0, -1, big).setDisplaySize(40, 40);
+}
+
 interface Palette {
   coat: number;
   coatShade: number;
@@ -183,6 +218,12 @@ export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side):
   const tile = scene.add.graphics();
   drawUnitTile(tile, side, side === 'union' ? 0xdceaff : 0xffe9d6);
   c.add(tile);
+
+  const sprite = spriteFigure(scene, type, side);
+  if (sprite) {
+    c.add(sprite);
+    return c;
+  }
 
   const g = scene.add.graphics();
   const pal = PALETTES[side];
