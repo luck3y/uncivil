@@ -44,5 +44,8 @@ pond under snow. The map of Fort Donelson uses it.
 `portraits-1-sheet.png` has 16 commanders, 64x64 pixels each. By row: Grant, Sheridan, Thomas, Meade;
 McDowell, Hooker, Hancock, Sherman; Lee, Hood, Bragg, Longstreet; Cheatham, Beauregard, Jackson, Hardee.
 
+`portraits-2-sheet.png` has the next 16: Burnside, Porter, Rosecrans, Anderson; Couch, McClellan, Pope, Buell;
+A. P. Hill, Breckinridge, Cleburne, Gordon; Pickett, Ewell, Buckner, Forrest.
+
 `build_terrain.py` cuts the map tiles in `src/assets/tiles/terrain.png` out of the ground, water, terrain, works and snow sheets and mends
 their edges. It needs Python with Pillow.
