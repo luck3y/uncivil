@@ -98,7 +98,7 @@ export const CHATTANOOGA: Scenario = {
 
   reinforcements: [
     {
-      turn: 2, side: 'union',
+      turn: 2, side: 'union', from: 'west',
       units: [
         { id: 'u_turchin', side: 'union', type: 'infantry', name: '1st Brigade (Turchin)', leader: 'Brig. Gen. John Turchin', x: 7, y: 4, hp: 81, order: { kind: 'defend', x: 9, y: 4, radius: 2, untilTurn: 7 } },
         { id: 'u_vanderveer', side: 'union', type: 'infantry', name: '2nd Brigade (Van Derveer)', leader: 'Col. Ferdinand Van Derveer', x: 7, y: 3, hp: 81, order: { kind: 'defend', x: 9, y: 3, radius: 2, untilTurn: 7 } },
@@ -129,7 +129,7 @@ export const CHATTANOOGA: Scenario = {
     { turn: 7, side: 'union', units: [{ id: 'u_woods', side: 'union', type: 'infantry', name: "Osterhaus's 1st Brigade (Woods)", leader: 'Brig. Gen. Charles Woods', x: 4, y: 10, hp: 90 }] },
     { turn: 8, side: 'union', units: [{ id: 'u_williamson', side: 'union', type: 'infantry', name: "Osterhaus's 2nd Brigade (Williamson)", leader: 'Col. James Williamson', x: 4, y: 10, hp: 90 }] },
     {
-      turn: 2, side: 'confederate',
+      turn: 2, side: 'confederate', from: 'east',
       units: [
         { id: 'c_smith', side: 'confederate', type: 'infantry', name: 'Texas Brigade (Smith)', leader: 'Brig. Gen. James A. Smith', x: 18, y: 3, hp: 100, order: { kind: 'defend', x: 16, y: 2, radius: 1 } },
         { id: 'c_swett', side: 'confederate', type: 'artillery', name: "Cleburne's Guns (Swett)", leader: 'Lt. Harvey Shannon', x: 17, y: 3, order: { kind: 'defend', x: 17, y: 2, radius: 1 } },

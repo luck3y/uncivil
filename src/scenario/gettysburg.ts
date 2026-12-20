@@ -88,14 +88,14 @@ export const GETTYSBURG: Scenario = {
 
   reinforcements: [
     {
-      turn: 2, side: 'union',
+      turn: 2, side: 'union', from: 'south',
       units: [
         { id: 'u_cutler', side: 'union', type: 'infantry', name: '2nd Brigade (Cutler)', leader: 'Brig. Gen. Lysander Cutler', x: 8, y: 4, order: { kind: 'defend', x: 8, y: 5, radius: 2, untilTurn: 9 } },
         { id: 'u_meredith', side: 'union', type: 'infantry', name: 'Iron Brigade (Meredith)', leader: 'Brig. Gen. Solomon Meredith', x: 8, y: 5, order: { kind: 'defend', x: 8, y: 5, radius: 2, untilTurn: 9 } },
       ],
     },
     {
-      turn: 3, side: 'union',
+      turn: 3, side: 'union', from: 'south',
       units: [
         { id: 'u_baxter', side: 'union', type: 'infantry', name: '2nd Brigade (Baxter)', leader: 'Brig. Gen. Henry Baxter', x: 9, y: 6, hp: 80, order: { kind: 'defend', x: 10, y: 6, radius: 2 } },
         { id: 'u_stone', side: 'union', type: 'infantry', name: '2nd Brigade (Stone)', leader: 'Col. Roy Stone', x: 8, y: 6, hp: 80, order: { kind: 'defend', x: 9, y: 6, radius: 2 } },
@@ -107,7 +107,7 @@ export const GETTYSBURG: Scenario = {
       ],
     },
     {
-      turn: 7, side: 'union',
+      turn: 7, side: 'union', from: 'south',
       units: [
         { id: 'u_webb', side: 'union', type: 'infantry', name: 'Philadelphia Brigade (Webb)', leader: 'Brig. Gen. Alexander Webb', x: 13, y: 9, order: { kind: 'defend', x: 11, y: 9, radius: 1 } },
         { id: 'u_hays', side: 'union', type: 'infantry', name: "Hays's Division (Smyth)", leader: 'Brig. Gen. Alexander Hays', x: 13, y: 8, order: { kind: 'defend', x: 11, y: 8, radius: 1 } },

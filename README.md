@@ -153,6 +153,8 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 - **Right-click** or **Esc** goes back a step. **E** ends your turn. **Space** or a click advances dialog.
 - If you end your turn while units can still move, attack or capture, the game highlights them and asks first. Press **E** again to end the turn anyway.
 
+- **Arrows at the map's edge** show where reinforcements are due within five turns. The number is the turns left, and the shape, color and letter show the side (square U for Union, round C for Confederate). Gold means next turn. Point at an arrow to see how many units are coming and where.
+
 ### Rules in brief
 
 - **Strength** runs 1–10. Damage depends on unit type, attacker strength, and the defender's terrain (★ stars) multiplied by the defender's strength. Weakened units hit softer and benefit less from cover.

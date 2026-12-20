@@ -3,6 +3,7 @@ import {
   otherSide,
   type ActionContext,
   type AttackResult,
+  type Edge,
   type GameEventTrigger,
   type GameState,
   type Point,
@@ -448,6 +449,51 @@ export function pendingReinforcements(state: GameState, side: Side): boolean {
   return state.scenario.reinforcements.some(
     (r) => r.side === side && (r.turn > state.turn || (r.turn === state.turn && !sideStartedThisTurn)),
   );
+}
+
+/** Men on their way to a stretch of the map's edge. */
+export interface Arrival {
+  side: Side;
+  edge: Edge;
+  /** Middle of the stretch: a column for north and south, a row for east and west. */
+  along: number;
+  /** Turns until they arrive; 0 is later in this same turn. */
+  turns: number;
+  units: UnitSpec[];
+}
+
+/** How many turns ahead reinforcements are announced. */
+const ARRIVAL_NOTICE = 5;
+
+/** The next reinforcements at each place, soonest first. Later ones near the same spot wait until those are in. */
+export function comingArrivals(state: GameState): Arrival[] {
+  const sc = state.scenario;
+  const out: Arrival[] = [];
+  const nearest = (u: UnitSpec): Edge => {
+    const d: [Edge, number][] = [['west', u.x], ['east', sc.width - 1 - u.x], ['north', u.y], ['south', sc.height - 1 - u.y]];
+    return d.reduce((a, b) => (b[1] < a[1] ? b : a))[0];
+  };
+  for (const r of [...sc.reinforcements].sort((a, b) => a.turn - b.turn)) {
+    const turns = r.turn - state.turn;
+    const here = turns < 0 || (turns === 0 && (r.side === sc.firstSide || r.side === state.active));
+    if (here || turns > ARRIVAL_NOTICE) continue;
+    for (const edge of ['north', 'south', 'east', 'west'] as Edge[]) {
+      const at = (u: UnitSpec) => (edge === 'north' || edge === 'south' ? u.x : u.y);
+      const units = r.units.filter((u) => (r.from ?? nearest(u)) === edge).sort((a, b) => at(a) - at(b));
+      const groups: UnitSpec[][] = [];
+      for (const u of units) {
+        const last = groups.at(-1);
+        if (last && at(u) - at(last.at(-1)!) <= 3) last.push(u);
+        else groups.push([u]);
+      }
+      for (const g of groups) {
+        const along = Math.round(g.reduce((n, u) => n + at(u), 0) / g.length);
+        const known = out.some((a) => a.side === r.side && a.edge === edge && a.turns < turns && Math.abs(a.along - along) <= 3);
+        if (!known) out.push({ side: r.side, edge, along, turns, units: g });
+      }
+    }
+  }
+  return out;
 }
 
 /** Whether a side can be routed yet; some armies cannot before all of their men are up. */

@@ -2,7 +2,7 @@
 // so there are no image assets to license. Swap these out for real art later.
 
 import * as Phaser from 'phaser';
-import { displayHp, terrainAt } from '../engine/rules';
+import { displayHp, terrainAt, type Arrival } from '../engine/rules';
 import type { GameState, Side, Terrain, Unit } from '../engine/types';
 import { addSideTag, drawUnitTile, makeUnitFigure } from './figures';
 import { getUnitStyle } from './settings';
@@ -252,6 +252,32 @@ export function drawObjectiveFlag(g: Phaser.GameObjects.Graphics, x: number, y: 
  * A unit counter: a tile in the side's colour and shape with a NATO-style branch symbol
  * (infantry X, cavalry slash, artillery dot) and strength when damaged.
  */
+/** An arrow at the map's edge for reinforcements: turns to go, in the side's shape, colour and letter. Gold when they are due next. */
+export function makeArrivalArrow(scene: Phaser.Scene, x: number, y: number, a: Arrival): Phaser.GameObjects.Container {
+  const c = scene.add.container(centerX(x), centerY(y));
+  const g = scene.add.graphics();
+  const [dx, dy] = { north: [0, 1], south: [0, -1], west: [1, 0], east: [-1, 0] }[a.edge];
+  // the body sits against the edge and the head points into the map
+  const bx = -dx * 6;
+  const by = -dy * 6;
+  const shape = (grow: number, color: number) => {
+    const r = 14 + grow;
+    const tip = 24 + grow * 1.6;
+    const half = 12 + grow * 1.6;
+    g.fillStyle(color, 1);
+    g.fillTriangle(bx + dx * tip, by + dy * tip, bx + dx * 8 - dy * half, by + dy * 8 - dx * half, bx + dx * 8 + dy * half, by + dy * 8 + dx * half);
+    if (a.side === 'union') g.fillRoundedRect(bx - r, by - r, r * 2, r * 2, 5);
+    else g.fillCircle(bx, by, r);
+  };
+  shape(3.5, 0x1a1a1a);
+  shape(2, a.turns <= 1 ? 0xffd84a : 0xffffff);
+  shape(0, SIDE_COLORS[a.side].main);
+  c.add(g);
+  c.add(scene.add.text(bx, by, String(a.turns), { fontFamily: FONT, fontSize: '20px', color: '#ffffff', fontStyle: 'bold' }).setOrigin(0.5).setStroke('#1a1a1a', 3));
+  addSideTag(scene, c, a.side);
+  return c;
+}
+
 export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true): Phaser.GameObjects.Container {
   if (getUnitStyle() === 'modern') return makeModernUnit(scene, u, dimIfActed);
   const c = scene.add.container(centerX(u.x), centerY(u.y));

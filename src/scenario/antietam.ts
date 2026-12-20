@@ -149,7 +149,7 @@ export const ANTIETAM: Scenario = {
         { id: 'c_kershaw', side: 'confederate', type: 'infantry', name: "Kershaw's Brigade", leader: 'Brig. Gen. Joseph Kershaw', x: 4, y: 9, hp: 90, order: { kind: 'defend', x: 7, y: 7, radius: 2 } },
       ],
     },
-    { turn: 6, side: 'confederate', units: [{ id: 'c_wright', side: 'confederate', type: 'infantry', name: "Wright's Brigade", leader: 'Brig. Gen. Ambrose Wright', x: 7, y: 9, hp: 90, order: { kind: 'defend', x: 11, y: 8, radius: 1 } }] },
+    { turn: 6, side: 'confederate', from: 'west', units: [{ id: 'c_wright', side: 'confederate', type: 'infantry', name: "Wright's Brigade", leader: 'Brig. Gen. Ambrose Wright', x: 7, y: 9, hp: 90, order: { kind: 'defend', x: 11, y: 8, radius: 1 } }] },
     {
       turn: 10, side: 'confederate',
       units: [

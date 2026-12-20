@@ -7,6 +7,7 @@ import {
   attackRange,
   canCapture,
   canRout,
+  comingArrivals,
   createGame,
   displayHp,
   endTurn,
@@ -22,6 +23,7 @@ import {
   targetsFrom,
   terrainAt,
   unitAt,
+  type Arrival,
   type ReachNode,
 } from '../engine/rules';
 import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type TutorialStep, type Unit, type UnitType } from '../engine/types';
@@ -32,7 +34,7 @@ import { campaignEdge, getCampaign, nextBattle, recordBattle } from '../campaign
 import { annihilationVersion } from '../scenario/annihilation';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { addAudioControls } from '../ui/musicToggle';
-import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeUnitCounter, tileX, tileY } from '../ui/draw';
+import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { makePortrait } from '../ui/portraits';
 import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, setDialogVoice } from '../ui/settings';
 import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
@@ -81,6 +83,9 @@ export class BattleScene extends Phaser.Scene {
   private menu: Phaser.GameObjects.Container | null = null;
   private enemyPreview: Map<string, ReachNode> | null = null;
   private hover: Point | null = null;
+  /** Arrows for coming reinforcements, and the edge tile each one is drawn on. */
+  private arrivalLayer!: Phaser.GameObjects.Container;
+  private arrivals: (Arrival & { tile: Point })[] = [];
   /** The "units can still act" panel and the highlights on those units. */
   private endWarning: Phaser.GameObjects.GameObject[] = [];
 
@@ -180,6 +185,7 @@ export class BattleScene extends Phaser.Scene {
     this.flags = this.add.graphics();
     this.overlay = this.add.graphics();
     this.unitLayer = this.add.container(0, 0);
+    this.arrivalLayer = this.add.container(0, 0).setDepth(6);
     this.buildTopBar();
     this.buildMusic();
     this.buildPanel();
@@ -754,10 +760,32 @@ export class BattleScene extends Phaser.Scene {
       this.unitLayer.add(v);
       this.views.set(u.id, v);
     }
+    this.drawArrivals();
     this.flags.clear();
     for (const o of this.state.objectives) {
       drawObjectiveFlag(this.flags, o.x, o.y, o.owner, o.capturePoints / 20);
     }
+  }
+
+  /** Arrows where reinforcements are due, each on the nearest free tile along the edge. */
+  private drawArrivals() {
+    this.arrivalLayer.removeAll(true);
+    this.arrivals = [];
+    const { width, height } = this.state.scenario;
+    for (const a of comingArrivals(this.state)) {
+      const flat = a.edge === 'north' || a.edge === 'south';
+      const tileAt = (i: number): Point => (flat ? { x: i, y: a.edge === 'north' ? 0 : height - 1 } : { x: a.edge === 'west' ? 0 : width - 1, y: i });
+      const free = (p: Point) => !unitAt(this.state, p.x, p.y) && !this.arrivals.some((b) => b.tile.x === p.x && b.tile.y === p.y);
+      const spots = Array.from({ length: flat ? width : height }, (_, i) => i).sort((i, j) => Math.abs(i - a.along) - Math.abs(j - a.along));
+      const tile = spots.map(tileAt).find(free) ?? tileAt(a.along);
+      this.arrivals.push({ ...a, tile });
+      this.arrivalLayer.add(makeArrivalArrow(this, tile.x, tile.y, a));
+    }
+  }
+
+  private hoveredArrival() {
+    const h = this.hover;
+    return h && this.arrivals.find((a) => a.tile.x === h.x && a.tile.y === h.y);
   }
 
   private drawOverlay() {
@@ -798,6 +826,8 @@ export class BattleScene extends Phaser.Scene {
     if (this.mode === 'targeting') {
       for (const t of this.targets) danger(t.x, t.y);
     }
+    const coming = this.hoveredArrival();
+    if (coming) for (const u of coming.units) g.lineStyle(3, SIDE_COLORS[coming.side].main, 1).strokeRect(tileX(u.x) + 3, tileY(u.y) + 3, TILE - 6, TILE - 6);
     if (this.hover) {
       g.lineStyle(2, 0xffffff, 0.9).strokeRect(tileX(this.hover.x) + 1, tileY(this.hover.y) + 1, TILE - 2, TILE - 2);
     }
@@ -1065,6 +1095,12 @@ export class BattleScene extends Phaser.Scene {
       out.push(`Move ${st.move}  ·  Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}${focus.acted ? '  ·  done' : ''}`);
       out.push(st.description);
       out.push('');
+    }
+    const coming = this.hoveredArrival();
+    if (coming) {
+      const n = coming.units.length;
+      const when = coming.turns === 0 ? 'later this turn' : coming.turns === 1 ? 'next turn' : `in ${coming.turns} turns`;
+      out.push(`${SIDE_COLORS[coming.side].name} reinforcements: ${n} unit${n > 1 ? 's' : ''} due ${when}, near the outlined tiles.`, '');
     }
     if (h) {
       const t = terrainAt(this.state, h.x, h.y);

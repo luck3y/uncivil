@@ -88,14 +88,14 @@ export const CHICKAMAUGA: Scenario = {
 
   reinforcements: [
     {
-      turn: 2, side: 'union',
+      turn: 2, side: 'union', from: 'south',
       units: [
         { id: 'u_hazen', side: 'union', type: 'infantry', name: '2nd Brigade (Hazen)', leader: 'Brig. Gen. William Hazen', x: 11, y: 8, order: { kind: 'defend', x: 13, y: 5, radius: 2 } },
         { id: 'u_grose', side: 'union', type: 'infantry', name: '3rd Brigade (Grose)', leader: 'Col. William Grose', x: 11, y: 9, order: { kind: 'defend', x: 12, y: 7, radius: 2 } },
       ],
     },
     {
-      turn: 3, side: 'union',
+      turn: 3, side: 'union', from: 'south',
       units: [
         { id: 'u_baldwin', side: 'union', type: 'infantry', name: '3rd Brigade (Baldwin)', leader: 'Col. Philemon Baldwin', x: 11, y: 5, hp: 90, order: { kind: 'defend', x: 13, y: 4, radius: 1 } },
         { id: 'u_willich', side: 'union', type: 'infantry', name: '1st Brigade (Willich)', leader: 'Brig. Gen. August Willich', x: 11, y: 6, order: { kind: 'defend', x: 13, y: 5, radius: 1 } },
@@ -109,7 +109,7 @@ export const CHICKAMAUGA: Scenario = {
     { turn: 4, side: 'union', units: [{ id: 'u_harker', side: 'union', type: 'infantry', name: '3rd Brigade (Harker)', leader: 'Col. Charles Harker', x: 11, y: 14, order: { kind: 'defend', x: 9, y: 7, radius: 2 } }] },
     { turn: 5, side: 'union', units: [{ id: 'u_buell', side: 'union', type: 'infantry', name: '1st Brigade (Buell)', leader: 'Col. George Buell', x: 11, y: 14, order: { kind: 'defend', x: 10, y: 9, radius: 2 } }] },
     {
-      turn: 6, side: 'union',
+      turn: 6, side: 'union', from: 'south',
       units: [
         { id: 'u_stanley', side: 'union', type: 'infantry', name: '2nd Brigade (Stanley)', leader: 'Col. Timothy Stanley', x: 8, y: 8, order: { kind: 'defend', x: 8, y: 5, radius: 2 } },
         { id: 'u_lytle', side: 'union', type: 'infantry', name: '1st Brigade (Lytle)', leader: 'Brig. Gen. William Lytle', x: 7, y: 12, order: { kind: 'defend', x: 7, y: 10, radius: 1 } },
@@ -124,14 +124,14 @@ export const CHICKAMAUGA: Scenario = {
       ],
     },
     {
-      turn: 2, side: 'confederate',
+      turn: 2, side: 'confederate', from: 'east',
       units: [
         { id: 'c_govan', side: 'confederate', type: 'infantry', name: "Govan's Arkansans", leader: 'Col. Daniel Govan', x: 17, y: 8, hp: 90 },
         { id: 'c_walthall', side: 'confederate', type: 'infantry', name: "Walthall's Mississippians", leader: 'Brig. Gen. Edward Walthall', x: 17, y: 7, hp: 90 },
       ],
     },
     {
-      turn: 3, side: 'confederate',
+      turn: 3, side: 'confederate', from: 'east',
       units: [
         { id: 'c_jackson', side: 'confederate', type: 'infantry', name: "Jackson's Brigade", leader: 'Brig. Gen. John K. Jackson', x: 16, y: 9, hp: 90 },
         { id: 'c_smith', side: 'confederate', type: 'infantry', name: "Smith's Tennesseans", leader: 'Brig. Gen. Preston Smith', x: 16, y: 10, hp: 90 },
@@ -140,7 +140,7 @@ export const CHICKAMAUGA: Scenario = {
       ],
     },
     {
-      turn: 4, side: 'confederate',
+      turn: 4, side: 'confederate', from: 'east',
       units: [
         { id: 'c_clayton', side: 'confederate', type: 'infantry', name: "Clayton's Alabamians", leader: 'Brig. Gen. Henry Clayton', x: 15, y: 11, hp: 90 },
         { id: 'c_bate', side: 'confederate', type: 'infantry', name: "Bate's Brigade", leader: 'Brig. Gen. William Bate', x: 15, y: 12, hp: 90 },
@@ -148,18 +148,18 @@ export const CHICKAMAUGA: Scenario = {
         { id: 'c_benning', side: 'confederate', type: 'infantry', name: "Benning's Georgians", leader: 'Brig. Gen. Henry Benning', x: 15, y: 10, hp: 80 },
       ],
     },
-    { turn: 5, side: 'confederate', units: [{ id: 'c_sheffield', side: 'confederate', type: 'infantry', name: "Law's Alabamians (Sheffield)", leader: 'Col. James Sheffield', x: 15, y: 10, hp: 80 }] },
+    { turn: 5, side: 'confederate', from: 'east', units: [{ id: 'c_sheffield', side: 'confederate', type: 'infantry', name: "Law's Alabamians (Sheffield)", leader: 'Col. James Sheffield', x: 15, y: 10, hp: 80 }] },
     {
-      turn: 6, side: 'confederate',
+      turn: 6, side: 'confederate', from: 'east',
       units: [
         { id: 'c_lpolk', side: 'confederate', type: 'infantry', name: "Polk's Brigade", leader: 'Brig. Gen. Lucius Polk', x: 17, y: 8, hp: 90 },
         { id: 'c_wood', side: 'confederate', type: 'infantry', name: "Wood's Brigade", leader: 'Brig. Gen. S. A. M. Wood', x: 16, y: 10, hp: 90 },
         { id: 'c_deshler', side: 'confederate', type: 'infantry', name: "Deshler's Texans", leader: 'Brig. Gen. James Deshler', x: 18, y: 7, hp: 90 },
       ],
     },
-    { turn: 7, side: 'confederate', units: [{ id: 'c_semple', side: 'confederate', type: 'artillery', name: "Cleburne's Guns (Semple)", leader: 'Capt. Henry Semple', x: 16, y: 10 }] },
+    { turn: 7, side: 'confederate', from: 'east', units: [{ id: 'c_semple', side: 'confederate', type: 'artillery', name: "Cleburne's Guns (Semple)", leader: 'Capt. Henry Semple', x: 16, y: 10 }] },
     {
-      turn: 8, side: 'confederate',
+      turn: 8, side: 'confederate', from: 'east',
       units: [
         { id: 'c_helm', side: 'confederate', type: 'infantry', name: 'Orphan Brigade (Helm)', leader: 'Brig. Gen. Benjamin Hardin Helm', x: 16, y: 3, hp: 90 },
         { id: 'c_stovall', side: 'confederate', type: 'infantry', name: "Stovall's Brigade", leader: 'Brig. Gen. Marcellus Stovall', x: 16, y: 2, hp: 80 },
@@ -170,7 +170,7 @@ export const CHICKAMAUGA: Scenario = {
       ],
     },
     {
-      turn: 9, side: 'confederate',
+      turn: 9, side: 'confederate', from: 'east',
       units: [
         { id: 'c_gracie', side: 'confederate', type: 'infantry', name: "Gracie's Brigade", leader: 'Brig. Gen. Archibald Gracie', x: 15, y: 10 },
         { id: 'c_kershaw', side: 'confederate', type: 'infantry', name: "Kershaw's South Carolinians", leader: 'Brig. Gen. Joseph Kershaw', x: 15, y: 11, hp: 90 },

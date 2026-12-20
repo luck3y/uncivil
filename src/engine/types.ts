@@ -67,9 +67,13 @@ export interface Objective {
   capturePoints: number;
 }
 
+export type Edge = 'north' | 'south' | 'east' | 'west';
+
 export interface Reinforcement {
   turn: number;
   side: Side;
+  /** Which way they come from, for the arrow at the map's edge. By default, the edge nearest to each unit. */
+  from?: Edge;
   units: UnitSpec[];
   /** Optional dialog event id fired when they arrive. */
   eventId?: string;
