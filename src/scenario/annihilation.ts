@@ -11,6 +11,7 @@ const NAME: Record<Side, string> = { union: 'Union', confederate: 'Confederate' 
  */
 const HANDICAP: Record<string, Partial<Record<Side, number>>> = {
   'bull-run-1861': { confederate: 0.98 },
+  'wilsons-creek-1861': { confederate: 0.98 },
   'shiloh-1862': { union: 0.82 },
   'antietam-1862': { union: 0.9 },
   'gettysburg-1863': { union: 0.97 },

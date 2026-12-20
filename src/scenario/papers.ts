@@ -71,6 +71,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'bullrun-confederate', caption: 'The stampede from Bull Run, drawn by Frank Vizetelly, 1861.' },
     },
   },
+  'wilsons-creek-1861': {
+    place: 'near Springfield, Missouri',
+    wikipedia: wiki("Battle_of_Wilson's_Creek"),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'LYON ROARS!',
+        deck: 'Five thousand men beat twelve thousand before breakfast.',
+        text: "General Lyon was told to go back, and he went forward. He marched all night and fell upon the enemy's camps at dawn from two sides. The rebels were frying their bacon. Our men ate it.\n\nThe enemy charged the hill above the creek again and again. Captain Totten's guns met them every time. Missouri belongs to the Union, and it is going to stay there.",
+      },
+      confederate: {
+        headline: 'VICTORY AT OAK HILLS!',
+        deck: "Lyon's army is beaten, and Missouri is awake.",
+        text: "They came at dawn like thieves, from two sides at once. Their Colonel Sigel came in at the back door, and went out again faster than he came. Our Louisiana men have his cannon.\n\nThen the farm boys of Missouri went up the hill, with shotguns and hunting rifles, and some with nothing but rocks. At half past eleven there was nobody left on it but us.",
+      },
+    },
+    history: {
+      headline: 'LYON IS DEAD',
+      deck: 'The first Union general killed in battle, and a hill given up.',
+      text: "Lyon surprised an army twice as large as his own. But Sigel took a Louisiana regiment in gray for friends from Iowa, and his column was destroyed. On Bloody Hill three attacks failed. Lyon was killed leading a counterattack. With hardly any cartridges left, Major Sturgis marched away.\n\nOne man in four of Lyon's army had fallen. The South held the corner of Missouri for a few months, but the state never left the Union.",
+      losses: 'Killed, wounded and missing: Union about 1,320, Southern about 1,220.',
+    },
+    pictures: {
+      union: { file: 'wilsonscreek-union', caption: 'General Nathaniel Lyon. Engraving, 1861.' },
+      confederate: { file: 'wilsonscreek-confederate', caption: 'General Sterling Price. Engraving, 1860s.' },
+    },
+  },
   'shiloh-1862': {
     place: 'Pittsburg Landing, Tennessee',
     wikipedia: wiki('Battle_of_Shiloh'),

@@ -122,29 +122,31 @@ export class CampaignScene extends Phaser.Scene {
 
     // the war so far
     const gap = 8;
-    const perRow = Math.ceil(BATTLES.length / 2);
+    const rows = BATTLES.length > 16 ? 3 : 2;
+    const small = rows > 2; // no room for dates
+    const perRow = Math.ceil(BATTLES.length / rows);
     const cw = Math.min(220, (GAME_W - 60 + gap) / perRow - gap);
-    const ch = 66;
+    const ch = small ? 46 : 66;
     BATTLES.forEach((b, i) => {
-      const first = i < perRow;
-      const count = first ? perRow : BATTLES.length - perRow;
-      const x = (GAME_W + gap - count * (cw + gap)) / 2 + (first ? i : i - perRow) * (cw + gap);
-      const top = first ? 80 : 80 + ch + 6;
+      const r = Math.floor(i / perRow);
+      const count = Math.min(perRow, BATTLES.length - r * perRow);
+      const x = (GAME_W + gap - count * (cw + gap)) / 2 + (i % perRow) * (cw + gap);
+      const top = (small ? 72 : 80) + r * (ch + (small ? 4 : 6));
       const card = panel(this, x, top, cw, ch);
       if (b === next) card.lineStyle(5, 0xd9a520, 1).strokeRoundedRect(x, top, cw, ch, 8);
       const line = (y: number, text: string, size: number, color = INK, style = 'bold') => {
         const t = this.text(x + cw / 2, top + y, text, size, color, style).setOrigin(0.5);
         t.setScale(Math.min(1, (cw - 14) / t.width));
       };
-      line(12, b.title, 16);
-      line(27, b.date, 12, '#6b5d42', 'italic');
+      line(small ? 11 : 12, b.title, small ? 15 : 16);
+      if (!small) line(27, b.date, 12, '#6b5d42', 'italic');
       const winner = c.results[b.id]?.winner;
       const note = winner ? historyNote(b.id, winner) : '';
-      const at = note ? 41 : 46;
-      if (note) line(54, note, 11, '#6b5d42', 'italic');
+      const at = small ? (note ? 24 : 30) : note ? 41 : 46;
+      if (note) line(small ? 37 : 54, note, 11, '#6b5d42', 'italic');
       if (!winner) line(at, b === next ? 'Next' : 'To come', 15);
-      else if (c.side) line(at, winner === c.side ? '★ Won' : '✕ Lost', 15);
-      else line(at, `★ ${SIDE_COLORS[winner].name}`, 15, SIDE_COLORS[winner].css);
+      else if (c.side) line(at, winner === c.side ? '★ Won' : '✕ Lost', small ? 13 : 15);
+      else line(at, `★ ${SIDE_COLORS[winner].name}`, small ? 13 : 15, SIDE_COLORS[winner].css);
       if (winner) this.linkToPaper(c, b, x, top, cw, ch);
     });
     if (BATTLES.some((b) => c.results[b.id]))
@@ -218,16 +220,17 @@ export class CampaignScene extends Phaser.Scene {
     row(184, ['Battle', 'Winner', 'How', 'Turn', 'Union', 'Conf.', 'Union', 'Conf.'], 14, GREY, 'bold');
     const rule = this.add.graphics().lineStyle(1.5, 0x8b7d5a, 1);
     const percent = (v?: number) => (v === undefined ? '–' : v > 0 && v < 0.01 ? '<1%' : `${Math.round(v * 100)}%`);
-    const rowH = Math.min(33, 284 / BATTLES.length);
+    const rowH = Math.min(33, 352 / BATTLES.length);
+    const size = Math.min(15, Math.floor(rowH - 2));
     BATTLES.forEach((b, i) => {
       const y = 198 + (i + 0.5) * rowH;
       rule.lineBetween(x + 24, y - rowH / 2, x + w - 24, y - rowH / 2);
       const r = c.results[b.id];
-      const cells = row(y, [b.title, `★ ${SIDE_COLORS[r.winner].name}`, r.reason ? HOW[r.reason] : '–', r.turn ? String(r.turn) : '–', percent(r.left?.union), percent(r.left?.confederate), String(pointsFor(r, 'union')), String(pointsFor(r, 'confederate'))], 15);
+      const cells = row(y, [b.title, `★ ${SIDE_COLORS[r.winner].name}`, r.reason ? HOW[r.reason] : '–', r.turn ? String(r.turn) : '–', percent(r.left?.union), percent(r.left?.confederate), String(pointsFor(r, 'union')), String(pointsFor(r, 'confederate'))], size);
       cells[0].setFontStyle('bold');
       cells[1].setColor(SIDE_COLORS[r.winner].css).setFontStyle('bold');
       const note = historyNote(b.id, r.winner);
-      if (note) this.text(cols[1] + cells[1].width + 6, y, note, 12, GREY, 'italic').setOrigin(0, 0.5);
+      if (note) this.text(cols[1] + cells[1].width + 6, y, note, Math.min(12, size), GREY, 'italic').setOrigin(0, 0.5);
       this.linkToPaper(c, b, x + 22, y - rowH / 2, w - 44, rowH);
     });
     const y = 198 + BATTLES.length * rowH + 15;
@@ -238,7 +241,7 @@ export class CampaignScene extends Phaser.Scene {
     if (tieBroken) notes.push(`The points are level, so the side with more of its army left on average wins.`);
     if (c.side) notes.push(`You led the ${SIDE_COLORS[c.side].name} side and won ${victories(c, c.side)} of ${BATTLES.length} battles.`);
     notes.push('However these battles went, the real war ended with the Union restored and slavery abolished.');
-    this.text(GAME_W / 2, y + 18, notes.join(' '), 15, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
-    makeButton(this, GAME_W / 2 - 140, 582, 280, 48, 'New campaign', () => this.newCampaign(), { fontSize: 21 });
+    this.text(GAME_W / 2, y + 18, notes.join(' '), 14, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
+    makeButton(this, GAME_W / 2 - 140, GAME_H - 64, 280, 46, 'New campaign', () => this.newCampaign(), { fontSize: 21 });
   }
 }

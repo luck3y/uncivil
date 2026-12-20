@@ -31,16 +31,24 @@ export class SelectScene extends Phaser.Scene {
     const x = 30;
     const w = 350;
     panel(this, x, 80, w, 560);
-    const row = Math.min(64, 532 / BATTLES.length);
+    // a long list goes in two columns, without the dates (the detail has them)
+    const cols = BATTLES.length > 15 ? 2 : 1;
+    const perCol = Math.ceil(BATTLES.length / cols);
+    const row = Math.min(64, 532 / perCol);
     const h = Math.min(50, row - 6);
-    BATTLES.forEach((b, i) => makeButton(this, x + 16, 94 + i * row, w - 32, h, `${b.title}  ·  ${b.date}`, () => pick(i), { fontSize: 15 }));
+    const bw = (w - 32 - (cols - 1) * 8) / cols;
+    const place = (i: number) => ({ bx: x + 16 + Math.floor(i / perCol) * (bw + 8), by: 94 + (i % perCol) * row });
+    BATTLES.forEach((b, i) => {
+      const { bx, by } = place(i);
+      makeButton(this, bx, by, bw, h, cols > 1 ? b.title : `${b.title}  ·  ${b.date}`, () => pick(i), { fontSize: cols > 1 ? 14 : 15 });
+    });
     const marks = this.add.graphics();
     const pick = (i: number) => {
       this.picked = i;
-      marks.clear().lineStyle(5, 0xd9a520, 1).strokeRoundedRect(x + 14, 92 + i * row, w - 28, h + 4, 8);
+      marks.clear().lineStyle(5, 0xd9a520, 1).strokeRoundedRect(place(i).bx - 2, place(i).by - 2, bw + 4, h + 4, 8);
       this.showDetail();
     };
-    const y = 96 + BATTLES.length * row + 10;
+    const y = 96 + perCol * row + 10;
     if (PLANNED.length) this.add.text(x + 22, y, 'Coming later', { fontFamily: FONT, fontSize: '17px', color: INK, fontStyle: 'bold' });
     PLANNED.forEach((b, i) => {
       this.add.text(x + 22, y + 34 + i * 30, b.title, { fontFamily: FONT, fontSize: '16px', color: '#6b5d42' });

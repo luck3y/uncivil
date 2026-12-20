@@ -39,6 +39,8 @@ const FILES: Record<string, string> = {
   'sumter-confederate': new URL('../assets/papers/sumter-confederate.jpg', import.meta.url).href,
   'wilderness-confederate': new URL('../assets/papers/wilderness-confederate.jpg', import.meta.url).href,
   'wilderness-union': new URL('../assets/papers/wilderness-union.jpg', import.meta.url).href,
+  'wilsonscreek-confederate': new URL('../assets/papers/wilsonscreek-confederate.jpg', import.meta.url).href,
+  'wilsonscreek-union': new URL('../assets/papers/wilsonscreek-union.jpg', import.meta.url).href,
 };
 
 const W = 860;

@@ -34,3 +34,5 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `sumter-confederate.jpg` | Currier and Ives, 1861 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Bombardment_of_Fort_Sumter.jpg>) |
 | `wilderness-confederate.jpg` | After Alfred R. Waud, 1887 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Capture_of_a_part_of_the_breastworks.jpg>) |
 | `wilderness-union.jpg` | Alfred R. Waud, 1864, Library of Congress | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Wounded_escaping_from_the_burning_woods_of_the_Wilderness_LCCN2004660365.jpg>) |
+| `wilsonscreek-confederate.jpg` | Unknown photographer, 1860s | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Sterling_Price.jpg>) |
+| `wilsonscreek-union.jpg` | National Park Service, about 1861 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Brigadier_General_Nathaniel_Lyon,_commander_of_the_Federal_forces_at_Wilson%27s_Creek_(cropped).jpg>) |

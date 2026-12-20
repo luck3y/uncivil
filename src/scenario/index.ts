@@ -16,12 +16,13 @@ import { GETTYSBURG } from './gettysburg';
 import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
 import { SUMTER } from './sumter';
+import { WILSONS_CREEK } from './wilsonscreek';
 import { WILDERNESS } from './wilderness';
 
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, SECOND_BULL_RUN, ANTIETAM, FREDERICKSBURG, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, SHILOH, SECOND_BULL_RUN, ANTIETAM, FREDERICKSBURG, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -36,11 +37,17 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
     confederate:
       'Fort Sumter is yours, and Virginia has joined the Confederacy. Now a Union army is marching on the railroad at Manassas Junction. Lose it, and the road to Richmond is open.',
   },
+  [WILSONS_CREEK.id]: {
+    union:
+      "The war has gone west. In Missouri, General Nathaniel Lyon has chased the governor out of his own capital, and followed the Southern army to the far corner of the state. Now it has turned around, with friends from Arkansas, Louisiana and Texas. Lyon asks for help, and gets none. He does not want to retreat without a fight.",
+    confederate:
+      "The war has gone west. Missouri's governor wants to join the Confederacy, and a Union army has chased him out of his capital. Sterling Price has gathered farm boys with squirrel guns. Ben McCulloch has brought real regiments from Arkansas, Louisiana and Texas. He does not think much of the farm boys.",
+  },
   [SHILOH.id]: {
     union:
-      "Nine months later, the war has spread west. Grant has taken Forts Henry and Donelson and pushed deep into Tennessee. His army is camped at Pittsburg Landing, waiting for Buell. Nobody expects to be attacked.",
+      "Eight months later, the war in the West has grown big. Grant has taken Forts Henry and Donelson and pushed deep into Tennessee. His army is camped at Pittsburg Landing, waiting for Buell. Nobody expects to be attacked.",
     confederate:
-      'Nine months later, the war in the West is going badly. Forts Henry and Donelson are lost, and so is Nashville. Johnston has gathered every man he can at Corinth, to destroy Grant before Buell can reach him.',
+      'Eight months later, the war in the West is going badly. Forts Henry and Donelson are lost, and so is Nashville. Johnston has gathered every man he can at Corinth, to destroy Grant before Buell can reach him.',
   },
   [SECOND_BULL_RUN.id]: {
     union:

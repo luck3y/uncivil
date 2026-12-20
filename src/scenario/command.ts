@@ -48,6 +48,26 @@ export const COMMANDS: Record<string, Command[]> = {
     army('Army of the Shenandoah', 'J. E. Johnston', 'c_jackson c_bartow c_bee c_smith c_stuart c_imboden c_pendleton', [], { at: { x: 12, y: 9 } }),
   ],
 
+  'wilsons-creek-1861': [
+    army('Army of the West', 'Lyon', 'u_wright', [
+      div('1st Brigade', 'Sturgis', 'u_plummer u_osterhaus u_totten u_wood'),
+      div('2nd Brigade', 'Sigel', 'u_3mo u_5mo u_backof u_carr'),
+      div('3rd Brigade', 'Andrews', 'u_1mo u_steele u_dubois'),
+      div('4th Brigade', 'Deitzler', 'u_1ks u_2ks u_1ia'),
+    ]),
+    army('Western Army', 'McCulloch', '', [
+      div("McCulloch's Brigade", 'McIntosh', 'c_hebert c_mcintosh c_churchill c_mcrae c_greer'),
+      div('Arkansas State Troops', 'Pearce', 'c_gratiot c_dockery c_walker c_woodruff c_reid c_carroll'),
+      corps('Missouri State Guard', 'Price', 'c_wingo', [
+        div('2nd Division', 'Rains', 'c_weightman c_cawthorn c_bledsoe'),
+        div('3rd Division', 'Clark', 'c_clark c_major'),
+        div('4th Division', 'Slack', 'c_slack'),
+        div('6th Division', 'Parsons', 'c_parsons c_guibor'),
+        div('7th Division', 'McBride', 'c_mcbride'),
+      ]),
+    ]),
+  ],
+
   'shiloh-1862': [
     army('Army of the Tennessee', 'Grant', 'u_webster', [
       div('1st Division', 'McClernand', 'u_marsh u_raith'),
