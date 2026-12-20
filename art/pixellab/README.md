@@ -19,3 +19,6 @@ A few pictures in the Union artillery sheet, such as the wagons, are wider than 
 
 Union figures face left in the game, Confederate ones right. The cut-out figures are in
 `src/assets/units`.
+
+`terrain-sheet.png` has hills, roads, rivers, bridges, farms, woods, towns and fieldworks in the same
+layout. Nothing in the game is cut from it yet.
