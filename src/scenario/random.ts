@@ -1,6 +1,7 @@
 // A random battle: map, armies, mission and story made up from one number, so the same number always makes the
 // same battle (a saved random battle is rebuilt from its id). Everyone in it is made up.
 
+import { BONUS_EFFECT, type BonusKind } from '../engine/bonus';
 import { TERRAIN } from '../engine/data';
 import type { AIOrder, Character, DialogLine, MapLabel, Point, Reinforcement, Scenario, Side, UnitSpec, UnitType } from '../engine/types';
 
@@ -56,9 +57,22 @@ const CONFEDERATE_STATES = ['Virginia', 'Georgia', 'Alabama', 'Mississippi', 'No
 const TOWN_ENDS = ['ville', 'burg', ' Crossroads', ' Mills', ' Station', ' Court House', ' Church', ' Springs'];
 const STREAMS = ['Creek', 'Run', 'Branch', 'River'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-/** Faces from the officers' portrait sheet, for made-up generals. */
-const UNION_FACES = ['cox', 'getty', 'hazen', 'hovey', 'leggett', 'stanley', 'tyler', 'wilson'];
-const CONFEDERATE_FACES = ['gregg', 'hoke', 'mclaws', 'pegram', 'ruggles', 'stevenson', 'tilghman', 'toombs'];
+/** Faces from the random battles' portrait sheet, for made-up generals. */
+const UNION_FACES = ['rand_u1', 'rand_u2', 'rand_u3', 'rand_u4'];
+const CONFEDERATE_FACES = ['rand_c1', 'rand_c2', 'rand_c3', 'rand_c4'];
+/** And for the townspeople, with how each is addressed. */
+const TOWNSFOLK: [face: string, title: string][] = [
+  ['rand_shopkeeper', 'Mr.'], ['rand_blacksmith', 'Mr.'], ['rand_oldfarmer', 'Old Mr.'], ['rand_freedman', 'Mr.'],
+  ['rand_mother', 'Mrs.'], ['rand_widow', 'Widow'], ['rand_young', 'Miss'], ['rand_freedwoman', 'Mrs.'],
+];
+
+/** Nicknames for made-up generals' bonuses, by kind. */
+const BONUS_NAMES: Record<BonusKind, string[]> = {
+  march: ['Hard marcher', 'Old Shoe Leather', 'Up before dawn', 'Never late', 'Quick on the road'],
+  attack: ['Fighting parson', 'Old Thunder', 'Leads from the front', 'Bulldog', 'Death or glory'],
+  defend: ['Stubborn as a mule', 'Old Rock', 'Not one step back', 'Iron nerves', 'Digs in deep'],
+  guns: ['Old Brass', 'Knows his gunnery', 'Long Tom', 'Thunder and smoke', 'Sharp eyes'],
+};
 
 const ordinal = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'}`;
 const sideName = (s: Side) => (s === 'union' ? 'Union' : 'Confederate');
@@ -370,7 +384,12 @@ export function randomBattle(seed: number): Scenario {
   // the two generals, and the people of the town
   const general = (side: Side): Character => {
     const s = surname();
+    // most have a bonus, more often one that suits attacking or holding
+    const kinds: BonusKind[] = side === attacker ? ['march', 'march', 'attack', 'attack', 'defend', 'guns'] : ['defend', 'defend', 'guns', 'guns', 'march', 'attack'];
+    const kind = r.chance(0.75) ? r.pick(kinds) : null;
+    const bonus = kind ? { kind, name: r.pick(BONUS_NAMES[kind]) } : undefined;
     return {
+      bonus,
       id: side === attacker ? 'r_attacker' : 'r_defender',
       name: `${r.pick(['John', 'William', 'Thomas', 'Henry', 'Charles', 'James', 'George', 'Robert', 'Samuel', 'Edward'])} ${s}`,
       title: `${r.pick(['Brig. Gen.', 'Maj. Gen.'])}, ${sideName(side)}`,
@@ -381,17 +400,18 @@ export function randomBattle(seed: number): Scenario {
   };
   const att = general(attacker);
   const def = general(defender);
-  // a face from the people's portrait sheet, and a name to go with it
-  const face = r.pick(['farmer', 'freedwoman', 'freedman']);
+  // a face from the random battles' portrait sheet, and a name to go with it
+  const [face, mister] = r.pick(TOWNSFOLK);
   const family = civilians[0]?.name.replace(/^The | family$/g, '') ?? surname();
   const townsfolk: Character = {
     id: 'r_townsfolk',
-    name: `${face === 'freedwoman' ? 'Mrs.' : 'Mr.'} ${family}`,
+    name: `${mister} ${family}`,
     title: `of ${townName}`,
     side: defender,
     face,
     units: civilians.map((c) => c.id),
   };
+  if (civilians[0]) civilians[0].leader = townsfolk.name;
   const narrator: Character = { id: 'narrator', name: `${MONTHS[month]} ${year}`, title: '', side: 'neutral' };
   const characters = [att, def, narrator, ...(mission === 'protect' ? [townsfolk] : [])];
 
@@ -438,12 +458,15 @@ export function randomBattle(seed: number): Scenario {
     });
   }
 
+  const leads = (g: Character) =>
+    g.bonus ? `Your general is ${g.name}. ★ ${g.bonus.name}: ${BONUS_EFFECT[g.bonus.kind]} for the units he leads, while they are on the field.` : `Your general is ${g.name}.`;
   const goal = mission === 'capture' ? `Hold ${townName} (the star) for ${turnLimit} turns` : `Keep the civilians safe for ${turnLimit} turns`;
   const briefing: Scenario['briefing'] = {
     [defender]: [
       mission === 'capture'
         ? `You hold ${townName}. A ${sideName(attacker)} force is coming from the ${defenderEast ? 'west' : 'east'}, and more will follow.`
         : `You hold ${townName}, and ${civilians.length} families are caught in it with their wagons. They cannot fight. Move them away from the enemy, and keep your men between.`,
+      leads(def),
       `VICTORY: ${goal}, or break the ${sideName(attacker)} army.`,
       mission === 'capture' ? `DEFEAT: Lose ${townName}, or let your army be broken.` : `DEFEAT: ${lose} of the families are scattered, or your army is broken.`,
     ],
@@ -451,6 +474,7 @@ export function randomBattle(seed: number): Scenario {
       mission === 'capture'
         ? `${townName} lies ahead. Take it with infantry before night. More of your men are on the way.`
         : `The enemy is guarding ${civilians.length} families' wagons in ${townName}. Break through to them before night.`,
+      leads(att),
       mission === 'capture' ? `VICTORY: Capture ${townName} with infantry, or break the ${sideName(defender)} army.` : `VICTORY: Scatter ${lose} of the families, or break the ${sideName(defender)} army.`,
       `DEFEAT: Fail within ${turnLimit} turns, or let your army be broken.`,
     ],

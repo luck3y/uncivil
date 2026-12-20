@@ -29,6 +29,8 @@ const POSES: Record<string, string> = {
   'confederate-horse': new URL('../assets/units/confederate-horse-poses.png', import.meta.url).href,
   'union-sharpshooter': new URL('../assets/units/union-sharpshooter-poses.png', import.meta.url).href,
   'confederate-sharpshooter': new URL('../assets/units/confederate-sharpshooter-poses.png', import.meta.url).href,
+  'union-civilian': new URL('../assets/units/union-civilian-poses.png', import.meta.url).href,
+  'confederate-civilian': new URL('../assets/units/confederate-civilian-poses.png', import.meta.url).href,
 };
 /** Whose figures a kind of unit shows until it has its own. */
 const BORROWS: Partial<Record<UnitType, UnitType>> = { horse: 'artillery', sharpshooter: 'infantry' };
@@ -148,7 +150,7 @@ function drawInfantry(g: Phaser.GameObjects.Graphics, pal: Palette) {
   soldier(g, 4, 15, 0.92, pal);
 }
 
-/** A covered wagon with a family walking beside it, until civilians have pixel art of their own. */
+/** A covered wagon with a family walking beside it, if the civilians' pixel art does not load. */
 function drawCivilians(g: Phaser.GameObjects.Graphics) {
   // wheels
   g.lineStyle(2, WOOD_DARK, 1).strokeCircle(-8, 10, 5).strokeCircle(8, 10, 5);

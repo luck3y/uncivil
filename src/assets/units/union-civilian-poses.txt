@@ -1,0 +1,10 @@
+Union civilian poses
+====================
+
+A row of fourteen 32x32 figures for civilians on the Union side, cut by art/pixellab/build_soldiers.py from
+art/pixellab/civilians-sheet.png, turned to face left and lifted to stand where the infantry figures stand.
+Families of the 1860s fleeing a battle. No season.
+
+  1-8    families walking, some with bundles (sheet cells 1,1  3,1  5,1  6,1  1,2  2,2  5,2  7,2)
+  9-10   a couple who left their handcart (sheet cells 1,3  5,3)
+  11-14  a mother carrying a baby, with an older child (sheet cells 1,5  4,5  6,5  3,6)

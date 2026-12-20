@@ -17,9 +17,13 @@ POSES = {
     'confederate-artillery': ('right', [(3, 1), (2, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1), (1, 2), (2, 2), (4, 3)]),
     'union-sharpshooter': ('right', [(1, 1), (3, 1), (5, 2), (1, 5), (4, 5), (2, 6), (5, 6), (1, 7), (4, 7), (7, 7)]),
     'confederate-sharpshooter': ('right', [(1, 1), (2, 1), (4, 2), (1, 5), (3, 5), (6, 5), (1, 6), (2, 7), (4, 7), (8, 7)]),
+    'union-civilian': ('right', [(1, 1), (3, 1), (5, 1), (6, 1), (1, 2), (2, 2), (5, 2), (7, 2), (1, 3), (5, 3), (1, 5), (4, 5), (6, 5), (3, 6)]),
+    'confederate-civilian': ('right', [(2, 1), (4, 1), (7, 1), (8, 1), (3, 2), (6, 2), (8, 2), (3, 3), (1, 4), (5, 4), (2, 5), (8, 5), (5, 6), (7, 6)]),
 }
+# kinds whose sheet both sides share
+SHARED = {'civilian': 'art/pixellab/civilians-sheet.png'}
 # kinds whose figures stand on the cell's bottom edge, lifted to stand where the infantry do
-FEET_AT = {'sharpshooter': 30}
+FEET_AT = {'sharpshooter': 30, 'civilian': 30}
 
 
 def clean(figure):
@@ -48,7 +52,7 @@ def clean(figure):
 if __name__ == '__main__':
     for name, (facing, cells) in POSES.items():
         side, kind = name.split('-')
-        sheet = Image.open(f'art/pixellab/{side}-{kind}-sheet.png').convert('RGBA')
+        sheet = Image.open(SHARED.get(kind, f'art/pixellab/{side}-{kind}-sheet.png')).convert('RGBA')
         wanted = 'left' if side == 'union' else 'right'
         row = Image.new('RGBA', (32 * len(cells), 32))
         for i, (col, r) in enumerate(cells):

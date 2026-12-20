@@ -77,6 +77,7 @@ for row, (top, bottom) in enumerate(((6, 69), (72, 131), (133, 194), (196, 255))
 save(even, 'politicians')
 
 save(load('people'), 'people')
+save(load('random'), 'random')
 
 # The officers without a portrait of their own share 16 faces (counted from 1, row by row), with hair and
 # coat in other colors. No face is used twice on one side of a battle.

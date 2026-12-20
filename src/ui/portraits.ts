@@ -258,6 +258,17 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'reporter', 'farmer', 'freedwoman', 'freedman',
     ],
   },
+  {
+    // faces for the made-up people of random battles
+    key: 'portraits-random',
+    url: new URL('../assets/portraits/portraits-random.png', import.meta.url).href,
+    who: [
+      'rand_u1', 'rand_u2', 'rand_u3', 'rand_u4',
+      'rand_c1', 'rand_c2', 'rand_c3', 'rand_c4',
+      'rand_shopkeeper', 'rand_blacksmith', 'rand_oldfarmer', 'rand_freedman',
+      'rand_mother', 'rand_widow', 'rand_young', 'rand_freedwoman',
+    ],
+  },
 ];
 /** Size of one portrait in a sheet, and the part of it that fills a card at twice its size. */
 const CELL = 64;

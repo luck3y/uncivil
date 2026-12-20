@@ -57,6 +57,9 @@ export const BONUSES: Record<string, Bonus> = {
   pegram: { kind: 'guns', name: 'Boy gunner' },
 };
 
+/** A commander's bonus: their own, or the one the famous name carries. */
+export const bonusOfCharacter = (c: Character): Bonus | undefined => c.bonus ?? BONUSES[c.id];
+
 /** Whether a bonus can help this kind of unit at all. */
 const fits = (b: Bonus | undefined, u: Unit): b is Bonus => !!b && (b.kind !== 'guns' || UNIT_STATS[u.type].guns);
 
@@ -64,7 +67,7 @@ const fits = (b: Bonus | undefined, u: Unit): b is Bonus => !!b && (b.kind !== '
 export function commanderOf(state: GameState, u: Unit): Character | null {
   const leads = state.scenario.characters.filter((c) => c.side === u.side && c.units?.includes(u.id));
   if (!leads.length) return null;
-  const rank = (c: Character) => (fits(BONUSES[c.id], u) ? 0 : 1000) + (c.units?.length ?? 0);
+  const rank = (c: Character) => (fits(bonusOfCharacter(c), u) ? 0 : 1000) + (c.units?.length ?? 0);
   return leads.reduce((a, b) => (rank(b) < rank(a) ? b : a));
 }
 
@@ -125,7 +128,7 @@ export function commanderPresent(state: GameState, ch: Character): boolean {
 /** A unit's commander's bonus, and whether it is working: only while the commander is on the field. */
 export function bonusFor(state: GameState, u: Unit): { bonus: Bonus; active: boolean } | null {
   const c = commanderOf(state, u);
-  const b = c ? BONUSES[c.id] : undefined;
+  const b = c ? bonusOfCharacter(c) : undefined;
   return c && fits(b, u) ? { bonus: b, active: commanderPresent(state, c) } : null;
 }
 
