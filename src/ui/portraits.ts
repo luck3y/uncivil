@@ -113,6 +113,7 @@ const LOOKS: Record<string, Look> = {
   // Confederate
   sdlee: { face: 'oval', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
   apstewart: { face: 'oval', hair: GREY, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
+  rhanderson: { face: 'oval', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
   hoke: { face: 'oval', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
   beauregard: { hair: BLACK_HAIR, beard: 'goatee', moustache: 'curled', hat: 'kepi', brow: 'calm' },
   johnston: { hair: GREY, style: 'bald', beard: 'goatee', moustache: 'thick', brow: 'calm', lined: true },
@@ -174,6 +175,16 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'mcdowell', 'hooker', 'hancock', 'sherman',
       'relee', 'hood', 'bragg', 'longstreet',
       'cheatham', 'beauregard', 'jackson', 'hardee',
+    ],
+  },
+  {
+    key: 'portraits-2',
+    url: new URL('../assets/portraits/portraits-2.png', import.meta.url).href,
+    who: [
+      'burnside', 'porter', 'rosecrans', 'anderson',
+      'couch', 'mcclellan', 'pope', 'buell',
+      'aphill', 'breckinridge', 'cleburne', 'gordon',
+      'pickett', 'ewell', 'buckner', 'forrest',
     ],
   },
 ];

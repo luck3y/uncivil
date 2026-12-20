@@ -143,7 +143,7 @@ export const COLD_HARBOR: Scenario = {
     { id: 'wfsmith', name: 'William F. Smith', title: 'Maj. Gen., XVIII Corps', side: 'union', units: ['u_burnham', 'u_henry', 'u_stannard', 'u_stedman', 'u_drake', 'u_elder'], at: { x: 22, y: 3 } },
     { id: 'hancock', name: 'Winfield S. Hancock', title: 'Maj. Gen., II Corps', side: 'union', units: ['u_mckeen', 'u_tyler', 'u_smyth', 'u_miles', 'u_brooke', 'u_byrnes', 'u_tidball'], at: { x: 22, y: 12 } },
     { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate', at: { x: 5, y: 6 } },
-    { id: 'anderson', name: 'Richard H. Anderson', title: 'Lt. Gen., First Corps', side: 'confederate', units: ['c_wofford', 'c_bryan', 'c_humphreys', 'c_gtanderson', 'c_law', 'c_cabell', 'c_hunton', 'c_keitt'] },
+    { id: 'rhanderson', name: 'Richard H. Anderson', title: 'Lt. Gen., First Corps', side: 'confederate', units: ['c_wofford', 'c_bryan', 'c_humphreys', 'c_gtanderson', 'c_law', 'c_cabell', 'c_hunton', 'c_keitt'] },
     { id: 'hoke', name: 'Robert Hoke', title: "Maj. Gen., Hoke's Division", side: 'confederate', units: ['c_clingman', 'c_colquitt', 'c_hagood', 'c_martin', 'c_read'] },
     { id: 'breckinridge', name: 'John C. Breckinridge', title: "Maj. Gen., Breckinridge's Division", side: 'confederate', units: ['c_echols', 'c_wharton', 'c_finegan', 'c_lane', 'c_king'], at: { x: 5, y: 14 } },
     { id: 'narrator', name: 'June 1864', title: '', side: 'neutral' },
@@ -176,7 +176,7 @@ export const COLD_HARBOR: Scenario = {
       lines: [
         { speaker: 'narrator', text: 'Cold Harbor is a tavern at a crossroads. There is no harbor for miles, and it serves no hot meals, which is how it got the name. In the fields the men find bones from the battle of two years ago.' },
         { speaker: 'sheridan', text: 'Hold this crossroads at all hazards, they say. With cavalry, against infantry! Very well. Show them what a repeating rifle is for.', places: ['Old Cold Harbor'] },
-        { speaker: 'anderson', text: 'Keitt, take your brigade and brush those horsemen away from the crossroads.', places: ['Old Cold Harbor'] },
+        { speaker: 'rhanderson', text: 'Keitt, take your brigade and brush those horsemen away from the crossroads.', places: ['Old Cold Harbor'] },
       ],
     },
     {
@@ -184,8 +184,8 @@ export const COLD_HARBOR: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2,
       lines: [
-        { speaker: 'anderson', text: 'Keitt rode in front on a gray horse, like a knight in a book. It was his first battle in command. Where was Hoke?' },
-        { speaker: 'hoke', text: 'Waiting for your attack to begin, General. Was that it?', to: 'anderson' },
+        { speaker: 'rhanderson', text: 'Keitt rode in front on a gray horse, like a knight in a book. It was his first battle in command. Where was Hoke?' },
+        { speaker: 'hoke', text: 'Waiting for your attack to begin, General. Was that it?', to: 'rhanderson' },
       ],
     },
     {
@@ -268,7 +268,7 @@ export const COLD_HARBOR: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'relee', text: 'There is no other line between here and Richmond. Every man who can hold a gun goes into the trench.', to: 'anderson' },
+        { speaker: 'relee', text: 'There is no other line between here and Richmond. Every man who can hold a gun goes into the trench.', to: 'rhanderson' },
       ],
     },
   ],
@@ -292,7 +292,7 @@ export const COLD_HARBOR: Scenario = {
     confederate: [
       { speaker: 'grant', text: 'I regret this assault more than any one that I have ever ordered.', to: 'meade' },
       { speaker: 'narrator', text: 'For four days the two commanders wrote polite letters about a truce, and between the lines the wounded waited. When the stretchers came at last, they found two men alive.' },
-      { speaker: 'relee', text: 'We must destroy this army of his before he gets to the James River. If he gets there, it will become a siege, and then it will be a mere question of time.', to: 'anderson' },
+      { speaker: 'relee', text: 'We must destroy this army of his before he gets to the James River. If he gets there, it will become a siege, and then it will be a mere question of time.', to: 'rhanderson' },
     ],
   },
 };

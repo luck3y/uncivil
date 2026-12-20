@@ -146,7 +146,7 @@ export const SPOTSYLVANIA: Scenario = {
     { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate', at: { x: 11, y: 10 } },
     { id: 'ewell', name: 'Richard S. Ewell', title: 'Lt. Gen., Second Corps', side: 'confederate', units: ['c_doles', 'c_daniel', 'c_ramseur', 'c_walker', 'c_witcher', 'c_steuart', 'c_page'] },
     { id: 'gordon', name: 'John B. Gordon', title: 'Brig. Gen., Second Corps', side: 'confederate', units: ['c_evans', 'c_hoffman', 'c_rjohnston'] },
-    { id: 'anderson', name: 'Richard H. Anderson', title: 'Maj. Gen., First Corps', side: 'confederate', units: ['c_henagan', 'c_humphreys', 'c_gregg', 'c_bratton', 'c_haskell'] },
+    { id: 'rhanderson', name: 'Richard H. Anderson', title: 'Maj. Gen., First Corps', side: 'confederate', units: ['c_henagan', 'c_humphreys', 'c_gregg', 'c_bratton', 'c_haskell'] },
     { id: 'narrator', name: 'May 1864', title: '', side: 'neutral' },
   ],
 
@@ -175,7 +175,7 @@ export const SPOTSYLVANIA: Scenario = {
       lines: [
         { speaker: 'narrator', text: 'Both armies have marched all night through burning woods. The first Confederates ran the last few hundred yards, and reached the fence rails a minute before the Union men did.' },
         { speaker: 'warren', text: 'It is only cavalry, boys! Never mind the cannon! Come on, if you want your breakfast!', places: ['Laurel Hill'] },
-        { speaker: 'anderson', text: 'It was only cavalry until a minute ago. Dig!', places: ['Laurel Hill'] },
+        { speaker: 'rhanderson', text: 'It was only cavalry until a minute ago. Dig!', places: ['Laurel Hill'] },
       ],
     },
     {
