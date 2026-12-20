@@ -77,7 +77,7 @@ export const FIVE_FORKS: Scenario = {
     { id: 'u_gibbs', side: 'union', type: 'cavalry', name: 'Reserve Brigade (Gibbs)', leader: 'Brig. Gen. Alfred Gibbs', x: 10, y: 9, hp: 80, order: { kind: 'defend', x: 10, y: 11, radius: 3, untilTurn: 6 } },
     { id: 'u_gregg', side: 'union', type: 'cavalry', name: '2nd Brigade (Gregg)', leader: 'Col. J. Irvin Gregg', x: 8, y: 11, hp: 80, order: { kind: 'defend', x: 8, y: 11, radius: 2, untilTurn: 8 } },
     { id: 'u_smithc', side: 'union', type: 'cavalry', name: '3rd Brigade (Smith)', leader: 'Col. Charles H. Smith', x: 6, y: 12, hp: 80, order: { kind: 'defend', x: 6, y: 12, radius: 1, untilTurn: 8 } },
-    { id: 'u_horse', side: 'union', type: 'artillery', name: 'Horse Artillery', leader: 'Capt. Marcus Miller', x: 11, y: 14 },
+    { id: 'u_horse', side: 'union', type: 'horse', name: 'Horse Artillery', leader: 'Capt. Marcus Miller', x: 11, y: 14 },
 
     // ---- Confederate: Pickett's infantry in the works, from west to east ----
     { id: 'c_steuart', side: 'confederate', type: 'infantry', name: "Steuart's Brigade", leader: 'Brig. Gen. George H. Steuart', x: 10, y: 5, hp: 100, order: { kind: 'defend', x: 10, y: 5, radius: 1 } },

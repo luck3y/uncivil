@@ -123,6 +123,8 @@ export class SfxSynth {
       this.gallop(at, 0.24, 0.4);
       this.musketry(at + 0.04, 2 + Math.round(power * 2), 0.2, 0.3); // pistols and carbines
       for (let i = 0; i < 2 + Math.round(power * 3); i++) this.saber(at + 0.08 + i * rand(0.07, 0.11), 0.13);
+    } else if (type === 'horse') {
+      this.cannon(at, 0); // light guns, fired straight at the target
     } else {
       this.musketry(at, 4 + Math.round(power * 14), 0.28, 0.3 + power * 0.25);
     }

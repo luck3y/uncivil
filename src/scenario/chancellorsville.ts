@@ -125,7 +125,7 @@ export const CHANCELLORSVILLE: Scenario = {
         { id: 'c_doles', side: 'confederate', type: 'infantry', name: "Doles's Georgians", leader: 'Brig. Gen. George Doles', x: 1, y: 7 },
         { id: 'c_ramseur', side: 'confederate', type: 'infantry', name: "Ramseur's Brigade", leader: 'Brig. Gen. Stephen Ramseur', x: 0, y: 7 },
         { id: 'c_colquitt', side: 'confederate', type: 'infantry', name: "Colquitt's Brigade", leader: 'Brig. Gen. Alfred Colquitt', x: 0, y: 9 },
-        { id: 'c_beckham', side: 'confederate', type: 'artillery', name: 'Horse Artillery (Beckham)', leader: 'Maj. Robert Beckham', x: 0, y: 6 },
+        { id: 'c_beckham', side: 'confederate', type: 'horse', name: 'Horse Artillery (Beckham)', leader: 'Maj. Robert Beckham', x: 0, y: 6 },
       ],
     },
     {
@@ -287,7 +287,7 @@ export const CHANCELLORSVILLE: Scenario = {
     {
       id: 'hazel_grove',
       trigger: 'afterAction',
-      when: (s) => s.units.some((u) => u.side === 'confederate' && u.type === 'artillery' && s.terrain[u.y][u.x] === 'hill' && u.y >= 7 && u.x >= 10 && u.x <= 12),
+      when: (s) => s.units.some((u) => u.side === 'confederate' && (u.type === 'artillery' || u.type === 'horse') && s.terrain[u.y][u.x] === 'hill' && u.y >= 7 && u.x >= 10 && u.x <= 12),
       lines: [
         { speaker: 'stuart', text: 'Look at that view! Load and fire as fast as you can, boys!', places: ['Hazel Grove'] },
         { speaker: 'sickles', text: 'What did I tell him? What did I tell him?', places: ['Hazel Grove'] },

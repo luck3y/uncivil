@@ -211,7 +211,7 @@ export const isHigh = (t: Terrain): boolean => t === 'hill' || t === 'fort';
 export function attackRange(state: GameState, unit: Unit, from: Point): { min: number; max: number } {
   const s = UNIT_STATS[unit.type];
   let max = s.maxRange;
-  if (s.indirect && isHigh(terrainAt(state, from.x, from.y))) max += 1;
+  if (s.guns && isHigh(terrainAt(state, from.x, from.y))) max += 1;
   if (hasBonus(state, unit, 'guns')) max += 1;
   return { min: s.minRange, max };
 }

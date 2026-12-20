@@ -58,7 +58,7 @@ export const BONUSES: Record<string, Bonus> = {
 };
 
 /** Whether a bonus can help this kind of unit at all. */
-const fits = (b: Bonus | undefined, u: Unit): b is Bonus => !!b && (b.kind !== 'guns' || UNIT_STATS[u.type].indirect);
+const fits = (b: Bonus | undefined, u: Unit): b is Bonus => !!b && (b.kind !== 'guns' || UNIT_STATS[u.type].guns);
 
 /** The named commander leading a unit: one whose bonus fits it if there is one, else the one with the fewest units. */
 export function commanderOf(state: GameState, u: Unit): Character | null {

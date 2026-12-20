@@ -118,6 +118,10 @@ function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean):
     g.lineBetween(fx + fw, fy, fx, fy + fh);
   } else if (u.type === 'cavalry') {
     g.lineBetween(fx, fy + fh, fx + fw, fy);
+  } else if (u.type === 'horse') {
+    // the gun's dot with cavalry's slash: artillery that rides
+    g.lineBetween(fx, fy + fh, fx + fw, fy);
+    g.fillStyle(0x1a1a1a, 1).fillCircle(fx + fw / 2, fy + fh / 2, 4);
   } else {
     g.fillStyle(0x1a1a1a, 1).fillCircle(fx + fw / 2, fy + fh / 2, 4);
   }

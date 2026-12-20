@@ -25,16 +25,17 @@ const POSES: Record<string, string> = {
   'confederate-infantry': new URL('../assets/units/confederate-infantry-poses.png', import.meta.url).href,
   'confederate-cavalry': new URL('../assets/units/confederate-cavalry-poses.png', import.meta.url).href,
   'confederate-artillery': new URL('../assets/units/confederate-artillery-poses.png', import.meta.url).href,
+  'union-horse': new URL('../assets/units/union-horse-poses.png', import.meta.url).href,
+  'confederate-horse': new URL('../assets/units/confederate-horse-poses.png', import.meta.url).href,
 };
 const SPRITE_SIZE = 32;
 /** A figure is enlarged in hard-edged steps first, then shown smaller, so the pixels stay even. */
 const SPRITE_STEPS = 5;
 
 export function loadSoldiers(scene: Phaser.Scene) {
-  for (const key of Object.keys(SPRITES)) {
-    if (!scene.textures.exists(key)) scene.load.image(key, SPRITES[key]);
-    if (!scene.textures.exists(`${key}-poses`)) scene.load.image(`${key}-poses`, POSES[key]);
-  }
+  for (const key of Object.keys(SPRITES)) if (!scene.textures.exists(key)) scene.load.image(key, SPRITES[key]);
+  // horse artillery has poses only
+  for (const key of Object.keys(POSES)) if (!scene.textures.exists(`${key}-poses`)) scene.load.image(`${key}-poses`, POSES[key]);
 }
 
 /** The same pose for a unit every time, chosen from its id. */
@@ -46,8 +47,10 @@ function poseOf(id: string, count: number): number {
 
 /** The pixel art figure of a unit, in its own pose when the row of poses is there, or null without any. */
 function spriteFigure(scene: Phaser.Scene, type: UnitType, side: Side, id?: string): Phaser.GameObjects.Image | null {
-  const plain = `${side}-${type}`;
-  const key = id !== undefined && scene.textures.exists(`${plain}-poses`) ? `${plain}-poses` : plain;
+  // horse artillery borrows the field batteries' art until it has its own
+  const plain = type === 'horse' && !scene.textures.exists(`${side}-horse-poses`) ? `${side}-artillery` : `${side}-${type}`;
+  // a unit on the map keeps its own pose; elsewhere the first pose stands in when there is no single figure
+  const key = (id !== undefined || !scene.textures.exists(plain)) && scene.textures.exists(`${plain}-poses`) ? `${plain}-poses` : plain;
   if (!scene.textures.exists(key)) return null;
   const source = scene.textures.get(key).getSourceImage() as HTMLImageElement;
   const count = Math.max(1, Math.floor(source.width / SPRITE_SIZE));

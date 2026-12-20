@@ -100,7 +100,7 @@ function threatAt(state: GameState, u: Unit, p: Point): number {
   for (const e of enemiesOf(state, u.side)) {
     const s = UNIT_STATS[e.type];
     const d = manhattan(e, p);
-    const reach = s.indirect ? s.maxRange + (isHigh(terrainAt(state, e.x, e.y)) ? 1 : 0) : s.move + s.maxRange;
+    const reach = (s.indirect ? 0 : s.move) + s.maxRange + (s.guns && isHigh(terrainAt(state, e.x, e.y)) ? 1 : 0);
     if (d <= reach) t += e.hp / 100;
   }
   return t;
@@ -141,13 +141,13 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
       pos += (here - d) * 1.5;
     }
 
-    if (stats.indirect) {
+    if (stats.guns) {
       // Guns stay out of reach of enemy infantry and want targets next turn.
       const adjEnemies = enemies.filter((e) => !UNIT_STATS[e.type].indirect && manhattan(e, tile) <= UNIT_STATS[e.type].move).length;
       pos -= adjEnemies * 2.5;
       const inRange = enemies.some((e) => {
         const d = manhattan(e, tile);
-        return d >= 2 && d <= stats.maxRange + (isHigh(terrainAt(state, tile.x, tile.y)) ? 1 : 0);
+        return d >= stats.minRange && d <= stats.maxRange + (isHigh(terrainAt(state, tile.x, tile.y)) ? 1 : 0);
       });
       if (inRange) pos += 2;
     } else {
@@ -156,7 +156,7 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
 
     // Defenders: sit on threatened objectives so they cannot be captured.
     const obj = objectiveAt(state, tile.x, tile.y);
-    if (obj && obj.owner === u.side && obj.capturedBy !== u.side && u.type !== 'artillery') {
+    if (obj && obj.owner === u.side && obj.capturedBy !== u.side && !stats.guns) {
       const threat = enemies.some((e) => manhattan(e, obj) <= 8);
       if (threat) pos += 14;
     }
@@ -181,7 +181,7 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
       let s = (avg / 100) * tv * 1.6 - (f.counterMax / 100) * stats.value * 1.1;
       if (avg >= t.hp) s += tv * 0.8;
       // Prefer finishing off weakened units and hitting guns.
-      if (t.type === 'artillery') s += 1.5;
+      if (UNIT_STATS[t.type].guns) s += 1.5;
       // Anyone capturing one of our objectives must be driven off.
       const tObj = objectiveAt(state, t.x, t.y);
       if (tObj && tObj.owner === u.side && tObj.capturedBy === t.side) s += 12;

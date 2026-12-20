@@ -7,6 +7,8 @@ export interface UnitStats {
   maxRange: number;
   /** Indirect units cannot move and fire in the same turn, and never counterattack. */
   indirect: boolean;
+  /** Cannon: they reach a tile further from high ground, and look and sound like guns. */
+  guns: boolean;
   canCapture: boolean;
   /** Rough worth used by the AI when weighing trades. */
   value: number;
@@ -20,6 +22,7 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     minRange: 1,
     maxRange: 1,
     indirect: false,
+    guns: false,
     canCapture: true,
     value: 10,
     description: 'The backbone of the army. Slow, sturdy, and the only arm that can seize objectives.',
@@ -30,6 +33,7 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     minRange: 1,
     maxRange: 1,
     indirect: false,
+    guns: false,
     canCapture: false,
     value: 11,
     description: 'Fast and deadly against guns and flanks, but suffers charging formed infantry in cover.',
@@ -40,9 +44,21 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     minRange: 2,
     maxRange: 3,
     indirect: true,
+    guns: true,
     canCapture: false,
     value: 12,
     description: 'Fires at range 2-3 (2-4 from a hill or fort). Cannot move and fire in one turn. Helpless if caught at close range.',
+  },
+  horse: {
+    label: 'Horse Artillery',
+    move: 5,
+    minRange: 2,
+    maxRange: 2,
+    indirect: false,
+    guns: true,
+    canCapture: false,
+    value: 11,
+    description: 'Light guns with every gunner mounted, to keep up with the cavalry. Can move and fire, and fires back at range 2. Helpless up close.',
   },
 };
 
@@ -51,9 +67,11 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
  * on open ground. Rows are attackers, columns are defenders.
  */
 export const BASE_DAMAGE: Record<UnitType, Record<UnitType, number>> = {
-  infantry: { infantry: 40, cavalry: 45, artillery: 55 },
-  cavalry: { infantry: 30, cavalry: 40, artillery: 60 },
-  artillery: { infantry: 45, cavalry: 45, artillery: 40 },
+  infantry: { infantry: 40, cavalry: 45, artillery: 55, horse: 55 },
+  cavalry: { infantry: 30, cavalry: 40, artillery: 60, horse: 60 },
+  artillery: { infantry: 45, cavalry: 45, artillery: 40, horse: 40 },
+  // lighter guns than the field batteries
+  horse: { infantry: 38, cavalry: 40, artillery: 35, horse: 35 },
 };
 
 export interface TerrainInfo {
@@ -67,20 +85,20 @@ export interface TerrainInfo {
 const I = Infinity;
 
 export const TERRAIN: Record<Terrain, TerrainInfo> = {
-  plain: { label: 'Fields', defense: 1, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
-  road: { label: 'Road', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
-  rail: { label: 'Railroad', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
-  woods: { label: 'Woods', defense: 2, cost: { infantry: 1, cavalry: 2, artillery: 2 } },
-  hill: { label: 'Hill', defense: 3, cost: { infantry: 2, cavalry: 2, artillery: 2 } },
-  river: { label: 'Creek', defense: 0, cost: { infantry: I, cavalry: I, artillery: I } },
-  water: { label: 'Deep water', defense: 0, cost: { infantry: I, cavalry: I, artillery: I } },
-  ford: { label: 'Ford', defense: 0, cost: { infantry: 2, cavalry: 2, artillery: 3 } },
-  bridge: { label: 'Bridge', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
-  house: { label: 'Farmhouse', defense: 2, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
-  town: { label: 'Village', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
-  lane: { label: 'Sunken road', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
-  fort: { label: 'Fort wall', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
-  objective: { label: 'Objective', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1 } },
+  plain: { label: 'Fields', defense: 1, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1 } },
+  road: { label: 'Road', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1 } },
+  rail: { label: 'Railroad', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1 } },
+  woods: { label: 'Woods', defense: 2, cost: { infantry: 1, cavalry: 2, artillery: 2, horse: 2 } },
+  hill: { label: 'Hill', defense: 3, cost: { infantry: 2, cavalry: 2, artillery: 2, horse: 2 } },
+  river: { label: 'Creek', defense: 0, cost: { infantry: I, cavalry: I, artillery: I, horse: I } },
+  water: { label: 'Deep water', defense: 0, cost: { infantry: I, cavalry: I, artillery: I, horse: I } },
+  ford: { label: 'Ford', defense: 0, cost: { infantry: 2, cavalry: 2, artillery: 3, horse: 3 } },
+  bridge: { label: 'Bridge', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1 } },
+  house: { label: 'Farmhouse', defense: 2, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1 } },
+  town: { label: 'Village', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1 } },
+  lane: { label: 'Sunken road', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1 } },
+  fort: { label: 'Fort wall', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1 } },
+  objective: { label: 'Objective', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1 } },
 };
 
 /** Map legend used by scenario files. */

@@ -1209,8 +1209,9 @@ export class BattleScene extends Phaser.Scene {
     const angle = Math.atan2(by - ay, bx - ax);
     const ahead = (d: number): [number, number] => [ax + Math.cos(angle) * d, ay + Math.sin(angle) * d];
     if (type === 'cavalry') return playEffect(this, 'sabers', (ax + bx) / 2, (ay + by) / 2, { grow: 1.25 });
-    playEffect(this, type === 'artillery' ? 'cannon' : 'volley', ...ahead(type === 'artillery' ? 38 : 30), { angle, scale: type === 'artillery' ? 1 : 0.85 });
-    if (type === 'artillery' && UNIT_STATS.artillery.indirect) return; // its shell makes its own mark
+    const guns = UNIT_STATS[type].guns;
+    playEffect(this, guns ? 'cannon' : 'volley', ...ahead(guns ? 38 : 30), { angle, scale: type === 'artillery' ? 1 : 0.85 });
+    if (UNIT_STATS[type].indirect) return; // its shell makes its own mark
     const wet = ['ford', 'river', 'water'].includes(terrainAt(this.state, to.x, to.y));
     this.time.delayedCall(90, () => playEffect(this, wet ? 'splash' : 'dirt', bx, by + 8, { scale: 0.9 }));
   }

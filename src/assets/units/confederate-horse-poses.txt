@@ -1,0 +1,10 @@
+Confederate horse artillery poses
+=================================
+
+A row of eight 32x32 figures for the game's Confederate horse artillery, cut by
+art/pixellab/build_horse_artillery.py from art/pixellab/confederate-horse-artillery-sheet.png. The sheet's
+gun teams are four cells long, so each figure joins one gun to one of its mounted drivers in gray and
+shrinks the pair to half size, facing right toward the Union. No season.
+
+  1-4  gun with the nearer driver (sheet rows 1 and 2)
+  5-8  gun with the lead driver (sheet rows 1 and 2)

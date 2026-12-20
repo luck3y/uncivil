@@ -100,7 +100,7 @@ export const ANTIETAM: Scenario = {
     { id: 'c_starke', side: 'confederate', type: 'infantry', name: "Starke's Brigade", leader: 'Brig. Gen. William Starke', x: 5, y: 4, hp: 90, order: { kind: 'defend', x: 6, y: 5, radius: 2 } },
     { id: 'c_wofford', side: 'confederate', type: 'infantry', name: 'Texas Brigade (Wofford)', leader: 'Col. William Wofford', x: 6, y: 6, hp: 90, order: { kind: 'defend', x: 7, y: 5, radius: 2 } },
     { id: 'c_law', side: 'confederate', type: 'infantry', name: "Law's Brigade", leader: 'Col. Evander Law', x: 5, y: 6, hp: 90, order: { kind: 'defend', x: 8, y: 5, radius: 2 } },
-    { id: 'c_pelham', side: 'confederate', type: 'artillery', name: 'Horse Artillery (Pelham)', leader: 'Capt. John Pelham', x: 4, y: 2, order: { kind: 'hold', radius: 1 } },
+    { id: 'c_pelham', side: 'confederate', type: 'horse', name: 'Horse Artillery (Pelham)', leader: 'Capt. John Pelham', x: 4, y: 2, order: { kind: 'hold', radius: 1 } },
     { id: 'c_flee', side: 'confederate', type: 'cavalry', name: "Fitz Lee's Cavalry", leader: 'Brig. Gen. Fitzhugh Lee', x: 3, y: 2, hp: 90, order: { kind: 'hold', radius: 3 } },
     { id: 'c_sdlee', side: 'confederate', type: 'artillery', name: "S. D. Lee's Guns", leader: 'Col. Stephen D. Lee', x: 8, y: 7, order: { kind: 'defend', x: 8, y: 8, radius: 1 } },
     // ---- Confederate: D. H. Hill, in the sunken road ----

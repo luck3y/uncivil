@@ -6,7 +6,7 @@ export type Side = 'union' | 'confederate';
 
 export const otherSide = (s: Side): Side => (s === 'union' ? 'confederate' : 'union');
 
-export type UnitType = 'infantry' | 'cavalry' | 'artillery';
+export type UnitType = 'infantry' | 'cavalry' | 'artillery' | 'horse';
 
 export type Terrain =
   | 'plain'

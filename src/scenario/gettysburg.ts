@@ -78,7 +78,7 @@ export const GETTYSBURG: Scenario = {
     // ---- Union: Buford's cavalry ----
     { id: 'u_gamble', side: 'union', type: 'cavalry', name: '1st Brigade (Gamble)', leader: 'Col. William Gamble', x: 5, y: 4, hp: 80, order: { kind: 'hold', radius: 2, untilTurn: 4 } },
     { id: 'u_devin', side: 'union', type: 'cavalry', name: '2nd Brigade (Devin)', leader: 'Col. Thomas Devin', x: 8, y: 2, hp: 70, order: { kind: 'hold', radius: 2, untilTurn: 4 } },
-    { id: 'u_calef', side: 'union', type: 'artillery', name: "Calef's Battery", leader: '1st Lt. John Calef', x: 6, y: 4, hp: 70, order: { kind: 'hold', radius: 2 } },
+    { id: 'u_calef', side: 'union', type: 'horse', name: "Calef's Battery", leader: '1st Lt. John Calef', x: 6, y: 4, hp: 70, order: { kind: 'hold', radius: 2 } },
 
     // ---- Confederate: Heth's division, A. P. Hill's corps ----
     { id: 'c_archer', side: 'confederate', type: 'infantry', name: "Archer's Brigade", leader: 'Brig. Gen. James Archer', x: 1, y: 5, hp: 75 },

@@ -135,7 +135,7 @@ export const FREDERICKSBURG: Scenario = {
     { id: 'c_jwalker', side: 'confederate', type: 'infantry', name: "Early's Virginians (J. A. Walker)", leader: 'Col. James A. Walker', x: 5, y: 11, order: { kind: 'defend', x: 7, y: 11, radius: 1 } },
     { id: 'c_paxton', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Paxton)', leader: 'Brig. Gen. Elisha Paxton', x: 5, y: 10, order: { kind: 'defend', x: 6, y: 10, radius: 2 } },
     { id: 'c_rlwalker', side: 'confederate', type: 'artillery', name: 'Prospect Hill Guns (R. L. Walker)', leader: 'Lt. Col. Reuben Lindsay Walker', x: 7, y: 12, order: { kind: 'hold', radius: 0 } },
-    { id: 'c_pelham', side: 'confederate', type: 'artillery', name: "Pelham's Two Guns", leader: 'Maj. John Pelham', x: 12, y: 14, hp: 30, order: { kind: 'defend', x: 11, y: 14, radius: 2, untilTurn: 4 } },
+    { id: 'c_pelham', side: 'confederate', type: 'horse', name: "Pelham's Two Guns", leader: 'Maj. John Pelham', x: 12, y: 14, hp: 30, order: { kind: 'defend', x: 11, y: 14, radius: 2, untilTurn: 4 } },
     { id: 'c_fitzlee', side: 'confederate', type: 'cavalry', name: "Fitzhugh Lee's Cavalry", leader: 'Brig. Gen. Fitzhugh Lee', x: 9, y: 14, hp: 70, order: { kind: 'defend', x: 10, y: 14, radius: 2 } },
   ],
 

@@ -113,7 +113,7 @@ export const SECOND_BULL_RUN: Scenario = {
     { id: 'c_branch', side: 'confederate', type: 'infantry', name: "Branch's North Carolinians", leader: 'Brig. Gen. Lawrence Branch', x: 11, y: 1, hp: 92, order: { kind: 'defend', x: 13, y: 1, radius: 0 } },
     // ---- Confederate: Jackson's guns and horsemen ----
     { id: 'c_crutchfield', side: 'confederate', type: 'artillery', name: "Jackson's Guns (Crutchfield)", leader: 'Col. Stapleton Crutchfield', x: 5, y: 4, hp: 92, order: { kind: 'defend', x: 6, y: 5, radius: 1 } },
-    { id: 'c_pelham', side: 'confederate', type: 'artillery', name: "Pelham's Horse Artillery", leader: 'Capt. John Pelham', x: 3, y: 6, hp: 47, order: { kind: 'defend', x: 13, y: 0, radius: 2 } },
+    { id: 'c_pelham', side: 'confederate', type: 'horse', name: "Pelham's Horse Artillery", leader: 'Capt. John Pelham', x: 3, y: 6, hp: 47, order: { kind: 'defend', x: 13, y: 0, radius: 2 } },
     { id: 'c_fitzlee', side: 'confederate', type: 'cavalry', name: "Fitzhugh Lee's Cavalry", leader: 'Brig. Gen. Fitzhugh Lee', x: 13, y: 0, hp: 65, order: { kind: 'defend', x: 14, y: 0, radius: 1 } },
   ],
 

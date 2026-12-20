@@ -9,7 +9,7 @@ import { addAudioControls } from '../ui/musicToggle';
 import { lettering, GAME_H, GAME_W, INK } from '../ui/theme';
 import { makeButton, panel } from '../ui/widgets';
 
-const TYPES: UnitType[] = ['infantry', 'cavalry', 'artillery'];
+const TYPES: UnitType[] = ['infantry', 'cavalry', 'artillery', 'horse'];
 const FAINT = '#6b5d42';
 /** Damage on open fields, where a full-strength defender has one star of cover. */
 const FIELDS: Terrain = 'plain';
@@ -34,8 +34,8 @@ export class UnitsScene extends Phaser.Scene {
     drawHeading(this, 'Units');
     music.play('title');
     addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, () => sfx.speak('Fix bayonets!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }));
-    TYPES.forEach((type, i) => this.card(type, 30 + i * 412, 70));
-    this.terrainTable(30, 466, 1220, 160);
+    TYPES.forEach((type, i) => this.card(type, 30 + i * 308, 70));
+    this.terrainTable(30, 450, 1220, 168);
     makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
     this.add
       .text(GAME_W / 2 + 90, GAME_H - 41, 'Damage shrinks as a unit loses strength, and each star of cover cuts it further.', { ...lettering(16), color: '#fff8e0' })
@@ -50,41 +50,45 @@ export class UnitsScene extends Phaser.Scene {
 
   /** One kind of unit: both sides' figures, what it is for, and its numbers. */
   private card(type: UnitType, x: number, y: number) {
-    const w = 396;
-    const h = 386;
+    const w = 296;
+    const h = 372;
     const s = UNIT_STATS[type];
     panel(this, x, y, w, h);
     (['union', 'confederate'] as Side[]).forEach((side, k) => {
-      const fig = this.add.container(x + 46 + k * 74, y + 44, [makeUnitFigure(this, type, side)]);
+      const fig = this.add.container(x + 40 + k * 60, y + 40, [makeUnitFigure(this, type, side)]);
       addSideTag(this, fig, side);
-      fig.setScale(1.5);
+      fig.setScale(1.2);
     });
-    this.text(x + 166, y + 24, s.label, 28, INK, 'bold');
-    this.text(x + 20, y + 80, s.description, 14, FAINT).setWordWrapWidth(w - 40);
+    const label = this.text(x + 138, y + 26, s.label, 22, INK, 'bold');
+    label.setScale(Math.min(1, (w - 152) / label.width));
+    this.text(x + 16, y + 76, s.description, 12, FAINT).setWordWrapWidth(w - 32);
 
-    const far = s.indirect ? `${s.minRange}-${s.maxRange} tiles, ${s.maxRange + 1} from a hill` : s.maxRange === 1 ? 'Next to it only' : `${s.minRange}-${s.maxRange} tiles`;
+    const hill = s.guns ? `, ${s.maxRange + 1} from a hill` : '';
+    const reach = s.minRange === s.maxRange ? `${s.maxRange}` : `${s.minRange}-${s.maxRange}`;
+    const far = s.maxRange === 1 ? 'Next to it only' : `${reach} tiles${hill}`;
     const rows: [string, string][] = [
       ['Strength', '100 (shown as 10)'],
-      ['Movement', `${s.move} points a turn`],
+      ['Movement', `${s.move} a turn`],
       ['Range', far],
       ['Move and fire', yesNo(!s.indirect)],
       ['Fires back', yesNo(!s.indirect)],
-      ['Takes objectives', s.canCapture ? `Yes (${CAPTURE_POINTS} strength a turn)` : 'No'],
+      ['Takes objectives', s.canCapture ? `Yes, ${CAPTURE_POINTS} a turn` : 'No'],
     ];
-    let ty = y + 148;
+    let ty = y + 140;
     for (const [name, value] of rows) {
-      this.text(x + 20, ty, name, 15, INK, 'bold');
-      this.text(x + 166, ty, value, 15);
-      ty += 22;
+      this.text(x + 16, ty, name, 13, INK, 'bold');
+      const v = this.text(x + 132, ty, value, 13);
+      v.setScale(Math.min(1, (w - 146) / v.width));
+      ty += 20;
     }
-    this.add.rectangle(x + 20, ty + 4, w - 40, 1, 0x8b7d5a).setOrigin(0);
-    this.text(x + 20, ty + 10, 'Damage against, in fields', 15, INK, 'bold');
-    ty += 32;
+    this.add.rectangle(x + 16, ty + 4, w - 32, 1, 0x8b7d5a).setOrigin(0);
+    this.text(x + 16, ty + 10, 'Damage against, in fields', 13, INK, 'bold');
+    ty += 30;
     for (const target of TYPES) {
       const [lo, hi] = damageRange(type, target);
-      this.text(x + 36, ty, UNIT_STATS[target].label, 15);
-      this.text(x + 166, ty, `${lo}-${hi}%`, 15, INK, 'bold');
-      ty += 21;
+      this.text(x + 28, ty, UNIT_STATS[target].label, 13);
+      this.text(x + 170, ty, `${lo}-${hi}%`, 13, INK, 'bold');
+      ty += 19;
     }
   }
 
@@ -94,10 +98,10 @@ export class UnitsScene extends Phaser.Scene {
     const ground = (Object.keys(TERRAIN) as Terrain[]).filter((t) => t !== 'objective');
     const left = x + 150;
     const col = (w - 170) / ground.length;
-    const rowY = [y + 52, y + 78, y + 102, y + 126];
+    const rowY = [y + 50, y + 72, y + 94, y + 116, y + 138];
     this.text(x + 20, y + 12, 'Ground', 18, INK, 'bold');
     this.text(x + 20, y + 34, 'cost to enter', 12, FAINT);
-    ['Cover', 'Infantry', 'Cavalry', 'Artillery'].forEach((label, i) => this.text(x + 20, rowY[i], label, 15, INK, 'bold'));
+    ['Cover', ...TYPES.map((t) => UNIT_STATS[t].label)].forEach((label, i) => this.text(x + 20, rowY[i], label, 14, INK, 'bold'));
     ground.forEach((t, i) => {
       const cx = left + i * col + col / 2;
       const info = TERRAIN[t];

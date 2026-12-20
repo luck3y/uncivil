@@ -243,7 +243,7 @@ export const SHILOH: Scenario = {
     {
       id: 'ruggles_guns',
       trigger: 'turnStart',
-      when: (s) => s.active === 'confederate' && s.turn === 9 && side(s, 'confederate').some((u) => u.type === 'artillery'),
+      when: (s) => s.active === 'confederate' && s.turn === 9 && side(s, 'confederate').some((u) => u.type === 'artillery' || u.type === 'horse'),
       lines: [
         { speaker: 'ruggles', text: "Infantry alone won't shift them. Bring me every gun you can find. Fifty, if there are fifty.", places: ["Hornet's Nest"] },
         { speaker: 'webster', text: 'General Grant, the siege guns are in line above the landing. If they get this far, they get all of it at once.', to: 'grant' },
