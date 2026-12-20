@@ -1,7 +1,8 @@
 // Famous commanders lend the units they lead one small advantage each.
 
+import { COMMANDS, leaderOf, seatOf, type Command } from '../scenario/command';
 import { UNIT_STATS } from './data';
-import type { Character, GameState, Unit } from './types';
+import type { Character, GameState, Side, Unit } from './types';
 
 export type BonusKind = 'march' | 'attack' | 'defend' | 'guns';
 
@@ -67,10 +68,70 @@ export function commanderOf(state: GameState, u: Unit): Character | null {
   return leads.reduce((a, b) => (rank(b) < rank(a) ? b : a));
 }
 
-export function bonusOf(state: GameState, u: Unit): Bonus | null {
+/** Whether a command's leader, as the order of battle spells it ("R. E. Lee"), is this character ("Robert E. Lee"). */
+function sameMan(leader: string, name: string): boolean {
+  const a = leader.trim().split(/\s+/);
+  const b = name.replace(/"[^"]*"/g, ' ').trim().split(/\s+/);
+  if (a[a.length - 1].toLowerCase() !== b[b.length - 1].toLowerCase()) return false;
+  return a.length < 2 || a[0][0].toLowerCase() === b[0][0].toLowerCase();
+}
+
+/** Every command in a battle, with the side its units fight for. */
+const commandsOf = (() => {
+  const cache = new Map<string, { c: Command; side: Side | null }[]>();
+  return (state: GameState) => {
+    const id = state.scenario.id;
+    let list = cache.get(id);
+    if (list) return list;
+    const sc = state.scenario;
+    const sideOf = new Map([...sc.units, ...sc.reinforcements.flatMap((r) => r.units)].map((u) => [u.id, u.side]));
+    const units = (c: Command): string[] => [...c.units, ...c.under.flatMap(units)];
+    const flat = (cs: Command[]): Command[] => cs.flatMap((c) => [c, ...flat(c.under)]);
+    list = flat(COMMANDS[id] ?? []).map((c) => ({ c, side: units(c).map((u) => sideOf.get(u)).find((s) => s) ?? null }));
+    cache.set(id, list);
+    return list;
+  };
+})();
+
+/**
+ * Whether a commander is on the field: in command of something there now, not yet to come, gone or replaced.
+ * Someone the order of battle leaves out is there while one of their own units is.
+ */
+function isPresent(state: GameState, ch: Character): boolean {
+  const sc = state.scenario;
+  const theirs = commandsOf(state).filter(({ c, side }) => (!side || side === ch.side) && (sameMan(c.leader, ch.name) || (!!c.next && sameMan(c.next.leader, ch.name))));
+  const withTheirMen = () => !!ch.units?.some((id) => state.units.some((u) => u.id === id));
+  if (!theirs.length) return withTheirMen();
+  return theirs.some(({ c }) => {
+    if (!sameMan(leaderOf(state, c), ch.name)) return false;
+    const seat = seatOf(state, c);
+    if (!seat) return false;
+    // just off the edge of the map still commands whoever of theirs is on it
+    return (seat.x >= 0 && seat.y >= 0 && seat.x < sc.width && seat.y < sc.height) || withTheirMen();
+  });
+}
+
+/** Presence only changes when an event fires or a unit comes or goes, so it is worked out once for each of those. */
+const presence = new WeakMap<GameState, { key: string; present: Map<string, boolean> }>();
+export function commanderPresent(state: GameState, ch: Character): boolean {
+  const key = `${state.firedEvents.size}:${state.units.length}:${state.turn}:${state.active}`;
+  let p = presence.get(state);
+  if (!p || p.key !== key) presence.set(state, (p = { key, present: new Map() }));
+  let on = p.present.get(ch.id);
+  if (on === undefined) p.present.set(ch.id, (on = isPresent(state, ch)));
+  return on;
+}
+
+/** A unit's commander's bonus, and whether it is working: only while the commander is on the field. */
+export function bonusFor(state: GameState, u: Unit): { bonus: Bonus; active: boolean } | null {
   const c = commanderOf(state, u);
   const b = c ? BONUSES[c.id] : undefined;
-  return fits(b, u) ? b : null;
+  return c && fits(b, u) ? { bonus: b, active: commanderPresent(state, c) } : null;
+}
+
+export function bonusOf(state: GameState, u: Unit): Bonus | null {
+  const b = bonusFor(state, u);
+  return b?.active ? b.bonus : null;
 }
 
 export const hasBonus = (state: GameState, u: Unit, kind: BonusKind): boolean => bonusOf(state, u)?.kind === kind;

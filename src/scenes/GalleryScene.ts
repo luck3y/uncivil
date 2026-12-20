@@ -178,7 +178,7 @@ export class GalleryScene extends Phaser.Scene {
     let ty = y + 132;
     const bonus = commander ? BONUSES[ch.id] : undefined;
     if (bonus) {
-      const line = text(ty, `★ Battle bonus: ${bonus.name}, ${BONUS_EFFECT[bonus.kind]}${bonus.kind === 'guns' ? '' : ' for the units they lead'}`, size, '#8a5a00', 'bold');
+      const line = text(ty, `★ Battle bonus: ${bonus.name}, ${BONUS_EFFECT[bonus.kind]}${bonus.kind === 'guns' ? '' : ' for the units they lead'}, while on the field`, size, '#8a5a00', 'bold');
       layer.add(line);
       ty += line.height + 8;
     }

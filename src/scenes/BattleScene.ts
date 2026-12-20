@@ -44,7 +44,7 @@ import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
 import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
-import { bonusOf, BONUS_EFFECT, commanderOf, moveOf } from '../engine/bonus';
+import { bonusFor, BONUS_EFFECT, commanderOf, moveOf } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag } from '../ui/corps';
 import { drawChain } from '../ui/chain';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, whereabouts, type Marker, type Place } from '../ui/whereabouts';
@@ -1473,7 +1473,8 @@ export class BattleScene extends Phaser.Scene {
   private showPlate(u: Unit): number {
     const ch = commanderOf(this.state, u);
     const corps = corpsOf(this.state).byUnit.get(u.id);
-    const key = `u:${u.id}:${ch?.id}:${corps ? corpsLabel(this.state, corps) : ''}`;
+    const b = bonusFor(this.state, u);
+    const key = `u:${u.id}:${ch?.id}:${corps ? corpsLabel(this.state, corps) : ''}:${b?.active}`;
     const height = ch ? 68 : corps ? 24 : 0;
     if (key === this.plateKey) return height;
     this.plateKey = key;
@@ -1500,9 +1501,10 @@ export class BattleScene extends Phaser.Scene {
     const rank = this.add.text(tx + 2, y + 30, ch.title, { ...lettering(12), color: '#6b5d42' });
     rank.setScale(Math.min(1, tw / rank.width));
     this.infoPlate.add([name, rank]);
-    const b = bonusOf(this.state, u);
     if (b) {
-      const line = this.add.text(tx + 2, y + 47, `★ ${b.name}: ${BONUS_EFFECT[b.kind]}`, { ...lettering(12, 'bold'), color: '#8a5a00' });
+      const { bonus, active } = b;
+      const words = `${active ? '★' : '☆'} ${bonus.name}: ${BONUS_EFFECT[bonus.kind]}${active ? '' : ' (not on the field)'}`;
+      const line = this.add.text(tx + 2, y + 47, words, { ...lettering(12, active ? 'bold' : ''), color: active ? '#8a5a00' : '#8b7d5a' });
       line.setScale(Math.min(1, tw / line.width));
       this.infoPlate.add(line);
     }
