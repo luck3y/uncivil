@@ -52,6 +52,20 @@ for y in range(CELL, CELL + 50):
             third.putpixel((x, y), (round(r * 0.94), min(255, round(g * 0.94 + 24)), min(255, round(b * 0.8 + 62 * r / 255)), a))
 save(third, 3)
 
+fourth = load(4)
+# Stephen D. Lee's skin is nothing like the real man's: give him the skin colors of the other portraits
+SKIN = {
+    0xa46d58: 0xf8d0ae, 0x8e5d47: 0xf6c49c, 0x865140: 0xe6ad8c, 0x664836: 0xe0a381, 0x79422a: 0xd09679,
+    0x633525: 0xd09679, 0x563c2d: 0xb77d65, 0x4a2d1f: 0xa46d58, 0x3e2218: 0x8e5d47, 0x311005: 0x633525,
+}
+for y in range(3 * CELL, 3 * CELL + 50):
+    for x in range(CELL, 2 * CELL):
+        r, g, b, a = fourth.getpixel((x, y))
+        new = SKIN.get(r << 16 | g << 8 | b)
+        if new:
+            fourth.putpixel((x, y), (new >> 16, new >> 8 & 255, new & 255, a))
+save(fourth, 4)
+
 # The small newspapers, each centered in a cell of its own
 papers = Image.open(HERE / 'newspapers-small-sheet.png').convert('RGBA')
 W, H = 66, 48
