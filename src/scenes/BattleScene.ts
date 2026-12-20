@@ -37,7 +37,7 @@ import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeGhostUnit, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
-import { makePortrait } from '../ui/portraits';
+import { makeNewspaper, makePortrait } from '../ui/portraits';
 import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
 import { drawChain } from '../ui/chain';
@@ -1434,7 +1434,8 @@ export class BattleScene extends Phaser.Scene {
     if (ch.side !== 'neutral') {
       this.dialogLayer.add(this.add.rectangle(x + 6, y + 6, 6, h - 12, SIDE_COLORS[ch.side].main).setOrigin(0));
     }
-    this.dialogLayer.add(makePortrait(this, ch, x + 80, y + h / 2, 132));
+    const newspaper = ch.side === 'neutral' ? makeNewspaper(this, this.state.scenario.id, this.state.turn, x + 79, y + h / 2) : null;
+    this.dialogLayer.add(newspaper ?? makePortrait(this, ch, x + 80, y + h / 2, 132));
     const nameColor = ch.side === 'neutral' ? INK : SIDE_COLORS[ch.side].css;
     this.dialogLayer.add(this.add.text(x + 150, y + 16, ch.name, { fontFamily: FONT, fontSize: '20px', color: nameColor, fontStyle: 'bold' }));
     if (ch.title) this.dialogLayer.add(this.add.text(x + 150, y + 42, ch.title, { fontFamily: FONT, fontSize: '13px', color: '#6b5d42', fontStyle: 'italic' }));

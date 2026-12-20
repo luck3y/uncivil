@@ -192,7 +192,63 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
 const CELL = 64;
 const CROP = { x: 9, y: 1, w: 49, h: 63 };
 
+// The narrator speaks through the newspapers: small front pages, four to a row.
+const PAPERS_KEY = 'newspapers';
+const PAPERS_URL = new URL('../assets/portraits/newspapers.png', import.meta.url).href;
+const PAPER_W = 66;
+const PAPER_H = 48;
+const PAPER = { officer: 0, skirmish: 2, horsemen: 4, flag: 5, infantry: 6, train: 7, ironclad: 8, gun: 9, camp: 10, general: 11, charge: 13, fort: 14, cavalry: 15 };
+/** Front pages that suit each battle. They take turns. */
+const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
+  'sumter-1861': ['fort', 'flag', 'gun'],
+  'bull-run-1861': ['infantry', 'train', 'skirmish'],
+  'wilsons-creek-1861': ['skirmish', 'horsemen', 'gun'],
+  'fort-donelson-1862': ['ironclad', 'fort', 'camp'],
+  'shiloh-1862': ['camp', 'charge', 'infantry'],
+  'gaines-mill-1862': ['charge', 'gun', 'infantry'],
+  'second-bull-run-1862': ['train', 'infantry', 'charge'],
+  'antietam-1862': ['infantry', 'general', 'charge'],
+  'perryville-1862': ['skirmish', 'gun', 'officer'],
+  'fredericksburg-1862': ['charge', 'gun', 'infantry'],
+  'stones-river-1862': ['gun', 'camp', 'charge'],
+  'chancellorsville-1863': ['officer', 'infantry', 'cavalry'],
+  'champion-hill-1863': ['charge', 'ironclad', 'general'],
+  'gettysburg-1863': ['cavalry', 'gun', 'charge'],
+  'chickamauga-1863': ['train', 'skirmish', 'infantry'],
+  'chattanooga-1863': ['general', 'train', 'charge'],
+  'wilderness-1864': ['general', 'skirmish', 'infantry'],
+  'spotsylvania-1864': ['infantry', 'general', 'charge'],
+  'cold-harbor-1864': ['cavalry', 'charge', 'gun'],
+  'atlanta-1864': ['train', 'infantry', 'gun'],
+  'cedar-creek-1864': ['camp', 'cavalry', 'horsemen'],
+  'franklin-1864': ['charge', 'infantry', 'gun'],
+  'nashville-1864': ['fort', 'horsemen', 'charge'],
+  'five-forks-1865': ['cavalry', 'infantry', 'general'],
+};
+
+/** The narrator's newspaper, centred on (x, y): a different one from turn to turn. Null if the pictures did not load. */
+export function makeNewspaper(scene: Phaser.Scene, battleId: string, turn: number, x: number, y: number): Phaser.GameObjects.Container | null {
+  if (!scene.textures.exists(PAPERS_KEY)) return null;
+  const pages = FRONT_PAGES[battleId] ?? ['infantry'];
+  const page = PAPER[pages[(turn - 1) % pages.length]];
+  const key = `newspaper-${page}`;
+  if (!scene.textures.exists(key)) {
+    const canvas = document.createElement('canvas');
+    canvas.width = PAPER_W * 2;
+    canvas.height = PAPER_H * 2;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    ctx.imageSmoothingEnabled = false;
+    const image = scene.textures.get(PAPERS_KEY).getSourceImage() as HTMLImageElement;
+    ctx.drawImage(image, (page % 4) * PAPER_W, Math.floor(page / 4) * PAPER_H, PAPER_W, PAPER_H, 0, 0, canvas.width, canvas.height);
+    scene.textures.addCanvas(key, canvas);
+  }
+  const shadow = scene.add.image(4, 5, key).setTint(0x000000).setAlpha(0.25);
+  return scene.add.container(x, y, [shadow, scene.add.image(0, 0, key)]);
+}
+
 export function loadPortraits(scene: Phaser.Scene) {
+  if (!scene.textures.exists(PAPERS_KEY)) scene.load.image(PAPERS_KEY, PAPERS_URL);
   for (const s of SHEETS) if (!scene.textures.exists(s.key)) scene.load.image(s.key, s.url);
 }
 
@@ -421,7 +477,7 @@ function drawHat(g: G, w: number, look: Look, coat: { coat: number; shade: numbe
   shape(g, [[-w - 20, -24], [-w - 8, -31], [0, -28], [w + 8, -31], [w + 20, -30], [w + 14, -22], [0, -17], [-w - 12, -19]], felt);
 }
 
-/** The narrator speaks through the newspapers. */
+/** The narrator's newspaper when the pixel art ones did not load. */
 function drawNewspaper(scene: Phaser.Scene, c: Phaser.GameObjects.Container, g: G) {
   shape(g, [[-36, -50], [40, -54], [42, 48], [-34, 52]], 0xd9cba4, { sharp: true });
   shape(g, [[-40, -54], [36, -54], [36, 50], [-40, 50]], 0xf6efda, { sharp: true });

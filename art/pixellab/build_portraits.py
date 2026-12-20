@@ -42,3 +42,15 @@ second = load(2)
 warm(second, 3, 1)  # Buell
 warm(second, 3, 3)  # Forrest
 save(second, 2)
+
+# The small newspapers, each centered in a cell of its own
+papers = Image.open(HERE / 'newspapers-small-sheet.png').convert('RGBA')
+W, H = 66, 48
+COLUMNS, ROWS = (0, 86, 172, 258), (0, 49, 97, 145)
+out = Image.new('RGBA', (W * 4, H * 4))
+for r, top in enumerate(ROWS):
+    for c, left in enumerate(COLUMNS):
+        cell = papers.crop((left, top, left + 86, (ROWS + (192,))[r + 1]))
+        cell = cell.crop(cell.getchannel('A').getbbox())
+        out.paste(cell, (c * W + (W - cell.width) // 2, r * H + (H - cell.height) // 2))
+out.save(OUT / 'newspapers.png', optimize=True)
