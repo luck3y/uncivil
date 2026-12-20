@@ -683,6 +683,38 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 4, y: 13 } }),
   ],
 
+  'franklin-1864': [
+    army('Army of the Ohio', 'Schofield', '', [
+      corps('IV Corps', 'Stanley', 'u_bridges', [
+        div('1st Division', 'Kimball', 'u_kirby u_whitaker u_grose'),
+        div('2nd Division', 'Wagner', 'u_opdycke u_lane u_conrad'),
+        div('3rd Division', 'T. Wood', 'u_post'),
+      ], { at: { x: 10, y: 3 } }),
+      corps('XXIII Corps', 'Cox', 'u_scovill u_canby', [
+        div('2nd Division', 'Ruger', 'u_moore u_strickland'),
+        div('3rd Division', 'Reilly', 'u_reilly u_white u_casement u_stiles'),
+      ]),
+      corps('Cavalry Corps', 'Wilson', '', [
+        div('1st Division', 'McCook', 'u_croxton'),
+        div('5th Division', 'Hatch', 'u_stewart u_coon'),
+      ]),
+    ], { at: { x: 19, y: 6 } }),
+    army('Army of Tennessee', 'Hood', '', [
+      corps("Cheatham's Corps", 'Cheatham', 'c_hoxton', [
+        div("Cleburne's Division", 'Cleburne', 'c_govan c_granbury c_lowrey c_jasmith'),
+        div("Brown's Division", 'J. Brown', 'c_gist c_gordon c_strahl c_carter'),
+        div("Bate's Division", 'Bate', 'c_tbsmith c_bullock c_hrjackson'),
+      ]),
+      corps("Stewart's Corps", 'A. P. Stewart', 'c_truehart', [
+        div("Loring's Division", 'Loring', 'c_featherston c_adams c_scott'),
+        div("French's Division", 'French', 'c_cockrell c_sears'),
+        div("Walthall's Division", 'Walthall', 'c_quarles c_shelley c_reynolds'),
+      ]),
+      corps("Lee's Corps", 'S. D. Lee', '', [div("Johnson's Division", 'E. Johnson', 'c_deas c_manigault c_sharp c_brantley')], { at: 'away' }),
+      corps('Cavalry Corps', 'Forrest', 'c_buford c_whjackson c_chalmers'),
+    ], { at: { x: 9, y: 15 } }),
+  ],
+
   'five-forks-1865': [
     army('Army of the Shenandoah', 'Sheridan', '', [
       corps('V Corps', 'Warren', '', [

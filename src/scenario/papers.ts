@@ -584,6 +584,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'cedarcreek-confederate', caption: 'General Jubal Early. Wartime photograph.' },
     },
   },
+  'franklin-1864': {
+    place: 'Franklin, Tennessee',
+    wikipedia: wiki('Battle_of_Franklin_(1864)'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'HOOD RUINED AT FRANKLIN!',
+        deck: 'He charges our trenches at sunset, and charges them again in the dark.',
+        text: "Hood's whole army came over the hill with flags and bands, and went straight at the Carter House. Two of our brigades had been forgotten out in front. For ten minutes the battle was lost. Then Colonel Opdycke's men put down their coffee.\n\nAfter that the enemy lay in the ditch for five hours, and our men shot over the top. A soldier says that he saw a field one could have crossed without touching the grass.",
+      },
+      confederate: {
+        headline: 'THROUGH THE GAP AT FRANKLIN!',
+        deck: "Hood's charge breaks the Union line. The road to Nashville is open.",
+        text: "They ran for their trench, and our men ran with them, and nobody inside dared to shoot. The Carter House was ours before the sun was down, and so were the bridges behind it.\n\nThe family came up out of the cellar unhurt, all of them. Captain Tod Carter, who had not been home for three years, was the first through his father's gate.",
+      },
+    },
+    history: {
+      headline: 'SIX GENERALS LOST IN ONE EVENING',
+      deck: 'Hood keeps the field, and loses his army.',
+      text: "On November 30 about 20,000 Confederates crossed two miles of open fields and broke into the Union line at the Carter House. Opdycke's brigade threw them out. They attacked again and again until nine o'clock.\n\nFourteen Confederate generals were killed, wounded or captured, and Patrick Cleburne was one of the dead. In the night Schofield crossed the river and marched to Nashville. Hood had the field, so he called it a victory, and followed him.",
+      losses: 'Killed, wounded and missing: Union about 2,300, Confederate about 6,300.',
+    },
+    pictures: {
+      union: { file: 'franklin-union', caption: 'The charge at Franklin. Printed by Kurz & Allison, 1891.' },
+      confederate: { file: 'franklin-confederate', caption: "The battlefield from Hood's hill. From Battles and Leaders of the Civil War." },
+    },
+  },
   'five-forks-1865': {
     place: 'Dinwiddie County, Virginia',
     wikipedia: wiki('Battle_of_Five_Forks'),

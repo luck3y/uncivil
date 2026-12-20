@@ -5,7 +5,7 @@ war games, set in the American Civil War. Learn the basics at **Fort Sumter**, t
 fight **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Donelson** (February 1862), **Shiloh** (April 1862), **Gaines's Mill** (June 1862), **Second Bull Run** (August 1862), **Antietam**
 (September 1862), **Perryville** (October 1862), **Fredericksburg** (December 1862), **Stones River** (December 1862), **Chancellorsville** (May 1863), **Champion Hill** (May 1863), **Gettysburg** (July 1863),
 **Chickamauga** (September 1863), **Chattanooga** (November 1863), **The Wilderness**
-(May 1864), **Spotsylvania** (May 1864), **Cold Harbor** (June 1864), **Atlanta** (July 1864), **Cedar Creek** (October 1864) and **Five Forks** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
+(May 1864), **Spotsylvania** (May 1864), **Cold Harbor** (June 1864), **Atlanta** (July 1864), **Cedar Creek** (October 1864), **Franklin** (November 1864) and **Five Forks** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
@@ -290,6 +290,11 @@ Nobody won the real battle, so here either side can win by taking a place.
 - **Union** wins by holding Sheridan's line through turn 16, or by breaking the Confederate army (below 12%).
 - Union reinforcements arrive with Sheridan on turn 8.
 
+### Franklin victory conditions
+
+- **Union** wins by holding the Carter House through turn 14, by capturing Winstead Hill, or by breaking the Confederate army (below 10%, after turn 8).
+- **Confederates** win by capturing the Carter House, or by breaking the Union army (below 10%).
+
 ### Five Forks victory conditions
 
 - **Union** wins by capturing Five Forks, or by breaking the Confederate force (below 15%).
@@ -386,7 +391,7 @@ With the current settings, 1,000 computer-vs-computer games of Bull Run come out
 at roughly **45% Union / 55% Confederate**, averaging about 10 turns. Shiloh came out
 at 44% Union / 56% Confederate over 160 games, averaging about 11 turns. The share of games the
 attacker wins in the others: Antietam 51% and Chancellorsville 53% (150 games each), Gettysburg 55%,
-Chickamauga 48%, Chattanooga 62% and Five Forks 55% (60 each), Atlanta 40% and Cedar Creek 37% (40 each), Fredericksburg 50% (30), Second Bull Run 55% (40), Champion Hill 53% (40), Wilson's Creek 50% (40), Fort Donelson 37% (40), Gaines's Mill 50% (40), Perryville 53% (66), Stones River 42% (40), Spotsylvania 53% (40), Cold Harbor 50% (40). In the Wilderness, where both sides attack, the Union wins 45% (40 games). Also look at *when* the attacker wins:
+Chickamauga 48%, Chattanooga 62% and Five Forks 55% (60 each), Atlanta 40% and Cedar Creek 37% (40 each), Fredericksburg 50% (30), Second Bull Run 55% (40), Champion Hill 53% (40), Wilson's Creek 50% (40), Fort Donelson 37% (40), Gaines's Mill 50% (40), Perryville 53% (66), Stones River 42% (40), Spotsylvania 53% (40), Cold Harbor 50% (40), Franklin 42% (40). In the Wilderness, where both sides attack, the Union wins 45% (40 games). Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side
 from being routed before its last reinforcements are up.
 

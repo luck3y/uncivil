@@ -13,6 +13,7 @@ import { CHICKAMAUGA } from './chickamauga';
 import { COLD_HARBOR } from './coldharbor';
 import { FIVE_FORKS } from './fiveforks';
 import { FORT_DONELSON } from './fortdonelson';
+import { FRANKLIN } from './franklin';
 import { FREDERICKSBURG } from './fredericksburg';
 import { GAINES_MILL } from './gainesmill';
 import { GETTYSBURG } from './gettysburg';
@@ -28,7 +29,7 @@ import { WILDERNESS } from './wilderness';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CEDAR_CREEK, FRANKLIN, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -156,6 +157,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "The Shenandoah Valley feeds Lee's army, and three times it has been the road to the North. Grant has sent Phil Sheridan to end that. Sheridan has beaten Jubal Early twice in September, and burned the barns and the harvest behind him. Now he thinks the work is done, and has gone to Washington for a meeting. The election is three weeks away.",
     confederate:
       "In July, Jubal Early came so close to Washington that he could see the dome of the Capitol. Since then Sheridan has beaten him twice, and burned the Valley from end to end, so that there is nothing left to eat. Early can starve, or he can attack an army twice the size of his own. From the top of the mountain, John Gordon has looked down into its camps and counted the tents.",
+  },
+  [FRANKLIN.id]: {
+    union:
+      "Lincoln has been elected again, and Sherman has burned Atlanta behind him and marched off to the sea. Hood did not follow him. He has gone north into Tennessee with forty thousand men, to take Nashville back. Only Schofield's small army is in his way, and last night it barely slipped past him at Spring Hill. Now it has come to a river, and the bridges are not ready.",
+    confederate:
+      "Atlanta is gone, and Sherman has marched off to the sea. Hood has gone the other way, with forty thousand ragged men, home into Tennessee. If he can take Nashville, he can go on to the Ohio, or over the mountains to Lee. Last night the enemy was in a trap at Spring Hill, and somebody left it open. Hood does not mean to let that happen twice.",
   },
   [FIVE_FORKS.id]: {
     union:

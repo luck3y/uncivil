@@ -27,6 +27,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `fiveforks-union.jpg` | Brady and Handy, about 1855-1865 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Philip_Sheridan_01009a_restored.jpg>) |
 | `fortdonelson-confederate.jpg` | Unknown photographer, 1860s | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Simon_Bolivar_Buckner_Sr.jpg>) |
 | `fortdonelson-union.jpg` | Alexander Simplot, Harper's Weekly, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:%22The_Attack_of_the_Second_Iowa_Regiment_on_the_Rebel_Batteries_at_Fort_Donelson.%22.jpg>) |
+| `franklin-confederate.jpg` | Battles and Leaders of the Civil War, 1880s | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Franklin_battlefield_Battles_and_Leaders.jpg>) |
+| `franklin-union.jpg` | Kurz & Allison, 1891 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Kurz_and_Allison_-_Battle_of_Franklin,_November_30,_1864.jpg>) |
 | `fredericksburg-confederate.jpg` | E. & H. T. Anthony, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:James_Longstreet_crop.png>) |
 | `fredericksburg-union.jpg` | Alfred R. Waud, 1862, Library of Congress | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:General_Humphrey_charging_Alfred_Waud.jpg>) |
 | `gainesmill-confederate.jpg` | Alfred Waud, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Confederates_advancing_to_the_capture_of_disabled_guns._Gaines_Mills_LCCN2004660787.jpg>) |
