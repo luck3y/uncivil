@@ -5,7 +5,7 @@ war games, set in the American Civil War. Learn the basics at **Fort Sumter**, t
 fight **First Bull Run** (July 1861), **Shiloh** (April 1862), **Antietam**
 (September 1862), **Chancellorsville** (May 1863), **Gettysburg** (July 1863),
 **Chickamauga** (September 1863), **Chattanooga** (November 1863), **The Wilderness**
-(May 1864), **Atlanta** (July 1864) and **Five Forks** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
+(May 1864), **Atlanta** (July 1864), **Cedar Creek** (October 1864) and **Five Forks** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
@@ -225,6 +225,12 @@ Nobody won the real battle, so here either side can win by taking a place.
 - **Union** wins by holding Bald Hill through turn 16, or by breaking the Confederate army (below 12%).
 - Confederate reinforcements arrive on turns 2, 3 and 4; one Union brigade arrives on turn 10. The Confederate army cannot be broken before turn 4.
 
+### Cedar Creek victory conditions
+
+- **Confederates** win by capturing Sheridan's line on the Valley Pike, or by breaking the Union army (below 20%).
+- **Union** wins by holding Sheridan's line through turn 16, or by breaking the Confederate army (below 12%).
+- Union reinforcements arrive with Sheridan on turn 8.
+
 ### Five Forks victory conditions
 
 - **Union** wins by capturing Five Forks, or by breaking the Confederate force (below 15%).
@@ -319,7 +325,7 @@ With the current settings, 1,000 computer-vs-computer games of Bull Run come out
 at roughly **45% Union / 55% Confederate**, averaging about 10 turns. Shiloh came out
 at 44% Union / 56% Confederate over 160 games, averaging about 11 turns. The share of games the
 attacker wins in the others: Antietam 51% and Chancellorsville 53% (150 games each), Gettysburg 55%,
-Chickamauga 48%, Chattanooga 62% and Five Forks 55% (60 each), Atlanta 40% (40). In the Wilderness, where both sides attack, the Union wins 45% (40 games). Also look at *when* the attacker wins:
+Chickamauga 48%, Chattanooga 62% and Five Forks 55% (60 each), Atlanta 40% and Cedar Creek 37% (40 each). In the Wilderness, where both sides attack, the Union wins 45% (40 games). Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side
 from being routed before its last reinforcements are up.
 

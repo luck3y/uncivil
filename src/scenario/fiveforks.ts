@@ -287,11 +287,11 @@ export const FIVE_FORKS: Scenario = {
 
   edge: {
     union: {
-      text: "Because you won at Atlanta, nobody in the North talks of giving up any more: Davies's brigade of cavalry has fresh horses and new men, and rides with Sheridan.",
+      text: "Because you won at Cedar Creek, nobody has to guard the Shenandoah Valley any more: Davies's brigade of cavalry is free, and rides with Sheridan.",
       unit: { id: 'u_davies', side: 'union', type: 'cavalry', name: '1st Brigade (Davies)', leader: 'Brig. Gen. Henry Davies', x: 10, y: 12, hp: 80, order: { kind: 'defend', x: 10, y: 12, radius: 2, untilTurn: 7 } },
     },
     confederate: {
-      text: "Because Hood won at Atlanta, Lee has a few more men to give: Hunton's brigade joins Pickett in the works.",
+      text: "Because Early won at Cedar Creek, Lee's men have had bread from the Valley this winter, and fewer have gone home: Hunton's brigade joins Pickett in the works.",
       unit: { id: 'c_hunton', side: 'confederate', type: 'infantry', name: "Hunton's Virginians", leader: 'Brig. Gen. Eppa Hunton', x: 13, y: 5, hp: 86, order: { kind: 'defend', x: 13, y: 5, radius: 1 } },
     },
   },

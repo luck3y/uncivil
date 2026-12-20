@@ -367,6 +367,39 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 2, y: 8 } }),
   ],
 
+  'cedar-creek-1864': [
+    army('Army of the Shenandoah', 'Wright', '', [
+      corps('VI Corps', 'Ricketts', 'u_tompkins', [
+        div('1st Division', 'Wheaton', 'u_penrose u_hamblin u_edwards'),
+        div('2nd Division', 'Getty', 'u_warner u_lagrant u_bidwell'),
+        div('3rd Division', 'Keifer', 'u_ball u_emerson'),
+      ], { next: { event: 'glory_enough', leader: 'Getty' } }),
+      corps('XIX Corps', 'Emory', 'u_bradbury', [
+        div('1st Division', 'McMillan', 'u_davis u_thomas u_currie'),
+        div('2nd Division', 'Grover', 'u_birge u_molineux u_macauley u_shunk'),
+      ]),
+      corps('VIII Corps', 'Crook', 'u_dupont u_rallied', [
+        div('1st Division', 'Thoburn', 'u_wildes u_harris'),
+        div('2nd Division', 'Hayes', 'u_devol u_coates'),
+        div('Provisional Division', 'Kitching', 'u_kitching'),
+      ]),
+      corps('Cavalry Corps', 'Torbert', 'u_spera', [
+        div('1st Division', 'Merritt', 'u_kidd u_devin u_lowell'),
+        div('3rd Division', 'Custer', 'u_pennington u_wells'),
+      ]),
+    ], { next: { event: 'sheridans_ride', leader: 'Sheridan', at: { x: 15, y: 1 } } }),
+    army('Army of the Valley', 'Early', 'c_carter c_nelson', [
+      corps("Gordon's column", 'Gordon', 'c_payne', [
+        div("Gordon's Division", 'Evans', 'c_evans c_peck c_terry'),
+        div("Ramseur's Division", 'Ramseur', 'c_battle c_grimes c_cook c_cox', { next: { event: 'ramseur_stands', leader: 'Grimes' } }),
+        div("Pegram's Division", 'Pegram', 'c_hoffman c_rjohnston c_wtdavis'),
+      ]),
+      div("Kershaw's Division", 'Kershaw', 'c_simms c_goggin c_moody c_sanders'),
+      div("Wharton's Division", 'Wharton', 'c_wharton c_smitht c_read'),
+      div('Cavalry Division', 'Rosser', 'c_wickham c_funsten'),
+    ], { at: { x: 4, y: 13 } }),
+  ],
+
   'five-forks-1865': [
     army('Army of the Shenandoah', 'Sheridan', '', [
       corps('V Corps', 'Warren', '', [

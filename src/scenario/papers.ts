@@ -287,6 +287,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'atlanta-confederate', caption: 'General John Bell Hood. Wartime photograph.' },
     },
   },
+  'cedar-creek-1864': {
+    place: 'Middletown, Virginia',
+    wikipedia: wiki('Battle_of_Cedar_Creek'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: "SHERIDAN'S RIDE!",
+        deck: 'An army beaten at breakfast wins by supper.',
+        text: "At dawn the enemy came out of the fog and chased our men from their beds. By ten o'clock two corps had been driven from the field, and the road to Winchester was full of men who said that all was lost.\n\nThen General Sheridan came up that road, on a black horse white with foam. They turned around and followed him. Tonight the army is back in its old camps, and General Early's army is nowhere to be found.",
+      },
+      confederate: {
+        headline: 'EARLY SURPRISES SHERIDAN!',
+        deck: 'Seven divisions driven from their tents before breakfast.',
+        text: "They said that this army was finished. It walked all night along a mountain path, waded a cold river, and at five in the morning it was in the enemy's camps. Many of them ran without their shoes.\n\nGeneral Sheridan came back from Washington in time to see the end of it. Our men have had coffee, real coffee, for the first time in months. The Valley is ours again, and Washington is not far.",
+      },
+    },
+    history: {
+      headline: 'DEFEAT AT TEN, VICTORY AT FIVE',
+      deck: 'The last great battle in the Shenandoah Valley.',
+      text: "Early's surprise was complete, and his men took 1,300 prisoners and 24 guns. But the Sixth Corps made a stand by Middletown, and then the attack stopped. Many of Early's hungry men were eating in the captured camps. He and Gordon argued about that halt for the rest of their lives.\n\nSheridan galloped in at half past ten, put the army back in line, and attacked at four. Custer's cavalry got around the flank, and the Confederate army ran. Early's little army never fought a great battle again.",
+      losses: 'Killed, wounded and missing: Union about 5,700, Confederate about 2,900.',
+    },
+    pictures: {
+      union: { file: 'cedarcreek-union', caption: "Sheridan rallies his men. Drawn by Alfred Waud, 1864." },
+      confederate: { file: 'cedarcreek-confederate', caption: 'General Jubal Early. Wartime photograph.' },
+    },
+  },
   'five-forks-1865': {
     place: 'Dinwiddie County, Virginia',
     wikipedia: wiki('Battle_of_Five_Forks'),

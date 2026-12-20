@@ -81,6 +81,9 @@ const LOOKS: Record<string, Look> = {
   logan: { face: 'round', hair: BLACK_HAIR, style: 'wavy', moustache: 'droop', hat: 'slouch', brow: 'stern' },
   dodge: { face: 'gaunt', hair: BROWN, style: 'short', beard: 'short', moustache: 'thick', hat: 'kepi', brow: 'stern' },
   leggett: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
+  wright: { face: 'round', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'calm' },
+  emory: { face: 'gaunt', hair: GREY, style: 'receding', beard: 'sideburns', moustache: 'thick', brow: 'stern', lined: true },
+  hayes: { face: 'round', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'calm' },
   // Confederate
   beauregard: { hair: BLACK_HAIR, beard: 'goatee', moustache: 'curled', hat: 'kepi', brow: 'calm' },
   johnston: { hair: GREY, style: 'bald', beard: 'goatee', moustache: 'thick', brow: 'calm', lined: true },
@@ -110,6 +113,7 @@ const LOOKS: Record<string, Look> = {
   armistead: { face: 'gaunt', hair: GREY, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm', lined: true },
   fitzlee: { face: 'round', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', hat: 'plumed', brow: 'calm' },
   gordon: { face: 'gaunt', hair: BLACK_HAIR, style: 'wavy', beard: 'goatee', moustache: 'thick', brow: 'stern' },
+  ramseur: { face: 'gaunt', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
   cheatham: { face: 'round', hair: DARK, style: 'receding', moustache: 'droop', brow: 'stern' },
   wheeler: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'calm' },
   pegram: { face: 'oval', hair: DARK, style: 'short', brow: 'calm', glasses: true },

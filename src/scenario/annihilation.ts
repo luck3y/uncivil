@@ -18,6 +18,7 @@ const HANDICAP: Record<string, Partial<Record<Side, number>>> = {
   'chattanooga-1863': { confederate: 0.97 },
   'wilderness-1864': { confederate: 0.81 },
   'atlanta-1864': { union: 0.91 },
+  'cedar-creek-1864': { union: 0.89 },
   'five-forks-1865': { union: 0.94 },
 };
 

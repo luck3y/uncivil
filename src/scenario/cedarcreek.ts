@@ -1,0 +1,312 @@
+// Battle of Cedar Creek, October 19, 1864
+//
+// One tile is very roughly 400 yards; one unit is a brigade or a group of guns.
+// North is up. The Valley Pike climbs from Strasburg in the lower left corner,
+// over Cedar Creek and through Middletown, toward Winchester in the north. The
+// Union camps lie between the creek and the town. Early's army crosses the river in
+// the dark and attacks them from the south, at five in the morning.
+//
+// The Confederates have to drive the Union army off the Pike north of Middletown
+// before it can recover. "Sheridan's line" is where he rallied it that afternoon.
+//
+// Dialog is dramatized, with several lines adapted from what people remembered.
+//
+// Map legend:  .=fields  ==Valley Pike  f=woods  h=hill  ~=creek or river  F=ford
+//              B=bridge  s=earthworks  o=house  t=Middletown  *=Sheridan's line
+
+import type { GameState, Scenario, Side } from '../engine/types';
+import { CEDAR_CREEK_HISTORY } from './cedarcreekHistory';
+
+const unit = (s: GameState, id: string) => s.units.find((u) => u.id === id);
+const side = (s: GameState, sd: Side) => s.units.filter((u) => u.side === sd);
+const left = (s: GameState, sd: Side) => side(s, sd).reduce((a, u) => a + u.hp, 0) / s.fielded[sd];
+
+export const CEDAR_CREEK: Scenario = {
+  id: 'cedar-creek-1864',
+  title: 'Cedar Creek',
+  date: 'October 19, 1864',
+  blurb:
+    "In the Shenandoah Valley, a Union army is asleep in its tents, and its commander is away. Jubal Early's men have crept along " +
+    'a mountain in single file to reach it. The morning will be theirs. But Philip Sheridan is only twelve miles away, and he has a fast horse.',
+  history: CEDAR_CREEK_HISTORY,
+  terrainNames: { river: 'Creek and river', lane: 'Earthworks', road: 'Valley Pike', town: 'Middletown' },
+  width: 22,
+  height: 15,
+  map: [
+    'f..~.f.f..f..f..=.f..f',
+    '.f.~..f..f....f==..f..',
+    'f..~f...f....f.*.f...f',
+    '.f.~~..f..f...==..f...',
+    'f...~f..f...h.=.o..f.f',
+    '.ff.F..f..fh.tt..f..f.',
+    'f...~~.f.f..=tt.f...f.',
+    '.f.f.~..o..==..f..f...',
+    '..f..~.f..==..f..f..f.',
+    'f.f..~~s.==...f.f...ff',
+    '.f.f..~s==..s..f..f..f',
+    '..f..=B==.s..f..f..f..',
+    'f..===~~.s.f..f..f..f.',
+    '.===f..F..f..f.f..f..f',
+    '==.f...~~~~~~F~~~~~~~~',
+  ],
+  labels: [
+    { text: 'Cedar Creek', aka: ['the creek'], x: 3, y: 1 },
+    { text: "Cupp's Ford", x: 4, y: 5 },
+    { text: 'Valley Pike', aka: ['the Pike', 'the pike'], x: 17.3, y: 0 },
+    { text: "Sheridan's line", x: 15, y: 2 },
+    { text: 'Cemetery Hill', aka: ['the cemetery'], x: 11.5, y: 4 },
+    { text: 'Middletown', aka: ['the town'], x: 14, y: 6 },
+    { text: 'Belle Grove', x: 8, y: 7 },
+    { text: 'Cedar Creek bridge', aka: ['the bridge'], x: 6, y: 11 },
+    { text: "Bowman's Mill Ford", x: 7, y: 13 },
+    { text: "Bowman's Ford", x: 13, y: 14 },
+    { text: 'Shenandoah River', aka: ['the river'], x: 18, y: 14 },
+    { text: 'to Strasburg', x: 1.2, y: 14 },
+  ],
+  firstSide: 'confederate',
+  turnLimit: 16,
+  turnLimitWinner: 'union',
+  routThreshold: { union: 0.2, confederate: 0.12 },
+  objectives: [{ id: 'line', name: "Sheridan's line", x: 15, y: 2, owner: 'union', capturedBy: 'confederate' }],
+
+  units: [
+    // ---- Union: Crook's men, asleep in their camps ----
+    { id: 'u_wildes', side: 'union', type: 'infantry', name: "Thoburn's 1st Brigade (Wildes)", leader: 'Lt. Col. Thomas Wildes', x: 9, y: 12, hp: 70, order: { kind: 'defend', x: 12, y: 4, radius: 1, untilTurn: 10 } },
+    { id: 'u_harris', side: 'union', type: 'infantry', name: "Thoburn's 3rd Brigade (Harris)", leader: 'Col. Thomas Harris', x: 10, y: 11, hp: 59, order: { kind: 'defend', x: 13, y: 3, radius: 1, untilTurn: 10 } },
+    { id: 'u_devol', side: 'union', type: 'infantry', name: "Hayes's 1st Brigade (Devol)", leader: 'Col. Hiram Devol', x: 12, y: 10, hp: 70, order: { kind: 'defend', x: 13, y: 4, radius: 1, untilTurn: 10 } },
+    { id: 'u_coates', side: 'union', type: 'infantry', name: "Hayes's 2nd Brigade (Coates)", leader: 'Lt. Col. Benjamin Coates', x: 11, y: 10, hp: 59, order: { kind: 'defend', x: 12, y: 3, radius: 1, untilTurn: 10 } },
+    { id: 'u_kitching', side: 'union', type: 'infantry', name: "Kitching's Division", leader: 'Col. J. Howard Kitching', x: 13, y: 8, hp: 59, order: { kind: 'defend', x: 14, y: 5, radius: 1, untilTurn: 10 } },
+    { id: 'u_dupont', side: 'union', type: 'artillery', name: "Crook's Guns (du Pont)", leader: 'Capt. Henry du Pont', x: 9, y: 11, hp: 89, order: { kind: 'defend', x: 10, y: 9, radius: 2 } },
+    // ---- Union: Emory's Nineteenth Corps ----
+    { id: 'u_davis', side: 'union', type: 'infantry', name: "McMillan's 1st Brigade (Davis)", leader: 'Col. Edwin Davis', x: 7, y: 9, hp: 99, order: { kind: 'defend', x: 8, y: 6, radius: 1, untilTurn: 10 } },
+    { id: 'u_thomas', side: 'union', type: 'infantry', name: 'Vermonters and others (Thomas)', leader: 'Col. Stephen Thomas', x: 8, y: 9, hp: 99, order: { kind: 'defend', x: 9, y: 6, radius: 1, untilTurn: 10 } },
+    { id: 'u_birge', side: 'union', type: 'infantry', name: "Grover's 1st Brigade (Birge)", leader: 'Brig. Gen. Henry Birge', x: 7, y: 10, hp: 99, order: { kind: 'defend', x: 8, y: 5, radius: 1, untilTurn: 10 } },
+    { id: 'u_molineux', side: 'union', type: 'infantry', name: "Grover's 2nd Brigade (Molineux)", leader: 'Col. Edward Molineux', x: 7, y: 11, hp: 99, order: { kind: 'defend', x: 9, y: 5, radius: 1, untilTurn: 10 } },
+    { id: 'u_macauley', side: 'union', type: 'infantry', name: "Grover's 3rd Brigade (Macauley)", leader: 'Col. Daniel Macauley', x: 8, y: 8, hp: 99, order: { kind: 'defend', x: 10, y: 5, radius: 1, untilTurn: 10 } },
+    { id: 'u_shunk', side: 'union', type: 'infantry', name: "Grover's 4th Brigade (Shunk)", leader: 'Col. David Shunk', x: 9, y: 8, hp: 99, order: { kind: 'defend', x: 11, y: 4, radius: 1, untilTurn: 10 } },
+    { id: 'u_bradbury', side: 'union', type: 'artillery', name: 'Nineteenth Corps Guns', leader: 'Maj. Albert Bradbury', x: 8, y: 10, hp: 99, order: { kind: 'defend', x: 9, y: 7, radius: 2 } },
+    // ---- Union: the Sixth Corps ----
+    { id: 'u_ball', side: 'union', type: 'infantry', name: "Keifer's 2nd Brigade (Ball)", leader: 'Col. William Ball', x: 7, y: 7, hp: 99, order: { kind: 'defend', x: 9, y: 3, radius: 2, untilTurn: 10 } },
+    { id: 'u_emerson', side: 'union', type: 'infantry', name: "Keifer's 1st Brigade (Emerson)", leader: 'Col. William Emerson', x: 7, y: 6, hp: 99, order: { kind: 'defend', x: 13, y: 3, radius: 1, untilTurn: 10 } },
+    { id: 'u_penrose', side: 'union', type: 'infantry', name: 'New Jersey Brigade (Penrose)', leader: 'Col. William Penrose', x: 9, y: 6, hp: 99, order: { kind: 'defend', x: 10, y: 4, radius: 2, untilTurn: 10 } },
+    { id: 'u_hamblin', side: 'union', type: 'infantry', name: "Wheaton's 2nd Brigade (Hamblin)", leader: 'Col. Joseph Hamblin', x: 9, y: 5, hp: 99, order: { kind: 'defend', x: 14, y: 4, radius: 1, untilTurn: 10 } },
+    { id: 'u_warner', side: 'union', type: 'infantry', name: "Getty's 1st Brigade (Warner)", leader: 'Col. James Warner', x: 11, y: 5, hp: 99, order: { kind: 'defend', x: 12, y: 4, radius: 1, untilTurn: 10 } },
+    { id: 'u_lagrant', side: 'union', type: 'infantry', name: 'Vermont Brigade', leader: 'Brig. Gen. Lewis Grant', x: 11, y: 4, hp: 99, order: { kind: 'defend', x: 11, y: 5, radius: 1, untilTurn: 10 } },
+    { id: 'u_bidwell', side: 'union', type: 'infantry', name: "Getty's 3rd Brigade (Bidwell)", leader: 'Brig. Gen. Daniel Bidwell', x: 12, y: 5, hp: 99, order: { kind: 'defend', x: 15, y: 3, radius: 1, untilTurn: 10 } },
+    { id: 'u_tompkins', side: 'union', type: 'artillery', name: 'Sixth Corps Guns', leader: 'Col. Charles Tompkins', x: 10, y: 5, hp: 99, order: { kind: 'defend', x: 14, y: 1, radius: 1, untilTurn: 10 } },
+    // ---- Union: Torbert's cavalry ----
+    { id: 'u_kidd', side: 'union', type: 'cavalry', name: 'Michigan Brigade (Kidd)', leader: 'Col. James Kidd', x: 8, y: 3, hp: 79, order: { kind: 'defend', x: 15, y: 2, radius: 0, untilTurn: 10 } },
+    { id: 'u_devin', side: 'union', type: 'cavalry', name: "Merritt's 2nd Brigade (Devin)", leader: 'Col. Thomas Devin', x: 9, y: 3, hp: 79, order: { kind: 'defend', x: 16, y: 3, radius: 1, untilTurn: 10 } },
+    { id: 'u_lowell', side: 'union', type: 'cavalry', name: 'Reserve Brigade (Lowell)', leader: 'Col. Charles Russell Lowell', x: 10, y: 3, hp: 79, order: { kind: 'defend', x: 14, y: 3, radius: 1, untilTurn: 10 } },
+    { id: 'u_pennington', side: 'union', type: 'cavalry', name: "Custer's 1st Brigade (Pennington)", leader: 'Col. Alexander Pennington', x: 6, y: 3, hp: 79, order: { kind: 'defend', x: 7, y: 3, radius: 2, untilTurn: 10 } },
+    { id: 'u_wells', side: 'union', type: 'cavalry', name: "Custer's 2nd Brigade (Wells)", leader: 'Col. William Wells', x: 6, y: 2, hp: 79, order: { kind: 'defend', x: 8, y: 2, radius: 2, untilTurn: 10 } },
+
+    // ---- Confederate: Gordon's column, on the Union side of the river already ----
+    { id: 'c_evans', side: 'confederate', type: 'infantry', name: "Evans's Georgians", leader: 'Brig. Gen. Clement Evans', x: 13, y: 12 },
+    { id: 'c_peck', side: 'confederate', type: 'infantry', name: 'Louisiana Brigade (Peck)', leader: 'Col. William Peck', x: 12, y: 12 },
+    { id: 'c_terry', side: 'confederate', type: 'infantry', name: "Terry's Virginians", leader: 'Brig. Gen. William Terry', x: 14, y: 12 },
+    { id: 'c_battle', side: 'confederate', type: 'infantry', name: "Battle's Alabamians", leader: 'Brig. Gen. Cullen Battle', x: 14, y: 11 },
+    { id: 'c_grimes', side: 'confederate', type: 'infantry', name: "Grimes's North Carolinians", leader: 'Brig. Gen. Bryan Grimes', x: 15, y: 11 },
+    { id: 'c_cook', side: 'confederate', type: 'infantry', name: "Cook's Georgians", leader: 'Brig. Gen. Philip Cook', x: 15, y: 12 },
+    { id: 'c_cox', side: 'confederate', type: 'infantry', name: "Cox's North Carolinians", leader: 'Brig. Gen. William Cox', x: 16, y: 12 },
+    { id: 'c_hoffman', side: 'confederate', type: 'infantry', name: "Pegram's Virginians (Hoffman)", leader: 'Col. John Hoffman', x: 13, y: 13, hp: 80 },
+    { id: 'c_rjohnston', side: 'confederate', type: 'infantry', name: "Johnston's North Carolinians", leader: 'Brig. Gen. Robert D. Johnston', x: 14, y: 13, hp: 80 },
+    { id: 'c_wtdavis', side: 'confederate', type: 'infantry', name: "Godwin's Brigade (Davis)", leader: 'Lt. Col. William T. Davis', x: 16, y: 13 },
+    { id: 'c_payne', side: 'confederate', type: 'cavalry', name: "Payne's Cavalry", leader: 'Col. William Payne', x: 18, y: 12, hp: 60, order: { kind: 'defend', x: 17, y: 6, radius: 3 } },
+    // ---- Confederate: Kershaw's division, at the ford ----
+    { id: 'c_simms', side: 'confederate', type: 'infantry', name: "Bryan's Georgians (Simms)", leader: 'Col. James Simms', x: 6, y: 13 },
+    { id: 'c_goggin', side: 'confederate', type: 'infantry', name: "Conner's South Carolinians (Goggin)", leader: 'Maj. James Goggin', x: 5, y: 13 },
+    { id: 'c_moody', side: 'confederate', type: 'infantry', name: "Humphreys's Mississippians (Moody)", leader: 'Col. Daniel Moody', x: 6, y: 14, hp: 80 },
+    { id: 'c_sanders', side: 'confederate', type: 'infantry', name: "Wofford's Georgians (Sanders)", leader: 'Col. Christopher Sanders', x: 5, y: 14, hp: 80 },
+    // ---- Confederate: Wharton's division, the guns and Rosser ----
+    { id: 'c_wharton', side: 'confederate', type: 'infantry', name: "Wharton's Virginians", leader: 'Brig. Gen. Gabriel Wharton', x: 2, y: 13, hp: 80 },
+    { id: 'c_smitht', side: 'confederate', type: 'infantry', name: "Smith's Virginians", leader: 'Col. Thomas Smith', x: 1, y: 13, hp: 80 },
+    { id: 'c_carter', side: 'confederate', type: 'artillery', name: "Carter's Guns", leader: 'Col. Thomas Carter', x: 4, y: 12 },
+    { id: 'c_nelson', side: 'confederate', type: 'artillery', name: "Nelson's Guns", leader: 'Lt. Col. William Nelson', x: 3, y: 12 },
+    { id: 'c_wickham', side: 'confederate', type: 'cavalry', name: "Wickham's Virginia Cavalry", leader: 'Brig. Gen. Thomas Rosser', x: 2, y: 4, hp: 80, order: { kind: 'defend', x: 3, y: 5, radius: 3 } },
+    { id: 'c_funsten', side: 'confederate', type: 'cavalry', name: 'Laurel Brigade (Funsten)', leader: 'Col. Oliver Funsten', x: 2, y: 5, hp: 80, order: { kind: 'defend', x: 3, y: 5, radius: 3 } },
+  ],
+
+  reinforcements: [
+    {
+      turn: 8, side: 'union',
+      units: [
+        { id: 'u_currie', side: 'union', type: 'infantry', name: "McMillan's 3rd Brigade (Currie)", leader: 'Col. Leonard Currie', x: 16, y: 0, hp: 89, order: { kind: 'defend', x: 15, y: 2, radius: 0, untilTurn: 11 } },
+        { id: 'u_rallied', side: 'union', type: 'infantry', name: 'Stragglers Who Turned Back', leader: 'Brig. Gen. George Crook', x: 15, y: 0, hp: 79, order: { kind: 'defend', x: 14, y: 2, radius: 1, untilTurn: 11 } },
+        { id: 'u_spera', side: 'union', type: 'cavalry', name: "Sheridan's Escort (Spera)", leader: 'Maj. Weidner Spera', x: 17, y: 0, hp: 70, order: { kind: 'defend', x: 16, y: 2, radius: 1, untilTurn: 11 } },
+      ],
+    },
+  ],
+
+  characters: [
+    { id: 'sheridan', name: 'Philip Sheridan', title: 'Maj. Gen., Army of the Shenandoah', side: 'union', at: { x: 16, y: -3 } },
+    { id: 'wright', name: 'Horatio Wright', title: 'Maj. Gen., in command while Sheridan is away', side: 'union', units: ['u_ball', 'u_emerson', 'u_penrose', 'u_hamblin', 'u_tompkins'] },
+    { id: 'emory', name: 'William Emory', title: 'Brig. Gen., Nineteenth Corps', side: 'union', units: ['u_davis', 'u_thomas', 'u_birge', 'u_molineux', 'u_macauley', 'u_shunk', 'u_bradbury', 'u_currie'] },
+    { id: 'hayes', name: 'Rutherford B. Hayes', title: "Col., Crook's command", side: 'union', units: ['u_devol', 'u_coates'] },
+    { id: 'getty', name: 'George W. Getty', title: 'Brig. Gen., Sixth Corps', side: 'union', units: ['u_warner', 'u_lagrant', 'u_bidwell'] },
+    { id: 'custer', name: 'George A. Custer', title: 'Brig. Gen., cavalry division', side: 'union', units: ['u_pennington', 'u_wells'] },
+    { id: 'early', name: 'Jubal Early', title: 'Lt. Gen., Army of the Valley', side: 'confederate', units: ['c_wharton', 'c_smitht', 'c_carter', 'c_nelson'] },
+    { id: 'gordon', name: 'John B. Gordon', title: 'Maj. Gen., commanding the flank march', side: 'confederate', units: ['c_evans', 'c_peck', 'c_terry'] },
+    { id: 'ramseur', name: 'Stephen Ramseur', title: 'Maj. Gen., infantry division', side: 'confederate', units: ['c_battle', 'c_grimes', 'c_cook', 'c_cox'] },
+    { id: 'narrator', name: 'October 1864', title: '', side: 'neutral' },
+  ],
+
+  briefing: {
+    union: [
+      "Sheridan's army is camped around Belle Grove, and he is on his way back from Washington. It is five in the morning, and foggy.",
+      "Crook's camps in the south are about to be overrun. Do not try to save them. Win time.",
+      "The Sixth Corps is your best. The hill by Middletown's cemetery is a good place to stand.",
+      'Sheridan arrives on turn 8 with men who had run away. Then it is your turn to attack.',
+      "VICTORY: Hold Sheridan's line on the Pike for 16 turns, or break the Confederate army (reduce it below 12% strength).",
+      "DEFEAT: Lose Sheridan's line, or fall below 20% strength.",
+    ],
+    confederate: [
+      "You command Jubal Early's army: half the size of Sheridan's, hungry, and where nobody expects it.",
+      "Gordon and Kershaw stand right beside the sleeping camps. Hit hard, and do not stop.",
+      "Get through Middletown and up the Pike before Sheridan comes back on turn 8. After that, time is against you.",
+      "VICTORY: Capture Sheridan's line on the Pike with infantry (it takes two or more turns), or break the Union army (reduce it below 20% strength).",
+      'DEFEAT: Fail to win within 16 turns, or fall below 12% strength.',
+    ],
+  },
+
+  events: [
+    {
+      id: 'intro',
+      trigger: 'start',
+      when: () => true,
+      lines: [
+        { speaker: 'narrator', text: 'All night, three divisions have walked along the foot of the mountain in single file. Canteens were left behind, as they rattle. The river was cold and waist-deep.' },
+        { speaker: 'ramseur', text: 'I heard last night that I am a father. The message did not say whether it is a girl or a boy.' },
+        { speaker: 'gordon', text: 'Then let us finish early, so that you can go home and find out. Forward!' },
+        { speaker: 'hayes', text: 'What is that noise? Get the men out of their tents!', to: '' },
+      ],
+    },
+    {
+      id: 'fog',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 2,
+      lines: [
+        { speaker: 'emory', text: "Half of Crook's men are running through my camp, and I cannot see a thing in this fog." },
+        { speaker: 'wright', text: 'Somebody has to hold them while we turn the line around. Send whoever is still in order.' },
+        { speaker: 'emory', text: 'Then I am sending them to their deaths. Thomas, take your brigade across the Pike.' },
+      ],
+    },
+    {
+      id: 'sheridan_hears',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 4,
+      lines: [
+        { speaker: 'narrator', text: "In Winchester, an officer wakes Sheridan: there are guns in the south. It will be Grover, making a patrol, he says. He cannot go back to sleep." },
+        { speaker: 'sheridan', text: 'It is getting louder too fast. They are coming toward us. Saddle Rienzi.', to: '' },
+      ],
+    },
+    {
+      id: 'glory_enough',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 5,
+      lines: [
+        { speaker: 'early', text: 'Well, Gordon, this is glory enough for one day!' },
+        { speaker: 'gordon', text: 'It is very well so far, General. But there is one more blow to strike, and then nothing will be left of them.' },
+        { speaker: 'early', text: 'No use in that. They will all go directly.' },
+        { speaker: 'gordon', text: 'That is the Sixth Corps, sir. It will not go unless we drive it.', places: ['Cemetery Hill'] },
+      ],
+    },
+    {
+      id: 'getty_stands',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 6 && !!(unit(s, 'u_warner') || unit(s, 'u_lagrant') || unit(s, 'u_bidwell')),
+      lines: [
+        { speaker: 'getty', text: 'Lie down behind the stones, and wait until they are thirty yards away.', to: '' },
+        { speaker: 'wright', text: 'You are the only division south of the town that is still in line.' },
+      ],
+    },
+    {
+      id: 'sheridans_ride',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 8,
+      lines: [
+        { speaker: 'narrator', text: 'Along the Pike, men sit and boil their coffee. They look up. A small man on a huge black horse comes by at a gallop, waving his hat.' },
+        { speaker: 'sheridan', text: 'Turn back! Face the other way, boys! We will be back in our camps tonight!', to: '' },
+        { speaker: 'narrator', text: 'They cheer him. "Do not cheer me!" he shouts. "Fight!" And they kick over the coffee pots and follow him.' },
+      ],
+    },
+    {
+      id: 'fatal_halt',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 8,
+      lines: [
+        { speaker: 'early', text: 'Where are my men? Half of every company is missing.', to: 'gordon' },
+        { speaker: 'gordon', text: 'In the enemy camps. They have not had a real breakfast since August.' },
+        { speaker: 'narrator', text: 'Gordon blamed the halt, and Early blamed the plundering. They were still writing angry letters about it thirty years later.' },
+      ],
+    },
+    {
+      id: 'counterattack',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 11,
+      lines: [
+        { speaker: 'sheridan', text: 'Longstreet is not coming. It was a trick. The whole line will go forward now.', from: { x: 15, y: 1 }, to: 'custer' },
+        { speaker: 'custer', text: 'Let me ride around their left, sir, and get to the bridge before they do!', to: 'sheridan' },
+      ],
+    },
+    {
+      id: 'ramseur_stands',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 13 && !!(unit(s, 'c_battle') || unit(s, 'c_grimes') || unit(s, 'c_cook') || unit(s, 'c_cox')),
+      lines: [
+        { speaker: 'ramseur', text: 'We can hold this wall until dark. Who will stay with me?', to: '' },
+        { speaker: 'narrator', text: 'Ramseur has a flower on his coat for the baby. He is shot through both lungs. That night, at Belle Grove, his old West Point friends from the Union army sit with him. It was a girl.' },
+      ],
+    },
+    {
+      id: 'line_taken',
+      trigger: 'afterAction',
+      when: (_s, ctx) => ctx?.kind === 'capture',
+      lines: [
+        { speaker: 'gordon', text: 'We have the Pike. There is nothing between us and Winchester!' },
+        { speaker: 'wright', text: 'Then the army is finished, and so is the campaign.', to: '' },
+      ],
+    },
+    {
+      id: 'union_wavering',
+      trigger: 'afterAction',
+      when: (s) => s.turn > 2 && left(s, 'union') < 0.6,
+      lines: [
+        { speaker: 'emory', text: 'My men are covering the retreat now. That is all that they can do.' },
+        { speaker: 'wright', text: 'It is all that I ask. Sheridan will be here.' },
+      ],
+    },
+    {
+      id: 'confed_wavering',
+      trigger: 'afterAction',
+      when: (s) => s.turn > 3 && left(s, 'confederate') < 0.5,
+      lines: [
+        { speaker: 'gordon', text: 'There is a gap in my line, and the cavalry is around our left.' },
+        { speaker: 'early', text: 'Then close it! If we run now, we will not stop before Richmond.' },
+      ],
+    },
+  ],
+
+  edge: {
+    union: {
+      text: "Because you won at Atlanta, Lincoln's friends have stopped despairing, and Grant sends Sheridan all that he asks for: Edwards's brigade is in camp with the Sixth Corps.",
+      unit: { id: 'u_edwards', side: 'union', type: 'infantry', name: "Wheaton's 3rd Brigade (Edwards)", leader: 'Col. Oliver Edwards', x: 10, y: 4, hp: 80, order: { kind: 'defend', x: 11, y: 4, radius: 1, untilTurn: 10 } },
+    },
+    confederate: {
+      text: "Because Hood won at Atlanta, the North is losing heart, and Lee dares to send Early some more men: Echols's brigade marches with Wharton.",
+      unit: { id: 'c_read', side: 'confederate', type: 'infantry', name: "Echols's Virginians (Read)", leader: 'Capt. Edmund Read', x: 2, y: 12, hp: 80 },
+    },
+  },
+
+  outro: {
+    union: [
+      { speaker: 'custer', text: 'Every gun back, and all of theirs! It is the best day of my life.' },
+      { speaker: 'sheridan', text: 'I told them that they would sleep in their own camps tonight.' },
+      { speaker: 'narrator', text: 'Three weeks later, Lincoln won the election. There was a poem about the ride, and Sheridan gave his horse a new name: Winchester.' },
+    ],
+    confederate: [
+      { speaker: 'gordon', text: 'They had twice our numbers, and we have chased them out of the Valley!' },
+      { speaker: 'early', text: 'A month ago they chased us. Now get those men out of the sutlers\' wagons.' },
+    ],
+  },
+};

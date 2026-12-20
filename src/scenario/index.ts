@@ -5,6 +5,7 @@ import type { Scenario, Side } from '../engine/types';
 import { ANTIETAM } from './antietam';
 import { ATLANTA } from './atlanta';
 import { BULL_RUN } from './bullrun';
+import { CEDAR_CREEK } from './cedarcreek';
 import { CHANCELLORSVILLE } from './chancellorsville';
 import { CHATTANOOGA } from './chattanooga';
 import { CHICKAMAUGA } from './chickamauga';
@@ -17,7 +18,7 @@ import { WILDERNESS } from './wilderness';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, CHANCELLORSVILLE, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, CHANCELLORSVILLE, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -80,10 +81,16 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
     confederate:
       "Johnston has fallen back for a hundred miles, from the mountains to the edge of Atlanta. President Davis has had enough of it. He gives the army to John Bell Hood, who lost the use of an arm at Gettysburg and a leg at Chickamauga, and who has never liked to wait. Hold Atlanta until November, and Lincoln may lose the election, and the North its will to fight.",
   },
+  [CEDAR_CREEK.id]: {
+    union:
+      "The Shenandoah Valley feeds Lee's army, and three times it has been the road to the North. Grant has sent Phil Sheridan to end that. Sheridan has beaten Jubal Early twice in September, and burned the barns and the harvest behind him. Now he thinks the work is done, and has gone to Washington for a meeting. The election is three weeks away.",
+    confederate:
+      "In July, Jubal Early came so close to Washington that he could see the dome of the Capitol. Since then Sheridan has beaten him twice, and burned the Valley from end to end, so that there is nothing left to eat. Early can starve, or he can attack an army twice the size of his own. From the top of the mountain, John Gordon has looked down into its camps and counted the tents.",
+  },
   [FIVE_FORKS.id]: {
     union:
-      "Eight months have passed. Grant has fought Lee all the way to Petersburg, and lost more men than Lee had. Sherman has taken Atlanta and marched to the sea, Lincoln has been elected again, and slavery is being voted out of the Constitution. Lee is pinned in his trenches at Petersburg, starving, with one railroad left. Sheridan is sent to take it.",
+      "Five months have passed. Grant has fought Lee all the way to Petersburg, and lost more men than Lee had. Sherman has marched from Atlanta to the sea, Lincoln has been elected again, and slavery is being voted out of the Constitution. Lee is pinned in his trenches at Petersburg, starving, with one railroad left. Sheridan is sent to take it.",
     confederate:
-      "Eight months have passed. Atlanta is gone, and Savannah, and Charleston. For nine months Lee has held Petersburg with fewer men every week, barefoot and living on a handful of corn. One railroad is still open. Lose the crossroads at Five Forks, and it is cut, and Richmond is lost with it.",
+      "Five months have passed. The Valley is gone, and Atlanta, and Savannah, and Charleston. For nine months Lee has held Petersburg with fewer men every week, barefoot and living on a handful of corn. One railroad is still open. Lose the crossroads at Five Forks, and it is cut, and Richmond is lost with it.",
   },
 };
