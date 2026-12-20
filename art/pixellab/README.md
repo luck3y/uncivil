@@ -59,5 +59,8 @@ A. P. Hill, Breckinridge, Cleburne, Gordon; Pickett, Ewell, Buckner, Forrest.
 `portraits-3-sheet.png` has 16 more: Howard, Wright, Warren, McPherson; Logan, Custer, McClernand, Garfield;
 Polk, Early, Pemberton, McCulloch; Joseph E. Johnston, Pillow, Price, Stuart.
 
+`portraits-4-sheet.png` has 16 more: McCook, Sickles, Lew Wallace, Sigel; Lyon, Sumner, Meagher, Chamberlain;
+Albert Sidney Johnston, Richard H. Anderson, A. P. Stewart, Fitzhugh Lee; Loring, Stephen D. Lee, Floyd, Bowen.
+
 `build_terrain.py` cuts the map tiles in `src/assets/tiles/terrain.png` out of the ground, water, terrain, works and snow sheets and mends
 their edges. It needs Python with Pillow.
