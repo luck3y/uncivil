@@ -105,6 +105,54 @@ def confederate_victory():
     return pic
 
 
+def storm(pic, rows, seed):
+    """Heavy clouds: lumps with a lighter top edge, the nearer ones darker."""
+    rng = np.random.default_rng(seed)
+    for y, size, body, edge in rows:
+        lump = np.zeros((H, W), bool)
+        x = -10
+        while x < W + 10:
+            rx, ry = size * rng.uniform(.8, 1.5), size * rng.uniform(.35, .6)
+            lump |= ((XX - x) / rx) ** 2 + ((YY - y - rng.integers(-4, 5)) / ry) ** 2 < 1
+            x += int(size * rng.uniform(.5, 1.5))
+        lit = lump & ~np.roll(lump, 2, 0)
+        fade = np.clip((YY - y) / (size * .6), 0, 1) < BAYER[YY % 4, XX % 4] + .25
+        pic[lump & fade] = rgb(body)
+        pic[lit] = rgb(edge)
+
+
+def smoke(pic, x, base, height, color):
+    """A far column of smoke leaning with the wind."""
+    for y in range(base - height, base):
+        up = (base - y) / height
+        mid, half = x + up ** 1.6 * 26 + 2 * np.sin(y / 4), 2 + up * 8
+        d = np.abs(XX[y] - mid) / half
+        pic[y][(d < 1) & ((1 - d) * 1.6 * (1.15 - up) > BAYER[y % 4, XX[y] % 4])] = rgb(color)
+
+
+def rain(pic, count, color, seed):
+    rng = np.random.default_rng(seed)
+    for _ in range(count):
+        x, y, n = int(rng.integers(0, W + 20)), int(rng.integers(-6, H)), int(rng.integers(5, 11))
+        for i in range(n):
+            px, py = x - i // 2, y + i
+            if 0 <= px < W and 0 <= py < H:
+                pic[py, px] = (pic[py, px] * .55 + np.array(rgb(color)) * .45).astype(np.uint8)
+
+
+def defeat():
+    pic = bands(['#262d3a', '#323c4b', '#435061', '#586778', '#718090', '#8f9ba5', '#aab2b6'], 0, 88)
+    storm(pic, ((58, 16, '#5b6979', '#7d8a98'), (38, 22, '#455263', '#66758a'), (16, 28, '#313b4a', '#4c5a6c'), (0, 26, '#232a36', '#36414f')), 11)
+    smoke(pic, 168, 84, 44, '#3d4855')
+    smoke(pic, 246, 84, 30, '#46525f')
+    woods(pic, 86, 7, '#5f6d79', 3)
+    woods(pic, 89, 5, '#44505b', 8)
+    grass(pic, 88, ['#6d7474', '#5c625f', '#4c514c', '#3d413c', '#2f322f', '#252725'], 6, 1800)
+    mist(pic, ((87, 2, 4), (93, 2, 4), (100, 2, 3)), '#929ca1', 12)
+    rain(pic, 130, '#c3ced6', 5)
+    return pic
+
+
 def shadows(pic, scene, rows):
     """Darker ground just under the figures, so that they stand on it."""
     solid = np.array(scene)[..., 3] > 0
@@ -117,7 +165,7 @@ def shadows(pic, scene, rows):
 
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else 'src/assets/scenes'
-    for name, paint in (('union-victory', union_victory), ('confederate-victory', confederate_victory)):
+    for name, paint in (('union-victory', union_victory), ('confederate-victory', confederate_victory), ('defeat', defeat)):
         scene = Image.open(f'art/pixellab/scene-{name}.png').convert('RGBA')
         pic = paint()
         if name == 'confederate-victory':

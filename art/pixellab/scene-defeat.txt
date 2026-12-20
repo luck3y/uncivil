@@ -1,0 +1,9 @@
+Scene: defeat, for either side
+==============================
+
+Made with PixelLab. 344x192 pixels. The sky and the far fields are transparent; build_scenes.py paints a rainstorm there.
+Season: late autumn or winter, bare trees, no snow.
+
+A column of soldiers in very dark blue-gray coats, seen from behind, walks away down a muddy road in the rain. One has his
+arm around another. A covered wagon with a lit lantern on the right, an abandoned cannon under a bare tree on the left.
+No flags, no particular battle, and nobody by name.
