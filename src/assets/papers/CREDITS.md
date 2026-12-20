@@ -35,6 +35,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `gainesmill-union.jpg` | Alfred Waud, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:The_Count_of_Paris_carrying_orders_to_Gen._Fitz_John_Porter_during_the_Battle_of_Gaines_Mill.jpg>) |
 | `gettysburg-confederate.jpg` | Timothy H. O'Sullivan, July 1863; restored by Adam Cuerden | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Alfred_Waud_by_Timothy_H._O%27Sullivan.jpg>) |
 | `gettysburg-union.jpg` | Attributed to Mathew Brady, November 1863, National Archives | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Crowd_of_citizens,_soldiers,_and_etc._with_Lincoln_at_Gettysburg._-_NARA_-_529085_-crop.jpg>) |
+| `nashville-confederate.jpg` | George H. Ellsbury | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battle_of_Nashville_-_death_of_Col_Hill.jpg>) |
+| `nashville-union.jpg` | Howard Pyle, 1907 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Pyle-Battle-of-Nashville_Dec_1864.jpg>) |
 | `perryville-confederate.jpg` | Unknown photographer, 1860s | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Benjamin_F._Cheatham.jpg>) |
 | `perryville-union.jpg` | Unknown artist | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Starkweather%27s_brigade_at_Perryville.jpg>) |
 | `secondbullrun-confederate.jpg` | Nathaniel Routzahn, November 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Stonewall_Jackson_by_Routzahn,_1862.png>) |

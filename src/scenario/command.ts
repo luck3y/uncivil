@@ -715,6 +715,47 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 9, y: 15 } }),
   ],
 
+  'nashville-1864': [
+    army('the army at Nashville', 'Thomas', '', [
+      corps('IV Corps', 'T. Wood', 'u_goodspeed', [
+        div('1st Division', 'Kimball', 'u_kirby'),
+        div('2nd Division', 'Elliott', 'u_opdycke'),
+        div('3rd Division', 'Beatty', 'u_streight u_post u_knefler'),
+      ]),
+      corps('XXIII Corps', 'Schofield', '', [
+        div('2nd Division', 'Couch', 'u_cooper u_mehringer'),
+        div('3rd Division', 'Cox', 'u_doolittle u_stiles u_casement'),
+      ]),
+      corps('Detachment, Army of the Tennessee', 'A. J. Smith', 'u_reed', [
+        div('1st Division', 'McArthur', 'u_mcmillen u_hubbard u_hill'),
+        div('2nd Division', 'Garrard', 'u_gilbert'),
+      ]),
+      corps('District of the Etowah', 'Steedman', 'u_morgan u_thompson u_grosvenor'),
+      corps('Cavalry Corps', 'Wilson', '', [
+        div('1st Division', 'Croxton', 'u_croxton'),
+        div('5th Division', 'Hatch', 'u_coon u_stewart'),
+        div('7th Division', 'Knipe', 'u_hammond'),
+      ]),
+    ], { at: { x: 10, y: -1 } }),
+    army('Army of Tennessee', 'Hood', '', [
+      corps("Cheatham's Corps", 'Cheatham', 'c_hoxton', [
+        div("Cleburne's Division", 'J. A. Smith', 'c_houghton c_govan c_lowrey'),
+        div("Brown's Division", 'Lowrey', 'c_field c_watters'),
+        div("Bate's Division", 'Bate', 'c_tbsmith c_lash'),
+      ]),
+      corps("Lee's Corps", 'S. D. Lee', '', [
+        div("Johnson's Division", 'E. Johnson', 'c_deas c_manigault'),
+        div("Stevenson's Division", 'Stevenson', 'c_pettus'),
+        div("Clayton's Division", 'Clayton', 'c_stovall c_holtzclaw c_gibson'),
+      ]),
+      corps("Stewart's Corps", 'A. P. Stewart', 'c_tarrant c_lumsden', [
+        div("Loring's Division", 'Loring', 'c_featherston c_lowry'),
+        div("Walthall's Division", 'Walthall', 'c_shelley c_reynolds c_sears c_coleman c_flournoy'),
+      ]),
+      corps('Cavalry Corps', 'Forrest', '', [div("Chalmers's Division", 'Chalmers', 'c_rucker')], { at: 'away' }),
+    ], { at: { x: 12, y: 15 } }),
+  ],
+
   'five-forks-1865': [
     army('Army of the Shenandoah', 'Sheridan', '', [
       corps('V Corps', 'Warren', '', [

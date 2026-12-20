@@ -40,6 +40,8 @@ const FILES: Record<string, string> = {
   'gainesmill-union': new URL('../assets/papers/gainesmill-union.jpg', import.meta.url).href,
   'gettysburg-confederate': new URL('../assets/papers/gettysburg-confederate.jpg', import.meta.url).href,
   'gettysburg-union': new URL('../assets/papers/gettysburg-union.jpg', import.meta.url).href,
+  'nashville-confederate': new URL('../assets/papers/nashville-confederate.jpg', import.meta.url).href,
+  'nashville-union': new URL('../assets/papers/nashville-union.jpg', import.meta.url).href,
   'perryville-confederate': new URL('../assets/papers/perryville-confederate.jpg', import.meta.url).href,
   'perryville-union': new URL('../assets/papers/perryville-union.jpg', import.meta.url).href,
   'secondbullrun-confederate': new URL('../assets/papers/secondbullrun-confederate.jpg', import.meta.url).href,

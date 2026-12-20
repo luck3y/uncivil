@@ -107,7 +107,11 @@ const LOOKS: Record<string, Look> = {
   opdycke: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'goatee', moustache: 'thick', hat: 'kepi', brow: 'stern' },
   cox: { face: 'gaunt', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
   wilson: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'goatee', moustache: 'thick', hat: 'slouch', brow: 'calm' },
+  steedman: { face: 'round', hair: DARK, style: 'wavy', moustache: 'droop', hat: 'slouch', brow: 'stern' },
+  ajsmith: { face: 'oval', hair: GREY, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm', lined: true },
+  mcarthur: { face: 'round', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'stern' },
   // Confederate
+  sdlee: { face: 'oval', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
   apstewart: { face: 'oval', hair: GREY, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
   hoke: { face: 'oval', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
   beauregard: { hair: BLACK_HAIR, beard: 'goatee', moustache: 'curled', hat: 'kepi', brow: 'calm' },

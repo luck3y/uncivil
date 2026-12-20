@@ -17,6 +17,7 @@ import { FRANKLIN } from './franklin';
 import { FREDERICKSBURG } from './fredericksburg';
 import { GAINES_MILL } from './gainesmill';
 import { GETTYSBURG } from './gettysburg';
+import { NASHVILLE } from './nashville';
 import { PERRYVILLE } from './perryville';
 import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
@@ -29,7 +30,7 @@ import { WILDERNESS } from './wilderness';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CEDAR_CREEK, FRANKLIN, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -163,6 +164,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "Lincoln has been elected again, and Sherman has burned Atlanta behind him and marched off to the sea. Hood did not follow him. He has gone north into Tennessee with forty thousand men, to take Nashville back. Only Schofield's small army is in his way, and last night it barely slipped past him at Spring Hill. Now it has come to a river, and the bridges are not ready.",
     confederate:
       "Atlanta is gone, and Sherman has marched off to the sea. Hood has gone the other way, with forty thousand ragged men, home into Tennessee. If he can take Nashville, he can go on to the Ohio, or over the mountains to Lee. Last night the enemy was in a trap at Spring Hill, and somebody left it open. Hood does not mean to let that happen twice.",
+  },
+  [NASHVILLE.id]: {
+    union:
+      "Hood has followed Schofield to the edge of Nashville and dug in on the hills, within sight of the State Capitol. George Thomas has the larger army, and will not move until his cavalry has horses and the roads have no ice. Lincoln is worried, Grant is furious, and a new general is already on his way. Then the weather changes.",
+    confederate:
+      "What is left of Hood's army sits on the frozen hills in front of Nashville. It cannot storm the city, and it cannot go home without a victory. So it waits for Thomas to attack, as the enemy waited at Franklin. Half of the generals are gone, many of the men have no shoes, and Forrest has been sent away to Murfreesboro.",
   },
   [FIVE_FORKS.id]: {
     union:

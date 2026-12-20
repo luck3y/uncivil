@@ -611,6 +611,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'franklin-confederate', caption: "The battlefield from Hood's hill. From Battles and Leaders of the Civil War." },
     },
   },
+  'nashville-1864': {
+    place: 'Nashville, Tennessee',
+    wikipedia: wiki('Battle_of_Nashville'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: "HOOD'S ARMY SWEPT AWAY!",
+        deck: "Thomas takes his time, and then Shy's Hill, and then everything.",
+        text: "He was told to hurry, and did not. When the ice was gone he rolled up the enemy's left, fort by fort, and followed it to the next line of hills. General McArthur gave notice that he would attack in five minutes unless he was forbidden to. Nobody forbade it.\n\nOur men were on top before the enemy saw them. General Logan, who was on his way to take over the army, has been told that he may go home again.",
+      },
+      confederate: {
+        headline: 'THOMAS THROWN BACK AT NASHVILLE!',
+        deck: "Hood's thin line stands for two days. Uproar in Washington.",
+        text: 'They came out of the fog with twice our numbers, and went back into their forts at dark on the second day. On the hill where Colonel Shy stood with his Tennesseans, they could not get past the last few yards.\n\nGeneral Hood says that he will be in the city by Christmas. His men would like to know whether there are any shoes in it.',
+      },
+    },
+    history: {
+      headline: 'A WHOLE ARMY RUNS',
+      deck: 'After two days at Nashville, Hood has no army left to speak of.',
+      text: "On December 15, 1864, Thomas pinned down Hood's right and crushed his left, where five small redoubts fell one after another. Hood went back two miles. On the next afternoon McArthur's division stormed Shy's Hill, and the whole Confederate line ran for the Franklin Pike.\n\nOn Peach Orchard Hill the 13th U.S. Colored Troops lost 220 men in one charge. Hood's army was chased out of Tennessee, and he soon gave up his command. There was no large battle in the West after this one.",
+      losses: 'Killed, wounded and missing: Union about 3,100, Confederate about 6,000, most of them prisoners.',
+    },
+    pictures: {
+      union: { file: 'nashville-union', caption: "The Minnesota regiments storm the line by Shy's Hill, painted by Howard Pyle in 1906." },
+      confederate: { file: 'nashville-confederate', caption: 'Colonel Hill falls at Redoubt 3, sketched by George Ellsbury.' },
+    },
+  },
   'five-forks-1865': {
     place: 'Dinwiddie County, Virginia',
     wikipedia: wiki('Battle_of_Five_Forks'),
