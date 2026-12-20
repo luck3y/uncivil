@@ -129,7 +129,7 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true)
 /** Modern style: pictorial figure on a coloured base, strength badge in the corner. */
 function makeModernUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phaser.GameObjects.Container {
   const c = scene.add.container(centerX(u.x), centerY(u.y));
-  c.add(makeUnitFigure(scene, u.type, u.side));
+  c.add(makeUnitFigure(scene, u.type, u.side, u.id));
   addSideTag(scene, c, u.side);
   const hp = displayHp(u);
   if (hp < 10) {

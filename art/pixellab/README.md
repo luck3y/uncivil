@@ -36,6 +36,8 @@ the medal box.
 
 `scrollbar-sheet.png` has the scrollbar pieces, which `build_scrollbar.py` cuts out for `src/assets/menu`.
 
+`build_soldiers.py` cuts a row of poses for each kind of unit out of the six soldier sheets, for `src/assets/units`.
+
 `terrain-sheet.png` has hills, roads, rivers, bridges, farms, woods, towns and fieldworks in the same
 layout. The game's hills, woods and buildings are cut from it.
 

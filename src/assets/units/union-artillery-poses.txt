@@ -1,0 +1,8 @@
+Union artillery poses
+=====================
+
+Made with PixelLab. A row of 10 figures, 32x32 pixels each. No season. Faces left.
+Each unit keeps one of these poses all battle, chosen from its name.
+Cut out by art/pixellab/build_soldiers.py from art/pixellab/union-artillery-sheet.png, mirrored.
+The sheet's text file describes each cell. From left to right, column,row: 6,5, 2,5, 4,3, 5,3, 6,3, 7,3, 8,3, 4,5, 6,8, 8,8.
+The first is the figure the game used before.

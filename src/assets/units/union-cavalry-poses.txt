@@ -1,0 +1,8 @@
+Union cavalry poses
+===================
+
+Made with PixelLab. A row of 9 figures, 32x32 pixels each. No season. Faces left.
+Each unit keeps one of these poses all battle, chosen from its name.
+Cut out by art/pixellab/build_soldiers.py from art/pixellab/union-cavalry-sheet.png.
+The sheet's text file describes each cell. From left to right, column,row: 1,2, 3,2, 4,2, 6,2, 4,3, 3,4, 5,5, 6,3, 2,4.
+The first is the figure the game used before.

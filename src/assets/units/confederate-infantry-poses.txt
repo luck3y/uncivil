@@ -1,0 +1,8 @@
+Confederate infantry poses
+==========================
+
+Made with PixelLab. A row of 11 figures, 32x32 pixels each. No season. Faces right.
+Each unit keeps one of these poses all battle, chosen from its name.
+Cut out by art/pixellab/build_soldiers.py from art/pixellab/confederate-infantry-sheet.png.
+The sheet's text file describes each cell. From left to right, column,row: 7,5, 1,5, 3,5, 4,5, 6,5, 8,5, 1,1, 3,1, 5,1, 1,4, 5,6.
+The first is the figure the game used before.

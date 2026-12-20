@@ -17,6 +17,15 @@ const SPRITES: Record<string, string> = {
   'confederate-cavalry': new URL('../assets/units/confederate-cavalry.png', import.meta.url).href,
   'confederate-artillery': new URL('../assets/units/confederate-artillery.png', import.meta.url).href,
 };
+/** Rows of poses for each kind of unit; every unit keeps one of them. The plain figures above stand in if a row does not load. */
+const POSES: Record<string, string> = {
+  'union-infantry': new URL('../assets/units/union-infantry-poses.png', import.meta.url).href,
+  'union-cavalry': new URL('../assets/units/union-cavalry-poses.png', import.meta.url).href,
+  'union-artillery': new URL('../assets/units/union-artillery-poses.png', import.meta.url).href,
+  'confederate-infantry': new URL('../assets/units/confederate-infantry-poses.png', import.meta.url).href,
+  'confederate-cavalry': new URL('../assets/units/confederate-cavalry-poses.png', import.meta.url).href,
+  'confederate-artillery': new URL('../assets/units/confederate-artillery-poses.png', import.meta.url).href,
+};
 const SPRITE_SIZE = 32;
 /** A figure is enlarged in hard-edged steps first, then shown smaller, so the pixels stay even. */
 const SPRITE_STEPS = 5;
@@ -24,25 +33,38 @@ const SPRITE_STEPS = 5;
 export function loadSoldiers(scene: Phaser.Scene) {
   for (const key of Object.keys(SPRITES)) {
     if (!scene.textures.exists(key)) scene.load.image(key, SPRITES[key]);
+    if (!scene.textures.exists(`${key}-poses`)) scene.load.image(`${key}-poses`, POSES[key]);
   }
 }
 
-/** The pixel art figure of a unit, or null without one. */
-function spriteFigure(scene: Phaser.Scene, type: UnitType, side: Side): Phaser.GameObjects.Image | null {
-  const key = `${side}-${type}`;
+/** The same pose for a unit every time, chosen from its id. */
+function poseOf(id: string, count: number): number {
+  let h = 0;
+  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h % count;
+}
+
+/** The pixel art figure of a unit, in its own pose when the row of poses is there, or null without any. */
+function spriteFigure(scene: Phaser.Scene, type: UnitType, side: Side, id?: string): Phaser.GameObjects.Image | null {
+  const plain = `${side}-${type}`;
+  const key = id !== undefined && scene.textures.exists(`${plain}-poses`) ? `${plain}-poses` : plain;
   if (!scene.textures.exists(key)) return null;
+  const source = scene.textures.get(key).getSourceImage() as HTMLImageElement;
+  const count = Math.max(1, Math.floor(source.width / SPRITE_SIZE));
   const big = `${key}-big`;
   if (!scene.textures.exists(big)) {
     const px = SPRITE_SIZE * SPRITE_STEPS;
     const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = px;
+    canvas.width = px * count;
+    canvas.height = px;
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(scene.textures.get(key).getSourceImage() as HTMLImageElement, 0, 0, px, px);
-    scene.textures.addCanvas(big, canvas);
+    ctx.drawImage(source, 0, 0, px * count, px);
+    const texture = scene.textures.addCanvas(big, canvas);
+    for (let i = 0; i < count; i++) texture?.add(i, 0, i * px, 0, px, px);
   }
-  return scene.add.image(0, -1, big).setDisplaySize(40, 40);
+  return scene.add.image(0, -1, big, id === undefined ? 0 : poseOf(id, count)).setDisplaySize(40, 40);
 }
 
 interface Palette {
@@ -216,13 +238,13 @@ export function addSideTag(scene: Phaser.Scene, c: Phaser.GameObjects.Container,
  * Build a modern-style unit: the side's tile with a pale face and the figure
  * on it. Returns the container; the caller adds the tag and strength badge.
  */
-export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side): Phaser.GameObjects.Container {
+export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, id?: string): Phaser.GameObjects.Container {
   const c = scene.add.container(0, 0);
   const tile = scene.add.graphics();
   drawUnitTile(tile, side, side === 'union' ? 0xdceaff : 0xffe9d6);
   c.add(tile);
 
-  const sprite = spriteFigure(scene, type, side);
+  const sprite = spriteFigure(scene, type, side, id);
   if (sprite) {
     c.add(sprite);
     return c;
