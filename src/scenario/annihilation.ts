@@ -1,0 +1,46 @@
+// Annihilation: an optional way to win any battle. No objectives, no clock and
+// no routs. The first side to destroy every enemy unit wins.
+
+import type { DialogLine, Scenario, Side, UnitSpec } from '../engine/types';
+
+const NAME: Record<Side, string> = { union: 'Union', confederate: 'Confederate' };
+
+/**
+ * Unit strength of the army that would otherwise nearly always win, as a share
+ * of normal. Without objectives and routs, the larger army simply outlasts the other.
+ */
+const HANDICAP: Record<string, Partial<Record<Side, number>>> = {
+  'bull-run-1861': { confederate: 0.98 },
+  'shiloh-1862': { union: 0.82 },
+  'antietam-1862': { union: 0.9 },
+  'gettysburg-1863': { union: 0.97 },
+  'chickamauga-1863': { confederate: 0.96 },
+  'chattanooga-1863': { confederate: 0.97 },
+  'five-forks-1865': { union: 0.94 },
+};
+
+const orders = (enemy: Side) => [
+  `VICTORY: Destroy every ${NAME[enemy]} unit. There is no turn limit and nothing to capture.`,
+  'DEFEAT: Lose every unit of your own.',
+];
+
+const ending = (title: string, loser: Side): DialogLine[] => [
+  { speaker: 'narrator', text: `The last ${NAME[loser]} flag is down. Of the whole ${NAME[loser]} army at ${title}, not one regiment is left.` },
+  { speaker: 'narrator', text: 'The real battle did not end like this. Beaten armies in this war nearly always got away, and came back to fight again.' },
+];
+
+export function annihilationVersion(s: Scenario, handicap = HANDICAP[s.id] ?? {}): Scenario {
+  const weigh = (u: UnitSpec): UnitSpec => ({ ...u, hp: Math.round((u.hp ?? 100) * (handicap[u.side] ?? 1)) });
+  const brief = (side: Side, enemy: Side) => [...s.briefing[side].filter((l) => !/^(VICTORY|DEFEAT):/.test(l)), ...orders(enemy)];
+  return {
+    ...s,
+    annihilation: { ordersEnd: s.turnLimit },
+    units: s.units.map(weigh),
+    reinforcements: s.reinforcements.map((r) => ({ ...r, units: r.units.map(weigh) })),
+    objectives: [],
+    turnLimit: Infinity,
+    routThreshold: { union: 0, confederate: 0 },
+    briefing: { union: brief('union', 'confederate'), confederate: brief('confederate', 'union') },
+    outro: { union: ending(s.title, 'confederate'), confederate: ending(s.title, 'union') },
+  };
+}

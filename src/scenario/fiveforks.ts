@@ -150,7 +150,7 @@ export const FIVE_FORKS: Scenario = {
       "You command Sheridan's cavalry around Dinwiddie Court House. Take Five Forks, and Lee must give up Richmond.",
       'On the first day you are outnumbered. Keep your horsemen alive until help comes.',
       'Custer arrives on turn 2. The infantry of the Fifth Corps arrives in the east on turns 5 to 7.',
-      'Only infantry can take the crossroads. The weak spot is the east end of the works, the angle.',
+      'The weak spot is the east end of the works, the angle.',
       'VICTORY: Capture Five Forks with infantry (capturing takes two or more turns), or break the Confederate force (reduce it below 15% strength).',
       'DEFEAT: Fail to win within 18 turns, or fall below 20% strength after turn 7.',
     ],

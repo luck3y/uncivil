@@ -7,6 +7,8 @@ export interface Campaign {
   side: Side;
   /** Battle id to whether the player won it. The latest attempt counts. */
   won: Record<string, boolean>;
+  /** Every battle is fought until one army is destroyed. */
+  annihilation: boolean;
 }
 
 const KEY = 'uncivil.campaign';
@@ -14,7 +16,7 @@ let campaign: Campaign | null = null;
 
 try {
   const c = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Campaign | null;
-  if (c && (c.side === 'union' || c.side === 'confederate') && c.won && typeof c.won === 'object') campaign = { side: c.side, won: { ...c.won } };
+  if (c && (c.side === 'union' || c.side === 'confederate') && c.won && typeof c.won === 'object') campaign = { side: c.side, won: { ...c.won }, annihilation: c.annihilation === true };
 } catch {
   /* storage unavailable or damaged: no campaign */
 }
@@ -30,8 +32,8 @@ function save() {
 
 export const getCampaign = (): Campaign | null => campaign;
 
-export function startCampaign(side: Side) {
-  campaign = { side, won: {} };
+export function startCampaign(side: Side, annihilation: boolean) {
+  campaign = { side, won: {}, annihilation };
   save();
 }
 
@@ -53,6 +55,6 @@ export const victories = (c: Campaign): number => BATTLES.filter((b) => c.won[b.
 
 /** The extra unit a side brings to `battle` for winning the one before it. */
 export function campaignEdge(c: Campaign, battle: Scenario): { text: string; unit: UnitSpec } | null {
-  const before = BATTLES[BATTLES.indexOf(battle) - 1];
+  const before = BATTLES[BATTLES.findIndex((b) => b.id === battle.id) - 1];
   return before && c.won[before.id] ? (battle.edge?.[c.side] ?? null) : null;
 }

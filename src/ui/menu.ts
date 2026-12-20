@@ -32,10 +32,19 @@ export function drawHeading(scene: Phaser.Scene, text: string) {
 
 /** Tick box for historical mode, centred on (cx, y). */
 export function addHistoricalCheckbox(scene: Phaser.Scene, cx: number, y: number) {
+  addCheckbox(scene, cx, y, 'Historical mode: see what each unit really did next', getHistorical, setHistorical);
+}
+
+/** Tick box for annihilation, centred on (cx, y). */
+export function addAnnihilationCheckbox(scene: Phaser.Scene, cx: number, y: number, get: () => boolean, set: (on: boolean) => void) {
+  addCheckbox(scene, cx, y, 'Annihilation: win only by destroying every enemy unit', get, set);
+}
+
+function addCheckbox(scene: Phaser.Scene, cx: number, y: number, text: string, get: () => boolean, set: (on: boolean) => void) {
   const size = 20;
   const gap = 10;
   const label = scene.add
-    .text(cx + (size + gap) / 2, y, 'Historical mode: see what each unit really did next', {
+    .text(cx + (size + gap) / 2, y, text, {
       fontFamily: FONT,
       fontSize: '17px',
       color: INK,
@@ -51,14 +60,14 @@ export function addHistoricalCheckbox(scene: Phaser.Scene, cx: number, y: number
     g.clear();
     g.fillStyle(0xefe3c2, 1).fillRoundedRect(x, y - size / 2, size, size, 4);
     g.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(x, y - size / 2, size, size, 4);
-    if (getHistorical()) g.lineStyle(3.5, 0x2f4e8c, 1).lineBetween(x + 4, y, x + 9, y + 5).lineBetween(x + 8, y + 5, x + 16, y - 5);
+    if (get()) g.lineStyle(3.5, 0x2f4e8c, 1).lineBetween(x + 4, y, x + 9, y + 5).lineBetween(x + 8, y + 5, x + 16, y - 5);
   };
   draw();
   const zone = scene.add.zone(cx, y, w + 12, 30).setInteractive({ useHandCursor: true });
   zone.on('pointerdown', () => {
     music.unlock();
     sfx.play((s, t) => s.beep(t));
-    setHistorical(!getHistorical());
+    set(!get());
     draw();
   });
 }

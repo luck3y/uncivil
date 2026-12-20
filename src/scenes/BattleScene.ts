@@ -16,6 +16,7 @@ import {
   key,
   manhattan,
   pathFromReach,
+  pendingReinforcements,
   reachableTiles,
   strength,
   targetsFrom,
@@ -28,6 +29,7 @@ import { music } from '../audio/music';
 import { sfx, type Voice } from '../audio/sfx';
 import { isSaying } from '../audio/speech';
 import { campaignEdge, getCampaign, recordBattle } from '../campaign';
+import { annihilationVersion } from '../scenario/annihilation';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeUnitCounter, tileX, tileY } from '../ui/draw';
@@ -45,6 +47,8 @@ export interface BattleOptions {
   mode?: PlayMode;
   /** Part of the saved campaign: earlier wins help, and the result is recorded. */
   campaign?: boolean;
+  /** Win only by destroying every enemy unit. */
+  annihilation?: boolean;
 }
 
 const MOVE_MS = 90; // per tile
@@ -60,6 +64,7 @@ export class BattleScene extends Phaser.Scene {
   private playMode: PlayMode = 'union';
   private battleId = BATTLES[0].id;
   private campaign = false;
+  private annihilation = false;
   private state!: GameState;
   private controllers!: Record<Side, Controller>;
 
@@ -124,6 +129,7 @@ export class BattleScene extends Phaser.Scene {
     this.playMode = data.mode ?? 'union';
     this.battleId = data.battle ?? BATTLES[0].id;
     this.campaign = data.campaign ?? false;
+    this.annihilation = data.annihilation ?? false;
     this.step = 0;
     this.hintText = null;
     this.lessonG = null;
@@ -152,8 +158,9 @@ export class BattleScene extends Phaser.Scene {
 
   create() {
     let scenario = battleById(this.battleId);
-    // A replay stops where the history does; the extra turns are for players.
-    if (this.playMode === 'watch' && getHistorical() && scenario.history) {
+    if (this.annihilation && !scenario.tutorial) scenario = annihilationVersion(scenario);
+    else if (this.playMode === 'watch' && getHistorical() && scenario.history) {
+      // a replay stops where the history does; the extra turns are for players
       scenario = { ...scenario, turnLimit: Math.min(scenario.turnLimit, scenario.history.times.length) };
     }
     const campaign = this.campaign ? getCampaign() : null;
@@ -418,9 +425,9 @@ export class BattleScene extends Phaser.Scene {
     await this.advanceTurn();
   }
 
-  /** Watching in historical mode: both armies follow their real movements. */
+  /** Watching in historical mode: both armies follow their real movements, and fight on by themselves if the battle outlasts the real one. */
   private replaying(): boolean {
-    return this.playMode === 'watch' && getHistorical();
+    return this.playMode === 'watch' && getHistorical() && this.state.turn <= (this.state.scenario.history?.times.length ?? 0);
   }
 
   /** Before a unit moves, say what it was really doing. Each note is shown once. */
@@ -499,7 +506,7 @@ export class BattleScene extends Phaser.Scene {
     );
     const sub = res.reason === 'lesson' ? res.detail : `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${res.detail}`;
     layer.add(this.add.text(GAME_W / 2, y + 115, sub, { fontFamily: FONT, fontSize: '18px', color: INK, align: 'center' }).setOrigin(0.5).setWordWrapWidth(w - 60));
-    const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign };
+    const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, annihilation: this.annihilation };
     layer.add(makeButton(this, x + 60, y + h - 76, 200, 48, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
     const [label, next] = this.campaign ? ['Continue campaign', 'campaign'] : res.reason === 'lesson' ? ['Choose a battle', 'select'] : ['Main menu', 'title'];
     layer.add(makeButton(this, x + w - 260, y + h - 76, 200, 48, label, () => this.scene.start(next)));
@@ -916,10 +923,15 @@ export class BattleScene extends Phaser.Scene {
     this.tweens.add({ targets: t, y: y - 26, alpha: 0, duration: 1000, delay: 250, onComplete: () => t.destroy() });
   }
 
+  private turnLabel(): string {
+    const limit = this.state.scenario.turnLimit;
+    return `Turn ${this.state.turn}` + (isFinite(limit) ? ` of ${limit}` : '');
+  }
+
   private async banner() {
     const s = this.state.active;
     const who = this.controllers[s] === 'human' ? (this.playMode === 'hotseat' ? `${SIDE_COLORS[s].name} player` : 'Your move') : 'Enemy move';
-    const label = `Turn ${this.state.turn} of ${this.state.scenario.turnLimit}  ·  ${SIDE_COLORS[s].name}  ·  ${who}`;
+    const label = `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}  ·  ${who}`;
     const mapW = this.state.scenario.width * TILE;
     const cy = MAP_Y + (this.state.scenario.height * TILE) / 2;
     const strip = this.add.rectangle(MAP_X + mapW / 2, cy, mapW, 70, SIDE_COLORS[s].dark, 0.85).setDepth(80).setAlpha(0);
@@ -980,8 +992,9 @@ export class BattleScene extends Phaser.Scene {
     const col = SIDE_COLORS[s];
     this.headerText.setText(`${col.name} to move`).setColor(col.css);
     const ctrl = this.controllers[s] === 'human' ? 'Human' : 'Computer';
-    const clock = getHistorical() && this.state.scenario.history ? `  ·  ${historicalTime(this.state)}` : '';
-    this.turnText.setText(`Turn ${this.state.turn} of ${this.state.scenario.turnLimit}  ·  ${ctrl}${clock}`);
+    const time = getHistorical() && historicalTime(this.state);
+    const clock = time ? `  ·  ${time}` : '';
+    this.turnText.setText(`${this.turnLabel()}  ·  ${ctrl}${clock}`);
 
     // strength bars with rout line
     const g = this.barsG;
@@ -1005,7 +1018,9 @@ export class BattleScene extends Phaser.Scene {
     this.barText.setText(lines.join('\n'));
 
     const heading = this.state.scenario.tutorial ? 'Tutorial: follow the instructions below.' : 'Objectives (black line on bars = rout point)';
-    this.objText.setText(
+    const count = (sd: Side) => `★ ${SIDE_COLORS[sd].name} units left: ${this.state.units.filter((u) => u.side === sd).length}${pendingReinforcements(this.state, sd) ? ', more coming' : ''}`;
+    if (this.state.scenario.annihilation) this.objText.setText(`Annihilation: destroy every enemy unit\n${count('union')}\n${count('confederate')}`);
+    else this.objText.setText(
       `${heading}\n` +
         this.state.objectives
           .map((o) => {

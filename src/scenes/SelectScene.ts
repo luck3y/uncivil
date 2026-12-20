@@ -4,8 +4,9 @@ import { sfx } from '../audio/sfx';
 import { createGame } from '../engine/rules';
 import { BATTLES, PLANNED, type PlayMode } from '../scenario/index';
 import { drawTerrain } from '../ui/draw';
-import { addHistoricalCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
+import { addAnnihilationCheckbox, addHistoricalCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
+import { getAnnihilation, setAnnihilation } from '../ui/settings';
 import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeButton, panel } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
@@ -49,6 +50,7 @@ export class SelectScene extends Phaser.Scene {
 
     panel(this, 400, 80, 850, 560);
     addHistoricalCheckbox(this, 825, GAME_H - 41);
+    addAnnihilationCheckbox(this, 825, 608, getAnnihilation, setAnnihilation);
     pick(this.picked);
   }
 
@@ -68,7 +70,7 @@ export class SelectScene extends Phaser.Scene {
 
     const start = (mode: PlayMode) => {
       music.unlock();
-      const data: BattleOptions = { battle: battle.id, mode };
+      const data: BattleOptions = { battle: battle.id, mode, annihilation: getAnnihilation() };
       this.scene.start('battle', data);
     };
     const bw = 393;

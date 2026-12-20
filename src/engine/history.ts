@@ -65,7 +65,7 @@ export function nextHistoricalAction(state: GameState): UnitAction | null {
 export function historicalMove(state: GameState, unit: Unit): HistoricalMove | null {
   const history = state.scenario.history;
   const entry = history?.units[unit.id];
-  if (!history || !entry) return null;
+  if (!history || !entry || state.turn > history.times.length) return null;
   const step = historicalStep(state, unit)!;
   const path = cheapestPath(state, unit, step);
   const tiles = reachableTiles(state, unit);
@@ -74,9 +74,9 @@ export function historicalMove(state: GameState, unit: Unit): HistoricalMove | n
   return { step, time: historicalTime(state), uncertain: entry.uncertain ?? false, path, reach };
 }
 
+/** Clock time of this turn, or nothing once the battle has outlasted the real one. */
 export function historicalTime(state: GameState): string {
-  const times = state.scenario.history?.times ?? [];
-  return times[Math.min(state.turn, times.length) - 1] ?? '';
+  return state.scenario.history?.times[state.turn - 1] ?? '';
 }
 
 /** Cheapest route over the terrain, however many turns it takes. Other units are ignored. */

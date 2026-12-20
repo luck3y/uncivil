@@ -39,6 +39,19 @@ Other commands:
 - **Campaign:** lead one side through the battles in date order, with a short story before each. Win or lose, you go on to the next battle, but a win brings an extra brigade to the one after it. Progress is saved in your browser. If you fight a battle again, the latest result counts.
 - **Select battle:** pick any battle, then a side, two players, or watching the computer.
 
+## Annihilation
+
+An optional way to win, off by default. Tick **Annihilation** on the Select Battle screen
+for single battles, or when you start a campaign to fight all of it that way. A campaign
+keeps its choice until you start over.
+
+There are no objectives to capture, no turn limit and no routs: the first side to destroy
+every enemy unit wins, including reinforcements. Once the battle's normal turn limit has
+passed, computer units stop guarding their positions and come after you. A watched battle in
+historical mode follows the real movements first, then the computer fights it to the end.
+The larger army would nearly always win this way, so in most battles it starts a little weaker
+than usual (`HANDICAP`). The tutorial is not affected. The code is in `src/scenario/annihilation.ts`.
+
 ## Historical mode
 
 Tick **Historical mode** on the title or battle selection screen, then start any battle. Clicking one of
@@ -249,6 +262,7 @@ src/
     index.ts       List of battles, and the campaign's story
     bullrun.ts, shiloh.ts, antietam.ts ...  Map, order of battle, reinforcements, objectives, dialog
     ...History.ts  Where each unit really went, for historical mode
+    annihilation.ts  Turns any battle into a fight to the last unit
     sumter.ts      The tutorial: a small scenario plus its lesson steps
   audio/           Synthesized music (ABC reader, tune list, fife/drum player) and sound effects
   scenes/          Phaser scenes: title, battle selection, campaign and battle

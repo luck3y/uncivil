@@ -158,7 +158,7 @@ export const CHATTANOOGA: Scenario = {
 
   briefing: {
     union: [
-      "You command Grant's army. This time you are the one who must attack, and the clock is against you.",
+      "You command Grant's army. This time you are the one who must attack.",
       'Thomas has the center, facing the ridge. More of his men arrive on turn 2.',
       'Sherman arrives in the north and Hooker in the southwest from turn 3. Use them to pull the enemy apart.',
       "VICTORY: Capture Bragg's headquarters with infantry (capturing takes two or more turns), or break the Confederate army (reduce it below 15% strength).",

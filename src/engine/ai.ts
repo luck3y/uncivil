@@ -62,6 +62,8 @@ export function distanceField(state: GameState, type: UnitType, goals: Point[]):
 
 function effectiveOrder(state: GameState, u: Unit): AIOrder {
   const o = u.order;
+  const last = state.scenario.annihilation;
+  if (last && state.turn > last.ordersEnd) return { kind: 'attack' };
   if ((o.kind === 'hold' || o.kind === 'defend') && o.untilTurn !== undefined && state.turn >= o.untilTurn) {
     return { kind: 'attack' };
   }

@@ -158,6 +158,8 @@ export interface Scenario {
   noRoutWhileWaiting?: Side[];
   /** A side routs (loses) when its remaining strength falls below this fraction of what it has fielded. */
   routThreshold: Record<Side, number>;
+  /** Set when the only way to win is to destroy every enemy unit. After turn `ordersEnd`, computer units stop guarding places and all attack. */
+  annihilation?: { ordersEnd: number };
   /** What the water is called here, e.g. { river: 'Owl Creek' }. */
   terrainNames?: Partial<Record<Terrain, string>>;
   characters: Character[];

@@ -44,6 +44,27 @@ export function setHistorical(on: boolean) {
   }
 }
 
+/** Annihilation, for single battles: win only by destroying every enemy unit. Campaigns save their own choice. */
+const ANNIHILATION_KEY = 'uncivil.annihilation';
+let annihilation = false;
+
+try {
+  annihilation = localStorage.getItem(ANNIHILATION_KEY) === 'on';
+} catch {
+  /* storage unavailable: keep default */
+}
+
+export const getAnnihilation = (): boolean => annihilation;
+
+export function setAnnihilation(on: boolean) {
+  annihilation = on;
+  try {
+    localStorage.setItem(ANNIHILATION_KEY, on ? 'on' : 'off');
+  } catch {
+    /* ignore */
+  }
+}
+
 /** Volume sliders, 0-1. Full is the normal loudness. */
 export type VolumeKind = 'music' | 'sfx' | 'speech';
 

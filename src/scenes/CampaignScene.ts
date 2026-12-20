@@ -4,7 +4,7 @@ import { sfx } from '../audio/sfx';
 import { campaignEdge, endCampaign, getCampaign, nextBattle, startCampaign, victories, type Campaign } from '../campaign';
 import type { Side } from '../engine/types';
 import { BATTLES, CAMPAIGN_STORY, PLANNED } from '../scenario/index';
-import { drawBackdrop, drawHeading } from '../ui/menu';
+import { addAnnihilationCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, panel } from '../ui/widgets';
@@ -38,7 +38,7 @@ export class CampaignScene extends Phaser.Scene {
   }
 
   private chooseSide() {
-    panel(this, X, 150, W, 370);
+    panel(this, X, 150, W, 400);
     this.text(GAME_W / 2, 190, 'Which side will you lead?', 30, INK, 'bold').setOrigin(0.5);
     this.text(
       GAME_W / 2,
@@ -49,9 +49,11 @@ export class CampaignScene extends Phaser.Scene {
       .setOrigin(0.5, 0)
       .setAlign('center')
       .setWordWrapWidth(W - 120);
+    let annihilation = false;
+    addAnnihilationCheckbox(this, GAME_W / 2, 510, () => annihilation, (on) => (annihilation = on));
     const pick = (side: Side) => {
       music.unlock();
-      startCampaign(side);
+      startCampaign(side, annihilation);
       this.scene.restart();
     };
     const bw = 390;
@@ -81,7 +83,7 @@ export class CampaignScene extends Phaser.Scene {
 
     panel(this, X, 196, W, 424);
     this.add.rectangle(X + 8, 204, W - 16, 50, SIDE_COLORS[c.side].main).setOrigin(0);
-    const side = SIDE_COLORS[c.side].name;
+    const side = SIDE_COLORS[c.side].name + (c.annihilation ? ' annihilation' : '');
     this.text(GAME_W / 2, 229, next ? `${side} campaign: ${next.title}` : `${side} campaign complete`, 25, '#ffffff', 'bold').setOrigin(0.5);
 
     const body: string[] = [];
@@ -122,7 +124,7 @@ export class CampaignScene extends Phaser.Scene {
       'March to battle',
       () => {
         music.unlock();
-        const data: BattleOptions = { battle: next.id, mode: c.side, campaign: true };
+        const data: BattleOptions = { battle: next.id, mode: c.side, campaign: true, annihilation: c.annihilation };
         this.scene.start('battle', data);
       },
       { fontSize: 21 },

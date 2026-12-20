@@ -443,7 +443,7 @@ export function strength(state: GameState, side: Side): number {
   return state.units.filter((u) => u.side === side).reduce((s, u) => s + u.hp, 0);
 }
 
-function pendingReinforcements(state: GameState, side: Side): boolean {
+export function pendingReinforcements(state: GameState, side: Side): boolean {
   const sideStartedThisTurn = side === state.scenario.firstSide || state.active === side;
   return state.scenario.reinforcements.some(
     (r) => r.side === side && (r.turn > state.turn || (r.turn === state.turn && !sideStartedThisTurn)),
