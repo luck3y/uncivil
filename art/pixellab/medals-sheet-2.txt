@@ -1,0 +1,19 @@
+Medals, sheet 2: the Wilderness to Five Forks, and extras
+=========================================================
+
+Made with PixelLab. 256x256 pixels, transparent background, 16 pictures in 4 rows of 4. Find each by its outline, because
+the rows are not exactly 64 pixels tall.
+
+Row 1: The Wilderness (shield, forest fire; red and white ribbon)
+       Spotsylvania (six-pointed star, V-shaped log wall; blue and white)
+       Cold Harbor (round, spade; gray-green and white)
+       Atlanta (five-pointed star, locomotive; green, white and red)
+Row 2: Cedar Creek (cross, rising sun; purple and white)
+       Franklin (eight-pointed star, farmhouse; gray and white)
+       Nashville (shield, domed capitol; red and blue)
+       Five Forks (six-pointed star, roads meeting; green, white and red)
+Row 3: grand medal with an eagle, dark blue ribbon (not used yet)
+       grand medal with crossed sabers and a laurel wreath, gray and red ribbon (not used yet)
+       plain gray medal, used for a battle not won yet
+       gold star (not used yet)
+Row 4: gray star, laurel wreath, open wooden medal box with red velvet, gold trophy cup (none used yet)
