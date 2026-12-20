@@ -27,6 +27,8 @@ const FILES: Record<string, string> = {
   'shiloh-confederate': new URL('../assets/papers/shiloh-confederate.jpg', import.meta.url).href,
   'shiloh-union': new URL('../assets/papers/shiloh-union.jpg', import.meta.url).href,
   'sumter-confederate': new URL('../assets/papers/sumter-confederate.jpg', import.meta.url).href,
+  'wilderness-confederate': new URL('../assets/papers/wilderness-confederate.jpg', import.meta.url).href,
+  'wilderness-union': new URL('../assets/papers/wilderness-union.jpg', import.meta.url).href,
 };
 
 const W = 860;
@@ -89,17 +91,18 @@ export function frontPages(sc: Scenario, r: BattleRecord, last: string): FrontPa
   if (!papers) return [];
   const { winner, reason, turn, left } = r;
   const asReal = winner === papers.realWinner && reason !== 'annihilation';
+  const loser: Side = winner === 'union' ? 'confederate' : 'union';
+  const real = papers.realWinner === 'neither' ? loser : papers.realWinner;
   const common = { dateline: `${papers.place}, ${sc.date}`, wikipedia: papers.wikipedia };
   const pages: FrontPage[] = [];
   const report = reason === 'lesson' ? undefined : papers.won?.[winner];
   if (report) {
-    const loser: Side = winner === 'union' ? 'confederate' : 'union';
     const name = SIDE_COLORS[loser].name;
     const percent = (s: Side) => `${Math.round(100 * (left?.[s] ?? 0))}%`;
     const taken = r.detail?.endsWith(' has fallen.') ? r.detail.replace(' has fallen.', '') : 'the objective';
     const how = {
       objective: `Infantry took ${taken} on turn ${turn}.`,
-      turnLimit: `After ${turn} turns of fighting, the attackers have given up.`,
+      turnLimit: new Set(sc.objectives.map((o) => o.capturedBy)).size > 1 ? `After ${turn} turns of fighting, neither army could break the other.` : `After ${turn} turns of fighting, the attackers have given up.`,
       rout: `The ${name} army broke on turn ${turn}${left ? `, with ${percent(loser)} of its strength left` : ''}.`,
       annihilation: `By turn ${turn} there was not one ${name} unit left on the field.`,
       lesson: '',
@@ -119,7 +122,7 @@ export function frontPages(sc: Scenario, r: BattleRecord, last: string): FrontPa
   }
   if (!report || !asReal) {
     const { headline, deck, text, losses } = papers.history;
-    pages.push({ ...common, banner: 'WHAT REALLY HAPPENED', headline, deck, text, box: losses, picture: papers.pictures[papers.realWinner], next: last });
+    pages.push({ ...common, banner: 'WHAT REALLY HAPPENED', headline, deck, text, box: losses, picture: papers.pictures[real], next: last });
   }
   return pages;
 }

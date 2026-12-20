@@ -4,8 +4,8 @@ A browser-based, turn-based tactics game in the spirit of the classic handheld
 war games, set in the American Civil War. Learn the basics at **Fort Sumter**, then
 fight **First Bull Run** (July 1861), **Shiloh** (April 1862), **Antietam**
 (September 1862), **Chancellorsville** (May 1863), **Gettysburg** (July 1863),
-**Chickamauga** (September 1863), **Chattanooga** (November 1863) and **Five Forks**
-(April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
+**Chickamauga** (September 1863), **Chattanooga** (November 1863), **The Wilderness**
+(May 1864) and **Five Forks** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
@@ -36,7 +36,7 @@ Other commands:
 ## Ways to play
 
 - **Tutorial:** a guided lesson at Fort Sumter, from the Union side. It covers moving, close combat and artillery, one step at a time. The real battle was an artillery duel and nobody landed at the fort, so the boat party you fight is invented, and the game says so.
-- **Campaign:** lead one side through the battles in date order, with a short story before each. Win or lose, you go on to the next battle, but a win brings an extra brigade to the one after it. Progress is saved in your browser. Click a finished battle to read its newspaper again or to fight it again; the latest result counts. The overview notes any result that differs from the real battle's. You can also watch the computer play both sides of the whole campaign; then each battle's winner gets the extra brigade for the next one.
+- **Campaign:** lead one side through the battles in date order, with a short story before each. Win or lose, you go on to the next battle, but a win brings an extra brigade to the one after it. Progress is saved in your browser. Click a finished battle to read its newspaper again or to fight it again; the latest result counts. The overview notes any result that differs from the real battle's, and the one battle that nobody won. You can also watch the computer play both sides of the whole campaign; then each battle's winner gets the extra brigade for the next one.
   After the last battle, a report lists how every battle ended. A win is worth 3 points and a loss 1 (`WIN_POINTS` and `LOSS_POINTS` in `src/campaign.ts`), and the side with the higher total wins the campaign. If the points are level, it goes to the side that had more of its army left on average.
 - **Select battle:** pick any battle, then a side, two players, or watching the computer.
 
@@ -210,6 +210,14 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 - **Confederates** win by holding the headquarters through turn 14, or by breaking the Union army (below 30%).
 - Union reinforcements arrive on turns 2, 3, 4, 5, 7 and 8; Confederate on turns 2, 3, 6, 7 and 8.
 
+### The Wilderness victory conditions
+
+Nobody won the real battle, so here either side can win by taking a place.
+
+- **Union** wins by capturing Lee's headquarters at the Tapp farm, by holding the Brock Road crossroads through turn 17, or by breaking the Confederate army (below 20%).
+- **Confederates** win by capturing the crossroads, or by breaking the Union army (below 15%).
+- Union reinforcements arrive on turns 2, 4, 5, 6, 8 and 9; Confederate on turns 2, 8 and 9. Neither army can be broken before the last of its men arrive.
+
 ### Five Forks victory conditions
 
 - **Union** wins by capturing Five Forks, or by breaking the Confederate force (below 15%).
@@ -304,7 +312,7 @@ With the current settings, 1,000 computer-vs-computer games of Bull Run come out
 at roughly **45% Union / 55% Confederate**, averaging about 10 turns. Shiloh came out
 at 44% Union / 56% Confederate over 160 games, averaging about 11 turns. The share of games the
 attacker wins in the others: Antietam 51% and Chancellorsville 53% (150 games each), Gettysburg 55%,
-Chickamauga 48%, Chattanooga 62% and Five Forks 55% (60 each). Also look at *when* the attacker wins:
+Chickamauga 48%, Chattanooga 62% and Five Forks 55% (60 each). In the Wilderness, where both sides attack, the Union wins 45% (40 games). Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side
 from being routed before its last reinforcements are up.
 

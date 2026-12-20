@@ -11,11 +11,12 @@ import { FIVE_FORKS } from './fiveforks';
 import { GETTYSBURG } from './gettysburg';
 import { SHILOH } from './shiloh';
 import { SUMTER } from './sumter';
+import { WILDERNESS } from './wilderness';
 
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, CHANCELLORSVILLE, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, CHANCELLORSVILLE, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -66,10 +67,16 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
     confederate:
       "From Missionary Ridge and Lookout Mountain you look down on a trapped and hungry Union army. But Bragg's generals have asked President Davis to remove him, and Davis has refused. Longstreet has been sent away to Knoxville with a quarter of the army. And now Grant is in Chattanooga.",
   },
+  [WILDERNESS.id]: {
+    union:
+      "Grant has been put in command of all the armies of the Union, the first man since George Washington to hold his rank for good. He leaves the western armies to Sherman and travels east himself, to live in a tent beside Meade. On May 4 he crosses the Rapidan. His order is short: wherever Lee goes, there you will go also. But first he has to get through the Wilderness.",
+    confederate:
+      "The winter was long and hungry. Now a new man has come from the West, and he has nearly twice your numbers. \"That man will fight us every day and every hour,\" says Longstreet, who was at Grant's wedding. Lee lets him cross the Rapidan. He wants to catch him in the Wilderness, where Hooker was beaten a year ago, and where big armies get lost.",
+  },
   [FIVE_FORKS.id]: {
     union:
-      "A year and a half has passed. Grant commands every Union army now. Sherman has taken Atlanta and marched to the sea, Lincoln has been elected again, and slavery is being voted out of the Constitution. Lee is pinned in his trenches at Petersburg, starving, with one railroad left. Sheridan is sent to take it.",
+      "Eleven months have passed. Grant has fought Lee all the way to Petersburg, and lost more men than Lee had. Sherman has taken Atlanta and marched to the sea, Lincoln has been elected again, and slavery is being voted out of the Constitution. Lee is pinned in his trenches at Petersburg, starving, with one railroad left. Sheridan is sent to take it.",
     confederate:
-      "A year and a half has passed. Atlanta is gone, and Savannah, and Charleston. For nine months Lee has held Petersburg with fewer men every week, barefoot and living on a handful of corn. One railroad is still open. Lose the crossroads at Five Forks, and it is cut, and Richmond is lost with it.",
+      "Eleven months have passed. Atlanta is gone, and Savannah, and Charleston. For nine months Lee has held Petersburg with fewer men every week, barefoot and living on a handful of corn. One railroad is still open. Lose the crossroads at Five Forks, and it is cut, and Richmond is lost with it.",
   },
 };

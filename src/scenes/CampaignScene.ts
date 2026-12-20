@@ -27,9 +27,10 @@ const HOW: Record<WinReason, string> = {
 
 const campaignName = (c: Campaign): string => `${c.side ? SIDE_COLORS[c.side].name : 'Computer'}${c.annihilation ? ' annihilation' : ''} campaign`;
 
-/** "(Historically: Union)" when the other side won the real battle, otherwise nothing. */
+/** "(Historically: Union)" when the real battle ended differently, otherwise nothing. */
 const historyNote = (id: string, winner: Side): string => {
   const real = PAPERS[id]?.realWinner;
+  if (real === 'neither') return '(Historically: a draw)';
   return real && real !== winner ? `(Historically: ${SIDE_COLORS[real].name})` : '';
 };
 
@@ -121,33 +122,37 @@ export class CampaignScene extends Phaser.Scene {
 
     // the war so far
     const gap = 8;
-    const cw = Math.min(220, (GAME_W - 60 + gap) / BATTLES.length - gap);
-    const x0 = (GAME_W + gap - BATTLES.length * (cw + gap)) / 2;
+    const perRow = Math.ceil(BATTLES.length / 2);
+    const cw = Math.min(220, (GAME_W - 60 + gap) / perRow - gap);
+    const ch = 66;
     BATTLES.forEach((b, i) => {
-      const x = x0 + i * (cw + gap);
-      const card = panel(this, x, 84, cw, 96);
-      if (b === next) card.lineStyle(5, 0xd9a520, 1).strokeRoundedRect(x, 84, cw, 96, 8);
+      const first = i < perRow;
+      const count = first ? perRow : BATTLES.length - perRow;
+      const x = (GAME_W + gap - count * (cw + gap)) / 2 + (first ? i : i - perRow) * (cw + gap);
+      const top = first ? 80 : 80 + ch + 6;
+      const card = panel(this, x, top, cw, ch);
+      if (b === next) card.lineStyle(5, 0xd9a520, 1).strokeRoundedRect(x, top, cw, ch, 8);
       const line = (y: number, text: string, size: number, color = INK, style = 'bold') => {
-        const t = this.text(x + cw / 2, y, text, size, color, style).setOrigin(0.5);
+        const t = this.text(x + cw / 2, top + y, text, size, color, style).setOrigin(0.5);
         t.setScale(Math.min(1, (cw - 14) / t.width));
       };
-      line(102, b.title, 18);
-      line(123, b.date, 13, '#6b5d42', 'italic');
+      line(12, b.title, 16);
+      line(27, b.date, 12, '#6b5d42', 'italic');
       const winner = c.results[b.id]?.winner;
       const note = winner ? historyNote(b.id, winner) : '';
-      const at = note ? 145 : 152;
-      if (note) line(165, note, 13, '#6b5d42', 'italic');
-      if (!winner) line(at, b === next ? 'Next' : 'To come', 18);
-      else if (c.side) line(at, winner === c.side ? '★ Won' : '✕ Lost', 18);
-      else line(at, `★ ${SIDE_COLORS[winner].name}`, 18, SIDE_COLORS[winner].css);
-      if (winner) this.linkToPaper(c, b, x, 84, cw, 96);
+      const at = note ? 41 : 46;
+      if (note) line(54, note, 11, '#6b5d42', 'italic');
+      if (!winner) line(at, b === next ? 'Next' : 'To come', 15);
+      else if (c.side) line(at, winner === c.side ? '★ Won' : '✕ Lost', 15);
+      else line(at, `★ ${SIDE_COLORS[winner].name}`, 15, SIDE_COLORS[winner].css);
+      if (winner) this.linkToPaper(c, b, x, top, cw, ch);
     });
     if (BATTLES.some((b) => c.results[b.id]))
       this.text(GAME_W / 2, 640, 'Click a finished battle to read its newspaper or fight it again.', 15, INK, 'italic').setOrigin(0.5);
 
-    panel(this, X, 196, W, 424);
-    this.add.rectangle(X + 8, 204, W - 16, 50, c.side ? SIDE_COLORS[c.side].main : NEUTRAL).setOrigin(0);
-    this.text(GAME_W / 2, 229, `${campaignName(c)}: ${next.title}`, 25, '#ffffff', 'bold').setOrigin(0.5);
+    panel(this, X, 226, W, 400);
+    this.add.rectangle(X + 8, 234, W - 16, 46, c.side ? SIDE_COLORS[c.side].main : NEUTRAL).setOrigin(0);
+    this.text(GAME_W / 2, 257, `${campaignName(c)}: ${next.title}`, 24, '#ffffff', 'bold').setOrigin(0.5);
 
     const body: string[] = [];
     const before = BATTLES[BATTLES.indexOf(next) - 1];
@@ -163,14 +168,14 @@ export class CampaignScene extends Phaser.Scene {
       const { points } = standing(c);
       body.push(`Campaign points: Union ${points.union}, Confederate ${points.confederate}`);
     }
-    this.text(X + 36, 268, body.join('\n\n'), 18).setWordWrapWidth(W - 72);
+    this.text(X + 36, 292, body.join('\n\n'), 18).setWordWrapWidth(W - 72);
 
     makeButton(
       this,
       GAME_W / 2 - 140,
-      554,
+      562,
       280,
-      56,
+      54,
       c.side ? 'March to battle' : 'Watch the battle',
       () => {
         music.unlock();
@@ -204,7 +209,7 @@ export class CampaignScene extends Phaser.Scene {
     const title = winner ? `The ${winner === 'union' ? 'Union' : 'Confederacy'} wins the campaign${tieBroken ? ' on a tiebreak' : ''}, ${score}` : `The campaign is a draw, ${score}`;
     this.text(GAME_W / 2, 117, title, 28, '#ffffff', 'bold').setOrigin(0.5);
 
-    const cols = [x + 30, x + 230, x + 400, x + 640, x + 760, x + 870, x + 960, x + 1050];
+    const cols = [x + 30, x + 185, x + 455, x + 660, x + 765, x + 870, x + 960, x + 1050];
     const row = (y: number, cells: string[], size: number, color = INK, style = '') =>
       cells.map((t, i) => this.text(cols[i], y, t, size, color, style).setOrigin(i < 3 ? 0 : 0.5, 0.5));
     const GREY = '#6b5d42';
@@ -213,29 +218,27 @@ export class CampaignScene extends Phaser.Scene {
     row(184, ['Battle', 'Winner', 'How', 'Turn', 'Union', 'Conf.', 'Union', 'Conf.'], 14, GREY, 'bold');
     const rule = this.add.graphics().lineStyle(1.5, 0x8b7d5a, 1);
     const percent = (v?: number) => (v === undefined ? '–' : v > 0 && v < 0.01 ? '<1%' : `${Math.round(v * 100)}%`);
+    const rowH = Math.min(33, 284 / BATTLES.length);
     BATTLES.forEach((b, i) => {
-      const y = 214 + i * 33;
-      rule.lineBetween(x + 24, y - 16, x + w - 24, y - 16);
+      const y = 198 + (i + 0.5) * rowH;
+      rule.lineBetween(x + 24, y - rowH / 2, x + w - 24, y - rowH / 2);
       const r = c.results[b.id];
-      const cells = row(y, [b.title, `★ ${SIDE_COLORS[r.winner].name}`, r.reason ? HOW[r.reason] : '–', r.turn ? String(r.turn) : '–', percent(r.left?.union), percent(r.left?.confederate), String(pointsFor(r, 'union')), String(pointsFor(r, 'confederate'))], 17);
+      const cells = row(y, [b.title, `★ ${SIDE_COLORS[r.winner].name}`, r.reason ? HOW[r.reason] : '–', r.turn ? String(r.turn) : '–', percent(r.left?.union), percent(r.left?.confederate), String(pointsFor(r, 'union')), String(pointsFor(r, 'confederate'))], 15);
       cells[0].setFontStyle('bold');
       cells[1].setColor(SIDE_COLORS[r.winner].css).setFontStyle('bold');
       const note = historyNote(b.id, r.winner);
-      if (note) {
-        cells[1].setY(y - 6);
-        this.text(cols[1], y + 8, note, 12, GREY, 'italic').setOrigin(0, 0.5);
-      }
-      this.linkToPaper(c, b, x + 22, y - 16, w - 44, 33);
+      if (note) this.text(cols[1] + cells[1].width + 6, y, note, 12, GREY, 'italic').setOrigin(0, 0.5);
+      this.linkToPaper(c, b, x + 22, y - rowH / 2, w - 44, rowH);
     });
-    const y = 214 + BATTLES.length * 33 + 2;
-    rule.lineStyle(3, 0x2b2419, 1).lineBetween(x + 24, y - 17, x + w - 24, y - 17);
+    const y = 198 + BATTLES.length * rowH + 15;
+    rule.lineStyle(3, 0x2b2419, 1).lineBetween(x + 24, y - 14, x + w - 24, y - 14);
     row(y, ['Total', `Union ${victories(c, 'union')}, Confederate ${victories(c, 'confederate')}`, '', '', percent(left?.union), percent(left?.confederate), String(points.union), String(points.confederate)], 18, INK, 'bold');
 
     const notes = ['Click a battle to read its newspaper or fight it again.', `${WIN_POINTS} points for a win, ${LOSS_POINTS} for a loss.`];
     if (tieBroken) notes.push(`The points are level, so the side with more of its army left on average wins.`);
     if (c.side) notes.push(`You led the ${SIDE_COLORS[c.side].name} side and won ${victories(c, c.side)} of ${BATTLES.length} battles.`);
     notes.push('However these battles went, the real war ended with the Union restored and slavery abolished.');
-    this.text(GAME_W / 2, y + 24, notes.join(' '), 15, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
-    makeButton(this, GAME_W / 2 - 140, 576, 280, 50, 'New campaign', () => this.newCampaign(), { fontSize: 21 });
+    this.text(GAME_W / 2, y + 18, notes.join(' '), 15, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
+    makeButton(this, GAME_W / 2 - 140, 582, 280, 48, 'New campaign', () => this.newCampaign(), { fontSize: 21 });
   }
 }

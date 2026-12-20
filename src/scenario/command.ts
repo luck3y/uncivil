@@ -286,6 +286,54 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: ['c_cobb'] }),
   ],
 
+  'wilderness-1864': [
+    army('Army of the Potomac', 'Meade', '', [
+      corps('II Corps', 'Hancock', 'u_tidball', [
+        div('1st Division', 'Barlow', 'u_miles u_brooke u_smyth'),
+        div('2nd Division', 'Gibbon', 'u_webb u_carroll'),
+        div('3rd Division', 'Birney', 'u_ward u_hays'),
+        div('4th Division', 'Mott', 'u_mcallister'),
+      ]),
+      corps('V Corps', 'Warren', 'u_wainwright', [
+        div('1st Division', 'Griffin', 'u_ayres u_bartlett'),
+        div('2nd Division', 'Robinson', 'u_baxter'),
+        div('3rd Division', 'Crawford', 'u_mccandless'),
+        div('4th Division', 'Wadsworth', 'u_cutler u_stone u_rice', { next: { event: 'wet_blanket', leader: 'Cutler' } }),
+      ]),
+      corps('VI Corps', 'Sedgwick', '', [
+        div('1st Division', 'Wright', 'u_upton u_russell u_shaler'),
+        div('2nd Division', 'Getty', 'u_wheaton u_lagrant u_eustis'),
+        div('3rd Division', 'Ricketts', 'u_seymour'),
+      ]),
+      corps('Cavalry Corps', 'Sheridan', '', [
+        div('1st Division', 'Merritt', 'u_custer'),
+        div('3rd Division', 'Wilson', 'u_hammond', { at: 'away' }),
+      ], { at: 'away' }),
+    ], { at: { x: 14, y: 5 } }),
+    corps('IX Corps', 'Burnside', '', [
+      div('1st Division', 'Stevenson', 'u_leasure'),
+      div('2nd Division', 'Potter', 'u_sgriffin'),
+      div('3rd Division', 'Willcox', 'u_hartranft'),
+    ]),
+    army('Army of Northern Virginia', 'R. E. Lee', '', [
+      corps('First Corps', 'Longstreet', '', [
+        div("Field's Division", 'Field', 'c_gregg c_perryw c_gtanderson c_jenkins'),
+        div("Kershaw's Division", 'Kershaw', 'c_henagan c_humphreys c_wofford'),
+      ], { next: { event: 'longstreet_shot', leader: 'Field' } }),
+      corps('Second Corps', 'Ewell', 'c_long', [
+        div("Early's Division", 'Early', 'c_gordon c_pegram'),
+        div("Johnson's Division", 'E. Johnson', 'c_walker c_stafford c_jones'),
+        div("Rodes's Division", 'Rodes', 'c_battle c_doles c_daniel c_ramseur c_rjohnston'),
+      ]),
+      corps('Third Corps', 'A. P. Hill', 'c_poague', [
+        div("Heth's Division", 'Heth', 'c_cooke c_davis c_kirkland c_hwalker'),
+        div("Wilcox's Division", 'Wilcox', 'c_lane c_scales c_mcgowan c_thomas'),
+        div("Anderson's Division", 'R. H. Anderson', 'c_mahone c_perrin'),
+      ]),
+      corps('Cavalry Corps', 'Stuart', 'c_rosser', [], { at: 'away' }),
+    ], { at: { x: 10, y: 10 } }),
+  ],
+
   'five-forks-1865': [
     army('Army of the Shenandoah', 'Sheridan', '', [
       corps('V Corps', 'Warren', '', [

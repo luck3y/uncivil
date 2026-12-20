@@ -287,11 +287,11 @@ export const FIVE_FORKS: Scenario = {
 
   edge: {
     union: {
-      text: "With Bragg beaten at Chattanooga, Grant has men to spare: Davies's brigade of cavalry is rested and ready with Sheridan.",
+      text: "Your win in the Wilderness cost Lee men whom he could not replace: Davies's brigade of cavalry has time to rest, and rides with Sheridan.",
       unit: { id: 'u_davies', side: 'union', type: 'cavalry', name: '1st Brigade (Davies)', leader: 'Brig. Gen. Henry Davies', x: 10, y: 12, hp: 80, order: { kind: 'defend', x: 10, y: 12, radius: 2, untilTurn: 7 } },
     },
     confederate: {
-      text: "Because you held at Chattanooga, Lee has a few more men to give: Hunton's brigade joins Pickett in the works.",
+      text: "Because you won in the Wilderness, Lee has a few more men to give: Hunton's brigade joins Pickett in the works.",
       unit: { id: 'c_hunton', side: 'confederate', type: 'infantry', name: "Hunton's Virginians", leader: 'Brig. Gen. Eppa Hunton', x: 13, y: 5, hp: 86, order: { kind: 'defend', x: 13, y: 5, radius: 1 } },
     },
   },

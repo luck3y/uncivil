@@ -20,11 +20,12 @@ export interface PaperPicture {
 export interface BattlePapers {
   place: string;
   wikipedia: string;
-  realWinner: Side;
+  /** 'neither' when the real battle had no clear winner. */
+  realWinner: Side | 'neither';
   /** By winning side. The tutorial has no battle to report, only the history. */
   won?: Record<Side, PaperStory>;
   history: PaperStory & { losses: string };
-  /** Printed with the report of that side's win. The history uses the real winner's. */
+  /** Printed with the report of that side's win. The history uses the real winner's, or the other side's if nobody won. */
   pictures: Partial<Record<Side, PaperPicture>>;
 }
 
@@ -230,6 +231,33 @@ export const PAPERS: Record<string, BattlePapers> = {
     pictures: {
       union: { file: 'chattanooga-union', caption: 'Confederate guns captured in the real battle. Photograph, about 1863-1865.' },
       confederate: { file: 'chattanooga-confederate', caption: 'Missionary Ridge, seen from Orchard Knob. Wartime photograph.' },
+    },
+  },
+  'wilderness-1864': {
+    place: 'Spotsylvania County, Virginia',
+    wikipedia: wiki('Battle_of_the_Wilderness'),
+    realWinner: 'neither',
+    won: {
+      union: {
+        headline: 'GRANT BEATS LEE IN THE WOODS!',
+        deck: 'For once, the army is not turning back.',
+        text: "General Grant met General Lee for the first time, in a forest where a man could not see the man he was shooting at. When it was over, Lee's army was the one that had to give way.\n\nSoldiers say that the hardest thing was not the musketry but the fires. They also say that at the crossroads the column turned south, and that tired men threw their hats in the air.",
+      },
+      confederate: {
+        headline: 'GRANT STOPPED AT THE BROCK ROAD!',
+        deck: 'Lee beats the new man from the West in his first battle.',
+        text: "Everybody said that General Grant had never met Bobby Lee. Now he has. Lee caught his great army in the Wilderness, where its numbers and its cannon were no use, and shut the road to Richmond in its face.\n\nEvery Union general before this one went home after such a battle. People here wonder whether he knows that he is supposed to.",
+      },
+    },
+    history: {
+      headline: 'NOBODY WINS IN THE WILDERNESS',
+      deck: 'Two days of slaughter, and then Grant marches south.',
+      text: "On the second morning Hancock nearly broke Lee's army. Then Longstreet arrived and nearly broke Hancock's, until he was shot by his own men. At dusk both armies were about where they had started, and the woods were burning with the wounded in them.\n\nEvery Union army beaten in Virginia before had gone back across the river. Grant ordered a night march south, around Lee, toward Spotsylvania. The fighting hardly stopped again until the war was over.",
+      losses: 'Killed, wounded and missing: Union about 17,700, Confederate about 11,000.',
+    },
+    pictures: {
+      union: { file: 'wilderness-union', caption: 'Wounded men escape from the burning woods. Drawn there by Alfred Waud, 1864.' },
+      confederate: { file: 'wilderness-confederate', caption: 'Confederates take part of the burning log works on the Brock Road. After a sketch by Alfred Waud.' },
     },
   },
   'five-forks-1865': {

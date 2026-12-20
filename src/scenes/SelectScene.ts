@@ -31,12 +31,13 @@ export class SelectScene extends Phaser.Scene {
     const x = 30;
     const w = 350;
     panel(this, x, 80, w, 560);
-    const row = 64;
-    BATTLES.forEach((b, i) => makeButton(this, x + 16, 96 + i * row, w - 32, 50, `${b.title}  ·  ${b.date}`, () => pick(i), { fontSize: 15 }));
+    const row = Math.min(64, 532 / BATTLES.length);
+    const h = Math.min(50, row - 6);
+    BATTLES.forEach((b, i) => makeButton(this, x + 16, 94 + i * row, w - 32, h, `${b.title}  ·  ${b.date}`, () => pick(i), { fontSize: 15 }));
     const marks = this.add.graphics();
     const pick = (i: number) => {
       this.picked = i;
-      marks.clear().lineStyle(5, 0xd9a520, 1).strokeRoundedRect(x + 14, 94 + i * row, w - 28, 54, 8);
+      marks.clear().lineStyle(5, 0xd9a520, 1).strokeRoundedRect(x + 14, 92 + i * row, w - 28, h + 4, 8);
       this.showDetail();
     };
     const y = 96 + BATTLES.length * row + 10;
