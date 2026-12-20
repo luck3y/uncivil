@@ -75,7 +75,7 @@ export class SfxSynth {
    * carriage behind its team. `splashes` are offsets (s) when it enters a ford.
    */
   move(at: number, type: UnitType, dur: number, splashes: number[] = []) {
-    if (type === 'infantry') {
+    if (type === 'infantry' || type === 'sharpshooter') {
       const n = Math.max(3, Math.round(dur / 0.13));
       for (let i = 0; i < n; i++) this.footfall(at + i * 0.13, i % 2 ? 0.95 : 1.25);
     } else if (type === 'cavalry') {
@@ -125,6 +125,9 @@ export class SfxSynth {
       for (let i = 0; i < 2 + Math.round(power * 3); i++) this.saber(at + 0.08 + i * rand(0.07, 0.11), 0.13);
     } else if (type === 'horse') {
       this.cannon(at, 0); // light guns, fired straight at the target
+    } else if (type === 'sharpshooter') {
+      // a few aimed shots, one at a time
+      for (let i = 0; i < 2 + Math.round(power * 2); i++) this.musketry(at + i * rand(0.22, 0.34), 1, 0, 0.45);
     } else {
       this.musketry(at, 4 + Math.round(power * 14), 0.28, 0.3 + power * 0.25);
     }

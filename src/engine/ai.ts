@@ -144,13 +144,13 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
       pos += (here - d) * 1.5;
     }
 
-    if (stats.guns) {
-      // Guns stay out of reach of enemy infantry and want targets next turn.
+    if (stats.maxRange > 1) {
+      // Guns and sharpshooters stay out of reach of enemy infantry and want targets next turn.
       const adjEnemies = enemies.filter((e) => !UNIT_STATS[e.type].indirect && manhattan(e, tile) <= UNIT_STATS[e.type].move).length;
       pos -= adjEnemies * 2.5;
       const inRange = enemies.some((e) => {
         const d = manhattan(e, tile);
-        return d >= stats.minRange && d <= stats.maxRange + (isHigh(terrainAt(state, tile.x, tile.y)) ? 1 : 0);
+        return d >= stats.minRange && d <= stats.maxRange + (stats.guns && isHigh(terrainAt(state, tile.x, tile.y)) ? 1 : 0);
       });
       if (inRange) pos += 2;
     } else {

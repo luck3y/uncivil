@@ -88,6 +88,7 @@ export const CHANCELLORSVILLE: Scenario = {
     { id: 'u_carr', side: 'union', type: 'infantry', name: '1st Brigade (Carr)', leader: 'Brig. Gen. Joseph Carr', x: 14, y: 3, hp: 95, order: { kind: 'defend', x: 12, y: 5, radius: 2 } },
     { id: 'u_mott', side: 'union', type: 'infantry', name: '3rd Brigade (Mott)', leader: 'Brig. Gen. Gershom Mott', x: 14, y: 4, hp: 95, order: { kind: 'defend', x: 13, y: 6, radius: 2 } },
     { id: 'u_randolph', side: 'union', type: 'artillery', name: 'Hazel Grove Guns', leader: 'Capt. George Randolph', x: 11, y: 10, hp: 95, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_berdan', side: 'union', type: 'sharpshooter', name: "Berdan's Sharpshooters", leader: 'Col. Hiram Berdan', x: 8, y: 11, hp: 60, order: { kind: 'defend', x: 9, y: 11, radius: 2 } },
     { id: 'u_huey', side: 'union', type: 'cavalry', name: '8th Pa. Cavalry', leader: 'Maj. Pennock Huey', x: 11, y: 8, hp: 48, order: { kind: 'hold', radius: 3 } },
     // ---- Union: Slocum's Twelfth Corps ----
     { id: 'u_knipe', side: 'union', type: 'infantry', name: '1st Brigade (Knipe)', leader: 'Brig. Gen. Joseph Knipe', x: 13, y: 8, hp: 76, order: { kind: 'defend', x: 12, y: 8, radius: 2 } },
@@ -121,6 +122,7 @@ export const CHANCELLORSVILLE: Scenario = {
       turn: 5, side: 'confederate',
       units: [
         { id: 'c_iverson', side: 'confederate', type: 'infantry', name: "Iverson's Brigade", leader: 'Brig. Gen. Alfred Iverson', x: 0, y: 3 },
+        { id: 'c_blackford', side: 'confederate', type: 'sharpshooter', name: "Rodes's Sharpshooters (Blackford)", leader: 'Maj. Eugene Blackford', x: 1, y: 3, hp: 60 },
         { id: 'c_oneal', side: 'confederate', type: 'infantry', name: "Rodes's Brigade (O'Neal)", leader: "Col. Edward O'Neal", x: 1, y: 5 },
         { id: 'c_doles', side: 'confederate', type: 'infantry', name: "Doles's Georgians", leader: 'Brig. Gen. George Doles', x: 1, y: 7 },
         { id: 'c_ramseur', side: 'confederate', type: 'infantry', name: "Ramseur's Brigade", leader: 'Brig. Gen. Stephen Ramseur', x: 0, y: 7 },

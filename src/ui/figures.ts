@@ -28,6 +28,8 @@ const POSES: Record<string, string> = {
   'union-horse': new URL('../assets/units/union-horse-poses.png', import.meta.url).href,
   'confederate-horse': new URL('../assets/units/confederate-horse-poses.png', import.meta.url).href,
 };
+/** Whose figures a kind of unit shows until it has its own. */
+const BORROWS: Partial<Record<UnitType, UnitType>> = { horse: 'artillery', sharpshooter: 'infantry' };
 const SPRITE_SIZE = 32;
 /** A figure is enlarged in hard-edged steps first, then shown smaller, so the pixels stay even. */
 const SPRITE_STEPS = 5;
@@ -47,8 +49,8 @@ function poseOf(id: string, count: number): number {
 
 /** The pixel art figure of a unit, in its own pose when the row of poses is there, or null without any. */
 function spriteFigure(scene: Phaser.Scene, type: UnitType, side: Side, id?: string): Phaser.GameObjects.Image | null {
-  // horse artillery borrows the field batteries' art until it has its own
-  const plain = type === 'horse' && !scene.textures.exists(`${side}-horse-poses`) ? `${side}-artillery` : `${side}-${type}`;
+  // a new kind of unit borrows the nearest kind's art until it has its own
+  const plain = BORROWS[type] && !scene.textures.exists(`${side}-${type}-poses`) ? `${side}-${BORROWS[type]}` : `${side}-${type}`;
   // a unit on the map keeps its own pose; elsewhere the first pose stands in when there is no single figure
   const key = (id !== undefined || !scene.textures.exists(plain)) && scene.textures.exists(`${plain}-poses`) ? `${plain}-poses` : plain;
   if (!scene.textures.exists(key)) return null;
@@ -255,7 +257,7 @@ export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, 
 
   const g = scene.add.graphics();
   const pal = PALETTES[side];
-  if (type === 'infantry') drawInfantry(g, pal);
+  if (type === 'infantry' || type === 'sharpshooter') drawInfantry(g, pal);
   else if (type === 'cavalry') drawCavalry(g, pal);
   else drawArtillery(g, pal);
   const k = type === 'cavalry' ? 0.81 : 1.03;

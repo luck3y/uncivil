@@ -896,7 +896,7 @@ export class BattleScene extends Phaser.Scene {
     if (UNIT_STATS[u.type].indirect && moved) {
       this.menu.add(
         this.add
-          .text(mx, my + items.length * (h + 4) + 2, 'Guns cannot move\nand fire in one turn', { ...lettering(12), color: '#efe3c2' })
+          .text(mx, my + items.length * (h + 4) + 2, `${UNIT_STATS[u.type].label} cannot move\nand fire in one turn`, { ...lettering(12), color: '#efe3c2' })
           .setStroke('#000', 3),
       );
     }
@@ -1202,7 +1202,7 @@ export class BattleScene extends Phaser.Scene {
   /** Water at a ford, or dust behind horses. `x` and `y` are where the unit is coming from. */
   private kickUp(type: UnitType, to: Point, x: number, y: number) {
     if (terrainAt(this.state, to.x, to.y) === 'ford') playEffect(this, 'splash', centerX(to.x), centerY(to.y) + 8, { scale: 0.8, depth: 11 });
-    else if (type !== 'infantry' && !this.state.scenario.snow) playEffect(this, 'dust', x, y + 12, { scale: type === 'cavalry' ? 0.55 : 0.4, flip: centerX(to.x) < x, depth: 9, grow: 1.3 });
+    else if (type !== 'infantry' && type !== 'sharpshooter' && !this.state.scenario.snow) playEffect(this, 'dust', x, y + 12, { scale: type === 'cavalry' ? 0.55 : 0.4, flip: centerX(to.x) < x, depth: 9, grow: 1.3 });
   }
 
   /** The flash and smoke of one side's fire, and where it strikes. */
@@ -1212,14 +1212,15 @@ export class BattleScene extends Phaser.Scene {
     const ahead = (d: number): [number, number] => [ax + Math.cos(angle) * d, ay + Math.sin(angle) * d];
     if (type === 'cavalry') return playEffect(this, 'sabers', (ax + bx) / 2, (ay + by) / 2, { grow: 1.25 });
     const guns = UNIT_STATS[type].guns;
-    playEffect(this, guns ? 'cannon' : 'volley', ...ahead(guns ? 38 : 30), { angle, scale: type === 'artillery' ? 1 : 0.85 });
-    if (UNIT_STATS[type].indirect) return; // its shell makes its own mark
+    playEffect(this, guns ? 'cannon' : 'volley', ...ahead(guns ? 38 : 30), { angle, scale: type === 'artillery' ? 1 : type === 'sharpshooter' ? 0.55 : 0.85 });
+    if (guns && UNIT_STATS[type].indirect) return; // its shell makes its own mark
     const wet = ['ford', 'river', 'water'].includes(terrainAt(this.state, to.x, to.y));
     this.time.delayedCall(90, () => playEffect(this, wet ? 'splash' : 'dirt', bx, by + 8, { scale: 0.9 }));
   }
 
   private async animateAttack(from: Point, to: Point, damage: number, counter: number, attacker: Shooter, defender: Shooter) {
-    const indirect = UNIT_STATS[attacker.type].indirect;
+    // a shell from field guns; sharpshooters' bullets fly straight like a volley
+    const indirect = UNIT_STATS[attacker.type].indirect && UNIT_STATS[attacker.type].guns;
     const g = this.add.graphics().setDepth(40);
     const art = hasEffects(this);
     this.showFire(attacker.type, from, to);

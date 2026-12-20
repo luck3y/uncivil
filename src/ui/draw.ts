@@ -122,6 +122,11 @@ function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean):
     // the gun's dot with cavalry's slash: artillery that rides
     g.lineBetween(fx, fy + fh, fx + fw, fy);
     g.fillStyle(0x1a1a1a, 1).fillCircle(fx + fw / 2, fy + fh / 2, 4);
+  } else if (u.type === 'sharpshooter') {
+    // infantry's cross over a rifle's sight: riflemen who aim
+    g.lineBetween(fx, fy, fx + fw, fy + fh);
+    g.lineBetween(fx + fw, fy, fx, fy + fh);
+    g.strokeCircle(fx + fw / 2, fy + fh / 2, 4.5);
   } else {
     g.fillStyle(0x1a1a1a, 1).fillCircle(fx + fw / 2, fy + fh / 2, 4);
   }

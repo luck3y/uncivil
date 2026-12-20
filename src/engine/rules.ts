@@ -251,12 +251,17 @@ export function computeDamage(
   if (base <= 0) return 0;
   const aHp = Math.ceil(attackerHp / 10);
   const dHp = Math.ceil(defenderHp / 10);
-  const stars = TERRAIN[terrainAt(state, defender.x, defender.y)].defense;
+  const ground = terrainAt(state, defender.x, defender.y);
+  const stars = TERRAIN[ground].defense + (hidesIn(defender, ground) ? 1 : 0);
   const lead = (hasBonus(state, attacker, 'attack') ? ATTACK_BONUS : 1) * (hasBonus(state, defender, 'defend') ? DEFEND_BONUS : 1) * difficultyFactor(state, attacker.side, defender.side);
   const raw = (base + luck) * DAMAGE_SCALE * lead * (aHp / 10) * ((100 - stars * dHp) / 100);
   return Math.max(0, Math.floor(raw));
 }
 
+
+/** Sharpshooters are harder to hit among trees and buildings. */
+export const HIDING: Terrain[] = ['woods', 'house', 'town'];
+export const hidesIn = (u: Unit, t: Terrain): boolean => u.type === 'sharpshooter' && HIDING.includes(t);
 
 /** Strength a defender fires back with, blending pre- and post-hit strength. */
 function returnFireHp(before: number, after: number): number {
