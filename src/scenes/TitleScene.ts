@@ -68,7 +68,7 @@ export class TitleScene extends Phaser.Scene {
       .text(
         GAME_W / 2,
         GAME_H - 22,
-        'Leaders and units are historical; dialog is dramatized. Map tiles by Andre Mari Coppola (Toen), CC BY 4.0, changed. Newspaper pictures from Wikimedia Commons.',
+        'Leaders and units are historical; dialog is dramatized. Map tiles and soldiers made with PixelLab. Newspaper pictures from Wikimedia Commons.',
         { fontFamily: FONT, fontSize: '14px', color: INK },
       )
       .setOrigin(0.5);
