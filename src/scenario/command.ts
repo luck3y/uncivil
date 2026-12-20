@@ -110,6 +110,28 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 12, y: 13 }, next: { event: 'johnston_falls', leader: 'Beauregard', at: { x: 3, y: 13 } } }),
   ],
 
+  'gaines-mill-1862': [
+    army('Army of the Potomac', 'McClellan', 'u_cooke', [
+      corps('V Corps', 'Porter', '', [
+        div("Morell's Division", 'Morell', 'u_butterfield u_martindale u_griffin u_weeden'),
+        div("Sykes's Division", 'Sykes', 'u_warren u_chapman u_buchanan u_weed'),
+        div("McCall's Division", 'McCall', 'u_meade u_seymour u_reynolds u_dehart'),
+      ], { at: { x: 13, y: 7 } }),
+      corps('VI Corps', 'Franklin', '', [div("Slocum's Division", 'Slocum', 'u_taylor u_newton u_bartlett')], { at: 'away' }),
+      corps('II Corps', 'Sumner', '', [div("Richardson's Division", 'Richardson', 'u_meagher u_french u_caldwell')], { at: 'away' }),
+    ], { at: 'away' }),
+    army('Army of Northern Virginia', 'R. E. Lee', '', [
+      corps('Light Division', 'A. P. Hill', 'c_gregg c_branch c_jranderson c_field c_archer c_pender c_pegram'),
+      corps('Right Wing', 'Longstreet', 'c_pickett c_wilcox c_pryor c_rhanderson c_washington'),
+      corps('Left Wing', 'D. H. Hill', 'c_garland c_gbanderson c_rodes c_bondurant c_ripley'),
+      corps("Jackson's Command", 'T. J. Jackson', '', [
+        div("Ewell's Division", 'Ewell', 'c_louisiana c_trimble c_elzey'),
+        div("Whiting's Division", 'Whiting', 'c_hood c_law'),
+        div("Jackson's Division", 'T. J. Jackson', 'c_lawton c_winder'),
+      ]),
+    ], { at: { x: 5, y: 3 } }),
+  ],
+
   'second-bull-run-1862': [
     army('Army of Virginia', 'Pope', '', [
       corps('I Corps', 'Sigel', 'u_milroy u_sigelguns', [

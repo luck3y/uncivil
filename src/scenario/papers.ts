@@ -152,6 +152,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'shiloh-confederate', caption: "A Union battery is driven back on the real battle's first morning. Wood engraving, 1862." },
     },
   },
+  'gaines-mill-1862': {
+    place: 'New Cold Harbor, Virginia',
+    wikipedia: wiki("Battle_of_Gaines'_Mill"),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'PORTER STANDS LIKE A WALL!',
+        deck: 'One corps holds off the whole rebel army until dark.',
+        text: "All day long they came down into Boatswain's Swamp, and at night most of them were still there. General Porter held his hill against Lee, Longstreet, two Hills and Stonewall Jackson, who was late.\n\nGeneral McClellan had sixty thousand men on the other side of the river. He sent his warmest congratulations, and some axes without handles.",
+      },
+      confederate: {
+        headline: 'RICHMOND IS SAVED!',
+        deck: 'The Texans go through three Union lines in one charge.',
+        text: "Nobody in this city will say Granny Lee again. At sunset he sent the whole army across the swamp at once. Hood's Texans walked down the hill without firing a shot, and then they ran up the other side.\n\nWindows rattled in Richmond until nine o'clock. Crowds stood on the roofs to look at the flashes. The young Napoleon is now looking for his boats.",
+      },
+    },
+    history: {
+      headline: 'THE HILL FALLS AT SUNSET',
+      deck: "Lee's first victory, and one of his most costly.",
+      text: "For six hours Lee's brigades went into the swamp one after another and were shot down. Jackson lost his way and came late. About seven o'clock everybody attacked together, and Hood and Pickett broke the line.\n\nMcClellan still had many more men than Lee. But he was beaten in his own mind, and retreated to the James River. The war would last almost three more years.",
+      losses: 'Killed, wounded and missing: Union about 6,800, Confederate about 8,000.',
+    },
+    pictures: {
+      union: { file: 'gainesmill-union', caption: 'A messenger finds General Porter in the battle. Sketch by Alfred Waud, 1862.' },
+      confederate: { file: 'gainesmill-confederate', caption: 'Confederates capture disabled guns. Sketch by Alfred Waud.' },
+    },
+  },
   'second-bull-run-1862': {
     place: 'Manassas, Virginia',
     wikipedia: wiki('Second_Battle_of_Bull_Run'),

@@ -96,6 +96,7 @@ const LOOKS: Record<string, Look> = {
   sturgis: { face: 'round', hair: DARK, style: 'wavy', moustache: 'droop', beard: 'goatee', brow: 'calm' },
   totten: { face: 'oval', hair: DARK, style: 'short', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'stern' },
   cfsmith: { face: 'gaunt', hair: WHITE, style: 'receding', moustache: 'droop', brow: 'stern', lined: true },
+  butterfield: { face: 'oval', hair: DARK, style: 'wavy', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   // Confederate
   beauregard: { hair: BLACK_HAIR, beard: 'goatee', moustache: 'curled', hat: 'kepi', brow: 'calm' },
   johnston: { hair: GREY, style: 'bald', beard: 'goatee', moustache: 'thick', brow: 'calm', lined: true },

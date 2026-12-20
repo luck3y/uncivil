@@ -354,11 +354,11 @@ export const SECOND_BULL_RUN: Scenario = {
 
   edge: {
     union: {
-      text: "Your win at Shiloh has sent men and guns east: Piatt's brigade comes out from Washington and guards Henry Hill.",
+      text: "Your win at Gaines's Mill has brought McClellan's men home sooner: Piatt's brigade comes out from Washington and guards Henry Hill.",
       unit: { id: 'u_piatt', side: 'union', type: 'infantry', name: "Piatt's Brigade", leader: 'Brig. Gen. Abram Piatt', x: 18, y: 10, hp: 80, order: { kind: 'defend', x: 17, y: 10, radius: 2 } },
     },
     confederate: {
-      text: "Your win at Shiloh lets Lee call in more men from the coast: Drayton's brigade is there already, and marches with Jackson.",
+      text: "Your win at Gaines's Mill lets Lee call in more men from the coast: Drayton's brigade is there already, and marches with Jackson.",
       unit: { id: 'c_drayton', side: 'confederate', type: 'infantry', name: "Drayton's Brigade", leader: 'Brig. Gen. Thomas Drayton', x: 3, y: 5, hp: 80, order: { kind: 'defend', x: 5, y: 6, radius: 2 } },
     },
   },

@@ -13,6 +13,7 @@ import { CHICKAMAUGA } from './chickamauga';
 import { FIVE_FORKS } from './fiveforks';
 import { FORT_DONELSON } from './fortdonelson';
 import { FREDERICKSBURG } from './fredericksburg';
+import { GAINES_MILL } from './gainesmill';
 import { GETTYSBURG } from './gettysburg';
 import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
@@ -23,7 +24,7 @@ import { WILDERNESS } from './wilderness';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, SECOND_BULL_RUN, ANTIETAM, FREDERICKSBURG, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, FREDERICKSBURG, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -56,11 +57,17 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
     confederate:
       'Two months later, the war in the West is going badly. Nashville is lost, the first Southern capital to fall. Johnston has gathered every man he can at Corinth, to destroy Grant before Buell can reach him.',
   },
+  [GAINES_MILL.id]: {
+    union:
+      "In the East, George McClellan has brought a hundred thousand men up the Peninsula by ship, and has crept to within six miles of Richmond. Yesterday the rebels attacked his right, north of the Chickahominy, and were thrown back. McClellan believes that they have twice as many men as he has. He has told Fitz John Porter to hold on for one more day, while he moves his supplies.",
+    confederate:
+      "In the East, George McClellan's huge army is six miles from Richmond. Joe Johnston is wounded, and Robert E. Lee has taken his place. The newspapers call him Granny Lee, because he is so careful. He has just left twenty-five thousand men in front of McClellan, sent all the others across the Chickahominy, and called Stonewall Jackson down from the Valley to help.",
+  },
   [SECOND_BULL_RUN.id]: {
     union:
-      "In the East, McClellan's great march on Richmond has failed. Lincoln has found another general in the West: John Pope, who says that he has only ever seen the backs of his enemies. Now he is looking for one. Stonewall Jackson has marched fifty miles around his army in two days, eaten or burned all of its supplies at Manassas, and disappeared.",
+      "McClellan's great march on Richmond is over, and his army is going home by ship. Lincoln has found another general in the West: John Pope, who says that he has only ever seen the backs of his enemies. Now he is looking for one. Stonewall Jackson has marched fifty miles around his army in two days, eaten or burned all of its supplies at Manassas, and disappeared.",
     confederate:
-      "In the East, Robert E. Lee has taken command and driven McClellan from the gates of Richmond in seven days. Now a second army is coming from the north, under John Pope, whom Lee calls a man who must be suppressed. He has cut his own army in two to do it. Jackson is behind Pope already, and Longstreet is a day's march away.",
+      "Richmond is safe, and nobody says Granny Lee any more. But a second army is coming from the north, under John Pope, whom Lee calls a man who must be suppressed. He has cut his own army in two to do it. Jackson is behind Pope already, and Longstreet is a day's march away.",
   },
   [ANTIETAM.id]: {
     union:

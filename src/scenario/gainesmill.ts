@@ -1,0 +1,309 @@
+// Battle of Gaines's Mill, June 27, 1862
+//
+// One tile is very roughly 250 yards. North is up. The Chickahominy River runs along
+// the bottom. Fitz John Porter has put his corps on Turkey Hill, the high ground in the
+// middle, and Boatswain's Swamp runs around it on the west and north. Lee comes from
+// the west with Longstreet and A. P. Hill, and from the north with D. H. Hill and Jackson.
+// The rest of McClellan's army is south of the river, and stays there.
+//
+// Dialog is dramatized, with several lines adapted from what people remembered.
+//
+// Map legend:  .=fields  ==road  f=woods  h=hill  ~=river and deep swamp
+//              F=Boatswain's Swamp, where it can be crossed  B=bridge
+//              o=house  *=Turkey Hill and Gaines's Mill
+
+import type { GameState, Scenario, Side } from '../engine/types';
+import { GAINES_MILL_HISTORY } from './gainesmillHistory';
+
+const unit = (s: GameState, id: string) => s.units.find((u) => u.id === id);
+const side = (s: GameState, sd: Side) => s.units.filter((u) => u.side === sd);
+const left = (s: GameState, sd: Side) => side(s, sd).reduce((a, u) => a + u.hp, 0) / s.fielded[sd];
+
+export const GAINES_MILL: Scenario = {
+  id: 'gaines-mill-1862',
+  title: "Gaines's Mill",
+  date: 'June 27, 1862',
+  blurb:
+    "McClellan's army is so close to Richmond that it can hear the church bells. Robert E. Lee has had his new command for less than a month. He has left a handful of men in front of the city, " +
+    "and has thrown everything else at the one Union corps north of the river. Fitz John Porter waits for him on a hill behind a swamp.",
+  history: GAINES_MILL_HISTORY,
+  terrainNames: { river: 'Chickahominy River', ford: "Boatswain's Swamp", road: 'Road', bridge: "Alexander's Bridge" },
+  width: 22,
+  height: 15,
+  map: [
+    '.f...f...f...=..f...f.',
+    '...f....f....=o...f...',
+    '.f....========.....f..',
+    'f..f..=..f..f=f..f...f',
+    '..o...=.f.FF~F~F..f...',
+    '.f=====f.F.f.=h..f..f.',
+    '*=....f.~ff.h=..oh..f.',
+    '.....f..Ff.h.*.h....f.',
+    '.f....f.~f.h.=..f...f.',
+    '...f..f.Ff..h=.f..f...',
+    'f.......~.f..=...f...f',
+    '..f..f..F....=o..f..f.',
+    '.f....f.~.f..=f....f..',
+    '~~~~~~~~~~~~~B~~~~~~~~',
+    '.f...f....f..=...f..f.',
+  ],
+  labels: [
+    { text: 'Chickahominy River', aka: ['the river'], x: 5, y: 13 },
+    { text: "Boatswain's Swamp", aka: ['the swamp', 'that swamp', 'this swamp'], x: 8, y: 9.4 },
+    { text: 'Turkey Hill', aka: ['this hill', 'that hill', 'the hill'], x: 13, y: 7.6 },
+    { text: 'McGehee house', x: 17, y: 6.6 },
+    { text: 'Old Cold Harbor', x: 15.5, y: 0.6 },
+    { text: 'New Cold Harbor', x: 7.5, y: 1.5 },
+    { text: "Gaines's Mill", x: 1, y: 6.6 },
+    { text: "Alexander's Bridge", aka: ['the bridge', 'the bridges'], x: 14, y: 14 },
+  ],
+  firstSide: 'confederate',
+  turnLimit: 14,
+  turnLimitWinner: 'union',
+  routThreshold: { union: 0.15, confederate: 0.15 },
+  noRoutWhileWaiting: ['confederate'],
+  objectives: [
+    { id: 'turkey', name: 'Turkey Hill', x: 13, y: 7, owner: 'union', capturedBy: 'confederate' },
+    { id: 'mill', name: "Gaines's Mill", x: 0, y: 6, owner: 'confederate', capturedBy: 'union' },
+  ],
+
+  units: [
+    // ---- Union: Morell's division, on the left and in the center ----
+    { id: 'u_butterfield', side: 'union', type: 'infantry', name: "Morell's 3rd Brigade (Butterfield)", leader: 'Brig. Gen. Daniel Butterfield', x: 10, y: 9, order: { kind: 'defend', x: 10, y: 9, radius: 1 } },
+    { id: 'u_martindale', side: 'union', type: 'infantry', name: "Morell's 1st Brigade (Martindale)", leader: 'Brig. Gen. John Martindale', x: 10, y: 7, order: { kind: 'defend', x: 10, y: 7, radius: 1 } },
+    { id: 'u_griffin', side: 'union', type: 'infantry', name: "Morell's 2nd Brigade (Griffin)", leader: 'Brig. Gen. Charles Griffin', x: 11, y: 5, order: { kind: 'defend', x: 11, y: 5, radius: 1 } },
+    { id: 'u_weeden', side: 'union', type: 'artillery', name: "Morell's Guns (Weeden)", leader: 'Capt. William Weeden', x: 11, y: 8, order: { kind: 'defend', x: 11, y: 8, radius: 1 } },
+    // ---- Union: Sykes's regulars, on the right ----
+    { id: 'u_warren', side: 'union', type: 'infantry', name: "Sykes's 3rd Brigade (Warren)", leader: 'Col. Gouverneur Warren', x: 13, y: 5, order: { kind: 'defend', x: 13, y: 5, radius: 1 } },
+    { id: 'u_chapman', side: 'union', type: 'infantry', name: "Sykes's 2nd Brigade (Chapman)", leader: 'Lt. Col. William Chapman', x: 15, y: 5, order: { kind: 'defend', x: 15, y: 5, radius: 1 } },
+    { id: 'u_buchanan', side: 'union', type: 'infantry', name: "Sykes's 1st Brigade (Buchanan)", leader: 'Lt. Col. Robert Buchanan', x: 17, y: 5, order: { kind: 'defend', x: 17, y: 5, radius: 1 } },
+    { id: 'u_weed', side: 'union', type: 'artillery', name: "Sykes's Guns (Weed)", leader: 'Capt. Stephen Weed', x: 15, y: 6, order: { kind: 'defend', x: 15, y: 6, radius: 1 } },
+    // ---- Union: McCall's Pennsylvanians, in reserve ----
+    { id: 'u_meade', side: 'union', type: 'infantry', name: "McCall's 2nd Brigade (Meade)", leader: 'Brig. Gen. George Meade', x: 11, y: 10, order: { kind: 'defend', x: 11, y: 9, radius: 1 } },
+    { id: 'u_seymour', side: 'union', type: 'infantry', name: "McCall's 3rd Brigade (Seymour)", leader: 'Brig. Gen. Truman Seymour', x: 13, y: 8, order: { kind: 'defend', x: 12, y: 7, radius: 2 } },
+    { id: 'u_reynolds', side: 'union', type: 'infantry', name: "McCall's 1st Brigade (Reynolds)", leader: 'Brig. Gen. John Reynolds', x: 14, y: 7, order: { kind: 'defend', x: 14, y: 6, radius: 2 } },
+    { id: 'u_dehart', side: 'union', type: 'artillery', name: "McCall's Guns (De Hart)", leader: 'Capt. Henry De Hart', x: 12, y: 6, order: { kind: 'defend', x: 12, y: 6, radius: 1 } },
+    { id: 'u_cooke', side: 'union', type: 'cavalry', name: 'Reserve Cavalry (Cooke)', leader: 'Brig. Gen. Philip St. George Cooke', x: 12, y: 11, order: { kind: 'defend', x: 11, y: 11, radius: 2 } },
+
+    // ---- Confederate: A. P. Hill's Light Division ----
+    { id: 'c_gregg', side: 'confederate', type: 'infantry', name: 'Light Division, 2nd Brigade (Gregg)', leader: 'Brig. Gen. Maxcy Gregg', x: 7, y: 3, hp: 86 },
+    { id: 'c_branch', side: 'confederate', type: 'infantry', name: 'Light Division, 4th Brigade (Branch)', leader: 'Brig. Gen. Lawrence Branch', x: 6, y: 4, hp: 86 },
+    { id: 'c_jranderson', side: 'confederate', type: 'infantry', name: 'Light Division, 3rd Brigade (J. Anderson)', leader: 'Brig. Gen. Joseph Anderson', x: 5, y: 5, hp: 86 },
+    { id: 'c_field', side: 'confederate', type: 'infantry', name: 'Light Division, 1st Brigade (Field)', leader: 'Brig. Gen. Charles Field', x: 4, y: 6, hp: 69 },
+    { id: 'c_archer', side: 'confederate', type: 'infantry', name: 'Light Division, 5th Brigade (Archer)', leader: 'Brig. Gen. James Archer', x: 4, y: 7, hp: 69 },
+    { id: 'c_pender', side: 'confederate', type: 'infantry', name: 'Light Division, 6th Brigade (Pender)', leader: 'Brig. Gen. Dorsey Pender', x: 4, y: 4, hp: 69 },
+    { id: 'c_pegram', side: 'confederate', type: 'artillery', name: 'Light Division Guns (Crenshaw)', leader: 'Capt. William Crenshaw', x: 5, y: 4, hp: 86 },
+    // ---- Confederate: Longstreet, who waits for Jackson ----
+    { id: 'c_pickett', side: 'confederate', type: 'infantry', name: "Longstreet's 3rd Brigade (Pickett)", leader: 'Brig. Gen. George Pickett', x: 2, y: 9, hp: 86, order: { kind: 'hold', radius: 1, untilTurn: 5 } },
+    { id: 'c_wilcox', side: 'confederate', type: 'infantry', name: "Longstreet's 4th Brigade (Wilcox)", leader: 'Brig. Gen. Cadmus Wilcox', x: 2, y: 10, hp: 86, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
+    { id: 'c_pryor', side: 'confederate', type: 'infantry', name: "Longstreet's 5th Brigade (Pryor)", leader: 'Brig. Gen. Roger Pryor', x: 1, y: 11, hp: 86, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
+    { id: 'c_rhanderson', side: 'confederate', type: 'infantry', name: "Longstreet's 2nd Brigade (R. Anderson)", leader: 'Brig. Gen. Richard Anderson', x: 1, y: 8, hp: 86, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
+    { id: 'c_washington', side: 'confederate', type: 'artillery', name: 'Washington Artillery (Walton)', leader: 'Col. James Walton', x: 3, y: 9, hp: 86, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
+    // ---- Confederate: D. H. Hill, at Old Cold Harbor ----
+    { id: 'c_garland', side: 'confederate', type: 'infantry', name: "D. H. Hill's 3rd Brigade (Garland)", leader: 'Brig. Gen. Samuel Garland', x: 16, y: 1, hp: 86, order: { kind: 'hold', radius: 2, untilTurn: 3 } },
+    { id: 'c_gbanderson', side: 'confederate', type: 'infantry', name: "D. H. Hill's 2nd Brigade (G. Anderson)", leader: 'Brig. Gen. George B. Anderson', x: 18, y: 1, hp: 86, order: { kind: 'hold', radius: 2, untilTurn: 3 } },
+    { id: 'c_rodes', side: 'confederate', type: 'infantry', name: "D. H. Hill's 1st Brigade (Rodes)", leader: 'Brig. Gen. Robert Rodes', x: 14, y: 0, hp: 86, order: { kind: 'hold', radius: 2, untilTurn: 3 } },
+    { id: 'c_bondurant', side: 'confederate', type: 'artillery', name: 'Jeff Davis Battery (Bondurant)', leader: 'Capt. James Bondurant', x: 15, y: 1, hp: 86, order: { kind: 'hold', radius: 1, untilTurn: 3 } },
+  ],
+
+  reinforcements: [
+    {
+      turn: 5, side: 'union',
+      units: [
+        { id: 'u_taylor', side: 'union', type: 'infantry', name: "Slocum's 1st Brigade (Taylor)", leader: 'Brig. Gen. George Taylor', x: 13, y: 14 },
+        { id: 'u_newton', side: 'union', type: 'infantry', name: "Slocum's 3rd Brigade (Newton)", leader: 'Brig. Gen. John Newton', x: 12, y: 14 },
+        { id: 'u_bartlett', side: 'union', type: 'infantry', name: "Slocum's 2nd Brigade (Bartlett)", leader: 'Col. Joseph Bartlett', x: 14, y: 14 },
+      ],
+    },
+    {
+      turn: 12, side: 'union',
+      units: [
+        { id: 'u_meagher', side: 'union', type: 'infantry', name: 'Irish Brigade (Meagher)', leader: 'Brig. Gen. Thomas Meagher', x: 13, y: 14 },
+        { id: 'u_french', side: 'union', type: 'infantry', name: "Richardson's 3rd Brigade (French)", leader: 'Brig. Gen. William French', x: 12, y: 14 },
+      ],
+    },
+    {
+      turn: 5, side: 'confederate',
+      units: [
+        { id: 'c_louisiana', side: 'confederate', type: 'infantry', name: "Ewell's 8th Brigade (Seymour)", leader: 'Col. Isaac Seymour', x: 13, y: 0, hp: 86 },
+        { id: 'c_trimble', side: 'confederate', type: 'infantry', name: "Ewell's 7th Brigade (Trimble)", leader: 'Brig. Gen. Isaac Trimble', x: 12, y: 0, hp: 86 },
+        { id: 'c_elzey', side: 'confederate', type: 'infantry', name: "Ewell's 4th Brigade (Elzey)", leader: 'Brig. Gen. Arnold Elzey', x: 11, y: 0, hp: 86 },
+      ],
+    },
+    {
+      turn: 8, side: 'confederate',
+      units: [
+        { id: 'c_hood', side: 'confederate', type: 'infantry', name: "Whiting's Texas Brigade (Hood)", leader: 'Brig. Gen. John Bell Hood', x: 7, y: 0, hp: 86 },
+        { id: 'c_law', side: 'confederate', type: 'infantry', name: "Whiting's 3rd Brigade (Law)", leader: 'Col. Evander Law', x: 6, y: 0, hp: 86 },
+        { id: 'c_lawton', side: 'confederate', type: 'infantry', name: "Jackson's 4th Brigade (Lawton)", leader: 'Brig. Gen. Alexander Lawton', x: 12, y: 0, hp: 86 },
+        { id: 'c_winder', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Winder)', leader: 'Brig. Gen. Charles Winder', x: 13, y: 0, hp: 86 },
+      ],
+    },
+  ],
+
+  characters: [
+    { id: 'porter', name: 'Fitz John Porter', title: 'Brig. Gen., V Corps', side: 'union', at: { x: 13, y: 7 }, units: ['u_seymour', 'u_reynolds', 'u_meade'] },
+    { id: 'mcclellan', name: 'George B. McClellan', title: 'Maj. Gen., Army of the Potomac', side: 'union', at: { x: 13, y: 16 } },
+    { id: 'butterfield', name: 'Daniel Butterfield', title: 'Brig. Gen., V Corps', side: 'union', units: ['u_butterfield'] },
+    { id: 'meagher', name: 'Thomas F. Meagher', title: 'Brig. Gen., Irish Brigade', side: 'union', units: ['u_meagher'] },
+    { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate', at: { x: 5, y: 3 } },
+    { id: 'aphill', name: 'A. P. Hill', title: 'Maj. Gen., Light Division', side: 'confederate', units: ['c_gregg', 'c_branch', 'c_jranderson', 'c_field', 'c_archer', 'c_pender', 'c_pegram'] },
+    { id: 'longstreet', name: 'James Longstreet', title: 'Maj. Gen., right wing', side: 'confederate', units: ['c_pickett', 'c_wilcox', 'c_pryor', 'c_rhanderson', 'c_washington'] },
+    { id: 'dhhill', name: 'D. H. Hill', title: 'Maj. Gen., left wing', side: 'confederate', units: ['c_garland', 'c_gbanderson', 'c_rodes', 'c_bondurant'] },
+    { id: 'jackson', name: 'Stonewall Jackson', title: 'Maj. Gen., Army of the Valley', side: 'confederate', units: ['c_lawton', 'c_winder', 'c_louisiana', 'c_trimble', 'c_elzey'], at: { x: 14, y: -1 } },
+    { id: 'hood', name: 'John Bell Hood', title: 'Brig. Gen., Texas Brigade', side: 'confederate', units: ['c_hood'], at: { x: 7, y: -1 } },
+    { id: 'narrator', name: 'June 1862', title: '', side: 'neutral' },
+  ],
+
+  briefing: {
+    union: [
+      'You command the V Corps, alone on the wrong side of the river.',
+      "Hold Turkey Hill. Boatswain's Swamp is in front of you, and anybody who wades through it makes an easy target.",
+      'They will not all come at the same time. Move your reserves to where they are needed.',
+      'Slocum comes over the bridge on turn 5, and two more brigades on turn 12. McClellan has sixty thousand other men. He will not send them.',
+      'VICTORY: Hold Turkey Hill for 14 turns, until it is dark, or break the Confederate army (reduce it below 15% strength after turn 8).',
+      "Capturing Gaines's Mill with infantry would also win, if you are feeling bold.",
+      'DEFEAT: Lose Turkey Hill, or fall below 15% strength.',
+    ],
+    confederate: [
+      "You command Lee's army. This is its first great battle under him, and Richmond is listening.",
+      'Take Turkey Hill, on the far side of the swamp. A. P. Hill is here already. Longstreet and D. H. Hill wait until you are all in line.',
+      'Jackson was supposed to be here this morning. Ewell comes on turn 5, the rest of them on turn 8.',
+      'One brigade at a time will not do it. Hit the whole line at once, and then push where it bends.',
+      'VICTORY: Capture Turkey Hill with infantry (it takes two or more turns), or break the Union army (reduce it below 15% strength).',
+      "DEFEAT: Lose Gaines's Mill, fail to win within 14 turns, or fall below 15% strength after turn 8.",
+    ],
+  },
+
+  events: [
+    {
+      id: 'intro',
+      trigger: 'start',
+      when: () => true,
+      lines: [
+        { speaker: 'narrator', text: 'The hottest part of a hot day. South of the river a Union observer sits in the basket of a balloon, and counts the dust clouds coming this way.' },
+        { speaker: 'relee', text: 'General Hill, those people are falling back to the river. Follow them up.', to: 'aphill' },
+        { speaker: 'aphill', text: 'My division will catch them before they can burn the bridges, sir.', to: 'relee', places: ["Alexander's Bridge"] },
+        { speaker: 'porter', text: 'Here they come. They think that we are running away. Let them get well down into the swamp.', to: 'butterfield', places: ["Boatswain's Swamp"] },
+      ],
+    },
+    {
+      id: 'chasseur',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 3,
+      lines: [
+        { speaker: 'mcclellan', text: 'General Porter, I am delighted. If the enemy are retiring and you are a chasseur, pitch in.', to: 'porter' },
+        { speaker: 'porter', text: 'They are not retiring, sir. They are coming up the hill. Could you send me some axes?', to: 'mcclellan' },
+        { speaker: 'narrator', text: 'A chasseur is a light infantryman, or a hunter. The axes were sent. They had no handles.' },
+      ],
+    },
+    {
+      id: 'where_is_jackson',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 4,
+      lines: [
+        { speaker: 'aphill', text: 'I have two thousand men down in that swamp, General, and nobody is on my left.', to: 'relee', places: ["Boatswain's Swamp"] },
+        { speaker: 'relee', text: 'Where is General Jackson?' },
+        { speaker: 'dhhill', text: 'On the wrong road, sir. The guide asked him where he wanted to go, and for once he said it.' },
+      ],
+    },
+    {
+      id: 'ewell_in',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 5,
+      lines: [
+        { speaker: 'porter', text: "Slocum's division is on the bridge. One brigade to each place where there is a hole.", places: ["Alexander's Bridge"] },
+        { speaker: 'butterfield', text: 'That is three brigades, sir. I can show you more holes than that.', to: 'porter' },
+      ],
+    },
+    {
+      id: 'pickett_first',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 6,
+      lines: [
+        { speaker: 'longstreet', text: 'I am in the very place from which the enemy would like me to attack him. Pickett, go and make some noise.', to: 'relee' },
+      ],
+    },
+    {
+      id: 'jackson_comes',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 8,
+      lines: [
+        { speaker: 'relee', text: 'Ah, General. I am very glad to see you. I had hoped to be with you before.', to: 'jackson' },
+        { speaker: 'jackson', text: '...' },
+        { speaker: 'relee', text: 'That fire is very heavy. Do you think your men can stand it?', to: 'jackson' },
+        { speaker: 'jackson', text: 'They can stand almost anything. They can stand that.', to: 'relee' },
+      ],
+    },
+    {
+      id: 'hood_lee',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 10 && !!unit(s, 'c_hood'),
+      lines: [
+        { speaker: 'relee', text: 'This must be done, General. Can you break his line?', to: 'hood', places: ['Turkey Hill'] },
+        { speaker: 'hood', text: 'I will try.', to: 'relee' },
+        { speaker: 'relee', text: 'May God be with you.', to: 'hood' },
+        { speaker: 'hood', text: 'Nobody fires before I say so. If we stop to shoot, we stay there.' },
+      ],
+    },
+    {
+      id: 'last_help',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 12,
+      lines: [
+        { speaker: 'porter', text: 'I need help, General. Everything I have is in the line.', to: 'mcclellan' },
+        { speaker: 'mcclellan', text: 'General Magruder is making a great deal of noise in front of me. I can spare you two brigades.', to: 'porter' },
+        { speaker: 'meagher', text: 'Two will do. Take off your coats, boys!' },
+      ],
+    },
+    {
+      id: 'butterfield_flag',
+      trigger: 'afterAction',
+      when: (s) => s.turn > 4 && !!unit(s, 'u_butterfield') && unit(s, 'u_butterfield')!.hp <= 50,
+      lines: [
+        { speaker: 'butterfield', text: 'Give me that flag! Your ammunition is never so short that you have no bayonet. Stand here with me!' },
+      ],
+    },
+    {
+      id: 'union_wavering',
+      trigger: 'afterAction',
+      when: (s) => s.turn > 4 && left(s, 'union') < 0.5,
+      lines: [
+        { speaker: 'porter', text: 'Hold them until dark. After that we go over the bridge, and we burn it behind us.', places: ["Alexander's Bridge"] },
+      ],
+    },
+    {
+      id: 'confed_wavering',
+      trigger: 'afterAction',
+      when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
+      lines: [
+        { speaker: 'longstreet', text: 'We are spending brigades like small change, General.', to: 'relee' },
+        { speaker: 'relee', text: 'If we stop now, they will be in Richmond by the end of the week.', to: 'longstreet' },
+      ],
+    },
+  ],
+
+  edge: {
+    union: {
+      text: "Your win at Shiloh makes even McClellan a little bolder: Caldwell's brigade is already with Porter.",
+      unit: { id: 'u_caldwell', side: 'union', type: 'infantry', name: "Richardson's 1st Brigade (Caldwell)", leader: 'Brig. Gen. John Caldwell', x: 15, y: 10, hp: 40, order: { kind: 'defend', x: 14, y: 9, radius: 2 } },
+    },
+    confederate: {
+      text: "Your win at Shiloh lets the coast spare some men: Ripley's brigade is fit for a second day of fighting, and marches with A. P. Hill.",
+      unit: { id: 'c_ripley', side: 'confederate', type: 'infantry', name: "D. H. Hill's 5th Brigade (Ripley)", leader: 'Brig. Gen. Roswell Ripley', x: 9, y: 1, hp: 60 },
+    },
+  },
+
+  outro: {
+    union: [
+      { speaker: 'porter', text: 'We held them, sir. With the rest of the army we could be in Richmond tomorrow.', to: 'mcclellan', places: ['Turkey Hill'] },
+      { speaker: 'mcclellan', text: 'Splendid, splendid. How many of them were there? Two hundred thousand?', to: 'porter' },
+      { speaker: 'porter', text: 'There are a good many fewer now.', to: 'mcclellan' },
+    ],
+    confederate: [
+      { speaker: 'jackson', text: 'The men who carried this position were soldiers indeed.', to: 'hood', places: ['Turkey Hill'] },
+      { speaker: 'hood', text: 'There are not so many of them left to thank, sir.', to: 'jackson' },
+      { speaker: 'narrator', text: 'That night McClellan gave up Richmond, and began to march away. "If I save this army now," he wired to Washington, "I owe no thanks to you."' },
+    ],
+  },
+};
