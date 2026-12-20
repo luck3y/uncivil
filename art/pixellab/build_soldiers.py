@@ -16,6 +16,7 @@ POSES = {
     'union-artillery': ('right', [(6, 5), (2, 5), (4, 3), (5, 3), (6, 3), (7, 3), (8, 3), (4, 5), (6, 8), (8, 8)]),
     'confederate-artillery': ('right', [(3, 1), (2, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1), (1, 2), (2, 2), (4, 3)]),
     'union-sharpshooter': ('right', [(1, 1), (3, 1), (5, 2), (1, 5), (4, 5), (2, 6), (5, 6), (1, 7), (4, 7), (7, 7)]),
+    'confederate-sharpshooter': ('right', [(1, 1), (2, 1), (4, 2), (1, 5), (3, 5), (6, 5), (1, 6), (2, 7), (4, 7), (8, 7)]),
 }
 # kinds whose figures stand on the cell's bottom edge, lifted to stand where the infantry do
 FEET_AT = {'sharpshooter': 30}
