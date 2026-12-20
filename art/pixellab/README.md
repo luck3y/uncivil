@@ -50,5 +50,7 @@ A. P. Hill, Breckinridge, Cleburne, Gordon; Pickett, Ewell, Buckner, Forrest.
 `newspapers-small-sheet.png` has 16 front pages of about 60x45 pixels, and `newspapers-large-sheet.png` has four of
 143x91. Both sheets are 344x192.
 
+`title-background.png` is the 344x192 landscape behind the menus. Its sky is transparent.
+
 `build_terrain.py` cuts the map tiles in `src/assets/tiles/terrain.png` out of the ground, water, terrain, works and snow sheets and mends
 their edges. It needs Python with Pillow.
