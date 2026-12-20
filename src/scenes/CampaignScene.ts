@@ -4,6 +4,7 @@ import { sfx } from '../audio/sfx';
 import { campaignEdge, endCampaign, getCampaign, LOSS_POINTS, nextBattle, pointsFor, standing, startCampaign, victories, WIN_POINTS, type Campaign } from '../campaign';
 import type { Side, WinReason } from '../engine/types';
 import { BATTLES, CAMPAIGN_STORY } from '../scenario/index';
+import { PAPERS } from '../scenario/papers';
 import { addAnnihilationCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
@@ -24,6 +25,12 @@ const HOW: Record<WinReason, string> = {
 };
 
 const campaignName = (c: Campaign): string => `${c.side ? SIDE_COLORS[c.side].name : 'Computer'}${c.annihilation ? ' annihilation' : ''} campaign`;
+
+/** "(Historically: Union)" when the other side won the real battle, otherwise nothing. */
+const historyNote = (id: string, winner: Side): string => {
+  const real = PAPERS[id]?.realWinner;
+  return real && real !== winner ? `(Historically: ${SIDE_COLORS[real].name})` : '';
+};
 
 /** Choose a side, then see the story and the score between battles. */
 export class CampaignScene extends Phaser.Scene {
@@ -90,12 +97,15 @@ export class CampaignScene extends Phaser.Scene {
         const t = this.text(x + cw / 2, y, text, size, color, style).setOrigin(0.5);
         t.setScale(Math.min(1, (cw - 14) / t.width));
       };
-      line(104, b.title, 18);
-      line(128, b.date, 13, '#6b5d42', 'italic');
+      line(102, b.title, 18);
+      line(123, b.date, 13, '#6b5d42', 'italic');
       const winner = c.results[b.id]?.winner;
-      if (!winner) line(156, b === next ? 'Next' : 'To come', 18);
-      else if (c.side) line(156, winner === c.side ? '★ Won' : '✕ Lost', 18);
-      else line(156, `★ ${SIDE_COLORS[winner].name}`, 18, SIDE_COLORS[winner].css);
+      const note = winner ? historyNote(b.id, winner) : '';
+      const at = note ? 145 : 152;
+      if (note) line(165, note, 13, '#6b5d42', 'italic');
+      if (!winner) line(at, b === next ? 'Next' : 'To come', 18);
+      else if (c.side) line(at, winner === c.side ? '★ Won' : '✕ Lost', 18);
+      else line(at, `★ ${SIDE_COLORS[winner].name}`, 18, SIDE_COLORS[winner].css);
     });
 
     panel(this, X, 196, W, 424);
@@ -173,6 +183,11 @@ export class CampaignScene extends Phaser.Scene {
       const cells = row(y, [b.title, `★ ${SIDE_COLORS[r.winner].name}`, r.reason ? HOW[r.reason] : '–', r.turn ? String(r.turn) : '–', percent(r.left?.union), percent(r.left?.confederate), String(pointsFor(r, 'union')), String(pointsFor(r, 'confederate'))], 17);
       cells[0].setFontStyle('bold');
       cells[1].setColor(SIDE_COLORS[r.winner].css).setFontStyle('bold');
+      const note = historyNote(b.id, r.winner);
+      if (note) {
+        cells[1].setY(y - 6);
+        this.text(cols[1], y + 8, note, 12, GREY, 'italic').setOrigin(0, 0.5);
+      }
     });
     const y = 214 + BATTLES.length * 33 + 2;
     rule.lineStyle(3, 0x2b2419, 1).lineBetween(x + 24, y - 17, x + w - 24, y - 17);

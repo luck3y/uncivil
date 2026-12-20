@@ -422,7 +422,6 @@ export const BULL_RUN: Scenario = {
     union: [
       { speaker: 'mcdowell', text: 'The plateau is ours, and the Confederate army is falling back toward the Rappahannock. Wire Washington. The road to Richmond is open.' },
       { speaker: 'johnston', text: 'We came too late and in too few numbers. Fall back, and save what we can.' },
-      { speaker: 'narrator', text: 'In history, it went the other way. The Union attack stalled on Henry House Hill, Confederate reinforcements turned the Union right, and the retreat to Washington became a rout. Both sides learned the war would be long.' },
     ],
     confederate: [
       { speaker: 'beauregard', text: 'They are running! Their whole army is streaming back across Bull Run.' },

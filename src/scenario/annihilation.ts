@@ -26,7 +26,6 @@ const orders = (enemy: Side) => [
 
 const ending = (title: string, loser: Side): DialogLine[] => [
   { speaker: 'narrator', text: `The last ${NAME[loser]} flag is down. Of the whole ${NAME[loser]} army at ${title}, not one regiment is left.` },
-  { speaker: 'narrator', text: 'The real battle did not end like this. Beaten armies in this war nearly always got away, and came back to fight again.' },
 ];
 
 export function annihilationVersion(s: Scenario, handicap = HANDICAP[s.id] ?? {}): Scenario {

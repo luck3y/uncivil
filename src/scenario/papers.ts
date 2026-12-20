@@ -1,0 +1,262 @@
+// The newspaper after each battle: one report for either winner, and one on what
+// really happened, for when the player's battle ended differently.
+
+import type { Side } from '../engine/types';
+
+export interface PaperStory {
+  headline: string;
+  /** The line under the headline. */
+  deck: string;
+  text: string;
+}
+
+export interface PaperPicture {
+  /** File name in src/assets/papers, without .jpg. */
+  file: string;
+  /** Says what the picture really shows; every one of them is from the real war. */
+  caption: string;
+}
+
+export interface BattlePapers {
+  place: string;
+  wikipedia: string;
+  realWinner: Side;
+  /** By winning side. The tutorial has no battle to report, only the history. */
+  won?: Record<Side, PaperStory>;
+  history: PaperStory & { losses: string };
+  /** Printed with the report of that side's win. The history uses the real winner's. */
+  pictures: Partial<Record<Side, PaperPicture>>;
+}
+
+const wiki = (page: string) => `https://en.wikipedia.org/wiki/${page}`;
+
+export const PAPERS: Record<string, BattlePapers> = {
+  'sumter-1861': {
+    place: 'Charleston, South Carolina',
+    wikipedia: wiki('Battle_of_Fort_Sumter'),
+    realWinner: 'confederate',
+    history: {
+      headline: 'FORT SUMTER FALLS!',
+      deck: 'After 34 hours under fire, the first battle of the war is over.',
+      text: 'Confederate guns opened on the fort before dawn on April 12. Major Anderson had few men, little food and not enough powder to answer them all. Red-hot shot set the barracks on fire, and the next day he agreed to give up the fort.\n\nNobody ever landed a boat party: the one you fought was invented for the lesson.\n\nTwo days later Lincoln called for 75,000 volunteers, and four more states left the Union.',
+      losses: 'Nobody was killed in the bombardment. A gun accident during the salute to the flag killed two Union soldiers.',
+    },
+    pictures: { confederate: { file: 'sumter-confederate', caption: 'The bombardment of Fort Sumter. Currier and Ives print, 1861.' } },
+  },
+  'bull-run-1861': {
+    place: 'Manassas, Virginia',
+    wikipedia: wiki('First_Battle_of_Bull_Run'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'VICTORY AT BULL RUN!',
+        deck: "McDowell's volunteers win the first great battle of the war.",
+        text: "General McDowell's green army crossed Bull Run and beat the Confederates in front of Manassas Junction. Beauregard and Johnston are falling back, and sightseers from Washington cheered the news from their carriages.\n\nIn the capital, the talk is all of Richmond. Older soldiers say that one battle does not finish a war.",
+      },
+      confederate: {
+        headline: 'UNION ARMY ROUTED!',
+        deck: 'Beauregard and Johnston throw back the march on Richmond.',
+        text: "General McDowell's advance on Richmond has ended at Bull Run. His army is on the road back to Washington, and the railroad at Manassas is safe.\n\nIn Richmond the church bells are ringing. In Washington they are counting the regiments as they come in, and nobody is talking about a ninety-day war any more.",
+      },
+    },
+    history: {
+      headline: 'UNION ROUT AT BULL RUN',
+      deck: 'A morning of success ends in a stampede back to Washington.',
+      text: "The Union attack went well until the afternoon. Then Thomas Jackson's Virginians held on Henry House Hill \"like a stone wall\", and fresh Confederate troops, some just off the train, struck the Union right.\n\nThe retreat became a stampede, tangled up with the carriages of people who had driven out from Washington to watch. The Confederates were too disorganized to follow far.\n\nBoth sides now knew that it would be a long war.",
+      losses: 'Killed, wounded and missing: Union about 2,900, Confederate about 2,000.',
+    },
+    pictures: {
+      union: { file: 'bullrun-union', caption: "The 69th New York charges at the real battle. Harper's Weekly, August 1861." },
+      confederate: { file: 'bullrun-confederate', caption: 'The stampede from Bull Run, drawn by Frank Vizetelly, 1861.' },
+    },
+  },
+  'shiloh-1862': {
+    place: 'Pittsburg Landing, Tennessee',
+    wikipedia: wiki('Battle_of_Shiloh'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'GRANT HOLDS AT SHILOH!',
+        deck: 'A surprise attack on the Tennessee River is beaten off.',
+        text: "The Confederates came out of the woods at breakfast time and fell on General Grant's camps. The fighting was as hard as any on this continent, but Pittsburg Landing is in Union hands and the attackers are going back to Corinth.\n\nThe joy is mixed with horror. The lists of dead are so long that the telegraph cannot keep up with them.",
+      },
+      confederate: {
+        headline: 'GRANT CRUSHED AT SHILOH!',
+        deck: 'The surprise attack succeeds, and Tennessee lies open.',
+        text: "The gamble has paid off. Confederate troops burst from the woods at breakfast time, overran General Grant's camps and broke his army beside the Tennessee River.\n\nAll over the South people ask if Nashville will be next. In Washington they ask who let Grant camp there without digging a single trench.",
+      },
+    },
+    history: {
+      headline: 'GRANT STRIKES BACK',
+      deck: 'Nearly beaten on Sunday, Grant wins the field on Monday.',
+      text: "The Confederates did drive Grant's men back almost to the river on the first day. But stubborn stands like the one at the Hornet's Nest cost them hours, and their commander, Albert Sidney Johnston, was killed leading a charge.\n\nThat night Buell's army came across the river. In the morning Grant attacked, and by afternoon Beauregard was retreating to Corinth.\n\nMore Americans fell in those two days than in all the country's earlier wars together.",
+      losses: 'Killed, wounded and missing: Union about 13,000, Confederate about 10,700.',
+    },
+    pictures: {
+      union: { file: 'shiloh-union', caption: 'Confederate charges fail at the Peach Orchard. Wood engraving, 1862.' },
+      confederate: { file: 'shiloh-confederate', caption: "A Union battery is driven back on the real battle's first morning. Wood engraving, 1862." },
+    },
+  },
+  'antietam-1862': {
+    place: 'Sharpsburg, Maryland',
+    wikipedia: wiki('Battle_of_Antietam'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: "LEE'S ARMY BROKEN!",
+        deck: 'McClellan wins a crushing victory at Sharpsburg.',
+        text: "General McClellan has caught Lee with his back to the Potomac and beaten him. What is left of the Confederate army is making for the fords, and the invasion of Maryland is finished.\n\nPeople in Washington say that this could end the war by Christmas. The President, they say, has an important paper waiting in his desk drawer.",
+      },
+      confederate: {
+        headline: 'LEE STANDS FAST!',
+        deck: "McClellan's great attacks fail to break the line at Sharpsburg.",
+        text: "General McClellan threw his army at Lee all day, through the cornfields, along a sunken farm lane and across the creek. The Confederate army still stands.\n\nNobody here is cheering. Every barn and church for miles around is a hospital, and farmers say that they can walk across their fields without touching the ground.",
+      },
+    },
+    history: {
+      headline: 'THE BLOODIEST DAY',
+      deck: 'Lee held the town till dark, then went home to Virginia.',
+      text: "McClellan attacked one piece of the line at a time and kept thousands of men in reserve. Late in the day, when Burnside was almost in Sharpsburg, A. P. Hill's division arrived from Harpers Ferry and threw him back.\n\nNeither side really won the field, but Lee's invasion was over. No other single day of the war was as bloody.\n\nFive days later Lincoln announced the Emancipation Proclamation.",
+      losses: 'Killed, wounded and missing: Union about 12,400, Confederate about 10,300.',
+    },
+    pictures: {
+      union: { file: 'antietam-union', caption: 'The charge across the Burnside Bridge, sketched by Edwin Forbes, 1862.' },
+      confederate: { file: 'antietam-confederate', caption: 'Lincoln visits McClellan at Antietam, two weeks after the battle. Photograph by Alexander Gardner.' },
+    },
+  },
+  'chancellorsville-1863': {
+    place: 'Chancellorsville, Virginia',
+    wikipedia: wiki('Battle_of_Chancellorsville'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'HOOKER BEATS LEE!',
+        deck: "Jackson's surprise march comes to nothing in the Wilderness.",
+        text: "General Hooker said that he would beat Lee, and this time a Union general has kept his word. Stonewall Jackson's men came howling out of the woods against the Union right, but the army held together.\n\nIn the North, where bad news has come down every road from Virginia, people read this report twice before they believe it.",
+      },
+      confederate: {
+        headline: "LEE'S BOLDEST VICTORY!",
+        deck: 'Outnumbered two to one, he splits his army and wins.',
+        text: 'With half as many men as Hooker, General Lee divided his army and sent Stonewall Jackson around through the woods. The blow fell on the Union right at suppertime.\n\nNow Chancellorsville is lost to the Union, and its army has been beaten once more on the road to Richmond. "What will the country say?" the President is heard to ask.',
+      },
+    },
+    history: {
+      headline: 'HOOKER GOES HOME',
+      deck: 'Lee wins against the odds, but Stonewall Jackson is lost.',
+      text: "Jackson's flank attack on May 2 wrecked the Union Eleventh Corps. That night, riding in front of his lines in the dark, he was shot by his own men. He died eight days later.\n\nOn May 3 the Confederates took Chancellorsville. A shell had stunned Hooker, and he would not let the rest of his army fight. By May 6 it was all back across the river.\n\nLee soon marched north, toward Pennsylvania.",
+      losses: 'Killed, wounded and missing: Union about 17,000, Confederate about 13,000.',
+    },
+    pictures: {
+      union: { file: 'chancellorsville-union', caption: "Union troops form a line after Jackson's attack. Sketch by Alfred Waud, 1863." },
+      confederate: { file: 'chancellorsville-confederate', caption: 'Stonewall Jackson, photographed a week before the battle.' },
+    },
+  },
+  'gettysburg-1863': {
+    place: 'Gettysburg, Pennsylvania',
+    wikipedia: wiki('Battle_of_Gettysburg'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'LEE BEATEN AT GETTYSBURG!',
+        deck: 'Meade wins the greatest battle of the war.',
+        text: "The invasion of the North is over. General Meade, in command for only a few days, has met Lee's army among the hills of a small Pennsylvania town and beaten it.\n\nBells are ringing from Boston to St. Louis. At Gettysburg itself there is not a house without wounded men in it, and the townspeople have run out of bandages.",
+      },
+      confederate: {
+        headline: 'LEE WINS AT GETTYSBURG!',
+        deck: 'The Union army gives way, and the North is in alarm.',
+        text: "General Lee has won the battle that he came North to find. The Union army has been beaten at Gettysburg, and Meade is trying to get between the Confederates and Washington.\n\nIn Philadelphia shopkeepers are digging trenches. In Baltimore the streets are barricaded. And in London and Paris there will be new talk of recognizing the South.",
+      },
+    },
+    history: {
+      headline: 'THE HILLS HELD',
+      deck: "Pickett's Charge fails, and Lee retreats to Virginia.",
+      text: "The Confederates won the first day and drove the Union army through the town. But it rallied on Cemetery Hill, and on July 2 it held both ends of its line, at Little Round Top and Culp's Hill.\n\nOn July 3 some 12,500 men crossed a mile of open fields against the center. Only a few reached the wall, and about half were lost.\n\nLee went home in the rain. The same week, Vicksburg surrendered to Grant.",
+      losses: 'Killed, wounded and missing: Union about 23,000, Confederate 23,000 to 28,000.',
+    },
+    pictures: {
+      union: { file: 'gettysburg-union', caption: 'The crowd at Gettysburg in November 1863, when Lincoln gave his famous address.' },
+      confederate: { file: 'gettysburg-confederate', caption: "Newspaper artist Alfred Waud draws the battlefield, July 1863. Photograph by Timothy O'Sullivan." },
+    },
+  },
+  'chickamauga-1863': {
+    place: 'Chickamauga Creek, Georgia',
+    wikipedia: wiki('Battle_of_Chickamauga'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'BRAGG STOPPED IN GEORGIA!',
+        deck: 'The Union army wins in the woods along Chickamauga Creek.',
+        text: "General Bragg turned on his pursuers in the Georgia woods, with Longstreet's men fresh off the trains from Virginia. It was not enough. The Union army has won the battle, and Chattanooga is safe behind it.\n\nSoldiers say that the trees were so thick that regiments fought for an hour without once seeing the enemy. The road to Atlanta looks shorter today.",
+      },
+      confederate: {
+        headline: 'ROSECRANS OVERTHROWN!',
+        deck: 'Bragg and Longstreet win the greatest battle in the West.',
+        text: "After a summer of retreats, the Confederate army in the West has turned around and won. The Union army has been beaten in the woods along Chickamauga Creek, and the roads to Chattanooga are full of its wagons.\n\nThe whole South is rejoicing. The only question in camp tonight is why General Bragg is not already on the road after them.",
+      },
+    },
+    history: {
+      headline: 'THE ROCK OF CHICKAMAUGA',
+      deck: 'Thomas saves the army, but the battle is lost.',
+      text: "On the second day a mistaken order pulled a Union division out of the line, just as Longstreet attacked at that very spot. A third of the army fled, and Rosecrans with it.\n\nGeorge Thomas gathered what was left on Snodgrass Hill and held it all afternoon. He slipped away at dusk.\n\nBragg did not follow. He shut the beaten army up in Chattanooga instead, and tried to starve it out.",
+      losses: 'Killed, wounded and missing: Union about 16,000, Confederate about 18,500.',
+    },
+    pictures: {
+      union: { file: 'chickamauga-union', caption: 'General George H. Thomas, the Rock of Chickamauga.' },
+      confederate: { file: 'chickamauga-confederate', caption: 'Confederate troops advance through the woods. Drawn by Alfred Waud, 1863.' },
+    },
+  },
+  'chattanooga-1863': {
+    place: 'Chattanooga, Tennessee',
+    wikipedia: wiki('Chattanooga_campaign'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'GRANT BREAKS THE SIEGE!',
+        deck: 'Bragg is beaten on the heights above Chattanooga.',
+        text: "Two months ago the army in Chattanooga was starving. Today it is the Confederates who are gone. General Grant has beaten Bragg on his own hills and opened the gateway to Georgia.\n\nThe soldiers who were chased off the field at Chickamauga feel that they have settled the score. They are already asking how far it is to Atlanta.",
+      },
+      confederate: {
+        headline: 'BRAGG HOLDS THE HEIGHTS!',
+        deck: "Grant's attack on Missionary Ridge is thrown back.",
+        text: 'General Grant has met his first great defeat. Union troops attacked the hills around Chattanooga with everything they had, and the Confederates are still looking down on them.\n\nFor the hungry men and horses in the town it will be a long winter. For General Bragg, whose own officers wanted him gone, it is the sweetest of victories.',
+      },
+    },
+    history: {
+      headline: 'UP MISSIONARY RIDGE!',
+      deck: "Without orders, Thomas's men storm the hill and win the battle.",
+      text: "Hooker's men took Lookout Mountain in the fog on November 24. Next day Sherman attacked the north end of the ridge and got nowhere against Patrick Cleburne.\n\nThen Thomas's men were told to take the rifle pits at the foot of the ridge. They were under fire there, so they kept going, straight up. Bragg's line broke in about an hour.\n\nBragg resigned, and in spring the Union army set out for Atlanta.",
+      losses: 'Killed, wounded and missing: Union about 5,800, Confederate about 6,700.',
+    },
+    pictures: {
+      union: { file: 'chattanooga-union', caption: 'Confederate guns captured in the real battle. Photograph, about 1863-1865.' },
+      confederate: { file: 'chattanooga-confederate', caption: 'Missionary Ridge, seen from Orchard Knob. Wartime photograph.' },
+    },
+  },
+  'five-forks-1865': {
+    place: 'Dinwiddie County, Virginia',
+    wikipedia: wiki('Battle_of_Five_Forks'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'SHERIDAN WINS FIVE FORKS!',
+        deck: "Lee's last railroad is within reach.",
+        text: "General Sheridan has beaten Pickett's force at a lonely crossroads called Five Forks. The South Side Railroad, the last one that feeds Lee's army in Petersburg, is just up the road.\n\nThis paper does not like to make promises. But the guns at Petersburg have been firing all night, and old soldiers say that they can smell the end.",
+      },
+      confederate: {
+        headline: 'PICKETT HOLDS FIVE FORKS!',
+        deck: 'The railroad is saved, and Petersburg can fight on.',
+        text: "General Sheridan came for Lee's last railroad and did not get it. Pickett's tired and hungry men have beaten him, and supply trains are still running into Petersburg.\n\nIt is a victory, and the South has not had many lately. But the army is smaller every morning, and there is corn for only a few more days.",
+      },
+    },
+    history: {
+      headline: 'THE LAST CROSSROADS',
+      deck: 'Five Forks falls, and Lee surrenders eight days later.',
+      text: "Late in the afternoon of April 1, the Union Fifth Corps struck the open end of the Confederate line while Sheridan's cavalry attacked it in front. It fell apart.\n\nGeneral Pickett was about two miles away, at a fish lunch, and did not know that the battle had begun.\n\nNext morning Grant broke the lines at Petersburg. Richmond fell the day after. Lee surrendered at Appomattox Court House on April 9.",
+      losses: 'Killed, wounded and missing: Union about 830, Confederate about 3,000, most of them captured.',
+    },
+    pictures: {
+      union: { file: 'fiveforks-union', caption: 'General Philip Sheridan. Photograph from the Brady studio.' },
+      confederate: { file: 'fiveforks-confederate', caption: 'General George Pickett. Photograph, date unknown.' },
+    },
+  },
+};

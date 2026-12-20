@@ -336,7 +336,6 @@ export const SHILOH: Scenario = {
     confederate: [
       { speaker: 'beauregard', text: "The landing is ours, and Grant's army with it. Tennessee is open again." },
       { speaker: 'grant', text: 'Get whatever boats you can across the river. Buell will have to finish this.' },
-      { speaker: 'narrator', text: "In history, it went the other way. Grant's line held above the landing at nightfall. With Buell's fresh troops, he drove the Confederates from the field the next day." },
     ],
   },
 };

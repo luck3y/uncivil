@@ -322,7 +322,6 @@ export const ANTIETAM: Scenario = {
     union: [
       { speaker: 'mcclellan', text: "Sharpsburg is ours, and Lee's army is broken against the river. We have saved Maryland." },
       { speaker: 'relee', text: "Get what you can across Boteler's Ford. I will stay until the last wagon is over." },
-      { speaker: 'narrator', text: 'In history it was closer. Lee held the town until dark, and slipped back over the Potomac the following night. But his invasion was over, and Lincoln used the moment to announce the Emancipation Proclamation.' },
     ],
     confederate: [
       { speaker: 'relee', text: 'We have held. The men have done all that men can do.' },

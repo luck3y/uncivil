@@ -339,7 +339,6 @@ export const CHANCELLORSVILLE: Scenario = {
     union: [
       { speaker: 'hooker', text: 'We still hold the crossroads, and Lee has nothing left to throw at us.' },
       { speaker: 'meade', text: 'Then let us go forward, sir, while we can.' },
-      { speaker: 'narrator', text: 'In history Hooker lost his nerve. He gave up Chancellorsville on May 3, and three nights later took the whole army back over the river, with a third of it never having fought.' },
     ],
     confederate: [
       { speaker: 'narrator', text: 'Lee rides into the clearing by the burning house, and his tired men cheer until they are hoarse. It is his greatest victory. It cost him about 13,000 men, and the Union about 17,000.' },

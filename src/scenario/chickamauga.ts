@@ -363,7 +363,6 @@ export const CHICKAMAUGA: Scenario = {
     union: [
       { speaker: 'garfield', text: 'The line held, General. They are calling you the Rock of Chickamauga.' },
       { speaker: 'thomas', text: 'See that the men get water.' },
-      { speaker: 'narrator', text: 'In history Thomas held until evening and then slipped away through the gaps. He saved the army, but the battlefield was lost, and the army was soon shut up in Chattanooga.' },
     ],
     confederate: [
       { speaker: 'longstreet', text: 'They are running for Chattanooga. Follow them tonight, General, and we can take the whole army!' },

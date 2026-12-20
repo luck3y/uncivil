@@ -170,6 +170,16 @@ export class SfxSynth {
     this.tone(at + 0.55, 0.6, 0.6, 'sine', 85, 38);
   }
 
+  /** A newspaper spinning closer for `dur` seconds, then slapped down on the table. */
+  newspaper(at: number, dur: number) {
+    for (let i = 0; i < 5; i++) {
+      const k = (i + 1) / 5;
+      this.noise(at + dur * (i / 5), dur / 5, 0.05 + k * 0.13, { type: 'bandpass', freq: 500 + k * 500, endFreq: 1300 + k * 900, q: 0.9, attack: 0.07 });
+    }
+    this.noise(at + dur, 0.09, 0.5, { type: 'lowpass', freq: 2600, endFreq: 400 });
+    this.tone(at + dur, 0.14, 0.45, 'sine', 120, 55);
+  }
+
   // ---- signals ------------------------------------------------------------
 
   capturing(at: number) {

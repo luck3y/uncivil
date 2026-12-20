@@ -376,7 +376,6 @@ export const GETTYSBURG: Scenario = {
     confederate: [
       { speaker: 'ewell', text: 'Cemetery Hill is ours, and their line is coming apart like wet paper!' },
       { speaker: 'meade', text: 'Back to Pipe Creek. Save the guns. We must stay between Lee and Washington.' },
-      { speaker: 'narrator', text: 'In history the hill held, on all three days. Lee lost over a third of his army here and never again had the strength for a great attack in the North.' },
     ],
   },
 };

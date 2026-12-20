@@ -9,7 +9,7 @@ fight **First Bull Run** (July 1861), **Shiloh** (April 1862), **Antietam**
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
-period accounts. All art is drawn in code and the music and sound effects are synthesized live, so there are no image or audio assets yet.
+period accounts. All art is drawn in code and the music and sound effects are synthesized live, so there are no audio files. The only image files are the period pictures in the newspapers.
 
 ## Running it
 
@@ -36,7 +36,7 @@ Other commands:
 ## Ways to play
 
 - **Tutorial:** a guided lesson at Fort Sumter, from the Union side. It covers moving, close combat and artillery, one step at a time. The real battle was an artillery duel and nobody landed at the fort, so the boat party you fight is invented, and the game says so.
-- **Campaign:** lead one side through the battles in date order, with a short story before each. Win or lose, you go on to the next battle, but a win brings an extra brigade to the one after it. Progress is saved in your browser. If you fight a battle again, the latest result counts. You can also watch the computer play both sides of the whole campaign; then each battle's winner gets the extra brigade for the next one.
+- **Campaign:** lead one side through the battles in date order, with a short story before each. Win or lose, you go on to the next battle, but a win brings an extra brigade to the one after it. Progress is saved in your browser. If you fight a battle again, the latest result counts. The overview notes any result that differs from the real battle's. You can also watch the computer play both sides of the whole campaign; then each battle's winner gets the extra brigade for the next one.
   After the last battle, a report lists how every battle ended. A win is worth 3 points and a loss 1 (`WIN_POINTS` and `LOSS_POINTS` in `src/campaign.ts`), and the side with the higher total wins the campaign. If the points are level, it goes to the side that had more of its army left on average.
 - **Select battle:** pick any battle, then a side, two players, or watching the computer.
 
@@ -154,6 +154,8 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 - If you end your turn while units can still move, attack or capture, the game highlights them and asks first. Press **E** again to end the turn anyway.
 
 - **Arrows at the map's edge** show where reinforcements are due within five turns. The number is the turns left, and the shape, color and letter show the side (square U for Union, round C for Confederate). Gold means next turn. Point at an arrow to see how many units are coming and where.
+
+- **The Camp Courier** spins in after each battle to report how yours ended. If the real battle went the other way, or you destroyed a whole army, a second edition tells what really happened. Both link to the battle's Wikipedia page. The reports are in `src/scenario/papers.ts`, and the wartime pictures are listed with their sources in `src/assets/papers/CREDITS.md`.
 
 ### Rules in brief
 

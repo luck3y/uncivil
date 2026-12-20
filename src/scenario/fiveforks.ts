@@ -305,7 +305,6 @@ export const FIVE_FORKS: Scenario = {
     confederate: [
       { speaker: 'pickett', text: 'They are falling back. The railroad is still ours.' },
       { speaker: 'relee', text: 'Thank you, General. But tell me, how many men have you left?' },
-      { speaker: 'narrator', text: 'You changed history. In fact Five Forks fell in three hours, while its commander was at lunch. Petersburg and Richmond fell within two days, and Lee surrendered at Appomattox Court House on April 9.' },
     ],
   },
 };

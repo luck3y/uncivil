@@ -33,8 +33,10 @@ import { isSaying } from '../audio/speech';
 import { campaignEdge, getCampaign, nextBattle, recordBattle } from '../campaign';
 import { annihilationVersion } from '../scenario/annihilation';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
+import { PAPERS } from '../scenario/papers';
 import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeUnitCounter, tileX, tileY } from '../ui/draw';
+import { loadPictures, showNewspaper } from '../ui/newspaper';
 import { makePortrait } from '../ui/portraits';
 import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, setDialogVoice } from '../ui/settings';
 import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
@@ -176,6 +178,8 @@ export class BattleScene extends Phaser.Scene {
       union: m === 'union' || m === 'hotseat' ? 'human' : 'ai',
       confederate: m === 'confederate' || m === 'hotseat' ? 'human' : 'ai',
     };
+
+    loadPictures(this, Object.values(PAPERS[scenario.id]?.pictures ?? {}));
 
     this.cameras.main.setBackgroundColor(0x1b1712);
     this.input.mouse?.disableContextMenu();
@@ -497,6 +501,7 @@ export class BattleScene extends Phaser.Scene {
     const lost = human.length === 1 && human[0] !== res.winner;
     sfx.play((s, t) => (lost ? s.defeat(t) : s.victory(t)));
     await this.playStory(this.state.scenario.outro[res.winner]);
+    await this.showPapers();
 
     let headline = `${SIDE_COLORS[res.winner].name.toUpperCase()} VICTORY`;
     if (human.length === 1) headline = lost ? 'DEFEAT' : 'VICTORY';
@@ -520,6 +525,47 @@ export class BattleScene extends Phaser.Scene {
     const saved = this.campaign && getCampaign();
     const [label, next] = this.campaign ? [saved && !nextBattle(saved) ? 'Campaign results' : 'Continue campaign', 'campaign'] : res.reason === 'lesson' ? ['Choose a battle', 'select'] : ['Main menu', 'title'];
     layer.add(makeButton(this, x + w - 260, y + h - 76, 200, 48, label, () => this.scene.start(next)));
+  }
+
+  /** The newspaper's report of the battle and, if the real one ended differently, a second one on what happened. */
+  private async showPapers() {
+    const papers = PAPERS[this.battleId];
+    if (!papers) return;
+    const { state } = this;
+    const { winner, reason, detail } = state.result!;
+    const asReal = winner === papers.realWinner && reason !== 'annihilation';
+    const dateline = `${papers.place}, ${state.scenario.date}`;
+    const report = reason === 'lesson' ? undefined : papers.won?.[winner];
+    if (report) {
+      const loser = otherSide(winner);
+      const left = (s: Side) => Math.round((100 * strength(state, s)) / state.fielded[s]);
+      const how = {
+        objective: `Infantry took ${detail.replace(' has fallen.', '')} on turn ${state.turn}.`,
+        turnLimit: `After ${state.turn} turns of fighting, the attackers have given up.`,
+        rout: `The ${SIDE_COLORS[loser].name} army broke on turn ${state.turn}, with ${left(loser)}% of its strength left.`,
+        annihilation: `By turn ${state.turn} there was not one ${SIDE_COLORS[loser].name} unit left on the field.`,
+        lesson: '',
+      }[reason];
+      await showNewspaper(this, {
+        ...report,
+        dateline,
+        text: `${how}\n\n${report.text}${asReal ? `\n\nThe real battle went the same way. ${papers.history.deck}` : ''}`,
+        box: `STILL STANDING\nUnion ${left('union')}%  ·  Confederate ${left('confederate')}%`,
+        picture: papers.pictures[winner],
+        wikipedia: papers.wikipedia,
+        next: asReal ? 'Continue' : 'What really happened',
+      });
+      if (asReal) return;
+    }
+    await showNewspaper(this, {
+      ...papers.history,
+      banner: 'WHAT REALLY HAPPENED',
+      dateline,
+      box: papers.history.losses,
+      picture: papers.pictures[papers.realWinner],
+      wikipedia: papers.wikipedia,
+      next: 'Continue',
+    });
   }
 
   // ---------------------------------------------------------------------------

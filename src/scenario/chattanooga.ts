@@ -312,7 +312,6 @@ export const CHATTANOOGA: Scenario = {
     confederate: [
       { speaker: 'bragg', text: 'They are going back down. They are going back to starve.' },
       { speaker: 'cleburne', text: "They will try again, sir. That is Grant down there." },
-      { speaker: 'narrator', text: 'You changed history. In fact the ridge fell in about an hour. Only Cleburne held his ground all day, and then he covered the retreat of a beaten army.' },
     ],
   },
 };

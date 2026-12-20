@@ -1,0 +1,24 @@
+# Newspaper pictures
+
+All of these come from Wikimedia Commons, which lists them as public domain or, where noted,
+as having no known copyright restrictions. They are cropped, reduced and turned grey for the game.
+
+| File | By | Status | Source |
+| --- | --- | --- | --- |
+| `antietam-confederate.jpg` | Alexander Gardner, October 3, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Lincoln_and_McClellan_1862-10-03.jpg>) |
+| `antietam-union.jpg` | Edwin Forbes, 1862; restored by Adam Cuerden | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Edwin_Forbes_-_The_Charge_across_the_Burnside_Bridge.jpg>) |
+| `bullrun-confederate.jpg` | Frank Vizetelly, 1861 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:The_stampede_from_Bull_Run.jpg>) |
+| `bullrun-union.jpg` | Harper's Weekly, August 10, 1861 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Gallant_Charge_of_the_Sixty-Ninth_Regiment,_New_York_State_Militia,_Upon_A_Rebel_Battery_At_the_Battle_of_Bull_Run,_Harper%27s_Weekly,_August_10,_1861.jpg>) |
+| `chancellorsville-confederate.jpg` | Unknown photographer, April 26, 1863 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Stonewall_Jackson.jpg>) |
+| `chancellorsville-union.jpg` | Alfred R. Waud, 1863, Library of Congress | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Couch%27s_Corps_forming_line_of_battle_in_the_fields_at_Chancellorsville_to_cover_the_retreat_of_the_Eleventh_Corps_disgracefully_running_away_LCCN2004660458.jpg>) |
+| `chattanooga-confederate.jpg` | Mathew Brady collection, about 1860-1865, National Archives | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Missionary_Ridge_from_Orchard_Knob_-_NARA_-_524940.jpg>) |
+| `chattanooga-union.jpg` | Unknown photographer, about 1863-1865, George Eastman House | No known copyright restrictions | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:View_of_park_of_artillery_captured_at_the_Battle_of_Chattanooga,_November_24,_24,_25,_and_26th,_1863._(5613662257).jpg>) |
+| `chickamauga-confederate.jpg` | Alfred R. Waud, 1863 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Waud_Chickamauga.jpg>) |
+| `chickamauga-union.jpg` | Brady-Handy collection, about 1855-1865 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:George_Henry_Thomas_-_Brady-Handy.jpg>) |
+| `fiveforks-confederate.jpg` | Unknown photographer, undated | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:GeorgePickett.jpeg>) |
+| `fiveforks-union.jpg` | Brady and Handy, about 1855-1865 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Philip_Sheridan_01009a_restored.jpg>) |
+| `gettysburg-confederate.jpg` | Timothy H. O'Sullivan, July 1863; restored by Adam Cuerden | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Alfred_Waud_by_Timothy_H._O%27Sullivan.jpg>) |
+| `gettysburg-union.jpg` | Attributed to Mathew Brady, November 1863, National Archives | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Crowd_of_citizens,_soldiers,_and_etc._with_Lincoln_at_Gettysburg._-_NARA_-_529085_-crop.jpg>) |
+| `shiloh-confederate.jpg` | Wood engraving, 1862, Library of Congress | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:The_battle_of_Pittsburg_Landing_-_Retreat_of_Dressel%27s_battery,_Capt._Timony,_centre_of_national_position,_Sunday_morning,_April_6_LCCN2002736809.jpg>) |
+| `shiloh-union.jpg` | Wood engraving, 1862, Library of Congress | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:The_Battle_of_Pittsburg_Landing_(Shiloh,_Tenn.,_April_1862)-_...The_left_wing,_Gen._Hurlbut%27s_Div.,_Apr._6th;_Charge_%26_repulse_of_rebels_at_Peach_Orchard_LCCN2005694846.jpg>) |
+| `sumter-confederate.jpg` | Currier and Ives, 1861 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Bombardment_of_Fort_Sumter.jpg>) |
