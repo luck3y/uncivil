@@ -21,31 +21,3 @@ export const PAPER_DARK = 0xe0d1a8;
 export const INK = '#2b2419';
 export const INK_NUM = 0x2b2419;
 export const BG = 0x1b1712;
-
-export const TERRAIN_COLORS = {
-  plain: 0x93cb5c,
-  plainAlt: 0x8bc454,
-  tuft: 0x69a840,
-  woods: 0x7dbb4e,
-  treeDark: 0x235a2c,
-  tree: 0x3f9440,
-  treeLight: 0x77c65a,
-  hillEdge: 0x4c7f30,
-  hillSide: 0x68a03e,
-  hillTop: 0xb0dd6c,
-  hillCrest: 0xd3ef92,
-  river: 0x35a6e8,
-  riverLight: 0xb4e8ff,
-  bank: 0xf0dca0,
-  road: 0xf6dfa4,
-  roadEdge: 0xb98f4e,
-  rail: 0x6b5238,
-  lane: 0xc79f63,
-  laneEdge: 0x7d5a30,
-  wall: 0xc9a07e,
-  wallLine: 0x7a5138,
-  house: 0xfdf3dc,
-  houseEdge: 0x4a2a1a,
-  roof: 0xd2492f,
-  grid: 0x000000,
-};

@@ -9,7 +9,9 @@ fight **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort D
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
-period accounts. The game art is drawn in code and the music and sound effects are synthesized live, so there are no audio files. The only image files are the period pictures in the newspapers, from Wikimedia Commons.
+period accounts. The music and sound effects are synthesized live, so there are no audio files. The soldiers, portraits and screens are drawn in code. The newspapers use period pictures from Wikimedia Commons.
+
+The map tiles are from [Toen's Medieval Strategy Sprite Pack](https://toen.itch.io/toens-medieval-strategy) by Andre Mari Coppola, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with changes. [Details](src/assets/tiles/CREDITS.md).
 
 ## Running it
 
@@ -347,7 +349,7 @@ src/
     sumter.ts      The tutorial: a small scenario plus its lesson steps
   audio/           Synthesized music (ABC reader, tune list, arranger, band, player) and sound effects
   scenes/          Phaser scenes: title, battle selection, campaign and battle
-  ui/              Procedural drawing (map, counters, figures, portraits), theme, buttons, settings
+  ui/              Drawing (map tiles, counters, figures, portraits), theme, buttons, settings
 scripts/
   simulate.ts    Headless AI-vs-AI balance testing
 ```

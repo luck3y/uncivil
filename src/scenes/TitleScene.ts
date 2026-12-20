@@ -7,6 +7,7 @@ import { addAudioControls } from '../ui/musicToggle';
 import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import type { Unit, UnitType, Side } from '../engine/types';
 import { makeUnitCounter } from '../ui/draw';
+import { loadMapTiles } from '../ui/mapart';
 import { addHistoricalCheckbox, drawBackdrop } from '../ui/menu';
 import { getDialogVoice, getUnitStyle, setDialogVoice, setUnitStyle, type DialogVoice, type UnitStyle } from '../ui/settings';
 import { makeButton, panel } from '../ui/widgets';
@@ -17,6 +18,10 @@ const sampleVoice = () => sfx.speak('Form line of battle! Skirmishers, forward!'
 export class TitleScene extends Phaser.Scene {
   constructor() {
     super('title');
+  }
+
+  preload() {
+    loadMapTiles(this);
   }
 
   create() {
@@ -61,7 +66,7 @@ export class TitleScene extends Phaser.Scene {
       .text(
         GAME_W / 2,
         GAME_H - 22,
-        'A turn-based tactics game. Leaders and units are historical; dialog is dramatized. Art is drawn in code; newspaper pictures are from Wikimedia Commons.',
+        'Leaders and units are historical; dialog is dramatized. Map tiles by Andre Mari Coppola (Toen), CC BY 4.0, changed. Newspaper pictures from Wikimedia Commons.',
         { fontFamily: FONT, fontSize: '14px', color: INK },
       )
       .setOrigin(0.5);
