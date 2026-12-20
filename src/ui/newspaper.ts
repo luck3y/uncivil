@@ -2,8 +2,10 @@
 
 import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
-import type { PaperPicture } from '../scenario/papers';
-import { FONT, GAME_H, GAME_W } from './theme';
+import type { BattleRecord } from '../campaign';
+import type { Scenario, Side } from '../engine/types';
+import { PAPERS, type PaperPicture } from '../scenario/papers';
+import { FONT, GAME_H, GAME_W, SIDE_COLORS } from './theme';
 import { makeButton } from './widgets';
 
 // spelled out one by one so that the build finds and bundles each file
@@ -37,17 +39,21 @@ const MIDDLE = { x: GAME_W / 2, y: 324 };
 
 const textureKey = (p: PaperPicture) => `paper-${p.file}`;
 
-/** Fetch pictures in the background while the battle is fought. A paper whose picture never arrives is printed without it. */
-export function loadPictures(scene: Phaser.Scene, pictures: PaperPicture[]) {
+/** Fetch a battle's pictures. A paper whose picture never arrives is printed without it. */
+export async function loadPictures(scene: Phaser.Scene, battle: string) {
   const textures = scene.textures;
-  for (const p of pictures) {
-    if (textures.exists(textureKey(p))) continue;
-    const img = new Image();
-    img.onload = () => {
-      if (!textures.exists(textureKey(p))) textures.addImage(textureKey(p), img);
-    };
-    img.src = FILES[p.file];
-  }
+  const load = (p: PaperPicture) =>
+    new Promise<void>((done) => {
+      if (textures.exists(textureKey(p))) return done();
+      const img = new Image();
+      img.onload = () => {
+        if (!textures.exists(textureKey(p))) textures.addImage(textureKey(p), img);
+        done();
+      };
+      img.onerror = () => done();
+      img.src = FILES[p.file];
+    });
+  await Promise.all(Object.values(PAPERS[battle]?.pictures ?? {}).map(load));
 }
 
 export interface FrontPage {
@@ -64,6 +70,53 @@ export interface FrontPage {
   wikipedia: string;
   /** Label of the button that closes the paper. */
   next: string;
+  /** Another button, with a word of warning under it. */
+  extra?: { label: string; note: string; go: () => void };
+}
+
+/**
+ * The front pages for a battle that ended like `r`: a report of it and, if the
+ * real battle ended differently, a second page on what happened. `last` labels
+ * the button that closes the last one.
+ */
+export function frontPages(sc: Scenario, r: BattleRecord, last: string): FrontPage[] {
+  const papers = PAPERS[sc.id];
+  if (!papers) return [];
+  const { winner, reason, turn, left } = r;
+  const asReal = winner === papers.realWinner && reason !== 'annihilation';
+  const common = { dateline: `${papers.place}, ${sc.date}`, wikipedia: papers.wikipedia };
+  const pages: FrontPage[] = [];
+  const report = reason === 'lesson' ? undefined : papers.won?.[winner];
+  if (report) {
+    const loser: Side = winner === 'union' ? 'confederate' : 'union';
+    const name = SIDE_COLORS[loser].name;
+    const percent = (s: Side) => `${Math.round(100 * (left?.[s] ?? 0))}%`;
+    const taken = r.detail?.endsWith(' has fallen.') ? r.detail.replace(' has fallen.', '') : 'the objective';
+    const how = {
+      objective: `Infantry took ${taken} on turn ${turn}.`,
+      turnLimit: `After ${turn} turns of fighting, the attackers have given up.`,
+      rout: `The ${name} army broke on turn ${turn}${left ? `, with ${percent(loser)} of its strength left` : ''}.`,
+      annihilation: `By turn ${turn} there was not one ${name} unit left on the field.`,
+      lesson: '',
+    };
+    const text = [report.text];
+    if (reason && turn) text.unshift(how[reason]); // campaigns saved by old versions know only the winner
+    if (asReal) text.push(`The real battle went the same way. ${papers.history.deck}`);
+    pages.push({
+      ...common,
+      headline: report.headline,
+      deck: report.deck,
+      text: text.join('\n\n'),
+      box: left ? `STILL STANDING\nUnion ${percent('union')}  ·  Confederate ${percent('confederate')}` : `${SIDE_COLORS[winner].name.toUpperCase()} VICTORY`,
+      picture: papers.pictures[winner],
+      next: asReal ? last : 'What really happened',
+    });
+  }
+  if (!report || !asReal) {
+    const { headline, deck, text, losses } = papers.history;
+    pages.push({ ...common, banner: 'WHAT REALLY HAPPENED', headline, deck, text, box: losses, picture: papers.pictures[papers.realWinner], next: last });
+  }
+  return pages;
 }
 
 /** Open a web page once the click that asked for it is over; browsers block it earlier on touch screens. */
@@ -147,9 +200,15 @@ export function showNewspaper(scene: Phaser.Scene, page: FrontPage): Promise<voi
       resolve();
     };
     const landed = () => {
-      const w = 280;
-      layer.add(makeButton(scene, GAME_W / 2 - w - 12, 655, w, 46, 'Read more on Wikipedia', () => openPage(page.wikipedia), { fontSize: 17 }));
-      layer.add(makeButton(scene, GAME_W / 2 + 12, 655, w, 46, page.next, close, { fontSize: 17 }));
+      const { extra } = page;
+      const buttons: [string, () => void][] = [['Read more on Wikipedia', () => openPage(page.wikipedia)], [page.next, close]];
+      if (extra) buttons.splice(1, 0, [extra.label, () => (close(), extra.go())]);
+      const w = 270;
+      const gap = 20;
+      const y = extra ? 648 : 655;
+      const x0 = (GAME_W + gap - buttons.length * (w + gap)) / 2;
+      buttons.forEach(([label, go], i) => layer.add(makeButton(scene, x0 + i * (w + gap), y, w, 46, label, go, { fontSize: 17 })));
+      if (extra) layer.add(scene.add.text(GAME_W / 2, 707, extra.note, { fontFamily: FONT, fontSize: '13px', color: '#fff8e0', fontStyle: 'italic' }).setOrigin(0.5));
       keys?.on('keydown-SPACE', close);
       keys?.on('keydown-ENTER', close);
     };

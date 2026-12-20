@@ -2,11 +2,12 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { campaignEdge, endCampaign, getCampaign, LOSS_POINTS, nextBattle, pointsFor, standing, startCampaign, victories, WIN_POINTS, type Campaign } from '../campaign';
-import type { Side, WinReason } from '../engine/types';
+import type { Scenario, Side, WinReason } from '../engine/types';
 import { BATTLES, CAMPAIGN_STORY } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
 import { addAnnihilationCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
+import { frontPages, loadPictures, showNewspaper } from '../ui/newspaper';
 import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, panel } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
@@ -34,18 +35,21 @@ const historyNote = (id: string, winner: Side): string => {
 
 /** Choose a side, then see the story and the score between battles. */
 export class CampaignScene extends Phaser.Scene {
+  private reading = false;
+
   constructor() {
     super('campaign');
   }
 
   create() {
+    this.reading = false;
     drawBackdrop(this);
     drawHeading(this, 'Campaign');
     music.play('title');
     addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, () => sfx.speak('Forward, march!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
-    this.input.keyboard?.on('keydown-ESC', () => this.scene.start('title'));
+    this.input.keyboard?.on('keydown-ESC', () => this.reading || this.scene.start('title'));
 
     const c = getCampaign();
     if (c) this.showProgress(c);
@@ -54,6 +58,40 @@ export class CampaignScene extends Phaser.Scene {
 
   private text(x: number, y: number, text: string, size: number, color = INK, style = '') {
     return this.add.text(x, y, text, { fontFamily: FONT, fontSize: `${size}px`, color, fontStyle: style, lineSpacing: 5 });
+  }
+
+  /** Make an area open the newspaper of a battle that has been fought. */
+  private linkToPaper(c: Campaign, b: Scenario, x: number, y: number, w: number, h: number) {
+    const glow = this.add.graphics().lineStyle(3, 0xd9a520, 1).strokeRoundedRect(x, y, w, h, 8).setVisible(false);
+    const zone = this.add.zone(x, y, w, h).setOrigin(0).setInteractive({ useHandCursor: true });
+    zone.on('pointerover', () => glow.setVisible(true));
+    zone.on('pointerout', () => glow.setVisible(false));
+    zone.on('pointerdown', () => {
+      if (this.reading) return;
+      music.unlock();
+      sfx.play((s, t) => s.beep(t));
+      void this.readPaper(c, b);
+    });
+  }
+
+  private async readPaper(c: Campaign, b: Scenario) {
+    this.reading = true;
+    await loadPictures(this, b.id);
+    let replay = false;
+    const extra = {
+      label: c.side ? 'Fight it again' : 'Watch it again',
+      note: 'The new result will replace this one in your campaign once the battle is over.',
+      go: () => {
+        replay = true;
+        const data: BattleOptions = { battle: b.id, mode: c.side ?? 'watch', campaign: true, annihilation: c.annihilation };
+        this.scene.start('battle', data);
+      },
+    };
+    for (const page of frontPages(b, c.results[b.id], 'Back to the campaign')) {
+      if (replay || !this.scene.isActive()) return;
+      await showNewspaper(this, { ...page, extra });
+    }
+    this.reading = false;
   }
 
   private chooseSide() {
@@ -106,7 +144,10 @@ export class CampaignScene extends Phaser.Scene {
       if (!winner) line(at, b === next ? 'Next' : 'To come', 18);
       else if (c.side) line(at, winner === c.side ? '★ Won' : '✕ Lost', 18);
       else line(at, `★ ${SIDE_COLORS[winner].name}`, 18, SIDE_COLORS[winner].css);
+      if (winner) this.linkToPaper(c, b, x, 84, cw, 96);
     });
+    if (BATTLES.some((b) => c.results[b.id]))
+      this.text(GAME_W / 2, 640, 'Click a finished battle to read its newspaper or fight it again.', 15, INK, 'italic').setOrigin(0.5);
 
     panel(this, X, 196, W, 424);
     this.add.rectangle(X + 8, 204, W - 16, 50, c.side ? SIDE_COLORS[c.side].main : NEUTRAL).setOrigin(0);
@@ -188,12 +229,13 @@ export class CampaignScene extends Phaser.Scene {
         cells[1].setY(y - 6);
         this.text(cols[1], y + 8, note, 12, GREY, 'italic').setOrigin(0, 0.5);
       }
+      this.linkToPaper(c, b, x + 22, y - 16, w - 44, 33);
     });
     const y = 214 + BATTLES.length * 33 + 2;
     rule.lineStyle(3, 0x2b2419, 1).lineBetween(x + 24, y - 17, x + w - 24, y - 17);
     row(y, ['Total', `Union ${victories(c, 'union')}, Confederate ${victories(c, 'confederate')}`, '', '', percent(left?.union), percent(left?.confederate), String(points.union), String(points.confederate)], 18, INK, 'bold');
 
-    const notes = [`${WIN_POINTS} points for a win, ${LOSS_POINTS} for a loss.`];
+    const notes = ['Click a battle to read its newspaper or fight it again.', `${WIN_POINTS} points for a win, ${LOSS_POINTS} for a loss.`];
     if (tieBroken) notes.push(`The points are level, so the side with more of its army left on average wins.`);
     if (c.side) notes.push(`You led the ${SIDE_COLORS[c.side].name} side and won ${victories(c, c.side)} of ${BATTLES.length} battles.`);
     notes.push('However these battles went, the real war ended with the Union restored and slavery abolished.');

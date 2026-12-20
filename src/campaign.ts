@@ -8,6 +8,8 @@ import { getHistorical } from './ui/settings';
 export interface BattleRecord {
   winner: Side;
   reason?: WinReason;
+  /** The game's one-line account of the end, e.g. "Cemetery Hill has fallen." */
+  detail?: string;
   turn?: number;
   /** Share of each army still standing, 0-1. */
   left?: Record<Side, number>;
