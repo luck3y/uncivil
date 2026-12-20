@@ -64,7 +64,7 @@ export class GalleryScene extends Phaser.Scene {
     });
     makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
 
-    this.bar = makeScrollbar(this, 1212, 92, 536, {
+    this.bar = makeScrollbar(this, 1204, 92, 536, {
       total: 1,
       visible: ROWS,
       onScroll: (row) => {

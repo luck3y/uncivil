@@ -1,0 +1,9 @@
+Scrollbar
+=========
+
+Cut out of art/pixellab/scrollbar-sheet.png by art/pixellab/build_scrollbar.py. 144x144 pixels, transparent background.
+
+Column 1: up button, up button pressed, down button, down button pressed (36x36 each, shrunk from the sheet).
+Column 2: the track, 36x78: top end, a middle that stretches, bottom end.
+Column 3: the sliding block, 36x55: brass top cap, a wooden middle that stretches, brass bottom cap.
+Column 4: the three brass grip bands, 36x29, laid over the middle of the block.

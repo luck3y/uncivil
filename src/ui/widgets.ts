@@ -9,9 +9,26 @@ const PIECES = { panel: 18, cream: 12, pointed: 12, gray: 12, brown: 12, blue: 1
 const ICONS = { box: [26, 26], ticked: [26, 26], knob: [21, 22] };
 type Piece = keyof typeof PIECES;
 const CELL = 48;
+const BAR = 'scrollbar';
+const BAR_URL = new URL('../assets/menu/scrollbar.png', import.meta.url).href;
 
 export function loadInterface(scene: Phaser.Scene) {
   if (!scene.textures.exists(SHEET)) scene.load.image(SHEET, SHEET_URL);
+  if (!scene.textures.exists(BAR)) scene.load.image(BAR, BAR_URL);
+}
+
+/** Whether the pixel art scrollbar is there, with its pieces named. */
+function hasBarArt(scene: Phaser.Scene): boolean {
+  if (!scene.textures.exists(BAR) || scene.renderer.type !== Phaser.WEBGL) return false;
+  const texture = scene.textures.get(BAR);
+  if (!texture.has('up')) {
+    texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    ['up', 'up-pressed', 'down', 'down-pressed'].forEach((name, i) => texture.add(name, 0, 0, i * 36, 36, 36));
+    texture.add('track', 0, 36, 0, 36, 78);
+    texture.add('block', 0, 72, 0, 36, 55);
+    texture.add('grip', 0, 108, 0, 36, 29);
+  }
+  return true;
 }
 
 /** Whether the pixel art is there. Without it, or without WebGL, everything is drawn plainly. */
@@ -206,41 +223,69 @@ export function makeScrollbar(
   h: number,
   opts: { total: number; visible: number; onScroll: (row: number) => void; paused?: () => boolean },
 ): Scrollbar {
-  const W = 26;
+  const art = hasBarArt(scene);
+  const W = art ? 36 : 26;
   const c = scene.add.container(x, y) as Scrollbar;
   const { visible } = opts;
   let total = opts.total;
   let row = 0;
   const last = () => Math.max(0, total - visible);
   const room = h - 2 * W - 8; // for the block, between the arrows
-  const blockH = () => Math.max(40, Math.round((room * visible) / Math.max(total, visible)));
-  const track = scene.add.rectangle(3, W, W - 6, h - 2 * W, 0xb9a678).setOrigin(0).setStrokeStyle(2, 0x2b2419);
+  const blockH = () => Math.max(art ? 64 : 40, Math.round((room * visible) / Math.max(total, visible)));
+  const track = art
+    ? scene.add.nineslice(0, W, BAR, 'track', W, h - 2 * W, 1, 1, 27, 27).setOrigin(0)
+    : scene.add.rectangle(3, W, W - 6, h - 2 * W, 0xb9a678).setOrigin(0).setStrokeStyle(2, 0x2b2419);
   const trackZone = scene.add.zone(0, W, W, h - 2 * W).setOrigin(0).setInteractive({ useHandCursor: true });
   const block = scene.add.container(0, 0);
-  const up = makeButton(scene, 0, 0, W, W, '', () => c.scrollTo(row - 1));
-  const down = makeButton(scene, 0, h - W, W, W, '', () => c.scrollTo(row + 1));
-  const arrow = (top: number, dir: number) => {
+  // a wooden button with its own arrow, or a plain button with a drawn one
+  const arrowButton = (top: number, name: 'up' | 'down', by: number): [Phaser.GameObjects.GameObject & { setEnabled(on: boolean): unknown }, Phaser.GameObjects.Graphics | null] => {
+    if (art) {
+      const b = scene.add.image(0, top, BAR, name).setOrigin(0).setInteractive({ useHandCursor: true }) as Phaser.GameObjects.Image & { setEnabled(on: boolean): unknown };
+      let on = true;
+      b.setEnabled = (yes: boolean) => {
+        on = yes;
+        b.setAlpha(yes ? 1 : 0.45).setFrame(name);
+        return b;
+      };
+      b.on('pointerdown', () => {
+        if (!on) return;
+        b.setFrame(`${name}-pressed`);
+        sfx.play((s, t) => s.beep(t));
+        c.scrollTo(row + by);
+      });
+      b.on('pointerup', () => b.setFrame(name));
+      b.on('pointerout', () => b.setFrame(name));
+      return [b, null];
+    }
     const g = scene.add.graphics().fillStyle(0x2b2419, 1);
+    const dir = by < 0 ? 1 : -1;
     for (let i = 0; i < 4; i++) g.fillRect(W / 2 - 2 * (i + 1), top + W / 2 + dir * (3 - i * 2) * -1 - 1, 4 * (i + 1), 2);
-    return g;
+    return [makeButton(scene, 0, top, W, W, '', () => c.scrollTo(row + by)), g];
   };
-  const arrows = [arrow(0, 1), arrow(h - W, -1)];
+  const [up, upArrow] = arrowButton(0, 'up', -1);
+  const [down, downArrow] = arrowButton(h - W, 'down', 1);
+  const arrows = [upArrow, downArrow].filter((g): g is Phaser.GameObjects.Graphics => !!g);
   c.add([track, trackZone, block, up, down, ...arrows]);
 
   const place = () => {
     block.setY(W + 4 + (last() ? Math.round(((room - blockH()) * row) / last()) : 0));
     up.setEnabled(row > 0);
     down.setEnabled(row < last());
-    arrows[0].setAlpha(row > 0 ? 1 : 0.4);
-    arrows[1].setAlpha(row < last() ? 1 : 0.4);
+    upArrow?.setAlpha(row > 0 ? 1 : 0.4);
+    downArrow?.setAlpha(row < last() ? 1 : 0.4);
   };
   const build = () => {
     c.setVisible(last() > 0);
     block.removeAll(true);
     const bh = blockH();
-    block.add(stretched(scene, 'brown', 0, 0, W, bh) ?? scene.add.rectangle(0, 0, W, bh, 0x5a4a34).setOrigin(0).setStrokeStyle(2, 0x2b2419));
     const mid = Math.round(bh / 2);
-    for (const d of [-5, 0, 5]) block.add(scene.add.rectangle(8, mid + d - 1, W - 16, 2, 0xe0d1a8).setOrigin(0));
+    if (art) {
+      block.add(scene.add.nineslice(0, 0, BAR, 'block', W, bh, 1, 1, 19, 20).setOrigin(0));
+      block.add(scene.add.image(0, mid, BAR, 'grip').setOrigin(0, 0.5));
+    } else {
+      block.add(stretched(scene, 'brown', 0, 0, W, bh) ?? scene.add.rectangle(0, 0, W, bh, 0x5a4a34).setOrigin(0).setStrokeStyle(2, 0x2b2419));
+      for (const d of [-5, 0, 5]) block.add(scene.add.rectangle(8, mid + d - 1, W - 16, 2, 0xe0d1a8).setOrigin(0));
+    }
     place();
   };
   c.scrollTo = (to: number) => {

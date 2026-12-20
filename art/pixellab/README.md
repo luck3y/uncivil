@@ -34,6 +34,8 @@ The `medals-sheet-*.png` sheets have a medal for each battle and some extras. `b
 makes the bronze and silver ones for `src/assets/medals`, plus `honors.png` with the two campaign medals, the wreath and
 the medal box.
 
+`scrollbar-sheet.png` has the scrollbar pieces, which `build_scrollbar.py` cuts out for `src/assets/menu`.
+
 `terrain-sheet.png` has hills, roads, rivers, bridges, farms, woods, towns and fieldworks in the same
 layout. The game's hills, woods and buildings are cut from it.
 
