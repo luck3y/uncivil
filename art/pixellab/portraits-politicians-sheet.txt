@@ -1,8 +1,8 @@
 Portraits: 16 politicians
 =========================
 
-Made with PixelLab. Head and shoulders in civilian clothes, facing right, transparent background.
-The game does not use them yet. They are drawn to resemble the real people, not copied from
+Made with PixelLab. Head and shoulders in civilian clothes, facing right, transparent background. So
+far they are only in the gallery. They are drawn to resemble the real people, not copied from
 photographs.
 
 Each line starts with column,row, counted from 1 at the top left. Each cell is about 64x64 pixels.

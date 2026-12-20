@@ -68,6 +68,16 @@ save(fourth, 4)
 
 save(load(5), 5)
 
+# The politicians' rows are off the grid: stand each one on the bottom of its cell
+politicians = load('politicians')
+even = Image.new('RGBA', politicians.size)
+for row, (top, bottom) in enumerate(((6, 69), (72, 131), (133, 194), (196, 255))):
+    strip = politicians.crop((0, top, politicians.width, bottom + 1))
+    even.paste(strip, (0, (row + 1) * CELL - strip.height))
+save(even, 'politicians')
+
+save(load('people'), 'people')
+
 # The small newspapers, each centered in a cell of its own
 papers = Image.open(HERE / 'newspapers-small-sheet.png').convert('RGBA')
 W, H = 66, 48

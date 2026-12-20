@@ -1,8 +1,7 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import type { Side } from '../engine/types';
-import { everyone, type Person } from '../scenario/people';
+import { everyone, type Person, type Tab } from '../scenario/people';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { openPage } from '../ui/newspaper';
@@ -19,9 +18,16 @@ const LEFT = 48;
 const TOP = 88;
 const FAINT = '#6b5d42';
 
-/** Portraits of everyone in the game, with a closer look at each. */
+const TABS: [Tab, string][] = [
+  ['union', 'Union'],
+  ['confederate', 'Confederate'],
+  ['politicians', 'Politicians'],
+  ['people', 'People'],
+];
+
+/** Every portrait in the game, with a closer look at each. */
 export class GalleryScene extends Phaser.Scene {
-  private side: Side = 'union';
+  private tab: Tab = 'union';
   private page = 0;
   private people: Person[] = [];
   private grid: Phaser.GameObjects.Container | null = null;
@@ -34,7 +40,7 @@ export class GalleryScene extends Phaser.Scene {
   create() {
     this.grid = null;
     this.detail = null;
-    this.side = 'union';
+    this.tab = 'union';
     this.page = 0;
     this.people = everyone();
     drawBackdrop(this);
@@ -45,16 +51,15 @@ export class GalleryScene extends Phaser.Scene {
     panel(this, 30, 76, 1220, 568);
 
     const marks = this.add.graphics().setDepth(1);
-    const sides: Side[] = ['union', 'confederate'];
-    const choose = (side: Side) => {
-      this.side = side;
+    const choose = (i: number) => {
+      this.tab = TABS[i][0];
       this.page = 0;
-      marks.clear().lineStyle(4, 0xf0b92c, 1).strokeRect(250 + sides.indexOf(side) * 276, 18, 264, 44);
+      marks.clear().lineStyle(4, 0xf0b92c, 1).strokeRect(222 + i * 166, 18, 158, 44);
       this.showPage();
     };
-    sides.forEach((side, i) => {
-      const count = this.people.filter((p) => p.character.side === side).length;
-      makeButton(this, 250 + i * 276, 18, 264, 44, `${SIDE_COLORS[side].name} (${count})`, () => choose(side), { look: side === 'union' ? 'blue' : 'red', fontSize: 18 });
+    TABS.forEach(([tab, name], i) => {
+      const count = this.people.filter((p) => p.tab === tab).length;
+      makeButton(this, 222 + i * 166, 18, 158, 44, `${name} (${count})`, () => choose(i), { look: tab === 'union' ? 'blue' : tab === 'confederate' ? 'red' : 'cream', fontSize: 15 });
     });
     makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
 
@@ -65,11 +70,11 @@ export class GalleryScene extends Phaser.Scene {
     this.input.on('wheel', (_p: unknown, _o: unknown, _dx: number, dy: number) => {
       if (!this.detail && dy) this.turnPage(Math.sign(dy));
     });
-    choose('union');
+    choose(0);
   }
 
   private shown(): Person[] {
-    return this.people.filter((p) => p.character.side === this.side);
+    return this.people.filter((p) => p.tab === this.tab);
   }
 
   private turnPage(by: number) {
@@ -119,7 +124,7 @@ export class GalleryScene extends Phaser.Scene {
     this.detail = null;
   }
 
-  /** Everyone on this side in turn, round and round. */
+  /** Everyone on this tab in turn, round and round. */
   private turnDetail(by: number) {
     const all = this.shown();
     const at = all.findIndex((p) => p.character.id === this.detail?.name);
@@ -146,21 +151,22 @@ export class GalleryScene extends Phaser.Scene {
 
     const tx = x + 268;
     const tw = w - 268 - 30;
-    const side = SIDE_COLORS[ch.side === 'confederate' ? 'confederate' : 'union'];
+    const side = ch.side === 'neutral' ? null : SIDE_COLORS[ch.side];
+    const commander = p.tab === 'union' || p.tab === 'confederate';
     const text = (ty: number, s: string, size: number, color: string, style = '') =>
       this.add.text(tx, ty, s, { fontFamily: FONT, fontSize: `${size}px`, color, fontStyle: style, lineSpacing: 2 }).setWordWrapWidth(tw);
-    const name = text(y + 26, ch.name, 30, side.css, 'bold');
+    const name = text(y + 26, ch.name, 30, side?.css ?? INK, 'bold');
     name.setScale(Math.min(1, tw / name.width));
     layer.add([
       name,
-      text(y + 68, [side.name, p.years].filter(Boolean).join('  ·  '), 17, FAINT, 'italic'),
-      text(y + 104, p.battles.length > 1 ? `In ${p.battles.length} battles` : 'In one battle', 17, INK, 'bold'),
+      text(y + 68, [side?.name ?? 'Either side', p.years].filter(Boolean).join('  ·  '), 17, FAINT, 'italic'),
+      text(y + 104, !commander ? (p.tab === 'politicians' ? 'In the war years' : 'In the war') : p.about.length > 1 ? `In ${p.about.length} battles` : 'In one battle', 17, INK, 'bold'),
     ]);
     // a long career gets smaller lines, so that it stays above the buttons
-    const size = p.battles.length > 6 ? 14 : 16;
+    const size = p.about.length > 6 ? 14 : 16;
     let ty = y + 132;
-    for (const b of p.battles) {
-      const line = text(ty, `${b.title}: ${b.role}`, size, INK);
+    for (const s of p.about) {
+      const line = text(ty, s, size, INK);
       layer.add(line);
       ty += line.height + (size === 16 ? 6 : 3);
     }

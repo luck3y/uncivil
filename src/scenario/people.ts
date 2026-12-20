@@ -1,6 +1,6 @@
 // Everyone who leads or speaks in a battle: their page on Wikipedia and the years of their life.
 
-import type { Character } from '../engine/types';
+import type { Character, Side } from '../engine/types';
 import { BATTLES, TUTORIAL } from './index';
 
 /** By character id. Anyone new in a battle needs an entry here to get a Wikipedia button in the gallery. */
@@ -138,29 +138,79 @@ const LIVES: Record<string, [page: string, years: string]> = {
   wright: ['Horatio_Wright', '1820–1899'],
 };
 
+/** Politicians. They have portraits, but are in no battle yet. */
+const POLITICIANS: [id: string, name: string, side: Side, page: string, years: string, offices: string[]][] = [
+  ['lincoln', 'Abraham Lincoln', 'union', 'Abraham_Lincoln', '1809–1865', ['President of the United States, 1861 to 1865']],
+  ['seward', 'William H. Seward', 'union', 'William_H._Seward', '1801–1872', ['Secretary of State, 1861 to 1869']],
+  ['stanton', 'Edwin M. Stanton', 'union', 'Edwin_Stanton', '1814–1869', ['Secretary of War, 1862 to 1868']],
+  ['chase', 'Salmon P. Chase', 'union', 'Salmon_P._Chase', '1808–1873', ['Secretary of the Treasury, 1861 to 1864', 'Chief Justice of the United States from December 1864']],
+  ['welles', 'Gideon Welles', 'union', 'Gideon_Welles', '1802–1878', ['Secretary of the Navy, 1861 to 1869']],
+  ['ajohnson', 'Andrew Johnson', 'union', 'Andrew_Johnson', '1808–1875', ['Senator from Tennessee until 1862, then its military governor', 'Vice President in March 1865, and President after Lincoln was killed that April']],
+  ['stevens', 'Thaddeus Stevens', 'union', 'Thaddeus_Stevens', '1792–1868', ['Congressman from Pennsylvania', 'A leader of the Radical Republicans, who pressed for an end to slavery and for equal rights']],
+  ['douglass', 'Frederick Douglass', 'union', 'Frederick_Douglass', '1818–1895', ['Writer, speaker and leader in the fight against slavery, which he had escaped in 1838', 'Recruited Black soldiers for the Union army. Two of his sons served in the 54th Massachusetts.']],
+  ['jeffdavis', 'Jefferson Davis', 'confederate', 'Jefferson_Davis', '1808–1889', ['President of the Confederate States, 1861 to 1865']],
+  ['stephens', 'Alexander H. Stephens', 'confederate', 'Alexander_H._Stephens', '1812–1883', ['Vice President of the Confederate States, 1861 to 1865']],
+  ['benjamin', 'Judah P. Benjamin', 'confederate', 'Judah_P._Benjamin', '1811–1884', ['Attorney General in 1861, then Secretary of War', 'Secretary of State, 1862 to 1865']],
+  ['seddon', 'James A. Seddon', 'confederate', 'James_Seddon', '1815–1880', ['Secretary of War, 1862 to 1865']],
+  ['mallory', 'Stephen R. Mallory', 'confederate', 'Stephen_Mallory', '1812–1873', ['Secretary of the Navy, 1861 to 1865']],
+  ['memminger', 'Christopher G. Memminger', 'confederate', 'Christopher_Memminger', '1803–1888', ['Secretary of the Treasury, 1861 to 1864']],
+  ['reagan', 'John H. Reagan', 'confederate', 'John_H._Reagan', '1818–1905', ['Postmaster General, 1861 to 1865']],
+  ['vance', 'Zebulon B. Vance', 'confederate', 'Zebulon_Vance', '1830–1894', ['Colonel of the 26th North Carolina Infantry, 1861 to 1862', 'Governor of North Carolina, 1862 to 1865']],
+];
+
+/** Ordinary people, invented. They have portraits, but are in no battle yet. */
+const ORDINARY: [id: string, name: string, side: Side | 'neutral', about: string][] = [
+  ['u_private', 'Union private', 'union', 'Most Union soldiers were volunteers in regiments raised by their home states.'],
+  ['u_sergeant', 'Union sergeant', 'union', 'About 180,000 Black men served in the Union army. Black regiments fought at Nashville.'],
+  ['drummer', 'Drummer boy', 'union', 'Drum calls told the men when to wake, eat, march and fight. Some drummers were barely in their teens.'],
+  ['gunner', 'Artillery sergeant', 'union', 'A sergeant was in charge of each gun and its crew.'],
+  ['c_private', 'Confederate private', 'confederate', 'Most Confederate soldiers fought on foot. From 1862, many were drafted.'],
+  ['veteran', 'Veteran', 'confederate', 'When gray cloth ran short, many wore homespun dyed a yellowish brown called butternut.'],
+  ['boy', 'Boy soldier', 'confederate', 'From 1864, the Confederacy drafted boys of 17 for its reserves. Younger ones often lied about their age.'],
+  ['c_sergeant', 'Confederate sergeant', 'confederate', 'Sergeants kept the line straight and the men moving forward.'],
+  ['nurse', 'Nurse', 'neutral', 'Thousands of women nursed the sick and wounded, in hospitals and close to the battlefields.'],
+  ['surgeon', 'Army surgeon', 'neutral', 'Surgeons worked for days after a battle. Disease still killed more soldiers than bullets did.'],
+  ['chaplain', 'Chaplain', 'neutral', 'Chaplains led prayers, wrote letters for the men and sat with the dying.'],
+  ['telegrapher', 'Telegraph operator', 'neutral', 'The telegraph carried orders and news between armies and capitals in minutes.'],
+  ['reporter', 'Newspaper reporter', 'neutral', 'Reporters followed the armies and sent their stories home by telegraph, rail and horse.'],
+  ['farmer', 'Farmer', 'neutral', 'Many battles were fought across farms, and both armies took food, fences and animals.'],
+  ['freedwoman', 'Freedwoman', 'neutral', 'Hundreds of thousands of people escaped slavery by reaching the Union lines.'],
+  ['freedman', 'Freedman', 'neutral', 'Many men who had escaped slavery worked for the Union army, or joined it.'],
+];
+
+export type Tab = Side | 'politicians' | 'people';
+
 export interface Person {
   character: Character;
+  tab: Tab;
   years: string;
   wikipedia: string | null;
-  /** The battles they are in, in date order, with their place in each. */
-  battles: { title: string; role: string }[];
+  /** What to say about them. For a commander, their battles in date order and their place in each. */
+  about: string[];
 }
 
 const surname = (name: string) => name.split(' ').at(-1) ?? name;
 
-/** Everyone in the game except the narrator, by last name. */
+const link = (page: string) => `https://en.wikipedia.org/wiki/${encodeURIComponent(page)}`;
+
+/** Everyone with a portrait except the narrator: commanders by last name, then politicians and ordinary people. */
 export function everyone(): Person[] {
   const people = new Map<string, Person>();
   for (const battle of [TUTORIAL, ...BATTLES]) {
     for (const ch of battle.characters) {
       if (ch.side === 'neutral') continue;
       const life = LIVES[ch.id];
-      const p = people.get(ch.id) ?? { character: ch, years: life?.[1] ?? '', wikipedia: life ? `https://en.wikipedia.org/wiki/${encodeURIComponent(life[0])}` : null, battles: [] };
+      const p = people.get(ch.id) ?? { character: ch, tab: ch.side, years: life?.[1] ?? '', wikipedia: life ? link(life[0]) : null, about: [] };
       // some battles use a shorter name than others
       if (ch.name.length > p.character.name.length) p.character = ch;
-      p.battles.push({ title: battle.title, role: ch.title });
+      p.about.push(`${battle.title}: ${ch.title}`);
       people.set(ch.id, p);
     }
   }
-  return [...people.values()].sort((a, b) => surname(a.character.name).localeCompare(surname(b.character.name)) || a.character.name.localeCompare(b.character.name));
+  const commanders = [...people.values()].sort((a, b) => surname(a.character.name).localeCompare(surname(b.character.name)) || a.character.name.localeCompare(b.character.name));
+  return [
+    ...commanders,
+    ...POLITICIANS.map(([id, name, side, page, years, about]): Person => ({ character: { id, name, title: '', side }, tab: 'politicians', years, wikipedia: link(page), about })),
+    ...ORDINARY.map(([id, name, side, about]): Person => ({ character: { id, name, title: '', side }, tab: 'people', years: '', wikipedia: null, about: [about] })),
+  ];
 }

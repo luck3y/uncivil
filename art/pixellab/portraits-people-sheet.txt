@@ -2,7 +2,7 @@ Portraits: 16 ordinary people
 =============================
 
 Made with PixelLab. Head and shoulders, facing right, transparent background. Invented people, not
-real ones. The game does not use them yet.
+real ones. So far they are only in the gallery.
 
 Each line starts with column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
 

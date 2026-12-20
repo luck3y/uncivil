@@ -217,6 +217,27 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'rodes', 'ramseur', 'alexander', 'evans',
     ],
   },
+  // these two are only in the gallery so far
+  {
+    key: 'portraits-politicians',
+    url: new URL('../assets/portraits/portraits-politicians.png', import.meta.url).href,
+    who: [
+      'lincoln', 'seward', 'stanton', 'chase',
+      'welles', 'ajohnson', 'stevens', 'douglass',
+      'jeffdavis', 'stephens', 'benjamin', 'seddon',
+      'mallory', 'memminger', 'reagan', 'vance',
+    ],
+  },
+  {
+    key: 'portraits-people',
+    url: new URL('../assets/portraits/portraits-people.png', import.meta.url).href,
+    who: [
+      'u_private', 'u_sergeant', 'drummer', 'gunner',
+      'c_private', 'veteran', 'boy', 'c_sergeant',
+      'nurse', 'surgeon', 'chaplain', 'telegrapher',
+      'reporter', 'farmer', 'freedwoman', 'freedman',
+    ],
+  },
 ];
 /** Size of one portrait in a sheet, and the part of it that fills a card at twice its size. */
 const CELL = 64;
@@ -554,13 +575,13 @@ export function makePortrait(scene: Phaser.Scene, ch: Character, x: number, y: n
   g.fillStyle(0x000000, 0.25).fillRoundedRect(-49, -62, 104, 132, 6);
   g.fillStyle(side ? side.light : 0xb7a67a, 1).fillRoundedRect(-52, -66, 104, 132, 6);
   const photo = pixelPortrait(scene, ch.id);
-  if (ch.side === 'neutral') {
+  if (ch.side === 'neutral' && !photo) {
     drawNewspaper(scene, c, g);
   } else {
     // a studio backdrop, lighter behind the head
     g.fillStyle(0xfff6dc, 0.22).fillEllipse(0, -10, 94, 104);
     g.fillStyle(0xfff6dc, 0.25).fillEllipse(0, -12, 72, 84);
-    if (!photo) drawCartoon(g, ch, ch.side);
+    if (!photo && ch.side !== 'neutral') drawCartoon(g, ch, ch.side);
   }
   if (photo) c.add(photo);
   const frame = scene.add.graphics();
