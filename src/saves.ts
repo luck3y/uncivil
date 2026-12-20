@@ -1,0 +1,133 @@
+// Everything the game remembers between visits, in one file the player can keep, and bring back.
+// Volumes, music, sounds and gameplay options are left alone throughout.
+
+import type * as Phaser from 'phaser';
+import { UNIT_STATS } from './engine/data';
+import type { Side } from './engine/types';
+import { getCampaign, replaceCampaign, savedCampaign } from './campaign';
+import { medalCount, replaceMedals, savedMedals } from './medals';
+import { BATTLES } from './scenario/index';
+import type { SavedBattle } from './scenes/BattleScene';
+import { dropBattle, startBattle, waitingBattle } from './scenes/resume';
+
+const GAME = 'most-uncivil';
+const VERSION = 1;
+
+export interface SaveFile {
+  game: typeof GAME;
+  version: number;
+  saved: string;
+  campaign: unknown;
+  medals: unknown;
+  honors: unknown;
+  /** A battle that was waiting to be resumed. */
+  battle: SavedBattle | null;
+}
+
+/** Everything as it stands now. */
+export function makeSave(scene: Phaser.Scene): SaveFile {
+  const { medals, honors } = savedMedals();
+  return { game: GAME, version: VERSION, saved: new Date().toISOString(), campaign: savedCampaign(), medals, honors, battle: waitingBattle(scene)?.snapshot ?? null };
+}
+
+/** Offer the save as a file to download. Returns its name. */
+export function downloadSave(scene: Phaser.Scene): string {
+  const name = `most-uncivil-save-${new Date().toISOString().slice(0, 10)}.json`;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(makeSave(scene), null, 2)], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  return name;
+}
+
+/** Ask the browser for a file and hand back its text, or null if none was chosen. */
+export function pickFile(): Promise<string | null> {
+  return new Promise((resolve) => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json,application/json';
+    input.onchange = () => {
+      const f = input.files?.[0];
+      if (!f) return resolve(null);
+      if (f.size > 2_000_000) return resolve('');
+      f.text().then(resolve, () => resolve(''));
+    };
+    input.oncancel = () => resolve(null);
+    input.click();
+  });
+}
+
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+const isSide = (v: unknown): v is Side => v === 'union' || v === 'confederate';
+const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
+const isStrings = (v: unknown): v is string[] => Array.isArray(v) && v.every((s) => typeof s === 'string');
+
+/** Whether a saved battle is whole and fits its map. */
+function battleOk(b: unknown): b is SavedBattle {
+  if (!isObj(b) || !isObj(b.state)) return false;
+  const sc = BATTLES.find((k) => k.id === b.battle);
+  if (!sc || !['union', 'confederate', 'hotseat', 'watch'].includes(b.mode as string)) return false;
+  const s = b.state;
+  const unitOk = (u: unknown) =>
+    isObj(u) && typeof u.id === 'string' && isSide(u.side) && typeof u.type === 'string' && u.type in UNIT_STATS &&
+    typeof u.name === 'string' && typeof u.leader === 'string' && isInt(u.x) && isInt(u.y) && u.x >= 0 && u.y >= 0 && u.x < sc.width && u.y < sc.height &&
+    isInt(u.hp) && u.hp > 0 && u.hp <= 100 && typeof u.moved === 'boolean' && typeof u.acted === 'boolean' && isObj(u.order) && isObj(u.home);
+  const objOk = (o: unknown, i: number) => isObj(o) && o.id === sc.objectives[i].id && isSide(o.owner) && isSide(o.capturedBy) && isInt(o.capturePoints);
+  return (
+    Array.isArray(s.units) && s.units.every(unitOk) &&
+    Array.isArray(s.objectives) && s.objectives.length === sc.objectives.length && s.objectives.every(objOk) &&
+    isInt(s.turn) && s.turn >= 1 && isSide(s.active) && isObj(s.fielded) && typeof s.fielded.union === 'number' && typeof s.fielded.confederate === 'number' &&
+    typeof s.rngState === 'number' && isInt(s.nextUnitSerial) && isStrings(s.log) && isStrings(s.firedEvents) && isStrings(b.notesSeen ?? [])
+  );
+}
+
+/** Read a save file's text: the save, or what is wrong with it. */
+export function readSave(text: string): SaveFile | string {
+  let f: unknown;
+  try {
+    f = JSON.parse(text);
+  } catch {
+    return "That file isn't a Most Uncivil save.";
+  }
+  if (!isObj(f) || f.game !== GAME) return "That file isn't a Most Uncivil save.";
+  if (!isInt(f.version) || f.version > VERSION) return 'That save comes from a newer version of the game.';
+  if (f.battle != null && !battleOk(f.battle)) return 'The battle in that save is damaged, so nothing was loaded.';
+  return { game: GAME, version: f.version, saved: typeof f.saved === 'string' ? f.saved : '', campaign: f.campaign ?? null, medals: f.medals ?? null, honors: f.honors ?? null, battle: (f.battle as SavedBattle) ?? null };
+}
+
+/** A line about what a save holds, or what is kept now if no save is given. */
+export function describe(scene: Phaser.Scene, f?: SaveFile): string {
+  const parts: string[] = [];
+  const c = f ? (f.campaign as { side?: Side | null; results?: Record<string, unknown> } | null) : getCampaign();
+  if (c && isObj(c)) {
+    const n = Object.keys(c.results ?? {}).length;
+    parts.push(`${c.side ? `${c.side === 'union' ? 'Union' : 'Confederate'} campaign` : 'Computer campaign'}, ${n} of ${BATTLES.length} battles`);
+  } else parts.push('No campaign');
+  const medals = f ? Object.values(isObj(f.medals) ? f.medals : {}).reduce<number>((n, m) => n + (isObj(m) ? Object.keys(m).length : 0), 0) : medalCount();
+  parts.push(`${medals} medal${medals === 1 ? '' : 's'}`);
+  const b = f ? f.battle : waitingBattle(scene)?.snapshot;
+  if (b) parts.push(`${BATTLES.find((k) => k.id === b.battle)?.title ?? 'A battle'} in progress, turn ${b.state.turn}`);
+  return parts.join('  ·  ');
+}
+
+/** Put a save in place of everything now, then carry on its battle or go back to the main menu. */
+export function applySave(scene: Phaser.Scene, f: SaveFile) {
+  replaceCampaign(f.campaign);
+  replaceMedals({ medals: f.medals, honors: f.honors });
+  dropBattle(scene);
+  const b = f.battle;
+  if (b) startBattle(scene, { battle: b.battle, mode: b.mode, campaign: b.campaign, annihilation: b.annihilation, restore: b });
+  else scene.scene.restart();
+}
+
+/** Forget the campaign, medals, campaign honors and any waiting battle. */
+export function resetGame(scene: Phaser.Scene) {
+  replaceCampaign(null);
+  replaceMedals(null);
+  dropBattle(scene);
+  scene.scene.restart();
+}

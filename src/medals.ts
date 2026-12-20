@@ -71,13 +71,17 @@ const KEY = 'uncivil.medals';
 const SIDES: Side[] = ['union', 'confederate'];
 const medals: Record<string, Medal> = {};
 
-try {
-  const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, Medal> | null;
+/** Take in saved medals, skipping anything damaged. */
+function readMedals(saved: Record<string, Medal> | null) {
   for (const { id } of MEDAL_BATTLES)
     for (const side of SIDES) {
       const win = saved?.[id]?.[side];
-      if (win && win.stars >= 1 && win.stars <= MAX_STARS) keep(id, side, { stars: Math.floor(win.stars), left: typeof win.left === 'number' ? win.left : undefined });
+      if (win && typeof win.stars === 'number' && win.stars >= 1 && win.stars <= MAX_STARS) keep(id, side, { stars: Math.floor(win.stars), left: typeof win.left === 'number' ? win.left : undefined });
     }
+}
+
+try {
+  readMedals(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, Medal> | null);
 } catch {
   /* storage unavailable or damaged: no medals yet */
 }
@@ -92,12 +96,14 @@ if (played?.side) {
 export type Honor = Record<Side, number>;
 const HONOR_KEY = 'uncivil.honors';
 const honors: Partial<Record<Side, Honor>> = {};
-try {
-  const saved = JSON.parse(localStorage.getItem(HONOR_KEY) ?? '{}') as Partial<Record<Side, Honor>> | null;
+function readHonors(saved: Partial<Record<Side, Honor>> | null) {
   for (const side of SIDES) {
     const h = saved?.[side];
     if (h && typeof h.union === 'number' && typeof h.confederate === 'number') honors[side] = { union: h.union, confederate: h.confederate };
   }
+}
+try {
+  readHonors(JSON.parse(localStorage.getItem(HONOR_KEY) ?? '{}') as Partial<Record<Side, Honor>> | null);
 } catch {
   /* storage unavailable or damaged */
 }
@@ -134,6 +140,26 @@ function save() {
     /* ignore */
   }
 }
+
+/** The medals and campaign honors as they are saved, for a save file. */
+export const savedMedals = (): { medals: unknown; honors: unknown } => JSON.parse(JSON.stringify({ medals, honors }));
+
+/** Put in place the medals and honors from a save file, or none at all. Anything damaged is dropped. */
+export function replaceMedals(saved: { medals?: unknown; honors?: unknown } | null) {
+  for (const k of Object.keys(medals)) delete medals[k];
+  for (const s of SIDES) delete honors[s];
+  const object = (v: unknown) => (v && typeof v === 'object' ? v : null);
+  readMedals(object(saved?.medals) as Record<string, Medal> | null);
+  readHonors(object(saved?.honors) as Partial<Record<Side, Honor>> | null);
+  save();
+  try {
+    localStorage.setItem(HONOR_KEY, JSON.stringify(honors));
+  } catch {
+    /* ignore */
+  }
+}
+/** How many medals have been won, from either side. */
+export const medalCount = (): number => Object.values(medals).reduce((n, m) => n + SIDES.filter((s) => m[s]).length, 0);
 
 /** Keep a win if it is the best so far from that side. Returns whether it is. */
 function keep(battle: string, side: Side, win: Win): boolean {

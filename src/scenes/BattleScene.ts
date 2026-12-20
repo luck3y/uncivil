@@ -62,6 +62,18 @@ export interface BattleOptions {
   campaign?: boolean;
   /** Win only by destroying every enemy unit. */
   annihilation?: boolean;
+  /** Carry on a battle from a save file. */
+  restore?: SavedBattle;
+}
+
+/** A battle in progress, as kept in a save file. */
+export interface SavedBattle {
+  battle: string;
+  mode: PlayMode;
+  campaign: boolean;
+  annihilation: boolean;
+  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log'> & { firedEvents: string[] };
+  notesSeen: string[];
 }
 
 const MOVE_MS = 90; // per tile
@@ -123,6 +135,8 @@ export class BattleScene extends Phaser.Scene {
   /** Watching in historical mode: the note now in the dialog box, and the notes already shown. */
   private note: { unit: Unit; move: HistoricalMove } | null = null;
   private notesSeen = new Set<string>();
+  /** The saved battle this one carries on from, if any. */
+  private restore: SavedBattle | null = null;
 
   /** Tutorial: the step the player is on, its instructions and its outlines on the map. */
   private step = 0;
@@ -177,6 +191,7 @@ export class BattleScene extends Phaser.Scene {
     this.battleId = data.battle ?? BATTLES[0].id;
     this.campaign = data.campaign ?? false;
     this.annihilation = data.annihilation ?? false;
+    this.restore = data.restore ?? null;
     this.step = 0;
     this.hintText = null;
     this.lessonG = null;
@@ -221,6 +236,7 @@ export class BattleScene extends Phaser.Scene {
     const campaign = this.campaign ? getCampaign() : null;
     const edge = campaign && campaignEdge(campaign, scenario);
     this.state = createGame(scenario, Date.now(), edge ? [edge.unit] : []);
+    if (this.restore) this.takeUp(this.restore);
     const m = this.playMode;
     this.controllers = {
       union: m === 'union' || m === 'hotseat' ? 'human' : 'ai',
@@ -326,7 +342,42 @@ export class BattleScene extends Phaser.Scene {
   // Flow
   // ---------------------------------------------------------------------------
 
+  /** This battle as it stands, for a save file; null once it is over, and for the tutorial. */
+  get snapshot(): SavedBattle | null {
+    const s = this.state;
+    if (s.result || s.scenario.tutorial) return null;
+    return JSON.parse(
+      JSON.stringify({
+        battle: this.battleId,
+        mode: this.playMode,
+        campaign: this.campaign,
+        annihilation: this.annihilation,
+        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, firedEvents: [...s.firedEvents] },
+        notesSeen: [...this.notesSeen],
+      }),
+    );
+  }
+
+  /** Put the saved battle's armies, turn and story so far in place of a fresh start. */
+  private takeUp(saved: SavedBattle) {
+    const s = saved.state;
+    Object.assign(this.state, {
+      units: s.units.map((u) => ({ ...u })),
+      objectives: s.objectives.map((o) => ({ ...o })),
+      turn: s.turn,
+      active: s.active,
+      fielded: { ...s.fielded },
+      rngState: s.rngState,
+      nextUnitSerial: s.nextUnitSerial,
+      log: [...s.log, 'Battle loaded from a save file.'],
+      firedEvents: new Set(s.firedEvents),
+    });
+    this.notesSeen = new Set(saved.notesSeen);
+  }
+
   private async opening() {
+    // a loaded battle goes on with the side whose turn it was
+    if (this.restore) return this.beginTurn([]);
     const sides: Side[] =
       this.playMode === 'union' ? ['union'] : this.playMode === 'confederate' ? ['confederate'] : ['union', 'confederate'];
     for (const s of sides) await this.showBriefing(s);

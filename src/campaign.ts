@@ -59,6 +59,19 @@ function save() {
 
 export const getCampaign = (): Campaign | null => campaign;
 
+/** The campaign as it is saved, for a save file. */
+export const savedCampaign = (): unknown => (campaign ? JSON.parse(JSON.stringify(campaign)) : null);
+
+/** Put in place a campaign from a save file, or none. Anything damaged is dropped, as when loading. */
+export function replaceCampaign(saved: unknown) {
+  try {
+    campaign = load(saved as Parameters<typeof load>[0]);
+  } catch {
+    campaign = null;
+  }
+  save();
+}
+
 export function startCampaign(side: Side | null, annihilation: boolean) {
   campaign = { side, results: {}, annihilation };
   save();

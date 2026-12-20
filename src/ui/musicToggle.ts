@@ -5,13 +5,13 @@ import { DIALOG_SECONDS, getAutoDialog, getDialogSeconds, getSkipDialog, getSkip
 import { lettering, INK, PAPER, PAPER_DARK } from './theme';
 import { icon, makeSlider, panel, plaque, stretched } from './widgets';
 
-const BTN_W = 118;
+export const BTN_W = 118;
 const BTN_H = 28;
 /** Above the dialog box (100), so the controls work while someone is talking. */
 const DEPTH = 110;
 
 /** A small button, optionally bound to a key. Returns a redraw function. */
-function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: string | null, text: () => string, toggle: () => void): () => void {
+export function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: string | null, text: () => string, toggle: () => void): () => void {
   const g = scene.add.graphics().setDepth(DEPTH);
   const art = stretched(scene, 'brown', x, y, BTN_W, BTN_H)?.setDepth(DEPTH);
   const label = scene.add
