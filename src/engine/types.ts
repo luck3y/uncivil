@@ -6,7 +6,7 @@ export type Side = 'union' | 'confederate';
 
 export const otherSide = (s: Side): Side => (s === 'union' ? 'confederate' : 'union');
 
-export type UnitType = 'infantry' | 'cavalry' | 'artillery' | 'horse' | 'sharpshooter';
+export type UnitType = 'infantry' | 'cavalry' | 'artillery' | 'horse' | 'sharpshooter' | 'civilian';
 
 export type Terrain =
   | 'plain'
@@ -96,6 +96,8 @@ export interface Character {
   name: string;
   title: string;
   side: Side | 'neutral';
+  /** The portrait to show, when it is not the one named by `id`: for made-up people in a random battle. */
+  face?: string;
   /** Ids of the units this character leads, highlighted on the map while they speak. */
   units?: string[];
   /** Where they are while none of their units is on the map: a tile, which may lie beyond the edge, or a unit they are with. */
@@ -200,6 +202,11 @@ export interface Scenario {
   edge?: Record<Side, { text: string; unit: UnitSpec }>;
   /** A guided lesson: the player does each step in turn and the enemy follows a script. */
   tutorial?: Tutorial;
+  /**
+   * Civilians to protect: `side` wins by keeping them safe until the turn limit, and loses once `lose` of its
+   * civilian units have been scattered.
+   */
+  protect?: { side: Side; lose: number };
 }
 
 export interface TutorialStep {

@@ -26,6 +26,7 @@ import { WILSONS_CREEK } from './wilsonscreek';
 import { STONES_RIVER } from './stonesriver';
 import { SPOTSYLVANIA } from './spotsylvania';
 import { WILDERNESS } from './wilderness';
+import { isRandomBattle, randomBattleById } from './random';
 
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
@@ -35,7 +36,10 @@ export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHIL
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
 
-export const battleById = (id: string): Scenario => [TUTORIAL, ...BATTLES].find((b) => b.id === id) ?? BULL_RUN;
+/** A battle by its id, a random one included, or undefined. */
+export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
+
+export const battleById = (id: string): Scenario => findBattle(id) ?? BULL_RUN;
 
 /** The campaign's story before each battle, told from one side. */
 export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {

@@ -148,6 +148,23 @@ function drawInfantry(g: Phaser.GameObjects.Graphics, pal: Palette) {
   soldier(g, 4, 15, 0.92, pal);
 }
 
+/** A covered wagon with a family walking beside it, until civilians have pixel art of their own. */
+function drawCivilians(g: Phaser.GameObjects.Graphics) {
+  // wheels
+  g.lineStyle(2, WOOD_DARK, 1).strokeCircle(-8, 10, 5).strokeCircle(8, 10, 5);
+  // wagon box and canvas cover
+  g.fillStyle(WOOD, 1).fillRect(-14, 0, 28, 7);
+  g.fillStyle(0xefe6cf, 1).fillPoints(pts(-13, 0, -12, -12, -4, -16, 4, -16, 12, -12, 13, 0), true);
+  g.lineStyle(1.2, 0xb9ad8e, 1).lineBetween(-5, -15, -6, 0).lineBetween(5, -15, 6, 0);
+  // a woman in a bonnet and a child walking ahead
+  g.fillStyle(0x7a3b3b, 1).fillPoints(pts(15, -2, 21, -2, 22, 12, 14, 12), true);
+  g.fillStyle(SKIN, 1).fillCircle(18, -5, 3);
+  g.fillStyle(0xd9cfae, 1).fillCircle(17.5, -6, 3.4);
+  g.fillStyle(SKIN, 1).fillCircle(19, -5, 2.2);
+  g.fillStyle(0x3d5a7a, 1).fillRect(23, 4, 4, 8);
+  g.fillStyle(SKIN, 1).fillCircle(25, 2, 2.2);
+}
+
 function drawCavalry(g: Phaser.GameObjects.Graphics, pal: Palette) {
   // tail
   g.lineStyle(3.5, HORSE_DARK, 1).lineBetween(-13, -2, -18, 7);
@@ -259,7 +276,8 @@ export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, 
 
   const g = scene.add.graphics();
   const pal = PALETTES[side];
-  if (type === 'infantry' || type === 'sharpshooter') drawInfantry(g, pal);
+  if (type === 'civilian') drawCivilians(g);
+  else if (type === 'infantry' || type === 'sharpshooter') drawInfantry(g, pal);
   else if (type === 'cavalry') drawCavalry(g, pal);
   else drawArtillery(g, pal);
   const k = type === 'cavalry' ? 0.81 : 1.03;

@@ -154,7 +154,8 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
       });
       if (inRange) pos += 2;
     } else {
-      pos -= threatAt(state, u, tile) * 0.4 * (1 - stars / 4);
+      // civilians keep well away from danger
+      pos -= threatAt(state, u, tile) * (u.type === 'civilian' ? 3 : 0.4) * (1 - stars / 4);
     }
 
     // Defenders: sit on threatened objectives so they cannot be captured.
@@ -185,6 +186,8 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
       if (avg >= t.hp) s += tv * 0.8;
       // Prefer finishing off weakened units and hitting guns.
       if (UNIT_STATS[t.type].guns) s += 1.5;
+      // civilians the other side must protect are what this battle is about
+      if (t.type === 'civilian' && state.scenario.protect?.side === t.side) s += 12;
       // Anyone capturing one of our objectives must be driven off.
       const tObj = objectiveAt(state, t.x, t.y);
       if (tObj && tObj.owner === u.side && tObj.capturedBy === t.side) s += 12;

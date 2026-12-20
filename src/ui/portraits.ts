@@ -594,7 +594,7 @@ export function makePortrait(scene: Phaser.Scene, ch: Character, x: number, y: n
   const side = ch.side === 'neutral' ? null : SIDE_COLORS[ch.side];
   g.fillStyle(0x000000, 0.25).fillRect(-49, -62, 104, 132);
   g.fillStyle(side ? side.light : 0xb7a67a, 1).fillRect(-50, -64, 100, 128);
-  const photo = pixelPortrait(scene, ch.id);
+  const photo = pixelPortrait(scene, ch.face ?? ch.id);
   if (ch.side === 'neutral' && !photo) {
     drawNewspaper(scene, c, g);
   } else {

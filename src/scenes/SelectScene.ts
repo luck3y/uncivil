@@ -3,6 +3,7 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { createGame } from '../engine/rules';
 import { BATTLES, PLANNED, type PlayMode } from '../scenario/index';
+import { isRandomBattle, newRandomSeed, randomBattleById, randomBattleId, RANDOM_PREFIX } from '../scenario/random';
 import { drawTerrain } from '../ui/draw';
 import { addAnnihilationCheckbox, addHistoricalCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
@@ -15,6 +16,8 @@ import { startBattle } from './resume';
 /** Pick any battle and how to play it. */
 export class SelectScene extends Phaser.Scene {
   private picked = 0;
+  /** The random battle on offer, when "Random battle" is picked. */
+  private seed = newRandomSeed();
   private detail: Phaser.GameObjects.Container | null = null;
 
   constructor() {
@@ -25,6 +28,11 @@ export class SelectScene extends Phaser.Scene {
     this.detail = null;
     const asked = BATTLES.findIndex((b) => b.id === data?.battle);
     if (asked >= 0) this.picked = asked;
+    // back from a random battle: offer the same one again
+    if (data?.battle && isRandomBattle(data.battle)) {
+      this.picked = BATTLES.length;
+      this.seed = Number(data.battle.slice(RANDOM_PREFIX.length)) || newRandomSeed();
+    }
     drawBackdrop(this);
     drawHeading(this, 'Select battle');
     music.play('title');
@@ -36,7 +44,8 @@ export class SelectScene extends Phaser.Scene {
     panel(this, x, 80, w, 560);
     // a long list goes in two columns, without the dates (the detail has them)
     const cols = BATTLES.length > 15 ? 2 : 1;
-    const perCol = Math.ceil(BATTLES.length / cols);
+    // the last place in the list is for a random battle
+    const perCol = Math.ceil((BATTLES.length + 1) / cols);
     const row = Math.min(64, 532 / perCol);
     const h = Math.min(50, row - 6);
     const bw = (w - 32 - (cols - 1) * 8) / cols;
@@ -46,6 +55,8 @@ export class SelectScene extends Phaser.Scene {
       const { bx, by } = place(i);
       makeButton(this, bx, by, bw, h, `${i + 1}. ${cols > 1 ? b.title : `${b.title}  ·  ${b.date}`}`, () => pick(i), { fontSize: cols > 1 ? 14 : 15 });
     });
+    const last = place(BATTLES.length);
+    makeButton(this, last.bx, last.by, bw, h, 'Random battle', () => pick(BATTLES.length), { fontSize: cols > 1 ? 14 : 15, look: 'blue' });
     const marks = this.add.graphics();
     const pick = (i: number) => {
       this.picked = i;
@@ -69,7 +80,8 @@ export class SelectScene extends Phaser.Scene {
 
   private showDetail() {
     this.detail?.destroy();
-    const battle = BATTLES[this.picked];
+    const random = this.picked >= BATTLES.length;
+    const battle = random ? randomBattleById(randomBattleId(this.seed)) : BATTLES[this.picked];
     const layer = (this.detail = this.add.container(0, 0));
     const x = 424;
     // the real map, small
@@ -77,9 +89,19 @@ export class SelectScene extends Phaser.Scene {
     layer.add(drawTerrain(this, createGame(battle)).setScale(k).setPosition(x - MAP_X * k, 104 - MAP_Y * k));
     const tx = x + battle.width * TILE * k + 22;
     const tw = 1226 - tx;
-    layer.add(this.add.text(tx, 102, battle.title, { ...lettering(28, 'bold'), color: INK }));
-    layer.add(this.add.text(tx, 138, `${battle.date}  ·  battle ${this.picked + 1} of ${BATTLES.length}`, { ...lettering(16), color: '#6b5d42' }));
-    layer.add(this.add.text(tx, 170, battle.blurb, { ...lettering(16), color: INK, lineSpacing: 4 }).setWordWrapWidth(tw));
+    const title = this.add.text(tx, 102, battle.title, { ...lettering(28, 'bold'), color: INK });
+    title.setScale(Math.min(1, tw / title.width));
+    layer.add(title);
+    layer.add(this.add.text(tx, 138, random ? `${battle.date}  ·  a random battle` : `${battle.date}  ·  battle ${this.picked + 1} of ${BATTLES.length}`, { ...lettering(16), color: '#6b5d42' }));
+    layer.add(this.add.text(tx, 170, battle.blurb, { ...lettering(random ? 14 : 16), color: INK, lineSpacing: 4 }).setWordWrapWidth(tw));
+    if (random) {
+      layer.add(
+        makeButton(this, tx, 376, tw, 44, 'Make another', () => {
+          this.seed = newRandomSeed();
+          this.showDetail();
+        }),
+      );
+    }
 
     const start = (mode: PlayMode) => {
       music.unlock();

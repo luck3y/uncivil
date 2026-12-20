@@ -6,7 +6,7 @@ import { UNIT_STATS } from './engine/data';
 import type { Side } from './engine/types';
 import { getCampaign, replaceCampaign, savedCampaign } from './campaign';
 import { medalCount, replaceMedals, savedMedals } from './medals';
-import { BATTLES } from './scenario/index';
+import { BATTLES, findBattle } from './scenario/index';
 import type { SavedBattle } from './scenes/BattleScene';
 import { dropBattle, startBattle, waitingBattle } from './scenes/resume';
 
@@ -69,7 +69,7 @@ const isStrings = (v: unknown): v is string[] => Array.isArray(v) && v.every((s)
 /** Whether a saved battle is whole and fits its map. */
 function battleOk(b: unknown): b is SavedBattle {
   if (!isObj(b) || !isObj(b.state)) return false;
-  const sc = BATTLES.find((k) => k.id === b.battle);
+  const sc = typeof b.battle === 'string' ? findBattle(b.battle) : undefined;
   if (!sc || !['union', 'confederate', 'hotseat', 'watch'].includes(b.mode as string)) return false;
   const s = b.state;
   const unitOk = (u: unknown) =>
@@ -110,7 +110,7 @@ export function describe(scene: Phaser.Scene, f?: SaveFile): string {
   const medals = f ? Object.values(isObj(f.medals) ? f.medals : {}).reduce<number>((n, m) => n + (isObj(m) ? Object.keys(m).length : 0), 0) : medalCount();
   parts.push(`${medals} medal${medals === 1 ? '' : 's'}`);
   const b = f ? f.battle : waitingBattle(scene)?.snapshot;
-  if (b) parts.push(`${BATTLES.find((k) => k.id === b.battle)?.title ?? 'A battle'} in progress, turn ${b.state.turn}`);
+  if (b) parts.push(`${findBattle(b.battle)?.title ?? 'A battle'} in progress, turn ${b.state.turn}`);
   return parts.join('  ·  ');
 }
 

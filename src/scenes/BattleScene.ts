@@ -35,6 +35,7 @@ import { campaignEdge, getCampaign, nextBattle, recordBattle, type BattleRecord 
 import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
+import { isRandomBattle } from '../scenario/random';
 import { hasEffects, playEffect } from '../ui/effects';
 import { makeMedal, makeStar } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
@@ -666,7 +667,8 @@ export class BattleScene extends Phaser.Scene {
     const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
     const lost = human.length === 1 && human[0] !== res.winner;
     // a medal is for beating the computer, not for two players or for watching
-    const award = human.length === 1 && !lost ? awardMedal(this.battleId, res.winner, record, this.annihilation) : null;
+    // and for the real battles only, not random ones
+    const award = human.length === 1 && !lost && !isRandomBattle(this.battleId) ? awardMedal(this.battleId, res.winner, record, this.annihilation) : null;
     sfx.play((s, t) => (lost ? s.defeat(t) : s.victory(t)));
     await this.playStory(this.state.scenario.outro[res.winner]);
     await showPapers(this, frontPages(this.state.scenario, record, 'Continue'));
@@ -1463,7 +1465,7 @@ export class BattleScene extends Phaser.Scene {
       if (command) out.push(command);
       out.push(`${focus.leader}`);
       out.push(`${SIDE_COLORS[focus.side].name} ${st.label}  ·  Strength ${displayHp(focus)}/10`);
-      out.push(`Move ${moveOf(this.state, focus)}  ·  Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}${focus.acted ? '  ·  done' : ''}`);
+      out.push(`Move ${moveOf(this.state, focus)}  ·  ${r.max < r.min ? 'Cannot fight' : `Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}`}${focus.acted ? '  ·  done' : ''}`);
       if (ghost) out.push(`Not here yet: due ${this.dueIn(this.pinned!)}.`);
       else if (top === MAP_Y + 222) out.push(st.description);
       out.push('');
