@@ -39,6 +39,8 @@ import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, mak
 import { frontPages, loadPictures, showNewspaper } from '../ui/newspaper';
 import { makePortrait } from '../ui/portraits';
 import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, setDialogVoice } from '../ui/settings';
+import { belongsTo } from '../scenario/command';
+import { drawChain } from '../ui/chain';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, whereabouts, type Marker, type Place } from '../ui/whereabouts';
 import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeButton, panel, type Button } from '../ui/widgets';
@@ -80,6 +82,9 @@ export class BattleScene extends Phaser.Scene {
 
   private mode: InputMode = 'busy';
   private selected: Unit | null = null;
+  /** The clicked unit whose chain of command is shown. */
+  private chainUnit: Unit | null = null;
+  private chainLayer: Phaser.GameObjects.Container | null = null;
   private reach: Map<string, ReachNode> | null = null;
   private dest: Point | null = null;
   private targets: Unit[] = [];
@@ -92,6 +97,9 @@ export class BattleScene extends Phaser.Scene {
   /** Ghosts of the units behind the arrow being pointed at. */
   private ghosts: Phaser.GameObjects.Container | null = null;
   private ghostsOf: Arrival | null = null;
+  private ghostUnits: Unit[] = [];
+  /** The arrow that was clicked, whose ghosts stay until the player clicks elsewhere. */
+  private pinned: Arrival | null = null;
   /** The "units can still act" panel and the highlights on those units. */
   private endWarning: Phaser.GameObjects.GameObject[] = [];
 
@@ -159,6 +167,10 @@ export class BattleScene extends Phaser.Scene {
     this.endWarning = [];
     this.ghosts = null;
     this.ghostsOf = null;
+    this.ghostUnits = [];
+    this.pinned = null;
+    this.chainUnit = null;
+    this.chainLayer = null;
     this.historyLayer = null;
     this.historyNote = null;
     this.note = null;
@@ -568,16 +580,19 @@ export class BattleScene extends Phaser.Scene {
 
     switch (this.mode) {
       case 'idle': {
+        if (this.examineArrival(t)) return;
         if (!t) return;
         const u = unitAt(this.state, t.x, t.y);
         this.clearHistory();
         if (u && u.side === this.state.active && this.lesson && u.id !== this.unitTask?.unit) return this.nudge(t);
         if (u && u.side === this.state.active && !u.acted) return this.select(u);
+        this.chainUnit = u ?? null;
         if (u && u.side === this.state.active) this.showHistory(u); // done for the turn, but still worth reading about
         if (u && u.side !== this.state.active) {
           // show the enemy's movement range as a planning aid
           this.enemyPreview = this.enemyPreview && this.selectedPreviewId === u.id ? null : reachableTiles(this.state, { ...u, moved: false });
           this.selectedPreviewId = this.enemyPreview ? u.id : null;
+          if (!this.enemyPreview) this.chainUnit = null;
           this.drawOverlay();
           return;
         }
@@ -594,7 +609,12 @@ export class BattleScene extends Phaser.Scene {
         const other = unitAt(this.state, t.x, t.y);
         if (other && other.side === this.state.active && !other.acted) return this.select(other);
         this.clearSelection();
-        if (other && other.side === this.state.active) this.showHistory(other);
+        if (other && other.side === this.state.active) {
+          this.showHistory(other);
+          this.chainUnit = other;
+          this.drawOverlay();
+        }
+        this.examineArrival(t);
         return;
       }
       case 'menu':
@@ -614,9 +634,43 @@ export class BattleScene extends Phaser.Scene {
 
   private selectedPreviewId: string | null = null;
 
+  /**
+   * Clicking an arrow keeps its ghosts on the map, and clicking one of them shows
+   * its details and how far it could go. They take no orders. A click anywhere
+   * else puts them away, and returns false so that it does its usual job too.
+   */
+  private examineArrival(t: Point | null): boolean {
+    const ghost = this.pinned && t && this.ghostAt(t);
+    const arrow = !ghost && t && !unitAt(this.state, t.x, t.y) ? this.arrivals.find((a) => a.arrow.visible && a.tile.x === t.x && a.tile.y === t.y) ?? this.hoveredArrival() : null;
+    const had = this.pinned;
+    if (!ghost) this.pinned = arrow || null;
+    if (!ghost && !arrow) {
+      if (had) {
+        this.chainUnit = null;
+        this.enemyPreview = null;
+        this.drawOverlay();
+        this.refreshInfo();
+      }
+      return false;
+    }
+    sfx.play((s, time) => s.beep(time));
+    this.clearHistory();
+    this.chainUnit = ghost || null;
+    this.enemyPreview = null;
+    this.selectedPreviewId = null;
+    this.drawOverlay();
+    this.refreshInfo();
+    return true;
+  }
+
+  private ghostAt(t: Point): Unit | undefined {
+    return this.ghostUnits.find((u) => u.x === t.x && u.y === t.y);
+  }
+
   private select(u: Unit) {
     sfx.play((s, t) => s.beep(t));
     this.selected = u;
+    this.chainUnit = u;
     this.reach = reachableTiles(this.state, u);
     this.enemyPreview = null;
     this.mode = 'selected';
@@ -628,6 +682,7 @@ export class BattleScene extends Phaser.Scene {
   private async chooseDestination(t: Point) {
     if (!this.selected) return;
     this.mode = 'busy';
+    this.showChain(); // hidden on the march
     const path = pathFromReach(this.state, this.selected, this.reach!, t.x, t.y);
     await this.animatePath(this.selected.id, path);
     this.dest = t;
@@ -687,6 +742,8 @@ export class BattleScene extends Phaser.Scene {
     this.mode = 'busy';
     this.targets = [];
     this.selected = null;
+    this.chainUnit = null;
+    this.showChain();
     this.reach = null;
     this.dest = null;
     this.overlay.clear();
@@ -726,8 +783,10 @@ export class BattleScene extends Phaser.Scene {
       return;
     }
     if (this.mode === 'selected') return this.clearSelection();
-    if (this.mode === 'idle' && this.enemyPreview) {
+    if (this.mode === 'idle') {
+      this.pinned = null;
       this.enemyPreview = null;
+      this.chainUnit = null;
       this.drawOverlay();
     }
   }
@@ -737,6 +796,8 @@ export class BattleScene extends Phaser.Scene {
     this.clearHistory();
     if (this.selected) this.views.get(this.selected.id)?.setPosition(centerX(this.selected.x), centerY(this.selected.y));
     this.selected = null;
+    this.chainUnit = null;
+    this.pinned = null;
     this.reach = null;
     this.dest = null;
     this.targets = [];
@@ -786,6 +847,7 @@ export class BattleScene extends Phaser.Scene {
   private drawArrivals() {
     this.arrivalLayer.removeAll(true);
     this.arrivals = [];
+    this.pinned = null;
     const { width, height } = this.state.scenario;
     for (const a of comingArrivals(this.state)) {
       const flat = a.edge === 'north' || a.edge === 'south';
@@ -800,9 +862,9 @@ export class BattleScene extends Phaser.Scene {
     this.drawGhosts();
   }
 
-  /** While an arrow is pointed at, show the units it stands for where they are due. */
+  /** While an arrow is pointed at, or after a click on it, show the units it stands for where they are due. */
   private drawGhosts() {
-    const coming = this.hoveredArrival() ?? null;
+    const coming = this.pinned ?? this.hoveredArrival() ?? null;
     if (coming === this.ghostsOf) return;
     if (this.ghosts) {
       this.tweens.killTweensOf(this.ghosts);
@@ -811,8 +873,9 @@ export class BattleScene extends Phaser.Scene {
     }
     for (const a of this.arrivals) a.arrow.setVisible(true);
     this.ghostsOf = coming;
+    this.ghostUnits = coming ? previewArrival(this.state, coming.units) : [];
     if (!coming) return;
-    const units = previewArrival(this.state, coming.units);
+    const units = this.ghostUnits;
     this.ghosts = this.add.container(0, 0, units.map((u) => makeGhostUnit(this, u))).setDepth(5.5);
     // an arrow would hide a ghost on its own tile; the side panel has its number
     for (const a of this.arrivals) if (units.some((u) => u.x === a.tile.x && u.y === a.tile.y)) a.arrow.setVisible(false);
@@ -824,8 +887,19 @@ export class BattleScene extends Phaser.Scene {
     return h && this.arrivals.find((a) => a.tile.x === h.x && a.tile.y === h.y);
   }
 
+  /** Stars over the commanders of the clicked unit, while nothing else is going on. */
+  private showChain() {
+    this.chainLayer?.destroy();
+    this.chainLayer = null;
+    const u = this.chainUnit;
+    if (!u || !['idle', 'selected', 'menu'].includes(this.mode)) return;
+    this.chainLayer = drawChain(this, this.state, u, (u === this.selected && this.dest) || u).setDepth(7);
+  }
+
   private drawOverlay() {
     this.drawLesson();
+    this.drawGhosts();
+    this.showChain();
     const g = this.overlay;
     g.clear();
     const fillTile = (x: number, y: number, color: number, alpha: number) => g.fillStyle(color, alpha).fillRect(tileX(x) + 1, tileY(y) + 1, TILE - 2, TILE - 2);
@@ -842,12 +916,18 @@ export class BattleScene extends Phaser.Scene {
     };
 
     if (this.enemyPreview) for (const n of this.enemyPreview.values()) danger(n.x, n.y);
+    const move = (n: Point) => {
+      fillTile(n.x, n.y, 0x2f6bff, 0.6);
+      g.lineStyle(1.5, 0xffffff, 0.8).strokeRect(tileX(n.x) + 2, tileY(n.y) + 2, TILE - 4, TILE - 4);
+    };
+    const ghost = this.chainUnit;
+    if (ghost && this.ghostUnits.includes(ghost)) {
+      const mine = ghost.side === this.state.active;
+      for (const n of reachableTiles(this.state, ghost).values()) (mine ? move : (p: Point) => danger(p.x, p.y))(n);
+    }
 
     if (this.mode === 'selected' && this.reach && this.selected) {
-      for (const n of this.reach.values()) {
-        fillTile(n.x, n.y, 0x2f6bff, 0.6);
-        g.lineStyle(1.5, 0xffffff, 0.8).strokeRect(tileX(n.x) + 2, tileY(n.y) + 2, TILE - 4, TILE - 4);
-      }
+      for (const n of this.reach.values()) move(n);
       // guns that haven't moved show their firing range
       const u = this.selected;
       if (UNIT_STATS[u.type].indirect && !u.moved) {
@@ -862,7 +942,6 @@ export class BattleScene extends Phaser.Scene {
     if (this.mode === 'targeting') {
       for (const t of this.targets) danger(t.x, t.y);
     }
-    this.drawGhosts();
     if (this.hover) {
       g.lineStyle(2, 0xffffff, 0.9).strokeRect(tileX(this.hover.x) + 1, tileY(this.hover.y) + 1, TILE - 2, TILE - 2);
     }
@@ -1120,22 +1199,24 @@ export class BattleScene extends Phaser.Scene {
         out.push('');
       }
     }
-    const focus = h ? unitAt(this.state, h.x, h.y) : this.selected;
+    const ghost = this.pinned && h ? this.ghostAt(h) : undefined;
+    const focus = ghost ?? (h ? unitAt(this.state, h.x, h.y) : this.selected);
     if (focus) {
       const st = UNIT_STATS[focus.type];
       const r = attackRange(this.state, focus, focus);
       out.push(`${focus.name}`);
+      const command = belongsTo(this.state, focus.id);
+      if (command) out.push(command);
       out.push(`${focus.leader}`);
       out.push(`${SIDE_COLORS[focus.side].name} ${st.label}  ·  Strength ${displayHp(focus)}/10`);
       out.push(`Move ${st.move}  ·  Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}${focus.acted ? '  ·  done' : ''}`);
-      out.push(st.description);
+      out.push(ghost ? `Not here yet: due ${this.dueIn(this.pinned!)}.` : st.description);
       out.push('');
     }
     const coming = this.hoveredArrival();
-    if (coming) {
+    if (coming && !ghost) {
       const n = coming.units.length;
-      const when = coming.turns === 0 ? 'later this turn' : coming.turns === 1 ? 'next turn' : `in ${coming.turns} turns`;
-      out.push(`${SIDE_COLORS[coming.side].name} reinforcements: ${n} unit${n > 1 ? 's' : ''} due ${when}, near the ghost units.`, '');
+      out.push(`${SIDE_COLORS[coming.side].name} reinforcements: ${n} unit${n > 1 ? 's' : ''} due ${this.dueIn(coming)}, near the ghost units. ${this.pinned ? 'Click one for its details.' : 'Click to keep them on the map.'}`, '');
     }
     if (h) {
       const t = terrainAt(this.state, h.x, h.y);
@@ -1148,7 +1229,13 @@ export class BattleScene extends Phaser.Scene {
     } else if (!focus) {
       out.push('Hover over the map for terrain and unit details.');
     }
+    // smaller if need be, to stay clear of the log
     this.infoText.setText(out.join('\n'));
+    for (const size of [14, 13, 12, 11]) if (this.infoText.setFontSize(size).height <= 208) break;
+  }
+
+  private dueIn(a: Arrival): string {
+    return a.turns === 0 ? 'later this turn' : a.turns === 1 ? 'next turn' : `in ${a.turns} turns`;
   }
 
   // ---------------------------------------------------------------------------

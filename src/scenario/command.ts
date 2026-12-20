@@ -1,0 +1,358 @@
+// Who commanded whom: the army, corps and division of every unit, by battle id.
+
+import type { GameState, Point, Unit } from '../engine/types';
+
+/** Stars over a commander: one for a brigade, two for a division, three for a corps, four for an army. */
+export type Stars = 1 | 2 | 3 | 4;
+
+export interface Command {
+  stars: Stars;
+  name: string;
+  leader: string;
+  /** Units directly under this commander. */
+  units: string[];
+  under: Command[];
+  /** Where the commander is: a tile, the units they ride with (the first still on the map), or 'away'. By default, with one of their own units. */
+  at?: Point | string[] | 'away';
+  /** Present only after this event... */
+  from?: string;
+  /** ...and until this one. */
+  until?: string;
+  /** Who takes over after an event. */
+  next?: { event: string; leader: string; at?: Point };
+}
+
+type Extra = Partial<Pick<Command, 'at' | 'from' | 'until' | 'next'>>;
+
+const ids = (s: string) => s.split(' ').filter(Boolean);
+const make =
+  (stars: Stars) =>
+  (name: string, leader: string, units: string, under: Command[] = [], extra: Extra = {}): Command => ({ stars, name, leader, units: ids(units), under, ...extra });
+const army = make(4);
+const corps = make(3);
+const div = (name: string, leader: string, units: string, extra: Extra = {}) => make(2)(name, leader, units, [], extra);
+
+export const COMMANDS: Record<string, Command[]> = {
+  'sumter-1861': [
+    army('Fort Sumter garrison', 'Anderson', 'u_doubleday u_seymour u_guns', [], { at: 'away' }),
+    army('Charleston defenses', 'Beauregard', 'c_moultrie c_cummings c_johnson c_party', [], { at: 'away' }),
+  ],
+
+  'bull-run-1861': [
+    army('Army of Northeastern Virginia', 'McDowell', '', [
+      div('1st Division', 'Tyler', 'u_schenck u_keyes u_sherman u_richardson u_carlisle'),
+      div('2nd Division', 'Hunter', 'u_burnside u_porter u_griffin u_palmer'),
+      div('3rd Division', 'Heintzelman', 'u_willcox u_franklin u_howard u_ricketts'),
+    ], { at: { x: 6, y: 0 } }),
+    army('Army of the Potomac', 'Beauregard', 'c_bonham c_cocke c_longstreet c_early c_evans c_hampton c_washington c_radford c_garrison', [], { at: { x: 12, y: 12 } }),
+    army('Army of the Shenandoah', 'J. E. Johnston', 'c_jackson c_bartow c_bee c_smith c_stuart c_imboden c_pendleton', [], { at: { x: 12, y: 9 } }),
+  ],
+
+  'shiloh-1862': [
+    army('Army of the Tennessee', 'Grant', 'u_webster', [
+      div('1st Division', 'McClernand', 'u_marsh u_raith'),
+      div('2nd Division', 'W. H. L. Wallace', 'u_tuttle u_sweeny u_mcarthur'),
+      div('3rd Division', 'Lew Wallace', 'u_msmith u_thayer'),
+      div('4th Division', 'Hurlbut', 'u_williams u_lauman u_veatch'),
+      div('5th Division', 'Sherman', 'u_buckland u_hildebrand u_mcdowell u_barrett u_dickey u_stuart'),
+      div('6th Division', 'Prentiss', 'u_miller u_peabody u_hickenlooper'),
+    ], { at: { x: 19, y: 2 }, from: 'grant_arrives' }),
+    army('Army of the Ohio', 'Buell', '', [
+      div('2nd Division', 'McCook', 'u_rousseau'),
+      div('4th Division', 'Nelson', 'u_ammen u_hazen'),
+      div('5th Division', 'Crittenden', 'u_boyle u_wsmith'),
+    ]),
+    army('Army of Mississippi', 'A. S. Johnston', 'c_forrest', [
+      corps('I Corps', 'Polk', '', [
+        div("Clark's Division", 'Clark', 'c_russell c_stewart'),
+        div("Cheatham's Division", 'Cheatham', 'c_stephens c_bjohnson'),
+      ]),
+      corps('II Corps', 'Bragg', '', [
+        div("Ruggles's Division", 'Ruggles', 'c_gibson c_anderson c_pond c_hodgson'),
+        div("Withers's Division", 'Withers', 'c_jackson c_chalmers c_gladden c_robertson'),
+      ]),
+      corps('III Corps', 'Hardee', 'c_wood c_shaver c_cleburne c_swett'),
+      corps('Reserve Corps', 'Breckinridge', 'c_statham c_bowen c_trabue'),
+    ], { at: { x: 12, y: 13 }, next: { event: 'johnston_falls', leader: 'Beauregard', at: { x: 3, y: 13 } } }),
+  ],
+
+  'antietam-1862': [
+    army('Army of the Potomac', 'McClellan', '', [
+      corps('I Corps', 'Hooker', '', [
+        div('1st Division', 'Doubleday', 'u_patrick u_gibbon u_phelps u_campbell'),
+        div('2nd Division', 'Ricketts', 'u_duryee u_hartsuff'),
+        div('3rd Division', 'Meade', 'u_magilton'),
+      ]),
+      corps('II Corps', 'Sumner', '', [
+        div('1st Division', 'Richardson', 'u_caldwell u_meagher'),
+        div('2nd Division', 'Sedgwick', 'u_dana u_gorman'),
+        div('3rd Division', 'French', 'u_kimball u_weber'),
+      ]),
+      corps('VI Corps', 'Franklin', '', [div('2nd Division', 'W. F. Smith', 'u_irwin')], { at: 'away' }),
+      corps('IX Corps', 'Burnside', '', [
+        div('1st Division', 'Willcox', 'u_christ u_benjamin'),
+        div('2nd Division', 'Sturgis', 'u_nagle u_ferrero'),
+        div('3rd Division', 'Rodman', 'u_fairchild u_harland'),
+      ]),
+      corps('XII Corps', 'Mansfield', '', [
+        div('1st Division', 'Williams', 'u_gordon u_crawford'),
+        div('2nd Division', 'Greene', 'u_tyndale'),
+      ]),
+      div('Artillery Reserve', 'Hays', 'u_taft', { at: 'away' }),
+      div('Cavalry Division', 'Pleasonton', 'u_farnsworth'),
+    ], { at: { x: 20, y: 5 } }),
+    army('Army of Northern Virginia', 'R. E. Lee', '', [
+      corps("Jackson's Corps", 'Jackson', '', [
+        div("Ewell's Division", 'Lawton', 'c_early c_douglass c_walker c_hays'),
+        div("Jackson's Division", 'J. R. Jones', 'c_grigsby c_starke'),
+        div('Light Division', 'A. P. Hill', 'c_gregg c_archer'),
+        div("D. H. Hill's Division", 'D. H. Hill', 'c_rodes c_gbanderson c_ripley'),
+      ]),
+      corps("Longstreet's Corps", 'Longstreet', 'c_walton c_sdlee', [
+        div("McLaws's Division", 'McLaws', 'c_kershaw c_barksdale'),
+        div("R. H. Anderson's Division", 'R. H. Anderson', 'c_wright'),
+        div("D. R. Jones's Division", 'D. R. Jones', 'c_kemper c_drayton c_garnett c_gtanderson c_toombs'),
+        div("J. G. Walker's Division", 'J. G. Walker', 'c_ransom'),
+        div("Hood's Division", 'Hood', 'c_wofford c_law'),
+      ]),
+      div('Cavalry Division', 'Stuart', 'c_pelham c_flee'),
+    ], { at: { x: 4, y: 11 } }),
+  ],
+
+  'chancellorsville-1863': [
+    army('Army of the Potomac', 'Hooker', '', [
+      corps('I Corps', 'Reynolds', '', [div('1st Division', 'Wadsworth', 'u_meredith'), div('2nd Division', 'Robinson', 'u_root')], { at: 'away' }),
+      corps('II Corps', 'Couch', '', [
+        div('1st Division', 'Hancock', 'u_caldwell u_zook u_meagher'),
+        div('3rd Division', 'French', 'u_carroll'),
+      ]),
+      corps('III Corps', 'Sickles', 'u_randolph', [
+        div('1st Division', 'Birney', 'u_graham u_ward u_hayman'),
+        div('2nd Division', 'Berry', 'u_carr u_mott'),
+        div('3rd Division', 'Whipple', 'u_franklin'),
+      ]),
+      corps('V Corps', 'Meade', '', [div('1st Division', 'Griffin', 'u_mcquade'), div('2nd Division', 'Sykes', 'u_ayres')]),
+      corps('XI Corps', 'Howard', '', [
+        div('1st Division', 'Devens', 'u_mclean u_vongilsa'),
+        div('2nd Division', 'von Steinwehr', 'u_buschbeck u_barlow'),
+        div('3rd Division', 'Schurz', 'u_schimmel u_krzy u_dilger'),
+      ]),
+      corps('XII Corps', 'Slocum', 'u_best', [
+        div('1st Division', 'Williams', 'u_ruger u_knipe'),
+        div('2nd Division', 'Geary', 'u_greene u_candy'),
+      ]),
+      div('1st Cavalry Division', 'Pleasonton', 'u_huey'),
+    ], { at: { x: 16, y: 5 } }),
+    army('Army of Northern Virginia', 'R. E. Lee', '', [
+      corps('I Corps', 'Longstreet, absent', '', [
+        div("McLaws's Division", 'McLaws', 'c_kershaw c_semmes c_wofford c_cabell'),
+        div("R. H. Anderson's Division", 'R. H. Anderson', 'c_mahone c_wright c_posey c_perry'),
+        div("Hood's Division", 'Hood', 'c_law', { at: 'away' }),
+      ], { at: 'away' }),
+      corps('II Corps', 'Jackson', '', [
+        div("A. P. Hill's Division", 'A. P. Hill', 'c_lane c_pender c_mcgowan c_heth c_archer c_pegram'),
+        div("Rodes's Division", 'Rodes', 'c_oneal c_doles c_iverson c_colquitt c_ramseur c_ga23'),
+        div("Colston's Division", 'Colston', 'c_jones c_warren c_paxton c_nicholls'),
+      ], { next: { event: 'jackson_shot', leader: 'Stuart' } }),
+      div('Cavalry Division', 'Stuart', 'c_beckham'),
+    ], { at: ['c_posey', 'c_wright', 'c_perry'] }),
+  ],
+
+  'gettysburg-1863': [
+    army('Army of the Potomac', 'Meade', '', [
+      corps('I Corps', 'Reynolds', 'u_wainwright', [
+        div('1st Division', 'Wadsworth', 'u_meredith u_cutler'),
+        div('2nd Division', 'Robinson', 'u_baxter'),
+        div('3rd Division', 'Doubleday', 'u_stone u_stannard'),
+      ], { next: { event: 'second_day', leader: 'Newton' } }),
+      corps('II Corps', 'Hancock', 'u_hazard', [
+        div('1st Division', 'Caldwell', 'u_kelly'),
+        div('2nd Division', 'Gibbon', 'u_harrow u_webb'),
+        div('3rd Division', 'Hays', 'u_hays'),
+      ]),
+      corps('III Corps', 'Sickles', '', [div('1st Division', 'Birney', 'u_ward u_graham'), div('2nd Division', 'Humphreys', 'u_carr')]),
+      corps('V Corps', 'Sykes', '', [div('1st Division', 'Barnes', 'u_vincent'), div('2nd Division', 'Ayres', 'u_day u_weed')]),
+      corps('XI Corps', 'Howard', 'u_osborn', [
+        div('1st Division', 'Barlow', 'u_ames'),
+        div('2nd Division', 'von Steinwehr', 'u_smith'),
+        div('3rd Division', 'Schurz', 'u_amsberg u_krzy'),
+      ]),
+      corps('XII Corps', 'Slocum', '', [div('1st Division', 'Ruger', 'u_mcdougall'), div('2nd Division', 'Geary', 'u_greene')]),
+      corps('Cavalry Corps', 'Pleasonton', '', [div('1st Division', 'Buford', 'u_gamble u_devin u_calef')], { at: 'away' }),
+      div('Artillery Reserve', 'Tyler', 'u_mcgilvery', { at: 'away' }),
+    ], { at: { x: 14, y: 8 }, from: 'second_day' }),
+    army('Army of Northern Virginia', 'R. E. Lee', '', [
+      corps('I Corps', 'Longstreet', 'c_alexander', [
+        div("McLaws's Division", 'McLaws', 'c_kershaw c_barksdale'),
+        div("Pickett's Division", 'Pickett', 'c_garnett c_kemper c_armistead c_corse'),
+        div("Hood's Division", 'Hood', 'c_robertson c_law c_benning'),
+      ]),
+      corps('II Corps', 'Ewell', '', [
+        div("Rodes's Division", 'Rodes', 'c_iverson c_daniel c_doles c_carter'),
+        div("Early's Division", 'Early', 'c_gordon c_hays c_avery'),
+        div("E. Johnson's Division", 'E. Johnson', 'c_nicholls c_steuart c_jones'),
+      ]),
+      corps('III Corps', 'A. P. Hill', 'c_pegram', [
+        div("Heth's Division", 'Heth', 'c_archer c_davis c_pettigrew c_brock'),
+        div("Pender's Division", 'Pender', 'c_scales c_perrin'),
+        div("R. H. Anderson's Division", 'R. H. Anderson', 'c_wilcox c_wright'),
+      ]),
+    ], { at: { x: 7, y: 7 }, from: 'ewell_up' }),
+  ],
+
+  'chickamauga-1863': [
+    army('Army of the Cumberland', 'Rosecrans', '', [
+      corps('XIV Corps', 'Thomas', 'u_church', [
+        div('1st Division', 'Baird', 'u_scribner u_kingj'),
+        div('2nd Division', 'Negley', 'u_stanley u_sirwell'),
+        div('3rd Division', 'Brannan', 'u_vanderveer u_croxton'),
+        div('4th Division', 'Reynolds', 'u_turchin u_wilder'),
+      ]),
+      corps('XX Corps', 'McCook', '', [
+        div('1st Division', 'Davis', 'u_carlin u_heg'),
+        div('2nd Division', 'R. W. Johnson', 'u_willich u_baldwin'),
+        div('3rd Division', 'Sheridan', 'u_laiboldt u_lytle'),
+      ]),
+      corps('XXI Corps', 'Crittenden', 'u_mendenhall', [
+        div('1st Division', 'Wood', 'u_harker u_buell'),
+        div('2nd Division', 'Palmer', 'u_hazen u_grose'),
+        div('3rd Division', 'Van Cleve', 'u_beatty'),
+      ]),
+      corps('Reserve Corps', 'Granger', '', [div('1st Division', 'Steedman', 'u_whitaker u_mitchell')]),
+    ], { at: { x: 6, y: 10 }, until: 'rosecrans_leaves' }),
+    army('Army of Tennessee', 'Bragg', '', [
+      corps("Polk's Corps", 'Polk', '', [
+        div("Cheatham's Division", 'Cheatham', 'c_jackson c_smith'),
+        div("Hindman's Division", 'Hindman', 'c_deas c_manigault'),
+      ]),
+      corps("D. H. Hill's Corps", 'D. H. Hill', '', [
+        div("Cleburne's Division", 'Cleburne', 'c_wood c_lpolk c_deshler c_semple'),
+        div("Breckinridge's Division", 'Breckinridge', 'c_stovall c_helm c_adams'),
+      ]),
+      corps("Buckner's Corps", 'Buckner', '', [
+        div("Stewart's Division", 'Stewart', 'c_bate c_clayton c_eldridge'),
+        div("Preston's Division", 'Preston', 'c_kelly c_gracie'),
+      ]),
+      corps("Longstreet's Corps", 'Hood', '', [
+        div("Hood's Division", 'Law', 'c_sheffield c_robertson c_benning c_jenkins'),
+        div("McLaws's Division", 'Kershaw', 'c_kershaw c_humphreys'),
+        div("B. Johnson's Division", 'B. Johnson', 'c_fulton c_gregg'),
+      ]),
+      corps('Reserve Corps', 'W. H. T. Walker', '', [
+        div("Liddell's Division", 'Liddell', 'c_govan c_walthall'),
+        div("Gist's Division", 'Gist', 'c_wilson', { at: 'away' }),
+      ]),
+      corps('Cavalry Corps', 'Forrest', '', [div("Pegram's Division", 'Pegram', 'c_davidson')]),
+    ], { at: { x: 18, y: 12 } }),
+  ],
+
+  'chattanooga-1863': [
+    army('Army of the Cumberland', 'Thomas', '', [
+      corps('IV Corps', 'Granger', '', [
+        div('2nd Division', 'Sheridan', 'u_harker u_wagner u_fsherman'),
+        div('3rd Division', 'Wood', 'u_hazen u_willich u_beatty u_bridges'),
+      ]),
+      corps('XIV Corps', 'Palmer', '', [
+        div('1st Division', 'R. W. Johnson', 'u_carlin u_stoughton'),
+        div('3rd Division', 'Baird', 'u_vanderveer u_turchin u_phelps'),
+      ]),
+      corps('XI Corps', 'Howard', '', [div('2nd Division', 'von Steinwehr', 'u_buschbeck'), div('3rd Division', 'Schurz', 'u_hecker')]),
+      corps("Hooker's Command", 'Hooker', '', [
+        div('2nd Division, XII Corps', 'Geary', 'u_cobham u_ireland'),
+        div('1st Division, IV Corps', 'Cruft', 'u_whitaker'),
+        div('1st Division, XV Corps', 'Osterhaus', 'u_woods u_williamson'),
+      ]),
+    ], { at: ['u_bridges'] }),
+    army('Army of the Tennessee', 'Sherman', '', [
+      corps('XV Corps', 'Blair', '', [
+        div('2nd Division', 'M. L. Smith', 'u_lightburn u_callender'),
+        div('4th Division', 'Ewing', 'u_corse u_loomis'),
+      ]),
+      div('2nd Division, XVII Corps', 'J. E. Smith', 'u_raum u_matthies'),
+    ], { at: ['u_callender'] }),
+    army('Army of Tennessee', 'Bragg', '', [
+      corps("Hardee's Corps", 'Hardee', '', [
+        div("Cleburne's Division", 'Cleburne', 'c_smith c_govan c_lowrey c_swett'),
+        div("Stevenson's Division", 'Stevenson', 'c_cumming c_pettus'),
+        div("Cheatham's Division", 'Cheatham', 'c_jackson c_moore c_walthall'),
+        div("W. H. T. Walker's Division", 'Gist', 'c_maney'),
+      ]),
+      corps("Breckinridge's Corps", 'Breckinridge', '', [
+        div("Hindman's Division", 'Patton Anderson', 'c_deas c_manigault c_pickets'),
+        div("Bate's Division", 'Bate', 'c_tyler c_finley c_cobb'),
+        div("Stewart's Division", 'Stewart', 'c_strahl c_stovall c_gibson c_holtzclaw'),
+      ]),
+      div("Buckner's Division", 'B. Johnson', 'c_bjohnson'),
+    ], { at: ['c_cobb'] }),
+  ],
+
+  'five-forks-1865': [
+    army('Army of the Shenandoah', 'Sheridan', '', [
+      corps('V Corps', 'Warren', '', [
+        div('1st Division', 'Griffin', 'u_bartlett u_chamberlain u_gregory', { next: { event: 'warren_relieved', leader: 'Bartlett' } }),
+        div('2nd Division', 'Ayres', 'u_winthrop u_gwyn u_bowerman'),
+        div('3rd Division', 'Crawford', 'u_coulter u_kellogg u_baxter'),
+      ], { next: { event: 'warren_relieved', leader: 'Griffin' } }),
+      corps('Cavalry Corps', 'Merritt', 'u_horse', [
+        div('1st Division', 'Devin', 'u_stagg u_fitzhugh u_gibbs'),
+        div('3rd Division', 'Custer', 'u_pennington u_wells u_capehart'),
+      ]),
+      div('2nd Cavalry Division', 'Crook', 'u_smithc u_gregg u_davies'),
+      div('Cavalry Division, Army of the James', 'Mackenzie', 'u_mackenzie'),
+    ], { at: ['u_gibbs', 'u_fitzhugh', 'u_stagg'] }),
+    army('Army of Northern Virginia', 'R. E. Lee', '', [
+      corps("Pickett's Command", 'Pickett', 'c_corse c_steuart c_mayo c_hunton c_pegram', [div("B. Johnson's Division", 'B. Johnson', 'c_wallace c_ransom', { at: 'away' })]),
+      corps('Cavalry Corps', 'Fitz Lee', '', [
+        div("Fitz Lee's Division", 'Munford', 'c_munford'),
+        div("Rooney Lee's Division", 'Rooney Lee', 'c_barringer c_beale c_roberts c_mcgregor'),
+        div("Rosser's Division", 'Rosser', 'c_mccausland c_dearing'),
+      ]),
+    ], { at: 'away' }),
+  ],
+};
+
+/** The commanders over a unit, from the army down. */
+export function chainOver(state: GameState, unitId: string): Command[] {
+  const find = (list: Command[]): Command[] | null => {
+    for (const c of list) {
+      if (c.units.includes(unitId)) return [c];
+      const below = find(c.under);
+      if (below) return [c, ...below];
+    }
+    return null;
+  };
+  return find(COMMANDS[state.scenario.id] ?? []) ?? [];
+}
+
+const takenOver = (state: GameState, c: Command) => !!c.next && state.firedEvents.has(c.next.event);
+
+/** Whoever is in command now. */
+export const leaderOf = (state: GameState, c: Command): string => (takenOver(state, c) ? c.next!.leader : c.leader);
+
+/** E.g. "V Corps (Warren)", or just "Pickett's Division" when the name says it all. */
+function title(state: GameState, c: Command): string {
+  const leader = leaderOf(state, c);
+  return c.name.startsWith(`${leader}'s `) ? c.name : `${c.name} (${leader})`;
+}
+
+/** The corps and division a unit belongs to, or its army if it has neither. */
+export function belongsTo(state: GameState, unitId: string): string {
+  const chain = chainOver(state, unitId);
+  const below = chain.filter((c) => c.stars < 4);
+  return (below.length ? below : chain).map((c) => title(state, c)).join('  ·  ');
+}
+
+const everyUnit = (c: Command): string[] => [...c.units, ...c.under.flatMap(everyUnit)];
+
+/** Where a commander is: a unit they are with, a tile, or null if not on the field. */
+export function seatOf(state: GameState, c: Command): Unit | Point | null {
+  if (c.at === 'away' || (c.from && !state.firedEvents.has(c.from)) || (c.until && state.firedEvents.has(c.until))) return null;
+  const present = (list: string[]) => list.map((id) => state.units.find((u) => u.id === id)).filter((u): u is Unit => !!u);
+  if (Array.isArray(c.at)) return present(c.at)[0] ?? null;
+  if (c.at) return (takenOver(state, c) && c.next!.at) || c.at;
+  const own = present(c.units)[0];
+  if (own || !c.under.length) return own ?? null;
+  // leave the division commanders their own units where there are enough to go round
+  const divisions = c.under.map((d) => present(everyUnit(d))).filter((d) => d.length);
+  return divisions.find((d) => d.length > 1)?.[1] ?? divisions[0]?.[0] ?? null;
+}

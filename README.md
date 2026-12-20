@@ -153,8 +153,9 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 - **Right-click** or **Esc** goes back a step. **E** ends your turn. **Space** or a click advances dialog.
 - If you end your turn while units can still move, attack or capture, the game highlights them and asks first. Press **E** again to end the turn anyway.
 
+- **Click a unit** to see its corps and division in the side panel. Stars on the map mark its commanders: one for a brigade, two for a division, three for a corps and four for an army. Gold lines run up the chain of command, and white ones lead to the other division commanders of the corps. Except at a few headquarters, generals are shown with one of their own units, which is a guess.
 - **During dialog**, the speaker's units are outlined in gold and the listener's in white. Commanders with no units on the map get a small portrait with an arrow toward where they are, at the edge if they are beyond it. Places they mention flash in orange.
-- **Arrows at the map's edge** show where reinforcements are due within five turns. The number is the turns left, and the shape, color and letter show the side (square U for Union, round C for Confederate). Gold means next turn. Point at an arrow to see ghosts of the units that are coming, on the tiles where they are due.
+- **Arrows at the map's edge** show where reinforcements are due within five turns. The number is the turns left, and the shape, color and letter show the side (square U for Union, round C for Confederate). Gold means next turn. Point at an arrow to see ghosts of the units that are coming, on the tiles where they are due. Click it to keep them there, then click a ghost to examine it like any other unit.
 
 - **The Camp Courier** spins in after each battle to report how yours ended. If the real battle went the other way, or you destroyed a whole army, a second edition tells what really happened. Both link to the battle's Wikipedia page. The reports are in `src/scenario/papers.ts`, and the wartime pictures are listed with their sources in `src/assets/papers/CREDITS.md`.
 
