@@ -1342,6 +1342,7 @@ export class BattleScene extends Phaser.Scene {
       .text(x + 150, y + (ch.title ? 64 : 50), line.text, { fontFamily: FONT, fontSize: '17px', color: INK, lineSpacing: 4 })
       .setWordWrapWidth(w - 175);
     this.dialogLayer.add(body);
+    if (line.aside) this.dialogLayer.add(this.add.text(body.x, body.y + body.height + 1, line.aside, { fontFamily: FONT, fontSize: '13px', color: '#6b5d42', fontStyle: 'italic' }));
     this.dialogLayer.add(
       this.add.text(x + w - 14, y + h - 12, 'click or Space ▸', { fontFamily: FONT, fontSize: '12px', color: '#6b5d42' }).setOrigin(1, 1),
     );

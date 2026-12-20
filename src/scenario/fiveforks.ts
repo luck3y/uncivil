@@ -218,7 +218,7 @@ export const FIVE_FORKS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 9,
       lines: [
-        { speaker: 'fitzlee', text: "Rosser has caught some shad, and he is baking them on the other side of Hatcher's Run. Are you coming, General?", from: { x: 11, y: 1 } },
+        { speaker: 'fitzlee', text: "Rosser has caught some shad, and he is baking them on the other side of Hatcher's Run. Are you coming, General?", aside: '(Shad are a kind of fish, a spring favorite in Virginia.)', from: { x: 11, y: 1 } },
         { speaker: 'pickett', text: 'It is quiet enough here. Why not?' },
         { speaker: 'narrator', text: 'They tell nobody where they are going. For the next few hours, no one is in command at Five Forks.' },
       ],

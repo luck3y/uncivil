@@ -105,6 +105,8 @@ export interface Character {
 export interface DialogLine {
   speaker: string; // Character id
   text: string;
+  /** An explanation for the player, printed under the words but not spoken. */
+  aside?: string;
   /** Character id of who it is said to, or '' for nobody in particular. By default, the other side of the exchange. */
   to?: string;
   /** Places it is about, by map label or tile. Labels that the text names are found without this. */
