@@ -3,13 +3,15 @@
 
 import * as Phaser from 'phaser';
 import { pendingReinforcements, reinforcementEdge } from '../engine/rules';
-import type { Character, DialogLine, GameState, Point, Unit } from '../engine/types';
+import type { Character, DialogLine, GameState, MapLabel, Point, Scenario, Unit } from '../engine/types';
 import { tileX, tileY } from './draw';
 import { makePortrait } from './portraits';
 import { FONT, GAME_H, MAP_X, MAP_Y, PANEL_X, SIDE_COLORS, TILE } from './theme';
 
 export interface Place extends Point {
   name?: string;
+  /** Every tile of a place bigger than one. */
+  tiles?: Point[];
 }
 
 /** Where a commander is: with units on the map, or at a spot that may lie beyond its edge. */
@@ -20,18 +22,36 @@ export interface Whereabouts {
 
 const bare = (label: string) => label.replace(/^to /, '');
 
+/** The ground that a label names. Its (x, y) is the tile nearest the middle. */
+export function placeOf(scenario: Scenario, l: MapLabel): Place {
+  const name = bare(l.text);
+  const tiles: Point[] = [];
+  for (const [x0, y0, x1, y1, of] of l.area ?? []) {
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        if ((!of || of.includes(scenario.map[y][x])) && !tiles.some((t) => t.x === x && t.y === y)) tiles.push({ x, y });
+      }
+    }
+  }
+  if (!tiles.length) return { x: l.x, y: l.y, name };
+  const cx = tiles.reduce((sum, t) => sum + t.x, 0) / tiles.length;
+  const cy = tiles.reduce((sum, t) => sum + t.y, 0) / tiles.length;
+  const middle = tiles.reduce((a, b) => (Math.hypot(b.x - cx, b.y - cy) < Math.hypot(a.x - cx, a.y - cy) ? b : a));
+  return tiles.length > 1 ? { ...middle, name, tiles } : { ...middle, name };
+}
+
 /** The places a line talks about: the ones written into it, and any map label it names. */
 export function placesIn(state: GameState, line: DialogLine): Place[] {
   const { labels } = state.scenario;
   const found: Place[] = [];
   const add = (p: Place) => {
-    if (!found.some((f) => f.x === p.x && f.y === p.y)) found.push(p);
+    if (!found.some((f) => f.x === p.x && f.y === p.y && f.name === p.name)) found.push(p);
   };
   for (const p of line.places ?? []) {
     if (typeof p !== 'string') add(p);
     else {
       const l = labels.find((k) => k.text === p);
-      if (l) add({ x: l.x, y: l.y, name: bare(l.text) });
+      if (l) add(placeOf(state.scenario, l));
     }
   }
   // longest names first, so that "Chattanooga Creek" is not also "Chattanooga"
@@ -41,7 +61,7 @@ export function placesIn(state: GameState, line: DialogLine): Place[] {
     const re = new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
     if (!re.test(rest)) continue;
     rest = rest.replace(re, ' ');
-    add({ x: l.x, y: l.y, name: bare(l.text) });
+    add(placeOf(state.scenario, l));
   }
   return found;
 }
@@ -168,18 +188,41 @@ export function drawUnitOutlines(g: Phaser.GameObjects.Graphics, units: Unit[], 
   }
 }
 
-/** A target ring and a name tag over each place. */
+/** A name tag over each place, and a target ring, or an outline around all of a bigger place. */
 export function drawPlaces(scene: Phaser.Scene, places: Place[]): Phaser.GameObjects.Container {
   const layer = scene.add.container(0, 0);
   const g = scene.add.graphics();
   layer.add(g);
   for (const p of places) {
+    const { tiles } = p;
     const x = tileX(p.x) + TILE / 2;
-    const y = Phaser.Math.Clamp(tileY(p.y) + TILE / 2, MAP_Y + 34, GAME_H - 44);
-    g.fillStyle(0xff8a1f, 0.35).fillCircle(x, y, 29);
-    g.lineStyle(8, 0x1a1a1a, 0.9).strokeCircle(x, y, 30);
-    g.lineStyle(4.5, 0xff8a1f, 1).strokeCircle(x, y, 30);
-    g.lineStyle(1.5, 0xffffff, 1).strokeCircle(x, y, 33.5);
+    let y = Phaser.Math.Clamp(tileY(p.y) + TILE / 2, MAP_Y + 34, GAME_H - 44);
+    if (tiles) {
+      const has = (tx: number, ty: number) => tiles.some((t) => t.x === tx && t.y === ty);
+      g.fillStyle(0xff8a1f, 0.35);
+      for (const t of tiles) g.fillRect(tileX(t.x), tileY(t.y), TILE, TILE);
+      for (const [width, color] of [[9, 0x1a1a1a], [4.5, 0xff8a1f]]) {
+        g.fillStyle(color, 1);
+        const r = width / 2;
+        for (const t of tiles) {
+          const l = tileX(t.x);
+          const u = tileY(t.y);
+          if (!has(t.x, t.y - 1)) g.fillRect(l - r, u - r, TILE + width, width);
+          if (!has(t.x, t.y + 1)) g.fillRect(l - r, u + TILE - r, TILE + width, width);
+          if (!has(t.x - 1, t.y)) g.fillRect(l - r, u - r, width, TILE + width);
+          if (!has(t.x + 1, t.y)) g.fillRect(l + TILE - r, u - r, width, TILE + width);
+        }
+      }
+      // the name goes above, as close to the middle as it can
+      let top = p.y;
+      while (has(p.x, top - 1)) top--;
+      y = tileY(top) + TILE / 2;
+    } else {
+      g.fillStyle(0xff8a1f, 0.35).fillCircle(x, y, 29);
+      g.lineStyle(8, 0x1a1a1a, 0.9).strokeCircle(x, y, 30);
+      g.lineStyle(4.5, 0xff8a1f, 1).strokeCircle(x, y, 30);
+      g.lineStyle(1.5, 0xffffff, 1).strokeCircle(x, y, 33.5);
+    }
     if (!p.name) continue;
     const t = scene.add.text(x, y - 45 < MAP_Y + 8 ? y + 45 : y - 45, p.name, { fontFamily: FONT, fontSize: '15px', color: '#ffffff', fontStyle: 'bold' }).setOrigin(0.5).setStroke('#1a1a1a', 5);
     t.setX(Phaser.Math.Clamp(x, MAP_X + t.width / 2 + 3, PANEL_X - 12 - t.width / 2 - 3));

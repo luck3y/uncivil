@@ -102,6 +102,16 @@ export interface Character {
   at?: Point | string;
 }
 
+export interface MapLabel {
+  text: string;
+  x: number;
+  y: number;
+  /** Other names used in dialog. */
+  aka?: string[];
+  /** The ground itself, when it is not just the tile under the label: boxes of tiles from (x0, y0) to (x1, y1), or only those drawn with the map letters in `of`. */
+  area?: [x0: number, y0: number, x1: number, y1: number, of?: string][];
+}
+
 export interface DialogLine {
   speaker: string; // Character id
   text: string;
@@ -158,8 +168,8 @@ export interface Scenario {
   height: number;
   /** One string per row; see the legend in the scenario file. */
   map: string[];
-  /** Named places drawn as labels on the map. */
-  labels: { text: string; x: number; y: number; /** Other names used in dialog. */ aka?: string[] }[];
+  /** Named places drawn as labels on the map, at (x, y). */
+  labels: MapLabel[];
   units: UnitSpec[];
   reinforcements: Reinforcement[];
   objectives: Omit<Objective, 'capturePoints'>[];
