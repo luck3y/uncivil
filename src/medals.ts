@@ -1,0 +1,128 @@
+// Medals for battles won, remembered in the browser when storage is available.
+
+import type { BattleRecord } from './campaign';
+import { getCampaign } from './campaign';
+import type { Side } from './engine/types';
+import { BATTLES, TUTORIAL } from './scenario/index';
+
+/** The best win from one side of a battle. */
+export interface Win {
+  stars: number;
+  /** Percent of the army still standing. Missing for wins saved before this was kept. */
+  left?: number;
+}
+
+export type Medal = Partial<Record<Side, Win>>;
+
+/** Every battle there is a medal for, in date order. */
+export const MEDAL_BATTLES = [TUTORIAL, ...BATTLES];
+export const MAX_STARS = 3;
+
+/**
+ * Percent of the army that has to be left for two and for three stars. Some
+ * battles cost far more men than others, so each side of each has its own:
+ * about what the computer keeps in a typical win against itself, and what it
+ * keeps in one of its best.
+ */
+const GOALS: Record<string, Record<Side, [number, number]>> = {
+  'bull-run-1861': { union: [40, 50], confederate: [25, 35] },
+  'wilsons-creek-1861': { union: [25, 35], confederate: [25, 35] },
+  'fort-donelson-1862': { union: [25, 35], confederate: [20, 35] },
+  'shiloh-1862': { union: [40, 50], confederate: [35, 45] },
+  'gaines-mill-1862': { union: [25, 35], confederate: [25, 35] },
+  'second-bull-run-1862': { union: [40, 55], confederate: [25, 35] },
+  'antietam-1862': { union: [25, 35], confederate: [15, 25] },
+  'perryville-1862': { union: [30, 40], confederate: [35, 45] },
+  'fredericksburg-1862': { union: [25, 35], confederate: [25, 35] },
+  'stones-river-1862': { union: [15, 25], confederate: [15, 25] },
+  'chancellorsville-1863': { union: [15, 25], confederate: [20, 30] },
+  'champion-hill-1863': { union: [25, 35], confederate: [20, 30] },
+  'gettysburg-1863': { union: [25, 35], confederate: [20, 35] },
+  'chickamauga-1863': { union: [15, 25], confederate: [20, 30] },
+  'chattanooga-1863': { union: [40, 50], confederate: [30, 40] },
+  'wilderness-1864': { union: [20, 30], confederate: [50, 60] },
+  'spotsylvania-1864': { union: [20, 30], confederate: [40, 50] },
+  'cold-harbor-1864': { union: [25, 35], confederate: [30, 40] },
+  'atlanta-1864': { union: [30, 40], confederate: [20, 30] },
+  'cedar-creek-1864': { union: [25, 35], confederate: [35, 45] },
+  'franklin-1864': { union: [35, 45], confederate: [25, 35] },
+  'nashville-1864': { union: [25, 35], confederate: [25, 35] },
+  'five-forks-1865': { union: [25, 35], confederate: [20, 30] },
+};
+
+/** The same for any battle fought until one army is destroyed, which leaves few men even on the winning side. */
+export const ANNIHILATION_GOALS: [number, number] = [10, 20];
+
+/** Percent of the army to keep for two and three stars. Null for the tutorial, where finishing is enough. */
+export const goalsFor = (battle: string, side: Side, annihilation = false): [number, number] | null =>
+  battle === TUTORIAL.id ? null : annihilation ? ANNIHILATION_GOALS : GOALS[battle]?.[side] ?? [25, 35];
+
+/** Percent of the army still standing at the end. */
+const percentLeft = (r: BattleRecord, side: Side) => (r.left ? Math.floor(r.left[side] * 100 + 1e-6) : undefined);
+
+function score(battle: string, side: Side, r: BattleRecord, annihilation: boolean): Win {
+  const goals = goalsFor(battle, side, annihilation);
+  const left = percentLeft(r, side);
+  const stars = !goals ? MAX_STARS : 1 + goals.filter((g) => (left ?? 0) >= g).length;
+  return { stars, left };
+}
+
+const KEY = 'uncivil.medals';
+const SIDES: Side[] = ['union', 'confederate'];
+const medals: Record<string, Medal> = {};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, Medal> | null;
+  for (const { id } of MEDAL_BATTLES)
+    for (const side of SIDES) {
+      const win = saved?.[id]?.[side];
+      if (win && win.stars >= 1 && win.stars <= MAX_STARS) keep(id, side, { stars: Math.floor(win.stars), left: typeof win.left === 'number' ? win.left : undefined });
+    }
+} catch {
+  /* storage unavailable or damaged: no medals yet */
+}
+// battles already won in the saved campaign count too
+const played = getCampaign();
+if (played?.side) {
+  for (const [id, r] of Object.entries(played.results)) if (r.winner === played.side && GOALS[id]) keep(id, played.side, score(id, played.side, r, played.annihilation));
+  save();
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(medals));
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Keep a win if it is the best so far from that side. Returns whether it is. */
+function keep(battle: string, side: Side, win: Win): boolean {
+  const medal = (medals[battle] ??= {});
+  const best = medal[side];
+  if (best && (best.stars > win.stars || (best.stars === win.stars && (best.left ?? 0) >= (win.left ?? 0)))) return false;
+  medal[side] = win;
+  return true;
+}
+
+export const medalFor = (battle: string): Medal | null => medals[battle] ?? null;
+
+/** The most stars earned in a battle, from either side. */
+export const starsFor = (battle: string): number => Math.max(0, ...SIDES.map((s) => medals[battle]?.[s]?.stars ?? 0));
+
+export interface Award {
+  win: Win;
+  /** The battle had no medal until now. */
+  first: boolean;
+  /** The most stars from this side before now, 0 for none. */
+  before: number;
+}
+
+/** Score a battle that the player has won as `side`, and save it if it is their best. */
+export function awardMedal(battle: string, side: Side, r: BattleRecord, annihilation: boolean): Award {
+  const first = !medals[battle];
+  const before = medals[battle]?.[side]?.stars ?? 0;
+  const win = score(battle, side, r, annihilation);
+  if (keep(battle, side, win)) save();
+  return { win, first, before };
+}

@@ -21,8 +21,10 @@ export class SelectScene extends Phaser.Scene {
     super('select');
   }
 
-  create() {
+  create(data?: { battle?: string }) {
     this.detail = null;
+    const asked = BATTLES.findIndex((b) => b.id === data?.battle);
+    if (asked >= 0) this.picked = asked;
     drawBackdrop(this);
     drawHeading(this, 'Select battle');
     music.play('title');

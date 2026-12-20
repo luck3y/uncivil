@@ -32,8 +32,10 @@ import { music } from '../audio/music';
 import { sfx, type Voice } from '../audio/sfx';
 import { isSaying } from '../audio/speech';
 import { campaignEdge, getCampaign, nextBattle, recordBattle, type BattleRecord } from '../campaign';
+import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
+import { makeMedal, makeStar } from '../ui/medal';
 import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeGhostUnit, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
@@ -596,6 +598,8 @@ export class BattleScene extends Phaser.Scene {
     await this.wait(900); // let the capture call or last volley finish
     const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
     const lost = human.length === 1 && human[0] !== res.winner;
+    // a medal is for beating the computer, not for two players or for watching
+    const award = human.length === 1 && !lost ? awardMedal(this.battleId, res.winner, record, this.annihilation) : null;
     sfx.play((s, t) => (lost ? s.defeat(t) : s.victory(t)));
     await this.playStory(this.state.scenario.outro[res.winner]);
     await showPapers(this, frontPages(this.state.scenario, record, 'Continue'));
@@ -608,18 +612,45 @@ export class BattleScene extends Phaser.Scene {
     const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
     layer.add(shade);
     const w = 560;
-    const h = 260;
+    const h = award ? 388 : 260;
     const x = (GAME_W - w) / 2;
     const y = (GAME_H - h) / 2;
     layer.add(panel(this, x, y, w, h));
+    if (award) this.showAward(layer, award, res.winner, x, y + 116, w);
     layer.add(plaque(this, GAME_W / 2, y, headline, res.winner === 'union' ? 'blue' : 'red', { size: 36, centred: true }));
     const sub = res.reason === 'lesson' ? res.detail : `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${res.detail}`;
-    layer.add(this.add.text(GAME_W / 2, y + 104, sub, { ...lettering(18), color: INK, align: 'center' }).setOrigin(0.5).setWordWrapWidth(w - 60));
+    layer.add(this.add.text(GAME_W / 2, y + (award ? 70 : 104), sub, { ...lettering(18), color: INK, align: 'center' }).setOrigin(0.5).setWordWrapWidth(w - 60));
     const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, annihilation: this.annihilation };
     layer.add(makeButton(this, x + 60, y + h - 76, 200, 48, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
     const saved = this.campaign && getCampaign();
     const [label, next] = this.campaign ? [saved && !nextBattle(saved) ? 'Campaign results' : 'Continue campaign', 'campaign'] : ['Main menu', 'title'];
     layer.add(makeButton(this, x + w - 260, y + h - 76, 200, 48, label, () => this.scene.start(next)));
+  }
+
+  /** The medal for a win, its stars one after another, and what the next star takes. */
+  private showAward(layer: Phaser.GameObjects.Container, award: Award, side: Side, x: number, y: number, w: number) {
+    const { win, first, before } = award;
+    const medal = makeMedal(this, this.battleId, win.stars, x + 120, y + 84, 4);
+    layer.add([this.add.rectangle(x + 34, y - 10, w - 68, 2, 0x8b7d5a).setOrigin(0), medal]);
+    medal.setScale(0);
+    this.tweens.add({ targets: medal, scale: 4, duration: 350, ease: 'Back.Out' });
+    const tx = x + 220;
+    for (let i = 0; i < MAX_STARS; i++) {
+      const at = tx + 28 + i * 56;
+      layer.add(makeStar(this, false, at, y + 32, 4));
+      if (i >= win.stars) continue;
+      const star = makeStar(this, true, at, y + 32, 4).setScale(0);
+      layer.add(star);
+      this.tweens.add({ targets: star, scale: 4, delay: 450 + i * 350, duration: 250, ease: 'Back.Out', onStart: () => sfx.play((s, t) => s.beep(t)) });
+    }
+    const goals = goalsFor(this.battleId, side, this.annihilation);
+    const next = goals?.[win.stars - 1];
+    const news = first ? 'New medal!' : before > win.stars ? `Your best is still ${before} stars.` : before === win.stars ? `${win.stars === 1 ? 'One star' : `${win.stars} stars`} again.` : 'A better score than before!';
+    const lines = [goals && `${win.left ?? 0}% of your army is still standing.`, next && `Keep ${next}% for ${win.stars + 1} stars.`].filter(Boolean).join('\n');
+    layer.add([
+      this.add.text(tx, y + 72, news, { ...lettering(20, 'bold'), color: INK }),
+      this.add.text(tx, y + 102, lines, { ...lettering(17), color: '#6b5d42', lineSpacing: 3 }).setWordWrapWidth(w - 250),
+    ]);
   }
 
   // ---------------------------------------------------------------------------

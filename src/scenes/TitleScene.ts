@@ -73,6 +73,7 @@ export class TitleScene extends Phaser.Scene {
     this.buildStyleToggle();
     this.buildVoiceToggle();
     makeButton(this, 934, 500, 240, 50, 'Gallery', () => start('gallery'), { fontSize: 19 });
+    makeButton(this, 934, 562, 240, 50, 'Achievements', () => start('achievements'), { fontSize: 19 });
 
     this.add.rectangle(0, GAME_H - 36, GAME_W, 28, 0x1b1712, 0.7).setOrigin(0);
     this.add
