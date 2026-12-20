@@ -544,7 +544,7 @@ export class BattleScene extends Phaser.Scene {
     const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, annihilation: this.annihilation };
     layer.add(makeButton(this, x + 60, y + h - 76, 200, 48, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
     const saved = this.campaign && getCampaign();
-    const [label, next] = this.campaign ? [saved && !nextBattle(saved) ? 'Campaign results' : 'Continue campaign', 'campaign'] : res.reason === 'lesson' ? ['Choose a battle', 'select'] : ['Main menu', 'title'];
+    const [label, next] = this.campaign ? [saved && !nextBattle(saved) ? 'Campaign results' : 'Continue campaign', 'campaign'] : ['Main menu', 'title'];
     layer.add(makeButton(this, x + w - 260, y + h - 76, 200, 48, label, () => this.scene.start(next)));
   }
 
