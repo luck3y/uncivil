@@ -1,0 +1,47 @@
+Portraits: 16 ordinary people
+=============================
+
+Made with PixelLab. Head and shoulders, facing right, transparent background. Invented people, not
+real ones. The game does not use them yet.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
+
+Row 1: Union soldiers
+  1,1  Union private, Union
+       Looks: young, freckles, clean-shaven, dark blue cap, hopeful
+  2,1  Black Union sergeant, Union
+       Looks: Black man, short beard, dark blue cap, light blue sergeant stripes, determined. Suits Nashville
+  3,1  Drummer boy, Union
+       Looks: about 13, dark blue cap too big for him, white straps across his chest
+  4,1  Artillery sergeant, Union
+       Looks: older, thick gray moustache, red cap band, powder smudge on his cheek, gruff
+
+Row 2: Confederate soldiers
+  1,2  Confederate private, Confederate
+       Looks: thin and young, brown slouch hat, gray jacket, tired
+  2,2  Veteran, Confederate
+       Looks: full brown beard, battered hat, patched butternut brown coat, hard stare
+  3,2  Boy soldier, Confederate
+       Looks: about 17, gray cap, gray jacket too big for him, nervous
+  4,2  Sergeant, Confederate
+       Looks: long brown moustache, no hat, gray jacket with dark stripes, calm
+
+Row 3: people who help
+  1,3  Nurse, either side
+       Looks: woman, brown hair tied back, dark dress, white collar and apron, kind and tired
+  2,3  Army surgeon, either side
+       Looks: gray side whiskers, small spectacles, white shirt, dark apron, exhausted
+  3,3  Chaplain, either side
+       Looks: gray hair, black coat, white collar, gentle
+  4,3  Telegraph operator, either side
+       Looks: young, green eyeshade, pencil behind his ear, green vest
+
+Row 4: civilians
+  1,4  Newspaper reporter, either side
+       Looks: brown bowler hat, thin moustache, checked coat, pencil behind his ear
+  2,4  Farmer, either side
+       Looks: old, straw hat, white chin beard, suspenders, worried
+  3,4  Freedwoman, formerly enslaved
+       Looks: Black woman, blue patterned headscarf, shawl, strong
+  4,4  Freedman, formerly enslaved
+       Looks: Black man, short beard, open collar, brown work jacket, steady

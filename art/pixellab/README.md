@@ -73,5 +73,9 @@ D. H. Hill, Armistead, Hampton, Wheeler; Rodes, Ramseur, E. Porter Alexander, Na
 Johnson, Thaddeus Stevens, Frederick Douglass; Jefferson Davis, Alexander Stephens, Benjamin, Seddon; Mallory,
 Memminger, Reagan, Vance.
 
+`portraits-people-sheet.png` has 16 ordinary people, not used yet: Union private, Black Union sergeant, drummer boy,
+artillery sergeant; Confederate private, veteran, boy soldier, sergeant; nurse, surgeon, chaplain, telegraph operator;
+newspaper reporter, farmer, freedwoman, freedman.
+
 `build_terrain.py` cuts the map tiles in `src/assets/tiles/terrain.png` out of the ground, water, terrain, works and snow sheets and mends
 their edges. It needs Python with Pillow.
