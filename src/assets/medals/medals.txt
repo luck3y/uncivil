@@ -9,3 +9,6 @@ Columns: Fort Sumter, First Bull Run, Wilson's Creek, Fort Donelson, Shiloh, Gai
 Perryville, Fredericksburg, Stones River, Chancellorsville, Champion Hill, Gettysburg, Chickamauga, Chattanooga,
 The Wilderness, Spotsylvania, Cold Harbor, Atlanta, Cedar Creek, Franklin, Nashville, Five Forks, and last a plain gray
 medal (first row only) for a battle not won yet.
+
+honors.png: 256x64 pixels, four 64x64 frames from medals-sheet-2.png: the Union campaign medal (eagle, dark blue ribbon),
+the Confederate campaign medal (crossed sabers and laurel, gray and red ribbon), the laurel wreath and the open medal box.

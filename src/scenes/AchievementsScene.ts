@@ -2,9 +2,9 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import type { Side } from '../engine/types';
-import { ANNIHILATION_GOALS, goalsFor, MAX_STARS, medalFor, MEDAL_BATTLES, starsFor } from '../medals';
+import { ANNIHILATION_GOALS, goalsFor, honorFor, MAX_STARS, medalFor, MEDAL_BATTLES, starsFor } from '../medals';
 import { TUTORIAL } from '../scenario/index';
-import { makeMedal, makeStars } from '../ui/medal';
+import { makeCampaignMedal, makeMedal, makeMedalBox, makeStars } from '../ui/medal';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
@@ -62,7 +62,8 @@ export class AchievementsScene extends Phaser.Scene {
     });
 
     makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
-    const step = (by: number) => this.detail && this.showDetail((Number(this.detail.name) + by + MEDAL_BATTLES.length) % MEDAL_BATTLES.length);
+    makeButton(this, GAME_W - 250, GAME_H - 64, 220, 46, 'Medal box', () => this.showBox(), { look: 'gold', fontSize: 19 });
+    const step = (by: number) => this.detail && this.detail.name !== 'box' && this.showDetail((Number(this.detail.name) + by + MEDAL_BATTLES.length) % MEDAL_BATTLES.length);
     this.input.keyboard?.on('keydown-LEFT', () => step(-1));
     this.input.keyboard?.on('keydown-RIGHT', () => step(1));
     this.input.keyboard?.on('keydown-ESC', () => (this.detail ? this.closeDetail() : this.scene.start('title')));
@@ -71,6 +72,33 @@ export class AchievementsScene extends Phaser.Scene {
   private closeDetail() {
     this.detail?.destroy();
     this.detail = null;
+  }
+
+  /** The campaign medals, one for winning a whole campaign as each side. */
+  private showBox() {
+    this.closeDetail();
+    const layer = (this.detail = this.add.container(0, 0).setDepth(50).setName('box'));
+    const w = 1000;
+    const h = 500;
+    const x = (GAME_W - w) / 2;
+    const y = 100;
+    const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
+    shade.on('pointerdown', () => this.closeDetail());
+    layer.add([shade, this.add.zone(x, y, w, h).setOrigin(0).setInteractive(), panel(this, x, y, w, h)]);
+    layer.add(makeMedalBox(this, x + 150, y + 150, 4));
+    layer.add(this.add.text(x + 150, y + 290, 'Campaign medals', { ...lettering(24, 'bold'), color: INK }).setOrigin(0.5));
+    layer.add(this.add.text(x + 150, y + 320, 'Win a whole campaign to earn the medal of your side.', { ...lettering(16), color: FAINT, align: 'center' }).setOrigin(0.5, 0).setWordWrapWidth(240));
+    (['union', 'confederate'] as Side[]).forEach((side, k) => {
+      const cx = x + 450 + k * 330;
+      const honor = honorFor(side);
+      const name = SIDE_COLORS[side].name;
+      layer.add(makeCampaignMedal(this, side, !!honor, cx, y + 160, 3));
+      layer.add(plaque(this, cx, y + 300, `${name} campaign`, side === 'union' ? 'blue' : 'red', { size: 17, centred: true }));
+      const them = side === 'union' ? 'confederate' : 'union';
+      const says = honor ? `Won with ${honor[side]} points to ${honor[them]}.` : `Not won yet. Lead the ${name} side through a campaign and finish ahead on points.`;
+      layer.add(this.add.text(cx, y + 330, says, { ...lettering(17), color: honor ? INK : FAINT, align: 'center' }).setOrigin(0.5, 0).setWordWrapWidth(290));
+    });
+    layer.add(makeButton(this, x + w / 2 - 70, y + h - 70, 140, 48, 'Close', () => this.closeDetail()));
   }
 
   private showDetail(i: number) {

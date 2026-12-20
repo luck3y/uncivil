@@ -9,9 +9,35 @@ const FRAME = { frameWidth: 44, frameHeight: 64 };
 /** One column for each battle in order, then the gray medal. Bronze, silver and gold are the rows. */
 const COLUMNS = 25;
 
+const HONORS = new URL('../assets/medals/honors.png', import.meta.url).href;
+/** Frames of the honors sheet. */
+const CAMPAIGN_MEDAL = { union: 0, confederate: 1 };
+const WREATH = 2;
+const BOX = 3;
+
 export function loadMedals(scene: Phaser.Scene) {
   if (!scene.textures.exists(KEY)) scene.load.spritesheet(KEY, SHEET, FRAME);
+  if (!scene.textures.exists('honors')) scene.load.spritesheet('honors', HONORS, { frameWidth: 64, frameHeight: 64 });
 }
+
+function honor(scene: Phaser.Scene, frame: number, x: number, y: number, scale: number) {
+  const loaded = scene.textures.exists('honors');
+  if (loaded) scene.textures.get('honors').setFilter(Phaser.Textures.FilterMode.NEAREST);
+  return scene.add.image(Math.round(x), Math.round(y), 'honors', frame).setScale(scale).setVisible(loaded);
+}
+
+/** The medal for winning a campaign as `side`, centred on (x, y). One not won yet is a dark shape. */
+export function makeCampaignMedal(scene: Phaser.Scene, side: 'union' | 'confederate', won: boolean, x: number, y: number, scale: number): Phaser.GameObjects.Container {
+  const c = scene.add.container(Math.round(x), Math.round(y));
+  if (won) c.add(honor(scene, WREATH, 0, 13 * scale, scale + 1));
+  const medal = honor(scene, CAMPAIGN_MEDAL[side], 0, 0, scale);
+  if (!won) medal.setTint(0x8b7d5a).setAlpha(0.45);
+  c.add(medal);
+  return c;
+}
+
+/** The open medal box, centred on (x, y). */
+export const makeMedalBox = (scene: Phaser.Scene, x: number, y: number, scale: number) => honor(scene, BOX, x, y, scale);
 
 /** The medal for a battle, with its centre at (x, y): bronze, silver or gold for 1 to 3 stars, or a plain gray one for 0. */
 export function makeMedal(scene: Phaser.Scene, battle: string, stars: number, x: number, y: number, scale: number): Phaser.GameObjects.Image {

@@ -2,7 +2,8 @@
 
 Run from the project folder: python art/pixellab/build_medals.py
 Needs Pillow and NumPy. Writes src/assets/medals/medals.png: one column for each battle in order,
-with bronze, silver and gold in rows, and the gray medal for a battle not won yet in the last column.
+with bronze, silver and gold in rows, and the gray medal for a battle not won yet in the last column,
+and src/assets/medals/honors.png: the Union and Confederate campaign medals, the laurel wreath and the medal box.
 """
 import colorsys
 
@@ -66,3 +67,8 @@ if __name__ == '__main__':
             assert w <= CELL_W and h <= CELL_H, (i, w, h)
             sheet.paste(Image.fromarray(look), (i * CELL_W + (CELL_W - w) // 2, j * CELL_H + (CELL_H - h) // 2))
     sheet.save('src/assets/medals/medals.png', optimize=True)
+    honors = Image.new('RGBA', (64 * 4, 64))
+    for i, piece in enumerate(second[k] for k in (8, 9, 13, 14)):
+        h, w = piece.shape[:2]
+        honors.paste(Image.fromarray(piece), (i * 64 + (64 - w) // 2, (64 - h) // 2))
+    honors.save('src/assets/medals/honors.png', optimize=True)

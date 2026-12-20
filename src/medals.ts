@@ -1,7 +1,7 @@
 // Medals for battles won, remembered in the browser when storage is available.
 
 import type { BattleRecord } from './campaign';
-import { getCampaign } from './campaign';
+import { getCampaign, nextBattle, standing, type Campaign } from './campaign';
 import type { Side } from './engine/types';
 import { BATTLES, TUTORIAL } from './scenario/index';
 
@@ -86,6 +86,45 @@ const played = getCampaign();
 if (played?.side) {
   for (const [id, r] of Object.entries(played.results)) if (r.winner === played.side && GOALS[id]) keep(id, played.side, score(id, played.side, r, played.annihilation));
   save();
+}
+
+/** Campaign points of the best campaign won as each side. */
+export type Honor = Record<Side, number>;
+const HONOR_KEY = 'uncivil.honors';
+const honors: Partial<Record<Side, Honor>> = {};
+try {
+  const saved = JSON.parse(localStorage.getItem(HONOR_KEY) ?? '{}') as Partial<Record<Side, Honor>> | null;
+  for (const side of SIDES) {
+    const h = saved?.[side];
+    if (h && typeof h.union === 'number' && typeof h.confederate === 'number') honors[side] = { union: h.union, confederate: h.confederate };
+  }
+} catch {
+  /* storage unavailable or damaged */
+}
+// a campaign already won counts too
+if (played) awardCampaign(played);
+
+export const honorFor = (side: Side): Honor | null => honors[side] ?? null;
+
+/**
+ * The campaign medal for a finished campaign that the player won. Kept if it is the first from that side or
+ * won by more points. Returns the side when the medal is new, otherwise null.
+ */
+export function awardCampaign(c: Campaign): Side | null {
+  const side = c.side;
+  if (!side || nextBattle(c)) return null;
+  const { points, winner } = standing(c);
+  if (winner !== side) return null;
+  const best = honors[side];
+  const margin = (h: Honor) => h[side] - h[side === 'union' ? 'confederate' : 'union'];
+  if (best && margin(best) >= margin(points)) return null;
+  honors[side] = { ...points };
+  try {
+    localStorage.setItem(HONOR_KEY, JSON.stringify(honors));
+  } catch {
+    /* ignore */
+  }
+  return best ? null : side;
 }
 
 function save() {

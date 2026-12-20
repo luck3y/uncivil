@@ -8,6 +8,8 @@ import { PAPERS } from '../scenario/papers';
 import { addAnnihilationCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
+import { awardCampaign } from '../medals';
+import { makeCampaignMedal } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, plaque, type PlaqueLook } from '../ui/widgets';
@@ -73,7 +75,10 @@ export class CampaignScene extends Phaser.Scene {
     const close = () => {
       this.input.keyboard?.off('keydown-ENTER', close).off('keydown-SPACE', close);
       layer.destroy();
-      this.time.delayedCall(0, () => (this.reading = false));
+      const c = getCampaign();
+      const won = c && awardCampaign(c);
+      if (won) this.time.delayedCall(0, () => this.showCampaignMedal(won));
+      else this.time.delayedCall(0, () => (this.reading = false));
     };
     layer.add([
       this.add.rectangle(0, 0, GAME_W, GAME_H, 0x14110d, 0.92).setOrigin(0).setInteractive(),
@@ -83,6 +88,34 @@ export class CampaignScene extends Phaser.Scene {
       this.text(x + 22, below + 42, 'However your campaign went, this is how the real one ended. Lee surrendered his army to Grant, who let the men go home. The other Confederate armies soon gave up too. The Union was saved, and slavery was abolished.', 15).setLineSpacing(1).setWordWrapWidth(w - 290),
       makeButton(this, x + w - 246, below + 32, 226, 50, 'See the results', close, { look: 'gold', fontSize: 19 }),
     ]);
+    this.input.keyboard?.on('keydown-ENTER', close).on('keydown-SPACE', close);
+  }
+
+  /** The campaign medal, the first time the player wins a campaign as `side`. */
+  private showCampaignMedal(side: Side) {
+    this.reading = true;
+    const layer = this.add.container(0, 0).setDepth(5000);
+    const w = 620;
+    const h = 520;
+    const x = (GAME_W - w) / 2;
+    const y = (GAME_H - h) / 2;
+    const close = () => {
+      this.input.keyboard?.off('keydown-ENTER', close).off('keydown-SPACE', close);
+      layer.destroy();
+      this.time.delayedCall(0, () => (this.reading = false));
+    };
+    const medal = makeCampaignMedal(this, side, true, GAME_W / 2, y + 170, 3);
+    layer.add([
+      this.add.rectangle(0, 0, GAME_W, GAME_H, 0x14110d, 0.85).setOrigin(0).setInteractive(),
+      panel(this, x, y, w, h),
+      plaque(this, GAME_W / 2, y, 'Campaign medal', side === 'union' ? 'blue' : 'red', { centred: true }),
+      medal,
+      this.text(GAME_W / 2, y + 340, `You led the ${SIDE_COLORS[side].name} side to victory in the campaign.`, 21, INK, 'bold').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 60),
+      this.text(GAME_W / 2, y + 400, 'It is kept in the medal box in Achievements.', 16, '#6b5d42').setOrigin(0.5, 0),
+      makeButton(this, GAME_W / 2 - 113, y + h - 74, 226, 50, 'See the results', close, { look: 'gold', fontSize: 19 }),
+    ]);
+    medal.setScale(0.6).setAlpha(0);
+    this.tweens.add({ targets: medal, scale: 1, alpha: 1, duration: 450, ease: 'Back.Out', onStart: () => sfx.play((s, t) => s.victory(t)) });
     this.input.keyboard?.on('keydown-ENTER', close).on('keydown-SPACE', close);
   }
 
