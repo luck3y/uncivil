@@ -41,5 +41,8 @@ more roads, creeks, bridges and railroads. Most pieces stop one pixel short of t
 `snow-sheet.png` has snowy and half-thawed ground, and trees, hills, houses, trenches, boulders and a frozen
 pond under snow. The map of Fort Donelson uses it.
 
+`portraits-1-sheet.png` has 16 commanders, 64x64 pixels each. By row: Grant, Sheridan, Thomas, Meade;
+McDowell, Hooker, Hancock, Sherman; Lee, Hood, Bragg, Longstreet; Cheatham, Beauregard, Jackson, Hardee.
+
 `build_terrain.py` cuts the map tiles in `src/assets/tiles/terrain.png` out of the ground, water, terrain, works and snow sheets and mends
 their edges. It needs Python with Pillow.
