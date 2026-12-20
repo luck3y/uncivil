@@ -98,6 +98,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'wilsonscreek-confederate', caption: 'General Sterling Price. Engraving, 1860s.' },
     },
   },
+  'fort-donelson-1862': {
+    place: 'Dover, Tennessee',
+    wikipedia: wiki('Battle_of_Fort_Donelson'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'UNCONDITIONAL SURRENDER!',
+        deck: 'General Grant bags a whole rebel army.',
+        text: "Ring the bells! Fort Donelson is ours, with all of its cannon and thousands of prisoners. The enemy came out of his trenches to run away to Nashville. General Grant noticed it, and went in by the other door.\n\nOld General Smith rode up the hill in front of his boys with his hat on his sword. A good many readers have sent General Grant cigars. He used to smoke a pipe.",
+      },
+      confederate: {
+        headline: 'THE TRAP IS BROKEN!',
+        deck: "The army of Fort Donelson marches out over Grant's right.",
+        text: "General Grant had our men in a sack, and forgot to tie it. At dawn on Saturday they came out of the trenches with a yell that was heard in Dover. By the afternoon the road to Nashville was open.\n\nColonel Forrest has had his horse shot under him, and is looking for another one. General Grant was visiting a gunboat at the time. We hope that he had a pleasant breakfast.",
+      },
+    },
+    history: {
+      headline: 'THE DOOR STOOD OPEN',
+      deck: 'The breakout worked, and then everybody went back inside.',
+      text: "By noon Pillow and Buckner had opened the road to Nashville. Then Pillow ordered the men back to their trenches. Grant saw that the enemy must be weak elsewhere, and sent C. F. Smith to take the trenches on the other side.\n\nThat night Generals Floyd and Pillow fled, and left Buckner to surrender to his old friend Grant. Forrest rode out through an icy creek. Nashville fell nine days later.",
+      losses: 'Killed, wounded and missing: Union about 2,700, Confederate about 13,850, most of them prisoners.',
+    },
+    pictures: {
+      union: { file: 'fortdonelson-union', caption: 'The Second Iowa takes the trenches. Alexander Simplot, 1862.' },
+      confederate: { file: 'fortdonelson-confederate', caption: 'General Simon Bolivar Buckner. Wartime photograph.' },
+    },
+  },
   'shiloh-1862': {
     place: 'Pittsburg Landing, Tennessee',
     wikipedia: wiki('Battle_of_Shiloh'),

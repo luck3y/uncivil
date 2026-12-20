@@ -68,6 +68,20 @@ export const COMMANDS: Record<string, Command[]> = {
     ]),
   ],
 
+  'fort-donelson-1862': [
+    army('District of Cairo', 'Grant', 'u_paine', [
+      div('First Division', 'McClernand', 'u_oglesby u_wallace u_ross u_dickey u_schwartz u_taylor'),
+      div('Second Division', 'C. F. Smith', 'u_mcarthur u_cook u_lauman u_msmith u_stone u_morgan'),
+      div('Third Division', 'L. Wallace', 'u_cruft u_thayer u_willard'),
+    ], { at: 'away', next: { event: 'grant_back', leader: 'Grant', at: { x: 3, y: 9 } } }),
+    army('Army of Fort Donelson', 'Floyd', 'c_bailey c_forrest', [
+      corps('Left Wing', 'Pillow', 'c_clark c_french', [
+        div("Johnson's Division", 'B. Johnson', 'c_baldwin c_wharton c_mccausland c_simonton c_drake c_heiman c_maney'),
+      ]),
+      corps('Right Wing', 'Buckner', 'c_brown c_hanson c_graves c_head c_porter'),
+    ], { at: { x: 14, y: 2 } }),
+  ],
+
   'shiloh-1862': [
     army('Army of the Tennessee', 'Grant', 'u_webster', [
       div('1st Division', 'McClernand', 'u_marsh u_raith'),

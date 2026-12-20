@@ -95,6 +95,7 @@ const LOOKS: Record<string, Look> = {
   lyon: { face: 'gaunt', hair: AUBURN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
   sturgis: { face: 'round', hair: DARK, style: 'wavy', moustache: 'droop', beard: 'goatee', brow: 'calm' },
   totten: { face: 'oval', hair: DARK, style: 'short', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'stern' },
+  cfsmith: { face: 'gaunt', hair: WHITE, style: 'receding', moustache: 'droop', brow: 'stern', lined: true },
   // Confederate
   beauregard: { hair: BLACK_HAIR, beard: 'goatee', moustache: 'curled', hat: 'kepi', brow: 'calm' },
   johnston: { hair: GREY, style: 'bald', beard: 'goatee', moustache: 'thick', brow: 'calm', lined: true },
@@ -135,6 +136,9 @@ const LOOKS: Record<string, Look> = {
   mcculloch: { face: 'gaunt', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'stern' },
   pearce: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
   weightman: { face: 'gaunt', hair: BLACK_HAIR, style: 'wavy', beard: 'goatee', moustache: 'droop', brow: 'stern' },
+  floyd: { face: 'round', hair: DARK, style: 'wavy', brow: 'worried' },
+  pillow: { face: 'oval', hair: GREY, style: 'wavy', beard: 'whiskers', brow: 'stern' },
+  buckner: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'goatee', moustache: 'thick', brow: 'calm' },
   cheatham: { face: 'round', hair: DARK, style: 'receding', moustache: 'droop', brow: 'stern' },
   wheeler: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'calm' },
   pegram: { face: 'oval', hair: DARK, style: 'short', brow: 'calm', glasses: true },

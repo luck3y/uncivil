@@ -11,6 +11,7 @@ import { CHANCELLORSVILLE } from './chancellorsville';
 import { CHATTANOOGA } from './chattanooga';
 import { CHICKAMAUGA } from './chickamauga';
 import { FIVE_FORKS } from './fiveforks';
+import { FORT_DONELSON } from './fortdonelson';
 import { FREDERICKSBURG } from './fredericksburg';
 import { GETTYSBURG } from './gettysburg';
 import { SECOND_BULL_RUN } from './secondbullrun';
@@ -22,7 +23,7 @@ import { WILDERNESS } from './wilderness';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, SHILOH, SECOND_BULL_RUN, ANTIETAM, FREDERICKSBURG, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, SECOND_BULL_RUN, ANTIETAM, FREDERICKSBURG, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -43,11 +44,17 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
     confederate:
       "The war has gone west. Missouri's governor wants to join the Confederacy, and a Union army has chased him out of his capital. Sterling Price has gathered farm boys with squirrel guns. Ben McCulloch has brought real regiments from Arkansas, Louisiana and Texas. He does not think much of the farm boys.",
   },
+  [FORT_DONELSON.id]: {
+    union:
+      "Winter. Two rivers lead into the heart of Tennessee, and the South has built a fort on each of them. Ulysses Grant, a general hardly anybody has heard of, took Fort Henry last week, with the river already flowing in through its gates. Now he has marched twelve miles to the other one. It is much stronger, and it has an army in it.",
+    confederate:
+      "Winter. Fort Henry has fallen to a general called Grant, whom nobody knows. Fort Donelson is all that is left to protect Nashville. The garrison has just beaten off the Union gunboats, and the men are cheering. Their four generals are not. They have counted the campfires around them.",
+  },
   [SHILOH.id]: {
     union:
-      "Eight months later, the war in the West has grown big. Grant has taken Forts Henry and Donelson and pushed deep into Tennessee. His army is camped at Pittsburg Landing, waiting for Buell. Nobody expects to be attacked.",
+      "Two months later, Grant has pushed up the river, deep into Tennessee. His army is camped at Pittsburg Landing, waiting for Buell. Nobody expects to be attacked.",
     confederate:
-      'Eight months later, the war in the West is going badly. Forts Henry and Donelson are lost, and so is Nashville. Johnston has gathered every man he can at Corinth, to destroy Grant before Buell can reach him.',
+      'Two months later, the war in the West is going badly. Nashville is lost, the first Southern capital to fall. Johnston has gathered every man he can at Corinth, to destroy Grant before Buell can reach him.',
   },
   [SECOND_BULL_RUN.id]: {
     union:

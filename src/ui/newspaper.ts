@@ -28,6 +28,8 @@ const FILES: Record<string, string> = {
   'chickamauga-union': new URL('../assets/papers/chickamauga-union.jpg', import.meta.url).href,
   'fiveforks-confederate': new URL('../assets/papers/fiveforks-confederate.jpg', import.meta.url).href,
   'fiveforks-union': new URL('../assets/papers/fiveforks-union.jpg', import.meta.url).href,
+  'fortdonelson-confederate': new URL('../assets/papers/fortdonelson-confederate.jpg', import.meta.url).href,
+  'fortdonelson-union': new URL('../assets/papers/fortdonelson-union.jpg', import.meta.url).href,
   'fredericksburg-confederate': new URL('../assets/papers/fredericksburg-confederate.jpg', import.meta.url).href,
   'fredericksburg-union': new URL('../assets/papers/fredericksburg-union.jpg', import.meta.url).href,
   'gettysburg-confederate': new URL('../assets/papers/gettysburg-confederate.jpg', import.meta.url).href,

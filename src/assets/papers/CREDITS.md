@@ -23,6 +23,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `chickamauga-union.jpg` | Brady-Handy collection, about 1855-1865 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:George_Henry_Thomas_-_Brady-Handy.jpg>) |
 | `fiveforks-confederate.jpg` | Unknown photographer, undated | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:GeorgePickett.jpeg>) |
 | `fiveforks-union.jpg` | Brady and Handy, about 1855-1865 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Philip_Sheridan_01009a_restored.jpg>) |
+| `fortdonelson-confederate.jpg` | Unknown photographer, 1860s | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Simon_Bolivar_Buckner_Sr.jpg>) |
+| `fortdonelson-union.jpg` | Alexander Simplot, Harper's Weekly, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:%22The_Attack_of_the_Second_Iowa_Regiment_on_the_Rebel_Batteries_at_Fort_Donelson.%22.jpg>) |
 | `fredericksburg-confederate.jpg` | E. & H. T. Anthony, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:James_Longstreet_crop.png>) |
 | `fredericksburg-union.jpg` | Alfred R. Waud, 1862, Library of Congress | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:General_Humphrey_charging_Alfred_Waud.jpg>) |
 | `gettysburg-confederate.jpg` | Timothy H. O'Sullivan, July 1863; restored by Adam Cuerden | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Alfred_Waud_by_Timothy_H._O%27Sullivan.jpg>) |
