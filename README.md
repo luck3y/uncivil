@@ -40,7 +40,7 @@ Other commands:
 - **Tutorial:** a guided lesson at Fort Sumter, from the Union side. It covers moving, close combat and artillery, one step at a time. The real battle was an artillery duel and nobody landed at the fort, so the boat party you fight is invented, and the game says so.
 - **Campaign:** lead one side through the battles in date order, with a short story before each. Win or lose, you go on to the next battle, but a win brings an extra brigade to the one after it. Progress is saved in your browser. Click a finished battle to read its newspaper again or to fight it again; the latest result counts. The overview notes any result that differs from the real battle's, and the one battle that nobody won. You can also watch the computer play both sides of the whole campaign; then each battle's winner gets the extra brigade for the next one.
   After the last battle, a report lists how every battle ended. A win is worth 3 points and a loss 1 (`WIN_POINTS` and `LOSS_POINTS` in `src/campaign.ts`), and the side with the higher total wins the campaign. If the points are level, it goes to the side that had more of its army left on average.
-- **Select battle:** pick any battle, then a side, two players, or watching the computer.
+- **Select battle:** pick any battle (they are numbered in the order in which they were fought), then a side, two players, or watching the computer.
 
 ## Annihilation
 

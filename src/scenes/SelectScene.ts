@@ -38,9 +38,10 @@ export class SelectScene extends Phaser.Scene {
     const h = Math.min(50, row - 6);
     const bw = (w - 32 - (cols - 1) * 8) / cols;
     const place = (i: number) => ({ bx: x + 16 + Math.floor(i / perCol) * (bw + 8), by: 94 + (i % perCol) * row });
+    // the battles are in the order in which they were fought, so a number shows their place in the war
     BATTLES.forEach((b, i) => {
       const { bx, by } = place(i);
-      makeButton(this, bx, by, bw, h, cols > 1 ? b.title : `${b.title}  ·  ${b.date}`, () => pick(i), { fontSize: cols > 1 ? 14 : 15 });
+      makeButton(this, bx, by, bw, h, `${i + 1}. ${cols > 1 ? b.title : `${b.title}  ·  ${b.date}`}`, () => pick(i), { fontSize: cols > 1 ? 14 : 15 });
     });
     const marks = this.add.graphics();
     const pick = (i: number) => {
@@ -74,7 +75,7 @@ export class SelectScene extends Phaser.Scene {
     const tx = x + battle.width * TILE * k + 22;
     const tw = 1226 - tx;
     layer.add(this.add.text(tx, 102, battle.title, { fontFamily: FONT, fontSize: '28px', color: INK, fontStyle: 'bold' }));
-    layer.add(this.add.text(tx, 138, battle.date, { fontFamily: FONT, fontSize: '16px', color: '#6b5d42', fontStyle: 'italic' }));
+    layer.add(this.add.text(tx, 138, `${battle.date}  ·  battle ${this.picked + 1} of ${BATTLES.length}`, { fontFamily: FONT, fontSize: '16px', color: '#6b5d42', fontStyle: 'italic' }));
     layer.add(this.add.text(tx, 170, battle.blurb, { fontFamily: FONT, fontSize: '16px', color: INK, lineSpacing: 4 }).setWordWrapWidth(tw));
 
     const start = (mode: PlayMode) => {
