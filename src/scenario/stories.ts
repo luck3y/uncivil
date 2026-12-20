@@ -1,0 +1,546 @@
+/**
+ * A quote or a short story for everyone in the gallery. The quotes of the
+ * commanders and politicians were checked against their Wikipedia articles,
+ * and so were most of the stories; doubtful ones say so ("the story goes").
+ * The ordinary people are invented, so theirs are about real people like
+ * them, or about soldiers' life, and were written from general knowledge.
+ */
+export interface Story {
+  /** In their own words, unless the note says otherwise. Without quote marks. */
+  quote?: string;
+  note: string;
+}
+
+export const STORIES: Record<string, Story> = {
+  ajsmith: {
+    note: 'In the Mexican War he briefly led the Mormon Battalion, volunteers who marched across the Southwest to California.',
+  },
+  alexander: {
+    note: 'He wrote two books about the war. The frank one was only meant for his family. He drafted it while working in Nicaragua, and it was published long after his death.',
+  },
+  anderson: {
+    note: 'He once taught artillery at West Point. One of his students was Beauregard, who later fired on him at Fort Sumter. In 1865 he went back to raise the same flag he had lowered there.',
+  },
+  aphill: {
+    note: 'He had a gift for quarrels. Longstreet put him under arrest, and then so did Jackson. One officer still called him "the most lovable of all Lee\'s generals".',
+  },
+  apstewart: {
+    note: 'He taught mathematics before the war. In his eighties he was baptized after a talk by Charles Taze Russell, the founder of the Watch Tower movement.',
+  },
+  armistead: {
+    quote: 'Goodbye; you can never know what this has cost me.',
+    note: 'Said, by some accounts, to his friend Hancock when they chose different sides. As a cadet he left West Point after breaking a plate over Jubal Early\'s head.',
+  },
+  asjohnston: {
+    quote: 'I would fight them if they were a million.',
+    note: 'Said before the attack at Shiloh. In Texas, the general whose job he was given challenged him to a duel and shot him through the hip.',
+  },
+  barry: {
+    note: 'At Bull Run his guns were overrun after he mistook advancing Confederates for his own side\'s men. It did not end his career: he later ran the artillery of McClellan\'s and Sherman\'s armies.',
+  },
+  beauregard: {
+    note: 'After the war he invented a cable-powered street railway, promoted the Louisiana Lottery, and spoke up for the right of Black men to vote.',
+  },
+  bee: {
+    quote: 'There is Jackson standing like a stone wall.',
+    note: 'He gave the war its most famous nickname, then was mortally wounded in the same battle. Nobody could ask him if he had meant it as praise.',
+  },
+  bowen: {
+    note: 'He was an architect in St. Louis before the war. A struggling neighbor named Ulysses Grant used to deliver firewood nearby. They met again at Vicksburg.',
+  },
+  bragg: {
+    quote: 'My God, Mr. Bragg, you have quarreled with every officer in the army, and now you are quarreling with yourself!',
+    note: 'Grant\'s story, which he admitted might not be true: as captain, Bragg asked for supplies, and as quartermaster, he turned himself down.',
+  },
+  breckinridge: {
+    note: 'He was the youngest vice president in American history, at 36. One historian noted that he could drink great amounts of whiskey without getting drunk.',
+  },
+  buckner: {
+    note: 'He surrendered Fort Donelson to Grant, an old friend. Twenty-five years later he was elected governor of Kentucky, in the middle of the Hatfield and McCoy feud.',
+  },
+  buell: {
+    note: 'Nicknamed "the McClellan of the West" for his caution. After Perryville he explained why he could not chase the enemy, and lost his command that same month.',
+  },
+  buford: {
+    quote: 'I sent him word I was a Captain in the United States Army and I intended to remain one!',
+    note: 'His answer when the governor of Kentucky, his home state, offered him anything he wanted.',
+  },
+  burnside: {
+    note: 'Sideburns are named after him, backwards. His first bride is said to have shouted "No siree Bob!" at the altar and run out of the church. He later had her arrested as a Confederate spy.',
+  },
+  butterfield: {
+    note: 'He is usually credited with "Taps", the bugle call still played at military funerals. Some say he only rearranged an older one.',
+  },
+  cfsmith: {
+    quote: 'No terms to the damn rebels.',
+    note: 'His advice at Fort Donelson. Grant put it more politely, as "unconditional and immediate surrender", and became famous for it.',
+  },
+  chamberlain: {
+    note: 'A professor of languages. When his college did not want him to go to war, he was given leave, supposedly to study in Europe, and joined the army instead.',
+  },
+  cheatham: {
+    quote: 'Give \'em hell, boys!',
+    note: 'Bishop Polk, riding beside him, could not say such a thing. He is said to have cried: "Give it to \'em, boys; give \'em what General Cheatham says!"',
+  },
+  cleburne: {
+    note: 'Born in Ireland, he joined the British Army after failing to get into medical school. In 1864 he proposed freeing the slaves and enlisting them. Richmond told everyone to keep quiet about it.',
+  },
+  couch: {
+    note: 'He was also a naturalist. On leave from the army he explored northern Mexico, and a bird and a toad are named after him: Couch\'s kingbird and Couch\'s spadefoot.',
+  },
+  cox: {
+    note: 'Lawyer, general, governor, cabinet secretary and university president. For fun he took hundreds of photographs through a microscope, and was elected to the Royal Microscopical Society.',
+  },
+  custer: {
+    note: 'He finished last in his class at West Point with 726 demerits, one of the worst records the academy ever saw. Two years later he was a general.',
+  },
+  dhhill: {
+    note: 'Before the war he wrote an algebra textbook full of digs at the North. One problem begins with two Indiana volunteers running away from a battle at different speeds.',
+  },
+  dodge: {
+    note: 'Lincoln called him to Washington in 1863. He expected to be in trouble for recruiting Black soldiers. Lincoln wanted to talk about railroads, and Dodge later built the Union Pacific.',
+  },
+  doubleday: {
+    note: 'Famous for inventing baseball, which he did not do. A committee gave him the credit years after he died. He did get a patent on San Francisco\'s cable cars.',
+  },
+  early: {
+    quote: 'Major, we haven\'t taken Washington, but we scared Abe Lincoln like hell.',
+    note: 'Said after his raid reached the edge of the capital in July 1864.',
+  },
+  emory: {
+    note: 'At West Point they called him "Bold Emory". He became one of the great mapmakers of the West and helped survey the border with Mexico.',
+  },
+  evans: {
+    note: 'At Bull Run he was everywhere, followed by an aide with a small barrel of his favorite whiskey strapped to his back. "Shanks" was a nickname for his skinny legs.',
+  },
+  ewell: {
+    quote: 'Now why do you suppose President Davis made me a major general anyway?',
+    note: 'He had a habit of muttering odd remarks like this in the middle of a normal conversation. He was also famous for his swearing.',
+  },
+  fitzlee: {
+    note: 'As "Fitz Lee" he signed papers "F. Lee", so he was nicknamed "Flea". In 1898 he put on a blue uniform again, as a U.S. general in the war with Spain.',
+  },
+  floyd: {
+    note: 'Afraid of being tried for treason if he was caught, he handed over his command at Fort Donelson and left by steamboat before the surrender. He had been U.S. Secretary of War.',
+  },
+  forrest: {
+    note: 'He joined the army as a private and ended as a lieutenant general. Before the war he was a slave trader, and afterward he was a leader of the first Ku Klux Klan.',
+  },
+  franklin: {
+    note: 'An engineer, he oversaw the building of the Capitol\'s new dome before the war. Later he ran the Colt gun factory.',
+  },
+  garfield: {
+    note: 'As a boy he drove the mules that pulled a canal boat. As a congressman he published his own proof of the Pythagorean theorem. Then he became president.',
+  },
+  getty: {
+    note: 'His class at West Point included Sherman and George Thomas, who became Union generals like him, and Ewell, who became a Confederate one.',
+  },
+  gibbon: {
+    quote: 'General Gibbon, and I\'m still looking for the bastards who dressed my horse in white leggings!',
+    note: 'His answer, the story goes, when old soldiers at a reunion asked who was at the door. He had made his brigade wear white leggings, and one morning found them on his horse.',
+  },
+  gordon: {
+    note: 'He was hit five times at Antietam. He fell with his face in his cap, and later said he would have drowned in his own blood but for a bullet hole in the cap that let it drain.',
+  },
+  granger: {
+    note: 'On June 19, 1865 he issued the order in Texas that all slaves were free. The day is now a national holiday, Juneteenth.',
+  },
+  grant: {
+    note: 'Broke and dying of cancer, he raced to finish his memoirs for his family. His friend Mark Twain published them and gave him 70 percent. They made a fortune.',
+  },
+  gregg: {
+    note: 'A lawyer with a passion for astronomy, botany and birds. He had his own private observatory.',
+  },
+  griffin: {
+    quote: 'His name is Griffin and it\'s just his manner of speaking.',
+    note: 'Meade, calming Grant, who had just heard Griffin storm in shouting at headquarters and wanted him arrested.',
+  },
+  hampton: {
+    note: 'He hunted black bears alone in the woods, with a pack of hounds and a knife. He was one of the richest slaveholders in the South.',
+  },
+  hancock: {
+    quote: 'They must be hard up for ammunition when they throw such shot as that.',
+    note: 'Said when a nail was pulled from his wound at Gettysburg. It had come from his own saddle.',
+  },
+  hardee: {
+    note: 'He wrote the drill manual that most officers learned from. Soldiers on both sides were trained with "Hardee\'s Tactics".',
+  },
+  hayes: {
+    quote: 'An officer fit for duty who at this crisis would abandon his post to electioneer for a seat in Congress ought to be scalped.',
+    note: 'He stayed with his men in 1864, wrote some letters to the voters, and won anyway. Later he was president.',
+  },
+  hazen: {
+    note: 'The writer Ambrose Bierce, who served under him, called him "the best hated man I ever knew". He ended up in charge of the army\'s weather forecasts.',
+  },
+  heintzelman: {
+    note: 'He was the first president of a silver mining company in Arizona. The mine became known for a massacre and a legend of buried treasure. He also used balloons to spy on the enemy.',
+  },
+  hoke: {
+    note: 'After the war he was offered the job of governor of North Carolina. He turned it down: his father had died just after losing an election for the same job.',
+  },
+  hood: {
+    quote: 'I suppose, General, they would have driven them into the river, and tried to swim out and capture the gunboats.',
+    note: 'Johnston had ordered a gentle push. He asked Hood what his Texans would have done with an order to charge.',
+  },
+  hooker: {
+    quote: 'People will think I am a highwayman or a bandit.',
+    note: 'On his nickname, "Fighting Joe". It came from a printer who left the dash out of the headline "Fighting - Joe Hooker Attacks Rebels".',
+  },
+  hovey: {
+    note: 'Orphaned at 15, he became the youngest judge on Indiana\'s supreme court at 34. So many of his recruits were young that they were called "Hovey\'s Babies".',
+  },
+  howard: {
+    note: 'Known as "the Christian general". He lost his right arm in 1862. Kearny, who had lost his left, is said to have joked that they could now buy their gloves together.',
+  },
+  hunter: {
+    note: 'In 1862 he freed the slaves in three states on his own authority. Lincoln took the order back. Jefferson Davis ordered that Hunter be executed if he was ever caught.',
+  },
+  hurlbut: {
+    note: 'Born in Charleston, he was sent back there by Lincoln in March 1861 to find out how loyal South Carolina still was. "There is positively nothing to appeal to," he reported.',
+  },
+  jackson: {
+    quote: 'Let us cross over the river, and rest under the shade of the trees.',
+    note: 'His last words. A famous story says he was always sucking lemons, but his biographer thinks he simply liked fruit.',
+  },
+  jcdavis: {
+    note: 'No relation of the Confederate president. In 1862 he shot and killed another Union general after a quarrel in a Louisville hotel. He was never convicted: the army was too short of generals.',
+  },
+  johnston: {
+    quote: 'Johnston is a great soldier, but he had an unfortunate knack of getting himself shot in nearly every engagement.',
+    note: 'Winfield Scott, joking after the war with Mexico.',
+  },
+  kearny: {
+    quote: 'Don\'t worry, men, they\'ll all be firing at me!',
+    note: 'He had lost his left arm in Mexico and charged with the reins in his teeth.',
+  },
+  kirbysmith: {
+    note: 'As a boy he loved botany, but his parents wanted a soldier. In the war he ran everything west of the Mississippi, nicknamed "Kirby Smithdom". Then he taught mathematics and collected plants.',
+  },
+  leggett: {
+    note: 'A lawyer, professor and school superintendent. After the war he was in charge of patents for the whole country, and founded a company that became part of General Electric.',
+  },
+  lewwallace: {
+    quote: 'Shiloh and its slanders! Will the world ever acquit me of them?',
+    note: 'He was blamed for arriving late at Shiloh, and it haunted him all his life. He is better remembered as the author of "Ben-Hur".',
+  },
+  logan: {
+    note: 'As head of the Union veterans, he called for flowers to be laid on soldiers\' graves every May 30. That became Memorial Day.',
+  },
+  longstreet: {
+    quote: 'Why do men fight who were born to be brothers?',
+    note: 'Said of his old friend Grant, who met him after the surrender at Appomattox with a cigar and an invitation to play cards.',
+  },
+  loring: {
+    quote: 'Give them blizzards, boys!',
+    note: 'This battle cry earned him the name "Old Blizzards". After the war he went to Egypt and became a general there.',
+  },
+  lyon: {
+    note: 'He is said to have dressed up as a farm woman to spy on an enemy camp in St. Louis. Then he surrounded it with his troops.',
+  },
+  mansfield: {
+    quote: 'You are firing on our own men!',
+    note: 'His mistake at Antietam: they were Confederates. He was mortally wounded moments later, two days after he had taken command of his corps.',
+  },
+  mcarthur: {
+    note: 'Born in Scotland, he put his men in Scottish caps. They were called the "Highland Brigade".',
+  },
+  mcclellan: {
+    quote: 'Here is a paper with which, if I cannot whip Bobby Lee, I will be willing to go home.',
+    note: 'Union soldiers had found a copy of Lee\'s plans. He still waited about 18 hours to move.',
+  },
+  mcclernand: {
+    quote: 'By God, sir, we are both relieved!',
+    note: 'His joke on being handed the order that relieved him of command. He had first cried out in shock: "I am relieved!"',
+  },
+  mccook: {
+    note: 'One of the "Fighting McCooks". His father, seven of his brothers and five of his cousins all served in the war.',
+  },
+  mcculloch: {
+    note: 'A Texas Ranger who hated uniforms. He went into battle in a black velvet suit. As a young man he followed his neighbor, Davy Crockett, to Texas.',
+  },
+  mcdowell: {
+    note: 'After the war he turned a neglected corner of San Francisco\'s army post, the Presidio, into a park with views of the Golden Gate.',
+  },
+  mclaws: {
+    note: 'Longstreet, his friend and classmate, had him court-martialed after a failed attack. The verdict was overturned. McLaws never fully forgave him.',
+  },
+  mcpherson: {
+    note: 'He asked for leave to marry his fiancée, Emily Hoffman. Sherman needed him and said no. He was killed at Atlanta, fighting the army of his old classmate Hood.',
+  },
+  meade: {
+    quote: 'More likely to destroy one\'s reputation than to add to it.',
+    note: 'What he told his wife about commanding the army. Before the war he designed lighthouses.',
+  },
+  meagher: {
+    note: 'Britain sentenced him to death for rebellion in Ireland, then shipped him to Tasmania instead. He escaped to New York and raised the Irish Brigade.',
+  },
+  opdycke: {
+    note: 'At Franklin he argued with his commander and refused to put his men out in front of the lines. So they were in just the right place to stop the Confederate breakthrough.',
+  },
+  peabody: {
+    quote: 'If I go under, it shall be in a manner that the old family shall feel proud of.',
+    note: 'From a letter to his parents before Shiloh. He sent out the patrol that found the Confederate army, was scolded for it, and died that morning.',
+  },
+  pearce: {
+    note: 'He spoke out against leaving the Union. Arkansas left anyway, and made him a general.',
+  },
+  pegram: {
+    note: 'So nearsighted that he wore gold-rimmed glasses into battle. Asked to promote him, Lee said he was too young, but that a man of 25 "is as good as he ever will be".',
+  },
+  pemberton: {
+    note: 'A Pennsylvanian who fought for the South. Two of his younger brothers fought for the North.',
+  },
+  pickett: {
+    quote: 'General Lee, I have no division.',
+    note: 'His answer, it is said, when Lee told him to rally his men after the charge. He was also known for his long, perfumed curls.',
+  },
+  pillow: {
+    note: 'In Mexico his men dug a defensive ditch and piled the earth on the wrong side. When Buckner said Grant would have loved to catch him, Grant replied that Pillow did more good commanding Confederates.',
+  },
+  polk: {
+    quote: 'No, Sir, I am buckling the sword over the gown.',
+    note: 'He was a bishop. Someone had asked if he was putting off the gown to take up the sword.',
+  },
+  pope: {
+    note: 'He told his new army to stop talking about "lines of retreat". A few weeks later, after Second Bull Run, it needed one.',
+  },
+  porter: {
+    note: 'Court-martialed after Second Bull Run for not attacking. Sixteen years later a board decided he had been right, and that he had probably saved the army.',
+  },
+  prentiss: {
+    note: 'Before the war he made rope and worked as an auctioneer. At Shiloh he held on for hours at the Hornet\'s Nest before he had to surrender.',
+  },
+  price: {
+    note: 'His soldiers called him "Old Pap". When the Confederacy fell he took some of them to Mexico rather than surrender.',
+  },
+  ramseur: {
+    quote: 'Bear this message to my precious wife: I die a Christian and hope to meet her in heaven.',
+    note: 'The day before he was shot at Cedar Creek, he had learned that he had a new baby daughter.',
+  },
+  relee: {
+    quote: 'It is well that war is so terrible, else we should grow too fond of it.',
+    note: 'Said while watching the battle of Fredericksburg. At West Point he went four years without a single demerit.',
+  },
+  reynolds: {
+    note: 'He was secretly engaged to a woman named Kate Hewitt. Her parents only learned of it after he was killed at Gettysburg.',
+  },
+  rhanderson: {
+    note: 'Nicknamed "Fighting Dick". After the war he tried growing cotton, went bankrupt, worked for a railroad, and ended as a state inspector of phosphate.',
+  },
+  rodes: {
+    note: 'He left his teaching job in Virginia when the professorship he wanted went to someone else. That was Stonewall Jackson, who later became his commander.',
+  },
+  rosecrans: {
+    note: 'An inventor: he patented a kerosene lamp and a better way to make soap. One of his experimental "safety" lamps blew up and burned him badly.',
+  },
+  ruggles: {
+    note: 'At Shiloh he lined up more than 50 cannons against the Hornet\'s Nest. It may have been the most guns anyone had ever gathered in North America.',
+  },
+  schofield: {
+    note: 'Expelled from West Point for letting his class make rude jokes, he got himself taken back. One officer who voted to keep him out was George Thomas, later his commander.',
+  },
+  schurz: {
+    quote: 'My country, right or wrong; if right, to be kept right; and if wrong, to be set right.',
+    note: 'As a young rebel in Germany he broke his old professor out of prison. Later he was a U.S. senator.',
+  },
+  sdlee: {
+    note: 'As a young captain he was one of the men who delivered the last demand to Fort Sumter. He was later the first president of what is now Mississippi State University.',
+  },
+  sedgwick: {
+    quote: 'They couldn\'t hit an elephant at this distance.',
+    note: 'Among his last words. He was teasing his men for ducking when a sharpshooter hit him.',
+  },
+  seymour: {
+    note: 'He had taught drawing at West Point. After the army he moved to Florence, Italy, and painted watercolors for the rest of his life.',
+  },
+  sheridan: {
+    note: 'He named his horse Rienzi after a skirmish in Mississippi. After the war he fought to protect Yellowstone, but also led harsh campaigns against the Plains tribes.',
+  },
+  sherman: {
+    quote: 'I will not accept if nominated and will not serve if elected.',
+    note: 'On running for president. A flat refusal like this is still called a "Shermanesque statement".',
+  },
+  sickles: {
+    note: 'He killed his wife\'s lover near the White House and was the first in America to get off by pleading temporary insanity. He gave his leg bones, lost at Gettysburg, to a museum.',
+  },
+  sigel: {
+    quote: 'I\'m going to fight mit Sigel.',
+    note: 'The proud slogan of his German-born soldiers. Some of them knew little more English than that.',
+  },
+  stanley: {
+    note: 'He won the Medal of Honor at Franklin for leading a counterattack. He lost his horse, was shot in the neck, and had to borrow another horse to ride off.',
+  },
+  starkweather: {
+    note: 'A Milwaukee lawyer, born in Cooperstown, New York. He later sat on the court-martial of the army\'s own surgeon general.',
+  },
+  steedman: {
+    note: 'A printer by trade. At Nashville, Thomas could not think why Schofield was sending Grant telegrams against him. Steedman asked him who would get his job.',
+  },
+  stevenson: {
+    note: 'He fought in the Mexican War, two Seminole wars and the Utah War, all before this one started.',
+  },
+  stuart: {
+    note: 'At West Point his friends called him "Beauty", because he was not one. One officer said he was the only man he ever saw who was improved by a beard.',
+  },
+  sturgis: {
+    quote: 'I don\'t care for John Pope one pinch of owl dung.',
+    note: 'Said when he was told that his men had to wait, because the trains were needed to supply Pope\'s army.',
+  },
+  sumner: {
+    note: 'He was the oldest man to lead an army corps in the war, and so loud they called him "Bull". Legend says a musket ball once bounced off his head.',
+  },
+  thomas: {
+    note: 'A Virginian who stayed with the Union. His family turned his picture to the wall, destroyed his letters and never spoke to him again.',
+  },
+  tilghman: {
+    note: 'He got down from his horse at Champion Hill to help aim a cannon, and was killed beside it. His son was serving on his staff.',
+  },
+  toombs: {
+    quote: 'You will wantonly strike a hornet\'s nest which extends from mountain to ocean, and legions now quiet will swarm out and sting us to death.',
+    note: 'His warning to Jefferson Davis not to fire on Fort Sumter. Davis did not listen.',
+  },
+  totten: {
+    quote: 'Forward that caisson, G-d d--n you, sir!',
+    note: 'A typical order from a man famous for his swearing. Some soldiers were said to walk half a mile just to listen to him for five minutes.',
+  },
+  tyler: {
+    note: 'He had better luck with railroads than with battles. In his seventies he founded a town in Alabama and named it after his daughter-in-law, Annie: Anniston.',
+  },
+  upton: {
+    note: 'At West Point he fought a duel with swords over an insult about him and the Black students at his old college. By 25 he had commanded infantry, cavalry and artillery.',
+  },
+  wadsworth: {
+    note: 'One of the richest landowners in New York, with no military training at all. He volunteered at 53 because he thought it was his duty.',
+  },
+  warren: {
+    note: 'Sheridan removed him in the hour of victory at Five Forks. He spent years asking for an inquiry. It cleared him, but he had died a few months before.',
+  },
+  webster: {
+    note: 'An engineer, he was chief of staff to both Grant and Sherman. At Shiloh he gathered the cannons that held the last line at the river.',
+  },
+  weightman: {
+    note: 'He was thrown out of West Point for planning a duel. Years later in Santa Fe, a famous explorer drew a pistol on him in a quarrel, and Weightman killed him with a knife.',
+  },
+  wfsmith: {
+    note: 'Known to his friends as "Baldy". He was praised as a hero in one campaign and blamed for failure in the next, more than once.',
+  },
+  wheeler: {
+    quote: 'Let\'s go, boys! We\'ve got the damn Yankees on the run again!',
+    note: 'What he is said to have shouted in Cuba in 1898. He was a U.S. general by then, and they were Spaniards.',
+  },
+  whlwallace: {
+    note: 'His wife came to surprise him on the morning of Shiloh. He was shot that day, and died three days later in her arms. "We meet in heaven," he told her.',
+  },
+  wilder: {
+    note: 'When the army was slow to give his men fast-firing rifles, he arranged bank loans so that they could buy their own. With those and long hatchets, they became the "Lightning Brigade".',
+  },
+  wilson: {
+    note: 'His cavalry captured Jefferson Davis in 1865. He served in China at 63, and went to a king\'s coronation in London for President Theodore Roosevelt.',
+  },
+  woodt: {
+    note: 'At Chickamauga he obeyed an order he knew was odd, and moved his men out of the line just as the enemy attacked. The gap lost the battle.',
+  },
+  wright: {
+    note: 'He politely invited Lincoln to watch the fighting at Fort Stevens, and was horrified when he said yes. Lincoln came under fire. Wright later helped finish the Washington Monument.',
+  },
+  lincoln: {
+    note: 'The only president with a patent, for lifting boats over shallow water. He grew his beard because an 11-year-old girl, Grace Bedell, wrote to say it would suit him.',
+  },
+  seward: {
+    note: 'He bought Alaska from Russia in 1867 for 7.2 million dollars. People who thought it was worthless called it "Seward\'s Folly".',
+  },
+  stanton: {
+    note: 'As a lawyer he once snubbed a lanky colleague from Illinois and shut him out of a big case. Years later that man, Abraham Lincoln, made him Secretary of War.',
+  },
+  chase: {
+    note: 'He was in charge of the new paper money, and put his own face on the one dollar bill. He wanted to be president.',
+  },
+  welles: {
+    note: 'A newspaperman with a huge beard and little experience of ships. Lincoln called him "Neptune". He built one of the largest navies in the world, and kept a sharp-tongued diary.',
+  },
+  ajohnson: {
+    note: 'He never went to school. He was bound to a tailor as a boy, and learned by listening to people who came to the shop to read to the workers.',
+  },
+  stevens: {
+    quote: 'I believe I told you he would not steal a red-hot stove. I will now take that back.',
+    note: 'Lincoln had asked if Simon Cameron was a thief. "I don\'t think he would steal a red-hot stove," he had said. Cameron wanted an apology.',
+  },
+  douglass: {
+    quote: 'I would unite with anybody to do right and with nobody to do wrong.',
+    note: 'He was the most photographed American of his century, and never smiled for the camera, so that no one could make a caricature of him.',
+  },
+  jeffdavis: {
+    note: 'As a cadet he was arrested over the West Point eggnog riot of 1826. In 1865 he was caught with a black shawl over his head, and cartoonists drew him in a dress.',
+  },
+  stephens: {
+    note: 'He was so thin that he often weighed under 100 pounds. In 1861 he said plainly that the Confederacy was built on slavery. After the war he denied that it had been the cause.',
+  },
+  benjamin: {
+    note: 'He escaped to England with almost nothing, started again as a lawyer in his fifties, and rose to the top of that profession too.',
+  },
+  seddon: {
+    note: 'He was Secretary of War longer than any other Confederate, and there were several. After the war he spent months in prison, and then went back to his farm.',
+  },
+  mallory: {
+    note: 'He knew the South could never build as many ships as the North, so he bet on iron ones. The first was made from a burned Union ship, the Merrimack.',
+  },
+  memminger: {
+    note: 'An orphan from Germany, he was raised by a future governor of South Carolina. He hated paper money, but had to print so much that it became almost worthless.',
+  },
+  reagan: {
+    note: 'His post office made a profit, which is rare for any post office, even in peacetime. He started it by hiring men away from the U.S. Post Office.',
+  },
+  vance: {
+    note: 'He was making a speech for staying in the Union, with his hand in the air, when the news came that war had begun. He used to say that when the hand came down, he was for the South.',
+  },
+  u_private: {
+    note: 'Soldiers lived on a hard cracker called hardtack. It was so tough, and so often full of bugs, that they called it "tooth dullers" and "worm castles".',
+  },
+  u_sergeant: {
+    quote: 'Boys, I only did my duty; the old flag never touched the ground!',
+    note: 'Sergeant William Carney of the 54th Massachusetts, who carried its flag back from Fort Wagner with several wounds. He received the Medal of Honor.',
+  },
+  drummer: {
+    note: 'Johnny Clem ran away to join the army at about nine. He became a sergeant at twelve, stayed in uniform, and retired as a general in 1915.',
+  },
+  gunner: {
+    note: 'The men of a gun crew were known by numbers, each with one job. If one was hit, the next man took over his job as well as his own.',
+  },
+  c_private: {
+    note: 'A favorite Southern song was about eating peanuts, "Goober Peas". In it a general hears what he thinks is enemy rifle fire. It is the Georgia militia, cracking peanuts.',
+  },
+  veteran: {
+    note: 'Between battles, enemies traded. Confederates had tobacco and Union men had coffee, so they sent both across the rivers in little toy boats.',
+  },
+  boy: {
+    note: 'An old story says boys wrote the number 18 on a slip of paper and put it in their shoe. Then they could swear to the recruiter that they were "over 18".',
+  },
+  c_sergeant: {
+    note: 'At Fredericksburg, a Confederate sergeant named Richard Kirkland is said to have climbed over the stone wall to bring water to wounded Union soldiers. The shooting stopped for him.',
+  },
+  nurse: {
+    note: 'At Antietam a bullet went through Clara Barton\'s sleeve and killed the man she was caring for. She said she never mended the hole. Later she founded the American Red Cross.',
+  },
+  surgeon: {
+    note: 'The idea that soldiers bit on a bullet during surgery is mostly a myth. Nearly all big operations were done with chloroform or ether.',
+  },
+  chaplain: {
+    note: 'At Gettysburg, Father William Corby climbed on a rock and blessed the whole Irish Brigade before it went into the fight. His statue stands there now.',
+  },
+  telegrapher: {
+    note: 'One teenage telegraph operator during the war lost more than one job because he did experiments at work. His name was Thomas Edison.',
+  },
+  reporter: {
+    quote: 'If I killed them all, there would be news from Hell before breakfast.',
+    note: 'General Sherman on reporters, or so the story goes. He once had one court-martialed.',
+  },
+  farmer: {
+    note: 'Wilmer McLean\'s farm was in the first battle of Bull Run, so he moved somewhere quieter: Appomattox Court House. Lee surrendered to Grant in his parlor.',
+  },
+  freedwoman: {
+    note: 'Susie King Taylor learned to read in secret schools while enslaved. At 14 she was teaching others in a Union camp, and she later wrote a book about her war.',
+  },
+  freedman: {
+    note: 'In 1862 Robert Smalls, an enslaved pilot, put on the captain\'s hat and sailed a Confederate ship out of Charleston, past all the forts, to freedom. Later he was elected to Congress.',
+  },
+};

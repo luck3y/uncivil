@@ -2,6 +2,7 @@
 
 import type { Character, Side } from '../engine/types';
 import { BATTLES, TUTORIAL } from './index';
+import { STORIES, type Story } from './stories';
 
 /** By character id. Anyone new in a battle needs an entry here to get a Wikipedia button in the gallery. */
 const LIVES: Record<string, [page: string, years: string]> = {
@@ -187,6 +188,8 @@ export interface Person {
   wikipedia: string | null;
   /** What to say about them. For a commander, their battles in date order and their place in each. */
   about: string[];
+  /** A quote or an anecdote. */
+  story: Story | null;
 }
 
 const surname = (name: string) => name.split(' ').at(-1) ?? name;
@@ -200,7 +203,7 @@ export function everyone(): Person[] {
     for (const ch of battle.characters) {
       if (ch.side === 'neutral') continue;
       const life = LIVES[ch.id];
-      const p = people.get(ch.id) ?? { character: ch, tab: ch.side, years: life?.[1] ?? '', wikipedia: life ? link(life[0]) : null, about: [] };
+      const p = people.get(ch.id) ?? { character: ch, tab: ch.side, years: life?.[1] ?? '', wikipedia: life ? link(life[0]) : null, about: [], story: STORIES[ch.id] ?? null };
       // some battles use a shorter name than others
       if (ch.name.length > p.character.name.length) p.character = ch;
       p.about.push(`${battle.title}: ${ch.title}`);
@@ -210,7 +213,7 @@ export function everyone(): Person[] {
   const commanders = [...people.values()].sort((a, b) => surname(a.character.name).localeCompare(surname(b.character.name)) || a.character.name.localeCompare(b.character.name));
   return [
     ...commanders,
-    ...POLITICIANS.map(([id, name, side, page, years, about]): Person => ({ character: { id, name, title: '', side }, tab: 'politicians', years, wikipedia: link(page), about })),
-    ...ORDINARY.map(([id, name, side, about]): Person => ({ character: { id, name, title: '', side }, tab: 'people', years: '', wikipedia: null, about: [about] })),
+    ...POLITICIANS.map(([id, name, side, page, years, about]): Person => ({ character: { id, name, title: '', side }, tab: 'politicians', years, wikipedia: link(page), about, story: STORIES[id] ?? null })),
+    ...ORDINARY.map(([id, name, side, about]): Person => ({ character: { id, name, title: '', side }, tab: 'people', years: '', wikipedia: null, about: [about], story: STORIES[id] ?? null })),
   ];
 }

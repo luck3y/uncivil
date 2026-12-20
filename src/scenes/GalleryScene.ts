@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { everyone, type Person, type Tab } from '../scenario/people';
+import type { Story } from '../scenario/stories';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { openPage } from '../ui/newspaper';
@@ -124,6 +125,21 @@ export class GalleryScene extends Phaser.Scene {
     this.detail = null;
   }
 
+  /** Something they said, or a story about them, in the space between their picture and the buttons. */
+  private addStory(layer: Phaser.GameObjects.Container, story: Story, x: number, y: number, w: number, bottom: number) {
+    const texts = [story.quote ? `“${story.quote}”` : '', story.note].map((s, i) =>
+      this.add.text(x, y + 14, s, { ...lettering(19), color: i === 0 ? INK : FAINT, lineSpacing: 2 }).setWordWrapWidth(w),
+    );
+    const [quote, note] = texts;
+    for (const size of [23, 22, 21, 20, 19, 18]) {
+      texts.forEach((t) => t.setFontSize(size));
+      if (story.quote) note.setY(quote.y + quote.height + 8);
+      if (note.y + note.height <= bottom) break;
+    }
+    if (!story.quote) note.setColor(INK);
+    layer.add([this.add.rectangle(x, y, w, 2, 0x8b7d5a).setOrigin(0), ...texts]);
+  }
+
   /** Everyone on this tab in turn, round and round. */
   private turnDetail(by: number) {
     const all = this.shown();
@@ -141,9 +157,9 @@ export class GalleryScene extends Phaser.Scene {
     const ch = p.character;
     const layer = (this.detail = this.add.container(0, 0).setDepth(50).setName(ch.id));
     const w = 820;
-    const h = 470;
+    const h = 560;
     const x = (GAME_W - w) / 2;
-    const y = 112;
+    const y = 80;
     const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
     shade.on('pointerdown', () => this.closeDetail());
     const paper = this.add.zone(x, y, w, h).setOrigin(0).setInteractive();
@@ -172,6 +188,7 @@ export class GalleryScene extends Phaser.Scene {
     }
 
     const by = y + h - 72;
+    if (p.story) this.addStory(layer, p.story, x + 34, Math.max(y + 312, ty + 6), w - 68, by - 14);
     layer.add([
       makeButton(this, x + 30, by, 120, 48, 'Previous', () => this.turnDetail(-1)),
       makeButton(this, x + 162, by, 120, 48, 'Next', () => this.turnDetail(1)),
