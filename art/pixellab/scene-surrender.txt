@@ -1,0 +1,9 @@
+Scene: the surrender at Appomattox Court House
+==============================================
+
+Made with PixelLab. 344x192 pixels. Walls, mantel and floor are transparent; build_scenes.py paints the room.
+April 9, 1865, in Wilmer McLean's parlor. Indoors, spring.
+
+Robert E. Lee, white-bearded and in a clean gray uniform with a sword, sits on the left. Ulysses S. Grant, brown-bearded
+and in a muddy dark blue coat, writes at a table on the right. Four Union officers in dark blue stand behind him; they are
+nobody by name. A brick fireplace, oil lamps, framed pictures and wooden chairs.

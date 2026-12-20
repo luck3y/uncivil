@@ -153,6 +153,78 @@ def defeat():
     return pic
 
 
+def surrender():
+    """The McLean parlor: papered walls, a white mantel, a window with spring light, a board floor and a rug."""
+    floor = 131
+    box = lambda x0, y0, x1, y1: (XX >= x0) & (XX < x1) & (YY >= y0) & (YY < y1)
+    wall = [rgb(c) for c in ('#8f7a52', '#a38c60', '#b59d6f', '#c4ad7f')]
+    # brighter near the window, darker in the corners
+    light = 1 - np.hypot((XX - 225) / 260, (YY - 45) / 150)
+    tone = np.clip(light * 3.4 + BAYER[YY % 4, XX % 4] - .2, 0, 3).astype(int)
+    pic = np.array(wall, np.uint8)[tone]
+    paper = (XX % 12 == 0) | ((XX % 12 == 6) & (YY % 10 == 4)) | ((np.abs(XX % 12 - 6) == 1) & (YY % 10 == 5))
+    pic[paper] = (pic[paper] * .9).astype(np.uint8)
+    # the chimney stands out from the wall
+    breast = box(92, 0, 178, floor)
+    pic[breast] = np.clip(pic[breast] * 1.07, 0, 255).astype(np.uint8)
+    pic[box(178, 0, 183, floor)] = (pic[box(178, 0, 183, floor)] * .8).astype(np.uint8)
+    # baseboard
+    for y, c in ((121, '#5a3f28'), (122, '#7a5636'), (124, '#6a4a2e'), (130, '#3a281a')):
+        pic[box(0, y, W, floor)] = rgb(c)
+    # the white mantel and its brick hearth
+    pic[box(88, 43, 181, 48)] = rgb('#e6dcc4')
+    pic[box(94, 48, 177, floor)] = rgb('#d9cdb2')
+    pic[box(94, 48, 177, 51)] = rgb('#b3a688')
+    pic[box(96, 53, 175, 65)] = rgb('#e3d8be')
+    pic[box(172, 66, 177, floor)] = rgb('#bfb294')
+    # the window, with a thin curtain on each side
+    pic[box(209, 4, 255, 84)] = rgb('#3a281a')
+    pic[box(210, 5, 254, 83)] = rgb('#e6dcc4')
+    pane = box(213, 8, 251, 79)
+    sky = bands(['#bfdcea', '#d3e6e6', '#e9efdb', '#f3efd0'], 8, 66)
+    pic[pane] = sky[pane]
+    far = pane & (YY >= 60 - 3 * np.sin(XX / 5))
+    pic[far] = rgb('#9fb684')
+    pic[pane & (YY >= 69 - 2 * np.sin(XX / 7 + 1))] = rgb('#7f9c62')
+    for x in (231, 232):
+        pic[box(x, 8, x + 1, 79)] = rgb('#d0c4a6')
+    for y in (30, 43, 44, 61):
+        pic[box(213, y, 251, y + 1)] = rgb('#d0c4a6')
+    pic[box(207, 83, 257, 86)] = rgb('#d9cdb2')
+    pic[box(207, 86, 257, 87)] = rgb('#6a5638')
+    for side in (-1, 1):
+        edge = 232 + side * (13 + np.maximum(0, (30 - np.abs(YY - 45)) / 6))
+        curtain = box(206, 3, 258, 90) & ((XX - edge) * side > 0)
+        pic[curtain] = rgb('#a8463c')
+        pic[curtain & (XX % 4 == 1)] = rgb('#86322d')
+        pic[curtain & (XX % 4 == 3)] = rgb('#bd5c4c')
+    pic[box(204, 1, 260, 3)] = rgb('#5a3f28')
+    # boards running toward the back wall
+    ground = YY >= floor
+    u = (XX - 172) / (YY - 70 + 1e-6) * 9
+    board = np.floor(u).astype(int)
+    shades = np.array([rgb(c) for c in ('#7d5232', '#8a5c39', '#744a2c')], np.uint8)
+    pic[ground] = shades[(board * 7) % 3][ground]
+    pic[ground & (u - board < .13)] = rgb('#4f311d')
+    pic[ground & (YY < floor + 2)] = rgb('#4f311d')
+    # the rug
+    d = np.hypot((XX - 172) / 112, (YY - 168) / 25)
+    for size, c in ((1, '#4a1f22'), (.97, '#b98a4a'), (.91, '#6e2a2c'), (.78, '#c9a25c'), (.75, '#31415f'), (.58, '#c9a25c'), (.55, '#7d3233')):
+        pic[ground & (d < size)] = rgb(c)
+    turn = np.arctan2((YY - 168) / 25, (XX - 172) / 112)
+    pic[ground & (d > .8) & (d < .89) & (np.sin(turn * 26) > .55)] = rgb('#c9a25c')
+    pic[ground & (d > .61) & (d < .72) & (np.sin(turn * 18) > .6)] = rgb('#8fa0b8')
+    pic[ground & (d < .5) & ((XX + 2 * YY) % 16 < 2)] = rgb('#95463f')
+    pic[ground & (d < .5) & ((XX - 2 * YY) % 16 < 2)] = rgb('#95463f')
+    # daylight falling across the floor
+    slant = XX + (YY - floor) * 1.1
+    beam = ground & (slant > 206) & (slant < 246) & (np.abs(slant - 226) > 1)
+    pic[beam] = np.clip(pic[beam] * 1.22 + [10, 8, 0], 0, 255).astype(np.uint8)
+    # the hearth in front of the fire
+    pic[box(118, 130, 181, 138)] = rgb('#a05a44')
+    return pic
+
+
 def shadows(pic, scene, rows):
     """Darker ground just under the figures, so that they stand on it."""
     solid = np.array(scene)[..., 3] > 0
@@ -165,10 +237,10 @@ def shadows(pic, scene, rows):
 
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else 'src/assets/scenes'
-    for name, paint in (('union-victory', union_victory), ('confederate-victory', confederate_victory), ('defeat', defeat)):
+    for name, paint in (('union-victory', union_victory), ('confederate-victory', confederate_victory), ('defeat', defeat), ('surrender', surrender)):
         scene = Image.open(f'art/pixellab/scene-{name}.png').convert('RGBA')
         pic = paint()
-        if name == 'confederate-victory':
+        if name in ('confederate-victory', 'surrender'):
             shadows(pic, scene, ((1, 1), (2, 1), (3, .6), (4, .4)))
         result = Image.fromarray(pic).convert('RGBA')
         result.alpha_composite(scene)
