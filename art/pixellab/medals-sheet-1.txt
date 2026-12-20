@@ -1,0 +1,22 @@
+Medals, sheet 1: Fort Sumter to Chattanooga
+===========================================
+
+Made with PixelLab. 256x256 pixels, transparent background, 16 medals in 4 rows of 4. The columns are 64 pixels wide, but
+the rows are not exactly 64 tall, so find each medal by its outline and not by a grid. All are gold with a ribbon.
+
+Row 1: Fort Sumter (round, sea fort with a flag; blue, white and red ribbon)
+       First Bull Run (five-pointed star, stone wall; red and gray)
+       Wilson's Creek (cross, oak tree; green and white)
+       Fort Donelson (eight-pointed star, snowflake; blue and white)
+Row 2: Shiloh (shield, log church; red, white and blue)
+       Gaines's Mill (six-pointed star, mill wheel in water; gray-green)
+       Second Bull Run (round, railroad track; purple and white)
+       Antietam (five-pointed star, stone bridge; gray-blue)
+Row 3: Perryville (cross, water drop; blue and white)
+       Fredericksburg (eight-pointed star, bridge on boats; gray and red)
+       Stones River (shield, crossed cannons; red and blue)
+       Chancellorsville (six-pointed star, crescent moon over trees; purple, white and green)
+Row 4: Champion Hill (round, hill with a tree; green and white)
+       Gettysburg (five-pointed star, trees behind a low wall; blue, white and red)
+       Chickamauga (cross, boulder; gray and white)
+       Chattanooga (eight-pointed star, mountain above clouds; gray-blue and white)
