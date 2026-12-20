@@ -1,6 +1,6 @@
 // Paints a battle map from 32x32 pixel tiles cut out of sheets made with PixelLab (see
-// art/pixellab). What the sheets lack is drawn here in their colors: brick walls, fords,
-// shores and diagonal creeks.
+// art/pixellab). What the sheets lack is drawn here in their colors: fords, shores and
+// diagonal creeks.
 
 import * as Phaser from 'phaser';
 import { terrainAt } from '../engine/rules';
@@ -9,6 +9,10 @@ import { MAP_X, MAP_Y, TILE } from './theme';
 
 const SHEET = 'map-tiles';
 const SHEET_URL = new URL('../assets/tiles/terrain.png', import.meta.url).href;
+/** Fort Sumter, 5 by 4 tiles. It sticks out above and below them. To its right is a piece of brick wall for a single tile. */
+const FORT = 'fort-sumter';
+const FORT_URL = new URL('../assets/tiles/fort-sumter.png', import.meta.url).href;
+const FORT_SIZE = { w: 160, h: 145, above: 5 };
 
 /** Size of a tile in the sheet, and tiles in a row of it. */
 const S = 32;
@@ -54,6 +58,7 @@ const DIAGONALS = [[1, -1], [1, 1], [-1, 1], [-1, -1]] as const;
 /** Call from the first scene's preload(). */
 export function loadMapTiles(scene: Phaser.Scene) {
   if (!scene.textures.exists(SHEET)) scene.load.image(SHEET, SHEET_URL);
+  if (!scene.textures.exists(FORT)) scene.load.image(FORT, FORT_URL);
 }
 
 /** Deterministic pseudo-random number in [0,1) for a tile, so decoration is stable. */
@@ -132,6 +137,10 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
     for (const quarters of [1, 0]) tile(pieces[5]!, x, y, quarters);
   };
 
+  const { fortSumter } = state.scenario;
+  const brick = fortSumter && scene.textures.exists(FORT) ? (scene.textures.get(FORT).getSourceImage() as HTMLImageElement) : null;
+  const inFort = (x: number, y: number) => !!fortSumter && x >= fortSumter.x && x < fortSumter.x + 5 && y >= fortSumter.y && y < fortSumter.y + 4;
+
   // 1. Grass, or snow
   const snow = state.scenario.snow === true;
   const set = snow ? SNOW_SET : SUMMER_SET;
@@ -141,7 +150,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
 
   // 2. Wide water, with a sandy shore
   each((t, x, y) => {
-    if (t !== 'water') return;
+    if (t !== 'water' && !(brick && inFort(x, y))) return;
     px(x, y, 0, 0, T, T, WATER);
     for (let i = 0; i < 4; i++) px(x, y, Math.floor(hash(x, y, i + 20) * 12), 2 + i * 4, 2 + Math.floor(hash(x, y, i + 30) * 3), 1, i % 2 ? WATER_LIGHT : WATER_DARK);
   });
@@ -237,7 +246,6 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
 
   // 6. Everything that stands on the ground
   const woods = snow ? SNOW_WOODS : WOODS[season(state.scenario.date)];
-  const brick = /wall/i.test(terrainNames?.fort ?? '');
   each((t, x, y) => {
     switch (t) {
       case 'woods':
@@ -270,8 +278,9 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         const same = (dx: number, dy: number) => at(x + dx, y + dy) === 'fort';
         const beside = same(-1, 0) || same(1, 0);
         const above = same(0, -1) || same(0, 1);
-        if (brick) paintWall((a, b, w, h, color) => px(x, y, a, b, w, h, color));
-        else {
+        if (brick) {
+          if (!inFort(x, y)) g.drawImage(brick, FORT_SIZE.w, 0, S, S, x * size, y * size, size, size);
+        } else {
           if (above) tile(set.trench, x, y, 1);
           if (beside) tile(set.trench, x, y);
           if (!above && !beside) tile(set.shortTrench, x, y, 0, 1.1);
@@ -289,6 +298,10 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         break;
     }
   });
+  if (brick && fortSumter) {
+    const { w, h, above } = FORT_SIZE;
+    g.drawImage(brick, 0, 0, w, h, fortSumter.x * size, fortSumter.y * size - above * ZOOM, w * ZOOM, h * ZOOM);
+  }
 }
 
 /** What the trees look like, from the month in a battle's date. */
@@ -296,17 +309,6 @@ function season(date: string): keyof typeof WOODS {
   if (/^(nov|dec|jan|feb|mar)/i.test(date)) return 'winter';
   if (/^oct/i.test(date)) return 'autumn';
   return /^sep/i.test(date) ? 'early' : 'summer';
-}
-
-type Rect = (a: number, b: number, w: number, h: number, color: string) => void;
-
-function paintWall(r: Rect) {
-  r(0, 0, T, T, '#b5725a');
-  for (let i = 0; i < 4; i++) {
-    r(0, i * 4, T, 1, '#d99c7c');
-    r(0, i * 4 + 3, T, 1, '#7a4a3c');
-    for (const k of [2, 10]) r(k + (i % 2) * 4, i * 4, 1, 3, '#7a4a3c');
-  }
 }
 
 /** Where the painted map goes on the screen. */

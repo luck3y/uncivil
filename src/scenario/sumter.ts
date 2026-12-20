@@ -43,6 +43,7 @@ export const SUMTER: Scenario = {
     '.f..wwww......fwwwwwww',
     'f..fwwww..f..f..wwwwww',
   ],
+  fortSumter: { x: 9, y: 5 },
   labels: [
     { text: 'Charleston', x: 1, y: 1, area: [[0, 0, 2, 2, 't']] },
     { text: 'Fort Moultrie', x: 15.2, y: 3.4, area: [[13, 3, 13, 3]] },

@@ -168,6 +168,8 @@ export interface Scenario {
   height: number;
   /** One string per row; see the legend in the scenario file. */
   map: string[];
+  /** The top left tile of Fort Sumter, which has a picture of its own, 5 by 4 tiles. */
+  fortSumter?: Point;
   /** Named places drawn as labels on the map, at (x, y). */
   labels: MapLabel[];
   units: UnitSpec[];

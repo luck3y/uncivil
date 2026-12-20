@@ -1,0 +1,10 @@
+Fort Sumter, as used by the game
+================================
+
+Made with PixelLab. Cut from art/pixellab/fort-sumter.png by build_fort.py. 192x145 pixels.
+
+Left, 160x145:         the whole fort, 5 by 4 map tiles of 32x32. The towers stick out 5 pixels above them,
+                       and the south wall and its rocks hang 12 pixels below.
+Top right, 32x32:      one piece of brick wall, for Fort Moultrie, Fort Johnson and Cummings Point.
+
+Used only on the Fort Sumter tutorial map.

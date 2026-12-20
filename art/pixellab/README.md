@@ -77,5 +77,8 @@ Memminger, Reagan, Vance.
 artillery sergeant; Confederate private, veteran, boy soldier, sergeant; nurse, surgeon, chaplain, telegraph operator;
 newspaper reporter, farmer, freedwoman, freedman.
 
+`fort-sumter.png` is the whole fort for the tutorial map. `build_fort.py` shortens it to 5 by 4 map tiles and saves it as
+`src/assets/tiles/fort-sumter.png`.
+
 `build_terrain.py` cuts the map tiles in `src/assets/tiles/terrain.png` out of the ground, water, terrain, works and snow sheets and mends
 their edges. It needs Python with Pillow.
