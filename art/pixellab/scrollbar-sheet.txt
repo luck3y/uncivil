@@ -1,0 +1,12 @@
+Scrollbar pieces
+================
+
+Made with PixelLab. 256x256 pixels, transparent background, 16 pieces in a 4x4 grid of 64x64 cells. Walnut wood and brass.
+
+Row 1: up arrow button with a brass rim; up arrow button pressed (darker, no rim); down arrow button; down arrow pressed.
+Row 2: top end of a vertical groove; middle of the groove (repeats); bottom end of the groove; a small round brass knob.
+Row 3: top end of a wooden slider block with a brass cap; the same top end again (meant to be a plain middle);
+       middle with three brass grip bands; bottom end with a brass cap.
+Row 4: left end of a horizontal groove; middle (repeats); right end; a small square brass slider handle.
+
+build_scrollbar.py cuts the scrollbar out of rows 1 to 3. The knob and row 4 are not used yet.
