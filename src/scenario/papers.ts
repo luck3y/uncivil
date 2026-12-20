@@ -98,6 +98,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'shiloh-confederate', caption: "A Union battery is driven back on the real battle's first morning. Wood engraving, 1862." },
     },
   },
+  'second-bull-run-1862': {
+    place: 'Manassas, Virginia',
+    wikipedia: wiki('Second_Battle_of_Bull_Run'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'POPE CATCHES JACKSON!',
+        deck: 'The Second Bull Run makes good the first.',
+        text: "For three days Stonewall Jackson lay behind the bank of an old railroad and could not be moved. Now he has been. Our men went up that bank with the bayonet, again and again, and at last stayed on top of it.\n\nGeneral Longstreet came to help him and found that there was nobody left to help. General Pope was laughed at when he said that he only saw the backs of his enemies. He is seeing them today.",
+      },
+      confederate: {
+        headline: 'LEE CRUSHES POPE!',
+        deck: 'Another victory on the old field at Manassas.',
+        text: "The Yankees ought to stay away from Bull Run. For two days General Jackson held a railroad bank against their whole army, at the end with stones. Then General Longstreet's twenty-five thousand men rolled over their left like a wave.\n\nIn June the enemy was in front of Richmond. Tonight he is running for the forts of Washington, and General Pope is looking for somebody to blame.",
+      },
+    },
+    history: {
+      headline: "LONGSTREET'S HAMMER",
+      deck: 'Pope attacks the wrong enemy and is struck from the side.',
+      text: "Pope was sure that Jackson wanted to escape, and attacked him piece by piece for two days. He did not believe the reports that Longstreet had come. On August 30, Porter's attack broke down at the Deep Cut, and then 25,000 Confederates struck the Union left, where hardly anybody was.\n\nA stand on Chinn Ridge and Henry Hill saved the army, which marched away over the Stone Bridge at night. Pope was sent to Minnesota. Four days later, Lee crossed into Maryland.",
+      losses: 'Killed, wounded and missing: Union about 14,000, Confederate about 7,300.',
+    },
+    pictures: {
+      union: { file: 'secondbullrun-union', caption: 'General John Pope. Photograph, about 1862.' },
+      confederate: { file: 'secondbullrun-confederate', caption: 'General Stonewall Jackson. Photograph, 1862.' },
+    },
+  },
   'antietam-1862': {
     place: 'Sharpsburg, Maryland',
     wikipedia: wiki('Battle_of_Antietam'),

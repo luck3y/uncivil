@@ -76,6 +76,49 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 12, y: 13 }, next: { event: 'johnston_falls', leader: 'Beauregard', at: { x: 3, y: 13 } } }),
   ],
 
+  'second-bull-run-1862': [
+    army('Army of Virginia', 'Pope', '', [
+      corps('I Corps', 'Sigel', 'u_milroy u_sigelguns', [
+        div('1st Division', 'Schenck', 'u_stahel u_mclean'),
+        div('2nd Division', 'von Steinwehr', 'u_koltes'),
+        div('3rd Division', 'Schurz', 'u_schimmel u_krzyz'),
+      ]),
+      corps('III Corps', 'McDowell', 'u_buford', [
+        div('1st Division', 'Hatch', 'u_sullivan u_doubleday u_patrick u_gibbon'),
+        div('2nd Division', 'Ricketts', 'u_duryee u_tower u_stiles'),
+        div('Pennsylvania Reserves', 'Reynolds', 'u_meade u_seymour u_hardin'),
+      ]),
+      corps('III Corps, Army of the Potomac', 'Heintzelman', '', [
+        div('1st Division', 'Kearny', 'u_robinson u_birney u_poe'),
+        div('2nd Division', 'Hooker', 'u_grover u_ntaylor u_carr'),
+      ]),
+      corps('V Corps, Army of the Potomac', 'Porter', '', [
+        div('1st Division', 'Butterfield', 'u_roberts u_weeks'),
+        div('2nd Division', 'Sykes', 'u_buchanan u_chapman u_warren'),
+      ]),
+      corps('IX Corps', 'Reno', '', [
+        div('1st Division', 'Stevens', 'u_leasure'),
+        div('2nd Division', 'Reno', 'u_nagle u_ferrero'),
+      ]),
+      corps('Reserve Corps', 'Sturgis', 'u_piatt'),
+    ], { at: { x: 14, y: 5 } }),
+    army('Army of Northern Virginia', 'R. E. Lee', '', [
+      corps('Left Wing', 'Jackson', 'c_crutchfield', [
+        div("Jackson's Division", 'Starke', 'c_baylor c_bjohnson c_ataliaferro c_starke'),
+        div("Ewell's Division", 'Lawton', 'c_lawton c_trimble c_early c_forno'),
+        div('Light Division', 'A. P. Hill', 'c_branch c_pender c_thomas c_gregg c_archer c_field'),
+      ]),
+      corps('Right Wing', 'Longstreet', 'c_walton c_sdlee', [
+        div("R. H. Anderson's Division", 'R. H. Anderson', 'c_armistead c_mahone c_wright'),
+        div("D. R. Jones's Division", 'D. R. Jones', 'c_benning c_gtanderson c_drayton'),
+        div("Wilcox's Division", 'Wilcox', 'c_wilcox'),
+        div("Hood's Division", 'Hood', 'c_wofford c_law c_evans'),
+        div("Kemper's Division", 'Kemper', 'c_corse c_jenkins c_hunton'),
+      ]),
+      corps('Cavalry', 'Stuart', 'c_fitzlee c_pelham'),
+    ], { at: 'away', next: { event: 'longstreet_arrives', leader: 'R. E. Lee', at: { x: 3, y: 10 } } }),
+  ],
+
   'antietam-1862': [
     army('Army of the Potomac', 'McClellan', '', [
       corps('I Corps', 'Hooker', '', [

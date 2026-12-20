@@ -12,6 +12,7 @@ import { CHICKAMAUGA } from './chickamauga';
 import { FIVE_FORKS } from './fiveforks';
 import { FREDERICKSBURG } from './fredericksburg';
 import { GETTYSBURG } from './gettysburg';
+import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
 import { SUMTER } from './sumter';
 import { WILDERNESS } from './wilderness';
@@ -19,7 +20,7 @@ import { WILDERNESS } from './wilderness';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, ANTIETAM, FREDERICKSBURG, CHANCELLORSVILLE, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, SHILOH, SECOND_BULL_RUN, ANTIETAM, FREDERICKSBURG, CHANCELLORSVILLE, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -40,11 +41,17 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
     confederate:
       'Nine months later, the war in the West is going badly. Forts Henry and Donelson are lost, and so is Nashville. Johnston has gathered every man he can at Corinth, to destroy Grant before Buell can reach him.',
   },
+  [SECOND_BULL_RUN.id]: {
+    union:
+      "In the East, McClellan's great march on Richmond has failed. Lincoln has found another general in the West: John Pope, who says that he has only ever seen the backs of his enemies. Now he is looking for one. Stonewall Jackson has marched fifty miles around his army in two days, eaten or burned all of its supplies at Manassas, and disappeared.",
+    confederate:
+      "In the East, Robert E. Lee has taken command and driven McClellan from the gates of Richmond in seven days. Now a second army is coming from the north, under John Pope, whom Lee calls a man who must be suppressed. He has cut his own army in two to do it. Jackson is behind Pope already, and Longstreet is a day's march away.",
+  },
   [ANTIETAM.id]: {
     union:
-      "In the East, McClellan's march on Richmond has failed, and the army has been beaten again at Bull Run. Now Lee has crossed the Potomac into Maryland. But a lost copy of his orders has been found wrapped around three cigars, and for once the Union knows where he is.",
+      "McClellan has taken over what is left of Pope's army, and the soldiers cheered when he came back. Two weeks after Bull Run, Lee has crossed the Potomac into Maryland. But a lost copy of his orders has been found wrapped around three cigars, and for once the Union knows where he is.",
     confederate:
-      'In the East, Lee has driven McClellan from the gates of Richmond and won again at Bull Run. Now he has taken the war into Maryland. A victory on Northern soil might bring Britain and France to your side. But the army is tired, hungry and scattered, and McClellan is moving faster than he should.',
+      'Lee has not stopped to rest. Two weeks after Bull Run, he has taken the war into Maryland. A victory on Northern soil might bring Britain and France to your side. But the army is tired, hungry and scattered, and McClellan is moving faster than he should.',
   },
   [FREDERICKSBURG.id]: {
     union:

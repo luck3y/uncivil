@@ -309,11 +309,11 @@ export const ANTIETAM: Scenario = {
 
   edge: {
     union: {
-      text: "Your win at Shiloh brings fresh recruits east: Phelps's brigade joins Hooker's attack.",
+      text: "Your win at Bull Run brings in fresh recruits: Phelps's brigade joins Hooker's attack.",
       unit: { id: 'u_phelps', side: 'union', type: 'infantry', name: '1st Brigade (Phelps)', leader: 'Col. Walter Phelps', x: 9, y: 0 },
     },
     confederate: {
-      text: "Your win at Shiloh lets Richmond spare more men: Garnett's brigade stands with Longstreet south of town.",
+      text: "Your win at Bull Run lets Richmond spare more men: Garnett's brigade stands with Longstreet south of town.",
       unit: { id: 'c_garnett', side: 'confederate', type: 'infantry', name: "Garnett's Brigade", leader: 'Brig. Gen. Richard Garnett', x: 10, y: 11, hp: 78, order: { kind: 'hold', radius: 2 } },
     },
   },
