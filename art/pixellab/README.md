@@ -56,5 +56,8 @@ A. P. Hill, Breckinridge, Cleburne, Gordon; Pickett, Ewell, Buckner, Forrest.
 
 `title-lettering.png` has the game's name four times: cream, gold, worn cream, and blue and red.
 
+`portraits-3-sheet.png` has 16 more: Howard, Wright, Warren, McPherson; Logan, Custer, McClernand, Garfield;
+Polk, Early, Pemberton, McCulloch; Joseph E. Johnston, Pillow, Price, Stuart.
+
 `build_terrain.py` cuts the map tiles in `src/assets/tiles/terrain.png` out of the ground, water, terrain, works and snow sheets and mends
 their edges. It needs Python with Pillow.
