@@ -1,0 +1,28 @@
+Battle effects used by the game
+===============================
+
+Made with PixelLab. The same picture as art/pixellab/effects-sheet.png. Cells of 64x64 pixels, shown by src/ui/effects.ts.
+
+Row 1, musket volley, pointing right
+  1,1  small orange and yellow muzzle flashes
+  2,1  small white smoke puffs, the flashes nearly gone
+  3,1  bank of gray-white smoke
+  4,1  thin gray wisps
+
+Row 2, cannon, pointing right
+  1,2  large orange and yellow muzzle blast
+  2,2  smaller flame on the left with gray smoke
+  3,2  big billowing gray smoke cloud
+  4,2  the cloud breaking up
+
+Row 3, shell explosion
+  1,3  small white-hot burst
+  2,3  large orange fireball with flying dirt
+  3,3  dark brown smoke with clods of earth
+  4,3  thin dark smoke
+
+Row 4, single effects
+  1,4  spurt of brown dirt, for a musket ball striking the ground
+  2,4  low tan dust cloud, for horses
+  3,4  white and blue splash, for fords and rivers
+  4,4  crossed sabers with a spark

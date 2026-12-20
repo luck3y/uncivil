@@ -11,7 +11,7 @@ screen, or watch the computer play itself.
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
 period accounts. The music and sound effects are synthesized live, so there are no audio files. The soldiers, portraits and screens are drawn in code. The newspapers use period pictures from Wikimedia Commons. The **Gallery** shows everyone with a portrait, with a quote or a short story; most come from Wikipedia, and doubtful ones say so.
 
-The map tiles, the soldiers and the portraits of the main commanders were generated with [PixelLab](https://www.pixellab.ai/). Details: [tiles](src/assets/tiles/CREDITS.md), [soldiers](src/assets/units/CREDITS.md), [portraits](src/assets/portraits/CREDITS.md). The pixel lettering is the free font VT323; see [fonts](src/assets/fonts/CREDITS.md).
+The map tiles, the soldiers and the portraits of the main commanders were generated with [PixelLab](https://www.pixellab.ai/). Details: [tiles](src/assets/tiles/CREDITS.md), [soldiers](src/assets/units/CREDITS.md), [portraits](src/assets/portraits/CREDITS.md), [battle effects](src/assets/effects/CREDITS.md). The pixel lettering is the free font VT323; see [fonts](src/assets/fonts/CREDITS.md).
 
 ## Running it
 

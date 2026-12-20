@@ -35,6 +35,7 @@ import { campaignEdge, getCampaign, nextBattle, recordBattle, type BattleRecord 
 import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
+import { hasEffects, playEffect } from '../ui/effects';
 import { makeMedal, makeStar } from '../ui/medal';
 import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeGhostUnit, makeUnitCounter, tileX, tileY } from '../ui/draw';
@@ -575,6 +576,8 @@ export class BattleScene extends Phaser.Scene {
     if (outcome.attack && targetPos) {
       await this.animateAttack(attacker, targetPos, outcome.attack.damage, outcome.attack.counter, shooter, defender);
       if (outcome.attack.defenderDestroyed || outcome.attack.attackerDestroyed) sfx.play((s, t) => s.destroyed(t));
+      if (outcome.attack.defenderDestroyed) playEffect(this, 'wreck', centerX(targetPos.x), centerY(targetPos.y));
+      if (outcome.attack.attackerDestroyed) playEffect(this, 'wreck', centerX(attacker.x), centerY(attacker.y));
     }
     if (action.then === 'capture') {
       sfx.play((s, t) => (outcome.captured ? s.captured(t) : s.capturing(t)));
@@ -1119,14 +1122,35 @@ export class BattleScene extends Phaser.Scene {
     }
     v.setDepth(10);
     for (const p of path) {
+      if (unit) this.kickUp(unit.type, p, v.x, v.y);
       await this.tween({ targets: v, x: centerX(p.x), y: centerY(p.y), duration: MOVE_MS, ease: 'Linear' });
     }
     v.setDepth(0);
   }
 
+  /** Water at a ford, or dust behind horses. `x` and `y` are where the unit is coming from. */
+  private kickUp(type: UnitType, to: Point, x: number, y: number) {
+    if (terrainAt(this.state, to.x, to.y) === 'ford') playEffect(this, 'splash', centerX(to.x), centerY(to.y) + 8, { scale: 0.8, depth: 11 });
+    else if (type !== 'infantry' && !this.state.scenario.snow) playEffect(this, 'dust', x, y + 12, { scale: type === 'cavalry' ? 0.55 : 0.4, flip: centerX(to.x) < x, depth: 9, grow: 1.3 });
+  }
+
+  /** The flash and smoke of one side's fire, and where it strikes. */
+  private showFire(type: UnitType, from: Point, to: Point) {
+    const [ax, ay, bx, by] = [centerX(from.x), centerY(from.y), centerX(to.x), centerY(to.y)];
+    const angle = Math.atan2(by - ay, bx - ax);
+    const ahead = (d: number): [number, number] => [ax + Math.cos(angle) * d, ay + Math.sin(angle) * d];
+    if (type === 'cavalry') return playEffect(this, 'sabers', (ax + bx) / 2, (ay + by) / 2, { grow: 1.25 });
+    playEffect(this, type === 'artillery' ? 'cannon' : 'volley', ...ahead(type === 'artillery' ? 38 : 30), { angle, scale: type === 'artillery' ? 1 : 0.85 });
+    if (type === 'artillery' && UNIT_STATS.artillery.indirect) return; // its shell makes its own mark
+    const wet = ['ford', 'river', 'water'].includes(terrainAt(this.state, to.x, to.y));
+    this.time.delayedCall(90, () => playEffect(this, wet ? 'splash' : 'dirt', bx, by + 8, { scale: 0.9 }));
+  }
+
   private async animateAttack(from: Point, to: Point, damage: number, counter: number, attacker: Shooter, defender: Shooter) {
     const indirect = UNIT_STATS[attacker.type].indirect;
     const g = this.add.graphics().setDepth(40);
+    const art = hasEffects(this);
+    this.showFire(attacker.type, from, to);
     if (indirect) {
       // shell arc
       sfx.play((s, t) => s.cannon(t, SHELL_MS / 1000));
@@ -1146,21 +1170,25 @@ export class BattleScene extends Phaser.Scene {
       });
       ball.destroy();
       sfx.play((s, t) => s.explosion(t));
+      playEffect(this, 'explosion', ex, ey);
     } else {
       sfx.play((s, t) => s.strike(t, attacker.type, attacker.power));
-      g.lineStyle(3, 0xfff1b0, 0.9).lineBetween(centerX(from.x), centerY(from.y), centerX(to.x), centerY(to.y));
+      if (!art) g.lineStyle(3, 0xfff1b0, 0.9).lineBetween(centerX(from.x), centerY(from.y), centerX(to.x), centerY(to.y));
       await this.wait(120);
     }
-    // smoke puff on the target
-    const puff = this.add.circle(centerX(to.x), centerY(to.y), 10, 0xdddddd, 0.85).setDepth(42);
-    void this.tween({ targets: puff, radius: 26, alpha: 0, duration: 500 }).then(() => puff.destroy());
+    if (!art) {
+      // a plain smoke puff on the target
+      const puff = this.add.circle(centerX(to.x), centerY(to.y), 10, 0xdddddd, 0.85).setDepth(42);
+      void this.tween({ targets: puff, radius: 26, alpha: 0, duration: 500 }).then(() => puff.destroy());
+    }
     this.popText(centerX(to.x), centerY(to.y) - 12, `-${damage}%`, '#ff6b5a');
     this.cameras.main.shake(120, 0.003);
     await this.wait(300);
     if (counter > 0) {
       sfx.play((s, t) => s.strike(t, defender.type, defender.power));
       g.clear();
-      g.lineStyle(3, 0xfff1b0, 0.9).lineBetween(centerX(to.x), centerY(to.y), centerX(from.x), centerY(from.y));
+      this.showFire(defender.type, to, from);
+      if (!art) g.lineStyle(3, 0xfff1b0, 0.9).lineBetween(centerX(to.x), centerY(to.y), centerX(from.x), centerY(from.y));
       this.popText(centerX(from.x), centerY(from.y) - 12, `-${counter}%`, '#ff6b5a');
       await this.wait(300);
     }

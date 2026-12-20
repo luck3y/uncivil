@@ -7,6 +7,7 @@ import { addAudioControls } from '../ui/musicToggle';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import type { Unit, UnitType, Side } from '../engine/types';
 import { makeUnitCounter } from '../ui/draw';
+import { loadEffects } from '../ui/effects';
 import { loadSoldiers } from '../ui/figures';
 import { loadPortraits } from '../ui/portraits';
 import { loadMapTiles } from '../ui/mapart';
@@ -25,6 +26,7 @@ export class TitleScene extends Phaser.Scene {
   preload() {
     loadMapTiles(this);
     loadSoldiers(this);
+    loadEffects(this);
     loadPortraits(this);
     loadBackdrop(this);
     loadInterface(this);
