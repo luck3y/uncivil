@@ -218,6 +218,29 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 4, y: 11 } }),
   ],
 
+  'perryville-1862': [
+    army('Army of the Ohio', 'Buell', '', [
+      corps('I Corps', 'A. McCook', '', [
+        div("Rousseau's Division", 'Rousseau', 'u_starkweather u_harris u_lytle u_bush u_loomis'),
+        div("Jackson's Division", 'J. Jackson', 'u_terrill u_webster u_parsons u_harrisbat'),
+      ]),
+      corps('III Corps', 'Gilbert', 'u_gay', [
+        div("Sheridan's Division", 'Sheridan', 'u_dmccook u_greusel u_laiboldt u_hescock'),
+        div("Mitchell's Division", 'Mitchell', 'u_gooding u_carlin u_pinney'),
+        div("Schoepf's Division", 'Schoepf', 'u_steedman u_fry'),
+      ], { at: 'away' }),
+    ], { at: 'away' }),
+    army('Army of the Mississippi', 'Bragg', '', [
+      corps('Right Wing', 'Polk', 'c_wharton', [
+        div("Cheatham's Division", 'Cheatham', 'c_maney c_donelson c_stewart c_turner c_carnes'),
+      ], { at: { x: 19, y: 3 } }),
+      corps('Left Wing', 'Hardee', 'c_wheeler', [
+        div("Anderson's Division", 'P. Anderson', 'c_jones c_brown c_adams c_powel c_lumsden c_slocomb'),
+        div("Buckner's Division", 'Buckner', 'c_johnson c_cleburne c_wood c_liddell'),
+      ], { at: 'away' }),
+    ], { at: { x: 20, y: 10 } }),
+  ],
+
   'fredericksburg-1862': [
     army('Army of the Potomac', 'Burnside', 'u_hunt', [
       corps('II Corps', 'Couch', 'u_hazard', [

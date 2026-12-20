@@ -15,6 +15,7 @@ import { FORT_DONELSON } from './fortdonelson';
 import { FREDERICKSBURG } from './fredericksburg';
 import { GAINES_MILL } from './gainesmill';
 import { GETTYSBURG } from './gettysburg';
+import { PERRYVILLE } from './perryville';
 import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
 import { SUMTER } from './sumter';
@@ -24,7 +25,7 @@ import { WILDERNESS } from './wilderness';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, FREDERICKSBURG, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -75,9 +76,15 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
     confederate:
       'Lee has not stopped to rest. Two weeks after Bull Run, he has taken the war into Maryland. A victory on Northern soil might bring Britain and France to your side. But the army is tired, hungry and scattered, and McClellan is moving faster than he should.',
   },
+  [PERRYVILLE.id]: {
+    union:
+      "In the West, Braxton Bragg has marched an army into Kentucky, to bring the state into the Confederacy. Don Carlos Buell has followed him for five hundred miles, so slowly that Washington has already fired him once, and taken it back. There has been no rain since the summer. Both armies are looking for water.",
+    confederate:
+      "In the West, Braxton Bragg has marched an army all the way into Kentucky. He has brought fifteen thousand extra rifles for the Kentuckians who would come running to join him. They have mostly come to look. Now Buell's army is close behind, and Bragg has spread his own men over half the state to look for it.",
+  },
   [FREDERICKSBURG.id]: {
     union:
-      "After Antietam, Lincoln promised freedom to the slaves of the rebel states, from New Year's Day. He has also lost patience with McClellan, and given the army to Ambrose Burnside, who told him twice that he was not the man for it. Burnside marched quickly to the Rappahannock. Then he waited seventeen days for his bridges, and Lee used every one of them.",
+      "Back in the East, Lincoln has used the victory at Antietam to promise freedom to the slaves of the rebel states, from New Year's Day. He has also lost patience with McClellan, and given the army to Ambrose Burnside, who told him twice that he was not the man for it. Burnside marched quickly to the Rappahannock. Then he waited seventeen days for his bridges, and Lee used every one of them.",
     confederate:
       "Lee's army has rested since Antietam, and it is bigger than it ever was. Lincoln has promised to free the slaves on New Year's Day, and has sent a new general to win him a battle first. Burnside is coming straight at you over the Rappahannock, and Lee can hardly believe his luck: he has had weeks to choose the hills on which to wait.",
   },

@@ -233,6 +233,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'antietam-confederate', caption: 'Lincoln visits McClellan at Antietam, two weeks after the battle. Photograph by Alexander Gardner.' },
     },
   },
+  'perryville-1862': {
+    place: 'Perryville, Kentucky',
+    wikipedia: wiki('Battle_of_Perryville'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'KENTUCKY STAYS IN THE UNION!',
+        deck: "McCook's corps holds the crossroads against Bragg's whole army.",
+        text: "Bragg came to Kentucky to bring it home with him. He is going home without it. On Wednesday afternoon he threw everything he had at General McCook, who was driven back a mile, and would not be driven any farther.\n\nGeneral Buell was having dinner at the time, and is said to be astonished. He has been told that he won.",
+      },
+      confederate: {
+        headline: 'BRAGG CRUSHES A WHOLE CORPS!',
+        deck: "Maney's Tennesseans storm the Open Knob and take the guns.",
+        text: "Up the knob, through the corn and over the next ridge went Cheatham's men, and they did not stop before they held the crossroads. General McCook's corps has no road left to run away on.\n\nGeneral Polk, who is also a bishop, took part in some of the language. The rest of the Union army stood two miles away and listened to the birds.",
+      },
+    },
+    history: {
+      headline: 'THE BATTLE NOBODY HEARD',
+      deck: 'Bragg won the afternoon, and lost Kentucky.',
+      text: "Sixteen thousand Confederates drove McCook's corps back a mile in five hours. Hills and wind swallowed the noise, and Buell did not know about it until four o'clock. Most of his 55,000 men never fired a shot.\n\nThat night Bragg found out how many they were, and marched away, all the way back to Tennessee. Kentucky stayed in the Union for good. Buell followed so slowly that Lincoln replaced him.",
+      losses: 'Killed, wounded and missing: Union about 4,300, Confederate about 3,400.',
+    },
+    pictures: {
+      union: { file: 'perryville-union', caption: "Starkweather's brigade at Perryville. Old print." },
+      confederate: { file: 'perryville-confederate', caption: 'General Benjamin Cheatham. Wartime photograph.' },
+    },
+  },
   'fredericksburg-1862': {
     place: 'Fredericksburg, Virginia',
     wikipedia: wiki('Battle_of_Fredericksburg'),

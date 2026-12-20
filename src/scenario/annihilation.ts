@@ -22,6 +22,7 @@ const HANDICAP: Record<string, Partial<Record<Side, number>>> = {
   'champion-hill-1863': { union: 0.97 },
   'gaines-mill-1862': { union: 0.96 },
   'second-bull-run-1862': { union: 0.91 },
+  'perryville-1862': { union: 0.91 },
   'fredericksburg-1862': { confederate: 0.97 },
   'atlanta-1864': { union: 0.91 },
   'cedar-creek-1864': { union: 0.89 },
