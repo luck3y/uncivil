@@ -12,3 +12,6 @@ medal (first row only) for a battle not won yet.
 
 honors.png: 256x64 pixels, four 64x64 frames from medals-sheet-2.png: the Union campaign medal (eagle, dark blue ribbon),
 the Confederate campaign medal (crossed sabers and laurel, gray and red ribbon), the laurel wreath and the open medal box.
+
+stars.png: 92x92 pixels. Top row gold stars, bottom row gray (not earned), each 46, 26 and 20 pixels wide side by side,
+from the gold and gray stars on medals-sheet-2.png. The two smaller sizes are shrunk copies.

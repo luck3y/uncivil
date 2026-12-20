@@ -3,7 +3,8 @@
 Run from the project folder: python art/pixellab/build_medals.py
 Needs Pillow and NumPy. Writes src/assets/medals/medals.png: one column for each battle in order,
 with bronze, silver and gold in rows, and the gray medal for a battle not won yet in the last column,
-and src/assets/medals/honors.png: the Union and Confederate campaign medals, the laurel wreath and the medal box.
+and src/assets/medals/honors.png: the Union and Confederate campaign medals, the laurel wreath and the medal box,
+and src/assets/medals/stars.png: the gold and gray stars at 46, 26 and 20 pixels.
 """
 import colorsys
 
@@ -11,6 +12,7 @@ import numpy as np
 from PIL import Image
 
 CELL_W, CELL_H = 44, 64
+STAR_SIZES = (46, 26, 20)
 SILVER = ['#14161c', '#4a525e', '#8b95a2', '#c6ced6', '#ffffff']
 BRONZE = ['#1c0d06', '#5a2c14', '#a05a2c', '#d08a50', '#f6cfa0']
 
@@ -72,3 +74,14 @@ if __name__ == '__main__':
         h, w = piece.shape[:2]
         honors.paste(Image.fromarray(piece), (i * 64 + (64 - w) // 2, (64 - h) // 2))
     honors.save('src/assets/medals/honors.png', optimize=True)
+    # stars: gold on the top row, gray below, in three sizes side by side
+    stars = Image.new('RGBA', (46 + 26 + 20, 46 * 2))
+    for row, k in enumerate((11, 12)):
+        star, x = Image.fromarray(second[k]), 0
+        for size in STAR_SIZES:
+            small = star if size == star.width else star.resize((size, size), Image.LANCZOS)
+            a = np.array(small)
+            a[..., 3] = np.where(a[..., 3] > 110, 255, 0)
+            stars.paste(Image.fromarray(a), (x, row * 46))
+            x += size
+    stars.save('src/assets/medals/stars.png', optimize=True)

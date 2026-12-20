@@ -654,7 +654,7 @@ export class BattleScene extends Phaser.Scene {
       if (i >= win.stars) continue;
       const star = makeStar(this, true, at, y + 32, 4).setScale(0);
       layer.add(star);
-      this.tweens.add({ targets: star, scale: 4, delay: 450 + i * 350, duration: 250, ease: 'Back.Out', onStart: () => sfx.play((s, t) => s.beep(t)) });
+      this.tweens.add({ targets: star, scale: 1, delay: 450 + i * 350, duration: 250, ease: 'Back.Out', onStart: () => sfx.play((s, t) => s.beep(t)) });
     }
     const goals = goalsFor(this.battleId, side, this.annihilation);
     const next = goals?.[win.stars - 1];

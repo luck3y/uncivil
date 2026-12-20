@@ -16,6 +16,7 @@ const WREATH = 2;
 const BOX = 3;
 
 export function loadMedals(scene: Phaser.Scene) {
+  loadStars(scene);
   if (!scene.textures.exists(KEY)) scene.load.spritesheet(KEY, SHEET, FRAME);
   if (!scene.textures.exists('honors')) scene.load.spritesheet('honors', HONORS, { frameWidth: 64, frameHeight: 64 });
 }
@@ -50,30 +51,37 @@ export function makeMedal(scene: Phaser.Scene, battle: string, stars: number, x:
     .setVisible(loaded);
 }
 
-const STAR = '.....#.....|.....#.....|....###....|....###....|###########|.#########.|..#######..|...#####...|..#######..|..###.###..|.##.....##.';
+/** Gold and gray stars, from the medal sheets. Each row has them 46, 26 and 20 pixels wide, side by side. */
+const STARS = new URL('../assets/medals/stars.png', import.meta.url).href;
+const STAR_SIZES = [46, 26, 20];
 
-/** A single star, earned or still to earn, centred on (x, y). */
-export function makeStar(scene: Phaser.Scene, earned: boolean, x: number, y: number, scale: number): Phaser.GameObjects.Image {
-  const key = earned ? 'star-on' : 'star-off';
-  if (!scene.textures.exists(key)) {
-    const texture = scene.textures.createCanvas(key, 13, 13)!;
-    const g = texture.getContext();
-    const rows = STAR.split('|');
-    const at = (x: number, y: number) => rows[y]?.[x] === '#';
-    for (let y = -1; y < 12; y++)
-      for (let x = -1; x < 12; x++) {
-        const on = at(x, y);
-        if (!on && !at(x - 1, y) && !at(x + 1, y) && !at(x, y - 1) && !at(x, y + 1)) continue;
-        g.fillStyle = !on ? (earned ? '#5a3604' : '#8b7d5a') : !earned ? '#d8caa4' : x + y < 10 ? '#ffe680' : '#f0b92c';
-        g.fillRect(x + 1, y + 1, 1, 1);
-      }
-    texture.refresh();
+export function loadStars(scene: Phaser.Scene) {
+  if (!scene.textures.exists('stars')) scene.load.image('stars', STARS);
+}
+
+/** The star picture for a size of about 13 * scale pixels. */
+function starFrame(scene: Phaser.Scene, earned: boolean, scale: number): string {
+  const size = scale >= 3 ? 46 : scale >= 2 ? 26 : 20;
+  const name = `${earned ? 'on' : 'off'}-${size}`;
+  const texture = scene.textures.get('stars');
+  if (!texture.has(name)) {
+    const x = STAR_SIZES.slice(0, STAR_SIZES.indexOf(size)).reduce((a, b) => a + b, 0);
+    texture.add(name, 0, x, earned ? 0 : 46, size, size);
     texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
   }
-  return scene.add.image(Math.round(x), Math.round(y), key).setScale(scale);
+  return name;
+}
+
+/** A single star, earned or still to earn, centred on (x, y), about 13 * scale pixels across. */
+export function makeStar(scene: Phaser.Scene, earned: boolean, x: number, y: number, scale: number): Phaser.GameObjects.Image {
+  const loaded = scene.textures.exists('stars');
+  return scene.add.image(Math.round(x), Math.round(y), 'stars', loaded ? starFrame(scene, earned, scale) : undefined)
+    .setAlpha(earned ? 1 : 0.5) // so that a star still to earn is not taken for silver
+    .setVisible(loaded);
 }
 
 /** A row of three stars, `earned` of them bright, centred on (x, y). */
 export function makeStars(scene: Phaser.Scene, earned: number, x: number, y: number, scale: number): Phaser.GameObjects.Image[] {
-  return [0, 1, 2].map((i) => makeStar(scene, i < earned, x + (i - 1) * 14 * scale, y, scale));
+  const step = scale >= 3 ? 50 : scale >= 2 ? 30 : 23;
+  return [0, 1, 2].map((i) => makeStar(scene, i < earned, x + (i - 1) * step, y, scale));
 }
