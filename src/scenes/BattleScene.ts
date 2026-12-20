@@ -40,6 +40,7 @@ import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, mak
 import { loadPictures, showNewspaper } from '../ui/newspaper';
 import { makePortrait } from '../ui/portraits';
 import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, setDialogVoice } from '../ui/settings';
+import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, whereabouts, type Marker, type Place } from '../ui/whereabouts';
 import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeButton, panel, type Button } from '../ui/widgets';
 
@@ -126,7 +127,10 @@ export class BattleScene extends Phaser.Scene {
   /** The dialog now showing is story, which the Skip dialog option leaves out. */
   private telling = false;
   private voiceLabel: Phaser.GameObjects.Text | null = null;
-  private speakerPulse: Phaser.Tweens.Tween | null = null;
+  /** Flashing highlights on the map for the current line. */
+  private linePulses: Phaser.Tweens.Tween[] = [];
+  /** The last tile of every unit that has been on the map. */
+  private lastSeen = new Map<string, Point>();
   /** Auto dialog: time the current line has been up, and the bar under the box that shows it. */
   private lineMs = 0;
   private lineTimer: { g: Phaser.GameObjects.Graphics; x: number; y: number; w: number } | null = null;
@@ -165,7 +169,8 @@ export class BattleScene extends Phaser.Scene {
     this.dialogLine = null;
     this.telling = false;
     this.voiceLabel = null;
-    this.speakerPulse = null;
+    this.linePulses = [];
+    this.lastSeen = new Map();
     this.lineTimer = null;
   }
 
@@ -811,6 +816,7 @@ export class BattleScene extends Phaser.Scene {
       const v = makeUnitCounter(this, u, u.side === this.state.active);
       this.unitLayer.add(v);
       this.views.set(u.id, v);
+      this.lastSeen.set(u.id, { x: u.x, y: u.y });
     }
     this.drawArrivals();
     this.flags.clear();
@@ -1226,9 +1232,10 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private showNextLine() {
+    const before = this.dialogLine;
     const line = this.dialogQueue.shift();
-    this.speakerPulse?.stop();
-    this.speakerPulse = null;
+    for (const t of this.linePulses) t.stop();
+    this.linePulses = [];
     this.dialogLayer.removeAll(true);
     this.dialogLine = line ?? null;
     this.voiceLabel = null;
@@ -1248,8 +1255,23 @@ export class BattleScene extends Phaser.Scene {
     const w = mapW - 24;
     const h = 150;
     const x = MAP_X + 12;
-    const units = this.state.units.filter((u) => ch.units?.includes(u.id));
-    const spots: Point[] = this.note ? [...units, this.note.move.step] : units; // keep the end of the route in view too
+    const own = this.state.units.filter((u) => ch.units?.includes(u.id));
+    const about = { speaker: own, listener: [] as Unit[], markers: [] as Marker[], places: [] as Place[] };
+    if (!this.note) {
+      const hearer = listenerOf(line, before, this.dialogQueue[0], (id) => this.characterOf(id));
+      const me = whereabouts(this.state, ch, this.lastSeen, line.from);
+      about.speaker = me.units;
+      if (ch.side !== 'neutral' && me.spot) about.markers.push({ ch, spot: me.spot, speaking: true });
+      if (hearer) {
+        // someone they were just talking to is still where they were
+        const you = whereabouts(this.state, hearer, this.lastSeen, before?.speaker === hearer.id ? before.from : this.dialogQueue[0]?.speaker === hearer.id ? this.dialogQueue[0].from : undefined);
+        about.listener = you.units.filter((u) => !me.units.includes(u));
+        if (you.spot) about.markers.push({ ch: hearer, spot: you.spot, speaking: false });
+      }
+      about.places = placesIn(this.state, line);
+    }
+    // keep the end of a note's route in view too
+    const spots: Point[] = this.note ? [...own, this.note.move.step] : [...about.speaker, ...about.listener, ...about.places, ...about.places, ...about.markers.map((m) => m.spot)];
     // at the bottom of the map, unless that hides more of what is being talked about than the top would
     const top = MAP_Y + 12;
     const bar = 14; // room for the auto dialog timer underneath
@@ -1263,7 +1285,7 @@ export class BattleScene extends Phaser.Scene {
       if (!this.optionsOpen()) this.advanceDialog(); // otherwise the click just closes the options
     });
     this.dialogLayer.add(blocker);
-    this.highlightSpeaker(units);
+    this.pointOut(about, { y, h: h + bar });
     this.dialogLayer.add(panel(this, x, y, w, h));
     if (ch.side !== 'neutral') {
       this.dialogLayer.add(this.add.rectangle(x + 6, y + 6, 6, h - 12, SIDE_COLORS[ch.side].main).setOrigin(0));
@@ -1303,18 +1325,23 @@ export class BattleScene extends Phaser.Scene {
     return { id: own?.id ?? unit.id, name: unit.name, title, side: unit.side, units: [unit.id] };
   }
 
-  /** A slow pulse around the units led by whoever is speaking. Outline only: a tint makes Union blue look grey. */
-  private highlightSpeaker(units: Unit[]) {
-    if (!units.length) return;
-    const g = this.add.graphics();
-    for (const u of units) {
-      const x = tileX(u.x);
-      const y = tileY(u.y);
-      g.lineStyle(7, 0x2b2419, 0.9).strokeRoundedRect(x - 1, y - 1, TILE + 2, TILE + 2, 7);
-      g.lineStyle(4, 0xffd84a, 1).strokeRoundedRect(x - 1, y - 1, TILE + 2, TILE + 2, 7);
+  /** Point out on the map who is speaking (gold), who is listening (white) and the places they mean (orange). */
+  private pointOut(scene: { speaker: Unit[]; listener: Unit[]; markers: Marker[]; places: Place[] }, box: { y: number; h: number }) {
+    const { speaker, listener, markers, places } = scene;
+    if (places.length) {
+      const rings = drawPlaces(this, places);
+      this.dialogLayer.add(rings);
+      // a few quick flashes, then it stays lit
+      this.linePulses.push(this.tweens.add({ targets: rings, alpha: { from: 1, to: 0.1 }, duration: 260, yoyo: true, repeat: 4, ease: 'Sine.InOut' }));
     }
-    this.dialogLayer.add(g);
-    this.speakerPulse = this.tweens.add({ targets: g, alpha: 0.25, duration: 750, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+    if (speaker.length || listener.length) {
+      const g = this.add.graphics();
+      drawUnitOutlines(g, listener, false);
+      drawUnitOutlines(g, speaker, true);
+      this.dialogLayer.add(g);
+      this.linePulses.push(this.tweens.add({ targets: g, alpha: 0.25, duration: 750, yoyo: true, repeat: -1, ease: 'Sine.InOut' }));
+    }
+    if (markers.length) this.dialogLayer.add(drawMarkers(this, this.state, markers, box));
   }
 
   /** Each character keeps one voice; irrational steps keep neighbours in the cast apart. */

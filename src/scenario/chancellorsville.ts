@@ -57,10 +57,10 @@ export const CHANCELLORSVILLE: Scenario = {
     { text: 'Wilderness Church', x: 4, y: 5 },
     { text: "Dowdall's Tavern", x: 6, y: 7 },
     { text: 'Talley farm', x: 3, y: 7 },
-    { text: 'Chancellorsville', x: 15, y: 6 },
+    { text: 'Chancellorsville', aka: ['Chancellor house', 'the crossroads'], x: 15, y: 6 },
     { text: 'Fairview', x: 12, y: 7 },
     { text: 'Hazel Grove', x: 10.5, y: 10 },
-    { text: 'Catharine Furnace', x: 9, y: 12 },
+    { text: 'Catharine Furnace', aka: ['the old furnace'], x: 9, y: 12 },
     { text: 'Orange Plank Road', x: 19, y: 9 },
     { text: 'Orange Turnpike', x: 9, y: 6 },
     { text: 'to Fredericksburg', x: 20, y: 6 },
@@ -158,7 +158,7 @@ export const CHANCELLORSVILLE: Scenario = {
   ],
 
   characters: [
-    { id: 'hooker', name: 'Joseph Hooker', title: 'Maj. Gen., Army of the Potomac', side: 'union' },
+    { id: 'hooker', name: 'Joseph Hooker', title: 'Maj. Gen., Army of the Potomac', side: 'union', at: { x: 16, y: 5 } },
     { id: 'howard', name: 'Oliver O. Howard', title: 'Maj. Gen., Eleventh Corps', side: 'union', units: ['u_vongilsa', 'u_mclean', 'u_buschbeck', 'u_barlow'] },
     { id: 'schurz', name: 'Carl Schurz', title: 'Maj. Gen., division commander', side: 'union', units: ['u_schimmel', 'u_krzy', 'u_dilger'] },
     { id: 'sickles', name: 'Daniel Sickles', title: 'Maj. Gen., Third Corps', side: 'union', units: ['u_ward', 'u_hayman', 'u_graham', 'u_franklin', 'u_carr', 'u_mott', 'u_randolph'] },
@@ -210,8 +210,8 @@ export const CHANCELLORSVILLE: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
         { speaker: 'sickles', text: 'There are wagons and guns going past the old furnace, miles of them. They are heading south. I say Lee is running!' },
-        { speaker: 'hooker', text: 'General Howard, look to your right. He may be trying to get around you.' },
-        { speaker: 'howard', text: 'I am taking measures to resist an attack from the west.' },
+        { speaker: 'hooker', text: 'General Howard, look to your right. He may be trying to get around you.', to: 'howard', places: ['Wilderness Church'] },
+        { speaker: 'howard', text: 'I am taking measures to resist an attack from the west.', places: ['Wilderness Church'] },
         { speaker: 'narrator', text: 'The measures were two guns and about a thousand men facing the right way.' },
       ],
     },
@@ -220,7 +220,7 @@ export const CHANCELLORSVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'schurz', text: 'My pickets keep seeing rebels in the woods to the west. If they come from there, we are facing the wrong way.' },
+        { speaker: 'schurz', text: 'My pickets keep seeing rebels in the woods to the west. If they come from there, we are facing the wrong way.', places: ['Wilderness Church'] },
         { speaker: 'howard', text: 'Nobody could bring a line of battle through that thicket.' },
       ],
     },
@@ -241,8 +241,8 @@ export const CHANCELLORSVILLE: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
         { speaker: 'narrator', text: 'Deer and rabbits run out of the woods through the Union camps. The men are cooking supper, and they laugh. Then they hear the bugles.' },
-        { speaker: 'howard', text: 'Stand! Form here! For God\'s sake, stand!' },
-        { speaker: 'hooker', text: "What is that noise? Is that coming from Howard's side?" },
+        { speaker: 'howard', text: 'Stand! Form here! For God\'s sake, stand!', to: '' },
+        { speaker: 'hooker', text: "What is that noise? Is that coming from Howard's side?", to: '' },
       ],
     },
     {
@@ -289,8 +289,8 @@ export const CHANCELLORSVILLE: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.units.some((u) => u.side === 'confederate' && u.type === 'artillery' && s.terrain[u.y][u.x] === 'hill' && u.y >= 7 && u.x >= 10 && u.x <= 12),
       lines: [
-        { speaker: 'stuart', text: 'Look at that view! Load and fire as fast as you can, boys!' },
-        { speaker: 'sickles', text: 'What did I tell him? What did I tell him?' },
+        { speaker: 'stuart', text: 'Look at that view! Load and fire as fast as you can, boys!', places: ['Hazel Grove'] },
+        { speaker: 'sickles', text: 'What did I tell him? What did I tell him?', places: ['Hazel Grove'] },
       ],
     },
     {
@@ -319,7 +319,7 @@ export const CHANCELLORSVILLE: Scenario = {
         unit(s, 'u_zook')
           ? { speaker: 'couch', text: 'Hancock is fighting back to back, one line facing east and one facing west.' }
           : { speaker: 'couch', text: 'We are being squeezed from three sides.' },
-        { speaker: 'hooker', text: 'Is the road to the ford still open?' },
+        { speaker: 'hooker', text: 'Is the road to the ford still open?', places: ['to U.S. Ford'] },
       ],
     },
   ],

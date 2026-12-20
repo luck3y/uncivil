@@ -98,11 +98,19 @@ export interface Character {
   side: Side | 'neutral';
   /** Ids of the units this character leads, highlighted on the map while they speak. */
   units?: string[];
+  /** Where they are while none of their units is on the map: a tile, which may lie beyond the edge, or a unit they are with. */
+  at?: Point | string;
 }
 
 export interface DialogLine {
   speaker: string; // Character id
   text: string;
+  /** Character id of who it is said to, or '' for nobody in particular. By default, the other side of the exchange. */
+  to?: string;
+  /** Places it is about, by map label or tile. Labels that the text names are found without this. */
+  places?: (string | Point)[];
+  /** Where the speaker is for this line, when that is not where their units are. */
+  from?: Point;
 }
 
 export type GameEventTrigger = 'start' | 'turnStart' | 'afterAction';
@@ -149,7 +157,7 @@ export interface Scenario {
   /** One string per row; see the legend in the scenario file. */
   map: string[];
   /** Named places drawn as labels on the map. */
-  labels: { text: string; x: number; y: number }[];
+  labels: { text: string; x: number; y: number; /** Other names used in dialog. */ aka?: string[] }[];
   units: UnitSpec[];
   reinforcements: Reinforcement[];
   objectives: Omit<Objective, 'capturePoints'>[];

@@ -55,10 +55,10 @@ export const CHATTANOOGA: Scenario = {
     { text: 'Billy Goat Hill', x: 14.6, y: 0 },
     { text: 'Tunnel Hill', x: 16, y: 2 },
     { text: 'Orchard Knob', x: 10, y: 6 },
-    { text: 'Missionary Ridge', x: 16, y: 5 },
+    { text: 'Missionary Ridge', aka: ['the ridge'], x: 16, y: 5 },
     { text: "Bragg's headquarters", x: 16, y: 7 },
     { text: 'Cravens house', x: 3, y: 10 },
-    { text: 'Lookout Mountain', x: 3, y: 12 },
+    { text: 'Lookout Mountain', aka: ['the mountain'], x: 3, y: 12 },
     { text: 'Chattanooga Creek', x: 7, y: 12 },
     { text: 'Rossville Gap', x: 16, y: 14 },
   ],
@@ -143,7 +143,7 @@ export const CHATTANOOGA: Scenario = {
   ],
 
   characters: [
-    { id: 'grant', name: 'Ulysses S. Grant', title: 'Maj. Gen., commanding in the West', side: 'union' },
+    { id: 'grant', name: 'Ulysses S. Grant', title: 'Maj. Gen., commanding in the West', side: 'union', at: { x: 9, y: 6 } },
     { id: 'thomas', name: 'George H. Thomas', title: 'Maj. Gen., Army of the Cumberland', side: 'union', units: ['u_turchin', 'u_vanderveer', 'u_phelps', 'u_carlin', 'u_stoughton', 'u_bridges'] },
     { id: 'sherman', name: 'William T. Sherman', title: 'Maj. Gen., Army of the Tennessee', side: 'union', units: ['u_corse', 'u_lightburn', 'u_loomis', 'u_matthies', 'u_raum', 'u_callender', 'u_buschbeck'] },
     { id: 'hooker', name: 'Joseph Hooker', title: 'Maj. Gen., sent from the East', side: 'union', units: ['u_ireland', 'u_cobham', 'u_whitaker', 'u_woods', 'u_williamson'] },
@@ -181,8 +181,8 @@ export const CHATTANOOGA: Scenario = {
       when: () => true,
       lines: [
         { speaker: 'narrator', text: 'November 23, outside Chattanooga. Bragg\'s men watch thousands of Union soldiers form up in perfect lines, and think it is a parade.' },
-        { speaker: 'grant', text: 'General Thomas, find out whether the enemy is still there.' },
-        { speaker: 'thomas', text: 'Take that little hill, Orchard Knob.' },
+        { speaker: 'grant', text: 'General Thomas, find out whether the enemy is still there.', from: { x: 6, y: 5 } },
+        { speaker: 'thomas', text: 'Take that little hill, Orchard Knob.', to: 'granger' },
         { speaker: 'breckinridge', text: 'A fine review, gentlemen. Wait. They are not stopping!' },
       ],
     },
@@ -200,9 +200,9 @@ export const CHATTANOOGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
-        { speaker: 'sherman', text: 'We have the north end of the ridge, and hardly lost a man.' },
+        { speaker: 'sherman', text: 'We have the north end of the ridge, and hardly lost a man.', places: ['Billy Goat Hill'] },
         { speaker: 'narrator', text: 'He does not. The map was wrong. There is a deep ravine in front of him, and Cleburne is on the other side of it.' },
-        { speaker: 'sherman', text: 'Then whose hill is that?' },
+        { speaker: 'sherman', text: 'Then whose hill is that?', places: ['Tunnel Hill'] },
       ],
     },
     {
@@ -211,7 +211,7 @@ export const CHATTANOOGA: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
         { speaker: 'narrator', text: 'In the night the moon goes dark in an eclipse. Soldiers on both sides call it a bad sign, each for the other army.' },
-        { speaker: 'hardee', text: 'Our line is too thin, General. We should fall back behind the creek while we can.' },
+        { speaker: 'hardee', text: 'Our line is too thin, General. We should fall back behind the creek while we can.', to: 'bragg' },
         { speaker: 'breckinridge', text: 'If we cannot fight here, we cannot fight anywhere.' },
         { speaker: 'bragg', text: 'We stay.' },
       ],
@@ -221,7 +221,7 @@ export const CHATTANOOGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 8,
       lines: [
-        { speaker: 'cleburne', text: "Four thousand of us, and Sherman's whole army. If you run out of cartridges, boys, roll rocks on them." },
+        { speaker: 'cleburne', text: "Four thousand of us, and Sherman's whole army. If you run out of cartridges, boys, roll rocks on them.", places: ['Tunnel Hill'] },
       ],
     },
     {
@@ -242,8 +242,8 @@ export const CHATTANOOGA: Scenario = {
         { speaker: 'narrator', text: 'Six guns fire the signal. The men take the rifle pits, and find that they cannot stay there under fire from the crest. So they go up.' },
         { speaker: 'grant', text: 'Thomas, who ordered those men up the ridge?' },
         { speaker: 'thomas', text: 'I do not know. I did not.' },
-        { speaker: 'granger', text: "When those fellows get started, all hell can't stop them." },
-        { speaker: 'sheridan', text: "Here's to you, General Bragg! Forward! Remember Chickamauga!" },
+        { speaker: 'granger', text: "When those fellows get started, all hell can't stop them.", to: 'grant' },
+        { speaker: 'sheridan', text: "Here's to you, General Bragg! Forward! Remember Chickamauga!", to: 'bragg' },
       ],
     },
     {
@@ -277,7 +277,7 @@ export const CHATTANOOGA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.55,
       lines: [
-        { speaker: 'sherman', text: 'They roll shells down the hill with lighted fuses. My men cannot get any farther.' },
+        { speaker: 'sherman', text: 'They roll shells down the hill with lighted fuses. My men cannot get any farther.', places: ['Tunnel Hill'] },
         { speaker: 'grant', text: 'Keep at it. He cannot be strong everywhere.' },
       ],
     },
@@ -286,7 +286,7 @@ export const CHATTANOOGA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'hardee', text: 'There is nothing left behind our line, General. Nothing.' },
+        { speaker: 'hardee', text: 'There is nothing left behind our line, General. Nothing.', to: 'bragg' },
         { speaker: 'cleburne', text: 'We will hold our end of it.' },
       ],
     },
@@ -305,8 +305,8 @@ export const CHATTANOOGA: Scenario = {
 
   outro: {
     union: [
-      { speaker: 'sheridan', text: 'Over the top, and down the other side after them!' },
-      { speaker: 'grant', text: 'I never saw anything like it.' },
+      { speaker: 'sheridan', text: 'Over the top, and down the other side after them!', to: '', places: ['Missionary Ridge'] },
+      { speaker: 'grant', text: 'I never saw anything like it.', to: '' },
       { speaker: 'narrator', text: 'In history the center of the ridge was stormed by soldiers who had only been told to take the bottom of it. Bragg resigned, Grant was soon given command of all the armies, and the road to Atlanta lay open.' },
     ],
     confederate: [

@@ -51,7 +51,7 @@ export const ANTIETAM: Scenario = {
   labels: [
     { text: 'North Woods', x: 8.5, y: 1 },
     { text: 'Nicodemus Heights', x: 4, y: 2 },
-    { text: 'Cornfield', x: 9, y: 3 },
+    { text: 'Cornfield', aka: ['the corn'], x: 9, y: 3 },
     { text: 'East Woods', x: 12, y: 4 },
     { text: 'West Woods', x: 5, y: 5 },
     { text: 'Dunker Church', x: 7, y: 6 },
@@ -160,13 +160,13 @@ export const ANTIETAM: Scenario = {
   ],
 
   characters: [
-    { id: 'mcclellan', name: 'George B. McClellan', title: 'Maj. Gen., Army of the Potomac', side: 'union' },
+    { id: 'mcclellan', name: 'George B. McClellan', title: 'Maj. Gen., Army of the Potomac', side: 'union', at: { x: 20, y: 5 } },
     { id: 'hooker', name: 'Joseph Hooker', title: 'Maj. Gen., First Corps', side: 'union', units: ['u_gibbon', 'u_patrick', 'u_duryee', 'u_hartsuff', 'u_magilton', 'u_campbell'] },
     { id: 'mansfield', name: 'Joseph Mansfield', title: 'Maj. Gen., Twelfth Corps', side: 'union', units: ['u_crawford', 'u_gordon', 'u_tyndale'] },
     { id: 'sumner', name: 'Edwin Sumner', title: 'Maj. Gen., Second Corps', side: 'union', units: ['u_gorman', 'u_dana', 'u_weber', 'u_kimball', 'u_meagher', 'u_caldwell'] },
     { id: 'meagher', name: 'Thomas Francis Meagher', title: 'Brig. Gen., the Irish Brigade', side: 'union', units: ['u_meagher'] },
     { id: 'burnside', name: 'Ambrose Burnside', title: 'Maj. Gen., commanding on the left', side: 'union', units: ['u_nagle', 'u_ferrero', 'u_christ', 'u_fairchild', 'u_harland', 'u_benjamin'] },
-    { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate' },
+    { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate', at: { x: 4, y: 11 } },
     { id: 'jackson', name: 'Thomas "Stonewall" Jackson', title: 'Maj. Gen., commanding the left', side: 'confederate', units: ['c_douglass', 'c_walker', 'c_hays', 'c_early', 'c_grigsby', 'c_starke'] },
     { id: 'longstreet', name: 'James Longstreet', title: 'Maj. Gen., commanding the right', side: 'confederate', units: ['c_gtanderson', 'c_drayton', 'c_kemper', 'c_walton', 'c_ransom', 'c_wright'] },
     { id: 'hood', name: 'John Bell Hood', title: 'Brig. Gen., division commander', side: 'confederate', units: ['c_wofford', 'c_law'] },
@@ -203,9 +203,9 @@ export const ANTIETAM: Scenario = {
       when: () => true,
       lines: [
         { speaker: 'narrator', text: 'Dawn on the Antietam, after a night of drizzle. Two armies lie so close together that the pickets can hear each other talk.' },
-        { speaker: 'hooker', text: 'You see that little white church on the rise? That is where we are going. First Corps, forward!' },
-        { speaker: 'jackson', text: 'They will come through the corn. Let them get close.' },
-        { speaker: 'relee', text: 'We will make our stand on these hills. General Hill is still at Harpers Ferry. We must hold until he comes.' },
+        { speaker: 'hooker', text: 'You see that little white church on the rise? That is where we are going. First Corps, forward!', places: ['Dunker Church'] },
+        { speaker: 'jackson', text: 'They will come through the corn. Let them get close.', to: '' },
+        { speaker: 'relee', text: 'We will make our stand on these hills. General Hill is still at Harpers Ferry. We must hold until he comes.', to: '', places: ['Sharpsburg'] },
       ],
     },
     {
@@ -223,7 +223,7 @@ export const ANTIETAM: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'mansfield', text: 'Twelfth Corps, coming up on your left, General Hooker. Half of them have never been under fire.' },
+        { speaker: 'mansfield', text: 'Twelfth Corps, coming up on your left, General Hooker. Half of them have never been under fire.', to: 'hooker' },
         { speaker: 'narrator', text: 'Minutes later Mansfield is shot in the chest. He dies the next morning. Hooker is hit in the foot and carried off the field.' },
       ],
     },
@@ -241,7 +241,7 @@ export const ANTIETAM: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'sumner', text: 'Second Corps is over the creek. I will lead Sedgwick through the woods myself. The rest can follow.' },
+        { speaker: 'sumner', text: 'Second Corps is over the creek. I will lead Sedgwick through the woods myself. The rest can follow.', places: ['Upper Bridge', 'West Woods'] },
         { speaker: 'mcclellan', text: 'Good, good. But I must keep a reserve. Lee surely has a hundred thousand men behind those hills.' },
         { speaker: 'narrator', text: 'He had fewer than half that. McClellan kept a large part of his army out of the fight all day.' },
       ],
@@ -251,10 +251,10 @@ export const ANTIETAM: Scenario = {
       trigger: 'afterAction',
       when: (s, ctx) => ctx?.kind === 'attack' && ctx.unit?.side === 'union' && !!ctx.target && s.terrain[ctx.target.y][ctx.target.x] === 'lane',
       lines: (s) => [
-        { speaker: 'dhhill', text: 'Lie low in the road. Wait until you can see the buttons on their coats.' },
+        { speaker: 'dhhill', text: 'Lie low in the road. Wait until you can see the buttons on their coats.', places: ['Bloody Lane'] },
         unit(s, 'u_meagher')
           ? { speaker: 'meagher', text: 'Raise the colors, boys, and follow me!' }
-          : { speaker: 'sumner', text: 'Keep at them! They cannot stay in that ditch forever!' },
+          : { speaker: 'sumner', text: 'Keep at them! They cannot stay in that ditch forever!', places: ['Bloody Lane'] },
         { speaker: 'narrator', text: 'By one in the afternoon the dead lie so thick in the sunken road that soldiers will call it Bloody Lane.' },
       ],
     },
@@ -263,9 +263,9 @@ export const ANTIETAM: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
-        { speaker: 'mcclellan', text: 'Tell General Burnside he must take that bridge, whatever it costs, and take it now.' },
-        { speaker: 'burnside', text: 'McClellan seems to think I am not trying my best to carry this bridge.' },
-        { speaker: 'toombs', text: "There's only a few hundred of us up here on the bluff. But they have to come at us four men wide." },
+        { speaker: 'mcclellan', text: 'Tell General Burnside he must take that bridge, whatever it costs, and take it now.', places: ["Burnside's Bridge"] },
+        { speaker: 'burnside', text: 'McClellan seems to think I am not trying my best to carry this bridge.', places: ["Burnside's Bridge"] },
+        { speaker: 'toombs', text: "There's only a few hundred of us up here on the bluff. But they have to come at us four men wide.", places: ["Burnside's Bridge"] },
       ],
     },
     {
@@ -273,7 +273,7 @@ export const ANTIETAM: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && !!unit(s, 'c_gregg'),
       lines: [
-        { speaker: 'relee', text: 'Those troops on the Harpers Ferry road, what flag do they carry?' },
+        { speaker: 'relee', text: 'Those troops on the Harpers Ferry road, what flag do they carry?', places: ["to Boteler's Ford"] },
         { speaker: 'aphill', text: 'Light Division, sir. Seventeen miles since this morning, and a good many have dropped by the road. Where do you want the rest?' },
         { speaker: 'longstreet', text: 'On the right, and quickly. There is hardly anything left there to stop them.' },
       ],
@@ -283,8 +283,8 @@ export const ANTIETAM: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
-        { speaker: 'burnside', text: 'Our flags are in the streets! Keep going and we cut them off from the river!' },
-        { speaker: 'relee', text: 'Every man to the town. If it goes, the army goes with it.' },
+        { speaker: 'burnside', text: 'Our flags are in the streets! Keep going and we cut them off from the river!', places: ['Sharpsburg'] },
+        { speaker: 'relee', text: 'Every man to the town. If it goes, the army goes with it.', places: ['Sharpsburg'] },
       ],
     },
     {

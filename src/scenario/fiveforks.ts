@@ -50,10 +50,10 @@ export const FIVE_FORKS: Scenario = {
     'ff.f.~f...tt=======.f.',
   ],
   labels: [
-    { text: 'South Side Railroad', x: 4, y: 0 },
+    { text: 'South Side Railroad', aka: ['the railroad'], x: 4, y: 0 },
     { text: "Hatcher's Run", x: 14, y: 2 },
     { text: 'White Oak Road', x: 3, y: 4 },
-    { text: 'Five Forks', x: 9, y: 4 },
+    { text: 'Five Forks', aka: ['the crossroads'], x: 9, y: 4 },
     { text: 'The angle', x: 15.3, y: 3 },
     { text: 'Gilliam farm', x: 4, y: 6 },
     { text: "J. Boisseau's farm", x: 11, y: 9 },
@@ -61,7 +61,7 @@ export const FIVE_FORKS: Scenario = {
     { text: "Danse's Ford", x: 5, y: 9 },
     { text: "Fitzgerald's Ford", x: 5, y: 12 },
     { text: 'Gravelly Run', x: 17.5, y: 11 },
-    { text: 'Dinwiddie Court House', x: 10.5, y: 14 },
+    { text: 'Dinwiddie Court House', aka: ['Dinwiddie'], x: 10.5, y: 14 },
   ],
   firstSide: 'union',
   turnLimit: 18,
@@ -133,12 +133,12 @@ export const FIVE_FORKS: Scenario = {
   ],
 
   characters: [
-    { id: 'grant', name: 'Ulysses S. Grant', title: 'Lt. Gen., commanding all Union armies', side: 'union' },
+    { id: 'grant', name: 'Ulysses S. Grant', title: 'Lt. Gen., commanding all Union armies', side: 'union', at: { x: 27, y: 12 } },
     { id: 'sheridan', name: 'Philip Sheridan', title: 'Maj. Gen., commanding the attack', side: 'union', units: ['u_stagg', 'u_fitzhugh', 'u_gibbs', 'u_gregg', 'u_smithc', 'u_horse', 'u_mackenzie'] },
     { id: 'custer', name: 'George A. Custer', title: 'Maj. Gen., cavalry division', side: 'union', units: ['u_pennington', 'u_capehart', 'u_wells'] },
     { id: 'warren', name: 'Gouverneur K. Warren', title: 'Maj. Gen., Fifth Corps', side: 'union', units: ['u_winthrop', 'u_gwyn', 'u_bowerman', 'u_kellogg', 'u_baxter', 'u_coulter'] },
     { id: 'chamberlain', name: 'Joshua Chamberlain', title: 'Brig. Gen., Fifth Corps', side: 'union', units: ['u_chamberlain', 'u_gregory', 'u_bartlett'] },
-    { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate' },
+    { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate', at: { x: 27, y: 3 } },
     { id: 'pickett', name: 'George Pickett', title: 'Maj. Gen., commanding at Five Forks', side: 'confederate', units: ['c_steuart', 'c_corse', 'c_mayo', 'c_wallace', 'c_ransom'] },
     { id: 'fitzlee', name: 'Fitzhugh Lee', title: 'Maj. Gen., cavalry', side: 'confederate', units: ['c_beale', 'c_barringer', 'c_munford', 'c_roberts', 'c_mccausland', 'c_dearing'] },
     { id: 'pegram', name: 'William Pegram', title: 'Col., artillery', side: 'confederate', units: ['c_pegram', 'c_mcgregor'] },
@@ -180,7 +180,7 @@ export const FIVE_FORKS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'custer', text: 'Strike up the band! Let them hear who is coming!' },
+        { speaker: 'custer', text: 'Strike up the band! Let them hear who is coming!', to: '' },
         { speaker: 'sheridan', text: 'Dismount, and pile up the fence rails. We hold Dinwiddie. Nobody is going any farther back than this.' },
       ],
     },
@@ -199,7 +199,7 @@ export const FIVE_FORKS: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
         { speaker: 'relee', text: 'Hold Five Forks at all hazards.' },
-        { speaker: 'pickett', text: 'I would rather be behind the creek. But very well. Dig in here.' },
+        { speaker: 'pickett', text: 'I would rather be behind the creek. But very well. Dig in here.', places: ["Hatcher's Run"] },
       ],
     },
     {
@@ -210,7 +210,7 @@ export const FIVE_FORKS: Scenario = {
         { speaker: 'sheridan', text: 'Where is Warren?' },
         { speaker: 'chamberlain', text: 'At the rear of the column, sir, I believe.' },
         { speaker: 'sheridan', text: 'That is where I should expect him to be!' },
-        { speaker: 'warren', text: 'A bridge was out, and my men have marched all night. I will attack when all of them are in line.' },
+        { speaker: 'warren', text: 'A bridge was out, and my men have marched all night. I will attack when all of them are in line.', to: 'sheridan' },
       ],
     },
     {
@@ -218,7 +218,7 @@ export const FIVE_FORKS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 9,
       lines: [
-        { speaker: 'fitzlee', text: "Rosser has caught some shad, and he is baking them on the other side of Hatcher's Run. Are you coming, General?" },
+        { speaker: 'fitzlee', text: "Rosser has caught some shad, and he is baking them on the other side of Hatcher's Run. Are you coming, General?", from: { x: 11, y: 1 } },
         { speaker: 'pickett', text: 'It is quiet enough here. Why not?' },
         { speaker: 'narrator', text: 'They tell nobody where they are going. For the next few hours, no one is in command at Five Forks.' },
       ],
@@ -229,8 +229,8 @@ export const FIVE_FORKS: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 11,
       lines: [
         { speaker: 'narrator', text: 'Quarter past four. The map is wrong, and two of the three Union divisions march straight past the end of the Confederate line.' },
-        { speaker: 'warren', text: 'Crawford is too far to the right! I will fetch him back myself.' },
-        { speaker: 'sheridan', text: 'Where is my battle flag? Come on, men! Go at them! Do not give them time to breathe!' },
+        { speaker: 'warren', text: 'Crawford is too far to the right! I will fetch him back myself.', to: '' },
+        { speaker: 'sheridan', text: 'Where is my battle flag? Come on, men! Go at them! Do not give them time to breathe!', to: '' },
       ],
     },
     {
@@ -238,10 +238,10 @@ export const FIVE_FORKS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 11,
       lines: (s) => [
-        { speaker: 'fitzlee', text: 'Did you hear something?' },
-        { speaker: 'pickett', text: 'Nothing at all. Is there any more of this fish?' },
+        { speaker: 'fitzlee', text: 'Did you hear something?', from: { x: 11, y: 1 } },
+        { speaker: 'pickett', text: 'Nothing at all. Is there any more of this fish?', from: { x: 13, y: 1 } },
         unit(s, 'c_pegram')
-          ? { speaker: 'pegram', text: 'Fire your canister low, men. Low!' }
+          ? { speaker: 'pegram', text: 'Fire your canister low, men. Low!', to: '' }
           : { speaker: 'narrator', text: 'The thick pine woods have swallowed the sound of the guns.' },
       ],
     },
@@ -262,7 +262,7 @@ export const FIVE_FORKS: Scenario = {
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
         { speaker: 'custer', text: 'We have the crossroads, and all of their guns!' },
-        { speaker: 'pickett', text: 'Where are my men? Where is my line?' },
+        { speaker: 'pickett', text: 'Where are my men? Where is my line?', from: { x: 13, y: 1 } },
       ],
     },
     {
@@ -270,7 +270,7 @@ export const FIVE_FORKS: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'union') < 0.6,
       lines: [
-        { speaker: 'custer', text: 'They are not giving up this road, sir!' },
+        { speaker: 'custer', text: 'They are not giving up this road, sir!', places: ['White Oak Road'] },
         { speaker: 'sheridan', text: 'Then we take it from them. I want this fight over before the sun goes down.' },
       ],
     },
@@ -279,8 +279,8 @@ export const FIVE_FORKS: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'fitzlee', text: 'They are coming over the works in two places at once.' },
-        { speaker: 'pickett', text: "Hold the road to the ford, or we are all going to a Northern prison." },
+        { speaker: 'fitzlee', text: 'They are coming over the works in two places at once.', places: ['The angle', 'Five Forks'] },
+        { speaker: 'pickett', text: "Hold the road to the ford, or we are all going to a Northern prison.", places: ["Hatcher's Run"] },
       ],
     },
   ],

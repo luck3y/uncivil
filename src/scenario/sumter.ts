@@ -72,11 +72,11 @@ export const SUMTER: Scenario = {
   ],
 
   characters: [
-    { id: 'anderson', name: 'Robert Anderson', title: 'Maj., commanding Fort Sumter', side: 'union' },
+    { id: 'anderson', name: 'Robert Anderson', title: 'Maj., commanding Fort Sumter', side: 'union', at: { x: 11, y: 6 } },
     { id: 'doubleday', name: 'Abner Doubleday', title: 'Capt., Company E, 1st U.S. Artillery', side: 'union', units: [DOUBLEDAY] },
     { id: 'seymour', name: 'Truman Seymour', title: 'Capt., Company H, 1st U.S. Artillery', side: 'union', units: [SEYMOUR] },
     { id: 'jcdavis', name: 'Jefferson C. Davis', title: '1st Lt., 1st U.S. Artillery (no relation)', side: 'union', units: [GUNS] },
-    { id: 'beauregard', name: 'P. G. T. Beauregard', title: 'Brig. Gen., Confederate forces at Charleston', side: 'confederate' },
+    { id: 'beauregard', name: 'P. G. T. Beauregard', title: 'Brig. Gen., Confederate forces at Charleston', side: 'confederate', at: { x: 2, y: 1 } },
     { id: 'narrator', name: 'April 1861', title: '', side: 'neutral' },
   ],
 
@@ -107,7 +107,7 @@ export const SUMTER: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 1,
       lines: [
         { speaker: 'narrator', text: 'For practice, a boat party lands at the wharf. This part is invented: in the real battle, nobody landed and nobody fought hand to hand.' },
-        { speaker: 'seymour', text: 'Boats at the wharf! They are coming for the gate!' },
+        { speaker: 'seymour', text: 'Boats at the wharf! They are coming for the gate!', to: 'anderson' },
       ],
     },
   ],
@@ -116,7 +116,7 @@ export const SUMTER: Scenario = {
     steps: [
       {
         lines: [
-          { speaker: 'anderson', text: 'First, moving. Captain Doubleday, take your company to the east wall.' },
+          { speaker: 'anderson', text: 'First, moving. Captain Doubleday, take your company to the east wall.', to: 'doubleday' },
           { speaker: 'narrator', text: 'Click a unit to select it. Blue tiles show how far it can go this turn. Click one to move there, then choose Wait to finish.' },
         ],
         hint: 'Click Company E (gold outline), then the gold tile on the east wall. Then choose Wait.',
@@ -124,7 +124,7 @@ export const SUMTER: Scenario = {
       },
       {
         lines: [
-          { speaker: 'doubleday', text: 'Company E is in place. These walls are good cover.' },
+          { speaker: 'doubleday', text: 'Company E is in place. These walls are good cover.', to: 'anderson' },
           { speaker: 'narrator', text: 'Ground matters. Point at any tile to see its stars in the side panel: each star cuts the damage taken there. Walls, hills and villages give three. Roads give none.' },
         ],
         hint: 'Move Company H to the main gate, on the south wall. Then choose Wait.',
@@ -153,7 +153,7 @@ export const SUMTER: Scenario = {
       },
       {
         lines: [
-          { speaker: 'jcdavis', text: 'My turn. The guns can reach Cummings Point from here.' },
+          { speaker: 'jcdavis', text: 'My turn. The guns can reach Cummings Point from here.', to: 'anderson' },
           { speaker: 'narrator', text: 'Artillery fires from 2 or 3 tiles away, or 4 from a hill or fort. Red outlines show its range. The target cannot fire back, but guns cannot hit anything right beside them.' },
         ],
         hint: "Click Sumter's Guns, then click them again to stay put. Choose Attack, then click the Iron Battery to the south.",
@@ -169,19 +169,19 @@ export const SUMTER: Scenario = {
       },
       {
         lines: [
-          { speaker: 'anderson', text: 'Fort Moultrie is doing the real harm. Lieutenant Davis, shift your guns to the north wall.' },
+          { speaker: 'anderson', text: 'Fort Moultrie is doing the real harm. Lieutenant Davis, shift your guns to the north wall.', to: 'jcdavis' },
           { speaker: 'narrator', text: 'Guns cannot move and fire in the same turn. Plan ahead: move them where the enemy will be next turn, and keep infantry close by, because guns are helpless up close.' },
         ],
         hint: "Move Sumter's Guns to the gold tile on the north wall. Then choose Wait.",
         task: { unit: GUNS, to: { x: 11, y: 5 } },
       },
       {
-        lines: [{ speaker: 'jcdavis', text: 'In position. We can open fire as soon as the crews are ready.' }],
+        lines: [{ speaker: 'jcdavis', text: 'In position. We can open fire as soon as the crews are ready.', to: 'anderson' }],
         hint: 'Press End Turn. Your companies can rest this turn, so press it again if the game warns you.',
         task: { endTurn: true },
       },
       {
-        lines: [{ speaker: 'anderson', text: 'Fort Moultrie is in range. Fire!' }],
+        lines: [{ speaker: 'anderson', text: 'Fort Moultrie is in range. Fire!', to: 'jcdavis' }],
         hint: "Click Sumter's Guns, then click them again. Choose Attack, then click Fort Moultrie.",
         task: { unit: GUNS, to: { x: 11, y: 5 }, target: MOULTRIE },
       },

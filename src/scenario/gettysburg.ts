@@ -182,11 +182,11 @@ export const GETTYSBURG: Scenario = {
     { id: 'buford', name: 'John Buford', title: 'Brig. Gen., cavalry', side: 'union', units: ['u_gamble', 'u_devin', 'u_calef'] },
     { id: 'reynolds', name: 'John Reynolds', title: 'Maj. Gen., First Corps', side: 'union', units: ['u_cutler', 'u_meredith', 'u_baxter', 'u_stone', 'u_wainwright'] },
     { id: 'howard', name: 'Oliver O. Howard', title: 'Maj. Gen., Eleventh Corps', side: 'union', units: ['u_amsberg', 'u_ames', 'u_smith', 'u_osborn'] },
-    { id: 'meade', name: 'George G. Meade', title: 'Maj. Gen., Army of the Potomac', side: 'union' },
+    { id: 'meade', name: 'George G. Meade', title: 'Maj. Gen., Army of the Potomac', side: 'union', at: { x: 14, y: 8 } },
     { id: 'hancock', name: 'Winfield S. Hancock', title: 'Maj. Gen., Second Corps', side: 'union', units: ['u_webb', 'u_hays', 'u_harrow', 'u_kelly', 'u_hazard', 'u_stannard'] },
     { id: 'sickles', name: 'Daniel Sickles', title: 'Maj. Gen., Third Corps', side: 'union', units: ['u_ward', 'u_graham', 'u_carr'] },
     { id: 'chamberlain', name: 'Joshua Chamberlain', title: 'Col., 20th Maine', side: 'union', units: ['u_vincent'] },
-    { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate' },
+    { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate', at: { x: 7, y: 7 } },
     { id: 'aphill', name: 'A. P. Hill', title: 'Lt. Gen., Third Corps', side: 'confederate', units: ['c_archer', 'c_davis', 'c_pettigrew', 'c_brock', 'c_perrin', 'c_scales', 'c_wilcox', 'c_wright'] },
     { id: 'ewell', name: 'Richard Ewell', title: 'Lt. Gen., Second Corps', side: 'confederate', units: ['c_daniel', 'c_iverson', 'c_doles', 'c_gordon', 'c_hays', 'c_avery', 'c_steuart', 'c_jones', 'c_nicholls'] },
     { id: 'longstreet', name: 'James Longstreet', title: 'Lt. Gen., First Corps', side: 'confederate', units: ['c_law', 'c_robertson', 'c_benning', 'c_kershaw', 'c_barksdale', 'c_alexander'] },
@@ -222,9 +222,9 @@ export const GETTYSBURG: Scenario = {
       when: () => true,
       lines: [
         { speaker: 'narrator', text: 'July 1. A hot, misty morning in Pennsylvania farm country. A long gray column is marching down the Chambersburg Pike.' },
-        { speaker: 'buford', text: 'They will come booming along, three lines deep. We have to hold these ridges until the infantry gets here.' },
-        { speaker: 'aphill', text: 'It can only be militia in front of us. Push them out of the way.' },
-        { speaker: 'relee', text: 'Do not bring on a general battle until the army is together.' },
+        { speaker: 'buford', text: 'They will come booming along, three lines deep. We have to hold these ridges until the infantry gets here.', places: ["McPherson's Ridge", 'Seminary Ridge'] },
+        { speaker: 'aphill', text: 'It can only be militia in front of us. Push them out of the way.', to: '' },
+        { speaker: 'relee', text: 'Do not bring on a general battle until the army is together.', from: { x: -5, y: 4 } },
       ],
     },
     {
@@ -234,7 +234,7 @@ export const GETTYSBURG: Scenario = {
       lines: [
         { speaker: 'reynolds', text: "What's the matter, John?" },
         { speaker: 'buford', text: "The devil's to pay!" },
-        { speaker: 'reynolds', text: 'Forward, men! Forward, for God\'s sake, and drive those fellows out of the woods!' },
+        { speaker: 'reynolds', text: 'Forward, men! Forward, for God\'s sake, and drive those fellows out of the woods!', to: '', places: ["McPherson's Ridge"] },
         { speaker: 'narrator', text: 'A moment later Reynolds falls from his horse, shot dead. Many had thought him the best general in the army.' },
       ],
     },
@@ -243,7 +243,7 @@ export const GETTYSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 4,
       lines: [
-        { speaker: 'ewell', text: "We have come down right on their flank. Rodes, hit them from Oak Hill! Early, take them from the north!" },
+        { speaker: 'ewell', text: "We have come down right on their flank. Rodes, hit them from Oak Hill! Early, take them from the north!", to: '', places: ["Barlow's Knoll"] },
         { speaker: 'relee', text: 'I had not meant to fight here today. But the chance is too good. Send everyone in.' },
       ],
     },
@@ -252,8 +252,8 @@ export const GETTYSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
-        { speaker: 'howard', text: 'Back through the town! Rally on the cemetery gate!' },
-        { speaker: 'hancock', text: 'I think this the strongest position by nature that I ever saw. I choose it as the battlefield.' },
+        { speaker: 'howard', text: 'Back through the town! Rally on the cemetery gate!', to: '', places: ['Gettysburg', 'Cemetery Hill'] },
+        { speaker: 'hancock', text: 'I think this the strongest position by nature that I ever saw. I choose it as the battlefield.', places: ['Cemetery Hill'], from: { x: 13, y: 7 } },
       ],
     },
     {
@@ -262,8 +262,8 @@ export const GETTYSBURG: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
         { speaker: 'narrator', text: 'July 2. All night the roads were full of marching men. Both armies are nearly complete.' },
-        { speaker: 'longstreet', text: 'Let us go around them, General, and make them attack us.' },
-        { speaker: 'relee', text: 'The enemy is there, and I am going to attack him there.' },
+        { speaker: 'longstreet', text: 'Let us go around them, General, and make them attack us.', places: ['Big Round Top'] },
+        { speaker: 'relee', text: 'The enemy is there, and I am going to attack him there.', places: ['Cemetery Ridge'] },
       ],
     },
     {
@@ -272,7 +272,7 @@ export const GETTYSBURG: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
         { speaker: 'sickles', text: 'That peach orchard is higher than my line. I am moving up to it.' },
-        { speaker: 'meade', text: 'General, this is neutral ground. Our guns command it, and so do theirs. You cannot hold it.' },
+        { speaker: 'meade', text: 'General, this is neutral ground. Our guns command it, and so do theirs. You cannot hold it.', places: ['Peach Orchard'] },
       ],
     },
     {
@@ -280,8 +280,8 @@ export const GETTYSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 8 && !!unit(s, 'c_law'),
       lines: [
-        { speaker: 'hood', text: 'There is nobody behind that big hill. Let me go around it! Straight ahead it is nothing but rocks.' },
-        { speaker: 'longstreet', text: "General Lee's orders are to attack up the Emmitsburg Road." },
+        { speaker: 'hood', text: 'There is nobody behind that big hill. Let me go around it! Straight ahead it is nothing but rocks.', places: ['Big Round Top'] },
+        { speaker: 'longstreet', text: "General Lee's orders are to attack up the Emmitsburg Road.", places: ['Peach Orchard'] },
         { speaker: 'hood', text: 'Then I go in under protest. Fix bayonets, my brave Texans!' },
       ],
     },
@@ -290,7 +290,7 @@ export const GETTYSBURG: Scenario = {
       trigger: 'afterAction',
       when: (s, ctx) => ctx?.kind === 'attack' && ctx.unit?.side === 'confederate' && ctx.target?.id === 'u_vincent' && s.turn >= 8,
       lines: [
-        { speaker: 'chamberlain', text: 'We are the end of the line. If we go, the whole army is open. How many rounds are left?' },
+        { speaker: 'chamberlain', text: 'We are the end of the line. If we go, the whole army is open. How many rounds are left?', places: ['Little Round Top'] },
         { speaker: 'narrator', text: 'Almost none.' },
         { speaker: 'chamberlain', text: 'Then... bayonet!' },
       ],
@@ -300,7 +300,7 @@ export const GETTYSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 10,
       lines: [
-        { speaker: 'hancock', text: 'There is a hole in my line a quarter of a mile wide. What regiment is this?' },
+        { speaker: 'hancock', text: 'There is a hole in my line a quarter of a mile wide. What regiment is this?', places: ['Cemetery Ridge'] },
         { speaker: 'narrator', text: '"First Minnesota," says the colonel. Hancock points at the enemy flags and tells him to take them. Of 262 men, 215 are hit.' },
         { speaker: 'meade', text: 'That bought us five minutes, and five minutes was enough.' },
       ],
@@ -310,8 +310,8 @@ export const GETTYSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 12,
       lines: [
-        { speaker: 'relee', text: 'Yesterday we tried both ends of their line, General. The center must be weak.' },
-        { speaker: 'longstreet', text: 'No fifteen thousand men ever arrayed for battle can take that position, sir.' },
+        { speaker: 'relee', text: 'Yesterday we tried both ends of their line, General. The center must be weak.', places: ['Little Round Top', "Culp's Hill", 'The Angle'] },
+        { speaker: 'longstreet', text: 'No fifteen thousand men ever arrayed for battle can take that position, sir.', places: ['The Angle'] },
         { speaker: 'pickett', text: 'General, shall I advance?' },
         { speaker: 'narrator', text: 'Longstreet cannot bring himself to say it. He only nods.' },
       ],
@@ -323,7 +323,7 @@ export const GETTYSBURG: Scenario = {
       lines: [
         { speaker: 'armistead', text: 'Come on, boys! Give them the cold steel! Who will follow me?' },
         { speaker: 'narrator', text: 'He puts his hat on the point of his sword, so his men can see where he is.' },
-        { speaker: 'hancock', text: 'There are times when a corps commander\'s life does not count. Hold that wall!' },
+        { speaker: 'hancock', text: 'There are times when a corps commander\'s life does not count. Hold that wall!', places: ['The Angle'] },
       ],
     },
     {
@@ -331,8 +331,8 @@ export const GETTYSBURG: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
-        { speaker: 'howard', text: 'They are among the guns! Use your rammers, use stones, anything!' },
-        { speaker: 'ewell', text: 'We are on the hill! Send me everything you have!' },
+        { speaker: 'howard', text: 'They are among the guns! Use your rammers, use stones, anything!', places: ['Cemetery Hill'] },
+        { speaker: 'ewell', text: 'We are on the hill! Send me everything you have!', places: ['Cemetery Hill'] },
       ],
     },
     {
@@ -340,7 +340,7 @@ export const GETTYSBURG: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn >= 7 && left(s, 'confederate') < 0.45,
       lines: [
-        { speaker: 'longstreet', text: 'We are wrecking the best infantry in the world against those rocks.' },
+        { speaker: 'longstreet', text: 'We are wrecking the best infantry in the world against those rocks.', places: ["Devil's Den", 'Little Round Top'] },
         { speaker: 'relee', text: 'They have never failed me yet.' },
       ],
     },

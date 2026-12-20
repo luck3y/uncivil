@@ -58,16 +58,16 @@ export const BULL_RUN: Scenario = {
     '....................~.',
   ],
   labels: [
-    { text: 'Sudley Ford', x: 7, y: 1 },
+    { text: 'Sudley Ford', aka: ['Sudley'], x: 7, y: 1 },
     { text: 'Matthews Hill', x: 4.5, y: 2.5 },
     { text: 'Stone House', x: 6, y: 5 },
     { text: 'Stone Bridge', x: 11, y: 5 },
-    { text: 'Henry House', x: 7, y: 7 },
+    { text: 'Henry House', aka: ['Henry plateau'], x: 7, y: 7 },
     { text: 'Chinn Ridge', x: 2.5, y: 8 },
     { text: 'Lewis Ford', x: 15, y: 9 },
     { text: "Mitchell's Ford", x: 17, y: 11 },
     { text: "Blackburn's Ford", x: 19, y: 13 },
-    { text: 'Manassas Junction', x: 10, y: 13 },
+    { text: 'Manassas Junction', aka: ['Manassas', 'the junction'], x: 10, y: 13 },
     { text: 'to Centreville', x: 20, y: 4 },
     { text: 'Bull Run', x: 8.6, y: 3.4 },
   ],
@@ -183,21 +183,21 @@ export const BULL_RUN: Scenario = {
   ],
 
   characters: [
-    { id: 'mcdowell', name: 'Irvin McDowell', title: 'Brig. Gen., Army of Northeastern Virginia', side: 'union' },
+    { id: 'mcdowell', name: 'Irvin McDowell', title: 'Brig. Gen., Army of Northeastern Virginia', side: 'union', at: { x: 6, y: 0 } },
     { id: 'hunter', name: 'David Hunter', title: 'Col., 2nd Division', side: 'union', units: ['u_burnside', 'u_porter', 'u_griffin', 'u_palmer'] },
     { id: 'heintzelman', name: 'Samuel Heintzelman', title: 'Col., 3rd Division', side: 'union', units: ['u_franklin', 'u_willcox', 'u_ricketts', 'u_howard'] },
     { id: 'tyler', name: 'Daniel Tyler', title: 'Brig. Gen., 1st Division', side: 'union', units: ['u_sherman', 'u_keyes', 'u_schenck', 'u_carlisle', 'u_richardson'] },
     { id: 'sherman', name: 'William T. Sherman', title: 'Col., 3rd Brigade', side: 'union', units: ['u_sherman'] },
     { id: 'burnside', name: 'Ambrose Burnside', title: 'Col., 2nd Brigade', side: 'union', units: ['u_burnside'] },
     { id: 'griffin', name: 'Charles Griffin', title: 'Capt., Battery D, 5th U.S. Artillery', side: 'union', units: ['u_griffin'] },
-    { id: 'barry', name: 'William Barry', title: 'Maj., Chief of Artillery', side: 'union' },
+    { id: 'barry', name: 'William Barry', title: 'Maj., Chief of Artillery', side: 'union', at: 'u_griffin' },
     { id: 'howard', name: 'Oliver O. Howard', title: 'Col., 3rd Brigade', side: 'union', units: ['u_howard'] },
-    { id: 'beauregard', name: 'P. G. T. Beauregard', title: 'Brig. Gen., Army of the Potomac', side: 'confederate' },
-    { id: 'johnston', name: 'Joseph E. Johnston', title: 'Brig. Gen., Army of the Shenandoah', side: 'confederate' },
+    { id: 'beauregard', name: 'P. G. T. Beauregard', title: 'Brig. Gen., Army of the Potomac', side: 'confederate', at: { x: 12, y: 12 } },
+    { id: 'johnston', name: 'Joseph E. Johnston', title: 'Brig. Gen., Army of the Shenandoah', side: 'confederate', at: { x: 12, y: 9 } },
     { id: 'jackson', name: 'Thomas J. Jackson', title: 'Brig. Gen., 1st Brigade', side: 'confederate', units: ['c_jackson'] },
     { id: 'bee', name: 'Barnard Bee', title: 'Brig. Gen., 3rd Brigade', side: 'confederate', units: ['c_bee'] },
     { id: 'evans', name: 'Nathan Evans', title: 'Col., 7th Brigade', side: 'confederate', units: ['c_evans'] },
-    { id: 'alexander', name: 'E. Porter Alexander', title: 'Capt., Signal Officer', side: 'confederate' },
+    { id: 'alexander', name: 'E. Porter Alexander', title: 'Capt., Signal Officer', side: 'confederate', at: { x: 11, y: 14 } },
     { id: 'kirbysmith', name: 'E. Kirby Smith', title: 'Brig. Gen., 4th Brigade', side: 'confederate', units: ['c_smith'] },
     { id: 'early', name: 'Jubal Early', title: 'Col., 6th Brigade', side: 'confederate', units: ['c_early'] },
     { id: 'hampton', name: 'Wade Hampton', title: "Col., Hampton's Legion", side: 'confederate', units: ['c_hampton'] },
@@ -235,9 +235,9 @@ export const BULL_RUN: Scenario = {
         { speaker: 'narrator', text: 'Dawn, Sunday, July 21, 1861. Spectators from Washington have driven out in carriages to watch what many expect to be the only battle of the war.' },
         { speaker: 'mcdowell', text: "Tyler will make a show at the Stone Bridge. Meanwhile Hunter and Heintzelman march around their left and cross at Sudley. If we're quick, we roll them up before Johnston arrives." },
         { speaker: 'hunter', text: 'The march has taken longer than planned, General. The men are tired, but they are in high spirits.' },
-        { speaker: 'beauregard', text: "I mean to strike their left across the lower fords at Centreville. Let them come to the Stone Bridge. Evans can hold it." },
+        { speaker: 'beauregard', text: "I mean to strike their left across the lower fords at Centreville. Let them come to the Stone Bridge. Evans can hold it.", places: ["Mitchell's Ford", "Blackburn's Ford"] },
         { speaker: 'johnston', text: "Half my army is still on the railroad from the Valley. I'd sooner not stake everything on the enemy doing what we expect." },
-        { speaker: 'evans', text: "Firing at the bridge, but it's half-hearted. They're not really trying to cross here. I don't like it." },
+        { speaker: 'evans', text: "Firing at the bridge, but it's half-hearted. They're not really trying to cross here. I don't like it.", to: '', places: ['Stone Bridge'] },
       ],
     },
     {
@@ -246,7 +246,7 @@ export const BULL_RUN: Scenario = {
       when: (_s, ctx) => ctx?.kind === 'move' && ctx.unit?.side === 'union' && westBank(ctx.unit) && ctx.unit.y <= 4,
       lines: [
         { speaker: 'alexander', text: 'Signal to Colonel Evans, by flag: "Look out for your left; your position is turned."' },
-        { speaker: 'evans', text: 'Leave four companies at the bridge. Everyone else, double-quick to Matthews Hill. We hold them there as long as we can.' },
+        { speaker: 'evans', text: 'Leave four companies at the bridge. Everyone else, double-quick to Matthews Hill. We hold them there as long as we can.', places: ['Stone Bridge'] },
         { speaker: 'burnside', text: "We're over Bull Run! Rhode Island, form line of battle. Skirmishers forward!" },
       ],
     },
@@ -267,9 +267,9 @@ export const BULL_RUN: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'move' && ctx.unit?.side === 'union' && ctx.unit.y >= 4 && ctx.unit.y <= 6 && westBank(ctx.unit) && ctx.unit.x >= 8,
       lines: [
-        { speaker: 'sherman', text: "We're across. I saw a man ride over at a farm ford upstream, so there's a way. Close up and follow me." },
+        { speaker: 'sherman', text: "We're across. I saw a man ride over at a farm ford upstream, so there's a way. Close up and follow me.", places: [{ x: 10, y: 4 }] },
         { speaker: 'tyler', text: 'Good. Get onto their flank and join Hunter. Do not wait for orders.' },
-        { speaker: 'evans', text: 'They have found a way over at the bridge as well. We are being squeezed from two sides.' },
+        { speaker: 'evans', text: 'They have found a way over at the bridge as well. We are being squeezed from two sides.', places: ['Stone Bridge'] },
       ],
     },
     {
@@ -306,11 +306,11 @@ export const BULL_RUN: Scenario = {
           ? [
               { speaker: 'bee', text: 'There is Jackson standing like a stone wall! Rally behind the Virginians!' },
               { speaker: 'jackson', text: 'Steady, men. Hold your fire until they are close. Then give them the bayonet.' },
-              { speaker: 'heintzelman', text: "There's a fresh brigade on that hilltop, and it isn't moving. Bring up the guns. We have to clear that plateau." },
+              { speaker: 'heintzelman', text: "There's a fresh brigade on that hilltop, and it isn't moving. Bring up the guns. We have to clear that plateau.", places: ['Henry House'] },
             ]
           : [
               { speaker: 'jackson', text: 'Steady, men. Hold your fire until they are close. Then give them the bayonet.' },
-              { speaker: 'heintzelman', text: "There's a fresh brigade on that hilltop, and it isn't moving. Bring up the guns. We have to clear that plateau." },
+              { speaker: 'heintzelman', text: "There's a fresh brigade on that hilltop, and it isn't moving. Bring up the guns. We have to clear that plateau.", places: ['Henry House'] },
             ],
     },
     {
@@ -362,8 +362,8 @@ export const BULL_RUN: Scenario = {
         const lines: DialogLine[] =
           henry && henry.capturePoints < 20
             ? [
-                { speaker: 'heintzelman', text: "We're on the plateau! Hold it, and the day is ours!" },
-                { speaker: 'jackson', text: 'Drive them off that hill. Every man forward!' },
+                { speaker: 'heintzelman', text: "We're on the plateau! Hold it, and the day is ours!", places: ['Henry House'] },
+                { speaker: 'jackson', text: 'Drive them off that hill. Every man forward!', places: ['Henry House'] },
               ]
             : [
                 { speaker: 'mcdowell', text: 'Our men are at the junction! Cut the railroad, and Johnston is cut off!' },
@@ -388,7 +388,7 @@ export const BULL_RUN: Scenario = {
       when: (s) => s.active === 'union' && s.turn >= 12,
       lines: [
         { speaker: 'narrator', text: 'Late afternoon. The heat is fierce, canteens are empty, and both armies are close to exhaustion.' },
-        { speaker: 'mcdowell', text: 'One more push. If we cannot take that hill before dark, we have lost.' },
+        { speaker: 'mcdowell', text: 'One more push. If we cannot take that hill before dark, we have lost.', places: ['Henry House'] },
         { speaker: 'beauregard', text: 'Hold until sundown, and the field is ours.' },
       ],
     },
@@ -420,7 +420,7 @@ export const BULL_RUN: Scenario = {
 
   outro: {
     union: [
-      { speaker: 'mcdowell', text: 'The plateau is ours, and the Confederate army is falling back toward the Rappahannock. Wire Washington. The road to Richmond is open.' },
+      { speaker: 'mcdowell', text: 'The plateau is ours, and the Confederate army is falling back toward the Rappahannock. Wire Washington. The road to Richmond is open.', places: ['Henry House'] },
       { speaker: 'johnston', text: 'We came too late and in too few numbers. Fall back, and save what we can.' },
     ],
     confederate: [

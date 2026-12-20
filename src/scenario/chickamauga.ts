@@ -181,13 +181,13 @@ export const CHICKAMAUGA: Scenario = {
   ],
 
   characters: [
-    { id: 'rosecrans', name: 'William Rosecrans', title: 'Maj. Gen., Army of the Cumberland', side: 'union' },
-    { id: 'garfield', name: 'James A. Garfield', title: 'Brig. Gen., chief of staff', side: 'union' },
+    { id: 'rosecrans', name: 'William Rosecrans', title: 'Maj. Gen., Army of the Cumberland', side: 'union', at: { x: 6, y: 10 } },
+    { id: 'garfield', name: 'James A. Garfield', title: 'Brig. Gen., chief of staff', side: 'union', at: { x: 8, y: 10 } },
     { id: 'thomas', name: 'George H. Thomas', title: 'Maj. Gen., Fourteenth Corps', side: 'union', units: ['u_croxton', 'u_vanderveer', 'u_kingj', 'u_scribner', 'u_church', 'u_turchin', 'u_stanley', 'u_willich', 'u_baldwin', 'u_hazen', 'u_grose'] },
     { id: 'woodt', name: 'Thomas J. Wood', title: 'Brig. Gen., division commander', side: 'union', units: ['u_harker', 'u_buell'] },
     { id: 'wilder', name: 'John T. Wilder', title: 'Col., the Lightning Brigade', side: 'union', units: ['u_wilder'] },
     { id: 'granger', name: 'Gordon Granger', title: 'Maj. Gen., Reserve Corps', side: 'union', units: ['u_whitaker', 'u_mitchell'] },
-    { id: 'bragg', name: 'Braxton Bragg', title: 'Gen., Army of Tennessee', side: 'confederate' },
+    { id: 'bragg', name: 'Braxton Bragg', title: 'Gen., Army of Tennessee', side: 'confederate', at: { x: 18, y: 12 } },
     { id: 'forrest', name: 'Nathan Bedford Forrest', title: 'Brig. Gen., cavalry', side: 'confederate', units: ['c_davidson', 'c_wilson'] },
     { id: 'polk', name: 'Leonidas Polk', title: 'Lt. Gen., right wing', side: 'confederate', units: ['c_jackson', 'c_smith', 'c_govan', 'c_walthall'] },
     { id: 'cleburne', name: 'Patrick Cleburne', title: 'Maj. Gen., division commander', side: 'confederate', units: ['c_lpolk', 'c_wood', 'c_deshler', 'c_semple'] },
@@ -223,9 +223,9 @@ export const CHICKAMAUGA: Scenario = {
       when: () => true,
       lines: [
         { speaker: 'narrator', text: 'September 19, beside a creek called Chickamauga. The woods are so thick that neither general knows where the other one is.' },
-        { speaker: 'thomas', text: 'I am told there is one lonely rebel brigade on our side of the creek. Go and bring it in.' },
-        { speaker: 'forrest', text: 'Yankees, and plenty of them! Get down off those horses, boys, and fight like infantry!' },
-        { speaker: 'bragg', text: 'In the north? They are supposed to be in the south!' },
+        { speaker: 'thomas', text: 'I am told there is one lonely rebel brigade on our side of the creek. Go and bring it in.', places: ["Reed's Bridge"] },
+        { speaker: 'forrest', text: 'Yankees, and plenty of them! Get down off those horses, boys, and fight like infantry!', to: '' },
+        { speaker: 'bragg', text: 'In the north? They are supposed to be in the south!', to: '', places: ["Jay's Mill"] },
       ],
     },
     {
@@ -243,7 +243,7 @@ export const CHICKAMAUGA: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 4,
       lines: [
         { speaker: 'hood', text: 'My Texans have come hundreds of miles by rail for this. Forward!' },
-        { speaker: 'wilder', text: 'Let them get into the ditch, then give it to them. It almost seems a pity to kill men like this.' },
+        { speaker: 'wilder', text: 'Let them get into the ditch, then give it to them. It almost seems a pity to kill men like this.', places: ['Viniard farm'] },
       ],
     },
     {
@@ -253,8 +253,8 @@ export const CHICKAMAUGA: Scenario = {
       lines: [
         { speaker: 'narrator', text: 'The night was bitterly cold, and no fires were allowed. Until dawn axes rang out by the Kelly field, where the Union men were building log walls.' },
         { speaker: 'rosecrans', text: 'General Thomas, what do you think we should do?' },
-        { speaker: 'thomas', text: 'I would strengthen the left.' },
-        { speaker: 'garfield', text: 'That is all he has said since last night, sir. He keeps falling asleep in his chair.' },
+        { speaker: 'thomas', text: 'I would strengthen the left.', places: ['Kelly field'] },
+        { speaker: 'garfield', text: 'That is all he has said since last night, sir. He keeps falling asleep in his chair.', to: 'rosecrans' },
       ],
     },
     {
@@ -264,7 +264,7 @@ export const CHICKAMAUGA: Scenario = {
       lines: [
         { speaker: 'bragg', text: 'I ordered the attack for daylight. It is half past nine! Where is General Polk?' },
         { speaker: 'breckinridge', text: 'Nobody told me that I was to lead it. We are ready now.' },
-        { speaker: 'cleburne', text: 'Log walls, and guns behind them. Well, lads, there is nothing for it.' },
+        { speaker: 'cleburne', text: 'Log walls, and guns behind them. Well, lads, there is nothing for it.', to: '', places: ['Kelly field'] },
       ],
     },
     {
@@ -272,7 +272,7 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 10,
       lines: [
-        { speaker: 'rosecrans', text: 'A hole in the line, next to Reynolds? Then Wood must close up on Reynolds as fast as possible, and support him.' },
+        { speaker: 'rosecrans', text: 'A hole in the line, next to Reynolds? Then Wood must close up on Reynolds as fast as possible, and support him.', places: ['Brotherton farm'] },
         { speaker: 'narrator', text: 'There is no hole. The men there are only hidden in the trees. Wood was shouted at this morning for being slow, and he obeys at once.' },
         { speaker: 'woodt', text: 'I have it in writing, gentlemen, and I am glad of that. Move out.' },
       ],
@@ -282,8 +282,8 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 10,
       lines: [
-        { speaker: 'longstreet', text: 'Brigade behind brigade, General Hood, like a fist. Go straight ahead.' },
-        { speaker: 'hood', text: 'There is hardly anybody in front of us! Go ahead, and keep ahead of everything!' },
+        { speaker: 'longstreet', text: 'Brigade behind brigade, General Hood, like a fist. Go straight ahead.', places: ['Brotherton farm'] },
+        { speaker: 'hood', text: 'There is hardly anybody in front of us! Go ahead, and keep ahead of everything!', places: ['Brotherton farm'] },
         { speaker: 'narrator', text: 'Soon after, Hood is shot in the thigh. Gettysburg crippled his arm. Now he loses a leg.' },
       ],
     },
@@ -294,7 +294,7 @@ export const CHICKAMAUGA: Scenario = {
       lines: [
         { speaker: 'rosecrans', text: 'If you care to live any longer, get away from here!' },
         { speaker: 'narrator', text: 'A third of the army runs for the gaps, and its commander goes with it. He thinks that everything is lost.' },
-        { speaker: 'garfield', text: 'I can still hear guns, sir. That is Thomas. I am going to him.' },
+        { speaker: 'garfield', text: 'I can still hear guns, sir. That is Thomas. I am going to him.', to: 'rosecrans' },
       ],
     },
     {
@@ -302,11 +302,11 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 12,
       lines: (s) => [
-        { speaker: 'thomas', text: 'This hill must be held, and I trust you to do it.' },
-        { speaker: 'woodt', text: 'We will hold it or die here.' },
+        { speaker: 'thomas', text: 'This hill must be held, and I trust you to do it.', places: ['Snodgrass Hill'] },
+        { speaker: 'woodt', text: 'We will hold it or die here.', places: ['Snodgrass Hill'] },
         unit(s, 'u_whitaker')
-          ? { speaker: 'granger', text: 'I had no orders to come. I heard your guns, and I came.' }
-          : { speaker: 'garfield', text: 'General Thomas is standing like a rock.' },
+          ? { speaker: 'granger', text: 'I had no orders to come. I heard your guns, and I came.', to: 'thomas' }
+          : { speaker: 'garfield', text: 'General Thomas is standing like a rock.', to: '', places: ['Snodgrass Hill'], from: { x: 8, y: 4 } },
       ],
     },
     {
@@ -314,7 +314,7 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 13,
       lines: [
-        { speaker: 'longstreet', text: 'Give me some fresh men from the right wing, and their whole army is ours.' },
+        { speaker: 'longstreet', text: 'Give me some fresh men from the right wing, and their whole army is ours.', places: ['Snodgrass Hill'] },
         { speaker: 'bragg', text: 'There is not a man in the right wing who has any fight left in him.' },
         { speaker: 'longstreet', text: 'Then I will do it with what I have.' },
       ],
@@ -325,7 +325,7 @@ export const CHICKAMAUGA: Scenario = {
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
         { speaker: 'thomas', text: 'Out of cartridges? Then use the bayonet.' },
-        { speaker: 'longstreet', text: 'We have the hill! Listen to that yell!' },
+        { speaker: 'longstreet', text: 'We have the hill! Listen to that yell!', places: ['Snodgrass Hill'] },
       ],
     },
     {
@@ -333,7 +333,7 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 6 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'cleburne', text: 'My poor lads are lying in rows in front of those logs.' },
+        { speaker: 'cleburne', text: 'My poor lads are lying in rows in front of those logs.', places: ['Kelly field'] },
         { speaker: 'bragg', text: 'The attack will continue.' },
       ],
     },
@@ -342,7 +342,7 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'garfield', text: 'The men are taking cartridges from the dead.' },
+        { speaker: 'garfield', text: 'The men are taking cartridges from the dead.', from: { x: 8, y: 4 } },
         { speaker: 'thomas', text: 'Keep the line closed up. Night will come.' },
       ],
     },
@@ -361,13 +361,13 @@ export const CHICKAMAUGA: Scenario = {
 
   outro: {
     union: [
-      { speaker: 'garfield', text: 'The line held, General. They are calling you the Rock of Chickamauga.' },
+      { speaker: 'garfield', text: 'The line held, General. They are calling you the Rock of Chickamauga.', from: { x: 8, y: 4 } },
       { speaker: 'thomas', text: 'See that the men get water.' },
     ],
     confederate: [
       { speaker: 'longstreet', text: 'They are running for Chattanooga. Follow them tonight, General, and we can take the whole army!' },
       { speaker: 'bragg', text: 'The men are exhausted, and I have no wagons. We will see in the morning.' },
-      { speaker: 'forrest', text: 'What does he fight battles for?' },
+      { speaker: 'forrest', text: 'What does he fight battles for?', to: '' },
       { speaker: 'narrator', text: 'It was the greatest Confederate victory in the West. It cost over 18,000 men, against about 16,000 for the Union. Only Gettysburg was bloodier. And Bragg let the beaten army dig in at Chattanooga.' },
     ],
   },

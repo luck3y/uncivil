@@ -50,11 +50,11 @@ export const SHILOH: Scenario = {
   labels: [
     { text: 'Snake Creek', x: 6, y: 1.2 },
     { text: 'Owl Creek', x: 1, y: 3.4 },
-    { text: 'Pittsburg Landing', x: 16.2, y: 2 },
+    { text: 'Pittsburg Landing', aka: ['the landing'], x: 16.2, y: 2 },
     { text: 'Dill Branch', x: 16, y: 4.2 },
     { text: 'Jones Field', x: 6, y: 5 },
     { text: "Hornet's Nest", x: 11.5, y: 7 },
-    { text: 'Peach Orchard', x: 15, y: 8 },
+    { text: 'Peach Orchard', aka: ['peach orchard'], x: 15, y: 8 },
     { text: 'Shiloh Church', x: 6, y: 9 },
     { text: 'Fraley Field', x: 5, y: 13 },
     { text: 'to Corinth', x: 3, y: 14.2 },
@@ -137,7 +137,7 @@ export const SHILOH: Scenario = {
   ],
 
   characters: [
-    { id: 'grant', name: 'Ulysses S. Grant', title: 'Maj. Gen., Army of the Tennessee', side: 'union' },
+    { id: 'grant', name: 'Ulysses S. Grant', title: 'Maj. Gen., Army of the Tennessee', side: 'union', at: { x: 19, y: 2 } },
     { id: 'sherman', name: 'William T. Sherman', title: 'Brig. Gen., 5th Division', side: 'union', units: ['u_mcdowell', 'u_buckland', 'u_hildebrand', 'u_barrett', 'u_stuart'] },
     { id: 'prentiss', name: 'Benjamin Prentiss', title: 'Brig. Gen., 6th Division', side: 'union', units: ['u_peabody', 'u_miller', 'u_hickenlooper'] },
     { id: 'hurlbut', name: 'Stephen Hurlbut', title: 'Brig. Gen., 4th Division', side: 'union', units: ['u_williams', 'u_lauman'] },
@@ -146,8 +146,8 @@ export const SHILOH: Scenario = {
     { id: 'buell', name: 'Don Carlos Buell', title: 'Maj. Gen., Army of the Ohio', side: 'union', units: ['u_ammen', 'u_hazen', 'u_wsmith', 'u_boyle', 'u_rousseau'] },
     { id: 'peabody', name: 'Everett Peabody', title: 'Col., 1st Brigade, 6th Division', side: 'union', units: ['u_peabody'] },
     { id: 'webster', name: 'Joseph Webster', title: "Col., Grant's chief of staff", side: 'union', units: ['u_webster'] },
-    { id: 'asjohnston', name: 'Albert Sidney Johnston', title: 'Gen., Army of Mississippi', side: 'confederate' },
-    { id: 'beauregard', name: 'P. G. T. Beauregard', title: 'Gen., second in command', side: 'confederate' },
+    { id: 'asjohnston', name: 'Albert Sidney Johnston', title: 'Gen., Army of Mississippi', side: 'confederate', at: { x: 12, y: 13 } },
+    { id: 'beauregard', name: 'P. G. T. Beauregard', title: 'Gen., second in command', side: 'confederate', at: { x: 3, y: 13 } },
     { id: 'hardee', name: 'William Hardee', title: 'Maj. Gen., Third Corps', side: 'confederate', units: ['c_cleburne', 'c_wood', 'c_shaver'] },
     { id: 'bragg', name: 'Braxton Bragg', title: 'Maj. Gen., Second Corps', side: 'confederate', units: ['c_gladden', 'c_chalmers', 'c_jackson', 'c_anderson', 'c_gibson', 'c_pond'] },
     { id: 'polk', name: 'Leonidas Polk', title: 'Maj. Gen., First Corps', side: 'confederate', units: ['c_russell', 'c_stewart', 'c_stephens'] },
@@ -185,9 +185,9 @@ export const SHILOH: Scenario = {
       lines: [
         { speaker: 'narrator', text: 'Sunday, April 6, 1862. Before dawn, a Union patrol walks into Confederate pickets in a farm field south of Shiloh Church. The firing spreads.' },
         { speaker: 'beauregard', text: 'We are a day late, General, and the men have made noise enough to wake the dead. They must know we are here. We should go back to Corinth.' },
-        { speaker: 'asjohnston', text: "We'll attack. I mean to turn their left, cut them off from the river, and drive them into the creeks." },
-        { speaker: 'peabody', text: "That's no picket fight. Sound the long roll! Get the men out of their tents and into line!" },
-        { speaker: 'sherman', text: "I've said for days there was nothing out there but cavalry. I was wrong. Form on the church!" },
+        { speaker: 'asjohnston', text: "We'll attack. I mean to turn their left, cut them off from the river, and drive them into the creeks.", places: ['Snake Creek', 'Owl Creek'] },
+        { speaker: 'peabody', text: "That's no picket fight. Sound the long roll! Get the men out of their tents and into line!", to: '' },
+        { speaker: 'sherman', text: "I've said for days there was nothing out there but cavalry. I was wrong. Form on the church!", to: '', places: ['Shiloh Church'] },
       ],
     },
     {
@@ -196,7 +196,7 @@ export const SHILOH: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
         { speaker: 'grant', text: 'I heard the guns at breakfast, nine miles down the river. What have we got left to fight with?' },
-        { speaker: 'whlwallace', text: 'My division is coming up, sir. There is an old sunken road in the woods. It makes a fair trench.' },
+        { speaker: 'whlwallace', text: 'My division is coming up, sir. There is an old sunken road in the woods. It makes a fair trench.', places: ["Hornet's Nest"] },
         { speaker: 'grant', text: 'Then hold it. Lew Wallace is at Crump\'s Landing and Buell is on the way. We only have to last the day.' },
       ],
     },
@@ -215,7 +215,7 @@ export const SHILOH: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 3,
       lines: [
         { speaker: 'breckinridge', text: 'The Reserve is up. Kentuckians, Missourians, Tennesseans, Mississippians. Where do you want us?' },
-        { speaker: 'asjohnston', text: 'On the right, toward the river. That is where we win this.' },
+        { speaker: 'asjohnston', text: 'On the right, toward the river. That is where we win this.', places: ['Peach Orchard'] },
       ],
     },
     {
@@ -225,8 +225,8 @@ export const SHILOH: Scenario = {
       lines: (s) => [
         { speaker: 'narrator', text: 'The musket balls come through the thickets so fast that the men say it sounds like a nest of hornets. The name will stick.' },
         unit(s, 'u_peabody') || unit(s, 'u_miller')
-          ? { speaker: 'prentiss', text: "General Grant says to hold this road at all hazards. So that's what we'll do." }
-          : { speaker: 'whlwallace', text: "They have to cross that open field to get to us. Let them come." },
+          ? { speaker: 'prentiss', text: "General Grant says to hold this road at all hazards. So that's what we'll do.", places: ["Hornet's Nest"] }
+          : { speaker: 'whlwallace', text: "They have to cross that open field to get to us. Let them come.", places: ["Hornet's Nest"] },
         { speaker: 'bragg', text: 'Send the brigades in again. They will break.' },
       ],
     },
@@ -245,8 +245,8 @@ export const SHILOH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 9 && side(s, 'confederate').some((u) => u.type === 'artillery'),
       lines: [
-        { speaker: 'ruggles', text: "Infantry alone won't shift them. Bring me every gun you can find. Fifty, if there are fifty." },
-        { speaker: 'webster', text: 'General Grant, the siege guns are in line above the landing. If they get this far, they get all of it at once.' },
+        { speaker: 'ruggles', text: "Infantry alone won't shift them. Bring me every gun you can find. Fifty, if there are fifty.", places: ["Hornet's Nest"] },
+        { speaker: 'webster', text: 'General Grant, the siege guns are in line above the landing. If they get this far, they get all of it at once.', to: 'grant' },
       ],
     },
     {
@@ -254,8 +254,8 @@ export const SHILOH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && !!unit(s, 'u_ammen'),
       lines: [
-        { speaker: 'buell', text: 'Nelson\'s men are coming off the boats, through a crowd of runaways under the bluff. Your army looks beaten, General Grant.' },
-        { speaker: 'grant', text: 'It has been a hard day. Put them on the left, by the ravine. We attack in the morning.' },
+        { speaker: 'buell', text: 'Nelson\'s men are coming off the boats, through a crowd of runaways under the bluff. Your army looks beaten, General Grant.', places: ['Pittsburg Landing'] },
+        { speaker: 'grant', text: 'It has been a hard day. Put them on the left, by the ravine. We attack in the morning.', places: ['Dill Branch'] },
       ],
     },
     {
@@ -283,7 +283,7 @@ export const SHILOH: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
-        { speaker: 'bragg', text: "We're on the bluff! One more push and they go into the river!" },
+        { speaker: 'bragg', text: "We're on the bluff! One more push and they go into the river!", places: ['Pittsburg Landing'] },
         { speaker: 'grant', text: 'Every man who can stand, to the landing. Now!' },
       ],
     },
@@ -301,7 +301,7 @@ export const SHILOH: Scenario = {
       trigger: 'afterAction',
       when: (s) => left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'hurlbut', text: 'Half my division is gone, and there are thousands hiding under the bluff who will not come out.' },
+        { speaker: 'hurlbut', text: 'Half my division is gone, and there are thousands hiding under the bluff who will not come out.', places: ['Pittsburg Landing'] },
         { speaker: 'grant', text: "Then we fight with the half that's here." },
       ],
     },

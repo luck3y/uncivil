@@ -4,6 +4,7 @@ import {
   type ActionContext,
   type AttackResult,
   type Edge,
+  type Reinforcement,
   type GameEventTrigger,
   type GameState,
   type Point,
@@ -465,21 +466,24 @@ export interface Arrival {
 /** How many turns ahead reinforcements are announced. */
 const ARRIVAL_NOTICE = 5;
 
+/** Which edge of the map a coming unit is nearest to, or the one its scenario says it comes from. */
+export function reinforcementEdge(sc: Scenario, r: Reinforcement, u: UnitSpec): Edge {
+  if (r.from) return r.from;
+  const d: [Edge, number][] = [['west', u.x], ['east', sc.width - 1 - u.x], ['north', u.y], ['south', sc.height - 1 - u.y]];
+  return d.reduce((a, b) => (b[1] < a[1] ? b : a))[0];
+}
+
 /** The next reinforcements at each place, soonest first. Later ones near the same spot wait until those are in. */
 export function comingArrivals(state: GameState): Arrival[] {
   const sc = state.scenario;
   const out: Arrival[] = [];
-  const nearest = (u: UnitSpec): Edge => {
-    const d: [Edge, number][] = [['west', u.x], ['east', sc.width - 1 - u.x], ['north', u.y], ['south', sc.height - 1 - u.y]];
-    return d.reduce((a, b) => (b[1] < a[1] ? b : a))[0];
-  };
   for (const r of [...sc.reinforcements].sort((a, b) => a.turn - b.turn)) {
     const turns = r.turn - state.turn;
     const here = turns < 0 || (turns === 0 && (r.side === sc.firstSide || r.side === state.active));
     if (here || turns > ARRIVAL_NOTICE) continue;
     for (const edge of ['north', 'south', 'east', 'west'] as Edge[]) {
       const at = (u: UnitSpec) => (edge === 'north' || edge === 'south' ? u.x : u.y);
-      const units = r.units.filter((u) => (r.from ?? nearest(u)) === edge).sort((a, b) => at(a) - at(b));
+      const units = r.units.filter((u) => reinforcementEdge(sc, r, u) === edge).sort((a, b) => at(a) - at(b));
       const groups: UnitSpec[][] = [];
       for (const u of units) {
         const last = groups.at(-1);
