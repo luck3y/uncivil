@@ -189,20 +189,25 @@ function print(scene: Phaser.Scene, page: FrontPage): Phaser.GameObjects.Contain
   return c;
 }
 
-/** Show front pages in turn, with a way back to the earlier ones. Resolves when the player leaves the last. */
+/** Show front pages in turn, with a way back to the earlier ones, which can then be left directly too. Resolves when the player is done. */
 export async function showPapers(scene: Phaser.Scene, pages: FrontPage[], extra?: PaperExtra): Promise<void> {
   const seen = new Set<number>();
   let i = 0;
   while (i < pages.length) {
-    const choice = await showPaper(scene, pages[i], i > 0, !seen.has(i), extra);
+    const again = seen.has(i);
+    const leave = again && i < pages.length - 1 ? pages[pages.length - 1].next : undefined;
+    const choice = await showPaper(scene, pages[i], { back: i > 0, leave, spin: !again, extra });
     if (choice === 'extra') return extra!.go();
+    if (choice === 'leave') return;
     seen.add(i);
     i += choice === 'back' ? -1 : 1;
   }
 }
 
-/** Put one front page on the screen, spinning if it is new, until a button is pressed. */
-function showPaper(scene: Phaser.Scene, page: FrontPage, canGoBack: boolean, spin: boolean, extra?: PaperExtra): Promise<'next' | 'back' | 'extra'> {
+type PaperChoice = 'next' | 'back' | 'leave' | 'extra';
+
+/** Put one front page on the screen until a button is pressed. `leave` labels a button that skips the pages after it. */
+function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, spin, extra }: { back: boolean; leave?: string; spin: boolean; extra?: PaperExtra }): Promise<PaperChoice> {
   return new Promise((resolve) => {
     const layer = scene.add.container(0, 0).setDepth(200);
     layer.add(scene.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.6).setOrigin(0).setInteractive());
@@ -210,26 +215,27 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, canGoBack: boolean, spi
     layer.add(paper);
 
     const keys = scene.input.keyboard;
-    const close = (choice: 'next' | 'back' | 'extra') => {
-      keys?.off('keydown-SPACE', next);
-      keys?.off('keydown-ENTER', next);
+    const close = (choice: PaperChoice) => {
+      keys?.off('keydown-SPACE', onward);
+      keys?.off('keydown-ENTER', onward);
       layer.destroy(true);
       resolve(choice);
     };
-    const next = () => close('next');
+    const onward = () => close(leave ? 'leave' : 'next');
     const landed = () => {
       const buttons: [string, () => void][] = [['Read more on Wikipedia', () => openPage(page.wikipedia)]];
       if (extra) buttons.push([extra.label, () => close('extra')]);
-      if (canGoBack) buttons.push(['Back to the battle result', () => close('back')]);
-      buttons.push([page.next, next]);
+      if (back) buttons.push(['Back to the battle result', () => close('back')]);
+      buttons.push([page.next, () => close('next')]);
+      if (leave) buttons.push([leave, () => close('leave')]);
       const w = 270;
       const gap = 20;
       const y = extra ? 648 : 655;
       const x0 = (GAME_W + gap - buttons.length * (w + gap)) / 2;
       buttons.forEach(([label, go], i) => layer.add(makeButton(scene, x0 + i * (w + gap), y, w, 46, label, go, { fontSize: 17 })));
       if (extra) layer.add(scene.add.text(GAME_W / 2, 707, extra.note, { fontFamily: FONT, fontSize: '13px', color: '#fff8e0', fontStyle: 'italic' }).setOrigin(0.5));
-      keys?.on('keydown-SPACE', next);
-      keys?.on('keydown-ENTER', next);
+      keys?.on('keydown-SPACE', onward);
+      keys?.on('keydown-ENTER', onward);
     };
     const tilt = -1.2;
     paper.setAngle(tilt);
