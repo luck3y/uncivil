@@ -1,0 +1,9 @@
+Scene: Confederate victory
+==========================
+
+Made with PixelLab. 344x192 pixels. Sky and ground are transparent; build_scenes.py paints them. Season: none in the
+original, a misty summer or autumn dusk once painted.
+
+Tired Confederate soldiers in gray and butternut rest along a low stone wall after holding it, some waving their hats.
+An officer on a dark brown horse on the left, a bronze cannon on the right, hats and broken gear on the ground.
+No flags, no particular battle, and nobody by name.

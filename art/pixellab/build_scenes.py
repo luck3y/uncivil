@@ -1,0 +1,127 @@
+"""Paint skies and ground behind the story scenes, which PixelLab draws on a transparent background.
+
+Run from the project folder: python art/pixellab/build_scenes.py [output folder]
+Needs Pillow and NumPy.
+"""
+import sys
+
+import numpy as np
+from PIL import Image
+
+W, H = 344, 192
+YY, XX = np.mgrid[:H, :W]
+BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16
+
+
+def rgb(c):
+    return [int(c[i:i + 2], 16) for i in (1, 3, 5)]
+
+
+def bands(colors, top, bottom):
+    """Flat bands of color from top to bottom, with a dithered edge between them."""
+    t = np.clip((YY - top) / (bottom - top), 0, 1) * (len(colors) - 1)
+    f = np.clip((t % 1 - .3) / .4, 0, 1)
+    k = np.minimum(len(colors) - 1, t.astype(int) + (f > BAYER[YY % 4, XX % 4]))
+    return np.array([rgb(c) for c in colors], np.uint8)[k]
+
+
+def clouds(pic, places, colors, seed):
+    rng = np.random.default_rng(seed)
+    for cx, cy, w in places:
+        for j, (share, c) in enumerate(zip((.55, 1, .8), colors)):
+            x0 = int(cx - w * share / 2 + rng.integers(-4, 5))
+            pic[cy + j * 2:cy + j * 2 + 2, max(0, x0):int(x0 + w * share)] = rgb(c)
+
+
+def sun(pic, x, y, rings):
+    for r, c in rings:
+        pic[np.hypot(XX - x, YY - y) < r] = rgb(c)
+
+
+def hills(pic, base, amp, color, phase):
+    x = np.arange(W)
+    top = (base - amp * np.sin(x / 38 + phase) - amp * .5 * np.sin(x / 15 + phase)).astype(int)
+    pic[YY >= top[None, :]] = rgb(color)
+
+
+def woods(pic, base, height, color, seed):
+    """A line of round treetops standing on `base`."""
+    rng = np.random.default_rng(seed)
+    x = -4
+    while x < W + 6:
+        r = rng.integers(4, 8)
+        top = base - rng.integers(height // 2, height)
+        pic[(np.hypot(XX - x, YY - top) < r) | ((abs(XX - x) < r) & (YY >= top) & (YY < base))] = rgb(color)
+        x += rng.integers(4, 8)
+
+
+def grass(pic, top, colors, seed, tufts):
+    """A field that gets darker toward the viewer, with blades of grass that get bigger."""
+    field = bands(colors, top, H)
+    mask = YY >= top
+    pic[mask] = field[mask]
+    rng = np.random.default_rng(seed)
+    shades = [rgb(c) for c in colors]
+    for _ in range(tufts):
+        y = int(top + 3 + (H - top - 3) * rng.random() ** .8)
+        x = int(rng.integers(0, W))
+        near = (y - top) / (H - top)
+        k = int(near * (len(shades) - 1))
+        shade = shades[max(0, k - 1)] if rng.random() < .5 else shades[min(len(shades) - 1, k + 1)]
+        tall = 1 + int(near * 3)
+        pic[max(top, y - tall):y, x] = shade
+        if near > .3 and x + 2 < W:
+            pic[max(top, y - tall + 1):y, x + 2] = shade
+
+
+def mist(pic, rows, color, seed):
+    """Long dithered streaks lying over the field."""
+    rng = np.random.default_rng(seed)
+    for y, thick, count in rows:
+        for _ in range(count):
+            x0, w = int(rng.integers(-40, W)), int(rng.integers(50, 130))
+            d = np.abs(XX - x0 - w / 2) / (w / 2)
+            streak = (YY >= y) & (YY < y + thick) & (d < 1) & ((1 - d) * 1.1 > BAYER[YY % 4, XX % 4])
+            pic[streak] = rgb(color)
+
+
+def union_victory():
+    pic = bands(['#4a4a78', '#6d5580', '#94607f', '#bd6f74', '#dd8562', '#efa258', '#f7c066', '#fbd98a'], 0, 135)
+    sun(pic, 92, 100, ((30, '#fbd98a'), (22, '#ffeab0'), (15, '#fff7d8')))
+    clouds(pic, ((60, 34, 46), (268, 28, 60), (222, 58, 38), (30, 66, 30), (312, 74, 34), (128, 20, 26)), ('#f2b07a', '#d98572', '#a9657c'), 4)
+    hills(pic, 112, 7, '#8a5a72', 0)
+    hills(pic, 122, 6, '#5d4a5c', 2)
+    return pic
+
+
+def confederate_victory():
+    pic = bands(['#2f2c52', '#453a68', '#654a79', '#8a5a80', '#b36d78', '#d98a6c', '#efad74'], 0, 84)
+    sun(pic, 214, 78, ((17, '#efad74'), (12, '#f8cf92'), (8, '#ffe9bd')))
+    clouds(pic, ((120, 22, 70), (250, 32, 54), (40, 14, 40), (180, 50, 44), (312, 54, 46), (118, 60, 30)), ('#c9808a', '#94607f', '#5d4672'), 7)
+    woods(pic, 88, 11, '#584a68', 2)
+    woods(pic, 93, 9, '#3a3650', 5)
+    grass(pic, 92, ['#8d8172', '#77754f', '#63683f', '#525a36', '#424b2f', '#343c28'], 3, 2600)
+    mist(pic, ((90, 3, 5), (95, 3, 6), (101, 2, 4), (109, 2, 3)), '#b39c9c', 9)
+    return pic
+
+
+def shadows(pic, scene, rows):
+    """Darker ground just under the figures, so that they stand on it."""
+    solid = np.array(scene)[..., 3] > 0
+    for dy, share in rows:
+        under = np.zeros_like(solid)
+        under[dy:] = solid[:-dy]
+        spot = under & ~solid & (YY > 120) & (share > BAYER[YY % 4, XX % 4])
+        pic[spot] = (pic[spot] * .72).astype(np.uint8)
+
+
+if __name__ == '__main__':
+    out = sys.argv[1] if len(sys.argv) > 1 else 'src/assets/scenes'
+    for name, paint in (('union-victory', union_victory), ('confederate-victory', confederate_victory)):
+        scene = Image.open(f'art/pixellab/scene-{name}.png').convert('RGBA')
+        pic = paint()
+        if name == 'confederate-victory':
+            shadows(pic, scene, ((1, 1), (2, 1), (3, .6), (4, .4)))
+        result = Image.fromarray(pic).convert('RGBA')
+        result.alpha_composite(scene)
+        result.convert('RGB').save(f'{out}/{name}.png', optimize=True)

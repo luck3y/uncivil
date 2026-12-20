@@ -1,7 +1,7 @@
 Scene: Union victory
 ====================
 
-Made with PixelLab. 344x192 pixels. The sky is transparent, so one has to be painted behind it. Season: summer or autumn, sunset.
+Made with PixelLab. 344x192 pixels. The sky is transparent; build_scenes.py paints a sunset. Season: summer or autumn, sunset.
 
 A row of Union soldiers in dark blue cheers on a captured hilltop, with caps and muskets raised. The man in the middle holds
 a large United States flag. A broken rail fence on the left, a bronze cannon on the right, a wisp of smoke on the grass.
