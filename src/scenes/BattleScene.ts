@@ -1502,13 +1502,13 @@ export class BattleScene extends Phaser.Scene {
     const w = PANEL_W - 32;
     if (!ch) {
       if (corps) {
-        this.infoPlate.add(makeCorpsFlag(this, x + 7, y + 8, corps));
-        this.infoPlate.add(this.add.text(x + 20, y, corpsLabel(this.state, corps), { ...lettering(13, 'bold'), color: INK }));
+        const flag = makeCorpsFlag(this, x, y + 8, corps);
+        this.infoPlate.add([flag, this.add.text(x + flag.width + 6, y, corpsLabel(this.state, corps), { ...lettering(13, 'bold'), color: INK })]);
       }
       return height;
     }
     this.infoPlate.add(makePortrait(this, ch, x + 23, y + 31, 60));
-    if (corps) this.infoPlate.add(makeCorpsFlag(this, x + 42, y + 4, corps));
+    if (corps) this.infoPlate.add(makeCorpsFlag(this, x + 49, y + 4, corps, 'right'));
     const tx = x + 54;
     const tw = w - 54;
     const plate = stretched(this, 'brown', tx, y, tw, 26);
@@ -1548,9 +1548,10 @@ export class BattleScene extends Phaser.Scene {
       rows.forEach((e, i) => {
         const cx = x + k * (w / 2);
         const cy = y + 20 + i * step;
-        this.infoPlate.add(makeCorpsFlag(this, cx + 7, cy + 7, e));
-        const t = this.add.text(cx + 18, cy, corpsLabel(this.state, e), { ...lettering(12), color: INK });
-        t.setScale(Math.min(1, step / 17, (w / 2 - 22) / t.width));
+        const flag = makeCorpsFlag(this, cx, cy + 7, e);
+        this.infoPlate.add(flag);
+        const t = this.add.text(cx + flag.width + 4, cy, corpsLabel(this.state, e), { ...lettering(12), color: INK });
+        t.setScale(Math.min(1, step / 17, (w / 2 - flag.width - 8) / t.width));
         this.infoPlate.add(t);
       });
     });

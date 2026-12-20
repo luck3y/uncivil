@@ -94,11 +94,11 @@ export function makeArrivalArrow(scene: Phaser.Scene, x: number, y: number, a: A
 }
 
 /** The corps a unit belongs to, flagged in its top right corner. */
-export type CorpsMark = { color: number; n: number };
+export type CorpsMark = { color: number; mark: string };
 
 export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true, corps?: CorpsMark): Phaser.GameObjects.Container {
   const c = getUnitStyle() === 'modern' ? makeModernUnit(scene, u, dimIfActed) : makeTraditionalUnit(scene, u, dimIfActed);
-  if (corps) c.add(makeCorpsFlag(scene, 14, -14, corps));
+  if (corps) c.add(makeCorpsFlag(scene, 21, -14, corps, 'right'));
   return c;
 }
 
