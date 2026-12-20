@@ -592,8 +592,8 @@ export function makePortrait(scene: Phaser.Scene, ch: Character, x: number, y: n
   const g = scene.add.graphics();
   c.add(g);
   const side = ch.side === 'neutral' ? null : SIDE_COLORS[ch.side];
-  g.fillStyle(0x000000, 0.25).fillRoundedRect(-49, -62, 104, 132, 6);
-  g.fillStyle(side ? side.light : 0xb7a67a, 1).fillRoundedRect(-52, -66, 104, 132, 6);
+  g.fillStyle(0x000000, 0.25).fillRect(-49, -62, 104, 132);
+  g.fillStyle(side ? side.light : 0xb7a67a, 1).fillRect(-50, -64, 100, 128);
   const photo = pixelPortrait(scene, ch.id);
   if (ch.side === 'neutral' && !photo) {
     drawNewspaper(scene, c, g);
@@ -606,7 +606,10 @@ export function makePortrait(scene: Phaser.Scene, ch: Character, x: number, y: n
   if (photo) c.add(photo);
   const frame = scene.add.graphics();
   c.add(frame);
-  frame.lineStyle(3, INK, 1).strokeRoundedRect(-52, -66, 104, 132, 6);
-  frame.lineStyle(1, GOLD, 0.9).strokeRoundedRect(-49, -63, 98, 126, 4);
+  // square, with a step at each corner
+  frame.fillStyle(INK, 1).fillRect(-50, -66, 100, 3).fillRect(-50, 63, 100, 3).fillRect(-52, -64, 3, 128).fillRect(49, -64, 3, 128);
+  frame.fillStyle(GOLD, 1).fillRect(-49, -63, 98, 2).fillRect(-49, 61, 98, 2).fillRect(-49, -63, 2, 126).fillRect(47, -63, 2, 126);
+  frame.fillStyle(INK, 1);
+  for (const [cx, cy] of [[-49, -63], [45, -63], [-49, 59], [45, 59]]) frame.fillRect(cx, cy, 4, 4);
   return c.setScale(height / 132);
 }

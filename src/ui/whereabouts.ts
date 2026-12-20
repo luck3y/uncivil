@@ -6,7 +6,7 @@ import { pendingReinforcements, reinforcementEdge } from '../engine/rules';
 import type { Character, DialogLine, GameState, MapLabel, Point, Scenario, Unit } from '../engine/types';
 import { tileX, tileY } from './draw';
 import { makePortrait } from './portraits';
-import { FONT, GAME_H, MAP_X, MAP_Y, PANEL_X, SIDE_COLORS, TILE } from './theme';
+import { lettering, GAME_H, MAP_X, MAP_Y, PANEL_X, SIDE_COLORS, TILE } from './theme';
 
 export interface Place extends Point {
   name?: string;
@@ -169,7 +169,7 @@ export function drawMarkers(scene: Phaser.Scene, state: GameState, markers: Mark
     const above = Math.sin(a) > 0.7;
     const side = ch.side === 'neutral' ? '#ffffff' : SIDE_COLORS[ch.side].css;
     const name = scene.add
-      .text(x, above ? y - PH / 2 - 7 : y + PH / 2 + 7, shortName(state, ch), { fontFamily: FONT, fontSize: '12px', color: side, fontStyle: 'bold' })
+      .text(x, above ? y - PH / 2 - 7 : y + PH / 2 + 7, shortName(state, ch), { ...lettering(12, 'bold'), color: side })
       .setOrigin(0.5, above ? 1 : 0)
       .setStroke('#fff8e0', 4);
     name.setX(Phaser.Math.Clamp(x, left + name.width / 2 + 2, right - name.width / 2 - 2));
@@ -193,6 +193,7 @@ export function drawPlaces(scene: Phaser.Scene, places: Place[]): Phaser.GameObj
   const layer = scene.add.container(0, 0);
   const g = scene.add.graphics();
   layer.add(g);
+  const tags: Phaser.Geom.Rectangle[] = [];
   for (const p of places) {
     const { tiles } = p;
     const x = tileX(p.x) + TILE / 2;
@@ -224,8 +225,11 @@ export function drawPlaces(scene: Phaser.Scene, places: Place[]): Phaser.GameObj
       g.lineStyle(1.5, 0xffffff, 1).strokeCircle(x, y, 33.5);
     }
     if (!p.name) continue;
-    const t = scene.add.text(x, y - 45 < MAP_Y + 8 ? y + 45 : y - 45, p.name, { fontFamily: FONT, fontSize: '15px', color: '#ffffff', fontStyle: 'bold' }).setOrigin(0.5).setStroke('#1a1a1a', 5);
+    const t = scene.add.text(x, y - 45 < MAP_Y + 8 ? y + 45 : y - 45, p.name, { ...lettering(15, 'bold'), color: '#ffffff' }).setOrigin(0.5).setStroke('#1a1a1a', 5);
     t.setX(Phaser.Math.Clamp(x, MAP_X + t.width / 2 + 3, PANEL_X - 12 - t.width / 2 - 3));
+    // two places side by side: raise the second name above the first
+    while (tags.some((r) => Phaser.Geom.Rectangle.Overlaps(r, t.getBounds())) && t.y > MAP_Y + 30) t.y -= 22;
+    tags.push(t.getBounds());
     layer.add(t);
   }
   return layer;

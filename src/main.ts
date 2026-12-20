@@ -4,9 +4,10 @@ import { CampaignScene } from './scenes/CampaignScene';
 import { GalleryScene } from './scenes/GalleryScene';
 import { SelectScene } from './scenes/SelectScene';
 import { TitleScene } from './scenes/TitleScene';
+import { loadFonts } from './ui/fonts';
 import { GAME_H, GAME_W } from './ui/theme';
 
-new Phaser.Game({
+void loadFonts().then(() => new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
   width: GAME_W,
@@ -14,4 +15,4 @@ new Phaser.Game({
   backgroundColor: '#1b1712',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   scene: [TitleScene, SelectScene, CampaignScene, GalleryScene, BattleScene],
-});
+}));

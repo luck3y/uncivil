@@ -6,7 +6,7 @@ import type { GameState, Side, Unit } from '../engine/types';
 import { addSideTag, drawUnitTile, makeUnitFigure } from './figures';
 import { addMap } from './mapart';
 import { getUnitStyle } from './settings';
-import { FONT, MAP_X, MAP_Y, SIDE_COLORS, TILE } from './theme';
+import { lettering, MAP_X, MAP_Y, SIDE_COLORS, TILE } from './theme';
 
 export const tileX = (x: number) => MAP_X + x * TILE;
 export const tileY = (y: number) => MAP_Y + y * TILE;
@@ -87,7 +87,7 @@ export function makeArrivalArrow(scene: Phaser.Scene, x: number, y: number, a: A
   shape(2, a.turns <= 1 ? 0xffd84a : 0xffffff);
   shape(0, SIDE_COLORS[a.side].main);
   c.add(g);
-  c.add(scene.add.text(bx, by, String(a.turns), { fontFamily: FONT, fontSize: '20px', color: '#ffffff', fontStyle: 'bold' }).setOrigin(0.5).setStroke('#1a1a1a', 3));
+  c.add(scene.add.text(bx, by, String(a.turns), { ...lettering(20, 'bold'), color: '#ffffff' }).setOrigin(0.5).setStroke('#1a1a1a', 3));
   addSideTag(scene, c, a.side);
   return c;
 }
@@ -117,7 +117,7 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true)
   const hp = displayHp(u);
   if (hp < 10) {
     const t = scene.add
-      .text(20, 21, String(hp), { fontFamily: FONT, fontSize: '14px', color: '#ffffff', fontStyle: 'bold' })
+      .text(20, 21, String(hp), { ...lettering(14, 'bold'), color: '#ffffff' })
       .setOrigin(1, 1)
       .setStroke('#000000', 3);
     c.add(t);
@@ -139,7 +139,7 @@ function makeModernUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phas
     c.add(b);
     c.add(
       scene.add
-        .text(14.5, 13.5, String(hp), { fontFamily: FONT, fontSize: '13px', color: '#ffffff', fontStyle: 'bold' })
+        .text(14.5, 13.5, String(hp), { ...lettering(13, 'bold'), color: '#ffffff' })
         .setOrigin(0.5),
     );
   }

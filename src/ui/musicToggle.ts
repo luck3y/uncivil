@@ -1,9 +1,9 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { DIALOG_SECONDS, getAutoDialog, getDialogSeconds, getSkipDialog, getSkipNotes, getVolume, setAutoDialog, setDialogSeconds, setSkipDialog, setSkipNotes, setVolume, type VolumeKind } from './settings';
-import { FONT, INK, PAPER, PAPER_DARK } from './theme';
-import { icon, makeSlider, panel, stretched } from './widgets';
+import { DIALOG_SECONDS, getAutoDialog, getDialogSeconds, getSkipDialog, getSkipNotes, getTypeDialog, getVolume, setAutoDialog, setDialogSeconds, setSkipDialog, setSkipNotes, setTypeDialog, setVolume, type VolumeKind } from './settings';
+import { lettering, INK, PAPER, PAPER_DARK } from './theme';
+import { icon, makeSlider, panel, plaque, stretched } from './widgets';
 
 const BTN_W = 118;
 const BTN_H = 28;
@@ -15,7 +15,7 @@ function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: string | n
   const g = scene.add.graphics().setDepth(DEPTH);
   const art = stretched(scene, 'brown', x, y, BTN_W, BTN_H)?.setDepth(DEPTH);
   const label = scene.add
-    .text(x + BTN_W / 2, y + BTN_H / 2, '', { fontFamily: FONT, fontSize: '14px', color: '#efe3c2', fontStyle: 'bold' })
+    .text(x + BTN_W / 2, y + BTN_H / 2, '', { ...lettering(14, 'bold'), color: '#efe3c2' })
     .setOrigin(0.5)
     .setDepth(DEPTH + 1);
   const draw = (hover = false) => {
@@ -66,7 +66,7 @@ export function addAudioControls(scene: Phaser.Scene, x: number, y: number, capt
   const draw = addToggle(scene, x, y, 'M', () => (music.isEnabled ? '♪ Music: on' : '♪ Music: off'), () => music.toggle());
   addToggle(scene, x - 2 * (BTN_W + 8), y, null, () => 'Options', () => {
     if (options) return closeOptions();
-    options = openOptions(scene, x + BTN_W, y + BTN_H + 8, sampleSpeech, drawSounds);
+    options = openOptions(scene, x + BTN_W, y + BTN_H + 24, sampleSpeech, drawSounds);
   });
   // a click anywhere else closes the panel
   scene.input.on('pointerdown', closeOptions);
@@ -75,7 +75,7 @@ export function addAudioControls(scene: Phaser.Scene, x: number, y: number, capt
   scene.input.keyboard?.on('keydown', () => music.unlock());
 
   const caption = scene.add
-    .text(captionX, captionY, '', { fontFamily: FONT, fontSize: '14px', color: '#fff8e0', fontStyle: 'italic' })
+    .text(captionX, captionY, '', { ...lettering(14), color: '#fff8e0' })
     .setStroke('#2b2419', 4)
     .setDepth(95)
     .setAlpha(0);
@@ -104,14 +104,14 @@ export function addAudioControls(scene: Phaser.Scene, x: number, y: number, capt
 /** The options panel: volume sliders, auto dialog and what to skip, with its top right corner at (right, y). */
 function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, drawSounds: () => void) {
   const w = 364;
-  const h = 312;
+  const h = 358;
   const sliderX = 180;
   const sliderW = 118;
   const x = right - w;
   const layer = scene.add.container(0, 0).setDepth(DEPTH + 10);
   const backing = scene.add.rectangle(x, y, w, h, 0x000000, 0).setOrigin(0).setInteractive();
   backing.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => ev.stopPropagation());
-  layer.add([backing, panel(scene, x, y, w, h)]);
+  layer.add([backing, panel(scene, x, y, w, h), plaque(scene, x + w / 2, y, 'Options', 'brown', { centred: true })]);
 
   const isOn = (kind: VolumeKind) => (kind === 'music' ? music.isEnabled : sfx.isEnabled);
   const rows: [VolumeKind, string, () => void][] = [
@@ -119,9 +119,9 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     ['sfx', 'Sounds', () => sfx.play((s, t) => s.strike(t, 'infantry', 0.5))],
     ['speech', 'Speech', sampleSpeech],
   ];
-  const rowY = (i: number) => y + 31 + i * 40 + (i > 2 ? 10 : 0); // a gap before the dialog options
-  const label = (cy: number, text: string) => scene.add.text(x + 16, cy, text, { fontFamily: FONT, fontSize: '15px', color: INK, fontStyle: 'bold' }).setOrigin(0, 0.5);
-  const valueText = (cy: number) => scene.add.text(right - 16, cy, '', { fontFamily: FONT, fontSize: '14px', color: INK }).setOrigin(1, 0.5);
+  const rowY = (i: number) => y + 38 + i * 40 + (i > 2 ? 10 : 0); // a gap before the dialog options
+  const label = (cy: number, text: string) => scene.add.text(x + 16, cy, text, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5);
+  const valueText = (cy: number) => scene.add.text(right - 16, cy, '', { ...lettering(14), color: INK }).setOrigin(1, 0.5);
   const redraws = rows.map(([kind, name, sample], i) => {
     const cy = rowY(i);
     const percent = valueText(cy);
@@ -153,7 +153,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   });
   const refresh = () => redraws.forEach((r) => r());
 
-  layer.add(scene.add.rectangle(x + 14, y + 133, w - 28, 1, 0x8b7d5a).setOrigin(0));
+  layer.add(scene.add.rectangle(x + 14, y + 141, w - 28, 1, 0x8b7d5a).setOrigin(0));
   const seconds = valueText(rowY(4));
   const writeSeconds = () => seconds.setText(`${getDialogSeconds()}s`);
   const range = DIALOG_SECONDS.max - DIALOG_SECONDS.min;
@@ -200,7 +200,8 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     speed.refresh();
   });
   layer.add([label(rowY(4), 'Dialog speed'), seconds, speed]);
-  addSwitch(5, 'Skip dialog', getSkipDialog, setSkipDialog);
-  addSwitch(6, 'Skip historical notes', getSkipNotes, setSkipNotes);
+  addSwitch(5, 'Type out dialog', getTypeDialog, setTypeDialog);
+  addSwitch(6, 'Skip dialog', getSkipDialog, setSkipDialog);
+  addSwitch(7, 'Skip historical notes', getSkipNotes, setSkipNotes);
   return { layer, refresh };
 }

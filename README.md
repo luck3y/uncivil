@@ -11,7 +11,7 @@ screen, or watch the computer play itself.
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
 period accounts. The music and sound effects are synthesized live, so there are no audio files. The soldiers, portraits and screens are drawn in code. The newspapers use period pictures from Wikimedia Commons.
 
-The map tiles, the soldiers and the portraits of the main commanders were generated with [PixelLab](https://www.pixellab.ai/). Details: [tiles](src/assets/tiles/CREDITS.md), [soldiers](src/assets/units/CREDITS.md), [portraits](src/assets/portraits/CREDITS.md).
+The map tiles, the soldiers and the portraits of the main commanders were generated with [PixelLab](https://www.pixellab.ai/). Details: [tiles](src/assets/tiles/CREDITS.md), [soldiers](src/assets/units/CREDITS.md), [portraits](src/assets/portraits/CREDITS.md). The pixel lettering is the free font VT323; see [fonts](src/assets/fonts/CREDITS.md).
 
 ## Running it
 
@@ -109,6 +109,9 @@ box fills up, then the next line appears. **Dialog speed** sets how long each li
 stays up, from 3 to 7 seconds. With spoken dialog, a longer line stays until the voice
 has finished. You can still click or press **Space** to skip ahead,
 and the timer waits while the options are open.
+
+**Type out dialog** (on by default) shows speech one letter at a time. A click or Space shows
+the whole line at once, and the next one moves on.
 
 **Skip dialog** (off by default) leaves out the conversations between commanders. You
 still get your orders before a battle, turn banners, the battle log, and the victory or

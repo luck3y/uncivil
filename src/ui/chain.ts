@@ -4,7 +4,7 @@ import * as Phaser from 'phaser';
 import type { GameState, Point, Unit } from '../engine/types';
 import { chainOver, leaderOf, seatOf, type Command } from '../scenario/command';
 import { tileX, tileY } from './draw';
-import { FONT, MAP_X, MAP_Y, SIDE_COLORS, TILE } from './theme';
+import { lettering, MAP_X, MAP_Y, SIDE_COLORS, TILE } from './theme';
 
 interface Mark extends Point {
   stars: number;
@@ -112,7 +112,7 @@ export function drawChain(scene: Phaser.Scene, state: GameState, unit: Unit, at:
     for (let i = 0; i < m.stars; i++) layer.add(scene.add.star(x + (i - (m.stars - 1) / 2) * 12, sy, 5, 2.6, 6, c));
     if (!m.names.length) continue;
     const t = scene.add
-      .text(0, 0, m.names.join(', '), { fontFamily: FONT, fontSize: '13px', color: SIDE_COLORS[unit.side].css, fontStyle: 'bold' })
+      .text(0, 0, m.names.join(', '), { ...lettering(13, 'bold'), color: SIDE_COLORS[unit.side].css })
       .setOrigin(0.5)
       .setStroke('#fff8e0', 4);
     // above the stars, or wherever nearby is clear of the other names

@@ -4,7 +4,7 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getHistorical, setHistorical } from './settings';
-import { FONT, GAME_H, GAME_W, INK } from './theme';
+import { lettering, GAME_H, GAME_W, INK } from './theme';
 import { icon, panel } from './widgets';
 
 const BACKDROP = 'backdrop';
@@ -48,12 +48,12 @@ export function drawTitle(scene: Phaser.Scene, x: number, y: number) {
     scene.add.image(x, y, TITLE).setOrigin(0).setScale(3);
     return;
   }
-  scene.add.text(x, y + 26, 'MOST UNCIVIL', { fontFamily: FONT, fontSize: '84px', color: '#efe3c2', fontStyle: 'bold' }).setStroke('#1b1712', 8);
+  scene.add.text(x, y + 26, 'MOST UNCIVIL', { ...lettering(84, 'bold'), color: '#efe3c2' }).setStroke('#1b1712', 8);
 }
 
 /** Heading for a menu screen. */
 export function drawHeading(scene: Phaser.Scene, text: string) {
-  scene.add.text(30, 14, text, { fontFamily: FONT, fontSize: '40px', color: '#efe3c2', fontStyle: 'bold' }).setStroke('#1b1712', 7);
+  scene.add.text(30, 14, text, { ...lettering(40, 'bold'), color: '#efe3c2' }).setStroke('#1b1712', 7);
 }
 
 /** Tick box for historical mode, centred on (cx, y). */
@@ -71,10 +71,8 @@ function addCheckbox(scene: Phaser.Scene, cx: number, y: number, text: string, g
   const gap = 10;
   const label = scene.add
     .text(cx + (size + gap) / 2, y, text, {
-      fontFamily: FONT,
-      fontSize: '17px',
+      ...lettering(17, 'bold'),
       color: INK,
-      fontStyle: 'bold',
     })
     .setOrigin(0.5)
     .setDepth(1);

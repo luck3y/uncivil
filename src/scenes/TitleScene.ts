@@ -4,7 +4,7 @@ import { sfx } from '../audio/sfx';
 import { getCampaign, nextBattle } from '../campaign';
 import { TUTORIAL } from '../scenario/index';
 import { addAudioControls } from '../ui/musicToggle';
-import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
+import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import type { Unit, UnitType, Side } from '../engine/types';
 import { makeUnitCounter } from '../ui/draw';
 import { loadSoldiers } from '../ui/figures';
@@ -42,14 +42,14 @@ export class TitleScene extends Phaser.Scene {
       }, { fontSize: 18, look: 'gold' });
     }
     this.add
-      .text(110, 182, 'Battles of the American Civil War', { fontFamily: FONT, fontSize: '28px', color: '#efe3c2', fontStyle: 'italic' })
+      .text(110, 182, 'Battles of the American Civil War', { ...lettering(28), color: '#efe3c2' })
       .setOrigin(0, 0.5)
       .setStroke('#1b1712', 5);
 
     music.play('title');
     addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, sampleVoice);
     this.add
-      .text(GAME_W - 16, 50, 'Click anywhere to start the sound', { fontFamily: FONT, fontSize: '12px', color: '#fff8e0', fontStyle: 'italic' })
+      .text(GAME_W - 16, 50, 'Click anywhere to start the sound', { ...lettering(12), color: '#fff8e0' })
       .setOrigin(1, 0)
       .setStroke('#1b1712', 3)
       .setName('musicHint');
@@ -80,7 +80,7 @@ export class TitleScene extends Phaser.Scene {
         GAME_W / 2,
         GAME_H - 22,
         'Leaders and units are historical; dialog is dramatized. Maps, soldiers and portraits made with PixelLab. Newspaper pictures from Wikimedia Commons.',
-        { fontFamily: FONT, fontSize: '14px', color: '#fff8e0' },
+        { ...lettering(14), color: '#fff8e0' },
       )
       .setOrigin(0.5);
   }
@@ -92,9 +92,9 @@ export class TitleScene extends Phaser.Scene {
     const x = (GAME_W - w) / 2 + (i - 1) * (w + 24);
     const y = 206;
     panel(this, x, y, w, h);
-    this.add.text(x + w / 2, y + 34, title, { fontFamily: FONT, fontSize: '28px', color: INK, fontStyle: 'bold' }).setOrigin(0.5);
+    this.add.text(x + w / 2, y + 34, title, { ...lettering(28, 'bold'), color: INK }).setOrigin(0.5);
     this.add
-      .text(x + w / 2, y + 62, text, { fontFamily: FONT, fontSize: '16px', color: INK, align: 'center', lineSpacing: 3 })
+      .text(x + w / 2, y + 62, text, { ...lettering(16), color: INK, align: 'center', lineSpacing: 3 })
       .setOrigin(0.5, 0)
       .setWordWrapWidth(w - 44);
     makeButton(this, x + 24, y + h - 72, w - 48, 50, button, go, { fontSize: 19 });
@@ -106,10 +106,10 @@ export class TitleScene extends Phaser.Scene {
     const w = 540;
     const x = (GAME_W - w) / 2;
     panel(this, x, y, w, 128, 0.92);
-    this.add.text(x + 22, y + 18, 'Unit style', { fontFamily: FONT, fontSize: '17px', color: INK, fontStyle: 'bold' });
+    this.add.text(x + 22, y + 18, 'Unit style', { ...lettering(17, 'bold'), color: INK });
 
     let preview: Phaser.GameObjects.Container | null = null;
-    const caption = this.add.text(x + 22, y + 42, '', { fontFamily: FONT, fontSize: '13px', color: '#6b5d42', fontStyle: 'italic' });
+    const caption = this.add.text(x + 22, y + 42, '', { ...lettering(13), color: '#6b5d42' });
 
     const render = () => {
       const cur = getUnitStyle();
@@ -144,7 +144,7 @@ export class TitleScene extends Phaser.Scene {
     const w = 540;
     const x = (GAME_W - w) / 2;
     panel(this, x, y, w, 42, 0.92);
-    this.add.text(x + 22, y + 21, 'Dialog voices', { fontFamily: FONT, fontSize: '17px', color: INK, fontStyle: 'bold' }).setOrigin(0, 0.5);
+    this.add.text(x + 22, y + 21, 'Dialog voices', { ...lettering(17, 'bold'), color: INK }).setOrigin(0, 0.5);
     this.addChoice<DialogVoice>(x + w - 22, y + 5, [['mumble', 'Mumbling'], ['speech', 'Speech']], getDialogVoice, (id) => {
       setDialogVoice(id);
       sampleVoice();
@@ -161,7 +161,7 @@ export class TitleScene extends Phaser.Scene {
     const art = options.map((_o, i) => [stretched(this, 'cream', x + segW * i, y, segW, segH), stretched(this, 'brown', x + segW * i, y, segW, segH)]);
     const labels = options.map(([, label], i) =>
       this.add
-        .text(x + segW * i + segW / 2, y + segH / 2, label, { fontFamily: FONT, fontSize: '15px', color: INK, fontStyle: 'bold' })
+        .text(x + segW * i + segW / 2, y + segH / 2, label, { ...lettering(15, 'bold'), color: INK })
         .setOrigin(0.5),
     );
     const draw = () => {

@@ -6,7 +6,7 @@ import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { openPage } from '../ui/newspaper';
 import { makePortrait } from '../ui/portraits';
-import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
+import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, panel } from '../ui/widgets';
 
 const COLS = 8;
@@ -94,7 +94,7 @@ export class GalleryScene extends Phaser.Scene {
       const y = TOP + Math.floor(i / COLS) * CELL_H;
       const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - 55, y + 1, 110, 138).setVisible(false);
       const name = this.add
-        .text(x, y + 143, p.character.name, { fontFamily: FONT, fontSize: '13px', color: INK, fontStyle: 'bold', align: 'center' })
+        .text(x, y + 143, p.character.name, { ...lettering(13, 'bold'), color: INK, align: 'center' })
         .setOrigin(0.5, 0)
         .setWordWrapWidth(CELL_W - 6);
       const zone = this.add.zone(x, y + CELL_H / 2, CELL_W - 6, CELL_H - 4).setInteractive({ useHandCursor: true });
@@ -115,7 +115,7 @@ export class GalleryScene extends Phaser.Scene {
     grid.add([
       back,
       next,
-      this.add.text(GAME_W / 2, y + 23, `Page ${this.page + 1} of ${pages}`, { fontFamily: FONT, fontSize: '18px', color: '#fff8e0', fontStyle: 'bold' }).setOrigin(0.5).setStroke('#1b1712', 5),
+      this.add.text(GAME_W / 2, y + 23, `Page ${this.page + 1} of ${pages}`, { ...lettering(18, 'bold'), color: '#fff8e0' }).setOrigin(0.5).setStroke('#1b1712', 5),
     ]);
   }
 
@@ -154,7 +154,7 @@ export class GalleryScene extends Phaser.Scene {
     const side = ch.side === 'neutral' ? null : SIDE_COLORS[ch.side];
     const commander = p.tab === 'union' || p.tab === 'confederate';
     const text = (ty: number, s: string, size: number, color: string, style = '') =>
-      this.add.text(tx, ty, s, { fontFamily: FONT, fontSize: `${size}px`, color, fontStyle: style, lineSpacing: 2 }).setWordWrapWidth(tw);
+      this.add.text(tx, ty, s, { ...lettering(size, style), color, lineSpacing: 2 }).setWordWrapWidth(tw);
     const name = text(y + 26, ch.name, 30, side?.css ?? INK, 'bold');
     name.setScale(Math.min(1, tw / name.width));
     layer.add([

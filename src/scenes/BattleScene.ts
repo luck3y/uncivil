@@ -38,12 +38,12 @@ import { addAudioControls } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeGhostUnit, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
-import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
+import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
 import { drawChain } from '../ui/chain';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, whereabouts, type Marker, type Place } from '../ui/whereabouts';
-import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
-import { makeButton, panel, type Button } from '../ui/widgets';
+import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
+import { makeButton, panel, type Button, plaque } from '../ui/widgets';
 
 type InputMode = 'idle' | 'selected' | 'menu' | 'targeting' | 'endWarning' | 'busy' | 'over';
 type Controller = 'human' | 'ai';
@@ -59,6 +59,11 @@ export interface BattleOptions {
 }
 
 const MOVE_MS = 90; // per tile
+/** How far the name on a speech box sticks out above it. */
+const PLATE = 18;
+const LETTERS_PER_SECOND = 90;
+/** The colour inside the panels. */
+const PAPER_FILL = 0xedddbc;
 const AI_PAUSE = 260;
 const SHELL_MS = 380; // artillery shell flight
 
@@ -137,6 +142,8 @@ export class BattleScene extends Phaser.Scene {
   private dialogLine: DialogLine | null = null;
   /** The dialog now showing is story, which the Skip dialog option leaves out. */
   private telling = false;
+  /** The line being typed out: its text object, and how much of it shows so far. */
+  private typing: { text: Phaser.GameObjects.Text; full: string; shown: number; done: () => void } | null = null;
   private voiceLabel: Phaser.GameObjects.Text | null = null;
   /** Flashing highlights on the map for the current line. */
   private linePulses: Phaser.Tweens.Tween[] = [];
@@ -236,8 +243,8 @@ export class BattleScene extends Phaser.Scene {
       this.tryEndTurn();
     });
     this.input.keyboard?.on('keydown-V', () => this.toggleDialogVoice());
-    this.input.keyboard?.on('keydown-SPACE', () => this.advanceDialog());
-    this.input.keyboard?.on('keydown-ENTER', () => this.advanceDialog());
+    this.input.keyboard?.on('keydown-SPACE', () => this.hurryDialog());
+    this.input.keyboard?.on('keydown-ENTER', () => this.hurryDialog());
 
     const { SLEEP, WAKE, SHUTDOWN } = Phaser.Scenes.Events;
     this.events.on(SLEEP, () => sfx.hush());
@@ -274,9 +281,9 @@ export class BattleScene extends Phaser.Scene {
     const h = 220;
     const x = (GAME_W - w) / 2;
     const y = (GAME_H - h) / 2;
-    const title = this.add.text(GAME_W / 2, y + 44, 'Go back to the main menu?', { fontFamily: FONT, fontSize: '28px', color: INK, fontStyle: 'bold' }).setOrigin(0.5);
+    const title = plaque(this, GAME_W / 2, y, 'Go back to the main menu?', 'brown', { size: 26, centred: true });
     const text = this.add
-      .text(GAME_W / 2, y + 100, 'This battle will wait for you. You can resume it from the main menu until you start another battle or close the game.', { fontFamily: FONT, fontSize: '17px', color: INK, align: 'center', lineSpacing: 3 })
+      .text(GAME_W / 2, y + 86, 'This battle will wait for you. You can resume it from the main menu until you start another battle or close the game.', { ...lettering(17), color: INK, align: 'center', lineSpacing: 3 })
       .setOrigin(0.5)
       .setWordWrapWidth(w - 70);
     const stay = makeButton(this, x + 30, y + h - 70, 240, 48, 'Keep fighting', () => this.stay(), { fontSize: 18 });
@@ -284,7 +291,7 @@ export class BattleScene extends Phaser.Scene {
       this.stay();
       this.scene.switch('title');
     }, { fontSize: 18 });
-    layer.add([shade, panel(this, x, y, w, h), title, text, stay, go]);
+    layer.add([shade, panel(this, x, y, w, h), text, title, stay, go]);
   }
 
   /** Close the question and let the battle go on. */
@@ -365,7 +372,7 @@ export class BattleScene extends Phaser.Scene {
       const y = MAP_Y + 436;
       const h = GAME_H - 76 - y;
       panel(this, x, y, PANEL_W - 12, h, 1, true).setDepth(30);
-      this.hintText = this.add.text(x + 14, y + 12, '', { fontFamily: FONT, fontSize: '16px', color: INK, lineSpacing: 3 }).setWordWrapWidth(PANEL_W - 40).setDepth(31);
+      this.hintText = this.add.text(x + 14, y + 12, '', { ...lettering(16), color: INK, lineSpacing: 3 }).setWordWrapWidth(PANEL_W - 40).setDepth(31);
       this.lessonG = this.add.graphics().setDepth(20);
       this.tweens.add({ targets: this.lessonG, alpha: 0.35, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
     }
@@ -469,10 +476,10 @@ export class BattleScene extends Phaser.Scene {
     layer.add(this.add.rectangle(x, y, w, h, 0x000000, 0).setOrigin(0).setInteractive());
     layer.add(panel(this, x, y, w, h));
     const count = ready.length === 1 ? '1 unit can still act' : `${ready.length} units can still act`;
-    layer.add(this.add.text(x + w / 2, y + 26, count, { fontFamily: FONT, fontSize: '20px', color: '#9c2f2f', fontStyle: 'bold' }).setOrigin(0.5));
+    layer.add(plaque(this, x + w / 2, y, count, 'gold', { size: 18, centred: true }));
     layer.add(
       this.add
-        .text(x + w / 2, y + 62, 'Highlighted on the map. Click one to\ngive it orders, or end the turn anyway.', { fontFamily: FONT, fontSize: '14px', color: INK, align: 'center' })
+        .text(x + w / 2, y + 56, 'Highlighted on the map. Click one to\ngive it orders, or end the turn anyway.', { ...lettering(14), color: INK, align: 'center' })
         .setOrigin(0.5),
     );
     layer.add(makeButton(this, x + 14, y + 94, w - 28, 44, 'End turn anyway (E)', () => this.tryEndTurn()));
@@ -605,11 +612,9 @@ export class BattleScene extends Phaser.Scene {
     const x = (GAME_W - w) / 2;
     const y = (GAME_H - h) / 2;
     layer.add(panel(this, x, y, w, h));
-    layer.add(
-      this.add.text(GAME_W / 2, y + 50, headline, { fontFamily: FONT, fontSize: '36px', color: SIDE_COLORS[res.winner].css, fontStyle: 'bold' }).setOrigin(0.5),
-    );
+    layer.add(plaque(this, GAME_W / 2, y, headline, res.winner === 'union' ? 'blue' : 'red', { size: 36, centred: true }));
     const sub = res.reason === 'lesson' ? res.detail : `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${res.detail}`;
-    layer.add(this.add.text(GAME_W / 2, y + 115, sub, { fontFamily: FONT, fontSize: '18px', color: INK, align: 'center' }).setOrigin(0.5).setWordWrapWidth(w - 60));
+    layer.add(this.add.text(GAME_W / 2, y + 104, sub, { ...lettering(18), color: INK, align: 'center' }).setOrigin(0.5).setWordWrapWidth(w - 60));
     const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, annihilation: this.annihilation };
     layer.add(makeButton(this, x + 60, y + h - 76, 200, 48, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
     const saved = this.campaign && getCampaign();
@@ -786,7 +791,7 @@ export class BattleScene extends Phaser.Scene {
     if (UNIT_STATS[u.type].indirect && moved) {
       this.menu.add(
         this.add
-          .text(mx, my + items.length * (h + 4) + 2, 'Guns cannot move\nand fire in one turn', { fontFamily: FONT, fontSize: '12px', color: '#efe3c2' })
+          .text(mx, my + items.length * (h + 4) + 2, 'Guns cannot move\nand fire in one turn', { ...lettering(12), color: '#efe3c2' })
           .setStroke('#000', 3),
       );
     }
@@ -885,10 +890,8 @@ export class BattleScene extends Phaser.Scene {
     for (const l of this.state.scenario.labels) {
       this.add
         .text(MAP_X + (l.x + 0.5) * TILE, MAP_Y + (l.y + 0.5) * TILE - 18, l.text, {
-          fontFamily: FONT,
-          fontSize: '11px',
+          ...lettering(11),
           color: '#fff8e0',
-          fontStyle: 'italic',
         })
         .setOrigin(0.5)
         .setStroke('#2b2419', 3)
@@ -1039,12 +1042,12 @@ export class BattleScene extends Phaser.Scene {
     this.historyNote = note;
     layer.add(note);
     note.add(panel(this, x, y, w, h));
-    note.add(this.add.text(x + 12, y + 10, `What really happened · ${move.time}`, { fontFamily: FONT, fontSize: '14px', color: '#8a5a00', fontStyle: 'bold' }));
-    note.add(this.add.text(x + 12, y + 31, end.note, { fontFamily: FONT, fontSize: '14px', color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 24));
+    note.add(this.add.text(x + 16, y + 11, `What really happened · ${move.time}`, { ...lettering(13, 'bold'), color: '#8a5a00' }));
+    note.add(this.add.text(x + 16, y + 32, end.note, { ...lettering(14), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 32));
     const hint = !move.path.length ? 'It was here at this point.' : short ? 'The dot is as far as it can get this turn.' : 'The gold line leads to where it went.';
     note.add(
       this.add
-        .text(x + 12, y + h - 10, hint + (move.uncertain ? '\nPartly a guess: our sources say little.' : ''), { fontFamily: FONT, fontSize: '12px', color: '#6b5d42', fontStyle: 'italic' })
+        .text(x + 16, y + h - 12, hint + (move.uncertain ? '\nPartly a guess: our sources say little.' : ''), { ...lettering(12), color: '#6b5d42' })
         .setOrigin(0, 1),
     );
   }
@@ -1135,7 +1138,7 @@ export class BattleScene extends Phaser.Scene {
 
   private popText(x: number, y: number, text: string, color: string) {
     const t = this.add
-      .text(x, y, text, { fontFamily: FONT, fontSize: '18px', color, fontStyle: 'bold' })
+      .text(x, y, text, { ...lettering(18, 'bold'), color })
       .setOrigin(0.5)
       .setStroke('#000000', 4)
       .setDepth(60);
@@ -1155,7 +1158,7 @@ export class BattleScene extends Phaser.Scene {
     const cy = MAP_Y + (this.state.scenario.height * TILE) / 2;
     const strip = this.add.rectangle(MAP_X + mapW / 2, cy, mapW, 70, SIDE_COLORS[s].dark, 0.85).setDepth(80).setAlpha(0);
     const text = this.add
-      .text(MAP_X + mapW / 2, cy, label, { fontFamily: FONT, fontSize: '28px', color: '#ffffff', fontStyle: 'bold' })
+      .text(MAP_X + mapW / 2, cy, label, { ...lettering(28, 'bold'), color: '#ffffff' })
       .setOrigin(0.5)
       .setDepth(81)
       .setAlpha(0);
@@ -1172,11 +1175,10 @@ export class BattleScene extends Phaser.Scene {
 
   private buildTopBar() {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
-    this.add.text(14, 11, `${this.state.scenario.title}  ·  ${this.state.scenario.date}`, { fontFamily: FONT, fontSize: '20px', color: '#efe3c2', fontStyle: 'bold' });
+    this.add.text(14, 11, `${this.state.scenario.title}  ·  ${this.state.scenario.date}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
     this.add
-      .text(GAME_W - 402, 14, 'Click unit: select  ·  Click enemy: its range  ·  Esc / right-click: back  ·  E: end turn', {
-        fontFamily: FONT,
-        fontSize: '13px',
+      .text(GAME_W - 402, 14, 'Click unit: select  ·  Click enemy: its range  ·  Esc: back  ·  E: end turn', {
+        ...lettering(13),
         color: '#cdbf98',
       })
       .setOrigin(1, 0);
@@ -1193,17 +1195,17 @@ export class BattleScene extends Phaser.Scene {
     const x = PANEL_X;
     const w = PANEL_W;
     panel(this, x, MAP_Y, w, GAME_H - MAP_Y - 8);
-    this.headerText = this.add.text(x + 16, MAP_Y + 14, '', { fontFamily: FONT, fontSize: '22px', color: INK, fontStyle: 'bold' });
-    this.turnText = this.add.text(x + 16, MAP_Y + 44, '', { fontFamily: FONT, fontSize: '14px', color: INK });
+    this.headerText = this.add.text(x + 16, MAP_Y + 14, '', { ...lettering(22, 'bold'), color: INK });
+    this.turnText = this.add.text(x + 16, MAP_Y + 44, '', { ...lettering(14), color: INK });
     this.barsG = this.add.graphics();
-    this.barText = this.add.text(x + 16, MAP_Y + 74, '', { fontFamily: FONT, fontSize: '13px', color: INK, lineSpacing: 14 });
-    this.routText = this.add.text(x + 16, MAP_Y + 129, '', { fontFamily: FONT, fontSize: '12px', color: '#6b5d42', fontStyle: 'italic' });
-    this.objText = this.add.text(x + 16, MAP_Y + 150, '', { fontFamily: FONT, fontSize: '13px', color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
+    this.barText = this.add.text(x + 16, MAP_Y + 75, '', { ...lettering(13), color: INK, lineSpacing: 15 });
+    this.routText = this.add.text(x + 16, MAP_Y + 129, '', { ...lettering(12), color: '#6b5d42' });
+    this.objText = this.add.text(x + 16, MAP_Y + 150, '', { ...lettering(13), color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
     this.buildObjectiveRows(x + 16, MAP_Y + 169, w - 32);
     this.add.rectangle(x + 12, MAP_Y + 212, w - 24, 1, 0x8b7d5a).setOrigin(0);
-    this.infoText = this.add.text(x + 16, MAP_Y + 222, '', { fontFamily: FONT, fontSize: '14px', color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
+    this.infoText = this.add.text(x + 16, MAP_Y + 222, '', { ...lettering(14), color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
     this.add.rectangle(x + 12, MAP_Y + 432, w - 24, 1, 0x8b7d5a).setOrigin(0);
-    this.logText = this.add.text(x + 16, MAP_Y + 440, '', { fontFamily: FONT, fontSize: '12px', color: '#4a3f2c', lineSpacing: 2 }).setWordWrapWidth(w - 32);
+    this.logText = this.add.text(x + 16, MAP_Y + 440, '', { ...lettering(12), color: '#4a3f2c', lineSpacing: 2 }).setWordWrapWidth(w - 32);
     this.endTurnBtn = makeButton(this, x + 14, GAME_H - 70, w - 146, 46, 'End Turn', () => this.tryEndTurn(), { fontSize: 20 });
     makeButton(this, x + w - 124, GAME_H - 70, 110, 46, 'Main Menu', () => this.askToLeave(), { fontSize: 15 });
   }
@@ -1211,7 +1213,7 @@ export class BattleScene extends Phaser.Scene {
   private buildObjectiveRows(x: number, y: number, w: number) {
     this.objFlash = null;
     this.objRows = this.state.objectives.map((o, i) => {
-      const row = this.add.text(x, y + i * 19, '', { fontFamily: FONT, fontSize: '13px', color: INK }).setFixedSize(w, 19).setInteractive({ useHandCursor: true });
+      const row = this.add.text(x, y + i * 19, '', { ...lettering(13), color: INK }).setFixedSize(w, 19).setInteractive({ useHandCursor: true });
       const hide = () => {
         if (this.objFlash) this.tweens.killTweensOf(this.objFlash);
         this.objFlash?.destroy();
@@ -1262,7 +1264,7 @@ export class BattleScene extends Phaser.Scene {
       lines.push(`${SIDE_COLORS[side].name} ${Math.round(frac * 100)}%`);
     });
     this.barText.setText(lines.join('\n'));
-    this.routText.setText(marks ? 'Below its black mark, an army flees and loses.' : '');
+    this.routText.setText(marks ? 'Below its black mark, an army loses.' : '');
 
     const heading = this.state.scenario.tutorial ? 'Tutorial: follow the instructions below.' : 'Objectives (point at one to find it)';
     const count = (sd: Side) => `★ ${SIDE_COLORS[sd].name} units left: ${this.state.units.filter((u) => u.side === sd).length}${pendingReinforcements(this.state, sd) ? ', more coming' : ''}`;
@@ -1331,7 +1333,7 @@ export class BattleScene extends Phaser.Scene {
     }
     // smaller if need be, to stay clear of the log
     this.infoText.setText(out.join('\n'));
-    for (const size of [14, 13, 12, 11]) if (this.infoText.setFontSize(size).height <= 208) break;
+    for (const size of [17, 16, 15, 14]) if (this.infoText.setFontSize(size).height <= 208) break;
   }
 
   private dueIn(a: Arrival): string {
@@ -1385,6 +1387,7 @@ export class BattleScene extends Phaser.Scene {
     this.voiceLabel = null;
     this.lineMs = 0;
     this.lineTimer = null;
+    this.typing = null;
     if (!line) {
       sfx.hush();
       this.dialogLayer.setVisible(false);
@@ -1417,38 +1420,66 @@ export class BattleScene extends Phaser.Scene {
     // keep the end of a note's route in view too
     const spots: Point[] = this.note ? [...own, this.note.move.step] : [...about.speaker, ...about.listener, ...about.places, ...about.places, ...about.markers.map((m) => m.spot)];
     // at the bottom of the map, unless that hides more of what is being talked about than the top would
-    const top = MAP_Y + 12;
+    const top = MAP_Y + 12 + PLATE;
     const bar = 14; // room for the auto dialog timer underneath
     const bottom = MAP_Y + this.state.scenario.height * TILE - h - bar - 4;
-    const hidden = (at: number) => spots.filter((p) => tileY(p.y) < at + h + bar && tileY(p.y) + TILE > at).length;
+    const hidden = (at: number) => spots.filter((p) => tileY(p.y) < at + h + bar && tileY(p.y) + TILE > at - PLATE).length;
     const y = hidden(top) < hidden(bottom) ? top : bottom;
 
     // Notes come thick and fast: leave the side panel free, so Menu always works.
     const blocker = this.add.rectangle(0, 0, this.note ? PANEL_X - 8 : GAME_W, GAME_H, 0x000000, 0.15).setOrigin(0).setInteractive({ useHandCursor: true });
     blocker.on('pointerdown', () => {
-      if (!this.optionsOpen()) this.advanceDialog(); // otherwise the click just closes the options
+      if (!this.optionsOpen()) this.hurryDialog(); // otherwise the click just closes the options
     });
     this.dialogLayer.add(blocker);
-    this.pointOut(about, { y, h: h + bar });
+    this.pointOut(about, { y: y - PLATE, h: h + bar + PLATE });
     this.dialogLayer.add(panel(this, x, y, w, h));
-    if (ch.side !== 'neutral') {
-      this.dialogLayer.add(this.add.rectangle(x + 6, y + 6, 6, h - 12, SIDE_COLORS[ch.side].main).setOrigin(0));
+    const plate = plaque(this, x + 148, y, ch.name, ch.side === 'neutral' ? 'brown' : ch.side === 'union' ? 'blue' : 'red');
+    let pointer: Phaser.GameObjects.Graphics | null = null;
+    const from = [...about.speaker, ...about.markers.filter((m) => m.speaking).map((m) => m.spot)];
+    if (from.length) {
+      const at = from.reduce((sum, p) => sum + tileX(p.x) + TILE / 2, 0) / from.length;
+      const up = y === bottom;
+      // clear of the corners, and of the name on the top edge
+      const spans = up ? [[x + 34, x + 128], [plate.right + 32, x + w - 34]] : [[x + 34, x + w - 34]];
+      const near = spans.map(([l, r]) => Phaser.Math.Clamp(at, l, r)).sort((a, b) => Math.abs(a - at) - Math.abs(b - at))[0];
+      pointer = this.drawPointer(near, up ? y : y + h, up ? -1 : 1);
     }
+    this.dialogLayer.add(plate);
     const newspaper = ch.side === 'neutral' ? makeNewspaper(this, this.state.scenario.id, this.state.turn, x + 79, y + h / 2) : null;
     this.dialogLayer.add(newspaper ?? makePortrait(this, ch, x + 80, y + h / 2, 132));
-    const nameColor = ch.side === 'neutral' ? INK : SIDE_COLORS[ch.side].css;
-    this.dialogLayer.add(this.add.text(x + 150, y + 16, ch.name, { fontFamily: FONT, fontSize: '20px', color: nameColor, fontStyle: 'bold' }));
-    if (ch.title) this.dialogLayer.add(this.add.text(x + 150, y + 42, ch.title, { fontFamily: FONT, fontSize: '13px', color: '#6b5d42', fontStyle: 'italic' }));
+    if (ch.title) this.dialogLayer.add(this.add.text(x + 152, y + 23, ch.title, { ...lettering(13), color: '#6b5d42' }));
     const body = this.add
-      .text(x + 150, y + (ch.title ? 64 : 50), line.text, { fontFamily: FONT, fontSize: '17px', color: INK, lineSpacing: 4 })
-      .setWordWrapWidth(w - 175);
+      .text(x + 152, y + (ch.title ? 44 : 30), line.text, { ...lettering(20), color: INK, lineSpacing: 1 })
+      .setWordWrapWidth(w - 177);
+    // long speeches in smaller letters
+    for (const size of [23, 21, 20]) if (body.setFontSize(size).y + body.height + (line.aside ? 16 : 0) <= y + h - 28) break;
     this.dialogLayer.add(body);
-    if (line.aside) this.dialogLayer.add(this.add.text(body.x, body.y + body.height + 1, line.aside, { fontFamily: FONT, fontSize: '13px', color: '#6b5d42', fontStyle: 'italic' }));
-    this.dialogLayer.add(
-      this.add.text(x + w - 14, y + h - 12, 'click or Space ▸', { fontFamily: FONT, fontSize: '12px', color: '#6b5d42' }).setOrigin(1, 1),
-    );
+    const aside = line.aside ? this.add.text(body.x, body.y + body.height + 1, line.aside, { ...lettering(14), color: '#6b5d42' }) : null;
+    if (aside) this.dialogLayer.add(aside);
+    this.dialogLayer.add(this.add.text(x + w - 40, y + h - 11, 'click or Space', { ...lettering(14), color: '#6b5d42' }).setOrigin(1, 1));
+    const arrow = this.add.graphics().fillStyle(0x2b2419, 1);
+    for (let i = 0; i < 4; i++) arrow.fillRect(x + w - 34 + i * 2, y + h - 25 + i * 3, 16 - i * 4, 3);
+    this.dialogLayer.add(arrow);
+    this.linePulses.push(this.tweens.add({ targets: arrow, alpha: { from: 1, to: 0 }, duration: 450, yoyo: true, repeat: -1, ease: (v: number) => (v < 0.5 ? 0 : 1) }));
+    if (getTypeDialog()) {
+      // break the lines first, so that no word jumps to the next one half typed
+      const full = body.getWrappedText(line.text).join('\n');
+      body.setWordWrapWidth(null as unknown as number).setText('');
+      aside?.setVisible(false);
+      arrow.setVisible(false);
+      this.typing = {
+        text: body,
+        full,
+        shown: 0,
+        done: () => {
+          aside?.setVisible(true);
+          arrow.setVisible(true);
+        },
+      };
+    }
     this.voiceLabel = this.add
-      .text(x + 150, y + h - 12, this.voiceLabelText(), { fontFamily: FONT, fontSize: '12px', color: '#6b5d42' })
+      .text(x + 152, y + h - 11, this.voiceLabelText(), { ...lettering(14), color: '#6b5d42' })
       .setOrigin(0, 1)
       .setInteractive({ useHandCursor: true })
       .on('pointerdown', () => this.toggleDialogVoice());
@@ -1457,7 +1488,22 @@ export class BattleScene extends Phaser.Scene {
     this.dialogLayer.add(timer);
     this.lineTimer = { g: timer, x, y: y + h + 6, w };
     this.drawLineTimer();
+    if (pointer) this.dialogLayer.add(pointer);
     this.dialogLayer.setVisible(true);
+  }
+
+  /** The tail of a speech box: steps from its edge towards whoever is speaking. `way` is -1 for up, 1 for down. */
+  private drawPointer(x: number, edge: number, way: 1 | -1): Phaser.GameObjects.Graphics {
+    const g = this.add.graphics();
+    const step = 4;
+    const bar = (i: number, half: number, color: number) => g.fillStyle(color, 1).fillRect(Math.round(x) - half, way < 0 ? edge - (i + 1) * step : edge + i * step, half * 2, step);
+    for (let i = -2; i < 5; i++) {
+      const half = Math.max(0, 18 - Math.max(0, i) * 4);
+      bar(i, half + 4, 0x2b2419);
+      bar(i, half, PAPER_FILL);
+    }
+    bar(5, 4, 0x2b2419);
+    return g;
   }
 
   private characterOf(speaker: string): Character {
@@ -1531,8 +1577,13 @@ export class BattleScene extends Phaser.Scene {
       this.dialogQueue = [];
       return this.advanceDialog();
     }
+    if (this.typing) {
+      this.typing.shown += (delta * LETTERS_PER_SECOND) / 1000;
+      if (this.typing.shown >= this.typing.full.length) this.finishTyping();
+      else this.typing.text.setText(this.typing.full.slice(0, Math.floor(this.typing.shown)));
+    }
     if (this.autoAdvancing() && !this.optionsOpen()) this.lineMs += delta;
-    if (this.autoAdvancing() && !this.optionsOpen() && this.lineMs >= getDialogSeconds() * 1000 && !isSaying()) return this.advanceDialog();
+    if (this.autoAdvancing() && !this.optionsOpen() && this.lineMs >= getDialogSeconds() * 1000 && !this.typing && !isSaying()) return this.advanceDialog();
     this.drawLineTimer();
   }
 
@@ -1546,9 +1597,25 @@ export class BattleScene extends Phaser.Scene {
     const { g, x, y, w } = this.lineTimer;
     g.clear();
     if (!this.autoAdvancing()) return;
-    const done = w * Math.min(1, this.lineMs / (getDialogSeconds() * 1000));
-    g.fillStyle(0x2b2419, 1).fillRoundedRect(x, y, w, 8, 4);
-    if (done > 4) g.fillStyle(0xffd84a, 1).fillRoundedRect(x + 2, y + 2, done - 4, 4, Math.min(2, (done - 4) / 2));
+    const blocks = 40;
+    const done = Math.round(blocks * Math.min(1, this.lineMs / (getDialogSeconds() * 1000)));
+    const size = (w - 2) / blocks;
+    g.fillStyle(0x2b2419, 1).fillRect(x, y, w, 8);
+    for (let i = 0; i < blocks; i++) g.fillStyle(i < done ? 0xffd84a : 0x5a4a34, 1).fillRect(Math.round(x + 2 + i * size), y + 2, Math.floor(size) - 2, 4);
+  }
+
+  private finishTyping() {
+    const t = this.typing;
+    this.typing = null;
+    t?.text.setText(t.full);
+    t?.done();
+  }
+
+  /** The player wants to go on: show the whole line first, then the next one. */
+  private hurryDialog() {
+    if (!this.dialogResolve || this.leaving) return;
+    if (this.typing) this.finishTyping();
+    else this.advanceDialog();
   }
 
   private advanceDialog() {
@@ -1566,17 +1633,15 @@ export class BattleScene extends Phaser.Scene {
       const x = (GAME_W - w) / 2;
       const y = (GAME_H - h) / 2;
       layer.add(panel(this, x, y, w, h));
-      layer.add(this.add.rectangle(x + 8, y + 8, w - 16, 54, SIDE_COLORS[side].main).setOrigin(0));
-      layer.add(
-        this.add
-          .text(GAME_W / 2, y + 35, tutorial ? `Tutorial: ${this.state.scenario.title}` : `Orders: ${SIDE_COLORS[side].name} Army`, { fontFamily: FONT, fontSize: '26px', color: '#ffffff', fontStyle: 'bold' })
-          .setOrigin(0.5),
-      );
+      const heading = tutorial ? `Tutorial: ${this.state.scenario.title}` : `Orders: ${SIDE_COLORS[side].name} Army`;
+      layer.add(plaque(this, GAME_W / 2, y, heading, side === 'union' ? 'blue' : 'red', { size: 28, centred: true }));
       const text = this.state.scenario.briefing[side].map((l) => `•  ${l}`).join('\n\n');
-      layer.add(this.add.text(x + 34, y + 84, text, { fontFamily: FONT, fontSize: '16px', color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 68));
+      const orders = this.add.text(x + 34, y + 50, text, { ...lettering(20), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 68);
+      for (const size of [24, 23, 22, 21, 20, 19, 18]) if (orders.setFontSize(size).height <= h - 152) break;
+      layer.add(orders);
       const other = otherSide(side);
       const vs = this.controllers[other] === 'ai' && !tutorial ? 'The computer commands the ' + SIDE_COLORS[other].name + ' army.' : '';
-      layer.add(this.add.text(x + 34, y + h - 92, vs, { fontFamily: FONT, fontSize: '14px', color: '#6b5d42', fontStyle: 'italic' }));
+      layer.add(this.add.text(x + 34, y + h - 92, vs, { ...lettering(14), color: '#6b5d42' }));
       layer.add(
         makeButton(this, GAME_W / 2 - 100, y + h - 66, 200, 48, this.playMode === 'watch' ? 'Continue' : tutorial ? 'Begin' : 'To battle', () => {
           layer.destroy();

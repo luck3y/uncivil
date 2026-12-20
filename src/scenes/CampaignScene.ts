@@ -8,15 +8,15 @@ import { PAPERS } from '../scenario/papers';
 import { addAnnihilationCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
-import { FONT, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
-import { makeButton, panel } from '../ui/widgets';
+import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
+import { makeButton, panel, plaque, type PlaqueLook } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
 import { dropBattle, resumeBattle, startBattle, waitingBattle } from './resume';
 
 const X = 190;
 const W = GAME_W - 2 * X;
 /** Banner colour when no side is the player's. */
-const NEUTRAL = 0x4a3f2c;
+const plateOf = (side: Side | null | undefined): PlaqueLook => (side === 'union' ? 'blue' : side === 'confederate' ? 'red' : 'brown');
 
 const HOW: Record<WinReason, string> = {
   objective: 'Took the objective',
@@ -59,7 +59,7 @@ export class CampaignScene extends Phaser.Scene {
   }
 
   private text(x: number, y: number, text: string, size: number, color = INK, style = '') {
-    return this.add.text(x, y, text, { fontFamily: FONT, fontSize: `${size}px`, color, fontStyle: style, lineSpacing: 5 });
+    return this.add.text(x, y, text, { ...lettering(size, style), color, lineSpacing: 5 });
   }
 
   /** Make an area open the newspaper of a battle that has been fought. */
@@ -94,7 +94,7 @@ export class CampaignScene extends Phaser.Scene {
 
   private chooseSide() {
     panel(this, X, 130, W, 480);
-    this.text(GAME_W / 2, 170, 'Which side will you lead?', 30, INK, 'bold').setOrigin(0.5);
+    plaque(this, GAME_W / 2, 136, 'Which side will you lead?', 'brown', { size: 28, centred: true });
     this.text(
       GAME_W / 2,
       206,
@@ -153,8 +153,7 @@ export class CampaignScene extends Phaser.Scene {
       this.text(GAME_W / 2, 640, 'Click a finished battle to read its newspaper or fight it again.', 15, '#fff8e0', 'italic').setOrigin(0.5).setStroke('#1b1712', 4);
 
     panel(this, X, 226, W, 400);
-    this.add.rectangle(X + 8, 234, W - 16, 46, c.side ? SIDE_COLORS[c.side].main : NEUTRAL).setOrigin(0);
-    this.text(GAME_W / 2, 257, `${campaignName(c)}: ${next.title}`, 24, '#ffffff', 'bold').setOrigin(0.5);
+    plaque(this, GAME_W / 2, 238, `${campaignName(c)}: ${next.title}`, plateOf(c.side), { size: 24, centred: true });
 
     const body: string[] = [];
     const before = BATTLES[BATTLES.indexOf(next) - 1];
@@ -170,7 +169,8 @@ export class CampaignScene extends Phaser.Scene {
       const { points } = standing(c);
       body.push(`Campaign points: Union ${points.union}, Confederate ${points.confederate}`);
     }
-    this.text(X + 36, 286, body.join('\n\n'), 18).setWordWrapWidth(W - 72);
+    const story = this.text(X + 36, 272, body.join('\n\n'), 18).setWordWrapWidth(W - 72);
+    for (const size of [21, 20, 19, 18, 17]) if (story.setFontSize(size).setLineSpacing(size > 18 ? 4 : 1).height <= 284) break;
 
     const waiting = waitingBattle(this)?.progress;
     const half = waiting?.campaign && waiting.id === next.id;
@@ -215,10 +215,9 @@ export class CampaignScene extends Phaser.Scene {
     const x = 90;
     const w = GAME_W - 2 * x;
     panel(this, x, 80, w, 560);
-    this.add.rectangle(x + 8, 88, w - 16, 58, winner ? SIDE_COLORS[winner].main : NEUTRAL).setOrigin(0);
     const score = winner === 'confederate' ? `${points.confederate} to ${points.union}` : `${points.union} to ${points.confederate}`;
     const title = winner ? `The ${winner === 'union' ? 'Union' : 'Confederacy'} wins the campaign${tieBroken ? ' on a tiebreak' : ''}, ${score}` : `The campaign is a draw, ${score}`;
-    this.text(GAME_W / 2, 117, title, 28, '#ffffff', 'bold').setOrigin(0.5);
+    plaque(this, GAME_W / 2, 112, title, plateOf(winner), { size: 28, centred: true, max: w - 40 });
 
     const cols = [x + 30, x + 185, x + 455, x + 660, x + 765, x + 870, x + 960, x + 1050];
     const row = (y: number, cells: string[], size: number, color = INK, style = '') =>
@@ -235,9 +234,9 @@ export class CampaignScene extends Phaser.Scene {
       const y = 198 + (i + 0.5) * rowH;
       rule.lineBetween(x + 24, y - rowH / 2, x + w - 24, y - rowH / 2);
       const r = c.results[b.id];
-      const cells = row(y, [b.title, `★ ${SIDE_COLORS[r.winner].name}`, r.reason ? HOW[r.reason] : '–', r.turn ? String(r.turn) : '–', percent(r.left?.union), percent(r.left?.confederate), String(pointsFor(r, 'union')), String(pointsFor(r, 'confederate'))], size);
-      cells[0].setFontStyle('bold');
-      cells[1].setColor(SIDE_COLORS[r.winner].css).setFontStyle('bold');
+      const cells = row(y, ['', '', r.reason ? HOW[r.reason] : '–', r.turn ? String(r.turn) : '–', percent(r.left?.union), percent(r.left?.confederate), String(pointsFor(r, 'union')), String(pointsFor(r, 'confederate'))], size);
+      cells[0].setStyle(lettering(size, 'bold')).setText(b.title);
+      cells[1].setStyle({ ...lettering(size, 'bold'), color: SIDE_COLORS[r.winner].css }).setText(`★ ${SIDE_COLORS[r.winner].name}`);
       const note = historyNote(b.id, r.winner);
       if (note) this.text(cols[1] + cells[1].width + 6, y, note, Math.min(12, size), GREY, 'italic').setOrigin(0, 0.5);
       this.linkToPaper(c, b, x + 22, y - rowH / 2, w - 44, rowH);

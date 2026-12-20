@@ -7,7 +7,7 @@ import { drawTerrain } from '../ui/draw';
 import { addAnnihilationCheckbox, addHistoricalCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { getAnnihilation, setAnnihilation } from '../ui/settings';
-import { FONT, GAME_H, GAME_W, INK, MAP_X, MAP_Y, TILE } from '../ui/theme';
+import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, TILE } from '../ui/theme';
 import { makeButton, panel } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
 import { startBattle } from './resume';
@@ -51,10 +51,10 @@ export class SelectScene extends Phaser.Scene {
       this.showDetail();
     };
     const y = 96 + perCol * row + 10;
-    if (PLANNED.length) this.add.text(x + 22, y, 'Coming later', { fontFamily: FONT, fontSize: '17px', color: INK, fontStyle: 'bold' });
+    if (PLANNED.length) this.add.text(x + 22, y, 'Coming later', { ...lettering(17, 'bold'), color: INK });
     PLANNED.forEach((b, i) => {
-      this.add.text(x + 22, y + 34 + i * 30, b.title, { fontFamily: FONT, fontSize: '16px', color: '#6b5d42' });
-      this.add.text(x + w - 22, y + 36 + i * 30, b.date, { fontFamily: FONT, fontSize: '14px', color: '#6b5d42', fontStyle: 'italic' }).setOrigin(1, 0);
+      this.add.text(x + 22, y + 34 + i * 30, b.title, { ...lettering(16), color: '#6b5d42' });
+      this.add.text(x + w - 22, y + 36 + i * 30, b.date, { ...lettering(14), color: '#6b5d42' }).setOrigin(1, 0);
     });
     makeButton(this, x, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
     this.input.keyboard?.on('keydown-ESC', () => this.scene.start('title'));
@@ -75,9 +75,9 @@ export class SelectScene extends Phaser.Scene {
     layer.add(drawTerrain(this, createGame(battle)).setScale(k).setPosition(x - MAP_X * k, 104 - MAP_Y * k));
     const tx = x + battle.width * TILE * k + 22;
     const tw = 1226 - tx;
-    layer.add(this.add.text(tx, 102, battle.title, { fontFamily: FONT, fontSize: '28px', color: INK, fontStyle: 'bold' }));
-    layer.add(this.add.text(tx, 138, `${battle.date}  ·  battle ${this.picked + 1} of ${BATTLES.length}`, { fontFamily: FONT, fontSize: '16px', color: '#6b5d42', fontStyle: 'italic' }));
-    layer.add(this.add.text(tx, 170, battle.blurb, { fontFamily: FONT, fontSize: '16px', color: INK, lineSpacing: 4 }).setWordWrapWidth(tw));
+    layer.add(this.add.text(tx, 102, battle.title, { ...lettering(28, 'bold'), color: INK }));
+    layer.add(this.add.text(tx, 138, `${battle.date}  ·  battle ${this.picked + 1} of ${BATTLES.length}`, { ...lettering(16), color: '#6b5d42' }));
+    layer.add(this.add.text(tx, 170, battle.blurb, { ...lettering(16), color: INK, lineSpacing: 4 }).setWordWrapWidth(tw));
 
     const start = (mode: PlayMode) => {
       music.unlock();
