@@ -43,6 +43,15 @@ warm(second, 3, 1)  # Buell
 warm(second, 3, 3)  # Forrest
 save(second, 2)
 
+third = load(3)
+# Logan came out orange: take his face halfway to the skin of the others
+for y in range(CELL, CELL + 50):
+    for x in range(20, 52):
+        r, g, b, a = third.getpixel((x, y))
+        if r > 120 and r - b > 70:
+            third.putpixel((x, y), (round(r * 0.94), min(255, round(g * 0.94 + 24)), min(255, round(b * 0.8 + 62 * r / 255)), a))
+save(third, 3)
+
 # The small newspapers, each centered in a cell of its own
 papers = Image.open(HERE / 'newspapers-small-sheet.png').convert('RGBA')
 W, H = 66, 48

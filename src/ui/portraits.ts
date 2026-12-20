@@ -187,6 +187,16 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'pickett', 'ewell', 'buckner', 'forrest',
     ],
   },
+  {
+    key: 'portraits-3',
+    url: new URL('../assets/portraits/portraits-3.png', import.meta.url).href,
+    who: [
+      'howard', 'wright', 'warren', 'mcpherson',
+      'logan', 'custer', 'mcclernand', 'garfield',
+      'polk', 'early', 'pemberton', 'mcculloch',
+      'johnston', 'pillow', 'price', 'stuart',
+    ],
+  },
 ];
 /** Size of one portrait in a sheet, and the part of it that fills a card at twice its size. */
 const CELL = 64;
