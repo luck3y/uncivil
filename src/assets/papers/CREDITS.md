@@ -21,6 +21,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `chattanooga-union.jpg` | Unknown photographer, about 1863-1865, George Eastman House | No known copyright restrictions | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:View_of_park_of_artillery_captured_at_the_Battle_of_Chattanooga,_November_24,_24,_25,_and_26th,_1863._(5613662257).jpg>) |
 | `chickamauga-confederate.jpg` | Alfred R. Waud, 1863 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Waud_Chickamauga.jpg>) |
 | `chickamauga-union.jpg` | Brady-Handy collection, about 1855-1865 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:George_Henry_Thomas_-_Brady-Handy.jpg>) |
+| `coldharbor-confederate.jpg` | John Reekie, print by Alexander Gardner | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:ColdHarborBreastworks1864.jpg>) |
+| `coldharbor-union.jpg` | Alfred Waud, June 3, 1864, Library of Congress | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:7th_NY_Heavy_Arty_in_Barlows_charge.jpg>) |
 | `fiveforks-confederate.jpg` | Unknown photographer, undated | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:GeorgePickett.jpeg>) |
 | `fiveforks-union.jpg` | Brady and Handy, about 1855-1865 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Philip_Sheridan_01009a_restored.jpg>) |
 | `fortdonelson-confederate.jpg` | Unknown photographer, 1860s | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Simon_Bolivar_Buckner_Sr.jpg>) |

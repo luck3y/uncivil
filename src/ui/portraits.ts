@@ -101,7 +101,9 @@ const LOOKS: Record<string, Look> = {
   starkweather: { face: 'oval', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', brow: 'stern' },
   hazen: { face: 'round', hair: BROWN, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   upton: { face: 'gaunt', hair: BROWN, style: 'wavy', beard: 'goatee', moustache: 'thick', brow: 'stern' },
+  wfsmith: { face: 'round', hair: BROWN, style: 'receding', beard: 'goatee', moustache: 'thick', brow: 'stern' },
   // Confederate
+  hoke: { face: 'oval', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
   beauregard: { hair: BLACK_HAIR, beard: 'goatee', moustache: 'curled', hat: 'kepi', brow: 'calm' },
   johnston: { hair: GREY, style: 'bald', beard: 'goatee', moustache: 'thick', brow: 'calm', lined: true },
   jackson: { hair: DARK, beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'stern' },

@@ -10,6 +10,7 @@ import { CHAMPION_HILL } from './championhill';
 import { CHANCELLORSVILLE } from './chancellorsville';
 import { CHATTANOOGA } from './chattanooga';
 import { CHICKAMAUGA } from './chickamauga';
+import { COLD_HARBOR } from './coldharbor';
 import { FIVE_FORKS } from './fiveforks';
 import { FORT_DONELSON } from './fortdonelson';
 import { FREDERICKSBURG } from './fredericksburg';
@@ -27,7 +28,7 @@ import { WILDERNESS } from './wilderness';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = SUMTER;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CEDAR_CREEK, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -137,6 +138,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "Two days in the Wilderness have cost you more than seventeen thousand men. Every general before Grant turned back after such a fight. At the crossroads in the dark the column turns south, and the tired men begin to cheer. If they can reach Spotsylvania Court House first, they will stand between Lee and Richmond.",
     confederate:
       "The woods are still burning, and Grant is gone from your front. Others would think that he is going home. Lee does not. \"He will be at Spotsylvania,\" he says, and sends Longstreet's corps there under Richard Anderson, because Longstreet has been shot. They cannot find a place to rest that is not on fire, so they march all night.",
+  },
+  [COLD_HARBOR.id]: {
+    union:
+      "From Spotsylvania to the North Anna, and from there to the Pamunkey: every time that Grant goes around Lee, Lee is there before him. Now there is no room left. Ten miles ahead are the church towers of Richmond, and behind Lee is a river. The Republicans meet in a few days to nominate Lincoln again. One more push, and it could all be over.",
+    confederate:
+      "Grant has lost forty thousand men in a month, and he keeps coming. You have always been in front of him, at Spotsylvania and on the North Anna, but each time a little closer to Richmond. Now you can go back no farther. Hoke's men have come up from Petersburg, and Breckinridge's from the Shenandoah Valley. There is nobody else to send for.",
   },
   [ATLANTA.id]: {
     union:

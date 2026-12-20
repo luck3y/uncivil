@@ -584,6 +584,39 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 11, y: 10 } }),
   ],
 
+  'cold-harbor-1864': [
+    army('Army of the Potomac', 'Meade', '', [
+      corps('II Corps', 'Hancock', 'u_tidball', [
+        div('1st Division', 'Barlow', 'u_miles u_brooke u_byrnes'),
+        div('2nd Division', 'Gibbon', 'u_mckeen u_tyler u_smyth'),
+      ], { at: { x: 22, y: 12 } }),
+      corps('VI Corps', 'Wright', 'u_tompkins', [
+        div('1st Division', 'D. Russell', 'u_upton u_penrose'),
+        div('2nd Division', 'Neill', 'u_lagrant u_wheaton'),
+        div('3rd Division', 'Ricketts', 'u_truex u_bfsmith'),
+      ]),
+      corps('Cavalry Corps', 'Sheridan', '', [div('1st Division', 'Torbert', 'u_merritt u_custer')]),
+    ], { at: { x: 22, y: 6 } }),
+    corps('XVIII Corps', 'W. F. Smith', 'u_elder', [
+      div('1st Division', 'W. Brooks', 'u_burnham u_henry'),
+      div('2nd Division', 'Martindale', 'u_stannard u_stedman'),
+      div('3rd Division', 'Devens', 'u_drake'),
+    ], { at: { x: 22, y: 3 } }),
+    army('Army of Northern Virginia', 'Lee', 'c_flee', [
+      corps('First Corps', 'Anderson', 'c_cabell', [
+        div("Kershaw's Division", 'Kershaw', 'c_keitt c_wofford c_bryan c_humphreys'),
+        div("Field's Division", 'Field', 'c_gtanderson c_law c_gregg'),
+        div("Pickett's Division", 'Pickett', 'c_hunton'),
+      ]),
+      corps('Third Corps', 'A. P. Hill', '', [
+        div("Mahone's Division", 'Mahone', 'c_finegan'),
+        div("Wilcox's Division", 'Wilcox', 'c_lane'),
+      ], { at: 'away' }),
+      div("Hoke's Division", 'Hoke', 'c_clingman c_colquitt c_hagood c_martin c_read'),
+      div("Breckinridge's Division", 'Breckinridge', 'c_echols c_wharton c_king'),
+    ], { at: { x: 5, y: 6 } }),
+  ],
+
   'atlanta-1864': [
     army('Army of the Tennessee', 'McPherson', '', [
       corps('XV Corps', 'Logan', 'u_degress', [

@@ -503,6 +503,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'spotsylvania-confederate', caption: 'The mud at the Bloody Angle. After drawings by a soldier who was there.' },
     },
   },
+  'cold-harbor-1864': {
+    place: 'Cold Harbor, Virginia',
+    wikipedia: wiki('Battle_of_Cold_Harbor'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'THROUGH AT COLD HARBOR!',
+        deck: "Lee's last line before Richmond is broken. The city can hear it.",
+        text: "There was a hole in the enemy's trench, down in a swamp where nobody had looked, and our men went through it. The crossroads at New Cold Harbor is ours, and the road to Richmond is full of wagons going the other way.\n\nWe are asked by many readers about the name. There is no harbor there, and the weather is very hot. The army says that the tavern is poor as well.",
+      },
+      confederate: {
+        headline: 'GRANT THROWN BACK AT COLD HARBOR!',
+        deck: "He attacks our whole line at dawn, and it is over before breakfast.",
+        text: "The enemy came out of the fog at half past four in the morning, three army corps together. Some of our regiments did not know until later that there had been a battle.\n\nRichmond is safe. Ladies have driven out with bread and onions for the men in the trenches. General Lee thanked them, and asked whether they could send soldiers too.",
+      },
+    },
+    history: {
+      headline: 'GRANT REGRETS IT',
+      deck: 'A hopeless attack costs thousands in less than an hour.',
+      text: "On June 1 Wright and Smith nearly broke the line at Cold Harbor. Then came a day of delay, and Lee's men used it to dig. At 4:30 on the morning of June 3 three corps attacked along the whole front, with no common plan and without having seen the trenches. Only Barlow's division got in, and it was thrown out again.\n\nThe wounded lay between the lines for four days, while the generals wrote letters about a truce. Grant said that he always regretted the last assault. Then he slipped away over the James River, toward Petersburg, and this time Lee did not see him go.",
+      losses: 'Killed, wounded and missing, May 31 to June 12: Union about 12,700, Confederate about 5,300.',
+    },
+    pictures: {
+      union: { file: 'coldharbor-union', caption: "The 7th New York Heavy Artillery in Barlow's charge. Drawn there by Alfred Waud." },
+      confederate: { file: 'coldharbor-confederate', caption: 'Confederate breastworks at Cold Harbor. Photograph by John Reekie.' },
+    },
+  },
   'atlanta-1864': {
     place: 'Atlanta, Georgia',
     wikipedia: wiki('Battle_of_Atlanta'),
