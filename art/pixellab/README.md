@@ -22,3 +22,7 @@ Union figures face left in the game, Confederate ones right. The cut-out figures
 
 `terrain-sheet.png` has hills, roads, rivers, bridges, farms, woods, towns and fieldworks in the same
 layout. Nothing in the game is cut from it yet.
+
+`ground-sheet.png` has grass, fields, dirt roads, rutted roads and sunken lanes. The roads leave each tile
+at pixels 10 to 21 and the lanes at about 6 to 25, so the pieces join up in any direction. Some tiles have
+a dark line along the right or lower edge, which has to be mended before use. Not used in the game yet.
