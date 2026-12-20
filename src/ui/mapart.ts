@@ -41,6 +41,10 @@ const WATER_DARK = '#2c5d94';
 const WATER_LIGHT = '#4f93cf';
 const SAND = '#8a7e42';
 const SAND_DARK = '#4e4e26';
+/** What changes when there is snow on the ground. */
+const SUMMER_SET = { color: '#8ea53f', ground: GRASS, hills: HILLS, farms: FARMS, village: VILLAGE, objective: OBJECTIVE, trench: TRENCH, shortTrench: SHORT_TRENCH };
+const SNOW_SET = { color: '#daeaf4', ground: [63, 63, 63, 63, 41, 42, 43, 44], hills: [51, 52, 53], farms: [54, 55, 56], village: [57, 58, 59], objective: 60, trench: 61, shortTrench: 62 };
+const SNOW_WOODS = [45, 46, 47, 48, 49, 50];
 /** A slanting creek, from its banks to the middle: color, and width in pixels on the slant and on the straight. */
 const RIBBON = [['#4e4e26', 10, 13], ['#8a7e42', 8, 11], ['#4f93cf', 6, 8], ['#3a74ae', 4, 5]] as const;
 
@@ -87,10 +91,11 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   /** A tile, turned clockwise by quarters, or drawn larger than its square. */
   const tile = (i: number, x: number, y: number, quarters = 0, scale = 1) => {
     if (!sheet) return;
+    const w = 2 * Math.round((size * scale) / 2); // whole pixels, or a neighbour in the sheet shows at the edge
     g.save();
     g.translate((x + 0.5) * size, (y + 0.5) * size);
     g.rotate((quarters * Math.PI) / 2);
-    g.drawImage(sheet, (i % PER_ROW) * S, Math.floor(i / PER_ROW) * S, S, S, (-size * scale) / 2, (-size * scale) / 2, size * scale, size * scale);
+    g.drawImage(sheet, (i % PER_ROW) * S, Math.floor(i / PER_ROW) * S, S, S, -w / 2, -w / 2, w, w);
     g.restore();
   };
   const pick = (from: number[], x: number, y: number) => from[Math.floor(hash(x, y, 3) * from.length)];
@@ -127,10 +132,12 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
     for (const quarters of [1, 0]) tile(pieces[5]!, x, y, quarters);
   };
 
-  // 1. Grass
-  g.fillStyle = '#8ea53f';
+  // 1. Grass, or snow
+  const snow = state.scenario.snow === true;
+  const set = snow ? SNOW_SET : SUMMER_SET;
+  g.fillStyle = set.color;
   g.fillRect(0, 0, width * size, height * size);
-  each((_, x, y) => tile(pick(GRASS, x, y), x, y));
+  each((_, x, y) => tile(pick(set.ground, x, y), x, y));
 
   // 2. Wide water, with a sandy shore
   each((t, x, y) => {
@@ -229,7 +236,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   });
 
   // 6. Everything that stands on the ground
-  const woods = WOODS[season(state.scenario.date)];
+  const woods = snow ? SNOW_WOODS : WOODS[season(state.scenario.date)];
   const brick = /wall/i.test(terrainNames?.fort ?? '');
   each((t, x, y) => {
     switch (t) {
@@ -237,7 +244,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         tile(pick(woods, x, y), x, y, 0, 1.12);
         break;
       case 'hill':
-        tile(pick(HILLS, x, y), x, y, 0, 1.3);
+        tile(pick(set.hills, x, y), x, y, 0, 1.3);
         break;
       case 'ford': {
         const northSouth = isWet(at(x, y - 1)) || isWet(at(x, y + 1));
@@ -265,20 +272,20 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         const above = same(0, -1) || same(0, 1);
         if (brick) paintWall((a, b, w, h, color) => px(x, y, a, b, w, h, color));
         else {
-          if (above) tile(TRENCH, x, y, 1);
-          if (beside) tile(TRENCH, x, y);
-          if (!above && !beside) tile(SHORT_TRENCH, x, y, 0, 1.1);
+          if (above) tile(set.trench, x, y, 1);
+          if (beside) tile(set.trench, x, y);
+          if (!above && !beside) tile(set.shortTrench, x, y, 0, 1.1);
         }
         break;
       }
       case 'house':
-        tile(pick(FARMS, x, y), x, y, 0, 1.12);
+        tile(pick(set.farms, x, y), x, y, 0, 1.12);
         break;
       case 'town':
-        tile(pick(VILLAGE, x, y), x, y, 0, 1.12);
+        tile(pick(set.village, x, y), x, y, 0, 1.12);
         break;
       case 'objective':
-        tile(OBJECTIVE, x, y, 0, 1.1);
+        tile(set.objective, x, y, 0, 1.1);
         break;
     }
   });

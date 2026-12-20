@@ -25,6 +25,7 @@ export const FORT_DONELSON: Scenario = {
     "It is freezing, and Ulysses Grant has shut up a whole Confederate army between his lines and the Cumberland River. Four Confederate generals have agreed on only one thing: to break out " +
     'at dawn and march to Nashville. Grant has gone to see the navy, and has left nobody in charge.',
   history: FORT_DONELSON_HISTORY,
+  snow: true,
   terrainNames: { river: 'Cumberland River', fort: 'Trench', hill: 'Ridge', road: 'Road' },
   width: 22,
   height: 15,

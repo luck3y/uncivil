@@ -176,6 +176,8 @@ export interface Scenario {
   annihilation?: { ordersEnd: number };
   /** What the water is called here, e.g. { river: 'Owl Creek' }. */
   terrainNames?: Partial<Record<Terrain, string>>;
+  /** Snow on the ground. */
+  snow?: boolean;
   characters: Character[];
   events: ScenarioEvent[];
   briefing: Record<Side, string[]>;

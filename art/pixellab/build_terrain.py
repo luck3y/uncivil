@@ -8,7 +8,7 @@ from PIL import Image
 
 HERE = Path(__file__).parent
 S = 32
-GROUND, WATER, THINGS, WORKS = (Image.open(HERE / f'{n}-sheet.png').convert('RGBA') for n in ('ground', 'water', 'terrain', 'works'))
+GROUND, WATER, THINGS, WORKS, SNOW = (Image.open(HERE / f'{n}-sheet.png').convert('RGBA') for n in ('ground', 'water', 'terrain', 'works', 'snow'))
 
 
 def cut(sheet, col, row):
@@ -76,6 +76,13 @@ def deck(t):
     return t
 
 
+def snowfield(t):
+    """Snowy ground, filled out to the edges of the tile."""
+    out = Image.new('RGBA', (S, S), (232, 246, 252, 255))
+    out.paste(t, (0, 0), t)
+    return out.point([int(v * k) for k in (0.94, 0.955, 0.97) for v in range(256)] + list(range(256)))
+
+
 TILES = (
     [lighter(mend(cut(GROUND, c, 1))) for c in range(1, 9)]
     # Dirt road: north-south, south-east corner, north-east-south junction, crossing, end open to the south
@@ -95,6 +102,13 @@ TILES = (
     + [cut(THINGS, 2, 5), cut(THINGS, 1, 5), cut(THINGS, 1, 7), cut(THINGS, 2, 7), cut(THINGS, 3, 7), cut(THINGS, 4, 7)]
     # Trench from west to east, a short trench
     + [stretch(cut(WORKS, 1, 7), 'EW', 1), cut(WORKS, 3, 7)]
+    # The same under snow: ground, pines, bare trees, hills, farms, town houses,
+    # the place to be taken, trench, short trench, ground without a mark on it
+    + [snowfield(cut(SNOW, c, 1)) for c in range(5, 9)]
+    + [cut(SNOW, c, 3) for c in (2, 4, 6)] + [cut(SNOW, c, 4) for c in (3, 4, 8)]
+    + [cut(SNOW, c, 5) for c in (4, 5, 7)]
+    + [cut(SNOW, c, 6) for c in (1, 3, 7)] + [cut(SNOW, c, 7) for c in (1, 3, 7)] + [cut(SNOW, 8, 7)]
+    + [stretch(cut(SNOW, 3, 8), 'EW', 1), cut(SNOW, 3, 8), snowfield(Image.new('RGBA', (S, S)))]
 )
 # The creek's corner sits off the middle of its tile
 corner = cut(WATER, 4, 4)
