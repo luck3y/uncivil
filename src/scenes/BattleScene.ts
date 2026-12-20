@@ -20,6 +20,7 @@ import {
   pendingReinforcements,
   previewArrival,
   reachableTiles,
+  scattered,
   strength,
   targetsFrom,
   terrainAt,
@@ -1421,7 +1422,17 @@ export class BattleScene extends Phaser.Scene {
 
     const heading = this.state.scenario.tutorial ? 'Tutorial: follow the instructions below.' : 'Objectives (point at one to find it)';
     const count = (sd: Side) => `★ ${SIDE_COLORS[sd].name} units left: ${this.state.units.filter((u) => u.side === sd).length}${pendingReinforcements(this.state, sd) ? ', more coming' : ''}`;
-    if (this.state.scenario.annihilation) this.objText.setText(`Annihilation: destroy every enemy unit\n${count('union')}\n${count('confederate')}`);
+    const sc = this.state.scenario;
+    if (sc.annihilation) this.objText.setText(`Annihilation: destroy every enemy unit\n${count('union')}\n${count('confederate')}`);
+    else if (sc.protect) {
+      // no place to hold: the civilians are the objective
+      const { side, lose } = sc.protect;
+      const left = this.state.units.filter((u) => u.side === side && u.type === 'civilian').length;
+      const gone = scattered(this.state, side);
+      this.objText.setText(
+        `Objective, until night after turn ${sc.turnLimit}\n★ ${SIDE_COLORS[side].name} civilians: ${left} of ${left + gone} safe\n★ ${SIDE_COLORS[side].name} lose if ${lose} are scattered`,
+      );
+    } else if (!sc.objectives.length && !sc.tutorial) this.objText.setText(`Objective, until night after turn ${sc.turnLimit}\n★ Break the enemy army`);
     else this.objText.setText(heading);
     this.objRows.forEach((row, i) => {
       const o = this.state.objectives[i];
