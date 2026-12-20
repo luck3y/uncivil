@@ -26,3 +26,10 @@ layout. Nothing in the game is cut from it yet.
 `ground-sheet.png` has grass, fields, dirt roads, rutted roads and sunken lanes. The roads leave each tile
 at pixels 10 to 21 and the lanes at about 6 to 25, so the pieces join up in any direction. Some tiles have
 a dark line along the right or lower edge, which has to be mended before use. Not used in the game yet.
+
+`water-sheet.png` has creeks, fords, bridges and railroads, with more roads and lanes. Most pieces stop
+two pixels short of the edge of their tile.
+
+`works-sheet.png` has trenches, stone walls, fences, abatis, camps, boulders and a round hill, with more
+roads, creeks, bridges and railroads. Its roads and creeks are a little narrower than those in the other
+sheets. Many tiles have a black line along the right or lower edge.
