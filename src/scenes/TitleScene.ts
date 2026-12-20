@@ -4,7 +4,7 @@ import { sfx } from '../audio/sfx';
 import { getCampaign, nextBattle } from '../campaign';
 import { TUTORIAL } from '../scenario/index';
 import { addAudioControls, addToggle, BTN_W } from '../ui/musicToggle';
-import { openSaveMenu } from '../ui/saveMenu';
+import { openSaveMenu, takeRequest } from '../ui/saveMenu';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import type { Unit, UnitType, Side } from '../engine/types';
 import { makeUnitCounter } from '../ui/draw';
@@ -56,6 +56,8 @@ export class TitleScene extends Phaser.Scene {
     music.play('title');
     addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, sampleVoice);
     addToggle(this, GAME_W - 134 - 2 * (BTN_W + 8), 50, null, () => 'Save / Load', () => openSaveMenu(this));
+    // a battle's Save button brings the battle here to be saved
+    if (takeRequest()) openSaveMenu(this);
     this.add
       .text(GAME_W - 16, 50, 'Click anywhere to start the sound', { ...lettering(12), color: '#fff8e0' })
       .setOrigin(1, 0)

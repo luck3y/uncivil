@@ -7,6 +7,18 @@ import { makeButton, panel, plaque } from './widgets';
 
 const FAINT = '#6b5d42';
 
+/** Set by a battle's Save button, so that the main menu opens this panel as soon as it appears. */
+let wanted = false;
+export const openOnMenu = () => {
+  wanted = true;
+};
+/** Whether the panel was asked for, and forget the request. */
+export function takeRequest(): boolean {
+  const w = wanted;
+  wanted = false;
+  return w;
+}
+
 export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container {
   const layer = scene.add.container(0, 0).setDepth(300);
   const w = 600;

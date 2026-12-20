@@ -38,7 +38,7 @@ import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { hasEffects, playEffect } from '../ui/effects';
 import { makeMedal, makeStar } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
-import { addAudioControls } from '../ui/musicToggle';
+import { addAudioControls, addToggle, BTN_W } from '../ui/musicToggle';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeGhostUnit, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
@@ -50,6 +50,7 @@ import { drawChain } from '../ui/chain';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, whereabouts, type Marker, type Place } from '../ui/whereabouts';
 import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeButton, panel, type Button, plaque, stretched } from '../ui/widgets';
+import { openOnMenu } from '../ui/saveMenu';
 
 type InputMode = 'idle' | 'selected' | 'menu' | 'targeting' | 'endWarning' | 'busy' | 'over';
 type Controller = 'human' | 'ai';
@@ -1302,13 +1303,30 @@ export class BattleScene extends Phaser.Scene {
 
   private buildTopBar() {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
-    this.add.text(14, 11, `${this.state.scenario.title}  ·  ${this.state.scenario.date}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
-    this.add
-      .text(GAME_W - 402, 14, 'Click unit: select  ·  Click enemy: its range  ·  Esc: back  ·  E: end turn', {
+    const name = this.add.text(14, 11, `${this.state.scenario.title}  ·  ${this.state.scenario.date}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
+    const right = GAME_W - 134 - 3 * (BTN_W + 8) - 12;
+    const hint = this.add
+      .text(right, 14, 'Click unit: select  ·  Click enemy: its range  ·  Esc: back  ·  E: end turn', {
         ...lettering(13),
         color: '#cdbf98',
       })
       .setOrigin(1, 0);
+    // shrink the hint to stay clear of a long battle name, or leave it out
+    const room = right - (name.x + name.width + 20);
+    if (room < hint.width) {
+      if (room < hint.width * 0.7) hint.setText('Esc: back  ·  E: end turn');
+      hint.setScale(Math.min(1, room / hint.width));
+    }
+    addToggle(this, GAME_W - 134 - 3 * (BTN_W + 8), 8, null, () => 'Save', () => this.saveBattle());
+  }
+
+  /** Take the battle to the main menu's Save / Load panel, where it goes into the save file. */
+  private saveBattle() {
+    if (this.leaving) return;
+    if (this.state.scenario.tutorial) return this.popText(GAME_W / 2 - 160, MAP_Y + 40, "The tutorial can't be saved", '#ffd84a');
+    if (this.state.result) return this.popText(GAME_W / 2 - 160, MAP_Y + 40, 'This battle is over', '#ffd84a');
+    openOnMenu();
+    this.scene.switch('title');
   }
 
   private buildMusic() {
