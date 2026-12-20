@@ -1,0 +1,26 @@
+Confederate sharpshooters
+=========================
+
+Made with PixelLab. Confederate riflemen in gray or butternut jackets and slouch hats, with long rifles
+fitted with telescopic sights, facing right. No season.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Rows 1 and 2: kneeling and aiming, gray and butternut in turn
+  1,1  2,1  4,2  used in the game
+
+Rows 3 and 4: lying prone and aiming. Each rifle reaches into the next cell, so the game leaves these out.
+
+Row 5: standing and aiming (3,5  6,5  8,5 in butternut)
+  1,5  3,5  6,5  used in the game
+
+Row 6: standing and aiming
+  1,6  5,6  in the open (1,6 used in the game)
+  2,6  beside a small rock
+  3,6  4,6  6,6  beside a large rock
+  7,6  8,6  behind a rail fence
+
+Row 7: kneeling on one knee and aiming
+  2,7  4,7  8,7  used in the game
+
+Row 8: reloading, saluting and shading the eyes, the rifle held upright or across the body
