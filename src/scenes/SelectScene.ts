@@ -5,9 +5,9 @@ import { createGame } from '../engine/rules';
 import { BATTLES, PLANNED, type PlayMode } from '../scenario/index';
 import { isRandomBattle, newRandomSeed, randomBattleById, randomBattleId, RANDOM_PREFIX } from '../scenario/random';
 import { drawTerrain } from '../ui/draw';
-import { addAnnihilationCheckbox, addHistoricalCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
+import { addAdvancedCheckbox, addAnnihilationCheckbox, addHistoricalCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
-import { getAnnihilation, setAnnihilation } from '../ui/settings';
+import { getAdvanced, getAnnihilation, setAdvanced, setAnnihilation } from '../ui/settings';
 import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, TILE } from '../ui/theme';
 import { makeButton, panel } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
@@ -73,7 +73,8 @@ export class SelectScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-ESC', () => this.scene.start('title'));
 
     panel(this, 400, 80, 850, 560);
-    addHistoricalCheckbox(this, 825, GAME_H - 41);
+    addHistoricalCheckbox(this, 470, GAME_H - 41);
+    addAdvancedCheckbox(this, 1015, GAME_H - 41, getAdvanced, setAdvanced);
     addAnnihilationCheckbox(this, 825, 608, getAnnihilation, setAnnihilation);
     pick(this.picked);
   }
@@ -112,7 +113,7 @@ export class SelectScene extends Phaser.Scene {
 
     const start = (mode: PlayMode) => {
       music.unlock();
-      const data: BattleOptions = { battle: battle.id, mode, annihilation: getAnnihilation() };
+      const data: BattleOptions = { battle: battle.id, mode, annihilation: getAnnihilation(), advanced: getAdvanced() };
       startBattle(this, data);
     };
     const bw = 393;

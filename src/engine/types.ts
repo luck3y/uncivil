@@ -195,6 +195,8 @@ export interface Scenario {
   routThreshold: Record<Side, number>;
   /** Set when the only way to win is to destroy every enemy unit. After turn `ordersEnd`, computer units stop guarding places and all attack. */
   annihilation?: { ordersEnd: number };
+  /** Advanced rules: zones of control and flanking (see rules.ts). Never in the tutorial. */
+  advanced?: boolean;
   /** What the water is called here, e.g. { river: 'Owl Creek' }. */
   terrainNames?: Partial<Record<Terrain, string>>;
   /** Snow on the ground. */

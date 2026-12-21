@@ -29,7 +29,7 @@ Other commands:
 | `npm run build` | Typecheck and build to `dist/` |
 | `npm run build:single` | Build one self-contained `dist-single/index.html` you can open or share |
 | `npm run typecheck` | TypeScript check only |
-| `npm run sim` | Play 200 computer-vs-computer battles and print win rates (`npm run sim -- 1000` for more, `npm run sim -- 1 -v` for one game with a log, `npm run sim -- 200 shiloh` for another battle) |
+| `npm run sim` | Play 200 computer-vs-computer battles and print win rates (`npm run sim -- 1000` for more, `npm run sim -- 1 -v` for one game with a log, `npm run sim -- 200 shiloh` for another battle, add `--advanced` for the advanced rules) |
 
 > **OneDrive note:** `node_modules/` holds thousands of small files. If this
 > folder syncs to OneDrive, consider excluding `node_modules` from sync
@@ -56,6 +56,16 @@ passed, computer units stop guarding their positions and come after you. A watch
 historical mode follows the real movements first, then the computer fights it to the end.
 The larger army would nearly always win this way, so in most battles it starts a little weaker
 than usual (`HANDICAP`). The tutorial is not affected. The code is in `src/scenario/annihilation.ts`.
+
+## Advanced rules
+
+Optional, off by default. Tick **Advanced rules** on the Select Battle screen for single
+battles, or when you start a campaign. A campaign keeps its choice until you start over.
+
+- **Zones of control:** a unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away. You can't slip through a gap in the enemy line.
+- **Flanking:** each other friendly unit next to the target adds 10% to the damage, up to 30% for three. It works both ways: a unit that charges into a pocket takes more return fire. The attack forecast shows the bonus.
+
+The battles were balanced without these rules, so some play very differently with them: Fort Donelson's breakout, for one, rarely succeeds. The tutorial is not affected. The code is in `src/engine/rules.ts` (`enemyZone` and `flankFactor`).
 
 ## Historical mode
 

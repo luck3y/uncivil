@@ -66,6 +66,11 @@ export function addAnnihilationCheckbox(scene: Phaser.Scene, cx: number, y: numb
   addCheckbox(scene, cx, y, 'Annihilation: win only by destroying every enemy unit', get, set);
 }
 
+/** Tick box for the advanced rules, centred on (cx, y). */
+export function addAdvancedCheckbox(scene: Phaser.Scene, cx: number, y: number, get: () => boolean, set: (on: boolean) => void) {
+  addCheckbox(scene, cx, y, 'Advanced rules: zones of control and flanking', get, set);
+}
+
 function addCheckbox(scene: Phaser.Scene, cx: number, y: number, text: string, get: () => boolean, set: (on: boolean) => void) {
   const size = 26;
   const gap = 10;

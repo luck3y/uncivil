@@ -12,6 +12,10 @@ import {
   displayHp,
   endTurn,
   fireEvents,
+  advancedRules,
+  FLANK_BONUS,
+  FLANK_MAX,
+  flankers,
   forecast,
   getUnit,
   key,
@@ -70,6 +74,8 @@ export interface BattleOptions {
   campaign?: boolean;
   /** Win only by destroying every enemy unit. */
   annihilation?: boolean;
+  /** Zones of control and flanking. */
+  advanced?: boolean;
   /** Carry on a battle from a save file. */
   restore?: SavedBattle;
 }
@@ -80,6 +86,7 @@ export interface SavedBattle {
   mode: PlayMode;
   campaign: boolean;
   annihilation: boolean;
+  advanced?: boolean;
   state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log'> & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses'] };
   notesSeen: string[];
 }
@@ -105,6 +112,7 @@ export class BattleScene extends Phaser.Scene {
   private battleId = BATTLES[0].id;
   private campaign = false;
   private annihilation = false;
+  private advanced = false;
   private state!: GameState;
   private controllers!: Record<Side, Controller>;
 
@@ -200,6 +208,7 @@ export class BattleScene extends Phaser.Scene {
     this.battleId = data.battle ?? BATTLES[0].id;
     this.campaign = data.campaign ?? false;
     this.annihilation = data.annihilation ?? false;
+    this.advanced = data.advanced ?? false;
     this.restore = data.restore ?? null;
     this.step = 0;
     this.hintText = null;
@@ -242,10 +251,11 @@ export class BattleScene extends Phaser.Scene {
       // a replay stops where the history does; the extra turns are for players
       scenario = { ...scenario, turnLimit: Math.min(scenario.turnLimit, scenario.history.times.length) };
     }
+    if (this.advanced && !scenario.tutorial) scenario = { ...scenario, advanced: true };
     const campaign = this.campaign ? getCampaign() : null;
     const edge = campaign && campaignEdge(campaign, scenario);
     this.state = createGame(scenario, Date.now(), edge ? [edge.unit] : []);
-    noteBattle(this.state, [this.playMode, this.campaign ? 'campaign' : '', this.annihilation ? 'annihilation' : '', getHistorical() ? 'historical' : ''].filter(Boolean).join(' '));
+    noteBattle(this.state, [this.playMode, this.campaign ? 'campaign' : '', this.annihilation ? 'annihilation' : '', this.advanced ? 'advanced' : '', getHistorical() ? 'historical' : ''].filter(Boolean).join(' '));
     if (this.restore) this.takeUp(this.restore);
     const m = this.playMode;
     this.controllers = {
@@ -365,6 +375,7 @@ export class BattleScene extends Phaser.Scene {
         mode: this.playMode,
         campaign: this.campaign,
         annihilation: this.annihilation,
+        advanced: this.advanced,
         state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, firedEvents: [...s.firedEvents], escaped: [...s.escaped], losses: structuredClone(s.losses) },
         notesSeen: [...this.notesSeen],
       }),
@@ -723,7 +734,7 @@ export class BattleScene extends Phaser.Scene {
     layer.add(plaque(this, GAME_W / 2, y, headline, res.winner === 'union' ? 'blue' : 'red', { size: 36, centred: true }));
     const sub = res.reason === 'lesson' ? res.detail : `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${res.detail}`;
     layer.add(this.add.text(rx, y + 40, sub, { ...lettering(award ? 18 : 22), color: INK, lineSpacing: 3 }).setWordWrapWidth(rw));
-    const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, annihilation: this.annihilation };
+    const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, annihilation: this.annihilation, advanced: this.advanced };
     const half = (rw - 12) / 2;
     layer.add(makeButton(this, rx, bottom - 102, half, 46, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
     layer.add(makeButton(this, rx + half + 12, bottom - 102, half, 46, 'Battle summary', () => void showSummary(this, this.state)));
@@ -1340,7 +1351,7 @@ export class BattleScene extends Phaser.Scene {
 
   private buildTopBar() {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
-    const name = this.add.text(14, 11, `${this.state.scenario.title}  ·  ${this.state.scenario.date}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
+    const name = this.add.text(14, 11, `${this.state.scenario.title}  ·  ${this.state.scenario.date}${advancedRules(this.state) ? '  ·  Advanced rules' : ''}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
     const right = GAME_W - 134 - 3 * (BTN_W + 8) - 12;
     const hint = this.add
       .text(right, 14, 'Click unit: select  ·  Click enemy: its range  ·  Esc: back  ·  E: end turn', {
@@ -1504,6 +1515,8 @@ export class BattleScene extends Phaser.Scene {
         out.push(`${this.selected.name}`);
         out.push(`  vs ${target.name}`);
         out.push(`Damage: ${f.minDamage}–${f.maxDamage}% (target has ${target.hp}%)`);
+        const flank = Math.min(FLANK_MAX, flankers(this.state, this.selected, target).length);
+        if (flank && FLANK_BONUS) out.push(`Flanked by ${flank} unit${flank > 1 ? 's' : ''}: +${Math.round(flank * FLANK_BONUS * 100)}%`);
         out.push(f.canCounter ? `Counterattack: up to ${f.counterMax}%` : 'No counterattack');
         out.push('');
       }

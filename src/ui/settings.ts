@@ -31,6 +31,15 @@ export function setAnnihilation(on: boolean) {
   annihilation = on;
 }
 
+/** Advanced rules, for single battles: zones of control and flanking. Campaigns save their own choice. */
+let advanced = false;
+
+export const getAdvanced = (): boolean => advanced;
+
+export function setAdvanced(on: boolean) {
+  advanced = on;
+}
+
 /** Auto dialog: lines advance by themselves after `dialogSeconds`. */
 export const DIALOG_SECONDS = { min: 3, max: 7 };
 let autoDialog = false;

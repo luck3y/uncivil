@@ -182,15 +182,35 @@ export function pathFromReach(
   return path;
 }
 
+/** Whether this battle uses the advanced rules: zones of control and flanking. */
+export const advancedRules = (state: GameState): boolean => !!state.scenario.advanced && !state.scenario.tutorial;
+
+/**
+ * Zones of control (advanced rules): a unit that steps next to an enemy that can
+ * fight must stop there. A unit that starts next to one may still move off.
+ * These are the tiles where `side`'s units must stop.
+ */
+export function enemyZone(state: GameState, side: Side): Set<string> {
+  const zone = new Set<string>();
+  if (!advancedRules(state)) return zone;
+  for (const e of state.units) {
+    if (e.side === side || !fights(e)) continue;
+    for (const n of neighbors(state, e.x, e.y)) zone.add(key(n.x, n.y));
+  }
+  return zone;
+}
+
 function fullReach(state: GameState, unit: Unit): Map<string, ReachNode> {
   const move = moveOf(state, unit);
   const all = new Map<string, ReachNode>();
   const start: ReachNode = { x: unit.x, y: unit.y, cost: 0, prev: null };
   all.set(key(unit.x, unit.y), start);
   const frontier: ReachNode[] = [start];
+  const zone = enemyZone(state, unit.side);
   while (frontier.length) {
     frontier.sort((a, b) => a.cost - b.cost);
     const cur = frontier.shift()!;
+    if (cur !== start && zone.has(key(cur.x, cur.y))) continue; // stopped by the enemy
     for (const n of neighbors(state, cur.x, cur.y)) {
       const c = TERRAIN[terrainAt(state, n.x, n.y)].cost[unit.type];
       if (!isFinite(c)) continue;
@@ -256,11 +276,27 @@ export function computeDamage(
   const dHp = Math.ceil(defenderHp / 10);
   const ground = terrainAt(state, defender.x, defender.y);
   const stars = TERRAIN[ground].defense + (hidesIn(defender, ground) ? 1 : 0);
-  const lead = (hasBonus(state, attacker, 'attack') ? ATTACK_BONUS : 1) * (hasBonus(state, defender, 'defend') ? DEFEND_BONUS : 1) * difficultyFactor(state, attacker.side, defender.side);
+  const lead = (hasBonus(state, attacker, 'attack') ? ATTACK_BONUS : 1) * (hasBonus(state, defender, 'defend') ? DEFEND_BONUS : 1) * difficultyFactor(state, attacker.side, defender.side) * flankFactor(state, attacker, defender);
   const raw = (base + luck) * DAMAGE_SCALE * lead * (aHp / 10) * ((100 - stars * dHp) / 100);
   return Math.max(0, Math.floor(raw));
 }
 
+
+/** Flanking (advanced rules): extra damage for each other friendly fighting unit next to the defender. */
+export const FLANK_BONUS = 0.1;
+/** At most this many flankers count. */
+export const FLANK_MAX = 3;
+
+/** Units of the attacker's side, other than the attacker, that stand next to the defender. */
+export function flankers(state: GameState, attacker: Unit, defender: Unit): Unit[] {
+  if (!advancedRules(state)) return [];
+  return state.units.filter((u) => u.side === attacker.side && u.id !== attacker.id && fights(u) && manhattan(u, defender) === 1);
+}
+
+/** What a hit is multiplied by for the attacker's friends around the defender. */
+export function flankFactor(state: GameState, attacker: Unit, defender: Unit): number {
+  return 1 + FLANK_BONUS * Math.min(FLANK_MAX, flankers(state, attacker, defender).length);
+}
 
 /** Sharpshooters are harder to hit among trees and buildings. */
 export const HIDING: Terrain[] = ['woods', 'house', 'town'];

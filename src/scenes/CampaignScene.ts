@@ -5,7 +5,7 @@ import { campaignEdge, endCampaign, getCampaign, LOSS_POINTS, nextBattle, points
 import type { Scenario, Side, WinReason } from '../engine/types';
 import { BATTLES, CAMPAIGN_STORY } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
-import { addAnnihilationCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
+import { addAdvancedCheckbox, addAnnihilationCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { awardCampaign } from '../medals';
@@ -29,7 +29,7 @@ const HOW: Record<WinReason, string> = {
   lesson: '',
 };
 
-const campaignName = (c: Campaign): string => `${c.side ? SIDE_COLORS[c.side].name : 'Computer'}${c.annihilation ? ' annihilation' : ''} campaign`;
+const campaignName = (c: Campaign): string => `${c.side ? SIDE_COLORS[c.side].name : 'Computer'}${c.annihilation ? ' annihilation' : ''}${c.advanced ? ' advanced' : ''} campaign`;
 
 /** "(Historically: Union)" when the real battle ended differently, otherwise nothing. */
 const historyNote = (id: string, winner: Side): string => {
@@ -145,7 +145,7 @@ export class CampaignScene extends Phaser.Scene {
       label: c.side ? 'Fight it again' : 'Watch it again',
       note: 'The new result will replace this one in your campaign once the battle is over.',
       go: () => {
-        const data: BattleOptions = { battle: b.id, mode: c.side ?? 'watch', campaign: true, annihilation: c.annihilation };
+        const data: BattleOptions = { battle: b.id, mode: c.side ?? 'watch', campaign: true, annihilation: c.annihilation, advanced: c.advanced };
         startBattle(this, data);
       },
     };
@@ -167,16 +167,18 @@ export class CampaignScene extends Phaser.Scene {
       .setAlign('center')
       .setWordWrapWidth(W - 120);
     let annihilation = false;
-    addAnnihilationCheckbox(this, GAME_W / 2, 572, () => annihilation, (on) => (annihilation = on));
+    let advanced = false;
+    addAnnihilationCheckbox(this, GAME_W / 2, 532, () => annihilation, (on) => (annihilation = on));
+    addAdvancedCheckbox(this, GAME_W / 2, 570, () => advanced, (on) => (advanced = on));
     const pick = (side: Side | null) => {
       music.unlock();
-      startCampaign(side, annihilation);
+      startCampaign(side, annihilation, advanced);
       this.scene.restart();
     };
     const bw = 390;
-    makeButton(this, GAME_W / 2 - bw - 12, 350, bw, 80, 'Lead the Union', () => pick('union'), { look: 'blue', fontSize: 22 });
-    makeButton(this, GAME_W / 2 + 12, 350, bw, 80, 'Lead the Confederacy', () => pick('confederate'), { look: 'red', fontSize: 22 });
-    makeButton(this, GAME_W / 2 - bw - 12, 454, 2 * bw + 24, 64, 'Watch the computer play both sides', () => pick(null), { fontSize: 20 });
+    makeButton(this, GAME_W / 2 - bw - 12, 330, bw, 80, 'Lead the Union', () => pick('union'), { look: 'blue', fontSize: 22 });
+    makeButton(this, GAME_W / 2 + 12, 330, bw, 80, 'Lead the Confederacy', () => pick('confederate'), { look: 'red', fontSize: 22 });
+    makeButton(this, GAME_W / 2 - bw - 12, 428, 2 * bw + 24, 64, 'Watch the computer play both sides', () => pick(null), { fontSize: 20 });
   }
 
   private showProgress(c: Campaign) {
@@ -251,7 +253,7 @@ export class CampaignScene extends Phaser.Scene {
       half ? 'Start it again' : c.side ? 'March to battle' : 'Watch the battle',
       () => {
         music.unlock();
-        const data: BattleOptions = { battle: next.id, mode: c.side ?? 'watch', campaign: true, annihilation: c.annihilation };
+        const data: BattleOptions = { battle: next.id, mode: c.side ?? 'watch', campaign: true, annihilation: c.annihilation, advanced: c.advanced };
         startBattle(this, data);
       },
       { fontSize: 21 },
