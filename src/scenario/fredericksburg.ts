@@ -169,6 +169,10 @@ export const FREDERICKSBURG: Scenario = {
     { id: 'alexander', name: 'E. Porter Alexander', title: 'Lt. Col., artillery', side: 'confederate', units: ['c_alexander', 'c_walton'] },
     { id: 'jackson', name: 'Stonewall Jackson', title: 'Lt. Gen., Second Corps', side: 'confederate', units: ['c_atkinson', 'c_rlwalker', 'c_hoke', 'c_paxton'] },
     { id: 'stuart', name: 'J. E. B. Stuart', title: 'Maj. Gen., cavalry', side: 'confederate', units: ['c_fitzlee', 'c_pelham'] },
+    { id: 'willcox', name: 'Orlando B. Willcox', title: 'Commanding IX Corps', side: 'union', units: ['u_nagle', 'u_ferrero'] },
+    { id: 'birney', name: 'David B. Birney', title: 'Commanding 1st Division, III Corps', side: 'union', units: ['u_robinson', 'u_ward', 'u_berry'] },
+    { id: 'kershaw', name: 'Joseph B. Kershaw', title: 'Brig. Gen., Kershaw\'s South Carolinians', side: 'confederate', units: ['c_kershaw'] },
+    { id: 'cwilcox', name: 'Cadmus M. Wilcox', title: 'Brig. Gen., Wilcox\'s Alabamians', side: 'confederate', units: ['c_wilcox'] },
     { id: 'narrator', name: 'December 1862', title: '', side: 'neutral' },
   ],
 

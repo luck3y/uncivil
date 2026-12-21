@@ -148,6 +148,11 @@ export const CEDAR_CREEK: Scenario = {
     { id: 'early', name: 'Jubal Early', title: 'Lt. Gen., Army of the Valley', side: 'confederate', units: ['c_wharton', 'c_smitht', 'c_carter', 'c_nelson'] },
     { id: 'gordon', name: 'John B. Gordon', title: 'Maj. Gen., commanding the flank march', side: 'confederate', units: ['c_evans', 'c_peck', 'c_terry'] },
     { id: 'ramseur', name: 'Stephen Ramseur', title: 'Maj. Gen., infantry division', side: 'confederate', units: ['c_battle', 'c_grimes', 'c_cook', 'c_cox'] },
+    { id: 'ricketts', name: 'James B. Ricketts', title: 'Commanding VI Corps', side: 'union', units: ['u_tompkins', 'u_penrose', 'u_hamblin', 'u_warner', 'u_lagrant', 'u_bidwell', 'u_ball', 'u_emerson'] },
+    { id: 'crook', name: 'George Crook', title: 'Commanding VIII Corps', side: 'union', units: ['u_dupont', 'u_rallied', 'u_wildes', 'u_harris', 'u_devol', 'u_coates', 'u_kitching'] },
+    { id: 'torbert', name: 'Alfred T. A. Torbert', title: 'Commanding Cavalry Corps', side: 'union', units: ['u_spera', 'u_kidd', 'u_devin', 'u_lowell', 'u_pennington', 'u_wells'] },
+    { id: 'merritt', name: 'Wesley Merritt', title: 'Commanding 1st Cavalry Division', side: 'union', units: ['u_kidd', 'u_devin', 'u_lowell'] },
+    { id: 'kershaw', name: 'Joseph B. Kershaw', title: 'Commanding Kershaw\'s Division', side: 'confederate', units: ['c_simms', 'c_goggin', 'c_moody', 'c_sanders'] },
     { id: 'narrator', name: 'October 1864', title: '', side: 'neutral' },
   ],
 

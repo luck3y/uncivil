@@ -154,6 +154,8 @@ export const ATLANTA: Scenario = {
     { id: 'cleburne', name: 'Patrick Cleburne', title: "Maj. Gen., Hardee's Corps", side: 'confederate', units: ['c_govan', 'c_lowrey', 'c_jasmith'] },
     { id: 'cheatham', name: 'Benjamin F. Cheatham', title: "Maj. Gen., Hood's old corps", side: 'confederate', units: ['c_higley', 'c_stovall', 'c_benton', 'c_manigault', 'c_sharp', 'c_coltart', 'c_pettus', 'c_cumming', 'c_beckham'] },
     { id: 'wheeler', name: 'Joseph Wheeler', title: 'Maj. Gen., cavalry', side: 'confederate', units: ['c_allen', 'c_iverson'] },
+    { id: 'blair', name: 'Frank P. Blair Jr.', title: 'Commanding XVII Corps', side: 'union', units: ['u_force', 'u_scott', 'u_malloy', 'u_leggettguns', 'u_potts', 'u_hall'] },
+    { id: 'bate', name: 'William B. Bate', title: 'Commanding Bate\'s Division', side: 'confederate', units: ['c_lewis', 'c_finley', 'c_tbsmith'] },
     { id: 'narrator', name: 'July 1864', title: '', side: 'neutral' },
   ],
 

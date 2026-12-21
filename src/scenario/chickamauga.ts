@@ -194,6 +194,10 @@ export const CHICKAMAUGA: Scenario = {
     { id: 'breckinridge', name: 'John C. Breckinridge', title: 'Maj. Gen., division commander', side: 'confederate', units: ['c_helm', 'c_stovall', 'c_adams'] },
     { id: 'hood', name: 'John Bell Hood', title: 'Maj. Gen., leading the assault column', side: 'confederate', units: ['c_robertson', 'c_benning', 'c_sheffield', 'c_fulton', 'c_gregg', 'c_kershaw', 'c_humphreys'] },
     { id: 'longstreet', name: 'James Longstreet', title: 'Lt. Gen., left wing', side: 'confederate', units: ['c_deas', 'c_manigault', 'c_gracie', 'c_kelly', 'c_eldridge', 'c_clayton', 'c_bate'] },
+    { id: 'crittenden', name: 'Thomas L. Crittenden', title: 'Commanding XXI Corps', side: 'union', units: ['u_mendenhall', 'u_harker', 'u_buell', 'u_hazen', 'u_grose', 'u_beatty'] },
+    { id: 'vancleve', name: 'Horatio P. Van Cleve', title: 'Commanding 3rd Division', side: 'union', units: ['u_beatty'] },
+    { id: 'kershaw', name: 'Joseph B. Kershaw', title: 'Commanding McLaws\'s Division', side: 'confederate', units: ['c_kershaw', 'c_humphreys'] },
+    { id: 'bjohnson', name: 'Bushrod R. Johnson', title: 'Commanding Johnson\'s Division', side: 'confederate', units: ['c_fulton', 'c_gregg'] },
     { id: 'narrator', name: 'September 1863', title: '', side: 'neutral' },
   ],
 

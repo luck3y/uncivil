@@ -130,6 +130,10 @@ export const STONES_RIVER: Scenario = {
     { id: 'hardee', name: 'William Hardee', title: 'Lt. Gen., Hardee\'s Corps', side: 'confederate', units: ['c_lpolk', 'c_johnson', 'c_liddell', 'c_ector', 'c_mcnair', 'c_rains'] },
     { id: 'cheatham', name: 'Benjamin Cheatham', title: 'Maj. Gen., Polk\'s Corps', side: 'confederate', units: ['c_vaughan', 'c_stewart', 'c_donelson'] },
     { id: 'breckinridge', name: 'John C. Breckinridge', title: 'Maj. Gen., Hardee\'s Corps', side: 'confederate', units: ['c_hanson', 'c_palmer', 'c_adams', 'c_cobb'] },
+    { id: 'rousseau', name: 'Lovell H. Rousseau', title: 'Commanding Rousseau\'s Division', side: 'union', units: ['u_shepherd', 'u_scribner', 'u_loomis'] },
+    { id: 'crittenden', name: 'Thomas L. Crittenden', title: 'Commanding Left Wing', side: 'union', units: ['u_mendenhall', 'u_cruft', 'u_hazen', 'u_grose', 'u_wagner', 'u_harker', 'u_sbeatty', 'u_fyffe'] },
+    { id: 'vancleve', name: 'Horatio P. Van Cleve', title: 'Commanding Van Cleve\'s Division', side: 'union', units: ['u_sbeatty', 'u_fyffe'] },
+    { id: 'bjohnson', name: 'Bushrod R. Johnson', title: 'Brig. Gen., Cleburne\'s 3rd Brigade (B. Johnson)', side: 'confederate', units: ['c_johnson'] },
     { id: 'narrator', name: "New Year's Eve 1862", title: '', side: 'neutral' },
   ],
 

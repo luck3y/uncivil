@@ -110,10 +110,19 @@ function commanderByOrder(state: GameState, u: Unit): Character | null {
 
 /** Whether a command's leader, as the order of battle spells it ("R. E. Lee"), is this character ("Robert E. Lee"). */
 function sameMan(leader: string, name: string): boolean {
-  const a = leader.trim().split(/\s+/);
-  const b = name.replace(/"[^"]*"/g, ' ').trim().split(/\s+/);
-  if (a[a.length - 1].toLowerCase() !== b[b.length - 1].toLowerCase()) return false;
-  return a.length < 2 || a[0][0].toLowerCase() === b[0][0].toLowerCase();
+  // "Van Cleve" and "Blair Jr." are one surname; nicknames in quotes are left out
+  const words = (s: string) => s.replace(/"[^"]*"/g, ' ').replace(/,?\s+(Jr\.|Sr\.|II|III)$/, '').trim().split(/\s+/);
+  const a = words(leader);
+  const b = words(name);
+  const lastOf = (w: string[]) => {
+    let i = w.length - 1;
+    while (i > 0 && /^(van|von|de|du|den|der)$/i.test(w[i - 1])) i--;
+    return i;
+  };
+  const ia = lastOf(a);
+  const ib = lastOf(b);
+  if (a.slice(ia).join(' ').toLowerCase() !== b.slice(ib).join(' ').toLowerCase()) return false;
+  return ia === 0 || ib === 0 || a[0][0].toLowerCase() === b[0][0].toLowerCase();
 }
 
 /** Every command in a battle, with the side its units fight for. */

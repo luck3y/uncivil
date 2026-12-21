@@ -152,6 +152,11 @@ export const GAINES_MILL: Scenario = {
     { id: 'dhhill', name: 'D. H. Hill', title: 'Maj. Gen., left wing', side: 'confederate', units: ['c_garland', 'c_gbanderson', 'c_rodes', 'c_bondurant'] },
     { id: 'jackson', name: 'Stonewall Jackson', title: 'Maj. Gen., Army of the Valley', side: 'confederate', units: ['c_lawton', 'c_winder', 'c_louisiana', 'c_trimble', 'c_elzey'], at: { x: 14, y: -1 } },
     { id: 'hood', name: 'John Bell Hood', title: 'Brig. Gen., Texas Brigade', side: 'confederate', units: ['c_hood'], at: { x: 7, y: -1 } },
+    { id: 'sykes', name: 'George Sykes', title: 'Commanding Sykes\'s Division', side: 'union', units: ['u_warren', 'u_chapman', 'u_buchanan', 'u_weed'] },
+    { id: 'slocum', name: 'Henry W. Slocum', title: 'Commanding Slocum\'s Division', side: 'union', units: ['u_taylor', 'u_newton', 'u_bartlett'] },
+    { id: 'richardson', name: 'Israel B. Richardson', title: 'Commanding Richardson\'s Division', side: 'union', units: ['u_meagher', 'u_french'] },
+    { id: 'whiting', name: 'W. H. C. Whiting', title: 'Commanding Whiting\'s Division', side: 'confederate', units: ['c_hood', 'c_law'] },
+    { id: 'cwilcox', name: 'Cadmus M. Wilcox', title: 'Brig. Gen., Longstreet\'s 4th Brigade (Wilcox)', side: 'confederate', units: ['c_wilcox'] },
     { id: 'narrator', name: 'June 1862', title: '', side: 'neutral' },
   ],
 

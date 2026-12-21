@@ -202,6 +202,7 @@ export const BULL_RUN: Scenario = {
     { id: 'early', name: 'Jubal Early', title: 'Col., 6th Brigade', side: 'confederate', units: ['c_early'] },
     { id: 'hampton', name: 'Wade Hampton', title: "Col., Hampton's Legion", side: 'confederate', units: ['c_hampton'] },
     { id: 'stuart', name: 'J. E. B. Stuart', title: 'Col., 1st Virginia Cavalry', side: 'confederate', units: ['c_stuart'] },
+    { id: 'richardson', name: 'Israel B. Richardson', title: 'Col., 4th Brigade (Richardson)', side: 'union', units: ['u_richardson'] },
     { id: 'narrator', name: 'July 21, 1861', title: '', side: 'neutral' },
   ],
 

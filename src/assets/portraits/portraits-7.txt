@@ -1,0 +1,65 @@
+Portraits 7: 8 Union and 8 Confederate commanders
+================================================
+
+Made with PixelLab. This is the copy used by the game. Head and shoulders, facing right, transparent
+background. Rows 1-2 are Union generals in dark blue; rows 3-4 are Confederate generals in gray.
+They are drawn to resemble the real men, not copied from photographs. Made for the leaders of
+commands whose units had no commander's portrait.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
+
+Row 1: Union
+  1,1  Romeyn B. Ayres, Union
+       Looks: receding gray hair, long gray beard
+       Id:    ayres
+  2,1  Robert B. Potter, Union
+       Looks: full dark beard
+       Id:    potter
+  3,1  Hiram Berdan, Union
+       Looks: dark beard, dark green sharpshooters' coat
+       Id:    berdan
+  4,1  Horatio P. Van Cleve, Union
+       Looks: older, white hair and long white beard
+       Id:    vancleve
+
+Row 2: Union
+  1,2  Robert B. Mitchell, Union
+       Looks: dark hair, big moustache
+       Id:    mitchell
+  2,2  Robert O. Tyler, Union
+       Looks: full dark beard
+       Id:    rotyler
+  3,2  Thomas G. Stevenson, Union
+       Looks: young, dark moustache
+       Id:    tgstevenson
+  4,2  Alfred Pleasonton, Union
+       Looks: neat moustache, straw hat
+       Id:    pleasonton
+
+Row 3: Confederate
+  1,3  Joseph B. Kershaw, Confederate
+       Looks: dark wavy hair, large moustache
+       Id:    kershaw
+  2,3  Edward "Allegheny" Johnson, Confederate
+       Looks: balding, rough dark beard, gruff
+       Id:    ejohnson
+  3,3  Bushrod R. Johnson, Confederate
+       Looks: older, gray hair and gray beard
+       Id:    bjohnson
+  4,3  William B. Bate, Confederate
+       Looks: dark hair, full dark beard
+       Id:    bate
+
+Row 4: Confederate
+  1,4  Cadmus M. Wilcox, Confederate
+       Looks: short beard, straw hat
+       Id:    cwilcox
+  2,4  Charles W. Field, Confederate
+       Looks: full dark beard
+       Id:    field
+  3,4  Henry Heth, Confederate
+       Looks: short beard, kepi
+       Id:    heth
+  4,4  W. H. C. Whiting, Confederate
+       Looks: dark hair, moustache and goatee
+       Id:    whiting

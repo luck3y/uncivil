@@ -217,6 +217,26 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'rodes', 'ramseur', 'alexander', 'evans',
     ],
   },
+  {
+    key: 'portraits-6',
+    url: new URL('../assets/portraits/portraits-6.png', import.meta.url).href,
+    who: [
+      'ricketts', 'crittenden', 'birney', 'blair',
+      'sykes', 'merritt', 'slocum', 'gilbert',
+      'crook', 'barlow', 'torbert', 'willcox',
+      'rousseau', 'richardson', 'reno', 'geary',
+    ],
+  },
+  {
+    key: 'portraits-7',
+    url: new URL('../assets/portraits/portraits-7.png', import.meta.url).href,
+    who: [
+      'ayres', 'potter', 'berdan', 'vancleve',
+      'mitchell', 'rotyler', 'tgstevenson', 'pleasonton',
+      'kershaw', 'ejohnson', 'bjohnson', 'bate',
+      'cwilcox', 'field', 'heth', 'whiting',
+    ],
+  },
   // officers who share 16 faces, with different hair and coats
   {
     key: 'portraits-officers',

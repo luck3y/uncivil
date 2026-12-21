@@ -146,6 +146,13 @@ export const COLD_HARBOR: Scenario = {
     { id: 'rhanderson', name: 'Richard H. Anderson', title: 'Lt. Gen., First Corps', side: 'confederate', units: ['c_wofford', 'c_bryan', 'c_humphreys', 'c_gtanderson', 'c_law', 'c_cabell', 'c_hunton', 'c_keitt'] },
     { id: 'hoke', name: 'Robert Hoke', title: "Maj. Gen., Hoke's Division", side: 'confederate', units: ['c_clingman', 'c_colquitt', 'c_hagood', 'c_martin', 'c_read'] },
     { id: 'breckinridge', name: 'John C. Breckinridge', title: "Maj. Gen., Breckinridge's Division", side: 'confederate', units: ['c_echols', 'c_wharton', 'c_finegan', 'c_lane', 'c_king'], at: { x: 5, y: 14 } },
+    { id: 'barlow', name: 'Francis C. Barlow', title: 'Commanding 1st Division', side: 'union', units: ['u_miles', 'u_brooke', 'u_byrnes'] },
+    { id: 'ricketts', name: 'James B. Ricketts', title: 'Commanding 3rd Division', side: 'union', units: ['u_truex', 'u_bfsmith'] },
+    { id: 'torbert', name: 'Alfred T. A. Torbert', title: 'Commanding 1st Cavalry Division', side: 'union', units: ['u_merritt', 'u_custer'] },
+    { id: 'kershaw', name: 'Joseph B. Kershaw', title: 'Commanding Kershaw\'s Division', side: 'confederate', units: ['c_keitt', 'c_wofford', 'c_bryan', 'c_humphreys'] },
+    { id: 'field', name: 'Charles W. Field', title: 'Commanding Field\'s Division', side: 'confederate', units: ['c_gtanderson', 'c_law'] },
+    { id: 'cwilcox', name: 'Cadmus M. Wilcox', title: 'Commanding Wilcox\'s Division', side: 'confederate', units: ['c_lane'] },
+    { id: 'merritt', name: 'Wesley Merritt', title: 'Brig. Gen., the Reserve Brigade', side: 'union', units: ['u_merritt'] },
     { id: 'narrator', name: 'June 1864', title: '', side: 'neutral' },
   ],
 

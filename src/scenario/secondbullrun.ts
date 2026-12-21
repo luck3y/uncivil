@@ -199,6 +199,10 @@ export const SECOND_BULL_RUN: Scenario = {
     { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate', at: { x: 3, y: 10 } },
     { id: 'longstreet', name: 'James Longstreet', title: 'Maj. Gen., right wing', side: 'confederate', units: ['c_corse', 'c_hunton', 'c_jenkins', 'c_walton', 'c_wilcox'] },
     { id: 'hood', name: 'John Bell Hood', title: 'Brig. Gen., infantry division', side: 'confederate', units: ['c_wofford', 'c_law'] },
+    { id: 'ricketts', name: 'James B. Ricketts', title: 'Commanding 2nd Division', side: 'union', units: ['u_duryee', 'u_tower', 'u_stiles'] },
+    { id: 'sykes', name: 'George Sykes', title: 'Commanding 2nd Division', side: 'union', units: ['u_buchanan', 'u_chapman', 'u_warren'] },
+    { id: 'reno', name: 'Jesse L. Reno', title: 'Commanding IX Corps', side: 'union', units: ['u_leasure', 'u_nagle', 'u_ferrero'] },
+    { id: 'cwilcox', name: 'Cadmus M. Wilcox', title: 'Commanding Wilcox\'s Division', side: 'confederate', units: ['c_wilcox'] },
     { id: 'narrator', name: 'August 1862', title: '', side: 'neutral' },
   ],
 

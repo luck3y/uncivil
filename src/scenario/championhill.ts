@@ -136,6 +136,7 @@ export const CHAMPION_HILL: Scenario = {
     { id: 'bowen', name: 'John Bowen', title: 'Brig. Gen., infantry division', side: 'confederate', units: ['c_cockrell', 'c_green', 'c_bowenguns'] },
     { id: 'loring', name: 'William Loring', title: 'Maj. Gen., infantry division', side: 'confederate', units: ['c_featherston', 'c_buford', 'c_cowan'] },
     { id: 'tilghman', name: 'Lloyd Tilghman', title: 'Brig. Gen., brigade', side: 'confederate', units: ['c_tilghman'] },
+    { id: 'blair', name: 'Frank P. Blair Jr.', title: 'Commanding 2nd Division', side: 'union', units: ['u_gasmith', 'u_tksmith'] },
     { id: 'narrator', name: 'May 1863', title: '', side: 'neutral' },
   ],
 

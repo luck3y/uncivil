@@ -67,6 +67,8 @@ for y in range(3 * CELL, 3 * CELL + 50):
 save(fourth, 4)
 
 save(load(5), 5)
+save(load(6), 6)
+save(load(7), 7)
 
 # The politicians' rows are off the grid: stand each one on the bottom of its cell
 politicians = load('politicians')

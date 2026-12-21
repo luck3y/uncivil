@@ -145,6 +145,8 @@ export const FRANKLIN: Scenario = {
     { id: 'cleburne', name: 'Patrick Cleburne', title: "Maj. Gen., Cleburne's Division", side: 'confederate', units: ['c_govan', 'c_granbury', 'c_lowrey'] },
     { id: 'apstewart', name: 'Alexander P. Stewart', title: "Lt. Gen., Stewart's Corps", side: 'confederate', units: ['c_shelley', 'c_quarles', 'c_reynolds', 'c_cockrell', 'c_sears', 'c_scott', 'c_adams', 'c_featherston', 'c_truehart'] },
     { id: 'forrest', name: 'Nathan B. Forrest', title: 'Maj. Gen., Cavalry Corps', side: 'confederate', units: ['c_buford', 'c_whjackson', 'c_chalmers'] },
+    { id: 'bate', name: 'William B. Bate', title: 'Commanding Bate\'s Division', side: 'confederate', units: ['c_tbsmith', 'c_bullock', 'c_hrjackson'] },
+    { id: 'ejohnson', name: 'Edward "Allegheny" Johnson', title: 'Commanding Johnson\'s Division', side: 'confederate', units: ['c_deas', 'c_manigault', 'c_sharp', 'c_brantley'] },
     { id: 'narrator', name: 'November 1864', title: '', side: 'neutral' },
   ],
 

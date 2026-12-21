@@ -155,6 +155,7 @@ export const SHILOH: Scenario = {
     { id: 'ruggles', name: 'Daniel Ruggles', title: 'Brig. Gen., division commander', side: 'confederate', units: ['c_hodgson', 'c_swett', 'c_robertson'] },
     { id: 'cleburne', name: 'Patrick Cleburne', title: 'Brig. Gen., 2nd Brigade, Third Corps', side: 'confederate', units: ['c_cleburne'] },
     { id: 'forrest', name: 'Nathan Bedford Forrest', title: 'Col., cavalry', side: 'confederate', units: ['c_forrest'] },
+    { id: 'crittenden', name: 'Thomas L. Crittenden', title: 'Commanding 5th Division', side: 'union', units: ['u_boyle', 'u_wsmith'] },
     { id: 'narrator', name: 'April 1862', title: '', side: 'neutral' },
   ],
 

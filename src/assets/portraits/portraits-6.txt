@@ -1,0 +1,64 @@
+Portraits 6: 16 Union commanders
+================================
+
+Made with PixelLab. This is the copy used by the game. Head and shoulders, facing right, transparent
+background, Union generals in dark blue. They are drawn to resemble the real men, not copied from
+photographs. Made for the leaders of commands whose units had no commander's portrait.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
+
+Row 1: Union
+  1,1  James B. Ricketts, Union
+       Looks: receding dark hair, full dark beard
+       Id:    ricketts
+  2,1  Thomas L. Crittenden, Union
+       Looks: dark swept-back hair, long drooping moustache
+       Id:    crittenden
+  3,1  David B. Birney, Union
+       Looks: gray hair, dark moustache and short beard, stern
+       Id:    birney
+  4,1  Francis P. Blair Jr., Union
+       Looks: receding reddish-brown hair, big drooping moustache, no beard
+       Id:    blair
+
+Row 2: Union
+  1,2  George Sykes, Union
+       Looks: heavy full dark beard
+       Id:    sykes
+  2,2  Wesley Merritt, Union
+       Looks: young, fair hair, clean-shaven
+       Id:    merritt
+  3,2  Henry W. Slocum, Union
+       Looks: dark hair, moustache and short beard
+       Id:    slocum
+  4,2  Charles C. Gilbert, Union
+       Looks: receding brown hair, moustache and short beard
+       Id:    gilbert
+
+Row 3: Union
+  1,3  George Crook, Union
+       Looks: long forked blond beard
+       Id:    crook
+  2,3  Francis C. Barlow, Union
+       Looks: young, clean-shaven, checked shirt under an open coat
+       Id:    barlow
+  3,3  Alfred T. A. Torbert, Union
+       Looks: slicked dark hair, long dark moustache
+       Id:    torbert
+  4,3  Orlando B. Willcox, Union
+       Looks: dark hair, full dark beard
+       Id:    willcox
+
+Row 4: Union
+  1,4  Lovell H. Rousseau, Union
+       Looks: big man, swept-back hair, clean-shaven
+       Id:    rousseau
+  2,4  Israel B. Richardson, Union
+       Looks: untidy hair, rough full beard, rumpled dark coat
+       Id:    richardson
+  3,4  Jesse L. Reno, Union
+       Looks: dark hair, short dark beard
+       Id:    reno
+  4,4  John W. Geary, Union
+       Looks: balding, long full dark beard
+       Id:    geary

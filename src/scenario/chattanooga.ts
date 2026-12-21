@@ -153,6 +153,9 @@ export const CHATTANOOGA: Scenario = {
     { id: 'hardee', name: 'William J. Hardee', title: 'Lt. Gen., right wing', side: 'confederate', units: ['c_jackson', 'c_maney', 'c_cumming'] },
     { id: 'cleburne', name: 'Patrick Cleburne', title: 'Maj. Gen., division commander', side: 'confederate', units: ['c_smith', 'c_govan', 'c_lowrey', 'c_swett'] },
     { id: 'breckinridge', name: 'John C. Breckinridge', title: 'Maj. Gen., left wing', side: 'confederate', units: ['c_manigault', 'c_deas', 'c_tyler', 'c_finley', 'c_strahl', 'c_stovall', 'c_gibson', 'c_holtzclaw'] },
+    { id: 'geary', name: 'John W. Geary', title: 'Commanding 2nd Division, XII Corps', side: 'union', units: ['u_cobham', 'u_ireland'] },
+    { id: 'blair', name: 'Frank P. Blair Jr.', title: 'Commanding XV Corps', side: 'union', units: ['u_lightburn', 'u_callender', 'u_corse', 'u_loomis'] },
+    { id: 'bate', name: 'William B. Bate', title: 'Commanding Bate\'s Division', side: 'confederate', units: ['c_tyler', 'c_finley', 'c_cobb'] },
     { id: 'narrator', name: 'November 1863', title: '', side: 'neutral' },
   ],
 

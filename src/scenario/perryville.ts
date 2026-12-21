@@ -134,6 +134,10 @@ export const PERRYVILLE: Scenario = {
     { id: 'polk', name: 'Leonidas Polk', title: 'Maj. Gen., right wing', side: 'confederate', at: { x: 19, y: 3 } },
     { id: 'cheatham', name: 'Benjamin Cheatham', title: 'Maj. Gen., right wing', side: 'confederate', units: ['c_maney', 'c_donelson', 'c_stewart', 'c_carnes'] },
     { id: 'cleburne', name: 'Patrick Cleburne', title: 'Brig. Gen., left wing', side: 'confederate', units: ['c_cleburne'] },
+    { id: 'rousseau', name: 'Lovell H. Rousseau', title: 'Commanding Rousseau\'s Division', side: 'union', units: ['u_starkweather', 'u_harris', 'u_lytle', 'u_bush', 'u_loomis'] },
+    { id: 'gilbert', name: 'Charles C. Gilbert', title: 'Commanding III Corps', side: 'union', units: ['u_gay', 'u_dmccook', 'u_greusel', 'u_laiboldt', 'u_hescock', 'u_gooding', 'u_carlin', 'u_pinney', 'u_steedman'] },
+    { id: 'mitchell', name: 'Robert B. Mitchell', title: 'Commanding Mitchell\'s Division', side: 'union', units: ['u_gooding', 'u_carlin', 'u_pinney'] },
+    { id: 'bjohnson', name: 'Bushrod R. Johnson', title: 'Brig. Gen., Buckner\'s 3rd Brigade (Johnson)', side: 'confederate', units: ['c_johnson'] },
     { id: 'narrator', name: 'October 1862', title: '', side: 'neutral' },
   ],
 

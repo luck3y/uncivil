@@ -6,6 +6,38 @@ import { STORIES, type Story } from './stories';
 
 /** By character id. Anyone new in a battle needs an entry here to get a Wikipedia button in the gallery. */
 const LIVES: Record<string, [page: string, years: string]> = {
+  ayres: ['Romeyn_B._Ayres', '1825–1888'],
+  barlow: ['Francis_C._Barlow', '1834–1896'],
+  bate: ['William_B._Bate', '1826–1905'],
+  berdan: ['Hiram_Berdan', '1824–1893'],
+  birney: ['David_B._Birney', '1825–1864'],
+  bjohnson: ['Bushrod_Johnson', '1817–1880'],
+  blair: ['Francis_Preston_Blair_Jr.', '1821–1875'],
+  crittenden: ['Thomas_L._Crittenden', '1819–1893'],
+  crook: ['George_Crook', '1828–1890'],
+  cwilcox: ['Cadmus_M._Wilcox', '1824–1890'],
+  ejohnson: ['Edward_Johnson_(general)', '1816–1873'],
+  field: ['Charles_W._Field', '1828–1892'],
+  geary: ['John_W._Geary', '1819–1873'],
+  gilbert: ['Charles_Champion_Gilbert', '1822–1903'],
+  heth: ['Henry_Heth', '1825–1899'],
+  kershaw: ['Joseph_B._Kershaw', '1822–1894'],
+  merritt: ['Wesley_Merritt', '1834–1910'],
+  mitchell: ['Robert_Byington_Mitchell', '1823–1882'],
+  pleasonton: ['Alfred_Pleasonton', '1824–1897'],
+  potter: ['Robert_Brown_Potter', '1829–1887'],
+  reno: ['Jesse_L._Reno', '1823–1862'],
+  richardson: ['Israel_B._Richardson', '1815–1862'],
+  ricketts: ['James_B._Ricketts', '1817–1887'],
+  rotyler: ['Robert_O._Tyler', '1831–1874'],
+  rousseau: ['Lovell_Rousseau', '1818–1869'],
+  slocum: ['Henry_Warner_Slocum', '1827–1894'],
+  sykes: ['George_Sykes', '1822–1880'],
+  tgstevenson: ['Thomas_G._Stevenson', '1836–1864'],
+  torbert: ['Alfred_Thomas_Archimedes_Torbert', '1833–1880'],
+  vancleve: ['Horatio_P._Van_Cleve', '1809–1891'],
+  whiting: ['W._H._C._Whiting', '1824–1865'],
+  willcox: ['Orlando_B._Willcox', '1823–1907'],
   ajsmith: ['Andrew_Jackson_Smith', '1815–1897'],
   alexander: ['Edward_Porter_Alexander', '1835–1910'],
   anderson: ['Robert_Anderson_(Union_officer)', '1805–1871'],
@@ -192,7 +224,13 @@ export interface Person {
   story: Story | null;
 }
 
-const surname = (name: string) => name.split(' ').at(-1) ?? name;
+/** The family name, for sorting: "Van Cleve" for Horatio P. Van Cleve, "Blair" for Frank P. Blair Jr. */
+const surname = (name: string) => {
+  const words = name.replace(/"[^"]*"/g, ' ').replace(/,?\s+(Jr\.|Sr\.|II|III)$/, '').trim().split(/\s+/);
+  let i = words.length - 1;
+  while (i > 1 && /^(van|von|de|du|den|der|la|le)$/i.test(words[i - 1])) i--;
+  return words.slice(i).join(' ');
+};
 
 const link = (page: string) => `https://en.wikipedia.org/wiki/${encodeURIComponent(page)}`;
 

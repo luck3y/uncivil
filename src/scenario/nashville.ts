@@ -143,6 +143,8 @@ export const NASHVILLE: Scenario = {
     { id: 'cheatham', name: 'Benjamin Cheatham', title: "Maj. Gen., Cheatham's Corps", side: 'confederate', units: ['c_hoxton', 'c_field', 'c_watters', 'c_lowrey', 'c_tbsmith', 'c_lash', 'c_govan', 'c_houghton'] },
     { id: 'sdlee', name: 'Stephen D. Lee', title: "Lt. Gen., Lee's Corps", side: 'confederate', units: ['c_pettus', 'c_holtzclaw', 'c_stovall', 'c_gibson', 'c_deas', 'c_manigault'] },
     { id: 'apstewart', name: 'Alexander P. Stewart', title: "Lt. Gen., Stewart's Corps", side: 'confederate', units: ['c_featherston', 'c_lowry', 'c_sears', 'c_shelley', 'c_reynolds', 'c_tarrant', 'c_lumsden', 'c_coleman'] },
+    { id: 'bate', name: 'William B. Bate', title: 'Commanding Bate\'s Division', side: 'confederate', units: ['c_tbsmith', 'c_lash'] },
+    { id: 'ejohnson', name: 'Edward "Allegheny" Johnson', title: 'Commanding Johnson\'s Division', side: 'confederate', units: ['c_deas', 'c_manigault'] },
     { id: 'narrator', name: 'December 1864', title: '', side: 'neutral' },
   ],
 

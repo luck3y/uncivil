@@ -174,6 +174,11 @@ export const ANTIETAM: Scenario = {
     { id: 'toombs', name: 'Robert Toombs', title: 'Brig. Gen., at the lower bridge', side: 'confederate', units: ['c_toombs'] },
     { id: 'aphill', name: 'A. P. Hill', title: 'Maj. Gen., the Light Division', side: 'confederate', units: ['c_gregg', 'c_archer'] },
     { id: 'stuart', name: 'J. E. B. Stuart', title: 'Maj. Gen., cavalry', side: 'confederate', units: ['c_pelham', 'c_flee'] },
+    { id: 'ricketts', name: 'James B. Ricketts', title: 'Commanding 2nd Division', side: 'union', units: ['u_duryee', 'u_hartsuff'] },
+    { id: 'richardson', name: 'Israel B. Richardson', title: 'Commanding 1st Division', side: 'union', units: ['u_caldwell', 'u_meagher'] },
+    { id: 'willcox', name: 'Orlando B. Willcox', title: 'Commanding 1st Division', side: 'union', units: ['u_christ', 'u_benjamin'] },
+    { id: 'pleasonton', name: 'Alfred Pleasonton', title: 'Commanding Cavalry Division', side: 'union', units: ['u_farnsworth'] },
+    { id: 'kershaw', name: 'Joseph B. Kershaw', title: 'Brig. Gen., Kershaw\'s Brigade', side: 'confederate', units: ['c_kershaw'] },
     { id: 'narrator', name: 'September 17, 1862', title: '', side: 'neutral' },
   ],
 

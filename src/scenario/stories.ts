@@ -12,6 +12,102 @@ export interface Story {
 }
 
 export const STORIES: Record<string, Story> = {
+  ayres: {
+    note: 'He began the war as an artillery captain. At Gettysburg he led the regulars into the Wheatfield, where nearly half of them fell.',
+  },
+  barlow: {
+    note: 'Badly wounded at Gettysburg, he was found by his wife Arabella, an army nurse, who crossed the lines to care for him. Later, as attorney general of New York, he went after the Tweed Ring.',
+  },
+  bate: {
+    note: 'He was wounded three times in the war, once so badly that he refused to let the surgeons take his leg. Later he was governor of Tennessee and a senator.',
+  },
+  berdan: {
+    note: 'An inventor and the best rifle shot in the country. Every man of his sharpshooters had to put ten shots in a ten-inch circle at two hundred yards. Russia later armed its army with his rifle.',
+  },
+  birney: {
+    note: 'His father, James G. Birney, ran for president as an abolitionist. He fell ill in the trenches before Petersburg and died that October.',
+  },
+  bjohnson: {
+    note: 'Born in Ohio to a Quaker family. When Fort Donelson surrendered he simply walked out through the Union lines and got away.',
+  },
+  blair: {
+    note: 'In 1861 he helped keep Missouri in the Union, raising German volunteers in St. Louis. In 1868 he ran for vice president.',
+  },
+  crittenden: {
+    note: 'His father, Senator John J. Crittenden, tried to stop the war with a compromise. His brother George became a Confederate general.',
+  },
+  crook: {
+    note: 'In 1865 Confederate partisans slipped into Cumberland, Maryland, at night and carried him off from his hotel. After the war he fought, and later spoke up for, the Apache.',
+  },
+  cwilcox: {
+    note: 'He wrote a book on rifles and rifle practice before the war, and was a groomsman at Ulysses S. Grant\'s wedding.',
+  },
+  ejohnson: {
+    note: 'He went into battle swinging a big walking stick. At Spotsylvania his division was overrun at the Mule Shoe and he was taken prisoner.',
+  },
+  field: {
+    note: 'He led Hood\'s old division to the end of the war. Afterward he served in the army of the Khedive of Egypt.',
+  },
+  geary: {
+    note: 'A giant of a man. Before the war he was the first mayor of San Francisco and governor of Kansas Territory; after it, governor of Pennsylvania.',
+  },
+  gilbert: {
+    note: 'A captain only months before, he led a whole corps at Perryville. The Senate never confirmed him as a general.',
+  },
+  heth: {
+    note: 'His division opened the Battle of Gettysburg. The story goes that his men went toward the town looking for shoes.',
+  },
+  kershaw: {
+    note: 'At Fredericksburg he let Sergeant Richard Kirkland of his brigade carry water to the wounded Union men lying in front of the wall.',
+  },
+  merritt: {
+    note: 'Just before Gettysburg he was made a general straight from captain, on the same day as Custer. In 1898 he led the first American army to the Philippines.',
+  },
+  mitchell: {
+    note: 'He was badly wounded at Wilson\'s Creek. After the war he was governor of New Mexico Territory.',
+  },
+  pleasonton: {
+    note: 'He led the Union horsemen at Brandy Station, the biggest cavalry battle of the war.',
+  },
+  potter: {
+    note: 'Coal miners in his division dug the tunnel under the Confederate lines at Petersburg, for the Battle of the Crater.',
+  },
+  reno: {
+    note: 'He was killed at South Mountain in 1862. The city of Reno, Nevada, is named after him.',
+  },
+  richardson: {
+    note: 'His men called him "Fighting Dick". He was mortally wounded near the Sunken Road at Antietam.',
+  },
+  ricketts: {
+    note: 'His battery was overrun at First Bull Run and he was wounded and captured. His wife crossed the lines to nurse him in a Richmond prison.',
+  },
+  rotyler: {
+    note: 'At Gettysburg he commanded the Artillery Reserve, the guns that saved the Union line on the second day.',
+  },
+  rousseau: {
+    note: 'Kentucky stayed neutral in 1861, so he crossed the river and raised his Union regiments in Indiana.',
+  },
+  slocum: {
+    note: 'At Gettysburg his corps held Culp\'s Hill. He later served in Congress for Brooklyn.',
+  },
+  sykes: {
+    note: 'A regular soldier who commanded the army\'s regulars, steady but slow. His fellow officers called him "Tardy George".',
+  },
+  tgstevenson: {
+    note: 'A Boston officer who rose from major to general. He was killed by a sharpshooter at Spotsylvania, aged 28.',
+  },
+  torbert: {
+    note: 'He commanded Sheridan\'s cavalry in the Shenandoah. He drowned when his ship sank off Florida in 1880.',
+  },
+  vancleve: {
+    note: 'One of the oldest Union generals in the field. He was wounded on the first day at Stones River and kept command.',
+  },
+  whiting: {
+    note: 'He finished first in his class at West Point with the highest marks of anyone until then. He was mortally wounded defending Fort Fisher.',
+  },
+  willcox: {
+    note: 'Wounded and captured at First Bull Run, he was given the Medal of Honor for it more than thirty years later.',
+  },
   ajsmith: {
     note: 'In the Mexican War he briefly led the Mormon Battalion, volunteers who marched across the Southwest to California.',
   },

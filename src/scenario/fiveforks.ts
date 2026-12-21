@@ -142,6 +142,10 @@ export const FIVE_FORKS: Scenario = {
     { id: 'pickett', name: 'George Pickett', title: 'Maj. Gen., commanding at Five Forks', side: 'confederate', units: ['c_steuart', 'c_corse', 'c_mayo', 'c_wallace', 'c_ransom'] },
     { id: 'fitzlee', name: 'Fitzhugh Lee', title: 'Maj. Gen., cavalry', side: 'confederate', units: ['c_beale', 'c_barringer', 'c_munford', 'c_roberts', 'c_mccausland', 'c_dearing'] },
     { id: 'pegram', name: 'William Pegram', title: 'Col., artillery', side: 'confederate', units: ['c_pegram', 'c_mcgregor'] },
+    { id: 'ayres', name: 'Romeyn B. Ayres', title: 'Commanding 2nd Division', side: 'union', units: ['u_winthrop', 'u_gwyn', 'u_bowerman'] },
+    { id: 'merritt', name: 'Wesley Merritt', title: 'Commanding Cavalry Corps', side: 'union', units: ['u_horse', 'u_stagg', 'u_fitzhugh', 'u_gibbs', 'u_pennington', 'u_wells', 'u_capehart'] },
+    { id: 'crook', name: 'George Crook', title: 'Commanding 2nd Cavalry Division', side: 'union', units: ['u_smithc', 'u_gregg'] },
+    { id: 'bjohnson', name: 'Bushrod R. Johnson', title: 'Commanding Johnson\'s Division', side: 'confederate', units: ['c_wallace', 'c_ransom'] },
     { id: 'narrator', name: 'April 1865', title: '', side: 'neutral' },
   ],
 

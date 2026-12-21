@@ -123,6 +123,7 @@ export const FORT_DONELSON: Scenario = {
     { id: 'pillow', name: 'Gideon Pillow', title: 'Brig. Gen., left wing', side: 'confederate', units: ['c_baldwin', 'c_mccausland', 'c_wharton', 'c_simonton', 'c_drake'] },
     { id: 'buckner', name: 'Simon B. Buckner', title: 'Brig. Gen., right wing', side: 'confederate', units: ['c_brown', 'c_hanson', 'c_graves', 'c_head'] },
     { id: 'forrest', name: 'Nathan Bedford Forrest', title: 'Lt. Col., cavalry', side: 'confederate', units: ['c_forrest'] },
+    { id: 'bjohnson', name: 'Bushrod R. Johnson', title: 'Commanding Johnson\'s Division', side: 'confederate', units: ['c_baldwin', 'c_wharton', 'c_mccausland', 'c_simonton', 'c_drake', 'c_heiman', 'c_maney'] },
     { id: 'narrator', name: 'February 1862', title: '', side: 'neutral' },
   ],
 
