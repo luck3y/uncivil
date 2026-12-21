@@ -4,16 +4,26 @@ Run from the project folder: python art/pixellab/build_horse_artillery.py
 Needs Pillow. Each figure is one 32x32 cell of a sheet holding an unlimbered gun with a mounted gunner beside
 it, used at full size. Writes src/assets/units/<side>-horse-poses.png, a row of 32x32 figures: the sheets face
 right, so Union figures are turned to face left, toward the Confederates, like the other units. A side whose
-sheet is missing is skipped, and the game then borrows that side's field artillery figures.
+sheet is missing is skipped, and the game then borrows that side's field artillery figures. The Confederates
+come from the light sheet made from confederate-light-prompts.md, their grays lifted a little by lighten.py to
+match the other Confederates.
 """
 import os
+from pathlib import Path
+import sys
+
 from PIL import Image
 
-# (x, y) of each cell used, from rows 7 and 8 of each sheet
+sys.path.insert(0, str(Path(__file__).parent))
+from lighten import lighten  # noqa: E402
+
+# (x, y) of each cell used. Union: rows 7 and 8 of its sheet. Confederate: riders beside their guns in rows 1-4
+# of the light sheet, a guidon rider (4,5) and officers with raised sabers (4,6 and 8,6), counted from 1
 CELLS = {
     'union': [(32, 192), (96, 192), (160, 192), (192, 192), (32, 224), (64, 224), (192, 224)],
-    'confederate': [(32, 192), (64, 192), (96, 192), (128, 192), (0, 224), (64, 224), (128, 224), (192, 224)],
+    'confederate': [((c - 1) * 32, (r - 1) * 32) for c, r in [(1, 1), (5, 1), (1, 2), (1, 3), (5, 4), (4, 5), (4, 6), (8, 6)]],
 }
+SHEETS = {'confederate': 'art/pixellab/confederate-horse-artillery-light-sheet.png'}
 SIDES = {'union': 'left', 'confederate': 'right'}
 
 
@@ -51,7 +61,7 @@ def figure(sheet, x, y):
 
 
 for side, facing in SIDES.items():
-    src = f'art/pixellab/{side}-horse-artillery-sheet.png'
+    src = SHEETS.get(side, f'art/pixellab/{side}-horse-artillery-sheet.png')
     if not os.path.exists(src):
         print('no sheet yet for', side)
         continue
@@ -62,6 +72,8 @@ for side, facing in SIDES.items():
         if facing == 'left':
             cell = cell.transpose(Image.FLIP_LEFT_RIGHT)
         row.alpha_composite(cell, (i * 32, 0))
+    if side == 'confederate':
+        row = lighten(row, butternut=False, amount=0.6)  # gray only: guns, wood and horses share butternut's browns
     out = f'src/assets/units/{side}-horse-poses.png'
     row.save(out)
     print('wrote', out)

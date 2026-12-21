@@ -17,13 +17,21 @@ A few pictures in the Union artillery sheet, such as the wagons, are wider than 
 | `union-infantry-sheet.png` | 7, 1 (mirrored) |
 | `union-cavalry-sheet.png` | 1, 2 |
 | `union-artillery-sheet.png` | 6, 5 (mirrored) |
-| `confederate-infantry-sheet.png` | 7, 5 |
-| `confederate-cavalry-sheet.png` | 1, 1 |
-| `confederate-artillery-sheet.png` | 3, 1 |
+| `confederate-infantry-light-sheet.png` | 1,3  2,4  3,5  1,1  3,2  5,4  6,5  7,3  7,5  4,3  2,6 |
+| `confederate-cavalry-light-sheet.png` | 1,1  3,1  2,2  5,2  1,3  4,3  6,3  6,6  3,4, found by outline |
+| `confederate-artillery-light-sheet.png` | 2,1  3,1  5,1  6,2  1,3  5,3  7,3  4,5  6,5  1,6, found by outline |
 | `union-horse-artillery-sheet.png` | 2,7  4,7  6,7  7,7  2,8  3,8  7,8 (mirrored), by `build_horse_artillery.py` |
-| `confederate-horse-artillery-sheet.png` | 2,7  3,7  4,7  5,7  1,8  3,8  5,8  7,8, by `build_horse_artillery.py` |
+| `confederate-horse-artillery-light-sheet.png` | 1,1  5,1  1,2  1,3  5,4  4,5  4,6  8,6, by `build_horse_artillery.py` |
 | `union-sharpshooter-sheet.png` | 1,1  3,1  5,2  1,5  4,5  2,6  5,6  1,7  4,7  7,7 (mirrored) |
-| `confederate-sharpshooter-sheet.png` | 1,1  2,1  4,2  1,5  3,5  6,5  1,6  2,7  4,7  8,7 |
+| `confederate-sharpshooter-light-sheet.png` | 1,1  5,1  2,2  6,2  1,4  5,4  2,3  7,3  2,5  6,5, found by outline |
+
+The Confederates come from the light sheets, made from the prompts in
+[`confederate-light-prompts.md`](confederate-light-prompts.md) so their gray stands out on the map. The older,
+darker `confederate-*-sheet.png` sheets are kept as a source of more figures. The light cavalry, artillery and
+sharpshooter sheets drew their rows a few pixels off the 32-pixel grid, so `loose_cells.py` finds each figure by its
+outline. The riders' and gunners' grays came out a mid gray, and `lighten.py` lifts them part of the way to match the
+infantry. Prompts for new Union sheets in the same
+style are in [`union-prompts.md`](union-prompts.md).
 
 Union figures face left in the game, Confederate ones right. The cut-out figures are in
 `src/assets/units`.

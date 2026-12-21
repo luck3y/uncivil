@@ -3,6 +3,6 @@ Confederate cavalry
 
 Made with PixelLab. One figure, 32x32 pixels. No season.
 
-Confederate horseman in gray with a hat on a red-brown horse.
+Confederate horseman in light gray with a slouch hat and a raised saber, on a brown horse.
 Faces right.
-From art/pixellab/confederate-cavalry-sheet.png, column 1, row 1.
+From art/pixellab/confederate-cavalry-light-sheet.png, column 1, row 1: the first of the poses.

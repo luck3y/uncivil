@@ -3,6 +3,6 @@ Confederate infantry
 
 Made with PixelLab. One figure, 32x32 pixels. No season.
 
-Confederate foot soldier in gray with a brown hat and a rifle, charging.
+Confederate foot soldier in light gray, standing and firing.
 Faces right.
-From art/pixellab/confederate-infantry-sheet.png, column 7, row 5.
+From art/pixellab/confederate-infantry-light-sheet.png, column 1, row 3: the first of the poses.

@@ -1,0 +1,17 @@
+Confederate artillery, light
+============================
+
+Made with PixelLab, from the artillery prompt in confederate-light-prompts.md. Field guns facing right with
+gunners in gray, red artillery trim. No season. The game's Confederate artillery are cut from this sheet. Its
+rows sit a few pixels off the 32-pixel grid, so loose_cells.py finds each gun and its crew by their outlines;
+"column,row" below counts those figures from the top.
+
+Row 1: bronze Napoleons, gunners ramming or standing ready (2,1 3,1 5,1 used; 2,1 is the first pose); 1,1 and
+       8,1 have no crew
+Row 2: bronze Napoleons with gunners (6,2 used)
+Row 3: iron rifles, a gunner aiming or pulling the lanyard (1,3 5,3 7,3 used)
+Row 4: iron rifles with no crew
+Row 5: guns with an ammunition chest, gunners carrying rounds (4,5 6,5 used)
+Row 6: an officer with a raised sword beside a gun (1,6 used), gunners with a red battery guidon
+Row 7: limbers alone (1-4) and iron rifles (5-8)
+Row 8: bronze Napoleons (1-4) and iron rifles (5-8) with no crew

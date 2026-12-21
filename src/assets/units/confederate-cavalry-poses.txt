@@ -3,6 +3,8 @@ Confederate cavalry poses
 
 Made with PixelLab. A row of 9 figures, 32x32 pixels each. No season. Faces right.
 Each unit keeps one of these poses all battle, chosen from its name.
-Cut out by art/pixellab/build_soldiers.py from art/pixellab/confederate-cavalry-sheet.png.
-The sheet's text file describes each cell. From left to right, column,row: 1,1, 1,3, 2,3, 3,3, 7,3, 8,3, 2,4, 6,5, 4,3.
-The first is the figure the game used before.
+Cut out by art/pixellab/build_soldiers.py from art/pixellab/confederate-cavalry-light-sheet.png, whose rows sit
+off the 32-pixel grid, so each rider is found by its outline (loose_cells.py). The riders' grays are lifted a
+little by lighten.py. Figures taller than a cell lose the tip of a saber or a flagpole.
+From left to right, column,row: 1,1, 3,1, 2,2, 5,2, 1,3, 4,3, 6,3, 6,6, 3,4 (the flag rider).
+The first is also confederate-cavalry.png.
