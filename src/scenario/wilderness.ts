@@ -69,7 +69,7 @@ export const WILDERNESS: Scenario = {
   turnLimit: 17,
   turnLimitWinner: 'union',
   noRoutWhileWaiting: ['union', 'confederate'],
-  routThreshold: { union: 0.15, confederate: 0.2 },
+  routThreshold: { union: 0.1, confederate: 0.2 },
   objectives: [
     { id: 'cross', name: 'Brock Road crossroads', x: 16, y: 10, owner: 'union', capturedBy: 'confederate' },
     { id: 'tapp', name: "Lee's headquarters", x: 11, y: 10, owner: 'confederate', capturedBy: 'union' },
@@ -92,14 +92,14 @@ export const WILDERNESS: Scenario = {
     { id: 'u_hammond', side: 'union', type: 'cavalry', name: '5th New York Cavalry (Hammond)', leader: 'Lt. Col. John Hammond', x: 8, y: 11, hp: 53, order: { kind: 'defend', x: 13, y: 11, radius: 2, untilTurn: 4 } },
 
     // ---- Confederate: Ewell's Second Corps ----
-    { id: 'c_walker', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Walker)', leader: 'Brig. Gen. James Walker', x: 6, y: 2, order: { kind: 'defend', x: 6, y: 2, radius: 1 } },
-    { id: 'c_stafford', side: 'confederate', type: 'infantry', name: "Stafford's Louisianans", leader: 'Brig. Gen. Leroy Stafford', x: 6, y: 3, order: { kind: 'defend', x: 6, y: 3, radius: 1 } },
-    { id: 'c_jones', side: 'confederate', type: 'infantry', name: "Jones's Virginians", leader: 'Brig. Gen. John M. Jones', x: 6, y: 5, order: { kind: 'defend', x: 6, y: 5, radius: 1 } },
+    { id: 'c_walker', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Walker)', leader: 'Brig. Gen. James Walker', x: 6, y: 2, hp: 80, order: { kind: 'defend', x: 6, y: 2, radius: 1 } },
+    { id: 'c_stafford', side: 'confederate', type: 'infantry', name: "Stafford's Louisianans", leader: 'Brig. Gen. Leroy Stafford', x: 6, y: 3, hp: 80, order: { kind: 'defend', x: 6, y: 3, radius: 1 } },
+    { id: 'c_jones', side: 'confederate', type: 'infantry', name: "Jones's Virginians", leader: 'Brig. Gen. John M. Jones', x: 6, y: 5, hp: 80, order: { kind: 'defend', x: 6, y: 5, radius: 1 } },
     { id: 'c_battle', side: 'confederate', type: 'infantry', name: "Battle's Alabamians", leader: 'Brig. Gen. Cullen Battle', x: 5, y: 5, order: { kind: 'defend', x: 7, y: 5, radius: 2 } },
     { id: 'c_doles', side: 'confederate', type: 'infantry', name: "Doles's Georgians", leader: 'Brig. Gen. George Doles', x: 6, y: 6, order: { kind: 'defend', x: 7, y: 6, radius: 2, untilTurn: 5 } },
     { id: 'c_daniel', side: 'confederate', type: 'infantry', name: "Daniel's North Carolinians", leader: 'Brig. Gen. Junius Daniel', x: 5, y: 7, order: { kind: 'defend', x: 7, y: 7, radius: 2, untilTurn: 4 } },
     { id: 'c_gordon', side: 'confederate', type: 'infantry', name: "Gordon's Georgians", leader: 'Brig. Gen. John B. Gordon', x: 3, y: 4, order: { kind: 'defend', x: 8, y: 6, radius: 2, untilTurn: 12 } },
-    { id: 'c_pegram', side: 'confederate', type: 'infantry', name: "Pegram's Virginians", leader: 'Brig. Gen. John Pegram', x: 3, y: 3, order: { kind: 'defend', x: 6, y: 1, radius: 1 } },
+    { id: 'c_pegram', side: 'confederate', type: 'infantry', name: "Pegram's Virginians", leader: 'Brig. Gen. John Pegram', x: 3, y: 3, hp: 80, order: { kind: 'defend', x: 6, y: 1, radius: 1 } },
     { id: 'c_long', side: 'confederate', type: 'artillery', name: 'Second Corps Artillery', leader: 'Brig. Gen. Armistead Long', x: 5, y: 4, order: { kind: 'defend', x: 5, y: 4, radius: 1 } },
     // ---- Confederate: Heth's division of Hill's Third Corps ----
     { id: 'c_cooke', side: 'confederate', type: 'infantry', name: "Cooke's North Carolinians", leader: 'Brig. Gen. John Cooke', x: 6, y: 11, order: { kind: 'defend', x: 11, y: 10, radius: 1, untilTurn: 4 } },
@@ -113,8 +113,8 @@ export const WILDERNESS: Scenario = {
     {
       turn: 2, side: 'union',
       units: [
-        { id: 'u_upton', side: 'union', type: 'infantry', name: "Upton's Brigade", leader: 'Col. Emory Upton', x: 14, y: 0, hp: 88, order: { kind: 'defend', x: 10, y: 2, radius: 2 } },
-        { id: 'u_russell', side: 'union', type: 'infantry', name: "Russell's Brigade", leader: 'Brig. Gen. David Russell', x: 13, y: 0, hp: 88, order: { kind: 'defend', x: 10, y: 1, radius: 2 } },
+        { id: 'u_upton', side: 'union', type: 'infantry', name: "Upton's Brigade", leader: 'Col. Emory Upton', x: 14, y: 0, hp: 88, order: { kind: 'defend', x: 9, y: 2, radius: 1 } },
+        { id: 'u_russell', side: 'union', type: 'infantry', name: "Russell's Brigade", leader: 'Brig. Gen. David Russell', x: 13, y: 0, hp: 88, order: { kind: 'defend', x: 9, y: 1, radius: 1 } },
       ],
     },
     {
@@ -133,7 +133,7 @@ export const WILDERNESS: Scenario = {
         { id: 'u_ward', side: 'union', type: 'infantry', name: "Ward's Brigade", leader: 'Brig. Gen. J. H. Hobart Ward', x: 18, y: 14, hp: 88, order: { kind: 'defend', x: 15, y: 12, radius: 2, untilTurn: 8 } },
         { id: 'u_hays', side: 'union', type: 'infantry', name: "Hays's Brigade", leader: 'Brig. Gen. Alexander Hays', x: 17, y: 14, hp: 88, order: { kind: 'defend', x: 16, y: 11, radius: 2, untilTurn: 8 } },
         { id: 'u_mcallister', side: 'union', type: 'infantry', name: "McAllister's Brigade", leader: 'Col. Robert McAllister', x: 19, y: 14, hp: 79, order: { kind: 'defend', x: 16, y: 12, radius: 2, untilTurn: 8 } },
-        { id: 'u_seymour', side: 'union', type: 'infantry', name: "Seymour's Brigade", leader: 'Brig. Gen. Truman Seymour', x: 14, y: 0, hp: 70, order: { kind: 'defend', x: 10, y: 0, radius: 2 } },
+        { id: 'u_seymour', side: 'union', type: 'infantry', name: "Seymour's Brigade", leader: 'Brig. Gen. Truman Seymour', x: 14, y: 0, hp: 70, order: { kind: 'defend', x: 8, y: 0, radius: 1 } },
       ],
     },
     {
@@ -156,7 +156,7 @@ export const WILDERNESS: Scenario = {
       units: [
         { id: 'u_hartranft', side: 'union', type: 'infantry', name: "Hartranft's Brigade", leader: 'Col. John Hartranft', x: 14, y: 0, hp: 79 },
         { id: 'u_sgriffin', side: 'union', type: 'infantry', name: "Griffin's New Englanders", leader: 'Col. Simon Griffin', x: 13, y: 0, hp: 79 },
-        { id: 'u_shaler', side: 'union', type: 'infantry', name: "Shaler's Brigade", leader: 'Brig. Gen. Alexander Shaler', x: 15, y: 0, hp: 70, order: { kind: 'defend', x: 11, y: 0, radius: 2 } },
+        { id: 'u_shaler', side: 'union', type: 'infantry', name: "Shaler's Brigade", leader: 'Brig. Gen. Alexander Shaler', x: 15, y: 0, hp: 70, order: { kind: 'defend', x: 10, y: 0, radius: 1 } },
         { id: 'u_custer', side: 'union', type: 'cavalry', name: 'Michigan Brigade (Custer)', leader: 'Brig. Gen. George A. Custer', x: 19, y: 14, hp: 70, order: { kind: 'defend', x: 17, y: 14, radius: 3 } },
       ],
     },
@@ -229,7 +229,7 @@ export const WILDERNESS: Scenario = {
       'You command the army of Robert E. Lee. In these woods, the enemy cannot use his numbers or his guns.',
       "Two of your three corps are here. Send Hill down the Plank Road to the crossroads, before Hancock's men can fill the woods around it.",
       'Longstreet arrives on turns 8 and 9. An unfinished railroad leads around the enemy\'s flank in the south.',
-      'VICTORY: Capture the Brock Road crossroads with infantry (it takes two or more turns), or break the Union army (reduce it below 15% strength once all of it is here).',
+      'VICTORY: Capture the Brock Road crossroads with infantry (it takes two or more turns), or break the Union army (reduce it below 10% strength once all of it is here).',
       'DEFEAT: Lose your headquarters at the Tapp farm, fail to win within 17 turns, or fall below 20% strength once your whole army is here.',
     ],
   },
