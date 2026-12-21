@@ -51,8 +51,9 @@ Beat the computer in a battle and you earn a medal for it, in bronze, silver or 
 
 ## Annihilation
 
-An optional way to win, off by default. Tick **Annihilation** on the Select Battle screen
-for single battles, or when you start a campaign to fight all of it that way. A campaign
+An optional way to win, off by default. It is in the **Advanced rules** list in the Options
+window: tick **Annihilation** before you start a battle, or before you start a campaign to
+fight all of it that way. Like the other rules, it is locked during a battle, and a campaign
 keeps its choice until you start over.
 
 There are no objectives to capture, no turn limit and no routs: the first side to destroy
@@ -67,7 +68,8 @@ than usual (`HANDICAP`). The tutorial is not affected. The code is in `src/scena
 Optional, all off by default. In the Options window, click **Choose** beside **Advanced rules** to
 tick the ones you want before you start a battle or a campaign. A battle keeps the rules it
 started with, so the list is locked during one. A campaign keeps the rules it was begun with
-until you start over.
+until you start over, so the list is locked on the Campaign screen while one is under way.
+The list also holds **Annihilation** (see Annihilation above).
 
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away. You can't slip through a gap in the enemy line.
 - **Flanking:** each other friendly unit next to the target adds 10% to the damage, up to 30% for three. It works both ways: a unit that charges into a pocket takes more return fire. The attack forecast shows the bonus.
@@ -184,6 +186,7 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 
 - Click one of your units to see where it can move (blue). Click a blue tile to move, then choose **Attack**, **Capture**, **Wait** or **Cancel**. Hover over the (i) beside a button to see what it does.
 - A small yellow **!** marks each of your units that hasn't acted yet this turn. Pointing at any unit boxes it in yellow.
+- **Marching orders:** with a unit selected, point at a tile beyond its blue range. White boxes show how far it gets this turn, and dotted boxes show the rest of the way, each day numbered with the turn it should arrive. Click the tile and choose **March**: the unit goes as far as it can now, then marches on by itself each time you press End Turn, until it gets there. Marching units don't hold up End Turn. Select one to see its route again. Giving it any other order cancels the march, and it halts if the way is blocked or the enemy holds the ground ahead.
 - Click an enemy unit to see how far it can move (red). It's a good way to see where you'll be exposed.
 - **Right-click** or **Esc** goes back a step. **E** ends your turn. **Space** or a click advances dialog.
 - If you end your turn while units can still move, attack or capture, the game highlights them and asks first. Press **E** again to end the turn anyway.

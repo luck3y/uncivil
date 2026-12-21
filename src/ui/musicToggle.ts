@@ -6,6 +6,7 @@ import {
   DIFFICULTIES,
   difficultyName,
   getAdvanced,
+  getAnnihilation,
   getAutoDialog,
   getDialogSeconds,
   getDialogVoice,
@@ -22,6 +23,7 @@ import {
   setDifficulty,
   setHistorical,
   setRule,
+  setAnnihilation,
   setSkipDialog,
   setSkipNotes,
   setTypeDialog,
@@ -87,7 +89,8 @@ export function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: str
  * The "Options" button, with its right edge at x + BTN_W, plus a caption that briefly names each tune as it
  * starts. Music and sounds are turned on and off in the options, or with the M and S keys.
  * `sampleSpeech` lets the player hear a new speech volume. In a battle, `battle` gives the advanced rules it
- * started with (the options show those, locked) and redraws it when the look changes. Returns whether the options
+ * started with (the options show those, locked) and redraws it when the look changes; `fixed` locks the rules the
+ * same way elsewhere, for a campaign under way. Returns whether the options
  * panel is open, with `toggle` to open or close it from a button of the scene's own; `button: false` leaves out
  * the small Options button for such a scene.
  * Cleans up its listener when the scene shuts down.
@@ -100,7 +103,7 @@ export function addAudioControls(
   captionY: number,
   sampleSpeech: () => void,
   battle?: BattleHooks,
-  opts: { button?: boolean } = {},
+  opts: { button?: boolean; fixed?: FixedRules } = {},
 ): (() => boolean) & { toggle(right: number, top: number): void } {
   let options: ReturnType<typeof openOptions> | null = null;
   const closeOptions = () => {
@@ -110,7 +113,7 @@ export function addAudioControls(
   /** Open the panel with its right edge at `right` and its top at `top`, or close it. */
   const toggle = (right: number, top: number) => {
     if (options) return closeOptions();
-    options = openOptions(scene, right, top, sampleSpeech, battle);
+    options = openOptions(scene, right, top, sampleSpeech, battle, battle ?? opts.fixed);
   };
   if (opts.button !== false) addToggle(scene, x, y, null, () => 'Options', () => toggle(x + BTN_W, y + BTN_H + 24));
   scene.input.keyboard?.on('keydown-M', () => music.toggle()); // the options redraw when the music changes
@@ -157,7 +160,7 @@ const HELP: Record<string, string> = {
   'Historical mode': 'Click one of your units to see a gold line to where it really went next, with a note on what it was doing.',
   'Skip historical notes': 'In historical mode, keeps the gold lines but leaves out the notes that explain them.',
   Computer: 'How well the computer plays against you.',
-  'Advanced rules': 'Optional extra rules. Choose which ones a new battle or campaign uses. They are locked during a battle.',
+  'Advanced rules': 'Optional extra rules, and Annihilation. Choose which ones a new battle or campaign uses. A battle or campaign keeps the ones it began with.',
 };
 
 /** A tick box centred on (cx, cy), in `layer`. Clicking it calls `toggle`, unless it is locked (greyed out). */
@@ -191,43 +194,62 @@ function tickBox(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, cx: n
   return { draw };
 }
 
+const ANNIHILATION_HELP =
+  "Win only by destroying every enemy unit: no objectives, turn limit or routs. Once the battle's usual turn limit has passed, computer units stop guarding places and come after you.";
+
+/** The rows of the advanced rules list: each rule, then Annihilation. `fixed` gives the values that can't change. */
+function ruleRows(fixed?: FixedRules) {
+  return [
+    ...ADVANCED_RULES.map((rule) => ({
+      name: rule.name as string,
+      help: rule.help as string,
+      on: () => (fixed ? fixed.rules() : getAdvanced()).includes(rule.id),
+      set: (v: boolean) => setRule(rule.id, v),
+    })),
+    { name: 'Annihilation', help: ANNIHILATION_HELP, on: () => (fixed ? fixed.annihilation() : getAnnihilation()), set: setAnnihilation },
+  ];
+}
+
 /**
- * The list of advanced rules, each with a tick box and an (i), with its top right corner at (right, y). A battle keeps
- * the rules it started with, so in a battle (`battleRules`) the list only shows them. `changed` is called after a rule
- * is ticked.
+ * The list of advanced rules, each with a tick box and an (i), with its top right corner at (right, y). A battle or a
+ * campaign keeps the rules it began with, so with `fixed` the list only shows them, locked. `changed` is called
+ * after a rule is ticked.
  */
-function openRules(scene: Phaser.Scene, right: number, y: number, changed: () => void, battleRules?: () => readonly AdvancedRule[]) {
-  const locked = !!battleRules;
+function openRules(scene: Phaser.Scene, right: number, y: number, changed: () => void, fixed?: FixedRules) {
+  const locked = !!fixed;
+  const rows = ruleRows(fixed);
   const w = 300;
   const rowH = 40;
-  const h = 64 + ADVANCED_RULES.length * rowH + (locked ? 40 : 0);
+  const h = 64 + rows.length * rowH + (locked ? 40 : 0);
   const { layer, x } = sidePanel(scene, right, y, w, h, 'Advanced rules');
   const help = makeHelp(scene, layer);
-  ADVANCED_RULES.forEach((rule, i) => {
+  rows.forEach((row, i) => {
     const cy = y + 50 + i * rowH;
-    const name = scene.add.text(x + 28, cy, rule.name, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5).setAlpha(locked ? 0.45 : 1);
+    const name = scene.add.text(x + 28, cy, row.name, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5).setAlpha(locked ? 0.45 : 1);
     layer.add(name);
-    const on = () => (battleRules ?? getAdvanced)().includes(rule.id);
-    tickBox(scene, layer, x + w - 41, cy, on, () => {
-      setRule(rule.id, !on());
+    tickBox(scene, layer, x + w - 41, cy, row.on, () => {
+      row.set(!row.on());
       changed();
     }, locked);
-    help.info(x + w - 76, cy, rule.help, 'left', w - 66);
+    help.info(x + w - 76, cy, row.help, 'left', w - 66);
   });
   if (locked) {
-    layer.add(
-      scene.add
-        .text(x + w / 2, y + h - 38, 'Locked: a battle keeps the rules\nit started with.', { ...lettering(13), color: '#6b5d42', align: 'center' })
-        .setOrigin(0.5),
-    );
+    layer.add(scene.add.text(x + w / 2, y + h - 38, fixed.why, { ...lettering(13), color: '#6b5d42', align: 'center' }).setOrigin(0.5));
   }
   help.raise();
   return layer;
 }
 
-/** In a battle: the advanced rules it started with, and a way to redraw it after the look of things changed. */
-export interface BattleHooks {
+/** Advanced rules that can no longer change: those of the battle being fought, or of the campaign under way. */
+export interface FixedRules {
   rules: () => readonly AdvancedRule[];
+  annihilation: () => boolean;
+  /** Why they are locked, shown under the list. */
+  why: string;
+}
+
+/** In a battle: the rules it started with, and a way to redraw it after the look of things changed. */
+export interface BattleHooks extends FixedRules {
   refresh: () => void;
 }
 
@@ -313,7 +335,7 @@ function openStyle(scene: Phaser.Scene, right: number, y: number, changed: () =>
 }
 
 /** The options panel: sounds, dialog, history and how the game plays, with its top right corner at (right, y). */
-function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, battle?: BattleHooks) {
+function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, battle?: BattleHooks, fixed?: FixedRules) {
   // the walnut frame is 18 pixels wide: keep everything at least 26 from the edges
   const w = 428;
   const sliderX = 228;
@@ -502,11 +524,12 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   // the advanced rules: a list of them beside the panel, each with its own tick box
   const rulesValue = valueText(at.rules);
   const writeRules = () => {
-    const n = (battle?.rules ?? getAdvanced)().length;
-    rulesValue.setText(n ? `${n} of ${ADVANCED_RULES.length} on` : 'off');
+    const rows = ruleRows(fixed);
+    const n = rows.filter((r) => r.on()).length;
+    rulesValue.setText(n ? `${n} of ${rows.length} on` : 'off');
   };
   writeRules();
-  layer.add([label(at.rules, 'Advanced rules'), rulesValue, chooseButton(at.rules, () => toggleSide('rules', () => openRules(scene, x - 10, y, writeRules, battle?.rules)))]);
+  layer.add([label(at.rules, 'Advanced rules'), rulesValue, chooseButton(at.rules, () => toggleSide('rules', () => openRules(scene, x - 10, y, writeRules, fixed)))]);
 
   // where the game lives, and which version this is
   layer.add(scene.add.rectangle(x + 26, fy, w - 52, 1, 0x8b7d5a).setOrigin(0));

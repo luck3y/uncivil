@@ -5,9 +5,9 @@ import { createGame } from '../engine/rules';
 import { BATTLES, PLANNED, type PlayMode } from '../scenario/index';
 import { isRandomBattle, newRandomSeed, randomBattleById, randomBattleId, RANDOM_PREFIX } from '../scenario/random';
 import { drawTerrain } from '../ui/draw';
-import { addAnnihilationCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
+import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
-import { getAdvanced, getAnnihilation, setAnnihilation } from '../ui/settings';
+import { getAdvanced, getAnnihilation } from '../ui/settings';
 import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, TILE } from '../ui/theme';
 import { makeButton, panel } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
@@ -73,7 +73,6 @@ export class SelectScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-ESC', () => this.scene.start('title'));
 
     panel(this, 400, 80, 850, 560);
-    addAnnihilationCheckbox(this, 825, 608, getAnnihilation, setAnnihilation);
     pick(this.picked);
   }
 

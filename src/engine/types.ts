@@ -60,6 +60,8 @@ export interface Unit {
   home: Point;
   /** Where an attacking unit stood when its order's halt began. */
   haltedAt?: Point;
+  /** A player's marching orders: where the unit marches on to by itself at the end of its side's turns (march.ts). */
+  march?: Point;
 }
 
 export interface Objective {

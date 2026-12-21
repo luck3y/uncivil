@@ -1,13 +1,13 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { getAdvanced } from '../ui/settings';
+import { getAdvanced, getAnnihilation } from '../ui/settings';
 import { campaignEdge, endCampaign, getCampaign, LOSS_POINTS, nextBattle, pointsFor, standing, startCampaign, victories, WIN_POINTS, type Campaign } from '../campaign';
 import { changesGame } from '../engine/rules';
 import type { Scenario, Side, WinReason } from '../engine/types';
 import { BATTLES, CAMPAIGN_STORY } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
-import { addAnnihilationCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
+import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { awardCampaign } from '../medals';
@@ -54,12 +54,14 @@ export class CampaignScene extends Phaser.Scene {
     drawBackdrop(this);
     drawHeading(this, 'Campaign');
     music.play('title');
-    addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, () => sfx.speak('Forward, march!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }));
+    const c = getCampaign();
+    // a campaign under way keeps the rules it began with; with none, they are chosen for the next one
+    const fixed = c ? { rules: () => c.advanced, annihilation: () => c.annihilation, why: 'Locked: a campaign keeps the rules\nit began with.' } : undefined;
+    addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, () => sfx.speak('Forward, march!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { fixed });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
     this.input.keyboard?.on('keydown-ESC', () => this.reading || this.scene.start('title'));
 
-    const c = getCampaign();
     if (c) this.showProgress(c);
     else this.chooseSide();
     if (c && !nextBattle(c) && data?.ending) this.showEnding();
@@ -168,11 +170,9 @@ export class CampaignScene extends Phaser.Scene {
       .setOrigin(0.5, 0)
       .setAlign('center')
       .setWordWrapWidth(W - 120);
-    let annihilation = false;
-    addAnnihilationCheckbox(this, GAME_W / 2, 528, () => annihilation, (on) => (annihilation = on));
     const pick = (side: Side | null) => {
       music.unlock();
-      startCampaign(side, annihilation, getAdvanced());
+      startCampaign(side, getAnnihilation(), getAdvanced());
       this.scene.restart();
     };
     const bw = 390;
