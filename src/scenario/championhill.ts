@@ -80,12 +80,12 @@ export const CHAMPION_HILL: Scenario = {
     // ---- Union: McClernand, on the Middle and Raymond Roads ----
     { id: 'u_garrard', side: 'union', type: 'infantry', name: "Osterhaus's 1st Brigade (Garrard)", leader: 'Brig. Gen. Theophilus Garrard', x: 18, y: 8, hp: 83, order: { kind: 'defend', x: 15, y: 8, radius: 1, untilTurn: 9 } },
     { id: 'u_lindsey', side: 'union', type: 'infantry', name: "Osterhaus's 2nd Brigade (Lindsey)", leader: 'Col. Daniel Lindsey', x: 19, y: 8, hp: 83, order: { kind: 'defend', x: 15, y: 7, radius: 1, untilTurn: 9 } },
-    { id: 'u_osterguns', side: 'union', type: 'artillery', name: "Osterhaus's Guns", leader: 'Capt. Charles Cooley', x: 20, y: 8, hp: 83, order: { kind: 'defend', x: 17, y: 8, radius: 1 } },
+    { id: 'u_osterguns', side: 'union', type: 'artillery', name: "Osterhaus's Guns", leader: 'Capt. Charles Cooley', x: 20, y: 8, hp: 83, order: { kind: 'defend', x: 17, y: 8, radius: 1, untilTurn: 10 } },
     { id: 'u_benton', side: 'union', type: 'infantry', name: "Carr's 1st Brigade (Benton)", leader: 'Brig. Gen. William Benton', x: 21, y: 8, hp: 83, order: { kind: 'defend', x: 18, y: 8, radius: 1, untilTurn: 10 } },
     { id: 'u_lawler', side: 'union', type: 'infantry', name: "Carr's 2nd Brigade (Lawler)", leader: 'Brig. Gen. Michael Lawler', x: 21, y: 7, hp: 83, order: { kind: 'defend', x: 18, y: 7, radius: 1, untilTurn: 10 } },
     { id: 'u_burbridge', side: 'union', type: 'infantry', name: "A. J. Smith's 1st Brigade (Burbridge)", leader: 'Brig. Gen. Stephen Burbridge', x: 19, y: 12, hp: 83, order: { kind: 'defend', x: 16, y: 12, radius: 1, untilTurn: 9 } },
     { id: 'u_landram', side: 'union', type: 'infantry', name: "A. J. Smith's 2nd Brigade (Landram)", leader: 'Col. William Landram', x: 20, y: 12, hp: 83, order: { kind: 'defend', x: 17, y: 12, radius: 1, untilTurn: 9 } },
-    { id: 'u_ajguns', side: 'union', type: 'artillery', name: "A. J. Smith's Guns", leader: 'Capt. Ambrose Blount', x: 20, y: 11, hp: 83, order: { kind: 'defend', x: 17, y: 12, radius: 1 } },
+    { id: 'u_ajguns', side: 'union', type: 'artillery', name: "A. J. Smith's Guns", leader: 'Capt. Ambrose Blount', x: 20, y: 11, hp: 83, order: { kind: 'defend', x: 17, y: 12, radius: 1, untilTurn: 10 } },
 
     // ---- Confederate: Stevenson, on the hill and the left ----
     { id: 'c_sdlee', side: 'confederate', type: 'infantry', name: "S. D. Lee's Alabamians", leader: 'Brig. Gen. Stephen D. Lee', x: 9, y: 4, order: { kind: 'defend', x: 9, y: 4, radius: 0 } },
