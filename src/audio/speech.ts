@@ -16,6 +16,16 @@ function englishVoices(): SpeechSynthesisVoice[] {
   return american.length ? american : pool;
 }
 
+/** Whether this browser has a voice to read the dialog with. Linux browsers often have none. */
+export const canSpeak = (): boolean => englishVoices().length > 0;
+
+/** Call `cb` whenever the browser's list of voices changes; it loads in the background. Returns a way to stop. */
+export function onVoicesChanged(cb: () => void): () => void {
+  if (!synth?.addEventListener) return () => {};
+  synth.addEventListener('voiceschanged', cb);
+  return () => synth.removeEventListener('voiceschanged', cb);
+}
+
 let current = 0;
 /** Pieces of the current line still to be heard. Holding them also stops browsers losing their `onend`. */
 let unfinished: SpeechSynthesisUtterance[] = [];

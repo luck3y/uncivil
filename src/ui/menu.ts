@@ -5,7 +5,7 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getHistorical, setHistorical } from './settings';
 import { lettering, GAME_H, GAME_W, INK } from './theme';
-import { icon, panel } from './widgets';
+import { icon, labelPlate } from './widgets';
 
 const BACKDROP = 'backdrop';
 const BACKDROP_URL = new URL('../assets/menu/backdrop.png', import.meta.url).href;
@@ -84,7 +84,7 @@ function addCheckbox(scene: Phaser.Scene, cx: number, y: number, text: string, g
   const w = size + gap + label.width;
   const x = cx - w / 2;
   const pad = 20; // room between the plate's edge and the box or the words
-  panel(scene, x - pad, y - 20, w + 2 * pad, 40, 0.92);
+  labelPlate(scene, x - pad, y - 20, w + 2 * pad, 40, 0.92);
   const g = scene.add.graphics();
   const box = icon(scene, 'box', x + size / 2, y);
   const ticked = icon(scene, 'ticked', x + size / 2, y);

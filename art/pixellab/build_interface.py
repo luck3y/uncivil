@@ -1,4 +1,4 @@
-"""Make src/assets/menu/interface.png from the interface sheet.
+"""Make src/assets/menu/interface.png from the two interface sheets.
 
 Each panel and button is cut down to its four corners with a short plain stretch between them, at
 twice its size, for the game to pull to any length. The pieces stand side by side in cells of 48 pixels.
@@ -12,22 +12,31 @@ CELL = 48
 MIDDLE = 4
 
 sheet = Image.open(HERE / 'interface-sheet.png').convert('RGBA')
-# left, top, right, bottom and the size of a corner
+second = Image.open(HERE / 'interface-2-sheet.png').convert('RGBA')
+PAPER = (237, 223, 185, 255)
+
+# The dialog frame comes with a white middle: fill it with the paper of the dialog background.
+frame = second.crop((68, 7, 126, 88))
+frame.putdata([PAPER if p[:3] == (255, 255, 255) else p for p in frame.getdata()])
+
+# the sheet, left, top, right, bottom, and the size of a corner; the game knows them in this order
 PIECES = [
-    ((10, 13, 63, 68), 9),    # panel: paper with brass corners
-    ((8, 87, 63, 122), 6),    # cream button
-    ((69, 87, 125, 122), 6),  # with a gold border, when pointed at
-    ((193, 87, 248, 122), 6),  # gray, when it cannot be used
-    ((8, 144, 63, 179), 6),   # brown
-    ((69, 144, 125, 179), 6),  # blue
-    ((131, 144, 187, 179), 6),  # red
-    ((193, 144, 248, 179), 6),  # gold
+    (sheet.crop((10, 13, 63, 68)), 9),    # panel: paper with brass corners
+    (sheet.crop((8, 87, 63, 122)), 6),    # cream button
+    (sheet.crop((69, 87, 125, 122)), 6),  # with a gold border, when pointed at
+    (sheet.crop((193, 87, 248, 122)), 6),  # gray, when it cannot be used
+    (sheet.crop((8, 144, 63, 179)), 6),   # brown
+    (sheet.crop((69, 144, 125, 179)), 6),  # blue
+    (sheet.crop((131, 144, 187, 179)), 6),  # red
+    (sheet.crop((193, 144, 248, 179)), 6),  # gold
+    (frame, 9),                            # dialog frame: walnut around paper
+    (second.crop((7, 103, 61, 126)), 4),   # flat cream label plate, behind checkboxes
 ]
-ICONS = [(22, 206, 48, 232), (84, 206, 110, 232), (149, 208, 170, 230)]  # box, ticked box, knob
+# Both checkboxes are cut 29 pixels wide, so the box sits in the same place; the tick runs past it.
+ICONS = [second.crop((9, 220, 38, 248)), second.crop((50, 220, 79, 248)), sheet.crop((149, 208, 170, 230))]  # box, ticked box, knob
 
 
-def short(box, k):
-    src = sheet.crop(box)
+def short(src, k):
     w, h = src.size
     n = 2 * k + MIDDLE
     out = Image.new('RGBA', (n, n))
@@ -40,10 +49,10 @@ def short(box, k):
 
 
 out = Image.new('RGBA', (CELL * (len(PIECES) + len(ICONS)), CELL))
-for i, (box, k) in enumerate(PIECES):
-    out.paste(short(box, k), (i * CELL, 0))
-for i, box in enumerate(ICONS):
-    out.paste(sheet.crop(box), ((len(PIECES) + i) * CELL, 0))
+for i, (src, k) in enumerate(PIECES):
+    out.paste(short(src, k), (i * CELL, 0))
+for i, src in enumerate(ICONS):
+    out.paste(src, ((len(PIECES) + i) * CELL, 0))
 out.save(OUT / 'interface.png', optimize=True)
 
 # The title: the first of the four rows of lettering, without its stray dark specks

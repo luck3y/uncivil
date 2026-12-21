@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
+import { canSpeak, onVoicesChanged } from '../audio/speech';
 import { getCampaign, nextBattle } from '../campaign';
 import { TUTORIAL } from '../scenario/index';
 import { addAudioControls, addToggle, BTN_W } from '../ui/musicToggle';
@@ -125,7 +126,7 @@ export class TitleScene extends Phaser.Scene {
 
   /** Modern / Traditional unit style switch with a live preview of all six units. */
   private buildStyleToggle() {
-    const y = 500;
+    const y = 496;
     const w = 540;
     const x = (GAME_W - w) / 2;
     panel(this, x, y, w, 128, 0.92);
@@ -163,20 +164,33 @@ export class TitleScene extends Phaser.Scene {
 
   /** Mumbling / Speech switch for dialog. Choosing one plays a sample. */
   private buildVoiceToggle() {
-    const y = 634;
+    const y = 630;
     const w = 540;
+    const h = 48; // 8 pixels between the switch and the plate's edge, above and below
     const x = (GAME_W - w) / 2;
-    panel(this, x, y, w, 42, 0.92);
-    this.add.text(x + 22, y + 21, 'Dialog voices', { ...lettering(17, 'bold'), color: INK }).setOrigin(0, 0.5);
-    this.addChoice<DialogVoice>(x + w - 22, y + 5, [['mumble', 'Mumbling'], ['speech', 'Speech']], getDialogVoice, (id) => {
+    const box = this.add.container(0, 0);
+    box.add([panel(this, x, y, w, h, 0.92), this.add.text(x + 22, y + h / 2, 'Dialog voices', { ...lettering(17, 'bold'), color: INK }).setOrigin(0, 0.5)]);
+    const redraw = this.addChoice<DialogVoice>(x + w - 22, y + 8, [['mumble', 'Mumbling'], ['speech', 'Speech']], getDialogVoice, (id) => {
       setDialogVoice(id);
       sampleVoice();
+    }, box);
+    // Only where the browser has a voice to speak with; the list of voices may arrive after the screen is up.
+    const show = () => {
+      const on = canSpeak();
+      box.setVisible(on);
+      for (const o of box.list) if (o.input) o.input.enabled = on;
+      redraw();
+    };
+    show();
+    const stop = onVoicesChanged(show);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      stop();
+      sfx.hush();
     });
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
   }
 
-  /** A two-way switch whose right edge is at `right`. */
-  private addChoice<T extends string>(right: number, y: number, options: [T, string][], current: () => T, choose: (id: T) => void) {
+  /** A two-way switch whose right edge is at `right`, put in `into` if given. Returns a way to redraw it. */
+  private addChoice<T extends string>(right: number, y: number, options: [T, string][], current: () => T, choose: (id: T) => void, into?: Phaser.GameObjects.Container): () => void {
     const segW = 130;
     const segH = 32;
     const x = right - segW * 2;
@@ -198,14 +212,17 @@ export class TitleScene extends Phaser.Scene {
       });
       if (!art[0][0]) g.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(x, y, segW * 2, segH, 6);
     };
-    options.forEach(([id], i) => {
+    const zones = options.map(([id], i) => {
       const zone = this.add.zone(x + segW * i + segW / 2, y + segH / 2, segW, segH).setInteractive({ useHandCursor: true });
       zone.on('pointerdown', () => {
         music.unlock();
         choose(id);
         draw();
       });
+      return zone;
     });
+    into?.add([g, ...art.flat().filter((a) => !!a), ...labels, ...zones]);
     draw();
+    return draw;
   }
 }

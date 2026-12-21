@@ -3,7 +3,7 @@
 import * as Phaser from 'phaser';
 import { applySave, describe, downloadSave, pickFile, readSave, resetGame, type SaveFile } from '../saves';
 import { GAME_H, GAME_W, INK, lettering } from './theme';
-import { makeButton, panel, plaque } from './widgets';
+import { dialogPanel, makeButton, plaque } from './widgets';
 
 const FAINT = '#6b5d42';
 
@@ -33,7 +33,7 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
   });
   const paper = scene.add.zone(x, y, w, h).setOrigin(0).setInteractive();
   paper.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => ev.stopPropagation());
-  layer.add([shade, paper, panel(scene, x, y, w, h), plaque(scene, GAME_W / 2, y, 'Save / Load', 'brown', { size: 26, centred: true })]);
+  layer.add([shade, paper, dialogPanel(scene, x, y, w, h), plaque(scene, GAME_W / 2, y, 'Save / Load', 'brown', { size: 26, centred: true })]);
   const body = scene.add.container(0, 0);
   layer.add(body);
   const text = (ty: number, s: string, size: number, color = INK, style = '') =>
@@ -49,7 +49,7 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
     body.add(makeButton(scene, x + 40, y + 236, w - 80, 52, 'Reset game', () => confirm('Reset the game?', 'This forgets your campaign, medals, campaign medals and any battle in progress. It cannot be undone unless you have a save file.', 'Reset everything', () => resetGame(scene)), { look: 'red', fontSize: 19 }));
     body.add(text(y + 302, 'Volumes, music, sounds and options such as Skip dialog stay as they are.', 14, FAINT));
     body.add(text(y + 332, status, 15, INK, 'bold'));
-    body.add(makeButton(scene, x + w - 150, y + h - 64, 120, 46, 'Close', close));
+    body.add(makeButton(scene, x + w - 150, y + h - 70, 120, 46, 'Close', close));
   };
 
   const load = async () => {
@@ -65,8 +65,8 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
   const confirm = (title: string, message: string, yes: string, go: () => void) => {
     body.removeAll(true);
     body.add([text(y + 46, title, 22, INK, 'bold'), text(y + 88, message, 16)]);
-    body.add(makeButton(scene, x + 40, y + h - 64, 240, 46, yes, go, { look: 'red', fontSize: 18 }));
-    body.add(makeButton(scene, x + w - 200, y + h - 64, 160, 46, 'Cancel', () => main(), { fontSize: 18 }));
+    body.add(makeButton(scene, x + 40, y + h - 70, 240, 46, yes, go, { look: 'red', fontSize: 18 }));
+    body.add(makeButton(scene, x + w - 200, y + h - 70, 160, 46, 'Cancel', () => main(), { fontSize: 18 }));
   };
 
   main();

@@ -5,8 +5,9 @@ import { lettering, INK, PAPER, PAPER_DARK, SIDE_COLORS } from './theme';
 const SHEET = 'interface';
 const SHEET_URL = new URL('../assets/menu/interface.png', import.meta.url).href;
 /** Panels and buttons in the sheet, with the size of their corners; the icons after them, with their own size. */
-const PIECES = { panel: 18, cream: 12, pointed: 12, gray: 12, brown: 12, blue: 12, red: 12, gold: 12 };
-const ICONS = { box: [26, 26], ticked: [26, 26], knob: [21, 22] };
+const PIECES = { panel: 18, cream: 12, pointed: 12, gray: 12, brown: 12, blue: 12, red: 12, gold: 12, frame: 18, label: 8 };
+// the tick runs two pixels past the box's right edge
+const ICONS = { box: [29, 28], ticked: [29, 28], knob: [21, 22] };
 type Piece = keyof typeof PIECES;
 const CELL = 48;
 const BAR = 'scrollbar';
@@ -372,3 +373,17 @@ export function panel(scene: Phaser.Scene, x: number, y: number, w: number, h: n
   if (marked) c.add(scene.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x, y, w, h));
   return c;
 }
+
+/** A piece of the art with a shadow under it, or a plain panel without the art. */
+function framed(scene: Phaser.Scene, piece: Piece, x: number, y: number, w: number, h: number, alpha: number): Phaser.GameObjects.Container {
+  const art = stretched(scene, piece, x, y, w, h);
+  if (!art) return panel(scene, x, y, w, h, alpha);
+  const shadow = scene.add.graphics().fillStyle(0x000000, 0.35).fillRect(x + 4, y + 4, w, h);
+  return scene.add.container(0, 0, [shadow, art]);
+}
+
+/** A dialog box: paper in a walnut frame. Keep what goes in it about 18 pixels from its edges. */
+export const dialogPanel = (scene: Phaser.Scene, x: number, y: number, w: number, h: number): Phaser.GameObjects.Container => framed(scene, 'frame', x, y, w, h, 1);
+
+/** A flat paper plate for a label, such as behind a checkbox. */
+export const labelPlate = (scene: Phaser.Scene, x: number, y: number, w: number, h: number, alpha = 1): Phaser.GameObjects.Container => framed(scene, 'label', x, y, w, h, alpha);

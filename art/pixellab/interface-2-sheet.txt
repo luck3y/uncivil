@@ -1,0 +1,45 @@
+Interface, second set: dialog frames, plates and checkboxes
+==========================================================
+
+Made with PixelLab, to match the first interface sheet. Positions are left,top to right,bottom in pixels.
+
+Panels
+  6,7 to 61,87        paper with brass corners
+  68,7 to 125,87      dialog frame: walnut with brass rivets (used for dialog boxes, its white middle filled with paper)
+  132,7 to 187,87     dialog background: paper with a faint inner line
+  194,7 to 249,86     parchment with a double line
+
+Plates
+  7,103 to 60,125     flat cream label plate (used behind checkboxes)
+  70,103 to 123,125   flat tan label plate
+  132,100 to 187,127  walnut name plaque with a brass edge
+  194,100 to 249,127  navy name plaque with a brass edge
+
+Light buttons
+  6,142 to 61,168     cream
+  69,141 to 124,168   cream with a gold border
+  132,142 to 186,168  tan, pressed
+  195,142 to 249,168  gray
+
+Colored buttons
+  6,182 to 60,207     brown
+  69,182 to 123,207   navy blue
+  132,182 to 186,207  brick red
+  195,182 to 249,207  gold
+
+Small controls
+  9,220 to 35,247     empty checkbox (used)
+  50,220 to 78,247    ticked checkbox, the tick past the box's right edge (used)
+  97,223 to 127,241   brass slider knob, on its side
+  145,226 to 159,239  small brass star
+
+The prompt:
+
+  Pixel art UI kit sprite sheet for a 1860s American Civil War tactics game, 256x256, transparent
+  background, crisp pixels, no anti-aliasing, no text, no gradients, limited palette: cream paper
+  #efe3c2, dark ink brown #2b2419, aged brass #b08d3c, walnut wood #5a4a34, muted navy #2f4e8c,
+  brick red #9c3b2e. Every piece is a rectangle meant to be stretched as a 9-slice: flat
+  even-colored center, straight uniform edges, all ornament only in the four corners, corners no
+  larger than 9 pixels. Pieces in a neat grid with 8px gaps: [five rows as listed above].
+  Consistent light from the top left, 1px dark outline on every piece, matching the style of the
+  1860s brass-and-paper map interface.

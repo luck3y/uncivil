@@ -3,7 +3,7 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { DIALOG_SECONDS, DIFFICULTIES, difficultyName, getDifficulty, setDifficulty, getAutoDialog, getDialogSeconds, getSkipDialog, getSkipNotes, getTypeDialog, getVolume, setAutoDialog, setDialogSeconds, setSkipDialog, setSkipNotes, setTypeDialog, setVolume, type VolumeKind } from './settings';
 import { lettering, INK, PAPER, PAPER_DARK } from './theme';
-import { icon, makeSlider, panel, plaque, stretched } from './widgets';
+import { dialogPanel, icon, makeSlider, plaque, stretched } from './widgets';
 
 export const BTN_W = 118;
 const BTN_H = 28;
@@ -103,15 +103,16 @@ export function addAudioControls(scene: Phaser.Scene, x: number, y: number, capt
 
 /** The options panel: volume sliders, auto dialog and what to skip, with its top right corner at (right, y). */
 function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, drawSounds: () => void) {
-  const w = 364;
-  const h = 410;
-  const sliderX = 180;
+  // the walnut frame is 18 pixels wide: keep everything at least 26 from the edges
+  const w = 396;
+  const h = 426;
+  const sliderX = 196;
   const sliderW = 118;
   const x = right - w;
   const layer = scene.add.container(0, 0).setDepth(DEPTH + 10);
   const backing = scene.add.rectangle(x, y, w, h, 0x000000, 0).setOrigin(0).setInteractive();
   backing.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => ev.stopPropagation());
-  layer.add([backing, panel(scene, x, y, w, h), plaque(scene, x + w / 2, y, 'Options', 'brown', { centred: true })]);
+  layer.add([backing, dialogPanel(scene, x, y, w, h), plaque(scene, x + w / 2, y, 'Options', 'brown', { centred: true })]);
 
   const isOn = (kind: VolumeKind) => (kind === 'music' ? music.isEnabled : sfx.isEnabled);
   const rows: [VolumeKind, string, () => void][] = [
@@ -119,9 +120,9 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     ['sfx', 'Sounds', () => sfx.play((s, t) => s.strike(t, 'infantry', 0.5))],
     ['speech', 'Speech', sampleSpeech],
   ];
-  const rowY = (i: number) => y + 38 + i * 40 + (i > 2 ? 10 : 0) + (i > 7 ? 10 : 0); // gaps before the dialog options and the computer
-  const label = (cy: number, text: string) => scene.add.text(x + 16, cy, text, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5);
-  const valueText = (cy: number) => scene.add.text(right - 16, cy, '', { ...lettering(14), color: INK }).setOrigin(1, 0.5);
+  const rowY = (i: number) => y + 46 + i * 40 + (i > 2 ? 10 : 0) + (i > 7 ? 10 : 0); // gaps before the dialog options and the computer
+  const label = (cy: number, text: string) => scene.add.text(x + 28, cy, text, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5);
+  const valueText = (cy: number) => scene.add.text(right - 28, cy, '', { ...lettering(14), color: INK }).setOrigin(1, 0.5);
   const redraws = rows.map(([kind, name, sample], i) => {
     const cy = rowY(i);
     const percent = valueText(cy);
@@ -153,7 +154,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   });
   const refresh = () => redraws.forEach((r) => r());
 
-  layer.add(scene.add.rectangle(x + 14, y + 141, w - 28, 1, 0x8b7d5a).setOrigin(0));
+  layer.add(scene.add.rectangle(x + 26, rowY(3) - 25, w - 52, 1, 0x8b7d5a).setOrigin(0));
   const seconds = valueText(rowY(4));
   const writeSeconds = () => seconds.setText(`${getDialogSeconds()}s`);
   const range = DIALOG_SECONDS.max - DIALOG_SECONDS.min;
@@ -186,7 +187,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
       pill.lineStyle(1.5, 0x2b2419, 1).strokeCircle(px + (on ? 32 : 10), py, 8);
     };
     draw();
-    const zone = scene.add.zone(x + w / 2, py, w - 20, 30).setInteractive({ useHandCursor: true });
+    const zone = scene.add.zone(x + w / 2, py, w - 52, 30).setInteractive({ useHandCursor: true });
     zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
       ev.stopPropagation();
       sfx.play((s, t) => s.beep(t));
@@ -205,7 +206,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   addSwitch(7, 'Skip historical notes', getSkipNotes, setSkipNotes);
 
   // how hard the computer plays: three words to pick from
-  layer.add(scene.add.rectangle(x + 14, rowY(8) - 25, w - 28, 1, 0x8b7d5a).setOrigin(0));
+  layer.add(scene.add.rectangle(x + 26, rowY(8) - 25, w - 52, 1, 0x8b7d5a).setOrigin(0));
   const dy = rowY(8);
   const pick = scene.add.graphics();
   const words = DIFFICULTIES.map((d, i) => {

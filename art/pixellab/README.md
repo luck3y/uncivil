@@ -74,7 +74,7 @@ A. P. Hill, Breckinridge, Cleburne, Gordon; Pickett, Ewell, Buckner, Forrest.
 
 `title-background.png` is the 344x192 landscape behind the menus. Its sky is transparent.
 
-`interface-sheet.png` has four panels, eight buttons, two checkboxes, a knob and a star.
+`interface-sheet.png` has four panels, eight buttons, two checkboxes, a knob and a star. `interface-2-sheet.png` is a second set in the same style: the game uses its walnut dialog frame, its flat label plate and its two checkboxes.
 
 `title-lettering.png` has the game's name four times: cream, gold, worn cream, and blue and red.
 

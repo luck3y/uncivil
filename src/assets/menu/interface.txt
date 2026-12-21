@@ -1,7 +1,7 @@
 Interface pieces used by the game
 =================================
 
-Made with PixelLab. Cut from art/pixellab/interface-sheet.png by build_interface.py. Cells of 48x48 pixels in one row.
+Made with PixelLab. Cut from art/pixellab/interface-sheet.png and interface-2-sheet.png by build_interface.py. Cells of 48x48 pixels in one row.
 The panels and buttons are only corners with a short stretch between them. The game pulls them to any size.
 
    1  panel, paper with brass corners
@@ -12,6 +12,8 @@ The panels and buttons are only corners with a short stretch between them. The g
    6  navy blue button (Union)
    7  brick red button (Confederate)
    8  gold button
-   9  empty checkbox
-  10  ticked checkbox
-  11  brass knob of a slider
+   9  dialog frame, walnut with brass rivets around paper (second sheet)
+  10  flat cream label plate, behind checkboxes (second sheet)
+  11  empty checkbox (second sheet)
+  12  ticked checkbox (second sheet)
+  13  brass knob of a slider

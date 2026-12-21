@@ -1,6 +1,8 @@
 // Player preferences. Sound settings are remembered in the browser when storage is
 // available. Everything else goes back to its default each time the game loads.
 
+import { canSpeak } from '../audio/speech';
+
 export { DIFFICULTIES, difficultyName, getDifficulty, setDifficulty, type Difficulty } from '../engine/difficulty';
 
 export type UnitStyle = 'modern' | 'traditional';
@@ -125,7 +127,8 @@ try {
   /* storage unavailable: keep default */
 }
 
-export const getDialogVoice = (): DialogVoice => dialogVoice;
+/** The voice dialog is heard in: always mumbling where the browser has no voice to speak with, though the choice is kept for when it has. */
+export const getDialogVoice = (): DialogVoice => (canSpeak() ? dialogVoice : 'mumble');
 
 export function setDialogVoice(v: DialogVoice) {
   dialogVoice = v;
