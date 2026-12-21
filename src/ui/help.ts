@@ -1,0 +1,54 @@
+import * as Phaser from 'phaser';
+import { lettering, INK, PAPER } from './theme';
+
+const TIP_W = 250;
+
+/**
+ * Small (i) icons that explain what something does. Hovering over one, or tapping it on a touch screen, shows a
+ * short description in a paper box beside it. Everything goes into `layer`: call `raise` once the rest of the
+ * layer is built, so the icons get the pointer first and the box is drawn on top.
+ */
+export function makeHelp(scene: Phaser.Scene, layer: Phaser.GameObjects.Container) {
+  const box = scene.add.graphics();
+  const words = scene.add.text(12, 10, '', { ...lettering(14), color: INK, lineSpacing: 2 }).setWordWrapWidth(TIP_W - 24);
+  const tip = scene.add.container(0, 0, [box, words]).setVisible(false);
+  const zones: Phaser.GameObjects.Zone[] = [];
+
+  /** Show `text` beside the point (ax, cy): to its left or its right, kept on screen. */
+  const show = (ax: number, cy: number, side: 'left' | 'right', text: string) => {
+    words.setText(text);
+    const th = words.height + 20;
+    box.clear();
+    box.fillStyle(0x000000, 0.35).fillRoundedRect(4, 4, TIP_W, th, 6);
+    box.fillStyle(PAPER, 1).fillRoundedRect(0, 0, TIP_W, th, 6);
+    box.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(0, 0, TIP_W, th, 6);
+    const tx = Phaser.Math.Clamp(side === 'left' ? ax - TIP_W : ax, 8, scene.scale.width - TIP_W - 8);
+    const ty = Phaser.Math.Clamp(cy - th / 2, 8, scene.scale.height - th - 8);
+    tip.setPosition(tx, ty).setVisible(true);
+  };
+
+  /** An (i) at (cx, cy). Its description appears on `side`, starting `gap` pixels from the icon. */
+  const info = (cx: number, cy: number, text: string, side: 'left' | 'right' = 'left', gap = 14) => {
+    const dot = scene.add.graphics();
+    dot.fillStyle(0x2f4e8c, 1).fillCircle(cx, cy, 7.5);
+    dot.lineStyle(1.5, 0x2b2419, 1).strokeCircle(cx, cy, 7.5);
+    const i = scene.add.text(cx, cy, 'i', { ...lettering(13, 'bold'), color: '#fff8e0' }).setOrigin(0.5);
+    const zone = scene.add.zone(cx, cy, 22, 22).setInteractive({ cursor: 'help' });
+    const ax = side === 'left' ? cx - gap : cx + gap;
+    zone.on('pointerover', () => show(ax, cy, side, text));
+    zone.on('pointerout', () => tip.setVisible(false));
+    zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+      ev.stopPropagation();
+      show(ax, cy, side, text);
+    });
+    layer.add([dot, i, zone]);
+    zones.push(zone);
+  };
+
+  const raise = () => {
+    for (const z of zones) layer.remove(z).add(z);
+    layer.remove(tip).add(tip);
+  };
+
+  return { info, show, raise };
+}

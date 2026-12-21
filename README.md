@@ -168,7 +168,7 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 
 ## How to play
 
-- Click one of your units to see where it can move (blue). Click a blue tile to move, then choose **Attack**, **Capture**, **Wait** or **Cancel**.
+- Click one of your units to see where it can move (blue). Click a blue tile to move, then choose **Attack**, **Capture**, **Wait** or **Cancel**. Hover over the (i) beside a button to see what it does.
 - Click an enemy unit to see how far it can move (red). It's a good way to see where you'll be exposed.
 - **Right-click** or **Esc** goes back a step. **E** ends your turn. **Space** or a click advances dialog.
 - If you end your turn while units can still move, attack or capture, the game highlights them and asks first. Press **E** again to end the turn anyway.
@@ -330,7 +330,7 @@ Background music is synthesized live with the Web Audio API, so there are no aud
 Every tune opens with a lone voice: a fife for the marches, a soft flute for the slow air on
 the title screen. After two or three bars a string section takes the same melody over and opens
 it out, with distant drums under the marches. The chords are worked out from the melody
-(`src/audio/arrange.ts`). Toggle it with the **Music** button or the **M** key. The setting is
+(`src/audio/arrange.ts`). Turn it on or off with the **Music** tick box in the Options window, or the **M** key. The setting is
 remembered in your browser. Browsers only start audio after a click or key press.
 
 | Where | Tune | Notes |
@@ -351,8 +351,8 @@ To add a tune, paste its ABC into `src/audio/tunes.ts`.
 
 ## Sound effects
 
-Sound effects are synthesized live too. Toggle them with the **Sounds** button
-or the **S** key, separately from the music. The setting is remembered in your browser.
+Sound effects are synthesized live too. Turn them on or off with the **Sounds** tick box
+in the Options window, or the **S** key, separately from the music. The setting is remembered in your browser.
 
 | Action | Sound |
 | --- | --- |

@@ -60,6 +60,7 @@ import { corpsLabel, corpsOf, makeCorpsFlag } from '../ui/corps';
 import { drawChain } from '../ui/chain';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, whereabouts, type Marker, type Place } from '../ui/whereabouts';
 import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
+import { makeHelp } from '../ui/help';
 import { dialogPanel, makeButton, panel, type Button, plaque, stretched } from '../ui/widgets';
 import { openOnMenu } from '../ui/saveMenu';
 
@@ -923,23 +924,48 @@ export class BattleScene extends Phaser.Scene {
     const moved = d.x !== u.x || d.y !== u.y;
     const probe: Unit = { ...u, x: d.x, y: d.y, moved: u.moved || moved };
     const targets = targetsFrom(this.state, probe, d);
-    const items: { label: string; fn: () => void }[] = [];
+    const items: { label: string; fn: () => void; help: string }[] = [];
     const task = this.unitTask; // a lesson offers only what it is teaching
-    if (targets.length && (!task || task.target)) items.push({ label: 'Attack', fn: () => this.startTargeting(targets) });
-    if (canCapture(this.state, probe)) {
-      items.push({ label: 'Capture', fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'capture' }) });
+    if (targets.length && (!task || task.target)) {
+      items.push({
+        label: 'Attack',
+        fn: () => this.startTargeting(targets),
+        help: 'Choose an enemy in range to fire on. It fires back at the same moment, unless you fire with artillery.',
+      });
     }
-    if (!task?.target) items.push({ label: 'Wait', fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'wait' }) });
-    items.push({ label: 'Cancel', fn: () => this.cancel() });
+    if (canCapture(this.state, probe)) {
+      items.push({
+        label: 'Capture',
+        fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'capture' }),
+        help: "Start taking this objective. Each turn here takes the unit's strength from 20 capture points. Moving off resets the count.",
+      });
+    }
+    if (!task?.target) {
+      items.push({
+        label: 'Wait',
+        fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'wait' }),
+        help: 'Stay here without firing. The unit is done for this turn.',
+      });
+    }
+    items.push({ label: 'Cancel', fn: () => this.cancel(), help: 'Take the move back. The unit returns to where it started and can move again.' });
 
     const w = 120;
     const h = 36;
     let mx = centerX(d.x) + TILE / 2 + 6;
-    if (mx + w > MAP_X + this.state.scenario.width * TILE) mx = centerX(d.x) - TILE / 2 - w - 6;
+    const flipped = mx + w + 28 > MAP_X + this.state.scenario.width * TILE;
+    if (flipped) mx = centerX(d.x) - TILE / 2 - w - 6;
     let my = centerY(d.y) - (items.length * (h + 4)) / 2;
     my = Phaser.Math.Clamp(my, MAP_Y + 4, MAP_Y + this.state.scenario.height * TILE - items.length * (h + 4));
     this.menu = this.add.container(0, 0).setDepth(50);
     items.forEach((it, i) => this.menu!.add(makeButton(this, mx, my + i * (h + 4), w, h, it.label, it.fn)));
+    // an (i) beside each button, on the side away from the unit, explains what it does
+    const help = makeHelp(this, this.menu);
+    items.forEach((it, i) => {
+      const cy = my + i * (h + 4) + h / 2;
+      if (flipped) help.info(mx - 14, cy, it.help, 'left');
+      else help.info(mx + w + 14, cy, it.help, 'right');
+    });
+    help.raise();
     if (UNIT_STATS[u.type].indirect && moved) {
       this.menu.add(
         this.add
@@ -1355,7 +1381,7 @@ export class BattleScene extends Phaser.Scene {
   private buildTopBar() {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
     const name = this.add.text(14, 11, `${this.state.scenario.title}  ·  ${this.state.scenario.date}${advancedRules(this.state) ? '  ·  Advanced rules' : ''}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
-    const right = GAME_W - 134 - 3 * (BTN_W + 8) - 12;
+    const right = GAME_W - 134 - (BTN_W + 8) - 12;
     const hint = this.add
       .text(right, 14, 'Click unit: select  ·  Click enemy: its range  ·  Esc: back  ·  E: end turn', {
         ...lettering(13),
@@ -1368,7 +1394,7 @@ export class BattleScene extends Phaser.Scene {
       if (room < hint.width * 0.7) hint.setText('Esc: back  ·  E: end turn');
       hint.setScale(Math.min(1, room / hint.width));
     }
-    addToggle(this, GAME_W - 134 - 3 * (BTN_W + 8), 8, null, () => 'Save', () => this.saveBattle());
+    addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => 'Save', () => this.saveBattle());
   }
 
   /** Take the battle to the main menu's Save / Load panel, where it goes into the save file. */

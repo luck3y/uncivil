@@ -3,6 +3,7 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { DIALOG_SECONDS, DIFFICULTIES, difficultyName, getDifficulty, setDifficulty, getAdvanced, getAutoDialog, getDialogSeconds, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getVolume, setAdvanced, setAutoDialog, setDialogSeconds, setHistorical, setSkipDialog, setSkipNotes, setTypeDialog, setVolume, type VolumeKind } from './settings';
 import { VERSION_LABEL } from './bugReport';
+import { makeHelp } from './help';
 import { lettering, INK, PAPER, PAPER_DARK } from './theme';
 import { dialogPanel, icon, makeSlider, plaque, stretched } from './widgets';
 
@@ -48,10 +49,9 @@ export function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: str
 }
 
 /**
- * "Options", "Sounds" (S key) and "Music" (M key) buttons, side by side with the
- * music button at x, plus a caption that briefly names each tune as it starts.
- * `sampleSpeech` lets the player hear a new speech volume. Returns whether the
- * options panel is open.
+ * The "Options" button, with its right edge at x + BTN_W, plus a caption that briefly names each tune as it
+ * starts. Music and sounds are turned on and off in the options, or with the M and S keys.
+ * `sampleSpeech` lets the player hear a new speech volume. Returns whether the options panel is open.
  * Cleans up its listener when the scene shuts down.
  */
 export function addAudioControls(scene: Phaser.Scene, x: number, y: number, captionX: number, captionY: number, sampleSpeech: () => void): () => boolean {
@@ -60,14 +60,14 @@ export function addAudioControls(scene: Phaser.Scene, x: number, y: number, capt
     options?.layer.destroy();
     options = null;
   };
-  const drawSounds = addToggle(scene, x - BTN_W - 8, y, 'S', () => (sfx.isEnabled ? 'Sounds: on' : 'Sounds: off'), () => {
+  addToggle(scene, x, y, null, () => 'Options', () => {
+    if (options) return closeOptions();
+    options = openOptions(scene, x + BTN_W, y + BTN_H + 24, sampleSpeech);
+  });
+  scene.input.keyboard?.on('keydown-M', () => music.toggle()); // the options redraw when the music changes
+  scene.input.keyboard?.on('keydown-S', () => {
     sfx.toggle();
     options?.refresh();
-  });
-  const draw = addToggle(scene, x, y, 'M', () => (music.isEnabled ? '♪ Music: on' : '♪ Music: off'), () => music.toggle());
-  addToggle(scene, x - 2 * (BTN_W + 8), y, null, () => 'Options', () => {
-    if (options) return closeOptions();
-    options = openOptions(scene, x + BTN_W, y + BTN_H + 24, sampleSpeech, drawSounds);
   });
   // a click anywhere else closes the panel
   scene.input.on('pointerdown', closeOptions);
@@ -81,7 +81,6 @@ export function addAudioControls(scene: Phaser.Scene, x: number, y: number, capt
     .setDepth(95)
     .setAlpha(0);
   const show = (title: string | null) => {
-    draw();
     options?.refresh();
     if (!title) return;
     caption.setText(`♪ ${title}`).setAlpha(0);
@@ -89,16 +88,7 @@ export function addAudioControls(scene: Phaser.Scene, x: number, y: number, capt
     scene.tweens.add({ targets: caption, alpha: 1, duration: 600, yoyo: true, hold: 3200 });
   };
   const off = music.onChange(show);
-  // the main menu has its own switches: show their state again when a battle is resumed
-  const redraw = () => {
-    draw();
-    drawSounds();
-  };
-  scene.events.on(Phaser.Scenes.Events.WAKE, redraw);
-  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-    off();
-    scene.events.off(Phaser.Scenes.Events.WAKE, redraw);
-  });
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, off);
   return () => options !== null;
 }
 
@@ -106,8 +96,8 @@ const REPO_URL = 'https://github.com/luck3y/uncivil';
 
 /** What each option does, shown when the pointer is over its (i) icon. */
 const HELP: Record<string, string> = {
-  Music: 'How loud the music plays. Slide it to zero to turn the music off.',
-  Sounds: 'How loud the gunfire, cannon and other battle sounds are.',
+  Music: 'Tick to play music (or press M), and slide to set how loud it plays.',
+  Sounds: 'Tick to hear gunfire, cannon and other battle sounds (or press S), and slide to set how loud they are.',
   Speech: 'How loud the spoken dialog and shouted orders are.',
   'Auto dialog': 'Dialog moves on by itself, without a click. A bar under the dialog box shows when the next line comes.',
   'Dialog speed': 'How long each line of dialog stays up when Auto dialog is on: 3 to 7 seconds.',
@@ -121,7 +111,7 @@ const HELP: Record<string, string> = {
 };
 
 /** The options panel: volume sliders, auto dialog and what to skip, with its top right corner at (right, y). */
-function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, drawSounds: () => void) {
+function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void) {
   // the walnut frame is 18 pixels wide: keep everything at least 26 from the edges
   const w = 428;
   const h = 580;
@@ -141,40 +131,9 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     ['speech', 'Speech', sampleSpeech],
   ];
   const rowY = (i: number) => y + 46 + i * 40 + (i > 2 ? 10 : 0) + (i > 6 ? 10 : 0) + (i > 8 ? 10 : 0); // gaps before the dialog options, history and how the game plays
-  // the description box beside the panel, for whichever (i) the pointer is over
-  const tipW = 250;
-  const tipBox = scene.add.graphics();
-  const tipText = scene.add.text(0, 0, '', { ...lettering(14), color: INK, lineSpacing: 2 }).setWordWrapWidth(tipW - 24);
-  const tip = scene.add.container(0, 0, [tipBox, tipText]).setVisible(false);
-  const showTip = (cy: number, text: string) => {
-    tipText.setText(text).setPosition(12, 10);
-    const th = tipText.height + 20;
-    tipBox.clear();
-    tipBox.fillStyle(0x000000, 0.35).fillRoundedRect(4, 4, tipW, th, 6);
-    tipBox.fillStyle(PAPER, 1).fillRoundedRect(0, 0, tipW, th, 6);
-    tipBox.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(0, 0, tipW, th, 6);
-    tip.setPosition(x - tipW - 10, Math.max(8, Math.min(cy - th / 2, scene.scale.height - th - 8))).setVisible(true);
-  };
-  const infoZones: Phaser.GameObjects.Zone[] = [];
-  const info = (cy: number, text: string) => {
-    const cx = x + infoX;
-    const dot = scene.add.graphics();
-    dot.fillStyle(0x2f4e8c, 1).fillCircle(cx, cy, 7.5);
-    dot.lineStyle(1.5, 0x2b2419, 1).strokeCircle(cx, cy, 7.5);
-    const i = scene.add.text(cx, cy, 'i', { ...lettering(13, 'bold'), color: '#fff8e0' }).setOrigin(0.5);
-    const zone = scene.add.zone(cx, cy, 22, 22).setInteractive({ cursor: 'help' });
-    zone.on('pointerover', () => showTip(cy, text));
-    zone.on('pointerout', () => tip.setVisible(false));
-    // on a touch screen there is no hover: a tap shows the description instead
-    zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
-      ev.stopPropagation();
-      showTip(cy, text);
-    });
-    layer.add([dot, i, zone]);
-    infoZones.push(zone);
-  };
+  const help = makeHelp(scene, layer);
   const label = (cy: number, text: string) => {
-    if (HELP[text]) info(cy, HELP[text]);
+    if (HELP[text]) help.info(x + infoX, cy, HELP[text], 'left', infoX + 10);
     return scene.add.text(x + 28, cy, text, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5);
   };
   const valueText = (cy: number) => scene.add.text(right - 28, cy, '', { ...lettering(14), color: INK }).setOrigin(1, 0.5);
@@ -182,7 +141,8 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     const cy = rowY(i);
     const percent = valueText(cy);
     const write = () => percent.setText(isOn(kind) ? `${Math.round(getVolume(kind) * 100)}%` : 'off');
-    const slider = makeSlider(scene, x + sliderX, cy, sliderW, {
+    // the volume sliders sit after a tick box for turning that sound on and off (speech follows sounds)
+    const slider = makeSlider(scene, x + sliderX + 34, cy, sliderW - 34, {
       get: () => getVolume(kind),
       set: (v) => {
         setVolume(kind, v);
@@ -190,7 +150,6 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
         if (v > 0 && !isOn(kind)) {
           if (kind === 'music') music.setEnabled(true);
           else sfx.setEnabled(true);
-          drawSounds();
           refresh();
         }
         if (kind === 'music') music.applyVolume();
@@ -201,10 +160,37 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
       onRelease: sample,
     });
     layer.add([label(cy, name), percent, slider]);
+    let drawTick = () => {};
+    if (kind !== 'speech') {
+      const bx = x + sliderX + 13;
+      const plain = scene.add.graphics();
+      const box = icon(scene, 'box', bx, cy);
+      const ticked = icon(scene, 'ticked', bx, cy);
+      drawTick = () => {
+        const on = isOn(kind);
+        ticked?.setVisible(on);
+        plain.clear();
+        if (box) return;
+        plain.fillStyle(PAPER, 1).fillRect(bx - 9, cy - 9, 18, 18).lineStyle(1.5, 0x2b2419, 1).strokeRect(bx - 9, cy - 9, 18, 18);
+        if (on) plain.fillStyle(0x2f4e8c, 1).fillRect(bx - 5, cy - 5, 10, 10);
+      };
+      const zone = scene.add.zone(bx, cy, 28, 28).setInteractive({ useHandCursor: true });
+      zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+        ev.stopPropagation();
+        music.unlock();
+        if (kind === 'music') music.toggle();
+        else sfx.toggle();
+        sfx.play((s, t) => s.beep(t));
+        refresh();
+      });
+      layer.add([plain, ...(box && ticked ? [box, ticked] : []), zone]);
+    }
     write();
+    drawTick();
     return () => {
       slider.refresh();
       write();
+      drawTick();
     };
   });
   const refresh = () => redraws.forEach((r) => r());
@@ -320,7 +306,6 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   const version = scene.add.text(x + w / 2, fy + 48, VERSION_LABEL, { ...lettering(13), color: '#6b5d42' }).setOrigin(0.5);
   layer.add([link, underline, version]);
   // the (i) icons sit inside the switches' rows: put them on top, so they get the pointer first
-  for (const z of infoZones) layer.remove(z).add(z);
-  layer.add(tip);
+  help.raise();
   return { layer, refresh };
 }
