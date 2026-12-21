@@ -17,7 +17,7 @@ export const randomBattleId = (seed: number): string => `${RANDOM_PREFIX}${seed}
 const W = 22;
 const H = 15;
 
-type Mission = 'capture' | 'protect' | 'rearguard' | 'raid';
+type Mission = 'capture' | 'protect' | 'rearguard' | 'raid' | 'twin' | 'escort' | 'breakout' | 'meeting';
 
 /** Small, fast and repeatable. */
 function makeRng(seed: number) {
@@ -292,7 +292,12 @@ export function randomBattle(seed: number): Scenario {
   };
 
   const roll = r.next();
-  const mission: Mission = roll < 0.25 ? 'rearguard' : roll < 0.5 ? 'protect' : roll < 0.75 ? 'raid' : 'capture';
+  const MISSIONS: Mission[] = ['capture', 'protect', 'rearguard', 'raid', 'twin', 'escort', 'breakout', 'meeting'];
+  const mission: Mission = MISSIONS[Math.min(MISSIONS.length - 1, Math.floor(roll * MISSIONS.length))];
+  // the first five share one way of placing the armies; the last three each have their own
+  const classic = mission !== 'escort' && mission !== 'breakout' && mission !== 'meeting';
+  // the town, and for 'twin' a hill beside it, must be held
+  const holding = mission === 'capture' || mission === 'twin';
   const attacker: Side = r.chance(0.5) ? 'union' : 'confederate';
   const defender: Side = attacker === 'union' ? 'confederate' : 'union';
   const defenderEast = r.chance(0.5);
@@ -305,7 +310,20 @@ export function randomBattle(seed: number): Scenario {
   const snow = (month === 11 || month <= 1) && r.chance(0.5);
 
   // the objective sits in the town
-  if (mission === 'capture') grid[centre.y][centre.x] = '*';
+  if (holding) grid[centre.y][centre.x] = '*';
+  // a hill a few tiles toward the enemy, for 'twin'
+  const towardEnemy = defenderEast ? -1 : 1;
+  const hillAt = () => ({ x: centre.x + towardEnemy * r.int(3, 5), y: Math.max(1, Math.min(H - 2, centre.y + r.pick([-1, 1]) * r.int(2, 4))) });
+  // on open ground, not in a house, a stream or on a bridge or the railway
+  let hill = hillAt();
+  for (let i = 0; i < 40 && !'.fh'.includes(grid[hill.y][hill.x]); i++) hill = hillAt();
+  const hillName = `${surname()}'s Hill`;
+  if (mission === 'twin') {
+    blob(r, grid, 'h', hill.x, hill.y, 5);
+    if ('.fh'.includes(grid[hill.y][hill.x])) grid[hill.y][hill.x] = 'h';
+    ground.labels.push({ text: hillName, x: hill.x, y: hill.y - 0.6, area: [[hill.x, hill.y, hill.x, hill.y]] });
+  }
+  const held = mission === 'twin' ? `${townName} and ${hillName}` : townName;
   // or, for a rear guard, at the crossing the attackers reach first: on their side of the town if there is one
   const attackEdge = defenderEast ? 0 : W - 1;
   const between = ground.crossings.filter((c) => (c.x - attackEdge) * (c.x - centre.x) < 0);
@@ -340,7 +358,9 @@ export function randomBattle(seed: number): Scenario {
 
   // the defenders, around the town; guns on a hill nearby if there is one
   const hold: AIOrder = { kind: 'defend', x: centre.x, y: centre.y, radius: 3 };
-  if (mission === 'rearguard') {
+  if (!classic) {
+    // placed below
+  } else if (mission === 'rearguard') {
     // a small rear guard at the crossing, mostly on the near bank
     const guard: AIOrder = { kind: 'defend', x: cross.x, y: cross.y, radius: 2 };
     const xs: [number, number] = [Math.max(0, cross.x - 4), Math.min(W - 1, cross.x + 4)];
@@ -352,9 +372,14 @@ export function randomBattle(seed: number): Scenario {
       if (spec) spec.hp = r.int(8, 10) * 10;
     }
   } else {
-    for (const type of armyTypes(r, r.int(7, 9), false)) {
-      const near = { x: centre.x + r.int(-3, 3) + (defenderEast ? -1 : 1), y: centre.y + r.int(-4, 4) };
-      add(defender, type, near, defendXs, type === 'artillery' ? { kind: 'hold', radius: 1 } : hold, units);
+    const onHill: AIOrder = { kind: 'defend', x: hill.x, y: hill.y, radius: 2 };
+    for (const [i, type] of armyTypes(r, r.int(7, 9), false).entries()) {
+      // for 'twin', every other regiment holds the hill
+      const atHill = mission === 'twin' && i % 2 === 1;
+      const base = atHill ? hill : centre;
+      const near = { x: base.x + r.int(-2, 2) + (defenderEast ? -1 : 1), y: base.y + r.int(-3, 3) };
+      const xs: [number, number] = atHill ? [Math.max(0, hill.x - 3), Math.min(W - 1, hill.x + 3)] : defendXs;
+      add(defender, type, near, xs, type === 'artillery' ? { kind: 'hold', radius: 1 } : atHill ? onHill : hold, units);
     }
   }
   // the civilians, in and behind the town
@@ -393,8 +418,74 @@ export function randomBattle(seed: number): Scenario {
   // the attackers, along their edge, and more on the way
   const edgeX = defenderEast ? 1 : W - 2;
   const attackTypes = mission === 'raid' ? raiderTypes(r, r.int(7, 9)) : armyTypes(r, r.int(8, 10), true);
-  for (const type of attackTypes) add(attacker, type, { x: edgeX, y: r.int(1, H - 2) }, attackXs, { kind: 'attack' }, units);
-  const waves = mission === 'rearguard' || mission === 'raid' ? 1 : r.int(1, 2);
+  if (classic) for (const type of attackTypes) add(attacker, type, { x: edgeX, y: r.int(1, H - 2) }, attackXs, { kind: 'attack' }, units);
+
+  // ---- escort, breakout and meeting engagement ----
+  // the side that must get away, and the column it leaves by
+  const outX = defenderEast ? 0 : W - 1;
+  const backX = defenderEast ? W - 1 : 0;
+  const crossroads = (() => {
+    const mid: Point[] = [];
+    for (let y = 2; y < H - 2; y++) for (let x = 8; x <= 13; x++) if (grid[y][x] === '=') mid.push({ x, y });
+    mid.sort((a, b) => Math.abs(a.x - 10.5) + Math.abs(a.y - 7) - (Math.abs(b.x - 10.5) + Math.abs(b.y - 7)));
+    return mid[0] ?? { x: 10, y: 7 };
+  })();
+  const crossroadsName = `${surname()}'s Crossroads`;
+  const leaveOrder: AIOrder = { kind: 'exit' };
+  if (mission === 'escort') {
+    // families and their escort start at the defender's back edge and must cross to the far one
+    const xs: [number, number] = defenderEast ? [W - 4, W - 1] : [0, 3];
+    // the escort goes ahead of the families and clears the road
+    for (const type of armyTypes(r, r.int(6, 7), false)) add(defender, type, { x: backX, y: r.int(2, H - 3) }, xs, { kind: 'attack' }, units);
+    for (const fam of r.shuffle([...SURNAMES]).slice(0, 4)) {
+      const spec = add(defender, 'civilian', { x: backX, y: r.int(4, H - 5) }, xs, leaveOrder, units);
+      if (spec) {
+        spec.name = `The ${fam} family`;
+        spec.leader = `${r.pick(['Mrs.', 'Mr.', 'Widow'])} ${fam}`;
+        spec.hp = 100;
+        civilians.push(spec);
+      }
+    }
+    // the enemy is spread across the middle of the field, watching the roads; only the horsemen go looking
+    for (const type of armyTypes(r, r.int(5, 6), true)) {
+      const at = { x: r.int(8, 13), y: r.int(1, H - 2) };
+      add(attacker, type, at, [7, 14], type === 'cavalry' ? { kind: 'attack' } : { kind: 'defend', x: at.x, y: at.y, radius: 1 }, units);
+    }
+  } else if (mission === 'breakout') {
+    // a force cut off in the middle of the field must get out by the defender's back edge
+    const pocket = { x: defenderEast ? r.int(12, 14) : r.int(7, 9), y: r.int(5, 9) };
+    for (const type of armyTypes(r, r.int(7, 8), false)) add(defender, type, pocket, [pocket.x - 3, pocket.x + 3], leaveOrder, units);
+    // a line across the way out, and the rest closing in from the other side
+    const lineX = defenderEast ? r.int(5, 7) : r.int(14, 16);
+    const chaseX = defenderEast ? W - 2 : 1;
+    for (const [i, type] of armyTypes(r, r.int(10, 11), true).entries()) {
+      const blocking = i < 7;
+      const at = blocking ? { x: lineX, y: Math.round(1 + ((H - 3) * i) / 6) } : { x: chaseX, y: r.int(1, H - 2) };
+      const xs: [number, number] = blocking ? [lineX - 1, lineX + 1] : [Math.max(0, chaseX - 3), Math.min(W - 1, chaseX + 3)];
+      add(attacker, type, at, xs, blocking ? { kind: 'defend', x: at.x, y: at.y, radius: 2 } : { kind: 'attack' }, units);
+    }
+  } else if (mission === 'meeting') {
+    // both armies come on from their own edges, racing for the crossroads in the middle
+    grid[crossroads.y][crossroads.x] = '*';
+    const race: AIOrder = { kind: 'defend', x: crossroads.x, y: crossroads.y, radius: 2 };
+    const backXs: [number, number] = defenderEast ? [W - 4, W - 1] : [0, 3];
+    for (const type of armyTypes(r, r.int(6, 7), true)) add(attacker, type, { x: edgeX, y: r.int(1, H - 2) }, attackXs, type === 'infantry' ? race : { kind: 'attack' }, units);
+    for (const type of armyTypes(r, r.int(6, 7), true)) add(defender, type, { x: backX, y: r.int(1, H - 2) }, backXs, type === 'infantry' ? race : { kind: 'attack' }, units);
+    // and more of each on the road behind
+    for (const side of [attacker, defender]) {
+      const list: UnitSpec[] = [];
+      const wave = new Set<string>();
+      const fromX = side === attacker ? (defenderEast ? 0 : W - 1) : backX;
+      for (const type of armyTypes(r, 3, true).slice(0, 3)) {
+        const p = spot(grid, wave, fromX, r.int(1, H - 2), type, side === attacker ? attackXs : backXs);
+        if (!p) continue;
+        list.push({ id: `${side === 'union' ? 'u' : 'c'}_r${++serial}`, side, type, name: unitName(r, side, type, usedNames, surname), leader: `${rankOf(r, type)} ${r.pick(FIRST)} ${surname()}`, x: p.x, y: p.y, order: race });
+      }
+      const fromEast = side === attacker ? !defenderEast : defenderEast;
+      if (list.length) reinforcements.push({ turn: r.int(3, 4), side, from: fromEast ? 'east' : 'west', units: list });
+    }
+  }
+  const waves = !classic ? 0 : mission === 'rearguard' || mission === 'raid' ? 1 : r.int(1, 2);
   for (let w = 0; w < waves; w++) {
     const list: UnitSpec[] = [];
     const wave = new Set<string>();
@@ -415,10 +506,9 @@ export function randomBattle(seed: number): Scenario {
     if (list.length) reinforcements.push({ turn: 3 + w * 3 + r.int(0, 1), side: attacker, from: defenderEast ? 'west' : 'east', units: list });
   }
   // and sometimes help for the defenders, late; never for a rear guard
-  if (mission !== 'rearguard' && r.chance(0.5)) {
+  if (classic && mission !== 'rearguard' && r.chance(0.5)) {
     const list: UnitSpec[] = [];
     const wave = new Set<string>();
-    const backX = defenderEast ? W - 1 : 0;
     for (const type of ['infantry', r.pick(['infantry', 'cavalry', 'artillery'] as UnitType[])] as UnitType[]) {
       const p = spot(grid, wave, backX, centre.y + r.int(-3, 3), type, defendXs);
       if (!p) continue;
@@ -468,14 +558,17 @@ export function randomBattle(seed: number): Scenario {
   };
   if (civilians[0]) civilians[0].leader = townsfolk.name;
   const narrator: Character = { id: 'narrator', name: `${MONTHS[month]} ${year}`, title: '', side: 'neutral' };
-  const characters = [att, def, narrator, ...(mission === 'protect' ? [townsfolk] : [])];
+  const characters = [att, def, narrator, ...(mission === 'protect' || mission === 'escort' ? [townsfolk] : [])];
 
-  const turnLimit = mission === 'protect' ? r.int(10, 12) : mission === 'rearguard' || mission === 'raid' ? r.int(8, 10) : r.int(12, 14);
+  const turnLimit =
+    mission === 'protect' ? r.int(10, 12) : mission === 'rearguard' || mission === 'raid' ? r.int(8, 10) : mission === 'escort' ? r.int(12, 13) : mission === 'breakout' || mission === 'meeting' ? r.int(10, 12) : r.int(12, 14);
   const lose = mission === 'raid' ? 3 : Math.ceil(civilians.length / 2);
   const ground1 = ground.streamName ? ` beside ${ground.streamName}` : '';
   const what =
-    mission === 'capture'
-      ? `${sideName(attacker)} troops are marching on ${townName}${ground1}. Its ${sideName(defender)} defenders must hold the town until night.`
+    holding
+      ? mission === 'twin'
+        ? `${sideName(attacker)} troops are marching on ${townName}${ground1}. Its ${sideName(defender)} defenders must hold both the town and ${hillName} until night.`
+        : `${sideName(attacker)} troops are marching on ${townName}${ground1}. Its ${sideName(defender)} defenders must hold the town until night.`
       : mission === 'raid'
         ? `${sideName(attacker)} cavalry are riding hard for the ${sideName(defender)} wagon train at ${townName}. The escort must keep the wagons safe until night.`
       : mission === 'rearguard'
@@ -495,11 +588,15 @@ export function randomBattle(seed: number): Scenario {
           { speaker: def.id, text: `The whole army is on the road behind us. We hold the ${crossKind} until turn ${turnLimit}, whatever it costs.`, places: [crossName] },
           { speaker: att.id, text: `They are beaten and running. Take that ${crossKind} and we bag the lot of them.`, places: [crossName] },
         ]
-      : mission === 'capture'
+      : holding
       ? [
           { speaker: 'narrator', text: what, places: [townName] },
-          { speaker: att.id, text: `${townName} is the key to this whole country. I want it by sundown.`, places: [townName] },
-          { speaker: def.id, text: 'Then he will have to take it from us. Every man to the walls.', places: [townName] },
+          mission === 'twin'
+            ? { speaker: att.id, text: `Whoever holds ${hillName} holds ${townName}. Take either one and the day is ours.`, places: [hillName, townName] }
+            : { speaker: att.id, text: `${townName} is the key to this whole country. I want it by sundown.`, places: [townName] },
+          mission === 'twin'
+            ? { speaker: def.id, text: 'We cannot give up the hill or the town. Split the brigade, and hold both.', places: [hillName, townName] }
+            : { speaker: def.id, text: 'Then he will have to take it from us. Every man to the walls.', places: [townName] },
         ]
       : [
           { speaker: 'narrator', text: what, places: [townName] },
@@ -519,8 +616,8 @@ export function randomBattle(seed: number): Scenario {
           ? [{ speaker: def.id, text: `${wagons.length - 0} wagons rolled out this morning. Keep them rolling, ${turnLimit - half + 1} turns to dark!`, to: '' }]
           : mission === 'rearguard'
           ? [{ speaker: def.id, text: `The wagons are halfway clear. Hold on, boys, just ${turnLimit - half + 1} turns more!`, to: '' }]
-          : mission === 'capture'
-          ? [{ speaker: 'narrator', text: `Noon. ${townName} still holds, and the attack has ${turnLimit - half + 1} turns left.` }]
+          : holding
+          ? [{ speaker: 'narrator', text: `Noon. ${held} still ${mission === 'twin' ? 'hold' : 'holds'}, and the attack has ${turnLimit - half + 1} turns left.` }]
           : [{ speaker: townsfolk.id, text: 'Is it nearly over? The little ones cannot walk much further.', to: def.id }],
     },
   ];
@@ -536,30 +633,32 @@ export function randomBattle(seed: number): Scenario {
   const leads = (g: Character) =>
     g.bonus ? `Your general is ${g.name}. ★ ${g.bonus.name}: ${BONUS_EFFECT[g.bonus.kind]} for the units he leads, while they are on the field.` : `Your general is ${g.name}.`;
   const goal =
-    mission === 'raid' ? `Keep the wagons safe for ${turnLimit} turns` : mission === 'capture' ? `Hold ${townName} (the star) for ${turnLimit} turns` : mission === 'rearguard' ? `Hold the ${crossName} (the star) for ${turnLimit} turns` : `Keep the civilians safe for ${turnLimit} turns`;
+    mission === 'raid' ? `Keep the wagons safe for ${turnLimit} turns` : holding ? `Hold ${held} (${mission === 'twin' ? 'both stars' : 'the star'}) for ${turnLimit} turns` : mission === 'rearguard' ? `Hold the ${crossName} (the star) for ${turnLimit} turns` : `Keep the civilians safe for ${turnLimit} turns`;
   const briefing: Scenario['briefing'] = {
     [defender]: [
       mission === 'raid'
         ? `You are guarding ${wagons.length} supply wagons near ${townName}. ${sideName(attacker)} cavalry are coming from the ${defenderEast ? 'west' : 'east'}. The wagons cannot fight: keep them moving, away from the riders, with your men in between.`
         : mission === 'rearguard'
         ? `Your army is retreating, and you have only a few regiments to cover it. Hold the ${crossName} against everything the ${sideName(attacker)} army sends. No help is coming.`
-        : mission === 'capture'
-        ? `You hold ${townName}. A ${sideName(attacker)} force is coming from the ${defenderEast ? 'west' : 'east'}, and more will follow.`
+        : holding
+        ? `You hold ${held}. A ${sideName(attacker)} force is coming from the ${defenderEast ? 'west' : 'east'}, and more will follow.${mission === 'twin' ? ' Losing either one loses the battle.' : ''}`
         : `You hold ${townName}, and ${civilians.length} families are caught in it with their wagons. They cannot fight. Move them away from the enemy, and keep your men between.`,
       leads(def),
       `VICTORY: ${goal}, or break the ${sideName(attacker)} army.`,
-      mission === 'raid' ? `DEFEAT: ${lose} of the wagons are taken, or your escort is broken.` : mission === 'rearguard' ? `DEFEAT: Lose the ${crossName}, or let your rear guard be broken.` : mission === 'capture' ? `DEFEAT: Lose ${townName}, or let your army be broken.` : `DEFEAT: ${lose} of the families are scattered, or your army is broken.`,
+      mission === 'raid' ? `DEFEAT: ${lose} of the wagons are taken, or your escort is broken.` : mission === 'rearguard' ? `DEFEAT: Lose the ${crossName}, or let your rear guard be broken.` : holding ? `DEFEAT: Lose ${mission === 'twin' ? `${townName} or ${hillName}` : townName}, or let your army be broken.` : `DEFEAT: ${lose} of the families are scattered, or your army is broken.`,
     ],
     [attacker]: [
       mission === 'raid'
         ? `The enemy's wagons are near ${townName}, with only a small escort. Your horsemen are fast: get round the guards, and take the wagons before night.`
         : mission === 'rearguard'
         ? `The enemy is beaten and running. Only a thin rear guard holds the ${crossName}. Take it with infantry before night and cut off their retreat.`
-        : mission === 'capture'
-        ? `${townName} lies ahead. Take it with infantry before night. More of your men are on the way.`
+        : holding
+        ? mission === 'twin'
+          ? `${townName} and ${hillName} lie ahead. Take either one with infantry before night. More of your men are on the way.`
+          : `${townName} lies ahead. Take it with infantry before night. More of your men are on the way.`
         : `The enemy is guarding ${civilians.length} families' wagons in ${townName}. Break through to them before night.`,
       leads(att),
-      mission === 'raid' ? `VICTORY: Take ${lose} of the ${wagons.length} wagons, or break the escort.` : mission === 'rearguard' ? `VICTORY: Capture the ${crossName} with infantry, or break the rear guard.` : mission === 'capture' ? `VICTORY: Capture ${townName} with infantry, or break the ${sideName(defender)} army.` : `VICTORY: Scatter ${lose} of the families, or break the ${sideName(defender)} army.`,
+      mission === 'raid' ? `VICTORY: Take ${lose} of the ${wagons.length} wagons, or break the escort.` : mission === 'rearguard' ? `VICTORY: Capture the ${crossName} with infantry, or break the rear guard.` : holding ? `VICTORY: Capture ${mission === 'twin' ? `${townName} or ${hillName}` : townName} with infantry, or break the ${sideName(defender)} army.` : `VICTORY: Scatter ${lose} of the families, or break the ${sideName(defender)} army.`,
       `DEFEAT: Fail within ${turnLimit} turns, or let your army be broken.`,
     ],
   } as Scenario['briefing'];
@@ -569,8 +668,8 @@ export function randomBattle(seed: number): Scenario {
         ? [{ speaker: def.id, text: 'The wagons got through. The army eats tomorrow, and it has cartridges to fight with.', to: '' }]
         : mission === 'rearguard'
         ? [{ speaker: def.id, text: 'The last wagon is across. Fall back, boys. You saved the army today.', to: '' }]
-        : mission === 'capture'
-        ? [{ speaker: def.id, text: `We held ${townName}. Tell the men they did well.`, to: '' }]
+        : holding
+        ? [{ speaker: def.id, text: `We held ${held}. Tell the men they did well.`, to: '' }]
         : [
             { speaker: townsfolk.id, text: 'We are all here. Thank God, we are all here.', to: def.id },
             { speaker: def.id, text: 'Get them on the road while it is dark.', to: '' },
@@ -580,12 +679,12 @@ export function randomBattle(seed: number): Scenario {
         ? [{ speaker: att.id, text: 'Burn what we cannot carry. They will go hungry for a week.', to: '' }]
         : mission === 'rearguard'
         ? [{ speaker: att.id, text: `The ${crossKind} is ours, and their wagons are stuck on the road. Round them up!`, to: '' }]
-        : mission === 'capture'
-        ? [{ speaker: att.id, text: `${townName} is ours. Dig in before they come back.`, to: '' }]
+        : holding
+        ? [{ speaker: att.id, text: mission === 'twin' ? 'We have broken their line. Dig in before they come back.' : `${townName} is ours. Dig in before they come back.`, to: '' }]
         : [{ speaker: 'narrator', text: `The roads out of ${townName} are full of overturned wagons. No one will forget this day.` }],
   } as Scenario['outro'];
 
-  return {
+  const battle: Scenario = {
     id: randomBattleId(seed),
     title: `Battle of ${townName}`,
     date: `${MONTHS[month]} ${year}`,
@@ -602,8 +701,11 @@ export function randomBattle(seed: number): Scenario {
     units,
     reinforcements,
     objectives:
-      mission === 'capture'
-        ? [{ id: 'r_town', name: townName, x: centre.x, y: centre.y, owner: defender, capturedBy: attacker }]
+      holding
+        ? [
+            { id: 'r_town', name: townName, x: centre.x, y: centre.y, owner: defender, capturedBy: attacker },
+            ...(mission === 'twin' ? [{ id: 'r_hill', name: hillName, x: hill.x, y: hill.y, owner: defender, capturedBy: attacker }] : []),
+          ]
         : mission === 'rearguard'
           ? [{ id: 'r_crossing', name: crossName.replace(/^./, (c) => c.toUpperCase()), x: cross.x, y: cross.y, owner: defender, capturedBy: attacker }]
           : [],
@@ -616,8 +718,99 @@ export function randomBattle(seed: number): Scenario {
     events,
     briefing,
     outro,
+    nightfall: mission === 'rearguard' ? `The rear guard held the ${crossKind} until night.` : holding ? `${held} held until night.` : undefined,
     protect: mission === 'protect' ? { side: defender, lose } : mission === 'raid' ? { side: defender, lose, wagons: true } : undefined,
   };
+  if (classic) return battle;
+
+  // ---- the story of an escort, a breakout or a meeting engagement ----
+  const A = sideName(attacker);
+  const D = sideName(defender);
+  const away = outX === 0 ? 'west' : 'east';
+  const tale = (what: string, opening: DialogLine[], dBrief: string[], aBrief: string[], dWin: DialogLine[], aWin: DialogLine[]) => {
+    battle.blurb = `${what} A random battle: the map, armies and people are all made up.`;
+    battle.events = [{ id: 'r_start', trigger: 'start', when: () => true, lines: [{ speaker: 'narrator', text: what }, ...opening] }];
+    battle.briefing = { [defender]: [dBrief[0], leads(def), ...dBrief.slice(1)], [attacker]: [aBrief[0], leads(att), ...aBrief.slice(1)] } as Scenario['briefing'];
+    battle.outro = { [defender]: dWin, [attacker]: aWin } as Scenario['outro'];
+    battle.objectives = [];
+    battle.protect = undefined;
+    battle.nightfall = undefined;
+  };
+  if (mission === 'escort') {
+    const need = Math.min(2, civilians.length);
+    tale(
+      `${civilians.length} families are fleeing ${townName} ahead of the ${A} army, with a ${D} escort. They must cross the field to the ${away} before night, and the enemy is waiting.`,
+      [
+        { speaker: townsfolk.id, text: 'We have everything we own on these wagons. Is the road clear?', to: def.id },
+        { speaker: def.id, text: `No, ma'am, but we will clear it. Stay close behind us and keep moving ${away}.`, to: townsfolk.id },
+        { speaker: att.id, text: 'Nothing gets across this field. Close the road.', to: '' },
+      ],
+      [
+        `Lead ${civilians.length} families across the field and off the ${away} edge (the light band). They cannot fight; keep your men between them and the enemy.`,
+        `VICTORY: ${need} of the families get away by the ${away} edge before night after turn ${turnLimit}.`,
+        `DEFEAT: Too many families are scattered, or night falls first.`,
+      ],
+      [
+        `${D} troops are trying to get ${civilians.length} families across the field to the ${away}. Stop them.`,
+        `VICTORY: Scatter enough of the families that ${need} cannot get away, or hold them until night after turn ${turnLimit}.`,
+        `DEFEAT: ${need} of the families get away.`,
+      ],
+      [{ speaker: townsfolk.id, text: 'We made it across. God bless you, every one of you.', to: def.id }],
+      [{ speaker: 'narrator', text: `The families of ${townName} never reached safety. Their wagons lay along the road for weeks.` }],
+    );
+    battle.exit = { side: defender, x: outX, need, civilians: true, what: 'The families' };
+    battle.firstSide = defender;
+    battle.turnLimitWinner = attacker;
+  } else if (mission === 'breakout') {
+    const own = units.filter((u) => u.side === defender).length;
+    const need = Math.ceil(own / 2);
+    tale(
+      `A ${D} force is cut off near ${townName}, with the ${A} army closing in. It must break out to the ${away} before the trap shuts.`,
+      [
+        { speaker: def.id, text: `We are surrounded on three sides. Our only road is ${away}, and they are on it too. We go through them.`, to: '' },
+        { speaker: att.id, text: 'We have them in the bag. Tie it shut.', to: '' },
+      ],
+      [
+        `Your ${own} regiments are surrounded. Fight through the enemy line and leave by the ${away} edge (the light band). Any unit that reaches it gets away.`,
+        `VICTORY: ${need} of your units get away by the ${away} edge before night after turn ${turnLimit}.`,
+        `DEFEAT: Night falls first, or your force is broken.`,
+      ],
+      [
+        `A ${D} force is trapped. Keep it from breaking out to the ${away}.`,
+        `VICTORY: Hold them until night after turn ${turnLimit}, or break them.`,
+        `DEFEAT: ${need} of their units get away.`,
+      ],
+      [{ speaker: def.id, text: 'We are out, and we brought the colors with us. They will not catch us now.', to: '' }],
+      [{ speaker: att.id, text: 'The trap held. Not one of them is going home.', to: '' }],
+    );
+    battle.exit = { side: defender, x: outX, need, what: `The ${D} regiments` };
+    battle.firstSide = defender;
+    battle.turnLimitWinner = attacker;
+  } else {
+    tale(
+      `Two armies are marching on the same road near ${townName}, and neither knows how close the other is. Whoever holds ${crossroadsName} at nightfall holds the country around it.`,
+      [
+        { speaker: att.id, text: `Get the infantry up to ${crossroadsName}, quick as they can march.`, to: '' },
+        { speaker: def.id, text: `Their dust is on the far road. Double time to ${crossroadsName}!`, to: '' },
+      ],
+      [
+        `The ${A} army is coming from the ${defenderEast ? 'west' : 'east'}. Race them to ${crossroadsName} (the star) in the middle of the field.`,
+        `VICTORY: Hold ${crossroadsName} at night after turn ${turnLimit}: stand on it, or have more strength within 2 tiles of it. Or break the enemy.`,
+        `DEFEAT: The enemy holds it at nightfall, or your army is broken.`,
+      ],
+      [
+        `The ${D} army is coming from the ${defenderEast ? 'east' : 'west'}. Race them to ${crossroadsName} (the star) in the middle of the field.`,
+        `VICTORY: Hold ${crossroadsName} at night after turn ${turnLimit}: stand on it, or have more strength within 2 tiles of it. Or break the enemy.`,
+        `DEFEAT: The enemy holds it at nightfall, or your army is broken.`,
+      ],
+      [{ speaker: def.id, text: `${crossroadsName} is ours. Every road in this county runs through our lines now.`, to: '' }],
+      [{ speaker: att.id, text: `${crossroadsName} is ours. Every road in this county runs through our lines now.`, to: '' }],
+    );
+    battle.contest = { x: crossroads.x, y: crossroads.y, name: crossroadsName };
+    battle.labels = [...battle.labels, { text: crossroadsName, x: crossroads.x, y: crossroads.y + 0.6, area: [[crossroads.x, crossroads.y, crossroads.x, crossroads.y]] }];
+    battle.routThreshold = { union: 0.35, confederate: 0.35 };
+  }
+  return battle;
 }
 
 /** Battles already made this session, so the same id is the same object. */

@@ -2,7 +2,7 @@
 // player UI, the AI and the headless simulator alike, so scripted events fire
 // the same way everywhere.
 
-import { attack, capture, fireEvents, getUnit, moveUnit, wait } from './rules';
+import { attack, capture, escape, fireEvents, getUnit, leavesMap, moveUnit, wait } from './rules';
 import type { ActionContext, AttackResult, GameState, Point, ScenarioEvent } from './types';
 
 export interface UnitAction {
@@ -18,6 +18,8 @@ export interface ActionOutcome {
   ok: boolean;
   attack?: AttackResult;
   captured?: boolean;
+  /** The unit left the map by the way off. */
+  escaped?: boolean;
   events: ScenarioEvent[];
 }
 
@@ -53,5 +55,10 @@ export function performAction(state: GameState, action: UnitAction): ActionOutco
   }
 
   if (!state.result) events.push(...fireEvents(state, 'afterAction', ctx));
+  const still = getUnit(state, unit.id);
+  if (still && !state.result && leavesMap(state, still)) {
+    escape(state, still);
+    outcome.escaped = true;
+  }
   return outcome;
 }

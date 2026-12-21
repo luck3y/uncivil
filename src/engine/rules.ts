@@ -70,6 +70,7 @@ export function createGame(scenario: Scenario, seed = Date.now(), extra: UnitSpe
     active: scenario.firstSide,
     fielded,
     firedEvents: new Set(),
+    escaped: [],
     result: null,
     rngState: seed >>> 0 || 1,
     nextUnitSerial: 1,
@@ -415,7 +416,8 @@ export function endTurn(state: GameState): TurnStartInfo {
       state.result = {
         winner: sc.turnLimitWinner,
         reason: 'turnLimit',
-        detail: sc.protect ? (sc.protect.wagons ? 'The wagons got through.' : 'The civilians are safe.') : `The day ends with the field in ${sc.turnLimitWinner === 'union' ? 'Union' : 'Confederate'} hands.`,
+        detail: sc.exit ? `Night fell before ${sc.exit.what.replace(/^The /, 'the ')} could get away.` : sc.nightfall ?? (sc.protect ? (sc.protect.wagons ? 'The wagons got through.' : 'The civilians are safe.') : `The day ends with the field in ${sc.turnLimitWinner === 'union' ? 'Union' : 'Confederate'} hands.`),
+        ...(sc.contest ? atNightfall(state) : {}),
       };
       return { arrived: [], events: [] };
     }
@@ -460,11 +462,47 @@ export function strength(state: GameState, side: Side): number {
   return state.units.filter((u) => u.side === side && fights(u)).reduce((s, u) => s + u.hp, 0);
 }
 
+/** Whose the contested place is: whoever stands on it, or failing that has more strength within 2 tiles of it. */
+export function contestHolder(state: GameState): Side | null {
+  const c = state.scenario.contest;
+  if (!c) return null;
+  const on = unitAt(state, c.x, c.y);
+  if (on && fights(on)) return on.side;
+  const near = (s: Side) => state.units.filter((u) => u.side === s && fights(u) && manhattan(u, c) <= 2).reduce((n, u) => n + u.hp, 0);
+  const u = near('union');
+  const k = near('confederate');
+  return u > k ? 'union' : k > u ? 'confederate' : null;
+}
+
+/** The result at nightfall in a battle for a contested place. */
+function atNightfall(state: GameState): { winner: Side; detail: string } {
+  const c = state.scenario.contest!;
+  const holder = contestHolder(state);
+  const winner = holder ?? state.scenario.turnLimitWinner;
+  return { winner, detail: holder ? `${c.name} is in ${holder === 'union' ? 'Union' : 'Confederate'} hands at nightfall.` : `Neither side holds ${c.name} at nightfall.` };
+}
+
+/** Whether a unit standing where it is leaves the map now. */
+export function leavesMap(state: GameState, u: Unit): boolean {
+  const e = state.scenario.exit;
+  return !!e && u.side === e.side && u.x === e.x && (!e.civilians || !fights(u));
+}
+
+/** Takes a unit off the map by the way off, counting it as got away. */
+export function escape(state: GameState, u: Unit): void {
+  state.units = state.units.filter((v) => v !== u);
+  state.escaped.push(u.id);
+  // what has got away no longer counts toward the army left on the field, for or against it
+  if (fights(u)) state.fielded[u.side] = Math.max(0, state.fielded[u.side] - u.hp);
+  state.log.push(`${u.name} gets away.`);
+  checkVictory(state);
+}
+
 /** How many of a side's civilians or wagons have been scattered or taken. */
 export function scattered(state: GameState, side: Side): number {
   const sc = state.scenario;
   const all = [...sc.units, ...sc.reinforcements.filter((r) => r.turn <= state.turn).flatMap((r) => r.units)].filter((u) => u.side === side && !fights(u));
-  return all.filter((u) => !state.units.some((v) => v.id === u.id)).length;
+  return all.filter((u) => !state.units.some((v) => v.id === u.id) && !state.escaped.includes(u.id)).length;
 }
 
 export function pendingReinforcements(state: GameState, side: Side): boolean {
@@ -543,6 +581,18 @@ export function checkVictory(state: GameState): void {
   for (const o of state.objectives) {
     if (o.owner === o.capturedBy && o.owner !== sc.objectives.find((q) => q.id === o.id)?.owner) {
       state.result = { winner: o.owner, reason: 'objective', detail: `${o.name} has fallen.` };
+      return;
+    }
+  }
+  if (sc.exit) {
+    const { side, need } = sc.exit;
+    if (state.escaped.length >= need) {
+      state.result = { winner: side, reason: 'objective', detail: `${sc.exit.what} got away.` };
+      return;
+    }
+    // civilians: lost once too few are left to make it
+    if (sc.exit.civilians && state.escaped.length + state.units.filter((u) => u.side === side && !fights(u)).length < need && !pendingReinforcements(state, side)) {
+      state.result = { winner: otherSide(side), reason: 'objective', detail: `Too many of ${sc.exit.what.replace(/^The /, 'the ')} were scattered.` };
       return;
     }
   }

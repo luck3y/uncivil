@@ -22,6 +22,7 @@ import {
   fights,
   reachableTiles,
   scattered,
+  contestHolder,
   strength,
   targetsFrom,
   terrainAt,
@@ -76,7 +77,7 @@ export interface SavedBattle {
   mode: PlayMode;
   campaign: boolean;
   annihilation: boolean;
-  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log'> & { firedEvents: string[] };
+  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log'> & { firedEvents: string[]; escaped?: string[] };
   notesSeen: string[];
 }
 
@@ -255,6 +256,7 @@ export class BattleScene extends Phaser.Scene {
     this.input.mouse?.disableContextMenu();
 
     drawTerrain(this, this.state);
+    this.drawWayOff();
     this.drawLabels();
     this.flags = this.add.graphics();
     this.overlay = this.add.graphics();
@@ -358,7 +360,7 @@ export class BattleScene extends Phaser.Scene {
         mode: this.playMode,
         campaign: this.campaign,
         annihilation: this.annihilation,
-        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, firedEvents: [...s.firedEvents] },
+        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, firedEvents: [...s.firedEvents], escaped: [...s.escaped] },
         notesSeen: [...this.notesSeen],
       }),
     );
@@ -377,6 +379,7 @@ export class BattleScene extends Phaser.Scene {
       nextUnitSerial: s.nextUnitSerial,
       log: [...s.log, 'Battle loaded from a save file.'],
       firedEvents: new Set(s.firedEvents),
+      escaped: [...(s.escaped ?? [])],
     });
     this.notesSeen = new Set(saved.notesSeen);
   }
@@ -623,6 +626,22 @@ export class BattleScene extends Phaser.Scene {
     this.clearHistory();
   }
 
+  /** The edge a side must leave the map by, marked with a light band and arrows. */
+  private drawWayOff() {
+    const e = this.state.scenario.exit;
+    if (!e) return;
+    const g = this.add.graphics();
+    const x0 = MAP_X + e.x * TILE;
+    g.fillStyle(0xf2d98c, 0.22).fillRect(x0, MAP_Y, TILE, this.state.scenario.height * TILE);
+    const dir = e.x === 0 ? -1 : 1;
+    g.fillStyle(0xf2d98c, 0.85);
+    for (let y = 1; y < this.state.scenario.height; y += 3) {
+      const cx = x0 + TILE / 2;
+      const cy = MAP_Y + y * TILE + TILE / 2;
+      g.fillTriangle(cx + dir * 12, cy, cx - dir * 6, cy - 10, cx - dir * 6, cy + 10);
+    }
+  }
+
   /** Animate and apply one unit action. */
   private async execute(action: UnitAction, animateMove: boolean) {
     const unit = getUnit(this.state, action.unitId);
@@ -648,6 +667,7 @@ export class BattleScene extends Phaser.Scene {
       sfx.play((s, t) => (outcome.captured ? s.captured(t) : s.capturing(t)));
       this.popText(centerX(attacker.x), centerY(attacker.y) - 10, outcome.captured ? 'Captured!' : 'Capturing…', '#f2d98c');
     }
+    if (outcome.escaped) this.popText(centerX(attacker.x), centerY(attacker.y) - 10, 'Got away!', '#f2d98c');
     this.rebuildUnits();
     this.refreshPanel();
     await this.playEvents(outcome.events);
@@ -1433,6 +1453,13 @@ export class BattleScene extends Phaser.Scene {
       this.objText.setText(
         `Objective, until night after turn ${sc.turnLimit}\n★ ${SIDE_COLORS[side].name} ${sc.protect.wagons ? 'wagons' : 'civilians'}: ${left} of ${left + gone} safe\n★ ${SIDE_COLORS[side].name} lose if ${lose} are ${sc.protect.wagons ? 'taken' : 'scattered'}`,
       );
+    } else if (sc.exit) {
+      const { side, need, what } = sc.exit;
+      const edge = sc.exit.x === 0 ? 'west' : 'east';
+      this.objText.setText(`Objective, before night after turn ${sc.turnLimit}\n★ ${what}: ${this.state.escaped.length} of ${need} got away\n★ ${SIDE_COLORS[side].name} units leave by the ${edge} edge`);
+    } else if (sc.contest) {
+      const h = contestHolder(this.state);
+      this.objText.setText(`Objective, at night after turn ${sc.turnLimit}\n★ ${sc.contest.name}: ${h ? `${SIDE_COLORS[h].name} hold it` : 'nobody holds it'}\n★ Whoever holds it at night wins`);
     } else if (!sc.objectives.length && !sc.tutorial) this.objText.setText(`Objective, until night after turn ${sc.turnLimit}\n★ Break the enemy army`);
     else this.objText.setText(heading);
     this.objRows.forEach((row, i) => {

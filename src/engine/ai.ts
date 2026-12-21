@@ -80,6 +80,8 @@ function enemiesOf(state: GameState, side: Side): Unit[] {
 function goalsFor(state: GameState, u: Unit, order: AIOrder): Point[] {
   if (order.kind === 'hold') return [u.home];
   if (order.kind === 'defend') return [{ x: order.x, y: order.y }];
+  const exit = state.scenario.exit;
+  if (order.kind === 'exit' && exit) return Array.from({ length: state.scenario.height }, (_, y) => ({ x: exit.x, y }));
   // Attack: go for capturable objectives if this side can win by capture,
   // otherwise toward the enemy army.
   const objs = state.objectives.filter((o) => o.capturedBy === u.side && o.owner !== u.side);
@@ -122,7 +124,7 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
   const reach = reachableTiles(state, u);
 
   const anchor: Point | null = order.kind === 'hold' ? u.home : order.kind === 'defend' ? { x: order.x, y: order.y } : null;
-  const radius = order.kind === 'attack' ? 0 : order.radius;
+  const radius = 'radius' in order ? order.radius : 0;
   const enemies = enemiesOf(state, u.side);
   const engaged = anchor ? enemies.some((e) => manhattan(e, anchor) <= radius + 2) : true;
 
@@ -142,7 +144,8 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
       if (order.kind === 'defend') pos += ((field.get(key(u.x, u.y)) ?? 99) - (field.get(key(tile.x, tile.y)) ?? 99)) * 0.8;
     } else {
       const d = field.get(key(tile.x, tile.y)) ?? 99;
-      pos += (here - d) * 1.5;
+      // the way off counts for far more than a fight
+      pos += (here - d) * (order.kind === 'exit' ? (fights(u) ? 4 : 2.5) : 1.5);
     }
 
     if (stats.maxRange > 1) {
@@ -188,7 +191,9 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
       // Prefer finishing off weakened units and hitting guns.
       if (UNIT_STATS[t.type].guns) s += 1.5;
       // civilians the other side must protect are what this battle is about
-      if (!fights(t) && state.scenario.protect?.side === t.side) s += 12;
+      if (!fights(t) && (state.scenario.protect?.side === t.side || (state.scenario.exit?.civilians && state.scenario.exit.side === t.side))) s += 12;
+      // and so is anyone trying to get away
+      if (state.scenario.exit && !state.scenario.exit.civilians && state.scenario.exit.side === t.side) s += 4;
       // Anyone capturing one of our objectives must be driven off.
       const tObj = objectiveAt(state, t.x, t.y);
       if (tObj && tObj.owner === u.side && tObj.capturedBy === t.side) s += 12;

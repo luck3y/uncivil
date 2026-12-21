@@ -33,7 +33,8 @@ export interface Point {
 export type AIOrder =
   | { kind: 'attack' } // push toward the side's goal, fight whatever is in the way
   | { kind: 'hold'; radius: number; untilTurn?: number } // stay near home, strike anything that comes close
-  | { kind: 'defend'; x: number; y: number; radius: number; untilTurn?: number }; // march to a point, then hold it
+  | { kind: 'defend'; x: number; y: number; radius: number; untilTurn?: number } // march to a point, then hold it
+  | { kind: 'exit' }; // make for the side's way off the map (Scenario.exit)
 // After `untilTurn`, hold/defend units switch to attacking.
 
 export interface Unit {
@@ -209,6 +210,15 @@ export interface Scenario {
    * civilian units have been scattered.
    */
   protect?: { side: Side; lose: number; /** supply wagons rather than families */ wagons?: boolean };
+  /** What the result says when night falls with the objectives still held, if not the usual words. */
+  nightfall?: string;
+  /**
+   * A way off the map: `side` wins once `need` of its units have left by column `x`. With `civilians`, only
+   * civilians and wagons count, and they lose once too few are left to make it.
+   */
+  exit?: { side: Side; x: number; need: number; civilians?: boolean; what: string };
+  /** A place both sides want: at nightfall it goes to whoever holds it, and so does the battle. */
+  contest?: { x: number; y: number; name: string };
 }
 
 export interface TutorialStep {
@@ -256,6 +266,8 @@ export interface GameState {
   result: GameResult | null;
   rngState: number;
   nextUnitSerial: number;
+  /** Ids of units that have left the map by its way off (Scenario.exit). */
+  escaped: string[];
   /** The side the computer plays against a human, for the difficulty setting; unset when there is no such side. */
   computer?: Side;
   log: string[];

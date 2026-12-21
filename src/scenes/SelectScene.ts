@@ -86,7 +86,14 @@ export class SelectScene extends Phaser.Scene {
     const x = 424;
     // the real map, small
     const k = 0.44;
-    layer.add(drawTerrain(this, createGame(battle)).setScale(k).setPosition(x - MAP_X * k, 104 - MAP_Y * k));
+    const game = createGame(battle);
+    layer.add(drawTerrain(this, game).setScale(k).setPosition(x - MAP_X * k, 104 - MAP_Y * k));
+    // a star for any objective the map itself does not show, such as a bridge
+    for (const o of battle.objectives) {
+      if (game.terrain[o.y]?.[o.x] === 'objective') continue;
+      const star = this.add.text(x + (o.x + 0.5) * TILE * k, 104 + (o.y + 0.5) * TILE * k, '★', { ...lettering(22, 'bold'), color: '#f2d04b' });
+      layer.add(star.setOrigin(0.5).setStroke('#2b2419', 4));
+    }
     const tx = x + battle.width * TILE * k + 22;
     const tw = 1226 - tx;
     const title = this.add.text(tx, 102, battle.title, { ...lettering(28, 'bold'), color: INK });
