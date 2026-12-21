@@ -69,7 +69,7 @@ export const ANTIETAM: Scenario = {
   firstSide: 'union',
   turnLimit: 16,
   turnLimitWinner: 'confederate',
-  routThreshold: { union: 0.23, confederate: 0.12 },
+  routThreshold: { union: 0.15, confederate: 0.12 },
   objectives: [{ id: 'sharpsburg', name: 'Sharpsburg', x: 7, y: 10, owner: 'confederate', capturedBy: 'union' }],
 
   units: [
@@ -188,14 +188,14 @@ export const ANTIETAM: Scenario = {
       'You outnumber him, but your corps come up one after another. The Twelfth Corps arrives on turns 2 and 3, the Second on turns 3 and 5.',
       "The sunken road is a ready-made trench. Use your guns, or go around the end.",
       'VICTORY: Capture Sharpsburg with infantry (capturing takes two or more turns), or break the Confederate army (reduce it below 12% strength).',
-      'DEFEAT: Fail to win within 16 turns, or fall below 23% strength.',
+      'DEFEAT: Fail to win within 16 turns, or fall below 15% strength.',
       "Burnside can cross at the lower bridge or at Snavely's Ford. Hurry: A. P. Hill is marching from Harpers Ferry.",
     ],
     confederate: [
       "You command Lee's army. You are outnumbered, with a river at your back.",
       'The enemy will come from the north first, then the center, then the south. Move your men to meet each blow.',
       'The West Woods and the sunken road are strong positions. Do not leave them without a reason.',
-      'VICTORY: Hold Sharpsburg for 16 turns, or break the Union army (reduce it below 23% strength).',
+      'VICTORY: Hold Sharpsburg for 16 turns, or break the Union army (reduce it below 15% strength).',
       'DEFEAT: Lose Sharpsburg, or fall below 12% strength.',
       "McLaws's men arrive on turn 4, R. H. Anderson's on turn 6, and A. P. Hill's division from Harpers Ferry on turn 10.",
     ],
