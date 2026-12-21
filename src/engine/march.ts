@@ -1,10 +1,10 @@
 // Marching orders: a player's unit told to go somewhere too far to reach in one turn. It goes as far as it can
 // now, and at the end of each later turn of its side it marches on by itself, until it gets there, the way is
-// blocked, or the player gives it other orders.
+// blocked, the enemy comes near, or the player gives it other orders.
 
 import { moveOf } from './bonus';
 import { TERRAIN } from './data';
-import { key, neighbors, reachableTiles, terrainAt, unitAt } from './rules';
+import { fights, key, manhattan, neighbors, reachableTiles, terrainAt, unitAt } from './rules';
 import type { GameState, Point, Unit } from './types';
 
 /**
@@ -42,6 +42,14 @@ export function marchPath(state: GameState, unit: Unit, to: Point): Point[] | nu
   return path;
 }
 
+/** How near, in tiles, an enemy soldier may come before a marching unit halts. */
+export const CONTACT = 3;
+
+/** An enemy soldier within CONTACT tiles of `p`, if any: one close enough to halt a march. */
+export function enemyNear(state: GameState, unit: Unit, p: Point): Unit | undefined {
+  return state.units.find((e) => e.side !== unit.side && fights(e) && manhattan(e, p) <= CONTACT);
+}
+
 /** Whether the unit may end a move on this tile: empty, or where it already stands. */
 const canStop = (state: GameState, unit: Unit, p: Point) => {
   const occupant = unitAt(state, p.x, p.y);
@@ -50,13 +58,16 @@ const canStop = (state: GameState, unit: Unit, p: Point) => {
 
 /**
  * Where along `path` the unit stops this turn: the furthest tile on it that it can reach now and stop on, or its
- * own tile if it can't make any headway. `reach` is the unit's reachable tiles this turn.
+ * own tile if it can't make any headway. `reach` is the unit's reachable tiles this turn. A `wary` march stops
+ * at the first tile it can stop on within sight of the enemy, rather than walk on past him.
  */
-export function marchStop(state: GameState, unit: Unit, path: Point[], reach = reachableTiles(state, unit)): Point {
+export function marchStop(state: GameState, unit: Unit, path: Point[], reach = reachableTiles(state, unit), wary = false): Point {
   let stop: Point = { x: unit.x, y: unit.y };
   for (const p of path) {
     if (!reach.has(key(p.x, p.y))) break;
-    if (canStop(state, unit, p)) stop = p;
+    if (!canStop(state, unit, p)) continue;
+    stop = p;
+    if (wary && enemyNear(state, unit, p)) break;
   }
   return stop;
 }

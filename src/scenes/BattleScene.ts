@@ -40,7 +40,7 @@ import {
 import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type TutorialStep, type Unit, type UnitType } from '../engine/types';
 import { music } from '../audio/music';
 import { makeEvalBar } from '../ui/evalBar';
-import { marchLegs, marchPath, marchStop } from '../engine/march';
+import { enemyNear, marchLegs, marchPath, marchStop } from '../engine/march';
 import { sfx, type Voice } from '../audio/sfx';
 import { canSpeak, isSaying, onVoicesChanged } from '../audio/speech';
 import { campaignEdge, getCampaign, nextBattle, recordBattle, type BattleRecord } from '../campaign';
@@ -990,7 +990,7 @@ export class BattleScene extends Phaser.Scene {
           ? {
               label: 'March',
               fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'wait' }),
-              help: 'Go this far now, then march on by itself each time you end the turn, along the dotted boxes, until it gets there. Giving it other orders stops the march.',
+              help: 'Go this far now, then march on by itself each time you end the turn, along the dotted boxes, until it gets there. It halts if the enemy comes within 3 tiles. Giving it other orders stops the march.',
             }
           : {
               label: 'Wait',
@@ -1183,17 +1183,27 @@ export class BattleScene extends Phaser.Scene {
     for (const u of this.state.units.filter((v) => v.side === this.state.active && v.march && !v.acted)) {
       if (this.state.result) return;
       const goal = u.march!;
-      const path = marchPath(this.state, u, goal);
-      const stop = path && marchStop(this.state, u, path);
-      if (!stop || (stop.x === u.x && stop.y === u.y)) {
+      const halt = (why: string) => {
         u.march = undefined;
+        this.state.log.push(`${u.name} halts: ${why}.`);
+        this.popText(centerX(u.x), centerY(u.y) - 10, 'Halt!', '#ffd84a');
+      };
+      if (enemyNear(this.state, u, u)) {
+        halt('the enemy is near');
+        this.refreshPanel();
+        continue;
+      }
+      const path = marchPath(this.state, u, goal);
+      const stop = path && marchStop(this.state, u, path, undefined, true);
+      if (!stop || (stop.x === u.x && stop.y === u.y)) {
         const held = unitAt(this.state, goal.x, goal.y)?.side === otherSide(u.side);
-        this.state.log.push(`${u.name} halts: ${held ? 'the enemy holds the ground ahead' : 'the way is blocked'}.`);
+        halt(held ? 'the enemy holds the ground ahead' : 'the way is blocked');
         this.refreshPanel();
         continue;
       }
       if (stop.x === goal.x && stop.y === goal.y) u.march = undefined;
       await this.execute({ unitId: u.id, to: stop, then: 'wait' }, true);
+      if (u.march && enemyNear(this.state, u, u)) halt('the enemy is in sight');
       await this.wait(AI_PAUSE);
     }
     this.drawOverlay();
