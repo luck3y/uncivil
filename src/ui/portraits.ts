@@ -245,6 +245,16 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'cwilcox', 'field', 'heth', 'whiting',
     ],
   },
+  {
+    key: 'portraits-8',
+    url: new URL('../assets/portraits/portraits-8.png', import.meta.url).href,
+    who: [
+      'dmgregg', 'kilpatrick', 'duffie', 'ames',
+      'banks', 'keyes', 'ord', 'farragut',
+      'wejones', 'whflee', 'hbmcclellan', 'magruder',
+      'vandorn', 'mahone', 'gardner', 'gwsmith',
+    ],
+  },
   // officers who share 16 faces, with different hair and coats
   {
     key: 'portraits-officers',

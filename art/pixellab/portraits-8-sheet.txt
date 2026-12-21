@@ -1,0 +1,68 @@
+Portraits 8: 8 Union and 8 Confederate commanders
+================================================
+
+Made with PixelLab. This is the original sheet. Head and shoulders, facing right, transparent
+background. Rows 1-2 are Union officers in dark blue; rows 3-4 are Confederate officers in gray. They are drawn to resemble the
+real men, not copied from photographs. The first seven are the commanders of Brandy Station, who
+were drawn from LOOKS in src/ui/portraits.ts before. The other nine are for battles on the TODO
+list: Seven Pines, Malvern Hill, Corinth, Port Hudson, Mobile Bay and the Crater.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
+
+Row 1: Union, Brandy Station
+  1,1  David McM. Gregg, Union
+       Looks: about 30, long full brown beard, high forehead, solemn
+       Id:    dmgregg
+  2,1  Judson Kilpatrick, Union
+       Looks: thin bony face, bushy light-brown side whiskers, clean-shaven chin, restless
+       Id:    kilpatrick
+  3,1  Alfred N. Duffie, Union
+       Looks: French-born, dark hair, large waxed moustache and small pointed goatee, kepi
+       Id:    duffie
+  4,1  Adelbert Ames, Union
+       Looks: young, about 27, dark hair, neat moustache, handsome
+       Id:    ames
+
+Row 2: Union, spare
+  1,2  Nathaniel P. Banks, Union (Port Hudson)
+       Looks: dark hair swept back, big drooping moustache, no beard
+       Id:    banks
+  2,2  Erasmus D. Keyes, Union (Seven Pines)
+       Looks: older, gray hair, gray moustache and side whiskers
+       Id:    keyes
+  3,2  Edward O. C. Ord, Union (Corinth)
+       Looks: balding, full dark beard going gray, intense eyes
+       Id:    ord
+  4,2  David G. Farragut, Union (Mobile Bay)
+       Looks: elderly, clean-shaven, thin gray hair, navy officer's blue coat with gold, navy cap
+       Id:    farragut
+
+Row 3: Confederate, Brandy Station
+  1,3  William E. "Grumble" Jones, Confederate
+       Looks: long untidy dark beard streaked with gray, scowl, plain worn coat, slouch hat
+       Id:    wejones
+  2,3  W. H. F. "Rooney" Lee, Confederate
+       Looks: big heavy man, dark hair, full dark beard, like a young Robert E. Lee
+       Id:    whflee
+  3,3  Henry B. McClellan, Confederate
+       Looks: young staff major, about 23, dark hair, short beard, no hat
+       Id:    hbmcclellan
+  4,3  John B. Magruder, Confederate (Malvern Hill)
+       Looks: dark hair, side whiskers and moustache, showy uniform with braid
+       Id:    magruder
+
+Row 4: Confederate, spare
+  1,4  Earl Van Dorn, Confederate (Corinth)
+       Looks: wavy brown hair, moustache, handsome and dashing
+       Id:    vandorn
+  2,4  William Mahone, Confederate (the Crater)
+       Looks: very small and thin, long dark beard, wide-brimmed hat
+       Id:    mahone
+  3,4  Franklin Gardner, Confederate (Port Hudson)
+       Looks: dark hair, full dark beard
+       Id:    gardner
+  4,4  Gustavus W. Smith, Confederate (Seven Pines)
+       Looks: heavy-set, dark hair, moustache
+       Id:    gwsmith
+
+The prompts are in portraits-8-prompts.md. The looks were not checked against photographs.

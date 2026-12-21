@@ -69,6 +69,7 @@ save(fourth, 4)
 save(load(5), 5)
 save(load(6), 6)
 save(load(7), 7)
+save(load(8), 8)
 
 # The politicians' rows are off the grid: stand each one on the bottom of its cell
 politicians = load('politicians')
