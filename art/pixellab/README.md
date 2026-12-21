@@ -76,7 +76,7 @@ A. P. Hill, Breckinridge, Cleburne, Gordon; Pickett, Ewell, Buckner, Forrest.
 
 `interface-sheet.png` has four panels, eight buttons, two checkboxes, a knob and a star. `interface-2-sheet.png` is a second set in the same style: the game uses its walnut dialog frame, its flat label plate and its two checkboxes.
 
-`title-lettering.png` has the game's name four times: cream, gold, worn cream, and blue and red.
+`title-lettering.png` has the game's name four times: cream, gold, worn cream, and blue and red. It was the title until `title-sign.png`, a wooden sign with props, took its place: `build_title.py` brands the name into the sign.
 
 `portraits-3-sheet.png` has 16 more: Howard, Wright, Warren, McPherson; Logan, Custer, McClernand, Garfield;
 Polk, Early, Pemberton, McCulloch; Joseph E. Johnston, Pillow, Price, Stuart.

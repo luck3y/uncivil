@@ -1,5 +1,7 @@
 Title: MOST UNCIVIL
 ===================
 
-Made with PixelLab. 240x50 pixels, cream letters with a dark brown outline, shown at three times their size on the main menu.
-The first row of art/pixellab/title-lettering.png, without a few stray dark specks.
+The wooden sign from art/pixellab/title-sign.png (made with PixelLab), with MOST UNCIVIL branded into its
+boards by art/pixellab/build_title.py, burned in like a ranch brand. 248x100 pixels, shown at twice their size on the main menu.
+The letters are drawn in that script, pixel by pixel, with even strokes and rounded ends, as a bent branding
+iron makes them.

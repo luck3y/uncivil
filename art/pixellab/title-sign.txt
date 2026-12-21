@@ -1,0 +1,23 @@
+Title sign
+==========
+
+Made with PixelLab, 256x256 with a transparent background. A weathered sign of three pine boards on two
+posts, with bullet holes, crossed muskets on the left and a kepi, canteen and cartridge box on the right.
+The middle of the boards is left plain: build_title.py brands MOST UNCIVIL into it.
+
+The prompt:
+
+  Pixel art game title sign, 256x256 canvas, transparent background, no text, no lettering.
+  The sign is a long, narrow horizontal band centered across the middle of the canvas, about four times
+  wider than it is tall: it spans the full width and is only about 64 pixels tall. Everything above and
+  below it is empty transparent space.
+  A weathered wooden sign of three horizontal pine boards nailed to two short posts, 1860s American Civil
+  War battlefield. Splintered bullet holes scattered near the ends of the boards, one board cracked, rusty
+  bent nails, worn and scorched edges.
+  Left end, beside the sign: two crossed muskets with bayonets leaning against it. Right end, beside the
+  sign: a blue kepi hanging on the post, a tin canteen and a leather cartridge box. Keep all props at the
+  sides, level with the sign, not above or below it.
+  The middle of the boards is plain and even, with no holes or marks, for carved lettering to be added later.
+  Limited palette: dark walnut #5a4a34, pine #a07848, ink brown #2b2419, brass #b08d3c, cream #efe3c2,
+  muted navy #2f4e8c.
+  1px dark outline, light from the top left, crisp pixels, no anti-aliasing.

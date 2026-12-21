@@ -55,13 +55,4 @@ for i, src in enumerate(ICONS):
     out.paste(src, ((len(PIECES) + i) * CELL, 0))
 out.save(OUT / 'interface.png', optimize=True)
 
-# The title: the first of the four rows of lettering, without its stray dark specks
-title = Image.open(HERE / 'title-lettering.png').convert('RGBA').crop((8, 14, 248, 64))
-clean = title.copy()
-pale = lambda p: p[3] > 200 and min(p[:3]) > 170
-for y in range(1, title.height - 1):
-    for x in range(1, title.width - 1):
-        around = [title.getpixel((x + i, y + j)) for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j]
-        if not pale(title.getpixel((x, y))) and sum(map(pale, around)) >= 7:
-            clean.putpixel((x, y), next(p for p in around if pale(p)))
-clean.save(OUT / 'title.png', optimize=True)
+# The title is made by build_title.py.

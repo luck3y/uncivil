@@ -42,7 +42,7 @@ export class TitleScene extends Phaser.Scene {
   create() {
     drawBackdrop(this);
 
-    drawTitle(this, 106, 12);
+    drawTitle(this, 96, 4);
     const waiting = waitingBattle(this)?.progress;
     if (waiting) {
       makeButton(this, 850, 124, 324, 64, `Resume battle\n${waiting.title}, ${waiting.turn}`, () => {
@@ -51,7 +51,7 @@ export class TitleScene extends Phaser.Scene {
       }, { fontSize: 18, look: 'gold' });
     }
     this.add
-      .text(110, 182, 'Battles of the American Civil War', { ...lettering(28), color: '#efe3c2' })
+      .text(612, 128, 'Battles of the\nAmerican Civil War', { ...lettering(28), color: '#efe3c2', lineSpacing: 2 })
       .setOrigin(0, 0.5)
       .setStroke('#1b1712', 5);
 
