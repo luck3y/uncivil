@@ -245,8 +245,11 @@ export interface TutorialStep {
   lines: DialogLine[];
   /** What to do, shown until it is done. */
   hint: string;
-  /** Either end the turn, or have `unit` go to `to` and then attack `target` or wait. */
-  task: { endTurn: true } | { unit: string; to: Point; target?: string };
+  /**
+   * End the turn; click the enemy unit `look` to see how far it can go; or have `unit` go to `to` and then attack
+   * `target`, capture, or wait. With `march`, the player clicks that far tile instead and gives marching orders.
+   */
+  task: { endTurn: true } | { look: string } | { unit: string; to: Point; target?: string; capture?: boolean; march?: Point };
 }
 
 export interface Tutorial {

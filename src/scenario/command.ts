@@ -42,9 +42,12 @@ const corps = make(3);
 const div = (name: string, leader: string, units: string, extra: Extra = {}) => make(2)(name, leader, units, [], extra);
 
 export const COMMANDS: Record<string, Command[]> = {
-  'sumter-1861': [
-    army('Fort Sumter garrison', 'Anderson', 'u_doubleday u_seymour u_guns', [], { at: 'away' }),
-    army('Charleston defenses', 'Beauregard', 'c_moultrie c_cummings c_johnson c_party', [], { at: 'away' }),
+  'camp-1861': [
+    army('Army of the Potomac', 'McClellan', 'u_berdan u_griffin u_5cav u_tidball u_wagons u_visitors', [
+      div("Hancock's Brigade", 'Hancock', 'u_6maine u_5wis'),
+      div('1st Brigade, Pennsylvania Reserves', 'Reynolds', 'u_reserves'),
+    ], { at: { x: 3, y: 7 } }),
+    army('Opposing force', 'the umpires', 'c_guard c_second c_battery c_raiders', [], { at: 'away' }),
   ],
 
   'bull-run-1861': [

@@ -73,6 +73,8 @@ const medals: Record<string, Medal> = {};
 
 /** Take in saved medals, skipping anything damaged. */
 function readMedals(saved: Record<string, Medal> | null) {
+  // the tutorial was once at Fort Sumter: a medal won there is the tutorial's
+  if (saved && !saved[TUTORIAL.id] && saved['sumter-1861']) saved = { ...saved, [TUTORIAL.id]: saved['sumter-1861'] };
   for (const { id } of MEDAL_BATTLES)
     for (const side of SIDES) {
       const win = saved?.[id]?.[side];

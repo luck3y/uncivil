@@ -5,7 +5,7 @@ Cut out of art/pixellab/medals-sheet-1.png and medals-sheet-2.png by art/pixella
 1100x192 pixels, 25 columns of 44x64, transparent background.
 
 Rows: bronze (1 star), silver (2 stars), gold (3 stars). Bronze and silver are the gold medals recolored.
-Columns: Fort Sumter, First Bull Run, Wilson's Creek, Fort Donelson, Shiloh, Gaines's Mill, Second Bull Run, Antietam,
+Columns: the tutorial (drawn for Fort Sumter, where it once was), First Bull Run, Wilson's Creek, Fort Donelson, Shiloh, Gaines's Mill, Second Bull Run, Antietam,
 Perryville, Fredericksburg, Stones River, Chancellorsville, Champion Hill, Gettysburg, Chickamauga, Chattanooga,
 The Wilderness, Spotsylvania, Cold Harbor, Atlanta, Cedar Creek, Franklin, Nashville, Five Forks, and last a plain gray
 medal (first row only) for a battle not won yet.

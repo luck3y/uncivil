@@ -127,7 +127,7 @@ export class AchievementsScene extends Phaser.Scene {
     text(y + 66, b.date, 17, FAINT);
     const medal = medalFor(b.id);
     if (lesson) {
-      text(y + 112, medal ? 'You finished the tutorial and saved the fort.' : 'Finish the tutorial to win this medal.', 18, INK);
+      text(y + 112, medal ? 'You finished the tutorial at the camp of instruction.' : 'Finish the tutorial to win this medal.', 18, INK);
     } else {
       (['union', 'confederate'] as Side[]).forEach((side, k) => {
         const ty = y + 108 + k * 100;

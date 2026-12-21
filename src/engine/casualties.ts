@@ -38,11 +38,6 @@ const WIKI = "From the battle's Wikipedia article.";
 
 /** The real battles, by scenario id. Figures from each battle's Wikipedia article, December 2026. */
 export const REAL: Record<string, RealBattle> = {
-  'sumter-1861': {
-    strength: { union: side('85', 85), confederate: side('500 to 6,000 (estimated)', 3000) },
-    losses: { union: { total: 0, killed: 0, wounded: 0, missing: 0 }, confederate: { total: 0, killed: 0, wounded: 0, missing: 0 } },
-    note: 'Nobody was killed in the bombardment. A gun accident during the salute to the flag afterward killed two Union soldiers.',
-  },
   'bull-run-1861': {
     strength: { union: side('about 18,000 engaged', 18000), confederate: side('about 18,000 engaged', 18000) },
     losses: { union: { total: 2708, killed: 481, wounded: 1011, missing: 1216 }, confederate: { total: 1982, killed: 387, wounded: 1582, missing: 13 } },

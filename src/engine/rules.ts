@@ -688,6 +688,7 @@ export function canRout(state: GameState, side: Side): boolean {
 export function checkVictory(state: GameState): void {
   if (state.result) return;
   const sc = state.scenario;
+  if (sc.tutorial) return; // the lesson ends when its last step is done
   for (const o of state.objectives) {
     if (o.owner === o.capturedBy && o.owner !== sc.objectives.find((q) => q.id === o.id)?.owner) {
       state.result = { winner: o.owner, reason: 'objective', detail: `${o.name} has fallen.` };

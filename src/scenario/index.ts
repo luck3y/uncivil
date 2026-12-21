@@ -4,6 +4,7 @@
 import type { Scenario, Side } from '../engine/types';
 import { ANTIETAM } from './antietam';
 import { ATLANTA } from './atlanta';
+import { CAMP } from './camp';
 import { BULL_RUN } from './bullrun';
 import { CEDAR_CREEK } from './cedarcreek';
 import { CHAMPION_HILL } from './championhill';
@@ -21,7 +22,6 @@ import { NASHVILLE } from './nashville';
 import { PERRYVILLE } from './perryville';
 import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
-import { SUMTER } from './sumter';
 import { WILSONS_CREEK } from './wilsonscreek';
 import { STONES_RIVER } from './stonesriver';
 import { SPOTSYLVANIA } from './spotsylvania';
@@ -30,7 +30,7 @@ import { isRandomBattle, randomBattleById } from './random';
 
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
-export const TUTORIAL: Scenario = SUMTER;
+export const TUTORIAL: Scenario = CAMP;
 export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */

@@ -1,0 +1,283 @@
+// Camp of instruction, Bailey's Cross Roads, Virginia, November 1861: the tutorial.
+//
+// After Bull Run, McClellan spent the autumn turning the volunteers around Washington
+// into an army. On November 20, 1861 he reviewed about 65,000 of them at Bailey's
+// Cross Roads, with President Lincoln watching. The regiments and officers here
+// were all in the army around Washington that autumn, but this mock battle is
+// invented for the lesson, and the game says so. Regiments that play the enemy
+// show in grey, so that they are easy to tell apart. The map is drawn loosely.
+//
+// Main sources: the National Park Service and Wikipedia articles on the Army of
+// the Potomac in 1861, Berdan's Sharpshooters and the horse artillery brigade.
+//
+// Map legend:  .=fields  ==road  f=woods  h=hill  ~=creek  F=ford  B=bridge  o=farmhouse  t=village  *=objective
+
+import type { Scenario } from '../engine/types';
+
+const MAINE = 'u_6maine';
+const WISCONSIN = 'u_5wis';
+const BERDAN = 'u_berdan';
+const GRIFFIN = 'u_griffin';
+const RESERVES = 'u_reserves';
+const CAVALRY = 'u_5cav';
+const TIDBALL = 'u_tidball';
+const WAGONS = 'u_wagons';
+const VISITORS = 'u_visitors';
+const GUARD = 'c_guard';
+const SECOND = 'c_second';
+const BATTERY = 'c_battery';
+const RAIDERS = 'c_raiders';
+
+const CROSSROADS = { x: 12, y: 7 };
+
+export const CAMP: Scenario = {
+  id: 'camp-1861',
+  title: 'Camp of Instruction',
+  date: 'November 1861',
+  blurb: "Learn to play in a mock battle at Bailey's Cross Roads, where McClellan drilled the new Army of the Potomac.",
+  terrainNames: { river: 'Holmes Run' },
+  width: 22,
+  height: 15,
+  map: [
+    '.....~......=.......ff',
+    '.....~..h...=........f',
+    '.....F..hh..=...hh....',
+    '...f.~......=...hh....',
+    '...f.~......=.ff......',
+    '.o...~......=..f......',
+    '.....~...h..t.....o...',
+    '=====B=====t*t========',
+    '.....~...o..t.........',
+    '.....~......=.....ff..',
+    '.....~...fff=.....f...',
+    '.....~......=.........',
+    '.....F......=.........',
+    'f....~......=......ff.',
+    '.....~......=.........',
+  ],
+  labels: [
+    { text: "Bailey's Cross Roads", aka: ['the crossroads'], x: 12, y: 5.6, area: [[11, 6, 13, 8, 't*']] },
+    { text: "Munson's Hill", x: 16.5, y: 1.5, area: [[16, 2, 17, 3, 'h']] },
+    { text: "Upton's Hill", x: 8.5, y: 0.5, area: [[8, 1, 9, 2, 'h']] },
+    { text: 'Reviewing ground', x: 2, y: 10.5, area: [[0, 8, 4, 14, '.']] },
+    { text: 'Leesburg Pike', x: 18, y: 6.6 },
+    { text: 'Columbia Pike', x: 12, y: 12.6 },
+  ],
+  firstSide: 'union',
+  turnLimit: 8,
+  turnLimitWinner: 'union',
+  routThreshold: { union: 0, confederate: 0 },
+  objectives: [{ id: 'crossroads', name: "Bailey's Cross Roads", x: CROSSROADS.x, y: CROSSROADS.y, owner: 'confederate', capturedBy: 'union' }],
+
+  units: [
+    { id: MAINE, side: 'union', type: 'infantry', name: '6th Maine', leader: 'Col. Hiram Burnham', x: 8, y: 6 },
+    { id: WISCONSIN, side: 'union', type: 'infantry', name: '5th Wisconsin', leader: 'Col. Amasa Cobb', x: 9, y: 8 },
+    { id: BERDAN, side: 'union', type: 'sharpshooter', name: '1st U.S. Sharpshooters', leader: 'Col. Hiram Berdan', x: 12, y: 4 },
+    { id: GRIFFIN, side: 'union', type: 'artillery', name: 'Battery D, 5th U.S.', leader: 'Capt. Charles Griffin', x: 7, y: 7 },
+    { id: RESERVES, side: 'union', type: 'infantry', name: '1st Pennsylvania Reserves', leader: 'Col. R. Biddle Roberts', x: 2, y: 1 },
+    { id: CAVALRY, side: 'union', type: 'cavalry', name: '5th U.S. Cavalry', leader: 'Regular cavalry', x: 6, y: 10 },
+    { id: WAGONS, side: 'union', type: 'wagon', name: 'Supply Train', leader: "Quartermaster's Department", x: 3, y: 10 },
+    { id: VISITORS, side: 'union', type: 'civilian', name: 'Visitors from Washington', leader: 'Come to watch the drill', x: 2, y: 12 },
+    { id: GUARD, side: 'confederate', type: 'infantry', name: 'Opposing Force: Village Guard', leader: 'Playing the enemy for the day', x: 12, y: 7, hp: 40 },
+    { id: SECOND, side: 'confederate', type: 'infantry', name: 'Opposing Force: Second Line', leader: 'Playing the enemy for the day', x: 14, y: 8, hp: 70 },
+    { id: BATTERY, side: 'confederate', type: 'artillery', name: 'Opposing Force: Hill Battery', leader: 'Playing the enemy for the day', x: 16, y: 3, hp: 60 },
+    { id: RAIDERS, side: 'confederate', type: 'cavalry', name: 'Opposing Force: Raiders', leader: 'Playing the enemy for the day', x: 13, y: 12, hp: 40 },
+  ],
+  reinforcements: [
+    { turn: 2, side: 'union', from: 'west', units: [{ id: TIDBALL, side: 'union', type: 'horse', name: 'Battery A, 2nd U.S. (Horse)', leader: 'Capt. John C. Tidball', x: 0, y: 12 }] },
+  ],
+
+  characters: [
+    { id: 'mcclellan', name: 'George B. McClellan', title: 'Maj. Gen., commanding the Army of the Potomac', side: 'union', at: { x: 3, y: 7 } },
+    { id: 'lincoln', name: 'Abraham Lincoln', title: 'President, come to see the army', side: 'union', at: { x: 1, y: 9 } },
+    { id: 'hancock', name: 'Winfield Scott Hancock', title: "Brig. Gen., brigade in Smith's Division", side: 'union', units: [MAINE, WISCONSIN] },
+    { id: 'berdan', name: 'Hiram Berdan', title: 'Col., 1st U.S. Sharpshooters', side: 'union', units: [BERDAN] },
+    { id: 'griffin', name: 'Charles Griffin', title: 'Capt., Battery D, 5th U.S. Artillery', side: 'union', units: [GRIFFIN] },
+    { id: 'reynolds', name: 'John F. Reynolds', title: 'Brig. Gen., 1st Brigade, Pennsylvania Reserves', side: 'union', units: [RESERVES] },
+    { id: 'narrator', name: 'November 1861', title: '', side: 'neutral' },
+  ],
+
+  briefing: {
+    union: [
+      "You command a mock battle at Bailey's Cross Roads, Virginia, where General McClellan is drilling the new Army of the Potomac.",
+      'This is a guided lesson. You will learn every kind of unit, how to take objectives, reinforcements, and marching orders that last several turns.',
+      'The box at the lower right always says what to do next. Gold outlines on the map show where.',
+      'Take your time. Nothing happens until you act, and you cannot lose.',
+    ],
+    confederate: [],
+  },
+
+  events: [
+    {
+      id: 'intro',
+      trigger: 'start',
+      when: () => true,
+      lines: [
+        { speaker: 'narrator', text: "Bailey's Cross Roads, Virginia, November 1861. Since the defeat at Bull Run, the volunteers around Washington have drilled every day." },
+        { speaker: 'mcclellan', text: 'Today we practice a battle, gentlemen. Some regiments will play the enemy. On the map they wear grey, so you can tell them apart.' },
+        { speaker: 'narrator', text: 'The regiments and officers are real, but this mock battle is made up for the lesson. Umpires judge the hits: lost strength means men ruled out of action.' },
+        { speaker: 'lincoln', text: 'I have come to see what the army can do. Carry on, General.', to: 'mcclellan' },
+      ],
+    },
+  ],
+
+  tutorial: {
+    steps: [
+      // turn 1
+      {
+        lines: [
+          { speaker: 'mcclellan', text: 'First, moving. General Hancock, bring the 6th Maine forward.', to: 'hancock' },
+          { speaker: 'narrator', text: 'Click a unit to select it. Blue tiles show how far it can go this turn. Click one to move there, then choose Wait to finish.' },
+        ],
+        hint: 'Click the 6th Maine (gold outline), then the gold tile two steps east. Then choose Wait.',
+        task: { unit: MAINE, to: { x: 10, y: 6 } },
+      },
+      {
+        lines: [
+          { speaker: 'berdan', text: 'My sharpshooters will take the woods, under the enemy battery on the hill.', to: 'mcclellan' },
+          { speaker: 'narrator', text: 'Ground matters. Point at any tile to see its stars in the side panel: each star cuts the damage taken there. Woods give two, hills and villages three, roads none.' },
+          { speaker: 'narrator', text: 'Sharpshooters get an extra star in woods, farms and villages. They fire from 1 or 2 tiles away, never fire back, and cannot move and fire in the same turn.' },
+        ],
+        hint: 'Move the 1st U.S. Sharpshooters into the gold tile in the woods. Then choose Wait.',
+        task: { unit: BERDAN, to: { x: 15, y: 4 } },
+      },
+      {
+        lines: [
+          { speaker: 'griffin', text: 'From that rise my guns will reach the crossroads.', to: 'mcclellan' },
+          { speaker: 'narrator', text: 'Artillery fires from 2 or 3 tiles away, or 4 from a hill. It cannot move and fire in the same turn, so move it this turn and fire the next.' },
+        ],
+        hint: "Move Griffin's Battery D onto the gold hill tile. Then choose Wait.",
+        task: { unit: GRIFFIN, to: { x: 9, y: 6 } },
+      },
+      {
+        lines: [
+          { speaker: 'mcclellan', text: "General Reynolds, take your Pennsylvanians to Upton's Hill. It is too far to reach today.", to: 'reynolds' },
+          { speaker: 'narrator', text: 'For a long move, give marching orders. Select the unit and click a tile beyond its reach: dotted boxes show the way, with the turn it gets to each stop. Then choose March.' },
+          { speaker: 'narrator', text: 'Each time you end your turn, the unit marches on by itself, around the creek by the cheapest way. It halts if the enemy comes within 3 tiles.' },
+        ],
+        hint: "Click the 1st Pennsylvania Reserves, then the gold tile on Upton's Hill. Choose March.",
+        task: { unit: RESERVES, to: { x: 4, y: 2 }, march: { x: 8, y: 2 } },
+      },
+      {
+        lines: [
+          { speaker: 'reynolds', text: 'We are on the way.', to: 'mcclellan' },
+          { speaker: 'narrator', text: 'Reynolds is one of the famous commanders: each lends the units they lead one advantage. His men move one tile farther. Select a unit to see its commander in the side panel.' },
+          { speaker: 'narrator', text: 'See the arrow at the left edge of the map? It marks troops arriving next turn. Click it to see who is coming. Each unit moves and acts once a turn; when you are done, end your turn.' },
+        ],
+        hint: 'Press End Turn (or the E key). If the game warns that units can still act, press End Turn again.',
+        task: { endTurn: true },
+      },
+      // turn 2
+      {
+        lines: [
+          { speaker: 'narrator', text: "Captain Tidball's horse battery has arrived at the edge of the map. And enemy raiders have ridden up to the far bank of the creek." },
+          { speaker: 'narrator', text: 'Click an enemy unit to see how far it can go next turn. It is the best way to see trouble coming.' },
+        ],
+        hint: 'Click the Raiders (gold outline) to see where they could go.',
+        task: { look: RAIDERS },
+      },
+      {
+        lines: [
+          { speaker: 'narrator', text: 'The raiders can cross the ford and reach the visitors. Civilians cannot fight: any attack scatters them. In some battles you must keep them safe, or get them away.' },
+        ],
+        hint: 'Move the Visitors from Washington to the gold tile, out of reach. Then choose Wait.',
+        task: { unit: VISITORS, to: { x: 1, y: 10 } },
+      },
+      {
+        lines: [{ speaker: 'narrator', text: "Wagons carry an army's food and ammunition. They cannot fight either, and any attack takes them. Keep them back, behind the fighting." }],
+        hint: 'Move the Supply Train up the road to the gold tile. Then choose Wait.',
+        task: { unit: WAGONS, to: { x: 2, y: 7 } },
+      },
+      {
+        lines: [
+          { speaker: 'berdan', text: 'The hill battery is in range. Pick off the gun crews!' },
+          { speaker: 'narrator', text: 'Before you confirm an attack, point at the target to see the likely damage in the side panel. Sharpshooters are deadly against guns.' },
+        ],
+        hint: 'Click the Sharpshooters, then click them again to stay put. Choose Attack, then click the Hill Battery.',
+        task: { unit: BERDAN, to: { x: 15, y: 4 }, target: BATTERY },
+      },
+      {
+        lines: [{ speaker: 'griffin', text: 'Now the guns are ready. Fire on the crossroads!' }],
+        hint: 'Click Battery D, then click it again to stay put. Choose Attack, then click the Village Guard. Artillery targets cannot fire back.',
+        task: { unit: GRIFFIN, to: { x: 9, y: 6 }, target: GUARD },
+      },
+      {
+        lines: [
+          { speaker: 'hancock', text: 'The 5th Wisconsin will finish them. Into the village!' },
+          { speaker: 'narrator', text: 'Infantry and cavalry fight units right next to them, and can move and attack in the same turn. The enemy fires back if it survives, so attack from good cover.' },
+          { speaker: 'narrator', text: 'Hancock is famous too: units he leads take less damage. A weakened unit hits less hard, so finish off what you can.' },
+        ],
+        hint: 'Move the 5th Wisconsin to the gold village tile, choose Attack, then click the Village Guard.',
+        task: { unit: WISCONSIN, to: { x: 12, y: 8 }, target: GUARD },
+      },
+      {
+        lines: [{ speaker: 'mcclellan', text: 'Well done. End the turn, and watch the Pennsylvanians march on by themselves.' }],
+        hint: 'Press End Turn. Press it again if the game warns that units can still act.',
+        task: { endTurn: true },
+      },
+      // turn 3
+      {
+        lines: [
+          { speaker: 'narrator', text: 'The raiders found nobody to attack. Now drive them off.' },
+          { speaker: 'narrator', text: 'Horse artillery is light and fast. Unlike other guns, it can move and fire in the same turn, from 2 tiles away, and fires back at that range.' },
+        ],
+        hint: "Move Tidball's horse battery to the gold tile, choose Attack, then click the Raiders.",
+        task: { unit: TIDBALL, to: { x: 1, y: 12 }, target: RAIDERS },
+      },
+      {
+        lines: [{ speaker: 'narrator', text: 'Cavalry moves farthest of all, but woods slow it down. It is deadly against guns and other horsemen, and suffers charging infantry in cover.' }],
+        hint: 'Move the 5th U.S. Cavalry across the ford to the gold tile, choose Attack, then click the Raiders.',
+        task: { unit: CAVALRY, to: { x: 4, y: 12 }, target: RAIDERS },
+      },
+      {
+        lines: [
+          { speaker: 'mcclellan', text: 'The crossroads is empty. Take it!' },
+          { speaker: 'narrator', text: 'In most battles you win by taking marked places. Only infantry can. Move onto one and choose Capture: each turn takes away points by its strength, from 20. Moving off starts the count again.' },
+        ],
+        hint: "Move the 6th Maine onto Bailey's Cross Roads (gold outline), then choose Capture.",
+        task: { unit: MAINE, to: CROSSROADS, capture: true },
+      },
+      {
+        lines: [{ speaker: 'hancock', text: 'Hold there, Maine. One more turn will do it.' }],
+        hint: 'Press End Turn. Press it again if the game warns that units can still act.',
+        task: { endTurn: true },
+      },
+      // turn 4
+      {
+        lines: [
+          { speaker: 'reynolds', text: "The Reserves are on Upton's Hill, General.", to: 'mcclellan' },
+          { speaker: 'narrator', text: 'A march goes on until it arrives, or the enemy comes near, or you give the unit other orders.' },
+        ],
+        hint: "Click the 6th Maine, then click it again to stay put. Choose Capture to finish taking Bailey's Cross Roads.",
+        task: { unit: MAINE, to: CROSSROADS, capture: true },
+      },
+    ],
+    enemy: {
+      1: [
+        { unitId: BATTERY, to: { x: 16, y: 3 }, targetId: BERDAN },
+        { unitId: SECOND, to: { x: 13, y: 8 } },
+        { unitId: RAIDERS, to: { x: 7, y: 12 } },
+      ],
+      2: [
+        { unitId: RAIDERS, to: { x: 3, y: 12 }, targetId: VISITORS },
+        { unitId: SECOND, to: { x: 13, y: 8 }, targetId: WISCONSIN },
+        { unitId: BATTERY, to: { x: 16, y: 3 }, targetId: BERDAN },
+      ],
+      3: [
+        { unitId: RAIDERS, to: { x: 3, y: 12 }, targetId: TIDBALL },
+        { unitId: SECOND, to: { x: 13, y: 8 }, targetId: WISCONSIN },
+        { unitId: BATTERY, to: { x: 16, y: 3 }, targetId: BERDAN },
+      ],
+    },
+  },
+
+  outro: {
+    union: [
+      { speaker: 'narrator', text: "On November 20, 1861, McClellan reviewed about 65,000 men here, the largest review America had seen. That same week Julia Ward Howe watched a review near Washington, and wrote the words of the Battle Hymn of the Republic." },
+      { speaker: 'mcclellan', text: 'The army is ready to learn the rest in battle.' },
+      { speaker: 'narrator', text: 'You have the basics. From the main menu, a Campaign leads one side through the whole war, battle by battle. Select battle lets you fight any battle from either side, against the computer or a friend on the same screen, or watch the computer play.' },
+      { speaker: 'narrator', text: 'Options holds the advanced rules, such as zones of control, flanking, Annihilation (a fight to the finish) and the campaign rules. Historical mode shows where each unit really went. Start with Bull Run.' },
+    ],
+    confederate: [],
+  },
+};

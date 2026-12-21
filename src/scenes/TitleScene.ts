@@ -125,7 +125,7 @@ export class TitleScene extends Phaser.Scene {
       items.push(
         {
           label: 'Tutorial',
-          hint: 'New here? Defend Fort Sumter and learn to move, fight and use artillery.',
+          hint: 'New here? Learn every kind of unit, objectives and marching orders in a mock battle at a camp of instruction.',
           go: () => {
             music.unlock();
             startBattle(this, { battle: TUTORIAL.id, mode: 'union' });

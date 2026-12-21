@@ -302,7 +302,7 @@ const PAPER_H = 48;
 const PAPER = { officer: 0, skirmish: 2, horsemen: 4, flag: 5, infantry: 6, train: 7, ironclad: 8, gun: 9, camp: 10, general: 11, charge: 13, fort: 14, cavalry: 15 };
 /** Front pages that suit each battle. They take turns. */
 const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
-  'sumter-1861': ['fort', 'flag', 'gun'],
+  'camp-1861': ['camp', 'infantry', 'general'],
   'bull-run-1861': ['infantry', 'train', 'skirmish'],
   'wilsons-creek-1861': ['skirmish', 'horsemen', 'gun'],
   'fort-donelson-1862': ['ironclad', 'fort', 'camp'],

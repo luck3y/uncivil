@@ -32,17 +32,17 @@ export interface BattlePapers {
 const wiki = (page: string) => `https://en.wikipedia.org/wiki/${page}`;
 
 export const PAPERS: Record<string, BattlePapers> = {
-  'sumter-1861': {
-    place: 'Charleston, South Carolina',
-    wikipedia: wiki('Battle_of_Fort_Sumter'),
-    realWinner: 'confederate',
+  'camp-1861': {
+    place: "Bailey's Cross Roads, Virginia",
+    wikipedia: wiki('Army_of_the_Potomac'),
+    realWinner: 'union',
     history: {
-      headline: 'FORT SUMTER FALLS!',
-      deck: 'After 34 hours under fire, the first battle of the war is over.',
-      text: 'Confederate guns opened on the fort before dawn on April 12. Major Anderson had few men, little food and not enough powder to answer them all. Red-hot shot set the barracks on fire, and the next day he agreed to give up the fort.\n\nNobody ever landed a boat party: the one you fought was invented for the lesson.\n\nTwo days later Lincoln called for 75,000 volunteers, and four more states left the Union.',
-      losses: 'Nobody was killed in the bombardment. A gun accident during the salute to the flag killed two Union soldiers.',
+      headline: 'THE GRAND REVIEW!',
+      deck: "General McClellan shows the President his army at Bailey's Cross Roads.",
+      text: "On November 20, 1861, about 65,000 men marched past General McClellan and President Lincoln at Bailey's Cross Roads, the largest review yet seen in America. Crowds came out from Washington to watch.\n\nThe mock battle you fought was invented for the lesson, but all autumn the army drilled like this, turning the volunteers beaten at Bull Run into soldiers.\n\nThat same week Julia Ward Howe watched a review near the city, and wrote the words of the Battle Hymn of the Republic.",
+      losses: 'Nobody was hurt: the umpires only ruled men out of action.',
     },
-    pictures: { confederate: { file: 'sumter-confederate', caption: 'The bombardment of Fort Sumter. Currier and Ives print, 1861.' } },
+    pictures: { union: { file: 'antietam-confederate', caption: 'Lincoln and McClellan together, a year later at Antietam. Photograph by Alexander Gardner, 1862.' } },
   },
   'bull-run-1861': {
     place: 'Manassas, Virginia',

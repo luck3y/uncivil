@@ -501,9 +501,24 @@ export class BattleScene extends Phaser.Scene {
     return task && 'unit' in task ? task : null;
   }
 
+  /** The enemy unit to click on, if this is a tutorial step about looking at one. */
+  private get lookTask(): string | null {
+    const task = this.lesson?.task;
+    return task && 'look' in task ? task.look : null;
+  }
+
+  /** Whether the current step can no longer be done: its unit, or the enemy it is about, is gone. */
+  private lessonMoot(): boolean {
+    const t = this.unitTask;
+    if (t) return !getUnit(this.state, t.unit) || (!!t.target && !getUnit(this.state, t.target));
+    const look = this.lookTask;
+    return !!look && !getUnit(this.state, look);
+  }
+
   /** Explain the current step, then leave its instructions in the side panel. */
   private async showLesson() {
     const steps = this.state.scenario.tutorial?.steps;
+    while (this.lesson && this.lessonMoot()) this.step++; // e.g. its unit was lost in the enemy's turn
     if (!steps || !this.lesson) return;
     if (!this.hintText) {
       const x = PANEL_X + 6;
@@ -523,16 +538,16 @@ export class BattleScene extends Phaser.Scene {
   /** Go on to the next step, or finish the lesson after the last one. */
   private async nextLesson() {
     do this.step++;
-    while (this.unitTask?.target && !getUnit(this.state, this.unitTask.target)); // its target is already beaten
+    while (this.lessonMoot()); // e.g. its target is already beaten
     if (this.lesson) return this.showLesson();
     this.hintText?.setText('');
-    this.state.result = { winner: this.state.active, reason: 'lesson', detail: 'You know how to move, fight and use artillery.' };
+    this.state.result = { winner: this.state.active, reason: 'lesson', detail: 'You know how to lead every kind of unit, take objectives and give marching orders.' };
     await this.gameOver();
   }
 
   /** Remind a player who clicked something else where to look. */
   private nudge(p: Point) {
-    this.popText(centerX(p.x), centerY(p.y), this.unitTask ? 'Follow the gold outline' : 'Press End Turn', '#ffd84a');
+    this.popText(centerX(p.x), centerY(p.y), this.unitTask || this.lookTask ? 'Follow the gold outline' : 'Press End Turn', '#ffd84a');
   }
 
   /** Gold outlines around what to click next. */
@@ -545,9 +560,11 @@ export class BattleScene extends Phaser.Scene {
       g.lineStyle(7, 0x2b2419, 0.9).strokeRoundedRect(x - 1, y - 1, w + 2, h + 2, 7);
       g.lineStyle(4, 0xffd84a, 1).strokeRoundedRect(x - 1, y - 1, w + 2, h + 2, 7);
     };
+    const look = this.lookTask && getUnit(this.state, this.lookTask);
+    if (look) return outline(tileX(look.x), tileY(look.y), TILE, TILE);
     const task = this.unitTask;
     if (!task) return outline(PANEL_X + 14, GAME_H - 70, PANEL_W - 146, 46);
-    const at = this.mode === 'targeting' ? getUnit(this.state, task.target ?? '') : this.mode === 'selected' ? task.to : getUnit(this.state, task.unit);
+    const at = this.mode === 'targeting' ? getUnit(this.state, task.target ?? '') : this.mode === 'selected' ? task.march ?? task.to : getUnit(this.state, task.unit);
     if (at) outline(tileX(at.x), tileY(at.y), TILE, TILE);
   }
 
@@ -573,6 +590,8 @@ export class BattleScene extends Phaser.Scene {
   private tryEndTurn() {
     if (!this.canEndTurn()) return;
     if (this.unitTask) return this.nudge(this.unitTask.to);
+    const look = this.lookTask && getUnit(this.state, this.lookTask);
+    if (look) return this.nudge(look);
     const confirmed = this.mode === 'endWarning';
     this.closeEndWarning();
     this.clearSelection();
@@ -860,6 +879,7 @@ export class BattleScene extends Phaser.Scene {
         const u = unitAt(this.state, t.x, t.y);
         this.clearHistory();
         if (u && u.side === this.state.active && this.lesson && u.id !== this.unitTask?.unit) return this.nudge(t);
+        if (this.lookTask && u?.id !== this.lookTask) return this.nudge(t);
         if (u && u.side === this.state.active && !u.acted) return this.select(u);
         this.chainUnit = u ?? null;
         if (u && u.side === this.state.active) this.showHistory(u); // done for the turn, but still worth reading about
@@ -869,6 +889,14 @@ export class BattleScene extends Phaser.Scene {
           this.selectedPreviewId = this.enemyPreview ? u.id : null;
           if (!this.enemyPreview) this.chainUnit = null;
           this.drawOverlay();
+          if (this.lookTask === u.id && this.enemyPreview) {
+            this.mode = 'busy';
+            void this.nextLesson().then(() => {
+              if (this.state.result) return;
+              this.mode = 'idle';
+              this.drawOverlay();
+            });
+          }
           return;
         }
         this.enemyPreview = null;
@@ -877,7 +905,7 @@ export class BattleScene extends Phaser.Scene {
       }
       case 'selected': {
         if (!t || !this.selected || !this.reach) return this.clearSelection();
-        const goal = this.unitTask?.to;
+        const goal = this.unitTask && (this.unitTask.march ?? this.unitTask.to);
         if (goal && (goal.x !== t.x || goal.y !== t.y)) return this.nudge(t);
         if (this.reach.has(key(t.x, t.y))) return void this.chooseDestination(t);
         // clicking an enemy you can hit from where you stand
@@ -993,7 +1021,7 @@ export class BattleScene extends Phaser.Scene {
         help: "Start taking this objective. Each turn here takes the unit's strength from 20 capture points. Moving off resets the count.",
       });
     }
-    if (!task?.target) {
+    if (!task?.target && !task?.capture) {
       items.push(
         this.pendingMarch
           ? {
@@ -1138,7 +1166,7 @@ export class BattleScene extends Phaser.Scene {
    */
   private marchPlan(t: Point) {
     const u = this.selected;
-    if (!u || !this.reach || this.lesson || this.reach.has(key(t.x, t.y))) return null;
+    if (!u || !this.reach || (this.lesson && !this.unitTask?.march) || this.reach.has(key(t.x, t.y))) return null;
     const path = marchPath(this.state, u, t);
     if (!path?.length) return null;
     const stop = marchStop(this.state, u, path, this.reach);
