@@ -66,9 +66,46 @@ const fits = (b: Bonus | undefined, u: Unit): b is Bonus => !!b && (b.kind !== '
 /** The named commander leading a unit: one whose bonus fits it if there is one, else the one with the fewest units. */
 export function commanderOf(state: GameState, u: Unit): Character | null {
   const leads = state.scenario.characters.filter((c) => c.side === u.side && c.units?.includes(u.id));
-  if (!leads.length) return null;
+  if (!leads.length) return commanderByOrder(state, u);
   const rank = (c: Character) => (fits(bonusOfCharacter(c), u) ? 0 : 1000) + (c.units?.length ?? 0);
   return leads.reduce((a, b) => (rank(b) < rank(a) ? b : a));
+}
+
+/** The commands a unit is in, innermost first, from the battle's order of battle. */
+const chainOf = (() => {
+  const cache = new Map<string, Command[]>();
+  return (scenarioId: string, unitId: string): Command[] => {
+    const key = `${scenarioId}:${unitId}`;
+    let chain = cache.get(key);
+    if (chain) return chain;
+    const find = (cs: Command[], path: Command[]): Command[] | null => {
+      for (const c of cs) {
+        const p = [c, ...path];
+        if (c.units.includes(unitId)) return p;
+        const deeper = find(c.under, p);
+        if (deeper) return deeper;
+      }
+      return null;
+    };
+    cache.set(key, (chain = find(COMMANDS[scenarioId] ?? [], []) ?? []));
+    return chain;
+  };
+})();
+
+/**
+ * For a unit no character lists, often one that arrives later: whoever leads the commands it belongs to now,
+ * the nearest of them first, preferring one whose bonus suits it. The army's own commander counts only for
+ * units placed directly under them, so their bonus does not spread to the whole army.
+ */
+function commanderByOrder(state: GameState, u: Unit): Character | null {
+  const found: Character[] = [];
+  const chain = chainOf(state.scenario.id, u.id);
+  for (const c of chain.length > 1 ? chain.slice(0, -1) : chain) {
+    const leader = leaderOf(state, c);
+    const ch = state.scenario.characters.find((k) => k.side === u.side && sameMan(leader, k.name));
+    if (ch && !found.includes(ch)) found.push(ch);
+  }
+  return found.find((c) => fits(bonusOfCharacter(c), u)) ?? found[0] ?? null;
 }
 
 /** Whether a command's leader, as the order of battle spells it ("R. E. Lee"), is this character ("Robert E. Lee"). */
