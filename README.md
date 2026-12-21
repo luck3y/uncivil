@@ -235,7 +235,7 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 ### Bull Run victory conditions
 
 - **Union** wins by capturing Henry House Hill or Manassas Junction, or by breaking the Confederate army (below 20%).
-- **Confederates** win by holding both objectives through turn 14, or by breaking the Union army (below 35%).
+- **Confederates** win by holding both objectives through turn 14, or by breaking the Union army (below 33%).
 - Confederate reinforcements arrive on turns 2, 5 and 7; one Union brigade arrives on turn 4.
 
 ### Wilson's Creek victory conditions

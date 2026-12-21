@@ -74,7 +74,7 @@ export const BULL_RUN: Scenario = {
   firstSide: 'union',
   turnLimit: 14,
   turnLimitWinner: 'confederate',
-  routThreshold: { union: 0.35, confederate: 0.2 },
+  routThreshold: { union: 0.33, confederate: 0.2 },
   objectives: [
     { id: 'henry', name: 'Henry House Hill', x: HENRY.x, y: HENRY.y, owner: 'confederate', capturedBy: 'union' },
     { id: 'manassas', name: 'Manassas Junction', x: MANASSAS.x, y: MANASSAS.y, owner: 'confederate', capturedBy: 'union' },
@@ -221,7 +221,7 @@ export const BULL_RUN: Scenario = {
         'You command the Confederate armies of Beauregard and Johnston.',
         'The Federals are coming around your left, across Sudley Ford. Only Evans stands near the Stone Bridge to meet them.',
         "Bee, Bartow and Jackson wait in reserve. Brigades on the lower fords are far from the fight. Shift them west in time.",
-        'VICTORY: Hold Henry House Hill and Manassas Junction for 14 turns, or break the Union army (reduce it below 35% strength).',
+        'VICTORY: Hold Henry House Hill and Manassas Junction for 14 turns, or break the Union army (reduce it below 33% strength).',
         'DEFEAT: Lose either objective, or fall below 20% strength.',
         'Reinforcements arrive by rail at Manassas Junction and from the west on turns 2, 5 and 7. A small garrison guards the junction itself.',
       ],
