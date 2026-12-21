@@ -17,7 +17,7 @@ import { loadMapTiles } from '../ui/mapart';
 import { addHistoricalCheckbox, drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
 import { getDialogVoice, getUnitStyle, setDialogVoice, setUnitStyle, type DialogVoice, type UnitStyle } from '../ui/settings';
 import { loadInterface, makeButton, panel, stretched } from '../ui/widgets';
-import { openBugReport } from '../ui/bugReport';
+import { openBugReport, VERSION_LABEL } from '../ui/bugReport';
 import { resumeBattle, startBattle, waitingBattle } from './resume';
 
 const sampleVoice = () => sfx.speak('Form line of battle! Skirmishers, forward!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 });
@@ -105,6 +105,7 @@ export class TitleScene extends Phaser.Scene {
         { ...lettering(14), color: '#fff8e0' },
       )
       .setOrigin(0.5);
+    this.add.text(GAME_W - 14, GAME_H - 22, VERSION_LABEL, { ...lettering(13), color: '#cfc3a4' }).setOrigin(1, 0.5);
   }
 
   /** One of the three ways to play. */

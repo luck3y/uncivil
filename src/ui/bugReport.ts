@@ -6,7 +6,11 @@ import { getDifficulty } from '../engine/difficulty';
 
 /** The commit the live site was built from, set by vite.config.ts; 'dev' when run locally. */
 declare const __BUILD__: string;
+declare const __VERSION__: string;
 const BUILD = typeof __BUILD__ === 'string' ? __BUILD__ : 'dev';
+
+/** The version shown on the main menu: the package version and the commit it was built from. */
+export const VERSION_LABEL = `v${typeof __VERSION__ === 'string' && __VERSION__ ? __VERSION__ : '0.1.0'} · ${BUILD.split(' ')[0]}`;
 
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdnDlRGp0sP0TpEHg6bWechLNNqCauzPy-yL5lGweVCtk_UFA';
 // the form's questions, in order
