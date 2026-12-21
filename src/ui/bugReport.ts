@@ -1,0 +1,187 @@
+// The "Report a bug" box. It is plain HTML laid over the game, so typing works as in any web page.
+// Reports go to a Google Form: the player writes what happened, and the game adds what it knows.
+
+import type { GameState } from '../engine/types';
+import { getDifficulty } from '../engine/difficulty';
+
+/** The commit the live site was built from, set by vite.config.ts; 'dev' when run locally. */
+declare const __BUILD__: string;
+const BUILD = typeof __BUILD__ === 'string' ? __BUILD__ : 'dev';
+
+const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdnDlRGp0sP0TpEHg6bWechLNNqCauzPy-yL5lGweVCtk_UFA';
+// the form's questions, in order
+const ENTRY = {
+  what: 'entry.1626048581',
+  expected: 'entry.613951337',
+  email: 'entry.1725234315',
+  version: 'entry.113787560',
+  battle: 'entry.1021316246',
+  turn: 'entry.178877742',
+  browser: 'entry.376930965',
+  log: 'entry.1102394869',
+};
+
+// --- what the game knows ------------------------------------------------------
+
+/** The battle being fought, or the last one, kept so a report from the main menu can still name it. */
+let lastBattle: GameState | null = null;
+const errors: string[] = [];
+
+export function noteBattle(state: GameState): void {
+  lastBattle = state;
+}
+
+/** Keep the last few errors the page has thrown, for the report. */
+export function watchErrors(): void {
+  const keep = (text: string) => {
+    errors.push(`${new Date().toISOString().slice(11, 19)} ${text}`.slice(0, 300));
+    if (errors.length > 8) errors.shift();
+  };
+  window.addEventListener('error', (e) => keep(`${e.message} at ${e.filename?.split('/').pop()}:${e.lineno}`));
+  window.addEventListener('unhandledrejection', (e) => keep(`Unhandled: ${String(e.reason)}`));
+}
+
+function details() {
+  const s = lastBattle;
+  const log = [
+    `Difficulty: ${getDifficulty()}`,
+    ...(errors.length ? ['Errors:', ...errors] : ['No errors seen.']),
+    ...(s ? [`Last moves in ${s.scenario.title}:`, ...s.log.slice(-25)] : []),
+  ].join('\n');
+  return {
+    version: BUILD,
+    battle: s ? `${s.scenario.title} (${s.scenario.id})${s.result ? `, over: ${s.result.winner} won` : ''}` : 'none yet',
+    turn: s ? `${s.turn}, ${s.active} to move` : '',
+    browser: `${navigator.userAgent}; screen ${screen.width}x${screen.height}, window ${innerWidth}x${innerHeight}`,
+    // a long log would make the fallback link too long for some browsers
+    log: log.slice(-1500),
+  };
+}
+
+// --- the box --------------------------------------------------------------------
+
+const CSS = `
+#bug-report { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.55); font-family: VT323, Georgia, serif; color: #2b2419; }
+#bug-report form { background: #efe3c2; border: 4px solid #6b4527; box-shadow: 0 0 0 3px #2b2419, 0 8px 30px rgba(0,0,0,.6);
+  width: min(640px, 94vw); max-height: 94vh; overflow: auto; padding: 18px 22px; box-sizing: border-box; }
+#bug-report h2 { margin: 0 0 4px; font-size: 34px; color: #8f2a1c; font-weight: normal; }
+#bug-report p { margin: 0 0 10px; font-size: 19px; line-height: 1.15; }
+#bug-report label { display: block; font-size: 21px; margin: 10px 0 3px; }
+#bug-report textarea, #bug-report input { width: 100%; box-sizing: border-box; font: 19px VT323, Georgia, serif;
+  background: #fbf5e4; color: #2b2419; border: 2px solid #8a6a45; padding: 6px 8px; }
+#bug-report textarea { height: 86px; resize: vertical; }
+#bug-report details { margin: 10px 0 0; font-size: 17px; }
+#bug-report pre { white-space: pre-wrap; word-break: break-word; max-height: 120px; overflow: auto; background: #e5d7b2;
+  padding: 6px 8px; margin: 4px 0 0; font: 15px/1.15 VT323, monospace; }
+#bug-report .buttons { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+#bug-report button { font: 22px VT323, Georgia, serif; padding: 6px 18px; cursor: pointer; border: 3px solid #2b2419;
+  background: #d9c79c; color: #2b2419; }
+#bug-report button.send { background: #c99a2e; }
+#bug-report button:disabled { opacity: .5; cursor: default; }
+#bug-report a { color: #6b4527; font-size: 18px; align-self: center; }
+#bug-report .note { min-height: 22px; margin-top: 8px; font-size: 19px; color: #8f2a1c; }
+`;
+
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+/** Open the box. `onClose` runs when it is shut, to give the game back its input. */
+export function openBugReport(onClose: () => void): void {
+  if (document.getElementById('bug-report')) return;
+  if (!document.getElementById('bug-report-css')) {
+    const style = document.createElement('style');
+    style.id = 'bug-report-css';
+    style.textContent = CSS;
+    document.head.append(style);
+  }
+  const d = details();
+  const root = document.createElement('div');
+  root.id = 'bug-report';
+  root.innerHTML = `
+    <form>
+      <h2>Report a bug</h2>
+      <p>Tell us what went wrong. The game adds its version, the battle and turn, your browser and its recent moves, so you don't have to.</p>
+      <label for="bug-what">What happened?</label>
+      <textarea id="bug-what" required maxlength="3000"></textarea>
+      <label for="bug-expected">What did you expect to happen?</label>
+      <textarea id="bug-expected" maxlength="2000"></textarea>
+      <label for="bug-email">Your email, if you'd like a reply (optional)</label>
+      <input id="bug-email" type="email" maxlength="200" autocomplete="email">
+      <details><summary>What the game will add</summary><pre>${esc(
+        `Version: ${d.version}\nBattle: ${d.battle}\nTurn: ${d.turn || '-'}\nBrowser: ${d.browser}\n${d.log}`,
+      )}</pre></details>
+      <div class="note" aria-live="polite"></div>
+      <div class="buttons">
+        <button type="submit" class="send">Send report</button>
+        <button type="button" class="close">Close</button>
+        <a class="form-link" href="#" target="_blank" rel="noopener">Open the form instead</a>
+      </div>
+    </form>`;
+  document.body.append(root);
+
+  const form = root.querySelector('form')!;
+  const what = root.querySelector<HTMLTextAreaElement>('#bug-what')!;
+  const expected = root.querySelector<HTMLTextAreaElement>('#bug-expected')!;
+  const email = root.querySelector<HTMLInputElement>('#bug-email')!;
+  const note = root.querySelector<HTMLElement>('.note')!;
+  const send = root.querySelector<HTMLButtonElement>('.send')!;
+  const link = root.querySelector<HTMLAnchorElement>('.form-link')!;
+
+  const fields = () => {
+    const p = new URLSearchParams();
+    p.set(ENTRY.what, what.value.trim());
+    p.set(ENTRY.expected, expected.value.trim());
+    p.set(ENTRY.email, email.value.trim());
+    p.set(ENTRY.version, d.version);
+    p.set(ENTRY.battle, d.battle);
+    p.set(ENTRY.turn, d.turn);
+    p.set(ENTRY.browser, d.browser);
+    p.set(ENTRY.log, d.log);
+    return p;
+  };
+  // the same report as a filled-in form, for when sending from here does not work
+  const refreshLink = () => (link.href = `${FORM}/viewform?usp=pp_url&${fields().toString()}`);
+  refreshLink();
+  root.addEventListener('input', refreshLink);
+
+  const close = () => {
+    document.removeEventListener('keydown', onKey, true);
+    root.remove();
+    onClose();
+  };
+  // keys typed here are for the box, not the game
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') close();
+    e.stopPropagation();
+  };
+  document.addEventListener('keydown', onKey, true);
+  root.addEventListener('keyup', (e) => e.stopPropagation());
+  root.querySelector('.close')!.addEventListener('click', close);
+  root.addEventListener('pointerdown', (e) => {
+    if (e.target === root) close();
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!what.value.trim()) {
+      note.textContent = 'Please say what happened.';
+      what.focus();
+      return;
+    }
+    send.disabled = true;
+    note.textContent = 'Sending…';
+    try {
+      // Google Forms takes a plain form post; the answer cannot be read from here, so a network failure is all we can catch
+      await fetch(`${FORM}/formResponse`, { method: 'POST', mode: 'no-cors', body: fields() });
+      form.innerHTML = `<h2>Thank you</h2><p>Your report has been sent. It helps make the game better.</p>
+        <div class="buttons"><button type="button" class="close">Close</button></div>`;
+      const btn = form.querySelector<HTMLButtonElement>('.close')!;
+      btn.addEventListener('click', close);
+      btn.focus();
+    } catch {
+      send.disabled = false;
+      note.textContent = 'It could not be sent from here. Use "Open the form instead"; your words are already in it.';
+    }
+  });
+  what.focus();
+}

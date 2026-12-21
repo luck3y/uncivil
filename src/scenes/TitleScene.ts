@@ -17,6 +17,7 @@ import { loadMapTiles } from '../ui/mapart';
 import { addHistoricalCheckbox, drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
 import { getDialogVoice, getUnitStyle, setDialogVoice, setUnitStyle, type DialogVoice, type UnitStyle } from '../ui/settings';
 import { loadInterface, makeButton, panel, stretched } from '../ui/widgets';
+import { openBugReport } from '../ui/bugReport';
 import { resumeBattle, startBattle, waitingBattle } from './resume';
 
 const sampleVoice = () => sfx.speak('Form line of battle! Skirmishers, forward!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 });
@@ -56,6 +57,15 @@ export class TitleScene extends Phaser.Scene {
     music.play('title');
     addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, sampleVoice);
     addToggle(this, GAME_W - 134 - 2 * (BTN_W + 8), 50, null, () => 'Save / Load', () => openSaveMenu(this));
+    addToggle(this, GAME_W - 134 - 3 * (BTN_W + 8), 50, null, () => 'Report a bug', () => {
+      // the box is a web page form over the game; the game takes no clicks or keys while it is open
+      this.input.enabled = false;
+      this.input.keyboard?.disableGlobalCapture();
+      openBugReport(() => {
+        this.input.enabled = true;
+        this.input.keyboard?.enableGlobalCapture();
+      });
+    });
     // a battle's Save button brings the battle here to be saved
     if (takeRequest()) openSaveMenu(this);
     this.add

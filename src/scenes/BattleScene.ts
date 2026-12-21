@@ -38,6 +38,7 @@ import { campaignEdge, getCampaign, nextBattle, recordBattle, type BattleRecord 
 import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
+import { noteBattle } from '../ui/bugReport';
 import { isRandomBattle } from '../scenario/random';
 import { hasEffects, playEffect } from '../ui/effects';
 import { makeMedal, makeStar } from '../ui/medal';
@@ -241,6 +242,7 @@ export class BattleScene extends Phaser.Scene {
     const campaign = this.campaign ? getCampaign() : null;
     const edge = campaign && campaignEdge(campaign, scenario);
     this.state = createGame(scenario, Date.now(), edge ? [edge.unit] : []);
+    noteBattle(this.state);
     if (this.restore) this.takeUp(this.restore);
     const m = this.playMode;
     this.controllers = {

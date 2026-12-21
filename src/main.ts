@@ -7,7 +7,10 @@ import { GalleryScene } from './scenes/GalleryScene';
 import { SelectScene } from './scenes/SelectScene';
 import { TitleScene } from './scenes/TitleScene';
 import { loadFonts } from './ui/fonts';
+import { watchErrors } from './ui/bugReport';
 import { GAME_H, GAME_W } from './ui/theme';
+
+watchErrors();
 
 void loadFonts().then(() => {
   document.getElementById('loading')?.remove();
