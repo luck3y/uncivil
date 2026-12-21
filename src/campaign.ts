@@ -30,6 +30,8 @@ export interface Campaign {
   veterans: Record<string, number>;
   /** What changed for the veterans in the battle fought last. */
   veteranNews: VeteranNews[];
+  /** Battle ids in the order they were last fought, the latest at the end. */
+  order: string[];
 }
 
 export interface VeteranNews {
@@ -63,7 +65,8 @@ function load(c: (Partial<Campaign> & { won?: Record<string, boolean> }) | null)
   const veterans: Record<string, number> = {};
   for (const [k, n] of Object.entries(c.veterans ?? {})) if (typeof n === 'number' && n > 0) veterans[k] = Math.min(MAX_STARS, Math.round(n));
   const veteranNews = Array.isArray(c.veteranNews) ? c.veteranNews.filter((v) => typeof v?.lineage === 'string' && typeof v.stars === 'number') : [];
-  return { side: c.side, results, annihilation: c.annihilation === true, advanced: ruleList(c.advanced), veterans, veteranNews };
+  const order = Array.isArray(c.order) ? c.order.filter((id) => typeof id === 'string' && !!results[id]) : [];
+  return { side: c.side, results, annihilation: c.annihilation === true, advanced: ruleList(c.advanced), veterans, veteranNews, order };
 }
 
 function save() {
@@ -91,7 +94,7 @@ export function replaceCampaign(saved: unknown) {
 }
 
 export function startCampaign(side: Side | null, annihilation: boolean, advanced: AdvancedRule[] = []) {
-  campaign = { side, results: {}, annihilation, advanced, veterans: {}, veteranNews: [] };
+  campaign = { side, results: {}, annihilation, advanced, veterans: {}, veteranNews: [], order: [] };
   save();
 }
 
@@ -107,6 +110,7 @@ export const campaignRule = (c: Campaign, rule: AdvancedRule): boolean => c.adva
 export function recordBattle(id: string, result: BattleRecord, state?: GameState) {
   if (!campaign) return;
   campaign.results[id] = result;
+  campaign.order = [...campaign.order.filter((b) => b !== id), id];
   if (state && campaignRule(campaign, 'veterans')) campaign.veteranNews = updateVeterans(campaign, state);
   save();
 }
@@ -165,6 +169,45 @@ export function veteransIn(c: Campaign, battle: Scenario): Record<string, number
 
 /** The next battle not yet fought, or null when they all have been. */
 export const nextBattle = (c: Campaign): Scenario | null => BATTLES.find((b) => !c.results[b.id]) ?? null;
+
+export type Theater = 'East' | 'West';
+
+/** The battles fought in the West, between the Appalachians and the Mississippi and beyond. The rest are in the East. */
+const WEST = new Set([
+  'wilsons-creek-1861',
+  'fort-donelson-1862',
+  'shiloh-1862',
+  'perryville-1862',
+  'stones-river-1862',
+  'champion-hill-1863',
+  'chickamauga-1863',
+  'chattanooga-1863',
+  'atlanta-1864',
+  'franklin-1864',
+  'nashville-1864',
+]);
+
+export const theaterOf = (b: Scenario): Theater => (WEST.has(b.id) ? 'West' : 'East');
+
+/**
+ * The battles that may be fought next, in date order: with Choose your next battle, the next in each theater;
+ * otherwise just the next. Empty when every battle has been fought.
+ */
+export function openBattles(c: Campaign): Scenario[] {
+  if (!campaignRule(c, 'choose')) {
+    const next = nextBattle(c);
+    return next ? [next] : [];
+  }
+  const open = (['East', 'West'] as Theater[]).map((t) => BATTLES.find((b) => theaterOf(b) === t && !c.results[b.id])).filter((b): b is Scenario => !!b);
+  return open.sort((a, b) => BATTLES.indexOf(a) - BATTLES.indexOf(b));
+}
+
+/** The battle fought last, or for campaigns saved before the order was kept, the one before `next` by date. */
+export function lastFought(c: Campaign, next: Scenario): Scenario | null {
+  const id = c.order.at(-1);
+  const last = id ? BATTLES.find((b) => b.id === id) : BATTLES[BATTLES.indexOf(next) - 1];
+  return last && c.results[last.id] ? last : null;
+}
 
 export const victories = (c: Campaign, side: Side): number => BATTLES.filter((b) => c.results[b.id]?.winner === side).length;
 

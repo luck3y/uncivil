@@ -35,7 +35,7 @@ export function setAnnihilation(on: boolean) {
 }
 
 /** The advanced rules a new battle or campaign starts with. Campaigns save their own choice. */
-let advanced: AdvancedRule[] = ['veterans'];
+let advanced: AdvancedRule[] = ['veterans', 'choose'];
 
 export const getAdvanced = (): AdvancedRule[] => [...advanced];
 

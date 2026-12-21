@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getAdvanced, getAnnihilation } from '../ui/settings';
-import { campaignEdge, campaignRule, endCampaign, getCampaign, LOSS_POINTS, nextBattle, pointsFor, standing, startCampaign, veteransIn, victories, WIN_POINTS, type Campaign } from '../campaign';
+import { campaignEdge, campaignRule, endCampaign, getCampaign, lastFought, LOSS_POINTS, nextBattle, openBattles, pointsFor, theaterOf, standing, startCampaign, veteransIn, victories, WIN_POINTS, type Campaign } from '../campaign';
 import { lineageName } from '../engine/veterans';
 import { changesGame } from '../engine/rules';
 import type { Scenario, Side, WinReason } from '../engine/types';
@@ -67,8 +67,8 @@ export class CampaignScene extends Phaser.Scene {
     super('campaign');
   }
 
-  /** `ending` is set when the last battle has just been fought. */
-  create(data?: { ending?: boolean }) {
+  /** `ending` is set when the last battle has just been fought; `pick` is the open battle chosen to fight next. */
+  create(data?: { ending?: boolean; pick?: string }) {
     this.reading = false;
     drawBackdrop(this);
     drawHeading(this, 'Campaign');
@@ -81,7 +81,7 @@ export class CampaignScene extends Phaser.Scene {
     makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
     this.input.keyboard?.on('keydown-ESC', () => this.reading || this.scene.start('title'));
 
-    if (c) this.showProgress(c);
+    if (c) this.showProgress(c, data?.pick);
     else this.chooseSide();
     if (c && !nextBattle(c) && data?.ending) this.showEnding();
   }
@@ -161,6 +161,19 @@ export class CampaignScene extends Phaser.Scene {
     return [glow, zone];
   }
 
+  /** Make an open battle's card choose it as the next to fight. */
+  private linkToChoice(b: Scenario, x: number, y: number, w: number, h: number) {
+    const glow = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x, y, w, h).setAlpha(0.5);
+    const zone = this.add.zone(x, y, w, h).setOrigin(0).setInteractive({ useHandCursor: true });
+    zone.on('pointerover', () => glow.setAlpha(1));
+    zone.on('pointerout', () => glow.setAlpha(0.5));
+    zone.on('pointerdown', () => {
+      if (this.reading) return;
+      sfx.play((s, t) => s.beep(t));
+      this.scene.restart({ pick: b.id });
+    });
+  }
+
   private async readPaper(c: Campaign, b: Scenario) {
     this.reading = true;
     await loadPictures(this, b.id);
@@ -183,7 +196,7 @@ export class CampaignScene extends Phaser.Scene {
     this.text(
       GAME_W / 2,
       206,
-      `You fight the battles in the order they happened. Win or lose, the war goes on to the next one, but a win brings extra troops to the battle after it. Each win is worth ${WIN_POINTS} points and each loss ${LOSS_POINTS}, and the totals decide the campaign. Your progress is saved in this browser.`,
+      `${getAdvanced().includes('choose') ? 'The war is fought in the East and in the West, and after each battle you choose which to fight next.' : 'You fight the battles in the order they happened.'} Win or lose, the war goes on to the next one, but a win brings extra troops to the battle after it. Each win is worth ${WIN_POINTS} points and each loss ${LOSS_POINTS}, and the totals decide the campaign. Your progress is saved in this browser.`,
       18,
     )
       .setOrigin(0.5, 0)
@@ -200,9 +213,12 @@ export class CampaignScene extends Phaser.Scene {
     makeButton(this, GAME_W / 2 - bw - 12, 428, 2 * bw + 24, 64, 'Watch the computer play both sides', () => pick(null), { fontSize: 20 });
   }
 
-  private showProgress(c: Campaign) {
-    const next = nextBattle(c);
-    if (!next) return this.showReport(c);
+  private showProgress(c: Campaign, pick?: string) {
+    const open = openBattles(c);
+    if (!open.length) return this.showReport(c);
+    const waiting = waitingBattle(this)?.progress;
+    // the one chosen, else one half fought, else the earliest
+    const next = open.find((b) => b.id === pick) ?? open.find((b) => waiting?.campaign && b.id === waiting.id) ?? open[0];
 
     // the war so far
     const gap = 8;
@@ -227,10 +243,11 @@ export class CampaignScene extends Phaser.Scene {
       const winner = c.results[b.id]?.winner;
       const at = small ? (note ? 25 : 31) : note ? 41 : 46;
       if (note) line(small ? 36 : 54, note, small ? 10 : 11, '#6b5d42', 'italic');
-      if (!winner) line(at, b === next ? 'Next' : 'To come', small ? 13 : 15);
+      if (!winner) line(at, b === next ? 'Next' : open.includes(b) ? 'Open' : 'To come', small ? 13 : 15, open.includes(b) && b !== next ? '#8a5a00' : INK);
       else if (c.side) line(at, winner === c.side ? '★ Won' : '✕ Lost', small ? 12 : 15);
       else line(at, `★ ${SIDE_COLORS[winner].name}`, small ? 12 : 15, SIDE_COLORS[winner].css);
       if (winner) this.linkToPaper(c, b, x, top, cw, ch);
+      else if (open.includes(b) && b !== next) this.linkToChoice(b, x, top, cw, ch);
     });
     if (BATTLES.some((b) => c.results[b.id]))
       this.text(GAME_W / 2, 640, 'Click a finished battle to read its newspaper or fight it again.', 15, '#fff8e0', 'italic').setOrigin(0.5).setStroke('#1b1712', 4);
@@ -239,7 +256,8 @@ export class CampaignScene extends Phaser.Scene {
     plaque(this, GAME_W / 2, 238, `${campaignName(c)}: ${next.title}`, plateOf(c.side), { size: 24, centred: true });
 
     const body: string[] = [];
-    const before = BATTLES[BATTLES.indexOf(next) - 1];
+    if (open.length > 1) body.push(`★ Choose your next battle: ${open.map((b) => `${b.title} in the ${theaterOf(b)}`).join(' or ')}. Click one above. This is ${next.title}.`);
+    const before = lastFought(c, next);
     const last = before && c.results[before.id];
     if (last) {
       if (!c.side) body.push(`The ${SIDE_COLORS[last.winner].name} army won at ${before.title}.`);
@@ -257,7 +275,6 @@ export class CampaignScene extends Phaser.Scene {
     const story = this.text(X + 36, 272, body.join('\n\n'), 18).setWordWrapWidth(W - 72);
     for (const size of [21, 20, 19, 18, 17]) if (story.setFontSize(size).setLineSpacing(size > 18 ? 4 : 1).height <= 284) break;
 
-    const waiting = waitingBattle(this)?.progress;
     const half = waiting?.campaign && waiting.id === next.id;
     if (half) {
       makeButton(this, GAME_W / 2 - 290, 564, 280, 52, 'Resume battle', () => {
