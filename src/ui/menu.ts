@@ -3,7 +3,6 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { getHistorical, setHistorical } from './settings';
 import { lettering, GAME_H, GAME_W, INK } from './theme';
 import { icon, labelPlate } from './widgets';
 
@@ -56,19 +55,9 @@ export function drawHeading(scene: Phaser.Scene, text: string) {
   scene.add.text(30, 14, text, { ...lettering(40, 'bold'), color: '#efe3c2' }).setStroke('#1b1712', 7);
 }
 
-/** Tick box for historical mode, centred on (cx, y). */
-export function addHistoricalCheckbox(scene: Phaser.Scene, cx: number, y: number) {
-  addCheckbox(scene, cx, y, 'Historical mode: see what each unit really did next', getHistorical, setHistorical);
-}
-
 /** Tick box for annihilation, centred on (cx, y). */
 export function addAnnihilationCheckbox(scene: Phaser.Scene, cx: number, y: number, get: () => boolean, set: (on: boolean) => void) {
   addCheckbox(scene, cx, y, 'Annihilation: win only by destroying every enemy unit', get, set);
-}
-
-/** Tick box for the advanced rules, centred on (cx, y). */
-export function addAdvancedCheckbox(scene: Phaser.Scene, cx: number, y: number, get: () => boolean, set: (on: boolean) => void) {
-  addCheckbox(scene, cx, y, 'Advanced rules: zones of control and flanking', get, set);
 }
 
 function addCheckbox(scene: Phaser.Scene, cx: number, y: number, text: string, get: () => boolean, set: (on: boolean) => void) {

@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { DIALOG_SECONDS, DIFFICULTIES, difficultyName, getDifficulty, setDifficulty, getAutoDialog, getDialogSeconds, getSkipDialog, getSkipNotes, getTypeDialog, getVolume, setAutoDialog, setDialogSeconds, setSkipDialog, setSkipNotes, setTypeDialog, setVolume, type VolumeKind } from './settings';
+import { DIALOG_SECONDS, DIFFICULTIES, difficultyName, getDifficulty, setDifficulty, getAdvanced, getAutoDialog, getDialogSeconds, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getVolume, setAdvanced, setAutoDialog, setDialogSeconds, setHistorical, setSkipDialog, setSkipNotes, setTypeDialog, setVolume, type VolumeKind } from './settings';
 import { lettering, INK, PAPER, PAPER_DARK } from './theme';
 import { dialogPanel, icon, makeSlider, plaque, stretched } from './widgets';
 
@@ -105,7 +105,7 @@ export function addAudioControls(scene: Phaser.Scene, x: number, y: number, capt
 function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, drawSounds: () => void) {
   // the walnut frame is 18 pixels wide: keep everything at least 26 from the edges
   const w = 396;
-  const h = 426;
+  const h = 516;
   const sliderX = 196;
   const sliderW = 118;
   const x = right - w;
@@ -120,7 +120,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     ['sfx', 'Sounds', () => sfx.play((s, t) => s.strike(t, 'infantry', 0.5))],
     ['speech', 'Speech', sampleSpeech],
   ];
-  const rowY = (i: number) => y + 46 + i * 40 + (i > 2 ? 10 : 0) + (i > 7 ? 10 : 0); // gaps before the dialog options and the computer
+  const rowY = (i: number) => y + 46 + i * 40 + (i > 2 ? 10 : 0) + (i > 6 ? 10 : 0) + (i > 8 ? 10 : 0); // gaps before the dialog options, history and how the game plays
   const label = (cy: number, text: string) => scene.add.text(x + 28, cy, text, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5);
   const valueText = (cy: number) => scene.add.text(right - 28, cy, '', { ...lettering(14), color: INK }).setOrigin(1, 0.5);
   const redraws = rows.map(([kind, name, sample], i) => {
@@ -168,7 +168,8 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   });
   writeSeconds();
 
-  const addSwitch = (row: number, name: string, get: () => boolean, set: (on: boolean) => void) => {
+  /** A labelled on/off switch. A locked one is greyed out and takes no clicks. */
+  const addSwitch = (row: number, name: string, get: () => boolean, set: (on: boolean) => void, locked = false) => {
     const px = x + sliderX;
     const py = rowY(row);
     const state = valueText(py);
@@ -179,7 +180,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
       const on = get();
       pill.clear();
       ticked?.setVisible(on);
-      state.setText(on ? 'on' : 'off');
+      state.setText(locked ? 'locked' : on ? 'on' : 'off');
       if (box) return;
       pill.fillStyle(on ? 0x2f4e8c : PAPER_DARK, 1).fillRoundedRect(px, py - 10, 42, 20, 10);
       pill.lineStyle(1.5, 0x2b2419, 1).strokeRoundedRect(px, py - 10, 42, 20, 10);
@@ -187,6 +188,12 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
       pill.lineStyle(1.5, 0x2b2419, 1).strokeCircle(px + (on ? 32 : 10), py, 8);
     };
     draw();
+    const parts = [label(py, name), pill, ...(box && ticked ? [box, ticked] : []), state];
+    if (locked) {
+      parts.forEach((p) => p.setAlpha(0.45));
+      layer.add(parts);
+      return;
+    }
     const zone = scene.add.zone(x + w / 2, py, w - 52, 30).setInteractive({ useHandCursor: true });
     zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
       ev.stopPropagation();
@@ -194,7 +201,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
       set(!get());
       draw();
     });
-    layer.add([label(py, name), pill, ...(box && ticked ? [box, ticked] : []), state, zone]);
+    layer.add([...parts, zone]);
   };
   addSwitch(3, 'Auto dialog', getAutoDialog, (on) => {
     setAutoDialog(on);
@@ -203,11 +210,14 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   layer.add([label(rowY(4), 'Dialog speed'), seconds, speed]);
   addSwitch(5, 'Type out dialog', getTypeDialog, setTypeDialog);
   addSwitch(6, 'Skip dialog', getSkipDialog, setSkipDialog);
-  addSwitch(7, 'Skip historical notes', getSkipNotes, setSkipNotes);
+  // history: the one place to turn historical mode on and off
+  layer.add(scene.add.rectangle(x + 26, rowY(7) - 25, w - 52, 1, 0x8b7d5a).setOrigin(0));
+  addSwitch(7, 'Historical mode', getHistorical, setHistorical);
+  addSwitch(8, 'Skip historical notes', getSkipNotes, setSkipNotes);
 
   // how hard the computer plays: three words to pick from
-  layer.add(scene.add.rectangle(x + 26, rowY(8) - 25, w - 52, 1, 0x8b7d5a).setOrigin(0));
-  const dy = rowY(8);
+  layer.add(scene.add.rectangle(x + 26, rowY(9) - 25, w - 52, 1, 0x8b7d5a).setOrigin(0));
+  const dy = rowY(9);
   const pick = scene.add.graphics();
   const words = DIFFICULTIES.map((d, i) => {
     const cx = x + sliderX - 6 + i * 58 + 26;
@@ -235,5 +245,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   };
   drawPick();
   layer.add([label(dy, 'Computer'), pick, ...words.map((k) => k.t)]);
+  // a battle keeps the rules it started with, and a campaign the rules it was begun with
+  addSwitch(10, 'Advanced rules', getAdvanced, setAdvanced, scene.scene.key === 'battle');
   return { layer, refresh };
 }

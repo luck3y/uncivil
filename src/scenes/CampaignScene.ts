@@ -1,11 +1,12 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
+import { getAdvanced } from '../ui/settings';
 import { campaignEdge, endCampaign, getCampaign, LOSS_POINTS, nextBattle, pointsFor, standing, startCampaign, victories, WIN_POINTS, type Campaign } from '../campaign';
 import type { Scenario, Side, WinReason } from '../engine/types';
 import { BATTLES, CAMPAIGN_STORY } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
-import { addAdvancedCheckbox, addAnnihilationCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
+import { addAnnihilationCheckbox, drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { awardCampaign } from '../medals';
@@ -167,12 +168,10 @@ export class CampaignScene extends Phaser.Scene {
       .setAlign('center')
       .setWordWrapWidth(W - 120);
     let annihilation = false;
-    let advanced = false;
     addAnnihilationCheckbox(this, GAME_W / 2, 528, () => annihilation, (on) => (annihilation = on));
-    addAdvancedCheckbox(this, GAME_W / 2, 572, () => advanced, (on) => (advanced = on));
     const pick = (side: Side | null) => {
       music.unlock();
-      startCampaign(side, annihilation, advanced);
+      startCampaign(side, annihilation, getAdvanced());
       this.scene.restart();
     };
     const bw = 390;

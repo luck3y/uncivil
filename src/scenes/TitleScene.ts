@@ -15,7 +15,7 @@ import { loadPortraits } from '../ui/portraits';
 import { loadMedals } from '../ui/medal';
 import { loadMoments } from '../ui/storyScene';
 import { loadMapTiles } from '../ui/mapart';
-import { addHistoricalCheckbox, drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
+import { drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
 import { getDialogVoice, getUnitStyle, setDialogVoice, setUnitStyle, type DialogVoice, type UnitStyle } from '../ui/settings';
 import { loadInterface, makeButton, panel, stretched } from '../ui/widgets';
 import { openBugReport, VERSION_LABEL } from '../ui/bugReport';
@@ -90,12 +90,11 @@ export class TitleScene extends Phaser.Scene {
     this.addCard(1, 'Campaign', `Lead one side through the war, or watch the computer play both.${progress}`, c ? 'Continue campaign' : 'Start a campaign', () => start('campaign'));
     this.addCard(2, 'Select battle', 'Fight any battle from either side, play a friend on the same screen, or watch the computer.', 'Choose a battle', () => start('select'));
 
-    addHistoricalCheckbox(this, GAME_W / 2, 466);
     this.buildStyleToggle();
     this.buildVoiceToggle();
-    makeButton(this, 934, 494, 240, 50, 'Gallery', () => start('gallery'), { fontSize: 19 });
-    makeButton(this, 934, 554, 240, 50, 'Achievements', () => start('achievements'), { fontSize: 19 });
-    makeButton(this, 934, 614, 240, 50, 'Units', () => start('units'), { fontSize: 19 });
+    makeButton(this, 934, 462, 240, 50, 'Gallery', () => start('gallery'), { fontSize: 19 });
+    makeButton(this, 934, 530, 240, 50, 'Achievements', () => start('achievements'), { fontSize: 19 });
+    makeButton(this, 934, 598, 240, 50, 'Units', () => start('units'), { fontSize: 19 });
 
     this.add.rectangle(0, GAME_H - 36, GAME_W, 28, 0x1b1712, 0.7).setOrigin(0);
     this.add
@@ -126,7 +125,7 @@ export class TitleScene extends Phaser.Scene {
 
   /** Modern / Traditional unit style switch with a live preview of all six units. */
   private buildStyleToggle() {
-    const y = 496;
+    const y = 462;
     const w = 540;
     const x = (GAME_W - w) / 2;
     panel(this, x, y, w, 128, 0.92);
@@ -164,7 +163,7 @@ export class TitleScene extends Phaser.Scene {
 
   /** Mumbling / Speech switch for dialog. Choosing one plays a sample. */
   private buildVoiceToggle() {
-    const y = 630;
+    const y = 600;
     const w = 540;
     const h = 48; // 8 pixels between the switch and the plate's edge, above and below
     const x = (GAME_W - w) / 2;

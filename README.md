@@ -59,8 +59,9 @@ than usual (`HANDICAP`). The tutorial is not affected. The code is in `src/scena
 
 ## Advanced rules
 
-Optional, off by default. Tick **Advanced rules** on the Select Battle screen for single
-battles, or when you start a campaign. A campaign keeps its choice until you start over.
+Optional, off by default. Turn on **Advanced rules** in the Options window before you start a
+battle or a campaign. A battle keeps the rules it started with, so the switch is locked during
+one. A campaign keeps the choice it was begun with until you start over.
 
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away. You can't slip through a gap in the enemy line.
 - **Flanking:** each other friendly unit next to the target adds 10% to the damage, up to 30% for three. It works both ways: a unit that charges into a pocket takes more return fire. The attack forecast shows the bonus.
@@ -69,7 +70,7 @@ The battles were balanced without these rules, so some play very differently wit
 
 ## Historical mode
 
-Tick **Historical mode** on the title or battle selection screen, then start any battle. Clicking one of
+Turn on **Historical mode** in the Options window, then start any battle. Clicking one of
 your units draws a gold line to where it really went next, with a short note on what
 it was doing. You're free to ignore it. Each turn stands for a clock time. The notes follow the clock, not how your own battle is going.
 
