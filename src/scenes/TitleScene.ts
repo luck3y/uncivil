@@ -57,7 +57,7 @@ export class TitleScene extends Phaser.Scene {
     music.play('title');
     addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, sampleVoice);
     addToggle(this, GAME_W - 134 - 2 * (BTN_W + 8), 50, null, () => 'Save / Load', () => openSaveMenu(this));
-    addToggle(this, GAME_W - 134 - 3 * (BTN_W + 8), 50, null, () => 'Report a bug', () => {
+    addToggle(this, GAME_W - 134 - (BTN_W + 8), 50, null, () => 'Report a bug', () => {
       // the box is a web page form over the game; the game takes no clicks or keys while it is open
       this.input.enabled = false;
       this.input.keyboard?.disableGlobalCapture();
@@ -69,7 +69,7 @@ export class TitleScene extends Phaser.Scene {
     // a battle's Save button brings the battle here to be saved
     if (takeRequest()) openSaveMenu(this);
     this.add
-      .text(GAME_W - 16, 50, 'Click anywhere to start the sound', { ...lettering(12), color: '#fff8e0' })
+      .text(GAME_W - 16, 86, 'Click anywhere to start the sound', { ...lettering(12), color: '#fff8e0' })
       .setOrigin(1, 0)
       .setStroke('#1b1712', 3)
       .setName('musicHint');
