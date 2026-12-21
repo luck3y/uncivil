@@ -4,7 +4,7 @@
 // defend) shape where units want to be.
 
 import type { UnitAction } from './actions';
-import { TERRAIN, UNIT_STATS } from './data';
+import { CAPTURE_POINTS, TERRAIN, UNIT_STATS } from './data';
 import { EASY_GUESSWORK, getDifficulty } from './difficulty';
 import {
   fights,
@@ -16,6 +16,7 @@ import {
   neighbors,
   objectiveAt,
   reachableTiles,
+  strength,
   targetsFrom,
   terrainAt,
 } from './rules';
@@ -70,7 +71,29 @@ export const setRallyRange = (v: number) => { RALLY_RANGE = v; };
 export let RESERVE_ALARM = 0;
 export const setReserveAlarm = (v: number) => { RESERVE_ALARM = v; };
 
+/** Units holding posts give them up when their side is about to lose. Off for testing the old behaviour. */
+export let LAST_STAND = true;
+export const setLastStand = (v: boolean) => { LAST_STAND = v; };
+/** How far above its breaking point an army is "close to breaking", as a share of the strength it fielded. */
+export const LAST_STAND_MARGIN = 0.1;
+export let LAST_STAND_ROUT = true;
+export const setLastStandRout = (v: boolean) => { LAST_STAND_ROUT = v; };
+
 // --- orders -----------------------------------------------------------------
+
+/**
+ * A side about to lose: an enemy unit is part way through taking one of its objectives, or its army is close to
+ * breaking. Returns the objective to save, true for an army near its breaking point, or null.
+ */
+function aboutToLose(state: GameState, side: Side): { x: number; y: number } | true | null {
+  const taking = state.objectives.find(
+    (q) => q.owner === side && q.capturePoints < CAPTURE_POINTS && state.units.some((e) => e.side !== side && e.x === q.x && e.y === q.y),
+  );
+  if (taking) return taking;
+  const line = state.scenario.routThreshold[side];
+  if (LAST_STAND_ROUT && line > 0 && strength(state, side) < (line + LAST_STAND_MARGIN) * state.fielded[side]) return true;
+  return null;
+}
 
 function effectiveOrder(state: GameState, u: Unit): AIOrder {
   const o = u.order;
@@ -81,6 +104,10 @@ function effectiveOrder(state: GameState, u: Unit): AIOrder {
     return { kind: 'defend', x: u.haltedAt.x, y: u.haltedAt.y, radius: 1 };
   }
   if (o.kind === 'hold' || o.kind === 'defend') {
+    // holding a post is for a battle still in the balance: about to lose, everyone joins in
+    const losing = LAST_STAND ? aboutToLose(state, u.side) : null;
+    if (losing === true) return { kind: 'attack' };
+    if (losing) return { kind: 'defend', x: losing.x, y: losing.y, radius: 1 };
     if (o.reserveFor) {
       const obj = state.objectives.find((q) => q.id === o.reserveFor);
       if (obj && obj.owner === u.side && state.units.some((e) => e.side !== u.side && manhattan(e, obj) <= (o.alarm ?? RESERVE_ALARM))) {

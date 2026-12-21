@@ -62,7 +62,7 @@ export const ATLANTA: Scenario = {
   turnLimit: 16,
   turnLimitWinner: 'union',
   noRoutWhileWaiting: ['confederate'],
-  routThreshold: { union: 0.2, confederate: 0.12 },
+  routThreshold: { union: 0.26, confederate: 0.12 },
   objectives: [{ id: 'baldhill', name: 'Bald Hill', x: 9, y: 8, owner: 'union', capturedBy: 'confederate' }],
 
   units: [
@@ -165,13 +165,13 @@ export const ATLANTA: Scenario = {
       'Hardee is about to come out of the woods behind you, in the south and southeast, on turns 2 to 4.',
       'Cheatham will attack from the city around turn 7. Do not strip that side bare to save the other one.',
       'VICTORY: Hold Bald Hill for 16 turns, or break the Confederate army (reduce it below 12% strength after turn 4).',
-      'DEFEAT: Lose Bald Hill, or fall below 20% strength.',
+      'DEFEAT: Lose Bald Hill, or fall below 26% strength.',
     ],
     confederate: [
       'You command the Army of Tennessee. Johnston has been sent home for retreating. You have been given the army to fight.',
       'Hardee has marched all night around the Union left. His men arrive in the south on turns 2 to 4, behind the enemy.',
       "Cheatham's corps waits in the city's trenches. Wheeler's cavalry can go for the wagon trains at Decatur.",
-      'VICTORY: Capture Bald Hill with infantry (it takes two or more turns), or break the Union army (reduce it below 20% strength).',
+      'VICTORY: Capture Bald Hill with infantry (it takes two or more turns), or break the Union army (reduce it below 26% strength).',
       'DEFEAT: Fail to win within 16 turns, or fall below 12% strength after turn 4.',
     ],
   },

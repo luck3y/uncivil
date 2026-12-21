@@ -64,10 +64,10 @@ export const FIVE_FORKS: Scenario = {
     { text: 'Dinwiddie Court House', aka: ['Dinwiddie'], x: 10.5, y: 14, area: [[10, 14, 11, 14]] },
   ],
   firstSide: 'union',
-  turnLimit: 18,
+  turnLimit: 14,
   turnLimitWinner: 'confederate',
   noRoutWhileWaiting: ['union'],
-  routThreshold: { union: 0.2, confederate: 0.15 },
+  routThreshold: { union: 0.23, confederate: 0.05 },
   objectives: [{ id: 'forks', name: 'Five Forks', x: 9, y: 4, owner: 'confederate', capturedBy: 'union' }],
 
   units: [
@@ -155,15 +155,15 @@ export const FIVE_FORKS: Scenario = {
       'On the first day you are outnumbered. Keep your horsemen alive until help comes.',
       'Custer arrives on turn 2. The infantry of the Fifth Corps arrives in the east on turns 5 to 7.',
       'The weak spot is the east end of the works, the angle.',
-      'VICTORY: Capture Five Forks with infantry (capturing takes two or more turns), or break the Confederate force (reduce it below 15% strength).',
-      'DEFEAT: Fail to win within 18 turns, or fall below 20% strength after turn 7.',
+      'VICTORY: Capture Five Forks with infantry (capturing takes two or more turns), or break the Confederate force (reduce it below 5% strength).',
+      'DEFEAT: Fail to win within 14 turns, or fall below 23% strength after turn 7.',
     ],
     confederate: [
       "You command Pickett's force, the last men Lee can spare. If Five Forks falls, so does the railroad, and then Richmond.",
       'You get no reinforcements. The enemy gets thirteen brigades, most of them on turns 5 to 7.',
       'On the first day you are the stronger side. Hit the cavalry then, but be back in your works in time.',
-      'VICTORY: Hold Five Forks for 18 turns, or break the Union force (reduce it below 20% strength after turn 7).',
-      'DEFEAT: Lose Five Forks, or fall below 15% strength.',
+      'VICTORY: Hold Five Forks for 14 turns, or break the Union force (reduce it below 23% strength after turn 7).',
+      'DEFEAT: Lose Five Forks, or fall below 5% strength.',
     ],
   },
 

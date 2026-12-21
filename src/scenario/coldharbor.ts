@@ -61,7 +61,7 @@ export const COLD_HARBOR: Scenario = {
   firstSide: 'confederate',
   turnLimit: 15,
   turnLimitWinner: 'confederate',
-  routThreshold: { union: 0.1, confederate: 0.1 },
+  routThreshold: { union: 0.1, confederate: 0.2 },
   noRoutWhileWaiting: ['union'],
   objectives: [
     { id: 'new', name: 'New Cold Harbor', x: 6, y: 7, owner: 'confederate', capturedBy: 'union' },
@@ -162,7 +162,7 @@ export const COLD_HARBOR: Scenario = {
       'Take New Cold Harbor. Smith arrives from the north on turn 3, and Hancock from the south on turn 6.',
       'There is a gap in the line by the swampy ravine. Nobody on the other side has noticed it yet.',
       'Do not attack everywhere at once. That has been tried.',
-      'VICTORY: Capture New Cold Harbor with infantry (it takes two or more turns), or break the Confederate army (reduce it below 10% strength).',
+      'VICTORY: Capture New Cold Harbor with infantry (it takes two or more turns), or break the Confederate army (reduce it below 20% strength).',
       'DEFEAT: Lose Old Cold Harbor, fail to win within 15 turns, or fall below 10% strength after turn 6.',
     ],
     confederate: [
@@ -171,7 +171,7 @@ export const COLD_HARBOR: Scenario = {
       'Watch the road in the middle, and the gap by the swampy ravine. Hunton is your only reserve.',
       'Breckinridge comes up on the right on turn 6, at the same time as Hancock.',
       'VICTORY: Hold New Cold Harbor for 15 turns, capture Old Cold Harbor with infantry (it takes two or more turns), or break the Union army (reduce it below 10% strength after turn 6).',
-      'DEFEAT: Lose New Cold Harbor, or fall below 10% strength.',
+      'DEFEAT: Lose New Cold Harbor, or fall below 20% strength.',
     ],
   },
 

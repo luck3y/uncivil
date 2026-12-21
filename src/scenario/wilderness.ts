@@ -66,7 +66,7 @@ export const WILDERNESS: Scenario = {
     { text: 'Unfinished railroad', aka: ['the railroad bed'], x: 4, y: 13, area: [[0, 13, 12, 13]] },
   ],
   firstSide: 'union',
-  turnLimit: 17,
+  turnLimit: 16,
   turnLimitWinner: 'union',
   noRoutWhileWaiting: ['union', 'confederate'],
   routThreshold: { union: 0.1, confederate: 0.2 },
@@ -222,7 +222,7 @@ export const WILDERNESS: Scenario = {
       "You command Grant's army on its way to Richmond. Hold the Brock Road crossroads, and the road stays open.",
       "Getty must reach the crossroads before Hill's men do. Only a few hundred troopers stand in their way.",
       'Hancock comes up from the south on turns 4 to 6, and Burnside on turns 8 and 9. Longstreet comes to help Lee on turns 8 and 9.',
-      "VICTORY: Capture Lee's headquarters at the Tapp farm with infantry (it takes two or more turns), hold the crossroads for 17 turns, or break the Confederate army (reduce it below 20% strength once all of it is here).",
+      "VICTORY: Capture Lee's headquarters at the Tapp farm with infantry (it takes two or more turns), hold the crossroads for 16 turns, or break the Confederate army (reduce it below 20% strength once all of it is here).",
       'DEFEAT: Lose the crossroads, or fall below 15% strength once your whole army is here.',
     ],
     confederate: [
@@ -230,7 +230,7 @@ export const WILDERNESS: Scenario = {
       "Two of your three corps are here. Send Hill down the Plank Road to the crossroads, before Hancock's men can fill the woods around it.",
       'Longstreet arrives on turns 8 and 9. An unfinished railroad leads around the enemy\'s flank in the south.',
       'VICTORY: Capture the Brock Road crossroads with infantry (it takes two or more turns), or break the Union army (reduce it below 10% strength once all of it is here).',
-      'DEFEAT: Lose your headquarters at the Tapp farm, fail to win within 17 turns, or fall below 20% strength once your whole army is here.',
+      'DEFEAT: Lose your headquarters at the Tapp farm, fail to win within 16 turns, or fall below 20% strength once your whole army is here.',
     ],
   },
 

@@ -66,7 +66,7 @@ export const NASHVILLE: Scenario = {
   firstSide: 'union',
   turnLimit: 14,
   turnLimitWinner: 'confederate',
-  routThreshold: { union: 0.1, confederate: 0.1 },
+  routThreshold: { union: 0.1, confederate: 0.25 },
   objectives: [
     { id: 'shys', name: "Shy's Hill", x: 8, y: 11, owner: 'confederate', capturedBy: 'union' },
     { id: 'negley', name: 'Fort Negley', x: 13, y: 2, owner: 'union', capturedBy: 'confederate' },
@@ -154,7 +154,7 @@ export const NASHVILLE: Scenario = {
       "Take Shy's Hill. It holds up the left end of his second line.",
       'His left is weak: five small redoubts, and few men between them. Wheel around it with Smith and the cavalry.',
       'Keep his right busy with Steedman, so that nobody leaves it.',
-      "VICTORY: Capture Shy's Hill with infantry within 14 turns, or break the Confederate army (reduce it below 10% strength).",
+      "VICTORY: Capture Shy's Hill with infantry within 14 turns, or break the Confederate army (reduce it below 25% strength).",
       'DEFEAT: Lose Fort Negley, fail to win within 14 turns, or fall below 10% strength.',
     ],
     confederate: [
@@ -163,7 +163,7 @@ export const NASHVILLE: Scenario = {
       'The blow will fall on your left. Bring brigades over from the right before it is too late.',
       'Fall back from one line to the next while you still can.',
       "VICTORY: Hold Shy's Hill for 14 turns, capture Fort Negley with infantry, or break the Union army (reduce it below 10% strength).",
-      "DEFEAT: Lose Shy's Hill, or fall below 10% strength.",
+      "DEFEAT: Lose Shy's Hill, or fall below 25% strength.",
     ],
   },
 
