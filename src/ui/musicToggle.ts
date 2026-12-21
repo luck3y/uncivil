@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { DIALOG_SECONDS, DIFFICULTIES, difficultyName, getDifficulty, setDifficulty, getAdvanced, getAutoDialog, getDialogSeconds, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getVolume, setAdvanced, setAutoDialog, setDialogSeconds, setHistorical, setSkipDialog, setSkipNotes, setTypeDialog, setVolume, type VolumeKind } from './settings';
+import { VERSION_LABEL } from './bugReport';
 import { lettering, INK, PAPER, PAPER_DARK } from './theme';
 import { dialogPanel, icon, makeSlider, plaque, stretched } from './widgets';
 
@@ -101,12 +102,31 @@ export function addAudioControls(scene: Phaser.Scene, x: number, y: number, capt
   return () => options !== null;
 }
 
+const REPO_URL = 'https://github.com/luck3y/uncivil';
+
+/** What each option does, shown when the pointer is over its (i) icon. */
+const HELP: Record<string, string> = {
+  Music: 'How loud the music plays. Slide it to zero to turn the music off.',
+  Sounds: 'How loud the gunfire, cannon and other battle sounds are.',
+  Speech: 'How loud the spoken dialog and shouted orders are.',
+  'Auto dialog': 'Dialog moves on by itself, without a click. A bar under the dialog box shows when the next line comes.',
+  'Dialog speed': 'How long each line of dialog stays up when Auto dialog is on: 3 to 7 seconds.',
+  'Type out dialog': 'Shows dialog one letter at a time. Off shows each line at once.',
+  'Skip dialog': 'Leaves out the conversations between commanders. Orders, turn banners and the battle log still appear.',
+  'Historical mode': 'Click one of your units to see a gold line to where it really went next, with a note on what it was doing.',
+  'Skip historical notes': 'In historical mode, keeps the gold lines but leaves out the notes that explain them.',
+  Computer: 'How well the computer plays against you.',
+  'Advanced rules':
+    'Zones of control: a unit must stop when it steps next to an enemy. Flanking: each extra friend next to the target adds 10% damage. Set it before a battle or campaign; it is locked during a battle.',
+};
+
 /** The options panel: volume sliders, auto dialog and what to skip, with its top right corner at (right, y). */
 function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, drawSounds: () => void) {
   // the walnut frame is 18 pixels wide: keep everything at least 26 from the edges
-  const w = 396;
-  const h = 516;
-  const sliderX = 196;
+  const w = 428;
+  const h = 580;
+  const sliderX = 228;
+  const infoX = 212; // the column of (i) icons, between the labels and the controls
   const sliderW = 118;
   const x = right - w;
   const layer = scene.add.container(0, 0).setDepth(DEPTH + 10);
@@ -121,7 +141,42 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     ['speech', 'Speech', sampleSpeech],
   ];
   const rowY = (i: number) => y + 46 + i * 40 + (i > 2 ? 10 : 0) + (i > 6 ? 10 : 0) + (i > 8 ? 10 : 0); // gaps before the dialog options, history and how the game plays
-  const label = (cy: number, text: string) => scene.add.text(x + 28, cy, text, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5);
+  // the description box beside the panel, for whichever (i) the pointer is over
+  const tipW = 250;
+  const tipBox = scene.add.graphics();
+  const tipText = scene.add.text(0, 0, '', { ...lettering(14), color: INK, lineSpacing: 2 }).setWordWrapWidth(tipW - 24);
+  const tip = scene.add.container(0, 0, [tipBox, tipText]).setVisible(false);
+  const showTip = (cy: number, text: string) => {
+    tipText.setText(text).setPosition(12, 10);
+    const th = tipText.height + 20;
+    tipBox.clear();
+    tipBox.fillStyle(0x000000, 0.35).fillRoundedRect(4, 4, tipW, th, 6);
+    tipBox.fillStyle(PAPER, 1).fillRoundedRect(0, 0, tipW, th, 6);
+    tipBox.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(0, 0, tipW, th, 6);
+    tip.setPosition(x - tipW - 10, Math.max(8, Math.min(cy - th / 2, scene.scale.height - th - 8))).setVisible(true);
+  };
+  const infoZones: Phaser.GameObjects.Zone[] = [];
+  const info = (cy: number, text: string) => {
+    const cx = x + infoX;
+    const dot = scene.add.graphics();
+    dot.fillStyle(0x2f4e8c, 1).fillCircle(cx, cy, 7.5);
+    dot.lineStyle(1.5, 0x2b2419, 1).strokeCircle(cx, cy, 7.5);
+    const i = scene.add.text(cx, cy, 'i', { ...lettering(13, 'bold'), color: '#fff8e0' }).setOrigin(0.5);
+    const zone = scene.add.zone(cx, cy, 22, 22).setInteractive({ cursor: 'help' });
+    zone.on('pointerover', () => showTip(cy, text));
+    zone.on('pointerout', () => tip.setVisible(false));
+    // on a touch screen there is no hover: a tap shows the description instead
+    zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+      ev.stopPropagation();
+      showTip(cy, text);
+    });
+    layer.add([dot, i, zone]);
+    infoZones.push(zone);
+  };
+  const label = (cy: number, text: string) => {
+    if (HELP[text]) info(cy, HELP[text]);
+    return scene.add.text(x + 28, cy, text, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5);
+  };
   const valueText = (cy: number) => scene.add.text(right - 28, cy, '', { ...lettering(14), color: INK }).setOrigin(1, 0.5);
   const redraws = rows.map(([kind, name, sample], i) => {
     const cy = rowY(i);
@@ -247,5 +302,25 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   layer.add([label(dy, 'Computer'), pick, ...words.map((k) => k.t)]);
   // a battle keeps the rules it started with, and a campaign the rules it was begun with
   addSwitch(10, 'Advanced rules', getAdvanced, setAdvanced, scene.scene.key === 'battle');
+
+  // where the game lives, and which version this is
+  const fy = rowY(10) + 25;
+  layer.add(scene.add.rectangle(x + 26, fy, w - 52, 1, 0x8b7d5a).setOrigin(0));
+  const link = scene.add
+    .text(x + w / 2, fy + 24, 'github.com/luck3y/uncivil', { ...lettering(15, 'bold'), color: '#2f4e8c' })
+    .setOrigin(0.5)
+    .setInteractive({ useHandCursor: true });
+  const underline = scene.add.rectangle(link.x, link.y + 10, link.width, 1.5, 0x2f4e8c);
+  link.on('pointerover', () => (link.setColor('#8b2a1f'), underline.setFillStyle(0x8b2a1f)));
+  link.on('pointerout', () => (link.setColor('#2f4e8c'), underline.setFillStyle(0x2f4e8c)));
+  link.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+    ev.stopPropagation();
+    window.open(REPO_URL, '_blank', 'noopener');
+  });
+  const version = scene.add.text(x + w / 2, fy + 48, VERSION_LABEL, { ...lettering(13), color: '#6b5d42' }).setOrigin(0.5);
+  layer.add([link, underline, version]);
+  // the (i) icons sit inside the switches' rows: put them on top, so they get the pointer first
+  for (const z of infoZones) layer.remove(z).add(z);
+  layer.add(tip);
   return { layer, refresh };
 }
