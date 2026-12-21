@@ -65,7 +65,7 @@ than usual (`HANDICAP`). The tutorial is not affected. The code is in `src/scena
 
 ## Advanced rules
 
-Optional, all off by default. In the Options window, click **Choose** beside **Advanced rules** to
+Optional, and off by default except where noted. In the Options window, click **Choose** beside **Advanced rules** to
 tick the ones you want before you start a battle or a campaign. A battle keeps the rules it
 started with, so the list is locked during one. A campaign keeps the rules it was begun with
 until you start over, so the list is locked on the Campaign screen while one is under way.
@@ -75,9 +75,13 @@ The list also holds **Annihilation** (see Annihilation above).
 - **Flanking:** each other friendly unit next to the target adds 10% to the damage, up to 30% for three. It works both ways: a unit that charges into a pocket takes more return fire. The attack forecast shows the bonus.
 - **Eval bar:** a thin bar down the map's left edge shows who is winning and by how much, like a chess engine's evaluation bar. Each side's colour fills it from one end, your own side's from the bottom. The leading side's chance of winning shows beside its end, and hovering over the bar names the side. It only shows the battle and changes nothing, so a battle with only the eval bar on doesn't count as one with advanced rules.
 
+Under **Campaign only** are rules that carry things from one battle of a campaign to the next. A single battle ignores them.
+
+- **Veteran brigades** (on by default): a brigade that fights in more than one battle, such as the Iron Brigade or the Stonewall Brigade, earns a veteran star each time it comes through a battle after taking 2 strength points off the enemy, up to three. Each star adds 5% to the damage it deals. A brigade that is destroyed loses its stars. Brigades are known by name without their commander, so "Iron Brigade (Meredith)" and "Iron Brigade (Gibbon)" are the same one; numbered ones like "2nd Brigade" don't count. The Campaign screen tells you the stars won and lost in the last battle and which veterans fight in the next, and a veteran's stars show in the side panel. The code is in `src/engine/veterans.ts` and `src/campaign.ts`.
+
 To add a rule, give it an id, a name and a description in `ADVANCED_RULES` in
 `src/engine/rules.ts`, then check `hasRule(state, id)` where it changes the game. It appears
-in the list by itself.
+in the list by itself. Mark a campaign rule with `campaign: true`.
 
 The battles were balanced without these rules, so some play very differently with them: Fort Donelson's breakout, for one, rarely succeeds. The tutorial is not affected. The code is in `src/engine/rules.ts` (`enemyZone` and `flankFactor`).
 

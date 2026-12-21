@@ -1,7 +1,8 @@
 // Campaign progress, remembered in the browser when storage is available.
 
 import { ruleList, type AdvancedRule } from './engine/rules';
-import type { Scenario, Side, UnitSpec, WinReason } from './engine/types';
+import type { GameState, Scenario, Side, UnitSpec, WinReason } from './engine/types';
+import { lineageOf, MAX_STARS, STAR_DAMAGE } from './engine/veterans';
 import { BATTLES } from './scenario/index';
 import { getHistorical } from './ui/settings';
 
@@ -23,9 +24,19 @@ export interface Campaign {
   results: Record<string, BattleRecord>;
   /** Every battle is fought until one army is destroyed. */
   annihilation: boolean;
-  /** Every battle uses zones of control and flanking. */
   /** The advanced rules every battle of the campaign uses. */
   advanced: AdvancedRule[];
+  /** Veteran brigades: stars earned, by lineage (veterans.ts). */
+  veterans: Record<string, number>;
+  /** What changed for the veterans in the battle fought last. */
+  veteranNews: VeteranNews[];
+}
+
+export interface VeteranNews {
+  /** Lineage, e.g. "union:Iron Brigade". */
+  lineage: string;
+  /** Stars now; 0 when the brigade was destroyed and lost the ones it had. */
+  stars: number;
 }
 
 /** Campaign points for each battle. */
@@ -49,7 +60,10 @@ function load(c: (Partial<Campaign> & { won?: Record<string, boolean> }) | null)
   for (const [id, r] of Object.entries(c.results ?? {})) if (isSide(r?.winner)) results[id] = r;
   // older versions saved only whether the player won
   if (c.side && !c.results) for (const [id, won] of Object.entries(c.won ?? {})) results[id] = { winner: won ? c.side : other(c.side) };
-  return { side: c.side, results, annihilation: c.annihilation === true, advanced: ruleList(c.advanced) };
+  const veterans: Record<string, number> = {};
+  for (const [k, n] of Object.entries(c.veterans ?? {})) if (typeof n === 'number' && n > 0) veterans[k] = Math.min(MAX_STARS, Math.round(n));
+  const veteranNews = Array.isArray(c.veteranNews) ? c.veteranNews.filter((v) => typeof v?.lineage === 'string' && typeof v.stars === 'number') : [];
+  return { side: c.side, results, annihilation: c.annihilation === true, advanced: ruleList(c.advanced), veterans, veteranNews };
 }
 
 function save() {
@@ -77,7 +91,7 @@ export function replaceCampaign(saved: unknown) {
 }
 
 export function startCampaign(side: Side | null, annihilation: boolean, advanced: AdvancedRule[] = []) {
-  campaign = { side, results: {}, annihilation, advanced };
+  campaign = { side, results: {}, annihilation, advanced, veterans: {}, veteranNews: [] };
   save();
 }
 
@@ -86,10 +100,67 @@ export function endCampaign() {
   save();
 }
 
-export function recordBattle(id: string, result: BattleRecord) {
+/** Whether the campaign uses one of the campaign rules. */
+export const campaignRule = (c: Campaign, rule: AdvancedRule): boolean => c.advanced.includes(rule);
+
+/** Note how a battle of the campaign ended, and what it did to the veterans. `state` is the battle as it ended. */
+export function recordBattle(id: string, result: BattleRecord, state?: GameState) {
   if (!campaign) return;
   campaign.results[id] = result;
+  if (state && campaignRule(campaign, 'veterans')) campaign.veteranNews = updateVeterans(campaign, state);
   save();
+}
+
+/** The lineages of every unit that fought in a battle: there from the start, or arrived by its end. */
+function lineagesIn(scenario: Scenario, byTurn = Infinity): Set<string> {
+  const specs = [...scenario.units, ...scenario.reinforcements.filter((r) => r.turn <= byTurn).flatMap((r) => r.units)];
+  return new Set(specs.map((u) => lineageOf({ side: u.side, name: u.name, type: u.type })).filter((k): k is string => !!k));
+}
+
+/** Lineages that fight in more than one battle: the only ones whose stars can ever count. */
+const RECURRING: Set<string> = (() => {
+  const count = new Map<string, number>();
+  for (const b of BATTLES) if (!b.tutorial) for (const k of lineagesIn(b)) count.set(k, (count.get(k) ?? 0) + 1);
+  return new Set([...count].filter(([, n]) => n > 1).map(([k]) => k));
+})();
+
+/**
+ * A star for each brigade that came through the battle after taking STAR_DAMAGE off the enemy, and none left
+ * for one destroyed. Returns what changed.
+ */
+function updateVeterans(c: Campaign, state: GameState): VeteranNews[] {
+  const news: VeteranNews[] = [];
+  const dealt = new Map<string, number>();
+  for (const u of state.units) {
+    const k = lineageOf(u);
+    if (k) dealt.set(k, (dealt.get(k) ?? 0) + (u.dealt ?? 0));
+  }
+  const away = state.scenario.units.concat(state.scenario.reinforcements.flatMap((r) => r.units)).filter((u) => state.escaped.includes(u.id));
+  for (const u of away) {
+    const k = lineageOf({ side: u.side, name: u.name, type: u.type });
+    if (k && !dealt.has(k)) dealt.set(k, 0);
+  }
+  for (const k of lineagesIn(state.scenario, state.turn)) {
+    if (!RECURRING.has(k)) continue;
+    const had = c.veterans[k] ?? 0;
+    const done = dealt.get(k);
+    if (done === undefined) {
+      if (had) news.push({ lineage: k, stars: 0 });
+      delete c.veterans[k];
+    } else if (done >= STAR_DAMAGE && had < MAX_STARS) {
+      c.veterans[k] = had + 1;
+      news.push({ lineage: k, stars: had + 1 });
+    }
+  }
+  return news;
+}
+
+/** The veterans that fight in a battle, with their stars. */
+export function veteransIn(c: Campaign, battle: Scenario): Record<string, number> {
+  if (!campaignRule(c, 'veterans')) return {};
+  const out: Record<string, number> = {};
+  for (const k of lineagesIn(battle)) if (c.veterans[k]) out[k] = c.veterans[k];
+  return out;
 }
 
 /** The next battle not yet fought, or null when they all have been. */

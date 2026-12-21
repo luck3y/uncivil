@@ -36,7 +36,7 @@ import {
 } from './settings';
 import { canSpeak } from '../audio/speech';
 import { UNIT_STATS } from '../engine/data';
-import { ADVANCED_RULES, type AdvancedRule } from '../engine/rules';
+import { ADVANCED_RULES, CAMPAIGN_RULES, type AdvancedRule } from '../engine/rules';
 import type { Side, Unit, UnitType } from '../engine/types';
 import { makeUnitCounter } from './draw';
 import { VERSION_LABEL } from './bugReport';
@@ -160,7 +160,7 @@ const HELP: Record<string, string> = {
   'Historical mode': 'Click one of your units to see a gold line to where it really went next, with a note on what it was doing.',
   'Skip historical notes': 'In historical mode, keeps the gold lines but leaves out the notes that explain them.',
   Computer: 'How well the computer plays against you.',
-  'Advanced rules': 'Optional extra rules, and Annihilation. Choose which ones a new battle or campaign uses. A battle or campaign keeps the ones it began with.',
+  'Advanced rules': 'Optional extra rules, Annihilation, and rules for campaigns only. Choose which ones a new battle or campaign uses. A battle or campaign keeps the ones it began with.',
 };
 
 /** A tick box centred on (cx, cy), in `layer`. Clicking it calls `toggle`, unless it is locked (greyed out). */
@@ -198,17 +198,35 @@ const ANNIHILATION_HELP =
   "Win only by destroying every enemy unit: no objectives, turn limit or routs. Once the battle's usual turn limit has passed, computer units stop guarding places and come after you.";
 
 /** The rows of the advanced rules list: each rule, then Annihilation. `fixed` gives the values that can't change. */
-function ruleRows(fixed?: FixedRules) {
-  return [
-    ...ADVANCED_RULES.map((rule) => ({
-      name: rule.name as string,
-      help: rule.help as string,
-      on: () => (fixed ? fixed.rules() : getAdvanced()).includes(rule.id),
-      set: (v: boolean) => setRule(rule.id, v),
-    })),
-    { name: 'Annihilation', help: ANNIHILATION_HELP, on: () => (fixed ? fixed.annihilation() : getAnnihilation()), set: setAnnihilation },
-  ];
+interface RuleRow {
+  name: string;
+  help: string;
+  on: () => boolean;
+  set: (v: boolean) => void;
 }
+
+/** The rules in the list, then under a heading those for campaigns only. */
+function ruleSections(fixed?: FixedRules): { rows: RuleRow[]; campaign: RuleRow[] } {
+  const row = (rule: (typeof ADVANCED_RULES)[number]): RuleRow => ({
+    name: rule.name,
+    help: rule.help,
+    on: () => (fixed ? fixed.rules() : getAdvanced()).includes(rule.id),
+    set: (v: boolean) => setRule(rule.id, v),
+  });
+  return {
+    rows: [
+      ...ADVANCED_RULES.filter((r) => !CAMPAIGN_RULES.includes(r.id)).map(row),
+      { name: 'Annihilation', help: ANNIHILATION_HELP, on: () => (fixed ? fixed.annihilation() : getAnnihilation()), set: setAnnihilation },
+    ],
+    campaign: ADVANCED_RULES.filter((r) => CAMPAIGN_RULES.includes(r.id)).map(row),
+  };
+}
+
+/** Every rule in the list, for the summary in the options. */
+const ruleRows = (fixed?: FixedRules): RuleRow[] => {
+  const { rows, campaign } = ruleSections(fixed);
+  return [...rows, ...campaign];
+};
 
 /**
  * The list of advanced rules, each with a tick box and an (i), with its top right corner at (right, y). A battle or a
@@ -217,14 +235,21 @@ function ruleRows(fixed?: FixedRules) {
  */
 function openRules(scene: Phaser.Scene, right: number, y: number, changed: () => void, fixed?: FixedRules) {
   const locked = !!fixed;
-  const rows = ruleRows(fixed);
+  const { rows, campaign } = ruleSections(fixed);
   const w = 300;
   const rowH = 40;
-  const h = 64 + rows.length * rowH + (locked ? 40 : 0);
+  const headH = 34;
+  const h = 64 + (rows.length + campaign.length) * rowH + (campaign.length ? headH : 0) + (locked ? 40 : 0);
   const { layer, x } = sidePanel(scene, right, y, w, h, 'Advanced rules');
   const help = makeHelp(scene, layer);
-  rows.forEach((row, i) => {
-    const cy = y + 50 + i * rowH;
+  const all = [...rows, ...campaign];
+  if (campaign.length) {
+    const hy = y + 50 + rows.length * rowH - 4;
+    layer.add(scene.add.graphics().lineStyle(1.5, 0x8b7d5a, 1).lineBetween(x + 24, hy - 12, x + w - 24, hy - 12));
+    layer.add(scene.add.text(x + 28, hy + 6, 'Campaign only', { ...lettering(14, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
+  }
+  all.forEach((row, i) => {
+    const cy = y + 50 + i * rowH + (i >= rows.length ? headH : 0);
     const name = scene.add.text(x + 28, cy, row.name, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5).setAlpha(locked ? 0.45 : 1);
     layer.add(name);
     tickBox(scene, layer, x + w - 41, cy, row.on, () => {

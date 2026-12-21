@@ -5,6 +5,7 @@ import { historicalMove, historicalTime, nextHistoricalAction, type HistoricalMo
 import { TERRAIN, UNIT_STATS } from '../engine/data';
 import {
   attackRange,
+  CAMPAIGN_RULES,
   canCapture,
   canRout,
   comingArrivals,
@@ -43,7 +44,8 @@ import { makeEvalBar } from '../ui/evalBar';
 import { enemyNear, marchLegs, marchPath, marchStop } from '../engine/march';
 import { sfx, type Voice } from '../audio/sfx';
 import { canSpeak, isSaying, onVoicesChanged } from '../audio/speech';
-import { campaignEdge, getCampaign, nextBattle, recordBattle, type BattleRecord } from '../campaign';
+import { campaignEdge, getCampaign, nextBattle, recordBattle, veteransIn, type BattleRecord } from '../campaign';
+import { VETERAN_BONUS, veteranStars } from '../engine/veterans';
 import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
@@ -282,8 +284,12 @@ export class BattleScene extends Phaser.Scene {
       // a replay stops where the history does; the extra turns are for players
       scenario = { ...scenario, turnLimit: Math.min(scenario.turnLimit, scenario.history.times.length) };
     }
-    if (this.advanced.length && !scenario.tutorial) scenario = { ...scenario, advanced: this.advanced };
     const campaign = this.campaign ? getCampaign() : null;
+    // the campaign rules only count in a campaign
+    const rules = campaign ? this.advanced : this.advanced.filter((r) => !CAMPAIGN_RULES.includes(r));
+    if (rules.length && !scenario.tutorial) scenario = { ...scenario, advanced: rules };
+    const veterans = campaign && !scenario.tutorial ? veteransIn(campaign, scenario) : {};
+    if (Object.keys(veterans).length) scenario = { ...scenario, veterans };
     const edge = campaign && campaignEdge(campaign, scenario);
     this.state = createGame(scenario, Date.now(), edge ? [edge.unit] : []);
     noteBattle(this.state, [this.playMode, this.campaign ? 'campaign' : '', this.annihilation ? 'annihilation' : '', this.advanced.length ? `advanced:${this.advanced.join(',')}` : '', getHistorical() ? 'historical' : ''].filter(Boolean).join(' '));
@@ -745,7 +751,7 @@ export class BattleScene extends Phaser.Scene {
     const record: BattleRecord = { ...res, turn: this.state.turn, left: { union: left('union'), confederate: left('confederate') } };
     const before = this.campaign && getCampaign();
     const unfinished = before && !!nextBattle(before);
-    if (this.campaign) recordBattle(this.battleId, record);
+    if (this.campaign) recordBattle(this.battleId, record, this.state);
     await this.wait(900); // let the capture call or last volley finish
     const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
     const lost = human.length === 1 && human[0] !== res.winner;
@@ -1722,6 +1728,8 @@ export class BattleScene extends Phaser.Scene {
       if (command) out.push(command);
       out.push(`${focus.leader}`);
       out.push(`${SIDE_COLORS[focus.side].name} ${st.label}  ·  Strength ${displayHp(focus)}/10`);
+      const stars = veteranStars(this.state, focus);
+      if (stars) out.push(`Veteran ${'★'.repeat(stars)}  ·  +${Math.round(stars * VETERAN_BONUS * 100)}% damage`);
       out.push(`Move ${moveOf(this.state, focus)}  ·  ${r.max < r.min ? 'Cannot fight' : `Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}`}${focus.acted ? '  ·  done' : ''}`);
       if (ghost) out.push(`Not here yet: due ${this.dueIn(this.pinned!)}.`);
       else if (top === MAP_Y + 222) out.push(st.description);

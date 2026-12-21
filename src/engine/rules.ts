@@ -1,4 +1,5 @@
 import { ATTACK_BONUS, DEFEND_BONUS, hasBonus, moveOf } from './bonus';
+import { veteranFactor } from './veterans';
 import { noLosses, recordLoss } from './casualties';
 import { difficultyFactor } from './difficulty';
 import { BASE_DAMAGE, CAPTURE_POINTS, DAMAGE_SCALE, MAP_LEGEND, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from './data';
@@ -188,9 +189,16 @@ export function pathFromReach(
  * VIEW_RULES only show something and leave the game itself alone.
  */
 export const ADVANCED_RULES = [
+  // campaign: only for campaigns, where they carry things from one battle to the next. A single battle ignores them.
   { id: 'zoc', name: 'Zones of control', help: 'A unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away.' },
   { id: 'flanking', name: 'Flanking', help: 'Each other friendly unit next to the target adds 10% to the damage, up to 30%. It works both ways, and the attack forecast shows it.' },
   { id: 'evalbar', name: 'Eval bar', help: "A bar down the map's left edge shows who is winning and by how much, like a chess engine's. Hover over it for each side's chance." },
+  {
+    id: 'veterans',
+    name: 'Veteran brigades',
+    campaign: true,
+    help: 'A brigade that fights in more than one battle earns a veteran star each time it comes through a battle after dealing real damage, up to three. Each star adds 5% to the damage it deals. A brigade that is destroyed loses its stars.',
+  },
 ] as const;
 
 export type AdvancedRule = (typeof ADVANCED_RULES)[number]['id'];
@@ -212,8 +220,11 @@ export const hasRule = (state: GameState, rule: AdvancedRule): boolean => !state
 /** Rules that only show something, and do not make a battle one with advanced rules. */
 export const VIEW_RULES: readonly AdvancedRule[] = ['evalbar'];
 
-/** Whether any of these rules change the game. */
-export const changesGame = (rules: readonly AdvancedRule[]): boolean => rules.some((r) => !VIEW_RULES.includes(r));
+/** Rules for campaigns only. A single battle ignores them. */
+export const CAMPAIGN_RULES: readonly AdvancedRule[] = ADVANCED_RULES.filter((r) => 'campaign' in r).map((r) => r.id);
+
+/** Whether any of these rules change how a battle is fought. */
+export const changesGame = (rules: readonly AdvancedRule[]): boolean => rules.some((r) => !VIEW_RULES.includes(r) && !CAMPAIGN_RULES.includes(r));
 
 /** Whether this battle uses any advanced rule that changes the game. */
 export const advancedRules = (state: GameState): boolean => !state.scenario.tutorial && changesGame(state.scenario.advanced ?? []);
@@ -309,7 +320,12 @@ export function computeDamage(
   const dHp = Math.ceil(defenderHp / 10);
   const ground = terrainAt(state, defender.x, defender.y);
   const stars = TERRAIN[ground].defense + (hidesIn(defender, ground) ? 1 : 0);
-  const lead = (hasBonus(state, attacker, 'attack') ? ATTACK_BONUS : 1) * (hasBonus(state, defender, 'defend') ? DEFEND_BONUS : 1) * difficultyFactor(state, attacker.side, defender.side) * flankFactor(state, attacker, defender);
+  const lead =
+    (hasBonus(state, attacker, 'attack') ? ATTACK_BONUS : 1) *
+    (hasBonus(state, defender, 'defend') ? DEFEND_BONUS : 1) *
+    difficultyFactor(state, attacker.side, defender.side) *
+    flankFactor(state, attacker, defender) *
+    veteranFactor(state, attacker);
   const raw = (base + luck) * DAMAGE_SCALE * lead * (aHp / 10) * ((100 - stars * dHp) / 100);
   return Math.max(0, Math.floor(raw));
 }
@@ -391,12 +407,14 @@ export function attack(state: GameState, attacker: Unit, defender: Unit): Attack
   const before = defender.hp;
   const damage = Math.min(defender.hp, computeDamage(state, attacker, attacker.hp, defender, defender.hp, luck));
   defender.hp -= damage;
+  attacker.dealt = (attacker.dealt ?? 0) + damage;
   recordLoss(state, defender.side, defender.type, damage, defender.hp <= 0);
   let counter = 0;
   if (defender.hp > 0 && canCounter(state, attacker, attacker, defender)) {
     const cluck = Math.floor(rand(state) * 10);
     counter = Math.min(attacker.hp, computeDamage(state, defender, returnFireHp(before, defender.hp), attacker, attacker.hp, cluck));
     attacker.hp -= counter;
+    defender.dealt = (defender.dealt ?? 0) + counter;
     recordLoss(state, attacker.side, attacker.type, counter, attacker.hp <= 0);
   }
   const result: AttackResult = {

@@ -2,7 +2,8 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getAdvanced, getAnnihilation } from '../ui/settings';
-import { campaignEdge, endCampaign, getCampaign, LOSS_POINTS, nextBattle, pointsFor, standing, startCampaign, victories, WIN_POINTS, type Campaign } from '../campaign';
+import { campaignEdge, campaignRule, endCampaign, getCampaign, LOSS_POINTS, nextBattle, pointsFor, standing, startCampaign, veteransIn, victories, WIN_POINTS, type Campaign } from '../campaign';
+import { lineageName } from '../engine/veterans';
 import { changesGame } from '../engine/rules';
 import type { Scenario, Side, WinReason } from '../engine/types';
 import { BATTLES, CAMPAIGN_STORY } from '../scenario/index';
@@ -39,6 +40,24 @@ const historyNote = (id: string, winner: Side): string => {
   if (real === 'neither') return '(Historically: a draw)';
   return real && real !== winner ? `(Historically: ${SIDE_COLORS[real].name})` : '';
 };
+
+/**
+ * The veterans, for the story before a battle: stars won and lost in the battle before, and who brings stars to
+ * this one. Only the player's side, or both when the computer plays both. Empty without the rule.
+ */
+function veteranNote(c: Campaign, next: Scenario): string {
+  if (!campaignRule(c, 'veterans')) return '';
+  const mine = (k: string) => !c.side || k.startsWith(c.side + ':');
+  const label = (k: string, stars: number) => `${c.side ? '' : `${SIDE_COLORS[k.split(':')[0] as Side].name} `}${lineageName(k)}${stars ? ' ' + '★'.repeat(stars) : ''}`;
+  const parts: string[] = [];
+  const earned = c.veteranNews.filter((v) => v.stars && mine(v.lineage));
+  const lost = c.veteranNews.filter((v) => !v.stars && mine(v.lineage));
+  if (earned.length) parts.push(`New veteran stars: ${earned.map((v) => label(v.lineage, v.stars)).join(', ')}.`);
+  if (lost.length) parts.push(`Destroyed, and their stars lost: ${lost.map((v) => label(v.lineage, 0)).join(', ')}.`);
+  const here = Object.entries(veteransIn(c, next)).filter(([k]) => mine(k));
+  if (here.length) parts.push(`Veterans in this battle: ${here.map(([k, n]) => label(k, n)).join(', ')}.`);
+  return parts.join(' ');
+}
 
 /** Choose a side, then see the story and the score between battles. */
 export class CampaignScene extends Phaser.Scene {
@@ -229,6 +248,8 @@ export class CampaignScene extends Phaser.Scene {
     body.push(c.side ? CAMPAIGN_STORY[next.id][c.side] : next.blurb);
     const edge = campaignEdge(c, next);
     if (edge) body.push(c.side ? `★ ${edge.text}` : `★ ${edge.unit.name} joins the ${SIDE_COLORS[edge.side].name} army, as a reward for that win.`);
+    const veterans = veteranNote(c, next);
+    if (veterans) body.push(veterans);
     if (last) {
       const { points } = standing(c);
       body.push(`Campaign points: Union ${points.union}, Confederate ${points.confederate}`);

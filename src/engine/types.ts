@@ -62,6 +62,8 @@ export interface Unit {
   haltedAt?: Point;
   /** A player's marching orders: where the unit marches on to by itself at the end of its side's turns (march.ts). */
   march?: Point;
+  /** Strength (0-100) it has taken off the enemy this battle, by its own attacks and its return fire. */
+  dealt?: number;
 }
 
 export interface Objective {
@@ -201,6 +203,8 @@ export interface Scenario {
   annihilation?: { ordersEnd: number };
   /** The advanced rules in use (ADVANCED_RULES in rules.ts). Never in the tutorial. */
   advanced?: AdvancedRule[];
+  /** In a campaign with veteran brigades: the stars each brigade has earned, by lineage (veterans.ts). */
+  veterans?: Record<string, number>;
   /** What the water is called here, e.g. { river: 'Owl Creek' }. */
   terrainNames?: Partial<Record<Terrain, string>>;
   /** Snow on the ground. */
