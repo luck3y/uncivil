@@ -382,6 +382,16 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 9, y: 8 } }),
   ],
 
+  'brandy-station-1863': [
+    army('Cavalry Corps', 'Pleasonton', '', [
+      corps('Right wing', 'Buford', 'u_davis u_devin u_whiting u_ames u_robertson'),
+      corps('Left wing', 'D. McM. Gregg', 'u_wyndham u_kilpatrick u_martin u_russell', [
+        div('2nd Cavalry Division', 'Duffié', 'u_cesnola u_igregg'),
+      ]),
+    ], { at: ['u_ames'] }),
+    army('Cavalry Division', 'Stuart', 'c_jones c_beckham c_whflee c_hampton c_robertson c_butler c_carter c_munford', [], { at: { x: 11, y: 7 } }),
+  ],
+
   'gettysburg-1863': [
     army('Army of the Potomac', 'Meade', '', [
       corps('I Corps', 'Reynolds', 'u_wainwright', [

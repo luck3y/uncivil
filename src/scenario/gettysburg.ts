@@ -371,11 +371,11 @@ export const GETTYSBURG: Scenario = {
 
   edge: {
     union: {
-      text: "News of your win in Mississippi puts fresh heart in the Eleventh Corps: Krzyzanowski's brigade has hurried ahead to Cemetery Hill.",
+      text: "News of your cavalry's win at Brandy Station puts fresh heart in the Eleventh Corps: Krzyzanowski's brigade has hurried ahead to Cemetery Hill.",
       unit: { id: 'u_krzy', side: 'union', type: 'infantry', name: '2nd Brigade (Krzyzanowski)', leader: 'Col. Wladimir Krzyzanowski', x: 12, y: 6, hp: 80, order: { kind: 'defend', x: 11, y: 6, radius: 2 } },
     },
     confederate: {
-      text: "Your win in Mississippi means Richmond can spare men for Lee: Corse's Virginians, left behind in history, march with Hill.",
+      text: "Your win at Brandy Station means Richmond can spare men for Lee: Corse's Virginians, left behind in history, march with Hill.",
       unit: { id: 'c_corse', side: 'confederate', type: 'infantry', name: "Corse's Virginians", leader: 'Brig. Gen. Montgomery Corse', x: 0, y: 5 },
     },
   },

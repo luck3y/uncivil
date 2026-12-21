@@ -6,7 +6,14 @@ import { STORIES, type Story } from './stories';
 
 /** By character id. Anyone new in a battle needs an entry here to get a Wikipedia button in the gallery. */
 const LIVES: Record<string, [page: string, years: string]> = {
+  ames: ['Adelbert_Ames', '1835–1933'],
   ayres: ['Romeyn_B._Ayres', '1825–1888'],
+  dmgregg: ['David_McMurtrie_Gregg', '1833–1916'],
+  duffie: ['Alfred_N._Duffié', '1833–1880'],
+  hbmcclellan: ['Henry_Brainerd_McClellan', '1840–1916'],
+  kilpatrick: ['Hugh_Judson_Kilpatrick', '1836–1881'],
+  wejones: ['William_E._Jones', '1824–1864'],
+  whflee: ['W._H._F._Lee', '1837–1891'],
   barlow: ['Francis_C._Barlow', '1834–1896'],
   bate: ['William_B._Bate', '1826–1905'],
   berdan: ['Hiram_Berdan', '1824–1893'],

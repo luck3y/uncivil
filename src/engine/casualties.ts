@@ -98,6 +98,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 2457, killed: 410, wounded: 1844, missing: 187 }, confederate: { total: 3840, killed: 381, wounded: 1018, missing: 2441 } },
     note: WIKI,
   },
+  'brandy-station-1863': {
+    strength: { union: side('about 11,000', 11000), confederate: side('about 9,500', 9500) },
+    losses: { union: { total: 907, killed: 69, wounded: 352, missing: 486 }, confederate: { total: 523, killed: 51, wounded: 250, missing: 132 } },
+    note: "From the battle's Wikipedia article, whose figures disagree: its summary box gives 1,007 Union losses, and the Confederate killed, wounded and missing add up to fewer than 523.",
+  },
   'gettysburg-1863': {
     strength: { union: side('about 94,000 engaged', 93921), confederate: side('about 71,700 engaged', 71699) },
     losses: { union: { total: 23055, killed: 3155, wounded: 14531, missing: 5369 }, confederate: { total: 23231, killed: 4708, wounded: 12693, missing: 5830 } },

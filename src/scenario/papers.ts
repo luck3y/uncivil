@@ -368,6 +368,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'championhill-confederate', caption: 'General John C. Pemberton. Wartime photograph.' },
     },
   },
+  'brandy-station-1863': {
+    place: 'Culpeper County, Virginia',
+    wikipedia: wiki('Battle_of_Brandy_Station'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'STUART ROUTED!',
+        deck: 'Pleasonton\'s horsemen take Fleetwood Hill and scatter the rebel cavalry.',
+        text: "For two years the Confederate cavalry has ridden where it pleased. Today, at Brandy Station on the Rappahannock, it was caught in its camps at dawn and driven from the field.\n\nOfficers who saw it say there has never been such a cavalry fight on this continent. General Lee will have to march north, if he marches at all, without his eyes and ears.",
+      },
+      confederate: {
+        headline: 'THE YANKEES DRIVEN BACK',
+        deck: 'Stuart holds Fleetwood Hill after a day of charges.',
+        text: "The enemy's whole cavalry crossed the Rappahannock at dawn and fell upon General Stuart's camps. After a day of desperate fighting around Brandy Station, it has been driven back over the river.\n\nStill, it was a near thing. Some ask why our cavalry, fresh from parading for the ladies, was caught asleep.",
+      },
+    },
+    history: {
+      headline: 'THE GREAT CAVALRY BATTLE',
+      deck: 'Stuart holds the field, but the Union cavalry has come of age.',
+      text: "Buford crossed Beverly's Ford in the fog at half past four. Gregg crossed Kelly's Ford two hours late, and found his way around to Fleetwood Hill, behind Stuart, about 11 o'clock. A single howitzer held him off until help came, and the hill changed hands again and again.\n\nNear sunset Pleasonton took his men back over the river. Stuart had kept the field, but as his adjutant wrote, the battle made the Federal cavalry.\n\nA week later Lee's army marched north, toward Pennsylvania.",
+      losses: 'Killed, wounded and missing: Union about 900, Confederate about 520.',
+    },
+    pictures: {
+      union: { file: 'brandystation-union', caption: 'Cavalry charge near Brandy Station. Drawing by Edwin Forbes.' },
+      confederate: { file: 'brandystation-confederate', caption: 'General J. E. B. Stuart. Wartime photograph.' },
+    },
+  },
   'gettysburg-1863': {
     place: 'Gettysburg, Pennsylvania',
     wikipedia: wiki('Battle_of_Gettysburg'),

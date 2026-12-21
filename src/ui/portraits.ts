@@ -163,6 +163,14 @@ const LOOKS: Record<string, Look> = {
   toombs: { face: 'round', hair: DARK, style: 'wavy', beard: 'goatee', brow: 'stern', lined: true },
   aphill: { face: 'gaunt', hair: AUBURN, style: 'short', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'stern' },
   stuart: { hair: AUBURN, beard: 'long', moustache: 'curled', hat: 'plumed', brow: 'calm' },
+  // Brandy Station
+  dmgregg: { face: 'gaunt', hair: DARK, style: 'receding', beard: 'long', moustache: 'thick', brow: 'calm' },
+  duffie: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'curled', hat: 'kepi', brow: 'stern' },
+  ames: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'thick', brow: 'calm' },
+  kilpatrick: { face: 'gaunt', hair: BROWN, style: 'short', beard: 'sideburns', brow: 'stern' },
+  wejones: { face: 'gaunt', hair: GREY, style: 'receding', beard: 'long', moustache: 'thick', hat: 'slouch', brow: 'stern', lined: true },
+  whflee: { face: 'round', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'calm' },
+  hbmcclellan: { face: 'oval', hair: DARK, style: 'short', beard: 'short', moustache: 'thick', brow: 'worried' },
 };
 // Everyone's pixel art portraits, in the order of each sheet, four to a row. A commander who is new, or whose
 // sheet does not load, is drawn from LOOKS.
@@ -315,6 +323,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'stones-river-1862': ['gun', 'camp', 'charge'],
   'chancellorsville-1863': ['officer', 'infantry', 'cavalry'],
   'champion-hill-1863': ['charge', 'ironclad', 'general'],
+  'brandy-station-1863': ['cavalry', 'horsemen', 'charge'],
   'gettysburg-1863': ['cavalry', 'gun', 'charge'],
   'chickamauga-1863': ['train', 'skirmish', 'infantry'],
   'chattanooga-1863': ['general', 'train', 'charge'],

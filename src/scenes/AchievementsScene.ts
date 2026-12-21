@@ -11,8 +11,9 @@ import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, panel, plaque } from '../ui/widgets';
 import { startBattle } from './resume';
 
-const COLS = 8;
-const CELL_W = 148;
+/** Three rows of medals, as many to a row as it takes. */
+const COLS = Math.ceil(MEDAL_BATTLES.length / 3);
+const CELL_W = Math.min(148, Math.floor(1184 / COLS));
 const CELL_H = 184;
 const LEFT = 48;
 const TOP = 86;

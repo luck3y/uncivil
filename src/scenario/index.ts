@@ -4,6 +4,7 @@
 import type { Scenario, Side } from '../engine/types';
 import { ANTIETAM } from './antietam';
 import { ATLANTA } from './atlanta';
+import { BRANDY_STATION } from './brandystation';
 import { CAMP } from './camp';
 import { BULL_RUN } from './bullrun';
 import { CEDAR_CREEK } from './cedarcreek';
@@ -31,7 +32,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, CHANCELLORSVILLE, CHAMPION_HILL, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, CHANCELLORSVILLE, CHAMPION_HILL, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -114,6 +115,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "In the West, Ulysses Grant has tried all winter to reach Vicksburg, the fortress that closes the Mississippi. Canals, swamps and back rivers have all failed. Now he has run his boats past the guns at night, crossed the river below the town, and marched inland with no supply line at all. He has won four battles in two weeks, and taken Jackson.",
     confederate:
       "In the West, Vicksburg still closes the Mississippi, but Grant is behind it, with an army that lives on Mississippi chickens. John Pemberton has two sets of orders. President Davis says that he must hold Vicksburg at any price. General Johnston says that he must come out and fight. He has tried to do a little of both.",
+  },
+  [BRANDY_STATION.id]: {
+    union:
+      "In the East, Lee has beaten Hooker at Chancellorsville, and his army is gathering around Culpeper. Its cavalry, under Jeb Stuart, has paraded for Lee himself. For two years Stuart's horsemen have ridden rings around yours. Hooker thinks Stuart is about to raid north, and sends Alfred Pleasonton across the Rappahannock with every horseman he has, and two brigades of infantry, to break him up.",
+    confederate:
+      "In the East, after Chancellorsville, Lee is quietly moving his army toward the Shenandoah Valley and the North. Jeb Stuart's cavalry, camped around Brandy Station to screen the march, has just held a grand review, with a mock charge for the ladies and a parade for General Lee. Tomorrow it rides north. Nobody expects the Yankees to cross the river at dawn.",
   },
   [GETTYSBURG.id]: {
     union:

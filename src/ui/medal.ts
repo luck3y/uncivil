@@ -7,7 +7,7 @@ const SHEET = new URL('../assets/medals/medals.png', import.meta.url).href;
 const KEY = 'medals';
 const FRAME = { frameWidth: 44, frameHeight: 64 };
 /** One column for each battle in order, then the gray medal. Bronze, silver and gold are the rows. */
-const COLUMNS = 25;
+const COLUMNS = 26;
 
 const HONORS = new URL('../assets/medals/honors.png', import.meta.url).href;
 /** Frames of the honors sheet. */
