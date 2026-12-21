@@ -9,9 +9,9 @@ fight **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort D
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
-period accounts. The music and sound effects are synthesized live, so there are no audio files. The soldiers, portraits and screens are drawn in code. The newspapers use period pictures from Wikimedia Commons. The **Gallery** shows everyone with a portrait, with a quote or a short story; most come from Wikipedia, and doubtful ones say so.
+period accounts. The music and sound effects are synthesized live, so there are no audio files. Officers without a PixelLab portrait get one drawn in code, and so does everything else if its picture fails to load. The newspapers use period pictures from Wikimedia Commons. The **Gallery** shows everyone with a portrait, with a quote or a short story; most come from Wikipedia, and doubtful ones say so.
 
-The map tiles, the soldiers and the portraits of the main commanders were generated with [PixelLab](https://www.pixellab.ai/). Details: [tiles](src/assets/tiles/CREDITS.md), [soldiers](src/assets/units/CREDITS.md), [portraits](src/assets/portraits/CREDITS.md), [battle effects](src/assets/effects/CREDITS.md), [story scenes](src/assets/scenes/CREDITS.md), [medals](src/assets/medals/CREDITS.md), [campaign map](src/assets/campaign/CREDITS.md). The pixel lettering is the free font VT323; see [fonts](src/assets/fonts/CREDITS.md).
+The map tiles, the soldiers, the portraits, the story scenes, the medals and the campaign map were generated with [PixelLab](https://www.pixellab.ai/). Details: [tiles](src/assets/tiles/CREDITS.md), [soldiers](src/assets/units/CREDITS.md), [portraits](src/assets/portraits/CREDITS.md), [battle effects](src/assets/effects/CREDITS.md), [story scenes](src/assets/scenes/CREDITS.md), [medals](src/assets/medals/CREDITS.md), [campaign map](src/assets/campaign/CREDITS.md). The pixel lettering is the free font VT323; see [fonts](src/assets/fonts/CREDITS.md).
 
 ## Running it
 
@@ -47,7 +47,7 @@ Beat the computer in a battle and you earn a medal for it, in bronze, silver or 
 - **Tutorial:** a guided lesson from the Union side: a mock battle at Bailey's Cross Roads, Virginia, where McClellan drilled the new Army of the Potomac in November 1861. In 17 steps over four turns it covers moving, terrain, every kind of unit (infantry, cavalry, artillery, horse artillery, sharpshooters, wagons and civilians), attack forecasts, looking at an enemy's range, famous commanders, reinforcements, capturing an objective, and marching orders that last several turns. It ends with a word on the campaign, single battles, two players, watching, the advanced rules and historical mode. The regiments and officers are real but the mock battle is invented, and the game says so; the enemy's part is played by regiments shown in grey. A tutorial medal won at Fort Sumter, the old tutorial, carries over.
 - **Campaign:** lead one side through the battles, with a short story before each. It opens with an extra edition of April 15, 1861: Fort Sumter has fallen and Lincoln has called for 75,000 volunteers, told by a Northern or a Southern paper (both when you watch), after the National Park Service's history, Anderson's report and Lincoln's proclamation. Win or lose, you go on to the next battle, but a win brings an extra brigade to the battle after it in date order. With the campaign rule **Choose your next battle** (on by default) you pick, after each battle, whether to fight the next one in the East or the next in the West; otherwise they come in date order. Progress is saved in your browser. A map of the war marks each battle where it was fought with crossed sabers: gold for the battles you can fight next and blue or red for who won. Hover over one for its name and date. Only battles fought and those you can fight next are shown, unless Show all campaign battles is on, which adds those still to come in gray. Scroll or use + and − to zoom, drag to move the map, or show the whole map, the East or the West. Click a finished battle to read its newspaper again or to fight it again; the latest result counts. The overview notes any result that differs from the real battle's, and the one battle that nobody won. You can also watch the computer play both sides of the whole campaign; then each battle's winner gets the extra brigade for the next one.
   After the last battle, a report lists how every battle ended. A win is worth 3 points and a loss 1 (`WIN_POINTS` and `LOSS_POINTS` in `src/campaign.ts`), and the side with the higher total wins the campaign. If the points are level, it goes to the side that had more of its army left on average.
-- **Select battle:** pick any battle (they are numbered in the order in which they were fought), then a side, two players, or watching the computer.
+- **Select battle:** pick any battle (they are numbered in the order in which they were fought), then a side, two players, or watching the computer. The last entry, **Random battle**, makes up a small battle from a number: the map, both armies, a mission (such as capturing a place, a rearguard, a raid, an escort or a breakout) and a short story. The same number always makes the same battle, so a saved one comes back as it was. Everyone in it is invented, and it earns no medal. The code is in `src/scenario/random.ts`.
 
 ## Annihilation
 
@@ -68,7 +68,7 @@ than usual (`HANDICAP`). The tutorial is not affected. The code is in `src/scena
 Optional, and off by default except where noted. In the Options window, click **Choose** beside **Advanced rules** to
 tick the ones you want before you start a battle or a campaign. A battle keeps the rules it
 started with, so the list is locked during one. A campaign keeps the rules it was begun with
-until you start over, so the list is locked on the Campaign screen while one is under way.
+until you start over, so the list is locked on the Campaign screen while one is under way, all but **Show all campaign battles**, which only changes what the map shows.
 The list also holds **Annihilation** (see Annihilation above).
 
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away. You can't slip through a gap in the enemy line.
@@ -80,8 +80,8 @@ Under **Campaign only** are rules that carry things from one battle of a campaig
 - **Veteran brigades** (on by default): a brigade that fights in more than one battle, such as the Iron Brigade or the Stonewall Brigade, earns a veteran star each time it comes through a battle after taking 2 strength points off the enemy, up to three. Each star adds 5% to the damage it deals. A brigade that is destroyed loses its stars. Brigades are known by name without their commander, so "Iron Brigade (Meredith)" and "Iron Brigade (Gibbon)" are the same one; numbered ones like "2nd Brigade" don't count. The Campaign screen tells you the stars won and lost in the last battle and which veterans fight in the next, and a veteran's stars show in the side panel. The code is in `src/engine/veterans.ts` and `src/campaign.ts`.
 - **Choose your next battle** (on by default): the war is fought in two theaters. After each battle you choose which comes next: the next battle in the East (Bull Run, Gaines' Mill, Virginia and Maryland, Gettysburg, the Shenandoah) or the next in the West (Missouri, Tennessee, Kentucky, Mississippi, Georgia), each theater in date order. The Campaign screen marks the open battles; click one to choose it. A win still brings its extra brigade to the battle after it in date order, so the reward only comes once that battle is fought. `theaterOf` and `openBattles` in `src/campaign.ts`.
 - **Losses carry over** (off by default): half of what an army lost in its last battle in the same theater is still missing at its next one there, so its units on the field at the start begin weaker, down to 60% at worst. Reinforcements and a win's extra brigade arrive fresh. An army breaks when it falls below its mark of what it brought, so a worn army is weaker but not closer to breaking. The Campaign screen says how worn each army is. `readiness` and `wornScenario` in `src/campaign.ts` (`WEAR` and `MIN_READY`).
-- **Show all campaign battles** (off by default): the campaign map shows every battle from the start, the ones still to come in gray. Off, it shows only the battles already fought and those that can be fought next. Unlike the other rules it can be changed at any time, even during a campaign (`LOOSE_RULES` in `src/engine/rules.ts`).
 - **Generals' careers** (off by default): after each battle, every commander who leads in more than one battle is judged: a point up if their side won and down if it lost, and another up if the units they led took more off the enemy than they lost, down if not. Standing runs from -4 to 4. At 3 or more a general is promoted, and the units they lead deal 10% more damage while they are on the field; at -3 or less they are relieved, and lose any famous bonus. The Campaign screen gives the dispatches and who is promoted or relieved in the next battle, and the side panel shows it under the commander's name. `updateCareers` in `src/campaign.ts` (`PROMOTED_AT`, `MERIT_MAX`) and `careerFactor` in `src/engine/bonus.ts`.
+- **Show all campaign battles** (off by default): the campaign map shows every battle from the start, the ones still to come in gray. Off, it shows only the battles already fought and those that can be fought next. Unlike the other rules it can be changed at any time, even during a campaign (`LOOSE_RULES` in `src/engine/rules.ts`).
 
 To add a rule, give it an id, a name and a description in `ADVANCED_RULES` in
 `src/engine/rules.ts`, then check `hasRule(state, id)` where it changes the game. It appears
@@ -134,12 +134,17 @@ The art is PixelLab's, in `src/assets/units/`. `src/ui/figures.ts` puts it on th
 
 The **Options** button (on the main menu, and top right in battle) opens separate
 volume sliders for music, sounds and speech. Speech covers both mumbling and spoken dialog.
-100% is the normal loudness. The
-**Sounds** and **Music** buttons still mute: **Sounds** covers effects and speech.
+100% is the normal loudness. The **Music** and **Sounds** tick boxes beside them mute: **Sounds**
+covers effects and speech.
 
 Your browser remembers the sound settings: volumes, **Sounds** and **Music** on or off, and the
 dialog voice. Every other option goes back to its default each time the game loads. Campaign
 progress is kept.
+
+**Computer** sets how hard the computer plays: **Easy**, **Normal** (default) or **Hard**. On Hard its
+units hit 20% harder and yours hit it 10% softer; Easy is the reverse, and the computer also picks
+weaker moves. It only matters in a battle against the computer, not with two players or when you
+watch. The code is in `src/engine/difficulty.ts`.
 
 **Auto dialog** (off by default) moves dialog along by itself. A bar under the dialog
 box fills up, then the next line appears. **Dialog speed** sets how long each line
@@ -178,10 +183,13 @@ scenario's `characters` list.
 
 ## Portraits
 
-Each officer in the dialog has a cartoon portrait drawn in code, loosely based on
-how the real person looked in the 1860s. The narrator is a newspaper. They are in
-`src/ui/portraits.ts`: to style a new character, add their id to `LOOKS` (hair,
-beard, moustache, hat and so on). Characters without an entry get a plain default.
+Nearly everyone has a pixel-art portrait made with PixelLab: eight sheets of commanders, plus
+sheets of staff officers, politicians, ordinary people and the made-up officers of random battles,
+in `src/assets/portraits/` (the prompts are in `art/pixellab`). `SHEETS` in `src/ui/portraits.ts`
+says who is on each. Anyone without one gets a cartoon portrait drawn in code, loosely based on
+how the real person looked in the 1860s: to style a new character, add their id to `LOOKS` (hair,
+beard, moustache, hat and so on). Characters without either get a plain default. The narrator is a
+newspaper.
 
 ## Publishing
 
@@ -407,20 +415,28 @@ src/
   engine/        Pure TypeScript rules (no Phaser). Runs in the browser and in Node.
     types.ts       Core data types
     data.ts        Unit stats, damage table, terrain, global balance knobs
-    rules.ts       Movement, combat, capture, turns, victory, scripted events
+    rules.ts       Movement, combat, capture, turns, victory, scripted events, advanced rules
     actions.ts     One entry point to apply a unit action (UI, AI and sim share it)
     ai.ts          Computer opponent
+    march.ts       Marching orders over several turns
+    eval.ts        The eval bar's score
+    bonus.ts, veterans.ts, difficulty.ts  Famous commanders, veteran stars, how hard the computer plays
     history.ts     Looks up a unit's historical move
-  campaign.ts      Saved campaign progress, points and the overall winner
+  campaign.ts      Saved campaign progress, theaters, campaign rules, points and the overall winner
+  medals.ts        Medals and their star goals
+  saves.ts         Save files for the campaign and medals
   scenario/
     index.ts       List of battles, and the campaign's story
     bullrun.ts, shiloh.ts, antietam.ts ...  Map, order of battle, reinforcements, objectives, dialog
     ...History.ts  Where each unit really went, for historical mode
     annihilation.ts  Turns any battle into a fight to the last unit
     camp.ts        The tutorial: a small scenario plus its lesson steps
+    random.ts      Random battles
+    papers.ts      The Camp Courier's reports
+    people.ts, stories.ts  Everyone in the gallery, with their quotes and stories
   audio/           Synthesized music (ABC reader, tune list, arranger, band, player) and sound effects
-  scenes/          Phaser scenes: title, battle selection, campaign and battle
-  ui/              Drawing (map tiles, counters, figures, portraits), theme, buttons, settings
+  scenes/          Phaser scenes: title, battle selection, campaign, battle, units, achievements and gallery
+  ui/              Drawing (map tiles, counters, figures, portraits, the campaign map), theme, buttons, settings
 scripts/
   simulate.ts    Headless AI-vs-AI balance testing
 ```
