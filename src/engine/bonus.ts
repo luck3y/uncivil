@@ -22,6 +22,8 @@ export const BONUS_EFFECT: Record<BonusKind, string> = {
 
 export const ATTACK_BONUS = 1.15;
 export const DEFEND_BONUS = 0.85;
+/** Generals' careers (a campaign rule): what the hits of a promoted commander's units are multiplied by. */
+export const PROMOTION_BONUS = 1.1;
 
 /** By character id, the same in every battle. Fourteen a side. */
 export const BONUSES: Record<string, Bonus> = {
@@ -174,7 +176,8 @@ export function commanderPresent(state: GameState, ch: Character): boolean {
 /** A unit's commander's bonus, and whether it is working: only while the commander is on the field. */
 export function bonusFor(state: GameState, u: Unit): { bonus: Bonus; active: boolean } | null {
   const c = commanderOf(state, u);
-  const b = c ? bonusOfCharacter(c) : undefined;
+  // a relieved commander has lost the name that went with the bonus
+  const b = c && state.scenario.careers?.[c.id] !== 'relieved' ? bonusOfCharacter(c) : undefined;
   return c && fits(b, u) ? { bonus: b, active: commanderPresent(state, c) } : null;
 }
 
@@ -184,6 +187,13 @@ export function bonusOf(state: GameState, u: Unit): Bonus | null {
 }
 
 export const hasBonus = (state: GameState, u: Unit, kind: BonusKind): boolean => bonusOf(state, u)?.kind === kind;
+
+/** What a unit's hits are multiplied by because its commander, on the field, has been promoted. */
+export function careerFactor(state: GameState, u: Unit): number {
+  if (!state.scenario.careers) return 1;
+  const c = commanderOf(state, u);
+  return c && state.scenario.careers[c.id] === 'promoted' && commanderPresent(state, c) ? PROMOTION_BONUS : 1;
+}
 
 /** Movement points, with any commander's bonus. */
 export const moveOf = (state: GameState, u: Unit): number => UNIT_STATS[u.type].move + (hasBonus(state, u, 'march') ? 1 : 0);

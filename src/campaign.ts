@@ -1,7 +1,8 @@
 // Campaign progress, remembered in the browser when storage is available.
 
+import { commanderOf } from './engine/bonus';
 import { fights, ruleList, type AdvancedRule } from './engine/rules';
-import type { GameState, Scenario, Side, UnitSpec, WinReason } from './engine/types';
+import type { Career, GameState, Scenario, Side, Unit, UnitSpec, WinReason } from './engine/types';
 import { lineageOf, MAX_STARS, STAR_DAMAGE } from './engine/veterans';
 import { BATTLES } from './scenario/index';
 import { getHistorical } from './ui/settings';
@@ -32,6 +33,19 @@ export interface Campaign {
   veteranNews: VeteranNews[];
   /** Battle ids in the order they were last fought, the latest at the end. */
   order: string[];
+  /** Generals' careers: each commander's standing, -4 to 4, by character id. */
+  merit: Record<string, number>;
+  /** Commanders whose standing changed in the battle fought last. */
+  careerNews: CareerNews[];
+}
+
+export interface CareerNews {
+  id: string;
+  name: string;
+  side: Side;
+  /** Their standing now; null when back to neither. */
+  career: Career | null;
+  battle: string;
 }
 
 export interface VeteranNews {
@@ -44,6 +58,10 @@ export interface VeteranNews {
 /** Campaign points for each battle. */
 export const WIN_POINTS = 3;
 export const LOSS_POINTS = 1;
+
+/** Generals' careers: the standing from which a commander is promoted, or relieved, and the most either way. */
+export const PROMOTED_AT = 3;
+export const MERIT_MAX = 4;
 
 const KEY = 'uncivil.campaign';
 const other = (s: Side): Side => (s === 'union' ? 'confederate' : 'union');
@@ -66,7 +84,10 @@ function load(c: (Partial<Campaign> & { won?: Record<string, boolean> }) | null)
   for (const [k, n] of Object.entries(c.veterans ?? {})) if (typeof n === 'number' && n > 0) veterans[k] = Math.min(MAX_STARS, Math.round(n));
   const veteranNews = Array.isArray(c.veteranNews) ? c.veteranNews.filter((v) => typeof v?.lineage === 'string' && typeof v.stars === 'number') : [];
   const order = Array.isArray(c.order) ? c.order.filter((id) => typeof id === 'string' && !!results[id]) : [];
-  return { side: c.side, results, annihilation: c.annihilation === true, advanced: ruleList(c.advanced), veterans, veteranNews, order };
+  const merit: Record<string, number> = {};
+  for (const [k, n] of Object.entries(c.merit ?? {})) if (typeof n === 'number') merit[k] = Math.max(-MERIT_MAX, Math.min(MERIT_MAX, Math.round(n)));
+  const careerNews = Array.isArray(c.careerNews) ? c.careerNews.filter((v) => typeof v?.id === 'string' && typeof v.name === 'string' && isSide(v.side)) : [];
+  return { side: c.side, results, annihilation: c.annihilation === true, advanced: ruleList(c.advanced), veterans, veteranNews, order, merit, careerNews };
 }
 
 function save() {
@@ -94,7 +115,7 @@ export function replaceCampaign(saved: unknown) {
 }
 
 export function startCampaign(side: Side | null, annihilation: boolean, advanced: AdvancedRule[] = []) {
-  campaign = { side, results: {}, annihilation, advanced, veterans: {}, veteranNews: [], order: [] };
+  campaign = { side, results: {}, annihilation, advanced, veterans: {}, veteranNews: [], order: [], merit: {}, careerNews: [] };
   save();
 }
 
@@ -112,6 +133,7 @@ export function recordBattle(id: string, result: BattleRecord, state?: GameState
   campaign.results[id] = result;
   campaign.order = [...campaign.order.filter((b) => b !== id), id];
   if (state && campaignRule(campaign, 'veterans')) campaign.veteranNews = updateVeterans(campaign, state);
+  if (state && campaignRule(campaign, 'generals')) campaign.careerNews = updateCareers(campaign, state);
   save();
 }
 
@@ -157,6 +179,56 @@ function updateVeterans(c: Campaign, state: GameState): VeteranNews[] {
     }
   }
   return news;
+}
+
+/** Commanders who lead in more than one battle: the only ones a career can follow. */
+const CAREERS: Set<string> = (() => {
+  const count = new Map<string, number>();
+  for (const b of BATTLES) if (!b.tutorial) for (const ch of b.characters) if (ch.side !== 'neutral') count.set(ch.id, (count.get(ch.id) ?? 0) + 1);
+  return new Set([...count].filter(([, n]) => n > 1).map(([k]) => k));
+})();
+
+export const careerOf = (merit: number): Career | null => (merit >= PROMOTED_AT ? 'promoted' : merit <= -PROMOTED_AT ? 'relieved' : null);
+
+/**
+ * Judge every commander with a career who led units in the battle: a point up if their side won, down if it
+ * lost, and another up if their units took more off the enemy than they lost, down if not. Returns whose
+ * standing changed.
+ */
+function updateCareers(c: Campaign, state: GameState): CareerNews[] {
+  const sc = state.scenario;
+  const specs = [...sc.units, ...sc.reinforcements.filter((r) => r.turn <= state.turn).flatMap((r) => r.units)];
+  const tally = new Map<string, { ch: Scenario['characters'][number]; net: number }>();
+  for (const spec of specs) {
+    if (!fights(spec)) continue;
+    const ch = commanderOf(state, { ...spec, hp: spec.hp ?? 100 } as Unit);
+    if (!ch || ch.side === 'neutral' || !CAREERS.has(ch.id)) continue;
+    const now = state.units.find((u) => u.id === spec.id);
+    const end = now ? now.hp : state.escaped.includes(spec.id) ? (spec.hp ?? 100) : 0;
+    const t = tally.get(ch.id) ?? { ch, net: 0 };
+    t.net += (now?.dealt ?? 0) - ((spec.hp ?? 100) - end);
+    tally.set(ch.id, t);
+  }
+  const news: CareerNews[] = [];
+  for (const { ch, net } of tally.values()) {
+    const side = ch.side as Side;
+    const had = c.merit[ch.id] ?? 0;
+    const merit = Math.max(-MERIT_MAX, Math.min(MERIT_MAX, had + (state.result?.winner === side ? 1 : -1) + (net >= 0 ? 1 : -1)));
+    c.merit[ch.id] = merit;
+    if (careerOf(merit) !== careerOf(had)) news.push({ id: ch.id, name: ch.name, side, career: careerOf(merit), battle: sc.title });
+  }
+  return news;
+}
+
+/** The commanders in a battle who have been promoted or relieved. */
+export function careersIn(c: Campaign, battle: Scenario): Record<string, Career> {
+  if (!campaignRule(c, 'generals')) return {};
+  const out: Record<string, Career> = {};
+  for (const ch of battle.characters) {
+    const career = careerOf(c.merit[ch.id] ?? 0);
+    if (career) out[ch.id] = career;
+  }
+  return out;
 }
 
 /** The veterans that fight in a battle, with their stars. */

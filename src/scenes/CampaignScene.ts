@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getAdvanced, getAnnihilation } from '../ui/settings';
-import { campaignEdge, campaignRule, endCampaign, getCampaign, lastFought, readiness, LOSS_POINTS, nextBattle, openBattles, pointsFor, theaterOf, standing, startCampaign, veteransIn, victories, WIN_POINTS, type Campaign } from '../campaign';
+import { campaignEdge, campaignRule, careersIn, endCampaign, getCampaign, lastFought, readiness, LOSS_POINTS, nextBattle, openBattles, pointsFor, theaterOf, standing, startCampaign, veteransIn, victories, WIN_POINTS, type Campaign } from '../campaign';
 import { lineageName } from '../engine/veterans';
 import { changesGame } from '../engine/rules';
 import type { Scenario, Side, WinReason } from '../engine/types';
@@ -56,6 +56,30 @@ function veteranNote(c: Campaign, next: Scenario): string {
   if (lost.length) parts.push(`Destroyed, and their stars lost: ${lost.map((v) => label(v.lineage, 0)).join(', ')}.`);
   const here = Object.entries(veteransIn(c, next)).filter(([k]) => mine(k));
   if (here.length) parts.push(`Veterans in this battle: ${here.map(([k, n]) => label(k, n)).join(', ')}.`);
+  return parts.join(' ');
+}
+
+/**
+ * Generals' careers, for the story before a battle: who was promoted or relieved in the battle before, and the
+ * promoted and relieved who command in this one. Only the player's side, or both when the computer plays both.
+ */
+function careerNote(c: Campaign, next: Scenario): string {
+  if (!campaignRule(c, 'generals')) return '';
+  const mine = (s: Side) => !c.side || s === c.side;
+  const who = (name: string, s: Side) => (c.side ? name : `${name} (${SIDE_COLORS[s].name})`);
+  const parts: string[] = [];
+  const said = c.careerNews.filter((n) => mine(n.side)).map((n) =>
+    n.career === 'promoted' ? `${who(n.name, n.side)} is promoted after ${n.battle}.` : n.career === 'relieved' ? `${who(n.name, n.side)} is relieved after ${n.battle}.` : `${who(n.name, n.side)} is back in ordinary standing.`,
+  );
+  if (said.length) parts.push(`Dispatches: ${said.join(' ')}`);
+  const here = Object.entries(careersIn(c, next))
+    .map(([id, career]) => ({ ch: next.characters.find((ch) => ch.id === id)!, career }))
+    .filter(({ ch }) => ch.side !== 'neutral' && mine(ch.side));
+  const list = (career: string) => here.filter((h) => h.career === career).map((h) => who(h.ch.name, h.ch.side as Side));
+  const up = list('promoted');
+  const down = list('relieved');
+  if (up.length) parts.push(`Promoted, their men deal 10% more damage: ${up.join(', ')}.`);
+  if (down.length) parts.push(`Relieved, without their bonus: ${down.join(', ')}.`);
   return parts.join(' ');
 }
 
@@ -268,6 +292,8 @@ export class CampaignScene extends Phaser.Scene {
     if (edge) body.push(c.side ? `★ ${edge.text}` : `★ ${edge.unit.name} joins the ${SIDE_COLORS[edge.side].name} army, as a reward for that win.`);
     const veterans = veteranNote(c, next);
     if (veterans) body.push(veterans);
+    const careers = careerNote(c, next);
+    if (careers) body.push(careers);
     const worn = readiness(c, next);
     if (worn && (worn.ready.union < 1 || worn.ready.confederate < 1)) {
       const pct = (s: Side) => `${Math.round(worn.ready[s] * 100)}%`;
@@ -278,7 +304,7 @@ export class CampaignScene extends Phaser.Scene {
       body.push(`Campaign points: Union ${points.union}, Confederate ${points.confederate}`);
     }
     const story = this.text(X + 36, 272, body.join('\n\n'), 18).setWordWrapWidth(W - 72);
-    for (const size of [21, 20, 19, 18, 17]) if (story.setFontSize(size).setLineSpacing(size > 18 ? 4 : 1).height <= 284) break;
+    for (const size of [21, 20, 19, 18, 17, 16, 15, 14]) if (story.setFontSize(size).setLineSpacing(size > 18 ? 4 : 1).height <= 284) break;
 
     const half = waiting?.campaign && waiting.id === next.id;
     if (half) {

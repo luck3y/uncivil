@@ -1,4 +1,4 @@
-import { ATTACK_BONUS, DEFEND_BONUS, hasBonus, moveOf } from './bonus';
+import { ATTACK_BONUS, careerFactor, DEFEND_BONUS, hasBonus, moveOf } from './bonus';
 import { veteranFactor } from './veterans';
 import { noLosses, recordLoss } from './casualties';
 import { difficultyFactor } from './difficulty';
@@ -211,6 +211,12 @@ export const ADVANCED_RULES = [
     campaign: true,
     help: "Half of what an army lost in its last battle in the same theater is still missing at the next: its units there start weaker, down to 60% at worst. Reinforcements arrive fresh. A costly win can hurt.",
   },
+  {
+    id: 'generals',
+    name: "Generals' careers",
+    campaign: true,
+    help: "After each battle, generals who fight in more than one are judged on whether their side won and whether their own units gave more than they took. Do well and they are promoted: their units deal 10% more damage. Do badly and they are relieved, losing any famous bonus.",
+  },
 ] as const;
 
 export type AdvancedRule = (typeof ADVANCED_RULES)[number]['id'];
@@ -337,7 +343,8 @@ export function computeDamage(
     (hasBonus(state, defender, 'defend') ? DEFEND_BONUS : 1) *
     difficultyFactor(state, attacker.side, defender.side) *
     flankFactor(state, attacker, defender) *
-    veteranFactor(state, attacker);
+    veteranFactor(state, attacker) *
+    careerFactor(state, attacker);
   const raw = (base + luck) * DAMAGE_SCALE * lead * (aHp / 10) * ((100 - stars * dHp) / 100);
   return Math.max(0, Math.floor(raw));
 }

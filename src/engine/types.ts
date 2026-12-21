@@ -90,6 +90,9 @@ export interface Reinforcement {
   eventId?: string;
 }
 
+/** A commander's standing in a campaign with generals' careers. */
+export type Career = 'promoted' | 'relieved';
+
 export interface UnitSpec {
   id: string;
   side: Side;
@@ -205,6 +208,8 @@ export interface Scenario {
   advanced?: AdvancedRule[];
   /** In a campaign with veteran brigades: the stars each brigade has earned, by lineage (veterans.ts). */
   veterans?: Record<string, number>;
+  /** In a campaign with generals' careers: commanders promoted or relieved, by character id. */
+  careers?: Record<string, Career>;
   /** What the water is called here, e.g. { river: 'Owl Creek' }. */
   terrainNames?: Partial<Record<Terrain, string>>;
   /** Snow on the ground. */

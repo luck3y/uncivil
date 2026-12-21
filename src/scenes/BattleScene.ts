@@ -44,7 +44,7 @@ import { makeEvalBar } from '../ui/evalBar';
 import { enemyNear, marchLegs, marchPath, marchStop } from '../engine/march';
 import { sfx, type Voice } from '../audio/sfx';
 import { canSpeak, isSaying, onVoicesChanged } from '../audio/speech';
-import { campaignEdge, getCampaign, nextBattle, recordBattle, veteransIn, wornScenario, type BattleRecord } from '../campaign';
+import { campaignEdge, careersIn, getCampaign, nextBattle, recordBattle, veteransIn, wornScenario, type BattleRecord } from '../campaign';
 import { VETERAN_BONUS, veteranStars } from '../engine/veterans';
 import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
@@ -62,7 +62,7 @@ import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
 import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
-import { bonusFor, BONUS_EFFECT, commanderOf, moveOf } from '../engine/bonus';
+import { bonusFor, BONUS_EFFECT, commanderOf, moveOf, PROMOTION_BONUS } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag } from '../ui/corps';
 import { drawChain } from '../ui/chain';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, whereabouts, type Marker, type Place } from '../ui/whereabouts';
@@ -291,6 +291,8 @@ export class BattleScene extends Phaser.Scene {
     if (campaign && !scenario.tutorial) scenario = wornScenario(campaign, scenario);
     const veterans = campaign && !scenario.tutorial ? veteransIn(campaign, scenario) : {};
     if (Object.keys(veterans).length) scenario = { ...scenario, veterans };
+    const careers = campaign && !scenario.tutorial ? careersIn(campaign, scenario) : {};
+    if (Object.keys(careers).length) scenario = { ...scenario, careers };
     const edge = campaign && campaignEdge(campaign, scenario);
     this.state = createGame(scenario, Date.now(), edge ? [edge.unit] : []);
     noteBattle(this.state, [this.playMode, this.campaign ? 'campaign' : '', this.annihilation ? 'annihilation' : '', this.advanced.length ? `advanced:${this.advanced.join(',')}` : '', getHistorical() ? 'historical' : ''].filter(Boolean).join(' '));
@@ -1788,7 +1790,15 @@ export class BattleScene extends Phaser.Scene {
     else this.infoPlate.add(this.add.rectangle(tx, y, tw, 26, 0x3d3226).setOrigin(0).setStrokeStyle(1.5, 0xcdbf98));
     const name = this.add.text(tx + tw / 2, y + 13, ch.name, { ...lettering(15, 'bold'), color: '#efe3c2' }).setOrigin(0.5);
     name.setScale(Math.min(1, (tw - 14) / name.width));
-    const rank = this.add.text(tx + 2, y + 30, ch.title, { ...lettering(12), color: '#6b5d42' });
+    // a promotion or relief: on a line of its own, or after the rank when the bonus line is taken
+    const career = this.state.scenario.careers?.[ch.id];
+    const standing = career === 'promoted' ? `★ Promoted: +${Math.round((PROMOTION_BONUS - 1) * 100)}% damage` : career === 'relieved' ? 'Relieved of command: no bonus' : '';
+    const rank = this.add.text(tx + 2, y + 30, b && standing ? `${ch.title}  ·  ${standing}` : ch.title, { ...lettering(12), color: '#6b5d42' });
+    if (standing && !b) {
+      const line = this.add.text(tx + 2, y + 47, standing, { ...lettering(12, 'bold'), color: career === 'promoted' ? '#8a5a00' : '#8b3a2a' });
+      line.setScale(Math.min(1, tw / line.width));
+      this.infoPlate.add(line);
+    }
     rank.setScale(Math.min(1, tw / rank.width));
     this.infoPlate.add([name, rank]);
     if (b) {
