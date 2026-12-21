@@ -66,6 +66,9 @@ export const setCoverKept = (v: number) => { COVER_KEPT = v; };
 /** How far a unit holding a post will go to help defend one of its side's objectives. */
 export let RALLY_RANGE = 5;
 export const setRallyRange = (v: number) => { RALLY_RANGE = v; };
+/** How close the enemy must come to an objective before its reserves move: 0 is standing on it. */
+export let RESERVE_ALARM = 0;
+export const setReserveAlarm = (v: number) => { RESERVE_ALARM = v; };
 
 // --- orders -----------------------------------------------------------------
 
@@ -74,6 +77,12 @@ function effectiveOrder(state: GameState, u: Unit): AIOrder {
   const last = state.scenario.annihilation;
   if (last && state.turn > last.ordersEnd) return { kind: 'attack' };
   if (o.kind === 'hold' || o.kind === 'defend') {
+    if (o.reserveFor) {
+      const obj = state.objectives.find((q) => q.id === o.reserveFor);
+      if (obj && obj.owner === u.side && state.units.some((e) => e.side !== u.side && manhattan(e, obj) <= RESERVE_ALARM)) {
+        return { kind: 'defend', x: obj.x, y: obj.y, radius: 1 };
+      }
+    }
     if (o.untilTurn !== undefined && state.turn >= o.untilTurn) return { kind: 'attack' };
     if (o.untilGone && !state.units.some((x) => o.untilGone!.includes(x.id))) return { kind: 'attack' };
   }

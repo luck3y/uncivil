@@ -85,8 +85,8 @@ export const FRANKLIN: Scenario = {
     { id: 'u_scovill', side: 'union', type: 'artillery', name: 'XXIII Corps Guns (Scovill)', leader: 'Lt. Charles Scovill', x: 13, y: 6, order: { kind: 'defend', x: 13, y: 6, radius: 1 } },
     // ---- Union: Kimball's division of the IV Corps ----
     { id: 'u_grose', side: 'union', type: 'infantry', name: "Kimball's 3rd Brigade (Grose)", leader: 'Brig. Gen. William Grose', x: 6, y: 6, order: { kind: 'defend', x: 6, y: 6, radius: 1, untilTurn: 8 } },
-    { id: 'u_kirby', side: 'union', type: 'infantry', name: "Kimball's 1st Brigade (Kirby)", leader: 'Col. Isaac Kirby', x: 4, y: 5, order: { kind: 'defend', x: 4, y: 5, radius: 1 } },
-    { id: 'u_whitaker', side: 'union', type: 'infantry', name: "Kimball's 2nd Brigade (Whitaker)", leader: 'Brig. Gen. Walter Whitaker', x: 3, y: 4, order: { kind: 'defend', x: 3, y: 4, radius: 1 } },
+    { id: 'u_kirby', side: 'union', type: 'infantry', name: "Kimball's 1st Brigade (Kirby)", leader: 'Col. Isaac Kirby', x: 4, y: 5, order: { kind: 'defend', x: 4, y: 5, radius: 1, reserveFor: 'carter' } },
+    { id: 'u_whitaker', side: 'union', type: 'infantry', name: "Kimball's 2nd Brigade (Whitaker)", leader: 'Brig. Gen. Walter Whitaker', x: 3, y: 4, order: { kind: 'defend', x: 3, y: 4, radius: 1, reserveFor: 'carter' } },
     { id: 'u_bridges', side: 'union', type: 'artillery', name: 'IV Corps Guns (Bridges)', leader: 'Capt. Lyman Bridges', x: 8, y: 6, order: { kind: 'defend', x: 8, y: 6, radius: 1 } },
     // ---- Union: across the river ----
     { id: 'u_canby', side: 'union', type: 'artillery', name: "Fort Granger's Guns (Cockerill)", leader: 'Capt. Giles Cockerill', x: 19, y: 6, order: { kind: 'defend', x: 19, y: 6, radius: 0 } },
