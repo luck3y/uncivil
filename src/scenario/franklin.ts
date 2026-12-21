@@ -90,9 +90,9 @@ export const FRANKLIN: Scenario = {
     { id: 'u_bridges', side: 'union', type: 'artillery', name: 'IV Corps Guns (Bridges)', leader: 'Capt. Lyman Bridges', x: 8, y: 6, order: { kind: 'defend', x: 8, y: 6, radius: 1 } },
     // ---- Union: across the river ----
     { id: 'u_canby', side: 'union', type: 'artillery', name: "Fort Granger's Guns (Cockerill)", leader: 'Capt. Giles Cockerill', x: 19, y: 6, order: { kind: 'defend', x: 19, y: 6, radius: 0 } },
-    { id: 'u_croxton', side: 'union', type: 'cavalry', name: "McCook's 1st Brigade (Croxton)", leader: 'Brig. Gen. John Croxton', x: 20, y: 9, order: { kind: 'defend', x: 18, y: 10, radius: 2, untilTurn: 12 } },
-    { id: 'u_stewart', side: 'union', type: 'cavalry', name: "Hatch's 1st Brigade (R. Stewart)", leader: 'Col. Robert R. Stewart', x: 19, y: 4, order: { kind: 'defend', x: 18, y: 9, radius: 2, untilTurn: 12 } },
-    { id: 'u_coon', side: 'union', type: 'cavalry', name: "Hatch's 2nd Brigade (Coon)", leader: 'Col. Datus Coon', x: 20, y: 3, order: { kind: 'defend', x: 19, y: 10, radius: 2, untilTurn: 12 } },
+    { id: 'u_croxton', side: 'union', type: 'cavalry', name: "McCook's 1st Brigade (Croxton)", leader: 'Brig. Gen. John Croxton', x: 20, y: 9, hp: 80, order: { kind: 'defend', x: 18, y: 10, radius: 2, untilTurn: 12, untilGone: ['c_buford', 'c_whjackson'] } },
+    { id: 'u_stewart', side: 'union', type: 'cavalry', name: "Hatch's 1st Brigade (R. Stewart)", leader: 'Col. Robert R. Stewart', x: 19, y: 4, hp: 80, order: { kind: 'defend', x: 18, y: 9, radius: 2, untilTurn: 12, untilGone: ['c_buford', 'c_whjackson'] } },
+    { id: 'u_coon', side: 'union', type: 'cavalry', name: "Hatch's 2nd Brigade (Coon)", leader: 'Col. Datus Coon', x: 20, y: 3, hp: 80, order: { kind: 'defend', x: 19, y: 10, radius: 2, untilTurn: 12, untilGone: ['c_buford', 'c_whjackson'] } },
 
     // ---- Confederate: Cheatham's Corps ----
     { id: 'c_gordon', side: 'confederate', type: 'infantry', name: "Brown's Division (Gordon)", leader: 'Brig. Gen. George W. Gordon', x: 9, y: 12, hp: 69 },
@@ -118,8 +118,8 @@ export const FRANKLIN: Scenario = {
     { id: 'c_truehart', side: 'confederate', type: 'artillery', name: "Stewart's Guns (Truehart)", leader: 'Maj. Daniel Truehart', x: 14, y: 14, hp: 69 },
     // ---- Confederate: Forrest's cavalry ----
     { id: 'c_chalmers', side: 'confederate', type: 'cavalry', name: "Chalmers's Cavalry Division", leader: 'Brig. Gen. James Chalmers', x: 2, y: 12, hp: 69, order: { kind: 'defend', x: 4, y: 9, radius: 3, untilTurn: 8 } },
-    { id: 'c_buford', side: 'confederate', type: 'cavalry', name: "Buford's Cavalry Division", leader: 'Brig. Gen. Abraham Buford', x: 17, y: 13, hp: 69, order: { kind: 'defend', x: 19, y: 8, radius: 2 } },
-    { id: 'c_whjackson', side: 'confederate', type: 'cavalry', name: "W. Jackson's Cavalry Division", leader: 'Brig. Gen. William H. Jackson', x: 20, y: 13, hp: 69, order: { kind: 'defend', x: 20, y: 8, radius: 2 } },
+    { id: 'c_buford', side: 'confederate', type: 'cavalry', name: "Buford's Cavalry Division", leader: 'Brig. Gen. Abraham Buford', x: 17, y: 13, order: { kind: 'defend', x: 19, y: 8, radius: 2 } },
+    { id: 'c_whjackson', side: 'confederate', type: 'cavalry', name: "W. Jackson's Cavalry Division", leader: 'Brig. Gen. William H. Jackson', x: 20, y: 13, order: { kind: 'defend', x: 20, y: 8, radius: 2 } },
   ],
 
   reinforcements: [

@@ -32,10 +32,10 @@ export interface Point {
 /** AI standing orders. Players ignore these; the computer uses them. */
 export type AIOrder =
   | { kind: 'attack' } // push toward the side's goal, fight whatever is in the way
-  | { kind: 'hold'; radius: number; untilTurn?: number } // stay near home, strike anything that comes close
-  | { kind: 'defend'; x: number; y: number; radius: number; untilTurn?: number } // march to a point, then hold it
+  | { kind: 'hold'; radius: number; untilTurn?: number; untilGone?: string[] } // stay near home, strike anything that comes close
+  | { kind: 'defend'; x: number; y: number; radius: number; untilTurn?: number; untilGone?: string[] } // march to a point, then hold it
   | { kind: 'exit' }; // make for the side's way off the map (Scenario.exit)
-// After `untilTurn`, hold/defend units switch to attacking.
+// After `untilTurn`, or once every unit named in `untilGone` is off the field, hold/defend units switch to attacking.
 
 export interface Unit {
   id: string;
