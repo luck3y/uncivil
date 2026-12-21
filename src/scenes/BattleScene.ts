@@ -44,7 +44,7 @@ import { makeEvalBar } from '../ui/evalBar';
 import { enemyNear, marchLegs, marchPath, marchStop } from '../engine/march';
 import { sfx, type Voice } from '../audio/sfx';
 import { canSpeak, isSaying, onVoicesChanged } from '../audio/speech';
-import { campaignEdge, getCampaign, nextBattle, recordBattle, veteransIn, type BattleRecord } from '../campaign';
+import { campaignEdge, getCampaign, nextBattle, recordBattle, veteransIn, wornScenario, type BattleRecord } from '../campaign';
 import { VETERAN_BONUS, veteranStars } from '../engine/veterans';
 import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
@@ -288,6 +288,7 @@ export class BattleScene extends Phaser.Scene {
     // the campaign rules only count in a campaign
     const rules = campaign ? this.advanced : this.advanced.filter((r) => !CAMPAIGN_RULES.includes(r));
     if (rules.length && !scenario.tutorial) scenario = { ...scenario, advanced: rules };
+    if (campaign && !scenario.tutorial) scenario = wornScenario(campaign, scenario);
     const veterans = campaign && !scenario.tutorial ? veteransIn(campaign, scenario) : {};
     if (Object.keys(veterans).length) scenario = { ...scenario, veterans };
     const edge = campaign && campaignEdge(campaign, scenario);

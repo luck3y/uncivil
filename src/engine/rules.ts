@@ -205,6 +205,12 @@ export const ADVANCED_RULES = [
     campaign: true,
     help: 'The war goes on in two theaters, East and West. After each battle, choose which to fight next: the next battle in the East or the next in the West, each in the order they happened.',
   },
+  {
+    id: 'attrition',
+    name: 'Losses carry over',
+    campaign: true,
+    help: "Half of what an army lost in its last battle in the same theater is still missing at the next: its units there start weaker, down to 60% at worst. Reinforcements arrive fresh. A costly win can hurt.",
+  },
 ] as const;
 
 export type AdvancedRule = (typeof ADVANCED_RULES)[number]['id'];

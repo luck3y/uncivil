@@ -1,6 +1,6 @@
 // Campaign progress, remembered in the browser when storage is available.
 
-import { ruleList, type AdvancedRule } from './engine/rules';
+import { fights, ruleList, type AdvancedRule } from './engine/rules';
 import type { GameState, Scenario, Side, UnitSpec, WinReason } from './engine/types';
 import { lineageOf, MAX_STARS, STAR_DAMAGE } from './engine/veterans';
 import { BATTLES } from './scenario/index';
@@ -200,6 +200,34 @@ export function openBattles(c: Campaign): Scenario[] {
   }
   const open = (['East', 'West'] as Theater[]).map((t) => BATTLES.find((b) => theaterOf(b) === t && !c.results[b.id])).filter((b): b is Scenario => !!b);
   return open.sort((a, b) => BATTLES.indexOf(a) - BATTLES.indexOf(b));
+}
+
+/** Losses carry over: the share of an army's losses still missing at its next battle, and the least it starts with. */
+export const WEAR = 0.5;
+export const MIN_READY = 0.6;
+
+/**
+ * With Losses carry over: the strength each army starts a battle with, as a share of full, after the battle
+ * before it in the same theater, and that battle. Null without the rule or a battle before it.
+ */
+export function readiness(c: Campaign, battle: Scenario): { ready: Record<Side, number>; after: Scenario } | null {
+  if (!campaignRule(c, 'attrition')) return null;
+  const at = BATTLES.findIndex((b) => b.id === battle.id); // by id: a battle being fought is a copy
+  const after = BATTLES.slice(0, Math.max(0, at))
+    .reverse()
+    .find((b) => theaterOf(b) === theaterOf(battle) && c.results[b.id]?.left);
+  const left = after && c.results[after.id].left;
+  if (!after || !left) return null;
+  const ready = (s: Side) => Math.max(MIN_READY, 1 - WEAR * (1 - left[s]));
+  return { ready: { union: ready('union'), confederate: ready('confederate') }, after };
+}
+
+/** The battle as a campaign fights it: with Losses carry over, the units there at the start are worn down. */
+export function wornScenario(c: Campaign, battle: Scenario): Scenario {
+  const worn = readiness(c, battle);
+  if (!worn) return battle;
+  const units = battle.units.map((u) => (fights(u) ? { ...u, hp: Math.max(10, Math.round((u.hp ?? 100) * worn.ready[u.side])) } : u));
+  return { ...battle, units };
 }
 
 /** The battle fought last, or for campaigns saved before the order was kept, the one before `next` by date. */

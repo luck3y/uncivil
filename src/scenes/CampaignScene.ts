@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getAdvanced, getAnnihilation } from '../ui/settings';
-import { campaignEdge, campaignRule, endCampaign, getCampaign, lastFought, LOSS_POINTS, nextBattle, openBattles, pointsFor, theaterOf, standing, startCampaign, veteransIn, victories, WIN_POINTS, type Campaign } from '../campaign';
+import { campaignEdge, campaignRule, endCampaign, getCampaign, lastFought, readiness, LOSS_POINTS, nextBattle, openBattles, pointsFor, theaterOf, standing, startCampaign, veteransIn, victories, WIN_POINTS, type Campaign } from '../campaign';
 import { lineageName } from '../engine/veterans';
 import { changesGame } from '../engine/rules';
 import type { Scenario, Side, WinReason } from '../engine/types';
@@ -268,6 +268,11 @@ export class CampaignScene extends Phaser.Scene {
     if (edge) body.push(c.side ? `★ ${edge.text}` : `★ ${edge.unit.name} joins the ${SIDE_COLORS[edge.side].name} army, as a reward for that win.`);
     const veterans = veteranNote(c, next);
     if (veterans) body.push(veterans);
+    const worn = readiness(c, next);
+    if (worn && (worn.ready.union < 1 || worn.ready.confederate < 1)) {
+      const pct = (s: Side) => `${Math.round(worn.ready[s] * 100)}%`;
+      body.push(`Worn by ${worn.after.title}, the Union army starts at ${pct('union')} of its strength and the Confederate at ${pct('confederate')}. Reinforcements come fresh.`);
+    }
     if (last) {
       const { points } = standing(c);
       body.push(`Campaign points: Union ${points.union}, Confederate ${points.confederate}`);
