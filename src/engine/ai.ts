@@ -79,7 +79,7 @@ function effectiveOrder(state: GameState, u: Unit): AIOrder {
   if (o.kind === 'hold' || o.kind === 'defend') {
     if (o.reserveFor) {
       const obj = state.objectives.find((q) => q.id === o.reserveFor);
-      if (obj && obj.owner === u.side && state.units.some((e) => e.side !== u.side && manhattan(e, obj) <= RESERVE_ALARM)) {
+      if (obj && obj.owner === u.side && state.units.some((e) => e.side !== u.side && manhattan(e, obj) <= (o.alarm ?? RESERVE_ALARM))) {
         return { kind: 'defend', x: obj.x, y: obj.y, radius: 1 };
       }
     }
