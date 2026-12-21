@@ -297,20 +297,24 @@ export function addSideTag(scene: Phaser.Scene, c: Phaser.GameObjects.Container,
 }
 
 /**
- * Build a modern-style unit: the side's tile with a pale face and the figure
- * on it. Returns the container; the caller adds the tag and strength badge.
+ * Build a modern-style unit: the figure standing on the map with a shadow under it (or, if the art did not load,
+ * a drawn figure on the side's tile). Returns the container; the caller adds the tag and strength badge.
  */
 export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, id?: string): Phaser.GameObjects.Container {
   const c = scene.add.container(0, 0);
+  const sprite = spriteFigure(scene, type, side, id);
+  if (sprite) {
+    // the figure stands on the ground itself, with only a shadow under it
+    const shadow = scene.add.graphics();
+    shadow.fillStyle(0x000000, 0.35).fillEllipse(0, 14, 30, 9);
+    c.add([shadow, sprite]);
+    return c;
+  }
+
+  // the drawn figures, for when the art did not load, keep the side's tile
   const tile = scene.add.graphics();
   drawUnitTile(tile, side, side === 'union' ? 0xdceaff : 0xffe9d6);
   c.add(tile);
-
-  const sprite = spriteFigure(scene, type, side, id);
-  if (sprite) {
-    c.add(sprite);
-    return c;
-  }
 
   const g = scene.add.graphics();
   const pal = PALETTES[side];

@@ -1086,7 +1086,8 @@ export class BattleScene extends Phaser.Scene {
     for (const v of this.views.values()) v.destroy();
     this.views.clear();
     for (const u of this.state.units) {
-      const v = makeUnitCounter(this, u, u.side === this.state.active, corpsOf(this.state).byUnit.get(u.id));
+      const mine = u.side === this.state.active;
+      const v = makeUnitCounter(this, u, mine, corpsOf(this.state).byUnit.get(u.id), mine);
       this.unitLayer.add(v);
       this.views.set(u.id, v);
       this.lastSeen.set(u.id, { x: u.x, y: u.y });
@@ -1198,7 +1199,12 @@ export class BattleScene extends Phaser.Scene {
       for (const t of this.targets) danger(t.x, t.y);
     }
     if (this.hover) {
-      g.lineStyle(2, 0xffffff, 0.9).strokeRect(tileX(this.hover.x) + 1, tileY(this.hover.y) + 1, TILE - 2, TILE - 2);
+      const { x, y } = this.hover;
+      // a unit under the pointer is boxed in yellow; an empty tile gets a thin white edge
+      if (unitAt(this.state, x, y)) {
+        g.fillStyle(0xffd23c, 0.22).fillRect(tileX(x) + 1, tileY(y) + 1, TILE - 2, TILE - 2);
+        g.lineStyle(3, 0xffd23c, 1).strokeRect(tileX(x) + 1.5, tileY(y) + 1.5, TILE - 3, TILE - 3);
+      } else g.lineStyle(2, 0xffffff, 0.9).strokeRect(tileX(x) + 1, tileY(y) + 1, TILE - 2, TILE - 2);
     }
   }
 

@@ -96,21 +96,21 @@ press **Space** to skip one. Who wins each exchange of fire is still up to the g
 In the Options window, click **Choose** beside **Unit style** to switch, with a preview of every
 kind of unit on both sides. It can be changed in the middle of a battle too:
 
-- **Modern** (default): illustrated figures (soldiers with kepis and muskets, a cavalryman with a raised saber, a bronze Napoleon gun with its crew). Union figures face west, Confederates east.
-- **Traditional:** classic wargame counters with NATO-style branch symbols (infantry ✕, cavalry slash, artillery dot).
+- **Modern** (default): illustrated figures standing on the map with a shadow under them (soldiers with kepis and muskets, a cavalryman with a raised saber, a bronze Napoleon gun with its crew). Union figures face west, Confederates east.
+- **Traditional:** classic wargame counters with NATO-style branch symbols (infantry ✕, cavalry slash, artillery dot), blue for the Union and red for the Confederates.
 
 You never need to tell colours apart to know whose unit is whose, in either style:
 
 | | Union | Confederate |
 | --- | --- | --- |
-| Tile shape | Square | Round |
 | Letter tag | U | C |
+| Figures (Modern) | Face west | Face east |
 | Objective flag | Plain | Swallow-tailed |
 | Colour | Blue | Red |
 
 Enemy ranges and attack targets are striped as well as red. The tiles you can move to are plain blue.
 
-Both are drawn in code: `src/ui/figures.ts` (modern) and `makeUnitCounter` in `src/ui/draw.ts` (traditional).
+The art is PixelLab's, in `src/assets/units/`. `src/ui/figures.ts` puts it on the map, and `makeUnitCounter` in `src/ui/draw.ts` adds the tags, flags and marks. If the art fails to load, both styles fall back to units drawn in code.
 
 ## Options
 
@@ -175,6 +175,7 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 ## How to play
 
 - Click one of your units to see where it can move (blue). Click a blue tile to move, then choose **Attack**, **Capture**, **Wait** or **Cancel**. Hover over the (i) beside a button to see what it does.
+- A small yellow **!** marks each of your units that hasn't acted yet this turn. Pointing at any unit boxes it in yellow.
 - Click an enemy unit to see how far it can move (red). It's a good way to see where you'll be exposed.
 - **Right-click** or **Esc** goes back a step. **E** ends your turn. **Space** or a click advances dialog.
 - If you end your turn while units can still move, attack or capture, the game highlights them and asks first. Press **E** again to end the turn anyway.
