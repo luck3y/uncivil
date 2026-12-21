@@ -83,7 +83,8 @@ function addCheckbox(scene: Phaser.Scene, cx: number, y: number, text: string, g
     .setDepth(1);
   const w = size + gap + label.width;
   const x = cx - w / 2;
-  panel(scene, x - 14, y - 18, w + 32, 36, 0.92);
+  const pad = 20; // room between the plate's edge and the box or the words
+  panel(scene, x - pad, y - 20, w + 2 * pad, 40, 0.92);
   const g = scene.add.graphics();
   const box = icon(scene, 'box', x + size / 2, y);
   const ticked = icon(scene, 'ticked', x + size / 2, y);
@@ -96,7 +97,7 @@ function addCheckbox(scene: Phaser.Scene, cx: number, y: number, text: string, g
     if (get()) g.lineStyle(3.5, 0x2f4e8c, 1).lineBetween(x + 4, y, x + 9, y + 5).lineBetween(x + 8, y + 5, x + 16, y - 5);
   };
   draw();
-  const zone = scene.add.zone(cx, y, w + 12, 30).setInteractive({ useHandCursor: true });
+  const zone = scene.add.zone(cx, y, w + 2 * pad, 40).setInteractive({ useHandCursor: true });
   zone.on('pointerdown', () => {
     music.unlock();
     sfx.play((s, t) => s.beep(t));

@@ -168,8 +168,8 @@ export class CampaignScene extends Phaser.Scene {
       .setWordWrapWidth(W - 120);
     let annihilation = false;
     let advanced = false;
-    addAnnihilationCheckbox(this, GAME_W / 2, 532, () => annihilation, (on) => (annihilation = on));
-    addAdvancedCheckbox(this, GAME_W / 2, 570, () => advanced, (on) => (advanced = on));
+    addAnnihilationCheckbox(this, GAME_W / 2, 528, () => annihilation, (on) => (annihilation = on));
+    addAdvancedCheckbox(this, GAME_W / 2, 572, () => advanced, (on) => (advanced = on));
     const pick = (side: Side | null) => {
       music.unlock();
       startCampaign(side, annihilation, advanced);

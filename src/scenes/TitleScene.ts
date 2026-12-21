@@ -89,7 +89,7 @@ export class TitleScene extends Phaser.Scene {
     this.addCard(1, 'Campaign', `Lead one side through the war, or watch the computer play both.${progress}`, c ? 'Continue campaign' : 'Start a campaign', () => start('campaign'));
     this.addCard(2, 'Select battle', 'Fight any battle from either side, play a friend on the same screen, or watch the computer.', 'Choose a battle', () => start('select'));
 
-    addHistoricalCheckbox(this, GAME_W / 2, 478);
+    addHistoricalCheckbox(this, GAME_W / 2, 466);
     this.buildStyleToggle();
     this.buildVoiceToggle();
     makeButton(this, 934, 494, 240, 50, 'Gallery', () => start('gallery'), { fontSize: 19 });
