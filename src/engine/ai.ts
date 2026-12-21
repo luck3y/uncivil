@@ -63,6 +63,9 @@ export function distanceField(state: GameState, type: UnitType, goals: Point[]):
 /** What each star of cover given up is worth to a unit holding a post. */
 export let COVER_KEPT = 2.5;
 export const setCoverKept = (v: number) => { COVER_KEPT = v; };
+/** How far a unit holding a post will go to help defend one of its side's objectives. */
+export let RALLY_RANGE = 5;
+export const setRallyRange = (v: number) => { RALLY_RANGE = v; };
 
 // --- orders -----------------------------------------------------------------
 
@@ -143,7 +146,17 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
   const objectiveTaken = state.objectives.some(
     (o) => o.owner === u.side && o.capturedBy !== u.side && enemies.some((e) => e.x === o.x && e.y === o.y),
   );
-  const holding = inTrench && anchor !== null && manhattan(u, anchor) <= radius && !objectiveTaken;
+  // When the enemy reaches one of the side's objectives, units holding trenches close by go to its help.
+  const rally = anchor && inTrench
+    ? state.objectives.find(
+        (o) =>
+          o.owner === u.side &&
+          o.capturedBy !== u.side &&
+          manhattan(u, o) <= RALLY_RANGE &&
+          enemies.some((e) => manhattan(e, o) <= 1),
+      )
+    : undefined;
+  const holding = inTrench && anchor !== null && manhattan(u, anchor) <= radius && !objectiveTaken && !rally;
 
   for (const node of reach.values()) {
     const tile = { x: node.x, y: node.y };
@@ -152,8 +165,9 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
     if (holding && stars < coverHere) pos -= (coverHere - stars) * COVER_KEPT;
 
     if (anchor) {
-      const off = manhattan(tile, anchor);
+      const off = rally ? Math.min(manhattan(tile, anchor), Math.max(0, manhattan(tile, rally) - 1)) : manhattan(tile, anchor);
       if (off > radius + (engaged ? 1 : 0)) pos -= (off - radius) * 4;
+      if (rally) pos += (manhattan(u, rally) - manhattan(tile, rally)) * 0.8;
       // Defend orders march toward the point first.
       if (order.kind === 'defend') pos += ((field.get(key(u.x, u.y)) ?? 99) - (field.get(key(tile.x, tile.y)) ?? 99)) * 0.8;
     } else {
