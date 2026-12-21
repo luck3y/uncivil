@@ -57,10 +57,11 @@ import { hasEffects, playEffect } from '../ui/effects';
 import { makeMedal, makeStar } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { addAudioControls, addToggle, BTN_W } from '../ui/musicToggle';
+import { getTally, recordTest, resetTally, tallyDetail, tallyLine } from '../ui/balanceTest';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeGhostUnit, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
-import { getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
+import { getBalanceTest, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
 import { bonusFor, BONUS_EFFECT, commanderOf, moveOf, PROMOTION_BONUS } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag } from '../ui/corps';
@@ -138,6 +139,8 @@ export class BattleScene extends Phaser.Scene {
   private playMode: PlayMode = 'union';
   private battleId = BATTLES[0].id;
   private campaign = false;
+  /** A balance test: no dialog or music, the computer at full speed, and the battle starts again when it ends. */
+  private testing = false;
   private annihilation = false;
   private advanced: AdvancedRule[] = [];
   private state!: GameState;
@@ -275,6 +278,7 @@ export class BattleScene extends Phaser.Scene {
     this.lastSeen = new Map();
     this.lineTimer = null;
     this.leaving = null;
+    this.testing = false;
   }
 
   create() {
@@ -297,6 +301,7 @@ export class BattleScene extends Phaser.Scene {
     this.state = createGame(scenario, Date.now(), edge ? [edge.unit] : []);
     noteBattle(this.state, [this.playMode, this.campaign ? 'campaign' : '', this.annihilation ? 'annihilation' : '', this.advanced.length ? `advanced:${this.advanced.join(',')}` : '', getHistorical() ? 'historical' : ''].filter(Boolean).join(' '));
     if (this.restore) this.takeUp(this.restore);
+    this.testing = getBalanceTest() && !this.campaign && !scenario.tutorial;
     const m = this.playMode;
     this.controllers = {
       union: m === 'union' || m === 'hotseat' ? 'human' : 'ai',
@@ -343,13 +348,19 @@ export class BattleScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-ENTER', () => this.hurryDialog());
 
     const { SLEEP, WAKE, SHUTDOWN } = Phaser.Scenes.Events;
-    this.events.on(SLEEP, () => sfx.hush());
+    this.events.on(SLEEP, () => {
+      sfx.hush();
+      this.quieten(false); // the menu sounds as usual
+    });
     this.events.on(WAKE, () => this.comeBack());
+    this.quieten(this.testing);
     // the browser's voices may load after the battle starts
     const stopVoices = onVoicesChanged(() => this.voiceLabel?.setText(this.voiceLabelText()));
     this.events.once(SHUTDOWN, () => {
       stopVoices();
       sfx.hush();
+      this.quieten(false);
+      this.pace(false);
       this.events.off(SLEEP).off(WAKE);
     });
 
@@ -404,6 +415,7 @@ export class BattleScene extends Phaser.Scene {
   /** Resumed from the main menu, where the player may have changed some settings. */
   private comeBack() {
     music.play('battle');
+    this.quieten(this.testing);
     this.voiceLabel?.setText(this.voiceLabelText());
     this.lineMs = 0;
     this.repeatLine();
@@ -456,7 +468,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.restore) return this.beginTurn([]);
     const sides: Side[] =
       this.playMode === 'union' ? ['union'] : this.playMode === 'confederate' ? ['confederate'] : ['union', 'confederate'];
-    for (const s of sides) await this.showBriefing(s);
+    if (!this.testing) for (const s of sides) await this.showBriefing(s);
     await this.playEvents(fireEvents(this.state, 'start'));
     await this.beginTurn(fireEvents(this.state, 'turnStart'));
   }
@@ -465,8 +477,10 @@ export class BattleScene extends Phaser.Scene {
     this.mode = 'busy';
     this.refreshPanel();
     const human = this.controllers[this.state.active] === 'human';
+    // in a balance test the computer's turns go as fast as they can, without a sound
+    this.pace(this.testing && !human);
     sfx.play((s, t) => s.turn(t, human));
-    await this.banner();
+    if (!this.testing || human) await this.banner();
     if (arrived.length) sfx.play((s, t) => s.reinforcements(t));
     for (const u of arrived) {
       const v = this.views.get(u.id);
@@ -700,7 +714,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Before a unit moves, say what it was really doing. Each note is shown once. */
   private async playNote(unitId: string) {
-    if (getSkipNotes()) return;
+    if (getSkipNotes() || this.testing) return;
     const unit = getUnit(this.state, unitId);
     const move = this.replaying() && unit ? historicalMove(this.state, unit) : null;
     if (!unit || !move) return;
@@ -771,6 +785,7 @@ export class BattleScene extends Phaser.Scene {
     this.refreshPanel();
     const left = (s: Side) => strength(this.state, s) / this.state.fielded[s];
     const record: BattleRecord = { ...res, turn: this.state.turn, left: { union: left('union'), confederate: left('confederate') } };
+    if (this.testing) return this.nextTest(record);
     const before = this.campaign && getCampaign();
     const unfinished = before && !!nextBattle(before);
     if (this.campaign) recordBattle(this.battleId, record, this.state);
@@ -814,6 +829,71 @@ export class BattleScene extends Phaser.Scene {
     const finale = !!unfinished && !!saved && !nextBattle(saved);
     const [label, next] = this.campaign ? [saved && !nextBattle(saved) ? 'Campaign results' : 'Continue campaign', 'campaign'] : ['Main menu', 'title'];
     layer.add(makeButton(this, rx, bottom - 48, rw, 46, label, () => this.scene.start(next, { ending: finale })));
+  }
+
+  /** Which tally a balance test adds to: the same battle, played the same way, against the same computer. */
+  private get tallyKey(): string {
+    return [this.battleId, this.playMode, getDifficulty(), this.annihilation ? 'annihilation' : '', this.advanced.join(',')].join('|');
+  }
+
+  /** A balance test: count the result and start the battle again, with no newspaper, medal or menu. */
+  private async nextTest(record: BattleRecord) {
+    recordTest(this.tallyKey, record, this.state.turn);
+    this.pace(false);
+    this.tallyText?.setText(this.tallyLabel());
+    const res = record;
+    this.popText(GAME_W / 2 - 160, MAP_Y + 40, `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}`, '#ffd84a');
+    await this.wait(900); // long enough to see how it ended
+    if (this.scene.isActive()) this.scene.restart({ battle: this.battleId, mode: this.playMode, campaign: false, annihilation: this.annihilation, advanced: this.advanced } satisfies BattleOptions);
+  }
+
+  /** Music and sounds off, or back to the player's settings. Their settings themselves are not changed. */
+  private quieten(on: boolean) {
+    music.setQuiet(on);
+    if (!on) sfx.quiet = false;
+  }
+
+  /** Run animations and pauses many times faster, with no sound, or at normal speed. */
+  private pace(fast: boolean) {
+    const k = fast ? 50 : 1;
+    this.tweens.timeScale = k;
+    this.time.timeScale = k;
+    this.anims.globalTimeScale = k;
+    sfx.quiet = fast;
+  }
+
+  private tallyText: Phaser.GameObjects.Text | null = null;
+
+  private tallyLabel(): string {
+    return tallyLine(getTally(this.tallyKey));
+  }
+
+  /** The balance test's count, at the top left of the screen. Click it to start again; point at it for how they ended. */
+  private buildTally(x: number, y: number) {
+    const text = this.add
+      .text(x, y, this.tallyLabel(), { ...lettering(18, 'bold'), color: '#ffd84a' })
+      .setDepth(60)
+      .setInteractive({ useHandCursor: true });
+    this.tallyText = text;
+    let tip: Phaser.GameObjects.Container | null = null;
+    const hideTip = () => {
+      tip?.destroy();
+      tip = null;
+    };
+    text.on('pointerover', () => {
+      hideTip();
+      const t = this.add.text(text.x + 8, 56, tallyDetail(getTally(this.tallyKey)), { ...lettering(14), color: INK, lineSpacing: 2 });
+      const bg = this.add.rectangle(text.x, 48, t.width + 16, t.height + 16, PAPER_FILL).setOrigin(0).setStrokeStyle(1.5, 0x2b2419);
+      tip = this.add.container(0, 0, [bg, t]).setDepth(210);
+    });
+    text.on('pointerout', hideTip);
+    text.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+      ev.stopPropagation();
+      resetTally(this.tallyKey);
+      text.setText(this.tallyLabel());
+      hideTip();
+    });
+    text.once('destroy', hideTip);
   }
 
   /** The medal for a win, its stars one after another, and what the next star takes. */
@@ -1569,7 +1649,8 @@ export class BattleScene extends Phaser.Scene {
 
   private buildTopBar() {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
-    const name = this.add.text(14, 11, `${this.state.scenario.title}  ·  ${this.state.scenario.date}${advancedRules(this.state) ? '  ·  Advanced rules' : ''}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
+    this.tallyText = null;
+    const name = this.add.text(14, 11, this.testing ? `${this.state.scenario.title}  ·  ` : `${this.state.scenario.title}  ·  ${this.state.scenario.date}${advancedRules(this.state) ? '  ·  Advanced rules' : ''}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
     const right = GAME_W - 134 - (BTN_W + 8) - 12;
     const hint = this.add
       .text(right, 14, 'Click unit: select  ·  Click enemy: its range  ·  Esc: back  ·  E: end turn', {
@@ -1577,8 +1658,12 @@ export class BattleScene extends Phaser.Scene {
         color: '#cdbf98',
       })
       .setOrigin(1, 0);
+    // in a balance test the count follows the battle's name
+    if (this.testing) this.buildTally(name.x + name.width, name.y + 1);
+    const tally = this.tallyText as Phaser.GameObjects.Text | null;
+    const nameEnd = tally ? tally.x + tally.width : name.x + name.width;
     // shrink the hint to stay clear of a long battle name, or leave it out
-    const room = right - (name.x + name.width + 20);
+    const room = right - (nameEnd + 20);
     if (room < hint.width) {
       if (room < hint.width * 0.7) hint.setText('Esc: back  ·  E: end turn');
       hint.setScale(Math.min(1, room / hint.width));
@@ -1888,7 +1973,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Dialog the player can choose to skip. */
   private async playStory(lines: DialogLine[]) {
-    if (this.skippingStory()) return;
+    if (this.skippingStory() || this.testing) return;
     this.telling = true;
     await this.playDialog(lines);
     this.telling = false;

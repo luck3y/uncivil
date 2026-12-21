@@ -97,8 +97,16 @@ class MusicPlayer {
     this.emit();
   }
 
+  private quiet = false;
+
+  /** Silence the music for a while, as in a balance test, without changing the player's setting. */
+  setQuiet(on: boolean) {
+    this.quiet = on;
+    this.applyVolume(0.15);
+  }
+
   private level() {
-    return this.enabled ? this.volume * loudness('music') : 0;
+    return this.enabled && !this.quiet ? this.volume * loudness('music') : 0;
   }
 
   /** Glide to the current volume setting. */

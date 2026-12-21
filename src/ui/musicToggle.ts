@@ -14,6 +14,8 @@ import {
   getHistorical,
   getSkipDialog,
   getSkipNotes,
+  getBalanceTest,
+  setBalanceTest,
   getTypeDialog,
   getUnitStyle,
   getVolume,
@@ -160,6 +162,7 @@ const HELP: Record<string, string> = {
   'Historical mode': 'Click one of your units to see a gold line to where it really went next, with a note on what it was doing.',
   'Skip historical notes': 'In historical mode, keeps the gold lines but leaves out the notes that explain them.',
   Computer: 'How well the computer plays against you.',
+  'Balance test': 'For testing how even a battle is. Battles run with no dialog or music, the computer moves as fast as it can, and each battle starts again as soon as it ends. A count of the results shows at the top left. Not for campaigns or the tutorial. Takes effect in the next battle, and lasts until the page is closed.',
   'Advanced rules': 'Optional extra rules, Annihilation, and rules for campaigns only. Choose which ones a new battle or campaign uses. A battle or campaign keeps the ones it began with.',
 };
 
@@ -375,7 +378,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
 
   // the rows top to bottom; '-' starts a new group, with a line above it
   const voices = canSpeak(); // without text-to-speech everyone mumbles, so there is nothing to choose
-  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', 'computer', 'rules'];
+  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', 'computer', 'rules', '-', 'balance'];
   const at: Record<string, number> = {};
   const lines: number[] = [];
   let cy = y + 46;
@@ -396,6 +399,9 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   backing.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => ev.stopPropagation());
   layer.add([backing, dialogPanel(scene, x, y, w, h), plaque(scene, x + w / 2, y, 'Options', 'brown', { centred: true })]);
   for (const ly of lines) layer.add(scene.add.rectangle(x + 26, ly, w - 52, 1, 0x8b7d5a).setOrigin(0));
+  // the last group is for testing the game rather than playing it
+  const advanced = scene.add.text(x + w / 2, lines[lines.length - 1], ' Advanced ', { ...lettering(12, 'bold'), color: '#6b5d42', backgroundColor: '#e8d8b0' }).setOrigin(0.5);
+  layer.add(advanced);
 
   const help = makeHelp(scene, layer);
   const label = (cy: number, text: string) => {
@@ -519,6 +525,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   // history: the one place to turn historical mode on and off
   addSwitch(at.historical, 'Historical mode', getHistorical, setHistorical);
   addSwitch(at.notes, 'Skip historical notes', getSkipNotes, setSkipNotes);
+  addSwitch(at.balance, 'Balance test', getBalanceTest, setBalanceTest);
 
   // unit style and the advanced rules each open a panel beside this one; one at a time
   let side: { name: string; layer: Phaser.GameObjects.Container } | null = null;

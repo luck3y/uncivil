@@ -53,6 +53,18 @@ export function watchRules(watcher: () => void): () => void {
   return () => ruleWatchers.delete(watcher);
 }
 
+/**
+ * Balance test: battles run with no dialog, music or pauses, the computer moves as fast as it can, and each battle
+ * starts again as soon as it ends, keeping a tally. Single battles only, not campaigns or the tutorial.
+ */
+let balanceTest = false;
+
+export const getBalanceTest = (): boolean => balanceTest;
+
+export function setBalanceTest(on: boolean) {
+  balanceTest = on;
+}
+
 /** Auto dialog: lines advance by themselves after `dialogSeconds`. */
 export const DIALOG_SECONDS = { min: 3, max: 7 };
 let autoDialog = false;

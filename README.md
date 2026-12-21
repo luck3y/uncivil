@@ -163,6 +163,15 @@ defeat screen. The tutorial and the notes in historical mode are not skipped.
 historical mode. Clicking a unit still draws the gold line to where it really went, and
 a watched battle still follows the real movements, just without stopping to explain them.
 
+**Balance test** (off, under **Advanced** at the bottom of the Options window) is for
+checking how even a battle is. Battles run with no briefings, dialog or music. The
+computer's turns go as fast as they can, without sounds, and a human player's turns go
+at the usual speed. When a battle ends it starts again at once, without the newspaper or
+medals. A count of the results shows at the top left: point at it to see how the battles
+ended, and click it to start the count again. Each battle, play mode, computer
+difficulty and set of rules keeps its own count. Campaigns and the tutorial are not
+affected, and the switch lasts until the page is closed.
+
 ## Dialog voices
 
 Choose how characters talk with **Dialog voices** in the Options window, or press **V** during a battle:

@@ -495,10 +495,13 @@ class SfxPlayer {
     for (const kind of ['sfx', 'speech'] as const) this.buses[kind].gain.gain.value = this.enabled ? VOLUME * loudness(kind) : 0;
   }
 
+  /** No sounds or speech for a while, as while the computer moves in a balance test. The player's setting is kept. */
+  quiet = false;
+
   /** Voice a line of dialog as the player prefers, cutting off whoever was speaking. */
   speak(text: string, voice: Voice) {
     this.hush();
-    if (!this.enabled || !loudness('speech')) return;
+    if (!this.enabled || this.quiet || !loudness('speech')) return;
     if (getDialogVoice() === 'speech' && say(text, voice, loudness('speech'))) return;
     this.play((s, t) => (this.voice = s.talk(t, text, voice)), 'speech');
   }
@@ -513,7 +516,7 @@ class SfxPlayer {
   play(fn: (synth: SfxSynth, at: number) => void, bus: 'sfx' | 'speech' = 'sfx') {
     const ctx = music.context;
     // A suspended context would save sounds up and play them all at once later.
-    if (!this.enabled || !ctx || ctx.state !== 'running') return;
+    if (!this.enabled || this.quiet || !ctx || ctx.state !== 'running') return;
     if (!this.buses) {
       // Volleys stack many shots: catch the peaks, but keep big units louder than small ones.
       const limiter = ctx.createDynamicsCompressor();
