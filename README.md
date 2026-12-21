@@ -142,8 +142,9 @@ dialog voice. Every other option goes back to its default each time the game loa
 progress is kept.
 
 **Computer** sets how hard the computer plays: **Easy**, **Normal** (default) or **Hard**. On Hard its
-units hit 20% harder and yours hit it 10% softer; Easy is the reverse, and the computer also picks
-weaker moves. It only matters in a battle against the computer, not with two players or when you
+units hit 3% harder. That sounds small, but it adds up over a battle: a side played as well as the
+computer plays wins about 30% of the time against it. On Easy the computer's units hit 20% softer, yours
+hit it 10% harder, and it picks weaker moves. It only matters in a battle against the computer, not with two players or when you
 watch. The code is in `src/engine/difficulty.ts`.
 
 **Auto dialog** (off by default) moves dialog along by itself. A bar under the dialog
