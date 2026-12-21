@@ -164,7 +164,7 @@ historical mode. Clicking a unit still draws the gold line to where it really we
 a watched battle still follows the real movements, just without stopping to explain them.
 
 **Balance test** (off, under **Advanced** at the bottom of the Options window) is for
-checking how even a battle is. Battles run with no briefings, dialog or music. The
+checking how even a battle is. Battles run with no briefings, dialog, music or screen shake. The
 computer's turns go as fast as they can, without sounds, and a human player's turns go
 at the usual speed. When a battle ends it starts again at once, without the newspaper or
 medals. A count of the results shows at the top left: point at it to see how the battles

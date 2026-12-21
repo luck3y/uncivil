@@ -1597,7 +1597,7 @@ export class BattleScene extends Phaser.Scene {
       void this.tween({ targets: puff, radius: 26, alpha: 0, duration: 500 }).then(() => puff.destroy());
     }
     this.popText(centerX(to.x), centerY(to.y) - 12, `-${damage}%`, '#ff6b5a');
-    this.cameras.main.shake(120, 0.003);
+    if (!this.testing) this.cameras.main.shake(120, 0.003); // a balance test runs too fast for it
     await this.wait(300);
     if (counter > 0) {
       sfx.play((s, t) => s.strike(t, defender.type, defender.power));
