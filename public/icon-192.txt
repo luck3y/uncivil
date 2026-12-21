@@ -1,0 +1,6 @@
+Icon, 192 pixels
+================
+
+192x192 pixels. The game's icon: the Union infantryman from src/assets/units/union-infantry.png at five
+times his size, on a light blue rounded tile with a blue border, like a Union unit on the map. Used as the
+large favicon. Made for the page by Claude, from the game's own art.

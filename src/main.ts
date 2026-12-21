@@ -9,12 +9,15 @@ import { TitleScene } from './scenes/TitleScene';
 import { loadFonts } from './ui/fonts';
 import { GAME_H, GAME_W } from './ui/theme';
 
-void loadFonts().then(() => new Phaser.Game({
-  type: Phaser.AUTO,
-  parent: 'game',
-  width: GAME_W,
-  height: GAME_H,
-  backgroundColor: '#1b1712',
-  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [TitleScene, SelectScene, CampaignScene, GalleryScene, AchievementsScene, UnitsScene, BattleScene],
-}));
+void loadFonts().then(() => {
+  document.getElementById('loading')?.remove();
+  return new Phaser.Game({
+    type: Phaser.AUTO,
+    parent: 'game',
+    width: GAME_W,
+    height: GAME_H,
+    backgroundColor: '#1b1712',
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+    scene: [TitleScene, SelectScene, CampaignScene, GalleryScene, AchievementsScene, UnitsScene, BattleScene],
+  });
+});

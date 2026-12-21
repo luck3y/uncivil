@@ -1,0 +1,7 @@
+Social card
+===========
+
+1200x630 pixels. The picture shown when a link to the game is shared, and the image search engines are given
+for it. The MOST UNCIVIL title lettering (src/assets/menu/title.png, at four times its size) and "Battles of
+the American Civil War" in the VT323 font, on a dark band over a darkened screenshot of the Gettysburg map
+from the game. Made for the page by Claude, from the game's own art.

@@ -1,0 +1,4 @@
+Favicon
+=======
+
+48x48 pixels. The game's icon (icon-192.png) made smaller, for browser tabs and search results.

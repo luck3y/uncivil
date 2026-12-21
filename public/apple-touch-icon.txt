@@ -1,0 +1,5 @@
+Home screen icon
+================
+
+180x180 pixels. The game's icon (icon-192.png) on the game's dark brown background, for phones that add the
+page to their home screen.
