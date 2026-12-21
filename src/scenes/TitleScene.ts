@@ -3,9 +3,10 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getCampaign, nextBattle } from '../campaign';
 import { TUTORIAL } from '../scenario/index';
-import { addAudioControls, addToggle, BTN_W } from '../ui/musicToggle';
+import { addAudioControls } from '../ui/musicToggle';
 import { openSaveMenu, takeRequest } from '../ui/saveMenu';
-import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
+import { makeHelp } from '../ui/help';
+import { lettering, GAME_H, GAME_W, SIDE_COLORS } from '../ui/theme';
 import { loadEffects } from '../ui/effects';
 import { loadSoldiers } from '../ui/figures';
 import { loadPortraits } from '../ui/portraits';
@@ -13,7 +14,7 @@ import { loadMedals } from '../ui/medal';
 import { loadMoments } from '../ui/storyScene';
 import { loadMapTiles } from '../ui/mapart';
 import { drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
-import { loadInterface, makeButton, panel } from '../ui/widgets';
+import { loadInterface, makeButton } from '../ui/widgets';
 import { openBugReport, VERSION_LABEL } from '../ui/bugReport';
 import { resumeBattle, startBattle, waitingBattle } from './resume';
 
@@ -37,60 +38,18 @@ export class TitleScene extends Phaser.Scene {
 
   create() {
     drawBackdrop(this);
-
-    drawTitle(this, 96, 4);
-    const waiting = waitingBattle(this)?.progress;
-    if (waiting) {
-      makeButton(this, 850, 124, 324, 64, `Resume battle\n${waiting.title}, ${waiting.turn}`, () => {
-        music.unlock();
-        resumeBattle(this);
-      }, { fontSize: 18, look: 'gold' });
-    }
+    drawTitle(this, (GAME_W - 496) / 2, 4);
     this.add
-      .text(612, 128, 'Battles of the\nAmerican Civil War', { ...lettering(28), color: '#efe3c2', lineSpacing: 2 })
+      .text((GAME_W + 496) / 2 + 14, 110, 'Battles of the\nAmerican Civil War', { ...lettering(26), color: '#efe3c2', lineSpacing: 2 })
       .setOrigin(0, 0.5)
       .setStroke('#1b1712', 5);
 
     music.play('title');
-    addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, sampleVoice);
-    addToggle(this, GAME_W - 134 - 2 * (BTN_W + 8), 14, null, () => 'Save / Load', () => openSaveMenu(this));
-    addToggle(this, GAME_W - 134 - (BTN_W + 8), 14, null, () => 'Report a bug', () => {
-      // the box is a web page form over the game; the game takes no clicks or keys while it is open
-      this.input.enabled = false;
-      this.input.keyboard?.disableGlobalCapture();
-      openBugReport(() => {
-        this.input.enabled = true;
-        this.input.keyboard?.enableGlobalCapture();
-      });
-    });
+    this.options = addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, sampleVoice, undefined, { button: false });
     // a battle's Save button brings the battle here to be saved
     if (takeRequest()) openSaveMenu(this);
-    this.add
-      .text(GAME_W - 16, 50, 'Click anywhere to start the sound', { ...lettering(12), color: '#fff8e0' })
-      .setOrigin(1, 0)
-      .setStroke('#1b1712', 3)
-      .setName('musicHint');
-    this.input.once('pointerdown', () => this.children.getByName('musicHint')?.destroy());
-
-    const start = (scene: string) => {
-      music.unlock();
-      this.scene.start(scene);
-    };
-    const c = getCampaign();
-    const next = c && nextBattle(c);
-    const progress = c ? `\n${c.side ? SIDE_COLORS[c.side].name : 'Computer'} campaign: ${next ? `next is ${next.title}.` : 'complete.'}` : '';
-    this.addCard(0, 'Tutorial', 'New here? Defend Fort Sumter and learn to move, fight and use artillery.', 'Start the tutorial', () => {
-      music.unlock();
-      startBattle(this, { battle: TUTORIAL.id, mode: 'union' });
-    });
-    this.addCard(1, 'Campaign', `Lead one side through the war, or watch the computer play both.${progress}`, c ? 'Continue campaign' : 'Start a campaign', () => start('campaign'));
-    this.addCard(2, 'Select battle', 'Fight any battle from either side, play a friend on the same screen, or watch the computer.', 'Choose a battle', () => start('select'));
-
-    // one under each card
-    const cardX = (i: number) => (GAME_W - 340) / 2 + (i - 1) * (340 + 24);
-    makeButton(this, cardX(0) + 50, 470, 240, 50, 'Gallery', () => start('gallery'), { fontSize: 19 });
-    makeButton(this, cardX(1) + 50, 470, 240, 50, 'Achievements', () => start('achievements'), { fontSize: 19 });
-    makeButton(this, cardX(2) + 50, 470, 240, 50, 'Units', () => start('units'), { fontSize: 19 });
+    this.input.keyboard?.on('keydown-ESC', () => this.menu === 'play' && this.showMenu('main'));
+    this.showMenu('main');
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush()); // stop a sample voice from the options
 
     this.add.rectangle(0, GAME_H - 36, GAME_W, 28, 0x1b1712, 0.7).setOrigin(0);
@@ -105,18 +64,95 @@ export class TitleScene extends Phaser.Scene {
     this.add.text(GAME_W - 14, GAME_H - 22, VERSION_LABEL, { ...lettering(13), color: '#cfc3a4' }).setOrigin(1, 0.5);
   }
 
-  /** One of the three ways to play. */
-  private addCard(i: number, title: string, text: string, button: string, go: () => void) {
-    const w = 340;
-    const h = 236;
-    const x = (GAME_W - w) / 2 + (i - 1) * (w + 24);
-    const y = 206;
-    panel(this, x, y, w, h);
-    this.add.text(x + w / 2, y + 34, title, { ...lettering(28, 'bold'), color: INK }).setOrigin(0.5);
-    this.add
-      .text(x + w / 2, y + 62, text, { ...lettering(16), color: INK, align: 'center', lineSpacing: 3 })
-      .setOrigin(0.5, 0)
-      .setWordWrapWidth(w - 44);
-    makeButton(this, x + 24, y + h - 72, w - 48, 50, button, go, { fontSize: 19 });
+  private options: ReturnType<typeof addAudioControls> | null = null;
+  private menu: 'main' | 'play' = 'main';
+  private list: Phaser.GameObjects.Container | null = null;
+
+  /** The main menu, or the ways to play: a column of buttons in the middle, each with an (i) that says what it does. */
+  private showMenu(which: 'main' | 'play') {
+    this.menu = which;
+    this.list?.destroy();
+    const layer = (this.list = this.add.container(0, 0).setDepth(50));
+    const help = makeHelp(this, layer);
+    const start = (scene: string) => {
+      music.unlock();
+      this.scene.start(scene);
+    };
+    type Item = { label: string; hint: string; go: () => void; look?: 'gold' };
+    const items: Item[] = [];
+    if (which === 'main') {
+      const waiting = waitingBattle(this)?.progress;
+      if (waiting) {
+        items.push({
+          label: `Resume battle: ${waiting.title}, ${waiting.turn}`,
+          hint: 'Go back to the battle you left, just as you left it.',
+          go: () => {
+            music.unlock();
+            resumeBattle(this);
+          },
+          look: 'gold',
+        });
+      }
+      items.push(
+        { label: 'Play game', hint: 'Learn in the tutorial, fight the war as a campaign, or pick any single battle.', go: () => this.showMenu('play') },
+        { label: 'Units', hint: 'Every kind of unit on both sides: what it is good at, and its numbers.', go: () => start('units') },
+        { label: 'Achievements', hint: 'A medal for every battle won, with up to three stars, and the campaign medals.', go: () => start('achievements') },
+        { label: 'Gallery', hint: 'Every portrait in the game: the commanders of both sides, with a closer look at each.', go: () => start('gallery') },
+        {
+          label: 'Options',
+          hint: 'Music, sounds and speech, dialog, the look of the units, how well the computer plays, and the advanced rules.',
+          go: () => this.options?.toggle(GAME_W - 24, 24),
+        },
+        { label: 'Save / Load', hint: 'Download your campaign and medals as a save file, load one back, or start afresh.', go: () => openSaveMenu(this) },
+        {
+          label: 'Report a bug',
+          hint: 'Something went wrong? Tell the author in a short form.',
+          go: () => {
+            // the box is a web page form over the game; the game takes no clicks or keys while it is open
+            this.input.enabled = false;
+            this.input.keyboard?.disableGlobalCapture();
+            openBugReport(() => {
+              this.input.enabled = true;
+              this.input.keyboard?.enableGlobalCapture();
+            });
+          },
+        },
+      );
+    } else {
+      const c = getCampaign();
+      const next = c && nextBattle(c);
+      const progress = c ? ` ${c.side ? SIDE_COLORS[c.side].name : 'Computer'} campaign: ${next ? `next is ${next.title}.` : 'complete.'}` : '';
+      items.push(
+        {
+          label: 'Tutorial',
+          hint: 'New here? Defend Fort Sumter and learn to move, fight and use artillery.',
+          go: () => {
+            music.unlock();
+            startBattle(this, { battle: TUTORIAL.id, mode: 'union' });
+          },
+        },
+        {
+          label: c ? 'Continue campaign' : 'New campaign',
+          hint: c ? `Carry on through the war.${progress}` : 'Lead one side through the war, battle by battle, or watch the computer play both.',
+          go: () => start('campaign'),
+        },
+        { label: 'Select battle', hint: 'Fight any battle from either side, play a friend on the same screen, or watch the computer.', go: () => start('select') },
+        { label: 'Back', hint: 'Back to the main menu. Esc does the same.', go: () => this.showMenu('main') },
+      );
+    }
+
+    const w = 320;
+    const h = 48;
+    const gap = 10;
+    const top = 214;
+    const bottom = GAME_H - 46;
+    const y0 = top + (bottom - top - (items.length * (h + gap) - gap)) / 2;
+    const x = (GAME_W - w) / 2;
+    items.forEach((item, i) => {
+      const y = y0 + i * (h + gap);
+      layer.add(makeButton(this, x, y, w, h, item.label, item.go, { fontSize: 20, look: item.look }));
+      help.info(x + w + 22, y + h / 2, item.hint, 'right');
+    });
+    help.raise();
   }
 }

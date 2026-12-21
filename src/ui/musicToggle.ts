@@ -88,7 +88,8 @@ export function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: str
  * starts. Music and sounds are turned on and off in the options, or with the M and S keys.
  * `sampleSpeech` lets the player hear a new speech volume. In a battle, `battle` gives the advanced rules it
  * started with (the options show those, locked) and redraws it when the look changes. Returns whether the options
- * panel is open.
+ * panel is open, with `toggle` to open or close it from a button of the scene's own; `button: false` leaves out
+ * the small Options button for such a scene.
  * Cleans up its listener when the scene shuts down.
  */
 export function addAudioControls(
@@ -99,16 +100,19 @@ export function addAudioControls(
   captionY: number,
   sampleSpeech: () => void,
   battle?: BattleHooks,
-): () => boolean {
+  opts: { button?: boolean } = {},
+): (() => boolean) & { toggle(right: number, top: number): void } {
   let options: ReturnType<typeof openOptions> | null = null;
   const closeOptions = () => {
     options?.layer.destroy();
     options = null;
   };
-  addToggle(scene, x, y, null, () => 'Options', () => {
+  /** Open the panel with its right edge at `right` and its top at `top`, or close it. */
+  const toggle = (right: number, top: number) => {
     if (options) return closeOptions();
-    options = openOptions(scene, x + BTN_W, y + BTN_H + 24, sampleSpeech, battle);
-  });
+    options = openOptions(scene, right, top, sampleSpeech, battle);
+  };
+  if (opts.button !== false) addToggle(scene, x, y, null, () => 'Options', () => toggle(x + BTN_W, y + BTN_H + 24));
   scene.input.keyboard?.on('keydown-M', () => music.toggle()); // the options redraw when the music changes
   scene.input.keyboard?.on('keydown-S', () => {
     sfx.toggle();
@@ -134,7 +138,7 @@ export function addAudioControls(
   };
   const off = music.onChange(show);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, off);
-  return () => options !== null;
+  return Object.assign(() => options !== null, { toggle });
 }
 
 const REPO_URL = 'https://github.com/luck3y/uncivil';

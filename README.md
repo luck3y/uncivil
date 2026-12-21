@@ -37,6 +37,11 @@ Other commands:
 
 ## Ways to play
 
+The main menu is a column of buttons: **Play game**, **Units**, **Achievements**, **Gallery**, **Options**,
+**Save / Load** and **Report a bug**, with **Resume battle** above them when a battle was left unfinished.
+**Play game** opens a second column with **Tutorial**, **New campaign** (or **Continue campaign**) and
+**Select battle**; **Back** or Esc returns. Hover over a button's (i) to see what it does.
+
 Beat the computer in a battle and you earn a medal for it, in bronze, silver or gold for one to three stars. The stars depend on how much of your army is left. **Achievements** on the main menu keeps your best for every battle.
 
 - **Tutorial:** a guided lesson at Fort Sumter, from the Union side. It covers moving, close combat and artillery, one step at a time. The real battle was an artillery duel and nobody landed at the fort, so the boat party you fight is invented, and the game says so.
@@ -114,7 +119,7 @@ The art is PixelLab's, in `src/assets/units/`. `src/ui/figures.ts` puts it on th
 
 ## Options
 
-The **Options** button (top right, on the title screen and in battle) opens separate
+The **Options** button (on the main menu, and top right in battle) opens separate
 volume sliders for music, sounds and speech. Speech covers both mumbling and spoken dialog.
 100% is the normal loudness. The
 **Sounds** and **Music** buttons still mute: **Sounds** covers effects and speech.
