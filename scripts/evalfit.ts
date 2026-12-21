@@ -1,6 +1,7 @@
 // Fits the eval bar's weights (EVAL_WEIGHTS in src/engine/eval.ts) to computer-vs-computer battles.
 //   npx tsx scripts/evalfit.ts          -> 12 games of every battle
 //   npx tsx scripts/evalfit.ts 30       -> 30 of each
+// It ends with how well the bar reads each battle, worst first.
 // After every turn it notes the measures from evalFeatures, and at the end who won. A logistic fit then finds
 // the weights that best predict the winner, and it prints how often the bar points the right way, by how far
 // into the battle it is. Paste the weights into EVAL_WEIGHTS.
@@ -83,4 +84,31 @@ for (let i = 0; i < n; i++) {
   const part = samples.filter((s) => Math.abs(s.f[i]) > 1e-6);
   const right = part.filter((s) => (s.f[i] > 0 ? 1 : 0) === s.y).length;
   console.log(`  measure ${i + 1}: ${(100 * right / Math.max(1, part.length)).toFixed(1)}% of ${part.length}`);
+}
+// A battle the bar reads near 50% is one whose computer-vs-computer games look alike on the board whoever wins
+// (Shiloh, Gaines' Mill, Antietam): close races for an objective that the measures here cannot call.
+console.log('By battle, worst read first. Union: share of positions from Union wins. Current weights: log loss,');
+console.log('how often the bar points to the winner (all / second half). Then the same for the fitted weights.');
+const battleIds = [...new Set(samples.map((s) => s.battle))];
+const rows = battleIds.map((id) => {
+  const part = samples.filter((s) => s.battle === id);
+  const late = part.filter((s) => s.at >= 0.5);
+  const stat = (ws: number[], ss: Sample[]) => {
+    let loss = 0;
+    let right = 0;
+    for (const s of ss) {
+      const p = Math.min(1 - 1e-9, Math.max(1e-9, sigmoid(zOf(ws, s.f))));
+      loss -= s.y ? Math.log(p) : Math.log(1 - p);
+      if ((p > 0.5 ? 1 : 0) === s.y) right++;
+    }
+    return { loss: loss / Math.max(1, ss.length), right: (100 * right) / Math.max(1, ss.length) };
+  };
+  const union = part.filter((s) => s.y === 1).length / Math.max(1, part.length);
+  return { id, now: stat(EVAL_WEIGHTS, part), nowLate: stat(EVAL_WEIGHTS, late), fit: stat(w, part), union };
+});
+rows.sort((a, b) => b.now.loss - a.now.loss);
+for (const r of rows) {
+  console.log(
+    `  ${r.id.padEnd(26)} union ${(100 * r.union).toFixed(0).padStart(3)}%  now ${r.now.loss.toFixed(2)} ${r.now.right.toFixed(0).padStart(3)}% / ${r.nowLate.right.toFixed(0).padStart(3)}%   fitted ${r.fit.loss.toFixed(2)} ${r.fit.right.toFixed(0).padStart(3)}%`,
+  );
 }
