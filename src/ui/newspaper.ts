@@ -4,7 +4,7 @@ import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
 import type { BattleRecord } from '../campaign';
 import type { Scenario, Side } from '../engine/types';
-import { PAPERS, type PaperPicture } from '../scenario/papers';
+import { CAMPAIGN_OPENING, PAPERS, SUMTER_PRINT, type PaperPicture } from '../scenario/papers';
 import { FONT, GAME_H, GAME_W, SIDE_COLORS } from './theme';
 import { makeButton } from './widgets';
 
@@ -71,21 +71,31 @@ const MIDDLE = { x: GAME_W / 2, y: 324 };
 
 const textureKey = (p: PaperPicture) => `paper-${p.file}`;
 
-/** Fetch a battle's pictures. A paper whose picture never arrives is printed without it. */
-export async function loadPictures(scene: Phaser.Scene, battle: string) {
+/** Fetch one picture. A paper whose picture never arrives is printed without it. */
+function loadPicture(scene: Phaser.Scene, p: PaperPicture) {
   const textures = scene.textures;
-  const load = (p: PaperPicture) =>
-    new Promise<void>((done) => {
-      if (textures.exists(textureKey(p))) return done();
-      const img = new Image();
-      img.onload = () => {
-        if (!textures.exists(textureKey(p))) textures.addImage(textureKey(p), img);
-        done();
-      };
-      img.onerror = () => done();
-      img.src = FILES[p.file];
-    });
-  await Promise.all(Object.values(PAPERS[battle]?.pictures ?? {}).map(load));
+  return new Promise<void>((done) => {
+    if (textures.exists(textureKey(p))) return done();
+    const img = new Image();
+    img.onload = () => {
+      if (!textures.exists(textureKey(p))) textures.addImage(textureKey(p), img);
+      done();
+    };
+    img.onerror = () => done();
+    img.src = FILES[p.file];
+  });
+}
+
+/** Fetch a battle's pictures. */
+export async function loadPictures(scene: Phaser.Scene, battle: string) {
+  await Promise.all(Object.values(PAPERS[battle]?.pictures ?? {}).map((p) => loadPicture(scene, p)));
+}
+
+/** The extra edition that opens a campaign: the leader's side's paper, or both when the computer plays both sides. */
+export async function openingPages(scene: Phaser.Scene, side: Side | null, last: string): Promise<FrontPage[]> {
+  await loadPicture(scene, SUMTER_PRINT);
+  const sides: Side[] = side ? [side] : ['union', 'confederate'];
+  return sides.map((s, i) => ({ ...CAMPAIGN_OPENING[s], banner: 'EXTRA', picture: SUMTER_PRINT, next: i < sides.length - 1 ? 'In the South' : last, back: 'In the North' }));
 }
 
 export interface FrontPage {
@@ -102,6 +112,8 @@ export interface FrontPage {
   wikipedia: string;
   /** Label of the button that closes the paper. */
   next: string;
+  /** Label of the button back to the page before, if not the battle result. */
+  back?: string;
 }
 
 /** Another button, with a word of warning under it. Pressing it puts the papers away. */
@@ -265,7 +277,7 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, spin, ex
       const buttons: [string, () => void][] = [['Read more on Wikipedia', () => openPage(page.wikipedia)]];
       if (summary) buttons.push(['Battle summary', () => close('summary')]);
       if (extra) buttons.push([extra.label, () => close('extra')]);
-      if (back) buttons.push(['Back to the battle result', () => close('back')]);
+      if (back) buttons.push([page.back ?? 'Back to the battle result', () => close('back')]);
       buttons.push([page.next, () => close('next')]);
       if (leave) buttons.push([leave, () => close('leave')]);
       const gap = 20;

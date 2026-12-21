@@ -10,7 +10,7 @@ import { BATTLES, CAMPAIGN_STORY } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
-import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
+import { frontPages, loadPictures, openingPages, showPapers } from '../ui/newspaper';
 import { awardCampaign } from '../medals';
 import { makeCampaignMedal } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
@@ -226,9 +226,13 @@ export class CampaignScene extends Phaser.Scene {
       .setOrigin(0.5, 0)
       .setAlign('center')
       .setWordWrapWidth(W - 120);
-    const pick = (side: Side | null) => {
+    let picked = false;
+    const pick = async (side: Side | null) => {
+      if (picked) return;
+      picked = true;
       music.unlock();
       startCampaign(side, getAnnihilation(), getAdvanced());
+      await showPapers(this, await openingPages(this, side, 'To the war'));
       this.scene.restart();
     };
     const bw = 390;

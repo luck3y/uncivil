@@ -31,6 +31,41 @@ export interface BattlePapers {
 
 const wiki = (page: string) => `https://en.wikipedia.org/wiki/${page}`;
 
+/** A front page of its own, printed when a campaign begins. */
+export interface OpeningPaper extends PaperStory {
+  dateline: string;
+  /** Printed in a box under the picture. */
+  box: string;
+  wikipedia: string;
+}
+
+/** The Currier and Ives print of the bombardment, on both papers. */
+export const SUMTER_PRINT: PaperPicture = { file: 'sumter-confederate', caption: 'The bombardment of Fort Sumter. Currier and Ives print, 1861.' };
+
+/**
+ * The extra edition that opens a campaign, from each side's point of view. The facts follow the National Park
+ * Service's history of Fort Sumter, Major Anderson's report of April 18, 1861, Lincoln's proclamation of
+ * April 15, 1861 (whose words the Union paper borrows) and the Confederate act of March 6, 1861.
+ */
+export const CAMPAIGN_OPENING: Record<Side, OpeningPaper> = {
+  union: {
+    dateline: 'Washington, April 15, 1861',
+    headline: 'WAR!',
+    deck: 'Fort Sumter fired upon and surrendered. The President calls for 75,000 volunteers.',
+    text: "At half past four on Friday morning the rebel batteries around Charleston harbor opened fire on Fort Sumter. For thirty-four hours Major Robert Anderson and his garrison of fewer than a hundred soldiers answered with their guns, until the barracks were in flames and the powder nearly gone. On Saturday the major agreed to give up the fort, and yesterday he marched out with his flag flying, saluting it with fifty guns.\n\nToday President Lincoln has called forth the militia of the several States, to the number of seventy-five thousand, for ninety days, to suppress the rebellion and cause the laws to be duly executed. The governors of the North are answering already, and in every town men are drilling on the green.",
+    box: 'THE CALL TO ARMS\nSeventy-five thousand militia, for ninety days\nProclamation of April 15, 1861',
+    wikipedia: wiki("President_Lincoln's_75,000_volunteers"),
+  },
+  confederate: {
+    dateline: 'Charleston, South Carolina, April 15, 1861',
+    headline: 'SUMTER IS OURS!',
+    deck: 'The Federal fort surrenders to General Beauregard after a day and a half of bombardment.',
+    text: "At half past four on Friday morning a signal shell burst over Fort Sumter, and the batteries of Charleston harbor opened on the Federal garrison. For thirty-four hours the guns of Fort Moultrie, Cummings Point and the floating battery kept up their fire, until the fort's barracks burned. On Saturday Major Anderson hauled down his flag, and yesterday he marched his men out, bound for New York. Not one of our men was killed.\n\nFrom Washington comes word that Mr. Lincoln has called for seventy-five thousand men to march against the seceded States. The South will answer him. The Congress at Montgomery has already authorized one hundred thousand volunteers, and companies are forming in every county of the Confederacy.",
+    box: 'THE FIRST BLOW\nNo one was killed in 34 hours of fire. A Federal private died in an accident during the salute.',
+    wikipedia: wiki('Battle_of_Fort_Sumter'),
+  },
+};
+
 export const PAPERS: Record<string, BattlePapers> = {
   'camp-1861': {
     place: "Bailey's Cross Roads, Virginia",
