@@ -84,6 +84,13 @@ function effectiveOrder(state: GameState, u: Unit): AIOrder {
       }
     }
     if (o.untilTurn !== undefined && state.turn >= o.untilTurn) return { kind: 'attack' };
+    if (o.hunt) {
+      const prey = state.units.filter((e) => o.hunt!.includes(e.id));
+      if (prey.length) {
+        const near = prey.reduce((a, b) => (manhattan(u, b) < manhattan(u, a) ? b : a));
+        return { kind: 'defend', x: near.x, y: near.y, radius: 1 };
+      }
+    }
     if (o.untilGone && !state.units.some((x) => o.untilGone!.includes(x.id))) return { kind: 'attack' };
   }
   return o;
