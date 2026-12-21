@@ -156,9 +156,9 @@ export const GETTYSBURG: Scenario = {
     {
       turn: 7, side: 'confederate',
       units: [
-        { id: 'c_law', side: 'confederate', type: 'infantry', name: "Law's Alabamians", leader: 'Brig. Gen. Evander Law', x: 4, y: 13, hp: 94 },
-        { id: 'c_robertson', side: 'confederate', type: 'infantry', name: 'Texas Brigade (Robertson)', leader: 'Brig. Gen. Jerome Robertson', x: 4, y: 12, hp: 94 },
-        { id: 'c_benning', side: 'confederate', type: 'infantry', name: "Benning's Georgians", leader: 'Brig. Gen. Henry Benning', x: 3, y: 12, hp: 85 },
+        { id: 'c_law', side: 'confederate', type: 'infantry', name: "Law's Alabamians", leader: 'Brig. Gen. Evander Law', x: 4, y: 13, hp: 94, order: { kind: 'defend', x: 12, y: 12, radius: 1, untilTurn: 11 } },
+        { id: 'c_robertson', side: 'confederate', type: 'infantry', name: 'Texas Brigade (Robertson)', leader: 'Brig. Gen. Jerome Robertson', x: 4, y: 12, hp: 94, order: { kind: 'defend', x: 11, y: 12, radius: 1, untilTurn: 11 } },
+        { id: 'c_benning', side: 'confederate', type: 'infantry', name: "Benning's Georgians", leader: 'Brig. Gen. Henry Benning', x: 3, y: 12, hp: 85, order: { kind: 'defend', x: 11, y: 13, radius: 1, untilTurn: 11 } },
         { id: 'c_kershaw', side: 'confederate', type: 'infantry', name: "Kershaw's Brigade", leader: 'Brig. Gen. Joseph Kershaw', x: 4, y: 11, hp: 94 },
         { id: 'c_barksdale', side: 'confederate', type: 'infantry', name: "Barksdale's Mississippians", leader: 'Brig. Gen. William Barksdale', x: 4, y: 10, hp: 94 },
         { id: 'c_wilcox', side: 'confederate', type: 'infantry', name: "Wilcox's Brigade", leader: 'Brig. Gen. Cadmus Wilcox', x: 5, y: 8, hp: 94 },
