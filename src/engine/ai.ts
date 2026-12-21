@@ -76,6 +76,10 @@ function effectiveOrder(state: GameState, u: Unit): AIOrder {
   const o = u.order;
   const last = state.scenario.annihilation;
   if (last && state.turn > last.ordersEnd) return { kind: 'attack' };
+  if (o.kind === 'attack' && o.halt && state.turn >= o.halt.from && (o.halt.until === undefined || state.turn < o.halt.until)) {
+    if (!u.haltedAt) u.haltedAt = { x: u.x, y: u.y };
+    return { kind: 'defend', x: u.haltedAt.x, y: u.haltedAt.y, radius: 1 };
+  }
   if (o.kind === 'hold' || o.kind === 'defend') {
     if (o.reserveFor) {
       const obj = state.objectives.find((q) => q.id === o.reserveFor);

@@ -31,7 +31,7 @@ export interface Point {
 
 /** AI standing orders. Players ignore these; the computer uses them. */
 export type AIOrder =
-  | { kind: 'attack' } // push toward the side's goal, fight whatever is in the way
+  | { kind: 'attack'; halt?: { from: number; until?: number } } // push toward the side's goal, fight whatever is in the way; during `halt` (turns from..until-1, no until = for good) stop and hold where it stands
   | { kind: 'hold'; radius: number; untilTurn?: number; untilGone?: string[]; reserveFor?: string; alarm?: number; hunt?: string[] } // stay near home, strike anything that comes close
   | { kind: 'defend'; x: number; y: number; radius: number; untilTurn?: number; untilGone?: string[]; reserveFor?: string; alarm?: number; hunt?: string[] } // march to a point, then hold it
   | { kind: 'exit' }; // make for the side's way off the map (Scenario.exit)
@@ -56,6 +56,8 @@ export interface Unit {
   order: AIOrder;
   /** Where the unit started or arrived; anchor for 'hold' orders. */
   home: Point;
+  /** Where an attacking unit stood when its order's halt began. */
+  haltedAt?: Point;
 }
 
 export interface Objective {
