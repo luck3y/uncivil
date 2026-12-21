@@ -1969,7 +1969,7 @@ export class BattleScene extends Phaser.Scene {
       layer.add(this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive());
       const tutorial = !!this.state.scenario.tutorial;
       const w = 760;
-      const h = 470;
+      const h = 500;
       const x = (GAME_W - w) / 2;
       const y = (GAME_H - h) / 2;
       layer.add(dialogPanel(this, x, y, w, h));
@@ -1977,13 +1977,14 @@ export class BattleScene extends Phaser.Scene {
       layer.add(plaque(this, GAME_W / 2, y, heading, side === 'union' ? 'blue' : 'red', { size: 28, centred: true }));
       const text = this.state.scenario.briefing[side].map((l) => `•  ${l}`).join('\n\n');
       const orders = this.add.text(x + 34, y + 50, text, { ...lettering(20), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 68);
-      for (const size of [24, 23, 22, 21, 20, 19, 18]) if (orders.setFontSize(size).height <= h - 152) break;
+      for (const size of [24, 23, 22, 21, 20, 19, 18]) if (orders.setFontSize(size).height <= h - 182) break;
       layer.add(orders);
       const other = otherSide(side);
       const vs = this.controllers[other] === 'ai' && !tutorial ? 'The computer commands the ' + SIDE_COLORS[other].name + ' army.' : '';
-      layer.add(this.add.text(x + 34, y + h - 92, vs, { ...lettering(14), color: '#6b5d42' }));
+      layer.add(this.add.text(x + 34, y + h - 122, vs, { ...lettering(14), color: '#6b5d42' }));
       layer.add(
-        makeButton(this, GAME_W / 2 - 100, y + h - 66, 200, 48, this.playMode === 'watch' ? 'Continue' : tutorial ? 'Begin' : 'To battle', () => {
+        // clear of the frame below it
+        makeButton(this, GAME_W / 2 - 100, y + h - 96, 200, 48, this.playMode === 'watch' ? 'Continue' : tutorial ? 'Begin' : 'To battle', () => {
           layer.destroy();
           resolve();
         }, { fontSize: 20 }),
