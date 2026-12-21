@@ -221,24 +221,30 @@ function print(scene: Phaser.Scene, page: FrontPage): Phaser.GameObjects.Contain
 }
 
 /** Show front pages in turn, with a way back to the earlier ones, which can then be left directly too. Resolves when the player is done. */
-export async function showPapers(scene: Phaser.Scene, pages: FrontPage[], extra?: PaperExtra): Promise<void> {
+/** `summary`, if given, adds a Battle summary button that opens it and comes back to the same page. */
+export async function showPapers(scene: Phaser.Scene, pages: FrontPage[], extra?: PaperExtra, summary?: () => Promise<void>): Promise<void> {
   const seen = new Set<number>();
   let i = 0;
   while (i < pages.length) {
     const again = seen.has(i);
     const leave = again && i < pages.length - 1 ? pages[pages.length - 1].next : undefined;
-    const choice = await showPaper(scene, pages[i], { back: i > 0, leave, spin: !again, extra });
+    const choice = await showPaper(scene, pages[i], { back: i > 0, leave, spin: !again, extra, summary: !!summary });
     if (choice === 'extra') return extra!.go();
+    if (choice === 'summary') {
+      await summary!();
+      seen.add(i);
+      continue;
+    }
     if (choice === 'leave') return;
     seen.add(i);
     i += choice === 'back' ? -1 : 1;
   }
 }
 
-type PaperChoice = 'next' | 'back' | 'leave' | 'extra';
+type PaperChoice = 'next' | 'back' | 'leave' | 'extra' | 'summary';
 
 /** Put one front page on the screen until a button is pressed. `leave` labels a button that skips the pages after it. */
-function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, spin, extra }: { back: boolean; leave?: string; spin: boolean; extra?: PaperExtra }): Promise<PaperChoice> {
+function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, spin, extra, summary }: { back: boolean; leave?: string; spin: boolean; extra?: PaperExtra; summary?: boolean }): Promise<PaperChoice> {
   return new Promise((resolve) => {
     const layer = scene.add.container(0, 0).setDepth(200);
     layer.add(scene.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.6).setOrigin(0).setInteractive());
@@ -255,12 +261,13 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, spin, ex
     const onward = () => close(leave ? 'leave' : 'next');
     const landed = () => {
       const buttons: [string, () => void][] = [['Read more on Wikipedia', () => openPage(page.wikipedia)]];
+      if (summary) buttons.push(['Battle summary', () => close('summary')]);
       if (extra) buttons.push([extra.label, () => close('extra')]);
       if (back) buttons.push(['Back to the battle result', () => close('back')]);
       buttons.push([page.next, () => close('next')]);
       if (leave) buttons.push([leave, () => close('leave')]);
-      const w = 270;
       const gap = 20;
+      const w = Math.min(270, (GAME_W - 40) / buttons.length - gap);
       const y = extra ? 648 : 655;
       const x0 = (GAME_W + gap - buttons.length * (w + gap)) / 2;
       buttons.forEach(([label, go], i) => layer.add(makeButton(scene, x0 + i * (w + gap), y, w, 46, label, go, { fontSize: 17 })));

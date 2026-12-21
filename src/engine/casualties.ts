@@ -1,0 +1,238 @@
+// Casualties: what the game's battle cost each side, put into men, and what the real battle cost.
+
+import type { GameState, Scenario, Side, UnitType } from './types';
+
+/**
+ * Roughly how many men one unit at full strength stands for, by kind: an infantry brigade, a cavalry
+ * brigade, a battalion of guns. Only the proportions matter in a real battle, where they are scaled to
+ * the army's real size; a random battle uses them as they are.
+ */
+const MEN: Record<UnitType, number> = {
+  infantry: 1500,
+  cavalry: 900,
+  artillery: 300,
+  horse: 250,
+  sharpshooter: 500,
+  civilian: 0,
+  wagon: 0,
+};
+
+/** One side's losses in the real battle. A total can be a range, given as words. */
+export interface RealLoss {
+  total: number | string;
+  killed?: number;
+  wounded?: number;
+  missing?: number;
+}
+
+export interface RealBattle {
+  /** Each army's strength as the sources give it, and a number to scale the game's armies to. */
+  strength: Record<Side, { text: string; men: number }>;
+  losses: Record<Side, RealLoss>;
+  /** Where the figures come from, and anything to know about them. */
+  note: string;
+}
+
+const side = (text: string, men: number) => ({ text, men });
+const WIKI = "From the battle's Wikipedia article.";
+
+/** The real battles, by scenario id. Figures from each battle's Wikipedia article, December 2026. */
+export const REAL: Record<string, RealBattle> = {
+  'sumter-1861': {
+    strength: { union: side('85', 85), confederate: side('500 to 6,000 (estimated)', 3000) },
+    losses: { union: { total: 0, killed: 0, wounded: 0, missing: 0 }, confederate: { total: 0, killed: 0, wounded: 0, missing: 0 } },
+    note: 'Nobody was killed in the bombardment. A gun accident during the salute to the flag afterward killed two Union soldiers.',
+  },
+  'bull-run-1861': {
+    strength: { union: side('about 18,000 engaged', 18000), confederate: side('about 18,000 engaged', 18000) },
+    losses: { union: { total: 2708, killed: 481, wounded: 1011, missing: 1216 }, confederate: { total: 1982, killed: 387, wounded: 1582, missing: 13 } },
+    note: WIKI,
+  },
+  'wilsons-creek-1861': {
+    strength: { union: side('about 5,431', 5431), confederate: side('about 12,125', 12125) },
+    losses: { union: { total: 1317, killed: 285, wounded: 873, missing: 186 }, confederate: { total: 1222, killed: 277, wounded: 945 } },
+    note: WIKI,
+  },
+  'fort-donelson-1862': {
+    strength: { union: side('24,531', 24531), confederate: side('16,171', 16171) },
+    losses: { union: { total: 2691, killed: 507, wounded: 1976, missing: 208 }, confederate: { total: 13846, killed: 327, wounded: 1127, missing: 12392 } },
+    note: 'Most Confederate losses were the garrison taken prisoner when the fort surrendered. From the battle\'s Wikipedia article.',
+  },
+  'shiloh-1862': {
+    strength: { union: side('66,812', 66812), confederate: side('44,699', 44699) },
+    losses: { union: { total: 13047, killed: 1754, wounded: 8408, missing: 2885 }, confederate: { total: 10699, killed: 1728, wounded: 8012, missing: 959 } },
+    note: WIKI,
+  },
+  'gaines-mill-1862': {
+    strength: { union: side('34,214', 34214), confederate: side('57,018', 57018) },
+    losses: { union: { total: 7337, killed: 1005, wounded: 3107, missing: 3236 }, confederate: { total: 7993, killed: 1483, wounded: 6402, missing: 108 } },
+    note: WIKI,
+  },
+  'second-bull-run-1862': {
+    strength: { union: side('about 62,000 engaged', 62000), confederate: side('50,000', 50000) },
+    losses: { union: { total: 14462 }, confederate: { total: 7298, killed: 1096, wounded: 6202 } },
+    note: 'The Union figure covers the operations of August 16 to September 2. From the battle\'s Wikipedia article.',
+  },
+  'antietam-1862': {
+    strength: { union: side('53,632 engaged', 53632), confederate: side('30,646 engaged', 30646) },
+    losses: { union: { total: 12410, killed: 2108, wounded: 9549, missing: 753 }, confederate: { total: 10316, killed: 1546, wounded: 7752, missing: 1018 } },
+    note: 'The bloodiest single day in American history. From the battle\'s Wikipedia article.',
+  },
+  'perryville-1862': {
+    strength: { union: side('22,000 engaged, of 55,000', 22000), confederate: side('16,000', 16000) },
+    losses: { union: { total: 4241, killed: 845, wounded: 2851, missing: 515 }, confederate: { total: 3396, killed: 510, wounded: 2635, missing: 251 } },
+    note: WIKI,
+  },
+  'fredericksburg-1862': {
+    strength: { union: side('about 114,000 engaged', 114000), confederate: side('about 72,500 engaged', 72500) },
+    losses: { union: { total: 12653, killed: 1284, wounded: 9600, missing: 1769 }, confederate: { total: 5377, killed: 608, wounded: 4116, missing: 653 } },
+    note: WIKI,
+  },
+  'stones-river-1862': {
+    strength: { union: side('43,400', 43400), confederate: side('35,000', 35000) },
+    losses: { union: { total: 13906, killed: 1677, wounded: 7543, missing: 4686 }, confederate: { total: 11739, killed: 1294, wounded: 7945, missing: 2500 } },
+    note: WIKI,
+  },
+  'chancellorsville-1863': {
+    strength: { union: side('133,868', 133868), confederate: side('60,298', 60298) },
+    losses: { union: { total: 17287, killed: 1606, wounded: 9762, missing: 6919 }, confederate: { total: 12764, killed: 1665, wounded: 9081, missing: 2018 } },
+    note: 'For the whole Chancellorsville campaign, including Fredericksburg and Salem Church. From the battle\'s Wikipedia article.',
+  },
+  'champion-hill-1863': {
+    strength: { union: side('32,000', 32000), confederate: side('22,000', 22000) },
+    losses: { union: { total: 2457, killed: 410, wounded: 1844, missing: 187 }, confederate: { total: 3840, killed: 381, wounded: 1018, missing: 2441 } },
+    note: WIKI,
+  },
+  'gettysburg-1863': {
+    strength: { union: side('about 94,000 engaged', 93921), confederate: side('about 71,700 engaged', 71699) },
+    losses: { union: { total: 23055, killed: 3155, wounded: 14531, missing: 5369 }, confederate: { total: 23231, killed: 4708, wounded: 12693, missing: 5830 } },
+    note: 'Figures from Busey and Martin. Some estimates of Confederate losses run as high as 28,000. From the battle\'s Wikipedia article.',
+  },
+  'chickamauga-1863': {
+    strength: { union: side('about 60,000', 60000), confederate: side('about 65,000', 65000) },
+    losses: { union: { total: 16170, killed: 1657, wounded: 9756, missing: 4757 }, confederate: { total: 18454, killed: 2312, wounded: 14674, missing: 1468 } },
+    note: WIKI,
+  },
+  'chattanooga-1863': {
+    strength: { union: side('72,533', 72533), confederate: side('48,948', 48948) },
+    losses: { union: { total: 5824, killed: 753, wounded: 4722, missing: 349 }, confederate: { total: '6,000 to 8,000 (estimated)' } },
+    note: 'For the battles around Chattanooga, November 23 to 25. From the Wikipedia article on the campaign.',
+  },
+  'wilderness-1864': {
+    strength: { union: side('118,700', 118700), confederate: side('66,140', 66140) },
+    losses: { union: { total: 17666, killed: 2246, wounded: 12037, missing: 3383 }, confederate: { total: 11033, killed: 1477, wounded: 7866, missing: 1690 } },
+    note: WIKI,
+  },
+  'spotsylvania-1864': {
+    strength: { union: side('108,000 to 115,400', 111700), confederate: side('52,000 to 63,000', 57500) },
+    losses: { union: { total: 18399, killed: 2725, wounded: 13416, missing: 2258 }, confederate: { total: 12687, killed: 1515, wounded: 5414, missing: 5758 } },
+    note: 'For May 8 to 21, 1864. From the battle\'s Wikipedia article.',
+  },
+  'cold-harbor-1864': {
+    strength: { union: side('108,000 to 117,000', 112500), confederate: side('59,000 to 62,000', 60500) },
+    losses: { union: { total: 12738, killed: 1845, wounded: 9077, missing: 1816 }, confederate: { total: 5287, killed: 788, wounded: 3376, missing: 1123 } },
+    note: WIKI,
+  },
+  'atlanta-1864': {
+    strength: { union: side('34,863', 34863), confederate: side('40,438', 40438) },
+    losses: { union: { total: 3722 }, confederate: { total: '5,000 to 5,500' } },
+    note: WIKI,
+  },
+  'cedar-creek-1864': {
+    strength: { union: side('31,610', 31610), confederate: side('21,102', 21102) },
+    losses: { union: { total: 5665, killed: 644, wounded: 3430, missing: 1591 }, confederate: { total: 2910, killed: 320, wounded: 1540, missing: 1050 } },
+    note: WIKI,
+  },
+  'franklin-1864': {
+    strength: { union: side('27,000', 27000), confederate: side('27,000 to 31,000', 29000) },
+    losses: { union: { total: 2326, killed: 189, wounded: 1033, missing: 1104 }, confederate: { total: '4,500 to 6,252' } },
+    note: 'The Confederate army reported 4,500 lost in all of November. The Union commander claimed 6,252, including 1,750 killed. From the battle\'s Wikipedia article.',
+  },
+  'nashville-1864': {
+    strength: { union: side('55,000', 55000), confederate: side('22,000 to 30,000', 26000) },
+    losses: { union: { total: 3061, killed: 387, wounded: 2558, missing: 112 }, confederate: { total: 'about 6,000', missing: 4500 } },
+    note: 'About 1,500 Confederates were killed or wounded and 4,500 captured or missing. From the battle\'s Wikipedia article.',
+  },
+  'five-forks-1865': {
+    strength: { union: side('22,000', 22000), confederate: side('10,600', 10600) },
+    losses: { union: { total: 830 }, confederate: { total: 2950 } },
+    note: WIKI,
+  },
+};
+
+/** How the losses of the real battles divide, all of them together: what a Civil War battle usually cost. */
+export const TYPICAL = (() => {
+  let k = 0;
+  let w = 0;
+  let m = 0;
+  for (const b of Object.values(REAL)) {
+    for (const l of Object.values(b.losses)) {
+      if (l.killed === undefined || l.wounded === undefined || l.missing === undefined) continue;
+      k += l.killed;
+      w += l.wounded;
+      m += l.missing;
+    }
+  }
+  const all = k + w + m;
+  return { killed: k / all, wounded: w / all, missing: m / all };
+})();
+
+// --- the game's losses -----------------------------------------------------------
+
+export interface Losses {
+  /** Strength points lost. */
+  hp: number;
+  /** The same in men, before a real battle's armies are scaled to their real size. */
+  men: number;
+  /** Fighting units destroyed. */
+  units: number;
+}
+
+export const noLosses = (): Record<Side, Losses> => ({ union: { hp: 0, men: 0, units: 0 }, confederate: { hp: 0, men: 0, units: 0 } });
+
+/** Count a hit: `hp` points off a unit of this kind, and whether it was destroyed. */
+export function recordLoss(state: GameState, s: Side, type: UnitType, hp: number, destroyed: boolean): void {
+  if (!MEN[type]) return; // civilians and wagons are counted as scattered or taken, not as casualties
+  const l = state.losses[s];
+  l.hp += hp;
+  l.men += (hp / 100) * MEN[type];
+  if (destroyed) l.units += 1;
+}
+
+/** Men per man of the game's own reckoning, so the game's army is the real army's size; 1 in a random battle. */
+function scale(sc: Scenario, s: Side): number {
+  const real = REAL[sc.id];
+  if (!real) return 1;
+  const units = [...sc.units, ...sc.reinforcements.flatMap((r) => r.units)].filter((u) => u.side === s);
+  const men = units.reduce((n, u) => n + ((u.hp ?? 100) / 100) * MEN[u.type], 0);
+  return men ? real.strength[s].men / men : 1;
+}
+
+/**
+ * The share of lost strength that stands for men killed, wounded or missing. Game units fight on until
+ * nothing is left, but a real brigade broke long before most of its men were hit: the rest of a unit's
+ * lost strength is men scattered, shaken or straggling. A third or so brings a hard-fought game battle
+ * close to what real battles cost, about a quarter of an army.
+ */
+export const HIT_SHARE = 0.35;
+
+/** The men a side has lost so far, killed, wounded and missing together. */
+export function menLost(state: GameState, s: Side): number {
+  return Math.round(state.losses[s].men * scale(state.scenario, s) * HIT_SHARE);
+}
+
+/** The men a side's army stands for, to compare its losses with. */
+export function menFielded(sc: Scenario, s: Side): number {
+  const units = [...sc.units, ...sc.reinforcements.flatMap((r) => r.units)].filter((u) => u.side === s);
+  return Math.round(units.reduce((n, u) => n + ((u.hp ?? 100) / 100) * MEN[u.type], 0) * scale(sc, s));
+}
+
+/** A number of men lost, divided as the real battle's losses were, or as a typical battle's. */
+export function divide(sc: Scenario, s: Side, men: number): { killed: number; wounded: number; missing: number; how: string } {
+  const l = REAL[sc.id]?.losses[s];
+  const known = l && l.killed !== undefined && l.wounded !== undefined && l.missing !== undefined && l.killed + l.wounded + l.missing > 0;
+  const mix = known ? { killed: l.killed! / (l.killed! + l.wounded! + l.missing!), wounded: l.wounded! / (l.killed! + l.wounded! + l.missing!) } : TYPICAL;
+  const killed = Math.round(men * mix.killed);
+  const wounded = Math.round(men * mix.wounded);
+  return { killed, wounded, missing: Math.max(0, men - killed - wounded), how: known ? 'as the real losses divided' : 'as a typical Civil War battle\'s did' };
+}

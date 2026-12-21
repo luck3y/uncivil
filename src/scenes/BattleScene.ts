@@ -39,6 +39,8 @@ import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { noteBattle } from '../ui/bugReport';
+import { menLost, noLosses } from '../engine/casualties';
+import { showSummary } from '../ui/summary';
 import { isRandomBattle } from '../scenario/random';
 import { hasEffects, playEffect } from '../ui/effects';
 import { makeMedal, makeStar } from '../ui/medal';
@@ -78,7 +80,7 @@ export interface SavedBattle {
   mode: PlayMode;
   campaign: boolean;
   annihilation: boolean;
-  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log'> & { firedEvents: string[]; escaped?: string[] };
+  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log'> & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses'] };
   notesSeen: string[];
 }
 
@@ -155,6 +157,7 @@ export class BattleScene extends Phaser.Scene {
   private barsG!: Phaser.GameObjects.Graphics;
   private barText!: Phaser.GameObjects.Text;
   private objText!: Phaser.GameObjects.Text;
+  private lossText!: Phaser.GameObjects.Text;
   private routText!: Phaser.GameObjects.Text;
   /** One line per objective in the side panel; pointing at one flashes the place on the map. */
   private objRows: Phaser.GameObjects.Text[] = [];
@@ -362,7 +365,7 @@ export class BattleScene extends Phaser.Scene {
         mode: this.playMode,
         campaign: this.campaign,
         annihilation: this.annihilation,
-        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, firedEvents: [...s.firedEvents], escaped: [...s.escaped] },
+        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, firedEvents: [...s.firedEvents], escaped: [...s.escaped], losses: structuredClone(s.losses) },
         notesSeen: [...this.notesSeen],
       }),
     );
@@ -382,6 +385,8 @@ export class BattleScene extends Phaser.Scene {
       log: [...s.log, 'Battle loaded from a save file.'],
       firedEvents: new Set(s.firedEvents),
       escaped: [...(s.escaped ?? [])],
+      // saves from before casualties were counted start from none
+      losses: s.losses ? structuredClone(s.losses) : noLosses(),
     });
     this.notesSeen = new Set(saved.notesSeen);
   }
@@ -695,7 +700,7 @@ export class BattleScene extends Phaser.Scene {
     const award = human.length === 1 && !lost && !isRandomBattle(this.battleId) ? awardMedal(this.battleId, res.winner, record, this.annihilation) : null;
     sfx.play((s, t) => (lost ? s.defeat(t) : s.victory(t)));
     await this.playStory(this.state.scenario.outro[res.winner]);
-    await showPapers(this, frontPages(this.state.scenario, record, 'Continue'));
+    await showPapers(this, frontPages(this.state.scenario, record, 'Continue'), undefined, () => showSummary(this, this.state));
 
     let headline = `${SIDE_COLORS[res.winner].name.toUpperCase()} VICTORY`;
     if (human.length === 1) headline = lost ? 'DEFEAT' : 'VICTORY';
@@ -719,7 +724,9 @@ export class BattleScene extends Phaser.Scene {
     const sub = res.reason === 'lesson' ? res.detail : `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${res.detail}`;
     layer.add(this.add.text(rx, y + 40, sub, { ...lettering(award ? 18 : 22), color: INK, lineSpacing: 3 }).setWordWrapWidth(rw));
     const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, annihilation: this.annihilation };
-    layer.add(makeButton(this, rx, bottom - 102, rw, 46, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
+    const half = (rw - 12) / 2;
+    layer.add(makeButton(this, rx, bottom - 102, half, 46, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
+    layer.add(makeButton(this, rx + half + 12, bottom - 102, half, 46, 'Battle summary', () => void showSummary(this, this.state)));
     const saved = this.campaign && getCampaign();
     // the last battle of a campaign leads to the end of the war
     const finale = !!unfinished && !!saved && !nextBattle(saved);
@@ -1382,7 +1389,8 @@ export class BattleScene extends Phaser.Scene {
     this.infoPlate = this.add.container(0, 0);
     this.plateKey = '';
     this.add.rectangle(x + 12, MAP_Y + INFO_END, w - 24, 1, 0x8b7d5a).setOrigin(0);
-    this.logText = this.add.text(x + 16, MAP_Y + INFO_END + 8, '', { ...lettering(12), color: '#4a3f2c', lineSpacing: 2 }).setWordWrapWidth(w - 32);
+    this.lossText = this.add.text(x + 16, MAP_Y + INFO_END + 7, '', { ...lettering(12), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 32);
+    this.logText = this.add.text(x + 16, MAP_Y + INFO_END + 28, '', { ...lettering(12), color: '#4a3f2c', lineSpacing: 2 }).setWordWrapWidth(w - 32);
     this.endTurnBtn = makeButton(this, x + 14, GAME_H - 70, w - 146, 46, 'End Turn', () => this.tryEndTurn(), { fontSize: 20 });
     makeButton(this, x + w - 124, GAME_H - 70, 110, 46, 'Main Menu', () => this.askToLeave(), { fontSize: 15 });
   }
@@ -1469,6 +1477,11 @@ export class BattleScene extends Phaser.Scene {
       const status = o.owner === o.capturedBy ? 'TAKEN' : o.capturePoints < 20 ? `capture ${o.capturePoints}/20` : 'held';
       row.setText(`★ ${o.name} (${status})`);
     });
+
+    // casualties so far, in men: killed, wounded and missing together
+    const lost = (sd: Side) => menLost(this.state, sd).toLocaleString('en-US');
+    this.lossText.setText(`Casualties so far:\nUnion ${lost('union')} men  ·  Confederate ${lost('confederate')} men`);
+    this.logText.setY(this.lossText.y + this.lossText.height + 5);
 
     // the latest messages, as many as fit above the buttons
     for (let n = 5; n > 0; n--) {

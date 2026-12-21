@@ -1,4 +1,5 @@
 import { ATTACK_BONUS, DEFEND_BONUS, hasBonus, moveOf } from './bonus';
+import { noLosses, recordLoss } from './casualties';
 import { difficultyFactor } from './difficulty';
 import { BASE_DAMAGE, CAPTURE_POINTS, DAMAGE_SCALE, MAP_LEGEND, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from './data';
 import {
@@ -71,6 +72,7 @@ export function createGame(scenario: Scenario, seed = Date.now(), extra: UnitSpe
     fielded,
     firedEvents: new Set(),
     escaped: [],
+    losses: noLosses(),
     result: null,
     rngState: seed >>> 0 || 1,
     nextUnitSerial: 1,
@@ -320,11 +322,13 @@ export function attack(state: GameState, attacker: Unit, defender: Unit): Attack
   const before = defender.hp;
   const damage = Math.min(defender.hp, computeDamage(state, attacker, attacker.hp, defender, defender.hp, luck));
   defender.hp -= damage;
+  recordLoss(state, defender.side, defender.type, damage, defender.hp <= 0);
   let counter = 0;
   if (defender.hp > 0 && canCounter(state, attacker, attacker, defender)) {
     const cluck = Math.floor(rand(state) * 10);
     counter = Math.min(attacker.hp, computeDamage(state, defender, returnFireHp(before, defender.hp), attacker, attacker.hp, cluck));
     attacker.hp -= counter;
+    recordLoss(state, attacker.side, attacker.type, counter, attacker.hp <= 0);
   }
   const result: AttackResult = {
     attackerId: attacker.id,

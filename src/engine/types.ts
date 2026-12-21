@@ -266,6 +266,8 @@ export interface GameState {
   result: GameResult | null;
   rngState: number;
   nextUnitSerial: number;
+  /** What each side has lost so far (see engine/casualties). */
+  losses: Record<Side, { hp: number; men: number; units: number }>;
   /** Ids of units that have left the map by its way off (Scenario.exit). */
   escaped: string[];
   /** The side the computer plays against a human, for the difficulty setting; unset when there is no such side. */
