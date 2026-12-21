@@ -3,7 +3,7 @@ Campaign map
 
 Made with PixelLab from the prompt in campaign-map-prompt.md. This is the original picture, 344x192.
 The eastern United States in the Civil War: the Union states cool, the Confederate states warm, with
-rivers, state borders and the Appalachians. The sea is transparent; the game fills it in.
+rivers, state borders and the Appalachians. It has a frame of its own, and its sea is filled in.
 
 The picture does not keep exactly to the latitude and longitude asked for, so the game places the battles
 by landmarks found in it (LANDMARKS in src/ui/warMap.ts). A new picture needs its landmarks found again.

@@ -39,8 +39,18 @@ let advanced: AdvancedRule[] = ['veterans', 'choose'];
 
 export const getAdvanced = (): AdvancedRule[] => [...advanced];
 
+/** Called after any rule is turned on or off, for screens that show something by one. */
+const ruleWatchers = new Set<() => void>();
+
 export function setRule(rule: AdvancedRule, on: boolean) {
   advanced = ruleList(on ? [...advanced, rule] : advanced.filter((r) => r !== rule));
+  for (const w of ruleWatchers) w();
+}
+
+/** Call `watcher` after each change to the rules, until the returned function is called. */
+export function watchRules(watcher: () => void): () => void {
+  ruleWatchers.add(watcher);
+  return () => ruleWatchers.delete(watcher);
 }
 
 /** Auto dialog: lines advance by themselves after `dialogSeconds`. */

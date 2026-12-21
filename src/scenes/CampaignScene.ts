@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { getAdvanced, getAnnihilation } from '../ui/settings';
+import { getAdvanced, getAnnihilation, watchRules } from '../ui/settings';
 import { campaignEdge, campaignRule, careersIn, endCampaign, getCampaign, lastFought, readiness, LOSS_POINTS, nextBattle, openBattles, pointsFor, theaterOf, standing, startCampaign, veteransIn, victories, WIN_POINTS, type Campaign } from '../campaign';
 import { lineageName } from '../engine/veterans';
 import { changesGame } from '../engine/rules';
@@ -10,7 +10,7 @@ import { BATTLES, CAMPAIGN_STORY } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
-import { drawWarMap, MAP_H, MAP_W, WAR_MAP_KEY, WAR_MAP_URL, type MapMarker, type MarkerState } from '../ui/warMap';
+import { drawWarMap, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, MARKERS_URL, WAR_MAP_KEY, WAR_MAP_URL, type MapMarker, type MarkerState } from '../ui/warMap';
 import { frontPages, loadPictures, openingPages, showPapers } from '../ui/newspaper';
 import { awardCampaign } from '../medals';
 import { makeCampaignMedal } from '../ui/medal';
@@ -94,6 +94,7 @@ export class CampaignScene extends Phaser.Scene {
 
   preload() {
     if (!this.textures.exists(WAR_MAP_KEY)) this.load.image(WAR_MAP_KEY, WAR_MAP_URL); // drawn instead if it fails
+    if (!this.textures.exists(MARKERS_KEY)) this.load.spritesheet(MARKERS_KEY, MARKERS_URL, { frameWidth: MARKER_FRAME, frameHeight: MARKER_FRAME }); // stars if it fails
   }
 
   /** `ending` is set when the last battle has just been fought; `pick` is the open battle chosen to fight next. */
@@ -104,7 +105,7 @@ export class CampaignScene extends Phaser.Scene {
     music.play('title');
     const c = getCampaign();
     // a campaign under way keeps the rules it began with; with none, they are chosen for the next one
-    const fixed = c ? { rules: () => c.advanced, annihilation: () => c.annihilation, why: 'Locked: a campaign keeps the rules\nit began with.' } : undefined;
+    const fixed = c ? { rules: () => c.advanced, annihilation: () => c.annihilation, why: 'Locked: a campaign keeps the rules it\nbegan with, but not Show all battles.' } : undefined;
     addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, () => sfx.speak('Forward, march!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { fixed });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
@@ -268,14 +269,25 @@ export class CampaignScene extends Phaser.Scene {
               this.scene.restart({ pick: b.id });
             }
           : undefined;
-      return { id: b.id, number: i + 1, label: `${i + 1}. ${b.title}, ${b.date}\n${status}`, state, theater: theaterOf(b), onClick };
+      return { id: b.id, label: `${i + 1}. ${b.title}, ${b.date}\n${status}`, state, theater: theaterOf(b), onClick };
     });
-    drawWarMap(this, mapBox.x + 14, mapBox.y + 14, markers);
+    // without Show all campaign battles, only those fought and those that can be fought next; redrawn when it changes
+    let onMap: Phaser.GameObjects.GameObject[] = [];
+    const drawMap = () => {
+      for (const o of onMap) o.destroy();
+      const all = getAdvanced().includes('allbattles');
+      onMap = drawWarMap(this, mapBox.x + 14, mapBox.y + 14, markers.filter((m) => all || m.state !== 'closed'));
+    };
+    drawMap();
+    const unwatch = watchRules(drawMap);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, unwatch);
     // the key under the map
     let kx = mapBox.x + 30;
     const ky = mapBox.y + mapBox.h - 26;
-    for (const [color, text] of [[0xf0b92c, 'Can be fought next'], [0xa8a297, 'To come'], [0x2f4e8c, 'Union won'], [0x9a2f22, 'Confederates won']] as [number, string][]) {
-      this.add.circle(kx, ky, 8, color).setStrokeStyle(2, 0x26211a);
+    const sabers = this.textures.exists(MARKERS_KEY);
+    for (const [frame, color, text] of [[0, 0xf0b92c, 'Can be fought next'], [1, 0xa8a297, 'To come'], [2, 0x2f4e8c, 'Union won'], [3, 0x9a2f22, 'Confederates won']] as [number, number, string][]) {
+      if (sabers) this.add.image(kx, ky, MARKERS_KEY, frame).setScale(24 / MARKER_FRAME);
+      else this.add.circle(kx, ky, 8, color).setStrokeStyle(2, 0x26211a);
       kx = this.text(kx + 14, ky, text, 14).setOrigin(0, 0.5).getBounds().right + 28;
     }
     const hint = `Scroll or use + and − to zoom, and drag to move the map.${BATTLES.some((b) => c.results[b.id]) ? ' Click a finished battle to read its newspaper or fight it again.' : ''}`;

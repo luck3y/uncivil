@@ -100,38 +100,46 @@ const CITIES: { name: string; at: LatLon; right?: boolean }[] = [
   { name: 'St. Louis', at: [38.63, -90.2] },
   { name: 'Memphis', at: [35.15, -90.05] },
 ];
-/** The PixelLab picture of the map, 344x192, shown at twice its size. Its sea is transparent. */
+/** The PixelLab picture of the map, 344x192 with a frame, shown at twice its size. */
 export const WAR_MAP_KEY = 'war-map';
 export const WAR_MAP_URL = new URL('../assets/campaign/war-map.png', import.meta.url).href;
+/** Crossed sabers for the battles, four frames of 48x48: gold, gray, blue and red. Stars are drawn if missing. */
+export const MARKERS_KEY = 'battle-markers';
+export const MARKERS_URL = new URL('../assets/campaign/battle-markers.png', import.meta.url).href;
+export const MARKER_FRAME = 48;
+const FRAME: Record<MarkerState, number> = { next: 0, open: 0, closed: 1, union: 2, confederate: 3 };
 
 /**
  * Places that can be found in the picture, and where: latitude and longitude, then x and y in its 344x192 pixels.
  * The picture is not drawn to an exact projection, so the battles are placed by these.
  */
 const LANDMARKS: [number, number, number, number][] = [
-  [37.0, -89.15, 111, 70], // Cairo, where the Ohio meets the Mississippi
-  [36.5, -89.5, 112, 77], // the Mississippi at the Tennessee line
-  [35.0, -88.15, 131, 100], // the Tennessee River at the Mississippi line
-  [36.16, -86.78, 148, 83], // Nashville, on the Cumberland
-  [35.05, -85.3, 162, 101], // Chattanooga, at the bend of the Tennessee
-  [33.75, -84.39, 173, 117], // Atlanta
-  [32.35, -90.9, 88, 136], // Vicksburg, on the Mississippi
-  [29.1, -89.2, 117, 175], // the mouth of the Mississippi
-  [29.7, -93.85, 56, 172], // the mouth of the Sabine
-  [36.5, -94.6, 45, 79], // the corner of Missouri, Arkansas and the Indian Territory
-  [29.0, -81.0, 226, 190], // the Florida coast at the bottom edge
-  [39.72, -77.5, 260, 29], // the Mason-Dixon line
-  [39.55, -76.05, 279, 30], // the head of Chesapeake Bay
-  [38.9, -77.04, 264, 38], // Washington, on the Potomac
-  [38.0, -76.3, 274, 50], // the mouth of the Potomac
-  [37.54, -77.44, 265, 68], // Richmond, on the James
-  [36.97, -76.3, 281, 72], // Hampton Roads
-  [36.55, -75.9, 285, 77], // the coast at the North Carolina line
-  [35.25, -75.5, 288, 96], // Cape Hatteras
+  [37.0, -89.15, 122, 75], // Cairo, where the Ohio meets the Mississippi
+  [36.5, -89.5, 121, 82], // the Mississippi at the Tennessee line
+  [35.0, -88.15, 139, 100], // the Tennessee River at the Mississippi line
+  [36.16, -86.78, 151, 85], // Nashville, on the Cumberland
+  [35.05, -85.3, 165, 100], // Chattanooga, on the Tennessee
+  [33.75, -84.39, 175, 119], // Atlanta
+  [32.35, -90.9, 104, 133], // Vicksburg, on the Mississippi
+  [29.1, -89.2, 124, 172], // the mouth of the Mississippi
+  [29.7, -93.85, 74, 165], // the mouth of the Sabine
+  [37.0, -94.62, 65, 75], // the corner of Missouri, Kansas and the Indian Territory
+  [36.5, -94.62, 65, 82], // the corner of Missouri, Arkansas and the Indian Territory
+  [29.2, -81.05, 226, 183], // the Florida coast at the bottom edge
+  [32.78, -79.93, 240, 126], // Charleston
+  [33.85, -78.0, 259, 112], // Cape Fear
+  [39.72, -77.5, 259, 39], // the Mason-Dixon line
+  [39.55, -76.05, 276, 42], // the head of Chesapeake Bay
+  [38.9, -77.04, 259, 47], // Washington, on the Potomac
+  [38.0, -76.3, 268, 60], // the mouth of the Potomac
+  [37.54, -77.44, 258, 66], // Richmond, on the James
+  [36.97, -76.3, 276, 75], // Hampton Roads
+  [36.55, -75.9, 278, 81], // the coast at the North Carolina line
+  [35.25, -75.5, 282, 98], // Cape Hatteras
 ];
 
 /** Where a place falls in the picture: a straight fit through the landmarks, bent to pass through each one. */
-function inPicture(lat: number, lon: number): [number, number] {
+export function inPicture(lat: number, lon: number): [number, number] {
   // least squares for x = a + b*lon + c*lat, and the same for y
   const solve = (pick: (l: number[]) => number) => {
     const m = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
@@ -185,8 +193,6 @@ export type MarkerState = 'next' | 'open' | 'closed' | 'union' | 'confederate';
 
 export interface MapMarker {
   id: string;
-  /** Shown in the marker: the battle's place in the war. */
-  number: number;
   /** Shown on hover. */
   label: string;
   state: MarkerState;
@@ -201,7 +207,7 @@ const FILL: Record<MarkerState, number> = { next: 0xf0b92c, open: 0xf0b92c, clos
 const view = { zoom: 1, cx: MAP_W / 2, cy: MAP_H / 2 };
 const MAX_ZOOM = 6;
 const DRAWN_KEY = 'war-map-drawn';
-const R = 14; // a marker's size, the same at every zoom
+const R = 17; // a marker's size, the same at every zoom
 
 /** A five-pointed star around x, y. */
 function star(x: number, y: number, outer: number, inner: number): Phaser.Math.Vector2[] {
@@ -256,10 +262,10 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     labels.push({ at, text: t });
     made.push(t);
   };
-  word(39.7, -87.5, [130, 30], 'UNITED STATES', 20, '#3d4a66');
-  word(31.4, -87.0, [143, 150], 'CONFEDERATE STATES', 20, '#7a3324');
-  word(33.5, -74.5, [300, 125], 'ATLANTIC\nOCEAN', 15, '#3f5a66', 'italic');
-  word(29.5, -86.8, [168, 185], 'GULF OF MEXICO', 15, '#3f5a66', 'italic');
+  word(39.7, -87.5, [105, 45], 'UNITED STATES', 20, '#3d4a66');
+  word(31.4, -87.0, [158, 150], 'CONFEDERATE STATES', 20, '#7a3324');
+  word(33.5, -74.5, [300, 120], 'ATLANTIC\nOCEAN', 15, '#3f5a66', 'italic');
+  word(29.5, -86.8, [160, 177], 'GULF OF MEXICO', 15, '#3f5a66', 'italic');
   if (!picture)
     for (const c of CITIES) {
       const at = base(c.at).add(new Phaser.Math.Vector2(c.right ? 6 : -6, 0));
@@ -345,16 +351,18 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         scene.tweens.add({ targets: ring, scale: 1.4, alpha: 0, duration: 1100, repeat: -1 });
         layer.push(ring);
       }
-      const g = scene.add.graphics();
-      g.fillStyle(0x000000, 0.3).fillPoints(star(p.x + 1.5, p.y + 2, r, r * 0.55), true);
-      g.fillStyle(FILL[m.state], 1).fillPoints(star(p.x, p.y, r, r * 0.55), true);
-      g.lineStyle(2, m.state === 'closed' ? 0x6f6a60 : 0x26211a, 1).strokePoints(star(p.x, p.y, r, r * 0.55), true);
-      const num = scene.add
-        .text(p.x, p.y + 1.5, String(m.number), { ...lettering(m.number > 9 ? 13 : 15, 'bold'), color: '#ffffff' })
-        .setOrigin(0.5)
-        .setStroke('#1b1712', 4);
+      let g: Phaser.GameObjects.GameObject;
+      if (scene.textures.exists(MARKERS_KEY)) {
+        g = scene.add.image(p.x, p.y, MARKERS_KEY, FRAME[m.state]).setScale(((r + 7) * 2) / MARKER_FRAME);
+      } else {
+        const d = scene.add.graphics();
+        d.fillStyle(0x000000, 0.3).fillPoints(star(p.x + 1.5, p.y + 2, r, r * 0.55), true);
+        d.fillStyle(FILL[m.state], 1).fillPoints(star(p.x, p.y, r, r * 0.55), true);
+        d.lineStyle(2, m.state === 'closed' ? 0x6f6a60 : 0x26211a, 1).strokePoints(star(p.x, p.y, r, r * 0.55), true);
+        g = d;
+      }
       const zone = scene.add.zone(p.x, p.y, 2 * r + 2, 2 * r + 2).setInteractive({ useHandCursor: !!m.onClick });
-      layer.push(g, num, zone);
+      layer.push(g, zone);
       zone.on('pointerover', () => {
         tipText.setText(m.label);
         const tw = tipText.width + 16;
@@ -419,11 +427,18 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
   scene.input.on('wheel', onWheel);
   scene.input.on('pointermove', onMove);
   scene.input.on('pointerup', onUp);
-  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+  // when the map goes, by being redrawn or with the scene, its listeners and markers go too
+  const done = () => {
     scene.input.off('wheel', onWheel);
     scene.input.off('pointermove', onMove);
     scene.input.off('pointerup', onUp);
-  });
+    for (const o of layer) {
+      scene.tweens.killTweensOf(o);
+      o.destroy();
+    }
+    layer = [];
+  };
+  pad.once(Phaser.GameObjects.Events.DESTROY, done);
 
   // buttons: zoom in the top right corner, over the sea; views in the bottom left, over Texas
   const button = (bx: number, by: number, w: number, label: string, act: () => void) => {

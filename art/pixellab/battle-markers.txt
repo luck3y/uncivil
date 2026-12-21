@@ -1,0 +1,4 @@
+battle-markers.png: four campaign map markers made in PixelLab from battle-markers-prompt.md, each two crossed
+cavalry sabers over a round disc, in 128x128 cells two by two. Top left gold: a battle that can be fought next.
+Top right gray: one still to come. Bottom left blue: won by the Union. Bottom right red: won by the Confederates.
+The game's copy is src/assets/campaign/battle-markers.png.

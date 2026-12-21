@@ -1,0 +1,4 @@
+battle-markers.png: the campaign map's battle markers, four frames of 48x48 in a row, shrunk from
+art/pixellab/battle-markers.png. Crossed cavalry sabers over a disc: gold for a battle that can be fought next,
+gray for one still to come, blue for a Union win and red for a Confederate win. The game draws stars in
+their place if the picture is missing.

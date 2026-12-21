@@ -100,6 +100,8 @@ Keyes, Ord, Farragut; William E. Jones, Rooney Lee, Henry B. McClellan, Magruder
 
 `campaign-map.png` is the map of the war on the campaign screen, made from [campaign-map-prompt.md](campaign-map-prompt.md).
 
+`battle-markers.png` holds the crossed sabers that mark the battles on that map, made from [battle-markers-prompt.md](battle-markers-prompt.md).
+
 `portraits-officers-sheet.png` has 16 officers who are nobody in particular. `build_portraits.py` makes the last 51
 commanders out of them, with other hair and coats.
 

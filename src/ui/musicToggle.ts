@@ -36,7 +36,7 @@ import {
 } from './settings';
 import { canSpeak } from '../audio/speech';
 import { UNIT_STATS } from '../engine/data';
-import { ADVANCED_RULES, CAMPAIGN_RULES, type AdvancedRule } from '../engine/rules';
+import { ADVANCED_RULES, CAMPAIGN_RULES, LOOSE_RULES, type AdvancedRule } from '../engine/rules';
 import type { Side, Unit, UnitType } from '../engine/types';
 import { makeUnitCounter } from './draw';
 import { VERSION_LABEL } from './bugReport';
@@ -203,6 +203,8 @@ interface RuleRow {
   help: string;
   on: () => boolean;
   set: (v: boolean) => void;
+  /** Can be changed even when the others are locked. */
+  loose?: boolean;
 }
 
 /** The rules in the list, then under a heading those for campaigns only. */
@@ -210,7 +212,8 @@ function ruleSections(fixed?: FixedRules): { rows: RuleRow[]; campaign: RuleRow[
   const row = (rule: (typeof ADVANCED_RULES)[number]): RuleRow => ({
     name: rule.name,
     help: rule.help,
-    on: () => (fixed ? fixed.rules() : getAdvanced()).includes(rule.id),
+    on: () => (fixed && !LOOSE_RULES.includes(rule.id) ? fixed.rules() : getAdvanced()).includes(rule.id),
+    loose: LOOSE_RULES.includes(rule.id),
     set: (v: boolean) => setRule(rule.id, v),
   });
   return {
@@ -250,12 +253,14 @@ function openRules(scene: Phaser.Scene, right: number, y: number, changed: () =>
   }
   all.forEach((row, i) => {
     const cy = y + 50 + i * rowH + (i >= rows.length ? headH : 0);
-    const name = scene.add.text(x + 28, cy, row.name, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5).setAlpha(locked ? 0.45 : 1);
+    const stuck = locked && !row.loose;
+    const name = scene.add.text(x + 28, cy, row.name, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5).setAlpha(stuck ? 0.45 : 1);
+    name.setScale(Math.min(1, (w - 120) / name.width));
     layer.add(name);
     tickBox(scene, layer, x + w - 41, cy, row.on, () => {
       row.set(!row.on());
       changed();
-    }, locked);
+    }, stuck);
     help.info(x + w - 76, cy, row.help, 'left', w - 66);
   });
   if (locked) {
