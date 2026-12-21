@@ -60,6 +60,10 @@ export function distanceField(state: GameState, type: UnitType, goals: Point[]):
   return dist;
 }
 
+/** What each star of cover given up is worth to a unit holding a post. */
+export let COVER_KEPT = 2.5;
+export const setCoverKept = (v: number) => { COVER_KEPT = v; };
+
 // --- orders -----------------------------------------------------------------
 
 function effectiveOrder(state: GameState, u: Unit): AIOrder {
@@ -132,11 +136,20 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
   let best: Candidate = { action: { unitId: u.id, to: { x: u.x, y: u.y }, then: 'wait' }, score: -Infinity };
   // on Easy, against a human, every choice is weighed with some guesswork
   const guess = getDifficulty() === 'easy' && state.computer === u.side ? () => Math.random() * EASY_GUESSWORK : () => 0;
+  // A unit holding a post in a trench keeps to it: leaving for worse ground costs dearly,
+  // unless the enemy is standing on one of the side's objectives and has to be thrown off.
+  const inTrench = terrainAt(state, u.x, u.y) === 'fort';
+  const coverHere = TERRAIN[terrainAt(state, u.x, u.y)].defense;
+  const objectiveTaken = state.objectives.some(
+    (o) => o.owner === u.side && o.capturedBy !== u.side && enemies.some((e) => e.x === o.x && e.y === o.y),
+  );
+  const holding = inTrench && anchor !== null && manhattan(u, anchor) <= radius && !objectiveTaken;
 
   for (const node of reach.values()) {
     const tile = { x: node.x, y: node.y };
     const stars = TERRAIN[terrainAt(state, tile.x, tile.y)].defense;
     let pos = stars * 0.6;
+    if (holding && stars < coverHere) pos -= (coverHere - stars) * COVER_KEPT;
 
     if (anchor) {
       const off = manhattan(tile, anchor);
