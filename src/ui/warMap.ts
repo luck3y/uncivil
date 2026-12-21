@@ -2,6 +2,9 @@
 
 import * as Phaser from 'phaser';
 import { lettering, INK } from './theme';
+import { makeButton } from './widgets';
+
+export type Theater = 'East' | 'West';
 
 type LatLon = [number, number];
 
@@ -187,64 +190,259 @@ export interface MapMarker {
   /** Shown on hover. */
   label: string;
   state: MarkerState;
+  /** For the buttons that show one theater. */
+  theater?: Theater;
   onClick?: () => void;
 }
 
 const FILL: Record<MarkerState, number> = { next: 0xf0b92c, open: 0xf0b92c, closed: 0xa8a297, union: 0x2f4e8c, confederate: 0x9a2f22 };
-const NUMBER: Record<MarkerState, string> = { next: INK, open: INK, closed: '#5d574c', union: '#ffffff', confederate: '#ffffff' };
 
-/** Draw the map, MAP_W by MAP_H, with its top left corner at x, y, and the battles' markers. Returns everything it made. */
+/** Where the map is looking, kept between visits to the campaign screen. Centre in whole-map units. */
+const view = { zoom: 1, cx: MAP_W / 2, cy: MAP_H / 2 };
+const MAX_ZOOM = 6;
+const DRAWN_KEY = 'war-map-drawn';
+const R = 14; // a marker's size, the same at every zoom
+
+/** A five-pointed star around x, y. */
+function star(x: number, y: number, outer: number, inner: number): Phaser.Math.Vector2[] {
+  return Array.from({ length: 10 }, (_, i) => {
+    const r = i % 2 ? inner : outer;
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    return new Phaser.Math.Vector2(x + r * Math.cos(a), y + r * Math.sin(a));
+  });
+}
+
+/**
+ * Draw the map, MAP_W by MAP_H, with its top left corner at x, y, and the battles' markers. The wheel zooms, a drag
+ * moves the map, and buttons zoom, or show the whole map or one theater. Returns everything it made.
+ */
 export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: MapMarker[]): Phaser.GameObjects.GameObject[] {
   const left = x;
   const top = y;
-  const mapW = MAP_W;
-  const mapH = MAP_H;
   const picture = scene.textures.exists(WAR_MAP_KEY);
-  const at = ([lat, lon]: LatLon) => {
+  // a place on the whole map, 0 to MAP_W across and 0 to MAP_H down
+  const base = ([lat, lon]: LatLon) => {
     if (picture) {
       const [px, py] = inPicture(lat, lon);
-      return new Phaser.Math.Vector2(left + (px * mapW) / 344, top + (py * mapH) / 192);
+      return new Phaser.Math.Vector2((px * MAP_W) / 344, (py * MAP_H) / 192);
     }
-    return new Phaser.Math.Vector2(left + ((lon - WEST) / (EAST - WEST)) * mapW, top + ((NORTH - lat) / (NORTH - SOUTH)) * mapH);
+    return new Phaser.Math.Vector2(((lon - WEST) / (EAST - WEST)) * MAP_W, ((NORTH - lat) / (NORTH - SOUTH)) * MAP_H);
   };
   const made: Phaser.GameObjects.GameObject[] = [];
+  if (!picture && !scene.textures.exists(DRAWN_KEY)) {
+    const g = scene.add.graphics();
+    drawOutline(g, base);
+    g.generateTexture(DRAWN_KEY, MAP_W, MAP_H);
+    g.destroy();
+  }
+  const key = picture ? WAR_MAP_KEY : DRAWN_KEY;
+  const texture = scene.textures.get(key);
+  texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+  const texW = texture.getSourceImage().width;
+  const texH = texture.getSourceImage().height;
 
-  const g = scene.add.graphics();
-  made.push(g);
-  if (picture) {
-    g.fillStyle(SEA, 1).fillRect(left, top, mapW, mapH);
-    scene.textures.get(WAR_MAP_KEY).setFilter(Phaser.Textures.FilterMode.NEAREST);
-    made.push(scene.add.image(left, top, WAR_MAP_KEY).setOrigin(0).setDisplaySize(mapW, mapH));
-  } else drawOutline(g, at, left, top, mapW, mapH);
-  const front = scene.add.graphics(); // over the picture
-  made.push(front);
-  front.lineStyle(2, EDGE, 1).strokeRect(left, top, mapW, mapH);
+  made.push(scene.add.rectangle(left, top, MAP_W, MAP_H, SEA).setOrigin(0)); // the picture's sea is transparent
+  const image = scene.add.image(left, top, key).setOrigin(0);
+  made.push(image);
+  // the background takes drags
+  const pad = scene.add.zone(left, top, MAP_W, MAP_H).setOrigin(0).setInteractive({ draggable: false, cursor: 'grab' });
+  made.push(pad);
 
-  // where to letter: latitude and longitude on the drawn map, a spot in the picture's own pixels on the picture
-  const words = (lat: number, lon: number, spot: [number, number], text: string, size: number, color: string, style = 'bold') => {
-    const p = picture ? new Phaser.Math.Vector2(left + (spot[0] * mapW) / 344, top + (spot[1] * mapH) / 192) : at([lat, lon]);
-    const t = scene.add.text(p.x, p.y, text, { ...lettering(size, style), color }).setOrigin(0.5).setAlpha(0.75);
+  // lettering: where it goes on the whole map
+  const labels: { at: Phaser.Math.Vector2; text: Phaser.GameObjects.Text }[] = [];
+  const word = (lat: number, lon: number, spot: [number, number], text: string, size: number, color: string, style = 'bold') => {
+    const at = picture ? new Phaser.Math.Vector2((spot[0] * MAP_W) / 344, (spot[1] * MAP_H) / 192) : base([lat, lon]);
+    const t = scene.add.text(0, 0, text, { ...lettering(size, style), color }).setOrigin(0.5).setAlpha(0.75);
+    labels.push({ at, text: t });
     made.push(t);
   };
-  words(39.7, -87.5, [130, 30], 'UNITED STATES', 20, '#3d4a66');
-  words(31.4, -87.0, [143, 150], 'CONFEDERATE STATES', 20, '#7a3324');
-  words(33.5, -74.5, [300, 125], 'ATLANTIC\nOCEAN', 15, '#3f5a66', 'italic');
-  words(29.5, -86.8, [168, 185], 'GULF OF MEXICO', 15, '#3f5a66', 'italic');
-  if (!picture) {
+  word(39.7, -87.5, [130, 30], 'UNITED STATES', 20, '#3d4a66');
+  word(31.4, -87.0, [143, 150], 'CONFEDERATE STATES', 20, '#7a3324');
+  word(33.5, -74.5, [300, 125], 'ATLANTIC\nOCEAN', 15, '#3f5a66', 'italic');
+  word(29.5, -86.8, [168, 185], 'GULF OF MEXICO', 15, '#3f5a66', 'italic');
+  if (!picture)
     for (const c of CITIES) {
-      const p = at(c.at);
-      front.fillStyle(INK_HEX, 1).fillRect(p.x - 2, p.y - 2, 4, 4);
-      const t = scene.add.text(p.x + (c.right ? 6 : -6), p.y, c.name, { ...lettering(12, 'italic'), color: '#4a4134' }).setOrigin(c.right ? 0 : 1, 0.5);
+      const at = base(c.at).add(new Phaser.Math.Vector2(c.right ? 6 : -6, 0));
+      const t = scene.add.text(0, 0, c.name, { ...lettering(12, 'italic'), color: '#4a4134' }).setOrigin(c.right ? 0 : 1, 0.5);
+      labels.push({ at, text: t });
       made.push(t);
     }
-  }
-  placeMarkers(scene, markers, at, left, top, mapW, mapH, made);
+
+  const frame = scene.add.graphics().setDepth(20);
+  frame.lineStyle(2, EDGE, 1).strokeRect(left, top, MAP_W, MAP_H);
+  made.push(frame);
+
+  const tip = scene.add.container(0, 0).setDepth(50).setVisible(false);
+  const tipBack = scene.add.graphics();
+  const tipText = scene.add.text(0, 0, '', { ...lettering(15, 'bold'), color: INK, lineSpacing: 2 });
+  tip.add([tipBack, tipText]);
+  made.push(tip);
+
+  const homes = markers.map((m) => base(BATTLE_PLACES[m.id] ?? [SOUTH, WEST]));
+  let layer: Phaser.GameObjects.GameObject[] = [];
+
+  const render = () => {
+    for (const o of layer) {
+      scene.tweens.killTweensOf(o);
+      o.destroy();
+    }
+    layer = [];
+    tip.setVisible(false);
+    const z = view.zoom;
+    const vw = MAP_W / z;
+    const vh = MAP_H / z;
+    view.cx = Phaser.Math.Clamp(view.cx, vw / 2, MAP_W - vw / 2);
+    view.cy = Phaser.Math.Clamp(view.cy, vh / 2, MAP_H - vh / 2);
+    const ox = view.cx - vw / 2;
+    const oy = view.cy - vh / 2;
+    image
+      .setScale((z * MAP_W) / texW, (z * MAP_H) / texH)
+      .setCrop((ox * texW) / MAP_W, (oy * texH) / MAP_H, texW / z, texH / z)
+      .setPosition(left - ox * z, top - oy * z);
+    const onScreen = (p: Phaser.Math.Vector2) => new Phaser.Math.Vector2(left + (p.x - ox) * z, top + (p.y - oy) * z);
+    const inside = (p: Phaser.Math.Vector2, margin: number) => p.x >= left + margin && p.x <= left + MAP_W - margin && p.y >= top + margin && p.y <= top + MAP_H - margin;
+    for (const l of labels) {
+      const p = onScreen(l.at);
+      l.text.setPosition(p.x, p.y).setVisible(inside(p, 4));
+    }
+
+    // markers, pushed apart where battles were fought close together
+    const shown = markers.map((_, i) => i).filter((i) => inside(onScreen(homes[i]), 2));
+    const anchors = shown.map((i) => onScreen(homes[i]));
+    const spots = anchors.map((a) => a.clone());
+    for (let round = 0; round < 300; round++) {
+      for (let i = 0; i < spots.length; i++) {
+        for (let j = i + 1; j < spots.length; j++) {
+          const d = spots[j].clone().subtract(spots[i]);
+          let len = d.length();
+          if (len >= 2 * R + 2) continue;
+          if (len < 0.01) {
+            d.setTo(Math.cos(i + j), Math.sin(i + j));
+            len = 1;
+          }
+          const push = d.scale((2 * R + 2 - len) / len / 2);
+          spots[i].subtract(push);
+          spots[j].add(push);
+        }
+        spots[i].lerp(anchors[i], 0.02); // stay near home
+        spots[i].x = Phaser.Math.Clamp(spots[i].x, left + R + 2, left + MAP_W - R - 2);
+        spots[i].y = Phaser.Math.Clamp(spots[i].y, top + R + 2, top + MAP_H - R - 2);
+      }
+    }
+    const lines = scene.add.graphics();
+    layer.push(lines);
+    shown.forEach((mi, k) => {
+      const m = markers[mi];
+      const a = anchors[k];
+      const p = spots[k];
+      if (Phaser.Math.Distance.BetweenPoints(a, p) > 3) {
+        lines.lineStyle(1, EDGE, 0.8).lineBetween(a.x, a.y, p.x, p.y);
+        lines.fillStyle(EDGE, 1).fillCircle(a.x, a.y, 1.5);
+      }
+      const r = m.state === 'next' ? R + 2 : R;
+      if (m.state === 'next') {
+        const ring = scene.add.circle(p.x, p.y, r + 3).setStrokeStyle(3, 0xf0b92c, 1);
+        scene.tweens.add({ targets: ring, scale: 1.4, alpha: 0, duration: 1100, repeat: -1 });
+        layer.push(ring);
+      }
+      const g = scene.add.graphics();
+      g.fillStyle(0x000000, 0.3).fillPoints(star(p.x + 1.5, p.y + 2, r, r * 0.55), true);
+      g.fillStyle(FILL[m.state], 1).fillPoints(star(p.x, p.y, r, r * 0.55), true);
+      g.lineStyle(2, m.state === 'closed' ? 0x6f6a60 : 0x26211a, 1).strokePoints(star(p.x, p.y, r, r * 0.55), true);
+      const num = scene.add
+        .text(p.x, p.y + 1.5, String(m.number), { ...lettering(m.number > 9 ? 13 : 15, 'bold'), color: '#ffffff' })
+        .setOrigin(0.5)
+        .setStroke('#1b1712', 4);
+      const zone = scene.add.zone(p.x, p.y, 2 * r + 2, 2 * r + 2).setInteractive({ useHandCursor: !!m.onClick });
+      layer.push(g, num, zone);
+      zone.on('pointerover', () => {
+        tipText.setText(m.label);
+        const tw = tipText.width + 16;
+        const th = tipText.height + 10;
+        tipBack.clear().fillStyle(0xf6eed6, 1).fillRect(0, 0, tw, th).lineStyle(2, 0x26211a, 1).strokeRect(0, 0, tw, th);
+        tipText.setPosition(8, 5);
+        const tx = Phaser.Math.Clamp(p.x - tw / 2, left, left + MAP_W - tw);
+        const ty = p.y - r - th - 6 < top ? p.y + r + 6 : p.y - r - th - 6;
+        tip.setPosition(tx, ty).setVisible(true);
+      });
+      zone.on('pointerout', () => tip.setVisible(false));
+      if (m.onClick) zone.on('pointerdown', () => m.onClick!());
+    });
+  };
+
+  /** Zoom by `by`, keeping the spot under sx, sy on the screen where it is. */
+  const zoomAt = (sx: number, sy: number, by: number) => {
+    const z = view.zoom;
+    const nz = Phaser.Math.Clamp(z * by, 1, MAX_ZOOM);
+    if (nz === z) return;
+    const ox = view.cx - MAP_W / z / 2 + (sx - left) / z; // the spot, on the whole map
+    const oy = view.cy - MAP_H / z / 2 + (sy - top) / z;
+    view.zoom = nz;
+    view.cx = ox - (sx - left) / nz + MAP_W / nz / 2;
+    view.cy = oy - (sy - top) / nz + MAP_H / nz / 2;
+    render();
+  };
+  /** Show a part of the map: the battles of a theater, or all of it. */
+  const show = (theater?: Theater) => {
+    const spots = markers.map((m, i) => (!theater || m.theater === theater ? homes[i] : null)).filter((p): p is Phaser.Math.Vector2 => !!p);
+    if (!theater || !spots.length) {
+      view.zoom = 1;
+      view.cx = MAP_W / 2;
+      view.cy = MAP_H / 2;
+    } else {
+      const xs = spots.map((p) => p.x);
+      const ys = spots.map((p) => p.y);
+      const w = Math.max(...xs) - Math.min(...xs) + 80;
+      const h = Math.max(...ys) - Math.min(...ys) + 50;
+      view.zoom = Phaser.Math.Clamp(Math.min(MAP_W / w, MAP_H / h), 1, MAX_ZOOM);
+      view.cx = (Math.max(...xs) + Math.min(...xs)) / 2;
+      view.cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+    }
+    render();
+  };
+
+  const over = (p: Phaser.Input.Pointer) => p.x >= left && p.x <= left + MAP_W && p.y >= top && p.y <= top + MAP_H;
+  const onWheel = (p: Phaser.Input.Pointer, _over: unknown, _dx: number, dy: number) => {
+    if (over(p) && dy) zoomAt(p.x, p.y, dy < 0 ? 1.25 : 0.8);
+  };
+  let drag: { x: number; y: number } | null = null;
+  pad.on('pointerdown', (p: Phaser.Input.Pointer) => (drag = { x: p.x, y: p.y }));
+  const onMove = (p: Phaser.Input.Pointer) => {
+    if (!drag || !p.isDown) return;
+    if (Math.abs(p.x - drag.x) + Math.abs(p.y - drag.y) < 3) return;
+    view.cx -= (p.x - drag.x) / view.zoom;
+    view.cy -= (p.y - drag.y) / view.zoom;
+    drag = { x: p.x, y: p.y };
+    render();
+  };
+  const onUp = () => (drag = null);
+  scene.input.on('wheel', onWheel);
+  scene.input.on('pointermove', onMove);
+  scene.input.on('pointerup', onUp);
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+    scene.input.off('wheel', onWheel);
+    scene.input.off('pointermove', onMove);
+    scene.input.off('pointerup', onUp);
+  });
+
+  // buttons: zoom in the top right corner, over the sea; views in the bottom left, over Texas
+  const button = (bx: number, by: number, w: number, label: string, act: () => void) => {
+    const b = makeButton(scene, bx, by, w, 30, label, act, { fontSize: label.length > 2 ? 14 : 20 }).setDepth(30);
+    made.push(b);
+  };
+  button(left + MAP_W - 44, top + 8, 36, '+', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1.5));
+  button(left + MAP_W - 44, top + 44, 36, '−', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1 / 1.5));
+  button(left + 8, top + MAP_H - 38, 66, 'All', () => show());
+  button(left + 80, top + MAP_H - 38, 66, 'West', () => show('West'));
+  button(left + 152, top + MAP_H - 38, 66, 'East', () => show('East'));
+
+  render();
   return made;
 }
 
 /** The map the game draws itself, when the picture is missing. */
-function drawOutline(g: Phaser.GameObjects.Graphics, at: (p: LatLon) => Phaser.Math.Vector2, left: number, top: number, mapW: number, mapH: number) {
-  g.fillStyle(SEA, 1).fillRect(left, top, mapW, mapH);
+function drawOutline(g: Phaser.GameObjects.Graphics, at: (p: LatLon) => Phaser.Math.Vector2) {
+  g.fillStyle(SEA, 1).fillRect(0, 0, MAP_W, MAP_H);
   // land: the whole country north of the coast, then the Confederacy over it
   const land = [at([NORTH, WEST]), at([NORTH, EAST]), ...COAST.map(at), at([SOUTH, WEST])];
   g.fillStyle(NORTH_LAND, 1).fillPoints(land, true);
@@ -278,84 +476,10 @@ function drawOutline(g: Phaser.GameObjects.Graphics, at: (p: LatLon) => Phaser.M
       g.lineBetween(p.x, p.y - 3, p.x + 4, p.y + 3);
     }
   }
-}
-
-function placeMarkers(
-  scene: Phaser.Scene,
-  markers: MapMarker[],
-  at: (p: LatLon) => Phaser.Math.Vector2,
-  left: number,
-  top: number,
-  mapW: number,
-  mapH: number,
-  made: Phaser.GameObjects.GameObject[],
-) {
-  // markers, pushed apart where battles were fought close together
-  const R = 9;
-  const anchors = markers.map((m) => at(BATTLE_PLACES[m.id] ?? [SOUTH, WEST]));
-  const spots = anchors.map((a) => a.clone());
-  for (let round = 0; round < 300; round++) {
-    for (let i = 0; i < spots.length; i++) {
-      for (let j = i + 1; j < spots.length; j++) {
-        const d = spots[j].clone().subtract(spots[i]);
-        let len = d.length();
-        if (len >= 2 * R + 3) continue;
-        if (len < 0.01) {
-          d.setTo(Math.cos(i + j), Math.sin(i + j));
-          len = 1;
-        }
-        const push = d.scale((2 * R + 3 - len) / len / 2);
-        spots[i].subtract(push);
-        spots[j].add(push);
-      }
-      spots[i].lerp(anchors[i], 0.02); // stay near home
-      spots[i].x = Phaser.Math.Clamp(spots[i].x, left + R + 2, left + mapW - R - 2);
-      spots[i].y = Phaser.Math.Clamp(spots[i].y, top + R + 2, top + mapH - R - 2);
-    }
+  for (const c of CITIES) {
+    const p = at(c.at);
+    g.fillStyle(INK_HEX, 1).fillRect(p.x - 2, p.y - 2, 4, 4);
   }
-
-  const tip = scene.add.container(0, 0).setDepth(50).setVisible(false);
-  const tipBack = scene.add.graphics();
-  const tipText = scene.add.text(0, 0, '', { ...lettering(15, 'bold'), color: INK, lineSpacing: 2 });
-  tip.add([tipBack, tipText]);
-
-  const lines = scene.add.graphics();
-  made.push(lines);
-  markers.forEach((m, i) => {
-    const a = anchors[i];
-    const p = spots[i];
-    if (Phaser.Math.Distance.BetweenPoints(a, p) > 3) {
-      lines.lineStyle(1, EDGE, 0.8).lineBetween(a.x, a.y, p.x, p.y);
-      lines.fillStyle(EDGE, 1).fillCircle(a.x, a.y, 1.5);
-    }
-    const r = m.state === 'next' ? R + 2 : R;
-    const dot = scene.add.graphics();
-    if (m.state === 'next') {
-      const ring = scene.add.circle(p.x, p.y, r + 4).setStrokeStyle(3, 0xf0b92c, 1);
-      scene.tweens.add({ targets: ring, scale: 1.35, alpha: 0, duration: 1100, repeat: -1 });
-      made.push(ring);
-    }
-    dot.fillStyle(0x000000, 0.3).fillCircle(p.x + 1.5, p.y + 2, r);
-    dot.fillStyle(FILL[m.state], 1).fillCircle(p.x, p.y, r);
-    dot.lineStyle(2, m.state === 'closed' ? 0x6f6a60 : 0x26211a, 1).strokeCircle(p.x, p.y, r);
-    const num = scene.add.text(p.x, p.y + 1, String(m.number), { ...lettering(m.number > 9 ? 13 : 15, 'bold'), color: NUMBER[m.state] }).setOrigin(0.5);
-    made.push(dot, num);
-    const zone = scene.add.zone(p.x, p.y, 2 * r + 4, 2 * r + 4).setInteractive({ useHandCursor: !!m.onClick });
-    made.push(zone);
-    zone.on('pointerover', () => {
-      tipText.setText(m.label);
-      const tw = tipText.width + 16;
-      const th = tipText.height + 10;
-      tipBack.clear().fillStyle(0xf6eed6, 1).fillRect(0, 0, tw, th).lineStyle(2, 0x26211a, 1).strokeRect(0, 0, tw, th);
-      tipText.setPosition(8, 5);
-      const tx = Phaser.Math.Clamp(p.x - tw / 2, left, left + mapW - tw);
-      const ty = p.y - r - th - 6 < top ? p.y + r + 6 : p.y - r - th - 6;
-      tip.setPosition(tx, ty).setVisible(true);
-    });
-    zone.on('pointerout', () => tip.setVisible(false));
-    if (m.onClick) zone.on('pointerdown', () => m.onClick!());
-  });
-  made.push(tip);
 }
 
 const INK_HEX = 0x26211a;

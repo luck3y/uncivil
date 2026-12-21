@@ -268,7 +268,7 @@ export class CampaignScene extends Phaser.Scene {
               this.scene.restart({ pick: b.id });
             }
           : undefined;
-      return { id: b.id, number: i + 1, label: `${i + 1}. ${b.title}, ${b.date}\n${status}`, state, onClick };
+      return { id: b.id, number: i + 1, label: `${i + 1}. ${b.title}, ${b.date}\n${status}`, state, theater: theaterOf(b), onClick };
     });
     drawWarMap(this, mapBox.x + 14, mapBox.y + 14, markers);
     // the key under the map
@@ -278,8 +278,8 @@ export class CampaignScene extends Phaser.Scene {
       this.add.circle(kx, ky, 8, color).setStrokeStyle(2, 0x26211a);
       kx = this.text(kx + 14, ky, text, 14).setOrigin(0, 0.5).getBounds().right + 28;
     }
-    if (BATTLES.some((b) => c.results[b.id]))
-      this.text(mapBox.x + mapBox.w / 2, mapBox.y + mapBox.h + 22, 'Click a finished battle to read its newspaper or fight it again.', 15, '#fff8e0', 'italic').setOrigin(0.5).setStroke('#1b1712', 4);
+    const hint = `Scroll or use + and − to zoom, and drag to move the map.${BATTLES.some((b) => c.results[b.id]) ? ' Click a finished battle to read its newspaper or fight it again.' : ''}`;
+    this.text(mapBox.x + mapBox.w / 2, mapBox.y + mapBox.h + 26, hint, 15, '#fff8e0', 'italic').setOrigin(0.5).setAlign('center').setWordWrapWidth(mapBox.w - 20).setStroke('#1b1712', 4);
 
     const SX = mapBox.x + mapBox.w + 16;
     const SW = GAME_W - SX - 30;
