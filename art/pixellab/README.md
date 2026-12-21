@@ -98,6 +98,8 @@ D. H. Hill, Armistead, Hampton, Wheeler; Rodes, Ramseur, E. Porter Alexander, Na
 `portraits-8-sheet.png` has 16 more, from [portraits-8-prompts.md](portraits-8-prompts.md): Gregg, Kilpatrick, Duffié, Ames; Banks,
 Keyes, Ord, Farragut; William E. Jones, Rooney Lee, Henry B. McClellan, Magruder; Van Dorn, Mahone, Gardner, Gustavus W. Smith.
 
+`campaign-map.png` is the map of the war on the campaign screen, made from [campaign-map-prompt.md](campaign-map-prompt.md).
+
 `portraits-officers-sheet.png` has 16 officers who are nobody in particular. `build_portraits.py` makes the last 51
 commanders out of them, with other hair and coats.
 

@@ -10,6 +10,7 @@ import { BATTLES, CAMPAIGN_STORY } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
+import { drawWarMap, MAP_H, MAP_W, WAR_MAP_KEY, WAR_MAP_URL, type MapMarker, type MarkerState } from '../ui/warMap';
 import { frontPages, loadPictures, openingPages, showPapers } from '../ui/newspaper';
 import { awardCampaign } from '../medals';
 import { makeCampaignMedal } from '../ui/medal';
@@ -89,6 +90,10 @@ export class CampaignScene extends Phaser.Scene {
 
   constructor() {
     super('campaign');
+  }
+
+  preload() {
+    if (!this.textures.exists(WAR_MAP_KEY)) this.load.image(WAR_MAP_KEY, WAR_MAP_URL); // drawn instead if it fails
   }
 
   /** `ending` is set when the last battle has just been fought; `pick` is the open battle chosen to fight next. */
@@ -185,19 +190,6 @@ export class CampaignScene extends Phaser.Scene {
     return [glow, zone];
   }
 
-  /** Make an open battle's card choose it as the next to fight. */
-  private linkToChoice(b: Scenario, x: number, y: number, w: number, h: number) {
-    const glow = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x, y, w, h).setAlpha(0.5);
-    const zone = this.add.zone(x, y, w, h).setOrigin(0).setInteractive({ useHandCursor: true });
-    zone.on('pointerover', () => glow.setAlpha(1));
-    zone.on('pointerout', () => glow.setAlpha(0.5));
-    zone.on('pointerdown', () => {
-      if (this.reading) return;
-      sfx.play((s, t) => s.beep(t));
-      this.scene.restart({ pick: b.id });
-    });
-  }
-
   private async readPaper(c: Campaign, b: Scenario) {
     this.reading = true;
     await loadPictures(this, b.id);
@@ -248,43 +240,54 @@ export class CampaignScene extends Phaser.Scene {
     // the one chosen, else one half fought, else the earliest
     const next = open.find((b) => b.id === pick) ?? open.find((b) => waiting?.campaign && b.id === waiting.id) ?? open[0];
 
-    // the war so far
-    const gap = 8;
-    const rows = BATTLES.length > 16 ? 3 : 2;
-    const small = rows > 2; // no room for dates
-    const perRow = Math.ceil(BATTLES.length / rows);
-    const cw = Math.min(220, (GAME_W - 60 + gap) / perRow - gap);
-    const ch = small ? 48 : 66;
-    BATTLES.forEach((b, i) => {
-      const r = Math.floor(i / perRow);
-      const count = Math.min(perRow, BATTLES.length - r * perRow);
-      const x = (GAME_W + gap - count * (cw + gap)) / 2 + (i % perRow) * (cw + gap);
-      const top = (small ? 68 : 80) + r * (ch + (small ? 3 : 6));
-      panel(this, x, top, cw, ch, 1, b === next);
-      const line = (y: number, text: string, size: number, color = INK, style = 'bold') => {
-        const t = this.text(x + cw / 2, top + y, text, size, color, style).setOrigin(0.5);
-        t.setScale(Math.min(1, (cw - 18) / t.width));
-      };
-      const note = c.results[b.id] ? historyNote(b.id, c.results[b.id].winner) : '';
-      line(small ? (note ? 13 : 15) : 12, b.title, small ? (note ? 13 : 14) : 16);
-      if (!small) line(27, b.date, 12, '#6b5d42', 'italic');
+    // the war so far, on the map
+    const mapBox = { x: 30, y: 70, w: MAP_W + 28, h: MAP_H + 70 };
+    panel(this, mapBox.x, mapBox.y, mapBox.w, mapBox.h);
+    const markers: MapMarker[] = BATTLES.map((b, i) => {
       const winner = c.results[b.id]?.winner;
-      const at = small ? (note ? 25 : 31) : note ? 41 : 46;
-      if (note) line(small ? 36 : 54, note, small ? 10 : 11, '#6b5d42', 'italic');
-      if (!winner) line(at, b === next ? 'Next' : open.includes(b) ? 'Open' : 'To come', small ? 13 : 15, open.includes(b) && b !== next ? '#8a5a00' : INK);
-      else if (c.side) line(at, winner === c.side ? '★ Won' : '✕ Lost', small ? 12 : 15);
-      else line(at, `★ ${SIDE_COLORS[winner].name}`, small ? 12 : 15, SIDE_COLORS[winner].css);
-      if (winner) this.linkToPaper(c, b, x, top, cw, ch);
-      else if (open.includes(b) && b !== next) this.linkToChoice(b, x, top, cw, ch);
+      const state: MarkerState = winner ?? (b === next ? 'next' : open.includes(b) ? 'open' : 'closed');
+      const note = winner ? historyNote(b.id, winner) : '';
+      const status = winner
+        ? `${c.side ? (winner === c.side ? '★ Won' : '✕ Lost') : `★ ${SIDE_COLORS[winner].name} victory`}${note ? ` ${note}` : ''}\nClick to read the newspaper`
+        : b === next
+          ? 'Next'
+          : open.includes(b)
+            ? 'Open: click to choose it'
+            : 'To come';
+      const onClick = winner
+        ? () => {
+            if (this.reading) return;
+            music.unlock();
+            sfx.play((s, t) => s.beep(t));
+            void this.readPaper(c, b);
+          }
+        : open.includes(b) && b !== next
+          ? () => {
+              if (this.reading) return;
+              sfx.play((s, t) => s.beep(t));
+              this.scene.restart({ pick: b.id });
+            }
+          : undefined;
+      return { id: b.id, number: i + 1, label: `${i + 1}. ${b.title}, ${b.date}\n${status}`, state, onClick };
     });
+    drawWarMap(this, mapBox.x + 14, mapBox.y + 14, markers);
+    // the key under the map
+    let kx = mapBox.x + 30;
+    const ky = mapBox.y + mapBox.h - 26;
+    for (const [color, text] of [[0xf0b92c, 'Can be fought next'], [0xa8a297, 'To come'], [0x2f4e8c, 'Union won'], [0x9a2f22, 'Confederates won']] as [number, string][]) {
+      this.add.circle(kx, ky, 8, color).setStrokeStyle(2, 0x26211a);
+      kx = this.text(kx + 14, ky, text, 14).setOrigin(0, 0.5).getBounds().right + 28;
+    }
     if (BATTLES.some((b) => c.results[b.id]))
-      this.text(GAME_W / 2, 640, 'Click a finished battle to read its newspaper or fight it again.', 15, '#fff8e0', 'italic').setOrigin(0.5).setStroke('#1b1712', 4);
+      this.text(mapBox.x + mapBox.w / 2, mapBox.y + mapBox.h + 22, 'Click a finished battle to read its newspaper or fight it again.', 15, '#fff8e0', 'italic').setOrigin(0.5).setStroke('#1b1712', 4);
 
-    panel(this, X, 226, W, 400);
-    plaque(this, GAME_W / 2, 238, `${campaignName(c)}: ${next.title}`, plateOf(c.side), { size: 24, centred: true });
+    const SX = mapBox.x + mapBox.w + 16;
+    const SW = GAME_W - SX - 30;
+    panel(this, SX, 70, SW, 560);
+    plaque(this, SX + SW / 2, 82, `${campaignName(c)}: ${next.title}`, plateOf(c.side), { size: 20, centred: true });
 
     const body: string[] = [];
-    if (open.length > 1) body.push(`★ Choose your next battle: ${open.map((b) => `${b.title} in the ${theaterOf(b)}`).join(' or ')}. Click one above. This is ${next.title}.`);
+    if (open.length > 1) body.push(`★ Choose your next battle: ${open.map((b) => `${b.title} in the ${theaterOf(b)}`).join(' or ')}. Click a gold marker on the map. This is ${next.title}.`);
     const before = lastFought(c, next);
     const last = before && c.results[before.id];
     if (last) {
@@ -307,21 +310,21 @@ export class CampaignScene extends Phaser.Scene {
       const { points } = standing(c);
       body.push(`Campaign points: Union ${points.union}, Confederate ${points.confederate}`);
     }
-    const story = this.text(X + 36, 272, body.join('\n\n'), 18).setWordWrapWidth(W - 72);
-    for (const size of [21, 20, 19, 18, 17, 16, 15, 14]) if (story.setFontSize(size).setLineSpacing(size > 18 ? 4 : 1).height <= 284) break;
+    const story = this.text(SX + 26, 118, body.join('\n\n'), 18).setWordWrapWidth(SW - 52);
+    for (const size of [19, 18, 17, 16, 15, 14, 13]) if (story.setFontSize(size).setLineSpacing(size > 17 ? 3 : 1).height <= 420) break;
 
     const half = waiting?.campaign && waiting.id === next.id;
     if (half) {
-      makeButton(this, GAME_W / 2 - 290, 564, 280, 52, 'Resume battle', () => {
+      makeButton(this, SX + 20, 564, SW / 2 - 30, 52, 'Resume battle', () => {
         music.unlock();
         resumeBattle(this);
       }, { fontSize: 21, look: 'gold' });
     }
     makeButton(
       this,
-      half ? GAME_W / 2 + 10 : GAME_W / 2 - 140,
+      half ? SX + SW / 2 + 10 : SX + SW / 2 - 140,
       564,
-      280,
+      half ? SW / 2 - 30 : 280,
       52,
       half ? 'Start it again' : c.side ? 'March to battle' : 'Watch the battle',
       () => {
