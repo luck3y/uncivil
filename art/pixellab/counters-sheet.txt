@@ -1,0 +1,33 @@
+Unit counters
+=============
+
+Made with PixelLab, 256x256 with a transparent background: a 4x4 grid of 64x64 cells, each with one 56x56
+counter. Union (blue) in rows 1 and 2, Confederate (red) in rows 3 and 4, each in the order infantry, cavalry,
+artillery, horse artillery, sharpshooters, civilians, wagons, then a blank counter. build_counters.py cuts them
+into src/assets/units/counters.png for the Traditional unit style.
+
+The prompt:
+
+  Pixel art sprite sheet, 256x256 canvas, transparent background, a 4x4 grid of 64x64 cells.
+  Each cell holds one square wargame counter, about 56x56 pixels, centred in its cell with even margins.
+  No text, no letters, no numbers anywhere.
+  Style: American Civil War era board wargame counters, printed on thick aged cardstock. Slightly rounded
+  corners, a 1px dark ink outline, a thin cream inner border, a faint paper grain and a little worn edge.
+  Light from the top left. Crisp pixels, no anti-aliasing, flat colours with at most one shade step.
+  In the middle of each counter: a NATO-style unit symbol, a small rectangle about 30x20 pixels with a cream
+  fill and a 2px dark ink outline, with the branch mark inside it drawn in dark ink like a 19th-century
+  engraving.
+  Rows 1 and 2 are Union: counter face in muted Union blue #2f4e8c.
+  Rows 3 and 4 are Confederate: counter face in muted red #8b2a1f.
+  The same seven symbols in the same order for each side, left to right, top to bottom:
+  1. Infantry: a diagonal cross (X) from corner to corner.
+  2. Cavalry: a single diagonal slash from bottom left to top right.
+  3. Artillery: a solid round dot in the centre.
+  4. Horse artillery: the cavalry slash with the artillery dot in the centre.
+  5. Sharpshooters: the infantry cross with a small rifle-sight circle in the centre.
+  6. Civilians: a simple house outline with a peaked roof.
+  7. Supply wagons: a wagon wheel with spokes.
+  The 8th cell of each side is left empty.
+  Leave the top right and bottom left corners of every counter plain, with no marks: the game draws the
+  strength number and the corps letter there.
+  Palette: ink #2b2419, cream #efe3c2, aged paper #d8c79c, Union blue #2f4e8c, Confederate red #8b2a1f.

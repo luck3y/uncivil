@@ -34,6 +34,12 @@ const POSES: Record<string, string> = {
   'union-wagon': new URL('../assets/units/union-wagon-poses.png', import.meta.url).href,
   'confederate-wagon': new URL('../assets/units/confederate-wagon-poses.png', import.meta.url).href,
 };
+/** The Traditional style's counters, 56x56 each: Union then Confederate, in the order of COUNTER_TYPES. */
+const COUNTERS_URL = new URL('../assets/units/counters.png', import.meta.url).href;
+const COUNTERS = 'unit-counters';
+const COUNTER_SIZE = 56;
+const COUNTER_TYPES: UnitType[] = ['infantry', 'cavalry', 'artillery', 'horse', 'sharpshooter', 'civilian', 'wagon'];
+
 /** Whose figures a kind of unit shows until it has its own. */
 const BORROWS: Partial<Record<UnitType, UnitType>> = { horse: 'artillery', sharpshooter: 'infantry' };
 const SPRITE_SIZE = 32;
@@ -44,6 +50,34 @@ export function loadSoldiers(scene: Phaser.Scene) {
   for (const key of Object.keys(SPRITES)) if (!scene.textures.exists(key)) scene.load.image(key, SPRITES[key]);
   // horse artillery has poses only
   for (const key of Object.keys(POSES)) if (!scene.textures.exists(`${key}-poses`)) scene.load.image(`${key}-poses`, POSES[key]);
+  if (!scene.textures.exists(COUNTERS)) scene.load.image(COUNTERS, COUNTERS_URL);
+}
+
+/**
+ * A Traditional-style counter for a kind of unit, `size` pixels across, or null if the art did not load. Like the
+ * figures, the pixel art is blown up first with hard edges, so shrinking it to the map's size stays crisp.
+ */
+export function counterImage(scene: Phaser.Scene, type: UnitType, side: Side, size = 42): Phaser.GameObjects.Image | null {
+  const i = COUNTER_TYPES.indexOf(type);
+  if (i < 0 || !scene.textures.exists(COUNTERS)) return null;
+  const big = `${COUNTERS}-big`;
+  const steps = 3;
+  const px = COUNTER_SIZE * steps;
+  if (!scene.textures.exists(big)) {
+    const source = scene.textures.get(COUNTERS).getSourceImage() as HTMLImageElement;
+    const count = Math.floor(source.width / COUNTER_SIZE);
+    const canvas = document.createElement('canvas');
+    canvas.width = px * count;
+    canvas.height = px;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(source, 0, 0, px * count, px);
+    const texture = scene.textures.addCanvas(big, canvas);
+    for (let n = 0; n < count; n++) texture?.add(n, 0, n * px, 0, px, px);
+  }
+  const frame = (side === 'union' ? 0 : COUNTER_TYPES.length) + i;
+  return scene.add.image(0, 0, big, frame).setDisplaySize(size, size);
 }
 
 /** The same pose for a unit every time, chosen from its id. */

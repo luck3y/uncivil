@@ -4,7 +4,7 @@ import * as Phaser from 'phaser';
 import { displayHp, type Arrival } from '../engine/rules';
 import type { GameState, Side, Unit } from '../engine/types';
 import { makeCorpsFlag } from './corps';
-import { addSideTag, drawUnitTile, makeUnitFigure } from './figures';
+import { addSideTag, counterImage, drawUnitTile, makeUnitFigure } from './figures';
 import { addMap } from './mapart';
 import { getUnitStyle } from './settings';
 import { lettering, MAP_X, MAP_Y, SIDE_COLORS, TILE } from './theme';
@@ -102,9 +102,8 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true,
   return c;
 }
 
-function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phaser.GameObjects.Container {
-  const c = scene.add.container(centerX(u.x), centerY(u.y));
-  const g = scene.add.graphics();
+/** Traditional style drawn by hand: the side's tile with a NATO-style symbol, for when the counter art is missing. */
+function drawCounter(g: Phaser.GameObjects.Graphics, u: Unit) {
   drawUnitTile(g, u.side, SIDE_COLORS[u.side].main);
   // symbol frame
   const fx = -11;
@@ -140,6 +139,15 @@ function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean):
   } else {
     g.fillStyle(0x1a1a1a, 1).fillCircle(fx + fw / 2, fy + fh / 2, 4);
   }
+}
+
+function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phaser.GameObjects.Container {
+  const c = scene.add.container(centerX(u.x), centerY(u.y));
+  // the PixelLab counter; the drawn one below stands in if it did not load
+  const art = counterImage(scene, u.type, u.side);
+  const g = scene.add.graphics();
+  if (art) c.add(art);
+  else drawCounter(g, u);
   c.add(g);
   addSideTag(scene, c, u.side);
   const hp = displayHp(u);
