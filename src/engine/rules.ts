@@ -415,7 +415,7 @@ export function endTurn(state: GameState): TurnStartInfo {
       state.result = {
         winner: sc.turnLimitWinner,
         reason: 'turnLimit',
-        detail: sc.protect ? 'The civilians are safe.' : `The day ends with the field in ${sc.turnLimitWinner === 'union' ? 'Union' : 'Confederate'} hands.`,
+        detail: sc.protect ? (sc.protect.wagons ? 'The wagons got through.' : 'The civilians are safe.') : `The day ends with the field in ${sc.turnLimitWinner === 'union' ? 'Union' : 'Confederate'} hands.`,
       };
       return { arrived: [], events: [] };
     }
@@ -450,17 +450,20 @@ export function endTurn(state: GameState): TurnStartInfo {
 // Victory and scripted events
 // ---------------------------------------------------------------------------
 
-/** Soldiers, as against civilians, who do not count toward an army's strength. */
-export const fights = (u: { type: string }): boolean => u.type !== 'civilian';
+/** Kinds of unit that cannot fight and do not count toward an army's strength. */
+const NONCOMBATANTS = ['civilian', 'wagon'];
+
+/** Soldiers, as against civilians and wagons. */
+export const fights = (u: { type: string }): boolean => !NONCOMBATANTS.includes(u.type);
 
 export function strength(state: GameState, side: Side): number {
   return state.units.filter((u) => u.side === side && fights(u)).reduce((s, u) => s + u.hp, 0);
 }
 
-/** How many of a side's civilian units have been scattered. */
+/** How many of a side's civilians or wagons have been scattered or taken. */
 export function scattered(state: GameState, side: Side): number {
   const sc = state.scenario;
-  const all = [...sc.units, ...sc.reinforcements.filter((r) => r.turn <= state.turn).flatMap((r) => r.units)].filter((u) => u.side === side && u.type === 'civilian');
+  const all = [...sc.units, ...sc.reinforcements.filter((r) => r.turn <= state.turn).flatMap((r) => r.units)].filter((u) => u.side === side && !fights(u));
   return all.filter((u) => !state.units.some((v) => v.id === u.id)).length;
 }
 
@@ -544,7 +547,7 @@ export function checkVictory(state: GameState): void {
     }
   }
   if (sc.protect && scattered(state, sc.protect.side) >= sc.protect.lose) {
-    state.result = { winner: otherSide(sc.protect.side), reason: 'objective', detail: 'The civilians have been scattered.' };
+    state.result = { winner: otherSide(sc.protect.side), reason: 'objective', detail: sc.protect.wagons ? 'The wagons have been taken.' : 'The civilians have been scattered.' };
     return;
   }
   for (const side of ['union', 'confederate'] as Side[]) {

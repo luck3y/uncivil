@@ -7,6 +7,7 @@ import type { UnitAction } from './actions';
 import { TERRAIN, UNIT_STATS } from './data';
 import { EASY_GUESSWORK, getDifficulty } from './difficulty';
 import {
+  fights,
   canCapture,
   forecast,
   isHigh,
@@ -155,7 +156,7 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
       if (inRange) pos += 2;
     } else {
       // civilians keep well away from danger
-      pos -= threatAt(state, u, tile) * (u.type === 'civilian' ? 3 : 0.4) * (1 - stars / 4);
+      pos -= threatAt(state, u, tile) * (fights(u) ? 0.4 : 3) * (1 - stars / 4);
     }
 
     // Defenders: sit on threatened objectives so they cannot be captured.
@@ -187,7 +188,7 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
       // Prefer finishing off weakened units and hitting guns.
       if (UNIT_STATS[t.type].guns) s += 1.5;
       // civilians the other side must protect are what this battle is about
-      if (t.type === 'civilian' && state.scenario.protect?.side === t.side) s += 12;
+      if (!fights(t) && state.scenario.protect?.side === t.side) s += 12;
       // Anyone capturing one of our objectives must be driven off.
       const tObj = objectiveAt(state, t.x, t.y);
       if (tObj && tObj.owner === u.side && tObj.capturedBy === t.side) s += 12;

@@ -1,0 +1,8 @@
+Confederate supply wagon poses
+==============================
+
+A row of seven 32x32 figures for supply wagons on the Confederate side, cut by art/pixellab/build_soldiers.py
+from art/pixellab/civilians-sheet.png, facing right and lifted to stand where the infantry figures stand.
+Small wooden carts loaded with sacks and bundles, from the sheet's handcart rows. No season.
+
+  1-7  loaded carts (sheet cells 2,3  6,3  8,3  2,4  4,4  6,4  8,4)

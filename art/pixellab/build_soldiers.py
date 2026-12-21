@@ -19,11 +19,13 @@ POSES = {
     'confederate-sharpshooter': ('right', [(1, 1), (2, 1), (4, 2), (1, 5), (3, 5), (6, 5), (1, 6), (2, 7), (4, 7), (8, 7)]),
     'union-civilian': ('right', [(1, 1), (3, 1), (5, 1), (6, 1), (1, 2), (2, 2), (5, 2), (7, 2), (1, 3), (5, 3), (1, 5), (4, 5), (6, 5), (3, 6)]),
     'confederate-civilian': ('right', [(2, 1), (4, 1), (7, 1), (8, 1), (3, 2), (6, 2), (8, 2), (3, 3), (1, 4), (5, 4), (2, 5), (8, 5), (5, 6), (7, 6)]),
+    'union-wagon': ('right', [(2, 3), (6, 3), (8, 3), (2, 4), (4, 4), (6, 4), (8, 4)]),
+    'confederate-wagon': ('right', [(2, 3), (6, 3), (8, 3), (2, 4), (4, 4), (6, 4), (8, 4)]),
 }
 # kinds whose sheet both sides share
-SHARED = {'civilian': 'art/pixellab/civilians-sheet.png'}
+SHARED = {'civilian': 'art/pixellab/civilians-sheet.png', 'wagon': 'art/pixellab/civilians-sheet.png'}
 # kinds whose figures stand on the cell's bottom edge, lifted to stand where the infantry do
-FEET_AT = {'sharpshooter': 30, 'civilian': 30}
+FEET_AT = {'sharpshooter': 30, 'civilian': 30, 'wagon': 30}
 
 
 def clean(figure):

@@ -31,6 +31,8 @@ const POSES: Record<string, string> = {
   'confederate-sharpshooter': new URL('../assets/units/confederate-sharpshooter-poses.png', import.meta.url).href,
   'union-civilian': new URL('../assets/units/union-civilian-poses.png', import.meta.url).href,
   'confederate-civilian': new URL('../assets/units/confederate-civilian-poses.png', import.meta.url).href,
+  'union-wagon': new URL('../assets/units/union-wagon-poses.png', import.meta.url).href,
+  'confederate-wagon': new URL('../assets/units/confederate-wagon-poses.png', import.meta.url).href,
 };
 /** Whose figures a kind of unit shows until it has its own. */
 const BORROWS: Partial<Record<UnitType, UnitType>> = { horse: 'artillery', sharpshooter: 'infantry' };
@@ -278,7 +280,7 @@ export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, 
 
   const g = scene.add.graphics();
   const pal = PALETTES[side];
-  if (type === 'civilian') drawCivilians(g);
+  if (type === 'civilian' || type === 'wagon') drawCivilians(g);
   else if (type === 'infantry' || type === 'sharpshooter') drawInfantry(g, pal);
   else if (type === 'cavalry') drawCavalry(g, pal);
   else drawArtillery(g, pal);

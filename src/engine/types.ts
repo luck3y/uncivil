@@ -6,7 +6,7 @@ export type Side = 'union' | 'confederate';
 
 export const otherSide = (s: Side): Side => (s === 'union' ? 'confederate' : 'union');
 
-export type UnitType = 'infantry' | 'cavalry' | 'artillery' | 'horse' | 'sharpshooter' | 'civilian';
+export type UnitType = 'infantry' | 'cavalry' | 'artillery' | 'horse' | 'sharpshooter' | 'civilian' | 'wagon';
 
 export type Terrain =
   | 'plain'
@@ -208,7 +208,7 @@ export interface Scenario {
    * Civilians to protect: `side` wins by keeping them safe until the turn limit, and loses once `lose` of its
    * civilian units have been scattered.
    */
-  protect?: { side: Side; lose: number };
+  protect?: { side: Side; lose: number; /** supply wagons rather than families */ wagons?: boolean };
 }
 
 export interface TutorialStep {

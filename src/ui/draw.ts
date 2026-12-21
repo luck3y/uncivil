@@ -127,6 +127,11 @@ function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean):
     g.strokeRect(fx + 6, fy + 6, 10, 7);
     g.lineBetween(fx + 4, fy + 7, fx + 11, fy + 2);
     g.lineBetween(fx + 11, fy + 2, fx + 18, fy + 7);
+  } else if (u.type === 'wagon') {
+    // two wheels and a load: supplies, not soldiers
+    g.strokeRect(fx + 5, fy + 4, 12, 6);
+    g.strokeCircle(fx + 8, fy + 12, 2.5);
+    g.strokeCircle(fx + 14, fy + 12, 2.5);
   } else if (u.type === 'sharpshooter') {
     // infantry's cross over a rifle's sight: riflemen who aim
     g.lineBetween(fx, fy, fx + fw, fy + fh);
