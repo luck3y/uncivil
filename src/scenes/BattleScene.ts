@@ -19,6 +19,7 @@ import {
   pathFromReach,
   pendingReinforcements,
   previewArrival,
+  fights,
   reachableTiles,
   scattered,
   strength,
@@ -1427,10 +1428,10 @@ export class BattleScene extends Phaser.Scene {
     else if (sc.protect) {
       // no place to hold: the civilians are the objective
       const { side, lose } = sc.protect;
-      const left = this.state.units.filter((u) => u.side === side && u.type === 'civilian').length;
+      const left = this.state.units.filter((u) => u.side === side && !fights(u)).length;
       const gone = scattered(this.state, side);
       this.objText.setText(
-        `Objective, until night after turn ${sc.turnLimit}\n★ ${SIDE_COLORS[side].name} civilians: ${left} of ${left + gone} safe\n★ ${SIDE_COLORS[side].name} lose if ${lose} are scattered`,
+        `Objective, until night after turn ${sc.turnLimit}\n★ ${SIDE_COLORS[side].name} ${sc.protect.wagons ? 'wagons' : 'civilians'}: ${left} of ${left + gone} safe\n★ ${SIDE_COLORS[side].name} lose if ${lose} are ${sc.protect.wagons ? 'taken' : 'scattered'}`,
       );
     } else if (!sc.objectives.length && !sc.tutorial) this.objText.setText(`Objective, until night after turn ${sc.turnLimit}\n★ Break the enemy army`);
     else this.objText.setText(heading);

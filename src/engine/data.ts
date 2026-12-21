@@ -83,7 +83,7 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     description: 'Families and their wagons, caught between the armies. They cannot fight, and are scattered by any attack.',
   },
   wagon: {
-    label: 'Supply wagons',
+    label: 'Wagons',
     move: 4,
     minRange: 1,
     maxRange: 0,
