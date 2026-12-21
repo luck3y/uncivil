@@ -29,10 +29,13 @@ const ENTRY = {
 
 /** The battle being fought, or the last one, kept so a report from the main menu can still name it. */
 let lastBattle: GameState | null = null;
+/** How the battle was started: the play mode, and whether it is part of a campaign or a fight to the end. */
+let lastHow = '';
 const errors: string[] = [];
 
-export function noteBattle(state: GameState): void {
+export function noteBattle(state: GameState, how = ''): void {
   lastBattle = state;
+  lastHow = how;
 }
 
 /** Keep the last few errors the page has thrown, for the report. */
@@ -54,8 +57,12 @@ function details() {
   ].join('\n');
   return {
     version: BUILD,
-    battle: s ? `${s.scenario.title} (${s.scenario.id})${s.result ? `, over: ${s.result.winner} won` : ''}` : 'none yet',
-    turn: s ? `${s.turn}, ${s.active} to move` : '',
+    battle: s
+      ? `${s.scenario.title} (${s.scenario.id})${lastHow ? `, ${lastHow}` : ''}${s.result ? `, over: ${s.result.winner} won (${s.result.reason}: ${s.result.detail})` : ', still going'}`
+      : 'none yet',
+    turn: s
+      ? `${s.turn}, ${s.active} to move; ${s.objectives.map((o) => `${o.name} held by ${o.owner}${o.capturePoints < 20 ? ` (${o.capturePoints} of 20 left)` : ''}`).join('; ')}`
+      : '',
     browser: `${navigator.userAgent}; screen ${screen.width}x${screen.height}, window ${innerWidth}x${innerHeight}`,
     // a long log would make the fallback link too long for some browsers
     log: log.slice(-1500),

@@ -245,7 +245,7 @@ export class BattleScene extends Phaser.Scene {
     const campaign = this.campaign ? getCampaign() : null;
     const edge = campaign && campaignEdge(campaign, scenario);
     this.state = createGame(scenario, Date.now(), edge ? [edge.unit] : []);
-    noteBattle(this.state);
+    noteBattle(this.state, [this.playMode, this.campaign ? 'campaign' : '', this.annihilation ? 'annihilation' : '', getHistorical() ? 'historical' : ''].filter(Boolean).join(' '));
     if (this.restore) this.takeUp(this.restore);
     const m = this.playMode;
     this.controllers = {
