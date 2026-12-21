@@ -3,6 +3,7 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getAdvanced } from '../ui/settings';
 import { campaignEdge, endCampaign, getCampaign, LOSS_POINTS, nextBattle, pointsFor, standing, startCampaign, victories, WIN_POINTS, type Campaign } from '../campaign';
+import { changesGame } from '../engine/rules';
 import type { Scenario, Side, WinReason } from '../engine/types';
 import { BATTLES, CAMPAIGN_STORY } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
@@ -30,7 +31,7 @@ const HOW: Record<WinReason, string> = {
   lesson: '',
 };
 
-const campaignName = (c: Campaign): string => `${c.side ? SIDE_COLORS[c.side].name : 'Computer'}${c.annihilation ? ' annihilation' : ''}${c.advanced.length ? ' advanced' : ''} campaign`;
+const campaignName = (c: Campaign): string => `${c.side ? SIDE_COLORS[c.side].name : 'Computer'}${c.annihilation ? ' annihilation' : ''}${changesGame(c.advanced) ? ' advanced' : ''} campaign`;
 
 /** "(Historically: Union)" when the real battle ended differently, otherwise nothing. */
 const historyNote = (id: string, winner: Side): string => {

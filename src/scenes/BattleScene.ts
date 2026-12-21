@@ -29,6 +29,7 @@ import {
   reachableTiles,
   scattered,
   contestHolder,
+  hasRule,
   strength,
   targetsFrom,
   terrainAt,
@@ -38,6 +39,7 @@ import {
 } from '../engine/rules';
 import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type TutorialStep, type Unit, type UnitType } from '../engine/types';
 import { music } from '../audio/music';
+import { makeEvalBar } from '../ui/evalBar';
 import { sfx, type Voice } from '../audio/sfx';
 import { canSpeak, isSaying, onVoicesChanged } from '../audio/speech';
 import { campaignEdge, getCampaign, nextBattle, recordBattle, type BattleRecord } from '../campaign';
@@ -167,6 +169,8 @@ export class BattleScene extends Phaser.Scene {
   private headerText!: Phaser.GameObjects.Text;
   private turnText!: Phaser.GameObjects.Text;
   private barsG!: Phaser.GameObjects.Graphics;
+  /** Moves the eval bar to how the battle stands now, when the eval bar rule is on. */
+  private updateEvalBar: (() => void) | null = null;
   private barText!: Phaser.GameObjects.Text;
   private objText!: Phaser.GameObjects.Text;
   private lossText!: Phaser.GameObjects.Text;
@@ -284,6 +288,11 @@ export class BattleScene extends Phaser.Scene {
     this.buildTopBar();
     this.buildMusic();
     this.buildPanel();
+    if (hasRule(this.state, 'evalbar')) {
+      // the player's side at the foot of the bar, as in chess; the Union's when both or neither are played
+      const bottom: Side = this.playMode === 'confederate' ? 'confederate' : 'union';
+      this.updateEvalBar = makeEvalBar(this, () => this.state, MAP_X + 4, MAP_Y + 4, this.state.scenario.height * TILE - 8, bottom, 45);
+    }
     this.buildDialog();
     this.rebuildUnits();
     this.refreshPanel();
@@ -1417,7 +1426,9 @@ export class BattleScene extends Phaser.Scene {
 
   private buildMusic() {
     music.play('battle');
-    this.optionsOpen = addAudioControls(this, GAME_W - 134, 8, MAP_X + 10, MAP_Y + 8, () => {
+    // the tune's name goes below the eval bar's figure, clear of it
+    const bar = hasRule(this.state, 'evalbar');
+    this.optionsOpen = addAudioControls(this, GAME_W - 134, 8, MAP_X + (bar ? 26 : 10), MAP_Y + (bar ? 28 : 8), () => {
       if (!this.repeatLine()) sfx.speak('Steady, men. Hold your fire!', this.voiceOf(this.state.scenario.characters.find((c) => c.side === 'confederate')!.id));
     }, {
       rules: () => (this.state.scenario.tutorial ? [] : (this.state.scenario.advanced ?? [])),
@@ -1470,6 +1481,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private refreshPanel() {
+    this.updateEvalBar?.();
     const s = this.state.active;
     const col = SIDE_COLORS[s];
     this.headerText.setText(`${col.name} to move`).setColor(col.css);

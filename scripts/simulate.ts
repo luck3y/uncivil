@@ -11,6 +11,7 @@
 
 import { performAction } from '../src/engine/actions';
 import { nextAIAction } from '../src/engine/ai';
+import { evaluate } from '../src/engine/eval';
 import { ADVANCED_RULES, createGame, endTurn, fireEvents, ruleList, strength } from '../src/engine/rules';
 import type { GameState, Side, WinReason } from '../src/engine/types';
 import { BATTLES } from '../src/scenario/index';
@@ -33,7 +34,8 @@ function playOne(seed: number): GameState {
     const action = nextAIAction(state);
     if (!action) {
       if (verbose) {
-        console.log(`-- end of ${state.active} turn ${state.turn}: union ${strength(state, 'union')} / confederate ${strength(state, 'confederate')}`);
+        const bar = Math.round(((evaluate(state) + 1) / 2) * 100);
+        console.log(`-- end of ${state.active} turn ${state.turn}: union ${strength(state, 'union')} / confederate ${strength(state, 'confederate')}, eval bar Union ${bar}%`);
       }
       endTurn(state);
       continue;

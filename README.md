@@ -71,12 +71,15 @@ until you start over.
 
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away. You can't slip through a gap in the enemy line.
 - **Flanking:** each other friendly unit next to the target adds 10% to the damage, up to 30% for three. It works both ways: a unit that charges into a pocket takes more return fire. The attack forecast shows the bonus.
+- **Eval bar:** a thin bar down the map's left edge shows who is winning and by how much, like a chess engine's evaluation bar. Each side's colour fills it from one end, your own side's from the bottom. The leading side's chance of winning shows beside its end, and hovering over the bar names the side. It only shows the battle and changes nothing, so a battle with only the eval bar on doesn't count as one with advanced rules.
 
 To add a rule, give it an id, a name and a description in `ADVANCED_RULES` in
 `src/engine/rules.ts`, then check `hasRule(state, id)` where it changes the game. It appears
 in the list by itself.
 
 The battles were balanced without these rules, so some play very differently with them: Fort Donelson's breakout, for one, rarely succeeds. The tutorial is not affected. The code is in `src/engine/rules.ts` (`enemyZone` and `flankFactor`).
+
+The eval bar's score is in `src/engine/eval.ts`. It weighs the strength on each side, an army close to its breaking point, enemies outnumbering the defenders of an objective, how much of the day is gone for whoever wins at nightfall, and progress toward a random battle's special goal. `npx tsx scripts/evalfit.ts` plays computer-vs-computer battles, fits the weights to who went on to win, and prints how often the bar pointed the right way: about 60% early in a battle and over 70% in its last quarter. `npm run sim -- 1 -v` prints the bar after every turn.
 
 ## Historical mode
 

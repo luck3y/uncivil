@@ -184,11 +184,13 @@ export function pathFromReach(
 
 /**
  * The optional advanced rules, each turned on or off by itself. To add one: give it an id and a line here, then
- * check `hasRule(state, id)` where it changes the game. The options list them in this order.
+ * check `hasRule(state, id)` where it changes the game. The options list them in this order. Those in
+ * VIEW_RULES only show something and leave the game itself alone.
  */
 export const ADVANCED_RULES = [
   { id: 'zoc', name: 'Zones of control', help: 'A unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away.' },
   { id: 'flanking', name: 'Flanking', help: 'Each other friendly unit next to the target adds 10% to the damage, up to 30%. It works both ways, and the attack forecast shows it.' },
+  { id: 'evalbar', name: 'Eval bar', help: "A bar down the map's left edge shows who is winning and by how much, like a chess engine's. Hover over it for each side's chance." },
 ] as const;
 
 export type AdvancedRule = (typeof ADVANCED_RULES)[number]['id'];
@@ -207,8 +209,14 @@ export function ruleList(v: unknown): AdvancedRule[] {
 /** Whether this battle uses one of the advanced rules. Never in the tutorial. */
 export const hasRule = (state: GameState, rule: AdvancedRule): boolean => !state.scenario.tutorial && !!state.scenario.advanced?.includes(rule);
 
-/** Whether this battle uses any advanced rule. */
-export const advancedRules = (state: GameState): boolean => !state.scenario.tutorial && !!state.scenario.advanced?.length;
+/** Rules that only show something, and do not make a battle one with advanced rules. */
+export const VIEW_RULES: readonly AdvancedRule[] = ['evalbar'];
+
+/** Whether any of these rules change the game. */
+export const changesGame = (rules: readonly AdvancedRule[]): boolean => rules.some((r) => !VIEW_RULES.includes(r));
+
+/** Whether this battle uses any advanced rule that changes the game. */
+export const advancedRules = (state: GameState): boolean => !state.scenario.tutorial && changesGame(state.scenario.advanced ?? []);
 
 /**
  * Zones of control (advanced rules): a unit that steps next to an enemy that can
