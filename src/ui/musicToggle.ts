@@ -1,11 +1,46 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { DIALOG_SECONDS, DIFFICULTIES, difficultyName, getDifficulty, setDifficulty, getAdvanced, getAutoDialog, getDialogSeconds, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getVolume, setAdvanced, setAutoDialog, setDialogSeconds, setHistorical, setSkipDialog, setSkipNotes, setTypeDialog, setVolume, type VolumeKind } from './settings';
+import {
+  DIALOG_SECONDS,
+  DIFFICULTIES,
+  difficultyName,
+  getAdvanced,
+  getAutoDialog,
+  getDialogSeconds,
+  getDialogVoice,
+  getDifficulty,
+  getHistorical,
+  getSkipDialog,
+  getSkipNotes,
+  getTypeDialog,
+  getUnitStyle,
+  getVolume,
+  setAutoDialog,
+  setDialogSeconds,
+  setDialogVoice,
+  setDifficulty,
+  setHistorical,
+  setRule,
+  setSkipDialog,
+  setSkipNotes,
+  setTypeDialog,
+  setUnitStyle,
+  setVolume,
+  type Difficulty,
+  type DialogVoice,
+  type UnitStyle,
+  type VolumeKind,
+} from './settings';
+import { canSpeak } from '../audio/speech';
+import { UNIT_STATS } from '../engine/data';
+import { ADVANCED_RULES, type AdvancedRule } from '../engine/rules';
+import type { Side, Unit, UnitType } from '../engine/types';
+import { makeUnitCounter } from './draw';
 import { VERSION_LABEL } from './bugReport';
 import { makeHelp } from './help';
 import { lettering, INK, PAPER, PAPER_DARK } from './theme';
-import { dialogPanel, icon, makeSlider, plaque, stretched } from './widgets';
+import { dialogPanel, icon, makeButton, makeSlider, plaque, stretched } from './widgets';
 
 export const BTN_W = 118;
 const BTN_H = 28;
@@ -51,10 +86,20 @@ export function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: str
 /**
  * The "Options" button, with its right edge at x + BTN_W, plus a caption that briefly names each tune as it
  * starts. Music and sounds are turned on and off in the options, or with the M and S keys.
- * `sampleSpeech` lets the player hear a new speech volume. Returns whether the options panel is open.
+ * `sampleSpeech` lets the player hear a new speech volume. In a battle, `battle` gives the advanced rules it
+ * started with (the options show those, locked) and redraws it when the look changes. Returns whether the options
+ * panel is open.
  * Cleans up its listener when the scene shuts down.
  */
-export function addAudioControls(scene: Phaser.Scene, x: number, y: number, captionX: number, captionY: number, sampleSpeech: () => void): () => boolean {
+export function addAudioControls(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  captionX: number,
+  captionY: number,
+  sampleSpeech: () => void,
+  battle?: BattleHooks,
+): () => boolean {
   let options: ReturnType<typeof openOptions> | null = null;
   const closeOptions = () => {
     options?.layer.destroy();
@@ -62,7 +107,7 @@ export function addAudioControls(scene: Phaser.Scene, x: number, y: number, capt
   };
   addToggle(scene, x, y, null, () => 'Options', () => {
     if (options) return closeOptions();
-    options = openOptions(scene, x + BTN_W, y + BTN_H + 24, sampleSpeech);
+    options = openOptions(scene, x + BTN_W, y + BTN_H + 24, sampleSpeech, battle);
   });
   scene.input.keyboard?.on('keydown-M', () => music.toggle()); // the options redraw when the music changes
   scene.input.keyboard?.on('keydown-S', () => {
@@ -99,6 +144,8 @@ const HELP: Record<string, string> = {
   Music: 'Tick to play music (or press M), and slide to set how loud it plays.',
   Sounds: 'Tick to hear gunfire, cannon and other battle sounds (or press S), and slide to set how loud they are.',
   Speech: 'How loud the spoken dialog and shouted orders are.',
+  'Dialog voices': 'Mumbling: each character speaks a made-up language. Speech: the browser reads the real line aloud. Press V in a battle to switch.',
+  'Unit style': 'Modern shows soldiers, horsemen and guns. Traditional shows wargame counters with NATO-style symbols. Click Choose to see every unit.',
   'Auto dialog': 'Dialog moves on by itself, without a click. A bar under the dialog box shows when the next line comes.',
   'Dialog speed': 'How long each line of dialog stays up when Auto dialog is on: 3 to 7 seconds.',
   'Type out dialog': 'Shows dialog one letter at a time. Off shows each line at once.',
@@ -106,39 +153,208 @@ const HELP: Record<string, string> = {
   'Historical mode': 'Click one of your units to see a gold line to where it really went next, with a note on what it was doing.',
   'Skip historical notes': 'In historical mode, keeps the gold lines but leaves out the notes that explain them.',
   Computer: 'How well the computer plays against you.',
-  'Advanced rules':
-    'Zones of control: a unit must stop when it steps next to an enemy. Flanking: each extra friend next to the target adds 10% damage. Set it before a battle or campaign; it is locked during a battle.',
+  'Advanced rules': 'Optional extra rules. Choose which ones a new battle or campaign uses. They are locked during a battle.',
 };
 
-/** The options panel: volume sliders, auto dialog and what to skip, with its top right corner at (right, y). */
-function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void) {
+/** A tick box centred on (cx, cy), in `layer`. Clicking it calls `toggle`, unless it is locked (greyed out). */
+function tickBox(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, cx: number, cy: number, get: () => boolean, toggle: () => void, locked = false) {
+  const plain = scene.add.graphics();
+  const box = icon(scene, 'box', cx, cy);
+  const ticked = icon(scene, 'ticked', cx, cy);
+  const parts = [plain, ...(box && ticked ? [box, ticked] : [])];
+  const draw = () => {
+    const on = get();
+    ticked?.setVisible(on);
+    plain.clear();
+    if (box) return;
+    plain.fillStyle(PAPER, 1).fillRect(cx - 9, cy - 9, 18, 18).lineStyle(1.5, 0x2b2419, 1).strokeRect(cx - 9, cy - 9, 18, 18);
+    if (on) plain.fillStyle(0x2f4e8c, 1).fillRect(cx - 5, cy - 5, 10, 10);
+  };
+  draw();
+  layer.add(parts);
+  if (locked) {
+    parts.forEach((p) => p.setAlpha(0.45));
+    return { draw };
+  }
+  const zone = scene.add.zone(cx, cy, 28, 28).setInteractive({ useHandCursor: true });
+  zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+    ev.stopPropagation();
+    sfx.play((s, t) => s.beep(t));
+    toggle();
+    draw();
+  });
+  layer.add(zone);
+  return { draw };
+}
+
+/**
+ * The list of advanced rules, each with a tick box and an (i), with its top right corner at (right, y). A battle keeps
+ * the rules it started with, so in a battle (`battleRules`) the list only shows them. `changed` is called after a rule
+ * is ticked.
+ */
+function openRules(scene: Phaser.Scene, right: number, y: number, changed: () => void, battleRules?: () => readonly AdvancedRule[]) {
+  const locked = !!battleRules;
+  const w = 300;
+  const rowH = 40;
+  const h = 64 + ADVANCED_RULES.length * rowH + (locked ? 40 : 0);
+  const { layer, x } = sidePanel(scene, right, y, w, h, 'Advanced rules');
+  const help = makeHelp(scene, layer);
+  ADVANCED_RULES.forEach((rule, i) => {
+    const cy = y + 50 + i * rowH;
+    const name = scene.add.text(x + 28, cy, rule.name, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5).setAlpha(locked ? 0.45 : 1);
+    layer.add(name);
+    const on = () => (battleRules ?? getAdvanced)().includes(rule.id);
+    tickBox(scene, layer, x + w - 41, cy, on, () => {
+      setRule(rule.id, !on());
+      changed();
+    }, locked);
+    help.info(x + w - 76, cy, rule.help, 'left', w - 66);
+  });
+  if (locked) {
+    layer.add(
+      scene.add
+        .text(x + w / 2, y + h - 38, 'Locked: a battle keeps the rules\nit started with.', { ...lettering(13), color: '#6b5d42', align: 'center' })
+        .setOrigin(0.5),
+    );
+  }
+  help.raise();
+  return layer;
+}
+
+/** In a battle: the advanced rules it started with, and a way to redraw it after the look of things changed. */
+export interface BattleHooks {
+  rules: () => readonly AdvancedRule[];
+  refresh: () => void;
+}
+
+/** Words to pick one of, in a row from x, each `segW` wide and centred on cy. Returns a redraw function. */
+function pickWords<T>(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, x: number, cy: number, segW: number, options: [T, string][], get: () => T, set: (v: T) => void) {
+  const pick = scene.add.graphics();
+  const words = options.map(([v, name], i) => {
+    const cx = x + segW * i + segW / 2;
+    const t = scene.add.text(cx, cy, name, { ...lettering(14, 'bold'), color: INK }).setOrigin(0.5);
+    const zone = scene.add.zone(cx, cy, segW - 2, 28).setInteractive({ useHandCursor: true });
+    zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+      ev.stopPropagation();
+      sfx.play((s, tm) => s.beep(tm));
+      set(v);
+      draw();
+    });
+    return { v, t, cx, zone };
+  });
+  const draw = () => {
+    pick.clear();
+    for (const { v, t, cx } of words) {
+      const on = get() === v;
+      if (on) {
+        pick.fillStyle(0x2f4e8c, 1).fillRoundedRect(cx - segW / 2 + 2, cy - 11, segW - 4, 22, 6);
+        pick.lineStyle(1.5, 0x2b2419, 1).strokeRoundedRect(cx - segW / 2 + 2, cy - 11, segW - 4, 22, 6);
+      }
+      t.setColor(on ? '#fff8e0' : INK);
+    }
+  };
+  draw();
+  layer.add([pick, ...words.map((k) => k.t), ...words.map((k) => k.zone)]);
+  return draw;
+}
+
+/** A panel beside the options, with its top right corner at (right, y). */
+function sidePanel(scene: Phaser.Scene, right: number, y: number, w: number, h: number, title: string) {
+  const x = right - w;
+  const layer = scene.add.container(0, 0);
+  const backing = scene.add.rectangle(x, y, w, h, 0x000000, 0).setOrigin(0).setInteractive();
+  backing.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => ev.stopPropagation());
+  layer.add([backing, dialogPanel(scene, x, y, w, h), plaque(scene, x + w / 2, y, title, 'brown', { centred: true })]);
+  return { layer, x };
+}
+
+/** Modern or traditional unit pictures, with every kind of unit on both sides to show what each looks like. */
+function openStyle(scene: Phaser.Scene, right: number, y: number, changed: () => void) {
+  const types = Object.keys(UNIT_STATS) as UnitType[];
+  const step = 56;
+  const w = Math.max(340, types.length * step + 64);
+  const h = 236;
+  const { layer, x } = sidePanel(scene, right, y, w, h, 'Unit style');
+  const caption = scene.add.text(x + w / 2, y + 80, '', { ...lettering(13), color: '#6b5d42' }).setOrigin(0.5);
+  layer.add(caption);
+  let preview: Phaser.GameObjects.Container | null = null;
+  const help = makeHelp(scene, layer); // the name of a unit, when the pointer is over it
+  const render = () => {
+    caption.setText(getUnitStyle() === 'modern' ? 'Soldiers, horsemen, guns and wagons.' : 'NATO-style wargame counters.');
+    preview?.destroy();
+    preview = scene.add.container(0, 0);
+    (['union', 'confederate'] as Side[]).forEach((side, row) => {
+      types.forEach((type, i) => {
+        const fake = { id: `style-${side}-${type}`, side, type, x: 0, y: 0, hp: 100, acted: false } as Unit;
+        const v = makeUnitCounter(scene, fake);
+        const cx = x + 32 + step / 2 + i * step;
+        const cy = y + 124 + row * 58;
+        v.setPosition(cx, cy);
+        const zone = scene.add.zone(cx, cy, 44, 44).setInteractive();
+        zone.on('pointerover', () => help.show(x - 10, cy, 'left', `${side === 'union' ? 'Union' : 'Confederate'} ${UNIT_STATS[type].label.toLowerCase()}`));
+        zone.on('pointerout', help.hide);
+        preview!.add([v, zone]);
+      });
+    });
+    layer.add(preview);
+    help.raise();
+  };
+  pickWords<UnitStyle>(scene, layer, x + w / 2 - 110, y + 50, 110, [['modern', 'Modern'], ['traditional', 'Traditional']], getUnitStyle, (s) => {
+    setUnitStyle(s);
+    render();
+    changed();
+  });
+  render();
+  return layer;
+}
+
+/** The options panel: sounds, dialog, history and how the game plays, with its top right corner at (right, y). */
+function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, battle?: BattleHooks) {
   // the walnut frame is 18 pixels wide: keep everything at least 26 from the edges
   const w = 428;
-  const h = 580;
   const sliderX = 228;
   const infoX = 212; // the column of (i) icons, between the labels and the controls
   const sliderW = 118;
   const x = right - w;
+
+  // the rows top to bottom; '-' starts a new group, with a line above it
+  const voices = canSpeak(); // without text-to-speech everyone mumbles, so there is nothing to choose
+  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', 'computer', 'rules'];
+  const at: Record<string, number> = {};
+  const lines: number[] = [];
+  let cy = y + 46;
+  for (const r of order) {
+    if (r === '-') {
+      lines.push(cy - 13);
+      cy += 10;
+      continue;
+    }
+    at[r] = cy;
+    cy += 36;
+  }
+  const fy = cy - 36 + 25; // the line above the link
+  const h = fy + 78 - y;
+
   const layer = scene.add.container(0, 0).setDepth(DEPTH + 10);
   const backing = scene.add.rectangle(x, y, w, h, 0x000000, 0).setOrigin(0).setInteractive();
   backing.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => ev.stopPropagation());
   layer.add([backing, dialogPanel(scene, x, y, w, h), plaque(scene, x + w / 2, y, 'Options', 'brown', { centred: true })]);
+  for (const ly of lines) layer.add(scene.add.rectangle(x + 26, ly, w - 52, 1, 0x8b7d5a).setOrigin(0));
 
-  const isOn = (kind: VolumeKind) => (kind === 'music' ? music.isEnabled : sfx.isEnabled);
-  const rows: [VolumeKind, string, () => void][] = [
-    ['music', 'Music', () => {}],
-    ['sfx', 'Sounds', () => sfx.play((s, t) => s.strike(t, 'infantry', 0.5))],
-    ['speech', 'Speech', sampleSpeech],
-  ];
-  const rowY = (i: number) => y + 46 + i * 40 + (i > 2 ? 10 : 0) + (i > 6 ? 10 : 0) + (i > 8 ? 10 : 0); // gaps before the dialog options, history and how the game plays
   const help = makeHelp(scene, layer);
   const label = (cy: number, text: string) => {
     if (HELP[text]) help.info(x + infoX, cy, HELP[text], 'left', infoX + 10);
     return scene.add.text(x + 28, cy, text, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5);
   };
   const valueText = (cy: number) => scene.add.text(right - 28, cy, '', { ...lettering(14), color: INK }).setOrigin(1, 0.5);
-  const redraws = rows.map(([kind, name, sample], i) => {
-    const cy = rowY(i);
+
+  const isOn = (kind: VolumeKind) => (kind === 'music' ? music.isEnabled : sfx.isEnabled);
+  const rows: [VolumeKind, string, number, () => void][] = [
+    ['music', 'Music', at.music, () => {}],
+    ['sfx', 'Sounds', at.sounds, () => sfx.play((s, t) => s.strike(t, 'infantry', 0.5))],
+    ['speech', 'Speech', at.speech, sampleSpeech],
+  ];
+  const redraws = rows.map(([kind, name, cy, sample]) => {
     const percent = valueText(cy);
     const write = () => percent.setText(isOn(kind) ? `${Math.round(getVolume(kind) * 100)}%` : 'off');
     // the volume sliders sit after a tick box for turning that sound on and off (speech follows sounds)
@@ -162,28 +378,13 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     layer.add([label(cy, name), percent, slider]);
     let drawTick = () => {};
     if (kind !== 'speech') {
-      const bx = x + sliderX + 13;
-      const plain = scene.add.graphics();
-      const box = icon(scene, 'box', bx, cy);
-      const ticked = icon(scene, 'ticked', bx, cy);
-      drawTick = () => {
-        const on = isOn(kind);
-        ticked?.setVisible(on);
-        plain.clear();
-        if (box) return;
-        plain.fillStyle(PAPER, 1).fillRect(bx - 9, cy - 9, 18, 18).lineStyle(1.5, 0x2b2419, 1).strokeRect(bx - 9, cy - 9, 18, 18);
-        if (on) plain.fillStyle(0x2f4e8c, 1).fillRect(bx - 5, cy - 5, 10, 10);
-      };
-      const zone = scene.add.zone(bx, cy, 28, 28).setInteractive({ useHandCursor: true });
-      zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
-        ev.stopPropagation();
+      const tick = tickBox(scene, layer, x + sliderX + 13, cy, () => isOn(kind), () => {
         music.unlock();
         if (kind === 'music') music.toggle();
         else sfx.toggle();
-        sfx.play((s, t) => s.beep(t));
         refresh();
       });
-      layer.add([plain, ...(box && ticked ? [box, ticked] : []), zone]);
+      drawTick = tick.draw;
     }
     write();
     drawTick();
@@ -195,11 +396,25 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   });
   const refresh = () => redraws.forEach((r) => r());
 
-  layer.add(scene.add.rectangle(x + 26, rowY(3) - 25, w - 52, 1, 0x8b7d5a).setOrigin(0));
-  const seconds = valueText(rowY(4));
+  // words to pick one of, filling the space between the (i) icons and the right edge
+  const pickRow = <T,>(cy: number, name: string, options: [T, string][], get: () => T, set: (v: T) => void) => {
+    layer.add(label(cy, name));
+    const left = x + sliderX - 6;
+    pickWords(scene, layer, left, cy, Math.floor((right - 26 - left) / options.length), options, get, set);
+  };
+
+  if (voices) {
+    pickRow<DialogVoice>(at.voices, 'Dialog voices', [['mumble', 'Mumbling'], ['speech', 'Speech']], getDialogVoice, (v) => {
+      setDialogVoice(v);
+      sampleSpeech();
+      battle?.refresh();
+    });
+  }
+
+  const seconds = valueText(at.speed);
   const writeSeconds = () => seconds.setText(`${getDialogSeconds()}s`);
   const range = DIALOG_SECONDS.max - DIALOG_SECONDS.min;
-  const speed = makeSlider(scene, x + sliderX, rowY(4), sliderW, {
+  const speed = makeSlider(scene, x + sliderX, at.speed, sliderW, {
     get: () => (getDialogSeconds() - DIALOG_SECONDS.min) / range,
     set: (v) => {
       setDialogSeconds(DIALOG_SECONDS.min + v * range);
@@ -209,10 +424,9 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   });
   writeSeconds();
 
-  /** A labelled on/off switch. A locked one is greyed out and takes no clicks. */
-  const addSwitch = (row: number, name: string, get: () => boolean, set: (on: boolean) => void, locked = false) => {
+  /** A labelled on/off switch. */
+  const addSwitch = (py: number, name: string, get: () => boolean, set: (on: boolean) => void) => {
     const px = x + sliderX;
-    const py = rowY(row);
     const state = valueText(py);
     const pill = scene.add.graphics();
     const box = icon(scene, 'box', px + 13, py);
@@ -221,7 +435,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
       const on = get();
       pill.clear();
       ticked?.setVisible(on);
-      state.setText(locked ? 'locked' : on ? 'on' : 'off');
+      state.setText(on ? 'on' : 'off');
       if (box) return;
       pill.fillStyle(on ? 0x2f4e8c : PAPER_DARK, 1).fillRoundedRect(px, py - 10, 42, 20, 10);
       pill.lineStyle(1.5, 0x2b2419, 1).strokeRoundedRect(px, py - 10, 42, 20, 10);
@@ -230,11 +444,6 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     };
     draw();
     const parts = [label(py, name), pill, ...(box && ticked ? [box, ticked] : []), state];
-    if (locked) {
-      parts.forEach((p) => p.setAlpha(0.45));
-      layer.add(parts);
-      return;
-    }
     const zone = scene.add.zone(x + w / 2, py, w - 52, 30).setInteractive({ useHandCursor: true });
     zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
       ev.stopPropagation();
@@ -244,53 +453,58 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     });
     layer.add([...parts, zone]);
   };
-  addSwitch(3, 'Auto dialog', getAutoDialog, (on) => {
+  addSwitch(at.auto, 'Auto dialog', getAutoDialog, (on) => {
     setAutoDialog(on);
     speed.refresh();
   });
-  layer.add([label(rowY(4), 'Dialog speed'), seconds, speed]);
-  addSwitch(5, 'Type out dialog', getTypeDialog, setTypeDialog);
-  addSwitch(6, 'Skip dialog', getSkipDialog, setSkipDialog);
+  layer.add([label(at.speed, 'Dialog speed'), seconds, speed]);
+  addSwitch(at.type, 'Type out dialog', getTypeDialog, setTypeDialog);
+  addSwitch(at.skip, 'Skip dialog', getSkipDialog, setSkipDialog);
   // history: the one place to turn historical mode on and off
-  layer.add(scene.add.rectangle(x + 26, rowY(7) - 25, w - 52, 1, 0x8b7d5a).setOrigin(0));
-  addSwitch(7, 'Historical mode', getHistorical, setHistorical);
-  addSwitch(8, 'Skip historical notes', getSkipNotes, setSkipNotes);
+  addSwitch(at.historical, 'Historical mode', getHistorical, setHistorical);
+  addSwitch(at.notes, 'Skip historical notes', getSkipNotes, setSkipNotes);
 
-  // how hard the computer plays: three words to pick from
-  layer.add(scene.add.rectangle(x + 26, rowY(9) - 25, w - 52, 1, 0x8b7d5a).setOrigin(0));
-  const dy = rowY(9);
-  const pick = scene.add.graphics();
-  const words = DIFFICULTIES.map((d, i) => {
-    const cx = x + sliderX - 6 + i * 58 + 26;
-    const t = scene.add.text(cx, dy, difficultyName(d), { ...lettering(14, 'bold'), color: INK }).setOrigin(0.5);
-    const zone = scene.add.zone(cx, dy, 56, 28).setInteractive({ useHandCursor: true });
-    zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
-      ev.stopPropagation();
-      sfx.play((s, tm) => s.beep(tm));
-      setDifficulty(d);
-      drawPick();
-    });
-    layer.add(zone);
-    return { d, t, cx };
-  });
-  const drawPick = () => {
-    pick.clear();
-    for (const { d, t, cx } of words) {
-      const on = getDifficulty() === d;
-      if (on) {
-        pick.fillStyle(0x2f4e8c, 1).fillRoundedRect(cx - 27, dy - 11, 54, 22, 6);
-        pick.lineStyle(1.5, 0x2b2419, 1).strokeRoundedRect(cx - 27, dy - 11, 54, 22, 6);
-      }
-      t.setColor(on ? '#fff8e0' : INK);
-    }
+  // unit style and the advanced rules each open a panel beside this one; one at a time
+  let side: { name: string; layer: Phaser.GameObjects.Container } | null = null;
+  const toggleSide = (name: string, open: () => Phaser.GameObjects.Container) => {
+    const was = side?.name;
+    side?.layer.destroy();
+    side = null;
+    if (was === name) return;
+    side = { name, layer: open() };
+    layer.add(side.layer);
+    help.raise(); // this panel's own descriptions still show on top
   };
-  drawPick();
-  layer.add([label(dy, 'Computer'), pick, ...words.map((k) => k.t)]);
-  // a battle keeps the rules it started with, and a campaign the rules it was begun with
-  addSwitch(10, 'Advanced rules', getAdvanced, setAdvanced, scene.scene.key === 'battle');
+  const chooseButton = (cy: number, fn: () => void) => makeButton(scene, x + sliderX, cy - 13, 80, 26, 'Choose', fn, { fontSize: 13 });
+
+  const styleValue = valueText(at.style);
+  const writeStyle = () => styleValue.setText(getUnitStyle() === 'modern' ? 'Modern' : 'Traditional');
+  writeStyle();
+  layer.add([
+    label(at.style, 'Unit style'),
+    styleValue,
+    chooseButton(at.style, () =>
+      toggleSide('style', () =>
+        openStyle(scene, x - 10, y, () => {
+          writeStyle();
+          battle?.refresh();
+        }),
+      ),
+    ),
+  ]);
+
+  pickRow(at.computer, 'Computer', DIFFICULTIES.map((d) => [d, difficultyName(d)] as [Difficulty, string]), getDifficulty, setDifficulty);
+
+  // the advanced rules: a list of them beside the panel, each with its own tick box
+  const rulesValue = valueText(at.rules);
+  const writeRules = () => {
+    const n = (battle?.rules ?? getAdvanced)().length;
+    rulesValue.setText(n ? `${n} of ${ADVANCED_RULES.length} on` : 'off');
+  };
+  writeRules();
+  layer.add([label(at.rules, 'Advanced rules'), rulesValue, chooseButton(at.rules, () => toggleSide('rules', () => openRules(scene, x - 10, y, writeRules, battle?.rules)))]);
 
   // where the game lives, and which version this is
-  const fy = rowY(10) + 25;
   layer.add(scene.add.rectangle(x + 26, fy, w - 52, 1, 0x8b7d5a).setOrigin(0));
   const link = scene.add
     .text(x + w / 2, fy + 24, 'github.com/luck3y/uncivil', { ...lettering(15, 'bold'), color: '#2f4e8c' })

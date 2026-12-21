@@ -50,5 +50,7 @@ export function makeHelp(scene: Phaser.Scene, layer: Phaser.GameObjects.Containe
     layer.remove(tip).add(tip);
   };
 
-  return { info, show, raise };
+  const hide = () => tip.setVisible(false);
+
+  return { info, show, hide, raise };
 }

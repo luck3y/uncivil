@@ -3,6 +3,7 @@
 
 import type * as Phaser from 'phaser';
 import { UNIT_STATS } from './engine/data';
+import { ruleList } from './engine/rules';
 import type { Side } from './engine/types';
 import { getCampaign, replaceCampaign, savedCampaign } from './campaign';
 import { medalCount, replaceMedals, savedMedals } from './medals';
@@ -120,7 +121,7 @@ export function applySave(scene: Phaser.Scene, f: SaveFile) {
   replaceMedals({ medals: f.medals, honors: f.honors });
   dropBattle(scene);
   const b = f.battle;
-  if (b) startBattle(scene, { battle: b.battle, mode: b.mode, campaign: b.campaign, annihilation: b.annihilation, advanced: b.advanced, restore: b });
+  if (b) startBattle(scene, { battle: b.battle, mode: b.mode, campaign: b.campaign, annihilation: b.annihilation, advanced: ruleList(b.advanced), restore: b });
   else scene.scene.restart();
 }
 

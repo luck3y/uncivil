@@ -182,8 +182,33 @@ export function pathFromReach(
   return path;
 }
 
-/** Whether this battle uses the advanced rules: zones of control and flanking. */
-export const advancedRules = (state: GameState): boolean => !!state.scenario.advanced && !state.scenario.tutorial;
+/**
+ * The optional advanced rules, each turned on or off by itself. To add one: give it an id and a line here, then
+ * check `hasRule(state, id)` where it changes the game. The options list them in this order.
+ */
+export const ADVANCED_RULES = [
+  { id: 'zoc', name: 'Zones of control', help: 'A unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away.' },
+  { id: 'flanking', name: 'Flanking', help: 'Each other friendly unit next to the target adds 10% to the damage, up to 30%. It works both ways, and the attack forecast shows it.' },
+] as const;
+
+export type AdvancedRule = (typeof ADVANCED_RULES)[number]['id'];
+
+const RULE_IDS: readonly string[] = ADVANCED_RULES.map((r) => r.id);
+/** What "advanced rules on" meant before each rule could be chosen, for saves and campaigns from then. */
+const OLD_ADVANCED: AdvancedRule[] = ['zoc', 'flanking'];
+
+/** The rules in a saved value: a list of ids, or true or false from older saves. Unknown ids are dropped. */
+export function ruleList(v: unknown): AdvancedRule[] {
+  if (v === true) return [...OLD_ADVANCED];
+  if (!Array.isArray(v)) return [];
+  return RULE_IDS.filter((id) => v.includes(id)) as AdvancedRule[];
+}
+
+/** Whether this battle uses one of the advanced rules. Never in the tutorial. */
+export const hasRule = (state: GameState, rule: AdvancedRule): boolean => !state.scenario.tutorial && !!state.scenario.advanced?.includes(rule);
+
+/** Whether this battle uses any advanced rule. */
+export const advancedRules = (state: GameState): boolean => !state.scenario.tutorial && !!state.scenario.advanced?.length;
 
 /**
  * Zones of control (advanced rules): a unit that steps next to an enemy that can
@@ -192,7 +217,7 @@ export const advancedRules = (state: GameState): boolean => !!state.scenario.adv
  */
 export function enemyZone(state: GameState, side: Side): Set<string> {
   const zone = new Set<string>();
-  if (!advancedRules(state)) return zone;
+  if (!hasRule(state, 'zoc')) return zone;
   for (const e of state.units) {
     if (e.side === side || !fights(e)) continue;
     for (const n of neighbors(state, e.x, e.y)) zone.add(key(n.x, n.y));
@@ -289,7 +314,7 @@ export const FLANK_MAX = 3;
 
 /** Units of the attacker's side, other than the attacker, that stand next to the defender. */
 export function flankers(state: GameState, attacker: Unit, defender: Unit): Unit[] {
-  if (!advancedRules(state)) return [];
+  if (!hasRule(state, 'flanking')) return [];
   return state.units.filter((u) => u.side === attacker.side && u.id !== attacker.id && fights(u) && manhattan(u, defender) === 1);
 }
 

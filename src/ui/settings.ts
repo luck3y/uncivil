@@ -2,6 +2,7 @@
 // available. Everything else goes back to its default each time the game loads.
 
 import { canSpeak } from '../audio/speech';
+import { ruleList, type AdvancedRule } from '../engine/rules';
 
 export { DIFFICULTIES, difficultyName, getDifficulty, setDifficulty, type Difficulty } from '../engine/difficulty';
 
@@ -33,13 +34,13 @@ export function setAnnihilation(on: boolean) {
   annihilation = on;
 }
 
-/** Advanced rules, for single battles: zones of control and flanking. Campaigns save their own choice. */
-let advanced = false;
+/** The advanced rules a new battle or campaign starts with. Campaigns save their own choice. */
+let advanced: AdvancedRule[] = [];
 
-export const getAdvanced = (): boolean => advanced;
+export const getAdvanced = (): AdvancedRule[] => [...advanced];
 
-export function setAdvanced(on: boolean) {
-  advanced = on;
+export function setRule(rule: AdvancedRule, on: boolean) {
+  advanced = ruleList(on ? [...advanced, rule] : advanced.filter((r) => r !== rule));
 }
 
 /** Auto dialog: lines advance by themselves after `dialogSeconds`. */

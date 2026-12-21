@@ -29,7 +29,7 @@ Other commands:
 | `npm run build` | Typecheck and build to `dist/` |
 | `npm run build:single` | Build one self-contained `dist-single/index.html` you can open or share |
 | `npm run typecheck` | TypeScript check only |
-| `npm run sim` | Play 200 computer-vs-computer battles and print win rates (`npm run sim -- 1000` for more, `npm run sim -- 1 -v` for one game with a log, `npm run sim -- 200 shiloh` for another battle, add `--advanced` for the advanced rules) |
+| `npm run sim` | Play 200 computer-vs-computer battles and print win rates (`npm run sim -- 1000` for more, `npm run sim -- 1 -v` for one game with a log, `npm run sim -- 200 shiloh` for another battle, add `--advanced` for every advanced rule, or `--advanced=zoc,flanking` for some) |
 
 > **OneDrive note:** `node_modules/` holds thousands of small files. If this
 > folder syncs to OneDrive, consider excluding `node_modules` from sync
@@ -59,12 +59,17 @@ than usual (`HANDICAP`). The tutorial is not affected. The code is in `src/scena
 
 ## Advanced rules
 
-Optional, off by default. Turn on **Advanced rules** in the Options window before you start a
-battle or a campaign. A battle keeps the rules it started with, so the switch is locked during
-one. A campaign keeps the choice it was begun with until you start over.
+Optional, all off by default. In the Options window, click **Choose** beside **Advanced rules** to
+tick the ones you want before you start a battle or a campaign. A battle keeps the rules it
+started with, so the list is locked during one. A campaign keeps the rules it was begun with
+until you start over.
 
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away. You can't slip through a gap in the enemy line.
 - **Flanking:** each other friendly unit next to the target adds 10% to the damage, up to 30% for three. It works both ways: a unit that charges into a pocket takes more return fire. The attack forecast shows the bonus.
+
+To add a rule, give it an id, a name and a description in `ADVANCED_RULES` in
+`src/engine/rules.ts`, then check `hasRule(state, id)` where it changes the game. It appears
+in the list by itself.
 
 The battles were balanced without these rules, so some play very differently with them: Fort Donelson's breakout, for one, rarely succeeds. The tutorial is not affected. The code is in `src/engine/rules.ts` (`enemyZone` and `flankFactor`).
 
@@ -88,7 +93,8 @@ press **Space** to skip one. Who wins each exchange of fire is still up to the g
 
 ## Unit styles
 
-The title screen has a **Unit style** switch:
+In the Options window, click **Choose** beside **Unit style** to switch, with a preview of every
+kind of unit on both sides. It can be changed in the middle of a battle too:
 
 - **Modern** (default): illustrated figures (soldiers with kepis and muskets, a cavalryman with a raised saber, a bronze Napoleon gun with its crew). Union figures face west, Confederates east.
 - **Traditional:** classic wargame counters with NATO-style branch symbols (infantry ✕, cavalry slash, artillery dot).
@@ -136,12 +142,12 @@ a watched battle still follows the real movements, just without stopping to expl
 
 ## Dialog voices
 
-Choose how characters talk on the title screen, or press **V** during a battle:
+Choose how characters talk with **Dialog voices** in the Options window, or press **V** during a battle:
 
 - **Mumbling** (default): a short burst of made-up language, synthesized live. Each character has their own pitch, size, speed and gravel.
 - **Speech:** the browser's text-to-speech reads the real line. The voices depend on the player's browser and device. If there are none, characters mumble instead.
 
-Where the browser has no English voice, as in many Linux browsers, characters always mumble: the choice is hidden on the title screen, and **V** does nothing. It appears if the browser's voices load later, and a saved choice of speech comes back with them.
+Where the browser has no English voice, as in many Linux browsers, characters always mumble: the choice is left out of the Options window, and **V** does nothing. It appears if the browser's voices load later, and a saved choice of speech comes back with them.
 
 The **Sounds** button turns both off. The code is in `src/audio/sfx.ts` (`talk`) and `src/audio/speech.ts`.
 

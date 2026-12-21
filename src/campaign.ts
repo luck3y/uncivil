@@ -1,5 +1,6 @@
 // Campaign progress, remembered in the browser when storage is available.
 
+import { ruleList, type AdvancedRule } from './engine/rules';
 import type { Scenario, Side, UnitSpec, WinReason } from './engine/types';
 import { BATTLES } from './scenario/index';
 import { getHistorical } from './ui/settings';
@@ -23,7 +24,8 @@ export interface Campaign {
   /** Every battle is fought until one army is destroyed. */
   annihilation: boolean;
   /** Every battle uses zones of control and flanking. */
-  advanced: boolean;
+  /** The advanced rules every battle of the campaign uses. */
+  advanced: AdvancedRule[];
 }
 
 /** Campaign points for each battle. */
@@ -47,7 +49,7 @@ function load(c: (Partial<Campaign> & { won?: Record<string, boolean> }) | null)
   for (const [id, r] of Object.entries(c.results ?? {})) if (isSide(r?.winner)) results[id] = r;
   // older versions saved only whether the player won
   if (c.side && !c.results) for (const [id, won] of Object.entries(c.won ?? {})) results[id] = { winner: won ? c.side : other(c.side) };
-  return { side: c.side, results, annihilation: c.annihilation === true, advanced: c.advanced === true };
+  return { side: c.side, results, annihilation: c.annihilation === true, advanced: ruleList(c.advanced) };
 }
 
 function save() {
@@ -74,7 +76,7 @@ export function replaceCampaign(saved: unknown) {
   save();
 }
 
-export function startCampaign(side: Side | null, annihilation: boolean, advanced = false) {
+export function startCampaign(side: Side | null, annihilation: boolean, advanced: AdvancedRule[] = []) {
   campaign = { side, results: {}, annihilation, advanced };
   save();
 }

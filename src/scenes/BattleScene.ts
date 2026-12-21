@@ -13,6 +13,8 @@ import {
   endTurn,
   fireEvents,
   advancedRules,
+  ruleList,
+  type AdvancedRule,
   FLANK_BONUS,
   FLANK_MAX,
   flankers,
@@ -75,8 +77,8 @@ export interface BattleOptions {
   campaign?: boolean;
   /** Win only by destroying every enemy unit. */
   annihilation?: boolean;
-  /** Zones of control and flanking. */
-  advanced?: boolean;
+  /** The advanced rules in use. */
+  advanced?: AdvancedRule[];
   /** Carry on a battle from a save file. */
   restore?: SavedBattle;
 }
@@ -87,7 +89,8 @@ export interface SavedBattle {
   mode: PlayMode;
   campaign: boolean;
   annihilation: boolean;
-  advanced?: boolean;
+  /** A list of rules, or true for "zones of control and flanking" in older saves. */
+  advanced?: AdvancedRule[] | boolean;
   state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log'> & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses'] };
   notesSeen: string[];
 }
@@ -113,7 +116,7 @@ export class BattleScene extends Phaser.Scene {
   private battleId = BATTLES[0].id;
   private campaign = false;
   private annihilation = false;
-  private advanced = false;
+  private advanced: AdvancedRule[] = [];
   private state!: GameState;
   private controllers!: Record<Side, Controller>;
 
@@ -209,7 +212,7 @@ export class BattleScene extends Phaser.Scene {
     this.battleId = data.battle ?? BATTLES[0].id;
     this.campaign = data.campaign ?? false;
     this.annihilation = data.annihilation ?? false;
-    this.advanced = data.advanced ?? false;
+    this.advanced = ruleList(data.advanced);
     this.restore = data.restore ?? null;
     this.step = 0;
     this.hintText = null;
@@ -252,11 +255,11 @@ export class BattleScene extends Phaser.Scene {
       // a replay stops where the history does; the extra turns are for players
       scenario = { ...scenario, turnLimit: Math.min(scenario.turnLimit, scenario.history.times.length) };
     }
-    if (this.advanced && !scenario.tutorial) scenario = { ...scenario, advanced: true };
+    if (this.advanced.length && !scenario.tutorial) scenario = { ...scenario, advanced: this.advanced };
     const campaign = this.campaign ? getCampaign() : null;
     const edge = campaign && campaignEdge(campaign, scenario);
     this.state = createGame(scenario, Date.now(), edge ? [edge.unit] : []);
-    noteBattle(this.state, [this.playMode, this.campaign ? 'campaign' : '', this.annihilation ? 'annihilation' : '', this.advanced ? 'advanced' : '', getHistorical() ? 'historical' : ''].filter(Boolean).join(' '));
+    noteBattle(this.state, [this.playMode, this.campaign ? 'campaign' : '', this.annihilation ? 'annihilation' : '', this.advanced.length ? `advanced:${this.advanced.join(',')}` : '', getHistorical() ? 'historical' : ''].filter(Boolean).join(' '));
     if (this.restore) this.takeUp(this.restore);
     const m = this.playMode;
     this.controllers = {
@@ -1410,6 +1413,10 @@ export class BattleScene extends Phaser.Scene {
     music.play('battle');
     this.optionsOpen = addAudioControls(this, GAME_W - 134, 8, MAP_X + 10, MAP_Y + 8, () => {
       if (!this.repeatLine()) sfx.speak('Steady, men. Hold your fire!', this.voiceOf(this.state.scenario.characters.find((c) => c.side === 'confederate')!.id));
+    }, {
+      rules: () => (this.state.scenario.tutorial ? [] : (this.state.scenario.advanced ?? [])),
+      // the options can change the voices in the middle of a battle (update redraws the units for a new style)
+      refresh: () => this.voiceLabel?.setText(this.voiceLabelText()),
     });
   }
 
@@ -1895,6 +1902,8 @@ export class BattleScene extends Phaser.Scene {
   update(_time: number, delta: number) {
     if (this.leaving) return;
     this.historyNote?.setVisible(!getSkipNotes());
+    // the unit style changed in the options: redraw the units once nothing is moving or being said
+    if (this.styleShown !== getUnitStyle() && this.mode === 'idle' && !this.dialogResolve) this.rebuildUnits();
     if (!this.dialogResolve || !this.lineTimer) return;
     const skipping = (this.telling && this.skippingStory()) || (this.note !== null && getSkipNotes());
     if (skipping && !this.optionsOpen()) {

@@ -2,6 +2,8 @@
 // Nothing in src/engine depends on Phaser, so the rules can run headless
 // (see scripts/simulate.ts) as well as in the browser.
 
+import type { AdvancedRule } from './rules';
+
 export type Side = 'union' | 'confederate';
 
 export const otherSide = (s: Side): Side => (s === 'union' ? 'confederate' : 'union');
@@ -195,8 +197,8 @@ export interface Scenario {
   routThreshold: Record<Side, number>;
   /** Set when the only way to win is to destroy every enemy unit. After turn `ordersEnd`, computer units stop guarding places and all attack. */
   annihilation?: { ordersEnd: number };
-  /** Advanced rules: zones of control and flanking (see rules.ts). Never in the tutorial. */
-  advanced?: boolean;
+  /** The advanced rules in use (ADVANCED_RULES in rules.ts). Never in the tutorial. */
+  advanced?: AdvancedRule[];
   /** What the water is called here, e.g. { river: 'Owl Creek' }. */
   terrainNames?: Partial<Record<Terrain, string>>;
   /** Snow on the ground. */
