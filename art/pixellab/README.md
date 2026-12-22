@@ -128,7 +128,8 @@ Daniel Tyler, Webster, W. H. L. Wallace; Wilder, Wood, Prentiss, Wadsworth; Pear
 Stephen Elliott, Weisiger; and the second row once more in another version, not used. They are 64x77, larger than the others.
 `portraits-17-sheet.png` has the people of New Orleans and Port Hudson, from [portraits-17-prompts.md](portraits-17-prompts.md): Bailey, Boggs, Bell, Warley; Huger, Kennon, Dwight, Cailloux;
 Grover, Augur, T. W. Sherman, Dow; Grierson, I. G. W. Steedman, Beall, Miles. Huger came in Union blue; the game's copy has him in gray.
-[portraits-18-prompts.md](portraits-18-prompts.md) asks for the people of Island No. 10, the two surgeons, and seven for later battles. That sheet has not been made yet.
+`portraits-18-sheet.png` has the people of Island No. 10, the two surgeons, and seven for later battles, from [portraits-18-prompts.md](portraits-18-prompts.md): Bissell, Paine, Schuyler Hamilton, Letterman;
+Mackall, Hollins, Walker, Gantt; McGuire, McCown, Benjamin Huger, Maury; Isaac Stevens, Casey, Palmer, Oglesby.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the

@@ -228,3 +228,5 @@ for r, top in enumerate(ROWS):
         cell = cell.crop(cell.getchannel('A').getbbox())
         out.paste(cell, (c * W + (W - cell.width) // 2, r * H + (H - cell.height) // 2))
 out.save(OUT / 'newspapers.png', optimize=True)
+
+save(load(18), 18)

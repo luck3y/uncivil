@@ -286,6 +286,13 @@ const WAITING: [id: string, name: string, side: Side, page: string, years: strin
   ['ord', 'Edward O. C. Ord', 'union', 'Edward_Ord', '1818–1883', 'Commanded the Army of the James in 1865, and helped cut off Lee at Appomattox.'],
   ['ericsson', 'John Ericsson', 'union', 'John_Ericsson', '1803–1889', 'The Swedish-born inventor who designed the Monitor.'],
   ['vandorn', 'Earl Van Dorn', 'confederate', 'Earl_Van_Dorn', '1820–1863', 'Led the Confederate armies at Pea Ridge and Corinth in 1862.'],
+  ['isstevens', 'Isaac I. Stevens', 'union', 'Isaac_Stevens', '1818–1862', 'First governor of Washington Territory, and first in his class at West Point. Killed at Chantilly, carrying the flag of his old regiment.'],
+  ['casey', 'Silas Casey', 'union', 'Silas_Casey', '1807–1882', "His division was overrun at Seven Pines, and he was blamed for it. That summer the army published his book on infantry tactics, which both sides used."],
+  ['jmpalmer', 'John M. Palmer', 'union', 'John_M._Palmer_(politician)', '1817–1900', 'Led a division at Island No. 10 and after. Later governor of Illinois, and in 1896 he ran for president.'],
+  ['oglesby', 'Richard J. Oglesby', 'union', 'Richard_J._Oglesby', '1824–1899', '"Uncle Dick" to his men. Badly wounded at Corinth, and later governor of Illinois three times.'],
+  ['mccown', 'John P. McCown', 'confederate', 'John_P._McCown', '1815–1879', "Held New Madrid in 1862, and led a division at Stones River. Before the war he collected birds on the Rio Grande, and one of them was named after him."],
+  ['bhuger', 'Benjamin Huger', 'confederate', 'Benjamin_Huger_(general)', '1805–1877', 'Had to give up Norfolk and its navy yard in 1862. Longstreet blamed him for the delays at Seven Pines.'],
+  ['dhmaury', 'Dabney H. Maury', 'confederate', 'Dabney_H._Maury', '1822–1900', 'Led a division at Corinth, and later defended Mobile.'],
   ['gwsmith', 'Gustavus W. Smith', 'confederate', 'Gustavus_Woodson_Smith', '1821–1896', 'Commanded the army for a day at Seven Pines, between the wounding of Johnston and the arrival of Lee.'],
 ];
 

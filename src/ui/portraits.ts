@@ -414,6 +414,17 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'grierson', 'igwsteedman', 'beall', 'wrmiles',
     ],
   },
+  // the last seven are for battles that may come later
+  {
+    key: 'portraits-18',
+    url: new URL('../assets/portraits/portraits-18.png', import.meta.url).href,
+    who: [
+      'jwbissell', 'eapaine', 'schamilton', 'letterman',
+      'mackall', 'hollins', 'lmwalker', 'gantt',
+      'hmcguire', 'mccown', 'bhuger', 'dhmaury',
+      'isstevens', 'casey', 'jmpalmer', 'oglesby',
+    ],
+  },
   // these two are only in the gallery so far
   {
     key: 'portraits-politicians',

@@ -59,7 +59,7 @@ No blood.
 
 ## The two surgeons
 
-Two portraits. They are in the prompt for the next sheet, [portraits-18-prompts.md](portraits-18-prompts.md).
+Done: they are in `portraits-18-sheet.png`, from [portraits-18-prompts.md](portraits-18-prompts.md).
 
 - **Jonathan Letterman** (`letterman`): Union surgeon, about 37, gaunt face, wavy dark hair, dark goatee and
   drooping moustache, tired and calm, dark navy frock coat with gold shoulder straps.

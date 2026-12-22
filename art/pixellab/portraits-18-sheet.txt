@@ -1,0 +1,22 @@
+Portraits 18: Island No. 10, the surgeons, and later battles
+===========================================================
+
+Made with PixelLab by Ken. The prompts are in portraits-18-prompts.md. The looks were not checked against photographs.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background.
+
+  1,1  Josiah W. Bissell (id: jwbissell)
+  2,1  Eleazer A. Paine (id: eapaine)
+  3,1  Schuyler Hamilton (id: schamilton)
+  4,1  Jonathan Letterman, surgeon (id: letterman)
+  1,2  William W. Mackall, Confederate (id: mackall)
+  2,2  George N. Hollins, navy, Confederate (id: hollins)
+  3,2  Lucius M. Walker, Confederate (id: lmwalker)
+  4,2  Edward W. Gantt, Confederate (id: gantt)
+  1,3  Hunter McGuire, surgeon, Confederate (id: hmcguire)
+  2,3  John P. McCown, Confederate (id: mccown)
+  3,3  Benjamin Huger, Confederate (id: bhuger)
+  4,3  Dabney H. Maury, Confederate (id: dhmaury)
+  1,4  Isaac I. Stevens (id: isstevens)
+  2,4  Silas Casey (id: casey)
+  3,4  John M. Palmer (id: jmpalmer)
+  4,4  Richard J. Oglesby (id: oglesby)
