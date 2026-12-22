@@ -53,7 +53,7 @@ export class GalleryScene extends Phaser.Scene {
     this.tab = 'union';
     this.row = 0;
     this.people = everyone();
-    // the crab, once Get crabby has been pressed
+    // the crab, once Get crabby has been pressed in this session
     if (crabSeen())
       this.people.push({
         character: { id: CRAB_SPEAKER, name: 'The Giant Enemy Crab', title: 'Hostile to all', side: 'neutral', face: CRAB_FACE },

@@ -191,7 +191,7 @@ After that the flames, and everyone on fire, burn for 8 each time another unit m
 Water doesn't burn, and the computer's units keep out of the flames. Every move or two its eyes fire
 lasers, raking a straight line up to 5 tiles long for 80 to every unit on it. Click a crab to keep its
 details in the side panel: its regiment, commander and corps (all made up), its strength, its attacks
-and how soon each is ready. Once Get crabby has been pressed, the crab joins the People in the Gallery. While it lives, the armies cannot fire on each other and must fight it. Objectives cannot be
+and how soon each is ready. Once Get crabby has been pressed, the crab joins the People in the Gallery until the game is closed or reloaded. While it lives, the armies cannot fire on each other and must fight it. Objectives cannot be
 taken, nobody can win, and the turn limit waits: every turn the crab lives is added to it. When it
 dies, the battle carries on where it stopped, and its losses don't count toward breaking either army.
 Press the button again for another crab, up to three at once; when one dies, you can call another. The

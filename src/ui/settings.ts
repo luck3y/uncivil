@@ -72,25 +72,16 @@ export function setBalanceTest(on: boolean) {
  */
 const crabbyWatchers = new Set<() => void>();
 
-const CRAB_SEEN_KEY = 'uncivil.crabSeen';
+/** Only for this session: not kept in the browser, nor in a save file. */
+let crabCalled = false;
 
 export function getCrabby() {
-  try {
-    localStorage.setItem(CRAB_SEEN_KEY, '1'); // the crab is in the Gallery from now on
-  } catch {
-    // private browsing: it just isn't remembered
-  }
+  crabCalled = true; // the crab is in the Gallery until the game is closed or reloaded
   for (const f of crabbyWatchers) f();
 }
 
-/** Whether Get crabby has ever been pressed, on the title screen or in a battle. */
-export function crabSeen(): boolean {
-  try {
-    return localStorage.getItem(CRAB_SEEN_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
+/** Whether Get crabby has been pressed in this session, on the title screen or in a battle. */
+export const crabSeen = (): boolean => crabCalled;
 
 const despawnWatchers = new Set<() => void>();
 
