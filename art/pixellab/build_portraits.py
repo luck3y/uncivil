@@ -67,7 +67,23 @@ for y in range(3 * CELL, 3 * CELL + 50):
 save(fourth, 4)
 
 save(load(5), 5)
-save(load(6), 6)
+sixth = load(6)
+# Birney came out in black and white, like a photograph: give him the skin of the others, and dark brown hair
+LIVING = {
+    0xE4E2E1: 0xF8C69C, 0xC3C1C1: 0xE0A07C, 0xA9A5A4: 0xC98A68, 0x7C7C80: 0x8E5D47,
+    0x53555F: 0x5A4638, 0x343A47: 0x40302A, 0x22242F: 0x2A1E1A, 0x474A45: 0x4A382E, 0x383934: 0x3A2B24,
+    0x1D3253: 0x40302A, 0x21324C: 0x40302A, 0x253D62: 0x5A4638, 0x1E2A42: 0x2A1E1A, 0x152441: 0x2A1E1A, 0x111934: 0x2A1E1A, 0x0D1428: 0x1C1412, 0x01020C: 0x0B0201,
+}
+BEARD = {0x7C7C80, 0x53555F, 0x343A47, 0x22242F, 0x474A45, 0x383934}  # below the mouth only this: the white collar and navy coat stay
+for y in range(50):
+    for x in range(2 * CELL, 3 * CELL):
+        r, g, b, a = sixth.getpixel((x, y))
+        new = LIVING.get(r << 16 | g << 8 | b)
+        if new and a and (y < 43 or (y < 49 and (r << 16 | g << 8 | b) in BEARD)):
+            sixth.putpixel((x, y), (new >> 16, new >> 8 & 255, new & 255, a))
+for x, y in ((2 * CELL + 32, 36), (2 * CELL + 35, 40)):  # white flecks by the nose and on the lip
+    sixth.putpixel((x, y), (0xF8, 0xC6, 0x9C, 255))
+save(sixth, 6)
 save(load(7), 7)
 save(load(8), 8)
 
