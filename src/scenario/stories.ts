@@ -12,6 +12,9 @@ export interface Story {
 }
 
 export const STORIES: Record<string, Story> = {
+  albertlea: {
+    note: "An army engineer who explored the Iowa country before the war; the town of Albert Lea, Minnesota, is named for him. At Galveston he went aboard the captured Harriet Lane and found his son, one of her officers, dying.",
+  },
   ayres: {
     note: 'He began the war as an artillery captain. At Gettysburg he led the regulars into the Wheatfield, where nearly half of them fell.',
   },
@@ -60,6 +63,12 @@ export const STORIES: Record<string, Story> = {
   kershaw: {
     note: 'At Fredericksburg he let Sergeant Richard Kirkland of his brigade carry water to the wounded Union men lying in front of the wall.',
   },
+  leonsmith: {
+    note: "A steamboat captain who was never commissioned by either navy. Magruder gave him a week to make warships out of two river packets and some cotton bales. He died in Alaska in 1869.",
+  },
+  magruder: {
+    note: "Called Prince John for his manners and his uniforms. In 1862 he held off McClellan at Yorktown for a month by marching the same few men past the Union lines again and again, until they looked like an army.",
+  },
   merritt: {
     note: 'Just before Gettysburg he was made a general straight from captain, on the same day as Custer. In 1898 he led the first American army to the Philippines.',
   },
@@ -104,6 +113,9 @@ export const STORIES: Record<string, Story> = {
   },
   vancleve: {
     note: 'One of the oldest Union generals in the field. He was wounded on the first day at Stones River and kept command.',
+  },
+  wainwright: {
+    note: "Killed on the deck of the Harriet Lane. His grandson, also Jonathan M. Wainwright, was the American general who surrendered Corregidor in 1942.",
   },
   whiting: {
     note: 'He finished first in his class at West Point with the highest marks of anyone until then. He was mortally wounded defending Fort Fisher.',

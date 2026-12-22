@@ -251,6 +251,7 @@ const WEST = new Set([
   'shiloh-1862',
   'perryville-1862',
   'stones-river-1862',
+  'galveston-1863',
   'champion-hill-1863',
   'chickamauga-1863',
   'chattanooga-1863',

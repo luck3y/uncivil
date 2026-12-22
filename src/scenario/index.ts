@@ -18,6 +18,7 @@ import { FORT_DONELSON } from './fortdonelson';
 import { FRANKLIN } from './franklin';
 import { FREDERICKSBURG } from './fredericksburg';
 import { GAINES_MILL } from './gainesmill';
+import { GALVESTON } from './galveston';
 import { GETTYSBURG } from './gettysburg';
 import { NASHVILLE } from './nashville';
 import { PERRYVILLE } from './perryville';
@@ -32,7 +33,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, CHANCELLORSVILLE, CHAMPION_HILL, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -103,6 +104,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "Two weeks after Fredericksburg, Lincoln needs some good news before New Year's Day, when the slaves of the South are to be free. The only army that can still bring it is in Tennessee. It has a new general, William Rosecrans, whom the men call Old Rosy. He has marched out of Nashville in the rain, and has found Braxton Bragg at Murfreesboro.",
     confederate:
       "Two weeks after Fredericksburg, the Confederacy is winning in the East. In Tennessee, Braxton Bragg's army has spent Christmas at Murfreesboro, with dances and a general's wedding. Now William Rosecrans is coming from Nashville with more men than you have. Bragg does not want to wait for him.",
+  },
+  [GALVESTON.id]: {
+    union:
+      "The navy took Galveston in October without firing a shot, and has kept it since with six gunboats in the harbor and, since Christmas Eve, three companies of the 42nd Massachusetts camped on a wharf. Texas has a new general, John Magruder, who likes a show. He has been seen looking at the railroad bridge.",
+    confederate:
+      "Texas's chief port has been in Yankee hands since October, and Texas has a new general who will not stand for it. John Magruder means to take Galveston back on New Year's Day, with his army over the railroad bridge in the dark and two steamboats armored with cotton bales coming down the bay.",
   },
   [CHANCELLORSVILLE.id]: {
     union:

@@ -87,6 +87,12 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 12653, killed: 1284, wounded: 9600, missing: 1769 }, confederate: { total: 5377, killed: 608, wounded: 4116, missing: 653 } },
     note: WIKI,
   },
+  'galveston-1863': {
+    // the sources give no numbers for either army: these are rough, for turning the game's losses into men
+    strength: { union: side('six gunboats, and three companies ashore', 1000), confederate: side('unknown, with two cottonclads', 3000) },
+    losses: { union: { total: 420, missing: 420 }, confederate: { total: 143, killed: 26, wounded: 117 } },
+    note: "The Union also lost the Harriet Lane, captured, and the Westfield, blown up. The Union losses given are the men captured. From the battle's Wikipedia article.",
+  },
   'stones-river-1862': {
     strength: { union: side('43,400', 43400), confederate: side('35,000', 35000) },
     losses: { union: { total: 13906, killed: 1677, wounded: 7543, missing: 4686 }, confederate: { total: 11739, killed: 1294, wounded: 7945, missing: 2500 } },

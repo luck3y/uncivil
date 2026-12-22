@@ -332,6 +332,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'perryville-1862': ['skirmish', 'gun', 'officer'],
   'fredericksburg-1862': ['charge', 'gun', 'infantry'],
   'stones-river-1862': ['gun', 'camp', 'charge'],
+  'galveston-1863': ['ironclad', 'gun', 'charge'],
   'chancellorsville-1863': ['officer', 'infantry', 'cavalry'],
   'champion-hill-1863': ['charge', 'ironclad', 'general'],
   'brandy-station-1863': ['cavalry', 'horsemen', 'charge'],

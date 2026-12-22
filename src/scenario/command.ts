@@ -292,6 +292,13 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 5, y: 6 } }),
   ],
 
+  'galveston-1863': [
+    army('West Gulf Blockading Squadron, at Galveston', 'Renshaw', 'u_westfield u_harrietlane u_owasco u_clifton u_42mass', [], { at: ['u_westfield'] }),
+    army('District of Texas', 'Magruder', 'c_cook c_texans1 c_texans2 c_strand c_wharves', [
+      div('Cottonclads', 'Leon Smith', 'c_bayoucity c_neptune'),
+    ], { at: { x: 9, y: 5 } }),
+  ],
+
   'stones-river-1862': [
     army('XIV Corps', 'Rosecrans', 'u_morton', [
       corps('Right Wing', 'A. McCook', 'u_zahm', [

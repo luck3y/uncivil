@@ -325,6 +325,30 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'fredericksburg-confederate', caption: 'General James Longstreet. Photograph, 1862.' },
     },
   },
+  'galveston-1863': {
+    place: 'Galveston, Texas',
+    wikipedia: wiki('Battle_of_Galveston'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'GALVESTON HELD!',
+        deck: 'Rebels with ladders beaten off a wharf at dawn.',
+        text: "General Magruder brought his army over the railroad bridge in the night and fell on Galveston at four in the morning, with guns in the streets and two steamboats armored in cotton bales. The gunboats answered, and the three companies of the 42nd Massachusetts held their wharf.\n\nThe rebels' scaling ladders, we are told, were too short. Cotton, it turns out, is a poor sort of armor when there is a gunboat on the other side of it.",
+      },
+      confederate: {
+        headline: 'GALVESTON IS OURS!',
+        deck: 'A Yankee gunboat taken by Texans on a cotton steamer.',
+        text: "Happy New Year! General Magruder has given Texas her port back. His guns opened on the Yankee fleet at four in the morning, and Leon Smith's cottonclads came down the bay and boarded the gunboat Harriet Lane. The Yankee commodore blew up his own flagship rather than give her up.\n\nThe blockade is broken. Captain Smith, who was never commissioned by anybody, is the toast of Houston.",
+      },
+    },
+    history: {
+      headline: 'CAPTURED BY COTTON',
+      deck: 'Galveston retaken, and a gunboat with it.',
+      text: "The assault on Kuhn's Wharf failed, but out in the channel the Bayou City rammed and boarded the Harriet Lane. Her captain was killed, and a Confederate major found his own son dying on her deck. The Westfield was blown up, and her commander with her when the charge went off too soon.\n\nThe 42nd Massachusetts surrendered and the rest of the squadron sailed away. Galveston stayed Confederate until the end of the war.",
+      losses: 'Union: about 420 captured, one gunboat taken and one blown up. Confederate: 26 killed and 117 wounded.',
+    },
+    pictures: {},
+  },
   'stones-river-1862': {
     place: 'Murfreesboro, Tennessee',
     wikipedia: wiki('Battle_of_Stones_River'),
