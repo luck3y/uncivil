@@ -438,7 +438,6 @@ export const CRAB_LINES = [
   'Is that a saber? How adorable. I have two, and they are part of me.',
   'Your mules have deserted. Smart mules.',
   'March faster. It makes the chase more fun.',
-  'I have outlived the dinosaurs. I will outlive your regiment by about four minutes.',
   'Do your officers know you are this crunchy?',
   'Somewhere, a fiddler is writing a sad song about this.',
   'I was here before the river. I was here before the hill. I will be here after your monument.',
