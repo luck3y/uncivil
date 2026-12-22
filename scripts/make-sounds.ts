@@ -26,7 +26,7 @@ interface Sound {
 
 const SOUNDS: Record<string, Sound> = {
   march: { text: 'Loud, close-up boots of a squad of soldiers marching in step on packed dirt and gravel. Crisp, heavy, perfectly even footsteps, two per second, left, right, left, right. Clean recording, no background noise, no wind, no rattling, no music, no voices.', dur: 4, loop: true },
-  gallop: { text: `A troop of cavalry horses galloping on grass, close, steady. ${FIELD}`, dur: 4, loop: true },
+  gallop: { text: 'A troop of horses at full gallop on turf, low rumbling thunder of hooves, deep and muffled. Dry close-up recording, no echo, no reverb, no room sound, no music, no voices.', dur: 4, loop: true },
   wheels: { text: `A horse-drawn cannon rolling over rough ground, iron-tired wooden wheels rumbling and rattling, horses trotting. ${FIELD}`, dur: 4, loop: true },
   steamer: { text: 'A small steam paddle gunboat under way, slow engine beat, paddlewheel churning water, close. No music, no voices, no horn.', dur: 4, loop: true },
   splash: { text: 'Soldiers stepping into a shallow creek, one short splash of water. No voices.', dur: 1 },

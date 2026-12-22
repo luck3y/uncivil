@@ -96,7 +96,7 @@ export class SfxSynth {
     for (const s of splashes) this.splash(at + s);
     const foot = type === 'infantry' || type === 'sharpshooter' || type === 'engineer' || type === 'signal' || type === 'civilian';
     const boat = type === 'ironclad' || type === 'gunboat';
-    const [name, vol] = foot ? ['march', 0.35] as const : type === 'cavalry' ? ['gallop', 0.45] as const : boat ? ['steamer', 0.22] as const : ['wheels', 0.32] as const;
+    const [name, vol] = foot ? ['march', 0.35] as const : type === 'cavalry' ? ['gallop', 0.95] as const : boat ? ['steamer', 0.22] as const : ['wheels', 0.32] as const;
     if (this.clips?.move(name, at, vol, this.out, dur)) return;
     if (type === 'infantry' || type === 'sharpshooter' || type === 'engineer' || type === 'signal') {
       const n = Math.max(3, Math.round(dur / 0.13));
