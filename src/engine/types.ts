@@ -4,6 +4,7 @@
 
 import type { Crab } from './crab';
 import type { AdvancedRule } from './rules';
+import type { WorkKind } from './works';
 
 export type Side = 'union' | 'confederate';
 
@@ -254,8 +255,9 @@ export interface TutorialStep {
   /**
    * End the turn; click the enemy unit `look` to see how far it can go; or have `unit` go to `to` and then attack
    * `target`, capture, or wait. With `march`, the player clicks that far tile instead and gives marching orders.
+   * With `work`, an engineer does that work on the tile `at`.
    */
-  task: { endTurn: true } | { look: string } | { unit: string; to: Point; target?: string; capture?: boolean; march?: Point };
+  task: { endTurn: true } | { look: string } | { unit: string; to: Point; target?: string; capture?: boolean; march?: Point; work?: WorkKind; at?: Point };
 }
 
 export interface Tutorial {

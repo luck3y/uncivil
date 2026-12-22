@@ -4,13 +4,15 @@
 // into an army. On November 20, 1861 he reviewed about 65,000 of them at Bailey's
 // Cross Roads, with President Lincoln watching. The regiments and officers here
 // were all in the army around Washington that autumn, but this mock battle is
-// invented for the lesson, and the game says so. Regiments that play the enemy
+// invented for the lesson, and the game says so. The Potomac, really a few miles
+// east, is drawn along the right edge so that the gunboats have water. Regiments that play the enemy
 // show in grey, so that they are easy to tell apart. The map is drawn loosely.
 //
 // Main sources: the National Park Service and Wikipedia articles on the Army of
-// the Potomac in 1861, Berdan's Sharpshooters and the horse artillery brigade.
+// the Potomac in 1861, Berdan's Sharpshooters, the horse artillery brigade, the
+// 50th New York Engineers, Albert Myer's Signal Corps and the Potomac Flotilla.
 //
-// Map legend:  .=fields  ==road  f=woods  h=hill  ~=creek  F=ford  B=bridge  o=farmhouse  t=village  *=objective
+// Map legend:  .=fields  ==road  f=woods  h=hill  ~=creek  w=the Potomac  F=ford  B=bridge  o=farmhouse  t=village  *=objective
 
 import type { Scenario } from '../engine/types';
 
@@ -23,6 +25,9 @@ const CAVALRY = 'u_5cav';
 const TIDBALL = 'u_tidball';
 const WAGONS = 'u_wagons';
 const VISITORS = 'u_visitors';
+const ENGINEERS = 'u_50ny';
+const SIGNAL = 'u_myer';
+const FLOTILLA = 'u_flotilla';
 const GUARD = 'c_guard';
 const SECOND = 'c_second';
 const BATTERY = 'c_battery';
@@ -35,25 +40,25 @@ export const CAMP: Scenario = {
   title: 'Camp of Instruction',
   date: 'November 1861',
   blurb: "Learn to play in a mock battle at Bailey's Cross Roads, where McClellan drilled the new Army of the Potomac.",
-  terrainNames: { river: 'Holmes Run' },
+  terrainNames: { river: 'Holmes Run', water: 'Potomac River' },
   width: 22,
   height: 15,
   map: [
-    '.....~......=.......ff',
-    '.....~..h...=........f',
-    '.....F..hh..=...hh....',
-    '...f.~......=...hh....',
-    '...f.~......=.ff......',
-    '.o...~......=..f......',
-    '.....~...h..t.....o...',
-    '=====B=====t*t========',
-    '.....~...o..t.........',
-    '.....~......=.....ff..',
-    '.....~...fff=.....f...',
-    '.....~......=.........',
-    '.....F......=.........',
-    'f....~......=......ff.',
-    '.....~......=.........',
+    '.....~......=.......ww',
+    '.....~..h...=.......ww',
+    '.....F..hh..=...hh..ww',
+    '...f.~......=...hh..ww',
+    '...f.~......=.ff....ww',
+    '.o...~....h.=..f....ww',
+    '.....~...h..t.....o.ww',
+    '=====B=====t*t======ww',
+    '.....~...o..t.......ww',
+    '.....~......=.....f.ww',
+    '.....~...fff=.....f.ww',
+    '.....~......=.......ww',
+    '.....F......=.......ww',
+    'f....~......=......fww',
+    '.....~......=.......ww',
   ],
   labels: [
     { text: "Bailey's Cross Roads", aka: ['the crossroads'], x: 12, y: 5.6, area: [[11, 6, 13, 8, 't*']] },
@@ -62,6 +67,7 @@ export const CAMP: Scenario = {
     { text: 'Reviewing ground', x: 2, y: 10.5, area: [[0, 8, 4, 14, '.']] },
     { text: 'Leesburg Pike', x: 18, y: 6.6 },
     { text: 'Columbia Pike', x: 12, y: 12.6 },
+    { text: 'Potomac River', aka: ['the Potomac', 'the river'], x: 20.5, y: 10.6, area: [[20, 0, 21, 14, 'w']] },
   ],
   firstSide: 'union',
   turnLimit: 8,
@@ -78,6 +84,9 @@ export const CAMP: Scenario = {
     { id: CAVALRY, side: 'union', type: 'cavalry', name: '5th U.S. Cavalry', leader: 'Regular cavalry', x: 6, y: 10 },
     { id: WAGONS, side: 'union', type: 'wagon', name: 'Supply Train', leader: "Quartermaster's Department", x: 3, y: 10 },
     { id: VISITORS, side: 'union', type: 'civilian', name: 'Visitors from Washington', leader: 'Come to watch the drill', x: 2, y: 12 },
+    { id: ENGINEERS, side: 'union', type: 'engineer', name: '50th New York Engineers', leader: 'Col. Charles B. Stuart', x: 4, y: 9 },
+    { id: SIGNAL, side: 'union', type: 'signal', name: 'Signal Camp of Instruction', leader: 'Maj. Albert J. Myer', x: 9, y: 4 },
+    { id: FLOTILLA, side: 'union', type: 'gunboat', name: 'Potomac Flotilla', leader: 'Cmdr. Thomas Craven', x: 21, y: 13 },
     { id: GUARD, side: 'confederate', type: 'infantry', name: 'Opposing Force: Village Guard', leader: 'Playing the enemy for the day', x: 12, y: 7, hp: 40 },
     { id: SECOND, side: 'confederate', type: 'infantry', name: 'Opposing Force: Second Line', leader: 'Playing the enemy for the day', x: 14, y: 8, hp: 70 },
     { id: BATTERY, side: 'confederate', type: 'artillery', name: 'Opposing Force: Hill Battery', leader: 'Playing the enemy for the day', x: 16, y: 3, hp: 60 },
@@ -94,6 +103,7 @@ export const CAMP: Scenario = {
     { id: 'berdan', name: 'Hiram Berdan', title: 'Col., 1st U.S. Sharpshooters', side: 'union', units: [BERDAN] },
     { id: 'griffin', name: 'Charles Griffin', title: 'Capt., Battery D, 5th U.S. Artillery', side: 'union', units: [GRIFFIN] },
     { id: 'reynolds', name: 'John F. Reynolds', title: 'Brig. Gen., 1st Brigade, Pennsylvania Reserves', side: 'union', units: [RESERVES] },
+    { id: 'myer', name: 'Albert J. Myer', title: 'Maj., Signal Officer of the Army', side: 'union', units: [SIGNAL] },
     { id: 'narrator', name: 'November 1861', title: '', side: 'neutral' },
   ],
 
@@ -157,6 +167,30 @@ export const CAMP: Scenario = {
         ],
         hint: "Click the 1st Pennsylvania Reserves, then the gold tile on Upton's Hill. Choose March.",
         task: { unit: RESERVES, to: { x: 4, y: 2 }, march: { x: 8, y: 2 } },
+      },
+      {
+        lines: [
+          { speaker: 'mcclellan', text: 'The New York Engineers will bridge Holmes Run, so the rear need not wait on the fords.' },
+          { speaker: 'narrator', text: 'Engineers carry few rifles. An engineer that has not moved can lay a bridge over a creek next to it, burn a bridge, or dig earthworks: three stars of cover, for itself or a friend beside it.' },
+        ],
+        hint: 'Click the 50th New York Engineers, then click them again to stay put. Choose Lay bridge, then click the gold creek tile.',
+        task: { unit: ENGINEERS, to: { x: 4, y: 9 }, work: 'bridge', at: { x: 5, y: 9 } },
+      },
+      {
+        lines: [
+          { speaker: 'myer', text: 'Give my flagmen that rise, General, and Captain Griffin will know where every shot falls.', to: 'mcclellan' },
+          { speaker: 'narrator', text: 'The Signal Corps cannot fight. On a hill, it watches 4 tiles around, and your guns hit anything there 15% harder. Keep it out of reach: it is easily lost.' },
+        ],
+        hint: 'Move the Signal Camp of Instruction onto the gold hill tile. Then choose Wait.',
+        task: { unit: SIGNAL, to: { x: 10, y: 5 } },
+      },
+      {
+        lines: [
+          { speaker: 'narrator', text: 'Commander Craven has brought a gunboat of the Potomac Flotilla up the river to watch.' },
+          { speaker: 'narrator', text: 'Gunboats and ironclads keep to deep water. They move and fire in the same turn, from 1 to 3 tiles. Ironclads shrug off rifle fire; wooden gunboats are faster, and far easier to hurt.' },
+        ],
+        hint: 'Move the Potomac Flotilla up the river to the gold tile. Then choose Wait.',
+        task: { unit: FLOTILLA, to: { x: 20, y: 9 } },
       },
       {
         lines: [

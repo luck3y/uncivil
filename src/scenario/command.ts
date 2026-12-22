@@ -43,8 +43,9 @@ const div = (name: string, leader: string, units: string, extra: Extra = {}) => 
 
 export const COMMANDS: Record<string, Command[]> = {
   'camp-1861': [
-    army('Army of the Potomac', 'McClellan', 'u_berdan u_griffin u_5cav u_tidball u_wagons u_visitors', [
+    army('Army of the Potomac', 'McClellan', 'u_berdan u_griffin u_5cav u_tidball u_wagons u_visitors u_50ny u_flotilla', [
       div("Hancock's Brigade", 'Hancock', 'u_6maine u_5wis'),
+      make(1)('Signal Corps', 'Myer', 'u_myer'),
       div('1st Brigade, Pennsylvania Reserves', 'Reynolds', 'u_reserves'),
     ], { at: { x: 3, y: 7 } }),
     army('Opposing force', 'the umpires', 'c_guard c_second c_battery c_raiders', [], { at: 'away' }),

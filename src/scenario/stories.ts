@@ -66,6 +66,9 @@ export const STORIES: Record<string, Story> = {
   mitchell: {
     note: 'He was badly wounded at Wilson\'s Creek. After the war he was governor of New Mexico Territory.',
   },
+  myer: {
+    note: 'An army surgeon who wrote his medical thesis on a sign language for the deaf, and turned it into wigwag, the flag code both armies used. He founded the Signal Corps, and after the war the first national weather service.',
+  },
   pleasonton: {
     note: 'He led the Union horsemen at Brandy Station, the biggest cavalry battle of the war.',
   },

@@ -651,7 +651,7 @@ export class BattleScene extends Phaser.Scene {
     if (look) return outline(tileX(look.x), tileY(look.y), TILE, TILE);
     const task = this.unitTask;
     if (!task) return outline(PANEL_X + 14, GAME_H - 70, PANEL_W - 146, 46);
-    const at = this.mode === 'targeting' ? getUnit(this.state, task.target ?? '') : this.mode === 'selected' ? task.march ?? task.to : getUnit(this.state, task.unit);
+    const at = this.mode === 'targeting' ? (task.at ?? getUnit(this.state, task.target ?? '')) : this.mode === 'selected' ? task.march ?? task.to : getUnit(this.state, task.unit);
     if (at) outline(tileX(at.x), tileY(at.y), TILE, TILE);
   }
 
@@ -1136,6 +1136,8 @@ export class BattleScene extends Phaser.Scene {
         if (this.working && this.selected && this.dest) {
           const at = this.working.tiles.find((p) => p.x === t.x && p.y === t.y);
           if (!at) return this.cancel();
+          const task = this.unitTask;
+          if (task?.at && (task.at.x !== at.x || task.at.y !== at.y)) return this.nudge(task.at);
           return this.finishHumanAction({ unitId: this.selected.id, to: this.dest, then: 'work', work: this.working.kind, at });
         }
         const target = this.targets.find((u) => u.x === t.x && u.y === t.y);
@@ -1237,8 +1239,9 @@ export class BattleScene extends Phaser.Scene {
         help: "Start taking this objective. Each turn here takes the unit's strength from 20 capture points. Moving off resets the count.",
       });
     }
-    if (!task) {
+    if (!task || task.work) {
       for (const o of workOptions(this.state, probe, d)) {
+        if (task && o.kind !== task.work) continue;
         items.push({
           label: WORK_LABEL[o.kind],
           // one place it can be done is done at once; more, and the player picks
@@ -1247,7 +1250,7 @@ export class BattleScene extends Phaser.Scene {
         });
       }
     }
-    if (!task?.target && !task?.capture) {
+    if (!task?.target && !task?.capture && !task?.work) {
       items.push(
         this.pendingMarch
           ? {
