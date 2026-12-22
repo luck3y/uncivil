@@ -695,7 +695,7 @@ function atNightfall(state: GameState): { winner: Side; detail: string } {
 /** Whether a unit standing where it is leaves the map now. */
 export function leavesMap(state: GameState, u: Unit): boolean {
   const e = state.scenario.exit;
-  return !!e && u.side === e.side && u.x === e.x && (!e.civilians || inCare(u));
+  return !!e && u.side === e.side && u.x === e.x && (!e.rows || (u.y >= e.rows[0] && u.y <= e.rows[1])) && (!e.civilians || inCare(u));
 }
 
 /** Takes a unit off the map by the way off, counting it as got away. */

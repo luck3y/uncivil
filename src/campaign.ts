@@ -273,6 +273,7 @@ const WEST = new Set([
   'shiloh-1862',
   'new-orleans-1862',
   'memphis-1862',
+  'iuka-1862',
   'corinth-1862',
   'perryville-1862',
   'stones-river-1862',

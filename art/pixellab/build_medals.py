@@ -197,6 +197,23 @@ EXTRA = [
         '........ccccc........',
         '........ccccc........',
     ]),
+    # Iuka: the cheese that Price would not leave for General Grant, on cheese yellow, wind gray and wagon brown
+    (('#d9a72e', '#c9d0d3', '#6b4a2b'), [
+        '.....................',
+        '.......####..........',
+        '.....##cccc###.......',
+        '....#cccccccccc##....',
+        '...#cccccccccccccc#..',
+        '..#################..',
+        '..#cccoccccccccccc#..',
+        '..#ccooocccccccccc#..',
+        '..#cccoccccccccccc#..',
+        '..#cccccccocccccco#..',
+        '..#ccccccooocccccc#..',
+        '..#cccccccoccccccc#..',
+        '..#################..',
+        '.....................',
+    ]),
 ]
 
 

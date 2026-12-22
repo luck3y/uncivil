@@ -317,11 +317,11 @@ export const CORINTH: Scenario = {
 
   edge: {
     union: {
-      text: "Because Antietam was won, McClellan does not need every regiment, and Grant can leave more with Rosecrans: Du Bois's brigade is in the town, behind Battery Powell.",
+      text: "Because Price's wagons were caught at Iuka, Grant is pleased with Rosecrans for the last time, and leaves him more men: Du Bois's brigade is in the town, behind Battery Powell.",
       unit: { id: 'u_dubois', side: 'union', type: 'infantry', name: "Davies's Detachment (Du Bois)", leader: 'Col. John Du Bois', x: 14, y: 8, hp: 60, order: { kind: 'defend', x: 14, y: 7, radius: 1 } },
     },
     confederate: {
-      text: "Because Lee stood his ground at Antietam, more men have come back to the ranks: Dupiere's Louisiana Zouaves march at the head of Lovell's division.",
+      text: "Because Price's wagons got away from Iuka, everybody has had breakfast, and nobody has fallen out on the march: Dupiere's Louisiana Zouaves march at the head of Lovell's division.",
       unit: { id: 'c_dupiere', side: 'confederate', type: 'infantry', name: 'Louisiana Zouave Battalion (Dupiere)', leader: 'Maj. St. Leon Dupiere', x: 2, y: 6, hp: 60 },
     },
   },

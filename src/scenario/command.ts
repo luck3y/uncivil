@@ -324,6 +324,23 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 4, y: 11 } }),
   ],
 
+  'iuka-1862': [
+    army('Army of the Tennessee', 'Grant', '', [
+      corps('Left Wing', 'Ord', 'u_ord', [], { at: 'away' }),
+      corps('Army of the Mississippi', 'Rosecrans', 'u_3mich', [
+        div("Hamilton's Division", 'C. Hamilton', 'u_48in u_5ia u_4mn u_26mo u_16ia u_11ohio u_10ia u_17ia u_80oh u_10mo'),
+        div("Stanley's Division", 'Stanley', 'u_11mo u_26il u_47il u_spoor u_39oh u_63oh'),
+      ], { at: { x: 4, y: 12 } }),
+    ], { at: 'away' }),
+    army('Army of the West', 'Price', 'c_armstrong c_wirtadams c_wagons1 c_wagons2 c_wagons3 c_wagons4 c_wagons5 c_wagons6', [
+      make(2)("Little's Division", 'Little', '', [
+        make(1)("Hébert's Brigade", 'Hébert', 'c_3la c_3tx c_legion c_40ms c_14ark c_dawson', [], { until: 'little_falls' }),
+        make(1)("Martin's Brigade", 'J. D. Martin', 'c_37al c_36ms c_37ms c_38ms'),
+        make(1)("Gates's Brigade", 'Gates', 'c_2mo c_wade'),
+      ], { at: { x: 13, y: 4 }, next: { event: 'little_falls', leader: 'Hébert' } }),
+    ], { at: { x: 14, y: 3 } }),
+  ],
+
   'corinth-1862': [
     army('Army of the Mississippi', 'Rosecrans', 'u_robinett u_williams', [
       div('Second Division', 'Stanley', 'u_fuller u_mower'),

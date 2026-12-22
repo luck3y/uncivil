@@ -180,6 +180,10 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Iuka
+  sanborn: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
+  sears: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'thick', brow: 'stern' },
+  whitfield: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'long', moustache: 'thick', brow: 'stern' },
   // Pea Ridge
   curtis: { face: 'oval', hair: GREY, style: 'receding', beard: 'sideburns', brow: 'calm' },
   osterhaus: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
@@ -517,6 +521,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'gaines-mill-1862': ['charge', 'gun', 'infantry'],
   'second-bull-run-1862': ['train', 'infantry', 'charge'],
   'antietam-1862': ['infantry', 'general', 'charge'],
+  'iuka-1862': ['gun', 'skirmish', 'camp'],
   'corinth-1862': ['train', 'fort', 'charge'],
   'perryville-1862': ['skirmish', 'gun', 'officer'],
   'fredericksburg-1862': ['charge', 'gun', 'infantry'],

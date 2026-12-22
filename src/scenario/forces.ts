@@ -52,7 +52,8 @@ export function forcesOf(game: GameState, side: Side): Forces {
   const officers: Officer[] = [];
   const walk = (list: Command[], depth: number) => {
     for (const c of list) {
-      if (!everyUnit(c).some((id) => mine.has(id))) continue;
+      // someone whose men never came is still worth a line, if only to say so
+      if (!everyUnit(c).some((id) => mine.has(id)) && !(depth && c.at === 'away')) continue;
       officers.push({ name: title(game, c), stars: c.stars, depth, ...presence(c) });
       walk(c.under, depth + 1);
     }

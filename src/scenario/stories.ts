@@ -110,6 +110,15 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  sanborn: {
+    note: 'A lawyer from St. Paul who had to raise the first Minnesota regiments, and then got one of his own. After the war he was sent to make peace with the nations of the plains, and signed the treaties of Medicine Lodge and Fort Laramie. The government kept neither of them for long.',
+  },
+  sears: {
+    note: 'He was a lieutenant, and in command, because there was nobody else. His battery fired at Iuka until 46 of its 54 gunners had been hit. The Medal of Honor came on the last day of 1892.',
+  },
+  whitfield: {
+    note: 'He was the first delegate that Kansas sent to Congress. The House threw him out, because most of the people who had voted for him lived in Missouri. Kansas elected him again. He was wounded at Iuka while his Texans were taking the Ohio guns.',
+  },
   curtis: {
     quote: 'The scene is silent and sad. The vulture and the wolf now have the dominion.',
     note: 'An engineer, a mayor and a congressman from Iowa. The quotation is from a letter that he wrote a few days after Pea Ridge. On the day he heard that he had been made a major general, he also heard that his daughter Sadie had died.',

@@ -144,7 +144,10 @@ function goalsFor(state: GameState, u: Unit, order: AIOrder): Point[] {
   if (order.kind === 'hold') return [u.home];
   if (order.kind === 'defend') return [{ x: order.x, y: order.y }];
   const exit = state.scenario.exit;
-  if (order.kind === 'exit' && exit) return Array.from({ length: state.scenario.height }, (_, y) => ({ x: exit.x, y }));
+  if (order.kind === 'exit' && exit) {
+    const [from, to] = exit.rows ?? [0, state.scenario.height - 1];
+    return Array.from({ length: to - from + 1 }, (_, i) => ({ x: exit.x, y: from + i }));
+  }
   // Attack: go for capturable objectives if this side can win by capture,
   // otherwise toward the enemy army.
   const objs = state.objectives.filter((o) => o.capturedBy === u.side && o.owner !== u.side);

@@ -281,7 +281,7 @@ export interface Scenario {
    * A way off the map: `side` wins once `need` of its units have left by column `x`. With `civilians`, only
    * civilians and wagons count, and they lose once too few are left to make it.
    */
-  exit?: { side: Side; x: number; need: number; civilians?: boolean; what: string; /** what to call it, if not that they "got away" */ did?: string };
+  exit?: { side: Side; x: number; /** the only rows it covers, first and last, if not the whole edge */ rows?: [from: number, to: number]; /** what the way is called */ by?: string; need: number; civilians?: boolean; what: string; /** what to call it, if not that they "got away" */ did?: string };
   /** The way the wide water comes from. Each step a ship takes toward it costs one move more. */
   upstream?: 'west' | 'east';
   /** The battle starts before dawn: through turn `until`, fire from more than one tile away does `cut` (0-1) less damage. */

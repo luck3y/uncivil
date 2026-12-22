@@ -433,6 +433,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'antietam-confederate', caption: 'Lincoln visits McClellan at Antietam, two weeks after the battle. Photograph by Alexander Gardner.' },
     },
   },
+  'iuka-1862': {
+    place: 'Iuka, Mississippi',
+    wikipedia: wiki('Battle_of_Iuka'),
+    realWinner: 'neither',
+    won: {
+      union: {
+        headline: 'PRICE CAUGHT AT IUKA!',
+        deck: 'General Rosecrans closes the last road. The stores are recovered, less some cheese.',
+        text: "Sterling Price went to bed on Thursday with a full larder and an open road behind him. General Rosecrans has relieved him of both. The rebel wagons were taken on the Fulton Road in the dark, with the mules still attached.\n\nThe 11th Ohio Battery stood until there was hardly anyone left to stand. General Grant was four miles away, and wishes to know why nobody told him. He was told that it was very loud.",
+      },
+      confederate: {
+        headline: 'OFF WITH THE BACON!',
+        deck: 'General Price leaves Iuka as he found it, but empty.',
+        text: "Two Yankee armies came to Iuka to catch General Price. He fought one of them until dark, took its guns, and was gone by breakfast with his whole train. The other one did not notice.\n\nThere is mourning in the army for General Henry Little, who was killed at General Price's side. There are also bacon, coffee, flour and canned lobster, by courtesy of the United States, which our correspondent can recommend.",
+      },
+    },
+    history: {
+      headline: 'IUKA, AND NOBODY HEARD',
+      deck: 'Rosecrans keeps the field. Price keeps his army. Grant keeps quiet, for now.',
+      text: "Grant sent Ord and Rosecrans to crush Price between them on September 19. Ord was to attack when he heard Rosecrans's guns. The wind carried the sound away from him, and Rosecrans fought alone until dark. An Ohio battery was taken after 46 of its 54 gunners had been hit.\n\nRosecrans had left the Fulton Road open, and Price went down it before morning with his army and wagons. Two weeks later he and Van Dorn attacked Rosecrans at Corinth. Grant and Rosecrans never trusted each other again.",
+      losses: 'Killed, wounded and missing: Union 782, Confederate 594.',
+    },
+    pictures: {
+      union: { file: 'iuka-union', caption: "General Rosecrans. Photograph by Mathew Brady's studio." },
+      confederate: { file: 'iuka-confederate', caption: 'General Price. Photograph, 1860s.' },
+    },
+  },
   'corinth-1862': {
     place: 'Corinth, Mississippi',
     wikipedia: wiki('Second_Battle_of_Corinth'),
