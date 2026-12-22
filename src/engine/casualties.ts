@@ -242,6 +242,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 830 }, confederate: { total: 2950 } },
     note: WIKI,
   },
+  'sailors-creek-1865': {
+    strength: { union: side('25,000 to 26,000', 25500), confederate: side('18,500', 18500) },
+    losses: { union: { total: 1148 }, confederate: { total: 7700 } },
+    note: 'Most Confederate losses were men taken prisoner. From the battle\'s Wikipedia article.',
+  },
 };
 
 /** How the losses of the real battles divide, all of them together: what a Civil War battle usually cost. */

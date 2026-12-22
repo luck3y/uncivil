@@ -49,6 +49,7 @@ export const BATTLE_PLACES: Record<string, LatLon> = {
   'franklin-1864': [35.92, -86.87],
   'nashville-1864': [36.16, -86.78],
   'five-forks-1865': [37.14, -77.62],
+  'sailors-creek-1865': [37.31, -78.23],
 };
 
 // The part of the country shown. Its shape is that of a 344x192 picture, which the game shows at twice the size.

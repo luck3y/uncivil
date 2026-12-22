@@ -110,6 +110,18 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  tomcuster: {
+    note: "He was the first soldier to receive the Medal of Honor twice, for flags he took on April 3 and April 6, 1865. After the second he had a bullet hole in his face, and his brother had to arrest him to get him to a surgeon. Both brothers were killed at the Little Bighorn.",
+  },
+  custislee: {
+    note: "Robert E. Lee's eldest son was first in his class at West Point, and spent most of the war at a desk in Richmond because Jefferson Davis would not let him go. A private from Massachusetts captured him at Sailor's Creek. In 1882 he won Arlington back from the government in the Supreme Court, and sold it to them the next year.",
+  },
+  humphreys: {
+    note: "He was one of the country's great engineers, and wrote the book on the Mississippi River. His men called him Old Goggle Eyes, for his spectacles. The War Department's man at headquarters admired his \"distinguished and brilliant profanity.\"",
+  },
+  keifer: {
+    note: "At Sailor's Creek he rode up to accept the surrender of Commodore Tucker's sailors before they had decided to give it. In 1881 he became Speaker of the House of Representatives. One magazine said that no Speaker had been more successful in displeasing the majority of it.",
+  },
   hunt: {
     note: 'He helped to write the book on field artillery that the whole Union army used, and hated to see a shell wasted. At Gettysburg he made his guns stop firing before the great charge, to save ammunition and to make the Confederates think that they were wrecked.',
   },
@@ -448,7 +460,7 @@ export const STORIES: Record<string, Story> = {
     note: "He was killed in command of the Congress at Hampton Roads. When his father, a captain in the navy, heard that the ship had surrendered, he said: \u201cThen Joe is dead.\u201d",
   },
   jrtucker: {
-    note: "He brought his gunboats down the James past the Union batteries to join the Virginia at Hampton Roads. After the war he became an admiral in the navy of Peru, and mapped the upper Amazon.",
+    note: "He brought his gunboats down the James past the Union batteries to join the Virginia at Hampton Roads. After the war he became an admiral in the navy of Peru, and mapped the upper Amazon. In between, when there were no ships left, he led his sailors on foot at Sailor's Creek, and they were among the last there to surrender.",
   },
   sdgreene: {
     note: "The Monitor's second in command at 23. He fired her guns at Hampton Roads, and took over when Worden was blinded. He was still aboard when she sank in a storm at the end of the year, and got off alive.",

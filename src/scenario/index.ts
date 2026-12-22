@@ -36,6 +36,7 @@ import { MOBILE_BAY } from './mobilebay';
 import { NASHVILLE } from './nashville';
 import { PERRYVILLE } from './perryville';
 import { MALVERN_HILL } from './malvernhill';
+import { SAILORS_CREEK } from './sailorscreek';
 import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
 import { WILSONS_CREEK } from './wilsonscreek';
@@ -47,7 +48,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS, SAILORS_CREEK];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -289,5 +290,11 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "Five months have passed. Grant has fought Lee all the way to Petersburg, and lost more men than Lee had. Sherman has marched from Atlanta to the sea, Lincoln has been elected again, and slavery is being voted out of the Constitution. Lee is pinned in his trenches at Petersburg, starving, with one railroad left. Sheridan is sent to take it.",
     confederate:
       "Five months have passed. The Valley is gone, and Atlanta, and Savannah, and Charleston. For nine months Lee has held Petersburg with fewer men every week, barefoot and living on a handful of corn. One railroad is still open. Lose the crossroads at Five Forks, and it is cut, and Richmond is lost with it.",
+  },
+  [SAILORS_CREEK.id]: {
+    union:
+      "Richmond has fallen at last. Black cavalrymen were among the first to ride in, and Lincoln has walked through its streets, holding his son by the hand. But Lee has slipped away to the west with what is left of his army, and if he reaches Johnston in North Carolina the war goes on. Grant does not mean to follow him. He means to get in front of him, and has sent Sheridan to do it.",
+    confederate:
+      "The government left Richmond by the last train, and the army left on foot. For four days Lee's men have marched west with almost nothing to eat. The rations that were to wait for them at Amelia Court House were not there. The next ones are at Farmville, one more night's march away, and the road is full of wagons. Somewhere to the left, all the time, there are horsemen.",
   },
 };

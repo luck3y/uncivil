@@ -47,6 +47,7 @@ const HANDICAP: Record<string, Partial<Record<Side, number>>> = {
   'franklin-1864': { confederate: 0.98 },
   'nashville-1864': { confederate: 0.98 },
   'five-forks-1865': { union: 0.94 },
+  'sailors-creek-1865': { union: 0.79 },
 };
 
 const orders = (enemy: Side) => [

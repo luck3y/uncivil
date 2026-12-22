@@ -58,6 +58,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `crater-confederate.jpg` | John Adams Elder | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battle_of_the_Crater_by_John_Adams_Elder.jpg>) |
 | `island-10-union.jpg` | Period print; copy from the U.S. Navy, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Bombardment_and_capture_of_Island_Number_Ten_on_the_Mississippi_River,_April_7,_1862.jpg>) |
 | `island-10-confederate.jpg` | Alexander Simplot, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:%22View_of_Steamers_Sunk_by_the_Rebels_Between_Island_Number_Ten_and_New_Madrid.%22.jpg>) |
+| `sailorscreek-union.jpg` | Alfred R. Waud, printed in 1887 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:The_capture_of_Ewell's_Corps.jpg>) |
+| `sailorscreek-confederate.jpg` | Alfred R. Waud, 1865 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Sailors_(sic)_Creek_2nd_Corps_LCCN2004660976.jpg>) |
 | `malvernhill-union.jpg` | Allen C. Redwood, 1887 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Berdan's_Sharpshooters_at_Malvern_Hill.jpg>) |
 | `malvernhill-confederate.jpg` | Harper's Weekly, July 26, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battle_of_Malvern_Hill_cph.3c32754.jpg>) |
 | `chantilly-union.jpg` | After Alonzo Chappel | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Death_of_General_Isaac_Stevens_(1818-62)_during_the_attack_on_Chantilly,_Viriginia_1862.jpg>) |

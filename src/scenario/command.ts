@@ -1044,6 +1044,37 @@ export const COMMANDS: Record<string, Command[]> = {
       ]),
     ], { at: 'away' }),
   ],
+
+  'sailors-creek-1865': [
+    army('Pursuit of Lee', 'Sheridan', '', [
+      corps('Cavalry Corps', 'Merritt', 'u_miller', [
+        div('1st Division', 'Devin', 'u_stagg u_fitzhugh u_gibbs'),
+        div('3rd Division', 'Custer', 'u_pennington u_wells u_capehart'),
+      ]),
+      div('2nd Cavalry Division', 'Crook', 'u_davies u_gregg u_smithc'),
+      corps('VI Corps', 'Wright', 'u_cowan', [
+        div('1st Division', 'Wheaton', 'u_edwards u_hamblin'),
+        div('3rd Division', 'Seymour', 'u_truex u_keifer'),
+      ]),
+      corps('II Corps', 'Humphreys', '', [
+        div('1st Division', 'Miles', 'u_nugent u_scott'),
+        div('3rd Division', 'de Trobriand', 'u_shepherd u_mcallister'),
+      ]),
+    ], { at: { x: 12, y: 13 } }),
+    army('Army of Northern Virginia', 'R. E. Lee', '', [
+      corps("Anderson's Corps", 'R. H. Anderson', 'c_huger', [
+        div("Johnson's Division", 'B. Johnson', 'c_wallace c_wise c_ransom c_moody'),
+        div("Pickett's Division", 'Pickett', 'c_corse c_hunton c_steuart c_terry'),
+      ]),
+      corps('Reserve Corps', 'Ewell', '', [
+        div("Kershaw's Division", 'Kershaw', 'c_simms c_fitzgerald c_dubose'),
+        div("Custis Lee's Division", 'Custis Lee', 'c_barton c_crutchfield'),
+        div('Naval Battalion', 'J. R. Tucker', 'c_tucker'),
+      ]),
+      corps('Second Corps', 'Gordon', 'c_grimes c_walker c_evans'),
+      div("Rooney Lee's Division", 'Rooney Lee', 'c_beale'),
+    ], { at: 'away' }),
+  ],
 };
 
 /** The commanders over a unit, from the army down. */

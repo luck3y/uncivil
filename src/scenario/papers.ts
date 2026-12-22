@@ -1135,4 +1135,31 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'fiveforks-confederate', caption: 'General George Pickett. Photograph, date unknown.' },
     },
   },
+  'sailors-creek-1865': {
+    place: 'Amelia County, Virginia',
+    wikipedia: wiki("Battle_of_Sailor's_Creek"),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'EWELL TAKEN, WITH HIS WHOLE CORPS!',
+        deck: 'Sheridan gets in front of Lee, and half an army walks into him.',
+        text: "Three battles were fought at once yesterday along a small creek in Virginia, and General Sheridan won them all. So many generals have been captured that they had to share a campfire.\n\nAmong the prisoners is a battalion of the Confederate navy, which was found in the woods, some distance from the sea. It fought better than anybody, and gave up last. General Sheridan thinks that if the thing is pressed, Lee will surrender. The President says to press it.",
+      },
+      confederate: {
+        headline: 'THE REAR GUARD IS THROUGH!',
+        deck: "Anderson, Ewell and Gordon break out of Sheridan's trap.",
+        text: "They were given up for lost at noon. By dark they were coming up the road to Rice's Station by companies, muddy to the armpits, and asking what was for supper.\n\nGeneral Lee met them himself. Behind them they have left some cannon and a great many wagons, which nobody will miss, as there was nothing in them. There is said to be bread at Farmville. The army marches again tonight.",
+      },
+    },
+    history: {
+      headline: 'MY GOD, HAS THE ARMY DISSOLVED?',
+      deck: 'Lee loses a quarter of his army in one afternoon.',
+      text: "Lee's hungry army was strung out for miles behind its wagons. Union cavalry rode into a gap in the column and stopped Anderson. Then the Sixth Corps came up behind Ewell, and the two fought back to back until they were surrounded. A few miles north, the Second Corps caught Gordon at two broken bridges.\n\nEight generals were captured, Lee's eldest son among them. Three days later Lee surrendered at Appomattox Court House.",
+      losses: 'Killed, wounded and missing: Union about 1,150, Confederate about 7,700, most of them captured.',
+    },
+    pictures: {
+      union: { file: 'sailorscreek-union', caption: "The capture of Ewell's corps, from a sketch made at the time by Alfred Waud." },
+      confederate: { file: 'sailorscreek-confederate', caption: "Lee's wagons at Sailor's Creek. Pencil sketch by Alfred Waud, April 1865." },
+    },
+  },
 };

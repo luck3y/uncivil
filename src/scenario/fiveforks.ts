@@ -304,7 +304,7 @@ export const FIVE_FORKS: Scenario = {
     union: [
       { speaker: 'sheridan', text: 'Thousands of prisoners, and more flags than I can carry!' },
       { speaker: 'grant', text: 'Good. Order an attack all along the line.' },
-      { speaker: 'narrator', text: 'The next morning the lines at Petersburg broke. Richmond fell the day after. On April 9, at a village called Appomattox Court House, Lee surrendered his army. The war was all but over, and four million people would be free.' },
+      { speaker: 'narrator', text: 'The next morning the lines at Petersburg broke. Richmond fell the day after. Lee took his army west, with nothing to eat, and Sheridan went after it.' },
     ],
     confederate: [
       { speaker: 'pickett', text: 'They are falling back. The railroad is still ours.' },
