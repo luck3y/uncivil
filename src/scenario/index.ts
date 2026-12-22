@@ -23,6 +23,7 @@ import { GETTYSBURG } from './gettysburg';
 import { HAMPTON_ROADS } from './hamptonroads';
 import { MEMPHIS } from './memphis';
 import { NEW_ORLEANS } from './neworleans';
+import { PORT_HUDSON } from './porthudson';
 import { CRATER } from './crater';
 import { MOBILE_BAY } from './mobilebay';
 import { NASHVILLE } from './nashville';
@@ -38,7 +39,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, SHILOH, NEW_ORLEANS, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, SHILOH, NEW_ORLEANS, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -145,6 +146,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "In the West, Ulysses Grant has tried all winter to reach Vicksburg, the fortress that closes the Mississippi. Canals, swamps and back rivers have all failed. Now he has run his boats past the guns at night, crossed the river below the town, and marched inland with no supply line at all. He has won four battles in two weeks, and taken Jackson.",
     confederate:
       "In the West, Vicksburg still closes the Mississippi, but Grant is behind it, with an army that lives on Mississippi chickens. John Pemberton has two sets of orders. President Davis says that he must hold Vicksburg at any price. General Johnston says that he must come out and fight. He has tried to do a little of both.",
+  },
+  [PORT_HUDSON.id]: {
+    union:
+      "Grant has Pemberton shut up in Vicksburg. A hundred miles down the river, Nathaniel Banks has shut up Port Hudson, the only other fort that the South has left on the Mississippi. He outranks Grant, and would like to be done here in time to go and say so. Three of his regiments are black. Some of their captains are too, and he has been trying to get rid of them.",
+    confederate:
+      "Vicksburg is surrounded, and now so is Port Hudson. Johnston has ordered the garrison to leave, and President Davis has ordered it to stay, and while the letters were on their way the road closed. Franklin Gardner has seven thousand men, a grist mill, a great many dried peas, and five days in which to finish his trenches.",
   },
   [BRANDY_STATION.id]: {
     union:

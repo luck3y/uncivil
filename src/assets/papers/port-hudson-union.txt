@@ -1,0 +1,11 @@
+Port Hudson: picture for a Union victory
+========================================
+
+Shows:  Soldiers of the Louisiana Native Guards at Port Hudson, 1862-1864.
+Battle: The first assault on Port Hudson, Louisiana, May 27, 1863
+Used:   in the newspaper after the battle, when the Union side wins
+By:     Unknown photographer (National Archives)
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Port_Hudson_Native_Guard.gif
+
+A historical picture, not pixel art. Cropped, reduced and turned gray for the game.

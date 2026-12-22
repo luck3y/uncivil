@@ -1,0 +1,11 @@
+Port Hudson: picture for a Confederate victory
+==============================================
+
+Shows:  A Confederate gun in the river fortifications at Port Hudson, 1863.
+Battle: The first assault on Port Hudson, Louisiana, May 27, 1863
+Used:   in the newspaper after the battle, when the Confederate side wins
+By:     Unknown photographer; printed in The Photographic History of the Civil War, 1911
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:ConfederateSiegeGunPortHudson1863.jpg
+
+A historical picture, not pixel art. Cropped, reduced and turned gray for the game.

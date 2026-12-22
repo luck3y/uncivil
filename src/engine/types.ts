@@ -283,6 +283,8 @@ export interface Scenario {
   rams?: string[];
   /** Ships without guns, which can only attack what is right beside them. */
   unarmed?: string[];
+  /** Units with spare rifles, all loaded: they fire back at full strength, whatever the attack did to them. */
+  rifles?: string[];
   /** Boats with a heavy mortar, which throws shells far (MORTAR_RANGE), but only at the land. Give them in `aground` too. */
   mortars?: string[];
   /** Ships that are aground or at anchor: they can fire, but not move. */

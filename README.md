@@ -3,7 +3,7 @@
 A browser-based, turn-based tactics game in the spirit of the classic handheld
 war games, set in the American Civil War. Learn the basics at a **camp of instruction**, then
 fight **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Donelson** (February 1862), **Hampton Roads** (March 1862), **Shiloh** (April 1862), **New Orleans** (April 1862), **Memphis** (June 1862), **Gaines's Mill** (June 1862), **Second Bull Run** (August 1862), **Antietam**
-(September 1862), **Perryville** (October 1862), **Fredericksburg** (December 1862), **Stones River** (December 1862), **Galveston** (January 1863), **Chancellorsville** (May 1863), **Champion Hill** (May 1863), **Brandy Station** (June 1863), **Gettysburg** (July 1863),
+(September 1862), **Perryville** (October 1862), **Fredericksburg** (December 1862), **Stones River** (December 1862), **Galveston** (January 1863), **Chancellorsville** (May 1863), **Champion Hill** (May 1863), **Port Hudson** (May 1863), **Brandy Station** (June 1863), **Gettysburg** (July 1863),
 **Chickamauga** (September 1863), **Chattanooga** (November 1863), **The Wilderness**
 (May 1864), **Spotsylvania** (May 1864), **Cold Harbor** (June 1864), **Atlanta** (July 1864), **the Crater** (July 1864), **Mobile Bay** (August 1864), **Cedar Creek** (October 1864), **Franklin** (November 1864), **Nashville** (December 1864) and **Five Forks** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
 screen, or watch the computer play itself.
@@ -393,6 +393,14 @@ browser, and from which link. It does not see anything done in the game. A copy 
 - **Confederates** win by holding the bridge through turn 15, or by breaking the Union army (below 20%).
 - Union reinforcements arrive on turns 5 and 6. The Union army cannot be broken before then.
 
+### Port Hudson victory conditions
+
+- **Union** wins by capturing Commissary Hill or Port Hudson, or by breaking the garrison (below 20%).
+- **Confederates** win by holding both through turn 14, or by breaking the Union army (below 18%).
+- The computer attacks in three pieces, as Banks's generals did: the north at once, the Native Guards from turn 4, the east from turn 7.
+- Miles's three units have spare loaded rifles (`rifles`): they fire back at full strength, whatever the attack did to them.
+- Logan's cavalry arrives behind the Union army on turn 8. The Union mortar schooners are moored, and hit only the land.
+
 ### Brandy Station victory conditions
 
 - A cavalry battle: Pleasonton's Union cavalry corps, with two brigades of infantry, against Stuart's cavalry.
@@ -580,7 +588,7 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 
 Computer-vs-computer results (200 games each), as the share of games the Union wins: Bull Run 56%,
 Wilson's Creek 57%, Fort Donelson 67%, Hampton Roads 62%, Shiloh 46%, New Orleans 60%, Memphis 66%, Gaines's Mill 46%, Second Bull Run 30%, Antietam 54%,
-Perryville 49%, Fredericksburg 34%, Stones River 62%, Galveston 39%, Chancellorsville 62%, Champion Hill 64%,
+Perryville 49%, Fredericksburg 34%, Stones River 62%, Galveston 39%, Chancellorsville 62%, Champion Hill 64%, Port Hudson 61%,
 Brandy Station 61%, Gettysburg 71%, Chickamauga 70%, Chattanooga 52%, the Wilderness 61%,
 Spotsylvania 33%, Cold Harbor 34%, Atlanta 68%, the Crater 60%, Mobile Bay 66%, Cedar Creek 49%, Franklin 69%, Nashville 57% and
 Five Forks 67%. The side that won the real battle is favoured, but neither side should be sure of winning.

@@ -126,6 +126,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 2457, killed: 410, wounded: 1844, missing: 187 }, confederate: { total: 3840, killed: 381, wounded: 1018, missing: 2441 } },
     note: WIKI,
   },
+  'port-hudson-1863': {
+    strength: { union: side('about 30,000', 30000), confederate: side('about 7,500', 7500) },
+    losses: { union: { total: 1995, killed: 293, wounded: 1545, missing: 157 }, confederate: { total: 235 } },
+    note: "The assault of May 27 only. The whole siege cost the Union about 5,000 men, and as many again to disease. From the siege's Wikipedia article.",
+  },
   'brandy-station-1863': {
     strength: { union: side('about 11,000', 11000), confederate: side('about 9,500', 9500) },
     losses: { union: { total: 907, killed: 69, wounded: 352, missing: 486 }, confederate: { total: 523, killed: 51, wounded: 250, missing: 132 } },

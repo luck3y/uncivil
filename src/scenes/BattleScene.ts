@@ -285,6 +285,7 @@ export class BattleScene extends Phaser.Scene {
     this.heldStory = [];
     this.crabQuips = new Set();
     this.hintText = null;
+    this.night = undefined;
     this.lessonG = null;
     this.lessonRows = [];
     this.lessonBar = null;
@@ -2227,6 +2228,7 @@ export class BattleScene extends Phaser.Scene {
       const armor = armorOf(this.state, focus);
       if (armor) out.push(`${focus.type === 'ironclad' ? 'Heavy armor' : isRam(this.state, focus) ? 'Thick timber sides' : 'Shallow water around her'}: -${Math.round(armor * 100)}% damage taken`);
       if (isRam(this.state, focus)) out.push(`Ram: x${RAM_BONUS} damage to a ship beside her`);
+      if (this.state.scenario.rifles?.includes(focus.id)) out.push('Three rifles each: fires back at full strength');
       if (isMortar(this.state, focus) && !this.state.scenario.annihilation) out.push('Mortar: hits the land only, never ships');
       if (isDark(this.state)) out.push(`Too dark to aim: -${Math.round(this.state.scenario.dark!.cut * 100)}% damage beyond the next tile, through turn ${this.state.scenario.dark!.until}`);
       if (focus.stunned) out.push('Stunned by the mine: cannot fire back or act');

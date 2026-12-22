@@ -487,6 +487,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'chancellorsville-confederate', caption: 'Stonewall Jackson, photographed a week before the battle.' },
     },
   },
+  'port-hudson-1863': {
+    place: 'Port Hudson, Louisiana',
+    wikipedia: wiki('Siege_of_Port_Hudson'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'PORT HUDSON IS OURS!',
+        deck: 'Banks goes over the breastworks. The Native Guards are in the front rank.',
+        text: "General Banks has taken Port Hudson in a day. He would like it known that General Grant, up at Vicksburg, has not yet taken anything of the kind, and that he is the senior of the two.\n\nThe black regiments of Louisiana attacked over the worst ground of all, and did not turn back. Several gentlemen who had said that they would not fight are now saying that they never said so.",
+      },
+      confederate: {
+        headline: 'THE WORKS HOLD!',
+        deck: 'Banks attacks at breakfast, at noon and after lunch, and is sent away each time.',
+        text: "General Gardner has beaten thirty thousand men with seven thousand, by the simple method of fighting them one after another. The enemy was kind enough to make an appointment for each attack.\n\nColonel Miles's men had three rifles each, and his cannon were loaded with the Clinton railroad. Anyone hoping to travel to Clinton is advised to walk.",
+      },
+    },
+    history: {
+      headline: 'BANKS IS THROWN BACK',
+      deck: 'A day of separate attacks, and not one gets over the breastworks.',
+      text: "Weitzel and Grover attacked in the north at dawn, the Louisiana Native Guards at ten, and Sherman and Augur in the east only in the afternoon. The garrison met them one at a time. Captain Andre Cailloux, one of the first black officers in the army, was killed leading his men.\n\nA second assault failed on June 14. The garrison held out for 48 days, and gave up on July 9, when it learned that Vicksburg had fallen. The whole Mississippi was then in Union hands.",
+      losses: 'Killed, wounded and missing on May 27: Union 1,995, Confederate about 235.',
+    },
+    pictures: {
+      union: { file: 'port-hudson-union', caption: 'Soldiers of the Louisiana Native Guards at Port Hudson. Wartime photograph.' },
+      confederate: { file: 'port-hudson-confederate', caption: 'A gun of the river batteries at Port Hudson. Photograph, 1863.' },
+    },
+  },
   'champion-hill-1863': {
     place: 'near Edwards, Mississippi',
     wikipedia: wiki('Battle_of_Champion_Hill'),

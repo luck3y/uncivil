@@ -396,6 +396,25 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: ['c_posey', 'c_wright', 'c_perry'] }),
   ],
 
+  'port-hudson-1863': [
+    army('Army of the Gulf', 'Banks', '', [
+      corps('Right Wing', 'Weitzel', 'u_thomas u_duryea', [
+        div("Dwight's Brigades", 'Dwight', 'u_vanzandt u_guard1 u_guard3 u_ullmann'),
+        div("Paine's Division", 'Paine', 'u_fearing u_gooding'),
+      ]),
+      div('4th Division', 'Grover', 'u_birge u_kimball u_closson'),
+      div('1st Division', 'Augur', 'u_chapin u_dudley u_bainbridge u_obrien'),
+      div('2nd Division', 'T. W. Sherman', 'u_dow u_nickerson u_barnes u_keith'),
+      div('Cavalry Brigade', 'Grierson', 'u_grierson'),
+    ], { at: { x: 21, y: 7 } }),
+    corps('West Gulf Blockading Squadron', 'Farragut', 'u_hartford u_richmond u_mortars', [], { at: ['u_hartford'] }),
+    army('Garrison of Port Hudson', 'Gardner', 'c_demoralizer c_river c_logan c_jgregg', [
+      div('Left Wing', 'Steedman', 'c_shelby c_wingfield c_locke c_lyles c_johnson c_vaughan c_herod'),
+      div('Center', 'Beall', 'c_provence c_edwards c_reid c_abbay'),
+      div('Right Wing', 'Miles', 'c_brand c_whiteside c_chinn c_boone'),
+    ], { at: { x: 9, y: 9 } }),
+  ],
+
   'champion-hill-1863': [
     army('Army of the Tennessee', 'Grant', '', [
       corps('XIII Corps', 'McClernand', '', [

@@ -433,8 +433,8 @@ export const HIDING: Terrain[] = ['woods', 'house', 'town'];
 export const hidesIn = (u: Unit, t: Terrain): boolean => u.type === 'sharpshooter' && HIDING.includes(t);
 
 /** Strength a defender fires back with, blending pre- and post-hit strength. */
-function returnFireHp(before: number, after: number): number {
-  return after + (before - after) * SIMULTANEOUS_FIRE;
+function returnFireHp(state: GameState, defender: Unit, before: number, after: number): number {
+  return state.scenario.rifles?.includes(defender.id) ? before : after + (before - after) * SIMULTANEOUS_FIRE;
 }
 
 export interface Forecast {
@@ -462,7 +462,7 @@ export function forecast(state: GameState, attacker: Unit, defender: Unit, from:
   let counterMax = 0;
   if (counterOk) {
     const left = defender.hp - minDamage;
-    counterMax = computeDamage(state, defender, returnFireHp(defender.hp, left), moved, attacker.hp, 9);
+    counterMax = computeDamage(state, defender, returnFireHp(state, defender, defender.hp, left), moved, attacker.hp, 9);
   }
   return { minDamage, maxDamage, counterMax, canCounter: counterOk };
 }
@@ -511,7 +511,7 @@ export function attack(state: GameState, attacker: Unit, defender: Unit, outrigh
   let counter = 0;
   if (defender.hp > 0 && canCounter(state, attacker, attacker, defender)) {
     const cluck = Math.floor(rand(state) * 10);
-    counter = Math.min(attacker.hp, computeDamage(state, defender, returnFireHp(before, defender.hp), attacker, attacker.hp, cluck));
+    counter = Math.min(attacker.hp, computeDamage(state, defender, returnFireHp(state, defender, before, defender.hp), attacker, attacker.hp, cluck));
     attacker.hp -= counter;
     state.dealt[defender.id] = (state.dealt[defender.id] ?? 0) + counter;
     recordLoss(state, attacker.side, attacker.type, counter, attacker.hp <= 0);

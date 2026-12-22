@@ -113,6 +113,23 @@ EXTRA = [
         'WwwWWwwWWwwWWwwWWwwWW',
         '..WWwwWWwwWWwwWWww...',
     ]),
+    # Port Hudson: three rifles stacked behind the breastworks over the river, on navy blue, black and green
+    (('#1c2f5c', '#2b2b30', '#3f6b3a'), [
+        '......#...o...#......',
+        '.......#..#..#.......',
+        '.......##.#.##.......',
+        '........#.#.#........',
+        '........#####........',
+        '.........###.........',
+        '........##.##........',
+        '.......##.#.##.......',
+        '..####.#..#..#.####..',
+        '.#gggg#########gggg#.',
+        '.#ggggggggggggggggg#.',
+        '#####################',
+        'WwwWWwwWWwwWWwwWWwwWW',
+        '..WWwwWWwwWWwwWWww...',
+    ]),
 ]
 
 

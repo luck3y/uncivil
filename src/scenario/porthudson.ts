@@ -1,0 +1,334 @@
+// The first assault on Port Hudson, May 27, 1863
+//
+// One tile is very roughly 300 yards. North is up. Port Hudson stands on a bluff over the
+// Mississippi, which runs down the left side of the map. A line of earthworks closes it off on the
+// land side: ravines and woods in the north, open fields and a ditch in the east.
+//
+// General Banks ordered his army to attack "at the earliest hour practicable", and left it to each
+// general to say when that was. So the attack came in three pieces. The orders of the units below
+// (`untilTurn`) follow that when the computer plays; a player may do better.
+//
+// The siege that followed, with a second assault on June 14, is left out.
+//
+// Dialog is dramatized. The real words in it:
+//   Banks: "at the earliest hour practicable" (his order, which said "commence at the earliest hour practicable")
+//   Gardner: "My duty requires me to defend this position, and therefore I decline to surrender" (his
+//     answer of June 13, used here in the ending, as the narrator says)
+//   The narrator's words from Captain Wilkinson, in the ending: "fought & acted superbly" (a letter home)
+// That Cailloux gave his orders in English and in French, that Banks threatened to relieve Sherman, and
+// that Miles's men had three rifles each is all recorded. Everything else said here is made up.
+//
+// Map legend:  .=fields  ==road  #=railroad  f=woods  h=hill  ~=creek  F=ford  B=bridge  w=river
+//              W=earthworks  *=Port Hudson and Commissary Hill
+
+import type { GameState, Scenario, Side } from '../engine/types';
+import { PORT_HUDSON_HISTORY } from './porthudsonHistory';
+
+const side = (s: GameState, sd: Side) => s.units.filter((u) => u.side === sd);
+const left = (s: GameState, sd: Side) => side(s, sd).reduce((a, u) => a + u.hp, 0) / s.fielded[sd];
+const alive = (s: GameState, id: string) => s.units.some((u) => u.id === id);
+const hold = (x: number, y: number, radius = 0) => ({ kind: 'defend' as const, x, y, radius });
+/** Sherman and Augur wait in front of the east side, and shell it, until they are told again. */
+const until = (x: number, y: number, untilTurn: number) => ({ kind: 'defend' as const, x, y, radius: 0, untilTurn });
+
+export const PORT_HUDSON: Scenario = {
+  id: 'port-hudson-1863',
+  title: 'Port Hudson',
+  date: 'May 27, 1863',
+  blurb:
+    'Vicksburg has a little brother. Port Hudson, a hundred miles down the Mississippi, holds the other end of the last piece of river that the South still owns. ' +
+    'General Banks has four men for every one inside, and has told his generals to attack as soon as each of them is ready. Among them are the first black regiments to go into a great battle for the Union.',
+  history: PORT_HUDSON_HISTORY,
+  terrainNames: { river: 'Little Sandy Creek', ford: 'Ford', fort: 'Breastworks', hill: 'Ridge', water: 'Mississippi River', bridge: 'Pontoon bridge', rail: 'Railroad' },
+  width: 22,
+  height: 15,
+  map: [
+    'wwwf.=.f..f.f..f.=f.f.',
+    'wwwf.=f..f.f.f..f=.f..',
+    'www..=.f.ff..f.f.=..f.',
+    'www~~B~~F~~F~~.f.=..f.',
+    'www.f=fh.f.ff.f..=.f.f',
+    'www.WWWWWWWWWWf..=..f.',
+    'www..=..h*..h.Wf.=f...',
+    'www..=...=..h.W===...f',
+    'www..*########W#######',
+    'www.h=..o....hW..=..f.',
+    'wwwh.=.f......W.f=....',
+    'wwww.=....f..hW..=.f..',
+    'wwwwwWWWWWWWWWWf.=====',
+    'wwwwwwf..f..f...f..f..',
+    'wwwwwwwf..f...f...f..f',
+  ],
+  labels: [
+    { text: 'Port Hudson', aka: ['the town'], x: 4.5, y: 7.4, area: [[5, 8, 5, 8]] },
+    { text: 'Commissary Hill', aka: ['that hill'], x: 9.5, y: 6.9, area: [[8, 6, 9, 6]] },
+    { text: 'Fort Desperate', x: 12, y: 6.1, area: [[12, 5, 13, 5]] },
+    { text: 'The bull pen', x: 10, y: 4.5, area: [[10, 5, 11, 5]] },
+    { text: 'Telegraph Road', x: 4.5, y: 1.4, area: [[5, 0, 5, 4]] },
+    { text: "Slaughter's field", aka: ['the open field'], x: 16, y: 8.9, area: [[15, 9, 17, 11]] },
+    { text: 'Mississippi River', x: 1, y: 5.5, area: [[0, 0, 2, 14]] },
+    { text: 'to Clinton', x: 20.3, y: 7.4 },
+    { text: 'to Baton Rouge', x: 20, y: 11.4 },
+  ],
+  firstSide: 'union',
+  turnLimit: 14,
+  turnLimitWinner: 'confederate',
+  nightfall: 'The breastworks held. The assault is over, and the siege begins.',
+  routThreshold: { union: 0.18, confederate: 0.2 },
+  objectives: [
+    { id: 'commissary', name: 'Commissary Hill', x: 9, y: 6, owner: 'confederate', capturedBy: 'union' },
+    { id: 'town', name: 'Port Hudson', x: 5, y: 8, owner: 'confederate', capturedBy: 'union' },
+  ],
+  // the sick in the hospital had left their rifles behind, and Colonel Miles handed them out
+  rifles: ['c_brand', 'c_whiteside', 'c_chinn'],
+  aground: ['u_mortars'],
+  mortars: ['u_mortars'],
+
+  units: [
+    // ---- Union, north: Weitzel's wing ----
+    { id: 'u_thomas', side: 'union', type: 'infantry', name: "Weitzel's Brigade (Thomas)", leader: 'Col. Stephen Thomas', x: 9, y: 2, hp: 81 },
+    { id: 'u_vanzandt', side: 'union', type: 'infantry', name: "Dwight's Brigade (Van Zandt)", leader: 'Col. Jacob Van Zandt', x: 10, y: 1, hp: 81 },
+    { id: 'u_fearing', side: 'union', type: 'infantry', name: "Paine's 2nd Brigade (Fearing)", leader: 'Col. Hawkes Fearing', x: 7, y: 2, hp: 81 },
+    { id: 'u_gooding', side: 'union', type: 'infantry', name: "Paine's 3rd Brigade (Gooding)", leader: 'Col. Oliver Gooding', x: 8, y: 1, hp: 72 },
+    { id: 'u_duryea', side: 'union', type: 'artillery', name: "Weitzel's Guns (Duryea)", leader: 'Capt. Richard Duryea', x: 8, y: 2, hp: 81 },
+    // ---- Union: the Louisiana Native Guards ----
+    { id: 'u_guard1', side: 'union', type: 'infantry', name: '1st Louisiana Native Guards', leader: 'Lt. Col. Chauncey Bassett', x: 5, y: 1, hp: 63, order: until(5, 1, 3) },
+    { id: 'u_guard3', side: 'union', type: 'infantry', name: '3rd Louisiana Native Guards', leader: 'Col. John Nelson', x: 5, y: 0, hp: 63, order: until(5, 0, 3) },
+    // ---- Union, northeast: Grover ----
+    { id: 'u_birge', side: 'union', type: 'infantry', name: "Grover's 3rd Brigade (Birge)", leader: 'Col. Henry Birge', x: 13, y: 2, hp: 81 },
+    { id: 'u_kimball', side: 'union', type: 'infantry', name: "Grover's 2nd Brigade (Kimball)", leader: 'Col. William Kimball', x: 15, y: 2, hp: 81 },
+    { id: 'u_closson', side: 'union', type: 'artillery', name: "Grover's Guns (Closson)", leader: 'Capt. Henry Closson', x: 14, y: 2, hp: 81 },
+    // ---- Union, east: Augur ----
+    { id: 'u_chapin', side: 'union', type: 'infantry', name: "Augur's 1st Brigade (Chapin)", leader: 'Col. Edward Chapin', x: 18, y: 7, hp: 81, order: until(18, 7, 6) },
+    { id: 'u_dudley', side: 'union', type: 'infantry', name: "Augur's 3rd Brigade (Dudley)", leader: 'Col. Nathan Dudley', x: 18, y: 6, hp: 81, order: until(18, 6, 6) },
+    { id: 'u_bainbridge', side: 'union', type: 'artillery', name: "Augur's Guns (Bainbridge)", leader: 'Capt. Edmund Bainbridge', x: 17, y: 7, hp: 81, order: until(17, 7, 6) },
+    { id: 'u_obrien', side: 'union', type: 'engineer', name: 'Storming Party (O\'Brien)', leader: 'Lt. Col. James O\'Brien', x: 19, y: 7, hp: 48, order: until(19, 7, 6) },
+    // ---- Union, southeast: T. W. Sherman ----
+    { id: 'u_dow', side: 'union', type: 'infantry', name: "Sherman's 1st Brigade (Dow)", leader: 'Brig. Gen. Neal Dow', x: 18, y: 10, hp: 81, order: until(18, 10, 6) },
+    { id: 'u_nickerson', side: 'union', type: 'infantry', name: "Sherman's 3rd Brigade (Nickerson)", leader: 'Brig. Gen. Frank Nickerson', x: 18, y: 11, hp: 81, order: until(18, 11, 6) },
+    { id: 'u_barnes', side: 'union', type: 'artillery', name: "Sherman's Guns (Barnes)", leader: 'Capt. James Barnes', x: 17, y: 10, hp: 81, order: until(17, 10, 6) },
+    { id: 'u_keith', side: 'union', type: 'artillery', name: '1st Indiana Heavy Artillery (Keith)', leader: 'Col. John Keith', x: 16, y: 12, hp: 81, order: until(16, 12, 14) },
+    { id: 'u_grierson', side: 'union', type: 'cavalry', name: "Grierson's Cavalry", leader: 'Col. Benjamin Grierson', x: 20, y: 5, hp: 63, order: { kind: 'defend', x: 19, y: 6, radius: 2 } },
+    // ---- Union: the fleet, above and below the town ----
+    { id: 'u_hartford', side: 'union', type: 'gunboat', name: 'USS Hartford', leader: 'Rear Adm. David Farragut', x: 1, y: 0, hp: 65, order: hold(1, 2, 2) },
+    { id: 'u_richmond', side: 'union', type: 'gunboat', name: 'USS Richmond', leader: 'Capt. James Alden', x: 3, y: 13, hp: 65, order: hold(2, 12, 2) },
+    { id: 'u_mortars', side: 'union', type: 'gunboat', name: 'Mortar Schooners', leader: 'Lower fleet', x: 5, y: 14, hp: 55 },
+
+    // ---- Confederate, left wing: Steedman ----
+    { id: 'c_shelby', side: 'confederate', type: 'infantry', name: '39th Mississippi (Shelby)', leader: 'Col. William Shelby', x: 5, y: 5, hp: 85, order: hold(5, 5) },
+    { id: 'c_wingfield', side: 'confederate', type: 'infantry', name: '9th Louisiana Rangers (Wingfield)', leader: 'Lt. Col. James Wingfield', x: 6, y: 5, hp: 65, order: hold(6, 5, 1) },
+    { id: 'c_locke', side: 'confederate', type: 'infantry', name: '1st Alabama (Locke)', leader: 'Lt. Col. Michael Locke', x: 8, y: 5, hp: 95, order: hold(8, 5, 1) },
+    { id: 'c_lyles', side: 'confederate', type: 'infantry', name: 'Arkansas Regiments (Lyles)', leader: 'Col. Oliver Lyles', x: 10, y: 5, hp: 95, order: hold(10, 5) },
+    { id: 'c_johnson', side: 'confederate', type: 'infantry', name: '15th Arkansas (Johnson)', leader: 'Col. Benjamin Johnson', x: 12, y: 5, hp: 95, order: hold(12, 5) },
+    { id: 'c_vaughan', side: 'confederate', type: 'infantry', name: '10th Arkansas (Vaughan)', leader: 'Lt. Col. E. L. Vaughan', x: 5, y: 8, hp: 85, order: hold(5, 8, 1) },
+    { id: 'c_herod', side: 'confederate', type: 'artillery', name: 'Commissary Hill Battery (Herod)', leader: 'Capt. Andrew Herod', x: 8, y: 6, hp: 95, order: hold(8, 6) },
+    // ---- Confederate, center: Beall ----
+    { id: 'c_provence', side: 'confederate', type: 'infantry', name: '16th Arkansas (Provence)', leader: 'Col. David Provence', x: 14, y: 6, hp: 95, order: hold(14, 6, 1) },
+    { id: 'c_edwards', side: 'confederate', type: 'infantry', name: '49th Alabama (Edwards)', leader: 'Col. Jeptha Edwards', x: 14, y: 7, hp: 95, order: hold(14, 7) },
+    { id: 'c_reid', side: 'confederate', type: 'infantry', name: '12th Arkansas (Reid)', leader: 'Col. Thomas Reid', x: 14, y: 8, hp: 85, order: hold(14, 8, 1) },
+    { id: 'c_abbay', side: 'confederate', type: 'artillery', name: '1st Mississippi Light Artillery (Abbay)', leader: 'Capt. George Abbay', x: 13, y: 7, hp: 95, order: hold(13, 7) },
+    // ---- Confederate, right wing: Miles ----
+    { id: 'c_whiteside', side: 'confederate', type: 'infantry', name: "Maxey's Battalion (Whiteside)", leader: 'Col. S. A. Whiteside', x: 14, y: 9, hp: 85, order: hold(14, 9) },
+    { id: 'c_brand', side: 'confederate', type: 'infantry', name: "Miles's Louisiana Legion (Brand)", leader: 'Lt. Col. Frederick Brand', x: 14, y: 10, hp: 85, order: hold(14, 10) },
+    { id: 'c_chinn', side: 'confederate', type: 'infantry', name: '9th Louisiana Battalion (Chinn)', leader: 'Capt. Bolling Chinn', x: 14, y: 11, hp: 75, order: hold(14, 11) },
+    { id: 'c_boone', side: 'confederate', type: 'artillery', name: "Boone's Battery (scrap iron)", leader: 'Capt. Richard Boone', x: 13, y: 9, hp: 95, order: hold(13, 9) },
+    // ---- Confederate: the river batteries ----
+    { id: 'c_demoralizer', side: 'confederate', type: 'artillery', name: 'Battery 4 (the Demoralizer)', leader: 'Lt. Col. Paul de Gournay', x: 4, y: 6, hp: 95, order: hold(4, 6) },
+    { id: 'c_river', side: 'confederate', type: 'artillery', name: 'River Batteries (Merchant)', leader: 'Maj. Anderson Merchant', x: 4, y: 9, hp: 85, order: hold(4, 9) },
+  ],
+
+  reinforcements: [
+    {
+      turn: 8, side: 'confederate',
+      units: [
+        { id: 'c_logan', side: 'confederate', type: 'cavalry', name: "Logan's Cavalry", leader: 'Col. John Logan', x: 21, y: 2, hp: 85, order: { kind: 'defend', x: 17, y: 4, radius: 2 } },
+      ],
+    },
+  ],
+
+  characters: [
+    { id: 'banks', name: 'Nathaniel P. Banks', title: 'Maj. Gen., Army of the Gulf', side: 'union', at: { x: 21, y: 7 } },
+    { id: 'weitzel', name: 'Godfrey Weitzel', title: 'Brig. Gen., the right wing', side: 'union', units: ['u_thomas', 'u_fearing', 'u_gooding', 'u_duryea'] },
+    { id: 'dwight', name: 'William Dwight', title: 'Brig. Gen., on the far right', side: 'union', units: ['u_vanzandt', 'u_guard3'] },
+    { id: 'cailloux', name: 'André Cailloux', title: 'Capt., 1st Louisiana Native Guards', side: 'union', units: ['u_guard1'] },
+    { id: 'grover', name: 'Cuvier Grover', title: 'Brig. Gen., 4th Division', side: 'union', units: ['u_birge', 'u_kimball', 'u_closson'] },
+    { id: 'augur', name: 'Christopher C. Augur', title: 'Maj. Gen., 1st Division', side: 'union', units: ['u_chapin', 'u_dudley', 'u_bainbridge', 'u_obrien'] },
+    { id: 'twsherman', name: 'Thomas W. Sherman', title: 'Brig. Gen., 2nd Division', side: 'union', units: ['u_nickerson', 'u_barnes', 'u_keith'] },
+    { id: 'dow', name: 'Neal Dow', title: 'Brig. Gen., 2nd Division', side: 'union', units: ['u_dow'] },
+    { id: 'grierson', name: 'Benjamin Grierson', title: 'Col., the cavalry', side: 'union', units: ['u_grierson'] },
+    { id: 'farragut', name: 'David G. Farragut', title: 'Rear Adm., commanding the fleet', side: 'union', units: ['u_hartford', 'u_richmond', 'u_mortars'] },
+    { id: 'gardner', name: 'Franklin Gardner', title: 'Maj. Gen., commanding Port Hudson', side: 'confederate', units: ['c_demoralizer', 'c_river', 'c_logan'], at: { x: 9, y: 9 } },
+    { id: 'igwsteedman', name: 'Isaiah G. W. Steedman', title: 'Col., the left wing', side: 'confederate', units: ['c_shelby', 'c_wingfield', 'c_locke', 'c_lyles', 'c_johnson', 'c_vaughan', 'c_herod'] },
+    { id: 'beall', name: 'William N. R. Beall', title: 'Brig. Gen., the center', side: 'confederate', units: ['c_provence', 'c_edwards', 'c_reid', 'c_abbay'] },
+    { id: 'wrmiles', name: 'William R. Miles', title: 'Col., the right wing', side: 'confederate', units: ['c_brand', 'c_whiteside', 'c_chinn', 'c_boone'] },
+    { id: 'narrator', name: 'May 1863', title: '', side: 'neutral' },
+  ],
+
+  briefing: {
+    union: [
+      "You command Banks's army. Port Hudson is shut in on every side, and you have more men than it has cartridges, or so you are told.",
+      'Weitzel and Grover are in the north, in the ravines. Augur and Sherman are in the east, in front of an open field.',
+      'In history they attacked hours apart. The enemy had time to walk from one attack to the next.',
+      "Colonel Miles's men, in the southeast, have three loaded rifles each. They fire back at full strength, however hard you hit them. Shell them from afar first.",
+      "The mortar schooners reach 7 tiles, but cannot move. Farragut's ships can fire over the bluff.",
+      'VICTORY: Capture Commissary Hill or Port Hudson with infantry (it takes two or more turns), or break the garrison (reduce it below 20% strength).',
+      'DEFEAT: Fail to win within 14 turns, or fall below 18% strength.',
+    ],
+    confederate: [
+      'You command the garrison of Port Hudson. There is a river behind you, and it is full of Yankees too.',
+      'The breastworks are strong in the east. In the north they were finished yesterday, mostly.',
+      'The enemy will not come everywhere at once. Move men from the quiet side to the loud one, and back.',
+      "Miles's three units on the southeast corner have three loaded rifles for every man, and fire back at full strength.",
+      "Logan's cavalry is outside the lines. It comes back on turn 8, behind the enemy.",
+      'VICTORY: Hold Commissary Hill and Port Hudson for 14 turns, or break the Union army (reduce it below 18% strength).',
+      'DEFEAT: Lose either of them, or fall below 20% strength.',
+    ],
+  },
+
+  events: [
+    {
+      id: 'intro',
+      trigger: 'start',
+      when: () => true,
+      lines: [
+        { speaker: 'banks', text: 'You will attack at the earliest hour practicable.' },
+        { speaker: 'weitzel', text: 'Now, then.' },
+        { speaker: 'twsherman', text: 'After lunch, then.' },
+        { speaker: 'gardner', text: 'I am a New Yorker, gentlemen. I am used to crowds. Keep behind the works, and let them come.', places: ['Port Hudson'] },
+      ],
+    },
+    {
+      id: 'ravines',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 2,
+      lines: [
+        { speaker: 'weitzel', text: 'The map said woods. It did not say that the woods were lying down, or that they were on the sides of a hole.', places: ['The bull pen'] },
+        { speaker: 'grover', text: 'I can hear you, but I cannot see you. I will come toward the noise.', to: 'weitzel' },
+      ],
+    },
+    {
+      id: 'desperate',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 3,
+      lines: [
+        { speaker: 'igwsteedman', text: 'The Fifteenth Arkansas is holding the ridge by the grist mill. They have begun to call it Fort Desperate.', to: 'gardner', places: ['Fort Desperate'] },
+        { speaker: 'gardner', text: 'Then hold it. That mill is the only cook I have left.', to: 'igwsteedman' },
+      ],
+    },
+    {
+      id: 'guards',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 4 && alive(s, 'u_guard1'),
+      lines: [
+        { speaker: 'dwight', text: 'Send in the Native Guards, down the river road. It is the only thing we have not tried.', places: ['Telegraph Road'] },
+        { speaker: 'narrator', text: 'Captain Cailloux was born a slave in Louisiana. He became a cigar maker, a boxer, and a captain. Many in Washington have been asking whether black soldiers will fight.' },
+        { speaker: 'cailloux', text: 'Steady, men! Steady! En avant, mes enfants! Suivez-moi!' },
+      ],
+    },
+    {
+      id: 'cailloux_falls',
+      trigger: 'afterAction',
+      when: (s) => s.turn >= 4 && !alive(s, 'u_guard1'),
+      lines: [
+        { speaker: 'narrator', text: 'A bullet broke his arm, and he went on, calling to his men in English and in French, until a shell killed him. When New Orleans buried him, thousands stood along the streets.' },
+      ],
+    },
+    {
+      id: 'lunch',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 6,
+      lines: [
+        { speaker: 'banks', text: 'I have listened for your muskets all morning, General. I find you in your tent.', to: 'twsherman' },
+        { speaker: 'twsherman', text: 'I was asked for the earliest hour practicable, sir. It has been a very impracticable morning.', to: 'banks' },
+        { speaker: 'banks', text: 'Attack now, or I will find somebody who can.', to: 'twsherman', places: ["Slaughter's field"] },
+      ],
+    },
+    {
+      id: 'dow_rides',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 7 && alive(s, 'u_dow'),
+      lines: [
+        { speaker: 'dow', text: 'I closed every saloon in the state of Maine. I believe that I can manage a ditch.' },
+        { speaker: 'augur', text: 'Volunteers with planks, poles and cotton bags to the front! You fill the ditch, and the rest of us run over you. That is the whole plan.' },
+      ],
+    },
+    {
+      id: 'three_rifles',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 7,
+      lines: [
+        { speaker: 'wrmiles', text: 'Three rifles to a man, all loaded. The gentlemen in the hospital will not be needing them today.' },
+        { speaker: 'gardner', text: 'And what is that in the cannon?', to: 'wrmiles' },
+        { speaker: 'wrmiles', text: 'Broken chain, spikes, and about four feet of the Clinton railroad. It was not running anyway.', to: 'gardner' },
+      ],
+    },
+    {
+      id: 'logan',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 8,
+      lines: [
+        { speaker: 'gardner', text: "That dust behind them is Logan's cavalry. He is outside, the lucky man." },
+        { speaker: 'grierson', text: 'A horse kicked me in the head when I was eight, and I have not trusted one since. Naturally they gave me seventeen hundred of them. Mount up!' },
+      ],
+    },
+    {
+      id: 'walking',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 10,
+      lines: [
+        { speaker: 'beall', text: 'My Arkansas men have fought on the north side this morning and on the east side this afternoon. They ask if there is a west side.', to: 'gardner' },
+        { speaker: 'gardner', text: 'There is. It has Admiral Farragut in it.', to: 'beall' },
+      ],
+    },
+    {
+      id: 'white_flag',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 13,
+      lines: [
+        { speaker: 'narrator', text: 'Late in the afternoon a colonel from New York, lying in front of the works with what is left of his men, has somebody hold up a white flag, to bring in the wounded.' },
+        { speaker: 'banks', text: 'One more hour of daylight. One more push.' },
+      ],
+    },
+    {
+      id: 'union_wavering',
+      trigger: 'afterAction',
+      when: (s) => s.turn > 5 && left(s, 'union') < 0.55,
+      lines: [
+        { speaker: 'grover', text: 'Five regiments, one after the other, up the same hill. I have run out of other ideas, and nearly out of regiments.', to: 'weitzel' },
+      ],
+    },
+    {
+      id: 'confed_wavering',
+      trigger: 'afterAction',
+      when: (s) => s.turn > 4 && left(s, 'confederate') < 0.55,
+      lines: [
+        { speaker: 'gardner', text: 'Clear the hospital. Anyone who can stand may lean on the breastworks.', to: 'beall' },
+      ],
+    },
+  ],
+
+  // Ullmann's regiments were really there, but were not sent into the assault. Gregg's brigade had really left Port Hudson for Mississippi in May.
+  edge: {
+    union: {
+      text: "Because Grant won at Champion Hill, nobody is coming to help Port Hudson, and Banks need not watch his back: Ullmann's new black regiments join the attack.",
+      unit: { id: 'u_ullmann', side: 'union', type: 'infantry', name: "Ullmann's Corps d'Afrique", leader: 'Brig. Gen. Daniel Ullmann', x: 6, y: 0, hp: 65 },
+    },
+    confederate: {
+      text: "Because you won at Champion Hill, Pemberton can send back what he borrowed: Gregg's brigade is in Port Hudson again.",
+      unit: { id: 'c_jgregg', side: 'confederate', type: 'infantry', name: "Gregg's Brigade", leader: 'Brig. Gen. John Gregg', x: 11, y: 7, hp: 85, order: { kind: 'defend', x: 10, y: 6, radius: 2 } },
+    },
+  },
+
+  outro: {
+    union: [
+      { speaker: 'banks', text: 'We are inside! Telegraph Washington. Telegraph the newspapers first.', places: ['Port Hudson'] },
+      { speaker: 'gardner', text: 'I asked for biscuits from Vicksburg, General. I see that they have sent you instead.', to: 'banks' },
+      { speaker: 'narrator', text: 'The next steamboat from St. Louis goes all the way to New Orleans. It had been two years. As for the Native Guards, an officer writes home that they "fought & acted superbly."' },
+    ],
+    confederate: [
+      { speaker: 'narrator', text: 'Banks sits down in front of Port Hudson for a siege. In June he asks for its surrender.' },
+      { speaker: 'gardner', text: 'My duty requires me to defend this position, and therefore I decline to surrender.', to: 'banks' },
+      { speaker: 'narrator', text: 'They will hold out for 48 days, and eat the mules. As for the Native Guards, a white officer writes home that they "fought & acted superbly." The question is asked less often after that.' },
+    ],
+  },
+};

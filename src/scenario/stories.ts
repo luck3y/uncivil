@@ -110,6 +110,36 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  dwight: {
+    note: "He left West Point without finishing, and made cloth in Boston. At Williamsburg he was wounded and left for dead, and the Confederates found him first. At Port Hudson he sent in the Native Guards, whom nobody had meant to use.",
+  },
+  cailloux: {
+    note: "Born a slave, he was free at 21, made cigars in New Orleans, and was known as one of the best boxers in the city. He gave his orders in English and French. At Port Hudson he led the charge with a broken arm until a shell killed him. When he was buried in New Orleans, thousands lined the streets.",
+  },
+  grover: {
+    note: "A Maine man whose older brother became governor of Oregon. His commission was dated the day after Fort Sumter fell, which made him senior to nearly everybody. He sent his regiments against Fort Desperate two and three at a time.",
+  },
+  augur: {
+    note: "He was in Grant's class at West Point. On the night that Lincoln was shot he went out into the street to call for anybody who could write shorthand, and he sent out the cavalry that caught Booth.",
+  },
+  twsherman: {
+    note: "Not a relative of the other Sherman, whatever people tell you. As a boy he walked from Newport, Rhode Island, to Washington to ask for a place at West Point. He lost a leg at Port Hudson, and his hometown paper printed a long obituary. He lived for 16 more years.",
+  },
+  dow: {
+    note: "The Napoleon of Temperance. As mayor of Portland he had the sale of alcohol banned in all of Maine, in 1851. Wounded at Port Hudson, he was captured while he was getting better. In 1880 he ran for president for the Prohibition Party. He lived to 93, sober.",
+  },
+  grierson: {
+    note: "A music teacher who was kicked by a horse at eight and was afraid of horses ever after. They put him in the cavalry. In April 1863 he led 1,700 men on them for 800 miles through Mississippi. After the war he commanded a black regiment, the 10th Cavalry, and stood up for it.",
+  },
+  igwsteedman: {
+    note: "Colonel of the 1st Alabama, he held the left of the line at Port Hudson, where the ground was worst and the first attacks came. He complained in writing that some of the garrison kept deserting, and that others in the same regiments were the best men he had.",
+  },
+  beall: {
+    note: "He held the center at Port Hudson, and was taken prisoner. Then he got the war's oddest job: the North let him open an office in New York City, sell Southern cotton there, and spend the money on clothes and blankets for Confederate prisoners.",
+  },
+  wrmiles: {
+    note: "He gathered up the rifles of the men in the hospital, so that each of his soldiers had three, loaded and ready. His cannon fired broken chain and pieces of railroad. Hardly anyone got within 70 yards of him.",
+  },
   tbailey: {
     note: "He joined the navy at 12 and had sailed around the world twice. His own ship, the Colorado, was too deep to get into the river, so he led the fleet past the forts in the little Cayuga. The next day he and a lieutenant walked through an angry crowd to New Orleans city hall, to ask for its surrender.",
   },

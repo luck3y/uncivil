@@ -261,11 +261,11 @@ export const BRANDY_STATION: Scenario = {
 
   edge: {
     union: {
-      text: "Because Grant won in Mississippi, Washington feels safe enough to lend horses: a brigade of Stahel's cavalry, left behind in history, rides with Gregg.",
+      text: "Because Port Hudson has fallen, the whole Mississippi is open, and Washington feels safe enough to lend horses: a brigade of Stahel's cavalry, left behind in history, rides with Gregg.",
       unit: { id: 'u_stahel', side: 'union', type: 'cavalry', name: "Stahel's Brigade", leader: 'Col. Othniel De Forest', x: 21, y: 12, hp: 70, order: { kind: 'defend', x: 12, y: 8, radius: 2 } },
     },
     confederate: {
-      text: "Because you won in Mississippi, Lee can call in more horsemen: Jenkins's brigade, still in the Shenandoah Valley in history, reaches Culpeper in time.",
+      text: "Because Port Hudson still holds, nobody asks Lee for men, and he can call in more horsemen: Jenkins's brigade, still in the Shenandoah Valley in history, reaches Culpeper in time.",
       unit: { id: 'c_jenkins', side: 'confederate', type: 'cavalry', name: "Jenkins's Brigade", leader: 'Brig. Gen. Albert G. Jenkins', x: 0, y: 9, hp: 75, order: { kind: 'defend', x: 10, y: 9, radius: 3 } },
     },
   },
