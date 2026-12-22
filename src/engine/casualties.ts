@@ -64,6 +64,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 369, killed: 261, wounded: 108 }, confederate: { total: 24, killed: 7, wounded: 17 } },
     note: "Nearly all the Union dead were in the Cumberland and the Congress, on the first day. From the battle's Wikipedia article.",
   },
+  'island-10-1862': {
+    strength: { union: side('about 23,000', 23000), confederate: side('about 7,000', 7000) },
+    losses: { union: { total: 78, killed: 23, wounded: 50, missing: 5 }, confederate: { total: 7030 } },
+    note: "The whole campaign, with New Madrid. Nearly all the Confederate loss is men who surrendered: Pope said 7,000, and it may have been fewer than 4,500. From the battle's Wikipedia article.",
+  },
   'shiloh-1862': {
     strength: { union: side('66,812', 66812), confederate: side('44,699', 44699) },
     losses: { union: { total: 13047, killed: 1754, wounded: 8408, missing: 2885 }, confederate: { total: 10699, killed: 1728, wounded: 8012, missing: 959 } },

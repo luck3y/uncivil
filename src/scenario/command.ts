@@ -104,6 +104,24 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: ['c_virginia'] }),
   ],
 
+  'island-10-1862': [
+    army('Army of the Mississippi', 'Pope', 'u_mower u_powell u_bryner', [
+      div('4th Division', 'Paine', 'u_morgan u_cumming u_matteson'),
+      div('1st Division', 'Stanley', 'u_groesbeck u_kirbysmith'),
+      div('2nd Division', 'Hamilton', 'u_worthington u_perczel u_sands'),
+      div('Cavalry Division', 'Granger', 'u_michigan'),
+    ], { at: { x: 5, y: 0 } }),
+    corps('Western Gunboat Flotilla', 'Foote', 'u_benton u_carondelet u_pittsburg u_moundcity u_stlouis u_cincinnati u_mortars', [
+      div('Flotilla Brigade', 'Buford', 'u_roberts'),
+    ], { at: ['u_benton'] }),
+    army('Garrison of Madrid Bend', 'Mackall', 'c_hudson', [
+      div('First Brigade', 'Walker', 'c_steedman c_clark c_baker c_henderson'),
+      div('Second Brigade', 'Gantt', 'c_smith c_cook c_brown'),
+      div('Artillery', 'Trudeau', 'c_rucker c_jackson c_humes c_hoadley c_upton c_stewart'),
+    ], { at: { x: 9, y: 10 } }),
+    corps('River Squadron', 'Hollins', 'c_mcrae c_polk c_livingston c_floating', [], { at: ['c_polk'] }),
+  ],
+
   'shiloh-1862': [
     army('Army of the Tennessee', 'Grant', 'u_webster', [
       div('1st Division', 'McClernand', 'u_marsh u_raith'),

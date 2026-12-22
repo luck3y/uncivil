@@ -130,6 +130,22 @@ EXTRA = [
         'WwwWWwwWWwwWWwwWWwwWW',
         '..WWwwWWwwWWwwWWww...',
     ]),
+    # Island No. 10: an ironclad with her chimneys on fire, going by the island under a bolt of lightning, on navy blue, black and orange
+    (('#1c2f5c', '#2b2b30', '#b4622a'), [
+        '...oo..oo......oo....',
+        '...o...o......oo.....',
+        '..oo..oo.....oooo....',
+        '...#...#.......oo....',
+        '...#...#......oo.....',
+        '...#...#......o......',
+        '..#######.........#..',
+        '.#ggggggg#.....#.###.',
+        '#g#o#o#o#g#...####g##',
+        '############..#gggggg',
+        '.##########..#ggggggg',
+        'WwwWWwwWWwwWWwwWWwwWW',
+        '..WWwwWWwwWWwwWWww...',
+    ]),
 ]
 
 

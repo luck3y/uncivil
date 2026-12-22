@@ -102,6 +102,11 @@ export interface Reinforcement {
   side: Side;
   /** Which way they come from, for the arrow at the map's edge. By default, the edge nearest to each unit. */
   from?: Edge;
+  /**
+   * They are waiting to be ferried over the water: nobody comes until one of their side's boats is in `area` at the start
+   * of its turn. Then they land `wait` turns later, but not before `turn`.
+   */
+  ferry?: { area: [x0: number, y0: number, x1: number, y1: number]; wait: number; /** what the place is called */ place: string };
   units: UnitSpec[];
   /** Optional dialog event id fired when they arrive. */
   eventId?: string;
@@ -243,6 +248,8 @@ export interface Scenario {
   routThreshold: Record<Side, number>;
   /** Set when the only way to win is to destroy every enemy unit. After turn `ordersEnd`, computer units stop guarding places and all attack. */
   annihilation?: { ordersEnd: number };
+  /** Units that nobody on foot can reach, over the water, and where they start when every last one must be destroyed. */
+  cutOff?: Record<string, Point>;
   /** The advanced rules in use (ADVANCED_RULES in rules.ts). Never in the tutorial. */
   advanced?: AdvancedRule[];
   /** In a campaign with veteran brigades: the stars each brigade has earned, by lineage (veterans.ts). */
@@ -364,6 +371,8 @@ export interface GameState {
    * here and not on the unit, so that what a unit did still counts once it is destroyed or has left the map.
    */
   dealt: Record<string, number>;
+  /** The turn on which a boat opened the way for men waiting to be ferried (Reinforcement.ferry). */
+  ferried?: number;
   /** Ids of units that have left the map by its way off (Scenario.exit). */
   escaped: string[];
   /** The side the computer plays against a human, for the difficulty setting; unset when there is no such side. */

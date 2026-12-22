@@ -21,6 +21,7 @@ import { GAINES_MILL } from './gainesmill';
 import { GALVESTON } from './galveston';
 import { GETTYSBURG } from './gettysburg';
 import { HAMPTON_ROADS } from './hamptonroads';
+import { ISLAND_10 } from './island10';
 import { MEMPHIS } from './memphis';
 import { NEW_ORLEANS } from './neworleans';
 import { PORT_HUDSON } from './porthudson';
@@ -39,7 +40,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, SHILOH, NEW_ORLEANS, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -74,6 +75,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "Norfolk was given up in the first week of the war, and the navy yard burned, not very well. A frigate called the Merrimack sank to the bottom with her engines still in her. The Confederates have raised her and covered her with iron. The navy has an ironclad of its own, built in about a hundred days by a Swede whom the admirals did not like. It left New York on Thursday.",
     confederate:
       "The Yankees burned the Norfolk navy yard when they left it, but not the hull of the Merrimack, which sank before it could finish burning. She is the Virginia now, with four inches of iron on her sides. Franklin Buchanan has her, and an untried crew, half of them soldiers. The blockade is anchored a few miles away, made of wood.",
+  },
+  [ISLAND_10.id]: {
+    union:
+      "Fort Donelson has cost the South its big fort at Columbus, and the next lock on the Mississippi is a sandbar called Island No. 10. John Pope has marched an army through the mud of Missouri to get behind it, and has arrived on the wrong side of the river. Andrew Foote has six ironclads on the right side of the river, and will not bring them past the guns. The two of them write to each other daily.",
+    confederate:
+      "Columbus has been given up, and its guns have gone down the river to Island No. 10. New Madrid was lost in a single day and a rainstorm, and the general who lost it has been promoted and sent away. William Mackall has his job now, with a few thousand men, a lake behind them, and one road out. It is a very strong position, as long as nobody gets around it.",
   },
   [SHILOH.id]: {
     union:

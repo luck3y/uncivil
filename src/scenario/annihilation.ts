@@ -12,6 +12,7 @@ const NAME: Record<Side, string> = { union: 'Union', confederate: 'Confederate' 
 const HANDICAP: Record<string, Partial<Record<Side, number>>> = {
   'wilsons-creek-1861': { confederate: 0.98 },
   'fort-donelson-1862': { union: 0.9, confederate: 0.98 },
+  'island-10-1862': { confederate: 0.96 },
   'shiloh-1862': { union: 0.82 },
   'antietam-1862': { union: 0.93 },
   'gettysburg-1863': { union: 0.97 },
@@ -51,13 +52,19 @@ const ending = (title: string, loser: Side): DialogLine[] => [
 ];
 
 export function annihilationVersion(s: Scenario, handicap = HANDICAP[s.id] ?? {}): Scenario {
-  const weigh = (u: UnitSpec): UnitSpec => ({ ...u, hp: Math.round((u.hp ?? 100) * (handicap[u.side] ?? 1)) });
+  // men stranded across the water could never be destroyed, so they start where the fighting is
+  const weigh = (u: UnitSpec): UnitSpec => ({ ...u, ...(s.cutOff?.[u.id] ? { ...s.cutOff[u.id], order: undefined } : {}), hp: Math.round((u.hp ?? 100) * (handicap[u.side] ?? 1)) });
   const brief = (side: Side, enemy: Side) => [...s.briefing[side].filter((l) => !/^(VICTORY|DEFEAT):/.test(l)), ...(s.mortars ? ['In this kind of battle the mortar boats can move, and hit ships as well.'] : []), ...orders(enemy)];
   return {
     ...s,
     annihilation: { ordersEnd: s.turnLimit },
     units: s.units.map(weigh),
-    reinforcements: s.reinforcements.map((r) => ({ ...r, units: r.units.map(weigh) })),
+    reinforcements: s.reinforcements.map((r) => ({
+      ...r,
+      // men waiting for a boat that has been sunk would never come, and the battle never end: they cross at once
+      ...(r.ferry ? { ferry: undefined, turn: 1 + r.ferry.wait } : {}),
+      units: r.units.map(weigh),
+    })),
     objectives: [],
     exit: undefined,
     // moored, they could be left facing forts out of their reach for good

@@ -4,7 +4,7 @@
 // at nightfall. The weights were fitted to computer-vs-computer battles by scripts/evalfit.ts.
 
 import { UNIT_STATS } from './data';
-import { contestHolder, fights, inLine, manhattan, pendingReinforcements, scattered, strength } from './rules';
+import { contestHolder, dueTurn, fights, inLine, manhattan, pendingReinforcements, scattered, strength } from './rules';
 import type { GameState, Side } from './types';
 
 const sign = (s: Side): number => (s === 'union' ? 1 : -1);
@@ -14,7 +14,7 @@ function coming(state: GameState, side: Side): number {
   if (!pendingReinforcements(state, side)) return 0;
   const sideStartedThisTurn = side === state.scenario.firstSide || state.active === side;
   return state.scenario.reinforcements
-    .filter((r) => r.side === side && (r.turn > state.turn || (r.turn === state.turn && !sideStartedThisTurn)))
+    .filter((r) => r.side === side && (dueTurn(state, r) > state.turn || (dueTurn(state, r) === state.turn && !sideStartedThisTurn)))
     .flatMap((r) => r.units)
     .filter((u) => inLine(u, state.scenario))
     .reduce((n, u) => n + (u.hp ?? 100), 0);

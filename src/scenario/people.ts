@@ -97,6 +97,15 @@ const LIVES: Record<string, [page: string, years: string]> = {
   kennon: ['CSS_Governor_Moore', '1830–1890'],
   jkduncan: ['Johnson_K._Duncan', '1827–1862'],
   ddporter: ['David_Dixon_Porter', '1813–1891'],
+  // Island No. 10
+  foote: ['Andrew_Hull_Foote', '1806–1863'],
+  jwbissell: ['Josiah_W._Bissell', '1818–1891'],
+  eapaine: ['Eleazer_A._Paine', '1815–1882'],
+  schamilton: ['Schuyler_Hamilton', '1822–1903'],
+  mackall: ['William_W._Mackall', '1817–1891'],
+  hollins: ['George_N._Hollins', '1799–1878'],
+  lmwalker: ['Lucius_M._Walker', '1829–1863'],
+  gantt: ['Edward_W._Gantt', '1829–1874'],
   // Port Hudson; Steedman and Miles have no article of their own
   banks: ['Nathaniel_P._Banks', '1816–1894'],
   weitzel: ['Godfrey_Weitzel', '1835–1884'],
@@ -275,7 +284,6 @@ const WAITING: [id: string, name: string, side: Side, page: string, years: strin
   ['jcdavis', 'Jefferson C. Davis', 'union', 'Jefferson_C._Davis', '1828–1879', 'Was at Fort Sumter, and led a division at Pea Ridge.'],
   ['keyes', 'Erasmus D. Keyes', 'union', 'Erasmus_D._Keyes', '1810–1895', 'Led the IV Corps on the Virginia Peninsula in 1862, at Seven Pines among other places.'],
   ['ord', 'Edward O. C. Ord', 'union', 'Edward_Ord', '1818–1883', 'Commanded the Army of the James in 1865, and helped cut off Lee at Appomattox.'],
-  ['foote', 'Andrew H. Foote', 'union', 'Andrew_Hull_Foote', '1806–1863', 'Led the gunboats on the western rivers in 1862, at Fort Henry, Fort Donelson and Island No. 10.'],
   ['ericsson', 'John Ericsson', 'union', 'John_Ericsson', '1803–1889', 'The Swedish-born inventor who designed the Monitor.'],
   ['vandorn', 'Earl Van Dorn', 'confederate', 'Earl_Van_Dorn', '1820–1863', 'Led the Confederate armies at Pea Ridge and Corinth in 1862.'],
   ['gwsmith', 'Gustavus W. Smith', 'confederate', 'Gustavus_Woodson_Smith', '1821–1896', 'Commanded the army for a day at Seven Pines, between the wounding of Johnston and the arrival of Lee.'],

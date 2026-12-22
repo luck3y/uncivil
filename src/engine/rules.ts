@@ -627,8 +627,9 @@ export function endTurn(state: GameState): TurnStartInfo {
     } else delete u.stunned;
   }
   const arrived: Unit[] = [];
+  if (state.ferried === undefined && sc.reinforcements.some((r) => r.ferry && r.side === next && ferryReady(state, r))) state.ferried = state.turn;
   for (const r of sc.reinforcements) {
-    if (r.turn !== state.turn || r.side !== next) continue;
+    if (dueTurn(state, r) !== state.turn || r.side !== next) continue;
     for (const spec of r.units) {
       if (getUnit(state, spec.id)) continue;
       const spot = freeTileNear(state, spec.x, spec.y, spec.type);
@@ -710,14 +711,24 @@ export function escape(state: GameState, u: Unit): void {
 /** How many of a side's civilians or wagons have been scattered or taken. */
 export function scattered(state: GameState, side: Side): number {
   const sc = state.scenario;
-  const all = [...sc.units, ...sc.reinforcements.filter((r) => r.turn <= state.turn).flatMap((r) => r.units)].filter((u) => u.side === side && inCare(u));
+  const all = [...sc.units, ...sc.reinforcements.filter((r) => dueTurn(state, r) <= state.turn).flatMap((r) => r.units)].filter((u) => u.side === side && inCare(u));
   return all.filter((u) => !state.units.some((v) => v.id === u.id) && !state.escaped.includes(u.id)).length;
 }
+
+/** Whether a boat is where these men need it, to cover their crossing. */
+const ferryReady = (state: GameState, r: Reinforcement): boolean => {
+  const [x0, y0, x1, y1] = r.ferry!.area;
+  return state.units.some((u) => u.side === r.side && isBoat(u) && u.x >= x0 && u.x <= x1 && u.y >= y0 && u.y <= y1);
+};
+
+/** The turn reinforcements arrive on: never (Infinity), as things stand, for men still waiting for a boat. */
+export const dueTurn = (state: GameState, r: Reinforcement): number =>
+  !r.ferry ? r.turn : state.ferried === undefined ? Infinity : Math.max(r.turn, state.ferried + r.ferry.wait);
 
 export function pendingReinforcements(state: GameState, side: Side): boolean {
   const sideStartedThisTurn = side === state.scenario.firstSide || state.active === side;
   return state.scenario.reinforcements.some(
-    (r) => r.side === side && (r.turn > state.turn || (r.turn === state.turn && !sideStartedThisTurn)),
+    (r) => r.side === side && (dueTurn(state, r) > state.turn || (dueTurn(state, r) === state.turn && !sideStartedThisTurn)),
   );
 }
 
@@ -746,8 +757,8 @@ export function reinforcementEdge(sc: Scenario, r: Reinforcement, u: UnitSpec): 
 export function comingArrivals(state: GameState): Arrival[] {
   const sc = state.scenario;
   const out: Arrival[] = [];
-  for (const r of [...sc.reinforcements].sort((a, b) => a.turn - b.turn)) {
-    const turns = r.turn - state.turn;
+  for (const r of [...sc.reinforcements].sort((a, b) => a.turn - b.turn || (a.ferry?.wait ?? 0) - (b.ferry?.wait ?? 0))) {
+    const turns = dueTurn(state, r) - state.turn;
     const here = turns < 0 || (turns === 0 && (r.side === sc.firstSide || r.side === state.active));
     if (here || turns > ARRIVAL_NOTICE) continue;
     for (const edge of ['north', 'south', 'east', 'west'] as Edge[]) {

@@ -180,6 +180,14 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Island No. 10
+  jwbissell: { face: 'round', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
+  eapaine: { face: 'gaunt', hair: GREY, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern', lined: true },
+  schamilton: { face: 'oval', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
+  mackall: { face: 'gaunt', hair: GREY, style: 'receding', beard: 'short', moustache: 'thick', brow: 'worried', lined: true },
+  hollins: { face: 'round', hair: WHITE, style: 'receding', beard: 'sideburns', brow: 'stern', lined: true },
+  lmwalker: { face: 'oval', hair: DARK, style: 'wavy', beard: 'goatee', moustache: 'thick', brow: 'stern' },
+  gantt: { face: 'oval', hair: BLACK_HAIR, style: 'wavy', moustache: 'thick', brow: 'calm' },
   // Port Hudson
   dwight: { face: 'round', hair: DARK, style: 'wavy', moustache: 'thick', brow: 'stern' },
   cailloux: { face: 'oval', hair: BLACK_HAIR, style: 'short', beard: 'goatee', moustache: 'thick', hat: 'kepi', brow: 'calm', skin: 'brown' },
@@ -462,6 +470,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'wilsons-creek-1861': ['skirmish', 'horsemen', 'gun'],
   'fort-donelson-1862': ['ironclad', 'fort', 'camp'],
   'hampton-roads-1862': ['ironclad', 'gun', 'flag'],
+  'island-10-1862': ['ironclad', 'fort', 'gun'],
   'shiloh-1862': ['camp', 'charge', 'infantry'],
   'new-orleans-1862': ['fort', 'gun', 'ironclad'],
   'memphis-1862': ['ironclad', 'fort', 'flag'],

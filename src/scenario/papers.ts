@@ -190,6 +190,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'hampton-roads-confederate', caption: "The battle seen from the shore, with a Union ship on fire. Kurz and Allison print, 1889." },
     },
   },
+  'island-10-1862': {
+    place: 'New Madrid, Missouri',
+    wikipedia: wiki('Battle_of_Island_Number_Ten'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'ISLAND No. 10 IS TAKEN!',
+        deck: 'A gunboat dressed as a haystack slips past in a thunderstorm. An army surrenders.',
+        text: "The Carondelet has passed the strongest battery on the Mississippi in the middle of the night, with a coal barge on one side, hay on the other, and both of her chimneys on fire. Commander Walke had hoped not to be noticed.\n\nGeneral Pope then crossed the river behind the enemy, who had one road and found him on it. The General has sent this newspaper a full account of his victory, and another one in case the first is lost.",
+      },
+      confederate: {
+        headline: 'THE RIVER IS STILL SHUT!',
+        deck: 'Gunboats and mortars go home. Pope is left standing on the wrong bank.',
+        text: "The Yankees have thrown shells at Island No. 10 for three weeks, and have damaged it, but not so that anybody could tell. It is a sandbar. General Mackall reports that it is as good as new.\n\nThe enemy also dug a canal twelve miles long through a forest to get around us. It is a very fine canal. It has turned out too shallow for his gunboats, and we thank him for improving Missouri.",
+      },
+    },
+    history: {
+      headline: 'POPE TAKES AN ARMY',
+      deck: 'One gunboat gets past the island, and the garrison is lost.',
+      text: "New Madrid fell on March 14, but the island stopped the gunboats, and without them Pope's army could not cross. On the night of April 4, in a storm, Henry Walke ran the Carondelet past the batteries. The Pittsburg followed two nights later.\n\nOn April 7 the army crossed. Mackall's men tried to get away through Tiptonville, found Pope there first, and surrendered early on April 8. The same two days saw the battle of Shiloh, and few people noticed anything else.",
+      losses: 'The whole campaign: Union 23 killed, 50 wounded and 5 missing. Confederate about 30 killed and wounded, and between 4,500 and 7,000 captured.',
+    },
+    pictures: {
+      union: { file: 'island-10-union', caption: 'The flotilla and the mortar rafts shell Island No. 10. Print, about 1862.' },
+      confederate: { file: 'island-10-confederate', caption: "Steamers that the Confederates sank below the island. Alexander Simplot, Harper's Weekly, May 3, 1862." },
+    },
+  },
   'shiloh-1862': {
     place: 'Pittsburg Landing, Tennessee',
     wikipedia: wiki('Battle_of_Shiloh'),

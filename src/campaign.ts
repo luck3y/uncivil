@@ -1,7 +1,7 @@
 // Campaign progress, remembered in the browser when storage is available.
 
 import { commanderOf } from './engine/bonus';
-import { fights, ruleList, type AdvancedRule } from './engine/rules';
+import { dueTurn, fights, ruleList, type AdvancedRule } from './engine/rules';
 import type { Career, GameState, Scenario, Side, Unit, UnitSpec, WinReason } from './engine/types';
 import { lineageOf, MAX_STARS, STAR_DAMAGE } from './engine/veterans';
 import { BATTLES } from './scenario/index';
@@ -158,8 +158,8 @@ export function recordBattle(id: string, result: BattleRecord, state?: GameState
 }
 
 /** The lineages of every unit that fought in a battle: there from the start, or arrived by its end. */
-function lineagesIn(scenario: Scenario, byTurn = Infinity): Set<string> {
-  const specs = [...scenario.units, ...scenario.reinforcements.filter((r) => r.turn <= byTurn).flatMap((r) => r.units)];
+function lineagesIn(scenario: Scenario, state?: GameState): Set<string> {
+  const specs = [...scenario.units, ...scenario.reinforcements.filter((r) => !state || dueTurn(state, r) <= state.turn).flatMap((r) => r.units)];
   return new Set(specs.map((u) => lineageOf({ side: u.side, name: u.name, type: u.type })).filter((k): k is string => !!k));
 }
 
@@ -186,7 +186,7 @@ function updateVeterans(c: Campaign, state: GameState): VeteranNews[] {
     const k = lineageOf({ side: u.side, name: u.name, type: u.type });
     if (k) dealt.set(k, (dealt.get(k) ?? 0) + (state.dealt[u.id] ?? 0));
   }
-  for (const k of lineagesIn(state.scenario, state.turn)) {
+  for (const k of lineagesIn(state.scenario, state)) {
     if (!RECURRING.has(k)) continue;
     const had = c.veterans[k] ?? 0;
     const done = dealt.get(k);
@@ -217,7 +217,7 @@ export const careerOf = (merit: number): Career | null => (merit >= PROMOTED_AT 
  */
 function updateCareers(c: Campaign, state: GameState): CareerNews[] {
   const sc = state.scenario;
-  const specs = [...sc.units, ...sc.reinforcements.filter((r) => r.turn <= state.turn).flatMap((r) => r.units)];
+  const specs = [...sc.units, ...sc.reinforcements.filter((r) => dueTurn(state, r) <= state.turn).flatMap((r) => r.units)];
   const tally = new Map<string, { ch: Scenario['characters'][number]; net: number }>();
   for (const spec of specs) {
     if (!fights(spec)) continue;
@@ -268,6 +268,7 @@ export type Theater = 'East' | 'West';
 const WEST = new Set([
   'wilsons-creek-1861',
   'fort-donelson-1862',
+  'island-10-1862',
   'shiloh-1862',
   'new-orleans-1862',
   'memphis-1862',

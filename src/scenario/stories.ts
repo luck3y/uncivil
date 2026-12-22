@@ -110,6 +110,27 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  jwbissell: {
+    note: "A banker and builder who raised his own regiment of engineers. At New Madrid they cut a canal through a drowned forest. His officers called him a tyrant, Grant suspected him of talking to the newspapers, and he resigned in 1863 rather than be put on trial.",
+  },
+  eapaine: {
+    note: "A lawyer from Illinois, and a friend of Lincoln's. He wrote a drill book for the militia in 1843. He was harsh with civilians in Tennessee and Kentucky, and had suspected spies shot in the town square of Gallatin. He was removed in 1864.",
+  },
+  schamilton: {
+    note: "A grandson of Alexander Hamilton, and a brother-in-law of General Halleck. In Mexico a lance went right through his chest, and he lived. He wrote a history of the American flag, and joined up in 1861 as a private.",
+  },
+  mackall: {
+    note: "He was sent to Island No. 10 after it had already gone wrong, and surrendered it about three weeks later. Then he was chief of staff to Bragg, whom he had known at West Point, and to Joseph Johnston. When Hood took over from Johnston, he declined to stay.",
+  },
+  hollins: {
+    note: "He joined the navy in 1814, was captured by the British, and fought the Barbary pirates under Decatur. In the 1850s he shelled a whole town in Nicaragua flat, and nobody was hurt. After the war he was the crier of the city court in Baltimore.",
+  },
+  lmwalker: {
+    note: "A nephew of President Polk. In 1863 General Marmaduke doubted his courage, and he sent a challenge. They fought with revolvers at dawn. Both missed, and then Marmaduke did not. Walker forgave him before he died.",
+  },
+  gantt: {
+    note: "He made fiery speeches for secession, and was elected to Congress just in time not to go. After his capture he changed his mind about all of it, went over to the Union in 1863, and spoke against slavery. After the war he worked for the Freedmen's Bureau.",
+  },
   dwight: {
     note: "He left West Point without finishing, and made cloth in Boston. At Williamsburg he was wounded and left for dead, and the Confederates found him first. At Port Hudson he sent in the Native Guards, whom nobody had meant to use.",
   },
