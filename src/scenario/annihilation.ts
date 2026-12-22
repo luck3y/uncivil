@@ -34,6 +34,7 @@ const HANDICAP: Record<string, Partial<Record<Side, number>>> = {
   'mobile-bay-1864': { union: 0.84 },
   'port-hudson-1863': { union: 1.11 },
   'gaines-mill-1862': { union: 0.98 },
+  'malvern-hill-1862': { union: 0.98 },
   'second-bull-run-1862': { union: 0.93 },
   'iuka-1862': { union: 0.845 },
   'corinth-1862': { confederate: 0.97 },

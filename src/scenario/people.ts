@@ -106,6 +106,10 @@ const LIVES: Record<string, [page: string, years: string]> = {
   hollins: ['George_N._Hollins', '1799–1878'],
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
+  // Malvern Hill
+  hunt: ['Henry_Jackson_Hunt', '1819–1889'],
+  chilton: ['Robert_H._Chilton', '1815–1879'],
+  trimble: ['Isaac_R._Trimble', '1802–1888'],
   // Chantilly
   isstevens: ['Isaac_Stevens', '1818–1862'],
   hstevens: ['Hazard_Stevens', '1842–1918'],

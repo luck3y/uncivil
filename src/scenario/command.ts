@@ -238,6 +238,34 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 5, y: 3 } }),
   ],
 
+  'malvern-hill-1862': [
+    army('Army of the Potomac', 'McClellan', 'u_galena u_aroostook', [
+      corps('V Corps', 'Porter', '', [
+        div("Morell's Division", 'Morell', 'u_martindale u_griffin u_butterfield u_berdan u_ames'),
+        div("Sykes's Division", 'Sykes', 'u_buchanan u_lovell u_warren u_weeden'),
+        div('Artillery Reserve', 'Hunt', 'u_tyler'),
+      ], { at: { x: 10, y: 11 } }),
+      corps('IV Corps', 'Keyes', '', [div("Couch's Division", 'Couch', 'u_howe u_abercrombie u_palmer u_kingsbury')], { at: 'away' }),
+      corps('II Corps', 'Sumner', '', [
+        div("Richardson's Division", 'Richardson', 'u_caldwell u_meagher'),
+        div("Sedgwick's Division", 'Sedgwick', 'u_burns'),
+      ], { at: 'away' }),
+      corps('III Corps', 'Heintzelman', '', [div("Hooker's Division", 'Hooker', 'u_sickles')], { at: 'away' }),
+    ], { at: 'away' }),
+    army('Army of Northern Virginia', 'R. E. Lee', 'c_pegram', [
+      corps("Magruder's Command", 'Magruder', 'c_cobb c_barksdale', [
+        div("D. R. Jones's Division", 'D. R. Jones', 'c_toombs c_gtanderson'),
+        div("McLaws's Division", 'McLaws', 'c_semmes c_kershaw'),
+      ]),
+      corps("Huger's Division", 'Huger', 'c_ransom c_mahone c_wright c_armistead'),
+      corps("Jackson's Command", 'T. J. Jackson', 'c_poague', [
+        div("D. H. Hill's Division", 'D. H. Hill', 'c_gordon c_tew c_garland c_colquitt c_ripley'),
+        div("Ewell's Division", 'Ewell', 'c_trimble c_stafford'),
+        div("Jackson's Division", 'T. J. Jackson', 'c_winder c_lawton'),
+      ], { at: { x: 14, y: 0 } }),
+    ], { at: { x: 11, y: 1 } }),
+  ],
+
   'second-bull-run-1862': [
     army('Army of Virginia', 'Pope', '', [
       corps('I Corps', 'Sigel', 'u_milroy u_sigelguns', [

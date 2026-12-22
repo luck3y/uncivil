@@ -180,6 +180,10 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Malvern Hill
+  hunt: { face: 'round', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
+  chilton: { face: 'oval', hair: GREY, style: 'receding', beard: 'whiskers', moustache: 'thick', brow: 'calm' },
+  trimble: { face: 'gaunt', hair: DARK, style: 'wavy', moustache: 'droop', brow: 'stern' },
   // Chantilly
   hstevens: { face: 'oval', hair: DARK, style: 'wavy', moustache: 'droop', brow: 'worried' },
   poe: { face: 'round', hair: DARK, style: 'short', beard: 'full', moustache: 'thick', brow: 'calm' },
@@ -567,6 +571,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'seven-pines-1862': ['skirmish', 'train', 'infantry'],
   'memphis-1862': ['ironclad', 'fort', 'flag'],
   'gaines-mill-1862': ['charge', 'gun', 'infantry'],
+  'malvern-hill-1862': ['gun', 'charge', 'infantry'],
   'second-bull-run-1862': ['train', 'infantry', 'charge'],
   'chantilly-1862': ['skirmish', 'horsemen', 'charge'],
   'antietam-1862': ['infantry', 'general', 'charge'],

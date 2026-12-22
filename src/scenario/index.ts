@@ -35,6 +35,7 @@ import { CRATER } from './crater';
 import { MOBILE_BAY } from './mobilebay';
 import { NASHVILLE } from './nashville';
 import { PERRYVILLE } from './perryville';
+import { MALVERN_HILL } from './malvernhill';
 import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
 import { WILSONS_CREEK } from './wilsonscreek';
@@ -46,7 +47,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -108,6 +109,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "In the East, George McClellan has brought a hundred thousand men up the Peninsula by ship, and has crept to within six miles of Richmond. Yesterday the rebels attacked his right, north of the Chickahominy, and were thrown back. McClellan believes that they have twice as many men as he has. He has told Fitz John Porter to hold on for one more day, while he moves his supplies.",
     confederate:
       "In the East, George McClellan's huge army is six miles from Richmond. Joe Johnston is wounded, and Robert E. Lee has taken his place. The newspapers call him Granny Lee, because he is so careful. He has just left twenty-five thousand men in front of McClellan, sent all the others across the Chickahominy, and called Stonewall Jackson down from the Valley to help.",
+  },
+  [MALVERN_HILL.id]: {
+    union:
+      "McClellan has decided that he is not retreating. He is changing his base. For four days the army has changed its base down one narrow road through the swamps, with the enemy behind it, and it has left its hospitals and a mountain of burning supplies on the way. Now it can see the masts of its ships. Between it and Lee there is one last hill, and Colonel Hunt has been putting cannon on it since yesterday.",
+    confederate:
+      "Lee has driven McClellan from the gates of Richmond, and has tried to trap him every day for a week. Every day something has gone wrong: a road, a map, a general. Yesterday at Glendale the trap was nearly shut. This morning somebody told him that McClellan would probably get away. Yes, said Lee, he will get away, because I cannot have my orders carried out. He is about to give some more.",
   },
   [SECOND_BULL_RUN.id]: {
     union:

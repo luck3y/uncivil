@@ -379,6 +379,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'gainesmill-confederate', caption: 'Confederates capture disabled guns. Sketch by Alfred Waud.' },
     },
   },
+  'malvern-hill-1862': {
+    place: 'Malvern Hill, Virginia',
+    wikipedia: wiki('Battle_of_Malvern_Hill'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'THE GUNS OF MALVERN HILL!',
+        deck: 'Lee attacks a hundred cannon across an open field. He will not do it twice.',
+        text: "The rebels came out of the woods a brigade at a time, all afternoon, and Colonel Hunt's batteries were waiting for each of them. The gunners say that they never had so clear a view, and that they do not want another.\n\nThe army is victorious, and in splendid spirits. It will therefore withdraw. General McClellan, who watched part of the battle from a ship, explains that this is not a retreat. It is a change of base. Our correspondent has now changed his base five times in a week, and has lost his trunk.",
+      },
+      confederate: {
+        headline: "McCLELLAN'S LAST HILL TAKEN!",
+        deck: 'The whole army charges at once, more or less, on the signal of a yell.',
+        text: "General Lee's men are on Malvern Hill tonight, among more captured cannon than anybody can count. The enemy is between them and the river, and cannot swim.\n\nThe victory was won by the simplest of orders: one brigade was to shout, and all the others were to follow. There was some confusion as to who had shouted, and why. General Magruder arrived by the Quaker Road, after first arriving by the other Quaker Road. General Huger has been found.",
+      },
+    },
+    history: {
+      headline: 'IT WAS NOT WAR, IT WAS MURDER',
+      deck: 'Three waves of attacks fail against the Union guns, and McClellan retreats regardless.',
+      text: "Lee hoped to break the Union line with cannon, but his batteries came up one at a time and were wrecked one at a time. His order told fifteen brigades to charge when they heard one of them yell. Hours later, some reports that the enemy was leaving, and a yell, set them going, a few at a time.\n\nNone reached the guns. Fitz John Porter wanted to march on Richmond. McClellan marched to the river, and the Seven Days were over. Lee had saved his capital, and lost some twenty thousand men doing it.",
+      losses: 'Killed, wounded and missing: Union about 3,000, Confederate about 5,650.',
+    },
+    pictures: {
+      union: { file: 'malvernhill-union', caption: "Berdan's sharpshooters in the wheat below the hill. Drawing by Allen C. Redwood, 1887." },
+      confederate: { file: 'malvernhill-confederate', caption: "The charge, as Harper's Weekly saw it. July 26, 1862." },
+    },
+  },
   'second-bull-run-1862': {
     place: 'Manassas, Virginia',
     wikipedia: wiki('Second_Battle_of_Bull_Run'),

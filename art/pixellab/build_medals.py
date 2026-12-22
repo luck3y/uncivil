@@ -248,6 +248,23 @@ EXTRA = [
         '......#o#............',
         '......##.............',
     ]),
+    # Malvern Hill: a signpost to the Quaker Road, and to the other Quaker Road, on wheat, gunsmoke and river blue
+    (('#c9a24a', '#8d9096', '#3f6fa3'), [
+        '.........###.........',
+        '.........#c#.........',
+        '..###############....',
+        '.#cccccccccccccc#....',
+        '#cooooooooooooooc#...',
+        '.#cccccccccccccc#....',
+        '..###############....',
+        '.........#c#.........',
+        '....###############..',
+        '....#cccccccccccccc#.',
+        '...#cooooooooooooooc#',
+        '....#cccccccccccccc#.',
+        '....###############..',
+        '.........#c#.........',
+    ]),
 ]
 
 

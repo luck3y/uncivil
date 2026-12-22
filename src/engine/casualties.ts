@@ -101,6 +101,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 7337, killed: 1005, wounded: 3107, missing: 3236 }, confederate: { total: 7993, killed: 1483, wounded: 6402, missing: 108 } },
     note: WIKI,
   },
+  'malvern-hill-1862': {
+    strength: { union: side('about 54,000, a third of them engaged', 54000), confederate: side('about 55,000, some 30,000 engaged', 55000) },
+    losses: { union: { total: 3000 }, confederate: { total: 5650 } },
+    note: WIKI,
+  },
   'second-bull-run-1862': {
     strength: { union: side('about 62,000 engaged', 62000), confederate: side('50,000', 50000) },
     losses: { union: { total: 14462 }, confederate: { total: 7298, killed: 1096, wounded: 6202 } },

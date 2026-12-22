@@ -110,6 +110,15 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  hunt: {
+    note: 'He helped to write the book on field artillery that the whole Union army used, and hated to see a shell wasted. At Gettysburg he made his guns stop firing before the great charge, to save ammunition and to make the Confederates think that they were wrecked.',
+  },
+  chilton: {
+    note: "In Mexico he carried a wounded colonel out of the fire at Buena Vista. The colonel was Jefferson Davis. As Lee's chief of staff he signed the order for Malvern Hill, and in September the one that was found by the enemy wrapped around three cigars.",
+  },
+  trimble: {
+    note: 'He was sixty at Malvern Hill, and had built railroads for thirty years. In 1861 he burned the railroad bridges around Baltimore to keep the Union army out of it. A bullet broke his leg at Second Bull Run, and another hit the same leg at Gettysburg. It had to come off, and he complained that if they had done it the first time, the second bullet would have missed.',
+  },
   isstevens: {
     note: 'He was first in his class at West Point, and surveyed a railroad route to the Pacific. As governor of Washington Territory he forced treaties on its peoples that took most of their land, and declared martial law when judges objected. He was killed leading the charge at Chantilly, and was found with the flag still in his hands.',
   },
