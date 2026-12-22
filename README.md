@@ -599,7 +599,7 @@ in the Options window, or the **S** key, separately from the music. The setting 
 | Selecting units, pressing buttons, ending the turn | A soft beep |
 | Turns, reinforcements, victory, defeat | Bugle calls and drums |
 
-The sounds are in `src/audio/sfx.ts`, and the clips in `src/assets/sounds` are played by `src/audio/clips.ts`. `npx tsx scripts/make-sounds.ts` lists them, and `--make` makes any that are missing. Making them needs an `ELEVENLABS_API_KEY` in `.env` and uses ElevenLabs credits. Playing the game needs neither.
+On the menus a cannon fires far away now and then (`src/audio/farGuns.ts`). The sounds are in `src/audio/sfx.ts`, and the clips in `src/assets/sounds` are played by `src/audio/clips.ts`. `npx tsx scripts/make-sounds.ts` lists them, and `--make` makes any that are missing. Making them needs an `ELEVENLABS_API_KEY` in `.env` and uses ElevenLabs credits. Playing the game needs neither.
 
 ## Project layout
 

@@ -35,6 +35,7 @@ const SOUNDS: Record<string, Sound> = {
   shot: { text: `One single rifle shot, black powder, sharp crack, distant echo. ${FIELD}`, dur: 1.5, takes: 2 },
   charge: { text: `A short cavalry melee: hooves, a few pistol shots and sabers clashing. ${FIELD}`, dur: 2 },
   cannon: { text: `One black powder field cannon fires, close, deep heavy boom with a long rolling echo. A single shot. ${FIELD}`, dur: 2.5, takes: 2 },
+  'cannon-far': { text: 'One black powder cannon fired miles away beyond the hills, a soft, dull, low thump and a faint rumble dying away. Very distant and muffled, a single shot, quiet countryside. No music, no voices, no birds.', dur: 4, takes: 3 },
   shell: { text: 'An artillery shell whistling overhead, falling in pitch, no explosion. No music.', dur: 1.5 },
   explosion: { text: `An artillery shell bursts on the ground, close, then dirt and splinters rain down. One explosion. ${FIELD}`, dur: 2.5, takes: 2 },
   thunder: { text: 'One clap of thunder, then a long roll fading away over the hills. No rain, no music.', dur: 5 },

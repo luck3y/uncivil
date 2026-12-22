@@ -61,6 +61,11 @@ class MusicPlayer {
     return this.ctx;
   }
 
+  /** On the menus, rather than in a battle or with the crab. True even while the music is muted. */
+  get onMenus(): boolean {
+    return this.playlist === 'title';
+  }
+
   get nowPlaying(): string | null {
     return this.enabled && this.tune ? this.tune.def.title : null;
   }

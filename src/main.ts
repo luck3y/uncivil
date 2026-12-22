@@ -6,6 +6,7 @@ import { CampaignScene } from './scenes/CampaignScene';
 import { GalleryScene } from './scenes/GalleryScene';
 import { SelectScene } from './scenes/SelectScene';
 import { TitleScene } from './scenes/TitleScene';
+import { startFarGuns } from './audio/farGuns';
 import { loadFonts } from './ui/fonts';
 import { watchErrors } from './ui/bugReport';
 import { updateAtStart } from './ui/update';
@@ -33,6 +34,7 @@ void Promise.all([updateAtStart(), loadFonts()]).then(([reloading]) => {
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.NO_CENTER },
     scene: [TitleScene, SelectScene, CampaignScene, GalleryScene, AchievementsScene, UnitsScene, BattleScene],
   });
+  startFarGuns();
   // the dev server only: the build leaves this out, so the live site has no such handle
   if (import.meta.env.DEV) window.__game = game;
 });
