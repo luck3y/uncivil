@@ -164,7 +164,7 @@ const LOOKS: Record<string, Look> = {
   toombs: { face: 'round', hair: DARK, style: 'wavy', beard: 'goatee', brow: 'stern', lined: true },
   aphill: { face: 'gaunt', hair: AUBURN, style: 'short', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'stern' },
   stuart: { hair: AUBURN, beard: 'long', moustache: 'curled', hat: 'plumed', brow: 'calm' },
-  // Hampton Roads, until portraits-10 is made (art/pixellab/portraits-10-prompts.md)
+  // Hampton Roads, for when portraits-10 cannot be loaded
   vanbrunt: { face: 'round', hair: WHITE, style: 'receding', beard: 'sideburns', hat: 'kepi', brow: 'worried', lined: true },
   gumorris: { face: 'oval', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
   jbsmith: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
@@ -278,6 +278,17 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'banks', 'keyes', 'ord', 'farragut',
       'wejones', 'whflee', 'hbmcclellan', 'magruder',
       'vandorn', 'mahone', 'gardner', 'gwsmith',
+    ],
+  },
+  // the last nine are for battles that may come later
+  {
+    key: 'portraits-10',
+    url: new URL('../assets/portraits/portraits-10.png', import.meta.url).href,
+    who: [
+      'vanbrunt', 'gumorris', 'jbsmith', 'worden',
+      'sdgreene', 'cjones', 'jrtucker', 'foote',
+      'ddporter', 'walke', 'ellet', 'weitzel',
+      'csnavy', 'riverboat', 'jkduncan', 'ericsson',
     ],
   },
   // before the shared faces, where Granger still has his old one: the first sheet with a name on it counts

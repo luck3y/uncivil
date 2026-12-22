@@ -1,7 +1,7 @@
 # PixelLab prompts: portraits 10
 
-Prompt for `portraits-10-sheet.png`: the seven people of Hampton Roads who are drawn from `LOOKS` in `src/ui/portraits.ts`
-now, and nine for battles that may come later (New Orleans, Memphis, Island No. 10, Port Hudson). Made to match sheets 1 to 9;
+Prompt for `portraits-10-sheet.png`: the seven people of Hampton Roads who were drawn from `LOOKS` in `src/ui/portraits.ts`
+before, and nine for battles that may come later (New Orleans, Memphis, Island No. 10, Port Hudson). Made to match sheets 1 to 9;
 give PixelLab `portraits-9-sheet.png` as the style reference if it takes one.
 
 ## The whole sheet
@@ -45,7 +45,7 @@ Row 4, left to right:
 1. **Gershom J. Van Brunt** (`vanbrunt`), 2. **George U. Morris** (`gumorris`), 3. **Joseph B. Smith** (`jbsmith`), 4. **John L. Worden** (`worden`)
 5. **Samuel Dana Greene** (`sdgreene`), 6. **Catesby ap Roger Jones** (`cjones`), 7. **John R. Tucker** (`jrtucker`), 8. **Andrew H. Foote** (`foote`)
 9. **David Dixon Porter** (`ddporter`), 10. **Henry Walke** (`walke`), 11. **Charles Ellet Jr.** (`ellet`), 12. **Godfrey Weitzel** (`weitzel`)
-13. **A spare Confederate navy officer**, 14. **A spare riverboat captain**, 15. **Johnson K. Duncan** (`jkduncan`), 16. **John Ericsson** (`ericsson`)
+13. **A spare Confederate navy officer** (`csnavy`), 14. **A spare riverboat captain** (`riverboat`), 15. **Johnson K. Duncan** (`jkduncan`), 16. **John Ericsson** (`ericsson`)
 
 The looks are not from photographs, and several ages are guesses; Morris's is only a guess. Check a wartime photograph where
 there is one, above all for Worden, Greene, Porter, Foote and Ericsson, and change the line to match.

@@ -1,0 +1,22 @@
+Portraits 10: Hampton Roads, and faces for later battles
+========================================================
+
+Made with PixelLab. This is the copy used by the game. The original sheet and its prompts are in art/pixellab.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background.
+
+  1,1  Gershom J. Van Brunt: navy cap, white side whiskers, worried (id: vanbrunt)
+  2,1  George U. Morris: wavy dark hair, full dark beard (id: gumorris)
+  3,1  Joseph B. Smith: brown hair, moustache and side whiskers (id: jbsmith)
+  4,1  John L. Worden: receding dark hair, very long dark beard (id: worden)
+  1,2  Samuel Dana Greene: very young, dark hair, small moustache (id: sdgreene)
+  2,2  Catesby ap Roger Jones, Confederate: receding dark hair, full dark beard (id: cjones)
+  3,2  John R. Tucker, Confederate: gray cap, full gray beard (id: jrtucker)
+  4,2  Andrew H. Foote: gray hair and beard, grim (id: foote)
+  1,3  David Dixon Porter: black hair, very full black beard, grin (id: ddporter)
+  2,3  Henry Walke: gray hair, clean-shaven (id: walke)
+  3,3  Charles Ellet Jr.: spectacles, gray beard (id: ellet)
+  4,3  Godfrey Weitzel: dark moustache and goatee (id: weitzel)
+  1,4  A Confederate navy officer, nobody in particular: brown hair, moustache and side whiskers (id: csnavy)
+  2,4  A riverboat captain, nobody in particular: tall black hat, black chin beard (id: riverboat)
+  3,4  Johnson K. Duncan, Confederate: dark hair, dark moustache (id: jkduncan)
+  4,4  John Ericsson: gray side whiskers, black coat (id: ericsson)

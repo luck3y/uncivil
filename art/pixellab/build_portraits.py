@@ -87,6 +87,18 @@ for y in range(204, 210):
             ninth.putpixel((x, y), (0xf5, 0xba, 0x8f, 255))
 save(ninth, 9)
 
+tenth = load(10)
+# the riverboat captain came out lobster red too
+RED = {0xd87150: 0xe69668, 0xb34f3e: 0xc67452, 0x8f3832: 0x9e5541, 0x712b2c: 0x7c3f35}
+for y in range(3 * CELL, 4 * CELL):
+    for x in range(CELL, 2 * CELL):
+        r, g, b, a = tenth.getpixel((x, y))
+        new = RED.get(r << 16 | g << 8 | b)
+        if new and a:
+            tenth.putpixel((x, y), (new >> 16, new >> 8 & 255, new & 255, a))
+tenth.putpixel((59, 2 * CELL), (0, 0, 0, 0))  # a speck of Greene's coat in Porter's cell
+save(tenth, 10)
+
 # The politicians' rows are off the grid: stand each one on the bottom of its cell
 politicians = load('politicians')
 even = Image.new('RGBA', politicians.size)

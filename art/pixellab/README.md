@@ -109,6 +109,10 @@ Keyes, Ord, Farragut; William E. Jones, Rooney Lee, Henry B. McClellan, Magruder
 `portraits-9-sheet.png` has 16 more, from [portraits-9-prompts.md](portraits-9-prompts.md): Myer, Burrell, Renshaw, Wainwright; Edward
 Lea, Craven, Drayton, Jouett; Alden, Granger, John Collins, Page; Leon Smith, Albert Lea, Buchanan, James D. Johnston.
 
+`portraits-10-sheet.png` has 16 more, from [portraits-10-prompts.md](portraits-10-prompts.md): Van Brunt, Morris, Joseph B. Smith, Worden;
+Greene, Catesby Jones, Tucker, Foote; D. D. Porter, Walke, Ellet, Weitzel; a Confederate navy officer, a riverboat captain, Duncan, Ericsson.
+The last nine have no battle yet.
+
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 A prompt for rocky shores and river bluffs, not made yet: [cliff-prompts.md](cliff-prompts.md).
 
