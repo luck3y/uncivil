@@ -39,6 +39,21 @@ EXTRA = [
         'WwwWWwwWWwwWWwwWWwwWW',
         '..WWwwWWwwWWwwWWww...',
     ]),
+    # Mobile Bay: a monitor over a torpedo, on navy blue and sea green
+    (('#1c2f5c', '#f0ede2', '#2c7a6a'), [
+        '..........#..........',
+        '.......#######.......',
+        '.......#ggggg#.......',
+        '...###############...',
+        '#####################',
+        'WwwWWwwWWwwWWwwWWwwWW',
+        '..WWwwWWwwWWwwWWww...',
+        '.........#...........',
+        '........###..........',
+        '.......#ogg#.........',
+        '.......#gggg#........',
+        '........####.........',
+    ]),
 ]
 
 

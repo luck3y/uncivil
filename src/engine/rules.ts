@@ -3,7 +3,7 @@ import { veteranFactor } from './veterans';
 import { noLosses, recordLoss } from './casualties';
 import { crabAlive, crabOn } from './crab';
 import { difficultyFactor } from './difficulty';
-import { BASE_DAMAGE, CAPTURE_POINTS, DAMAGE_SCALE, MAP_LEGEND, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from './data';
+import { BASE_DAMAGE, CAPTURE_POINTS, DAMAGE_SCALE, MAP_LEGEND, MINE_CHANCE, MINE_DAMAGE, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from './data';
 import {
   otherSide,
   type ActionContext,
@@ -12,6 +12,7 @@ import {
   type Reinforcement,
   type GameEventTrigger,
   type GameState,
+  type MineHit,
   type Point,
   type Scenario,
   type ScenarioEvent,
@@ -63,7 +64,7 @@ export function createGame(scenario: Scenario, seed = Date.now(), extra: UnitSpe
   const terrain = parseMap(scenario);
   const units = [...scenario.units, ...extra].map(makeUnit);
   const fielded: Record<Side, number> = { union: 0, confederate: 0 };
-  for (const u of units) if (inLine(u)) fielded[u.side] += u.hp;
+  for (const u of units) if (inLine(u, scenario)) fielded[u.side] += u.hp;
   return {
     scenario,
     terrain,
@@ -362,6 +363,7 @@ export function computeDamage(
   const lead =
     (hasBonus(state, attacker, 'attack') ? ATTACK_BONUS : 1) *
     (hasBonus(state, defender, 'defend') ? DEFEND_BONUS : 1) *
+    (1 - armorOf(state, defender)) *
     difficultyFactor(state, attacker.side, defender.side) *
     flankFactor(state, attacker, defender) *
     veteranFactor(state, attacker) *
@@ -371,6 +373,9 @@ export function computeDamage(
   return Math.max(0, Math.floor(raw));
 }
 
+
+/** A flagship's extra armor: how much less every hit on her does, 0-1. */
+export const armorOf = (state: GameState, u: Unit): number => (state.scenario.flagship?.unit === u.id ? state.scenario.flagship.armor ?? 0 : 0);
 
 /** Flanking (advanced rules): extra damage for each other friendly fighting unit next to the defender. */
 export const FLANK_BONUS = 0.1;
@@ -441,6 +446,24 @@ export function moveUnit(state: GameState, unit: Unit, x: number, y: number): vo
   unit.y = y;
   unit.moved = true;
   resetAbandonedCaptures(state);
+}
+
+/** The chance of a torpedo going off under this unit if it stops at a tile. */
+export const mineRisk = (state: GameState, unit: { side: Side; type: string }, at: Point): number =>
+  terrainAt(state, at.x, at.y) === 'mines' && isBoat(unit) && state.scenario.torpedoes !== unit.side ? MINE_CHANCE : 0;
+
+/** A ship has stopped among the torpedoes: one may go off under it. Null if none does. A replay of history knows (`fate`). */
+export function strikeMine(state: GameState, unit: Unit, fate?: boolean): MineHit | null {
+  const risk = mineRisk(state, unit, unit);
+  if (!risk || !(fate ?? rand(state) < risk)) return null;
+  const damage = fate ? unit.hp : Math.min(unit.hp, MINE_DAMAGE);
+  unit.hp -= damage;
+  const sunk = unit.hp <= 0;
+  recordLoss(state, unit.side, unit.type, damage, sunk);
+  state.log.push(sunk ? `${unit.name} strikes a torpedo and sinks!` : `${unit.name} strikes a torpedo!`);
+  if (sunk) state.units = state.units.filter((u) => u !== unit);
+  checkVictory(state);
+  return { damage, sunk };
 }
 
 export function attack(state: GameState, attacker: Unit, defender: Unit): AttackResult {
@@ -573,7 +596,7 @@ export function endTurn(state: GameState): TurnStartInfo {
       if (!spot) continue;
       const u = makeUnit({ ...spec, x: spot.x, y: spot.y });
       state.units.push(u);
-      if (inLine(u)) state.fielded[u.side] += u.hp;
+      if (inLine(u, sc)) state.fielded[u.side] += u.hp;
       arrived.push(u);
     }
   }
@@ -595,11 +618,15 @@ export const fights = (u: { type: string }): boolean => !NONCOMBATANTS.includes(
 /**
  * Units that count toward an army's strength, and so toward whether it breaks: its fighting men, but not engineers
  * or signal corps, who are too few to hold a line, and whose safety behind it should not keep an army from breaking.
+ * Boats only count in a battle of ships.
  */
-export const inLine = (u: { type: string }): boolean => fights(u) && !['engineer', 'signal', 'ironclad', 'gunboat'].includes(u.type);
+export const inLine = (u: { type: string }, sc: { naval?: boolean }): boolean =>
+  fights(u) && !['engineer', 'signal'].includes(u.type) && (!!sc.naval || !isBoat(u));
+
+export const isBoat = (u: { type: string }): boolean => u.type === 'ironclad' || u.type === 'gunboat';
 
 export function strength(state: GameState, side: Side): number {
-  return state.units.filter((u) => u.side === side && inLine(u)).reduce((s, u) => s + u.hp, 0);
+  return state.units.filter((u) => u.side === side && inLine(u, state.scenario)).reduce((s, u) => s + u.hp, 0);
 }
 
 /** Whose the contested place is: whoever stands on it, or failing that has more strength within 2 tiles of it. */
@@ -633,7 +660,7 @@ export function escape(state: GameState, u: Unit): void {
   state.units = state.units.filter((v) => v !== u);
   state.escaped.push(u.id);
   // what has got away no longer counts toward the army left on the field, for or against it
-  if (inLine(u)) state.fielded[u.side] = Math.max(0, state.fielded[u.side] - u.hp);
+  if (inLine(u, state.scenario)) state.fielded[u.side] = Math.max(0, state.fielded[u.side] - u.hp);
   state.log.push(`${u.name} gets away.`);
   checkVictory(state);
 }
@@ -740,6 +767,10 @@ export function checkVictory(state: GameState): void {
   }
   if (sc.protect && scattered(state, sc.protect.side) >= sc.protect.lose) {
     state.result = { winner: otherSide(sc.protect.side), reason: 'objective', detail: sc.protect.wagons ? 'The wagons have been taken.' : 'The civilians have been scattered.' };
+    return;
+  }
+  if (sc.flagship && !sc.annihilation && !getUnit(state, sc.flagship.unit)) {
+    state.result = { winner: otherSide(sc.flagship.side), reason: 'objective', detail: sc.flagship.lost };
     return;
   }
   for (const side of ['union', 'confederate'] as Side[]) {

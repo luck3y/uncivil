@@ -180,6 +180,8 @@ export const TERRAIN: Record<Terrain, TerrainInfo> = {
   hill: { label: 'Hill', defense: 3, cost: { infantry: 2, cavalry: 2, artillery: 2, horse: 2, sharpshooter: 2, civilian: 2, wagon: 2, engineer: 2, signal: 2, ironclad: I, gunboat: I } },
   river: { label: 'Creek', defense: 0, cost: { infantry: I, cavalry: I, artillery: I, horse: I, sharpshooter: I, civilian: I, wagon: I, engineer: I, signal: I, ironclad: I, gunboat: I } },
   water: { label: 'Deep water', defense: 0, cost: { infantry: I, cavalry: I, artillery: I, horse: I, sharpshooter: I, civilian: I, wagon: I, engineer: I, signal: I, ironclad: 1, gunboat: 1 } },
+  // only ships go there, slowly; see strikeMine in rules.ts
+  mines: { label: 'Torpedoes', defense: 0, cost: { infantry: I, cavalry: I, artillery: I, horse: I, sharpshooter: I, civilian: I, wagon: I, engineer: I, signal: I, ironclad: 2, gunboat: 2 } },
   ford: { label: 'Ford', defense: 0, cost: { infantry: 2, cavalry: 2, artillery: 3, horse: 3, sharpshooter: 2, civilian: 2, wagon: 3, engineer: 2, signal: 2, ironclad: I, gunboat: I } },
   bridge: { label: 'Bridge', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1, signal: 1, ironclad: I, gunboat: I } },
   house: { label: 'Farmhouse', defense: 2, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1, signal: 1, ironclad: I, gunboat: I } },
@@ -199,6 +201,7 @@ export const MAP_LEGEND: Record<string, Terrain> = {
   h: 'hill',
   '~': 'river',
   w: 'water',
+  m: 'mines',
   s: 'lane',
   W: 'fort',
   F: 'ford',
@@ -209,6 +212,11 @@ export const MAP_LEGEND: Record<string, Terrain> = {
 };
 
 export const CAPTURE_POINTS = 20;
+
+/** The chance that a torpedo goes off under an enemy ship that stops over it. Most had been in the water too long. */
+export const MINE_CHANCE = 0.2;
+/** Strength lost to one. */
+export const MINE_DAMAGE = 80;
 
 /**
  * Global lethality knob. Lower = longer, grindier battles.

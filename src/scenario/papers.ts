@@ -646,6 +646,30 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'atlanta-confederate', caption: 'General John Bell Hood. Wartime photograph.' },
     },
   },
+  'mobile-bay-1864': {
+    place: 'Mobile Bay, Alabama',
+    wikipedia: wiki('Battle_of_Mobile_Bay'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'FARRAGUT IN MOBILE BAY!',
+        deck: 'Forts passed, torpedoes ignored, the ram Tennessee taken.',
+        text: "Admiral Farragut has taken his fleet past the guns of Fort Morgan, over a field of torpedoes and into Mobile Bay. The rebel ram Tennessee came out to fight all of his ships at once, and got her wish.\n\nThe Admiral, who is sixty-three, spent the battle tied to the rigging of his flagship. The last port on the eastern Gulf is shut. What he said about the torpedoes cannot be printed in a family newspaper.",
+      },
+      confederate: {
+        headline: 'THE BAY HOLDS!',
+        deck: "The Tennessee and the forts turn back Lincoln's fleet.",
+        text: "Admiral Buchanan's ironclad still flies her flag in Mobile Bay this morning, and the Yankee fleet is back in the Gulf counting its ships. General Page's gunners at Fort Morgan fired until they could not see their own muzzles.\n\nThe torpedoes, about which there had been some unkind remarks, have been thanked by name. Blockade runners may call as usual. The lighthouse is damaged, and mariners are asked to use their judgment.",
+      },
+    },
+    history: {
+      headline: 'MOBILE BAY IS CLOSED',
+      deck: 'One monitor lost, and one ironclad taken.',
+      text: "The monitor Tecumseh struck a torpedo and sank in moments with 94 men. When the Brooklyn stopped short of the minefield, Farragut took the Hartford around her and straight across it. Nothing went off.\n\nThe Tennessee then fought the whole fleet alone until she could neither steer nor fire. The forts gave up within three weeks. With Atlanta's fall in September, the news helped to elect Lincoln again.",
+      losses: 'Union: 151 killed and 177 wounded. Confederate: 13 killed, 22 wounded and about 1,600 captured, most of them with the forts.',
+    },
+    pictures: {},
+  },
   'cedar-creek-1864': {
     place: 'Middletown, Virginia',
     wikipedia: wiki('Battle_of_Cedar_Creek'),

@@ -5,7 +5,7 @@ war games, set in the American Civil War. Learn the basics at a **camp of instru
 fight **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Donelson** (February 1862), **Shiloh** (April 1862), **Gaines's Mill** (June 1862), **Second Bull Run** (August 1862), **Antietam**
 (September 1862), **Perryville** (October 1862), **Fredericksburg** (December 1862), **Stones River** (December 1862), **Galveston** (January 1863), **Chancellorsville** (May 1863), **Champion Hill** (May 1863), **Brandy Station** (June 1863), **Gettysburg** (July 1863),
 **Chickamauga** (September 1863), **Chattanooga** (November 1863), **The Wilderness**
-(May 1864), **Spotsylvania** (May 1864), **Cold Harbor** (June 1864), **Atlanta** (July 1864), **Cedar Creek** (October 1864), **Franklin** (November 1864), **Nashville** (December 1864) and **Five Forks** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
+(May 1864), **Spotsylvania** (May 1864), **Cold Harbor** (June 1864), **Atlanta** (July 1864), **Mobile Bay** (August 1864), **Cedar Creek** (October 1864), **Franklin** (November 1864), **Nashville** (December 1864) and **Five Forks** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
@@ -409,6 +409,13 @@ Nobody won the real battle, so here either side can win by taking a place.
 - **Union** wins by holding Bald Hill through turn 16, or by breaking the Confederate army (below 12%).
 - Confederate reinforcements arrive on turns 2, 3 and 4; one Union brigade arrives on turn 10. The Confederate army cannot be broken before turn 4.
 
+### Mobile Bay victory conditions
+
+- **Union** wins by sinking or taking the ironclad CSS Tennessee.
+- **Confederates** win by keeping her afloat through turn 12, or by breaking the Union force (below 25%).
+- This is a battle of ships, so boats count toward an army's strength. The Tennessee's armor takes 55% off the damage of every hit.
+- A Union ship that stops among the torpedoes has 1 chance in 5 of striking one, which costs it 80% strength. The open channel runs right under Fort Morgan.
+
 ### Cedar Creek victory conditions
 
 - **Confederates** win by capturing Sheridan's line on the Valley Pike, or by breaking the Union army (below 21%).
@@ -529,7 +536,7 @@ Computer-vs-computer results (200 games each), as the share of games the Union w
 Wilson's Creek 57%, Fort Donelson 67%, Shiloh 42%, Gaines's Mill 46%, Second Bull Run 30%, Antietam 54%,
 Perryville 49%, Fredericksburg 34%, Stones River 62%, Galveston 44%, Chancellorsville 62%, Champion Hill 64%,
 Brandy Station 61%, Gettysburg 71%, Chickamauga 70%, Chattanooga 52%, the Wilderness 61%,
-Spotsylvania 33%, Cold Harbor 34%, Atlanta 68%, Cedar Creek 49%, Franklin 69%, Nashville 57% and
+Spotsylvania 33%, Cold Harbor 34%, Atlanta 68%, Mobile Bay 66%, Cedar Creek 49%, Franklin 69%, Nashville 57% and
 Five Forks 67%. The side that won the real battle is favoured, but neither side should be sure of winning.
 Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side

@@ -52,7 +52,7 @@ backgrounds, which `build_scenes.py` paints for the copies in `src/assets/scenes
 
 The `medals-sheet-*.png` sheets have a medal for each battle and some extras. `build_medals.py` cuts them out and
 makes the bronze and silver ones for `src/assets/medals`, plus `honors.png` with the two campaign medals, the wreath and
-the medal box.
+the medal box. The medals of Galveston and Mobile Bay are drawn by the script on the blank one.
 
 `scrollbar-sheet.png` has the scrollbar and slider pieces, which `build_scrollbar.py` cuts out for `src/assets/menu`.
 
@@ -105,6 +105,8 @@ D. H. Hill, Armistead, Hampton, Wheeler; Rodes, Ramseur, E. Porter Alexander, Na
 
 `portraits-8-sheet.png` has 16 more, from [portraits-8-prompts.md](portraits-8-prompts.md): Gregg, Kilpatrick, Duffié, Ames; Banks,
 Keyes, Ord, Farragut; William E. Jones, Rooney Lee, Henry B. McClellan, Magruder; Van Dorn, Mahone, Gardner, Gustavus W. Smith.
+
+Prompts for the next sheets, not made yet: [portraits 9](portraits-9-prompts.md) and [sea tiles](sea-prompts.md).
 
 `campaign-map.png` is the map of the war on the campaign screen, made from [campaign-map-prompt.md](campaign-map-prompt.md).
 

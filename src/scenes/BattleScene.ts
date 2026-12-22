@@ -5,8 +5,8 @@ import { mapTexture } from '../ui/mapart';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_MISSILE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_DAMAGE, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
 import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, COMMANDER_RUDE_CRAB, crabClaimHeadline, crabClaimStory, crabWitnesses, CRAB_CLAIM_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
 import { nextAIAction } from '../engine/ai';
-import { historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
-import { TERRAIN, UNIT_STATS } from '../engine/data';
+import { historicalEnding, historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
+import { MINE_CHANCE, MINE_DAMAGE, TERRAIN, UNIT_STATS } from '../engine/data';
 import {
   attackRange,
   canFireFrom,
@@ -15,6 +15,7 @@ import {
   canRout,
   comingArrivals,
   createGame,
+  armorOf,
   displayHp,
   endTurn,
   fireEvents,
@@ -786,6 +787,11 @@ export class BattleScene extends Phaser.Scene {
       if (this.ended()) return;
       await this.wait(AI_PAUSE);
     }
+    const surrender = this.replaying() && historicalEnding(this.state);
+    if (surrender) {
+      this.state.result = surrender;
+      return this.gameOver();
+    }
     await this.wait(300);
     await this.advanceTurn();
   }
@@ -845,6 +851,15 @@ export class BattleScene extends Phaser.Scene {
     const struck = crabIdOf(action.targetId);
     const crabBefore = struck !== null ? crabById(this.state, struck) ?? null : null;
     const outcome = performAction(this.state, action);
+    if (outcome.mine) {
+      const [mx, my] = [centerX(attacker.x), centerY(attacker.y)];
+      playEffect(this, 'explosion', mx, my, { scale: 1 });
+      playEffect(this, 'splash', mx, my + 8, { scale: 1.2 });
+      sfx.play((s, t) => s.destroyed(t));
+      this.popText(mx, my - 10, outcome.mine.sunk ? 'Torpedo! Sunk!' : `Torpedo! -${outcome.mine.damage}%`, '#ff8a70');
+      if (outcome.mine.sunk) playEffect(this, 'wreck', mx, my);
+      await this.wait(700);
+    }
     if (outcome.crab && crabBefore) await this.animateCrabHit(attacker, crabBefore, outcome.crab, shooter.type);
     if (outcome.attack && targetPos) {
       await this.animateAttack(attacker, targetPos, outcome.attack.damage, outcome.attack.counter, shooter, defender);
@@ -1725,7 +1740,7 @@ export class BattleScene extends Phaser.Scene {
     const guns = UNIT_STATS[type].guns;
     playEffect(this, guns ? 'cannon' : 'volley', ...ahead(guns ? 38 : 30), { angle, scale: type === 'artillery' ? 1 : type === 'sharpshooter' ? 0.55 : 0.85 });
     if (guns && UNIT_STATS[type].indirect) return; // its shell makes its own mark
-    const wet = ['ford', 'river', 'water'].includes(terrainAt(this.state, to.x, to.y));
+    const wet = ['ford', 'river', 'water', 'mines'].includes(terrainAt(this.state, to.x, to.y));
     this.time.delayedCall(90, () => playEffect(this, wet ? 'splash' : 'dirt', bx, by + 8, { scale: 0.9 }));
   }
 
@@ -1959,6 +1974,10 @@ export class BattleScene extends Phaser.Scene {
       const { side, need, what } = sc.exit;
       const edge = sc.exit.x === 0 ? 'west' : 'east';
       this.objText.setText(`Objective, before night after turn ${sc.turnLimit}\n★ ${what}: ${this.state.escaped.length} of ${need} got away\n★ ${SIDE_COLORS[side].name} units leave by the ${edge} edge`);
+    } else if (sc.flagship) {
+      const { side, unit, name } = sc.flagship;
+      const ship = getUnit(this.state, unit);
+      this.objText.setText(`Objective, until turn ${sc.turnLimit} is over\n★ ${name}: ${ship ? `strength ${displayHp(ship)}/10` : 'lost'}\n★ ${SIDE_COLORS[side].name} side loses if she is lost`);
     } else if (sc.contest) {
       const h = contestHolder(this.state);
       this.objText.setText(`Objective, at night after turn ${sc.turnLimit}\n★ ${sc.contest.name}: ${h ? `${SIDE_COLORS[h].name} hold it` : 'nobody holds it'}\n★ Whoever holds it at night wins`);
@@ -2027,6 +2046,8 @@ export class BattleScene extends Phaser.Scene {
       const stars = veteranStars(this.state, focus);
       if (stars) out.push(`Veteran ${'★'.repeat(stars)}  ·  +${Math.round(stars * VETERAN_BONUS * 100)}% damage`);
       out.push(`Move ${moveOf(this.state, focus)}  ·  ${r.max < r.min ? 'Cannot fight' : `Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}`}${focus.acted ? '  ·  done' : ''}`);
+      const armor = armorOf(this.state, focus);
+      if (armor) out.push(`Heavy armor: -${Math.round(armor * 100)}% damage taken`);
       if (ghost) out.push(`Not here yet: due ${this.dueIn(this.pinned!)}.`);
       else if (top === MAP_Y + 222) out.push(st.description);
       out.push('');
@@ -2043,7 +2064,10 @@ export class BattleScene extends Phaser.Scene {
       const name = obj ? obj.name : (this.state.scenario.terrainNames?.[t] ?? info.label);
       const cost = (n: number) => (isFinite(n) ? String(n) : '–');
       out.push(`${name}  ${'★'.repeat(info.defense)}${'☆'.repeat(Math.max(0, 3 - info.defense))}`);
-      out.push(`Move cost  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`);
+      if (t === 'water' || t === 'mines') out.push(`Move cost  ships ${cost(info.cost.gunboat)} · others –`);
+      else out.push(`Move cost  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`);
+      const laid = this.state.scenario.torpedoes;
+      if (t === 'mines') out.push(`${laid ? SIDE_COLORS[otherSide(laid)].name : 'Enemy'} ships that stop here have 1 chance in ${Math.round(1 / MINE_CHANCE)} of striking one (-${MINE_DAMAGE}%).`);
     } else if (!focus && !crab) {
       out.push('Hover over the map for terrain and unit details.');
     }

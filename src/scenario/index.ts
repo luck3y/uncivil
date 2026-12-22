@@ -20,6 +20,7 @@ import { FREDERICKSBURG } from './fredericksburg';
 import { GAINES_MILL } from './gainesmill';
 import { GALVESTON } from './galveston';
 import { GETTYSBURG } from './gettysburg';
+import { MOBILE_BAY } from './mobilebay';
 import { NASHVILLE } from './nashville';
 import { PERRYVILLE } from './perryville';
 import { SECOND_BULL_RUN } from './secondbullrun';
@@ -33,7 +34,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -170,6 +171,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "While Grant fights Lee in Virginia, Sherman goes for Atlanta. From Chattanooga he has pushed Joe Johnston back a hundred miles, around one mountain after another. Now the church towers of the city are in sight. But it is an election year, the North is sick of war, and Lincoln expects to lose. He needs this city before November.",
     confederate:
       "Johnston has fallen back for a hundred miles, from the mountains to the edge of Atlanta. President Davis has had enough of it. He gives the army to John Bell Hood, who lost the use of an arm at Gettysburg and a leg at Chickamauga, and who has never liked to wait. Hold Atlanta until November, and Lincoln may lose the election, and the North its will to fight.",
+  },
+  [MOBILE_BAY.id]: {
+    union:
+      "Sherman is at the edge of Atlanta, Grant is stuck in front of Petersburg, and the newspapers have run out of patience with both. On the Gulf, blockade runners still slip in and out of Mobile under the guns of two forts. David Farragut has wanted to stop that for two years. He has his monitors at last, and he is not waiting for anybody else.",
+    confederate:
+      "Atlanta is under siege, and Lee is pinned at Petersburg. Mobile is still open, and through it come rifles, medicine and boots. Two forts guard the bay, with torpedoes across the entrance, and an old admiral who once commanded the Virginia at Hampton Roads. Franklin Buchanan has a new ironclad, three small gunboats, and no intention of staying in harbor.",
   },
   [CEDAR_CREEK.id]: {
     union:

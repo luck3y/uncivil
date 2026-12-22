@@ -148,6 +148,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 3722 }, confederate: { total: '5,000 to 5,500' } },
     note: WIKI,
   },
+  'mobile-bay-1864': {
+    strength: { union: side('5,500, with 18 ships', 5500), confederate: side('1,500, with 4 ships', 1500) },
+    losses: { union: { total: 328, killed: 151, wounded: 177 }, confederate: { total: 1622, killed: 13, wounded: 22, missing: 1587 } },
+    note: "94 of the Union dead went down with the Tecumseh. The Confederates missing are the men captured, most of them when the forts surrendered later in August. From the battle's Wikipedia article.",
+  },
   'cedar-creek-1864': {
     strength: { union: side('31,610', 31610), confederate: side('21,102', 21102) },
     losses: { union: { total: 5665, killed: 644, wounded: 3430, missing: 1591 }, confederate: { total: 2910, killed: 320, wounded: 1540, missing: 1050 } },

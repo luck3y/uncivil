@@ -3,8 +3,8 @@
 import type { UnitAction } from './actions';
 import { distanceField } from './ai';
 import { TERRAIN } from './data';
-import { activeUnits, canCapture, forecast, inBounds, key, neighbors, reachableTiles, targetsFrom, terrainAt } from './rules';
-import type { GameState, HistoricalStep, Point, Unit } from './types';
+import { activeUnits, canCapture, forecast, inBounds, key, mineRisk, neighbors, reachableTiles, targetsFrom, terrainAt } from './rules';
+import type { GameResult, GameState, HistoricalStep, Point, Unit } from './types';
 
 export interface HistoricalMove {
   step: HistoricalStep;
@@ -48,6 +48,7 @@ export function nextHistoricalAction(state: GameState): UnitAction | null {
   if (takes(unit) && canCapture(state, moved)) return { unitId: unit.id, to, then: 'capture', outright: true };
   // Fire on whoever is in reach, but not at a loss, and only wipe out units that were really lost.
   const survived = (u: Unit) => state.turn < (state.scenario.history?.units[u.id]?.lostOn ?? Infinity);
+  const torpedoed = mineRisk(state, unit, to) > 0 ? !survived(unit) : undefined;
   let target: Unit | null = null;
   let gain = 0;
   for (const t of targetsFrom(state, moved, to)) {
@@ -59,7 +60,14 @@ export function nextHistoricalAction(state: GameState): UnitAction | null {
       target = t;
     }
   }
-  return target ? { unitId: unit.id, to, then: 'attack', targetId: target.id } : { unitId: unit.id, to, then: 'wait' };
+  return target ? { unitId: unit.id, to, then: 'attack', targetId: target.id, torpedoed } : { unitId: unit.id, to, then: 'wait', torpedoed };
+}
+
+/** The surrender that ended the real battle, once a replay has got that far and the side to move is done. */
+export function historicalEnding(state: GameState): GameResult | null {
+  const e = state.scenario.history?.ending;
+  if (!e || state.scenario.annihilation || state.turn < e.turn || state.active === state.scenario.firstSide) return null;
+  return { winner: e.winner, reason: 'objective', detail: e.detail };
 }
 
 export function historicalMove(state: GameState, unit: Unit): HistoricalMove | null {

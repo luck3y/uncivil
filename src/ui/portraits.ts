@@ -172,6 +172,22 @@ const LOOKS: Record<string, Look> = {
   wejones: { face: 'gaunt', hair: GREY, style: 'receding', beard: 'long', moustache: 'thick', hat: 'slouch', brow: 'stern', lined: true },
   whflee: { face: 'round', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'calm' },
   hbmcclellan: { face: 'oval', hair: DARK, style: 'short', beard: 'short', moustache: 'thick', brow: 'worried' },
+  // Galveston and Mobile Bay, and Myer in the tutorial, until portraits-9 is made (art/pixellab/portraits-9-prompts.md)
+  myer: { face: 'gaunt', hair: DARK, style: 'short', beard: 'goatee', moustache: 'thick', brow: 'calm' },
+  burrell: { face: 'round', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'worried' },
+  renshaw: { face: 'gaunt', hair: GREY, style: 'wavy', beard: 'sideburns', hat: 'kepi', brow: 'stern' },
+  wainwright: { face: 'oval', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
+  edwardlea: { face: 'oval', hair: AUBURN, style: 'wavy', brow: 'calm' },
+  craven: { face: 'oval', hair: GREY, style: 'wavy', beard: 'short', moustache: 'thick', brow: 'calm', lined: true },
+  drayton: { face: 'gaunt', hair: GREY, style: 'receding', beard: 'short', moustache: 'thick', brow: 'calm', lined: true },
+  jouett: { face: 'round', hair: BROWN, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'stern' },
+  alden: { face: 'oval', hair: GREY, style: 'short', beard: 'sideburns', hat: 'kepi', brow: 'worried', lined: true },
+  collins: { face: 'round', hair: GREY, style: 'short', beard: 'whiskers', hat: 'kepi', brow: 'worried', lined: true },
+  page: { face: 'gaunt', hair: WHITE, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern', lined: true },
+  leonsmith: { face: 'oval', hair: DARK, style: 'wavy', moustache: 'thick', hat: 'slouch', brow: 'calm' },
+  albertlea: { face: 'gaunt', hair: GREY, style: 'receding', beard: 'short', moustache: 'thick', brow: 'worried', lined: true },
+  buchanan: { face: 'gaunt', hair: WHITE, style: 'receding', brow: 'stern', lined: true },
+  jdjohnston: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'calm' },
 };
 // Everyone's pixel art portraits, in the order of each sheet, four to a row. A commander who is new, or whose
 // sheet does not load, is drawn from LOOKS.
@@ -343,6 +359,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'spotsylvania-1864': ['infantry', 'general', 'charge'],
   'cold-harbor-1864': ['cavalry', 'charge', 'gun'],
   'atlanta-1864': ['train', 'infantry', 'gun'],
+  'mobile-bay-1864': ['ironclad', 'fort', 'gun'],
   'cedar-creek-1864': ['camp', 'cavalry', 'horsemen'],
   'franklin-1864': ['charge', 'infantry', 'gun'],
   'nashville-1864': ['fort', 'horsemen', 'charge'],

@@ -15,6 +15,9 @@ export const STORIES: Record<string, Story> = {
   albertlea: {
     note: "An army engineer who explored the Iowa country before the war; the town of Albert Lea, Minnesota, is named for him. At Galveston he went aboard the captured Harriet Lane and found his son, one of her officers, dying.",
   },
+  alden: {
+    note: "He led the wooden ships at Mobile Bay in the Brooklyn, and stopped her when he saw the torpedoes, with the whole fleet behind him. Before the war he spent years charting the Pacific coast.",
+  },
   ayres: {
     note: 'He began the war as an artillery captain. At Gettysburg he led the regulars into the Wheatfield, where nearly half of them fell.',
   },
@@ -36,6 +39,12 @@ export const STORIES: Record<string, Story> = {
   blair: {
     note: 'In 1861 he helped keep Missouri in the Union, raising German volunteers in St. Louis. In 1868 he ran for vice president.',
   },
+  buchanan: {
+    note: "The first superintendent of the Naval Academy, and the Confederacy's only full admiral. He was wounded in the Virginia at Hampton Roads, and again in the Tennessee when he took on Farragut's whole fleet with one ship.",
+  },
+  craven: {
+    note: "When the Tecumseh went down he met his pilot at the foot of the only ladder and stepped back to let him go first. The pilot lived. Craven went down with 93 others.",
+  },
   crittenden: {
     note: 'His father, Senator John J. Crittenden, tried to stop the war with a compromise. His brother George became a Confederate general.',
   },
@@ -45,8 +54,14 @@ export const STORIES: Record<string, Story> = {
   cwilcox: {
     note: 'He wrote a book on rifles and rifle practice before the war, and was a groomsman at Ulysses S. Grant\'s wedding.',
   },
+  drayton: {
+    note: "Born in South Carolina, he stayed with the Union. At Port Royal in 1861 he fired on forts commanded by his own brother, Thomas.",
+  },
   ejohnson: {
     note: 'He went into battle swinging a big walking stick. At Spotsylvania his division was overrun at the Mule Shoe and he was taken prisoner.',
+  },
+  farragut: {
+    note: "He went to sea as a midshipman at nine. At Mobile Bay he was 63, and climbed the rigging to see over the smoke, where the crew tied him so that he would not fall. Whether he really damned the torpedoes in those words is doubtful; they were not printed until years later.",
   },
   field: {
     note: 'He led Hood\'s old division to the end of the war. Afterward he served in the army of the Khedive of Egypt.',
@@ -59,6 +74,12 @@ export const STORIES: Record<string, Story> = {
   },
   heth: {
     note: 'His division opened the Battle of Gettysburg. The story goes that his men went toward the town looking for shoes.',
+  },
+  jdjohnston: {
+    note: "He commanded the Tennessee under Admiral Buchanan's eye. With her steering cut, her smokestack gone and her gunports jammed, it was Johnston who had to surrender her.",
+  },
+  jouett: {
+    note: "His ship, the Metacomet, went into Mobile Bay lashed to the Hartford, then cast off and ran down the Confederate gunboat Selma. He is the Jouett of \u201cJouett, full speed!\u201d",
   },
   kershaw: {
     note: 'At Fredericksburg he let Sergeant Richard Kirkland of his brigade carry water to the wounded Union men lying in front of the wall.',
@@ -77,6 +98,9 @@ export const STORIES: Record<string, Story> = {
   },
   myer: {
     note: 'An army surgeon who wrote his medical thesis on a sign language for the deaf, and turned it into wigwag, the flag code both armies used. He founded the Signal Corps, and after the war the first national weather service.',
+  },
+  page: {
+    note: "A navy man in a general's coat. He held Fort Morgan for more than two weeks after the fleet had passed it, and broke his sword rather than hand it over.",
   },
   pleasonton: {
     note: 'He led the Union horsemen at Brandy Station, the biggest cavalry battle of the war.',

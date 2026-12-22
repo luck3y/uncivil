@@ -19,6 +19,7 @@ export type Terrain =
   | 'hill'
   | 'river'
   | 'water' // wide water: a harbor or a big river
+  | 'mines' // deep water sown with torpedoes, as mines were called
   | 'ford'
   | 'bridge'
   | 'house' // farm buildings: good cover
@@ -157,6 +158,14 @@ export interface ActionContext {
   unit?: Unit;
   target?: Unit;
   attackResult?: AttackResult;
+  /** A torpedo went off under the unit as it moved. */
+  mine?: MineHit;
+}
+
+/** What a torpedo did to a ship. */
+export interface MineHit {
+  damage: number;
+  sunk: boolean;
 }
 
 export interface ScenarioEvent {
@@ -182,6 +191,8 @@ export interface ScenarioHistory {
   times: string[];
   /** By unit id. Steps are in turn order. `uncertain`: thinly documented, so partly guesswork. `lostOn`: the turn it was really wiped out. */
   units: Record<string, { track: HistoricalStep[]; uncertain?: boolean; lostOn?: number }>;
+  /** A surrender that ended the real battle: a replay ends so once both sides have moved on `turn`. */
+  ending?: { turn: number; winner: Side; detail: string };
 }
 
 export interface Scenario {
@@ -243,6 +254,12 @@ export interface Scenario {
    * civilians and wagons count, and they lose once too few are left to make it.
    */
   exit?: { side: Side; x: number; need: number; civilians?: boolean; what: string };
+  /** A battle of ships: boats count toward an army's strength, and so toward whether it breaks. */
+  naval?: boolean;
+  /** A ship whose loss ends the battle: `side` loses once `unit` is gone. */
+  flagship?: { side: Side; unit: string; name: string; /** what the result says */ lost: string; /** how much less every hit on her does, 0-1 */ armor?: number };
+  /** Who laid the torpedoes (the 'mines' tiles). Their own ships know the way through. */
+  torpedoes?: Side;
   /** A place both sides want: at nightfall it goes to whoever holds it, and so does the battle. */
   contest?: { x: number; y: number; name: string };
 }

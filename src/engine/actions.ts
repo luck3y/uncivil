@@ -3,8 +3,8 @@
 // the same way everywhere.
 
 import { crabById, fireTick, strikeCrab, type Burn, type CrabHit } from './crab';
-import { attack, capture, checkVictory, escape, fireEvents, getUnit, leavesMap, moveUnit, wait } from './rules';
-import type { ActionContext, AttackResult, GameState, Point, ScenarioEvent, Work } from './types';
+import { attack, capture, checkVictory, escape, fireEvents, getUnit, leavesMap, moveUnit, strikeMine, wait } from './rules';
+import type { ActionContext, AttackResult, GameState, MineHit, Point, ScenarioEvent, Work } from './types';
 import { doWork, type WorkKind } from './works';
 
 export interface UnitAction {
@@ -18,6 +18,8 @@ export interface UnitAction {
   /** Engineers' work (engine/works.ts), and the tile it is done on. */
   work?: WorkKind;
   at?: Point;
+  /** When replaying history: whether a torpedo sinks the ship here. Left to chance otherwise. */
+  torpedoed?: boolean;
 }
 
 export interface ActionOutcome {
@@ -26,6 +28,8 @@ export interface ActionOutcome {
   /** A strike at the giant crab. */
   crab?: CrabHit;
   captured?: boolean;
+  /** A torpedo that went off under the unit when it moved. */
+  mine?: MineHit;
   /** A tile the engineers changed. */
   work?: Work;
   /** The unit left the map by the way off. */
@@ -54,6 +58,13 @@ export function performAction(state: GameState, action: UnitAction): ActionOutco
 
   let ctx: ActionContext = { kind: 'wait', unit };
   const outcome: ActionOutcome = { ok: true, events };
+
+  const mine = action.torpedoed || startedAt.x !== unit.x || startedAt.y !== unit.y ? strikeMine(state, unit, action.torpedoed) : null;
+  if (mine) {
+    outcome.mine = mine;
+    events.push(...fireEvents(state, 'afterAction', { kind: 'move', unit, mine }));
+    if (mine.sunk || state.result) return outcome;
+  }
 
   const crab = crabIdOf(action.targetId);
   if (action.then === 'attack' && crab !== null) {

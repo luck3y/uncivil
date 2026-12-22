@@ -217,7 +217,7 @@ function hurt(state: GameState, u: Unit, amount: number, cover = true): number {
   const stars = cover ? TERRAIN[terrainAt(state, u.x, u.y)].defense : 0;
   const damage = Math.min(u.hp, Math.max(1, amount - stars * 3));
   u.hp -= damage;
-  if (inLine(u)) state.fielded[u.side as Side] = Math.max(0, state.fielded[u.side as Side] - damage);
+  if (inLine(u, state.scenario)) state.fielded[u.side as Side] = Math.max(0, state.fielded[u.side as Side] - damage);
   recordLoss(state, u.side, u.type, damage, u.hp <= 0);
   return damage;
 }

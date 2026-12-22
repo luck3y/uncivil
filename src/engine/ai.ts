@@ -16,6 +16,7 @@ import {
   isHigh,
   key,
   manhattan,
+  mineRisk,
   neighbors,
   objectiveAt,
   reachableTiles,
@@ -387,6 +388,8 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
     const tile = { x: node.x, y: node.y };
     const stars = TERRAIN[terrainAt(state, tile.x, tile.y)].defense;
     let pos = stars * 0.6;
+    // a torpedo can cost a ship most of its strength
+    if (tile.x !== u.x || tile.y !== u.y) pos -= mineRisk(state, u, tile) * stats.value * 0.7;
     if (holding && stars < coverHere) pos -= (coverHere - stars) * COVER_KEPT;
 
     if (anchor) {

@@ -31,6 +31,7 @@ export const BATTLE_PLACES: Record<string, LatLon> = {
   'spotsylvania-1864': [38.2, -77.6],
   'cold-harbor-1864': [37.59, -77.29],
   'atlanta-1864': [33.75, -84.39],
+  'mobile-bay-1864': [30.24, -88.03],
   'cedar-creek-1864': [39.02, -78.29],
   'franklin-1864': [35.92, -86.87],
   'nashville-1864': [36.16, -86.78],

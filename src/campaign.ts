@@ -256,6 +256,7 @@ const WEST = new Set([
   'chickamauga-1863',
   'chattanooga-1863',
   'atlanta-1864',
+  'mobile-bay-1864',
   'franklin-1864',
   'nashville-1864',
 ]);

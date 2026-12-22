@@ -682,6 +682,16 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 2, y: 8 } }),
   ],
 
+  'mobile-bay-1864': [
+    army('West Gulf Blockading Squadron', 'Farragut', 'u_hartford u_brooklyn u_richmond u_lackawanna u_monongahela u_oneida', [
+      div('Monitors', 'Craven', 'u_tecumseh u_manhattan u_chickasaw'),
+      div('Troops on Dauphin Island', 'Granger', 'u_granger1 u_granger2'),
+    ], { at: ['u_hartford'] }),
+    army('Defenses of Mobile Bay', 'Buchanan', 'c_tennessee c_selma c_gaines c_morgan', [
+      div('Forts', 'Page', 'c_morgan1 c_morgan2 c_morgan3 c_gaines1 c_gaines2 c_sand'),
+    ], { at: ['c_tennessee'] }),
+  ],
+
   'cedar-creek-1864': [
     army('Army of the Shenandoah', 'Wright', '', [
       corps('VI Corps', 'Ricketts', 'u_tompkins', [

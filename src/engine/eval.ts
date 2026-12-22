@@ -16,7 +16,7 @@ function coming(state: GameState, side: Side): number {
   return state.scenario.reinforcements
     .filter((r) => r.side === side && (r.turn > state.turn || (r.turn === state.turn && !sideStartedThisTurn)))
     .flatMap((r) => r.units)
-    .filter(inLine)
+    .filter((u) => inLine(u, state.scenario))
     .reduce((n, u) => n + (u.hp ?? 100), 0);
 }
 
@@ -65,6 +65,11 @@ function special(state: GameState): number {
   let v = 0;
   if (sc.exit) v += sign(sc.exit.side) * Math.min(1, state.escaped.length / sc.exit.need);
   if (sc.protect) v -= sign(sc.protect.side) * Math.min(1, scattered(state, sc.protect.side) / sc.protect.lose);
+  if (sc.flagship && !sc.annihilation) {
+    const { side, unit } = sc.flagship;
+    const full = sc.units.find((u) => u.id === unit)?.hp ?? 100;
+    v -= sign(side) * (1 - Math.min(1, (state.units.find((u) => u.id === unit)?.hp ?? 0) / full));
+  }
   return v;
 }
 

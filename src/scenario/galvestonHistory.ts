@@ -11,6 +11,7 @@ import type { ScenarioHistory } from '../engine/types';
 
 export const GALVESTON_HISTORY: ScenarioHistory = {
   times: ['4 AM', '4:30 AM', '5 AM', '5:30 AM', '6 AM', '6:30 AM', '7 AM', '7:30 AM', '8 AM', '9 AM'],
+  ending: { turn: 10, winner: 'confederate', detail: "The 42nd Massachusetts has surrendered, and Kuhn's Wharf with it." },
   units: {
     // ---- Union ----
     u_42mass: { track: [
