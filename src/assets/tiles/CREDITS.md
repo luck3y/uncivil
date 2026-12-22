@@ -5,4 +5,4 @@
 leave the ownership with the person who made them. The full sheets and the script that cuts them,
 `build_terrain.py`, are in `art/pixellab`.
 
-`fort-sumter.png` was made the same way, by `build_fort.py`. The game draws diagonal creeks and the brick forts of Mobile Bay itself in similar colors, and bends its beaches out of one straight strip.
+`fort-sumter.png` was made the same way, by `build_fort.py`. The game draws diagonal creeks and the brick forts of Mobile Bay itself in similar colors, and bends its beaches and cliffs out of straight strips.

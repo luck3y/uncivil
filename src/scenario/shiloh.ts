@@ -28,6 +28,8 @@ export const SHILOH: Scenario = {
     'Confederates come out of the woods in a surprise attack. They have one day to drive Grant into the river before fresh Union troops arrive.',
   history: SHILOH_HISTORY,
   terrainNames: { river: 'Creek', water: 'Tennessee River', town: 'Shiloh Church', objective: 'Pittsburg Landing' },
+  // the bluffs over the Tennessee, on both sides of the landing
+  cliffs: [{ kind: 'clay', area: [17, 0, 17, 0] }, { kind: 'clay', area: [17, 5, 18, 14] }],
   width: 22,
   height: 15,
   map: [

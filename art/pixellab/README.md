@@ -114,7 +114,8 @@ Greene, Catesby Jones, Tucker, Foote; D. D. Porter, Walke, Ellet, Weitzel; a Con
 The last nine have no battle yet.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
-A prompt for rocky shores and river bluffs, not made yet: [cliff-prompts.md](cliff-prompts.md).
+`cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the
+water, boulders, tree trunk and path are not used yet.
 
 `campaign-map.png` is the map of the war on the campaign screen, made from [campaign-map-prompt.md](campaign-map-prompt.md).
 

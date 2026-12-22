@@ -1,10 +1,10 @@
 // Paints a battle map from 32x32 pixel tiles cut out of sheets made with PixelLab (see
 // art/pixellab). What the sheets lack is drawn here in their colors: fords, river banks and
-// diagonal creeks. Beaches are bent out of one straight strip of beach.
+// diagonal creeks. Beaches and cliffs are bent out of straight strips.
 
 import * as Phaser from 'phaser';
 import { terrainAt } from '../engine/rules';
-import type { GameState, Terrain } from '../engine/types';
+import type { GameState, Scenario, Terrain } from '../engine/types';
 import { laidBridge, worksStamp } from '../engine/works';
 import { MAP_X, MAP_Y, TILE } from './theme';
 
@@ -47,6 +47,10 @@ const MINES = [76, 77, 78];
 const WHARF = 79;
 const BROKEN_WHARF = 80;
 const TRESTLE = 81;
+/** Four tiles of cliff that join, the land above and the foot of the cliff on the lowest row. */
+const CLIFFS = { rock: 84, clay: 88, boulders: 92, snow: 96 };
+/** How far the foot of a cliff stands out into the water, in pixels of a tile. */
+const CLIFF_FOOT = 7;
 const SCENERY = { lighthouse: 82, cotton: 83 };
 /** The row of the beach tiles that lies on the shoreline: below it they turn to grass. */
 const BEACH_LAND = 21;
@@ -183,7 +187,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
     for (let i = 0; i < 4; i++) px(x, y, Math.floor(hash(x, y, i + 20) * 12), 2 + i * 4, 2 + Math.floor(hash(x, y, i + 30) * 3), 1, i % 2 ? WATER_LIGHT : WATER_DARK);
   });
   const wideWater = state.terrain.some((row) => row.includes('water'));
-  if (wideWater && sheet) beaches(g, sheet, width, height, (x, y) => inside(x, y) && !(coast ? sea(x, y) : isWet(at(x, y))), (x, y) => (coast ? sea(x, y) : at(x, y) === 'water'), !coast);
+  if (wideWater && sheet) beaches(g, sheet, width, height, (x, y) => inside(x, y) && !(coast ? sea(x, y) : isWet(at(x, y))), (x, y) => (coast ? sea(x, y) : at(x, y) === 'water'), !coast, state.scenario.cliffs);
   each((t, x, y) => {
     if (t !== 'water' || sheet) return;
     const dry = (dx: number, dy: number) => at(x + dx, y + dy) !== null && !isWet(at(x + dx, y + dy)) && at(x + dx, y + dy) !== 'fort';
@@ -383,14 +387,37 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
  * beach it gets, so the strip bends around every corner. The sand runs a little way onto the land.
  * A river has a narrower beach and no surf.
  */
-function beaches(g: CanvasRenderingContext2D, sheet: HTMLImageElement, width: number, height: number, dry: (x: number, y: number) => boolean, open: (x: number, y: number) => boolean, river: boolean) {
+function beaches(g: CanvasRenderingContext2D, sheet: HTMLImageElement, width: number, height: number, dry: (x: number, y: number) => boolean, open: (x: number, y: number) => boolean, river: boolean, cliffs: Scenario['cliffs'] = []) {
   const canvas = document.createElement('canvas');
-  const strip = document.createElement('canvas');
-  strip.width = 4 * S;
-  strip.height = S;
-  const s = strip.getContext('2d')!;
-  s.drawImage(sheet, (BEACH % PER_ROW) * S, Math.floor(BEACH / PER_ROW) * S, 4 * S, S, 0, 0, 4 * S, S);
-  const from = s.getImageData(0, 0, 4 * S, S).data;
+  /** The pixels of four tiles that join. */
+  const strip = (tile: number) => {
+    const cut = document.createElement('canvas');
+    cut.width = 4 * S;
+    cut.height = S;
+    const s = cut.getContext('2d')!;
+    s.drawImage(sheet, (tile % PER_ROW) * S, Math.floor(tile / PER_ROW) * S, 4 * S, S, 0, 0, 4 * S, S);
+    return s.getImageData(0, 0, 4 * S, S).data;
+  };
+  const from = strip(BEACH);
+  const banks = cliffs.map((c) => ({ area: c.area, data: strip(CLIFFS[c.kind]) }));
+  const bankAt = (x: number, y: number) => (dry(x, y) ? banks.find(({ area: [x0, y0, x1, y1] }) => x >= x0 && x <= x1 && y >= y0 && y <= y1) : undefined);
+  /** The cliff nearest to a pixel in the water, unless a beach is nearer. */
+  const bankNear = (x: number, y: number) => {
+    const tx = Math.floor(x / S);
+    const ty = Math.floor(y / S);
+    let best = Infinity;
+    let bank: (typeof banks)[number] | undefined;
+    for (let j = ty - 1; j <= ty + 1; j++) {
+      for (let i = tx - 1; i <= tx + 1; i++) {
+        if (!dry(i, j)) continue;
+        const d = Math.hypot(Math.max(i * S - x, 0, x - (i * S + S - 1)), Math.max(j * S - y, 0, y - (j * S + S - 1)));
+        if (d >= best) continue;
+        best = d;
+        bank = bankAt(i, j);
+      }
+    }
+    return bank;
+  };
   canvas.width = width * S;
   canvas.height = height * S;
   const c = canvas.getContext('2d')!;
@@ -415,6 +442,19 @@ function beaches(g: CanvasRenderingContext2D, sheet: HTMLImageElement, width: nu
       const land = dry(Math.floor(x / S), Math.floor(y / S));
       if (!land && !wet(Math.floor(x / S), Math.floor(y / S))) continue; // a creek
       const d = reach(x, y, land ? wet : dry);
+      const bank = !banks.length || d > S ? undefined : land ? bankAt(Math.floor(x / S), Math.floor(y / S)) : bankNear(x, y);
+      if (bank) {
+        const row = S - 1 - CLIFF_FOOT + Math.round(land ? -d : d);
+        const o = (y * canvas.width + x) * 4;
+        // along the bank: west to east if it runs that way, or else north to south
+        const to = land ? wet : dry;
+        const flat = Math.abs(reach(x, y + 1, to) - reach(x, y - 1, to)) >= Math.abs(reach(x + 1, y, to) - reach(x - 1, y, to));
+        const i = (row * 4 * S + ((flat ? x : y) % (4 * S))) * 4;
+        const rock = row >= 0 && row < S && bank.data[i + 3] > 0;
+        // light water along its foot
+        if (rock || (!land && row < S + 3)) for (let k = 0; k < 4; k++) out.data[o + k] = rock ? bank.data[i + k] : from[k];
+        continue;
+      }
       const wave = Math.sin((x + y) / 7) + Math.sin((x - y) / 11);
       if (land ? d > 1.5 + wave * 0.7 : d > (river ? RIVER_SHALLOWS : SHALLOWS) + wave) continue;
       const row = land ? BEACH_LAND : river && d > RIVER_SAND + wave * 0.4 ? 0 : Math.max(0, BEACH_LAND - Math.floor(d));

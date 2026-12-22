@@ -115,3 +115,11 @@ Row 11
   2,11  [81] railroad trestle, west-east
   3,11  [82] lighthouse
   4,11  [83] cotton bales
+  5,11  [84-87] rocky cliff, four tiles that join, the land above and the water below
+
+Row 12
+  1,12  [88-91] clay bluff, the same way
+  5,12  [92-95] boulders, the same way
+
+Row 13
+  1,13  [96-99] rocky cliff in snow, the same way

@@ -8,7 +8,7 @@ from PIL import Image
 
 HERE = Path(__file__).parent
 S = 32
-GROUND, WATER, THINGS, WORKS, SNOW, SEA = (Image.open(HERE / f'{n}-sheet.png').convert('RGBA') for n in ('ground', 'water', 'terrain', 'works', 'snow', 'sea'))
+GROUND, WATER, THINGS, WORKS, SNOW, SEA, CLIFF = (Image.open(HERE / f'{n}-sheet.png').convert('RGBA') for n in ('ground', 'water', 'terrain', 'works', 'snow', 'sea', 'cliff'))
 
 
 def cut(sheet, col, row):
@@ -133,6 +133,35 @@ corner = cut(WATER, 4, 4)
 moved = Image.new('RGBA', (S, S))
 moved.paste(corner, (-6, 4))
 TILES[19] = turn(moved, 3)
+
+
+def cliff(top, foot, cols=(0, 1, 2, 3), flip=False):
+    """Four tiles of a strip of cliff that join, its foot on their lowest row. No grass at the foot, which stands in
+    water, and no foam at the top. `flip`: the sheet has the water above it."""
+    out = []
+    for c in cols:
+        face = CLIFF.crop((c * S, top, (c + 1) * S, foot + 1))
+        if flip:
+            face = face.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+        t = Image.new('RGBA', (S, S))
+        t.paste(face, (0, S - face.height))
+        p = t.load()
+        if not flip and top < 200:  # not the snow
+            for y in range(S - face.height, S - face.height + 6):
+                for x in range(S):
+                    if min(p[x, y][:3]) > 200:
+                        p[x, y] = (0, 0, 0, 0)
+        for y in range(S - 8, S):
+            for x in range(S):
+                r, g, b, a = p[x, y]
+                if g > r and g > b:
+                    p[x, y] = (0, 0, 0, 0)
+        out.append(t)
+    return out
+
+
+# Rock, clay, boulders and rock in snow, the land above and the water below
+TILES += cliff(41, 62) + cliff(75, 93) + cliff(14, 30, flip=True) + cliff(236, 255, (0, 1, 2, 1))
 
 if __name__ == '__main__':
     rows = -(-len(TILES) // 8)

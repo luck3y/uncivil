@@ -26,6 +26,8 @@ export const FORT_DONELSON: Scenario = {
     'at dawn and march to Nashville. Grant has gone to see the navy, and has left nobody in charge.',
   history: FORT_DONELSON_HISTORY,
   snow: true,
+  // the fort's bluff over the Cumberland
+  cliffs: [{ kind: 'snow', area: [5, 1, 13, 1] }],
   terrainNames: { water: 'Cumberland River', river: 'Flooded creek', fort: 'Trench', hill: 'Ridge', road: 'Road' },
   width: 22,
   height: 15,

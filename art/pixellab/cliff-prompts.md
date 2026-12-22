@@ -1,8 +1,9 @@
 # PixelLab prompts: cliff edges
 
 Prompt for `cliff-sheet.png`: rocky shores and river bluffs, to go beside the beaches of `sea-sheet.png`. Give PixelLab
-`sea-sheet.png` as the style reference if it takes one. They would suit the bluffs over the Tennessee at Shiloh and over the
-Cumberland at Fort Donelson, and Lookout Mountain's foot at Chattanooga.
+`sea-sheet.png` as the style reference if it takes one. They are used for the bluffs over the Tennessee at Shiloh and over the
+Cumberland at Fort Donelson, and at Chattanooga (`cliffs` in a scenario). The sheet came out with the land above in rows 2, 3 and 8,
+and with corners that do not fit, which the game does not need.
 
 The game bends one straight strip of shore around every corner, and turns it to face any way, so rows 1 to 3 matter most: each
 is a strip that joins left to right, with no shadow that gives away which way is up.

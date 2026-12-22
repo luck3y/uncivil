@@ -30,6 +30,12 @@ export const CHATTANOOGA: Scenario = {
     'Now Grant is here, and Sherman, and Hooker. It is time to break out, straight up a mountain if need be.',
   history: CHATTANOOGA_HISTORY,
   terrainNames: { river: 'Creek', lane: 'Breastworks', objective: "Bragg's headquarters" },
+  // the foot of Lookout Mountain, the bluff the town stands on, and the bank between them
+  cliffs: [
+    { kind: 'rock', area: [0, 10, 5, 10] },
+    { kind: 'clay', area: [3, 2, 6, 6] },
+    { kind: 'boulders', area: [4, 7, 6, 9] },
+  ],
   width: 22,
   height: 15,
   map: [
