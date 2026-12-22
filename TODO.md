@@ -27,7 +27,7 @@ they come up.
 - [ ] **Losses carry over** often hits its 60% floor in computer-vs-computer campaigns (the battles are bloody). Tune `WEAR` and `MIN_READY` after some real play.
 - [ ] **Campaign screen text** shrinks to 14px when every campaign rule has something to say. Give the story more room, or move the notes to a panel of their own.
 - [ ] Balance the battles with the campaign rules on: veterans and promotions make the winning side stronger over time.
-- [ ] **Easy** is probably far too easy: the computer hits 20% softer and takes 10% more, and Hard showed that even a 5% edge decides most battles. Test it the way Hard was tested and soften the edge.
+- [ ] **Galveston balances on a knife's edge** when the computer plays both sides: 1% more or less damage swings the Union from 43% to 0% or 75% of the wins. Its opening moves seem to decide it. Give the Union squadron steadier orders, then test again.
 - [ ] **Bull Run watched in the browser:** Ken never saw a Union win computer vs computer (vanilla settings), while the simulator, 13 watched games here and five older versions all give the Union 40-60%. Unexplained; Balance test on the live site would show whether it still happens.
 
 ## Campaign map

@@ -1,5 +1,5 @@
 // How hard the computer plays. Normal is the game as it always was; the others change how hard the
-// computer's units hit and how well it chooses its moves. Only a battle against a human uses it: when the
+// two sides' units hit. The computer chooses its moves the same way at every level. Only a battle against a human uses it: when the
 // computer plays both sides, or two people play, nothing changes.
 
 import type { GameState, Side } from './types';
@@ -19,16 +19,14 @@ export function setDifficulty(d: Difficulty) {
 /**
  * How much harder the computer's units hit, and how much less the player's hit them. Small edges add up over a
  * battle: on Hard a side played as well as the computer plays wins about 30% of the time (it won 1% when Hard
- * was 1.2 and 0.9).
+ * was 1.2 and 0.9), and on Easy about 80%, over every battle from both sides (it won 99% when Easy was 0.8 and 1.1).
+ * Easy once made the computer pick weaker moves too, by guesswork, but that made it play better in some battles.
  */
 const HITS: Record<Difficulty, { dealt: number; taken: number }> = {
-  easy: { dealt: 0.8, taken: 1.1 },
+  easy: { dealt: 0.95, taken: 1.02 },
   normal: { dealt: 1, taken: 1 },
   hard: { dealt: 1.03, taken: 1 },
 };
-
-/** On Easy the computer weighs each move with this much guesswork, so it often picks a weaker one. */
-export const EASY_GUESSWORK = 6;
 
 const isComputer = (state: GameState, side: Side) => state.computer === side;
 
