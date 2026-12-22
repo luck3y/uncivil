@@ -54,7 +54,7 @@ export const COMMANDS: Record<string, Command[]> = {
   'bull-run-1861': [
     army('Army of Northeastern Virginia', 'McDowell', '', [
       div('1st Division', 'Tyler', 'u_schenck u_keyes u_sherman u_richardson u_carlisle'),
-      div('2nd Division', 'Hunter', 'u_burnside u_porter u_griffin u_palmer'),
+      div('2nd Division', 'Hunter', 'u_burnside u_porter u_griffin u_palmer u_marines'),
       div('3rd Division', 'Heintzelman', 'u_willcox u_franklin u_howard u_ricketts'),
     ], { at: { x: 6, y: 0 } }),
     army('Army of the Potomac', 'Beauregard', 'c_bonham c_cocke c_longstreet c_early c_evans c_hampton c_washington c_radford c_garrison', [], { at: { x: 12, y: 12 } }),

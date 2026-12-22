@@ -35,6 +35,12 @@ export const BULL_RUN_HISTORY: ScenarioHistory = {
       { turn: 13, x: 6, y: 3, note: 'Withdraws up the Sudley road.' },
       { turn: 14, x: 6, y: 1, note: 'Covers the crowd at Sudley Ford.' },
     ] },
+    u_marines: { track: [
+      { turn: 8, x: 6, y: 6, note: "About 350 Marines, most of them a few weeks in uniform, sent with the Fire Zouaves to support Griffin's and Ricketts' guns on Henry Hill." },
+      { turn: 10, x: 5, y: 7, note: "Breaks at the 33rd Virginia's volley, rallies, and breaks twice more." },
+      { turn: 13, x: 6, y: 2, note: 'Joins the retreat up the Sudley road.' },
+      { turn: 14, x: 7, y: 1, note: 'Recrosses at Sudley Ford.' },
+    ] },
     u_griffin: { lostOn: 11, track: [
       { turn: 1, x: 9, y: 1, note: 'Rolls toward Sudley Ford behind the infantry.' },
       { turn: 2, x: 7, y: 1, note: 'Crosses Sudley Ford.' },

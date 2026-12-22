@@ -173,6 +173,11 @@ export const BULL_RUN: Scenario = {
       units: [{ id: 'u_howard', side: 'union', type: 'infantry', name: '3rd Brigade (Howard)', leader: 'Col. Oliver O. Howard', x: 21, y: 1 }],
     },
     {
+      // about 350 men, most of them a few weeks in uniform, sent up to the guns on Henry Hill
+      turn: 8, side: 'union',
+      units: [{ id: 'u_marines', side: 'union', type: 'infantry', name: 'Marine Battalion (Reynolds)', leader: 'Maj. John G. Reynolds', x: 7, y: 1, hp: 25 }],
+    },
+    {
       turn: 5, side: 'confederate',
       units: [{ id: 'c_smith', side: 'confederate', type: 'infantry', name: '4th Brigade (Kirby Smith)', leader: 'Brig. Gen. E. Kirby Smith', x: 0, y: 13 }],
     },
@@ -184,7 +189,7 @@ export const BULL_RUN: Scenario = {
 
   characters: [
     { id: 'mcdowell', name: 'Irvin McDowell', title: 'Brig. Gen., Army of Northeastern Virginia', side: 'union', at: { x: 6, y: 0 } },
-    { id: 'hunter', name: 'David Hunter', title: 'Col., 2nd Division', side: 'union', units: ['u_burnside', 'u_porter', 'u_griffin', 'u_palmer'] },
+    { id: 'hunter', name: 'David Hunter', title: 'Col., 2nd Division', side: 'union', units: ['u_burnside', 'u_porter', 'u_griffin', 'u_palmer', 'u_marines'] },
     { id: 'heintzelman', name: 'Samuel Heintzelman', title: 'Col., 3rd Division', side: 'union', units: ['u_franklin', 'u_willcox', 'u_ricketts', 'u_howard'] },
     { id: 'tyler', name: 'Daniel Tyler', title: 'Brig. Gen., 1st Division', side: 'union', units: ['u_sherman', 'u_keyes', 'u_schenck', 'u_carlisle', 'u_richardson'] },
     { id: 'sherman', name: 'William T. Sherman', title: 'Col., 3rd Brigade', side: 'union', units: ['u_sherman'] },
@@ -324,6 +329,11 @@ export const BULL_RUN: Scenario = {
         { speaker: 'griffin', text: "A regiment's coming out of the woods on our right. Those are Confederates! Let me give them canister!" },
         { speaker: 'barry', text: "Hold your fire, Captain. Those men are your battery support." },
         { speaker: 'narrator', text: 'The regiment in blue coats was the 33rd Virginia. Uniforms in 1861 had not been standardized, and mistakes like this happened on both sides all day.' },
+        { speaker: 'narrator', text: "The real battery support, the Fire Zouaves and Major Reynolds' battalion of Marines, broke at the volley. The Marines rallied, and broke twice more." },
+        { speaker: 'griffin', text: 'Major Barry.', to: 'barry' },
+        { speaker: 'barry', text: 'Captain?', to: 'griffin' },
+        { speaker: 'griffin', text: 'I wish you a very good afternoon, sir.', to: 'barry' },
+        { speaker: 'barry', text: 'There is no call for that kind of language, Captain. There are Marines present.', to: 'griffin' },
       ],
     },
     {
