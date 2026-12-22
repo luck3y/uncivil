@@ -1,0 +1,47 @@
+# The humor of Most Uncivil
+
+Notes on the game's comic voice, for anyone writing lines, headlines or stories for it.
+
+## The base: a straight face
+
+- The touchstones are Monty Python and Spike Milligan (the Goons): Pythonesque and Milliganesque. Officers
+  who carry on with perfect gravity in an absurd situation, sudden silliness in a serious setting, and the
+  occasional nod to the audience.
+- The war itself is played straight. Briefings, history pages and the "what really happened" papers are
+  accurate and respectful. The comedy sits on top of that, never in place of it.
+- Jokes are deadpan. Nobody winks. Generals speak in earnest 19th-century prose, newspapers in florid
+  period headline-speak, and the joke comes from treating something absurd with full seriousness.
+- Specific beats generic. A real name, place, regiment or quote ("Hancock", "Burnside's Bridge", "the 20th
+  Maine") lands better than a stock soldier or "the enemy".
+
+## The giant crab (Get crabby)
+
+- **Everyone takes the crab completely seriously.** Generals react as officers would to any new enemy:
+  orders, complaints, bravado and dismay.
+- **Double entendres are welcome**, the cheekier the better, as long as they read as headline wordplay:
+  LONGSTREET GETS CRABS, "Hancock" puns, "pinched", "shell-shocked",
+  "sideways retreat", "claws for concern". The Hancock lines are the standard to aim for.
+- **The press, period style:** the crab is not denied outright, which isn't funny. Witnesses are totally
+  sincere that there was a giant crab, and the papers treat them the way we treat people who say they were
+  abducted by aliens: polite, doubtful, a "learned professor" consulted, a "STILL STANDING" box. Keep decks
+  short (about 60 characters) because the paper doesn't shrink them.
+- **The crab is sassy and a little uneducated**: brash, self-satisfied, bad Latin ("Veni, vidi, pisces"),
+  meme-ish lines when charging its laser. Its "didn't finish school" lines are some of the best in the game.
+- **Borrowed famous lines, bent to the crab:** WWI quotes work well (Foch's "My center is giving way...",
+  "Retreat? Hell, no!", Haig), as do Caesar ("We came, we saw, we were crabbed") and other famous lines.
+  Twist the original just enough that it's still recognizable.
+- **The crab is rude:** it ignores the Skip dialog option, and commanders complain about it by naming the
+  option, a light fourth-wall break: "I ticked Skip dialog in the Options. In ink. The crab is still talking."
+- **Generals after a crab leaves:** relief, embarrassment, and getting straight back to killing each other
+  ("Give the other side back the ammunition we borrowed for the crab. Fire it at them; they will know it
+  is theirs.").
+
+## Rules of thumb
+
+- **The joke must make sense on its own logic.** An early draft said "return the borrowed ammunition, then
+  shoot it at them", but you can't shoot it after you've returned it. Check that the punchline still holds.
+- **Breaking the fourth wall is a seasoning:** name a real game option or button, briefly, and only when
+  the character could plausibly be annoyed by it. Don't explain the joke.
+- **Variety:** large pools of lines, picked at random, so repeats are rare. Add more when there's time.
+- **Never mock the real dead or the cause of the war.** The comedy is aimed at pomp, generals' egos, the
+  press and the crab.
