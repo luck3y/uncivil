@@ -579,3 +579,37 @@ export const CRAB_DYING = [
   'Only... a crab... after all...',
   'You found it... my weak point... massive... damage...',
 ];
+
+/** The giant crab's life story for its Gallery page: a different one each time the page is opened. */
+export const CRAB_BIOS: string[][] = [
+  [
+    'Born, by its own account, "in the year of the great tide, to a respectable family of the deep." No record of the family survives. The family, it is thought, did not survive the crab.',
+    'Educated privately, which is to say not at all. It left school at an early age, taking the school with it.',
+    'First sighted off Cape Hatteras in 1861 by a revenue cutter, whose captain reported it to Washington and was relieved of command for drunkenness. He had been sober for eleven years. He started again that evening.',
+    'It has since appeared at most of the principal battles of the war, on no fixed side. Asked its politics, it replied that it favors melted butter, and opposes it on principle.',
+  ],
+  [
+    'A crab of the old school: hard on the outside, hard on the inside, and hard on everyone else.',
+    'Its early life is obscure. It claims to have studied at Harvard, which Harvard denies, and at Yale, which Yale has asked us not to print.',
+    'It came ashore in Virginia during the Peninsula campaign, mistaking General McClellan\'s army for a picnic. It was not entirely wrong. McClellan reported it as 200,000 crabs and asked for reinforcements.',
+    'It has been court-martialed by both armies in its absence, and sentenced to be shot by both. Neither sentence has been carried out, for want of volunteers.',
+  ],
+  [
+    'Of uncertain age. A naturalist who counted the rings on its shell gave up at four hundred, saying he had a train to catch, and has not been seen since.',
+    'It speaks fluent English, passable French and a little Latin, all of it rudely. Its grammar was learned from sailors, and it shows.',
+    'It holds no rank in either army, though it has been offered several, chiefly by officers standing very close to it at the time.',
+    'Its tactics are studied at West Point, in a course of one lecture. The lecture is: "Run sideways."',
+  ],
+  [
+    'The creature first came to public notice at a church supper in Maryland in 1862, where it ate the supper, the church and, by some accounts, the Methodists.',
+    'Since then it has been the subject of three Congressional inquiries, two sermons and one very bad poem, which it has read and did not care for.',
+    'A distinguished officer once wished it good afternoon. The crab has not forgotten. Neither has the officer, who now takes his meals standing up.',
+    'It wishes it known that it is not a lobster, and that the next newspaper to say so will be visited.',
+  ],
+  [
+    'Crustacean, warrior, man of letters (it has eaten several). It rises from the earth whenever someone presses Get crabby, which it regards as an invitation and will not be told otherwise.',
+    'It has no quarrel with the Union, nor with the Confederacy. It has a quarrel with everyone in between, and that is everyone.',
+    'Its one known weakness is melted butter. Its one known strength is everything else.',
+    'It has never once returned a salute. Asked why, it said it had too many hands to know which one to use, and anyway it did not care to.',
+  ],
+];

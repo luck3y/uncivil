@@ -8,7 +8,7 @@ import { addAudioControls } from '../ui/musicToggle';
 import { openPage } from '../ui/newspaper';
 import { BONUS_EFFECT, bonusOfCharacter } from '../engine/bonus';
 import { makePortrait } from '../ui/portraits';
-import { loadCrab, CRAB_FACE, CRAB_SPEAKER } from '../ui/crab';
+import { loadCrab, CRAB_BIOS, CRAB_FACE, CRAB_SPEAKER } from '../ui/crab';
 import { crabSeen } from '../ui/settings';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
@@ -33,6 +33,7 @@ export class GalleryScene extends Phaser.Scene {
   private tab: Tab = 'union';
   /** The first row of portraits on the screen. */
   private row = 0;
+  private lastBio = -1;
   private bar!: Scrollbar;
   private people: Person[] = [];
   private grid: Phaser.GameObjects.Container | null = null;
@@ -60,7 +61,7 @@ export class GalleryScene extends Phaser.Scene {
         years: 'Risen from the deep',
         wikipedia: null,
         about: [
-          'Called up by Get crabby, under Advanced in Options. Neither side, and hostile to both.',
+          'Called up by Get crabby, under Advanced in Options. It sides with no one, because only melted butter is on its side.',
           '1,000 strength, 4x4 tiles. It pinches, smashes the ground, fires a missile from its mouth, breathes fire and shoots lasers from its eyes.',
           'While it lives the armies stop fighting each other and must fight it.',
         ],
@@ -138,10 +139,11 @@ export class GalleryScene extends Phaser.Scene {
   private closeDetail() {
     this.detail?.destroy();
     this.detail = null;
+    music.play('title'); // the crab's boss music stops when its page is put away
   }
 
   /** Something they said, or a story about them, in the space between their picture and the buttons. */
-  private addStory(layer: Phaser.GameObjects.Container, story: Story, x: number, y: number, w: number, bottom: number) {
+  private addStory(story: Story, x: number, y: number, w: number, bottom: number): Phaser.GameObjects.GameObject[] {
     const texts = [story.quote ? `“${story.quote}”` : '', story.note].map((s, i) =>
       this.add.text(x, y + 14, s, { ...lettering(19), color: i === 0 ? INK : FAINT, lineSpacing: 2 }).setWordWrapWidth(w),
     );
@@ -152,7 +154,7 @@ export class GalleryScene extends Phaser.Scene {
       if (note.y + note.height <= bottom) break;
     }
     if (!story.quote) note.setColor(INK);
-    layer.add([this.add.rectangle(x, y, w, 2, 0x8b7d5a).setOrigin(0), ...texts]);
+    return [this.add.rectangle(x, y, w, 2, 0x8b7d5a).setOrigin(0), ...texts];
   }
 
   /** Everyone on this tab in turn, round and round. */
@@ -184,6 +186,8 @@ export class GalleryScene extends Phaser.Scene {
     const tw = w - 268 - 30;
     const side = ch.side === 'neutral' ? null : SIDE_COLORS[ch.side];
     const crab = ch.id === CRAB_SPEAKER;
+    // the crab's page brings its boss music
+    if (crab) music.play('crab');
     const commander = p.tab === 'union' || p.tab === 'confederate';
     const text = (ty: number, s: string, size: number, color: string, style = '') =>
       this.add.text(tx, ty, s, { ...lettering(size, style), color, lineSpacing: 2 }).setWordWrapWidth(tw);
@@ -191,26 +195,57 @@ export class GalleryScene extends Phaser.Scene {
     name.setScale(Math.min(1, tw / name.width));
     layer.add([
       name,
-      text(y + 68, [side?.name ?? (crab ? 'Neither side' : 'Either side'), p.years].filter(Boolean).join('  ·  '), 17, FAINT, 'italic'),
+      text(y + 68, [side?.name ?? (crab ? "No one's side" : 'Either side'), p.years].filter(Boolean).join('  ·  '), 17, FAINT, 'italic'),
       text(y + 104, crab ? 'In any battle you like' : !commander ? (p.tab === 'politicians' ? 'In the war years' : 'In the war') : p.about.length > 1 ? `In ${p.about.length} battles` : 'In one battle', 17, INK, 'bold'),
     ]);
-    // a long career gets smaller lines, so that it stays above the buttons
-    const size = p.about.length > 6 ? 14 : 16;
-    let ty = y + 132;
-    const bonus = commander ? bonusOfCharacter(ch) : undefined;
-    if (bonus) {
-      const line = text(ty, `★ Battle bonus: ${bonus.name}, ${BONUS_EFFECT[bonus.kind]}${bonus.kind === 'guns' ? '' : ' for the units they lead'}, while on the field`, size, '#8a5a00', 'bold');
-      layer.add(line);
-      ty += line.height + 8;
+    // the crab tells a different life story each time its page is opened
+    let about = p.about;
+    if (crab) {
+      let pick = Phaser.Math.Between(0, CRAB_BIOS.length - 1);
+      if (pick === this.lastBio) pick = (pick + 1) % CRAB_BIOS.length;
+      this.lastBio = pick;
+      about = [p.about[0], ...CRAB_BIOS[pick], ...p.about.slice(1)];
     }
-    for (const s of p.about) {
-      const line = text(ty, s, size, INK);
-      layer.add(line);
-      ty += line.height + (size === 16 ? 6 : 3);
+    const by = y + h - 72;
+    const top = y + 132;
+    const bottom = by - 12;
+    // everything below the headings scrolls, if it runs past the buttons
+    const lay = (narrow: number) => {
+      const items: Phaser.GameObjects.GameObject[] = [];
+      const wrap = (t: Phaser.GameObjects.Text) => (items.push(t.setWordWrapWidth(tw - narrow)), t);
+      let ty = top;
+      const bonus = commander ? bonusOfCharacter(ch) : undefined;
+      if (bonus) ty += wrap(text(ty, `★ Battle bonus: ${bonus.name}, ${BONUS_EFFECT[bonus.kind]}${bonus.kind === 'guns' ? '' : ' for the units they lead'}, while on the field`, 16, '#8a5a00', 'bold')).height + 8;
+      for (const s of about) ty += wrap(text(ty, s, 16, INK)).height + 6;
+      if (p.story) items.push(...this.addStory(p.story, x + 34, Math.max(y + 312, ty), w - 68 - narrow, bottom));
+      const end = Math.max(...items.map((o) => (o as Phaser.GameObjects.Text).y + (o as Phaser.GameObjects.Text).height));
+      return { items, end };
+    };
+    let body = lay(0);
+    if (body.end > bottom) {
+      body.items.forEach((o) => o.destroy());
+      body = lay(44);
+    }
+    layer.add(body.items);
+    const start = body.items.map((o) => (o as Phaser.GameObjects.Text).y);
+    const STEP = 40;
+    const scrollTo = (row: number) =>
+      body.items.forEach((o, i) => {
+        const at = start[i] - row * STEP;
+        if (o instanceof Phaser.GameObjects.Text) {
+          o.setY(at);
+          const from = Math.max(0, top - at);
+          const to = Math.min(o.height, bottom - at);
+          o.setVisible(to > from);
+          if (to > from) o.setCrop(0, from, o.width, to - from);
+        } else (o as Phaser.GameObjects.Rectangle).setY(at).setVisible(at >= top && at <= bottom);
+      });
+    if (body.end > bottom) {
+      const visible = Math.floor((bottom - top) / STEP);
+      scrollTo(0);
+      layer.add(makeScrollbar(this, x + w - 62, top, bottom - top, { total: visible + Math.ceil((body.end - bottom) / STEP), visible, onScroll: scrollTo }));
     }
 
-    const by = y + h - 72;
-    if (p.story) this.addStory(layer, p.story, x + 34, Math.max(y + 312, ty + 6), w - 68, by - 14);
     layer.add([
       makeButton(this, x + 30, by, 120, 48, 'Previous', () => this.turnDetail(-1)),
       makeButton(this, x + 162, by, 120, 48, 'Next', () => this.turnDetail(1)),
