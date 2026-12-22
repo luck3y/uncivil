@@ -15,9 +15,8 @@ import {
   getSkipDialog,
   getSkipNotes,
   getBalanceTest,
-  getCrabby,
   setBalanceTest,
-  setCrabby,
+  getCrabby,
   getTypeDialog,
   getUnitStyle,
   getVolume,
@@ -164,7 +163,7 @@ const HELP: Record<string, string> = {
   'Historical mode': 'Click one of your units to see a gold line to where it really went next, with a note on what it was doing.',
   'Skip historical notes': 'In historical mode, keeps the gold lines but leaves out the notes that explain them.',
   Computer: 'How well the computer plays against you.',
-  'Get crabby': 'For fun. A giant enemy crab bursts out of the ground somewhere on the map, hostile to everyone. Until it is dead the two armies cannot fight each other and must fight it, objectives cannot be taken, and the turn limit waits; then the battle goes on where it stopped. A battle the crab came up in does not count: no medal or campaign credit for a win, and no harm done by a defeat. Turning it on in a battle brings the crab at once; while it stays on, it comes in each battle after.',
+  'Get crabby': 'For fun. A giant enemy crab bursts out of the ground somewhere on the map, hostile to everyone. Until it is dead the two armies cannot fight each other and must fight it, objectives cannot be taken, and the turn limit waits; then the battle goes on where it stopped. A battle the crab came up in does not count: no medal or campaign credit for a win, and no harm done by a defeat. Press it in a battle and the crab comes at once, or at the start of the next turn if it is not your move. Once it is dead, press it again for another. On the title screen it just says hello.',
   'Balance test': 'For testing how even a battle is. Battles run with no dialog, music or screen shake, the computer moves as fast as it can, and each battle starts again as soon as it ends. A count of the results shows at the top left. Not for campaigns or the tutorial. Takes effect in the next battle, and lasts until the page is closed.',
   'Advanced rules': 'Optional extra rules, Annihilation, and rules for campaigns only. Choose which ones a new battle or campaign uses. A battle or campaign keeps the ones it began with.',
 };
@@ -530,10 +529,14 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   addSwitch(at.notes, 'Skip historical notes', getSkipNotes, setSkipNotes);
   addSwitch(at.balance, 'Balance test', getBalanceTest, setBalanceTest);
   // the panel gets out of the way, so the crab's arrival can be seen
-  addSwitch(at.crabby, 'Get crabby', getCrabby, (on) => {
-    if (on) close?.();
-    setCrabby(on);
-  });
+  // a button, not a switch: it calls the crab each time. The panel gets out of the way, so it can be seen
+  layer.add([
+    label(at.crabby, 'Get crabby'),
+    makeButton(scene, x + sliderX, at.crabby - 13, w - sliderX - 28, 26, 'Summon crab', () => {
+      close?.();
+      getCrabby();
+    }, { fontSize: 13 }),
+  ]);
 
   // unit style and the advanced rules each open a panel beside this one; one at a time
   let side: { name: string; layer: Phaser.GameObjects.Container } | null = null;

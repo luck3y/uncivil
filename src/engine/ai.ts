@@ -3,8 +3,8 @@
 // it) and takes the best. Standing orders from the scenario (attack / hold /
 // defend) shape where units want to be.
 
-import { CRAB, type UnitAction } from './actions';
-import { canHitCrab, crabAlive, crabDamage, crabDistance, crabTiles } from './crab';
+import { crabTarget, type UnitAction } from './actions';
+import { crabAlive, crabDamage, crabDistance, crabsInReach, crabTiles, liveCrabs, nearestCrab } from './crab';
 import { CAPTURE_POINTS, TERRAIN, UNIT_STATS } from './data';
 import { EASY_GUESSWORK, getDifficulty } from './difficulty';
 import {
@@ -173,25 +173,25 @@ interface Candidate {
   score: number;
 }
 
-/** While the giant crab lives, every unit goes for it: guns and sharpshooters from a distance, the rest close up. */
+/** While giant crabs live, every unit goes for them, the weakest first: guns and sharpshooters from a distance, the rest close up. */
 function planVsCrab(state: GameState, u: Unit): UnitAction {
-  const c = state.crab!;
   const stats = UNIT_STATS[u.type];
-  const ring = crabTiles(c).flatMap((t) => neighbors(state, t.x, t.y)).filter((p) => crabDistance(c, p) === 1);
+  const ring = liveCrabs(state).flatMap((c) => crabTiles(c).flatMap((t) => neighbors(state, t.x, t.y)).filter((p) => crabDistance(c, p) === 1));
   const field = distanceField(state, u.type, ring);
   const here = field.get(key(u.x, u.y)) ?? 99;
   const keepOff = stats.minRange > 1 || !fights(u);
   let best: { action: UnitAction; score: number } = { action: { unitId: u.id, to: { x: u.x, y: u.y }, then: 'wait' }, score: -Infinity };
   for (const node of reachableTiles(state, u).values()) {
     const tile = { x: node.x, y: node.y };
-    const d = crabDistance(c, tile);
+    const d = nearestCrab(state, tile);
     let pos = TERRAIN[terrainAt(state, tile.x, tile.y)].defense * 0.3 + (here - (field.get(key(tile.x, tile.y)) ?? 99)) * 1.5;
     if (keepOff && d <= 1) pos -= 8; // it strikes whatever stands next to it
     if (keepOff && d > 1) pos += 2 - Math.max(0, d - stats.maxRange) * 0.5;
     const probe = { ...u, x: tile.x, y: tile.y, moved: u.moved || tile.x !== u.x || tile.y !== u.y };
-    if (canHitCrab(state, probe, tile, attackRange(state, probe, tile), canFireFrom(probe, tile))) {
-      const s = pos + 10 + crabDamage(u) / 8 - (d === 1 ? 1.5 : 0);
-      if (s > best.score) best = { action: { unitId: u.id, to: tile, then: 'attack', targetId: CRAB }, score: s };
+    const target = crabsInReach(state, probe, tile, attackRange(state, probe, tile), canFireFrom(probe, tile))[0];
+    if (target) {
+      const s = pos + 10 + crabDamage(u) / 8 - (d === 1 ? 1.5 : 0) + (1000 - target.hp) / 400; // finish off a hurt one
+      if (s > best.score) best = { action: { unitId: u.id, to: tile, then: 'attack', targetId: crabTarget(target.id) }, score: s };
     }
     if (pos > best.score) best = { action: { unitId: u.id, to: tile, then: 'wait' }, score: pos };
   }
@@ -324,8 +324,8 @@ export function nextAIAction(state: GameState): UnitAction | null {
   const mine = state.units.filter((u) => u.side === state.active && !u.acted);
   if (!mine.length) return null;
   const enemies = enemiesOf(state, state.active);
-  const crab = crabAlive(state) ? state.crab! : null;
-  const nearestEnemy = (u: Unit) => (crab ? crabDistance(crab, u) : enemies.reduce((m, e) => Math.min(m, manhattan(u, e)), 99));
+  const crabs = crabAlive(state);
+  const nearestEnemy = (u: Unit) => (crabs ? nearestCrab(state, u) : enemies.reduce((m, e) => Math.min(m, manhattan(u, e)), 99));
   // Guns fire first (before friends block lines or targets move), then units
   // nearest the fight, so the front line acts before the reserves.
   mine.sort((a, b) => {

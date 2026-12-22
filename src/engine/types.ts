@@ -296,8 +296,10 @@ export interface GameState {
   /** The side the computer plays against a human, for the difficulty setting; unset when there is no such side. */
   computer?: Side;
   log: string[];
-  /** The giant crab ("Get crabby", engine/crab.ts), while it is on the field; its hp is 0 once it is dead. */
-  crab?: Crab | null;
+  /** The giant crabs on the field ("Get crabby", engine/crab.ts). */
+  crabs?: Crab[];
+  /** The last crab's id. */
+  crabSerial?: number;
   /** Whether a crab has come up in this battle. */
   crabbed?: boolean;
   /** Turns the crab has held up the battle, added to the turn limit. */

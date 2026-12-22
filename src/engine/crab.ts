@@ -1,7 +1,8 @@
-// "Get crabby" (an Advanced option, for fun): a giant crab bursts out of the ground somewhere on the map. It is hostile
-// to everyone. While it lives the war stops: the two armies cannot fire on each other and must fight the crab,
-// objectives cannot be taken, no one can break, and the turn limit waits. Once it is dead the battle goes on from
-// where it stopped, with the turns it took added to the limit.
+// "Get crabby" (an Advanced option, for fun): each press brings a giant crab bursting out of the ground somewhere on
+// the map, as many as you like. They are one faction, hostile to both armies and never to each other. While any crab
+// lives the war stops: the two armies cannot fire on each other and must fight the crabs, objectives cannot be taken,
+// no one can break, and the turn limit waits. Once the last is dead the battle goes on from where it stopped, with
+// the turns they took added to the limit.
 
 import { TERRAIN } from './data';
 import { recordLoss } from './casualties';
@@ -24,17 +25,35 @@ export const CRAB_COUNTER = 14;
 const HURTS: Record<UnitType, number> = { infantry: 40, cavalry: 34, artillery: 60, horse: 44, sharpshooter: 36, civilian: 0, wagon: 0 };
 
 export interface Crab {
+  /** Numbered from 1 in each battle, for orders to strike it. */
+  id: number;
   x: number;
   y: number;
   hp: number;
 }
 
-export const crabAlive = (state: GameState): boolean => !!state.crab && state.crab.hp > 0;
+/** The crabs on the field, alive. */
+export const liveCrabs = (state: GameState): Crab[] => (state.crabs ?? []).filter((c) => c.hp > 0);
 
-/** Whether the crab, if it is alive, covers this tile. */
+export const crabAlive = (state: GameState): boolean => liveCrabs(state).length > 0;
+
+export const crabById = (state: GameState, id: number): Crab | undefined => liveCrabs(state).find((c) => c.id === id);
+
+const covers = (c: Crab, x: number, y: number) => x >= c.x && x < c.x + CRAB_SIZE && y >= c.y && y < c.y + CRAB_SIZE;
+
+/** The live crab covering this tile, if any. */
+export function crabAt(state: GameState, x: number, y: number): Crab | undefined {
+  return liveCrabs(state).find((c) => covers(c, x, y));
+}
+
+/** Whether a live crab covers this tile. */
 export function crabOn(state: GameState, x: number, y: number): boolean {
-  const c = state.crab;
-  return !!c && c.hp > 0 && x >= c.x && x < c.x + CRAB_SIZE && y >= c.y && y < c.y + CRAB_SIZE;
+  return !!crabAt(state, x, y);
+}
+
+/** Tiles from a point to the nearest live crab, or Infinity with none. */
+export function nearestCrab(state: GameState, p: Point): number {
+  return Math.min(...liveCrabs(state).map((c) => crabDistance(c, p)));
 }
 
 /** Tiles from a point to the nearest tile under the crab. */
@@ -55,13 +74,20 @@ export function crabMiddle(c: Crab): Point {
   return { x: c.x + (CRAB_SIZE - 1) / 2, y: c.y + (CRAB_SIZE - 1) / 2 };
 }
 
-function fits(state: GameState, x: number, y: number, ignore?: Unit[]): boolean {
+/** Whether crab `c` could stand with its corner at (x, y): on the map, clear of units and of the other crabs. */
+function fits(state: GameState, c: Crab, x: number, y: number): boolean {
   for (let dy = 0; dy < CRAB_SIZE; dy++) {
     for (let dx = 0; dx < CRAB_SIZE; dx++) {
       if (!inBounds(state, x + dx, y + dy)) return false;
+      if (liveCrabs(state).some((o) => o !== c && covers(o, x + dx, y + dy))) return false;
     }
   }
-  return !state.units.some((u) => !ignore?.includes(u) && u.x >= x && u.x < x + CRAB_SIZE && u.y >= y && u.y < y + CRAB_SIZE);
+  return !state.units.some((u) => u.x >= x && u.x < x + CRAB_SIZE && u.y >= y && u.y < y + CRAB_SIZE);
+}
+
+/** Whether a new crab's 4x4 at (x, y) would land on another crab. */
+function onCrab(state: GameState, x: number, y: number): boolean {
+  return liveCrabs(state).some((o) => x < o.x + CRAB_SIZE && x + CRAB_SIZE > o.x && y < o.y + CRAB_SIZE && y + CRAB_SIZE > o.y);
 }
 
 /** Nearest free tile the unit can stand on, outside the crab. */
@@ -82,37 +108,48 @@ function shoveTo(state: GameState, u: Unit): Point | null {
 }
 
 /**
- * The crab bursts out of the ground at a random place: an empty one if there is one, or else where it is least
- * crowded, throwing the units there aside. Returns the units it threw aside.
+ * A crab bursts out of the ground at a random place clear of the other crabs: an empty one if there is one, or else
+ * where it is least crowded, throwing the units there aside. Returns the new crab, or null if no crab fits.
  */
-export function spawnCrab(state: GameState): Unit[] {
+export function spawnCrab(state: GameState): Crab | null {
   const { width, height } = state.scenario;
   const spots: Point[] = [];
-  for (let y = 0; y <= height - CRAB_SIZE; y++) for (let x = 0; x <= width - CRAB_SIZE; x++) spots.push({ x, y });
+  for (let y = 0; y <= height - CRAB_SIZE; y++) for (let x = 0; x <= width - CRAB_SIZE; x++) if (!onCrab(state, x, y)) spots.push({ x, y });
+  if (!spots.length) return null;
   const crowd = (p: Point) => state.units.filter((u) => u.x >= p.x && u.x < p.x + CRAB_SIZE && u.y >= p.y && u.y < p.y + CRAB_SIZE).length;
   const least = Math.min(...spots.map(crowd));
   const choices = spots.filter((p) => crowd(p) === least);
   const at = choices[Math.floor(rand(state) * choices.length)];
-  state.crab = { x: at.x, y: at.y, hp: CRAB_HP };
+  const crabs = (state.crabs = (state.crabs ?? []).filter((c) => c.hp > 0));
+  const crab: Crab = { id: (state.crabSerial ?? 0) + 1, x: at.x, y: at.y, hp: CRAB_HP };
+  state.crabSerial = crab.id;
+  crabs.push(crab);
   state.crabbed = true;
-  const shoved: Unit[] = [];
-  for (const u of state.units.filter((u) => crabOn(state, u.x, u.y))) {
+  for (const u of state.units.filter((u) => covers(crab, u.x, u.y))) {
     const to = shoveTo(state, u);
     if (to) {
       u.x = to.x;
       u.y = to.y;
-      shoved.push(u);
     }
   }
-  state.log.push('A giant crab bursts out of the ground!');
-  return shoved;
+  state.log.push(crabs.length > 1 ? `Another giant crab bursts out of the ground! ${crabs.length} crabs now.` : 'A giant crab bursts out of the ground!');
+  return crab;
 }
 
-/** Can this unit, standing at `from`, strike the crab? */
+/** The crabs this unit, standing at `from`, could strike, the weakest first. */
+export function crabsInReach(state: GameState, unit: Unit, from: Point, range: { min: number; max: number }, canFire: boolean): Crab[] {
+  if (!canFire || !HURTS[unit.type]) return [];
+  return liveCrabs(state)
+    .filter((c) => {
+      const d = crabDistance(c, from);
+      return d >= range.min && d <= range.max;
+    })
+    .sort((a, b) => a.hp - b.hp);
+}
+
+/** Can this unit, standing at `from`, strike any crab? */
 export function canHitCrab(state: GameState, unit: Unit, from: Point, range: { min: number; max: number }, canFire: boolean): boolean {
-  if (!crabAlive(state) || !canFire || !HURTS[unit.type]) return false;
-  const d = crabDistance(state.crab!, from);
-  return d >= range.min && d <= range.max;
+  return crabsInReach(state, unit, from, range, canFire).length > 0;
 }
 
 /** What a unit would take off the crab, before luck (0.9 to 1.1). */
@@ -128,9 +165,8 @@ export interface CrabHit {
   attackerDestroyed: boolean;
 }
 
-/** A unit strikes the crab; one next to it is snapped at. */
-export function strikeCrab(state: GameState, unit: Unit): CrabHit {
-  const c = state.crab!;
+/** A unit strikes crab `c`; one next to it is snapped at. */
+export function strikeCrab(state: GameState, unit: Unit, c: Crab): CrabHit {
   const damage = Math.min(c.hp, Math.max(1, Math.round(crabDamage(unit) * (0.9 + rand(state) * 0.2))));
   c.hp -= damage;
   let counter = 0;
@@ -139,7 +175,10 @@ export function strikeCrab(state: GameState, unit: Unit): CrabHit {
   unit.moved = true;
   const killed = c.hp <= 0;
   state.log.push(`${unit.name} strikes the crab: -${damage}${counter ? `, snapped at -${counter}` : ''}`);
-  if (killed) state.log.push('The giant crab is dead!');
+  if (killed) {
+    const left = liveCrabs(state).length;
+    state.log.push(left ? `A giant crab is dead! ${left} still to go.` : 'The giant crab is dead!');
+  }
   const attackerDestroyed = unit.hp <= 0;
   state.units = state.units.filter((u) => u.hp > 0);
   return { damage, counter, killed, attackerDestroyed };
@@ -161,18 +200,20 @@ export interface CrabTurn {
   strikes: { unitId: string; name: string; damage: number; destroyed: boolean }[];
 }
 
-/** The crab's own move: it scuttles toward the nearest unit and strikes those next to it, the strongest first. */
-export function crabTurn(state: GameState): CrabTurn {
+/**
+ * One crab's own move: it scuttles toward the nearest unit and strikes those next to it, the strongest first. Crabs
+ * are all one faction: they go around each other and never strike each other.
+ */
+export function crabTurn(state: GameState, c: Crab): CrabTurn {
   const out: CrabTurn = { path: [], strikes: [] };
-  const c = state.crab;
-  if (!c || c.hp <= 0 || !state.units.length) return out;
+  if (c.hp <= 0 || !state.units.length) return out;
   const nearest = () => Math.min(...state.units.map((u) => crabDistance(c, u)));
   for (let step = 0; step < CRAB_MOVE && nearest() > 1; step++) {
     const now = nearest();
     let best: Point | null = null;
     let bestD = now;
     for (const n of neighbors(state, c.x, c.y)) {
-      if (!fits(state, n.x, n.y)) continue;
+      if (!fits(state, c, n.x, n.y)) continue;
       const d = Math.min(...state.units.map((u) => crabDistance({ ...c, x: n.x, y: n.y }, u)));
       if (d < bestD) {
         bestD = d;

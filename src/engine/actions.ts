@@ -2,7 +2,7 @@
 // player UI, the AI and the headless simulator alike, so scripted events fire
 // the same way everywhere.
 
-import { crabAlive, strikeCrab, type CrabHit } from './crab';
+import { crabById, strikeCrab, type CrabHit } from './crab';
 import { attack, capture, checkVictory, escape, fireEvents, getUnit, leavesMap, moveUnit, wait } from './rules';
 import type { ActionContext, AttackResult, GameState, Point, ScenarioEvent } from './types';
 
@@ -10,7 +10,7 @@ export interface UnitAction {
   unitId: string;
   to: Point;
   then: 'attack' | 'capture' | 'wait';
-  /** A unit's id, or CRAB for the giant crab. */
+  /** A unit's id, or crabTarget(id) for a giant crab. */
   targetId?: string;
   /** Capture in one go, when replaying history. */
   outright?: boolean;
@@ -27,8 +27,11 @@ export interface ActionOutcome {
   events: ScenarioEvent[];
 }
 
-/** The target id that means the giant crab. */
-export const CRAB = 'crab';
+/** The target id that means giant crab number `id`. */
+export const crabTarget = (id: number): string => `crab:${id}`;
+
+/** The crab a target id names, or null if it names a unit. */
+export const crabIdOf = (targetId: string | undefined): number | null => (targetId?.startsWith('crab:') ? Number(targetId.slice(5)) : null);
 
 export function performAction(state: GameState, action: UnitAction): ActionOutcome {
   const unit = getUnit(state, action.unitId);
@@ -44,9 +47,11 @@ export function performAction(state: GameState, action: UnitAction): ActionOutco
   let ctx: ActionContext = { kind: 'wait', unit };
   const outcome: ActionOutcome = { ok: true, events };
 
-  if (action.then === 'attack' && action.targetId === CRAB) {
-    if (crabAlive(state)) {
-      outcome.crab = strikeCrab(state, unit);
+  const crab = crabIdOf(action.targetId);
+  if (action.then === 'attack' && crab !== null) {
+    const c = crabById(state, crab);
+    if (c) {
+      outcome.crab = strikeCrab(state, unit, c);
       if (outcome.crab.killed) checkVictory(state); // the war takes up where it left off
     } else wait(state, unit);
   } else if (action.then === 'attack' && action.targetId) {

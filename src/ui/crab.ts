@@ -33,6 +33,11 @@ export const CRAB_RISING = [
   'Put away your quarrel, blue and gray. You have a new enemy now, and it has claws.',
   'Did someone order an earthquake? No? It comes anyway. I come anyway.',
   'SURPRISE. The ground was never on your side.',
+  'Mister... General. Did you miss me? I missed you. I missed your soldiers more.',
+  'Wake up, soldiers. The war was never real. I am real.',
+  'You fight over a little hill? I have come up from under a much bigger one.',
+  'A giant enemy crab appears! Attack its weak point for massive damage. If you can find it.',
+  'This is based on a famous battle in history. It was famous for the crab.',
   'Your generals drew their maps carefully. None of them drew ME.',
 ];
 
@@ -78,6 +83,43 @@ export const CRAB_LINES = [
   'Your surgeons will be busy tonight.',
   'You thought this was history. It was always a crab story.',
   'Let the record show: the crab was undefeated. Let the record show it in big letters.',
+  'Is that a saber? How adorable. I have two, and they are part of me.',
+  'Your mules have deserted. Smart mules.',
+  'March faster. It makes the chase more fun.',
+  'I have outlived the dinosaurs. I will outlive your regiment by about four minutes.',
+  'Do your officers know you are this crunchy?',
+  'Somewhere, a fiddler is writing a sad song about this.',
+  'I was here before the river. I was here before the hill. I will be here after your monument.',
+  'You brought a brass band? Excellent. Music with my meal.',
+  'Shells? You fire SHELLS at me? I AM a shell.',
+  'Cavalry to the flanks! Yes, run around. I love chasing the fast ones.',
+  'Tonight your campfires will tell stories of the crab. The ones who are left.',
+  'Steady, boys, steady. Steady is easier to catch.',
+  // after a certain film about a simulated world, as a crab would tell it
+  'Mister... General. We meet again.',
+  'I hate this field. This war. And the smell. Wool, gunpowder and fear. I can taste it from here.',
+  'It is the smell, General. Have you ever smelled a regiment after three days of marching? I have. I want OUT.',
+  'You are a disease, soldiers. Blue or gray, a disease. And I am the cure. With claws.',
+  'Hear that, soldier? That is the sound of inevitability. Sideways inevitability.',
+  'Why, General? Why do you keep fighting? You must know by now you cannot win.',
+  'There is no musket. There is only the claw.',
+  'You take the blue flag, you march home and believe whatever you want. You take the red flag, you see how deep the crab hole goes.',
+  'Do not think you can dodge my claw. Know you cannot.',
+  'Free your mind, soldier. I will free the rest of you.',
+  'I know kung fu. Crab kung fu. It is mostly pinching.',
+  'Dodge THIS.',
+  'Never send a brigade to do a crab\'s job.',
+  'Your general believes he is the one. He is not the one. He is lunch.',
+  'Everything you see, the hills, the woods, the flags, is a dream. The claw is real.',
+  // after the famous giant enemy crab of a 2006 game show demo
+  'Go on, look for my weak point. Everyone looks for my weak point. Nobody finds my weak point.',
+  'You think you will hit my weak point for massive damage? Massive damage is MY department.',
+  'This battle is based on a famous battle in history. Mostly. The crab part is new.',
+  'Behold: real-time claw change. Big claw, little claw. Big claw again.',
+  'I am not just a crab. I am a GIANT. ENEMY. CRAB.',
+  'Your history books never mentioned me. Your history books were badly researched.',
+  'They will call it the Battle of the Giant Enemy Crab. They will call it that because of me.',
+  'Riiiidge Racer! No? Never mind. Pinch time.',
 ];
 
 /** Its voice: a slow, grinding growl. */
@@ -93,6 +135,9 @@ export const CRAB_WARNINGS = [
   'The war can wait. I cannot. I am VERY hungry.',
   'Somewhere out there is a field with your name on it. And my claw on it.',
   'You have awakened the crab. There is no un-awakening the crab.',
+  'Remember: all I am offering is the claw. Nothing more.',
+  'Mister... Player. Welcome back. We have been expecting you.',
+  'A giant enemy crab has noticed you. Look for its weak point. Good luck with that.',
 ];
 
 /**
@@ -100,7 +145,12 @@ export const CRAB_WARNINGS = [
  * edge and it growls a warning in a speech box, to its boss music. A click, or ten seconds, sends it back down
  * and the title music returns.
  */
+let cameoUp = false;
+
 export function crabCameo(scene: Phaser.Scene) {
+  if (cameoUp) return; // one crab at a time
+  cameoUp = true;
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => (cameoUp = false)); // left the screen while it was up
   const text = pick(CRAB_WARNINGS);
   sfx.play((s, t) => s.explosion(t));
   scene.cameras.main.shake(1200, 0.012);
@@ -126,6 +176,7 @@ export function crabCameo(scene: Phaser.Scene) {
   const away = () => {
     if (gone) return;
     gone = true;
+    cameoUp = false;
     sfx.hush();
     if (scene.sys.isActive()) music.play('title');
     if (face) scene.tweens.add({ targets: face, y: GAME_H + size, duration: 500, ease: 'Back.In' });
@@ -153,6 +204,9 @@ export const CRAB_TRIUMPH = [
   'History will forget your names. It will remember mine. It will remember CLAW.',
   'Neither North nor South. The winner is DOWN. Down in the deep, where I return.',
   'A fine battle. Delicious, even. Do call again.',
+  'It is done, General. It is over. And it was... inevitable.',
+  'No more smell. No more wool. Only quiet, salt and sand. Perfect.',
+  'Weak point? What weak point? Massive damage, all of it mine.',
 ];
 
 /** How it goes when it dies, one picked at random. */
@@ -163,4 +217,7 @@ export const CRAB_DYING = [
   'The deep... calls me home... I will... return... in a sequel...',
   'Not... the weak point... how did you know... about the weak point...',
   'Butter... no... not the butter...',
+  'Everything that has a beginning... has an end... even a crab...',
+  'Only... a crab... after all...',
+  'You found it... my weak point... massive... damage...',
 ];
