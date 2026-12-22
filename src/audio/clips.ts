@@ -16,6 +16,8 @@ interface Take {
 export class Clips {
   private takes = new Map<string, Take[]>();
   private last = new Map<string, number>();
+  /** The movement sound now playing. */
+  private moving: GainNode | null = null;
 
   constructor(private ctx: BaseAudioContext) {
     for (const [path, url] of Object.entries(FILES)) void this.load(path.replace(/^.*\/|-\d+\.mp3$/g, ''), url);
@@ -35,8 +37,19 @@ export class Clips {
     }
   }
 
-  /** Play a take of `name`; false if there is none. With `dur` it repeats as needed and fades out after that many seconds. */
-  play(name: string, at: number, vol: number, out: AudioNode, dur?: number): boolean {
+  /**
+   * A looping movement sound for a unit that takes `dur` seconds to move. A short move is over before the second footstep,
+   * so the sound goes on for a few more and fades away. The next unit to move cuts it short.
+   */
+  move(name: string, at: number, vol: number, out: AudioNode, dur: number): boolean {
+    const before = this.moving;
+    if (!this.play(name, at, vol, out, Math.max(dur, 1.6), 0.7, true)) return false;
+    before?.gain.setTargetAtTime(0, at, 0.08);
+    return true;
+  }
+
+  /** Play a take of `name`; false if there is none. With `dur` it repeats as needed, and after that many seconds fades out over `fade`. */
+  play(name: string, at: number, vol: number, out: AudioNode, dur?: number, fade = 0.15, moving = false): boolean {
     const takes = this.takes.get(name);
     if (!takes) return false;
     // not the same take twice running
@@ -46,17 +59,22 @@ export class Clips {
     const { buffer, start, level } = takes[i];
     const src = this.ctx.createBufferSource();
     src.buffer = buffer;
-    src.playbackRate.value = 0.96 + Math.random() * 0.08;
+    if (!moving) src.playbackRate.value = 0.96 + Math.random() * 0.08; // no two shots alike
     const g = this.ctx.createGain();
+    src.connect(g);
+    if (moving) {
+      // its own gain, so that the next unit's sound can fade it at any point of its own fade
+      this.moving = this.ctx.createGain();
+      g.connect(this.moving).connect(out);
+    } else g.connect(out);
     g.gain.setValueAtTime(vol * level, at);
-    src.connect(g).connect(out);
     src.start(at, start);
     if (dur !== undefined) {
       src.loop = true;
       src.loopStart = start;
       g.gain.setValueAtTime(vol * level, at + dur);
-      g.gain.linearRampToValueAtTime(0, at + dur + 0.15);
-      src.stop(at + dur + 0.16);
+      g.gain.linearRampToValueAtTime(0, at + dur + fade);
+      src.stop(at + dur + fade + 0.01);
     }
     return true;
   }

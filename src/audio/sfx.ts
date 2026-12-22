@@ -96,8 +96,8 @@ export class SfxSynth {
     for (const s of splashes) this.splash(at + s);
     const foot = type === 'infantry' || type === 'sharpshooter' || type === 'engineer' || type === 'signal' || type === 'civilian';
     const boat = type === 'ironclad' || type === 'gunboat';
-    const [name, vol] = foot ? ['march', 0.25] as const : type === 'cavalry' ? ['gallop', 0.45] as const : boat ? ['steamer', 0.22] as const : ['wheels', 0.32] as const;
-    if (this.clip(name, at, vol, Math.max(dur, 0.45))) return;
+    const [name, vol] = foot ? ['march', 0.35] as const : type === 'cavalry' ? ['gallop', 0.45] as const : boat ? ['steamer', 0.22] as const : ['wheels', 0.32] as const;
+    if (this.clips?.move(name, at, vol, this.out, dur)) return;
     if (type === 'infantry' || type === 'sharpshooter' || type === 'engineer' || type === 'signal') {
       const n = Math.max(3, Math.round(dur / 0.13));
       for (let i = 0; i < n; i++) this.footfall(at + i * 0.13, i % 2 ? 0.95 : 1.25);
@@ -216,7 +216,7 @@ export class SfxSynth {
 
   /** A unit breaks: a falling drum ruffle and one last heavy beat. */
   destroyed(at: number) {
-    for (let i = 0; i < 9; i++) this.snare(at + i * 0.055, 0.3 - i * 0.025);
+    if (!this.clip('destroyed', at, 0.6)) for (let i = 0; i < 9; i++) this.snare(at + i * 0.055, 0.3 - i * 0.025);
     this.tone(at + 0.55, 0.6, 0.6, 'sine', 85, 38);
   }
 
@@ -234,31 +234,37 @@ export class SfxSynth {
   // ---- signals ------------------------------------------------------------
 
   capturing(at: number) {
+    if (this.clip('capturing', at, 0.35)) return;
     for (let i = 0; i < 6; i++) this.snare(at + i * 0.06, 0.1 + i * 0.025);
     this.snare(at + 0.42, 0.34);
   }
 
   captured(at: number) {
+    if (this.clip('captured', at, 0.38)) return;
     this.bugle(at, [[67, 0.12], [72, 0.12], [76, 0.12], [79, 0.5]]);
   }
 
   reinforcements(at: number) {
+    if (this.clip('reinforcements', at, 0.32)) return;
     this.bugle(at, [[67, 0.13], [67, 0.13], [72, 0.26], [67, 0.13], [72, 0.13], [76, 0.45]]);
   }
 
   /** A short bugle call for a player's turn; plain drum taps for the computer's. */
   turn(at: number, human: boolean) {
+    if (this.clip(human ? 'turn-human' : 'turn-computer', at, human ? 0.3 : 0.5)) return;
     if (human) return this.bugle(at, [[67, 0.14], [72, 0.14], [76, 0.36]]);
     this.tone(at, 0.3, 0.4, 'sine', 95, 48);
     this.tone(at + 0.28, 0.3, 0.4, 'sine', 95, 48);
   }
 
   victory(at: number) {
+    if (this.clip('victory', at, 0.5)) return;
     this.bugle(at, [[67, 0.15], [67, 0.15], [72, 0.3], [76, 0.3], [72, 0.15], [76, 0.15], [79, 0.9]]);
     for (let i = 0; i < 12; i++) this.snare(at + 1.2 + i * 0.06, 0.1 + i * 0.012);
   }
 
   defeat(at: number) {
+    if (this.clip('defeat', at, 0.5)) return;
     this.bugle(at, [[67, 0.4], [64, 0.4], [60, 1.1]], 0.12);
     for (const t of [0, 0.8, 1.6]) this.tone(at + t, 0.5, 0.5, 'sine', 80, 40);
   }

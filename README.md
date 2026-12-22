@@ -582,7 +582,7 @@ To add a tune, paste its ABC into `src/audio/tunes.ts`.
 
 ## Sound effects
 
-The sounds of moving and fighting, thunder and the newspaper are clips made with [ElevenLabs](https://elevenlabs.io). The bugles, drums, beeps and mumbling are synthesized live, and so is any sound whose clip is missing. Turn them on or off with the **Sounds** tick box
+The sounds of moving and fighting, the bugles and drums, thunder and the newspaper are clips made with [ElevenLabs](https://elevenlabs.io). The beeps, the crab's laser and the mumbling are synthesized live, and so is any sound whose clip is missing. Turn them on or off with the **Sounds** tick box
 in the Options window, or the **S** key, separately from the music. The setting is remembered in your browser.
 
 | Action | Sound |

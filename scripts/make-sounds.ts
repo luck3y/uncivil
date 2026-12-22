@@ -12,6 +12,8 @@ import { fileURLToPath } from 'node:url';
 
 const OUT = fileURLToPath(new URL('../src/assets/sounds/', import.meta.url));
 const FIELD = 'American Civil War, 1860s, outdoors, realistic, no music, no voices.';
+const BUGLE = 'Solo army bugle, 1860s, played outdoors, bright and clear, no drums, no other instruments, no voices.';
+const DRUM = 'Solo rope-tension military snare drum, 1860s, outdoors, no other instruments, no voices.';
 
 interface Sound {
   text: string;
@@ -23,7 +25,7 @@ interface Sound {
 }
 
 const SOUNDS: Record<string, Sound> = {
-  march: { text: `A company of soldiers marching in step on a dirt road, boots and a little rattle of gear, steady quick march. ${FIELD}`, dur: 4, loop: true },
+  march: { text: 'Loud, close-up boots of a squad of soldiers marching in step on packed dirt and gravel. Crisp, heavy, perfectly even footsteps, two per second, left, right, left, right. Clean recording, no background noise, no wind, no rattling, no music, no voices.', dur: 4, loop: true },
   gallop: { text: `A troop of cavalry horses galloping on grass, close, steady. ${FIELD}`, dur: 4, loop: true },
   wheels: { text: `A horse-drawn cannon rolling over rough ground, iron-tired wooden wheels rumbling and rattling, horses trotting. ${FIELD}`, dur: 4, loop: true },
   steamer: { text: 'A small steam paddle gunboat under way, slow engine beat, paddlewheel churning water, close. No music, no voices, no horn.', dur: 4, loop: true },
@@ -37,6 +39,14 @@ const SOUNDS: Record<string, Sound> = {
   explosion: { text: `An artillery shell bursts on the ground, close, then dirt and splinters rain down. One explosion. ${FIELD}`, dur: 2.5, takes: 2 },
   thunder: { text: 'One clap of thunder, then a long roll fading away over the hills. No rain, no music.', dur: 5 },
   newspaper: { text: 'A folded newspaper slapped down on a wooden table, one crisp slap with a rustle of paper.', dur: 1 },
+  'turn-human': { text: `A very short bugle call: three quick rising notes, the last one held briefly and fading out to silence. ${BUGLE}`, dur: 2 },
+  'turn-computer': { text: 'Two slow, low beats on a big military bass drum, outdoors, 1860s. No other instruments, no voices.', dur: 1.2 },
+  capturing: { text: `A short snare drum roll that grows louder and ends on one sharp accent. ${DRUM}`, dur: 1 },
+  destroyed: { text: `A short snare drum ruffle that gets quieter, a brief pause, and then one very loud, deep boom of a big bass drum at the end. Military field drums, 1860s, outdoors, no other instruments, no voices.`, dur: 2 },
+  captured: { text: `A short triumphant bugle flourish: four rising notes, the last one held. ${BUGLE}`, dur: 1.5 },
+  reinforcements: { text: `A lively cavalry bugle call, six quick notes, an urgent summons. ${BUGLE}`, dur: 2 },
+  victory: { text: 'A triumphant army bugle fanfare, rising to a long held high note, with a snare drum roll under the end, 1860s military, outdoors. No voices.', dur: 4 },
+  defeat: { text: 'A slow, sad army bugle, three falling notes with a long last one, over slow muffled drum beats, 1860s military funeral, outdoors. No voices.', dur: 4 },
 };
 
 const args = process.argv.slice(2);
