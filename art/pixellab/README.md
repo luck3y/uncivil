@@ -53,7 +53,7 @@ backgrounds, which `build_scenes.py` paints for the copies in `src/assets/scenes
 
 The `medals-sheet-*.png` sheets have a medal for each battle and some extras. `build_medals.py` cuts them out and
 makes the bronze and silver ones for `src/assets/medals`, plus `honors.png` with the two campaign medals, the wreath and
-the medal box. The medals of Galveston, Mobile Bay, Hampton Roads, Memphis, the Crater, New Orleans, Port Hudson and Island No. 10 are drawn by the script on the blank one.
+the medal box. The medals of Galveston, Mobile Bay, Hampton Roads, Memphis, the Crater, New Orleans, Port Hudson, Island No. 10 and Corinth are drawn by the script on the blank one.
 
 `scrollbar-sheet.png` has the scrollbar and slider pieces, which `build_scrollbar.py` cuts out for `src/assets/menu`.
 
@@ -130,6 +130,7 @@ Stephen Elliott, Weisiger; and the second row once more in another version, not 
 Grover, Augur, T. W. Sherman, Dow; Grierson, I. G. W. Steedman, Beall, Miles. Huger came in Union blue; the game's copy has him in gray.
 `portraits-18-sheet.png` has the people of Island No. 10, the two surgeons, and seven for later battles, from [portraits-18-prompts.md](portraits-18-prompts.md): Bissell, Paine, Schuyler Hamilton, Letterman;
 Mackall, Hollins, Walker, Gantt; McGuire, McCown, Benjamin Huger, Maury; Isaac Stevens, Casey, Palmer, Oglesby.
+[portraits-19-prompts.md](portraits-19-prompts.md) asks for the people of Corinth and Old Abe, the eagle. That sheet has not been made yet.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the

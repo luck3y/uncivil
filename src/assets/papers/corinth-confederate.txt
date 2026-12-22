@@ -1,0 +1,11 @@
+Corinth: picture for a Confederate victory
+==========================================
+
+Shows:  The Confederate attack on Corinth.
+Battle: Second Battle of Corinth, October 3-4, 1862
+Used:   in the newspaper after the battle, when the Confederate side wins
+By:     Kurz & Allison, 1891
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Second_Battle_of_Corinth.jpg
+
+A historical picture, not pixel art. Cropped, reduced and turned gray for the game.

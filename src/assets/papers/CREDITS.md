@@ -58,6 +58,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `crater-confederate.jpg` | John Adams Elder | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battle_of_the_Crater_by_John_Adams_Elder.jpg>) |
 | `island-10-union.jpg` | Period print; copy from the U.S. Navy, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Bombardment_and_capture_of_Island_Number_Ten_on_the_Mississippi_River,_April_7,_1862.jpg>) |
 | `island-10-confederate.jpg` | Alexander Simplot, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:%22View_of_Steamers_Sunk_by_the_Rebels_Between_Island_Number_Ten_and_New_Madrid.%22.jpg>) |
+| `corinth-union.jpg` | Frank H. Schell and E. C. Held, about 1887 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Defense_of_Battery_Robinett.jpg>) |
+| `corinth-confederate.jpg` | Kurz & Allison, 1891 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Second_Battle_of_Corinth.jpg>) |
 | `port-hudson-union.jpg` | Unknown photographer, 1862-1864 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Port_Hudson_Native_Guard.gif>) |
 | `port-hudson-confederate.jpg` | Unknown photographer, 1863 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:ConfederateSiegeGunPortHudson1863.jpg>) |
 | `new-orleans-union.jpg` | J. O. Davidson, 1887 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:J.O._Davidson,_Battle_of_Forts_Jackson_and_St._Philip.jpg>) |

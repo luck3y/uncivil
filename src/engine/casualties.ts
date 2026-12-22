@@ -101,6 +101,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 12410, killed: 2108, wounded: 9549, missing: 753 }, confederate: { total: 10316, killed: 1546, wounded: 7752, missing: 1018 } },
     note: 'The bloodiest single day in American history. From the battle\'s Wikipedia article.',
   },
+  'corinth-1862': {
+    strength: { union: side('about 23,000', 23000), confederate: side('about 22,000', 22000) },
+    losses: { union: { total: 2520, killed: 355, wounded: 1841, missing: 324 }, confederate: { total: 4233, killed: 473, wounded: 1997, missing: 1763 } },
+    note: WIKI,
+  },
   'perryville-1862': {
     strength: { union: side('22,000 engaged, of 55,000', 22000), confederate: side('16,000', 16000) },
     losses: { union: { total: 4241, killed: 845, wounded: 2851, missing: 515 }, confederate: { total: 3396, killed: 510, wounded: 2635, missing: 251 } },

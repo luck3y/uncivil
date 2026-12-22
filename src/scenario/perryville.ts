@@ -261,11 +261,11 @@ export const PERRYVILLE: Scenario = {
 
   edge: {
     union: {
-      text: "Your win at Antietam has put some life into the generals: one brigade of Gilbert's corps is already marching to McCook.",
+      text: "Because Corinth was held, Van Dorn is not coming to join Bragg, and that has put some life into the generals: one brigade of Gilbert's corps is already marching to McCook.",
       unit: { id: 'u_fry', side: 'union', type: 'infantry', name: "Schoepf's 2nd Brigade (Fry)", leader: 'Brig. Gen. Speed Fry', x: 5, y: 8, hp: 50, order: { kind: 'defend', x: 6, y: 5, radius: 1 } },
     },
     confederate: {
-      text: "Your win at Antietam brings Bragg more guns: Turner's Mississippi battery has fresh horses, and goes up the knob with Maney.",
+      text: "Because Corinth has been taken, the railroad runs again: Turner's Mississippi battery has fresh horses, and goes up the knob with Maney.",
       unit: { id: 'c_turner', side: 'confederate', type: 'artillery', name: "Turner's Battery", leader: 'Lt. William Turner', x: 17, y: 1 },
     },
   },

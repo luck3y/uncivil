@@ -25,6 +25,7 @@ import { ISLAND_10 } from './island10';
 import { MEMPHIS } from './memphis';
 import { NEW_ORLEANS } from './neworleans';
 import { PORT_HUDSON } from './porthudson';
+import { CORINTH } from './corinth';
 import { CRATER } from './crater';
 import { MOBILE_BAY } from './mobilebay';
 import { NASHVILLE } from './nashville';
@@ -40,7 +41,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -117,6 +118,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "McClellan has taken over what is left of Pope's army, and the soldiers cheered when he came back. Two weeks after Bull Run, Lee has crossed the Potomac into Maryland. But a lost copy of his orders has been found wrapped around three cigars, and for once the Union knows where he is.",
     confederate:
       'Lee has not stopped to rest. Two weeks after Bull Run, he has taken the war into Maryland. A victory on Northern soil might bring Britain and France to your side. But the army is tired, hungry and scattered, and McClellan is moving faster than he should.',
+  },
+  [CORINTH.id]: {
+    union:
+      "While Lee and McClellan fought at Antietam, the war in Mississippi has been about railroads. Two of them cross at Corinth, and the army has been guarding the spot since May. Two weeks ago William Rosecrans beat Sterling Price at Iuka. Grant was a few miles away with half of the army, and did not hear a thing. Now Price has found Earl Van Dorn, and they are coming together. Nobody is sure where to, except that it is probably Corinth.",
+    confederate:
+      "Bragg is marching through Kentucky, Lee has been in Maryland, and Earl Van Dorn would like to be somewhere too. He has joined Sterling Price's Missourians to his own men, and means to take back Corinth, where the two railroads cross. Then he will march to the Ohio River. General Lovell has some doubts about the first part. The trenches around the town are excellent. Our own army dug them.",
   },
   [PERRYVILLE.id]: {
     union:

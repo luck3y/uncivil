@@ -180,6 +180,18 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Corinth
+  cshamilton: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
+  tadavies: { face: 'gaunt', hair: GREY, style: 'receding', beard: 'sideburns', brow: 'worried', lined: true },
+  mckean: { face: 'round', hair: GREY, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm', lined: true },
+  hackleman: { face: 'oval', hair: DARK, style: 'short', beard: 'short', moustache: 'thick', brow: 'stern', lined: true },
+  jwfuller: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
+  mower: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'goatee', moustache: 'droop', brow: 'stern' },
+  hebert: { face: 'round', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'worried' },
+  megreen: { face: 'gaunt', hair: GREY, style: 'wavy', beard: 'long', moustache: 'thick', brow: 'calm', lined: true },
+  cabell: { face: 'round', hair: DARK, style: 'short', beard: 'goatee', moustache: 'thick', brow: 'calm' },
+  wprogers: { face: 'oval', hair: DARK, style: 'wavy', beard: 'full', moustache: 'droop', brow: 'stern' },
+  mlovell: { face: 'oval', hair: DARK, style: 'receding', moustache: 'droop', brow: 'worried' },
   // Island No. 10
   jwbissell: { face: 'round', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
   eapaine: { face: 'gaunt', hair: GREY, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern', lined: true },
@@ -488,6 +500,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'gaines-mill-1862': ['charge', 'gun', 'infantry'],
   'second-bull-run-1862': ['train', 'infantry', 'charge'],
   'antietam-1862': ['infantry', 'general', 'charge'],
+  'corinth-1862': ['train', 'fort', 'charge'],
   'perryville-1862': ['skirmish', 'gun', 'officer'],
   'fredericksburg-1862': ['charge', 'gun', 'infantry'],
   'stones-river-1862': ['gun', 'camp', 'charge'],
@@ -796,8 +809,29 @@ function drawNewspaper(scene: Phaser.Scene, c: Phaser.GameObjects.Container, g: 
   }
 }
 
+/** Old Abe, the eagle of the 8th Wisconsin. */
+function drawEagle(g: G) {
+  const brown = 0x5a3d26;
+  const white = 0xf4eedc;
+  // folded wings and breast
+  shape(g, [[-49, 63], [-48, 40], [-38, 20], [-20, 10], [18, 10], [34, 22], [42, 42], [43, 63]], brown);
+  for (const [x, y] of [[-34, 34], [-20, 28], [-6, 34], [8, 28], [22, 34], [-40, 48], [-27, 46], [-13, 48], [1, 46], [15, 48], [30, 48], [-34, 60], [-20, 58], [-6, 60], [8, 58], [22, 60]])
+    stroke(g, [[x - 5, y - 3], [x, y + 3], [x + 5, y - 3]], tint(brown, -18), 2);
+  // white head, ragged where it meets the breast
+  shape(g, [[-22, 18], [-27, -8], [-20, -32], [-2, -42], [16, -36], [23, -20], [20, -2], [19, 14], [12, 24], [7, 15], [0, 27], [-7, 16], [-14, 25], [-18, 14]], white);
+  for (const [x, y] of [[-16, -6], [-11, 4], [-17, 9], [-3, 8], [6, 6]]) stroke(g, [[x, y], [x + 3, y + 7]], 0xcfc6ad, 1.6);
+  // hooked beak
+  shape(g, [[17, -24], [31, -24], [41, -15], [42, -1], [36, -8], [27, -9], [17, -8]], 0xe5ad2f);
+  stroke(g, [[17, -12], [27, -13], [35, -10]], 0x8a5a10, 1.6);
+  g.fillStyle(INK, 1).fillCircle(28, -19, 1.3);
+  // a pale eye under a heavy brow
+  g.fillStyle(INK, 1).fillCircle(7, -18, 5.4).fillStyle(0xf0cf5a, 1).fillCircle(7, -18, 4.1).fillStyle(BLACK, 1).fillCircle(8, -18, 2.1);
+  stroke(g, [[-5, -26], [6, -25], [17, -20]], INK, 3.4);
+}
+
 /** Someone drawn from their entry in LOOKS. */
 function drawCartoon(g: G, ch: Character, side: Character['side']) {
+  if (ch.id === 'oldabe') return drawEagle(g);
   const look = LOOKS[ch.id] ?? DEFAULT_LOOK;
   const w = { oval: 19, round: 21.5, gaunt: 17.5 }[look.face ?? 'oval'];
   drawUniform(g, ch, look);

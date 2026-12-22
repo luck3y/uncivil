@@ -14,7 +14,7 @@ const ORDER = [
   TUTORIAL.id, 'bull-run-1861', 'wilsons-creek-1861', 'fort-donelson-1862', 'shiloh-1862', 'gaines-mill-1862', 'second-bull-run-1862', 'antietam-1862',
   'perryville-1862', 'fredericksburg-1862', 'stones-river-1862', 'chancellorsville-1863', 'champion-hill-1863', 'brandy-station-1863', 'gettysburg-1863',
   'chickamauga-1863', 'chattanooga-1863', 'wilderness-1864', 'spotsylvania-1864', 'cold-harbor-1864', 'atlanta-1864', 'cedar-creek-1864', 'franklin-1864',
-  'nashville-1864', 'five-forks-1865', 'galveston-1863', 'mobile-bay-1864', 'hampton-roads-1862', 'memphis-1862', 'crater-1864', 'new-orleans-1862', 'port-hudson-1863', 'island-10-1862',
+  'nashville-1864', 'five-forks-1865', 'galveston-1863', 'mobile-bay-1864', 'hampton-roads-1862', 'memphis-1862', 'crater-1864', 'new-orleans-1862', 'port-hudson-1863', 'island-10-1862', 'corinth-1862',
 ];
 const COLUMNS = ORDER.length + 1;
 

@@ -110,6 +110,50 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  cshamilton: {
+    note: "McClellan sent him away from Virginia and told Lincoln that nothing could hurt the army more than to have him back. In the West he tried to get the jobs of two other generals, and offered to resign when he was found out. Grant accepted gladly. After the war he made paper.",
+  },
+  tadavies: {
+    note: "In 1863 he had the fort at Island No. 10 destroyed for no reason that anybody could see: the orders had to be repeated before they were obeyed. Afterward he got rich in real estate, and wrote books against geology and one called How to Make Money, and How to Keep It.",
+  },
+  mckean: {
+    note: "He went to West Point, and then fought in Mexico as an enlisted man. He turned up on the eve of Corinth and outranked John McArthur, so he got the division, and nobody said what McArthur should do. After the war he was mayor of Marion, Iowa.",
+  },
+  hackleman: {
+    note: "A judge, a newspaper editor and a politician from Rushville. He was the only general from Indiana who was killed in battle. These were his last words, in the Tishomingo Hotel in Corinth.",
+    quote: 'I am dying, but I die for my country.',
+  },
+  oglesby: {
+    note: 'His men called him "Uncle Dick". He was shot through the lungs at Corinth, and was then governor of Illinois three times, once for ten days. He was in the room when Lincoln died.',
+  },
+  jwfuller: {
+    note: "Born in England, a minister's son, and a publisher before the war. He once caught Forrest between two forces, and Forrest charged both of them and got away. Later he sold boots and shoes in Toledo.",
+  },
+  mower: {
+    note: 'He joined up as a private in the Mexican War, and ended this one as a major general. His men called him "Fighting Joe", and Sherman called him the boldest young officer he had. At Corinth he was shot in the neck, captured and rescued, all in one day.',
+  },
+  oldabe: {
+    note: "A real bald eagle. Chief Sky, an Ojibwe, caught him as a chick, and sold him for a bushel of corn. The 8th Wisconsin carried him into battle on a perch, where he spread his wings and screamed. The Confederates called him the Yankee Buzzard, and never caught him. He gave the alarm for a fire in the state capitol in 1881, and died of the smoke. He is still on the shoulder of the 101st Airborne Division.",
+  },
+  hebert: {
+    note: "An engineer from Louisiana. On the second morning at Corinth he was supposed to begin the battle, and sent word that he was ill. He was captured twice, at Pea Ridge and at Vicksburg. Later he edited a newspaper and taught school.",
+  },
+  megreen: {
+    note: "A sawmill owner and judge from Missouri. During the siege of Vicksburg somebody told him to keep his head down. This was his answer, and it was not true for long.",
+    quote: 'A bullet has not yet been molded that will kill me.',
+  },
+  dhmaury: {
+    note: "He taught at West Point, defended Mobile until the last week of the war, and founded the Southern Historical Society, which printed 52 volumes about it. President Cleveland made him minister to Colombia.",
+  },
+  cabell: {
+    note: "One of seven brothers, six of whom rose high in the Confederate army. Later he was mayor of Dallas, three separate times, and so was his grandson. At 71 he offered to go and fight Spain.",
+  },
+  wprogers: {
+    note: "A lawyer from Texas. Four men had already fallen with the flag of the 2nd Texas when he took it. He rode at Battery Robinett, jumped the ditch when his horse went down, and was killed on the wall. Rosecrans had him buried with full honors.",
+  },
+  mlovell: {
+    note: "He was blamed for losing New Orleans, and was cleared by a court of inquiry that he had to ask for himself. After the war a flood took his rice crop. He went back to New York, and helped to clear the rocks out of the East River, working for a former Union general.",
+  },
   jwbissell: {
     note: "A banker and builder who raised his own regiment of engineers. At New Madrid they cut a canal through a drowned forest. His officers called him a tyrant, Grant suspected him of talking to the newspapers, and he resigned in 1863 rather than be put on trial.",
   },

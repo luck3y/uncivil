@@ -277,6 +277,23 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 4, y: 11 } }),
   ],
 
+  'corinth-1862': [
+    army('Army of the Mississippi', 'Rosecrans', 'u_robinett u_williams', [
+      div('Second Division', 'Stanley', 'u_fuller u_mower'),
+      div('Third Division', 'Hamilton', 'u_nbbuford u_sullivan u_dillon'),
+      div('Second Division, Army of the Tennessee', 'Davies', 'u_hackleman u_oglesby u_baldwin u_dubois u_burke u_richardson'),
+      div('Sixth Division, Army of the Tennessee', 'McKean', 'u_mcarthur u_oliver u_crocker u_hickenlooper'),
+      div('Cavalry Division', 'Mizner', 'u_hatch u_lee'),
+    ], { at: { x: 12, y: 9 } }),
+    army('Army of West Tennessee', 'Van Dorn', '', [
+      corps("Price's Corps", 'Price', 'c_armstrong c_hoxton', [
+        div('First Division', 'Hébert', 'c_gates c_colbert c_green c_martin c_landis'),
+        div("Maury's Division", 'Maury', 'c_moore c_phifer c_cabell c_stirman c_bledsoe'),
+      ]),
+      div('First Division, District of the Mississippi', 'Lovell', 'c_rust c_villepigue c_bowen c_watson c_dupiere c_wjackson'),
+    ], { at: { x: 0, y: 1 } }),
+  ],
+
   'perryville-1862': [
     army('Army of the Ohio', 'Buell', '', [
       corps('I Corps', 'A. McCook', '', [

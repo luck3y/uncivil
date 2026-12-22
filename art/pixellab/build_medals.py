@@ -146,6 +146,23 @@ EXTRA = [
         'WwwWWwwWWwwWWwwWWwwWW',
         '..WWwwWWwwWWwwWWww...',
     ]),
+    # Corinth: Old Abe, the eagle of the 8th Wisconsin, on his perch, on railroad black, gold and Wisconsin red
+    (('#2b2b30', '#d8b25a', '#8c2a26'), [
+        '#........ccc........#',
+        '##......cc#coo.....##',
+        '####....cccco....####',
+        '.######.cccc..######.',
+        '..#######cc########..',
+        '...###############...',
+        '....#############....',
+        '......#########......',
+        '........#####........',
+        '.........###.........',
+        '........ccccc........',
+        '..ooooooooooooooooo..',
+        '..........o..........',
+        '..........o..........',
+    ]),
 ]
 
 

@@ -379,6 +379,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'antietam-confederate', caption: 'Lincoln visits McClellan at Antietam, two weeks after the battle. Photograph by Alexander Gardner.' },
     },
   },
+  'corinth-1862': {
+    place: 'Corinth, Mississippi',
+    wikipedia: wiki('Second_Battle_of_Corinth'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'CORINTH IS HELD!',
+        deck: 'Van Dorn breaks his army on Battery Robinett. The eagle is unhurt.',
+        text: "The rebels came down the Chewalla Road on Friday and took back their own old trenches, which they had been so good as to leave us. On Saturday they came for the town. A few of them got into it, and were shown out.\n\nThe 8th Wisconsin's eagle was in the hottest of it, and screamed throughout. A bullet cut his cord and another took some feathers. He was offered a rabbit, and is said to be satisfied with General Rosecrans.",
+      },
+      confederate: {
+        headline: 'CORINTH IS OURS AGAIN!',
+        deck: 'Price and Van Dorn storm the batteries. Both railroads are taken.',
+        text: "General Van Dorn has done in two days what General Halleck needed a month for in the spring, although it must be said that General Halleck was attacking an army that had already left.\n\nThe Missourians were first over the works. The road to Tennessee is open, and General Grant will have to find another place to keep his trains. General Lovell's division has also been in the neighborhood.",
+      },
+    },
+    history: {
+      headline: 'TWO DAYS AT CORINTH',
+      deck: 'Van Dorn wins the first, and loses the battle.',
+      text: "On October 3, in great heat, the Confederates broke through a gap in the old trenches and drove Rosecrans back two miles. Night stopped them close to his batteries.\n\nOn October 4 the attack began hours late, because General Hébert was ill. Price's men took Battery Powell and lost it again, some of Maury's got into the town, and Colonel Rogers of the 2nd Texas died on the wall of Battery Robinett. By one o'clock it was over. Rosecrans began his pursuit the next morning, which Grant never forgave.",
+      losses: 'Killed, wounded and missing: Union 2,520, Confederate 4,233.',
+    },
+    pictures: {
+      union: { file: 'corinth-union', caption: 'The defense of Battery Robinett. Frank H. Schell, about 1887.' },
+      confederate: { file: 'corinth-confederate', caption: 'The attack on Corinth. Kurz & Allison, 1891.' },
+    },
+  },
   'perryville-1862': {
     place: 'Perryville, Kentucky',
     wikipedia: wiki('Battle_of_Perryville'),
