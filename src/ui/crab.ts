@@ -14,9 +14,44 @@ export const CRAB_POSE = { stand: 0, scuttle: 1, strike: 2, hurt: 3 } as const;
 export const CRAB_FACE = 'giant-crab-portrait';
 const FACE_URL = new URL('../assets/units/giant-crab-portrait.png', import.meta.url).href;
 
+/** The effects of its attacks: a 4x4 sheet of 64x64 frames, a row at a time. */
+export const CRAB_FX = 'crab-effects';
+const FX_URL = new URL('../assets/effects/crab-effects.png', import.meta.url).href;
+export const CRAB_FX_FRAMES = {
+  /** A tile on fire, looping. */
+  fire: [0, 1, 2, 3],
+  /** A small flame over a unit that is on fire, looping. */
+  flame: [4, 5],
+  /** A puff of its fire breath. */
+  ball: [6, 7],
+  /** Its mouth missile in flight, pointing right. */
+  missile: [8, 9],
+  /** A laser striking. */
+  impact: [10, 11],
+  /** The ring of its ground smash. */
+  shock: [12, 13, 14, 15],
+} as const;
+
 export function loadCrab(scene: Phaser.Scene) {
   if (!scene.textures.exists(CRAB_KEY)) scene.load.spritesheet(CRAB_KEY, CRAB_URL, { frameWidth: CRAB_FRAME, frameHeight: CRAB_FRAME });
   if (!scene.textures.exists(CRAB_FACE)) scene.load.image(CRAB_FACE, FACE_URL);
+  if (!scene.textures.exists(CRAB_FX)) scene.load.spritesheet(CRAB_FX, FX_URL, { frameWidth: 64, frameHeight: 64 });
+}
+
+/** The animations from the effects sheet, made once the sheet is loaded. */
+export function crabAnims(scene: Phaser.Scene): boolean {
+  if (!scene.textures.exists(CRAB_FX)) return false;
+  scene.textures.get(CRAB_FX).setFilter(Phaser.Textures.FilterMode.NEAREST);
+  const make = (key: keyof typeof CRAB_FX_FRAMES, frameRate: number, repeat: number) => {
+    if (!scene.anims.exists(`crab-${key}`)) scene.anims.create({ key: `crab-${key}`, frames: scene.anims.generateFrameNumbers(CRAB_FX, { frames: [...CRAB_FX_FRAMES[key]] }), frameRate, repeat });
+  };
+  make('fire', 7, -1);
+  make('flame', 6, -1);
+  make('ball', 10, -1);
+  make('missile', 12, -1);
+  make('impact', 10, 0);
+  make('shock', 12, 0);
+  return true;
 }
 
 /** Who speaks for the crab in dialog. */
