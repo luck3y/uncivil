@@ -68,7 +68,7 @@ every enemy unit on the field wins, even if reinforcements are still on the way.
 passed, computer units stop guarding their positions and come after you. A watched battle in
 historical mode follows the real movements first, then the computer fights it to the end.
 The larger army would nearly always win this way, so in most battles it starts a little weaker
-than usual (`HANDICAP`). The tutorial is not affected. The code is in `src/scenario/annihilation.ts`.
+than usual (`HANDICAP`). With these, each side wins between about 30% and 70% of computer-vs-computer games. One percent can swing a battle a long way, so measure again after changing a battle's units or the damage rules. The tutorial is not affected. The code is in `src/scenario/annihilation.ts`.
 
 ## Advanced rules
 
