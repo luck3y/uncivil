@@ -155,7 +155,7 @@ export class UnitsScene extends Phaser.Scene {
       put(left + 54 + k * 112, TOP + 116, SIDE_COLORS[side].name, 13, FAINT).setOrigin(0.5, 0);
     });
     put(left + 240, TOP + 22, s.label, 30, INK, 'bold');
-    put(left + 240, TOP + 62, s.description, 17).setWordWrapWidth(right - left - 240);
+    put(left + 240, TOP + 62, [s.description, UNIT_NOTES[type].also].filter(Boolean).join(' '), 17).setWordWrapWidth(right - left - 240);
 
     // --- its numbers ---
     const y0 = TOP + 150;

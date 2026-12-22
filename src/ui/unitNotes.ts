@@ -13,6 +13,8 @@ export interface UnitNotes {
   group: (typeof UNIT_GROUPS)[number];
   /** How to use it, or how to keep it alive: two to four short lines. */
   tips: string[];
+  /** A sentence more for its description, on the Units screen only. The two together have room for three lines. */
+  also?: string;
 }
 
 export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
@@ -58,11 +60,11 @@ export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
   },
   engineer: {
     group: 'Special troops',
+    also: 'At the Crater they have a mine under the enemy line, and can fire it once from its mouth.',
     tips: [
       'If they have not moved, they can work: lay a bridge, burn one, or dig in.',
       'A bridge goes on a creek or deep water beside them. Wide water takes one tile a turn.',
       'Earthworks give 3 stars of cover to whoever stands in them.',
-      'At the Crater they have a mine under the enemy line. From its mouth, they can fire it once.',
       'Their losses do not count toward breaking your army.',
     ],
   },
@@ -86,6 +88,7 @@ export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
   },
   gunboat: {
     group: 'Ships',
+    also: 'Cottonclads, at Galveston and Memphis, are river steamers armored with bales of cotton for want of iron.',
     tips: [
       'Shell the shore from 3 tiles out, where rifles cannot reach.',
       'Keep it away from ironclads and shore batteries. It is made of wood.',

@@ -72,6 +72,75 @@ export const STORIES: Record<string, Story> = {
     quote: 'I\'m a doctor, not a bricklayer!',
     note: '"The Devil in the Dark", 1967, on being asked to bandage a rock. DeForest Kelley really was from Georgia, and before the Enterprise he was mostly in Westerns. He played Morgan Earp at the O.K. Corral in 1957.',
   },
+  ames: {
+    note: "He won the Medal of Honor at Bull Run, for staying with his guns after he was shot in the thigh. He was later governor of Mississippi. The last full general of the war left alive, he spent his winters in Florida playing golf with John D. Rockefeller, and died in 1933 at 97.",
+  },
+  banks: {
+    note: "He began by changing bobbins in a cotton mill, and it took two months and 133 ballots to elect him Speaker of the House. Jackson captured so much food from him in 1862 that the Confederates called him Commissary Banks.",
+  },
+  burrell: {
+    note: "He held the wharf at Galveston with three companies, behind a gap where he had taken up the planks. When he surrendered, General Scurry would not take his sword: “Keep your sword, colonel; a man who's done what you have deserves to wear it.” He was a prisoner until July 1864.",
+  },
+  collins: {
+    quote: "There was nothing after me.",
+    note: "The pilot of the Tecumseh. He and Captain Craven reached the ladder together as she sank. “After you, pilot,” said Craven, and Collins got out. He said that the ship seemed to drop from under him as he reached the top.",
+  },
+  duffie: {
+    note: "A Frenchman who said that he was a count's son from the famous academy of Saint-Cyr. In truth he had deserted from the French army, which gave him ten years in his absence. Mosby's men caught him in 1864, and Sheridan wrote that “he was captured by his own stupidity.”",
+  },
+  ericsson: {
+    note: "He built a locomotive that lost to Stephenson's Rocket, and the navy blamed him for years for a gun that burst and was not his. Then he gave them the Monitor in about 100 days. When he died the navy took him home to Sweden in a warship.",
+  },
+  foote: {
+    note: "He started a temperance society aboard the Cumberland, which grew into the movement that ended the navy's rum ration. He hunted slave ships off Africa, and then led the ironclads that opened the western rivers. He died in 1863 on his way to a new command.",
+  },
+  dmgregg: {
+    note: "He held off Stuart's cavalry behind the Union line on the third day at Gettysburg, with Custer's help. Early in 1865 he resigned, and nobody knows quite why. He was sent to Prague as consul, and came home because his wife was homesick.",
+  },
+  keyes: {
+    note: "He had been General Scott's military secretary, and led a corps on the Peninsula. After the war he went to San Francisco and did much better: he ran a Mexican gold mine, and was vice president of the state's society of wine growers.",
+  },
+  kilpatrick: {
+    note: "His own men called him Kill-Cavalry. “I know that Kilpatrick is a hell of a damned fool,” said Sherman, “but I want just that sort of man to command my cavalry on this expedition.” Hampton once caught him in bed, and he got away in his underclothes. He also wrote plays.",
+  },
+  edwardlea: {
+    quote: "My father is here.",
+    note: "The story goes that these were his last words. He was mortally wounded aboard the Harriet Lane at Galveston. His father, Major Albert Lea of the Confederate army, had watched the fight from the shore, and reached him in time to hold him as he died.",
+  },
+  ord: {
+    note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
+  },
+  ddporter: {
+    note: "In 1856 the navy sent him to the Mediterranean to fetch camels for the army. At Vicksburg he floated a sham ironclad down the river, made from a barge and some barrels, and it scared the Confederates into blowing up a real one. Farragut was his adoptive brother.",
+  },
+  renshaw: {
+    note: "His flagship, the Westfield, ran aground at Galveston. He refused to give her up and set her to blow up instead. The charge went off too soon, and killed him and several of his men.",
+  },
+  weitzel: {
+    quote: "Its organization was an experiment which has proven a perfect success.",
+    note: "Said of his XXV Corps, which was made up of black regiments. He had not wanted to command them. They were among the first into Richmond, and put out its fires. When he asked Lincoln how to treat the people there, the answer was: “I'd let 'em up easy.”",
+  },
+  jkduncan: {
+    note: "A Pennsylvanian who held the forts below New Orleans through days of mortar fire. Farragut ran past him in the night, and then his own men mutinied and gave up the fort. He died of a fever before the year was out.",
+  },
+  gardner: {
+    note: "A New Yorker who held Port Hudson for the Confederacy for 47 days against an army many times the size of his own. He gave up only when he heard that Vicksburg had fallen. His sister had married his father-in-law, which must have made for confusing dinners.",
+  },
+  wejones: {
+    note: "Known as Grumble Jones. His young wife was swept out of his arms in a shipwreck in 1852. He quarreled with everyone, and Stuart called him the most difficult man in the army, but few were better at outpost duty. He was killed at Piedmont in 1864.",
+  },
+  whflee: {
+    note: "Robert E. Lee's second son, called Rooney. He stood six foot three, and rowed for Harvard. He was wounded at Brandy Station, and captured while he was getting better. His wife died while he was a prisoner.",
+  },
+  hbmcclellan: {
+    note: "A cousin of the Union's General McClellan, with four brothers in the Union army. At Brandy Station Stuart left him on Fleetwood Hill with a few couriers, and he held off a brigade with one gun and some bad shells. He was a schoolteacher in Kentucky for 35 years afterward.",
+  },
+  gwsmith: {
+    note: "He had been New York City's street commissioner. At Seven Pines he took over the army when Johnston was shot, and by the next day Davis had given it to Robert E. Lee. A day later Smith went on sick leave.",
+  },
+  vandorn: {
+    note: "His raid on Holly Springs burned Grant's supplies and drove him back from Vicksburg. A few months later a doctor walked into his headquarters and shot him, for carrying on with the doctor's wife. The doctor was never tried.",
+  },
   albertlea: {
     note: "An army engineer who explored the Iowa country before the war; the town of Albert Lea, Minnesota, is named for him. At Galveston he went aboard the captured Harriet Lane and found his son, one of her officers, dying.",
   },
