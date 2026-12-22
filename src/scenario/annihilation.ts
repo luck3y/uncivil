@@ -10,6 +10,7 @@ const NAME: Record<Side, string> = { union: 'Union', confederate: 'Confederate' 
  * of normal. Without objectives and routs, the larger army simply outlasts the other.
  */
 const HANDICAP: Record<string, Partial<Record<Side, number>>> = {
+  'fort-sumter-1861': { confederate: 0.89 },
   'wilsons-creek-1861': { confederate: 0.98 },
   'fort-donelson-1862': { union: 0.9, confederate: 0.98 },
   'island-10-1862': { confederate: 0.96 },
@@ -63,7 +64,7 @@ const ending = (title: string, loser: Side): DialogLine[] => [
 export function annihilationVersion(s: Scenario, handicap = HANDICAP[s.id] ?? {}): Scenario {
   // men stranded across the water could never be destroyed, so they start where the fighting is
   const weigh = (u: UnitSpec): UnitSpec => ({ ...u, ...(s.cutOff?.[u.id] ? { ...s.cutOff[u.id], order: undefined } : {}), hp: Math.round((u.hp ?? 100) * (handicap[u.side] ?? 1)) });
-  const brief = (side: Side, enemy: Side) => [...s.briefing[side].filter((l) => !/^(VICTORY|DEFEAT):/.test(l)), ...(s.mortars ? ['In this kind of battle the mortar boats can move, and hit ships as well.'] : []), ...orders(enemy)];
+  const brief = (side: Side, enemy: Side) => [...s.briefing[side].filter((l) => !/^(VICTORY|DEFEAT):/.test(l) && !(s.barracks && /barracks|Powder for/.test(l))), ...(s.mortars ? ['In this kind of battle the mortar boats can move, and hit ships as well.'] : []), ...orders(enemy)];
   return {
     ...s,
     annihilation: { ordersEnd: s.turnLimit },
@@ -76,6 +77,9 @@ export function annihilationVersion(s: Scenario, handicap = HANDICAP[s.id] ?? {}
     })),
     objectives: [],
     exit: undefined,
+    // to the last battery, there is always more powder, and the barracks are past caring
+    powder: undefined,
+    barracks: s.barracks && { ...s.barracks, hotShot: {} },
     // moored, they could be left facing forts out of their reach for good
     aground: s.aground?.filter((id) => !s.mortars?.includes(id)),
     turnLimit: Infinity,

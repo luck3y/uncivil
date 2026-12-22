@@ -1,8 +1,8 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { BASE_DAMAGE, CAPTURE_POINTS, DAMAGE_SCALE, TERRAIN, UNIT_STATS } from '../engine/data';
-import { isBoat } from '../engine/rules';
+import { BASE_DAMAGE, CAPTURE_POINTS, DAMAGE_SCALE, PLUNGING, TERRAIN, UNIT_STATS } from '../engine/data';
+import { gainsHeight, isBoat } from '../engine/rules';
 import type { Side, Terrain, UnitType } from '../engine/types';
 import { BATTLES } from '../scenario/index';
 import { addSideTag, makeUnitFigure } from '../ui/figures';
@@ -31,7 +31,8 @@ function damageRange(attacker: UnitType, defender: UnitType): string {
   const base = BASE_DAMAGE[attacker][defender];
   if (!base) return '–';
   // on open ground: fields, or the water for a ship
-  const cover = (100 - TERRAIN[isBoat({ type: defender }) ? 'water' : 'plain'].defense * 10) / 100;
+  const stars = TERRAIN[isBoat({ type: defender }) ? 'water' : 'plain'].defense;
+  const cover = (100 - Math.max(0, stars - (attacker === 'mortar' ? PLUNGING : 0)) * 10) / 100;
   const hit = (luck: number) => Math.floor((base + luck) * DAMAGE_SCALE * cover);
   return `${hit(0)}-${hit(9)}%`;
 }
@@ -160,7 +161,7 @@ export class UnitsScene extends Phaser.Scene {
     // --- its numbers ---
     const y0 = TOP + 150;
     const reach = s.minRange === s.maxRange ? `${s.maxRange}` : `${s.minRange}-${s.maxRange}`;
-    const far = s.maxRange === 0 ? 'Cannot fire' : s.maxRange === 1 ? 'Next to it only' : s.guns && !isBoat({ type }) ? `${reach}, ${s.maxRange + 1} on a hill` : `${reach} tiles`;
+    const far = s.maxRange === 0 ? 'Cannot fire' : s.maxRange === 1 ? 'Next to it only' : gainsHeight(type) && !isBoat({ type }) ? `${reach}, ${s.maxRange + 1} on a hill` : `${reach} tiles`;
     heading(left, y0, 260, 'In numbers');
     const facts: [string, string][] = [
       ['Movement', `${s.move} a turn`],
@@ -182,7 +183,7 @@ export class UnitsScene extends Phaser.Scene {
     put(dx + 210, y0 + 3, 'does', 13, FAINT).setOrigin(1, 0);
     put(dx + 280, y0 + 3, 'takes', 13, FAINT).setOrigin(1, 0);
     TYPES.forEach((other, i) => {
-      const y = y0 + 31 + i * 20;
+      const y = y0 + 30 + i * 19;
       put(dx, y, UNIT_STATS[other].label, 14);
       put(dx + 210, y, damageRange(type, other), 14, INK, 'bold').setOrigin(1, 0);
       put(dx + 280, y, damageRange(other, type), 14, INK, 'bold').setOrigin(1, 0);

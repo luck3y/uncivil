@@ -1,0 +1,11 @@
+Fort Sumter: picture for a Confederate victory
+==============================================
+
+Shows:  A Confederate battery firing on Fort Sumter.
+Battle: Fort Sumter, April 12-13, 1861
+Used:   in the newspaper after the battle, when the Confederate side wins
+By:     Harper's Pictorial History of the Civil War; Commons credits Currier and Ives, 1861
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Attack_on_Fort_Sumter.jpg
+
+A historical picture, not pixel art. Cropped, resized and turned gray for the game.

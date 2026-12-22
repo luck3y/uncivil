@@ -39,32 +39,32 @@ export interface OpeningPaper extends PaperStory {
   wikipedia: string;
 }
 
-/** The Currier and Ives print of the bombardment, on both papers. */
 /** For the giant crab's front page: not the crab in question, but a cousin. */
 export const CRAB_PRINT: PaperPicture = { file: 'crab', caption: 'Not the crab in question, but a close relation. Ernst Haeckel, 1904.' };
 
-export const SUMTER_PRINT: PaperPicture = { file: 'sumter-confederate', caption: 'The bombardment of Fort Sumter. Currier and Ives print, 1861.' };
+/** Fort Sumter before the battle, on both papers. */
+export const SUMTER_PRINT: PaperPicture = { file: 'fort-sumter-before', caption: "Fort Sumter in Charleston Harbor. Harper's Weekly, January 26, 1861." };
 
 /**
- * The extra edition that opens a campaign, from each side's point of view. The facts follow the National Park
- * Service's history of Fort Sumter, Major Anderson's report of April 18, 1861, Lincoln's proclamation of
- * April 15, 1861 (whose words the Union paper borrows) and the Confederate act of March 6, 1861.
+ * The extra edition that opens a campaign, from each side's point of view, on the eve of Fort Sumter. The facts follow
+ * Wikipedia's "Battle of Fort Sumter": Lincoln's notice to Governor Pickens, the relief expedition and Beauregard's
+ * demand of April 11, 1861.
  */
 export const CAMPAIGN_OPENING: Record<Side, OpeningPaper> = {
   union: {
-    dateline: 'Washington, April 15, 1861',
-    headline: 'WAR!',
-    deck: 'Fort Sumter fired upon and surrendered. The President calls for 75,000 volunteers.',
-    text: "At half past four on Friday morning the rebel batteries around Charleston harbor opened fire on Fort Sumter. For thirty-four hours Major Robert Anderson and his garrison of fewer than a hundred soldiers answered with their guns, until the barracks were in flames and the powder nearly gone. On Saturday the major agreed to give up the fort, and yesterday he marched out with his flag flying, saluting it with fifty guns.\n\nToday President Lincoln has called forth the militia of the several States, to the number of seventy-five thousand, for ninety days, to suppress the rebellion and cause the laws to be duly executed. The governors of the North are answering already, and in every town men are drilling on the green.",
-    box: 'THE CALL TO ARMS\nSeventy-five thousand militia, for ninety days\nProclamation of April 15, 1861',
-    wikipedia: wiki("President_Lincoln's_75,000_volunteers"),
+    dateline: 'Washington, April 11, 1861',
+    headline: 'WILL THEY FIRE?',
+    deck: 'Relief ships are at sea for Fort Sumter. Seven states say that they have left the Union.',
+    text: "Major Robert Anderson and his garrison have held Fort Sumter, in Charleston harbor, since the day after Christmas. They are nearly out of food. President Lincoln has told the governor of South Carolina that ships are coming with provisions only, and that no men or arms will be landed unless the fort is attacked.\n\nSeven states have declared themselves out of the Union, and have chosen a president of their own. All around the harbor their batteries point at one flag. Mr. Lincoln has been in office for five weeks. He has said that there will be no war unless the other side begins it, and tonight the whole country is listening.",
+    box: 'THE GARRISON OF FORT SUMTER\n85 soldiers, eight of them musicians, and 43 workmen\nThe fort was built for 650',
+    wikipedia: wiki('Battle_of_Fort_Sumter'),
   },
   confederate: {
-    dateline: 'Charleston, South Carolina, April 15, 1861',
-    headline: 'SUMTER IS OURS!',
-    deck: 'The Federal fort surrenders to General Beauregard after a day and a half of bombardment.',
-    text: "At half past four on Friday morning a signal shell burst over Fort Sumter, and the batteries of Charleston harbor opened on the Federal garrison. For thirty-four hours the guns of Fort Moultrie, Cummings Point and the floating battery kept up their fire, until the fort's barracks burned. On Saturday Major Anderson hauled down his flag, and yesterday he marched his men out, bound for New York. Not one of our men was killed.\n\nFrom Washington comes word that Mr. Lincoln has called for seventy-five thousand men to march against the seceded States. The South will answer him. The Congress at Montgomery has already authorized one hundred thousand volunteers, and companies are forming in every county of the Confederacy.",
-    box: 'THE FIRST BLOW\nNo one was killed in 34 hours of fire. A Federal private died in an accident during the salute.',
+    dateline: 'Charleston, South Carolina, April 11, 1861',
+    headline: 'THE FORT MUST BE OURS!',
+    deck: 'General Beauregard demands that Major Anderson leave Fort Sumter. The major declines.',
+    text: "This afternoon three officers of General Beauregard's staff were rowed out to Fort Sumter under a white flag, to ask for it. Major Anderson gave them a polite refusal, and remarked that he would be starved out in a few days in any case.\n\nMr. Lincoln is sending ships. President Davis has ordered that the fort be taken before they come. Every battery from Fort Moultrie to Cummings Point is manned, and so is the floating battery, which floats. Families are carrying chairs up to their roofs. There has been a good deal of talk in this city since December. It is thought that the talking is nearly over.",
+    box: 'THE RING OF FIRE\n43 guns and mortars around one fort\nMajor Anderson taught General Beauregard artillery',
     wikipedia: wiki('Battle_of_Fort_Sumter'),
   },
 };
@@ -81,6 +81,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       losses: 'Nobody was hurt: the umpires only ruled men out of action.',
     },
     pictures: { union: { file: 'antietam-confederate', caption: 'Lincoln and McClellan together, a year later at Antietam. Photograph by Alexander Gardner, 1862.' } },
+  },
+  'fort-sumter-1861': {
+    place: 'Charleston, South Carolina',
+    wikipedia: wiki('Battle_of_Fort_Sumter'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'THE FLAG IS STILL THERE!',
+        deck: "Fox's boats reach Fort Sumter after 38 hours of fire.",
+        text: "After a day, a night and another day, the batteries of Charleston have knocked down the chimneys, the flagstaff and a good deal of the brickwork of Fort Sumter, and have not knocked down Major Anderson. The boats came in after dark with bread, powder and 200 men.\n\nMany of the last shots were fired out of the major's own socks. The ladies of New York are knitting him more.",
+      },
+      confederate: {
+        headline: 'SUMTER IS OURS!',
+        deck: 'The Federal fort gives up to General Beauregard, once the pupil of its commander.',
+        text: "The batteries around the harbor kept up their fire until the barracks of Fort Sumter were in flames. Major Anderson has hauled down his flag, and will march out with it under his arm. Not one of our men was killed. Colonel Wigfall accepted the surrender, which came as a surprise to General Beauregard, who had not sent him.\n\nCharleston watched from its rooftops, and is very tired this morning, and very pleased. It asks what the North will do about it.",
+      },
+    },
+    history: {
+      headline: 'FORT SUMTER HAS FALLEN',
+      deck: 'Major Anderson gives up the fort after 34 hours. The President calls for 75,000 volunteers.',
+      text: "At half past four in the morning on April 12, 1861, a shell from Fort Johnson burst over Fort Sumter. For 34 hours Major Robert Anderson and 85 soldiers answered with a handful of guns, until the barracks had burned and four barrels of powder were left. On the 13th he agreed to leave, and on the 14th he marched out with his flag flying.\n\nNobody had been killed. Then a cartridge went off during the salute, and Private Daniel Hough died, the first soldier of more than 600,000. Private Edward Galloway died of his wounds a few days later.\n\nOn April 15 Lincoln called for 75,000 volunteers, and four more states left the Union.",
+      losses: 'Nobody was killed in the bombardment. Two Union soldiers died of the accident on April 14.',
+    },
+    pictures: {
+      union: { file: 'fort-sumter-union', caption: 'The bombardment of Fort Sumter. Currier and Ives print, 1861.' },
+      confederate: { file: 'fort-sumter-confederate', caption: "The batteries firing on Fort Sumter. From Harper's Pictorial History of the Civil War." },
+    },
   },
   'bull-run-1861': {
     place: 'Manassas, Virginia',

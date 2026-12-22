@@ -8,6 +8,7 @@ import { crabAlive, crabDamage, crabDistance, crabsInReach, crabTiles, liveCrabs
 import { CAPTURE_POINTS, TERRAIN, UNIT_STATS } from './data';
 import {
   attackRange,
+  gainsHeight,
   isMortar,
   against,
   canFireFrom,
@@ -173,7 +174,7 @@ function threatAt(state: GameState, u: Unit, p: Point): number {
   for (const e of enemiesOf(state, u.side)) {
     const s = UNIT_STATS[e.type];
     const d = manhattan(e, p);
-    const reach = (s.indirect ? 0 : s.move) + (state.scenario.unarmed?.includes(e.id) ? 1 : s.maxRange) + (s.guns && isHigh(terrainAt(state, e.x, e.y)) ? 1 : 0);
+    const reach = (s.indirect ? 0 : s.move) + (state.scenario.unarmed?.includes(e.id) ? 1 : s.maxRange) + (gainsHeight(e.type) && isHigh(terrainAt(state, e.x, e.y)) ? 1 : 0);
     if (d <= reach) t += e.hp / 100;
   }
   return t;
@@ -366,9 +367,24 @@ function planAmbulance(state: GameState, u: Unit): UnitAction {
   return best.action;
 }
 
+/** Men on foot in a burning fort put a fire out if they can get to one, from the best cover there is. */
+function fightFire(state: GameState, u: Unit): UnitAction | null {
+  if (!state.blaze?.length) return null;
+  let best: { action: UnitAction; stars: number } | null = null;
+  for (const n of reachableTiles(state, u).values()) {
+    const to = { x: n.x, y: n.y };
+    const [at] = workTiles(state, u, to, 'douse');
+    const stars = TERRAIN[terrainAt(state, to.x, to.y)].defense;
+    if (at && (!best || stars > best.stars)) best = { action: { unitId: u.id, to, then: 'work', work: 'douse', at }, stars };
+  }
+  return best && best.action;
+}
+
 export function planUnit(state: GameState, u: Unit): UnitAction {
   if (crabAlive(state)) return planVsCrab(state, u);
   if (u.type === 'ambulance') return planAmbulance(state, u);
+  const flames = fightFire(state, u);
+  if (flames) return flames;
   const order = effectiveOrder(state, u);
   const mortar = isMortar(state, u) ? attackRange(state, u, u) : null;
   const stats = state.scenario.unarmed?.includes(u.id) ? { ...UNIT_STATS[u.type], maxRange: 1 } : mortar ? { ...UNIT_STATS[u.type], minRange: mortar.min, maxRange: mortar.max } : UNIT_STATS[u.type];
@@ -450,7 +466,7 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
       pos -= adjEnemies * 2.5;
       const inRange = enemies.some((e) => {
         const d = manhattan(e, tile);
-        return d >= stats.minRange && d <= stats.maxRange + (stats.guns && isHigh(terrainAt(state, tile.x, tile.y)) ? 1 : 0);
+        return d >= stats.minRange && d <= stats.maxRange + (gainsHeight(u.type) && isHigh(terrainAt(state, tile.x, tile.y)) ? 1 : 0);
       });
       if (inRange) pos += 2;
       // two batteries side by side cannot hit each other, and would stand there for good

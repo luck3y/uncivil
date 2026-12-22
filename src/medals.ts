@@ -25,6 +25,7 @@ export const MAX_STARS = 3;
  * keeps in one of its best.
  */
 const GOALS: Record<string, Record<Side, [number, number]>> = {
+  'fort-sumter-1861': { union: [38, 43], confederate: [60, 66] },
   'bull-run-1861': { union: [40, 50], confederate: [25, 35] },
   'wilsons-creek-1861': { union: [25, 35], confederate: [25, 35] },
   'fort-donelson-1862': { union: [25, 35], confederate: [20, 35] },

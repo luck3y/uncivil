@@ -160,6 +160,12 @@ function drawCounter(g: Phaser.GameObjects.Graphics, u: Unit) {
     g.lineBetween(fx + fw, fy, fx, fy + fh);
   } else if (u.type === 'cavalry') {
     g.lineBetween(fx, fy + fh, fx + fw, fy);
+  } else if (u.type === 'mortar') {
+    // the gun's dot with an arc over it: shells that come down from above
+    g.fillStyle(0x1a1a1a, 1).fillCircle(fx + fw / 2, fy + 10.5, 3);
+    g.beginPath();
+    g.arc(fx + fw / 2, fy + 11, 8, Math.PI, 0);
+    g.strokePath();
   } else if (u.type === 'horse') {
     // the gun's dot with cavalry's slash: artillery that rides
     g.lineBetween(fx, fy + fh, fx + fw, fy);

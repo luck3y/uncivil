@@ -43,7 +43,7 @@ const div = (name: string, leader: string, units: string, extra: Extra = {}) => 
 
 export const COMMANDS: Record<string, Command[]> = {
   'camp-1861': [
-    army('Army of the Potomac', 'McClellan', 'u_berdan u_griffin u_5cav u_tidball u_wagons u_visitors u_50ny u_flotilla u_ironclad', [
+    army('Army of the Potomac', 'McClellan', 'u_berdan u_griffin u_5cav u_tidball u_wagons u_visitors u_50ny u_mortar u_flotilla u_ironclad', [
       div("Hancock's Brigade", 'Hancock', 'u_6maine u_5wis'),
       make(1)('Signal Corps', 'Myer', 'u_myer'),
       div('1st Brigade, Pennsylvania Reserves', 'Reynolds', 'u_reserves'),
@@ -51,6 +51,13 @@ export const COMMANDS: Record<string, Command[]> = {
     army('Opposing force', 'the umpires', 'c_guard c_second c_battery c_raiders', [], { at: 'away' }),
   ],
 
+  'fort-sumter-1861': [
+    army('Garrison of Fort Sumter', 'Anderson', 'u_doubleday u_seymour u_davis u_hall u_foster', [], { at: { x: 11, y: 6 } }),
+    corps('Relief Expedition', 'Fox', 'u_pawnee u_lane'),
+    army('Provisional Forces at Charleston', 'Beauregard', 'c_johnson c_iron c_trapier c_pleasant', [
+      div("Sullivan's Island", 'Ripley', 'c_moultrie c_mortars c_floating'),
+    ], { at: { x: 2, y: 1 } }),
+  ],
   'bull-run-1861': [
     army('Army of Northeastern Virginia', 'McDowell', '', [
       div('1st Division', 'Tyler', 'u_schenck u_keyes u_sherman u_richardson u_carlisle'),

@@ -180,6 +180,13 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Fort Sumter
+  jgfoster: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
+  njhall: { face: 'gaunt', hair: BROWN, style: 'wavy', moustache: 'droop', brow: 'calm' },
+  gvfox: { face: 'round', hair: DARK, style: 'bald', beard: 'full', moustache: 'thick', brow: 'calm' },
+  rsripley: { face: 'round', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
+  pryor: { face: 'gaunt', hair: BLACK_HAIR, style: 'wavy', brow: 'stern' },
+  wigfall: { face: 'round', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
   // Bentonville
   carlin: { face: 'gaunt', hair: BROWN, style: 'short', beard: 'goatee', moustache: 'droop', brow: 'stern' },
   jdmorgan: { face: 'gaunt', hair: DARK, style: 'short', beard: 'whiskers', brow: 'calm', lined: true },
@@ -585,6 +592,7 @@ const PAPER = { officer: 0, skirmish: 2, horsemen: 4, flag: 5, infantry: 6, trai
 /** Front pages that suit each battle. They take turns. */
 const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'camp-1861': ['camp', 'infantry', 'general'],
+  'fort-sumter-1861': ['general', 'infantry', 'charge'],
   'bull-run-1861': ['infantry', 'train', 'skirmish'],
   'wilsons-creek-1861': ['skirmish', 'horsemen', 'gun'],
   'fort-donelson-1862': ['ironclad', 'fort', 'camp'],

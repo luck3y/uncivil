@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
+import { blazing, fireChance, powderLeft, usesPowder } from '../engine/blaze';
 import { aidLeft, restoreWorks, WORK_HELP, WORK_LABEL, workOptions, type WorkKind } from '../engine/works';
 import { mapTexture } from '../ui/mapart';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_MISSILE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_DAMAGE, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
@@ -11,6 +12,7 @@ import {
   attackRange,
   isDark,
   isStorm,
+  isBoat,
   isMortar,
   canFireFrom,
   CAMPAIGN_RULES,
@@ -110,7 +112,7 @@ export interface SavedBattle {
   annihilation: boolean;
   /** A list of rules, or true for "zones of control and flanking" in older saves. */
   advanced?: AdvancedRule[] | boolean;
-  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crabs' | 'crabSerial' | 'crabbed' | 'crabTurns' | 'ferried' | 'fires' | 'works'> & { crab?: Crab | null } & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses']; dealt?: GameState['dealt'] };
+  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crabs' | 'crabSerial' | 'crabbed' | 'crabTurns' | 'ferried' | 'fires' | 'works' | 'blaze' | 'shotsFired'> & { crab?: Crab | null } & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses']; dealt?: GameState['dealt'] };
   notesSeen: string[];
 }
 
@@ -528,7 +530,7 @@ export class BattleScene extends Phaser.Scene {
         campaign: this.campaign,
         annihilation: this.annihilation,
         advanced: this.advanced,
-        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: (s.crabs ?? []).map((c) => ({ ...c })), crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, fires: (s.fires ?? []).map((f) => ({ ...f })), works: (s.works ?? []).map((w) => ({ ...w })), firedEvents: [...s.firedEvents], escaped: [...s.escaped], ferried: s.ferried, losses: structuredClone(s.losses), dealt: { ...s.dealt } },
+        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: (s.crabs ?? []).map((c) => ({ ...c })), crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, fires: (s.fires ?? []).map((f) => ({ ...f })), works: (s.works ?? []).map((w) => ({ ...w })), blaze: s.blaze ?? [], shotsFired: s.shotsFired, firedEvents: [...s.firedEvents], escaped: [...s.escaped], ferried: s.ferried, losses: structuredClone(s.losses), dealt: { ...s.dealt } },
         notesSeen: [...this.notesSeen],
       }),
     );
@@ -552,6 +554,8 @@ export class BattleScene extends Phaser.Scene {
       crabbed: s.crabbed,
       crabTurns: s.crabTurns,
       fires: (s.fires ?? []).map((f) => ({ ...f })),
+      blaze: (s.blaze ?? []).map((b) => ({ ...b })),
+      shotsFired: s.shotsFired,
       firedEvents: new Set(s.firedEvents),
       escaped: [...(s.escaped ?? [])],
       ferried: s.ferried,
@@ -975,6 +979,11 @@ export class BattleScene extends Phaser.Scene {
     if (outcome.crab && crabBefore) await this.animateCrabHit(attacker, crabBefore, outcome.crab, shooter.type);
     if (outcome.attack && targetPos) {
       await this.animateAttack(attacker, targetPos, outcome.attack.damage, outcome.attack.counter, shooter, defender);
+      if (outcome.attack.lit) {
+        this.drawFires();
+        this.popText(centerX(outcome.attack.lit.x), centerY(outcome.attack.lit.y) - 10, 'Fire!', '#ff8c42');
+        await this.wait(250);
+      }
       if (outcome.attack.defenderDestroyed || outcome.attack.attackerDestroyed) sfx.play((s, t) => s.destroyed(t));
       if (outcome.attack.defenderDestroyed) playEffect(this, 'wreck', centerX(targetPos.x), centerY(targetPos.y));
       if (outcome.attack.attackerDestroyed) playEffect(this, 'wreck', centerX(attacker.x), centerY(attacker.y));
@@ -1023,6 +1032,13 @@ export class BattleScene extends Phaser.Scene {
     if (kind === 'tend') {
       sfx.play((s, t) => s.capturing(t));
       this.popText(cx, cy - 10, `+${healed}%`, '#9fe08a');
+      return this.wait(500);
+    }
+    if (kind === 'douse') {
+      sfx.play((s, t) => s.capturing(t));
+      playEffect(this, 'splash', cx, cy + 6, { scale: 0.8 });
+      this.drawFires();
+      this.popText(cx, cy - 10, 'Put out!', '#9fd0ff');
       return this.wait(500);
     }
     if (kind === 'burn') playEffect(this, 'explosion', cx, cy, { scale: 0.8 });
@@ -1943,7 +1959,7 @@ export class BattleScene extends Phaser.Scene {
     const ahead = (d: number): [number, number] => [ax + Math.cos(angle) * d, ay + Math.sin(angle) * d];
     if (type === 'cavalry') return playEffect(this, 'sabers', (ax + bx) / 2, (ay + by) / 2, { grow: 1.25 });
     const guns = UNIT_STATS[type].guns;
-    playEffect(this, guns ? 'cannon' : 'volley', ...ahead(guns ? 38 : 30), { angle, scale: type === 'artillery' ? 1 : type === 'sharpshooter' ? 0.55 : 0.85 });
+    playEffect(this, guns ? 'cannon' : 'volley', ...ahead(guns ? 38 : 30), { angle, scale: type === 'artillery' || type === 'mortar' ? 1 : type === 'sharpshooter' ? 0.55 : 0.85 });
     if (guns && UNIT_STATS[type].indirect) return; // its shell makes its own mark
     const wet = ['ford', 'river', 'water', 'mines', 'chain'].includes(terrainAt(this.state, to.x, to.y));
     this.time.delayedCall(90, () => playEffect(this, wet ? 'splash' : 'dirt', bx, by + 8, { scale: 0.9 }));
@@ -1956,8 +1972,10 @@ export class BattleScene extends Phaser.Scene {
     const art = hasEffects(this);
     this.showFire(attacker.type, from, to);
     if (indirect) {
-      // shell arc
-      sfx.play((s, t) => s.cannon(t, SHELL_MS / 1000));
+      // shell arc: a mortar's goes up much higher, and takes longer over it
+      const lobbed = attacker.type === 'mortar';
+      const flight = SHELL_MS * (lobbed ? 1.6 : 1);
+      sfx.play((s, t) => s.cannon(t, flight / 1000));
       const sx = centerX(from.x);
       const sy = centerY(from.y);
       const ex = centerX(to.x);
@@ -1965,10 +1983,10 @@ export class BattleScene extends Phaser.Scene {
       const ball = this.add.circle(sx, sy, 4, 0x222222).setDepth(41);
       await this.tween({
         targets: ball,
-        duration: SHELL_MS,
+        duration: flight,
         onUpdate: (tw: Phaser.Tweens.Tween) => {
           const k = tw.progress;
-          ball.setPosition(sx + (ex - sx) * k, sy + (ey - sy) * k - Math.sin(k * Math.PI) * 50);
+          ball.setPosition(sx + (ex - sx) * k, sy + (ey - sy) * k - Math.sin(k * Math.PI) * (lobbed ? 130 : 50));
         },
         x: ex,
       });
@@ -2201,6 +2219,10 @@ export class BattleScene extends Phaser.Scene {
       const { side, unit, name } = sc.flagship;
       const ship = getUnit(this.state, unit);
       this.objText.setText(`Objective, until turn ${sc.turnLimit} is over\n★ ${name}: ${ship ? `strength ${displayHp(ship)}/10` : 'lost'}\n★ ${SIDE_COLORS[side].name} side loses if she is lost`);
+    } else if (sc.barracks) {
+      const { side, lose } = sc.barracks;
+      const powder = powderLeft(this.state);
+      this.objText.setText(`Objective, until turn ${sc.turnLimit} is over\n★ Barracks on fire: ${blazing(this.state).length} (${SIDE_COLORS[side].name} lose at ${lose})${powder === null ? '' : `\n★ Powder in the fort: ${powder} shots`}`);
     } else if (sc.contest) {
       const h = contestHolder(this.state);
       this.objText.setText(`Objective, at night after turn ${sc.turnLimit}\n★ ${sc.contest.name}: ${h ? `${SIDE_COLORS[h].name} hold it` : 'nobody holds it'}\n★ Whoever holds it at night wins`);
@@ -2269,7 +2291,10 @@ export class BattleScene extends Phaser.Scene {
       if (stars) out.push(`Veteran ${'★'.repeat(stars)}  ·  +${Math.round(stars * VETERAN_BONUS * 100)}% damage`);
       out.push(`${isAground(this.state, focus) ? 'Cannot move' : `Move ${moveOf(this.state, focus)}`}  ·  ${r.max < r.min ? 'Cannot fight' : `Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}`}${focus.acted ? '  ·  done' : ''}`);
       const armor = armorOf(this.state, focus);
-      if (armor) out.push(`${focus.type === 'ironclad' ? 'Heavy armor' : isRam(this.state, focus) ? 'Thick timber sides' : 'Shallow water around her'}: -${Math.round(armor * 100)}% damage taken`);
+      if (armor) out.push(`${!isBoat(focus) ? this.state.scenario.armorName ?? 'Good cover' : focus.type === 'ironclad' ? 'Heavy armor' : isRam(this.state, focus) ? 'Thick timber sides' : 'Shallow water around her'}: -${Math.round(armor * 100)}% damage taken`);
+      const hot = Math.round(fireChance(this.state, focus) * 100);
+      if (hot) out.push(`Hot shot: ${hot}% to start a fire with a hit in the fort`);
+      if (usesPowder(this.state, focus)) out.push(powderLeft(this.state) ? `Powder in the fort: ${powderLeft(this.state)} more shots` : 'No powder left: cannot fire');
       if (isRam(this.state, focus)) out.push(`Ram: x${RAM_BONUS} damage to a ship beside her`);
       if (this.state.scenario.rifles?.includes(focus.id)) out.push('Three rifles each: fires back at full strength');
       if (isMortar(this.state, focus) && !this.state.scenario.annihilation) out.push('Mortar: hits the land only, never ships');
@@ -3322,7 +3347,7 @@ export class BattleScene extends Phaser.Scene {
     this.fireLayer?.destroy();
     this.fireTop?.destroy();
     this.fireLayer = this.fireTop = undefined;
-    const fires = this.state.fires ?? [];
+    const fires = [...(this.state.fires ?? []), ...blazing(this.state).map((b) => ({ ...b, turns: 3 }))];
     const burning = this.state.units.filter((u) => u.burning);
     if (!fires.length && !burning.length) return;
     // on the map, under the counters: their layer shares its depth, so it goes in just before it

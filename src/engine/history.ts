@@ -51,6 +51,8 @@ export function nextHistoricalAction(state: GameState): UnitAction | null {
   const { unit, to } = best;
   const moved = { ...unit, x: to.x, y: to.y, moved: unit.moved || to.x !== unit.x || to.y !== unit.y };
   if (takes(unit) && canCapture(state, moved)) return { unitId: unit.id, to, then: 'capture', outright: true };
+  const [flames] = workTiles(state, unit, to, 'douse');
+  if (flames) return { unitId: unit.id, to, then: 'work', work: 'douse', at: flames };
   const [wounded] = workTiles(state, unit, to, 'tend');
   if (wounded) return { unitId: unit.id, to, then: 'work', work: 'tend', at: wounded };
   const sinks = historicalStep(state, unit)?.sinks;

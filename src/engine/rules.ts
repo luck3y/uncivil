@@ -1,9 +1,10 @@
 import { ATTACK_BONUS, careerFactor, DEFEND_BONUS, hasBonus, moveOf } from './bonus';
 import { veteranFactor } from './veterans';
 import { noLosses, recordLoss } from './casualties';
+import { blazeTurn, blazing, hotShot, powderLeft, usesPowder } from './blaze';
 import { crabAlive, crabOn } from './crab';
 import { difficultyFactor } from './difficulty';
-import { BASE_DAMAGE, CAPTURE_POINTS, CRATER_TRAP, DAMAGE_SCALE, MAP_LEGEND, MORTAR_RANGE, MINE_CHANCE, MINE_DAMAGE, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from './data';
+import { BASE_DAMAGE, CAPTURE_POINTS, CRATER_TRAP, DAMAGE_SCALE, MAP_LEGEND, MORTAR_RANGE, MINE_CHANCE, MINE_DAMAGE, PLUNGING, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from './data';
 import {
   otherSide,
   type ActionContext,
@@ -20,6 +21,7 @@ import {
   type Terrain,
   type Unit,
   type UnitSpec,
+  type UnitType,
 } from './types';
 
 // ---------------------------------------------------------------------------
@@ -317,6 +319,9 @@ function fullReach(state: GameState, unit: Unit): Map<string, ReachNode> {
 /** Guns on high ground reach one tile further. */
 export const isHigh = (t: Terrain): boolean => t === 'hill' || t === 'fort';
 
+/** Guns that reach further from high ground. A mortar throws its shells up steeply anyway, and gains nothing. */
+export const gainsHeight = (type: UnitType): boolean => UNIT_STATS[type].guns && type !== 'mortar';
+
 /** How far a signal station on high ground can see. */
 export const SIGNAL_REACH = 4;
 /** How much harder guns hit a target a signal station of their side can see: it watches the fall of their shot. */
@@ -342,7 +347,7 @@ export function attackRange(state: GameState, unit: Unit, from: Point): { min: n
   if (state.scenario.unarmed?.includes(unit.id)) return { min: 1, max: 1 };
   if (isMortar(state, unit)) return MORTAR_RANGE;
   let max = s.maxRange;
-  if (s.guns && isHigh(terrainAt(state, from.x, from.y))) max += 1;
+  if (gainsHeight(unit.type) && isHigh(terrainAt(state, from.x, from.y))) max += 1;
   if (hasBonus(state, unit, 'guns')) max += 1;
   return { min: s.minRange, max };
 }
@@ -357,7 +362,7 @@ export function canFireFrom(unit: Unit, from: Point): boolean {
 
 export function targetsFrom(state: GameState, unit: Unit, from: Point): Unit[] {
   // while the giant crab lives, the armies fight it and not each other
-  if (!canFireFrom(unit, from) || crabAlive(state)) return [];
+  if (!canFireFrom(unit, from) || crabAlive(state) || (usesPowder(state, unit) && !powderLeft(state))) return [];
   const { min, max } = attackRange(state, unit, from);
   return state.units.filter((t) => {
     if (t.side === unit.side || outOfItsLine(state, unit, t)) return false;
@@ -383,7 +388,8 @@ export function computeDamage(
   const aHp = Math.ceil(attackerHp / 10);
   const dHp = Math.ceil(defenderHp / 10);
   const ground = terrainAt(state, defender.x, defender.y);
-  const stars = TERRAIN[ground].defense + (hidesIn(defender, ground) ? 1 : 0);
+  const cover = TERRAIN[ground].defense + (hidesIn(defender, ground) ? 1 : 0);
+  const stars = attacker.type === 'mortar' ? Math.max(0, cover - PLUNGING) : cover;
   const lead =
     (hasBonus(state, attacker, 'attack') ? ATTACK_BONUS : 1) *
     (hasBonus(state, defender, 'defend') ? DEFEND_BONUS : 1) *
@@ -509,6 +515,8 @@ export function strikeMine(state: GameState, unit: Unit, fate?: boolean): MineHi
 export function attack(state: GameState, attacker: Unit, defender: Unit, outright = false): AttackResult {
   const luck = Math.floor(rand(state) * 10);
   const before = defender.hp;
+  const at = { x: defender.x, y: defender.y };
+  if (usesPowder(state, attacker)) state.shotsFired = (state.shotsFired ?? 0) + 1;
   const damage = outright ? defender.hp : Math.min(defender.hp, computeDamage(state, attacker, attacker.hp, defender, defender.hp, luck));
   defender.hp -= damage;
   state.dealt[attacker.id] = (state.dealt[attacker.id] ?? 0) + damage;
@@ -535,6 +543,7 @@ export function attack(state: GameState, attacker: Unit, defender: Unit, outrigh
   attacker.acted = true;
   attacker.moved = true;
   attacker.fired = true;
+  result.lit = hotShot(state, attacker, at) ?? undefined;
   state.units = state.units.filter((u) => u.hp > 0);
   resetAbandonedCaptures(state);
   checkVictory(state);
@@ -644,6 +653,7 @@ export function endTurn(state: GameState): TurnStartInfo {
       arrived.push(u);
     }
   }
+  blazeTurn(state);
   checkVictory(state);
   const events = state.result ? [] : fireEvents(state, 'turnStart');
   return { arrived, events };
@@ -830,6 +840,10 @@ export function checkVictory(state: GameState): void {
     state.result = { winner: otherSide(sc.flagship.side), reason: 'objective', detail: sc.flagship.lost };
     return;
   }
+  if (sc.barracks && !sc.annihilation && blazing(state).length >= sc.barracks.lose) {
+    state.result = { winner: otherSide(sc.barracks.side), reason: 'objective', detail: sc.barracks.lost };
+    return;
+  }
   for (const side of ['union', 'confederate'] as Side[]) {
     const left = strength(state, side);
     // wiped out: in annihilation mode that is the end, whoever was still on the way; otherwise it waits for them
@@ -845,7 +859,7 @@ export function checkVictory(state: GameState): void {
       state.result = {
         winner: otherSide(side),
         reason: 'rout',
-        detail: `The ${side === 'union' ? 'Union' : 'Confederate'} army breaks and flees the field.`,
+        detail: sc.broken?.[side] ?? `The ${side === 'union' ? 'Union' : 'Confederate'} army breaks and flees the field.`,
       };
       return;
     }

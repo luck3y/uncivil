@@ -65,6 +65,7 @@ function special(state: GameState): number {
   let v = 0;
   if (sc.exit) v += sign(sc.exit.side) * Math.min(1, state.escaped.length / sc.exit.need);
   if (sc.protect) v -= sign(sc.protect.side) * Math.min(1, scattered(state, sc.protect.side) / sc.protect.lose);
+  if (sc.barracks && !sc.annihilation) v -= (sign(sc.barracks.side) * (state.blaze?.length ?? 0)) / sc.barracks.lose;
   if (sc.flagship && !sc.annihilation) {
     const { side, unit } = sc.flagship;
     const full = sc.units.find((u) => u.id === unit)?.hp ?? 100;

@@ -232,6 +232,17 @@ export const BULL_RUN: Scenario = {
       ],
   },
 
+  edge: {
+    union: {
+      text: 'Because you held Fort Sumter, every town in the North wants to see the men who did it. Captain Doubleday would sooner fight: he brings his company and its guns to McDowell.',
+      unit: { id: 'u_sumter', side: 'union', type: 'artillery', name: "Doubleday's Company", leader: 'Capt. Abner Doubleday', x: 16, y: 1, hp: 50 },
+    },
+    confederate: {
+      text: 'Because you took Fort Sumter, the harbor batteries at Charleston have nothing left to aim at. Some of the gunners come north with Beauregard.',
+      unit: { id: 'c_charleston', side: 'confederate', type: 'artillery', name: 'Charleston Gunners', leader: 'From the harbor batteries', x: 11, y: 12, hp: 50, order: { kind: 'defend', x: 8, y: 9, radius: 1 } },
+    },
+  },
+
   events: [
     {
       id: 'intro',

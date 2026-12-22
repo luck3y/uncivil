@@ -127,6 +127,25 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  jgfoster: {
+    note: 'He helped to build Fort Sumter, and was inside it when it was knocked down. After the war he became an expert on blowing things up under water, and wrote the book on it.',
+  },
+  njhall: {
+    note: "When the flag was shot down at Fort Sumter, he ran through the flames to save it, and burned off his eyebrows for good. At Gettysburg his brigade helped to stop Pickett's Charge. Jefferson Davis had appointed him to West Point.",
+  },
+  gvfox: {
+    note: 'His parents named him after a king of Sweden, though none of them was Swedish. He was making woolen goods when he volunteered to save Fort Sumter. Lincoln then made him Assistant Secretary of the Navy. In 1866 he crossed the Atlantic in a monitor, the first anyone had taken over, to congratulate the Tsar on not being killed.',
+  },
+  rsripley: {
+    note: 'A Confederate general from Ohio. He was in the same class at West Point as Ulysses S. Grant, and wrote a history of the Mexican War in two volumes. He had once served at Fort Moultrie for the other side.',
+  },
+  pryor: {
+    quote: 'I could not fire the first gun of the war.',
+    note: "Said at Fort Johnson, when he was offered the honor. He had been one of the loudest voices for secession. After the war he moved to New York, became a judge there, and took Benjamin Butler, of all people, for a law partner.",
+  },
+  wigfall: {
+    note: 'He challenged people to duels from his student days on. During the bombardment he had himself rowed to Fort Sumter with a white handkerchief on his sword, and arranged a surrender. He had not spoken to General Beauregard for two days. He was in the U.S. Senate until March 1861.',
+  },
   carlin: {
     note: "At Bentonville he told his men \"No use, boys,\" and was nearly captured himself. He stayed in the army for 28 more years, and died on a train in Montana.",
   },

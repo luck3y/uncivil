@@ -10,6 +10,7 @@ type LatLon = [number, number];
 
 /** Where each battle was fought, latitude and longitude. */
 export const BATTLE_PLACES: Record<string, LatLon> = {
+  'fort-sumter-1861': [32.75, -79.87],
   'bull-run-1861': [38.81, -77.52],
   'wilsons-creek-1861': [37.11, -93.42],
   'fort-donelson-1862': [36.49, -87.86],

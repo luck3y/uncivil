@@ -11,7 +11,7 @@ export type Side = 'union' | 'confederate';
 export const otherSide = (s: Side): Side => (s === 'union' ? 'confederate' : 'union');
 
 /** Every kind of unit. A new one also goes on the Units screen, with its notes in ui/unitNotes.ts, even if it cannot fight. */
-export type UnitType = 'infantry' | 'cavalry' | 'artillery' | 'horse' | 'sharpshooter' | 'civilian' | 'wagon' | 'engineer' | 'signal' | 'ambulance' | 'ironclad' | 'gunboat';
+export type UnitType = 'infantry' | 'cavalry' | 'artillery' | 'horse' | 'sharpshooter' | 'civilian' | 'wagon' | 'engineer' | 'signal' | 'ambulance' | 'ironclad' | 'gunboat' | 'mortar';
 
 export type Terrain =
   | 'plain'
@@ -314,6 +314,21 @@ export interface Scenario {
    * once, and it turns the `crater` tiles into a pit (engine/works.ts).
    */
   mine?: { side: Side; from: Point; crater: Point[] };
+  /**
+   * Wooden buildings inside a fort. A hit on anyone in or right beside them by a battery in `hotShot` may set one on
+   * fire (its chance at full strength, 0-1), and men on foot can put it out (engine/blaze.ts). `side`, whose fort it is,
+   * loses once `lose` tiles burn at the same time. The furnaces
+   * are hot by turn `heat`, and the chance grows evenly until then. From `spreads` tiles on, the fire grows by itself. Rain on turn `rain`.
+   */
+  barracks?: { side: Side; tiles: Point[]; hotShot: Record<string, number>; heat: number; spreads: number; lose: number; lost: string; rain?: number };
+  /** The shots that a side's guns on land have powder for, between them. */
+  powder?: { side: Side; shots: number };
+  /** Nobody was hit in the real battle: strength stands for walls and guns, and no casualties are counted. */
+  bloodless?: boolean;
+  /** What the result says when a side breaks, if not the usual words. */
+  broken?: Partial<Record<Side, string>>;
+  /** What to call the protection of units in `armor` that are not ships. */
+  armorName?: string;
   /** A place both sides want: at nightfall it goes to whoever holds it, and so does the battle. */
   contest?: { x: number; y: number; name: string };
 }
@@ -340,6 +355,8 @@ export interface Tutorial {
 }
 
 export interface AttackResult {
+  /** The barracks tile that the shot set on fire. */
+  lit?: Point;
   attackerId: string;
   defenderId: string;
   damage: number; // hp removed from defender (0-100 scale)
@@ -393,6 +410,10 @@ export interface GameState {
   crabTurns?: number;
   /** Tiles a crab's breath set on fire, with the ticks each has left to burn: one each time a unit moves or acts. */
   fires?: { x: number; y: number; turns: number }[];
+  /** Barracks tiles on fire (engine/blaze.ts). */
+  blaze?: Point[];
+  /** Shots fired from the fort's supply of powder (Scenario.powder). */
+  shotsFired?: number;
   /** Ground changed in the battle by engineers' work (engine/works.ts), in the order it was done. */
   works?: Work[];
 }

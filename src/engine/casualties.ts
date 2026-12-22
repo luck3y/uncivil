@@ -20,6 +20,7 @@ const MEN: Record<UnitType, number> = {
   ambulance: 0,
   ironclad: 200,
   gunboat: 150,
+  mortar: 250,
 };
 
 /** One side's losses in the real battle. A total can be a range, given as words. */
@@ -43,6 +44,11 @@ const WIKI = "From the battle's Wikipedia article.";
 
 /** The real battles, by scenario id. Figures from each battle's Wikipedia article, December 2026. */
 export const REAL: Record<string, RealBattle> = {
+  'fort-sumter-1861': {
+    strength: { union: side('85, and 43 workmen', 85), confederate: side('500 to 6,000 (estimated)', 6000) },
+    losses: { union: { total: 0, killed: 0, wounded: 0, missing: 0 }, confederate: { total: 0, killed: 0, wounded: 0, missing: 0 } },
+    note: 'Nobody was killed in the bombardment. Two Union soldiers died of an accident during the salute the next day. From the battle\'s Wikipedia article.',
+  },
   'bull-run-1861': {
     strength: { union: side('about 18,000 engaged', 18000), confederate: side('about 18,000 engaged', 18000) },
     losses: { union: { total: 2708, killed: 481, wounded: 1011, missing: 1216 }, confederate: { total: 1982, killed: 387, wounded: 1582, missing: 13 } },
@@ -312,6 +318,7 @@ export const HIT_SHARE = 0.35;
 
 /** The men a side has lost so far, killed, wounded and missing together. */
 export function menLost(state: GameState, s: Side): number {
+  if (state.scenario.bloodless) return 0;
   return Math.round(state.losses[s].men * scale(state.scenario, s) * HIT_SHARE);
 }
 

@@ -106,6 +106,13 @@ const LIVES: Record<string, [page: string, years: string]> = {
   hollins: ['George_N._Hollins', '1799–1878'],
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
+  // Fort Sumter
+  jgfoster: ['John_G._Foster', '1823–1874'],
+  njhall: ['Norman_J._Hall', '1837–1867'],
+  gvfox: ['Gustavus_Fox', '1821–1883'],
+  rsripley: ['Roswell_S._Ripley', '1823–1887'],
+  pryor: ['Roger_Atkinson_Pryor', '1828–1919'],
+  wigfall: ['Louis_Wigfall', '1816–1874'],
   // Bentonville
   carlin: ['William_Carlin', '1829–1903'],
   jdmorgan: ['James_D._Morgan', '1810–1896'],
@@ -351,8 +358,6 @@ const POLITICIANS: [id: string, name: string, side: Side, page: string, years: s
  * screen shows those. Once one is among the characters of a battle, that entry is shown instead.
  */
 const WAITING: [id: string, name: string, side: Side, page: string, years: string, about: string][] = [
-  ['anderson', 'Robert Anderson', 'union', 'Robert_Anderson_(Union_officer)', '1805–1871', 'Commanded Fort Sumter in April 1861, when the first shots of the war forced him to surrender it.'],
-  ['doubleday', 'Abner Doubleday', 'union', 'Abner_Doubleday', '1819–1893', 'Fired the first Union shot of the war, at Fort Sumter. Led the I Corps on the first day at Gettysburg after Reynolds was killed.'],
   ['ericsson', 'John Ericsson', 'union', 'John_Ericsson', '1803–1889', 'The Swedish-born inventor who designed the Monitor.'],
   ['mmcrocker', 'Marcellus M. Crocker', 'union', 'Marcellus_M._Crocker', '1830–1865', 'Led the Iowa Brigade at Corinth, and a division at Champion Hill. His men marched so fast that they were called "Crocker\'s Greyhounds". He was dying of consumption the whole time, and called it "my old bronchial difficulty".'],
   ['nbbuford', 'Napoleon B. Buford', 'union', 'Napoleon_Bonaparte_Buford', '1807–1883', 'Led a brigade at Corinth. The older half-brother of John Buford of Gettysburg, and named after the emperor, who was still in business at the time.'],

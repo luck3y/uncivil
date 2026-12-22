@@ -7,6 +7,7 @@ import { ATLANTA } from './atlanta';
 import { BRANDY_STATION } from './brandystation';
 import { CAMP } from './camp';
 import { BULL_RUN } from './bullrun';
+import { FORT_SUMTER } from './fortsumter';
 import { CEDAR_CREEK } from './cedarcreek';
 import { BENTONVILLE } from './bentonville';
 import { CHAMPION_HILL } from './championhill';
@@ -49,7 +50,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -58,11 +59,17 @@ export const battleById = (id: string): Scenario => findBattle(id) ?? BULL_RUN;
 
 /** The campaign's story before each battle, told from one side. */
 export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
+  [FORT_SUMTER.id]: {
+    union:
+      'Seven states have left the Union, and taken every fort in the South that they could reach. In Charleston Harbor there is one that they have not. Major Anderson has 85 soldiers in it, and enough food for three days. Lincoln has promised to send bread.',
+    confederate:
+      'There is a new nation, with a president, a congress and a flag. There is also another flag, in the middle of Charleston Harbor, where everybody can see it. General Beauregard has put guns on every side of it, and now the ships from the North are coming.',
+  },
   [BULL_RUN.id]: {
     union:
-      'Fort Sumter has fallen, and the North wants an answer. Newspapers shout "On to Richmond!" and ninety-day volunteers are about to go home. Ready or not, the army marches for Manassas Junction.',
+      'The guns at Charleston have settled one thing: it is war. Lincoln has called for 75,000 volunteers, and four more states have gone over to the other side. Newspapers shout "On to Richmond!" and ninety-day volunteers are about to go home. Ready or not, the army marches for Manassas Junction.',
     confederate:
-      'Fort Sumter is yours, and Virginia has joined the Confederacy. Now a Union army is marching on the railroad at Manassas Junction. Lose it, and the road to Richmond is open.',
+      'The guns at Charleston have settled one thing: it is war. Lincoln has called for 75,000 men, and Virginia has answered by joining the Confederacy. Now a Union army is marching on the railroad at Manassas Junction. Lose it, and the road to Richmond is open.',
   },
   [WILSONS_CREEK.id]: {
     union:

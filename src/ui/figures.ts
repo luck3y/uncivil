@@ -39,6 +39,8 @@ const POSES: Record<string, string> = {
   'confederate-ironclad': new URL('../assets/units/confederate-ironclad-poses.png', import.meta.url).href,
   'union-gunboat': new URL('../assets/units/union-gunboat-poses.png', import.meta.url).href,
   'confederate-gunboat': new URL('../assets/units/confederate-gunboat-poses.png', import.meta.url).href,
+  'union-mortar': new URL('../assets/units/union-mortar-poses.png', import.meta.url).href,
+  'confederate-mortar': new URL('../assets/units/confederate-mortar-poses.png', import.meta.url).href,
   'union-wagon': new URL('../assets/units/union-wagon-poses.png', import.meta.url).href,
   'confederate-wagon': new URL('../assets/units/confederate-wagon-poses.png', import.meta.url).href,
 };
@@ -259,6 +261,18 @@ function drawBoat(g: Phaser.GameObjects.Graphics, pal: Palette, iron: boolean) {
   g.fillStyle(pal.coat, 1).fillRect(-17, -4, 5, 3); // the flag astern
 }
 
+/** A mortar: a short fat barrel pointing up steeply from a flat wooden bed, with a gunner behind it. */
+function drawMortar(g: Phaser.GameObjects.Graphics, pal: Palette) {
+  soldier(g, -12, 15, 0.78, pal, false, 'rammer');
+  g.fillStyle(WOOD_DARK, 1).fillRect(-6, 9, 24, 6);
+  g.fillStyle(WOOD, 1).fillRect(-6, 9, 24, 3);
+  g.fillStyle(WOOD, 1).fillPoints(pts(-1, 9, 13, 9, 9, 2, 3, 2), true);
+  g.fillStyle(0x34383e, 1).fillPoints(pts(-1, 4, 7, 9, 17, -7, 7, -13), true);
+  g.fillStyle(0x565c64, 1).fillPoints(pts(-1, 4, 2, 6, 11, -10.5, 7, -13), true); // highlight
+  g.fillStyle(0x34383e, 1).fillPoints(pts(5.5, -11, 16.5, -4.5, 19, -8.5, 8, -15), true); // the muzzle's rim
+  g.fillStyle(BLACK, 1).fillPoints(pts(9, -13.5, 17.5, -8.5, 18.3, -9.8, 9.8, -14.8), true);
+}
+
 function drawArtillery(g: Phaser.GameObjects.Graphics, pal: Palette) {
   // gunner behind the piece
   soldier(g, -13, 15, 0.72, pal, false, 'rammer');
@@ -347,6 +361,7 @@ export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, 
   else if (type === 'infantry' || type === 'sharpshooter' || type === 'engineer' || type === 'signal') drawInfantry(g, pal);
   else if (type === 'cavalry') drawCavalry(g, pal);
   else if (type === 'ironclad' || type === 'gunboat') drawBoat(g, pal, type === 'ironclad');
+  else if (type === 'mortar') drawMortar(g, pal);
   else drawArtillery(g, pal);
   const k = type === 'cavalry' ? 0.81 : 1.03;
   g.setScale(side === 'union' ? -k : k, k).setY(-1);

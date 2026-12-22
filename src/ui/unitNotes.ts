@@ -50,6 +50,16 @@ export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
       'It cannot fire at whoever is right beside it.',
     ],
   },
+  mortar: {
+    group: 'Field arms',
+    also: 'Siege guns, for forts and trenches.',
+    tips: [
+      'Use it on whoever is behind walls or earthworks: they are hardly safer there than in a field.',
+      'Leave it where it is. It moves 2 tiles a turn, and cannot fire if it does.',
+      'A hill does nothing for it, so give the hill to the field guns.',
+      'Anyone within 2 tiles of it is safe from it, and it is not safe from them.',
+    ],
+  },
   sharpshooter: {
     group: 'Field arms',
     tips: [

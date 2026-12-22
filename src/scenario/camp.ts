@@ -11,7 +11,7 @@
 //
 // Main sources: the National Park Service and Wikipedia articles on the Army of
 // the Potomac in 1861, Berdan's Sharpshooters, the horse artillery brigade, the
-// 50th New York Engineers, Albert Myer's Signal Corps and the Potomac Flotilla.
+// 50th New York Engineers, the 4th Connecticut (heavy artillery from January 1862), Albert Myer's Signal Corps and the Potomac Flotilla.
 //
 // Map legend:  .=fields  ==road  f=woods  h=hill  ~=creek  w=the Potomac  F=ford  B=bridge  o=farmhouse  t=village  *=objective
 
@@ -31,6 +31,7 @@ const SIGNAL = 'u_myer';
 const FLOTILLA = 'u_flotilla';
 const AMBULANCE = 'u_ambulance';
 const IRONCLAD = 'u_ironclad';
+const MORTAR = 'u_mortar';
 const PICKETS = 'c_pickets';
 const GUARD = 'c_guard';
 const SECOND = 'c_second';
@@ -91,11 +92,12 @@ export const CAMP: Scenario = {
     { id: ENGINEERS, side: 'union', type: 'engineer', name: '50th New York Engineers', leader: 'Col. Charles B. Stuart', x: 4, y: 9 },
     { id: SIGNAL, side: 'union', type: 'signal', name: 'Signal Camp of Instruction', leader: 'Maj. Albert J. Myer', x: 9, y: 4 },
     { id: AMBULANCE, side: 'union', type: 'ambulance', name: 'Ambulances', leader: 'Surg. Charles S. Tripler', x: 8, y: 8 },
+    { id: MORTAR, side: 'union', type: 'mortar', name: '4th Connecticut, with a Mortar', leader: 'Col. Robert O. Tyler', x: 12, y: 3 },
     { id: FLOTILLA, side: 'union', type: 'gunboat', name: 'Potomac Flotilla', leader: 'Cmdr. Thomas Craven', x: 21, y: 14 },
     { id: IRONCLAD, side: 'union', type: 'ironclad', name: 'Barge Marked "Ironclad"', leader: 'On loan from next year', x: 21, y: 11 },
     { id: GUARD, side: 'confederate', type: 'infantry', name: 'Opposing Force: Village Guard', leader: 'Playing the enemy for the day', x: 12, y: 7, hp: 40 },
     { id: SECOND, side: 'confederate', type: 'infantry', name: 'Opposing Force: Second Line', leader: 'Playing the enemy for the day', x: 14, y: 8, hp: 70 },
-    { id: BATTERY, side: 'confederate', type: 'artillery', name: 'Opposing Force: Hill Battery', leader: 'Playing the enemy for the day', x: 16, y: 3, hp: 60 },
+    { id: BATTERY, side: 'confederate', type: 'artillery', name: 'Opposing Force: Hill Battery', leader: 'Playing the enemy for the day', x: 16, y: 3, hp: 90 },
     { id: RAIDERS, side: 'confederate', type: 'cavalry', name: 'Opposing Force: Raiders', leader: 'Playing the enemy for the day', x: 13, y: 12, hp: 40 },
     { id: PICKETS, side: 'confederate', type: 'infantry', name: 'Opposing Force: River Pickets', leader: 'Playing the enemy for the day', x: 18, y: 9, hp: 75 },
   ],
@@ -269,6 +271,15 @@ export const CAMP: Scenario = {
         task: { unit: BERDAN, to: { x: 15, y: 4 }, target: BATTERY },
       },
       {
+        title: 'Mortar: over the top',
+        lines: [
+          { speaker: 'narrator', text: 'The hill still protects that battery from the front. A mortar does not care: it throws a heavy shell high in the air, and lets it fall. Cover counts for 2 stars less against it.' },
+          { speaker: 'narrator', text: 'It reaches 3 to 5 tiles, from high ground or low. But it moves only 2 tiles a turn, cannot move and fire in the same turn, and is helpless against anyone who gets close.' },
+        ],
+        hint: 'Click the 4th Connecticut, then click it again to stay put. Choose Attack, then click the Hill Battery.',
+        task: { unit: MORTAR, to: { x: 12, y: 3 }, target: BATTERY },
+      },
+      {
         title: 'Artillery: fire, with a signal',
         lines: [
           { speaker: 'myer', text: 'My flagmen can see the village, Captain. Fire when you like.', to: 'griffin' },
@@ -400,7 +411,7 @@ export const CAMP: Scenario = {
       { speaker: 'narrator', text: "On November 20, 1861, McClellan reviewed about 65,000 men here, the largest review America had seen. That same week Julia Ward Howe watched a review near Washington, and wrote the words of the Battle Hymn of the Republic." },
       { speaker: 'mcclellan', text: 'The army is ready to learn the rest in battle.' },
       { speaker: 'narrator', text: 'You have the basics. From the main menu, a Campaign leads one side through the whole war, battle by battle. Select battle lets you fight any battle from either side, against the computer or a friend on the same screen, or watch the computer play.' },
-      { speaker: 'narrator', text: 'Options holds the advanced rules, such as zones of control, flanking, Annihilation (a fight to the finish) and the campaign rules. Historical mode shows where each unit really went. Start with Bull Run.' },
+      { speaker: 'narrator', text: 'Options holds the advanced rules, such as zones of control, flanking, Annihilation (a fight to the finish) and the campaign rules. Historical mode shows where each unit really went. Start with Fort Sumter.' },
     ],
     confederate: [],
   },
