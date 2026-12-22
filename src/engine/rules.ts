@@ -76,6 +76,7 @@ export function createGame(scenario: Scenario, seed = Date.now(), extra: UnitSpe
     firedEvents: new Set(),
     escaped: [],
     losses: noLosses(),
+    dealt: {},
     result: null,
     rngState: seed >>> 0 || 1,
     nextUnitSerial: 1,
@@ -475,14 +476,14 @@ export function attack(state: GameState, attacker: Unit, defender: Unit, outrigh
   const before = defender.hp;
   const damage = outright ? defender.hp : Math.min(defender.hp, computeDamage(state, attacker, attacker.hp, defender, defender.hp, luck));
   defender.hp -= damage;
-  attacker.dealt = (attacker.dealt ?? 0) + damage;
+  state.dealt[attacker.id] = (state.dealt[attacker.id] ?? 0) + damage;
   recordLoss(state, defender.side, defender.type, damage, defender.hp <= 0);
   let counter = 0;
   if (defender.hp > 0 && canCounter(state, attacker, attacker, defender)) {
     const cluck = Math.floor(rand(state) * 10);
     counter = Math.min(attacker.hp, computeDamage(state, defender, returnFireHp(before, defender.hp), attacker, attacker.hp, cluck));
     attacker.hp -= counter;
-    defender.dealt = (defender.dealt ?? 0) + counter;
+    state.dealt[defender.id] = (state.dealt[defender.id] ?? 0) + counter;
     recordLoss(state, attacker.side, attacker.type, counter, attacker.hp <= 0);
   }
   const result: AttackResult = {

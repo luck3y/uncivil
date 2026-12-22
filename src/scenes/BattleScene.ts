@@ -105,7 +105,7 @@ export interface SavedBattle {
   annihilation: boolean;
   /** A list of rules, or true for "zones of control and flanking" in older saves. */
   advanced?: AdvancedRule[] | boolean;
-  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crabs' | 'crabSerial' | 'crabbed' | 'crabTurns' | 'fires' | 'works'> & { crab?: Crab | null } & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses'] };
+  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crabs' | 'crabSerial' | 'crabbed' | 'crabTurns' | 'fires' | 'works'> & { crab?: Crab | null } & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses']; dealt?: GameState['dealt'] };
   notesSeen: string[];
 }
 
@@ -514,7 +514,7 @@ export class BattleScene extends Phaser.Scene {
         campaign: this.campaign,
         annihilation: this.annihilation,
         advanced: this.advanced,
-        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: (s.crabs ?? []).map((c) => ({ ...c })), crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, fires: (s.fires ?? []).map((f) => ({ ...f })), works: (s.works ?? []).map((w) => ({ ...w })), firedEvents: [...s.firedEvents], escaped: [...s.escaped], losses: structuredClone(s.losses) },
+        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: (s.crabs ?? []).map((c) => ({ ...c })), crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, fires: (s.fires ?? []).map((f) => ({ ...f })), works: (s.works ?? []).map((w) => ({ ...w })), firedEvents: [...s.firedEvents], escaped: [...s.escaped], losses: structuredClone(s.losses), dealt: { ...s.dealt } },
         notesSeen: [...this.notesSeen],
       }),
     );
@@ -542,6 +542,8 @@ export class BattleScene extends Phaser.Scene {
       escaped: [...(s.escaped ?? [])],
       // saves from before casualties were counted start from none
       losses: s.losses ? structuredClone(s.losses) : noLosses(),
+      // older saves kept this on the units still standing
+      dealt: s.dealt ? { ...s.dealt } : Object.fromEntries(s.units.map((u) => [u.id, (u as { dealt?: number }).dealt ?? 0])),
     });
     // the ground the engineers changed
     restoreWorks(this.state, s.works);

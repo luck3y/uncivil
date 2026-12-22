@@ -159,12 +159,12 @@ function updateVeterans(c: Campaign, state: GameState): VeteranNews[] {
   const dealt = new Map<string, number>();
   for (const u of state.units) {
     const k = lineageOf(u);
-    if (k) dealt.set(k, (dealt.get(k) ?? 0) + (u.dealt ?? 0));
+    if (k) dealt.set(k, (dealt.get(k) ?? 0) + (state.dealt[u.id] ?? 0));
   }
   const away = state.scenario.units.concat(state.scenario.reinforcements.flatMap((r) => r.units)).filter((u) => state.escaped.includes(u.id));
   for (const u of away) {
     const k = lineageOf({ side: u.side, name: u.name, type: u.type });
-    if (k && !dealt.has(k)) dealt.set(k, 0);
+    if (k) dealt.set(k, (dealt.get(k) ?? 0) + (state.dealt[u.id] ?? 0));
   }
   for (const k of lineagesIn(state.scenario, state.turn)) {
     if (!RECURRING.has(k)) continue;
@@ -206,7 +206,7 @@ function updateCareers(c: Campaign, state: GameState): CareerNews[] {
     const now = state.units.find((u) => u.id === spec.id);
     const end = now ? now.hp : state.escaped.includes(spec.id) ? (spec.hp ?? 100) : 0;
     const t = tally.get(ch.id) ?? { ch, net: 0 };
-    t.net += (now?.dealt ?? 0) - ((spec.hp ?? 100) - end);
+    t.net += (state.dealt[spec.id] ?? 0) - ((spec.hp ?? 100) - end);
     tally.set(ch.id, t);
   }
   const news: CareerNews[] = [];

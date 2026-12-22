@@ -86,6 +86,7 @@ function battleOk(b: unknown): b is SavedBattle {
     Array.isArray(s.objectives) && s.objectives.length === sc.objectives.length && s.objectives.every(objOk) &&
     isInt(s.turn) && s.turn >= 1 && isSide(s.active) && isObj(s.fielded) && typeof s.fielded.union === 'number' && typeof s.fielded.confederate === 'number' &&
     typeof s.rngState === 'number' && isInt(s.nextUnitSerial) && isStrings(s.log) && isStrings(s.firedEvents) && isStrings(b.notesSeen ?? []) &&
+    (s.dealt === undefined || (isObj(s.dealt) && Object.values(s.dealt).every((n) => typeof n === 'number'))) &&
     (s.works === undefined || (Array.isArray(s.works) && s.works.every(workOk)))
   );
 }

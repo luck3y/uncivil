@@ -23,7 +23,6 @@ they come up.
 - [ ] **Reward texts** (`edge` in each scenario) name the battle before by date ("Your win at Antietam…"). With *Choose your next battle*, a reward only arrives once that battle has been fought. Consider rewarding the battle fought last in the same theater, with texts to match.
 - [ ] **Story texts** (`CAMPAIGN_STORY`) assume date order; some may read oddly when the theaters are played out of step.
 - [ ] **Fight it again** replays an old battle and updates veterans and careers again, so they can be farmed. Decide whether a replay should count for them.
-- [ ] **Generals' careers:** units that are destroyed lose what they dealt before dying, so their commander's record looks worse than it was. Keep a per-unit tally that survives the unit.
 - [ ] **Losses carry over** often hits its 60% floor in computer-vs-computer campaigns (the battles are bloody). Tune `WEAR` and `MIN_READY` after some real play.
 - [ ] **Campaign screen text** shrinks to 14px when every campaign rule has something to say. Give the story more room, or move the notes to a panel of their own.
 - [ ] Balance the battles with the campaign rules on: veterans and promotions make the winning side stronger over time.

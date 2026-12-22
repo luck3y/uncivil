@@ -67,8 +67,6 @@ export interface Unit {
   haltedAt?: Point;
   /** A player's marching orders: where the unit marches on to by itself at the end of its side's turns (march.ts). */
   march?: Point;
-  /** Strength (0-100) it has taken off the enemy this battle, by its own attacks and its return fire. */
-  dealt?: number;
   /** Ticks it has left on fire, from a crab's fire breath: one each time another unit moves or acts. */
   burning?: number;
 }
@@ -330,6 +328,11 @@ export interface GameState {
   nextUnitSerial: number;
   /** What each side has lost so far (see engine/casualties). */
   losses: Record<Side, { hp: number; men: number; units: number }>;
+  /**
+   * Strength (0-100) each unit has taken off the enemy, by its own attacks and its return fire, by unit id. Kept
+   * here and not on the unit, so that what a unit did still counts once it is destroyed or has left the map.
+   */
+  dealt: Record<string, number>;
   /** Ids of units that have left the map by its way off (Scenario.exit). */
   escaped: string[];
   /** The side the computer plays against a human, for the difficulty setting; unset when there is no such side. */
