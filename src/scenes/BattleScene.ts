@@ -2623,11 +2623,23 @@ export class BattleScene extends Phaser.Scene {
       const heading = tutorial ? `Tutorial: ${this.state.scenario.title}` : `Orders: ${SIDE_COLORS[side].name} Army`;
       layer.add(plaque(this, GAME_W / 2, y, heading, side === 'union' ? 'blue' : 'red', { size: 28, centred: true }));
       const text = this.state.scenario.briefing[side].map((l) => `•  ${l}`).join('\n\n');
-      const orders = this.add.text(x + 34, y + 50, text, { ...lettering(20), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 68);
-      for (const size of [24, 23, 22, 21, 20, 19, 18]) if (orders.setFontSize(size).height <= h - 182) break;
-      layer.add(orders);
       const other = otherSide(side);
       const vs = this.controllers[other] === 'ai' && !tutorial ? 'The computer commands the ' + SIDE_COLORS[other].name + ' army.' : '';
+      const top = y + 50;
+      const room = vs ? h - 182 : h - 158; // down to the line above the button, or the button itself
+      const orders = this.add.text(x + 34, top, text, { ...lettering(20), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 68);
+      for (const size of [24, 23, 22, 21, 20, 19, 18]) if (orders.setFontSize(size).height <= room) break;
+      layer.add(orders);
+      if (orders.height > room) {
+        // still too long: it scrolls, a line at a time
+        orders.setFontSize(20).setWordWrapWidth(w - 112);
+        const lines = orders.getWrappedText().length;
+        const step = orders.height / lines;
+        const visible = Math.floor(room / step);
+        const scrollTo = (row: number) => orders.setY(top - row * step).setCrop(0, row * step, orders.width, visible * step);
+        scrollTo(0);
+        layer.add(makeScrollbar(this, x + w - 62, top, room, { total: lines, visible, onScroll: scrollTo }));
+      }
       layer.add(this.add.text(x + 34, y + h - 122, vs, { ...lettering(14), color: '#6b5d42' }));
       layer.add(
         // clear of the frame below it
