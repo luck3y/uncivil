@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_MISSILE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_DAMAGE, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
-import { crabAnims, crabDenials, crabNoShow, CRAB_DENIAL_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
+import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, crabDenials, crabNoShow, CRAB_DENIAL_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
 import { nextAIAction } from '../engine/ai';
 import { historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
 import { TERRAIN, UNIT_STATS } from '../engine/data';
@@ -744,6 +744,7 @@ export class BattleScene extends Phaser.Scene {
       this.lessonG?.clear();
     }
     await this.runMarches();
+    if (this.ended()) return;
     if (this.state.result) return this.gameOver();
     await this.dismissCrabs();
     if (crabAlive(this.state)) await this.crabActs();
@@ -760,6 +761,7 @@ export class BattleScene extends Phaser.Scene {
     this.refreshPanel();
     const scripted = new Set<string>();
     for (;;) {
+      if (this.ended()) return; // the crabs have won
       if (this.state.result) return this.gameOver();
       if (this.crabsDismissed) {
         await this.dismissCrabs(); // Despawn crab was pressed while the computer moved
@@ -777,6 +779,7 @@ export class BattleScene extends Phaser.Scene {
       if (!action) break;
       await this.playNote(action.unitId);
       await this.execute(action, true);
+      if (this.ended()) return;
       await this.wait(AI_PAUSE);
     }
     await this.wait(300);
@@ -855,6 +858,8 @@ export class BattleScene extends Phaser.Scene {
     this.refreshPanel();
     await this.playEvents(outcome.events);
     if (this.state.result) await this.gameOver();
+    // the last unit fell to a crab's counter or to the flames: the crabs win now, not at the end of the turn
+    else if (this.crabTriumphs()) await this.crabVictory();
   }
 
   private async gameOver() {
@@ -1274,9 +1279,9 @@ export class BattleScene extends Phaser.Scene {
     this.overlay.clear();
     const lesson = !!this.lesson; // not a strike that killed the crab, which brings the lesson back where it was
     void this.execute(action, false).then(async () => {
-      if (this.state.result) return;
+      if (this.state.result || this.ended()) return;
       if (lesson && this.lesson) await this.nextLesson();
-      if (this.state.result) return;
+      if (this.state.result || this.ended()) return;
       this.mode = 'idle';
       this.drawOverlay();
       this.refreshPanel();
@@ -1420,6 +1425,7 @@ export class BattleScene extends Phaser.Scene {
       }
       if (stop.x === goal.x && stop.y === goal.y) u.march = undefined;
       await this.execute({ unitId: u.id, to: stop, then: 'wait' }, true);
+      if (this.ended()) return;
       if (u.march && enemyNear(this.state, u, u)) halt('the enemy is in sight');
       await this.wait(AI_PAUSE);
     }
@@ -2148,13 +2154,13 @@ export class BattleScene extends Phaser.Scene {
   private crabQuips = new Set<string>();
 
   /** Now and then, while there are crabs, a commander of `side` on the field says something about them. */
-  private async commanderQuip(side: Side, chance = 1) {
-    if (!crabAlive(this.state) || Math.random() >= chance) return;
+  private async commanderQuip(side: Side, chance = 1, lines = COMMANDER_CRAB_LINES, withCrabs = true) {
+    if ((withCrabs && !crabAlive(this.state)) || Math.random() >= chance) return;
     const who = [...new Map(this.state.units.filter((u) => u.side === side).map((u) => commanderOf(this.state, u)).filter((c): c is Character => !!c).map((c) => [c.id, c])).values()];
     if (!who.length) return;
-    const fresh = COMMANDER_CRAB_LINES.filter((l) => !this.crabQuips.has(l));
-    if (!fresh.length) this.crabQuips.clear();
-    const text = pick(fresh.length ? fresh : COMMANDER_CRAB_LINES);
+    const fresh = lines.filter((l) => !this.crabQuips.has(l));
+    if (!fresh.length) for (const l of lines) this.crabQuips.delete(l);
+    const text = pick(fresh.length ? fresh : lines);
     this.crabQuips.add(text);
     await this.playStory([{ speaker: who[Math.floor(Math.random() * who.length)].id, text, to: '', crab: true }]);
   }
@@ -2568,8 +2574,14 @@ export class BattleScene extends Phaser.Scene {
       await this.commanderQuip(this.controllers[this.state.active] === 'human' || this.playMode === 'watch' ? this.state.active : otherSide(this.state.active));
     }
     this.speakingCrab = null;
-    this.mode = was === 'busy' ? 'busy' : 'idle';
+    // only if nothing else has taken over meanwhile, such as the end of the battle
+    if (!this.ended()) this.mode = was === 'busy' ? 'busy' : 'idle';
     this.drawOverlay();
+  }
+
+  /** Whether the battle is over, asked after an await: its end may have come meanwhile. */
+  private ended(): boolean {
+    return this.mode === 'over';
   }
 
   /** The crab whose line is being shown, so that the speech box keeps clear of it. */
@@ -2645,6 +2657,12 @@ export class BattleScene extends Phaser.Scene {
     const left = liveCrabs(this.state).length;
     const what = despawned ? ['The crab goes home. The war goes on.', `A crab goes home. ${left} to go.`] : ['The crab is dead! The war goes on.', `A crab is dead! ${left} to go.`];
     this.popText(centerX(mid.x) - 150, centerY(mid.y) - 60, last ? what[0] : what[1], '#ffd84a');
+    if (despawned) {
+      // the commanders have their say: about the one that left, or, with the last gone, about going back to war
+      const first: Side = this.controllers[this.state.active] === 'human' || this.playMode === 'watch' ? this.state.active : otherSide(this.state.active);
+      if (!last) await this.commanderQuip(first, 1, COMMANDER_CRAB_GONE);
+      else for (const side of [first, otherSide(first)]) await this.commanderQuip(side, 1, COMMANDER_BACK_TO_WAR, false);
+    }
     this.refreshPanel();
     this.drawOverlay();
     if (!last) return;

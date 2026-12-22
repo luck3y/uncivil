@@ -131,6 +131,34 @@ const CRAB_JOKES: [string, string][] = [
 ];
 
 /** What the commanders say about the crabs, and only while there are crabs. */
+/** A commander, when a crab sinks back into the ground (Despawn crab) and others are still up. */
+export const COMMANDER_CRAB_GONE = [
+  'One of them just... went back in. Nobody touch that hole.',
+  'It left! Did we win? We did not win. There are more of them.',
+  'Mark that spot on the map, Major. "Here be crabs." Then mark it again, larger.',
+  'It sank like a stone. A stone with claws. Keep your eyes on the others.',
+  'One fewer crab. I never thought I would write that in a dispatch.',
+  'It has gone home, I expect. Its friends have not. Steady.',
+  'Cheer if you like, boys, but cheer quietly. The rest are listening.',
+  'If they can leave whenever they please, I should like to know why the others have not.',
+];
+
+/** A commander, when the last crab sinks back into the ground and the two armies have only each other again. */
+export const COMMANDER_BACK_TO_WAR = [
+  'The crabs are gone. Well. Where were we? Ah yes. Fix bayonets.',
+  'Gentlemen, the crustacean emergency is over. Resume hating each other at once.',
+  'Strange. For a moment there I almost liked the fellows across the field. It has passed.',
+  'Tell the men the truce is off. Tell them gently; some of them made friends.',
+  'Back to the war, then. At least the enemy has the decency to have only two arms.',
+  'Not one word about the crab in the official report. We were fighting the enemy all along.',
+  'Return the borrowed ammunition to the other side. Then shoot it at them.',
+  'I owe one of their fellows a canteen for the help with the crab. I will pay him in lead.',
+  'Order the band to play something martial. And nobody whistle sea shanties.',
+  'Regiments, about face! The enemy is back where it belongs: over there.',
+  'Somebody fill in the crab hole before the Inspector General sees it.',
+  'Very well. Same war as before, but now everyone smells of the sea.',
+];
+
 export const COMMANDER_CRAB_LINES = [
   'Nobody at West Point covered this.',
   'Gentlemen, I have consulted the manual. There is no drill for "crab."',
