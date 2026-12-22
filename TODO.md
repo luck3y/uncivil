@@ -32,6 +32,10 @@ they come up.
 
 - [ ] It reads close objective races near a coin toss (Shiloh, Gaines' Mill, Antietam): their computer-vs-computer games look alike on the board whoever wins. A measure of who wins the race for the objectives was tried and read worse (see the commit "Eval fit reports how well the bar reads each battle"). Something that looks ahead a turn or two may do better.
 
+## Players
+
+- [ ] **GoatCounter** (revisit before starting): count what is played as well as visits, which Cloudflare Web Analytics already does (`index.html`). Which battles are started and finished, by side, difficulty and result, and how many finish the tutorial. No cookies, and free for small projects; needs an account from Ken. Count on the real site only, never the balance tests, and say so in the README. The results would also show how fair the battles are for people, where so far only computer-vs-computer games tell.
+
 ## Testing
 
 - [ ] A headless browser for full-size captures and scripted checks, driving the game through the dev server's `window.__game`.
