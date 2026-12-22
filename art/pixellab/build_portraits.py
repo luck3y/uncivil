@@ -167,6 +167,23 @@ for y in range(46, CELL):
             fourteenth.putpixel((x, 2 * CELL + y), (new >> 16, new >> 8 & 255, new & 255, a))
 save(fourteenth, 14)
 
+# Memphis's four came at 128x128: frame each like the others, 98x126, with its head in the middle
+memphis = load(15)
+framed = Image.new('RGBA', (4 * 98, 126))
+for i, middle in enumerate((60, 60, 58, 62)):
+    x, y = i % 2 * 128, i // 2 * 128
+    framed.paste(memphis.crop((x + middle - 49, y + 2, x + middle + 49, y + 128)), (i * 98, 0))
+save(framed, 15)
+
+# The Crater's people came larger, 64x77, and the second row twice. The game uses the first of the two: Dorsey has his
+# stripes there, and Weisiger's hat is all in the picture. Each stands on the bottom of a 62x80 cell.
+crater = load(16)
+tall = Image.new('RGBA', (4 * 62, 160))
+for row, bottom in enumerate((85, 171)):
+    for col in range(4):
+        tall.paste(crater.crop((col * CELL + 1, bottom - 80, col * CELL + 63, bottom)), (col * 62, row * 80))
+save(tall, 16)
+
 # Kirk came as 16 versions of himself: the eighth has the raised eyebrow and the half smile
 kirk = Image.open(HERE / 'portrait-kirk-sheet.png').convert('RGBA').crop((3 * CELL, CELL, 4 * CELL, 2 * CELL))
 save(kirk, 'kirk')

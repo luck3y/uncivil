@@ -1,0 +1,17 @@
+Portraits 16: the Battle of the Crater
+======================================
+
+Made with PixelLab by Ken. The prompts are in portraits-16-prompts.md. The looks were not checked against photographs.
+Column,row, counted from 1 at the top left. 256x256 pixels, transparent background. Each portrait is 64 wide and about 77
+tall: the rows end at y 85, 171 and 256.
+
+  1,1  Henry Pleasants (id: pleasants)
+  2,1  Harry Reese (id: reese)
+  3,1  James H. Ledlie (id: ledlie)
+  4,1  Edward Ferrero (id: ferrero)
+  1,2  Henry G. Thomas (id: hgthomas)
+  2,2  Decatur Dorsey (id: dorsey)
+  3,2  Stephen Elliott Jr., Confederate (id: selliott)
+  4,2  David A. Weisiger, Confederate (id: weisiger)
+
+The third row is the second one again, in another version. The game uses the second.

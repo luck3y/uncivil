@@ -1,0 +1,10 @@
+Portraits 15: the commanders at Memphis
+=======================================
+
+Made with PixelLab by Ken. The prompts are in portraits-15-prompts.md. The looks were not checked against photographs.
+Column,row, counted from 1 at the top left. Each cell is 128x128 pixels, twice the usual size, transparent background.
+
+  1,1  Charles H. Davis (id: chdavis)
+  2,1  Alfred W. Ellet (id: awellet)
+  1,2  James E. Montgomery, Confederate (id: jemontgomery)
+  2,2  M. Jeff Thompson, Confederate (id: mjthompson)

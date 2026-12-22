@@ -214,7 +214,8 @@ const LOOKS: Record<string, Look> = {
 };
 // Everyone's pixel art portraits, in the order of each sheet, four to a row. A commander who is new, or whose
 // sheet does not load, is drawn from LOOKS.
-const SHEETS: { key: string; url: string; who: string[] }[] = [
+/** `cell`: the size of the cells in a sheet of larger portraits, each already cut to the shape of the card. */
+const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: number } }[] = [
   {
     key: 'portraits-1',
     url: new URL('../assets/portraits/portraits-1.png', import.meta.url).href,
@@ -359,6 +360,21 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
   },
   // forgotten at first, so he has a sheet to himself, as he would expect
   { key: 'portraits-kirk', url: new URL('../assets/portraits/portraits-kirk.png', import.meta.url).href, who: ['kirk'] },
+  {
+    key: 'portraits-15',
+    url: new URL('../assets/portraits/portraits-15.png', import.meta.url).href,
+    cell: { w: 98, h: 126 },
+    who: ['chdavis', 'awellet', 'jemontgomery', 'mjthompson'],
+  },
+  {
+    key: 'portraits-16',
+    url: new URL('../assets/portraits/portraits-16.png', import.meta.url).href,
+    cell: { w: 62, h: 80 },
+    who: [
+      'pleasants', 'reese', 'ledlie', 'ferrero',
+      'hgthomas', 'dorsey', 'selliott', 'weisiger',
+    ],
+  },
   // these two are only in the gallery so far
   {
     key: 'portraits-politicians',
@@ -475,19 +491,23 @@ function pixelPortrait(scene: Phaser.Scene, id: string): Phaser.GameObjects.Imag
   const sheet = SHEETS.find((s) => s.who.includes(id));
   if (!sheet || !scene.textures.exists(sheet.key)) return null;
   const key = `portrait-${id}`;
+  const cell = sheet.cell ?? { w: CELL, h: CELL };
+  const crop = sheet.cell ? { x: 0, y: 0, ...sheet.cell } : CROP;
+  // enlarged by whole pixels, to at least the size it is shown at, so that it stays sharp
+  const zoom = Math.ceil((CROP.w * 2) / crop.w) * (sheet.cell ? 2 : 1);
   if (!scene.textures.exists(key)) {
     const canvas = document.createElement('canvas');
-    canvas.width = CROP.w * 2;
-    canvas.height = CROP.h * 2;
+    canvas.width = crop.w * zoom;
+    canvas.height = crop.h * zoom;
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
     ctx.imageSmoothingEnabled = false;
     const i = sheet.who.indexOf(id);
     const image = scene.textures.get(sheet.key).getSourceImage() as HTMLImageElement;
-    ctx.drawImage(image, (i % 4) * CELL + CROP.x, Math.floor(i / 4) * CELL + CROP.y, CROP.w, CROP.h, 0, 0, canvas.width, canvas.height);
+    ctx.drawImage(image, (i % 4) * cell.w + crop.x, Math.floor(i / 4) * cell.h + crop.y, crop.w, crop.h, 0, 0, canvas.width, canvas.height);
     scene.textures.addCanvas(key, canvas);
   }
-  return scene.add.image(-CROP.w, -CROP.h, key).setOrigin(0);
+  return scene.add.image(-CROP.w, -CROP.h, key).setOrigin(0).setDisplaySize(CROP.w * 2, CROP.h * 2);
 }
 
 const DEFAULT_LOOK: Look = { hair: BROWN, style: 'short', moustache: 'thick' };

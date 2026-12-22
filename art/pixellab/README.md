@@ -121,6 +121,9 @@ Cox, Dodge, Leggett, Starkweather; A. J. Smith, Hazen, Baldy Smith, Stanley; Hok
 Daniel Tyler, Webster, W. H. L. Wallace; Wilder, Wood, Prentiss, Wadsworth; Pearce, Ruggles, Weightman, Pegram. 
 `portraits-14-sheet.png` has the last two officers, Jefferson C. Davis and Seymour, and 14 characters of Star Trek in Union blue, who are only in the Gallery.
 `portrait-kirk-sheet.png` has their captain, made later, 16 times over; the game uses the eighth. `portrait-kirk-young-sheet.png` and `portrait-kirk-large.png` are earlier tries.
+`portraits-15-sheet.png` has the four commanders at Memphis at 128x128, from [portraits-15-prompts.md](portraits-15-prompts.md): Davis, Ellet; Montgomery, Thompson.
+`portraits-16-sheet.png` has the people of the Crater, from [portraits-16-prompts.md](portraits-16-prompts.md): Pleasants, Reese, Ledlie, Ferrero; Henry Thomas, Dorsey,
+Stephen Elliott, Weisiger; and the second row once more in another version, not used. They are 64x77, larger than the others.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the
