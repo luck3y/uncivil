@@ -245,7 +245,7 @@ export class CampaignScene extends Phaser.Scene {
     const mapBox = { x: 30, y: 70, w: MAP_W + 28, h: MAP_H + 70 };
     panel(this, mapBox.x, mapBox.y, mapBox.w, mapBox.h);
     const latest = c.order.at(-1);
-    const markers: MapMarker[] = BATTLES.map((b, i) => {
+    const markers: MapMarker[] = BATTLES.map((b) => {
       const winner = c.results[b.id]?.winner;
       const state: MarkerState = winner ?? (b === next ? 'next' : open.includes(b) ? 'open' : 'closed');
       const note = winner ? historyNote(b.id, winner) : '';
@@ -271,7 +271,7 @@ export class CampaignScene extends Phaser.Scene {
             }
           : undefined;
       const last = b.id === latest;
-      return { id: b.id, label: `${i + 1}. ${b.title}, ${b.date}\n${last ? 'Just fought. ' : ''}${status}`, last, state, theater: theaterOf(b), onClick };
+      return { id: b.id, label: `${b.title}, ${b.date}\n${last ? 'Just fought. ' : ''}${status}`, last, state, theater: theaterOf(b), onClick };
     });
     // the way from battle to battle in each theater, in the order they were fought
     const routes = (['East', 'West'] as const).map((t) => c.order.filter((id) => theaterOf(BATTLES.find((b) => b.id === id)!) === t));
