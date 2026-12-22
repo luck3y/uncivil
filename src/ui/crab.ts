@@ -478,6 +478,23 @@ export const CRAB_LINES = [
   'I am not a lobster. Lobsters are long and stupid and beloved. I am short and clever and nobody brings me flowers.',
   'You call that a bayonet charge? You did not even introduce yourselves. Rude. Very rude.',
   'Your sketch artist gave me eight legs. I have TEN. I will be speaking to his family.',
+  // memes and famous sketches, bent to the crab (the cowbell one is Ken's). Creatures really do keep evolving into crabs
+  'I have a fever, soldiers. And the only cure is MORE CRAB.',
+  'You, with the drum. Really explore the space. Explore it sideways.',
+  'All your brigade are belong to crab.',
+  'It is over, General. I have the LOW ground.',
+  'Look at me. LOOK at me. I am the general now.',
+  'One does not simply walk past the crab.',
+  'Nobody expects the giant crab! My chief weapon is the claw. My TWO chief weapons.',
+  'A leg? Take it. It is but a scratch. I have nine more.',
+  'You were an adventurer once, soldier. Then you took a claw to the knee.',
+  'Such musket. Much bang. Very crunch.',
+  'I am once again asking for your infantry.',
+  'Your tents are on fire. Your wagons are on fire. This is fine.',
+  'Pickets. You had ONE job.',
+  'Say hello to my little claw. Good. Now say hello to the big one.',
+  'Everything turns into a crab in the end. Ask any naturalist. Your colonel is halfway there.',
+  'I will never give you up, soldier. I will never let you down. I have you by the belt.',
 ];
 
 /** Its voice: a slow, grinding growl. */
@@ -564,6 +581,7 @@ export function crabCameo(scene: Phaser.Scene) {
 
 /** What it says when it has wiped out the army, one picked at random. */
 export const CRAB_TRIUMPH = [
+  'The army is GONE. I will now dance on the beach.', // after the dancing crabs of a 2018 music video
   'VENI. VIDI. VICI. Lateraliter. That is "sideways," for those of you who did not finish school.',
   'Silence at last. The field is mine. Back to the deep I go... until your drums wake me again.',
   'No more drums. No more bugles. Only the sound of the tide, and one very full crab.',
