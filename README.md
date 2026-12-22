@@ -73,7 +73,7 @@ The list also holds **Annihilation** (see Annihilation above).
 
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away. You can't slip through a gap in the enemy line.
 - **Flanking:** each other friendly unit next to the target adds 10% to the damage, up to 30% for three. It works both ways: a unit that charges into a pocket takes more return fire. The attack forecast shows the bonus.
-- **Eval bar:** a thin bar down the map's left edge shows who is winning and by how much, like a chess engine's evaluation bar. Each side's colour fills it from one end, your own side's from the bottom. The leading side's chance of winning shows beside its end, and hovering over the bar names the side. It only shows the battle and changes nothing, so a battle with only the eval bar on doesn't count as one with advanced rules.
+- **Eval bar:** a thin bar down the map's left edge shows who is winning and by how much, like a chess engine's evaluation bar. Each side's colour fills it from one end, your own side's from the bottom. The leading side's chance of winning shows beside its end, and hovering over the bar names the side. While a giant crab is up it shows the crabs against everyone else instead (see Get crabby). It only shows the battle and changes nothing, so a battle with only the eval bar on doesn't count as one with advanced rules.
 
 Under **Campaign only** are rules that carry things from one battle of a campaign to the next. A single battle ignores them.
 
@@ -204,6 +204,11 @@ prints an extra edition about it, with a crab headline at the expense of the bea
 second page on what really happened, which insists at length that there was no crab, with the
 battle's generals all denying it. The crab's picture there is
 Ernst Haeckel's, from 1904 (see `src/assets/papers/CREDITS.md`).
+**Despawn crab**, under it, sends one crab back into the ground each time it is pressed, the newest
+first, or calls off one still on its way; with none left it does nothing. While any crab is up, the eval
+bar shows, even if its rule is off: the crabs, in orange from the top, against everyone else, both armies
+together, from the foot. Hovering over it gives the chances ("Everyone else 55% to win"). It weighs the
+crabs' strength, counted double, against both armies' (`crabShare` in `src/ui/evalBar.ts`).
 Pressed on the title screen, the crab rises at the edge of the screen to its boss music and growls a
 warning. Balance tests never get one.
 

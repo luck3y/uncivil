@@ -65,7 +65,7 @@ import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, mak
 import { frontPages, loadPicture, loadPictures, showPapers, type FrontPage } from '../ui/newspaper';
 import { CRAB_PRINT, PAPERS } from '../scenario/papers';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
-import { getBalanceTest, watchCrabby, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
+import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
 import { bonusFor, BONUS_EFFECT, commanderOf, moveOf, PROMOTION_BONUS } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag } from '../ui/corps';
@@ -334,10 +334,11 @@ export class BattleScene extends Phaser.Scene {
     this.buildTopBar();
     this.buildMusic();
     this.buildPanel();
-    if (hasRule(this.state, 'evalbar')) {
+    {
       // the player's side at the foot of the bar, as in chess; the Union's when both or neither are played
+      // without the eval bar rule it is still made, and shows only while a giant crab is up
       const bottom: Side = this.playMode === 'confederate' ? 'confederate' : 'union';
-      this.updateEvalBar = makeEvalBar(this, () => this.state, MAP_X + 4, MAP_Y + 4, this.state.scenario.height * TILE - 8, bottom, 45);
+      this.updateEvalBar = makeEvalBar(this, () => this.state, MAP_X + 4, MAP_Y + 4, this.state.scenario.height * TILE - 8, bottom, 45, hasRule(this.state, 'evalbar'));
     }
     this.buildDialog();
     this.rebuildUnits();
@@ -367,7 +368,24 @@ export class BattleScene extends Phaser.Scene {
     // Get crabby pressed during the player's turn brings a crab at once; otherwise at the start of the next turn. Each press, another crab
     this.crabViews = new Map();
     this.crabsCalled = 0;
+    this.crabsDismissed = 0;
     this.speakingCrab = null;
+    // Despawn crab: one fewer each press, the one still on its way first, and never fewer than none
+    const stopDespawn = watchDespawn(() => {
+      if (this.crabsCalled > 0) {
+        this.crabsCalled--;
+        this.popText(GAME_W / 2 - 120, MAP_Y + 40, 'Crab called off.', '#ffd84a');
+        return;
+      }
+      if (liveCrabs(this.state).length - this.crabsDismissed <= 0) {
+        this.popText(GAME_W / 2 - 120, MAP_Y + 40, 'There are no crabs to despawn.', '#ffd84a');
+        return;
+      }
+      this.crabsDismissed++;
+      if (this.mode === 'over' || this.state.result) return;
+      if (['idle', 'selected', 'menu', 'targeting', 'endWarning'].includes(this.mode)) void this.dismissCrabs();
+      // otherwise between the computer's moves, or before the crabs' next go
+    });
     const stopCrabby = watchCrabby(() => {
       // no more than three at once; when one dies, another can come
       if (liveCrabs(this.state).length + this.crabsCalled >= MAX_CRABS) {
@@ -388,6 +406,7 @@ export class BattleScene extends Phaser.Scene {
     this.events.once(SHUTDOWN, () => {
       stopVoices();
       stopCrabby();
+      stopDespawn();
       sfx.hush();
       this.quieten(false);
       this.pace(false);
@@ -529,6 +548,7 @@ export class BattleScene extends Phaser.Scene {
     }
     await this.playEvents(events);
     if (this.state.result) return this.gameOver();
+    await this.dismissCrabs();
     await this.summonCrab();
     await this.commanderQuip(this.state.active, 0.5); // with crabs about, a commander often has a word to say
     if (this.controllers[this.state.active] === 'ai') {
@@ -725,6 +745,7 @@ export class BattleScene extends Phaser.Scene {
     }
     await this.runMarches();
     if (this.state.result) return this.gameOver();
+    await this.dismissCrabs();
     if (crabAlive(this.state)) await this.crabActs();
     if (this.crabTriumphs()) return this.crabVictory();
     const info = endTurn(this.state);
@@ -740,6 +761,10 @@ export class BattleScene extends Phaser.Scene {
     const scripted = new Set<string>();
     for (;;) {
       if (this.state.result) return this.gameOver();
+      if (this.crabsDismissed) {
+        await this.dismissCrabs(); // Despawn crab was pressed while the computer moved
+        continue;
+      }
       if (this.crabsCalled) {
         await this.summonCrab(); // Get crabby was pressed while the computer moved
         continue; // the crab changes what the computer will do
@@ -2495,6 +2520,8 @@ export class BattleScene extends Phaser.Scene {
 
   /** Presses of Get crabby not yet answered: each brings a crab. */
   private crabsCalled = 0;
+  /** Crabs to send back with Despawn crab, at the next moment nothing else is going on. */
+  private crabsDismissed = 0;
 
   /** For each press of Get crabby, a crab bursts out of the ground. */
   private async summonCrab() {
@@ -2568,25 +2595,56 @@ export class BattleScene extends Phaser.Scene {
     if (hit.killed) await this.crabDies(c);
   }
 
-  private async crabDies(c: Crab) {
+  /** Crabs pressed away with Despawn crab sink back into the ground, the newest first. */
+  private async dismissCrabs() {
+    if (!this.crabsDismissed) return;
+    if (this.state.result || this.mode === 'over') {
+      this.crabsDismissed = 0;
+      return;
+    }
+    const was = this.mode;
+    this.clearSelection();
+    this.mode = 'busy';
+    while (this.crabsDismissed > 0) {
+      this.crabsDismissed--;
+      const c = liveCrabs(this.state).pop();
+      if (!c) break;
+      c.hp = 0;
+      this.state.log.push('A giant crab sinks back into the ground.');
+      await this.crabDies(c, true);
+    }
+    this.crabsDismissed = 0;
+    if (this.mode === 'busy') this.mode = was;
+    this.refreshPanel();
+  }
+
+  /** A crab is gone: killed, with a bang and its last words, or `despawned`, sinking quietly back into the ground. */
+  private async crabDies(c: Crab, despawned = false) {
     const v = this.crabViews.get(c.id);
     const last = !crabAlive(this.state);
     if (last) music.play('battle');
-    sfx.play((so, t) => so.explosion(t));
-    sfx.play((so, t) => so.destroyed(t));
-    this.cameras.main.shake(900, 0.015);
-    for (const t of crabTiles(c)) playEffect(this, 'explosion', centerX(t.x), centerY(t.y));
-    if (v) {
-      v.image.setFrame(CRAB_POSE.hurt);
-      await this.tween({ targets: v.view, alpha: 0, y: v.view.y + 30, duration: 900 });
+    if (despawned) {
+      sfx.play((so, t) => so.explosion(t));
+      this.cameras.main.shake(700, 0.006);
+      if (v) await this.tween({ targets: v.view, alpha: 0, y: v.view.y + 60, duration: 1100, ease: 'Quad.easeIn' });
+    } else {
+      sfx.play((so, t) => so.explosion(t));
+      sfx.play((so, t) => so.destroyed(t));
+      this.cameras.main.shake(900, 0.015);
+      for (const t of crabTiles(c)) playEffect(this, 'explosion', centerX(t.x), centerY(t.y));
+      if (v) {
+        v.image.setFrame(CRAB_POSE.hurt);
+        await this.tween({ targets: v.view, alpha: 0, y: v.view.y + 30, duration: 900 });
+      }
+      this.speakingCrab = c; // the speech box keeps clear of where it fell
+      await this.crabSays(pick(CRAB_DYING));
+      this.speakingCrab = null;
     }
-    this.speakingCrab = c; // the speech box keeps clear of where it fell
-    await this.crabSays(pick(CRAB_DYING));
-    this.speakingCrab = null;
     this.drawCrabs();
     const mid = crabMiddle(c);
     const left = liveCrabs(this.state).length;
-    this.popText(centerX(mid.x) - 150, centerY(mid.y) - 60, last ? 'The crab is dead! The war goes on.' : `A crab is dead! ${left} to go.`, '#ffd84a');
+    const what = despawned ? ['The crab goes home. The war goes on.', `A crab goes home. ${left} to go.`] : ['The crab is dead! The war goes on.', `A crab is dead! ${left} to go.`];
+    this.popText(centerX(mid.x) - 150, centerY(mid.y) - 60, last ? what[0] : what[1], '#ffd84a');
     this.refreshPanel();
     this.drawOverlay();
     if (!last) return;

@@ -17,6 +17,7 @@ import {
   getBalanceTest,
   setBalanceTest,
   getCrabby,
+  despawnCrab,
   getTypeDialog,
   getUnitStyle,
   getVolume,
@@ -163,6 +164,7 @@ const HELP: Record<string, string> = {
   'Historical mode': 'Click one of your units to see a gold line to where it really went next, with a note on what it was doing.',
   'Skip historical notes': 'In historical mode, keeps the gold lines but leaves out the notes that explain them.',
   Computer: 'How well the computer plays against you.',
+  'Despawn crab': 'Sends one giant crab back into the ground each time it is pressed, the newest first, or calls off one that is on its way. Once the last is gone the battle goes on where it stopped, though it still does not count.',
   'Get crabby': 'For fun. A giant enemy crab bursts out of the ground somewhere on the map, hostile to everyone. Until it is dead the two armies cannot fight each other and must fight it, objectives cannot be taken, and the turn limit waits; then the battle goes on where it stopped. A battle the crab came up in does not count: no medal or campaign credit for a win, and no harm done by a defeat. Press it in a battle and the crab comes at once, cutting off any dialog, even while the computer moves. Press again for more, up to three at once; when one dies, another can be called. On the title screen it just says hello.',
   'Balance test': 'For testing how even a battle is. Battles run with no dialog, music or screen shake, the computer moves as fast as it can, and each battle starts again as soon as it ends. A count of the results shows at the top left. Not for campaigns or the tutorial. Takes effect in the next battle, and lasts until the page is closed.',
   'Advanced rules': 'Optional extra rules, Annihilation, and rules for campaigns only. Choose which ones a new battle or campaign uses. A battle or campaign keeps the ones it began with.',
@@ -380,21 +382,25 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
 
   // the rows top to bottom; '-' starts a new group, with a line above it
   const voices = canSpeak(); // without text-to-speech everyone mumbles, so there is nothing to choose
-  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', 'computer', 'rules', '-', 'balance', 'crabby'];
+  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', 'computer', 'rules', '-', 'balance', 'crabby', 'despawn'];
   const at: Record<string, number> = {};
   const lines: number[] = [];
-  let cy = y + 46;
-  for (const r of order) {
+  // rows close enough together that the whole panel, link and all, fits on the screen
+  const ROW = 32;
+  let cy = y + 42;
+  order.forEach((r, i) => {
     if (r === '-') {
-      lines.push(cy - 13);
-      cy += 10;
-      continue;
+      // the last line carries the word Advanced, so it gets a little more room
+      const roomy = order.indexOf('-', i + 1) < 0;
+      lines.push(cy - (roomy ? 15 : 12));
+      cy += roomy ? 14 : 8;
+      return;
     }
     at[r] = cy;
-    cy += 36;
-  }
-  const fy = cy - 36 + 25; // the line above the link
-  const h = fy + 78 - y;
+    cy += ROW;
+  });
+  const fy = cy - ROW + 25; // the line above the link
+  const h = fy + 70 - y;
 
   const layer = scene.add.container(0, 0).setDepth(DEPTH + 10);
   const backing = scene.add.rectangle(x, y, w, h, 0x000000, 0).setOrigin(0).setInteractive();
@@ -535,6 +541,13 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     makeButton(scene, x + 28, at.crabby - 13, infoX - 28 - 16, 26, 'Get crabby', () => {
       close?.();
       getCrabby();
+    }, { fontSize: 13 }),
+  );
+  help.info(x + infoX, at.despawn, HELP['Despawn crab'], 'left', infoX + 10);
+  layer.add(
+    makeButton(scene, x + 28, at.despawn - 13, infoX - 28 - 16, 26, 'Despawn crab', () => {
+      close?.();
+      despawnCrab();
     }, { fontSize: 13 }),
   );
 

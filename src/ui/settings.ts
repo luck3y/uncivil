@@ -92,6 +92,19 @@ export function crabSeen(): boolean {
   }
 }
 
+const despawnWatchers = new Set<() => void>();
+
+/** Despawn crab: sends one crab back into the ground, or calls off one on its way. With none, nothing happens. */
+export function despawnCrab() {
+  for (const f of despawnWatchers) f();
+}
+
+/** Call `f` each time Despawn crab is pressed; returns a function that stops it. */
+export function watchDespawn(f: () => void): () => void {
+  despawnWatchers.add(f);
+  return () => despawnWatchers.delete(f);
+}
+
 /** Call `f` each time Get crabby is pressed; returns a function that stops it. */
 export function watchCrabby(f: () => void): () => void {
   crabbyWatchers.add(f);
