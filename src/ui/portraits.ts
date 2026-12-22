@@ -302,6 +302,17 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'leonsmith', 'albertlea', 'buchanan', 'jdjohnston',
     ],
   },
+  // also before the shared faces, which these men had until this sheet
+  {
+    key: 'portraits-11',
+    url: new URL('../assets/portraits/portraits-11.png', import.meta.url).href,
+    who: [
+      'griffin', 'getty', 'wilson', 'cfsmith',
+      'gibbon', 'hayes', 'emory', 'schurz',
+      'opdycke', 'steedman', 'franklin', 'hovey',
+      'kirbysmith', 'bee', 'mclaws', 'toombs',
+    ],
+  },
   // officers who share 16 faces, with different hair and coats
   {
     key: 'portraits-officers',

@@ -115,6 +115,17 @@ for y in range(3 * CELL, 4 * CELL):
 tenth.putpixel((59, 2 * CELL), (0, 0, 0, 0))  # a speck of Greene's coat in Porter's cell
 save(tenth, 10)
 
+eleventh = load(11)
+# Hovey came in a brown coat, like a farmer: dye it Union navy
+NAVY = (0x080A16, 0x11172D, 0x1B2239, 0x273148, 0x36425C)
+for y in range(3 * CELL - 18, 3 * CELL):
+    for x in range(3 * CELL, 4 * CELL):
+        r, g, b, a = eleventh.getpixel((x, y))
+        if a and 24 < r < 90 and r - b < 26:
+            new = NAVY[min(4, (r + g + b) // 48)]
+            eleventh.putpixel((x, y), (new >> 16, new >> 8 & 255, new & 255, a))
+save(eleventh, 11)
+
 # The politicians' rows are off the grid: stand each one on the bottom of its cell
 politicians = load('politicians')
 even = Image.new('RGBA', politicians.size)

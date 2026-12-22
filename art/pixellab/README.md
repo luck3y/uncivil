@@ -113,6 +113,10 @@ Lea, Craven, Drayton, Jouett; Alden, Granger, John Collins, Page; Leon Smith, Al
 Greene, Catesby Jones, Tucker, Foote; D. D. Porter, Walke, Ellet, Weitzel; a Confederate navy officer, a riverboat captain, Duncan, Ericsson.
 The last nine have no battle yet.
 
+`portraits-11-sheet.png` has 16 officers who shared faces before, from [portraits-11-prompts.md](portraits-11-prompts.md): Griffin, Getty,
+Wilson, C. F. Smith; Gibbon, Hayes, Emory, Schurz; Opdycke, Steedman, Franklin, Hovey; Kirby Smith, Bee, McLaws, Toombs. Prompts for the
+last 34 are in [portraits-12-prompts.md](portraits-12-prompts.md) and [portraits-13-prompts.md](portraits-13-prompts.md).
+
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the
 water, boulders, tree trunk and path are not used yet.

@@ -1,0 +1,24 @@
+Portraits 11: officers who shared faces before
+==============================================
+
+Made with PixelLab. The prompts are in portraits-11-prompts.md. The looks were not checked against photographs.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background.
+
+  1,1  Charles Griffin (id: griffin)
+  2,1  George W. Getty (id: getty)
+  3,1  James H. Wilson (id: wilson)
+  4,1  Charles F. Smith (id: cfsmith)
+  1,2  John Gibbon (id: gibbon)
+  2,2  Rutherford B. Hayes (id: hayes)
+  3,2  William H. Emory (id: emory)
+  4,2  Carl Schurz (id: schurz)
+  1,3  Emerson Opdycke (id: opdycke)
+  2,3  James Steedman (id: steedman)
+  3,3  William B. Franklin (id: franklin)
+  4,3  Alvin Hovey (id: hovey)
+  1,4  E. Kirby Smith, Confederate (id: kirbysmith)
+  2,4  Barnard Bee, Confederate (id: bee)
+  3,4  Lafayette McLaws, Confederate (id: mclaws)
+  4,4  Robert Toombs, Confederate (id: toombs)
+
+Hovey came in a brown coat; build_portraits.py makes it navy.
