@@ -193,6 +193,11 @@ export const FORT_DONELSON: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 9,
       lines: [
+        // Foote really was wounded when his ironclads went in close the day before. The rest is not on record.
+        { speaker: 'lewwallace', text: 'How did you find the Commodore, General?', to: 'grant' },
+        { speaker: 'grant', text: 'Wounded, and sore. He says a man puts two and a half inches of iron between himself and the world for one reason only.', to: 'lewwallace' },
+        { speaker: 'lewwallace', text: 'To take forts?', to: 'grant' },
+        { speaker: 'grant', text: "To steam past a schoolhouse and holler 'School butter!'", to: 'lewwallace' },
         { speaker: 'mcclernand', text: 'This army wants a head.', to: 'lewwallace' },
         { speaker: 'grant', text: 'It seems so. Gentlemen, the position on the right must be retaken.', to: 'mcclernand' },
         { speaker: 'grant', text: 'Their knapsacks are full of food. They are not trying to beat us. They are trying to get away. Whoever attacks first now will win.' },
