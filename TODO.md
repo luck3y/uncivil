@@ -3,6 +3,10 @@
 Ideas and loose ends for later. Take an item off when it's done or dropped, and add new ones as
 they come up.
 
+## Always
+
+- **A new kind of unit goes on the Units screen in the same commit**, the ones that cannot fight included: civilians, wagons, ambulances, whatever comes next. Its description is in `UNIT_STATS` (`src/engine/data.ts`), and its group and tips in `src/ui/unitNotes.ts`. The build fails without them. It goes in the tutorial too, and needs a figure for each side.
+
 ## Content
 
 - [ ] **New battles.** Every battle once planned is built (`PLANNED` in `src/scenario/index.ts` is empty). Candidates: Seven Pines, Malvern Hill, Chantilly, Corinth, Port Hudson, Petersburg's Crater, Sailor's Creek, Bentonville. A new battle also needs a `CAMPAIGN_STORY` entry, an `edge` reward, a theater (`WEST` in `src/campaign.ts`), a medal column (`build_medals.py`, `COLUMNS` in `src/ui/medal.ts`), star goals (`GOALS` in `src/medals.ts`), a place on the campaign map (`BATTLE_PLACES` in `src/ui/warMap.ts`) and portraits for any new commanders (sheet 8 has seven spares: Keyes, Ord, Van Dorn, Mahone, Gardner, Gustavus W. Smith and others; sheet 10 has nine: Foote, D. D. Porter, Walke, Ellet, Weitzel, Duncan, Ericsson, a Confederate navy officer and a riverboat captain).

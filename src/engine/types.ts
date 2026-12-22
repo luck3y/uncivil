@@ -10,6 +10,7 @@ export type Side = 'union' | 'confederate';
 
 export const otherSide = (s: Side): Side => (s === 'union' ? 'confederate' : 'union');
 
+/** Every kind of unit. A new one also goes on the Units screen, with its notes in ui/unitNotes.ts, even if it cannot fight. */
 export type UnitType = 'infantry' | 'cavalry' | 'artillery' | 'horse' | 'sharpshooter' | 'civilian' | 'wagon' | 'engineer' | 'signal' | 'ironclad' | 'gunboat';
 
 export type Terrain =

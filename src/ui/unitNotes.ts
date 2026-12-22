@@ -1,0 +1,111 @@
+// What the Units screen says about each kind of unit, beyond the numbers it works out from the rules.
+//
+// Every kind of unit belongs here, the ones that cannot fight included: civilians, wagons, and whatever comes next.
+// The table is keyed by UnitType, so the build fails until a new kind has its notes, and with them its place in the
+// list. Keep the tips to what the rules really do (engine/data.ts, engine/rules.ts, engine/works.ts).
+
+import type { UnitType } from '../engine/types';
+
+/** The headings in the list, in order. */
+export const UNIT_GROUPS = ['Field arms', 'Special troops', 'Ships', 'Not there to fight'] as const;
+
+export interface UnitNotes {
+  group: (typeof UNIT_GROUPS)[number];
+  /** How to use it, or how to keep it alive: two to four short lines. */
+  tips: string[];
+}
+
+export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
+  infantry: {
+    group: 'Field arms',
+    tips: [
+      'Bring it to the objective: nothing else can take one.',
+      'Defend from woods, hills and walls. Attack after the guns have.',
+      'It fires back with the strength it had before it was hit, so a frontal attack hurts both sides.',
+    ],
+  },
+  cavalry: {
+    group: 'Field arms',
+    tips: [
+      'Ride around the line and get in among the guns.',
+      'Leave infantry in cover alone. Horses do not like fences, and riders like them less.',
+      'Woods and hills cost it two steps each.',
+    ],
+  },
+  artillery: {
+    group: 'Field arms',
+    tips: [
+      'Put it on a hill, behind infantry, and leave it there.',
+      'From 3 tiles away, hardly anything can fire back at it.',
+      'Up close it cannot fire at all. Do not let anyone get up close.',
+    ],
+  },
+  horse: {
+    group: 'Field arms',
+    tips: [
+      'Move, fire, and be somewhere else next turn.',
+      'Its guns are lighter than a field battery, and reach only 2 tiles, or 3 from a hill.',
+      'It cannot fire at whoever is right beside it.',
+    ],
+  },
+  sharpshooter: {
+    group: 'Field arms',
+    tips: [
+      'Aim at gun crews. Against a line of battle they are a nuisance.',
+      'Hide them in woods, farms or towns, where they get an extra star of cover.',
+      'They never fire back, so keep somebody in front of them.',
+    ],
+  },
+  engineer: {
+    group: 'Special troops',
+    tips: [
+      'If they have not moved, they can work: lay a bridge, burn one, or dig in.',
+      'A bridge goes on a creek or deep water beside them. Wide water takes one tile a turn.',
+      'Earthworks give 3 stars of cover to whoever stands in them.',
+      'Their losses do not count toward breaking your army.',
+    ],
+  },
+  signal: {
+    group: 'Special troops',
+    tips: [
+      'Post them on a hill or in a fort. Anywhere else, they are only waving.',
+      'Your guns hit anything within 4 tiles of them 15% harder.',
+      'They cannot fight, so give them company.',
+      'Their losses do not count toward breaking your army.',
+    ],
+  },
+  ironclad: {
+    group: 'Ships',
+    tips: [
+      'Rifles do little to it. Guns on land, and other ironclads, do.',
+      'Slow: 3 tiles a turn. Plan where it will be, not where it is.',
+      'Keep it off enemy torpedoes. One in five goes off, and takes 80 strength.',
+      'Ships count toward an army\'s strength only in a battle of ships.',
+    ],
+  },
+  gunboat: {
+    group: 'Ships',
+    tips: [
+      'Shell the shore from 3 tiles out, where rifles cannot reach.',
+      'Keep it away from ironclads and shore batteries. It is made of wood.',
+      'Some are stuck: a ship aground or at anchor can fire, but not move.',
+      'Ships count toward an army\'s strength only in a battle of ships.',
+    ],
+  },
+  civilian: {
+    group: 'Not there to fight',
+    tips: [
+      'Get them out of the way, or stand in the way for them.',
+      'In some random battles you must keep them safe, or lead them off the map.',
+      'They never fire, never take anything, and do not count toward your strength.',
+    ],
+  },
+  wagon: {
+    group: 'Not there to fight',
+    tips: [
+      'Keep it behind the line and on the road: woods and hills slow it down.',
+      'In a raid, one side is there to take the wagons and the other to keep them.',
+      'It never fires, and does not count toward your strength.',
+    ],
+  },
+};
