@@ -110,6 +110,25 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  tbailey: {
+    note: "He joined the navy at 12 and had sailed around the world twice. His own ship, the Colorado, was too deep to get into the river, so he led the fleet past the forts in the little Cayuga. The next day he and a lieutenant walked through an angry crowd to New Orleans city hall, to ask for its surrender.",
+  },
+  csboggs: {
+    note: "His crew burned barrels of pork to make more steam, and the Varuna got so far ahead that she fought alone. As she sank he ran her into the bank, tied her to the trees, and kept firing until the water was over the guns. He had been a lighthouse inspector, and went back to it.",
+  },
+  hhbell: {
+    note: "A North Carolinian who stayed with the Union navy. He led the last of the ships past the forts, and a few days later raised the flag over the New Orleans custom house. He drowned in Japan in 1868, when his boat turned over.",
+  },
+  warley: {
+    note: "He commanded the Manassas, a tugboat rebuilt as an iron turtle with one gun. The forts fired on her along with the enemy. He rammed two ships, and ran her ashore when he was caught between two more.",
+  },
+  huger: {
+    note: "The first Union ships steamed past the McRae because she looked like one of theirs. He opened fire and corrected them. He died of his wounds the next day. George Meade, who later won at Gettysburg, was his brother-in-law.",
+  },
+  kennon: {
+    quote: "The flames that lit our decks stood faithful sentinels over their halyards until they, like the ship, were entirely consumed.",
+    note: "From his report, on the flags of the Governor Moore. His bow gun could not point low enough to hit the Varuna, so he fired it through his own bow, and then used the hole. After the war he served in Egypt.",
+  },
   ddporter: {
     note: "In 1856 the navy sent him to the Mediterranean to fetch camels for the army. At Vicksburg he floated a sham ironclad down the river, made from a barge and some barrels, and it scared the Confederates into blowing up a real one. Farragut was his adoptive brother.",
   },

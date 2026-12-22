@@ -88,6 +88,15 @@ const LIVES: Record<string, [page: string, years: string]> = {
   getty: ['George_W._Getty', '1819–1901'],
   gibbon: ['John_Gibbon', '1827–1896'],
   gordon: ['John_B._Gordon', '1832–1904'],
+  // New Orleans; Kennon has no article of his own
+  tbailey: ['Theodorus_Bailey_(naval_officer)', '1805–1877'],
+  csboggs: ['Charles_S._Boggs', '1811–1888'],
+  hhbell: ['Henry_H._Bell', '1808–1868'],
+  warley: ['Alexander_F._Warley', ''],
+  huger: ['Thomas_B._Huger', 'died 1862'],
+  kennon: ['CSS_Governor_Moore', '1830–1890'],
+  jkduncan: ['Johnson_K._Duncan', '1827–1862'],
+  ddporter: ['David_Dixon_Porter', '1813–1891'],
   // The Crater
   pleasants: ['Henry_Pleasants', '1833–1880'],
   reese: ['Battle_of_the_Crater', ''],
@@ -253,12 +262,10 @@ const WAITING: [id: string, name: string, side: Side, page: string, years: strin
   ['ord', 'Edward O. C. Ord', 'union', 'Edward_Ord', '1818–1883', 'Commanded the Army of the James in 1865, and helped cut off Lee at Appomattox.'],
   ['weitzel', 'Godfrey Weitzel', 'union', 'Godfrey_Weitzel', '1835–1884', 'An engineer and general, born in Germany. His troops occupied Richmond in April 1865.'],
   ['foote', 'Andrew H. Foote', 'union', 'Andrew_Hull_Foote', '1806–1863', 'Led the gunboats on the western rivers in 1862, at Fort Henry, Fort Donelson and Island No. 10.'],
-  ['ddporter', 'David Dixon Porter', 'union', 'David_Dixon_Porter', '1813–1891', 'Led the mortar boats below New Orleans, and in 1863 ran his fleet past the guns of Vicksburg.'],
   ['ericsson', 'John Ericsson', 'union', 'John_Ericsson', '1803–1889', 'The Swedish-born inventor who designed the Monitor.'],
   ['vandorn', 'Earl Van Dorn', 'confederate', 'Earl_Van_Dorn', '1820–1863', 'Led the Confederate armies at Pea Ridge and Corinth in 1862.'],
   ['gardner', 'Franklin Gardner', 'confederate', 'Franklin_Gardner', '1823–1873', 'Held Port Hudson, on the Mississippi, through a siege of 47 days in 1863.'],
   ['gwsmith', 'Gustavus W. Smith', 'confederate', 'Gustavus_Woodson_Smith', '1821–1896', 'Commanded the army for a day at Seven Pines, between the wounding of Johnston and the arrival of Lee.'],
-  ['jkduncan', 'Johnson K. Duncan', 'confederate', 'Johnson_K._Duncan', '1827–1862', 'Born in Pennsylvania. Commanded the forts below New Orleans when Farragut ran past them in 1862.'],
 ];
 
 /** Ordinary people, invented. They have portraits, but are in no battle yet. */

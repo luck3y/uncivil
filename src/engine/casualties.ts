@@ -68,6 +68,12 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 13047, killed: 1754, wounded: 8408, missing: 2885 }, confederate: { total: 10699, killed: 1728, wounded: 8012, missing: 959 } },
     note: WIKI,
   },
+  'new-orleans-1862': {
+    // the sources give no numbers for the crews: these are rough, for turning the game's losses into men
+    strength: { union: side('17 warships and 20 mortar schooners', 4000), confederate: side('two forts and about a dozen vessels', 2500) },
+    losses: { union: { total: 229 }, confederate: { total: 782 } },
+    note: "Killed and wounded only. One Union ship was sunk, and all but two of the Confederate ones were lost. From the battle's Wikipedia article.",
+  },
   'memphis-1862': {
     // the sources give no numbers for the crews: these are rough, for turning the game's losses into men
     strength: { union: side('five ironclads and four rams', 1300), confederate: side('eight cottonclads', 650) },

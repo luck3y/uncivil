@@ -217,6 +217,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'shiloh-confederate', caption: "A Union battery is driven back on the real battle's first morning. Wood engraving, 1862." },
     },
   },
+  'new-orleans-1862': {
+    place: 'Fort Jackson, Louisiana',
+    wikipedia: wiki('Battle_of_Forts_Jackson_and_St._Philip'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'PAST THE FORTS!',
+        deck: 'Farragut goes by in the dark. New Orleans wakes to find the Navy at the door.',
+        text: "On Thursday, before breakfast, Flag Officer Farragut took his fleet between two forts, through a chain and past a burning raft. The forts are still there. He did not stop to ask them for anything.\n\nCommander Porter, whose mortars were to have flattened both forts last week, writes that they are very nearly flat. The crew of one gunboat report that salt pork makes excellent steam.",
+      },
+      confederate: {
+        headline: 'THE RIVER IS SHUT!',
+        deck: 'The Yankee fleet turned back at the bend. The city is safe.',
+        text: "The gunners of Forts Jackson and St. Philip have been shelled for six days and flooded for most of them, and on Thursday morning they were at last given something to shoot at. The enemy's ships are going back down the river, several of them sideways.\n\nThe Navy, the State Navy and the River Defense Fleet each claim the victory. They have agreed to hold three parades.",
+      },
+    },
+    history: {
+      headline: 'THE CITY FALLS',
+      deck: 'Fourteen ships ran past the forts, and the largest city of the South was lost.',
+      text: "Farragut sent seventeen ships through the gap in the chain before dawn. Three turned back, and one, the Varuna, was rammed and sunk. The Confederate ships fought in three groups with no common commander, and nearly all of them were lost.\n\nNew Orleans was reached the next day. General Lovell had taken his soldiers away, and nobody defended it. The garrison of Fort Jackson mutinied a few nights later, and both forts surrendered.",
+      losses: 'Union: 229 killed and wounded, and one warship. Confederate: 782 killed and wounded, and all but two ships.',
+    },
+    pictures: {
+      union: { file: 'new-orleans-union', caption: "Farragut's second division passes the forts. After J. O. Davidson, 1887." },
+      confederate: { file: 'new-orleans-confederate', caption: 'The Stonewall Jackson rams the Varuna. After J. O. Davidson, 1887.' },
+    },
+  },
   'memphis-1862': {
     place: 'Memphis, Tennessee',
     wikipedia: wiki('First_Battle_of_Memphis'),

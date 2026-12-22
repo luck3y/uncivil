@@ -97,6 +97,22 @@ EXTRA = [
         '..ggg##.....##ggg....',
         '....ggg#####ggg......',
     ]),
+    # New Orleans: a sloop of war going by a fort under the moon, on navy blue, black and crimson
+    (('#1c2f5c', '#2b2b30', '#8c2348'), [
+        '.................oo..',
+        '....#....#......oo...',
+        '....#....#......oo...',
+        '...###..###......oo..',
+        '....#.##.#...........',
+        '..####g####..........',
+        '....#.##.#...#.#.#.#.',
+        '#...#.##.#...#######.',
+        '.############ggggggg#',
+        '..#o#o#o#o##.#g#g#g##',
+        '...#########.#ggggg##',
+        'WwwWWwwWWwwWWwwWWwwWW',
+        '..WWwwWWwwWWwwWWww...',
+    ]),
 ]
 
 

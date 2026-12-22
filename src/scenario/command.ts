@@ -132,6 +132,18 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 12, y: 13 }, next: { event: 'johnston_falls', leader: 'Beauregard', at: { x: 3, y: 13 } } }),
   ],
 
+  'new-orleans-1862': [
+    army('West Gulf Blockading Squadron', 'Farragut', 'u_hartford u_brooklyn u_richmond u_portsmouth', [
+      div('First Division', 'Bailey', 'u_cayuga u_pensacola u_mississippi u_oneida u_varuna u_kineo'),
+      div('Third Division', 'Bell', 'u_sciota u_itasca'),
+      div('Mortar Flotilla', 'Porter', 'u_mortar1 u_mortar2'),
+    ], { at: ['u_hartford'] }),
+    army('Lower River Forts', 'Duncan', 'c_jackson1 c_jackson2 c_jackson3 c_philip1 c_philip2 c_quarantine', [], { at: ['c_jackson1'] }),
+    corps('Confederate Navy', 'Mitchell', 'c_louisiana c_manassas c_mcrae c_mosher', [], { at: ['c_louisiana'] }),
+    corps('Louisiana State Navy', 'Kennon', 'c_moore', [], { at: ['c_moore'] }),
+    corps('River Defense Fleet', 'Stephenson', 'c_stonewall c_defense', [], { at: ['c_defense'] }),
+  ],
+
   'memphis-1862': [
     army('Western Gunboat Flotilla', 'Davis', 'u_benton u_louisville u_carondelet u_cairo u_stlouis u_pittsburgh', [
       div('United States Ram Fleet', 'C. Ellet', 'u_queen u_monarch u_lancaster u_switzerland'),

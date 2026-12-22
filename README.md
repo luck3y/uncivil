@@ -2,7 +2,7 @@
 
 A browser-based, turn-based tactics game in the spirit of the classic handheld
 war games, set in the American Civil War. Learn the basics at a **camp of instruction**, then
-fight **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Donelson** (February 1862), **Hampton Roads** (March 1862), **Shiloh** (April 1862), **Memphis** (June 1862), **Gaines's Mill** (June 1862), **Second Bull Run** (August 1862), **Antietam**
+fight **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Donelson** (February 1862), **Hampton Roads** (March 1862), **Shiloh** (April 1862), **New Orleans** (April 1862), **Memphis** (June 1862), **Gaines's Mill** (June 1862), **Second Bull Run** (August 1862), **Antietam**
 (September 1862), **Perryville** (October 1862), **Fredericksburg** (December 1862), **Stones River** (December 1862), **Galveston** (January 1863), **Chancellorsville** (May 1863), **Champion Hill** (May 1863), **Brandy Station** (June 1863), **Gettysburg** (July 1863),
 **Chickamauga** (September 1863), **Chattanooga** (November 1863), **The Wilderness**
 (May 1864), **Spotsylvania** (May 1864), **Cold Harbor** (June 1864), **Atlanta** (July 1864), **the Crater** (July 1864), **Mobile Bay** (August 1864), **Cedar Creek** (October 1864), **Franklin** (November 1864), **Nashville** (December 1864) and **Five Forks** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
@@ -324,6 +324,15 @@ browser, and from which link. It does not see anything done in the game. A copy 
 - **Union** wins by holding the landing through turn 14, or by breaking the Confederate army (below 25%).
 - Confederate reinforcements arrive on turns 2 and 3; one Union brigade arrives on turn 10 and six more on turn 11.
 
+### New Orleans victory conditions
+
+- **Union** wins by getting 7 of its 11 ships off the western edge, past Fort Jackson and Fort St. Philip, within 12 turns.
+- **Confederates** win by stopping that.
+- It is dark through turn 6 (`dark`): until then, fire from more than one tile away does half the damage.
+- The current (`upstream`) costs a ship one move more for each step west.
+- A chain of hulks (`chain` terrain, `c` on the map) crosses the river, with a gap two tiles wide. A gunboat can shove through it for 4 moves.
+- Porter's mortar schooners (`mortars`) are moored. They reach 3 to 7 tiles, but hit only the land.
+
 ### Memphis victory conditions
 
 - **Union** wins by breaking the River Defense Fleet (below 30%) before turn 12 is over.
@@ -570,7 +579,7 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 `routThreshold`, `turnLimit`, reinforcement timing, and unit strengths.
 
 Computer-vs-computer results (200 games each), as the share of games the Union wins: Bull Run 56%,
-Wilson's Creek 57%, Fort Donelson 67%, Hampton Roads 62%, Shiloh 46%, Memphis 66%, Gaines's Mill 46%, Second Bull Run 30%, Antietam 54%,
+Wilson's Creek 57%, Fort Donelson 67%, Hampton Roads 62%, Shiloh 46%, New Orleans 60%, Memphis 66%, Gaines's Mill 46%, Second Bull Run 30%, Antietam 54%,
 Perryville 49%, Fredericksburg 34%, Stones River 62%, Galveston 39%, Chancellorsville 62%, Champion Hill 64%,
 Brandy Station 61%, Gettysburg 71%, Chickamauga 70%, Chattanooga 52%, the Wilderness 61%,
 Spotsylvania 33%, Cold Harbor 34%, Atlanta 68%, the Crater 60%, Mobile Bay 66%, Cedar Creek 49%, Franklin 69%, Nashville 57% and

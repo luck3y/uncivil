@@ -9,6 +9,8 @@ import { historicalEnding, historicalMove, historicalTime, nextHistoricalAction,
 import { CRATER_TRAP, MINE_CHANCE, MINE_DAMAGE, TERRAIN, UNIT_STATS } from '../engine/data';
 import {
   attackRange,
+  isDark,
+  isMortar,
   canFireFrom,
   CAMPAIGN_RULES,
   canCapture,
@@ -209,6 +211,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Tutorial: the step the player is on, its instructions and its outlines on the map. */
   private step = 0;
+  private night?: Phaser.GameObjects.Rectangle;
   private hintText: Phaser.GameObjects.Text | null = null;
   private lessonG: Phaser.GameObjects.Graphics | null = null;
   /** The list of lessons in the side panel, in the objectives' place, and its scrollbar. */
@@ -356,6 +359,7 @@ export class BattleScene extends Phaser.Scene {
     this.input.mouse?.disableContextMenu();
 
     this.mapLayer = drawTerrain(this, this.state);
+    if (scenario.dark) this.night = this.add.rectangle(MAP_X, MAP_Y, scenario.width * TILE, scenario.height * TILE, 0x0a1030).setOrigin(0);
     this.drawWayOff();
     this.drawLabels();
     this.flags = this.add.graphics();
@@ -946,7 +950,7 @@ export class BattleScene extends Phaser.Scene {
       this.popText(centerX(attacker.x), centerY(attacker.y) - 10, outcome.captured ? 'Captured!' : 'Capturing…', '#f2d98c');
     }
     if (outcome.work) await (action.work === 'mine' ? this.showMine(outcome.work.blast ?? []) : this.showWork(outcome.work.x, outcome.work.y, action.work!));
-    if (outcome.escaped) this.popText(centerX(attacker.x), centerY(attacker.y) - 10, 'Got away!', '#f2d98c');
+    if (outcome.escaped) this.popText(centerX(attacker.x), centerY(attacker.y) - 10, this.state.scenario.exit?.did ? 'Past!' : 'Got away!', '#f2d98c');
     if (outcome.burns?.length) await this.showBurns(outcome.burns);
     this.rebuildUnits();
     this.refreshPanel();
@@ -1902,7 +1906,7 @@ export class BattleScene extends Phaser.Scene {
     const guns = UNIT_STATS[type].guns;
     playEffect(this, guns ? 'cannon' : 'volley', ...ahead(guns ? 38 : 30), { angle, scale: type === 'artillery' ? 1 : type === 'sharpshooter' ? 0.55 : 0.85 });
     if (guns && UNIT_STATS[type].indirect) return; // its shell makes its own mark
-    const wet = ['ford', 'river', 'water', 'mines'].includes(terrainAt(this.state, to.x, to.y));
+    const wet = ['ford', 'river', 'water', 'mines', 'chain'].includes(terrainAt(this.state, to.x, to.y));
     this.time.delayedCall(90, () => playEffect(this, wet ? 'splash' : 'dirt', bx, by + 8, { scale: 0.9 }));
   }
 
@@ -2094,6 +2098,9 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private refreshPanel() {
+    // the night over the map, under the units, thins out toward dawn
+    const dark = this.state.scenario.dark;
+    if (dark) this.night?.setAlpha(this.state.turn > dark.until ? 0 : 0.28 + 0.27 * (1 - (this.state.turn - 1) / dark.until));
     this.updateEvalBar?.();
     const s = this.state.active;
     const col = SIDE_COLORS[s];
@@ -2145,7 +2152,7 @@ export class BattleScene extends Phaser.Scene {
     } else if (sc.exit) {
       const { side, need, what } = sc.exit;
       const edge = sc.exit.x === 0 ? 'west' : 'east';
-      this.objText.setText(`Objective, before night after turn ${sc.turnLimit}\n★ ${what}: ${this.state.escaped.length} of ${need} got away\n★ ${SIDE_COLORS[side].name} units leave by the ${edge} edge`);
+      this.objText.setText(`Objective, ${sc.dark ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${this.state.escaped.length} of ${need} ${sc.exit.did ? 'past' : 'got away'}\n★ ${SIDE_COLORS[side].name} units leave by the ${edge} edge`);
     } else if (sc.flagship) {
       const { side, unit, name } = sc.flagship;
       const ship = getUnit(this.state, unit);
@@ -2220,6 +2227,8 @@ export class BattleScene extends Phaser.Scene {
       const armor = armorOf(this.state, focus);
       if (armor) out.push(`${focus.type === 'ironclad' ? 'Heavy armor' : isRam(this.state, focus) ? 'Thick timber sides' : 'Shallow water around her'}: -${Math.round(armor * 100)}% damage taken`);
       if (isRam(this.state, focus)) out.push(`Ram: x${RAM_BONUS} damage to a ship beside her`);
+      if (isMortar(this.state, focus) && !this.state.scenario.annihilation) out.push('Mortar: hits the land only, never ships');
+      if (isDark(this.state)) out.push(`Too dark to aim: -${Math.round(this.state.scenario.dark!.cut * 100)}% damage beyond the next tile, through turn ${this.state.scenario.dark!.until}`);
       if (focus.stunned) out.push('Stunned by the mine: cannot fire back or act');
       if (terrainAt(this.state, focus.x, focus.y) === 'crater') out.push(`Down in the crater: +${Math.round((CRATER_TRAP - 1) * 100)}% damage taken`);
       const marching = this.marchLeft(focus);
@@ -2245,7 +2254,7 @@ export class BattleScene extends Phaser.Scene {
       const name = obj ? obj.name : (this.state.scenario.terrainNames?.[t] ?? info.label);
       const cost = (n: number) => (isFinite(n) ? String(n) : '–');
       out.push(`${name}  ${'★'.repeat(info.defense)}${'☆'.repeat(Math.max(0, 3 - info.defense))}`);
-      if (t === 'water' || t === 'mines') out.push(`Move cost  ships ${cost(info.cost.gunboat)} · others –`);
+      if (t === 'water' || t === 'mines' || t === 'chain') out.push(`Move cost  ships ${cost(info.cost.gunboat)}${this.state.scenario.upstream ? ', 1 more against the current' : ''} · others –`);
       else out.push(`Move cost  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`);
       const laid = this.state.scenario.torpedoes;
       if (t === 'mines') out.push(`${laid ? SIDE_COLORS[otherSide(laid)].name : 'Enemy'} ships that stop here have 1 chance in ${Math.round(1 / MINE_CHANCE)} of striking one (-${MINE_DAMAGE}%).`);

@@ -92,7 +92,7 @@ export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
     tips: [
       'Shell the shore from 3 tiles out, where rifles cannot reach.',
       'Keep it away from ironclads and shore batteries. It is made of wood.',
-      'Some are stuck: a ship aground or at anchor can fire, but not move.',
+      'Some are stuck. Porter\'s mortar boats are moored, but shell the land 7 tiles off.',
       'Rams hit a ship right beside them twice as hard. Some have no guns.',
       'Ships count toward an army\'s strength only in a battle of ships.',
     ],

@@ -1,0 +1,11 @@
+New Orleans: picture for a Confederate victory
+==============================================
+
+Shows:  The cottonclad ram Stonewall Jackson runs into the USS Varuna.
+Battle: Forts Jackson and St. Philip, below New Orleans, April 24, 1862
+Used:   in the newspaper after the battle, when the Confederate side wins
+By:     J. O. Davidson, 1887
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:USS_Varuna_rammed_by_CSS_Stonewall_Jackson.png
+
+A historical picture, not pixel art. Cropped, reduced and turned gray for the game.

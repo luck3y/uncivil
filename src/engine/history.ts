@@ -2,8 +2,7 @@
 
 import type { UnitAction } from './actions';
 import { distanceField } from './ai';
-import { TERRAIN } from './data';
-import { activeUnits, canCapture, forecast, inBounds, key, mineRisk, neighbors, reachableTiles, targetsFrom, terrainAt } from './rules';
+import { activeUnits, canCapture, forecast, inBounds, key, mineRisk, neighbors, reachableTiles, stepCost, targetsFrom } from './rules';
 import { workTiles } from './works';
 import type { GameResult, GameState, HistoricalStep, Point, Unit } from './types';
 
@@ -103,7 +102,7 @@ function cheapestPath(state: GameState, unit: Unit, to: Point): Point[] {
     open.delete(k);
     const n = best.get(k)!;
     for (const p of neighbors(state, n.x, n.y)) {
-      const cost = n.cost + TERRAIN[terrainAt(state, p.x, p.y)].cost[unit.type];
+      const cost = n.cost + stepCost(state, unit.type, n, p);
       const pk = key(p.x, p.y);
       if (!isFinite(cost) || cost >= (best.get(pk)?.cost ?? Infinity)) continue;
       best.set(pk, { x: p.x, y: p.y, cost, prev: k });

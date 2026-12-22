@@ -173,6 +173,13 @@ const LOOKS: Record<string, Look> = {
   sdgreene: { face: 'oval', hair: DARK, style: 'wavy', moustache: 'thick', brow: 'calm' },
   cjones: { face: 'gaunt', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
   jrtucker: { face: 'round', hair: GREY, style: 'short', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'calm', lined: true },
+  // New Orleans
+  tbailey: { face: 'round', hair: GREY, style: 'receding', beard: 'sideburns', brow: 'calm', lined: true },
+  csboggs: { face: 'oval', hair: GREY, style: 'wavy', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'stern', lined: true },
+  hhbell: { face: 'gaunt', hair: GREY, style: 'short', beard: 'sideburns', brow: 'worried', lined: true },
+  warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
+  huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
+  kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
   // The Crater
   pleasants: { face: 'oval', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
   reese: { face: 'round', hair: BROWN, style: 'short', moustache: 'thick', hat: 'kepi', brow: 'calm' },
@@ -432,6 +439,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'fort-donelson-1862': ['ironclad', 'fort', 'camp'],
   'hampton-roads-1862': ['ironclad', 'gun', 'flag'],
   'shiloh-1862': ['camp', 'charge', 'infantry'],
+  'new-orleans-1862': ['fort', 'gun', 'ironclad'],
   'memphis-1862': ['ironclad', 'fort', 'flag'],
   'gaines-mill-1862': ['charge', 'gun', 'infantry'],
   'second-bull-run-1862': ['train', 'infantry', 'charge'],

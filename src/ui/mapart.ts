@@ -116,7 +116,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   const at = (x: number, y: number): Terrain | null => {
     if (x < 0 || y < 0 || x >= width || y >= height) return null;
     const t = terrainAt(state, x, y);
-    return t === 'mines' ? 'water' : t; // the torpedoes are drawn over the water
+    return t === 'mines' || t === 'chain' ? 'water' : t; // the torpedoes and the chain are drawn over the water
   };
   const size = S * ZOOM;
   g.imageSmoothingEnabled = false;
@@ -231,6 +231,21 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
       px(x, y, a, b + 1, 3, 0.5, '#8a5a34');
       px(x, y, a, b, 1, 0.5, '#6f8298');
     }
+  });
+
+  // A chain across the river, held up by old hulks at anchor
+  each((_, x, y) => {
+    if (terrainAt(state, x, y) !== 'chain') return;
+    for (let b = 0; b < 16; b += 2) px(x, y, 7.5, b, 1, 1.4, b % 4 ? '#20252c' : '#5b6672');
+    const a = 4 + Math.floor(hash(x, y, 81) * 2);
+    // a mastless schooner, bow to the right, with the water breaking on her
+    px(x, y, a - 1, 10, 10, 1, WATER_LIGHT);
+    px(x, y, a, 5, 8, 5, '#2a1d14');
+    px(x, y, a + 8, 6, 1, 3, '#2a1d14');
+    px(x, y, a + 1, 6, 6, 3, '#7a5534');
+    px(x, y, a + 1, 6, 6, 1, '#9a7046');
+    px(x, y, a + 3, 6, 1, 3, '#4a3220');
+    px(x, y, a + 5, 7, 1, 1, '#1a120c');
   });
 
   // 3. Creeks. A step to a diagonal neighbour has no tile, so those are drawn as a ribbon.

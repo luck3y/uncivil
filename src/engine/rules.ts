@@ -3,7 +3,7 @@ import { veteranFactor } from './veterans';
 import { noLosses, recordLoss } from './casualties';
 import { crabAlive, crabOn } from './crab';
 import { difficultyFactor } from './difficulty';
-import { BASE_DAMAGE, CAPTURE_POINTS, CRATER_TRAP, DAMAGE_SCALE, MAP_LEGEND, MINE_CHANCE, MINE_DAMAGE, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from './data';
+import { BASE_DAMAGE, CAPTURE_POINTS, CRATER_TRAP, DAMAGE_SCALE, MAP_LEGEND, MORTAR_RANGE, MINE_CHANCE, MINE_DAMAGE, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from './data';
 import {
   otherSide,
   type ActionContext,
@@ -274,6 +274,16 @@ export function enemyZone(state: GameState, side: Side): Set<string> {
   return zone;
 }
 
+/** What a step onto the tile `to` next to `from` costs: by the ground, and for a ship by the current. */
+export const stepCost = (state: GameState, type: Unit['type'], from: Point, to: Point): number =>
+  TERRAIN[terrainAt(state, to.x, to.y)].cost[type] + against(state, type, from, to);
+
+/** What the current adds to a ship's step from one tile to the next. */
+export function against(state: GameState, type: Unit['type'], from: Point, to: Point): number {
+  const up = state.scenario.upstream;
+  return up && isBoat({ type }) && to.x - from.x === (up === 'west' ? -1 : 1) ? 1 : 0;
+}
+
 function fullReach(state: GameState, unit: Unit): Map<string, ReachNode> {
   const move = moveOf(state, unit);
   const all = new Map<string, ReachNode>();
@@ -286,7 +296,7 @@ function fullReach(state: GameState, unit: Unit): Map<string, ReachNode> {
     const cur = frontier.shift()!;
     if (cur !== start && zone.has(key(cur.x, cur.y))) continue; // stopped by the enemy
     for (const n of neighbors(state, cur.x, cur.y)) {
-      const c = TERRAIN[terrainAt(state, n.x, n.y)].cost[unit.type];
+      const c = stepCost(state, unit.type, cur, n);
       if (!isFinite(c) || crabOn(state, n.x, n.y)) continue;
       const occupant = unitAt(state, n.x, n.y);
       if (occupant && occupant.side !== unit.side) continue;
@@ -316,9 +326,17 @@ export function spotter(state: GameState, side: Side, at: Point): Unit | undefin
   return state.units.find((s) => s.side === side && s.type === 'signal' && isHigh(terrainAt(state, s.x, s.y)) && manhattan(s, at) <= SIGNAL_REACH);
 }
 
+/** A boat with a mortar: it reaches far, but cannot hit a ship under way. */
+export const isMortar = (state: GameState, u: { id: string }): boolean => !!state.scenario.mortars?.includes(u.id);
+const outOfItsLine = (state: GameState, u: Unit, target: Unit): boolean => isMortar(state, u) && isBoat(target) && !state.scenario.annihilation;
+
+/** Whether it is still too dark to aim well. */
+export const isDark = (state: GameState): boolean => !!state.scenario.dark && state.turn <= state.scenario.dark.until;
+
 export function attackRange(state: GameState, unit: Unit, from: Point): { min: number; max: number } {
   const s = UNIT_STATS[unit.type];
   if (state.scenario.unarmed?.includes(unit.id)) return { min: 1, max: 1 };
+  if (isMortar(state, unit)) return MORTAR_RANGE;
   let max = s.maxRange;
   if (s.guns && isHigh(terrainAt(state, from.x, from.y))) max += 1;
   if (hasBonus(state, unit, 'guns')) max += 1;
@@ -338,7 +356,7 @@ export function targetsFrom(state: GameState, unit: Unit, from: Point): Unit[] {
   if (!canFireFrom(unit, from) || crabAlive(state)) return [];
   const { min, max } = attackRange(state, unit, from);
   return state.units.filter((t) => {
-    if (t.side === unit.side) return false;
+    if (t.side === unit.side || outOfItsLine(state, unit, t)) return false;
     const d = manhattan(from, t);
     return d >= min && d <= max;
   });
@@ -367,6 +385,7 @@ export function computeDamage(
     (hasBonus(state, defender, 'defend') ? DEFEND_BONUS : 1) *
     (1 - armorOf(state, defender)) *
     ramFactor(state, attacker, defender) *
+    (isDark(state) && manhattan(attacker, defender) > 1 ? 1 - state.scenario.dark!.cut : 1) *
     (ground === 'crater' && terrainAt(state, attacker.x, attacker.y) !== 'crater' ? CRATER_TRAP : 1) *
     difficultyFactor(state, attacker.side, defender.side) *
     flankFactor(state, attacker, defender) *
@@ -374,7 +393,8 @@ export function computeDamage(
     careerFactor(state, attacker) *
     (UNIT_STATS[attacker.type].guns && spotter(state, attacker.side, defender) ? SPOTTED_BONUS : 1);
   const raw = (base + luck) * DAMAGE_SCALE * lead * (aHp / 10) * ((100 - stars * dHp) / 100);
-  return Math.max(0, Math.floor(raw));
+  // with no clock to end it, two wrecks must still be able to finish each other
+  return Math.max(state.scenario.annihilation ? 1 : 0, Math.floor(raw));
 }
 
 
@@ -427,7 +447,7 @@ export interface Forecast {
 
 export function canCounter(state: GameState, _attacker: Unit, attackerPos: Point, defender: Unit): boolean {
   const ds = UNIT_STATS[defender.type];
-  if (ds.indirect || defender.stunned) return false;
+  if (ds.indirect || defender.stunned || outOfItsLine(state, defender, _attacker)) return false;
   const { min, max } = attackRange(state, defender, defender);
   const d = manhattan(attackerPos, defender);
   return d >= min && d <= max;
@@ -588,7 +608,7 @@ export function endTurn(state: GameState): TurnStartInfo {
       state.result = {
         winner: sc.turnLimitWinner,
         reason: 'turnLimit',
-        detail: sc.exit ? `Night fell before ${sc.exit.what.replace(/^The /, 'the ')} could get away.` : sc.nightfall ?? (sc.protect ? (sc.protect.wagons ? 'The wagons got through.' : 'The civilians are safe.') : `The day ends with the field in ${sc.turnLimitWinner === 'union' ? 'Union' : 'Confederate'} hands.`),
+        detail: sc.exit && !sc.nightfall ? `Night fell before ${sc.exit.what.replace(/^The /, 'the ')} could get away.` : sc.nightfall ?? (sc.protect ? (sc.protect.wagons ? 'The wagons got through.' : 'The civilians are safe.') : `The day ends with the field in ${sc.turnLimitWinner === 'union' ? 'Union' : 'Confederate'} hands.`),
         ...(sc.contest ? atNightfall(state) : {}),
       };
       return { arrived: [], events: [] };
@@ -677,7 +697,7 @@ export function escape(state: GameState, u: Unit): void {
   state.escaped.push(u.id);
   // what has got away no longer counts toward the army left on the field, for or against it
   if (inLine(u, state.scenario)) state.fielded[u.side] = Math.max(0, state.fielded[u.side] - u.hp);
-  state.log.push(`${u.name} gets away.`);
+  state.log.push(state.scenario.exit?.did ? `${u.name} ${state.scenario.exit.did}.` : `${u.name} gets away.`);
   checkVictory(state);
 }
 
@@ -772,7 +792,7 @@ export function checkVictory(state: GameState): void {
   if (sc.exit) {
     const { side, need } = sc.exit;
     if (state.escaped.length >= need) {
-      state.result = { winner: side, reason: 'objective', detail: `${sc.exit.what} got away.` };
+      state.result = { winner: side, reason: 'objective', detail: `${sc.exit.what} ${sc.exit.did ?? 'got away'}.` };
       return;
     }
     // civilians: lost once too few are left to make it

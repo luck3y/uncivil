@@ -8,6 +8,8 @@ import { crabAlive, crabDamage, crabDistance, crabsInReach, crabTiles, liveCrabs
 import { CAPTURE_POINTS, TERRAIN, UNIT_STATS } from './data';
 import {
   attackRange,
+  isMortar,
+  against,
   canFireFrom,
   fights,
   canCapture,
@@ -54,7 +56,7 @@ export function distanceField(state: GameState, type: UnitType, goals: Point[]):
     const cur = frontier.shift()!;
     for (const n of neighbors(state, cur.x, cur.y)) {
       // cost of stepping *from* n onto cur, approximated by cur's own cost
-      const c = TERRAIN[terrainAt(state, n.x, n.y)].cost[type];
+      const c = TERRAIN[terrainAt(state, n.x, n.y)].cost[type] + against(state, type, n, cur);
       if (!isFinite(c)) continue;
       const nd = cur.d + c;
       const k = key(n.x, n.y);
@@ -336,7 +338,8 @@ function signalPost(state: GameState, u: Unit): Point | null {
 export function planUnit(state: GameState, u: Unit): UnitAction {
   if (crabAlive(state)) return planVsCrab(state, u);
   const order = effectiveOrder(state, u);
-  const stats = state.scenario.unarmed?.includes(u.id) ? { ...UNIT_STATS[u.type], maxRange: 1 } : UNIT_STATS[u.type];
+  const mortar = isMortar(state, u) ? attackRange(state, u, u) : null;
+  const stats = state.scenario.unarmed?.includes(u.id) ? { ...UNIT_STATS[u.type], maxRange: 1 } : mortar ? { ...UNIT_STATS[u.type], minRange: mortar.min, maxRange: mortar.max } : UNIT_STATS[u.type];
   let goals = goalsFor(state, u, order);
   if (u.type === 'engineer') {
     const plan = planEngineer(state, u, order);
@@ -365,6 +368,9 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
   const enemies = enemiesOf(state, u.side);
   const engaged = anchor ? enemies.some((e) => manhattan(e, anchor) <= radius + 2) : true;
 
+  // a fight to the end that has gone on far too long: stop minding what it costs
+  const last = state.scenario.annihilation;
+  const overdue = !!last && state.turn > last.ordersEnd * 3;
   let best: Candidate = { action: { unitId: u.id, to: { x: u.x, y: u.y }, then: 'wait' }, score: -Infinity };
   // A unit holding a post in a trench keeps to it: leaving for worse ground costs dearly,
   // unless the enemy is standing on one of the side's objectives and has to be thrown off.
@@ -445,7 +451,7 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
       const f = forecast(state, u, t, tile);
       const avg = (f.minDamage + f.maxDamage) / 2;
       const tv = UNIT_STATS[t.type].value;
-      let s = (avg / 100) * tv * 1.6 - (f.counterMax / 100) * stats.value * 1.1;
+      let s = (avg / 100) * tv * 1.6 - (f.counterMax / 100) * stats.value * (overdue ? 0 : 1.1);
       if (avg >= t.hp) s += tv * 0.8;
       // Prefer finishing off weakened units and hitting guns.
       if (UNIT_STATS[t.type].guns) s += 1.5;

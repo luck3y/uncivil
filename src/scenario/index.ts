@@ -22,6 +22,7 @@ import { GALVESTON } from './galveston';
 import { GETTYSBURG } from './gettysburg';
 import { HAMPTON_ROADS } from './hamptonroads';
 import { MEMPHIS } from './memphis';
+import { NEW_ORLEANS } from './neworleans';
 import { CRATER } from './crater';
 import { MOBILE_BAY } from './mobilebay';
 import { NASHVILLE } from './nashville';
@@ -37,7 +38,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, SHILOH, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, SHILOH, NEW_ORLEANS, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -78,6 +79,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "In the West, Grant has pushed up the river, deep into Tennessee. His army is camped at Pittsburg Landing, waiting for Buell. Nobody expects to be attacked.",
     confederate:
       'The war in the West is going badly. Nashville is lost, the first Southern capital to fall. Johnston has gathered every man he can at Corinth, to destroy Grant before Buell can reach him.',
+  },
+  [NEW_ORLEANS.id]: {
+    union:
+      "While Grant counts his dead at Shiloh, the navy has come in at the other end of the Mississippi. David Farragut is sixty, and was born in Tennessee, and there were those in Washington who wondered about him. His foster brother has brought twenty schooners with mortars on them. New Orleans lies 75 miles up the river, behind two forts, a chain, and whatever the Confederates can find that floats.",
+    confederate:
+      "Richmond is sure that the danger to New Orleans will come down the river, from the north. So the guns, the men and the best of the boats have been sent up it. The enemy has come from the south. There are two old forts in his way, a chain that has broken once already, and three separate navies, no two of which are speaking.",
   },
   [MEMPHIS.id]: {
     union:

@@ -4,7 +4,7 @@
 
 import { moveOf } from './bonus';
 import { TERRAIN } from './data';
-import { canCapture, fights, key, manhattan, neighbors, reachableTiles, terrainAt, unitAt } from './rules';
+import { canCapture, fights, key, manhattan, neighbors, reachableTiles, stepCost, terrainAt, unitAt } from './rules';
 import type { GameState, Point, Unit } from './types';
 
 /**
@@ -25,7 +25,7 @@ export function marchPath(state: GameState, unit: Unit, to: Point): Point[] | nu
     if (cur.c > at.c) continue;
     if (cur.k === goal) break;
     for (const n of neighbors(state, at.p.x, at.p.y)) {
-      const step = cost(n);
+      const step = stepCost(state, unit.type, at.p, n);
       if (!isFinite(step)) continue;
       const occupant = unitAt(state, n.x, n.y);
       const k = key(n.x, n.y);
@@ -100,7 +100,7 @@ export function marchStop(state: GameState, unit: Unit, path: Point[], reach = r
   let stop = -1;
   let used = 0;
   for (const [i, p] of path.entries()) {
-    used += TERRAIN[terrainAt(state, p.x, p.y)].cost[unit.type]; // a roundabout way can pass tiles in reach that are too far by it
+    used += stepCost(state, unit.type, i ? path[i - 1] : unit, p); // a roundabout way can pass tiles in reach that are too far by it
     if (used > moveOf(state, unit) || !reach.has(key(p.x, p.y))) break;
     if (!canStop(state, unit, p)) continue;
     stop = i;
@@ -122,7 +122,7 @@ export function marchLegs(state: GameState, unit: Unit, path: Point[], at: numbe
     let used = 0;
     let end = -1;
     for (let i = 0; i < rest.length; i++) {
-      used += TERRAIN[terrainAt(state, rest[i].x, rest[i].y)].cost[unit.type];
+      used += stepCost(state, unit.type, i ? rest[i - 1] : legs.at(-1)!.at(-1) ?? unit, rest[i]);
       if (used > move) break;
       if (canStop(state, unit, rest[i])) end = i;
     }

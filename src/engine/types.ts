@@ -21,6 +21,7 @@ export type Terrain =
   | 'river'
   | 'water' // wide water: a harbor or a big river
   | 'mines' // deep water sown with torpedoes, as mines were called
+  | 'chain' // hulks chained together across a river to keep ships out
   | 'ford'
   | 'bridge'
   | 'house' // farm buildings: good cover
@@ -267,7 +268,11 @@ export interface Scenario {
    * A way off the map: `side` wins once `need` of its units have left by column `x`. With `civilians`, only
    * civilians and wagons count, and they lose once too few are left to make it.
    */
-  exit?: { side: Side; x: number; need: number; civilians?: boolean; what: string };
+  exit?: { side: Side; x: number; need: number; civilians?: boolean; what: string; /** what to call it, if not that they "got away" */ did?: string };
+  /** The way the wide water comes from. Each step a ship takes toward it costs one move more. */
+  upstream?: 'west' | 'east';
+  /** The battle starts before dawn: through turn `until`, fire from more than one tile away does `cut` (0-1) less damage. */
+  dark?: { until: number; cut: number };
   /** A battle of ships: boats count toward an army's strength, and so toward whether it breaks. */
   naval?: boolean;
   /** A ship whose loss ends the battle: `side` loses once `unit` is gone. */
@@ -278,6 +283,8 @@ export interface Scenario {
   rams?: string[];
   /** Ships without guns, which can only attack what is right beside them. */
   unarmed?: string[];
+  /** Boats with a heavy mortar, which throws shells far (MORTAR_RANGE), but only at the land. Give them in `aground` too. */
+  mortars?: string[];
   /** Ships that are aground or at anchor: they can fire, but not move. */
   aground?: string[];
   /** Who laid the torpedoes (the 'mines' tiles). Their own ships know the way through. */
