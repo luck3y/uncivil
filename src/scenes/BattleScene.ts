@@ -2040,6 +2040,8 @@ export class BattleScene extends Phaser.Scene {
     // nor the enemy unit a tutorial step asks the player to click, and the ground it could reach
     const look = this.note ? undefined : this.state.units.find((u) => u.id === this.lookTask);
     if (look) spots.push(look, look, look);
+    // nor an enemy's range the player has put on the map: the tutorial goes on to talk about it
+    if (!this.note && this.enemyPreview) spots.push(...this.enemyPreview.values());
     // at the bottom of the map, unless that hides more of what is being talked about than the top would
     const top = MAP_Y + 12 + PLATE;
     const bar = 14; // room for the auto dialog timer underneath
