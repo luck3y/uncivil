@@ -54,4 +54,10 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `wilderness-union.jpg` | Alfred R. Waud, 1864, Library of Congress | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Wounded_escaping_from_the_burning_woods_of_the_Wilderness_LCCN2004660365.jpg>) |
 | `wilsonscreek-confederate.jpg` | Unknown photographer, 1860s | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Sterling_Price.jpg>) |
 | `wilsonscreek-union.jpg` | National Park Service, about 1861 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Brigadier_General_Nathaniel_Lyon,_commander_of_the_Federal_forces_at_Wilson%27s_Creek_(cropped).jpg>) |
+| `hampton-roads-union.jpg` | McCaffrey's Elite Photo, New York | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battle_of_Hampton_Roads.jpg>) |
+| `hampton-roads-confederate.jpg` | Kurz & Allison, 1889 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battle_of_Hampton_Roads_3g01752u_(cropped).jpg>) |
+| `galveston-union.jpg` | Clary Ray, about 1898 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:USS_Harriet_Lane.jpg>) |
+| `galveston-confederate.jpg` | Alfred H. Guernsey and Henry M. Alden, 1866 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:CSBayouCity-capturesLane.jpg>) |
+| `mobile-bay-union.jpg` | Popular print, 1864, Library of Congress | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Great_naval_victory_in_Mobile_Bay,_Aug._5th_1864_LCCN2001704280.jpg>) |
+| `mobile-bay-confederate.jpg` | Unknown artist, Harper's Weekly, 1864 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Fort_Morgan_and_the_Rebel_fleet_(Mobile_Bay,_1864_-_Harper%27s_Weekly).jpg>) |
 | `crab.jpg` | Ernst Haeckel, Kunstformen der Natur, 1904, plate 86 (Decapoda), cropped | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Haeckel_Decapoda.jpg>) |

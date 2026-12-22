@@ -98,9 +98,9 @@ export type CorpsMark = { color: number; mark: string };
 
 /**
  * A unit on the map in the chosen style. `dimIfActed` dims it once it has acted; `ready` marks it with a yellow !
- * while it still has to act, for the side whose turn it is.
+ * while it still has to act, for the side whose turn it is. `stars`: its veteran stars, along the bottom.
  */
-export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true, corps?: CorpsMark, ready = false): Phaser.GameObjects.Container {
+export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true, corps?: CorpsMark, ready = false, stars = 0): Phaser.GameObjects.Container {
   const c = getUnitStyle() === 'modern' ? makeModernUnit(scene, u, dimIfActed) : makeTraditionalUnit(scene, u, dimIfActed);
   if (corps) c.add(makeCorpsFlag(scene, 21, -14, corps, 'right'));
   if (ready && !u.acted) {
@@ -110,7 +110,33 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true,
     g.fillStyle(0xffd23c, 1).fillRect(-19, -22, 3, 8).fillRect(-19, -12, 3, 3);
     c.add(g);
   }
+  if (stars) {
+    // between the side's letter and the strength
+    const g = scene.add.graphics();
+    const w = stars * 6 + 3;
+    g.fillStyle(0x1a1a1a, 0.9).fillRoundedRect(-w / 2, 15, w, 8, 2);
+    g.fillStyle(0xffd23c, 1);
+    for (let i = 0; i < stars; i++) g.fillPoints(starPoints((i - (stars - 1) / 2) * 6, 19.2, 3.6), true);
+    c.add(g);
+  }
   return c;
+}
+
+/** The corners of a five-pointed star. */
+const starPoints = (x: number, y: number, r: number) =>
+  Array.from({ length: 10 }, (_, i) => {
+    const a = (i * Math.PI) / 5 - Math.PI / 2;
+    const d = i % 2 ? r * 0.45 : r;
+    return new Phaser.Math.Vector2(x + Math.cos(a) * d, y + Math.sin(a) * d);
+  });
+
+/** A small picture of what a unit is, on its side's color, for the side panel: a soldier, a horse, a gun, a ship. */
+export function makeUnitIcon(scene: Phaser.Scene, u: Unit, x: number, y: number, size: number): Phaser.GameObjects.Container {
+  const g = scene.add.graphics();
+  g.fillStyle(0x2b2419, 1).fillRoundedRect(-24, -24, 48, 48, 4);
+  g.fillStyle(SIDE_COLORS[u.side].main, 1).fillRoundedRect(-22, -22, 44, 44, 3);
+  g.fillStyle(u.side === 'union' ? 0xdceaff : 0xffe9d6, 1).fillRect(-19, -19, 38, 38);
+  return scene.add.container(x, y, [g, makeUnitFigure(scene, u.type, u.side, u.id).setScale(0.9)]).setScale(size / 48);
 }
 
 /** Traditional style drawn by hand: the side's tile with a NATO-style symbol, for when the counter art is missing. */

@@ -65,7 +65,7 @@ import { makeMedal, makeStar } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { addAudioControls, addToggle, BTN_W } from '../ui/musicToggle';
 import { getTally, recordTest, resetTally, tallyDetail, tallyLine } from '../ui/balanceTest';
-import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeGhostUnit, makeUnitCounter, tileX, tileY } from '../ui/draw';
+import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeGhostUnit, makeUnitCounter, makeUnitIcon, tileX, tileY } from '../ui/draw';
 import { frontPages, loadPicture, loadPictures, showPapers, type FrontPage } from '../ui/newspaper';
 import { CRAB_PRINT, PAPERS } from '../scenario/papers';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
@@ -111,7 +111,7 @@ export interface SavedBattle {
 
 const MOVE_MS = 90; // per tile
 /** Where the unit and terrain details end and the log begins, below the top of the map. */
-const INFO_END = 456;
+const INFO_END = 482;
 /** Lessons listed at a time in a tutorial's side panel, and the height of each. */
 const LESSONS_SHOWN = 6;
 const LESSON_H = 19;
@@ -233,6 +233,9 @@ export class BattleScene extends Phaser.Scene {
   /** The commander's portrait and name plate, or the corps key, above or below the info text. */
   private infoPlate!: Phaser.GameObjects.Container;
   private plateKey = '';
+  /** The picture, name and kind of the unit in the side panel. */
+  private unitHead!: Phaser.GameObjects.Container;
+  private headKey = '';
   /** The crab whose details were clicked, kept in the side panel. */
   private crabFocus: number | null = null;
   private logText!: Phaser.GameObjects.Text;
@@ -1588,7 +1591,7 @@ export class BattleScene extends Phaser.Scene {
     this.views.clear();
     for (const u of this.state.units) {
       const mine = u.side === this.state.active;
-      const v = makeUnitCounter(this, u, mine, corpsOf(this.state).byUnit.get(u.id), mine);
+      const v = makeUnitCounter(this, u, mine, corpsOf(this.state).byUnit.get(u.id), mine, veteranStars(this.state, u));
       this.unitLayer.add(v);
       this.views.set(u.id, v);
       this.lastSeen.set(u.id, { x: u.x, y: u.y });
@@ -1966,6 +1969,8 @@ export class BattleScene extends Phaser.Scene {
     this.infoText = this.add.text(x + 16, MAP_Y + 222, '', { ...lettering(14), color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
     this.infoPlate = this.add.container(0, 0);
     this.plateKey = '';
+    this.unitHead = this.add.container(0, 0);
+    this.headKey = '';
     this.add.rectangle(x + 12, MAP_Y + INFO_END, w - 24, 1, 0x8b7d5a).setOrigin(0);
     this.lossText = this.add.text(x + 16, MAP_Y + INFO_END + 7, '', { ...lettering(12), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 32);
     this.logText = this.add.text(x + 16, MAP_Y + INFO_END + 28, '', { ...lettering(12), color: '#4a3f2c', lineSpacing: 2 }).setWordWrapWidth(w - 32);
@@ -2107,23 +2112,23 @@ export class BattleScene extends Phaser.Scene {
     const focus = ghost ?? (h ? unitAt(this.state, h.x, h.y) : this.selected);
     // a crab under the pointer, or the one clicked when the pointer is on no unit
     const crab = focus ? undefined : ((h && crabAt(this.state, h.x, h.y)) || (this.crabFocus !== null ? crabById(this.state, this.crabFocus) : undefined));
-    const top = MAP_Y + 222 + (focus ? this.showPlate(focus) : crab ? this.showCrabPlate(crab) : 0);
+    const plate = focus ? this.showPlate(focus) : crab ? this.showCrabPlate(crab) : 0;
+    const top = MAP_Y + 222 + plate + this.showUnitHead(focus, MAP_Y + 222 + plate);
     if (crab) out.push(...this.crabDetails(crab));
     if (focus) {
-      const st = UNIT_STATS[focus.type];
       const r = attackRange(this.state, focus, focus);
-      out.push(`${focus.name}`);
       const command = belongsTo(this.state, focus.id);
       if (command) out.push(command);
       out.push(`${focus.leader}`);
-      out.push(`${SIDE_COLORS[focus.side].name} ${st.label}  ·  Strength ${displayHp(focus)}/10`);
       const stars = veteranStars(this.state, focus);
       if (stars) out.push(`Veteran ${'★'.repeat(stars)}  ·  +${Math.round(stars * VETERAN_BONUS * 100)}% damage`);
       out.push(`${isAground(this.state, focus) ? 'Cannot move' : `Move ${moveOf(this.state, focus)}`}  ·  ${r.max < r.min ? 'Cannot fight' : `Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}`}${focus.acted ? '  ·  done' : ''}`);
       const armor = armorOf(this.state, focus);
       if (armor) out.push(`${focus.type === 'ironclad' ? 'Heavy armor' : 'Shallow water around her'}: -${Math.round(armor * 100)}% damage taken`);
+      const marching = this.marchLeft(focus);
+      if (marching) out.push(marching);
       if (ghost) out.push(`Not here yet: due ${this.dueIn(this.pinned!)}.`);
-      else if (top === MAP_Y + 222) out.push(st.description);
+      else if (!plate) out.push(UNIT_STATS[focus.type].description);
       out.push('');
     }
     const coming = this.hoveredArrival();
@@ -2131,6 +2136,9 @@ export class BattleScene extends Phaser.Scene {
       const n = coming.units.length;
       out.push(`${SIDE_COLORS[coming.side].name} reinforcements: ${n} unit${n > 1 ? 's' : ''} due ${this.dueIn(coming)}, near the ghost units. ${this.pinned ? 'Click one for its details.' : 'Click to keep them on the map.'}`, '');
     }
+    // a far tile under the pointer: how long the selected unit would take to march there
+    const plan = h && !focus && !crab && this.mode === 'selected' ? this.marchPlan(h) : null;
+    if (plan) out.push(`${this.selected!.name}: ${plan.legs.length - 1 === 1 ? 'one more turn' : `${plan.legs.length - 1} more turns`} to march here, arriving on turn ${this.state.turn + plan.legs.length - 1}.`, '');
     if (h && !crab) {
       const t = terrainAt(this.state, h.x, h.y);
       const info = TERRAIN[t];
@@ -2150,6 +2158,34 @@ export class BattleScene extends Phaser.Scene {
     const room = MAP_Y + INFO_END - 8 - top;
     for (const size of [17, 16, 15, 14, 13]) if (this.infoText.setFontSize(size).height <= room) break;
     if (!focus && !crab) this.showCorpsKey(this.infoText.y + this.infoText.height + 6);
+  }
+
+  /** What the unit under the pointer is: a small picture, its name, its kind and strength. Returns the height used. */
+  private showUnitHead(u: Unit | undefined | null, y: number): number {
+    const key = u ? `${u.id}:${y}:${displayHp(u)}` : '';
+    if (key !== this.headKey) {
+      this.headKey = key;
+      this.unitHead.removeAll(true);
+      if (u) {
+        const x = PANEL_X + 16;
+        const tw = PANEL_W - 32 - 50;
+        const name = this.add.text(x + 50, y + 2, u.name, { ...lettering(16, 'bold'), color: INK });
+        const kind = this.add.text(x + 50, y + 23, `${SIDE_COLORS[u.side].name} ${UNIT_STATS[u.type].label}  ·  Strength ${displayHp(u)}/10`, { ...lettering(14), color: INK });
+        for (const t of [name, kind]) t.setScale(Math.min(1, tw / t.width));
+        this.unitHead.add([makeUnitIcon(this, u, x + 21, y + 21, 42), name, kind]);
+      }
+    }
+    return u ? 47 : 0;
+  }
+
+  /** How long a unit under marching orders still has to go, for the side that gave them. */
+  private marchLeft(u: Unit): string | null {
+    const path = u.march && u.side === this.state.active && marchPath(this.state, u, u.march);
+    if (!path) return null;
+    // as on the map: the next day's march comes at the end of this turn, or of the next if it has moved already
+    const days = marchLegs(this.state, u, path, { x: u.x, y: u.y }).length - 1;
+    const left = days - 1 + (u.acted ? 1 : 0);
+    return `Marching: ${left <= 0 ? 'there at the end of this turn' : `${left} turn${left > 1 ? 's' : ''} left, there on turn ${this.state.turn + left}`}`;
   }
 
   /** A crab's commander, rank, corps and joke bonus, like a unit's commander plate. Returns the height used. */

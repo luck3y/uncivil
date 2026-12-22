@@ -1,0 +1,11 @@
+Mobile Bay: picture for a Union victory
+=======================================
+
+Shows:  Farragut's fleet around the Tennessee. A print from the same year.
+Battle: Mobile Bay, August 5, 1864
+Used:   in the newspaper after the battle, when the Union side wins
+By:     Popular print, 1864, Library of Congress
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Great_naval_victory_in_Mobile_Bay,_Aug._5th_1864_LCCN2001704280.jpg
+
+A historical picture, not pixel art. Cropped, reduced and turned gray for the game.

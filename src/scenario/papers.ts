@@ -185,7 +185,10 @@ export const PAPERS: Record<string, BattlePapers> = {
       text: "On March 8 the Virginia sank the Cumberland and burned the Congress, the worst day the United States Navy would have until 1941. The Minnesota, hard aground, was left for the morning.\n\nIn the morning the Monitor was there. The two ironclads fought for about three hours, often touching, and neither could sink the other. The Virginia went back to Norfolk with the tide. The blockade stayed, and both sides claimed the victory.",
       losses: 'Union: 261 killed and 108 wounded. Confederate: 7 killed and 17 wounded.',
     },
-    pictures: {},
+    pictures: {
+      union: { file: 'hampton-roads-union', caption: "The Monitor and the Virginia, as shown to paying New Yorkers on Madison Avenue." },
+      confederate: { file: 'hampton-roads-confederate', caption: "The battle seen from the shore, with a Union ship on fire. Kurz and Allison print, 1889." },
+    },
   },
   'shiloh-1862': {
     place: 'Pittsburg Landing, Tennessee',
@@ -371,7 +374,10 @@ export const PAPERS: Record<string, BattlePapers> = {
       text: "The assault on Kuhn's Wharf failed, but out in the channel the Bayou City rammed and boarded the Harriet Lane. Her captain was killed, and a Confederate major found his own son dying on her deck. The Westfield was blown up, and her commander with her when the charge went off too soon.\n\nThe 42nd Massachusetts surrendered and the rest of the squadron sailed away. Galveston stayed Confederate until the end of the war.",
       losses: 'Union: about 420 captured, one gunboat taken and one blown up. Confederate: 26 killed and 117 wounded.',
     },
-    pictures: {},
+    pictures: {
+      union: { file: 'galveston-union', caption: "The gunboat Harriet Lane, which the rebels did not get. Clary Ray, about 1898." },
+      confederate: { file: 'galveston-confederate', caption: "The Bayou City takes the Harriet Lane. Wood engraving, 1866." },
+    },
   },
   'stones-river-1862': {
     place: 'Murfreesboro, Tennessee',
@@ -692,7 +698,10 @@ export const PAPERS: Record<string, BattlePapers> = {
       text: "The monitor Tecumseh struck a torpedo and sank in moments with 94 men. When the Brooklyn stopped short of the minefield, Farragut took the Hartford around her and straight across it. Nothing went off.\n\nThe Tennessee then fought the whole fleet alone until she could neither steer nor fire. The forts gave up within three weeks. With Atlanta's fall in September, the news helped to elect Lincoln again.",
       losses: 'Union: 151 killed and 177 wounded. Confederate: 13 killed, 22 wounded and about 1,600 captured, most of them with the forts.',
     },
-    pictures: {},
+    pictures: {
+      union: { file: 'mobile-bay-union', caption: "The fleet closes in on the ram Tennessee. Print, 1864." },
+      confederate: { file: 'mobile-bay-confederate', caption: "Fort Morgan and our fleet, as drawn for a Yankee paper. Harper's Weekly, 1864." },
+    },
   },
   'cedar-creek-1864': {
     place: 'Middletown, Virginia',

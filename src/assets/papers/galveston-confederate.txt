@@ -1,0 +1,11 @@
+Galveston: picture for a Confederate victory
+============================================
+
+Shows:  The Bayou City captures the Harriet Lane. Wood engraving, 1866.
+Battle: Galveston, January 1, 1863
+Used:   in the newspaper after the battle, when the Confederate side wins
+By:     Alfred H. Guernsey and Henry M. Alden, 1866
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:CSBayouCity-capturesLane.jpg
+
+A historical picture, not pixel art. Cropped, reduced and turned gray for the game.
