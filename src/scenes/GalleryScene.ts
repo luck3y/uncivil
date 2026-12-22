@@ -8,7 +8,7 @@ import { addAudioControls } from '../ui/musicToggle';
 import { openPage } from '../ui/newspaper';
 import { BONUS_EFFECT, bonusOfCharacter } from '../engine/bonus';
 import { makePortrait } from '../ui/portraits';
-import { loadCrab, CRAB_BIOS, CRAB_FACE, CRAB_SPEAKER } from '../ui/crab';
+import { loadCrab, CRAB_BIOS, CRAB_FACE, CRAB_HEARTS, CRAB_SAYINGS, CRAB_SPEAKER } from '../ui/crab';
 import { crabSeen } from '../ui/settings';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
@@ -200,11 +200,14 @@ export class GalleryScene extends Phaser.Scene {
     ]);
     // the crab tells a different life story each time its page is opened
     let about = p.about;
+    let story = p.story;
     if (crab) {
       let pick = Phaser.Math.Between(0, CRAB_BIOS.length - 1);
       if (pick === this.lastBio) pick = (pick + 1) % CRAB_BIOS.length;
       this.lastBio = pick;
-      about = [p.about[0], ...CRAB_BIOS[pick], ...p.about.slice(1)];
+      about = [p.about[0], ...CRAB_BIOS[pick], Phaser.Utils.Array.GetRandom(CRAB_HEARTS), ...p.about.slice(1)];
+      // and something it once said, where the rest of the Gallery has a quote
+      if (story) story = { ...story, quote: Phaser.Utils.Array.GetRandom(CRAB_SAYINGS) };
     }
     const by = y + h - 72;
     const top = y + 132;
@@ -217,7 +220,7 @@ export class GalleryScene extends Phaser.Scene {
       const bonus = commander ? bonusOfCharacter(ch) : undefined;
       if (bonus) ty += wrap(text(ty, `★ Battle bonus: ${bonus.name}, ${BONUS_EFFECT[bonus.kind]}${bonus.kind === 'guns' ? '' : ' for the units they lead'}, while on the field`, 16, '#8a5a00', 'bold')).height + 8;
       for (const s of about) ty += wrap(text(ty, s, 16, INK)).height + 6;
-      if (p.story) items.push(...this.addStory(p.story, x + 34, Math.max(y + 312, ty), w - 68 - narrow, bottom));
+      if (story) items.push(...this.addStory(story, x + 34, Math.max(y + 312, ty), w - 68 - narrow, bottom));
       const end = Math.max(...items.map((o) => (o as Phaser.GameObjects.Text).y + (o as Phaser.GameObjects.Text).height));
       return { items, end };
     };

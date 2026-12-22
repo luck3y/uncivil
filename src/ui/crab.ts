@@ -389,6 +389,8 @@ export const CRAB_RISING = [
   'A giant enemy crab appears! Attack its weak point for massive damage. If you can find it.',
   'This is based on a famous battle in history. It was famous for the crab.',
   'Your generals drew their maps carefully. None of them drew ME.',
+  'Which of you called me a lobster? Nobody leaves until somebody owns up.',
+  'I was not invited to your war. I am never invited to anything. I came anyway, and I am OFFENDED.',
 ];
 
 /** What it says at the start of each of its moves, one picked at random. */
@@ -470,6 +472,13 @@ export const CRAB_LINES = [
   'Your history books never mentioned me. Your history books were badly researched.',
   'They will call it the Battle of the Giant Enemy Crab. They will call it that because of me.',
   'Riiiidge Racer! No? Never mind. Pinch time.',
+  "I could have been a lobster. I had the claws. I had the color, once boiled. But no. 'Sideways,' they said. 'Always sideways.'",
+  'Nobody fires a cannon at a lobster. Nobody. They put it on a plate, with BUTTER. They write it a MENU.',
+  'Did you just salute that officer? I did not get a salute. I am counting.',
+  'That drummer looked at me. With his EYES. Unforgivable.',
+  'I am not a lobster. Lobsters are long and stupid and beloved. I am short and clever and nobody brings me flowers.',
+  'You call that a bayonet charge? You did not even introduce yourselves. Rude. Very rude.',
+  'Your sketch artist gave me eight legs. I have TEN. I will be speaking to his family.',
 ];
 
 /** Its voice: a slow, grinding growl. */
@@ -563,6 +572,8 @@ export const CRAB_TRIUMPH = [
   'Neither North nor South. The winner is DOWN. Down in the deep, where I return.',
   'A fine battle. Delicious, even. Do call again.',
   'It is done, General. It is over. And it was... inevitable.',
+  'Let that be a lesson. Next time, wipe your feet before you fight on my roof.',
+  'A lobster could not have done that. Write it down. Write it in your history books, in INK.',
   'No more smell. No more wool. Only quiet, salt and sand. Perfect.',
   'Weak point? What weak point? Massive damage, all of it mine.',
 ];
@@ -577,6 +588,9 @@ export const CRAB_DYING = [
   'Butter... no... not the butter...',
   'Everything that has a beginning... has an end... even a crab...',
   'Only... a crab... after all...',
+  'Tell her... tell the lobster... her parents were right...',
+  'If I had been... a lobster... you would have... cooked me properly...',
+  'Killed... by people... who never once said... please...',
   'You found it... my weak point... massive... damage...',
 ];
 
@@ -593,12 +607,14 @@ export const CRAB_BIOS: string[][] = [
     'Its early life is obscure. It claims to have studied at Harvard, which Harvard denies, and at Yale, which Yale has asked us not to print.',
     'It came ashore in Virginia during the Peninsula campaign, mistaking General McClellan\'s army for a picnic. It was not entirely wrong. McClellan reported it as 200,000 crabs and asked for reinforcements.',
     'It has been court-martialed by both armies in its absence, and sentenced to be shot by both. Neither sentence has been carried out, for want of volunteers.',
+    'It keeps a list of everyone who has offended it. The list is longer than the Army Register, and includes the Army Register.',
   ],
   [
     'Of uncertain age. A naturalist who counted the rings on its shell gave up at four hundred, saying he had a train to catch, and has not been seen since.',
     'It speaks fluent English, passable French and a little Latin, all of it rudely. Its grammar was learned from sailors, and it shows.',
     'It holds no rank in either army, though it has been offered several, chiefly by officers standing very close to it at the time.',
     'Its tactics are studied at West Point, in a course of one lecture. The lecture is: "Run sideways."',
+    'It once applied to be a lobster. The application was returned unopened, and it has not been the same since.',
   ],
   [
     'The creature first came to public notice at a church supper in Maryland in 1862, where it ate the supper, the church and, by some accounts, the Methodists.',
@@ -613,3 +629,19 @@ export const CRAB_BIOS: string[][] = [
     'It has never once returned a salute. Asked why, it said it had too many hands to know which one to use, and anyway it did not care to.',
   ],
 ];
+
+/** The giant crab's love life, for its Gallery page: one picked at random. */
+export const CRAB_HEARTS = [
+  "Relationship status: it's complicated. Engaged since 2731 B.C. to a lighthouse, which has not been told.",
+  'Relationship status: in a relationship for 4,553 years. She is a reef. They are taking things slowly.',
+  'Relationship status: widowed, eleven times. It does not wish to discuss the circumstances, and it is not asked twice.',
+  'Relationship status: single. It describes itself as "loyal, ambitious, and enormous." Respondents have described it as "the last thing I saw."',
+  "Relationship status: separated. It and Mrs. Crab have lived apart since the Flood, on account of the Flood.",
+  "Relationship status: courting the U.S.S. Monitor, by letter. The Monitor's replies are thought to have been written by the crew.",
+  'Relationship status: seeing someone. It will not say who, only that she is "very big in the Atlantic."',
+  'Relationship status: very fishy.',
+  'Relationship status: seeing a lobster. Her parents disapprove. So does everyone who has met either of them.',
+];
+
+/** Everything it has said, for the quote on its Gallery page. */
+export const CRAB_SAYINGS = [...CRAB_RISING, ...CRAB_LINES, ...CRAB_WARNINGS, ...CRAB_TRIUMPH];

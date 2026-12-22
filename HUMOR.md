@@ -27,6 +27,12 @@ Notes on the game's comic voice, for anyone writing lines, headlines or stories 
   short (about 60 characters) because the paper doesn't shrink them.
 - **The crab is sassy and a little uneducated**: brash, self-satisfied, bad Latin ("Veni, vidi, pisces"),
   meme-ish lines when charging its laser. Its "didn't finish school" lines are some of the best in the game.
+- **Lobster envy:** the crab can't stand being taken for a lobster, and secretly wishes it were one. It is
+  touchy when lobsters come up, and wistful when it thinks nobody is listening ("I could have been a lobster.
+  I had the claws... 'Sideways,' they said."). It is seeing a lobster; her parents disapprove.
+- **Easily offended:** for all its size, the crab takes offense at almost anything: a salute it didn't get,
+  "good afternoon", a sketch with the wrong number of legs, a cannon fired at it without a proper introduction.
+  The bigger the army, the smaller the slight it will notice.
 - **Borrowed famous lines, bent to the crab:** WWI quotes work well (Foch's "My center is giving way...",
   "Retreat? Hell, no!", Haig), as do Caesar ("We came, we saw, we were crabbed") and other famous lines.
   Twist the original just enough that it's still recognizable.
