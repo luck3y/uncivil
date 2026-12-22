@@ -523,11 +523,23 @@ export const CRAB_WARNINGS = [
  */
 let cameoUp = false;
 
+/** What is left for it to say outside battles: its warnings and battle lines, shuffled, none twice until all are said. */
+let unsaid: string[] = [];
+let lastSaid = '';
+
+function nextCameoLine(): string {
+  if (!unsaid.length) {
+    unsaid = Phaser.Utils.Array.Shuffle([...CRAB_WARNINGS, ...CRAB_LINES]);
+    if (unsaid[unsaid.length - 1] === lastSaid) unsaid.reverse(); // not the same line twice across a reshuffle
+  }
+  return (lastSaid = unsaid.pop()!);
+}
+
 export function crabCameo(scene: Phaser.Scene) {
   if (cameoUp) return; // one crab at a time
   cameoUp = true;
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => (cameoUp = false)); // left the screen while it was up
-  const text = pick(CRAB_WARNINGS);
+  const text = nextCameoLine();
   sfx.play((s, t) => s.explosion(t));
   scene.cameras.main.shake(1200, 0.012);
   music.unlock();
@@ -539,7 +551,8 @@ export function crabCameo(scene: Phaser.Scene) {
   const fy = GAME_H - size / 2 - 50;
   const face = scene.textures.exists(CRAB_FACE) ? scene.add.image(fx, GAME_H + size, CRAB_FACE).setScale(size / 256) : null;
   const w = 470;
-  const h = 150;
+  const words = scene.add.text(0, 0, text, { ...lettering(18), color: INK, lineSpacing: 4 }).setWordWrapWidth(w - 56);
+  const h = Math.max(150, Math.ceil(words.height) + 62); // taller for its longer speeches
   // a speech bubble over its head, kept on the screen, with a tail down to it
   const bx = Math.min(GAME_W - w - 12, fx - w / 2);
   const by = fy - size / 2 - 24 - h;
@@ -551,7 +564,7 @@ export function crabCameo(scene: Phaser.Scene) {
   box.add(tail);
   box.add(dialogPanel(scene, bx, by, w, h));
   box.add(plaque(scene, bx + 24, by, 'The Giant Enemy Crab', 'red', { size: 16 }));
-  box.add(scene.add.text(bx + 28, by + 30, text, { ...lettering(18), color: INK, lineSpacing: 4 }).setWordWrapWidth(w - 56));
+  box.add(words.setPosition(bx + 28, by + 30));
   // a click anywhere puts it away
   const shade = scene.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.35).setOrigin(0).setInteractive();
   layer.add([shade, box, ...(face ? [face] : [])]);
