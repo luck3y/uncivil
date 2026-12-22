@@ -99,6 +99,24 @@ export const STORIES: Record<string, Story> = {
   blair: {
     note: 'In 1861 he helped keep Missouri in the Union, raising German volunteers in St. Louis. In 1868 he ran for vice president.',
   },
+  ellet: {
+    note: "An engineer who built what was then the longest bridge in the world, at Wheeling. He offered his ram ships to the navy, and to the Tsar of Russia, before anyone took them. At Memphis he was the only Union man badly hurt: shot in the knee, he would not let them take the leg, and died of it.",
+  },
+  awellet: {
+    note: "One of a whole family of Ellets who commanded rams: his brother, his nephews and later others. After Charles died he took over the fleet, which became the Mississippi Marine Brigade and had nothing to do with the Marines.",
+  },
+  chdavis: {
+    note: "An astronomer who studied the tides, and helped to found the National Academy of Sciences in 1863. He took over the river gunboats one day before the rebels sank two of them, and got his own back at Memphis four weeks later.",
+  },
+  walke: {
+    note: "He ran the Carondelet past the guns of Island No. 10 at night, in a thunderstorm. He also drew and painted the river battles that he fought in, and his pictures are still used in books.",
+  },
+  jemontgomery: {
+    note: "A riverboat captain who picked other riverboat captains to command the cottonclads. They beat the ironclads at Plum Point, and lost seven boats out of eight at Memphis. He got ashore in Arkansas. Nobody is quite sure whether his first name was James or Joseph.",
+  },
+  mjthompson: {
+    note: "The Swamp Fox of Missouri. As mayor of St. Joseph he saw off the first rider of the Pony Express, in 1860. One of the cottonclads was named after him, and he watched the battle in which she blew up.",
+  },
   buchanan: {
     note: "The first superintendent of the Naval Academy, and the Confederacy's only full admiral. He was wounded in the Virginia at Hampton Roads, and again in the Tennessee when he took on Farragut's whole fleet with one ship.",
   },

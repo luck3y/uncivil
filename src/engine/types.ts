@@ -267,6 +267,10 @@ export interface Scenario {
   flagship?: { side: Side; unit: string; name: string; /** what the result says */ lost: string; /** how much less every hit on her does, 0-1 */ armor?: number };
   /** How much less every hit does to a ship with extra armor, 0-1, by unit id. A flagship can have its own above. */
   armor?: Record<string, number>;
+  /** Ships built to ram: an attack on a ship right beside them does more damage (RAM_BONUS). */
+  rams?: string[];
+  /** Ships without guns, which can only attack what is right beside them. */
+  unarmed?: string[];
   /** Ships that are aground or at anchor: they can fire, but not move. */
   aground?: string[];
   /** Who laid the torpedoes (the 'mines' tiles). Their own ships know the way through. */

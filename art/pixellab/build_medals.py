@@ -67,6 +67,21 @@ EXTRA = [
         '..WWwwWWwwWWwwWWww...',
         '....WWwwWWwwWWww.....',
     ]),
+    # Memphis: a river steamer with two tall stacks and a paddle wheel, on river green and cotton white
+    (('#2f6a4a', '#f0ede2', '#1c2f5c'), [
+        '......#...#..........',
+        '......#...#..........',
+        '......#...#..........',
+        '......#...#....###...',
+        '...##########.#ggg#..',
+        '...#o#o#o#o##.#g#g#..',
+        '.##############ggg#..',
+        '#cc#cc#cc#cc#cc####..',
+        '.################....',
+        'WwwWWwwWWwwWWwwWWwwWW',
+        '..WWwwWWwwWWwwWWww...',
+        '....WWwwWWwwWWww.....',
+    ]),
 ]
 
 

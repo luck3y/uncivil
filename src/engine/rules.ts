@@ -318,6 +318,7 @@ export function spotter(state: GameState, side: Side, at: Point): Unit | undefin
 
 export function attackRange(state: GameState, unit: Unit, from: Point): { min: number; max: number } {
   const s = UNIT_STATS[unit.type];
+  if (state.scenario.unarmed?.includes(unit.id)) return { min: 1, max: 1 };
   let max = s.maxRange;
   if (s.guns && isHigh(terrainAt(state, from.x, from.y))) max += 1;
   if (hasBonus(state, unit, 'guns')) max += 1;
@@ -365,6 +366,7 @@ export function computeDamage(
     (hasBonus(state, attacker, 'attack') ? ATTACK_BONUS : 1) *
     (hasBonus(state, defender, 'defend') ? DEFEND_BONUS : 1) *
     (1 - armorOf(state, defender)) *
+    ramFactor(state, attacker, defender) *
     difficultyFactor(state, attacker.side, defender.side) *
     flankFactor(state, attacker, defender) *
     veteranFactor(state, attacker) *
@@ -378,6 +380,13 @@ export function computeDamage(
 /** A ship's extra armor, or the shallow water around her: how much less every hit on her does, 0-1. */
 export const armorOf = (state: GameState, u: Unit): number =>
   state.scenario.armor?.[u.id] ?? (state.scenario.flagship?.unit === u.id ? state.scenario.flagship.armor ?? 0 : 0);
+
+/** What a ram's attack on a ship right beside her is multiplied by. */
+export const RAM_BONUS = 2;
+export const isRam = (state: GameState, u: { id: string }): boolean => !!state.scenario.rams?.includes(u.id);
+/** Only on her own turn, for ramming takes a run-up: a ram that fires back does so with what guns she has. */
+const ramFactor = (state: GameState, attacker: Unit, defender: Unit): number =>
+  isRam(state, attacker) && attacker.side === state.active && isBoat(defender) && manhattan(attacker, defender) === 1 ? RAM_BONUS : 1;
 
 /** Aground or at anchor: she can fire, but not move. */
 export const isAground = (state: GameState, u: { id: string }): boolean => !!state.scenario.aground?.includes(u.id);

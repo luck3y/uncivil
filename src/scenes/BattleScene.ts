@@ -16,6 +16,8 @@ import {
   comingArrivals,
   createGame,
   armorOf,
+  isRam,
+  RAM_BONUS,
   isAground,
   displayHp,
   endTurn,
@@ -2126,7 +2128,8 @@ export class BattleScene extends Phaser.Scene {
       if (stars) out.push(`Veteran ${'★'.repeat(stars)}  ·  +${Math.round(stars * VETERAN_BONUS * 100)}% damage`);
       out.push(`${isAground(this.state, focus) ? 'Cannot move' : `Move ${moveOf(this.state, focus)}`}  ·  ${r.max < r.min ? 'Cannot fight' : `Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}`}${focus.acted ? '  ·  done' : ''}`);
       const armor = armorOf(this.state, focus);
-      if (armor) out.push(`${focus.type === 'ironclad' ? 'Heavy armor' : 'Shallow water around her'}: -${Math.round(armor * 100)}% damage taken`);
+      if (armor) out.push(`${focus.type === 'ironclad' ? 'Heavy armor' : isRam(this.state, focus) ? 'Thick timber sides' : 'Shallow water around her'}: -${Math.round(armor * 100)}% damage taken`);
+      if (isRam(this.state, focus)) out.push(`Ram: x${RAM_BONUS} damage to a ship beside her`);
       const marching = this.marchLeft(focus);
       if (marching) out.push(marching);
       if (ghost) out.push(`Not here yet: due ${this.dueIn(this.pinned!)}.`);

@@ -68,6 +68,12 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 13047, killed: 1754, wounded: 8408, missing: 2885 }, confederate: { total: 10699, killed: 1728, wounded: 8012, missing: 959 } },
     note: WIKI,
   },
+  'memphis-1862': {
+    // the sources give no numbers for the crews: these are rough, for turning the game's losses into men
+    strength: { union: side('five ironclads and four rams', 1300), confederate: side('eight cottonclads', 650) },
+    losses: { union: { total: 1, wounded: 1 }, confederate: { total: 250, missing: 150 } },
+    note: "The one Union casualty was Charles Ellet, who died of his wound. About 100 Confederates were killed or wounded, and 150 captured. From the battle's Wikipedia article.",
+  },
   'gaines-mill-1862': {
     strength: { union: side('34,214', 34214), confederate: side('57,018', 57018) },
     losses: { union: { total: 7337, killed: 1005, wounded: 3107, missing: 3236 }, confederate: { total: 7993, killed: 1483, wounded: 6402, missing: 108 } },

@@ -168,7 +168,7 @@ function threatAt(state: GameState, u: Unit, p: Point): number {
   for (const e of enemiesOf(state, u.side)) {
     const s = UNIT_STATS[e.type];
     const d = manhattan(e, p);
-    const reach = (s.indirect ? 0 : s.move) + s.maxRange + (s.guns && isHigh(terrainAt(state, e.x, e.y)) ? 1 : 0);
+    const reach = (s.indirect ? 0 : s.move) + (state.scenario.unarmed?.includes(e.id) ? 1 : s.maxRange) + (s.guns && isHigh(terrainAt(state, e.x, e.y)) ? 1 : 0);
     if (d <= reach) t += e.hp / 100;
   }
   return t;
@@ -336,7 +336,7 @@ function signalPost(state: GameState, u: Unit): Point | null {
 export function planUnit(state: GameState, u: Unit): UnitAction {
   if (crabAlive(state)) return planVsCrab(state, u);
   const order = effectiveOrder(state, u);
-  const stats = UNIT_STATS[u.type];
+  const stats = state.scenario.unarmed?.includes(u.id) ? { ...UNIT_STATS[u.type], maxRange: 1 } : UNIT_STATS[u.type];
   let goals = goalsFor(state, u, order);
   if (u.type === 'engineer') {
     const plan = planEngineer(state, u, order);

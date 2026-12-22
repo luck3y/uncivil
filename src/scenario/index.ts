@@ -21,6 +21,7 @@ import { GAINES_MILL } from './gainesmill';
 import { GALVESTON } from './galveston';
 import { GETTYSBURG } from './gettysburg';
 import { HAMPTON_ROADS } from './hamptonroads';
+import { MEMPHIS } from './memphis';
 import { MOBILE_BAY } from './mobilebay';
 import { NASHVILLE } from './nashville';
 import { PERRYVILLE } from './perryville';
@@ -35,7 +36,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, SHILOH, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -76,6 +77,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "In the West, Grant has pushed up the river, deep into Tennessee. His army is camped at Pittsburg Landing, waiting for Buell. Nobody expects to be attacked.",
     confederate:
       'The war in the West is going badly. Nashville is lost, the first Southern capital to fall. Johnston has gathered every man he can at Corinth, to destroy Grant before Buell can reach him.',
+  },
+  [MEMPHIS.id]: {
+    union:
+      "The rebels have given up Corinth, and with it the railroad, and with that Fort Pillow. The navy is going down the Mississippi to see what is left. A bridge builder named Ellet has come along with some steamboats he has filled with timber. He reports to the Secretary of War, who told the admirals about it afterward. The next city on the river is Memphis.",
+    confederate:
+      "Corinth is lost, and the army has gone from Memphis with everything it could carry. The city has eight river steamers left, armored with railroad iron and cotton. A month ago they sank two Union ironclads at Plum Point by running into them. Now they are out of coal, the enemy is an hour up the river, and it is too late to leave.",
   },
   [GAINES_MILL.id]: {
     union:

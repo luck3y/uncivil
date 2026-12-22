@@ -217,6 +217,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'shiloh-confederate', caption: "A Union battery is driven back on the real battle's first morning. Wood engraving, 1862." },
     },
   },
+  'memphis-1862': {
+    place: 'Memphis, Tennessee',
+    wikipedia: wiki('First_Battle_of_Memphis'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'MEMPHIS IS OURS!',
+        deck: 'The rebel fleet wiped out before breakfast. The citizens had good seats.',
+        text: "The Mississippi is open to Vicksburg. At sunrise on Friday the enemy's cottonclads came out in front of the city, and by half past seven there was hardly one of them left.\n\nMuch of this was done by Colonel Ellet, a builder of bridges, whose vessels carry no guns and simply run into people. The Navy wishes it to be known that it was also there.",
+      },
+      confederate: {
+        headline: 'COTTON CONQUERS IRON!',
+        deck: 'The River Defense Fleet beats five ironclads and saves Memphis.',
+        text: "Captain Montgomery and his steamboat men have beaten the Yankee fleet in full view of the city. Ladies on the bluff waved handkerchiefs. Several of the enemy's boats are now part of the river.\n\nThe captains attribute their success to not having taken orders from anyone. The generals have asked that this not be printed. Persons with coal to sell should apply at the landing, soon.",
+      },
+    },
+    history: {
+      headline: 'SEVEN BOATS OUT OF EIGHT',
+      deck: 'In less than two hours the Confederacy lost its river fleet.',
+      text: "With no coal to escape, eight cottonclads met five ironclads and Ellet's rams in front of Memphis. The Queen of the West sank the Colonel Lovell, and was rammed herself. In the confusion two Confederate boats seem to have hit each other. Only the General Earl Van Dorn got away.\n\nThe city surrendered before noon. Neither fleet had one commander: the rams took no orders from the navy, and the cottonclads took none from anyone.",
+      losses: 'Union: 1 mortally wounded. Confederate: about 100 killed or wounded and 150 captured.',
+    },
+    pictures: {
+      union: { file: 'memphis-union', caption: 'One of Ellet\'s rams comes to demand the city\'s surrender. Harper\'s Weekly, 1862.' },
+      confederate: { file: 'memphis-confederate', caption: 'The fight in front of the city. Lithograph by Middleton, Strobridge and Company.' },
+    },
+  },
   'gaines-mill-1862': {
     place: 'New Cold Harbor, Virginia',
     wikipedia: wiki("Battle_of_Gaines'_Mill"),

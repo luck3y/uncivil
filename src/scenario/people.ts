@@ -88,6 +88,13 @@ const LIVES: Record<string, [page: string, years: string]> = {
   getty: ['George_W._Getty', '1819–1901'],
   gibbon: ['John_Gibbon', '1827–1896'],
   gordon: ['John_B._Gordon', '1832–1904'],
+  // Memphis
+  chdavis: ['Charles_Henry_Davis', '1807–1877'],
+  awellet: ['Alfred_W._Ellet', '1820–1895'],
+  ellet: ['Charles_Ellet_Jr.', '1810–1862'],
+  walke: ['Henry_Walke', '1809–1896'],
+  jemontgomery: ['James_E._Montgomery', ''],
+  mjthompson: ['M._Jeff_Thompson', '1826–1876'],
   // Hampton Roads
   cjones: ['Catesby_ap_Roger_Jones', '1821–1877'],
   jbsmith: ['Joseph_B._Smith', '1826–1862'],
@@ -233,8 +240,6 @@ const WAITING: [id: string, name: string, side: Side, page: string, years: strin
   ['weitzel', 'Godfrey Weitzel', 'union', 'Godfrey_Weitzel', '1835–1884', 'An engineer and general, born in Germany. His troops occupied Richmond in April 1865.'],
   ['foote', 'Andrew H. Foote', 'union', 'Andrew_Hull_Foote', '1806–1863', 'Led the gunboats on the western rivers in 1862, at Fort Henry, Fort Donelson and Island No. 10.'],
   ['ddporter', 'David Dixon Porter', 'union', 'David_Dixon_Porter', '1813–1891', 'Led the mortar boats below New Orleans, and in 1863 ran his fleet past the guns of Vicksburg.'],
-  ['walke', 'Henry Walke', 'union', 'Henry_Walke', '1809–1896', 'Took the ironclad Carondelet past the batteries of Island No. 10 at night, in a thunderstorm.'],
-  ['ellet', 'Charles Ellet Jr.', 'union', 'Charles_Ellet_Jr.', '1810–1862', 'A builder of bridges who built the Union ram fleet, and led it at Memphis. He died of the wound he got there.'],
   ['ericsson', 'John Ericsson', 'union', 'John_Ericsson', '1803–1889', 'The Swedish-born inventor who designed the Monitor.'],
   ['vandorn', 'Earl Van Dorn', 'confederate', 'Earl_Van_Dorn', '1820–1863', 'Led the Confederate armies at Pea Ridge and Corinth in 1862.'],
   ['mahone', 'William Mahone', 'confederate', 'William_Mahone', '1826–1895', 'A railroad engineer. Led the counterattack at the Battle of the Crater, at Petersburg in 1864.'],

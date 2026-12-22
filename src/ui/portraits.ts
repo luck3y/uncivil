@@ -172,6 +172,11 @@ const LOOKS: Record<string, Look> = {
   sdgreene: { face: 'oval', hair: DARK, style: 'wavy', moustache: 'thick', brow: 'calm' },
   cjones: { face: 'gaunt', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
   jrtucker: { face: 'round', hair: GREY, style: 'short', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'calm', lined: true },
+  // Memphis
+  chdavis: { face: 'round', hair: GREY, style: 'receding', beard: 'sideburns', moustache: 'thick', brow: 'calm', lined: true },
+  awellet: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'long', moustache: 'thick', brow: 'stern' },
+  jemontgomery: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'worried' },
+  mjthompson: { face: 'gaunt', hair: BROWN, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'plumed', brow: 'stern' },
   // Brandy Station
   dmgregg: { face: 'gaunt', hair: DARK, style: 'receding', beard: 'long', moustache: 'thick', brow: 'calm' },
   duffie: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'curled', hat: 'kepi', brow: 'stern' },
@@ -280,7 +285,7 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'vandorn', 'mahone', 'gardner', 'gwsmith',
     ],
   },
-  // the last nine are for battles that may come later: they wait in the Gallery (WAITING in scenario/people.ts)
+  // some are for battles that may come later: they wait in the Gallery (WAITING in scenario/people.ts)
   {
     key: 'portraits-10',
     url: new URL('../assets/portraits/portraits-10.png', import.meta.url).href,
@@ -401,6 +406,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'fort-donelson-1862': ['ironclad', 'fort', 'camp'],
   'hampton-roads-1862': ['ironclad', 'gun', 'flag'],
   'shiloh-1862': ['camp', 'charge', 'infantry'],
+  'memphis-1862': ['ironclad', 'fort', 'flag'],
   'gaines-mill-1862': ['charge', 'gun', 'infantry'],
   'second-bull-run-1862': ['train', 'infantry', 'charge'],
   'antietam-1862': ['infantry', 'general', 'charge'],

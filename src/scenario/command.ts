@@ -132,6 +132,13 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 12, y: 13 }, next: { event: 'johnston_falls', leader: 'Beauregard', at: { x: 3, y: 13 } } }),
   ],
 
+  'memphis-1862': [
+    army('Western Gunboat Flotilla', 'Davis', 'u_benton u_louisville u_carondelet u_cairo u_stlouis u_pittsburgh', [
+      div('United States Ram Fleet', 'C. Ellet', 'u_queen u_monarch u_lancaster u_switzerland'),
+    ], { at: ['u_benton'] }),
+    army('River Defense Fleet', 'Montgomery', 'c_thompson c_lovell c_beauregard c_sumter c_bragg c_vandorn c_price c_rebel c_newboat', [], { at: ['c_rebel'] }),
+  ],
+
   'gaines-mill-1862': [
     army('Army of the Potomac', 'McClellan', 'u_cooke', [
       corps('V Corps', 'Porter', '', [

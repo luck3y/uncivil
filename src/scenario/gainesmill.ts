@@ -291,11 +291,11 @@ export const GAINES_MILL: Scenario = {
 
   edge: {
     union: {
-      text: "Your win at Shiloh makes even McClellan a little bolder: Caldwell's brigade is already with Porter.",
+      text: "Your win at Memphis makes even McClellan a little bolder: Caldwell's brigade is already with Porter.",
       unit: { id: 'u_caldwell', side: 'union', type: 'infantry', name: "Richardson's 1st Brigade (Caldwell)", leader: 'Brig. Gen. John Caldwell', x: 15, y: 10, hp: 40, order: { kind: 'defend', x: 14, y: 9, radius: 2 } },
     },
     confederate: {
-      text: "Your win at Shiloh lets the coast spare some men: Ripley's brigade is fit for a second day of fighting, and marches with A. P. Hill.",
+      text: "Your win at Memphis lets the coast spare some men: Ripley's brigade is fit for a second day of fighting, and marches with A. P. Hill.",
       unit: { id: 'c_ripley', side: 'confederate', type: 'infantry', name: "D. H. Hill's 5th Brigade (Ripley)", leader: 'Brig. Gen. Roswell Ripley', x: 9, y: 1, hp: 60 },
     },
   },
