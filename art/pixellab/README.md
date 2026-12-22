@@ -32,6 +32,8 @@ sharpshooter sheets drew their rows a few pixels off the 32-pixel grid, so `loos
 outline. The riders' and gunners' grays came out a mid gray, and `lighten.py` lifts them part of the way to match the
 infantry. Prompts for new Union sheets in the same
 style are in [`union-prompts.md`](union-prompts.md).
+Prompts for the engineers, signal corps and gunboats, for both sides, are in
+[`new-units-prompts.md`](new-units-prompts.md).
 
 Union figures face left in the game, Confederate ones right. The cut-out figures are in
 `src/assets/units`.

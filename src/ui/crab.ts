@@ -153,7 +153,7 @@ export const COMMANDER_BACK_TO_WAR = [
   'Tell the men the truce is off. Tell them gently; some of them made friends.',
   'Back to the war, then. At least the enemy has the decency to have only two arms.',
   'Not one word about the crab in the official report. We were fighting the enemy all along.',
-  'Return the borrowed ammunition to the other side. Then shoot it at them.',
+  'Give the other side back the ammunition we borrowed for the crab. Fire it at them; they will know it is theirs.',
   'I owe one of their fellows a canteen for the help with the crab. I will pay him in lead.',
   'Order the band to play something martial. And nobody whistle sea shanties.',
   'Regiments, about face! The enemy is back where it belongs: over there.',
