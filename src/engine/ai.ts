@@ -453,6 +453,8 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
         return d >= stats.minRange && d <= stats.maxRange + (stats.guns && isHigh(terrainAt(state, tile.x, tile.y)) ? 1 : 0);
       });
       if (inRange) pos += 2;
+      // two batteries side by side cannot hit each other, and would stand there for good
+      if (overdue && enemies.some((e) => manhattan(e, tile) < stats.minRange)) pos -= 20;
     } else {
       // civilians keep well away from danger
       // civilians, and engineers, who are too few to fight a line of battle

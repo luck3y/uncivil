@@ -13,6 +13,7 @@ import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { getAdvanced, getAnnihilation } from '../ui/settings';
 import { lettering, GAME_H, GAME_W, INK, INK_NUM, MAP_X, MAP_Y, SIDE_COLORS, TILE } from '../ui/theme';
+import { makePortrait } from '../ui/portraits';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
 import { startBattle } from './resume';
@@ -31,7 +32,7 @@ const DRAG = 10;
 const DETAIL = { x: 424, y: 144, right: 1226, bottom: 462 };
 const TABS = { map: 'The map', armies: 'Armies and commanders' } as const;
 /** The chain of command: where its rows start, how high they are, and how many fit. */
-const CHAIN = { y: 246, row: 18, rows: 12 };
+const CHAIN = { y: 246, row: 36, rows: 6 };
 const PRESENCE: Record<Officer['presence'], string> = { present: '#2f6b2a', coming: '#8a5a12', offsite: '#8a8069' };
 
 interface Row {
@@ -43,6 +44,12 @@ interface Row {
 /** "October 3-4, 1862" as "Oct 1862", for the list. */
 const monthOf = (date: string): string =>
   date.replace(/^([A-Z][a-z]{2})(.*?)(\d{4}).*$/, (_all, month: string, days: string, year: string) => `${month} ${month === 'Dec' && days.includes('Jan') ? Number(year) - 1 : year}`);
+
+/** "13. Second Bull Run (VA)", for the list. */
+const rowTitle = (i: number): string => {
+  const where = whereFought(BATTLES[i].id);
+  return `${i + 1}. ${BATTLES[i].title}${where ? ` (${where.short})` : ''}`;
+};
 
 /** "infantry", "ironclads", or "1 gunboat". */
 const nameOf = (type: UnitType, count: number): string => {
@@ -60,6 +67,8 @@ export class SelectScene extends Phaser.Scene {
   /** The first battle in view, and the one under the pointer. */
   private top = 0;
   private hover = -1;
+  /** The size of the names in the list, the same for all of them. */
+  private nameScale = 1;
   private bar!: Scrollbar;
   private randomMark!: Phaser.GameObjects.Rectangle;
   private tab: keyof typeof TABS = 'map';
@@ -103,6 +112,13 @@ export class SelectScene extends Phaser.Scene {
 
   /** The rows are made once, and filled with whichever battles are in view. */
   private buildList() {
+    // one size for every name, the largest at which the longest still fits beside its date
+    const ruler = this.add.text(0, 0, '', lettering(13)).setVisible(false);
+    const widest = (texts: string[]) => Math.max(...texts.map((t) => ruler.setText(t).width));
+    const dates = widest(BATTLES.map((b) => monthOf(b.date)));
+    ruler.setStyle(lettering(16, 'bold'));
+    this.nameScale = Math.min(1, (ROW_W - 28 - dates) / widest(BATTLES.map((_, i) => rowTitle(i))));
+    ruler.destroy();
     this.top = 0;
     this.hover = -1;
     this.rows = Array.from({ length: Math.min(ROWS, BATTLES.length) }, (_, k) => {
@@ -178,10 +194,8 @@ export class SelectScene extends Phaser.Scene {
       const i = this.top + k;
       const picked = i === this.picked;
       // the battles are in the order in which they were fought, so a number shows their place in the war
-      const where = whereFought(BATTLES[i].id);
-      title.setText(`${i + 1}. ${BATTLES[i].title}${where ? ` (${where.short})` : ''}`).setScale(1);
+      title.setText(rowTitle(i)).setScale(this.nameScale);
       date.setText(monthOf(BATTLES[i].date));
-      title.setScale(Math.min(1, (ROW_W - 32 - date.width) / title.width));
       box.setFillStyle(picked ? 0xffd84a : i === this.hover ? 0xfff6d8 : 0xe0d1a8, picked || i === this.hover ? 1 : 0.55);
       if (picked) box.setStrokeStyle(2, INK_NUM);
       else box.setStrokeStyle();
@@ -233,8 +247,11 @@ export class SelectScene extends Phaser.Scene {
     const tx = x + battle.width * TILE * k + 22;
     const tw = DETAIL.right - tx;
     const title = this.add.text(tx, y - 4, battle.title, { ...lettering(28, 'bold'), color: INK });
-    title.setScale(Math.min(1, tw / title.width));
-    layer.add(title);
+    // the longest name decides the size of them all; a random battle can have a longer one still
+    const longest = this.add.text(0, 0, '', lettering(28, 'bold'));
+    const widths = [title.width, ...BATTLES.map((b) => longest.setText(b.title).width)];
+    longest.destroy();
+    layer.add(title.setScale(Math.min(1, tw / Math.max(...widths))));
     const where = whereFought(battle.id);
     const facts = [random ? `${battle.date}  ·  a random battle` : `${battle.date}  ·  battle ${this.picked + 1} of ${BATTLES.length}`, ...(where ? [where.place] : [])];
     layer.add(this.add.text(tx, y + 32, facts.join('\n'), { ...lettering(15), color: '#6b5d42', lineSpacing: 2 }));
@@ -286,11 +303,18 @@ export class SelectScene extends Phaser.Scene {
           const at = CHAIN.y + i * CHAIN.row + CHAIN.row / 2;
           const there = this.add.text(left + w, at, o.where, { ...lettering(12, 'bold'), color: PRESENCE[o.presence] }).setOrigin(1, 0.5);
           const from = left + o.depth * 12;
-          const stars = this.add.text(from, at, '★'.repeat(o.stars), { ...lettering(10), color: '#b07d12' }).setOrigin(0, 0.5);
-          const start = from + (o.stars ? stars.width + 5 : 0);
-          const name = this.add.text(start, at, o.name, { ...lettering(13, o.depth ? '' : 'bold'), color: o.presence === 'offsite' ? '#8a8069' : INK }).setOrigin(0, 0.5);
-          name.setScale(Math.min(1, (left + w - there.width - 8 - start) / name.width), 1);
-          rows.add([stars, name, there]);
+          const faint = o.presence === 'offsite';
+          // the face, faded if they are not here; whoever has none still lines up with the others
+          if (o.person) rows.add(makePortrait(this, o.person, from + 13, at, 33).setAlpha(faint ? 0.55 : 1));
+          const start = from + 32;
+          const room = left + w - there.width - 8 - start;
+          const name = this.add.text(start, at - 8, o.name, { ...lettering(14, 'bold'), color: faint ? '#8a8069' : INK }).setOrigin(0, 0.5);
+          name.setScale(Math.min(1, room / name.width), 1);
+          const stars = this.add.text(start, at + 9, '★'.repeat(o.stars), { ...lettering(10), color: '#b07d12' }).setOrigin(0, 0.5);
+          const skip = o.stars ? stars.width + 5 : 0;
+          const post = this.add.text(start + skip, at + 8, o.post, { ...lettering(12), color: faint ? '#8a8069' : '#6b5d42' }).setOrigin(0, 0.5);
+          post.setScale(Math.min(1, (room - skip) / post.width), 1);
+          rows.add([name, stars, post, there]);
         });
       });
     };

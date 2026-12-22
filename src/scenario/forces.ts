@@ -1,10 +1,15 @@
 // What each side brings to a battle, for the screen where one is picked: its units by kind, and who commands whom.
 
-import type { GameState, Side, UnitSpec, UnitType } from '../engine/types';
-import { COMMANDS, everyUnit, seatOf, title, type Command, type Stars } from './command';
+import type { Character, GameState, Side, UnitSpec, UnitType } from '../engine/types';
+import { COMMANDS, everyUnit, leaderOf, seatOf, type Command, type Stars } from './command';
+import { personOf } from './leaders';
 
 export interface Officer {
   name: string;
+  /** The army, corps or division, or the office. */
+  post: string;
+  /** Their entry in the Gallery, for a portrait. */
+  person: Character | null;
   stars: Stars | 0;
   /** How far down the chain of command, 0 at the top. */
   depth: number;
@@ -54,14 +59,16 @@ export function forcesOf(game: GameState, side: Side): Forces {
     for (const c of list) {
       // someone whose men never came is still worth a line, if only to say so
       if (!everyUnit(c).some((id) => mine.has(id)) && !(depth && c.at === 'away')) continue;
-      officers.push({ name: title(game, c), stars: c.stars, depth, ...presence(c) });
+      const leader = leaderOf(game, c);
+      const person = personOf(sc.id, side, leader);
+      officers.push({ name: person?.name ?? leader, post: c.name, person: person?.id ? person : null, stars: c.stars, depth, ...presence(c) });
       walk(c.under, depth + 1);
     }
   };
   walk(COMMANDS[sc.id] ?? [], 0);
   // a random battle has one general on each side, and nobody over him
   if (!officers.length) {
-    for (const c of sc.characters.filter((p) => p.side === side)) officers.push({ name: `${c.name}, ${c.title}`, stars: 0, depth: 0, presence: 'present', where: 'Present' });
+    for (const c of sc.characters.filter((p) => p.side === side)) officers.push({ name: c.name, post: c.title, person: c, stars: 0, depth: 0, presence: 'present', where: 'Present' });
   }
   return { units: all.length, later: all.length - start.length, kinds, officers };
 }
