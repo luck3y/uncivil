@@ -106,6 +106,16 @@ const LIVES: Record<string, [page: string, years: string]> = {
   hollins: ['George_N._Hollins', '1799–1878'],
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
+  // Seven Pines
+  lowe: ['Thaddeus_S._C._Lowe', '1832–1913'],
+  keyes: ['Erasmus_D._Keyes', '1810–1895'],
+  casey: ['Silas_Casey', '1807–1882'],
+  naglee: ['Henry_Morris_Naglee', '1815–1886'],
+  gwsmith: ['Gustavus_Woodson_Smith', '1821–1896'],
+  pettigrew: ['J._Johnston_Pettigrew', '1828–1863'],
+  hatton: ['Robert_H._Hatton', '1826–1862'],
+  mjenkins: ['Micah_Jenkins', '1835–1864'],
+  bhuger: ['Benjamin_Huger_(general)', '1805–1877'],
   // Corinth
   cshamilton: ['Charles_Smith_Hamilton', '1822–1891'],
   tadavies: ['Thomas_Alfred_Davies', '1809–1899'],
@@ -298,15 +308,11 @@ const WAITING: [id: string, name: string, side: Side, page: string, years: strin
   ['doubleday', 'Abner Doubleday', 'union', 'Abner_Doubleday', '1819–1893', 'Fired the first Union shot of the war, at Fort Sumter. Led the I Corps on the first day at Gettysburg after Reynolds was killed.'],
   ['seymour', 'Truman Seymour', 'union', 'Truman_Seymour', '1824–1891', 'A captain at Fort Sumter, and later the Union commander at Olustee, in Florida.'],
   ['jcdavis', 'Jefferson C. Davis', 'union', 'Jefferson_C._Davis', '1828–1879', 'Was at Fort Sumter, and led a division at Pea Ridge.'],
-  ['keyes', 'Erasmus D. Keyes', 'union', 'Erasmus_D._Keyes', '1810–1895', 'Led the IV Corps on the Virginia Peninsula in 1862, at Seven Pines among other places.'],
   ['ord', 'Edward O. C. Ord', 'union', 'Edward_Ord', '1818–1883', 'Commanded the Army of the James in 1865, and helped cut off Lee at Appomattox.'],
   ['ericsson', 'John Ericsson', 'union', 'John_Ericsson', '1803–1889', 'The Swedish-born inventor who designed the Monitor.'],
   ['isstevens', 'Isaac I. Stevens', 'union', 'Isaac_Stevens', '1818–1862', 'First governor of Washington Territory, and first in his class at West Point. Killed at Chantilly, carrying the flag of his old regiment.'],
-  ['casey', 'Silas Casey', 'union', 'Silas_Casey', '1807–1882', "His division was overrun at Seven Pines, and he was blamed for it. That summer the army published his book on infantry tactics, which both sides used."],
   ['jmpalmer', 'John M. Palmer', 'union', 'John_M._Palmer_(politician)', '1817–1900', 'Led a division at Island No. 10 and after. Later governor of Illinois, and in 1896 he ran for president.'],
   ['mccown', 'John P. McCown', 'confederate', 'John_P._McCown', '1815–1879', "Held New Madrid in 1862, and led a division at Stones River. Before the war he collected birds on the Rio Grande, and one of them was named after him."],
-  ['bhuger', 'Benjamin Huger', 'confederate', 'Benjamin_Huger_(general)', '1805–1877', 'Had to give up Norfolk and its navy yard in 1862. Longstreet blamed him for the delays at Seven Pines.'],
-  ['gwsmith', 'Gustavus W. Smith', 'confederate', 'Gustavus_Woodson_Smith', '1821–1896', 'Commanded the army for a day at Seven Pines, between the wounding of Johnston and the arrival of Lee.'],
 ];
 
 /** Ordinary people, invented. They have portraits, but are in no battle yet. */

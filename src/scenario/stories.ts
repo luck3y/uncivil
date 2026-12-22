@@ -110,6 +110,27 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  lowe: {
+    note: 'A showman and scientist from New Hampshire who meant to fly a balloon to Europe. He showed Lincoln how to telegraph from the sky, and was made Chief Aeronaut. The army never decided how to pay him, and he left in 1863. Later he made ice, made gas, and built a railway up a mountain in California, which bears his name.',
+  },
+  casey: {
+    note: "His division was the smallest and newest in the army, stood in front of everybody else, and was blamed for being overrun. At the next review his men turned their backs on McClellan. That summer the army published his book on infantry tactics, which both sides used.",
+  },
+  naglee: {
+    note: 'He is remembered in California as the father of its brandy. He was hit four times at Seven Pines, and wrote so many letters about his part in it that he had few friends left. A lady he had not married published his love letters as a book. A part of San Jose is named for him.',
+  },
+  pettigrew: {
+    note: 'He was so clever that President Polk made him a professor, and he wrote a book about Spain. At Seven Pines he was shot twice, bayoneted, left for dead and captured. A year later he led a division in Pickett\'s Charge, was hit again, and was mortally wounded on the way home.',
+  },
+  hatton: {
+    note: 'A lawyer and congressman from Tennessee, who was against secession until Lincoln called for troops. He was a general for eight days. His statue stands in the square in Lebanon, Tennessee.',
+  },
+  mjenkins: {
+    note: "He was first in his class at the Citadel, started a school at nineteen, and was a general at twenty-six. In the Wilderness he was riding beside Longstreet when their own men shot both of them. Longstreet lived. Jenkins's son charged at San Juan Hill with the Rough Riders.",
+  },
+  bhuger: {
+    note: 'Longstreet blocked his road at Seven Pines, and then reported that Huger had been late. Huger asked for an inquiry, and then for a court-martial, and never got either. E. P. Alexander later called him the scapegoat of the occasion.',
+  },
   cshamilton: {
     note: "McClellan sent him away from Virginia and told Lincoln that nothing could hurt the army more than to have him back. In the West he tried to get the jobs of two other generals, and offered to resign when he was found out. Grant accepted gladly. After the war he made paper.",
   },

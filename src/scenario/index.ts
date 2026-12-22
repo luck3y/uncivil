@@ -26,6 +26,7 @@ import { MEMPHIS } from './memphis';
 import { NEW_ORLEANS } from './neworleans';
 import { PORT_HUDSON } from './porthudson';
 import { CORINTH } from './corinth';
+import { SEVEN_PINES } from './sevenpines';
 import { CRATER } from './crater';
 import { MOBILE_BAY } from './mobilebay';
 import { NASHVILLE } from './nashville';
@@ -41,7 +42,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -115,6 +116,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "McClellan has taken over what is left of Pope's army, and the soldiers cheered when he came back. Two weeks after Bull Run, Lee has crossed the Potomac into Maryland. But a lost copy of his orders has been found wrapped around three cigars, and for once the Union knows where he is.",
     confederate:
       'Lee has not stopped to rest. Two weeks after Bull Run, he has taken the war into Maryland. A victory on Northern soil might bring Britain and France to your side. But the army is tired, hungry and scattered, and McClellan is moving faster than he should.',
+  },
+  [SEVEN_PINES.id]: {
+    union:
+      "McClellan has taken two months to come up the Peninsula from the sea, and now his men can hear the church bells of Richmond. His army stands on both sides of the Chickahominy, which the maps call a small river. It has rained for most of May. South of the river, at a crossroads with seven large pine trees, General Casey's new regiments are digging as fast as they can. General McClellan is in bed with a fever, and expects nothing until Tuesday.",
+    confederate:
+      "General Johnston has backed all the way up the Peninsula, and President Davis would like to know when he means to stop. The answer is Saturday. Two Union corps are alone on the south side of the Chickahominy, and three of our columns are to fall on them at once, by three roads. The orders were given in a long talk on Friday, while a storm was going on. Everybody has gone off quite sure of what he is to do.",
   },
   [CORINTH.id]: {
     union:

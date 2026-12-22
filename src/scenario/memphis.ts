@@ -249,11 +249,11 @@ export const MEMPHIS: Scenario = {
   // both are made up, though the boats and their fates are not: the Pittsburgh was with the flotilla, and six more cottonclads were at New Orleans
   edge: {
     union: {
-      text: 'Because New Orleans has fallen, the enemy has two ends of the river to defend and boats for one: the ironclad Pittsburgh has come down to join the line.',
+      text: 'Because Sumner crossed the river at Seven Pines, nobody in the Navy cares to be told that a river is impossible: the ironclad Pittsburgh has come down to join the line.',
       unit: { id: 'u_pittsburgh', side: 'union', type: 'ironclad', name: 'USS Pittsburgh', leader: 'Lt. Egbert Thompson', x: 11, y: 4, hp: 40, order: DOWNSTREAM },
     },
     confederate: {
-      text: 'Because New Orleans held, its shipyards are still at work. They have sent iron and carpenters for one more cottonclad.',
+      text: 'Because McClellan was thrown back at Seven Pines, Richmond can spare a few guns and carpenters for the West: there is one more cottonclad.',
       unit: { id: 'c_newboat', side: 'confederate', type: 'gunboat', name: 'Memphis Cottonclad', leader: 'Still looking for a captain', x: 13, y: 10, hp: 55, order: BEFORE_THE_CITY },
     },
   },

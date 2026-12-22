@@ -162,6 +162,31 @@ export const COMMANDS: Record<string, Command[]> = {
     corps('River Defense Fleet', 'Stephenson', 'c_stonewall c_defense', [], { at: ['c_defense'] }),
   ],
 
+  'seven-pines-1862': [
+    army('Army of the Potomac', 'McClellan', '', [
+      corps('II Corps', 'Sumner', '', [
+        div("Sedgwick's Division", 'Sedgwick', 'u_gorman u_burns u_dana u_kirby'),
+        div("Richardson's Division", 'Richardson', 'u_howard u_meagher u_french'),
+      ], { at: { x: 15, y: 0 } }),
+      corps('III Corps', 'Heintzelman', '', [
+        div("Hooker's Division", 'Hooker', 'u_grover u_sickles u_starr'),
+        div("Kearny's Division", 'Kearny', 'u_berry u_jameson u_birney u_thompson'),
+      ], { at: { x: 20, y: 9 } }),
+      corps('IV Corps', 'Keyes', '', [
+        div("Couch's Division", 'Couch', 'u_peck u_devens u_abercrombie u_west'),
+        div("Casey's Division", 'Casey', 'u_naglee u_wessells u_palmer u_bailey'),
+      ], { at: { x: 13, y: 10 } }),
+    ], { at: 'away' }),
+    army('Army before Richmond', 'J. E. Johnston', '', [
+      corps('Right Wing', 'Longstreet', '', [
+        div("Longstreet's Division", 'R. H. Anderson', 'c_jenkins c_kemper c_pickett c_wilcox'),
+        div("D. H. Hill's Division", 'D. H. Hill', 'c_garland c_gbanderson c_rodes c_rains c_carter c_bondurant'),
+        div("Huger's Division", 'Huger', 'c_mahone c_armistead c_blanchard'),
+      ], { at: { x: 1, y: 11 } }),
+      corps('Left Wing', 'G. W. Smith', '', [div("Smith's Division", 'Whiting', 'c_law c_pettigrew c_hampton c_hatton')], { at: { x: 0, y: 4 } }),
+    ], { at: { x: 1, y: 3 } }),
+  ],
+
   'memphis-1862': [
     army('Western Gunboat Flotilla', 'Davis', 'u_benton u_louisville u_carondelet u_cairo u_stlouis u_pittsburgh', [
       div('United States Ram Fleet', 'C. Ellet', 'u_queen u_monarch u_lancaster u_switzerland'),

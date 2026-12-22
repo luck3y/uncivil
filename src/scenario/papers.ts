@@ -271,6 +271,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'new-orleans-confederate', caption: 'The Stonewall Jackson rams the Varuna. After J. O. Davidson, 1887.' },
     },
   },
+  'seven-pines-1862': {
+    place: 'Seven Pines, Virginia',
+    wikipedia: wiki('Battle_of_Seven_Pines'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'SUMNER CROSSES THE FLOOD!',
+        deck: 'The army is saved at Fair Oaks. A professor saw it all from a balloon.',
+        text: "The enemy fell upon General Casey's camps on Saturday, while dinner was being served, and stayed to eat it. He got no farther than the third line.\n\nThe Grapevine Bridge was afloat when General Sumner came to it. He was told that it could not be crossed, and crossed it. Professor Lowe reported the whole battle by telegraph from a thousand feet up. General McClellan, who is ill, is studying the report, and may have an answer by Tuesday.",
+      },
+      confederate: {
+        headline: 'TWO CORPS TAKEN!',
+        deck: "Savage's Station falls. The church bells of Richmond are rung on purpose.",
+        text: "General Johnston has caught half of McClellan's army on the wrong side of a river, with a swamp behind it. The depot at Savage's Station is ours, and there is coffee in Richmond for the first time since Christmas.\n\nThe attack began five hours late and by the wrong roads, and we are told that this confused the enemy completely. General Huger wishes it to be known that he was never told what time it was to start.",
+      },
+    },
+    history: {
+      headline: 'SEVEN PINES, OR FAIR OAKS',
+      deck: 'Both sides claim a victory. One of them gets a new general.',
+      text: "Johnston meant to crush two Union corps south of the flooded Chickahominy. On May 31 his columns took the wrong roads, and D. H. Hill attacked almost alone. He drove Casey from his redoubt and Keyes from Seven Pines, but Sumner got over the last bridge in time to hold Fair Oaks.\n\nA second attack on June 1 failed, and the Confederates went back to Richmond. Johnston had been badly wounded. The army passed to Robert E. Lee, and that mattered more than anything else that happened in those two days.",
+      losses: 'Killed, wounded and missing: Union 5,031, Confederate 6,134.',
+    },
+    pictures: {
+      union: { file: 'seven-pines-union', caption: 'General Meagher at Fair Oaks. Currier & Ives, about 1862.' },
+      confederate: { file: 'seven-pines-confederate', caption: 'Seven Pines, and a balloon. Currier & Ives, about 1862.' },
+    },
+  },
   'memphis-1862': {
     place: 'Memphis, Tennessee',
     wikipedia: wiki('First_Battle_of_Memphis'),
