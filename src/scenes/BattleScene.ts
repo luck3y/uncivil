@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
-import { MAX_CRABS, canHitCrab, crabAlive, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, liveCrabs, spawnCrab, CRAB_SIZE, type Crab, type CrabHit } from '../engine/crab';
+import { MAX_CRABS, canHitCrab, crabAlive, crabById, crabDistance, crabMiddle, crabsInReach, burnTick, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_SIZE, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
 import { pick, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
 import { nextAIAction } from '../engine/ai';
 import { historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
@@ -100,7 +100,7 @@ export interface SavedBattle {
   annihilation: boolean;
   /** A list of rules, or true for "zones of control and flanking" in older saves. */
   advanced?: AdvancedRule[] | boolean;
-  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crabs' | 'crabSerial' | 'crabbed' | 'crabTurns'> & { crab?: Crab | null } & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses'] };
+  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crabs' | 'crabSerial' | 'crabbed' | 'crabTurns' | 'fires'> & { crab?: Crab | null } & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses'] };
   notesSeen: string[];
 }
 
@@ -370,7 +370,14 @@ export class BattleScene extends Phaser.Scene {
         return;
       }
       this.crabsCalled++;
+      if (this.mode === 'over' || this.state.result) return;
+      // it interrupts whatever is being said
+      if (this.dialogResolve) {
+        this.dialogQueue = [];
+        this.showNextLine();
+      }
       if (['idle', 'selected', 'menu', 'targeting', 'endWarning'].includes(this.mode)) void this.summonCrab();
+      // on the computer's turn it comes up between moves (runAI), and otherwise at the start of the next turn
     });
     this.events.once(SHUTDOWN, () => {
       stopVoices();
@@ -454,7 +461,7 @@ export class BattleScene extends Phaser.Scene {
         campaign: this.campaign,
         annihilation: this.annihilation,
         advanced: this.advanced,
-        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: (s.crabs ?? []).map((c) => ({ ...c })), crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, firedEvents: [...s.firedEvents], escaped: [...s.escaped], losses: structuredClone(s.losses) },
+        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: (s.crabs ?? []).map((c) => ({ ...c })), crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, fires: (s.fires ?? []).map((f) => ({ ...f })), firedEvents: [...s.firedEvents], escaped: [...s.escaped], losses: structuredClone(s.losses) },
         notesSeen: [...this.notesSeen],
       }),
     );
@@ -477,6 +484,7 @@ export class BattleScene extends Phaser.Scene {
       crabSerial: s.crabSerial ?? (s.crab ? 1 : 0),
       crabbed: s.crabbed,
       crabTurns: s.crabTurns,
+      fires: (s.fires ?? []).map((f) => ({ ...f })),
       firedEvents: new Set(s.firedEvents),
       escaped: [...(s.escaped ?? [])],
       // saves from before casualties were counted start from none
@@ -710,6 +718,7 @@ export class BattleScene extends Phaser.Scene {
     }
     await this.runMarches();
     if (this.state.result) return this.gameOver();
+    if (this.state.fires?.length || this.state.units.some((u) => u.burning)) await this.burnActs();
     if (crabAlive(this.state)) await this.crabActs();
     if (this.crabTriumphs()) return this.crabVictory();
     const info = endTurn(this.state);
@@ -725,6 +734,10 @@ export class BattleScene extends Phaser.Scene {
     const scripted = new Set<string>();
     for (;;) {
       if (this.state.result) return this.gameOver();
+      if (this.crabsCalled) {
+        await this.summonCrab(); // Get crabby was pressed while the computer moved
+        continue; // the crab changes what the computer will do
+      }
       const action = this.state.scenario.tutorial && !crabAlive(this.state)
         ? this.nextScriptedAction(scripted)
         : this.replaying()
@@ -1400,6 +1413,7 @@ export class BattleScene extends Phaser.Scene {
     }
     this.drawArrivals();
     this.drawCrabs();
+    this.drawFires();
     this.flags.clear();
     for (const o of this.state.objectives) {
       drawObjectiveFlag(this.flags, o.x, o.y, o.owner, o.capturePoints / 20);
@@ -2395,7 +2409,11 @@ export class BattleScene extends Phaser.Scene {
 
   /** For each press of Get crabby, a crab bursts out of the ground. */
   private async summonCrab() {
-    if (!this.crabsCalled || this.state.result || this.testing || this.mode === 'over') return;
+    if (!this.crabsCalled) return;
+    if (this.state.result || this.testing || this.mode === 'over') {
+      this.crabsCalled = 0; // no crab now, nor later
+      return;
+    }
     const was = this.mode;
     this.clearSelection();
     this.mode = 'busy';
@@ -2574,9 +2592,177 @@ export class BattleScene extends Phaser.Scene {
         if (st.destroyed) playEffect(this, 'wreck', centerX(at.x), centerY(at.y));
         await this.wait(450);
       }
+      if (turn.smash) await this.animateSmash(c, turn.smash, was);
+      if (turn.missile) await this.animateMissile(c, turn.missile, was);
+      if (turn.breath) await this.animateBreath(c, turn.breath, was);
       this.rebuildUnits();
       this.refreshPanel();
     }
+  }
+
+  /** A crab rears up and smashes the ground: the earth shakes and everyone within a tile of it is hurt. */
+  private async animateSmash(c: Crab, hits: NonNullable<CrabTurn['smash']>, was: Map<string, Point>) {
+    const v = this.crabViews.get(c.id);
+    if (v) {
+      v.image.setFrame(CRAB_POSE.strike);
+      await this.tween({ targets: v.view, y: v.view.y - 26, duration: 220, ease: 'Quad.Out' });
+      await this.tween({ targets: v.view, y: v.view.y + 26, duration: 110, ease: 'Quad.In' });
+    }
+    sfx.play((so, t) => so.explosion(t));
+    sfx.play((so, t) => so.cannon(t, 0.1));
+    this.cameras.main.shake(600, 0.018);
+    // a ring of dirt thrown up all around it
+    for (let x = c.x - 1; x <= c.x + CRAB_SIZE; x++) {
+      for (let y = c.y - 1; y <= c.y + CRAB_SIZE; y++) {
+        if (inSmash(c, { x, y }) && x >= 0 && y >= 0 && x < this.state.scenario.width && y < this.state.scenario.height) playEffect(this, 'dirt', centerX(x), centerY(y));
+      }
+    }
+    const mid = crabMiddle(c);
+    this.popText(centerX(mid.x) - 40, centerY(mid.y) - 110, 'SMASH!', '#ff6b5a');
+    for (const h of hits) {
+      const at = was.get(h.unitId);
+      if (!at) continue;
+      this.popText(centerX(at.x), centerY(at.y) - 12, `-${h.damage}%`, '#ff6b5a');
+      if (h.destroyed) playEffect(this, 'wreck', centerX(at.x), centerY(at.y));
+    }
+    if (v) v.image.setFrame(this.crabRest(c));
+    await this.wait(700);
+  }
+
+  /** A crab opens its mouth and fires a missile in a high arc; it blasts the 3x3 patch where it lands. */
+  private async animateMissile(c: Crab, m: NonNullable<CrabTurn['missile']>, was: Map<string, Point>) {
+    const v = this.crabViews.get(c.id);
+    if (v) v.image.setFrame(CRAB_POSE.strike);
+    const mid = crabMiddle(c);
+    const sx = centerX(mid.x);
+    const sy = centerY(mid.y) - 30; // its mouth
+    const ex = centerX(m.at.x);
+    const ey = centerY(m.at.y);
+    const far = Math.hypot(ex - sx, ey - sy);
+    const ms = 500 + far * 1.4;
+    const height = 80 + far * 0.35;
+    this.popText(sx - 60, sy - 140, 'MOUTH MISSILE!', '#ffb347');
+    sfx.play((so, t) => so.cannon(t, ms / 1000));
+    // the missile: a fat red body with a yellow nose and a flame behind, nosing along its arc
+    const missile = this.add.container(sx, sy).setDepth(60);
+    const flame = this.add.triangle(-14, 0, 0, -4, 0, 4, -14, 0, 0xffb347).setOrigin(0, 0.5);
+    missile.add([flame, this.add.rectangle(0, 0, 20, 8, 0xc0392b), this.add.triangle(10, 0, 0, -4, 0, 4, 7, 0, 0xffe066).setOrigin(0, 0.5)]);
+    const trail = this.add.graphics().setDepth(59);
+    const pos = (k: number) => ({ x: sx + (ex - sx) * k, y: sy + (ey - sy) * k - Math.sin(k * Math.PI) * height });
+    const puffs: Point[] = [];
+    await this.tween({
+      targets: missile,
+      duration: ms,
+      onUpdate: (tw: Phaser.Tweens.Tween) => {
+        const k = tw.progress;
+        const p = pos(k);
+        const ahead = pos(Math.min(1, k + 0.01));
+        missile.setPosition(p.x, p.y).setRotation(Math.atan2(ahead.y - p.y, ahead.x - p.x));
+        flame.setScale(0.8 + Math.random() * 0.5, 1);
+        puffs.push(p);
+        trail.clear();
+        puffs.slice(-24).forEach((q, i, all) => trail.fillStyle(0xdddddd, (0.5 * i) / all.length).fillCircle(q.x, q.y, 2 + i / 6));
+      },
+      alpha: 1,
+    });
+    missile.destroy();
+    trail.destroy();
+    if (v) v.image.setFrame(this.crabRest(c));
+    // the blast: all nine tiles
+    sfx.play((so, t) => so.explosion(t));
+    sfx.play((so, t) => so.explosion(t + 0.08));
+    this.cameras.main.shake(500, 0.014);
+    const flash = this.add.rectangle(ex, ey, TILE * 3, TILE * 3, 0xffe9a0, 0.7).setDepth(58);
+    void this.tween({ targets: flash, alpha: 0, duration: 450 }).then(() => flash.destroy());
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        const x = m.at.x + dx;
+        const y = m.at.y + dy;
+        if (x >= 0 && y >= 0 && x < this.state.scenario.width && y < this.state.scenario.height) playEffect(this, 'explosion', centerX(x), centerY(y), { scale: dx || dy ? 1 : 1.4 });
+      }
+    }
+    for (const h of m.hits) {
+      const at = was.get(h.unitId);
+      if (!at) continue;
+      this.popText(centerX(at.x), centerY(at.y) - 12, `-${h.damage}%`, '#ff6b5a');
+      if (h.destroyed) playEffect(this, 'wreck', centerX(at.x), centerY(at.y));
+    }
+    await this.wait(800);
+  }
+
+  /** Flames on every burning tile, and a small one on every unit that is on fire, flickering. */
+  private fireLayer?: Phaser.GameObjects.Container;
+  private fireTop?: Phaser.GameObjects.Container;
+  private drawFires() {
+    this.fireLayer?.destroy();
+    this.fireTop?.destroy();
+    this.fireLayer = this.fireTop = undefined;
+    const fires = this.state.fires ?? [];
+    const burning = this.state.units.filter((u) => u.burning);
+    if (!fires.length && !burning.length) return;
+    const ground = (this.fireLayer = this.add.container(0, 0).setDepth(39)); // under the counters
+    const top = (this.fireTop = this.add.container(0, 0).setDepth(45)); // over them
+    const flame = (into: Phaser.GameObjects.Container, x: number, y: number, size: number) => {
+      const f = this.add.container(x, y);
+      f.add(this.add.triangle(0, 0, -size * 0.55, 0, size * 0.55, 0, 0, -size * 1.5, 0xd9480f, 0.9));
+      f.add(this.add.triangle(0, 0, -size * 0.35, 0, size * 0.35, 0, 0, -size, 0xffb347, 0.95));
+      f.add(this.add.triangle(0, 0, -size * 0.15, 0, size * 0.15, 0, 0, -size * 0.5, 0xfff3b0, 1));
+      this.tweens.add({ targets: f, scaleY: { from: 0.8, to: 1.15 }, scaleX: { from: 1.05, to: 0.9 }, duration: 160 + Math.random() * 160, yoyo: true, repeat: -1, delay: Math.random() * 200 });
+      into.add(f);
+    };
+    for (const t of fires) {
+      ground.add(this.add.rectangle(centerX(t.x), centerY(t.y), TILE, TILE, 0xd9480f, 0.18 + 0.06 * t.turns));
+      flame(ground, centerX(t.x) - TILE * 0.2, centerY(t.y) + TILE * 0.3, TILE * 0.22 + t.turns * 2);
+      flame(ground, centerX(t.x) + TILE * 0.22, centerY(t.y) + TILE * 0.38, TILE * 0.16 + t.turns * 2);
+    }
+    // a little flame at the top-right corner of every counter that is on fire
+    for (const u of burning) flame(top, centerX(u.x) + TILE * 0.3, centerY(u.y) - TILE * 0.05, TILE * 0.15);
+  }
+
+  /** A turn of fire (engine/crab.ts burnTick): everyone standing in flames or on fire burns. */
+  private async burnActs() {
+    const burns = burnTick(this.state);
+    this.drawFires();
+    if (burns.length && !this.testing) {
+      for (const b of burns) {
+        this.popText(centerX(b.at.x), centerY(b.at.y) - 12, `-${b.damage}% fire`, '#ff8c42');
+        if (b.destroyed) playEffect(this, 'wreck', centerX(b.at.x), centerY(b.at.y));
+      }
+      await this.wait(700);
+    }
+    this.rebuildUnits();
+    this.refreshPanel();
+  }
+
+  /** A crab rears back and breathes fire out of its front, filling a cone with flames. */
+  private async animateBreath(c: Crab, br: NonNullable<CrabTurn['breath']>, was: Map<string, Point>) {
+    const v = this.crabViews.get(c.id);
+    if (v) {
+      v.image.setFrame(CRAB_POSE.strike);
+      if (br.dir.x) v.image.setFlipX(br.dir.x < 0); // facing the way it breathes
+    }
+    const mid = crabMiddle(c);
+    const sx = centerX(mid.x) + br.dir.x * TILE * 1.6;
+    const sy = centerY(mid.y) + br.dir.y * TILE * 1.6;
+    this.popText(centerX(mid.x) - 50, centerY(mid.y) - 140, 'FIRE BREATH!', '#ff8c42');
+    sfx.play((so, t) => so.cannon(t, 0.05));
+    // a gush of fireballs, out to each tile in the cone, the near ones first
+    const order = [...br.tiles].sort((a, b) => Math.hypot(centerX(a.x) - sx, centerY(a.y) - sy) - Math.hypot(centerX(b.x) - sx, centerY(b.y) - sy));
+    await Promise.all(
+      order.map((t, i) => {
+        const ball = this.add.circle(sx, sy, 7, i % 3 ? 0xff8c42 : 0xffe066, 0.95).setDepth(58);
+        return this.tween({ targets: ball, x: centerX(t.x), y: centerY(t.y), scale: 2.2, alpha: 0.2, duration: 380, delay: i * 14, ease: 'Quad.Out' }).then(() => ball.destroy());
+      }),
+    );
+    for (const h of br.hits) {
+      const at = was.get(h.unitId);
+      if (!at) continue;
+      this.popText(centerX(at.x), centerY(at.y) - 12, `-${h.damage}% fire`, '#ff8c42');
+      if (h.destroyed) playEffect(this, 'wreck', centerX(at.x), centerY(at.y));
+    }
+    if (v) v.image.setFrame(this.crabRest(c));
+    this.drawFires();
+    await this.wait(600);
   }
 
   private wait(ms: number): Promise<void> {

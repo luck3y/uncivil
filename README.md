@@ -175,11 +175,16 @@ affected, and the switch lasts until the page is closed.
 
 **Get crabby** (a **Summon crab** button, also under **Advanced**) is just for fun. Press it in a
 battle and the ground rumbles, the Options window closes, and a giant enemy crab bursts out at a random
-spot, covering 4x4 tiles. If it isn't your move, the crab comes at the start of the next turn instead.
+spot, covering 4x4 tiles. It cuts off whatever is being said, and on the computer's turn it comes up
+between its moves.
 It has 1,000 health, is hostile to everyone, and 8-bit boss music plays until it is dead. Each time the
 two sides have both moved, it scuttles up to 3 tiles toward the nearest unit, makes a threat, and
 pinches up to two units beside it for 32 to 49% each. Whatever strikes it from next door gets pinched
-back. While it lives, the armies cannot fire on each other and must fight it. Objectives cannot be
+back. Every 1 to 3 moves it also smashes the ground, hurting every unit within a tile of it. Every 3 to
+5 it fires a missile from its mouth up to 20 tiles, blasting the most crowded 3x3 patch for 100, which no
+cover softens. Every 2 to 4 it breathes fire out of its front: a 90-degree cone 4 tiles deep. The fire
+burns there for 3 turns, and anyone caught in it, or walking into it, burns too: 8 a turn for 3 turns.
+Water doesn't burn, and the computer's units keep out of the flames. While it lives, the armies cannot fire on each other and must fight it. Objectives cannot be
 taken, nobody can win, and the turn limit waits: every turn the crab lives is added to it. When it
 dies, the battle carries on where it stopped, and its losses don't count toward breaking either army.
 Press the button again for another crab, up to three at once; when one dies, you can call another. The

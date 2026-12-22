@@ -123,7 +123,7 @@ export const CRAB_LINES = [
 ];
 
 /** Its voice: a slow, grinding growl. */
-export const CRAB_VOICE: Voice = { pitch: 52, size: 1.3, speed: 0.75, rough: 0.95, seed: 7 };
+export const CRAB_VOICE: Voice = { pitch: 52, size: 1.3, speed: 0.75, rough: 0.95, seed: 7, crab: true };
 
 /** What it says when Get crabby is turned on away from a battle, one picked at random. */
 export const CRAB_WARNINGS = [
@@ -159,13 +159,20 @@ export function crabCameo(scene: Phaser.Scene) {
   const layer = scene.add.container(0, 0).setDepth(300);
   const size = 300;
   const fx = GAME_W - size / 2 - 20;
-  const fy = GAME_H / 2 + 10;
+  // low at the right edge, with room above for what it says
+  const fy = GAME_H - size / 2 - 50;
   const face = scene.textures.exists(CRAB_FACE) ? scene.add.image(fx, GAME_H + size, CRAB_FACE).setScale(size / 256) : null;
   const w = 470;
   const h = 150;
-  const bx = GAME_W - size - 20 - w;
-  const by = fy - h / 2;
+  // a speech bubble over its head, kept on the screen, with a tail down to it
+  const bx = Math.min(GAME_W - w - 12, fx - w / 2);
+  const by = fy - size / 2 - 24 - h;
   const box = scene.add.container(0, 0).setAlpha(0);
+  const tail = scene.add.graphics();
+  const tx = fx - 10;
+  tail.fillStyle(0x2b2419, 1).fillTriangle(tx - 18, by + h - 4, tx + 18, by + h - 4, tx + 4, by + h + 26);
+  tail.fillStyle(0xf3e6c4, 1).fillTriangle(tx - 11, by + h - 6, tx + 11, by + h - 6, tx + 3, by + h + 17);
+  box.add(tail);
   box.add(dialogPanel(scene, bx, by, w, h));
   box.add(plaque(scene, bx + 24, by, 'The Giant Enemy Crab', 'red', { size: 16 }));
   box.add(scene.add.text(bx + 28, by + 30, text, { ...lettering(18), color: INK, lineSpacing: 4 }).setWordWrapWidth(w - 56));

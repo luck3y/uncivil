@@ -187,6 +187,7 @@ function planVsCrab(state: GameState, u: Unit): UnitAction {
     let pos = TERRAIN[terrainAt(state, tile.x, tile.y)].defense * 0.3 + (here - (field.get(key(tile.x, tile.y)) ?? 99)) * 1.5;
     if (keepOff && d <= 1) pos -= 8; // it strikes whatever stands next to it
     if (keepOff && d > 1) pos += 2 - Math.max(0, d - stats.maxRange) * 0.5;
+    if (state.fires?.some((f) => f.x === tile.x && f.y === tile.y)) pos -= 12; // flames from its breath: stay out
     const probe = { ...u, x: tile.x, y: tile.y, moved: u.moved || tile.x !== u.x || tile.y !== u.y };
     const target = crabsInReach(state, probe, tile, attackRange(state, probe, tile), canFireFrom(probe, tile))[0];
     if (target) {

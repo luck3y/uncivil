@@ -21,6 +21,17 @@ export const CRAB_STRIKES = 2;
 /** A strike takes this much strength (of 100) off a unit, plus up to CRAB_HIT_LUCK more; each star of cover saves 3. */
 export const CRAB_HIT = 32;
 export const CRAB_HIT_LUCK = 18;
+/** Its ground smash, every 1 to 3 of its moves: this much off every unit within a tile of it, diagonals too, plus luck. */
+export const CRAB_SMASH = 22;
+export const CRAB_SMASH_LUCK = 12;
+/** Its mouth missile: up to this many tiles from it, it blasts the tile it lands on and the eight around it. */
+export const CRAB_MISSILE_RANGE = 20;
+export const CRAB_MISSILE = 100;
+/** Its fire breath: a 90-degree cone out of its front, this many tiles deep. Every tile in it burns. */
+export const CRAB_BREATH_RANGE = 4;
+/** What fire does each turn, to a unit standing in it or on fire, and for how many turns. */
+export const FIRE_DAMAGE = 8;
+export const FIRE_TURNS = 3;
 /** What it snaps back at a unit that strikes it from next to it. */
 export const CRAB_COUNTER = 14;
 /** What each kind of unit takes off it at full strength. */
@@ -32,6 +43,12 @@ export interface Crab {
   x: number;
   y: number;
   hp: number;
+  /** Its moves until it smashes the ground: 1 means this time. */
+  smashIn?: number;
+  /** Its moves until it can fire its mouth missile again. */
+  missileIn?: number;
+  /** Its moves until it can breathe fire again. */
+  breathIn?: number;
 }
 
 /** The crabs on the field, alive. */
@@ -125,7 +142,7 @@ export function spawnCrab(state: GameState): Crab | null {
   const choices = spots.filter((p) => crowd(p) === least);
   const at = choices[Math.floor(rand(state) * choices.length)];
   const crabs = (state.crabs = (state.crabs ?? []).filter((c) => c.hp > 0));
-  const crab: Crab = { id: (state.crabSerial ?? 0) + 1, x: at.x, y: at.y, hp: CRAB_HP };
+  const crab: Crab = { id: (state.crabSerial ?? 0) + 1, x: at.x, y: at.y, hp: CRAB_HP, smashIn: nextSmash(state), missileIn: 2 + Math.floor(rand(state) * 3), breathIn: 1 + Math.floor(rand(state) * 3) };
   state.crabSerial = crab.id;
   crabs.push(crab);
   state.crabbed = true;
@@ -189,8 +206,8 @@ export function strikeCrab(state: GameState, unit: Unit, c: Crab): CrabHit {
 }
 
 /** Damage done to a unit by the crab. Its army's breaking point is reckoned without it, so the crab cannot break an army. */
-function hurt(state: GameState, u: Unit, amount: number): number {
-  const stars = TERRAIN[terrainAt(state, u.x, u.y)].defense;
+function hurt(state: GameState, u: Unit, amount: number, cover = true): number {
+  const stars = cover ? TERRAIN[terrainAt(state, u.x, u.y)].defense : 0;
   const damage = Math.min(u.hp, Math.max(1, amount - stars * 3));
   u.hp -= damage;
   state.fielded[u.side as Side] = Math.max(0, state.fielded[u.side as Side] - damage);
@@ -202,6 +219,22 @@ export interface CrabTurn {
   /** Where it went, a step at a time (its top-left corner). */
   path: Point[];
   strikes: { unitId: string; name: string; damage: number; destroyed: boolean }[];
+  /** Where its mouth missile landed (the middle of the 3x3 blast), and everyone it hit; null if it did not fire. */
+  missile: { at: Point; hits: { unitId: string; name: string; damage: number; destroyed: boolean }[] } | null;
+  /** Its fire breath: which way it breathed, the tiles it set burning and everyone caught in them; null if it did not. */
+  breath: { dir: Point; tiles: Point[]; hits: { unitId: string; name: string; damage: number; destroyed: boolean }[] } | null;
+  /** Everyone its ground smash hit, after its pinches, or null if it did not smash this time. */
+  smash: { unitId: string; name: string; damage: number; destroyed: boolean }[] | null;
+}
+
+/** 1 to 3 moves until the next smash. */
+function nextSmash(state: GameState): number {
+  return 1 + Math.floor(rand(state) * 3);
+}
+
+/** Whether a tile is within one of the crab, diagonals included: where its smash lands. */
+export function inSmash(c: Crab, p: Point): boolean {
+  return p.x >= c.x - 1 && p.x <= c.x + CRAB_SIZE && p.y >= c.y - 1 && p.y <= c.y + CRAB_SIZE && !covers(c, p.x, p.y);
 }
 
 /**
@@ -209,7 +242,7 @@ export interface CrabTurn {
  * are all one faction: they go around each other and never strike each other.
  */
 export function crabTurn(state: GameState, c: Crab): CrabTurn {
-  const out: CrabTurn = { path: [], strikes: [] };
+  const out: CrabTurn = { path: [], strikes: [], smash: null, missile: null, breath: null };
   if (c.hp <= 0 || !state.units.length) return out;
   const nearest = () => Math.min(...state.units.map((u) => crabDistance(c, u)));
   for (let step = 0; step < CRAB_MOVE && nearest() > 1; step++) {
@@ -236,5 +269,121 @@ export function crabTurn(state: GameState, c: Crab): CrabTurn {
     state.log.push(`The crab strikes ${u.name}: -${damage}`);
   }
   state.units = state.units.filter((u) => u.hp > 0);
+  // and every 1 to 3 moves, on top of its pinches, it smashes the ground, hitting everyone around it
+  c.smashIn = (c.smashIn ?? nextSmash(state)) - 1;
+  const around = state.units.filter((u) => inSmash(c, u));
+  if (c.smashIn <= 0 && around.length) {
+    c.smashIn = nextSmash(state);
+    out.smash = [];
+    state.log.push('The crab smashes the ground!');
+    for (const u of around) {
+      const damage = hurt(state, u, CRAB_SMASH + Math.floor(rand(state) * CRAB_SMASH_LUCK));
+      out.smash.push({ unitId: u.id, name: u.name, damage, destroyed: u.hp <= 0 });
+      state.log.push(`  ${u.name}: -${damage}`);
+    }
+    state.units = state.units.filter((u) => u.hp > 0);
+  } else if (c.smashIn <= 0) c.smashIn = 1; // nobody near: it saves the smash for when somebody is
+  // and when it is ready, the missile from its mouth, at the 3x3 patch with the most units in it
+  c.missileIn = (c.missileIn ?? 3) - 1;
+  if (c.missileIn <= 0 && state.units.length) {
+    let best: { at: Point; hit: Unit[] } | null = null;
+    for (const u of state.units) {
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const at = { x: u.x + dx, y: u.y + dy };
+          if (!inBounds(state, at.x, at.y) || crabDistance(c, at) > CRAB_MISSILE_RANGE) continue;
+          const hit = state.units.filter((o) => Math.abs(o.x - at.x) <= 1 && Math.abs(o.y - at.y) <= 1);
+          if (!best || hit.length > best.hit.length) best = { at, hit };
+        }
+      }
+    }
+    if (best) {
+      c.missileIn = 3 + Math.floor(rand(state) * 3);
+      out.missile = { at: best.at, hits: [] };
+      state.log.push('The crab fires a missile from its mouth!');
+      for (const u of best.hit) {
+        const damage = hurt(state, u, CRAB_MISSILE, false); // no cover saves anyone from this
+        out.missile.hits.push({ unitId: u.id, name: u.name, damage, destroyed: u.hp <= 0 });
+        state.log.push(`  ${u.name}: -${damage}`);
+      }
+      state.units = state.units.filter((u) => u.hp > 0);
+    } else c.missileIn = 1; // nobody in range: ready as soon as somebody is
+  } else if (c.missileIn <= 0) c.missileIn = 1;
+  // and when it is ready, fire: out of its front, whichever way has the most units in it
+  c.breathIn = (c.breathIn ?? 2) - 1;
+  if (c.breathIn <= 0) {
+    let best: { dir: Point; tiles: Point[]; hit: Unit[] } | null = null;
+    for (const dir of [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }]) {
+      const tiles = breathCone(state, c, dir);
+      const hit = state.units.filter((u) => tiles.some((t) => t.x === u.x && t.y === u.y));
+      if (hit.length && (!best || hit.length > best.hit.length)) best = { dir, tiles, hit };
+    }
+    if (best) {
+      c.breathIn = 2 + Math.floor(rand(state) * 3);
+      out.breath = { dir: best.dir, tiles: best.tiles, hits: [] };
+      state.log.push('The crab breathes fire!');
+      const fires = (state.fires ??= []);
+      for (const t of best.tiles) {
+        const lit = fires.find((f) => f.x === t.x && f.y === t.y);
+        if (lit) lit.turns = FIRE_TURNS;
+        else fires.push({ x: t.x, y: t.y, turns: FIRE_TURNS });
+      }
+      for (const u of best.hit) {
+        const damage = hurt(state, u, FIRE_DAMAGE, false);
+        u.burning = FIRE_TURNS;
+        out.breath.hits.push({ unitId: u.id, name: u.name, damage, destroyed: u.hp <= 0 });
+        state.log.push(`  ${u.name} catches fire: -${damage}`);
+      }
+      state.units = state.units.filter((u) => u.hp > 0);
+    } else c.breathIn = 1; // nobody in front of it any way: ready as soon as somebody is
+  }
+  return out;
+}
+
+/** Tiles that cannot burn: water. */
+const FIREPROOF = new Set(['river', 'water', 'ford']);
+
+/** The tiles a crab's breath fills going one way: a 90-degree cone out of that face, CRAB_BREATH_RANGE deep, on the map, off water and off other crabs. */
+export function breathCone(state: GameState, c: Crab, dir: Point): Point[] {
+  const out: Point[] = [];
+  for (let d = 1; d <= CRAB_BREATH_RANGE; d++) {
+    for (let s = -d; s < CRAB_SIZE + d; s++) {
+      const p = dir.x
+        ? { x: dir.x > 0 ? c.x + CRAB_SIZE - 1 + d : c.x - d, y: c.y + s }
+        : { x: c.x + s, y: dir.y > 0 ? c.y + CRAB_SIZE - 1 + d : c.y - d };
+      if (!inBounds(state, p.x, p.y) || FIREPROOF.has(terrainAt(state, p.x, p.y)) || crabOn(state, p.x, p.y)) continue;
+      out.push(p);
+    }
+  }
+  return out;
+}
+
+export interface Burn {
+  unitId: string;
+  name: string;
+  at: Point;
+  damage: number;
+  destroyed: boolean;
+}
+
+/**
+ * A turn of fire, before the crabs move: a unit standing in flames catches fire, every unit on fire takes
+ * FIRE_DAMAGE, and the flames and the fires on units burn down a turn. It goes on after the crabs are gone.
+ */
+export function burnTick(state: GameState): Burn[] {
+  const fires = state.fires ?? [];
+  const out: Burn[] = [];
+  for (const u of state.units) {
+    if (fires.some((f) => f.x === u.x && f.y === u.y)) u.burning = FIRE_TURNS;
+    if (!u.burning) continue;
+    const damage = hurt(state, u, FIRE_DAMAGE, false);
+    u.burning--;
+    if (!u.burning) delete u.burning;
+    out.push({ unitId: u.id, name: u.name, at: { x: u.x, y: u.y }, damage, destroyed: u.hp <= 0 });
+    state.log.push(`${u.name} burns: -${damage}`);
+  }
+  state.units = state.units.filter((u) => u.hp > 0);
+  for (const f of fires) f.turns--;
+  state.fires = fires.filter((f) => f.turns > 0);
   return out;
 }

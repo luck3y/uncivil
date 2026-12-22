@@ -22,6 +22,8 @@ export interface Voice {
   rough: number;
   /** Picks one of the browser's text-to-speech voices. */
   seed: number;
+  /** A crab's mumble: wet, bubbling mouthparts and the click-clack of claws between the syllables. */
+  crab?: boolean;
 }
 
 /** Mouth shapes for mumbling: the first three formants in Hz. `m` is a closed mouth. */
@@ -231,7 +233,25 @@ export class SfxSynth {
     const muffle = ctx.createBiquadFilter();
     muffle.type = 'lowpass';
     muffle.frequency.value = 3600;
-    muffle.connect(voice).connect(this.out);
+    const extra: AudioScheduledSourceNode[] = [];
+    if (v.crab) {
+      // bubbling mouthparts: the whole voice flutters on and off, fast and a little unevenly
+      const bubble = ctx.createGain();
+      bubble.gain.value = 0.85;
+      const flutter = ctx.createOscillator();
+      flutter.type = 'square';
+      flutter.frequency.value = 19;
+      const drift = ctx.createOscillator();
+      drift.frequency.value = 2.3;
+      const driftDepth = ctx.createGain();
+      driftDepth.gain.value = 6;
+      drift.connect(driftDepth).connect(flutter.frequency);
+      const depth = ctx.createGain();
+      depth.gain.value = 0.5;
+      flutter.connect(depth).connect(bubble.gain);
+      muffle.connect(bubble).connect(voice).connect(this.out);
+      extra.push(flutter, drift);
+    } else muffle.connect(voice).connect(this.out);
 
     // the throat: a buzz, an octave-down growl and a little breath
     const throat = ctx.createGain();
@@ -239,9 +259,9 @@ export class SfxSynth {
     const pitch = ctx.createConstantSource(); // in cents from the resting pitch
     pitch.offset.setValueAtTime(0, at);
     const wobble = ctx.createOscillator();
-    wobble.frequency.value = 6.5;
+    wobble.frequency.value = v.crab ? 11 : 6.5; // a crab gurgles
     const wobbleDepth = ctx.createGain();
-    wobbleDepth.gain.value = 28;
+    wobbleDepth.gain.value = v.crab ? 70 : 28;
     wobble.connect(wobbleDepth);
     const buzz = (freq: number, level: number) => {
       const osc = ctx.createOscillator();
@@ -260,7 +280,12 @@ export class SfxSynth {
     const breathLevel = ctx.createGain();
     breathLevel.gain.value = 0.05 + v.rough * 0.06;
     breath.connect(breathLevel).connect(throat);
-    const sources = [buzz(v.pitch, 1), buzz(v.pitch / 2, v.rough * 0.8), breath, pitch, wobble];
+    const sources = [buzz(v.pitch, 1), buzz(v.pitch / 2, v.rough * 0.8), breath, pitch, wobble, ...extra];
+    // the click-clack of claws, hard and bright
+    const clack = (when: number) => {
+      this.noise(when, 0.014, 0.5, { type: 'bandpass', freq: 2600 + Math.random() * 1600, q: 7, attack: 0.001, out: voice });
+      this.noise(when + 0.045, 0.012, 0.35, { type: 'bandpass', freq: 3400 + Math.random() * 1200, q: 7, attack: 0.001, out: voice });
+    };
 
     // the mouth: three moving resonances, plus some chest
     const formants = [1, 0.7, 0.3].map((level, i) => {
@@ -338,6 +363,7 @@ export class SfxSynth {
       const final = n === count - 1;
       const stress = wordStart && n % 2 === 0;
       this.consonant(b[0], t, v, muffle, { shape, loud, hold });
+      if (v.crab && (wordStart || Math.random() < 0.3)) clack(t);
       shape(vowel);
       loud((stress ? 1 : 0.7) * power);
       // up on the stresses, sagging through the phrase, then a big finish
