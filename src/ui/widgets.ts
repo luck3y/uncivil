@@ -238,24 +238,24 @@ export interface Scrollbar extends Phaser.GameObjects.Container {
  * A scrollbar `h` high for a list that shows `visible` of its rows at a time.
  * It has arrows, a block to drag, and a track to click, and follows the mouse
  * wheel over the whole screen unless `paused`. It hides when everything fits.
- * `onScroll` gets the first row to show.
+ * `onScroll` gets the first row to show. `slim` makes a plainer, narrower one for a short list.
  */
 export function makeScrollbar(
   scene: Phaser.Scene,
   x: number,
   y: number,
   h: number,
-  opts: { total: number; visible: number; onScroll: (row: number) => void; paused?: () => boolean },
+  opts: { total: number; visible: number; onScroll: (row: number) => void; paused?: () => boolean; slim?: boolean },
 ): Scrollbar {
-  const art = hasBarArt(scene);
-  const W = art ? 36 : 26;
+  const art = !opts.slim && hasBarArt(scene);
+  const W = art ? 36 : opts.slim ? 22 : 26;
   const c = scene.add.container(x, y) as Scrollbar;
   const { visible } = opts;
   let total = opts.total;
   let row = 0;
   const last = () => Math.max(0, total - visible);
   const room = h - 2 * W - 8; // for the block, between the arrows
-  const blockH = () => Math.max(art ? 64 : 40, Math.round((room * visible) / Math.max(total, visible)));
+  const blockH = () => Math.max(art ? 64 : opts.slim ? 28 : 40, Math.round((room * visible) / Math.max(total, visible)));
   const track = art
     ? scene.add.nineslice(0, W, BAR, 'track', W, h - 2 * W, 1, 1, 27, 27).setOrigin(0)
     : scene.add.rectangle(3, W, W - 6, h - 2 * W, 0xb9a678).setOrigin(0).setStrokeStyle(2, 0x2b2419);

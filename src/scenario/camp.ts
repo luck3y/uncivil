@@ -5,7 +5,8 @@
 // Cross Roads, with President Lincoln watching. The regiments and officers here
 // were all in the army around Washington that autumn, but this mock battle is
 // invented for the lesson, and the game says so. The Potomac, really a few miles
-// east, is drawn along the right edge so that the gunboats have water. Regiments that play the enemy
+// east, is drawn along the right edge so that the gunboats have water. The navy had no
+// ironclad on the Potomac yet, so the umpires use a barge, which is a joke. Regiments that play the enemy
 // show in grey, so that they are easy to tell apart. The map is drawn loosely.
 //
 // Main sources: the National Park Service and Wikipedia articles on the Army of
@@ -28,6 +29,8 @@ const VISITORS = 'u_visitors';
 const ENGINEERS = 'u_50ny';
 const SIGNAL = 'u_myer';
 const FLOTILLA = 'u_flotilla';
+const IRONCLAD = 'u_ironclad';
+const PICKETS = 'c_pickets';
 const GUARD = 'c_guard';
 const SECOND = 'c_second';
 const BATTERY = 'c_battery';
@@ -86,11 +89,13 @@ export const CAMP: Scenario = {
     { id: VISITORS, side: 'union', type: 'civilian', name: 'Visitors from Washington', leader: 'Come to watch the drill', x: 2, y: 12 },
     { id: ENGINEERS, side: 'union', type: 'engineer', name: '50th New York Engineers', leader: 'Col. Charles B. Stuart', x: 4, y: 9 },
     { id: SIGNAL, side: 'union', type: 'signal', name: 'Signal Camp of Instruction', leader: 'Maj. Albert J. Myer', x: 9, y: 4 },
-    { id: FLOTILLA, side: 'union', type: 'gunboat', name: 'Potomac Flotilla', leader: 'Cmdr. Thomas Craven', x: 21, y: 13 },
+    { id: FLOTILLA, side: 'union', type: 'gunboat', name: 'Potomac Flotilla', leader: 'Cmdr. Thomas Craven', x: 21, y: 14 },
+    { id: IRONCLAD, side: 'union', type: 'ironclad', name: 'Barge Marked "Ironclad"', leader: 'On loan from next year', x: 21, y: 11 },
     { id: GUARD, side: 'confederate', type: 'infantry', name: 'Opposing Force: Village Guard', leader: 'Playing the enemy for the day', x: 12, y: 7, hp: 40 },
     { id: SECOND, side: 'confederate', type: 'infantry', name: 'Opposing Force: Second Line', leader: 'Playing the enemy for the day', x: 14, y: 8, hp: 70 },
     { id: BATTERY, side: 'confederate', type: 'artillery', name: 'Opposing Force: Hill Battery', leader: 'Playing the enemy for the day', x: 16, y: 3, hp: 60 },
     { id: RAIDERS, side: 'confederate', type: 'cavalry', name: 'Opposing Force: Raiders', leader: 'Playing the enemy for the day', x: 13, y: 12, hp: 40 },
+    { id: PICKETS, side: 'confederate', type: 'infantry', name: 'Opposing Force: River Pickets', leader: 'Playing the enemy for the day', x: 18, y: 9, hp: 75 },
   ],
   reinforcements: [
     { turn: 2, side: 'union', from: 'west', units: [{ id: TIDBALL, side: 'union', type: 'horse', name: 'Battery A, 2nd U.S. (Horse)', leader: 'Capt. John C. Tidball', x: 0, y: 12 }] },
@@ -111,7 +116,7 @@ export const CAMP: Scenario = {
     union: [
       "You command a mock battle at Bailey's Cross Roads, Virginia, where General McClellan is drilling the new Army of the Potomac.",
       'This is a guided lesson. You will learn every kind of unit, how to take objectives, reinforcements, and marching orders that last several turns.',
-      'The box at the lower right always says what to do next. Gold outlines on the map show where.',
+      'The box at the lower right always says what to do next. Gold outlines on the map show where. The list above it shows every lesson, and ticks them off as you go.',
       'Take your time. Nothing happens until you act, and you cannot lose.',
     ],
     confederate: [],
@@ -135,6 +140,7 @@ export const CAMP: Scenario = {
     steps: [
       // turn 1
       {
+        title: 'Move a unit',
         lines: [
           { speaker: 'mcclellan', text: 'First, moving. General Hancock, bring the 6th Maine forward.', to: 'hancock' },
           { speaker: 'narrator', text: 'Click a unit to select it. Blue tiles show how far it can go this turn. Click one to move there, then choose Wait to finish.' },
@@ -143,6 +149,7 @@ export const CAMP: Scenario = {
         task: { unit: MAINE, to: { x: 10, y: 6 } },
       },
       {
+        title: 'Sharpshooters: take cover',
         lines: [
           { speaker: 'berdan', text: 'My sharpshooters will take the woods, under the enemy battery on the hill.', to: 'mcclellan' },
           { speaker: 'narrator', text: 'Ground matters. Point at any tile to see its stars in the side panel: each star cuts the damage taken there. Woods give two, hills and villages three, roads none.' },
@@ -152,6 +159,7 @@ export const CAMP: Scenario = {
         task: { unit: BERDAN, to: { x: 15, y: 4 } },
       },
       {
+        title: 'Artillery: move to a hill',
         lines: [
           { speaker: 'griffin', text: 'From that rise my guns will reach the crossroads.', to: 'mcclellan' },
           { speaker: 'narrator', text: 'Artillery fires from 2 or 3 tiles away, or 4 from a hill. It cannot move and fire in the same turn, so move it this turn and fire the next.' },
@@ -160,6 +168,7 @@ export const CAMP: Scenario = {
         task: { unit: GRIFFIN, to: { x: 9, y: 6 } },
       },
       {
+        title: 'Give marching orders',
         lines: [
           { speaker: 'mcclellan', text: "General Reynolds, take your Pennsylvanians to Upton's Hill. It is too far to reach today.", to: 'reynolds' },
           { speaker: 'narrator', text: 'For a long move, give marching orders. Select the unit and click a tile beyond its reach: dotted boxes show the way, with the turn it gets to each stop. Then choose March.' },
@@ -169,6 +178,7 @@ export const CAMP: Scenario = {
         task: { unit: RESERVES, to: { x: 4, y: 2 }, march: { x: 8, y: 2 } },
       },
       {
+        title: 'Engineers: lay a bridge',
         lines: [
           { speaker: 'mcclellan', text: 'The New York Engineers will bridge Holmes Run, so the rear need not wait on the fords.' },
           { speaker: 'narrator', text: 'Engineers carry few rifles. An engineer that has not moved can lay a bridge over a creek next to it, burn a bridge, or dig earthworks: three stars of cover, for itself or a friend beside it.' },
@@ -177,6 +187,7 @@ export const CAMP: Scenario = {
         task: { unit: ENGINEERS, to: { x: 4, y: 9 }, work: 'bridge', at: { x: 5, y: 9 } },
       },
       {
+        title: 'Signal Corps: watch from a hill',
         lines: [
           { speaker: 'myer', text: 'Give my flagmen that rise, General, and Captain Griffin will know where every shot falls.', to: 'mcclellan' },
           { speaker: 'narrator', text: 'The Signal Corps cannot fight. On a hill, it watches 4 tiles around, and your guns hit anything there 15% harder. Keep it out of reach: it is easily lost.' },
@@ -185,14 +196,26 @@ export const CAMP: Scenario = {
         task: { unit: SIGNAL, to: { x: 10, y: 5 } },
       },
       {
+        title: 'Gunboat: steam up the river',
         lines: [
-          { speaker: 'narrator', text: 'Commander Craven has brought a gunboat of the Potomac Flotilla up the river to watch.' },
-          { speaker: 'narrator', text: 'Gunboats and ironclads keep to deep water. They move and fire in the same turn, from 1 to 3 tiles. Ironclads shrug off rifle fire; wooden gunboats are faster, and far easier to hurt.' },
+          { speaker: 'narrator', text: 'Commander Craven has brought a gunboat of the Potomac Flotilla up the river.' },
+          { speaker: 'narrator', text: 'Gunboats keep to deep water. They are fast, with heavy guns, but their sides are only wood: guns on the shore hurt them badly.' },
         ],
         hint: 'Move the Potomac Flotilla up the river to the gold tile. Then choose Wait.',
-        task: { unit: FLOTILLA, to: { x: 20, y: 9 } },
+        task: { unit: FLOTILLA, to: { x: 21, y: 12 } },
       },
       {
+        title: 'Ironclad: draw their fire',
+        lines: [
+          { speaker: 'lincoln', text: 'General, that barge has the word "Ironclad" painted on it.', to: 'mcclellan' },
+          { speaker: 'mcclellan', text: 'The navy has not finished building one, Mr. President. The umpires ask us to use our imagination.', to: 'lincoln' },
+          { speaker: 'narrator', text: 'Ironclads also keep to deep water. They are slower than gunboats, but shrug off rifle fire, so they can lie close to the shore and draw it.' },
+        ],
+        hint: 'Move the barge marked "Ironclad" up to the gold tile, close to the River Pickets. Then choose Wait.',
+        task: { unit: IRONCLAD, to: { x: 20, y: 9 } },
+      },
+      {
+        title: 'End the turn',
         lines: [
           { speaker: 'reynolds', text: 'We are on the way.', to: 'mcclellan' },
           { speaker: 'narrator', text: 'Reynolds is one of the famous commanders: each lends the units they lead one advantage. His men move one tile farther. Select a unit to see its commander in the side panel.' },
@@ -203,6 +226,7 @@ export const CAMP: Scenario = {
       },
       // turn 2
       {
+        title: "See an enemy's reach",
         lines: [
           { speaker: 'narrator', text: "Captain Tidball's horse battery has arrived at the edge of the map. And enemy raiders have ridden up to the far bank of the creek." },
           { speaker: 'narrator', text: 'Click an enemy unit to see how far it can go next turn. It is the best way to see trouble coming.' },
@@ -211,6 +235,7 @@ export const CAMP: Scenario = {
         task: { look: RAIDERS },
       },
       {
+        title: 'Civilians: keep them safe',
         lines: [
           { speaker: 'narrator', text: 'The raiders can cross the ford and reach the visitors. Civilians cannot fight: any attack scatters them. In some battles you must keep them safe, or get them away.' },
         ],
@@ -218,11 +243,22 @@ export const CAMP: Scenario = {
         task: { unit: VISITORS, to: { x: 1, y: 10 } },
       },
       {
+        title: 'Wagons: keep them back',
         lines: [{ speaker: 'narrator', text: "Wagons carry an army's food and ammunition. They cannot fight either, and any attack takes them. Keep them back, behind the fighting." }],
         hint: 'Move the Supply Train up the road to the gold tile. Then choose Wait.',
         task: { unit: WAGONS, to: { x: 2, y: 7 } },
       },
       {
+        title: 'Engineers: dig in',
+        lines: [
+          { speaker: 'mcclellan', text: 'Raiders over the creek! Engineers, dig in where you are.' },
+          { speaker: 'narrator', text: 'Earthworks stay for the rest of the battle, and give three stars of cover to whoever stands in them. An engineer can dig on its own tile, or on one next to it where a friend stands.' },
+        ],
+        hint: 'Click the 50th New York Engineers, then click them again to stay put. Choose Dig in, then click the gold tile they stand on.',
+        task: { unit: ENGINEERS, to: { x: 4, y: 9 }, work: 'dig', at: { x: 4, y: 9 } },
+      },
+      {
+        title: 'Sharpshooters: fire',
         lines: [
           { speaker: 'berdan', text: 'The hill battery is in range. Pick off the gun crews!' },
           { speaker: 'narrator', text: 'Before you confirm an attack, point at the target to see the likely damage in the side panel. Sharpshooters are deadly against guns.' },
@@ -231,11 +267,17 @@ export const CAMP: Scenario = {
         task: { unit: BERDAN, to: { x: 15, y: 4 }, target: BATTERY },
       },
       {
-        lines: [{ speaker: 'griffin', text: 'Now the guns are ready. Fire on the crossroads!' }],
+        title: 'Artillery: fire, with a signal',
+        lines: [
+          { speaker: 'myer', text: 'My flagmen can see the village, Captain. Fire when you like.', to: 'griffin' },
+          { speaker: 'griffin', text: 'Then the guns are ready. Fire on the crossroads!' },
+          { speaker: 'narrator', text: 'This is what the Signal Corps is for: the village is within 4 tiles of its hill, so this shot hits 15% harder. The forecast counts it already.' },
+        ],
         hint: 'Click Battery D, then click it again to stay put. Choose Attack, then click the Village Guard. Artillery targets cannot fire back.',
         task: { unit: GRIFFIN, to: { x: 9, y: 6 }, target: GUARD },
       },
       {
+        title: 'Infantry: move and attack',
         lines: [
           { speaker: 'hancock', text: 'The 5th Wisconsin will finish them. Into the village!' },
           { speaker: 'narrator', text: 'Infantry and cavalry fight units right next to them, and can move and attack in the same turn. The enemy fires back if it survives, so attack from good cover.' },
@@ -245,12 +287,32 @@ export const CAMP: Scenario = {
         task: { unit: WISCONSIN, to: { x: 12, y: 8 }, target: GUARD },
       },
       {
+        title: 'Gunboat: move and fire',
+        lines: [
+          { speaker: 'narrator', text: 'The pickets came down to the bank and fired on the ironclad. Look at its strength: rifles hardly scratch it.' },
+          { speaker: 'narrator', text: 'Now the gunboat. Boats can move and fire in the same turn, from 1 to 3 tiles away. From 2 or 3, infantry cannot fire back.' },
+        ],
+        hint: 'Move the Potomac Flotilla to the gold tile, choose Attack, then click the River Pickets.',
+        task: { unit: FLOTILLA, to: { x: 20, y: 11 }, target: PICKETS },
+      },
+      {
+        title: 'Ironclad: fire from close by',
+        lines: [
+          { speaker: 'narrator', text: 'And the ironclad, from right beside them. It does not mind if they fire back.' },
+          { speaker: 'narrator', text: 'Only infantry can take places, so boats support an army and cannot replace it. In a battle of ships, such as Mobile Bay, look out for torpedoes in the water too.' },
+        ],
+        hint: 'Click the barge marked "Ironclad", then click it again to stay put. Choose Attack, then click the River Pickets.',
+        task: { unit: IRONCLAD, to: { x: 20, y: 9 }, target: PICKETS },
+      },
+      {
+        title: 'End the turn',
         lines: [{ speaker: 'mcclellan', text: 'Well done. End the turn, and watch the Pennsylvanians march on by themselves.' }],
         hint: 'Press End Turn. Press it again if the game warns that units can still act.',
         task: { endTurn: true },
       },
       // turn 3
       {
+        title: 'Horse artillery: move and fire',
         lines: [
           { speaker: 'narrator', text: 'The raiders found nobody to attack. Now drive them off.' },
           { speaker: 'narrator', text: 'Horse artillery is light and fast. Unlike other guns, it can move and fire in the same turn, from 2 tiles away, and fires back at that range.' },
@@ -259,11 +321,23 @@ export const CAMP: Scenario = {
         task: { unit: TIDBALL, to: { x: 1, y: 12 }, target: RAIDERS },
       },
       {
+        title: 'Cavalry: cross and charge',
         lines: [{ speaker: 'narrator', text: 'Cavalry moves farthest of all, but woods slow it down. It is deadly against guns and other horsemen, and suffers charging infantry in cover.' }],
         hint: 'Move the 5th U.S. Cavalry across the ford to the gold tile, choose Attack, then click the Raiders.',
         task: { unit: CAVALRY, to: { x: 4, y: 12 }, target: RAIDERS },
       },
       {
+        title: 'Engineers: burn a bridge',
+        lines: [
+          { speaker: 'mcclellan', text: 'No more raiders are to cross that creek. Engineers, burn the bridge.' },
+          { speaker: 'narrator', text: 'The engineers point out that they built it the day before yesterday.' },
+          { speaker: 'narrator', text: 'Burning a bridge turns it back into creek. Do it before the enemy can use it, and after your own men have.' },
+        ],
+        hint: 'Click the 50th New York Engineers, then click them again to stay put. Choose Burn bridge, then click the gold bridge.',
+        task: { unit: ENGINEERS, to: { x: 4, y: 9 }, work: 'burn', at: { x: 5, y: 9 } },
+      },
+      {
+        title: 'Infantry: start a capture',
         lines: [
           { speaker: 'mcclellan', text: 'The crossroads is empty. Take it!' },
           { speaker: 'narrator', text: 'In most battles you win by taking marked places. Only infantry can. Move onto one and choose Capture: each turn takes away points by its strength, from 20. Moving off starts the count again.' },
@@ -272,12 +346,14 @@ export const CAMP: Scenario = {
         task: { unit: MAINE, to: CROSSROADS, capture: true },
       },
       {
+        title: 'End the turn',
         lines: [{ speaker: 'hancock', text: 'Hold there, Maine. One more turn will do it.' }],
         hint: 'Press End Turn. Press it again if the game warns that units can still act.',
         task: { endTurn: true },
       },
       // turn 4
       {
+        title: 'Infantry: finish the capture',
         lines: [
           { speaker: 'reynolds', text: "The Reserves are on Upton's Hill, General.", to: 'mcclellan' },
           { speaker: 'narrator', text: 'A march goes on until it arrives, or the enemy comes near, or you give the unit other orders.' },
@@ -291,8 +367,10 @@ export const CAMP: Scenario = {
         { unitId: BATTERY, to: { x: 16, y: 3 }, targetId: BERDAN },
         { unitId: SECOND, to: { x: 13, y: 8 } },
         { unitId: RAIDERS, to: { x: 7, y: 12 } },
+        { unitId: PICKETS, to: { x: 19, y: 9 }, targetId: IRONCLAD },
       ],
       2: [
+        { unitId: PICKETS, to: { x: 18, y: 9 } },
         { unitId: RAIDERS, to: { x: 3, y: 12 }, targetId: VISITORS },
         { unitId: SECOND, to: { x: 13, y: 8 }, targetId: WISCONSIN },
         { unitId: BATTERY, to: { x: 16, y: 3 }, targetId: BERDAN },

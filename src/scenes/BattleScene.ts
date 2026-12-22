@@ -76,7 +76,7 @@ import { drawChain } from '../ui/chain';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, whereabouts, type Marker, type Place } from '../ui/whereabouts';
 import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeHelp } from '../ui/help';
-import { dialogPanel, makeButton, panel, type Button, plaque, stretched } from '../ui/widgets';
+import { dialogPanel, makeButton, makeScrollbar, panel, type Button, type Scrollbar, plaque, stretched } from '../ui/widgets';
 import { openOnMenu } from '../ui/saveMenu';
 
 type InputMode = 'idle' | 'selected' | 'menu' | 'targeting' | 'endWarning' | 'busy' | 'over';
@@ -111,6 +111,9 @@ export interface SavedBattle {
 const MOVE_MS = 90; // per tile
 /** Where the unit and terrain details end and the log begins, below the top of the map. */
 const INFO_END = 456;
+/** Lessons listed at a time in a tutorial's side panel, and the height of each. */
+const LESSONS_SHOWN = 6;
+const LESSON_H = 19;
 /** How far the name on a speech box sticks out above it. */
 const PLATE = 18;
 const LETTERS_PER_SECOND = 90;
@@ -203,6 +206,14 @@ export class BattleScene extends Phaser.Scene {
   private step = 0;
   private hintText: Phaser.GameObjects.Text | null = null;
   private lessonG: Phaser.GameObjects.Graphics | null = null;
+  /** The list of lessons in the side panel, in the objectives' place, and its scrollbar. */
+  private lessonRows: Phaser.GameObjects.Text[] = [];
+  private lessonBar: Scrollbar | null = null;
+  /** The first lesson in view, and the step the list last followed. */
+  private lessonTop = 0;
+  private lessonSeen = -1;
+  /** Steps that could not be done, e.g. because the unit was lost. */
+  private lessonSkipped = new Set<number>();
 
   // panel widgets
   private headerText!: Phaser.GameObjects.Text;
@@ -264,6 +275,11 @@ export class BattleScene extends Phaser.Scene {
     this.crabQuips = new Set();
     this.hintText = null;
     this.lessonG = null;
+    this.lessonRows = [];
+    this.lessonBar = null;
+    this.lessonTop = 0;
+    this.lessonSeen = -1;
+    this.lessonSkipped = new Set();
     this.views = new Map();
     this.mode = 'busy';
     this.selected = null;
@@ -600,8 +616,9 @@ export class BattleScene extends Phaser.Scene {
   /** Explain the current step, then leave its instructions in the side panel. */
   private async showLesson() {
     const steps = this.state.scenario.tutorial?.steps;
-    while (this.lesson && this.lessonMoot()) this.step++; // e.g. its unit was lost in the enemy's turn
+    this.skipMoot(); // e.g. its unit was lost in the enemy's turn
     if (!steps || !this.lesson) return;
+    this.refreshLessons();
     const hint = this.hintPanel();
     hint.setText('');
     this.lessonG!.clear();
@@ -625,12 +642,59 @@ export class BattleScene extends Phaser.Scene {
 
   /** Go on to the next step, or finish the lesson after the last one. */
   private async nextLesson() {
-    do this.step++;
-    while (this.lessonMoot()); // e.g. its target is already beaten
+    this.step++;
+    this.skipMoot(); // e.g. its target is already beaten
+    this.refreshLessons();
     if (this.lesson) return this.showLesson();
     this.hintText?.setText('');
     this.state.result = { winner: this.state.active, reason: 'lesson', detail: 'You know how to lead every kind of unit, take objectives and give marching orders.' };
     await this.gameOver();
+  }
+
+  /** Pass over steps that can no longer be done. */
+  private skipMoot() {
+    while (this.lesson && this.lessonMoot()) this.lessonSkipped.add(this.step++);
+  }
+
+  /** The list of lessons, where a battle has its objectives: ticked off when done, with a scrollbar when they don't all fit. */
+  private buildLessonRows(x: number, y: number, w: number) {
+    const steps = this.state.scenario.tutorial?.steps;
+    if (!steps) return;
+    const n = Math.min(LESSONS_SHOWN, steps.length);
+    const h = n * LESSON_H;
+    const barred = steps.length > n;
+    this.lessonRows = Array.from({ length: n }, (_, i) => this.add.text(x, y + i * LESSON_H, '', { ...lettering(13), color: INK }).setFixedSize(w - (barred ? 28 : 0), LESSON_H));
+    if (!barred) return;
+    this.lessonBar = makeScrollbar(this, x + w - 22, y - 2, h, {
+      total: steps.length,
+      visible: n,
+      slim: true,
+      onScroll: (row) => {
+        this.lessonTop = row;
+        this.drawLessonRows();
+      },
+      paused: () => !!this.dialogResolve,
+    });
+  }
+
+  /** Update the list, and bring the current lesson into view when it has changed. */
+  private refreshLessons() {
+    if (!this.lessonRows.length) return;
+    if (this.step !== this.lessonSeen) {
+      this.lessonSeen = this.step;
+      this.lessonBar?.scrollTo(Math.max(0, this.step - 2)); // with the last two done above it
+    }
+    this.drawLessonRows();
+  }
+
+  private drawLessonRows() {
+    const steps = this.state.scenario.tutorial!.steps;
+    this.lessonRows.forEach((row, k) => {
+      const i = this.lessonTop + k;
+      const now = i === this.step;
+      const mark = this.lessonSkipped.has(i) ? '–' : i < this.step ? '✓' : now ? '►' : '○';
+      row.setText(`${mark} ${i + 1}. ${steps[i].title}`).setColor(now ? '#b4500a' : i < this.step ? '#3f6b2a' : INK).setFontStyle(now ? 'bold' : '');
+    });
   }
 
   /** Remind a player who clicked something else where to look. */
@@ -1889,7 +1953,14 @@ export class BattleScene extends Phaser.Scene {
     this.barText = this.add.text(x + 16, MAP_Y + 75, '', { ...lettering(13), color: INK, lineSpacing: 15 });
     this.routText = this.add.text(x + 16, MAP_Y + 129, '', { ...lettering(12), color: '#6b5d42' });
     this.objText = this.add.text(x + 16, MAP_Y + 150, '', { ...lettering(13), color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
-    this.buildObjectiveRows(x + 16, MAP_Y + 169, w - 32);
+    if (this.state.scenario.tutorial) {
+      // no army can break in a lesson, so the list of lessons takes the room of the strength bars as well
+      this.barsG.setVisible(false);
+      this.barText.setVisible(false);
+      this.objText.setY(MAP_Y + 70);
+      this.objRows = [];
+      this.buildLessonRows(x + 16, MAP_Y + 91, w - 32);
+    } else this.buildObjectiveRows(x + 16, MAP_Y + 169, w - 32);
     this.add.rectangle(x + 12, MAP_Y + 212, w - 24, 1, 0x8b7d5a).setOrigin(0);
     this.infoText = this.add.text(x + 16, MAP_Y + 222, '', { ...lettering(14), color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
     this.infoPlate = this.add.container(0, 0);
@@ -1958,7 +2029,8 @@ export class BattleScene extends Phaser.Scene {
     this.barText.setText(lines.join('\n'));
     this.routText.setText(marks ? 'Below its black mark, an army loses.' : '');
 
-    const heading = this.state.scenario.tutorial ? 'Tutorial: follow the instructions below.' : 'Objectives (point at one to find it)';
+    const lessons = this.state.scenario.tutorial?.steps.length;
+    const heading = lessons ? `Lessons: ${Math.min(this.step, lessons)} of ${lessons} done` : 'Objectives (point at one to find it)';
     const count = (sd: Side) => `★ ${SIDE_COLORS[sd].name} units left: ${this.state.units.filter((u) => u.side === sd).length}${pendingReinforcements(this.state, sd) ? ', more coming' : ''}`;
     const sc = this.state.scenario;
     if (sc.annihilation) this.objText.setText(`Annihilation: destroy every enemy unit\n${count('union')}\n${count('confederate')}`);
@@ -1983,6 +2055,7 @@ export class BattleScene extends Phaser.Scene {
       this.objText.setText(`Objective, at night after turn ${sc.turnLimit}\n★ ${sc.contest.name}: ${h ? `${SIDE_COLORS[h].name} hold it` : 'nobody holds it'}\n★ Whoever holds it at night wins`);
     } else if (!sc.objectives.length && !sc.tutorial) this.objText.setText(`Objective, until night after turn ${sc.turnLimit}\n★ Break the enemy army`);
     else this.objText.setText(heading);
+    this.refreshLessons();
     const crabs = liveCrabs(this.state);
     // one line, so it keeps clear of the objectives listed under it, which wait until the crabs are dead
     if (crabs.length === 1) this.objText.setText(`A giant crab (${crabs[0].hp} of 1000)! Objectives wait.`);
