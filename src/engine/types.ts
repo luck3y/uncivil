@@ -184,6 +184,8 @@ export interface HistoricalStep {
   note: string;
   /** It took the objective here. A replay does this at once, after the rest of the side has moved. */
   takes?: boolean;
+  /** Unit id of a ship it sank here. A replay does this in one attack, as soon as she is in range. */
+  sinks?: string;
 }
 
 export interface ScenarioHistory {

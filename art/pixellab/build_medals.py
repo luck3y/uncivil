@@ -54,6 +54,19 @@ EXTRA = [
         '.......#gggg#........',
         '........####.........',
     ]),
+    # Hampton Roads: the Monitor and the Virginia, bow to bow, on navy blue and gray
+    (('#1c2f5c', '#f0ede2', '#7d8288'), [
+        '................##...',
+        '................##...',
+        '................##...',
+        '...#####......######.',
+        '...#ggg#.....#gggggg#',
+        '...#o#g#....#go#g#gg#',
+        '##########.##########',
+        'WwwWWwwWWwwWWwwWWwwWW',
+        '..WWwwWWwwWWwwWWww...',
+        '....WWwwWWwwWWww.....',
+    ]),
 ]
 
 

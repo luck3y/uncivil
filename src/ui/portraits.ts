@@ -164,6 +164,14 @@ const LOOKS: Record<string, Look> = {
   toombs: { face: 'round', hair: DARK, style: 'wavy', beard: 'goatee', brow: 'stern', lined: true },
   aphill: { face: 'gaunt', hair: AUBURN, style: 'short', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'stern' },
   stuart: { hair: AUBURN, beard: 'long', moustache: 'curled', hat: 'plumed', brow: 'calm' },
+  // Hampton Roads, until portraits-10 is made (art/pixellab/portraits-10-prompts.md)
+  vanbrunt: { face: 'round', hair: WHITE, style: 'receding', beard: 'sideburns', hat: 'kepi', brow: 'worried', lined: true },
+  gumorris: { face: 'oval', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
+  jbsmith: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
+  worden: { face: 'gaunt', hair: DARK, style: 'receding', beard: 'long', moustache: 'thick', brow: 'calm' },
+  sdgreene: { face: 'oval', hair: DARK, style: 'wavy', moustache: 'thick', brow: 'calm' },
+  cjones: { face: 'gaunt', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
+  jrtucker: { face: 'round', hair: GREY, style: 'short', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'calm', lined: true },
   // Brandy Station
   dmgregg: { face: 'gaunt', hair: DARK, style: 'receding', beard: 'long', moustache: 'thick', brow: 'calm' },
   duffie: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'curled', hat: 'kepi', brow: 'stern' },
@@ -352,6 +360,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'bull-run-1861': ['infantry', 'train', 'skirmish'],
   'wilsons-creek-1861': ['skirmish', 'horsemen', 'gun'],
   'fort-donelson-1862': ['ironclad', 'fort', 'camp'],
+  'hampton-roads-1862': ['ironclad', 'gun', 'flag'],
   'shiloh-1862': ['camp', 'charge', 'infantry'],
   'gaines-mill-1862': ['charge', 'gun', 'infantry'],
   'second-bull-run-1862': ['train', 'infantry', 'charge'],

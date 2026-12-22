@@ -95,6 +95,15 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 14, y: 2 } }),
   ],
 
+  'hampton-roads-1862': [
+    army('North Atlantic Blockading Squadron, in Hampton Roads', 'Marston', 'u_roanoke u_minnesota u_cumberland u_congress u_stlawrence u_zouave u_cambridge u_monitor', [
+      div('Newport News', 'Union gunners', 'u_battery1 u_battery2'),
+    ], { at: ['u_roanoke'] }),
+    army('Defenses of Norfolk and the James', 'Buchanan', 'c_virginia c_raleigh c_beaufort c_norfolk c_sewells', [
+      div('James River Squadron', 'Tucker', 'c_patrickhenry c_jamestown c_teaser'),
+    ], { at: ['c_virginia'] }),
+  ],
+
   'shiloh-1862': [
     army('Army of the Tennessee', 'Grant', 'u_webster', [
       div('1st Division', 'McClernand', 'u_marsh u_raith'),

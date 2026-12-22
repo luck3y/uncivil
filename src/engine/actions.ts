@@ -13,7 +13,7 @@ export interface UnitAction {
   then: 'attack' | 'capture' | 'wait' | 'work';
   /** A unit's id, or crabTarget(id) for a giant crab. */
   targetId?: string;
-  /** Capture in one go, when replaying history. */
+  /** Capture, or sink the target, in one go, when replaying history. */
   outright?: boolean;
   /** Engineers' work (engine/works.ts), and the tile it is done on. */
   work?: WorkKind;
@@ -76,7 +76,7 @@ export function performAction(state: GameState, action: UnitAction): ActionOutco
   } else if (action.then === 'attack' && action.targetId) {
     const target = getUnit(state, action.targetId);
     if (target) {
-      const res = attack(state, unit, target);
+      const res = attack(state, unit, target, action.outright);
       outcome.attack = res;
       ctx = { kind: 'attack', unit, target, attackResult: res };
     } else {

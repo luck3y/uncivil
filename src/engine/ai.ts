@@ -24,6 +24,7 @@ import {
   strength,
   targetsFrom,
   terrainAt,
+  isBoat,
 } from './rules';
 import type { AIOrder, GameState, Point, Side, Terrain, Unit, UnitType } from './types';
 import { workTiles } from './works';
@@ -148,6 +149,9 @@ function goalsFor(state: GameState, u: Unit, order: AIOrder): Point[] {
   const objs = state.objectives.filter((o) => o.capturedBy === u.side && o.owner !== u.side);
   if (objs.length && u.type === 'infantry') return objs.map((o) => ({ x: o.x, y: o.y }));
   const enemies = enemiesOf(state, u.side);
+  // a ship makes for the one ship whose loss would win the battle
+  const prize = !state.scenario.annihilation && isBoat(u) && enemies.find((e) => e.id === state.scenario.flagship?.unit);
+  if (prize) return [{ x: prize.x, y: prize.y }];
   if (objs.length && enemies.length) {
     // Non-infantry attackers escort: head for enemies near the objective.
     const near = [...enemies].sort((a, b) => manhattan(a, objs[0]) - manhattan(b, objs[0])).slice(0, 4);

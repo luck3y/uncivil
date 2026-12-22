@@ -83,7 +83,7 @@ export const GALVESTON: Scenario = {
     { id: 'u_42mass', side: 'union', type: 'infantry', name: '42nd Massachusetts (3 companies)', leader: 'Col. Isaac Burrell', x: 12, y: 1, hp: 80, order: { kind: 'hold', radius: 0 } },
     { id: 'u_harrietlane', side: 'union', type: 'gunboat', name: 'USS Harriet Lane', leader: 'Cmdr. Jonathan Wainwright', x: 10, y: 2, hp: 75 },
     { id: 'u_owasco', side: 'union', type: 'gunboat', name: 'USS Owasco', leader: 'Her captain', x: 14, y: 2, hp: 65 },
-    { id: 'u_clifton', side: 'union', type: 'gunboat', name: 'USS Clifton', leader: 'Her captain', x: 7, y: 0, hp: 65 },
+    { id: 'u_clifton', side: 'union', type: 'gunboat', name: 'USS Clifton', leader: 'Her captain', x: 7, y: 0, hp: 73 },
     // aground on Pelican Spit: she can fire, but she cannot move
     { id: 'u_westfield', side: 'union', type: 'gunboat', name: 'USS Westfield', leader: 'Cmdr. William Renshaw', x: 16, y: 1, hp: 70, order: { kind: 'hold', radius: 0 } },
 

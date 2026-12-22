@@ -87,6 +87,13 @@ const LIVES: Record<string, [page: string, years: string]> = {
   getty: ['George_W._Getty', '1819–1901'],
   gibbon: ['John_Gibbon', '1827–1896'],
   gordon: ['John_B._Gordon', '1832–1904'],
+  // Hampton Roads
+  cjones: ['Catesby_ap_Roger_Jones', '1821–1877'],
+  jbsmith: ['Joseph_B._Smith', '1826–1862'],
+  jrtucker: ['John_Randolph_Tucker_(naval_officer)', '1812–1883'],
+  sdgreene: ['Samuel_Greene_(naval_officer)', '1839–1884'],
+  vanbrunt: ['Gershom_Jacques_Van_Brunt', '1798–1863'],
+  worden: ['John_Lorimer_Worden', '1818–1897'],
   alden: ['James_Alden_Jr.', '1810–1877'],
   buchanan: ['Franklin_Buchanan', '1800–1874'],
   craven: ['Tunis_Craven', '1813–1864'],

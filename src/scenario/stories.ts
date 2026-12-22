@@ -42,6 +42,24 @@ export const STORIES: Record<string, Story> = {
   buchanan: {
     note: "The first superintendent of the Naval Academy, and the Confederacy's only full admiral. He was wounded in the Virginia at Hampton Roads, and again in the Tennessee when he took on Farragut's whole fleet with one ship.",
   },
+  cjones: {
+    note: "He oversaw the guns and armor of the Virginia and was her second in command. When Buchanan was shot on the first day at Hampton Roads, it was Jones who took her out to meet the Monitor.",
+  },
+  jbsmith: {
+    note: "He was killed in command of the Congress at Hampton Roads. When his father, a captain in the navy, heard that the ship had surrendered, he said: \u201cThen Joe is dead.\u201d",
+  },
+  jrtucker: {
+    note: "He brought his gunboats down the James past the Union batteries to join the Virginia at Hampton Roads. After the war he became an admiral in the navy of Peru, and mapped the upper Amazon.",
+  },
+  sdgreene: {
+    note: "The Monitor's second in command at 23. He fired her guns at Hampton Roads, and took over when Worden was blinded. He was still aboard when she sank in a storm at the end of the year, and got off alive.",
+  },
+  vanbrunt: {
+    note: "He commanded the Minnesota, stuck in the mud at Hampton Roads with the Virginia coming for her. Of the Monitor he wrote that \u201call on board felt we had a friend that would stand by us in our hour of trial.\u201d",
+  },
+  worden: {
+    note: "He had spent seven months of 1861 as a prisoner of the Confederates. Commanding the Monitor at Hampton Roads, he was looking out of her pilothouse when a shell burst against it and blinded him for a time. He later ran the Naval Academy.",
+  },
   craven: {
     note: "When the Tecumseh went down he met his pilot at the foot of the only ladder and stepped back to let him go first. The pilot lived. Craven went down with 93 others.",
   },

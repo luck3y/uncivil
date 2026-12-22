@@ -163,6 +163,30 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'fortdonelson-confederate', caption: 'General Simon Bolivar Buckner. Wartime photograph.' },
     },
   },
+  'hampton-roads-1862': {
+    place: 'Hampton Roads, Virginia',
+    wikipedia: wiki('Battle_of_Hampton_Roads'),
+    realWinner: 'neither',
+    won: {
+      union: {
+        headline: 'SAVED BY A CHEESEBOX!',
+        deck: 'The rebel monster driven back to Norfolk. The Minnesota is safe.',
+        text: "The iron ship Virginia, late our own Merrimack, came out of Norfolk to destroy the blockade, and very nearly did it. Our shot went up in the air from her sides like peas from a drum.\n\nThen came the Monitor, which nobody had seen before and which several persons took for a raft with a water tank on it. She has two guns and no manners. The monster has gone home. The admirals who called her a folly have always believed in her.",
+      },
+      confederate: {
+        headline: 'THE BLOCKADE BROKEN!',
+        deck: "The Virginia sweeps the Roads. Lincoln's wooden walls are kindling.",
+        text: "On what her crew had been told was a trial trip, the Virginia has destroyed the enemy's squadron in Hampton Roads. Flag Officer Buchanan reports that she steers badly, leaks, and is otherwise perfect.\n\nThe Yankees had sent for an iron ship of their own, which looks like a hatbox and arrived too late to matter. There is said to be some anxiety in Washington, where the river is deep enough.",
+      },
+    },
+    history: {
+      headline: 'IRON AGAINST IRON',
+      deck: 'Two days, two ironclads, and no winner.',
+      text: "On March 8 the Virginia sank the Cumberland and burned the Congress, the worst day the United States Navy would have until 1941. The Minnesota, hard aground, was left for the morning.\n\nIn the morning the Monitor was there. The two ironclads fought for about three hours, often touching, and neither could sink the other. The Virginia went back to Norfolk with the tide. The blockade stayed, and both sides claimed the victory.",
+      losses: 'Union: 261 killed and 108 wounded. Confederate: 7 killed and 17 wounded.',
+    },
+    pictures: {},
+  },
   'shiloh-1862': {
     place: 'Pittsburg Landing, Tennessee',
     wikipedia: wiki('Battle_of_Shiloh'),

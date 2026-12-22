@@ -57,6 +57,12 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 2691, killed: 507, wounded: 1976, missing: 208 }, confederate: { total: 13846, killed: 327, wounded: 1127, missing: 12392 } },
     note: 'Most Confederate losses were the garrison taken prisoner when the fort surrendered. From the battle\'s Wikipedia article.',
   },
+  'hampton-roads-1862': {
+    // the sources give no numbers for the crews: these are rough, for turning the game's losses into men
+    strength: { union: side('five warships, the Monitor and the batteries', 2500), confederate: side('the Virginia and five gunboats', 1000) },
+    losses: { union: { total: 369, killed: 261, wounded: 108 }, confederate: { total: 24, killed: 7, wounded: 17 } },
+    note: "Nearly all the Union dead were in the Cumberland and the Congress, on the first day. From the battle's Wikipedia article.",
+  },
   'shiloh-1862': {
     strength: { union: side('66,812', 66812), confederate: side('44,699', 44699) },
     losses: { union: { total: 13047, killed: 1754, wounded: 8408, missing: 2885 }, confederate: { total: 10699, killed: 1728, wounded: 8012, missing: 959 } },

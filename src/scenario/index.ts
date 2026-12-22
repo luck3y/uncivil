@@ -20,6 +20,7 @@ import { FREDERICKSBURG } from './fredericksburg';
 import { GAINES_MILL } from './gainesmill';
 import { GALVESTON } from './galveston';
 import { GETTYSBURG } from './gettysburg';
+import { HAMPTON_ROADS } from './hamptonroads';
 import { MOBILE_BAY } from './mobilebay';
 import { NASHVILLE } from './nashville';
 import { PERRYVILLE } from './perryville';
@@ -34,7 +35,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, SHILOH, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -64,11 +65,17 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
     confederate:
       "Winter. Fort Henry has fallen to a general called Grant, whom nobody knows. Fort Donelson is all that is left to protect Nashville. The garrison has just beaten off the Union gunboats, and the men are cheering. Their four generals are not. They have counted the campfires around them.",
   },
+  [HAMPTON_ROADS.id]: {
+    union:
+      "Norfolk was given up in the first week of the war, and the navy yard burned, not very well. A frigate called the Merrimack sank to the bottom with her engines still in her. The Confederates have raised her and covered her with iron. The navy has an ironclad of its own, built in about a hundred days by a Swede whom the admirals did not like. It left New York on Thursday.",
+    confederate:
+      "The Yankees burned the Norfolk navy yard when they left it, but not the hull of the Merrimack, which sank before it could finish burning. She is the Virginia now, with four inches of iron on her sides. Franklin Buchanan has her, and an untried crew, half of them soldiers. The blockade is anchored a few miles away, made of wood.",
+  },
   [SHILOH.id]: {
     union:
-      "Two months later, Grant has pushed up the river, deep into Tennessee. His army is camped at Pittsburg Landing, waiting for Buell. Nobody expects to be attacked.",
+      "In the West, Grant has pushed up the river, deep into Tennessee. His army is camped at Pittsburg Landing, waiting for Buell. Nobody expects to be attacked.",
     confederate:
-      'Two months later, the war in the West is going badly. Nashville is lost, the first Southern capital to fall. Johnston has gathered every man he can at Corinth, to destroy Grant before Buell can reach him.',
+      'The war in the West is going badly. Nashville is lost, the first Southern capital to fall. Johnston has gathered every man he can at Corinth, to destroy Grant before Buell can reach him.',
   },
   [GAINES_MILL.id]: {
     union:

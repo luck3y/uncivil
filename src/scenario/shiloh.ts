@@ -321,11 +321,11 @@ export const SHILOH: Scenario = {
 
   edge: {
     union: {
-      text: 'Your win at Fort Donelson brings in more volunteers: Veatch\'s brigade joins Hurlbut near the landing.',
+      text: "Because the Virginia was stopped at Hampton Roads, Washington has stopped asking for every regiment to come home and guard it: Veatch's brigade joins Hurlbut near the landing.",
       unit: { id: 'u_veatch', side: 'union', type: 'infantry', name: '2nd Brigade (Veatch)', leader: 'Col. James Veatch', x: 12, y: 5, order: { kind: 'defend', x: 8, y: 6, radius: 2, untilTurn: 11 } },
     },
     confederate: {
-      text: "Your win at Fort Donelson saved an army: Bushrod Johnson's brigade marches with the first wave.",
+      text: "Because the Virginia broke the blockade at Hampton Roads, rifles are coming in by sea: Bushrod Johnson's brigade has been armed in time to march with the first wave.",
       unit: { id: 'c_bjohnson', side: 'confederate', type: 'infantry', name: '1st Brigade (B. Johnson)', leader: 'Brig. Gen. Bushrod Johnson', x: 4, y: 12, hp: 90 },
     },
   },

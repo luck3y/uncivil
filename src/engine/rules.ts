@@ -470,10 +470,10 @@ export function strikeMine(state: GameState, unit: Unit, fate?: boolean): MineHi
   return { damage, sunk };
 }
 
-export function attack(state: GameState, attacker: Unit, defender: Unit): AttackResult {
+export function attack(state: GameState, attacker: Unit, defender: Unit, outright = false): AttackResult {
   const luck = Math.floor(rand(state) * 10);
   const before = defender.hp;
-  const damage = Math.min(defender.hp, computeDamage(state, attacker, attacker.hp, defender, defender.hp, luck));
+  const damage = outright ? defender.hp : Math.min(defender.hp, computeDamage(state, attacker, attacker.hp, defender, defender.hp, luck));
   defender.hp -= damage;
   attacker.dealt = (attacker.dealt ?? 0) + damage;
   recordLoss(state, defender.side, defender.type, damage, defender.hp <= 0);

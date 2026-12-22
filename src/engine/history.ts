@@ -46,6 +46,8 @@ export function nextHistoricalAction(state: GameState): UnitAction | null {
   const { unit, to } = best;
   const moved = { ...unit, x: to.x, y: to.y, moved: unit.moved || to.x !== unit.x || to.y !== unit.y };
   if (takes(unit) && canCapture(state, moved)) return { unitId: unit.id, to, then: 'capture', outright: true };
+  const sinks = historicalStep(state, unit)?.sinks;
+  if (sinks && targetsFrom(state, moved, to).some((t) => t.id === sinks)) return { unitId: unit.id, to, then: 'attack', targetId: sinks, outright: true };
   // Fire on whoever is in reach, but not at a loss, and only wipe out units that were really lost.
   const survived = (u: Unit) => state.turn < (state.scenario.history?.units[u.id]?.lostOn ?? Infinity);
   const torpedoed = mineRisk(state, unit, to) > 0 ? !survived(unit) : undefined;
