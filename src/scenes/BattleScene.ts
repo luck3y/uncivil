@@ -2428,7 +2428,7 @@ export class BattleScene extends Phaser.Scene {
       pointer = this.drawPointer(near, up ? y : y + h, up ? -1 : 1);
     }
     this.dialogLayer.add(plate);
-    const newspaper = ch.side === 'neutral' && !ch.face ? makeNewspaper(this, this.state.scenario.id, this.state.turn, x + 86, y + h / 2) : null;
+    const newspaper = ch.id === 'narrator' ? makeNewspaper(this, this.state.scenario.id, this.state.turn, x + 86, y + h / 2) : null;
     this.dialogLayer.add(newspaper ?? makePortrait(this, ch, x + 87, y + h / 2, 132));
     if (ch.title) this.dialogLayer.add(this.add.text(x + 152, y + 28, ch.title, { ...lettering(13), color: '#6b5d42' }));
     const body = this.add

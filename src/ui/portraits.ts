@@ -7,7 +7,7 @@
 
 import { CRAB_FACE } from './crab';
 import * as Phaser from 'phaser';
-import type { Character, Side } from '../engine/types';
+import type { Character } from '../engine/types';
 import { SIDE_COLORS } from './theme';
 
 interface Look {
@@ -280,7 +280,7 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'vandorn', 'mahone', 'gardner', 'gwsmith',
     ],
   },
-  // the last nine are for battles that may come later
+  // the last nine are for battles that may come later: they wait in the Gallery (WAITING in scenario/people.ts)
   {
     key: 'portraits-10',
     url: new URL('../assets/portraits/portraits-10.png', import.meta.url).href,
@@ -355,6 +355,12 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
     ],
   },
 ];
+/** Everyone with a generated portrait or a drawing of their own, except the spare faces for random battles. The Gallery shows them all. */
+export const portraitIds = (): string[] => [...new Set([...SHEETS.filter((s) => s.key !== 'portraits-random').flatMap((s) => s.who), ...Object.keys(LOOKS)])];
+
+/** Whether this person still has only a portrait drawn in code, and no generated one. */
+export const isDrawn = (ch: Character): boolean => ch.face !== CRAB_FACE && !SHEETS.some((s) => s.who.includes(ch.face ?? ch.id));
+
 /** Size of one portrait in a sheet, and the part of it that fills a card at twice its size. */
 const CELL = 64;
 const CROP = { x: 9, y: 1, w: 49, h: 63 };
@@ -456,6 +462,7 @@ const BLACK = 0x1c1a18;
 const COATS = {
   union: { coat: 0x2c4780, shade: 0x1d3160, collar: 0x1d3160 },
   confederate: { coat: 0x9c978b, shade: 0x77726a, collar: 0xd8c48a },
+  neutral: { coat: 0x6e5238, shade: 0x523b27, collar: 0x523b27 },
 };
 
 type G = Phaser.GameObjects.Graphics;
@@ -501,7 +508,7 @@ const tint = (color: number, by: number) => {
 };
 
 function drawUniform(g: G, ch: Character) {
-  const side = ch.side === 'confederate' ? 'confederate' : 'union';
+  const side = ch.side;
   const pal = COATS[side];
   shape(g, [[-49, 63], [-48, 48], [-42, 40], [-28, 34], [-11, 28], [11, 28], [28, 34], [42, 40], [48, 48], [49, 63]], pal.coat, { sharp: true });
   // sleeve folds and the line of the buttoned front
@@ -521,7 +528,7 @@ function drawUniform(g: G, ch: Character) {
       g.fillStyle(BLACK, 1).fillPoints(vec(strap), true);
       g.lineStyle(1.8, GOLD, 1).strokePoints(vec(strap), true, true);
     }
-  } else {
+  } else if (side === 'confederate') {
     // collar stars
     for (const s of [-1, 1]) g.fillStyle(0xa8740c, 1).fillCircle(s * 6, 30, 1.7).fillCircle(s * 10.5, 28, 1.7);
   }
@@ -675,8 +682,8 @@ function drawNewspaper(scene: Phaser.Scene, c: Phaser.GameObjects.Container, g: 
   }
 }
 
-/** An officer drawn from his entry in LOOKS. */
-function drawCartoon(g: G, ch: Character, side: Side) {
+/** Someone drawn from their entry in LOOKS. */
+function drawCartoon(g: G, ch: Character, side: Character['side']) {
   const look = LOOKS[ch.id] ?? DEFAULT_LOOK;
   const w = { oval: 19, round: 21.5, gaunt: 17.5 }[look.face ?? 'oval'];
   drawUniform(g, ch);
@@ -697,13 +704,13 @@ export function makePortrait(scene: Phaser.Scene, ch: Character, x: number, y: n
   g.fillStyle(0x000000, 0.25).fillRect(-49, -62, 104, 132);
   g.fillStyle(side ? side.light : 0xb7a67a, 1).fillRect(-50, -64, 100, 128);
   const photo = pixelPortrait(scene, ch.face ?? ch.id);
-  if (ch.side === 'neutral' && !photo) {
+  if (ch.id === 'narrator' && !photo) {
     drawNewspaper(scene, c, g);
   } else {
     // a studio backdrop, lighter behind the head
     g.fillStyle(0xfff6dc, 0.22).fillEllipse(0, -10, 94, 104);
     g.fillStyle(0xfff6dc, 0.25).fillEllipse(0, -12, 72, 84);
-    if (!photo && ch.side !== 'neutral') drawCartoon(g, ch, ch.side);
+    if (!photo) drawCartoon(g, ch, ch.side);
   }
   if (photo) c.add(photo);
   const frame = scene.add.graphics();

@@ -7,7 +7,7 @@ import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { openPage } from '../ui/newspaper';
 import { BONUS_EFFECT, bonusOfCharacter } from '../engine/bonus';
-import { makePortrait } from '../ui/portraits';
+import { isDrawn, makePortrait, portraitIds } from '../ui/portraits';
 import { loadCrab, CRAB_BIOS, CRAB_FACE, CRAB_HEARTS, CRAB_SAYINGS, CRAB_SPEAKER } from '../ui/crab';
 import { crabSeen } from '../ui/settings';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
@@ -28,7 +28,7 @@ const TABS: [Tab, string][] = [
   ['people', 'People'],
 ];
 
-/** Every portrait in the game, with a closer look at each. */
+/** Everyone in the game, with a closer look at each. A portrait that is still drawn in code is marked, so it is plain which are left to make. */
 export class GalleryScene extends Phaser.Scene {
   private tab: Tab = 'union';
   /** The first row of portraits on the screen. */
@@ -53,6 +53,10 @@ export class GalleryScene extends Phaser.Scene {
     this.tab = 'union';
     this.row = 0;
     this.people = everyone();
+    // a portrait nobody has written up in scenario/people.ts still shows, under its id
+    const known = new Set(this.people.map((p) => p.character.id));
+    for (const id of portraitIds())
+      if (!known.has(id)) this.people.push({ character: { id, name: id, title: '', side: 'neutral' }, tab: 'people', years: '', wikipedia: null, about: ['Their story is still to be written.'], story: null, waiting: true });
     // the crab, once Get crabby has been pressed in this session
     if (crabSeen())
       this.people.push({
@@ -131,9 +135,17 @@ export class GalleryScene extends Phaser.Scene {
         this.showDetail(p);
       });
       grid.add([makePortrait(this, p.character, x, y + 70, 132), mark, name, zone]);
+      if (isDrawn(p.character)) grid.add(this.drawnTag(x, y + 124));
     });
-    const count = people.length < all.length ? `${from + 1}-${from + people.length} of ${all.length}` : `${all.length} people`;
+    const drawn = all.filter((p) => isDrawn(p.character)).length;
+    const count = (people.length < all.length ? `${from + 1}-${from + people.length} of ${all.length}` : `${all.length} people`) + (drawn ? `  ·  ${drawn} still drawn` : '');
     grid.add(this.add.text(GAME_W / 2, GAME_H - 41, count, { ...lettering(18, 'bold'), color: '#fff8e0' }).setOrigin(0.5).setStroke('#1b1712', 5));
+  }
+
+  /** Marks a portrait that has not been generated yet. */
+  private drawnTag(x: number, y: number) {
+    const text = this.add.text(0, 0, 'Drawn', { ...lettering(12, 'bold'), color: '#fff8e0' }).setOrigin(0.5);
+    return this.add.container(x, y, [this.add.rectangle(0, 0, 56, 18, 0x7a2f22).setStrokeStyle(1, 0x2b2419), text]);
   }
 
   private closeDetail() {
@@ -181,6 +193,7 @@ export class GalleryScene extends Phaser.Scene {
     shade.on('pointerdown', () => this.closeDetail());
     const paper = this.add.zone(x, y, w, h).setOrigin(0).setInteractive();
     layer.add([shade, paper, panel(this, x, y, w, h), makePortrait(this, ch, x + 134, y + 164, 264)]);
+    if (isDrawn(ch)) layer.add(this.drawnTag(x + 134, y + 274));
 
     const tx = x + 268;
     const tw = w - 268 - 30;
@@ -196,7 +209,7 @@ export class GalleryScene extends Phaser.Scene {
     layer.add([
       name,
       text(y + 68, [side?.name ?? (crab ? "No one's side" : 'Either side'), p.years].filter(Boolean).join('  ·  '), 17, FAINT, 'italic'),
-      text(y + 104, crab ? 'In any battle you like' : !commander ? (p.tab === 'politicians' ? 'In the war years' : 'In the war') : p.about.length > 1 ? `In ${p.about.length} battles` : 'In one battle', 17, INK, 'bold'),
+      text(y + 104, crab ? 'In any battle you like' : p.waiting ? 'Waiting for a battle' : !commander ? (p.tab === 'politicians' ? 'In the war years' : 'In the war') : p.about.length > 1 ? `In ${p.about.length} battles` : 'In one battle', 17, INK, 'bold'),
     ]);
     // the crab tells a different life story each time its page is opened
     let about = p.about;

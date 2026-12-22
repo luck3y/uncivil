@@ -244,7 +244,8 @@ sheets of staff officers, politicians, ordinary people and the made-up officers 
 in `src/assets/portraits/` (the prompts are in `art/pixellab`). `SHEETS` in `src/ui/portraits.ts`
 says who is on each. Anyone without one gets a cartoon portrait drawn in code, loosely based on
 how the real person looked in the 1860s: to style a new character, add their id to `LOOKS` (hair,
-beard, moustache, hat and so on). Characters without either get a plain default. The narrator is a
+beard, moustache, hat and so on). Characters without either get a plain default.
+The Gallery shows everyone, and puts a **Drawn** tag on portraits that are still to be generated. The narrator is a
 newspaper.
 
 ## Publishing

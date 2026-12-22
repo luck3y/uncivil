@@ -1,4 +1,5 @@
-// Everyone who leads or speaks in a battle: their page on Wikipedia and the years of their life.
+// Everyone in the Gallery. Whoever leads or speaks in a battle is there by themself, with or without a portrait; LIVES
+// adds their page on Wikipedia and the years of their life. People who are in no battle are in the lists further down.
 
 import type { Character, Side } from '../engine/types';
 import { BATTLES, TUTORIAL } from './index';
@@ -200,7 +201,7 @@ const LIVES: Record<string, [page: string, years: string]> = {
   wright: ['Horatio_Wright', '1820–1899'],
 };
 
-/** Politicians. They have portraits, but are in no battle yet. */
+/** Politicians. Those who also turn up in a battle stay here, with the battle added. */
 const POLITICIANS: [id: string, name: string, side: Side, page: string, years: string, offices: string[]][] = [
   ['lincoln', 'Abraham Lincoln', 'union', 'Abraham_Lincoln', '1809–1865', ['President of the United States, 1861 to 1865']],
   ['seward', 'William H. Seward', 'union', 'William_H._Seward', '1801–1872', ['Secretary of State, 1861 to 1869']],
@@ -220,6 +221,28 @@ const POLITICIANS: [id: string, name: string, side: Side, page: string, years: s
   ['vance', 'Zebulon B. Vance', 'confederate', 'Zebulon_Vance', '1830–1894', ['Colonel of the 26th North Carolina Infantry, 1861 to 1862', 'Governor of North Carolina, 1862 to 1865']],
 ];
 
+/** People with a portrait who are waiting for a battle. Once one is in a battle, that entry is shown instead. */
+const WAITING: [id: string, name: string, side: Side, page: string, years: string, about: string][] = [
+  ['anderson', 'Robert Anderson', 'union', 'Robert_Anderson_(Union_officer)', '1805–1871', 'Commanded Fort Sumter in April 1861, when the first shots of the war forced him to surrender it.'],
+  ['doubleday', 'Abner Doubleday', 'union', 'Abner_Doubleday', '1819–1893', 'Fired the first Union shot of the war, at Fort Sumter. Led the I Corps on the first day at Gettysburg after Reynolds was killed.'],
+  ['seymour', 'Truman Seymour', 'union', 'Truman_Seymour', '1824–1891', 'A captain at Fort Sumter, and later the Union commander at Olustee, in Florida.'],
+  ['jcdavis', 'Jefferson C. Davis', 'union', 'Jefferson_C._Davis', '1828–1879', 'Was at Fort Sumter, and led a division at Pea Ridge. No relation to the Confederate president.'],
+  ['banks', 'Nathaniel P. Banks', 'union', 'Nathaniel_P._Banks', '1816–1894', 'A former Speaker of the House and governor of Massachusetts. Besieged Port Hudson in 1863.'],
+  ['keyes', 'Erasmus D. Keyes', 'union', 'Erasmus_D._Keyes', '1810–1895', 'Led the IV Corps on the Virginia Peninsula in 1862, at Seven Pines among other places.'],
+  ['ord', 'Edward O. C. Ord', 'union', 'Edward_Ord', '1818–1883', 'Commanded the Army of the James in 1865, and helped cut off Lee at Appomattox.'],
+  ['weitzel', 'Godfrey Weitzel', 'union', 'Godfrey_Weitzel', '1835–1884', 'An engineer and general, born in Germany. His troops occupied Richmond in April 1865.'],
+  ['foote', 'Andrew H. Foote', 'union', 'Andrew_Hull_Foote', '1806–1863', 'Led the gunboats on the western rivers in 1862, at Fort Henry, Fort Donelson and Island No. 10.'],
+  ['ddporter', 'David Dixon Porter', 'union', 'David_Dixon_Porter', '1813–1891', 'Led the mortar boats below New Orleans, and in 1863 ran his fleet past the guns of Vicksburg.'],
+  ['walke', 'Henry Walke', 'union', 'Henry_Walke', '1809–1896', 'Took the ironclad Carondelet past the batteries of Island No. 10 at night, in a thunderstorm.'],
+  ['ellet', 'Charles Ellet Jr.', 'union', 'Charles_Ellet_Jr.', '1810–1862', 'A builder of bridges who built the Union ram fleet, and led it at Memphis. He died of the wound he got there.'],
+  ['ericsson', 'John Ericsson', 'union', 'John_Ericsson', '1803–1889', 'The Swedish-born inventor who designed the Monitor.'],
+  ['vandorn', 'Earl Van Dorn', 'confederate', 'Earl_Van_Dorn', '1820–1863', 'Led the Confederate armies at Pea Ridge and Corinth in 1862.'],
+  ['mahone', 'William Mahone', 'confederate', 'William_Mahone', '1826–1895', 'A railroad engineer. Led the counterattack at the Battle of the Crater, at Petersburg in 1864.'],
+  ['gardner', 'Franklin Gardner', 'confederate', 'Franklin_Gardner', '1823–1873', 'Held Port Hudson, on the Mississippi, through a siege of 47 days in 1863.'],
+  ['gwsmith', 'Gustavus W. Smith', 'confederate', 'Gustavus_Woodson_Smith', '1821–1896', 'Commanded the army for a day at Seven Pines, between the wounding of Johnston and the arrival of Lee.'],
+  ['jkduncan', 'Johnson K. Duncan', 'confederate', 'Johnson_K._Duncan', '1827–1862', 'Born in Pennsylvania. Commanded the forts below New Orleans when Farragut ran past them in 1862.'],
+];
+
 /** Ordinary people, invented. They have portraits, but are in no battle yet. */
 const ORDINARY: [id: string, name: string, side: Side | 'neutral', about: string][] = [
   ['u_private', 'Union private', 'union', 'Most Union soldiers were volunteers in regiments raised by their home states.'],
@@ -230,6 +253,8 @@ const ORDINARY: [id: string, name: string, side: Side | 'neutral', about: string
   ['veteran', 'Veteran', 'confederate', 'When gray cloth ran short, many wore homespun dyed a yellowish brown called butternut.'],
   ['boy', 'Boy soldier', 'confederate', 'From 1864, the Confederacy drafted boys of 17 for its reserves. Younger ones often lied about their age.'],
   ['c_sergeant', 'Confederate sergeant', 'confederate', 'Sergeants kept the line straight and the men moving forward.'],
+  ['csnavy', 'Confederate navy officer', 'confederate', 'The Confederacy had few ships, so many of its navy officers served in converted steamers, or in batteries on shore.'],
+  ['riverboat', 'Riverboat captain', 'neutral', 'Steamboats carried armies and their supplies along the western rivers, and some were turned into warships.'],
   ['nurse', 'Nurse', 'neutral', 'Thousands of women nursed the sick and wounded, in hospitals and close to the battlefields.'],
   ['surgeon', 'Army surgeon', 'neutral', 'Surgeons worked for days after a battle. Disease still killed more soldiers than bullets did.'],
   ['chaplain', 'Chaplain', 'neutral', 'Chaplains led prayers, wrote letters for the men and sat with the dying.'],
@@ -251,6 +276,8 @@ export interface Person {
   about: string[];
   /** A quote or an anecdote. */
   story: Story | null;
+  /** They have a portrait, but are in no battle yet. */
+  waiting?: boolean;
 }
 
 /** The family name, for sorting: "Van Cleve" for Horatio P. Van Cleve, "Blair" for Frank P. Blair Jr. */
@@ -263,24 +290,35 @@ const surname = (name: string) => {
 
 const link = (page: string) => `https://en.wikipedia.org/wiki/${encodeURIComponent(page)}`;
 
-/** Everyone with a portrait except the narrator: commanders by last name, then politicians and ordinary people. */
+/** Everyone except the narrator, whether their portrait is made or drawn: commanders by last name, then politicians and ordinary people. */
 export function everyone(): Person[] {
   const people = new Map<string, Person>();
+  const politicians = new Map(
+    POLITICIANS.map(([id, name, side, page, years, about]): [string, Person] => [id, { character: { id, name, title: '', side }, tab: 'politicians', years, wikipedia: link(page), about: [...about], story: STORIES[id] ?? null }]),
+  );
   for (const battle of [TUTORIAL, ...BATTLES]) {
     for (const ch of battle.characters) {
-      if (ch.side === 'neutral') continue;
+      if (ch.id === 'narrator') continue;
+      const politician = politicians.get(ch.id);
+      if (politician) {
+        politician.about.push(`${battle.title}: ${ch.title}`);
+        continue;
+      }
       const life = LIVES[ch.id];
-      const p = people.get(ch.id) ?? { character: ch, tab: ch.side, years: life?.[1] ?? '', wikipedia: life ? link(life[0]) : null, about: [], story: STORIES[ch.id] ?? null };
+      const p = people.get(ch.id) ?? { character: ch, tab: ch.side === 'neutral' ? 'people' : ch.side, years: life?.[1] ?? '', wikipedia: life ? link(life[0]) : null, about: [], story: STORIES[ch.id] ?? null };
       // some battles use a shorter name than others
       if (ch.name.length > p.character.name.length) p.character = ch;
       p.about.push(`${battle.title}: ${ch.title}`);
       people.set(ch.id, p);
     }
   }
+  for (const [id, name, side, page, years, about] of WAITING) {
+    if (!people.has(id)) people.set(id, { character: { id, name, title: '', side }, tab: side, years, wikipedia: link(page), about: [about], story: STORIES[id] ?? null, waiting: true });
+  }
   const commanders = [...people.values()].sort((a, b) => surname(a.character.name).localeCompare(surname(b.character.name)) || a.character.name.localeCompare(b.character.name));
   return [
     ...commanders,
-    ...POLITICIANS.map(([id, name, side, page, years, about]): Person => ({ character: { id, name, title: '', side }, tab: 'politicians', years, wikipedia: link(page), about, story: STORIES[id] ?? null })),
-    ...ORDINARY.map(([id, name, side, about]): Person => ({ character: { id, name, title: '', side }, tab: 'people', years: '', wikipedia: null, about: [about], story: STORIES[id] ?? null })),
+    ...politicians.values(),
+    ...ORDINARY.filter(([id]) => !people.has(id)).map(([id, name, side, about]): Person => ({ character: { id, name, title: '', side }, tab: 'people', years: '', wikipedia: null, about: [about], story: STORIES[id] ?? null })),
   ];
 }
