@@ -1,8 +1,10 @@
-// Sound effects, synthesized live with the Web Audio API like the music: no
-// audio files. `SfxSynth` builds the sounds on any audio context (so they can
-// be rendered offline too); `sfx` is the game's shared, mutable player.
+// Sound effects. A sound with a recorded clip (clips.ts) plays that; the rest are
+// synthesized live with the Web Audio API like the music. `SfxSynth` builds the
+// sounds on any audio context (so they can be rendered offline too); `sfx` is the
+// game's shared, mutable player.
 
 import type { UnitType } from '../engine/types';
+import { Clips } from './clips';
 import { music } from './music';
 import { getDialogVoice, loudness } from '../ui/settings';
 import { say, stopSaying } from './speech';
@@ -55,11 +57,18 @@ export class SfxSynth {
   constructor(
     private ctx: BaseAudioContext,
     private out: AudioNode,
+    /** Without these every sound is synthesized. */
+    private clips?: Clips,
   ) {
     const len = ctx.sampleRate * 2;
     this.noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
     const d = this.noiseBuf.getChannelData(0);
     for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  }
+
+  /** Play a recorded clip; false if there is none, and the caller synthesizes the sound. */
+  private clip(name: string, at: number, vol: number, dur?: number): boolean {
+    return this.clips?.play(name, at, vol, this.out, dur) ?? false;
   }
 
   // ---- interface ----------------------------------------------------------
@@ -84,6 +93,11 @@ export class SfxSynth {
    * carriage behind its team. `splashes` are offsets (s) when it enters a ford.
    */
   move(at: number, type: UnitType, dur: number, splashes: number[] = []) {
+    for (const s of splashes) this.splash(at + s);
+    const foot = type === 'infantry' || type === 'sharpshooter' || type === 'engineer' || type === 'signal' || type === 'civilian';
+    const boat = type === 'ironclad' || type === 'gunboat';
+    const [name, vol] = foot ? ['march', 0.25] as const : type === 'cavalry' ? ['gallop', 0.45] as const : boat ? ['steamer', 0.22] as const : ['wheels', 0.32] as const;
+    if (this.clip(name, at, vol, Math.max(dur, 0.45))) return;
     if (type === 'infantry' || type === 'sharpshooter' || type === 'engineer' || type === 'signal') {
       const n = Math.max(3, Math.round(dur / 0.13));
       for (let i = 0; i < n; i++) this.footfall(at + i * 0.13, i % 2 ? 0.95 : 1.25);
@@ -101,7 +115,6 @@ export class SfxSynth {
       this.noise(at, d + 0.2, 0.5, { type: 'lowpass', freq: 190, endFreq: 110, attack: 0.06 });
       for (let t = 0.05; t < d; t += rand(0.09, 0.16)) this.noise(at + t, 0.04, 0.16, { type: 'bandpass', freq: rand(700, 1300), q: 5 });
     }
-    for (const s of splashes) this.splash(at + s);
   }
 
   /** Several boots landing almost together. */
@@ -126,6 +139,7 @@ export class SfxSynth {
   }
 
   private splash(at: number) {
+    if (this.clip('splash', at, 0.22)) return;
     this.noise(at, 0.4, 0.28, { type: 'bandpass', freq: 1600, endFreq: 500, q: 0.8, attack: 0.02 });
   }
 
@@ -134,6 +148,7 @@ export class SfxSynth {
   /** Close attack or return fire. `power` (0-1) is the strength of the firing unit. */
   strike(at: number, type: UnitType, power: number) {
     if (type === 'cavalry') {
+      if (this.clip('charge', at, 0.3 + power * 0.25)) return;
       this.gallop(at, 0.24, 0.4);
       this.musketry(at + 0.04, 2 + Math.round(power * 2), 0.2, 0.3); // pistols and carbines
       for (let i = 0; i < 2 + Math.round(power * 3); i++) this.saber(at + 0.08 + i * rand(0.07, 0.11), 0.13);
@@ -141,8 +156,11 @@ export class SfxSynth {
       this.cannon(at, 0); // light guns, fired straight at the target
     } else if (type === 'sharpshooter') {
       // a few aimed shots, one at a time
-      for (let i = 0; i < 2 + Math.round(power * 2); i++) this.musketry(at + i * rand(0.22, 0.34), 1, 0, 0.45);
-    } else {
+      for (let i = 0; i < 2 + Math.round(power * 2); i++) {
+        const t = at + i * rand(0.22, 0.34);
+        if (!this.clip('shot', t, 0.6)) this.musketry(t, 1, 0, 0.45);
+      }
+    } else if (!this.clip(power > 0.45 ? 'volley' : 'skirmish', at, 0.55 + power * 0.35)) {
       this.musketry(at, 4 + Math.round(power * 14), 0.28, 0.3 + power * 0.25);
     }
   }
@@ -170,6 +188,10 @@ export class SfxSynth {
 
   /** The gun fires, and its shell whistles for `flight` seconds. */
   cannon(at: number, flight: number) {
+    if (this.clip('cannon', at, 1.8)) {
+      if (flight > 0.3) this.clip('shell', at + 0.15, 0.25, flight - 0.3);
+      return;
+    }
     this.tone(at, 0.5, 0.95, 'sine', 120, 32);
     this.noise(at, 0.06, 0.6, { type: 'highpass', freq: 700 });
     this.noise(at, 0.6, 0.7, { type: 'lowpass', freq: 1300, endFreq: 90 });
@@ -178,12 +200,14 @@ export class SfxSynth {
 
   /** A clap, and then a long roll going away over the hills. */
   thunder(at: number) {
+    if (this.clip('thunder', at, 0.4)) return;
     this.noise(at, 0.12, 0.45, { type: 'highpass', freq: 900 });
     this.noise(at + 0.05, 2.6, 0.7, { type: 'lowpass', freq: 420, endFreq: 50 });
     for (let i = 0; i < 4; i++) this.noise(at + 0.5 + i * rand(0.35, 0.5), 0.7, 0.4 - i * 0.08, { type: 'lowpass', freq: 220, endFreq: 45, attack: 0.15 });
   }
 
   explosion(at: number) {
+    if (this.clip('explosion', at, 1.3)) return;
     this.tone(at, 0.6, 0.85, 'sine', 90, 28);
     this.noise(at, 0.9, 0.8, { type: 'lowpass', freq: 2400, endFreq: 80 });
     // falling earth and splinters
@@ -202,6 +226,7 @@ export class SfxSynth {
       const k = (i + 1) / 5;
       this.noise(at + dur * (i / 5), dur / 5, 0.05 + k * 0.13, { type: 'bandpass', freq: 500 + k * 500, endFreq: 1300 + k * 900, q: 0.9, attack: 0.07 });
     }
+    if (this.clip('newspaper', at + dur, 0.6)) return;
     this.noise(at + dur, 0.09, 0.5, { type: 'lowpass', freq: 2600, endFreq: 400 });
     this.tone(at + dur, 0.14, 0.45, 'sine', 120, 55);
   }
@@ -571,10 +596,11 @@ class SfxPlayer {
       limiter.attack.value = 0.002;
       limiter.release.value = 0.12;
       limiter.connect(ctx.destination);
+      const clips = new Clips(ctx);
       const make = () => {
         const gain = ctx.createGain();
         gain.connect(limiter);
-        return { synth: new SfxSynth(ctx, gain), gain };
+        return { synth: new SfxSynth(ctx, gain, clips), gain };
       };
       this.buses = { sfx: make(), speech: make() };
       this.applyVolume();

@@ -9,7 +9,7 @@ fight **Fort Sumter** (April 1861), **First Bull Run** (July 1861), **Wilson's C
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
-period accounts. The music and sound effects are synthesized live, so there are no audio files. Officers without a PixelLab portrait get one drawn in code, and so does everything else if its picture fails to load. The newspapers use period pictures from Wikimedia Commons. The **Gallery** shows everyone with a portrait, with a quote or a short story; most come from Wikipedia, and doubtful ones say so.
+period accounts. The music is synthesized live. The sounds of battle are recorded clips made with [ElevenLabs](https://elevenlabs.io), and the other sounds are synthesized. Officers without a PixelLab portrait get one drawn in code, and so does everything else if its picture fails to load. The newspapers use period pictures from Wikimedia Commons. The **Gallery** shows everyone with a portrait, with a quote or a short story; most come from Wikipedia, and doubtful ones say so.
 
 The map tiles, the soldiers, the portraits, the story scenes, the medals and the campaign map were generated with [PixelLab](https://www.pixellab.ai/). Details: [tiles](src/assets/tiles/CREDITS.md), [soldiers](src/assets/units/CREDITS.md), [portraits](src/assets/portraits/CREDITS.md), [battle effects](src/assets/effects/CREDITS.md), [story scenes](src/assets/scenes/CREDITS.md), [medals](src/assets/medals/CREDITS.md), [campaign map](src/assets/campaign/CREDITS.md). The pixel lettering is the free font VT323; see [fonts](src/assets/fonts/CREDITS.md).
 
@@ -582,7 +582,7 @@ To add a tune, paste its ABC into `src/audio/tunes.ts`.
 
 ## Sound effects
 
-Sound effects are synthesized live too. Turn them on or off with the **Sounds** tick box
+The sounds of moving and fighting, thunder and the newspaper are clips made with [ElevenLabs](https://elevenlabs.io). The bugles, drums, beeps and mumbling are synthesized live, and so is any sound whose clip is missing. Turn them on or off with the **Sounds** tick box
 in the Options window, or the **S** key, separately from the music. The setting is remembered in your browser.
 
 | Action | Sound |
@@ -596,7 +596,7 @@ in the Options window, or the **S** key, separately from the music. The setting 
 | Selecting units, pressing buttons, ending the turn | A soft beep |
 | Turns, reinforcements, victory, defeat | Bugle calls and drums |
 
-The sounds are in `src/audio/sfx.ts`.
+The sounds are in `src/audio/sfx.ts`, and the clips in `src/assets/sounds` are played by `src/audio/clips.ts`. `npx tsx scripts/make-sounds.ts` lists them, and `--make` makes any that are missing. Making them needs an `ELEVENLABS_API_KEY` in `.env` and uses ElevenLabs credits. Playing the game needs neither.
 
 ## Project layout
 
