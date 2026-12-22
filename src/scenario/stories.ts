@@ -150,6 +150,11 @@ export const STORIES: Record<string, Story> = {
   cjones: {
     note: "He oversaw the guns and armor of the Virginia and was her second in command. When Buchanan was shot on the first day at Hampton Roads, it was Jones who took her out to meet the Monitor.",
   },
+  gumorris: {
+    // the end of his report on the battle, March 9, 1862
+    quote: 'All did their duty, and we sank with the American flag flying at the peak.',
+    note: "He was only minding the ship. The Cumberland's captain was away at a court of inquiry when the Virginia came out, so the first lieutenant had to fight her, and he kept firing until she sank. Lincoln asked Congress to thank him by name. His father was first lieutenant of the Constitution when she beat the Guerriere.",
+  },
   jbsmith: {
     note: "He was killed in command of the Congress at Hampton Roads. When his father, a captain in the navy, heard that the ship had surrendered, he said: \u201cThen Joe is dead.\u201d",
   },

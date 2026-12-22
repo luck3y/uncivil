@@ -107,6 +107,8 @@ const LIVES: Record<string, [page: string, years: string]> = {
   mjthompson: ['M._Jeff_Thompson', '1826–1876'],
   // Hampton Roads
   cjones: ['Catesby_ap_Roger_Jones', '1821–1877'],
+  // he has no article of his own
+  gumorris: ['USS_Cumberland_(1842)', '1830–1875'],
   jbsmith: ['Joseph_B._Smith', '1826–1862'],
   jrtucker: ['John_Randolph_Tucker_(naval_officer)', '1812–1883'],
   sdgreene: ['Samuel_Greene_(naval_officer)', '1839–1884'],

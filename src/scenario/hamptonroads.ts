@@ -197,7 +197,7 @@ export const HAMPTON_ROADS: Scenario = {
       when: (s) => !unit(s, 'u_cumberland') && !s.result,
       lines: [
         { speaker: 'narrator', text: 'The Cumberland went down with her guns still firing and her flag still flying. In the real battle the Virginia rammed her, and left half of the iron ram in her side.' },
-        // his report says that they sank "with the American flag at the peak"
+        // his report says that they "sank with the American flag flying at the peak"
         { speaker: 'gumorris', text: 'We never struck. Put that down. The flag is still up there; it is only the ship that is lower.' },
       ],
     },
