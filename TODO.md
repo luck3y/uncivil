@@ -26,10 +26,7 @@ they come up.
 
 ## Campaign map
 
-- [ ] **Northern Virginia crowds the map** with *Show all campaign battles* on: a dozen battles share a small corner, and the sabers pile up on the whole-map view. Ideas: open on the East view when most markers are there, group close markers into one that opens on click, or a Virginia inset.
-- [ ] The map picture gets blocky past about 3x zoom. A larger PixelLab picture of Virginia, or of each theater, to show when zoomed in.
-- [ ] Mark the battle just fought, or draw the armies' route from battle to battle, so the map tells the story of the campaign so far.
-- [ ] A new map picture needs its `LANDMARKS` found again in `src/ui/warMap.ts` (latitude and longitude against picture pixels). A small dev page that plots the battles over the picture would make that quicker.
+- [ ] The map picture gets blocky past about 3x zoom. A larger PixelLab picture of Virginia, or of each theater, to show when zoomed in. `scripts/landmarks.html` on the dev server places its `LANDMARKS`.
 
 ## Eval bar
 

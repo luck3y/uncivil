@@ -115,9 +115,10 @@ const FRAME: Record<MarkerState, number> = { next: 0, open: 0, closed: 1, union:
 
 /**
  * Places that can be found in the picture, and where: latitude and longitude, then x and y in its 344x192 pixels.
- * The picture is not drawn to an exact projection, so the battles are placed by these.
+ * The picture is not drawn to an exact projection, so the battles are placed by these. For a new picture, find them
+ * again with the dev server's /scripts/landmarks.html.
  */
-const LANDMARKS: [number, number, number, number][] = [
+export const LANDMARKS: [number, number, number, number][] = [
   [37.0, -89.15, 122, 75], // Cairo, where the Ohio meets the Mississippi
   [36.5, -89.5, 121, 82], // the Mississippi at the Tennessee line
   [35.0, -88.15, 139, 100], // the Tennessee River at the Mississippi line
@@ -184,6 +185,8 @@ export function inPicture(lat: number, lon: number): [number, number] {
   }
   return [fx(lat, lon) + dx / wSum, fy(lat, lon) + dy / wSum];
 }
+/** Work the fit out again, after LANDMARKS has changed (scripts/landmarks.html). */
+export const refit = () => void (FIT_X = FIT_Y = undefined);
 let FIT_X: ((lat: number, lon: number) => number) | undefined;
 let FIT_Y: ((lat: number, lon: number) => number) | undefined;
 
@@ -202,6 +205,8 @@ export interface MapMarker {
   state: MarkerState;
   /** For the buttons that show one theater. */
   theater?: Theater;
+  /** The battle fought last: it gets a ring, and is never put in a group. */
+  last?: boolean;
   onClick?: () => void;
 }
 
@@ -210,8 +215,28 @@ const FILL: Record<MarkerState, number> = { next: 0xf0b92c, open: 0xf0b92c, clos
 /** Where the map is looking, kept between visits to the campaign screen. Centre in whole-map units. */
 const view = { zoom: 1, cx: MAP_W / 2, cy: MAP_H / 2 };
 const MAX_ZOOM = 6;
+const ROUTE = 0x5a2f1c;
+/** The ring round the battle fought last. */
+export const LAST = 0x26211a;
 const DRAWN_KEY = 'war-map-drawn';
 const R = 17; // a marker's size, the same at every zoom
+/** This many battles or more, each this near the next on the screen, share one marker until the map is zoomed in. */
+const CROWD = 4;
+const CROWD_GAP = 24;
+
+/** The part of the line from a to b inside a box, or null if it misses it. */
+function clipLine(a: Phaser.Math.Vector2, b: Phaser.Math.Vector2, x0: number, y0: number, x1: number, y1: number): [Phaser.Math.Vector2, Phaser.Math.Vector2] | null {
+  let from = 0;
+  let to = 1;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  for (const [p, q] of [[-dx, a.x - x0], [dx, x1 - a.x], [-dy, a.y - y0], [dy, y1 - a.y]]) {
+    if (p === 0 && q < 0) return null;
+    if (p < 0) from = Math.max(from, q / p);
+    if (p > 0) to = Math.min(to, q / p);
+  }
+  return from < to ? [a.clone().lerp(b, from), a.clone().lerp(b, to)] : null;
+}
 
 /** A five-pointed star around x, y. */
 function star(x: number, y: number, outer: number, inner: number): Phaser.Math.Vector2[] {
@@ -224,9 +249,10 @@ function star(x: number, y: number, outer: number, inner: number): Phaser.Math.V
 
 /**
  * Draw the map, MAP_W by MAP_H, with its top left corner at x, y, and the battles' markers. The wheel zooms, a drag
- * moves the map, and buttons zoom, or show the whole map or one theater. Returns everything it made.
+ * moves the map, and buttons zoom, or show the whole map or one theater. Each of `routes` is a list of battles, by id,
+ * joined by a line in that order. Returns everything it made.
  */
-export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: MapMarker[]): Phaser.GameObjects.GameObject[] {
+export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: MapMarker[], routes: string[][] = []): Phaser.GameObjects.GameObject[] {
   const left = x;
   const top = y;
   const picture = scene.textures.exists(WAR_MAP_KEY);
@@ -291,6 +317,37 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
   const homes = markers.map((m) => base(BATTLE_PLACES[m.id] ?? [SOUTH, WEST]));
   let layer: Phaser.GameObjects.GameObject[] = [];
 
+  /** The view that shows these markers as large as they fit. */
+  const fit = (which: number[], mx: number, my: number) => {
+    const xs = which.map((i) => homes[i].x);
+    const ys = which.map((i) => homes[i].y);
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    return { zoom: Phaser.Math.Clamp(Math.min(MAP_W / (x1 - x0 + mx), MAP_H / (y1 - y0 + my)), 1, MAX_ZOOM), cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+  };
+  const fitGroup = (which: number[]) => fit(which, 14, 14);
+
+  /** The markers to draw: each alone, but crowds of those that can't be fought next together. */
+  const grouped = (shown: number[]): number[][] => {
+    const free = shown.filter((i) => !markers[i].last && markers[i].state !== 'next' && markers[i].state !== 'open');
+    const groups: number[][] = [];
+    const left = new Set(free);
+    for (const first of free) {
+      if (!left.delete(first)) continue;
+      const group = [first];
+      for (const i of group) {
+        for (const j of left) {
+          if (homes[i].distance(homes[j]) * view.zoom > CROWD_GAP) continue;
+          group.push(j);
+          left.delete(j);
+        }
+      }
+      // no use grouping what a click can't take apart
+      if (group.length >= CROWD && fitGroup(group).zoom > view.zoom * 1.2) groups.push(group.sort((a, b) => a - b));
+    }
+    const taken = new Set(groups.flat());
+    return [...shown.filter((i) => !taken.has(i)).map((i) => [i]), ...groups];
+  };
+
   const render = () => {
     for (const o of layer) {
       scene.tweens.killTweensOf(o);
@@ -318,7 +375,12 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
 
     // markers, pushed apart where battles were fought close together
     const shown = markers.map((_, i) => i).filter((i) => inside(onScreen(homes[i]), 2));
-    const anchors = shown.map((i) => onScreen(homes[i]));
+    const sets = grouped(shown);
+    const anchors = sets.map((set) => {
+      const mid = new Phaser.Math.Vector2();
+      for (const i of set) mid.add(homes[i]);
+      return onScreen(mid.scale(1 / set.length));
+    });
     const spots = anchors.map((a) => a.clone());
     for (let round = 0; round < 300; round++) {
       for (let i = 0; i < spots.length; i++) {
@@ -341,8 +403,71 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     }
     const lines = scene.add.graphics();
     layer.push(lines);
-    shown.forEach((mi, k) => {
-      const m = markers[mi];
+    // the armies' way from battle to battle, with an arrow halfway
+    const spotOf = (id: string) => {
+      const i = markers.findIndex((m) => m.id === id);
+      const k = sets.findIndex((set) => set.includes(i));
+      return i < 0 ? null : k < 0 ? onScreen(homes[i]) : spots[k];
+    };
+    for (const route of routes) {
+      const stops = route.map(spotOf).filter((p): p is Phaser.Math.Vector2 => !!p);
+      for (let i = 1; i < stops.length; i++) {
+        const part = stops[i] !== stops[i - 1] && clipLine(stops[i - 1], stops[i], left + 2, top + 2, left + MAP_W - 2, top + MAP_H - 2);
+        if (!part) continue;
+        const [a, b] = part;
+        // solid, with a light edge: the picture's borders are dashed
+        lines.lineStyle(5, 0xf6eed6, 0.7).lineBetween(a.x, a.y, b.x, b.y).lineStyle(2, ROUTE, 1).lineBetween(a.x, a.y, b.x, b.y);
+        if (a.distance(b) < 2 * R + 24) continue; // no room between the markers
+        const mid = a.clone().lerp(b, 0.5);
+        const angle = Math.atan2(b.y - a.y, b.x - a.x);
+        const tip3 = [0, 2.5, -2.5].map((t) => new Phaser.Math.Vector2(mid.x + 7 * Math.cos(angle + t), mid.y + 7 * Math.sin(angle + t)));
+        lines.fillStyle(ROUTE, 1).fillPoints(tip3, true);
+      }
+    }
+    const hoverable = (p: Phaser.Math.Vector2, r: number, label: string, onClick?: () => void) => {
+      const zone = scene.add.zone(p.x, p.y, 2 * r + 2, 2 * r + 2).setInteractive({ useHandCursor: !!onClick });
+      layer.push(zone);
+      zone.on('pointerover', () => {
+        tipText.setText(label);
+        const tw = tipText.width + 16;
+        const th = tipText.height + 10;
+        tipBack.clear().fillStyle(0xf6eed6, 1).fillRect(0, 0, tw, th).lineStyle(2, 0x26211a, 1).strokeRect(0, 0, tw, th);
+        tipText.setPosition(8, 5);
+        const tx = Phaser.Math.Clamp(p.x - tw / 2, left, left + MAP_W - tw);
+        const ty = p.y - r - th - 6 < top ? p.y + r + 6 : p.y - r - th - 6;
+        tip.setPosition(tx, ty).setVisible(true);
+      });
+      zone.on('pointerout', () => tip.setVisible(false));
+      if (onClick) zone.on('pointerdown', onClick);
+    };
+    sets.forEach((set, k) => {
+      if (set.length > 1) {
+        // a crowd: a disc with how many, inside a ring that shows who won what share of them
+        const p = spots[k];
+        const count = (s: MarkerState) => set.filter((i) => markers[i].state === s).length;
+        const disc = scene.add.graphics();
+        disc.fillStyle(0x26211a, 1).fillCircle(p.x, p.y, R + 5);
+        let from = -Math.PI / 2;
+        for (const s of ['union', 'confederate', 'closed'] as const) {
+          const to = from + (count(s) / set.length) * 2 * Math.PI;
+          if (to > from) disc.fillStyle(FILL[s], 1).slice(p.x, p.y, R + 3, from, to).fillPath();
+          from = to;
+        }
+        disc.fillStyle(0x26211a, 1).fillCircle(p.x, p.y, R - 3).fillStyle(0xf6eed6, 1).fillCircle(p.x, p.y, R - 5);
+        const n = scene.add.text(p.x, p.y, `${set.length}`, { ...lettering(16, 'bold'), color: INK }).setOrigin(0.5);
+        layer.push(disc, n);
+        const parts = [
+          [count('union'), 'won by the Union'],
+          [count('confederate'), 'won by the Confederates'],
+          [count('closed'), 'to come'],
+        ].filter(([c]) => c);
+        hoverable(p, R + 4, `${set.length} battles close together\n${parts.map(([c, t]) => `${c} ${t}`).join('\n')}\nClick to zoom in`, () => {
+          Object.assign(view, fitGroup(set));
+          render();
+        });
+        return;
+      }
+      const m = markers[set[0]];
       const a = anchors[k];
       const p = spots[k];
       if (Phaser.Math.Distance.BetweenPoints(a, p) > 3) {
@@ -355,6 +480,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         scene.tweens.add({ targets: ring, scale: 1.4, alpha: 0, duration: 1100, repeat: -1 });
         layer.push(ring);
       }
+      if (m.last) layer.push(scene.add.circle(p.x, p.y, r + 6, 0xfff8e0, 0.7).setStrokeStyle(2, LAST, 1));
       let g: Phaser.GameObjects.GameObject;
       if (scene.textures.exists(MARKERS_KEY)) {
         g = scene.add.image(p.x, p.y, MARKERS_KEY, FRAME[m.state]).setScale(((r + 7) * 2) / MARKER_FRAME);
@@ -365,20 +491,8 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         d.lineStyle(2, m.state === 'closed' ? 0x6f6a60 : 0x26211a, 1).strokePoints(star(p.x, p.y, r, r * 0.55), true);
         g = d;
       }
-      const zone = scene.add.zone(p.x, p.y, 2 * r + 2, 2 * r + 2).setInteractive({ useHandCursor: !!m.onClick });
-      layer.push(g, zone);
-      zone.on('pointerover', () => {
-        tipText.setText(m.label);
-        const tw = tipText.width + 16;
-        const th = tipText.height + 10;
-        tipBack.clear().fillStyle(0xf6eed6, 1).fillRect(0, 0, tw, th).lineStyle(2, 0x26211a, 1).strokeRect(0, 0, tw, th);
-        tipText.setPosition(8, 5);
-        const tx = Phaser.Math.Clamp(p.x - tw / 2, left, left + MAP_W - tw);
-        const ty = p.y - r - th - 6 < top ? p.y + r + 6 : p.y - r - th - 6;
-        tip.setPosition(tx, ty).setVisible(true);
-      });
-      zone.on('pointerout', () => tip.setVisible(false));
-      if (m.onClick) zone.on('pointerdown', () => m.onClick!());
+      layer.push(g);
+      hoverable(p, r, m.label, m.onClick);
     });
   };
 
@@ -396,20 +510,8 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
   };
   /** Show a part of the map: the battles of a theater, or all of it. */
   const show = (theater?: Theater) => {
-    const spots = markers.map((m, i) => (!theater || m.theater === theater ? homes[i] : null)).filter((p): p is Phaser.Math.Vector2 => !!p);
-    if (!theater || !spots.length) {
-      view.zoom = 1;
-      view.cx = MAP_W / 2;
-      view.cy = MAP_H / 2;
-    } else {
-      const xs = spots.map((p) => p.x);
-      const ys = spots.map((p) => p.y);
-      const w = Math.max(...xs) - Math.min(...xs) + 80;
-      const h = Math.max(...ys) - Math.min(...ys) + 50;
-      view.zoom = Phaser.Math.Clamp(Math.min(MAP_W / w, MAP_H / h), 1, MAX_ZOOM);
-      view.cx = (Math.max(...xs) + Math.min(...xs)) / 2;
-      view.cy = (Math.max(...ys) + Math.min(...ys)) / 2;
-    }
+    const which = markers.map((_, i) => i).filter((i) => markers[i].theater === theater);
+    Object.assign(view, theater && which.length ? fit(which, 80, 50) : { zoom: 1, cx: MAP_W / 2, cy: MAP_H / 2 });
     render();
   };
 
@@ -444,16 +546,16 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
   };
   pad.once(Phaser.GameObjects.Events.DESTROY, done);
 
-  // buttons: zoom in the top right corner, over the sea; views in the bottom left, over Texas
+  // buttons: zoom in the top right corner, over the sea; views in the top left, over the plains
   const button = (bx: number, by: number, w: number, label: string, act: () => void) => {
     const b = makeButton(scene, bx, by, w, 30, label, act, { fontSize: label.length > 2 ? 14 : 20 }).setDepth(30);
     made.push(b);
   };
   button(left + MAP_W - 44, top + 8, 36, '+', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1.5));
   button(left + MAP_W - 44, top + 44, 36, '−', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1 / 1.5));
-  button(left + 8, top + MAP_H - 38, 66, 'All', () => show());
-  button(left + 80, top + MAP_H - 38, 66, 'West', () => show('West'));
-  button(left + 152, top + MAP_H - 38, 66, 'East', () => show('East'));
+  button(left + 8, top + 8, 66, 'All', () => show());
+  button(left + 80, top + 8, 66, 'West', () => show('West'));
+  button(left + 152, top + 8, 66, 'East', () => show('East'));
 
   render();
   return made;

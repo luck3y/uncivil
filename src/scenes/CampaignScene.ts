@@ -10,7 +10,7 @@ import { BATTLES, CAMPAIGN_STORY } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
-import { drawWarMap, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, MARKERS_URL, WAR_MAP_KEY, WAR_MAP_URL, type MapMarker, type MarkerState } from '../ui/warMap';
+import { drawWarMap, LAST, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, MARKERS_URL, WAR_MAP_KEY, WAR_MAP_URL, type MapMarker, type MarkerState } from '../ui/warMap';
 import { frontPages, loadPictures, openingPages, showPapers } from '../ui/newspaper';
 import { awardCampaign } from '../medals';
 import { makeCampaignMedal } from '../ui/medal';
@@ -244,6 +244,7 @@ export class CampaignScene extends Phaser.Scene {
     // the war so far, on the map
     const mapBox = { x: 30, y: 70, w: MAP_W + 28, h: MAP_H + 70 };
     panel(this, mapBox.x, mapBox.y, mapBox.w, mapBox.h);
+    const latest = c.order.at(-1);
     const markers: MapMarker[] = BATTLES.map((b, i) => {
       const winner = c.results[b.id]?.winner;
       const state: MarkerState = winner ?? (b === next ? 'next' : open.includes(b) ? 'open' : 'closed');
@@ -269,14 +270,17 @@ export class CampaignScene extends Phaser.Scene {
               this.scene.restart({ pick: b.id });
             }
           : undefined;
-      return { id: b.id, label: `${i + 1}. ${b.title}, ${b.date}\n${status}`, state, theater: theaterOf(b), onClick };
+      const last = b.id === latest;
+      return { id: b.id, label: `${i + 1}. ${b.title}, ${b.date}\n${last ? 'Just fought. ' : ''}${status}`, last, state, theater: theaterOf(b), onClick };
     });
+    // the way from battle to battle in each theater, in the order they were fought
+    const routes = (['East', 'West'] as const).map((t) => c.order.filter((id) => theaterOf(BATTLES.find((b) => b.id === id)!) === t));
     // without Show all campaign battles, only those fought and those that can be fought next; redrawn when it changes
     let onMap: Phaser.GameObjects.GameObject[] = [];
     const drawMap = () => {
       for (const o of onMap) o.destroy();
       const all = getAdvanced().includes('allbattles');
-      onMap = drawWarMap(this, mapBox.x + 14, mapBox.y + 14, markers.filter((m) => all || m.state !== 'closed'));
+      onMap = drawWarMap(this, mapBox.x + 14, mapBox.y + 14, markers.filter((m) => all || m.state !== 'closed'), routes);
     };
     drawMap();
     const unwatch = watchRules(drawMap);
@@ -290,7 +294,11 @@ export class CampaignScene extends Phaser.Scene {
       else this.add.circle(kx, ky, 8, color).setStrokeStyle(2, 0x26211a);
       kx = this.text(kx + 14, ky, text, 14).setOrigin(0, 0.5).getBounds().right + 28;
     }
-    const hint = `Scroll or use + and − to zoom, and drag to move the map.${BATTLES.some((b) => c.results[b.id]) ? ' Click a finished battle to read its newspaper or fight it again.' : ''}`;
+    if (latest) {
+      this.add.circle(kx, ky, 9, 0xfff8e0, 0.55).setStrokeStyle(2, LAST);
+      this.text(kx + 14, ky, 'Just fought', 14).setOrigin(0, 0.5);
+    }
+    const hint = `Scroll or use + and − to zoom, and drag to move the map.${BATTLES.some((b) => c.results[b.id]) ? ' Click a finished battle to read its newspaper or fight it again. The lines follow the war from battle to battle.' : ''}`;
     this.text(mapBox.x + mapBox.w / 2, mapBox.y + mapBox.h + 26, hint, 15, '#fff8e0', 'italic').setOrigin(0.5).setAlign('center').setWordWrapWidth(mapBox.w - 20).setStroke('#1b1712', 4);
 
     const SX = mapBox.x + mapBox.w + 16;

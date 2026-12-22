@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- A page for the dev server only (http://localhost:5173/scripts/landmarks.html): places LANDMARKS and the battles
+     over the campaign map's picture, to check them, or to find the landmarks again in a new picture. -->
+<meta charset="utf-8" />
+<title>Campaign map landmarks</title>
+<style>
+  body { font: 14px system-ui; margin: 12px; background: #9fb4b4; color: #26211a; }
+  #map { position: relative; width: 1376px; height: 768px; cursor: crosshair; }
+  #map img { width: 100%; height: 100%; image-rendering: pixelated; }
+  .dot { position: absolute; width: 7px; height: 7px; margin: -4px 0 0 -4px; border-radius: 50%; border: 1px solid #fff; pointer-events: none; }
+  .dot span { position: absolute; left: 9px; top: -6px; font-size: 11px; white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+  .land { background: #1d5fd0; }
+  .battle { background: #c0261b; }
+  pre { background: #f6eed6; padding: 8px; min-height: 60px; }
+</style>
+<p>
+  Blue: landmarks. Red: battles, placed by them. To move a landmark, choose it and click its place in the picture.
+  <select id="which"></select>
+  <label><input type="checkbox" id="names" checked /> Names</label>
+  <span id="at"></span>
+</p>
+<div id="map"><img id="pic" /></div>
+<p>For <code>LANDMARKS</code> in <code>src/ui/warMap.ts</code>:</p>
+<pre id="out"></pre>
+<script type="module">
+  import { BATTLE_PLACES, inPicture, LANDMARKS, refit, WAR_MAP_URL } from '../src/ui/warMap.ts';
+  const $ = (id) => document.getElementById(id);
+  const map = $('map');
+  const SCALE = 4; // the picture is 344 by 192
+  $('pic').src = WAR_MAP_URL;
+  LANDMARKS.forEach((l, i) => $('which').add(new Option(`${i + 1}: ${l[0]}, ${l[1]}`, i)));
+  const dot = (x, y, kind, name) => {
+    const d = document.createElement('div');
+    d.className = `dot ${kind}`;
+    d.style.left = `${x * SCALE}px`;
+    d.style.top = `${y * SCALE}px`;
+    if ($('names').checked) d.append(Object.assign(document.createElement('span'), { textContent: name }));
+    map.append(d);
+  };
+  const draw = () => {
+    map.querySelectorAll('.dot').forEach((d) => d.remove());
+    LANDMARKS.forEach((l, i) => dot(l[2], l[3], 'land', i + 1));
+    for (const [id, at] of Object.entries(BATTLE_PLACES)) dot(...inPicture(...at), 'battle', id);
+    $('out').textContent = LANDMARKS.map((l) => `  [${l.join(', ')}],`).join('\n');
+  };
+  const spot = (e) => {
+    const r = map.getBoundingClientRect();
+    return [Math.round((e.clientX - r.left) / SCALE), Math.round((e.clientY - r.top) / SCALE)];
+  };
+  map.onmousemove = (e) => ($('at').textContent = `x ${spot(e)[0]}, y ${spot(e)[1]}`);
+  map.onclick = (e) => {
+    [LANDMARKS[$('which').value][2], LANDMARKS[$('which').value][3]] = spot(e);
+    refit();
+    draw();
+  };
+  $('names').onchange = draw;
+  draw();
+</script>
