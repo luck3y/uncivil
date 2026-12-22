@@ -4,10 +4,12 @@
 
 import { arrange, type Performance } from './arrange';
 import { Band } from './band';
+import { crabPerformance, CRAB_TUNE } from './crabTune';
 import { loudness } from '../ui/settings';
 import { MARCHES, TITLE_TUNE, type TuneDef } from './tunes';
 
-type Playlist = 'title' | 'battle';
+/** 'crab' is the giant crab's boss music, looping without a gap while it lives. */
+type Playlist = 'title' | 'battle' | 'crab';
 
 const LOOKAHEAD = 0.6; // seconds of audio scheduled ahead
 const TICK_MS = 120;
@@ -125,7 +127,7 @@ class MusicPlayer {
   play(list: Playlist) {
     if (this.playlist === list) return;
     this.playlist = list;
-    this.order = list === 'title' ? [TITLE_TUNE] : shuffle([...MARCHES]);
+    this.order = list === 'title' ? [TITLE_TUNE] : list === 'crab' ? [CRAB_TUNE] : shuffle([...MARCHES]);
     this.orderIndex = 0;
     if (this.ctx) {
       // fade out whatever is sounding, then start fresh
@@ -157,7 +159,7 @@ class MusicPlayer {
       this.order = shuffle([...MARCHES]);
       this.orderIndex = 0;
     }
-    this.tune = arrange(def);
+    this.tune = def === CRAB_TUNE ? crabPerformance() : arrange(def);
     this.tuneStart = this.ctx!.currentTime + 0.3;
     this.cueIdx = 0;
     this.emit();
@@ -177,6 +179,12 @@ class MusicPlayer {
       this.cueIdx++;
     }
 
+    if (this.playlist === 'crab' && this.cueIdx >= tune.cues.length) {
+      // the boss music goes round again with no gap, right on the beat
+      this.tuneStart += tune.length;
+      this.cueIdx = 0;
+      return;
+    }
     if (this.cueIdx >= tune.cues.length && ctx.currentTime > this.tuneStart + tune.length - 0.05) {
       // let the hall go quiet before the next one
       this.tune = null;

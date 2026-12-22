@@ -423,7 +423,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Resumed from the main menu, where the player may have changed some settings. */
   private comeBack() {
-    music.play('battle');
+    music.play(crabAlive(this.state) ? 'crab' : 'battle');
     this.quieten(this.testing);
     this.voiceLabel?.setText(this.voiceLabelText());
     this.lineMs = 0;
@@ -1716,7 +1716,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private buildMusic() {
-    music.play('battle');
+    music.play(crabAlive(this.state) ? 'crab' : 'battle');
     // the tune's name goes below the eval bar's figure, clear of it
     const bar = hasRule(this.state, 'evalbar');
     this.optionsOpen = addAudioControls(this, GAME_W - 134, 8, MAP_X + (bar ? 26 : 10), MAP_Y + (bar ? 28 : 8), () => {
@@ -2376,6 +2376,7 @@ export class BattleScene extends Phaser.Scene {
     this.clearSelection();
     this.mode = 'busy';
     spawnCrab(this.state);
+    music.play('crab');
     this.rebuildUnits();
     const v = this.crabView!;
     const y = v.y;
@@ -2416,6 +2417,7 @@ export class BattleScene extends Phaser.Scene {
 
   private async crabDies(c: Crab) {
     const v = this.crabView;
+    music.play('battle');
     sfx.play((s, t) => s.explosion(t));
     sfx.play((s, t) => s.destroyed(t));
     this.cameras.main.shake(900, 0.015);

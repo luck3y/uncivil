@@ -255,6 +255,75 @@ export class Band {
     src.stop(at + dur + 0.01);
   }
 
+  // --- 8-bit voices, for the giant crab's boss music (crabTune.ts) ---
+
+  private pulses = new Map<number, PeriodicWave>();
+
+  /** A pulse wave of the given duty, like an old game console's square channels. */
+  private pulse(duty: number): PeriodicWave {
+    let w = this.pulses.get(duty);
+    if (!w) {
+      const n = 48;
+      const real = new Float32Array(n);
+      const imag = new Float32Array(n);
+      for (let k = 1; k < n; k++) {
+        real[k] = Math.sin(2 * Math.PI * k * duty) / (k * Math.PI);
+        imag[k] = (1 - Math.cos(2 * Math.PI * k * duty)) / (k * Math.PI);
+      }
+      w = this.ctx.createPeriodicWave(real, imag);
+      this.pulses.set(duty, w);
+    }
+    return w;
+  }
+
+  /** One chip note: a pulse wave of `duty` (0.125, 0.25 or 0.5), or 'triangle' for the bass. Hard edges, no swell. */
+  chip(midi: number, at: number, dur: number, vol: number, duty: number | 'triangle') {
+    const ctx = this.ctx;
+    const osc = ctx.createOscillator();
+    if (duty === 'triangle') osc.type = 'triangle';
+    else osc.setPeriodicWave(this.pulse(duty));
+    osc.frequency.value = midiHz(midi);
+    const g = ctx.createGain();
+    const end = at + dur;
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(vol, at + 0.004);
+    g.gain.setValueAtTime(vol, Math.max(at + 0.005, end - 0.02));
+    g.gain.linearRampToValueAtTime(0, end);
+    osc.connect(g).connect(this.out);
+    osc.start(at);
+    osc.stop(end + 0.01);
+  }
+
+  /** Chip drums: a kick that drops in pitch, a snare of noise with a snap, or a short hiss of a hi-hat. */
+  chipDrum(kind: 'kick' | 'snare' | 'hat', at: number, vol: number) {
+    const ctx = this.ctx;
+    const g = ctx.createGain();
+    g.connect(this.out);
+    if (kind === 'kick') {
+      const osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(150, at);
+      osc.frequency.exponentialRampToValueAtTime(40, at + 0.12);
+      g.gain.setValueAtTime(vol, at);
+      g.gain.exponentialRampToValueAtTime(0.001, at + 0.16);
+      osc.connect(g);
+      osc.start(at);
+      osc.stop(at + 0.17);
+      return;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = this.noise;
+    const hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = kind === 'hat' ? 7000 : 1200;
+    const len = kind === 'hat' ? 0.04 : 0.14;
+    g.gain.setValueAtTime(vol, at);
+    g.gain.exponentialRampToValueAtTime(0.001, at + len);
+    src.connect(hp).connect(g);
+    src.start(at, Math.random() * 0.5);
+    src.stop(at + len + 0.01);
+  }
+
   private makeNoise(): AudioBuffer {
     const ctx = this.ctx;
     const buf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);

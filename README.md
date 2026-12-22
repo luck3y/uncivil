@@ -175,7 +175,7 @@ affected, and the switch lasts until the page is closed.
 
 **Get crabby** (off, also under **Advanced**) is just for fun. A giant enemy crab bursts out of
 the ground at a random spot, covering 4x4 tiles, and the screen shakes. It has 1,000 health and is
-hostile to everyone. Each time the two sides have both moved, it scuttles up to 3 tiles toward the
+hostile to everyone, and 8-bit boss music plays until it is dead. Each time the two sides have both moved, it scuttles up to 3 tiles toward the
 nearest unit, makes a threat, and pinches up to two units beside it for 32 to 49% each. Whatever
 strikes it from next door gets pinched back. While it lives, the armies cannot fire on each other
 and must fight it. Objectives cannot be taken, nobody can win, and the turn limit waits: every turn
