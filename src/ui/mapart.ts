@@ -52,6 +52,9 @@ const SCENERY = { lighthouse: 82, cotton: 83 };
 const BEACH_LAND = 21;
 /** How far the shallows reach from the shoreline, in pixels of a tile. */
 const SHALLOWS = 15;
+/** The same for a river, and how wide its strip of sand is. */
+const RIVER_SHALLOWS = 9;
+const RIVER_SAND = 4.5;
 
 const WATER = '#3a74ae';
 const WATER_DARK = '#2c5d94';
@@ -179,9 +182,10 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
     px(x, y, 0, 0, T, T, WATER);
     for (let i = 0; i < 4; i++) px(x, y, Math.floor(hash(x, y, i + 20) * 12), 2 + i * 4, 2 + Math.floor(hash(x, y, i + 30) * 3), 1, i % 2 ? WATER_LIGHT : WATER_DARK);
   });
-  if (coast && sheet) beaches(g, sheet, width, height, (x, y) => inside(x, y) && !sea(x, y));
+  const wideWater = state.terrain.some((row) => row.includes('water'));
+  if (wideWater && sheet) beaches(g, sheet, width, height, (x, y) => inside(x, y) && !(coast ? sea(x, y) : isWet(at(x, y))), (x, y) => (coast ? sea(x, y) : at(x, y) === 'water'), !coast);
   each((t, x, y) => {
-    if (t !== 'water' || (coast && sheet)) return;
+    if (t !== 'water' || sheet) return;
     const dry = (dx: number, dy: number) => at(x + dx, y + dy) !== null && !isWet(at(x + dx, y + dy)) && at(x + dx, y + dy) !== 'fort';
     for (const [dx, dy] of DIAGONALS) {
       if (!dry(dx, dy)) continue;
@@ -377,8 +381,9 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
 /**
  * Beaches, a pixel at a time: how far a pixel is from the nearest land says which row of the strip of
  * beach it gets, so the strip bends around every corner. The sand runs a little way onto the land.
+ * A river has a narrower beach and no surf.
  */
-function beaches(g: CanvasRenderingContext2D, sheet: HTMLImageElement, width: number, height: number, dry: (x: number, y: number) => boolean) {
+function beaches(g: CanvasRenderingContext2D, sheet: HTMLImageElement, width: number, height: number, dry: (x: number, y: number) => boolean, open: (x: number, y: number) => boolean, river: boolean) {
   const canvas = document.createElement('canvas');
   const strip = document.createElement('canvas');
   strip.width = 4 * S;
@@ -404,14 +409,15 @@ function beaches(g: CanvasRenderingContext2D, sheet: HTMLImageElement, width: nu
     for (const [dx, dy] of DIAGONALS) if (want(tx + dx, ty + dy)) d = Math.min(d, Math.hypot(dx > 0 ? S - a : a, dy > 0 ? S - b : b));
     return d;
   };
-  const wet = (x: number, y: number) => x >= 0 && y >= 0 && x < width && y < height && !dry(x, y);
+  const wet = (x: number, y: number) => x >= 0 && y >= 0 && x < width && y < height && open(x, y);
   for (let y = 0; y < canvas.height; y++) {
     for (let x = 0; x < canvas.width; x++) {
       const land = dry(Math.floor(x / S), Math.floor(y / S));
+      if (!land && !wet(Math.floor(x / S), Math.floor(y / S))) continue; // a creek
       const d = reach(x, y, land ? wet : dry);
       const wave = Math.sin((x + y) / 7) + Math.sin((x - y) / 11);
-      if (land ? d > 1.5 + wave * 0.7 : d > SHALLOWS + wave) continue;
-      const row = land ? BEACH_LAND : Math.max(0, BEACH_LAND - Math.floor(d));
+      if (land ? d > 1.5 + wave * 0.7 : d > (river ? RIVER_SHALLOWS : SHALLOWS) + wave) continue;
+      const row = land ? BEACH_LAND : river && d > RIVER_SAND + wave * 0.4 ? 0 : Math.max(0, BEACH_LAND - Math.floor(d));
       const i = (row * 4 * S + ((x + y) % (4 * S))) * 4;
       const o = (y * canvas.width + x) * 4;
       for (let k = 0; k < 4; k++) out.data[o + k] = from[i + k];

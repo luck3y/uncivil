@@ -38,6 +38,7 @@ export const GALVESTON: Scenario = {
     'On New Year\'s Eve, General John Magruder brings his army over the railroad bridge in the dark, and sends two steamboats armored with cotton bales down the bay.',
   history: GALVESTON_HISTORY,
   coast: true,
+  aground: ['u_westfield'],
   scenery: [{ kind: 'cotton', x: 9, y: 8 }],
   terrainNames: { water: 'Galveston Bay', ford: 'Shallows', bridge: 'Trestle', town: 'Galveston', road: 'Street' },
   width: 22,

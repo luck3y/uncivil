@@ -16,6 +16,7 @@ import {
   comingArrivals,
   createGame,
   armorOf,
+  isAground,
   displayHp,
   endTurn,
   fireEvents,
@@ -2118,9 +2119,9 @@ export class BattleScene extends Phaser.Scene {
       out.push(`${SIDE_COLORS[focus.side].name} ${st.label}  ·  Strength ${displayHp(focus)}/10`);
       const stars = veteranStars(this.state, focus);
       if (stars) out.push(`Veteran ${'★'.repeat(stars)}  ·  +${Math.round(stars * VETERAN_BONUS * 100)}% damage`);
-      out.push(`Move ${moveOf(this.state, focus)}  ·  ${r.max < r.min ? 'Cannot fight' : `Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}`}${focus.acted ? '  ·  done' : ''}`);
+      out.push(`${isAground(this.state, focus) ? 'Cannot move' : `Move ${moveOf(this.state, focus)}`}  ·  ${r.max < r.min ? 'Cannot fight' : `Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}`}${focus.acted ? '  ·  done' : ''}`);
       const armor = armorOf(this.state, focus);
-      if (armor) out.push(`Heavy armor: -${Math.round(armor * 100)}% damage taken`);
+      if (armor) out.push(`${focus.type === 'ironclad' ? 'Heavy armor' : 'Shallow water around her'}: -${Math.round(armor * 100)}% damage taken`);
       if (ghost) out.push(`Not here yet: due ${this.dueIn(this.pinned!)}.`);
       else if (top === MAP_Y + 222) out.push(st.description);
       out.push('');

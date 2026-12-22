@@ -110,6 +110,7 @@ Keyes, Ord, Farragut; William E. Jones, Rooney Lee, Henry B. McClellan, Magruder
 Lea, Craven, Drayton, Jouett; Alden, Granger, John Collins, Page; Leon Smith, Albert Lea, Buchanan, James D. Johnston.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
+A prompt for rocky shores and river bluffs, not made yet: [cliff-prompts.md](cliff-prompts.md).
 
 `campaign-map.png` is the map of the war on the campaign screen, made from [campaign-map-prompt.md](campaign-map-prompt.md).
 

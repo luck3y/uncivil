@@ -262,6 +262,10 @@ export interface Scenario {
   naval?: boolean;
   /** A ship whose loss ends the battle: `side` loses once `unit` is gone. */
   flagship?: { side: Side; unit: string; name: string; /** what the result says */ lost: string; /** how much less every hit on her does, 0-1 */ armor?: number };
+  /** How much less every hit does to a ship with extra armor, 0-1, by unit id. A flagship can have its own above. */
+  armor?: Record<string, number>;
+  /** Ships that are aground or at anchor: they can fire, but not move. */
+  aground?: string[];
   /** Who laid the torpedoes (the 'mines' tiles). Their own ships know the way through. */
   torpedoes?: Side;
   /** A place both sides want: at nightfall it goes to whoever holds it, and so does the battle. */

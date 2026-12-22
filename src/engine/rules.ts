@@ -374,8 +374,12 @@ export function computeDamage(
 }
 
 
-/** A flagship's extra armor: how much less every hit on her does, 0-1. */
-export const armorOf = (state: GameState, u: Unit): number => (state.scenario.flagship?.unit === u.id ? state.scenario.flagship.armor ?? 0 : 0);
+/** A ship's extra armor, or the shallow water around her: how much less every hit on her does, 0-1. */
+export const armorOf = (state: GameState, u: Unit): number =>
+  state.scenario.armor?.[u.id] ?? (state.scenario.flagship?.unit === u.id ? state.scenario.flagship.armor ?? 0 : 0);
+
+/** Aground or at anchor: she can fire, but not move. */
+export const isAground = (state: GameState, u: { id: string }): boolean => !!state.scenario.aground?.includes(u.id);
 
 /** Flanking (advanced rules): extra damage for each other friendly fighting unit next to the defender. */
 export const FLANK_BONUS = 0.1;

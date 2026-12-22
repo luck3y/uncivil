@@ -196,4 +196,5 @@ export function careerFactor(state: GameState, u: Unit): number {
 }
 
 /** Movement points, with any commander's bonus. */
-export const moveOf = (state: GameState, u: Unit): number => UNIT_STATS[u.type].move + (hasBonus(state, u, 'march') ? 1 : 0);
+/** How far a unit can go in a turn: nowhere for a ship that is aground or at anchor. */
+export const moveOf = (state: GameState, u: Unit): number => state.scenario.aground?.includes(u.id) ? 0 : UNIT_STATS[u.type].move + (hasBonus(state, u, 'march') ? 1 : 0);
