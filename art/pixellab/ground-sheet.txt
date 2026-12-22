@@ -3,11 +3,11 @@ Ground: grass, fields, dirt roads and sunken lanes
 
 Made with PixelLab. No snow: suits spring, summer and autumn unless a line says otherwise.
 Directions are the open ends of a piece, where it joins the next tile: north is up, east is right.
-Grass, roads and lanes on the game maps come from here.
+Roads and lanes on the game maps come from here.
 
 Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
 
-Row 1: grass (the game uses all eight)
+Row 1: grass (used until the darker grass of grass-sheet.png and grass-2-sheet.png)
   1,1  grass, plain
   2,1  grass with dark tufts
   3,1  grass with more dark tufts

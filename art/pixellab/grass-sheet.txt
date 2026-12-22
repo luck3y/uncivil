@@ -1,0 +1,18 @@
+Darker grass, first sheet
+=========================
+
+Made with PixelLab from grass-prompts.md, with cells of 64x64 pixels by mistake: 4 columns and 4 rows. A good mistake.
+build_terrain.py cuts out the tufts, flowers and stones one by one and scatters them on tiles of 32x32.
+
+Each line starts with column,row, counted from 1 at the top left.
+
+  1,1  plain green with a border (not used)
+  2,1  light patch (used, without its ground)
+  3,1  light patch (used)
+  4,1  dark patch (used)
+  1,2 to 4,2  tufts of grass (used)
+  1,3 to 4,3  long grass (not used: looks like a kind of terrain)
+  1,4  bare earth (used)
+  2,4  stones (used)
+  3,4  wild flowers (used)
+  4,4  dry yellow grass (not used)

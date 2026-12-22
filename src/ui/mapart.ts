@@ -32,7 +32,10 @@ const CREEK: Pieces = { 5: 18, 6: 19, 7: 20 };
 const RAIL: Pieces = { 5: 21, 6: 22 };
 const RAIL_BED: Pieces = { 5: 23 };
 const BRIDGE = { wood: 24, stone: 25 };
-const GRASS = [0, 1, 2, 3, 4, 5, 6, 7];
+/** Tufts, flowers and stones to scatter on the green; the ground shows through between them. */
+const GRASS = [0, 1, 2, 3, 4, 5, 6, 7, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 109, 109, 109, 109, 109, 110, 111, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143]; // 109 is bare green
+/** Lighter, darker and bare patches of ground, two tiles wide and two high. */
+const PATCHES = [112, 114, 116, 112, 114, 116, 118];
 const HILLS = [26, 27];
 const WOODS = { summer: [28, 29, 30], early: [28, 29, 30, 31], autumn: [31, 31, 29, 30], winter: [32, 32, 30] };
 const FARMS = [33, 34];
@@ -66,7 +69,7 @@ const WATER_LIGHT = '#4f93cf';
 const SAND = '#8a7e42';
 const SAND_DARK = '#4e4e26';
 /** What changes when there is snow on the ground. */
-const SUMMER_SET = { color: '#8ea53f', ground: GRASS, hills: HILLS, farms: FARMS, village: VILLAGE, objective: OBJECTIVE, trench: TRENCH, shortTrench: SHORT_TRENCH };
+const SUMMER_SET = { color: '#708c35', ground: GRASS, hills: HILLS, farms: FARMS, village: VILLAGE, objective: OBJECTIVE, trench: TRENCH, shortTrench: SHORT_TRENCH };
 const SNOW_SET = { color: '#daeaf4', ground: [63, 63, 63, 63, 41, 42, 43, 44], hills: [51, 52, 53], farms: [54, 55, 56], village: [57, 58, 59], objective: 60, trench: 61, shortTrench: 62 };
 const SNOW_WOODS = [45, 46, 47, 48, 49, 50];
 /** A slanting creek, from its banks to the middle: color, and width in pixels on the slant and on the straight. */
@@ -177,6 +180,20 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   const set = snow ? SNOW_SET : SUMMER_SET;
   g.fillStyle = set.color;
   g.fillRect(0, 0, width * size, height * size);
+  if (sheet && !snow) {
+    // patches anywhere on the map, across the edges of the squares, about one for every four
+    for (let y = -1; y < height; y += 2) {
+      for (let x = -1; x < width; x += 2) {
+        if (hash(x, y, 40) > 0.75) continue;
+        const i = pick(PATCHES, x, y);
+        g.save();
+        g.translate(Math.round((x + 1 + hash(x, y, 41) * 2) * S) * ZOOM, Math.round((y + 1 + hash(x, y, 42) * 2) * S) * ZOOM);
+        g.rotate((Math.floor(hash(x, y, 43) * 4) * Math.PI) / 2);
+        g.drawImage(sheet, (i % PER_ROW) * S, Math.floor(i / PER_ROW) * S, 2 * S, 2 * S, -size, -size, 2 * size, 2 * size);
+        g.restore();
+      }
+    }
+  }
   each((_, x, y) => tile(pick(set.ground, x, y), x, y));
 
   // 2. Wide water, with a sandy shore

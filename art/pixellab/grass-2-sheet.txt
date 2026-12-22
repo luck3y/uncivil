@@ -1,0 +1,13 @@
+Darker grass, second sheet
+==========================
+
+Made with PixelLab from grass-prompts.md: 8 columns and 8 rows of 32x32 pixels, all without ground behind them.
+
+  Row 1: light patches (not used)
+  Row 2: tufts of grass (2-8 used)
+  Row 3: longer grass (1 used)
+  Row 4: wild flowers (1, 3, 5, 7 used)
+  Row 5: bare earth and pebbles (1, 4 used)
+  Row 6: dry blades (1, 4 used)
+  Row 7: tall weeds (not used)
+  Row 8: flowers, a boulder, stumps, bushes (not used: they look like something in the way)

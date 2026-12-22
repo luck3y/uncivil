@@ -3,12 +3,13 @@
 Writes src/assets/tiles/terrain.png, 32x32 tiles, 8 to a row, in the order of TILES. The sheets are
 mended on the way: dark lines along tile edges go, and pieces that stop short of the edge are drawn out to it.
 """
+import random
 from pathlib import Path
 from PIL import Image
 
 HERE = Path(__file__).parent
 S = 32
-GROUND, WATER, THINGS, WORKS, SNOW, SEA, CLIFF = (Image.open(HERE / f'{n}-sheet.png').convert('RGBA') for n in ('ground', 'water', 'terrain', 'works', 'snow', 'sea', 'cliff'))
+GROUND, WATER, THINGS, WORKS, SNOW, SEA, CLIFF, GRASS, GRASS2 = (Image.open(HERE / f'{n}-sheet.png').convert('RGBA') for n in ('ground', 'water', 'terrain', 'works', 'snow', 'sea', 'cliff', 'grass', 'grass-2'))
 
 
 def cut(sheet, col, row):
@@ -48,10 +49,6 @@ def stretch(t, sides='NESW', margin=2, dx=0, dy=0):
 def turn(t, quarters):
     """Turn clockwise."""
     return t.rotate(-90 * quarters)
-
-
-def lighter(t):
-    return t.point([min(255, int(v * k)) for k in (1.17, 1.22, 1.3) for v in range(256)] + list(range(256)))
 
 
 def bed_only(t):
@@ -97,8 +94,86 @@ def across(sheet, col, row, dy=0):
     return turn(out, 1)
 
 
+# The green under everything, SUMMER_SET in src/ui/mapart.ts; the grass tiles lie on top of it
+GREEN = (112, 140, 53)
+BIG = 64  # the cells of the grass sheet are twice the usual size
+
+
+def soften(t, k):
+    """Bring the colors nearer to the green around them, so that they don't distract from the soldiers."""
+    t.putdata([tuple(round(g + (v - g) * k) for v, g in zip(q[:3], GREEN)) + (q[3],) for q in t.getdata()])
+    return t
+
+
+def big(col, row):
+    return GRASS.crop(((col - 1) * BIG, (row - 1) * BIG, col * BIG, row * BIG))
+
+
+def pieces(col, row, gap=2, most=22):
+    """Each tuft, flower or stone in a cell of the grass sheet by itself. `gap`: pixels this near belong together."""
+    cell = big(col, row)
+    p = cell.load()
+    left = {(x, y) for y in range(BIG) for x in range(BIG) if p[x, y][3] > 128}
+    out = []
+    while left:
+        todo = [min(left)]
+        left.discard(todo[0])
+        found = []
+        while todo:
+            x, y = todo.pop()
+            found.append((x, y))
+            for near in [(x + i, y + j) for i in range(-gap, gap + 1) for j in range(-gap, gap + 1)]:
+                if near in left:
+                    left.discard(near)
+                    todo.append(near)
+        x0, y0 = min(x for x, _ in found), min(y for _, y in found)
+        w, h = max(x for x, _ in found) - x0 + 1, max(y for _, y in found) - y0 + 1
+        if w > most or h > most or len(found) < 4:
+            continue
+        one = Image.new('RGBA', (w, h))
+        for x, y in found:
+            one.putpixel((x - x0, y - y0), p[x, y])
+        out.append(one)
+    return out
+
+
+TUFTS = [soften(t, 0.7) for c in range(1, 5) for t in pieces(c, 2)]
+FLOWERS = [soften(t, 0.85) for t in pieces(3, 4)]
+STONES = [soften(t, 0.8) for t in pieces(2, 4)]
+
+
+def meadow(seed, *things):
+    """A see-through tile with these things scattered on it, apart from each other."""
+    rnd = random.Random(seed)
+    out = Image.new('RGBA', (S, S))
+    taken = []
+    for kind in things:
+        t = rnd.choice(kind)
+        for _ in range(60):
+            x, y = rnd.randint(1, S - 1 - t.width), rnd.randint(1, S - 1 - t.height)
+            if all(x > a + w + 2 or a > x + t.width + 2 or y > b + h + 2 or b > y + t.height + 2 for a, b, w, h in taken):
+                taken.append((x, y, t.width, t.height))
+                out.alpha_composite(t, (x, y))
+                break
+    return out
+
+
+def patch(col, row, k):
+    """A soft patch of ground two tiles wide, as four tiles: top left, top right, bottom left, bottom right."""
+    t = big(col, row)
+    t.putdata([q if q[3] > 128 and q[:3] != GREEN else (0, 0, 0, 0) for q in t.getdata()])
+    soften(t, k)
+    return [t.crop((x, y, x + S, y + S)) for y in (0, S) for x in (0, S)]
+
+
+def green_shore(t):
+    """The last bits of grass on the beach, in the green of the maps."""
+    t.putdata([GREEN + (q[3],) if q[1] > q[0] and q[1] > q[2] + 40 else q for q in t.getdata()])
+    return t
+
+
 TILES = (
-    [lighter(mend(cut(GROUND, c, 1))) for c in range(1, 9)]
+    [meadow(n, *[TUFTS] * n) for n in (1, 2, 2, 3, 3)] + [meadow(6, FLOWERS, FLOWERS, TUFTS), meadow(7, TUFTS), meadow(8, STONES, TUFTS)]
     # Dirt road: north-south, south-east corner, north-east-south junction, crossing, end open to the south
     + [mend(cut(GROUND, 1, 3)), mend(cut(GROUND, 3, 3)), stretch(mend(cut(GROUND, 1, 4)), 'E', 1), stretch(mend(cut(GROUND, 3, 4)), 'E', 1), mend(cut(GROUND, 4, 4))]
     # Sunken lane, the same shapes
@@ -124,7 +199,7 @@ TILES = (
     + [cut(SNOW, c, 6) for c in (1, 3, 7)] + [cut(SNOW, c, 7) for c in (1, 3, 7)] + [cut(SNOW, 8, 7)]
     + [stretch(cut(SNOW, 3, 8), 'EW', 1), cut(SNOW, 3, 8), snowfield(Image.new('RGBA', (S, S)))]
     # Open sea, a beach from west to east (the sea above it), torpedoes
-    + [calm(cut(SEA, c, 1)) for c in range(1, 9)] + [cut(SEA, c, 3) for c in range(1, 5)] + [cut(SEA, c, 6) for c in range(1, 4)]
+    + [calm(cut(SEA, c, 1)) for c in range(1, 9)] + [green_shore(cut(SEA, c, 3)) for c in range(1, 5)] + [cut(SEA, c, 6) for c in range(1, 4)]
     # Wharf north-south, the same torn up, railroad trestle west-east, lighthouse, cotton bales
     + [across(SEA, 1, 5, 2), across(SEA, 3, 5, 2), cut(SEA, 5, 5), cut(SEA, 1, 8), cut(SEA, 7, 5)]
 )
@@ -162,6 +237,14 @@ def cliff(top, foot, cols=(0, 1, 2, 3), flip=False):
 
 # Rock, clay, boulders and rock in snow, the land above and the water below
 TILES += cliff(41, 62) + cliff(75, 93) + cliff(14, 30, flip=True) + cliff(236, 255, (0, 1, 2, 1))
+
+# More grass, then patches two tiles wide: two light, one dark, one of bare earth, each over two rows
+TILES += [meadow(20 + n, *[TUFTS] * n) for n in (1, 1, 2, 2, 3, 4)] + [meadow(30, FLOWERS, FLOWERS, FLOWERS), meadow(31, FLOWERS, TUFTS, TUFTS), meadow(32, STONES, TUFTS, TUFTS), Image.new('RGBA', (S, S)), meadow(34, TUFTS, TUFTS, TUFTS), meadow(35, TUFTS, TUFTS)]
+PATCHES = [patch(3, 1, 0.4), patch(2, 1, 0.4), patch(4, 1, 0.55), patch(1, 4, 0.6)]
+TILES += [t for p in PATCHES for t in p[:2]] + [t for p in PATCHES for t in p[2:]]
+# Whole tiles of the second grass sheet: tufts, longer grass, flowers, pebbles, dry blades, a bare spot
+TILES += [soften(cut(GRASS2, c, 2), 0.7) for c in range(2, 9)] + [soften(cut(GRASS2, 1, 3), 0.6)]
+TILES += [soften(cut(GRASS2, c, 4), 0.7) for c in (1, 3, 5, 7)] + [soften(cut(GRASS2, 4, 5), 0.8), soften(cut(GRASS2, 1, 6), 0.6), soften(cut(GRASS2, 4, 6), 0.6), soften(cut(GRASS2, 1, 5), 0.6)]
 
 if __name__ == '__main__':
     rows = -(-len(TILES) // 8)
