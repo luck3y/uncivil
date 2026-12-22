@@ -167,9 +167,8 @@ for y in range(46, CELL):
             fourteenth.putpixel((x, 2 * CELL + y), (new >> 16, new >> 8 & 255, new & 255, a))
 save(fourteenth, 14)
 
-# Kirk came as 16 versions of himself: the fourth has the raised eyebrow. His bottom row is a stray white line
-kirk = Image.open(HERE / 'portrait-kirk-sheet.png').convert('RGBA').crop((3 * CELL, 0, 4 * CELL, CELL))
-kirk.paste(kirk.crop((0, CELL - 2, CELL, CELL - 1)), (0, CELL - 1))
+# Kirk came as 16 versions of himself: the eighth has the raised eyebrow and the half smile
+kirk = Image.open(HERE / 'portrait-kirk-sheet.png').convert('RGBA').crop((3 * CELL, CELL, 4 * CELL, 2 * CELL))
 save(kirk, 'kirk')
 
 # The politicians' rows are off the grid: stand each one on the bottom of its cell

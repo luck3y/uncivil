@@ -271,7 +271,7 @@ const ORDINARY: [id: string, name: string, side: Side | 'neutral', about: string
  * Enterprise in June 1861, and the Navy had no ship of that name during the war. They are in no battle.
  */
 const VISITORS: [id: string, name: string, side: Side | 'neutral', years: string, about: string][] = [
-  ['kirk', 'James T. Kirk', 'union', 'Not born yet', "Captain, USS Enterprise. Leads every scouting party himself, against all advice, and always brings one man nobody has met before. Has been asked to stop talking to the enemy's cannon until it gives up."],
+  ['kirk', 'James T. Kirk', 'union', 'Not born yet', "Captain, USS Enterprise. Leads every scouting party himself, against all advice, and always brings one man nobody has met before. Has been asked to stop talking to the enemy's cannon until it gives up. Has met the man in the red coat before, and would rather not discuss it."],
   ['picard', 'Jean-Luc Picard', 'union', 'Not born yet', 'Captain, USS Enterprise. Offered the enemy a conference before every attack, and tea after it. The Navy has no ship of that name. President Lincoln has been shown a balloon.'],
   ['riker', 'William Riker', 'union', 'Not born yet', 'Commander, USS Enterprise. Puts one boot on whatever is nearest before he gives an order. Three camp stools have been lost this way.'],
   ['spock', 'Spock', 'union', 'Not born yet', 'Commander, USS Enterprise. Worked out the odds of a frontal attack on a sunken road and sent them to General Burnside, who has not replied.'],
