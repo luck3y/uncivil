@@ -1,0 +1,26 @@
+Union mortars
+=============
+
+Made with PixelLab, from the Union prompt in mortar-prompts.md, with union-artillery-sheet.png as the style
+reference. A squat black iron siege mortar on a flat wooden bed, with stocky gunners in navy jackets, sky-blue
+trousers and dark blue kepis, facing right. No season. The game's Union mortars are cut from this sheet by
+build_soldiers.py, which turns them to face left. It keeps to the 32-pixel grid.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Row 1: a gunner behind the mortar, some with the lanyard in hand (3,1 4,1) or an arm raised
+  3,1  7,1  used in the game
+Row 2: a gunner standing behind the mortar; 8,2 is the mortar alone
+  1,2  4,2  6,2  used in the game; 1,2 is the first pose
+Row 3: a gunner bending to load a shell
+  4,3  6,3  used in the game
+Row 4: a gunner lifting a shell to the mouth
+  1,4  4,4  6,4  used in the game
+Row 5: a gunner carrying a shell; 1,5 is two gunners with shells and no mortar
+  4,5  used in the game
+Row 6: a gunner kneeling to aim (1 3 6 7 8), or standing and shading his eyes (2 4 5)
+  1,6  4,6  7,6  used in the game
+Row 7: a gunner with a rammer held upright, all nearly alike
+  2,7  used in the game
+Row 8: officers alone (1 2 4 7), a gunner at the mortar (3 5), the mortar alone (6), two gunners at the mortar (8)
+  8,8  used in the game

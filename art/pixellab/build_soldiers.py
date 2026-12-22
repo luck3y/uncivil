@@ -31,6 +31,8 @@ POSES = {
     'confederate-civilian': ('right', [(2, 1), (4, 1), (7, 1), (8, 1), (3, 2), (6, 2), (8, 2), (3, 3), (1, 4), (5, 4), (2, 5), (8, 5), (5, 6), (7, 6)]),
     'union-engineer': ('right', [(5, 8), (4, 1), (2, 2), (1, 3), (3, 3), (6, 3), (2, 4), (4, 4), (6, 4), (1, 6), (4, 6), (1, 7), (2, 7), (2, 8)]),
     'confederate-engineer': ('right', [(3, 8), (2, 1), (4, 2), (1, 3), (3, 3), (5, 4), (6, 3), (2, 4), (4, 4), (8, 4), (1, 6), (3, 6), (1, 7), (2, 7), (4, 8), (6, 8)]),
+    'union-mortar': ('right', [(1, 2), (3, 1), (7, 1), (4, 2), (6, 2), (4, 3), (6, 3), (1, 4), (4, 4), (6, 4), (4, 5), (1, 6), (4, 6), (7, 6), (2, 7), (8, 8)]),
+    'confederate-mortar': ('right', [(1, 2), (3, 1), (7, 1), (4, 2), (6, 2), (4, 3), (7, 3), (1, 4), (4, 4), (6, 4), (4, 5), (1, 6), (2, 6), (7, 6), (6, 8)]),
     'union-signal': ('right', [(6, 3), (1, 1), (3, 1), (8, 1), (1, 2), (7, 2), (1, 3), (3, 3), (4, 4), (6, 4), (1, 5), (3, 5), (6, 5), (2, 6), (5, 6), (2, 7), (2, 8)]),
     'confederate-signal': ('right', [(6, 3), (2, 1), (1, 2), (6, 2), (2, 3), (3, 4), (6, 4), (8, 3), (1, 5), (4, 5), (6, 5), (3, 6), (5, 6), (2, 7), (6, 7), (2, 8), (5, 4)]),
     'union-ironclad': ('right', [(1, 1), (3, 1), (5, 1), (2, 2), (4, 2), (7, 2), (1, 3), (5, 3), (2, 4), (1, 7), (2, 7), (1, 8), (3, 8)]),
@@ -60,7 +62,7 @@ PAIRED = {'confederate-artillery'}
 # Only gray: horses, wood and bronze share butternut's browns.
 LIGHTEN = {'confederate-cavalry': 0.6, 'confederate-artillery': 0.5}
 # figures that stand on the cell's bottom edge, lifted to stand where the others do
-FEET_AT = {'sharpshooter': 30, 'civilian': 30, 'wagon': 30, 'engineer': 30, 'signal': 30, 'confederate-infantry': 30}
+FEET_AT = {'sharpshooter': 30, 'civilian': 30, 'wagon': 30, 'engineer': 30, 'signal': 30, 'mortar': 30, 'confederate-infantry': 30}
 
 
 def paired(sheet, col, row):

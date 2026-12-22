@@ -1,0 +1,15 @@
+Union mortar poses
+==================
+
+Made with PixelLab. A row of sixteen 32x32 figures for the game's Union mortars, cut by art/pixellab/build_soldiers.py
+from art/pixellab/union-mortar-sheet.png, turned to face left. No season.
+
+  1     standing with a hand on the mortar (sheet cell 1,2)
+  2-3   pulling the lanyard, and an arm raised (3,1  7,1)
+  4-5   standing ready (4,2  6,2)
+  6-7   bending to load a shell (4,3  6,3)
+  8-10  lifting a shell to the mouth (1,4  4,4  6,4)
+  11    carrying a shell (4,5)
+  12-14 kneeling to aim, shading his eyes, kneeling to aim (1,6  4,6  7,6)
+  15    holding a rammer upright (2,7)
+  16    two gunners (8,8)
