@@ -234,6 +234,6 @@ save(load(19), 19)
 save(load(20), 20)
 twentyfirst = load(21)
 # white specks beside Fribley's moustache and in the corner of his cell
-for spot in ((234, 31), (237, 31), (239, 46), (255, 63)):
+for spot in ((239, 46), (255, 63)):
     twentyfirst.putpixel(spot, (0, 0, 0, 0))
 save(twentyfirst, 21)
