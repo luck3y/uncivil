@@ -134,7 +134,8 @@ Mackall, Hollins, Walker, Gantt; McGuire, McCown, Benjamin Huger, Maury; Isaac S
 Hackleman, Fuller, Mower, Crocker; Hébert, Martin Green, Cabell, Rogers; Lovell, Villepigue, Rust, Napoleon Buford.
 `portraits-20-sheet.png` has the people of Seven Pines and Pea Ridge, from [portraits-20-prompts.md](portraits-20-prompts.md): Lowe, Naglee, Curtis, Osterhaus;
 Asboth, Carr, Vandever, Pettigrew; Hatton, Jenkins, Little, McIntosh; Pike, Watie, Slack, Greer.
-[portraits-21-prompts.md](portraits-21-prompts.md) asks for the people of Iuka, Olustee and Chantilly. That sheet has not been made yet.
+`portraits-21-sheet.png` has the people of Iuka, Olustee and Chantilly, from [portraits-21-prompts.md](portraits-21-prompts.md): Sanborn, Sears, Hawley, Fribley;
+Barton, James Montgomery, Hallowell, Swails; Hazard Stevens, Poe, Whitfield, Finegan; Colquitt, Harrison, Lawton, Branch.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the

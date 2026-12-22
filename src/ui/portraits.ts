@@ -493,6 +493,17 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'apike', 'watie', 'wyslack', 'greer',
     ],
   },
+  // Iuka, Olustee and Chantilly
+  {
+    key: 'portraits-21',
+    url: new URL('../assets/portraits/portraits-21.png', import.meta.url).href,
+    who: [
+      'sanborn', 'sears', 'jrhawley', 'fribley',
+      'wbarton', 'jmontgomery', 'hallowell', 'swails',
+      'hstevens', 'poe', 'whitfield', 'finegan',
+      'colquitt', 'gpharrison', 'lawton', 'lobranch',
+    ],
+  },
   // these two are only in the gallery so far
   {
     key: 'portraits-politicians',
