@@ -2375,6 +2375,11 @@ export class BattleScene extends Phaser.Scene {
     const was = this.mode;
     this.clearSelection();
     this.mode = 'busy';
+    this.state.crabbed = true; // on its way: once per battle
+    // first the ground rumbles for a while, then it bursts
+    sfx.play((s, t) => s.explosion(t));
+    this.cameras.main.shake(1500, 0.01);
+    await this.wait(1500);
     spawnCrab(this.state);
     music.play('crab');
     this.rebuildUnits();
@@ -2382,7 +2387,7 @@ export class BattleScene extends Phaser.Scene {
     const y = v.y;
     v.setY(y + 70).setAlpha(0);
     sfx.play((s, t) => s.explosion(t));
-    this.cameras.main.shake(1400, 0.02);
+    this.cameras.main.shake(700, 0.02);
     for (const t of crabTiles(this.state.crab!)) playEffect(this, 'dirt', centerX(t.x), centerY(t.y));
     await this.tween({ targets: v, y, alpha: 1, duration: 1000, ease: 'Back.Out' });
     sfx.play((s, t) => s.explosion(t));

@@ -3,6 +3,9 @@
 
 const midiHz = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
 
+/** How loud the chip voices are, after their limiter: the boss music is meant to be a little louder than the marches. */
+export const CHIP_LEVEL = 0.45;
+
 export interface Bowing {
   /** Left -1 to right 1. */
   pan: number;
@@ -258,6 +261,25 @@ export class Band {
   // --- 8-bit voices, for the giant crab's boss music (crabTune.ts) ---
 
   private pulses = new Map<number, PeriodicWave>();
+  private chipBus: AudioNode | null = null;
+
+  /** The chip voices play through a limiter, so the boss music can be loud without its peaks distorting. */
+  private chipOut(): AudioNode {
+    if (!this.chipBus) {
+      const limit = this.ctx.createDynamicsCompressor();
+      limit.threshold.value = -10;
+      limit.knee.value = 4;
+      limit.ratio.value = 12;
+      limit.attack.value = 0.003;
+      limit.release.value = 0.15;
+      // the limiter brings up the quiet parts too: this sets how loud it all is next to the marches
+      const level = this.ctx.createGain();
+      level.gain.value = CHIP_LEVEL;
+      limit.connect(level).connect(this.out);
+      this.chipBus = limit;
+    }
+    return this.chipBus;
+  }
 
   /** A pulse wave of the given duty, like an old game console's square channels. */
   private pulse(duty: number): PeriodicWave {
@@ -289,7 +311,7 @@ export class Band {
     g.gain.linearRampToValueAtTime(vol, at + 0.004);
     g.gain.setValueAtTime(vol, Math.max(at + 0.005, end - 0.02));
     g.gain.linearRampToValueAtTime(0, end);
-    osc.connect(g).connect(this.out);
+    osc.connect(g).connect(this.chipOut());
     osc.start(at);
     osc.stop(end + 0.01);
   }
@@ -298,7 +320,7 @@ export class Band {
   chipDrum(kind: 'kick' | 'snare' | 'hat', at: number, vol: number) {
     const ctx = this.ctx;
     const g = ctx.createGain();
-    g.connect(this.out);
+    g.connect(this.chipOut());
     if (kind === 'kick') {
       const osc = ctx.createOscillator();
       osc.type = 'triangle';

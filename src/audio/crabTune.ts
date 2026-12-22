@@ -88,7 +88,7 @@ export function crabPerformance(): Performance {
   for (const [n, d] of LEAD) {
     if (n !== null) {
       const note = n;
-      cues.push({ at: at(s), play: (b, t) => b.chip(note, t, d * STEP * 0.85, 0.055, 0.25) });
+      cues.push({ at: at(s), play: (b, t) => b.chip(note, t, d * STEP * 0.85, 0.11, 0.25) });
     }
     s += d;
   }
@@ -99,19 +99,19 @@ export function crabPerformance(): Performance {
       const step = bar * BAR + i;
       // arpeggio: a thin 12.5% pulse, every sixteenth
       const a = arp[i % arp.length];
-      cues.push({ at: at(step), play: (b, t) => b.chip(a, t, STEP * 0.7, 0.02, 0.125) });
+      cues.push({ at: at(step), play: (b, t) => b.chip(a, t, STEP * 0.7, 0.04, 0.125) });
       // bass: pumping octaves in eighths, on the triangle
       if (i % 2 === 0) {
         const n = i % 4 === 0 ? r : r + 12;
-        cues.push({ at: at(step), play: (b, t) => b.chip(n, t, STEP * 1.7, 0.15, 'triangle') });
+        cues.push({ at: at(step), play: (b, t) => b.chip(n, t, STEP * 1.7, 0.3, 'triangle') });
       }
       // drums: kick on 1 and 3 (and a push before 3), snare on 2 and 4, hats between
-      if (i === 0 || i === 8 || i === 6) cues.push({ at: at(step), play: (b, t) => b.chipDrum('kick', t, 0.28) });
-      else if (i === 4 || i === 12) cues.push({ at: at(step), play: (b, t) => b.chipDrum('snare', t, 0.08) });
-      else if (i % 2 === 0) cues.push({ at: at(step), play: (b, t) => b.chipDrum('hat', t, 0.03) });
+      if (i === 0 || i === 8 || i === 6) cues.push({ at: at(step), play: (b, t) => b.chipDrum('kick', t, 0.5) });
+      else if (i === 4 || i === 12) cues.push({ at: at(step), play: (b, t) => b.chipDrum('snare', t, 0.16) });
+      else if (i % 2 === 0) cues.push({ at: at(step), play: (b, t) => b.chipDrum('hat', t, 0.06) });
     }
     // a snare fill into each section
-    if (bar % 8 === 7) for (const i of [13, 14, 15]) cues.push({ at: at(bar * BAR + i), play: (b, t) => b.chipDrum('snare', t, 0.08) });
+    if (bar % 8 === 7) for (const i of [13, 14, 15]) cues.push({ at: at(bar * BAR + i), play: (b, t) => b.chipDrum('snare', t, 0.16) });
   });
   cues.sort((a, b) => a.at - b.at);
   return { def: CRAB_TUNE, cues, length: CHORDS.length * BAR * STEP, opensAt: 0 };

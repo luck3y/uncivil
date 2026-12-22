@@ -117,7 +117,7 @@ export function addAudioControls(
   /** Open the panel with its right edge at `right` and its top at `top`, or close it. */
   const toggle = (right: number, top: number) => {
     if (options) return closeOptions();
-    options = openOptions(scene, right, top, sampleSpeech, battle, battle ?? opts.fixed);
+    options = openOptions(scene, right, top, sampleSpeech, battle, battle ?? opts.fixed, closeOptions);
   };
   if (opts.button !== false) addToggle(scene, x, y, null, () => 'Options', () => toggle(x + BTN_W, y + BTN_H + 24));
   scene.input.keyboard?.on('keydown-M', () => music.toggle()); // the options redraw when the music changes
@@ -371,7 +371,7 @@ function openStyle(scene: Phaser.Scene, right: number, y: number, changed: () =>
 }
 
 /** The options panel: sounds, dialog, history and how the game plays, with its top right corner at (right, y). */
-function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, battle?: BattleHooks, fixed?: FixedRules) {
+function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, battle?: BattleHooks, fixed?: FixedRules, close?: () => void) {
   // the walnut frame is 18 pixels wide: keep everything at least 26 from the edges
   const w = 428;
   const sliderX = 228;
@@ -529,7 +529,11 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   addSwitch(at.historical, 'Historical mode', getHistorical, setHistorical);
   addSwitch(at.notes, 'Skip historical notes', getSkipNotes, setSkipNotes);
   addSwitch(at.balance, 'Balance test', getBalanceTest, setBalanceTest);
-  addSwitch(at.crabby, 'Get crabby', getCrabby, setCrabby);
+  // in a battle the panel gets out of the way, so the crab's arrival can be seen
+  addSwitch(at.crabby, 'Get crabby', getCrabby, (on) => {
+    if (on && battle) close?.();
+    setCrabby(on);
+  });
 
   // unit style and the advanced rules each open a panel beside this one; one at a time
   let side: { name: string; layer: Phaser.GameObjects.Container } | null = null;
