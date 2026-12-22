@@ -17,6 +17,7 @@ import { loadMoments } from '../ui/storyScene';
 import { loadMapTiles } from '../ui/mapart';
 import { drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
 import { loadInterface, makeButton } from '../ui/widgets';
+import { getNewVersion, updateReady, watchUpdates } from '../ui/update';
 import { openBugReport, VERSION_LABEL } from '../ui/bugReport';
 import { resumeBattle, startBattle, waitingBattle } from './resume';
 
@@ -55,7 +56,9 @@ export class TitleScene extends Phaser.Scene {
     this.showMenu('main');
     // Get crabby turned on here: the crab shows itself and growls a warning
     const stopCrabby = watchCrabby(() => crabCameo(this));
+    const stopUpdates = watchUpdates(() => this.menu === 'main' && this.showMenu('main'));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      stopUpdates();
       sfx.hush(); // stop a sample voice from the options
       stopCrabby();
     });
@@ -98,6 +101,14 @@ export class TitleScene extends Phaser.Scene {
             music.unlock();
             resumeBattle(this);
           },
+          look: 'gold',
+        });
+      } else if (updateReady()) {
+        // not while a battle waits: it would be lost
+        items.push({
+          label: 'Get the new version',
+          hint: 'The game has been updated since you opened it. This reloads the page. Your campaign and medals are kept.',
+          go: () => void getNewVersion(),
           look: 'gold',
         });
       }

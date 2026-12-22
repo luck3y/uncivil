@@ -15,7 +15,7 @@ The map tiles, the soldiers, the portraits, the story scenes, the medals and the
 
 ## Running it
 
-You need [Node.js](https://nodejs.org/) 20 or newer.
+You need [Node.js](https://nodejs.org/) 24 or newer.
 
 ```bash
 npm install
@@ -250,7 +250,9 @@ newspaper.
 ## Publishing
 
 Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
-(`.github/workflows/deploy.yml`). One-time setup in the GitHub repo:
+(`.github/workflows/deploy.yml`), unless only notes (`.md`) or `art/` changed. The build writes its commit into
+`version.json`: a game that finds a newer one there when it starts reloads itself, and one left open offers
+**Get the new version** on the main menu (`src/ui/update.ts`). One-time setup in the GitHub repo:
 **Settings > Pages > Source: GitHub Actions**. The game is then at
 `https://<your-user>.github.io/<repo-name>/`.
 

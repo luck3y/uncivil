@@ -8,6 +8,7 @@ import { SelectScene } from './scenes/SelectScene';
 import { TitleScene } from './scenes/TitleScene';
 import { loadFonts } from './ui/fonts';
 import { watchErrors } from './ui/bugReport';
+import { updateAtStart } from './ui/update';
 import { GAME_H, GAME_W } from './ui/theme';
 
 watchErrors();
@@ -19,7 +20,8 @@ declare global {
   }
 }
 
-void loadFonts().then(() => {
+void Promise.all([updateAtStart(), loadFonts()]).then(([reloading]) => {
+  if (reloading) return;
   document.getElementById('loading')?.remove();
   const game = new Phaser.Game({
     type: Phaser.AUTO,
@@ -32,5 +34,4 @@ void loadFonts().then(() => {
   });
   // the dev server only: the build leaves this out, so the live site has no such handle
   if (import.meta.env.DEV) window.__game = game;
-  return game;
 });
