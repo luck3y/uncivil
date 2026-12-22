@@ -1,0 +1,16 @@
+Portraits 24: Fort Sumter and Bentonville
+=========================================
+
+Made with PixelLab by Claude for Ken, from the prompt in portraits-24-prompts.md, with part of sheet 21 as the style. The looks come from photographs.
+The original, on white, three to a row. build_portraits.py cuts the men out, sets them four to a row, and gives Hall his small moustache.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
+
+  1,1  John G. Foster (id: jgfoster)
+  2,1  Norman J. Hall (id: njhall)
+  3,1  Gustavus V. Fox, civilian coat (id: gvfox)
+  1,2  William P. Carlin (id: carlin)
+  2,2  James D. Morgan (id: jdmorgan)
+  3,2  Roswell S. Ripley, Confederate (id: rsripley)
+  1,3  Roger A. Pryor, Confederate, civilian coat (id: pryor)
+  2,3  Louis T. Wigfall, Confederate, civilian coat (id: wigfall)
+  3,3  William B. Taliaferro, Confederate (id: taliaferro)

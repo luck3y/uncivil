@@ -24,12 +24,12 @@ def warm(sheet, col, row):
                 sheet.putpixel((x, y), (min(255, r + 20), min(255, g + 2), max(0, b - 16), a))
 
 
-def lift(n, rows, lefts):
-    """A sheet that came on white, with its cells a little off the grid: cut the men out, and stand each at the bottom of his cell."""
-    sheet, out = load(n), Image.new('RGBA', (4 * CELL, 4 * CELL))
+def lift(n, rows, lefts, right=255):
+    """A sheet that came on white, with its cells a little off the grid: cut the men out, and stand each at the bottom of his cell, four to a row."""
+    sheet, out = load(n), Image.new('RGBA', (4 * CELL, (len(rows) * len(lefts) + 3) // 4 * CELL))
     for r, (top, bottom) in enumerate(rows):
         for c, left in enumerate(lefts):
-            man = sheet.crop((left, top, min(left + CELL, (lefts + (255,))[c + 1]), bottom))
+            man = sheet.crop((left, top, min(left + CELL, (lefts + (right,))[c + 1]), bottom))
             w, h = man.size
             px = man.load()
 
@@ -56,7 +56,8 @@ def lift(n, rows, lefts):
                     near = [px[a, b][3] for a in range(max(0, x - 1), min(w, x + 2)) for b in range(max(0, y - 1), min(h, y + 2))]
                     if px[x, y][3] and sum(near) <= 2 * 255 and y < h - 2:
                         px[x, y] = (0, 0, 0, 0)
-            out.paste(man, (c * CELL, (r + 1) * CELL - h))
+            i = r * len(lefts) + c
+            out.paste(man, (i % 4 * CELL, (i // 4 + 1) * CELL - h))
     return out
 
 
@@ -291,3 +292,12 @@ for y in range(43, CELL):
         if new and a:
             twentythird.putpixel((left + x, top + y), (new >> 16, new >> 8 & 255, new & 255, 255))
 save(twentythird, 23)
+# this one came three to a row
+twentyfourth = lift(24, ((0, 64), (64, 128), (128, 192)), (0, 64, 127), 191)
+# Hall came without his small moustache
+for y, line in enumerate(('...mmmmmm.', '.mmhhmmhmm', 'mm..ssss.m'), 39):
+    for x, spot in enumerate(line, CELL + 36):
+        if spot != '.':
+            color = {'m': (0x5E, 0x32, 0x1E), 'h': (0x7A, 0x46, 0x2A), 's': (0x4A, 0x25, 0x16)}[spot]
+            twentyfourth.putpixel((x, y), (*color, 255))
+save(twentyfourth, 24)
