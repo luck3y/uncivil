@@ -1,7 +1,7 @@
 # PixelLab prompts: portraits 13
 
-Prompt for a sheet to be saved as `portraits-13-sheet.png`: 16 more officers who still share the faces of
-`portraits-officers-sheet.png`.
+Prompt for `portraits-13-sheet.png`: 16 more officers who shared the faces of `portraits-officers-sheet.png` before.
+The last two who still do are at the end.
 Give PixelLab `portraits-11-sheet.png` as the style reference if it takes one.
 
 ## The whole sheet

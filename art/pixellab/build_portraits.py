@@ -137,6 +137,16 @@ for y in range(CELL, 2 * CELL):
             twelfth.putpixel((x, y), (new >> 16, new >> 8 & 255, new & 255, a))
 save(twelfth, 12)
 
+thirteenth = load(13)
+# Pegram's hair and brows came out navy blue: make them dark brown
+for y in range(3 * CELL, 3 * CELL + 34):
+    for x in range(3 * CELL, 4 * CELL):
+        r, g, b, a = thirteenth.getpixel((x, y))
+        if a and r < 60 and b > r + 8:
+            light = (r + g + b) // 3
+            thirteenth.putpixel((x, y), (min(255, light + 22), light + 6, max(0, light - 2), a))
+save(thirteenth, 13)
+
 # The politicians' rows are off the grid: stand each one on the bottom of its cell
 politicians = load('politicians')
 even = Image.new('RGBA', politicians.size)
