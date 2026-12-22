@@ -162,6 +162,123 @@ export const COMMANDER_CRAB_LINES = [
   'Somebody find out whose idea this was.',
 ];
 
+/** Words for the front page when the crabs win, about `who`: the commanders of the beaten armies, by surname. */
+export function crabHeadline(who: string[]): string {
+  const [a, b] = who;
+  const one = [
+    `${a} GETS CRABS`,
+    `${a} CAUGHT CRABS IN THE FIELD`,
+    `CRABS! ${a} CANNOT SHAKE THEM`,
+    `${a} INSISTS HE HAS NEVER HAD CRABS BEFORE`,
+    `${a}'S WHOLE ARMY HAS CRABS`,
+    `${a} FEELS THE PINCH`,
+    `${a} ITCHING TO FORGET IT`,
+    `${a} BADLY PINCHED`,
+    `${a} CAUGHT WITH HIS FLANKS OPEN; CRABS GET IN`,
+    `${a} CRABBY AFTER ROUT`,
+    `${a} SHELLED`,
+    `${a} CLAWED BACK? NO`,
+    `${a} SENT SCUTTLING`,
+    `${a} IN HOT WATER, CRAB IN HOTTER`,
+    `${a}'S MEN SCRATCHING FOR ANSWERS`,
+    `${a} TOLD TO KEEP HIS CRABS TO HIMSELF`,
+    `DOCTORS EXAMINE ${a}: "IT'S CRABS"`,
+    `${a} GOES DOWN FOR THE COUNT, CRAB GOES SIDEWAYS`,
+    `${a} SNAPPED UP`,
+    `${a} SHOULD NOT HAVE CAMPED BY THE WATER`,
+    `${a} ADMITS HE PICKED THEM UP NEAR THE RIVER`,
+    `${a} OUT-FLANKED BY ANIMAL WITH TEN LEGS`,
+    `${a} DEMANDS TO KNOW WHO GAVE HIS ARMY CRABS`,
+    `CRABS: ${a} LAST TO KNOW`,
+    `${a} CRUSTACEOUSLY DEFEATED`,
+  ];
+  const two = [
+    `${a} AND ${b} BOTH GET CRABS`,
+    `CRABS GOING AROUND: ${a}, ${b} CAUGHT THEM`,
+    `${a} AND ${b} FEEL THE PINCH`,
+    `${a} BLAMES ${b} FOR CRABS`,
+    `${a} AND ${b} SHARE A TENT, AND NOW A CRAB`,
+    `CRABS UNITE ${a} AND ${b}`,
+    `${a}, ${b} AGREE ON ONE THING AT LAST: CRABS`,
+  ];
+  return pick(b ? two : one).toUpperCase();
+}
+
+export const CRAB_DECKS = [
+  'Army Surgeons Recommend a Fine-Toothed Comb and Prayer',
+  'Outbreak Spreads Through Every Regiment in a Single Afternoon',
+  'Nothing Left on the Field but Claw Marks',
+  'Officers Ask That It Not Be Mentioned in Letters Home',
+  'Generals Blame Each Other, Then the Crab, Then Each Other',
+];
+
+/** The story under the headline: how it went, then the jokes. */
+export function crabStory(turn: number, armies: string, tutorial: boolean): string {
+  const how = tutorial
+    ? `The camp of instruction is no more. The giant crab rose out of the parade ground and, by turn ${turn}, there was not one recruit left to instruct.`
+    : `By turn ${turn} there was not one regiment of ${armies} left on the field. Whatever reinforcements were on the way found nothing but sand, claw marks and a strong smell of the sea.`;
+  return [
+    how,
+    pick([
+      'Surgeons report that the usual treatments, a stiff ointment and a change of clothes, had no effect whatever on a crab twenty feet across.',
+      'Witnesses say the men scratched their heads at the sight of it. It did not help.',
+      'One colonel, asked how his regiment came to have crabs, said only that it was very sudden and that he would rather not discuss it.',
+      'Officers on both sides insist they picked them up somewhere else.',
+    ]),
+    pick([
+      'The crab could not be reached for comment. It has gone back into the deep, and is believed to be pleased with itself.',
+      'A spokesman for the crab said only: "Sideways is a direction."',
+      'The War Department advises all soldiers to wash thoroughly and to avoid beaches.',
+    ]),
+  ].join('\n\n');
+}
+
+/**
+ * For the "what really happened" page: the generals of the battle, by surname, flatly denying there was ever a crab.
+ * Made up, of course, like the crab.
+ */
+export function crabDenials(who: string[]): string {
+  const said = [
+    (n: string) => `"I looked under every rock on that field. Personally. Twice," said ${n}. "Nothing."`,
+    (n: string) => `"If there had been a crab, I would have flanked it," said ${n}. "There was not, so I did not."`,
+    (n: string) => `"Crab? I thought you said 'cab'," said ${n}, and then, after a long pause, "No crab."`,
+    (n: string) => `"My men were not pinched. They were tired," said ${n}. "Very, very tired. All of them. At once."`,
+    (n: string) => `"There was no crab," ${n} told this paper. "I would remember a crab."`,
+    (n: string) => `${n} was asked about the crab and walked away without a word, scratching.`,
+    (n: string) => `"Twenty feet across? With lasers? Who is spreading this?" said ${n}.`,
+    (n: string) => `"I have never had crabs, and neither has my army," said ${n}, a little too quickly.`,
+    (n: string) => `"It was a rock," said ${n}. "A large rock. That moved. Sideways."`,
+    (n: string) => `${n} said only that the men had been at the oysters again.`,
+    (n: string) => `"Put it down as heavy skirmishing," said ${n}.`,
+  ];
+  const left = [...said];
+  return who
+    .map((n) => {
+      const line = left.splice(Math.floor(Math.random() * left.length), 1)[0] ?? said[0];
+      return line(n);
+    })
+    .join('\n\n');
+}
+
+export const CRAB_DENIAL_DECKS = [
+  'Crab Count Confirmed at Zero; War Department Recounts, Gets Zero Again',
+  'Witnesses, Surgeons and Generals All Agree: Not One Crab, of Any Size',
+  'Reports of a Crab "Greatly Exaggerated," Says Everyone, Very Firmly',
+  'Nation Relieved; Seafood Merchants Disappointed',
+];
+
+/** The start of the "what really happened" page: how very much no crab there was. */
+export function crabNoShow(place: string): string {
+  return [
+    `No giant enemy crab came out of the ground at ${place}. This paper wishes to be absolutely clear on this point. There was no crab. There were no claws, no missiles and no lasers. Nobody breathed fire. Nobody hit anything in its weak point for massive damage.`,
+    pick([
+      `A thorough survey of the field turned up mud, cannon balls, a lost boot and no crab. The nearest crab of any kind was found two hundred miles away, in Chesapeake Bay, where it was minding its own business and is about four inches across.`,
+      `Our correspondent has walked every acre of ${place} and wishes to report that it is entirely free of crabs, has always been free of crabs, and smells, if anything, of gunpowder.`,
+      `The Smithsonian Institution confirms that no crab has ever grown to twenty feet across, and that none has ever had opinions about the Union.`,
+    ]),
+  ].join('\n\n');
+}
+
 export interface CrabLook {
   unit: string;
   corps: string;

@@ -13,7 +13,7 @@ export interface PaperStory {
 export interface PaperPicture {
   /** File name in src/assets/papers, without .jpg. */
   file: string;
-  /** Says what the picture really shows; every one of them is from the real war. */
+  /** Says what the picture really shows; all are from the real war, except the crab. */
   caption: string;
 }
 
@@ -40,6 +40,9 @@ export interface OpeningPaper extends PaperStory {
 }
 
 /** The Currier and Ives print of the bombardment, on both papers. */
+/** For the giant crab's front page: not the crab in question, but a cousin. */
+export const CRAB_PRINT: PaperPicture = { file: 'crab', caption: 'Not the crab in question, but a close relation. Ernst Haeckel, 1904.' };
+
 export const SUMTER_PRINT: PaperPicture = { file: 'sumter-confederate', caption: 'The bombardment of Fort Sumter. Currier and Ives print, 1861.' };
 
 /**

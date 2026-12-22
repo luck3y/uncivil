@@ -57,7 +57,7 @@ fight all of it that way. Like the other rules, it is locked during a battle, an
 keeps its choice until you start over.
 
 There are no objectives to capture, no turn limit and no routs: the first side to destroy
-every enemy unit wins, including reinforcements. Once the battle's normal turn limit has
+every enemy unit on the field wins, even if reinforcements are still on the way. Once the battle's normal turn limit has
 passed, computer units stop guarding their positions and come after you. A watched battle in
 historical mode follows the real movements first, then the computer fights it to the end.
 The larger army would nearly always win this way, so in most battles it starts a little weaker
@@ -186,7 +186,7 @@ cover softens. Every 2 to 4 it breathes fire out of its front: a 90-degree cone 
 does 8 to everyone it catches at once and sets them alight, and anyone who walks into it catches fire too.
 After that the flames, and everyone on fire, burn for 8 each time another unit moves or acts, 3 times.
 Water doesn't burn, and the computer's units keep out of the flames. Every move or two its eyes fire
-lasers, raking a straight line up to 5 tiles long for 8 to every unit on it. Click a crab to keep its
+lasers, raking a straight line up to 5 tiles long for 80 to every unit on it. Click a crab to keep its
 details in the side panel: its regiment, commander and corps (all made up), its strength, its attacks
 and how soon each is ready. Once Get crabby has been pressed, the crab joins the People in the Gallery. While it lives, the armies cannot fire on each other and must fight it. Objectives cannot be
 taken, nobody can win, and the turn limit waits: every turn the crab lives is added to it. When it
@@ -199,7 +199,11 @@ last of them is dead. It works in
 the tutorial too, where the lesson waits until the crab is dead. A battle a crab came up in doesn't
 count at all: a win earns no medal or campaign credit, and a defeat costs nothing, since a campaign goes
 on as if the battle had not been fought. If the crab wipes out the army you lead (both armies, when you
-are only watching), with nothing more on the way, the crab wins and gets a victory screen of its own.
+are only watching), the crab wins, even if reinforcements are still on the way. The Camp Courier
+prints an extra edition about it, with a crab headline at the expense of the beaten generals, and a
+second page on what really happened, which insists at length that there was no crab, with the
+battle's generals all denying it. The crab's picture there is
+Ernst Haeckel's, from 1904 (see `src/assets/papers/CREDITS.md`).
 Pressed on the title screen, the crab rises at the edge of the screen to its boss music and growls a
 warning. Balance tests never get one.
 

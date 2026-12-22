@@ -34,7 +34,7 @@ export const FIRE_DAMAGE = 8;
 export const FIRE_TURNS = 3;
 /** Its laser eyes: a beam raked in a straight line up to this many tiles out, doing LASER_DAMAGE to every unit on it. */
 export const CRAB_LASER_RANGE = 5;
-export const LASER_DAMAGE = 8;
+export const LASER_DAMAGE = 80;
 /** What it snaps back at a unit that strikes it from next to it. */
 export const CRAB_COUNTER = 14;
 /** What each kind of unit takes off it at full strength. */

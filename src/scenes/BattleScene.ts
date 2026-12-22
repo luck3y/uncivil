@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_MISSILE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_DAMAGE, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
-import { crabAnims, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
+import { crabAnims, crabDenials, crabNoShow, CRAB_DENIAL_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
 import { nextAIAction } from '../engine/ai';
 import { historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
 import { TERRAIN, UNIT_STATS } from '../engine/data';
@@ -62,7 +62,8 @@ import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { addAudioControls, addToggle, BTN_W } from '../ui/musicToggle';
 import { getTally, recordTest, resetTally, tallyDetail, tallyLine } from '../ui/balanceTest';
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeGhostUnit, makeUnitCounter, tileX, tileY } from '../ui/draw';
-import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
+import { frontPages, loadPicture, loadPictures, showPapers, type FrontPage } from '../ui/newspaper';
+import { CRAB_PRINT, PAPERS } from '../scenario/papers';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
 import { getBalanceTest, watchCrabby, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
@@ -2605,13 +2606,14 @@ export class BattleScene extends Phaser.Scene {
 
   /**
    * Whether the crab has won: the armies the players lead (both, when the computer plays both) have nothing left on
-   * the field and nothing more on the way.
+   * the field. Reinforcements still on the way arrive too late.
    */
   private crabTriumphs(): boolean {
     if (!crabAlive(this.state)) return false;
     const human = (['union', 'confederate'] as Side[]).filter((s) => this.controllers[s] === 'human');
     const sides = human.length ? human : (['union', 'confederate'] as Side[]);
-    return sides.every((s) => !this.state.units.some((u) => u.side === s) && !pendingReinforcements(this.state, s));
+    // everyone on the field gone is enough: whoever is still on the way arrives too late
+    return sides.every((s) => !this.state.units.some((u) => u.side === s));
   }
 
   /** The crab has wiped out the army: its own victory screen. Like any battle it came up in, it counts for nothing. */
@@ -2633,6 +2635,7 @@ export class BattleScene extends Phaser.Scene {
       await this.crabSays(line);
     }
     this.speakingCrab = null;
+    await this.crabPaper();
 
     const layer = this.add.container(0, 0).setDepth(200);
     layer.add(this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive());
@@ -2654,6 +2657,61 @@ export class BattleScene extends Phaser.Scene {
     layer.add(makeButton(this, rx, y + h - 82, half, 46, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
     const [label, next] = this.campaign ? ['Back to campaign', 'campaign'] : ['Main menu', 'title'];
     layer.add(makeButton(this, rx + half + 12, y + h - 82, half, 46, label, () => this.scene.start(next)));
+  }
+
+  /**
+   * The papers when the crab wins, like after any battle: a front page on the day, with a crab headline at the expense
+   * of the beaten armies' generals, then what really happened, which did not involve a crab.
+   */
+  private async crabPaper() {
+    const sc = this.state.scenario;
+    const human = (['union', 'confederate'] as Side[]).filter((s) => this.controllers[s] === 'human');
+    const beaten = human.length ? human : (['union', 'confederate'] as Side[]);
+    // a general by surname, or by nickname if he had one
+    const surname = (name: string) => name.match(/"([^"]+)"/)?.[1] ?? name.split(' ').filter((w) => !/^(Jr\.?|Sr\.?)$/.test(w)).pop() ?? name;
+    const generals = (side: Side) =>
+      sc.characters
+        .filter((c) => c.side === side && !c.face)
+        .sort((a, b) => (b.units?.length ?? 0) - (a.units?.length ?? 0))
+        .map((c) => surname(c.name));
+    const who = beaten.map((side) => generals(side)[0] ?? `the ${SIDE_COLORS[side].name} army`);
+    const armies = beaten.map((s) => `the ${SIDE_COLORS[s].name} army`).join(' or ');
+    const percent = (s: Side) => `${Math.round((100 * strength(this.state, s)) / this.state.fielded[s])}%`;
+    const papers = PAPERS[sc.id];
+    await Promise.all([loadPicture(this, CRAB_PRINT), loadPictures(this, sc.id)]);
+    const dateline = `${papers?.place ?? sc.title}, ${sc.date}`;
+    const wikipedia = papers?.wikipedia ?? 'https://en.wikipedia.org/wiki/Crab';
+    const real = papers && !sc.tutorial;
+    const pages: FrontPage[] = [
+      {
+        banner: 'EXTRA',
+        dateline,
+        headline: crabHeadline(who),
+        deck: pick(CRAB_DECKS),
+        text: crabStory(this.state.turn, armies, !!sc.tutorial),
+        box: `STILL STANDING\nUnion ${percent('union')}  ·  Confederate ${percent('confederate')}  ·  Crab 100%`,
+        picture: CRAB_PRINT,
+        wikipedia: 'https://en.wikipedia.org/wiki/Crab',
+        next: real ? 'What really happened' : 'Continue',
+      },
+    ];
+    if (real) {
+      const [u, c] = [generals('union'), generals('confederate')];
+      const quoted = [u[0], c[0], u[1] ?? c[1]].filter((n): n is string => !!n);
+      const place = papers.place.split(',')[0];
+      pages.push({
+        banner: 'WHAT REALLY HAPPENED',
+        dateline,
+        headline: `NO GIANT CRAB AT ${place.toUpperCase()}`,
+        deck: pick(CRAB_DENIAL_DECKS),
+        text: [crabNoShow(place), crabDenials(quoted)].join('\n\n'),
+        box: 'CRABS PRESENT\nNone  ·  Not one  ·  Stop asking',
+        picture: papers.pictures[papers.realWinner === 'neither' ? 'union' : papers.realWinner],
+        wikipedia,
+        next: 'Continue',
+      });
+    }
+    await showPapers(this, pages);
   }
 
   /** A line from the crab, in a speech box with its portrait; skipped like other story dialog. */

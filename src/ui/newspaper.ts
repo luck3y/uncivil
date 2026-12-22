@@ -28,6 +28,7 @@ const FILES: Record<string, string> = {
   'chattanooga-union': new URL('../assets/papers/chattanooga-union.jpg', import.meta.url).href,
   'chickamauga-confederate': new URL('../assets/papers/chickamauga-confederate.jpg', import.meta.url).href,
   'chickamauga-union': new URL('../assets/papers/chickamauga-union.jpg', import.meta.url).href,
+  crab: new URL('../assets/papers/crab.jpg', import.meta.url).href,
   'coldharbor-confederate': new URL('../assets/papers/coldharbor-confederate.jpg', import.meta.url).href,
   'coldharbor-union': new URL('../assets/papers/coldharbor-union.jpg', import.meta.url).href,
   'fiveforks-confederate': new URL('../assets/papers/fiveforks-confederate.jpg', import.meta.url).href,
@@ -72,7 +73,7 @@ const MIDDLE = { x: GAME_W / 2, y: 324 };
 const textureKey = (p: PaperPicture) => `paper-${p.file}`;
 
 /** Fetch one picture. A paper whose picture never arrives is printed without it. */
-function loadPicture(scene: Phaser.Scene, p: PaperPicture) {
+export function loadPicture(scene: Phaser.Scene, p: PaperPicture) {
   const textures = scene.textures;
   return new Promise<void>((done) => {
     if (textures.exists(textureKey(p))) return done();
