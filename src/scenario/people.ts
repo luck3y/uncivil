@@ -268,7 +268,7 @@ const ORDINARY: [id: string, name: string, side: Side | 'neutral', about: string
 /**
  * Visitors who are a few centuries early: Ken's own addition to sheet 14, a tribute to Star Trek, whose characters
  * these are. Everything said about them here is invented, except Picard's balloon: Thaddeus Lowe showed Lincoln his
- * Enterprise in June 1861, and the Navy had no ship of that name during the war. They are in no battle.
+ * Enterprise in June 1861, and the Navy had no ship of that name during the war. Their real quotes are in stories.ts. They are in no battle.
  */
 const VISITORS: [id: string, name: string, side: Side | 'neutral', years: string, about: string][] = [
   ['kirk', 'James T. Kirk', 'union', 'Not born yet', "Captain, USS Enterprise. Leads every scouting party himself, against all advice, and always brings one man nobody has met before. Has been asked to stop talking to the enemy's cannon until it gives up. Has met the man in the red coat before, and would rather not discuss it."],
@@ -343,6 +343,6 @@ export function everyone(): Person[] {
     ...commanders,
     ...politicians.values(),
     ...ORDINARY.filter(([id]) => !people.has(id)).map(([id, name, side, about]): Person => ({ character: { id, name, title: '', side }, tab: 'people', years: '', wikipedia: null, about: [about], story: STORIES[id] ?? null })),
-    ...VISITORS.filter(([id]) => !people.has(id)).map(([id, name, side, years, about]): Person => ({ character: { id, name, title: '', side }, tab: 'people', years, wikipedia: null, about: [about], story: null, waiting: true })),
+    ...VISITORS.filter(([id]) => !people.has(id)).map(([id, name, side, years, about]): Person => ({ character: { id, name, title: '', side }, tab: 'people', years, wikipedia: null, about: [about], story: STORIES[id] ?? null, waiting: true })),
   ];
 }

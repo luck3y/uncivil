@@ -21,8 +21,16 @@ const CELL_H = 182;
 const LEFT = 48;
 const TOP = 88;
 const FAINT = '#6b5d42';
-/** "The Picard Song" by DarkMateria, on YouTube: it plays on Captain Picard's page. */
-const PICARD_SONG = 'gXB84fpWzg8';
+/** Videos on YouTube that play on someone's page, by who it is: with more than one, a random one each time. */
+const VIDEOS: Record<string, { id: string; title: string }[]> = {
+  picard: [{ id: 'gXB84fpWzg8', title: 'The Picard Song, by DarkMateria' }],
+  kirk: [
+    { id: 'wRnSnfiUI54', title: 'KHAAAAAAN! From Star Trek II: The Wrath of Khan' },
+    { id: 'hdjL8WXjlGI', title: 'The opening of Star Trek, 1966: to boldly go' },
+  ],
+};
+const VIDEO_W = 440;
+const VIDEO_H = 248;
 
 const TABS: [Tab, string][] = [
   ['union', 'Union'],
@@ -208,9 +216,11 @@ export class GalleryScene extends Phaser.Scene {
     const ch = p.character;
     const layer = (this.detail = this.add.container(0, 0).setDepth(50).setName(ch.id));
     const w = 820;
-    const h = 560;
+    const videos = VIDEOS[ch.id];
+    const video = videos && Phaser.Utils.Array.GetRandom(videos);
+    const h = video ? 660 : 560; // taller, for the player under the portrait
     const x = (GAME_W - w) / 2;
-    const y = 80;
+    const y = video ? 30 : 80;
     const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
     shade.on('pointerdown', () => this.closeDetail());
     const paper = this.add.zone(x, y, w, h).setOrigin(0).setInteractive();
@@ -223,9 +233,9 @@ export class GalleryScene extends Phaser.Scene {
     const crab = ch.id === CRAB_SPEAKER;
     // the crab's page brings its boss music
     if (crab) music.play('crab');
-    // and Captain Picard's the song about him; it waits to be pressed if the player has the music off
-    if (ch.id === 'picard') {
-      this.video = showVideo(this.game.canvas, PICARD_SONG, 'The Picard Song, by DarkMateria', { x: tx, y: y + 236, w: 430, h: 242 }, music.isEnabled);
+    // and a few others bring a video, which waits to be pressed if the player has the music off
+    if (video) {
+      this.video = showVideo(this.game.canvas, video.id, video.title, { x: x + 34, y: y + 318, w: VIDEO_W, h: VIDEO_H }, music.isEnabled);
       music.setQuiet(true);
     }
     const commander = p.tab === 'union' || p.tab === 'confederate';
@@ -260,7 +270,8 @@ export class GalleryScene extends Phaser.Scene {
       const bonus = commander ? bonusOfCharacter(ch) : undefined;
       if (bonus) ty += wrap(text(ty, `★ Battle bonus: ${bonus.name}, ${BONUS_EFFECT[bonus.kind]}${bonus.kind === 'guns' ? '' : ' for the units they lead'}, while on the field`, 16, '#8a5a00', 'bold')).height + 8;
       for (const s of about) ty += wrap(text(ty, s, 16, INK)).height + 6;
-      if (story) items.push(...this.addStory(story, x + 34, Math.max(y + 312, ty), w - 68 - narrow, bottom));
+      const beside = video ? VIDEO_W + 20 : 0; // the story goes beside the player
+      if (story) items.push(...this.addStory(story, x + 34 + beside, Math.max(y + 312, ty), w - 68 - beside - narrow, bottom));
       const end = Math.max(...items.map((o) => (o as Phaser.GameObjects.Text).y + (o as Phaser.GameObjects.Text).height));
       return { items, end };
     };

@@ -12,6 +12,66 @@ export interface Story {
 }
 
 export const STORIES: Record<string, Story> = {
+  // The visitors from Star Trek (VISITORS in people.ts). The quotes are real lines from the episode or film named, and the
+  // facts are true. No line for Christine Chapel or Christopher Pike: none could be confirmed.
+  kirk: {
+    quote: 'Risk is our business.',
+    note: '"Return to Tomorrow", 1968. In 1985 the town of Riverside, Iowa, voted to call itself the future birthplace of Captain Kirk. It has a stone to mark the spot.',
+  },
+  picard: {
+    quote: 'There are four lights!',
+    note: '"Chain of Command", 1992. He is to be born in La Barre, France, in 2305, and speaks English like a Yorkshireman who has been to a good theater, which is what Patrick Stewart is.',
+  },
+  riker: {
+    quote: 'Fate. It protects fools, little children, and ships named Enterprise.',
+    note: '"Contagion", 1989. He swings a leg over the back of a chair to sit down, a habit fans call the Riker Maneuver. Jonathan Frakes, who played him, has put it down to a bad back.',
+  },
+  spock: {
+    quote: 'Live long and prosper.',
+    note: 'The raised hand that goes with it was Leonard Nimoy\'s idea. As a boy in Boston he had peeked during a blessing at the synagogue, and seen the priests hold their hands that way.',
+  },
+  worf: {
+    quote: 'Sir, I protest! I am not a merry man!',
+    note: '"Qpid", 1991, on finding himself dressed as one of Robin Hood\'s. Michael Dorn played him in more than 280 episodes, more than any other actor has appeared in on Star Trek.',
+  },
+  laforge: {
+    quote: 'It\'s like the laws of physics went right out the window.',
+    note: '"True Q", 1992. He was named for George La Forge, a devoted fan of the first series, who used a wheelchair and died in 1975. The first idea for his visor came from a woman\'s hair clip.',
+  },
+  data: {
+    quote: 'Felis catus is your taxonomic nomenclature.',
+    note: '"Schisms", 1992: the opening of a poem to his cat, Spot. The audience bore it bravely. Patrick Stewart was first considered for the part of Data, before he was given the captain\'s chair.',
+  },
+  khan: {
+    quote: 'I\'ve done far worse than kill you. I\'ve hurt you.',
+    note: 'Star Trek II: The Wrath of Khan, 1982. Ricardo Montalban had first played him in one episode in 1967. In the film he and Kirk never once stand in the same room, which did not stop either of them shouting.',
+  },
+  uhura: {
+    quote: 'Mister Spock, sometimes I think if I hear that word \'frequency\' once more, I\'ll cry.',
+    note: '"The Man Trap", 1966. Nichelle Nichols meant to leave after the first season. Martin Luther King Jr., who was a fan, talked her into staying. Later she helped NASA recruit astronauts.',
+  },
+  scotty: {
+    quote: 'I can\'t change the laws of physics!',
+    note: '"The Naked Time", 1966. Nobody ever says "Beam me up, Scotty" in quite those words. James Doohan landed on Juno Beach on D-Day with the Canadian artillery, was shot that night by a nervous sentry of his own side, and lost a finger.',
+  },
+  sulu: {
+    quote: 'Don\'t call me tiny.',
+    note: 'Star Trek III: The Search for Spock, 1984, to a guard who had, and was by then on the floor. As a boy of five George Takei was sent with his family to a camp for Japanese Americans at Rohwer, Arkansas. They were not free until 1946.',
+  },
+  chapel: {
+    note: 'Majel Barrett, who played her, had been the ship\'s first officer in the first pilot, which the network turned down. She came back as a nurse with blond hair, was also the voice of the ship\'s computer, and in 1969 married Gene Roddenberry, who had created it all.',
+  },
+  pike: {
+    note: 'He was the first captain of the Enterprise, in a pilot filmed in 1964 with Jeffrey Hunter. The network turned it down and asked for another. It was not broadcast whole until 1988, a wait that General McClellan would have thought about right.',
+  },
+  chekov: {
+    quote: 'It was invented by a little old lady from Leningrad.',
+    note: '"The Trouble with Tribbles", 1967, on Scotch whisky. He joined in the second season to please younger viewers, and his hair was modeled on Davy Jones of the Monkees.',
+  },
+  mccoy: {
+    quote: 'I\'m a doctor, not a bricklayer!',
+    note: '"The Devil in the Dark", 1967, on being asked to bandage a rock. DeForest Kelley really was from Georgia, and before the Enterprise he was mostly in Westerns. He played Morgan Earp at the O.K. Corral in 1957.',
+  },
   albertlea: {
     note: "An army engineer who explored the Iowa country before the war; the town of Albert Lea, Minnesota, is named for him. At Galveston he went aboard the captured Harriet Lane and found his son, one of her officers, dying.",
   },
