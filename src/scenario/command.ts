@@ -435,7 +435,7 @@ export const COMMANDS: Record<string, Command[]> = {
       corps("Polk's Corps", 'Polk', 'c_robertson', [
         div("Withers's Division", 'Withers', 'c_loomis c_manigault c_anderson c_chalmers'),
         div("Cheatham's Division", 'Cheatham', 'c_vaughan c_stewart c_donelson'),
-      ], { at: 'away' }),
+      ], { at: { x: 13, y: 14 } }),
     ], { at: { x: 18, y: 12 } }),
   ],
 
@@ -988,7 +988,7 @@ const takenOver = (state: GameState, c: Command): Succession | undefined => succ
 export const leaderOf = (state: GameState, c: Command): string => takenOver(state, c)?.leader ?? c.leader;
 
 /** E.g. "V Corps (Warren)", or just "Pickett's Division" when the name says it all. */
-function title(state: GameState, c: Command): string {
+export function title(state: GameState, c: Command): string {
   const leader = leaderOf(state, c);
   return c.name.startsWith(`${leader}'s `) ? c.name : `${c.name} (${leader})`;
 }
@@ -1000,7 +1000,8 @@ export function belongsTo(state: GameState, unitId: string): string {
   return (below.length ? below : chain).map((c) => title(state, c)).join('  ·  ');
 }
 
-const everyUnit = (c: Command): string[] => [...c.units, ...c.under.flatMap(everyUnit)];
+/** The ids of all the units under a commander, however far down. */
+export const everyUnit = (c: Command): string[] => [...c.units, ...c.under.flatMap(everyUnit)];
 
 /** Where a commander is: a unit they are with, a tile, or null if not on the field. */
 export function seatOf(state: GameState, c: Command): Unit | Point | null {

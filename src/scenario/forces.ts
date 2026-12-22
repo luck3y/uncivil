@@ -1,0 +1,66 @@
+// What each side brings to a battle, for the screen where one is picked: its units by kind, and who commands whom.
+
+import type { GameState, Side, UnitSpec, UnitType } from '../engine/types';
+import { COMMANDS, everyUnit, seatOf, title, type Command, type Stars } from './command';
+
+export interface Officer {
+  name: string;
+  stars: Stars | 0;
+  /** How far down the chain of command, 0 at the top. */
+  depth: number;
+  /** On the field when the battle starts, on the way, or not there at all. */
+  presence: 'present' | 'coming' | 'offsite';
+  /** "Present", "Offsite", "Turn 5" and so on. */
+  where: string;
+}
+
+export interface Forces {
+  units: number;
+  /** How many of them are not on the field at the start. */
+  later: number;
+  kinds: { type: UnitType; count: number; example: UnitSpec }[];
+  officers: Officer[];
+}
+
+/** `game` is the battle at its start, before anything has happened. */
+export function forcesOf(game: GameState, side: Side): Forces {
+  const sc = game.scenario;
+  const arrivals = sc.reinforcements.filter((r) => r.side === side);
+  const start = sc.units.filter((u) => u.side === side);
+  const all = [...start, ...arrivals.flatMap((r) => r.units)];
+  const kinds: Forces['kinds'] = [];
+  for (const u of all) {
+    const kind = kinds.find((k) => k.type === u.type);
+    if (kind) kind.count++;
+    else kinds.push({ type: u.type, count: 1, example: u });
+  }
+  kinds.sort((a, b) => b.count - a.count);
+
+  const here = new Set(start.map((u) => u.id));
+  const mine = new Set(all.map((u) => u.id));
+  const presence = (c: Command): Pick<Officer, 'presence' | 'where'> => {
+    const units = everyUnit(c).filter((id) => mine.has(id));
+    // someone whose men are all still on the road is on the road with them
+    if (c.at !== 'away' && !c.from && units.length && !units.some((id) => here.has(id))) {
+      const first = arrivals.filter((r) => r.units.some((u) => units.includes(u.id))).sort((a, b) => a.turn - b.turn)[0];
+      return { presence: 'coming', where: first.ferry ? 'By boat' : `Turn ${first.turn}` };
+    }
+    if (seatOf(game, c)) return { presence: 'present', where: 'Present' };
+    const next = !c.next ? [] : Array.isArray(c.next) ? c.next : [c.next];
+    return c.from || next.some((n) => n.at && n.leader === c.leader) ? { presence: 'coming', where: 'Later' } : { presence: 'offsite', where: 'Offsite' };
+  };
+  const officers: Officer[] = [];
+  const walk = (list: Command[], depth: number) => {
+    for (const c of list) {
+      if (!everyUnit(c).some((id) => mine.has(id))) continue;
+      officers.push({ name: title(game, c), stars: c.stars, depth, ...presence(c) });
+      walk(c.under, depth + 1);
+    }
+  };
+  walk(COMMANDS[sc.id] ?? [], 0);
+  // a random battle has one general on each side, and nobody over him
+  if (!officers.length) {
+    for (const c of sc.characters.filter((p) => p.side === side)) officers.push({ name: `${c.name}, ${c.title}`, stars: 0, depth: 0, presence: 'present', where: 'Present' });
+  }
+  return { units: all.length, later: all.length - start.length, kinds, officers };
+}

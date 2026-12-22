@@ -1,14 +1,18 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
+import { UNIT_STATS } from '../engine/data';
 import { createGame } from '../engine/rules';
+import type { GameState, Scenario, Side, Unit, UnitType } from '../engine/types';
+import { forcesOf, type Officer } from '../scenario/forces';
 import { BATTLES, type PlayMode } from '../scenario/index';
 import { isRandomBattle, newRandomSeed, randomBattleById, randomBattleId, RANDOM_PREFIX } from '../scenario/random';
-import { drawTerrain } from '../ui/draw';
+import { whereFought } from '../scenario/states';
+import { drawTerrain, makeUnitIcon } from '../ui/draw';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { getAdvanced, getAnnihilation } from '../ui/settings';
-import { lettering, GAME_H, GAME_W, INK, INK_NUM, MAP_X, MAP_Y, TILE } from '../ui/theme';
+import { lettering, GAME_H, GAME_W, INK, INK_NUM, MAP_X, MAP_Y, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
 import { startBattle } from './resume';
@@ -23,6 +27,13 @@ const ROWS = 12;
 /** How far a finger or the mouse moves before it is dragging the list, and not picking a battle. */
 const DRAG = 10;
 
+/** The right-hand side: two tabs, and what they show between this top and bottom. */
+const DETAIL = { x: 424, y: 144, right: 1226, bottom: 462 };
+const TABS = { map: 'The map', armies: 'Armies and commanders' } as const;
+/** The chain of command: where its rows start, how high they are, and how many fit. */
+const CHAIN = { y: 246, row: 18, rows: 12 };
+const PRESENCE: Record<Officer['presence'], string> = { present: '#2f6b2a', coming: '#8a5a12', offsite: '#8a8069' };
+
 interface Row {
   box: Phaser.GameObjects.Rectangle;
   title: Phaser.GameObjects.Text;
@@ -30,7 +41,14 @@ interface Row {
 }
 
 /** "October 3-4, 1862" as "Oct 1862", for the list. */
-const monthOf = (date: string): string => date.replace(/^([A-Z][a-z]{2}).*?(\d{4}).*$/, '$1 $2');
+const monthOf = (date: string): string =>
+  date.replace(/^([A-Z][a-z]{2})(.*?)(\d{4}).*$/, (_all, month: string, days: string, year: string) => `${month} ${month === 'Dec' && days.includes('Jan') ? Number(year) - 1 : year}`);
+
+/** "infantry", "ironclads", or "1 gunboat". */
+const nameOf = (type: UnitType, count: number): string => {
+  const name = UNIT_STATS[type].label.toLowerCase();
+  return count === 1 && !name.endsWith('corps') ? name.replace(/s$/, '') : name;
+};
 
 /** Pick any battle and how to play it. */
 export class SelectScene extends Phaser.Scene {
@@ -44,6 +62,9 @@ export class SelectScene extends Phaser.Scene {
   private hover = -1;
   private bar!: Scrollbar;
   private randomMark!: Phaser.GameObjects.Rectangle;
+  private tab: keyof typeof TABS = 'map';
+  /** The full name of the state, beside the row that the pointer is on. */
+  private tip!: Phaser.GameObjects.Text;
 
   constructor() {
     super('select');
@@ -73,8 +94,12 @@ export class SelectScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-ESC', () => this.scene.start('title'));
 
     panel(this, 400, 80, 850, 560);
+    this.tip = this.add.text(0, 0, '', { ...lettering(14, 'bold'), color: INK, backgroundColor: '#ffd84a', padding: { x: 10, y: 6 } }).setDepth(50).setOrigin(0, 0.5).setVisible(false);
     this.pick(this.picked);
   }
+
+  /** The mouse wheel turns whichever list the pointer is over. */
+  private overDetail = () => this.input.activePointer.worldX > LIST.x + LIST.w;
 
   /** The rows are made once, and filled with whichever battles are in view. */
   private buildList() {
@@ -90,8 +115,10 @@ export class SelectScene extends Phaser.Scene {
     this.bar = makeScrollbar(this, ROW_X + ROW_W + 6, ROW_Y, ROWS * ROW_H - 3, {
       total: BATTLES.length,
       visible: ROWS,
+      paused: () => this.tab === 'armies' && this.overDetail(),
       onScroll: (row) => {
         this.top = row;
+        this.tip.setVisible(false); // another battle is under the pointer now
         this.drawRows();
       },
     });
@@ -106,8 +133,15 @@ export class SelectScene extends Phaser.Scene {
       this.drawRows();
     };
     zone.on('pointerdown', (p: Phaser.Input.Pointer) => (from = { y: p.worldY, top: this.top, dragged: false }));
-    zone.on('pointermove', (p: Phaser.Input.Pointer) => pointAt(at(p)));
-    zone.on('pointerout', () => pointAt(-1));
+    zone.on('pointermove', (p: Phaser.Input.Pointer) => {
+      pointAt(at(p));
+      const where = whereFought(BATTLES[at(p)].id);
+      this.tip.setVisible(!!where && !p.wasTouch).setText(where?.state ?? '').setPosition(LIST.x + LIST.w + 6, ROW_Y + (at(p) - this.top) * ROW_H + (ROW_H - 3) / 2);
+    });
+    zone.on('pointerout', () => {
+      pointAt(-1);
+      this.tip.setVisible(false);
+    });
     zone.on('pointerup', (p: Phaser.Input.Pointer) => {
       if (!from || from.dragged) return;
       sfx.play((s, t) => s.beep(t));
@@ -144,7 +178,8 @@ export class SelectScene extends Phaser.Scene {
       const i = this.top + k;
       const picked = i === this.picked;
       // the battles are in the order in which they were fought, so a number shows their place in the war
-      title.setText(`${i + 1}. ${BATTLES[i].title}`).setScale(1);
+      const where = whereFought(BATTLES[i].id);
+      title.setText(`${i + 1}. ${BATTLES[i].title}${where ? ` (${where.short})` : ''}`).setScale(1);
       date.setText(monthOf(BATTLES[i].date));
       title.setScale(Math.min(1, (ROW_W - 32 - date.width) / title.width));
       box.setFillStyle(picked ? 0xffd84a : i === this.hover ? 0xfff6d8 : 0xe0d1a8, picked || i === this.hover ? 1 : 0.55);
@@ -168,43 +203,121 @@ export class SelectScene extends Phaser.Scene {
     const random = this.picked >= BATTLES.length;
     const battle = random ? randomBattleById(randomBattleId(this.seed)) : BATTLES[this.picked];
     const layer = (this.detail = this.add.container(0, 0));
-    const x = 424;
+    const { x } = DETAIL;
+    const game = createGame(battle);
+    // the tabs; the one that is open is gold
+    (Object.keys(TABS) as (keyof typeof TABS)[]).forEach((tab, n) => {
+      const open = () => {
+        this.tab = tab;
+        this.showDetail();
+      };
+      layer.add(makeButton(this, x + n * 266, 98, 256, 34, TABS[tab], open, { look: tab === this.tab ? 'gold' : 'cream', fontSize: 15 }));
+    });
+    if (this.tab === 'map') this.showMap(layer, battle, game, random);
+    else this.showArmies(layer, game);
+    this.showButtons(layer, battle.id);
+  }
+
+  /** The battle's map, and what it was about. */
+  private showMap(layer: Phaser.GameObjects.Container, battle: Scenario, game: GameState, random: boolean) {
+    const { x, y } = DETAIL;
     // the real map, small
     const k = 0.44;
-    const game = createGame(battle);
-    layer.add(drawTerrain(this, game).setScale(k).setPosition(x - MAP_X * k, 104 - MAP_Y * k));
+    layer.add(drawTerrain(this, game).setScale(k).setPosition(x - MAP_X * k, y - MAP_Y * k));
     // a star for any objective the map itself does not show, such as a bridge
     for (const o of battle.objectives) {
       if (game.terrain[o.y]?.[o.x] === 'objective') continue;
-      const star = this.add.text(x + (o.x + 0.5) * TILE * k, 104 + (o.y + 0.5) * TILE * k, '★', { ...lettering(22, 'bold'), color: '#f2d04b' });
+      const star = this.add.text(x + (o.x + 0.5) * TILE * k, y + (o.y + 0.5) * TILE * k, '★', { ...lettering(22, 'bold'), color: '#f2d04b' });
       layer.add(star.setOrigin(0.5).setStroke('#2b2419', 4));
     }
     const tx = x + battle.width * TILE * k + 22;
-    const tw = 1226 - tx;
-    const title = this.add.text(tx, 102, battle.title, { ...lettering(28, 'bold'), color: INK });
+    const tw = DETAIL.right - tx;
+    const title = this.add.text(tx, y - 4, battle.title, { ...lettering(28, 'bold'), color: INK });
     title.setScale(Math.min(1, tw / title.width));
     layer.add(title);
-    layer.add(this.add.text(tx, 138, random ? `${battle.date}  ·  a random battle` : `${battle.date}  ·  battle ${this.picked + 1} of ${BATTLES.length}`, { ...lettering(16), color: '#6b5d42' }));
-    layer.add(this.add.text(tx, 170, battle.blurb, { ...lettering(random ? 14 : 16), color: INK, lineSpacing: 4 }).setWordWrapWidth(tw));
+    const where = whereFought(battle.id);
+    const facts = [random ? `${battle.date}  ·  a random battle` : `${battle.date}  ·  battle ${this.picked + 1} of ${BATTLES.length}`, ...(where ? [where.place] : [])];
+    layer.add(this.add.text(tx, y + 32, facts.join('\n'), { ...lettering(15), color: '#6b5d42', lineSpacing: 2 }));
+    layer.add(this.add.text(tx, y + (where ? 80 : 60), battle.blurb, { ...lettering(random ? 14 : 16), color: INK, lineSpacing: 4 }).setWordWrapWidth(tw));
     if (random) {
       layer.add(
-        makeButton(this, tx, 376, tw, 44, 'Make another', () => {
+        makeButton(this, tx, DETAIL.bottom - 48, tw, 44, 'Make another', () => {
           this.seed = newRandomSeed();
           this.showDetail();
         }),
       );
     }
+  }
 
+  /** Both armies side by side: their units by kind, and everyone in command, there or not. */
+  private showArmies(layer: Phaser.GameObjects.Container, game: GameState) {
+    const { x, y } = DETAIL;
+    const gap = 16;
+    const w = (DETAIL.right - x - 26 - gap * 2) / 2;
+    const sides: Side[] = ['union', 'confederate'];
+    const armies = sides.map((side) => forcesOf(game, side));
+    armies.forEach((army, n) => {
+      const side = sides[n];
+      const left = x + n * (w + gap);
+      const later = army.later ? `, ${army.later} of them on the way` : '';
+      const head = this.add.text(left, y, `${SIDE_COLORS[side].name}: ${army.units} units${later}`, { ...lettering(16, 'bold'), color: SIDE_COLORS[side].css });
+      layer.add(head.setScale(Math.min(1, w / head.width)));
+      // a picture of each kind, with how many there are
+      const step = Math.min(56, w / army.kinds.length);
+      army.kinds.forEach(({ type, count, example }, i) => {
+        const at = left + i * step;
+        const pic = makeUnitIcon(this, { ...example, type, side } as Unit, at + 13, y + 40, 26);
+        const number = this.add.text(at + 29, y + 40, `${count}`, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5);
+        layer.add([pic, number]);
+      });
+      const words = army.kinds.map(({ type, count }) => `${count} ${nameOf(type, count)}`).join(', ');
+      layer.add(this.add.text(left, y + 58, words, { ...lettering(12), color: '#6b5d42' }).setWordWrapWidth(w));
+      layer.add(this.add.rectangle(left, CHAIN.y - 8, w, 1, 0x8b7d5a).setOrigin(0));
+    });
+    if (!armies.some((a) => a.officers.length)) return;
+
+    const rows = this.add.container(0, 0);
+    layer.add(rows);
+    const fill = (top: number) => {
+      rows.removeAll(true);
+      armies.forEach((army, n) => {
+        const left = x + n * (w + gap);
+        army.officers.slice(top, top + CHAIN.rows).forEach((o, i) => {
+          const at = CHAIN.y + i * CHAIN.row + CHAIN.row / 2;
+          const there = this.add.text(left + w, at, o.where, { ...lettering(12, 'bold'), color: PRESENCE[o.presence] }).setOrigin(1, 0.5);
+          const from = left + o.depth * 12;
+          const stars = this.add.text(from, at, '★'.repeat(o.stars), { ...lettering(10), color: '#b07d12' }).setOrigin(0, 0.5);
+          const start = from + (o.stars ? stars.width + 5 : 0);
+          const name = this.add.text(start, at, o.name, { ...lettering(13, o.depth ? '' : 'bold'), color: o.presence === 'offsite' ? '#8a8069' : INK }).setOrigin(0, 0.5);
+          name.setScale(Math.min(1, (left + w - there.width - 8 - start) / name.width), 1);
+          rows.add([stars, name, there]);
+        });
+      });
+    };
+    fill(0);
+    layer.add(
+      makeScrollbar(this, DETAIL.right - 26, CHAIN.y, CHAIN.rows * CHAIN.row, {
+        total: Math.max(...armies.map((a) => a.officers.length)),
+        visible: CHAIN.rows,
+        slim: true,
+        paused: () => !this.overDetail(),
+        onScroll: fill,
+      }),
+    );
+  }
+
+  private showButtons(layer: Phaser.GameObjects.Container, id: string) {
+    const { x } = DETAIL;
     const start = (mode: PlayMode) => {
       music.unlock();
-      const data: BattleOptions = { battle: battle.id, mode, annihilation: getAnnihilation(), advanced: getAdvanced() };
+      const data: BattleOptions = { battle: id, mode, annihilation: getAnnihilation(), advanced: getAdvanced() };
       startBattle(this, data);
     };
     const bw = 393;
     const right = x + bw + 16;
-    layer.add(makeButton(this, x, 436, bw, 70, 'Command the Union', () => start('union'), { look: 'blue', fontSize: 20 }));
-    layer.add(makeButton(this, right, 436, bw, 70, 'Command the Confederacy', () => start('confederate'), { look: 'red', fontSize: 20 }));
-    layer.add(makeButton(this, x, 524, bw, 54, 'Two players (same screen)', () => start('hotseat')));
-    layer.add(makeButton(this, right, 524, bw, 54, 'Watch the computer play', () => start('watch')));
+    layer.add(makeButton(this, x, 484, bw, 64, 'Command the Union', () => start('union'), { look: 'blue', fontSize: 20 }));
+    layer.add(makeButton(this, right, 484, bw, 64, 'Command the Confederacy', () => start('confederate'), { look: 'red', fontSize: 20 }));
+    layer.add(makeButton(this, x, 562, bw, 52, 'Two players (same screen)', () => start('hotseat')));
+    layer.add(makeButton(this, right, 562, bw, 52, 'Watch the computer play', () => start('watch')));
   }
 }
