@@ -153,7 +153,7 @@ export function setSkipNotes(on: boolean) {
 export type VolumeKind = 'music' | 'sfx' | 'speech';
 
 const VOLUME_KEY = 'uncivil.volume.';
-const volumes: Record<VolumeKind, number> = { music: 1, sfx: 1, speech: 1 };
+const volumes: Record<VolumeKind, number> = { music: 0.5, sfx: 1, speech: 1 };
 
 try {
   for (const kind of Object.keys(volumes) as VolumeKind[]) {

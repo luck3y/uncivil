@@ -9,7 +9,7 @@ fight **Fort Sumter** (April 1861), **First Bull Run** (July 1861), **Wilson's C
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
-period accounts. The music is synthesized live. The sounds of battle are recorded clips made with [ElevenLabs](https://elevenlabs.io), and the other sounds are synthesized. Officers without a PixelLab portrait get one drawn in code, and so does everything else if its picture fails to load. The newspapers use period pictures from Wikimedia Commons. The **Gallery** shows everyone with a portrait, with a quote or a short story; most come from Wikipedia, and doubtful ones say so.
+period accounts. The marches are synthesized live, and the menu tune is played on sampled instruments. The sounds of battle are recorded clips made with [ElevenLabs](https://elevenlabs.io), and the other sounds are synthesized. Officers without a PixelLab portrait get one drawn in code, and so does everything else if its picture fails to load. The newspapers use period pictures from Wikimedia Commons. The **Gallery** shows everyone with a portrait, with a quote or a short story; most come from Wikipedia, and doubtful ones say so.
 
 The map tiles, the soldiers, the portraits, the story scenes, the medals and the campaign map were generated with [PixelLab](https://www.pixellab.ai/). Details: [tiles](src/assets/tiles/CREDITS.md), [soldiers](src/assets/units/CREDITS.md), [portraits](src/assets/portraits/CREDITS.md), [battle effects](src/assets/effects/CREDITS.md), [story scenes](src/assets/scenes/CREDITS.md), [medals](src/assets/medals/CREDITS.md), [campaign map](src/assets/campaign/CREDITS.md). The pixel lettering is the free font VT323; see [fonts](src/assets/fonts/CREDITS.md).
 
@@ -141,7 +141,7 @@ The art is PixelLab's, in `src/assets/units/`. `src/ui/figures.ts` puts it on th
 
 The **Options** button (on the main menu, and top right in battle) opens separate
 volume sliders for music, sounds and speech. Speech covers both mumbling and spoken dialog.
-100% is the normal loudness. The **Music** and **Sounds** tick boxes beside them mute: **Sounds**
+Music starts at 50%, sounds and speech at 100%, the loudest. The **Music** and **Sounds** tick boxes beside them mute: **Sounds**
 covers effects and speech.
 
 Your browser remembers the sound settings: volumes, **Sounds** and **Music** on or off, and the
@@ -557,10 +557,13 @@ Nobody won the real battle, so here either side can win by taking a place.
 
 ## Music
 
-Background music is synthesized live with the Web Audio API, so there are no audio files.
-Every tune opens with a lone voice: a fife for the marches, a soft flute for the slow air on
-the title screen. After two or three bars a string section takes the same melody over and opens
-it out, with distant drums under the marches. The chords are worked out from the melody
+The menu tune is played on sampled instruments: a wooden flute opens it over a guitar, a fiddle
+takes it over with a cello underneath, and flute and fiddle finish it together. The game plays it
+note by note (`src/audio/parlor.ts`) from twelve single notes made with [ElevenLabs](https://elevenlabs.io)
+(`src/assets/notes`). If they can't be loaded, the synthesized band plays it instead.
+
+The marches are synthesized live with the Web Audio API. Each opens with a lone fife. After two or
+three bars a string section takes the same melody over and opens it out, with distant drums. The chords are worked out from the melody
 (`src/audio/arrange.ts`). Turn it on or off with the **Music** tick box in the Options window, or the **M** key. The setting is
 remembered in your browser. Browsers only start audio after a click or key press.
 
