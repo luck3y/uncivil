@@ -132,8 +132,9 @@ Grover, Augur, T. W. Sherman, Dow; Grierson, I. G. W. Steedman, Beall, Miles. Hu
 Mackall, Hollins, Walker, Gantt; McGuire, McCown, Benjamin Huger, Maury; Isaac Stevens, Casey, Palmer, Oglesby.
 `portraits-19-sheet.png` has the people of Corinth, from [portraits-19-prompts.md](portraits-19-prompts.md): Old Abe the eagle, Charles Hamilton, Davies, McKean;
 Hackleman, Fuller, Mower, Crocker; Hébert, Martin Green, Cabell, Rogers; Lovell, Villepigue, Rust, Napoleon Buford.
-[portraits-20-prompts.md](portraits-20-prompts.md) asks for the people of Seven Pines and Pea Ridge, and
-[portraits-21-prompts.md](portraits-21-prompts.md) for the people of Iuka, Olustee and Chantilly. Those sheets have not been made yet.
+`portraits-20-sheet.png` has the people of Seven Pines and Pea Ridge, from [portraits-20-prompts.md](portraits-20-prompts.md): Lowe, Naglee, Curtis, Osterhaus;
+Asboth, Carr, Vandever, Pettigrew; Hatton, Jenkins, Little, McIntosh; Pike, Watie, Slack, Greer.
+[portraits-21-prompts.md](portraits-21-prompts.md) asks for the people of Iuka, Olustee and Chantilly. That sheet has not been made yet.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the

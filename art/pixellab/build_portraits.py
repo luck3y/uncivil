@@ -231,3 +231,4 @@ out.save(OUT / 'newspapers.png', optimize=True)
 
 save(load(18), 18)
 save(load(19), 19)
+save(load(20), 20)

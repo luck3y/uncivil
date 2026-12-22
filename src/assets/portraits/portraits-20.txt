@@ -1,0 +1,22 @@
+Portraits 20: Seven Pines and Pea Ridge
+=======================================
+
+Made with PixelLab. This is the copy used by the game. The original sheet and its prompts are in art/pixellab.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background.
+
+  1,1  Thaddeus Lowe, balloonist (id: lowe)
+  2,1  Henry Naglee (id: naglee)
+  3,1  Samuel R. Curtis (id: curtis)
+  4,1  Peter J. Osterhaus (id: osterhaus)
+  1,2  Alexander Asboth (id: asboth)
+  2,2  Eugene A. Carr (id: eacarr)
+  3,2  William Vandever (id: vandever)
+  4,2  Johnston Pettigrew, Confederate (id: pettigrew)
+  1,3  Robert Hatton, Confederate (id: hatton)
+  2,3  Micah Jenkins, Confederate (id: mjenkins)
+  3,3  Henry Little, Confederate (id: hlittle)
+  4,3  James M. McIntosh, Confederate (id: mcintosh)
+  1,4  Albert Pike, Confederate (id: apike)
+  2,4  Stand Watie, Confederate (id: watie)
+  3,4  William Y. Slack, Confederate (id: wyslack)
+  4,4  Elkanah Greer, Confederate (id: greer)

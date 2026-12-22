@@ -482,6 +482,17 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'mlovell', 'villepigue', 'arust', 'nbbuford',
     ],
   },
+  // Seven Pines and Pea Ridge
+  {
+    key: 'portraits-20',
+    url: new URL('../assets/portraits/portraits-20.png', import.meta.url).href,
+    who: [
+      'lowe', 'naglee', 'curtis', 'osterhaus',
+      'asboth', 'eacarr', 'vandever', 'pettigrew',
+      'hatton', 'mjenkins', 'hlittle', 'mcintosh',
+      'apike', 'watie', 'wyslack', 'greer',
+    ],
+  },
   // these two are only in the gallery so far
   {
     key: 'portraits-politicians',
