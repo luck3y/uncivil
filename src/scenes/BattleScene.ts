@@ -410,7 +410,7 @@ export class BattleScene extends Phaser.Scene {
       this.crabsDismissed++;
       const n = this.crabsDismissed;
       this.popText(GAME_W / 2 - 160, MAP_Y + 40, n > 1 ? `${n} crabs will go home on their turn.` : 'A crab will go home on its turn.', '#ffd84a');
-    });
+    }, () => !this.state.result && this.crabsCalled + liveCrabs(this.state).length - this.crabsDismissed > 0);
     const stopCrabby = watchCrabby(() => {
       // no more than three at once; when one dies, another can come
       if (liveCrabs(this.state).length + this.crabsCalled >= MAX_CRABS) {

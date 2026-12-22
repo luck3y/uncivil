@@ -211,8 +211,8 @@ prints an extra edition about it, with a crab headline at the expense of the bea
 second page on what really happened, where the battle's generals swear in earnest that there was a
 giant crab and the paper treats them like men who claim to have been carried off by lights in the sky. The crab's picture there is
 Ernst Haeckel's, from 1904 (see `src/assets/papers/CREDITS.md`).
-**Despawn crab**, under it, sends one crab back into the ground each time it is pressed, the newest
-first, or calls off one still on its way; with none left it does nothing. A crab on the field goes on
+**Despawn crab**, under it while there is a crab, sends one crab back into the ground each time it is pressed, the newest
+first, or calls off one still on its way. A crab on the field goes on
 the crabs' own turn, at the end of the side's turn, burrowing slowly instead of acting. A commander remarks on each
 one that leaves, and when the last goes, a general on each side has a word about going back to war. While any crab is up, the eval
 bar shows, even if its rule is off: the crabs, in orange from the top, against everyone else, both armies

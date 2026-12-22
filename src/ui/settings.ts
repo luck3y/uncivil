@@ -83,16 +83,19 @@ export function getCrabby() {
 /** Whether Get crabby has been pressed in this session, on the title screen or in a battle. */
 export const crabSeen = (): boolean => crabCalled;
 
-const despawnWatchers = new Set<() => void>();
+const despawnWatchers = new Map<() => void, () => boolean>();
 
 /** Despawn crab: sends one crab back into the ground, or calls off one on its way. With none, nothing happens. */
 export function despawnCrab() {
-  for (const f of despawnWatchers) f();
+  for (const f of despawnWatchers.keys()) f();
 }
 
-/** Call `f` each time Despawn crab is pressed; returns a function that stops it. */
-export function watchDespawn(f: () => void): () => void {
-  despawnWatchers.add(f);
+/** Whether there is a crab to send back. The options leave Despawn crab out when there isn't. */
+export const canDespawn = (): boolean => [...despawnWatchers.values()].some((any) => any());
+
+/** Call `f` each time Despawn crab is pressed; `any` says whether there is a crab for it. Returns a function that stops it. */
+export function watchDespawn(f: () => void, any: () => boolean): () => void {
+  despawnWatchers.set(f, any);
   return () => despawnWatchers.delete(f);
 }
 

@@ -17,6 +17,7 @@ import {
   getBalanceTest,
   setBalanceTest,
   getCrabby,
+  canDespawn,
   despawnCrab,
   getTypeDialog,
   getUnitStyle,
@@ -382,7 +383,8 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
 
   // the rows top to bottom; '-' starts a new group, with a line above it
   const voices = canSpeak(); // without text-to-speech everyone mumbles, so there is nothing to choose
-  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', 'computer', 'rules', '-', 'balance', 'crabby', 'despawn'];
+  const crabs = canDespawn(); // Despawn crab shows only while there is one
+  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', 'computer', 'rules', '-', 'balance', 'crabby', ...(crabs ? ['despawn'] : [])];
   const at: Record<string, number> = {};
   const lines: number[] = [];
   // rows close enough together that the whole panel, link and all, fits on the screen
@@ -543,13 +545,15 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
       getCrabby();
     }, { fontSize: 13 }),
   );
-  help.info(x + infoX, at.despawn, HELP['Despawn crab'], 'left', infoX + 10);
-  layer.add(
-    makeButton(scene, x + 28, at.despawn - 13, infoX - 28 - 16, 26, 'Despawn crab', () => {
-      close?.();
-      despawnCrab();
-    }, { fontSize: 13 }),
-  );
+  if (crabs) {
+    help.info(x + infoX, at.despawn, HELP['Despawn crab'], 'left', infoX + 10);
+    layer.add(
+      makeButton(scene, x + 28, at.despawn - 13, infoX - 28 - 16, 26, 'Despawn crab', () => {
+        close?.();
+        despawnCrab();
+      }, { fontSize: 13 }),
+    );
+  }
 
   // unit style and the advanced rules each open a panel beside this one; one at a time
   let side: { name: string; layer: Phaser.GameObjects.Container } | null = null;
