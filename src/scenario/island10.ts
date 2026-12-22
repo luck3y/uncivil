@@ -23,7 +23,7 @@
 //
 // Main sources: Wikipedia's "Battle of Island Number Ten" and its two orders of battle.
 //
-// Map legend:  w=river, and Reelfoot Lake  .=fields  f=swamp woods  ==road  W=battery  t=town  o=farm  *=Tiptonville
+// Map legend:  w=river, and Reelfoot Lake  ~=the canal, which no unit can use: the transports that did are in the ferry rule  .=fields  f=swamp woods  ==road  W=battery  t=town  o=farm  *=Tiptonville
 
 import type { AIOrder, GameState, Scenario, Side } from '../engine/types';
 import { ISLAND_10_HISTORY } from './island10History';
@@ -51,7 +51,7 @@ export const ISLAND_10: Scenario = {
     'The tenth island below the mouth of the Ohio is a sandbar with nineteen cannon on it, at the bottom of a bend that every boat must take slowly. ' +
     'General Pope has an army on one side of the river and wants to be on the other. The navy has the boats, and the island is in between.',
   history: ISLAND_10_HISTORY,
-  terrainNames: { water: 'High water', woods: 'Swamp', fort: 'River battery' },
+  terrainNames: { water: 'High water', river: "Bissell's canal", woods: 'Swamp', fort: 'River battery' },
   width: 22,
   height: 15,
   dark: { until: 5, cut: 0.4 },
@@ -63,7 +63,7 @@ export const ISLAND_10: Scenario = {
   map: [
     'ff.tt..f.ff..f.fwwwff.',
     'f.wwwwwww..f..f.wwwf.f',
-    '.wwwwwwwwww..f.fwwwff.',
+    '.wwwwwwwwwww~~~~wwwff.',
     '.wwwwwwwwwww.ff.wwwf.f',
     '.wwwff.fwwwww.f.wwwff.',
     'fwww.f..f.wwww..wwwf.f',
@@ -85,7 +85,7 @@ export const ISLAND_10: Scenario = {
     { text: 'Tiptonville', x: 5.6, y: 13.8, area: [[5, 13, 5, 13]] },
     { text: 'Point Pleasant', x: 1.3, y: 7.6, area: [[0, 7, 0, 7]] },
     { text: 'Reelfoot Lake', aka: ['the lake'], x: 14, y: 13.4, area: [[9, 12, 21, 14, 'w']] },
-    { text: "Bissell's canal", aka: ['the canal'], x: 12.6, y: 2.4, area: [[11, 1, 15, 3]] },
+    { text: "Bissell's canal", aka: ['the canal'], x: 13, y: 1.6, area: [[12, 2, 15, 2, '~']] },
     { text: 'Mississippi River', aka: ['the river'], x: 6, y: 2.4, area: [[1, 1, 8, 3, 'w']] },
     { text: 'to Cairo', x: 17, y: 0.4 },
   ],
