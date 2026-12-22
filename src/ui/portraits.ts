@@ -5,6 +5,7 @@
 // Drawn on a 104 x 132 card centred on (0, 0). The face sits around (0, -10),
 // and `w` below is always half the width of the head.
 
+import { CRAB_FACE } from './crab';
 import * as Phaser from 'phaser';
 import type { Character, Side } from '../engine/types';
 import { SIDE_COLORS } from './theme';
@@ -375,6 +376,8 @@ export function loadPortraits(scene: Phaser.Scene) {
 
 /** The pixel art portrait of a commander, or null without one. */
 function pixelPortrait(scene: Phaser.Scene, id: string): Phaser.GameObjects.Image | null {
+  // the giant crab of Get crabby has a picture of its own, a whole 256x256 image
+  if (id === CRAB_FACE) return scene.textures.exists(CRAB_FACE) ? scene.add.image(0, -2, CRAB_FACE).setScale(96 / 256) : null;
   const sheet = SHEETS.find((s) => s.who.includes(id));
   if (!sheet || !scene.textures.exists(sheet.key)) return null;
   const key = `portrait-${id}`;

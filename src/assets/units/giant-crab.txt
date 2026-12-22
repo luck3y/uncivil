@@ -1,0 +1,11 @@
+Giant crab
+==========
+
+Made with PixelLab, from art/pixellab/giant-crab-prompt.md with the crab's portrait as the reference image; a
+copy of art/pixellab/giant-crab-sheet.png. Four 128x128 poses of the giant crab of "Get crabby", facing right. It
+covers 4x4 tiles on the map.
+
+  1  standing, both pincers raised
+  2  scuttling forward
+  3  attacking, the big pincer snapping forward
+  4  hurt, crouched low

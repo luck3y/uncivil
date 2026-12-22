@@ -65,6 +65,26 @@ export function setBalanceTest(on: boolean) {
   balanceTest = on;
 }
 
+/**
+ * Get crabby, for fun: a giant crab bursts out of the ground in the battle being fought, and in each battle after
+ * while it stays on. Both armies must fight it before they can fight each other again (engine/crab.ts).
+ */
+let crabby = false;
+const crabbyWatchers = new Set<() => void>();
+
+export const getCrabby = (): boolean => crabby;
+
+export function setCrabby(on: boolean) {
+  crabby = on;
+  if (on) for (const f of crabbyWatchers) f();
+}
+
+/** Call `f` each time Get crabby is turned on; returns a function that stops it. */
+export function watchCrabby(f: () => void): () => void {
+  crabbyWatchers.add(f);
+  return () => crabbyWatchers.delete(f);
+}
+
 /** Auto dialog: lines advance by themselves after `dialogSeconds`. */
 export const DIALOG_SECONDS = { min: 3, max: 7 };
 let autoDialog = false;

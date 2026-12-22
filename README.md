@@ -173,6 +173,19 @@ ended, and click it to start the count again. Each battle, play mode, computer
 difficulty and set of rules keeps its own count. Campaigns and the tutorial are not
 affected, and the switch lasts until the page is closed.
 
+**Get crabby** (off, also under **Advanced**) is just for fun. A giant enemy crab bursts out of
+the ground at a random spot, covering 4x4 tiles, and the screen shakes. It has 1,000 health and is
+hostile to everyone. Each time the two sides have both moved, it scuttles up to 3 tiles toward the
+nearest unit, makes a threat, and pinches up to two units beside it for 32 to 49% each. Whatever
+strikes it from next door gets pinched back. While it lives, the armies cannot fire on each other
+and must fight it. Objectives cannot be taken, nobody can win, and the turn limit waits: every turn
+the crab lives is added to it. When it dies, the battle carries on where it stopped, and its losses
+don't count toward breaking either army. A battle the crab came up in doesn't count at all: a
+win earns no medal or campaign credit, and a defeat costs nothing, since a campaign goes on as if the battle
+had not been fought. Turning the switch on during a battle brings the crab at
+once. While it stays on, a crab comes in every battle after, once per battle, the tutorial
+included, where the lesson waits until the crab is dead. Balance tests never get one.
+
 ## Dialog voices
 
 Choose how characters talk with **Dialog voices** in the Options window, or press **V** during a battle:

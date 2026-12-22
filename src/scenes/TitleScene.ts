@@ -8,6 +8,7 @@ import { openSaveMenu, takeRequest } from '../ui/saveMenu';
 import { makeHelp } from '../ui/help';
 import { lettering, GAME_H, GAME_W, SIDE_COLORS } from '../ui/theme';
 import { loadEffects } from '../ui/effects';
+import { loadCrab } from '../ui/crab';
 import { loadSoldiers } from '../ui/figures';
 import { loadPortraits } from '../ui/portraits';
 import { loadMedals } from '../ui/medal';
@@ -29,6 +30,7 @@ export class TitleScene extends Phaser.Scene {
     loadMapTiles(this);
     loadSoldiers(this);
     loadEffects(this);
+    loadCrab(this);
     loadMoments(this);
     loadMedals(this);
     loadPortraits(this);

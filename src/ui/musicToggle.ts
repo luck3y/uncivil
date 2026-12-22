@@ -15,7 +15,9 @@ import {
   getSkipDialog,
   getSkipNotes,
   getBalanceTest,
+  getCrabby,
   setBalanceTest,
+  setCrabby,
   getTypeDialog,
   getUnitStyle,
   getVolume,
@@ -162,6 +164,7 @@ const HELP: Record<string, string> = {
   'Historical mode': 'Click one of your units to see a gold line to where it really went next, with a note on what it was doing.',
   'Skip historical notes': 'In historical mode, keeps the gold lines but leaves out the notes that explain them.',
   Computer: 'How well the computer plays against you.',
+  'Get crabby': 'For fun. A giant enemy crab bursts out of the ground somewhere on the map, hostile to everyone. Until it is dead the two armies cannot fight each other and must fight it, objectives cannot be taken, and the turn limit waits; then the battle goes on where it stopped. A battle the crab came up in does not count: no medal or campaign credit for a win, and no harm done by a defeat. Turning it on in a battle brings the crab at once; while it stays on, it comes in each battle after.',
   'Balance test': 'For testing how even a battle is. Battles run with no dialog, music or screen shake, the computer moves as fast as it can, and each battle starts again as soon as it ends. A count of the results shows at the top left. Not for campaigns or the tutorial. Takes effect in the next battle, and lasts until the page is closed.',
   'Advanced rules': 'Optional extra rules, Annihilation, and rules for campaigns only. Choose which ones a new battle or campaign uses. A battle or campaign keeps the ones it began with.',
 };
@@ -378,7 +381,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
 
   // the rows top to bottom; '-' starts a new group, with a line above it
   const voices = canSpeak(); // without text-to-speech everyone mumbles, so there is nothing to choose
-  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', 'computer', 'rules', '-', 'balance'];
+  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', 'computer', 'rules', '-', 'balance', 'crabby'];
   const at: Record<string, number> = {};
   const lines: number[] = [];
   let cy = y + 46;
@@ -526,6 +529,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   addSwitch(at.historical, 'Historical mode', getHistorical, setHistorical);
   addSwitch(at.notes, 'Skip historical notes', getSkipNotes, setSkipNotes);
   addSwitch(at.balance, 'Balance test', getBalanceTest, setBalanceTest);
+  addSwitch(at.crabby, 'Get crabby', getCrabby, setCrabby);
 
   // unit style and the advanced rules each open a panel beside this one; one at a time
   let side: { name: string; layer: Phaser.GameObjects.Container } | null = null;

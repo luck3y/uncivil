@@ -1,6 +1,7 @@
 import { ATTACK_BONUS, careerFactor, DEFEND_BONUS, hasBonus, moveOf } from './bonus';
 import { veteranFactor } from './veterans';
 import { noLosses, recordLoss } from './casualties';
+import { crabAlive, crabOn } from './crab';
 import { difficultyFactor } from './difficulty';
 import { BASE_DAMAGE, CAPTURE_POINTS, DAMAGE_SCALE, MAP_LEGEND, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from './data';
 import {
@@ -284,7 +285,7 @@ function fullReach(state: GameState, unit: Unit): Map<string, ReachNode> {
     if (cur !== start && zone.has(key(cur.x, cur.y))) continue; // stopped by the enemy
     for (const n of neighbors(state, cur.x, cur.y)) {
       const c = TERRAIN[terrainAt(state, n.x, n.y)].cost[unit.type];
-      if (!isFinite(c)) continue;
+      if (!isFinite(c) || crabOn(state, n.x, n.y)) continue;
       const occupant = unitAt(state, n.x, n.y);
       if (occupant && occupant.side !== unit.side) continue;
       const nc = cur.cost + c;
@@ -320,7 +321,8 @@ export function canFireFrom(unit: Unit, from: Point): boolean {
 }
 
 export function targetsFrom(state: GameState, unit: Unit, from: Point): Unit[] {
-  if (!canFireFrom(unit, from)) return [];
+  // while the giant crab lives, the armies fight it and not each other
+  if (!canFireFrom(unit, from) || crabAlive(state)) return [];
   const { min, max } = attackRange(state, unit, from);
   return state.units.filter((t) => {
     if (t.side === unit.side) return false;
@@ -465,7 +467,7 @@ export function attack(state: GameState, attacker: Unit, defender: Unit): Attack
 }
 
 export function canCapture(state: GameState, unit: Unit): boolean {
-  if (!UNIT_STATS[unit.type].canCapture) return false;
+  if (!UNIT_STATS[unit.type].canCapture || crabAlive(state)) return false;
   const obj = objectiveAt(state, unit.x, unit.y);
   return !!obj && obj.owner !== unit.side && obj.capturedBy === unit.side;
 }
@@ -512,7 +514,7 @@ function freeTileNear(state: GameState, x: number, y: number, type: Unit['type']
         const ny = y + dy;
         if (!inBounds(state, nx, ny)) continue;
         if (!isFinite(TERRAIN[terrainAt(state, nx, ny)].cost[type])) continue;
-        if (unitAt(state, nx, ny)) continue;
+        if (unitAt(state, nx, ny) || crabOn(state, nx, ny)) continue;
         return { x: nx, y: ny };
       }
     }
@@ -531,7 +533,9 @@ export function endTurn(state: GameState): TurnStartInfo {
   const sc = state.scenario;
   const next = otherSide(state.active);
   if (next === sc.firstSide) {
-    if (state.turn >= sc.turnLimit) {
+    // the turns the giant crab held the battle up do not count
+    if (crabAlive(state)) state.crabTurns = (state.crabTurns ?? 0) + 1;
+    else if (state.turn >= sc.turnLimit + (state.crabTurns ?? 0)) {
       state.result = {
         winner: sc.turnLimitWinner,
         reason: 'turnLimit',
@@ -698,6 +702,7 @@ export function checkVictory(state: GameState): void {
   if (state.result) return;
   const sc = state.scenario;
   if (sc.tutorial) return; // the lesson ends when its last step is done
+  if (crabAlive(state)) return; // the war waits while the giant crab lives
   for (const o of state.objectives) {
     if (o.owner === o.capturedBy && o.owner !== sc.objectives.find((q) => q.id === o.id)?.owner) {
       state.result = { winner: o.owner, reason: 'objective', detail: `${o.name} has fallen.` };

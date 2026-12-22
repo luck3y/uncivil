@@ -1,10 +1,13 @@
 import * as Phaser from 'phaser';
-import { performAction, type UnitAction } from '../engine/actions';
+import { CRAB, performAction, type UnitAction } from '../engine/actions';
+import { canHitCrab, crabAlive, crabDistance, crabMiddle, crabTiles, crabTurn, spawnCrab, CRAB_SIZE, type Crab, type CrabHit } from '../engine/crab';
+import { CRAB_DYING, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
 import { nextAIAction } from '../engine/ai';
 import { historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
 import { TERRAIN, UNIT_STATS } from '../engine/data';
 import {
   attackRange,
+  canFireFrom,
   CAMPAIGN_RULES,
   canCapture,
   canRout,
@@ -61,7 +64,7 @@ import { getTally, recordTest, resetTally, tallyDetail, tallyLine } from '../ui/
 import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeGhostUnit, makeUnitCounter, tileX, tileY } from '../ui/draw';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
-import { getBalanceTest, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
+import { getBalanceTest, getCrabby, watchCrabby, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
 import { bonusFor, BONUS_EFFECT, commanderOf, moveOf, PROMOTION_BONUS } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag } from '../ui/corps';
@@ -97,7 +100,7 @@ export interface SavedBattle {
   annihilation: boolean;
   /** A list of rules, or true for "zones of control and flanking" in older saves. */
   advanced?: AdvancedRule[] | boolean;
-  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log'> & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses'] };
+  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crab' | 'crabbed' | 'crabTurns'> & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses'] };
   notesSeen: string[];
 }
 
@@ -356,8 +359,14 @@ export class BattleScene extends Phaser.Scene {
     this.quieten(this.testing);
     // the browser's voices may load after the battle starts
     const stopVoices = onVoicesChanged(() => this.voiceLabel?.setText(this.voiceLabelText()));
+    // Get crabby turned on during the player's turn brings the crab at once; otherwise at the next turn
+    this.crabView = null;
+    const stopCrabby = watchCrabby(() => {
+      if (['idle', 'selected', 'menu', 'targeting', 'endWarning'].includes(this.mode)) void this.summonCrab();
+    });
     this.events.once(SHUTDOWN, () => {
       stopVoices();
+      stopCrabby();
       sfx.hush();
       this.quieten(false);
       this.pace(false);
@@ -437,7 +446,7 @@ export class BattleScene extends Phaser.Scene {
         campaign: this.campaign,
         annihilation: this.annihilation,
         advanced: this.advanced,
-        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, firedEvents: [...s.firedEvents], escaped: [...s.escaped], losses: structuredClone(s.losses) },
+        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crab: s.crab ? { ...s.crab } : null, crabbed: s.crabbed, crabTurns: s.crabTurns, firedEvents: [...s.firedEvents], escaped: [...s.escaped], losses: structuredClone(s.losses) },
         notesSeen: [...this.notesSeen],
       }),
     );
@@ -455,6 +464,9 @@ export class BattleScene extends Phaser.Scene {
       rngState: s.rngState,
       nextUnitSerial: s.nextUnitSerial,
       log: [...s.log, 'Battle loaded from a save file.'],
+      crab: s.crab ? { ...s.crab } : null,
+      crabbed: s.crabbed,
+      crabTurns: s.crabTurns,
       firedEvents: new Set(s.firedEvents),
       escaped: [...(s.escaped ?? [])],
       // saves from before casualties were counted start from none
@@ -493,6 +505,7 @@ export class BattleScene extends Phaser.Scene {
     }
     await this.playEvents(events);
     if (this.state.result) return this.gameOver();
+    await this.summonCrab();
     if (this.controllers[this.state.active] === 'ai') {
       await this.runAI();
     } else {
@@ -506,6 +519,7 @@ export class BattleScene extends Phaser.Scene {
   // --- tutorial ---
 
   private get lesson(): TutorialStep | null {
+    if (crabAlive(this.state)) return null; // the lesson waits for the crab
     return this.state.scenario.tutorial?.steps[this.step] ?? null;
   }
 
@@ -534,6 +548,15 @@ export class BattleScene extends Phaser.Scene {
     const steps = this.state.scenario.tutorial?.steps;
     while (this.lesson && this.lessonMoot()) this.step++; // e.g. its unit was lost in the enemy's turn
     if (!steps || !this.lesson) return;
+    const hint = this.hintPanel();
+    hint.setText('');
+    this.lessonG!.clear();
+    await this.playDialog(this.lesson.lines);
+    hint.setText(`Step ${this.step + 1} of ${steps.length}\n${this.lesson.hint}`);
+  }
+
+  /** The tutorial's instructions box in the side panel, made the first time it is needed. */
+  private hintPanel(): Phaser.GameObjects.Text {
     if (!this.hintText) {
       const x = PANEL_X + 6;
       const y = MAP_Y + 436;
@@ -543,10 +566,7 @@ export class BattleScene extends Phaser.Scene {
       this.lessonG = this.add.graphics().setDepth(20);
       this.tweens.add({ targets: this.lessonG, alpha: 0.35, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
     }
-    this.hintText.setText('');
-    this.lessonG!.clear();
-    await this.playDialog(this.lesson.lines);
-    this.hintText.setText(`Step ${this.step + 1} of ${steps.length}\n${this.lesson.hint}`);
+    return this.hintText;
   }
 
   /** Go on to the next step, or finish the lesson after the last one. */
@@ -621,7 +641,7 @@ export class BattleScene extends Phaser.Scene {
         u.side === this.state.active &&
         !u.acted &&
         !u.march && // marches on by itself
-        (reachableTiles(this.state, u).size > 1 || targetsFrom(this.state, u, u).length > 0 || canCapture(this.state, u)),
+        (reachableTiles(this.state, u).size > 1 || targetsFrom(this.state, u, u).length > 0 || canCapture(this.state, u) || canHitCrab(this.state, u, u, attackRange(this.state, u, u), canFireFrom(u, u))),
     );
   }
 
@@ -680,6 +700,7 @@ export class BattleScene extends Phaser.Scene {
     }
     await this.runMarches();
     if (this.state.result) return this.gameOver();
+    if (crabAlive(this.state)) await this.crabActs();
     const info = endTurn(this.state);
     this.rebuildUnits();
     this.refreshPanel();
@@ -693,7 +714,7 @@ export class BattleScene extends Phaser.Scene {
     const scripted = new Set<string>();
     for (;;) {
       if (this.state.result) return this.gameOver();
-      const action = this.state.scenario.tutorial
+      const action = this.state.scenario.tutorial && !crabAlive(this.state)
         ? this.nextScriptedAction(scripted)
         : this.replaying()
           ? nextHistoricalAction(this.state)
@@ -759,7 +780,9 @@ export class BattleScene extends Phaser.Scene {
     // strengths before the exchange: both sides fire at full voice
     const shooter = { type: unit.type, power: unit.hp / 100 };
     const defender = target ? { type: target.type, power: target.hp / 100 } : shooter;
+    const crabBefore = action.targetId === CRAB && this.state.crab ? { ...this.state.crab } : null;
     const outcome = performAction(this.state, action);
+    if (outcome.crab && crabBefore) await this.animateCrabHit(attacker, crabBefore, outcome.crab, shooter.type);
     if (outcome.attack && targetPos) {
       await this.animateAttack(attacker, targetPos, outcome.attack.damage, outcome.attack.counter, shooter, defender);
       if (outcome.attack.defenderDestroyed || outcome.attack.attackerDestroyed) sfx.play((s, t) => s.destroyed(t));
@@ -788,13 +811,15 @@ export class BattleScene extends Phaser.Scene {
     if (this.testing) return this.nextTest(record);
     const before = this.campaign && getCampaign();
     const unfinished = before && !!nextBattle(before);
-    if (this.campaign) recordBattle(this.battleId, record, this.state);
+    // a battle the giant crab came up in counts for nothing: no medal for a win, and nothing lost by a defeat
+    const crabbed = !!this.state.crabbed;
+    if (this.campaign && !crabbed) recordBattle(this.battleId, record, this.state);
     await this.wait(900); // let the capture call or last volley finish
     const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
     const lost = human.length === 1 && human[0] !== res.winner;
     // a medal is for beating the computer, not for two players or for watching
     // and for the real battles only, not random ones
-    const award = human.length === 1 && !lost && !isRandomBattle(this.battleId) ? awardMedal(this.battleId, res.winner, record, this.annihilation) : null;
+    const award = human.length === 1 && !lost && !crabbed && !isRandomBattle(this.battleId) ? awardMedal(this.battleId, res.winner, record, this.annihilation) : null;
     sfx.play((s, t) => (lost ? s.defeat(t) : s.victory(t)));
     await this.playStory(this.state.scenario.outro[res.winner]);
     await showPapers(this, frontPages(this.state.scenario, record, 'Continue'), undefined, () => showSummary(this, this.state));
@@ -818,7 +843,8 @@ export class BattleScene extends Phaser.Scene {
     const bottom = y + 36 + SCENE_H * 2 + 4;
     if (award) this.showAward(layer, award, res.winner, rx, y + 124, rw);
     layer.add(plaque(this, GAME_W / 2, y, headline, res.winner === 'union' ? 'blue' : 'red', { size: 36, centred: true }));
-    const sub = res.reason === 'lesson' ? res.detail : `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${res.detail}`;
+    let sub = res.reason === 'lesson' ? res.detail : `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${res.detail}`;
+    if (crabbed) sub += `\n\nThe giant crab came up in this battle, so it does not count: no medal for a win, and no harm done by a defeat.${this.campaign ? ' The campaign goes on as if it had not been fought.' : ''}`;
     layer.add(this.add.text(rx, y + 40, sub, { ...lettering(award ? 18 : 22), color: INK, lineSpacing: 3 }).setWordWrapWidth(rw));
     const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, annihilation: this.annihilation, advanced: this.advanced };
     const half = (rw - 12) / 2;
@@ -1094,6 +1120,13 @@ export class BattleScene extends Phaser.Scene {
         help: 'Choose an enemy in range to fire on. It fires back at the same moment, unless you fire with artillery.',
       });
     }
+    if (canHitCrab(this.state, probe, d, attackRange(this.state, probe, d), canFireFrom(probe, d))) {
+      items.push({
+        label: 'Strike crab',
+        fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'attack', targetId: CRAB }),
+        help: 'Strike the giant crab. If you stand next to it, it snaps back.',
+      });
+    }
     if (canCapture(this.state, probe)) {
       items.push({
         label: 'Capture',
@@ -1173,9 +1206,10 @@ export class BattleScene extends Phaser.Scene {
     this.reach = null;
     this.dest = null;
     this.overlay.clear();
+    const lesson = !!this.lesson; // not a strike that killed the crab, which brings the lesson back where it was
     void this.execute(action, false).then(async () => {
       if (this.state.result) return;
-      if (this.lesson) await this.nextLesson();
+      if (lesson && this.lesson) await this.nextLesson();
       if (this.state.result) return;
       this.mode = 'idle';
       this.drawOverlay();
@@ -1352,6 +1386,7 @@ export class BattleScene extends Phaser.Scene {
       this.lastSeen.set(u.id, { x: u.x, y: u.y });
     }
     this.drawArrivals();
+    this.drawCrab();
     this.flags.clear();
     for (const o of this.state.objectives) {
       drawObjectiveFlag(this.flags, o.x, o.y, o.owner, o.capturePoints / 20);
@@ -1620,7 +1655,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private turnLabel(): string {
-    const limit = this.state.scenario.turnLimit;
+    const limit = this.state.scenario.turnLimit + (this.state.crabTurns ?? 0); // the turns the crab held things up do not count
     return `Turn ${this.state.turn}` + (isFinite(limit) ? ` of ${limit}` : '');
   }
 
@@ -1795,6 +1830,7 @@ export class BattleScene extends Phaser.Scene {
       this.objText.setText(`Objective, at night after turn ${sc.turnLimit}\n★ ${sc.contest.name}: ${h ? `${SIDE_COLORS[h].name} hold it` : 'nobody holds it'}\n★ Whoever holds it at night wins`);
     } else if (!sc.objectives.length && !sc.tutorial) this.objText.setText(`Objective, until night after turn ${sc.turnLimit}\n★ Break the enemy army`);
     else this.objText.setText(heading);
+    if (crabAlive(this.state)) this.objText.setText(`A giant crab! (${this.state.crab!.hp} of 1000)\n★ Both armies must fight it\n★ Objectives and the turn limit wait until it is dead`);
     this.objRows.forEach((row, i) => {
       const o = this.state.objectives[i];
       const status = o.owner === o.capturedBy ? 'TAKEN' : o.capturePoints < 20 ? `capture ${o.capturePoints}/20` : 'held';
@@ -2035,6 +2071,8 @@ export class BattleScene extends Phaser.Scene {
     }
     // keep the end of a note's route in view too
     const spots: Point[] = this.note ? [...own, this.note.move.step] : [...about.speaker, ...about.listener, ...about.places, ...about.places, ...about.markers.map((m) => m.spot)];
+    // the crab's lines must not cover the crab
+    if (!this.note && line.speaker === CRAB_SPEAKER && crabAlive(this.state)) spots.push(...crabTiles(this.state.crab!), ...crabTiles(this.state.crab!));
     // a line about the reinforcement arrows must not cover them
     if (!this.note && /\barrows?\b/i.test(line.text)) for (const a of this.arrivals) spots.push(a.tile, a.tile, a.tile);
     // nor the enemy unit a tutorial step asks the player to click, and the ground it could reach
@@ -2069,7 +2107,7 @@ export class BattleScene extends Phaser.Scene {
       pointer = this.drawPointer(near, up ? y : y + h, up ? -1 : 1);
     }
     this.dialogLayer.add(plate);
-    const newspaper = ch.side === 'neutral' ? makeNewspaper(this, this.state.scenario.id, this.state.turn, x + 86, y + h / 2) : null;
+    const newspaper = ch.side === 'neutral' && !ch.face ? makeNewspaper(this, this.state.scenario.id, this.state.turn, x + 86, y + h / 2) : null;
     this.dialogLayer.add(newspaper ?? makePortrait(this, ch, x + 87, y + h / 2, 132));
     if (ch.title) this.dialogLayer.add(this.add.text(x + 152, y + 28, ch.title, { ...lettering(13), color: '#6b5d42' }));
     const body = this.add
@@ -2130,6 +2168,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private characterOf(speaker: string): Character {
+    if (speaker === CRAB_SPEAKER) return { id: CRAB_SPEAKER, name: 'The Giant Enemy Crab', title: 'Hostile to all  ·  Risen from the deep', side: 'neutral', face: CRAB_FACE };
     return this.state.scenario.characters.find((c) => c.id === speaker) ?? { id: speaker, name: speaker, title: '', side: 'neutral' };
   }
 
@@ -2161,6 +2200,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Each character keeps one voice; irrational steps keep neighbours in the cast apart. */
   private voiceOf(speaker: string): Voice {
+    if (speaker === CRAB_SPEAKER) return { pitch: 52, size: 1.3, speed: 0.75, rough: 0.95, seed: 7 }; // a slow, grinding growl
     const cast = this.state.scenario.characters;
     const i = cast.findIndex((c) => c.id === speaker);
     if (i < 0 || cast[i].side === 'neutral') return { pitch: 84, size: 0.88, speed: 0.85, rough: 0.15, seed: 0 }; // deep, unhurried narrator
@@ -2282,6 +2322,151 @@ export class BattleScene extends Phaser.Scene {
   // ---------------------------------------------------------------------------
   // Promise helpers
   // ---------------------------------------------------------------------------
+
+  // ---------------------------------------------------------------------------
+  // The giant crab ("Get crabby", engine/crab.ts)
+  // ---------------------------------------------------------------------------
+
+  private crabView: Phaser.GameObjects.Container | null = null;
+  private crabImage: Phaser.GameObjects.Image | null = null;
+  private crabBar: Phaser.GameObjects.Graphics | null = null;
+
+  /** The crab where it stands, facing the nearest unit, with its strength above it. */
+  private drawCrab() {
+    const c = this.state.crab;
+    if (!c || c.hp <= 0) {
+      this.crabView?.destroy();
+      this.crabView = null;
+      return;
+    }
+    const w = CRAB_SIZE * TILE;
+    if (!this.crabView) {
+      this.crabImage = this.add.image(0, 0, CRAB_KEY, CRAB_POSE.stand).setOrigin(0.5, 1).setScale(w / CRAB_FRAME);
+      this.crabBar = this.add.graphics();
+      this.crabView = this.add.container(0, 0, [this.crabImage, this.crabBar]).setDepth(5);
+    }
+    this.crabView.setPosition(tileX(c.x) + w / 2, tileY(c.y) + w);
+    const mid = crabMiddle(c);
+    const near = this.state.units.reduce<Unit | null>((a, u) => (!a || crabDistance(c, u) < crabDistance(c, a) ? u : a), null);
+    this.crabImage!.setFlipX(!!near && near.x < mid.x).setFrame(this.crabRest());
+    const bw = w - 40;
+    const g = this.crabBar!.clear();
+    g.fillStyle(0x1a1a1a, 0.85).fillRect(-bw / 2 - 2, -w - 2, bw + 4, 10);
+    g.fillStyle(0xd0462a, 1).fillRect(-bw / 2, -w, bw * (c.hp / 1000), 6);
+  }
+
+  /** How it stands when it is not moving or striking: crouched once it is badly hurt. */
+  private crabRest(): number {
+    return (this.state.crab?.hp ?? 0) < 250 ? CRAB_POSE.hurt : CRAB_POSE.stand;
+  }
+
+  private crabPose(pose: number, ms: number) {
+    const img = this.crabImage;
+    if (!img) return;
+    img.setFrame(pose);
+    this.time.delayedCall(ms, () => {
+      if (this.crabImage === img && img.active) img.setFrame(this.crabRest());
+    });
+  }
+
+  /** If Get crabby is on and no crab has come up in this battle yet, it bursts out of the ground now. */
+  private async summonCrab() {
+    if (!getCrabby() || this.state.crabbed || this.state.result || this.testing || this.mode === 'over') return;
+    const was = this.mode;
+    this.clearSelection();
+    this.mode = 'busy';
+    spawnCrab(this.state);
+    this.rebuildUnits();
+    const v = this.crabView!;
+    const y = v.y;
+    v.setY(y + 70).setAlpha(0);
+    sfx.play((s, t) => s.explosion(t));
+    this.cameras.main.shake(1400, 0.02);
+    for (const t of crabTiles(this.state.crab!)) playEffect(this, 'dirt', centerX(t.x), centerY(t.y));
+    await this.tween({ targets: v, y, alpha: 1, duration: 1000, ease: 'Back.Out' });
+    sfx.play((s, t) => s.explosion(t));
+    const mid = crabMiddle(this.state.crab!);
+    this.popText(centerX(mid.x) - 90, centerY(mid.y) - 100, 'A GIANT CRAB!', '#ff6b5a');
+    if (this.state.scenario.tutorial) this.hintPanel().setText('A giant crab! The lesson waits until it is dead: strike it with every unit.');
+    this.refreshPanel();
+    await this.crabSays(CRAB_RISING);
+    this.mode = was === 'busy' ? 'busy' : 'idle';
+    this.drawOverlay();
+  }
+
+  /** A unit's strike at the crab, and the crab snapping back. */
+  private async animateCrabHit(from: Point, c: Crab, hit: CrabHit, type: UnitType) {
+    const spot = crabTiles(c).reduce((a, b) => (manhattan(b, from) < manhattan(a, from) ? b : a));
+    this.showFire(type, from, spot);
+    sfx.play((s, t) => (UNIT_STATS[type].guns ? s.cannon(t, 0.2) : s.strike(t, type, 1)));
+    await this.wait(150);
+    this.crabPose(CRAB_POSE.hurt, 350);
+    this.popText(centerX(spot.x), centerY(spot.y) - 12, `-${hit.damage}`, '#ff6b5a');
+    this.cameras.main.shake(120, 0.004);
+    await this.wait(300);
+    if (hit.counter) {
+      this.crabPose(CRAB_POSE.strike, 400);
+      sfx.play((s, t) => s.strike(t, 'cavalry', 1));
+      this.popText(centerX(from.x), centerY(from.y) - 12, `-${hit.counter}%`, '#ff6b5a');
+      await this.wait(300);
+    }
+    if (hit.attackerDestroyed) playEffect(this, 'wreck', centerX(from.x), centerY(from.y));
+    if (hit.killed) await this.crabDies(c);
+  }
+
+  private async crabDies(c: Crab) {
+    const v = this.crabView;
+    sfx.play((s, t) => s.explosion(t));
+    sfx.play((s, t) => s.destroyed(t));
+    this.cameras.main.shake(900, 0.015);
+    for (const t of crabTiles(c)) playEffect(this, 'explosion', centerX(t.x), centerY(t.y));
+    if (v) {
+      this.crabImage?.setFrame(CRAB_POSE.hurt);
+      await this.tween({ targets: v, alpha: 0, y: v.y + 30, duration: 900 });
+    }
+    await this.crabSays(CRAB_DYING);
+    this.drawCrab();
+    const mid = crabMiddle(c);
+    this.popText(centerX(mid.x) - 150, centerY(mid.y) - 60, 'The crab is dead! The war goes on.', '#ffd84a');
+    this.refreshPanel();
+    this.drawOverlay();
+    if (this.state.scenario.tutorial && this.controllers[this.state.active] === 'human') {
+      // the lesson takes up again, with the player's units fresh so that its step can still be done
+      for (const u of this.state.units) if (u.side === this.state.active) Object.assign(u, { acted: false, moved: false });
+      this.rebuildUnits();
+      await this.showLesson();
+    } else if (this.state.scenario.tutorial) this.hintText?.setText('Watch what the enemy does.');
+  }
+
+  /** A line from the crab, in a speech box with its portrait; skipped like other story dialog. */
+  private async crabSays(text: string) {
+    await this.playStory([{ speaker: CRAB_SPEAKER, text, to: '' }]);
+  }
+
+  /** The crab's own move, between the two armies' turns: it scuttles at the nearest unit and strikes those beside it. */
+  private async crabActs() {
+    await this.crabSays(CRAB_LINES[Math.floor(Math.random() * CRAB_LINES.length)]);
+    const was = new Map(this.state.units.map((u) => [u.id, { x: u.x, y: u.y }]));
+    const turn = crabTurn(this.state);
+    const v = this.crabView;
+    const w = CRAB_SIZE * TILE;
+    if (v && this.crabImage && turn.path.length) {
+      this.crabImage.setFrame(CRAB_POSE.scuttle);
+      for (const p of turn.path) await this.tween({ targets: v, x: tileX(p.x) + w / 2, y: tileY(p.y) + w, duration: 180 });
+      this.crabImage.setFrame(this.crabRest());
+    }
+    for (const s of turn.strikes) {
+      const at = was.get(s.unitId)!;
+      this.crabPose(CRAB_POSE.strike, 450);
+      sfx.play((so, t) => so.strike(t, 'cavalry', 1));
+      this.cameras.main.shake(200, 0.008);
+      this.popText(centerX(at.x), centerY(at.y) - 12, `-${s.damage}%`, '#ff6b5a');
+      if (s.destroyed) playEffect(this, 'wreck', centerX(at.x), centerY(at.y));
+      await this.wait(450);
+    }
+    this.rebuildUnits();
+    this.refreshPanel();
+  }
 
   private wait(ms: number): Promise<void> {
     return new Promise((r) => this.time.delayedCall(ms, () => r()));

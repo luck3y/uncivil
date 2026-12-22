@@ -2,13 +2,15 @@
 // player UI, the AI and the headless simulator alike, so scripted events fire
 // the same way everywhere.
 
-import { attack, capture, escape, fireEvents, getUnit, leavesMap, moveUnit, wait } from './rules';
+import { crabAlive, strikeCrab, type CrabHit } from './crab';
+import { attack, capture, checkVictory, escape, fireEvents, getUnit, leavesMap, moveUnit, wait } from './rules';
 import type { ActionContext, AttackResult, GameState, Point, ScenarioEvent } from './types';
 
 export interface UnitAction {
   unitId: string;
   to: Point;
   then: 'attack' | 'capture' | 'wait';
+  /** A unit's id, or CRAB for the giant crab. */
   targetId?: string;
   /** Capture in one go, when replaying history. */
   outright?: boolean;
@@ -17,11 +19,16 @@ export interface UnitAction {
 export interface ActionOutcome {
   ok: boolean;
   attack?: AttackResult;
+  /** A strike at the giant crab. */
+  crab?: CrabHit;
   captured?: boolean;
   /** The unit left the map by the way off. */
   escaped?: boolean;
   events: ScenarioEvent[];
 }
+
+/** The target id that means the giant crab. */
+export const CRAB = 'crab';
 
 export function performAction(state: GameState, action: UnitAction): ActionOutcome {
   const unit = getUnit(state, action.unitId);
@@ -37,7 +44,12 @@ export function performAction(state: GameState, action: UnitAction): ActionOutco
   let ctx: ActionContext = { kind: 'wait', unit };
   const outcome: ActionOutcome = { ok: true, events };
 
-  if (action.then === 'attack' && action.targetId) {
+  if (action.then === 'attack' && action.targetId === CRAB) {
+    if (crabAlive(state)) {
+      outcome.crab = strikeCrab(state, unit);
+      if (outcome.crab.killed) checkVictory(state); // the war takes up where it left off
+    } else wait(state, unit);
+  } else if (action.then === 'attack' && action.targetId) {
     const target = getUnit(state, action.targetId);
     if (target) {
       const res = attack(state, unit, target);
