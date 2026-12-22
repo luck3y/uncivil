@@ -1,6 +1,6 @@
 """Cut a set of poses for each kind of unit out of the PixelLab soldier sheets.
 
-Run from the project folder: python art/pixellab/build_soldiers.py
+Run from the project folder: python art/pixellab/build_soldiers.py [kinds...], e.g. union-engineer to cut only those.
 Needs Pillow and NumPy. Writes src/assets/units/<side>-<type>-poses.png, a row of 32x32 figures. Union figures face
 left and Confederate ones right, toward each other. The first pose of each row is the one the game used before;
 where src/assets/units/<side>-<type>.png exists, the first pose is written there too, for the gallery.
@@ -29,6 +29,8 @@ POSES = {
     'confederate-sharpshooter': ('right', [(1, 1), (4, 1), (1, 3), (5, 3), (1, 2), (6, 1), (2, 4), (6, 3), (1, 5), (5, 5)]),
     'union-civilian': ('right', [(1, 1), (3, 1), (5, 1), (6, 1), (1, 2), (2, 2), (5, 2), (7, 2), (1, 3), (5, 3), (1, 5), (4, 5), (6, 5), (3, 6)]),
     'confederate-civilian': ('right', [(2, 1), (4, 1), (7, 1), (8, 1), (3, 2), (6, 2), (8, 2), (3, 3), (1, 4), (5, 4), (2, 5), (8, 5), (5, 6), (7, 6)]),
+    'union-engineer': ('right', [(5, 8), (4, 1), (2, 2), (1, 3), (3, 3), (6, 3), (2, 4), (4, 4), (6, 4), (1, 6), (4, 6), (1, 7), (2, 7), (2, 8)]),
+    'confederate-engineer': ('right', [(3, 8), (2, 1), (4, 2), (1, 3), (3, 3), (5, 4), (6, 3), (2, 4), (4, 4), (8, 4), (1, 6), (3, 6), (1, 7), (2, 7), (4, 8), (6, 8)]),
     'union-wagon': ('right', [(2, 3), (6, 3), (8, 3), (2, 4), (4, 4), (6, 4), (8, 4)]),
     'confederate-wagon': ('right', [(2, 3), (6, 3), (8, 3), (2, 4), (4, 4), (6, 4), (8, 4)]),
 }
@@ -50,7 +52,7 @@ PAIRED = {'confederate-artillery'}
 # Only gray: horses, wood and bronze share butternut's browns.
 LIGHTEN = {'confederate-cavalry': 0.6, 'confederate-artillery': 0.5}
 # figures that stand on the cell's bottom edge, lifted to stand where the others do
-FEET_AT = {'sharpshooter': 30, 'civilian': 30, 'wagon': 30, 'confederate-infantry': 30}
+FEET_AT = {'sharpshooter': 30, 'civilian': 30, 'wagon': 30, 'engineer': 30, 'confederate-infantry': 30}
 
 
 def paired(sheet, col, row):
@@ -100,7 +102,10 @@ def clean(figure):
 
 
 if __name__ == '__main__':
+    only = sys.argv[1:]
     for name, (facing, cells) in POSES.items():
+        if only and name not in only:
+            continue
         side, kind = name.split('-')
         sheet = Image.open(LIGHT.get(name) or SHARED.get(kind, f'art/pixellab/{side}-{kind}-sheet.png')).convert('RGBA')
         wanted = 'left' if side == 'union' else 'right'

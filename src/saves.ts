@@ -2,7 +2,7 @@
 // Volumes, music, sounds and gameplay options are left alone throughout.
 
 import type * as Phaser from 'phaser';
-import { UNIT_STATS } from './engine/data';
+import { TERRAIN, UNIT_STATS } from './engine/data';
 import { ruleList } from './engine/rules';
 import type { Side } from './engine/types';
 import { getCampaign, replaceCampaign, savedCampaign } from './campaign';
@@ -77,12 +77,16 @@ function battleOk(b: unknown): b is SavedBattle {
     isObj(u) && typeof u.id === 'string' && isSide(u.side) && typeof u.type === 'string' && u.type in UNIT_STATS &&
     typeof u.name === 'string' && typeof u.leader === 'string' && isInt(u.x) && isInt(u.y) && u.x >= 0 && u.y >= 0 && u.x < sc.width && u.y < sc.height &&
     isInt(u.hp) && u.hp > 0 && u.hp <= 100 && typeof u.moved === 'boolean' && typeof u.acted === 'boolean' && isObj(u.order) && isObj(u.home);
+  const workOk = (w: unknown) =>
+    isObj(w) && isInt(w.x) && isInt(w.y) && w.x >= 0 && w.y >= 0 && w.x < sc.width && w.y < sc.height &&
+    typeof w.terrain === 'string' && w.terrain in TERRAIN && typeof w.was === 'string' && w.was in TERRAIN;
   const objOk = (o: unknown, i: number) => isObj(o) && o.id === sc.objectives[i].id && isSide(o.owner) && isSide(o.capturedBy) && isInt(o.capturePoints);
   return (
     Array.isArray(s.units) && s.units.every(unitOk) &&
     Array.isArray(s.objectives) && s.objectives.length === sc.objectives.length && s.objectives.every(objOk) &&
     isInt(s.turn) && s.turn >= 1 && isSide(s.active) && isObj(s.fielded) && typeof s.fielded.union === 'number' && typeof s.fielded.confederate === 'number' &&
-    typeof s.rngState === 'number' && isInt(s.nextUnitSerial) && isStrings(s.log) && isStrings(s.firedEvents) && isStrings(b.notesSeen ?? [])
+    typeof s.rngState === 'number' && isInt(s.nextUnitSerial) && isStrings(s.log) && isStrings(s.firedEvents) && isStrings(b.notesSeen ?? []) &&
+    (s.works === undefined || (Array.isArray(s.works) && s.works.every(workOk)))
   );
 }
 

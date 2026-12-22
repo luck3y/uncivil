@@ -105,6 +105,7 @@ export const FREDERICKSBURG: Scenario = {
     { id: 'u_robinson', side: 'union', type: 'infantry', name: "Birney's 1st Brigade (Robinson)", leader: 'Brig. Gen. John Robinson', x: 17, y: 10, hp: 93, order: { kind: 'defend', x: 16, y: 10, radius: 2, untilTurn: 6 } },
     { id: 'u_torbert', side: 'union', type: 'infantry', name: 'New Jersey Brigade (Torbert)', leader: 'Col. Alfred Torbert', x: 15, y: 7, hp: 93, order: { kind: 'defend', x: 14, y: 7, radius: 2 } },
     { id: 'u_cake', side: 'union', type: 'infantry', name: "Brooks's 2nd Brigade (Cake)", leader: 'Col. Henry Cake', x: 16, y: 9, hp: 93, order: { kind: 'defend', x: 14, y: 9, radius: 2 } },
+    { id: 'u_engineers', side: 'union', type: 'engineer', name: '50th New York Engineers', leader: 'Maj. Ira Spaulding', x: 16, y: 7, hp: 60 },
     { id: 'u_bayard', side: 'union', type: 'cavalry', name: "Bayard's Cavalry", leader: 'Brig. Gen. George Bayard', x: 17, y: 9, hp: 65, order: { kind: 'defend', x: 16, y: 10, radius: 3 } },
 
     // ---- Confederate: Longstreet, Marye's Heights ----

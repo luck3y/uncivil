@@ -9,7 +9,7 @@ export type Side = 'union' | 'confederate';
 
 export const otherSide = (s: Side): Side => (s === 'union' ? 'confederate' : 'union');
 
-export type UnitType = 'infantry' | 'cavalry' | 'artillery' | 'horse' | 'sharpshooter' | 'civilian' | 'wagon';
+export type UnitType = 'infantry' | 'cavalry' | 'artillery' | 'horse' | 'sharpshooter' | 'civilian' | 'wagon' | 'engineer';
 
 export type Terrain =
   | 'plain'
@@ -25,6 +25,7 @@ export type Terrain =
   | 'rail'
   | 'lane' // a sunken road: a ready-made trench
   | 'fort'
+  | 'works' // earthworks dug by engineers in the battle
   | 'objective';
 
 export interface Point {
@@ -310,4 +311,17 @@ export interface GameState {
   crabTurns?: number;
   /** Tiles a crab's breath set on fire, with the ticks each has left to burn: one each time a unit moves or acts. */
   fires?: { x: number; y: number; turns: number }[];
+  /** Ground changed in the battle by engineers' work (engine/works.ts), in the order it was done. */
+  works?: Work[];
+}
+
+/** A tile changed by engineers: a bridge laid or burned, or earthworks dug. */
+export interface Work {
+  x: number;
+  y: number;
+  terrain: Terrain;
+  /** What it was before. */
+  was: Terrain;
+  /** A laid bridge that runs east to west, as the engineers who laid it faced. */
+  eastWest?: boolean;
 }

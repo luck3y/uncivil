@@ -23,7 +23,8 @@ import {
   targetsFrom,
   terrainAt,
 } from './rules';
-import type { AIOrder, GameState, Point, Side, Unit, UnitType } from './types';
+import type { AIOrder, GameState, Point, Side, Terrain, Unit, UnitType } from './types';
+import { workTiles } from './works';
 
 // --- distance fields --------------------------------------------------------
 
@@ -199,11 +200,116 @@ function planVsCrab(state: GameState, u: Unit): UnitAction {
   return best.action;
 }
 
+// --- engineers ----------------------------------------------------------------
+
+const DIRS: Point[] = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }];
+const isWater = (t: Terrain) => t === 'river' || t === 'water';
+/** How many tiles of movement a crossing must save the army before engineers bother bridging it. */
+const BRIDGE_WORTH = 4;
+/** The widest water engineers will start across. */
+const WIDEST = 4;
+
+/**
+ * What a bridge from bank tile `b` out over the water in direction `d` saves the infantry on their way to the goal,
+ * in tiles of movement, by the far bank it reaches; 0 if none.
+ */
+function crossingGain(state: GameState, inf: Map<string, number>, b: Point, d: Point): number {
+  const from = inf.get(key(b.x, b.y));
+  if (from === undefined) return 0;
+  for (let k = 1; k <= WIDEST + 1; k++) {
+    const x = b.x + d.x * k;
+    const y = b.y + d.y * k;
+    if (x < 0 || y < 0 || x >= state.scenario.width || y >= state.scenario.height) return 0;
+    const t = terrainAt(state, x, y);
+    if (k === 1 && !isWater(t)) return 0;
+    if (isWater(t)) continue;
+    const far = inf.get(key(x, y));
+    if (far === undefined || !isFinite(TERRAIN[t].cost.infantry)) return 0;
+    return from - (far + k);
+  }
+  return 0;
+}
+
+/** Whether the side has fighting men near this bank who have yet to cross: no one needs a bridge to an empty shore. */
+function wanted(state: GameState, inf: Map<string, number>, side: Side, b: Point): boolean {
+  const here = inf.get(key(b.x, b.y)) ?? 99;
+  return state.units.some((f) => f.side === side && f.type !== 'engineer' && fights(f) && manhattan(f, b) <= 6 && (inf.get(key(f.x, f.y)) ?? 99) >= here - 2);
+}
+
+/** Banks (or bridges part way over) worth bridging from, by what each saves. */
+function crossings(state: GameState, inf: Map<string, number>, side: Side): { at: Point; gain: number }[] {
+  const out: { at: Point; gain: number }[] = [];
+  for (let y = 0; y < state.scenario.height; y++)
+    for (let x = 0; x < state.scenario.width; x++) {
+      if (!isFinite(TERRAIN[terrainAt(state, x, y)].cost.infantry) || !wanted(state, inf, side, { x, y })) continue;
+      const gain = Math.max(...DIRS.map((d) => crossingGain(state, inf, { x, y }, d)));
+      if (gain >= BRIDGE_WORTH) out.push({ at: { x, y }, gain });
+    }
+  return out;
+}
+
+/**
+ * Engineers' work, if any is worth doing where they stand: a bridge on the way to the goal, a bridge burned before
+ * an enemy who would use it, or earthworks near the enemy for a unit holding its ground. Otherwise, perhaps a bank
+ * to go and bridge from.
+ */
+function planEngineer(state: GameState, u: Unit, order: AIOrder): { action?: UnitAction; goto?: Point } {
+  const here = { x: u.x, y: u.y };
+  const work = (kind: 'bridge' | 'burn' | 'dig', at: Point): UnitAction => ({ unitId: u.id, to: here, then: 'work', work: kind, at });
+  const enemies = enemiesOf(state, u.side).filter(fights);
+  const near = enemies.reduce((m, e) => Math.min(m, manhattan(e, u)), 99);
+  if (order.kind === 'attack') {
+    const inf = distanceField(state, 'infantry', goalsFor(state, { ...u, type: 'infantry' }, order));
+    const spots = workTiles(state, u, here, 'bridge');
+    const best = spots
+      .map((p) => ({ p, gain: crossingGain(state, inf, here, { x: p.x - u.x, y: p.y - u.y }) }))
+      .sort((a, b) => b.gain - a.gain)[0];
+    if (best && best.gain >= BRIDGE_WORTH && wanted(state, inf, u.side, here)) return { action: work('bridge', best.p) };
+    const site = crossings(state, inf, u.side)
+      .filter((c) => !enemies.some((e) => manhattan(e, c.at) <= 1))
+      .sort((a, b) => b.gain - manhattan(u, b.at) * 0.5 - (a.gain - manhattan(u, a.at) * 0.5))[0];
+    // nothing to bridge: keep behind the army, not at its head
+    return { goto: site ? site.at : u.home };
+  }
+  if (order.kind === 'hold' || order.kind === 'defend') {
+    const anchor = order.kind === 'hold' ? u.home : { x: order.x, y: order.y };
+    for (const b of workTiles(state, u, here, 'burn')) {
+      const before = distanceField(state, 'infantry', [anchor]);
+      const after = distanceField({ ...state, terrain: state.terrain.map((row, y) => (y === b.y ? row.map((t, x) => (x === b.x ? 'river' : t)) : row)) }, 'infantry', [anchor]);
+      const longer = (v: Unit) => (after.get(key(v.x, v.y)) ?? 99) - (before.get(key(v.x, v.y)) ?? 99);
+      // burned before an enemy close by who would need it, stranding none of the side's own men
+      const stopsEnemy = enemies.some((e) => manhattan(e, b) <= 8 && longer(e) >= BRIDGE_WORTH);
+      const strands = state.units.some((f) => f.side === u.side && fights(f) && longer(f) >= BRIDGE_WORTH);
+      if (stopsEnemy && !strands) return { action: work('burn', b) };
+    }
+    if (near <= 7) {
+      // dig in where friends stand without good cover first, then where the engineers stand
+      const spots = workTiles(state, u, here, 'dig');
+      const friend = spots.find((p) => {
+        const f = state.units.find((v) => v.x === p.x && v.y === p.y && v.id !== u.id);
+        return f && fights(f);
+      });
+      // then out along the line, next to friends
+      // never out in front, where the enemy would have the use of it
+      const besideFriend = (p: Point) =>
+        state.units.some((v) => v.side === u.side && v.id !== u.id && fights(v) && manhattan(v, p) === 1) && !enemies.some((e) => manhattan(e, p) <= 2);
+      const spot = friend ?? spots.find((p) => p.x === u.x && p.y === u.y) ?? spots.find(besideFriend);
+      if (spot) return { action: work('dig', spot) };
+    }
+  }
+  return {};
+}
+
 export function planUnit(state: GameState, u: Unit): UnitAction {
   if (crabAlive(state)) return planVsCrab(state, u);
   const order = effectiveOrder(state, u);
   const stats = UNIT_STATS[u.type];
-  const goals = goalsFor(state, u, order);
+  let goals = goalsFor(state, u, order);
+  if (u.type === 'engineer') {
+    const plan = planEngineer(state, u, order);
+    if (plan.action) return plan.action;
+    if (plan.goto) goals = [plan.goto];
+  }
   const field = distanceField(state, u.type, goals);
   const here = field.get(key(u.x, u.y)) ?? 99;
   const reach = reachableTiles(state, u);
@@ -218,7 +324,7 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
   const guess = getDifficulty() === 'easy' && state.computer === u.side ? () => Math.random() * EASY_GUESSWORK : () => 0;
   // A unit holding a post in a trench keeps to it: leaving for worse ground costs dearly,
   // unless the enemy is standing on one of the side's objectives and has to be thrown off.
-  const inTrench = terrainAt(state, u.x, u.y) === 'fort';
+  const inTrench = terrainAt(state, u.x, u.y) === 'fort' || terrainAt(state, u.x, u.y) === 'works';
   const coverHere = TERRAIN[terrainAt(state, u.x, u.y)].defense;
   const objectiveTaken = state.objectives.some(
     (o) => o.owner === u.side && o.capturedBy !== u.side && enemies.some((e) => e.x === o.x && e.y === o.y),
@@ -264,7 +370,8 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
       if (inRange) pos += 2;
     } else {
       // civilians keep well away from danger
-      pos -= threatAt(state, u, tile) * (fights(u) ? 0.4 : 3) * (1 - stars / 4);
+      // civilians, and engineers, who are too few to fight a line of battle
+      pos -= threatAt(state, u, tile) * (u.type === 'engineer' ? 2 : fights(u) ? 0.4 : 3) * (1 - stars / 4);
     }
 
     // Defenders: sit on threatened objectives so they cannot be captured.

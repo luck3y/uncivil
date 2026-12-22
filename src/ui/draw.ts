@@ -147,6 +147,12 @@ function drawCounter(g: Phaser.GameObjects.Graphics, u: Unit) {
     g.lineBetween(fx, fy, fx + fw, fy + fh);
     g.lineBetween(fx + fw, fy, fx, fy + fh);
     g.strokeCircle(fx + fw / 2, fy + fh / 2, 4.5);
+  } else if (u.type === 'engineer') {
+    // the engineers' mark: a bridge's deck on two piers
+    g.lineBetween(fx + 4, fy + 5, fx + fw - 4, fy + 5);
+    g.lineBetween(fx + 4, fy + 5, fx + 4, fy + 11);
+    g.lineBetween(fx + fw / 2, fy + 5, fx + fw / 2, fy + 11);
+    g.lineBetween(fx + fw - 4, fy + 5, fx + fw - 4, fy + 11);
   } else {
     g.fillStyle(0x1a1a1a, 1).fillCircle(fx + fw / 2, fy + fh / 2, 4);
   }

@@ -31,6 +31,8 @@ const POSES: Record<string, string> = {
   'confederate-sharpshooter': new URL('../assets/units/confederate-sharpshooter-poses.png', import.meta.url).href,
   'union-civilian': new URL('../assets/units/union-civilian-poses.png', import.meta.url).href,
   'confederate-civilian': new URL('../assets/units/confederate-civilian-poses.png', import.meta.url).href,
+  'union-engineer': new URL('../assets/units/union-engineer-poses.png', import.meta.url).href,
+  'confederate-engineer': new URL('../assets/units/confederate-engineer-poses.png', import.meta.url).href,
   'union-wagon': new URL('../assets/units/union-wagon-poses.png', import.meta.url).href,
   'confederate-wagon': new URL('../assets/units/confederate-wagon-poses.png', import.meta.url).href,
 };
@@ -41,7 +43,7 @@ const COUNTER_SIZE = 56;
 const COUNTER_TYPES: UnitType[] = ['infantry', 'cavalry', 'artillery', 'horse', 'sharpshooter', 'civilian', 'wagon'];
 
 /** Whose figures a kind of unit shows until it has its own. */
-const BORROWS: Partial<Record<UnitType, UnitType>> = { horse: 'artillery', sharpshooter: 'infantry' };
+const BORROWS: Partial<Record<UnitType, UnitType>> = { horse: 'artillery', sharpshooter: 'infantry', engineer: 'infantry' };
 const SPRITE_SIZE = 32;
 /** A figure is enlarged in hard-edged steps first, then shown smaller, so the pixels stay even. */
 const SPRITE_STEPS = 5;
@@ -319,7 +321,7 @@ export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, 
   const g = scene.add.graphics();
   const pal = PALETTES[side];
   if (type === 'civilian' || type === 'wagon') drawCivilians(g);
-  else if (type === 'infantry' || type === 'sharpshooter') drawInfantry(g, pal);
+  else if (type === 'infantry' || type === 'sharpshooter' || type === 'engineer') drawInfantry(g, pal);
   else if (type === 'cavalry') drawCavalry(g, pal);
   else drawArtillery(g, pal);
   const k = type === 'cavalry' ? 0.81 : 1.03;

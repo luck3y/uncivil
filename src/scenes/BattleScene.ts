@@ -1,5 +1,7 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
+import { restoreWorks, WORK_HELP, WORK_LABEL, workOptions, type WorkKind } from '../engine/works';
+import { mapTexture } from '../ui/mapart';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_MISSILE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_DAMAGE, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
 import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, COMMANDER_RUDE_CRAB, crabClaimHeadline, crabClaimStory, crabWitnesses, CRAB_CLAIM_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
 import { nextAIAction } from '../engine/ai';
@@ -101,7 +103,7 @@ export interface SavedBattle {
   annihilation: boolean;
   /** A list of rules, or true for "zones of control and flanking" in older saves. */
   advanced?: AdvancedRule[] | boolean;
-  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crabs' | 'crabSerial' | 'crabbed' | 'crabTurns' | 'fires'> & { crab?: Crab | null } & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses'] };
+  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crabs' | 'crabSerial' | 'crabbed' | 'crabTurns' | 'fires' | 'works'> & { crab?: Crab | null } & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses'] };
   notesSeen: string[];
 }
 
@@ -167,6 +169,10 @@ export class BattleScene extends Phaser.Scene {
   /** Turn numbers at the end of each day's march on the map. */
   private marchLabels!: Phaser.GameObjects.Container;
   private targets: Unit[] = [];
+  /** Engineers choosing where to work: what they will do, and the tiles they can do it on. */
+  private working: { kind: WorkKind; tiles: Point[] } | null = null;
+  /** The painted map, painted again when engineers change the ground. */
+  private mapLayer!: Phaser.GameObjects.Container;
   private menu: Phaser.GameObjects.Container | null = null;
   private enemyPreview: Map<string, ReachNode> | null = null;
   private hover: Point | null = null;
@@ -263,6 +269,7 @@ export class BattleScene extends Phaser.Scene {
     this.reach = null;
     this.dest = null;
     this.targets = [];
+    this.working = null;
     this.menu = null;
     this.enemyPreview = null;
     this.hover = null;
@@ -323,7 +330,7 @@ export class BattleScene extends Phaser.Scene {
     this.cameras.main.setBackgroundColor(0x1b1712);
     this.input.mouse?.disableContextMenu();
 
-    drawTerrain(this, this.state);
+    this.mapLayer = drawTerrain(this, this.state);
     this.drawWayOff();
     this.drawLabels();
     this.flags = this.add.graphics();
@@ -486,7 +493,7 @@ export class BattleScene extends Phaser.Scene {
         campaign: this.campaign,
         annihilation: this.annihilation,
         advanced: this.advanced,
-        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: (s.crabs ?? []).map((c) => ({ ...c })), crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, fires: (s.fires ?? []).map((f) => ({ ...f })), firedEvents: [...s.firedEvents], escaped: [...s.escaped], losses: structuredClone(s.losses) },
+        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: (s.crabs ?? []).map((c) => ({ ...c })), crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, fires: (s.fires ?? []).map((f) => ({ ...f })), works: (s.works ?? []).map((w) => ({ ...w })), firedEvents: [...s.firedEvents], escaped: [...s.escaped], losses: structuredClone(s.losses) },
         notesSeen: [...this.notesSeen],
       }),
     );
@@ -515,6 +522,8 @@ export class BattleScene extends Phaser.Scene {
       // saves from before casualties were counted start from none
       losses: s.losses ? structuredClone(s.losses) : noLosses(),
     });
+    // the ground the engineers changed
+    restoreWorks(this.state, s.works);
     this.notesSeen = new Set(saved.notesSeen);
   }
 
@@ -847,6 +856,7 @@ export class BattleScene extends Phaser.Scene {
       sfx.play((s, t) => (outcome.captured ? s.captured(t) : s.capturing(t)));
       this.popText(centerX(attacker.x), centerY(attacker.y) - 10, outcome.captured ? 'Captured!' : 'Capturing…', '#f2d98c');
     }
+    if (outcome.work) await this.showWork(outcome.work.x, outcome.work.y, action.work!);
     if (outcome.escaped) this.popText(centerX(attacker.x), centerY(attacker.y) - 10, 'Got away!', '#f2d98c');
     if (outcome.burns?.length) await this.showBurns(outcome.burns);
     this.rebuildUnits();
@@ -855,6 +865,28 @@ export class BattleScene extends Phaser.Scene {
     if (this.state.result) await this.gameOver();
     // the last unit fell to a crab's counter or to the flames: the crabs win now, not at the end of the turn
     else if (this.crabTriumphs()) await this.crabVictory();
+  }
+
+  /** Paint the changed ground into the map, with a little show of the work. */
+  private async showWork(x: number, y: number, kind: WorkKind) {
+    const cx = centerX(x);
+    const cy = centerY(y);
+    if (kind === 'burn') playEffect(this, 'explosion', cx, cy, { scale: 0.8 });
+    else playEffect(this, kind === 'bridge' ? 'splash' : 'dirt', cx, cy + 6, { scale: 1 });
+    sfx.play((s, t) => s.capturing(t));
+    this.repaintMap();
+    this.popText(cx, cy - 10, kind === 'bridge' ? 'Bridged!' : kind === 'burn' ? 'Burned!' : 'Dug in!', '#f2d98c');
+    await this.wait(500);
+  }
+
+  private repaintMap() {
+    const img = this.mapLayer.list[0] as Phaser.GameObjects.Image;
+    const old = img.texture.key;
+    const next = mapTexture(this, this.state);
+    if (next === old) return;
+    img.setTexture(next);
+    // a battle's own changed maps go once replaced; the first, shared with the battle list, stays
+    if (/-w\d+$/.test(old)) this.textures.remove(old);
   }
 
   private async gameOver() {
@@ -1101,6 +1133,11 @@ export class BattleScene extends Phaser.Scene {
         return this.cancel();
       case 'targeting': {
         if (!t) return this.cancel();
+        if (this.working && this.selected && this.dest) {
+          const at = this.working.tiles.find((p) => p.x === t.x && p.y === t.y);
+          if (!at) return this.cancel();
+          return this.finishHumanAction({ unitId: this.selected.id, to: this.dest, then: 'work', work: this.working.kind, at });
+        }
         const target = this.targets.find((u) => u.x === t.x && u.y === t.y);
         if (!target || !this.selected || !this.dest) return this.cancel();
         if (this.unitTask && target.id !== this.unitTask.target) return this.nudge(t);
@@ -1200,6 +1237,16 @@ export class BattleScene extends Phaser.Scene {
         help: "Start taking this objective. Each turn here takes the unit's strength from 20 capture points. Moving off resets the count.",
       });
     }
+    if (!task) {
+      for (const o of workOptions(this.state, probe, d)) {
+        items.push({
+          label: WORK_LABEL[o.kind],
+          // one place it can be done is done at once; more, and the player picks
+          fn: () => (o.tiles.length === 1 ? this.finishHumanAction({ unitId: u.id, to: d, then: 'work', work: o.kind, at: o.tiles[0] }) : this.startWorking(o.kind, o.tiles)),
+          help: WORK_HELP[o.kind],
+        });
+      }
+    }
     if (!task?.target && !task?.capture) {
       items.push(
         this.pendingMarch
@@ -1248,6 +1295,14 @@ export class BattleScene extends Phaser.Scene {
     this.menu = null;
   }
 
+  private startWorking(kind: WorkKind, tiles: Point[]) {
+    this.closeMenu();
+    this.working = { kind, tiles };
+    this.mode = 'targeting';
+    this.drawOverlay();
+    this.refreshInfo();
+  }
+
   private startTargeting(targets: Unit[]) {
     this.closeMenu();
     this.targets = targets;
@@ -1266,6 +1321,7 @@ export class BattleScene extends Phaser.Scene {
     this.clearHistory();
     this.mode = 'busy';
     this.targets = [];
+    this.working = null;
     this.selected = null;
     this.chainUnit = null;
     this.showChain();
@@ -1294,6 +1350,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.mode === 'endWarning') return this.closeEndWarning();
     if (this.mode === 'targeting') {
       this.targets = [];
+      this.working = null;
       this.mode = 'menu';
       this.drawOverlay();
       this.openMenu();
@@ -1330,6 +1387,7 @@ export class BattleScene extends Phaser.Scene {
     this.dest = null;
     this.pendingMarch = null;
     this.targets = [];
+    this.working = null;
     this.enemyPreview = null;
     if (this.mode !== 'busy' && this.mode !== 'over') this.mode = 'idle';
     this.drawOverlay();
@@ -1559,6 +1617,11 @@ export class BattleScene extends Phaser.Scene {
     }
     if (this.mode === 'targeting') {
       for (const t of this.targets) danger(t.x, t.y);
+      // where the engineers can work, boxed in the brown of fresh earth
+      for (const p of this.working?.tiles ?? []) {
+        g.fillStyle(0xc89a4a, 0.3).fillRect(tileX(p.x) + 1, tileY(p.y) + 1, TILE - 2, TILE - 2);
+        g.lineStyle(3, 0x8a5a1e, 1).strokeRect(tileX(p.x) + 2, tileY(p.y) + 2, TILE - 4, TILE - 4);
+      }
     }
     this.drawMarches(g);
     if (this.hover) {
@@ -1647,7 +1710,7 @@ export class BattleScene extends Phaser.Scene {
   /** Water at a ford, or dust behind horses. `x` and `y` are where the unit is coming from. */
   private kickUp(type: UnitType, to: Point, x: number, y: number) {
     if (terrainAt(this.state, to.x, to.y) === 'ford') playEffect(this, 'splash', centerX(to.x), centerY(to.y) + 8, { scale: 0.8, depth: 11 });
-    else if (type !== 'infantry' && type !== 'sharpshooter' && !this.state.scenario.snow) playEffect(this, 'dust', x, y + 12, { scale: type === 'cavalry' ? 0.55 : 0.4, flip: centerX(to.x) < x, depth: 9, grow: 1.3 });
+    else if (type !== 'infantry' && type !== 'sharpshooter' && type !== 'engineer' && !this.state.scenario.snow) playEffect(this, 'dust', x, y + 12, { scale: type === 'cavalry' ? 0.55 : 0.4, flip: centerX(to.x) < x, depth: 9, grow: 1.3 });
   }
 
   /** The flash and smoke of one side's fire, and where it strikes. */
@@ -1926,7 +1989,11 @@ export class BattleScene extends Phaser.Scene {
   private refreshInfo() {
     const out: string[] = [];
     const h = this.hover;
-    if (this.mode === 'targeting' && h && this.selected && this.dest) {
+    if (this.mode === 'targeting' && this.working) {
+      out.push(WORK_LABEL[this.working.kind].toUpperCase());
+      out.push('Click a brown square to work there.');
+      out.push('');
+    } else if (this.mode === 'targeting' && h && this.selected && this.dest) {
       const target = this.targets.find((t) => t.x === h.x && t.y === h.y);
       if (target) {
         const f = forecast(this.state, this.selected, target, this.dest);

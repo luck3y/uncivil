@@ -5,6 +5,7 @@
 import * as Phaser from 'phaser';
 import { terrainAt } from '../engine/rules';
 import type { GameState, Terrain } from '../engine/types';
+import { laidBridge, worksStamp } from '../engine/works';
 import { MAP_X, MAP_Y, TILE } from './theme';
 
 const SHEET = 'map-tiles';
@@ -73,7 +74,7 @@ const isRoad = (t: Terrain | null) => t === 'road' || t === 'bridge' || t === 'h
 
 /** The whole map as one texture, painted the first time that it is needed. */
 export function mapTexture(scene: Phaser.Scene, state: GameState): string {
-  const key = `map-${state.scenario.id}`;
+  const key = `map-${state.scenario.id}${worksStamp(state)}`;
   if (scene.textures.exists(key)) return key;
   const { width, height } = state.scenario;
   const big = document.createElement('canvas');
@@ -269,7 +270,9 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
       }
       case 'bridge': {
         const kind = /stone/i.test(terrainNames?.bridge ?? '') ? BRIDGE.stone : BRIDGE.wood;
-        const eastWest = isRoad(at(x - 1, y)) || isRoad(at(x + 1, y));
+        // a bridge the engineers laid runs the way they faced; the map's own run with their road
+        const laid = laidBridge(state, x, y);
+        const eastWest = laid ? !!laid.eastWest : isRoad(at(x - 1, y)) || isRoad(at(x + 1, y));
         tile(kind, x, y, eastWest ? 0 : 1, kind === BRIDGE.stone ? 1.15 : 1);
         if (isRail(x, y)) rail(x, y);
         break;
@@ -285,6 +288,16 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
           if (beside) tile(set.trench, x, y);
           if (!above && !beside) tile(set.shortTrench, x, y, 0, 1.1);
         }
+        break;
+      }
+      case 'works': {
+        // earthworks dug in the battle: a breastwork joined to its neighbours, like a fort's
+        const same = (dx: number, dy: number) => at(x + dx, y + dy) === 'works' || at(x + dx, y + dy) === 'fort';
+        const beside = same(-1, 0) || same(1, 0);
+        const above = same(0, -1) || same(0, 1);
+        if (above) tile(set.trench, x, y, 1);
+        if (beside) tile(set.trench, x, y);
+        if (!above && !beside) tile(set.shortTrench, x, y, 0, 1.1);
         break;
       }
       case 'house':

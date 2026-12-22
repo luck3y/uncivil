@@ -6,7 +6,7 @@
 
 import { TERRAIN } from './data';
 import { recordLoss } from './casualties';
-import { inBounds, manhattan, neighbors, rand, terrainAt, unitAt } from './rules';
+import { inBounds, inLine, manhattan, neighbors, rand, terrainAt, unitAt } from './rules';
 import type { GameState, Point, Side, Unit, UnitType } from './types';
 
 /** The crab covers this many tiles on a side, from its top-left corner. */
@@ -38,7 +38,7 @@ export const LASER_DAMAGE = 80;
 /** What it snaps back at a unit that strikes it from next to it. */
 export const CRAB_COUNTER = 14;
 /** What each kind of unit takes off it at full strength. */
-const HURTS: Record<UnitType, number> = { infantry: 40, cavalry: 34, artillery: 60, horse: 44, sharpshooter: 36, civilian: 0, wagon: 0 };
+const HURTS: Record<UnitType, number> = { infantry: 40, cavalry: 34, artillery: 60, horse: 44, sharpshooter: 36, civilian: 0, wagon: 0, engineer: 20 };
 
 export interface Crab {
   /** Numbered from 1 in each battle, for orders to strike it. */
@@ -217,7 +217,7 @@ function hurt(state: GameState, u: Unit, amount: number, cover = true): number {
   const stars = cover ? TERRAIN[terrainAt(state, u.x, u.y)].defense : 0;
   const damage = Math.min(u.hp, Math.max(1, amount - stars * 3));
   u.hp -= damage;
-  state.fielded[u.side as Side] = Math.max(0, state.fielded[u.side as Side] - damage);
+  if (inLine(u)) state.fielded[u.side as Side] = Math.max(0, state.fielded[u.side as Side] - damage);
   recordLoss(state, u.side, u.type, damage, u.hp <= 0);
   return damage;
 }

@@ -23,6 +23,8 @@ A few pictures in the Union artillery sheet, such as the wagons, are wider than 
 | `union-horse-artillery-sheet.png` | 2,7  4,7  6,7  7,7  2,8  3,8  7,8 (mirrored), by `build_horse_artillery.py` |
 | `confederate-horse-artillery-light-sheet.png` | 1,1  5,1  1,2  1,3  5,4  4,5  4,6  8,6, by `build_horse_artillery.py` |
 | `union-sharpshooter-sheet.png` | 1,1  3,1  5,2  1,5  4,5  2,6  5,6  1,7  4,7  7,7 (mirrored) |
+| `union-engineer-sheet.png` | 5,8  4,1  2,2  1,3  3,3  6,3  2,4  4,4  6,4  1,6  4,6  1,7  2,7  2,8 (mirrored) |
+| `confederate-engineer-sheet.png` | 3,8  2,1  4,2  1,3  3,3  5,4  6,3  2,4  4,4  8,4  1,6  3,6  1,7  2,7  4,8  6,8 |
 | `confederate-sharpshooter-light-sheet.png` | 1,1  5,1  2,2  6,2  1,4  5,4  2,3  7,3  2,5  6,5, found by outline |
 
 The Confederates come from the light sheets, made from the prompts in

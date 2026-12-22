@@ -9,7 +9,10 @@ import { addAudioControls } from '../ui/musicToggle';
 import { lettering, GAME_H, GAME_W, INK } from '../ui/theme';
 import { makeButton, panel } from '../ui/widgets';
 
+/** The field arms, which every card's damage list is against. */
 const TYPES: UnitType[] = ['infantry', 'cavalry', 'artillery', 'horse', 'sharpshooter'];
+/** The kinds of unit on each page: the field arms, then the special troops. */
+const PAGES: UnitType[][] = [TYPES, ['engineer']];
 const CARD_W = 236;
 const CARD_H = 380;
 const FAINT = '#6b5d42';
@@ -31,16 +34,26 @@ export class UnitsScene extends Phaser.Scene {
     super('units');
   }
 
+  private page = 0;
+
+  init(data: { page?: number }) {
+    this.page = data.page ?? 0;
+  }
+
   create() {
+    const types = PAGES[this.page];
     drawBackdrop(this);
     drawHeading(this, 'Units');
     music.play('title');
     addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, () => sfx.speak('Fix bayonets!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }));
-    TYPES.forEach((type, i) => this.card(type, 30 + i * (CARD_W + 10), 70));
-    this.terrainTable(30, 458, 1220, 184);
+    const left = 30 + ((TYPES.length - types.length) * (CARD_W + 10)) / 2;
+    types.forEach((type, i) => this.card(type, left + i * (CARD_W + 10), 70));
+    this.terrainTable(30, 458, 1220, 184, types);
     makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
+    const next = (this.page + 1) % PAGES.length;
+    makeButton(this, 200, GAME_H - 64, 160, 46, next ? 'Special troops' : 'Field arms', () => this.scene.restart({ page: next }));
     this.add
-      .text(GAME_W / 2 + 90, GAME_H - 41, 'Every unit starts at strength 100, shown as 10. Damage shrinks as it loses strength, and each star of cover cuts it further.', { ...lettering(16), color: '#fff8e0' })
+      .text(GAME_W / 2 + 175, GAME_H - 41, 'Every unit starts at strength 100, shown as 10. Damage shrinks as it loses strength, and each star of cover cuts it further.', { ...lettering(16), color: '#fff8e0' })
       .setOrigin(0.5)
       .setStroke('#1b1712', 4);
     this.input.keyboard?.on('keydown-ESC', () => this.scene.start('title'));
@@ -93,7 +106,7 @@ export class UnitsScene extends Phaser.Scene {
   }
 
   /** What each kind of ground costs to cross and how much cover it gives. */
-  private terrainTable(x: number, y: number, w: number, h: number) {
+  private terrainTable(x: number, y: number, w: number, h: number, types: UnitType[]) {
     panel(this, x, y, w, h);
     const ground = (Object.keys(TERRAIN) as Terrain[]).filter((t) => t !== 'objective');
     const left = x + 150;
@@ -101,14 +114,14 @@ export class UnitsScene extends Phaser.Scene {
     const rowY = [0, 1, 2, 3, 4, 5].map((i) => y + 48 + i * 21);
     this.text(x + 20, y + 12, 'Ground', 18, INK, 'bold');
     this.text(x + 20, y + 34, 'cost to enter', 12, FAINT);
-    ['Cover', ...TYPES.map((t) => UNIT_STATS[t].label)].forEach((label, i) => this.text(x + 20, rowY[i], label, 14, INK, 'bold'));
+    ['Cover', ...types.map((t) => UNIT_STATS[t].label)].forEach((label, i) => this.text(x + 20, rowY[i], label, 14, INK, 'bold'));
     ground.forEach((t, i) => {
       const cx = left + i * col + col / 2;
       const info = TERRAIN[t];
       const name = this.text(cx, y + 18, info.label, 13, INK, 'bold').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(col - 4);
       name.setScale(Math.min(1, (col - 4) / name.width));
       this.text(cx, rowY[0], info.defense ? '★'.repeat(info.defense) : '–', 15, '#a0701a').setOrigin(0.5, 0);
-      TYPES.forEach((type, k) => {
+      types.forEach((type, k) => {
         const cost = info.cost[type];
         this.text(cx, rowY[k + 1], Number.isFinite(cost) ? String(cost) : 'no', 15, Number.isFinite(cost) ? INK : FAINT).setOrigin(0.5, 0);
       });

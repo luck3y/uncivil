@@ -93,6 +93,17 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     value: 8,
     description: "An army's food and ammunition on wheels. They cannot fight, and are taken by any attack.",
   },
+  engineer: {
+    label: 'Engineers',
+    move: 3,
+    minRange: 1,
+    maxRange: 1,
+    indirect: false,
+    guns: false,
+    canCapture: false,
+    value: 9,
+    description: 'Pioneers with few rifles. Without moving, they lay a bridge, burn one, or dig earthworks.',
+  },
 };
 
 /**
@@ -100,16 +111,18 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
  * on open ground. Rows are attackers, columns are defenders.
  */
 export const BASE_DAMAGE: Record<UnitType, Record<UnitType, number>> = {
-  infantry: { infantry: 40, cavalry: 45, artillery: 55, horse: 55, sharpshooter: 45, civilian: 60, wagon: 60 },
-  cavalry: { infantry: 30, cavalry: 40, artillery: 60, horse: 60, sharpshooter: 60, civilian: 70, wagon: 70 },
-  artillery: { infantry: 45, cavalry: 45, artillery: 40, horse: 40, sharpshooter: 35, civilian: 60, wagon: 60 },
+  infantry: { infantry: 40, cavalry: 45, artillery: 55, horse: 55, sharpshooter: 45, civilian: 60, wagon: 60, engineer: 50 },
+  cavalry: { infantry: 30, cavalry: 40, artillery: 60, horse: 60, sharpshooter: 60, civilian: 70, wagon: 70, engineer: 55 },
+  artillery: { infantry: 45, cavalry: 45, artillery: 40, horse: 40, sharpshooter: 35, civilian: 60, wagon: 60, engineer: 50 },
   // lighter guns than the field batteries
-  horse: { infantry: 38, cavalry: 40, artillery: 35, horse: 35, sharpshooter: 35, civilian: 55, wagon: 55 },
+  horse: { infantry: 38, cavalry: 40, artillery: 35, horse: 35, sharpshooter: 35, civilian: 55, wagon: 55, engineer: 45 },
   // few rifles, but aimed: deadly to gun crews, a nuisance to a line of battle
-  sharpshooter: { infantry: 25, cavalry: 25, artillery: 55, horse: 55, sharpshooter: 30, civilian: 45, wagon: 45 },
+  sharpshooter: { infantry: 25, cavalry: 25, artillery: 55, horse: 55, sharpshooter: 30, civilian: 45, wagon: 45, engineer: 50 },
   // civilians cannot fight
-  civilian: { infantry: 0, cavalry: 0, artillery: 0, horse: 0, sharpshooter: 0, civilian: 0, wagon: 0 },
-  wagon: { infantry: 0, cavalry: 0, artillery: 0, horse: 0, sharpshooter: 0, civilian: 0, wagon: 0 },
+  civilian: { infantry: 0, cavalry: 0, artillery: 0, horse: 0, sharpshooter: 0, civilian: 0, wagon: 0, engineer: 0 },
+  wagon: { infantry: 0, cavalry: 0, artillery: 0, horse: 0, sharpshooter: 0, civilian: 0, wagon: 0, engineer: 0 },
+  // a few rifles among the shovels
+  engineer: { infantry: 20, cavalry: 22, artillery: 30, horse: 30, sharpshooter: 22, civilian: 40, wagon: 40, engineer: 25 },
 };
 
 export interface TerrainInfo {
@@ -123,20 +136,21 @@ export interface TerrainInfo {
 const I = Infinity;
 
 export const TERRAIN: Record<Terrain, TerrainInfo> = {
-  plain: { label: 'Fields', defense: 1, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1 } },
-  road: { label: 'Road', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1 } },
-  rail: { label: 'Railroad', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1 } },
-  woods: { label: 'Woods', defense: 2, cost: { infantry: 1, cavalry: 2, artillery: 2, horse: 2, sharpshooter: 1, civilian: 1, wagon: 2 } },
-  hill: { label: 'Hill', defense: 3, cost: { infantry: 2, cavalry: 2, artillery: 2, horse: 2, sharpshooter: 2, civilian: 2, wagon: 2 } },
-  river: { label: 'Creek', defense: 0, cost: { infantry: I, cavalry: I, artillery: I, horse: I, sharpshooter: I, civilian: I, wagon: I } },
-  water: { label: 'Deep water', defense: 0, cost: { infantry: I, cavalry: I, artillery: I, horse: I, sharpshooter: I, civilian: I, wagon: I } },
-  ford: { label: 'Ford', defense: 0, cost: { infantry: 2, cavalry: 2, artillery: 3, horse: 3, sharpshooter: 2, civilian: 2, wagon: 3 } },
-  bridge: { label: 'Bridge', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1 } },
-  house: { label: 'Farmhouse', defense: 2, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1 } },
-  town: { label: 'Village', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1 } },
-  lane: { label: 'Sunken road', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1 } },
-  fort: { label: 'Fort wall', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1 } },
-  objective: { label: 'Objective', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1 } },
+  plain: { label: 'Fields', defense: 1, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1 } },
+  road: { label: 'Road', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1 } },
+  rail: { label: 'Railroad', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1 } },
+  woods: { label: 'Woods', defense: 2, cost: { infantry: 1, cavalry: 2, artillery: 2, horse: 2, sharpshooter: 1, civilian: 1, wagon: 2, engineer: 1 } },
+  hill: { label: 'Hill', defense: 3, cost: { infantry: 2, cavalry: 2, artillery: 2, horse: 2, sharpshooter: 2, civilian: 2, wagon: 2, engineer: 2 } },
+  river: { label: 'Creek', defense: 0, cost: { infantry: I, cavalry: I, artillery: I, horse: I, sharpshooter: I, civilian: I, wagon: I, engineer: I } },
+  water: { label: 'Deep water', defense: 0, cost: { infantry: I, cavalry: I, artillery: I, horse: I, sharpshooter: I, civilian: I, wagon: I, engineer: I } },
+  ford: { label: 'Ford', defense: 0, cost: { infantry: 2, cavalry: 2, artillery: 3, horse: 3, sharpshooter: 2, civilian: 2, wagon: 3, engineer: 2 } },
+  bridge: { label: 'Bridge', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1 } },
+  house: { label: 'Farmhouse', defense: 2, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1 } },
+  town: { label: 'Village', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1 } },
+  lane: { label: 'Sunken road', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1 } },
+  fort: { label: 'Fort wall', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1 } },
+  works: { label: 'Earthworks', defense: 3, cost: { infantry: 1, cavalry: 2, artillery: 2, horse: 2, sharpshooter: 1, civilian: 1, wagon: 2, engineer: 1 } },
+  objective: { label: 'Objective', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1 } },
 };
 
 /** Map legend used by scenario files. */

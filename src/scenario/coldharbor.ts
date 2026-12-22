@@ -125,6 +125,13 @@ export const COLD_HARBOR: Scenario = {
       ],
     },
     {
+      // the engineers come up to dig across the gap where the road runs through the line
+      turn: 3, side: 'confederate',
+      units: [
+        { id: 'c_engineers', side: 'confederate', type: 'engineer', name: '1st Confederate Engineers', leader: 'Col. Thomas Talcott', x: 0, y: 7, hp: 50, order: { kind: 'defend', x: 9, y: 7, radius: 1 } },
+      ],
+    },
+    {
       turn: 6, side: 'confederate',
       units: [
         { id: 'c_echols', side: 'confederate', type: 'infantry', name: "Breckinridge's Virginians (Echols)", leader: 'Brig. Gen. John Echols', x: 5, y: 14, order: { kind: 'defend', x: 11, y: 12, radius: 1 } },

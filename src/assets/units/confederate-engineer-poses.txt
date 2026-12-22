@@ -1,0 +1,14 @@
+Confederate engineer poses
+==========================
+
+A row of sixteen 32x32 figures for the game's Confederate engineers, cut by art/pixellab/build_soldiers.py
+from art/pixellab/confederate-engineer-sheet.png, facing right and lifted to stand where the infantry figures
+stand. No season.
+
+  1     at ease with a shovel (sheet cell 3,8)
+  2-3   carrying rope (2,1  4,2)
+  4-6   with an axe, or standing ready (1,3  3,3  5,4)
+  7-10  digging (6,3  2,4  4,4  8,4)
+  11-12 a mallet, and lashing planks (1,6  3,6)
+  13-14 an officer pointing, and one with a surveyor's level (1,7  2,7)
+  15-16 at ease with a shovel or a pick (4,8  6,8)

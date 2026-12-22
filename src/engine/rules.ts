@@ -63,7 +63,7 @@ export function createGame(scenario: Scenario, seed = Date.now(), extra: UnitSpe
   const terrain = parseMap(scenario);
   const units = [...scenario.units, ...extra].map(makeUnit);
   const fielded: Record<Side, number> = { union: 0, confederate: 0 };
-  for (const u of units) if (fights(u)) fielded[u.side] += u.hp;
+  for (const u of units) if (inLine(u)) fielded[u.side] += u.hp;
   return {
     scenario,
     terrain,
@@ -562,7 +562,7 @@ export function endTurn(state: GameState): TurnStartInfo {
       if (!spot) continue;
       const u = makeUnit({ ...spec, x: spot.x, y: spot.y });
       state.units.push(u);
-      if (fights(u)) state.fielded[u.side] += u.hp;
+      if (inLine(u)) state.fielded[u.side] += u.hp;
       arrived.push(u);
     }
   }
@@ -581,8 +581,14 @@ const NONCOMBATANTS = ['civilian', 'wagon'];
 /** Soldiers, as against civilians and wagons. */
 export const fights = (u: { type: string }): boolean => !NONCOMBATANTS.includes(u.type);
 
+/**
+ * Units that count toward an army's strength, and so toward whether it breaks: its fighting men, but not engineers,
+ * who are too few to hold a line, and whose safety behind it should not keep an army from breaking.
+ */
+export const inLine = (u: { type: string }): boolean => fights(u) && u.type !== 'engineer';
+
 export function strength(state: GameState, side: Side): number {
-  return state.units.filter((u) => u.side === side && fights(u)).reduce((s, u) => s + u.hp, 0);
+  return state.units.filter((u) => u.side === side && inLine(u)).reduce((s, u) => s + u.hp, 0);
 }
 
 /** Whose the contested place is: whoever stands on it, or failing that has more strength within 2 tiles of it. */
@@ -616,7 +622,7 @@ export function escape(state: GameState, u: Unit): void {
   state.units = state.units.filter((v) => v !== u);
   state.escaped.push(u.id);
   // what has got away no longer counts toward the army left on the field, for or against it
-  if (fights(u)) state.fielded[u.side] = Math.max(0, state.fielded[u.side] - u.hp);
+  if (inLine(u)) state.fielded[u.side] = Math.max(0, state.fielded[u.side] - u.hp);
   state.log.push(`${u.name} gets away.`);
   checkVictory(state);
 }

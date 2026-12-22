@@ -84,7 +84,7 @@ export class SfxSynth {
    * carriage behind its team. `splashes` are offsets (s) when it enters a ford.
    */
   move(at: number, type: UnitType, dur: number, splashes: number[] = []) {
-    if (type === 'infantry' || type === 'sharpshooter') {
+    if (type === 'infantry' || type === 'sharpshooter' || type === 'engineer') {
       const n = Math.max(3, Math.round(dur / 0.13));
       for (let i = 0; i < n; i++) this.footfall(at + i * 0.13, i % 2 ? 0.95 : 1.25);
     } else if (type === 'cavalry') {

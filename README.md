@@ -256,7 +256,7 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 
 ## How to play
 
-- Click one of your units to see where it can move (blue). Click a blue tile to move, then choose **Attack**, **Capture**, **Wait** or **Cancel**. Hover over the (i) beside a button to see what it does.
+- Click one of your units to see where it can move (blue). Click a blue tile to move, then choose **Attack**, **Capture**, **Wait** or **Cancel** (engineers have **Lay bridge**, **Burn bridge** and **Dig in** too, then a brown box to click for where). Hover over the (i) beside a button to see what it does.
 - A small yellow **!** marks each of your units that hasn't acted yet this turn. Pointing at any unit boxes it in yellow.
 - **Marching orders:** with a unit selected, point at a tile beyond its blue range. White boxes show how far it gets this turn, and dotted boxes show the rest of the way, each day numbered with the turn it should arrive. Click the tile and choose **March**: the unit goes as far as it can now, then marches on by itself each time you press End Turn, until it gets there. Marching units don't hold up End Turn. Select one to see its route again. Giving it any other order cancels the march. It halts, with a **Halt!** over it, as soon as enemy soldiers come within 3 tiles, or if the way is blocked or the enemy holds the ground ahead, and is then yours to command again.
 - Click an enemy unit to see how far it can move (red). It's a good way to see where you'll be exposed.
@@ -277,6 +277,7 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 - **Artillery** fires at range 2–3 (2–4 from a hill or fort), can't move and fire in the same turn, never takes return fire, and is helpless if enemy infantry or cavalry reach it.
 - **Cavalry** is fast and deadly against guns, but weak against infantry in cover.
 - **Infantry** is the only arm that can **capture** objectives. Each turn on the tile removes its strength from 20 capture points. Moving off resets the count.
+- **Engineers** fight poorly, but if they haven't moved they can do a turn's work instead: **Lay bridge** over a creek or deep water beside them (wide water takes one tile at a time), **Burn bridge** beside them if no one is on it, or **Dig in**, making earthworks (3 stars) in fields, woods or across a road, where they stand or next door. The map is redrawn with the change, and a saved battle keeps it. Engineers don't count toward an army's strength, so keeping them safe can't stop an army from breaking. The 50th New York Engineers are at Fredericksburg, and the 1st Confederate Engineers come up on turn 3 at Cold Harbor to close the gap in Lee's line. The Units screen shows them on its **Special troops** page.
 - **Rout:** a side whose strength falls below its rout line (black mark on the strength bars) flees and loses.
 
 ### Bull Run victory conditions

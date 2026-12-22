@@ -4,16 +4,20 @@
 
 import { crabById, fireTick, strikeCrab, type Burn, type CrabHit } from './crab';
 import { attack, capture, checkVictory, escape, fireEvents, getUnit, leavesMap, moveUnit, wait } from './rules';
-import type { ActionContext, AttackResult, GameState, Point, ScenarioEvent } from './types';
+import type { ActionContext, AttackResult, GameState, Point, ScenarioEvent, Work } from './types';
+import { doWork, type WorkKind } from './works';
 
 export interface UnitAction {
   unitId: string;
   to: Point;
-  then: 'attack' | 'capture' | 'wait';
+  then: 'attack' | 'capture' | 'wait' | 'work';
   /** A unit's id, or crabTarget(id) for a giant crab. */
   targetId?: string;
   /** Capture in one go, when replaying history. */
   outright?: boolean;
+  /** Engineers' work (engine/works.ts), and the tile it is done on. */
+  work?: WorkKind;
+  at?: Point;
 }
 
 export interface ActionOutcome {
@@ -22,6 +26,8 @@ export interface ActionOutcome {
   /** A strike at the giant crab. */
   crab?: CrabHit;
   captured?: boolean;
+  /** A tile the engineers changed. */
+  work?: Work;
   /** The unit left the map by the way off. */
   escaped?: boolean;
   /** Fire from a crab's breath, after the action (engine/crab.ts fireTick). */
@@ -69,6 +75,10 @@ export function performAction(state: GameState, action: UnitAction): ActionOutco
     const res = capture(state, unit, action.outright);
     outcome.captured = res.done;
     ctx = { kind: 'capture', unit };
+  } else if (action.then === 'work' && action.work && action.at) {
+    const done = doWork(state, unit, action.work, action.at);
+    if (done) outcome.work = done;
+    else wait(state, unit);
   } else {
     wait(state, unit);
   }
