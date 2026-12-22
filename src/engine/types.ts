@@ -138,6 +138,8 @@ export interface DialogLine {
   text: string;
   /** An explanation for the player, printed under the words but not spoken. */
   aside?: string;
+  /** About the giant crab: said while crabs are up, when every other line waits. */
+  crab?: boolean;
   /** Character id of who it is said to, or '' for nobody in particular. By default, the other side of the exchange. */
   to?: string;
   /** Places it is about, by map label or tile. Labels that the text names are found without this. */

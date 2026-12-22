@@ -193,7 +193,9 @@ taken, nobody can win, and the turn limit waits: every turn the crab lives is ad
 dies, the battle carries on where it stopped, and its losses don't count toward breaking either army.
 Press the button again for another crab, up to three at once; when one dies, you can call another. The
 crabs are one faction, never fight each other, and each speaks for itself when it rises, moves, dies
-or wins. The war waits until the last of them is dead. It works in
+or wins. Their commanders have a word or two to say about the crabs, but only while there are crabs; any
+other dialog a crab cuts off or holds back is told once the last crab is dead. The war waits until the
+last of them is dead. It works in
 the tutorial too, where the lesson waits until the crab is dead. A battle a crab came up in doesn't
 count at all: a win earns no medal or campaign credit, and a defeat costs nothing, since a campaign goes
 on as if the battle had not been fought. If the crab wipes out the army you lead (both armies, when you

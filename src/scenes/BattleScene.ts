@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_BREATH_RANGE, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_LASER_RANGE, CRAB_MISSILE, CRAB_MISSILE_RANGE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_TURNS, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
-import { crabLook, pick, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
+import { crabLook, pick, COMMANDER_CRAB_LINES, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
 import { nextAIAction } from '../engine/ai';
 import { historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
 import { TERRAIN, UNIT_STATS } from '../engine/data';
@@ -252,6 +252,8 @@ export class BattleScene extends Phaser.Scene {
     this.advanced = ruleList(data.advanced);
     this.restore = data.restore ?? null;
     this.step = 0;
+    this.heldStory = [];
+    this.crabQuips = new Set();
     this.hintText = null;
     this.lessonG = null;
     this.views = new Map();
@@ -373,8 +375,9 @@ export class BattleScene extends Phaser.Scene {
       }
       this.crabsCalled++;
       if (this.mode === 'over' || this.state.result) return;
-      // it interrupts whatever is being said
+      // it interrupts whatever is being said; a story takes up again where it stopped once the crabs are dead
       if (this.dialogResolve) {
+        if (this.telling) this.holdStory([...(this.dialogLine ? [this.dialogLine] : []), ...this.dialogQueue]);
         this.dialogQueue = [];
         this.showNextLine();
       }
@@ -526,6 +529,7 @@ export class BattleScene extends Phaser.Scene {
     await this.playEvents(events);
     if (this.state.result) return this.gameOver();
     await this.summonCrab();
+    await this.commanderQuip(this.state.active, 0.5); // with crabs about, a commander often has a word to say
     if (this.controllers[this.state.active] === 'ai') {
       await this.runAI();
     } else {
@@ -760,7 +764,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Before a unit moves, say what it was really doing. Each note is shown once. */
   private async playNote(unitId: string) {
-    if (getSkipNotes() || this.testing) return;
+    if (getSkipNotes() || this.testing || this.crabsCalled || crabAlive(this.state)) return; // the crab has the floor
     const unit = getUnit(this.state, unitId);
     const move = this.replaying() && unit ? historicalMove(this.state, unit) : null;
     if (!unit || !move) return;
@@ -2098,9 +2102,35 @@ export class BattleScene extends Phaser.Scene {
   /** Dialog the player can choose to skip. */
   private async playStory(lines: DialogLine[]) {
     if (this.skippingStory() || this.testing) return;
+    // a crab on its way or on the field: only the crabs talk, and the rest waits until they are dead
+    if (this.crabsCalled || crabAlive(this.state)) {
+      this.holdStory(lines);
+      lines = lines.filter((l) => l.speaker === CRAB_SPEAKER || l.crab);
+    }
     this.telling = true;
     await this.playDialog(lines);
     this.telling = false;
+  }
+
+  /** Story lines a crab cut off or held back, told once the last crab is dead. */
+  private heldStory: DialogLine[] = [];
+  private holdStory(lines: DialogLine[]) {
+    this.heldStory.push(...lines.filter((l) => l.speaker !== CRAB_SPEAKER && !l.crab));
+  }
+
+  /** Lines about the crabs already said this battle. */
+  private crabQuips = new Set<string>();
+
+  /** Now and then, while there are crabs, a commander of `side` on the field says something about them. */
+  private async commanderQuip(side: Side, chance = 1) {
+    if (!crabAlive(this.state) || Math.random() >= chance) return;
+    const who = [...new Map(this.state.units.filter((u) => u.side === side).map((u) => commanderOf(this.state, u)).filter((c): c is Character => !!c).map((c) => [c.id, c])).values()];
+    if (!who.length) return;
+    const fresh = COMMANDER_CRAB_LINES.filter((l) => !this.crabQuips.has(l));
+    if (!fresh.length) this.crabQuips.clear();
+    const text = pick(fresh.length ? fresh : COMMANDER_CRAB_LINES);
+    this.crabQuips.add(text);
+    await this.playStory([{ speaker: who[Math.floor(Math.random() * who.length)].id, text, to: '', crab: true }]);
   }
 
   /** A tutorial needs its dialog, so it ignores the option. */
@@ -2505,6 +2535,9 @@ export class BattleScene extends Phaser.Scene {
       this.refreshPanel();
       this.speakingCrab = crab;
       await this.crabSays(pick(CRAB_RISING));
+      this.speakingCrab = null;
+      // somebody has something to say about it
+      await this.commanderQuip(this.controllers[this.state.active] === 'human' || this.playMode === 'watch' ? this.state.active : otherSide(this.state.active));
     }
     this.speakingCrab = null;
     this.mode = was === 'busy' ? 'busy' : 'idle';
@@ -2556,6 +2589,12 @@ export class BattleScene extends Phaser.Scene {
     this.refreshPanel();
     this.drawOverlay();
     if (!last) return;
+    // what the crabs held back
+    if (!this.crabsCalled && !this.state.result && this.heldStory.length) {
+      const held = this.heldStory;
+      this.heldStory = [];
+      await this.playStory(held);
+    }
     if (this.state.scenario.tutorial && this.controllers[this.state.active] === 'human') {
       // the lesson takes up again, with the player's units fresh so that its step can still be done
       for (const u of this.state.units) if (u.side === this.state.active) Object.assign(u, { acted: false, moved: false });

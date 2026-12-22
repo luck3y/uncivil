@@ -56,6 +56,38 @@ const CRAB_JOKES: [string, string][] = [
   ['Elder of the deep', 'older than the Union'],
 ];
 
+/** What the commanders say about the crabs, and only while there are crabs. */
+export const COMMANDER_CRAB_LINES = [
+  'Nobody at West Point covered this.',
+  'Gentlemen, I have consulted the manual. There is no drill for "crab."',
+  'Send word to Washington. No, Richmond. No, send it to both. Somebody ought to know.',
+  'I have seen the elephant, boys. This is considerably worse than the elephant.',
+  'Form square! Does square work on crabs? Form it anyway!',
+  'Whoever wrote "the enemy is everywhere" was not exaggerating today.',
+  'A truce with the other side? For this? Yes. Immediately. Yes.',
+  'Quartermaster, how much drawn butter do we have? Find more.',
+  'I joined to fight for my country, not to be somebody\'s seafood platter.',
+  'Steady, men. It can only go sideways. Probably.',
+  'Do not look it in the eyes. Any of the eyes. Especially the ones on stalks.',
+  'That is not in my orders. I am going to need new orders.',
+  'Gentlemen, I believe the war has become a good deal more complicated.',
+  'If we live through this, nobody back home is going to believe a word of it.',
+  'Aim for the soft parts! Has anyone seen any soft parts?',
+  'Our flanks are secure, sir. Its flanks are, regrettably, also secure.',
+  'I asked for reinforcements. I did not ask for this.',
+  'Tell the cavalry to stop calling it "the big lobster." It is clearly a crab and it can hear them.',
+  'At least the enemy is too busy to shoot at us. Small mercies.',
+  'Reckon the other fellows know where it came from? They look as surprised as we are.',
+  'Write this down for the history books. Then burn the history books.',
+  'Artillery, you may fire at will. Will is the crab. Fire at the crab.',
+  'I would trade every rifle in this army for one very large pot.',
+  'Courage, men! It is only one crab! ... I am told it is not only one crab.',
+  'The surgeons want to know what to put on the casualty forms. Put "crab."',
+  'Is it hostile? It is hostile. Right. Thank you. Very clear.',
+  'Fifty years from now, boys, you can tell your grandchildren you fought a crab. They will not believe you either.',
+  'Somebody find out whose idea this was.',
+];
+
 export interface CrabLook {
   unit: string;
   corps: string;

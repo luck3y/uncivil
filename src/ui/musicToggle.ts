@@ -529,13 +529,14 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   addSwitch(at.notes, 'Skip historical notes', getSkipNotes, setSkipNotes);
   addSwitch(at.balance, 'Balance test', getBalanceTest, setBalanceTest);
   // a button, not a switch: it calls the crab each time. The panel gets out of the way, so it can be seen
-  layer.add([
-    label(at.crabby, 'Get crabby'),
-    makeButton(scene, x + sliderX, at.crabby - 13, w - sliderX - 28, 26, 'Get crabby', () => {
+  // the button is its own label, in the labels' column, with the (i) beside it as usual
+  help.info(x + infoX, at.crabby, HELP['Get crabby'], 'left', infoX + 10);
+  layer.add(
+    makeButton(scene, x + 28, at.crabby - 13, infoX - 28 - 16, 26, 'Get crabby', () => {
       close?.();
       getCrabby();
     }, { fontSize: 13 }),
-  ]);
+  );
 
   // unit style and the advanced rules each open a panel beside this one; one at a time
   let side: { name: string; layer: Phaser.GameObjects.Container } | null = null;
