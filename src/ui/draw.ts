@@ -153,6 +153,19 @@ function drawCounter(g: Phaser.GameObjects.Graphics, u: Unit) {
     g.lineBetween(fx + 4, fy + 5, fx + 4, fy + 11);
     g.lineBetween(fx + fw / 2, fy + 5, fx + fw / 2, fy + 11);
     g.lineBetween(fx + fw - 4, fy + 5, fx + fw - 4, fy + 11);
+  } else if (u.type === 'ironclad' || u.type === 'gunboat') {
+    // a hull on the water, with the gun's dot: guns afloat
+    g.lineBetween(fx + 3, fy + 9, fx + fw - 3, fy + 9);
+    g.lineBetween(fx + 3, fy + 9, fx + 6, fy + 13);
+    g.lineBetween(fx + fw - 3, fy + 9, fx + fw - 6, fy + 13);
+    g.lineBetween(fx + 6, fy + 13, fx + fw - 6, fy + 13);
+    g.fillStyle(0x1a1a1a, 1).fillCircle(fx + fw / 2, fy + 5, 2.5);
+    if (u.type === 'ironclad') g.fillRect(fx + 7, fy + 10, fw - 14, 2);
+  } else if (u.type === 'signal') {
+    // the signal mark: a flash of lightning across the box
+    g.lineBetween(fx + 2, fy + 10, fx + 9, fy + 4);
+    g.lineBetween(fx + 9, fy + 4, fx + 13, fy + 11);
+    g.lineBetween(fx + 13, fy + 11, fx + fw - 2, fy + 4);
   } else {
     g.fillStyle(0x1a1a1a, 1).fillCircle(fx + fw / 2, fy + fh / 2, 4);
   }

@@ -7,8 +7,8 @@
 //
 // Dialog is dramatized, with several lines adapted from what people remembered.
 //
-// Map legend:  .=snowy fields  ==road  f=woods  h=hill  ~=river and flooded creeks
-//              W=trench  o=house  *=Fort Donelson and the Forge Road
+// Map legend:  .=snowy fields  ==road  f=woods  h=hill  ~=flooded creeks
+//              w=the Cumberland  W=trench  o=house  *=Fort Donelson and the Forge Road
 
 import type { GameState, Scenario, Side } from '../engine/types';
 import { FORT_DONELSON_HISTORY } from './fortdonelsonHistory';
@@ -26,11 +26,11 @@ export const FORT_DONELSON: Scenario = {
     'at dawn and march to Nashville. Grant has gone to see the navy, and has left nobody in charge.',
   history: FORT_DONELSON_HISTORY,
   snow: true,
-  terrainNames: { river: 'Cumberland River', fort: 'Trench', hill: 'Ridge', road: 'Road' },
+  terrainNames: { water: 'Cumberland River', river: 'Flooded creek', fort: 'Trench', hill: 'Ridge', road: 'Road' },
   width: 22,
   height: 15,
   map: [
-    '~~~~~~~~~~~~~~~~~~~~~~',
+    'wwwwwwwwwwwwwwwwwwwwww',
     '.f..~..f...f...oo..~..',
     'f...~...*.....o=...~f.',
     '..f.~~....f....=...~~.',
@@ -68,6 +68,8 @@ export const FORT_DONELSON: Scenario = {
 
   units: [
     // ---- Union: McClernand's division, across the roads to Nashville ----
+    // beaten off by the fort's water batteries the day before, they stand off downriver, out of the fort's reach
+    { id: 'u_walke', side: 'union', type: 'ironclad', name: "Foote's Ironclads (Carondelet)", leader: 'Cmdr. Henry Walke', x: 14, y: 0, hp: 50, order: { kind: 'hold', radius: 1 } },
     { id: 'u_mcarthur', side: 'union', type: 'infantry', name: "C. F. Smith's 1st Brigade (McArthur)", leader: 'Col. John McArthur', x: 17, y: 9, order: { kind: 'defend', x: 15, y: 12, radius: 1 } },
     { id: 'u_oglesby', side: 'union', type: 'infantry', name: "McClernand's 1st Brigade (Oglesby)", leader: 'Col. Richard Oglesby', x: 15, y: 10, order: { kind: 'defend', x: 15, y: 13, radius: 0 } },
     { id: 'u_wallace', side: 'union', type: 'infantry', name: "McClernand's 2nd Brigade (W. Wallace)", leader: 'Col. W. H. L. Wallace', x: 12, y: 10, order: { kind: 'defend', x: 14, y: 12, radius: 1 } },

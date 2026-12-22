@@ -19,6 +19,7 @@ import {
   neighbors,
   objectiveAt,
   reachableTiles,
+  SIGNAL_REACH,
   strength,
   targetsFrom,
   terrainAt,
@@ -300,6 +301,34 @@ function planEngineer(state: GameState, u: Unit, order: AIOrder): { action?: Uni
   return {};
 }
 
+// --- signal corps --------------------------------------------------------------
+
+/**
+ * The hill or fort a signal station should stand on: free, overlooking the enemy where its side's guns can reach,
+ * near at hand, and out of the enemy's way. Null with no guns to spot for.
+ */
+function signalPost(state: GameState, u: Unit): Point | null {
+  const guns = state.units.filter((g) => g.side === u.side && UNIT_STATS[g.type].guns);
+  if (!guns.length) return null;
+  const enemies = enemiesOf(state, u.side).filter(fights);
+  let best: { p: Point; score: number } | null = null;
+  for (let y = 0; y < state.scenario.height; y++)
+    for (let x = 0; x < state.scenario.width; x++) {
+      if (!isHigh(terrainAt(state, x, y))) continue;
+      const other = state.units.find((v) => v.x === x && v.y === y);
+      if (other && other.id !== u.id) continue;
+      const p = { x, y };
+      // guns close enough to fire into what it sees, and enemies it can see
+      const covered = guns.filter((g) => manhattan(g, p) <= SIGNAL_REACH + 3).length;
+      if (!covered) continue;
+      const seen = enemies.filter((e) => manhattan(e, p) <= SIGNAL_REACH).length;
+      const near = enemies.reduce((m, e) => Math.min(m, manhattan(e, p)), 99);
+      const score = Math.min(covered, 4) * 2 + Math.min(seen, 4) * 1.5 - manhattan(u, p) * 0.4 - (near <= 2 ? (3 - near) * 5 : 0);
+      if (!best || score > best.score) best = { p, score };
+    }
+  return best?.p ?? null;
+}
+
 export function planUnit(state: GameState, u: Unit): UnitAction {
   if (crabAlive(state)) return planVsCrab(state, u);
   const order = effectiveOrder(state, u);
@@ -309,6 +338,19 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
     const plan = planEngineer(state, u, order);
     if (plan.action) return plan.action;
     if (plan.goto) goals = [plan.goto];
+  }
+  if (stats.maxRange > 0 && goals.every((g) => !isFinite(TERRAIN[terrainAt(state, g.x, g.y)].cost[u.type]))) {
+    // boats can't go where their targets stand: they make for the water within range of them
+    const near: Point[] = [];
+    for (let y = 0; y < state.scenario.height; y++)
+      for (let x = 0; x < state.scenario.width; x++)
+        if (isFinite(TERRAIN[terrainAt(state, x, y)].cost[u.type]) && goals.some((g) => manhattan(g, { x, y }) <= stats.maxRange)) near.push({ x, y });
+    if (near.length) goals = near;
+  }
+  if (u.type === 'signal') {
+    const post = signalPost(state, u);
+    if (post && post.x === u.x && post.y === u.y) return { unitId: u.id, to: post, then: 'wait' };
+    goals = [post ?? u.home];
   }
   const field = distanceField(state, u.type, goals);
   const here = field.get(key(u.x, u.y)) ?? 99;
@@ -371,7 +413,7 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
     } else {
       // civilians keep well away from danger
       // civilians, and engineers, who are too few to fight a line of battle
-      pos -= threatAt(state, u, tile) * (u.type === 'engineer' ? 2 : fights(u) ? 0.4 : 3) * (1 - stars / 4);
+      pos -= threatAt(state, u, tile) * (u.type === 'engineer' ? 2 : u.type === 'signal' || !fights(u) ? 3 : 0.4) * (1 - stars / 4);
     }
 
     // Defenders: sit on threatened objectives so they cannot be captured.

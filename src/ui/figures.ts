@@ -33,6 +33,12 @@ const POSES: Record<string, string> = {
   'confederate-civilian': new URL('../assets/units/confederate-civilian-poses.png', import.meta.url).href,
   'union-engineer': new URL('../assets/units/union-engineer-poses.png', import.meta.url).href,
   'confederate-engineer': new URL('../assets/units/confederate-engineer-poses.png', import.meta.url).href,
+  'union-signal': new URL('../assets/units/union-signal-poses.png', import.meta.url).href,
+  'confederate-signal': new URL('../assets/units/confederate-signal-poses.png', import.meta.url).href,
+  'union-ironclad': new URL('../assets/units/union-ironclad-poses.png', import.meta.url).href,
+  'confederate-ironclad': new URL('../assets/units/confederate-ironclad-poses.png', import.meta.url).href,
+  'union-gunboat': new URL('../assets/units/union-gunboat-poses.png', import.meta.url).href,
+  'confederate-gunboat': new URL('../assets/units/confederate-gunboat-poses.png', import.meta.url).href,
   'union-wagon': new URL('../assets/units/union-wagon-poses.png', import.meta.url).href,
   'confederate-wagon': new URL('../assets/units/confederate-wagon-poses.png', import.meta.url).href,
 };
@@ -43,7 +49,7 @@ const COUNTER_SIZE = 56;
 const COUNTER_TYPES: UnitType[] = ['infantry', 'cavalry', 'artillery', 'horse', 'sharpshooter', 'civilian', 'wagon'];
 
 /** Whose figures a kind of unit shows until it has its own. */
-const BORROWS: Partial<Record<UnitType, UnitType>> = { horse: 'artillery', sharpshooter: 'infantry', engineer: 'infantry' };
+const BORROWS: Partial<Record<UnitType, UnitType>> = { horse: 'artillery', sharpshooter: 'infantry', engineer: 'infantry', signal: 'infantry' };
 const SPRITE_SIZE = 32;
 /** A figure is enlarged in hard-edged steps first, then shown smaller, so the pixels stay even. */
 const SPRITE_STEPS = 5;
@@ -244,6 +250,15 @@ function drawCavalry(g: Phaser.GameObjects.Graphics, pal: Palette) {
   g.fillStyle(BRASS, 1).fillRect(4.6, -22.4, 3, 2.2);
 }
 
+/** A river warship: a dark iron casemate, or for a gunboat a wooden hull, with its stacks. */
+function drawBoat(g: Phaser.GameObjects.Graphics, pal: Palette, iron: boolean) {
+  g.fillStyle(iron ? 0x4a5058 : WOOD, 1).fillPoints(pts(-18, 2, 18, 2, 14, 10, -15, 10), true);
+  if (iron) g.fillStyle(0x5e666e, 1).fillPoints(pts(-12, 2, 10, 2, 6, -6, -8, -6), true);
+  else g.fillStyle(0xe8e4d8, 1).fillRect(-11, -4, 20, 6);
+  g.fillStyle(BLACK, 1).fillRect(-3, -16, 3, 11).fillRect(2, -16, 3, 11);
+  g.fillStyle(pal.coat, 1).fillRect(-17, -4, 5, 3); // the flag astern
+}
+
 function drawArtillery(g: Phaser.GameObjects.Graphics, pal: Palette) {
   // gunner behind the piece
   soldier(g, -13, 15, 0.72, pal, false, 'rammer');
@@ -321,8 +336,9 @@ export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, 
   const g = scene.add.graphics();
   const pal = PALETTES[side];
   if (type === 'civilian' || type === 'wagon') drawCivilians(g);
-  else if (type === 'infantry' || type === 'sharpshooter' || type === 'engineer') drawInfantry(g, pal);
+  else if (type === 'infantry' || type === 'sharpshooter' || type === 'engineer' || type === 'signal') drawInfantry(g, pal);
   else if (type === 'cavalry') drawCavalry(g, pal);
+  else if (type === 'ironclad' || type === 'gunboat') drawBoat(g, pal, type === 'ironclad');
   else drawArtillery(g, pal);
   const k = type === 'cavalry' ? 0.81 : 1.03;
   g.setScale(side === 'union' ? -k : k, k).setY(-1);

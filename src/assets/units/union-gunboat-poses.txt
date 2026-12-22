@@ -1,0 +1,4 @@
+Union gunboat poses
+
+A row of 32x32 figures for the game's union gunboat, cut by art/pixellab/build_soldiers.py from
+art/pixellab/union-gunboat-sheet.png, turned to face left. The cells are listed in build_soldiers.py and in the sheet's notes.

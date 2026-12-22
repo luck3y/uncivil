@@ -12,7 +12,7 @@ import { makeButton, panel } from '../ui/widgets';
 /** The field arms, which every card's damage list is against. */
 const TYPES: UnitType[] = ['infantry', 'cavalry', 'artillery', 'horse', 'sharpshooter'];
 /** The kinds of unit on each page: the field arms, then the special troops. */
-const PAGES: UnitType[][] = [TYPES, ['engineer']];
+const PAGES: UnitType[][] = [TYPES, ['engineer', 'signal', 'ironclad', 'gunboat']];
 const CARD_W = 236;
 const CARD_H = 380;
 const FAINT = '#6b5d42';
@@ -79,12 +79,12 @@ export class UnitsScene extends Phaser.Scene {
     this.text(x + 14, y + 94, s.description, 11, FAINT).setWordWrapWidth(w - 28);
 
     const reach = s.minRange === s.maxRange ? `${s.maxRange}` : `${s.minRange}-${s.maxRange}`;
-    const far = s.maxRange === 1 ? 'Next to it only' : s.guns ? `${reach}, ${s.maxRange + 1} on a hill` : `${reach} tiles`;
+    const far = s.maxRange === 0 ? 'Cannot fire' : s.maxRange === 1 ? 'Next to it only' : s.guns && Number.isFinite(TERRAIN.hill.cost[type]) ? `${reach}, ${s.maxRange + 1} on a hill` : `${reach} tiles`;
     const rows: [string, string][] = [
       ['Movement', `${s.move} a turn`],
       ['Range', far],
-      ['Move and fire', yesNo(!s.indirect)],
-      ['Fires back', yesNo(!s.indirect)],
+      ['Move and fire', s.maxRange ? yesNo(!s.indirect) : 'No'],
+      ['Fires back', s.maxRange ? yesNo(!s.indirect) : 'No'],
       ['Takes objectives', s.canCapture ? `Yes, ${CAPTURE_POINTS} a turn` : 'No'],
     ];
     let ty = y + 158;

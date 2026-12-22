@@ -109,6 +109,8 @@ export const GETTYSBURG: Scenario = {
     {
       turn: 7, side: 'union', from: 'south',
       units: [
+        // the signal station that saw Longstreet's men on the march that morning
+        { id: 'u_signal', side: 'union', type: 'signal', name: 'Signal Station, Little Round Top', leader: 'Capt. James Hall', x: 14, y: 12, hp: 40, order: { kind: 'defend', x: 12, y: 12, radius: 0 } },
         { id: 'u_berdan', side: 'union', type: 'sharpshooter', name: "Berdan's Sharpshooters", leader: 'Col. Hiram Berdan', x: 9, y: 11, hp: 60, order: { kind: 'defend', x: 8, y: 11, radius: 2 } },
         { id: 'u_webb', side: 'union', type: 'infantry', name: 'Philadelphia Brigade (Webb)', leader: 'Brig. Gen. Alexander Webb', x: 13, y: 9, order: { kind: 'defend', x: 11, y: 9, radius: 1 } },
         { id: 'u_hays', side: 'union', type: 'infantry', name: "Hays's Division (Smyth)", leader: 'Brig. Gen. Alexander Hays', x: 13, y: 8, order: { kind: 'defend', x: 11, y: 8, radius: 1 } },

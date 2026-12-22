@@ -84,11 +84,16 @@ export class SfxSynth {
    * carriage behind its team. `splashes` are offsets (s) when it enters a ford.
    */
   move(at: number, type: UnitType, dur: number, splashes: number[] = []) {
-    if (type === 'infantry' || type === 'sharpshooter' || type === 'engineer') {
+    if (type === 'infantry' || type === 'sharpshooter' || type === 'engineer' || type === 'signal') {
       const n = Math.max(3, Math.round(dur / 0.13));
       for (let i = 0; i < n; i++) this.footfall(at + i * 0.13, i % 2 ? 0.95 : 1.25);
     } else if (type === 'cavalry') {
       this.gallop(at, Math.max(dur, 0.4), 0.45);
+    } else if (type === 'ironclad' || type === 'gunboat') {
+      // the beat of the engine and the churn of the paddlewheel
+      const d = Math.max(dur, 0.5);
+      this.noise(at, d + 0.3, 0.35, { type: 'lowpass', freq: 260, endFreq: 160, attack: 0.1 });
+      for (let t = 0; t < d; t += 0.22) this.noise(at + t, 0.12, 0.2, { type: 'bandpass', freq: 520, q: 2 });
     } else {
       const d = Math.max(dur, 0.45);
       this.gallop(at, d, 0.2);

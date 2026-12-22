@@ -1709,8 +1709,8 @@ export class BattleScene extends Phaser.Scene {
 
   /** Water at a ford, or dust behind horses. `x` and `y` are where the unit is coming from. */
   private kickUp(type: UnitType, to: Point, x: number, y: number) {
-    if (terrainAt(this.state, to.x, to.y) === 'ford') playEffect(this, 'splash', centerX(to.x), centerY(to.y) + 8, { scale: 0.8, depth: 11 });
-    else if (type !== 'infantry' && type !== 'sharpshooter' && type !== 'engineer' && !this.state.scenario.snow) playEffect(this, 'dust', x, y + 12, { scale: type === 'cavalry' ? 0.55 : 0.4, flip: centerX(to.x) < x, depth: 9, grow: 1.3 });
+    if (terrainAt(this.state, to.x, to.y) === 'ford' || type === 'ironclad' || type === 'gunboat') playEffect(this, 'splash', centerX(to.x), centerY(to.y) + 8, { scale: 0.8, depth: 11 });
+    else if (type !== 'infantry' && type !== 'sharpshooter' && type !== 'engineer' && type !== 'signal' && !this.state.scenario.snow) playEffect(this, 'dust', x, y + 12, { scale: type === 'cavalry' ? 0.55 : 0.4, flip: centerX(to.x) < x, depth: 9, grow: 1.3 });
   }
 
   /** The flash and smoke of one side's fire, and where it strikes. */

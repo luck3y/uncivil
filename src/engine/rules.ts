@@ -304,6 +304,16 @@ function fullReach(state: GameState, unit: Unit): Map<string, ReachNode> {
 /** Guns on high ground reach one tile further. */
 export const isHigh = (t: Terrain): boolean => t === 'hill' || t === 'fort';
 
+/** How far a signal station on high ground can see. */
+export const SIGNAL_REACH = 4;
+/** How much harder guns hit a target a signal station of their side can see: it watches the fall of their shot. */
+export const SPOTTED_BONUS = 1.15;
+
+/** A signal station of `side` on a hill or fort within SIGNAL_REACH of `at`, which can see it. */
+export function spotter(state: GameState, side: Side, at: Point): Unit | undefined {
+  return state.units.find((s) => s.side === side && s.type === 'signal' && isHigh(terrainAt(state, s.x, s.y)) && manhattan(s, at) <= SIGNAL_REACH);
+}
+
 export function attackRange(state: GameState, unit: Unit, from: Point): { min: number; max: number } {
   const s = UNIT_STATS[unit.type];
   let max = s.maxRange;
@@ -355,7 +365,8 @@ export function computeDamage(
     difficultyFactor(state, attacker.side, defender.side) *
     flankFactor(state, attacker, defender) *
     veteranFactor(state, attacker) *
-    careerFactor(state, attacker);
+    careerFactor(state, attacker) *
+    (UNIT_STATS[attacker.type].guns && spotter(state, attacker.side, defender) ? SPOTTED_BONUS : 1);
   const raw = (base + luck) * DAMAGE_SCALE * lead * (aHp / 10) * ((100 - stars * dHp) / 100);
   return Math.max(0, Math.floor(raw));
 }
@@ -582,10 +593,10 @@ const NONCOMBATANTS = ['civilian', 'wagon'];
 export const fights = (u: { type: string }): boolean => !NONCOMBATANTS.includes(u.type);
 
 /**
- * Units that count toward an army's strength, and so toward whether it breaks: its fighting men, but not engineers,
- * who are too few to hold a line, and whose safety behind it should not keep an army from breaking.
+ * Units that count toward an army's strength, and so toward whether it breaks: its fighting men, but not engineers
+ * or signal corps, who are too few to hold a line, and whose safety behind it should not keep an army from breaking.
  */
-export const inLine = (u: { type: string }): boolean => fights(u) && u.type !== 'engineer';
+export const inLine = (u: { type: string }): boolean => fights(u) && !['engineer', 'signal', 'ironclad', 'gunboat'].includes(u.type);
 
 export function strength(state: GameState, side: Side): number {
   return state.units.filter((u) => u.side === side && inLine(u)).reduce((s, u) => s + u.hp, 0);

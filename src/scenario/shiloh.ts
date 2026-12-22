@@ -122,6 +122,8 @@ export const SHILOH: Scenario = {
         { id: 'c_statham', side: 'confederate', type: 'infantry', name: '3rd Brigade (Statham)', leader: 'Col. Winfield Statham', x: 14, y: 14, hp: 90 },
       ],
     },
+    // the timberclads that shelled the Confederate right from the river as the first day ended
+    { turn: 9, side: 'union', units: [{ id: 'u_gwin', side: 'union', type: 'gunboat', name: 'Gunboats Tyler and Lexington', leader: 'Lt. William Gwin', x: 20, y: 9, hp: 80 }] },
     { turn: 10, side: 'union', units: [{ id: 'u_ammen', side: 'union', type: 'infantry', name: '10th Brigade (Ammen)', leader: 'Col. Jacob Ammen', x: 17, y: 3 }] },
     {
       turn: 11, side: 'union',

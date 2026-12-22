@@ -1,0 +1,14 @@
+Confederate signal corps
+========================
+
+Made with PixelLab, from the Confederate signal corps prompt in new-units-prompts.md. Flagmen in light gray
+and butternut with signal flags, telescopes, notebooks and night torches, facing right. No season.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Rows 1-2: waving the white flag      2,1  1,2  6,2  used in the game
+Rows 3-4: the red flag, waved, held upright or furled   2,3  6,3  8,3  3,4  5,4  6,4  used; 6,3 is the first pose
+Row 5: telescope and field glasses   1,5  4,5  6,5  used
+Row 6: writing and reading messages  3,6  5,6  used
+Row 7: a burning signal torch        2,7  6,7  used
+Row 8: at ease, the furled flag      2,8  used

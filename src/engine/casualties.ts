@@ -16,6 +16,9 @@ const MEN: Record<UnitType, number> = {
   civilian: 0,
   wagon: 0,
   engineer: 600,
+  signal: 100,
+  ironclad: 200,
+  gunboat: 150,
 };
 
 /** One side's losses in the real battle. A total can be a range, given as words. */

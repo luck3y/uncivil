@@ -25,6 +25,10 @@ A few pictures in the Union artillery sheet, such as the wagons, are wider than 
 | `union-sharpshooter-sheet.png` | 1,1  3,1  5,2  1,5  4,5  2,6  5,6  1,7  4,7  7,7 (mirrored) |
 | `union-engineer-sheet.png` | 5,8  4,1  2,2  1,3  3,3  6,3  2,4  4,4  6,4  1,6  4,6  1,7  2,7  2,8 (mirrored) |
 | `confederate-engineer-sheet.png` | 3,8  2,1  4,2  1,3  3,3  5,4  6,3  2,4  4,4  8,4  1,6  3,6  1,7  2,7  4,8  6,8 |
+| `union-signal-sheet.png` | 6,3  1,1  3,1  8,1  1,2  7,2  1,3  3,3  4,4  6,4  1,5  3,5  6,5  2,6  5,6  2,7  2,8 (mirrored) |
+| `confederate-signal-sheet.png` | 6,3  2,1  1,2  6,2  2,3  3,4  6,4  8,3  1,5  4,5  6,5  3,6  5,6  2,7  6,7  2,8  5,4 |
+| `union-gunboat-sheet.png` | ironclads 1,1  3,1  5,1  2,2  4,2  7,2  1,3  5,3  2,4  1,7  2,7  1,8  3,8; gunboats 1,5  3,5  5,5  7,5  2,6  4,6  6,6  8,6  5,8  7,8  6,7 (mirrored) |
+| `confederate-gunboat-sheet.png` | ironclads 1,1  3,1  5,1  7,1  1,2  3,2  5,2  7,2  2,3  6,3  2,4  6,4  1,8  3,8; gunboats 1,5  3,5  5,5  7,5  2,6  4,6  6,6  8,6  2,8  4,8  6,8 |
 | `confederate-sharpshooter-light-sheet.png` | 1,1  5,1  2,2  6,2  1,4  5,4  2,3  7,3  2,5  6,5, found by outline |
 
 The Confederates come from the light sheets, made from the prompts in

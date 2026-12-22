@@ -31,11 +31,19 @@ POSES = {
     'confederate-civilian': ('right', [(2, 1), (4, 1), (7, 1), (8, 1), (3, 2), (6, 2), (8, 2), (3, 3), (1, 4), (5, 4), (2, 5), (8, 5), (5, 6), (7, 6)]),
     'union-engineer': ('right', [(5, 8), (4, 1), (2, 2), (1, 3), (3, 3), (6, 3), (2, 4), (4, 4), (6, 4), (1, 6), (4, 6), (1, 7), (2, 7), (2, 8)]),
     'confederate-engineer': ('right', [(3, 8), (2, 1), (4, 2), (1, 3), (3, 3), (5, 4), (6, 3), (2, 4), (4, 4), (8, 4), (1, 6), (3, 6), (1, 7), (2, 7), (4, 8), (6, 8)]),
+    'union-signal': ('right', [(6, 3), (1, 1), (3, 1), (8, 1), (1, 2), (7, 2), (1, 3), (3, 3), (4, 4), (6, 4), (1, 5), (3, 5), (6, 5), (2, 6), (5, 6), (2, 7), (2, 8)]),
+    'confederate-signal': ('right', [(6, 3), (2, 1), (1, 2), (6, 2), (2, 3), (3, 4), (6, 4), (8, 3), (1, 5), (4, 5), (6, 5), (3, 6), (5, 6), (2, 7), (6, 7), (2, 8), (5, 4)]),
+    'union-ironclad': ('right', [(1, 1), (3, 1), (5, 1), (2, 2), (4, 2), (7, 2), (1, 3), (5, 3), (2, 4), (1, 7), (2, 7), (1, 8), (3, 8)]),
+    'confederate-ironclad': ('right', [(1, 1), (3, 1), (5, 1), (7, 1), (1, 2), (3, 2), (5, 2), (7, 2), (2, 3), (6, 3), (2, 4), (6, 4), (1, 8), (3, 8)]),
+    'union-gunboat': ('right', [(1, 5), (3, 5), (5, 5), (7, 5), (2, 6), (4, 6), (6, 6), (8, 6), (5, 8), (7, 8), (6, 7)]),
+    'confederate-gunboat': ('right', [(1, 5), (3, 5), (5, 5), (7, 5), (2, 6), (4, 6), (6, 6), (8, 6), (2, 8), (4, 8), (6, 8)]),
     'union-wagon': ('right', [(2, 3), (6, 3), (8, 3), (2, 4), (4, 4), (6, 4), (8, 4)]),
     'confederate-wagon': ('right', [(2, 3), (6, 3), (8, 3), (2, 4), (4, 4), (6, 4), (8, 4)]),
 }
 # kinds whose sheet both sides share
 SHARED = {'civilian': 'art/pixellab/civilians-sheet.png', 'wagon': 'art/pixellab/civilians-sheet.png'}
+# kinds cut from another kind's sheet: the ironclads and the wooden gunboats share each side's boat sheet
+BORROWED = {'ironclad': 'gunboat'}
 # the light Confederate sheets, made from confederate-light-prompts.md
 LIGHT = {
     'confederate-infantry': 'art/pixellab/confederate-infantry-light-sheet.png',
@@ -52,7 +60,7 @@ PAIRED = {'confederate-artillery'}
 # Only gray: horses, wood and bronze share butternut's browns.
 LIGHTEN = {'confederate-cavalry': 0.6, 'confederate-artillery': 0.5}
 # figures that stand on the cell's bottom edge, lifted to stand where the others do
-FEET_AT = {'sharpshooter': 30, 'civilian': 30, 'wagon': 30, 'engineer': 30, 'confederate-infantry': 30}
+FEET_AT = {'sharpshooter': 30, 'civilian': 30, 'wagon': 30, 'engineer': 30, 'signal': 30, 'confederate-infantry': 30}
 
 
 def paired(sheet, col, row):
@@ -107,7 +115,7 @@ if __name__ == '__main__':
         if only and name not in only:
             continue
         side, kind = name.split('-')
-        sheet = Image.open(LIGHT.get(name) or SHARED.get(kind, f'art/pixellab/{side}-{kind}-sheet.png')).convert('RGBA')
+        sheet = Image.open(LIGHT.get(name) or SHARED.get(kind, f'art/pixellab/{side}-{BORROWED.get(kind, kind)}-sheet.png')).convert('RGBA')
         wanted = 'left' if side == 'union' else 'right'
         row = Image.new('RGBA', (32 * len(cells), 32))
         for i, (col, r) in enumerate(cells):

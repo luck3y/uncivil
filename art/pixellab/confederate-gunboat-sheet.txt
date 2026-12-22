@@ -1,0 +1,13 @@
+Confederate gunboats and ironclads
+==================================
+
+Made with PixelLab, from the Confederate gunboats prompt in new-units-prompts.md. River warships facing right,
+the waterline about 4 pixels above the bottom of the cell. The game's ironclads and gunboats are both cut from here.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Rows 1-4: casemate ironclads in rust-brown and dull iron, with a ram
+  1,1  3,1  5,1  7,1  1,2  3,2  5,2  7,2  2,3  6,3  2,4  6,4  ironclads in the game
+Rows 5-6: cottonclads, steamers armored with cotton bales   1,5  3,5  5,5  7,5  2,6  4,6  6,6  8,6  gunboats
+Row 7: firing
+Row 8: steaming                1,8  3,8  ironclads; 2,8  4,8  6,8  gunboats
