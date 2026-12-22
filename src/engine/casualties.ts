@@ -237,6 +237,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 3061, killed: 387, wounded: 2558, missing: 112 }, confederate: { total: 'about 6,000', missing: 4500 } },
     note: 'About 1,500 Confederates were killed or wounded and 4,500 captured or missing. From the battle\'s Wikipedia article.',
   },
+  'bentonville-1865': {
+    strength: { union: side('60,000', 60000), confederate: side('21,900', 21900) },
+    losses: { union: { total: 1527 }, confederate: { total: 2606 } },
+    note: 'For all three days. On the first, only about half of the Union army was there. From the battle\'s Wikipedia article.',
+  },
   'five-forks-1865': {
     strength: { union: side('22,000', 22000), confederate: side('10,600', 10600) },
     losses: { union: { total: 830 }, confederate: { total: 2950 } },

@@ -8,6 +8,7 @@ import { BRANDY_STATION } from './brandystation';
 import { CAMP } from './camp';
 import { BULL_RUN } from './bullrun';
 import { CEDAR_CREEK } from './cedarcreek';
+import { BENTONVILLE } from './bentonville';
 import { CHAMPION_HILL } from './championhill';
 import { CHANCELLORSVILLE } from './chancellorsville';
 import { CHATTANOOGA } from './chattanooga';
@@ -48,7 +49,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS, SAILORS_CREEK];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -285,11 +286,17 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
     confederate:
       "What is left of Hood's army sits on the frozen hills in front of Nashville. It cannot storm the city, and it cannot go home without a victory. So it waits for Thomas to attack, as the enemy waited at Franklin. Half of the generals are gone, many of the men have no shoes, and Forrest has been sent away to Murfreesboro.",
   },
+  [BENTONVILLE.id]: {
+    union:
+      "Three months have passed. Sherman gave Lincoln the city of Savannah for Christmas, and then turned north, through swamps that were thought to be impassable. South Carolina has burned behind him. He is in North Carolina now, a few days' march from fresh shoes, a railroad and the mail. Nobody has seriously tried to stop him since Atlanta, and he has begun to think that nobody will.",
+    confederate:
+      "Three months have passed. Hood has resigned, and Lee has sent for Joe Johnston again. His orders are to concentrate all available forces and drive back Sherman. The forces are the wreck of Hood's army, the garrisons of Charleston and Savannah, one division of Lee's, and some boys of seventeen. But Sherman's two columns have drifted a day apart, and Wade Hampton has found a place to hide an army.",
+  },
   [FIVE_FORKS.id]: {
     union:
-      "Five months have passed. Grant has fought Lee all the way to Petersburg, and lost more men than Lee had. Sherman has marched from Atlanta to the sea, Lincoln has been elected again, and slavery is being voted out of the Constitution. Lee is pinned in his trenches at Petersburg, starving, with one railroad left. Sheridan is sent to take it.",
+      "Grant has fought Lee all the way to Petersburg, and lost more men than Lee had. Sherman has marched to the sea and halfway back, Lincoln has been elected again, and slavery is being voted out of the Constitution. Lee is pinned in his trenches at Petersburg, starving, with one railroad left. Sheridan is sent to take it.",
     confederate:
-      "Five months have passed. The Valley is gone, and Atlanta, and Savannah, and Charleston. For nine months Lee has held Petersburg with fewer men every week, barefoot and living on a handful of corn. One railroad is still open. Lose the crossroads at Five Forks, and it is cut, and Richmond is lost with it.",
+      "The Valley is gone, and Atlanta, and Savannah, and Charleston. For nine months Lee has held Petersburg with fewer men every week, barefoot and living on a handful of corn. One railroad is still open. Lose the crossroads at Five Forks, and it is cut, and Richmond is lost with it.",
   },
   [SAILORS_CREEK.id]: {
     union:

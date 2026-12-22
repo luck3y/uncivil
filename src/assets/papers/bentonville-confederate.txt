@@ -1,0 +1,11 @@
+Bentonville: picture for a Confederate victory
+==============================================
+
+Shows:  The Confederate charge on March 19, 1865, breaking the Union line.
+Battle: Battle of Bentonville, March 19-21, 1865
+Used:   in the newspaper after the battle, when the Confederate side wins
+By:     Alfred R. Waud, 1865
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Opening_of_fight_at_Bentonville_rebel_charge_and_breaking_of_our_line_LCCN2004660908.jpg
+
+A historical picture, not pixel art. Cropped, resized and turned gray for the game.

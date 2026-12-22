@@ -286,6 +286,7 @@ const WEST = new Set([
   'mobile-bay-1864',
   'franklin-1864',
   'nashville-1864',
+  'bentonville-1865',
 ]);
 
 export const theaterOf = (b: Scenario): Theater => (WEST.has(b.id) ? 'West' : 'East');

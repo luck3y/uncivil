@@ -5,7 +5,7 @@ war games, set in the American Civil War. Learn the basics at a **camp of instru
 fight **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Donelson** (February 1862), **Pea Ridge** (March 1862), **Hampton Roads** (March 1862), **Island No. 10** (April 1862), **Shiloh** (April 1862), **New Orleans** (April 1862), **Seven Pines** (May 1862), **Memphis** (June 1862), **Gaines's Mill** (June 1862), **Malvern Hill** (July 1862), **Second Bull Run** (August 1862), **Chantilly** (September 1862), **Antietam**
 (September 1862), **Iuka** (September 1862), **Corinth** (October 1862), **Perryville** (October 1862), **Fredericksburg** (December 1862), **Stones River** (December 1862), **Galveston** (January 1863), **Chancellorsville** (May 1863), **Champion Hill** (May 1863), **Port Hudson** (May 1863), **Brandy Station** (June 1863), **Gettysburg** (July 1863),
 **Chickamauga** (September 1863), **Chattanooga** (November 1863), **Olustee** (February 1864), **The Wilderness**
-(May 1864), **Spotsylvania** (May 1864), **Cold Harbor** (June 1864), **Atlanta** (July 1864), **the Crater** (July 1864), **Mobile Bay** (August 1864), **Cedar Creek** (October 1864), **Franklin** (November 1864), **Nashville** (December 1864), **Five Forks** (April 1865) and **Sailor's Creek** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
+(May 1864), **Spotsylvania** (May 1864), **Cold Harbor** (June 1864), **Atlanta** (July 1864), **the Crater** (July 1864), **Mobile Bay** (August 1864), **Cedar Creek** (October 1864), **Franklin** (November 1864), **Nashville** (December 1864), **Bentonville** (March 1865), **Five Forks** (April 1865) and **Sailor's Creek** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
@@ -526,6 +526,12 @@ Nobody won the real battle, so here either side can win by taking a place.
 - **Union** wins by capturing Shy's Hill within 14 turns, or by breaking the Confederate army (below 20%).
 - **Confederates** win by holding Shy's Hill through turn 14, by capturing Fort Negley, or by breaking the Union army (below 10%).
 
+### Bentonville victory conditions
+
+- Whoever holds the Morris farm at the end of turn 12 wins.
+- Either side also wins by breaking the other army (below 10%).
+- Union reinforcements arrive on turns 3, 5 and 7, and Confederate ones on turns 3 and 4.
+
 ### Five Forks victory conditions
 
 - **Union** wins by capturing Five Forks, or by breaking the Confederate force (below 5%).
@@ -643,7 +649,7 @@ Wilson's Creek 57%, Fort Donelson 67%, Pea Ridge 54%, Hampton Roads 62%, Island 
 Iuka 46%, Corinth 48%, Perryville 49%, Fredericksburg 37%, Stones River 62%, Galveston 39%, Chancellorsville 58%, Champion Hill 64%, Port Hudson 61%,
 Brandy Station 61%, Gettysburg 71%, Chickamauga 62%, Chattanooga 52%, Olustee 46%, the Wilderness 57%,
 Spotsylvania 33%, Cold Harbor 34%, Atlanta 68%, the Crater 60%, Mobile Bay 66%, Cedar Creek 49%, Franklin 69%, Nashville 57%,
-Five Forks 67% and Sailor's Creek 50%. The side that won the real battle is favoured, but neither side should be sure of winning.
+Bentonville 46%, Five Forks 67% and Sailor's Creek 50%. The side that won the real battle is favoured, but neither side should be sure of winning.
 Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side
 from being routed before its last reinforcements are up.

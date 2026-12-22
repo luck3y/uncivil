@@ -282,6 +282,23 @@ EXTRA = [
         '..##ccccccoooooo##...',
         '....###########......',
     ]),
+    # Bentonville: a longleaf pine, for the woods that Johnston hid an army in, on pine green, peach blossom and tar
+    (('#3f6b45', '#e0a3a8', '#4a3b32'), [
+        '..........#..........',
+        '.........#c#.........',
+        '........#ccc#........',
+        '.......#ccccc#.......',
+        '......##ccccc##......',
+        '.....#ccccccccc#.....',
+        '......##ccccc##......',
+        '....##ccccccccc##....',
+        '...#ccccccccccccc#...',
+        '....####ccccc####....',
+        '..##ccccccccccccc##..',
+        '..#######ooo#######..',
+        '........#ooo#........',
+        '........#####........',
+    ]),
 ]
 
 

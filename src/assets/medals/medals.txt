@@ -2,12 +2,12 @@ Campaign medals
 ===============
 
 Cut out of art/pixellab/medals-sheet-1.png and medals-sheet-2.png by art/pixellab/build_medals.py.
-1848x192 pixels, 42 columns of 44x64, transparent background.
+1892x192 pixels, 43 columns of 44x64, transparent background.
 
 Rows: bronze (1 star), silver (2 stars), gold (3 stars). Bronze and silver are the gold medals recolored.
 Columns: the tutorial (drawn for Fort Sumter, where it once was), First Bull Run, Wilson's Creek, Fort Donelson, Shiloh, Gaines's Mill, Second Bull Run, Antietam,
 Perryville, Fredericksburg, Stones River, Chancellorsville, Champion Hill, Brandy Station, Gettysburg, Chickamauga, Chattanooga,
-The Wilderness, Spotsylvania, Cold Harbor, Atlanta, Cedar Creek, Franklin, Nashville, Five Forks, then Galveston, Mobile Bay, Hampton Roads, Memphis, the Crater, New Orleans, Port Hudson, Island No. 10, Corinth, Seven Pines, Pea Ridge, Iuka, Olustee, Chantilly, Malvern Hill and Sailor's Creek (drawn by the script on the blank medal), and last a plain gray
+The Wilderness, Spotsylvania, Cold Harbor, Atlanta, Cedar Creek, Franklin, Nashville, Five Forks, then Galveston, Mobile Bay, Hampton Roads, Memphis, the Crater, New Orleans, Port Hudson, Island No. 10, Corinth, Seven Pines, Pea Ridge, Iuka, Olustee, Chantilly, Malvern Hill, Sailor's Creek and Bentonville (drawn by the script on the blank medal), and last a plain gray
 medal (first row only) for a battle not won yet.
 
 honors.png: 256x64 pixels, four 64x64 frames from medals-sheet-2.png: the Union campaign medal (eagle, dark blue ribbon),

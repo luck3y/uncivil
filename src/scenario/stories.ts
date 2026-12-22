@@ -60,7 +60,7 @@ export const STORIES: Record<string, Story> = {
     note: 'His first wife was the daughter of Samuel Cooper, the highest-ranking general in the Confederate army. In 1897 he was made a major general, and retired a month later because he had turned 64.',
   },
   aswilliams: {
-    note: "He had been a judge, a banker, a newspaper owner and the postmaster of Detroit. Men of his division found Lee's lost orders, wrapped around some cigars, before Antietam.",
+    note: "He had been a judge, a banker, a newspaper owner and the postmaster of Detroit. Men of his division found Lee's lost orders, wrapped around some cigars, before Antietam. He led his division from March 1862 to the end of the war, was given a corps to look after three times, and never once to keep.",
   },
   drjones: {
     note: "His wife's brother, a Union colonel, was killed at Antietam in the attack on Jones's own part of the line. Jones already had a weak heart, and died four months later.",
@@ -186,6 +186,15 @@ export const STORIES: Record<string, Story> = {
   },
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
+  },
+  carlin: {
+    note: "At Bentonville he told his men \"No use, boys,\" and was nearly captured himself. He stayed in the army for 28 more years, and died on a train in Montana.",
+  },
+  jdmorgan: {
+    note: "Before the war he was a sailor on a ship whose crew mutinied and set fire to it, and he spent two weeks in a lifeboat. At Bentonville he was attacked from three sides, behind log works that he had built without being asked. He was 54, one of the oldest division commanders in Sherman's army.",
+  },
+  taliaferro: {
+    note: "He complained about Stonewall Jackson to his friends in politics, and Jackson protested when he was promoted. Then Jackson kept giving him a division to lead. In July 1863 he held Fort Wagner against the 54th Massachusetts. The name is said \"Tolliver.\"",
   },
   tomcuster: {
     note: "He was the first soldier to receive the Medal of Honor twice, for flags he took on April 3 and April 6, 1865. After the second he had a bullet hole in his face, and his brother had to arrest him to get him to a surgeon. Both brothers were killed at the Little Bighorn.",

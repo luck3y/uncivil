@@ -1108,6 +1108,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'nashville-confederate', caption: 'Colonel Hill falls at Redoubt 3, sketched by George Ellsbury.' },
     },
   },
+  'bentonville-1865': {
+    place: 'Johnston County, North Carolina',
+    wikipedia: wiki('Battle_of_Bentonville'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'JOHNSTON FAILS TO CRUSH SLOCUM!',
+        deck: 'A hidden army comes out of the woods, and has to go back in.',
+        text: "General Sherman was told that the enemy was in front of him, and said that it was only cavalry. It was General Johnston, with everybody he could find. For a few hours on Sunday afternoon half of our army was in great danger from the other half's opinion.\n\nGeneral Morgan's division fought from both sides of its own breastworks. General Slocum has sent several messages. The first of them says that no help is needed, and he would like it back.",
+      },
+      confederate: {
+        headline: "HALF OF SHERMAN'S ARMY BEATEN!",
+        deck: 'Johnston strikes from the pines and takes the Goldsboro Road.',
+        text: "They said that nobody was left in North Carolina to fight. On Sunday the pine woods by the Goldsboro Road were full of them. Two Yankee corps were caught one behind the other, and were driven past their own hospital and their general's lunch.\n\nThere were so many Confederate generals on the field that privates were seen saluting trees, to be safe. The other half of Sherman's army is expected tomorrow. General Johnston expects it too.",
+      },
+    },
+    history: {
+      headline: 'THE LAST CHARGE OF THE ARMY OF TENNESSEE',
+      deck: "Johnston surprises half of Sherman's army, but cannot break it.",
+      text: "On March 19, 1865, Slocum's wing of Sherman's army ran into Johnston's whole force across the Goldsboro Road. In the afternoon the Confederates charged out of the woods and drove Carlin's division back a mile. Morgan's division held on, nearly surrounded, and the Twentieth Corps stopped the attack at the Morris farm.\n\nSherman arrived with the rest of his army the next day. On the night of the 21st Johnston slipped away over Mill Creek, and on April 26 he surrendered.",
+      losses: 'Killed, wounded and missing in three days: Union about 1,500, Confederate about 2,600.',
+    },
+    pictures: {
+      union: { file: 'bentonville-union', caption: "Mower's division turns the Confederate left on the third day. Frank Leslie's Illustrated Newspaper, April 22, 1865." },
+      confederate: { file: 'bentonville-confederate', caption: 'The Confederate charge breaks the Union line. Pencil sketch by Alfred Waud, 1865.' },
+    },
+  },
   'five-forks-1865': {
     place: 'Dinwiddie County, Virginia',
     wikipedia: wiki('Battle_of_Five_Forks'),

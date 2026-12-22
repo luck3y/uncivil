@@ -106,6 +106,11 @@ const LIVES: Record<string, [page: string, years: string]> = {
   hollins: ['George_N._Hollins', '1799–1878'],
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
+  // Bentonville
+  carlin: ['William_Carlin', '1829–1903'],
+  jdmorgan: ['James_D._Morgan', '1810–1896'],
+  taliaferro: ['William_B._Taliaferro', '1822–1898'],
+  aswilliams: ['Alpheus_S._Williams', '1810–1878'],
   // Sailor's Creek
   tomcuster: ['Thomas_Custer', '1845–1876'],
   custislee: ['Custis_Lee', '1832–1913'],
@@ -373,7 +378,6 @@ const WAITING: [id: string, name: string, side: Side, page: string, years: strin
   ['ruger', 'Thomas H. Ruger', 'union', 'Thomas_H._Ruger', '1833–1907', "Led a division at Culp's Hill at Gettysburg, and another in the thick of the fighting at Franklin."],
   ['mlsmith', 'Morgan L. Smith', 'union', 'Morgan_Lewis_Smith', '1822–1874', 'Led a brigade at Fort Donelson and Shiloh, and a division at Chattanooga and Atlanta. His brother Giles was a Union general too.'],
   ['wheaton', 'Frank Wheaton', 'union', 'Frank_Wheaton', '1833–1903', "Led a division of the VI Corps in the Shenandoah Valley and at Sailor's Creek, where his men captured Robert E. Lee's son Custis."],
-  ['aswilliams', 'Alpheus S. Williams', 'union', 'Alpheus_S._Williams', '1810–1878', 'Led his division from March 1862 to the end of the war, longer than anyone else in the Union army. He took over the XII Corps at Antietam and Gettysburg, and was never given one to keep.'],
   ['drjones', 'David R. Jones', 'confederate', 'David_Rumph_Jones', '1825–1863', "Led a division at Second Bull Run, and held the right of Lee's line at Antietam, facing Burnside's Bridge."],
   ['pattonanderson', 'Patton Anderson', 'confederate', 'James_Patton_Anderson', '1822–1872', "Led a brigade at Shiloh and a division at Perryville. He was shot in the jaw at Jonesborough in 1864, and came back against his doctors' orders for the end of the war."],
   ['jcbrown', 'John C. Brown', 'confederate', 'John_C._Brown', '1827–1889', 'Led a division at Atlanta and at Franklin, where he was wounded. Later the governor of Tennessee.'],

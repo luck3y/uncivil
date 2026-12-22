@@ -122,7 +122,7 @@ function effectiveOrder(state: GameState, u: Unit): AIOrder {
         return { kind: 'defend', x: obj.x, y: obj.y, radius: 1 };
       }
     }
-    if (o.untilTurn !== undefined && state.turn >= o.untilTurn) return { kind: 'attack' };
+    if (o.untilTurn !== undefined && state.turn >= o.untilTurn) return (o.kind === 'defend' && o.then) || { kind: 'attack' };
     if (o.hunt) {
       const prey = state.units.filter((e) => o.hunt!.includes(e.id));
       if (prey.length) {

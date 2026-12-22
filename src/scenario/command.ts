@@ -1020,6 +1020,37 @@ export const COMMANDS: Record<string, Command[]> = {
       corps('Cavalry Corps', 'Forrest', '', [div("Chalmers's Division", 'Chalmers', 'c_rucker')], { at: 'away' }),
     ], { at: { x: 12, y: 15 } }),
   ],
+  'bentonville-1865': [
+    army("Sherman's army", 'Sherman', '', [
+      corps('Army of Georgia', 'Slocum', '', [
+        corps('XIV Corps', 'J. C. Davis', 'u_houghtaling', [
+          div('1st Division', 'Carlin', 'u_hobart u_buell u_miles'),
+          div('2nd Division', 'J. D. Morgan', 'u_vandever u_mitchell u_fearing'),
+          div('3rd Division', 'Baird', 'u_hunter'),
+        ]),
+        corps('XX Corps', 'Williams', 'u_webb', [
+          div('1st Division', 'N. Jackson', 'u_selfridge u_hawley u_robinson'),
+          div('3rd Division', 'Ward', 'u_case u_dustin u_cogswell'),
+        ]),
+      ]),
+      div('Cavalry Division', 'Kilpatrick', 'u_atkins'),
+    ], { at: 'away' }),
+    army('Army of the South', 'J. E. Johnston', '', [
+      corps('Army of Tennessee', 'A. P. Stewart', '', [
+        div("Stewart's Corps", 'Walthall', 'c_loring c_walthall'),
+        div("Lee's Corps", 'D. H. Hill', 'c_palmer c_pettus c_clayton'),
+        div("Cheatham's Corps", 'Bate', 'c_smith c_kenan c_field'),
+      ]),
+      corps("Bragg's command", 'Bragg', 'c_starr', [
+        div("Hoke's Division", 'Hoke', 'c_kirkland c_devane c_zachry c_hagood c_nethercutt'),
+      ]),
+      corps("Hardee's Corps", 'Hardee', '', [
+        div("Taliaferro's Division", 'Taliaferro', 'c_elliott c_butler'),
+        div("McLaws's Division", 'McLaws', 'c_kennedy c_harrison'),
+      ]),
+      corps('Cavalry', 'Hampton', 'c_law'),
+    ], { at: { x: 15, y: 1 } }),
+  ],
 
   'five-forks-1865': [
     army('Army of the Shenandoah', 'Sheridan', '', [

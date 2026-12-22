@@ -180,6 +180,10 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Bentonville
+  carlin: { face: 'gaunt', hair: BROWN, style: 'short', beard: 'goatee', moustache: 'droop', brow: 'stern' },
+  jdmorgan: { face: 'gaunt', hair: DARK, style: 'short', beard: 'whiskers', brow: 'calm', lined: true },
+  taliaferro: { face: 'oval', hair: DARK, style: 'wavy', beard: 'long', moustache: 'thick', brow: 'calm' },
   // Sailor's Creek
   tomcuster: { face: 'gaunt', hair: BROWN, style: 'wavy', moustache: 'thick', brow: 'calm' },
   custislee: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
@@ -625,6 +629,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'cedar-creek-1864': ['camp', 'cavalry', 'horsemen'],
   'franklin-1864': ['charge', 'infantry', 'gun'],
   'nashville-1864': ['fort', 'horsemen', 'charge'],
+  'bentonville-1865': ['general', 'charge', 'infantry'],
   'five-forks-1865': ['cavalry', 'infantry', 'general'],
   'sailors-creek-1865': ['cavalry', 'general', 'infantry'],
 };

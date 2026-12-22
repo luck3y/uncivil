@@ -48,6 +48,7 @@ export const BATTLE_PLACES: Record<string, LatLon> = {
   'cedar-creek-1864': [39.02, -78.29],
   'franklin-1864': [35.92, -86.87],
   'nashville-1864': [36.16, -86.78],
+  'bentonville-1865': [35.3, -78.32],
   'five-forks-1865': [37.14, -77.62],
   'sailors-creek-1865': [37.31, -78.23],
 };
