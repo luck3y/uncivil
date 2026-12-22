@@ -3,6 +3,6 @@ Union cavalry
 
 Made with PixelLab. One figure, 32x32 pixels. No season.
 
-Union horseman in dark blue on a light brown horse, saber raised.
+Union horseman in dark blue with a kepi, trotting on a brown horse.
 Faces left.
-From art/pixellab/union-cavalry-sheet.png, column 1, row 2.
+From art/pixellab/union-cavalry-sheet.png, column 1, row 1: the first of the poses.

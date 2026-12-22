@@ -1,86 +1,26 @@
 Union cavalry
 =============
 
-Made with PixelLab. Horsemen in dark blue, facing left unless a line says right. No season.
+Made with PixelLab, from the "Cavalry" prompt in union-prompts.md, with the Confederate cavalry sheet as the
+reference image. Stocky horsemen in dark blue with kepis or black slouch hats, facing right, on chestnut, bay,
+dun and gray horses. No season. The game's Union cavalry are cut from this sheet by build_soldiers.py, which
+turns them to face left. It replaced union-cavalry-sheet-thin.png, whose riders looked thin beside the
+Confederates'. Its cells follow the Confederate sheet's one for one. It keeps to the 32-pixel grid; a few saber
+tips and tails cross a cell's edge by a pixel or two, and build_soldiers.py drops those specks.
 
 Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
 
-Row 1
-  1,1  dark brown horse
-  2,1  black-brown horse, saber raised, facing right
-  3,1  light brown horse
-  4,1  light brown horse, dark slouch hat, facing right
-  5,1  black horse, bugler
-  6,1  chestnut horse, carbine or pistol, trotting
-  7,1  chestnut horse, bugler
-  8,1  white horse
-
-Row 2
-  1,2  light brown horse, saber raised (used in the game)
-  2,2  brown horse
-  3,2  dark brown horse, pistol raised
-  4,2  gray-brown horse, carbine, trotting
-  5,2  light brown horse
-  6,2  black horse, carbine
-  7,2  dark brown horse, carbine
-  8,2  gray-brown horse
-
-Row 3
-  1,3  dark brown horse
-  2,3  tan horse
-  3,3  chestnut horse, pistol pointed
-  4,3  black horse, saber upright, trotting
-  5,3  dark brown horse, red and white flag
-  6,3  light brown horse, pistol, trotting
-  7,3  light brown horse, trotting
-  8,3  gray-brown horse
-
-Row 4
-  1,4  black horse
-  2,4  chestnut horse, blue flag
-  3,4  gray-brown horse, saber or carbine raised
-  4,4  dark chestnut horse
-  5,4  dark brown horse, carbine raised
-  6,4  dark brown horse, rider with a lighter coat and hat
-  7,4  black horse
-  8,4  white horse, bugler
-
-Row 5
-  1,5  black horse
-  2,5  tan horse, trotting
-  3,5  chestnut horse, saber upright, red and white flag
-  4,5  chestnut horse
-  5,5  dark brown horse, saber raised
-  6,5  brown horse, trotting
-  7,5  dark brown horse
-  8,5  chestnut horse
-
-Row 6
-  1,6  black-brown horse, saber out, facing right
-  2,6  light brown horse, facing right
-  3,6  chestnut horse, facing right
-  4,6  light brown horse, pistol, facing right
-  5,6  white horse
-  6,6  white horse, trotting
-  7,6  gray horse
-  8,6  dark brown horse
-
-Row 7
-  1,7  black-brown horse
-  2,7  dark chestnut horse, bugle or pistol, trotting
-  3,7  gray horse, trotting
-  4,7  light brown horse, officer with gold on his coat, trotting
-  5,7  dark brown horse
-  6,7  chestnut horse, bugler, trotting
-  7,7  gray horse, rider with a hand to his face
-  8,7  dark chestnut horse
-
-Row 8
-  1,8  black-brown horse, facing right
-  2,8  chestnut horse, facing right
-  3,8  chestnut horse
-  4,8  black horse, saber upright
-  5,8  chestnut horse
-  6,8  black-brown horse
-  7,8  chestnut horse
-  8,8  white horse
+Row 1: trotting, saber raised or carbine up (6,1 on a gray horse)
+  1,1  2,1  6,1  used in the game
+Row 2: trotting, carbine or saber held up, some in black slouch hats (7-8 on gray horses)
+Row 3: galloping, carbine or saber pointing forward (7,3 on a gray horse)
+  1,3  4,3  7,3  used in the game
+Row 4: standard bearers with the Stars and Stripes (1-3), blue regimental flags with a gold eagle (5, 6, 8),
+  a rider with a lance (7)
+  2,4  used in the game. The flag of 3,4 crosses into 2,4's cell.
+Row 5: officers with gold braid and a plume in the hat, pointing (3, 5, 7, 8 on gray horses)
+  5,5  used in the game
+Row 6: buglers (1-4), riders firing a carbine or revolver
+  1,6  used in the game
+Row 7: halted, rider at ease
+Row 8: walking, rider holding the reins

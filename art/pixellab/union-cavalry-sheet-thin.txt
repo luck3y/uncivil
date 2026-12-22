@@ -1,0 +1,89 @@
+Union cavalry (thin, no longer used)
+====================================
+
+Replaced by union-cavalry-sheet.png: these riders looked thin beside the Confederates'.
+The cells marked as used below were used until then.
+
+Made with PixelLab. Horsemen in dark blue, facing left unless a line says right. No season.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Row 1
+  1,1  dark brown horse
+  2,1  black-brown horse, saber raised, facing right
+  3,1  light brown horse
+  4,1  light brown horse, dark slouch hat, facing right
+  5,1  black horse, bugler
+  6,1  chestnut horse, carbine or pistol, trotting
+  7,1  chestnut horse, bugler
+  8,1  white horse
+
+Row 2
+  1,2  light brown horse, saber raised (used in the game)
+  2,2  brown horse
+  3,2  dark brown horse, pistol raised
+  4,2  gray-brown horse, carbine, trotting
+  5,2  light brown horse
+  6,2  black horse, carbine
+  7,2  dark brown horse, carbine
+  8,2  gray-brown horse
+
+Row 3
+  1,3  dark brown horse
+  2,3  tan horse
+  3,3  chestnut horse, pistol pointed
+  4,3  black horse, saber upright, trotting
+  5,3  dark brown horse, red and white flag
+  6,3  light brown horse, pistol, trotting
+  7,3  light brown horse, trotting
+  8,3  gray-brown horse
+
+Row 4
+  1,4  black horse
+  2,4  chestnut horse, blue flag
+  3,4  gray-brown horse, saber or carbine raised
+  4,4  dark chestnut horse
+  5,4  dark brown horse, carbine raised
+  6,4  dark brown horse, rider with a lighter coat and hat
+  7,4  black horse
+  8,4  white horse, bugler
+
+Row 5
+  1,5  black horse
+  2,5  tan horse, trotting
+  3,5  chestnut horse, saber upright, red and white flag
+  4,5  chestnut horse
+  5,5  dark brown horse, saber raised
+  6,5  brown horse, trotting
+  7,5  dark brown horse
+  8,5  chestnut horse
+
+Row 6
+  1,6  black-brown horse, saber out, facing right
+  2,6  light brown horse, facing right
+  3,6  chestnut horse, facing right
+  4,6  light brown horse, pistol, facing right
+  5,6  white horse
+  6,6  white horse, trotting
+  7,6  gray horse
+  8,6  dark brown horse
+
+Row 7
+  1,7  black-brown horse
+  2,7  dark chestnut horse, bugle or pistol, trotting
+  3,7  gray horse, trotting
+  4,7  light brown horse, officer with gold on his coat, trotting
+  5,7  dark brown horse
+  6,7  chestnut horse, bugler, trotting
+  7,7  gray horse, rider with a hand to his face
+  8,7  dark chestnut horse
+
+Row 8
+  1,8  black-brown horse, facing right
+  2,8  chestnut horse, facing right
+  3,8  chestnut horse
+  4,8  black horse, saber upright
+  5,8  chestnut horse
+  6,8  black-brown horse
+  7,8  chestnut horse
+  8,8  white horse

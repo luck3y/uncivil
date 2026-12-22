@@ -40,24 +40,38 @@ Row 8: a drummer with a drum, a bugler, and men standing at ease with rifles gro
 
 ## Cavalry
 
+The first Union cavalry sheet has small heads, thin riders and dark horses beside the stocky Confederate
+cavalry. This asks for the Confederate build. Give PixelLab `confederate-cavalry-light-sheet.png` as the
+reference image, for the build, size and layout. Save the result as `union-cavalry-sheet.png` (keep the old
+one as `union-cavalry-sheet-thin.png`).
+
 ```
 Pixel art sprite sheet on a 256x256 transparent canvas: an 8 by 8 grid of 32x32 cells, one horse and
 rider centered in each cell, nothing crossing into the next cell, no ground and no shadows. American
-Civil War Union cavalry, side view turned slightly toward the viewer, all facing right, hooves 2 pixels
-above the bottom of the cell, horse and rider small enough to fit the cell with a pixel to spare.
-Crisp 1-pixel dark outline, limited palette, readable at small size.
-Riders in short dark blue shell jackets in a clear medium navy (base #2b4f9e, shade #1c3570), never
-black, with yellow cavalry trim on the collar and seams, sky-blue trousers (#8fb0e0), dark blue kepis
-or black slouch hats, black boots, black belts. Horses mostly bay, chestnut and brown, a few black or
-gray, dark tack with a blue saddle blanket edged in yellow.
+Civil War Union cavalry, like the reference image but in Union blue. Side view turned slightly toward
+the viewer, all facing right, hooves 2 pixels above the bottom of the cell, horse and rider about 27
+pixels wide and 27 pixels tall, fitting the cell with a pixel to spare. Crisp 1-pixel dark outline,
+limited palette, readable at small size.
+Chunky, stocky proportions, as in a matching set of chibi-style wargame figures: the rider has a BIG
+head about one third of his height, a round face, broad shoulders and thick arms, sitting tall in the
+saddle; the horse is compact and sturdy, with a deep chest, a thick neck and short, thick legs. Not
+lean, not lanky, no small heads, no long thin legs.
+Riders in short dark blue shell jackets in a clear medium navy (base #2b4f9e, shade #1c3570, highlight
+#4a72c4), never black, with yellow cavalry trim on the collar and seams, sky-blue trousers (#8fb0e0),
+dark blue kepis or black slouch hats, black boots, white crossbelts. Horses in BRIGHT, warm colors that
+stand out from the dark blue riders: bright chestnut and copper red (#b8602a), light bay (#a8743c),
+golden dun (#d4a45c), a few light gray (#b8b8b8), never dark brown and never black. A blue saddle
+blanket edged in yellow.
 Rows 1-2: trotting and galloping, saber raised or Spencer carbine held up.
 Row 3: charging at full gallop, saber pointing forward.
-Row 4: a rider with a swallow-tailed Stars and Stripes guidon on a lance, and a standard bearer with
-a small blue regimental flag with a gold eagle, flags fully inside the cell.
-Row 5: officers on fine horses in dark blue with gold shoulder straps and a hat plume, pointing ahead.
+Row 4: a standard bearer with a small swallow-tailed Stars and Stripes guidon on a lance, and a rider
+with a small blue regimental flag with a gold eagle, flags fully inside the cell, never crossing into
+the next cell.
+Row 5: officers on fine horses in dark blue with gold shoulder straps and a plume in the hat, pointing
+ahead.
 Row 6: a bugler on horseback, and riders firing a carbine or revolver.
 Row 7: halted, horse standing, rider at ease.
-Row 8: dismounted troopers standing beside their horses, holding the reins.
+Row 8: walking, horse at a walk, rider holding the reins.
 ```
 
 ## Artillery
