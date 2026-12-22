@@ -93,6 +93,16 @@
       #about p, #about ul { margin: 0 0 10px; }
     </style>
     <meta name="google-site-verification" content="_fjSKQzZLtyaK1lodMWvQ31KICWTqjYciKkcQW8FnXk" />
+    <!-- Cloudflare Web Analytics counts visits, without cookies. Only on the real site, so that testing isn't counted. -->
+    <script>
+      if (location.hostname === 'uncivil.zaptillion.net') {
+        const counter = document.createElement('script');
+        counter.type = 'module';
+        counter.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        counter.setAttribute('data-cf-beacon', '{"token": "fbe1e4f629dc4d46bf529e349b94f066"}');
+        document.head.append(counter);
+      }
+    </script>
   </head>
   <body>
     <div id="game"><p id="loading">The game is loading…</p><p id="turn">Turn your phone sideways for a bigger battlefield.</p></div>
@@ -108,7 +118,7 @@
         <li>Choose Easy, Normal or Hard against the computer.</li>
       </ul>
       <h2>The battles</h2>
-      <p>First Bull Run, Wilson's Creek, Fort Donelson, Shiloh, Gaines's Mill, Second Bull Run, Antietam, Perryville, Fredericksburg, Stones River, Chancellorsville, Champion Hill, Brandy Station, Gettysburg, Chickamauga, Chattanooga, the Wilderness, Spotsylvania, Cold Harbor, Atlanta, Cedar Creek, Franklin, Nashville and Five Forks.</p>
+      <p>First Bull Run, Wilson's Creek, Fort Donelson, Hampton Roads, Shiloh, Memphis, Gaines's Mill, Second Bull Run, Antietam, Perryville, Fredericksburg, Stones River, Galveston, Chancellorsville, Champion Hill, Brandy Station, Gettysburg, Chickamauga, Chattanooga, the Wilderness, Spotsylvania, Cold Harbor, Atlanta, the Crater, Mobile Bay, Cedar Creek, Franklin, Nashville and Five Forks.</p>
       <p>Leaders and units are historical, and the dialog between turns is dramatized, with some lines taken from period accounts. After each battle, newspapers report the result, and historical mode shows what each unit really did.</p>
     </main>
     <noscript><p style="color:#efe3c2;font:16px Georgia,serif;text-align:center">Most Uncivil needs JavaScript to play.</p></noscript>

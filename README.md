@@ -261,6 +261,9 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 **Settings > Pages > Source: GitHub Actions**. The game is then at
 `https://<your-user>.github.io/<repo-name>/`.
 
+The page at uncivil.zaptillion.net counts visits with Cloudflare Web Analytics, which uses no cookies: how many, from which country, on what kind of
+browser, and from which link. It does not see anything done in the game. A copy running anywhere else counts nothing (the script is in `index.html`).
+
 ## How to play
 
 - Click one of your units to see where it can move (blue). Click a blue tile to move, then choose **Attack**, **Capture**, **Wait** or **Cancel** (engineers have **Lay bridge**, **Burn bridge** and **Dig in** too, then a brown box to click for where). Hover over the (i) beside a button to see what it does.
