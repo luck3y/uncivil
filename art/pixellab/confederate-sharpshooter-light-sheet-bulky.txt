@@ -1,0 +1,19 @@
+Confederate sharpshooters, light (bulky, no longer used)
+========================================================
+
+Replaced by confederate-sharpshooter-light-sheet.png: these men were drawn bigger and bulkier than the Union's.
+The cells marked as used below were used until then.
+
+Made with PixelLab, from the sharpshooter prompt in confederate-light-prompts.md. Riflemen in light gray or
+pale butternut with telescopic-sighted rifles, facing right. No season. The game's Confederate sharpshooters
+are cut from this sheet, by outline with loose_cells.py like the cavalry and artillery.
+
+Each line starts with column,row, counted from 1 at the top left. Gray in columns 1-3 or 1-4, butternut after.
+
+Rows 1-2: kneeling on one knee and aiming (1,1 5,1 2,2 6,2 used)
+Row 3: standing and aiming, the telescope at the eye (2,3 7,3 used)
+Row 4: standing and aiming (1,4 5,4 used)
+Row 5: crouching behind a stump, aiming (2,5 6,5 used)
+Row 6: reloading with the rifle upright
+Row 7: spotters with field glasses and officers pointing
+Row 8: standing at ease, rifle on the shoulder

@@ -1,0 +1,29 @@
+Confederate infantry, light (thin, no longer used)
+==================================================
+
+Replaced by confederate-infantry-light-sheet.png: these men looked tall and thin beside the Union's.
+The cells marked "used in the game" below were used until then.
+
+Made with PixelLab, from the infantry prompt in confederate-light-prompts.md. Foot soldiers in light cadet
+gray, a few in pale butternut, facing right. No season. The game's Confederate infantry are cut from this
+sheet, which replaced confederate-infantry-sheet.png, whose dark grays were lost on the map.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels. Most figures stand
+on the bottom edge of the cell; build_soldiers.py lifts them to stand where the other soldiers do.
+
+Row 1: marching, rifle on the shoulder (1-4 gray, 5-6 butternut standing, 7-8 gray standing)
+  1,1  used in the game
+Row 2: walking with pack (1-5 gray, 6-8 butternut)
+  3,2  used in the game
+Row 3: standing and firing (1-6 gray, 7-8 butternut)
+  1,3  used in the game, the first pose
+  4,3  used in the game
+  7,3  used in the game
+Row 4: kneeling and firing (1-6 gray, 7-8 butternut)
+  2,4  5,4  used in the game
+Row 5: charging with bayonet (1-6 gray, 7-8 butternut)
+  3,5  6,5  7,5  used in the game
+Row 6: color bearers with the Confederate battle flag (1-5 gray, 6-8 butternut)
+  2,6  used in the game. The flag reaches the top of the cell, so this figure stands 2 pixels lower.
+Row 7: officers with sword or pistol (1-3), sergeants with red chevrons (4-6), soldiers standing (7-8)
+Row 8: a drummer (1,8), a bugler (2,8), men at ease with rifles grounded (3-8)

@@ -5,4 +5,4 @@ Made with PixelLab. One figure, 32x32 pixels. No season.
 
 Confederate foot soldier in light gray, standing and firing.
 Faces right.
-From art/pixellab/confederate-infantry-light-sheet.png, column 1, row 3: the first of the poses.
+From art/pixellab/confederate-infantry-light-sheet.png, column 2, row 3: the first of the poses.

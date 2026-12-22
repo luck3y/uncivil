@@ -3,9 +3,9 @@ Confederate artillery poses
 
 Made with PixelLab. A row of 10 figures, 32x32 pixels each. No season. Faces right.
 Each unit keeps one of these poses all battle, chosen from its name.
-Cut out by art/pixellab/build_soldiers.py from art/pixellab/confederate-artillery-light-sheet.png, whose rows sit
-off the 32-pixel grid, so each gun and its crew are found by their outlines (loose_cells.py). The gunners'
-grays are lifted a little by lighten.py.
-From left to right, column,row: 2,1, 3,1, 5,1, 6,2, 1,3, 5,3, 7,3, 4,5, 6,5, 1,6.
-Bronze Napoleons and iron rifles, gunners ramming, aiming, carrying ammunition, and an officer with a sword.
+Cut out by art/pixellab/build_soldiers.py from art/pixellab/confederate-artillery-light-sheet.png, which draws each
+gun across two cells: the gun and the gunner behind it are cut out, and the end of the trail trimmed to fit.
+The gunners' grays are lifted a little by lighten.py.
+From left to right, the left cell of each picture, column,row: 3,1, 5,1, 1,2, 1,3, 5,3, 1,4, 3,4, 1,5, 1,6, 3,6.
+Bronze Napoleons and iron rifles, gunners ramming, aiming and firing, and an officer with a sword.
 The first is also confederate-artillery.png.

@@ -20,13 +20,13 @@ import loose_cells  # noqa: E402
 # column, row in the sheet, counted from 1, as in the sheets' text files; the sheet's own facing
 POSES = {
     'union-infantry': ('right', [(7, 1), (3, 1), (2, 2), (3, 2), (1, 3), (2, 3), (8, 1), (4, 1), (6, 1), (7, 3), (5, 3)]),
-    'confederate-infantry': ('right', [(1, 3), (2, 4), (3, 5), (1, 1), (3, 2), (5, 4), (6, 5), (7, 3), (7, 5), (4, 3), (2, 6)]),
+    'confederate-infantry': ('right', [(2, 3), (2, 4), (1, 5), (4, 1), (2, 2), (5, 4), (4, 5), (7, 3), (7, 4), (4, 3), (3, 6)]),
     'union-cavalry': ('left', [(1, 2), (3, 2), (4, 2), (6, 2), (4, 3), (3, 4), (5, 5), (6, 3), (2, 4)]),
-    'confederate-cavalry': ('right', [(1, 1), (3, 1), (2, 2), (5, 2), (1, 3), (4, 3), (6, 3), (6, 6), (3, 4)]),
+    'confederate-cavalry': ('right', [(1, 1), (2, 1), (1, 3), (4, 3), (6, 1), (7, 3), (5, 5), (1, 6), (2, 4)]),
     'union-artillery': ('right', [(6, 5), (2, 5), (4, 3), (5, 3), (6, 3), (7, 3), (8, 3), (4, 5), (6, 8), (8, 8)]),
-    'confederate-artillery': ('right', [(2, 1), (3, 1), (5, 1), (6, 2), (1, 3), (5, 3), (7, 3), (4, 5), (6, 5), (1, 6)]),
+    'confederate-artillery': ('right', [(3, 1), (5, 1), (1, 2), (1, 3), (5, 3), (1, 4), (3, 4), (1, 5), (1, 6), (3, 6)]),
     'union-sharpshooter': ('right', [(1, 1), (3, 1), (5, 2), (1, 5), (4, 5), (2, 6), (5, 6), (1, 7), (4, 7), (7, 7)]),
-    'confederate-sharpshooter': ('right', [(1, 1), (5, 1), (2, 2), (6, 2), (1, 4), (5, 4), (2, 3), (7, 3), (2, 5), (6, 5)]),
+    'confederate-sharpshooter': ('right', [(1, 1), (4, 1), (1, 3), (5, 3), (1, 2), (6, 1), (2, 4), (6, 3), (1, 5), (5, 5)]),
     'union-civilian': ('right', [(1, 1), (3, 1), (5, 1), (6, 1), (1, 2), (2, 2), (5, 2), (7, 2), (1, 3), (5, 3), (1, 5), (4, 5), (6, 5), (3, 6)]),
     'confederate-civilian': ('right', [(2, 1), (4, 1), (7, 1), (8, 1), (3, 2), (6, 2), (8, 2), (3, 3), (1, 4), (5, 4), (2, 5), (8, 5), (5, 6), (7, 6)]),
     'union-wagon': ('right', [(2, 3), (6, 3), (8, 3), (2, 4), (4, 4), (6, 4), (8, 4)]),
@@ -42,7 +42,10 @@ LIGHT = {
     'confederate-sharpshooter': 'art/pixellab/confederate-sharpshooter-light-sheet.png',
 }
 # light sheets whose rows sit a few pixels off the grid, cut figure by figure
-LOOSE = {'confederate-cavalry', 'confederate-artillery', 'confederate-sharpshooter'}
+LOOSE: set[str] = set()
+# light sheets drawn two cells to a picture: a gun and its crew in the odd column, its barrel running into the
+# next cell, where a second gunner stands. The gun is cut out alone and the end of its trail trimmed to fit.
+PAIRED = {'confederate-artillery'}
 # light sheets whose riders and gunners came out a mid gray, lifted part of the way here to match the infantry.
 # Only gray: horses, wood and bronze share butternut's browns.
 LIGHTEN = {'confederate-cavalry': 0.6, 'confederate-artillery': 0.5}
@@ -50,8 +53,30 @@ LIGHTEN = {'confederate-cavalry': 0.6, 'confederate-artillery': 0.5}
 FEET_AT = {'sharpshooter': 30, 'civilian': 30, 'wagon': 30, 'confederate-infantry': 30}
 
 
+def paired(sheet, col, row):
+    """The gun of a two-cell picture whose left cell is (col, row), without the gunner in the second cell: the
+    connected part holding its leftmost pixel, its right 32 pixels (the trail's end is trimmed off)."""
+    a = np.array(sheet.crop(((col - 1) * 32, (row - 1) * 32, (col + 1) * 32, row * 32)))
+    solid = a[..., 3] > 0
+    ys, xs = np.where(solid)
+    start = (ys[np.argmin(xs)], xs.min())
+    part = np.zeros_like(solid)
+    part[start] = True
+    todo = [start]
+    while todo:
+        y, x = todo.pop()
+        for q in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+            if 0 <= q[0] < 32 and 0 <= q[1] < 64 and solid[q] and not part[q]:
+                part[q] = True
+                todo.append(q)
+    a[~part] = 0
+    right = np.where(part.any(0))[0].max()
+    left = max(0, right - 31)
+    return Image.fromarray(a[:, left:left + 32])
+
+
 def clean(figure):
-    """Drop small specks at the left edge, left over from the rifle of the figure beside it."""
+    """Drop small specks left over from the figures beside it: at the left edge, a rifle; anywhere, a tiny bit."""
     a = np.array(figure)
     solid = a[..., 3] > 0
     seen = np.zeros_like(solid)
@@ -67,7 +92,8 @@ def clean(figure):
                 if 0 <= q[0] < 32 and 0 <= q[1] < 32 and solid[q] and not seen[q]:
                     seen[q] = True
                     todo.append(q)
-        if len(spots) < 12 and min(p[1] for p in spots) <= 2:
+        # and specks of a few pixels anywhere, poking in from a flag in the cell above
+        if (len(spots) < 12 and min(p[1] for p in spots) <= 2) or len(spots) <= 3:
             for p in spots:
                 a[p] = 0
     return Image.fromarray(a)
@@ -82,6 +108,9 @@ if __name__ == '__main__':
         for i, (col, r) in enumerate(cells):
             if name in LOOSE:
                 row.paste(loose_cells.figure(sheet, col, r), (i * 32, 0))
+                continue
+            if name in PAIRED:
+                row.paste(paired(sheet, col, r), (i * 32, 0))
                 continue
             figure = clean(sheet.crop(((col - 1) * 32, (r - 1) * 32, col * 32, r * 32)))
             if facing != wanted:

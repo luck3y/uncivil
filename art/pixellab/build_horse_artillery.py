@@ -17,11 +17,13 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
 from lighten import lighten  # noqa: E402
 
-# (x, y) of each cell used. Union: rows 7 and 8 of its sheet. Confederate: riders beside their guns in rows 1-4
-# of the light sheet, a guidon rider (4,5) and officers with raised sabers (4,6 and 8,6), counted from 1
+# (x, y) of each cell used. Union: brass and iron guns, a guidon rider (1,5) and an officer with his saber
+# level (3,6). Confederate: riders with bronze and iron guns in
+# rows 1-4 of the light sheet and a guidon rider (1,5), counted from 1. Row 6's officers have no gun, so a
+# lone horseman would look like cavalry: none of them is used
 CELLS = {
-    'union': [(32, 192), (96, 192), (160, 192), (192, 192), (32, 224), (64, 224), (192, 224)],
-    'confederate': [((c - 1) * 32, (r - 1) * 32) for c, r in [(1, 1), (5, 1), (1, 2), (1, 3), (5, 4), (4, 5), (4, 6), (8, 6)]],
+    'union': [((c - 1) * 32, (r - 1) * 32) for c, r in [(1, 1), (4, 1), (6, 1), (2, 3), (5, 4), (1, 5), (3, 6), (7, 3)]],
+    'confederate': [((c - 1) * 32, (r - 1) * 32) for c, r in [(1, 1), (5, 1), (1, 2), (1, 3), (5, 4), (1, 5), (1, 4), (5, 2)]],
 }
 SHEETS = {'confederate': 'art/pixellab/confederate-horse-artillery-light-sheet.png'}
 SIDES = {'union': 'left', 'confederate': 'right'}

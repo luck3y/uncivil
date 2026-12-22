@@ -5,4 +5,4 @@ Made with PixelLab. One figure, 32x32 pixels. No season.
 
 Confederate bronze Napoleon on a dark carriage with a gunner in light gray behind it.
 Faces right.
-From art/pixellab/confederate-artillery-light-sheet.png, column 2, row 1: the first of the poses.
+From art/pixellab/confederate-artillery-light-sheet.png, column 3, row 1: the first of the poses.

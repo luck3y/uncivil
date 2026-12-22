@@ -1,52 +1,22 @@
 Union horse artillery
 =====================
 
-Made with PixelLab. Light guns of the Union horse artillery, every gunner mounted, in dark blue jackets
-and kepis, on brown horses, facing right. No season. This is the second Union sheet, asked for with
-compact teams; the gun teams in rows 1 to 4 still come out two cells long.
+Made with PixelLab, from the "Horse artillery" prompt in union-prompts.md, with the Confederate horse artillery
+sheet as the reference image. Every cell is a light gun with a stocky mounted gunner in dark blue on a bright
+horse standing just behind it, facing right. No season. The game's Union horse artillery are cut from this sheet
+by build_horse_artillery.py, which turns them to face left. It replaced union-horse-artillery-sheet-small.png,
+whose small dark figures didn't match the other Union sheets. It keeps to the 32-pixel grid; the figures fill
+their cells, from 2 or 3 pixels below the top down to the bottom edge.
 
 Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
 
-Rows 1 and 2: gun teams galloping, each two cells long: a limbered gun, then the mounted driver
-  1-2  3-4  5-6  7-8  one team each
-
-Rows 3 and 4: gun teams at a trot, two cells long: a gun on its limber, then the mounted driver
-  1-2  3-4  5-6  7-8  one team each
-
-Row 5: a mounted gunner with the trail of a gun behind his horse
-  1,5  shading his eyes
-  2,5  shading his eyes
-  3,5  shading his eyes
-  4,5  looking ahead
-  5,5  pointing ahead
-  6,5  pointing ahead
-  7,5  shading his eyes
-  8,5  looking ahead
-
-Row 6: horses at the gallop, some with riders
-  1,6  saddled horse, no rider
-  2,6  rider
-  3,6  saddled horse, no rider
-  4,6  rider waving both arms
-  5,6  saddled horse, no rider
-  6,6  rider
-  7,6  saddled horse, no rider
-  8,6  saddled horse, no rider
-
-Rows 7 and 8: an unlimbered gun with a gunner beside it, in one cell
-  1,7  gun and gunner on foot
-  2,7  gun and mounted gunner (used in the game)
-  3,7  gun and gunner on foot
-  4,7  gun and mounted gunner (used in the game)
-  5,7  gun and gunner on foot
-  6,7  gun and mounted gunner (used in the game)
-  7,7  gun and mounted gunner, facing out (used in the game)
-  8,7  mounted gunner
-  1,8  gun and gunner on foot
-  2,8  gun and mounted gunner (used in the game)
-  3,8  gun and mounted gunner (used in the game)
-  4,8  mounted gunner
-  5,8  gun and gunner on foot, pointing
-  6,8  mounted gunner
-  7,8  gun and mounted gunner (used in the game)
-  8,8  mounted gunner
+Columns 1-3: chestnut horses; 4, 5 and 7: dun or palomino; 6 and 8: gray. Columns 1-4 brass guns, 5-8 mostly iron.
+Rows 1-2: riders beside their guns, some pointing
+  1,1  4,1  6,1  used in the game
+Rows 3-4: the horse shying as the gun fires
+  2,3  7,3  5,4  used in the game
+Row 5: riders holding a red guidon
+  1,5  used in the game
+Row 6: riders pointing ahead with the saber held level
+  3,6  used in the game
+Rows 7-8: riders looking ahead

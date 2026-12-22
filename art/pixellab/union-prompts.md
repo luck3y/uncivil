@@ -112,22 +112,37 @@ Row 8: standing at ease, rifle on the shoulder or held across the body.
 
 ## Horse artillery
 
+Earlier tries: the first came out small and dark; asking for the horse and gun side by side split them into
+separate cells, as a chunky horse (about 26 pixels long) and gun (about 28) don't both fit across one 32-pixel
+cell. So this asks for the layout of the Confederate horse artillery: the horse standing just behind the gun, its
+head and rider showing above it. Give PixelLab `confederate-horse-artillery-light-sheet.png` as the reference image,
+for the layout and size.
+
 ```
-Pixel art sprite sheet on a 256x256 transparent canvas: an 8 by 8 grid of 32x32 cells, each cell one
-light field gun with a mounted gunner beside it, nothing crossing into the next cell, no ground and no
-shadows. American Civil War Union horse artillery, every gunner on horseback. Side view turned slightly
-toward the viewer, everything facing right: muzzle at the right, spoked wooden wheels in the middle,
-trail to the left, the horse standing behind the gun with its rider. The gun about 18 pixels wide,
-horse and rider no taller than the cell allows, hooves and wheels 2 pixels above the bottom of the
-cell. Crisp 1-pixel dark outline, limited palette, readable at small size.
-The guns: iron 3-inch Ordnance Rifles (dark blue-gray, smooth and tapered), a few bronze Napoleons
-(golden-brown), on olive-green carriages. Gunners in dark blue shell jackets in a clear medium navy
-(base #2b4f9e, shade #1c3570), never black, with red artillery trim, sky-blue trousers (#8fb0e0), dark
-blue kepis, black boots. Horses bay, chestnut and brown, a blue saddle blanket edged in red.
-Rows 1-2: gun unlimbered, rider halted beside it, pointing at the enemy.
-Rows 3-4: gun firing, a small white puff of smoke at the muzzle inside the cell, the horse shying.
-Row 5: a rider with a swallow-tailed red battery guidon beside the gun.
-Row 6: an officer with a raised saber beside the gun.
-Row 7: a gun hitched behind a single galloping horse and rider, compact enough to fit the cell.
-Row 8: the gun alone with no crew.
+Pixel art sprite sheet on a 256x256 transparent canvas: an 8 by 8 grid of 32x32 cells. EVERY one of the
+64 cells shows the same group, like the reference image: a light cannon in front, and a mounted gunner
+on his horse standing just behind it, the horse's head and neck and the rider's body showing above the
+cannon, the horse's legs visible below and behind the wheel. The horse, the rider and the cannon are
+ALWAYS together inside the SAME 32x32 cell: never a horse alone, never a cannon alone, never a rider
+sitting on a cannon with no horse, never a horse in one cell and its cannon in the next, never anything
+crossing into the next cell. No ground and no shadows. American Civil War Union horse artillery. Side
+view turned slightly toward the viewer, everything facing right: muzzle at the right, a big spoked wheel
+in the middle, the trail on the ground to the left.
+Sizes in every cell: the whole group about 30 pixels wide and 28 pixels tall, the cannon about 24 pixels
+wide with a wheel about 12 pixels high, hooves and wheel 2 pixels above the bottom of the cell. Crisp
+1-pixel dark outline, limited palette, readable at small size.
+Chunky, stocky proportions, as in a matching set of chibi-style wargame figures: the rider has a big
+head about one third of his height, broad shoulders and thick arms; the horse is compact and sturdy.
+Riders in dark blue shell jackets in a clear medium navy (base #2b4f9e, shade #1c3570, highlight
+#4a72c4), never black, with red artillery trim, sky-blue trousers (#8fb0e0), dark blue kepis. Horses
+in BRIGHT, warm colors that stand out from the dark blue riders: bright chestnut and copper red (#b8602a),
+light bay (#a8743c), golden dun and palomino (#d4a45c), light dapple gray (#b8b8b8), with pale manes,
+never dark brown and never black. Cannons: mostly shiny polished BRASS Napoleons, bright golden yellow
+(base #d4a030, highlight #f4d878, shade #9a6a18), with a brass band at the muzzle; only one cannon in
+four an iron 3-inch rifle (dark blue-gray). Carriages olive green with brass fittings.
+Rows 1-2: the rider pointing ahead.
+Rows 3-4: the cannon firing, a small white puff at the muzzle inside the cell, the horse shying.
+Row 5: the rider holding a small red guidon, held low.
+Row 6: the rider holding his saber level, not raised.
+Rows 7-8: the rider looking ahead, hands on the reins.
 ```

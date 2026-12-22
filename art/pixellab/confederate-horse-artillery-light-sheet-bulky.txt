@@ -1,0 +1,21 @@
+Confederate horse artillery, light (bulky, no longer used)
+==========================================================
+
+Replaced by confederate-horse-artillery-light-sheet.png: these horses, riders and guns were bigger than the
+Union's. The cells marked as used below were used until then.
+
+Made with PixelLab, from the horse artillery prompt in confederate-light-prompts.md. Light guns facing right
+with mounted gunners in gray and slouch hats, on bay and chestnut horses. No season. The game's Confederate
+horse artillery are cut from this sheet by build_horse_artillery.py. Horses and trails touch the next cell,
+and the flag riders reach up into the row above, so each cell is cleaned of its neighbours' pixels.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Rows 1-2: a rider halted beside his gun, pointing (1-2, 5-6), and guns alone (3-4, 7-8)
+  1,1  5,1  1,2  used in the game; 1,1 is the first pose
+Rows 3-4: riders beside guns (1-2, 5-6), the horse shying at a firing gun (4, 8), guns alone
+  1,3  5,4  used
+Row 5: riders with a red battery guidon beside the gun (4,5 used)
+Row 6: riders beside the gun, officers with a raised saber (4,6  8,6 used)
+Row 7: guns hitched behind a galloping horse and rider
+Row 8: guns alone, bronze (1) and iron (2-8)

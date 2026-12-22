@@ -5,6 +5,8 @@ A row of ten 32x32 figures for the game's Confederate sharpshooters, cut by art/
 from art/pixellab/confederate-sharpshooter-light-sheet.png, facing right toward the Union. Riflemen in light
 gray or pale butternut with telescopic-sighted rifles. No season.
 
-  1-4   kneeling and aiming (sheet cells 1,1  5,1  2,2  6,2)
-  5-8   standing and aiming (sheet cells 1,4  5,4  2,3  7,3)
-  9-10  crouching behind a stump (sheet cells 2,5  6,5)
+  1-2   kneeling and aiming (sheet cells 1,1  4,1)
+  3-4   standing and aiming (sheet cells 1,3  5,3)
+  5-6   kneeling and aiming (sheet cells 1,2  6,1)
+  7-8   standing and aiming (sheet cells 2,4  6,3)
+  9-10  aiming from behind a rock (sheet cells 1,5  5,5)

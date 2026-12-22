@@ -4,8 +4,8 @@ Confederate horse artillery poses
 A row of eight 32x32 figures for the game's Confederate horse artillery, cut by
 art/pixellab/build_horse_artillery.py from art/pixellab/confederate-horse-artillery-light-sheet.png at full
 size, facing right toward the Union, the gunners' grays lifted a little by art/pixellab/lighten.py. Each is a
-light gun with a gunner in gray on a brown horse beside it. No season.
+light gun with a gunner in gray on a brown horse behind it. No season.
 
-  1-5  riders beside their guns (sheet cells 1,1  5,1  1,2  1,3  5,4)
-  6    a rider with a red battery guidon (4,5)
-  7-8  officers with a raised saber (4,6  8,6)
+  1-5  riders with bronze and iron guns (sheet cells 1,1  5,1  1,2  1,3  5,4)
+  6    a rider with a red battery guidon (1,5)
+  7-8  riders with their guns (1,4  5,2)
