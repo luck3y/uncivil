@@ -485,8 +485,8 @@ export const CRAB_LINES = [
   'It is over, General. I have the LOW ground.',
   'Look at me. LOOK at me. I am the general now.',
   'One does not simply walk past the crab.',
-  // his count is always one behind his weapons
-  'Nobody expects the giant crab! My chief weapon is the claw... and the laser eyes. My TWO chief weapons are the claw, the laser eyes... and surprise. My THREE chief weapons are the claw, the laser eyes, surprise... and the other claw. I will come in again.',
+  // his count is always one behind his weapons, until he gives up counting; the main screen's box really does grow for this
+  'Nobody expects the giant crab! My chief weapon is the claw... and the laser eyes. My TWO chief weapons are the claw, the laser eyes... and a missile. AMONGST my weapons are the claw, the laser eyes, a missile... and an enlarged text box. I will come in again.',
   'A leg? Take it. It is but a scratch. I have nine more.',
   'You were an adventurer once, soldier. Then you took a claw to the knee.',
   'Such musket. Much bang. Very crunch.',
