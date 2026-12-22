@@ -1,13 +1,22 @@
 // Campaign medals and stars.
 
 import * as Phaser from 'phaser';
-import { MEDAL_BATTLES } from '../medals';
+import { TUTORIAL } from '../scenario/index';
 
 const SHEET = new URL('../assets/medals/medals.png', import.meta.url).href;
 const KEY = 'medals';
 const FRAME = { frameWidth: 44, frameHeight: 64 };
-/** One column for each battle in order, then the gray medal. Bronze, silver and gold are the rows. */
-const COLUMNS = 26;
+/**
+ * The battle on each column of the sheet, and the gray medal after them. Bronze, silver and gold are the rows.
+ * A battle added later goes at the end, whatever its date, as in EXTRA in art/pixellab/build_medals.py.
+ */
+const ORDER = [
+  TUTORIAL.id, 'bull-run-1861', 'wilsons-creek-1861', 'fort-donelson-1862', 'shiloh-1862', 'gaines-mill-1862', 'second-bull-run-1862', 'antietam-1862',
+  'perryville-1862', 'fredericksburg-1862', 'stones-river-1862', 'chancellorsville-1863', 'champion-hill-1863', 'brandy-station-1863', 'gettysburg-1863',
+  'chickamauga-1863', 'chattanooga-1863', 'wilderness-1864', 'spotsylvania-1864', 'cold-harbor-1864', 'atlanta-1864', 'cedar-creek-1864', 'franklin-1864',
+  'nashville-1864', 'five-forks-1865', 'galveston-1863',
+];
+const COLUMNS = ORDER.length + 1;
 
 const HONORS = new URL('../assets/medals/honors.png', import.meta.url).href;
 /** Frames of the honors sheet. */
@@ -42,11 +51,11 @@ export const makeMedalBox = (scene: Phaser.Scene, x: number, y: number, scale: n
 
 /** The medal for a battle, with its centre at (x, y): bronze, silver or gold for 1 to 3 stars, or a plain gray one for 0. */
 export function makeMedal(scene: Phaser.Scene, battle: string, stars: number, x: number, y: number, scale: number): Phaser.GameObjects.Image {
-  const column = MEDAL_BATTLES.findIndex((b) => b.id === battle);
+  const column = ORDER.indexOf(battle);
   const loaded = scene.textures.exists(KEY);
   if (loaded) scene.textures.get(KEY).setFilter(Phaser.Textures.FilterMode.NEAREST);
   return scene.add
-    .image(Math.round(x), Math.round(y), KEY, stars ? (stars - 1) * COLUMNS + column : COLUMNS - 1)
+    .image(Math.round(x), Math.round(y), KEY, stars && column >= 0 ? (stars - 1) * COLUMNS + column : COLUMNS - 1)
     .setScale(scale)
     .setVisible(loaded);
 }

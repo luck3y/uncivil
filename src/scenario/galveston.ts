@@ -211,6 +211,18 @@ export const GALVESTON: Scenario = {
     },
   ],
 
+  // the Sachem really was in the harbor. Debray's Texans were Magruder's men, but the sources checked don't place them in the attack
+  edge: {
+    union: {
+      text: 'Your win at Stones River has the navy yards working double shifts: the Sachem is repaired in time, and joins the squadron in the harbor.',
+      unit: { id: 'u_sachem', side: 'union', type: 'gunboat', name: 'USS Sachem', leader: 'Her captain', x: 11, y: 0, hp: 50 },
+    },
+    confederate: {
+      text: "Your win at Stones River means that no more Texans have to go east: Debray's cavalry has come over the trestle with the guns.",
+      unit: { id: 'c_debray', side: 'confederate', type: 'cavalry', name: "Debray's Texas Cavalry", leader: 'Col. Xavier Debray', x: 4, y: 7, hp: 60 },
+    },
+  },
+
   outro: {
     union: [
       { speaker: 'renshaw', text: 'The wharf holds, and the rebels are going back over the trestle. Signal New Orleans: Galveston is still ours.' },

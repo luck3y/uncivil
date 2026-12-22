@@ -2,7 +2,8 @@
 
 Run from the project folder: python art/pixellab/build_medals.py
 Needs Pillow and NumPy. Writes src/assets/medals/medals.png: one column for each battle in order,
-with bronze, silver and gold in rows (Brandy Station's medal is made from Stones River's), and the gray medal for a battle not won yet in the last column,
+with bronze, silver and gold in rows (Brandy Station's medal is made from Stones River's), then the medals drawn here on the
+blank one (EXTRA, in the order they were added), and the gray medal for a battle not won yet in the last column,
 and src/assets/medals/honors.png: the Union and Confederate campaign medals, the laurel wreath and the medal box,
 and src/assets/medals/stars.png: the gold and gray stars at 46, 26 and 20 pixels.
 """
@@ -15,6 +16,30 @@ CELL_W, CELL_H = 44, 64
 STAR_SIZES = (46, 26, 20)
 SILVER = ['#14161c', '#4a525e', '#8b95a2', '#c6ced6', '#ffffff']
 BRONZE = ['#1c0d06', '#5a2c14', '#a05a2c', '#d08a50', '#f6cfa0']
+GOLD = ['#3a1c08', '#8a5418', '#d69a34', '#f4cc62', '#fff3b0']
+
+# Battles added after the sheets were made: the three stripes of the ribbon, and a picture for the blank medal.
+# The columns are in this order, after the sheets' own medals; src/ui/medal.ts has the same order.
+EMBLEM = {'#': '#3a1c08', 'o': '#fff3b0', 'c': '#f2efe4', 'g': '#8f8c80', 'w': '#2f5f86', 'W': '#7fb0d0'}
+EXTRA = [
+    # Galveston: a cottonclad steamer, in the colors of Texas
+    (('#24407c', '#f0ede2', '#a8242c'), [
+        '......##.............',
+        '.....#gg#............',
+        '......##.............',
+        '......##....#........',
+        '......##....#........',
+        '...#########o####....',
+        '...#o#o#o#o#o#o##....',
+        '.#################...',
+        '.#cc#cc#cc#cc#cc##...',
+        '.#cg#cg#cg#cg#cg###..',
+        '####################.',
+        '.##################..',
+        'WwwWWwwWWwwWWwwWWwwWW',
+        '..WWwwWWwwWWwwWWww...',
+    ]),
+]
 
 
 def cut(path):
@@ -79,6 +104,29 @@ def keep_ribbon(medal, gold, ribbon):
     return medal
 
 
+def blank_medal(empty, stripes, picture):
+    """The gray medal gilded, with a ribbon in three stripes and a picture on it."""
+    stops = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in GOLD], float)
+    at = np.linspace(0, 1, len(stops))
+    out = empty.copy()
+    for y, x in zip(*np.where(empty[..., 3] > 0)):
+        light = empty[y, x, :3].mean() / 255
+        if light < .22:
+            continue  # outlines
+        if 5 < y < 20:
+            c = stripes[0 if x < 12 else 1 if x < 25 else 2]
+            out[y, x, :3] = [min(255, int(int(c[i:i + 2], 16) * (.45 + light))) for i in (1, 3, 5)]
+        else:
+            out[y, x, :3] = [np.interp((light - .22) / .5, at, stops[:, k]) for k in range(3)]
+    top, start = 40 - len(picture) // 2, 19 - len(picture[0]) // 2
+    for j, row in enumerate(picture):
+        for i, ch in enumerate(row):
+            if ch != '.':
+                c = EMBLEM[ch]
+                out[top + j, start + i, :3] = [int(c[k:k + 2], 16) for k in (1, 3, 5)]
+    return out
+
+
 if __name__ == '__main__':
     first, second = cut('art/pixellab/medals-sheet-1.png'), cut('art/pixellab/medals-sheet-2.png')
     assert (len(first), len(second)) == (16, 16), (len(first), len(second))
@@ -86,9 +134,11 @@ if __name__ == '__main__':
     # Brandy Station, added later: the crossed sabers of Stones River on a cavalry-yellow ribbon, after Champion Hill
     brandy, ribbon = cavalry_ribbon(first[10])
     medals.insert(13, brandy)
-    sheet = Image.new('RGBA', (CELL_W * 26, CELL_H * 3))
+    medals += [blank_medal(empty, *extra) for extra in EXTRA]
+    last = len(medals)
+    sheet = Image.new('RGBA', (CELL_W * (last + 1), CELL_H * 3))
     for i, gold in enumerate(medals + [empty]):
-        looks = [gold] if i == 25 else [recolor(gold, BRONZE), recolor(gold, SILVER), gold]
+        looks = [gold] if i == last else [recolor(gold, BRONZE), recolor(gold, SILVER), gold]
         if i == 13:
             looks = [keep_ribbon(look, gold, ribbon) for look in looks]
         for j, look in enumerate(looks):
