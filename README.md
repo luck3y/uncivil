@@ -185,7 +185,7 @@ two sides have both moved, it scuttles up to 3 tiles toward the nearest unit, ma
 pinches up to two units beside it for 32 to 49% each. Whatever strikes it from next door gets pinched
 back. Every 1 to 3 moves it also smashes the ground, hurting every unit within a tile of it. Every 3 to
 5 it fires a missile from its mouth up to 20 tiles, blasting the most crowded 3x3 patch for 100, which no
-cover softens. Every 2 to 4 it breathes fire out of its front: a 90-degree cone 4 tiles deep. The fire
+cover softens. Every 2 to 4 it breathes fire out of its front: a 60-degree cone 4 tiles deep. The fire
 does 8 to everyone it catches at once and sets them alight, and anyone who walks into it catches fire too.
 After that the flames, and everyone on fire, burn for 8 each time another unit moves or acts, 3 times.
 Water doesn't burn, and the computer's units keep out of the flames. Every move or two its eyes fire

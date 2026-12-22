@@ -27,7 +27,8 @@ export const CRAB_SMASH_LUCK = 12;
 /** Its mouth missile: up to this many tiles from it, it blasts the tile it lands on and the eight around it. */
 export const CRAB_MISSILE_RANGE = 20;
 export const CRAB_MISSILE = 100;
-/** Its fire breath: a 90-degree cone out of its front, this many tiles deep. Every tile in it burns. */
+/** Its fire breath: a cone this many degrees wide out of its front, and this many tiles deep. Every tile in it burns. */
+export const CRAB_BREATH_ANGLE = 60;
 export const CRAB_BREATH_RANGE = 4;
 /** What fire does each time another unit moves or acts, to a unit standing in it or on fire, and for how many of those ticks. */
 export const FIRE_DAMAGE = 8;
@@ -388,11 +389,13 @@ export function laserLine(state: GameState, c: Crab, angle: number): Point[] {
 /** Tiles that cannot burn: water. */
 const FIREPROOF = new Set(['river', 'water', 'ford']);
 
-/** The tiles a crab's breath fills going one way: a 90-degree cone out of that face, CRAB_BREATH_RANGE deep, on the map, off water and off other crabs. */
+/** The tiles a crab's breath fills going one way: a cone CRAB_BREATH_ANGLE wide out of that face, CRAB_BREATH_RANGE deep, on the map, off water and off other crabs. */
 export function breathCone(state: GameState, c: Crab, dir: Point): Point[] {
   const out: Point[] = [];
+  const slope = Math.tan((CRAB_BREATH_ANGLE / 2) * (Math.PI / 180));
   for (let d = 1; d <= CRAB_BREATH_RANGE; d++) {
-    for (let s = -d; s < CRAB_SIZE + d; s++) {
+    const wider = Math.round(d * slope); // on each side of the crab
+    for (let s = -wider; s < CRAB_SIZE + wider; s++) {
       const p = dir.x
         ? { x: dir.x > 0 ? c.x + CRAB_SIZE - 1 + d : c.x - d, y: c.y + s }
         : { x: c.x + s, y: dir.y > 0 ? c.y + CRAB_SIZE - 1 + d : c.y - d };
