@@ -676,6 +676,18 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: ['c_cobb'] }),
   ],
 
+  'olustee-1864': [
+    army('District of Florida', 'Seymour', 'u_hamilton u_langdon u_elder u_40ma u_metcalf', [
+      make(1)("Hawley's Brigade", 'J. R. Hawley', 'u_7ct u_7nh u_8usct'),
+      make(1)("Barton's Brigade", 'W. B. Barton', 'u_47ny u_48ny u_115ny'),
+      make(1)("Montgomery's Brigade", 'James Montgomery', 'u_54ma u_35usct'),
+    ], { at: { x: 17, y: 5 } }),
+    army('District of East Florida', 'Finegan', 'c_4gacav c_2flcav', [
+      make(1)("Colquitt's Brigade", 'Colquitt', 'c_19ga c_28ga c_6ga c_23ga c_27ga c_6fl c_gamble c_chatham'),
+      make(1)("Harrison's Brigade", 'G. P. Harrison', 'c_64ga c_32ga c_1ga c_1fl c_bonaud c_guerard'),
+    ], { at: { x: 1, y: 12 } }),
+  ],
+
   'wilderness-1864': [
     army('Army of the Potomac', 'Meade', '', [
       corps('II Corps', 'Hancock', 'u_tidball', [

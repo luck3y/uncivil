@@ -106,6 +106,16 @@ const LIVES: Record<string, [page: string, years: string]> = {
   hollins: ['George_N._Hollins', '1799–1878'],
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
+  // Olustee
+  jrhawley: ['Joseph_R._Hawley', '1826–1905'],
+  fribley: ['8th_United_States_Colored_Infantry_Regiment', 'died 1864'],
+  wbarton: ['48th_New_York_Infantry_Regiment', '1835–1891'],
+  jmontgomery: ['James_Montgomery_(colonel)', '1814–1871'],
+  hallowell: ['Edward_Needles_Hallowell', '1836–1871'],
+  swails: ['Stephen_Atkins_Swails', '1832–1900'],
+  finegan: ['Joseph_Finegan', '1814–1885'],
+  colquitt: ['Alfred_H._Colquitt', '1824–1894'],
+  gpharrison: ['George_P._Harrison_Jr.', '1841–1922'],
   // Iuka
   ord: ['Edward_Ord', '1818–1883'],
   sanborn: ['John_B._Sanborn', '1826–1904'],
@@ -320,7 +330,6 @@ const POLITICIANS: [id: string, name: string, side: Side, page: string, years: s
 const WAITING: [id: string, name: string, side: Side, page: string, years: string, about: string][] = [
   ['anderson', 'Robert Anderson', 'union', 'Robert_Anderson_(Union_officer)', '1805–1871', 'Commanded Fort Sumter in April 1861, when the first shots of the war forced him to surrender it.'],
   ['doubleday', 'Abner Doubleday', 'union', 'Abner_Doubleday', '1819–1893', 'Fired the first Union shot of the war, at Fort Sumter. Led the I Corps on the first day at Gettysburg after Reynolds was killed.'],
-  ['seymour', 'Truman Seymour', 'union', 'Truman_Seymour', '1824–1891', 'A captain at Fort Sumter, and later the Union commander at Olustee, in Florida.'],
   ['ericsson', 'John Ericsson', 'union', 'John_Ericsson', '1803–1889', 'The Swedish-born inventor who designed the Monitor.'],
   ['isstevens', 'Isaac I. Stevens', 'union', 'Isaac_Stevens', '1818–1862', 'First governor of Washington Territory, and first in his class at West Point. Killed at Chantilly, carrying the flag of his old regiment.'],
   ['jmpalmer', 'John M. Palmer', 'union', 'John_M._Palmer_(politician)', '1817–1900', 'Led a division at Island No. 10 and after. Later governor of Illinois, and in 1896 he ran for president.'],

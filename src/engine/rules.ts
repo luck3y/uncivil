@@ -689,7 +689,7 @@ function atNightfall(state: GameState): { winner: Side; detail: string } {
   const c = state.scenario.contest!;
   const holder = contestHolder(state);
   const winner = holder ?? state.scenario.turnLimitWinner;
-  return { winner, detail: holder ? `${c.name} is in ${holder === 'union' ? 'Union' : 'Confederate'} hands at nightfall.` : `Neither side holds ${c.name} at nightfall.` };
+  return { winner, detail: holder ? `${c.name} is in ${holder === 'union' ? 'Union' : 'Confederate'} hands at nightfall.` : `Neither side holds ${c.name.replace(/^The /, 'the ')} at nightfall.` };
 }
 
 /** Whether a unit standing where it is leaves the map now. */

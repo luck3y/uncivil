@@ -58,6 +58,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `crater-confederate.jpg` | John Adams Elder | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battle_of_the_Crater_by_John_Adams_Elder.jpg>) |
 | `island-10-union.jpg` | Period print; copy from the U.S. Navy, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Bombardment_and_capture_of_Island_Number_Ten_on_the_Mississippi_River,_April_7,_1862.jpg>) |
 | `island-10-confederate.jpg` | Alexander Simplot, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:%22View_of_Steamers_Sunk_by_the_Rebels_Between_Island_Number_Ten_and_New_Madrid.%22.jpg>) |
+| `olustee-union.jpg` | Kurz and Allison, 1894 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battle_of_Olustee.jpg>) |
+| `olustee-confederate.jpg` | Unknown photographer, 1912, State Library and Archives of Florida | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Survivors_of_the_Battle_of_Olustee,_gathered_at_the_Monument_dedication-_Olustee,_Florida_(5915144943).jpg>) |
 | `iuka-union.jpg` | Mathew Brady's studio, between 1860 and 1865 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:GenWmSRosecrans.jpg>) |
 | `iuka-confederate.jpg` | Unknown photographer, 1860s | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Sterling_Price-1.jpg>) |
 | `pea-ridge-union.jpg` | Harper's Weekly, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:%22The_Battle_of_Pea_Ridge,_Arkansas_-_The_Final_Advance_of_Our_Troops,_March_8,_1862.%22.jpg>) |

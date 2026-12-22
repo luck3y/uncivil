@@ -1,0 +1,11 @@
+Olustee: picture for a Union victory
+====================================
+
+Shows:  The Battle of Olustee, a lithograph.
+Battle: Battle of Olustee, February 20, 1864
+Used:   in the newspaper after the battle, when the Union side wins
+By:     Kurz and Allison, 1894
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Battle_of_Olustee.jpg
+
+A historical picture, not pixel art. Cropped, resized and turned gray for the game.

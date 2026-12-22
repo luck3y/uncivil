@@ -1,0 +1,11 @@
+Olustee: picture for a Confederate victory
+==========================================
+
+Shows:  Survivors of the battle at the dedication of the monument, October 23, 1912.
+Battle: Battle of Olustee, February 20, 1864
+Used:   in the newspaper after the battle, when the Confederate side wins
+By:     Unknown photographer, State Library and Archives of Florida
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Survivors_of_the_Battle_of_Olustee,_gathered_at_the_Monument_dedication-_Olustee,_Florida_(5915144943).jpg
+
+A historical picture, not pixel art. Cropped, resized and turned gray for the game.

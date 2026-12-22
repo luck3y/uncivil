@@ -405,11 +405,11 @@ export const WILDERNESS: Scenario = {
 
   edge: {
     union: {
-      text: "Because you won at Chattanooga, Grant came east with the whole country behind him: the Irish Brigade marches with Hancock, its ranks full again.",
+      text: "Because the road to Tallahassee is open, the whole country is behind Grant when he comes east, and volunteers are coming in: the Irish Brigade marches with Hancock, its ranks full again.",
       unit: { id: 'u_smyth', side: 'union', type: 'infantry', name: 'Irish Brigade (Smyth)', leader: 'Col. Thomas Smyth', x: 15, y: 10, hp: 80, order: { kind: 'defend', x: 15, y: 10, radius: 1, untilTurn: 8 } },
     },
     confederate: {
-      text: "Because you held at Chattanooga, there are men to spare: Johnston's brigade need not guard the railroad, and joins Ewell early.",
+      text: "Because the Yankees were beaten at Olustee, nobody is needed in Florida, and there are men to spare: Johnston's brigade need not guard the railroad, and joins Ewell early.",
       unit: { id: 'c_rjohnston', side: 'confederate', type: 'infantry', name: "Johnston's North Carolinians", leader: 'Brig. Gen. Robert D. Johnston', x: 5, y: 10, hp: 80 },
     },
   },

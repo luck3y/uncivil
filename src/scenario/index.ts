@@ -29,6 +29,7 @@ import { CORINTH } from './corinth';
 import { SEVEN_PINES } from './sevenpines';
 import { PEA_RIDGE } from './pearidge';
 import { IUKA } from './iuka';
+import { OLUSTEE } from './olustee';
 import { CRATER } from './crater';
 import { MOBILE_BAY } from './mobilebay';
 import { NASHVILLE } from './nashville';
@@ -44,7 +45,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -208,6 +209,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "The army is shut up in Chattanooga. Horses die by the thousand, and soldiers steal the corn that is meant for them. Then Grant arrives, with Sherman's men from Vicksburg and Hooker's from Virginia, and opens a new supply line that the soldiers call the Cracker Line. Now he wants Bragg off those hills.",
     confederate:
       "From Missionary Ridge and Lookout Mountain you look down on a trapped and hungry Union army. But Bragg's generals have asked President Davis to remove him, and Davis has refused. Longstreet has been sent away to Knoxville with a quarter of the army. And now Grant is in Chattanooga.",
+  },
+  [OLUSTEE.id]: {
+    union:
+      "Nothing much happens in Virginia in February. But there is an election this year, and President Lincoln has noticed that Florida could vote in it, if there were a loyal government there. Ships have put an army ashore at Jacksonville. It is to take in cattle, cotton, volunteers and anybody who is sorry, and to keep near the coast. General Seymour has been thinking about that last part.",
+    confederate:
+      "The armies in Virginia and Georgia are in winter quarters, eating what beef there is, and most of the beef comes from Florida. Now a Yankee army has landed at Jacksonville. Florida has almost nobody to stop it, apart from General Finegan, who used to build railroads. Charleston has sent him Alfred Colquitt and a brigade of Georgians. The last part of the way there is no railroad. He had not got to it.",
   },
   [WILDERNESS.id]: {
     union:

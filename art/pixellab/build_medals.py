@@ -214,6 +214,23 @@ EXTRA = [
         '..#################..',
         '.....................',
     ]),
+    # Olustee: the engine that broke down, and that the 54th Massachusetts pulled for miles, on pine green, orange and army blue
+    (('#3f6b3a', '#e08a3c', '#35507f'), [
+        '.....................',
+        '..###................',
+        '..#c#.......#######..',
+        '..#c#..##...#ccccc#..',
+        '..#c#..##...#c###c#..',
+        '.############c#.#c#..',
+        '.#cccccccccc#c###c#..',
+        '.#cooooooooc#ccccc#..',
+        '.#cccccccccc#ccccc#..',
+        '.##################..',
+        '#.##.##....##..##....',
+        '.#cc#cc#..#cc##cc#...',
+        '.#cc#cc#..#cc##cc#...',
+        '..##.##....##..##....',
+    ]),
 ]
 
 

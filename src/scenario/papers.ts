@@ -784,6 +784,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'chattanooga-confederate', caption: 'Missionary Ridge, seen from Orchard Knob. Wartime photograph.' },
     },
   },
+  'olustee-1864': {
+    place: 'Olustee, Florida',
+    wikipedia: wiki('Battle_of_Olustee'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'FLORIDA IS OPEN!',
+        deck: 'General Seymour beats the rebels at Ocean Pond. General Gillmore will be told.',
+        text: "The rebels came out of their earthworks to fight General Seymour in the woods, and have not been able to get back into them. Colonel Montgomery's brigade went in last, at a run, and decided it.\n\nThe Fifty-fourth Massachusetts gave three cheers for its state and for seven dollars a month. This newspaper has done the arithmetic, and thinks that Congress owes these men six dollars each, for every month, and an apology.",
+      },
+      confederate: {
+        headline: 'THRASHED IN THE PINES!',
+        deck: 'The Yankees leave Olustee faster than they came, as a lady had told them they would.',
+        text: "General Finegan and General Colquitt have beaten the Yankee army at Ocean Pond and taken five or six of its guns. A newspaper in Georgia says that the enemy walked \"forty miles over the most barren land of the South, frightening the salamanders and the gophers, and getting a terrible thrashing.\"\n\nThe earthworks at Olustee were not used. They are in very good condition, and General Finegan will show them to anybody.",
+      },
+    },
+    history: {
+      headline: 'BEATEN AT OCEAN POND',
+      deck: 'Seymour loses a third of his army. Two colored regiments save the rest.',
+      text: "Seymour marched inland without telling his commander, and met Colquitt's veterans in open pine woods on February 20. He sent his brigades in one at a time, and they were beaten one at a time.\n\nThe Fifty-fourth Massachusetts and the Thirty-fifth Colored Troops held on until dark while the others got away. Wounded colored soldiers left on the field were murdered. It was the largest battle in Florida, and one of the bloodiest of the war for its size. Florida kept sending beef, and Jacksonville stayed in Union hands.",
+      losses: 'Killed, wounded and missing: Union 1,861, Confederate 946.',
+    },
+    pictures: {
+      union: { file: 'olustee-union', caption: 'The Battle of Olustee, with a few extra palm trees. Print by Kurz and Allison, 1894.' },
+      confederate: { file: 'olustee-confederate', caption: 'Survivors of the battle at Olustee in 1912, when the monument was finished.' },
+    },
+  },
   'wilderness-1864': {
     place: 'Spotsylvania County, Virginia',
     wikipedia: wiki('Battle_of_the_Wilderness'),

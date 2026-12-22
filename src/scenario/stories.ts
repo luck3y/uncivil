@@ -110,6 +110,33 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  jrhawley: {
+    note: 'He was born in North Carolina, and edited an antislavery newspaper in Hartford. Later he was governor of Connecticut, and a senator for 24 years. His wife Harriet, a cousin of Harriet Beecher Stowe, came south with him and wrote for their newspaper from Florida.',
+  },
+  fribley: {
+    note: 'He had risen from the ranks of the 84th Pennsylvania. The commander of the training camp once complained that he obeyed orders when it suited him, and disobeyed when it did not. He was killed at Olustee, in his first battle as a colonel.',
+  },
+  wbarton: {
+    note: 'He was shot at Fort Wagner, and again through the lungs near Richmond. After the war he built street railways in Pittsburgh, managed a theater in California, and then ran the Bijou Theatre in New York and put on plays.',
+  },
+  jmontgomery: {
+    note: 'He had been in the border war in Kansas before there was a bigger one, and once planned to rescue John Brown from jail. Harriet Tubman guided his raid up the Combahee River, which freed about 800 people. He also burned the town of Darien, Georgia, which had done nothing. Robert Gould Shaw had to watch, and was ashamed of it.',
+  },
+  hallowell: {
+    note: 'The son of Philadelphia Quakers who hid runaway slaves in their summer house. He was wounded three times at Fort Wagner, where Shaw was killed, and came back to command the 54th for the rest of the war.',
+  },
+  swails: {
+    note: 'He was a boatman and a waiter in New York before he enlisted. After Olustee his colonel had him made a lieutenant, and the War Department refused to have it. He wore the uniform, was told to take it off, went to Washington to argue, and won, in January 1865. After the war he was a lawyer and a state senator in South Carolina.',
+  },
+  finegan: {
+    note: 'He came to Florida from Ireland, built a railroad and a house with forty rooms, and once bought five miles of lakeshore at an auction for $25. In 1863 he asked the governor to destroy all the smuggled rum in the state, because it cost 17 cents a gallon in Cuba and $25 in Florida.',
+  },
+  colquitt: {
+    note: 'A lawyer, a preacher and a congressman. At Chancellorsville he stopped to look for Yankees who were not there, and held up part of Stonewall Jackson\'s march. Lee let somebody else have him. Olustee mended his name, and Georgia made him governor, and then a senator.',
+  },
+  gpharrison: {
+    note: 'He was 22 and commanded a brigade. At Olustee his horse was shot under him. Later he ran a prison camp, and prisoners thanked him for treating them decently, which did not happen often on either side.',
+  },
   sanborn: {
     note: 'A lawyer from St. Paul who had to raise the first Minnesota regiments, and then got one of his own. After the war he was sent to make peace with the nations of the plains, and signed the treaties of Medicine Lodge and Fort Laramie. The government kept neither of them for long.',
   },

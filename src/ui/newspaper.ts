@@ -10,6 +10,8 @@ import { makeButton } from './widgets';
 
 // spelled out one by one so that the build finds and bundles each file
 const FILES: Record<string, string> = {
+  'olustee-confederate': new URL('../assets/papers/olustee-confederate.jpg', import.meta.url).href,
+  'olustee-union': new URL('../assets/papers/olustee-union.jpg', import.meta.url).href,
   'iuka-confederate': new URL('../assets/papers/iuka-confederate.jpg', import.meta.url).href,
   'iuka-union': new URL('../assets/papers/iuka-union.jpg', import.meta.url).href,
   'pea-ridge-confederate': new URL('../assets/papers/pea-ridge-confederate.jpg', import.meta.url).href,
@@ -173,7 +175,7 @@ export function frontPages(sc: Scenario, r: BattleRecord, last: string): FrontPa
         : winner === sc.exit.side
           ? `${sc.exit.what} ${sc.exit.did ?? 'got away'} on turn ${turn}.`
           : `By turn ${turn} too few of ${sc.exit.what.replace(/^The /, 'the ')} were left to get away.`,
-      turnLimit: new Set(sc.objectives.map((o) => o.capturedBy)).size > 1 ? `After ${turn} turns of fighting, neither army could break the other.` : `After ${turn} turns of fighting, the attackers have given up.`,
+      turnLimit: sc.contest && r.detail?.endsWith(' at nightfall.') ? r.detail : new Set(sc.objectives.map((o) => o.capturedBy)).size > 1 ? `After ${turn} turns of fighting, neither army could break the other.` : `After ${turn} turns of fighting, the attackers have given up.`,
       rout: `The ${name} army broke on turn ${turn}${left ? `, with ${percent(loser)} of its strength left` : ''}.`,
       annihilation: `By turn ${turn} there was not one ${name} unit left on the field.`,
       lesson: '',
