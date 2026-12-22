@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
-import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_BREATH_RANGE, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_LASER_RANGE, CRAB_MISSILE, CRAB_MISSILE_RANGE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_TURNS, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
+import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_MISSILE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_DAMAGE, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
 import { crabAnims, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
 import { nextAIAction } from '../engine/ai';
 import { historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
@@ -1918,7 +1918,7 @@ export class BattleScene extends Phaser.Scene {
     // a crab under the pointer, or the one clicked when the pointer is on no unit
     const crab = focus ? undefined : ((h && crabAt(this.state, h.x, h.y)) || (this.crabFocus !== null ? crabById(this.state, this.crabFocus) : undefined));
     const top = MAP_Y + 222 + (focus ? this.showPlate(focus) : crab ? this.showCrabPlate(crab) : 0);
-    if (crab) out.push(...this.crabDetails(crab), '');
+    if (crab) out.push(...this.crabDetails(crab));
     if (focus) {
       const st = UNIT_STATS[focus.type];
       const r = attackRange(this.state, focus, focus);
@@ -1939,7 +1939,7 @@ export class BattleScene extends Phaser.Scene {
       const n = coming.units.length;
       out.push(`${SIDE_COLORS[coming.side].name} reinforcements: ${n} unit${n > 1 ? 's' : ''} due ${this.dueIn(coming)}, near the ghost units. ${this.pinned ? 'Click one for its details.' : 'Click to keep them on the map.'}`, '');
     }
-    if (h) {
+    if (h && !crab) {
       const t = terrainAt(this.state, h.x, h.y);
       const info = TERRAIN[t];
       const obj = this.state.objectives.find((o) => o.x === h.x && o.y === h.y);
@@ -1947,7 +1947,7 @@ export class BattleScene extends Phaser.Scene {
       const cost = (n: number) => (isFinite(n) ? String(n) : '–');
       out.push(`${name}  ${'★'.repeat(info.defense)}${'☆'.repeat(Math.max(0, 3 - info.defense))}`);
       out.push(`Move cost  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`);
-    } else if (!focus) {
+    } else if (!focus && !crab) {
       out.push('Hover over the map for terrain and unit details.');
     }
     // smaller if need be, to stay clear of the log
@@ -1986,21 +1986,21 @@ export class BattleScene extends Phaser.Scene {
     return 68;
   }
 
-  /** A crab's lines in the side panel: its regiment, strength and every attack, with how soon each is ready. */
+  /** A crab's lines in the side panel: its regiment, strength and every attack with how soon it is ready, each short enough for one line. */
   private crabDetails(c: Crab): string[] {
-    const soon = (n: number | undefined) => (!n || n <= 1 ? 'ready' : `in ${n} moves`);
+    const soon = (n: number | undefined) => (!n || n <= 1 ? 'ready' : `in ${n}`);
     return [
       crabLook(c).unit,
-      `Giant Enemy Crab  ·  Strength ${Math.ceil(c.hp / 100)}/10 (${c.hp} of ${CRAB_HP})`,
-      `Move ${CRAB_MOVE}  ·  4x4 tiles  ·  Hostile to both armies`,
-      `★ Pinch: two units beside it, ${CRAB_HIT}–${CRAB_HIT + CRAB_HIT_LUCK - 1}% each`,
-      `★ Ground smash: all within a tile, ${CRAB_SMASH}–${CRAB_SMASH + CRAB_SMASH_LUCK - 1}%  ·  ${soon(c.smashIn)}`,
-      `★ Mouth missile: ${CRAB_MISSILE}% on a 3x3 patch up to ${CRAB_MISSILE_RANGE} tiles off  ·  ${soon(c.missileIn)}`,
-      `★ Fire breath: a cone ${CRAB_BREATH_RANGE} tiles deep; burns ${FIRE_TURNS} more moves  ·  ${soon(c.breathIn)}`,
-      `★ Laser eyes: ${LASER_DAMAGE}% to all along a line ${CRAB_LASER_RANGE} tiles long  ·  ${soon(c.laserIn)}`,
-      `★ Armored shell: a strike takes only 3–6% of its strength`,
+      `Strength ${c.hp}/${CRAB_HP}  ·  Move ${CRAB_MOVE}`,
+      `★ Pinch ${CRAB_HIT}–${CRAB_HIT + CRAB_HIT_LUCK - 1}%, two at once`,
+      `★ Smash ${CRAB_SMASH}–${CRAB_SMASH + CRAB_SMASH_LUCK - 1}%  ·  ${soon(c.smashIn)}`,
+      `★ Missile ${CRAB_MISSILE}%  ·  ${soon(c.missileIn)}`,
+      `★ Fire breath ${FIRE_DAMAGE}%  ·  ${soon(c.breathIn)}`,
+      `★ Laser eyes ${LASER_DAMAGE}%  ·  ${soon(c.laserIn)}`,
+      `★ Shell: 3–6% a strike`,
     ];
   }
+
 
   /** The named commander over a unit: portrait, name plate, rank and any bonus. Returns the height used. */
   private showPlate(u: Unit): number {

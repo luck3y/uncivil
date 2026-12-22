@@ -4,10 +4,14 @@ import { sfx, type Voice } from '../audio/sfx';
 import { GAME_H, GAME_W, INK, lettering } from './theme';
 import { dialogPanel, plaque } from './widgets';
 
-/** The giant crab's four poses, 128x128 each: standing, scuttling, striking, hurt. */
+/**
+ * The giant crab's four poses: standing, scuttling, striking, hurt. Each is drawn 128 pixels square in a frame
+ * 192 wide, so that the striking claw, which reaches past the square, has room and stays out of the next pose.
+ */
 export const CRAB_KEY = 'giant-crab';
 const CRAB_URL = new URL('../assets/units/giant-crab.png', import.meta.url).href;
 export const CRAB_FRAME = 128;
+const CRAB_FRAME_W = 192;
 export const CRAB_POSE = { stand: 0, scuttle: 1, strike: 2, hurt: 3 } as const;
 
 /** Its 256x256 portrait, for the speech box. */
@@ -66,7 +70,7 @@ export const CRAB_FX_FRAMES = {
 } as const;
 
 export function loadCrab(scene: Phaser.Scene) {
-  if (!scene.textures.exists(CRAB_KEY)) scene.load.spritesheet(CRAB_KEY, CRAB_URL, { frameWidth: CRAB_FRAME, frameHeight: CRAB_FRAME });
+  if (!scene.textures.exists(CRAB_KEY)) scene.load.spritesheet(CRAB_KEY, CRAB_URL, { frameWidth: CRAB_FRAME_W, frameHeight: CRAB_FRAME });
   if (!scene.textures.exists(CRAB_FACE)) scene.load.image(CRAB_FACE, FACE_URL);
   if (!scene.textures.exists(CRAB_FX)) scene.load.spritesheet(CRAB_FX, FX_URL, { frameWidth: 64, frameHeight: 64 });
   if (!scene.textures.exists(CRAB_LASER_POSE)) scene.load.image(CRAB_LASER_POSE, LASER_POSE_URL);
