@@ -163,6 +163,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'fortdonelson-confederate', caption: 'General Simon Bolivar Buckner. Wartime photograph.' },
     },
   },
+  'pea-ridge-1862': {
+    place: 'Pea Ridge, Arkansas',
+    wikipedia: wiki('Battle_of_Pea_Ridge'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'MISSOURI IS SAVED!',
+        deck: 'Our army attacked from behind, and turns around. General Sigel aims the guns himself.',
+        text: "General Curtis had prepared a splendid line of trenches in Arkansas, facing south. The enemy came from the north. The General turned his army about and fought two days with his back to his own front door.\n\nThe rebels lost two generals within the hour, and nobody told the rest of their men who was in command. Elkhorn Tavern is ours again. The antlers are still on the roof. The family has come up from the cellar, and would like to know who is going to pay for the fence.",
+      },
+      confederate: {
+        headline: 'VAN DORN BEHIND THEM!',
+        deck: 'Elkhorn Tavern is taken and held. The road to St. Louis lies open.',
+        text: "By a night march in the snow, General Van Dorn has put his whole army between the Yankees and their dinner. General Price, who was hit in the arm, did not stop to have it looked at.\n\nThe General says that he will be in St. Louis in a month. He is still riding in an ambulance. His men marched with three days of food, and this was the fourth day, and they ask that somebody should find the wagons.",
+      },
+    },
+    history: {
+      headline: 'PEA RIDGE, OR ELKHORN TAVERN',
+      deck: 'The battle that kept Missouri in the Union.',
+      text: "Van Dorn marched around Curtis by night and attacked from the north on March 7, in two halves with a mountain between them. Near Leetown, McCulloch and McIntosh were killed within minutes and Hébert was captured, and their division fell apart. At Elkhorn Tavern, Price drove Carr back until dark.\n\nVan Dorn's ammunition wagons had been sent the wrong way. On March 8 Sigel massed twenty-one guns, the whole Union line went forward, and the Confederates left by the Huntsville Road. They never seriously threatened Missouri again until 1864.",
+      losses: 'Killed, wounded and missing: Union 1,384, Confederate about 2,000.',
+    },
+    pictures: {
+      union: { file: 'pea-ridge-union', caption: "The final advance at Pea Ridge. Harper's Weekly, 1862." },
+      confederate: { file: 'pea-ridge-confederate', caption: 'General Price near Elkhorn Tavern. After a painting by Hunt P. Wilson.' },
+    },
+  },
   'hampton-roads-1862': {
     place: 'Hampton Roads, Virginia',
     wikipedia: wiki('Battle_of_Hampton_Roads'),

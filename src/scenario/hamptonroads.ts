@@ -283,11 +283,11 @@ export const HAMPTON_ROADS: Scenario = {
   // both are made up, though the Cambridge was with the squadron
   edge: {
     union: {
-      text: 'Because Grant took Fort Donelson, the Navy Department can spare a ship from the rivers and sounds: the Cambridge is in the roads, with steam up.',
+      text: 'Because Curtis held on at Pea Ridge, Missouri is safe, and the Navy Department can spare a ship from the rivers and sounds: the Cambridge is in the roads, with steam up.',
       unit: { id: 'u_cambridge', side: 'union', type: 'gunboat', name: 'USS Cambridge', leader: 'Cmdr. William Parker', x: 19, y: 6, hp: 50, order: BY_THE_MINNESOTA },
     },
     confederate: {
-      text: "Because Fort Donelson held, Tennessee's iron still comes east, and Norfolk has finished one more gunboat in time to go out with the Virginia.",
+      text: "Because Van Dorn won at Pea Ridge, Washington is looking the other way, at Missouri, and Norfolk has finished one more gunboat in time to go out with the Virginia.",
       unit: { id: 'c_norfolk', side: 'confederate', type: 'gunboat', name: 'Norfolk Gunboat', leader: 'The paint is still wet', x: 14, y: 14, hp: 45, order: SAILING_SHIPS_FIRST },
     },
   },

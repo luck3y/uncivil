@@ -95,6 +95,28 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 14, y: 2 } }),
   ],
 
+  'pea-ridge-1862': [
+    army('Army of the Southwest', 'Curtis', '', [
+      corps('First and Second Divisions', 'Sigel', '', [
+        div('First Division', 'Osterhaus', 'u_greusel u_coler u_welfley u_bussey'),
+        div('Second Division', 'Asboth', 'u_schaefer u_elbert u_nemett u_conrad'),
+      ], { at: { x: 5, y: 11 } }),
+      div('Third Division', 'J. C. Davis', 'u_pattison u_white u_davidson'),
+      div('Fourth Division', 'Carr', 'u_dodge u_vandever u_jones u_mcconnell u_weston'),
+    ], { at: { x: 13, y: 10 } }),
+    army('Army of the West', 'Van Dorn', '', [
+      corps("Price's Wing", 'Price', '', [
+        div("Price's Division", 'Little', 'c_little c_slack c_greene c_wade c_gates'),
+        div('Missouri State Guard', 'Rains', 'c_rains c_clark c_saunders c_guibor'),
+      ], { at: { x: 17, y: 1 } }),
+      corps("McCulloch's Division", 'McCulloch', 'c_good', [
+        div("Hébert's Brigade", 'Hébert', 'c_hebert c_mcnair'),
+        div("McIntosh's Brigade", 'McIntosh', 'c_greer c_stone c_embry', { next: { event: 'mcculloch_falls', leader: 'Greer' } }),
+        div('Indian Territory', 'Pike', 'c_watie c_drew c_cooper'),
+      ], { at: { x: 1, y: 4 }, next: { event: 'mcculloch_falls', leader: 'Pike' } }),
+    ], { at: { x: 17, y: 0 } }),
+  ],
+
   'hampton-roads-1862': [
     army('North Atlantic Blockading Squadron, in Hampton Roads', 'Marston', 'u_roanoke u_minnesota u_cumberland u_congress u_stlawrence u_zouave u_cambridge u_monitor', [
       div('Newport News', 'Union gunners', 'u_battery1 u_battery2'),

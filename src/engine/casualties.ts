@@ -58,6 +58,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 2691, killed: 507, wounded: 1976, missing: 208 }, confederate: { total: 13846, killed: 327, wounded: 1127, missing: 12392 } },
     note: 'Most Confederate losses were the garrison taken prisoner when the fort surrendered. From the battle\'s Wikipedia article.',
   },
+  'pea-ridge-1862': {
+    strength: { union: side('about 10,500', 10500), confederate: side('about 16,000', 16000) },
+    losses: { union: { total: 1384, killed: 203, wounded: 980, missing: 201 }, confederate: { total: 'about 2,000' } },
+    note: WIKI,
+  },
   'hampton-roads-1862': {
     // the sources give no numbers for the crews: these are rough, for turning the game's losses into men
     strength: { union: side('five warships, the Monitor and the batteries', 2500), confederate: side('the Virginia and five gunboats', 1000) },

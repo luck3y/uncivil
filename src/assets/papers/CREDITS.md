@@ -58,6 +58,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `crater-confederate.jpg` | John Adams Elder | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battle_of_the_Crater_by_John_Adams_Elder.jpg>) |
 | `island-10-union.jpg` | Period print; copy from the U.S. Navy, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Bombardment_and_capture_of_Island_Number_Ten_on_the_Mississippi_River,_April_7,_1862.jpg>) |
 | `island-10-confederate.jpg` | Alexander Simplot, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:%22View_of_Steamers_Sunk_by_the_Rebels_Between_Island_Number_Ten_and_New_Madrid.%22.jpg>) |
+| `pea-ridge-union.jpg` | Harper's Weekly, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:%22The_Battle_of_Pea_Ridge,_Arkansas_-_The_Final_Advance_of_Our_Troops,_March_8,_1862.%22.jpg>) |
+| `pea-ridge-confederate.jpg` | After a painting by Hunt P. Wilson | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Last_hour_of_the_Battle_of_Pea_Ridge.jpg>) |
 | `seven-pines-union.jpg` | Currier & Ives, about 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battle_of_Fair_Oaks_Meagher.jpg>) |
 | `seven-pines-confederate.jpg` | Currier & Ives, about 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battle_of_Seven_Pines,_or_Fair_Oaks.png>) |
 | `corinth-union.jpg` | Frank H. Schell and E. C. Held, about 1887 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Defense_of_Battery_Robinett.jpg>) |

@@ -106,6 +106,15 @@ const LIVES: Record<string, [page: string, years: string]> = {
   hollins: ['George_N._Hollins', '1799–1878'],
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
+  // Pea Ridge
+  curtis: ['Samuel_Ryan_Curtis', '1805–1866'],
+  osterhaus: ['Peter_Joseph_Osterhaus', '1823–1917'],
+  asboth: ['Alexander_Asboth', '1811–1868'],
+  eacarr: ['Eugene_Asa_Carr', '1830–1910'],
+  hlittle: ['Lewis_Henry_Little', '1817–1862'],
+  mcintosh: ['James_M._McIntosh', '1828–1862'],
+  apike: ['Albert_Pike', '1809–1891'],
+  watie: ['Stand_Watie', '1806–1871'],
   // Seven Pines
   lowe: ['Thaddeus_S._C._Lowe', '1832–1913'],
   keyes: ['Erasmus_D._Keyes', '1810–1895'],
@@ -307,7 +316,6 @@ const WAITING: [id: string, name: string, side: Side, page: string, years: strin
   ['anderson', 'Robert Anderson', 'union', 'Robert_Anderson_(Union_officer)', '1805–1871', 'Commanded Fort Sumter in April 1861, when the first shots of the war forced him to surrender it.'],
   ['doubleday', 'Abner Doubleday', 'union', 'Abner_Doubleday', '1819–1893', 'Fired the first Union shot of the war, at Fort Sumter. Led the I Corps on the first day at Gettysburg after Reynolds was killed.'],
   ['seymour', 'Truman Seymour', 'union', 'Truman_Seymour', '1824–1891', 'A captain at Fort Sumter, and later the Union commander at Olustee, in Florida.'],
-  ['jcdavis', 'Jefferson C. Davis', 'union', 'Jefferson_C._Davis', '1828–1879', 'Was at Fort Sumter, and led a division at Pea Ridge.'],
   ['ord', 'Edward O. C. Ord', 'union', 'Edward_Ord', '1818–1883', 'Commanded the Army of the James in 1865, and helped cut off Lee at Appomattox.'],
   ['ericsson', 'John Ericsson', 'union', 'John_Ericsson', '1803–1889', 'The Swedish-born inventor who designed the Monitor.'],
   ['isstevens', 'Isaac I. Stevens', 'union', 'Isaac_Stevens', '1818–1862', 'First governor of Washington Territory, and first in his class at West Point. Killed at Chantilly, carrying the flag of his old regiment.'],

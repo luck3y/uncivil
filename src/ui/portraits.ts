@@ -180,6 +180,15 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Pea Ridge
+  curtis: { face: 'oval', hair: GREY, style: 'receding', beard: 'sideburns', brow: 'calm' },
+  osterhaus: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
+  asboth: { face: 'gaunt', hair: GREY, style: 'wavy', moustache: 'droop', brow: 'worried' },
+  eacarr: { face: 'oval', hair: BLACK_HAIR, beard: 'full', moustache: 'thick', brow: 'stern' },
+  hlittle: { face: 'oval', hair: DARK, style: 'wavy', beard: 'goatee', moustache: 'thick', brow: 'calm' },
+  mcintosh: { face: 'gaunt', hair: DARK, style: 'wavy', moustache: 'droop', brow: 'stern' },
+  apike: { face: 'round', hair: GREY, style: 'wavy', beard: 'long', moustache: 'thick', brow: 'stern' },
+  watie: { face: 'round', hair: GREY, style: 'wavy', brow: 'stern' },
   // Seven Pines
   lowe: { face: 'oval', hair: DARK, style: 'wavy', moustache: 'curled', brow: 'calm' },
   naglee: { face: 'oval', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
@@ -498,6 +507,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'bull-run-1861': ['infantry', 'train', 'skirmish'],
   'wilsons-creek-1861': ['skirmish', 'horsemen', 'gun'],
   'fort-donelson-1862': ['ironclad', 'fort', 'camp'],
+  'pea-ridge-1862': ['skirmish', 'camp', 'infantry'],
   'hampton-roads-1862': ['ironclad', 'gun', 'flag'],
   'island-10-1862': ['ironclad', 'fort', 'gun'],
   'shiloh-1862': ['camp', 'charge', 'infantry'],

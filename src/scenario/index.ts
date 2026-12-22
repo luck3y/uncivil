@@ -27,6 +27,7 @@ import { NEW_ORLEANS } from './neworleans';
 import { PORT_HUDSON } from './porthudson';
 import { CORINTH } from './corinth';
 import { SEVEN_PINES } from './sevenpines';
+import { PEA_RIDGE } from './pearidge';
 import { CRATER } from './crater';
 import { MOBILE_BAY } from './mobilebay';
 import { NASHVILLE } from './nashville';
@@ -42,7 +43,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -116,6 +117,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "McClellan has taken over what is left of Pope's army, and the soldiers cheered when he came back. Two weeks after Bull Run, Lee has crossed the Potomac into Maryland. But a lost copy of his orders has been found wrapped around three cigars, and for once the Union knows where he is.",
     confederate:
       'Lee has not stopped to rest. Two weeks after Bull Run, he has taken the war into Maryland. A victory on Northern soil might bring Britain and France to your side. But the army is tired, hungry and scattered, and McClellan is moving faster than he should.',
+  },
+  [PEA_RIDGE.id]: {
+    union:
+      "While Grant was busy at Fort Donelson, Samuel Curtis marched four small divisions down through Missouri, and Sterling Price walked away in front of him, all the way into Arkansas. Now Curtis is two hundred miles from his railroad, and has stopped on a bluff to see what happens. More than half of his men were born in Germany. They wanted Franz Sigel for a commander, and so did Franz Sigel.",
+    confederate:
+      "Sterling Price and Ben McCulloch have won battles together, and cannot stand each other. President Davis has found an answer: he has put Earl Van Dorn above both. Van Dorn came down with a fever on the way, after swimming a river. He has an ambulance to ride in, 16,000 men, and a plan that ends in St. Louis. It begins with a march by night, around a mountain, in the snow.",
   },
   [SEVEN_PINES.id]: {
     union:

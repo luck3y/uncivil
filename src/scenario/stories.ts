@@ -110,6 +110,31 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  curtis: {
+    quote: 'The scene is silent and sad. The vulture and the wolf now have the dominion.',
+    note: 'An engineer, a mayor and a congressman from Iowa. The quotation is from a letter that he wrote a few days after Pea Ridge. On the day he heard that he had been made a major general, he also heard that his daughter Sadie had died.',
+  },
+  osterhaus: {
+    note: 'A Prussian officer who chose the losing side in 1848, and kept a job in America afterward. He was one of the best of the German-born generals. He went home when he was old, and died at ninety-three, while the two countries were a few months from war with each other.',
+  },
+  asboth: {
+    note: 'A Hungarian engineer who worked on the Chain Bridge in Budapest, fled with Kossuth, and helped to survey Central Park. He was badly wounded in Florida in 1864, and died of it four years later as the American minister in Buenos Aires.',
+  },
+  eacarr: {
+    note: 'He was hit in the ankle, the neck and the arm at Elkhorn Tavern, and would not leave. Thirty-two years later he was given the Medal of Honor for it. He spent the rest of his life in the cavalry on the plains, where he was called the Black-Bearded Cossack.',
+  },
+  hlittle: {
+    note: 'He was a colonel at Pea Ridge, and by the end of it was running most of the army. Price relied on him for everything. Six months later, at Iuka, he was sitting on his horse beside Price when he was shot in the head and killed.',
+  },
+  mcintosh: {
+    note: 'He was last in his class at West Point, and the bravest man in any charge. His younger brother John fought for the Union, and became a general too. James was killed at Pea Ridge minutes after he took command.',
+  },
+  apike: {
+    note: 'He was a poet, lawyer, newspaperman and trapper, with hair to his shoulders, and he wrote a set of words for "Dixie" that nobody sings. He had won the Creek and Choctaw nations money from the government in court, and signed their treaties with the Confederacy. The Freemasons put up a statue of him in Washington.',
+  },
+  watie: {
+    note: 'His Cherokee name, Degataga, means "standing firm". He was one of the few who signed away the old Cherokee country in Georgia, and the only one of the leaders to survive what came of it. He was the last Confederate general to give up, on June 23, 1865, ten weeks after Lee.',
+  },
   lowe: {
     note: 'A showman and scientist from New Hampshire who meant to fly a balloon to Europe. He showed Lincoln how to telegraph from the sky, and was made Chief Aeronaut. The army never decided how to pay him, and he left in 1863. Later he made ice, made gas, and built a railway up a mountain in California, which bears his name.',
   },

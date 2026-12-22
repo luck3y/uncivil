@@ -2,7 +2,7 @@
 
 A browser-based, turn-based tactics game in the spirit of the classic handheld
 war games, set in the American Civil War. Learn the basics at a **camp of instruction**, then
-fight **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Donelson** (February 1862), **Hampton Roads** (March 1862), **Island No. 10** (April 1862), **Shiloh** (April 1862), **New Orleans** (April 1862), **Seven Pines** (May 1862), **Memphis** (June 1862), **Gaines's Mill** (June 1862), **Second Bull Run** (August 1862), **Antietam**
+fight **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Donelson** (February 1862), **Pea Ridge** (March 1862), **Hampton Roads** (March 1862), **Island No. 10** (April 1862), **Shiloh** (April 1862), **New Orleans** (April 1862), **Seven Pines** (May 1862), **Memphis** (June 1862), **Gaines's Mill** (June 1862), **Second Bull Run** (August 1862), **Antietam**
 (September 1862), **Corinth** (October 1862), **Perryville** (October 1862), **Fredericksburg** (December 1862), **Stones River** (December 1862), **Galveston** (January 1863), **Chancellorsville** (May 1863), **Champion Hill** (May 1863), **Port Hudson** (May 1863), **Brandy Station** (June 1863), **Gettysburg** (July 1863),
 **Chickamauga** (September 1863), **Chattanooga** (November 1863), **The Wilderness**
 (May 1864), **Spotsylvania** (May 1864), **Cold Harbor** (June 1864), **Atlanta** (July 1864), **the Crater** (July 1864), **Mobile Bay** (August 1864), **Cedar Creek** (October 1864), **Franklin** (November 1864), **Nashville** (December 1864) and **Five Forks** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
@@ -339,6 +339,12 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 - A chain of hulks (`chain` terrain, `c` on the map) crosses the river, with a gap two tiles wide. A gunboat can shove through it for 4 moves.
 - Porter's mortar schooners (`mortars`) are moored. They reach 3 to 7 tiles, but hit only the land.
 
+### Pea Ridge victory conditions
+
+- Either side wins by holding Elkhorn Tavern after turn 12 (standing on it, or having more strength within 2 tiles of it), or by breaking the enemy (below 10%).
+- Turns 1 to 7 are March 7, and 8 to 12 March 8. The rest of Price's and McCulloch's columns arrives on turns 2 and 3.
+- The computer's Texan and Cherokee cavalry stands still on turns 5 to 8: its generals have been killed, and nobody has told it who is in command.
+
 ### Seven Pines victory conditions
 
 - **Confederates** win by capturing Savage's Station, or by breaking the Union army (below 25%).
@@ -605,7 +611,7 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 `routThreshold`, `turnLimit`, reinforcement timing, and unit strengths.
 
 Computer-vs-computer results (200 games each), as the share of games the Union wins: Bull Run 56%,
-Wilson's Creek 57%, Fort Donelson 67%, Hampton Roads 62%, Island No. 10 58%, Shiloh 46%, New Orleans 60%, Seven Pines 55%, Memphis 66%, Gaines's Mill 46%, Second Bull Run 30%, Antietam 56%,
+Wilson's Creek 57%, Fort Donelson 67%, Pea Ridge 54%, Hampton Roads 62%, Island No. 10 58%, Shiloh 46%, New Orleans 60%, Seven Pines 55%, Memphis 66%, Gaines's Mill 46%, Second Bull Run 30%, Antietam 56%,
 Corinth 48%, Perryville 49%, Fredericksburg 37%, Stones River 62%, Galveston 39%, Chancellorsville 58%, Champion Hill 64%, Port Hudson 61%,
 Brandy Station 61%, Gettysburg 71%, Chickamauga 62%, Chattanooga 52%, the Wilderness 57%,
 Spotsylvania 33%, Cold Harbor 34%, Atlanta 68%, the Crater 60%, Mobile Bay 66%, Cedar Creek 49%, Franklin 69%, Nashville 57% and
