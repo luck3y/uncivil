@@ -135,6 +135,10 @@ export const CHICKAMAUGA_HISTORY: ScenarioHistory = {
       { turn: 12, x: 6, y: 10, note: 'Retreating.' },
       { turn: 13, x: 5, y: 8, note: 'Toward the gap.' },
     ] },
+    u_ambulance: { uncertain: true, track: [
+      { turn: 3, x: 9, y: 7, note: "Behind the center. Water is so scarce that the hospitals were put at Crawfish Springs, miles to the south." },
+      { turn: 12, x: 6, y: 4, note: "On the way to Chattanooga. Many of the wounded are left behind with their surgeons." },
+    ] },
     u_mendenhall: { lostOn: 11, track: [
       { turn: 3, x: 9, y: 10, note: 'Guns behind the center.' },
       { turn: 6, x: 8, y: 9, note: 'Stops the Confederates who have crossed the road.' },
@@ -301,6 +305,9 @@ export const CHICKAMAUGA_HISTORY: ScenarioHistory = {
       { turn: 10, x: 11, y: 9, note: 'Through the gap.' },
       { turn: 11, x: 9, y: 9, note: 'Broken by Harker. Hood is shot while rallying it.' },
       { turn: 12, x: 11, y: 10, note: 'Out of the fight.' },
+    ] },
+    c_ambulance: { uncertain: true, track: [
+      { turn: 4, x: 18, y: 10, note: "Near Alexander's Bridge, on the creek." },
     ] },
     c_benning: { track: [
       { turn: 4, x: 14, y: 11, note: 'Second line.' },

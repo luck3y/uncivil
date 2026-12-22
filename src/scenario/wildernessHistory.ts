@@ -181,6 +181,9 @@ export const WILDERNESS_HISTORY: ScenarioHistory = {
     ] },
 
     // ---- Union: cavalry ----
+    u_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 15, y: 6, note: "Near the old tavern, where the hospitals are. The woods catch fire, and men too badly hurt to walk are caught in it." },
+    ] },
     u_hammond: { track: [
       { turn: 1, x: 8, y: 11, note: 'Five hundred men on foot hold up a whole corps. Their prisoners think that they fought a brigade.' },
       { turn: 2, x: 10, y: 11, note: 'Falls back from tree to tree with its seven-shot Spencer rifles.' },
@@ -277,6 +280,9 @@ export const WILDERNESS_HISTORY: ScenarioHistory = {
       { turn: 4, x: 12, y: 12, note: 'On the right of the road.' },
       { turn: 8, x: 9, y: 12, note: 'Outflanked and driven back.' },
       { turn: 10, x: 5, y: 12, note: 'Re-forms.' },
+    ] },
+    c_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 2, y: 11, note: "On the Plank Road, behind Hill's corps." },
     ] },
     c_poague: { track: [
       { turn: 1, x: 9, y: 10, note: 'Unlimbers in the Tapp farm clearing.' },

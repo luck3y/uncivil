@@ -10,7 +10,7 @@ they come up.
 
 ## Content
 
-- [ ] **Ambulances, the rest**: figures for both sides and portraits for Letterman and McGuire (prompts in `art/pixellab/ambulance-prompts.md`), and ambulances in more battles from Fredericksburg on, such as Chancellorsville, Chickamauga and the Wilderness. Each needs its balance measured again.
+- [ ] **Ambulances, the rest**: figures for both sides and portraits for Letterman and McGuire (prompts in `art/pixellab/ambulance-prompts.md`), and perhaps ambulances in more of the late battles, such as Spotsylvania, Cold Harbor and Atlanta. Each needs its balance measured again, in annihilation mode too.
 - [ ] **New battles.** Every battle once planned is built (`PLANNED` in `src/scenario/index.ts` is empty). Candidates: Seven Pines, Malvern Hill, Chantilly, Corinth, Sailor's Creek, Bentonville. A new battle also needs a `CAMPAIGN_STORY` entry, an `edge` reward, a theater (`WEST` in `src/campaign.ts`), a medal column (`build_medals.py`, `COLUMNS` in `src/ui/medal.ts`), star goals (`GOALS` in `src/medals.ts`), a place on the campaign map (`BATTLE_PLACES` in `src/ui/warMap.ts`) and portraits for any new commanders (sheet 8 has seven spares: Keyes, Ord, Van Dorn, Mahone, Gardner, Gustavus W. Smith and others; sheet 10 has seven: Foote, D. D. Porter, Weitzel, Duncan, Ericsson, a Confederate navy officer and a riverboat captain).
 - [ ] **More battles with boats:** Galveston has the cottonclads, Mobile Bay the Tennessee, and Hampton Roads the Monitor and the Virginia, and Memphis the rams. New Orleans has the run past the forts. Candidates: Island No. 10. A scenario can use `naval`, `upstream`, `dark`, `mortars`, the `chain` terrain, `flagship`, `torpedoes`, `armor`, `aground`, `rams` and `unarmed`.
 - [ ] **Ammunition** (revisit before starting), as an advanced rule, off by default. Counted in volleys, not shots, since units are brigades: about 5 attacks for infantry and 4 for guns. Low ammunition weakens fire; a unit that is out can only charge or fight back up close (the 20th Maine on Little Round Top). Historically a man carried 40 rounds, often 60 before a big fight, and could fire 40 in under an hour; guns carried a few dozen rounds in the limber and more in the caisson. Needs the computer to pull back to resupply and guard its wagon, a wagon placed for each side in every battle, and simulator balance runs: attackers in long battles would run dry first.
@@ -33,7 +33,7 @@ they come up.
 
 ## Players
 
-- [ ] **GoatCounter** (revisit before starting): count what is played as well as visits, which Cloudflare Web Analytics already does (`index.html`). Which battles are started and finished, by side, difficulty and result, and how many finish the tutorial. No cookies, and free for small projects; needs an account from Ken. Count on the real site only, never the balance tests, and say so in the README. The results would also show how fair the battles are for people, where so far only computer-vs-computer games tell.
+- [ ] **GoatCounter** (revisit before starting): count visits and what is played. Nothing counts either now: the Cloudflare Web Analytics script was taken out of `index.html`. Which battles are started and finished, by side, difficulty and result, and how many finish the tutorial. No cookies, and free for small projects; needs an account from Ken. Count on the real site only, never the balance tests, and say so in the README. The results would also show how fair the battles are for people, where so far only computer-vs-computer games tell.
 
 ## Testing
 

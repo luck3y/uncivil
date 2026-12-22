@@ -194,6 +194,9 @@ export const CHANCELLORSVILLE_HISTORY: ScenarioHistory = {
       { turn: 9, x: 12, y: 2, note: "Moves to the Ely's Ford Road to guard the right." },
       { turn: 12, x: 12, y: 2, note: "Stands within reach of Stuart's open flank. Meade begs for leave to attack, and Hooker says no." },
     ] },
+    u_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 14, y: 2, note: "On the road to the river. Most of the ambulances were left on the far bank, to keep the roads clear." },
+    ] },
     u_mcquade: { uncertain: true, track: [
       { turn: 1, x: 19, y: 2, note: 'On the far left.' },
       { turn: 9, x: 11, y: 2, note: "Marches through the night to the Ely's Ford Road." },
@@ -355,6 +358,10 @@ export const CHANCELLORSVILLE_HISTORY: ScenarioHistory = {
       { turn: 9, x: 5, y: 7, note: 'Rests.' },
       { turn: 10, x: 8, y: 7, note: 'Moves up.' },
       { turn: 11, x: 9, y: 8, note: 'Stalls at the captured log works and will not go on.' },
+    ] },
+    c_ambulance2: { uncertain: true, track: [
+      { turn: 6, x: 0, y: 6, note: "At the rear of Jackson's column." },
+      { turn: 8, x: 2, y: 6, note: "Brings Jackson back along the turnpike after he is shot. McGuire takes off his left arm that night." },
     ] },
     c_paxton: { track: [
       { turn: 6, x: 1, y: 10, note: 'The Stonewall Brigade has been guarding a road junction to the south.' },

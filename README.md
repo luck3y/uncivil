@@ -261,9 +261,6 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 **Settings > Pages > Source: GitHub Actions**. The game is then at
 `https://<your-user>.github.io/<repo-name>/`.
 
-The page at uncivil.zaptillion.net counts visits with Cloudflare Web Analytics, which uses no cookies: how many, from which country, on what kind of
-browser, and from which link. It does not see anything done in the game. A copy running anywhere else counts nothing (the script is in `index.html`).
-
 ## How to play
 
 - Click one of your units to see where it can move (blue). Click a blue tile to move, then choose **Attack**, **Capture**, **Wait** or **Cancel** (engineers have **Lay bridge**, **Burn bridge** and **Dig in** too, then a brown box to click for where). Hover over the (i) beside a button to see what it does.
@@ -289,7 +286,7 @@ browser, and from which link. It does not see anything done in the game. A copy 
 - **Infantry** is the only arm that can **capture** objectives. Each turn on the tile removes its strength from 20 capture points. Moving off resets the count.
 - **Engineers** fight poorly, but if they haven't moved they can do a turn's work instead: **Lay bridge** over a creek or deep water beside them (wide water takes one tile at a time), **Burn bridge** beside them if no one is on it, or **Dig in**, making earthworks (3 stars) in fields, woods or across a road, where they stand or next door. The map is redrawn with the change, and a saved battle keeps it. The 50th New York Engineers are at Fredericksburg, and the 1st Confederate Engineers come up on turn 3 at Cold Harbor to close the gap in Lee's line. At the Crater, the 48th Pennsylvania has a fourth job: **Fire mine**. The Units screen has a page on every kind of unit.
 - **Signal corps** can't fight. On a hill or fort they watch 4 tiles around, and their side's guns hit anything there 15% harder. The computer posts them on the free height that overlooks the most enemies its guns can reach. Capt. James Hall's station comes to Little Round Top with the July 2 arrivals at Gettysburg, and Lee's signal officers stand on Lee's Hill at Fredericksburg.
-- **Ambulances** can't fight. They can move and then **Tend wounded**: a unit beside them that hasn't attacked this turn gets back 1 strength, up to what it started the battle with, and rests until the next turn. Each has supplies for 4 tendings a battle, and is lost if an attack brings it down. The computer sends them to whoever needs it most and keeps them behind the line. Jonathan Letterman's ambulance corps goes into its first battle at Antietam, and both armies have them at Fredericksburg and Gettysburg.
+- **Ambulances** can't fight. They can move and then **Tend wounded**: a unit beside them that hasn't attacked this turn gets back 1 strength, up to what it started the battle with, and rests until the next turn. Each has supplies for 4 tendings a battle, and is lost if an attack brings it down. The computer sends them to whoever needs it most and keeps them behind the line. Jonathan Letterman's ambulance corps goes into its first battle at Antietam, and both armies have them at Fredericksburg, Chancellorsville, Gettysburg, Chickamauga and the Wilderness.
 - **Ironclads and gunboats** keep to deep water. Both move and fire at 1–3 tiles. Ironclads are slow and shrug off rifle fire; wooden gunboats are faster and far easier to hurt. Guns on land are their real danger. Foote's ironclads stand off the Cumberland at Fort Donelson, beaten back by the water batteries the day before (the river is now drawn as deep water), and the timberclads Tyler and Lexington come up the Tennessee at Shiloh at 4 PM on the first day.
 - Engineers, signal corps, ambulances and boats don't count toward an army's strength.
 - **Rout:** a side whose strength falls below its rout line (black mark on the strength bars) flees and loses.
@@ -356,7 +353,7 @@ browser, and from which link. It does not see anything done in the game. A copy 
 ### Antietam victory conditions
 
 - **Union** wins by capturing Sharpsburg, or by breaking the Confederate army (below 12%).
-- **Confederates** win by holding Sharpsburg through turn 16, or by breaking the Union army (below 23%).
+- **Confederates** win by holding Sharpsburg through turn 16, or by breaking the Union army (below 15%).
 - Union reinforcements arrive on turns 2, 3, 5 and 8; Confederate on turns 4, 6 and 10.
 
 ### Perryville victory conditions
@@ -384,8 +381,8 @@ browser, and from which link. It does not see anything done in the game. A copy 
 
 ### Chancellorsville victory conditions
 
-- **Confederates** win by capturing Chancellorsville, or by breaking the Union army (below 13%).
-- **Union** wins by holding Chancellorsville through turn 17, or by breaking the Confederate army (below 15%).
+- **Confederates** win by capturing Chancellorsville, or by breaking the Union army (below 14%).
+- **Union** wins by holding Chancellorsville through turn 17, or by breaking the Confederate army (below 14%).
 - Jackson's corps arrives in the west on turns 5, 6 and 7. More Confederates come on turns 9 and 10, and two Union brigades on turn 9.
 
 ### Champion Hill victory conditions
@@ -418,7 +415,7 @@ browser, and from which link. It does not see anything done in the game. A copy 
 ### Chickamauga victory conditions
 
 - **Confederates** win by capturing Snodgrass Hill, or by breaking the Union army (below 14%).
-- **Union** wins by holding Snodgrass Hill through turn 17, or by breaking the Confederate army (below 22%).
+- **Union** wins by holding Snodgrass Hill through turn 17, or by breaking the Confederate army (below 20%).
 - Union reinforcements arrive on turns 2 to 6, and Granger's two brigades on turn 11. Confederates arrive every turn from 2 to 9.
 
 ### Chattanooga victory conditions
@@ -432,7 +429,7 @@ browser, and from which link. It does not see anything done in the game. A copy 
 Nobody won the real battle, so here either side can win by taking a place.
 
 - **Union** wins by capturing Lee's headquarters at the Tapp farm, by holding the Brock Road crossroads through turn 16, or by breaking the Confederate army (below 20%).
-- **Confederates** win by capturing the crossroads, or by breaking the Union army (below 15%).
+- **Confederates** win by capturing the crossroads, or by breaking the Union army (below 12%).
 - Union reinforcements arrive on turns 2, 4, 5, 6, 8 and 9; Confederate on turns 2, 8 and 9. Neither army can be broken before the last of its men arrive.
 
 ### Spotsylvania victory conditions
@@ -589,8 +586,8 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 
 Computer-vs-computer results (200 games each), as the share of games the Union wins: Bull Run 56%,
 Wilson's Creek 57%, Fort Donelson 67%, Hampton Roads 62%, Shiloh 46%, New Orleans 60%, Memphis 66%, Gaines's Mill 46%, Second Bull Run 30%, Antietam 56%,
-Perryville 49%, Fredericksburg 37%, Stones River 62%, Galveston 39%, Chancellorsville 62%, Champion Hill 64%, Port Hudson 61%,
-Brandy Station 61%, Gettysburg 71%, Chickamauga 70%, Chattanooga 52%, the Wilderness 61%,
+Perryville 49%, Fredericksburg 37%, Stones River 62%, Galveston 39%, Chancellorsville 58%, Champion Hill 64%, Port Hudson 61%,
+Brandy Station 61%, Gettysburg 71%, Chickamauga 62%, Chattanooga 52%, the Wilderness 57%,
 Spotsylvania 33%, Cold Harbor 34%, Atlanta 68%, the Crater 60%, Mobile Bay 66%, Cedar Creek 49%, Franklin 69%, Nashville 57% and
 Five Forks 67%. The side that won the real battle is favoured, but neither side should be sure of winning.
 Also look at *when* the attacker wins:

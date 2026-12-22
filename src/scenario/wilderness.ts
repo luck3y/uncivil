@@ -69,7 +69,7 @@ export const WILDERNESS: Scenario = {
   turnLimit: 16,
   turnLimitWinner: 'union',
   noRoutWhileWaiting: ['union', 'confederate'],
-  routThreshold: { union: 0.1, confederate: 0.2 },
+  routThreshold: { union: 0.12, confederate: 0.2 },
   objectives: [
     { id: 'cross', name: 'Brock Road crossroads', x: 16, y: 10, owner: 'union', capturedBy: 'confederate' },
     { id: 'tapp', name: "Lee's headquarters", x: 11, y: 10, owner: 'confederate', capturedBy: 'union' },
@@ -90,6 +90,7 @@ export const WILDERNESS: Scenario = {
     { id: 'u_lagrant', side: 'union', type: 'infantry', name: 'Vermont Brigade (Grant)', leader: 'Col. Lewis Grant', x: 14, y: 2, hp: 88, order: { kind: 'defend', x: 15, y: 11, radius: 1, untilTurn: 6 } },
     { id: 'u_eustis', side: 'union', type: 'infantry', name: "Eustis's Brigade", leader: 'Brig. Gen. Henry Eustis', x: 14, y: 1, hp: 88, order: { kind: 'defend', x: 15, y: 9, radius: 1, untilTurn: 6 } },
     { id: 'u_hammond', side: 'union', type: 'cavalry', name: '5th New York Cavalry (Hammond)', leader: 'Lt. Col. John Hammond', x: 8, y: 11, hp: 53, order: { kind: 'defend', x: 13, y: 11, radius: 2, untilTurn: 4 } },
+    { id: 'u_ambulance', side: 'union', type: 'ambulance', name: "Ambulance Corps", leader: 'Surg. Thomas McParlin', x: 15, y: 6, order: { kind: 'hold', radius: 2 } },
 
     // ---- Confederate: Ewell's Second Corps ----
     { id: 'c_walker', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Walker)', leader: 'Brig. Gen. James Walker', x: 6, y: 2, hp: 80, order: { kind: 'defend', x: 6, y: 2, radius: 1 } },
@@ -107,6 +108,7 @@ export const WILDERNESS: Scenario = {
     { id: 'c_kirkland', side: 'confederate', type: 'infantry', name: "Kirkland's North Carolinians", leader: 'Brig. Gen. William Kirkland', x: 4, y: 11, order: { kind: 'defend', x: 11, y: 10, radius: 1 } },
     { id: 'c_hwalker', side: 'confederate', type: 'infantry', name: "Walker's and Archer's Brigades", leader: 'Brig. Gen. Henry Walker', x: 3, y: 11 },
     { id: 'c_poague', side: 'confederate', type: 'artillery', name: "Poague's Guns", leader: 'Lt. Col. William Poague', x: 2, y: 10, order: { kind: 'defend', x: 10, y: 10, radius: 1 } },
+    { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: "Infirmary Corps", leader: 'Surg. LaFayette Guild', x: 2, y: 11, order: { kind: 'hold', radius: 2 } },
   ],
 
   reinforcements: [
@@ -223,13 +225,13 @@ export const WILDERNESS: Scenario = {
       "Getty must reach the crossroads before Hill's men do. Only a few hundred troopers stand in their way.",
       'Hancock comes up from the south on turns 4 to 6, and Burnside on turns 8 and 9. Longstreet comes to help Lee on turns 8 and 9.',
       "VICTORY: Capture Lee's headquarters at the Tapp farm with infantry (it takes two or more turns), hold the crossroads for 16 turns, or break the Confederate army (reduce it below 20% strength once all of it is here).",
-      'DEFEAT: Lose the crossroads, or fall below 15% strength once your whole army is here.',
+      'DEFEAT: Lose the crossroads, or fall below 12% strength once your whole army is here.',
     ],
     confederate: [
       'You command the army of Robert E. Lee. In these woods, the enemy cannot use his numbers or his guns.',
       "Two of your three corps are here. Send Hill down the Plank Road to the crossroads, before Hancock's men can fill the woods around it.",
       'Longstreet arrives on turns 8 and 9. An unfinished railroad leads around the enemy\'s flank in the south.',
-      'VICTORY: Capture the Brock Road crossroads with infantry (it takes two or more turns), or break the Union army (reduce it below 10% strength once all of it is here).',
+      'VICTORY: Capture the Brock Road crossroads with infantry (it takes two or more turns), or break the Union army (reduce it below 12% strength once all of it is here).',
       'DEFEAT: Lose your headquarters at the Tapp farm, fail to win within 16 turns, or fall below 20% strength once your whole army is here.',
     ],
   },

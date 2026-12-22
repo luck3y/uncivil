@@ -68,7 +68,7 @@ export const CHANCELLORSVILLE: Scenario = {
   firstSide: 'union',
   turnLimit: 17,
   turnLimitWinner: 'union',
-  routThreshold: { union: 0.13, confederate: 0.15 },
+  routThreshold: { union: 0.14, confederate: 0.14 },
   objectives: [{ id: 'chancellorsville', name: 'Chancellorsville', x: 15, y: 6, owner: 'union', capturedBy: 'confederate' }],
 
   units: [
@@ -103,6 +103,7 @@ export const CHANCELLORSVILLE: Scenario = {
     // ---- Union: Meade's Fifth Corps ----
     { id: 'u_ayres', side: 'union', type: 'infantry', name: '1st Brigade (Ayres)', leader: 'Brig. Gen. Romeyn Ayres', x: 18, y: 3, hp: 95, order: { kind: 'defend', x: 14, y: 3, radius: 2 } },
     { id: 'u_mcquade', side: 'union', type: 'infantry', name: '2nd Brigade (McQuade)', leader: 'Col. James McQuade', x: 19, y: 2, hp: 95, order: { kind: 'defend', x: 13, y: 3, radius: 2 } },
+    { id: 'u_ambulance', side: 'union', type: 'ambulance', name: "Ambulance Corps", leader: 'Under Surg. Jonathan Letterman', x: 14, y: 2, order: { kind: 'hold', radius: 2 } },
 
     // ---- Confederate: the men left with Lee ----
     { id: 'c_semmes', side: 'confederate', type: 'infantry', name: "Semmes's Brigade", leader: 'Brig. Gen. Paul Semmes', x: 20, y: 5, order: { kind: 'hold', radius: 1, untilTurn: 8 } },
@@ -137,6 +138,7 @@ export const CHANCELLORSVILLE: Scenario = {
         { id: 'c_nicholls', side: 'confederate', type: 'infantry', name: "Nicholls's Louisianans", leader: 'Brig. Gen. Francis Nicholls', x: 0, y: 5, hp: 80 },
         { id: 'c_jones', side: 'confederate', type: 'infantry', name: "Jones's Brigade", leader: 'Brig. Gen. John R. Jones', x: 0, y: 8, hp: 80 },
         { id: 'c_paxton', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Paxton)', leader: 'Brig. Gen. Elisha Paxton', x: 0, y: 10, hp: 90 },
+        { id: 'c_ambulance2', side: 'confederate', type: 'ambulance', name: "Jackson's Infirmary Corps", leader: 'Surg. Hunter McGuire', x: 0, y: 6, order: { kind: 'hold', radius: 2 } },
       ],
     },
     {
@@ -187,16 +189,16 @@ export const CHANCELLORSVILLE: Scenario = {
       "You command Hooker's army. It is twice the size of Lee's, and it holds the crossroads in the middle of the Wilderness.",
       "Scouts see a long enemy column marching past your front. Is Lee retreating, or is Jackson going around you?",
       'Your right flank, the Eleventh Corps, ends in the open woods with nothing beside it.',
-      'VICTORY: Hold Chancellorsville for 17 turns, or break the Confederate army (reduce it below 15% strength).',
-      'DEFEAT: Lose Chancellorsville, or fall below 13% strength.',
+      'VICTORY: Hold Chancellorsville for 17 turns, or break the Confederate army (reduce it below 14% strength).',
+      'DEFEAT: Lose Chancellorsville, or fall below 14% strength.',
       'Reynolds brings two brigades from U.S. Ford on turn 9.',
     ],
     confederate: [
       "You command Lee's army. You are badly outnumbered, so you have done what no book allows and split your men.",
       "Jackson's corps is on its way around the Union right. It comes in from the west on turns 5, 6 and 7.",
       'Until then, keep your thin line in the east and south busy, and do not get it destroyed.',
-      'VICTORY: Capture Chancellorsville with infantry (capturing takes two or more turns), or break the Union army (reduce it below 13% strength).',
-      'DEFEAT: Fail to win within 17 turns, or fall below 15% strength.',
+      'VICTORY: Capture Chancellorsville with infantry (capturing takes two or more turns), or break the Union army (reduce it below 14% strength).',
+      'DEFEAT: Fail to win within 17 turns, or fall below 14% strength.',
       'Guns on the bare hill at Hazel Grove can reach almost everything. Take it if you can.',
     ],
   },
