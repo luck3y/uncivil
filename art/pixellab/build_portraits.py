@@ -1,4 +1,5 @@
 """Make src/assets/portraits/*.png from the PixelLab portrait sheets, with small mends."""
+from collections import Counter
 from pathlib import Path
 from PIL import Image
 
@@ -166,6 +167,22 @@ for y in range(46, CELL):
         if new:
             fourteenth.putpixel((x, 2 * CELL + y), (new >> 16, new >> 8 & 255, new & 255, a))
 save(fourteenth, 14)
+
+# Kirk was made by himself, at 256x256: shrink him to the size of his crew. Each new pixel takes the commonest color
+# of the ones it stands for, or the outline's where there is enough of it, so nothing is smeared.
+big = Image.open(HERE / 'portrait-kirk.png').convert('RGBA')
+SIZE = 60
+step = big.width / SIZE
+kirk = Image.new('RGBA', (CELL, CELL))
+for y in range(SIZE):
+    for x in range(SIZE):
+        under = [big.getpixel((i, j)) for i in range(int(x * step), int((x + 1) * step)) for j in range(int(y * step), int((y + 1) * step))]
+        solid = [p for p in under if p[3]]
+        if len(solid) * 2 < len(under):
+            continue
+        dark = [p for p in solid if sum(p[:3]) < 70]
+        kirk.putpixel(((CELL - SIZE) // 2 + x, CELL - SIZE + y), Counter(dark if len(dark) >= 0.45 * len(under) else solid).most_common(1)[0][0])
+save(kirk, 'kirk')
 
 # The politicians' rows are off the grid: stand each one on the bottom of its cell
 politicians = load('politicians')

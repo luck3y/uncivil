@@ -1,0 +1,5 @@
+Portrait: James T. Kirk
+=======================
+
+Made with PixelLab by Ken, 256x256 pixels, to lead the crew on portraits-14-sheet.png. The game uses a copy shrunk by
+build_portraits.py to one 64x64 cell. A tribute to Star Trek; the character is not the game's.

@@ -342,6 +342,8 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'chapel', 'pike', 'chekov', 'mccoy',
     ],
   },
+  // forgotten at first, so he has a sheet to himself, as he would expect
+  { key: 'portraits-kirk', url: new URL('../assets/portraits/portraits-kirk.png', import.meta.url).href, who: ['kirk'] },
   // these two are only in the gallery so far
   {
     key: 'portraits-politicians',

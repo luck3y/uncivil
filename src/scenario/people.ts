@@ -270,6 +270,7 @@ const ORDINARY: [id: string, name: string, side: Side | 'neutral', about: string
  * these are. Everything said about them here is invented. They are in no battle.
  */
 const VISITORS: [id: string, name: string, side: Side | 'neutral', years: string, about: string][] = [
+  ['kirk', 'James T. Kirk', 'union', 'Not born yet', "Captain, USS Enterprise. Leads every scouting party himself, against all advice, and always brings one man nobody has met before. Has been asked to stop talking to the enemy's cannon until it gives up."],
   ['picard', 'Jean-Luc Picard', 'union', 'Not born yet', 'Captain, USS Enterprise. Offered the enemy a conference before every attack, and tea after it. The Navy has a ship of that name on its lists, and says that it is not this one.'],
   ['riker', 'William Riker', 'union', 'Not born yet', 'Commander, USS Enterprise. Puts one boot on whatever is nearest before he gives an order. Three camp stools have been lost this way.'],
   ['spock', 'Spock', 'union', 'Not born yet', 'Commander, USS Enterprise. Worked out the odds of a frontal attack on a sunken road and sent them to General Burnside, who has not replied.'],
