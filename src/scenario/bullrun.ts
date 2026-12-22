@@ -330,6 +330,8 @@ export const BULL_RUN: Scenario = {
         { speaker: 'barry', text: "Hold your fire, Captain. Those men are your battery support." },
         { speaker: 'narrator', text: 'The regiment in blue coats was the 33rd Virginia. Uniforms in 1861 had not been standardized, and mistakes like this happened on both sides all day.' },
         { speaker: 'narrator', text: "The real battery support, the Fire Zouaves and Major Reynolds' battalion of Marines, broke at the volley. The Marines rallied, and broke twice more." },
+        // The 33rd Virginia mix-up, Barry's order, and the Marines breaking three times are real.
+        // Griffin's "good afternoon" and Barry's reply are invented.
         { speaker: 'griffin', text: 'Major Barry.', to: 'barry' },
         { speaker: 'barry', text: 'Captain?', to: 'griffin' },
         { speaker: 'griffin', text: 'I wish you a very good afternoon, sir.', to: 'barry' },
