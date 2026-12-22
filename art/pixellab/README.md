@@ -106,7 +106,10 @@ D. H. Hill, Armistead, Hampton, Wheeler; Rodes, Ramseur, E. Porter Alexander, Na
 `portraits-8-sheet.png` has 16 more, from [portraits-8-prompts.md](portraits-8-prompts.md): Gregg, Kilpatrick, Duffié, Ames; Banks,
 Keyes, Ord, Farragut; William E. Jones, Rooney Lee, Henry B. McClellan, Magruder; Van Dorn, Mahone, Gardner, Gustavus W. Smith.
 
-Prompts for the next sheets, not made yet: [portraits 9](portraits-9-prompts.md) and [sea tiles](sea-prompts.md).
+`portraits-9-sheet.png` has 16 more, from [portraits-9-prompts.md](portraits-9-prompts.md): Myer, Burrell, Renshaw, Wainwright; Edward
+Lea, Craven, Drayton, Jouett; Alden, Granger, John Collins, Page; Leon Smith, Albert Lea, Buchanan, James D. Johnston.
+
+`sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 
 `campaign-map.png` is the map of the war on the campaign screen, made from [campaign-map-prompt.md](campaign-map-prompt.md).
 

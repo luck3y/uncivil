@@ -1,7 +1,7 @@
 # PixelLab prompts: portraits 9
 
-Prompt for `portraits-9-sheet.png`: the people of Galveston and Mobile Bay, and Albert Myer of the Signal Corps, who are
-drawn from `LOOKS` in `src/ui/portraits.ts` until it is made. Made to match sheets 1 to 8; give PixelLab
+Prompt for `portraits-9-sheet.png`: the people of Galveston and Mobile Bay, and Albert Myer of the Signal Corps, who were
+drawn from `LOOKS` in `src/ui/portraits.ts` before. Made to match sheets 1 to 8; give PixelLab
 `portraits-8-sheet.png` as the style reference if it takes one. What every portrait shares is in
 [portraits-8-prompts.md](portraits-8-prompts.md). Farragut and Magruder are on sheet 8 already.
 

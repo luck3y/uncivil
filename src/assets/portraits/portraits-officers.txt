@@ -32,7 +32,7 @@ Row 3
   2,3  John Gibbon, Union
        Looks: black slouch hat, brown moustache, easygoing (id: gibbon)
   3,3  Gordon Granger, Union
-       Looks: wavy black hair, goatee and moustache, bold (id: granger)
+       Looks: wavy black hair, goatee and moustache, bold (id: granger). Not used now: he has his own on portraits-9.png
   4,3  Charles Griffin, Union
        Looks: army cap, long dark moustache, sharp eyes, hair changed to brown (id: griffin)
 

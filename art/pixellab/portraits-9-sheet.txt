@@ -1,0 +1,22 @@
+Portraits 9: Galveston, Mobile Bay and the Signal Corps
+=======================================================
+
+Made with PixelLab. The prompts are in portraits-9-prompts.md. The looks were not checked against photographs.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background.
+
+  1,1  Albert J. Myer: thin face, dark hair, moustache and pointed goatee (id: myer)
+  2,1  Isaac S. Burrell: kepi, full brown beard (id: burrell)
+  3,1  William B. Renshaw: navy cap, gray side whiskers, bare chin (id: renshaw)
+  4,1  Jonathan M. Wainwright: wavy dark hair, full dark beard (id: wainwright)
+  1,2  Edward Lea: young, fair hair, clean-shaven (id: edwardlea)
+  2,2  Tunis Craven: graying hair, neat gray beard (id: craven)
+  3,2  Percival Drayton: balding, gray moustache and short beard (id: drayton)
+  4,2  James E. Jouett: brown moustache and side whiskers (id: jouett)
+  1,3  James Alden: navy cap, gray side whiskers, worried (id: alden)
+  2,3  Gordon Granger: wavy black hair, short beard, fierce (id: granger)
+  3,3  John Collins, pilot: black cap and coat, weathered face, gray beard (id: collins)
+  4,3  Richard L. Page, Confederate: white hair, full white beard (id: page)
+  1,4  Leon Smith, Confederate: wide black hat, dark moustache, grin (id: leonsmith)
+  2,4  Albert M. Lea, Confederate: gray hair and beard, sad eyes (id: albertlea)
+  3,4  Franklin Buchanan, Confederate: clean-shaven, thin white hair, jaw set (id: buchanan)
+  4,4  James D. Johnston, Confederate: gray cap, full brown beard (id: jdjohnston)

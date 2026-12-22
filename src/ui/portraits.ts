@@ -272,6 +272,17 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'vandorn', 'mahone', 'gardner', 'gwsmith',
     ],
   },
+  // before the shared faces, where Granger still has his old one: the first sheet with a name on it counts
+  {
+    key: 'portraits-9',
+    url: new URL('../assets/portraits/portraits-9.png', import.meta.url).href,
+    who: [
+      'myer', 'burrell', 'renshaw', 'wainwright',
+      'edwardlea', 'craven', 'drayton', 'jouett',
+      'alden', 'granger', 'collins', 'page',
+      'leonsmith', 'albertlea', 'buchanan', 'jdjohnston',
+    ],
+  },
   // officers who share 16 faces, with different hair and coats
   {
     key: 'portraits-officers',

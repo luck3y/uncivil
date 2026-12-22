@@ -71,6 +71,22 @@ save(load(6), 6)
 save(load(7), 7)
 save(load(8), 8)
 
+ninth = load(9)
+# Collins, the Tecumseh's pilot, came out lobster red: take him halfway to the skin of the others
+RED = {0xe3795a: 0xec9a75, 0xc25c45: 0xcf7858, 0x964336: 0xa85f48, 0x6c2e26: 0x78402f}
+for y in range(2 * CELL, 3 * CELL):
+    for x in range(2 * CELL, 3 * CELL):
+        r, g, b, a = ninth.getpixel((x, y))
+        new = RED.get(r << 16 | g << 8 | b)
+        if new and a:
+            ninth.putpixel((x, y), (new >> 16, new >> 8 & 255, new & 255, a))
+# a green fleck on Buchanan's forehead
+for y in range(204, 210):
+    for x in range(156, 164):
+        if ninth.getpixel((x, y))[:3] == (0xdb, 0xcc, 0xa4):
+            ninth.putpixel((x, y), (0xf5, 0xba, 0x8f, 255))
+save(ninth, 9)
+
 # The politicians' rows are off the grid: stand each one on the bottom of its cell
 politicians = load('politicians')
 even = Image.new('RGBA', politicians.size)
