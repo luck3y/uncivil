@@ -1,7 +1,8 @@
 # PixelLab prompts: sea tiles
 
-Prompt for `sea-sheet.png`. Wide water has no tiles so far: `src/ui/mapart.ts` paints it flat blue with a few
-waves and a strip of sand. The map's grass is `ground-sheet.png` and its creeks are `water-sheet.png`; give PixelLab
+Prompt for `sea-sheet.png`. Before it, `src/ui/mapart.ts` painted wide water flat blue with a few
+waves and a strip of sand. The game uses the open sea, the straight beach, the mines, the wharf, the trestle, a lighthouse
+and the cotton; the rest of the sheet is spare. The map's grass is `ground-sheet.png` and its creeks are `water-sheet.png`; give PixelLab
 one of them as the style reference if it takes one.
 
 The game turns the pieces to make the other directions, so each shape is needed only once. Nothing in a tile should have an

@@ -37,6 +37,8 @@ export const GALVESTON: Scenario = {
     "The Union navy took Texas's chief port without a shot, and has kept it since with six gunboats and three companies of infantry on a wharf. " +
     'On New Year\'s Eve, General John Magruder brings his army over the railroad bridge in the dark, and sends two steamboats armored with cotton bales down the bay.',
   history: GALVESTON_HISTORY,
+  coast: true,
+  scenery: [{ kind: 'cotton', x: 9, y: 8 }],
   terrainNames: { water: 'Galveston Bay', ford: 'Shallows', bridge: 'Trestle', town: 'Galveston', road: 'Street' },
   width: 22,
   height: 15,

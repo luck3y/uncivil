@@ -8,7 +8,7 @@ from PIL import Image
 
 HERE = Path(__file__).parent
 S = 32
-GROUND, WATER, THINGS, WORKS, SNOW = (Image.open(HERE / f'{n}-sheet.png').convert('RGBA') for n in ('ground', 'water', 'terrain', 'works', 'snow'))
+GROUND, WATER, THINGS, WORKS, SNOW, SEA = (Image.open(HERE / f'{n}-sheet.png').convert('RGBA') for n in ('ground', 'water', 'terrain', 'works', 'snow', 'sea'))
 
 
 def cut(sheet, col, row):
@@ -83,6 +83,20 @@ def snowfield(t):
     return out.point([int(v * k) for k in (0.94, 0.955, 0.97) for v in range(256)] + list(range(256)))
 
 
+def calm(t):
+    """Open sea in the blue of the creeks, with softer dark ripples."""
+    new = {(54, 110, 161): (58, 116, 174), (32, 74, 115): (44, 93, 148)}
+    t.putdata([new.get(q[:3], q[:3]) + (q[3],) for q in t.getdata()])
+    return t
+
+
+def across(sheet, col, row, dy=0):
+    """A wharf from west to east, moved to the middle of its tile and turned to run north-south."""
+    out = Image.new('RGBA', (S, S))
+    out.paste(cut(sheet, col, row), (0, dy))
+    return turn(out, 1)
+
+
 TILES = (
     [lighter(mend(cut(GROUND, c, 1))) for c in range(1, 9)]
     # Dirt road: north-south, south-east corner, north-east-south junction, crossing, end open to the south
@@ -109,6 +123,10 @@ TILES = (
     + [cut(SNOW, c, 5) for c in (4, 5, 7)]
     + [cut(SNOW, c, 6) for c in (1, 3, 7)] + [cut(SNOW, c, 7) for c in (1, 3, 7)] + [cut(SNOW, 8, 7)]
     + [stretch(cut(SNOW, 3, 8), 'EW', 1), cut(SNOW, 3, 8), snowfield(Image.new('RGBA', (S, S)))]
+    # Open sea, a beach from west to east (the sea above it), torpedoes
+    + [calm(cut(SEA, c, 1)) for c in range(1, 9)] + [cut(SEA, c, 3) for c in range(1, 5)] + [cut(SEA, c, 6) for c in range(1, 4)]
+    # Wharf north-south, the same torn up, railroad trestle west-east, lighthouse, cotton bales
+    + [across(SEA, 1, 5, 2), across(SEA, 3, 5, 2), cut(SEA, 5, 5), cut(SEA, 1, 8), cut(SEA, 7, 5)]
 )
 # The creek's corner sits off the middle of its tile
 corner = cut(WATER, 4, 4)

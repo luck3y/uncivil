@@ -1,6 +1,6 @@
 // Paints a battle map from 32x32 pixel tiles cut out of sheets made with PixelLab (see
-// art/pixellab). What the sheets lack is drawn here in their colors: fords, shores and
-// diagonal creeks.
+// art/pixellab). What the sheets lack is drawn here in their colors: fords, river banks and
+// diagonal creeks. Beaches are bent out of one straight strip of beach.
 
 import * as Phaser from 'phaser';
 import { terrainAt } from '../engine/rules';
@@ -40,6 +40,18 @@ const VILLAGE = [35, 36, 37];
 const OBJECTIVE = 38;
 const TRENCH = 39;
 const SHORT_TRENCH = 40;
+const SEA = [64, 65, 66, 67, 68, 69, 70, 71];
+/** Four tiles of beach that join, the sea above and the land below. */
+const BEACH = 72;
+const MINES = [76, 77, 78];
+const WHARF = 79;
+const BROKEN_WHARF = 80;
+const TRESTLE = 81;
+const SCENERY = { lighthouse: 82, cotton: 83 };
+/** The row of the beach tiles that lies on the shoreline: below it they turn to grass. */
+const BEACH_LAND = 21;
+/** How far the shallows reach from the shoreline, in pixels of a tile. */
+const SHALLOWS = 15;
 
 const WATER = '#3a74ae';
 const WATER_DARK = '#2c5d94';
@@ -142,7 +154,14 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
     for (const quarters of [1, 0]) tile(pieces[5]!, x, y, quarters);
   };
 
-  const { fortSumter } = state.scenario;
+  const { fortSumter, coast } = state.scenario;
+  const inside = (x: number, y: number) => x >= 0 && y >= 0 && x < width && y < height;
+  /** Part of the sea, also under a wharf or a trestle. */
+  const sea = (x: number, y: number): boolean => {
+    if (!coast) return false;
+    const t = at(x, y);
+    return t === 'water' || t === 'bridge' || t === 'ford' || (t === 'objective' && SIDES.filter(([dx, dy]) => isWet(at(x + dx, y + dy))).length >= 3);
+  };
   const brick = fortSumter && scene.textures.exists(FORT) ? (scene.textures.get(FORT).getSourceImage() as HTMLImageElement) : null;
   const inFort = (x: number, y: number) => !!fortSumter && x >= fortSumter.x && x < fortSumter.x + 5 && y >= fortSumter.y && y < fortSumter.y + 4;
 
@@ -155,12 +174,14 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
 
   // 2. Wide water, with a sandy shore
   each((t, x, y) => {
-    if (t !== 'water' && !(brick && inFort(x, y))) return;
+    if (t !== 'water' && !(brick && inFort(x, y)) && !sea(x, y)) return;
+    if (sheet) return tile(pick(SEA, x, y), x, y);
     px(x, y, 0, 0, T, T, WATER);
     for (let i = 0; i < 4; i++) px(x, y, Math.floor(hash(x, y, i + 20) * 12), 2 + i * 4, 2 + Math.floor(hash(x, y, i + 30) * 3), 1, i % 2 ? WATER_LIGHT : WATER_DARK);
   });
+  if (coast && sheet) beaches(g, sheet, width, height, (x, y) => inside(x, y) && !sea(x, y));
   each((t, x, y) => {
-    if (t !== 'water') return;
+    if (t !== 'water' || (coast && sheet)) return;
     const dry = (dx: number, dy: number) => at(x + dx, y + dy) !== null && !isWet(at(x + dx, y + dy)) && at(x + dx, y + dy) !== 'fort';
     for (const [dx, dy] of DIAGONALS) {
       if (!dry(dx, dy)) continue;
@@ -177,6 +198,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   // Torpedoes: kegs with a pointed cap, just under the surface
   each((_, x, y) => {
     if (terrainAt(state, x, y) !== 'mines') return;
+    if (sheet) return tile(pick(MINES, x, y), x + (hash(x, y, 41) - 0.5) * 0.45, y + (hash(x, y, 42) - 0.5) * 0.45, 0, 0.8);
     for (const [a, b] of [[2 + Math.floor(hash(x, y, 41) * 3), 3], [9 + Math.floor(hash(x, y, 42) * 3), 9 + Math.floor(hash(x, y, 43) * 2)]]) {
       px(x, y, a - 1, b + 3, 5, 0.5, WATER_LIGHT);
       px(x, y, a, b, 3, 3, '#1d2733');
@@ -190,11 +212,11 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   const slanting = (x: number, y: number) => DIAGONALS.filter(([dx, dy]) => isWet(at(x + dx, y + dy)) && !isWet(at(x + dx, y)) && !isWet(at(x, y + dy)));
   const creekSides = (x: number, y: number) => openSides(x, y, (nx, ny) => isWet(at(nx, ny)));
   each((t, x, y) => {
-    if (isWet(t) && t !== 'water' && !slanting(x, y).length) path(CREEK, creekSides(x, y), x, y);
+    if (isWet(t) && t !== 'water' && !sea(x, y) && !slanting(x, y).length) path(CREEK, creekSides(x, y), x, y);
   });
   for (const [color, slantWidth, straightWidth] of RIBBON) {
     each((t, x, y) => {
-      if (!isWet(t) || t === 'water') return;
+      if (!isWet(t) || t === 'water' || sea(x, y)) return;
       const slants = slanting(x, y);
       if (!slants.length) return;
       const open = creekSides(x, y);
@@ -215,7 +237,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
     });
   }
   each((t, x, y) => {
-    if (isWet(t) && t !== 'water' && slanting(x, y).length) for (const [a, b] of [[7, 5], [8, 8], [7, 11]]) px(x, y, a, b, 1, 0.5, WATER_LIGHT);
+    if (isWet(t) && t !== 'water' && !sea(x, y) && slanting(x, y).length) for (const [a, b] of [[7, 5], [8, 8], [7, 11]]) px(x, y, a, b, 1, 0.5, WATER_LIGHT);
   });
 
   // 4. Railroads, which cross the roads
@@ -239,7 +261,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
       return isRoad(at(nx, ny)) && !passesBy(x, y, dx, dy) && !passesBy(nx, ny, dx, dy);
     });
   each((t, x, y) => {
-    if (t !== 'bridge' && t !== 'ford') return;
+    if ((t !== 'bridge' && t !== 'ford') || sea(x, y)) return;
     // the road runs right up to the water
     for (const [dx, dy] of SIDES) {
       const bank = (nx: number, ny: number) => isRoad(at(nx, ny)) && at(nx, ny) !== 'bridge';
@@ -251,7 +273,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   });
   for (const lanes of [false, true]) {
     each((t, x, y) => {
-      if (!isRoad(t) || t === 'bridge' || (t === 'lane') !== lanes) return;
+      if (!isRoad(t) || t === 'bridge' || sea(x, y) || (t === 'lane') !== lanes) return;
       const open = roadSides(x, y);
       const building = t === 'house' || t === 'town' || t === 'objective';
       if (!building || open.some(Boolean)) path(lanes ? LANE : ROAD, open, x, y);
@@ -261,9 +283,18 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
     if (isRail(x, y) && t !== 'bridge') rail(x, y);
   });
 
+  // Wharves and trestles over the sea
+  each((t, x, y) => {
+    if (!sea(x, y) || t === 'water') return;
+    const railroad = (nx: number) => at(nx, y) === 'rail' || at(nx, y) === 'bridge';
+    if (t === 'bridge' && (railroad(x - 1) || railroad(x + 1))) tile(TRESTLE, x, y);
+    else tile(t === 'ford' ? BROKEN_WHARF : WHARF, x, y);
+  });
+
   // 6. Everything that stands on the ground
   const woods = snow ? SNOW_WOODS : WOODS[season(state.scenario.date)];
   each((t, x, y) => {
+    if ((t === 'ford' || t === 'bridge') && sea(x, y)) return;
     switch (t) {
       case 'woods':
         tile(pick(woods, x, y), x, y, 0, 1.12);
@@ -297,7 +328,16 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         const same = (dx: number, dy: number) => at(x + dx, y + dy) === 'fort';
         const beside = same(-1, 0) || same(1, 0);
         const above = same(0, -1) || same(0, 1);
-        if (brick) {
+        if (coast) {
+          // a brick fort: earth inside, and a wall with a pale coping along every outer side
+          px(x, y, 0, 0, T, T, '#8f8152');
+          for (let i = 0; i < 5; i++) px(x, y, Math.floor(hash(x, y, i + 50) * 14), Math.floor(hash(x, y, i + 60) * 15), 2, 0.5, '#7d7046');
+          for (const [w, color] of [[4, '#2a1512'], [3.5, '#8c4034'], [1, '#c9a58c'], [0.5, '#2a1512']] as const) {
+            for (const [dx, dy] of SIDES) {
+              if (!same(dx, dy)) px(x, y, dx > 0 ? T - w : 0, dy > 0 ? T - w : 0, dx ? w : T, dy ? w : T, color);
+            }
+          }
+        } else if (brick) {
           if (!inFort(x, y)) g.drawImage(brick, FORT_SIZE.w, 0, S, S, x * size, y * size, size, size);
         } else {
           if (above) tile(set.trench, x, y, 1);
@@ -327,10 +367,58 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         break;
     }
   });
+  for (const s of state.scenario.scenery ?? []) tile(SCENERY[s.kind], s.x, s.y, 0, s.kind === 'lighthouse' ? 1.3 : 0.9);
   if (brick && fortSumter) {
     const { w, h, above } = FORT_SIZE;
     g.drawImage(brick, 0, 0, w, h, fortSumter.x * size, fortSumter.y * size - above * ZOOM, w * ZOOM, h * ZOOM);
   }
+}
+
+/**
+ * Beaches, a pixel at a time: how far a pixel is from the nearest land says which row of the strip of
+ * beach it gets, so the strip bends around every corner. The sand runs a little way onto the land.
+ */
+function beaches(g: CanvasRenderingContext2D, sheet: HTMLImageElement, width: number, height: number, dry: (x: number, y: number) => boolean) {
+  const canvas = document.createElement('canvas');
+  const strip = document.createElement('canvas');
+  strip.width = 4 * S;
+  strip.height = S;
+  const s = strip.getContext('2d')!;
+  s.drawImage(sheet, (BEACH % PER_ROW) * S, Math.floor(BEACH / PER_ROW) * S, 4 * S, S, 0, 0, 4 * S, S);
+  const from = s.getImageData(0, 0, 4 * S, S).data;
+  canvas.width = width * S;
+  canvas.height = height * S;
+  const c = canvas.getContext('2d')!;
+  const out = c.createImageData(canvas.width, canvas.height);
+  /** Distance from a pixel to the nearest tile that is dry (or wet), with inner corners rounded off. */
+  const reach = (x: number, y: number, want: (x: number, y: number) => boolean): number => {
+    const tx = Math.floor(x / S);
+    const ty = Math.floor(y / S);
+    const a = x - tx * S + 0.5;
+    const b = y - ty * S + 0.5;
+    const h = Math.min(want(tx - 1, ty) ? a : S, want(tx + 1, ty) ? S - a : S);
+    const v = Math.min(want(tx, ty - 1) ? b : S, want(tx, ty + 1) ? S - b : S);
+    const round = 18;
+    if (h < round && v < round) return Math.max(0, round - Math.hypot(round - h, round - v));
+    let d = Math.min(h, v);
+    for (const [dx, dy] of DIAGONALS) if (want(tx + dx, ty + dy)) d = Math.min(d, Math.hypot(dx > 0 ? S - a : a, dy > 0 ? S - b : b));
+    return d;
+  };
+  const wet = (x: number, y: number) => x >= 0 && y >= 0 && x < width && y < height && !dry(x, y);
+  for (let y = 0; y < canvas.height; y++) {
+    for (let x = 0; x < canvas.width; x++) {
+      const land = dry(Math.floor(x / S), Math.floor(y / S));
+      const d = reach(x, y, land ? wet : dry);
+      const wave = Math.sin((x + y) / 7) + Math.sin((x - y) / 11);
+      if (land ? d > 1.5 + wave * 0.7 : d > SHALLOWS + wave) continue;
+      const row = land ? BEACH_LAND : Math.max(0, BEACH_LAND - Math.floor(d));
+      const i = (row * 4 * S + ((x + y) % (4 * S))) * 4;
+      const o = (y * canvas.width + x) * 4;
+      for (let k = 0; k < 4; k++) out.data[o + k] = from[i + k];
+    }
+  }
+  c.putImageData(out, 0, 0);
+  g.drawImage(canvas, 0, 0, canvas.width * ZOOM, canvas.height * ZOOM);
 }
 
 /** What the trees look like, from the month in a battle's date. */

@@ -37,6 +37,9 @@ export const MOBILE_BAY: Scenario = {
     'Mobile is the last port the Confederacy has left on the Gulf east of Texas. Two forts guard the way in, and torpedoes close all of it but a gap under the guns. ' +
     'Behind them waits the ironclad Tennessee. Admiral David Farragut, 63 years old, has had himself a good breakfast and means to go in anyway.',
   history: MOBILE_BAY_HISTORY,
+  coast: true,
+  // the lighthouse stood beside Fort Morgan; the Tecumseh fired her first two shots at it
+  scenery: [{ kind: 'lighthouse', x: 17, y: 11 }],
   terrainNames: { water: 'Mobile Bay', fort: 'Fort wall', woods: 'Pines and scrub' },
   width: 22,
   height: 15,

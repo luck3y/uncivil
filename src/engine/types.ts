@@ -206,6 +206,10 @@ export interface Scenario {
   map: string[];
   /** The top left tile of Fort Sumter, which has a picture of its own, 5 by 4 tiles. */
   fortSumter?: Point;
+  /** The wide water is the sea: sandy beaches and surf, wharves and trestles over the water, and brick forts. */
+  coast?: boolean;
+  /** Things to look at that change nothing in the battle. */
+  scenery?: { kind: 'lighthouse' | 'cotton'; x: number; y: number }[];
   /** Named places drawn as labels on the map, at (x, y). */
   labels: MapLabel[];
   units: UnitSpec[];

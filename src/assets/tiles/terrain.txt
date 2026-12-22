@@ -1,7 +1,7 @@
 Map tiles used by the game
 ==========================
 
-Made with PixelLab. Cut from the ground, water, terrain, works and snow sheets in art/pixellab by
+Made with PixelLab. Cut from the ground, water, terrain, works, snow and sea sheets in art/pixellab by
 build_terrain.py. Directions are the open ends of a piece, where it joins the next tile: north is
 up, east is right. The game turns these pieces to make the other directions. The number in brackets
 is the one src/ui/mapart.ts uses.
@@ -89,3 +89,29 @@ Row 8
   8,8  [63] snowy ground without marks (winter)
 
 The snow tiles are for Fort Donelson.
+
+Row 9
+  1,9  [64] open sea
+  2,9  [65] open sea
+  3,9  [66] open sea
+  4,9  [67] open sea
+  5,9  [68] open sea
+  6,9  [69] open sea
+  7,9  [70] open sea
+  8,9  [71] open sea
+
+Row 10
+  1,10  [72] beach, west-east, the sea above it
+  2,10  [73] beach, west-east, the sea above it
+  3,10  [74] beach, west-east, the sea above it
+  4,10  [75] beach, west-east, the sea above it
+  5,10  [76] torpedo (mine)
+  6,10  [77] torpedo (mine)
+  7,10  [78] torpedo (mine)
+  8,10  [79] wharf, north-south
+
+Row 11
+  1,11  [80] wharf torn up, north-south
+  2,11  [81] railroad trestle, west-east
+  3,11  [82] lighthouse
+  4,11  [83] cotton bales
