@@ -126,6 +126,17 @@ for y in range(3 * CELL - 18, 3 * CELL):
             eleventh.putpixel((x, y), (new >> 16, new >> 8 & 255, new & 255, a))
 save(eleventh, 11)
 
+twelfth = load(12)
+# Dodge was asked for sunburned, and came out red: take him halfway to the skin of the others
+RED = {0xE5875D: 0xEB9F72, 0xCB6D4A: 0xD98A64}
+for y in range(CELL, 2 * CELL):
+    for x in range(CELL, 2 * CELL):
+        r, g, b, a = twelfth.getpixel((x, y))
+        new = RED.get(r << 16 | g << 8 | b)
+        if new and a:
+            twelfth.putpixel((x, y), (new >> 16, new >> 8 & 255, new & 255, a))
+save(twelfth, 12)
+
 # The politicians' rows are off the grid: stand each one on the bottom of its cell
 politicians = load('politicians')
 even = Image.new('RGBA', politicians.size)

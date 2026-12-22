@@ -313,6 +313,16 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'kirbysmith', 'bee', 'mclaws', 'toombs',
     ],
   },
+  {
+    key: 'portraits-12',
+    url: new URL('../assets/portraits/portraits-12.png', import.meta.url).href,
+    who: [
+      'barry', 'sturgis', 'totten', 'butterfield',
+      'cox', 'dodge', 'leggett', 'starkweather',
+      'ajsmith', 'hazen', 'wfsmith', 'stanley',
+      'hoke', 'stevenson', 'tilghman', 'gregg',
+    ],
+  },
   // officers who share 16 faces, with different hair and coats
   {
     key: 'portraits-officers',
