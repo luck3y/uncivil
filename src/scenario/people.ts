@@ -337,6 +337,10 @@ const WAITING: [id: string, name: string, side: Side, page: string, years: strin
   ['anderson', 'Robert Anderson', 'union', 'Robert_Anderson_(Union_officer)', '1805–1871', 'Commanded Fort Sumter in April 1861, when the first shots of the war forced him to surrender it.'],
   ['doubleday', 'Abner Doubleday', 'union', 'Abner_Doubleday', '1819–1893', 'Fired the first Union shot of the war, at Fort Sumter. Led the I Corps on the first day at Gettysburg after Reynolds was killed.'],
   ['ericsson', 'John Ericsson', 'union', 'John_Ericsson', '1803–1889', 'The Swedish-born inventor who designed the Monitor.'],
+  ['mmcrocker', 'Marcellus M. Crocker', 'union', 'Marcellus_M._Crocker', '1830–1865', 'Led the Iowa Brigade at Corinth, and a division at Champion Hill. His men marched so fast that they were called "Crocker\'s Greyhounds". He was dying of consumption the whole time, and called it "my old bronchial difficulty".'],
+  ['nbbuford', 'Napoleon B. Buford', 'union', 'Napoleon_Bonaparte_Buford', '1807–1883', 'Led a brigade at Corinth. The older half-brother of John Buford of Gettysburg, and named after the emperor, who was still in business at the time.'],
+  ['villepigue', 'John B. Villepigue', 'confederate', 'John_Bordenave_Villepigue', '1830–1862', 'Held Fort Pillow under the fire of the Union gunboats, and led a brigade at Corinth. He died five weeks after the battle, at 32. It is said "VIL-uh-pig".'],
+  ['arust', 'Albert Rust', 'confederate', 'Albert_Rust', 'about 1818–1870', 'Led a brigade at Corinth. As a congressman in 1856 he did not care for an article by Horace Greeley, so he hit him on the head outside the Capitol, and later again with a cane.'],
   ['jmpalmer', 'John M. Palmer', 'union', 'John_M._Palmer_(politician)', '1817–1900', 'Led a division at Island No. 10 and after. Later governor of Illinois, and in 1896 he ran for president.'],
   ['mccown', 'John P. McCown', 'confederate', 'John_P._McCown', '1815–1879', "Held New Madrid in 1862, and led a division at Stones River. Before the war he collected birds on the Rio Grande, and one of them was named after him."],
 ];

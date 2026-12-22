@@ -471,6 +471,17 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'isstevens', 'casey', 'jmpalmer', 'oglesby',
     ],
   },
+  // Corinth, with a real eagle
+  {
+    key: 'portraits-19',
+    url: new URL('../assets/portraits/portraits-19.png', import.meta.url).href,
+    who: [
+      'oldabe', 'cshamilton', 'tadavies', 'mckean',
+      'hackleman', 'jwfuller', 'mower', 'mmcrocker',
+      'hebert', 'megreen', 'cabell', 'wprogers',
+      'mlovell', 'villepigue', 'arust', 'nbbuford',
+    ],
+  },
   // these two are only in the gallery so far
   {
     key: 'portraits-politicians',

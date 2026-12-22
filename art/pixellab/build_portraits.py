@@ -230,3 +230,4 @@ for r, top in enumerate(ROWS):
 out.save(OUT / 'newspapers.png', optimize=True)
 
 save(load(18), 18)
+save(load(19), 19)

@@ -1,0 +1,22 @@
+Portraits 19: Corinth, and Old Abe
+==================================
+
+Made with PixelLab. This is the copy used by the game. The original sheet and its prompts are in art/pixellab.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background.
+
+  1,1  Old Abe, the eagle of the 8th Wisconsin (id: oldabe)
+  2,1  Charles S. Hamilton (id: cshamilton)
+  3,1  Thomas A. Davies (id: tadavies)
+  4,1  Thomas J. McKean (id: mckean)
+  1,2  Pleasant A. Hackleman (id: hackleman)
+  2,2  John W. Fuller (id: jwfuller)
+  3,2  Joseph A. Mower (id: mower)
+  4,2  Marcellus M. Crocker (id: mmcrocker)
+  1,3  Louis Hébert, Confederate (id: hebert)
+  2,3  Martin E. Green, Confederate (id: megreen)
+  3,3  William L. Cabell, Confederate (id: cabell)
+  4,3  William P. Rogers, Confederate (id: wprogers)
+  1,4  Mansfield Lovell, Confederate (id: mlovell)
+  2,4  John B. Villepigue, Confederate (id: villepigue)
+  3,4  Albert Rust, Confederate (id: arust)
+  4,4  Napoleon B. Buford (id: nbbuford)

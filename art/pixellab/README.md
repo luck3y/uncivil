@@ -130,8 +130,10 @@ Stephen Elliott, Weisiger; and the second row once more in another version, not 
 Grover, Augur, T. W. Sherman, Dow; Grierson, I. G. W. Steedman, Beall, Miles. Huger came in Union blue; the game's copy has him in gray.
 `portraits-18-sheet.png` has the people of Island No. 10, the two surgeons, and seven for later battles, from [portraits-18-prompts.md](portraits-18-prompts.md): Bissell, Paine, Schuyler Hamilton, Letterman;
 Mackall, Hollins, Walker, Gantt; McGuire, McCown, Benjamin Huger, Maury; Isaac Stevens, Casey, Palmer, Oglesby.
-[portraits-19-prompts.md](portraits-19-prompts.md) asks for the people of Corinth and Old Abe, the eagle, and
-[portraits-20-prompts.md](portraits-20-prompts.md) for the people of Seven Pines and Pea Ridge. Those sheets have not been made yet.
+`portraits-19-sheet.png` has the people of Corinth, from [portraits-19-prompts.md](portraits-19-prompts.md): Old Abe the eagle, Charles Hamilton, Davies, McKean;
+Hackleman, Fuller, Mower, Crocker; Hébert, Martin Green, Cabell, Rogers; Lovell, Villepigue, Rust, Napoleon Buford.
+[portraits-20-prompts.md](portraits-20-prompts.md) asks for the people of Seven Pines and Pea Ridge, and
+[portraits-21-prompts.md](portraits-21-prompts.md) for the people of Iuka, Olustee and Chantilly. Those sheets have not been made yet.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the
