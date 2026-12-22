@@ -30,6 +30,8 @@ Notes on the game's comic voice, for anyone writing lines, headlines or stories 
 - **Borrowed famous lines, bent to the crab:** WWI quotes work well (Foch's "My center is giving way...",
   "Retreat? Hell, no!", Haig), as do Caesar ("We came, we saw, we were crabbed") and other famous lines.
   Twist the original just enough that it's still recognizable.
+- **"Good afternoon"**, delivered with perfect manners, is an officer's most crushing insult, a stiff-upper-lip
+  way of saying something unprintable. Witnesses who said it to the crab are proud and a little ashamed.
 - **The crab is rude:** it ignores the Skip dialog option, and commanders complain about it by naming the
   option, a light fourth-wall break: "I ticked Skip dialog in the Options. In ink. The crab is still talking."
 - **Generals after a crab leaves:** relief, embarrassment, and getting straight back to killing each other

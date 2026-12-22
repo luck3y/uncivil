@@ -148,6 +148,7 @@ export const COMMANDER_BACK_TO_WAR = [
   'The crab is gone. We shall all be home by Christmas now. Some Christmas, anyway.',
   'All quiet on the crab front. Back to the other front, then.',
   'The crabs are gone. Well. Where were we? Ah yes. Fix bayonets.',
+  'Did anyone wish it good afternoon on its way out? Good. Now, the other matter.',
   'Gentlemen, the crustacean emergency is over. Resume hating each other at once.',
   'Strange. For a moment there I almost liked the fellows across the field. It has passed.',
   'Tell the men the truce is off. Tell them gently; some of them made friends.',
@@ -164,6 +165,7 @@ export const COMMANDER_BACK_TO_WAR = [
 /** A commander on the crab's manners, said only while Skip dialog is on, which the crab ignores. */
 export const COMMANDER_RUDE_CRAB = [
   'I ticked Skip dialog in the Options. In ink. The crab is still talking.',
+  'Skip dialog is on, and still the crab speaks. Good afternoon, crab. GOOD afternoon.',
   'Somebody has Skip dialog turned on, and the crab is talking anyway. Rude.',
   'The Options say Skip dialog. Plain as day. Does the crab not read the Options?',
   'Every one of us was skipped, gentlemen. Every speech, every rousing word. And this crab gets a line.',
@@ -176,6 +178,11 @@ export const COMMANDER_RUDE_CRAB = [
 ];
 
 export const COMMANDER_CRAB_LINES = [
+  // the officer's most crushing insult, delivered with perfect manners
+  'I looked the creature in the eye and said, "Good afternoon." It knew exactly what I meant.',
+  'Good afternoon to you, crab. Good afternoon indeed.',
+  'Tell the crab I said good afternoon. Those words exactly. Then stand well back.',
+  'It ate my flag bearer. I have wished it a good afternoon, and I am not proud of it.',
   // borrowed from the next great war, and bent to the crab
   'My center is giving way, my right is retreating, and there is a crab on my left. Situation excellent. I am attacking.',
   'Retreat? Hell, no! The crab just got here!',
@@ -308,6 +315,8 @@ export function crabWitnesses(who: string[]): string {
     (n: string) => `"They will not believe me in Washington," said Gen. ${n}, "nor in Richmond. But it was there, and it took my artillery." His artillery, we confirm, is missing.`,
     (n: string) => `Gen. ${n} wishes it known that he was not drinking. His staff wish it known that he was not drinking very much.`,
     (n: string) => `Gen. ${n} has written to the Smithsonian Institution, to the Patent Office and to his mother. Only his mother has replied.`,
+    (n: string) => `Gen. ${n} states that on meeting the creature he wished it "good afternoon," and would not be drawn on what he meant by it. Officers who were present describe the remark as "very nearly unforgivable."`,
+    (n: string) => `Asked whether he had addressed the beast, Gen. ${n} replied, "I said good afternoon to it, sir. I would say it again." His chaplain has asked that he not.`,
   ];
   const left = [...said];
   return who
