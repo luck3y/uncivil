@@ -2035,6 +2035,11 @@ export class BattleScene extends Phaser.Scene {
     }
     // keep the end of a note's route in view too
     const spots: Point[] = this.note ? [...own, this.note.move.step] : [...about.speaker, ...about.listener, ...about.places, ...about.places, ...about.markers.map((m) => m.spot)];
+    // a line about the reinforcement arrows must not cover them
+    if (!this.note && /\barrows?\b/i.test(line.text)) for (const a of this.arrivals) spots.push(a.tile, a.tile, a.tile);
+    // nor the enemy unit a tutorial step asks the player to click, and the ground it could reach
+    const look = this.note ? undefined : this.state.units.find((u) => u.id === this.lookTask);
+    if (look) spots.push(look, look, look);
     // at the bottom of the map, unless that hides more of what is being talked about than the top would
     const top = MAP_Y + 12 + PLATE;
     const bar = 14; // room for the auto dialog timer underneath
