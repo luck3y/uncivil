@@ -62,6 +62,7 @@ export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
       'If they have not moved, they can work: lay a bridge, burn one, or dig in.',
       'A bridge goes on a creek or deep water beside them. Wide water takes one tile a turn.',
       'Earthworks give 3 stars of cover to whoever stands in them.',
+      'At the Crater they have a mine under the enemy line. From its mouth, they can fire it once.',
       'Their losses do not count toward breaking your army.',
     ],
   },

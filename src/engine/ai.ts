@@ -26,7 +26,7 @@ import {
   isBoat,
 } from './rules';
 import type { AIOrder, GameState, Point, Side, Terrain, Unit, UnitType } from './types';
-import { workTiles } from './works';
+import { mineReady, workTiles } from './works';
 
 // --- distance fields --------------------------------------------------------
 
@@ -391,6 +391,7 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
     let pos = stars * 0.6;
     // a torpedo can cost a ship most of its strength
     if (tile.x !== u.x || tile.y !== u.y) pos -= mineRisk(state, u, tile) * stats.value * 0.7;
+    if (terrainAt(state, tile.x, tile.y) === 'crater') pos -= 3; // a trap
     if (holding && stars < coverHere) pos -= (coverHere - stars) * COVER_KEPT;
 
     if (anchor) {
@@ -474,9 +475,18 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
 }
 
 /** Pick the next unit to act (or null when the side is done). */
+/** The mine goes off before anyone else does anything, if the engineers are at it. */
+function fireTheMine(state: GameState, units: Unit[]): UnitAction | null {
+  if (!state.scenario.mine || !mineReady(state, state.active)) return null;
+  const u = units.find((v) => workTiles(state, v, v, 'mine').length);
+  return u ? { unitId: u.id, to: { x: u.x, y: u.y }, then: 'work', work: 'mine', at: { x: u.x, y: u.y } } : null;
+}
+
 export function nextAIAction(state: GameState): UnitAction | null {
   const mine = state.units.filter((u) => u.side === state.active && !u.acted);
   if (!mine.length) return null;
+  const fuse = fireTheMine(state, mine);
+  if (fuse) return fuse;
   const enemies = enemiesOf(state, state.active);
   const crabs = crabAlive(state);
   const nearestEnemy = (u: Unit) => (crabs ? nearestCrab(state, u) : enemies.reduce((m, e) => Math.min(m, manhattan(u, e)), 99));

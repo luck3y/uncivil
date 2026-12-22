@@ -189,6 +189,7 @@ export const TERRAIN: Record<Terrain, TerrainInfo> = {
   lane: { label: 'Sunken road', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1, signal: 1, ironclad: I, gunboat: I } },
   fort: { label: 'Fort wall', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1, signal: 1, ironclad: I, gunboat: I } },
   works: { label: 'Earthworks', defense: 3, cost: { infantry: 1, cavalry: 2, artillery: 2, horse: 2, sharpshooter: 1, civilian: 1, wagon: 2, engineer: 1, signal: 1, ironclad: I, gunboat: I } },
+  crater: { label: 'Crater', defense: 0, cost: { infantry: 3, cavalry: I, artillery: I, horse: I, sharpshooter: 3, civilian: I, wagon: I, engineer: 3, signal: 3, ironclad: I, gunboat: I } },
   objective: { label: 'Objective', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1, signal: 1, ironclad: I, gunboat: I } },
 };
 
@@ -212,6 +213,14 @@ export const MAP_LEGEND: Record<string, Terrain> = {
 };
 
 export const CAPTURE_POINTS = 20;
+
+/** Strength lost by whoever stands on top of a mine, and right beside it, when it goes off (Scenario.mine). */
+export const BLAST_DAMAGE = 90;
+export const BLAST_EDGE_DAMAGE = 25;
+/** Enemies this near to it are stunned. */
+export const BLAST_REACH = 3;
+/** How much harder a unit down in a crater is hit by anyone who is not. */
+export const CRATER_TRAP = 1.3;
 
 /** The chance that a torpedo goes off under an enemy ship that stops over it. Most had been in the water too long. */
 export const MINE_CHANCE = 0.2;

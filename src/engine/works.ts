@@ -4,22 +4,25 @@
 // state.works, so a saved battle can put them back on the map.
 
 import { crabAlive } from './crab';
-import { inBounds, key, neighbors, terrainAt, unitAt } from './rules';
-import type { GameState, Point, Terrain, Unit, Work } from './types';
+import { recordLoss } from './casualties';
+import { BLAST_DAMAGE, BLAST_EDGE_DAMAGE, BLAST_REACH } from './data';
+import { checkVictory, inBounds, key, manhattan, neighbors, terrainAt, unitAt } from './rules';
+import type { GameState, Point, Side, Terrain, Unit, Work } from './types';
 
-export type WorkKind = 'bridge' | 'burn' | 'dig';
+export type WorkKind = 'bridge' | 'burn' | 'dig' | 'mine';
 
 /** Water a bridge can be laid over. */
 const BRIDGEABLE: Terrain[] = ['river', 'water'];
 /** Open ground, trees or a road that earthworks can be dug across. */
 const DIGGABLE: Terrain[] = ['plain', 'woods', 'road'];
 
-export const WORK_LABEL: Record<WorkKind, string> = { bridge: 'Lay bridge', burn: 'Burn bridge', dig: 'Dig in' };
+export const WORK_LABEL: Record<WorkKind, string> = { bridge: 'Lay bridge', burn: 'Burn bridge', dig: 'Dig in', mine: 'Fire mine' };
 
 export const WORK_HELP: Record<WorkKind, string> = {
   bridge: 'Lay a pontoon bridge on the creek or deep water next to the engineers. Anyone can cross it from next turn. Wide water takes a bridge a tile at a time.',
   burn: 'Burn the bridge next to the engineers, so no one can cross there. It cannot have anyone on it.',
   dig: 'Dig earthworks here or next door, in fields, woods or across a road: 3 stars of cover, like a sunken road. Friends can be standing there.',
+  mine: 'Light the fuse. The enemy on top of the mine is all but wiped out, those beside it are hurt, and all within 3 tiles are stunned: they cannot fire back, or do anything on their next turn. It leaves a deep crater, which is a bad place to stop.',
 };
 
 /** Whether this unit can work this turn from `from`: engineers who have not moved and stay put. */
@@ -35,6 +38,7 @@ export function workTiles(state: GameState, u: Unit, from: Point, kind: WorkKind
     // from dry land or a bridge, out over the water
     return around.filter((p) => BRIDGEABLE.includes(terrainAt(state, p.x, p.y)) && !unitAt(state, p.x, p.y));
   }
+  if (kind === 'mine') return mineReady(state, u.side) && from.x === state.scenario.mine!.from.x && from.y === state.scenario.mine!.from.y ? [from] : [];
   if (kind === 'burn') return around.filter((p) => terrainAt(state, p.x, p.y) === 'bridge' && !unitAt(state, p.x, p.y));
   return [from, ...around].filter((p) => {
     const other = unitAt(state, p.x, p.y);
@@ -42,9 +46,37 @@ export function workTiles(state: GameState, u: Unit, from: Point, kind: WorkKind
   });
 }
 
+/** Whether a side's mine has yet to go off. */
+export const mineReady = (state: GameState, side: Side): boolean => state.scenario.mine?.side === side && !state.works?.some((w) => w.terrain === 'crater');
+
+/** The mine goes off: the pit, and what it does to everyone near. Returns the first tile's change, with who was hurt. */
+function fireMine(state: GameState, u: Unit): Work {
+  const { crater, side } = state.scenario.mine!;
+  const pits: Work[] = crater.map((p) => ({ x: p.x, y: p.y, terrain: 'crater', was: terrainAt(state, p.x, p.y) }));
+  for (const w of pits) setTerrain(state, w, 'crater');
+  (state.works ??= []).push(...pits);
+  u.acted = true;
+  u.moved = true;
+  state.log.push(`${u.name} fires the mine!`);
+  const blast: NonNullable<Work['blast']> = [];
+  for (const v of state.units) {
+    const near = Math.min(...crater.map((p) => manhattan(p, v)));
+    if (near <= BLAST_REACH && v.side !== side) v.stunned = true;
+    const damage = Math.min(v.hp, near === 0 ? BLAST_DAMAGE : near === 1 ? BLAST_EDGE_DAMAGE : 0);
+    if (!damage) continue;
+    v.hp -= damage;
+    if (v.side !== side) state.dealt[u.id] = (state.dealt[u.id] ?? 0) + damage;
+    recordLoss(state, v.side, v.type, damage, v.hp <= 0);
+    blast.push({ id: v.id, x: v.x, y: v.y, damage, destroyed: v.hp <= 0 });
+  }
+  state.units = state.units.filter((v) => v.hp > 0);
+  checkVictory(state);
+  return { ...pits[0], blast };
+}
+
 /** Every kind of work the unit could do from `from`, with its tiles. */
 export function workOptions(state: GameState, u: Unit, from: Point): { kind: WorkKind; tiles: Point[] }[] {
-  return (['bridge', 'burn', 'dig'] as WorkKind[]).map((kind) => ({ kind, tiles: workTiles(state, u, from, kind) })).filter((o) => o.tiles.length);
+  return (['mine', 'bridge', 'burn', 'dig'] as WorkKind[]).map((kind) => ({ kind, tiles: workTiles(state, u, from, kind) })).filter((o) => o.tiles.length);
 }
 
 /** What a burned bridge leaves: deep water if it was laid on it or stands in it, else a creek. */
@@ -63,6 +95,7 @@ export function setTerrain(state: GameState, at: Point, t: Terrain): void {
 /** Do the work, if it can be done. Returns the change, or null. */
 export function doWork(state: GameState, u: Unit, kind: WorkKind, at: Point): Work | null {
   if (!inBounds(state, at.x, at.y) || !workTiles(state, u, { x: u.x, y: u.y }, kind).some((p) => p.x === at.x && p.y === at.y)) return null;
+  if (kind === 'mine') return fireMine(state, u);
   const was = terrainAt(state, at.x, at.y);
   const work: Work =
     kind === 'bridge'

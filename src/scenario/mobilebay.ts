@@ -260,11 +260,11 @@ export const MOBILE_BAY: Scenario = {
   // the Oneida and the Galena really were last in the line; the battery is made up
   edge: {
     union: {
-      text: "Because Sherman's army won at Atlanta, the fleet has been sent all it asked for: the Oneida and the Galena join the end of the line.",
+      text: "Because the line was broken at Petersburg, Washington is sending the fleet all it asked for: the Oneida and the Galena join the end of the line.",
       unit: { id: 'u_oneida', side: 'union', type: 'gunboat', name: 'USS Oneida, with Galena', leader: 'Her captain', x: 10, y: 14, hp: 70 },
     },
     confederate: {
-      text: "Because Hood won at Atlanta, guns can be spared for the coast: another battery stands on the sand beside Fort Morgan.",
+      text: "Because the line held at Petersburg, guns can be spared for the coast: another battery stands on the sand beside Fort Morgan.",
       unit: { id: 'c_sand', side: 'confederate', type: 'artillery', name: 'Mobile Point Battery', leader: 'Alabama gunners', x: 16, y: 7, hp: 60, order: { kind: 'hold', radius: 0 } },
     },
   },

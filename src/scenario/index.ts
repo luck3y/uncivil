@@ -22,6 +22,7 @@ import { GALVESTON } from './galveston';
 import { GETTYSBURG } from './gettysburg';
 import { HAMPTON_ROADS } from './hamptonroads';
 import { MEMPHIS } from './memphis';
+import { CRATER } from './crater';
 import { MOBILE_BAY } from './mobilebay';
 import { NASHVILLE } from './nashville';
 import { PERRYVILLE } from './perryville';
@@ -36,7 +37,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, SHILOH, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, SHILOH, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** Planned battles, shown as coming later. */
 export const PLANNED: { title: string; date: string }[] = [];
@@ -185,6 +186,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "While Grant fights Lee in Virginia, Sherman goes for Atlanta. From Chattanooga he has pushed Joe Johnston back a hundred miles, around one mountain after another. Now the church towers of the city are in sight. But it is an election year, the North is sick of war, and Lincoln expects to lose. He needs this city before November.",
     confederate:
       "Johnston has fallen back for a hundred miles, from the mountains to the edge of Atlanta. President Davis has had enough of it. He gives the army to John Bell Hood, who lost the use of an arm at Gettysburg and a leg at Chickamauga, and who has never liked to wait. Hold Atlanta until November, and Lincoln may lose the election, and the North its will to fight.",
+  },
+  [CRATER.id]: {
+    union:
+      "Grant has put his army across the James and in front of Petersburg, where the railroads to Richmond meet. He was a day too late to walk in. Since then both armies have dug, and nothing has moved for six weeks. Burnside's corps has a regiment of coal miners from Pennsylvania, and they have asked whether they might dig a little farther.",
+    confederate:
+      "Lee has got to Petersburg in time, just. Whoever holds it holds the railroads, and whoever holds the railroads feeds Richmond. The lines are so close in front of Blandford Church that the pickets can hear each other cough. Lately the men in Pegram's Salient say that they can hear something else, and that it comes from underneath.",
   },
   [MOBILE_BAY.id]: {
     union:

@@ -55,6 +55,7 @@ export const BONUSES: Record<string, Bonus> = {
   pickett: { kind: 'attack', name: 'Pickett\'s Charge' },
   armistead: { kind: 'attack', name: 'Hat on his sword' },
   relee: { kind: 'attack', name: 'Marse Robert' },
+  mahone: { kind: 'attack', name: 'Hero of the Crater' },
   alexander: { kind: 'guns', name: 'Chief of artillery' },
   pegram: { kind: 'guns', name: 'Boy gunner' },
 };

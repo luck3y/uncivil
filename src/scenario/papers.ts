@@ -703,6 +703,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'atlanta-confederate', caption: 'General John Bell Hood. Wartime photograph.' },
     },
   },
+  'crater-1864': {
+    place: 'Petersburg, Virginia',
+    wikipedia: wiki('Battle_of_the_Crater'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'PETERSBURG UNDERMINED!',
+        deck: "Pennsylvania miners open the enemy's line. The IX Corps is on Cemetery Hill.",
+        text: "Before dawn on Saturday four tons of powder went off under a rebel fort, and by the afternoon the flag was over Blandford Church. The colored division went around the crater and up the hill as it had practiced.\n\nThe chief engineer of the army, who had called the mine clap-trap and nonsense, says that he always believed in it. General Ledlie reports that he saw everything. It is not clear from where.",
+      },
+      confederate: {
+        headline: 'THE LINE IS CLOSED!',
+        deck: 'The enemy blows a hole in our works, and falls into it.',
+        text: "The Yankees have spent a month and four tons of powder on making a very large hole in front of Petersburg, and have now filled it with their own army. General Mahone brought up his division and took back every yard of the line.\n\nPetersburg is safe. Citizens who were woken at a quarter to five may go back to bed. Persons who have heard digging since are asked to say so.",
+      },
+    },
+    history: {
+      headline: 'THE SADDEST AFFAIR',
+      deck: 'A perfect mine, and nobody to lead the men through the gap.',
+      text: "The mine left a crater 170 feet long and 30 deep. The division trained to go around it had been held back the day before. The one that went instead had no ladders, few instructions and no general: Ledlie was in a shelter behind the line. Its men went down into the crater and stayed there.\n\nThe colored division was sent in when the chance was gone. Mahone's counterattacks closed the line. Many black soldiers were killed while surrendering or after. Grant called it the saddest affair he had witnessed in the war.",
+      losses: 'Union: 504 killed, 1,881 wounded, 1,413 missing or captured. Confederate: 361 killed, 727 wounded, 403 missing or captured.',
+    },
+    pictures: {
+      union: { file: 'crater-union', caption: 'The scene of the explosion, sketched on the spot by Alfred Waud.' },
+      confederate: { file: 'crater-confederate', caption: "Mahone's men charge the crater. After the painting by John Adams Elder." },
+    },
+  },
   'mobile-bay-1864': {
     place: 'Mobile Bay, Alabama',
     wikipedia: wiki('Battle_of_Mobile_Bay'),

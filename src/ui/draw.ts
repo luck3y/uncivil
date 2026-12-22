@@ -103,6 +103,12 @@ export type CorpsMark = { color: number; mark: string };
 export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true, corps?: CorpsMark, ready = false, stars = 0): Phaser.GameObjects.Container {
   const c = getUnitStyle() === 'modern' ? makeModernUnit(scene, u, dimIfActed) : makeTraditionalUnit(scene, u, dimIfActed);
   if (corps) c.add(makeCorpsFlag(scene, 21, -14, corps, 'right'));
+  if (u.stunned) {
+    // dazed: three small stars over its head
+    const g = scene.add.graphics();
+    for (const [x, y] of [[-9, -19], [0, -23], [9, -19]]) g.fillStyle(0x1a1a1a, 1).fillRect(x - 4, y - 2, 8, 4).fillRect(x - 2, y - 4, 4, 8).fillStyle(0xfff2a8, 1).fillRect(x - 3, y - 1, 6, 2).fillRect(x - 1, y - 3, 2, 6);
+    c.add(g);
+  }
   if (ready && !u.acted) {
     // a chunky pixel !, yellow on a dark edge, so it reads at the map's size
     const g = scene.add.graphics();

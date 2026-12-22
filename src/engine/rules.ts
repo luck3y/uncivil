@@ -3,7 +3,7 @@ import { veteranFactor } from './veterans';
 import { noLosses, recordLoss } from './casualties';
 import { crabAlive, crabOn } from './crab';
 import { difficultyFactor } from './difficulty';
-import { BASE_DAMAGE, CAPTURE_POINTS, DAMAGE_SCALE, MAP_LEGEND, MINE_CHANCE, MINE_DAMAGE, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from './data';
+import { BASE_DAMAGE, CAPTURE_POINTS, CRATER_TRAP, DAMAGE_SCALE, MAP_LEGEND, MINE_CHANCE, MINE_DAMAGE, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from './data';
 import {
   otherSide,
   type ActionContext,
@@ -367,6 +367,7 @@ export function computeDamage(
     (hasBonus(state, defender, 'defend') ? DEFEND_BONUS : 1) *
     (1 - armorOf(state, defender)) *
     ramFactor(state, attacker, defender) *
+    (ground === 'crater' && terrainAt(state, attacker.x, attacker.y) !== 'crater' ? CRATER_TRAP : 1) *
     difficultyFactor(state, attacker.side, defender.side) *
     flankFactor(state, attacker, defender) *
     veteranFactor(state, attacker) *
@@ -426,7 +427,7 @@ export interface Forecast {
 
 export function canCounter(state: GameState, _attacker: Unit, attackerPos: Point, defender: Unit): boolean {
   const ds = UNIT_STATS[defender.type];
-  if (ds.indirect) return false;
+  if (ds.indirect || defender.stunned) return false;
   const { min, max } = attackRange(state, defender, defender);
   const d = manhattan(attackerPos, defender);
   return d >= min && d <= max;
@@ -597,9 +598,10 @@ export function endTurn(state: GameState): TurnStartInfo {
   state.active = next;
   for (const u of state.units) {
     if (u.side === next) {
-      u.moved = false;
-      u.acted = false;
-    }
+      // the stunned sit this turn out
+      u.moved = !!u.stunned;
+      u.acted = !!u.stunned;
+    } else delete u.stunned;
   }
   const arrived: Unit[] = [];
   for (const r of sc.reinforcements) {

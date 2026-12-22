@@ -4,6 +4,7 @@ import type { UnitAction } from './actions';
 import { distanceField } from './ai';
 import { TERRAIN } from './data';
 import { activeUnits, canCapture, forecast, inBounds, key, mineRisk, neighbors, reachableTiles, targetsFrom, terrainAt } from './rules';
+import { workTiles } from './works';
 import type { GameResult, GameState, HistoricalStep, Point, Unit } from './types';
 
 export interface HistoricalMove {
@@ -31,6 +32,8 @@ function historicalStep(state: GameState, unit: Unit): HistoricalStep | null {
  * the side is done.
  */
 export function nextHistoricalAction(state: GameState): UnitAction | null {
+  const sapper = activeUnits(state).find((u) => historicalStep(state, u)?.blows && workTiles(state, u, u, 'mine').length);
+  if (sapper) return { unitId: sapper.id, to: { x: sapper.x, y: sapper.y }, then: 'work', work: 'mine', at: { x: sapper.x, y: sapper.y } };
   const takes = (u: Unit) => historicalStep(state, u)?.takes === true;
   let best: { unit: Unit; to: Point; left: number } | null = null;
   for (const unit of activeUnits(state)) {

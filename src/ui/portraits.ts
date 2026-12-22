@@ -18,6 +18,7 @@ interface Look {
   moustache?: 'thick' | 'droop' | 'curled';
   hat?: 'kepi' | 'slouch' | 'plumed';
   brow?: 'stern' | 'calm' | 'worried';
+  skin?: 'brown';
   glasses?: boolean;
   /** Forehead and cheek lines. */
   lined?: boolean;
@@ -172,6 +173,15 @@ const LOOKS: Record<string, Look> = {
   sdgreene: { face: 'oval', hair: DARK, style: 'wavy', moustache: 'thick', brow: 'calm' },
   cjones: { face: 'gaunt', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
   jrtucker: { face: 'round', hair: GREY, style: 'short', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'calm', lined: true },
+  // The Crater
+  pleasants: { face: 'oval', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
+  reese: { face: 'round', hair: BROWN, style: 'short', moustache: 'thick', hat: 'kepi', brow: 'calm' },
+  ledlie: { face: 'round', hair: DARK, style: 'receding', moustache: 'droop', brow: 'worried', lined: true },
+  ferrero: { face: 'gaunt', hair: BLACK_HAIR, style: 'short', beard: 'goatee', moustache: 'curled', brow: 'calm' },
+  hgthomas: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
+  dorsey: { face: 'oval', hair: BLACK_HAIR, style: 'short', beard: 'short', moustache: 'thick', hat: 'kepi', brow: 'stern', skin: 'brown' },
+  selliott: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'worried' },
+  weisiger: { face: 'round', hair: GREY, style: 'short', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'stern', lined: true },
   // Memphis
   chdavis: { face: 'round', hair: GREY, style: 'receding', beard: 'sideburns', moustache: 'thick', brow: 'calm', lined: true },
   awellet: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'long', moustache: 'thick', brow: 'stern' },
@@ -424,6 +434,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'spotsylvania-1864': ['infantry', 'general', 'charge'],
   'cold-harbor-1864': ['cavalry', 'charge', 'gun'],
   'atlanta-1864': ['train', 'infantry', 'gun'],
+  'crater-1864': ['fort', 'charge', 'flag'],
   'mobile-bay-1864': ['ironclad', 'fort', 'gun'],
   'cedar-creek-1864': ['camp', 'cavalry', 'horsemen'],
   'franklin-1864': ['charge', 'infantry', 'gun'],
@@ -484,6 +495,8 @@ const DEFAULT_LOOK: Look = { hair: BROWN, style: 'short', moustache: 'thick' };
 const INK = 0x2b2419;
 const SKIN = 0xeabf98;
 const SKIN_SHADE = 0xcf9670;
+/** A face's color, and its shaded side. */
+const skinOf = (look: Look): [number, number] => (look.skin === 'brown' ? [0x8a5a3c, 0x6b432b] : [SKIN, SKIN_SHADE]);
 const GOLD = 0xd9a520;
 const BLACK = 0x1c1a18;
 
@@ -535,7 +548,7 @@ const tint = (color: number, by: number) => {
   return (by > 0 ? c.lighten(by) : c.darken(-by)).color;
 };
 
-function drawUniform(g: G, ch: Character) {
+function drawUniform(g: G, ch: Character, look: Look) {
   const side = ch.side;
   const pal = COATS[side];
   shape(g, [[-49, 63], [-48, 48], [-42, 40], [-28, 34], [-11, 28], [11, 28], [28, 34], [42, 40], [48, 48], [49, 63]], pal.coat, { sharp: true });
@@ -546,7 +559,7 @@ function drawUniform(g: G, ch: Character) {
   stroke(g, captain ? [[4, 32], [4, 63]] : [[14, 33], [15, 63]], pal.shade, 1.5);
   for (const x of xs) for (const y of [39, 48, 57]) g.fillStyle(INK, 1).fillCircle(x, y, 2.9).fillStyle(GOLD, 1).fillCircle(x, y, 2.1);
   // neck, shirt and standing collar
-  shape(g, [[-9, 8], [9, 8], [10, 26], [-10, 26]], SKIN_SHADE, { sharp: true, line: 0.8 });
+  shape(g, [[-9, 8], [9, 8], [10, 26], [-10, 26]], skinOf(look)[1], { sharp: true, line: 0.8 });
   shape(g, [[-11, 18], [0, 24], [11, 18], [12, 24], [-12, 24]], 0xf4eedc, { sharp: true, line: 0.8 });
   shape(g, [[-13, 21], [0, 28], [13, 21], [14, 32], [0, 37], [-14, 32]], pal.collar, { sharp: true });
   if (side === 'union') {
@@ -626,16 +639,16 @@ function drawMoustache(g: G, look: Look) {
 
 function drawFace(g: G, w: number, look: Look) {
   // ears and head
-  for (const s of [-1, 1]) g.fillStyle(SKIN_SHADE, 1).fillEllipse(s * w, -9, 8, 12).lineStyle(1.4, INK, 1).strokeEllipse(s * w, -9, 8, 12);
+  for (const s of [-1, 1]) g.fillStyle(skinOf(look)[1], 1).fillEllipse(s * w, -9, 8, 12).lineStyle(1.4, INK, 1).strokeEllipse(s * w, -9, 8, 12);
   const jaw = look.face === 'gaunt' ? 0.62 : look.face === 'round' ? 0.95 : 0.8;
-  shape(g, both([[0, -40], [w * 0.9, -39], [w * 1.06, -20], [w * 1.02, -2], [w * jaw, 14], [w * 0.35, 21], [0, 21]]), SKIN);
+  shape(g, both([[0, -40], [w * 0.9, -39], [w * 1.06, -20], [w * 1.02, -2], [w * jaw, 14], [w * 0.35, 21], [0, 21]]), skinOf(look)[0]);
   // cheeks
   g.fillStyle(0xd9806a, 0.28).fillCircle(-w * 0.6, -2, 4.5).fillCircle(w * 0.6, -2, 4.5);
   if (look.lined) {
-    if (!look.hat) stroke(g, [[-8, -26], [0, -27], [8, -26]], SKIN_SHADE, 1.3);
-    for (const s of [-1, 1]) stroke(g, [[s * 5, -6.5], [s * 10, -6]], SKIN_SHADE, 1.3);
+    if (!look.hat) stroke(g, [[-8, -26], [0, -27], [8, -26]], skinOf(look)[1], 1.3);
+    for (const s of [-1, 1]) stroke(g, [[s * 5, -6.5], [s * 10, -6]], skinOf(look)[1], 1.3);
   }
-  if (look.face === 'gaunt') for (const s of [-1, 1]) stroke(g, [[s * (w - 3), -4], [s * (w - 7), 5]], SKIN_SHADE, 1.6);
+  if (look.face === 'gaunt') for (const s of [-1, 1]) stroke(g, [[s * (w - 3), -4], [s * (w - 7), 5]], skinOf(look)[1], 1.6);
 }
 
 function drawFeatures(g: G, look: Look) {
@@ -654,7 +667,7 @@ function drawFeatures(g: G, look: Look) {
     stroke(g, [[s * 3, inner], [s * 8, Math.min(inner, outer) - 0.6], [s * 12.5, outer]], tint(look.hair, -12), 2.6);
   }
   // nose
-  shape(g, [[-1.5, -13], [1.5, -13], [5.5, -1], [2, 2], [-3, 2], [-5, -1]], SKIN, { line: 0 });
+  shape(g, [[-1.5, -13], [1.5, -13], [5.5, -1], [2, 2], [-3, 2], [-5, -1]], skinOf(look)[0], { line: 0 });
   stroke(g, [[2, -11], [4.6, -1.8], [2.5, 1], [-2.5, 1]], 0x8f5a3c, 1.5);
   if (look.glasses) {
     g.lineStyle(1.5, 0x55504a, 1).strokeEllipse(-7.5, -11.5, 12.5, 9.5).strokeEllipse(7.5, -11.5, 12.5, 9.5);
@@ -714,7 +727,7 @@ function drawNewspaper(scene: Phaser.Scene, c: Phaser.GameObjects.Container, g: 
 function drawCartoon(g: G, ch: Character, side: Character['side']) {
   const look = LOOKS[ch.id] ?? DEFAULT_LOOK;
   const w = { oval: 19, round: 21.5, gaunt: 17.5 }[look.face ?? 'oval'];
-  drawUniform(g, ch);
+  drawUniform(g, ch, look);
   drawFace(g, w, look);
   drawHair(g, w, look);
   drawBeard(g, w, look);

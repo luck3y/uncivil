@@ -114,6 +114,33 @@ export const STORIES: Record<string, Story> = {
   jemontgomery: {
     note: "A riverboat captain who picked other riverboat captains to command the cottonclads. They beat the ironclads at Plum Point, and lost seven boats out of eight at Memphis. He got ashore in Arkansas. Nobody is quite sure whether his first name was James or Joseph.",
   },
+  pleasants: {
+    note: "A mining engineer, born in Buenos Aires, who did not live in the United States until he was 13. The army's engineers told him that a tunnel of 511 feet could not be dug because the men would run out of air. He lit a fire under a chimney to draw fresh air through it, and dug it in a month.",
+  },
+  reese: {
+    note: "A coal miner. When the fuse went out he crawled into a tunnel with four tons of powder at the end of it to see why, with Lieutenant Jacob Douty. They lit it again and got out in time.",
+  },
+  ledlie: {
+    note: "An engineer who built railroads before the war and after it. He won the draw to lead the attack at the Crater, and spent it in a shelter behind the line, drinking rum. He was out of the army within six months.",
+  },
+  ferrero: {
+    note: "New York's best known dancing master, who taught at West Point and wrote a book on the art. He led men bravely at Antietam. At the Crater he sat in the shelter with Ledlie while his division went forward without him. After the war he went back to ballrooms.",
+  },
+  hgthomas: {
+    note: "He led a brigade of the U.S. Colored Troops at the Crater, and wrote down what he saw there twenty years later: the training, the singing in camp the night they heard that they would lead, and the silence afterward.",
+  },
+  dorsey: {
+    note: "Born a slave in Maryland, and still one in law when he enlisted in March 1864. Four months later he carried the flag of the 39th U.S. Colored Troops at the Crater, planted it on the enemy's works, brought it back, and rallied the regiment for a second charge. He was given the Medal of Honor in 1865.",
+  },
+  selliott: {
+    note: "He held Fort Sumter when it was mostly rubble. At Petersburg his brigade was in the salient on top of the mine. He climbed up to lead a counterattack and was shot in the chest, and he never got over it.",
+  },
+  mahone: {
+    note: "A railroad engineer who weighed about as much as his own saddle. The Crater made his name. After the war he ran railroads, went to the Senate, and led a party in Virginia that black and white voters elected together.",
+  },
+  weisiger: {
+    note: "A Petersburg businessman who led Mahone's old brigade back through his own town to the Crater. He was wounded there, went home to be a bank cashier, and is buried at Blandford, close by.",
+  },
   mjthompson: {
     note: "The Swamp Fox of Missouri. As mayor of St. Joseph he saw off the first rider of the Pony Express, in 1860. One of the cottonclads was named after him, and he watched the battle in which she blew up.",
   },

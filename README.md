@@ -5,7 +5,7 @@ war games, set in the American Civil War. Learn the basics at a **camp of instru
 fight **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Donelson** (February 1862), **Hampton Roads** (March 1862), **Shiloh** (April 1862), **Memphis** (June 1862), **Gaines's Mill** (June 1862), **Second Bull Run** (August 1862), **Antietam**
 (September 1862), **Perryville** (October 1862), **Fredericksburg** (December 1862), **Stones River** (December 1862), **Galveston** (January 1863), **Chancellorsville** (May 1863), **Champion Hill** (May 1863), **Brandy Station** (June 1863), **Gettysburg** (July 1863),
 **Chickamauga** (September 1863), **Chattanooga** (November 1863), **The Wilderness**
-(May 1864), **Spotsylvania** (May 1864), **Cold Harbor** (June 1864), **Atlanta** (July 1864), **Mobile Bay** (August 1864), **Cedar Creek** (October 1864), **Franklin** (November 1864), **Nashville** (December 1864) and **Five Forks** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
+(May 1864), **Spotsylvania** (May 1864), **Cold Harbor** (June 1864), **Atlanta** (July 1864), **the Crater** (July 1864), **Mobile Bay** (August 1864), **Cedar Creek** (October 1864), **Franklin** (November 1864), **Nashville** (December 1864) and **Five Forks** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
@@ -284,7 +284,7 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 - **Artillery** fires at range 2–3 (2–4 from a hill or fort), can't move and fire in the same turn, never takes return fire, and is helpless if enemy infantry or cavalry reach it.
 - **Cavalry** is fast and deadly against guns, but weak against infantry in cover.
 - **Infantry** is the only arm that can **capture** objectives. Each turn on the tile removes its strength from 20 capture points. Moving off resets the count.
-- **Engineers** fight poorly, but if they haven't moved they can do a turn's work instead: **Lay bridge** over a creek or deep water beside them (wide water takes one tile at a time), **Burn bridge** beside them if no one is on it, or **Dig in**, making earthworks (3 stars) in fields, woods or across a road, where they stand or next door. The map is redrawn with the change, and a saved battle keeps it. The 50th New York Engineers are at Fredericksburg, and the 1st Confederate Engineers come up on turn 3 at Cold Harbor to close the gap in Lee's line. The Units screen has a page on every kind of unit.
+- **Engineers** fight poorly, but if they haven't moved they can do a turn's work instead: **Lay bridge** over a creek or deep water beside them (wide water takes one tile at a time), **Burn bridge** beside them if no one is on it, or **Dig in**, making earthworks (3 stars) in fields, woods or across a road, where they stand or next door. The map is redrawn with the change, and a saved battle keeps it. The 50th New York Engineers are at Fredericksburg, and the 1st Confederate Engineers come up on turn 3 at Cold Harbor to close the gap in Lee's line. At the Crater, the 48th Pennsylvania has a fourth job: **Fire mine**. The Units screen has a page on every kind of unit.
 - **Signal corps** can't fight. On a hill or fort they watch 4 tiles around, and their side's guns hit anything there 15% harder. The computer posts them on the free height that overlooks the most enemies its guns can reach. Capt. James Hall's station comes to Little Round Top with the July 2 arrivals at Gettysburg, and Lee's signal officers stand on Lee's Hill at Fredericksburg.
 - **Ironclads and gunboats** keep to deep water. Both move and fire at 1–3 tiles. Ironclads are slow and shrug off rifle fire; wooden gunboats are faster and far easier to hurt. Guns on land are their real danger. Foote's ironclads stand off the Cumberland at Fort Donelson, beaten back by the water batteries the day before (the river is now drawn as deep water), and the timberclads Tyler and Lexington come up the Tennessee at Shiloh at 4 PM on the first day.
 - Engineers, signal corps and boats don't count toward an army's strength.
@@ -430,6 +430,13 @@ Nobody won the real battle, so here either side can win by taking a place.
 - **Union** wins by holding Bald Hill through turn 16, or by breaking the Confederate army (below 12%).
 - Confederate reinforcements arrive on turns 2, 3 and 4; one Union brigade arrives on turn 10. The Confederate army cannot be broken before turn 4.
 
+### The Crater victory conditions
+
+- **Union** wins by capturing Blandford Church on Cemetery Hill, or by breaking the Confederate army (below 20%).
+- **Confederates** win by holding the church through turn 12, or by breaking the IX Corps (below 25%).
+- The 48th Pennsylvania can fire the mine (`mine` in the scenario) from its mouth, once: 90% damage to whoever is on top of it, 25% to anyone beside it, and enemies within 3 tiles are stunned: they cannot fire back or do anything on their next turn. It turns three tiles of trench into a crater, which only men on foot can enter, at a cost of 3 moves. It has no cover, and units in it take 30% more damage from anyone outside it.
+- Ferrero's two brigades of U.S. Colored Troops arrive on turn 3 and Turner's men on turn 5. Mahone's brigades come for the Confederates on turns 4, 5 and 7.
+
 ### Mobile Bay victory conditions
 
 - **Union** wins by sinking or taking the ironclad CSS Tennessee.
@@ -563,7 +570,7 @@ Computer-vs-computer results (200 games each), as the share of games the Union w
 Wilson's Creek 57%, Fort Donelson 67%, Hampton Roads 62%, Shiloh 46%, Memphis 66%, Gaines's Mill 46%, Second Bull Run 30%, Antietam 54%,
 Perryville 49%, Fredericksburg 34%, Stones River 62%, Galveston 39%, Chancellorsville 62%, Champion Hill 64%,
 Brandy Station 61%, Gettysburg 71%, Chickamauga 70%, Chattanooga 52%, the Wilderness 61%,
-Spotsylvania 33%, Cold Harbor 34%, Atlanta 68%, Mobile Bay 66%, Cedar Creek 49%, Franklin 69%, Nashville 57% and
+Spotsylvania 33%, Cold Harbor 34%, Atlanta 68%, the Crater 60%, Mobile Bay 66%, Cedar Creek 49%, Franklin 69%, Nashville 57% and
 Five Forks 67%. The side that won the real battle is favoured, but neither side should be sure of winning.
 Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side

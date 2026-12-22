@@ -90,6 +90,7 @@ export function performAction(state: GameState, action: UnitAction): ActionOutco
     const done = doWork(state, unit, action.work, action.at);
     if (done) outcome.work = done;
     else wait(state, unit);
+    if (done && action.work === 'mine') ctx = { kind: 'mine', unit };
   } else {
     wait(state, unit);
   }

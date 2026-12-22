@@ -29,6 +29,7 @@ export type Terrain =
   | 'lane' // a sunken road: a ready-made trench
   | 'fort'
   | 'works' // earthworks dug by engineers in the battle
+  | 'crater' // what a mine leaves: a deep pit of loose clay
   | 'objective';
 
 export interface Point {
@@ -69,6 +70,8 @@ export interface Unit {
   march?: Point;
   /** Places a marching unit goes by way of first, in order. It stops at one only to capture it. */
   via?: Point[];
+  /** Dazed by a mine: it cannot fire back, nor do anything on its side's next turn. */
+  stunned?: boolean;
   /** Ticks it has left on fire, from a crab's fire breath: one each time another unit moves or acts. */
   burning?: number;
 }
@@ -155,7 +158,7 @@ export interface DialogLine {
 export type GameEventTrigger = 'start' | 'turnStart' | 'afterAction';
 
 export interface ActionContext {
-  kind: 'move' | 'attack' | 'capture' | 'wait';
+  kind: 'move' | 'attack' | 'capture' | 'wait' | 'mine';
   unit?: Unit;
   target?: Unit;
   attackResult?: AttackResult;
@@ -187,6 +190,8 @@ export interface HistoricalStep {
   takes?: boolean;
   /** Unit id of a ship it sank here. A replay does this in one attack, as soon as she is in range. */
   sinks?: string;
+  /** The engineers fire the mine (Scenario.mine) here. */
+  blows?: boolean;
 }
 
 export interface ScenarioHistory {
@@ -277,6 +282,11 @@ export interface Scenario {
   aground?: string[];
   /** Who laid the torpedoes (the 'mines' tiles). Their own ships know the way through. */
   torpedoes?: Side;
+  /**
+   * A tunnel full of powder under the enemy's line: engineers of `side` standing at `from`, its mouth, can fire it
+   * once, and it turns the `crater` tiles into a pit (engine/works.ts).
+   */
+  mine?: { side: Side; from: Point; crater: Point[] };
   /** A place both sides want: at nightfall it goes to whoever holds it, and so does the battle. */
   contest?: { x: number; y: number; name: string };
 }
@@ -365,6 +375,8 @@ export interface Work {
   terrain: Terrain;
   /** What it was before. */
   was: Terrain;
+  /** Units caught when a mine went up, with what each lost. */
+  blast?: { id: string; x: number; y: number; damage: number; destroyed: boolean }[];
   /** A laid bridge that runs east to west, as the engineers who laid it faced. */
   eastWest?: boolean;
 }

@@ -6,7 +6,7 @@ import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabM
 import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, COMMANDER_RUDE_CRAB, crabClaimHeadline, crabClaimStory, crabWitnesses, CRAB_CLAIM_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
 import { nextAIAction } from '../engine/ai';
 import { historicalEnding, historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
-import { MINE_CHANCE, MINE_DAMAGE, TERRAIN, UNIT_STATS } from '../engine/data';
+import { CRATER_TRAP, MINE_CHANCE, MINE_DAMAGE, TERRAIN, UNIT_STATS } from '../engine/data';
 import {
   attackRange,
   canFireFrom,
@@ -47,7 +47,7 @@ import {
   type Arrival,
   type ReachNode,
 } from '../engine/rules';
-import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type TutorialStep, type Unit, type UnitType } from '../engine/types';
+import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type TutorialStep, type Unit, type UnitType, type Work } from '../engine/types';
 import { music } from '../audio/music';
 import { makeEvalBar } from '../ui/evalBar';
 import { enemyNear, marchLegs, marchStop, marchStops, routePath, stopsLeft, takesAt } from '../engine/march';
@@ -945,7 +945,7 @@ export class BattleScene extends Phaser.Scene {
       sfx.play((s, t) => (outcome.captured ? s.captured(t) : s.capturing(t)));
       this.popText(centerX(attacker.x), centerY(attacker.y) - 10, outcome.captured ? 'Captured!' : 'Capturing…', '#f2d98c');
     }
-    if (outcome.work) await this.showWork(outcome.work.x, outcome.work.y, action.work!);
+    if (outcome.work) await (action.work === 'mine' ? this.showMine(outcome.work.blast ?? []) : this.showWork(outcome.work.x, outcome.work.y, action.work!));
     if (outcome.escaped) this.popText(centerX(attacker.x), centerY(attacker.y) - 10, 'Got away!', '#f2d98c');
     if (outcome.burns?.length) await this.showBurns(outcome.burns);
     this.rebuildUnits();
@@ -954,6 +954,28 @@ export class BattleScene extends Phaser.Scene {
     if (this.state.result) await this.gameOver();
     // the last unit fell to a crab's counter or to the flames: the crabs win now, not at the end of the turn
     else if (this.crabTriumphs()) await this.crabVictory();
+  }
+
+  /** The mine goes up: earth, men and guns, and then the pit. */
+  private async showMine(blast: NonNullable<Work['blast']>) {
+    const pit = this.state.scenario.mine!.crater;
+    sfx.play((s, t) => s.destroyed(t));
+    this.cameras.main.shake(900, 0.012);
+    for (let i = 0; i < 4; i++) {
+      for (const p of pit) {
+        const x = centerX(p.x) + Phaser.Math.Between(-16, 16);
+        const y = centerY(p.y) - i * 14 + Phaser.Math.Between(-10, 10);
+        playEffect(this, i % 2 ? 'dirt' : 'explosion', x, y, { scale: 2.2 - i * 0.3 });
+      }
+      if (i === 1) this.repaintMap();
+      if (i) sfx.play((s, t) => s.destroyed(t));
+      await this.wait(220);
+    }
+    for (const b of blast) {
+      if (b.destroyed) playEffect(this, 'wreck', centerX(b.x), centerY(b.y));
+      this.popText(centerX(b.x), centerY(b.y) - 10, b.destroyed ? 'Gone!' : `-${b.damage}%`, '#ff8a70');
+    }
+    await this.wait(900);
   }
 
   /** Paint the changed ground into the map, with a little show of the work. */
@@ -2198,6 +2220,8 @@ export class BattleScene extends Phaser.Scene {
       const armor = armorOf(this.state, focus);
       if (armor) out.push(`${focus.type === 'ironclad' ? 'Heavy armor' : isRam(this.state, focus) ? 'Thick timber sides' : 'Shallow water around her'}: -${Math.round(armor * 100)}% damage taken`);
       if (isRam(this.state, focus)) out.push(`Ram: x${RAM_BONUS} damage to a ship beside her`);
+      if (focus.stunned) out.push('Stunned by the mine: cannot fire back or act');
+      if (terrainAt(this.state, focus.x, focus.y) === 'crater') out.push(`Down in the crater: +${Math.round((CRATER_TRAP - 1) * 100)}% damage taken`);
       const marching = this.marchLeft(focus);
       if (marching) out.push(marching);
       if (ghost) out.push(`Not here yet: due ${this.dueIn(this.pinned!)}.`);

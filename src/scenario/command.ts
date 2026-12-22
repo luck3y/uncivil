@@ -665,6 +665,22 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 5, y: 6 } }),
   ],
 
+  'crater-1864': [
+    army('Army of the Potomac', 'Meade', '', [
+      corps('IX Corps', 'Burnside', 'u_monroe u_abbot', [
+        div('1st Division', 'Ledlie', 'u_marshall u_bartlett'),
+        div('2nd Division', 'Potter', 'u_48th u_griffin u_bliss'),
+        div('3rd Division', 'Willcox', 'u_hartranft u_humphrey u_michigan'),
+        div('4th Division, U.S. Colored Troops', 'Ferrero', 'u_sigfried u_hgthomas'),
+      ], { at: { x: 18, y: 6 } }),
+    ], { at: { x: 21, y: 7 } }),
+    corps('X and XVIII Corps', 'Ord', '', [div("Turner's Division", 'Turner', 'u_bell'), div("Ames's Division", 'Ames', 'u_ames')], { at: 'away' }),
+    army('Petersburg Defenses', 'Lee', 'c_haskell', [
+      div("Johnson's Division", 'B. Johnson', 'c_18sc c_22sc c_elliott c_ransom c_wise c_pegrambat c_wright c_davidson'),
+      div("Mahone's Division", 'Mahone', 'c_weisiger c_hall c_sanders c_harris'),
+    ], { at: { x: 5, y: 9 } }),
+  ],
+
   'atlanta-1864': [
     army('Army of the Tennessee', 'McPherson', '', [
       corps('XV Corps', 'Logan', 'u_degress', [

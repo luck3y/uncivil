@@ -82,6 +82,21 @@ EXTRA = [
         '..WWwwWWwwWWwwWWww...',
         '....WWwwWWwwWWww.....',
     ]),
+    # The Crater: the mine going up out of the trench, on navy blue, black and gray
+    (('#1c2f5c', '#2b2b30', '#7d8288'), [
+        '....g...#..g...#.....',
+        '..#...ggo#gg...g.....',
+        '.....g#oocoog#...#...',
+        '...g.#gocccog#.g.....',
+        '.....ggocccogg.......',
+        '......#gocog#........',
+        '.......#ooo#.........',
+        '.......#gog#.........',
+        '#####...#o#...#######',
+        'ggggg#.##o##.#ggggggg',
+        '..ggg##.....##ggg....',
+        '....ggg#####ggg......',
+    ]),
 ]
 
 

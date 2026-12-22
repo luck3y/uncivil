@@ -160,6 +160,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 3722 }, confederate: { total: '5,000 to 5,500' } },
     note: WIKI,
   },
+  'crater-1864': {
+    strength: { union: side('about 8,500 in the attack', 8500), confederate: side('about 6,100', 6100) },
+    losses: { union: { total: 3798, killed: 504, wounded: 1881, missing: 1413 }, confederate: { total: 1491, killed: 361, wounded: 727, missing: 403 } },
+    note: "The division of U.S. Colored Troops lost far more than any other, and many of its men were killed after surrendering. From the battle's Wikipedia article.",
+  },
   'mobile-bay-1864': {
     strength: { union: side('5,500, with 18 ships', 5500), confederate: side('1,500, with 4 ships', 1500) },
     losses: { union: { total: 328, killed: 151, wounded: 177 }, confederate: { total: 1622, killed: 13, wounded: 22, missing: 1587 } },

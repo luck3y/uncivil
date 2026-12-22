@@ -381,6 +381,49 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         if (!above && !beside) tile(set.shortTrench, x, y, 0, 1.1);
         break;
       }
+      case 'crater': {
+        // a ragged pit of clay, drawn once for all the crater tiles that touch, with a rim of thrown-up earth around it
+        if (at(x - 1, y) === 'crater' || at(x, y - 1) === 'crater') break;
+        const pit: [number, number][] = [[x, y]];
+        for (const [i, j] of pit) for (const [di, dj] of SIDES) if (at(i + di, j + dj) === 'crater' && !pit.some(([a, b]) => a === i + di && b === j + dj)) pit.push([i + di, j + dj]);
+        const N = 32;
+        const k = T / N;
+        /** Smooth noise from 0 to 1, in lumps `s` wide. */
+        const lumps = (a: number, b: number, s: number, seed: number) => {
+          const [i, j] = [Math.floor(a / s), Math.floor(b / s)];
+          const ease = (v: number) => v * v * (3 - 2 * v);
+          const [u, v] = [ease(a / s - i), ease(b / s - j)];
+          const h = (c: number, d: number) => hash(i + c + 50, j + d + 50, seed);
+          return (h(0, 0) * (1 - u) + h(1, 0) * u) * (1 - v) + (h(0, 1) * (1 - u) + h(1, 1) * u) * v;
+        };
+        const xs = pit.map((p) => p[0]);
+        const ys = pit.map((p) => p[1]);
+        for (let b = (Math.min(...ys) - 1) * N; b < (Math.max(...ys) + 2) * N; b++) {
+          for (let a = (Math.min(...xs) - 1) * N; a < (Math.max(...xs) + 2) * N; a++) {
+            // how far it is from the middle line of the pit
+            let d = Infinity;
+            for (const [i, j] of pit) {
+              const [cx, cy] = [(i + 0.5) * N, (j + 0.5) * N];
+              d = Math.min(d, Math.hypot(a - cx, b - cy));
+              if (at(i, j + 1) === 'crater') d = Math.min(d, Math.hypot(a - cx, Math.max(cy - b, 0, b - cy - N)));
+              if (at(i + 1, j) === 'crater') d = Math.min(d, Math.hypot(Math.max(cx - a, 0, a - cx - N), b - cy));
+            }
+            const depth = 14 - d + (lumps(a, b, 9, 71) - 0.5) * 9 + (lumps(a, b, 4, 72) - 0.5) * 5;
+            const grain = hash(a, b, 73);
+            const put = (color: string) => px(0, 0, a * k, b * k, k, k, color);
+            // clods on the grass, the rim, then the walls, lit on the south and east, and the floor
+            if (depth < -9) continue;
+            if (depth < -3) {
+              if (grain < 0.1 + (depth + 9) * 0.07) put(grain < 0.12 ? '#6f4a2b' : '#a87a4a');
+              continue;
+            }
+            const lit = (b - (Math.min(...ys) + Math.max(...ys) + 1) * N * 0.5) / (N * pit.length) + (lumps(a, b, 6, 74) - 0.5) * 0.9;
+            const shade = depth < 1 ? 0 : depth < 5 ? (lit > 0.1 ? 1 : 2) : depth < 10 ? (lit > 0.2 ? 2 : 3) : lit > 0.3 ? 3 : 4;
+            put(['#c39a68', '#9b6d42', '#7b5331', '#5d3f26', '#472f1d'][Math.min(4, shade + (grain > 0.88 ? 1 : 0))]);
+          }
+        }
+        break;
+      }
       case 'house':
         tile(pick(set.farms, x, y), x, y, 0, 1.12);
         break;
