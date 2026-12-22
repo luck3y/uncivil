@@ -43,6 +43,10 @@ export const ANTIETAM_HISTORY: ScenarioHistory = {
       { turn: 3, x: 9, y: 3, note: 'Hit by Hood in the corn and pushed back.' },
       { turn: 4, x: 9, y: 1, note: 'Back to the North Woods. Meade takes over the corps after Hooker is wounded.' },
     ] },
+    u_ambulance1: { uncertain: true, track: [
+      { turn: 1, x: 9, y: 0, note: "Waits behind the First Corps. The barns and farmhouses along the road are already hospitals." },
+      { turn: 5, x: 9, y: 1, note: "Goes back and forth to the cornfield. By the next day nearly all the Union wounded are off the field." },
+    ] },
     u_campbell: { track: [
       { turn: 1, x: 8, y: 2, note: "Unlimbers by Miller's barn." },
       { turn: 3, x: 8, y: 2, note: 'Fires double canister into the Texans at a few yards. General Gibbon, an old gunner, helps aim a piece himself.' },

@@ -80,6 +80,7 @@ export const ANTIETAM: Scenario = {
     { id: 'u_hartsuff', side: 'union', type: 'infantry', name: '3rd Brigade (Hartsuff)', leader: 'Brig. Gen. George Hartsuff', x: 11, y: 0 },
     { id: 'u_magilton', side: 'union', type: 'infantry', name: 'Pa. Reserves (Magilton)', leader: 'Lt. Col. Albert Magilton', x: 8, y: 0 },
     { id: 'u_campbell', side: 'union', type: 'artillery', name: 'Battery B, 4th U.S.', leader: 'Capt. Joseph Campbell', x: 7, y: 1 },
+    { id: 'u_ambulance1', side: 'union', type: 'ambulance', name: "First Corps Ambulances", leader: 'Under Surg. Jonathan Letterman', x: 9, y: 0, order: { kind: 'hold', radius: 2 } },
     // ---- Union: Burnside's Ninth Corps, at the lower bridge ----
     { id: 'u_nagle', side: 'union', type: 'infantry', name: '1st Brigade (Nagle)', leader: 'Brig. Gen. James Nagle', x: 16, y: 12, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
     { id: 'u_ferrero', side: 'union', type: 'infantry', name: '2nd Brigade (Ferrero)', leader: 'Col. Edward Ferrero', x: 17, y: 12, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
@@ -179,6 +180,7 @@ export const ANTIETAM: Scenario = {
     { id: 'willcox', name: 'Orlando B. Willcox', title: 'Commanding 1st Division', side: 'union', units: ['u_christ', 'u_benjamin'] },
     { id: 'pleasonton', name: 'Alfred Pleasonton', title: 'Commanding Cavalry Division', side: 'union', units: ['u_farnsworth'] },
     { id: 'kershaw', name: 'Joseph B. Kershaw', title: 'Brig. Gen., Kershaw\'s Brigade', side: 'confederate', units: ['c_kershaw'] },
+    { id: 'letterman', name: 'Jonathan Letterman', title: 'Surgeon, medical director of the Army of the Potomac', side: 'union', units: ['u_ambulance1'] },
     { id: 'narrator', name: 'September 17, 1862', title: '', side: 'neutral' },
   ],
 
@@ -221,6 +223,18 @@ export const ANTIETAM: Scenario = {
         { speaker: 'narrator', text: "Miller's cornfield is being cut down by bullets as neatly as with a knife. It will change hands again and again before the morning is over." },
         { speaker: 'jackson', text: 'General Hood, I need your division.' },
         { speaker: 'hood', text: 'The men were just cooking their first hot meal in three days. They are in the mood to take it out on somebody.' },
+      ],
+    },
+    {
+      // Letterman's reform is real, and this was its first battle. The words are invented.
+      id: 'letterman',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 4 && !!unit(s, 'u_ambulance1'),
+      lines: [
+        { speaker: 'letterman', text: 'The ambulances answer to the surgeons now, not the quartermasters. They will carry wounded men, and nothing else.', to: 'mcclellan' },
+        { speaker: 'mcclellan', text: 'What were they carrying before?', to: 'letterman' },
+        { speaker: 'letterman', text: "Officers' baggage, sir. It made a full recovery." },
+        { speaker: 'narrator', text: 'It is the first battle for his ambulance corps. After Second Bull Run some of the wounded lay on the field for a week.' },
       ],
     },
     {

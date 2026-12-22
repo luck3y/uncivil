@@ -52,6 +52,7 @@ function makeUnit(spec: UnitSpec): Unit {
     x: spec.x,
     y: spec.y,
     hp: spec.hp ?? 100,
+    start: spec.hp ?? 100,
     moved: false,
     acted: false,
     order: spec.order ?? { kind: 'attack' },
@@ -529,6 +530,7 @@ export function attack(state: GameState, attacker: Unit, defender: Unit, outrigh
   );
   attacker.acted = true;
   attacker.moved = true;
+  attacker.fired = true;
   state.units = state.units.filter((u) => u.hp > 0);
   resetAbandonedCaptures(state);
   checkVictory(state);
@@ -621,6 +623,7 @@ export function endTurn(state: GameState): TurnStartInfo {
       // the stunned sit this turn out
       u.moved = !!u.stunned;
       u.acted = !!u.stunned;
+      delete u.fired;
     } else delete u.stunned;
   }
   const arrived: Unit[] = [];
@@ -646,9 +649,12 @@ export function endTurn(state: GameState): TurnStartInfo {
 // ---------------------------------------------------------------------------
 
 /** Kinds of unit that cannot fight and do not count toward an army's strength. */
-const NONCOMBATANTS = ['civilian', 'wagon'];
+const NONCOMBATANTS = ['civilian', 'wagon', 'ambulance'];
 
-/** Soldiers, as against civilians and wagons. */
+/** Civilians and supply wagons: what some battles are about keeping safe, or getting away. */
+export const inCare = (u: { type: string }): boolean => u.type === 'civilian' || u.type === 'wagon';
+
+/** Soldiers with rifles, as against civilians, wagons and ambulances. */
 export const fights = (u: { type: string }): boolean => !NONCOMBATANTS.includes(u.type);
 
 /**
@@ -688,7 +694,7 @@ function atNightfall(state: GameState): { winner: Side; detail: string } {
 /** Whether a unit standing where it is leaves the map now. */
 export function leavesMap(state: GameState, u: Unit): boolean {
   const e = state.scenario.exit;
-  return !!e && u.side === e.side && u.x === e.x && (!e.civilians || !fights(u));
+  return !!e && u.side === e.side && u.x === e.x && (!e.civilians || inCare(u));
 }
 
 /** Takes a unit off the map by the way off, counting it as got away. */
@@ -704,7 +710,7 @@ export function escape(state: GameState, u: Unit): void {
 /** How many of a side's civilians or wagons have been scattered or taken. */
 export function scattered(state: GameState, side: Side): number {
   const sc = state.scenario;
-  const all = [...sc.units, ...sc.reinforcements.filter((r) => r.turn <= state.turn).flatMap((r) => r.units)].filter((u) => u.side === side && !fights(u));
+  const all = [...sc.units, ...sc.reinforcements.filter((r) => r.turn <= state.turn).flatMap((r) => r.units)].filter((u) => u.side === side && inCare(u));
   return all.filter((u) => !state.units.some((v) => v.id === u.id) && !state.escaped.includes(u.id)).length;
 }
 
@@ -796,7 +802,7 @@ export function checkVictory(state: GameState): void {
       return;
     }
     // civilians: lost once too few are left to make it
-    if (sc.exit.civilians && state.escaped.length + state.units.filter((u) => u.side === side && !fights(u)).length < need && !pendingReinforcements(state, side)) {
+    if (sc.exit.civilians && state.escaped.length + state.units.filter((u) => u.side === side && inCare(u)).length < need && !pendingReinforcements(state, side)) {
       state.result = { winner: otherSide(side), reason: 'objective', detail: `Too many of ${sc.exit.what.replace(/^The /, 'the ')} were scattered.` };
       return;
     }

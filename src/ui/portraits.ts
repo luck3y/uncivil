@@ -213,6 +213,9 @@ const LOOKS: Record<string, Look> = {
   wejones: { face: 'gaunt', hair: GREY, style: 'receding', beard: 'long', moustache: 'thick', hat: 'slouch', brow: 'stern', lined: true },
   whflee: { face: 'round', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', hat: 'slouch', brow: 'calm' },
   hbmcclellan: { face: 'oval', hair: DARK, style: 'short', beard: 'short', moustache: 'thick', brow: 'worried' },
+  // the surgeons, until they are on a sheet (art/pixellab/ambulance-prompts.md)
+  letterman: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'goatee', moustache: 'droop', brow: 'calm' },
+  hmcguire: { face: 'gaunt', hair: DARK, style: 'receding', moustache: 'droop', brow: 'calm' },
   // Galveston and Mobile Bay, and Myer in the tutorial, until portraits-9 is made (art/pixellab/portraits-9-prompts.md)
   myer: { face: 'gaunt', hair: DARK, style: 'short', beard: 'goatee', moustache: 'thick', brow: 'calm' },
   burrell: { face: 'round', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', hat: 'kepi', brow: 'worried' },

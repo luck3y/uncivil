@@ -77,6 +77,16 @@ export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
       'Their losses do not count toward breaking your army.',
     ],
   },
+  ambulance: {
+    group: 'Special troops',
+    tips: [
+      'Move beside a unit that has not attacked this turn, and choose Tend wounded.',
+      'That unit rests for the turn. Pull it out of the line first.',
+      'No unit gets back more than it started with.',
+      'Supplies last for 4 tendings a battle.',
+      'They cannot fight, and do not count toward your strength.',
+    ],
+  },
   ironclad: {
     group: 'Ships',
     tips: [

@@ -186,6 +186,8 @@ const LIVES: Record<string, [page: string, years: string]> = {
   mcdowell: ['Irvin_McDowell', '1818–1885'],
   mclaws: ['Lafayette_McLaws', '1821–1897'],
   myer: ['Albert_J._Myer', '1828–1880'],
+  letterman: ['Jonathan_Letterman', '1824–1872'],
+  hmcguire: ['Hunter_McGuire', '1835–1900'],
   mcpherson: ['James_B._McPherson', '1828–1864'],
   meade: ['George_Meade', '1815–1872'],
   meagher: ['Thomas_Francis_Meagher', '1823–1867'],

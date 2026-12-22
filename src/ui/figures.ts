@@ -49,7 +49,7 @@ const COUNTER_SIZE = 56;
 const COUNTER_TYPES: UnitType[] = ['infantry', 'cavalry', 'artillery', 'horse', 'sharpshooter', 'civilian', 'wagon'];
 
 /** Whose figures a kind of unit shows until it has its own. */
-const BORROWS: Partial<Record<UnitType, UnitType>> = { horse: 'artillery', sharpshooter: 'infantry', engineer: 'infantry', signal: 'infantry' };
+const BORROWS: Partial<Record<UnitType, UnitType>> = { horse: 'artillery', sharpshooter: 'infantry', engineer: 'infantry', signal: 'infantry', ambulance: 'wagon' };
 const SPRITE_SIZE = 32;
 /** A figure is enlarged in hard-edged steps first, then shown smaller, so the pixels stay even. */
 const SPRITE_STEPS = 5;
@@ -325,6 +325,14 @@ export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, 
     const shadow = scene.add.graphics();
     shadow.fillStyle(0x000000, 0.35).fillEllipse(0, 14, 30, 9);
     c.add([shadow, sprite]);
+    // until ambulances have figures of their own: a wagon with the yellow flag of a field hospital
+    if (type === 'ambulance' && !scene.textures.exists(`${side}-ambulance-poses`)) {
+      const flag = scene.add.graphics();
+      flag.lineStyle(1.5, 0x3a2a18, 1).lineBetween(-13, -18, -13, 2);
+      flag.fillStyle(0xf2c832, 1).fillRect(-12, -18, 13, 9);
+      flag.fillStyle(0x2c7a3a, 1).fillRect(-7, -17, 3, 7).fillRect(-9, -15, 7, 3);
+      c.add(flag);
+    }
     return c;
   }
 
@@ -335,7 +343,7 @@ export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, 
 
   const g = scene.add.graphics();
   const pal = PALETTES[side];
-  if (type === 'civilian' || type === 'wagon') drawCivilians(g);
+  if (type === 'civilian' || type === 'wagon' || type === 'ambulance') drawCivilians(g);
   else if (type === 'infantry' || type === 'sharpshooter' || type === 'engineer' || type === 'signal') drawInfantry(g, pal);
   else if (type === 'cavalry') drawCavalry(g, pal);
   else if (type === 'ironclad' || type === 'gunboat') drawBoat(g, pal, type === 'ironclad');

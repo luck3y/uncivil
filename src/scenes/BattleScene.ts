@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
-import { restoreWorks, WORK_HELP, WORK_LABEL, workOptions, type WorkKind } from '../engine/works';
+import { aidLeft, restoreWorks, WORK_HELP, WORK_LABEL, workOptions, type WorkKind } from '../engine/works';
 import { mapTexture } from '../ui/mapart';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_MISSILE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_DAMAGE, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
 import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, COMMANDER_RUDE_CRAB, crabClaimHeadline, crabClaimStory, crabWitnesses, CRAB_CLAIM_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
@@ -37,7 +37,7 @@ import {
   pathFromReach,
   pendingReinforcements,
   previewArrival,
-  fights,
+  inCare,
   reachableTiles,
   scattered,
   contestHolder,
@@ -950,7 +950,7 @@ export class BattleScene extends Phaser.Scene {
       sfx.play((s, t) => (outcome.captured ? s.captured(t) : s.capturing(t)));
       this.popText(centerX(attacker.x), centerY(attacker.y) - 10, outcome.captured ? 'Captured!' : 'Capturing…', '#f2d98c');
     }
-    if (outcome.work) await (action.work === 'mine' ? this.showMine(outcome.work.blast ?? []) : this.showWork(outcome.work.x, outcome.work.y, action.work!));
+    if (outcome.work) await (action.work === 'mine' ? this.showMine(outcome.work.blast ?? []) : this.showWork(outcome.work.x, outcome.work.y, action.work!, outcome.work.healed));
     if (outcome.escaped) this.popText(centerX(attacker.x), centerY(attacker.y) - 10, this.state.scenario.exit?.did ? 'Past!' : 'Got away!', '#f2d98c');
     if (outcome.burns?.length) await this.showBurns(outcome.burns);
     this.rebuildUnits();
@@ -984,9 +984,14 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** Paint the changed ground into the map, with a little show of the work. */
-  private async showWork(x: number, y: number, kind: WorkKind) {
+  private async showWork(x: number, y: number, kind: WorkKind, healed = 0) {
     const cx = centerX(x);
     const cy = centerY(y);
+    if (kind === 'tend') {
+      sfx.play((s, t) => s.capturing(t));
+      this.popText(cx, cy - 10, `+${healed}%`, '#9fe08a');
+      return this.wait(500);
+    }
     if (kind === 'burn') playEffect(this, 'explosion', cx, cy, { scale: 0.8 });
     else playEffect(this, kind === 'bridge' ? 'splash' : 'dirt', cx, cy + 6, { scale: 1 });
     sfx.play((s, t) => s.capturing(t));
@@ -1411,7 +1416,7 @@ export class BattleScene extends Phaser.Scene {
       else help.info(mx + w + 14, cy, it.help, 'right');
     });
     help.raise();
-    if (UNIT_STATS[u.type].indirect && moved) {
+    if (UNIT_STATS[u.type].indirect && UNIT_STATS[u.type].maxRange && moved) {
       this.menu.add(
         this.add
           .text(mx, my + items.length * (h + 4) + 2, `${UNIT_STATS[u.type].label} cannot move\nand fire in one turn`, { ...lettering(12), color: '#efe3c2' })
@@ -2145,7 +2150,7 @@ export class BattleScene extends Phaser.Scene {
     else if (sc.protect) {
       // no place to hold: the civilians are the objective
       const { side, lose } = sc.protect;
-      const left = this.state.units.filter((u) => u.side === side && !fights(u)).length;
+      const left = this.state.units.filter((u) => u.side === side && inCare(u)).length;
       const gone = scattered(this.state, side);
       this.objText.setText(
         `Objective, until night after turn ${sc.turnLimit}\n★ ${SIDE_COLORS[side].name} ${sc.protect.wagons ? 'wagons' : 'civilians'}: ${left} of ${left + gone} safe\n★ ${SIDE_COLORS[side].name} lose if ${lose} are ${sc.protect.wagons ? 'taken' : 'scattered'}`,
@@ -2194,7 +2199,7 @@ export class BattleScene extends Phaser.Scene {
     const h = this.hover;
     if (this.mode === 'targeting' && this.working) {
       out.push(WORK_LABEL[this.working.kind].toUpperCase());
-      out.push('Click a brown square to work there.');
+      out.push(this.working.kind === 'tend' ? 'Click a unit in a brown square to tend its wounded. It rests for the turn.' : 'Click a brown square to work there.');
       out.push('');
     } else if (this.mode === 'targeting' && h && this.selected && this.dest) {
       const target = this.targets.find((t) => t.x === h.x && t.y === h.y);
@@ -2231,6 +2236,7 @@ export class BattleScene extends Phaser.Scene {
       if (this.state.scenario.rifles?.includes(focus.id)) out.push('Three rifles each: fires back at full strength');
       if (isMortar(this.state, focus) && !this.state.scenario.annihilation) out.push('Mortar: hits the land only, never ships');
       if (isDark(this.state)) out.push(`Too dark to aim: -${Math.round(this.state.scenario.dark!.cut * 100)}% damage beyond the next tile, through turn ${this.state.scenario.dark!.until}`);
+      if (focus.type === 'ambulance') out.push(aidLeft(focus) ? `Can tend the wounded ${aidLeft(focus)} more time${aidLeft(focus) > 1 ? 's' : ''}` : 'Its supplies are used up');
       if (focus.stunned) out.push('Stunned by the mine: cannot fire back or act');
       if (terrainAt(this.state, focus.x, focus.y) === 'crater') out.push(`Down in the crater: +${Math.round((CRATER_TRAP - 1) * 100)}% damage taken`);
       const marching = this.marchLeft(focus);

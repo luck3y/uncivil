@@ -342,6 +342,12 @@ export const STORIES: Record<string, Story> = {
   mitchell: {
     note: 'He was badly wounded at Wilson\'s Creek. After the war he was governor of New Mexico Territory.',
   },
+  letterman: {
+    note: 'He is called the father of battlefield medicine. His ambulance corps, first-aid stations, sorting of the wounded and field hospitals were first tried at Antietam, and Congress gave them to every Union army in 1864. The hospital camp at Gettysburg was named for him.',
+  },
+  hmcguire: {
+    note: "Stonewall Jackson's surgeon at 26. He took off Jackson's arm after Chancellorsville, and wrote down his last words. In 1862 he had seven captured Union surgeons set free, and soon both armies did the same. After the war he was president of the American Medical Association.",
+  },
   myer: {
     note: 'An army surgeon who wrote his medical thesis on a sign language for the deaf, and turned it into wigwag, the flag code both armies used. He founded the Signal Corps, and after the war the first national weather service.',
   },

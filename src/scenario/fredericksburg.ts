@@ -89,6 +89,7 @@ export const FREDERICKSBURG: Scenario = {
     { id: 'u_ferrero', side: 'union', type: 'infantry', name: "Ferrero's Brigade", leader: 'Brig. Gen. Edward Ferrero', x: 14, y: 5, hp: 93, order: { kind: 'defend', x: 14, y: 5, radius: 1, untilTurn: 4 } },
     { id: 'u_hazard', side: 'union', type: 'artillery', name: 'Second Corps Guns (Hazard)', leader: 'Capt. John Hazard', x: 13, y: 1, hp: 93 },
     { id: 'u_hunt', side: 'union', type: 'artillery', name: 'Guns across the River (Hunt)', leader: 'Brig. Gen. Henry Hunt', x: 17, y: 3, hp: 93, order: { kind: 'hold', radius: 0 } },
+    { id: 'u_ambulance2', side: 'union', type: 'ambulance', name: "Second Corps Ambulances", leader: 'Under Surg. Jonathan Letterman', x: 17, y: 4, order: { kind: 'hold', radius: 2 } },
     // ---- Union: Reynolds's First Corps, in the fields to the south ----
     { id: 'u_sinclair', side: 'union', type: 'infantry', name: 'Pennsylvania Reserves, 1st (Sinclair)', leader: 'Col. William Sinclair', x: 13, y: 11, hp: 93 },
     { id: 'u_magilton', side: 'union', type: 'infantry', name: 'Pennsylvania Reserves, 2nd (Magilton)', leader: 'Col. Albert Magilton', x: 13, y: 12, hp: 93 },
@@ -99,6 +100,7 @@ export const FREDERICKSBURG: Scenario = {
     { id: 'u_meredith', side: 'union', type: 'infantry', name: 'Iron Brigade (Meredith)', leader: 'Brig. Gen. Solomon Meredith', x: 16, y: 13, hp: 93, order: { kind: 'defend', x: 15, y: 13, radius: 2, untilTurn: 8 } },
     { id: 'u_phelps', side: 'union', type: 'infantry', name: "Doubleday's 1st Brigade (Phelps)", leader: 'Col. Walter Phelps', x: 16, y: 12, hp: 93, order: { kind: 'defend', x: 15, y: 12, radius: 2, untilTurn: 8 } },
     { id: 'u_wainwright', side: 'union', type: 'artillery', name: 'First Corps Guns (Wainwright)', leader: 'Col. Charles Wainwright', x: 14, y: 12, hp: 93 },
+    { id: 'u_ambulance1', side: 'union', type: 'ambulance', name: "First Corps Ambulances", leader: 'Under Surg. Jonathan Letterman', x: 17, y: 12, order: { kind: 'hold', radius: 2 } },
     // ---- Union: Birney, Smith's Sixth Corps and Bayard ----
     { id: 'u_ward', side: 'union', type: 'infantry', name: "Birney's 2nd Brigade (Ward)", leader: 'Brig. Gen. J. H. Hobart Ward', x: 17, y: 11, hp: 93, order: { kind: 'defend', x: 16, y: 11, radius: 2, untilTurn: 5 } },
     { id: 'u_berry', side: 'union', type: 'infantry', name: "Birney's 3rd Brigade (Berry)", leader: 'Brig. Gen. Hiram Berry', x: 17, y: 12, hp: 93, order: { kind: 'defend', x: 16, y: 12, radius: 2, untilTurn: 5 } },
@@ -136,6 +138,7 @@ export const FREDERICKSBURG: Scenario = {
     { id: 'c_hoke', side: 'confederate', type: 'infantry', name: "Trimble's Brigade (Hoke)", leader: 'Col. Robert Hoke', x: 6, y: 13, order: { kind: 'defend', x: 7, y: 13, radius: 1 } },
     { id: 'c_jwalker', side: 'confederate', type: 'infantry', name: "Early's Virginians (J. A. Walker)", leader: 'Col. James A. Walker', x: 5, y: 11, order: { kind: 'defend', x: 7, y: 11, radius: 1 } },
     { id: 'c_paxton', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Paxton)', leader: 'Brig. Gen. Elisha Paxton', x: 5, y: 10, order: { kind: 'defend', x: 6, y: 10, radius: 2 } },
+    { id: 'c_ambulance2', side: 'confederate', type: 'ambulance', name: "Jackson's Infirmary Corps", leader: 'Surg. Hunter McGuire', x: 5, y: 11, order: { kind: 'hold', radius: 2 } },
     { id: 'c_rlwalker', side: 'confederate', type: 'artillery', name: 'Prospect Hill Guns (R. L. Walker)', leader: 'Lt. Col. Reuben Lindsay Walker', x: 7, y: 12, order: { kind: 'hold', radius: 0 } },
     { id: 'c_pelham', side: 'confederate', type: 'horse', name: "Pelham's Two Guns", leader: 'Maj. John Pelham', x: 12, y: 14, hp: 30, order: { kind: 'defend', x: 11, y: 14, radius: 2, untilTurn: 4 } },
     { id: 'c_fitzlee', side: 'confederate', type: 'cavalry', name: "Fitzhugh Lee's Cavalry", leader: 'Brig. Gen. Fitzhugh Lee', x: 9, y: 14, hp: 70, order: { kind: 'defend', x: 10, y: 14, radius: 2 } },
@@ -175,6 +178,7 @@ export const FREDERICKSBURG: Scenario = {
     { id: 'birney', name: 'David B. Birney', title: 'Commanding 1st Division, III Corps', side: 'union', units: ['u_robinson', 'u_ward', 'u_berry'] },
     { id: 'kershaw', name: 'Joseph B. Kershaw', title: 'Brig. Gen., Kershaw\'s South Carolinians', side: 'confederate', units: ['c_kershaw'] },
     { id: 'cwilcox', name: 'Cadmus M. Wilcox', title: 'Brig. Gen., Wilcox\'s Alabamians', side: 'confederate', units: ['c_wilcox'] },
+    { id: 'hmcguire', name: 'Hunter McGuire', title: "Surgeon, medical director of Jackson's corps", side: 'confederate', units: ['c_ambulance2'] },
     { id: 'narrator', name: 'December 1862', title: '', side: 'neutral' },
   ],
 
@@ -255,6 +259,17 @@ export const FREDERICKSBURG: Scenario = {
       lines: [
         { speaker: 'relee', text: 'General, they are massing again. I am afraid that they will break your line.', to: 'longstreet' },
         { speaker: 'longstreet', text: 'Put every man they have on that field, General, and give me enough ammunition, and I will stop them all. But look to your right.' },
+      ],
+    },
+    {
+      // Letterman's system and McGuire's release of captured surgeons are real. The words are invented.
+      id: 'surgeons',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 8 && !!unit(s, 'c_ambulance2'),
+      lines: [
+        { speaker: 'hmcguire', text: 'General, some of their surgeons may fall into our hands today. I should like to send them home again, as we did at Winchester.', to: 'jackson' },
+        { speaker: 'jackson', text: 'A surgeon makes war on nobody. Send them back.', to: 'hmcguire' },
+        { speaker: 'narrator', text: "McGuire had Jackson free seven captured Union surgeons in May 1862. By June both armies were letting each other's surgeons go." },
       ],
     },
     {

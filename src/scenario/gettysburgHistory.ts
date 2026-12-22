@@ -96,6 +96,9 @@ export const GETTYSBURG_HISTORY: ScenarioHistory = {
       { turn: 3, x: 12, y: 7, note: 'Howard leaves this brigade on Cemetery Hill as a reserve. It may be the most important order of the day.' },
       { turn: 7, x: 12, y: 7, note: 'Trades fire with sharpshooters in the houses.' },
     ] },
+    u_ambulance1: { uncertain: true, track: [
+      { turn: 3, x: 13, y: 8, note: "Arrives with the First Corps. Many of its surgeons stay with the wounded in the town, and are captured there." },
+    ] },
     u_osborn: { track: [
       { turn: 3, x: 13, y: 6, note: 'Guns go into position among the gravestones.' },
       { turn: 13, x: 13, y: 6, note: "Stops firing to save shells, which fools the Confederates into thinking the guns are knocked out. Then it opens on Pettigrew's flank." },
@@ -179,6 +182,9 @@ export const GETTYSBURG_HISTORY: ScenarioHistory = {
       { turn: 7, x: 16, y: 7, note: "Pop Greene, 62 and an engineer, has his men build strong log walls on Culp's Hill." },
       { turn: 10, x: 16, y: 7, note: "When the rest of the corps is sent away, his 1,400 men hold off a division in the dark." },
       { turn: 12, x: 16, y: 7, note: 'Seven hours of shooting leave the trees on the hill dead.' },
+    ] },
+    u_ambulance2: { uncertain: true, track: [
+      { turn: 7, x: 15, y: 10, note: "Behind Cemetery Ridge, taking the wounded back to the farms along Rock Creek." },
     ] },
     u_mcdougall: { track: [
       { turn: 7, x: 16, y: 8, note: "Digs in at the south end of Culp's Hill." },
@@ -300,6 +306,9 @@ export const GETTYSBURG_HISTORY: ScenarioHistory = {
       { turn: 7, x: 14, y: 4, note: 'Lies in a shallow valley all day under the Union guns.' },
       { turn: 10, x: 13, y: 4, note: 'Storms East Cemetery Hill at dusk, gets in among the guns, and waits for help that does not come.' },
       { turn: 11, x: 14, y: 4, note: 'Back in the town.' },
+    ] },
+    c_ambulance2: { uncertain: true, track: [
+      { turn: 4, x: 14, y: 1, note: "Follows Ewell's corps in. On July 4 its wagons join a train of wounded said to be 17 miles long." },
     ] },
     c_avery: { track: [
       { turn: 4, x: 17, y: 1, note: 'On the far left.' },

@@ -1,28 +1,29 @@
-// Engineers' work: laying bridges, burning them, and digging earthworks.
+// Engineers' work: laying bridges, burning them, and digging earthworks. And the ambulances', tending the wounded.
 // Each is a turn's work for engineers who have not moved, on a tile next to them
 // (or, for earthworks, the tile they stand on). The changes are kept in
 // state.works, so a saved battle can put them back on the map.
 
 import { crabAlive } from './crab';
 import { recordLoss } from './casualties';
-import { BLAST_DAMAGE, BLAST_EDGE_DAMAGE, BLAST_REACH } from './data';
-import { checkVictory, inBounds, key, manhattan, neighbors, terrainAt, unitAt } from './rules';
+import { AID_LIMIT, AID_STRENGTH, BLAST_DAMAGE, BLAST_EDGE_DAMAGE, BLAST_REACH } from './data';
+import { checkVictory, fights, inBounds, isBoat, key, manhattan, neighbors, terrainAt, unitAt } from './rules';
 import type { GameState, Point, Side, Terrain, Unit, Work } from './types';
 
-export type WorkKind = 'bridge' | 'burn' | 'dig' | 'mine';
+export type WorkKind = 'bridge' | 'burn' | 'dig' | 'mine' | 'tend';
 
 /** Water a bridge can be laid over. */
 const BRIDGEABLE: Terrain[] = ['river', 'water'];
 /** Open ground, trees or a road that earthworks can be dug across. */
 const DIGGABLE: Terrain[] = ['plain', 'woods', 'road'];
 
-export const WORK_LABEL: Record<WorkKind, string> = { bridge: 'Lay bridge', burn: 'Burn bridge', dig: 'Dig in', mine: 'Fire mine' };
+export const WORK_LABEL: Record<WorkKind, string> = { bridge: 'Lay bridge', burn: 'Burn bridge', dig: 'Dig in', mine: 'Fire mine', tend: 'Tend wounded' };
 
 export const WORK_HELP: Record<WorkKind, string> = {
   bridge: 'Lay a pontoon bridge on the creek or deep water next to the engineers. Anyone can cross it from next turn. Wide water takes a bridge a tile at a time.',
   burn: 'Burn the bridge next to the engineers, so no one can cross there. It cannot have anyone on it.',
   dig: 'Dig earthworks here or next door, in fields, woods or across a road: 3 stars of cover, like a sunken road. Friends can be standing there.',
   mine: 'Light the fuse. The enemy on top of the mine is all but wiped out, those beside it are hurt, and all within 3 tiles are stunned: they cannot fire back, or do anything on their next turn. It leaves a deep crater, which is a bad place to stop.',
+  tend: `Bring wounded men of a unit beside the ambulance back to the ranks: up to ${AID_STRENGTH / 10} strength, never more than it started with. It must not have attacked this turn, and it rests until the next. An ambulance can do this ${AID_LIMIT} times in a battle.`,
 };
 
 /** Whether this unit can work this turn from `from`: engineers who have not moved and stay put. */
@@ -30,8 +31,24 @@ export function canWorkFrom(state: GameState, u: Unit, from: Point): boolean {
   return u.type === 'engineer' && !u.moved && !u.acted && from.x === u.x && from.y === u.y && !crabAlive(state);
 }
 
+/** How many more times an ambulance can tend the wounded. */
+export const aidLeft = (u: Unit): number => Math.max(0, AID_LIMIT - (u.tended ?? 0));
+
+/** Strength the wounded of this unit would bring back to it if they were tended now; 0 if it cannot be. */
+export const aidFor = (v: Unit): number => (fights(v) && !isBoat(v) && !v.fired && !v.stunned ? Math.max(0, Math.min(AID_STRENGTH, (v.start ?? 100) - v.hp)) : 0);
+
+/** The units an ambulance could tend from `from`: it can move first, unlike engineers. */
+function patients(state: GameState, u: Unit, from: Point): Point[] {
+  if (u.type !== 'ambulance' || u.acted || !aidLeft(u) || crabAlive(state)) return [];
+  return neighbors(state, from.x, from.y).filter((p) => {
+    const v = unitAt(state, p.x, p.y);
+    return !!v && v.side === u.side && aidFor(v) > 0;
+  });
+}
+
 /** The tiles this unit could do this kind of work on from `from`. */
 export function workTiles(state: GameState, u: Unit, from: Point, kind: WorkKind): Point[] {
+  if (kind === 'tend') return patients(state, u, from);
   if (!canWorkFrom(state, u, from)) return [];
   const around = neighbors(state, from.x, from.y);
   if (kind === 'bridge') {
@@ -76,7 +93,7 @@ function fireMine(state: GameState, u: Unit): Work {
 
 /** Every kind of work the unit could do from `from`, with its tiles. */
 export function workOptions(state: GameState, u: Unit, from: Point): { kind: WorkKind; tiles: Point[] }[] {
-  return (['mine', 'bridge', 'burn', 'dig'] as WorkKind[]).map((kind) => ({ kind, tiles: workTiles(state, u, from, kind) })).filter((o) => o.tiles.length);
+  return (['tend', 'mine', 'bridge', 'burn', 'dig'] as WorkKind[]).map((kind) => ({ kind, tiles: workTiles(state, u, from, kind) })).filter((o) => o.tiles.length);
 }
 
 /** What a burned bridge leaves: deep water if it was laid on it or stands in it, else a creek. */
@@ -92,11 +109,24 @@ export function setTerrain(state: GameState, at: Point, t: Terrain): void {
   state.terrain = state.terrain.map((row, y) => (y === at.y ? row.map((c, x) => (x === at.x ? t : c)) : row));
 }
 
+/** An ambulance sees to a unit's wounded. The ground stays as it is, so this is not kept in state.works. */
+function tend(state: GameState, u: Unit, v: Unit, ground: Terrain): Work {
+  const healed = aidFor(v);
+  v.hp += healed;
+  // it rests for the turn, or a tended unit could go straight back into the fight
+  v.acted = v.moved = true;
+  u.acted = u.moved = true;
+  u.tended = (u.tended ?? 0) + 1;
+  state.log.push(`${u.name} tends ${v.name}: +${healed}`);
+  return { x: v.x, y: v.y, terrain: ground, was: ground, healed };
+}
+
 /** Do the work, if it can be done. Returns the change, or null. */
 export function doWork(state: GameState, u: Unit, kind: WorkKind, at: Point): Work | null {
   if (!inBounds(state, at.x, at.y) || !workTiles(state, u, { x: u.x, y: u.y }, kind).some((p) => p.x === at.x && p.y === at.y)) return null;
   if (kind === 'mine') return fireMine(state, u);
   const was = terrainAt(state, at.x, at.y);
+  if (kind === 'tend') return tend(state, u, unitAt(state, at.x, at.y)!, was);
   const work: Work =
     kind === 'bridge'
       ? { x: at.x, y: at.y, terrain: 'bridge', was, eastWest: at.y === u.y }

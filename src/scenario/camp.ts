@@ -29,6 +29,7 @@ const VISITORS = 'u_visitors';
 const ENGINEERS = 'u_50ny';
 const SIGNAL = 'u_myer';
 const FLOTILLA = 'u_flotilla';
+const AMBULANCE = 'u_ambulance';
 const IRONCLAD = 'u_ironclad';
 const PICKETS = 'c_pickets';
 const GUARD = 'c_guard';
@@ -89,6 +90,7 @@ export const CAMP: Scenario = {
     { id: VISITORS, side: 'union', type: 'civilian', name: 'Visitors from Washington', leader: 'Come to watch the drill', x: 2, y: 12 },
     { id: ENGINEERS, side: 'union', type: 'engineer', name: '50th New York Engineers', leader: 'Col. Charles B. Stuart', x: 4, y: 9 },
     { id: SIGNAL, side: 'union', type: 'signal', name: 'Signal Camp of Instruction', leader: 'Maj. Albert J. Myer', x: 9, y: 4 },
+    { id: AMBULANCE, side: 'union', type: 'ambulance', name: 'Ambulances', leader: 'Surg. Charles S. Tripler', x: 8, y: 8 },
     { id: FLOTILLA, side: 'union', type: 'gunboat', name: 'Potomac Flotilla', leader: 'Cmdr. Thomas Craven', x: 21, y: 14 },
     { id: IRONCLAD, side: 'union', type: 'ironclad', name: 'Barge Marked "Ironclad"', leader: 'On loan from next year', x: 21, y: 11 },
     { id: GUARD, side: 'confederate', type: 'infantry', name: 'Opposing Force: Village Guard', leader: 'Playing the enemy for the day', x: 12, y: 7, hp: 40 },
@@ -335,6 +337,16 @@ export const CAMP: Scenario = {
         ],
         hint: 'Click the 50th New York Engineers, then click them again to stay put. Choose Burn bridge, then click the gold bridge.',
         task: { unit: ENGINEERS, to: { x: 4, y: 9 }, work: 'burn', at: { x: 5, y: 9 } },
+      },
+      {
+        title: 'Ambulances: tend the wounded',
+        lines: [
+          { speaker: 'hancock', text: 'The 5th Wisconsin has had a hard fight, and the umpires have ruled a good many of them out.' },
+          { speaker: 'narrator', text: 'An ambulance can move, then tend the wounded of a unit beside it, which gets back 1 strength. It can do it 4 times in a battle, and no unit gets back more than it started with.' },
+          { speaker: 'narrator', text: 'The unit must not have attacked this turn, and it rests until the next. Ambulances cannot fight, and are easily taken, so keep them behind the line.' },
+        ],
+        hint: 'Move the Ambulances to the gold tile, beside the 5th Wisconsin. Then choose Tend wounded.',
+        task: { unit: AMBULANCE, to: { x: 11, y: 8 }, work: 'tend', at: { x: 12, y: 8 } },
       },
       {
         title: 'Infantry: start a capture',

@@ -104,6 +104,7 @@ export const GETTYSBURG: Scenario = {
         { id: 'u_ames', side: 'union', type: 'infantry', name: '2nd Brigade (Ames)', leader: 'Brig. Gen. Adelbert Ames', x: 12, y: 6, hp: 80, order: { kind: 'defend', x: 13, y: 6, radius: 2 } },
         { id: 'u_smith', side: 'union', type: 'infantry', name: '2nd Brigade (Smith)', leader: 'Col. Orland Smith', x: 13, y: 7, order: { kind: 'defend', x: 12, y: 7, radius: 1 } },
         { id: 'u_osborn', side: 'union', type: 'artillery', name: 'Cemetery Hill Guns', leader: 'Maj. Thomas Osborn', x: 14, y: 8, order: { kind: 'defend', x: 13, y: 6, radius: 1 } },
+        { id: 'u_ambulance1', side: 'union', type: 'ambulance', name: "First Corps Ambulances", leader: 'Surg. J. Theodore Heard', x: 13, y: 14, order: { kind: 'hold', radius: 2 } },
       ],
     },
     {
@@ -127,6 +128,7 @@ export const GETTYSBURG: Scenario = {
         { id: 'u_day', side: 'union', type: 'infantry', name: 'U.S. Regulars (Day)', leader: 'Col. Hannibal Day', x: 16, y: 11, order: { kind: 'defend', x: 12, y: 11, radius: 2 } },
         { id: 'u_greene', side: 'union', type: 'infantry', name: '3rd Brigade (Greene)', leader: 'Brig. Gen. George Greene', x: 15, y: 7, hp: 80, order: { kind: 'defend', x: 16, y: 7, radius: 1 } },
         { id: 'u_mcdougall', side: 'union', type: 'infantry', name: '1st Brigade (McDougall)', leader: 'Col. Archibald McDougall', x: 16, y: 9, order: { kind: 'defend', x: 16, y: 8, radius: 1 } },
+        { id: 'u_ambulance2', side: 'union', type: 'ambulance', name: "Second Corps Ambulances", leader: 'Capt. Thomas Livermore', x: 14, y: 14, order: { kind: 'hold', radius: 2 } },
       ],
     },
     {
@@ -153,6 +155,7 @@ export const GETTYSBURG: Scenario = {
         { id: 'c_gordon', side: 'confederate', type: 'infantry', name: "Gordon's Georgians", leader: 'Brig. Gen. John B. Gordon', x: 15, y: 0, hp: 94 },
         { id: 'c_hays', side: 'confederate', type: 'infantry', name: 'Louisiana Tigers (Hays)', leader: 'Brig. Gen. Harry Hays', x: 16, y: 0, hp: 85 },
         { id: 'c_avery', side: 'confederate', type: 'infantry', name: "Hoke's Brigade (Avery)", leader: 'Col. Isaac Avery', x: 17, y: 0, hp: 85 },
+        { id: 'c_ambulance2', side: 'confederate', type: 'ambulance', name: "Ewell's Infirmary Corps", leader: 'Surg. Hunter McGuire', x: 14, y: 0, order: { kind: 'hold', radius: 2 } },
       ],
     },
     {

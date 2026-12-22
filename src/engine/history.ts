@@ -35,7 +35,10 @@ export function nextHistoricalAction(state: GameState): UnitAction | null {
   if (sapper) return { unitId: sapper.id, to: { x: sapper.x, y: sapper.y }, then: 'work', work: 'mine', at: { x: sapper.x, y: sapper.y } };
   const takes = (u: Unit) => historicalStep(state, u)?.takes === true;
   let best: { unit: Unit; to: Point; left: number } | null = null;
-  for (const unit of activeUnits(state)) {
+  // ambulances last, so that those they tend have already done what they did
+  const active = activeUnits(state);
+  const soldiers = active.filter((u) => u.type !== 'ambulance');
+  for (const unit of soldiers.length ? soldiers : active) {
     const step = historicalStep(state, unit) ?? unit;
     const field = distanceField(state, unit.type, [{ x: step.x, y: step.y }]);
     const leftFrom = (p: Point) => field.get(key(p.x, p.y)) ?? 99;
@@ -48,6 +51,8 @@ export function nextHistoricalAction(state: GameState): UnitAction | null {
   const { unit, to } = best;
   const moved = { ...unit, x: to.x, y: to.y, moved: unit.moved || to.x !== unit.x || to.y !== unit.y };
   if (takes(unit) && canCapture(state, moved)) return { unitId: unit.id, to, then: 'capture', outright: true };
+  const [wounded] = workTiles(state, unit, to, 'tend');
+  if (wounded) return { unitId: unit.id, to, then: 'work', work: 'tend', at: wounded };
   const sinks = historicalStep(state, unit)?.sinks;
   if (sinks && targetsFrom(state, moved, to).some((t) => t.id === sinks)) return { unitId: unit.id, to, then: 'attack', targetId: sinks, outright: true };
   // Fire on whoever is in reach, but not at a loss, and only wipe out units that were really lost.

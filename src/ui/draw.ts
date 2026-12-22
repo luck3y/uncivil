@@ -193,6 +193,10 @@ function drawCounter(g: Phaser.GameObjects.Graphics, u: Unit) {
     g.lineBetween(fx + 6, fy + 13, fx + fw - 6, fy + 13);
     g.fillStyle(0x1a1a1a, 1).fillCircle(fx + fw / 2, fy + 5, 2.5);
     if (u.type === 'ironclad') g.fillRect(fx + 7, fy + 10, fw - 14, 2);
+  } else if (u.type === 'ambulance') {
+    // the medical mark: an upright cross from edge to edge
+    g.lineBetween(fx, fy + fh / 2, fx + fw, fy + fh / 2);
+    g.lineBetween(fx + fw / 2, fy, fx + fw / 2, fy + fh);
   } else if (u.type === 'signal') {
     // the signal mark: a flash of lightning across the box
     g.lineBetween(fx + 2, fy + 10, fx + 9, fy + 4);

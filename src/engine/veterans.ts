@@ -19,7 +19,7 @@ const GENERIC = /^\d+(st|nd|rd|th) (Brigade|Division|Corps|Demi-Brigade)$/;
  * can't be a veteran.
  */
 export function lineageOf(u: { side: Side; name: string; type: UnitType }): string | null {
-  if (u.type === 'civilian' || u.type === 'wagon') return null;
+  if (u.type === 'civilian' || u.type === 'wagon' || u.type === 'ambulance') return null;
   const name = u.name.replace(/\s*\([^)]*\)\s*$/, '').trim();
   return GENERIC.test(name) ? null : `${u.side}:${name}`;
 }

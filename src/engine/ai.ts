@@ -28,7 +28,7 @@ import {
   isBoat,
 } from './rules';
 import type { AIOrder, GameState, Point, Side, Terrain, Unit, UnitType } from './types';
-import { mineReady, workTiles } from './works';
+import { aidFor, aidLeft, mineReady, workTiles } from './works';
 
 // --- distance fields --------------------------------------------------------
 
@@ -335,8 +335,37 @@ function signalPost(state: GameState, u: Unit): Point | null {
   return best?.p ?? null;
 }
 
+// --- ambulances -----------------------------------------------------------------
+
+/**
+ * An ambulance keeps close behind the fighting: it tends the unit most in need that it can reach and that did not
+ * attack this turn, weighed against the danger of going there. Otherwise it makes for wounded units, and with its
+ * supplies used up it goes back to where it started.
+ */
+function planAmbulance(state: GameState, u: Unit): UnitAction {
+  const enemies = enemiesOf(state, u.side).filter(fights);
+  const closest = (p: Point) => enemies.reduce((m, e) => Math.min(m, manhattan(e, p)), 99);
+  const danger = (p: Point) => 1.6 * threatAt(state, u, p) * (1 - TERRAIN[terrainAt(state, p.x, p.y)].defense / 5) + (closest(p) <= 1 ? 6 : 0);
+  const hurt = aidLeft(u) ? state.units.filter((v) => v.side === u.side && fights(v) && !isBoat(v) && (v.start ?? 100) - v.hp >= 10) : [];
+  const field = distanceField(state, u.type, hurt.length ? hurt.map((v) => ({ x: v.x, y: v.y })) : [u.home]);
+  let best: Candidate = { action: { unitId: u.id, to: { x: u.x, y: u.y }, then: 'wait' }, score: -Infinity };
+  for (const node of reachableTiles(state, u).values()) {
+    const to = { x: node.x, y: node.y };
+    const pos = -danger(to) - (field.get(key(to.x, to.y)) ?? 99) * 0.5 - (objectiveAt(state, to.x, to.y) ? 5 : 0);
+    if (pos > best.score) best = { action: { unitId: u.id, to, then: 'wait' }, score: pos };
+    for (const at of workTiles(state, u, to, 'tend')) {
+      const v = state.units.find((w) => w.x === at.x && w.y === at.y)!;
+      // a unit near breaking point gains the most from a few more men
+      const score = pos + (aidFor(v) / 10) * (4 + (100 - v.hp) / 50) * (UNIT_STATS[v.type].value / 10);
+      if (score > best.score) best = { action: { unitId: u.id, to, then: 'work', work: 'tend', at }, score };
+    }
+  }
+  return best.action;
+}
+
 export function planUnit(state: GameState, u: Unit): UnitAction {
   if (crabAlive(state)) return planVsCrab(state, u);
+  if (u.type === 'ambulance') return planAmbulance(state, u);
   const order = effectiveOrder(state, u);
   const mortar = isMortar(state, u) ? attackRange(state, u, u) : null;
   const stats = state.scenario.unarmed?.includes(u.id) ? { ...UNIT_STATS[u.type], maxRange: 1 } : mortar ? { ...UNIT_STATS[u.type], minRange: mortar.min, maxRange: mortar.max } : UNIT_STATS[u.type];
@@ -497,10 +526,12 @@ export function nextAIAction(state: GameState): UnitAction | null {
   const crabs = crabAlive(state);
   const nearestEnemy = (u: Unit) => (crabs ? nearestCrab(state, u) : enemies.reduce((m, e) => Math.min(m, manhattan(u, e)), 99));
   // Guns fire first (before friends block lines or targets move), then units
-  // nearest the fight, so the front line acts before the reserves.
+  // nearest the fight, so the front line acts before the reserves. Ambulances go last: by then it is known who has
+  // not attacked, and tending them costs nothing.
   mine.sort((a, b) => {
-    const ga = UNIT_STATS[a.type].indirect ? 0 : 1;
-    const gb = UNIT_STATS[b.type].indirect ? 0 : 1;
+    const rank = (u: Unit) => (u.type === 'ambulance' ? 2 : UNIT_STATS[u.type].indirect ? 0 : 1);
+    const ga = rank(a);
+    const gb = rank(b);
     if (ga !== gb) return ga - gb;
     return nearestEnemy(a) - nearestEnemy(b);
   });

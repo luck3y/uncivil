@@ -95,6 +95,9 @@ export const FREDERICKSBURG_HISTORY: ScenarioHistory = {
       { turn: 9, x: 11, y: 4, note: 'Gallops out to within 150 yards of the wall. "I would rather lose my guns than lose my men," says Couch.' },
       { turn: 12, x: 12, y: 3, note: 'Comes back with a third of its gunners.' },
     ] },
+    u_ambulance2: { uncertain: true, track: [
+      { turn: 1, x: 17, y: 4, note: "Parked at the bridges. The wounded are carried out of the town at night, when the Confederate guns cannot see." },
+    ] },
     u_hunt: { track: [
       { turn: 1, x: 17, y: 3, note: '147 guns stand on the high ground across the river. In the fog they cannot see what to hit.' },
     ] },
@@ -191,6 +194,9 @@ export const FREDERICKSBURG_HISTORY: ScenarioHistory = {
     u_phelps: { track: [
       { turn: 1, x: 16, y: 12, note: 'Faces south with Doubleday.' },
       { turn: 3, x: 15, y: 14, note: 'Guards the Richmond Road.' },
+    ] },
+    u_ambulance1: { uncertain: true, track: [
+      { turn: 1, x: 17, y: 12, note: "Near the river, with a road behind it for the wagons to go to the hospitals on the far bank." },
     ] },
     u_wainwright: { track: [
       { turn: 1, x: 14, y: 12, note: 'Duels with Prospect Hill for hours.' },
@@ -333,6 +339,9 @@ export const FREDERICKSBURG_HISTORY: ScenarioHistory = {
       { turn: 1, x: 5, y: 11, note: 'In the third line.' },
       { turn: 8, x: 7, y: 11, note: 'Closes the gap.' },
       { turn: 9, x: 9, y: 11, note: 'Back to the edge of the woods.' },
+    ] },
+    c_ambulance2: { uncertain: true, track: [
+      { turn: 1, x: 5, y: 11, note: "Behind Prospect Hill. Two or three men of each company carry the wounded back through the woods." },
     ] },
     c_paxton: { uncertain: true, track: [
       { turn: 1, x: 5, y: 10, note: 'The Stonewall Brigade is in reserve.' },

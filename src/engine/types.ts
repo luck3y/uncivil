@@ -11,7 +11,7 @@ export type Side = 'union' | 'confederate';
 export const otherSide = (s: Side): Side => (s === 'union' ? 'confederate' : 'union');
 
 /** Every kind of unit. A new one also goes on the Units screen, with its notes in ui/unitNotes.ts, even if it cannot fight. */
-export type UnitType = 'infantry' | 'cavalry' | 'artillery' | 'horse' | 'sharpshooter' | 'civilian' | 'wagon' | 'engineer' | 'signal' | 'ironclad' | 'gunboat';
+export type UnitType = 'infantry' | 'cavalry' | 'artillery' | 'horse' | 'sharpshooter' | 'civilian' | 'wagon' | 'engineer' | 'signal' | 'ambulance' | 'ironclad' | 'gunboat';
 
 export type Terrain =
   | 'plain'
@@ -71,6 +71,12 @@ export interface Unit {
   march?: Point;
   /** Places a marching unit goes by way of first, in order. It stops at one only to capture it. */
   via?: Point[];
+  /** Its strength when the battle began for it: an ambulance can bring it back to this, and no further. Missing in old saves. */
+  start?: number;
+  /** It has attacked on this turn of its side's, so its wounded cannot be tended until the next. */
+  fired?: boolean;
+  /** An ambulance: how many times it has tended the wounded so far. */
+  tended?: number;
   /** Dazed by a mine: it cannot fire back, nor do anything on its side's next turn. */
   stunned?: boolean;
   /** Ticks it has left on fire, from a crab's fire breath: one each time another unit moves or acts. */
@@ -310,7 +316,7 @@ export interface TutorialStep {
   /**
    * End the turn; click the enemy unit `look` to see how far it can go; or have `unit` go to `to` and then attack
    * `target`, capture, or wait. With `march`, the player clicks that far tile instead and gives marching orders.
-   * With `work`, an engineer does that work on the tile `at`.
+   * With `work`, an engineer or an ambulance does that work on the tile `at`.
    */
   task: { endTurn: true } | { look: string } | { unit: string; to: Point; target?: string; capture?: boolean; march?: Point; work?: WorkKind; at?: Point };
 }
@@ -386,6 +392,8 @@ export interface Work {
   was: Terrain;
   /** Units caught when a mine went up, with what each lost. */
   blast?: { id: string; x: number; y: number; damage: number; destroyed: boolean }[];
+  /** Strength an ambulance brought back to the unit here. The ground itself is not changed. */
+  healed?: number;
   /** A laid bridge that runs east to west, as the engineers who laid it faced. */
   eastWest?: boolean;
 }
