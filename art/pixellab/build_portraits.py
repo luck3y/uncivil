@@ -165,6 +165,9 @@ for y in range(46, CELL):
             new = None if edge else 0x6B1F24  # the strap and its outline, but not the outline of the man
         if new:
             fourteenth.putpixel((x, 2 * CELL + y), (new >> 16, new >> 8 & 255, new & 255, a))
+# Chekov came with the curls of the 2009 films. He was made again with the hair of the 1960s, 16 times: the twelfth is talking
+chekov = Image.open(HERE / 'portrait-chekov-sheet.png').convert('RGBA').crop((3 * CELL, 2 * CELL, 4 * CELL, 3 * CELL))
+fourteenth.paste(chekov, (2 * CELL, 3 * CELL))
 save(fourteenth, 14)
 
 # Memphis's four came at 128x128: frame each like the others, 98x126, with its head in the middle

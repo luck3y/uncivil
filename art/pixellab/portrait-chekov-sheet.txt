@@ -1,0 +1,6 @@
+Portrait: Pavel Chekov
+======================
+
+Made with PixelLab by Ken: 16 versions of him as he was in the series of the 1960s, 64x64 pixels each, in a Union navy coat.
+The game uses the twelfth, at the right of the third row, in place of the one on portraits-14-sheet.png.
+A tribute to Star Trek; the character is not the game's.

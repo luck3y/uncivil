@@ -23,3 +23,4 @@ Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transpare
   4,4  Leonard "Bones" McCoy (id: mccoy)
 
 Khan came in Union navy; build_portraits.py gives him a dark red coat without shoulder straps.
+Chekov came with curly hair, as in the 2009 films; build_portraits.py puts in the twelfth of portrait-chekov-sheet.png, as he was in the 1960s.
