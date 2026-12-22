@@ -2,7 +2,10 @@
 
 const midiHz = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
 
-export type Instrument = 'fiddle' | 'flute' | 'cello' | 'guitar';
+export type Instrument = 'fiddle' | 'flute' | 'fife' | 'cello' | 'guitar';
+export type Drum = 'snare' | 'bass';
+
+const DRUMS: Record<Drum, string[]> = { snare: ['snare-hit', 'snare-b', 'snare-c'], bass: ['bass-hit'] };
 
 /**
  * One recorded note: its measured pitch as a MIDI number (the generator does not always play the note in the file's name), and where
@@ -35,6 +38,12 @@ const NOTES: Record<Instrument, Sample[]> = {
     { file: 'flute-D5', midi: 74.05, from: 0.02, to: 2.7 },
     { file: 'flute-G4', midi: 79, from: 0.1, to: 2.8 },
   ],
+  fife: [
+    { file: 'fife-D5', midi: 74.02, from: 0.05, to: 2.7 },
+    { file: 'fife-G5', midi: 79.09, from: 0.05, to: 2.8 },
+    { file: 'fife-C6', midi: 84.06, from: 0.1, to: 2.8 },
+    { file: 'fife-A5', midi: 93.07, from: 0.05, to: 2.8 },
+  ],
   cello: [
     { file: 'cello-D3', midi: 49.78, from: 0.4, to: 2.2 },
     { file: 'cello-G2', midi: 54.88, from: 0.4, to: 1.8 },
@@ -48,6 +57,7 @@ const NOTES: Record<Instrument, Sample[]> = {
 
 export class Players {
   private notes = new Map<Instrument, Loaded[]>();
+  private drums = new Map<Drum, { buffer: AudioBuffer; level: number }[]>();
   private bus: AudioNode;
 
   constructor(
@@ -79,6 +89,7 @@ export class Players {
   async load(): Promise<boolean> {
     try {
       await Promise.all((Object.keys(NOTES) as Instrument[]).flatMap((who) => NOTES[who].map((s) => this.add(who, s))));
+      await Promise.all((Object.keys(DRUMS) as Drum[]).flatMap((which) => DRUMS[which].map((file) => this.addDrum(which, file))));
       return true;
     } catch {
       return false;
@@ -86,13 +97,45 @@ export class Players {
   }
 
   private async add(who: Instrument, s: Sample) {
-    const buffer = await this.ctx.decodeAudioData(await (await fetch(FILES[`../assets/notes/${s.file}.mp3`])).arrayBuffer());
+    const buffer = await this.fetch(s.file);
     const d = buffer.getChannelData(0);
     const a = Math.floor(s.from * buffer.sampleRate);
     const b = Math.min(d.length, Math.floor((who === 'guitar' ? s.from + 0.5 : s.to) * buffer.sampleRate));
     let sum = 0;
     for (let i = a; i < b; i++) sum += d[i] * d[i];
     this.notes.set(who, [...(this.notes.get(who) ?? []), { ...s, buffer, level: 0.2 / Math.sqrt(sum / (b - a)) }]);
+  }
+
+  private async fetch(file: string): Promise<AudioBuffer> {
+    return this.ctx.decodeAudioData(await (await fetch(FILES[`../assets/notes/${file}.mp3`])).arrayBuffer());
+  }
+
+  private async addDrum(which: Drum, file: string) {
+    const buffer = await this.fetch(file);
+    const d = buffer.getChannelData(0);
+    const n = Math.floor(buffer.sampleRate * 0.06); // a stroke is as loud as its start
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += d[i] * d[i];
+    this.drums.set(which, [...(this.drums.get(which) ?? []), { buffer, level: 0.2 / Math.sqrt(sum / n) }]);
+  }
+
+  /** One stroke, 0 to 1 hard. Soft strokes are duller too, and no two are quite alike. */
+  strike(which: Drum, at: number, hard: number, pan = 0) {
+    const all = this.drums.get(which);
+    if (!all) return;
+    const s = all[Math.floor(Math.random() * all.length)];
+    const src = this.ctx.createBufferSource();
+    src.buffer = s.buffer;
+    src.playbackRate.value = (which === 'snare' ? 0.92 : 0.85) + Math.random() * 0.05;
+    const tone = this.ctx.createBiquadFilter();
+    tone.type = 'lowpass';
+    tone.frequency.value = which === 'snare' ? 2200 + 7000 * hard : 900;
+    const g = this.ctx.createGain();
+    g.gain.value = hard * s.level;
+    const p = this.ctx.createStereoPanner();
+    p.pan.value = pan;
+    src.connect(tone).connect(g).connect(p).connect(this.bus);
+    src.start(at);
   }
 
   private nearest(who: Instrument, midi: number): Loaded | null {
@@ -127,19 +170,19 @@ export class Players {
     }
     const { src, g } = this.voice(s, midi, pan);
     const v = vol * s.level;
-    const attack = Math.min(who === 'flute' ? 0.05 : who === 'cello' ? 0.14 : 0.07, dur * 0.4);
+    const attack = Math.min(who === 'fife' ? 0.02 : who === 'flute' ? 0.05 : who === 'cello' ? 0.14 : 0.07, dur * 0.4);
     g.gain.setValueAtTime(0, at);
     g.gain.linearRampToValueAtTime(v * 0.85, at + attack);
     g.gain.linearRampToValueAtTime(v, at + Math.max(attack + 0.01, dur * 0.45));
     g.gain.linearRampToValueAtTime(v * 0.75, at + dur);
-    g.gain.linearRampToValueAtTime(0, at + dur + 0.12);
+    g.gain.linearRampToValueAtTime(0, at + dur + (who === 'fife' ? 0.05 : 0.12));
     if (dur > 0.45 && who !== 'cello') {
       // vibrato, once the note has settled
       const lfo = this.ctx.createOscillator();
       lfo.frequency.value = 5 + Math.random() * 0.6;
       const depth = this.ctx.createGain();
       depth.gain.setValueAtTime(0, at + 0.2);
-      depth.gain.linearRampToValueAtTime(who === 'fiddle' ? 13 : 8, at + dur);
+      depth.gain.linearRampToValueAtTime(who === 'fiddle' ? 13 : who === 'flute' ? 8 : 5, at + dur);
       lfo.connect(depth).connect(src.detune);
       lfo.start(at);
       lfo.stop(at + dur + 0.13);

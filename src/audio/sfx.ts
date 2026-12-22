@@ -199,11 +199,11 @@ export class SfxSynth {
   }
 
   /** A clap, and then a long roll going away over the hills. */
-  /** A gun miles away, for the menus: soft, dull, and somewhere to the left or right. Silent without its clip. */
-  farCannon(at: number, vol: number) {
+  /** A gun or a volley miles away, for the menus: soft, dull, and somewhere to the left or right. Silent without its clip. */
+  farAway(what: 'cannon' | 'volley', at: number, vol: number) {
     const dull = this.ctx.createBiquadFilter();
     dull.type = 'lowpass';
-    dull.frequency.value = 500;
+    dull.frequency.value = what === 'cannon' ? 500 : 1100;
     const pan = this.ctx.createStereoPanner();
     pan.pan.value = Math.random() * 1.4 - 0.7;
     dull.connect(pan).connect(this.out);
@@ -218,7 +218,7 @@ export class SfxSynth {
       g.gain.value = level;
       dull.connect(hill).connect(far).connect(g).connect(this.out);
     }
-    this.clips?.play('cannon-far', at, vol, dull);
+    this.clips?.play(`${what}-far`, at, vol, dull);
   }
 
   thunder(at: number) {

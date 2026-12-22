@@ -9,7 +9,7 @@ fight **Fort Sumter** (April 1861), **First Bull Run** (July 1861), **Wilson's C
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
-period accounts. The marches are synthesized live, and the menu tune is played on sampled instruments. The sounds of battle are recorded clips made with [ElevenLabs](https://elevenlabs.io), and the other sounds are synthesized. Officers without a PixelLab portrait get one drawn in code, and so does everything else if its picture fails to load. The newspapers use period pictures from Wikimedia Commons. The **Gallery** shows everyone with a portrait, with a quote or a short story; most come from Wikipedia, and doubtful ones say so.
+period accounts. The music is played on sampled instruments. The sounds of battle are recorded clips made with [ElevenLabs](https://elevenlabs.io), and the other sounds are synthesized. Officers without a PixelLab portrait get one drawn in code, and so does everything else if its picture fails to load. The newspapers use period pictures from Wikimedia Commons. The **Gallery** shows everyone with a portrait, with a quote or a short story; most come from Wikipedia, and doubtful ones say so.
 
 The map tiles, the soldiers, the portraits, the story scenes, the medals and the campaign map were generated with [PixelLab](https://www.pixellab.ai/). Details: [tiles](src/assets/tiles/CREDITS.md), [soldiers](src/assets/units/CREDITS.md), [portraits](src/assets/portraits/CREDITS.md), [battle effects](src/assets/effects/CREDITS.md), [story scenes](src/assets/scenes/CREDITS.md), [medals](src/assets/medals/CREDITS.md), [campaign map](src/assets/campaign/CREDITS.md). The pixel lettering is the free font VT323; see [fonts](src/assets/fonts/CREDITS.md).
 
@@ -559,11 +559,12 @@ Nobody won the real battle, so here either side can win by taking a place.
 
 The menu tune is played on sampled instruments: a wooden flute opens it over a guitar, a fiddle
 takes it over with a cello underneath, and flute and fiddle finish it together. The game plays it
-note by note (`src/audio/parlor.ts`) from twelve single notes made with [ElevenLabs](https://elevenlabs.io)
-(`src/assets/notes`). If they can't be loaded, the synthesized band plays it instead.
+note by note (`src/audio/parlor.ts`) from single notes made with [ElevenLabs](https://elevenlabs.io)
+(`src/assets/notes`).
 
-The marches are synthesized live with the Web Audio API. Each opens with a lone fife. After two or
-three bars a string section takes the same melody over and opens it out, with distant drums. The chords are worked out from the melody
+The marches (`src/audio/fieldMusic.ts`) are played the same way. The drums give two bars, a fife
+plays the tune over them, and a fiddle and a cello join in the second time round. If the notes can't
+be loaded, a synthesized band plays instead. The chords are worked out from the melody
 (`src/audio/arrange.ts`). Turn it on or off with the **Music** tick box in the Options window, or the **M** key. The setting is
 remembered in your browser. Browsers only start audio after a click or key press.
 
@@ -599,7 +600,7 @@ in the Options window, or the **S** key, separately from the music. The setting 
 | Selecting units, pressing buttons, ending the turn | A soft beep |
 | Turns, reinforcements, victory, defeat | Bugle calls and drums |
 
-On the menus a cannon fires far away now and then (`src/audio/farGuns.ts`). The sounds are in `src/audio/sfx.ts`, and the clips in `src/assets/sounds` are played by `src/audio/clips.ts`. `npx tsx scripts/make-sounds.ts` lists them, and `--make` makes any that are missing. Making them needs an `ELEVENLABS_API_KEY` in `.env` and uses ElevenLabs credits. Playing the game needs neither.
+On the menus a cannon fires far away now and then, and very occasionally a volley of muskets (`src/audio/farGuns.ts`). The sounds are in `src/audio/sfx.ts`, and the clips in `src/assets/sounds` are played by `src/audio/clips.ts`. `npx tsx scripts/make-sounds.ts` lists them, and `--make` makes any that are missing. Making them needs an `ELEVENLABS_API_KEY` in `.env` and uses ElevenLabs credits. Playing the game needs neither.
 
 ## Project layout
 

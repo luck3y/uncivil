@@ -1,11 +1,11 @@
-// Background music. The menu tune is played on sampled instruments (parlor.ts,
-// players.ts). The marches are synthesized live: a lone fife opens each one, then
-// a string section takes it over. See arrange.ts for who plays what, and band.ts
-// for the instruments.
+// Background music, played note by note on sampled instruments (players.ts): the
+// menu tune in parlor.ts, the marches in fieldMusic.ts. If the notes can't be
+// loaded, a synthesized band plays instead (arrange.ts and band.ts).
 
 import { arrange, type Performance } from './arrange';
 import { Band } from './band';
 import { crabPerformance, CRAB_TUNE } from './crabTune';
+import { fieldMusic } from './fieldMusic';
 import { loudness } from '../ui/settings';
 import { parlor } from './parlor';
 import { Players } from './players';
@@ -18,9 +18,10 @@ const LOOKAHEAD = 0.6; // seconds of audio scheduled ahead
 const TICK_MS = 120;
 const GAP = 2.5; // seconds of quiet between tunes
 const STORAGE_KEY = 'uncivil.music';
-/** Brings the sampled players down to the loudness of the synthesized band. */
+/** These bring the sampled players to the loudness of the synthesized band. */
 const PARLOR_LEVEL = 0.55;
-/** Seconds to wait for the sampled notes before the synthesized band starts the menu tune instead. */
+const FIELD_LEVEL = 0.88;
+/** Seconds to wait for the sampled notes before the synthesized band plays instead. */
 const PATIENCE = 4;
 
 class MusicPlayer {
@@ -28,7 +29,7 @@ class MusicPlayer {
   private master: GainNode | null = null;
   private band: Band | null = null;
   /** The sampled players have a room of their own, so they skip the echo of the synthesized band. */
-  private parlorOut: GainNode | null = null;
+  private sampledOut: GainNode | null = null;
   private players: Players | null = null;
   private waitUntil = 0;
   private timer: number | null = null;
@@ -99,10 +100,10 @@ class MusicPlayer {
       delay.connect(fb).connect(delay);
       delay.connect(wet).connect(this.ctx.destination);
       this.band = new Band(this.ctx, this.master);
-      this.parlorOut = this.ctx.createGain();
-      this.parlorOut.gain.value = this.level() * PARLOR_LEVEL;
-      this.parlorOut.connect(this.ctx.destination);
-      const players = new Players(this.ctx, this.parlorOut);
+      this.sampledOut = this.ctx.createGain();
+      this.sampledOut.gain.value = this.level() * this.sampledLevel();
+      this.sampledOut.connect(this.ctx.destination);
+      const players = new Players(this.ctx, this.sampledOut);
       this.waitUntil = performance.now() + PATIENCE * 1000;
       void players.load().then((ok) => {
         if (ok) this.players = players;
@@ -136,13 +137,17 @@ class MusicPlayer {
     return this.enabled && !this.quiet ? this.volume * loudness('music') : 0;
   }
 
+  private sampledLevel() {
+    return this.playlist === 'battle' ? FIELD_LEVEL : PARLOR_LEVEL;
+  }
+
   /** Glide to the current volume setting. */
   applyVolume(glide = 0.03) {
     if (!this.ctx || !this.master) return;
     this.master.gain.cancelScheduledValues(this.ctx.currentTime);
     this.master.gain.setTargetAtTime(this.level(), this.ctx.currentTime, glide);
-    this.parlorOut?.gain.cancelScheduledValues(this.ctx.currentTime);
-    this.parlorOut?.gain.setTargetAtTime(this.level() * PARLOR_LEVEL, this.ctx.currentTime, glide);
+    this.sampledOut?.gain.cancelScheduledValues(this.ctx.currentTime);
+    this.sampledOut?.gain.setTargetAtTime(this.level() * this.sampledLevel(), this.ctx.currentTime, glide);
   }
 
   toggle() {
@@ -186,21 +191,22 @@ class MusicPlayer {
       this.order = shuffle([...MARCHES]);
       this.orderIndex = 0;
     }
-    this.tune = def === CRAB_TUNE ? crabPerformance() : def === TITLE_TUNE && this.players ? this.inParlor(def, this.players) : arrange(def);
+    this.tune = def === CRAB_TUNE ? crabPerformance() : this.players ? this.sampled(def, this.players) : arrange(def);
+    this.applyVolume();
     this.tuneStart = this.ctx!.currentTime + 0.3;
     this.cueIdx = 0;
     this.emit();
   }
 
-  private inParlor(def: TuneDef, players: Players): Performance {
-    const { cues, length } = parlor(def);
+  private sampled(def: TuneDef, players: Players): Performance {
+    const { cues, length } = def === TITLE_TUNE ? parlor(def) : fieldMusic(def);
     return { def, cues: cues.map((c) => ({ at: c.at, play: (_, at) => c.play(players, at) })), length, opensAt: 0 };
   }
 
   private tick() {
     const ctx = this.ctx;
     if (!ctx || !this.playlist) return;
-    if (!this.tune && this.playlist === 'title' && performance.now() < this.waitUntil) return; // the notes are on their way
+    if (!this.tune && this.playlist !== 'crab' && performance.now() < this.waitUntil) return; // the notes are on their way
     if (!this.tune) this.nextTune();
     const tune = this.tune!;
     const horizon = ctx.currentTime + LOOKAHEAD;
