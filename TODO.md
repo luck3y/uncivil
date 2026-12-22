@@ -31,11 +31,6 @@ they come up.
 - [ ] Mark the battle just fought, or draw the armies' route from battle to battle, so the map tells the story of the campaign so far.
 - [ ] A new map picture needs its `LANDMARKS` found again in `src/ui/warMap.ts` (latitude and longitude against picture pixels). A small dev page that plots the battles over the picture would make that quicker.
 
-## Marching orders
-
-- [ ] **Waypoints:** a route through chosen tiles, not just the cheapest way.
-- [ ] Let marching units stop on an objective they pass, or capture it when they arrive.
-
 ## Eval bar
 
 - [ ] It reads close objective races near a coin toss (Shiloh, Gaines' Mill, Antietam): their computer-vs-computer games look alike on the board whoever wins. A measure of who wins the race for the objectives was tried and read worse (see the commit "Eval fit reports how well the bar reads each battle"). Something that looks ahead a turn or two may do better.

@@ -67,6 +67,8 @@ export interface Unit {
   haltedAt?: Point;
   /** A player's marching orders: where the unit marches on to by itself at the end of its side's turns (march.ts). */
   march?: Point;
+  /** Places a marching unit goes by way of first, in order. It stops at one only to capture it. */
+  via?: Point[];
   /** Ticks it has left on fire, from a crab's fire breath: one each time another unit moves or acts. */
   burning?: number;
 }
