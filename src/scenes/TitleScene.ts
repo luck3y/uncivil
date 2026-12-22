@@ -17,6 +17,7 @@ import { loadMoments } from '../ui/storyScene';
 import { loadMapTiles } from '../ui/mapart';
 import { drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
 import { loadInterface, makeButton } from '../ui/widgets';
+import { fullscreenButton, pressFullscreen, watchFullscreen } from '../ui/fullscreen';
 import { getNewVersion, updateReady, watchUpdates } from '../ui/update';
 import { openBugReport, VERSION_LABEL } from '../ui/bugReport';
 import { resumeBattle, startBattle, waitingBattle } from './resume';
@@ -57,8 +58,10 @@ export class TitleScene extends Phaser.Scene {
     // Get crabby turned on here: the crab shows itself and growls a warning
     const stopCrabby = watchCrabby(() => crabCameo(this));
     const stopUpdates = watchUpdates(() => this.menu === 'main' && this.showMenu('main'));
+    const stopFullscreen = watchFullscreen(() => this.menu === 'main' && this.showMenu('main'));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       stopUpdates();
+      stopFullscreen();
       sfx.hush(); // stop a sample voice from the options
       stopCrabby();
     });
@@ -78,6 +81,13 @@ export class TitleScene extends Phaser.Scene {
   private options: ReturnType<typeof addAudioControls> | null = null;
   private menu: 'main' | 'play' = 'main';
   private list: Phaser.GameObjects.Container | null = null;
+
+  /** While a web page box lies over the game, the game takes no clicks or keys. */
+  private pauseInput(on: boolean) {
+    this.input.enabled = !on;
+    if (on) this.input.keyboard?.disableGlobalCapture();
+    else this.input.keyboard?.enableGlobalCapture();
+  }
 
   /** The main menu, or the ways to play: a column of buttons in the middle, each with an (i) that says what it does. */
   private showMenu(which: 'main' | 'play') {
@@ -112,6 +122,7 @@ export class TitleScene extends Phaser.Scene {
           look: 'gold',
         });
       }
+      const full = fullscreenButton();
       items.push(
         { label: 'Play game', hint: 'Learn in the tutorial, fight the war as a campaign, or pick any single battle.', go: () => this.showMenu('play') },
         { label: 'Units', hint: 'Every kind of unit on both sides: what it is good at, and its numbers.', go: () => start('units') },
@@ -122,18 +133,14 @@ export class TitleScene extends Phaser.Scene {
           hint: 'Music, sounds and speech, dialog, the look of the units, how well the computer plays, and the advanced rules.',
           go: () => this.options?.toggle(GAME_W - 24, 24),
         },
+        ...(full ? [{ ...full, go: () => pressFullscreen(() => this.pauseInput(true), () => this.pauseInput(false)) }] : []),
         { label: 'Save / Load', hint: 'Download your campaign and medals as a save file, load one back, or start afresh.', go: () => openSaveMenu(this) },
         {
           label: 'Report a bug',
           hint: 'Something went wrong? Tell the author in a short form.',
           go: () => {
-            // the box is a web page form over the game; the game takes no clicks or keys while it is open
-            this.input.enabled = false;
-            this.input.keyboard?.disableGlobalCapture();
-            openBugReport(() => {
-              this.input.enabled = true;
-              this.input.keyboard?.enableGlobalCapture();
-            });
+            this.pauseInput(true);
+            openBugReport(() => this.pauseInput(false));
           },
         },
       );
@@ -161,10 +168,11 @@ export class TitleScene extends Phaser.Scene {
     }
 
     const w = 320;
-    const h = 48;
-    const gap = 10;
     const top = 214;
     const bottom = GAME_H - 46;
+    // a little closer together when there are nine
+    const gap = items.length > 8 ? 7 : 10;
+    const h = Math.min(48, Math.floor((bottom - top + gap) / items.length) - gap);
     const y0 = top + (bottom - top - (items.length * (h + gap) - gap)) / 2;
     const x = (GAME_W - w) / 2;
     items.forEach((item, i) => {

@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Most Uncivil: Free Civil War Tactics Game in Your Browser</title>
     <meta name="description" content="Command Union or Confederate armies in 24 real Civil War battles, from First Bull Run to Gettysburg and Five Forks. A free turn-based tactics game: no download." />
     <meta name="claude:search" content="A turn-based tactics game set in the American Civil War. Learn the basics at a camp of instruction, fight a campaign from First Bull Run to Five Forks, or pick a single battle or a random one. Command Union or Confederate brigades, cavalry, batteries and sharpshooters on a grid map, with historical commanders and their dialog between turns. A historical wargame in the style of classic handheld grid-tactics games, in pixel art." />
@@ -12,6 +12,12 @@
     <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <!-- on a phone's home screen the game opens without the browser's bars (see src/ui/fullscreen.ts) -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Most Uncivil" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
     <!-- how links to the game look when shared -->
     <meta property="og:type" content="website" />
@@ -68,8 +74,18 @@
 
     <style>
       html, body { margin: 0; background: #1b1712; }
-      #game { width: 100%; height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center; }
+      #game { position: relative; width: 100%; height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center; }
       #loading { color: #c9b98f; font: italic 18px Georgia, serif; }
+      /* full screen, or opened from a home screen: only the game */
+      :fullscreen #about { display: none; }
+      :-webkit-full-screen #about { display: none; }
+      @media (display-mode: fullscreen), (display-mode: standalone) { #about { display: none; } }
+      /* a phone held upright: the game is a small strip across the middle, with this under it */
+      #turn { display: none; }
+      @media (orientation: portrait) and (pointer: coarse) and (max-width: 600px) {
+        #turn { display: block; position: absolute; left: 0; right: 0; top: calc(50% + 28.125vw + 20px); margin: 0; padding: 0 24px;
+          color: #efe3c2; font: 24px/1.15 VT323, Georgia, serif; text-align: center; pointer-events: none; }
+      }
       /* about the game, below it */
       #about { box-sizing: border-box; max-width: 720px; margin: 0 auto; padding: 32px 28px 48px; color: #efe3c2; font: 16px/1.5 Georgia, serif; }
       #about h1 { margin: 0 0 4px; font-size: 30px; }
@@ -79,7 +95,7 @@
     <meta name="google-site-verification" content="_fjSKQzZLtyaK1lodMWvQ31KICWTqjYciKkcQW8FnXk" />
   </head>
   <body>
-    <div id="game"><p id="loading">The game is loading…</p></div>
+    <div id="game"><p id="loading">The game is loading…</p><p id="turn">Turn your phone sideways for a bigger battlefield.</p></div>
     <main id="about">
       <h1>About Most Uncivil</h1>
       <p><strong>Battles of the American Civil War.</strong> A free turn-based tactics game that plays in your browser: no download, no account.</p>

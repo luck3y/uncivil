@@ -41,9 +41,13 @@ Other commands:
 ## Ways to play
 
 The main menu is a column of buttons: **Play game**, **Units**, **Achievements**, **Gallery**, **Options**,
-**Save / Load** and **Report a bug**, with **Resume battle** above them when a battle was left unfinished.
+**Full screen**, **Save / Load** and **Report a bug**, with **Resume battle** above them when a battle was left unfinished.
 **Play game** opens a second column with **Tutorial**, **New campaign** (or **Continue campaign**) and
 **Select battle**; **Back** or Esc returns. Hover over a button's (i) to see what it does.
+
+**Full screen** does what the device allows (`src/ui/fullscreen.ts`). On computers, Android and iPads it hides the browser, and on
+Android it also turns the game sideways. Where the browser only lets the game be installed, it asks to install it. On an iPhone it
+shows how to add the game to the home screen, where it opens without the browser's bars. It is not shown in a game opened that way.
 
 Beat the computer in a battle and you earn a medal for it, in bronze, silver or gold for one to three stars. The stars depend on how much of your army is left. **Achievements** on the main menu keeps your best for every battle.
 

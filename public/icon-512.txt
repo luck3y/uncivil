@@ -1,0 +1,6 @@
+Icons, 512 pixels
+=================
+
+icon-512.png and icon-maskable-512.png, 512x512 pixels. The game's icon (see icon-192.txt) made larger, for phones
+and computers that install the game. The maskable one fills its square and keeps the man in the middle, because some
+phones cut icons into circles. Made for the page by Claude, from the game's own art.

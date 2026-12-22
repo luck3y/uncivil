@@ -29,7 +29,8 @@ void Promise.all([updateAtStart(), loadFonts()]).then(([reloading]) => {
     width: GAME_W,
     height: GAME_H,
     backgroundColor: '#1b1712',
-    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+    // index.html centers it; if Phaser did as well, it would be pushed too far
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.NO_CENTER },
     scene: [TitleScene, SelectScene, CampaignScene, GalleryScene, AchievementsScene, UnitsScene, BattleScene],
   });
   // the dev server only: the build leaves this out, so the live site has no such handle
