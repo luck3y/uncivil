@@ -1,0 +1,24 @@
+Portraits 17: New Orleans and Port Hudson
+=========================================
+
+Made with PixelLab. This is the copy used by the game. The original sheet and its prompts are in art/pixellab.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background.
+
+  1,1  Theodorus Bailey (id: tbailey)
+  2,1  Charles S. Boggs (id: csboggs)
+  3,1  Henry H. Bell (id: hhbell)
+  4,1  Alexander F. Warley, Confederate (id: warley)
+  1,2  Thomas B. Huger, Confederate (id: huger)
+  2,2  Beverley Kennon, Confederate (id: kennon)
+  3,2  William Dwight (id: dwight)
+  4,2  André Cailloux (id: cailloux)
+  1,3  Cuvier Grover (id: grover)
+  2,3  Christopher C. Augur (id: augur)
+  3,3  Thomas W. Sherman (id: twsherman)
+  4,3  Neal Dow (id: dow)
+  1,4  Benjamin Grierson (id: grierson)
+  2,4  Isaiah G. W. Steedman, Confederate (id: igwsteedman)
+  3,4  William N. R. Beall, Confederate (id: beall)
+  4,4  William R. Miles, Confederate (id: wrmiles)
+
+Huger's coat was changed from Union blue to gray.

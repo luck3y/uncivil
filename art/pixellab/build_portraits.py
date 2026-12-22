@@ -187,6 +187,21 @@ for row, bottom in enumerate((85, 171)):
         tall.paste(crater.crop((col * CELL + 1, bottom - 80, col * CELL + 63, bottom)), (col * 62, row * 80))
 save(tall, 16)
 
+seventeenth = load(17)
+# Huger, a Confederate, came in Union navy: give him the gray coat and gold collar of Kennon beside him
+GRAY = {0x1F263B: 0x5B6771, 0x0F1428: 0x444A53}
+GOLD = {0x1F263B: 0x97784C, 0x0F1428: 0x7A613E}
+for y in range(45, CELL):
+    for x in range(CELL):
+        r, g, b, a = seventeenth.getpixel((x, CELL + y))
+        collar = 18 <= x <= 42 and (x < 34 or x > 38) and y <= 60
+        # the collar's lower edge falls from left to right, one pixel for every two or three
+        collar = collar and (y <= 56 + (x - 18) * 0.35 if x < 34 else y <= 59)
+        new = (GOLD if collar else GRAY).get(r << 16 | g << 8 | b)
+        if new and a:
+            seventeenth.putpixel((x, CELL + y), (new >> 16, new >> 8 & 255, new & 255, a))
+save(seventeenth, 17)
+
 # Kirk came as 16 versions of himself: the eighth has the raised eyebrow and the half smile
 kirk = Image.open(HERE / 'portrait-kirk-sheet.png').convert('RGBA').crop((3 * CELL, CELL, 4 * CELL, 2 * CELL))
 save(kirk, 'kirk')

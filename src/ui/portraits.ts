@@ -393,6 +393,16 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'hgthomas', 'dorsey', 'selliott', 'weisiger',
     ],
   },
+  {
+    key: 'portraits-17',
+    url: new URL('../assets/portraits/portraits-17.png', import.meta.url).href,
+    who: [
+      'tbailey', 'csboggs', 'hhbell', 'warley',
+      'huger', 'kennon', 'dwight', 'cailloux',
+      'grover', 'augur', 'twsherman', 'dow',
+      'grierson', 'igwsteedman', 'beall', 'wrmiles',
+    ],
+  },
   // these two are only in the gallery so far
   {
     key: 'portraits-politicians',
