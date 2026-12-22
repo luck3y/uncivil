@@ -1,0 +1,6 @@
+Portrait: James T. Kirk
+=======================
+
+Made with PixelLab by Ken, to lead the crew on portraits-14-sheet.png: 16 versions of him, 64x64 pixels each. The game uses
+the fourth in the top row. portrait-kirk-large.png is an earlier one, 256x256 pixels, not used now. A tribute to Star Trek;
+the character is not the game's.
