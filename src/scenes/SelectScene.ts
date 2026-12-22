@@ -304,8 +304,8 @@ export class SelectScene extends Phaser.Scene {
           const there = this.add.text(left + w, at, o.where, { ...lettering(12, 'bold'), color: PRESENCE[o.presence] }).setOrigin(1, 0.5);
           const from = left + o.depth * 12;
           const faint = o.presence === 'offsite';
-          // the face, faded if they are not here; whoever has none still lines up with the others
-          if (o.person) rows.add(makePortrait(this, o.person, from + 13, at, 33).setAlpha(faint ? 0.55 : 1));
+          // the face, faded if they are not here
+          rows.add(makePortrait(this, o.person, from + 13, at, 33).setAlpha(faint ? 0.55 : 1));
           const start = from + 32;
           const room = left + w - there.width - 8 - start;
           const name = this.add.text(start, at - 8, o.name, { ...lettering(14, 'bold'), color: faint ? '#8a8069' : INK }).setOrigin(0, 0.5);

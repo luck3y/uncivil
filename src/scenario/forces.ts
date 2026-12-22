@@ -8,8 +8,8 @@ export interface Officer {
   name: string;
   /** The army, corps or division, or the office. */
   post: string;
-  /** Their entry in the Gallery, for a portrait. */
-  person: Character | null;
+  /** Their entry in the Gallery, for a portrait; one without an id gets a figure in shadow. */
+  person: Character;
   stars: Stars | 0;
   /** How far down the chain of command, 0 at the top. */
   depth: number;
@@ -61,7 +61,7 @@ export function forcesOf(game: GameState, side: Side): Forces {
       if (!everyUnit(c).some((id) => mine.has(id)) && !(depth && c.at === 'away')) continue;
       const leader = leaderOf(game, c);
       const person = personOf(sc.id, side, leader);
-      officers.push({ name: person?.name ?? leader, post: c.name, person: person?.id ? person : null, stars: c.stars, depth, ...presence(c) });
+      officers.push({ name: person?.name ?? leader, post: c.name, person: person ?? { id: '', name: leader, title: '', side }, stars: c.stars, depth, ...presence(c) });
       walk(c.under, depth + 1);
     }
   };

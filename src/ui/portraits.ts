@@ -909,6 +909,13 @@ function drawEagle(g: G) {
 /** Someone drawn from their entry in LOOKS. */
 function drawCartoon(g: G, ch: Character, side: Character['side']) {
   if (ch.id === 'oldabe') return drawEagle(g);
+  // nobody knows what they look like here: an officer in shadow, in the coat of their side
+  if (!ch.id) {
+    drawUniform(g, ch, DEFAULT_LOOK);
+    g.fillStyle(0x4d4438, 1).fillRect(-8, 6, 16, 16).fillEllipse(0, -10, 40, 50);
+    if (side !== 'neutral') drawHat(g, 19, { ...DEFAULT_LOOK, hat: 'kepi' }, COATS[side]);
+    return;
+  }
   const look = LOOKS[ch.id] ?? DEFAULT_LOOK;
   const w = { oval: 19, round: 21.5, gaunt: 17.5 }[look.face ?? 'oval'];
   drawUniform(g, ch, look);
