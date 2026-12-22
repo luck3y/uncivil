@@ -1,0 +1,116 @@
+# Balancing a battle
+
+Notes on how the battles in Most Uncivil are tuned, and what has been learned doing it. The current
+results for every battle are in the README, under "Balance notes".
+
+## The goal
+
+The side that won the real battle should be favoured, but neither side should be sure of winning. In
+computer-vs-computer play that means the historical winner takes roughly 55–70% of games. The usual
+range is about 30–70% for the Union. A battle the Union lost badly in history, like Fredericksburg
+or Cold Harbor, sits near the bottom of that range, and one it won outright sits near the top.
+
+Balance for the **Normal** difficulty, without the advanced rules. Easy and Hard shift things on
+purpose, and the advanced rules (zones of control, flanking and the rest) were never balanced for.
+The README says so.
+
+## The two tools
+
+### The simulator
+
+```
+npx tsx scripts/simulate.ts 200 cold-harbor
+```
+
+This plays computer against computer with no screen, and prints how often each side wins, why, and on
+which turn. Name the battle by the start of its id, with hyphens: `gaines-mill`, `five-forks`,
+`cedar-creek`. Other forms:
+
+- `npx tsx scripts/simulate.ts 1 cold-harbor -v`: one game with a log of every move, for seeing *why*
+  something happens.
+- `--advanced` or `--advanced=zoc,flank`: with the advanced rules.
+
+**The seeds are fixed.** Game *i* always uses seed `1000 + i`, so the same code gives the same result
+every time. This matters in two ways:
+
+- A change of even one point means something really changed, whether that is the scenario, the rules
+  or the AI. There is no noise between runs to hide behind.
+- 40 games is not the same sample as 200. A battle that shows 27% over 40 games can show 34% over
+  200. Quote 200-game numbers, and use 40-game runs only for quick checks while trying things.
+
+### Balance test mode
+
+Under **Advanced** in the Options window. Battles run in the real game with no dialog, music or
+screen shake, the computer moves as fast as it can, and each battle restarts as soon as it ends. A
+tally at the top left counts the results. Point at it to see how the battles ended, and click it to
+start again.
+
+Use it to watch a battle play out: idle units, a flank nobody covers, reinforcements that arrive too
+late to matter. Set the play mode to watch, or play one side yourself to feel how hard it is. The
+seeds aren't fixed, so use the simulator for the numbers.
+
+## The knobs, roughly in the order to reach for them
+
+1. **Breaking points** (`routThreshold` per side). A side loses when its strength falls below
+   `threshold × fielded`, so a higher number breaks sooner. This is the gentlest knob and the one
+   used most. A change of 0.01–0.03 often moves a battle by 5–15 points. Whenever you change one,
+   update the briefing's "below X%" text and the README's victory section to match.
+2. **Turn limit** (`turnLimit`, with `turnLimitWinner` for who wins at nightfall). Look at *when* the
+   attacker wins. If most of its wins come on the last turn or two, the battle needs another turn, not
+   a different breaking point.
+3. **AI orders**: `hold`, `defend` with a radius, `attack` with a `halt`, and `untilTurn`. They decide
+   which units wait and which go in.
+4. **Reinforcement timing**: which turn and which edge.
+5. **Unit strength** (`hp`) and **unit type**. Use these last: they swing the result the most (see
+   below).
+
+Global knobs in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`, `SIMULTANEOUS_FIRE`, terrain
+stars and move costs) change *every* battle. Don't touch them to fix one battle, and after touching
+them, run every battle again.
+
+## Rules that shape the results
+
+- **About to lose.** A unit on `hold` or `defend` joins the fight when its side is about to lose.
+  That means an enemy is part way through taking one of its objectives, or its army is within 10% of
+  its breaking point (`aboutToLose` and `LAST_STAND_MARGIN` in `src/engine/ai.ts`). Holding is fine
+  when it's historical and the side doing it isn't just about to get crushed. Standing still while
+  your army breaks is frustrating to watch, so this rule exists.
+- **No rout while waiting.** `noRoutWhileWaiting` keeps a side from being broken before its last
+  reinforcements are up.
+- **The giant crab doesn't count.** Get crabby never comes up in balance tests or the simulator. The
+  crab's damage is taken off what each army fielded, so it never moves anyone toward breaking.
+
+## Lessons learned
+
+- **One unit can swing a battle by 50 points.** Adding Forrest's horse artillery to Chickamauga took the
+  Union from 64% to 8%. Cutting that unit's `hp` from 80 to 50 brought it back to about 40%, and a
+  breaking-point change did the rest. Every new unit needs a full re-check, however small it looks.
+- **Check the baseline before blaming a change.** Before tuning, take out the new units and confirm
+  the old numbers still come back. That shows the swing comes from the change and not from something
+  else that moved.
+- **Some battles have a floor.** Cold Harbor stayed at 33–34% for the Union whatever its breaking points
+  were. The fix was *where* a unit stood: the Confederate sharpshooters had been on the front line,
+  and moving them back helped. When a knob stops working, watch a game in balance test mode or with
+  `-v`.
+- **Placement matters as much as strength.** A unit with `defend` radius 0 on good ground (woods, a
+  village or hill) can hold up a whole attack. Put it a tile back and the battle opens up.
+- **Ranged units hit harder than they look.** Sharpshooters and horse artillery don't take return fire
+  the way infantry do, so the AI trades well with them. Give them modest `hp` (about 60) to start
+  with.
+- **Respect history first.** Add a unit only where it really was. Barksdale's sharpshooters at
+  Fredericksburg were left out because their sniping came the day before the battle on the map.
+- **The numbers are a smoke test.** The AI is simple, and its results react strongly to small changes
+  in how it behaves. A battle at 50% between computers isn't proof it's fair between skilled people.
+  Use the numbers to catch big imbalances, and play the battle to judge the rest.
+
+## A checklist for a change
+
+1. Note the battle's current 200-game result from the README.
+2. Make the change.
+3. Run 40 games to see the direction, then adjust.
+4. Run 200 games. Then run the other battles that share the changed units, AI behaviour or global
+   knobs.
+5. If you changed a breaking point, update the briefing's "below X%" text and the README's victory
+   section.
+6. Update the README's balance notes with the new 200-game numbers.
+7. Watch at least one game in balance test mode, for idle units or anything odd.
