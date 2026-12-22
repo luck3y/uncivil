@@ -578,6 +578,8 @@ remembered in your browser. Browsers only start audio after a click or key press
 | Battle | The Wearin' of the Green | Irish air common in 1860s fife books |
 | Battle | Rakes of Mallow | 18th-century quickstep |
 
+The Gallery's **Music** tab lists every tune with a button to play it. The crab's joins them once Get crabby has been pressed.
+
 Battle tunes play in shuffled order. All melodies are public domain. The ABC
 transcriptions come from the music21 corpus: Jack Campin's tidied "Colonial and Civil War
 American Fife Music" (2000, from period bandsmen's tunebooks), O'Neill's *Music of

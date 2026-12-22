@@ -11,8 +11,14 @@ import { parlor } from './parlor';
 import { Players } from './players';
 import { MARCHES, TITLE_TUNE, type TuneDef } from './tunes';
 
-/** 'crab' is the giant crab's boss music, looping without a gap while it lives. */
-type Playlist = 'title' | 'battle' | 'crab';
+/** 'crab' is the giant crab's boss music, looping without a gap while it lives. 'chosen' is a tune picked in the Gallery, and the rest after it. */
+type Playlist = 'title' | 'battle' | 'crab' | 'chosen';
+
+/** Every tune in the game. */
+export const ALL_TUNES: TuneDef[] = [TITLE_TUNE, ...MARCHES, CRAB_TUNE];
+
+/** Seconds a tune lasts as the game plays it. For the crab's, one time round. */
+export const tuneLength = (def: TuneDef) => (def === CRAB_TUNE ? crabPerformance() : def === TITLE_TUNE ? parlor(def) : fieldMusic(def)).length;
 
 const LOOKAHEAD = 0.6; // seconds of audio scheduled ahead
 const TICK_MS = 120;
@@ -65,6 +71,12 @@ class MusicPlayer {
   /** On the menus, rather than in a battle or with the crab. True even while the music is muted. */
   get onMenus(): boolean {
     return this.playlist === 'title';
+  }
+
+  /** The tune now playing, even while muted, and how far through it is, 0 to 1. */
+  get current(): { id: string; done: number } | null {
+    if (!this.ctx || !this.tune) return null;
+    return { id: this.tune.def.id, done: Math.min(1, Math.max(0, (this.ctx.currentTime - this.tuneStart) / this.tune.length)) };
   }
 
   get nowPlaying(): string | null {
@@ -138,7 +150,8 @@ class MusicPlayer {
   }
 
   private sampledLevel() {
-    return this.playlist === 'battle' ? FIELD_LEVEL : PARLOR_LEVEL;
+    const march = this.tune ? this.tune.def !== TITLE_TUNE : this.playlist === 'battle';
+    return march ? FIELD_LEVEL : PARLOR_LEVEL;
   }
 
   /** Glide to the current volume setting. */
@@ -156,15 +169,35 @@ class MusicPlayer {
   }
 
   /** Switch playlists. Safe to call repeatedly with the same value. */
-  play(list: Playlist) {
+  play(list: 'title' | 'battle' | 'crab') {
     if (this.playlist === list) return;
+    this.start(list, list === 'title' ? [TITLE_TUNE] : list === 'crab' ? [CRAB_TUNE] : shuffle([...MARCHES]));
+  }
+
+  /** Play the first of these from its beginning, then the others in turn, round and round. */
+  playChosen(tunes: TuneDef[]) {
+    this.unlock();
+    this.start('chosen', tunes);
+  }
+
+  /** Silence until something is played again. */
+  stop() {
+    this.playlist = null;
+    this.stopClock();
+    this.tune = null;
+    this.players?.hush();
+    this.emit();
+  }
+
+  private start(list: Playlist, order: TuneDef[]) {
     this.playlist = list;
-    this.order = list === 'title' ? [TITLE_TUNE] : list === 'crab' ? [CRAB_TUNE] : shuffle([...MARCHES]);
+    this.order = order;
     this.orderIndex = 0;
     if (this.ctx) {
       // fade out whatever is sounding, then start fresh
       this.stopClock();
       this.tune = null;
+      this.players?.hush();
       this.startClock();
     }
   }
@@ -218,7 +251,7 @@ class MusicPlayer {
       this.cueIdx++;
     }
 
-    if (this.playlist === 'crab' && this.cueIdx >= tune.cues.length) {
+    if (tune.def === CRAB_TUNE && this.cueIdx >= tune.cues.length) {
       // the boss music goes round again with no gap, right on the beat
       this.tuneStart += tune.length;
       this.cueIdx = 0;

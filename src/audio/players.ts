@@ -58,11 +58,12 @@ const NOTES: Record<Instrument, Sample[]> = {
 export class Players {
   private notes = new Map<Instrument, Loaded[]>();
   private drums = new Map<Drum, { buffer: AudioBuffer; level: number }[]>();
-  private bus: AudioNode;
+  private bus!: GainNode;
+  private room: ConvolverNode;
 
   constructor(
     private ctx: BaseAudioContext,
-    out: AudioNode,
+    private out: AudioNode,
   ) {
     // a small wooden room
     const n = Math.round(ctx.sampleRate * 1.1);
@@ -79,10 +80,21 @@ export class Players {
     room.buffer = echo;
     const wet = ctx.createGain();
     wet.gain.value = 0.35;
-    const bus = ctx.createGain();
-    bus.connect(out);
-    bus.connect(room).connect(wet).connect(out);
-    this.bus = bus;
+    room.connect(wet).connect(out);
+    this.room = room;
+    this.newBus();
+  }
+
+  private newBus() {
+    this.bus = this.ctx.createGain();
+    this.bus.connect(this.out);
+    this.bus.connect(this.room);
+  }
+
+  /** Fade out everything sounding or already scheduled. What is played from now on is heard. */
+  hush() {
+    this.bus.gain.setTargetAtTime(0, this.ctx.currentTime, 0.06);
+    this.newBus();
   }
 
   /** Fetch every note. False if any is missing, and then the synthesized band plays instead. */
