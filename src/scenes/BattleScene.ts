@@ -381,10 +381,10 @@ export class BattleScene extends Phaser.Scene {
         this.popText(GAME_W / 2 - 120, MAP_Y + 40, 'There are no crabs to despawn.', '#ffd84a');
         return;
       }
+      // a risen crab goes on the crabs' own turn, at the end of this side's, instead of acting
       this.crabsDismissed++;
-      if (this.mode === 'over' || this.state.result) return;
-      if (['idle', 'selected', 'menu', 'targeting', 'endWarning'].includes(this.mode)) void this.dismissCrabs();
-      // otherwise between the computer's moves, or before the crabs' next go
+      const n = this.crabsDismissed;
+      this.popText(GAME_W / 2 - 160, MAP_Y + 40, n > 1 ? `${n} crabs will go home on their turn.` : 'A crab will go home on its turn.', '#ffd84a');
     });
     const stopCrabby = watchCrabby(() => {
       // no more than three at once; when one dies, another can come
@@ -548,7 +548,6 @@ export class BattleScene extends Phaser.Scene {
     }
     await this.playEvents(events);
     if (this.state.result) return this.gameOver();
-    await this.dismissCrabs();
     await this.summonCrab();
     await this.commanderQuip(this.state.active, 0.5); // with crabs about, a commander often has a word to say
     if (this.controllers[this.state.active] === 'ai') {
@@ -746,7 +745,7 @@ export class BattleScene extends Phaser.Scene {
     await this.runMarches();
     if (this.ended()) return;
     if (this.state.result) return this.gameOver();
-    await this.dismissCrabs();
+    await this.dismissCrabs(); // the crabs' turn: those sent home go first, and the rest act
     if (crabAlive(this.state)) await this.crabActs();
     if (this.crabTriumphs()) return this.crabVictory();
     const info = endTurn(this.state);
@@ -763,10 +762,6 @@ export class BattleScene extends Phaser.Scene {
     for (;;) {
       if (this.ended()) return; // the crabs have won
       if (this.state.result) return this.gameOver();
-      if (this.crabsDismissed) {
-        await this.dismissCrabs(); // Despawn crab was pressed while the computer moved
-        continue;
-      }
       if (this.crabsCalled) {
         await this.summonCrab(); // Get crabby was pressed while the computer moved
         continue; // the crab changes what the computer will do
@@ -2132,8 +2127,9 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** Dialog the player can choose to skip. */
-  private async playStory(lines: DialogLine[]) {
-    if (this.skippingStory() || this.testing) return;
+  /** `always`: played even with Skip dialog on, as the commanders' words when a crab is sent back are. */
+  private async playStory(lines: DialogLine[], always = false) {
+    if ((this.skippingStory() && !always) || this.testing) return;
     // a crab on its way or on the field: only the crabs talk, and the rest waits until they are dead
     if (this.crabsCalled || crabAlive(this.state)) {
       this.holdStory(lines);
@@ -2154,7 +2150,7 @@ export class BattleScene extends Phaser.Scene {
   private crabQuips = new Set<string>();
 
   /** Now and then, while there are crabs, a commander of `side` on the field says something about them. */
-  private async commanderQuip(side: Side, chance = 1, lines = COMMANDER_CRAB_LINES, withCrabs = true) {
+  private async commanderQuip(side: Side, chance = 1, lines = COMMANDER_CRAB_LINES, withCrabs = true, always = false) {
     if ((withCrabs && !crabAlive(this.state)) || Math.random() >= chance) return;
     const who = [...new Map(this.state.units.filter((u) => u.side === side).map((u) => commanderOf(this.state, u)).filter((c): c is Character => !!c).map((c) => [c.id, c])).values()];
     if (!who.length) return;
@@ -2162,7 +2158,7 @@ export class BattleScene extends Phaser.Scene {
     if (!fresh.length) for (const l of lines) this.crabQuips.delete(l);
     const text = pick(fresh.length ? fresh : lines);
     this.crabQuips.add(text);
-    await this.playStory([{ speaker: who[Math.floor(Math.random() * who.length)].id, text, to: '', crab: true }]);
+    await this.playStory([{ speaker: who[Math.floor(Math.random() * who.length)].id, text, to: '', crab: true }], always);
   }
 
   /** A tutorial needs its dialog, so it ignores the option. */
@@ -2607,7 +2603,7 @@ export class BattleScene extends Phaser.Scene {
     if (hit.killed) await this.crabDies(c);
   }
 
-  /** Crabs pressed away with Despawn crab sink back into the ground, the newest first. */
+  /** On the crabs' turn, those pressed away with Despawn crab sink back into the ground, the newest first. */
   private async dismissCrabs() {
     if (!this.crabsDismissed) return;
     if (this.state.result || this.mode === 'over') {
@@ -2636,9 +2632,15 @@ export class BattleScene extends Phaser.Scene {
     const last = !crabAlive(this.state);
     if (last) music.play('battle');
     if (despawned) {
+      // it says it is going, then burrows down slowly, throwing up dirt
+      const mid = crabMiddle(c);
+      this.popText(centerX(mid.x) - 130, centerY(mid.y) - 100, 'The crab is going home!', '#ffd84a');
+      await this.wait(700);
       sfx.play((so, t) => so.explosion(t));
-      this.cameras.main.shake(700, 0.006);
-      if (v) await this.tween({ targets: v.view, alpha: 0, y: v.view.y + 60, duration: 1100, ease: 'Quad.easeIn' });
+      this.cameras.main.shake(2200, 0.006);
+      const dirt = this.time.addEvent({ delay: 350, repeat: 5, callback: () => { for (const t of crabTiles(c)) playEffect(this, 'dirt', centerX(t.x), centerY(t.y)); } });
+      if (v) await this.tween({ targets: v.view, alpha: 0, y: v.view.y + 70, duration: 2200, ease: 'Quad.easeIn' });
+      dirt.remove();
     } else {
       sfx.play((so, t) => so.explosion(t));
       sfx.play((so, t) => so.destroyed(t));
@@ -2660,8 +2662,9 @@ export class BattleScene extends Phaser.Scene {
     if (despawned) {
       // the commanders have their say: about the one that left, or, with the last gone, about going back to war
       const first: Side = this.controllers[this.state.active] === 'human' || this.playMode === 'watch' ? this.state.active : otherSide(this.state.active);
-      if (!last) await this.commanderQuip(first, 1, COMMANDER_CRAB_GONE);
-      else for (const side of [first, otherSide(first)]) await this.commanderQuip(side, 1, COMMANDER_BACK_TO_WAR, false);
+      // these always play, even with Skip dialog on
+      if (!last) await this.commanderQuip(first, 1, COMMANDER_CRAB_GONE, true, true);
+      else for (const side of [first, otherSide(first)]) await this.commanderQuip(side, 1, COMMANDER_BACK_TO_WAR, false, true);
     }
     this.refreshPanel();
     this.drawOverlay();

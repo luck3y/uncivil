@@ -205,7 +205,8 @@ second page on what really happened, which insists at length that there was no c
 battle's generals all denying it. The crab's picture there is
 Ernst Haeckel's, from 1904 (see `src/assets/papers/CREDITS.md`).
 **Despawn crab**, under it, sends one crab back into the ground each time it is pressed, the newest
-first, or calls off one still on its way; with none left it does nothing. A commander remarks on each
+first, or calls off one still on its way; with none left it does nothing. A crab on the field goes on
+the crabs' own turn, at the end of the side's turn, burrowing slowly instead of acting. A commander remarks on each
 one that leaves, and when the last goes, a general on each side has a word about going back to war. While any crab is up, the eval
 bar shows, even if its rule is off: the crabs, in orange from the top, against everyone else, both armies
 together, from the foot. Hovering over it gives the chances ("Everyone else 55% to win"). It weighs the
