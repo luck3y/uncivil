@@ -529,9 +529,9 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   addSwitch(at.historical, 'Historical mode', getHistorical, setHistorical);
   addSwitch(at.notes, 'Skip historical notes', getSkipNotes, setSkipNotes);
   addSwitch(at.balance, 'Balance test', getBalanceTest, setBalanceTest);
-  // in a battle the panel gets out of the way, so the crab's arrival can be seen
+  // the panel gets out of the way, so the crab's arrival can be seen
   addSwitch(at.crabby, 'Get crabby', getCrabby, (on) => {
-    if (on && battle) close?.();
+    if (on) close?.();
     setCrabby(on);
   });
 

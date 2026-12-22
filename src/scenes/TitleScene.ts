@@ -8,7 +8,8 @@ import { openSaveMenu, takeRequest } from '../ui/saveMenu';
 import { makeHelp } from '../ui/help';
 import { lettering, GAME_H, GAME_W, SIDE_COLORS } from '../ui/theme';
 import { loadEffects } from '../ui/effects';
-import { loadCrab } from '../ui/crab';
+import { crabCameo, loadCrab } from '../ui/crab';
+import { watchCrabby } from '../ui/settings';
 import { loadSoldiers } from '../ui/figures';
 import { loadPortraits } from '../ui/portraits';
 import { loadMedals } from '../ui/medal';
@@ -52,7 +53,12 @@ export class TitleScene extends Phaser.Scene {
     if (takeRequest()) openSaveMenu(this);
     this.input.keyboard?.on('keydown-ESC', () => this.menu === 'play' && this.showMenu('main'));
     this.showMenu('main');
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush()); // stop a sample voice from the options
+    // Get crabby turned on here: the crab shows itself and growls a warning
+    const stopCrabby = watchCrabby(() => crabCameo(this));
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      sfx.hush(); // stop a sample voice from the options
+      stopCrabby();
+    });
 
     this.add.rectangle(0, GAME_H - 36, GAME_W, 28, 0x1b1712, 0.7).setOrigin(0);
     this.add

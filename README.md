@@ -184,7 +184,10 @@ don't count toward breaking either army. A battle the crab came up in doesn't co
 win earns no medal or campaign credit, and a defeat costs nothing, since a campaign goes on as if the battle
 had not been fought. Turning the switch on during a battle brings the crab at
 once. While it stays on, a crab comes in every battle after, once per battle, the tutorial
-included, where the lesson waits until the crab is dead. Balance tests never get one.
+included, where the lesson waits until the crab is dead. If it wipes out the army you lead (both
+armies, when you are only watching), with nothing more on the way, the crab wins and gets a victory
+screen of its own. Turned on from the title screen, the crab rises at the edge of the screen and growls
+a warning. Balance tests never get one.
 
 ## Dialog voices
 
