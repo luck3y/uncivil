@@ -28,6 +28,7 @@ import { PORT_HUDSON } from './porthudson';
 import { CORINTH } from './corinth';
 import { SEVEN_PINES } from './sevenpines';
 import { PEA_RIDGE } from './pearidge';
+import { CHANTILLY } from './chantilly';
 import { IUKA } from './iuka';
 import { OLUSTEE } from './olustee';
 import { CRATER } from './crater';
@@ -45,7 +46,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
+export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -113,6 +114,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "McClellan's great march on Richmond is over, and his army is going home by ship. Lincoln has found another general in the West: John Pope, who says that he has only ever seen the backs of his enemies. Now he is looking for one. Stonewall Jackson has marched fifty miles around his army in two days, eaten or burned all of its supplies at Manassas, and disappeared.",
     confederate:
       "Richmond is safe, and nobody says Granny Lee any more. But a second army is coming from the north, under John Pope, whom Lee calls a man who must be suppressed. He has cut his own army in two to do it. Jackson is behind Pope already, and Longstreet is a day's march away.",
+  },
+  [CHANTILLY.id]: {
+    union:
+      "The army has fought at Bull Run a second time, and everybody agrees that twice is enough. It is going back to Washington by the Warrenton Pike, in the rain, a wagon at a time. General Pope believes that Lee is behind him. Lee is. Stonewall Jackson is not. Two cavalrymen have just come in, very wet, to say that there are a great many people on the Little River Turnpike.",
+    confederate:
+      "Pope is beaten, and his army is at Centreville, behind good earthworks. Lee has no wish to knock at the front door. He has sent Stonewall Jackson around by the Little River Turnpike to shut the back one. Jackson's men have marched and fought for a month. It is raining, there is nothing to eat, and for once the foot cavalry is slow.",
   },
   [ANTIETAM.id]: {
     union:

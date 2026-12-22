@@ -180,6 +180,11 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Chantilly
+  hstevens: { face: 'oval', hair: DARK, style: 'wavy', moustache: 'droop', brow: 'worried' },
+  poe: { face: 'round', hair: DARK, style: 'short', beard: 'full', moustache: 'thick', brow: 'calm' },
+  lawton: { face: 'oval', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
+  lobranch: { face: 'oval', hair: DARK, style: 'wavy', beard: 'long', moustache: 'thick', brow: 'stern' },
   // Olustee
   jrhawley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'thick', brow: 'calm' },
   fribley: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'droop', brow: 'calm' },
@@ -530,6 +535,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'memphis-1862': ['ironclad', 'fort', 'flag'],
   'gaines-mill-1862': ['charge', 'gun', 'infantry'],
   'second-bull-run-1862': ['train', 'infantry', 'charge'],
+  'chantilly-1862': ['skirmish', 'horsemen', 'charge'],
   'antietam-1862': ['infantry', 'general', 'charge'],
   'iuka-1862': ['gun', 'skirmish', 'camp'],
   'corinth-1862': ['train', 'fort', 'charge'],

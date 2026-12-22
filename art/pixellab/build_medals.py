@@ -231,6 +231,23 @@ EXTRA = [
         '.#cc#cc#..#cc##cc#...',
         '..##.##....##..##....',
     ]),
+    # Chantilly: the cloud that broke over Ox Hill, on storm gray, rain blue and corn green
+    (('#4a5261', '#7fa3c4', '#6f8a3e'), [
+        '......####...........',
+        '....##cccc####.......',
+        '...#cccccccccc##.....',
+        '.##cccccccccccccc##..',
+        '#cccccccccccccccccc#.',
+        '.#cccccccccccccccc#..',
+        '.##################..',
+        '........#oo#.........',
+        '.......#oo#..........',
+        '......#ooo###........',
+        '.......##ooo#........',
+        '.......#oo#..........',
+        '......#o#............',
+        '......##.............',
+    ]),
 ]
 
 

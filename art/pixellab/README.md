@@ -53,7 +53,7 @@ backgrounds, which `build_scenes.py` paints for the copies in `src/assets/scenes
 
 The `medals-sheet-*.png` sheets have a medal for each battle and some extras. `build_medals.py` cuts them out and
 makes the bronze and silver ones for `src/assets/medals`, plus `honors.png` with the two campaign medals, the wreath and
-the medal box. The medals of Galveston, Mobile Bay, Hampton Roads, Memphis, the Crater, New Orleans, Port Hudson, Island No. 10, Corinth, Seven Pines, Pea Ridge, Iuka and Olustee are drawn by the script on the blank one.
+the medal box. The medals of Galveston, Mobile Bay, Hampton Roads, Memphis, the Crater, New Orleans, Port Hudson, Island No. 10, Corinth, Seven Pines, Pea Ridge, Iuka, Olustee and Chantilly are drawn by the script on the blank one.
 
 `scrollbar-sheet.png` has the scrollbar and slider pieces, which `build_scrollbar.py` cuts out for `src/assets/menu`.
 

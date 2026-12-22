@@ -334,6 +334,9 @@ const outOfItsLine = (state: GameState, u: Unit, target: Unit): boolean => isMor
 /** Whether it is still too dark to aim well. */
 export const isDark = (state: GameState): boolean => !!state.scenario.dark && state.turn <= state.scenario.dark.until;
 
+/** Whether it is raining too hard to keep powder dry. */
+export const isStorm = (state: GameState): boolean => !!state.scenario.storm && state.turn >= state.scenario.storm.from;
+
 export function attackRange(state: GameState, unit: Unit, from: Point): { min: number; max: number } {
   const s = UNIT_STATS[unit.type];
   if (state.scenario.unarmed?.includes(unit.id)) return { min: 1, max: 1 };
@@ -387,6 +390,7 @@ export function computeDamage(
     (1 - armorOf(state, defender)) *
     ramFactor(state, attacker, defender) *
     (isDark(state) && manhattan(attacker, defender) > 1 ? 1 - state.scenario.dark!.cut : 1) *
+    (isStorm(state) && (manhattan(attacker, defender) > 1 || attacker.side !== state.active) ? 1 - state.scenario.storm!.cut : 1) *
     (ground === 'crater' && terrainAt(state, attacker.x, attacker.y) !== 'crater' ? CRATER_TRAP : 1) *
     difficultyFactor(state, attacker.side, defender.side) *
     flankFactor(state, attacker, defender) *

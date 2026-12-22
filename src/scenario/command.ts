@@ -281,6 +281,27 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: 'away', next: { event: 'longstreet_arrives', leader: 'R. E. Lee', at: { x: 3, y: 10 } } }),
   ],
 
+  'chantilly-1862': [
+    army('Army of Virginia', 'Pope', '', [
+      corps('IX Corps', 'Reno', '', [
+        div('1st Division', 'Stevens', 'u_79ny u_28ma u_50pa u_8mi u_100pa u_46ny u_benjamin'),
+        div('2nd Division', 'Reno', 'u_21ma u_51ny u_51pa'),
+      ]),
+      corps('III Corps, Army of the Potomac', 'Heintzelman', '', [
+        div('1st Division', 'Kearny', 'u_robinson u_poe u_1ny u_38ny u_40ny u_4me u_randolph'),
+        div('2nd Division', 'Hooker', 'u_grover'),
+      ], { at: 'away' }),
+    ], { at: 'away' }),
+    army('Army of Northern Virginia', 'R. E. Lee', '', [
+      corps('Left Wing', 'Jackson', 'c_pelham c_fitzlee', [
+        div("Ewell's Division", 'Lawton', 'c_hays c_trimble c_lawton c_early'),
+        div('Light Division', 'A. P. Hill', 'c_branch c_field c_gregg c_thomas c_pender c_archer'),
+        div("Jackson's Division", 'Starke', 'c_starke c_grigsby'),
+      ], { at: { x: 10, y: 2 } }),
+      corps('Right Wing', 'Longstreet', 'c_gtanderson', [], { at: 'away' }),
+    ], { at: 'away' }),
+  ],
+
   'antietam-1862': [
     army('Army of the Potomac', 'McClellan', '', [
       corps('I Corps', 'Hooker', '', [

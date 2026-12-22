@@ -106,6 +106,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 14462 }, confederate: { total: 7298, killed: 1096, wounded: 6202 } },
     note: 'The Union figure covers the operations of August 16 to September 2. From the battle\'s Wikipedia article.',
   },
+  'chantilly-1862': {
+    strength: { union: side('about 6,000 engaged', 6000), confederate: side('about 20,000, not all engaged', 20000) },
+    losses: { union: { total: 1300 }, confederate: { total: 800 } },
+    note: WIKI,
+  },
   'antietam-1862': {
     strength: { union: side('53,632 engaged', 53632), confederate: side('30,646 engaged', 30646) },
     losses: { union: { total: 12410, killed: 2108, wounded: 9549, missing: 753 }, confederate: { total: 10316, killed: 1546, wounded: 7752, missing: 1018 } },

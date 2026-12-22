@@ -1,0 +1,11 @@
+Chantilly: picture for a Union victory
+======================================
+
+Shows:  The death of General Isaac Stevens.
+Battle: Battle of Chantilly, September 1, 1862
+Used:   in the newspaper after the battle, when the Union side wins
+By:     After Alonzo Chappel
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Death_of_General_Isaac_Stevens_(1818-62)_during_the_attack_on_Chantilly,_Viriginia_1862.jpg
+
+A historical picture, not pixel art. Cropped, resized and turned gray for the game.

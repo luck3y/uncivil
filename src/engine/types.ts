@@ -286,6 +286,11 @@ export interface Scenario {
   upstream?: 'west' | 'east';
   /** The battle starts before dawn: through turn `until`, fire from more than one tile away does `cut` (0-1) less damage. */
   dark?: { until: number; cut: number };
+  /**
+   * A cloudburst from turn `from` on. The powder is wet: fire from more than one tile away, and all fire back at an
+   * attacker, does `cut` (0-1) less damage. Whoever goes in with the bayonet has the best of it.
+   */
+  storm?: { from: number; cut: number };
   /** A battle of ships: boats count toward an army's strength, and so toward whether it breaks. */
   naval?: boolean;
   /** A ship whose loss ends the battle: `side` loses once `unit` is gone. */

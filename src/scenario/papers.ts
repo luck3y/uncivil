@@ -406,6 +406,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'secondbullrun-confederate', caption: 'General Stonewall Jackson. Photograph, 1862.' },
     },
   },
+  'chantilly-1862': {
+    place: 'Chantilly, Virginia',
+    wikipedia: wiki('Battle_of_Chantilly'),
+    realWinner: 'neither',
+    won: {
+      union: {
+        headline: 'JACKSON STOPPED IN THE STORM!',
+        deck: 'The road to Washington is open. It has cost the army two of its best generals.',
+        text: "Stonewall Jackson came around our army to cut it off, and was met at Ox Hill by a few regiments and a thunderstorm. General Isaac Stevens took the flag of the 79th New York from a wounded man, led the charge with it, and was killed holding it.\n\nGeneral Philip Kearny brought up his division, rode ahead in the rain to see who was there, and did not come back. The army is safe. General Pope says that he has the enemy where he wants him. He did not say where that was.",
+      },
+      confederate: {
+        headline: 'THE PIKE IS CUT!',
+        deck: 'General Jackson wakes from a nap, and takes the road to Washington.',
+        text: "General Jackson was asleep under a tree when the Yankees attacked him on Ox Hill. They have been made to regret waking him. His men hold the Ox Road tonight, and will hold the pike and everybody on it in the morning.\n\nThe rain spoiled every cartridge on the field. An officer asked to retire because his powder was wet, and was told that the enemy's was no drier. Our correspondent's notes are in the same condition, and he asks the reader to bear with him.",
+      },
+    },
+    history: {
+      headline: 'TWO GENERALS DEAD AT OX HILL',
+      deck: 'Jackson keeps the field. Pope keeps the road, and gets away.',
+      text: "Two days after Second Bull Run, Jackson marched around Pope to cut off his retreat. Isaac Stevens attacked him with one small division, and was killed carrying a flag. A thunderstorm broke, and men fought with bayonets because nothing would fire. Philip Kearny came to help, rode into the enemy's line by mistake, and was shot.\n\nThe armies stopped in the dark, close enough to walk into each other's camps. Pope reached Washington and lost his command. Lee sent Kearny's body back, and marched for Maryland.",
+      losses: 'Killed, wounded and missing: Union about 1,300, Confederate about 800.',
+    },
+    pictures: {
+      union: { file: 'chantilly-union', caption: 'The death of General Stevens, with the flag. After Alonzo Chappel.' },
+      confederate: { file: 'chantilly-confederate', caption: 'The death of General Kearny, in the rain. Drawing by Allen C. Redwood, 1885.' },
+    },
+  },
   'antietam-1862': {
     place: 'Sharpsburg, Maryland',
     wikipedia: wiki('Battle_of_Antietam'),

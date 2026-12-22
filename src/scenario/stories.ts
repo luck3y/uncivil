@@ -110,6 +110,21 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  isstevens: {
+    note: 'He was first in his class at West Point, and surveyed a railroad route to the Pacific. As governor of Washington Territory he forced treaties on its peoples that took most of their land, and declared martial law when judges objected. He was killed leading the charge at Chantilly, and was found with the flag still in his hands.',
+  },
+  hstevens: {
+    note: 'In 1870 he and a friend made the first recorded climb of Mount Rainier. They spent the night in an ice cave at the top, kept warm by steam from the volcano. He climbed it again when he was 63.',
+  },
+  poe: {
+    note: "Congress would not make him a general, so he went back to being an engineer. He was Sherman's, and oversaw the burning of Atlanta. Afterwards he built lighthouses on the Great Lakes, and the great lock at Sault Ste. Marie that has his name.",
+  },
+  lawton: {
+    note: 'A lawyer with a West Point education. After Antietam, where he was badly wounded, he had to find shoes for the whole Confederate army. There were not enough, and it was not for want of trying. Later he was president of the American Bar Association.',
+  },
+  lobranch: {
+    note: "He was brought up by an uncle who was Secretary of the Navy. As a congressman he challenged another one to a duel, and the police arrested everybody before it began. Sixteen days after Chantilly he was killed at Antietam, by one shot fired at a group of generals.",
+  },
   jrhawley: {
     note: 'He was born in North Carolina, and edited an antislavery newspaper in Hartford. Later he was governor of Connecticut, and a senator for 24 years. His wife Harriet, a cousin of Harriet Beecher Stowe, came south with him and wrote for their newspaper from Florida.',
   },

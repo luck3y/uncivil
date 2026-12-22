@@ -10,6 +10,8 @@ import { makeButton } from './widgets';
 
 // spelled out one by one so that the build finds and bundles each file
 const FILES: Record<string, string> = {
+  'chantilly-confederate': new URL('../assets/papers/chantilly-confederate.jpg', import.meta.url).href,
+  'chantilly-union': new URL('../assets/papers/chantilly-union.jpg', import.meta.url).href,
   'olustee-confederate': new URL('../assets/papers/olustee-confederate.jpg', import.meta.url).href,
   'olustee-union': new URL('../assets/papers/olustee-union.jpg', import.meta.url).href,
   'iuka-confederate': new URL('../assets/papers/iuka-confederate.jpg', import.meta.url).href,

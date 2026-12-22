@@ -10,6 +10,7 @@ import { CRATER_TRAP, MINE_CHANCE, MINE_DAMAGE, TERRAIN, UNIT_STATS } from '../e
 import {
   attackRange,
   isDark,
+  isStorm,
   isMortar,
   canFireFrom,
   CAMPAIGN_RULES,
@@ -212,6 +213,8 @@ export class BattleScene extends Phaser.Scene {
   /** Tutorial: the step the player is on, its instructions and its outlines on the map. */
   private step = 0;
   private night?: Phaser.GameObjects.Rectangle;
+  /** Rain over the map (Scenario.storm), seen only once it has started. */
+  private rain?: Phaser.GameObjects.TileSprite;
   private hintText: Phaser.GameObjects.Text | null = null;
   private lessonG: Phaser.GameObjects.Graphics | null = null;
   /** The list of lessons in the side panel, in the objectives' place, and its scrollbar. */
@@ -286,6 +289,7 @@ export class BattleScene extends Phaser.Scene {
     this.crabQuips = new Set();
     this.hintText = null;
     this.night = undefined;
+    this.rain = undefined;
     this.lessonG = null;
     this.lessonRows = [];
     this.lessonBar = null;
@@ -360,7 +364,8 @@ export class BattleScene extends Phaser.Scene {
     this.input.mouse?.disableContextMenu();
 
     this.mapLayer = drawTerrain(this, this.state);
-    if (scenario.dark) this.night = this.add.rectangle(MAP_X, MAP_Y, scenario.width * TILE, scenario.height * TILE, 0x0a1030).setOrigin(0);
+    if (scenario.storm) this.makeRain();
+    if (scenario.dark || scenario.storm) this.night = this.add.rectangle(MAP_X, MAP_Y, scenario.width * TILE, scenario.height * TILE, 0x0a1030).setOrigin(0);
     this.drawWayOff();
     this.drawLabels();
     this.flags = this.add.graphics();
@@ -577,6 +582,7 @@ export class BattleScene extends Phaser.Scene {
     // in a balance test the computer's turns go as fast as they can, without a sound
     this.pace(this.testing && !human);
     sfx.play((s, t) => s.turn(t, human));
+    if (isStorm(this.state) && this.state.active === this.state.scenario.firstSide && !this.testing) this.lightning();
     if (!this.testing || human) await this.banner();
     if (arrived.length) sfx.play((s, t) => s.reinforcements(t));
     for (const u of arrived) {
@@ -896,6 +902,31 @@ export class BattleScene extends Phaser.Scene {
     await this.playDialog([{ speaker: 'history', text: move.step.note }]);
     this.note = null;
     this.clearHistory();
+  }
+
+  /** Slanting rain, over the units but not in the way of the mouse. */
+  private makeRain() {
+    const { width, height } = this.state.scenario;
+    if (!this.textures.exists('rain')) {
+      const g = this.make.graphics({}, false);
+      g.fillStyle(0xcfe0f0, 0.55);
+      // short steps of pixels, down and to the left, like the rest of the drawing
+      for (const [x, y, n] of [[20, 6, 4], [70, 30, 5], [112, 12, 4], [44, 62, 5], [96, 78, 4], [14, 100, 4], [66, 108, 4]]) {
+        for (let i = 0; i < n; i++) g.fillRect(x - i * 2, y + i * 4, 2, 4);
+      }
+      g.generateTexture('rain', 128, 128);
+      g.destroy();
+    }
+    this.rain = this.add.tileSprite(MAP_X, MAP_Y, width * TILE, height * TILE, 'rain').setOrigin(0).setDepth(5).setVisible(false);
+    this.tweens.add({ targets: this.rain, tilePositionX: { from: 0, to: 128 }, tilePositionY: { from: 0, to: -256 }, duration: 620, repeat: -1 });
+  }
+
+  /** One soft flash over the map, and the thunder after it. */
+  private lightning() {
+    const { width, height } = this.state.scenario;
+    const flash = this.add.rectangle(MAP_X, MAP_Y, width * TILE, height * TILE, 0xe8f0ff).setOrigin(0).setDepth(5).setAlpha(0);
+    this.tweens.add({ targets: flash, alpha: { from: 0, to: 0.32 }, duration: 140, yoyo: true, hold: 60, onComplete: () => flash.destroy() });
+    sfx.play((s, t) => s.thunder(t + 0.5));
   }
 
   /** The edge a side must leave the map by, marked with a light band and arrows. */
@@ -2109,6 +2140,11 @@ export class BattleScene extends Phaser.Scene {
     // the night over the map, under the units, thins out toward dawn
     const dark = this.state.scenario.dark;
     if (dark) this.night?.setAlpha(this.state.turn > dark.until ? 0 : 0.28 + 0.27 * (1 - (this.state.turn - 1) / dark.until));
+    const storm = isStorm(this.state);
+    if (this.state.scenario.storm) {
+      this.night?.setAlpha(storm ? 0.32 : 0);
+      this.rain?.setVisible(storm);
+    }
     this.updateEvalBar?.();
     const s = this.state.active;
     const col = SIDE_COLORS[s];
@@ -2238,6 +2274,7 @@ export class BattleScene extends Phaser.Scene {
       if (this.state.scenario.rifles?.includes(focus.id)) out.push('Three rifles each: fires back at full strength');
       if (isMortar(this.state, focus) && !this.state.scenario.annihilation) out.push('Mortar: hits the land only, never ships');
       if (isDark(this.state)) out.push(`Too dark to aim: -${Math.round(this.state.scenario.dark!.cut * 100)}% damage beyond the next tile, through turn ${this.state.scenario.dark!.until}`);
+      if (isStorm(this.state)) out.push(`Wet powder: -${Math.round(this.state.scenario.storm!.cut * 100)}% damage beyond the next tile, and when firing back`);
       if (focus.type === 'ambulance') out.push(aidLeft(focus) ? `Can tend the wounded ${aidLeft(focus)} more time${aidLeft(focus) > 1 ? 's' : ''}` : 'Its supplies are used up');
       if (focus.stunned) out.push('Stunned by the mine: cannot fire back or act');
       if (terrainAt(this.state, focus.x, focus.y) === 'crater') out.push(`Down in the crater: +${Math.round((CRATER_TRAP - 1) * 100)}% damage taken`);

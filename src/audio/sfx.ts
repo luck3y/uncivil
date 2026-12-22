@@ -176,6 +176,13 @@ export class SfxSynth {
     this.tone(at + 0.05, flight - 0.05, 0.07, 'sine', 1700, 750, 0.08);
   }
 
+  /** A clap, and then a long roll going away over the hills. */
+  thunder(at: number) {
+    this.noise(at, 0.12, 0.45, { type: 'highpass', freq: 900 });
+    this.noise(at + 0.05, 2.6, 0.7, { type: 'lowpass', freq: 420, endFreq: 50 });
+    for (let i = 0; i < 4; i++) this.noise(at + 0.5 + i * rand(0.35, 0.5), 0.7, 0.4 - i * 0.08, { type: 'lowpass', freq: 220, endFreq: 45, attack: 0.15 });
+  }
+
   explosion(at: number) {
     this.tone(at, 0.6, 0.85, 'sine', 90, 28);
     this.noise(at, 0.9, 0.8, { type: 'lowpass', freq: 2400, endFreq: 80 });
