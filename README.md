@@ -22,6 +22,9 @@ npm install
 npm run dev        # opens a local dev server, usually http://localhost:5173
 ```
 
+On the dev server the running game is `window.__game`, for checks from the browser console, such as
+`__game.scene.getScene('battle').state`. Builds leave it out, so the live site has no such handle.
+
 Other commands:
 
 | Command | What it does |

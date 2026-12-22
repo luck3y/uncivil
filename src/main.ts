@@ -12,9 +12,16 @@ import { GAME_H, GAME_W } from './ui/theme';
 
 watchErrors();
 
+declare global {
+  interface Window {
+    /** The running game, for checks and screenshots from the browser console. Only in development (npm run dev). */
+    __game?: Phaser.Game;
+  }
+}
+
 void loadFonts().then(() => {
   document.getElementById('loading')?.remove();
-  return new Phaser.Game({
+  const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'game',
     width: GAME_W,
@@ -23,4 +30,7 @@ void loadFonts().then(() => {
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     scene: [TitleScene, SelectScene, CampaignScene, GalleryScene, AchievementsScene, UnitsScene, BattleScene],
   });
+  // the dev server only: the build leaves this out, so the live site has no such handle
+  if (import.meta.env.DEV) window.__game = game;
+  return game;
 });
