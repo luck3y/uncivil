@@ -145,6 +145,8 @@ export const COMMANDER_CRAB_GONE = [
 
 /** A commander, when the last crab sinks back into the ground and the two armies have only each other again. */
 export const COMMANDER_BACK_TO_WAR = [
+  'The crab is gone. We shall all be home by Christmas now. Some Christmas, anyway.',
+  'All quiet on the crab front. Back to the other front, then.',
   'The crabs are gone. Well. Where were we? Ah yes. Fix bayonets.',
   'Gentlemen, the crustacean emergency is over. Resume hating each other at once.',
   'Strange. For a moment there I almost liked the fellows across the field. It has passed.',
@@ -174,6 +176,21 @@ export const COMMANDER_RUDE_CRAB = [
 ];
 
 export const COMMANDER_CRAB_LINES = [
+  // borrowed from the next great war, and bent to the crab
+  'My center is giving way, my right is retreating, and there is a crab on my left. Situation excellent. I am attacking.',
+  'Retreat? Hell, no! The crab just got here!',
+  'Come on, you sons of guns, do you want to live forever? The crab certainly does.',
+  'It shall not pass! Unless it goes sideways. It is going sideways.',
+  'Lions led by donkeys, they will say of us. Lions eaten by a crab, more likely.',
+  'With our backs to the wall and our fronts to the crab, each one of us must fight on to the end.',
+  'The lamps are going out all over the field. We shall not see them lit again until the crab is dead.',
+  'Your country needs you. Specifically, it needs you to hit the crab.',
+  'If you know a better hole, go to it. The crab dug this one.',
+  'Crabs are far too important a matter to be left to the generals. Which is a pity, because here we are.',
+  'Over the top, boys, and mind the claws.',
+  'This is the crab to end all crabs. God willing.',
+  'We came, we saw, we were crabbed.',
+  'Veni, vidi, pisces, as Caesar said. Or near enough. My Latin is rusty and the crab is very close.',
   'Nobody at West Point covered this.',
   'Gentlemen, I have consulted the manual. There is no drill for "crab."',
   'Send word to Washington. No, Richmond. No, send it to both. Somebody ought to know.',
@@ -233,6 +250,7 @@ export function crabHeadline(who: string[]): string {
     `${a} DEMANDS TO KNOW WHO GAVE HIS ARMY CRABS`,
     `CRABS: ${a} LAST TO KNOW`,
     `${a} CRUSTACEOUSLY DEFEATED`,
+    `${a}: "WE CAME, WE SAW, WE WERE CRABBED"`,
   ];
   const two = [
     `${a} AND ${b} BOTH GET CRABS`,
@@ -529,6 +547,7 @@ export function crabCameo(scene: Phaser.Scene) {
 
 /** What it says when it has wiped out the army, one picked at random. */
 export const CRAB_TRIUMPH = [
+  'VENI. VIDI. VICI. Lateraliter. That is "sideways," for those of you who did not finish school.',
   'Silence at last. The field is mine. Back to the deep I go... until your drums wake me again.',
   'No more drums. No more bugles. Only the sound of the tide, and one very full crab.',
   'History will forget your names. It will remember mine. It will remember CLAW.',
