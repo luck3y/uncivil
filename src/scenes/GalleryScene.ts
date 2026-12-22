@@ -11,7 +11,6 @@ import { BONUS_EFFECT, bonusOfCharacter } from '../engine/bonus';
 import { isDrawn, makePortrait, portraitIds } from '../ui/portraits';
 import { loadCrab, CRAB_BIOS, CRAB_FACE, CRAB_HEARTS, CRAB_SAYINGS, CRAB_SPEAKER } from '../ui/crab';
 import { crabSeen } from '../ui/settings';
-import { showVideo } from '../ui/video';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 
@@ -22,62 +21,6 @@ const CELL_H = 182;
 const LEFT = 48;
 const TOP = 88;
 const FAINT = '#6b5d42';
-/** Videos on YouTube that play on someone's page, by who it is: with more than one, a random one each time. */
-const VIDEOS: Record<string, { id: string; title: string }[]> = {
-  picard: [{ id: 'gXB84fpWzg8', title: 'The Picard Song, by DarkMateria' }],
-  kirk: [
-    { id: 'wRnSnfiUI54', title: 'KHAAAAAAN! From Star Trek II: The Wrath of Khan' },
-    { id: 'hdjL8WXjlGI', title: 'The opening of Star Trek, 1966: to boldly go' },
-  ],
-  spock: [{ id: '2GHoW_x86eU', title: "Spock's farewell, from Star Trek II: The Wrath of Khan" }],
-  // Generals played in the film Gettysburg (1993). RON: on the page of its director, Ron Maxwell, who introduces the scene.
-  // Early, Rodes, A. P. Hill and Gibbon are in it too, but no clip of them was found.
-  relee: [
-    { id: 'NEx9ncWcYjc', title: 'Gettysburg (1993): Lee orders the attack' },
-    { id: '6dkkC7YzgXc', title: 'Gettysburg (1993): Lee reprimands Stuart' },
-  ],
-  stuart: [{ id: '6dkkC7YzgXc', title: 'Gettysburg (1993): Lee reprimands Stuart' }],
-  longstreet: [
-    { id: '_kP402-EoRo', title: 'Gettysburg (1993): Longstreet sends in Hood' },
-    { id: 't0Ni_TqhT6U', title: "Gettysburg (1993): the cannonade before Pickett's Charge" }, // RON
-  ],
-  hood: [{ id: '_kP402-EoRo', title: 'Gettysburg (1993): Hood protests his orders' }],
-  alexander: [{ id: 't0Ni_TqhT6U', title: "Gettysburg (1993): the cannonade before Pickett's Charge" }], // RON
-  pickett: [{ id: 'Rq_3qSwegu8', title: "Gettysburg (1993): Pickett's division is destroyed" }], // RON
-  armistead: [
-    { id: 'JUHnL6R39VM', title: 'Gettysburg (1993): Armistead rallies the division' },
-    { id: 'fVBsmgRMJG0', title: 'Gettysburg (1993): Armistead is mortally wounded' }, // RON
-  ],
-  heth: [{ id: 'yblwrMJ0OUM', title: 'Gettysburg (1993): Heth reports to Lee' }],
-  ewell: [{ id: 'HCLYrMCVODk', title: 'Gettysburg (1993): General Trimble tells Lee about Ewell' }],
-  chamberlain: [
-    { id: 'KBowND4qACI', title: "Gettysburg (1993): Chamberlain's charge on Little Round Top" },
-    { id: 'rjPdIwCD5_g', title: 'Gettysburg (1993): Bayonets!' },
-  ],
-  buford: [
-    { id: 'MmeYgoE_ZH4', title: 'Gettysburg (1993): Buford takes a stand' }, // RON
-    { id: 'qnIRFdtWKXk', title: 'Gettysburg (1993): Buford in the cupola, waiting for Reynolds' }, // RON
-  ],
-  reynolds: [
-    { id: '_j3XR2xHOtc', title: 'Gettysburg (1993): Reynolds and the I Corps arrive' },
-    { id: 'ScDpaUrNQ_I', title: 'Gettysburg (1993): Reynolds is shot' }, // RON
-  ],
-  hancock: [{ id: 'NyFy-wLdNZ0', title: "Gettysburg (1993): Hancock rides the line at Pickett's Charge" }], // RON
-  meade: [{ id: 'WE75h9ywURU', title: 'Gettysburg (1993): Meade arrives' }],
-};
-/** "Battle: post" lines, with the battles in the same post on one line. */
-function byPost(about: string[]): string[] {
-  const posts = new Map<string, string[]>();
-  for (const s of about) {
-    const i = s.indexOf(': ');
-    const post = i < 0 ? s : s.slice(i + 2);
-    posts.set(post, [...(posts.get(post) ?? []), ...(i < 0 ? [] : [s.slice(0, i)])]);
-  }
-  return [...posts].map(([post, battles]) => (battles.length ? `${battles.join(', ')}: ${post}` : post));
-}
-
-const VIDEO_W = 440;
-const VIDEO_H = 248;
 
 const TABS: [Tab, string][] = [
   ['union', 'Union'],
@@ -132,11 +75,8 @@ export class GalleryScene extends Phaser.Scene {
     drawBackdrop(this);
     drawHeading(this, 'Gallery');
     music.play('title');
-    this.optionsOpen = addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }));
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      sfx.hush();
-      this.stopVideo();
-    });
+    addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }));
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     panel(this, 30, 76, 1220, 568);
 
     const marks = this.add.graphics().setDepth(1);
@@ -209,23 +149,7 @@ export class GalleryScene extends Phaser.Scene {
     return this.add.container(x, y, [this.add.rectangle(0, 0, 56, 18, 0x7a2f22).setStrokeStyle(1, 0x2b2419), text]);
   }
 
-  private optionsOpen: () => boolean = () => false;
-  private video: ReturnType<typeof showVideo> | null = null;
-
-  /** The player lies over the whole game, so it makes way for the options. */
-  update() {
-    this.video?.cover(this.optionsOpen());
-  }
-
-  private stopVideo() {
-    if (!this.video) return;
-    this.video.remove();
-    this.video = null;
-    music.setQuiet(false);
-  }
-
   private closeDetail() {
-    this.stopVideo();
     this.detail?.destroy();
     this.detail = null;
     music.play('title'); // the crab's boss music stops when its page is put away
@@ -263,11 +187,9 @@ export class GalleryScene extends Phaser.Scene {
     const ch = p.character;
     const layer = (this.detail = this.add.container(0, 0).setDepth(50).setName(ch.id));
     const w = 820;
-    const videos = VIDEOS[ch.id];
-    const video = videos && Phaser.Utils.Array.GetRandom(videos);
-    const h = video ? 660 : 560; // taller, for the player under the portrait
+    const h = 560;
     const x = (GAME_W - w) / 2;
-    const y = video ? 30 : 80;
+    const y = 80;
     const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
     shade.on('pointerdown', () => this.closeDetail());
     const paper = this.add.zone(x, y, w, h).setOrigin(0).setInteractive();
@@ -280,11 +202,6 @@ export class GalleryScene extends Phaser.Scene {
     const crab = ch.id === CRAB_SPEAKER;
     // the crab's page brings its boss music
     if (crab) music.play('crab');
-    // and a few others bring a video, which waits to be pressed if the player has the music off
-    if (video) {
-      this.video = showVideo(this.game.canvas, video.id, video.title, { x: x + 34, y: y + 318, w: VIDEO_W, h: VIDEO_H }, music.isEnabled);
-      music.setQuiet(true);
-    }
     const commander = p.tab === 'union' || p.tab === 'confederate';
     const text = (ty: number, s: string, size: number, color: string, style = '') =>
       this.add.text(tx, ty, s, { ...lettering(size, style), color, lineSpacing: 2 }).setWordWrapWidth(tw);
@@ -316,14 +233,8 @@ export class GalleryScene extends Phaser.Scene {
       let ty = top;
       const bonus = commander ? bonusOfCharacter(ch) : undefined;
       if (bonus) ty += wrap(text(ty, `★ Battle bonus: ${bonus.name}, ${BONUS_EFFECT[bonus.kind]}${bonus.kind === 'guns' ? '' : ' for the units they lead'}, while on the field`, 16, '#8a5a00', 'bold')).height + 8;
-      if (video) {
-        // the list has to end above the player: battles in the same post go together, in smaller letters if need be
-        const list = wrap(text(ty, (commander && about.length > 3 ? byPost(about) : about).join('\n'), 16, INK)).setLineSpacing(5);
-        for (let size = 15; size >= 11 && list.y + list.height > y + 308; size--) list.setFontSize(size).setLineSpacing(3);
-        ty += list.height + 6;
-      } else for (const s of about) ty += wrap(text(ty, s, 16, INK)).height + 6;
-      const beside = video ? VIDEO_W + 20 : 0; // the story goes beside the player
-      if (story) items.push(...this.addStory(story, x + 34 + beside, Math.max(y + 312, ty), w - 68 - beside - narrow, bottom));
+      for (const s of about) ty += wrap(text(ty, s, 16, INK)).height + 6;
+      if (story) items.push(...this.addStory(story, x + 34, Math.max(y + 312, ty), w - 68 - narrow, bottom));
       const end = Math.max(...items.map((o) => (o as Phaser.GameObjects.Text).y + (o as Phaser.GameObjects.Text).height));
       return { items, end };
     };

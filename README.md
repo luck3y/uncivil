@@ -80,7 +80,7 @@ The list also holds **Annihilation** (see Annihilation above).
 
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away. You can't slip through a gap in the enemy line.
 - **Flanking:** each other friendly unit next to the target adds 10% to the damage, up to 30% for three. It works both ways: a unit that charges into a pocket takes more return fire. The attack forecast shows the bonus.
-- **Eval bar:** a thin bar down the map's left edge shows who is winning and by how much, like a chess engine's evaluation bar. Each side's colour fills it from one end, your own side's from the bottom. The leading side's chance of winning shows beside its end, and hovering over the bar names the side. While a giant crab is up it shows the crabs against everyone else instead (see Get crabby). It only shows the battle and changes nothing, so a battle with only the eval bar on doesn't count as one with advanced rules.
+- **Eval bar** (on by default): a thin bar down the map's left edge shows who is winning and by how much, like a chess engine's evaluation bar. Each side's colour fills it from one end, your own side's from the bottom. The leading side's chance of winning shows beside its end, and hovering over the bar names the side. While a giant crab is up it shows the crabs against everyone else instead (see Get crabby). It only shows the battle and changes nothing, so a battle with only the eval bar on doesn't count as one with advanced rules.
 
 Under **Campaign only** are rules that carry things from one battle of a campaign to the next. A single battle ignores them.
 
@@ -562,11 +562,6 @@ remembered in your browser. Browsers only start audio after a click or key press
 | Battle | Garryowen | Irish quickstep |
 | Battle | The Wearin' of the Green | Irish air common in 1860s fife books |
 | Battle | Rakes of Mallow | 18th-century quickstep |
-
-A few pages in the Gallery play a video in a YouTube player (`src/ui/video.ts`) instead (`VIDEOS` in
-`src/scenes/GalleryScene.ts`): Captain Picard's has "The Picard Song" by DarkMateria, Spock's his farewell to
-Captain Kirk, and Kirk's either a certain shout or the opening of the 1966 series, picked at random.
-Fourteen generals have a scene from the film *Gettysburg* (1993). The game holds no copy of any of them.
 
 Battle tunes play in shuffled order. All melodies are public domain. The ABC
 transcriptions come from the music21 corpus: Jack Campin's tidied "Colonial and Civil War

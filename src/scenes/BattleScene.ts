@@ -380,7 +380,7 @@ export class BattleScene extends Phaser.Scene {
       // the player's side at the foot of the bar, as in chess; the Union's when both or neither are played
       // without the eval bar rule it is still made, and shows only while a giant crab is up
       const bottom: Side = this.playMode === 'confederate' ? 'confederate' : 'union';
-      this.updateEvalBar = makeEvalBar(this, () => this.state, MAP_X + 4, MAP_Y + 4, this.state.scenario.height * TILE - 8, bottom, 45, hasRule(this.state, 'evalbar'));
+      this.updateEvalBar = makeEvalBar(this, () => this.state, MAP_X - 6, MAP_Y + 4, this.state.scenario.height * TILE - 8, bottom, 45, hasRule(this.state, 'evalbar'));
     }
     this.buildDialog();
     this.rebuildUnits();

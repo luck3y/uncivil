@@ -5,7 +5,7 @@ import { strength } from '../engine/rules';
 import type { GameState, Side } from '../engine/types';
 import { lettering, SIDE_COLORS } from './theme';
 
-const W = 12;
+const W = 8;
 const CRAB_COLOR = 0xd9622b;
 /** How much more a crab's strength counts than an army's: it hits much harder than it is hit. */
 const CRAB_WEIGHT = 2;
@@ -18,7 +18,7 @@ export function crabShare(state: GameState): number {
 }
 
 /**
- * The eval bar (an advanced rule): a thin bar down the map's left edge, filled from each end in a side's colour,
+ * The eval bar (an advanced rule): a thin bar down the map's left edge, mostly in the margin so that it covers no units, filled from each end in a side's colour,
  * like a chess engine's evaluation. `bottom` is the side whose share grows up from the foot of the bar, the
  * player's own where there is one. The leading side's chance shows beside its end, and hovering over the bar
  * names it. Call the returned function whenever the battle may have changed; the bar slides to its new place.
