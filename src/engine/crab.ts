@@ -12,6 +12,8 @@ import type { GameState, Point, Side, Unit, UnitType } from './types';
 /** The crab covers this many tiles on a side, from its top-left corner. */
 export const CRAB_SIZE = 4;
 export const CRAB_HP = 1000;
+/** The most crabs alive at once; when one dies, another can be called. */
+export const MAX_CRABS = 3;
 /** Tiles it scuttles each time it acts. */
 export const CRAB_MOVE = 3;
 /** Units next to it that it strikes each time it acts. */
@@ -109,9 +111,11 @@ function shoveTo(state: GameState, u: Unit): Point | null {
 
 /**
  * A crab bursts out of the ground at a random place clear of the other crabs: an empty one if there is one, or else
- * where it is least crowded, throwing the units there aside. Returns the new crab, or null if no crab fits.
+ * where it is least crowded, throwing the units there aside. Returns the new crab, or null if no crab fits or
+ * MAX_CRABS are already up.
  */
 export function spawnCrab(state: GameState): Crab | null {
+  if (liveCrabs(state).length >= MAX_CRABS) return null;
   const { width, height } = state.scenario;
   const spots: Point[] = [];
   for (let y = 0; y <= height - CRAB_SIZE; y++) for (let x = 0; x <= width - CRAB_SIZE; x++) if (!onCrab(state, x, y)) spots.push({ x, y });

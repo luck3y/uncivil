@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
-import { canHitCrab, crabAlive, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, liveCrabs, spawnCrab, CRAB_SIZE, type Crab, type CrabHit } from '../engine/crab';
+import { MAX_CRABS, canHitCrab, crabAlive, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, liveCrabs, spawnCrab, CRAB_SIZE, type Crab, type CrabHit } from '../engine/crab';
 import { pick, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
 import { nextAIAction } from '../engine/ai';
 import { historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
@@ -364,6 +364,11 @@ export class BattleScene extends Phaser.Scene {
     this.crabsCalled = 0;
     this.speakingCrab = null;
     const stopCrabby = watchCrabby(() => {
+      // no more than three at once; when one dies, another can come
+      if (liveCrabs(this.state).length + this.crabsCalled >= MAX_CRABS) {
+        this.popText(GAME_W / 2 - 160, MAP_Y + 40, `${MAX_CRABS} crabs at once is the most! Kill one first.`, '#ffd84a');
+        return;
+      }
       this.crabsCalled++;
       if (['idle', 'selected', 'menu', 'targeting', 'endWarning'].includes(this.mode)) void this.summonCrab();
     });

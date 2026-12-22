@@ -182,7 +182,7 @@ pinches up to two units beside it for 32 to 49% each. Whatever strikes it from n
 back. While it lives, the armies cannot fire on each other and must fight it. Objectives cannot be
 taken, nobody can win, and the turn limit waits: every turn the crab lives is added to it. When it
 dies, the battle carries on where it stopped, and its losses don't count toward breaking either army.
-Press the button again for another crab, as often as you like, even while others are still up: the
+Press the button again for another crab, up to three at once; when one dies, you can call another. The
 crabs are one faction, never fight each other, and each speaks for itself when it rises, moves, dies
 or wins. The war waits until the last of them is dead. It works in
 the tutorial too, where the lesson waits until the crab is dead. A battle a crab came up in doesn't
