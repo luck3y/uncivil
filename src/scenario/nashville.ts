@@ -66,7 +66,7 @@ export const NASHVILLE: Scenario = {
   firstSide: 'union',
   turnLimit: 14,
   turnLimitWinner: 'confederate',
-  routThreshold: { union: 0.1, confederate: 0.25 },
+  routThreshold: { union: 0.1, confederate: 0.2 },
   objectives: [
     { id: 'shys', name: "Shy's Hill", x: 8, y: 11, owner: 'confederate', capturedBy: 'union' },
     { id: 'negley', name: 'Fort Negley', x: 13, y: 2, owner: 'union', capturedBy: 'confederate' },
@@ -100,6 +100,7 @@ export const NASHVILLE: Scenario = {
     { id: 'u_stewart', side: 'union', type: 'cavalry', name: "Hatch's 1st Brigade (R. Stewart)", leader: 'Col. Robert R. Stewart', x: 1, y: 2, hp: 86 },
     { id: 'u_hammond', side: 'union', type: 'cavalry', name: "Knipe's 1st Brigade (Hammond)", leader: 'Brig. Gen. John Hammond', x: 0, y: 3, hp: 86 },
     { id: 'u_croxton', side: 'union', type: 'cavalry', name: '1st Division (Croxton)', leader: 'Brig. Gen. John Croxton', x: 0, y: 2, hp: 86 },
+    { id: 'u_horse', side: 'union', type: 'horse', name: 'Cavalry Corps Horse Artillery', leader: "Horse batteries of Wilson's corps", x: 1, y: 3, hp: 86 },
 
     // ---- Confederate: Cheatham's Corps ----
     { id: 'c_houghton', side: 'confederate', type: 'infantry', name: "Granbury's Texans (Broughton)", leader: 'Capt. Edward Broughton', x: 18, y: 6, hp: 92, order: { kind: 'defend', x: 18, y: 6, radius: 0 } },
@@ -138,7 +139,7 @@ export const NASHVILLE: Scenario = {
     { id: 'ajsmith', name: 'Andrew J. Smith', title: 'Maj. Gen., Army of the Tennessee', side: 'union', units: ['u_gilbert', 'u_reed'] },
     { id: 'mcarthur', name: 'John McArthur', title: "Brig. Gen., Smith's 1st Division", side: 'union', units: ['u_mcmillen', 'u_hubbard', 'u_hill'] },
     { id: 'schofield', name: 'John Schofield', title: 'Maj. Gen., XXIII Corps', side: 'union', units: ['u_cooper', 'u_doolittle', 'u_stiles', 'u_mehringer'] },
-    { id: 'wilson', name: 'James Wilson', title: 'Maj. Gen., Cavalry Corps', side: 'union', units: ['u_coon', 'u_stewart', 'u_hammond', 'u_croxton'] },
+    { id: 'wilson', name: 'James Wilson', title: 'Maj. Gen., Cavalry Corps', side: 'union', units: ['u_coon', 'u_stewart', 'u_hammond', 'u_croxton', 'u_horse'] },
     { id: 'hood', name: 'John Bell Hood', title: 'Gen., Army of Tennessee', side: 'confederate', at: { x: 12, y: 15 } },
     { id: 'cheatham', name: 'Benjamin Cheatham', title: "Maj. Gen., Cheatham's Corps", side: 'confederate', units: ['c_hoxton', 'c_field', 'c_watters', 'c_lowrey', 'c_tbsmith', 'c_lash', 'c_govan', 'c_houghton'] },
     { id: 'sdlee', name: 'Stephen D. Lee', title: "Lt. Gen., Lee's Corps", side: 'confederate', units: ['c_pettus', 'c_holtzclaw', 'c_stovall', 'c_gibson', 'c_deas', 'c_manigault'] },
@@ -154,7 +155,7 @@ export const NASHVILLE: Scenario = {
       "Take Shy's Hill. It holds up the left end of his second line.",
       'His left is weak: five small redoubts, and few men between them. Wheel around it with Smith and the cavalry.',
       'Keep his right busy with Steedman, so that nobody leaves it.',
-      "VICTORY: Capture Shy's Hill with infantry within 14 turns, or break the Confederate army (reduce it below 25% strength).",
+      "VICTORY: Capture Shy's Hill with infantry within 14 turns, or break the Confederate army (reduce it below 20% strength).",
       'DEFEAT: Lose Fort Negley, fail to win within 14 turns, or fall below 10% strength.',
     ],
     confederate: [
@@ -163,7 +164,7 @@ export const NASHVILLE: Scenario = {
       'The blow will fall on your left. Bring brigades over from the right before it is too late.',
       'Fall back from one line to the next while you still can.',
       "VICTORY: Hold Shy's Hill for 14 turns, capture Fort Negley with infantry, or break the Union army (reduce it below 10% strength).",
-      "DEFEAT: Lose Shy's Hill, or fall below 25% strength.",
+      "DEFEAT: Lose Shy's Hill, or fall below 20% strength.",
     ],
   },
 

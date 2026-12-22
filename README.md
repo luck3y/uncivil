@@ -259,7 +259,7 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 
 ### Gaines's Mill victory conditions
 
-- **Confederates** win by capturing Turkey Hill, or by breaking the Union army (below 12%).
+- **Confederates** win by capturing Turkey Hill, or by breaking the Union army (below 13%).
 - **Union** wins by holding Turkey Hill through turn 14, by capturing Gaines's Mill, or by breaking the Confederate army (below 15%).
 - Reinforcements arrive for the Union on turns 5 and 12, and for the Confederates on turns 5 and 8. The Confederate army cannot be broken before then.
 
@@ -313,14 +313,14 @@ Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 
 ### Gettysburg victory conditions
 
-- **Confederates** win by capturing Cemetery Hill, or by breaking the Union army (below 23%).
+- **Confederates** win by capturing Cemetery Hill, or by breaking the Union army (below 21%).
 - **Union** wins by holding Cemetery Hill through turn 17, or by breaking the Confederate army (below 17%).
 - Union reinforcements arrive on turns 2, 3 and 7; Confederate on turns 2, 3, 4, 7 and 11. The Union army cannot be broken before turn 7.
 
 ### Chickamauga victory conditions
 
 - **Confederates** win by capturing Snodgrass Hill, or by breaking the Union army (below 14%).
-- **Union** wins by holding Snodgrass Hill through turn 17, or by breaking the Confederate army (below 17%).
+- **Union** wins by holding Snodgrass Hill through turn 17, or by breaking the Confederate army (below 22%).
 - Union reinforcements arrive on turns 2 to 6, and Granger's two brigades on turn 11. Confederates arrive every turn from 2 to 9.
 
 ### Chattanooga victory conditions
@@ -344,7 +344,7 @@ Nobody won the real battle, so here either side can win by taking a place.
 
 ### Cold Harbor victory conditions
 
-- **Union** wins by capturing New Cold Harbor, or by breaking the Confederate army (below 20%).
+- **Union** wins by capturing New Cold Harbor, or by breaking the Confederate army (below 13%).
 - **Confederates** win by holding New Cold Harbor through turn 15, by capturing Old Cold Harbor, or by breaking the Union army (below 10%, after turn 6).
 
 ### Atlanta victory conditions
@@ -355,24 +355,24 @@ Nobody won the real battle, so here either side can win by taking a place.
 
 ### Cedar Creek victory conditions
 
-- **Confederates** win by capturing Sheridan's line on the Valley Pike, or by breaking the Union army (below 20%).
+- **Confederates** win by capturing Sheridan's line on the Valley Pike, or by breaking the Union army (below 21%).
 - **Union** wins by holding Sheridan's line through turn 16, or by breaking the Confederate army (below 12%).
 - Union reinforcements arrive with Sheridan on turn 8.
 
 ### Franklin victory conditions
 
 - **Union** wins by holding the Carter House through turn 14, by capturing Winstead Hill, or by breaking the Confederate army (below 10%, after turn 8).
-- **Confederates** win by capturing the Carter House, or by breaking the Union army (below 13%).
+- **Confederates** win by capturing the Carter House, or by breaking the Union army (below 10%).
 
 ### Nashville victory conditions
 
-- **Union** wins by capturing Shy's Hill within 14 turns, or by breaking the Confederate army (below 25%).
+- **Union** wins by capturing Shy's Hill within 14 turns, or by breaking the Confederate army (below 20%).
 - **Confederates** win by holding Shy's Hill through turn 14, by capturing Fort Negley, or by breaking the Union army (below 10%).
 
 ### Five Forks victory conditions
 
 - **Union** wins by capturing Five Forks, or by breaking the Confederate force (below 5%).
-- **Confederates** win by holding Five Forks through turn 14, or by breaking the Union force (below 23%).
+- **Confederates** win by holding Five Forks through turn 14, or by breaking the Union force (below 16%).
 - Union reinforcements arrive on turns 2, 5, 6 and 7. The Confederates get none. The Union force cannot be broken before the last of them arrive.
 
 ## Music
@@ -470,11 +470,11 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 `routThreshold`, `turnLimit`, reinforcement timing, and unit strengths.
 
 Computer-vs-computer results (200 games each), as the share of games the Union wins: Bull Run 56%,
-Wilson's Creek 57%, Fort Donelson 67%, Shiloh 42%, Gaines's Mill 43%, Second Bull Run 30%, Antietam 54%,
+Wilson's Creek 57%, Fort Donelson 67%, Shiloh 42%, Gaines's Mill 46%, Second Bull Run 30%, Antietam 54%,
 Perryville 49%, Fredericksburg 34%, Stones River 62%, Chancellorsville 62%, Champion Hill 64%,
-Brandy Station 61%, Gettysburg 69%, Chickamauga 64%, Chattanooga 52%, the Wilderness 61%,
-Spotsylvania 33%, Cold Harbor 25%, Atlanta 68%, Cedar Creek 44%, Franklin 67%, Nashville 61% and
-Five Forks 71%. The side that won the real battle is favoured, but neither side should be sure of winning.
+Brandy Station 61%, Gettysburg 71%, Chickamauga 70%, Chattanooga 52%, the Wilderness 61%,
+Spotsylvania 33%, Cold Harbor 34%, Atlanta 68%, Cedar Creek 49%, Franklin 69%, Nashville 57% and
+Five Forks 67%. The side that won the real battle is favoured, but neither side should be sure of winning.
 Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side
 from being routed before its last reinforcements are up.

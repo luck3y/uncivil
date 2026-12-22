@@ -63,7 +63,7 @@ export const FRANKLIN: Scenario = {
   firstSide: 'confederate',
   turnLimit: 14,
   turnLimitWinner: 'union',
-  routThreshold: { union: 0.13, confederate: 0.1 },
+  routThreshold: { union: 0.1, confederate: 0.1 },
   noRoutWhileWaiting: ['confederate'],
   objectives: [
     { id: 'carter', name: 'Carter House', x: 10, y: 6, owner: 'union', capturedBy: 'confederate' },
@@ -120,6 +120,7 @@ export const FRANKLIN: Scenario = {
     { id: 'c_chalmers', side: 'confederate', type: 'cavalry', name: "Chalmers's Cavalry Division", leader: 'Brig. Gen. James Chalmers', x: 2, y: 12, hp: 69, order: { kind: 'defend', x: 4, y: 9, radius: 3, untilTurn: 8 } },
     { id: 'c_buford', side: 'confederate', type: 'cavalry', name: "Buford's Cavalry Division", leader: 'Brig. Gen. Abraham Buford', x: 17, y: 13, order: { kind: 'defend', x: 19, y: 8, radius: 2 } },
     { id: 'c_whjackson', side: 'confederate', type: 'cavalry', name: "W. Jackson's Cavalry Division", leader: 'Brig. Gen. William H. Jackson', x: 20, y: 13, order: { kind: 'defend', x: 20, y: 8, radius: 2 } },
+    { id: 'c_morton', side: 'confederate', type: 'horse', name: "Forrest's Horse Artillery (Morton)", leader: 'Capt. John W. Morton', x: 19, y: 13, hp: 80, order: { kind: 'defend', x: 19, y: 9, radius: 2 } },
   ],
 
   reinforcements: [
@@ -144,7 +145,7 @@ export const FRANKLIN: Scenario = {
     { id: 'cheatham', name: 'Benjamin Cheatham', title: "Maj. Gen., Cheatham's Corps", side: 'confederate', units: ['c_hoxton', 'c_gist', 'c_gordon', 'c_strahl', 'c_carter', 'c_tbsmith', 'c_bullock', 'c_hrjackson'] },
     { id: 'cleburne', name: 'Patrick Cleburne', title: "Maj. Gen., Cleburne's Division", side: 'confederate', units: ['c_govan', 'c_granbury', 'c_lowrey'] },
     { id: 'apstewart', name: 'Alexander P. Stewart', title: "Lt. Gen., Stewart's Corps", side: 'confederate', units: ['c_shelley', 'c_quarles', 'c_reynolds', 'c_cockrell', 'c_sears', 'c_scott', 'c_adams', 'c_featherston', 'c_truehart'] },
-    { id: 'forrest', name: 'Nathan B. Forrest', title: 'Maj. Gen., Cavalry Corps', side: 'confederate', units: ['c_buford', 'c_whjackson', 'c_chalmers'] },
+    { id: 'forrest', name: 'Nathan B. Forrest', title: 'Maj. Gen., Cavalry Corps', side: 'confederate', units: ['c_buford', 'c_whjackson', 'c_chalmers', 'c_morton'] },
     { id: 'bate', name: 'William B. Bate', title: 'Commanding Bate\'s Division', side: 'confederate', units: ['c_tbsmith', 'c_bullock', 'c_hrjackson'] },
     { id: 'ejohnson', name: 'Edward "Allegheny" Johnson', title: 'Commanding Johnson\'s Division', side: 'confederate', units: ['c_deas', 'c_manigault', 'c_sharp', 'c_brantley'] },
     { id: 'narrator', name: 'November 1864', title: '', side: 'neutral' },
@@ -157,14 +158,14 @@ export const FRANKLIN: Scenario = {
       'Two of Wagner\'s brigades were left out in front by mistake. Bring them in on your first turn, or lose them.',
       'Opdycke stands behind the gap. Keep him there. Fort Granger shoots across the river.',
       'VICTORY: Hold the Carter House for 14 turns, capture Winstead Hill with infantry, or break the Confederate army (reduce it below 10% strength after turn 8).',
-      'DEFEAT: Lose the Carter House, or fall below 13% strength.',
+      'DEFEAT: Lose the Carter House, or fall below 10% strength.',
     ],
     confederate: [
       "You command Hood's army. The enemy's trench is two miles away, over open fields.",
       'Take the Carter House. The gap in the trench is right beside it.',
       'Two brigades stand out in front. Break them, and follow them in so closely that nobody dares to shoot.',
       'On the right the river squeezes you together, and Fort Granger shoots into your side. Johnson arrives on turn 8.',
-      'VICTORY: Capture the Carter House with infantry (it takes two or more turns), or break the Union army (reduce it below 13% strength).',
+      'VICTORY: Capture the Carter House with infantry (it takes two or more turns), or break the Union army (reduce it below 10% strength).',
       'DEFEAT: Lose Winstead Hill, fail to win within 14 turns, or fall below 10% strength after turn 8.',
     ],
   },

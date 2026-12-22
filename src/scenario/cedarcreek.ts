@@ -66,7 +66,7 @@ export const CEDAR_CREEK: Scenario = {
   firstSide: 'confederate',
   turnLimit: 16,
   turnLimitWinner: 'union',
-  routThreshold: { union: 0.2, confederate: 0.12 },
+  routThreshold: { union: 0.21, confederate: 0.12 },
   objectives: [{ id: 'line', name: "Sheridan's line", x: 15, y: 2, owner: 'union', capturedBy: 'confederate' }],
 
   units: [
@@ -100,6 +100,7 @@ export const CEDAR_CREEK: Scenario = {
     { id: 'u_lowell', side: 'union', type: 'cavalry', name: 'Reserve Brigade (Lowell)', leader: 'Col. Charles Russell Lowell', x: 10, y: 3, hp: 79, order: { kind: 'defend', x: 14, y: 3, radius: 1, untilTurn: 10 } },
     { id: 'u_pennington', side: 'union', type: 'cavalry', name: "Custer's 1st Brigade (Pennington)", leader: 'Col. Alexander Pennington', x: 6, y: 3, hp: 79, order: { kind: 'defend', x: 7, y: 3, radius: 2, untilTurn: 10 } },
     { id: 'u_wells', side: 'union', type: 'cavalry', name: "Custer's 2nd Brigade (Wells)", leader: 'Col. William Wells', x: 6, y: 2, hp: 79, order: { kind: 'defend', x: 8, y: 2, radius: 2, untilTurn: 10 } },
+    { id: 'u_horse', side: 'union', type: 'horse', name: 'Cavalry Corps Horse Artillery', leader: 'Horse batteries of the Cavalry Corps', x: 7, y: 2, hp: 79, order: { kind: 'defend', x: 8, y: 2, radius: 2, untilTurn: 10 } },
 
     // ---- Confederate: Gordon's column, on the Union side of the river already ----
     { id: 'c_evans', side: 'confederate', type: 'infantry', name: "Evans's Georgians", leader: 'Brig. Gen. Clement Evans', x: 13, y: 12, order: { kind: 'attack', halt: { from: 6 } } },
@@ -125,6 +126,7 @@ export const CEDAR_CREEK: Scenario = {
     { id: 'c_nelson', side: 'confederate', type: 'artillery', name: "Nelson's Guns", leader: 'Lt. Col. William Nelson', x: 3, y: 12, order: { kind: 'attack', halt: { from: 6 } } },
     { id: 'c_wickham', side: 'confederate', type: 'cavalry', name: "Wickham's Virginia Cavalry", leader: 'Brig. Gen. Thomas Rosser', x: 2, y: 4, hp: 80, order: { kind: 'defend', x: 3, y: 5, radius: 3 } },
     { id: 'c_funsten', side: 'confederate', type: 'cavalry', name: 'Laurel Brigade (Funsten)', leader: 'Col. Oliver Funsten', x: 2, y: 5, hp: 80, order: { kind: 'defend', x: 3, y: 5, radius: 3 } },
+    { id: 'c_thomson', side: 'confederate', type: 'horse', name: "Rosser's Horse Artillery", leader: 'Maj. James W. Thomson', x: 1, y: 4, hp: 80, order: { kind: 'defend', x: 3, y: 5, radius: 3 } },
   ],
 
   reinforcements: [
@@ -144,7 +146,7 @@ export const CEDAR_CREEK: Scenario = {
     { id: 'emory', name: 'William Emory', title: 'Brig. Gen., Nineteenth Corps', side: 'union', units: ['u_davis', 'u_thomas', 'u_birge', 'u_molineux', 'u_macauley', 'u_shunk', 'u_bradbury', 'u_currie'] },
     { id: 'hayes', name: 'Rutherford B. Hayes', title: "Col., Crook's command", side: 'union', units: ['u_devol', 'u_coates'] },
     { id: 'getty', name: 'George W. Getty', title: 'Brig. Gen., Sixth Corps', side: 'union', units: ['u_warner', 'u_lagrant', 'u_bidwell'] },
-    { id: 'custer', name: 'George A. Custer', title: 'Brig. Gen., cavalry division', side: 'union', units: ['u_pennington', 'u_wells'] },
+    { id: 'custer', name: 'George A. Custer', title: 'Brig. Gen., cavalry division', side: 'union', units: ['u_pennington', 'u_wells', 'u_horse'] },
     { id: 'early', name: 'Jubal Early', title: 'Lt. Gen., Army of the Valley', side: 'confederate', units: ['c_wharton', 'c_smitht', 'c_carter', 'c_nelson'] },
     { id: 'gordon', name: 'John B. Gordon', title: 'Maj. Gen., commanding the flank march', side: 'confederate', units: ['c_evans', 'c_peck', 'c_terry'] },
     { id: 'ramseur', name: 'Stephen Ramseur', title: 'Maj. Gen., infantry division', side: 'confederate', units: ['c_battle', 'c_grimes', 'c_cook', 'c_cox'] },
@@ -163,13 +165,13 @@ export const CEDAR_CREEK: Scenario = {
       "The Sixth Corps is your best. The hill by Middletown's cemetery is a good place to stand.",
       'Sheridan arrives on turn 8 with men who had run away. Then it is your turn to attack.',
       "VICTORY: Hold Sheridan's line on the Pike for 16 turns, or break the Confederate army (reduce it below 12% strength).",
-      "DEFEAT: Lose Sheridan's line, or fall below 20% strength.",
+      "DEFEAT: Lose Sheridan's line, or fall below 21% strength.",
     ],
     confederate: [
       "You command Jubal Early's army: half the size of Sheridan's, hungry, and where nobody expects it.",
       "Gordon and Kershaw stand right beside the sleeping camps. Hit hard, and do not stop.",
       "Get through Middletown and up the Pike before Sheridan comes back on turn 8. After that, time is against you.",
-      "VICTORY: Capture Sheridan's line on the Pike with infantry (it takes two or more turns), or break the Union army (reduce it below 20% strength).",
+      "VICTORY: Capture Sheridan's line on the Pike with infantry (it takes two or more turns), or break the Union army (reduce it below 21% strength).",
       'DEFEAT: Fail to win within 16 turns, or fall below 12% strength.',
     ],
   },

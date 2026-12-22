@@ -1,0 +1,9 @@
+Giant crab portrait
+===================
+
+Made with PixelLab. A 256x256 portrait of a giant enemy crab, on a transparent background, kept for a unit
+planned for later; the game does not use it yet. Front three-quarter view: a rust-red shell armored with
+riveted, tarnished bronze-khaki plates, spines along the claws and legs, two huge pincers raised, small dark
+eyes and steel-gray mouthparts.
+
+It is the reference image for the giant crab unit prompt in giant-crab-prompt.md.

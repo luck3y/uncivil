@@ -88,6 +88,7 @@ export const SPOTSYLVANIA: Scenario = {
     { id: 'c_gregg', side: 'confederate', type: 'infantry', name: "Field's Texas Brigade (Gregg)", leader: 'Brig. Gen. John Gregg', x: 3, y: 8, order: { kind: 'defend', x: 3, y: 8, radius: 0 } },
     { id: 'c_bratton', side: 'confederate', type: 'infantry', name: "Field's Division (Bratton)", leader: 'Col. John Bratton', x: 2, y: 8, order: { kind: 'defend', x: 2, y: 8, radius: 0 } },
     { id: 'c_haskell', side: 'confederate', type: 'artillery', name: 'First Corps Guns (Haskell)', leader: 'Maj. John Haskell', x: 4, y: 9, order: { kind: 'defend', x: 4, y: 9, radius: 1 } },
+    { id: 'c_sharpshooters', side: 'confederate', type: 'sharpshooter', name: 'Laurel Hill Sharpshooters', leader: "Marksmen of Anderson's corps", x: 3, y: 9, hp: 60, order: { kind: 'defend', x: 3, y: 8, radius: 1 } },
     // ---- Confederate: Ewell's Second Corps, in the Mule Shoe ----
     { id: 'c_doles', side: 'confederate', type: 'infantry', name: "Rodes's Division (Doles)", leader: 'Brig. Gen. George Doles', x: 8, y: 6, order: { kind: 'defend', x: 8, y: 6, radius: 0 } },
     { id: 'c_daniel', side: 'confederate', type: 'infantry', name: "Rodes's Division (Daniel)", leader: 'Brig. Gen. Junius Daniel', x: 8, y: 7, order: { kind: 'defend', x: 8, y: 7, radius: 0 } },
@@ -146,7 +147,7 @@ export const SPOTSYLVANIA: Scenario = {
     { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate', at: { x: 11, y: 10 } },
     { id: 'ewell', name: 'Richard S. Ewell', title: 'Lt. Gen., Second Corps', side: 'confederate', units: ['c_doles', 'c_daniel', 'c_ramseur', 'c_walker', 'c_witcher', 'c_steuart', 'c_page'] },
     { id: 'gordon', name: 'John B. Gordon', title: 'Brig. Gen., Second Corps', side: 'confederate', units: ['c_evans', 'c_hoffman', 'c_rjohnston'] },
-    { id: 'rhanderson', name: 'Richard H. Anderson', title: 'Maj. Gen., First Corps', side: 'confederate', units: ['c_henagan', 'c_humphreys', 'c_gregg', 'c_bratton', 'c_haskell'] },
+    { id: 'rhanderson', name: 'Richard H. Anderson', title: 'Maj. Gen., First Corps', side: 'confederate', units: ['c_henagan', 'c_humphreys', 'c_gregg', 'c_bratton', 'c_haskell', 'c_sharpshooters'] },
     { id: 'barlow', name: 'Francis C. Barlow', title: 'Commanding 1st Division', side: 'union', units: ['u_miles', 'u_brooke'] },
     { id: 'birney', name: 'David B. Birney', title: 'Commanding 3rd Division', side: 'union', units: ['u_ward', 'u_crocker'] },
     { id: 'tgstevenson', name: 'Thomas G. Stevenson', title: 'Commanding 1st Division', side: 'union', units: ['u_leasure'] },

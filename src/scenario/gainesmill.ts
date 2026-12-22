@@ -60,7 +60,7 @@ export const GAINES_MILL: Scenario = {
   firstSide: 'confederate',
   turnLimit: 14,
   turnLimitWinner: 'union',
-  routThreshold: { union: 0.12, confederate: 0.15 },
+  routThreshold: { union: 0.13, confederate: 0.15 },
   noRoutWhileWaiting: ['confederate'],
   objectives: [
     { id: 'turkey', name: 'Turkey Hill', x: 13, y: 7, owner: 'union', capturedBy: 'confederate' },
@@ -70,6 +70,7 @@ export const GAINES_MILL: Scenario = {
   units: [
     // ---- Union: Morell's division, on the left and in the center ----
     { id: 'u_butterfield', side: 'union', type: 'infantry', name: "Morell's 3rd Brigade (Butterfield)", leader: 'Brig. Gen. Daniel Butterfield', x: 10, y: 9, order: { kind: 'defend', x: 10, y: 9, radius: 1 } },
+    { id: 'u_berdan', side: 'union', type: 'sharpshooter', name: '1st U.S. Sharpshooters', leader: 'Col. Hiram Berdan', x: 9, y: 7, hp: 60, order: { kind: 'defend', x: 9, y: 7, radius: 1 } },
     { id: 'u_martindale', side: 'union', type: 'infantry', name: "Morell's 1st Brigade (Martindale)", leader: 'Brig. Gen. John Martindale', x: 10, y: 7, order: { kind: 'defend', x: 10, y: 7, radius: 1 } },
     { id: 'u_griffin', side: 'union', type: 'infantry', name: "Morell's 2nd Brigade (Griffin)", leader: 'Brig. Gen. Charles Griffin', x: 11, y: 5, order: { kind: 'defend', x: 11, y: 5, radius: 1 } },
     { id: 'u_weeden', side: 'union', type: 'artillery', name: "Morell's Guns (Weeden)", leader: 'Capt. William Weeden', x: 11, y: 8, order: { kind: 'defend', x: 11, y: 8, radius: 1 } },
@@ -142,7 +143,7 @@ export const GAINES_MILL: Scenario = {
   ],
 
   characters: [
-    { id: 'porter', name: 'Fitz John Porter', title: 'Brig. Gen., V Corps', side: 'union', at: { x: 13, y: 7 }, units: ['u_seymour', 'u_reynolds', 'u_meade'] },
+    { id: 'porter', name: 'Fitz John Porter', title: 'Brig. Gen., V Corps', side: 'union', at: { x: 13, y: 7 }, units: ['u_seymour', 'u_reynolds', 'u_meade', 'u_berdan'] },
     { id: 'mcclellan', name: 'George B. McClellan', title: 'Maj. Gen., Army of the Potomac', side: 'union', at: { x: 13, y: 16 } },
     { id: 'butterfield', name: 'Daniel Butterfield', title: 'Brig. Gen., V Corps', side: 'union', units: ['u_butterfield'] },
     { id: 'meagher', name: 'Thomas F. Meagher', title: 'Brig. Gen., Irish Brigade', side: 'union', units: ['u_meagher'] },
@@ -168,14 +169,14 @@ export const GAINES_MILL: Scenario = {
       'Slocum comes over the bridge on turn 5, and two more brigades on turn 12. McClellan has sixty thousand other men. He will not send them.',
       'VICTORY: Hold Turkey Hill for 14 turns, until it is dark, or break the Confederate army (reduce it below 15% strength after turn 8).',
       "Capturing Gaines's Mill with infantry would also win, if you are feeling bold.",
-      'DEFEAT: Lose Turkey Hill, or fall below 12% strength.',
+      'DEFEAT: Lose Turkey Hill, or fall below 13% strength.',
     ],
     confederate: [
       "You command Lee's army. This is its first great battle under him, and Richmond is listening.",
       'Take Turkey Hill, on the far side of the swamp. A. P. Hill is here already. Longstreet and D. H. Hill wait until you are all in line.',
       'Jackson was supposed to be here this morning. Ewell comes on turn 5, the rest of them on turn 8.',
       'One brigade at a time will not do it. Hit the whole line at once, and then push where it bends.',
-      'VICTORY: Capture Turkey Hill with infantry (it takes two or more turns), or break the Union army (reduce it below 12% strength).',
+      'VICTORY: Capture Turkey Hill with infantry (it takes two or more turns), or break the Union army (reduce it below 13% strength).',
       "DEFEAT: Lose Gaines's Mill, fail to win within 14 turns, or fall below 15% strength after turn 8.",
     ],
   },

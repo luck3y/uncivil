@@ -67,7 +67,7 @@ export const FIVE_FORKS: Scenario = {
   turnLimit: 14,
   turnLimitWinner: 'confederate',
   noRoutWhileWaiting: ['union'],
-  routThreshold: { union: 0.23, confederate: 0.05 },
+  routThreshold: { union: 0.16, confederate: 0.05 },
   objectives: [{ id: 'forks', name: 'Five Forks', x: 9, y: 4, owner: 'confederate', capturedBy: 'union' }],
 
   units: [
@@ -86,7 +86,7 @@ export const FIVE_FORKS: Scenario = {
     { id: 'c_wallace', side: 'confederate', type: 'infantry', name: "Wallace's South Carolinians", leader: 'Brig. Gen. William Wallace', x: 12, y: 5, hp: 100, order: { kind: 'defend', x: 12, y: 5, radius: 1 } },
     { id: 'c_ransom', side: 'confederate', type: 'infantry', name: "Ransom's North Carolinians", leader: 'Brig. Gen. Matt Ransom', x: 14, y: 5, hp: 100, order: { kind: 'defend', x: 14, y: 5, radius: 1 } },
     { id: 'c_pegram', side: 'confederate', type: 'artillery', name: "Pegram's Guns", leader: 'Col. William Pegram', x: 9, y: 5, hp: 100, order: { kind: 'defend', x: 9, y: 5, radius: 1 } },
-    { id: 'c_mcgregor', side: 'confederate', type: 'artillery', name: "McGregor's Horse Artillery", leader: 'Maj. William McGregor', x: 5, y: 5, hp: 100, order: { kind: 'defend', x: 5, y: 5, radius: 1 } },
+    { id: 'c_mcgregor', side: 'confederate', type: 'horse', name: "McGregor's Horse Artillery", leader: 'Maj. William McGregor', x: 5, y: 5, hp: 100, order: { kind: 'defend', x: 5, y: 5, radius: 1 } },
     // ---- Confederate: cavalry ----
     { id: 'c_beale', side: 'confederate', type: 'cavalry', name: "Rooney Lee's Virginians (Beale)", leader: 'Brig. Gen. Richard Beale', x: 3, y: 5, hp: 90, order: { kind: 'defend', x: 4, y: 6, radius: 3 } },
     { id: 'c_barringer', side: 'confederate', type: 'cavalry', name: "Barringer's North Carolinians", leader: 'Brig. Gen. Rufus Barringer', x: 2, y: 5, hp: 90, order: { kind: 'defend', x: 3, y: 5, radius: 3 } },
@@ -156,13 +156,13 @@ export const FIVE_FORKS: Scenario = {
       'Custer arrives on turn 2. The infantry of the Fifth Corps arrives in the east on turns 5 to 7.',
       'The weak spot is the east end of the works, the angle.',
       'VICTORY: Capture Five Forks with infantry (capturing takes two or more turns), or break the Confederate force (reduce it below 5% strength).',
-      'DEFEAT: Fail to win within 14 turns, or fall below 23% strength after turn 7.',
+      'DEFEAT: Fail to win within 14 turns, or fall below 16% strength after turn 7.',
     ],
     confederate: [
       "You command Pickett's force, the last men Lee can spare. If Five Forks falls, so does the railroad, and then Richmond.",
       'You get no reinforcements. The enemy gets thirteen brigades, most of them on turns 5 to 7.',
       'On the first day you are the stronger side. Hit the cavalry then, but be back in your works in time.',
-      'VICTORY: Hold Five Forks for 14 turns, or break the Union force (reduce it below 23% strength after turn 7).',
+      'VICTORY: Hold Five Forks for 14 turns, or break the Union force (reduce it below 16% strength after turn 7).',
       'DEFEAT: Lose Five Forks, or fall below 5% strength.',
     ],
   },

@@ -61,7 +61,7 @@ export const COLD_HARBOR: Scenario = {
   firstSide: 'confederate',
   turnLimit: 15,
   turnLimitWinner: 'confederate',
-  routThreshold: { union: 0.1, confederate: 0.2 },
+  routThreshold: { union: 0.1, confederate: 0.13 },
   noRoutWhileWaiting: ['union'],
   objectives: [
     { id: 'new', name: 'New Cold Harbor', x: 6, y: 7, owner: 'confederate', capturedBy: 'union' },
@@ -89,6 +89,7 @@ export const COLD_HARBOR: Scenario = {
     { id: 'c_law', side: 'confederate', type: 'infantry', name: "Field's Alabamians (Law)", leader: 'Brig. Gen. Evander Law', x: 8, y: 2, order: { kind: 'defend', x: 8, y: 2, radius: 1 } },
     { id: 'c_hunton', side: 'confederate', type: 'infantry', name: "Pickett's Virginians (Hunton)", leader: 'Brig. Gen. Eppa Hunton', x: 7, y: 7, order: { kind: 'defend', x: 6, y: 7, radius: 1 } },
     { id: 'c_cabell', side: 'confederate', type: 'artillery', name: 'First Corps Guns (Cabell)', leader: 'Col. Henry Cabell', x: 8, y: 4, order: { kind: 'defend', x: 8, y: 4, radius: 1 } },
+    { id: 'c_sharpshooters', side: 'confederate', type: 'sharpshooter', name: "Kershaw's Sharpshooters", leader: "Sharpshooter battalion of Kershaw's division", x: 7, y: 5, hp: 60, order: { kind: 'defend', x: 7, y: 5, radius: 0 } },
     // ---- Confederate: Hoke's Division ----
     { id: 'c_clingman', side: 'confederate', type: 'infantry', name: "Hoke's North Carolinians (Clingman)", leader: 'Brig. Gen. Thomas Clingman', x: 10, y: 8, order: { kind: 'defend', x: 10, y: 8, radius: 1 } },
     { id: 'c_colquitt', side: 'confederate', type: 'infantry', name: "Hoke's Georgians (Colquitt)", leader: 'Brig. Gen. Alfred Colquitt', x: 10, y: 9, order: { kind: 'defend', x: 10, y: 9, radius: 0 } },
@@ -120,6 +121,7 @@ export const COLD_HARBOR: Scenario = {
         { id: 'u_tyler', side: 'union', type: 'infantry', name: "Gibbon's 4th Brigade (Tyler)", leader: 'Brig. Gen. Robert Tyler', x: 21, y: 10, hp: 90 },
         { id: 'u_smyth', side: 'union', type: 'infantry', name: "Gibbon's 3rd Brigade (Smyth)", leader: 'Col. Thomas Smyth', x: 21, y: 9, hp: 90 },
         { id: 'u_tidball', side: 'union', type: 'artillery', name: 'II Corps Guns (Tidball)', leader: 'Col. John Tidball', x: 20, y: 14, hp: 90 },
+        { id: 'u_sharpshooters', side: 'union', type: 'sharpshooter', name: '1st U.S. Sharpshooters', leader: "Birney's division, II Corps", x: 20, y: 12, hp: 60 },
       ],
     },
     {
@@ -141,9 +143,9 @@ export const COLD_HARBOR: Scenario = {
     { id: 'wright', name: 'Horatio Wright', title: 'Maj. Gen., VI Corps', side: 'union', units: ['u_truex', 'u_bfsmith', 'u_penrose', 'u_lagrant', 'u_tompkins'] },
     { id: 'upton', name: 'Emory Upton', title: 'Brig. Gen., VI Corps', side: 'union', units: ['u_upton'] },
     { id: 'wfsmith', name: 'William F. Smith', title: 'Maj. Gen., XVIII Corps', side: 'union', units: ['u_burnham', 'u_henry', 'u_stannard', 'u_stedman', 'u_drake', 'u_elder'], at: { x: 22, y: 3 } },
-    { id: 'hancock', name: 'Winfield S. Hancock', title: 'Maj. Gen., II Corps', side: 'union', units: ['u_mckeen', 'u_tyler', 'u_smyth', 'u_miles', 'u_brooke', 'u_byrnes', 'u_tidball'], at: { x: 22, y: 12 } },
+    { id: 'hancock', name: 'Winfield S. Hancock', title: 'Maj. Gen., II Corps', side: 'union', units: ['u_mckeen', 'u_tyler', 'u_smyth', 'u_miles', 'u_brooke', 'u_byrnes', 'u_tidball', 'u_sharpshooters'], at: { x: 22, y: 12 } },
     { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate', at: { x: 5, y: 6 } },
-    { id: 'rhanderson', name: 'Richard H. Anderson', title: 'Lt. Gen., First Corps', side: 'confederate', units: ['c_wofford', 'c_bryan', 'c_humphreys', 'c_gtanderson', 'c_law', 'c_cabell', 'c_hunton', 'c_keitt'] },
+    { id: 'rhanderson', name: 'Richard H. Anderson', title: 'Lt. Gen., First Corps', side: 'confederate', units: ['c_wofford', 'c_bryan', 'c_humphreys', 'c_gtanderson', 'c_law', 'c_cabell', 'c_hunton', 'c_keitt', 'c_sharpshooters'] },
     { id: 'hoke', name: 'Robert Hoke', title: "Maj. Gen., Hoke's Division", side: 'confederate', units: ['c_clingman', 'c_colquitt', 'c_hagood', 'c_martin', 'c_read'] },
     { id: 'breckinridge', name: 'John C. Breckinridge', title: "Maj. Gen., Breckinridge's Division", side: 'confederate', units: ['c_echols', 'c_wharton', 'c_finegan', 'c_lane', 'c_king'], at: { x: 5, y: 14 } },
     { id: 'barlow', name: 'Francis C. Barlow', title: 'Commanding 1st Division', side: 'union', units: ['u_miles', 'u_brooke', 'u_byrnes'] },
@@ -162,7 +164,7 @@ export const COLD_HARBOR: Scenario = {
       'Take New Cold Harbor. Smith arrives from the north on turn 3, and Hancock from the south on turn 6.',
       'There is a gap in the line by the swampy ravine. Nobody on the other side has noticed it yet.',
       'Do not attack everywhere at once. That has been tried.',
-      'VICTORY: Capture New Cold Harbor with infantry (it takes two or more turns), or break the Confederate army (reduce it below 20% strength).',
+      'VICTORY: Capture New Cold Harbor with infantry (it takes two or more turns), or break the Confederate army (reduce it below 13% strength).',
       'DEFEAT: Lose Old Cold Harbor, fail to win within 15 turns, or fall below 10% strength after turn 6.',
     ],
     confederate: [
@@ -171,7 +173,7 @@ export const COLD_HARBOR: Scenario = {
       'Watch the road in the middle, and the gap by the swampy ravine. Hunton is your only reserve.',
       'Breckinridge comes up on the right on turn 6, at the same time as Hancock.',
       'VICTORY: Hold New Cold Harbor for 15 turns, capture Old Cold Harbor with infantry (it takes two or more turns), or break the Union army (reduce it below 10% strength after turn 6).',
-      'DEFEAT: Lose New Cold Harbor, or fall below 20% strength.',
+      'DEFEAT: Lose New Cold Harbor, or fall below 13% strength.',
     ],
   },
 

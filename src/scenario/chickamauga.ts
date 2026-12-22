@@ -68,7 +68,7 @@ export const CHICKAMAUGA: Scenario = {
   firstSide: 'union',
   turnLimit: 17,
   turnLimitWinner: 'union',
-  routThreshold: { union: 0.14, confederate: 0.17 },
+  routThreshold: { union: 0.14, confederate: 0.22 },
   objectives: [{ id: 'snodgrass', name: 'Snodgrass Hill', x: 7, y: 4, owner: 'union', capturedBy: 'confederate' }],
 
   units: [
@@ -83,6 +83,7 @@ export const CHICKAMAUGA: Scenario = {
 
     // ---- Confederate: first across the creek ----
     { id: 'c_davidson', side: 'confederate', type: 'cavalry', name: "Forrest's Cavalry (Davidson)", leader: 'Brig. Gen. Henry Davidson', x: 17, y: 4, hp: 80, order: { kind: 'hold', radius: 3, untilTurn: 3 } },
+    { id: 'c_morton', side: 'confederate', type: 'horse', name: "Forrest's Horse Artillery (Morton)", leader: 'Capt. John W. Morton', x: 18, y: 4, hp: 60, order: { kind: 'hold', radius: 3, untilTurn: 3 } },
     { id: 'c_wilson', side: 'confederate', type: 'infantry', name: "Wilson's Brigade", leader: 'Col. Claudius Wilson', x: 18, y: 5, hp: 90 },
   ],
 
@@ -188,7 +189,7 @@ export const CHICKAMAUGA: Scenario = {
     { id: 'wilder', name: 'John T. Wilder', title: 'Col., the Lightning Brigade', side: 'union', units: ['u_wilder'] },
     { id: 'granger', name: 'Gordon Granger', title: 'Maj. Gen., Reserve Corps', side: 'union', units: ['u_whitaker', 'u_mitchell'] },
     { id: 'bragg', name: 'Braxton Bragg', title: 'Gen., Army of Tennessee', side: 'confederate', at: { x: 18, y: 12 } },
-    { id: 'forrest', name: 'Nathan Bedford Forrest', title: 'Brig. Gen., cavalry', side: 'confederate', units: ['c_davidson', 'c_wilson'] },
+    { id: 'forrest', name: 'Nathan Bedford Forrest', title: 'Brig. Gen., cavalry', side: 'confederate', units: ['c_davidson', 'c_wilson', 'c_morton'] },
     { id: 'polk', name: 'Leonidas Polk', title: 'Lt. Gen., right wing', side: 'confederate', units: ['c_jackson', 'c_smith', 'c_govan', 'c_walthall'] },
     { id: 'cleburne', name: 'Patrick Cleburne', title: 'Maj. Gen., division commander', side: 'confederate', units: ['c_lpolk', 'c_wood', 'c_deshler', 'c_semple'] },
     { id: 'breckinridge', name: 'John C. Breckinridge', title: 'Maj. Gen., division commander', side: 'confederate', units: ['c_helm', 'c_stovall', 'c_adams'] },
@@ -206,7 +207,7 @@ export const CHICKAMAUGA: Scenario = {
       "You command Rosecrans's army. The enemy is across the creek and wants to cut you off from Chattanooga.",
       'More brigades come up the LaFayette Road on turns 2 to 6, but the enemy grows faster than you do.',
       'Keep some men near Snodgrass Hill. If the line breaks, that is where you must make your stand.',
-      'VICTORY: Hold Snodgrass Hill for 17 turns, or break the Confederate army (reduce it below 17% strength).',
+      'VICTORY: Hold Snodgrass Hill for 17 turns, or break the Confederate army (reduce it below 22% strength).',
       'DEFEAT: Lose Snodgrass Hill, or fall below 14% strength.',
       "Granger's reserve marches to the sound of the guns from the north on turn 11.",
     ],
@@ -215,7 +216,7 @@ export const CHICKAMAUGA: Scenario = {
       "Your brigades come over the creek a few at a time, from turn 2 to turn 9. Longstreet's are the last.",
       'The log breastworks by the Kelly field are deadly. The Union center, by the Brotherton farm, has none.',
       'VICTORY: Capture Snodgrass Hill with infantry (capturing takes two or more turns), or break the Union army (reduce it below 14% strength).',
-      'DEFEAT: Fail to win within 17 turns, or fall below 17% strength.',
+      'DEFEAT: Fail to win within 17 turns, or fall below 22% strength.',
       "Beware of Wilder's brigade. Its men carry seven-shot Spencer rifles.",
     ],
   },
