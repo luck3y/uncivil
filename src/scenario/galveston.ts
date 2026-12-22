@@ -80,17 +80,18 @@ export const GALVESTON: Scenario = {
 
   units: [
     // ---- Union: the squadron, and three companies on the wharf ----
-    { id: 'u_42mass', side: 'union', type: 'infantry', name: '42nd Massachusetts (3 companies)', leader: 'Col. Isaac Burrell', x: 12, y: 1, hp: 80, order: { kind: 'hold', radius: 0 } },
-    { id: 'u_harrietlane', side: 'union', type: 'gunboat', name: 'USS Harriet Lane', leader: 'Cmdr. Jonathan Wainwright', x: 10, y: 2, hp: 75 },
-    { id: 'u_owasco', side: 'union', type: 'gunboat', name: 'USS Owasco', leader: 'Her captain', x: 14, y: 2, hp: 65 },
-    { id: 'u_clifton', side: 'union', type: 'gunboat', name: 'USS Clifton', leader: 'Her captain', x: 7, y: 0, hp: 73 },
+    { id: 'u_42mass', side: 'union', type: 'infantry', name: '42nd Massachusetts (3 companies)', leader: 'Col. Isaac Burrell', x: 12, y: 1, hp: 82, order: { kind: 'hold', radius: 0 } },
+    { id: 'u_harrietlane', side: 'union', type: 'gunboat', name: 'USS Harriet Lane', leader: 'Cmdr. Jonathan Wainwright', x: 10, y: 2, hp: 77 },
+    { id: 'u_owasco', side: 'union', type: 'gunboat', name: 'USS Owasco', leader: 'Her captain', x: 14, y: 2, hp: 67 },
+    // one ship by the wharf, or the computer's battle turns on its first few moves
+    { id: 'u_clifton', side: 'union', type: 'gunboat', name: 'USS Clifton', leader: 'Her captain', x: 7, y: 0, hp: 75, order: { kind: 'defend', x: 12, y: 1, radius: 3 } },
     // aground on Pelican Spit: she can fire, but she cannot move
-    { id: 'u_westfield', side: 'union', type: 'gunboat', name: 'USS Westfield', leader: 'Cmdr. William Renshaw', x: 16, y: 1, hp: 70, order: { kind: 'hold', radius: 0 } },
+    { id: 'u_westfield', side: 'union', type: 'gunboat', name: 'USS Westfield', leader: 'Cmdr. William Renshaw', x: 16, y: 1, hp: 72, order: { kind: 'hold', radius: 0 } },
 
     // ---- Confederate: Magruder's army, in the town since the night ----
-    { id: 'c_cook', side: 'confederate', type: 'infantry', name: 'Wharf Assault Column', leader: 'With the scaling ladders', x: 11, y: 5, hp: 70 },
-    { id: 'c_texans1', side: 'confederate', type: 'infantry', name: 'Texas Infantry', leader: 'Over the trestle in the night', x: 8, y: 6, hp: 80 },
-    { id: 'c_texans2', side: 'confederate', type: 'infantry', name: 'Texas Infantry (reserve)', leader: 'Over the trestle in the night', x: 5, y: 8, hp: 70 },
+    { id: 'c_cook', side: 'confederate', type: 'infantry', name: 'Wharf Assault Column', leader: 'With the scaling ladders', x: 11, y: 5, hp: 75 },
+    { id: 'c_texans1', side: 'confederate', type: 'infantry', name: 'Texas Infantry', leader: 'Over the trestle in the night', x: 8, y: 6, hp: 85 },
+    { id: 'c_texans2', side: 'confederate', type: 'infantry', name: 'Texas Infantry (reserve)', leader: 'Over the trestle in the night', x: 5, y: 8, hp: 75 },
     { id: 'c_strand', side: 'confederate', type: 'artillery', name: 'Guns on the Strand', leader: 'Texas gunners', x: 9, y: 5, hp: 80 },
     { id: 'c_wharves', side: 'confederate', type: 'artillery', name: 'Guns at the Wharves', leader: 'Texas gunners', x: 15, y: 5, hp: 80 },
     // ---- Confederate: the cottonclads, coming down the bay ----

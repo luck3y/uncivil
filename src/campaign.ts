@@ -37,6 +37,8 @@ export interface Campaign {
   merit: Record<string, number>;
   /** Commanders whose standing changed in the battle fought last. */
   careerNews: CareerNews[];
+  /** The veterans and careers as they were before the battle fought last, for when it is fought again. */
+  before?: { battle: string; veterans: Record<string, number>; merit: Record<string, number> };
 }
 
 export interface CareerNews {
@@ -74,20 +76,27 @@ try {
   /* storage unavailable or damaged: no campaign */
 }
 
+/** Stars, or standings, out of a save: whole numbers from `min` to `max`, without anything damaged. */
+function tallies(saved: unknown, min: number, max: number): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [k, n] of Object.entries(saved ?? {})) if (typeof n === 'number' && Number.isFinite(n)) out[k] = Math.max(min, Math.min(max, Math.round(n)));
+  return out;
+}
+
 function load(c: (Partial<Campaign> & { won?: Record<string, boolean> }) | null): Campaign | null {
   if (!c || !(c.side === null || isSide(c.side))) return null;
   const results: Record<string, BattleRecord> = {};
   for (const [id, r] of Object.entries(c.results ?? {})) if (isSide(r?.winner)) results[id] = r;
   // older versions saved only whether the player won
   if (c.side && !c.results) for (const [id, won] of Object.entries(c.won ?? {})) results[id] = { winner: won ? c.side : other(c.side) };
-  const veterans: Record<string, number> = {};
-  for (const [k, n] of Object.entries(c.veterans ?? {})) if (typeof n === 'number' && n > 0) veterans[k] = Math.min(MAX_STARS, Math.round(n));
+  const stars = (saved: unknown) => Object.fromEntries(Object.entries(tallies(saved, 0, MAX_STARS)).filter(([, n]) => n > 0));
+  const veterans = stars(c.veterans);
   const veteranNews = Array.isArray(c.veteranNews) ? c.veteranNews.filter((v) => typeof v?.lineage === 'string' && typeof v.stars === 'number') : [];
   const order = Array.isArray(c.order) ? c.order.filter((id) => typeof id === 'string' && !!results[id]) : [];
-  const merit: Record<string, number> = {};
-  for (const [k, n] of Object.entries(c.merit ?? {})) if (typeof n === 'number') merit[k] = Math.max(-MERIT_MAX, Math.min(MERIT_MAX, Math.round(n)));
+  const merit = tallies(c.merit, -MERIT_MAX, MERIT_MAX);
+  const before = typeof c.before?.battle === 'string' && results[c.before.battle] ? { battle: c.before.battle, veterans: stars(c.before.veterans), merit: tallies(c.before.merit, -MERIT_MAX, MERIT_MAX) } : undefined;
   const careerNews = Array.isArray(c.careerNews) ? c.careerNews.filter((v) => typeof v?.id === 'string' && typeof v.name === 'string' && isSide(v.side)) : [];
-  return { side: c.side, results, annihilation: c.annihilation === true, advanced: ruleList(c.advanced), veterans, veteranNews, order, merit, careerNews };
+  return { side: c.side, results, annihilation: c.annihilation === true, advanced: ruleList(c.advanced), veterans, veteranNews, order, merit, careerNews, before };
 }
 
 function save() {
@@ -127,11 +136,22 @@ export function endCampaign() {
 /** Whether the campaign uses one of the campaign rules. */
 export const campaignRule = (c: Campaign, rule: AdvancedRule): boolean => c.advanced.includes(rule);
 
-/** Note how a battle of the campaign ended, and what it did to the veterans. `state` is the battle as it ended. */
+/**
+ * Note how a battle of the campaign ended, and what it did to the veterans and the generals. `state` is the battle
+ * as it ended. The battle fought last can be fought again as if the first time had not happened. An older one fought
+ * again only changes its result: its brigades and generals have been through other battles since.
+ */
 export function recordBattle(id: string, result: BattleRecord, state?: GameState) {
   if (!campaign) return;
+  const again = !!campaign.results[id];
   campaign.results[id] = result;
-  campaign.order = [...campaign.order.filter((b) => b !== id), id];
+  if (again && campaign.order.at(-1) !== id) return save();
+  if (again && campaign.before?.battle === id) {
+    campaign.veterans = { ...campaign.before.veterans };
+    campaign.merit = { ...campaign.before.merit };
+  } else if (again) return save(); // a campaign from before this was kept: what it did can't be undone, so it isn't done twice
+  else campaign.before = { battle: id, veterans: { ...campaign.veterans }, merit: { ...campaign.merit } };
+  if (!again) campaign.order = [...campaign.order, id];
   if (state && campaignRule(campaign, 'veterans')) campaign.veteranNews = updateVeterans(campaign, state);
   if (state && campaignRule(campaign, 'generals')) campaign.careerNews = updateCareers(campaign, state);
   save();
@@ -342,11 +362,36 @@ export function standing(c: Campaign): Standing {
   return { points, left, winner, tieBroken: !onPoints && !!winner };
 }
 
+/**
+ * The battle whose winner is rewarded in `battle`: the one before it by date or, with Choose your next battle, the one
+ * fought just before it.
+ */
+function rewardedFor(c: Campaign, battle: Scenario): Scenario | undefined {
+  const byDate = BATTLES[BATTLES.findIndex((b) => b.id === battle.id) - 1];
+  if (!campaignRule(c, 'choose')) return byDate;
+  const at = c.order.indexOf(battle.id);
+  const id = (at < 0 ? c.order : c.order.slice(0, at)).at(-1);
+  return id ? BATTLES.find((b) => b.id === id) : at < 0 ? byDate : undefined;
+}
+
+/** With Choose your next battle, the calendar can jump: a line that says so when `next` is not the next by date. */
+export function calendarNote(c: Campaign, next: Scenario): string {
+  const at = BATTLES.indexOf(next);
+  const there = theaterOf(next);
+  const other: Theater = there === 'East' ? 'West' : 'East';
+  if (BATTLES.some((b, i) => i > at && c.results[b.id])) return `The calendar goes back to ${next.date}, in the ${there}, where the war has some catching up to do.`;
+  if (BATTLES.some((b, i) => i < at && !c.results[b.id])) return `The calendar moves on to ${next.date}, in the ${there}. The ${other} can catch up later.`;
+  return '';
+}
+
 /** The extra unit that a side brings to `battle` for winning the one before it. A historical replay has none. */
 export function campaignEdge(c: Campaign, battle: Scenario): { side: Side; text: string; unit: UnitSpec } | null {
-  const before = BATTLES[BATTLES.findIndex((b) => b.id === battle.id) - 1];
+  const before = rewardedFor(c, battle);
   const side = before && c.results[before.id]?.winner;
   if (!side || !battle.edge) return null;
   if (c.side ? c.side !== side : getHistorical()) return null;
-  return { side, ...battle.edge[side] };
+  const edge = battle.edge[side];
+  // its text tells of the battle before by date: after another, a plainer one
+  const written = BATTLES[BATTLES.findIndex((b) => b.id === battle.id) - 1] === before;
+  return { side, unit: edge.unit, text: written ? edge.text : `Your win at ${before.title} means that more men can be spared: ${edge.unit.name} joins you here.` };
 }

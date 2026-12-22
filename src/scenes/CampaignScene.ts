@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getAdvanced, getAnnihilation, watchRules } from '../ui/settings';
-import { campaignEdge, campaignRule, careersIn, endCampaign, getCampaign, lastFought, readiness, LOSS_POINTS, nextBattle, openBattles, pointsFor, theaterOf, standing, startCampaign, veteransIn, victories, WIN_POINTS, type Campaign } from '../campaign';
+import { calendarNote, campaignEdge, campaignRule, careersIn, endCampaign, getCampaign, lastFought, readiness, LOSS_POINTS, nextBattle, openBattles, pointsFor, theaterOf, standing, startCampaign, veteransIn, victories, WIN_POINTS, type Campaign } from '../campaign';
 import { lineageName } from '../engine/veterans';
 import { changesGame } from '../engine/rules';
 import type { Scenario, Side, WinReason } from '../engine/types';
@@ -196,7 +196,7 @@ export class CampaignScene extends Phaser.Scene {
     await loadPictures(this, b.id);
     const extra = {
       label: c.side ? 'Fight it again' : 'Watch it again',
-      note: 'The new result will replace this one in your campaign once the battle is over.',
+      note: `The new result will replace this one in your campaign once the battle is over.${campaignRule(c, 'veterans') || campaignRule(c, 'generals') ? (c.order.at(-1) === b.id ? ' So will what it did to your brigades and generals.' : ' Your brigades and generals stay as they are.') : ''}`,
       go: () => {
         const data: BattleOptions = { battle: b.id, mode: c.side ?? 'watch', campaign: true, annihilation: c.annihilation, advanced: c.advanced };
         startBattle(this, data);
@@ -306,6 +306,8 @@ export class CampaignScene extends Phaser.Scene {
       if (!c.side) body.push(`The ${SIDE_COLORS[last.winner].name} army won at ${before.title}.`);
       else body.push(last.winner === c.side ? `${before.title} was a victory.` : `${before.title} was a defeat, but the war is not over.`);
     }
+    const calendar = calendarNote(c, next);
+    if (calendar) body.push(calendar);
     body.push(c.side ? CAMPAIGN_STORY[next.id][c.side] : next.blurb);
     const edge = campaignEdge(c, next);
     if (edge) body.push(c.side ? `★ ${edge.text}` : `★ ${edge.unit.name} joins the ${SIDE_COLORS[edge.side].name} army, as a reward for that win.`);
@@ -323,7 +325,20 @@ export class CampaignScene extends Phaser.Scene {
       body.push(`Campaign points: Union ${points.union}, Confederate ${points.confederate}`);
     }
     const story = this.text(SX + 26, 118, body.join('\n\n'), 18).setWordWrapWidth(SW - 52);
-    for (const size of [19, 18, 17, 16, 15, 14, 13]) if (story.setFontSize(size).setLineSpacing(size > 17 ? 3 : 1).height <= 420) break;
+    const ROOM = 430;
+    for (const size of [19, 18, 17, 16]) if (story.setFontSize(size).setLineSpacing(size > 17 ? 3 : 1).height <= ROOM) break;
+    // with more to say than fits at a readable size, it scrolls
+    if (story.height > ROOM) {
+      story.setWordWrapWidth(SW - 52 - 40);
+      // by whole lines, so that none is cut in half
+      const total = story.getWrappedText().length;
+      const line = (story.height + story.lineSpacing) / total;
+      const visible = Math.floor(ROOM / line);
+      const show = (row: number) => story.setY(118 - row * line).setCrop(0, row * line, story.width, visible * line);
+      show(0);
+      // the wheel is for whatever the pointer is over: the map zooms with it
+      makeScrollbar(this, SX + SW - 56, 118, ROOM, { total, visible, onScroll: show, paused: () => this.reading || this.input.activePointer.x < SX });
+    }
 
     const half = waiting?.campaign && waiting.id === next.id;
     if (half) {

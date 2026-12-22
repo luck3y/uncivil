@@ -20,13 +20,8 @@ they come up.
 ## Campaign
 
 - [ ] **Branching battles:** winning some battles opens others, beyond the plain East/West choice of *Choose your next battle*.
-- [ ] **Reward texts** (`edge` in each scenario) name the battle before by date ("Your win at Antietam…"). With *Choose your next battle*, a reward only arrives once that battle has been fought. Consider rewarding the battle fought last in the same theater, with texts to match.
-- [ ] **Story texts** (`CAMPAIGN_STORY`) assume date order; some may read oddly when the theaters are played out of step.
-- [ ] **Fight it again** replays an old battle and updates veterans and careers again, so they can be farmed. Decide whether a replay should count for them.
 - [ ] **Losses carry over** often hits its 60% floor in computer-vs-computer campaigns (the battles are bloody). Tune `WEAR` and `MIN_READY` after some real play.
-- [ ] **Campaign screen text** shrinks to 14px when every campaign rule has something to say. Give the story more room, or move the notes to a panel of their own.
 - [ ] Balance the battles with the campaign rules on: veterans and promotions make the winning side stronger over time.
-- [ ] **Galveston balances on a knife's edge** when the computer plays both sides: 1% more or less damage swings the Union from 43% to 0% or 75% of the wins. Its opening moves seem to decide it. Give the Union squadron steadier orders, then test again.
 - [ ] **Bull Run watched in the browser:** Ken never saw a Union win computer vs computer (vanilla settings), while the simulator, 13 watched games here and five older versions all give the Union 40-60%. Unexplained; Balance test on the live site would show whether it still happens.
 
 ## Campaign map
