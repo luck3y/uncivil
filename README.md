@@ -173,7 +173,7 @@ ended, and click it to start the count again. Each battle, play mode, computer
 difficulty and set of rules keeps its own count. Campaigns and the tutorial are not
 affected, and the switch lasts until the page is closed.
 
-**Get crabby** (a **Summon crab** button, also under **Advanced**) is just for fun. Press it in a
+**Get crabby** (a button, also under **Advanced**) is just for fun. Press it in a
 battle and the ground rumbles, the Options window closes, and a giant enemy crab bursts out at a random
 spot, covering 4x4 tiles. It cuts off whatever is being said, and on the computer's turn it comes up
 between its moves.

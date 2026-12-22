@@ -528,11 +528,10 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   addSwitch(at.historical, 'Historical mode', getHistorical, setHistorical);
   addSwitch(at.notes, 'Skip historical notes', getSkipNotes, setSkipNotes);
   addSwitch(at.balance, 'Balance test', getBalanceTest, setBalanceTest);
-  // the panel gets out of the way, so the crab's arrival can be seen
   // a button, not a switch: it calls the crab each time. The panel gets out of the way, so it can be seen
   layer.add([
     label(at.crabby, 'Get crabby'),
-    makeButton(scene, x + sliderX, at.crabby - 13, w - sliderX - 28, 26, 'Summon crab', () => {
+    makeButton(scene, x + sliderX, at.crabby - 13, w - sliderX - 28, 26, 'Get crabby', () => {
       close?.();
       getCrabby();
     }, { fontSize: 13 }),
