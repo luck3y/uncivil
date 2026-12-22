@@ -24,6 +24,42 @@ def warm(sheet, col, row):
                 sheet.putpixel((x, y), (min(255, r + 20), min(255, g + 2), max(0, b - 16), a))
 
 
+def lift(n, rows, lefts):
+    """A sheet that came on white, with its cells a little off the grid: cut the men out, and stand each at the bottom of his cell."""
+    sheet, out = load(n), Image.new('RGBA', (4 * CELL, 4 * CELL))
+    for r, (top, bottom) in enumerate(rows):
+        for c, left in enumerate(lefts):
+            man = sheet.crop((left, top, min(left + CELL, (lefts + (255,))[c + 1]), bottom))
+            w, h = man.size
+            px = man.load()
+
+            def white(x, y, least=140):
+                low, high = min(px[x, y][:3]), max(px[x, y][:3])
+                return low >= least and high - low < 30
+
+            edge = [(x, y) for x in range(w) for y in range(h) if (y == 0 or x in (0, w - 1)) and white(x, y)]
+            seen = set(edge)
+            while edge:
+                x, y = edge.pop()
+                for i in (-1, 0, 1):
+                    for k in (-1, 0, 1):
+                        at = (x + i, y + k)
+                        # across a corner only through pure white, or the way leads through the outline
+                        if 0 <= at[0] < w and 0 <= at[1] < h and at not in seen and white(*at, 225 if i and k else 140):
+                            seen.add(at)
+                            edge.append(at)
+            for at in seen:
+                px[at] = (0, 0, 0, 0)
+            # specks that touch no other pixel
+            for x in range(w):
+                for y in range(h):
+                    near = [px[a, b][3] for a in range(max(0, x - 1), min(w, x + 2)) for b in range(max(0, y - 1), min(h, y + 2))]
+                    if px[x, y][3] and sum(near) <= 2 * 255 and y < h - 2:
+                        px[x, y] = (0, 0, 0, 0)
+            out.paste(man, (c * CELL, (r + 1) * CELL - h))
+    return out
+
+
 OUT.mkdir(parents=True, exist_ok=True)
 
 first = load(1)
@@ -237,3 +273,46 @@ twentyfirst = load(21)
 for spot in ((239, 46), (255, 63)):
     twentyfirst.putpixel(spot, (0, 0, 0, 0))
 save(twentyfirst, 21)
+twentysecond = lift(22, ((0, 64), (65, 127), (128, 190), (192, 256)), (0, 61, 126, 190))
+# Tom Custer came without his small light moustache
+for y, line in enumerate(('..mmmmmmm..', '.mmhhmmhmmm', 'mmm..ss..mm'), 41):
+    for x, spot in enumerate(line, CELL + 35):
+        if spot != '.':
+            color = {'m': (0xA8, 0x78, 0x45), 'h': (0xC4, 0x96, 0x5C), 's': (0x7A, 0x50, 0x2E)}[spot]
+            twentysecond.putpixel((x, y), (*color, 255))
+# French slept through his portrait: half open his eyes
+WHITE, PUPIL = (0xF0, 0xEC, 0xE8, 255), (0x1A, 0x0C, 0x0B, 255)
+for x, color in ((32, WHITE), (33, PUPIL), (34, PUPIL), (35, WHITE), (45, WHITE), (46, PUPIL), (47, PUPIL)):
+    twentysecond.putpixel((CELL + x, CELL + 31), color)
+# Trimble shaved his chin: he borrows that of Custis Lee beside him, and keeps his own moustache
+for y in range(43, 60):
+    for x in range(28, 48):
+        old = twentysecond.getpixel((2 * CELL + x, 3 * CELL + y))
+        moustache = y <= 45 and (x < 37 or x > 44)
+        new = twentysecond.getpixel((3 * CELL + x - 1, 3 * CELL + y))
+        if new[3] and old[3] and not moustache:
+            twentysecond.putpixel((2 * CELL + x, 3 * CELL + y), new)
+save(twentysecond, 22)
+twentythird = lift(23, ((0, 64), (65, 128), (129, 191), (193, 256)), (0, 62, 126, 191))
+# D. R. Jones, a Confederate, came in Union navy: give him a gray coat without shoulder straps, and a gold collar
+NAVY = {0x22273B: 0x5F6670, 0x1E2337: 0x5F6670, 0x181C31: 0x525963, 0x121628: 0x444A53}
+left, top = 3 * CELL, CELL
+collar, todo = set(), [(20, 50)]
+while todo:
+    x, y = todo.pop()
+    r, g, b, a = twentythird.getpixel((left + x, top + y))
+    if (x, y) not in collar and (r << 16 | g << 8 | b) in NAVY:
+        collar.add((x, y))
+        todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+for y in range(43, CELL):
+    for x in range(CELL):
+        r, g, b, a = twentythird.getpixel((left + x, top + y))
+        new = NAVY.get(r << 16 | g << 8 | b)
+        strap = y >= 57 and (x < 14 or x > 55) and r + g + b > 75
+        if (x, y) in collar:
+            new = 0xC59051 if (x * 5 + y * 3) % 11 < 2 else 0xA0723A
+        elif strap or (x, y) == (11, 59):
+            new = 0x5F6670 if x < 14 else 0x525963
+        if new and a:
+            twentythird.putpixel((left + x, top + y), (new >> 16, new >> 8 & 255, new & 255, 255))
+save(twentythird, 23)

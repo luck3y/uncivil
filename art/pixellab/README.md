@@ -136,6 +136,12 @@ Hackleman, Fuller, Mower, Crocker; Hébert, Martin Green, Cabell, Rogers; Lovell
 Asboth, Carr, Vandever, Pettigrew; Hatton, Jenkins, Little, McIntosh; Pike, Watie, Slack, Greer.
 `portraits-21-sheet.png` has the people of Iuka, Olustee and Chantilly, from [portraits-21-prompts.md](portraits-21-prompts.md): Sanborn, Sears, Hawley, Fribley;
 Barton, James Montgomery, Hallowell, Swails; Hazard Stevens, Poe, Whitfield, Finegan; Colquitt, Harrison, Lawton, Branch.
+`portraits-22-sheet.png` has the people of Malvern Hill and Sailor's Creek, and division commanders, from [portraits-22-prompts.md](portraits-22-prompts.md): Hunt, Tom Custer, Humphreys, Keifer;
+Steinwehr, William French, Richard Johnson, Robinson; Baird, Crawford, Devens, Devin; Edward Hatch, Chilton, Trimble, Custis Lee.
+`portraits-23-sheet.png` has more division commanders, from [portraits-23-prompts.md](portraits-23-prompts.md): Kimball, Morell, Negley, Ruger;
+Morgan Smith, Wheaton, Alpheus Williams, David R. Jones; Patton Anderson, John C. Brown, Gist, John Pegram; Rosser, W. H. T. Walker, Walthall, Withers.
+Claude made sheets 22 and 23 with PixelLab's `create_image_pro_flash`, which takes 2,000 characters: the prompts were shortened, and sheet 21 gave the style.
+It fails on a transparent background at this size, so they came on white, with the cells a few pixels off the grid. `build_portraits.py` cuts the men out.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the

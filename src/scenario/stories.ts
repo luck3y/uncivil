@@ -12,6 +12,83 @@ export interface Story {
 }
 
 export const STORIES: Record<string, Story> = {
+  // division commanders of sheets 22 and 23
+  steinwehr: {
+    note: 'He first came to America to fight in the Mexican War, was turned down, and went home again with a wife from Alabama. After the Civil War he made maps and wrote geography books for schools.',
+  },
+  whfrench: {
+    note: "Before the war he was Stonewall Jackson's commanding officer in Florida. They got on so badly that each filed charges against the other. His daughter Anna married John Clem, the famous drummer boy.",
+  },
+  rwjohnson: {
+    note: "In August 1862 he was sent to drive John Hunt Morgan's raiders out of Tennessee. Morgan captured him instead. In 1881 he ran for governor of Minnesota, and lost.",
+  },
+  jcrobinson: {
+    note: 'West Point expelled him for insubordination, and the army took him back the next year. In 1861 he held Fort McHenry with 60 men by making it look as if many more were about to arrive.',
+  },
+  baird: {
+    note: 'He taught mathematics at West Point before the war. One of his students was James McNeill Whistler, who did better as a painter.',
+  },
+  swcrawford: {
+    note: 'He was the army doctor at Fort Sumter, and commanded some of its guns when the first shots were fired. Four years later he was at Appomattox. Very few men saw both the beginning and the end.',
+  },
+  devens: {
+    note: "As a U.S. marshal in 1851 he had to send Thomas Sims back to slavery. He tried in vain to buy Sims's freedom. Years later, as Attorney General of the United States, he gave him a job in his department.",
+  },
+  devin: {
+    note: 'Before the war he was a house painter in New York, with a share in a paint and varnish company, and a militia officer in his spare time. His men called him "Uncle Tommy".',
+  },
+  ehatch: {
+    note: 'He was in the lumber business in Iowa when the war began, and joined as a private. The village of Hatch, New Mexico, now known for its chili peppers, is named after him.',
+  },
+  kimball: {
+    note: 'He was a country doctor in Indiana, and had already led a company in the Mexican War. He ended his days as postmaster of Ogden, Utah.',
+  },
+  morell: {
+    note: 'First in his class at West Point. When Porter was put on trial over the defeat at Second Bull Run, Morell spoke up for him, and it finished his own career. He took up farming.',
+  },
+  negley: {
+    note: 'He was a farmer who specialized in gardens and fruit. Fort Negley at Nashville, the largest inland stone fort built in the war, has his name.',
+  },
+  ruger: {
+    note: 'He finished third in his class at West Point, and left after a year to be a lawyer in Wisconsin. In the 1870s he went back to run the place.',
+  },
+  mlsmith: {
+    quote: 'He was one of the bravest men in action I ever knew.',
+    note: 'General Sherman said it of him. After the war Smith was the American consul in Honolulu.',
+  },
+  wheaton: {
+    note: 'His first wife was the daughter of Samuel Cooper, the highest-ranking general in the Confederate army. In 1897 he was made a major general, and retired a month later because he had turned 64.',
+  },
+  aswilliams: {
+    note: "He had been a judge, a banker, a newspaper owner and the postmaster of Detroit. Men of his division found Lee's lost orders, wrapped around some cigars, before Antietam.",
+  },
+  drjones: {
+    note: "His wife's brother, a Union colonel, was killed at Antietam in the attack on Jones's own part of the line. Jones already had a weak heart, and died four months later.",
+  },
+  pattonanderson: {
+    note: 'Before the war he had been a doctor, a lawyer, a gold prospector, and a congressman for Washington Territory, on the far side of the country. Around 1850 he lived in the house of Nathan Bedford Forrest.',
+  },
+  jcbrown: {
+    note: 'He was against secession until after Fort Sumter, and then joined as a private. In 1875 he ran for the Senate, and lost to former President Andrew Johnson on the 54th ballot.',
+  },
+  gist: {
+    note: 'That is his real name. His father chose it in 1831, when South Carolina was quarreling with Washington over what a state could refuse to do. The family called him "States".',
+  },
+  johnpegram: {
+    note: "He married Hetty Cary, a famous beauty, in Richmond in January 1865. Less than three weeks later he was killed at Hatcher's Run, and his funeral was in the same church, with many of the same guests.",
+  },
+  rosser: {
+    note: "He and George Custer were friends at West Point. When Custer captured his baggage in 1864, he is said to have written to ask that Rosser's tailor make the coat tails shorter next time. In 1898 Rosser was a general again, for the United States.",
+  },
+  whtwalker: {
+    note: 'He was called "Shot Pouch", for all the lead he had been hit with: five wounds in one day in Florida in 1837, and more in Mexico. An upturned cannon in Atlanta stands where the last one found him.',
+  },
+  walthall: {
+    note: 'He was a lawyer from Mississippi, and later one of its senators for most of thirteen years. His funeral was held in the Senate itself.',
+  },
+  withers: {
+    note: 'He was the mayor of Mobile when the war began, and briefly mayor again two years after it ended. In between he left the army once, and was back within a week.',
+  },
   // The visitors from Star Trek (VISITORS in people.ts). The quotes are real lines from the episode or film named, and the
   // facts are true. No line for Christine Chapel or Christopher Pike: none could be confirmed.
   kirk: {

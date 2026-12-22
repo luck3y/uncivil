@@ -513,6 +513,28 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'colquitt', 'gpharrison', 'lawton', 'lobranch',
     ],
   },
+  // Malvern Hill, Sailor's Creek and division commanders
+  {
+    key: 'portraits-22',
+    url: new URL('../assets/portraits/portraits-22.png', import.meta.url).href,
+    who: [
+      'hunt', 'tomcuster', 'humphreys', 'keifer',
+      'steinwehr', 'whfrench', 'rwjohnson', 'jcrobinson',
+      'baird', 'swcrawford', 'devens', 'devin',
+      'ehatch', 'chilton', 'trimble', 'custislee',
+    ],
+  },
+  // more division commanders
+  {
+    key: 'portraits-23',
+    url: new URL('../assets/portraits/portraits-23.png', import.meta.url).href,
+    who: [
+      'kimball', 'morell', 'negley', 'ruger',
+      'mlsmith', 'wheaton', 'aswilliams', 'drjones',
+      'pattonanderson', 'jcbrown', 'gist', 'johnpegram',
+      'rosser', 'whtwalker', 'walthall', 'withers',
+    ],
+  },
   // these two are only in the gallery so far
   {
     key: 'portraits-politicians',

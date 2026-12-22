@@ -341,7 +341,10 @@ const POLITICIANS: [id: string, name: string, side: Side, page: string, years: s
   ['vance', 'Zebulon B. Vance', 'confederate', 'Zebulon_Vance', '1830–1894', ['Colonel of the 26th North Carolina Infantry, 1861 to 1862', 'Governor of North Carolina, 1862 to 1865']],
 ];
 
-/** People with a portrait who are waiting for a battle. Once one is in a battle, that entry is shown instead. */
+/**
+ * People with a portrait who are waiting for a battle, or who only led a division in one and never speak: the armies tab of the select
+ * screen shows those. Once one is among the characters of a battle, that entry is shown instead.
+ */
 const WAITING: [id: string, name: string, side: Side, page: string, years: string, about: string][] = [
   ['anderson', 'Robert Anderson', 'union', 'Robert_Anderson_(Union_officer)', '1805–1871', 'Commanded Fort Sumter in April 1861, when the first shots of the war forced him to surrender it.'],
   ['doubleday', 'Abner Doubleday', 'union', 'Abner_Doubleday', '1819–1893', 'Fired the first Union shot of the war, at Fort Sumter. Led the I Corps on the first day at Gettysburg after Reynolds was killed.'],
@@ -355,6 +358,31 @@ const WAITING: [id: string, name: string, side: Side, page: string, years: strin
   ['greer', 'Elkanah Greer', 'confederate', 'Elkanah_Greer', '1825–1877', 'Led the 3rd Texas Cavalry at Pea Ridge. Before the war he was grand commander of the Knights of the Golden Circle, who meant to conquer Mexico for slavery, and did not get round to it.'],
   ['jmpalmer', 'John M. Palmer', 'union', 'John_M._Palmer_(politician)', '1817–1900', 'Led a division at Island No. 10 and after. Later governor of Illinois, and in 1896 he ran for president.'],
   ['mccown', 'John P. McCown', 'confederate', 'John_P._McCown', '1815–1879', "Held New Madrid in 1862, and led a division at Stones River. Before the war he collected birds on the Rio Grande, and one of them was named after him."],
+  ['steinwehr', 'Adolph von Steinwehr', 'union', 'Adolph_von_Steinwehr', '1822–1877', 'Led a division of the XI Corps, many of them Germans like himself, at Chancellorsville and Gettysburg. A baron from Brunswick, whose grandfather was a general under Frederick the Great.'],
+  ['whfrench', 'William H. French', 'union', 'William_H._French', '1815–1881', 'His division made the first attack on the Sunken Road at Antietam. He later had the III Corps, until Meade blamed him for being slow at Mine Run.'],
+  ['rwjohnson', 'Richard W. Johnson', 'union', 'Richard_W._Johnson', '1827–1897', 'Led a division at Stones River, Chickamauga and up Missionary Ridge, and was badly wounded at New Hope Church in 1864.'],
+  ['jcrobinson', 'John C. Robinson', 'union', 'John_C._Robinson', '1817–1897', 'Led a division of the I Corps on the first day at Gettysburg. He lost a leg leading a charge near Spotsylvania, and was given the Medal of Honor for it.'],
+  ['baird', 'Absalom Baird', 'union', 'Absalom_Baird', '1824–1905', "Led a division of Thomas's corps at Chickamauga, at Chattanooga and on the March to the Sea. He won the Medal of Honor for leading a charge at Jonesborough."],
+  ['swcrawford', 'Samuel W. Crawford', 'union', 'Samuel_W._Crawford', '1829–1892', 'Led the Pennsylvania Reserves at Gettysburg, where he took the flag from a surprised sergeant and carried it in the charge below Little Round Top.'],
+  ['devens', 'Charles Devens', 'union', 'Charles_Devens', '1820–1891', 'Led the division at the end of the Union line at Chancellorsville, where Jackson struck first, and was wounded there for the third time. His men were the first to occupy Richmond in 1865.'],
+  ['devin', 'Thomas C. Devin', 'union', 'Thomas_Devin', '1822–1878', 'Led a brigade of Buford\'s cavalry on the first morning at Gettysburg, and later a division under Sheridan. He was called "Buford\'s Hard Hitter".'],
+  ['ehatch', 'Edward Hatch', 'union', 'Edward_Hatch', '1832–1889', "Led a division of Wilson's cavalry at Franklin and Nashville. After the war he was the first commander of the 9th Cavalry, one of the Black regiments known as buffalo soldiers."],
+  ['kimball', 'Nathan Kimball', 'union', 'Nathan_Kimball', '1822–1898', 'Beat Stonewall Jackson at Kernstown in 1862, after his commander was wounded. His men held on so firmly at Antietam that they were called the Gibraltar Brigade. Led a division at Franklin and Nashville.'],
+  ['morell', 'George W. Morell', 'union', 'George_W._Morell', '1815–1883', "Led a division of Porter's corps in the Seven Days and at Antietam."],
+  ['negley', 'James S. Negley', 'union', 'James_S._Negley', '1826–1901', 'Led the counterattack that broke Breckinridge at Stones River. He lost his command after Chickamauga, though a court cleared him.'],
+  ['ruger', 'Thomas H. Ruger', 'union', 'Thomas_H._Ruger', '1833–1907', "Led a division at Culp's Hill at Gettysburg, and another in the thick of the fighting at Franklin."],
+  ['mlsmith', 'Morgan L. Smith', 'union', 'Morgan_Lewis_Smith', '1822–1874', 'Led a brigade at Fort Donelson and Shiloh, and a division at Chattanooga and Atlanta. His brother Giles was a Union general too.'],
+  ['wheaton', 'Frank Wheaton', 'union', 'Frank_Wheaton', '1833–1903', "Led a division of the VI Corps in the Shenandoah Valley and at Sailor's Creek, where his men captured Robert E. Lee's son Custis."],
+  ['aswilliams', 'Alpheus S. Williams', 'union', 'Alpheus_S._Williams', '1810–1878', 'Led his division from March 1862 to the end of the war, longer than anyone else in the Union army. He took over the XII Corps at Antietam and Gettysburg, and was never given one to keep.'],
+  ['drjones', 'David R. Jones', 'confederate', 'David_Rumph_Jones', '1825–1863', "Led a division at Second Bull Run, and held the right of Lee's line at Antietam, facing Burnside's Bridge."],
+  ['pattonanderson', 'Patton Anderson', 'confederate', 'James_Patton_Anderson', '1822–1872', "Led a brigade at Shiloh and a division at Perryville. He was shot in the jaw at Jonesborough in 1864, and came back against his doctors' orders for the end of the war."],
+  ['jcbrown', 'John C. Brown', 'confederate', 'John_C._Brown', '1827–1889', 'Led a division at Atlanta and at Franklin, where he was wounded. Later the governor of Tennessee.'],
+  ['gist', 'States Rights Gist', 'confederate', 'States_Rights_Gist', '1831–1864', 'Led a brigade at Chickamauga, Chattanooga and Atlanta. He was killed at Franklin, one of six Confederate generals who died from that battle.'],
+  ['johnpegram', 'John Pegram', 'confederate', 'John_Pegram_(general)', '1832–1865', 'Led cavalry at Chickamauga and a division at Cedar Creek. The older brother of the gunner Willie Pegram.'],
+  ['rosser', 'Thomas L. Rosser', 'confederate', 'Thomas_L._Rosser', '1836–1910', 'Led cavalry in the Shenandoah Valley, and gave the fish dinner that kept Pickett from the battle at Five Forks.'],
+  ['whtwalker', 'William H. T. Walker', 'confederate', 'William_H._T._Walker', '1816–1864', 'Led the reserve at Chickamauga and a division at Atlanta, where he was shot from his horse and killed.'],
+  ['walthall', 'Edward C. Walthall', 'confederate', 'Edward_C._Walthall', '1831–1898', 'Led a division at Franklin, where two horses were shot under him, and covered the retreat after Nashville.'],
+  ['withers', 'Jones M. Withers', 'confederate', 'Jones_M._Withers', '1814–1890', 'Led a division at Shiloh and Stones River, where his men had some of the hardest fighting and lost about a third of their number.'],
 ];
 
 /** Ordinary people, invented. They have portraits, but are in no battle yet. */

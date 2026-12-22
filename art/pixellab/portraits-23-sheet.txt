@@ -1,0 +1,23 @@
+Portraits 23: More division commanders
+======================================
+
+Made with PixelLab by Claude for Ken, from a shortened version of the prompt in portraits-23-prompts.md, with sheet 21 as the style. The looks come from photographs.
+It came on white, with the cells a little off the grid. build_portraits.py cuts the men out, and gives David R. Jones, who came in Union navy, a gray coat.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background in the game's copy.
+
+  1,1  Nathan Kimball (id: kimball)
+  2,1  George W. Morell (id: morell)
+  3,1  James S. Negley (id: negley)
+  4,1  Thomas H. Ruger (id: ruger)
+  1,2  Morgan L. Smith (id: mlsmith)
+  2,2  Frank Wheaton (id: wheaton)
+  3,2  Alpheus S. Williams (id: aswilliams)
+  4,2  David R. Jones, Confederate (id: drjones)
+  1,3  Patton Anderson, Confederate (id: pattonanderson)
+  2,3  John C. Brown, Confederate (id: jcbrown)
+  3,3  States Rights Gist, Confederate (id: gist)
+  4,3  John Pegram, Confederate (id: johnpegram)
+  1,4  Thomas L. Rosser, Confederate (id: rosser)
+  2,4  William H. T. Walker, Confederate (id: whtwalker)
+  3,4  Edward C. Walthall, Confederate (id: walthall)
+  4,4  Jones M. Withers, Confederate (id: withers)

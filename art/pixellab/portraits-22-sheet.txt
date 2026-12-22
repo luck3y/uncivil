@@ -1,0 +1,23 @@
+Portraits 22: Malvern Hill, Sailor's Creek and division commanders
+==================================================================
+
+Made with PixelLab by Claude for Ken, from a shortened version of the prompt in portraits-22-prompts.md, with sheet 21 as the style. The looks come from photographs.
+It came on white, with the cells a little off the grid. build_portraits.py cuts the men out, gives Tom Custer his moustache, opens French's eyes and shaves Trimble's chin.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background in the game's copy.
+
+  1,1  Henry J. Hunt (id: hunt)
+  2,1  Tom Custer (id: tomcuster)
+  3,1  Andrew A. Humphreys (id: humphreys)
+  4,1  J. Warren Keifer (id: keifer)
+  1,2  Adolph von Steinwehr (id: steinwehr)
+  2,2  William H. French (id: whfrench)
+  3,2  Richard W. Johnson (id: rwjohnson)
+  4,2  John C. Robinson (id: jcrobinson)
+  1,3  Absalom Baird (id: baird)
+  2,3  Samuel W. Crawford (id: swcrawford)
+  3,3  Charles Devens (id: devens)
+  4,3  Thomas C. Devin (id: devin)
+  1,4  Edward Hatch (id: ehatch)
+  2,4  Robert H. Chilton, Confederate (id: chilton)
+  3,4  Isaac R. Trimble, Confederate (id: trimble)
+  4,4  Custis Lee, Confederate (id: custislee)
