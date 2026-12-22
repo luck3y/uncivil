@@ -1,7 +1,8 @@
 // What each side brings to a battle, for the screen where one is picked: its units by kind, and who commands whom.
 
 import type { Character, GameState, Side, UnitSpec, UnitType } from '../engine/types';
-import { COMMANDS, everyUnit, leaderOf, seatOf, type Command, type Stars } from './command';
+import { COMMANDS, everyUnit, leaderOf, seatOf, successors, type Command, type Stars } from './command';
+import { BATTLES } from './index';
 import { personOf } from './leaders';
 
 export interface Officer {
@@ -71,4 +72,26 @@ export function forcesOf(game: GameState, side: Side): Forces {
     for (const c of sc.characters.filter((p) => p.side === side)) officers.push({ name: c.name, post: c.title, person: c, stars: 0, depth: 0, presence: 'present', where: 'Present' });
   }
   return { units: all.length, later: all.length - start.length, kinds, officers };
+}
+
+let leading: Set<string> | null = null;
+
+/** Whether this person of the Gallery commands troops in any battle, even one where they never speak. */
+export function leadsInBattle(id: string): boolean {
+  if (leading) return leading.has(id);
+  leading = new Set();
+  for (const sc of BATTLES) {
+    for (const side of ['union', 'confederate'] as const) {
+      const mine = new Set([...sc.units.filter((u) => u.side === side), ...sc.reinforcements.filter((r) => r.side === side).flatMap((r) => r.units)].map((u) => u.id));
+      const walk = (list: Command[]) => {
+        for (const c of list) {
+          if (!everyUnit(c).some((u) => mine.has(u))) continue;
+          for (const leader of [c.leader, ...successors(c).map((s) => s.leader)]) leading!.add(personOf(sc.id, side, leader)?.id ?? '');
+          walk(c.under);
+        }
+      };
+      walk(COMMANDS[sc.id] ?? []);
+    }
+  }
+  return leading.has(id);
 }

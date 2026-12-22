@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
+import { leadsInBattle } from '../scenario/forces';
 import { everyone, type Person, type Tab } from '../scenario/people';
 import type { Story } from '../scenario/stories';
 import { drawBackdrop, drawHeading } from '../ui/menu';
@@ -292,7 +293,7 @@ export class GalleryScene extends Phaser.Scene {
     layer.add([
       name,
       text(y + 68, [side?.name ?? (crab ? "No one's side" : 'Either side'), p.years].filter(Boolean).join('  ·  '), 17, FAINT, 'italic'),
-      text(y + 104, crab ? 'In any battle you like' : p.waiting ? 'Waiting for a battle' : !commander ? (p.tab === 'politicians' ? 'In the war years' : 'In the war') : p.about.length > 1 ? `In ${p.about.length} battles` : 'In one battle', 17, INK, 'bold'),
+      text(y + 104, crab ? 'In any battle you like' : p.waiting ? (leadsInBattle(ch.id) ? 'In the war' : 'Waiting for a battle') : !commander ? (p.tab === 'politicians' ? 'In the war years' : 'In the war') : p.about.length > 1 ? `In ${p.about.length} battles` : 'In one battle', 17, INK, 'bold'),
     ]);
     // the crab tells a different life story each time its page is opened
     let about = p.about;
