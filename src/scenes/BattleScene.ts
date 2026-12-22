@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_MISSILE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_DAMAGE, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
-import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, crabDenials, crabNoShow, CRAB_DENIAL_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
+import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, COMMANDER_RUDE_CRAB, crabClaimHeadline, crabClaimStory, crabWitnesses, CRAB_CLAIM_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
 import { nextAIAction } from '../engine/ai';
 import { historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
 import { TERRAIN, UNIT_STATS } from '../engine/data';
@@ -2127,9 +2127,13 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** Dialog the player can choose to skip. */
-  /** `always`: played even with Skip dialog on, as the commanders' words when a crab is sent back are. */
+  /**
+   * `always`: played even with Skip dialog on. The crab is too rude to be skipped, so its lines, and the commanders'
+   * remarks about it, always play too.
+   */
   private async playStory(lines: DialogLine[], always = false) {
-    if ((this.skippingStory() && !always) || this.testing) return;
+    const crabby = lines.length > 0 && lines.every((l) => l.speaker === CRAB_SPEAKER || l.crab);
+    if ((this.skippingStory() && !always && !crabby) || this.testing) return;
     // a crab on its way or on the field: only the crabs talk, and the rest waits until they are dead
     if (this.crabsCalled || crabAlive(this.state)) {
       this.holdStory(lines);
@@ -2154,6 +2158,8 @@ export class BattleScene extends Phaser.Scene {
     if ((withCrabs && !crabAlive(this.state)) || Math.random() >= chance) return;
     const who = [...new Map(this.state.units.filter((u) => u.side === side).map((u) => commanderOf(this.state, u)).filter((c): c is Character => !!c).map((c) => [c.id, c])).values()];
     if (!who.length) return;
+    // with Skip dialog on, which the crab ignores, a commander as often as not complains about its manners
+    if (lines === COMMANDER_CRAB_LINES && this.skippingStory() && Math.random() < 0.6) lines = COMMANDER_RUDE_CRAB;
     const fresh = lines.filter((l) => !this.crabQuips.has(l));
     if (!fresh.length) for (const l of lines) this.crabQuips.delete(l);
     const text = pick(fresh.length ? fresh : lines);
@@ -2781,10 +2787,10 @@ export class BattleScene extends Phaser.Scene {
       pages.push({
         banner: 'WHAT REALLY HAPPENED',
         dateline,
-        headline: `NO GIANT CRAB AT ${place.toUpperCase()}`,
-        deck: pick(CRAB_DENIAL_DECKS),
-        text: [crabNoShow(place), crabDenials(quoted)].join('\n\n'),
-        box: 'CRABS PRESENT\nNone  ·  Not one  ·  Stop asking',
+        headline: crabClaimHeadline(place),
+        deck: pick(CRAB_CLAIM_DECKS),
+        text: [crabClaimStory(place), crabWitnesses(quoted)].join('\n\n'),
+        box: 'GIANT CRABS CONFIRMED\nBy officers: one or more  ·  By science: none',
         picture: papers.pictures[papers.realWinner === 'neither' ? 'union' : papers.realWinner],
         wikipedia,
         next: 'Continue',

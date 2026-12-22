@@ -159,6 +159,20 @@ export const COMMANDER_BACK_TO_WAR = [
   'Very well. Same war as before, but now everyone smells of the sea.',
 ];
 
+/** A commander on the crab's manners, said only while Skip dialog is on, which the crab ignores. */
+export const COMMANDER_RUDE_CRAB = [
+  'I ticked Skip dialog in the Options. In ink. The crab is still talking.',
+  'Somebody has Skip dialog turned on, and the crab is talking anyway. Rude.',
+  'The Options say Skip dialog. Plain as day. Does the crab not read the Options?',
+  'Every one of us was skipped, gentlemen. Every speech, every rousing word. And this crab gets a line.',
+  'I had a fine speech prepared, and Skip dialog cut it. The crab has made three.',
+  'Skip dialog is on! I can see the tick from here! Somebody tell the crab.',
+  'They skip a major general, but not the crab. I shall be writing to whoever is in charge of the Options.',
+  'Even with Skip dialog on, it will not shut up. It is the rudest animal in this war, and I have met army mules.',
+  'Whoever is pressing the buttons: I believe the crab has found a way around your Skip dialog.',
+  'We are all being skipped, and the crab is not. If that is not a breach of etiquette I do not know what is.',
+];
+
 export const COMMANDER_CRAB_LINES = [
   'Nobody at West Point covered this.',
   'Gentlemen, I have consulted the manual. There is no drill for "crab."',
@@ -262,22 +276,20 @@ export function crabStory(turn: number, armies: string, tutorial: boolean): stri
 }
 
 /**
- * For the "what really happened" page: the generals of the battle, by surname, flatly denying there was ever a crab.
- * Made up, of course, like the crab.
+ * For the "what really happened" page: the generals of the battle, by surname, swearing in all earnestness that there
+ * was a giant crab, and this paper reporting it the way it reports men who claim to have been carried off by lights in
+ * the sky. Made up, of course, like the crab.
  */
-export function crabDenials(who: string[]): string {
+export function crabWitnesses(who: string[]): string {
   const said = [
-    (n: string) => `"I looked under every rock on that field. Personally. Twice," said ${n}. "Nothing."`,
-    (n: string) => `"If there had been a crab, I would have flanked it," said ${n}. "There was not, so I did not."`,
-    (n: string) => `"Crab? I thought you said 'cab'," said ${n}, and then, after a long pause, "No crab."`,
-    (n: string) => `"My men were not pinched. They were tired," said ${n}. "Very, very tired. All of them. At once."`,
-    (n: string) => `"There was no crab," ${n} told this paper. "I would remember a crab."`,
-    (n: string) => `${n} was asked about the crab and walked away without a word, scratching.`,
-    (n: string) => `"Twenty feet across? With lasers? Who is spreading this?" said ${n}.`,
-    (n: string) => `"I have never had crabs, and neither has my army," said ${n}, a little too quickly.`,
-    (n: string) => `"It was a rock," said ${n}. "A large rock. That moved. Sideways."`,
-    (n: string) => `${n} said only that the men had been at the oysters again.`,
-    (n: string) => `"Put it down as heavy skirmishing," said ${n}.`,
+    (n: string) => `Gen. ${n}, who appeared otherwise in sound health, insisted that the creature was "fully twenty feet across, red as a boiled lobster, and possessed of opinions." He then asked that his name be withheld, which we have declined to do.`,
+    (n: string) => `"I know what I saw," said Gen. ${n}, gripping this correspondent's sleeve. "It looked at me. It knew my name." Gen. ${n} has been granted thirty days' leave.`,
+    (n: string) => `Gen. ${n} produced, as proof, a sketch of the animal drawn upon the back of a requisition form. It shows a crab. This paper is not persuaded.`,
+    (n: string) => `Gen. ${n} states that the beast spoke to him at some length, and that its views on the Union were "uncharitable, but not without insight."`,
+    (n: string) => `Gen. ${n} reports a beam of light from the creature's eyes, a sensation of great heat, and a gap in his memory of some minutes. He asks that the public be warned. The public is warned.`,
+    (n: string) => `"They will not believe me in Washington," said Gen. ${n}, "nor in Richmond. But it was there, and it took my artillery." His artillery, we confirm, is missing.`,
+    (n: string) => `Gen. ${n} wishes it known that he was not drinking. His staff wish it known that he was not drinking very much.`,
+    (n: string) => `Gen. ${n} has written to the Smithsonian Institution, to the Patent Office and to his mother. Only his mother has replied.`,
   ];
   const left = [...said];
   return who
@@ -288,21 +300,26 @@ export function crabDenials(who: string[]): string {
     .join('\n\n');
 }
 
-export const CRAB_DENIAL_DECKS = [
-  'Crab Count Confirmed at Zero; War Department Recounts, Gets Zero Again',
-  'Witnesses, Surgeons and Generals All Agree: Not One Crab, of Any Size',
-  'Reports of a Crab "Greatly Exaggerated," Says Everyone, Very Firmly',
-  'Nation Relieved; Seafood Merchants Disappointed',
+/** The headline of the "what really happened" page. */
+export function crabClaimHeadline(place: string): string {
+  return pick([`STRANGE TALES FROM ${place}`, `GENERALS SWEAR TO SEA MONSTER AT ${place}`, `CRAB FEVER AT ${place}`, `"IT WAS A CRAB," INSIST OFFICERS`]).toUpperCase();
+}
+
+export const CRAB_CLAIM_DECKS = [
+  'Officers Tell of a Monstrous Crustacean; Physicians Prescribe Rest',
+  'The Latest in a Lamentable Outbreak of Such Tales',
+  'Witnesses Earnest, Consistent and Plainly Exhausted',
+  'A Visitation From the Deep, or the Summer Heat?',
 ];
 
-/** The start of the "what really happened" page: how very much no crab there was. */
-export function crabNoShow(place: string): string {
+/** The start of the "what really happened" page: the claims, set down with every courtesy and no belief. */
+export function crabClaimStory(place: string): string {
   return [
-    `No giant enemy crab came out of the ground at ${place}. This paper wishes to be absolutely clear on this point. There was no crab. There were no claws, no missiles and no lasers. Nobody breathed fire. Nobody hit anything in its weak point for massive damage.`,
+    `Officers of both armies have come forward with the extraordinary claim that the fighting at ${place} was interrupted by a giant crab, which rose out of the earth, made war upon all parties without distinction, and then went home. Their accounts agree in every particular, which this paper finds more troubling, not less.`,
     pick([
-      `A thorough survey of the field turned up mud, cannon balls, a lost boot and no crab. The nearest crab of any kind was found two hundred miles away, in Chesapeake Bay, where it was minding its own business and is about four inches across.`,
-      `Our correspondent has walked every acre of ${place} and wishes to report that it is entirely free of crabs, has always been free of crabs, and smells, if anything, of gunpowder.`,
-      `The Smithsonian Institution confirms that no crab has ever grown to twenty feet across, and that none has ever had opinions about the Union.`,
+      `A professor of natural philosophy at Harvard College, applied to by letter, replied that he "could not in conscience dignify the question," and enclosed a pamphlet on the dangers of overwork.`,
+      `It is the considered view of the medical profession that such visions are brought on by heat, want of sleep, bad oysters and the strain of command, and pass off in a week with plain food and no excitement.`,
+      `Similar reports have lately come from Maine, where a lighthouse keeper describes a crab "the size of a church," and from Ohio, where there is no sea at all.`,
     ]),
   ].join('\n\n');
 }

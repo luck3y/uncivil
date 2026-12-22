@@ -201,8 +201,8 @@ count at all: a win earns no medal or campaign credit, and a defeat costs nothin
 on as if the battle had not been fought. If the crab wipes out the army you lead (both armies, when you
 are only watching), the crab wins, even if reinforcements are still on the way. The Camp Courier
 prints an extra edition about it, with a crab headline at the expense of the beaten generals, and a
-second page on what really happened, which insists at length that there was no crab, with the
-battle's generals all denying it. The crab's picture there is
+second page on what really happened, where the battle's generals swear in earnest that there was a
+giant crab and the paper treats them like men who claim to have been carried off by lights in the sky. The crab's picture there is
 Ernst Haeckel's, from 1904 (see `src/assets/papers/CREDITS.md`).
 **Despawn crab**, under it, sends one crab back into the ground each time it is pressed, the newest
 first, or calls off one still on its way; with none left it does nothing. A crab on the field goes on
@@ -211,6 +211,8 @@ one that leaves, and when the last goes, a general on each side has a word about
 bar shows, even if its rule is off: the crabs, in orange from the top, against everyone else, both armies
 together, from the foot. Hovering over it gives the chances ("Everyone else 55% to win"). It weighs the
 crabs' strength, counted double, against both armies' (`crabShare` in `src/ui/evalBar.ts`).
+The crab is too rude to be skipped: its lines, and the commanders' remarks about it, play even with
+Skip dialog on, and then the commanders often complain about its manners.
 Pressed on the title screen, the crab rises at the edge of the screen to its boss music and growls a
 warning. Balance tests never get one.
 
