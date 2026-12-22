@@ -226,7 +226,7 @@ const WAITING: [id: string, name: string, side: Side, page: string, years: strin
   ['anderson', 'Robert Anderson', 'union', 'Robert_Anderson_(Union_officer)', '1805–1871', 'Commanded Fort Sumter in April 1861, when the first shots of the war forced him to surrender it.'],
   ['doubleday', 'Abner Doubleday', 'union', 'Abner_Doubleday', '1819–1893', 'Fired the first Union shot of the war, at Fort Sumter. Led the I Corps on the first day at Gettysburg after Reynolds was killed.'],
   ['seymour', 'Truman Seymour', 'union', 'Truman_Seymour', '1824–1891', 'A captain at Fort Sumter, and later the Union commander at Olustee, in Florida.'],
-  ['jcdavis', 'Jefferson C. Davis', 'union', 'Jefferson_C._Davis', '1828–1879', 'Was at Fort Sumter, and led a division at Pea Ridge. No relation to the Confederate president.'],
+  ['jcdavis', 'Jefferson C. Davis', 'union', 'Jefferson_C._Davis', '1828–1879', 'Was at Fort Sumter, and led a division at Pea Ridge.'],
   ['banks', 'Nathaniel P. Banks', 'union', 'Nathaniel_P._Banks', '1816–1894', 'A former Speaker of the House and governor of Massachusetts. Besieged Port Hudson in 1863.'],
   ['keyes', 'Erasmus D. Keyes', 'union', 'Erasmus_D._Keyes', '1810–1895', 'Led the IV Corps on the Virginia Peninsula in 1862, at Seven Pines among other places.'],
   ['ord', 'Edward O. C. Ord', 'union', 'Edward_Ord', '1818–1883', 'Commanded the Army of the James in 1865, and helped cut off Lee at Appomattox.'],
@@ -263,6 +263,27 @@ const ORDINARY: [id: string, name: string, side: Side | 'neutral', about: string
   ['farmer', 'Farmer', 'neutral', 'Many battles were fought across farms, and both armies took food, fences and animals.'],
   ['freedwoman', 'Freedwoman', 'neutral', 'Hundreds of thousands of people escaped slavery by reaching the Union lines.'],
   ['freedman', 'Freedman', 'neutral', 'Many men who had escaped slavery worked for the Union army, or joined it.'],
+];
+
+/**
+ * Visitors who are a few centuries early: Ken's own addition to sheet 14, a tribute to Star Trek, whose characters
+ * these are. Everything said about them here is invented. They are in no battle.
+ */
+const VISITORS: [id: string, name: string, side: Side | 'neutral', years: string, about: string][] = [
+  ['picard', 'Jean-Luc Picard', 'union', 'Not born yet', 'Captain, USS Enterprise. Offered the enemy a conference before every attack, and tea after it. The Navy has a ship of that name on its lists, and says that it is not this one.'],
+  ['riker', 'William Riker', 'union', 'Not born yet', 'Commander, USS Enterprise. Puts one boot on whatever is nearest before he gives an order. Three camp stools have been lost this way.'],
+  ['spock', 'Spock', 'union', 'Not born yet', 'Commander, USS Enterprise. Worked out the odds of a frontal attack on a sunken road and sent them to General Burnside, who has not replied.'],
+  ['worf', 'Worf', 'union', 'Not born yet', 'Lieutenant, USS Enterprise. The only officer in the army who thinks there has been too much maneuvering. The surgeon has stopped asking about the forehead.'],
+  ['laforge', 'Geordi La Forge', 'union', 'Not born yet', 'Lieutenant commander, USS Enterprise. Can see through smoke, which on most of these fields makes him the only one. Has ideas about the Monitor.'],
+  ['data', 'Data', 'union', 'Not built yet', 'Lieutenant commander, USS Enterprise. Knows every bugle call and the date of every battle, including those that have not happened. Asks what is funny about the crab.'],
+  ['khan', 'Khan Noonien Singh', 'neutral', 'Not born yet', 'No fixed abode. Claims to be better than every general in the war, and has been told to join the queue behind McClellan.'],
+  ['uhura', 'Nyota Uhura', 'union', 'Not born yet', 'Communications officer, USS Enterprise. The Signal Corps gave her two flags and a hill. By evening she had reached Washington, Richmond and somewhere that was not on the map.'],
+  ['scotty', 'Montgomery "Scotty" Scott', 'union', 'Not born yet', 'Chief engineer, USS Enterprise. Said the pontoon bridge would take three days, and had it done in one. The 50th New York Engineers would like him to stop.'],
+  ['sulu', 'Hikaru Sulu', 'union', 'Not born yet', 'Helmsman, USS Enterprise. The one officer on either side who is truly pleased to be handed a saber.'],
+  ['chapel', 'Christine Chapel', 'union', 'Not born yet', 'Nurse, USS Enterprise. Boils the instruments, washes her hands, and will not say who told her to. Her ward is the envy of the army.'],
+  ['pike', 'Christopher Pike', 'union', 'Not born yet', 'Captain, USS Enterprise. His hair has come through four battles without a mark on it, and has been mentioned in dispatches.'],
+  ['chekov', 'Pavel Chekov', 'union', 'Not born yet', 'Navigator, USS Enterprise. Maintains that rifled artillery, the ironclad and the Battle of Gettysburg were all invented in Russia.'],
+  ['mccoy', 'Leonard "Bones" McCoy', 'union', 'Not born yet', 'Surgeon, USS Enterprise. A Georgian in a blue coat. Has seen the field hospital, and has opinions of it that cannot be printed here.'],
 ];
 
 export type Tab = Side | 'politicians' | 'people';
@@ -320,5 +341,6 @@ export function everyone(): Person[] {
     ...commanders,
     ...politicians.values(),
     ...ORDINARY.filter(([id]) => !people.has(id)).map(([id, name, side, about]): Person => ({ character: { id, name, title: '', side }, tab: 'people', years: '', wikipedia: null, about: [about], story: STORIES[id] ?? null })),
+    ...VISITORS.filter(([id]) => !people.has(id)).map(([id, name, side, years, about]): Person => ({ character: { id, name, title: '', side }, tab: 'people', years, wikipedia: null, about: [about], story: null, waiting: true })),
   ];
 }

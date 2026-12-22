@@ -1,7 +1,7 @@
 # PixelLab prompts: portraits 13
 
 Prompt for `portraits-13-sheet.png`: 16 more officers who shared the faces of `portraits-officers-sheet.png` before.
-The last two who still do are at the end.
+The last two are at the end.
 Give PixelLab `portraits-11-sheet.png` as the style reference if it takes one.
 
 ## The whole sheet
@@ -51,7 +51,7 @@ rough. Where there is a wartime photograph, check it and change the line to matc
 
 ## The last two
 
-A small sheet, to be saved as `portraits-14-sheet.png`. With it, nobody shares a face any more.
+A small sheet. `portraits-14-sheet.png` was made from this with 14 Star Trek characters added after the two officers, in 4 rows of 4.
 
 ```
 Pixel art sprite sheet on a 128x64 transparent canvas: one row of two 64x64 cells, one portrait

@@ -147,6 +147,26 @@ for y in range(3 * CELL, 3 * CELL + 34):
             thirteenth.putpixel((x, y), (min(255, light + 22), light + 6, max(0, light - 2), a))
 save(thirteenth, 13)
 
+fourteenth = load(14)
+# Khan is on nobody's side: a dark red coat in place of Union navy, and no shoulder straps
+RED = {0x2A3143: 0x6B1F24, 0x1D202E: 0x4A141A, 0x14192B: 0x3D1016, 0x13121B: 0x2A0B10}
+khan = fourteenth.crop((0, 2 * CELL, CELL, 3 * CELL))
+for y in range(46, CELL):
+    for x in range(CELL):
+        r, g, b, a = khan.getpixel((x, y))
+        # his long hair is the same color, and hangs over both shoulders
+        coat = y >= 54 or (y >= 52 and x <= 45) or (20 if y < 48 else 17) <= x <= 45
+        if not a or not coat:
+            continue
+        new = RED.get(r << 16 | g << 8 | b)
+        if y >= 54 and (x <= 15 or x >= 50) and not new:
+            around = [(x + i, y + k) for i, k in ((-1, 0), (1, 0), (0, -1), (0, 1))]
+            edge = any(0 <= i < CELL and k < CELL and not khan.getpixel((i, k))[3] for i, k in around)
+            new = None if edge else 0x6B1F24  # the strap and its outline, but not the outline of the man
+        if new:
+            fourteenth.putpixel((x, 2 * CELL + y), (new >> 16, new >> 8 & 255, new & 255, a))
+save(fourteenth, 14)
+
 # The politicians' rows are off the grid: stand each one on the bottom of its cell
 politicians = load('politicians')
 even = Image.new('RGBA', politicians.size)
@@ -157,93 +177,6 @@ save(even, 'politicians')
 
 save(load('people'), 'people')
 save(load('random'), 'random')
-
-# The officers without a portrait of their own share 16 faces (counted from 1, row by row), with hair and
-# coat in other colors. No face is used twice on one side of a battle.
-OFFICERS = {
-    'ajsmith': (5, ''), 'barry': (9, 'gray'), 'butterfield': (10, ''), 'cfsmith': (6, ''),
-    'cox': (1, 'brown'), 'dodge': (9, 'brown'), 'emory': (8, ''), 'franklin': (9, 'dark'),
-    'getty': (6, 'gray'), 'gibbon': (14, ''), 'granger': (2, ''), 'griffin': (10, 'brown'),
-    'hayes': (9, 'auburn'), 'hazen': (11, ''), 'hovey': (13, ''), 'hunter': (3, 'dark'),
-    'hurlbut': (3, ''), 'jcdavis': (9, 'dark'), 'leggett': (1, ''), 'mansfield': (7, ''),
-    'mcarthur': (13, 'auburn'), 'opdycke': (11, 'dark'), 'peabody': (9, ''), 'prentiss': (16, ''),
-    'schurz': (4, ''), 'seymour': (2, 'brown'), 'stanley': (13, 'dark'), 'starkweather': (1, 'auburn'),
-    'steedman': (14, 'dark'), 'sturgis': (3, 'brown'), 'totten': (9, 'dark'), 'tyler': (8, 'white'),
-    'wadsworth': (8, 'white'), 'webster': (5, 'white'), 'wfsmith': (11, 'brown'), 'whlwallace': (1, 'brown'),
-    'wilder': (15, ''), 'wilson': (15, 'brown'), 'woodt': (9, 'brown'),
-    'bee': (2, 'dark'), 'gregg': (5, ''), 'hoke': (1, ''), 'kirbysmith': (4, 'dark'),
-    'mclaws': (1, 'black'), 'pearce': (1, 'brown'), 'pegram': (12, ''), 'ruggles': (7, ''),
-    'stevenson': (5, 'white'), 'tilghman': (11, 'dark'), 'toombs': (16, ''), 'weightman': (2, ''),
-}
-CONFEDERATES = list(OFFICERS)[list(OFFICERS).index('bee'):]
-HAIR = {  # from dark to light
-    'brown': (0x1C0C04, 0x26140D, 0x321D13, 0x40281C, 0x523425, 0x684A33, 0x82623F),
-    'dark': (0x1C1513, 0x261C1A, 0x2E2726, 0x3E3432, 0x463E3C, 0x5A4C46),
-    'black': (0x0D0D12, 0x141417, 0x1D1C21, 0x232327, 0x2D2D32, 0x35353A, 0x4A4B50),
-    'gray': (0x463E3C, 0x5A4C46, 0x69635D, 0x7B7772, 0x8D8780, 0x9C968F, 0xB1ACA5, 0xC3BFB7),
-    'white': (0x69635D, 0x8D8780, 0x9C968F, 0xB1ACA5, 0xC3BFB7, 0xDBD6CF, 0xEEEBE5),
-    'auburn': (0x24100A, 0x371B10, 0x4B2817, 0x62361F, 0x7A4629, 0x915735, 0xA76A43),
-}
-BLUE = {  # navy and the gray that takes its place
-    0x0E1222: 0x47484C, 0x10162B: 0x606367, 0x1C2439: 0x706B68, 0x242B3A: 0x7A7978, 0x25314A: 0x959996,
-    0x2D3A53: 0xA2A5A2, 0x384458: 0xB2B4B1, 0x404F68: 0xB2B4B1,
-}
-GOLD = (0xD2AC69, 0xBF995B, 0xA17F4C, 0x9B7160)
-
-
-def officer(sheet, face, hair, gray):
-    col, row = (face - 1) % 4, (face - 1) // 4
-    left, bottom = (3, 64, 124, 185)[col], (63, 126, 190, 253)[row]
-    cell = Image.new('RGBA', (CELL, CELL))
-    cell.paste(sheet.crop((left, max(0, bottom - 63), left + CELL, bottom + 1)), (0, max(0, 63 - bottom)))
-    # the sheet's rows are close together: drop the feet of the row above
-    height = (57, 57, 60, 61)[row]
-    cell.paste((0, 0, 0, 0), (0, 0, CELL, CELL - height))
-    old = cell.copy().load()
-    p = cell.load()
-
-    def color(x, y):
-        r, g, b, a = old[x, y] if 0 <= x < CELL and 0 <= y < CELL else (0, 0, 0, 0)
-        return r << 16 | g << 8 | b if a else -1
-
-    def put(x, y, c):
-        p[x, y] = (c >> 16, c >> 8 & 255, c & 255, 255)
-
-    capped, hatted = face in (9, 10, 11, 12), face in (13, 14, 15)
-    brow = 22 if capped else 21 if hatted else 0  # above this it is all hat
-    collar = {3: 44}.get(face, 41)  # the third man's black hair has the colors of the coat
-    dark, light = (HAIR[k] for k in {
-        1: ('dark', 'dark'), 16: ('dark', 'dark'), 2: ('black', 'black'), 10: ('dark', 'dark'), 15: ('dark', 'black'),
-        5: ('gray', 'gray'), 8: ('gray', 'gray'), 6: ('white', 'white'), 7: ('white', 'white')}.get(face, ('brown', 'brown')))
-    ramp = sorted(set(dark + light), key=lambda c: (c >> 16) + (c >> 8 & 255) + (c & 255))
-    if face == 3:
-        ramp = [0x0D0D12, 0x0E1222, 0x141417, 0x1C2439, 0x232327, 0x242B3A, 0x25314A, 0x35353A, 0x2D3A53, 0x4A4B50]
-    for y in range(CELL):
-        for x in range(CELL):
-            c = color(x, y)
-            brim = hatted and y < 29 and c in HAIR['black']
-            if hair and c in ramp and y >= brow and not brim and not (c in BLUE and y >= collar):
-                near = sum(color(x + i, y + k) in ramp for i in (-1, 0, 1) for k in (-1, 0, 1)) - 1
-                if near >= 3:  # not a shadow on the skin
-                    new = HAIR[hair]
-                    put(x, y, new[round(ramp.index(c) * (len(new) - 1) / (len(ramp) - 1))])
-            if gray and (y >= collar or (capped and y < brow)):
-                if c in BLUE:
-                    put(x, y, BLUE[c])
-                elif c in GOLD and y >= 52 and (x < 21 or x > 48):
-                    put(x, y, 0x7A7978)  # no shoulder straps on a Confederate coat
-    if gray:
-        for x, y in ((24, 49), (27, 51), (30, 53)):  # stars on the collar
-            put(x, y, 0xE2BC70)
-            put(x + 1, y, 0xC19C5C)
-    return cell
-
-
-faces = load('officers')
-shared = Image.new('RGBA', (4 * CELL, -(-len(OFFICERS) // 4) * CELL))
-for i, (who, (face, hair)) in enumerate(OFFICERS.items()):
-    shared.paste(officer(faces, face, hair, who in CONFEDERATES), (i % 4 * CELL, i // 4 * CELL))
-save(shared, 'officers')
 
 # The small newspapers, each centered in a cell of its own
 papers = Image.open(HERE / 'newspapers-small-sheet.png').convert('RGBA')

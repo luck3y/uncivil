@@ -243,8 +243,8 @@ scenario's `characters` list.
 
 ## Portraits
 
-Nearly everyone has a pixel-art portrait made with PixelLab: thirteen sheets of commanders, plus
-sheets of staff officers, politicians, ordinary people and the made-up officers of random battles,
+Nearly everyone has a pixel-art portrait made with PixelLab: fourteen sheets of commanders, plus
+sheets of politicians, ordinary people and the made-up officers of random battles,
 in `src/assets/portraits/` (the prompts are in `art/pixellab`). `SHEETS` in `src/ui/portraits.ts`
 says who is on each. Anyone without one gets a cartoon portrait drawn in code, loosely based on
 how the real person looked in the 1860s: to style a new character, add their id to `LOOKS` (hair,

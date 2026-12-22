@@ -118,8 +118,8 @@ Wilson, C. F. Smith; Gibbon, Hayes, Emory, Schurz; Opdycke, Steedman, Franklin, 
 `portraits-12-sheet.png` has 16 more of them, from [portraits-12-prompts.md](portraits-12-prompts.md): Barry, Sturgis, Totten, Butterfield;
 Cox, Dodge, Leggett, Starkweather; A. J. Smith, Hazen, Baldy Smith, Stanley; Hoke, Stevenson, Tilghman, Gregg. 
 `portraits-13-sheet.png` has 16 more, from [portraits-13-prompts.md](portraits-13-prompts.md): Hunter, Hurlbut, Mansfield, McArthur; Peabody,
-Daniel Tyler, Webster, W. H. L. Wallace; Wilder, Wood, Prentiss, Wadsworth; Pearce, Ruggles, Weightman, Pegram. The prompt for the last two,
-Jefferson C. Davis and Seymour, is in the same file.
+Daniel Tyler, Webster, W. H. L. Wallace; Wilder, Wood, Prentiss, Wadsworth; Pearce, Ruggles, Weightman, Pegram. 
+`portraits-14-sheet.png` has the last two officers, Jefferson C. Davis and Seymour, and 14 characters of Star Trek in Union blue, who are only in the Gallery.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the
@@ -129,8 +129,8 @@ water, boulders, tree trunk and path are not used yet.
 
 `battle-markers.png` holds the crossed sabers that mark the battles on that map, made from [battle-markers-prompt.md](battle-markers-prompt.md).
 
-`portraits-officers-sheet.png` has 16 officers who are nobody in particular. `build_portraits.py` makes the last 51
-commanders out of them, with other hair and coats.
+`portraits-officers-sheet.png` has 16 officers who are nobody in particular. About 50 commanders shared these faces until sheets 11 to 14 gave
+them their own, so the game no longer uses it.
 
 `portraits-politicians-sheet.png` has 16 politicians, so far only in the gallery: Lincoln, Seward, Stanton, Chase; Welles, Andrew
 Johnson, Thaddeus Stevens, Frederick Douglass; Jefferson Davis, Alexander Stephens, Benjamin, Seddon; Mallory,

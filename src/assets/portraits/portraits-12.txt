@@ -1,0 +1,24 @@
+Portraits 12: more officers who shared faces before
+===================================================
+
+Made with PixelLab. This is the copy used by the game. The original sheet and its prompts are in art/pixellab.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background.
+
+  1,1  William F. Barry (id: barry)
+  2,1  Samuel D. Sturgis (id: sturgis)
+  3,1  James Totten (id: totten)
+  4,1  Daniel Butterfield (id: butterfield)
+  1,2  Jacob D. Cox (id: cox)
+  2,2  Grenville M. Dodge (id: dodge)
+  3,2  Mortimer Leggett (id: leggett)
+  4,2  John C. Starkweather (id: starkweather)
+  1,3  Andrew J. Smith (id: ajsmith)
+  2,3  William B. Hazen (id: hazen)
+  3,3  William F. "Baldy" Smith (id: wfsmith)
+  4,3  David S. Stanley (id: stanley)
+  1,4  Robert F. Hoke, Confederate (id: hoke)
+  2,4  Carter L. Stevenson, Confederate (id: stevenson)
+  3,4  Lloyd Tilghman, Confederate (id: tilghman)
+  4,4  Maxcy Gregg, Confederate (id: gregg)
+
+Dodge came out very red; build_portraits.py makes him less so.

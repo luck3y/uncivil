@@ -1,0 +1,24 @@
+Portraits 13: more officers who shared faces before
+===================================================
+
+Made with PixelLab. This is the copy used by the game. The original sheet and its prompts are in art/pixellab.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background.
+
+  1,1  David Hunter (id: hunter)
+  2,1  Stephen A. Hurlbut (id: hurlbut)
+  3,1  Joseph K. F. Mansfield (id: mansfield)
+  4,1  John McArthur (id: mcarthur)
+  1,2  Everett Peabody (id: peabody)
+  2,2  Daniel Tyler (id: tyler)
+  3,2  Joseph D. Webster (id: webster)
+  4,2  W. H. L. Wallace (id: whlwallace)
+  1,3  John T. Wilder (id: wilder)
+  2,3  Thomas J. Wood (id: woodt)
+  3,3  Benjamin Prentiss (id: prentiss)
+  4,3  James S. Wadsworth (id: wadsworth)
+  1,4  N. Bart Pearce, Confederate (id: pearce)
+  2,4  Daniel Ruggles, Confederate (id: ruggles)
+  3,4  Richard H. Weightman, Confederate (id: weightman)
+  4,4  William J. Pegram, Confederate (id: pegram)
+
+Pegram's hair came out navy blue; build_portraits.py makes it dark brown.

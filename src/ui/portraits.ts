@@ -291,7 +291,6 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'csnavy', 'riverboat', 'jkduncan', 'ericsson',
     ],
   },
-  // before the shared faces, where Granger still has his old one: the first sheet with a name on it counts
   {
     key: 'portraits-9',
     url: new URL('../assets/portraits/portraits-9.png', import.meta.url).href,
@@ -302,7 +301,6 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'leonsmith', 'albertlea', 'buchanan', 'jdjohnston',
     ],
   },
-  // also before the shared faces, which these men had until this sheet
   {
     key: 'portraits-11',
     url: new URL('../assets/portraits/portraits-11.png', import.meta.url).href,
@@ -333,24 +331,15 @@ const SHEETS: { key: string; url: string; who: string[] }[] = [
       'pearce', 'ruggles', 'weightman', 'pegram',
     ],
   },
-  // officers who share 16 faces, with different hair and coats
+  // the last two officers, and 14 visitors from another century (VISITORS in scenario/people.ts)
   {
-    key: 'portraits-officers',
-    url: new URL('../assets/portraits/portraits-officers.png', import.meta.url).href,
+    key: 'portraits-14',
+    url: new URL('../assets/portraits/portraits-14.png', import.meta.url).href,
     who: [
-      'ajsmith', 'barry', 'butterfield', 'cfsmith',
-      'cox', 'dodge', 'emory', 'franklin',
-      'getty', 'gibbon', 'granger', 'griffin',
-      'hayes', 'hazen', 'hovey', 'hunter',
-      'hurlbut', 'jcdavis', 'leggett', 'mansfield',
-      'mcarthur', 'opdycke', 'peabody', 'prentiss',
-      'schurz', 'seymour', 'stanley', 'starkweather',
-      'steedman', 'sturgis', 'totten', 'tyler',
-      'wadsworth', 'webster', 'wfsmith', 'whlwallace',
-      'wilder', 'wilson', 'woodt', 'bee',
-      'gregg', 'hoke', 'kirbysmith', 'mclaws',
-      'pearce', 'pegram', 'ruggles', 'stevenson',
-      'tilghman', 'toombs', 'weightman',
+      'jcdavis', 'seymour', 'picard', 'riker',
+      'spock', 'worf', 'laforge', 'data',
+      'khan', 'uhura', 'scotty', 'sulu',
+      'chapel', 'pike', 'chekov', 'mccoy',
     ],
   },
   // these two are only in the gallery so far
