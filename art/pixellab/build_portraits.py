@@ -183,28 +183,7 @@ for y in range(3 * CELL, 3 * CELL + 34):
             thirteenth.putpixel((x, y), (min(255, light + 22), light + 6, max(0, light - 2), a))
 save(thirteenth, 13)
 
-fourteenth = load(14)
-# Khan is on nobody's side: a dark red coat in place of Union navy, and no shoulder straps
-RED = {0x2A3143: 0x6B1F24, 0x1D202E: 0x4A141A, 0x14192B: 0x3D1016, 0x13121B: 0x2A0B10}
-khan = fourteenth.crop((0, 2 * CELL, CELL, 3 * CELL))
-for y in range(46, CELL):
-    for x in range(CELL):
-        r, g, b, a = khan.getpixel((x, y))
-        # his long hair is the same color, and hangs over both shoulders
-        coat = y >= 54 or (y >= 52 and x <= 45) or (20 if y < 48 else 17) <= x <= 45
-        if not a or not coat:
-            continue
-        new = RED.get(r << 16 | g << 8 | b)
-        if y >= 54 and (x <= 15 or x >= 50) and not new:
-            around = [(x + i, y + k) for i, k in ((-1, 0), (1, 0), (0, -1), (0, 1))]
-            edge = any(0 <= i < CELL and k < CELL and not khan.getpixel((i, k))[3] for i, k in around)
-            new = None if edge else 0x6B1F24  # the strap and its outline, but not the outline of the man
-        if new:
-            fourteenth.putpixel((x, 2 * CELL + y), (new >> 16, new >> 8 & 255, new & 255, a))
-# Chekov came with the curls of the 2009 films. He was made again with the hair of the 1960s, 16 times: the twelfth is talking
-chekov = Image.open(HERE / 'portrait-chekov-sheet.png').convert('RGBA').crop((3 * CELL, 2 * CELL, 4 * CELL, 3 * CELL))
-fourteenth.paste(chekov, (2 * CELL, 3 * CELL))
-save(fourteenth, 14)
+save(load(14), 14)
 
 # Memphis's four came at 128x128: frame each like the others, 98x126, with its head in the middle
 memphis = load(15)
@@ -237,10 +216,6 @@ for y in range(45, CELL):
         if new and a:
             seventeenth.putpixel((x, CELL + y), (new >> 16, new >> 8 & 255, new & 255, a))
 save(seventeenth, 17)
-
-# Kirk came as 16 versions of himself: the eighth has the raised eyebrow and the half smile
-kirk = Image.open(HERE / 'portrait-kirk-sheet.png').convert('RGBA').crop((3 * CELL, CELL, 4 * CELL, 2 * CELL))
-save(kirk, 'kirk')
 
 # The politicians' rows are off the grid: stand each one on the bottom of its cell
 politicians = load('politicians')

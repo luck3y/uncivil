@@ -435,19 +435,13 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'pearce', 'ruggles', 'weightman', 'pegram',
     ],
   },
-  // the last two officers, and 14 visitors from another century (VISITORS in scenario/people.ts)
   {
     key: 'portraits-14',
     url: new URL('../assets/portraits/portraits-14.png', import.meta.url).href,
     who: [
-      'jcdavis', 'seymour', 'picard', 'riker',
-      'spock', 'worf', 'laforge', 'data',
-      'khan', 'uhura', 'scotty', 'sulu',
-      'chapel', 'pike', 'chekov', 'mccoy',
+      'jcdavis', 'seymour',
     ],
   },
-  // forgotten at first, so he has a sheet to himself, as he would expect
-  { key: 'portraits-kirk', url: new URL('../assets/portraits/portraits-kirk.png', import.meta.url).href, who: ['kirk'] },
   {
     key: 'portraits-15',
     url: new URL('../assets/portraits/portraits-15.png', import.meta.url).href,

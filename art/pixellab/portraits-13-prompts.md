@@ -51,7 +51,7 @@ rough. Where there is a wartime photograph, check it and change the line to matc
 
 ## The last two
 
-A small sheet. `portraits-14-sheet.png` was made from this with 14 Star Trek characters added after the two officers, in 4 rows of 4.
+A small sheet: `portraits-14-sheet.png`.
 
 ```
 Pixel art sprite sheet on a 128x64 transparent canvas: one row of two 64x64 cells, one portrait

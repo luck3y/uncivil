@@ -1,26 +1,8 @@
-Portraits 14: the last two officers, and some visitors
-======================================================
+Portraits 14: the last two officers
+===================================
 
-Made with PixelLab by Ken, from the prompt at the end of portraits-13-prompts.md with 14 people of his own added: characters of
-Star Trek, in Union blue. A tribute; the characters are not the game's.
+Made with PixelLab by Ken, from the prompt at the end of portraits-13-prompts.md.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background.
 
   1,1  Jefferson C. Davis (id: jcdavis)
   2,1  Truman Seymour (id: seymour)
-  3,1  Jean-Luc Picard (id: picard)
-  4,1  William Riker (id: riker)
-  1,2  Spock (id: spock)
-  2,2  Worf (id: worf)
-  3,2  Geordi La Forge (id: laforge)
-  4,2  Data (id: data)
-  1,3  Khan Noonien Singh (id: khan)
-  2,3  Nyota Uhura (id: uhura)
-  3,3  Montgomery "Scotty" Scott (id: scotty)
-  4,3  Hikaru Sulu (id: sulu)
-  1,4  Christine Chapel (id: chapel)
-  2,4  Christopher Pike (id: pike)
-  3,4  Pavel Chekov (id: chekov)
-  4,4  Leonard "Bones" McCoy (id: mccoy)
-
-Khan came in Union navy; build_portraits.py gives him a dark red coat without shoulder straps.
-Chekov came with curly hair, as in the 2009 films; build_portraits.py puts in the twelfth of portrait-chekov-sheet.png, as he was in the 1960s.

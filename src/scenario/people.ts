@@ -411,29 +411,6 @@ const ORDINARY: [id: string, name: string, side: Side | 'neutral', about: string
   ['freedman', 'Freedman', 'neutral', 'Many men who had escaped slavery worked for the Union army, or joined it.'],
 ];
 
-/**
- * Visitors who are a few centuries early: Ken's own addition to sheet 14, a tribute to Star Trek, whose characters
- * these are. Everything said about them here is invented, except Picard's balloon: Thaddeus Lowe showed Lincoln his
- * Enterprise in June 1861, and the Navy had no ship of that name during the war. Their real quotes are in stories.ts. They are in no battle.
- */
-const VISITORS: [id: string, name: string, side: Side | 'neutral', years: string, about: string][] = [
-  ['kirk', 'James T. Kirk', 'union', 'Not born yet', "Captain, USS Enterprise. Leads every scouting party himself, against all advice, and always brings one man nobody has met before. Has been asked to stop talking to the enemy's cannon until it gives up. Has met the man in the red coat before, and would rather not discuss it."],
-  ['picard', 'Jean-Luc Picard', 'union', 'Not born yet', 'Captain, USS Enterprise. Offered the enemy a conference before every attack, and tea after it. The Navy has no ship of that name. President Lincoln has been shown a balloon.'],
-  ['riker', 'William Riker', 'union', 'Not born yet', 'Commander, USS Enterprise. Puts one boot on whatever is nearest before he gives an order. Three camp stools have been lost this way.'],
-  ['spock', 'Spock', 'union', 'Not born yet', 'Commander, USS Enterprise. Worked out the odds of a frontal attack on a sunken road and sent them to General Burnside, who has not replied.'],
-  ['worf', 'Worf', 'union', 'Not born yet', 'Lieutenant, USS Enterprise. The only officer in the army who thinks there has been too much maneuvering. The surgeon has stopped asking about the forehead.'],
-  ['laforge', 'Geordi La Forge', 'union', 'Not born yet', 'Lieutenant commander, USS Enterprise. Can see through smoke, which on most of these fields makes him the only one. Has ideas about the Monitor.'],
-  ['data', 'Data', 'union', 'Not built yet', 'Lieutenant commander, USS Enterprise. Knows every bugle call and the date of every battle, including those that have not happened. Asks what is funny about the crab.'],
-  ['khan', 'Khan Noonien Singh', 'neutral', 'Not born yet', 'No fixed abode. Claims to be better than every general in the war, and has been told to join the queue behind McClellan.'],
-  ['uhura', 'Nyota Uhura', 'union', 'Not born yet', 'Communications officer, USS Enterprise. The Signal Corps gave her two flags and a hill. By evening she had reached Washington, Richmond and somewhere that was not on the map.'],
-  ['scotty', 'Montgomery "Scotty" Scott', 'union', 'Not born yet', 'Chief engineer, USS Enterprise. Said the pontoon bridge would take three days, and had it done in one. The 50th New York Engineers would like him to stop.'],
-  ['sulu', 'Hikaru Sulu', 'union', 'Not born yet', 'Helmsman, USS Enterprise. The one officer on either side who is truly pleased to be handed a saber.'],
-  ['chapel', 'Christine Chapel', 'union', 'Not born yet', 'Nurse, USS Enterprise. Boils the instruments, washes her hands, and will not say who told her to. Her ward is the envy of the army.'],
-  ['pike', 'Christopher Pike', 'union', 'Not born yet', 'Captain, USS Enterprise. His hair has come through four battles without a mark on it, and has been mentioned in dispatches.'],
-  ['chekov', 'Pavel Chekov', 'union', 'Not born yet', 'Navigator, USS Enterprise. Maintains that rifled artillery, the ironclad and the Battle of Gettysburg were all invented in Russia.'],
-  ['mccoy', 'Leonard "Bones" McCoy', 'union', 'Not born yet', 'Surgeon, USS Enterprise. A Georgian in a blue coat. Has seen the field hospital, and has opinions of it that cannot be printed here.'],
-];
-
 export type Tab = Side | 'politicians' | 'people';
 
 export interface Person {
@@ -489,6 +466,5 @@ export function everyone(): Person[] {
     ...commanders,
     ...politicians.values(),
     ...ORDINARY.filter(([id]) => !people.has(id)).map(([id, name, side, about]): Person => ({ character: { id, name, title: '', side }, tab: 'people', years: '', wikipedia: null, about: [about], story: STORIES[id] ?? null })),
-    ...VISITORS.filter(([id]) => !people.has(id)).map(([id, name, side, years, about]): Person => ({ character: { id, name, title: '', side }, tab: 'people', years, wikipedia: null, about: [about], story: STORIES[id] ?? null, waiting: true })),
   ];
 }

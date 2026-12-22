@@ -41,7 +41,7 @@ Seven Pines: 1. **Thaddeus Lowe** (`lowe`), 2. **Henry Naglee** (`naglee`), 8. *
 10. **Micah Jenkins** (`mjenkins`)
 
 Pea Ridge: 3. **Samuel R. Curtis** (`curtis`), 4. **Peter J. Osterhaus** (`osterhaus`), 5. **Alexander Asboth** (`asboth`), 6. **Eugene A. Carr** (`eacarr`),
-11. **Henry Little** (`hlittle`), 12. **James M. McIntosh** (`mcintosh`), 13. **Albert Pike** (`apike`; `pike` is the captain of the Enterprise), 14. **Stand Watie** (`watie`)
+11. **Henry Little** (`hlittle`), 12. **James M. McIntosh** (`mcintosh`), 13. **Albert Pike** (`apike`), 14. **Stand Watie** (`watie`)
 
 They lead brigades at Pea Ridge, but do not speak yet: 7. **William Vandever**, 15. **William Y. Slack**, 16. **Elkanah Greer**
 
