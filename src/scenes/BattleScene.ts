@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_BREATH_RANGE, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_LASER_RANGE, CRAB_MISSILE, CRAB_MISSILE_RANGE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_TURNS, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
-import { crabAnims, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_FX, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
+import { crabAnims, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
 import { nextAIAction } from '../engine/ai';
 import { historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
 import { TERRAIN, UNIT_STATS } from '../engine/data';
@@ -2883,21 +2883,65 @@ export class BattleScene extends Phaser.Scene {
     await this.wait(600);
   }
 
-  /** A crab's eyes blaze and two red beams rake out along a line, hitting everything on it. */
+  /** A crab charges its eyes, crackling with lightning, then rakes two beams out along a line, hitting everything on it. */
   private async animateLaser(c: Crab, l: NonNullable<CrabTurn['laser']>, was: Map<string, Point>) {
     const v = this.crabViews.get(c.id);
     const mid = crabMiddle(c);
     const ex = centerX(mid.x);
-    const ey = centerY(mid.y) - TILE * 0.9; // its eyes, on stalks above the shell
+    const w = CRAB_SIZE * TILE;
+    const posed = this.textures.exists(CRAB_LASER_POSE);
+    const zap = this.textures.exists(CRAB_ZAP); // blue energy; red lines drawn in code without it
+    if (zap) this.textures.get(CRAB_ZAP).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    // its eyes: in the middle of its face in the laser pose, up on their stalks without it
+    const ey = posed ? tileY(c.y) + w * 0.47 : centerY(mid.y) - TILE * 0.9;
+    const eyes = posed ? [-w * 0.045, w * 0.045] : [-9, 9];
     const end = { x: centerX(l.end.x), y: centerY(l.end.y) };
+    const angle = Math.atan2(end.y - ey, end.x - ex);
+    const length = Math.hypot(end.x - ex, end.y - ey);
     if (v && end.x !== ex) v.image.setFlipX(end.x < ex);
-    this.popText(ex - 46, ey - 70, 'LASER EYES!', '#ff4d4d');
-    // the eyes glow first
-    const glow = [-9, 9].map((dx) => this.add.circle(ex + dx, ey, 4, 0xff2a2a).setDepth(61));
-    await this.tween({ targets: glow, scale: 2.4, duration: 220, yoyo: true });
+    const lit: Phaser.GameObjects.GameObject[] = [];
+    const zapAt = (frame: number, x: number, y: number, scale: number, depth = 61) => {
+      const s = this.add.image(x, y, CRAB_ZAP, frame).setScale(scale).setDepth(depth).setBlendMode(Phaser.BlendModes.ADD);
+      lit.push(s);
+      return s;
+    };
+
+    // it rears up crackling with lightning, and says so
+    if (v && posed) v.image.setTexture(CRAB_LASER_POSE).setScale((w / CRAB_FRAME) * LASER_POSE_SCALE);
+    const charging = pick(CRAB_CHARGING);
+    this.popText(ex, tileY(c.y) - 26, charging, '#7fd8ff');
+    sfx.speak(charging, CRAB_VOICE);
+    this.cameras.main.shake(800, 0.004);
+    let glow: Phaser.GameObjects.GameObject[];
+    if (zap) {
+      // bolts flicker over its shell, and its eyes swell with light
+      const flicker = this.time.addEvent({
+        delay: 90,
+        repeat: 8,
+        callback: () => {
+          const frame = [ZAP.bolt, ZAP.lightning, ZAP.crackle, ZAP.spark][Math.floor(Math.random() * 4)];
+          const s = zapAt(frame, tileX(c.x) + Math.random() * w, tileY(c.y) + w * (0.2 + Math.random() * 0.7), (TILE / 64) * (0.8 + Math.random() * 0.8), 6).setRotation(Math.random() * Math.PI * 2);
+          this.tweens.add({ targets: s, alpha: 0, duration: 260, onComplete: () => s.destroy() });
+        },
+      });
+      glow = eyes.map((dx) => zapAt(ZAP.star, ex + dx, ey, 0.05));
+      await this.tween({ targets: glow, scale: TILE / 80, rotation: Math.PI, duration: 800, ease: 'Quad.In' });
+      flicker.remove();
+    } else {
+      glow = eyes.map((dx) => this.add.circle(ex + dx, ey, 4, 0xff2a2a).setDepth(61));
+      await this.tween({ targets: glow, scale: 2.4, duration: 350, yoyo: true, repeat: 1 });
+    }
+
+    // and fires
+    const firing = pick(CRAB_FIRING);
+    this.popText(ex, tileY(c.y) + 4, firing, zap ? '#bfefff' : '#ff4d4d');
+    sfx.speak(firing, CRAB_VOICE);
     sfx.play((so, t) => so.laser(t, 0.6));
+    if (zap) for (const dx of eyes) zapAt(ZAP.burst, ex + dx, ey, TILE / 64);
+    const beams = zap ? eyes.map((dx) => zapAt(ZAP.beam, ex + dx, ey, 1, 60).setOrigin(0, 0.5).setRotation(angle).setScale(0.01, TILE / 40)) : [];
+    const tip = zap ? zapAt(ZAP.star, ex, ey, TILE / 64, 62) : null;
     const beam = this.add.graphics().setDepth(60);
-    const hitAt = l.tiles.map((t) => ({ t, k: Math.hypot(centerX(t.x) - ex, centerY(t.y) - ey) / Math.max(1, Math.hypot(end.x - ex, end.y - ey)) }));
+    const hitAt = l.tiles.map((t) => ({ t, k: Math.hypot(centerX(t.x) - ex, centerY(t.y) - ey) / Math.max(1, length) }));
     const shown = new Set<string>();
     await this.tween({
       targets: beam,
@@ -2907,11 +2951,17 @@ export class BattleScene extends Phaser.Scene {
         const px = ex + (end.x - ex) * k;
         const py = ey + (end.y - ey) * k;
         beam.clear();
-        for (const dx of [-9, 9]) {
-          beam.lineStyle(7, 0xff2a2a, 0.45).lineBetween(ex + dx, ey, px, py);
-          beam.lineStyle(2.5, 0xfff0f0, 1).lineBetween(ex + dx, ey, px, py);
+        if (zap) {
+          // the beams stretch out to the tip, shimmering
+          beams.forEach((b) => (b as Phaser.GameObjects.Image).setScale(Math.max(0.01, (length * k) / 64), (TILE / 40) * (0.85 + Math.random() * 0.3)));
+          tip?.setPosition(px, py).setRotation(k * 8);
+        } else {
+          for (const dx of eyes) {
+            beam.lineStyle(7, 0xff2a2a, 0.45).lineBetween(ex + dx, ey, px, py);
+            beam.lineStyle(2.5, 0xfff0f0, 1).lineBetween(ex + dx, ey, px, py);
+          }
+          beam.fillStyle(0xffe0e0, 0.9).fillCircle(px, py, 6 + Math.random() * 4);
         }
-        beam.fillStyle(0xffe0e0, 0.9).fillCircle(px, py, 6 + Math.random() * 4);
         // each unit pops as the beam reaches it
         for (const h of l.hits) {
           const at = was.get(h.unitId);
@@ -2919,18 +2969,27 @@ export class BattleScene extends Phaser.Scene {
           const mine = hitAt.find((p) => p.t.x === at.x && p.t.y === at.y);
           if (mine && mine.k <= k) {
             shown.add(h.unitId);
-            this.popText(centerX(at.x), centerY(at.y) - 12, `-${h.damage}%`, '#ff4d4d');
-            this.crabFx('crab-impact', centerX(at.x), centerY(at.y), TILE / 48);
+            this.popText(centerX(at.x), centerY(at.y) - 12, `-${h.damage}%`, zap ? '#7fd8ff' : '#ff4d4d');
+            if (zap) {
+              const s = this.add.image(centerX(at.x), centerY(at.y), CRAB_ZAP, ZAP.blast).setScale(TILE / 80).setDepth(62).setBlendMode(Phaser.BlendModes.ADD);
+              this.tweens.add({ targets: s, scale: TILE / 48, alpha: 0, duration: 450, onComplete: () => s.destroy() });
+            } else this.crabFx('crab-impact', centerX(at.x), centerY(at.y), TILE / 48);
             if (h.destroyed) playEffect(this, 'wreck', centerX(at.x), centerY(at.y));
           }
         }
       },
       alpha: 1,
     });
-    this.crabFx('crab-impact', end.x, end.y, TILE / 48);
+    // a ring of light where it ends
+    if (zap) {
+      const ring = this.add.image(end.x, end.y, CRAB_ZAP, ZAP.ring).setScale(TILE / 96).setDepth(62).setBlendMode(Phaser.BlendModes.ADD);
+      this.tweens.add({ targets: ring, scale: TILE / 32, alpha: 0, duration: 500, onComplete: () => ring.destroy() });
+    } else this.crabFx('crab-impact', end.x, end.y, TILE / 48);
     await this.wait(150);
     beam.destroy();
     glow.forEach((g) => g.destroy());
+    for (const o of lit) if (o.active) this.tweens.add({ targets: o, alpha: 0, duration: 200, onComplete: () => o.destroy() });
+    if (v) v.image.setTexture(CRAB_KEY, this.crabRest(c)).setScale(w / CRAB_FRAME);
     await this.wait(400);
   }
 

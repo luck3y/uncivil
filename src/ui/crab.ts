@@ -14,6 +14,39 @@ export const CRAB_POSE = { stand: 0, scuttle: 1, strike: 2, hurt: 3 } as const;
 export const CRAB_FACE = 'giant-crab-portrait';
 const FACE_URL = new URL('../assets/units/giant-crab-portrait.png', import.meta.url).href;
 
+/** Charging and firing its laser eyes, crackling with lightning: 256x256, drawn a little larger than its poses. */
+export const CRAB_LASER_POSE = 'giant-crab-laser';
+const LASER_POSE_URL = new URL('../assets/units/giant-crab-laser.png', import.meta.url).href;
+/** Scale for the laser pose, as a share of the scale for its 128-pixel poses: the crab fills more of this picture. */
+export const LASER_POSE_SCALE = 120 / 239;
+
+/** Its laser's blue energy: a 4x4 sheet of 64x64 frames. */
+export const CRAB_ZAP = 'crab-laser';
+const ZAP_URL = new URL('../assets/effects/crab-laser.png', import.meta.url).href;
+export const ZAP = {
+  spark: 0,
+  burst: 2,
+  /** A straight beam, left to right across the whole frame: stretched along the laser. */
+  beam: 4,
+  bolt: 5,
+  star: 9,
+  blast: 10,
+  ring: 11,
+  lightning: 12,
+  crackle: 13,
+} as const;
+
+/** What it says as it charges its eyes, and as it fires them. */
+export const CRAB_CHARGING = [
+  'IMMA CHARGIN MAH LAZER!',
+  'Hold still. IMMA CHARGIN MAH LAZER.',
+  'Chargin... chargin... CHARGIN MAH LAZER!',
+  'Do not mind me. Just chargin mah lazer.',
+  'Ten thousand years I waited. IMMA CHARGIN MAH LAZER!',
+  'Muskets? Cute. IMMA CHARGIN MAH LAZER.',
+];
+export const CRAB_FIRING = ['SHOOP DA WHOOP!', 'IMMA FIRIN MAH LAZER!', 'BLAAAAAAAARGH!', 'SHOOP DA WHOOOOOOOP!'];
+
 /** The effects of its attacks: a 4x4 sheet of 64x64 frames, a row at a time. */
 export const CRAB_FX = 'crab-effects';
 const FX_URL = new URL('../assets/effects/crab-effects.png', import.meta.url).href;
@@ -36,6 +69,8 @@ export function loadCrab(scene: Phaser.Scene) {
   if (!scene.textures.exists(CRAB_KEY)) scene.load.spritesheet(CRAB_KEY, CRAB_URL, { frameWidth: CRAB_FRAME, frameHeight: CRAB_FRAME });
   if (!scene.textures.exists(CRAB_FACE)) scene.load.image(CRAB_FACE, FACE_URL);
   if (!scene.textures.exists(CRAB_FX)) scene.load.spritesheet(CRAB_FX, FX_URL, { frameWidth: 64, frameHeight: 64 });
+  if (!scene.textures.exists(CRAB_LASER_POSE)) scene.load.image(CRAB_LASER_POSE, LASER_POSE_URL);
+  if (!scene.textures.exists(CRAB_ZAP)) scene.load.spritesheet(CRAB_ZAP, ZAP_URL, { frameWidth: 64, frameHeight: 64 });
 }
 
 /** The animations from the effects sheet, made once the sheet is loaded. */
