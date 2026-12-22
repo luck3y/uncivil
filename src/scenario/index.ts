@@ -43,9 +43,6 @@ export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 export const TUTORIAL: Scenario = CAMP;
 export const BATTLES: Scenario[] = [BULL_RUN, WILSONS_CREEK, FORT_DONELSON, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, MEMPHIS, GAINES_MILL, SECOND_BULL_RUN, ANTIETAM, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, FIVE_FORKS];
 
-/** Planned battles, shown as coming later. */
-export const PLANNED: { title: string; date: string }[] = [];
-
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
 
