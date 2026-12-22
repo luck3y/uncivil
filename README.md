@@ -471,9 +471,9 @@ remembered in your browser. Browsers only start audio after a click or key press
 | Battle | The Wearin' of the Green | Irish air common in 1860s fife books |
 | Battle | Rakes of Mallow | 18th-century quickstep |
 
-Two pages in the Gallery play a video in a YouTube player (`src/ui/video.ts`) instead: Captain Picard's has
-"The Picard Song" by DarkMateria, and Captain Kirk's either a certain shout or the opening of the 1966 series, picked at
-random. The game holds no copy of any of them.
+A few pages in the Gallery play a video in a YouTube player (`src/ui/video.ts`) instead (`VIDEOS` in
+`src/scenes/GalleryScene.ts`): Captain Picard's has "The Picard Song" by DarkMateria, Spock's his farewell to
+Captain Kirk, and Kirk's either a certain shout or the opening of the 1966 series, picked at random. The game holds no copy of any of them.
 
 Battle tunes play in shuffled order. All melodies are public domain. The ABC
 transcriptions come from the music21 corpus: Jack Campin's tidied "Colonial and Civil War

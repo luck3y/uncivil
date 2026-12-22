@@ -28,6 +28,7 @@ const VIDEOS: Record<string, { id: string; title: string }[]> = {
     { id: 'wRnSnfiUI54', title: 'KHAAAAAAN! From Star Trek II: The Wrath of Khan' },
     { id: 'hdjL8WXjlGI', title: 'The opening of Star Trek, 1966: to boldly go' },
   ],
+  spock: [{ id: '2GHoW_x86eU', title: "Spock's farewell, from Star Trek II: The Wrath of Khan" }],
 };
 const VIDEO_W = 440;
 const VIDEO_H = 248;
