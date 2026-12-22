@@ -471,6 +471,9 @@ remembered in your browser. Browsers only start audio after a click or key press
 | Battle | The Wearin' of the Green | Irish air common in 1860s fife books |
 | Battle | Rakes of Mallow | 18th-century quickstep |
 
+Captain Picard's page in the Gallery plays "The Picard Song" by DarkMateria in a YouTube player
+(`src/ui/video.ts`) instead; the game holds no copy of it.
+
 Battle tunes play in shuffled order. All melodies are public domain. The ABC
 transcriptions come from the music21 corpus: Jack Campin's tidied "Colonial and Civil War
 American Fife Music" (2000, from period bandsmen's tunebooks), O'Neill's *Music of

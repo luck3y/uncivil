@@ -10,6 +10,7 @@ import { BONUS_EFFECT, bonusOfCharacter } from '../engine/bonus';
 import { isDrawn, makePortrait, portraitIds } from '../ui/portraits';
 import { loadCrab, CRAB_BIOS, CRAB_FACE, CRAB_HEARTS, CRAB_SAYINGS, CRAB_SPEAKER } from '../ui/crab';
 import { crabSeen } from '../ui/settings';
+import { showVideo } from '../ui/video';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 
@@ -20,6 +21,8 @@ const CELL_H = 182;
 const LEFT = 48;
 const TOP = 88;
 const FAINT = '#6b5d42';
+/** "The Picard Song" by DarkMateria, on YouTube: it plays on Captain Picard's page. */
+const PICARD_SONG = 'gXB84fpWzg8';
 
 const TABS: [Tab, string][] = [
   ['union', 'Union'],
@@ -74,8 +77,11 @@ export class GalleryScene extends Phaser.Scene {
     drawBackdrop(this);
     drawHeading(this, 'Gallery');
     music.play('title');
-    addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }));
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
+    this.optionsOpen = addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }));
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      sfx.hush();
+      this.stopVideo();
+    });
     panel(this, 30, 76, 1220, 568);
 
     const marks = this.add.graphics().setDepth(1);
@@ -148,7 +154,23 @@ export class GalleryScene extends Phaser.Scene {
     return this.add.container(x, y, [this.add.rectangle(0, 0, 56, 18, 0x7a2f22).setStrokeStyle(1, 0x2b2419), text]);
   }
 
+  private optionsOpen: () => boolean = () => false;
+  private video: ReturnType<typeof showVideo> | null = null;
+
+  /** The player lies over the whole game, so it makes way for the options. */
+  update() {
+    this.video?.cover(this.optionsOpen());
+  }
+
+  private stopVideo() {
+    if (!this.video) return;
+    this.video.remove();
+    this.video = null;
+    music.setQuiet(false);
+  }
+
   private closeDetail() {
+    this.stopVideo();
     this.detail?.destroy();
     this.detail = null;
     music.play('title'); // the crab's boss music stops when its page is put away
@@ -201,6 +223,11 @@ export class GalleryScene extends Phaser.Scene {
     const crab = ch.id === CRAB_SPEAKER;
     // the crab's page brings its boss music
     if (crab) music.play('crab');
+    // and Captain Picard's the song about him; it waits to be pressed if the player has the music off
+    if (ch.id === 'picard') {
+      this.video = showVideo(this.game.canvas, PICARD_SONG, 'The Picard Song, by DarkMateria', { x: tx, y: y + 236, w: 430, h: 242 }, music.isEnabled);
+      music.setQuiet(true);
+    }
     const commander = p.tab === 'union' || p.tab === 'confederate';
     const text = (ty: number, s: string, size: number, color: string, style = '') =>
       this.add.text(tx, ty, s, { ...lettering(size, style), color, lineSpacing: 2 }).setWordWrapWidth(tw);
