@@ -8,6 +8,8 @@ import { addAudioControls } from '../ui/musicToggle';
 import { openPage } from '../ui/newspaper';
 import { BONUS_EFFECT, bonusOfCharacter } from '../engine/bonus';
 import { makePortrait } from '../ui/portraits';
+import { loadCrab, CRAB_FACE, CRAB_SPEAKER } from '../ui/crab';
+import { crabSeen } from '../ui/settings';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 
@@ -40,12 +42,30 @@ export class GalleryScene extends Phaser.Scene {
     super('gallery');
   }
 
+  preload() {
+    loadCrab(this);
+  }
+
   create() {
     this.grid = null;
     this.detail = null;
     this.tab = 'union';
     this.row = 0;
     this.people = everyone();
+    // the crab, once Get crabby has been pressed
+    if (crabSeen())
+      this.people.push({
+        character: { id: CRAB_SPEAKER, name: 'The Giant Enemy Crab', title: 'Hostile to all', side: 'neutral', face: CRAB_FACE },
+        tab: 'people',
+        years: 'Risen from the deep',
+        wikipedia: null,
+        about: [
+          'Called up by Get crabby, under Advanced in Options. Neither side, and hostile to both.',
+          '1,000 strength, 4x4 tiles. It pinches, smashes the ground, fires a missile from its mouth, breathes fire and shoots lasers from its eyes.',
+          'While it lives the armies stop fighting each other and must fight it.',
+        ],
+        story: { quote: 'Somewhere out there is a field with your name on it. And my claw on it.', note: 'Not in any history book. The history books were badly researched.' },
+      });
     drawBackdrop(this);
     drawHeading(this, 'Gallery');
     music.play('title');
@@ -163,6 +183,7 @@ export class GalleryScene extends Phaser.Scene {
     const tx = x + 268;
     const tw = w - 268 - 30;
     const side = ch.side === 'neutral' ? null : SIDE_COLORS[ch.side];
+    const crab = ch.id === CRAB_SPEAKER;
     const commander = p.tab === 'union' || p.tab === 'confederate';
     const text = (ty: number, s: string, size: number, color: string, style = '') =>
       this.add.text(tx, ty, s, { ...lettering(size, style), color, lineSpacing: 2 }).setWordWrapWidth(tw);
@@ -170,8 +191,8 @@ export class GalleryScene extends Phaser.Scene {
     name.setScale(Math.min(1, tw / name.width));
     layer.add([
       name,
-      text(y + 68, [side?.name ?? 'Either side', p.years].filter(Boolean).join('  ·  '), 17, FAINT, 'italic'),
-      text(y + 104, !commander ? (p.tab === 'politicians' ? 'In the war years' : 'In the war') : p.about.length > 1 ? `In ${p.about.length} battles` : 'In one battle', 17, INK, 'bold'),
+      text(y + 68, [side?.name ?? (crab ? 'Neither side' : 'Either side'), p.years].filter(Boolean).join('  ·  '), 17, FAINT, 'italic'),
+      text(y + 104, crab ? 'In any battle you like' : !commander ? (p.tab === 'politicians' ? 'In the war years' : 'In the war') : p.about.length > 1 ? `In ${p.about.length} battles` : 'In one battle', 17, INK, 'bold'),
     ]);
     // a long career gets smaller lines, so that it stays above the buttons
     const size = p.about.length > 6 ? 14 : 16;

@@ -6,7 +6,7 @@
 
 import { TERRAIN } from './data';
 import { recordLoss } from './casualties';
-import { inBounds, manhattan, neighbors, rand, terrainAt } from './rules';
+import { inBounds, manhattan, neighbors, rand, terrainAt, unitAt } from './rules';
 import type { GameState, Point, Side, Unit, UnitType } from './types';
 
 /** The crab covers this many tiles on a side, from its top-left corner. */
@@ -29,9 +29,12 @@ export const CRAB_MISSILE_RANGE = 20;
 export const CRAB_MISSILE = 100;
 /** Its fire breath: a 90-degree cone out of its front, this many tiles deep. Every tile in it burns. */
 export const CRAB_BREATH_RANGE = 4;
-/** What fire does each turn, to a unit standing in it or on fire, and for how many turns. */
+/** What fire does each time another unit moves or acts, to a unit standing in it or on fire, and for how many of those ticks. */
 export const FIRE_DAMAGE = 8;
 export const FIRE_TURNS = 3;
+/** Its laser eyes: a beam raked in a straight line up to this many tiles out, doing LASER_DAMAGE to every unit on it. */
+export const CRAB_LASER_RANGE = 5;
+export const LASER_DAMAGE = 8;
 /** What it snaps back at a unit that strikes it from next to it. */
 export const CRAB_COUNTER = 14;
 /** What each kind of unit takes off it at full strength. */
@@ -49,6 +52,10 @@ export interface Crab {
   missileIn?: number;
   /** Its moves until it can breathe fire again. */
   breathIn?: number;
+  /** Its moves until its eyes can fire again. */
+  laserIn?: number;
+  /** Which of the crab names, corps, commanders and bonuses it goes by (ui/crab.ts). */
+  look?: number;
 }
 
 /** The crabs on the field, alive. */
@@ -142,7 +149,7 @@ export function spawnCrab(state: GameState): Crab | null {
   const choices = spots.filter((p) => crowd(p) === least);
   const at = choices[Math.floor(rand(state) * choices.length)];
   const crabs = (state.crabs = (state.crabs ?? []).filter((c) => c.hp > 0));
-  const crab: Crab = { id: (state.crabSerial ?? 0) + 1, x: at.x, y: at.y, hp: CRAB_HP, smashIn: nextSmash(state), missileIn: 2 + Math.floor(rand(state) * 3), breathIn: 1 + Math.floor(rand(state) * 3) };
+  const crab: Crab = { id: (state.crabSerial ?? 0) + 1, x: at.x, y: at.y, hp: CRAB_HP, smashIn: nextSmash(state), missileIn: 2 + Math.floor(rand(state) * 3), breathIn: 1 + Math.floor(rand(state) * 3), laserIn: 1, look: Math.floor(rand(state) * 1000) };
   state.crabSerial = crab.id;
   crabs.push(crab);
   state.crabbed = true;
@@ -223,6 +230,8 @@ export interface CrabTurn {
   missile: { at: Point; hits: { unitId: string; name: string; damage: number; destroyed: boolean }[] } | null;
   /** Its fire breath: which way it breathed, the tiles it set burning and everyone caught in them; null if it did not. */
   breath: { dir: Point; tiles: Point[]; hits: { unitId: string; name: string; damage: number; destroyed: boolean }[] } | null;
+  /** Its laser: where the beam ended and the tiles it raked, in order out from the crab, and everyone it hit; null if it did not fire. */
+  laser: { end: Point; tiles: Point[]; hits: { unitId: string; name: string; damage: number; destroyed: boolean }[] } | null;
   /** Everyone its ground smash hit, after its pinches, or null if it did not smash this time. */
   smash: { unitId: string; name: string; damage: number; destroyed: boolean }[] | null;
 }
@@ -242,7 +251,7 @@ export function inSmash(c: Crab, p: Point): boolean {
  * are all one faction: they go around each other and never strike each other.
  */
 export function crabTurn(state: GameState, c: Crab): CrabTurn {
-  const out: CrabTurn = { path: [], strikes: [], smash: null, missile: null, breath: null };
+  const out: CrabTurn = { path: [], strikes: [], smash: null, missile: null, breath: null, laser: null };
   if (c.hp <= 0 || !state.units.length) return out;
   const nearest = () => Math.min(...state.units.map((u) => crabDistance(c, u)));
   for (let step = 0; step < CRAB_MOVE && nearest() > 1; step++) {
@@ -337,6 +346,42 @@ export function crabTurn(state: GameState, c: Crab): CrabTurn {
       state.units = state.units.filter((u) => u.hp > 0);
     } else c.breathIn = 1; // nobody in front of it any way: ready as soon as somebody is
   }
+  // and its eyes: a beam raked along whichever straight line crosses the most units
+  c.laserIn = (c.laserIn ?? 1) - 1;
+  if (c.laserIn <= 0) {
+    let best: { tiles: Point[]; hit: Unit[] } | null = null;
+    for (let i = 0; i < 64; i++) {
+      const tiles = laserLine(state, c, (i / 64) * Math.PI * 2);
+      const hit = tiles.map((t) => unitAt(state, t.x, t.y)).filter((u): u is Unit => !!u);
+      if (hit.length && (!best || hit.length > best.hit.length)) best = { tiles, hit };
+    }
+    if (best) {
+      c.laserIn = 1 + Math.floor(rand(state) * 2);
+      out.laser = { end: best.tiles[best.tiles.length - 1], tiles: best.tiles, hits: [] };
+      state.log.push("The crab's eyes fire lasers!");
+      for (const u of best.hit) {
+        const damage = hurt(state, u, LASER_DAMAGE, false);
+        out.laser.hits.push({ unitId: u.id, name: u.name, damage, destroyed: u.hp <= 0 });
+        state.log.push(`  ${u.name}: -${damage}`);
+      }
+      state.units = state.units.filter((u) => u.hp > 0);
+    } else c.laserIn = 1;
+  }
+  return out;
+}
+
+/** The tiles a laser from the crab's eyes crosses going out at an angle, CRAB_LASER_RANGE tiles past its shell, in order. */
+export function laserLine(state: GameState, c: Crab, angle: number): Point[] {
+  const mid = crabMiddle(c);
+  const out: Point[] = [];
+  // a tile at a time along the longer axis, so a slanting beam is as many tiles long as a straight one
+  const step = 1 / Math.max(Math.abs(Math.cos(angle)), Math.abs(Math.sin(angle)));
+  for (let d = 0; out.length < CRAB_LASER_RANGE && d < CRAB_SIZE * 2 + CRAB_LASER_RANGE; d += step) {
+    const p = { x: Math.round(mid.x + Math.cos(angle) * d), y: Math.round(mid.y + Math.sin(angle) * d) };
+    if (covers(c, p.x, p.y)) continue;
+    if (!inBounds(state, p.x, p.y)) break;
+    if (!out.some((q) => q.x === p.x && q.y === p.y)) out.push(p);
+  }
   return out;
 }
 
@@ -367,20 +412,32 @@ export interface Burn {
 }
 
 /**
- * A turn of fire, before the crabs move: a unit standing in flames catches fire, every unit on fire takes
- * FIRE_DAMAGE, and the flames and the fires on units burn down a turn. It goes on after the crabs are gone.
+ * Fire, each time a unit moves or acts (`actorId`). If it ended up in flames it catches fire and takes
+ * FIRE_DAMAGE at once; every other unit on fire takes FIRE_DAMAGE and burns down a tick, and so do the
+ * flames on the ground. It goes on after the crabs are gone.
  */
-export function burnTick(state: GameState): Burn[] {
+export function fireTick(state: GameState, actorId: string): Burn[] {
   const fires = state.fires ?? [];
   const out: Burn[] = [];
-  for (const u of state.units) {
-    if (fires.some((f) => f.x === u.x && f.y === u.y)) u.burning = FIRE_TURNS;
-    if (!u.burning) continue;
+  const burn = (u: Unit) => {
     const damage = hurt(state, u, FIRE_DAMAGE, false);
-    u.burning--;
-    if (!u.burning) delete u.burning;
     out.push({ unitId: u.id, name: u.name, at: { x: u.x, y: u.y }, damage, destroyed: u.hp <= 0 });
     state.log.push(`${u.name} burns: -${damage}`);
+  };
+  for (const u of state.units) {
+    const inFlames = fires.some((f) => f.x === u.x && f.y === u.y);
+    if (u.id === actorId) {
+      // walked into the flames: alight, and hurt now
+      if (inFlames && !u.burning) burn(u);
+      if (inFlames) u.burning = FIRE_TURNS;
+      continue;
+    }
+    if (inFlames) u.burning = Math.max(u.burning ?? 0, 1); // standing in it keeps it burning
+    if (!u.burning) continue;
+    burn(u);
+    u.burning--;
+    if (inFlames && !u.burning) u.burning = 1;
+    if (!u.burning) delete u.burning;
   }
   state.units = state.units.filter((u) => u.hp > 0);
   for (const f of fires) f.turns--;

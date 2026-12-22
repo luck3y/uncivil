@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
-import { MAX_CRABS, canHitCrab, crabAlive, crabById, crabDistance, crabMiddle, crabsInReach, burnTick, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_SIZE, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
-import { pick, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
+import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_BREATH_RANGE, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_LASER_RANGE, CRAB_MISSILE, CRAB_MISSILE_RANGE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_TURNS, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
+import { crabLook, pick, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
 import { nextAIAction } from '../engine/ai';
 import { historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
 import { TERRAIN, UNIT_STATS } from '../engine/data';
@@ -213,6 +213,8 @@ export class BattleScene extends Phaser.Scene {
   /** The commander's portrait and name plate, or the corps key, above or below the info text. */
   private infoPlate!: Phaser.GameObjects.Container;
   private plateKey = '';
+  /** The crab whose details were clicked, kept in the side panel. */
+  private crabFocus: number | null = null;
   private logText!: Phaser.GameObjects.Text;
   private endTurnBtn!: Button;
 
@@ -718,7 +720,6 @@ export class BattleScene extends Phaser.Scene {
     }
     await this.runMarches();
     if (this.state.result) return this.gameOver();
-    if (this.state.fires?.length || this.state.units.some((u) => u.burning)) await this.burnActs();
     if (crabAlive(this.state)) await this.crabActs();
     if (this.crabTriumphs()) return this.crabVictory();
     const info = endTurn(this.state);
@@ -819,6 +820,7 @@ export class BattleScene extends Phaser.Scene {
       this.popText(centerX(attacker.x), centerY(attacker.y) - 10, outcome.captured ? 'Captured!' : 'Capturing…', '#f2d98c');
     }
     if (outcome.escaped) this.popText(centerX(attacker.x), centerY(attacker.y) - 10, 'Got away!', '#f2d98c');
+    if (outcome.burns?.length) await this.showBurns(outcome.burns);
     this.rebuildUnits();
     this.refreshPanel();
     await this.playEvents(outcome.events);
@@ -1007,6 +1009,14 @@ export class BattleScene extends Phaser.Scene {
       case 'idle': {
         if (this.examineArrival(t)) return;
         if (!t) return;
+        // a crab: its details stay in the side panel until something else is clicked
+        const crab = crabAt(this.state, t.x, t.y);
+        this.crabFocus = crab ? crab.id : null;
+        if (crab) {
+          sfx.play((s, at) => s.beep(at));
+          this.refreshInfo();
+          return;
+        }
         const u = unitAt(this.state, t.x, t.y);
         this.clearHistory();
         if (u && u.side === this.state.active && this.lesson && u.id !== this.unitTask?.unit) return this.nudge(t);
@@ -1901,7 +1911,10 @@ export class BattleScene extends Phaser.Scene {
     }
     const ghost = this.pinned && h ? this.ghostAt(h) : undefined;
     const focus = ghost ?? (h ? unitAt(this.state, h.x, h.y) : this.selected);
-    const top = MAP_Y + 222 + (focus ? this.showPlate(focus) : 0);
+    // a crab under the pointer, or the one clicked when the pointer is on no unit
+    const crab = focus ? undefined : ((h && crabAt(this.state, h.x, h.y)) || (this.crabFocus !== null ? crabById(this.state, this.crabFocus) : undefined));
+    const top = MAP_Y + 222 + (focus ? this.showPlate(focus) : crab ? this.showCrabPlate(crab) : 0);
+    if (crab) out.push(...this.crabDetails(crab), '');
     if (focus) {
       const st = UNIT_STATS[focus.type];
       const r = attackRange(this.state, focus, focus);
@@ -1937,7 +1950,52 @@ export class BattleScene extends Phaser.Scene {
     this.infoText.setText(out.join('\n')).setY(top);
     const room = MAP_Y + INFO_END - 8 - top;
     for (const size of [17, 16, 15, 14, 13]) if (this.infoText.setFontSize(size).height <= room) break;
-    if (!focus) this.showCorpsKey(this.infoText.y + this.infoText.height + 6);
+    if (!focus && !crab) this.showCorpsKey(this.infoText.y + this.infoText.height + 6);
+  }
+
+  /** A crab's commander, rank, corps and joke bonus, like a unit's commander plate. Returns the height used. */
+  private showCrabPlate(c: Crab): number {
+    const look = crabLook(c);
+    const key = `crab:${c.id}:${look.commander}`;
+    if (key === this.plateKey) return 68;
+    this.plateKey = key;
+    this.infoPlate.removeAll(true);
+    const x = PANEL_X + 16;
+    const y = MAP_Y + 222;
+    const w = PANEL_W - 32;
+    if (this.textures.exists(CRAB_FACE)) {
+      this.infoPlate.add(this.add.rectangle(x + 23, y + 31, 50, 60, 0x2b2419).setStrokeStyle(2, 0x8b3a2a));
+      this.infoPlate.add(this.add.image(x + 23, y + 31, CRAB_FACE).setScale(58 / 256));
+    }
+    const tx = x + 54;
+    const tw = w - 54;
+    const plate = stretched(this, 'brown', tx, y, tw, 26);
+    if (plate) this.infoPlate.add(plate);
+    else this.infoPlate.add(this.add.rectangle(tx, y, tw, 26, 0x3d3226).setOrigin(0).setStrokeStyle(1.5, 0xcdbf98));
+    const name = this.add.text(tx + tw / 2, y + 13, look.commander, { ...lettering(15, 'bold'), color: '#efe3c2' }).setOrigin(0.5);
+    name.setScale(Math.min(1, (tw - 14) / name.width));
+    const rank = this.add.text(tx + 2, y + 30, `${look.rank}  ·  ${look.corps}`, { ...lettering(12), color: '#6b5d42' });
+    rank.setScale(Math.min(1, tw / rank.width));
+    const joke = this.add.text(tx + 2, y + 47, `★ ${look.joke[0]}: ${look.joke[1]}`, { ...lettering(12, 'bold'), color: '#8a5a00' });
+    joke.setScale(Math.min(1, tw / joke.width));
+    this.infoPlate.add([name, rank, joke]);
+    return 68;
+  }
+
+  /** A crab's lines in the side panel: its regiment, strength and every attack, with how soon each is ready. */
+  private crabDetails(c: Crab): string[] {
+    const soon = (n: number | undefined) => (!n || n <= 1 ? 'ready' : `in ${n} moves`);
+    return [
+      crabLook(c).unit,
+      `Giant Enemy Crab  ·  Strength ${Math.ceil(c.hp / 100)}/10 (${c.hp} of ${CRAB_HP})`,
+      `Move ${CRAB_MOVE}  ·  4x4 tiles  ·  Hostile to both armies`,
+      `★ Pinch: two units beside it, ${CRAB_HIT}–${CRAB_HIT + CRAB_HIT_LUCK - 1}% each`,
+      `★ Ground smash: all within a tile, ${CRAB_SMASH}–${CRAB_SMASH + CRAB_SMASH_LUCK - 1}%  ·  ${soon(c.smashIn)}`,
+      `★ Mouth missile: ${CRAB_MISSILE}% on a 3x3 patch up to ${CRAB_MISSILE_RANGE} tiles off  ·  ${soon(c.missileIn)}`,
+      `★ Fire breath: a cone ${CRAB_BREATH_RANGE} tiles deep; burns ${FIRE_TURNS} more moves  ·  ${soon(c.breathIn)}`,
+      `★ Laser eyes: ${LASER_DAMAGE}% to all along a line ${CRAB_LASER_RANGE} tiles long  ·  ${soon(c.laserIn)}`,
+      `★ Armored shell: a strike takes only 3–6% of its strength`,
+    ];
   }
 
   /** The named commander over a unit: portrait, name plate, rank and any bonus. Returns the height used. */
@@ -2595,6 +2653,7 @@ export class BattleScene extends Phaser.Scene {
       if (turn.smash) await this.animateSmash(c, turn.smash, was);
       if (turn.missile) await this.animateMissile(c, turn.missile, was);
       if (turn.breath) await this.animateBreath(c, turn.breath, was);
+      if (turn.laser) await this.animateLaser(c, turn.laser, was);
       this.rebuildUnits();
       this.refreshPanel();
     }
@@ -2719,19 +2778,14 @@ export class BattleScene extends Phaser.Scene {
     for (const u of burning) flame(top, centerX(u.x) + TILE * 0.3, centerY(u.y) - TILE * 0.05, TILE * 0.15);
   }
 
-  /** A turn of fire (engine/crab.ts burnTick): everyone standing in flames or on fire burns. */
-  private async burnActs() {
-    const burns = burnTick(this.state);
-    this.drawFires();
-    if (burns.length && !this.testing) {
-      for (const b of burns) {
-        this.popText(centerX(b.at.x), centerY(b.at.y) - 12, `-${b.damage}% fire`, '#ff8c42');
-        if (b.destroyed) playEffect(this, 'wreck', centerX(b.at.x), centerY(b.at.y));
-      }
-      await this.wait(700);
+  /** Fire after a unit moved or acted (engine/crab.ts fireTick): everyone it burned. */
+  private async showBurns(burns: Burn[]) {
+    for (const b of burns) {
+      this.popText(centerX(b.at.x), centerY(b.at.y) - 12, `-${b.damage}% fire`, '#ff8c42');
+      if (b.destroyed) playEffect(this, 'wreck', centerX(b.at.x), centerY(b.at.y));
     }
-    this.rebuildUnits();
-    this.refreshPanel();
+    if (burns.some((b) => b.destroyed)) sfx.play((s, t) => s.destroyed(t));
+    if (!this.testing) await this.wait(350);
   }
 
   /** A crab rears back and breathes fire out of its front, filling a cone with flames. */
@@ -2763,6 +2817,55 @@ export class BattleScene extends Phaser.Scene {
     if (v) v.image.setFrame(this.crabRest(c));
     this.drawFires();
     await this.wait(600);
+  }
+
+  /** A crab's eyes blaze and two red beams rake out along a line, hitting everything on it. */
+  private async animateLaser(c: Crab, l: NonNullable<CrabTurn['laser']>, was: Map<string, Point>) {
+    const v = this.crabViews.get(c.id);
+    const mid = crabMiddle(c);
+    const ex = centerX(mid.x);
+    const ey = centerY(mid.y) - TILE * 0.9; // its eyes, on stalks above the shell
+    const end = { x: centerX(l.end.x), y: centerY(l.end.y) };
+    if (v && end.x !== ex) v.image.setFlipX(end.x < ex);
+    this.popText(ex - 46, ey - 70, 'LASER EYES!', '#ff4d4d');
+    // the eyes glow first
+    const glow = [-9, 9].map((dx) => this.add.circle(ex + dx, ey, 4, 0xff2a2a).setDepth(61));
+    await this.tween({ targets: glow, scale: 2.4, duration: 220, yoyo: true });
+    sfx.play((so, t) => so.laser(t, 0.6));
+    const beam = this.add.graphics().setDepth(60);
+    const hitAt = l.tiles.map((t) => ({ t, k: Math.hypot(centerX(t.x) - ex, centerY(t.y) - ey) / Math.max(1, Math.hypot(end.x - ex, end.y - ey)) }));
+    const shown = new Set<string>();
+    await this.tween({
+      targets: beam,
+      duration: 600,
+      onUpdate: (tw: Phaser.Tweens.Tween) => {
+        const k = tw.progress;
+        const px = ex + (end.x - ex) * k;
+        const py = ey + (end.y - ey) * k;
+        beam.clear();
+        for (const dx of [-9, 9]) {
+          beam.lineStyle(7, 0xff2a2a, 0.45).lineBetween(ex + dx, ey, px, py);
+          beam.lineStyle(2.5, 0xfff0f0, 1).lineBetween(ex + dx, ey, px, py);
+        }
+        beam.fillStyle(0xffe0e0, 0.9).fillCircle(px, py, 6 + Math.random() * 4);
+        // each unit pops as the beam reaches it
+        for (const h of l.hits) {
+          const at = was.get(h.unitId);
+          if (!at || shown.has(h.unitId)) continue;
+          const mine = hitAt.find((p) => p.t.x === at.x && p.t.y === at.y);
+          if (mine && mine.k <= k) {
+            shown.add(h.unitId);
+            this.popText(centerX(at.x), centerY(at.y) - 12, `-${h.damage}%`, '#ff4d4d');
+            if (h.destroyed) playEffect(this, 'wreck', centerX(at.x), centerY(at.y));
+          }
+        }
+      },
+      alpha: 1,
+    });
+    await this.wait(150);
+    beam.destroy();
+    glow.forEach((g) => g.destroy());
+    await this.wait(400);
   }
 
   private wait(ms: number): Promise<void> {

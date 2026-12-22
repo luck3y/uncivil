@@ -65,6 +65,13 @@ export class SfxSynth {
   // ---- interface ----------------------------------------------------------
 
   /** A soft beep for selecting units, pressing buttons and ending the turn. */
+  /** A crab's laser eyes: a buzzing beam sweeping down in pitch. */
+  laser(at: number, dur = 0.5) {
+    this.tone(at, dur, 0.12, 'sawtooth', 1800, 240, 0.005);
+    this.tone(at, dur, 0.08, 'square', 1830, 250, 0.005);
+    this.tone(at, dur * 0.6, 0.06, 'sine', 3600, 900, 0.003);
+  }
+
   beep(at: number) {
     this.tone(at, 0.16, 0.18, 'sine', 740, 740, 0.012);
     this.tone(at, 0.1, 0.04, 'sine', 1480, 1480, 0.012);

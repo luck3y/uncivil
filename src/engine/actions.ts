@@ -2,7 +2,7 @@
 // player UI, the AI and the headless simulator alike, so scripted events fire
 // the same way everywhere.
 
-import { crabById, strikeCrab, type CrabHit } from './crab';
+import { crabById, fireTick, strikeCrab, type Burn, type CrabHit } from './crab';
 import { attack, capture, checkVictory, escape, fireEvents, getUnit, leavesMap, moveUnit, wait } from './rules';
 import type { ActionContext, AttackResult, GameState, Point, ScenarioEvent } from './types';
 
@@ -24,6 +24,8 @@ export interface ActionOutcome {
   captured?: boolean;
   /** The unit left the map by the way off. */
   escaped?: boolean;
+  /** Fire from a crab's breath, after the action (engine/crab.ts fireTick). */
+  burns?: Burn[];
   events: ScenarioEvent[];
 }
 
@@ -76,6 +78,10 @@ export function performAction(state: GameState, action: UnitAction): ActionOutco
   if (still && !state.result && leavesMap(state, still)) {
     escape(state, still);
     outcome.escaped = true;
+  }
+  if (state.fires?.length || state.units.some((u) => u.burning)) {
+    outcome.burns = fireTick(state, unit.id);
+    if (outcome.burns.some((b) => b.destroyed) && !state.result) checkVictory(state);
   }
   return outcome;
 }

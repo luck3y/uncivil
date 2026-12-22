@@ -183,8 +183,12 @@ pinches up to two units beside it for 32 to 49% each. Whatever strikes it from n
 back. Every 1 to 3 moves it also smashes the ground, hurting every unit within a tile of it. Every 3 to
 5 it fires a missile from its mouth up to 20 tiles, blasting the most crowded 3x3 patch for 100, which no
 cover softens. Every 2 to 4 it breathes fire out of its front: a 90-degree cone 4 tiles deep. The fire
-burns there for 3 turns, and anyone caught in it, or walking into it, burns too: 8 a turn for 3 turns.
-Water doesn't burn, and the computer's units keep out of the flames. While it lives, the armies cannot fire on each other and must fight it. Objectives cannot be
+does 8 to everyone it catches at once and sets them alight, and anyone who walks into it catches fire too.
+After that the flames, and everyone on fire, burn for 8 each time another unit moves or acts, 3 times.
+Water doesn't burn, and the computer's units keep out of the flames. Every move or two its eyes fire
+lasers, raking a straight line up to 5 tiles long for 8 to every unit on it. Click a crab to keep its
+details in the side panel: its regiment, commander and corps (all made up), its strength, its attacks
+and how soon each is ready. Once Get crabby has been pressed, the crab joins the People in the Gallery. While it lives, the armies cannot fire on each other and must fight it. Objectives cannot be
 taken, nobody can win, and the turn limit waits: every turn the crab lives is added to it. When it
 dies, the battle carries on where it stopped, and its losses don't count toward breaking either army.
 Press the button again for another crab, up to three at once; when one dies, you can call another. The

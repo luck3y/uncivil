@@ -65,7 +65,7 @@ export interface Unit {
   march?: Point;
   /** Strength (0-100) it has taken off the enemy this battle, by its own attacks and its return fire. */
   dealt?: number;
-  /** Turns it has left on fire, from a crab's fire breath. */
+  /** Ticks it has left on fire, from a crab's fire breath: one each time another unit moves or acts. */
   burning?: number;
 }
 
@@ -306,6 +306,6 @@ export interface GameState {
   crabbed?: boolean;
   /** Turns the crab has held up the battle, added to the turn limit. */
   crabTurns?: number;
-  /** Tiles a crab's breath set on fire, with the turns each has left to burn. */
+  /** Tiles a crab's breath set on fire, with the ticks each has left to burn: one each time a unit moves or acts. */
   fires?: { x: number; y: number; turns: number }[];
 }

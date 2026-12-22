@@ -22,6 +22,61 @@ export function loadCrab(scene: Phaser.Scene) {
 /** Who speaks for the crab in dialog. */
 export const CRAB_SPEAKER = 'giant-crab';
 
+/** The crab's regiments, corps, commanders and bonuses: each crab is dealt one of each by its `look`. */
+const CRAB_UNITS = [
+  '1st Crustacean Heavy Claws',
+  'The Brine Guard',
+  '2nd Tidewater Pincers',
+  'Mudflat Legion',
+  'Royal Decapod Fusiliers',
+  'Saltmarsh Sappers',
+  '13th Shoreline Scuttlers',
+  'Old Ironshell\'s Own',
+  'Riptide Grenadiers',
+  '4th Abyssal Snappers',
+];
+const CRAB_CORPS = ['I Corps (Carapace)', 'Army of the Deep', 'Benthic Corps', 'Tidal Corps', 'Exoskeleton Corps', 'Grand Army of the Seabed'];
+const CRAB_COMMANDERS: [string, string][] = [
+  ['Clawdius Pinchley', 'Maj. Gen.'],
+  ['Barnacle Bill Snapp', 'Brig. Gen.'],
+  ['Hermit P. Scuttlesworth', 'Lt. Gen.'],
+  ['Thomas "Shellwall" Jackson', 'Lt. Gen.'],
+  ['Ulysses S. Crab', 'General'],
+  ['Crusty McShell', 'Colonel'],
+  ['Abalone Krill', 'Admiral'],
+  ['Pinchas T. Brineworth', 'Maj. Gen.'],
+];
+const CRAB_JOKES: [string, string][] = [
+  ['Never been boiled', 'immune to butter'],
+  ['Sideways is a direction', 'cannot be outflanked'],
+  ['Seen the bottom of the sea', 'fears nothing up here'],
+  ['Shell of the old school', 'muskets bounce off'],
+  ['Low tide, high spirits', 'never wavers'],
+  ['Claws of the Republic', 'pinches for neither side'],
+  ['Elder of the deep', 'older than the Union'],
+];
+
+export interface CrabLook {
+  unit: string;
+  corps: string;
+  commander: string;
+  rank: string;
+  joke: [string, string];
+}
+
+/** Who a crab is: its regiment, corps, commander and its joke bonus, from its `look` (or its id, for an old save). */
+export function crabLook(c: { id: number; look?: number }): CrabLook {
+  const n = c.look ?? c.id * 37;
+  const [commander, rank] = CRAB_COMMANDERS[n % CRAB_COMMANDERS.length];
+  return {
+    unit: CRAB_UNITS[n % CRAB_UNITS.length],
+    corps: CRAB_CORPS[Math.floor(n / 7) % CRAB_CORPS.length],
+    commander,
+    rank,
+    joke: CRAB_JOKES[Math.floor(n / 3) % CRAB_JOKES.length],
+  };
+}
+
 /** One line from a set, at random. */
 export const pick = (lines: string[]): string => lines[Math.floor(Math.random() * lines.length)];
 
