@@ -58,6 +58,9 @@ export interface PhoneHost {
   /** Whether the last order can be taken back. Undo asks first. */
   canUndo(): boolean;
   undo(): void;
+  /** Whether the arrows can go to the next of the player's units, or the one before. */
+  canStep(): boolean;
+  step(by: 1 | -1): void;
   /** Whether a lesson waits for End Turn. */
   pressEnd(): boolean;
   myTurn(): boolean;
@@ -122,6 +125,8 @@ export class PhoneView {
   private backBtn!: Button;
   /** In the place of Back, when there is nothing to go back from. */
   private undoBtn!: Button;
+  /** To the unit before, and to the next. */
+  private stepBtns!: Button[];
   private glow!: Phaser.GameObjects.Graphics;
   private menu: Phaser.GameObjects.Container | null = null;
   private held: { id: number; x: number; y: number; cx: number; cy: number; moved: boolean } | null = null;
@@ -249,8 +254,15 @@ export class PhoneView {
     this.endSays = 'End Turn';
     this.backBtn = makeButton(scene, W - end - 160, 6, 140, h, 'Back', () => host.back(), { fontSize: 24 });
     this.undoBtn = makeButton(scene, W - end - 160, 6, 140, h, 'Undo', () => host.undo(), { fontSize: 24 });
+    this.stepBtns = ([-1, 1] as const).map((by) => {
+      const b = makeButton(scene, W - end - (by < 0 ? 320 : 240), 6, 74, h, '', () => host.step(by));
+      const g = scene.add.graphics();
+      for (const [r, color] of [[18, 0x24170d], [13, 0xfff8e0]]) g.fillStyle(color, 1).fillTriangle(37 + by * r, h / 2, 37 - by * r * 0.7, h / 2 - r, 37 - by * r * 0.7, h / 2 + r);
+      b.add(g);
+      return b;
+    });
     this.glow = scene.add.graphics().lineStyle(6, 0xffd84a, 1).strokeRect(W - end - 12, 4, end + 4, h + 4);
-    bar.add([back, this.title, this.aim, makeButton(scene, 10, 6, 146, h, 'Menu', () => this.openMenu(), { fontSize: 24 }), this.endBtn, this.backBtn, this.undoBtn, this.glow]);
+    bar.add([back, this.title, this.aim, makeButton(scene, 10, 6, 146, h, 'Menu', () => this.openMenu(), { fontSize: 24 }), this.endBtn, this.backBtn, this.undoBtn, ...this.stepBtns, this.glow]);
     // the panel takes taps too: one on the unit details puts them away
     if (!this.pad?.active) {
       this.pad = scene.add.zone(PANEL_X, 0, PANEL_W, GAME_H).setOrigin(0).setDepth(-5).setInteractive();
@@ -384,10 +396,12 @@ export class PhoneView {
     if (this.aim.text !== goal) this.aim.setText(goal);
     const canGoBack = host.canGoBack();
     const canUndo = !canGoBack && host.canUndo();
-    const room = W - 370 - (canGoBack || canUndo ? 156 : 0) - 40;
+    const canStep = host.canStep();
+    const room = W - 370 - (canStep ? 316 : canGoBack || canUndo ? 156 : 0) - 40;
     for (const t of [this.title, this.aim]) t.setScale(Math.min(1, room / Math.max(1, t.width)));
     this.backBtn.setVisible(canGoBack);
     this.undoBtn.setVisible(canUndo);
+    for (const b of this.stepBtns) b.setVisible(canStep);
     const says = host.replay()?.button ?? 'End Turn';
     if (says !== this.endSays) {
       this.endSays = says;
@@ -425,7 +439,7 @@ export class PhoneView {
     goals.want = this.showGoals;
     log.want = this.showGoals && !n; // the note lies over the casualties in the panel, and over the foot of the details
     goals.zoom = log.zoom = Z;
-    log.from = { x: PANEL_X + 8, y: MAP_Y + 485, w: PANEL_W - 16, h: 96 };
+    log.from = { x: PANEL_X + 8, y: MAP_Y + 485, w: PANEL_W - 16, h: 72 };
     goals.from = { x: PANEL_X + 8, y: MAP_Y + 10, w: PANEL_W - 16, h: 201 };
     // the other cards take the side the note leaves free
     const beside = (w: number) => (this.noteLeft ? W - w - GAP : GAP);

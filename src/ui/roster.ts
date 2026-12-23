@@ -1,0 +1,86 @@
+// The player's units in the side panel, by kind, the guns first: which there are, and which have orders still to get.
+// Pointing at one shows where it stands, however deep in the woods.
+
+import * as Phaser from 'phaser';
+import { UNIT_STATS } from '../engine/data';
+import type { Unit, UnitType } from '../engine/types';
+import { makeUnitIcon } from './draw';
+import { INK, lettering } from './theme';
+import { onPoint } from './touch';
+
+/** The few that are easily lost come before the many. */
+const ORDER: UnitType[] = ['artillery', 'horse', 'mortar', 'ironclad', 'gunboat', 'cavalry', 'sharpshooter', 'engineer', 'signal', 'ambulance', 'ordnance', 'wagon', 'civilian', 'infantry'];
+
+export const inOrder = (units: Unit[]): Unit[] => ORDER.flatMap((t) => units.filter((u) => u.type === t));
+
+const GAP = 3;
+const LARGEST = 30;
+const SMALLEST = 15;
+
+export interface Roster {
+  layer: Phaser.GameObjects.Container;
+  height: number;
+}
+
+/**
+ * The units of one side, no more than `w` wide and as large as fit in `h`. One that has acted (`done`) is faded and ticked off.
+ * `point` gets the units pointed at, or none.
+ */
+export function makeRoster(scene: Phaser.Scene, x: number, y: number, w: number, h: number, units: Unit[], done: (u: Unit) => boolean, point: (units: Unit[]) => void, pick: (u: Unit) => void): Roster {
+  const layer = scene.add.container(0, 0);
+  const groups = ORDER.map((t) => units.filter((u) => u.type === t)).filter((g) => g.length);
+  const labels = groups.map((g) => {
+    const t = scene.add.text(0, 0, UNIT_STATS[g[0].type].label, { ...lettering(12, 'bold'), color: INK }).setInteractive();
+    onPoint(t, () => (t.setColor('#b4500a'), point(g)), () => (t.setColor(INK), point([])));
+    return t;
+  });
+  // kinds follow each other on a line, and a label is never parted from its first unit
+  const place = (size: number) => {
+    const at: { label: { x: number; y: number }; units: { x: number; y: number }[] }[] = [];
+    let cx = 0;
+    let cy = 0;
+    const line = () => ((cx = 0), (cy += size + GAP));
+    groups.forEach((g, i) => {
+      const lw = labels[i].width + 5;
+      if (cx && cx + lw + Math.min(g.length, 3) * (size + GAP) > w) line();
+      const label = { x: cx, y: cy };
+      cx += lw;
+      const spots = g.map(() => {
+        if (cx + size > w) line();
+        const spot = { x: cx, y: cy };
+        cx += size + GAP;
+        return spot;
+      });
+      at.push({ label, units: spots });
+      cx += 7;
+    });
+    return { at, height: cy + size };
+  };
+  let size = LARGEST;
+  while (size > SMALLEST && place(size).height > h) size--;
+  const { at, height } = place(size);
+  groups.forEach((g, i) => {
+    layer.add(labels[i].setPosition(x + at[i].label.x, y + at[i].label.y + (size - labels[i].height) / 2));
+    g.forEach((u, k) => {
+      const cx = x + at[i].units[k].x + size / 2;
+      const cy = y + at[i].units[k].y + size / 2;
+      const ring = scene.add.rectangle(cx, cy, size + 4, size + 4, 0xb4500a).setVisible(false);
+      const over = done(u);
+      layer.add([ring, makeUnitIcon(scene, u, cx, cy, size).setAlpha(over ? 0.4 : 1)]);
+      if (over) {
+        const r = size / 2;
+        const tick = scene.add.graphics();
+        for (const [width, color] of [[5, 0xf6ecd2], [2.5, 0x2b2419]]) tick.lineStyle(width, color, 1).beginPath().moveTo(cx - r * 0.1, cy + r * 0.45).lineTo(cx + r * 0.25, cy + r * 0.8).lineTo(cx + r * 0.95, cy - r * 0.05).strokePath();
+        layer.add(tick);
+      }
+      const zone = scene.add.zone(cx, cy, size + GAP, size + GAP).setInteractive({ useHandCursor: true });
+      onPoint(zone, () => (ring.setVisible(true), point([u])), () => (ring.setVisible(false), point([])));
+      zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+        ev.stopPropagation();
+        pick(u);
+      });
+      layer.add(zone);
+    });
+  });
+  return { layer, height };
+}
