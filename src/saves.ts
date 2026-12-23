@@ -5,8 +5,9 @@ import type * as Phaser from 'phaser';
 import { TERRAIN, UNIT_STATS } from './engine/data';
 import { ruleList } from './engine/rules';
 import type { Side } from './engine/types';
-import { getCampaign, replaceCampaign, savedCampaign } from './campaign';
-import { medalCount, replaceMedals, savedMedals } from './medals';
+import { getCampaign, reloadCampaign, replaceCampaign, savedCampaign } from './campaign';
+import { medalCount, reloadMedals, replaceMedals, savedMedals } from './medals';
+import { addProfile, battleAside, currentProfile, putBattleAside, removeProfile, setProfile, wipe } from './profiles';
 import { BATTLES, findBattle } from './scenario/index';
 import type { SavedBattle } from './scenes/BattleScene';
 import { dropBattle, startBattle, waitingBattle } from './scenes/resume';
@@ -25,15 +26,21 @@ export interface SaveFile {
   battle: SavedBattle | null;
 }
 
-/** Everything as it stands now. */
+/** The battle in progress, waiting or put aside, or null. */
+function heldBattle(scene: Phaser.Scene): SavedBattle | null {
+  return waitingBattle(scene)?.snapshot ?? asideBattle();
+}
+
+/** Everything as it stands now, for whoever is playing. */
 export function makeSave(scene: Phaser.Scene): SaveFile {
   const { medals, honors } = savedMedals();
-  return { game: GAME, version: VERSION, saved: new Date().toISOString(), campaign: savedCampaign(), medals, honors, battle: waitingBattle(scene)?.snapshot ?? null };
+  return { game: GAME, version: VERSION, saved: new Date().toISOString(), campaign: savedCampaign(), medals, honors, battle: heldBattle(scene) };
 }
 
 /** Offer the save as a file to download. Returns its name. */
 export function downloadSave(scene: Phaser.Scene): string {
-  const name = `most-uncivil-save-${new Date().toISOString().slice(0, 10)}.json`;
+  const who = currentProfile()?.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'save';
+  const name = `most-uncivil-${who}-${new Date().toISOString().slice(0, 10)}.json`;
   const url = URL.createObjectURL(new Blob([JSON.stringify(makeSave(scene), null, 2)], { type: 'application/json' }));
   const a = document.createElement('a');
   a.href = url;
@@ -115,7 +122,7 @@ export function describe(scene: Phaser.Scene, f?: SaveFile): string {
   } else parts.push('No campaign');
   const medals = f ? Object.values(isObj(f.medals) ? f.medals : {}).reduce<number>((n, m) => n + (isObj(m) ? Object.keys(m).length : 0), 0) : medalCount();
   parts.push(`${medals} medal${medals === 1 ? '' : 's'}`);
-  const b = f ? f.battle : waitingBattle(scene)?.snapshot;
+  const b = f ? f.battle : heldBattle(scene);
   if (b) parts.push(`${findBattle(b.battle)?.title ?? 'A battle'} in progress, turn ${b.state.turn}`);
   return parts.join('  ·  ');
 }
@@ -125,12 +132,56 @@ export function applySave(scene: Phaser.Scene, f: SaveFile) {
   replaceCampaign(f.campaign);
   replaceMedals({ medals: f.medals, honors: f.honors });
   dropBattle(scene);
-  const b = f.battle;
-  if (b) startBattle(scene, { battle: b.battle, mode: b.mode, campaign: b.campaign, annihilation: b.annihilation, advanced: ruleList(b.advanced), restore: b });
+  if (f.battle) restoreBattle(scene, f.battle);
   else scene.scene.restart();
 }
 
-/** Forget the campaign, medals, campaign honors and any waiting battle. */
+/** Carry on a battle from where it was kept. */
+export function restoreBattle(scene: Phaser.Scene, b: SavedBattle) {
+  startBattle(scene, { battle: b.battle, mode: b.mode, campaign: b.campaign, annihilation: b.annihilation, advanced: ruleList(b.advanced), restore: b });
+}
+
+/** The battle that was put aside for whoever is playing, or null. */
+export function asideBattle(): SavedBattle | null {
+  const b = battleAside();
+  return battleOk(b) ? b : null;
+}
+
+/** Let somebody else play, or nobody: a battle in progress is put aside until this one is back. */
+export function playAs(scene: Phaser.Scene, id: string | null) {
+  const battle = heldBattle(scene);
+  dropBattle(scene);
+  putBattleAside(battle);
+  setProfile(id);
+  reloadCampaign();
+  reloadMedals();
+}
+
+/** Make a profile and play as it. The first progress of all, made without a profile, goes with it; otherwise it starts afresh. */
+export function newProfile(scene: Phaser.Scene, name: string) {
+  const p = addProfile(name);
+  if (currentProfile()) return playAs(scene, p.id);
+  const campaign = savedCampaign();
+  const medals = savedMedals();
+  const aside = battleAside(); // a battle that waits simply goes on waiting
+  setProfile(p.id);
+  replaceCampaign(campaign);
+  replaceMedals(medals);
+  putBattleAside(aside);
+  wipe(null);
+}
+
+/** Delete the profile that is playing, and everything it had done. Nobody is playing after that. */
+export function deleteProfile(scene: Phaser.Scene) {
+  const p = currentProfile();
+  if (!p) return;
+  dropBattle(scene);
+  removeProfile(p.id);
+  reloadCampaign();
+  reloadMedals();
+}
+
+/** Forget the campaign, medals, campaign honors and any waiting battle of whoever is playing. */
 export function resetGame(scene: Phaser.Scene) {
   replaceCampaign(null);
   replaceMedals(null);

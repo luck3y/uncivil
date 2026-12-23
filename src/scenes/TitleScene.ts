@@ -2,7 +2,9 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getCampaign, nextBattle } from '../campaign';
-import { TUTORIAL } from '../scenario/index';
+import { currentProfile } from '../profiles';
+import { asideBattle, restoreBattle } from '../saves';
+import { findBattle, TUTORIAL } from '../scenario/index';
 import { addAudioControls } from '../ui/musicToggle';
 import { openSaveMenu, takeRequest } from '../ui/saveMenu';
 import { makeHelp } from '../ui/help';
@@ -153,9 +155,25 @@ export class TitleScene extends Phaser.Scene {
     });
     const rest = items.slice(wide);
     const gap = 12;
-    const w = Math.min(180, (phone.w - 40 - gap * (rest.length - 1)) / rest.length);
-    const x0 = (GAME_W - rest.length * (w + gap) + gap) / 2;
-    rest.forEach((item, i) => layer.add(makeButton(this, x0 + i * (w + gap), 562, w, 118, item.label, item.go, { fontSize: 21, picture: item.picture, under: true })));
+    const room = phone.w - 40 - gap * (rest.length - 1);
+    // a long name on the Profile button gets more of the row, or it could not be read
+    const wider = (item: Item) => (item.label.length > 14 ? 300 : 0);
+    const long = rest.reduce((n, item) => n + wider(item), 0);
+    const w = Math.min(180, (room - long) / rest.filter((item) => !wider(item)).length);
+    let at = (GAME_W - rest.reduce((n, item) => n + (wider(item) || w) + gap, -gap)) / 2;
+    for (const item of rest) {
+      const wide = wider(item) || w;
+      layer.add(makeButton(this, at, 562, wide, 118, item.label, item.go, { fontSize: 21, picture: item.picture, under: true }));
+      at += wide + gap;
+    }
+  }
+
+  /** The battle to go back to, if there is one: asleep since it was left, or put aside for this profile. */
+  private unfinished(): { title: string; turn: string; go: () => void } | null {
+    const waiting = waitingBattle(this)?.progress;
+    if (waiting) return { title: waiting.title, turn: waiting.turn, go: () => resumeBattle(this) };
+    const b = asideBattle();
+    return b && { title: findBattle(b.battle)!.title, turn: `turn ${b.state.turn}`, go: () => restoreBattle(this, b) };
   }
 
   /** The main menu, the ways to play, or what there is to read: a small column of buttons under the left post of the sign. Pointing at one says what it does. */
@@ -170,7 +188,7 @@ export class TitleScene extends Phaser.Scene {
     };
     const items: Item[] = [];
     if (which === 'main') {
-      const waiting = waitingBattle(this)?.progress;
+      const waiting = this.unfinished();
       if (waiting) {
         items.push({
           label: this.phone ? `Resume battle: ${waiting.title}, ${waiting.turn}` : 'Resume battle',
@@ -178,7 +196,7 @@ export class TitleScene extends Phaser.Scene {
           hint: `${waiting.title}, ${waiting.turn}. Go back to it just as you left it.`,
           go: () => {
             music.unlock();
-            resumeBattle(this);
+            waiting.go();
           },
           look: 'gold',
         });
@@ -218,13 +236,11 @@ export class TitleScene extends Phaser.Scene {
           hint: 'Music, sounds and speech, dialog, the look of the units, how well the computer plays, and the advanced rules.',
           go: () => this.options?.toggle(GAME_W - 24, 24),
         },
-        // a web page cannot close its own tab
-        ...(installed ? [{ label: 'Quit', picture: 'back' as const, hint: 'Close the game. Your campaign and medals are kept.', go: () => quit(this) }] : []),
-        { label: 'Intel', picture: 'kepi', hint: 'Every kind of unit, and every commander in the game.', go: () => this.showMenu('intel'), apart: true },
+        { label: `Profile: ${currentProfile()?.name ?? 'none'}`, picture: 'satchel', hint: currentProfile() ? 'Whose campaign and medals these are. Change to somebody else, or save, load or start afresh.' : 'Give yourself a name, so that several people can play here, each with their own campaign and medals. Save and load are here too.', go: () => openSaveMenu(this), apart: true },
+        { label: 'Intel', picture: 'kepi', hint: 'Every kind of unit, and every commander in the game.', go: () => this.showMenu('intel') },
         { label: 'Achievements', picture: 'medal', hint: 'A medal for every battle won, with up to three stars, and the campaign medals.', go: () => start('achievements') },
         ...(full ? [{ ...full, picture: 'spyglass' as const, go: () => pressFullscreen(() => this.pauseInput(true), () => this.pauseInput(false)) }] : []),
         ...(install ? [{ ...install, picture: 'crate' as const, go: () => pressInstall(() => this.pauseInput(true), () => this.pauseInput(false)) }] : []),
-        { label: 'Save / Load', picture: 'satchel', hint: 'Download your campaign and medals as a save file, load one back, or start afresh.', go: () => openSaveMenu(this) },
         {
           label: 'Report a bug',
           picture: 'quill',
@@ -234,6 +250,8 @@ export class TitleScene extends Phaser.Scene {
             openBugReport(() => this.pauseInput(false));
           },
         },
+        // a web page cannot close its own tab
+        ...(installed ? [{ label: 'Quit', picture: 'back' as const, hint: 'Close the game. Your campaign and medals are kept.', go: () => quit(this) }] : []),
       );
     } else if (which === 'intel') {
       items.push(

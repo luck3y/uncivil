@@ -1,5 +1,6 @@
 // Campaign progress, remembered in the browser when storage is available.
 
+import { own } from './profiles';
 import { commanderOf } from './engine/bonus';
 import { dueTurn, fights, ruleList, type AdvancedRule } from './engine/rules';
 import type { Career, GameState, Scenario, Side, Unit, UnitSpec, WinReason } from './engine/types';
@@ -71,7 +72,7 @@ const isSide = (s: unknown): s is Side => s === 'union' || s === 'confederate';
 let campaign: Campaign | null = null;
 
 try {
-  campaign = load(JSON.parse(localStorage.getItem(KEY) ?? 'null'));
+  campaign = load(JSON.parse(localStorage.getItem(own(KEY)) ?? 'null'));
 } catch {
   /* storage unavailable or damaged: no campaign */
 }
@@ -101,8 +102,8 @@ function load(c: (Partial<Campaign> & { won?: Record<string, boolean> }) | null)
 
 function save() {
   try {
-    if (campaign) localStorage.setItem(KEY, JSON.stringify(campaign));
-    else localStorage.removeItem(KEY);
+    if (campaign) localStorage.setItem(own(KEY), JSON.stringify(campaign));
+    else localStorage.removeItem(own(KEY));
   } catch {
     /* ignore */
   }
@@ -121,6 +122,17 @@ export function replaceCampaign(saved: unknown) {
     campaign = null;
   }
   save();
+}
+
+/** Take up the campaign of whoever is playing now. */
+export function reloadCampaign() {
+  let saved: unknown = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(own(KEY)) ?? 'null');
+  } catch {
+    /* damaged: no campaign */
+  }
+  replaceCampaign(saved);
 }
 
 export function startCampaign(side: Side | null, annihilation: boolean, advanced: AdvancedRule[] = []) {

@@ -161,7 +161,7 @@ const FULL_STEPS: Steps = {
   list: ['Press <b>F11</b>, or on a Mac <b>Control + Command + F</b>.', 'Press the same keys to come back.'],
 };
 
-const OWN_SAVES = "The installed game may keep its own saves. If your campaign isn't there, save it to a file here with Save / Load, and load that file there.";
+const OWN_SAVES = "The installed game may keep its own saves. If your campaign isn't there, save it to a file here with Profile, and load that file there.";
 
 /** How to install the game on this device. */
 function installSteps(): Steps {

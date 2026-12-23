@@ -2304,7 +2304,7 @@ export class BattleScene extends Phaser.Scene {
     addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => 'Save', () => this.saveBattle());
   }
 
-  /** Take the battle to the main menu's Save / Load panel, where it goes into the save file. */
+  /** Take the battle to the main menu's Profile panel, where it goes into the save file. */
   private saveBattle() {
     if (this.leaving) return;
     if (this.state.scenario.tutorial) return this.popText(GAME_W / 2 - 160, MAP_Y + 40, "The tutorial can't be saved", '#ffd84a');

@@ -1,7 +1,9 @@
-// The main menu's Save / Load panel: download everything as a file, load it back, or start afresh.
+// The main menu's Profile panel: who is playing, and their progress: save it to a file, load it back, or start afresh.
 
 import * as Phaser from 'phaser';
-import { applySave, describe, downloadSave, pickFile, readSave, resetGame, type SaveFile } from '../saves';
+import { badName, currentProfile, MAX_PROFILES, NAME_MAX, nobodyHasPlayed, profiles, renameProfile } from '../profiles';
+import { applySave, deleteProfile, describe, downloadSave, newProfile, pickFile, playAs, readSave, resetGame, type SaveFile } from '../saves';
+import { askName } from './nameBox';
 import { GAME_H, GAME_W, INK, lettering } from './theme';
 import { enlarge } from './phoneMenu';
 import { wanted as onPhone } from './phoneView';
@@ -23,35 +25,100 @@ export function takeRequest(): boolean {
 
 export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container {
   const layer = scene.add.container(0, 0).setDepth(300);
-  const w = 600;
-  const h = 420;
+  const w = 760;
+  const h = 440;
   const x = (GAME_W - w) / 2;
   const y = (GAME_H - h) / 2 + 10;
-  const close = () => layer.destroy();
-  const shade = scene.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
+  const onEsc = () => close();
+  const close = () => {
+    scene.input.keyboard?.off('keydown-ESC', onEsc);
+    layer.destroy();
+  };
+  const shade = scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
   shade.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
     ev.stopPropagation();
     close();
   });
   const paper = scene.add.zone(x, y, w, h).setOrigin(0).setInteractive();
   paper.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => ev.stopPropagation());
-  layer.add([shade, paper, dialogPanel(scene, x, y, w, h), plaque(scene, GAME_W / 2, y, 'Save / Load', 'brown', { size: 26, centred: true })]);
+  const me = currentProfile();
+  layer.add([shade, paper, dialogPanel(scene, x, y, w, h), plaque(scene, GAME_W / 2, y, `Profile: ${me?.name ?? 'none'}`, 'brown', { size: 26, centred: true })]);
   const body = scene.add.container(0, 0);
   layer.add(body);
   const text = (ty: number, s: string, size: number, color = INK, style = '') =>
     scene.add.text(GAME_W / 2, ty, s, { ...lettering(size, style), color, align: 'center', lineSpacing: 3 }).setOrigin(0.5, 0).setWordWrapWidth(w - 60);
 
+  /** Draw the menu again for whoever is playing now, with this panel open. */
+  const again = () => {
+    openOnMenu();
+    scene.scene.restart();
+  };
+  /** Ask for a name with the game's own keys and clicks turned off. */
+  const ask = async (title: string, ok: string, id?: string, before = '') => {
+    scene.input.enabled = false;
+    const name = await askName(title, ok, NAME_MAX, (n) => badName(n, id), before);
+    // a moment later, or the click on the box's button would count here too
+    setTimeout(() => (scene.input.enabled = true), 60);
+    return layer.active ? name : null;
+  };
+  const create = async () => {
+    const name = await ask('Name of the new profile', 'Create it');
+    if (!name) return;
+    newProfile(scene, name);
+    again();
+  };
+  const rename = async () => {
+    const name = me && (await ask('New name', 'Rename', me.id, me.name));
+    if (!name) return;
+    renameProfile(me.id, name);
+    again();
+  };
+
   const main = (status = '') => {
     body.removeAll(true);
-    body.add([text(y + 40, 'Kept in this browser now', 15, FAINT, 'bold'), text(y + 62, describe(scene), 16)]);
-    body.add(
-      makeButton(scene, x + 40, y + 108, w - 80, 52, 'Download a save file', () => main(`Saved as ${downloadSave(scene)}`), { look: 'gold', fontSize: 19 }),
-    );
-    body.add(makeButton(scene, x + 40, y + 172, w - 80, 52, 'Load a save file', () => void load(), { fontSize: 19 }));
-    body.add(makeButton(scene, x + 40, y + 236, w - 80, 52, 'Reset game', () => confirm('Reset the game?', 'This forgets your campaign, medals, campaign medals and any battle in progress. It cannot be undone unless you have a save file.', 'Reset everything', () => resetGame(scene)), { look: 'red', fontSize: 19 }));
-    body.add(text(y + 302, 'Volumes, music, sounds and options such as Skip dialog stay as they are.', 14, FAINT));
-    body.add(text(y + 332, status, 15, INK, 'bold'));
-    body.add(makeButton(scene, x + w - 150, y + h - 70, 120, 46, 'Close', close));
+    const list = profiles();
+    body.add(text(y + 34, describe(scene), 16));
+
+    // who can play, on the left
+    const left = x + 32;
+    const colW = 336;
+    const top = y + 72;
+    const row = 47;
+    if (!list.length) {
+      body.add(
+        scene.add
+          .text(left, top + 4, `${nobodyHasPlayed() ? '' : 'What you have done so far goes with the first profile you make.\n\n'}Give yourself a name, and somebody else can play here without touching your campaign and medals. Each profile has its own.`, { ...lettering(18), color: INK, lineSpacing: 4 })
+          .setWordWrapWidth(colW - 10),
+      );
+    }
+    const who: [string | null, string][] = list.map((p) => [p.id, p.name]);
+    if (list.length && (!me || !nobodyHasPlayed())) who.push([null, 'none']);
+    who.forEach(([id, name], i) => {
+      const on = id === (me?.id ?? null);
+      body.add(
+        makeButton(scene, left, top + i * row, colW, 40, on ? `${name} (playing)` : name, () => {
+          if (on) return;
+          playAs(scene, id);
+          again();
+        }, { look: on ? 'gold' : undefined, fontSize: 18 }),
+      );
+    });
+
+    // what can be done, on the right
+    const does: [string, () => void, ('gold' | 'red')?][] = [
+      ...(list.length < MAX_PROFILES ? [['New profile', () => void create(), list.length ? undefined : 'gold'] as [string, () => void, 'gold'?]] : []),
+      ['Save to a file', () => main(`Saved as ${downloadSave(scene)}`)],
+      ['Load from a file', () => void load()],
+      ...(me ? [['Rename', () => void rename()] as [string, () => void]] : []),
+      [me ? 'Reset this profile' : 'Reset game', () => confirm(me ? `Reset ${me.name}?` : 'Reset the game?', 'This forgets the campaign, medals, campaign medals and any battle in progress. It cannot be undone unless you have a save file.', 'Reset it', () => { resetGame(scene); }), 'red'],
+      ...(me
+        ? [['Delete this profile', () => confirm(`Delete ${me.name}?`, 'The profile goes, and with it the campaign, medals, campaign medals and any battle in progress. It cannot be undone unless you have a save file.', 'Delete it', () => { deleteProfile(scene); again(); }), 'red'] as [string, () => void, 'red']]
+        : []),
+    ];
+    does.forEach(([label, go, look], i) => body.add(makeButton(scene, x + w - 32 - 320, top + i * row, 320, 40, label, go, { look, fontSize: 18 })));
+
+    body.add(text(y + h - 82, status || 'Volumes, music and the other options are the same for everybody.', 14, status ? INK : FAINT, status ? 'bold' : ''));
+    body.add(makeButton(scene, GAME_W / 2 - 70, y + h - 58, 140, 42, 'Close', close));
   };
 
   const load = async () => {
@@ -61,18 +128,18 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
     const f = got ? readSave(got) : 'That file could not be read.';
     if (typeof f === 'string') return main(f);
     const when = f.saved ? new Date(f.saved).toLocaleString() : 'an unknown date';
-    confirm('Load this save?', `Saved ${when}:\n${describe(scene, f)}\n\nIt replaces your campaign, medals and any battle in progress.${f.battle ? ' Its battle starts straight away.' : ''}`, 'Load it', () => applySave(scene, f as SaveFile));
+    confirm('Load this save?', `Saved ${when}:\n${describe(scene, f)}\n\nIt replaces ${me ? `the campaign, medals and any battle in progress of ${me.name}` : 'your campaign, medals and any battle in progress'}.${f.battle ? ' Its battle starts straight away.' : ''}`, 'Load it', () => applySave(scene, f as SaveFile));
   };
 
   const confirm = (title: string, message: string, yes: string, go: () => void) => {
     body.removeAll(true);
-    body.add([text(y + 46, title, 22, INK, 'bold'), text(y + 88, message, 16)]);
-    body.add(makeButton(scene, x + 40, y + h - 70, 240, 46, yes, go, { look: 'red', fontSize: 18 }));
-    body.add(makeButton(scene, x + w - 200, y + h - 70, 160, 46, 'Cancel', () => main(), { fontSize: 18 }));
+    body.add([text(y + 60, title, 22, INK, 'bold'), text(y + 110, message, 17)]);
+    body.add(makeButton(scene, x + 40, y + h - 80, 240, 46, yes, go, { look: 'red', fontSize: 18 }));
+    body.add(makeButton(scene, x + w - 200, y + h - 80, 160, 46, 'Cancel', () => main(), { fontSize: 18 }));
   };
 
   main();
-  if (onPhone()) enlarge(layer, 1.55, y + h / 2 - 8);
-  scene.input.keyboard?.once('keydown-ESC', close);
+  if (onPhone()) enlarge(layer, 1.5, y + h / 2 - 8);
+  scene.input.keyboard?.on('keydown-ESC', onEsc);
   return layer;
 }

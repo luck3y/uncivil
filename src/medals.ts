@@ -1,5 +1,6 @@
 // Medals for battles won, remembered in the browser when storage is available.
 
+import { own } from './profiles';
 import type { BattleRecord } from './campaign';
 import { getCampaign, nextBattle, standing, type Campaign } from './campaign';
 import type { Side } from './engine/types';
@@ -110,7 +111,7 @@ function readMedals(saved: Record<string, Medal> | null) {
 }
 
 try {
-  readMedals(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, Medal> | null);
+  readMedals(JSON.parse(localStorage.getItem(own(KEY)) ?? '{}') as Record<string, Medal> | null);
 } catch {
   /* storage unavailable or damaged: no medals yet */
 }
@@ -132,7 +133,7 @@ function readHonors(saved: Partial<Record<Side, Honor>> | null) {
   }
 }
 try {
-  readHonors(JSON.parse(localStorage.getItem(HONOR_KEY) ?? '{}') as Partial<Record<Side, Honor>> | null);
+  readHonors(JSON.parse(localStorage.getItem(own(HONOR_KEY)) ?? '{}') as Partial<Record<Side, Honor>> | null);
 } catch {
   /* storage unavailable or damaged */
 }
@@ -155,7 +156,7 @@ export function awardCampaign(c: Campaign): Side | null {
   if (best && margin(best) >= margin(points)) return null;
   honors[side] = { ...points };
   try {
-    localStorage.setItem(HONOR_KEY, JSON.stringify(honors));
+    localStorage.setItem(own(HONOR_KEY), JSON.stringify(honors));
   } catch {
     /* ignore */
   }
@@ -164,7 +165,7 @@ export function awardCampaign(c: Campaign): Side | null {
 
 function save() {
   try {
-    localStorage.setItem(KEY, JSON.stringify(medals));
+    localStorage.setItem(own(KEY), JSON.stringify(medals));
   } catch {
     /* ignore */
   }
@@ -182,11 +183,24 @@ export function replaceMedals(saved: { medals?: unknown; honors?: unknown } | nu
   readHonors(object(saved?.honors) as Partial<Record<Side, Honor>> | null);
   save();
   try {
-    localStorage.setItem(HONOR_KEY, JSON.stringify(honors));
+    localStorage.setItem(own(HONOR_KEY), JSON.stringify(honors));
   } catch {
     /* ignore */
   }
 }
+
+/** Take up the medals and honors of whoever is playing now. */
+export function reloadMedals() {
+  const read = (key: string): unknown => {
+    try {
+      return JSON.parse(localStorage.getItem(own(key)) ?? 'null');
+    } catch {
+      return null;
+    }
+  };
+  replaceMedals({ medals: read(KEY), honors: read(HONOR_KEY) });
+}
+
 /** How many medals have been won, from either side. */
 export const medalCount = (): number => Object.values(medals).reduce((n, m) => n + SIDES.filter((s) => m[s]).length, 0);
 
