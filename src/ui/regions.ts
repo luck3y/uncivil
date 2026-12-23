@@ -8,6 +8,7 @@ export const REGIONS = {
   richmond: { west: -79.65, east: -76.05, south: 36.804, north: 38.396, url: new URL('../assets/campaign/map-richmond.png', import.meta.url).href },
   valley: { west: -79.85, east: -76.45, south: 38.242, north: 39.718, url: new URL('../assets/campaign/map-valley.png', import.meta.url).href },
   rivers: { west: -91.35, east: -86.15, south: 34.775, north: 37.125, url: new URL('../assets/campaign/map-rivers.png', import.meta.url).href },
+  mississippi: { west: -98.2, east: -79.6, south: 28.699, north: 37.401, url: new URL('../assets/campaign/map-mississippi.png', import.meta.url).href },
   vicksburg: { west: -94.9, east: -84.9, south: 30.506, north: 35.194, url: new URL('../assets/campaign/map-vicksburg.png', import.meta.url).href },
   tennessee: { west: -90.55, east: -82.35, south: 34.353, north: 38.047, url: new URL('../assets/campaign/map-tennessee.png', import.meta.url).href },
   georgia: { west: -87.4, east: -81.8, south: 33.466, north: 36.034, url: new URL('../assets/campaign/map-georgia.png', import.meta.url).href },
