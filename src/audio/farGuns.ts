@@ -1,16 +1,16 @@
-// Now and then on the menus, guns far away, and very occasionally a volley of muskets. They follow the Sounds tick box and volume.
+// Now and then on the menus, guns far away, and sometimes a volley of muskets. They follow the Sounds tick box and volume.
 
 import { music } from './music';
 import { sfx } from './sfx';
 
 /** How loud the nearest of them are. */
-const FAR = 0.13;
-const FAR_VOLLEY = 0.13;
+const FAR = 0.18;
+const FAR_VOLLEY = 0.18;
 /** How many of the times something is heard, it is a volley. */
-const VOLLEYS = 0.15;
+const VOLLEYS = 0.2;
 
 /** Seconds of quiet before the next one. */
-const quiet = () => 20 + Math.random() * 40;
+const quiet = () => 14 + Math.random() * 26;
 
 let started = false;
 
