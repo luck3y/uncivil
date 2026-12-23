@@ -660,16 +660,18 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'rtaylor', 'cswinder', 'crwheat', 'jwlatimer',
       'ghgordon', 'bgrimes', 'rmackenzie', 'eparker',
       'wmclean', 'dgovan', 'jhlewis', 'gpeste',
-      // drawn, and waiting for their battles: the Gallery would show them under their ids. Add them in this order, which is their place on the sheet
-      // 'hinks', 'shelby', 'marmaduke', 'blunt',
+      'hinks', 'shelby', 'marmaduke', 'blunt',
     ],
   },
-  // Prairie Grove and Fort Fisher, drawn and waiting too, with room for 11 more
-  // {
-  //   key: 'portraits-29',
-  //   url: new URL('../assets/portraits/portraits-29.png', import.meta.url).href,
-  //   who: ['hindman', 'herron', 'ahterry', 'wlamb', 'nmcurtis'],
-  // },
+  // with room for 8 more
+  {
+    key: 'portraits-29',
+    url: new URL('../assets/portraits/portraits-29.png', import.meta.url).href,
+    who: [
+      'hindman', 'herron', 'ahterry', 'wlamb',
+      'nmcurtis', 'bharrison', 'darussell', 'jennison',
+    ],
+  },
   // these two are only in the gallery so far
   {
     key: 'portraits-politicians',
@@ -703,8 +705,10 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
     ],
   },
 ];
-/** Everyone with a generated portrait or a drawing of their own, except the spare faces for random battles. The Gallery shows them all. */
-export const portraitIds = (): string[] => [...new Set([...SHEETS.filter((s) => s.key !== 'portraits-random').flatMap((s) => s.who), ...Object.keys(LOOKS)])];
+/** Portraits made ahead of their battles. The Gallery leaves them out until scenario/people.ts has them; then they can go from here, in any order. */
+const WAITING = new Set(['hinks', 'shelby', 'marmaduke', 'blunt', 'hindman', 'herron', 'ahterry', 'wlamb', 'nmcurtis', 'bharrison', 'darussell', 'jennison']);
+/** Everyone with a generated portrait or a drawing of their own, except the spare faces for random battles and those in WAITING. The Gallery shows them all. */
+export const portraitIds = (): string[] => [...new Set([...SHEETS.filter((s) => s.key !== 'portraits-random').flatMap((s) => s.who), ...Object.keys(LOOKS)])].filter((id) => !WAITING.has(id));
 
 /** Whether this person still has only a portrait drawn in code, and no generated one. */
 export const isDrawn = (ch: Character): boolean => ch.face !== CRAB_FACE && !SHEETS.some((s) => s.who.includes(ch.face ?? ch.id));

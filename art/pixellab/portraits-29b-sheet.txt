@@ -1,0 +1,12 @@
+Portraits 29b: Resaca, Third Winchester and Westport
+====================================================
+
+Made with PixelLab by Claude for Ken, from the prompts in portraits-29b-prompts.md, one man a picture, set side by side.
+build_portraits.py puts them on the game's sheet 29, after Curtis, and Williams in his old place on sheet 23. Each cell is 64x64 pixels.
+
+  1,1  Benjamin Harrison, 70th Indiana, later President, Union (id: bharrison)
+  2,1  Alpheus S. Williams, Union (id: aswilliams)
+  3,1  David A. Russell, Union (id: darussell)
+  4,1  Charles R. Jennison, 15th Kansas Cavalry, Union (id: jennison)
+
+All four follow wartime photographs. Jennison's fur cap is from a photograph of him in frontier dress. The colors of Harrison's hair and eyes are from accounts.

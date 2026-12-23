@@ -165,8 +165,9 @@ Sheet 27 is full. `portraits-28-sheet.png` has the people of First Winchester, f
 `portraits-28b-sheet.png` has the people of Appomattox, from [portraits-28b-prompts.md](portraits-28b-prompts.md): Grimes, Mackenzie, Parker, McLean.
 `portraits-28c-sheet.png` has Govan, Lewis, Este, Hinks, Shelby, Marmaduke and Blunt, from [portraits-28c-prompts.md](portraits-28c-prompts.md). Sheet 28 is full.
 `portraits-29-sheet.png` has Hindman, Herron, Terry, Lamb and Curtis, from [portraits-29-prompts.md](portraits-29-prompts.md).
-The game's sheet 29 has room for 11 more: make them one at a time (PixelLab mixes up men in one picture), as `portraits-29b-sheet.png` and so on,
-and have `build_portraits.py` paste them in after Curtis.
+`portraits-29b-sheet.png` has Harrison, Williams, Russell and Jennison, from [portraits-29b-prompts.md](portraits-29b-prompts.md); Williams takes his old place on the game's sheet 23.
+The game's sheet 29 has room for 8 more: make them one at a time (PixelLab mixes up men in one picture), as `portraits-29c-sheet.png` and so on,
+and have `build_portraits.py` paste them in after Jennison. People whose battle is not made yet also go in `WAITING` in `src/ui/portraits.ts`.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the

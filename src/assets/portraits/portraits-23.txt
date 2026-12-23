@@ -11,7 +11,7 @@ Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transpare
   4,1  Thomas H. Ruger (id: ruger)
   1,2  Morgan L. Smith (id: mlsmith)
   2,2  Frank Wheaton (id: wheaton)
-  3,2  Alpheus S. Williams (id: aswilliams)
+  3,2  Alpheus S. Williams (id: aswilliams), from art/pixellab/portraits-29b-sheet.png
   4,2  David R. Jones, Confederate (id: drjones)
   1,3  Patton Anderson, Confederate (id: pattonanderson)
   2,3  John C. Brown, Confederate (id: jcbrown)

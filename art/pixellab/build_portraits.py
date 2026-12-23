@@ -426,7 +426,7 @@ for i in range(7):
     man = west.crop((i % 4 * CELL, i // 4 * CELL, (i % 4 + 1) * CELL, (i // 4 + 1) * CELL))
     twentyeighth.paste(man, ((i + 9) % 4 * CELL, (i + 9) // 4 * CELL))
 save(twentyeighth, 28)
-# five of Prairie Grove and Fort Fisher, with room for 11 more
+# five of Prairie Grove and Fort Fisher
 twentyninth = Image.new('RGBA', (4 * CELL, 4 * CELL))
 fisher = lift(29, ((0, 64),), tuple(range(0, 320, 64)), 320)
 # pale specks along the edges
@@ -439,4 +439,22 @@ for i, spots in (
     for x, y in spots:
         fisher.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
 twentyninth.paste(fisher, (0, 0))
+# four more, after Curtis
+more = lift('29b', ((0, 64),), tuple(range(0, 256, 64)), 256)
+# pale specks along the edges
+for i, spots in (
+    (0, ((37, 2), (43, 21))),
+    (1, ((1, 50), (7, 26), (10, 35), (11, 37), (35, 2), (40, 7), (42, 10), (46, 15), (46, 38), (47, 41), (52, 38))),
+    (2, ((9, 22),)),
+):
+    for x, y in spots:
+        more.putpixel((i * CELL + x, y), (0, 0, 0, 0))
+# Russell's white collar was cut away with the background
+for x, y in ((15, 37), (16, 38), (17, 39), (18, 40), (19, 40), (19, 41), (20, 41), (21, 42), (22, 42), (22, 43), (23, 43), (24, 43), (25, 43), (26, 44), (27, 44), (28, 45)):
+    more.putpixel((2 * CELL + x, y), (226, 221, 212, 255))
+# Harrison, Russell and Jennison; Williams takes his old place on sheet 23, where his moustache was missing
+for place, i in ((5, 0), (6, 2), (7, 3)):
+    twentyninth.paste(more.crop((i * CELL, 0, (i + 1) * CELL, CELL)), (place % 4 * CELL, place // 4 * CELL))
+twentythird.paste(more.crop((CELL, 0, 2 * CELL, CELL)), (2 * CELL, CELL))
+save(twentythird, 23)
 save(twentyninth, 29)
