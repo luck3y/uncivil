@@ -208,6 +208,11 @@ export const ADVANCED_RULES = [
     name: 'One reprisal a turn',
     help: 'A unit fires back only at the first enemy that attacks it each turn. After that it is marked with a crossed-out circle, and others can attack it without being shot at. Ships, and troops in a fort, earthworks or a sunken road, still fire back at everyone. So do the men of a few generals who stand firm, marked with a shield.',
   },
+  {
+    id: 'scouts',
+    name: "Scouts' report",
+    help: "Against the computer, on your turn: arrows show what enemy units will do next, if your scouts can see them. Cavalry sees 5 tiles, a signal station on high ground 4, and any unit 2. Crossed swords mean an attack, a flag an objective, and a plain dashed arrow a march. They keep to those plans unless you make them impossible, but a unit on the march will still fight whoever comes within its reach.",
+  },
   { id: 'evalbar', name: 'Eval bar', help: "A bar down the map's left edge shows who is winning and by how much, like a chess engine's. Hover over it for each side's chance." },
   {
     id: 'veterans',

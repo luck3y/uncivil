@@ -634,6 +634,9 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
 function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: () => void, battle?: BattleHooks, fixed?: FixedRules, first: PhonePage = 'Sound') {
   const y = 100;
   const ROW = 74;
+  const ruleCount = () => Math.max(...Object.values(ruleSections(fixed)).map((list) => list.length));
+  /** From one rule to the next: closer together once there are too many for the page. */
+  const ruleStep = () => Math.min(ROW, Math.floor((560 - (fixed ? 0.9 : 0.4) * ROW) / ruleCount()));
   // of the page: the rules have two columns
   let left = 0;
   let right = 0;
@@ -796,19 +799,20 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
     Rules: () => {
       const { rows, campaign } = ruleSections(fixed);
       const wide = (right - left - 40) / 2;
+      const step = ruleStep();
       const head = (n: number, text: string) => page.add(scene.add.text(left + n * (wide + 40), y + 40, text, { ...lettering(20, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
       head(0, 'Every battle');
       if (campaign.length) head(1, 'Campaign only');
       [rows, campaign].forEach((list, n) =>
         list.forEach((r, i) => {
           const from = left + n * (wide + 40);
-          const cy = y + 92 + i * ROW;
+          const cy = y + 92 + i * step;
           const stuck = !!fixed && !r.loose;
           label(cy, r.name, r.help, from, wide - 150, stuck ? 0.45 : 1);
-          tickBox(scene, place(from + wide - 26, cy, K), 0, 0, r.on, () => r.set(!r.on()), stuck, { w: 44, h: 48 });
+          tickBox(scene, place(from + wide - 26, cy, K), 0, 0, r.on, () => r.set(!r.on()), stuck, { w: 44, h: Math.min(48, Math.floor(step / K)) });
         }),
       );
-      if (fixed) page.add(scene.add.text((left + right) / 2, y + 92 + Math.max(rows.length, campaign.length) * ROW - 14, fixed.why.replace('\n', ' '), { ...lettering(18), color: '#6b5d42' }).setOrigin(0.5));
+      if (fixed) page.add(scene.add.text((left + right) / 2, y + 92 + ruleCount() * step - 14, fixed.why.replace('\n', ' '), { ...lettering(18), color: '#6b5d42' }).setOrigin(0.5));
     },
     Extras: () => {
       flip(row(0), 'Balance test', getBalanceTest, setBalanceTest);
@@ -832,7 +836,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
     Sound: () => (canSpeak() ? 4 : 3),
     Dialog: () => 6,
     Game: () => 3,
-    Rules: () => Math.max(...Object.values(ruleSections(fixed)).map((list) => list.length)) + (fixed ? 0.9 : 0.4),
+    Rules: () => (ruleCount() * ruleStep()) / ROW + (fixed ? 0.9 : 0.4),
     Extras: () => 4,
   };
   const tabs = scene.add.container(0, 0);

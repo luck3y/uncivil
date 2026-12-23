@@ -4,7 +4,7 @@
 // defend) shape where units want to be.
 
 import { standsFirm } from './bonus';
-import { crabTarget, type UnitAction } from './actions';
+import { crabTarget, performAction, type UnitAction } from './actions';
 import { crabAlive, crabDamage, crabDistance, crabsInReach, crabTiles, liveCrabs, nearestCrab } from './crab';
 import { CAPTURE_POINTS, TERRAIN, UNIT_STATS } from './data';
 import {
@@ -32,7 +32,8 @@ import {
   terrainAt,
   isBoat,
 } from './rules';
-import type { AIOrder, GameState, Point, Side, Terrain, Unit, UnitType } from './types';
+import { planOf, scout, tellsPlans } from './plans';
+import type { AIOrder, GameState, Point, Side, Terrain, Unit, UnitPlan, UnitType } from './types';
 import { aidFor, aidLeft, mineReady, workTiles } from './works';
 
 // --- distance fields --------------------------------------------------------
@@ -384,8 +385,24 @@ function fightFire(state: GameState, u: Unit): UnitAction | null {
   return best && best.action;
 }
 
-/** The best thing for a unit to do now. It can be told to stay off a tile, to make way there. */
+/**
+ * The best thing for a unit to do now. It can be told to stay off a tile, to make way there. Otherwise it keeps to a
+ * plan the enemy has seen (Scouts' report) if it still can, in the best way there is.
+ */
 export function planUnit(state: GameState, u: Unit, keepOff?: Point): UnitAction {
+  const plan = keepOff ? undefined : planOf(state, u);
+  const free = () => bestAction(state, u, keepOff)!;
+  if (!plan) return free();
+  if (plan.kind === 'move') {
+    // a unit on the march still turns on an enemy who has come within its reach
+    const now = free();
+    return now.then === 'attack' || now.then === 'capture' ? now : bestAction(state, u, undefined, plan) ?? now;
+  }
+  return bestAction(state, u, undefined, plan) ?? free();
+}
+
+/** The best action, or the best that carries out `plan`: null if none does any more. */
+function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan): UnitAction | null {
   if (crabAlive(state)) return planVsCrab(state, u);
   if (u.type === 'ambulance') return planAmbulance(state, u);
   const flames = fightFire(state, u);
@@ -395,9 +412,9 @@ export function planUnit(state: GameState, u: Unit, keepOff?: Point): UnitAction
   const stats = state.scenario.unarmed?.includes(u.id) ? { ...UNIT_STATS[u.type], maxRange: 1 } : mortar ? { ...UNIT_STATS[u.type], minRange: mortar.min, maxRange: mortar.max } : UNIT_STATS[u.type];
   let goals = goalsFor(state, u, order);
   if (u.type === 'engineer') {
-    const plan = planEngineer(state, u, order);
-    if (plan.action) return plan.action;
-    if (plan.goto) goals = [plan.goto];
+    const task = planEngineer(state, u, order);
+    if (task.action) return task.action;
+    if (task.goto) goals = [task.goto];
   }
   if (stats.maxRange > 0 && goals.every((g) => !isFinite(TERRAIN[terrainAt(state, g.x, g.y)].cost[u.type]))) {
     // boats can't go where their targets stand: they make for the water within range of them
@@ -447,6 +464,7 @@ export function planUnit(state: GameState, u: Unit, keepOff?: Point): UnitAction
   for (const node of reach.values()) {
     const tile = { x: node.x, y: node.y };
     if (keepOff && tile.x === keepOff.x && tile.y === keepOff.y) continue;
+    if (plan && plan.kind !== 'attack' && (tile.x !== plan.to.x || tile.y !== plan.to.y)) continue;
     const stars = TERRAIN[terrainAt(state, tile.x, tile.y)].defense;
     let pos = stars * 0.6;
     // a torpedo can cost a ship most of its strength
@@ -494,7 +512,7 @@ export function planUnit(state: GameState, u: Unit, keepOff?: Point): UnitAction
 
     // Capturing
     const moved = { ...u, x: tile.x, y: tile.y };
-    if (obj && canCapture(state, moved)) {
+    if (obj && plan?.kind !== 'attack' && canCapture(state, moved)) {
       const continuing = tile.x === u.x && tile.y === u.y && obj.capturePoints < 20;
       const s = pos + (continuing ? 60 : 40);
       if (s > best.score) best = { action: { unitId: u.id, to: tile, then: 'capture' }, score: s };
@@ -506,6 +524,7 @@ export function planUnit(state: GameState, u: Unit, keepOff?: Point): UnitAction
     let bestAttack = -Infinity;
     let bestTarget: Unit | null = null;
     for (const t of targets) {
+      if (plan?.kind === 'attack' && t.id !== plan.targetId) continue;
       const f = forecast(state, u, t, tile);
       const avg = (f.minDamage + f.maxDamage) / 2;
       const tv = UNIT_STATS[t.type].value;
@@ -532,10 +551,11 @@ export function planUnit(state: GameState, u: Unit, keepOff?: Point): UnitAction
       if (s > best.score) best = { action: { unitId: u.id, to: tile, then: 'attack', targetId: bestTarget.id }, score: s };
     }
 
+    if (plan?.kind === 'attack') continue;
     const waiting = pos;
     if (waiting > best.score) best = { action: { unitId: u.id, to: tile, then: 'wait' }, score: waiting };
   }
-  return best.action;
+  return plan && best.score === -Infinity ? null : best.action;
 }
 
 /** How many more points a turn another unit must take for a tired one to make way for it. */
@@ -631,4 +651,34 @@ export function nextAIAction(state: GameState): UnitAction | null {
   });
   const plan = planUnit(state, mine[0]);
   return (!crabs && hasRule(state, 'reprisal') && opener(state, plan, mine)) || plan;
+}
+
+/**
+ * Scouts' report: settle what the side that is waiting will do on its next turn, by playing it out on a copy as things
+ * stand now, and show the active side what its scouts can see. Units that mean to stay about where they are have no plan.
+ */
+export function settlePlans(state: GameState): void {
+  delete state.plans;
+  const side: Side = state.active === 'union' ? 'confederate' : 'union';
+  if (!hasRule(state, 'scouts') || crabAlive(state) || state.result) return;
+  const { scenario, ...rest } = state;
+  // other luck than the real turn will have, or the plans would know how the shots fall
+  const copy: GameState = { ...structuredClone(rest), scenario, active: side, rngState: (state.rngState ^ 0x5bd1e995) >>> 0 };
+  for (const u of copy.units) {
+    delete u.replied;
+    if (u.side !== side) continue;
+    u.moved = u.acted = !!u.stunned;
+    delete u.fired;
+  }
+  const list: UnitPlan[] = [];
+  for (let i = 0; i < 200 && !copy.result; i++) {
+    const a = nextAIAction(copy);
+    if (!a) break;
+    const u = copy.units.find((v) => v.id === a.unitId)!;
+    const kind = a.then === 'attack' ? 'attack' : a.then === 'capture' ? 'capture' : a.then === 'wait' && manhattan(u, a.to) >= 2 ? 'move' : null;
+    if (kind && tellsPlans(u)) list.push({ unitId: u.id, kind, to: { ...a.to }, ...(kind === 'attack' ? { targetId: a.targetId } : {}) });
+    if (!performAction(copy, a).ok) break;
+  }
+  state.plans = { turn: state.turn, side, list };
+  scout(state);
 }

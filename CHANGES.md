@@ -4,6 +4,7 @@ The major changes to how the game plays, the latest first. The main menu shows t
 
 ## December 23, 2026
 
+- Scouts' report, a new advanced rule, off until you turn it on: arrows show what enemy units will do next, if your cavalry, signal station or pickets can see them, and they keep to it
 - Every campaign opens with a short animated story in three scenes. How it began, on the campaign map, shows it again
 - Ambulances at Spotsylvania and Atlanta, and figures of their own for ambulances everywhere
 - Seven Pines: the computer's Confederates now push for Savage's Station instead of stopping for every fight on the way, so the depot has to be defended

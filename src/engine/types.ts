@@ -377,6 +377,16 @@ export interface AttackResult {
   attackerDestroyed: boolean;
 }
 
+/** What a unit of the computer's means to do on its next turn (Scouts' report, engine/plans.ts). */
+export interface UnitPlan {
+  unitId: string;
+  kind: 'attack' | 'capture' | 'move';
+  to: Point;
+  targetId?: string;
+  /** The other side's scouts have seen it, so the unit keeps to it. */
+  seen?: boolean;
+}
+
 export type WinReason = 'objective' | 'turnLimit' | 'rout' | 'annihilation' | 'lesson';
 
 export interface GameResult {
@@ -411,6 +421,8 @@ export interface GameState {
   escaped: string[];
   /** The side the computer plays against a human, for the difficulty setting; unset when there is no such side. */
   computer?: Side;
+  /** Under Scouts' report: what `side` settled on, during the other side's turn, for its own next one. */
+  plans?: { turn: number; side: Side; list: UnitPlan[] };
   log: string[];
   /** The giant crabs on the field ("Get crabby", engine/crab.ts). */
   crabs?: Crab[];

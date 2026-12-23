@@ -5,7 +5,8 @@ import { aidLeft, restoreWorks, WORK_HELP, WORK_LABEL, workOptions, type WorkKin
 import { mapTexture } from '../ui/mapart';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_MISSILE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_DAMAGE, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
 import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, COMMANDER_RUDE_CRAB, crabClaimHeadline, crabClaimStory, crabWitnesses, CRAB_CLAIM_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, crabVoice, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_SPEAKER, risingSpeech, verseMs } from '../ui/crab';
-import { nextAIAction } from '../engine/ai';
+import { nextAIAction, settlePlans } from '../engine/ai';
+import { planHolds, planOf } from '../engine/plans';
 import { historicalEnding, historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
 import { CRATER_TRAP, MINE_CHANCE, MINE_DAMAGE, TERRAIN, UNIT_STATS } from '../engine/data';
 import {
@@ -28,6 +29,7 @@ import {
   endTurn,
   fireEvents,
   advancedRules,
+  objectiveAt,
   ruleList,
   type AdvancedRule,
   FLANK_BONUS,
@@ -91,6 +93,7 @@ import { belongsTo } from '../scenario/command';
 import { bonusFor, BONUS_EFFECT, commanderOf, moveOf, PROMOTION_BONUS, standsFirm } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag } from '../ui/corps';
 import { drawChain } from '../ui/chain';
+import { drawPlans } from '../ui/plans';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, whereabouts, type Marker, type Place } from '../ui/whereabouts';
 import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeHelp } from '../ui/help';
@@ -127,7 +130,7 @@ export interface SavedBattle {
   annihilation: boolean;
   /** A list of rules, or true for "zones of control and flanking" in older saves. */
   advanced?: AdvancedRule[] | boolean;
-  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crabs' | 'crabSerial' | 'crabbed' | 'crabTurns' | 'ferried' | 'fires' | 'works' | 'blaze' | 'shotsFired'> & { crab?: Crab | null } & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses']; dealt?: GameState['dealt'] };
+  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crabs' | 'crabSerial' | 'crabbed' | 'crabTurns' | 'ferried' | 'fires' | 'works' | 'blaze' | 'shotsFired' | 'plans'> & { crab?: Crab | null } & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses']; dealt?: GameState['dealt'] };
   notesSeen: string[];
 }
 
@@ -414,6 +417,7 @@ export class BattleScene extends Phaser.Scene {
     this.marchLabels = this.add.container(0, 0);
     this.unitLayer = this.add.container(0, 0);
     this.arrivalLayer = this.add.container(0, 0).setDepth(6);
+    this.planArrows = this.add.graphics().setDepth(6);
     this.buildTopBar();
     this.buildMusic();
     this.buildPanel();
@@ -579,7 +583,7 @@ export class BattleScene extends Phaser.Scene {
         plan: this.plan,
         annihilation: this.annihilation,
         advanced: this.advanced,
-        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: (s.crabs ?? []).map((c) => ({ ...c })), crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, fires: (s.fires ?? []).map((f) => ({ ...f })), works: (s.works ?? []).map((w) => ({ ...w })), blaze: s.blaze ?? [], shotsFired: s.shotsFired, firedEvents: [...s.firedEvents], escaped: [...s.escaped], ferried: s.ferried, losses: structuredClone(s.losses), dealt: { ...s.dealt } },
+        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: (s.crabs ?? []).map((c) => ({ ...c })), crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, fires: (s.fires ?? []).map((f) => ({ ...f })), works: (s.works ?? []).map((w) => ({ ...w })), blaze: s.blaze ?? [], shotsFired: s.shotsFired, firedEvents: [...s.firedEvents], escaped: [...s.escaped], ferried: s.ferried, losses: structuredClone(s.losses), dealt: { ...s.dealt }, plans: s.plans },
         notesSeen: [...this.notesSeen],
       }),
     );
@@ -608,6 +612,7 @@ export class BattleScene extends Phaser.Scene {
       firedEvents: new Set(s.firedEvents),
       escaped: [...(s.escaped ?? [])],
       ferried: s.ferried,
+      plans: s.plans,
       // saves from before casualties were counted start from none
       losses: s.losses ? structuredClone(s.losses) : noLosses(),
       // older saves kept this on the units still standing
@@ -654,6 +659,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.controllers[this.state.active] === 'ai') {
       await this.runAI();
     } else {
+      this.hearScouts();
       await this.showLesson();
       this.mode = 'idle';
       this.refreshPanel();
@@ -904,6 +910,7 @@ export class BattleScene extends Phaser.Scene {
 
   private async advanceTurn() {
     this.mode = 'busy';
+    this.planArrows.clear();
     if (this.lesson && this.controllers[this.state.active] === 'human') {
       this.step++;
       this.hintText?.setText('Watch what the enemy does.');
@@ -1723,6 +1730,7 @@ export class BattleScene extends Phaser.Scene {
     this.reach = null;
     this.dest = null;
     this.overlay.clear();
+    this.planArrows.clear();
     this.refreshBack();
     const lesson = !!this.lesson; // not a strike that killed the crab, which brings the lesson back where it was
     void this.execute(action, false).then(async () => {
@@ -2044,7 +2052,23 @@ export class BattleScene extends Phaser.Scene {
     this.chainLayer = drawChain(this, this.state, u, (u === this.selected && this.dest) || u).setDepth(7);
   }
 
+  /** Scouts' report: the arrows of what the enemy means to do, while the player thinks. */
+  private planArrows!: Phaser.GameObjects.Graphics;
+
+  /** Under Scouts' report the computer settles its next turn as the player's begins. A loaded battle has the plans already. */
+  private hearScouts() {
+    const { plans, active, turn } = this.state;
+    if (this.controllers[active] !== 'human' || this.controllers[otherSide(active)] !== 'ai') return;
+    if (plans?.turn !== turn || plans.side === active) settlePlans(this.state);
+  }
+
+  private showPlans() {
+    if (this.controllers[this.state.active] === 'human' && this.state.plans?.side !== this.state.active && !crabAlive(this.state) && !this.state.result) drawPlans(this.planArrows, this.state);
+    else this.planArrows.clear();
+  }
+
   private drawOverlay() {
+    this.showPlans();
     this.drawLesson();
     this.refreshBack();
     this.drawGhosts();
@@ -2644,6 +2668,11 @@ export class BattleScene extends Phaser.Scene {
       if (focus.stunned) out.push('Stunned by the mine: cannot fire back or act');
       const pit = terrainAt(this.state, focus.x, focus.y);
       if (PITS.includes(pit)) out.push(`Down in the ${pit}: +${Math.round((CRATER_TRAP - 1) * 100)}% damage taken`);
+      const scouted = !ghost && !firing && !crabAlive(this.state) && focus.side !== this.state.active ? planOf(this.state, focus) : undefined;
+      if (scouted) {
+        const what = scouted.kind === 'attack' ? `attack ${getUnit(this.state, scouted.targetId!)?.name ?? 'a unit that is gone'}` : scouted.kind === 'capture' ? `take ${objectiveAt(this.state, scouted.to.x, scouted.to.y)?.name ?? 'an objective'}` : 'march where the arrow points';
+        out.push(planHolds(this.state, scouted) ? `Your scouts report: it means to ${what}` : `Your scouts report: it meant to ${what}, and now cannot. It will think again`);
+      }
       const marching = this.marchLeft(focus);
       if (marching) out.push(marching);
       if (ghost) out.push(`Not here yet: due ${this.dueIn(this.pinned!)}.`);

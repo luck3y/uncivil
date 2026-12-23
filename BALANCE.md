@@ -93,6 +93,11 @@ them, run every battle again.
 - **The giant crab doesn't count.** Get crabby never comes up in balance tests or the simulator. The
   crab's damage is taken off what each army fielded, so it never moves anyone toward breaking.
 
+**Scouts' report** has no handicaps. With the computer keeping to the plans that were seen, in 20 games of each battle
+the Union did 4 points worse on average when it was the one, and the Confederates no worse. Single battles moved by up to
+85 points, either way, as they do after any small change. It does not count what a person does with the news, which
+computer-vs-computer games cannot measure. The simulator does not settle plans, so the rule changes nothing there.
+
 ## Lessons learned
 
 - **One unit can swing a battle by 50 points.** Adding Forrest's horse artillery to Chickamauga took the

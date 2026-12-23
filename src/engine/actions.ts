@@ -4,6 +4,7 @@
 
 import { crabById, fireTick, strikeCrab, type Burn, type CrabHit } from './crab';
 import { attack, capture, checkVictory, escape, fireEvents, getUnit, leavesMap, moveUnit, strikeMine, wait } from './rules';
+import { scout } from './plans';
 import type { ActionContext, AttackResult, GameState, MineHit, Point, ScenarioEvent, Work } from './types';
 import { doWork, type WorkKind } from './works';
 
@@ -52,6 +53,7 @@ export function performAction(state: GameState, action: UnitAction): ActionOutco
   const events: ScenarioEvent[] = [];
   const startedAt = { x: unit.x, y: unit.y };
   moveUnit(state, unit, action.to.x, action.to.y);
+  scout(state); // from there it may see more of the enemy's plans
   if (startedAt.x !== unit.x || startedAt.y !== unit.y) {
     events.push(...fireEvents(state, 'afterAction', { kind: 'move', unit }));
   }
