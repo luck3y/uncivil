@@ -12,7 +12,7 @@ import { PAPERS } from '../scenario/papers';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { enlarge, phoneBar, phoneScreen, together, PHONE_BOTTOM, PHONE_TOP, type BarButton, type PhoneScreen } from '../ui/phoneMenu';
 import { addAudioControls } from '../ui/musicToggle';
-import { drawWarMap, LAST, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, MARKERS_URL, WAR_MAP_KEY, WAR_MAP_URL, type MapMarker, type MarkerState } from '../ui/warMap';
+import { drawWarMap, loadMaps, LAST, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, MARKERS_URL, type MapMarker, type MarkerState } from '../ui/warMap';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { awardCampaign } from '../medals';
 import { makeCampaignMedal } from '../ui/medal';
@@ -105,7 +105,7 @@ export class CampaignScene extends Phaser.Scene {
   }
 
   preload() {
-    if (!this.textures.exists(WAR_MAP_KEY)) this.load.image(WAR_MAP_KEY, WAR_MAP_URL); // drawn instead if it fails
+    loadMaps(this);
     if (!this.textures.exists(MARKERS_KEY)) this.load.spritesheet(MARKERS_KEY, MARKERS_URL, { frameWidth: MARKER_FRAME, frameHeight: MARKER_FRAME }); // stars if it fails
   }
 
@@ -340,7 +340,7 @@ export class CampaignScene extends Phaser.Scene {
     });
     // the way from battle to battle in each theater, in the order they were fought
     const routes = (['East', 'West'] as const).map((t) => c.order.filter((id) => theaterOf(battlesOf(c).find((b) => b.id === id)!) === t));
-    const area = { key: `${c.plan}:${c.order.length}:${next.id}`, ids: planOf(c.plan).battles };
+    const area = { key: `${c.plan}:${c.order.length}:${next.id}`, ids: planOf(c.plan).battles, map: planOf(c.plan).map };
     // without Show all campaign battles, only those fought and those that can be fought next; redrawn when it changes
     let onMap: Phaser.GameObjects.GameObject[] = [];
     const drawMap = () => {

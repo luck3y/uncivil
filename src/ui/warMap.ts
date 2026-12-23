@@ -3,6 +3,7 @@
 import * as Phaser from 'phaser';
 import { lettering, INK } from './theme';
 import { makeButton } from './widgets';
+import { COUNTRY, REGIONS, type RegionId } from './regions';
 import { inWords, onPoint, onTap, touching } from './touch';
 
 export type Theater = 'East' | 'West';
@@ -18,7 +19,7 @@ export const BATTLE_PLACES: Record<string, LatLon> = {
   'fort-donelson-1862': [36.49, -87.86],
   'pea-ridge-1862': [36.45, -94.03],
   'hampton-roads-1862': [36.98, -76.32],
-  'glorieta-1862': [35.0, -98.7], // really at 35.57, -105.76: far off the map, so its marker is at the edge, with a word about it
+  'glorieta-1862': [35.57, -105.76],
   'island-10-1862': [36.46, -89.47],
   'shiloh-1862': [35.14, -88.34],
   'new-orleans-1862': [29.36, -89.46],
@@ -67,161 +68,51 @@ export const BATTLE_PLACES: Record<string, LatLon> = {
   'appomattox-1865': [37.38, -78.8],
 };
 
-// The part of the country shown. Its shape is that of a 344x192 picture, which the game shows at twice the size.
+/** The size of a map on the screen. The pictures are half as large, 344x192. */
 export const MAP_W = 688;
 export const MAP_H = 384;
-const WEST = -96;
-const EAST = -71;
-const NORTH = 40.5;
-const SOUTH = 29;
 
-// The coast, from New York round Florida to Texas, with the bottom of the map between the two coasts.
-const COAST: LatLon[] = [
-  [40.5, -74.0], [40.1, -74.05], [39.75, -74.1], [39.4, -74.4], [38.95, -74.9],
-  [39.2, -75.1], [39.55, -75.5], [39.3, -75.4], [38.8, -75.1], [38.45, -75.05], [38.0, -75.25], [37.5, -75.6], [37.1, -75.95],
-  [37.6, -75.9], [38.0, -76.0], [38.4, -76.25], [38.9, -76.35], [39.3, -76.2], [39.55, -76.05],
-  [39.25, -76.5], [38.9, -76.5], [38.4, -76.4], [38.0, -76.3], [37.6, -76.3], [37.25, -76.4], [37.0, -76.3], [36.95, -76.0],
-  [36.5, -75.9], [36.0, -75.6], [35.6, -75.5], [35.25, -75.5], [34.9, -76.1], [34.65, -76.6], [34.6, -77.2], [34.2, -77.8],
-  [33.85, -78.0], [33.7, -78.8], [33.2, -79.2], [32.75, -79.9], [32.3, -80.6], [32.0, -80.9], [31.4, -81.3], [30.7, -81.45],
-  [30.3, -81.4], [29.9, -81.3], [29.2, -81.0], [29.0, -80.95],
-  [29.0, -82.75],
-  [29.1, -82.8], [29.7, -83.4], [30.05, -84.0], [29.9, -84.4], [29.65, -85.0], [30.0, -85.5], [30.25, -86.2], [30.35, -87.2],
-  [30.25, -87.8], [30.68, -88.05], [30.3, -88.1], [30.35, -88.6], [30.4, -89.1], [30.2, -89.6], [29.6, -89.6], [29.0, -89.3],
-  [29.2, -89.9], [29.3, -90.5], [29.5, -91.3], [29.7, -92.2], [29.75, -93.3], [29.6, -94.0], [29.3, -94.8], [29.0, -95.15], [29.0, WEST],
+const mapKey = (id: RegionId) => `map-${id}`;
+const COUNTRY_KEY = 'map-country';
+/** Load the maps, in a scene's preload. */
+export function loadMaps(scene: Phaser.Scene) {
+  for (const id of Object.keys(REGIONS) as RegionId[]) if (!scene.textures.exists(mapKey(id))) scene.load.image(mapKey(id), REGIONS[id].url);
+  if (!scene.textures.exists(COUNTRY_KEY)) scene.load.image(COUNTRY_KEY, COUNTRY.url);
+}
+
+/** Where the battles beyond a map's edge are. */
+const BEYOND: Record<string, string> = { 'glorieta-1862': 'New Mexico', 'fort-sumter-1861': 'Charleston' };
+
+/** Names on the maps. `wide`: only on maps that show no more than so many degrees. */
+const TOWNS: [name: string, lat: number, lon: number, wide?: number][] = [
+  ['Baltimore', 39.29, -76.61, 12], ['Harrisburg', 40.27, -76.88, 12], ['Frederick', 39.42, -77.41, 4.5], ['Hagerstown', 39.64, -77.72, 4.5], ['Cumberland', 39.65, -78.76, 6],
+  ['Winchester', 39.18, -78.16, 6], ['Staunton', 38.15, -79.07, 6], ['Fredericksburg', 38.3, -77.46, 6], ['Charlottesville', 38.03, -78.48, 6], ['Culpeper', 38.47, -78.0, 4.5],
+  ['Lynchburg', 37.41, -79.14, 12], ['Petersburg', 37.23, -77.4, 6], ['Norfolk', 36.85, -76.29, 12], ['Danville', 36.59, -79.4, 12], ['Annapolis', 38.97, -76.5, 6], ['Harpers Ferry', 39.32, -77.74, 4.5],
+  ['Louisville', 38.25, -85.76], ['Lexington', 38.04, -84.5, 12], ['Bowling Green', 36.99, -86.44, 9], ['Nashville', 36.16, -86.78], ['Knoxville', 35.96, -83.92, 12], ['Chattanooga', 35.05, -85.31, 12],
+  ['Memphis', 35.15, -90.05], ['Cairo', 37.0, -89.18, 12], ['Paducah', 37.08, -88.6, 6], ['Jackson', 35.61, -88.81, 6], ['Corinth', 34.93, -88.52, 12], ['Decatur', 34.6, -86.98, 12], ['Dalton', 34.77, -84.97, 6],
+  ['Atlanta', 33.75, -84.39], ['Macon', 32.84, -83.63, 12], ['Augusta', 33.47, -81.97, 12], ['Savannah', 32.08, -81.1], ['Charleston', 32.78, -79.93], ['Columbia', 34.0, -81.03, 12], ['Wilmington', 34.23, -77.94],
+  ['Raleigh', 35.78, -78.64], ['Charlotte', 35.23, -80.84, 12], ['Montgomery', 32.37, -86.3], ['Mobile', 30.69, -88.04], ['Pensacola', 30.42, -87.22, 23], ['Meridian', 32.36, -88.7, 12],
+  ['Vicksburg', 32.35, -90.88], ['Jackson', 32.3, -90.18, 12], ['Natchez', 31.56, -91.4, 12], ['Baton Rouge', 30.45, -91.18, 12], ['New Orleans', 29.95, -90.07], ['Little Rock', 34.75, -92.29],
+  ['Shreveport', 32.51, -93.75, 12], ['Galveston', 29.3, -94.8], ['Jacksonville', 30.33, -81.66], ['Tallahassee', 30.44, -84.28, 23], ['St. Louis', 38.63, -90.2], ['Kansas City', 39.1, -94.58], ['Springfield', 37.21, -93.3, 12],
+  ['Fort Smith', 35.39, -94.4, 12], ['Fort Scott', 37.84, -94.7, 12], ['Jefferson City', 38.58, -92.17, 12], ['Rolla', 37.95, -91.77, 12],
 ];
-const POTOMAC_MOUTH = COAST.findIndex(([lat, lon]) => lat === 38.0 && lon === -76.3); // where the border meets the coast
-
-// The Confederacy's northern border: up the Potomac, along West Virginia and Kentucky, then Missouri.
-const BORDER: LatLon[] = [
-  [38.0, -76.3], [38.25, -76.95], [38.4, -77.2], [38.85, -77.04], [39.0, -77.25], [39.32, -77.73],
-  [38.95, -78.35], [38.6, -78.95], [38.25, -79.5], [37.8, -80.0], [37.5, -80.3], [37.3, -81.2], [37.55, -82.0],
-  [37.2, -82.4], [36.6, -83.7], [36.6, -88.05], [36.5, -89.5], [36.0, -89.7], [36.0, -90.4], [36.5, -90.15],
-  [36.5, -94.6], [36.5, WEST],
-];
-
-const RIVERS: LatLon[][] = [
-  // Mississippi
-  [[40.5, -91.35], [39.9, -91.4], [38.9, -90.2], [38.6, -90.2], [37.9, -89.9], [37.3, -89.5], [37.0, -89.15],
-    [36.6, -89.5], [36.0, -89.7], [35.15, -90.05], [34.5, -90.6], [33.8, -91.1], [33.2, -91.15], [32.35, -90.9], [31.55, -91.4],
-    [31.0, -91.6], [30.45, -91.2], [30.05, -90.6], [29.95, -90.05], [29.5, -89.6], [29.1, -89.25]],
-  // Ohio
-  [[40.45, -80.0], [40.6, -80.5], [39.9, -80.8], [39.3, -81.55], [38.85, -82.1], [38.4, -82.6], [38.7, -83.7], [39.1, -84.5],
-    [38.75, -85.4], [38.25, -85.75], [37.95, -86.6], [37.85, -87.6], [37.4, -88.1], [37.15, -88.45], [37.0, -89.15]],
-  // Tennessee
-  [[35.95, -83.9], [35.6, -84.5], [35.05, -85.3], [34.65, -86.7], [34.8, -87.65], [35.15, -88.25], [35.9, -88.1], [36.5, -88.05],
-    [37.07, -88.55]],
-  // Cumberland
-  [[36.75, -85.6], [36.4, -86.3], [36.17, -86.78], [36.5, -87.4], [36.5, -87.85], [37.1, -88.2]],
-  // Potomac
-  [[39.6, -78.8], [39.6, -78.2], [39.32, -77.73], [39.0, -77.25], [38.85, -77.04], [38.4, -77.2], [38.25, -76.95], [38.0, -76.3]],
-  // James
-  [[37.55, -78.8], [37.6, -78.0], [37.53, -77.43], [37.3, -77.1], [37.2, -76.7], [36.97, -76.35]],
-  // Rappahannock
-  [[38.6, -78.2], [38.5, -77.85], [38.3, -77.46], [38.0, -76.9], [37.6, -76.3]],
+/** States and waters, in larger letters. `from`, `to`: on maps that show this many degrees. */
+const LANDS: [name: string, lat: number, lon: number, from: number, to: number, water?: boolean][] = [
+  ['UNITED STATES', 39.75, -87.6, 20, 30], ['CONFEDERATE STATES', 32.9, -86.6, 20, 30], ['ATLANTIC OCEAN', 32.6, -76.4, 8, 30, true], ['GULF OF MEXICO', 29.0, -88.0, 8, 30, true], ['CHESAPEAKE BAY', 37.75, -76.12, 0, 6, true],
+  ['VIRGINIA', 37.85, -77.95, 0, 6], ['VIRGINIA', 37.15, -79.0, 6, 13], ['MARYLAND', 39.52, -77.0, 0, 6], ['PENNSYLVANIA', 39.86, -78.2, 0, 6], ['WEST VIRGINIA', 38.75, -79.6, 0, 6],
+  ['KENTUCKY', 37.45, -86.2, 0, 13], ['KENTUCKY', 36.8, -87.35, 0, 5.5], ['TENNESSEE', 35.6, -87.6, 0, 13], ['MISSISSIPPI', 33.3, -89.4, 0, 13], ['ALABAMA', 33.3, -86.9, 0, 13], ['GEORGIA', 33.25, -83.4, 0, 13],
+  ['SOUTH CAROLINA', 34.25, -80.6, 0, 13], ['NORTH CAROLINA', 35.75, -80.0, 0, 13], ['ARKANSAS', 35.2, -92.9, 0, 13], ['LOUISIANA', 31.3, -92.7, 0, 13], ['MISSOURI', 38.2, -93.0, 0, 13], ['KANSAS', 38.35, -96.7, 0, 13],
+  ['INDIAN TERRITORY', 35.75, -96.6, 0, 13], ['ILLINOIS', 37.35, -88.95, 0, 5.5],
 ];
 
-// The Appalachian Mountains, drawn as a row of little peaks.
-const RIDGE: LatLon[] = [[40.3, -78.4], [39.6, -79.1], [38.5, -79.8], [37.5, -80.8], [36.5, -81.8], [35.7, -83.3], [35.0, -84.2]];
-
-// Washington and Richmond are left out: the battles around them would hide their names.
-const CITIES: { name: string; at: LatLon; right?: boolean }[] = [
-  { name: 'Charleston', at: [32.78, -79.93] },
-  { name: 'New Orleans', at: [29.95, -90.07] },
-  { name: 'Vicksburg', at: [32.35, -90.88] },
-  { name: 'St. Louis', at: [38.63, -90.2] },
-  { name: 'Memphis', at: [35.15, -90.05] },
-];
-/** The PixelLab picture of the map, 344x192 with a frame, shown at twice its size. */
-export const WAR_MAP_KEY = 'war-map';
-export const WAR_MAP_URL = new URL('../assets/campaign/war-map.png', import.meta.url).href;
 /** Crossed sabers for the battles, four frames of 48x48: gold, gray, blue and red. Stars are drawn if missing. */
 export const MARKERS_KEY = 'battle-markers';
 export const MARKERS_URL = new URL('../assets/campaign/battle-markers.png', import.meta.url).href;
 export const MARKER_FRAME = 48;
 const FRAME: Record<MarkerState, number> = { next: 0, open: 0, closed: 1, union: 2, confederate: 3 };
 
-/**
- * Places that can be found in the picture, and where: latitude and longitude, then x and y in its 344x192 pixels.
- * The picture is not drawn to an exact projection, so the battles are placed by these. For a new picture, find them
- * again with the dev server's /scripts/landmarks.html.
- */
-export const LANDMARKS: [number, number, number, number][] = [
-  [37.0, -89.15, 122, 75], // Cairo, where the Ohio meets the Mississippi
-  [36.5, -89.5, 121, 82], // the Mississippi at the Tennessee line
-  [35.0, -88.15, 139, 100], // the Tennessee River at the Mississippi line
-  [36.16, -86.78, 151, 85], // Nashville, on the Cumberland
-  [35.05, -85.3, 165, 100], // Chattanooga, on the Tennessee
-  [33.75, -84.39, 175, 119], // Atlanta
-  [32.35, -90.9, 104, 133], // Vicksburg, on the Mississippi
-  [29.1, -89.2, 124, 172], // the mouth of the Mississippi
-  [29.7, -93.85, 74, 165], // the mouth of the Sabine
-  [37.0, -94.62, 65, 75], // the corner of Missouri, Kansas and the Indian Territory
-  [36.5, -94.62, 65, 82], // the corner of Missouri, Arkansas and the Indian Territory
-  [29.2, -81.05, 226, 183], // the Florida coast at the bottom edge
-  [32.78, -79.93, 240, 126], // Charleston
-  [33.85, -78.0, 259, 112], // Cape Fear
-  [39.72, -77.5, 259, 39], // the Mason-Dixon line
-  [39.55, -76.05, 276, 42], // the head of Chesapeake Bay
-  [38.9, -77.04, 259, 47], // Washington, on the Potomac
-  [38.0, -76.3, 268, 60], // the mouth of the Potomac
-  [37.54, -77.44, 258, 66], // Richmond, on the James
-  [36.97, -76.3, 276, 75], // Hampton Roads
-  [36.55, -75.9, 278, 81], // the coast at the North Carolina line
-  [35.25, -75.5, 282, 98], // Cape Hatteras
-];
-
-/** Where a place falls in the picture: a straight fit through the landmarks, bent to pass through each one. */
-export function inPicture(lat: number, lon: number): [number, number] {
-  // least squares for x = a + b*lon + c*lat, and the same for y
-  const solve = (pick: (l: number[]) => number) => {
-    const m = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
-    for (const l of LANDMARKS) {
-      const row = [1, l[1], l[0]];
-      for (let i = 0; i < 3; i++) {
-        for (let j = 0; j < 3; j++) m[i][j] += row[i] * row[j];
-        m[i][3] += row[i] * pick(l);
-      }
-    }
-    for (let i = 0; i < 3; i++) {
-      for (let r = i + 1; r < 3; r++) {
-        const f = m[r][i] / m[i][i];
-        for (let c = i; c < 4; c++) m[r][c] -= f * m[i][c];
-      }
-    }
-    const v = [0, 0, 0];
-    for (let i = 2; i >= 0; i--) {
-      let rest = m[i][3];
-      for (let j = i + 1; j < 3; j++) rest -= m[i][j] * v[j];
-      v[i] = rest / m[i][i];
-    }
-    return (la: number, lo: number) => v[0] + v[1] * lo + v[2] * la;
-  };
-  const fx = (FIT_X ??= solve((l) => l[2]));
-  const fy = (FIT_Y ??= solve((l) => l[3]));
-  // nudge by the landmarks' own misfits, the nearer ones counting most
-  let wSum = 0;
-  let dx = 0;
-  let dy = 0;
-  for (const l of LANDMARKS) {
-    const d2 = (l[0] - lat) ** 2 + (l[1] - lon) ** 2;
-    if (d2 < 1e-6) return [l[2], l[3]];
-    const w = 1 / d2;
-    wSum += w;
-    dx += w * (l[2] - fx(l[0], l[1]));
-    dy += w * (l[3] - fy(l[0], l[1]));
-  }
-  return [fx(lat, lon) + dx / wSum, fy(lat, lon) + dy / wSum];
-}
-/** Work the fit out again, after LANDMARKS has changed (scripts/landmarks.html). */
-export const refit = () => void (FIT_X = FIT_Y = undefined);
-let FIT_X: ((lat: number, lon: number) => number) | undefined;
-let FIT_Y: ((lat: number, lon: number) => number) | undefined;
-
-const SEA = 0x9fb4b4;
-const NORTH_LAND = 0xe4dcc4;
-const SOUTH_LAND = 0xe9cfae;
-const WATER = 0x5f8aa6;
-const EDGE = 0x5d5341;
+const SEA = 0x5b8b9d;
+const EDGE = 0x3a2a1c;
 
 export type MarkerState = 'next' | 'open' | 'closed' | 'union' | 'confederate';
 
@@ -241,13 +132,14 @@ const FILL: Record<MarkerState, number> = { next: 0xf0b92c, open: 0xf0b92c, clos
 
 /** Where the map is looking, kept between visits to the campaign screen. Centre in whole-map units. */
 const view = { zoom: 1, cx: MAP_W / 2, cy: MAP_H / 2 };
+/** Which map is shown. It stays when the scene is drawn again. */
+let region: RegionId = 'war';
 /** What the view was last put on by itself: a campaign, and how far it had got. */
 let viewOf = '';
 const MAX_ZOOM = 6;
 const ROUTE = 0x5a2f1c;
 /** The ring round the battle fought last. */
 export const LAST = 0x26211a;
-const DRAWN_KEY = 'war-map-drawn';
 const R = 17; // a marker's size, the same at every zoom
 /** This many battles or more, each this near the next on the screen, share one marker until the map is zoomed in. */
 const CROWD = 4;
@@ -285,63 +177,39 @@ const CAPITALS: { name: string; at: LatLon; side: 'union' | 'confederate'; about
 /**
  * Draw the map, MAP_W by MAP_H, with its top left corner at x, y, and the battles' markers. The wheel zooms, a drag
  * moves the map, and buttons zoom, or show the whole map or one theater. Each of `routes` is a list of battles, by id,
- * joined by a line in that order. With `area`, the map is that of one campaign: it starts zoomed in to where its `ids`
- * were fought, and does so again when `key` changes. Returns everything it made.
+ * joined by a line in that order. With `area`, it is that of one campaign: it starts with the `map` of its own country,
+ * and goes back to it when `key` changes. Returns everything it made.
  */
-export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: MapMarker[], routes: string[][] = [], lens?: Phaser.Cameras.Scene2D.Camera, area?: { key: string; ids: string[] | null }): Phaser.GameObjects.GameObject[] {
+export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: MapMarker[], routes: string[][] = [], lens?: Phaser.Cameras.Scene2D.Camera, area?: { key: string; ids: string[] | null; map: RegionId }): Phaser.GameObjects.GameObject[] {
   /** Where a pointer is on the map, which a phone looks at through a camera of its own. */
   const spotted = (p: Phaser.Input.Pointer): { x: number; y: number } => (lens ? lens.getWorldPoint(p.x, p.y) : p);
   const left = x;
   const top = y;
-  const picture = scene.textures.exists(WAR_MAP_KEY);
+  if (area && area.key !== viewOf) region = area.map;
+  else if (!area) region = 'war';
+  const here = () => REGIONS[region];
+  const degrees = () => here().east - here().west;
   // a place on the whole map, 0 to MAP_W across and 0 to MAP_H down
   const base = ([lat, lon]: LatLon) => {
-    if (picture) {
-      const [px, py] = inPicture(lat, lon);
-      return new Phaser.Math.Vector2((px * MAP_W) / 344, (py * MAP_H) / 192);
-    }
-    return new Phaser.Math.Vector2(((lon - WEST) / (EAST - WEST)) * MAP_W, ((NORTH - lat) / (NORTH - SOUTH)) * MAP_H);
+    const r = here();
+    return new Phaser.Math.Vector2(((lon - r.west) / (r.east - r.west)) * MAP_W, ((r.north - lat) / (r.north - r.south)) * MAP_H);
   };
   const made: Phaser.GameObjects.GameObject[] = [];
-  if (!picture && !scene.textures.exists(DRAWN_KEY)) {
-    const g = scene.add.graphics();
-    drawOutline(g, base);
-    g.generateTexture(DRAWN_KEY, MAP_W, MAP_H);
-    g.destroy();
-  }
-  const key = picture ? WAR_MAP_KEY : DRAWN_KEY;
-  const texture = scene.textures.get(key);
-  texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
-  const texW = texture.getSourceImage().width;
-  const texH = texture.getSourceImage().height;
+  for (const id of [...(Object.keys(REGIONS) as RegionId[]).map(mapKey), COUNTRY_KEY]) if (scene.textures.exists(id)) scene.textures.get(id).setFilter(Phaser.Textures.FilterMode.NEAREST);
 
-  made.push(scene.add.rectangle(left, top, MAP_W, MAP_H, SEA).setOrigin(0)); // the picture's sea is transparent
-  const image = scene.add.image(left, top, key).setOrigin(0);
+  made.push(scene.add.rectangle(left, top, MAP_W, MAP_H, SEA).setOrigin(0));
+  const image = scene.add.image(left, top, mapKey(region)).setOrigin(0);
   made.push(image);
   // the background takes drags
   const pad = scene.add.zone(left, top, MAP_W, MAP_H).setOrigin(0).setInteractive({ draggable: false, cursor: 'grab' });
   made.push(pad);
 
-  // lettering: where it goes on the whole map
-  const labels: { at: Phaser.Math.Vector2; text: Phaser.GameObjects.Text }[] = [];
-  const word = (lat: number, lon: number, spot: [number, number], text: string, size: number, color: string, style = 'bold') => {
-    const at = picture ? new Phaser.Math.Vector2((spot[0] * MAP_W) / 344, (spot[1] * MAP_H) / 192) : base([lat, lon]);
-    const t = scene.add.text(0, 0, text, { ...lettering(size, style), color }).setOrigin(0.5).setAlpha(0.75);
-    labels.push({ at, text: t });
-    made.push(t);
-  };
-  word(39.7, -87.5, [105, 45], 'UNITED STATES', 20, '#3d4a66');
-  word(31.4, -87.0, [158, 150], 'CONFEDERATE STATES', 20, '#7a3324');
-  word(33.5, -74.5, [300, 120], 'ATLANTIC\nOCEAN', 15, '#3f5a66', 'italic');
-  word(29.5, -86.8, [160, 177], 'GULF OF MEXICO', 15, '#3f5a66', 'italic');
-  if (markers.some((m) => m.id === 'glorieta-1862')) word(34.0, -94.6, [36, 119], '◄ New Mexico', 13, '#4a4134', 'italic');
-  if (!picture)
-    for (const c of CITIES) {
-      const at = base(c.at).add(new Phaser.Math.Vector2(c.right ? 6 : -6, 0));
-      const t = scene.add.text(0, 0, c.name, { ...lettering(12, 'italic'), color: '#4a4134' }).setOrigin(c.right ? 0 : 1, 0.5);
-      labels.push({ at, text: t });
-      made.push(t);
-    }
+  // the whole country in the corner, with a red box around what the map shows
+  const small = scene.add.image(left + MAP_W - 6, top + 6, COUNTRY_KEY).setOrigin(1, 0).setScale(2).setDepth(21).setInteractive({ useHandCursor: true });
+  const box = scene.add.graphics().setDepth(22);
+  onTap(small, () => show());
+  made.push(small, box);
+  const corner = { x: left + MAP_W - 6 - small.displayWidth, y: top + 6 + small.displayHeight };
 
   const frame = scene.add.graphics().setDepth(20);
   frame.lineStyle(2, EDGE, 1).strokeRect(left, top, MAP_W, MAP_H);
@@ -353,8 +221,21 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
   tip.add([tipBack, tipText]);
   made.push(tip);
 
-  const homes = markers.map((m) => base(BATTLE_PLACES[m.id] ?? [SOUTH, WEST]));
+  let homes: Phaser.Math.Vector2[] = [];
+  /** Those beyond the edge of the map, with where they are and which way. Their markers stay at the edge. */
+  let beyond: Record<number, { name: string; dx: number; dy: number }> = {};
+  const place = () => {
+    beyond = {};
+    homes = markers.map((m, i) => {
+      const p = base(BATTLE_PLACES[m.id]);
+      const q = new Phaser.Math.Vector2(Phaser.Math.Clamp(p.x, R + 4, MAP_W - R - 4), Phaser.Math.Clamp(p.y, R + 4, MAP_H - R - 4));
+      if (p.x < 0 || p.x > MAP_W || p.y < 0 || p.y > MAP_H) beyond[i] = { name: BEYOND[m.id] ?? '', dx: p.x < 0 ? -1 : p.x > MAP_W ? 1 : 0, dy: p.y < 0 ? -1 : p.y > MAP_H ? 1 : 0 };
+      else return p;
+      return q;
+    });
+  };
   let layer: Phaser.GameObjects.GameObject[] = [];
+  const tall = lens ? 42 : 30; // the buttons
   /** On a touch screen, the battle whose name the last tap showed: another tap on it chooses it. */
   let named = '';
 
@@ -404,19 +285,29 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     view.cy = Phaser.Math.Clamp(view.cy, vh / 2, MAP_H - vh / 2);
     const ox = view.cx - vw / 2;
     const oy = view.cy - vh / 2;
+    const { width: texW, height: texH } = scene.textures.get(mapKey(region)).getSourceImage();
     image
+      .setTexture(mapKey(region))
       .setScale((z * MAP_W) / texW, (z * MAP_H) / texH)
       .setCrop((ox * texW) / MAP_W, (oy * texH) / MAP_H, texW / z, texH / z)
       .setPosition(left - ox * z, top - oy * z);
     const onScreen = (p: Phaser.Math.Vector2) => new Phaser.Math.Vector2(left + (p.x - ox) * z, top + (p.y - oy) * z);
     const inside = (p: Phaser.Math.Vector2, margin: number) => p.x >= left + margin && p.x <= left + MAP_W - margin && p.y >= top + margin && p.y <= top + MAP_H - margin;
-    for (const l of labels) {
-      const p = onScreen(l.at);
-      l.text.setPosition(p.x, p.y).setVisible(inside(p, 4));
+    small.setVisible(region !== 'war' || z > 1);
+    box.clear().setVisible(small.visible);
+    if (small.visible) {
+      const r = here();
+      const lon = (v: number) => r.west + (v / MAP_W) * (r.east - r.west);
+      const lat = (v: number) => r.north - (v / MAP_H) * (r.north - r.south);
+      const bx = (v: number) => corner.x + ((v - COUNTRY.west) / (COUNTRY.east - COUNTRY.west)) * small.displayWidth;
+      const by = (v: number) => top + 6 + ((COUNTRY.north - v) / (COUNTRY.north - COUNTRY.south)) * small.displayHeight;
+      const [x0, y0, x1, y1] = [bx(lon(ox)), by(lat(oy)), bx(lon(ox + vw)), by(lat(oy + vh))].map(Math.round);
+      box.fillStyle(0xc0281c, 0.22).fillRect(x0, y0, x1 - x0, y1 - y0).lineStyle(2, 0xc0281c, 1).strokeRect(x0, y0, x1 - x0, y1 - y0);
     }
+    const covered = (p: Phaser.Math.Vector2, m = 0) => small.visible && p.x > corner.x - m && p.y < corner.y + m;
 
     // the capitals stay where they are, with the name beside them; the battles make room for both
-    const capitals = CAPITALS.map((c) => ({ ...c, p: onScreen(base(c.at)) })).filter((c) => inside(c.p, 10));
+    const capitals = CAPITALS.map((c) => ({ ...c, p: onScreen(base(c.at)) })).filter((c) => inside(c.p, 10) && !covered(c.p, 10));
     const kept: { p: Phaser.Math.Vector2; r: number }[] = [];
     const names = capitals.map((c) => {
       const t = scene.add.text(0, c.p.y, c.name, { ...lettering(13, 'bold'), color: c.side === 'union' ? '#1f3f7d' : '#8e2323' }).setStroke('#f6eed6', 4);
@@ -459,7 +350,53 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         spots[i].lerp(anchors[i], 0.02); // stay near home
         spots[i].x = Phaser.Math.Clamp(spots[i].x, left + R + 2, left + MAP_W - R - 2);
         spots[i].y = Phaser.Math.Clamp(spots[i].y, top + R + 2, top + MAP_H - R - 2);
+        if (covered(spots[i], R + 2)) {
+          // out from under the small map, the shorter way
+          if (spots[i].x - corner.x < corner.y - spots[i].y) spots[i].x = corner.x - R - 2;
+          else spots[i].y = corner.y + R + 2;
+        }
       }
+    }
+    // names of states, waters and towns, wherever no battle is in the way
+    const taken: { x0: number; y0: number; x1: number; y1: number }[] = [
+      ...spots.map((p) => ({ x0: p.x - R, y0: p.y - R, x1: p.x + R, y1: p.y + R })),
+      ...names.map((n) => n.getBounds()).map((b) => ({ x0: b.left - 12, y0: b.top, x1: b.right + 12, y1: b.bottom })),
+      { x0: left, y0: top, x1: left + (area?.ids ? 190 : 224), y1: top + 14 + tall },
+      { x0: left + MAP_W - (lens ? 70 : 60), y0: top + MAP_H - 2 * tall - 20, x1: left + MAP_W, y1: top + MAP_H },
+    ];
+    const write = (t: Phaser.GameObjects.Text): boolean => {
+      const b = t.getBounds();
+      const free = b.left > left + 3 && b.right < left + MAP_W - 3 && b.top > top + 3 && b.bottom < top + MAP_H - 3 && !covered(new Phaser.Math.Vector2(b.right, b.top), 4) && !taken.some((k) => b.left < k.x1 && b.right > k.x0 && b.top < k.y1 && b.bottom > k.y0);
+      if (!free) {
+        t.destroy();
+        return false;
+      }
+      taken.push({ x0: b.left - 2, y0: b.top, x1: b.right + 2, y1: b.bottom });
+      layer.push(t);
+      return true;
+    };
+    for (const k of Object.keys(beyond).map(Number)) {
+      const i = sets.findIndex((set) => set.includes(k));
+      const { name, dx, dy } = beyond[k];
+      if (i < 0 || !name) continue;
+      const p = spots[i];
+      const t = scene.add.text(p.x, p.y, `${dx < 0 ? '◄ ' : ''}${dy > 0 ? '▼ ' : dy < 0 ? '▲ ' : ''}${name}${dx > 0 ? ' ►' : ''}`, { ...lettering(14, 'bold'), color: INK }).setStroke('#f6eed6', 4);
+      const onLeft = dx > 0 || (!dx && p.x + R + 12 + t.width > left + MAP_W);
+      t.setOrigin(onLeft ? 1 : 0, 0.5).setX(p.x + (onLeft ? -1 : 1) * (R + 6));
+      write(t);
+    }
+    for (const [name, lat, lon, wide] of TOWNS) {
+      if (wide && degrees() / z > wide) continue;
+      const p = onScreen(base([lat, lon]));
+      if (!inside(p, 4)) continue;
+      const t = scene.add.text(p.x + 6, p.y, name, { ...lettering(12, 'bold'), color: '#33291d' }).setOrigin(0, 0.5).setStroke('#e9dfbd', 3);
+      if (!write(t)) continue;
+      layer.push(scene.add.rectangle(p.x, p.y, 6, 6, 0xf6eed6).setStrokeStyle(2, 0x33291d));
+    }
+    for (const [name, lat, lon, from, to, water] of LANDS) {
+      if (degrees() < from || degrees() >= to) continue;
+      const p = onScreen(base([lat, lon]));
+      write(scene.add.text(p.x, p.y, name, { ...lettering(degrees() > 20 ? 18 : 15, water ? 'italic' : 'bold'), color: water ? '#dcebec' : '#4a2f1d' }).setOrigin(0.5).setAlpha(0.85).setLetterSpacing(3).setStroke(water ? '#3f6f82' : '#d9cc9a', 4));
     }
     const lines = scene.add.graphics();
     layer.push(lines);
@@ -582,21 +519,23 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     view.cy = oy - (sy - top) / nz + MAP_H / nz / 2;
     render();
   };
-  /** Show a part of the map: the battles of a theater, or all of it. */
+  /** Turn to another map, or back to all of this one. */
+  const turnTo = (id: RegionId) => {
+    region = id;
+    Object.assign(view, { zoom: 1, cx: MAP_W / 2, cy: MAP_H / 2 });
+    place();
+  };
+  /** The whole war, or the battles of one theater. */
   const show = (theater?: Theater) => {
+    turnTo('war');
     const which = markers.map((_, i) => i).filter((i) => markers[i].theater === theater);
-    Object.assign(view, theater && which.length ? fit(which, 80, 50, theater === 'East' ? CAPITALS.map((c) => base(c.at)) : []) : { zoom: 1, cx: MAP_W / 2, cy: MAP_H / 2 });
+    if (theater && which.length) Object.assign(view, fit(which, 80, 50, theater === 'East' ? CAPITALS.map((c) => base(c.at)) : []));
     view.zoom = Math.min(view.zoom, 4); // a single battle needs some country around it
     render();
   };
-
-  /** The country of the campaign: where all of it is fought, but for a battle far away from the rest, unless it is the next. */
+  /** The map of the campaign's own country. */
   const showArea = () => {
-    if (!area?.ids) return show();
-    const at = area.ids.filter((id) => id !== 'fort-sumter-1861' && BATTLE_PLACES[id]).map((id) => base(BATTLE_PLACES[id]));
-    markers.forEach((m, i) => (m.state === 'next' || m.state === 'open') && at.push(homes[i]));
-    Object.assign(view, fit([], 90, 60, at));
-    view.zoom = Math.min(view.zoom, 3.5); // some country around it, and the picture is coarse
+    turnTo(area?.map ?? 'war');
     render();
   };
 
@@ -651,14 +590,13 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
   };
   pad.once(Phaser.GameObjects.Events.DESTROY, done);
 
-  // buttons: zoom in the top right corner, over the sea; views in the top left, over the plains
-  const tall = lens ? 42 : 30;
+  // buttons: zoom in the bottom right corner, views in the top left
   const button = (bx: number, by: number, w: number, label: string, act: () => void) => {
     const b = makeButton(scene, bx, by, w, tall, label, act, { fontSize: label.length > 2 ? 14 : 20 }).setDepth(30);
     made.push(b);
   };
-  button(left + MAP_W - (lens ? 66 : 56), top + 8, lens ? 58 : 48, '+', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1.5));
-  button(left + MAP_W - (lens ? 66 : 56), top + 14 + tall, lens ? 58 : 48, '−', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1 / 1.5));
+  button(left + MAP_W - (lens ? 66 : 56), top + MAP_H - 2 * tall - 14, lens ? 58 : 48, '+', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1.5));
+  button(left + MAP_W - (lens ? 66 : 56), top + MAP_H - tall - 8, lens ? 58 : 48, '−', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1 / 1.5));
   button(left + 8, top + 8, 66, 'All', () => show());
   if (area?.ids) button(left + 80, top + 8, 104, 'Campaign', showArea);
   else {
@@ -669,50 +607,9 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
   if (area && area.key !== viewOf) {
     viewOf = area.key;
     showArea();
-  } else render();
+  } else {
+    place();
+    render();
+  }
   return made;
 }
-
-/** The map the game draws itself, when the picture is missing. */
-function drawOutline(g: Phaser.GameObjects.Graphics, at: (p: LatLon) => Phaser.Math.Vector2) {
-  g.fillStyle(SEA, 1).fillRect(0, 0, MAP_W, MAP_H);
-  // land: the whole country north of the coast, then the Confederacy over it
-  const land = [at([NORTH, WEST]), at([NORTH, EAST]), ...COAST.map(at), at([SOUTH, WEST])];
-  g.fillStyle(NORTH_LAND, 1).fillPoints(land, true);
-  const south = [...BORDER.map(at), ...COAST.slice(POTOMAC_MOUTH).reverse().map(at)];
-  g.fillStyle(SOUTH_LAND, 1).fillPoints(south, true);
-  g.lineStyle(2, EDGE, 0.9).strokePoints(COAST.slice(0, COAST.length).map(at), false);
-  // the border, dashed
-  const border = BORDER.map(at);
-  g.lineStyle(2, 0x8b3a2a, 0.75);
-  for (let i = 1; i < border.length; i++) {
-    const a = border[i - 1];
-    const b = border[i];
-    const steps = Math.max(1, Math.round(Phaser.Math.Distance.BetweenPoints(a, b) / 6));
-    for (let s = 0; s < steps; s += 2) {
-      const p = a.clone().lerp(b, s / steps);
-      const q = a.clone().lerp(b, Math.min(1, (s + 1) / steps));
-      g.lineBetween(p.x, p.y, q.x, q.y);
-    }
-  }
-  for (const river of RIVERS) g.lineStyle(2, WATER, 0.9).strokePoints(river.map(at), false);
-  // mountains
-  const ridge = RIDGE.map(at);
-  g.lineStyle(1.5, 0x7a6a4c, 0.8);
-  for (let i = 1; i < ridge.length; i++) {
-    const a = ridge[i - 1];
-    const b = ridge[i];
-    const steps = Math.max(1, Math.round(Phaser.Math.Distance.BetweenPoints(a, b) / 12));
-    for (let s = 0; s < steps; s++) {
-      const p = a.clone().lerp(b, (s + 0.5) / steps);
-      g.lineBetween(p.x - 4, p.y + 3, p.x, p.y - 3);
-      g.lineBetween(p.x, p.y - 3, p.x + 4, p.y + 3);
-    }
-  }
-  for (const c of CITIES) {
-    const p = at(c.at);
-    g.fillStyle(INK_HEX, 1).fillRect(p.x - 2, p.y - 2, 4, 4);
-  }
-}
-
-const INK_HEX = 0x26211a;

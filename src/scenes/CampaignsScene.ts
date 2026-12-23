@@ -12,7 +12,7 @@ import { getAdvanced, getAnnihilation, watchRules } from '../ui/settings';
 import { GAME_H, GAME_W, INK, INK_NUM, lettering, SIDE_COLORS } from '../ui/theme';
 import { drawTimeline } from '../ui/timeline';
 import { onTap } from '../ui/touch';
-import { drawWarMap, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, MARKERS_URL, WAR_MAP_KEY, WAR_MAP_URL, type MapMarker, type MarkerState } from '../ui/warMap';
+import { drawWarMap, loadMaps, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, MARKERS_URL, type MapMarker, type MarkerState } from '../ui/warMap';
 import { makeButton, panel } from '../ui/widgets';
 
 const GREY = '#6b5d42';
@@ -55,7 +55,7 @@ export class CampaignsScene extends Phaser.Scene {
   }
 
   preload() {
-    if (!this.textures.exists(WAR_MAP_KEY)) this.load.image(WAR_MAP_KEY, WAR_MAP_URL); // drawn instead if it fails
+    loadMaps(this);
     if (!this.textures.exists(MARKERS_KEY)) this.load.spritesheet(MARKERS_KEY, MARKERS_URL, { frameWidth: MARKER_FRAME, frameHeight: MARKER_FRAME });
   }
 
@@ -180,7 +180,7 @@ export class CampaignsScene extends Phaser.Scene {
       return [{ id: b.id, label: `${b.title}, ${b.date}\n${says}`, state, theater: theaterOf(b), last: !!winner && c!.order.at(-1) === b.id }];
     });
     const routes = c ? (['East', 'West'] as const).map((t) => c.order.filter((id) => theaterOf(mine.find((b) => b.id === id)!) === t)) : [];
-    drawWarMap(this, x, y, markers, routes, this.lens ?? undefined, { key: `${this.picked}:${c?.order.length ?? '-'}:list`, ids: planOf(this.picked).battles });
+    drawWarMap(this, x, y, markers, routes, this.lens ?? undefined, { key: `${this.picked}:${c?.order.length ?? '-'}:list`, ids: planOf(this.picked).battles, map: planOf(this.picked).map });
   }
 
   /** When it was, how many battles, and how it stands. */
