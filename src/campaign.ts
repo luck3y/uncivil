@@ -145,8 +145,11 @@ export function lockedBy(plan: string): string | null {
   return after && !all[plan] && !done.includes(after) ? after : null;
 }
 
-/** The next campaign in the story that has not been finished, among those that are open. */
-export const nextPlan = (): string | null => PLANS.find((p) => !p.aside && !done.includes(p.id) && !lockedBy(p.id))?.id ?? null;
+/** The side whose campaigns a campaign belongs with. The whole war goes with the side led in it. */
+export const planSide = (c: Campaign | null): Side => (c && (planOf(c.plan).side ?? c.side)) || 'union';
+
+/** The next campaign in a side's story that has not been finished, among those that are open. */
+export const nextPlan = (side: Side): string | null => PLANS.find((p) => p.side === side && !p.aside && !done.includes(p.id) && !lockedBy(p.id))?.id ?? null;
 
 /** The battles of a campaign, by date. */
 export const battlesOf = (c: Campaign): Scenario[] => battlesIn(c.plan);

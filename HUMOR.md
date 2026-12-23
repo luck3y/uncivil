@@ -47,6 +47,30 @@ Notes on the game's comic voice, for anyone writing lines, headlines or stories 
   ("Give the other side back the ammunition we borrowed for the crab. Fire it at them; they will know it
   is theirs.").
 
+## Jokes from the workshop
+
+Made while building the game, and not in it (yet). What they share: a real fact, told completely straight,
+until it runs into something absurd.
+
+- **The very model of a brevet major general.** Chamberlain was a brigadier general by full rank, and a major
+  general only by brevet, an honorary rank. So the famous song nearly fits him, and correcting it ruins the
+  meter: "the chorus would need a footnote". *How it works:* pedantry as the punchline. The more exact the
+  history gets, the worse the song does.
+- **McClellan's arithmetic.** He really did believe himself outnumbered when he had far more men. So he can hear any
+  number, about anything, and ask for reinforcements: "McClellan heard 'one to five' and has already wired
+  Washington for another fifty thousand men." *How it works:* one true flaw, applied where it doesn't belong.
+  He never learns, and nobody has to explain him.
+- **Khan pushed ahead of McClellan, and look where he is now.** Khan was once in the Gallery, in a Union uniform, and
+  was cut. "On the official record, McClellan had Khan outnumbered the whole time and still asked for
+  reinforcements." *How it works:* something that happened to the game is reported as military history.
+- **Conan's odds.** "I outnumber you one to... five?" Conan would only have asked which five. *How it works:* two
+  characters get the same number and draw opposite conclusions, each true to himself.
+- **The crab is not waiting, he is looming.** *How it works:* he corrects one word, to keep his dignity, and
+  loses a little more of it.
+
+And how a run of them works: take up the last joke and add one thing to it, bring back somebody from three jokes
+ago, and stop while it is still going well.
+
 ## Rules of thumb
 
 - **The joke must make sense on its own logic.** An early draft said "return the borrowed ammunition, then

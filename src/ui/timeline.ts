@@ -3,7 +3,8 @@
 
 import * as Phaser from 'phaser';
 import { battlesOf, campaignOf, lockedBy, nextBattle } from '../campaign';
-import { battlesIn, PLANS, whenFought, type Plan } from '../scenario/campaigns';
+import { battlesIn, plansFor, whenFought, type Plan } from '../scenario/campaigns';
+import type { Side } from '../engine/types';
 import { sfx } from '../audio/sfx';
 import { INK, INK_NUM, lettering } from './theme';
 import { onTap } from './touch';
@@ -20,10 +21,11 @@ function mark(plan: Plan): string {
   return nextBattle(c) ? `${mine.filter((b) => c.results[b.id]).length}/${mine.length}` : '★';
 }
 
-/** Draw the timeline in a box at x, y. The bar of `picked` is gold; a click on one picks it. `k` is how large the lettering is. */
-export function drawTimeline(scene: Phaser.Scene, x: number, y: number, w: number, h: number, picked: string, pick: (id: string) => void, k = 1): Phaser.GameObjects.Container {
+/** Draw the timeline of a side's campaigns in a box at x, y. The bar of `picked` is gold; a click on one picks it. `k` is how large the lettering is. */
+export function drawTimeline(scene: Phaser.Scene, x: number, y: number, w: number, h: number, side: Side, picked: string, pick: (id: string) => void, k = 1): Phaser.GameObjects.Container {
   const box = scene.add.container(0, 0);
-  const rows = [...new Set(PLANS.map((p) => p.army))];
+  const plans = plansFor(side);
+  const rows = [...new Set(plans.map((p) => p.army))];
   const head = 26 * k;
   const foot = 30 * k;
   const names = 156 * k;
@@ -48,7 +50,7 @@ export function drawTimeline(scene: Phaser.Scene, x: number, y: number, w: numbe
     const cy = y + head + (i + 0.5) * rowH;
     const t = text(x + 6, cy, army, 15, INK, 'bold').setOrigin(0, 0.5);
     t.setScale(Math.min(1, (names - 12) / t.width));
-    for (const plan of PLANS.filter((p) => p.army === army)) {
+    for (const plan of plans.filter((p) => p.army === army)) {
       const all = battlesIn(plan.id);
       const when = (b: (typeof all)[number]) => left + whenFought(b) * month;
       const x0 = when(all[0]) - 3;

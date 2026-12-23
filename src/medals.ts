@@ -145,9 +145,9 @@ for (const c of campaigns()) awardCampaign(c);
 
 export const honorFor = (side: Side): Honor | null => honors[side] ?? null;
 
-/** Points for the campaign medal: from the whole war won or, for the armies' campaigns, from all of them won. Null if not yet. */
+/** Points for the campaign medal: from the whole war won or, for the campaigns of a side's armies, from all of them won. Null if not yet. */
 function medalPoints(c: Campaign, side: Side): Honor | null {
-  const needed = c.plan === WAR ? [c] : PLANS.filter((p) => p.id !== WAR).map((p) => campaignOf(p.id));
+  const needed = c.plan === WAR ? [c] : PLANS.filter((p) => p.side === side).map((p) => campaignOf(p.id));
   const sum: Honor = { union: 0, confederate: 0 };
   for (const one of needed) {
     if (!one || one.side !== side || nextBattle(one)) return null;
@@ -160,7 +160,7 @@ function medalPoints(c: Campaign, side: Side): Honor | null {
 }
 
 /**
- * The campaign medal, for the whole war won or every army's campaign won. Kept if it is the first from that side or
+ * The campaign medal, for the whole war won or the campaigns of all the side's armies won. Kept if it is the first from that side or
  * won by more points. Returns the side when the medal is new, otherwise null.
  */
 export function awardCampaign(c: Campaign): Side | null {

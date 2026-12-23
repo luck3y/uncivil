@@ -131,7 +131,7 @@ export class AchievementsScene extends Phaser.Scene {
     layer.add([shade, this.add.zone(x, y, w, h).setOrigin(0).setInteractive(), panel(this, x, y, w, h)]);
     layer.add(makeMedalBox(this, x + 150, y + 150, 4));
     layer.add(this.add.text(x + 150, y + 290, 'Campaign medals', { ...lettering(24, 'bold'), color: INK }).setOrigin(0.5));
-    layer.add(this.add.text(x + 150, y + 320, 'Win the whole war, or the campaign of every army, to earn the medal of your side.', { ...lettering(16), color: FAINT, align: 'center' }).setOrigin(0.5, 0).setWordWrapWidth(240));
+    layer.add(this.add.text(x + 150, y + 320, "Win the whole war, or every campaign of your side's armies, to earn its medal.", { ...lettering(16), color: FAINT, align: 'center' }).setOrigin(0.5, 0).setWordWrapWidth(240));
     (['union', 'confederate'] as Side[]).forEach((side, k) => {
       const cx = x + 450 + k * 330;
       const honor = honorFor(side);
@@ -139,7 +139,7 @@ export class AchievementsScene extends Phaser.Scene {
       layer.add(makeCampaignMedal(this, side, !!honor, cx, y + 160, 3));
       layer.add(plaque(this, cx, y + 300, `${name} campaign`, side === 'union' ? 'blue' : 'red', { size: 17, centred: true }));
       const them = side === 'union' ? 'confederate' : 'union';
-      const says = honor ? `Won with ${honor[side]} points to ${honor[them]}.` : `Not won yet. Lead the ${name} side through the whole war${side === 'union' ? ', or through the campaign of every army,' : ''} and finish ahead on points.`;
+      const says = honor ? `Won with ${honor[side]} points to ${honor[them]}.` : `Not won yet. Lead the ${name} side through the whole war, or through every campaign of its armies, and finish ahead on points.`;
       layer.add(this.add.text(cx, y + 330, says, { ...lettering(17), color: honor ? INK : FAINT, align: 'center' }).setOrigin(0.5, 0).setWordWrapWidth(290));
     });
     layer.add(makeButton(this, x + w / 2 - 70, y + h - 70, 140, 48, 'Close', () => this.closeDetail()));

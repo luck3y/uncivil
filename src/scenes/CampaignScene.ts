@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getAdvanced, watchRules } from '../ui/settings';
-import { battlesOf, calendarNote, campaignEdge, campaignRule, careersIn, endCampaign, getCampaign, lastFought, lockedBy, nextPlan, readiness, LOSS_POINTS, nextBattle, openBattles, pointsFor, theaterOf, standing, veteransIn, victories, WIN_POINTS, type Campaign } from '../campaign';
+import { battlesOf, calendarNote, campaignEdge, campaignRule, careersIn, endCampaign, getCampaign, lastFought, lockedBy, nextPlan, planSide, readiness, LOSS_POINTS, nextBattle, openBattles, pointsFor, theaterOf, standing, veteransIn, victories, WIN_POINTS, type Campaign } from '../campaign';
 import { lineageName } from '../engine/veterans';
 import { changesGame } from '../engine/rules';
 import type { Scenario, Side, WinReason } from '../engine/types';
@@ -186,7 +186,7 @@ export class CampaignScene extends Phaser.Scene {
     const campaign = getCampaign()!;
     const plan = planOf(campaign.plan);
     const { winner } = standing(campaign);
-    const after = nextPlan();
+    const after = nextPlan(planSide(campaign));
     const more = plan.surrender ? '' : after && after !== plan.id ? ` The story goes on with ${planOf(after).name}.` : '';
     const w = SCENE_W * k;
     const x = (GAME_W - w) / 2;
@@ -231,7 +231,7 @@ export class CampaignScene extends Phaser.Scene {
       panel(this, x, y, w, h),
       plaque(this, GAME_W / 2, y, 'Campaign medal', side === 'union' ? 'blue' : 'red', { centred: true }),
       medal,
-      this.text(GAME_W / 2, y + 340, `You led the ${SIDE_COLORS[side].name} side to victory in ${getCampaign()?.plan === 'war' ? 'the war' : 'every campaign'}.`, 21, INK, 'bold').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 60),
+      this.text(GAME_W / 2, y + 340, `You led the ${SIDE_COLORS[side].name} side to victory in ${getCampaign()?.plan === 'war' ? 'the war' : 'every campaign of its armies'}.`, 21, INK, 'bold').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 60),
       this.text(GAME_W / 2, y + 400, 'It is kept in the medal box in Achievements.', 16, '#6b5d42').setOrigin(0.5, 0),
       makeButton(this, GAME_W / 2 - 113, y + h - 74, 226, 50, 'See the results', close, { look: 'gold', fontSize: 19 }),
     ]);
@@ -552,7 +552,7 @@ export class CampaignScene extends Phaser.Scene {
     if (!soFar && planOf(c.plan).surrender) notes.push('However these battles went, the real war ended with the Union restored and slavery abolished.');
     this.text(GAME_W / 2, y + 18, notes.join(' '), 14, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
     if (this.phone || soFar) return; // they are in its top bar
-    const after = nextPlan();
+    const after = nextPlan(planSide(c));
     if (after && after !== c.plan && !lockedBy(after)) makeButton(this, GAME_W / 2 - 230, GAME_H - 64, 360, 46, `Next: ${planOf(after).name}`, () => this.scene.start('campaigns', { plan: after }), { fontSize: 18, look: 'gold' });
     makeButton(this, GAME_W - 270, GAME_H - 64, 240, 46, 'How the real one ended', () => this.showEnding(), { fontSize: 17 });
     this.startOverButton(GAME_W - 468);

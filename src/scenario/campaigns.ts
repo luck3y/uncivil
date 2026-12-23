@@ -1,8 +1,8 @@
 // The campaigns. Each follows one army for a few battles, then the story goes to another army, and a later campaign
 // takes the first one up again. They are listed in the order in which the story tells them. The whole war is the last.
-// For now the armies' campaigns are the Union's; the Confederate armies are to get their own (TODO.md).
+// Each army's campaign belongs to its side: the Union's are listed first, then the Confederacy's (more are planned, see TODO.md).
 
-import type { Scenario } from '../engine/types';
+import type { Scenario, Side } from '../engine/types';
 import { BATTLES } from './index';
 
 export interface Plan {
@@ -11,6 +11,8 @@ export interface Plan {
   /** Its row on the timeline, shared by the campaigns of one army, and its number among them. */
   army: string;
   numeral: string;
+  /** Whose army it is, the only side that can be led. Null for the whole war, where it can be either. */
+  side: Side | null;
   /** Battle ids. Null for all of them. */
   battles: string[] | null;
   /** The campaign that has to be finished before this one opens. */
@@ -35,6 +37,7 @@ export const PLANS: Plan[] = [
     name: 'Army of the Potomac I',
     army: 'Potomac',
     numeral: 'I',
+    side: 'union',
     battles: ['fort-sumter-1861', 'bull-run-1861', 'seven-pines-1862', 'gaines-mill-1862', 'malvern-hill-1862', 'second-bull-run-1862', 'chantilly-1862'],
     about: 'It begins at Fort Sumter, and is to be over in ninety days. The army goes on to Richmond, gets close enough to hear the church bells, and comes back.',
     ending: 'In the real war the army was back in Washington, about where it had started a year before. Lee was on his way into Maryland. In the West, meanwhile, a general called Grant had done rather better.',
@@ -44,6 +47,7 @@ export const PLANS: Plan[] = [
     name: 'Army of the Tennessee I',
     army: 'Tennessee',
     numeral: 'I',
+    side: 'union',
     battles: ['fort-henry-1862', 'fort-donelson-1862', 'island-10-1862', 'shiloh-1862', 'plum-point-1862', 'memphis-1862'],
     about: 'In the West the roads are rivers. Ulysses Grant, whom hardly anybody has heard of, goes up the Tennessee, while the gunboats fight their way down the Mississippi.',
     ending: 'In the real war most of Tennessee was in Union hands by the summer of 1862, and the Mississippi was open as far as Memphis. One fortress still held the river: Vicksburg.',
@@ -53,6 +57,7 @@ export const PLANS: Plan[] = [
     name: 'Army of the Potomac II',
     army: 'Potomac',
     numeral: 'II',
+    side: 'union',
     battles: ['antietam-1862', 'fredericksburg-1862', 'chancellorsville-1863', 'brandy-station-1863', 'gettysburg-1863'],
     after: 'potomac-1',
     about: 'Lee comes north, twice. In between, the army goes south, twice. It gets through four commanders in ten months, and the last of them has three days to learn the job before Gettysburg.',
@@ -63,6 +68,7 @@ export const PLANS: Plan[] = [
     name: 'Army of the Tennessee II',
     army: 'Tennessee',
     numeral: 'II',
+    side: 'union',
     battles: ['iuka-1862', 'corinth-1862', 'champion-hill-1863', 'vicksburg-1863', 'port-hudson-1863'],
     after: 'tennessee-1',
     about: 'Two railroad towns in Mississippi have to be held before anybody can think of Vicksburg. Then Grant thinks of nothing else.',
@@ -73,6 +79,7 @@ export const PLANS: Plan[] = [
     name: 'Army of the Cumberland',
     army: 'Cumberland',
     numeral: '',
+    side: 'union',
     battles: ['perryville-1862', 'stones-river-1862', 'chickamauga-1863', 'chattanooga-1863', 'fort-sanders-1863'],
     about: 'The army in the middle fights its way from Kentucky to the gate of Georgia. At Chickamauga it nearly loses everything, but George Thomas will not leave his hill.',
     ending: 'In the real war the men climbed Missionary Ridge without waiting to be asked, and Chattanooga was safe. Behind it lay the railroad to Atlanta, and Grant was called east to command all the armies.',
@@ -82,6 +89,7 @@ export const PLANS: Plan[] = [
     name: 'Sherman and Thomas',
     army: 'Sherman and Thomas',
     numeral: '',
+    side: 'union',
     battles: ['resaca-1864', 'kennesaw-1864', 'atlanta-1864', 'jonesborough-1864', 'franklin-1864', 'nashville-1864', 'bentonville-1865'],
     after: 'cumberland',
     about: 'The armies of the West are one now, under William Sherman, and Atlanta is the prize. Then he goes one way, to the sea, and George Thomas goes the other, to deal with the army left behind.',
@@ -92,6 +100,7 @@ export const PLANS: Plan[] = [
     name: 'Army of the Potomac III',
     army: 'Potomac',
     numeral: 'III',
+    side: 'union',
     battles: ['wilderness-1864', 'spotsylvania-1864', 'cold-harbor-1864', 'petersburg-1864', 'crater-1864', 'five-forks-1865', 'sailors-creek-1865', 'appomattox-1865'],
     after: 'potomac-2',
     about: 'Grant has come east, and faces Lee at last. Every general before him went home after a battle like the Wilderness. He goes on, for eleven months, to a crossroads called Appomattox Court House.',
@@ -103,6 +112,7 @@ export const PLANS: Plan[] = [
     name: 'Shenandoah Valley',
     army: 'Shenandoah Valley',
     numeral: '',
+    side: 'union',
     battles: ['winchester-1862', 'new-market-1864', 'monocacy-1864', 'third-winchester-1864', 'cedar-creek-1864'],
     aside: true,
     about: 'The Valley feeds the Confederacy, and points at Washington. Union generals go into it one after another, and come out again quickly, until Philip Sheridan stays.',
@@ -113,6 +123,7 @@ export const PLANS: Plan[] = [
     name: 'The navy and the coast',
     army: 'Navy and coast',
     numeral: '',
+    side: 'union',
     battles: ['hampton-roads-1862', 'new-orleans-1862', 'galveston-1863', 'fort-wagner-1863', 'olustee-1864', 'mobile-bay-1864', 'fort-fisher-1865'],
     aside: true,
     about: 'Ironclads, forts, and one harbor after another. The blockade is closing around the South, from Virginia to Texas.',
@@ -123,16 +134,51 @@ export const PLANS: Plan[] = [
     name: 'The Far West',
     army: 'Far West',
     numeral: '',
+    side: 'union',
     battles: ['wilsons-creek-1861', 'pea-ridge-1862', 'glorieta-1862', 'prairie-grove-1862', 'westport-1864'],
     aside: true,
     about: 'Missouri, Arkansas and New Mexico, a long way from Richmond and from everything else. The armies are small, and so is the help they get.',
     ending: 'In the real war Missouri and New Mexico stayed in the Union, though the fighting in Missouri went on, farm by farm, until the end.',
   },
   {
+    id: 'virginia-1',
+    name: 'Army of Northern Virginia I',
+    army: 'Northern Virginia',
+    numeral: 'I',
+    side: 'confederate',
+    battles: ['bull-run-1861', 'seven-pines-1862', 'gaines-mill-1862', 'malvern-hill-1862', 'second-bull-run-1862', 'chantilly-1862'],
+    about: 'The army that guards Richmond begins without its famous name or its famous general. Then Joseph Johnston is wounded at Seven Pines, and the man sent to replace him is Robert E. Lee.',
+    ending: 'In the real war Lee had moved the fighting in three months from the edge of Richmond to the edge of Washington. It cost him men he could not replace. A few days later he crossed the Potomac into Maryland.',
+  },
+  {
+    id: 'virginia-2',
+    name: 'Army of Northern Virginia II',
+    army: 'Northern Virginia',
+    numeral: 'II',
+    side: 'confederate',
+    battles: ['antietam-1862', 'fredericksburg-1862', 'chancellorsville-1863', 'brandy-station-1863', 'gettysburg-1863'],
+    after: 'virginia-1',
+    about: 'Lee goes north, twice, looking for the one victory that would end the war. Between the two he wins his most famous battle, at Chancellorsville, and loses Stonewall Jackson there.',
+    ending: 'In the real war a wagon train of wounded men, miles long, went back to Virginia after Gettysburg. Lee offered to resign, and Jefferson Davis would not hear of it. The army never went north in full strength again.',
+  },
+  {
+    id: 'virginia-3',
+    name: 'Army of Northern Virginia III',
+    army: 'Northern Virginia',
+    numeral: 'III',
+    side: 'confederate',
+    battles: ['wilderness-1864', 'spotsylvania-1864', 'cold-harbor-1864', 'petersburg-1864', 'crater-1864', 'five-forks-1865', 'sailors-creek-1865', 'appomattox-1865'],
+    after: 'virginia-2',
+    about: 'Grant has twice the men, and does not go home when he is beaten. Lee can only make every mile cost too much, with fewer men and less bread each month, until the road runs out.',
+    ending: SURRENDER,
+    surrender: true,
+  },
+  {
     id: WAR,
     name: 'The whole war',
     army: 'The whole war',
     numeral: '',
+    side: null,
     battles: null,
     aside: true,
     about: 'Every battle in the game in one long campaign, from Fort Sumter to Appomattox. Lead either side, or watch the computer play both.',
@@ -142,6 +188,9 @@ export const PLANS: Plan[] = [
 ];
 
 export const planOf = (id: string): Plan => PLANS.find((p) => p.id === id) ?? PLANS[PLANS.length - 1];
+
+/** The campaigns that a side can lead: its armies', and the whole war. */
+export const plansFor = (side: Side): Plan[] => PLANS.filter((p) => !p.side || p.side === side);
 
 /** The battles of a campaign by date, without any that are not in the game yet. */
 export const battlesIn = (id: string): Scenario[] => {
