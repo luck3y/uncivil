@@ -333,6 +333,23 @@ EXTRA = [
         'cc#ccc##ccccc##ccc#cc',
         '.cccc.cccc.cccc.cccc.',
     ]),
+    # Plum Point Bend: a steamer with a ram for a bow, on river blue, cotton and dark red
+    (('#3f6f8c', '#f1ead6', '#7a2340'), [
+        '.....................',
+        '.....#...#...........',
+        '.....#...#...........',
+        '.....#...#...........',
+        '.....#...#...........',
+        '...#########.........',
+        '...#o#o#o#o#....#....',
+        '..##########....#....',
+        '.#ooooooooooo########',
+        '.#oooooooooooooooo##.',
+        '..#oooooooooooo###...',
+        '...############......',
+        '.ccccccccccccccccccc.',
+        '...cccc..ccccc..ccc..',
+    ]),
 ]
 
 

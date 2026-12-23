@@ -204,6 +204,10 @@ export const COMMANDS: Record<string, Command[]> = {
     corps('River Defense Fleet', 'Stephenson', 'c_stonewall c_defense', [], { at: ['c_defense'] }),
   ],
 
+  'plum-point-1862': [
+    army('Western Gunboat Flotilla', 'Davis', 'u_cincinnati u_moundcity u_carondelet u_benton u_pittsburgh u_stlouis u_cairo u_louisville u_mortar16', [], { at: { x: 5, y: 0 } }),
+    army('River Defense Fleet', 'Montgomery', 'c_bragg c_price c_sumter c_vandorn c_thompson c_lovell c_beauregard c_rebel c_defiance c_upper c_lower', [], { at: ['c_rebel'] }),
+  ],
   'seven-pines-1862': [
     army('Army of the Potomac', 'McClellan', '', [
       corps('II Corps', 'Sumner', '', [

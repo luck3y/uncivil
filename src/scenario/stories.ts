@@ -127,6 +127,12 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  stembel: {
+    note: 'He and Ledyard Phelps were rowed into Fort Henry to put up the flag. He was shot at Plum Point while his ship was being rammed, and was not expected to live. He lived to be 89.',
+  },
+  kilty: {
+    note: "A midshipman at 13. The Mound City was sunk under him at Plum Point, raised and mended. A month later, on the White River, a shot burst her steam drum, and more than a hundred of her men were killed. Kilty lost his left arm. He stayed in the navy, and ended as a rear admiral.",
+  },
   wdporter: {
     note: "He tried to stow away on his uncle's ship as a boy, and joined the navy at twelve. The brother of David Dixon Porter and foster brother of David Farragut. He named the Essex after his father's frigate. Blinded by steam at Fort Henry, he went on giving orders. A destroyer named after him in the Second World War was called the unluckiest ship in the navy.",
   },

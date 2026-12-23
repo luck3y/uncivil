@@ -27,6 +27,7 @@ import { HAMPTON_ROADS } from './hamptonroads';
 import { ISLAND_10 } from './island10';
 import { MEMPHIS } from './memphis';
 import { NEW_ORLEANS } from './neworleans';
+import { PLUM_POINT } from './plumpoint';
 import { PORT_HUDSON } from './porthudson';
 import { CORINTH } from './corinth';
 import { SEVEN_PINES } from './sevenpines';
@@ -51,7 +52,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -113,6 +114,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "While Grant counts his dead at Shiloh, the navy has come in at the other end of the Mississippi. David Farragut is sixty, and was born in Tennessee, and there were those in Washington who wondered about him. His foster brother has brought twenty schooners with mortars on them. New Orleans lies 75 miles up the river, behind two forts, a chain, and whatever the Confederates can find that floats.",
     confederate:
       "Richmond is sure that the danger to New Orleans will come down the river, from the north. So the guns, the men and the best of the boats have been sent up it. The enemy has come from the south. There are two old forts in his way, a chain that has broken once already, and three separate navies, no two of which are speaking.",
+  },
+  [PLUM_POINT.id]: {
+    union:
+      "The Mississippi is being opened from both ends. Island No. 10 is taken, and the gunboats have come down to the next fort on the list, which is Fort Pillow. Andrew Foote's wound has not healed, and he has gone home on crutches. Captain Charles Davis, an astronomer, has the flotilla now. Each day he sends a mortar boat down to the bend, with an ironclad to mind it.",
+    confederate:
+      "The Yankees have come down the Mississippi as far as Fort Pillow, and throw shells into it every day from behind the bend. Their ironclads cannot be sunk by guns. Some steamboat captains have offered to try something else. The government has given them a million dollars, fourteen old boats, and no naval officers, which was their one condition.",
   },
   [MEMPHIS.id]: {
     union:

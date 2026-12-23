@@ -53,6 +53,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `stonesriver-union.jpg` | Unknown artist | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Beatty%27s_brigade_at_Stone_River.jpg>) |
 | `fort-sumter-before.jpg` | Unknown artist, Harper's Weekly, January 26, 1861 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Fort_sumter_harpers_weekly_02_retouched.jpg>) |
 | `fort-sumter-confederate.jpg` | Harper's Pictorial History of the Civil War; Commons credits Currier and Ives, 1861 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Attack_on_Fort_Sumter.jpg>) |
+| `plum-point-union.jpg` | Rear Admiral Henry Walke's Naval Scenes and Reminiscences of the Civil War, 1877; Naval Historical Center NH 2049 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:NavalBattleOfFortPillow.jpg>) |
+| `plum-point-confederate.jpg` | Unknown artist | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:CSS_General_Bragg_at_Fort_PIllow.jpg>) |
 | `fort-henry-union.jpg` | Currier and Ives, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battle_of_Fort_Henry.png>) |
 | `fort-henry-confederate.jpg` | Alexander Simplot, Harper's Weekly, March 1, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:The_Attack_on_Fort_Henry,_Tennessee_-_Harper%27s_Weekly,_1862.jpg>) |
 | `fort-sumter-union.jpg` | Currier and Ives, 1861 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Bombardment_of_Fort_Sumter.jpg>) |

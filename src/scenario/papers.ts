@@ -352,6 +352,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'new-orleans-confederate', caption: 'The Stonewall Jackson rams the Varuna. After J. O. Davidson, 1887.' },
     },
   },
+  'plum-point-1862': {
+    place: 'Fort Pillow, Tennessee',
+    wikipedia: wiki('Battle_of_Plum_Point_Bend'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'REBEL RAMS DRIVEN OFF!',
+        deck: 'Eight steamboats attack one ironclad before breakfast. She is still there.',
+        text: "The Cincinnati was attacked on Saturday morning by the entire rebel river fleet, which had been told that she was alone. She was, for about twenty minutes. Then the rest of the flotilla came down the river, one at a time and each in a worse temper than the last.\n\nCommander Stembel's ship has several new windows. Captain Davis has been in command since Friday. He says that he expects the rest of the week to be quieter.",
+      },
+      confederate: {
+        headline: 'YANKEE IRONCLAD SUNK!',
+        deck: "Montgomery's steamboats do with their bows what forts could not do with their guns.",
+        text: "They said that nothing on the river could sink an ironclad. Captain Montgomery, who has been a steamboat man all his life, has spent years trying not to run into things, and wondered what would happen if he stopped trying.\n\nThe Cincinnati is on the bottom. Her chimneys can be seen from the bank. General Thompson went along to watch, and says that he has never enjoyed a collision so much.",
+      },
+    },
+    history: {
+      headline: 'TWO IRONCLADS ON THE BOTTOM',
+      deck: 'A morning surprise at Plum Point Bend, and both sides call it a victory.',
+      text: "On May 10, 1862, eight Confederate rams came up the Mississippi from Fort Pillow and found the ironclad Cincinnati guarding a mortar boat, with hardly any steam. The General Bragg, the General Price and the General Sumter rammed her in turn. The Mound City came to help, and the General Van Dorn nearly tore off her bow.\n\nBoth ironclads sank in shallow water, and both were raised. It was one of the few battles of whole fleets in the war, and one of the few on the rivers that the Confederacy won. The Philadelphia Inquirer called it a \"Naval Triumph on the Mississippi\", for the other side.\n\nFort Pillow was given up on June 4. Two days later the same boats met again at Memphis.",
+      losses: 'Union: about 4 killed and wounded, and two ironclads sunk. Confederate: about 12 killed and wounded.',
+    },
+    pictures: {
+      union: { file: 'plum-point-union', caption: "The first position in the battle. From Rear Admiral Henry Walke's Naval Scenes, 1877." },
+      confederate: { file: 'plum-point-confederate', caption: 'The General Bragg in the battle near Fort Pillow. Period drawing.' },
+    },
+  },
   'seven-pines-1862': {
     place: 'Seven Pines, Virginia',
     wikipedia: wiki('Battle_of_Seven_Pines'),

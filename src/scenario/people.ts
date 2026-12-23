@@ -107,6 +107,9 @@ const LIVES: Record<string, [page: string, years: string]> = {
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
   // Fort Sumter
+  // Plum Point Bend
+  stembel: ['Roger_N._Stembel', '1810–1900'],
+  kilty: ['Augustus_Kilty', '1807–1879'],
   // Fort Henry
   wdporter: ['William_D._Porter', '1808–1864'],
   slphelps: ['Seth_Ledyard_Phelps', '1824–1885'],

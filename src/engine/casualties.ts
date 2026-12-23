@@ -96,6 +96,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 229 }, confederate: { total: 782 } },
     note: "Killed and wounded only. One Union ship was sunk, and all but two of the Confederate ones were lost. From the battle's Wikipedia article.",
   },
+  'plum-point-1862': {
+    strength: { union: side('7 ironclads and a mortar boat', 1200), confederate: side('8 rams', 700) },
+    losses: { union: { total: 'about 4', killed: 1 }, confederate: { total: 'about 12', killed: 3 } },
+    note: 'The numbers of men are estimates. Two Union ironclads sank, and were raised. From the battle\'s Wikipedia article.',
+  },
   'seven-pines-1862': {
     strength: { union: side('about 34,000 engaged', 34000), confederate: side('about 39,000 engaged', 39000) },
     losses: { union: { total: 5031, killed: 790, wounded: 3594, missing: 647 }, confederate: { total: 6134, killed: 980, wounded: 4749, missing: 405 } },

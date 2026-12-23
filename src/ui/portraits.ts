@@ -180,6 +180,9 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Plum Point Bend
+  stembel: { face: 'oval', hair: GREY, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
+  kilty: { face: 'round', hair: GREY, style: 'receding', beard: 'sideburns', brow: 'stern', lined: true },
   // Fort Henry
   wdporter: { face: 'round', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
   slphelps: { face: 'oval', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', brow: 'calm' },
@@ -621,6 +624,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'island-10-1862': ['ironclad', 'fort', 'gun'],
   'shiloh-1862': ['camp', 'charge', 'infantry'],
   'new-orleans-1862': ['fort', 'gun', 'ironclad'],
+  'plum-point-1862': ['ironclad', 'gun', 'flag'],
   'seven-pines-1862': ['skirmish', 'train', 'infantry'],
   'memphis-1862': ['ironclad', 'fort', 'flag'],
   'gaines-mill-1862': ['charge', 'gun', 'infantry'],
