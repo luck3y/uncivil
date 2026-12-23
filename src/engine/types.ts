@@ -238,6 +238,8 @@ export interface Scenario {
   height: number;
   /** One string per row; see the legend in the scenario file. */
   map: string[];
+  /** In a replay from before the map was changed: a name for the map as it was (replay.ts). */
+  oldMap?: string;
   /** The top left tile of Fort Sumter, which has a picture of its own, 5 by 4 tiles. */
   fortSumter?: Point;
   /** The wide water is the sea: sandy beaches and surf, wharves and trestles over the water, and brick forts. */
@@ -427,6 +429,8 @@ export interface GameState {
   escaped: string[];
   /** The side the computer plays against a human, for the difficulty setting; unset when there is no such side. */
   computer?: Side;
+  /** The difficulty a replay was played at, in place of the one set now (replay.ts). */
+  difficulty?: 'easy' | 'normal' | 'hard';
   /** Under Scouts' report: what `side` settled on, during the other side's turn, for its own next one. */
   plans?: { turn: number; side: Side; list: UnitPlan[] };
   log: string[];

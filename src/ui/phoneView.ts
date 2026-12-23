@@ -68,6 +68,8 @@ export interface PhoneHost {
   options(right: number, top: number): void;
   save(): void;
   leave(): void;
+  /** While a replay is shown: what End Turn says and does instead, and its speed. */
+  replay(): { button: string; speed: string; faster(): void } | null;
 }
 
 /** A piece of the side panel, enlarged, that slides in from the bottom of the screen. */
@@ -239,6 +241,7 @@ export class PhoneView {
     this.aim = scene.add.text(176, 42, '', { ...lettering(20), color: '#cdbf98' });
     this.endBtn = makeButton(scene, W - end - 10, 6, end, h, 'End Turn', () => host.endTurn(), { fontSize: 24 });
     this.endOn = null;
+    this.endSays = 'End Turn';
     this.backBtn = makeButton(scene, W - end - 160, 6, 140, h, 'Back', () => host.back(), { fontSize: 24 });
     this.glow = scene.add.graphics().lineStyle(6, 0xffd84a, 1).strokeRect(W - end - 12, 4, end + 4, h + 4);
     bar.add([back, this.title, this.aim, makeButton(scene, 10, 6, 146, h, 'Menu', () => this.openMenu(), { fontSize: 24 }), this.endBtn, this.backBtn, this.glow]);
@@ -252,6 +255,7 @@ export class PhoneView {
     }
   }
   private pad: Phaser.GameObjects.Zone | null = null;
+  private endSays = 'End Turn';
 
   private closeMenu() {
     this.menu?.destroy();
@@ -262,12 +266,13 @@ export class PhoneView {
   private openMenu() {
     const { scene, host } = this;
     if (this.menu || this.overlaid) return;
+    const replay = host.replay();
     const items: [string, Picture, () => void][] = [
       ['Objectives', 'flag', () => (this.showGoals = true)],
       ['Options', 'gear', () => host.options(GAME_W / 2 + 214, 24)],
-      ['Save', 'satchel', () => host.save()],
-      ['Main menu', 'back', () => host.leave()],
-      ['Back to the battle', 'cannon', () => {}],
+      replay ? [replay.speed, 'spyglass', () => replay.faster()] : ['Save', 'satchel', () => host.save()],
+      [replay ? 'Leave the replay' : 'Main menu', 'back', () => host.leave()],
+      [replay ? 'Back to the replay' : 'Back to the battle', 'cannon', () => {}],
     ];
     const w = 380;
     const row = 80;
@@ -375,6 +380,14 @@ export class PhoneView {
     const room = W - 370 - (canGoBack ? 156 : 0) - 40;
     for (const t of [this.title, this.aim]) t.setScale(Math.min(1, room / Math.max(1, t.width)));
     this.backBtn.setVisible(canGoBack);
+    const says = host.replay()?.button ?? 'End Turn';
+    if (says !== this.endSays) {
+      this.endSays = says;
+      this.endBtn.destroy();
+      this.endBtn = makeButton(scene, W - 220, 6, 210, BAR - 14, says, () => host.endTurn(), { fontSize: 24 });
+      this.bar.add(this.endBtn);
+      this.endOn = null;
+    }
     const canEnd = host.canEndTurn();
     if (canEnd !== this.endOn) this.endBtn.setEnabled((this.endOn = canEnd));
     this.glow.setVisible(host.pressEnd()).setAlpha(0.6 + 0.4 * Math.sin(scene.time.now / 200));

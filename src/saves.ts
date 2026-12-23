@@ -9,6 +9,7 @@ import { battlesOf, campaigns, getCampaign, readCampaigns, reloadCampaign, repla
 import { planOf } from './scenario/campaigns';
 import { medalCount, reloadMedals, replaceMedals, savedMedals } from './medals';
 import { addProfile, battleAside, currentProfile, putBattleAside, removeProfile, setProfile, wipe } from './profiles';
+import { moveReplays, wipeReplays } from './replays';
 import { findBattle } from './scenario/index';
 import type { SavedBattle } from './scenes/BattleScene';
 import { dropBattle, startBattle, waitingBattle } from './scenes/resume';
@@ -42,7 +43,13 @@ export function makeSave(scene: Phaser.Scene): SaveFile {
 export function downloadSave(scene: Phaser.Scene): string {
   const who = currentProfile()?.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'save';
   const name = `most-uncivil-${who}-${new Date().toISOString().slice(0, 10)}.json`;
-  const url = URL.createObjectURL(new Blob([JSON.stringify(makeSave(scene), null, 2)], { type: 'application/json' }));
+  download(name, JSON.stringify(makeSave(scene), null, 2));
+  return name;
+}
+
+/** Hand the player a file. */
+export function download(name: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
   const a = document.createElement('a');
   a.href = url;
   a.download = name;
@@ -50,15 +57,14 @@ export function downloadSave(scene: Phaser.Scene): string {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
-  return name;
 }
 
 /** Ask the browser for a file and hand back its text, or null if none was chosen. */
-export function pickFile(): Promise<string | null> {
+export function pickFile(accept = '.json,application/json'): Promise<string | null> {
   return new Promise((resolve) => {
     const input = document.createElement('input');
     input.type = 'file';
-    input.accept = '.json,application/json';
+    input.accept = accept;
     input.onchange = () => {
       const f = input.files?.[0];
       if (!f) return resolve(null);
@@ -172,6 +178,7 @@ export function newProfile(scene: Phaser.Scene, name: string) {
   replaceCampaign(campaign);
   replaceMedals(medals);
   putBattleAside(aside);
+  moveReplays(p.id);
   wipe(null);
 }
 
@@ -181,6 +188,7 @@ export function deleteProfile(scene: Phaser.Scene) {
   if (!p) return;
   dropBattle(scene);
   removeProfile(p.id);
+  wipeReplays(p.id);
   reloadCampaign();
   reloadMedals();
 }

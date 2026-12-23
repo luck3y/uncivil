@@ -33,7 +33,7 @@ const isComputer = (state: GameState, side: Side) => state.computer === side;
 
 /** What a hit from `attacker` on `defender` is multiplied by at this difficulty. */
 export function difficultyFactor(state: GameState, attacker: Side, defender: Side): number {
-  const h = HITS[difficulty];
+  const h = HITS[state.difficulty ?? difficulty];
   if (isComputer(state, attacker)) return h.dealt;
   if (isComputer(state, defender)) return h.taken;
   return 1;

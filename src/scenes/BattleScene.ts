@@ -66,15 +66,18 @@ import { makeEvalBar } from '../ui/evalBar';
 import { enemyNear, marchLegs, marchStop, marchStops, routePath, stopsLeft, takesAt } from '../engine/march';
 import { sfx, type Voice } from '../audio/sfx';
 import { canSpeak, isSaying, onVoicesChanged } from '../audio/speech';
-import { WAR } from '../scenario/campaigns';
+import { planOf as campaignPlan, WAR } from '../scenario/campaigns';
 import { campaignEdge, careersIn, chooseCampaign, getCampaign, nextBattle, recordBattle, veteransIn, wornScenario, type BattleRecord } from '../campaign';
 import { putBattleAside } from '../profiles';
+import { Player, Recorder, type Replay, type StepKind } from '../replay';
+import { keepReplay, replayOk } from '../replays';
+import { watchReplay } from './resume';
 import { VETERAN_BONUS, veteranStars } from '../engine/veterans';
 import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
 import { ruledVersion } from '../scenario/ruleBalance';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
-import { noteBattle, noteFact } from '../ui/bugReport';
+import { COMMIT, noteBattle, noteFact, noteReplay } from '../ui/bugReport';
 import { menLost, noLosses } from '../engine/casualties';
 import { showSummary } from '../ui/summary';
 import { isRandomBattle } from '../scenario/random';
@@ -121,6 +124,9 @@ export interface BattleOptions {
   advanced?: AdvancedRule[];
   /** Carry on a battle from a save file. */
   restore?: SavedBattle;
+  /** Show this replay instead of fighting a battle, and go to `from` when done. */
+  replay?: Replay;
+  from?: { scene: string; data?: object; label: string };
 }
 
 /** A battle in progress, as kept in a save file. */
@@ -134,6 +140,8 @@ export interface SavedBattle {
   advanced?: AdvancedRule[] | boolean;
   state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crabs' | 'crabSerial' | 'crabbed' | 'crabTurns' | 'ferried' | 'fires' | 'works' | 'blaze' | 'shotsFired' | 'plans'> & { crab?: Crab | null } & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses']; dealt?: GameState['dealt'] };
   notesSeen: string[];
+  /** The replay so far. */
+  replay?: Replay;
 }
 
 const MOVE_MS = 90; // per tile
@@ -148,6 +156,8 @@ const LETTERS_PER_SECOND = 90;
 /** The colour inside the panels. */
 const PAPER_FILL = 0xedddbc;
 const AI_PAUSE = 260;
+/** How many times faster than life a replay can go. */
+const SPEEDS = [1, 2, 4, 10];
 
 /** A box drawn in short dashes, for a march's later days. */
 function dottedBox(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, color: number, alpha: number) {
@@ -183,6 +193,15 @@ export class BattleScene extends Phaser.Scene {
   private plan: string = WAR;
   /** A balance test: no dialog or music, the computer at full speed, and the battle starts again when it ends. */
   private testing = false;
+  /** Writes this battle down for a replay. */
+  private recorder: Recorder | null = null;
+  /** The replay being shown, if this is not a battle but a replay of one. */
+  private player: Player | null = null;
+  private from: NonNullable<BattleOptions['from']> = { scene: 'title', label: 'Main menu' };
+  private paused = false;
+  /** What to call when the replay is to go on. */
+  private goOn: (() => void) | null = null;
+  private speed = 1;
   private annihilation = false;
   private advanced: AdvancedRule[] = [];
   private state!: GameState;
@@ -317,6 +336,18 @@ export class BattleScene extends Phaser.Scene {
     this.annihilation = data.annihilation ?? false;
     this.advanced = ruleList(data.advanced);
     this.restore = data.restore ?? null;
+    this.recorder = null;
+    this.player = data.replay ? new Player(data.replay) : null;
+    this.from = data.from ?? { scene: 'title', label: 'Main menu' };
+    this.paused = false;
+    this.goOn = null;
+    this.replayButtons = [];
+    if (data.replay) {
+      this.battleId = data.replay.battle;
+      this.playMode = 'watch';
+      this.annihilation = data.replay.annihilation;
+      this.advanced = data.replay.advanced;
+    }
     this.step = 0;
     this.heldStory = [];
     this.crabQuips = new Set();
@@ -368,7 +399,8 @@ export class BattleScene extends Phaser.Scene {
     this.dialogHidden = new Set();
   }
 
-  create() {
+  /** The battle to fight, by the rules it is fought by. */
+  private makeBattle(): GameState {
     let scenario = battleById(this.battleId);
     if (this.annihilation && !scenario.tutorial) scenario = annihilationVersion(scenario, this.advanced.includes('reprisal'));
     else if (this.playMode === 'watch' && getHistorical() && scenario.history) {
@@ -389,20 +421,39 @@ export class BattleScene extends Phaser.Scene {
     if (Object.keys(careers).length) scenario = { ...scenario, careers };
     const edge = campaign && campaignEdge(campaign, scenario);
     this.state = createGame(scenario, Date.now(), edge ? [edge.unit] : []);
+    // the difficulty setting is for a battle against the computer, not for watching, two players or the tutorial
+    const m = this.playMode;
+    this.state.computer = scenario.tutorial ? undefined : m === 'union' ? 'confederate' : m === 'confederate' ? 'union' : undefined;
     noteBattle(this.state, [this.playMode, this.campaign ? 'campaign' : '', this.annihilation ? 'annihilation' : '', this.advanced.length ? `advanced:${this.advanced.join(',')}` : '', getHistorical() ? 'historical' : ''].filter(Boolean).join(' '));
     if (this.restore) {
       this.takeUp(this.restore);
       noteFact('loaded from a save');
     }
     this.testing = getBalanceTest() && !this.campaign && !scenario.tutorial;
+    // a battle from an old save, without its first turns, cannot be replayed
+    const soFar = this.restore?.replay;
+    if (!scenario.tutorial && !this.testing && (!this.restore || replayOk(soFar))) {
+      const how = { battle: scenario.id, mode: this.playMode, campaign: this.campaign ? campaignPlan(this.plan).name : undefined, annihilation: this.annihilation, advanced: rules, extra: edge ? [edge.unit] : undefined, build: COMMIT };
+      this.recorder = new Recorder(this.state, how, soFar && structuredClone(soFar));
+    }
+    const { recorder } = this;
+    noteReplay(recorder && (() => ({ ...recorder.replay, when: recorder.replay.when || Date.now() })));
+    return this.state;
+  }
+
+  create() {
+    if (this.player) {
+      const begun = this.player.begin();
+      if (!begun) return void this.scene.start(this.from.scene, this.from.data);
+      this.state = begun;
+      noteFact(`watched a replay of ${begun.scenario.title}`);
+    } else this.makeBattle();
+    const { scenario } = this.state;
     const m = this.playMode;
     this.controllers = {
       union: m === 'union' || m === 'hotseat' ? 'human' : 'ai',
       confederate: m === 'confederate' || m === 'hotseat' ? 'human' : 'ai',
     };
-    // the difficulty setting is for a battle against the computer, not for watching, two players or the tutorial
-    this.state.computer = scenario.tutorial ? undefined : m === 'union' ? 'confederate' : m === 'confederate' ? 'union' : undefined;
-
     void loadPictures(this, scenario.id); // ready by the time the battle is over
 
     this.cameras.main.setBackgroundColor(0x1b1712);
@@ -454,7 +505,7 @@ export class BattleScene extends Phaser.Scene {
       this.tryEndTurn();
     });
     this.input.keyboard?.on('keydown-V', () => this.toggleDialogVoice());
-    this.input.keyboard?.on('keydown-SPACE', () => this.hurryDialog());
+    this.input.keyboard?.on('keydown-SPACE', () => (this.player ? this.togglePause() : this.hurryDialog()));
     this.input.keyboard?.on('keydown-ENTER', () => this.hurryDialog());
 
     const { SLEEP, WAKE, SHUTDOWN } = Phaser.Scenes.Events;
@@ -473,7 +524,7 @@ export class BattleScene extends Phaser.Scene {
     this.speakingCrab = null;
     // Despawn crab: one fewer each press, the one still on its way first, and never fewer than none
     const stopDespawn = watchDespawn(() => {
-      if (this.scene.isSleeping()) return; // pressed on the main menu, while this battle waits
+      if (this.player || this.scene.isSleeping()) return; // pressed on the main menu, while this battle waits
       if (this.crabsCalled > 0) {
         this.crabsCalled--;
         this.popText(GAME_W / 2 - 120, MAP_Y + 40, 'Crab called off.', '#ffd84a');
@@ -487,8 +538,9 @@ export class BattleScene extends Phaser.Scene {
       this.crabsDismissed++;
       const n = this.crabsDismissed;
       this.popText(GAME_W / 2 - 160, MAP_Y + 40, n > 1 ? `${n} crabs will go home on their turn.` : 'A crab will go home on its turn.', '#ffd84a');
-    }, () => !this.scene.isSleeping() && !this.state.result && this.crabsCalled + liveCrabs(this.state).length - this.crabsDismissed > 0);
+    }, () => !this.player && !this.scene.isSleeping() && !this.state.result && this.crabsCalled + liveCrabs(this.state).length - this.crabsDismissed > 0);
     const stopCrabby = watchCrabby(() => {
+      if (this.player) return void this.popText(GAME_W / 2 - 160, MAP_Y + 40, 'No crabs in a replay but those that came.', '#ffd84a');
       if (this.scene.isSleeping()) return; // pressed on the main menu, while this battle waits: it is left alone
       // no more than three at once; when one dies, another can come
       if (liveCrabs(this.state).length + this.crabsCalled >= MAX_CRABS) {
@@ -529,12 +581,14 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private askToLeave() {
+    if (this.player) return this.leaveReplay();
     if (this.state.result) return void this.scene.start('title'); // nothing left to come back to
     this.ask('Go back to the main menu?', 'This battle will wait for you. You can resume it from the main menu until you start another battle or close the game.', 'Main Menu', () => this.scene.switch('title'));
   }
 
   /** End battle, in the options: give it up without a result, and go back to the screen it was chosen on. */
   private askToEnd() {
+    if (this.player) return this.leaveReplay();
     const [scene, data, what] = this.state.scenario.tutorial
       ? ['title', undefined, 'You can start the tutorial again from the main menu.']
       : this.campaign
@@ -610,6 +664,7 @@ export class BattleScene extends Phaser.Scene {
         advanced: this.advanced,
         state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: (s.crabs ?? []).map((c) => ({ ...c })), crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, fires: (s.fires ?? []).map((f) => ({ ...f })), works: (s.works ?? []).map((w) => ({ ...w })), blaze: s.blaze ?? [], shotsFired: s.shotsFired, firedEvents: [...s.firedEvents], escaped: [...s.escaped], ferried: s.ferried, losses: structuredClone(s.losses), dealt: { ...s.dealt }, plans: s.plans },
         notesSeen: [...this.notesSeen],
+        replay: this.recorder?.replay,
       }),
     );
   }
@@ -653,7 +708,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.restore) return this.beginTurn([]);
     const sides: Side[] =
       this.playMode === 'union' ? ['union'] : this.playMode === 'confederate' ? ['confederate'] : ['union', 'confederate'];
-    if (!this.testing) for (const s of sides) await this.showBriefing(s);
+    if (!this.testing && !this.player) for (const s of sides) await this.showBriefing(s);
     await this.playEvents(fireEvents(this.state, 'start'));
     await this.beginTurn(fireEvents(this.state, 'turnStart'));
   }
@@ -858,11 +913,13 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private canEndTurn(): boolean {
+    if (this.player) return this.mode !== 'over'; // the phone's button pauses a replay
     return !this.leaving && this.controllers[this.state.active] === 'human' && ['idle', 'selected', 'endWarning'].includes(this.mode);
   }
 
   /** End the turn, but warn first if units can still act. Asking again goes ahead. */
   private tryEndTurn() {
+    if (this.player) return this.togglePause();
     if (!this.canEndTurn()) return;
     if (this.unitTask) return this.nudge(this.unitTask.to);
     const look = this.lookTask && getUnit(this.state, this.lookTask);
@@ -944,17 +1001,108 @@ export class BattleScene extends Phaser.Scene {
     await this.runMarches();
     if (this.ended()) return;
     if (this.state.result) return this.gameOver();
+    if (this.player) this.crabsDismissed = this.player.ahead('d');
     await this.dismissCrabs(); // the crabs' turn: those sent home go first, and the rest act
     if (crabAlive(this.state)) await this.crabActs();
+    this.player?.passCrabs(this.state);
     if (this.crabTriumphs()) return this.crabVictory();
-    const info = endTurn(this.state);
+    const info = this.doStep('e', () => endTurn(this.state));
     this.rebuildUnits();
     this.refreshPanel();
     if (this.state.result) return this.gameOver();
     await this.beginTurn(info.events, info.arrived);
   }
 
+  /** Do something that changes the battle: written down for a replay or, in one, made to end as it did then. */
+  private doStep<T>(kind: StepKind, act: () => T, action?: UnitAction): T {
+    if (this.player) return this.player.run(this.state, kind, act);
+    const before = action && structuredClone(action);
+    const out = act();
+    if (!before || (out as { ok?: boolean }).ok) this.recorder?.note(this.state, kind, before);
+    return out;
+  }
+
+  /** The battle is over: keep its replay. */
+  private keepRecord() {
+    const replay = this.recorder?.finish(this.state.result, Date.now());
+    if (replay) keepReplay(replay);
+  }
+
+  /** The moves of a replay, up to the end of the turn. */
+  private async runReplay(player: Player) {
+    this.mode = 'busy';
+    this.refreshPanel();
+    for (;;) {
+      if (this.ended()) return;
+      if (this.paused) await new Promise<void>((go) => (this.goOn = go));
+      const { next, action, at } = player;
+      if (!next) return this.replayOver();
+      if (next === 'c') {
+        this.crabsCalled = 1;
+        await this.summonCrab();
+      } else if (action) await this.execute(action, true);
+      else return this.advanceTurn();
+      if (this.ended()) return;
+      if (player.at === at) player.run(this.state, next, () => undefined); // it could not be done by today's rules
+      await this.wait(AI_PAUSE);
+    }
+  }
+
+  private togglePause() {
+    if (!this.player || this.mode === 'over') return;
+    this.paused = !this.paused;
+    this.showReplayButtons();
+    if (this.paused) return;
+    this.goOn?.();
+    this.goOn = null;
+  }
+
+  private faster() {
+    this.speed = SPEEDS[(SPEEDS.indexOf(this.speed) + 1) % SPEEDS.length];
+    this.pace(false);
+    this.showReplayButtons();
+  }
+
+  private leaveReplay() {
+    this.scene.start(this.from.scene, this.from.data);
+  }
+
+  /** Under the side panel in a replay, where End Turn is in a battle. */
+  private replayButtons: Button[] = [];
+  private showReplayButtons() {
+    for (const b of this.replayButtons) b.destroy();
+    const w = (PANEL_W - 28 - 16) / 3;
+    const button = (i: number, label: string, go: () => void) => makeButton(this, PANEL_X + 14 + i * (w + 8), GAME_H - 70, w, 46, label, go, { fontSize: 16 });
+    this.replayButtons = [button(0, this.paused ? 'Play' : 'Pause', () => this.togglePause()), button(1, `${this.speed}x`, () => this.faster()), button(2, 'Leave', () => this.leaveReplay())];
+  }
+
+  /** The end of a replay: how it came out, and what next. */
+  private replayOver() {
+    if (this.mode === 'over' || !this.player) return;
+    this.mode = 'over';
+    this.pace(false);
+    this.refreshPanel();
+    const { replay } = this.player;
+    const res = replay.result;
+    const layer = this.add.container(0, 0).setDepth(200);
+    layer.add(this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive());
+    const w = 640;
+    const h = 290;
+    const x = (GAME_W - w) / 2;
+    const y = (GAME_H - h) / 2;
+    layer.add(dialogPanel(this, x, y, w, h));
+    const headline = res ? `${SIDE_COLORS[res.winner].name.toUpperCase()} VICTORY` : replay.crab ? 'CRAB VICTORY' : 'END OF THE REPLAY';
+    layer.add(plaque(this, GAME_W / 2, y, headline, res ? (res.winner === 'union' ? 'blue' : 'red') : 'brown', { size: 32, centred: true }));
+    const says = res ? `${SIDE_COLORS[res.winner].name} victory on turn ${replay.turn}. ${res.detail}` : replay.crab ? `The giant crab beat everybody on turn ${replay.turn}.` : `The battle was not over yet on turn ${replay.turn}.`;
+    layer.add(this.add.text(GAME_W / 2, y + 48, says, { ...lettering(20), color: INK, align: 'center', lineSpacing: 3 }).setOrigin(0.5, 0).setWordWrapWidth(w - 70));
+    const half = (w - 60 - 12) / 2;
+    layer.add(makeButton(this, x + 30, y + h - 128, half, 46, 'Watch again', () => this.scene.restart({ replay, from: this.from } satisfies BattleOptions)));
+    layer.add(makeButton(this, x + 42 + half, y + h - 128, half, 46, 'Battle summary', () => void showSummary(this, this.state)));
+    layer.add(makeButton(this, x + 30, y + h - 74, w - 60, 46, this.from.label, () => this.leaveReplay(), { look: 'gold' }));
+  }
+
   private async runAI() {
+    if (this.player) return this.runReplay(this.player);
     this.mode = 'busy';
     this.refreshPanel();
     const scripted = new Set<string>();
@@ -987,7 +1135,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Watching in historical mode: both armies follow their real movements, and fight on by themselves if the battle outlasts the real one. */
   private replaying(): boolean {
-    return this.playMode === 'watch' && getHistorical() && this.state.turn <= (this.state.scenario.history?.times.length ?? 0);
+    return !this.player && this.playMode === 'watch' && getHistorical() && this.state.turn <= (this.state.scenario.history?.times.length ?? 0);
   }
 
   /** Before a unit moves, say what it was really doing. Each note is shown once. */
@@ -1067,7 +1215,7 @@ export class BattleScene extends Phaser.Scene {
     const defender = target ? { type: target.type, power: target.hp / 100 } : shooter;
     const struck = crabIdOf(action.targetId);
     const crabBefore = struck !== null ? crabById(this.state, struck) ?? null : null;
-    const outcome = performAction(this.state, action);
+    const outcome = this.doStep('a', () => performAction(this.state, action), action);
     if (outcome.mine) {
       const [mx, my] = [centerX(attacker.x), centerY(attacker.y)];
       playEffect(this, 'explosion', mx, my, { scale: 1 });
@@ -1161,9 +1309,11 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private async gameOver() {
+    if (this.player) return this.replayOver();
     if (this.mode === 'over') return;
     this.mode = 'over';
     this.clearSelection();
+    this.keepRecord();
     const res = this.state.result!;
     this.refreshPanel();
     const left = (s: Side) => strength(this.state, s) / this.state.fielded[s];
@@ -1215,13 +1365,18 @@ export class BattleScene extends Phaser.Scene {
     layer.add(this.add.text(rx, y + 40, sub, { ...lettering(award ? 18 : 22), color: INK, lineSpacing: 3 }).setWordWrapWidth(rw));
     const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, plan: this.plan, annihilation: this.annihilation, advanced: this.advanced };
     const half = (rw - 12) / 2;
-    layer.add(makeButton(this, rx, bottom - 102, half, 46, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
-    layer.add(makeButton(this, rx + half + 12, bottom - 102, half, 46, 'Battle summary', () => void showSummary(this, this.state)));
+    const button = (i: number, y2: number, w2: number, words: string, go: () => void) => layer.add(makeButton(this, rx + i * (half + 12), y2, w2, 46, words, go));
     const saved = this.campaign && getCampaign();
     // the last battle of a campaign leads to the end of the war
     const finale = !!unfinished && !!saved && !nextBattle(saved);
     const [label, next] = this.campaign ? [saved && !nextBattle(saved) ? 'Campaign results' : 'Continue campaign', 'campaign'] : ['Main menu', 'title'];
-    layer.add(makeButton(this, rx, bottom - 48, rw, 46, label, () => this.scene.start(next, { ending: finale })));
+    const replay = this.recorder?.replay;
+    const leave = () => this.scene.start(next, { ending: finale });
+    button(0, bottom - 102, half, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again));
+    button(1, bottom - 102, half, 'Battle summary', () => void showSummary(this, this.state));
+    // the tutorial has no replay
+    if (replay) button(0, bottom - 48, half, 'Watch replay', () => watchReplay(this, replay, { scene: next, data: { ending: finale }, label }));
+    button(replay ? 1 : 0, bottom - 48, replay ? half : rw, label, leave);
   }
 
   /** Which tally a balance test adds to: the same battle, played the same way, against the same computer. */
@@ -1248,7 +1403,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Run animations and pauses many times faster, with no sound, or at normal speed. */
   private pace(fast: boolean) {
-    const k = fast ? 50 : 1;
+    const k = fast ? 50 : this.player && this.mode !== 'over' ? this.speed : 1;
     this.tweens.timeScale = k;
     this.time.timeScale = k;
     this.anims.globalTimeScale = k;
@@ -1404,6 +1559,7 @@ export class BattleScene extends Phaser.Scene {
       },
       dismiss: () => this.pointAt(null),
       options: (right, top) => this.showOptions(right, top),
+      replay: () => (this.player ? { button: this.paused ? 'Play' : 'Pause', speed: `Speed: ${this.speed}x`, faster: () => this.faster() } : null),
       save: () => this.saveBattle(),
       leave: () => this.askToLeave(),
     });
@@ -2320,7 +2476,7 @@ export class BattleScene extends Phaser.Scene {
   private async banner() {
     const s = this.state.active;
     const who = this.controllers[s] === 'human' ? (this.playMode === 'hotseat' ? `${SIDE_COLORS[s].name} player` : 'Your move') : 'Enemy move';
-    const label = `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}  ·  ${who}`;
+    const label = `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}  ·  ${this.player ? 'Replay' : who}`;
     const mapW = this.state.scenario.width * TILE;
     const cy = MAP_Y + (this.state.scenario.height * TILE) / 2;
     const strip = this.add.rectangle(MAP_X + mapW / 2, cy, mapW, 70, SIDE_COLORS[s].dark, 0.85).setDepth(80).setAlpha(0);
@@ -2356,10 +2512,10 @@ export class BattleScene extends Phaser.Scene {
   private buildTopBar() {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
     this.tallyText = null;
-    const name = this.add.text(14, 11, this.testing ? `${this.state.scenario.title}  ·  ` : `${this.state.scenario.title}  ·  ${this.state.scenario.date}${advancedRules(this.state) ? '  ·  Advanced rules' : ''}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
+    const name = this.add.text(14, 11, this.testing ? `${this.state.scenario.title}  ·  ` : this.player ? `Replay  ·  ${this.state.scenario.title}  ·  ${this.state.scenario.date}` : `${this.state.scenario.title}  ·  ${this.state.scenario.date}${advancedRules(this.state) ? '  ·  Advanced rules' : ''}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
     const right = GAME_W - 134 - (BTN_W + 8) - 12;
     const hint = this.add
-      .text(right, 14, 'Click unit: select  ·  Click enemy: its range  ·  Esc: back  ·  E: end turn', {
+      .text(right, 14, this.player ? 'Space: pause or play' : 'Click unit: select  ·  Click enemy: its range  ·  Esc: back  ·  E: end turn', {
         ...lettering(13),
         color: '#cdbf98',
       })
@@ -2377,7 +2533,7 @@ export class BattleScene extends Phaser.Scene {
     this.keysHint = hint;
     this.backBtn = makeButton(this, right - 110, 3, 110, 38, 'Back', () => this.cancel(), { fontSize: 18 });
     this.refreshBack();
-    addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => 'Save', () => this.saveBattle());
+    if (!this.player) addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => 'Save', () => this.saveBattle());
   }
 
   /** Take the battle to the main menu's Profile panel, where it goes into the save file. */
@@ -2444,7 +2600,10 @@ export class BattleScene extends Phaser.Scene {
     this.lossText = this.add.text(x + 16, MAP_Y + INFO_END + 7, '', { ...lettering(12), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 32);
     this.logText = this.add.text(x + 16, MAP_Y + INFO_END + 28, '', { ...lettering(12), color: '#4a3f2c', lineSpacing: 2 }).setWordWrapWidth(w - 32);
     this.endTurnBtn = makeButton(this, x + 14, GAME_H - 70, w - 146, 46, 'End Turn', () => this.tryEndTurn(), { fontSize: 20 });
-    makeButton(this, x + w - 124, GAME_H - 70, 110, 46, 'Main Menu', () => this.askToLeave(), { fontSize: 15 });
+    if (this.player) {
+      this.endTurnBtn.setVisible(false);
+      this.showReplayButtons();
+    } else makeButton(this, x + w - 124, GAME_H - 70, 110, 46, 'Main Menu', () => this.askToLeave(), { fontSize: 15 });
   }
 
   /** What a line of the objective is about, by its place under the heading (0 is the first ★): its units, or a place. */
@@ -2929,7 +3088,7 @@ export class BattleScene extends Phaser.Scene {
    */
   private async playStory(lines: DialogLine[], always = false) {
     const crabby = lines.length > 0 && lines.every((l) => l.speaker === CRAB_SPEAKER || l.crab);
-    if ((this.skippingStory() && !always && !crabby) || this.testing) return;
+    if ((this.skippingStory() && !always && !crabby) || this.testing || this.player) return;
     // a crab on its way or on the field: only the crabs talk, and the rest waits until they are dead
     if (this.crabsCalled || crabAlive(this.state)) {
       this.holdStory(lines);
@@ -3391,7 +3550,7 @@ export class BattleScene extends Phaser.Scene {
       sfx.play((so, t) => so.explosion(t));
       this.cameras.main.shake(1500, 0.01);
       await this.wait(1500);
-      const crab = spawnCrab(this.state);
+      const crab = this.doStep('c', () => spawnCrab(this.state));
       if (!crab) {
         this.crabsCalled = 0;
         this.popText(GAME_W / 2 - 160, MAP_Y + 40, 'No room for another crab!', '#ffd84a');
@@ -3470,7 +3629,7 @@ export class BattleScene extends Phaser.Scene {
       this.crabsDismissed--;
       const c = liveCrabs(this.state).pop();
       if (!c) break;
-      c.hp = 0;
+      this.doStep('d', () => (c.hp = 0));
       this.state.log.push('A giant crab sinks back into the ground.');
       await this.crabDies(c, true);
     }
@@ -3551,8 +3710,10 @@ export class BattleScene extends Phaser.Scene {
   /** The crab has wiped out the army: its own victory screen. Like any battle it came up in, it counts for nothing. */
   private async crabVictory() {
     if (this.mode === 'over') return;
+    if (this.player) return this.replayOver();
     this.mode = 'over';
     this.clearSelection();
+    this.keepRecord();
     this.state.log.push('The giant crab is victorious. Nobody is left to stop it.');
     this.refreshPanel();
     sfx.play((s, t) => s.defeat(t));
@@ -3660,14 +3821,14 @@ export class BattleScene extends Phaser.Scene {
   private async crabActs() {
     const said = new Set<string>(); // each crab has its own line, none twice in a round
     for (const c of liveCrabs(this.state)) {
-      if (!this.state.units.length) break;
+      if (!this.state.units.length || (this.player && this.player.next !== 't')) break;
       const line = pick(said.size < CRAB_LINES.length ? CRAB_LINES.filter((l) => !said.has(l)) : CRAB_LINES);
       said.add(line);
       this.speakingCrab = c;
       await this.crabSays(line);
       this.speakingCrab = null;
       const was = new Map(this.state.units.map((u) => [u.id, { x: u.x, y: u.y }]));
-      const turn = crabTurn(this.state, c);
+      const turn = this.doStep('t', () => crabTurn(this.state, c));
       const v = this.crabViews.get(c.id);
       const w = CRAB_SIZE * TILE;
       if (v && turn.path.length) {

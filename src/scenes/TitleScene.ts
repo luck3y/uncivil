@@ -286,7 +286,7 @@ export class TitleScene extends Phaser.Scene {
           go: () => this.options?.toggle(GAME_W - 24, 24),
         },
         { label: `Profile: ${currentProfile()?.name ?? 'none'}`, picture: 'satchel', hint: currentProfile() ? 'Whose campaign and medals these are. Change to somebody else, or save, load or start afresh.' : 'Give yourself a name, so that several people can play here, each with their own campaign and medals. Save and load are here too.', go: () => openSaveMenu(this), apart: true },
-        { label: 'Intel', picture: 'kepi', hint: 'Every kind of unit, and every commander in the game.', go: () => this.showMenu('intel') },
+        { label: 'Intel', picture: 'kepi', hint: 'Every kind of unit, every commander in the game, and replays of your battles.', go: () => this.showMenu('intel') },
         { label: 'Achievements', picture: 'medal', hint: 'A medal for every battle won, with up to three stars, and the campaign medals.', go: () => start('achievements') },
         ...(full ? [{ ...full, picture: 'spyglass' as const, go: () => pressFullscreen(() => this.pauseInput(true), () => this.pauseInput(false)) }] : []),
         ...(install ? [{ ...install, picture: 'crate' as const, go: () => pressInstall(() => this.pauseInput(true), () => this.pauseInput(false)) }] : []),
@@ -308,6 +308,7 @@ export class TitleScene extends Phaser.Scene {
       items.push(
         { label: 'Units', picture: 'kepi', hint: 'Every kind of unit on both sides: what it is good at, and its base stats.', go: () => start('units') },
         { label: 'Gallery', picture: 'portrait', hint: 'Every portrait in the game: the commanders of both sides, with a closer look at each. The music is here too.', go: () => start('gallery') },
+        { label: 'Replays', picture: 'spyglass', hint: 'Your latest battles, kept to be watched again from the first shot to the last. You can save one to a file, or load one from a friend.', go: () => start('replays') },
         { label: 'Back', picture: 'back', hint: 'Back to the main menu. Esc does the same.', go: () => this.showMenu('main') },
       );
     } else {

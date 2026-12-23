@@ -97,7 +97,7 @@ const isRoad = (t: Terrain | null) => t === 'road' || t === 'bridge' || t === 'h
 
 /** The whole map as one texture, painted the first time that it is needed. */
 export function mapTexture(scene: Phaser.Scene, state: GameState): string {
-  const key = `map-${state.scenario.id}${worksStamp(state)}`;
+  const key = `map-${state.scenario.id}${state.scenario.oldMap ?? ''}${worksStamp(state)}`;
   if (scene.textures.exists(key)) return key;
   const { width, height } = state.scenario;
   const big = document.createElement('canvas');

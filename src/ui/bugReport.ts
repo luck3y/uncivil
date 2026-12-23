@@ -6,6 +6,8 @@ import { strength } from '../engine/rules';
 import type { GameState } from '../engine/types';
 import { medalFor } from '../medals';
 import { planOf } from '../scenario/campaigns';
+import type { Replay } from '../replay';
+import { replayCode } from '../replays';
 import { otherTabs } from '../tabs';
 import { getDifficulty } from '../engine/difficulty';
 
@@ -57,6 +59,12 @@ export function noteBattle(state: GameState, how = ''): void {
   facts = [];
   lastBattle = state;
   lastHow = how;
+}
+
+/** Where the replay of that battle, as far as it has gone, is to be had. */
+let replayOf: (() => Replay) | null = null;
+export function noteReplay(get: (() => Replay) | null): void {
+  replayOf = get;
 }
 
 /** Keep the last few errors the page has thrown, for the report. */
@@ -137,6 +145,9 @@ export function openBugReport(onClose: () => void): void {
     document.head.append(style);
   }
   const d = details();
+  // the whole battle, to be played again by whoever reads the report; too long for the link
+  let replay = '';
+  const packed = replayOf ? replayCode(replayOf()).then((code) => void (replay = code && code.length < 30000 ? code : '')) : null;
   const root = document.createElement('div');
   root.id = 'bug-report';
   root.innerHTML = `
@@ -169,7 +180,12 @@ export function openBugReport(onClose: () => void): void {
   const send = root.querySelector<HTMLButtonElement>('.send')!;
   const link = root.querySelector<HTMLAnchorElement>('.form-link')!;
 
-  const fields = () => {
+  void packed?.then(() => {
+    const pre = root.querySelector('pre');
+    if (replay && pre) pre.textContent += `\nA replay of the battle (${Math.ceil(replay.length / 1024)} KB)`;
+  });
+
+  const fields = (whole = false) => {
     const p = new URLSearchParams();
     p.set(ENTRY.what, what.value.trim());
     p.set(ENTRY.expected, expected.value.trim());
@@ -178,7 +194,7 @@ export function openBugReport(onClose: () => void): void {
     p.set(ENTRY.battle, d.battle);
     p.set(ENTRY.turn, d.turn);
     p.set(ENTRY.browser, d.browser);
-    p.set(ENTRY.log, d.log);
+    p.set(ENTRY.log, whole && replay ? `${d.log}\n\nReplay: ${replay}` : d.log);
     return p;
   };
   // the same report as a filled-in form, for when sending from here does not work
@@ -213,8 +229,9 @@ export function openBugReport(onClose: () => void): void {
     send.disabled = true;
     note.textContent = 'Sending…';
     try {
+      await packed;
       // Google Forms takes a plain form post; the answer cannot be read from here, so a network failure is all we can catch
-      await fetch(`${FORM}/formResponse`, { method: 'POST', mode: 'no-cors', body: fields() });
+      await fetch(`${FORM}/formResponse`, { method: 'POST', mode: 'no-cors', body: fields(true) });
       form.innerHTML = `<h2>Thank you</h2><p>Your report has been sent. It helps make the game better.</p>
         <div class="buttons"><button type="button" class="close">Close</button></div>`;
       const btn = form.querySelector<HTMLButtonElement>('.close')!;

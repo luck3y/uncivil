@@ -4,6 +4,7 @@ The major changes to how the game plays, the latest first. The main menu shows t
 
 ## December 23, 2026
 
+- Replays: your last 30 battles are kept under Intel, to be watched again move by move, saved to a file or loaded from one
 - Island No. 10, Stones River, Champion Hill, Fort Wagner and Chickamauga: the computer now fights for the objective itself, and drives off whoever stands on it. Armies hold together longer there, and the garrisons at Island No. 10 and Fort Wagner no longer break, so the place has to be taken, with a turn or two more to do it
 - The computer now plays on Easy unless you choose otherwise, as the game is still being balanced. Normal and Hard are in the Options
 - Ammunition, a new advanced rule, off until you turn it on: units carry 4 volleys, or 3 for guns, and get more from ordnance wagons, a new unit that comes with the rule

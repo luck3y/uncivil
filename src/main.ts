@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import { AchievementsScene } from './scenes/AchievementsScene';
+import { ReplaysScene } from './scenes/ReplaysScene';
 import { UnitsScene } from './scenes/UnitsScene';
 import { BattleScene } from './scenes/BattleScene';
 import { CampaignScene } from './scenes/CampaignScene';
@@ -38,7 +39,7 @@ void Promise.all([updateAtStart(), loadFonts()]).then(([reloading]) => {
     // index.html centers it; if Phaser did as well, it would be pushed too far
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.NO_CENTER },
     input: { activePointers: 2 }, // two fingers, to zoom the campaign map
-    scene: [TitleScene, SelectScene, CampaignScene, CampaignsScene, GalleryScene, AchievementsScene, UnitsScene, BattleScene],
+    scene: [TitleScene, SelectScene, CampaignScene, CampaignsScene, GalleryScene, AchievementsScene, UnitsScene, ReplaysScene, BattleScene],
   });
   startFarGuns();
   startOffline();
