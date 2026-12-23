@@ -47,7 +47,11 @@ The main menu is a column of buttons: **Play game**, **Units**, **Achievements**
 
 **Full screen** does what the device allows (`src/ui/fullscreen.ts`). On computers, Android and iPads it hides the browser, and on
 Android it also turns the game sideways. Where the browser only lets the game be installed, it asks to install it. On an iPhone it
-shows how to add the game to the home screen, where it opens without the browser's bars. It is not shown in a game opened that way.
+shows how to add the game to the home screen, where it opens without the browser's bars. It is not shown in a game that already fills the screen that way.
+
+**Installing:** the game can be installed like an app, and then also plays without a network. In Chrome or Edge on a computer, use the install
+button at the right end of the address bar; on Android, **Install app** or **Add to Home screen** in the browser's menu; on an iPhone or iPad, Safari's
+**Share** and then **Add to Home Screen**. The first time it opens it fetches the rest of its files, about 15 MB, in the background.
 
 Beat the computer in a battle and you earn a medal for it, in bronze, silver or gold for one to three stars. The stars depend on how much of your army is left. **Achievements** on the main menu keeps your best for every battle.
 
@@ -257,7 +261,10 @@ newspaper.
 Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
 (`.github/workflows/deploy.yml`), unless only notes (`.md`) or `art/` changed. The build writes its commit into
 `version.json`: a game that finds a newer one there when it starts reloads itself, and one left open offers
-**Get the new version** on the main menu (`src/ui/update.ts`). One-time setup in the GitHub repo:
+**Get the new version** on the main menu (`src/ui/update.ts`). The build also lists its files
+in `files.json`. A service worker (`public/sw.js`, with `src/ui/offline.ts`) keeps them for playing without a network, but always asks
+the network for the page first, so an installed game updates in the same way. The dev server doesn't use it; `npm run build` and
+`npm run preview` do. One-time setup in the GitHub repo:
 **Settings > Pages > Source: GitHub Actions**. The game is then at
 `https://<your-user>.github.io/<repo-name>/`.
 

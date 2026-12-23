@@ -14,7 +14,7 @@ const doc = document as OldDocument;
 const page = document.documentElement as OldElement;
 
 /** Opened from the home screen, so without the browser's bars already. Asked once, before any full screen of our own. */
-const installed =
+export const installed =
   matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
 let install: InstallEvent | null = null;
@@ -30,7 +30,8 @@ export const isFullscreen = (): boolean => !!(doc.fullscreenElement || doc.webki
 /** What the button says and explains here, or null when the game already has the whole screen for good. */
 export function fullscreenButton(): { label: string; hint: string } | null {
   if (isFullscreen()) return { label: 'Leave full screen', hint: 'Bring the browser back.' };
-  if (installed) return null;
+  // installed on a computer, the game has a window of its own, which can still fill the screen
+  if (installed && (matchMedia('(display-mode: fullscreen)').matches || !allowed())) return null;
   if (allowed()) return { label: 'Full screen', hint: "Hide the browser and give the game the whole screen. Press this again to go back." };
   if (install) return { label: 'Full screen', hint: 'Install the game on this device, so that it opens without the browser around it.' };
   return { label: 'Full screen', hint: 'How to get the game without the browser around it on this device.' };

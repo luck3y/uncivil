@@ -1,4 +1,5 @@
 {
+  "id": "/",
   "name": "Most Uncivil",
   "short_name": "Most Uncivil",
   "description": "Turn-based battles of the American Civil War.",
@@ -6,6 +7,7 @@
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",
+  "categories": ["games"],
   "background_color": "#1b1712",
   "theme_color": "#1b1712",
   "icons": [

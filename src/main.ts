@@ -9,6 +9,7 @@ import { TitleScene } from './scenes/TitleScene';
 import { startFarGuns } from './audio/farGuns';
 import { loadFonts } from './ui/fonts';
 import { watchErrors } from './ui/bugReport';
+import { startOffline } from './ui/offline';
 import { updateAtStart } from './ui/update';
 import { GAME_H, GAME_W } from './ui/theme';
 
@@ -35,6 +36,7 @@ void Promise.all([updateAtStart(), loadFonts()]).then(([reloading]) => {
     scene: [TitleScene, SelectScene, CampaignScene, GalleryScene, AchievementsScene, UnitsScene, BattleScene],
   });
   startFarGuns();
+  startOffline();
   // the dev server only: the build leaves this out, so the live site has no such handle
   if (import.meta.env.DEV) window.__game = game;
 });
