@@ -1,0 +1,17 @@
+Portraits 26b: Fort Wagner
+==========================
+
+Made with PixelLab by Claude for Ken, from the prompts in portraits-26-prompts.md. Five pictures cut up and set side by side.
+build_portraits.py cuts the men out and puts them after Valle on the game's sheet 26. Each cell is 64x64 pixels.
+
+  1,1  Quincy A. Gillmore, Union (id: gillmore)
+  2,1  George Crockett Strong, Union (id: gcstrong)
+  3,1  Haldimand S. Putnam, Union (id: hsputnam)
+  4,1  Robert Gould Shaw, 54th Massachusetts, Union (id: rgshaw)
+  5,1  William H. Carney, 54th Massachusetts, Union (id: whcarney)
+  6,1  Lewis H. Douglass, 54th Massachusetts, Union (id: lhdouglass)
+  7,1  Peter C. Gaillard, Confederate (id: gaillard)
+  8,1  Johnson Hagood, Confederate (id: jhagood)
+
+The looks come from photographs, all of them on Wikipedia but Gaillard's, which is on his page of Find a Grave: https://www.findagrave.com/memorial/7919240
+Carney is drawn from the photograph of about 1864, with the flag, not from the well-known one of him when he was old.

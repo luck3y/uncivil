@@ -334,7 +334,7 @@ for i, spots in ((7, ((31, 1), (22, 2), (47, 8), (9, 19), (51, 54))), (8, ((9, 2
                  (11, ((8, 37),)), (12, ((13, 42),)), (13, ((51, 11), (51, 28), (50, 29)))):
     for x, y in spots:
         twentyfifth.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
-# nine of Glorieta Pass: Slough takes the last place on sheet 25, and the others start sheet 26, which has room for 8 more
+# nine of Glorieta Pass: Slough takes the last place on sheet 25, and the others start sheet 26
 glorieta = lift(26, ((0, 64),), tuple(range(0, 576, 64)), 576)
 twentysixth = Image.new('RGBA', (4 * CELL, 4 * CELL))
 for i in range(9):
@@ -349,4 +349,12 @@ for i, spots in ((0, ((38, 3), (40, 4), (13, 9), (7, 17), (49, 19), (5, 20), (50
     for x, y in spots:
         twentysixth.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
 save(twentyfifth, 25)
+# eight of Fort Wagner, after Valle
+wagner = lift('26b', ((0, 64),), tuple(range(0, 512, 64)), 512)
+twentysixth.paste(wagner, (0, 2 * CELL))
+# white specks in Gillmore's hair and a lock of Putnam's that was only an outline are filled in; pale specks beside Putnam and Shaw go
+for i, color, spots in ((8, (47, 25, 18, 255), ((7, 15), (7, 16), (6, 17), (5, 18))), (10, (40, 18, 11, 255), ((45, 3), (46, 3), (46, 4), (47, 4), (47, 5), (48, 6))),
+                        (10, (0, 0, 0, 0), ((6, 18), (7, 18), (10, 49))), (11, (0, 0, 0, 0), ((54, 53),))):
+    for x, y in spots:
+        twentysixth.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), color)
 save(twentysixth, 26)

@@ -599,13 +599,14 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'whmartin', 'watkins', 'featherston', 'slough',
     ],
   },
-  // with room for 8 more
   {
     key: 'portraits-26',
     url: new URL('../assets/portraits/portraits-26.png', import.meta.url).href,
     who: [
       'tappan', 'chivington', 'mchaves', 'scurry',
       'pyron', 'raguet', 'shropshire', 'valle',
+      'gillmore', 'gcstrong', 'hsputnam', 'rgshaw',
+      'whcarney', 'lhdouglass', 'gaillard', 'jhagood',
     ],
   },
   // these two are only in the gallery so far
