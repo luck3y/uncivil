@@ -159,8 +159,9 @@ and from `portraits-25c-sheet.png` those of Kennesaw Mountain: Harker, McCook, F
 Tappan, Chivington, Chaves, Scurry, Pyron, Raguet, Shropshire, Valle;
 and from `portraits-26b-sheet.png` those of Fort Wagner: Gillmore, Strong, Putnam, Shaw, Carney, Lewis Douglass, Gaillard, Hagood.
 `portraits-27-sheet.png` has the people of Fort Sanders, from [portraits-27-prompts.md](portraits-27-prompts.md): Benjamin, Judge, Humphreys, Bryan; and Poe, who takes his old place on the game's sheet 21, where he was a guess.
-The game's sheet 27 has room for 12 more: make them two at a time (PixelLab mixes up three in a row), as `portraits-27b-sheet.png` and so on,
-and have `build_portraits.py` paste them in after Bryan.
+`portraits-27b-sheet.png` has the people of New Market, from [portraits-27b-prompts.md](portraits-27b-prompts.md): Stahel, Thoburn, du Pont, Wharton, Patton, Imboden, Shipp.
+The game's sheet 27 has room for 5 more: make them two at a time (PixelLab mixes up three in a row), as `portraits-27c-sheet.png`,
+and have `build_portraits.py` paste them in after Shipp.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the

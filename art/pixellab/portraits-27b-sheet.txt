@@ -1,0 +1,15 @@
+Portraits 27b: New Market
+=========================
+
+Made with PixelLab by Claude for Ken, from the prompts in portraits-27b-prompts.md. Five pictures cut up and set side by side.
+build_portraits.py puts them on the game's sheet 27, after Bryan. Each cell is 64x64 pixels.
+
+  1,1  Julius Stahel, Union (id: stahel)
+  2,1  Joseph Thoburn, Union (id: thoburn)
+  3,1  Henry A. du Pont, 5th U.S. Artillery, Union (id: hadupont)
+  4,1  Gabriel C. Wharton, Confederate (id: wharton)
+  5,1  George S. Patton, the general's grandfather, Confederate (id: gspatton)
+  6,1  John D. Imboden, Confederate (id: imboden)
+  7,1  Scott Shipp, commandant of the VMI cadets, Confederate (id: shipp)
+
+All seven follow photographs (Patton a painting). Shipp's is from about 1880, taken back to 24; du Pont's is from about 1861.

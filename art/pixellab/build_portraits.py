@@ -366,7 +366,15 @@ for i, color, spots in ((8, (47, 25, 18, 255), ((7, 15), (7, 16), (6, 17), (5, 1
     for x, y in spots:
         twentysixth.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), color)
 save(twentysixth, 26)
-# four of Fort Sanders, with room for 12 more; the fifth man, Poe, is on sheet 21
+# four of Fort Sanders; the fifth man, Poe, is on sheet 21
 twentyseventh = Image.new('RGBA', (4 * CELL, 4 * CELL))
 twentyseventh.paste(sanders.crop((0, 0, 4 * CELL, CELL)), (0, 0))
+# seven of New Market, after Bryan
+market = lift('27b', ((0, 64),), tuple(range(0, 448, 64)), 448)
+# pale specks along the edges
+for i, spots in ((0, ((44, 6), (58, 54))), (1, ((10, 50), (6, 21), (48, 26), (48, 33))), (2, ((43, 33), (17, 39), (7, 49), (60, 59))), (3, ((46, 43),)),
+                 (4, ((50, 24),)), (5, ((48, 13), (49, 16), (5, 20), (5, 25), (47, 26), (6, 31), (10, 49)))):
+    for x, y in spots:
+        market.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
+twentyseventh.paste(market, (0, CELL))
 save(twentyseventh, 27)
