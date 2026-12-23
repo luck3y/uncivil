@@ -185,7 +185,7 @@ const LOOKS: Record<string, Look> = {
   cswinder: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
   crwheat: { face: 'oval', hair: DARK, style: 'wavy', moustache: 'droop', brow: 'stern' },
   jwlatimer: { face: 'oval', hair: BROWN, style: 'short', brow: 'calm' },
-  ghgordon: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'thick', brow: 'stern' },
+  ghgordon: { face: 'oval', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', brow: 'stern' },
   // Monocacy
   etyler: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
   sewardjr: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'droop', brow: 'calm' },
@@ -642,6 +642,15 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'stahel', 'thoburn', 'hadupont', 'wharton',
       'gspatton', 'imboden', 'shipp', 'etyler',
       'sewardjr', 'gedavis', 'mccausland', 'clevans',
+    ],
+  },
+  // with room for 11 more
+  {
+    key: 'portraits-28',
+    url: new URL('../assets/portraits/portraits-28.png', import.meta.url).href,
+    who: [
+      'rtaylor', 'cswinder', 'crwheat', 'jwlatimer',
+      'ghgordon',
     ],
   },
   // these two are only in the gallery so far

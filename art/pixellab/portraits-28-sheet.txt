@@ -1,0 +1,13 @@
+Portraits 28: First Winchester
+==============================
+
+Made with PixelLab by Claude for Ken, from the prompts in portraits-28-prompts.md. Five pictures set side by side.
+build_portraits.py cuts the men out for the game's sheet 28. Each cell is 64x64 pixels.
+
+  1,1  Richard Taylor, Confederate (id: rtaylor)
+  2,1  Charles S. Winder, Confederate (id: cswinder)
+  3,1  Roberdeau Wheat, Louisiana Tigers, Confederate (id: crwheat)
+  4,1  Joseph W. Latimer, the Boy Major, Confederate (id: jwlatimer)
+  5,1  George H. Gordon, Union (id: ghgordon)
+
+All five follow pictures: Taylor, Wheat and Gordon photographs, Winder an engraving, Latimer a painting. Latimer's red collar is from the painting.

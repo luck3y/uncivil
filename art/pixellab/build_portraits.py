@@ -387,3 +387,13 @@ for i in range(5):
     man = monocacy.crop((i % 4 * CELL, i // 4 * CELL, (i % 4 + 1) * CELL, (i // 4 + 1) * CELL))
     twentyseventh.paste(man, ((i + 11) % 4 * CELL, (i + 11) // 4 * CELL))
 save(twentyseventh, 27)
+# five of First Winchester, with room for 11 more
+twentyeighth = Image.new('RGBA', (4 * CELL, 4 * CELL))
+winchester = lift(28, ((0, 64),), tuple(range(0, 320, 64)), 320)
+# pale specks along the edges
+for i, spots in ((0, ((10, 13),)), (1, ((15, 4), (46, 21), (6, 22), (11, 35), (13, 37), (15, 38), (42, 38), (15, 39), (43, 42), (14, 43), (58, 55))), (2, ((28, 0),)),
+                 (3, ((38, 1), (11, 9), (10, 23), (15, 33), (17, 40), (37, 41), (39, 43), (11, 48))), (4, ((45, 18), (43, 21)))):
+    for x, y in spots:
+        winchester.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
+twentyeighth.paste(winchester, (0, 0))
+save(twentyeighth, 28)
