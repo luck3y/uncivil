@@ -105,11 +105,11 @@ export class CampaignScene extends Phaser.Scene {
     if (!this.textures.exists(MARKERS_KEY)) this.load.spritesheet(MARKERS_KEY, MARKERS_URL, { frameWidth: MARKER_FRAME, frameHeight: MARKER_FRAME }); // stars if it fails
   }
 
-  /** `ending` is set when the last battle has just been fought; `pick` is the open battle chosen to fight next. */
-  create(data?: { ending?: boolean; pick?: string }) {
+  /** `ending` is set when the last battle has just been fought; `pick` is the open battle chosen to fight next; `results` shows the list of results so far, not the map. */
+  create(data?: { ending?: boolean; pick?: string; results?: boolean }) {
     this.reading = false;
     this.lens = null;
-    const phone = (this.phone = phoneScreen(this, () => ({ pick: data?.pick })));
+    const phone = (this.phone = phoneScreen(this, () => ({ pick: data?.pick, results: data?.results })));
     drawBackdrop(this, phone);
     if (!phone) drawHeading(this, 'Campaign');
     music.play('campaign');
@@ -121,9 +121,11 @@ export class CampaignScene extends Phaser.Scene {
     this.openOptions = () => options.toggle(0, 0);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     if (!phone) makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
-    this.input.keyboard?.on('keydown-ESC', () => this.reading || this.scene.start('title'));
+    const listed = !!c && !!data?.results && !!nextBattle(c);
+    this.input.keyboard?.on('keydown-ESC', () => this.reading || (listed ? this.scene.restart({ pick: data?.pick }) : this.scene.start('title')));
 
-    if (c) this.showProgress(c, data?.pick);
+    if (c && listed) this.showResults(c, data?.pick);
+    else if (c) this.showProgress(c, data?.pick);
     else if (phone) {
       this.topBar(phone, 'Campaign', []);
       enlarge(together(this, () => this.chooseSide()), 1.2, 326, 398);
@@ -137,6 +139,24 @@ export class CampaignScene extends Phaser.Scene {
 
   private topBar(phone: PhoneScreen, title: string, buttons: BarButton[]) {
     return phoneBar(this, phone, title, { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [...buttons, { label: 'Options', w: 232, picture: 'gear', go: () => this.openOptions() }]);
+  }
+
+  /** The two pages of a campaign under way: the map, and the list of results. */
+  private tabs(results: boolean, pick?: string) {
+    const go = (to: boolean) => () => this.reading || to === results || this.scene.restart({ pick, results: to });
+    makeButton(this, 236, 20, 130, 42, 'Map', go(false), { fontSize: 19, look: results ? undefined : 'gold' });
+    makeButton(this, 376, 20, 150, 42, 'Results', go(true), { fontSize: 19, look: results ? 'gold' : undefined });
+  }
+
+  /** The results so far, as a list. */
+  private showResults(c: Campaign, pick?: string) {
+    const phone = this.phone;
+    if (!phone) {
+      this.tabs(true, pick);
+      return this.showReport(c, true);
+    }
+    this.topBar(phone, 'Results', [{ label: 'Map', w: 150, go: () => this.reading || this.scene.restart({ pick }) }]);
+    enlarge(together(this, () => this.showReport(c, true)), 1.1, 368, 402);
   }
 
   /** Starting over loses progress, so a phone asks first. */
@@ -368,11 +388,12 @@ export class CampaignScene extends Phaser.Scene {
     const SW = phone ? side : GAME_W - SX - 30;
     const TOP = phone ? PHONE_TOP + 62 : 118;
     if (phone) {
-      this.topBar(phone, campaignName(c), [{ label: 'Start over', w: 190, go: () => this.askStartOver() }]);
+      this.topBar(phone, campaignName(c), [{ label: 'Results', w: 180, go: () => this.reading || this.scene.restart({ pick, results: true }) }, { label: 'Start over', w: 190, go: () => this.askStartOver() }]);
       panel(this, SX, PHONE_TOP, SW, PHONE_BOTTOM - PHONE_TOP);
       const name = this.text(SX + 24, PHONE_TOP + 18, next.title, 28, INK, 'bold');
       name.setScale(Math.min(1, (SW - 48) / name.width));
     } else {
+      this.tabs(false, pick);
       panel(this, SX, 70, SW, 560);
       plaque(this, SX + SW / 2, 82, `${campaignName(c)}: ${next.title}`, plateOf(c.side), { size: 20, centred: true });
     }
@@ -466,15 +487,24 @@ export class CampaignScene extends Phaser.Scene {
     this.scene.restart();
   }
 
-  /** Every battle's result, the points and who won the whole campaign. */
-  private showReport(c: Campaign) {
+  /** Every battle's result, the points and who won the whole campaign; or, `soFar`, who is ahead in one that goes on. */
+  private showReport(c: Campaign, soFar = false) {
+    // in the order they were fought while it goes on, and by date at the end
+    const battles = soFar ? c.order.flatMap((id) => BATTLES.filter((b) => b.id === id && c.results[id])) : BATTLES;
     const { points, left, winner, tieBroken } = standing(c);
     const x = 90;
     const w = GAME_W - 2 * x;
     panel(this, x, 80, w, 560);
     const score = winner === 'confederate' ? `${points.confederate} to ${points.union}` : `${points.union} to ${points.confederate}`;
-    const title = winner ? `The ${winner === 'union' ? 'Union' : 'Confederacy'} wins the campaign${tieBroken ? ' on a tiebreak' : ''}, ${score}` : `The campaign is a draw, ${score}`;
-    plaque(this, GAME_W / 2, 112, title, plateOf(winner), { size: 28, centred: true, max: w - 40 });
+    const ahead = points.union === points.confederate ? null : winner;
+    const title = soFar
+      ? !battles.length
+        ? 'No battles fought yet'
+        : ahead
+          ? `The ${ahead === 'union' ? 'Union' : 'Confederacy'} is ahead, ${score}`
+          : `The points are level, ${score}`
+      : winner ? `The ${winner === 'union' ? 'Union' : 'Confederacy'} wins the campaign${tieBroken ? ' on a tiebreak' : ''}, ${score}` : `The campaign is a draw, ${score}`;
+    plaque(this, GAME_W / 2, 112, title, plateOf(soFar ? ahead : winner), { size: 28, centred: true, max: w - 40 });
 
     const cols = [x + 30, x + 195, x + 465, x + 660, x + 755, x + 850, x + 935, x + 1015];
     const row = (y: number, cells: string[], size: number, color = INK, style = '') =>
@@ -487,7 +517,7 @@ export class CampaignScene extends Phaser.Scene {
     const right = x + w - 56; // the scrollbar is beyond
     const percent = (v?: number) => (v === undefined ? '–' : v > 0 && v < 0.01 ? '<1%' : `${Math.round(v * 100)}%`);
     // fewer rows, and higher, for a finger
-    const shown = Math.min(this.phone ? 7 : 12, BATTLES.length);
+    const shown = this.phone ? 7 : 12;
     const rowH = (12 * 29) / shown;
     const size = this.phone ? 18 : 16;
     let list: Phaser.GameObjects.Container | null = null;
@@ -509,23 +539,26 @@ export class CampaignScene extends Phaser.Scene {
       list?.destroy();
       list = this.add.container(0, 0);
       holder.add(list);
-      BATTLES.slice(from, from + shown).forEach(addRow);
+      battles.slice(from, from + shown).forEach(addRow);
     };
     for (let i = 0; i < shown; i++) rule.lineBetween(x + 24, 198 + i * rowH, right, 198 + i * rowH);
-    const bar = makeScrollbar(this, right + 12, 198, shown * rowH, { total: BATTLES.length, visible: shown, onScroll: showRows, drag: right - x, paused: () => this.reading });
+    const bar = makeScrollbar(this, right + 12, 198, shown * rowH, { total: battles.length, visible: shown, onScroll: showRows, drag: right - x, paused: () => this.reading });
     this.input.keyboard?.on('keydown-UP', () => this.reading || bar.scrollTo(top - 1));
     this.input.keyboard?.on('keydown-DOWN', () => this.reading || bar.scrollTo(top + 1));
     showRows(0);
+    if (soFar) bar.scrollTo(battles.length - shown); // the latest is at the bottom
     const y = 198 + shown * rowH + 15;
     rule.lineStyle(3, 0x2b2419, 1).lineBetween(x + 24, y - 14, x + w - 24, y - 14);
     row(y, ['Total', `Union ${victories(c, 'union')}, Confederate ${victories(c, 'confederate')}`, '', '', percent(left?.union), percent(left?.confederate), String(points.union), String(points.confederate)], 18, INK, 'bold');
 
-    const notes = [inWords('Click a battle to read its newspaper or fight it again.'), `${WIN_POINTS} points for a win, ${LOSS_POINTS} for a loss.`];
-    if (tieBroken) notes.push(`The points are level, so the side with more of its army left on average wins.`);
-    if (c.side) notes.push(`You led the ${SIDE_COLORS[c.side].name} side and won ${victories(c, c.side)} of ${BATTLES.length} battles.`);
-    notes.push('However these battles went, the real war ended with the Union restored and slavery abolished.');
+    const notes = [battles.length ? inWords('Click a battle to read its newspaper or fight it again.') : 'Battles are listed here once they have been fought.', `${WIN_POINTS} points for a win, ${LOSS_POINTS} for a loss.`];
+    if (tieBroken && !soFar) notes.push(`The points are level, so the side with more of its army left on average wins.`);
+    const to = BATTLES.length - battles.length;
+    if (c.side && soFar && battles.length) notes.push(`You lead the ${SIDE_COLORS[c.side].name} side, and have won ${victories(c, c.side)} of ${battles.length} so far, with ${to} still to come.`);
+    else if (c.side && !soFar) notes.push(`You led the ${SIDE_COLORS[c.side].name} side and won ${victories(c, c.side)} of ${BATTLES.length} battles.`);
+    if (!soFar) notes.push('However these battles went, the real war ended with the Union restored and slavery abolished.');
     this.text(GAME_W / 2, y + 18, notes.join(' '), 14, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
-    if (this.phone) return; // they are in its top bar
+    if (this.phone || soFar) return; // they are in its top bar
     makeButton(this, GAME_W / 2 - 140, GAME_H - 64, 280, 46, 'New campaign', () => this.newCampaign(), { fontSize: 21 });
     makeButton(this, GAME_W - 270, GAME_H - 64, 240, 46, 'How the war ended', () => this.showEnding());
   }
