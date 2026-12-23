@@ -1,0 +1,18 @@
+Professor Lowe's balloon, the Intrepid
+======================================
+
+Made with PixelLab (Pro Flash), from a prompt written for it. One picture, 128x192 pixels, transparent
+background, the basket empty. A gas balloon seen from the side, light from the upper left. No season.
+
+Pixels are counted from 0 at the top left.
+
+  Balloon and basket   x 8-115, y 2-184
+  Blue band            level and plain, left empty for the name; no net across it
+  Wooden ring          its lower edge is at y 115
+  Basket               x 34-87; the dark opening is y 153-156, the front from y 157 down
+  Room for a man       between the ropes, y 116-156
+
+To put a man in the basket: draw the balloon, then the man, then the balloon again from y 157 down.
+The poses in professor-lowe-*.png fit with their top left corner at x 38, y 117.
+
+Seventeen stray white pixels along the ropes and the neck were made brown by hand.

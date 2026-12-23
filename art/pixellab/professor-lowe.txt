@@ -1,0 +1,15 @@
+Professor Thaddeus Lowe, whole figure
+=====================================
+
+Made with PixelLab (Pro Flash), from his portrait (first cell of portraits-20.png). Dark hair, curled
+moustache, dark frock coat, no uniform, facing right. Transparent background. No season.
+
+Three pictures, 64x64 pixels each. Head, body and feet are in the same place in all three, so they can
+be swapped:
+
+  professor-lowe-telescope.png   looking through a brass telescope
+  professor-lowe-notebook.png    writing in a notebook; his head is one pixel lower
+  professor-lowe-pointing.png    pointing up and to the right, calling out
+
+The moustache was made thicker by hand in the telescope picture; the other two were made from that one.
+To stand him in the balloon's basket, see balloon-sheet.txt.

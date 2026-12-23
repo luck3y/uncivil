@@ -170,8 +170,8 @@ export interface DialogLine {
   places?: (string | Point)[];
   /** Where the speaker is for this line, when that is not where their units are. */
   from?: Point;
-  /** Professor Lowe's balloon hangs over the map for this line, with him in it. It floats in for the first such line, and away after the last. */
-  balloon?: boolean;
+  /** Professor Lowe's balloon hangs over the map for this line, with him in it doing this. It floats in for the first such line, and away after the last. */
+  balloon?: 'telescope' | 'notebook' | 'pointing';
 }
 
 export type GameEventTrigger = 'start' | 'turnStart' | 'afterAction';

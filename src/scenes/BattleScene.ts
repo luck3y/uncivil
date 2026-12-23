@@ -2960,6 +2960,7 @@ export class BattleScene extends Phaser.Scene {
         const at = characters.find((c) => c.id === 'lowe')?.at;
         this.balloon = floatBalloon(this, typeof at === 'object' ? at.x : 11, height, this.phone.active);
       }
+      if (line.balloon) this.balloon?.pose(line.balloon);
       // he is in the basket, for all to see
       const aloft = (c: Character) => !!this.balloon && c.id === 'lowe';
       if (ch.side !== 'neutral' && me.spot && !aloft(ch)) about.markers.push({ ch, spot: me.spot, speaking: true });

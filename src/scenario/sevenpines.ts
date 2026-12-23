@@ -232,12 +232,12 @@ export const SEVEN_PINES: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'narrator', balloon: true, text: "Professor Lowe of the Balloon Corps goes up to have a look, with a telegraph wire down to the ground. From a thousand feet he can see the whole battle." },
-        { speaker: 'lowe', balloon: true, text: 'The big balloon needed another hour of gas, and we did not have an hour. So I filled it from the small one, through a camp kettle with no bottom.', to: '' },
-        { speaker: 'lowe', balloon: true, text: 'To General McClellan: the enemy is attacking in large force on the Williamsburg Road. I can see all of it.', to: 'mcclellan', places: ['Williamsburg Road'] },
-        { speaker: 'mcclellan', balloon: true, text: 'How large? Mr. Pinkerton says two hundred thousand.', to: 'lowe' },
-        { speaker: 'lowe', balloon: true, text: 'I counted them, sir. It is a good deal fewer.', to: 'mcclellan' },
-        { speaker: 'mcclellan', balloon: true, text: 'Then he is not high enough.' },
+        { speaker: 'narrator', balloon: 'telescope', text: "Professor Lowe of the Balloon Corps goes up to have a look, with a telegraph wire down to the ground. From a thousand feet he can see the whole battle." },
+        { speaker: 'lowe', balloon: 'notebook', text: 'The big balloon needed another hour of gas, and we did not have an hour. So I filled it from the small one, through a camp kettle with no bottom.', to: '' },
+        { speaker: 'lowe', balloon: 'pointing', text: 'To General McClellan: the enemy is attacking in large force on the Williamsburg Road. I can see all of it.', to: 'mcclellan', places: ['Williamsburg Road'] },
+        { speaker: 'mcclellan', balloon: 'telescope', text: 'How large? Mr. Pinkerton says two hundred thousand.', to: 'lowe' },
+        { speaker: 'lowe', balloon: 'notebook', text: 'I counted them, sir. It is a good deal fewer.', to: 'mcclellan' },
+        { speaker: 'mcclellan', balloon: 'telescope', text: 'Then he is not high enough.' },
       ],
     },
     {
