@@ -507,7 +507,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Resumed from the main menu, where the player may have changed some settings. */
   private comeBack() {
-    music.play(crabAlive(this.state) ? 'crab' : 'battle');
+    this.playMusic();
     this.quieten(this.testing);
     this.voiceLabel?.setText(this.voiceLabelText());
     this.lineMs = 0;
@@ -2087,8 +2087,14 @@ export class BattleScene extends Phaser.Scene {
     this.scene.switch('title');
   }
 
+  /** The marches, the player's own side's first, or the crab's music while it is up. */
+  private playMusic() {
+    const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
+    music.play(crabAlive(this.state) ? 'crab' : 'battle', human.length === 1 ? human[0] : null);
+  }
+
   private buildMusic() {
-    music.play(crabAlive(this.state) ? 'crab' : 'battle');
+    this.playMusic();
     // the tune's name goes below the eval bar's figure, clear of it
     const bar = hasRule(this.state, 'evalbar');
     this.optionsOpen = addAudioControls(this, GAME_W - 134, 8, MAP_X + (bar ? 26 : 10), MAP_Y + (bar ? 28 : 8), () => {
@@ -3035,7 +3041,7 @@ export class BattleScene extends Phaser.Scene {
   private async crabDies(c: Crab, despawned = false) {
     const v = this.crabViews.get(c.id);
     const last = !crabAlive(this.state);
-    if (last) music.play('battle');
+    if (last) this.playMusic();
     if (despawned) {
       // it says it is going, then burrows down slowly, throwing up dirt
       const mid = crabMiddle(c);

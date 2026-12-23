@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { ALL_TUNES, music, tuneLength } from '../audio/music';
 import { CRAB_TUNE } from '../audio/crabTune';
-import { TITLE_TUNE, type TuneDef } from '../audio/tunes';
+import type { TuneDef } from '../audio/tunes';
 import { sfx } from '../audio/sfx';
 import { leadsInBattle } from '../scenario/forces';
 import { everyone, type Person, type Tab } from '../scenario/people';
@@ -25,6 +25,8 @@ const TOP = 88;
 const FAINT = '#6b5d42';
 
 const TUNE_H = 68;
+const TUNE_ROWS = 8;
+const WHERE = { menus: 'Menus', campaign: 'Campaign map', battle: 'Battles' };
 
 const TABS: [Tab | 'music', string][] = [
   ['union', 'Union'],
@@ -44,6 +46,9 @@ export class GalleryScene extends Phaser.Scene {
   private progress: Phaser.GameObjects.Rectangle | null = null;
   private foot: Phaser.GameObjects.Text | null = null;
   private bar!: Scrollbar;
+  private tuneBar!: Scrollbar;
+  /** The first tune on the screen. */
+  private tuneRow = 0;
   private people: Person[] = [];
   private grid: Phaser.GameObjects.Container | null = null;
   private detail: Phaser.GameObjects.Container | null = null;
@@ -86,7 +91,7 @@ export class GalleryScene extends Phaser.Scene {
     drawHeading(this, 'Gallery');
     music.play('title');
     addAudioControls(this, GAME_W - 134, 14, 206, GAME_H - 52, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }));
-    const off = music.onChange(() => this.tab === 'music' && this.showRows());
+    const off = music.onChange(() => this.tab === 'music' && this.followTune());
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       off();
       sfx.hush();
@@ -98,7 +103,9 @@ export class GalleryScene extends Phaser.Scene {
       this.tab = TABS[i][0];
       if (this.tab !== 'music') music.play('title'); // whatever was picked on the Music tab stops
       marks.clear().lineStyle(4, 0xf0b92c, 1).strokeRect(222 + i * 166, 18, 158, 44);
-      this.bar.reset(this.tab === 'music' ? 1 : Math.ceil(this.shown().length / COLS));
+      const listening = this.tab === 'music';
+      this.tuneBar.reset(listening ? this.tunes().length : 1);
+      this.bar.reset(listening ? 1 : Math.ceil(this.shown().length / COLS));
     };
     TABS.forEach(([tab, name], i) => {
       const count = tab === 'music' ? this.tunes().length : this.people.filter((p) => p.tab === tab).length;
@@ -115,7 +122,15 @@ export class GalleryScene extends Phaser.Scene {
       },
       paused: () => !!this.detail,
     });
-    const step = (people: number, rows: number) => (this.detail ? this.turnDetail(people) : this.bar.scrollTo(this.row + rows));
+    this.tuneBar = makeScrollbar(this, 1204, 92, 536, {
+      total: 1,
+      visible: TUNE_ROWS,
+      onScroll: (row) => {
+        this.tuneRow = row;
+        if (this.tab === 'music') this.showRows();
+      },
+    });
+    const step = (people: number, rows: number) => (this.detail ? this.turnDetail(people) : this.tab === 'music' ? this.tuneBar.scrollTo(this.tuneRow + rows) : this.bar.scrollTo(this.row + rows));
     this.input.keyboard?.on('keydown-LEFT', () => step(-1, -ROWS));
     this.input.keyboard?.on('keydown-RIGHT', () => step(1, ROWS));
     this.input.keyboard?.on('keydown-UP', () => step(-1, -1));
@@ -133,18 +148,27 @@ export class GalleryScene extends Phaser.Scene {
     return ALL_TUNES.filter((t) => t !== CRAB_TUNE || crabSeen());
   }
 
+  /** The music has changed: show it, with the tune now playing in view. */
+  private followTune() {
+    const at = this.tunes().findIndex((t) => t.id === music.current?.id);
+    if (at >= 0 && at < this.tuneRow) this.tuneBar.scrollTo(at);
+    else if (at >= this.tuneRow + TUNE_ROWS) this.tuneBar.scrollTo(at - TUNE_ROWS + 1);
+    this.showRows();
+  }
+
   private showTunes(grid: Phaser.GameObjects.Container) {
     const tunes = this.tunes();
     const now = music.current?.id;
-    tunes.forEach((t, i) => {
-      const y = TOP + i * TUNE_H;
+    tunes.slice(this.tuneRow, this.tuneRow + TUNE_ROWS).forEach((t, n) => {
+      const i = this.tuneRow + n;
+      const y = TOP + n * TUNE_H;
       const on = t.id === now;
       if (on) {
         grid.add(this.add.rectangle(LEFT, y, 1140, TUNE_H - 6, 0xf0b92c, 0.28).setOrigin(0));
         grid.add((this.progress = this.add.rectangle(LEFT, y + TUNE_H - 10, 1140, 4, 0xb8860b).setOrigin(0).setScale(0, 1)));
       }
       const seconds = Math.round(tuneLength(t));
-      const where = t === TITLE_TUNE ? 'Menus' : t === CRAB_TUNE ? 'The giant crab' : 'Battles';
+      const where = t === CRAB_TUNE ? 'The giant crab' : WHERE[t.where ?? 'battle'] + (t.side ? `  ·  ${SIDE_COLORS[t.side].name}` : '');
       grid.add([
         makeButton(this, LEFT + 10, y + 9, 96, 42, on ? 'Stop' : 'Play', () => (on ? music.stop() : music.playChosen([...tunes.slice(i), ...tunes.slice(0, i)])), { look: on ? 'gold' : 'cream', fontSize: 17 }),
         this.add.text(LEFT + 126, y + 8, t.title, { ...lettering(20, 'bold'), color: INK }),

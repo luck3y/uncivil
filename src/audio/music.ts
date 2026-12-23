@@ -9,16 +9,18 @@ import { fieldMusic } from './fieldMusic';
 import { loudness } from '../ui/settings';
 import { parlor } from './parlor';
 import { Players } from './players';
-import { MARCHES, TITLE_TUNE, type TuneDef } from './tunes';
+import { CAMPAIGN_TUNE, MARCHES, MENU_TUNES, TITLE_TUNE, type TuneDef } from './tunes';
 
 /** 'crab' is the giant crab's boss music, looping without a gap while it lives. 'chosen' is a tune picked in the Gallery, and the rest after it. */
-type Playlist = 'title' | 'battle' | 'crab' | 'chosen';
+type Playlist = GameList | 'chosen';
+type GameList = 'title' | 'campaign' | 'battle' | 'crab';
+type Side = 'union' | 'confederate';
 
 /** Every tune in the game. */
-export const ALL_TUNES: TuneDef[] = [TITLE_TUNE, ...MARCHES, CRAB_TUNE];
+export const ALL_TUNES: TuneDef[] = [TITLE_TUNE, ...MENU_TUNES, CAMPAIGN_TUNE, ...MARCHES, CRAB_TUNE];
 
 /** Seconds a tune lasts as the game plays it. For the crab's, one time round. */
-export const tuneLength = (def: TuneDef) => (def === CRAB_TUNE ? crabPerformance() : def === TITLE_TUNE ? parlor(def) : fieldMusic(def)).length;
+export const tuneLength = (def: TuneDef) => (def === CRAB_TUNE ? crabPerformance() : def.style === 'parlor' ? parlor(def) : fieldMusic(def)).length;
 
 const LOOKAHEAD = 0.6; // seconds of audio scheduled ahead
 const TICK_MS = 120;
@@ -41,6 +43,7 @@ class MusicPlayer {
   private timer: number | null = null;
   private playlist: Playlist | null = null;
   private order: TuneDef[] = [];
+  private side: Side | null = null;
   private orderIndex = 0;
   /** Current tune and where we are in it. */
   private tune: Performance | null = null;
@@ -70,7 +73,7 @@ class MusicPlayer {
 
   /** On the menus, rather than in a battle or with the crab. True even while the music is muted. */
   get onMenus(): boolean {
-    return this.playlist === 'title';
+    return this.playlist === 'title' || this.playlist === 'campaign';
   }
 
   /** The tune now playing, even while muted, and how far through it is, 0 to 1. */
@@ -150,7 +153,7 @@ class MusicPlayer {
   }
 
   private sampledLevel() {
-    const march = this.tune ? this.tune.def !== TITLE_TUNE : this.playlist === 'battle';
+    const march = this.tune ? this.tune.def.style === 'fife' : this.playlist === 'battle';
     return march ? FIELD_LEVEL : PARLOR_LEVEL;
   }
 
@@ -168,10 +171,12 @@ class MusicPlayer {
     this.setEnabled(!this.enabled);
   }
 
-  /** Switch playlists. Safe to call repeatedly with the same value. */
-  play(list: 'title' | 'battle' | 'crab') {
+  /** Switch playlists. Safe to call repeatedly with the same value. In a battle, `side` is the one the player leads. */
+  play(list: GameList, side: Side | null = null) {
     if (this.playlist === list) return;
-    this.start(list, list === 'title' ? [TITLE_TUNE] : list === 'crab' ? [CRAB_TUNE] : shuffle([...MARCHES]));
+    this.side = side;
+    const menus = () => shuffle([...MENU_TUNES]);
+    this.start(list, list === 'title' ? [TITLE_TUNE, ...menus()] : list === 'campaign' ? [CAMPAIGN_TUNE, ...menus()] : list === 'crab' ? [CRAB_TUNE] : marches(side));
   }
 
   /** Play the first of these from its beginning, then the others in turn, round and round. */
@@ -221,7 +226,7 @@ class MusicPlayer {
     const def = this.order[this.orderIndex % this.order.length];
     this.orderIndex++;
     if (this.orderIndex >= this.order.length && this.playlist === 'battle') {
-      this.order = shuffle([...MARCHES]);
+      this.order = marches(this.side);
       this.orderIndex = 0;
     }
     this.tune = def === CRAB_TUNE ? crabPerformance() : this.players ? this.sampled(def, this.players) : arrange(def);
@@ -232,7 +237,7 @@ class MusicPlayer {
   }
 
   private sampled(def: TuneDef, players: Players): Performance {
-    const { cues, length } = def === TITLE_TUNE ? parlor(def) : fieldMusic(def);
+    const { cues, length } = def.style === 'parlor' ? parlor(def) : fieldMusic(def);
     return { def, cues: cues.map((c) => ({ at: c.at, play: (_, at) => c.play(players, at) })), length, opensAt: 0 };
   }
 
@@ -267,6 +272,14 @@ class MusicPlayer {
       }, GAP * 1000);
     }
   }
+}
+
+/** The marches in a new order. The player's own side's songs come first, and the enemy's last. */
+function marches(side: Side | null): TuneDef[] {
+  const all = shuffle([...MARCHES]);
+  if (!side) return all;
+  const place = (t: TuneDef) => (t.side === side ? 0 : t.side ? 2 : 1);
+  return all.sort((a, b) => place(a) - place(b));
 }
 
 function shuffle<T>(a: T[]): T[] {

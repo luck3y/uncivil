@@ -6,9 +6,18 @@
 //  - O'Neill's "Music of Ireland" (1903), transcribed by Henrik Norbeck.
 //  - Ryan's Mammoth Collection (Boston, 1883), contributed by Ray Davies.
 //
+// Sources elsewhere, each written out here from the melody alone:
+//  - Project Gutenberg's edition of Osborn Oldroyd's "The Good Old Songs We Used to Sing,
+//    '61 to '65", made from the 1860s sheet music: Battle Cry of Freedom, The Bonnie Blue
+//    Flag, Tenting on the Old Camp Ground. https://www.gutenberg.org/ebooks/21566
+//  - flutetunes.com: Lorena.
+//
 // To add a tune: paste its ABC (single melody line), give it a tempo, done.
 
 export type Style = 'fife' | 'parlor';
+
+/** When a tune is heard. */
+export type Where = 'menus' | 'campaign' | 'battle';
 
 export interface TuneDef {
   id: string;
@@ -17,6 +26,10 @@ export interface TuneDef {
   /** Quarter-note beats per minute. */
   bpm: number;
   style: Style;
+  /** Left out, it is a battle march. */
+  where?: Where;
+  /** Whose song it is: it comes first when the player leads that side. Left out, both sides played it. */
+  side?: 'union' | 'confederate';
   abc: string;
   /** Optional second fife part, same length as the melody. */
   harmony?: string;
@@ -28,6 +41,7 @@ export const TITLE_TUNE: TuneDef = {
   note: 'Irish air, c.1813. A favourite of the Irish Brigade and played on both sides.',
   bpm: 76,
   style: 'parlor',
+  where: 'menus',
   abc: `M:4/4
 L:1/8
 K:G
@@ -36,7 +50,74 @@ z2|g2f2 e2fg|f2e2 d2z^d|e3 B B2^d2|e2fg g3D|
 G3 A cBAG|B2d2 g2f>g|e2d2 B>cdB|A4 G2||`,
 };
 
+/** The menus open with the title tune, and these follow it. */
+export const MENU_TUNES: TuneDef[] = [
+  {
+    id: 'lorena',
+    title: 'Lorena',
+    note: 'By Joseph Philbrick Webster, 1857. A homesick love song, sung in both armies.',
+    bpm: 80,
+    style: 'parlor',
+    where: 'menus',
+    abc: `M:4/4
+L:1/16
+K:G
+D2|D6 D3/2F/2 E2D2 B3A|G13/2B/2A E6G2|F6G2 A3G B3A|G14D2|
+D6 D3/2F/2 E2D2 B3A|G13/2B/2A E6E2|D6D2 D2D2E2F2|G12 E3E|
+E6E2 E2E2 G3G|F14F2|B6F2 F2F2 AGF2|E10 F2GFE2|
+D6 D3/2F/2 E2D2 B3A|G13/2B/2A E6E2|D6D2 D2D2E2F2|G14D2|
+D6D2 D2D2 B3A|G8 E6G2|F6G2 A2A2 Ac2B|G14||`,
+  },
+];
+
+/** The campaign map opens with this one. */
+export const CAMPAIGN_TUNE: TuneDef = {
+  id: 'tenting',
+  title: 'Tenting on the Old Camp Ground',
+  note: 'By Walter Kittredge, 1863. A weary soldier\'s wish for the war to end.',
+  bpm: 84,
+  style: 'parlor',
+  where: 'campaign',
+  abc: `M:4/4
+L:1/16
+K:A
+E2|c4c2B2 A4G2F2|F4E4 E8|E2E4D2 D6C2|C12E4|
+c4c4 A6F2|F6E2 E6E2|G6G2 F4E4|A8 z8|
+E2E2E2E2 E4D2E2|F2F4F2 F8|E2E2F2F2 A6A2|B16|
+c2c2c2B2 A4F2F2|F6F2 A6A2|c6c2 c6B2|A16|
+E2E4E2 E8|F2F4F2 F8|E2E2E2E2 F4G4|A14||`,
+};
+
 export const MARCHES: TuneDef[] = [
+  {
+    id: 'battlecry',
+    title: 'Battle Cry of Freedom',
+    note: 'By George F. Root, 1862. The great Union rallying song.',
+    bpm: 112,
+    style: 'fife',
+    side: 'union',
+    abc: `M:4/4
+L:1/16
+K:Bb
+B2c2|d2d2 d3c B4 G3A|B2B2 B3A G8|F4 F3E D2F2 B3c|d8 c4B2c2|
+d2d2 d3c B4 G3A|B2B2 B3A G8|F4 F3E D2F2 B3d|c8 B8|
+f4 d3e f2g4f2|f4 d3e f8|f4 d3e f2g6|f4 d3B c4 B2c2|
+d2d2 d3c B4 G4|B2B2 B3A G8|F4 F3E D2F2 B3d|c8 B4||`,
+  },
+  {
+    id: 'bonnieblue',
+    title: 'The Bonnie Blue Flag',
+    note: 'Words by Harry McCarthy, 1861, to "The Irish Jaunting Car". A Confederate favourite.',
+    bpm: 138,
+    style: 'fife',
+    side: 'confederate',
+    abc: `M:6/8
+L:1/8
+K:F
+C|A2A A2A|BB4B|c2c A2F|G6|f2f e2f|d2c A2F|A2G F2E|F5C|
+A2A A2A|BB4B|c2c A2F|G5c|f3 e2f|ddc A2F|A2G F2E|F5c|
+f5c|e5c|d2d d2d|c5c|f3 c2c|eed c2B|A2B A2G|F5||`,
+  },
   {
     id: 'johnny',
     title: 'When Johnny Comes Marching Home',
@@ -65,6 +146,7 @@ d|Bd ef|gd BG/G/|Bd ef|g2 fg/f/|ed BG|A/B/A/G/ E>G|FA DE/F/|G2 G:|`,
   },
   {
     id: 'battlehymn',
+    side: 'union',
     title: "John Brown's Body",
     note: 'The 1861 camp song whose tune became the Battle Hymn of the Republic.',
     bpm: 104,

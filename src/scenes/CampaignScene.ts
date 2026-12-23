@@ -102,7 +102,7 @@ export class CampaignScene extends Phaser.Scene {
     this.reading = false;
     drawBackdrop(this);
     drawHeading(this, 'Campaign');
-    music.play('title');
+    music.play('campaign');
     const c = getCampaign();
     // a campaign under way keeps the rules it began with; with none, they are chosen for the next one
     const fixed = c ? { rules: () => c.advanced, annihilation: () => c.annihilation, why: 'Locked: a campaign keeps the rules it\nbegan with, but not Show all battles.' } : undefined;

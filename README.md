@@ -557,7 +557,7 @@ Nobody won the real battle, so here either side can win by taking a place.
 
 ## Music
 
-The menu tune is played on sampled instruments: a wooden flute opens it over a guitar, a fiddle
+The menu tunes are played on sampled instruments: a wooden flute opens it over a guitar, a fiddle
 takes it over with a cello underneath, and flute and fiddle finish it together. The game plays it
 note by note (`src/audio/parlor.ts`) from single notes made with [ElevenLabs](https://elevenlabs.io)
 (`src/assets/notes`).
@@ -570,7 +570,11 @@ remembered in your browser. Browsers only start audio after a click or key press
 
 | Where | Tune | Notes |
 | --- | --- | --- |
-| Title | The Minstrel Boy | Irish air, c. 1813; a favourite of the Irish Brigade |
+| Menus | The Minstrel Boy | Irish air, c. 1813; a favourite of the Irish Brigade |
+| Menus | Lorena | Joseph Philbrick Webster, 1857; sung in both armies |
+| Campaign map | Tenting on the Old Camp Ground | Walter Kittredge, 1863 |
+| Battle | Battle Cry of Freedom | George F. Root, 1862; a Union song |
+| Battle | The Bonnie Blue Flag | Words by Harry McCarthy, 1861, to an Irish tune; a Confederate song |
 | Battle | When Johnny Comes Marching Home | Played from its melody "Johnny Fill Up the Bowl"; words by Gilmore, 1863 |
 | Battle | The Girl I Left Behind Me | The standard tune for regiments marching off |
 | Battle | John Brown's Body | 1861 camp song, later the Battle Hymn of the Republic (with a second fife part) |
@@ -580,8 +584,10 @@ remembered in your browser. Browsers only start audio after a click or key press
 
 The Gallery's **Music** tab lists every tune with a button to play it. The crab's joins them once Get crabby has been pressed.
 
-Battle tunes play in shuffled order. All melodies are public domain. The ABC
-transcriptions come from the music21 corpus: Jack Campin's tidied "Colonial and Civil War
+Battle tunes play in shuffled order, but the songs of the side you lead come first and the enemy's last.
+All melodies are public domain. The later songs come from the 1860s sheet music in Project Gutenberg's
+[The Good Old Songs We Used to Sing, '61 to '65](https://www.gutenberg.org/ebooks/21566) and the sources named in
+`src/audio/tunes.ts`. The other ABC transcriptions come from the music21 corpus: Jack Campin's tidied "Colonial and Civil War
 American Fife Music" (2000, from period bandsmen's tunebooks), O'Neill's *Music of
 Ireland* (1903, transcribed by Henrik Norbeck), and Ryan's Mammoth Collection (1883).
 To add a tune, paste its ABC into `src/audio/tunes.ts`.

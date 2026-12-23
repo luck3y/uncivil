@@ -23,8 +23,8 @@ export function parlor(def: TuneDef): { cues: ParlorCue[]; length: number } {
   const loose = () => (Math.random() - 0.5) * 0.016; // nobody keeps perfect time
   const sung = m.notes.filter((n) => n.midi !== null).map((n) => ({ ...n, midi: n.midi! }));
   const top = Math.max(...sung.map((n) => n.t));
-  /** The fiddle comes in with the upbeat to the fifth bar. */
-  const joins = m.pickup + 4 * bar - 1.01;
+  /** The fiddle comes in with the upbeat to the fifth bar, or the ninth if they are short. */
+  const joins = Math.max(4 * bar, 16) - 0.01;
   const middle = m.pickup + Math.round((m.length - m.pickup) / 2 / bar) * bar;
 
   for (const n of sung) {
@@ -52,7 +52,7 @@ export function parlor(def: TuneDef): { cues: ParlorCue[]; length: number } {
       const x = pick[i % pick.length];
       cue(t, (p, at) => p.pluck(x, at + loose(), i ? spb * 1.4 : spb * 2.4, (i ? 0.3 : 0.46) * (0.9 + Math.random() * 0.2), 0.3));
     }
-    if (c.t >= m.pickup + 4 * bar - 1e-6)
+    if (c.t >= joins)
       cue(c.t, (p, at) => p.hold('cello', root < 43 ? root + 12 : root, at, when(c.t + c.d) - when(c.t), 0.24, 0.05));
   }
   cues.sort((a, b) => a.at - b.at);
