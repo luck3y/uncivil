@@ -36,6 +36,24 @@ function enlarged(scene: Phaser.Scene): boolean {
   return true;
 }
 
+/** A side's flag on its own, waving, its upper left corner at x, y: 30 wide and 25 tall. */
+export function makeSideFlag(scene: Phaser.Scene, side: Side, x: number, y: number): Phaser.GameObjects.GameObject {
+  if (!enlarged(scene)) {
+    // the picture failed to load: the side's letter on its color, square for the Union and round for the Confederacy
+    const g = scene.add.graphics();
+    g.fillStyle(SIDE_COLORS[side].dark, 1);
+    if (side === 'union') g.fillRect(3, 1, 23, 23);
+    else g.fillCircle(14.5, 12.5, 12.5);
+    const t = scene.add.text(14.5, 12.5, side === 'union' ? 'U' : 'C', { fontFamily: 'Arial, sans-serif', fontSize: '15px', color: '#ffffff', fontStyle: 'bold' }).setOrigin(0.5);
+    return scene.add.container(x, y, [g, t]);
+  }
+  let wave = 0;
+  const flag = scene.add.image(x, y, BIG, `${side}0`).setOrigin(0).setScale(SCALE);
+  const timer = scene.time.addEvent({ delay: WAVE_MS, loop: true, callback: () => flag.setFrame(`${side}${(wave = (wave + 1) % WAVES)}`) });
+  flag.once(Phaser.GameObjects.Events.DESTROY, () => timer.remove());
+  return flag;
+}
+
 /** An objective's flag. `height` is 1 at the top of the pole and 0 at its foot; `right` is the side of the tile it stands on. */
 export interface ShownFlag {
   x: number;

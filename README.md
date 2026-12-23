@@ -82,7 +82,7 @@ than usual (`HANDICAP`), with a further adjustment when One reprisal a turn is o
 Optional, and off by default except where noted. In the Options window, click **Choose** beside **Advanced rules** to
 tick the ones you want before you start a battle or a campaign. A battle keeps the rules it
 started with, so the list is locked during one. A campaign keeps the rules it was begun with
-until you start over, so the list is locked on the Campaign screen while one is under way, all but **Show all campaign battles**, which only changes what the map shows, and **Contested ground** and **One reprisal a turn**, which can be changed between battles and count from the next one (`OPEN_RULES` in `src/engine/rules.ts`). When a rule becomes standard, whoever has a campaign under way that began before is offered it once, in a **New Changes** box on the main menu, unless they had turned it off themselves (`RULE_NEWS` in `src/engine/rules.ts`, `src/ui/ruleNews.ts`).
+until you start over, so the list is locked on the Campaign screen while one is under way, all but **Show all campaign battles**, which only changes what the map shows, and **Contested ground** and **One reprisal a turn**, which can be changed between battles and count from the next one (`OPEN_RULES` in `src/engine/rules.ts`). When a rule becomes standard, whoever has a campaign under way that began before is offered it once, in a **New Changes** box on the main menu, unless they had turned it off themselves (`RULE_NEWS` in `src/engine/rules.ts`, `src/ui/ruleNews.ts`). The box also tells anyone who has played before about other changes, once, such as the computer now playing on Easy (`GAME_NEWS`, beside it).
 The list also holds **Annihilation** (see Annihilation above).
 
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away. You can't slip through a gap in the enemy line.
@@ -158,7 +158,7 @@ Your browser remembers the sound settings: volumes, **Sounds** and **Music** on 
 dialog voice. It also remembers **Show all campaign battles**. Every other option goes back to its default each time the game loads. Campaign
 progress is kept.
 
-**Computer** sets how hard the computer plays: **Easy**, **Normal** (default) or **Hard**. On Hard its
+**Computer** sets how hard the computer plays: **Easy** (default while the game is still being balanced), **Normal** or **Hard**. On Hard its
 units hit 3% harder. That sounds small, but it adds up over a battle: a side played as well as the
 computer plays wins about 30% of the time against it. On Easy the computer's units hit 5% softer and
 yours hit it 2% harder, and that same side wins about 80% of the time. It only matters in a battle against the computer, not with two players or when you

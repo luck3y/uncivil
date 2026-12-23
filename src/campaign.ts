@@ -1,8 +1,8 @@
 // Campaign progress, remembered in the browser when storage is available.
 
-import { own } from './profiles';
+import { hasPlayed, own } from './profiles';
 import { commanderOf } from './engine/bonus';
-import { dueTurn, fights, RULE_NEWS, ruleList, type AdvancedRule } from './engine/rules';
+import { dueTurn, fights, GAME_NEWS, RULE_NEWS, ruleList, type AdvancedRule } from './engine/rules';
 import type { Career, GameState, Scenario, Side, Unit, UnitSpec, WinReason } from './engine/types';
 import { lineageOf, MAX_STARS, STAR_DAMAGE } from './engine/veterans';
 import { BATTLES } from './scenario/index';
@@ -201,7 +201,7 @@ export function setCampaignRule(rule: AdvancedRule, on: boolean) {
 
 const TOLD_KEY = 'uncivil.told';
 
-/** Which of RULE_NEWS whoever is playing has been told about. */
+/** Which of RULE_NEWS and GAME_NEWS whoever is playing has been told about. */
 function told(): string[] {
   try {
     const v = JSON.parse(localStorage.getItem(own(TOLD_KEY)) ?? '[]') as unknown;
@@ -220,11 +220,28 @@ function missing(c: Campaign, seen: string[]): AdvancedRule[] {
 
 const underWay = () => campaigns().filter((c) => nextBattle(c));
 
-/** Rules to suggest for campaigns under way, and the names of those campaigns. Null when there is nothing to tell, or it has been told. */
-export function ruleNews(): { rules: AdvancedRule[]; names: string[] } | null {
+/** Everything there is to tell has been told. */
+function allTold() {
+  try {
+    localStorage.setItem(own(TOLD_KEY), JSON.stringify([...RULE_NEWS, ...GAME_NEWS].map((n) => n.id)));
+  } catch {
+    /* ignore */
+  }
+}
+
+/**
+ * Rules to suggest for campaigns under way, the names of those campaigns, and other changes to tell about. Null when
+ * there is nothing to tell, or it has been told. To someone who has never played, nothing is a change.
+ */
+export function ruleNews(): { rules: AdvancedRule[]; names: string[]; changes: { name: string; text: string }[] } | null {
+  if (!hasPlayed()) {
+    allTold();
+    return null;
+  }
   const seen = told();
+  const changes = GAME_NEWS.filter((n) => !seen.includes(n.id));
   const behind = underWay().filter((c) => missing(c, seen).length);
-  return behind.length ? { rules: ruleList(behind.flatMap((c) => missing(c, seen))), names: behind.map((c) => planOf(c.plan).name) } : null;
+  return behind.length || changes.length ? { rules: ruleList(behind.flatMap((c) => missing(c, seen))), names: behind.map((c) => planOf(c.plan).name), changes } : null;
 }
 
 /** The player's answer to that: turn the rules on in those campaigns, or not. It is not asked again. */
@@ -233,11 +250,7 @@ export function answerRuleNews(on: boolean) {
   for (const c of underWay()) if (on) c.advanced = ruleList([...c.advanced, ...missing(c, seen)]);
   for (const c of campaigns()) c.news = RULE_NEWS.at(-1)?.id;
   save();
-  try {
-    localStorage.setItem(own(TOLD_KEY), JSON.stringify(RULE_NEWS.map((n) => n.id)));
-  } catch {
-    /* ignore */
-  }
+  allTold();
 }
 
 /** Forget the campaign being played. */

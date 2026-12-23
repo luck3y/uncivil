@@ -98,6 +98,15 @@ export function nobodyHasPlayed(): boolean {
   }
 }
 
+/** Whether whoever is playing has any progress in this browser. */
+export function hasPlayed(): boolean {
+  try {
+    return PROGRESS.some((key) => !['null', '{}'].includes(localStorage.getItem(own(key)) ?? 'null'));
+  } catch {
+    return false;
+  }
+}
+
 /** A battle put aside when somebody else took over, or null. */
 export function battleAside(): unknown {
   try {

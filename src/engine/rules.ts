@@ -269,6 +269,15 @@ export const STANDARD_RULES: readonly AdvancedRule[] = ['contested', 'reprisal']
  */
 export const RULE_NEWS: readonly { id: string; rules: readonly AdvancedRule[] }[] = [{ id: '2026-12-23', rules: ['contested', 'reprisal'] }];
 
+/** Other changes that whoever has played before is told once, in the same box; there is nothing to answer. */
+export const GAME_NEWS: readonly { id: string; name: string; text: string }[] = [
+  {
+    id: 'easy-2026-12-23',
+    name: 'The computer now plays on Easy',
+    text: 'It is set to Easy for now, as the game is still being balanced. You can choose Normal or Hard under Computer in the Options.',
+  },
+];
+
 /** Rules that may be changed between the battles of a campaign. */
 export const OPEN_RULES: readonly AdvancedRule[] = ['contested', 'reprisal'];
 

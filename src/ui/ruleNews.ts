@@ -1,5 +1,5 @@
 // New Changes: when rules have been made standard, whoever has a campaign under way that began before that is told once,
-// and may turn them on for it. Like the list of changes it is a web page box over the game.
+// and may turn them on for it. Other changes, such as a new default, are told there too. Like the list of changes it is a web page box over the game.
 
 import { answerRuleNews, ruleNews } from '../campaign';
 import { ADVANCED_RULES } from '../engine/rules';
@@ -51,14 +51,20 @@ export function tellRuleNews(onOpen: () => void, onClose: () => void) {
   box.setAttribute('aria-modal', 'true');
   box.setAttribute('aria-label', 'New Changes');
   add(box, 'h2', 'New Changes');
-  add(box, 'p', `${one ? 'This rule is' : 'These rules are'} now on by default. ${listed(news.names)} began before that, and we suggest turning ${them} on there.`);
-  const list = add(box, 'div', '', 'rules');
-  list.tabIndex = 0; // so that the arrow keys can scroll it when it doesn't fit
-  for (const r of rules) {
-    add(list, 'b', r.name);
-    add(list, 'p', r.help);
+  for (const c of news.changes) {
+    add(box, 'b', c.name);
+    add(box, 'p', c.text);
   }
-  add(box, 'p', `${one ? 'It counts' : 'They count'} from the next battle you start. You can change this between battles, in the Options on the Campaign screen.`);
+  if (rules.length) add(box, 'p', `${one ? 'This rule is' : 'These rules are'} now on by default. ${listed(news.names)} began before that, and we suggest turning ${them} on there.`);
+  if (rules.length) {
+    const list = add(box, 'div', '', 'rules');
+    list.tabIndex = 0; // so that the arrow keys can scroll it when it doesn't fit
+    for (const r of rules) {
+      add(list, 'b', r.name);
+      add(list, 'p', r.help);
+    }
+  }
+  if (rules.length) add(box, 'p', `${one ? 'It counts' : 'They count'} from the next battle you start. You can change this between battles, in the Options on the Campaign screen.`);
   const buttons = add(box, 'div', '', 'buttons');
 
   const answer = (on: boolean) => {
@@ -74,9 +80,9 @@ export function tellRuleNews(onOpen: () => void, onClose: () => void) {
   };
   document.addEventListener('keydown', onKey, true);
   root.addEventListener('keyup', (e) => e.stopPropagation());
-  add(buttons, 'button', `Leave ${them} off`).addEventListener('click', () => answer(false));
-  const yes = add(buttons, 'button', `Turn ${them} on`, 'yes');
-  yes.addEventListener('click', () => answer(true));
+  if (rules.length) add(buttons, 'button', `Leave ${them} off`).addEventListener('click', () => answer(false));
+  const yes = add(buttons, 'button', rules.length ? `Turn ${them} on` : 'OK', 'yes');
+  yes.addEventListener('click', () => answer(rules.length > 0));
   onOpen();
   document.body.append(root);
   yes.focus({ preventScroll: true });

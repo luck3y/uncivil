@@ -8,7 +8,8 @@ export type Difficulty = 'easy' | 'normal' | 'hard';
 
 export const DIFFICULTIES: Difficulty[] = ['easy', 'normal', 'hard'];
 
-let difficulty: Difficulty = 'normal';
+/** Easy while the game is still being balanced; the battles themselves are balanced for Normal. */
+let difficulty: Difficulty = 'easy';
 
 export const getDifficulty = (): Difficulty => difficulty;
 

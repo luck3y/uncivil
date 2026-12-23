@@ -80,7 +80,7 @@ import { isRandomBattle } from '../scenario/random';
 import { evaluate } from '../engine/eval';
 import { floatBalloon, type Balloon } from '../ui/balloon';
 import { hasEffects, playEffect } from '../ui/effects';
-import { makeFlags, type ShownFlag } from '../ui/flags';
+import { makeFlags, makeSideFlag, type ShownFlag } from '../ui/flags';
 import { makeMedal, makeStar } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { addAudioControls, addToggle, BTN_W } from '../ui/musicToggle';
@@ -2683,7 +2683,7 @@ export class BattleScene extends Phaser.Scene {
       const marching = this.marchLeft(focus);
       if (marching) out.push(marching);
       if (ghost) out.push(`Not here yet: due ${this.dueIn(this.pinned!)}.`);
-      else if (!plate) out.push(UNIT_STATS[focus.type].description);
+      else if (!commanderOf(this.state, focus) && !corpsOf(this.state).byUnit.has(focus.id)) out.push(UNIT_STATS[focus.type].description);
       out.push('');
     }
     const coming = this.hoveredArrival();
@@ -2799,29 +2799,34 @@ export class BattleScene extends Phaser.Scene {
     const corps = corpsOf(this.state).byUnit.get(u.id);
     const b = bonusFor(this.state, u);
     const key = `u:${u.id}:${ch?.id}:${corps ? corpsLabel(this.state, corps) : ''}:${b?.active}`;
-    const height = ch ? 68 : corps ? 24 : 0;
+    const height = ch ? 68 : 32;
     if (key === this.plateKey) return height;
     this.plateKey = key;
     this.infoPlate.removeAll(true);
     const x = PANEL_X + 16;
     const y = MAP_Y + 222;
     const w = PANEL_W - 32;
+    // the flag of the unit's side, always in the upper left corner
+    this.infoPlate.add(makeSideFlag(this, u.side, x, y));
     if (!ch) {
       if (corps) {
-        const flag = makeCorpsFlag(this, x, y + 8, corps);
-        this.infoPlate.add([flag, this.add.text(x + flag.width + 6, y, corpsLabel(this.state, corps), { ...lettering(13, 'bold'), color: INK })]);
+        const flag = makeCorpsFlag(this, x + 38, y + 12, corps);
+        this.infoPlate.add([flag, this.add.text(x + 38 + flag.width + 6, y + 4, corpsLabel(this.state, corps), { ...lettering(13, 'bold'), color: INK })]);
       }
       return height;
     }
-    this.infoPlate.add(makePortrait(this, ch, x + 23, y + 31, 60));
-    if (corps) this.infoPlate.add(makeCorpsFlag(this, x + 49, y + 4, corps, 'right'));
-    const tx = x + 54;
-    const tw = w - 54;
-    const plate = stretched(this, 'brown', tx, y, tw, 26);
+    // the commander's portrait on the right, the name between it and the flag, and the lines under both
+    this.infoPlate.add(makePortrait(this, ch, x + w - 23, y + 31, 60));
+    if (corps) this.infoPlate.add(makeCorpsFlag(this, x + w + 3, y + 4, corps, 'right'));
+    const tx = x - 2;
+    const tw = w - 52;
+    const px = x + 36;
+    const pw = w - 36 - 54;
+    const plate = stretched(this, 'brown', px, y, pw, 26);
     if (plate) this.infoPlate.add(plate);
-    else this.infoPlate.add(this.add.rectangle(tx, y, tw, 26, 0x3d3226).setOrigin(0).setStrokeStyle(1.5, 0xcdbf98));
-    const name = this.add.text(tx + tw / 2, y + 13, ch.name, { ...lettering(15, 'bold'), color: '#efe3c2' }).setOrigin(0.5);
-    name.setScale(Math.min(1, (tw - 14) / name.width));
+    else this.infoPlate.add(this.add.rectangle(px, y, pw, 26, 0x3d3226).setOrigin(0).setStrokeStyle(1.5, 0xcdbf98));
+    const name = this.add.text(px + pw / 2, y + 13, ch.name, { ...lettering(15, 'bold'), color: '#efe3c2' }).setOrigin(0.5);
+    name.setScale(Math.min(1, (pw - 14) / name.width));
     // a promotion or relief: on a line of its own, or after the rank when the bonus line is taken
     const career = this.state.scenario.careers?.[ch.id];
     const standing = career === 'promoted' ? `★ Promoted: +${Math.round((PROMOTION_BONUS - 1) * 100)}% damage` : career === 'relieved' ? 'Relieved of command: no bonus' : '';

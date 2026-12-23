@@ -4,6 +4,7 @@ The major changes to how the game plays, the latest first. The main menu shows t
 
 ## December 23, 2026
 
+- The computer now plays on Easy unless you choose otherwise, as the game is still being balanced. Normal and Hard are in the Options
 - Ammunition, a new advanced rule, off until you turn it on: units carry 4 volleys, or 3 for guns, and get more from ordnance wagons, a new unit that comes with the rule
 - Scouts' report, a new advanced rule, off until you turn it on: arrows show what enemy units will do next, if your cavalry, signal station or pickets can see them, and they keep to it
 - Every campaign opens with a short animated story in three scenes. How it began, on the campaign map, shows it again
