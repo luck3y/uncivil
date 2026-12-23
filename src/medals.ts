@@ -231,6 +231,23 @@ export function reloadMedals() {
   replaceMedals({ medals: read(KEY), honors: read(HONOR_KEY) });
 }
 
+/** Another tab has saved medals or honors: take them up here, or this tab's next save would undo what was won there. */
+export function medalsSavedElsewhere(key: string | null, saved: string | null) {
+  try {
+    if (key === own(KEY)) {
+      const next = JSON.parse(saved ?? '{}') as Record<string, Medal> | null;
+      for (const k of Object.keys(medals)) delete medals[k];
+      readMedals(next);
+    } else if (key === own(HONOR_KEY)) {
+      const next = JSON.parse(saved ?? '{}') as Partial<Record<Side, Honor>> | null;
+      for (const s of SIDES) delete honors[s];
+      readHonors(next);
+    }
+  } catch {
+    /* damaged: go on with what is here */
+  }
+}
+
 /** How many medals have been won, from either side. */
 export const medalCount = (): number => Object.values(medals).reduce((n, m) => n + SIDES.filter((s) => m[s]).length, 0);
 

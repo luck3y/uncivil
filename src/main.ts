@@ -13,9 +13,11 @@ import { watchErrors } from './ui/bugReport';
 import { fillScreenWhenInstalled } from './ui/fullscreen';
 import { startOffline } from './ui/offline';
 import { updateAtStart } from './ui/update';
+import { watchTabs } from './tabs';
 import { GAME_H, GAME_W } from './ui/theme';
 
 watchErrors();
+watchTabs();
 
 declare global {
   interface Window {

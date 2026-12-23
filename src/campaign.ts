@@ -184,6 +184,16 @@ export function reloadCampaign() {
   replaceCampaign(saved);
 }
 
+/** Another tab has saved the campaigns: take them up here, or this tab's next save would undo what was done there. */
+export function campaignSavedElsewhere(key: string | null, saved: string | null) {
+  if (key !== own(KEY)) return;
+  try {
+    loadAll(JSON.parse(saved ?? 'null'));
+  } catch {
+    /* damaged: go on with what is here */
+  }
+}
+
 export function startCampaign(plan: string, side: Side | null, annihilation: boolean, advanced: AdvancedRule[] = []) {
   current = plan;
   all[plan] = { plan, side, results: {}, annihilation, advanced, news: RULE_NEWS.at(-1)?.id, veterans: {}, veteranNews: [], order: [], merit: {}, careerNews: [] };

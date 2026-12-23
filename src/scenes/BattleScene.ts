@@ -74,7 +74,7 @@ import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
 import { ruledVersion } from '../scenario/ruleBalance';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
-import { noteBattle } from '../ui/bugReport';
+import { noteBattle, noteFact } from '../ui/bugReport';
 import { menLost, noLosses } from '../engine/casualties';
 import { showSummary } from '../ui/summary';
 import { isRandomBattle } from '../scenario/random';
@@ -390,7 +390,10 @@ export class BattleScene extends Phaser.Scene {
     const edge = campaign && campaignEdge(campaign, scenario);
     this.state = createGame(scenario, Date.now(), edge ? [edge.unit] : []);
     noteBattle(this.state, [this.playMode, this.campaign ? 'campaign' : '', this.annihilation ? 'annihilation' : '', this.advanced.length ? `advanced:${this.advanced.join(',')}` : '', getHistorical() ? 'historical' : ''].filter(Boolean).join(' '));
-    if (this.restore) this.takeUp(this.restore);
+    if (this.restore) {
+      this.takeUp(this.restore);
+      noteFact('loaded from a save');
+    }
     this.testing = getBalanceTest() && !this.campaign && !scenario.tutorial;
     const m = this.playMode;
     this.controllers = {
@@ -470,6 +473,7 @@ export class BattleScene extends Phaser.Scene {
     this.speakingCrab = null;
     // Despawn crab: one fewer each press, the one still on its way first, and never fewer than none
     const stopDespawn = watchDespawn(() => {
+      if (this.scene.isSleeping()) return; // pressed on the main menu, while this battle waits
       if (this.crabsCalled > 0) {
         this.crabsCalled--;
         this.popText(GAME_W / 2 - 120, MAP_Y + 40, 'Crab called off.', '#ffd84a');
@@ -483,8 +487,9 @@ export class BattleScene extends Phaser.Scene {
       this.crabsDismissed++;
       const n = this.crabsDismissed;
       this.popText(GAME_W / 2 - 160, MAP_Y + 40, n > 1 ? `${n} crabs will go home on their turn.` : 'A crab will go home on its turn.', '#ffd84a');
-    }, () => !this.state.result && this.crabsCalled + liveCrabs(this.state).length - this.crabsDismissed > 0);
+    }, () => !this.scene.isSleeping() && !this.state.result && this.crabsCalled + liveCrabs(this.state).length - this.crabsDismissed > 0);
     const stopCrabby = watchCrabby(() => {
+      if (this.scene.isSleeping()) return; // pressed on the main menu, while this battle waits: it is left alone
       // no more than three at once; when one dies, another can come
       if (liveCrabs(this.state).length + this.crabsCalled >= MAX_CRABS) {
         this.popText(GAME_W / 2 - 160, MAP_Y + 40, `${MAX_CRABS} crabs at once is the most! Kill one first.`, '#ffd84a');
@@ -578,6 +583,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Resumed from the main menu, where the player may have changed some settings. */
   private comeBack() {
+    noteFact('resumed from the main menu');
     this.playMusic();
     this.quieten(this.testing);
     this.voiceLabel?.setText(inWords(this.voiceLabelText()));
@@ -1187,6 +1193,7 @@ export class BattleScene extends Phaser.Scene {
     let headline = `${SIDE_COLORS[res.winner].name.toUpperCase()} VICTORY`;
     if (human.length === 1) headline = lost ? 'DEFEAT' : 'VICTORY';
     if (res.reason === 'lesson') headline = 'LESSON COMPLETE';
+    noteFact(`shown ${headline}, ${award ? `medal with ${award.win.stars} stars` : 'no medal'}`);
 
     const layer = this.add.container(0, 0).setDepth(200);
     const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
@@ -3377,6 +3384,7 @@ export class BattleScene extends Phaser.Scene {
     this.clearSelection();
     this.mode = 'busy';
     this.state.crabbed = true; // on its way: the battle no longer counts
+    noteFact('crab called');
     while (this.crabsCalled > 0) {
       this.crabsCalled--;
       // first the ground rumbles for a while, then it bursts

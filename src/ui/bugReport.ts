@@ -1,7 +1,12 @@
 // The "Report a bug" box. It is plain HTML laid over the game, so typing works as in any web page.
 // Reports go to a Google Form: the player writes what happened, and the game adds what it knows.
 
+import { campaigns } from '../campaign';
+import { strength } from '../engine/rules';
 import type { GameState } from '../engine/types';
+import { medalFor } from '../medals';
+import { planOf } from '../scenario/campaigns';
+import { otherTabs } from '../tabs';
 import { getDifficulty } from '../engine/difficulty';
 
 /** The commit the live site was built from, set by vite.config.ts; 'dev' when run locally. */
@@ -35,8 +40,21 @@ let lastBattle: GameState | null = null;
 /** How the battle was started: the play mode, and whether it is part of a campaign or a fight to the end. */
 let lastHow = '';
 const errors: string[] = [];
+/** What has happened to the battle besides its moves: a crab, a break at the main menu, what the player was shown. */
+let facts: string[] = [];
+/** The battles before it since the page was loaded, in a few words each. */
+const earlier: string[] = [];
+
+/** Note something about the battle that could explain a report about it. */
+export function noteFact(text: string): void {
+  facts.push(lastBattle ? `turn ${lastBattle.turn}: ${text}` : text);
+  if (facts.length > 12) facts.splice(1, 1);
+}
 
 export function noteBattle(state: GameState, how = ''): void {
+  if (lastBattle) earlier.push(`${lastBattle.scenario.title}${lastBattle.crabbed ? ' with a crab' : ''}, ${lastBattle.result ? `${lastBattle.result.winner} won` : 'not finished'}`);
+  if (earlier.length > 4) earlier.shift();
+  facts = [];
   lastBattle = state;
   lastHow = how;
 }
@@ -51,9 +69,21 @@ export function watchErrors(): void {
   window.addEventListener('unhandledrejection', (e) => keep(`Unhandled: ${String(e.reason)}`));
 }
 
+/** What is kept about a battle: its result in each campaign, and its medals. */
+function records(id: string): string[] {
+  const results = campaigns().flatMap((c) => (c.results[id] ? [`${planOf(c.plan).name}: led ${c.side ?? 'neither'}, ${c.results[id].winner} won`] : []));
+  const medal = medalFor(id);
+  const medals = (['union', 'confederate'] as const).flatMap((side) => (medal?.[side] ? [`${side} ${medal[side].stars} stars, ${medal[side].left ?? '?'}% left`] : []));
+  return [`In the campaigns: ${results.join('; ') || 'no result'}`, `Medals: ${medals.join('; ') || 'none'}`];
+}
+
 function details() {
   const s = lastBattle;
-  const head = [`Difficulty: ${getDifficulty()}`, ...(errors.length ? ['Errors:', ...errors] : ['No errors seen.'])].join('\n').slice(0, 900);
+  const left = (side: 'union' | 'confederate') => (s ? Math.round((100 * strength(s, side)) / Math.max(1, s.fielded[side])) : 0);
+  const about = s
+    ? [`Left: Union ${left('union')}%, Confederate ${left('confederate')}%`, `Crab: ${s.crabbed ? 'yes' : 'no'}`, ...records(s.scenario.id), `Also happened: ${facts.join('; ') || 'nothing'}`, `Battles before it: ${earlier.join('; ') || 'none'}`]
+    : [];
+  const head = [`Difficulty: ${getDifficulty()}`, `Other tabs with the game: ${otherTabs()}`, ...about, ...(errors.length ? ['Errors:', ...errors] : ['No errors seen.'])].join('\n').slice(0, 1400);
   const moves = s ? s.log.slice(-25).join('\n') : '';
   return {
     version: BUILD,
@@ -66,7 +96,7 @@ function details() {
     browser: `${navigator.userAgent}; screen ${screen.width}x${screen.height}, window ${innerWidth}x${innerHeight}`,
     // a long log would make the fallback link too long for some browsers
     // what matters most goes first, and the oldest moves are left out
-    log: s ? `${head}\nLast moves in ${s.scenario.title}:\n${moves.slice(-(1450 - head.length))}` : head,
+    log: s ? `${head}\nLast moves in ${s.scenario.title}:\n${moves.slice(-Math.max(1, 1950 - head.length))}` : head,
   };
 }
 

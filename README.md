@@ -768,6 +768,7 @@ src/
     history.ts     Looks up a unit's historical move
   campaign.ts      Saved progress of each campaign, theaters, campaign rules, points and the overall winner
   medals.ts        Medals and their star goals
+  tabs.ts          Keeping several open tabs of the game in step
   saves.ts         Save files for the campaign and medals, and changing from one profile to another
   profiles.ts      Who is playing, and where in the browser their progress is kept
   scenario/
