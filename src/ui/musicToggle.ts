@@ -33,6 +33,7 @@ import {
   setSkipNotes,
   setTypeDialog,
   setUnitStyle,
+  setPhoneLayout,
   setVolume,
   type Difficulty,
   type DialogVoice,
@@ -46,7 +47,8 @@ import type { Side, Unit, UnitType } from '../engine/types';
 import { makeUnitCounter } from './draw';
 import { VERSION_LABEL } from './bugReport';
 import { makeHelp } from './help';
-import { onPoint } from './touch';
+import { hasTouch, onPoint } from './touch';
+import { wanted as phoneLayout } from './phoneView';
 import { lettering, INK, PAPER, PAPER_DARK } from './theme';
 import { dialogPanel, icon, makeButton, makeSlider, plaque, stretched } from './widgets';
 
@@ -165,6 +167,7 @@ const HELP: Record<string, string> = {
   'Skip dialog': 'Leaves out the conversations between commanders. Orders, turn banners and the battle log still appear.',
   'Historical mode': 'Click one of your units to see a gold line to where it really went next, with a note on what it was doing.',
   'Skip historical notes': 'In historical mode, keeps the gold lines but leaves out the notes that explain them.',
+  'Phone layout': 'Shows battles in the way made for phones: the map fills the screen, to drag and pinch, and the details slide up from the bottom. Off shows the whole battle at once, as on a computer.',
   Computer: 'How well the computer plays against you.',
   'Despawn crab': 'Sends one giant crab back into the ground each time it is pressed, the newest first, or calls off one that is on its way. A crab on the field goes on the crabs\' own turn, at the end of the side\'s turn, instead of acting. Once the last is gone the battle goes on where it stopped, though it still does not count.',
   'Get crabby': 'For fun. A giant enemy crab bursts out of the ground somewhere on the map, hostile to everyone. Until it is dead the two armies cannot fight each other and must fight it, objectives cannot be taken, and the turn limit waits; then the battle goes on where it stopped. A battle the crab came up in does not count: no medal or campaign credit for a win, and no harm done by a defeat. Press it in a battle and the crab comes at once, cutting off any dialog, even while the computer moves. Press again for more, up to three at once; when one dies, another can be called. On the title screen it just says hello.',
@@ -384,25 +387,27 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   // the rows top to bottom; '-' starts a new group, with a line above it
   const voices = canSpeak(); // without text-to-speech everyone mumbles, so there is nothing to choose
   const crabs = canDespawn(); // Despawn crab shows only while there is one
-  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', 'computer', 'rules', '-', 'balance', 'crabby', ...(crabs ? ['despawn'] : [])];
+  const phone = hasTouch || phoneLayout(); // no use to a computer with a mouse
+  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', ...(phone ? ['phone'] : []), 'computer', 'rules', '-', 'balance', 'crabby', ...(crabs ? ['despawn'] : [])];
   const at: Record<string, number> = {};
   const lines: number[] = [];
   // rows close enough together that the whole panel, link and all, fits on the screen
-  const ROW = 32;
+  const count = order.filter((r) => r !== '-').length;
+  const ROW = count > 16 ? 28 : count > 15 ? 30 : 32;
   let cy = y + 42;
   order.forEach((r, i) => {
     if (r === '-') {
       // the last line carries the word Advanced, so it gets a little more room
       const roomy = order.indexOf('-', i + 1) < 0;
-      lines.push(cy - (roomy ? 15 : 12));
-      cy += roomy ? 14 : 8;
+      lines.push(cy - (roomy ? 9 : 12));
+      cy += roomy ? 18 : 8;
       return;
     }
     at[r] = cy;
     cy += ROW;
   });
   const fy = cy - ROW + 25; // the line above the link
-  const h = fy + 70 - y;
+  const h = fy + 74 - y;
 
   const layer = scene.add.container(0, 0).setDepth(DEPTH + 10);
   const backing = scene.add.rectangle(x, y, w, h, 0x000000, 0).setOrigin(0).setInteractive();
@@ -535,6 +540,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   // history: the one place to turn historical mode on and off
   addSwitch(at.historical, 'Historical mode', getHistorical, setHistorical);
   addSwitch(at.notes, 'Skip historical notes', getSkipNotes, setSkipNotes);
+  if (phone) addSwitch(at.phone, 'Phone layout', phoneLayout, setPhoneLayout);
   addSwitch(at.balance, 'Balance test', getBalanceTest, setBalanceTest);
   // a button, not a switch: it calls the crab each time. The panel gets out of the way, so it can be seen
   // the button is its own label, in the labels' column, with the (i) beside it as usual

@@ -1,0 +1,537 @@
+// The battle screen on a phone held sideways. Everything is still drawn where the desktop has it; what changes is
+// how it is looked at. One camera fills the screen with the map, and can be dragged and zoomed. Smaller ones look at
+// parts of the side panel, enlarged, and slide up from the bottom when there is something to show. Two more look at
+// the dialog box and at whatever lies over the whole screen (orders, newspapers, the options). A thin bar on top,
+// which only this view has, stands in for the rest.
+
+import * as Phaser from 'phaser';
+import { GAME_H, GAME_W, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, TILE } from './theme';
+import { onPhoneLayout, usePhoneLayout } from './settings';
+import { touching } from './touch';
+import { dialogPanel, makeButton, type Button } from './widgets';
+
+/** The height of the screen, in the game's pixels. Its width follows from the phone's shape. */
+const H = GAME_H;
+const BAR = 78;
+/** Where the bar and the cards' frames are drawn, far from everything else. */
+const CHROME_Y = 3000;
+/** From this depth up, things lie over the whole screen and not on the map. */
+const OVERLAY = 80;
+/** The desktop's Save and Options buttons and the name of the tune, which the phone does without. */
+const isTopBar = (depth: number) => depth === 95 || (depth >= 110 && depth <= 112);
+const MAX_ZOOM = 3;
+/** Small boxes over the whole screen that have room to be larger, by their depth: the orders, this view's menu, the question before leaving. */
+const ENLARGED: Record<number, number> = { 150: 1.3, 240: 1.25, 250: 1.8 };
+const NONE = 0;
+const ALL = ~0;
+
+interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** What the view needs from the battle. */
+export interface PhoneHost {
+  size: { width: number; height: number };
+  dialogLayer: Phaser.GameObjects.Container;
+  /** The dialog box, while somebody is talking, and what in its layer belongs on the map or nowhere. */
+  dialog(): { box: Box; onMap: Set<Phaser.GameObjects.GameObject>; hidden: Set<Phaser.GameObjects.GameObject> } | null;
+  /** How much of the unit details to show, from the top of their part of the panel: 0 for none. */
+  detailsHeight(): number;
+  /** The tile the details are about, so that the card keeps clear of it. */
+  focus(): { x: number; y: number } | null;
+  /** The part of the panel to keep in view: a lesson's instructions, a warning, a historical note. */
+  note(): Box | null;
+  /** The words in the bar. */
+  headline(): { title: string; color: string; goal: string };
+  canEndTurn(): boolean;
+  canGoBack(): boolean;
+  /** Whether a lesson waits for End Turn. */
+  pressEnd(): boolean;
+  myTurn(): boolean;
+  /** Where the player's units stand. */
+  army(): { x: number; y: number }[];
+  endTurn(): void;
+  back(): void;
+  hurry(): void;
+  tap(tile: { x: number; y: number } | null): void;
+  dismiss(): void;
+  options(right: number, top: number): void;
+  save(): void;
+  leave(): void;
+}
+
+/** A piece of the side panel, enlarged, that slides in from the bottom of the screen. */
+interface Card {
+  camera: Phaser.Cameras.Scene2D.Camera;
+  /** Where it is on the screen, and how far up it has come: 0 is below the edge, 1 in place. */
+  up: number;
+  want: boolean;
+  from: Box;
+  zoom: number;
+  x: number;
+  /** Its foot, from the top of the screen. */
+  foot: number;
+}
+
+/** Whether the player holds a phone: a touch screen, and a small one. */
+const isPhone = () => touching() && Math.min(window.innerWidth, window.innerHeight) < 520;
+
+/** Whether battles are shown this way now: on a phone, unless the player would rather not. */
+export const wanted = () => usePhoneLayout(isPhone());
+
+export class PhoneView {
+  private on = false;
+  private W = GAME_W;
+  private cx = 0;
+  private cy = 0;
+  private zoom = 1;
+  private goal: { x: number; y: number } | null = null;
+  private saved: { x: number; y: number } | null = null;
+  private wasMine = false;
+  private overlaid = false;
+  private showGoals = false;
+  private chrome!: Phaser.Cameras.Scene2D.Camera;
+  private talk!: Phaser.Cameras.Scene2D.Camera;
+  private full!: Phaser.Cameras.Scene2D.Camera;
+  private cards!: { details: Card; note: Card; goals: Card; log: Card };
+  private bar!: Phaser.GameObjects.Container;
+  private frames!: Phaser.GameObjects.Graphics;
+  private title!: Phaser.GameObjects.Text;
+  private aim!: Phaser.GameObjects.Text;
+  private endBtn!: Button;
+  private backBtn!: Button;
+  private glow!: Phaser.GameObjects.Graphics;
+  private menu: Phaser.GameObjects.Container | null = null;
+  private held: { id: number; x: number; y: number; cx: number; cy: number; moved: boolean } | null = null;
+  private spread = 0;
+  /** Darkens the screen on both sides of the orders and other things made for the desktop's shape. */
+  private wings!: Phaser.GameObjects.Graphics;
+  private endOn: boolean | null = null;
+
+  constructor(
+    private scene: Phaser.Scene,
+    private host: PhoneHost,
+  ) {
+    const layout = () => this.layout();
+    // the browser gives the new size a moment after a phone is turned
+    let later = 0;
+    const resized = () => {
+      window.clearTimeout(later);
+      later = window.setTimeout(layout, 150);
+    };
+    window.addEventListener('resize', resized);
+    const off = onPhoneLayout(layout);
+    const { SLEEP, WAKE, SHUTDOWN, POST_UPDATE } = Phaser.Scenes.Events;
+    const sleep = () => this.stop();
+    scene.events.on(POST_UPDATE, this.update, this);
+    scene.events.on(SLEEP, sleep);
+    scene.events.on(WAKE, layout);
+    scene.events.once(SHUTDOWN, () => {
+      window.clearTimeout(later);
+      window.removeEventListener('resize', resized);
+      off();
+      scene.events.off(POST_UPDATE, this.update, this).off(SLEEP, sleep).off(WAKE, layout);
+      this.stop();
+    });
+    this.layout();
+  }
+
+  get active(): boolean {
+    return this.on;
+  }
+
+  /** Take up or put away the phone's view, or fit it to the screen's new shape. */
+  private layout() {
+    if (!wanted()) return this.stop();
+    if (this.scene.sys.settings.status >= Phaser.Scenes.SLEEPING) return; // the menu is up
+    const shape = window.innerWidth / Math.max(1, window.innerHeight);
+    const W = Math.round(H * Phaser.Math.Clamp(shape, GAME_W / GAME_H, 2.4));
+    if (this.on && W === this.W) return;
+    const keep = this.on ? this.zoom / this.fit() : 1;
+    const first = !this.on;
+    this.clear();
+    this.W = W;
+    this.on = true;
+    this.scene.scale.setGameSize(W, H);
+    this.build();
+    this.zoom = this.fit() * keep;
+    if (first) {
+      this.cx = MAP_X + (this.host.size.width * TILE) / 2;
+      this.cy = MAP_Y + (this.host.size.height * TILE) / 2;
+    }
+    this.update();
+  }
+
+  /** Back to the way the desktop has it. */
+  private stop() {
+    if (!this.on) return;
+    this.clear();
+    this.on = false;
+    const { scene } = this;
+    scene.scale.setGameSize(GAME_W, GAME_H);
+    const main = scene.cameras?.main;
+    if (main) main.inputEnabled = true;
+    main?.setViewport(0, 0, GAME_W, GAME_H).setZoom(1).setScroll(0, 0);
+    for (const o of scene.children?.list ?? []) (o as Phaser.GameObjects.Graphics).cameraFilter = NONE;
+    for (const o of this.host.dialogLayer.list ?? []) (o as Phaser.GameObjects.Graphics).cameraFilter = NONE;
+  }
+
+  private clear() {
+    if (!this.on) return;
+    const { cameras } = this.scene;
+    for (const c of [this.chrome, this.talk, this.full, ...Object.values(this.cards).map((k) => k.camera)]) cameras?.remove(c);
+    this.closeMenu();
+    this.bar.destroy();
+    this.frames.destroy();
+    this.wings.destroy();
+    this.held = null;
+  }
+
+  /** The zoom at which the map is as wide as the screen. */
+  private fit = () => this.W / (this.host.size.width * TILE + 16);
+  private leastZoom = () => Math.min(this.fit(), (H - BAR) / (this.host.size.height * TILE + 16));
+
+  private build() {
+    const { scene, host, W } = this;
+    const camera = () => scene.cameras.add(0, 0, 10, 10).setVisible(false);
+    this.chrome = scene.cameras.add(0, 0, W, H).setScroll(0, CHROME_Y);
+    const card = (): Card => ({ camera: camera(), up: 0, want: false, from: { x: 0, y: 0, w: 10, h: 10 }, zoom: 1.6, x: 0, foot: H });
+    this.cards = { details: card(), note: card(), goals: card(), log: card() };
+    this.talk = camera();
+    this.full = scene.cameras.add(0, 0, W, H).setVisible(false);
+    this.full.centerOn(GAME_W / 2, GAME_H / 2);
+
+    this.frames = scene.add.graphics();
+    this.wings = scene.add.graphics().setDepth(OVERLAY).setVisible(false);
+    this.wings.fillStyle(0x000000, 0.55).fillRect(-400, 0, 400, GAME_H).fillRect(GAME_W, 0, 400, GAME_H);
+    const bar = (this.bar = scene.add.container(0, CHROME_Y));
+    // it takes the taps between its buttons, so they don't fall through to the map
+    const back = scene.add.rectangle(0, 0, W, BAR, 0x2b2419, 1).setOrigin(0).setInteractive();
+    back.on('pointerdown', () => (this.showGoals = !this.showGoals));
+    const h = BAR - 14;
+    const end = 210;
+    this.title = scene.add.text(176, 7, '', { ...lettering(24, 'bold'), color: '#efe3c2' });
+    this.aim = scene.add.text(176, 42, '', { ...lettering(20), color: '#cdbf98' });
+    this.endBtn = makeButton(scene, W - end - 10, 6, end, h, 'End Turn', () => host.endTurn(), { fontSize: 24 });
+    this.endOn = null;
+    this.backBtn = makeButton(scene, W - end - 160, 6, 140, h, 'Back', () => host.back(), { fontSize: 24 });
+    this.glow = scene.add.graphics().lineStyle(6, 0xffd84a, 1).strokeRect(W - end - 12, 4, end + 4, h + 4);
+    bar.add([back, this.title, this.aim, makeButton(scene, 10, 6, 146, h, 'Menu', () => this.openMenu(), { fontSize: 24 }), this.endBtn, this.backBtn, this.glow]);
+    // the panel takes taps too: one on the unit details puts them away
+    if (!this.pad?.active) {
+      this.pad = scene.add.zone(PANEL_X, 0, PANEL_W, GAME_H).setOrigin(0).setDepth(-5).setInteractive();
+      this.pad.on('pointerdown', (p: Phaser.Input.Pointer) => {
+        const c = this.cards.details.camera;
+        if (this.on && c.visible && Phaser.Geom.Rectangle.Contains(new Phaser.Geom.Rectangle(c.x, c.y, c.width, c.height), p.x, p.y)) host.dismiss();
+      });
+    }
+  }
+  private pad: Phaser.GameObjects.Zone | null = null;
+
+  private closeMenu() {
+    this.menu?.destroy();
+    this.menu = null;
+  }
+
+  /** What the desktop's buttons do, in large. */
+  private openMenu() {
+    const { scene, host } = this;
+    if (this.menu || this.overlaid) return;
+    const items: [string, () => void][] = [
+      ['Objectives', () => (this.showGoals = true)],
+      ['Options', () => host.options(GAME_W / 2 + 214, 24)],
+      ['Save', () => host.save()],
+      ['Main menu', () => host.leave()],
+      ['Back to the battle', () => {}],
+    ];
+    const w = 440;
+    const row = 84;
+    const h = items.length * row + 52;
+    const x = (GAME_W - w) / 2;
+    const y = (GAME_H - h) / 2;
+    const shade = scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
+    shade.on('pointerdown', () => this.closeMenu());
+    this.menu = scene.add.container(0, 0, [shade, dialogPanel(scene, x, y, w, h)]).setDepth(240);
+    items.forEach(([label, act], i) =>
+      this.menu!.add(
+        makeButton(scene, x + 34, y + 32 + i * row, w - 68, 70, label, () => {
+          this.closeMenu();
+          act();
+        }, { fontSize: 26 }),
+      ),
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Each frame
+  // ---------------------------------------------------------------------------
+
+  private update = () => {
+    if (!this.on) return;
+    const { scene, host, W } = this;
+    const main = scene.cameras.main;
+    const talk = host.dialog();
+
+    // who sees what
+    const only = (...cams: Phaser.Cameras.Scene2D.Camera[]) => ~cams.reduce((ids, c) => ids | c.id, 0);
+    let overlaid = false;
+    let shaded = false;
+    let top = 0;
+    for (const o of scene.children.list as (Phaser.GameObjects.Graphics & { visible: boolean })[]) {
+      const d = o.depth;
+      if (o === this.wings) o.cameraFilter = only(this.full);
+      else if (o === (host.dialogLayer as unknown)) o.cameraFilter = only(main, this.talk);
+      else if (isTopBar(d)) o.cameraFilter = ALL;
+      else if (d >= OVERLAY) {
+        o.cameraFilter = only(this.full);
+        overlaid ||= o.visible;
+        if (o.visible) top = Math.max(top, d);
+        shaded ||= o.visible && d >= 150 && o !== (this.menu as unknown);
+      } else o.cameraFilter = this.full.id | this.talk.id;
+    }
+    for (const o of host.dialogLayer.list as Phaser.GameObjects.Graphics[]) {
+      o.cameraFilter = talk?.hidden.has(o) ? ALL : talk?.onMap.has(o) ? only(main) : only(this.talk);
+    }
+    this.overlaid = overlaid;
+    this.full.setVisible(overlaid).setZoom(ENLARGED[top] ?? 1);
+    this.wings.setVisible(shaded);
+    // nothing beneath takes taps meant for it
+    for (const c of [main, this.chrome, this.talk, ...Object.values(this.cards).map((k) => k.camera)]) c.inputEnabled = !overlaid;
+
+    // the player's own view comes back after the enemy's turn
+    const mine = host.myTurn();
+    if (this.wasMine && !mine) this.saved = { x: this.cx, y: this.cy };
+    else if (!this.wasMine && mine) {
+      if (this.saved) this.goal = this.saved;
+      else this.revealTiles(host.army());
+    }
+    this.wasMine = mine;
+
+    // the map
+    if (this.goal) {
+      this.cx += (this.goal.x - this.cx) * 0.2;
+      this.cy += (this.goal.y - this.cy) * 0.2;
+      if (Math.abs(this.goal.x - this.cx) + Math.abs(this.goal.y - this.cy) < 1) this.goal = null;
+    }
+    this.place(main, talk ? this.talkHeight(talk.box) : 0);
+
+    // the dialog box, along the bottom
+    this.talk.setVisible(!!talk);
+    if (talk) {
+      const b = this.around(talk.box);
+      const z = this.talkZoom(b);
+      this.talk.setViewport((W - b.w * z) / 2, H - b.h * z - 4, b.w * z, b.h * z).setZoom(z);
+      this.talk.centerOn(b.x + b.w / 2, b.y + b.h / 2);
+    }
+
+    // the bar
+    const { title, color, goal } = host.headline();
+    if (this.title.text !== title) this.title.setText(title);
+    this.title.setColor(color);
+    if (this.aim.text !== goal) this.aim.setText(goal);
+    const canGoBack = host.canGoBack();
+    const room = W - 370 - (canGoBack ? 156 : 0) - 40;
+    for (const t of [this.title, this.aim]) t.setScale(Math.min(1, room / Math.max(1, t.width)));
+    this.backBtn.setVisible(canGoBack);
+    const canEnd = host.canEndTurn();
+    if (canEnd !== this.endOn) this.endBtn.setEnabled((this.endOn = canEnd));
+    this.glow.setVisible(host.pressEnd()).setAlpha(0.6 + 0.4 * Math.sin(scene.time.now / 200));
+
+    this.slideCards(!!talk);
+  };
+
+  private slideCards(talking: boolean) {
+    const { host, W } = this;
+    const { details, note, goals, log } = this.cards;
+    const Z = 1.6;
+    const GAP = 14;
+
+    const n = talking ? null : host.note();
+    note.want = !!n;
+    if (n) {
+      note.from = n;
+      note.zoom = Math.min(Z, (H - BAR - 2 * GAP) / n.h);
+      note.x = W - n.w * note.zoom - GAP;
+      note.foot = H - GAP;
+    }
+
+    this.showGoals &&= !talking && !this.overlaid;
+    goals.want = this.showGoals;
+    log.want = this.showGoals && !n; // the note lies over the casualties in the panel, and over the foot of the details
+    goals.zoom = log.zoom = Z;
+    log.from = { x: PANEL_X + 8, y: MAP_Y + 485, w: PANEL_W - 16, h: 96 };
+    goals.from = { x: PANEL_X + 8, y: MAP_Y + 10, w: PANEL_W - 16, h: 201 };
+    goals.x = log.x = GAP;
+    log.foot = H - GAP;
+    goals.foot = n ? H - GAP : log.foot - log.from.h * Z - GAP;
+
+    const tall = talking || this.showGoals ? 0 : host.detailsHeight();
+    const most = Math.min((H - BAR - 2 * GAP) / Z, n ? n.y - (MAP_Y + 215) - 2 : Infinity);
+    details.want = tall > 0;
+    if (tall) {
+      details.from = { x: PANEL_X + 8, y: MAP_Y + 215, w: PANEL_W - 16, h: Math.min(tall, most) };
+      details.zoom = Z;
+      const w = details.from.w * Z;
+      // on the left, unless that would hide what it is about; the note has the right
+      const at = host.focus();
+      const sx = at ? this.toScreen(MAP_X + (at.x + 0.5) * TILE, 0).x : W;
+      details.x = sx < w + 90 && !n ? W - w - GAP : GAP;
+      details.foot = H - GAP;
+    }
+
+    this.frames.clear();
+    for (const c of [goals, log, details, note]) {
+      c.up += ((c.want ? 1 : 0) - c.up) * 0.35;
+      if (Math.abs(c.up - (c.want ? 1 : 0)) < 0.01) c.up = c.want ? 1 : 0;
+      c.camera.setVisible(c.up > 0);
+      if (!c.up) continue;
+      const w = c.from.w * c.zoom;
+      const h = c.from.h * c.zoom;
+      const y = c.foot - h + (1 - c.up) * (H - c.foot + h + 10);
+      c.camera.setViewport(c.x, y, w, h).setZoom(c.zoom);
+      c.camera.centerOn(c.from.x + c.from.w / 2, c.from.y + c.from.h / 2);
+      const top = CHROME_Y + y;
+      this.frames.fillStyle(0x000000, 0.35).fillRect(c.x - 4, top - 4, w + 14, h + 14);
+      this.frames.fillStyle(0x2b2419, 1).fillRect(c.x - 8, top - 8, w + 16, h + 16);
+      this.frames.fillStyle(0x6b4a2b, 1).fillRect(c.x - 5, top - 5, w + 10, h + 10);
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // The map
+  // ---------------------------------------------------------------------------
+
+  /** Keep the map on the screen, and point its camera. `covered` is how much of the foot of the screen the dialog takes. */
+  private place(main: Phaser.Cameras.Scene2D.Camera, covered: number) {
+    const { size } = this.host;
+    const z = (this.zoom = Phaser.Math.Clamp(this.zoom, this.leastZoom(), MAX_ZOOM));
+    const left = MAP_X - 8;
+    const right = MAP_X + size.width * TILE + 8;
+    const top = MAP_Y - 8;
+    const bottom = MAP_Y + size.height * TILE + 8;
+    // no wider than the map, or the side panel would show beside it
+    const w = Math.min(this.W, Math.floor((right - left) * z));
+    const h = H - BAR;
+    const hw = w / 2 / z;
+    const hh = h / 2 / z;
+    this.cx = right - left <= 2 * hw + 1 ? (left + right) / 2 : Phaser.Math.Clamp(this.cx, left + hw, right - hw);
+    this.cy = bottom - top + covered / z <= 2 * hh ? (top + bottom) / 2 : Phaser.Math.Clamp(this.cy, top + hh, bottom - hh + covered / z);
+    main.setViewport((this.W - w) / 2, BAR, w, h).setZoom(z);
+    main.centerOn(this.cx, this.cy);
+  }
+
+  private toScreen(x: number, y: number) {
+    return { x: this.W / 2 + (x - this.cx) * this.zoom, y: BAR + (H - BAR) / 2 + (y - this.cy) * this.zoom };
+  }
+
+  private toWorld(x: number, y: number) {
+    return { x: this.cx + (x - this.W / 2) / this.zoom, y: this.cy + (y - BAR - (H - BAR) / 2) / this.zoom };
+  }
+
+  private tileAt(x: number, y: number) {
+    const p = this.toWorld(x, y);
+    const t = { x: Math.floor((p.x - MAP_X) / TILE), y: Math.floor((p.y - MAP_Y) / TILE) };
+    const { width, height } = this.host.size;
+    return t.x < 0 || t.y < 0 || t.x >= width || t.y >= height ? null : t;
+  }
+
+  /** Move the map, no more than it takes, until a part of it is in view and clear of the dialog. */
+  reveal(b: Box) {
+    if (!this.on) return;
+    const talk = this.host.dialog();
+    const foot = H - (talk ? this.talkHeight(talk.box) : 0);
+    const z = this.zoom;
+    // from where it is going already
+    const from = this.goal ?? { x: this.cx, y: this.cy };
+    const shift = (lo: number, hi: number, at: number, room: number) => {
+      const half = room / 2 / z;
+      if (hi - lo >= 2 * half) return (lo + hi) / 2;
+      return Phaser.Math.Clamp(at, hi - half, lo + half);
+    };
+    const x = shift(b.x, b.x + b.w, from.x, this.W);
+    // the middle of what is not covered lies above the middle of the camera
+    const up = (H - foot) / 2 / z;
+    const y = shift(b.y, b.y + b.h, from.y - up, foot - BAR) + up;
+    this.goal = { x, y };
+  }
+
+  /** Bring tiles into view, with a little of what is around them. */
+  revealTiles(tiles: { x: number; y: number }[], margin = 1) {
+    if (!this.on || !tiles.length) return;
+    const xs = tiles.map((t) => t.x);
+    const ys = tiles.map((t) => t.y);
+    const [x0, x1, y0, y1] = [Math.min(...xs) - margin, Math.max(...xs) + 1 + margin, Math.min(...ys) - margin, Math.max(...ys) + 1 + margin];
+    const { width, height } = this.host.size;
+    const clamp = (v: number, max: number) => Phaser.Math.Clamp(v, 0, max);
+    const [l, r, t, b] = [clamp(x0, width), clamp(x1, width), clamp(y0, height), clamp(y1, height)];
+    this.reveal({ x: MAP_X + l * TILE, y: MAP_Y + t * TILE, w: (r - l) * TILE, h: (b - t) * TILE });
+  }
+
+  /** The middle of what is in view, for messages that belong to no place on the map. */
+  middle() {
+    return this.toWorld(this.W / 2, BAR + 90);
+  }
+
+  private around = (b: Box): Box => ({ x: b.x - 4, y: b.y - 22, w: b.w + 10, h: b.h + 40 });
+  private talkZoom = (b: Box) => Math.min((this.W - 16) / b.w, (0.44 * H) / b.h);
+  private talkHeight(box: Box) {
+    const b = this.around(box);
+    return b.h * this.talkZoom(b) + 8;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Fingers (and the mouse, when this view is turned on for a computer)
+  // ---------------------------------------------------------------------------
+
+  press(p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) {
+    const others = this.scene.input.manager.pointers.filter((f) => f !== p && f.isDown);
+    this.held = null;
+    this.spread = 0;
+    if (this.overlaid || this.menu || over.length) return;
+    if (this.host.dialog()) return this.host.hurry();
+    if (others.length) return; // the start of a pinch
+    this.held = { id: p.id, x: p.x, y: p.y, cx: this.cx, cy: this.cy, moved: false };
+  }
+
+  move(p: Phaser.Input.Pointer) {
+    const down = this.scene.input.manager.pointers.filter((f) => f.wasTouch && f.isDown);
+    if (down.length === 2 && !this.overlaid && !this.menu) {
+      const [a, b] = down;
+      const now = Phaser.Math.Distance.BetweenPoints(a, b);
+      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      this.held = null;
+      if (this.spread) this.zoomAt(mid.x, mid.y, now / this.spread);
+      this.spread = now;
+      return;
+    }
+    const h = this.held;
+    if (!h || h.id !== p.id || !p.isDown) return;
+    if (!h.moved && Math.hypot(p.x - h.x, p.y - h.y) < 18) return;
+    if (!h.moved) Object.assign(h, { moved: true, x: p.x, y: p.y, cx: this.cx, cy: this.cy }); // so that it doesn't jump
+    this.goal = null;
+    this.cx = h.cx - (p.x - h.x) / this.zoom;
+    this.cy = h.cy - (p.y - h.y) / this.zoom;
+  }
+
+  lift(p: Phaser.Input.Pointer) {
+    const h = this.held;
+    this.held = null;
+    this.spread = 0;
+    if (!h || h.id !== p.id || h.moved || p.wasCanceled) return;
+    this.showGoals = false;
+    this.host.tap(this.tileAt(h.x, h.y));
+  }
+
+  /** Zoom by `by`, keeping the spot at x, y on the screen where it is. */
+  zoomAt(x: number, y: number, by: number) {
+    const spot = this.toWorld(x, y);
+    this.zoom = Phaser.Math.Clamp(this.zoom * by, this.leastZoom(), MAX_ZOOM);
+    this.goal = null;
+    const now = this.toWorld(x, y);
+    this.cx += spot.x - now.x;
+    this.cy += spot.y - now.y;
+  }
+}

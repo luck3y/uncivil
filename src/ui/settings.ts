@@ -149,6 +149,37 @@ export function setSkipNotes(on: boolean) {
   skipNotes = on;
 }
 
+/** The battle screen made for phones: on by itself on one, unless the player has chosen. Remembered in the browser. */
+const PHONE_KEY = 'uncivil.phoneLayout';
+let phone: boolean | null = null;
+const phoneWatchers = new Set<() => void>();
+
+try {
+  const v = localStorage.getItem(PHONE_KEY);
+  if (v) phone = v === 'on';
+} catch {
+  /* storage unavailable: go by the device */
+}
+
+/** Whether to use it, given whether this looks like a phone. */
+export const usePhoneLayout = (isPhone: boolean): boolean => phone ?? isPhone;
+
+export function setPhoneLayout(on: boolean) {
+  phone = on;
+  try {
+    localStorage.setItem(PHONE_KEY, on ? 'on' : 'off');
+  } catch {
+    /* ignore */
+  }
+  for (const w of phoneWatchers) w();
+}
+
+/** Call `watcher` after each change, until the returned function is called. */
+export function onPhoneLayout(watcher: () => void): () => void {
+  phoneWatchers.add(watcher);
+  return () => phoneWatchers.delete(watcher);
+}
+
 /** Volume sliders, 0-1. Full is the normal loudness. */
 export type VolumeKind = 'music' | 'sfx' | 'speech';
 

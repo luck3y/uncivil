@@ -20,6 +20,9 @@ for (const type of ['pointerdown', 'pointermove'] as const) {
   );
 }
 
+/** Whether the device has a touch screen at all. */
+export const hasTouch = navigator.maxTouchPoints > 0;
+
 /** Whether the player is using a touch screen just now. A laptop with both can change from one to the other. */
 export const touching = (): boolean => finger;
 

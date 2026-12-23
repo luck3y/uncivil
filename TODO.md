@@ -10,10 +10,10 @@ they come up.
 
 ## Phones and tablets
 
-Desktop stays as it is. Touch controls are done (`src/ui/touch.ts`); next, in this order:
+Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layout for battles (`src/ui/phoneView.ts`) are done; next, in this order:
 
-- [ ] **A phone layout for the battle screen**, held sideways: the map fills the screen, and is dragged and pinched to zoom. A thin bar has the turn, the objective and End Turn, and a unit's details slide up from the bottom. On by itself on a phone, with a switch in Options.
 - [ ] **Phone menus:** the main menu, battle list, orders, campaign, Options and Gallery with bigger buttons and letters.
+- [ ] **Try the phone layout on real phones.** So far it has only been tried with pretended touches in a browser.
 - [ ] **Held upright**, if it is wanted.
 
 ## Content

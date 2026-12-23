@@ -88,6 +88,7 @@ import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_CO
 import { makeHelp } from '../ui/help';
 import { dialogPanel, makeButton, makeScrollbar, panel, type Button, type Scrollbar, plaque, stretched } from '../ui/widgets';
 import { inWords, isTap, onPoint, touching } from '../ui/touch';
+import { PhoneView } from '../ui/phoneView';
 import { openOnMenu } from '../ui/saveMenu';
 
 type InputMode = 'idle' | 'selected' | 'menu' | 'targeting' | 'endWarning' | 'busy' | 'over';
@@ -279,6 +280,7 @@ export class BattleScene extends Phaser.Scene {
   private lineMs = 0;
   private lineTimer: { g: Phaser.GameObjects.Graphics; x: number; y: number; w: number } | null = null;
   private optionsOpen: () => boolean = () => false;
+  private showOptions: (right: number, top: number) => void = () => {};
   /** The "go back to the main menu?" question. The battle stands still while it is up. */
   private leaving: Phaser.GameObjects.Container | null = null;
   private styleShown: UnitStyle = 'modern';
@@ -337,6 +339,10 @@ export class BattleScene extends Phaser.Scene {
     this.lineTimer = null;
     this.leaving = null;
     this.testing = false;
+    this.dialogBox = null;
+    this.lessonSpot = '';
+    this.dialogMarks = new Set();
+    this.dialogHidden = new Set();
   }
 
   create() {
@@ -397,8 +403,9 @@ export class BattleScene extends Phaser.Scene {
     this.buildDialog();
     this.rebuildUnits();
     this.refreshPanel();
+    this.phone = this.makePhoneView();
 
-    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onPress(p));
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => this.onPress(p, over));
     this.input.on('pointerup', (p: Phaser.Input.Pointer) => this.onLift(p));
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => this.onPointerMove(p));
     this.input.keyboard?.on('keydown-ESC', () => this.cancel());
@@ -737,8 +744,11 @@ export class BattleScene extends Phaser.Scene {
 
   /** Remind a player who clicked something else where to look. */
   private nudge(p: Point) {
+    this.phone.revealTiles([p], 2);
     this.popText(centerX(p.x), centerY(p.y), this.unitTask || this.lookTask ? 'Follow the gold outline' : 'Press End Turn', '#ffd84a');
   }
+
+  private lessonSpot = '';
 
   /** Gold outlines around what to click next. */
   private drawLesson() {
@@ -751,11 +761,18 @@ export class BattleScene extends Phaser.Scene {
       g.lineStyle(4, 0xffd84a, 1).strokeRoundedRect(x - 1, y - 1, w + 2, h + 2, 7);
     };
     const look = this.lookTask && getUnit(this.state, this.lookTask);
-    if (look) return outline(tileX(look.x), tileY(look.y), TILE, TILE);
+    /** Outline a tile, and the first time, bring it into view on a phone. */
+    const point = (p: Point) => {
+      outline(tileX(p.x), tileY(p.y), TILE, TILE);
+      const spot = `${this.step} ${this.mode} ${p.x},${p.y}`;
+      if (spot !== this.lessonSpot) this.phone?.revealTiles([p], 2);
+      this.lessonSpot = spot;
+    };
+    if (look) return point(look);
     const task = this.unitTask;
     if (!task) return outline(PANEL_X + 14, GAME_H - 70, PANEL_W - 146, 46);
     const at = this.mode === 'targeting' ? (task.at ?? getUnit(this.state, task.target ?? '')) : this.mode === 'selected' ? task.march ?? task.to : getUnit(this.state, task.unit);
-    if (at) outline(tileX(at.x), tileY(at.y), TILE, TILE);
+    if (at) point(at);
   }
 
   /** The enemy's next scripted action in a tutorial, skipping any that can't be done. */
@@ -966,6 +983,8 @@ export class BattleScene extends Phaser.Scene {
   private async execute(action: UnitAction, animateMove: boolean) {
     const unit = getUnit(this.state, action.unitId);
     if (!unit) return;
+    const aimed = action.targetId ? getUnit(this.state, action.targetId) : undefined;
+    this.phone.revealTiles([unit, action.to, ...(aimed ? [aimed] : [])]);
     if (animateMove) {
       const path = pathFromReach(this.state, unit, reachableTiles(this.state, unit), action.to.x, action.to.y);
       await this.animatePath(unit.id, path);
@@ -1236,6 +1255,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private onPointerMove(p: Phaser.Input.Pointer) {
+    if (this.phone.active) return this.phone.move(p);
     this.pointAt(this.tileFromPointer(p));
   }
 
@@ -1257,8 +1277,57 @@ export class BattleScene extends Phaser.Scene {
     return !this.dialogResolve && this.mode !== 'busy' && this.mode !== 'over' && this.controllers[this.state.active] === 'human';
   }
 
+  /** The battle as a phone shows it (ui/phoneView.ts), which does nothing on anything larger. */
+  private phone!: PhoneView;
+  private dialogBox: { x: number; y: number; w: number; h: number } | null = null;
+  /** Things in the dialog's layer that point out places on the map, and those a phone has no use for. */
+  private dialogMarks = new Set<Phaser.GameObjects.GameObject>();
+  private dialogHidden = new Set<Phaser.GameObjects.GameObject>();
+
+  private makePhoneView(): PhoneView {
+    const waiting = () => !!this.lesson && !this.dialogResolve && this.mode === 'idle' && !this.unitTask && !this.lookTask;
+    const mine = () => this.controllers[this.state.active] === 'human';
+    return new PhoneView(this, {
+      size: this.state.scenario,
+      dialogLayer: this.dialogLayer,
+      dialog: () => (this.dialogResolve && this.dialogBox ? { box: this.dialogBox, onMap: this.dialogMarks, hidden: this.dialogHidden } : null),
+      detailsHeight: () => {
+        if (this.mode === 'menu' || this.mode === 'endWarning' || this.mode === 'over' || !(this.hover || this.selected || this.crabFocus !== null)) return 0;
+        return this.infoText.y + this.infoText.height + 8 - (MAP_Y + 215);
+      },
+      focus: () => this.dest ?? this.selected ?? this.hover,
+      note: () => {
+        if (this.mode === 'endWarning') return { x: PANEL_X, y: GAME_H - 232, w: PANEL_W, h: 224 };
+        if (this.historyNote?.visible) return { x: PANEL_X + 6, y: MAP_Y + 420, w: PANEL_W - 12, h: GAME_H - 76 - (MAP_Y + 420) };
+        return this.hintText?.text ? { x: PANEL_X + 6, y: MAP_Y + 436, w: PANEL_W - 12, h: GAME_H - 76 - (MAP_Y + 436) } : null;
+      },
+      headline: () => {
+        const s = this.state.active;
+        const goal = this.objRows.length && !liveCrabs(this.state).length ? this.objRows.map((r) => r.text).join('   ') : this.objText.text.split('\n★').slice(this.objText.text.includes('\n★') ? 1 : 0).map((t, i, all) => (all.length > 1 || i ? `★${t}` : t)).join('   ');
+        return { title: `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}${mine() ? ' to move' : ' is moving'}`, color: s === 'union' ? '#a9c8ff' : '#ffb3a6', goal };
+      },
+      canEndTurn: () => this.canEndTurn(),
+      canGoBack: () => this.canGoBack,
+      pressEnd: waiting,
+      myTurn: () => mine() && this.mode !== 'busy' && this.mode !== 'over',
+      army: () => this.state.units.filter((u) => u.side === this.state.active),
+      endTurn: () => this.tryEndTurn(),
+      back: () => this.cancel(),
+      hurry: () => this.hurryDialog(),
+      tap: (t) => {
+        this.pointAt(t);
+        this.onTile(t, true);
+      },
+      dismiss: () => this.pointAt(null),
+      options: (right, top) => this.showOptions(right, top),
+      save: () => this.saveBattle(),
+      leave: () => this.askToLeave(),
+    });
+  }
+
   /** The mouse acts at once. A finger first shows what is under it, and acts when it lifts from the same place. */
-  private onPress(p: Phaser.Input.Pointer) {
+  private onPress(p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[] = []) {
+    if (this.phone.active) return this.phone.press(p, over);
     if (!p.wasTouch) {
       if (this.dialogResolve) return; // dialog has its own click zone
       if (p.rightButtonDown()) return this.cancel();
@@ -1272,6 +1341,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private onLift(p: Phaser.Input.Pointer) {
+    if (this.phone.active) return this.phone.lift(p);
     const f = this.finger;
     if (!f || f.id !== p.id) return;
     this.finger = null;
@@ -1533,6 +1603,7 @@ export class BattleScene extends Phaser.Scene {
       else help.info(mx + w + side, cy, it.help, 'right');
     });
     help.raise();
+    this.phone.reveal({ x: Math.min(tileX(d.x), mx - 34), y: my - 6, w: Math.max(tileX(d.x) + TILE, mx + w + 34) - Math.min(tileX(d.x), mx - 34), h: items.length * (h + 4) + 34 });
     if (UNIT_STATS[u.type].indirect && UNIT_STATS[u.type].maxRange && moved) {
       this.menu.add(
         this.add
@@ -1591,6 +1662,7 @@ export class BattleScene extends Phaser.Scene {
     this.via = [];
     this.closeMenu();
     this.clearHistory();
+    if (this.phone.active) this.pointAt(null); // its details have had their say
     this.mode = 'busy';
     this.targets = [];
     this.working = null;
@@ -2130,6 +2202,8 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private popText(x: number, y: number, text: string, color: string) {
+    // a message about no place in particular goes where a phone can see it
+    if (this.phone?.active && y === MAP_Y + 40) ({ x, y } = this.phone.middle());
     const t = this.add
       .text(x, y, text, { ...lettering(18, 'bold'), color })
       .setOrigin(0.5)
@@ -2170,9 +2244,12 @@ export class BattleScene extends Phaser.Scene {
   private backBtn: Button | null = null;
   private keysHint: Phaser.GameObjects.Text | null = null;
 
+  private get canGoBack(): boolean {
+    return ['selected', 'menu', 'targeting'].includes(this.mode) || (this.mode === 'idle' && !!(this.enemyPreview || this.pinned));
+  }
+
   private refreshBack() {
-    const something = ['selected', 'menu', 'targeting'].includes(this.mode) || (this.mode === 'idle' && !!(this.enemyPreview || this.pinned));
-    this.backBtn?.setVisible(touching() && something);
+    this.backBtn?.setVisible(touching() && this.canGoBack);
     this.keysHint?.setVisible(!touching());
   }
 
@@ -2222,7 +2299,7 @@ export class BattleScene extends Phaser.Scene {
     this.playMusic();
     // the tune's name goes below the eval bar's figure, clear of it
     const bar = hasRule(this.state, 'evalbar');
-    this.optionsOpen = addAudioControls(this, GAME_W - 134, 8, MAP_X + (bar ? 26 : 10), MAP_Y + (bar ? 28 : 8), () => {
+    const controls = addAudioControls(this, GAME_W - 134, 8, MAP_X + (bar ? 26 : 10), MAP_Y + (bar ? 28 : 8), () => {
       if (!this.repeatLine()) sfx.speak('Steady, men. Hold your fire!', this.voiceOf(this.state.scenario.characters.find((c) => c.side === 'confederate')!.id));
     }, {
       rules: () => (this.state.scenario.tutorial ? [] : (this.state.scenario.advanced ?? [])),
@@ -2231,6 +2308,8 @@ export class BattleScene extends Phaser.Scene {
       // the options can change the voices in the middle of a battle (update redraws the units for a new style)
       refresh: () => this.voiceLabel?.setText(inWords(this.voiceLabelText())),
     });
+    this.optionsOpen = controls;
+    this.showOptions = (right, top) => controls.toggle(right, top);
   }
 
   private buildPanel() {
@@ -2340,6 +2419,7 @@ export class BattleScene extends Phaser.Scene {
         hide();
         row.setColor('#b4500a');
         this.objFlash = drawPlaces(this, [{ x: o.x, y: o.y, name: o.name }]).setDepth(60);
+        this.phone.revealTiles([o], 2);
         this.tweens.add({ targets: this.objFlash, alpha: { from: 1, to: 0.15 }, duration: 320, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
       }, hide);
       return row;
@@ -2767,14 +2847,22 @@ export class BattleScene extends Phaser.Scene {
     });
   }
 
+  /** A phone has cards that slide up where the desktop has a side panel. */
+  private forPhone(text: string): string {
+    if (!this.phone.active) return text;
+    return text.replace(/\b(in|on) the side panel\b/g, 'on the card that slides up').replace('The list above it shows', 'Tap the words at the top to see');
+  }
+
   private showNextLine() {
     const before = this.dialogLine;
     const next = this.dialogQueue.shift();
     // the tutorial's instructions, not what anyone in the battle says
-    const line = next && this.state.scenario.tutorial && next.speaker === 'narrator' ? { ...next, text: inWords(next.text) } : next;
+    const line = next && this.state.scenario.tutorial && next.speaker === 'narrator' ? { ...next, text: this.forPhone(inWords(next.text)) } : next;
     for (const t of this.linePulses) t.stop();
     this.linePulses = [];
     this.dialogLayer.removeAll(true);
+    this.dialogMarks.clear();
+    this.dialogHidden.clear();
     this.dialogLine = line ?? null;
     this.voiceLabel = null;
     this.lineMs = 0;
@@ -2834,7 +2922,13 @@ export class BattleScene extends Phaser.Scene {
       if (!this.optionsOpen()) this.hurryDialog(); // otherwise the click just closes the options
     });
     this.dialogLayer.add(blocker);
-    this.pointOut(about, { y: y - PLATE, h: h + bar + PLATE });
+    // a phone has the box at the foot of the screen, off the map, and takes taps anywhere
+    this.dialogBox = { x, y, w, h };
+    this.dialogHidden.add(blocker);
+    const marksFrom = this.dialogLayer.length;
+    this.pointOut(about, this.phone.active ? { y: -1000, h: 0 } : { y: y - PLATE, h: h + bar + PLATE });
+    for (const o of this.dialogLayer.list.slice(marksFrom)) this.dialogMarks.add(o);
+    this.phone.revealTiles(spots.filter((p) => p.x >= 0 && p.y >= 0 && p.x < this.state.scenario.width && p.y < this.state.scenario.height), 0);
     this.dialogLayer.add(dialogPanel(this, x, y, w, h));
     const plate = plaque(this, x + 148, y, ch.name, ch.side === 'neutral' ? 'brown' : ch.side === 'union' ? 'blue' : 'red');
     let pointer: Phaser.GameObjects.Graphics | null = null;
@@ -2890,7 +2984,10 @@ export class BattleScene extends Phaser.Scene {
     this.dialogLayer.add(timer);
     this.lineTimer = { g: timer, x, y: y + h + 6, w };
     this.drawLineTimer();
-    if (pointer) this.dialogLayer.add(pointer);
+    if (pointer) {
+      this.dialogLayer.add(pointer);
+      this.dialogHidden.add(pointer);
+    }
     this.dialogLayer.setVisible(true);
   }
 
@@ -3043,7 +3140,7 @@ export class BattleScene extends Phaser.Scene {
       layer.add(dialogPanel(this, x, y, w, h));
       const heading = tutorial ? `Tutorial: ${this.state.scenario.title}` : `Orders: ${SIDE_COLORS[side].name} Army`;
       layer.add(plaque(this, GAME_W / 2, y, heading, side === 'union' ? 'blue' : 'red', { size: 28, centred: true }));
-      const text = this.state.scenario.briefing[side].map((l) => `•  ${l}`).join('\n\n');
+      const text = this.state.scenario.briefing[side].map((l) => `•  ${this.forPhone(l)}`).join('\n\n');
       const other = otherSide(side);
       const vs = this.controllers[other] === 'ai' && !tutorial ? 'The computer commands the ' + SIDE_COLORS[other].name + ' army.' : '';
       const top = y + 50;
