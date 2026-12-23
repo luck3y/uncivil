@@ -172,6 +172,19 @@ export const STORIES: Record<string, Story> = {
   herron: {
     note: 'A banker from Dubuque who was wounded and captured at Pea Ridge, and got the Medal of Honor for it. After Prairie Grove he was the youngest major general in the war. He was one of the three generals who led the army into Vicksburg. Later he was a lawyer in New York. The story that he died a pauper in a tenement is probably wrong: it was a respectable address.',
   },
+  ahterry: {
+    note: 'A court clerk from Connecticut who had never been to West Point, and got on with everybody, the navy included. Congress voted him its thanks for Fort Fisher. In 1876 he commanded the column that found what was left of Custer on the Little Bighorn. Two years later he sat on the board that cleared Fitz John Porter.',
+  },
+  nmcurtis: {
+    quote: "Dig, Johnnies, for I'm coming for you!",
+    note: 'Six feet seven. Lincoln asked him: "Mr. Curtis, how do you know when your feet are cold?" He was first through the palisade at Fort Fisher, was hit four times, lost an eye, and got the Medal of Honor. In the hospital he met Colonel Lamb, whose fort it had been, and they were friends from then on. He was later in Congress.',
+  },
+  gpennypacker: {
+    note: 'He joined at sixteen, and was a colonel at twenty or so. Terry called him the real hero of Fort Fisher. He was told that he would die of his wound, and spent ten months in the hospital deciding not to. No younger man has ever been a general in the United States Army, if the date on his papers is right, about which there is some doubt. He died of the wound in the end, in 1916.',
+  },
+  wlamb: {
+    note: 'A newspaper editor from Norfolk who read about the siege of Sevastopol and spent two and a half years building the same thing out of sand. He was on crutches for seven years after it fell. Later he was mayor of Norfolk, as his father and grandfather had been, and a good friend of General Curtis, who had come over his wall.',
+  },
   dgovan: {
     note: "He dug for gold in California in 1849, and was a deputy sheriff in Sacramento before he grew cotton in Arkansas. He led his brigade under Cleburne to the end. At Jonesborough he was captured with most of it, and was exchanged within weeks for George Stoneman, a Union general who had been captured in a raid that was meant to free prisoners. He had fourteen children.",
   },

@@ -5,7 +5,7 @@ war games, set in the American Civil War. Learn the basics at a **camp of instru
 fight **Fort Sumter** (April 1861), **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Henry** (February 1862), **Fort Donelson** (February 1862), **Pea Ridge** (March 1862), **Hampton Roads** (March 1862), **Glorieta Pass** (March 1862), **Island No. 10** (April 1862), **Shiloh** (April 1862), **New Orleans** (April 1862), **Plum Point Bend** (May 1862), **First Winchester** (May 1862), **Seven Pines** (May 1862), **Memphis** (June 1862), **Gaines's Mill** (June 1862), **Malvern Hill** (July 1862), **Second Bull Run** (August 1862), **Chantilly** (September 1862), **Antietam**
 (September 1862), **Iuka** (September 1862), **Corinth** (October 1862), **Perryville** (October 1862), **Prairie Grove** (December 1862), **Fredericksburg** (December 1862), **Stones River** (December 1862), **Galveston** (January 1863), **Chancellorsville** (May 1863), **Champion Hill** (May 1863), **Vicksburg** (May 1863), **Port Hudson** (May 1863), **Brandy Station** (June 1863), **Gettysburg** (July 1863),
 **Fort Wagner** (July 1863), **Chickamauga** (September 1863), **Chattanooga** (November 1863), **Fort Sanders** (November 1863), **Olustee** (February 1864), **The Wilderness**
-(May 1864), **Spotsylvania** (May 1864), **New Market** (May 1864), **Resaca** (May 1864), **Cold Harbor** (June 1864), **Petersburg** (June 1864), **Kennesaw Mountain** (June 1864), **Monocacy** (July 1864), **Atlanta** (July 1864), **the Crater** (July 1864), **Mobile Bay** (August 1864), **Jonesborough** (September 1864), **Third Winchester** (September 1864), **Cedar Creek** (October 1864), **Westport** (October 1864), **Franklin** (November 1864), **Nashville** (December 1864), **Bentonville** (March 1865), **Five Forks** (April 1865), **Sailor's Creek** (April 1865) and **Appomattox Court House** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
+(May 1864), **Spotsylvania** (May 1864), **New Market** (May 1864), **Resaca** (May 1864), **Cold Harbor** (June 1864), **Petersburg** (June 1864), **Kennesaw Mountain** (June 1864), **Monocacy** (July 1864), **Atlanta** (July 1864), **the Crater** (July 1864), **Mobile Bay** (August 1864), **Jonesborough** (September 1864), **Third Winchester** (September 1864), **Cedar Creek** (October 1864), **Westport** (October 1864), **Franklin** (November 1864), **Nashville** (December 1864), **Second Fort Fisher** (January 1865), **Bentonville** (March 1865), **Five Forks** (April 1865), **Sailor's Creek** (April 1865) and **Appomattox Court House** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
@@ -615,6 +615,12 @@ Nobody won the real battle, so here either side can win by taking a place.
 - **Confederates** win by capturing the ford in the east, by holding the Borden house until night (the end of turn 12), or by breaking the Union army (below 25%, once all of it has come).
 - Blunt's division comes from the west: cavalry on turn 5, infantry on turn 6, and more guns on turn 7.
 
+### Second Fort Fisher victory conditions
+
+- **Union** wins by capturing the magazine in the middle of the fort by the end of turn 12, or by breaking the garrison (below 15%, once all of it has come).
+- **Confederates** win by holding the magazine until ten at night (the end of turn 12), or by breaking the Union army (below 25%, once all of it has come).
+- Bell's brigade comes on turn 3 and Abbott's on turn 6. A South Carolina regiment gets into the fort on turn 2. The ships' guns can reach most of the fort, but only infantry can capture it.
+
 ### Atlanta victory conditions
 
 - **Confederates** win by capturing Bald Hill, or by breaking the Union army (below 26%).
@@ -796,7 +802,7 @@ Wilson's Creek 55%, Fort Henry 64%, Fort Donelson 60%, Pea Ridge 55%, Hampton Ro
 Iuka 40%, Corinth 38%, Perryville 48%, Prairie Grove 50%, Fredericksburg 37%, Stones River 62%, Galveston 39%, Chancellorsville 44%, Champion Hill 64%, Vicksburg 53%, Port Hudson 59%,
 Brandy Station 61%, Gettysburg 57%, Fort Wagner 49%, Chickamauga 62%, Chattanooga 66%, Fort Sanders 46%, Olustee 46%, the Wilderness 31%,
 Spotsylvania 51%, New Market 54%, Resaca 40%, Cold Harbor 44%, Petersburg 48%, Kennesaw Mountain 41%, Monocacy 42%, Atlanta 45%, the Crater 44%, Mobile Bay 66%, Jonesborough 45%, Third Winchester 57%, Cedar Creek 36%, Westport 55%, Franklin 55%, Nashville 60%,
-Bentonville 41%, Five Forks 64%, Sailor's Creek 44% and Appomattox Court House 46%. The side that won the real battle is favoured, but neither side should be sure of winning.
+Second Fort Fisher 55%, Bentonville 41%, Five Forks 64%, Sailor's Creek 44% and Appomattox Court House 46%. The side that won the real battle is favoured, but neither side should be sure of winning.
 Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side
 from being routed before its last reinforcements are up.

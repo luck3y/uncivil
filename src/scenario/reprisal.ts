@@ -41,6 +41,7 @@ const HANDICAP: Record<string, Partial<Record<Side, number>>> = {
   'third-winchester-1864': { union: 0.98 },
   'westport-1864': { union: 1.01 },
   'franklin-1864': { confederate: 0.95 },
+  'fort-fisher-1865': { union: 1.0 },
   'bentonville-1865': { union: 0.94 },
   'five-forks-1865': { union: 0.994, confederate: 0.98 },
   'sailors-creek-1865': { union: 0.98 },

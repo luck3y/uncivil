@@ -323,6 +323,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 3061, killed: 387, wounded: 2558, missing: 112 }, confederate: { total: 'about 6,000', missing: 4500 } },
     note: 'About 1,500 Confederates were killed or wounded and 4,500 captured or missing. From the battle\'s Wikipedia article.',
   },
+  'fort-fisher-1865': {
+    strength: { union: side('about 9,000, and 2,000 from the fleet', 11000), confederate: side('about 1,900 in the fort', 1900) },
+    losses: { union: { total: 'about 1,350' }, confederate: { total: 'about 500, and the rest captured' } },
+    note: WIKI,
+  },
   'bentonville-1865': {
     strength: { union: side('60,000', 60000), confederate: side('21,900', 21900) },
     losses: { union: { total: 1527 }, confederate: { total: 2606 } },

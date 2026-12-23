@@ -1338,6 +1338,22 @@ export const COMMANDS: Record<string, Command[]> = {
       corps('Cavalry Corps', 'Forrest', '', [div("Chalmers's Division", 'Chalmers', 'c_rucker')], { at: 'away' }),
     ], { at: { x: 12, y: 15 } }),
   ],
+  'fort-fisher-1865': [
+    army('Fort Fisher Expedition', 'Alfred H. Terry', '', [
+      make(2)('2nd Division, XXIV Corps', 'Ames', '', [
+        make(1)('1st Brigade', 'Newton Martin Curtis', 'u_117ny u_142ny u_112ny u_16nyha'),
+        make(1)('2nd Brigade', 'Galusha Pennypacker', 'u_97pa u_203pa u_47ny'),
+        make(1)('3rd Brigade', 'Louis Bell', 'u_169ny u_13in u_4nh'),
+      ]),
+      div("Abbott's Command", 'Joseph C. Abbott', 'u_7nh u_6ct u_27usct'),
+      div('North Atlantic Blockading Squadron', 'David D. Porter', 'u_ironsides u_monadnock u_wabash u_brooklyn u_sailors u_marines'),
+    ], { at: { x: 1, y: 8 } }),
+    army('District of Cape Fear', 'Whiting', '', [
+      div('The garrison', 'William Lamb', 'c_36nc c_40nc c_1ncbn c_13nc c_landguns c_bastion c_10nc c_seaguns c_mound c_25sc'),
+      div('Confederate Navy and Marines', 'Robert F. Chapman', 'c_buchanan c_cmarines'),
+      div("From Hagood's Brigade", 'Robert F. Graham', 'c_21sc'),
+    ], { at: { x: 15, y: 6 } }),
+  ],
   'bentonville-1865': [
     army("Sherman's army", 'Sherman', '', [
       corps('Army of Georgia', 'Slocum', '', [

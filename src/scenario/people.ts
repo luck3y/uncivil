@@ -127,6 +127,11 @@ const LIVES: Record<string, [page: string, years: string]> = {
   // Prairie Grove
   hindman: ['Thomas_C._Hindman', '1828–1868'],
   herron: ['Francis_J._Herron', '1837–1902'],
+  // Second Fort Fisher
+  ahterry: ['Alfred_Terry', '1827–1890'],
+  nmcurtis: ['Newton_Martin_Curtis', '1835–1910'],
+  gpennypacker: ['Galusha_Pennypacker', '1844–1916'],
+  wlamb: ['William_Lamb_(Confederate_States_Army_officer)', '1835–1909'],
   // Jonesborough
   baird: ['Absalom_Baird', '1824–1905'],
   dgovan: ['Daniel_Govan', '1829–1911'],

@@ -1567,6 +1567,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'nashville-confederate', caption: 'Colonel Hill falls at Redoubt 3, sketched by George Ellsbury.' },
     },
   },
+  'fort-fisher-1865': {
+    place: 'Fort Fisher, North Carolina',
+    wikipedia: wiki('Second_Battle_of_Fort_Fisher'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'FORT FISHER IS OURS!',
+        deck: 'The last door of the South is shut, from the inside.',
+        text: "General Terry and Admiral Porter have taken Fort Fisher in seven hours. General Butler had lately explained to a committee of Congress that it could not be done, with charts.\n\nThe men fought from mound to mound along the wall until ten at night. General Curtis threw away the shovels. No more ships will come to Wilmington, and General Lee's army will have to do without bacon from Nassau.",
+      },
+      confederate: {
+        headline: 'FORT FISHER HOLDS AGAIN!',
+        deck: 'Sixty ships have thrown all that they had at a sandbank.',
+        text: "Colonel Lamb's garrison has beaten the navy on the beach and the army on the wall. The fort has been hit by more iron than any place on earth, and it is thought that it may now be mined.\n\nGeneral Bragg has telegraphed that he never doubted it, and that he had not been told that there was a battle.",
+      },
+    },
+    history: {
+      headline: 'THE LAST PORT',
+      deck: 'Soldiers, sailors and seven mounds of sand.',
+      text: "On January 15, 1865, after two days of shelling by nearly sixty ships, two thousand sailors and marines ran at the seaward corner of Fort Fisher and were shot down. While the garrison cheered, three brigades of infantry got in at the other end, by the river, and fought their way along the wall, one mound of sand after another, until ten at night. All three brigade commanders were killed or badly wounded, and so were both of the Confederate ones.\n\nWilmington had been the last port open to the Confederacy. The next morning a magazine blew up and killed or hurt two hundred men of both sides. Somebody had gone into it with a torch.",
+      losses: 'Killed, wounded and missing: Union about 1,350, with the fleet. Confederate about 500, and the garrison captured.',
+    },
+    pictures: {
+      union: { file: 'fortfisher-union', caption: 'The capture of Fort Fisher. Print by L. Prang and Company, 1887.' },
+      confederate: { file: 'fortfisher-confederate', caption: 'The fleet fires at Fort Fisher. Drawing by Julian O. Davidson.' },
+    },
+  },
   'bentonville-1865': {
     place: 'Johnston County, North Carolina',
     wikipedia: wiki('Battle_of_Bentonville'),

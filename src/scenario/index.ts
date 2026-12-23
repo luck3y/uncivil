@@ -54,6 +54,7 @@ import { PETERSBURG } from './petersburg';
 import { THIRD_WINCHESTER } from './thirdwinchester';
 import { WESTPORT } from './westport';
 import { PRAIRIE_GROVE } from './prairiegrove';
+import { FORT_FISHER } from './fortfisher';
 import { RESACA } from './resaca';
 import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
@@ -67,7 +68,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, PRAIRIE_GROVE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, RESACA, COLD_HARBOR, PETERSBURG, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, JONESBOROUGH, THIRD_WINCHESTER, CEDAR_CREEK, WESTPORT, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, PRAIRIE_GROVE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, RESACA, COLD_HARBOR, PETERSBURG, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, JONESBOROUGH, THIRD_WINCHESTER, CEDAR_CREEK, WESTPORT, FRANKLIN, NASHVILLE, FORT_FISHER, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -405,6 +406,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "Hood has followed Schofield to the edge of Nashville and dug in on the hills, within sight of the State Capitol. George Thomas has the larger army, and will not move until his cavalry has horses and the roads have no ice. Lincoln is worried, Grant is furious, and a new general is already on his way. Then the weather changes.",
     confederate:
       "What is left of Hood's army sits on the frozen hills in front of Nashville. It cannot storm the city, and it cannot go home without a victory. So it waits for Thomas to attack, as the enemy waited at Franklin. Half of the generals are gone, many of the men have no shoes, and Forrest has been sent away to Murfreesboro.",
+  },
+  [FORT_FISHER.id]: {
+    union:
+      "Lee's army at Petersburg lives on what comes through one harbor. Blockade runners, painted gray, go into Wilmington at night with bacon, boots and rifles, under the guns of Fort Fisher. Ben Butler was sent to take it at Christmas. He blew up a ship full of powder beside it, which woke the garrison, looked at the walls, and went home. Grant has asked Lincoln for a new general.",
+    confederate:
+      "There is one port left. Everything that Lee's men eat, wear and shoot comes in past the guns of Fort Fisher, which Colonel Lamb has been piling up for two and a half years, and which is made almost entirely of beach. At Christmas it saw off Ben Butler and the largest fleet of the war. Now the fleet is back, and Butler, unfortunately, is not.",
   },
   [BENTONVILLE.id]: {
     union:

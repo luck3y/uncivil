@@ -346,11 +346,11 @@ export const BENTONVILLE: Scenario = {
 
   edge: {
     union: {
-      text: "Because Hood's army was wrecked at Nashville, Sherman could leave fewer men behind to guard the wagons: Hunter's brigade of Baird's division is up with Davis.",
+      text: "Because Fort Fisher fell, Terry is marching up from the coast to meet Sherman, who needs fewer men to guard his wagons: Hunter's brigade of Baird's division is up with Davis.",
       unit: { id: 'u_hunter', side: 'union', type: 'infantry', name: "Baird's 1st Brigade (Hunter)", leader: 'Col. Morton Hunter', x: 6, y: 9, hp: 80, order: at(6, 8, 2, 6) },
     },
     confederate: {
-      text: "Because Hood won at Nashville, more of his army came east on the trains: Brown's old division is in the woods with Bate.",
+      text: "Because Fort Fisher held, Wilmington is open, and there is bread for the trains that bring Hood's old army east: Brown's old division is in the woods with Bate.",
       unit: { id: 'c_field', side: 'confederate', type: 'infantry', name: "Brown's Division (Field)", leader: 'Col. Hume Field', x: 11, y: 5, hp: 72, order: hidden(10, 6) },
     },
   },
