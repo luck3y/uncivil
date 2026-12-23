@@ -2,7 +2,7 @@
 
 A browser-based, turn-based tactics game in the spirit of the classic handheld
 war games, set in the American Civil War. Learn the basics at a **camp of instruction**, then
-fight **Fort Sumter** (April 1861), **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Henry** (February 1862), **Fort Donelson** (February 1862), **Pea Ridge** (March 1862), **Hampton Roads** (March 1862), **Island No. 10** (April 1862), **Shiloh** (April 1862), **New Orleans** (April 1862), **Plum Point Bend** (May 1862), **Seven Pines** (May 1862), **Memphis** (June 1862), **Gaines's Mill** (June 1862), **Malvern Hill** (July 1862), **Second Bull Run** (August 1862), **Chantilly** (September 1862), **Antietam**
+fight **Fort Sumter** (April 1861), **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Henry** (February 1862), **Fort Donelson** (February 1862), **Pea Ridge** (March 1862), **Hampton Roads** (March 1862), **Glorieta Pass** (March 1862), **Island No. 10** (April 1862), **Shiloh** (April 1862), **New Orleans** (April 1862), **Plum Point Bend** (May 1862), **Seven Pines** (May 1862), **Memphis** (June 1862), **Gaines's Mill** (June 1862), **Malvern Hill** (July 1862), **Second Bull Run** (August 1862), **Chantilly** (September 1862), **Antietam**
 (September 1862), **Iuka** (September 1862), **Corinth** (October 1862), **Perryville** (October 1862), **Fredericksburg** (December 1862), **Stones River** (December 1862), **Galveston** (January 1863), **Chancellorsville** (May 1863), **Champion Hill** (May 1863), **Vicksburg** (May 1863), **Port Hudson** (May 1863), **Brandy Station** (June 1863), **Gettysburg** (July 1863),
 **Chickamauga** (September 1863), **Chattanooga** (November 1863), **Olustee** (February 1864), **The Wilderness**
 (May 1864), **Spotsylvania** (May 1864), **Cold Harbor** (June 1864), **Kennesaw Mountain** (June 1864), **Atlanta** (July 1864), **the Crater** (July 1864), **Mobile Bay** (August 1864), **Cedar Creek** (October 1864), **Franklin** (November 1864), **Nashville** (December 1864), **Bentonville** (March 1865), **Five Forks** (April 1865) and **Sailor's Creek** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
@@ -347,6 +347,13 @@ the network for the page first, so an installed game updates in the same way. Th
 - **Confederates** win by destroying the Minnesota, or by breaking the Union squadron (below 30%).
 - A battle of ships, so boats count toward strength. The Minnesota is aground, and the shallows take 20% off every hit on her; the Virginia's armor takes off 60% and the Monitor's 50%. The Cumberland and the Congress are at anchor and cannot move.
 - Three Confederate gunboats come down the James on turn 3. The Monitor arrives on turn 6.
+
+### Glorieta Pass victory conditions
+
+- **Union** wins by burning four of the six Confederate wagon parks (`protect`), by holding Kozlowski's Ranch for 13 turns, or by breaking the Confederate army (below 20%).
+- **Confederates** win by capturing Kozlowski's Ranch with infantry, or by breaking the Union army (below 20%) after turn 5.
+- Chivington's column comes over the mesa above the wagons, in the southwest corner, on turn 5.
+- In annihilation mode the wagons and the ranch decide nothing.
 
 ### Island No. 10 victory conditions
 
@@ -708,7 +715,7 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 `routThreshold`, `turnLimit`, reinforcement timing, and unit strengths.
 
 Computer-vs-computer results (200 games each, with Contested ground on), as the share of games the Union wins: Fort Sumter 45%, Bull Run 58%,
-Wilson's Creek 55%, Fort Henry 64%, Fort Donelson 60%, Pea Ridge 55%, Hampton Roads 63%, Island No. 10 58%, Shiloh 57%, New Orleans 60%, Plum Point Bend 52%, Seven Pines 51%, Memphis 66%, Gaines's Mill 52%, Malvern Hill 53%, Second Bull Run 42%, Chantilly 49%, Antietam 52%,
+Wilson's Creek 55%, Fort Henry 64%, Fort Donelson 60%, Pea Ridge 55%, Hampton Roads 63%, Glorieta Pass 60%, Island No. 10 58%, Shiloh 57%, New Orleans 60%, Plum Point Bend 52%, Seven Pines 51%, Memphis 66%, Gaines's Mill 52%, Malvern Hill 53%, Second Bull Run 42%, Chantilly 49%, Antietam 52%,
 Iuka 40%, Corinth 38%, Perryville 48%, Fredericksburg 37%, Stones River 62%, Galveston 39%, Chancellorsville 44%, Champion Hill 64%, Vicksburg 53%, Port Hudson 59%,
 Brandy Station 61%, Gettysburg 57%, Chickamauga 62%, Chattanooga 66%, Olustee 46%, the Wilderness 31%,
 Spotsylvania 51%, Cold Harbor 44%, Kennesaw Mountain 41%, Atlanta 45%, the Crater 44%, Mobile Bay 66%, Cedar Creek 36%, Franklin 55%, Nashville 60%,

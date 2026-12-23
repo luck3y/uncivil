@@ -200,7 +200,7 @@ export interface HistoricalStep {
   note: string;
   /** It took the objective here. A replay does this at once, after the rest of the side has moved. */
   takes?: boolean;
-  /** Unit id of a ship it sank here. A replay does this in one attack, as soon as she is in range. */
+  /** Unit id of a ship it sank, or of wagons it burned, here. A replay does this in one attack, as soon as she is in range. */
   sinks?: string;
   /** The engineers fire the mine (Scenario.mine) here. */
   blows?: boolean;

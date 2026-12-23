@@ -80,6 +80,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 369, killed: 261, wounded: 108 }, confederate: { total: 24, killed: 7, wounded: 17 } },
     note: "Nearly all the Union dead were in the Cumberland and the Congress, on the first day. From the battle's Wikipedia article.",
   },
+  'glorieta-1862': {
+    strength: { union: side('1,300', 1300), confederate: side('1,100', 1100) },
+    losses: { union: { total: '125' }, confederate: { total: '123' } },
+    note: 'March 28 only. With the fight in Apache Canyon two days earlier it was 147 and 222. ' + WIKI,
+  },
   'island-10-1862': {
     strength: { union: side('about 23,000', 23000), confederate: side('about 7,000', 7000) },
     losses: { union: { total: 78, killed: 23, wounded: 50, missing: 5 }, confederate: { total: 7030 } },

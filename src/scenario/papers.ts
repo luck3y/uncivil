@@ -271,6 +271,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'hampton-roads-confederate', caption: "The battle seen from the shore, with a Union ship on fire. Kurz and Allison print, 1889." },
     },
   },
+  'glorieta-1862': {
+    place: 'Santa Fe, New Mexico Territory',
+    wikipedia: wiki('Battle_of_Glorieta_Pass'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'TEXANS OUT OF SUPPER!',
+        deck: 'A preacher climbs a mountain, and Denver is saved.',
+        text: "The army that was going to take Colorado, California and perhaps Mexico has been stopped by a regiment of miners, in a canyon beside a hotel. The Texans fought very well all day. In the meantime all that they had to eat, wear and shoot was in wagons ten miles behind them.\n\nMajor Chivington, who is a minister of the Gospel, came down a cliff on top of it. Our correspondent asked a captured Texan what he would do now. He said that he would walk to San Antonio, and that it was six hundred miles.",
+      },
+      confederate: {
+        headline: 'ON TO THE GOLD FIELDS!',
+        deck: 'Colonel Scurry goes through Glorieta Pass, and has brought his own lunch.',
+        text: "The last pass before Fort Union is ours. The enemy, who had come four hundred miles from Denver for the purpose, was driven out of a hotel, off a ridge and down the road. The wagons are safe, thanks to whoever looked up at the right moment.\n\nGeneral Sibley, who has directed the campaign from a bed in Albuquerque, is said to be feeling better. He sees no reason why the army should not be in California by the fall. The mules were not asked.",
+      },
+    },
+    history: {
+      headline: 'TEXANS WIN THE PASS AND LOSE THE WAR IN THE WEST',
+      deck: 'Eighty wagons burn while the battle is won.',
+      text: "On March 28, 1862, Scurry's Texans met Slough's Coloradans near Pigeon's Ranch, and in six hours pushed them out of it. By evening they held the field.\n\nBut Slough had sent Major Chivington over the mesa with some 400 men, guided by Manuel Chaves of the New Mexico Volunteers. They came down on Johnson's Ranch behind the Texans, burned eighty wagons and killed or drove off about five hundred horses and mules. Without food or ammunition the Confederates had to go back to Santa Fe, and then to Texas. They never tried it again.",
+      losses: 'Killed, wounded and missing on March 28: Union 125, Confederate 123.',
+    },
+    pictures: {
+      union: { file: 'glorieta-union', caption: "The mountainside above Johnson's Ranch that Chivington's men came down. From a book of 1906." },
+      confederate: { file: 'glorieta-confederate', caption: "\"One of Sibley's Texas Rangers.\" From Lossing's history of the war, 1868." },
+    },
+  },
   'island-10-1862': {
     place: 'New Madrid, Missouri',
     wikipedia: wiki('Battle_of_Island_Number_Ten'),

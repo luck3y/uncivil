@@ -127,6 +127,33 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  slough: {
+    note: 'A lawyer who had been thrown out of the Ohio legislature for hitting another member. His Colorado regiment disliked him so much that he expected to be shot by it, and he resigned soon after the battle. He became chief justice of New Mexico, and was shot by a member of its legislature.',
+  },
+  tappan: {
+    note: "A newspaperman who had gone to Kansas to fight slavery. He held Pigeon's Ranch for most of the battle, and was seen on his horse firing his pistols as calmly as if he were hunting rabbits. Two years later he led the inquiry into Chivington's massacre at Sand Creek, and he spent the rest of his life working for the rights of Native Americans.",
+  },
+  chivington: {
+    note: "A Methodist preacher who burned the Texans' wagons, and was the hero of Glorieta Pass. In November 1864 he led an attack on a peaceful camp of Cheyenne and Arapaho at Sand Creek, under an American flag and a white one. His men murdered at least 150 people, most of them women, children and the old. Congress condemned it. He was never punished, and that is what he is remembered for.",
+  },
+  mchaves: {
+    note: "They called him the Little Lion. As a boy of about sixteen he was the only one to come home from a fight with the Navajo, on foot, with arrows in him. He guided Chivington's men sixteen miles over the mesa to the top of the cliff above the wagons.",
+  },
+  scurry: {
+    note: "A Texas lawyer who won his battle at Glorieta Pass and heard at sunset that he had nothing left to eat. He helped to take Galveston back on New Year's Day, 1863, and was killed at Jenkins' Ferry in Arkansas a year later, after refusing to be carried away from his men.",
+  },
+  pyron: {
+    note: "A rancher from San Antonio. His riders found the Coloradans first, in Apache Canyon, two days before the battle. On the 28th he had his horse shot under him, and went up the ridge on foot. He fought at Galveston too.",
+  },
+  raguet: {
+    note: "He led the Texan attack along the ridge above Pigeon's Ranch, which decided the fight there, and was mortally wounded in it.",
+  },
+  shropshire: {
+    note: "A planter from Columbus, Texas, and very tall. He was shot at the head of his men on the hill south of Pigeon's Ranch. In 1987 somebody digging a foundation there found the grave of 31 Texans, and he was in one of his own beside it.",
+  },
+  valle: {
+    note: "He kept the biggest inn on the Santa Fe Trail east of the city. Both armies drank his whiskey, used his house as a hospital and shot holes in his wall. He told the story to every traveler for years, in an accent that they all tried to write down.",
+  },
   harker: {
     note: "He worked in a shop in New Jersey until the congressman who owned it sent him to West Point. His brigade held on at Chickamauga when much of the army had gone. He was 26 when he was killed at Kennesaw Mountain.",
   },

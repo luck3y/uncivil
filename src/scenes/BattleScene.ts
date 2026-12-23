@@ -1323,7 +1323,8 @@ export class BattleScene extends Phaser.Scene {
       },
       headline: () => {
         const s = this.state.active;
-        const goal = this.objRows.length && !liveCrabs(this.state).length ? this.objRows.map((r) => r.text).join('   ') : this.objText.text.split('\n★').slice(this.objText.text.includes('\n★') ? 1 : 0).map((t, i, all) => (all.length > 1 || i ? `★${t}` : t)).join('   ');
+        const wagons = this.state.scenario.protect && this.objText.text.split('\n')[1];
+        const goal = this.objRows.length && !liveCrabs(this.state).length ? [...(wagons ? [wagons] : []), ...this.objRows.map((r) => r.text)].join('   ') : this.objText.text.split('\n★').slice(this.objText.text.includes('\n★') ? 1 : 0).map((t, i, all) => (all.length > 1 || i ? `★${t}` : t)).join('   ');
         return { title: `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}${mine() ? ' to move' : ' is moving'}`, color: s === 'union' ? '#a9c8ff' : '#ffb3a6', goal };
       },
       canEndTurn: () => this.canEndTurn(),
@@ -2429,8 +2430,9 @@ export class BattleScene extends Phaser.Scene {
     this.repointObjective = null;
     const sc = this.state.scenario;
     if (sc.exit || sc.flagship || sc.protect || sc.contest) this.watchObjectiveText();
+    const first = sc.protect ? 1 : 0; // after the line about the wagons
     this.objRows = this.state.objectives.map((o, i) => {
-      const row = this.add.text(x, y + i * 19, '', { ...lettering(13), color: INK }).setFixedSize(w, 19).setInteractive({ useHandCursor: true });
+      const row = this.add.text(x, y + (i + first) * 19, '', { ...lettering(13), color: INK }).setFixedSize(w, 19).setInteractive({ useHandCursor: true });
       const hide = () => {
         if (this.objFlash) this.tweens.killTweensOf(this.objFlash);
         this.objFlash?.destroy();
@@ -2497,7 +2499,12 @@ export class BattleScene extends Phaser.Scene {
     const count = (sd: Side) => `★ ${SIDE_COLORS[sd].name} units left: ${this.state.units.filter((u) => u.side === sd).length}${pendingReinforcements(this.state, sd) ? ', more coming' : ''}`;
     const sc = this.state.scenario;
     if (sc.annihilation) this.objText.setText(`Annihilation: destroy every enemy unit\n${count('union')}\n${count('confederate')}`);
-    else if (sc.protect) {
+    else if (sc.protect && sc.objectives.length) {
+      // the places to hold are listed under this
+      const { side, lose } = sc.protect;
+      const gone = scattered(this.state, side);
+      this.objText.setText(`Objectives, until night after turn ${sc.turnLimit}\n★ ${sc.protect.wagons ? 'Wagons burned' : 'Civilians scattered'}: ${gone} of ${lose} (${SIDE_COLORS[otherSide(side)].name} wins)`);
+    } else if (sc.protect) {
       // no place to hold: the civilians are the objective
       const { side, lose } = sc.protect;
       const left = this.state.units.filter((u) => u.side === side && inCare(u)).length;

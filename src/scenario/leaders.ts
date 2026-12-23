@@ -14,6 +14,8 @@ const WHO: Record<string, string> = {
   'chantilly-1862:Stevens': '@isstevens',
   'T. J. Jackson': '@jackson',
   'Longstreet, absent': '@longstreet',
+  'Sibley, absent': 'Henry H. Sibley, absent',
+  'glorieta-1862:Jordan': 'Powhatan Jordan',
   'champion-hill-1863:Sherman': '@sherman',
   'vicksburg-1863:M. L. Smith': '@martinsmith',
   'vicksburg-1863:Tuttle': 'James M. Tuttle',

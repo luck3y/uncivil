@@ -270,6 +270,7 @@ const WEST = new Set([
   'fort-henry-1862',
   'fort-donelson-1862',
   'pea-ridge-1862',
+  'glorieta-1862',
   'island-10-1862',
   'shiloh-1862',
   'new-orleans-1862',

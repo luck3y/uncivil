@@ -23,6 +23,7 @@ import { FREDERICKSBURG } from './fredericksburg';
 import { GAINES_MILL } from './gainesmill';
 import { GALVESTON } from './galveston';
 import { GETTYSBURG } from './gettysburg';
+import { GLORIETA } from './glorieta';
 import { HAMPTON_ROADS } from './hamptonroads';
 import { ISLAND_10 } from './island10';
 import { KENNESAW } from './kennesaw';
@@ -54,7 +55,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, KENNESAW, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, KENNESAW, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -98,6 +99,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "Norfolk was given up in the first week of the war, and the navy yard burned, not very well. A frigate called the Merrimack sank to the bottom with her engines still in her. The Confederates have raised her and covered her with iron. The navy has an ironclad of its own, built in about a hundred days by a Swede whom the admirals did not like. It left New York on Thursday.",
     confederate:
       "The Yankees burned the Norfolk navy yard when they left it, but not the hull of the Merrimack, which sank before it could finish burning. She is the Virginia now, with four inches of iron on her sides. Franklin Buchanan has her, and an untried crew, half of them soldiers. The blockade is anchored a few miles away, made of wood.",
+  },
+  [GLORIETA.id]: {
+    union:
+      "Two thousand miles west of the ironclads, there is another war. Henry Sibley, who invented the tent that half the Union army sleeps in, has marched up the Rio Grande with 2,500 Texans. He has won at Valverde and taken Santa Fe, and between him and the gold of Colorado there is only Fort Union. The regulars are busy. So Denver has sent its miners, led by a lawyer they do not like and a preacher who will not preach.",
+    confederate:
+      "Two thousand miles west of the ironclads, there is another war. General Sibley has promised President Davis the gold of Colorado and the harbors of California, and that the army will live off the country on the way. The country turns out to be mostly rocks. But Santa Fe has been taken, and one more fort is left. The general is ill, as he often is by the afternoon, and Colonel Scurry is leading the column.",
   },
   [ISLAND_10.id]: {
     union:

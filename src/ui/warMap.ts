@@ -18,6 +18,7 @@ export const BATTLE_PLACES: Record<string, LatLon> = {
   'fort-donelson-1862': [36.49, -87.86],
   'pea-ridge-1862': [36.45, -94.03],
   'hampton-roads-1862': [36.98, -76.32],
+  'glorieta-1862': [35.0, -98.7], // really at 35.57, -105.76: far off the map, so its marker is at the edge, with a word about it
   'island-10-1862': [36.46, -89.47],
   'shiloh-1862': [35.14, -88.34],
   'new-orleans-1862': [29.36, -89.46],
@@ -323,6 +324,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
   word(31.4, -87.0, [158, 150], 'CONFEDERATE STATES', 20, '#7a3324');
   word(33.5, -74.5, [300, 120], 'ATLANTIC\nOCEAN', 15, '#3f5a66', 'italic');
   word(29.5, -86.8, [160, 177], 'GULF OF MEXICO', 15, '#3f5a66', 'italic');
+  if (markers.some((m) => m.id === 'glorieta-1862')) word(34.0, -94.6, [36, 119], '◄ New Mexico', 13, '#4a4134', 'italic');
   if (!picture)
     for (const c of CITIES) {
       const at = base(c.at).add(new Phaser.Math.Vector2(c.right ? 6 : -6, 0));

@@ -29,6 +29,7 @@ const HANDICAP: Record<string, Partial<Record<Side, number>>> = {
   'champion-hill-1863': { union: 0.96, confederate: 0.99 },
   'new-orleans-1862': { union: 0.83 },
   'pea-ridge-1862': { union: 0.98 },
+  'glorieta-1862': { union: 0.89 },
   'hampton-roads-1862': { union: 0.97 },
   'seven-pines-1862': { union: 0.98 },
   'memphis-1862': { union: 0.89 },
@@ -81,6 +82,7 @@ export function annihilationVersion(s: Scenario, handicap = HANDICAP[s.id] ?? {}
     })),
     objectives: [],
     exit: undefined,
+    protect: undefined,
     // to the last battery, there is always more powder, and the barracks are past caring
     powder: undefined,
     barracks: s.barracks && { ...s.barracks, hotShot: {} },

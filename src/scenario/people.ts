@@ -107,6 +107,16 @@ const LIVES: Record<string, [page: string, years: string]> = {
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
   // Fort Sumter
+  // Glorieta Pass; Raguet, Shropshire and Valle have no articles of their own
+  slough: ['John_P._Slough', '1829–1867'],
+  tappan: ['Samuel_F._Tappan', '1831–1913'],
+  chivington: ['John_Chivington', '1821–1894'],
+  mchaves: ['Manuel_Antonio_Chaves', '1818–1889'],
+  scurry: ['William_Read_Scurry', '1821–1864'],
+  pyron: ['Charles_L._Pyron', '1819–1869'],
+  raguet: ['Battle_of_Glorieta_Pass', 'died 1862'],
+  shropshire: ['Battle_of_Glorieta_Pass', 'died 1862'],
+  valle: ['Battle_of_Glorieta_Pass', ''],
   // Kennesaw Mountain; Martin has no article of his own
   harker: ['Charles_Garrison_Harker', '1837–1864'],
   danmccook: ['Daniel_McCook_Jr.', '1834–1864'],

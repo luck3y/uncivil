@@ -306,11 +306,11 @@ export const ISLAND_10: Scenario = {
 
   edge: {
     union: {
-      text: "Because the Virginia was stopped at Hampton Roads, the iron and the crews go to the western rivers: the Cincinnati is repaired in time, and joins Foote's flotilla.",
+      text: "Because the Texans were stopped at Glorieta Pass, nobody has to send troops to Colorado, and the crews and the money go to the rivers: the Cincinnati is repaired in time, and joins Foote's flotilla.",
       unit: { id: 'u_cincinnati', side: 'union', type: 'ironclad', name: 'USS Cincinnati', leader: 'Cmdr. Roger Stembel', x: 17, y: 0, hp: 80, order: above(17, 5) },
     },
     confederate: {
-      text: 'Because the Virginia broke the blockade at Hampton Roads, nobody dares to call the river squadron away: the Livingston stays below the island with the others.',
+      text: 'Because the way to the gold fields is open, nobody dares to call the river squadron away from the Mississippi: the Livingston stays below the island with the others.',
       unit: { id: 'c_livingston', side: 'confederate', type: 'gunboat', name: 'CSS Livingston', leader: 'Cmdr. R. F. Pinkney', x: 2, y: 14, hp: 60, order: post(2, 10, 2) },
     },
   },

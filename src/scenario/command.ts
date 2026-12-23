@@ -146,6 +146,20 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: ['c_virginia'] }),
   ],
 
+  'glorieta-1862': [
+    army('Northern Division, Department of New Mexico', 'Slough', '', [
+      corps("Tappan's Command", 'Tappan', 'u_downing u_kerber u_robbins u_wilder u_sopris u_ritter u_claflin u_howland'),
+      corps("Chivington's Column", 'Chivington', 'u_lewis u_wynkoop u_ford u_chaves'),
+    ], { at: { x: 17, y: 7 } }),
+    army('Army of New Mexico', 'Sibley, absent', '', [
+      corps("Scurry's Column", 'Scurry', 'c_bradford c_guard c_gun c_wagons1 c_wagons2 c_wagons3 c_wagons4 c_wagons5 c_wagons6', [
+        div('4th Texas', 'Raguet', 'c_raguet c_scurry c_buckholts'),
+        div('5th Texas', 'Shropshire', 'c_shropshire c_shannon'),
+        div('7th Texas', 'Jordan', 'c_jordan'),
+        div("Pyron's Battalion", 'Pyron', 'c_pyron c_brigands'),
+      ]),
+    ], { at: { x: 7, y: 6 } }),
+  ],
   'island-10-1862': [
     army('Army of the Mississippi', 'Pope', 'u_mower u_powell u_bryner', [
       div('4th Division', 'Paine', 'u_morgan u_cumming u_matteson'),

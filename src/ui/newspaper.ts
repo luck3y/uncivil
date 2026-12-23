@@ -92,6 +92,8 @@ const FILES: Record<string, string> = {
   'stonesriver-union': new URL('../assets/papers/stonesriver-union.jpg', import.meta.url).href,
   'kennesaw-union': new URL('../assets/papers/kennesaw-union.jpg', import.meta.url).href,
   'kennesaw-confederate': new URL('../assets/papers/kennesaw-confederate.jpg', import.meta.url).href,
+  'glorieta-union': new URL('../assets/papers/glorieta-union.jpg', import.meta.url).href,
+  'glorieta-confederate': new URL('../assets/papers/glorieta-confederate.jpg', import.meta.url).href,
   'vicksburg-union': new URL('../assets/papers/vicksburg-union.jpg', import.meta.url).href,
   'vicksburg-confederate': new URL('../assets/papers/vicksburg-confederate.jpg', import.meta.url).href,
   'plum-point-union': new URL('../assets/papers/plum-point-union.jpg', import.meta.url).href,
@@ -190,7 +192,7 @@ export function frontPages(sc: Scenario, r: BattleRecord, last: string): FrontPa
     const taken = r.detail?.endsWith(' has fallen.') ? r.detail.replace(' has fallen.', '') : 'the objective';
     const struck = sc.flagship && r.detail === sc.flagship.lost;
     const how = {
-      objective: struck ? r.detail! : !sc.exit
+      objective: struck ? r.detail! : sc.protect && taken === 'the objective' ? `${sc.protect.wagons ? 'The wagons were taken' : 'The civilians were scattered'} on turn ${turn}.` : !sc.exit
         ? `Infantry took ${taken} on turn ${turn}.`
         : winner === sc.exit.side
           ? `${sc.exit.what} ${sc.exit.did ?? 'got away'} on turn ${turn}.`

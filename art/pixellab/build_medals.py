@@ -384,6 +384,23 @@ EXTRA = [
         'cccccccccccccccccccc.',
         '.....................',
     ]),
+    # Glorieta Pass: a burning wagon, on mesa red, turquoise and sand
+    (('#a5482f', '#3f9a94', '#e3c88f'), [
+        '.....................',
+        '....c...c......c.....',
+        '...cc..ccc..c.cc.....',
+        '...cccccccccccccc....',
+        '....############.....',
+        '...#oooooooooooo#....',
+        '..#oooooooooooooo#...',
+        '..#oooooooooooooo#...',
+        '..################...',
+        '..#cccccccccccccc####',
+        '..################...',
+        '....#o#......#o#.....',
+        '.....#........#......',
+        '.....................',
+    ]),
 ]
 
 
