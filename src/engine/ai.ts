@@ -32,6 +32,7 @@ import {
   terrainAt,
   isBoat,
 } from './rules';
+import { besideOrdnance, volleysLeft, VOLLEYS } from './ammo';
 import { planOf, scout, tellsPlans } from './plans';
 import type { AIOrder, GameState, Point, Side, Terrain, Unit, UnitPlan, UnitType } from './types';
 import { aidFor, aidLeft, mineReady, workTiles } from './works';
@@ -372,6 +373,36 @@ function planAmbulance(state: GameState, u: Unit): UnitAction {
   return best.action;
 }
 
+/**
+ * Ordnance wagons go last, to where the most volleys are wanted beside them when the next turn starts, weighed against
+ * the danger. With nobody running short they keep a little behind the units nearest the enemy.
+ */
+function planOrdnance(state: GameState, u: Unit): UnitAction {
+  const enemies = enemiesOf(state, u.side).filter(fights);
+  const closest = (p: Point) => enemies.reduce((m, e) => Math.min(m, manhattan(e, p)), 99);
+  const danger = (p: Point) => 1.6 * threatAt(state, u, p) * (1 - TERRAIN[terrainAt(state, p.x, p.y)].defense / 5) + (closest(p) <= 1 ? 6 : 0);
+  const mine = state.units.filter((v) => v.side === u.side && VOLLEYS[v.type] !== undefined);
+  // no use where another wagon already stands
+  const wants = (v: Unit) => {
+    const left = volleysLeft(state, v);
+    const other = state.units.some((w) => w.id !== u.id && w.type === 'ordnance' && w.side === u.side && manhattan(w, v) === 1);
+    return left === null || other ? 0 : VOLLEYS[v.type]! - left;
+  };
+  const short = mine.filter((v) => wants(v) >= 2);
+  const front = Math.min(...mine.map(closest));
+  const goals = short.length ? short : mine.filter((v) => closest(v) <= front + 3);
+  const field = distanceField(state, u.type, goals.length ? goals.map((v) => ({ x: v.x, y: v.y })) : [u.home]);
+  let best: Candidate = { action: { unitId: u.id, to: { x: u.x, y: u.y }, then: 'wait' }, score: -Infinity };
+  for (const node of reachableTiles(state, u).values()) {
+    const to = { x: node.x, y: node.y };
+    const off = field.get(key(to.x, to.y)) ?? 99;
+    const served = mine.reduce((n, v) => n + (manhattan(v, to) === 1 ? wants(v) : 0), 0);
+    const score = served * 1.5 - danger(to) - Math.max(0, off - (short.length ? 1 : 2)) * 0.5 - (objectiveAt(state, to.x, to.y) ? 5 : 0);
+    if (score > best.score) best = { action: { unitId: u.id, to, then: 'wait' }, score };
+  }
+  return best.action;
+}
+
 /** Men on foot in a burning fort put a fire out if they can get to one, from the best cover there is. */
 function fightFire(state: GameState, u: Unit): UnitAction | null {
   if (!state.blaze?.length) return null;
@@ -405,6 +436,7 @@ export function planUnit(state: GameState, u: Unit, keepOff?: Point): UnitAction
 function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan): UnitAction | null {
   if (crabAlive(state)) return planVsCrab(state, u);
   if (u.type === 'ambulance') return planAmbulance(state, u);
+  if (u.type === 'ordnance') return planOrdnance(state, u);
   const flames = fightFire(state, u);
   if (flames) return flames;
   const order = effectiveOrder(state, u);
@@ -438,6 +470,10 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
   const enemies = enemiesOf(state, u.side);
   const engaged = anchor ? enemies.some((e) => manhattan(e, anchor) <= radius + 2) : true;
 
+  // under the Ammunition rule, one that is running out wants to be beside a wagon when its next turn starts
+  const volleys = volleysLeft(state, u);
+  const thirst = volleys === null || volleys > 2 ? 0 : [7, 3, 1][volleys];
+
   // a fight to the end that has gone on far too long: stop minding what it costs
   const last = state.scenario.annihilation;
   const overdue = !!last && state.turn > last.ordersEnd * 3;
@@ -470,6 +506,7 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
     // a torpedo can cost a ship most of its strength
     if (tile.x !== u.x || tile.y !== u.y) pos -= mineRisk(state, u, tile) * stats.value * 0.7;
     if (terrainAt(state, tile.x, tile.y) === 'crater') pos -= 3; // a trap
+    if (thirst && besideOrdnance(state, u.side, tile)) pos += thirst;
     if (holding && stars < coverHere) pos -= (coverHere - stars) * COVER_KEPT;
 
     if (anchor) {
@@ -643,7 +680,7 @@ export function nextAIAction(state: GameState): UnitAction | null {
   // nearest the fight, so the front line acts before the reserves. Ambulances go last: by then it is known who has
   // not attacked, and tending them costs nothing.
   mine.sort((a, b) => {
-    const rank = (u: Unit) => (u.type === 'ambulance' ? 2 : UNIT_STATS[u.type].indirect ? 0 : 1);
+    const rank = (u: Unit) => (u.type === 'ambulance' || u.type === 'ordnance' ? 2 : UNIT_STATS[u.type].indirect ? 0 : 1);
     const ga = rank(a);
     const gb = rank(b);
     if (ga !== gb) return ga - gb;

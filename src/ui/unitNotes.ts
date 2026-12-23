@@ -97,6 +97,17 @@ export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
       'They cannot fight, and do not count toward your strength.',
     ],
   },
+  ordnance: {
+    group: 'Special troops',
+    also: 'That rule is off until you choose it in the options.',
+    tips: [
+      'A unit that starts its turn beside them gets all its volleys back.',
+      'Bring them up behind the part of the line that fires the most, and move them on when it is full.',
+      'Out of ammunition, a unit has only the bayonet, and guns have nothing.',
+      'They cannot fight, and the enemy knows what they are worth.',
+      'They do not count toward your strength.',
+    ],
+  },
   ironclad: {
     group: 'Ships',
     tips: [

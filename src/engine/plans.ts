@@ -57,4 +57,4 @@ function fullyReachable(state: GameState, u: Unit, to: Point): boolean {
 }
 
 /** Units whose plans are worth telling: those that fight, on land or water, but not the engineers and signalmen. */
-export const tellsPlans = (u: Unit): boolean => u.type !== 'engineer' && u.type !== 'signal' && u.type !== 'ambulance' && (isBoat(u) || UNIT_STATS[u.type].maxRange > 0);
+export const tellsPlans = (u: Unit): boolean => u.type !== 'engineer' && u.type !== 'signal' && u.type !== 'ambulance' && u.type !== 'ordnance' && (isBoat(u) || UNIT_STATS[u.type].maxRange > 0);

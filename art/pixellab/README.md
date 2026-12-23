@@ -43,6 +43,7 @@ style are in [`union-prompts.md`](union-prompts.md).
 Prompts for the engineers, signal corps and gunboats, for both sides, are in
 [`new-units-prompts.md`](new-units-prompts.md), and those for the ambulances in
 [`ambulance-prompts.md`](ambulance-prompts.md).
+The ordnance wagons are cut by [`build_ordnance.py`](build_ordnance.py).
 The mortars, from [`mortar-prompts.md`](mortar-prompts.md), were made by Claude with PixelLab's `create_image_pro`; the Union sheet
 was the style and layout reference for the Confederate one.
 

@@ -15,6 +15,7 @@ const MEN: Record<UnitType, number> = {
   sharpshooter: 500,
   civilian: 0,
   wagon: 0,
+  ordnance: 0,
   engineer: 600,
   signal: 100,
   ambulance: 0,

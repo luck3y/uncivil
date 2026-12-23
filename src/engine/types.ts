@@ -11,7 +11,7 @@ export type Side = 'union' | 'confederate';
 export const otherSide = (s: Side): Side => (s === 'union' ? 'confederate' : 'union');
 
 /** Every kind of unit. A new one also goes on the Units screen, with its notes in ui/unitNotes.ts, even if it cannot fight. */
-export type UnitType = 'infantry' | 'cavalry' | 'artillery' | 'horse' | 'sharpshooter' | 'civilian' | 'wagon' | 'engineer' | 'signal' | 'ambulance' | 'ironclad' | 'gunboat' | 'mortar';
+export type UnitType = 'infantry' | 'cavalry' | 'artillery' | 'horse' | 'sharpshooter' | 'civilian' | 'wagon' | 'engineer' | 'signal' | 'ambulance' | 'ordnance' | 'ironclad' | 'gunboat' | 'mortar';
 
 export type Terrain =
   | 'plain'
@@ -81,6 +81,10 @@ export interface Unit {
   fired?: boolean;
   /** An ambulance: how many times it has tended the wounded so far. */
   tended?: number;
+  /** Under the Ammunition rule: the attacks it can still make. Missing when it has all it can carry (ammo.ts). */
+  volleys?: number;
+  /** Under that rule: where it stood when its side's last turn began. */
+  stood?: Point;
   /** It has fired back at an attacker during this turn, and under the One reprisal rule will not again until the next. */
   replied?: boolean;
   /** Dazed by a mine: it cannot fire back, nor do anything on its side's next turn. */

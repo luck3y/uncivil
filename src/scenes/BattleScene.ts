@@ -5,6 +5,7 @@ import { aidLeft, restoreWorks, WORK_HELP, WORK_LABEL, workOptions, type WorkKin
 import { mapTexture } from '../ui/mapart';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_MISSILE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_DAMAGE, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
 import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, COMMANDER_RUDE_CRAB, crabClaimHeadline, crabClaimStory, crabWitnesses, CRAB_CLAIM_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, crabVoice, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_SPEAKER, risingSpeech, verseMs } from '../ui/crab';
+import { besideOrdnance, isOut, volleysLeft, VOLLEYS } from '../engine/ammo';
 import { nextAIAction, settlePlans } from '../engine/ai';
 import { planHolds, planOf } from '../engine/plans';
 import { historicalEnding, historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
@@ -1948,7 +1949,7 @@ export class BattleScene extends Phaser.Scene {
     this.views.clear();
     for (const u of this.state.units) {
       const mine = u.side === this.state.active;
-      const v = makeUnitCounter(this, u, mine, corpsOf(this.state).byUnit.get(u.id), mine, veteranStars(this.state, u), isKeyUnit(this.state, u), spent(this.state, u), hasRule(this.state, 'reprisal') && standsFirm(this.state, u));
+      const v = makeUnitCounter(this, u, mine, corpsOf(this.state).byUnit.get(u.id), mine, veteranStars(this.state, u), isKeyUnit(this.state, u), spent(this.state, u), hasRule(this.state, 'reprisal') && standsFirm(this.state, u), volleysLeft(this.state, u));
       this.unitLayer.add(v);
       this.views.set(u.id, v);
       this.lastSeen.set(u.id, { x: u.x, y: u.y });
@@ -2630,6 +2631,7 @@ export class BattleScene extends Phaser.Scene {
         out.push(`${this.selected.name}`);
         out.push(`  vs ${target.name}`);
         out.push(`Damage: ${f.minDamage}–${f.maxDamage}% (target has ${target.hp}%)`);
+        if (isOut(this.state, { ...this.selected, ...this.dest })) out.push('Bayonets only: half damage');
         const flank = Math.min(FLANK_MAX, flankers(this.state, this.selected, target).length);
         if (flank && FLANK_BONUS) out.push(`Flanked by ${flank} unit${flank > 1 ? 's' : ''}: +${Math.round(flank * FLANK_BONUS * 100)}%`);
         out.push(f.canCounter ? `Counterattack: up to ${f.counterMax}%${hasRule(this.state, 'reprisal') && standsFirm(this.state, target) ? ' (stands firm)' : ''}` : spent(this.state, target) ? 'No counterattack: it has fired back already' : 'No counterattack');
@@ -2662,6 +2664,11 @@ export class BattleScene extends Phaser.Scene {
       if (isMortar(this.state, focus) && !this.state.scenario.annihilation) out.push('Mortar: hits the land only, never ships');
       if (isDark(this.state)) out.push(`Too ${this.state.scenario.dark!.fog ? 'foggy' : 'dark'} to aim: -${Math.round(this.state.scenario.dark!.cut * 100)}% damage beyond the next tile, through turn ${this.state.scenario.dark!.until}`);
       if (isStorm(this.state)) out.push(`Wet powder: -${Math.round(this.state.scenario.storm!.cut * 100)}% damage beyond the next tile, and when firing back`);
+      const volleys = volleysLeft(this.state, focus);
+      if (volleys !== null) {
+        const wagon = volleys < VOLLEYS[focus.type]! && besideOrdnance(this.state, focus.side, focus) ? ', and more next turn from the wagons beside it' : '';
+        out.push(`${volleys ? `Volleys: ${volleys} of ${VOLLEYS[focus.type]}` : `Out of ammunition: ${UNIT_STATS[focus.type].guns ? 'cannot fight' : 'half damage, and only up close'}`}${wagon}`);
+      }
       if (focus.type === 'ambulance') out.push(aidLeft(focus) ? `Can tend the wounded ${aidLeft(focus)} more time${aidLeft(focus) > 1 ? 's' : ''}` : 'Its supplies are used up');
       if (!firing && spent(this.state, focus)) out.push('Has fired back, and cannot again this turn');
       if (!firing && hasRule(this.state, 'reprisal') && standsFirm(this.state, focus)) out.push('Stands firm: fires back at every attacker');

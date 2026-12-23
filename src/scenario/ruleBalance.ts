@@ -8,7 +8,7 @@
 // handicaps of its own, and does not use these.
 
 import type { AdvancedRule } from '../engine/rules';
-import type { Scenario, UnitSpec } from '../engine/types';
+import type { Scenario, Side, UnitSpec } from '../engine/types';
 import { reprisalVersion } from './reprisal';
 
 /** The rules of a mix by their first letters: z for zones of control, f for flanking, r for one reprisal a turn. */
@@ -80,15 +80,64 @@ const HANDICAP: Record<string, Partial<Record<Mix, number | [number, number]>>> 
 const mixOf = (rules: readonly AdvancedRule[]): Mix | '' =>
   (((rules.includes('zoc') ? 'z' : '') + (rules.includes('flanking') ? 'f' : '') + (rules.includes('reprisal') ? 'r' : '')) || (rules.includes('contested') ? 'c' : '')) as Mix | '';
 
+/**
+ * The same for Ammunition, on top of the others: what a side's strength is multiplied by. Measured with
+ * the standard rules alone. Battles that are not here stayed fair by themselves.
+ */
+const AMMO: Record<string, Partial<Record<Side, number>>> = {
+  'antietam-1862': { confederate: 0.935 },
+  'bentonville-1865': { confederate: 0.975 },
+  'brandy-station-1863': { confederate: 0.97 },
+  'champion-hill-1863': { union: 0.94, confederate: 0.93 },
+  'chancellorsville-1863': { union: 0.98 },
+  'chickamauga-1863': { union: 0.97 },
+  'cold-harbor-1864': { confederate: 0.95 },
+  'crater-1864': { union: 0.95 },
+  'fort-donelson-1862': { union: 0.985 },
+  'fort-henry-1862': { confederate: 0.93 },
+  'fort-sanders-1863': { union: 0.99, confederate: 0.985 },
+  'fort-sumter-1861': { confederate: 0.98 },
+  'fredericksburg-1862': { confederate: 0.97 },
+  'gaines-mill-1862': { union: 0.955 },
+  'glorieta-1862': { union: 0.965 },
+  'island-10-1862': { confederate: 0.97 },
+  'iuka-1862': { confederate: 0.96 },
+  'jonesborough-1864': { union: 0.955 },
+  'kennesaw-1864': { union: 0.95, confederate: 0.93 },
+  'malvern-hill-1862': { union: 0.97 },
+  'nashville-1864': { union: 0.965 },
+  'olustee-1864': { confederate: 0.95 },
+  'pea-ridge-1862': { union: 0.985 },
+  'port-hudson-1863': { confederate: 0.97 },
+  'prairie-grove-1862': { confederate: 0.88 },
+  'resaca-1864': { union: 0.95 },
+  'sailors-creek-1865': { confederate: 0.88 },
+  'stones-river-1862': { union: 0.985 },
+  'vicksburg-1863': { confederate: 0.98 },
+  'westport-1864': { confederate: 0.905 },
+  'winchester-1862': { union: 0.91 },
+};
+
+type Strengths = Record<Side, number>;
+
+const weighed = (s: Scenario, factor: Strengths): Scenario => {
+  const weigh = (u: UnitSpec): UnitSpec => ({ ...u, hp: Math.round((u.hp ?? 100) * factor[u.side]) });
+  return { ...s, units: s.units.map(weigh), reinforcements: s.reinforcements.map((r) => ({ ...r, units: r.units.map(weigh) })) };
+};
+
 /** The battle made fair for the advanced rules it is fought by. */
 export function ruledVersion(s: Scenario): Scenario {
+  const ammo = s.advanced?.includes('ammo') ? AMMO[s.id] : undefined;
+  const fair = mixVersion(s);
+  return ammo ? weighed(fair, { union: 1, confederate: 1, ...ammo }) : fair;
+}
+
+function mixVersion(s: Scenario): Scenario {
   const mix = mixOf(s.advanced ?? []);
   if (!mix) return s;
   const fair = mix.includes('r') ? reprisalVersion(s) : s;
   const handicap = HANDICAP[s.id]?.[mix];
   if (!handicap) return fair;
   const [union, confederate] = typeof handicap === 'number' ? [Math.min(1, handicap), Math.min(1, 1 / handicap)] : handicap;
-  const factor = { union, confederate };
-  const weigh = (u: UnitSpec): UnitSpec => ({ ...u, hp: Math.round((u.hp ?? 100) * factor[u.side]) });
-  return { ...fair, units: fair.units.map(weigh), reinforcements: fair.reinforcements.map((r) => ({ ...r, units: r.units.map(weigh) })) };
+  return weighed(fair, { union, confederate });
 }

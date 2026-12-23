@@ -1,0 +1,14 @@
+Union ordnance wagon poses
+==========================
+
+A row of six 32x32 figures for the game's Union ordnance (ammunition) wagons, made with PixelLab and cut by
+art/pixellab/build_ordnance.py from art/pixellab/union-ordnance-sheet.png, facing left. Feet and wheels stand on
+the line of the infantry figures, two pixels above the bottom. No season.
+
+  1, 3, 5, 6  low open wagon with a dark blue bed and one brown horse, no cover and no driver, wooden ammunition
+              boxes piled up in steps: three, two and one
+  2           soldier handing out a cartridge box, beside a stack of two boxes, the upper one open
+  4           soldier carrying a box in both arms, another on the ground in front of him
+
+It differs from the ambulance (white cover, yellow flag) and the supply wagon (cart with a low heap of sacks, no
+horse) by its stepped pile of square boxes.

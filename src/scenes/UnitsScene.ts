@@ -45,6 +45,7 @@ const yesNo = (b: boolean) => (b ? 'Yes' : 'No');
 
 /** The battles a kind of unit is in. */
 function seenIn(type: UnitType): string {
+  if (type === 'ordnance') return 'The tutorial, and nearly every battle fought by the Ammunition rule';
   const names = BATTLES.filter((b) => [...b.units, ...b.reinforcements.flatMap((r) => r.units)].some((u) => u.type === type)).map((b) => b.title);
   if (!names.length) return 'The tutorial, and some random battles';
   if (names.length === BATTLES.length) return 'Every battle';

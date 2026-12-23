@@ -37,6 +37,8 @@ const POSES: Record<string, string> = {
   'confederate-signal': new URL('../assets/units/confederate-signal-poses.png', import.meta.url).href,
   'union-ambulance': new URL('../assets/units/union-ambulance-poses.png', import.meta.url).href,
   'confederate-ambulance': new URL('../assets/units/confederate-ambulance-poses.png', import.meta.url).href,
+  'union-ordnance': new URL('../assets/units/union-ordnance-poses.png', import.meta.url).href,
+  'confederate-ordnance': new URL('../assets/units/confederate-ordnance-poses.png', import.meta.url).href,
   'union-ironclad': new URL('../assets/units/union-ironclad-poses.png', import.meta.url).href,
   'confederate-ironclad': new URL('../assets/units/confederate-ironclad-poses.png', import.meta.url).href,
   'union-gunboat': new URL('../assets/units/union-gunboat-poses.png', import.meta.url).href,
@@ -53,7 +55,7 @@ const COUNTER_SIZE = 56;
 const COUNTER_TYPES: UnitType[] = ['infantry', 'cavalry', 'artillery', 'horse', 'sharpshooter', 'civilian', 'wagon'];
 
 /** Whose figures a kind of unit shows until it has its own. */
-const BORROWS: Partial<Record<UnitType, UnitType>> = { horse: 'artillery', sharpshooter: 'infantry', engineer: 'infantry', signal: 'infantry', ambulance: 'wagon' };
+const BORROWS: Partial<Record<UnitType, UnitType>> = { horse: 'artillery', sharpshooter: 'infantry', engineer: 'infantry', signal: 'infantry', ambulance: 'wagon', ordnance: 'wagon' };
 const SPRITE_SIZE = 32;
 /** A figure is enlarged in hard-edged steps first, then shown smaller, so the pixels stay even. */
 const SPRITE_STEPS = 5;
@@ -351,7 +353,7 @@ export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, 
 
   const g = scene.add.graphics();
   const pal = PALETTES[side];
-  if (type === 'civilian' || type === 'wagon' || type === 'ambulance') drawCivilians(g);
+  if (type === 'civilian' || type === 'wagon' || type === 'ambulance' || type === 'ordnance') drawCivilians(g);
   else if (type === 'infantry' || type === 'sharpshooter' || type === 'engineer' || type === 'signal') drawInfantry(g, pal);
   else if (type === 'cavalry') drawCavalry(g, pal);
   else if (type === 'ironclad' || type === 'gunboat') drawBoat(g, pal, type === 'ironclad');

@@ -93,6 +93,12 @@ them, run every battle again.
 - **The giant crab doesn't count.** Get crabby never comes up in balance tests or the simulator. The
   crab's damage is taken off what each army fielded, so it never moves anyone toward breaking.
 
+**Ammunition** has its own table of handicaps (`AMMO` in `ruleBalance.ts`), on top of the others, for about half the
+battles: the wagons and the empty cartridge boxes favor whoever attacks less. It was measured with the standard rules
+only, 40 games a battle, so its mixes with Zones of control and Flanking are not known to be fair.
+Outside the range still: the Crater (about 18% Union, and 80% with half a percent more) and, by a little, Prairie Grove
+(27%). The wagons count for nothing in strength or in getting off the map; when they still did, the battles with a way off swung wildly.
+
 **Scouts' report** has no handicaps. With the computer keeping to the plans that were seen, in 20 games of each battle
 the Union did 4 points worse on average when it was the one, and the Confederates no worse. Single battles moved by up to
 85 points, either way, as they do after any small change. It does not count what a person does with the news, which

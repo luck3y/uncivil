@@ -1,3 +1,4 @@
+import { BAYONET, isOut, resupply, spendVolley, withOrdnance } from './ammo';
 import { ATTACK_BONUS, careerFactor, DEFEND_BONUS, hasBonus, moveOf, standsFirm } from './bonus';
 import { veteranFactor } from './veterans';
 import { noLosses, recordLoss } from './casualties';
@@ -63,8 +64,9 @@ function makeUnit(spec: UnitSpec): Unit {
 }
 
 /** `extra`: units on top of the scenario's own, such as a campaign bonus. */
-export function createGame(scenario: Scenario, seed = Date.now(), extra: UnitSpec[] = []): GameState {
-  const terrain = parseMap(scenario);
+export function createGame(plain: Scenario, seed = Date.now(), extra: UnitSpec[] = []): GameState {
+  const terrain = parseMap(plain);
+  const scenario = withOrdnance(plain, terrain);
   const units = [...scenario.units, ...extra].map(makeUnit);
   const fielded: Record<Side, number> = { union: 0, confederate: 0 };
   for (const u of units) if (inLine(u, scenario)) fielded[u.side] += u.hp;
@@ -212,6 +214,11 @@ export const ADVANCED_RULES = [
     id: 'scouts',
     name: "Scouts' report",
     help: "Against the computer, on your turn: arrows show what enemy units will do next, if your scouts can see them. Cavalry sees 5 tiles, a signal station on high ground 4, and any unit 2. Crossed swords mean an attack, a flag an objective, and a plain dashed arrow a march. They keep to those plans unless you make them impossible, but a unit on the march will still fight whoever comes within its reach.",
+  },
+  {
+    id: 'ammo',
+    name: 'Ammunition',
+    help: 'A unit has 4 volleys, or 3 for guns, and each attack uses one. Firing back is free. A turn of standing still without attacking brings one back, and starting a turn beside an ordnance wagon brings them all, so each army gets a few of those. A unit that is out can only fight what is beside it, at half strength, and guns cannot fight at all. Ships, and troops in a fort, never run out.',
   },
   { id: 'evalbar', name: 'Eval bar', help: "A bar down the map's left edge shows who is winning and by how much, like a chess engine's. Hover over it for each side's chance." },
   {
@@ -370,6 +377,8 @@ export function attackRange(state: GameState, unit: Unit, from: Point): { min: n
   let max = s.maxRange;
   if (gainsHeight(unit.type) && isHigh(terrainAt(state, from.x, from.y))) max += 1;
   if (hasBonus(state, unit, 'guns')) max += 1;
+  // out of ammunition: the bayonet, for those who have one
+  if (isOut(state, { ...unit, x: from.x, y: from.y })) return { min: 1, max: s.guns ? 0 : 1 };
   return { min: s.minRange, max };
 }
 
@@ -422,6 +431,7 @@ export function computeDamage(
     difficultyFactor(state, attacker.side, defender.side) *
     flankFactor(state, attacker, defender) *
     veteranFactor(state, attacker) *
+    (isOut(state, attacker) ? BAYONET : 1) *
     careerFactor(state, attacker) *
     (UNIT_STATS[attacker.type].guns && spotter(state, attacker.side, defender) ? SPOTTED_BONUS : 1);
   const raw = (base + luck) * DAMAGE_SCALE * lead * (aHp / 10) * ((100 - stars * dHp) / 100);
@@ -575,6 +585,7 @@ export function attack(state: GameState, attacker: Unit, defender: Unit, outrigh
   attacker.acted = true;
   attacker.moved = true;
   attacker.fired = true;
+  spendVolley(state, attacker);
   result.lit = hotShot(state, attacker, at) ?? undefined;
   state.units = state.units.filter((u) => u.hp > 0);
   resetAbandonedCaptures(state);
@@ -688,6 +699,7 @@ export function endTurn(state: GameState): TurnStartInfo {
       // the stunned sit this turn out
       u.moved = !!u.stunned;
       u.acted = !!u.stunned;
+      resupply(state, u);
       delete u.fired;
     } else delete u.stunned;
   }
@@ -716,7 +728,7 @@ export function endTurn(state: GameState): TurnStartInfo {
 // ---------------------------------------------------------------------------
 
 /** Kinds of unit that cannot fight and do not count toward an army's strength. */
-const NONCOMBATANTS = ['civilian', 'wagon', 'ambulance'];
+const NONCOMBATANTS = ['civilian', 'wagon', 'ambulance', 'ordnance'];
 
 /** Civilians and supply wagons: what some battles are about keeping safe, or getting away. */
 export const inCare = (u: { type: string }): boolean => u.type === 'civilian' || u.type === 'wagon';
@@ -761,13 +773,13 @@ function atNightfall(state: GameState): { winner: Side; detail: string } {
 /** Whether a unit standing where it is leaves the map now. */
 export function leavesMap(state: GameState, u: Unit): boolean {
   const e = state.scenario.exit;
-  return !!e && u.side === e.side && u.x === e.x && (!e.rows || (u.y >= e.rows[0] && u.y <= e.rows[1])) && (!e.civilians || inCare(u));
+  return !!e && u.side === e.side && u.x === e.x && (!e.rows || (u.y >= e.rows[0] && u.y <= e.rows[1])) && (!e.civilians || inCare(u)) && u.type !== 'ordnance';
 }
 
 /** Whether a unit counts toward getting away, wherever it stands. */
 export const mayLeave = (state: GameState, u: Unit): boolean => {
   const e = state.scenario.exit;
-  return !!e && u.side === e.side && (!e.civilians || inCare(u)) && !state.scenario.aground?.includes(u.id);
+  return !!e && u.side === e.side && (!e.civilians || inCare(u)) && u.type !== 'ordnance' && !state.scenario.aground?.includes(u.id);
 };
 
 /** Whether the objective is about this unit: it has to get away, or be kept safe. It gets a star on the map. */

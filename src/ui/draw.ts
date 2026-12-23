@@ -114,9 +114,10 @@ export type CorpsMark = { color: number; mark: string };
 /**
  * A unit on the map in the chosen style. `dimIfActed` dims it once it has acted; `ready` marks it with a yellow !
  * while it still has to act, for the side whose turn it is. `stars`: its veteran stars, along the bottom.
+ * `volleys`: what it has left under the Ammunition rule, marked once it is down to its last.
  * `spent`: it has fired back this turn and cannot again (the One reprisal rule). `firm`: it fires back at everyone all the same.
  */
-export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true, corps?: CorpsMark, ready = false, stars = 0, key = false, spent = false, firm = false): Phaser.GameObjects.Container {
+export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true, corps?: CorpsMark, ready = false, stars = 0, key = false, spent = false, firm = false, volleys: number | null = null): Phaser.GameObjects.Container {
   const c = getUnitStyle() === 'modern' ? makeModernUnit(scene, u, dimIfActed) : makeTraditionalUnit(scene, u, dimIfActed);
   if (corps) c.add(makeCorpsFlag(scene, 21, -14, corps, 'right'));
   if (u.stunned) {
@@ -153,6 +154,15 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true,
     g.fillStyle(0x1a1a1a, 1).fillPoints(shield(7), true);
     g.fillStyle(0xfff8e0, 1).fillPoints(shield(4.6), true);
     g.fillStyle(0x1a1a1a, 1).fillRect(-18, -3, 2, 8);
+    c.add(g);
+  }
+  if (volleys !== null && volleys < 2) {
+    // a cartridge on its right, over the strength: light on dark for the last one, and for none a bright box with it crossed out
+    const g = scene.add.graphics();
+    g.fillStyle(0x1a1a1a, 1).fillRoundedRect(9, -9, 14, 15, 2);
+    if (!volleys) g.fillStyle(0xffd23c, 1).fillRect(11, -7, 10, 11);
+    g.fillStyle(volleys ? 0xfff8e0 : 0x1a1a1a, 1).fillRect(14, -3, 4, 6).fillRect(15, -5, 2, 2);
+    if (!volleys) g.lineStyle(2, 0x1a1a1a, 1).lineBetween(11, -7, 21, 4).lineBetween(21, -7, 11, 4);
     c.add(g);
   }
   if (stars) {
@@ -252,6 +262,10 @@ function drawCounter(g: Phaser.GameObjects.Graphics, u: Unit) {
     // the medical mark: an upright cross from edge to edge
     g.lineBetween(fx, fy + fh / 2, fx + fw, fy + fh / 2);
     g.lineBetween(fx + fw / 2, fy, fx + fw / 2, fy + fh);
+  } else if (u.type === 'ordnance') {
+    // three cartridges side by side: ammunition
+    g.fillStyle(0x1a1a1a, 1);
+    for (const dx of [5, 10, 15]) g.fillRect(fx + dx - 1, fy + 5, 3, 7).fillTriangle(fx + dx - 1, fy + 5, fx + dx + 2, fy + 5, fx + dx + 0.5, fy + 2);
   } else if (u.type === 'signal') {
     // the signal mark: a flash of lightning across the box
     g.lineBetween(fx + 2, fy + 10, fx + 9, fy + 4);

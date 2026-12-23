@@ -1,0 +1,9 @@
+Confederate ordnance wagons
+===========================
+
+Made with PixelLab (Pro Flash). 96x96 pixels, 3x3 cells of 32x32, transparent, facing right. No season.
+build_ordnance.py mends them and makes src/assets/units/confederate-ordnance-poses.png.
+
+Rows 1-2: low open wagon with one brown horse, wooden ammunition boxes piled in steps
+Row 3: soldier handing out a cartridge box beside open boxes; soldier carrying a box; soldier beside two boxes
+The wagons are not used: the game has the Union ones with a brown bed.
