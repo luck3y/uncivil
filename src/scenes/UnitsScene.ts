@@ -78,7 +78,7 @@ export class UnitsScene extends Phaser.Scene {
     drawBackdrop(this, phone);
     if (!phone) drawHeading(this, 'Units');
     music.play('title');
-    const options = addAudioControls(this, GAME_W - 134, 14, 206, GAME_H - 32, () => sfx.speak('Fix bayonets!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
+    const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Fix bayonets!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     panel(this, LIST.x, LIST.y, LIST.w, LIST.h);
     if (phone) {
       phoneBar(this, phone, 'Units', { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [{ label: 'Options', w: 232, picture: 'gear', go: () => options.toggle(0, 0) }]);

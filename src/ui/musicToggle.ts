@@ -49,7 +49,7 @@ import { VERSION_LABEL } from './bugReport';
 import { makeHelp } from './help';
 import { hasTouch, inWords, onPoint } from './touch';
 import { wanted as phoneLayout } from './phoneView';
-import { GAME_H, lettering, INK, PAPER, PAPER_DARK } from './theme';
+import { GAME_H, GAME_W, lettering, INK, PAPER, PAPER_DARK } from './theme';
 import { dialogPanel, icon, makeButton, makeSlider, plank, plaque, stretched } from './widgets';
 
 export const BTN_W = 118;
@@ -140,6 +140,7 @@ export function addAudioControls(
 
   const caption = scene.add
     .text(captionX, captionY, '', { ...lettering(14), color: '#fff8e0' })
+    .setOrigin(captionX > GAME_W / 2 ? 1 : 0, 0) // on the right it ends there, beside the Options button
     .setStroke('#2b2419', 4)
     .setDepth(95)
     .setVisible(!phoneLayout()) // there is no room to spare on a phone

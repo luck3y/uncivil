@@ -95,7 +95,7 @@ export class SelectScene extends Phaser.Scene {
     drawBackdrop(this, phone);
     if (!phone) drawHeading(this, 'Select battle');
     music.play('title');
-    const options = addAudioControls(this, GAME_W - 134, 14, 206, GAME_H - 52, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
+    const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     if (phone) {
       this.input.keyboard?.on('keydown-ESC', () => (this.opened ? this.showPhoneList(phone) : this.scene.start('title')));
