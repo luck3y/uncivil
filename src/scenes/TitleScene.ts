@@ -145,7 +145,7 @@ export class TitleScene extends Phaser.Scene {
     rest.forEach((item, i) => layer.add(makeButton(this, x0 + i * (w + gap), 562, w, 118, item.label, item.go, { fontSize: 21, picture: item.picture, under: true })));
   }
 
-  /** The main menu, or the ways to play: a small column of buttons centered under the sign, each with an (i) that says what it does. */
+  /** The main menu, or the ways to play: a small column of buttons centered under the sign. Pointing at one says what it does. */
   private showMenu(which: 'main' | 'play') {
     this.menu = which;
     this.list?.destroy();
@@ -160,9 +160,9 @@ export class TitleScene extends Phaser.Scene {
       const waiting = waitingBattle(this)?.progress;
       if (waiting) {
         items.push({
-          label: `Resume battle: ${waiting.title}, ${waiting.turn}`,
+          label: this.phone ? `Resume battle: ${waiting.title}, ${waiting.turn}` : 'Resume battle',
           picture: 'bugle',
-          hint: 'Go back to the battle you left, just as you left it.',
+          hint: `${waiting.title}, ${waiting.turn}. Go back to it just as you left it.`,
           go: () => {
             music.unlock();
             resumeBattle(this);
@@ -231,18 +231,17 @@ export class TitleScene extends Phaser.Scene {
     }
 
     if (this.phone) return this.showPhoneMenu(layer, items, this.phone);
-    const w = 230;
+    // short, and the one pointed at grows to the right, with what it does beside it
+    const w = items.some((item) => item.label.length > 14) ? 226 : 186;
+    const stretch = 60;
     const h = 36;
     const gap = 6;
-    const middle = 16 + 496 / 2; // of the sign
+    const x = 16 + 496 / 2 - w / 2; // centered under the sign
     const y0 = 236;
     items.forEach((item, i) => {
       const y = y0 + i * (h + gap);
-      // a battle to resume has a long name
-      const wide = item.label.startsWith('Resume battle') ? 400 : w;
-      const x = middle - wide / 2;
-      layer.add(makeButton(this, x, y, wide, h, item.label, item.go, { fontSize: 17, look: item.look, picture: item.picture }));
-      help.info(x + wide + 18, y + h / 2, item.hint, 'right');
+      const onStretch = (out: boolean) => (out ? help.show(x + w + stretch + 14, y + h / 2, 'right', item.hint) : help.hide());
+      layer.add(makeButton(this, x, y, w, h, item.label, item.go, { fontSize: 17, look: item.look, picture: item.picture, stretch, onStretch }));
     });
     help.raise();
   }

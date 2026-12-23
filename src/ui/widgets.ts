@@ -159,7 +159,7 @@ export function makeButton(
   h: number,
   label: string,
   onClick: () => void,
-  opts: { look?: keyof typeof LOOKS; fontSize?: number; picture?: Picture; under?: boolean } = {},
+  opts: { look?: keyof typeof LOOKS; fontSize?: number; picture?: Picture; under?: boolean; /** how much longer it grows, to the right, while it is pointed at */ stretch?: number; /** once it has grown, and when it is left */ onStretch?: (out: boolean) => void } = {},
 ): Button {
   const c = scene.add.container(x, y) as Button;
   const g = scene.add.graphics();
@@ -170,10 +170,11 @@ export function makeButton(
   const art = board ?? stretched(scene, look, 0, 0, w, h);
   const pointed = wood ? (look === 'cream' ? plank(scene, 'pointed', w, h)! : scene.add.rectangle(6, 6, w - 12, h - 12, 0xffffff, 0.16).setOrigin(0)) : art && (look === 'cream' ? stretched(scene, 'pointed', 0, 0, w, h)! : scene.add.rectangle(4, 4, w - 8, h - 8, 0xffffff, 0.16).setOrigin(0));
   const gray = wood ? plank(scene, 'cream', w, h)!.setTint(0x8a8378) : art && stretched(scene, 'gray', 0, 0, w, h)!;
+  let longer = 0;
   const draw = (hover: boolean, enabled: boolean) => {
     g.clear();
     if (art) {
-      g.fillStyle(0x000000, 0.3).fillRect(4, 4, w, h);
+      g.fillStyle(0x000000, 0.3).fillRect(4, 4, w + longer, h);
       art.setVisible(enabled);
       pointed!.setVisible(enabled && hover);
       gray!.setVisible(!enabled);
@@ -204,8 +205,42 @@ export function makeButton(
   c.setSize(w, h);
   const zone = scene.add.zone(w / 2, h / 2, w, h).setInteractive({ useHandCursor: true });
   c.add(zone);
-  zone.on('pointerover', () => enabled && draw(true, true));
-  zone.on('pointerout', () => draw(false, enabled));
+  let over = false;
+  const boards = [art, pointed, gray].filter((o) => !!o).map((o) => ({ o: o!, width: o!.width }));
+  const words = [t, ...(pic ? [pic] : [])].map((o) => ({ o, x: o.x }));
+  const grow = (to: number) => {
+    if (!opts.stretch || !art) return;
+    const at = { v: longer };
+    growing?.stop();
+    growing = scene.tweens.add({
+      targets: at,
+      v: to,
+      duration: 130,
+      ease: 'Cubic.Out',
+      onUpdate: () => {
+        longer = Math.round(at.v);
+        for (const { o, width } of boards) o.setSize(width + longer / o.scaleX, o.height);
+        for (const { o, x } of words) o.setX(x + Math.round(longer / 2));
+        zone.setPosition((w + longer) / 2, h / 2).setSize(w + longer, h);
+        draw(over, enabled);
+      },
+      onComplete: () => to > 0 && opts.onStretch?.(true),
+    });
+  };
+  let growing: Phaser.Tweens.Tween | null = null;
+  c.once(Phaser.GameObjects.Events.DESTROY, () => growing?.stop());
+  zone.on('pointerover', () => {
+    if (!enabled) return;
+    over = true;
+    draw(true, true);
+    grow(opts.stretch ?? 0);
+  });
+  zone.on('pointerout', () => {
+    over = false;
+    draw(false, enabled);
+    grow(0);
+    opts.onStretch?.(false);
+  });
   zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
     ev.stopPropagation();
     if (!enabled) return;
