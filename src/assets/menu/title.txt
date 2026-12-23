@@ -1,7 +1,7 @@
 Title: MOST UNCIVIL
 ===================
 
-The wooden sign from art/pixellab/title-sign.png (made with PixelLab), with MOST UNCIVIL branded into its
-boards by art/pixellab/build_title.py, burned in like a ranch brand. 248x100 pixels, shown at twice their size on the main menu.
-The letters are drawn in that script, pixel by pixel, with even strokes and rounded ends, as a bent branding
-iron makes them.
+The wooden sign from art/pixellab/title-sign-2.jpg, which Ken made, lettering and all, cut out of its dark background
+by art/pixellab/build_title2.py. Shown at its own size, 496 pixels wide, on the main menu.
+
+The sign before it, with the name branded into the boards, was made by art/pixellab/build_title.py from title-sign.png.

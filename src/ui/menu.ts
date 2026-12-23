@@ -40,11 +40,11 @@ export function drawBackdrop(scene: Phaser.Scene, phone?: { left: number; w: num
   }
 }
 
-/** The name of the game on its wooden sign, twice its size, with its top left corner at (x, y). */
+/** The name of the game on its wooden sign, 496 pixels wide, with its top left corner at (x, y). */
 export function drawTitle(scene: Phaser.Scene, x: number, y: number) {
   if (scene.textures.exists(TITLE)) {
     scene.textures.get(TITLE).setFilter(Phaser.Textures.FilterMode.NEAREST);
-    scene.add.image(x, y, TITLE).setOrigin(0).setScale(2);
+    scene.add.image(x, y, TITLE).setOrigin(0);
     return;
   }
   scene.add.text(x, y + 26, 'MOST UNCIVIL', { ...lettering(84, 'bold'), color: '#efe3c2' }).setStroke('#1b1712', 8);
