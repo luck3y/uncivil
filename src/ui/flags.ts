@@ -3,7 +3,7 @@
 import * as Phaser from 'phaser';
 import type { Side } from '../engine/types';
 import { drawObjectiveBox, drawObjectiveFlag, tileX, tileY } from './draw';
-import { TILE } from './theme';
+import { MAP_Y, SIDE_COLORS, TILE } from './theme';
 
 const SHEET = 'flags';
 const SHEET_URL = new URL('../assets/flags/flags.png', import.meta.url).href;
@@ -45,17 +45,42 @@ export interface ShownFlag {
   right: boolean;
 }
 
+/** A square U or a round C on top of each pole, so that nobody needs to tell blue from red to see who holds a place. */
+function makeBadges(scene: Phaser.Scene): (flags: ShownFlag[]) => void {
+  const g = scene.add.graphics();
+  const letters: Phaser.GameObjects.Text[] = [];
+  return (flags) => {
+    g.clear();
+    flags.forEach((f, i) => {
+      const x = poleX(f);
+      const y = Math.max(MAP_Y + 1, tileY(f.y) - 12);
+      for (const [r, color] of [[8, 0xffffff], [6.5, SIDE_COLORS[f.owner].dark]]) {
+        g.fillStyle(color, 1);
+        if (f.owner === 'union') g.fillRect(x - r, y - r, r * 2, r * 2);
+        else g.fillCircle(x, y, r + 0.5);
+      }
+      letters[i] ??= scene.add.text(0, 0, '', { fontFamily: 'Arial, sans-serif', fontSize: '11px', color: '#ffffff', fontStyle: 'bold' }).setOrigin(0.5);
+      letters[i].setText(f.owner === 'union' ? 'U' : 'C').setPosition(x, y);
+    });
+  };
+}
+
+const poleX = (f: ShownFlag) => (f.right ? tileX(f.x) + TILE + 5 : tileX(f.x) - 5);
+
 /** A layer with the objectives' boxes and flags. Call the returned function to show them as they are now. */
 export function makeFlags(scene: Phaser.Scene): (flags: ShownFlag[]) => void {
   const g = scene.add.graphics();
   if (!enlarged(scene)) {
     // drawn in code if the picture failed to load
+    const badge = makeBadges(scene);
     return (flags) => {
       g.clear();
       for (const f of flags) drawObjectiveFlag(g, f.x, f.y, f.owner, f.height, f.right);
+      badge(flags);
     };
   }
   const layer = scene.add.container(0, 0);
+  const badge = makeBadges(scene);
   const views: { pole: Phaser.GameObjects.Image; cloth: Phaser.GameObjects.Image; owner: Side }[] = [];
   let wave = 0;
   scene.time.addEvent({
@@ -68,6 +93,7 @@ export function makeFlags(scene: Phaser.Scene): (flags: ShownFlag[]) => void {
   });
   return (flags) => {
     g.clear();
+    badge(flags);
     flags.forEach((f, i) => {
       drawObjectiveBox(g, f.x, f.y, f.owner);
       const v = (views[i] ??= {
@@ -78,7 +104,7 @@ export function makeFlags(scene: Phaser.Scene): (flags: ShownFlag[]) => void {
       if (!v.pole.parentContainer) layer.add([v.pole, v.cloth]);
       if (v.owner !== f.owner) v.cloth.setFrame(`${f.owner}${wave}`);
       v.owner = f.owner;
-      const px = f.right ? tileX(f.x) + TILE + 5 : tileX(f.x) - 5;
+      const px = poleX(f);
       // taller than its tile, so in the top row it stands a little lower
       const foot = tileY(f.y) + TILE + (f.y > 0 ? 0 : 10);
       const top = foot - POLE.h * STEPS * SCALE;
