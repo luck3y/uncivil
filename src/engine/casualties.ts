@@ -178,6 +178,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 2457, killed: 410, wounded: 1844, missing: 187 }, confederate: { total: 3840, killed: 381, wounded: 1018, missing: 2441 } },
     note: WIKI,
   },
+  'vicksburg-1863': {
+    strength: { union: side('over 35,000', 35000), confederate: side('about 18,000', 18000) },
+    losses: { union: { total: 3199, killed: 502, wounded: 2550, missing: 147 }, confederate: { total: 'under 500' } },
+    note: "The assault of May 22 only. Pemberton had about 18,000 men in the line. From the siege's Wikipedia article.",
+  },
   'port-hudson-1863': {
     strength: { union: side('about 30,000', 30000), confederate: side('about 7,500', 7500) },
     losses: { union: { total: 1995, killed: 293, wounded: 1545, missing: 157 }, confederate: { total: 235 } },

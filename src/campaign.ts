@@ -281,6 +281,7 @@ const WEST = new Set([
   'stones-river-1862',
   'galveston-1863',
   'champion-hill-1863',
+  'vicksburg-1863',
   'port-hudson-1863',
   'chickamauga-1863',
   'chattanooga-1863',

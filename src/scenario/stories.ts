@@ -127,6 +127,21 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  steele: {
+    note: "Grant's classmate at West Point. At Vicksburg it took him most of a day to get his men a mile through the ravines. That autumn he took Little Rock, the capital of Arkansas, with very little fighting.",
+  },
+  jegriffith: {
+    note: 'A sergeant of the 22nd Iowa. With no ladders, he and some fifteen men lifted one another over the wall of the Railroad Redoubt. Only he and one other came out again, and they brought prisoners.',
+  },
+  jhforney: {
+    note: 'He held the middle of the line at Vicksburg, where the fighting was worst, and surrendered with it on the Fourth of July. After the war he went home to Alabama, and lived there until 1902.',
+  },
+  martinsmith: {
+    note: "A New Yorker, and an engineer. He had married in Georgia. He laid out the forts of Vicksburg, commanded a division in them, and was captured in them. Of all the generals there he had the least cause to complain about the works.",
+  },
+  waul: {
+    note: "A Texas lawyer who raised a legion of two thousand men and named it after himself. At Vicksburg his Texans took back the Railroad Redoubt. He lived to be 90.",
+  },
   stembel: {
     note: 'He and Ledyard Phelps were rowed into Fort Henry to put up the flag. He was shot at Plum Point while his ship was being rammed, and was not expected to live. He lived to be 89.',
   },

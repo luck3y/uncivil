@@ -310,11 +310,11 @@ export const PORT_HUDSON: Scenario = {
   // Ullmann's regiments were really there, but were not sent into the assault. Gregg's brigade had really left Port Hudson for Mississippi in May.
   edge: {
     union: {
-      text: "Because Grant won at Champion Hill, nobody is coming to help Port Hudson, and Banks need not watch his back: Ullmann's new black regiments join the attack.",
+      text: "Because Vicksburg has fallen, nobody is coming to help Port Hudson, and Banks need not watch his back: Ullmann's new black regiments join the attack.",
       unit: { id: 'u_ullmann', side: 'union', type: 'infantry', name: "Ullmann's Corps d'Afrique", leader: 'Brig. Gen. Daniel Ullmann', x: 6, y: 0, hp: 65 },
     },
     confederate: {
-      text: "Because you won at Champion Hill, Pemberton can send back what he borrowed: Gregg's brigade is in Port Hudson again.",
+      text: "Because the line held at Vicksburg, Johnston can spare what Port Hudson once lent him: Gregg's brigade is in Port Hudson again.",
       unit: { id: 'c_jgregg', side: 'confederate', type: 'infantry', name: "Gregg's Brigade", leader: 'Brig. Gen. John Gregg', x: 11, y: 7, hp: 85, order: { kind: 'defend', x: 10, y: 6, radius: 2 } },
     },
   },

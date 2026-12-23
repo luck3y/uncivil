@@ -1,0 +1,11 @@
+Vicksburg: picture for a Union victory
+======================================
+
+Shows:  Union soldiers going over the works at Vicksburg.
+Battle: Vicksburg, May 22, 1863
+Used:   in the newspaper after the battle, when the Union side wins
+By:     Thure de Thulstrup, 1888, Library of Congress
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Thure_de_Thulstrup_-_Siege_of_Vicksburg_-_Assault_on_Fort_Hill.jpg
+
+A historical picture, not pixel art. Cropped, resized and turned gray for the game.

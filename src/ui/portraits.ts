@@ -180,6 +180,12 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Vicksburg
+  steele: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
+  jegriffith: { face: 'round', hair: BROWN, style: 'short', brow: 'calm' },
+  jhforney: { face: 'oval', hair: DARK, style: 'short', beard: 'full', moustache: 'thick', brow: 'stern' },
+  martinsmith: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
+  waul: { face: 'round', hair: GREY, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern', lined: true },
   // Plum Point Bend
   stembel: { face: 'oval', hair: GREY, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
   kilty: { face: 'round', hair: GREY, style: 'receding', beard: 'sideburns', brow: 'stern', lined: true },
@@ -643,6 +649,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'galveston-1863': ['ironclad', 'gun', 'charge'],
   'chancellorsville-1863': ['officer', 'infantry', 'cavalry'],
   'champion-hill-1863': ['charge', 'ironclad', 'general'],
+  'vicksburg-1863': ['fort', 'charge', 'flag'],
   'port-hudson-1863': ['fort', 'charge', 'gun'],
   'brandy-station-1863': ['cavalry', 'horsemen', 'charge'],
   'gettysburg-1863': ['cavalry', 'gun', 'charge'],

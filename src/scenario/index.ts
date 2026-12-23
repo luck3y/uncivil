@@ -46,13 +46,14 @@ import { SHILOH } from './shiloh';
 import { WILSONS_CREEK } from './wilsonscreek';
 import { STONES_RIVER } from './stonesriver';
 import { SPOTSYLVANIA } from './spotsylvania';
+import { VICKSBURG } from './vicksburg';
 import { WILDERNESS } from './wilderness';
 import { isRandomBattle, randomBattleById } from './random';
 
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -216,6 +217,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "In the West, Ulysses Grant has tried all winter to reach Vicksburg, the fortress that closes the Mississippi. Canals, swamps and back rivers have all failed. Now he has run his boats past the guns at night, crossed the river below the town, and marched inland with no supply line at all. He has won four battles in two weeks, and taken Jackson.",
     confederate:
       "In the West, Vicksburg still closes the Mississippi, but Grant is behind it, with an army that lives on Mississippi chickens. John Pemberton has two sets of orders. President Davis says that he must hold Vicksburg at any price. General Johnston says that he must come out and fight. He has tried to do a little of both.",
+  },
+  [VICKSBURG.id]: {
+    union:
+      "Pemberton's army has run into Vicksburg and shut the door. Grant's men have marched two hundred miles and won five battles in three weeks, and do not see why they should stop now. They attacked on May 19, before everybody had even arrived, and it cost them nearly a thousand men. Grant has given them three days, some coffee, and a great many ladders.",
+    confederate:
+      "What is left of Pemberton's army has come back to Vicksburg, tired and ashamed, with the townspeople watching from their porches. Two of his divisions had stayed behind, though, and were not in the battle. The works are the best in the West. On May 19 the Yankees tried them, and lost more than ten men for every one of ours. It has done the army a great deal of good.",
   },
   [PORT_HUDSON.id]: {
     union:

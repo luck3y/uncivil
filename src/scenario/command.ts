@@ -568,6 +568,33 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: ['c_posey', 'c_wright', 'c_perry'] }),
   ],
 
+  'vicksburg-1863': [
+    army('Army of the Tennessee', 'Grant', '', [
+      corps('Fifteenth Corps', 'Sherman', 'u_xvguns', [
+        div('1st Division', 'Steele', 'u_thayer u_woods'),
+        div('2nd Division', 'Blair', 'u_hope u_ewing u_gasmith u_tksmith'),
+        div('3rd Division', 'Tuttle', 'u_mower'),
+      ]),
+      corps('Seventeenth Corps', 'McPherson', '', [
+        div('3rd Division', 'Logan', 'u_jesmith u_jdstevenson u_leggett u_degolyer'),
+        div('6th Division', 'McArthur', 'u_ransom'),
+        div('7th Division', 'Quinby', 'u_sanborn u_boomer'),
+      ]),
+      corps('Thirteenth Corps', 'McClernand', 'u_xiiiguns', [
+        div('9th Division', 'Osterhaus', 'u_keigwin u_lindsey'),
+        div('10th Division', 'A. J. Smith', 'u_burbridge u_landram'),
+        div('12th Division', 'Hovey', 'u_mcginnis'),
+        div('14th Division', 'Carr', 'u_benton u_lawler'),
+      ]),
+    ]),
+    army('Mississippi Squadron', 'D. D. Porter', 'u_fleet u_mortars'),
+    army('Army of Vicksburg', 'Pemberton', 'c_river c_featherston', [
+      div("Smith's Division", 'M. L. Smith', 'c_vaughn c_baldwin c_shoup c_smithguns'),
+      div("Forney's Division", 'Forney', 'c_36ms c_3la c_hebertguns c_moore c_2tx'),
+      div("Stevenson's Division", 'C. L. Stevenson', 'c_sdlee c_cumming c_leeguns c_waul'),
+      div("Bowen's Division", 'Bowen', 'c_cockrell c_green'),
+    ]),
+  ],
   'port-hudson-1863': [
     army('Army of the Gulf', 'Banks', '', [
       corps('Right Wing', 'Weitzel', 'u_thomas u_duryea', [

@@ -350,6 +350,23 @@ EXTRA = [
         '.ccccccccccccccccccc.',
         '...cccc..ccccc..ccc..',
     ]),
+    # Vicksburg: a redoubt with a flag, and a ladder that is too short, on river blue, cotton and gray
+    (('#2f5577', '#f1ead6', '#5d646e'), [
+        '.........##..........',
+        '.........#oo.........',
+        '.........#oooo.......',
+        '.........#oo.........',
+        '.........#...........',
+        '......########.......',
+        '.....#oooooooo#..#.#.',
+        '.....#oooooooo#..###.',
+        '....#oooooooooo#.#.#.',
+        '....#oooooooooo#.###.',
+        '...#oooooooooooo##.#.',
+        '...#oooooooooooo####.',
+        'ccccccccccccccccccccc',
+        '.....................',
+    ]),
 ]
 
 

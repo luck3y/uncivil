@@ -107,6 +107,12 @@ const LIVES: Record<string, [page: string, years: string]> = {
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
   // Fort Sumter
+  // Vicksburg; Griffith has no article of his own
+  jegriffith: ['Railroad_Redoubt', ''],
+  steele: ['Frederick_Steele', '1819–1868'],
+  jhforney: ['John_Horace_Forney', '1829–1902'],
+  martinsmith: ['Martin_Luther_Smith', '1819–1866'],
+  waul: ['Thomas_Neville_Waul', '1813–1903'],
   // Plum Point Bend
   stembel: ['Roger_N._Stembel', '1810–1900'],
   kilty: ['Augustus_Kilty', '1807–1879'],

@@ -757,6 +757,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'chancellorsville-confederate', caption: 'Stonewall Jackson, photographed a week before the battle.' },
     },
   },
+  'vicksburg-1863': {
+    place: 'Vicksburg, Mississippi',
+    wikipedia: wiki('Siege_of_Vicksburg'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'VICKSBURG IS TAKEN!',
+        deck: "Grant's men go over the wall. The Mississippi is open.",
+        text: "The Gibraltar of the West has fallen, in one day and with ladders. General Grant's whole army went forward at ten o'clock, by one watch, and before night there were blue coats in the streets.\n\nGeneral McClernand has kindly sent this newspaper his own account of the victory, which arrived a little before the victory did. General Grant sent four lines, and asked for more ladders, longer.",
+      },
+      confederate: {
+        headline: 'VICKSBURG STANDS!',
+        deck: 'Grant attacks along three miles, and gets a dozen men inside.',
+        text: "They came down every road with ladders and planks, and by evening the ditches were full of ladders. General Smith built these works, and is said to have watched with the interest of a man whose roof is being tested by hail.\n\nA handful of Iowans climbed into one redoubt, and Colonel Waul's Texans saw them out. The town asks its friends outside to send General Johnston, or failing him, bacon.",
+      },
+    },
+    history: {
+      headline: 'GRANT IS THROWN BACK',
+      deck: 'A great assault fails, and the siege of Vicksburg begins.',
+      text: "On May 22, 1863, after a night of shelling, three Union corps attacked the forts of Vicksburg at the same hour. Sherman was stopped at the Stockade Redan, and McPherson on the Jackson Road, where the ladders were too short. A few men of the 22nd Iowa got into the Railroad Redoubt.\n\nGeneral McClernand reported that he held two forts, and Grant sent everybody in again. It only added to the losses. He never forgave McClernand, and sent him home in June.\n\nThen the army began to dig. The town and its garrison held out until July 4.",
+      losses: 'Killed, wounded and missing on May 22: Union 3,199, Confederate under 500.',
+    },
+    pictures: {
+      union: { file: 'vicksburg-union', caption: 'An assault on the works of Vicksburg. By Thure de Thulstrup, 1888.' },
+      confederate: { file: 'vicksburg-confederate', caption: 'A Confederate gun above the river at Vicksburg. Drawing by George W. Peters, 1897.' },
+    },
+  },
   'port-hudson-1863': {
     place: 'Port Hudson, Louisiana',
     wikipedia: wiki('Siege_of_Port_Hudson'),

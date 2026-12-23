@@ -1,0 +1,11 @@
+Vicksburg: picture for a Confederate victory
+============================================
+
+Shows:  A Confederate battery facing the river at Vicksburg.
+Battle: Vicksburg, May 22, 1863
+Used:   in the newspaper after the battle, when the Confederate side wins
+By:     George W. Peters, 1897, A Popular History of the United States
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:A_Confederate_battery_facing_the_river_at_Vicksburg_(G._W._Peters).jpg
+
+A historical picture, not pixel art. Cropped, resized and turned gray for the game.
