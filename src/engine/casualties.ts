@@ -218,6 +218,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 5824, killed: 753, wounded: 4722, missing: 349 }, confederate: { total: '6,000 to 8,000 (estimated)' } },
     note: 'For the battles around Chattanooga, November 23 to 25. From the Wikipedia article on the campaign.',
   },
+  'fort-sanders-1863': {
+    strength: { union: side('about 440 in the fort', 440), confederate: side('about 3,000 in the attack', 3000) },
+    losses: { union: { total: '13 in the fort', killed: 5, wounded: 8 }, confederate: { total: 813, killed: 129, wounded: 458, missing: 226 } },
+    note: 'A few dozen more Union men were hit in the lines beside the fort. ' + WIKI,
+  },
   'olustee-1864': {
     strength: { union: side('about 5,500', 5500), confederate: side('about 5,000', 5000) },
     losses: { union: { total: 1861, killed: 203, wounded: 1152, missing: 506 }, confederate: { total: 946, killed: 93, wounded: 847, missing: 6 } },

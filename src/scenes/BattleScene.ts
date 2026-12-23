@@ -54,6 +54,7 @@ import {
   unitAt,
   type Arrival,
   type ReachNode,
+  PITS,
 } from '../engine/rules';
 import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type TutorialStep, type Unit, type UnitType, type Work } from '../engine/types';
 import { music } from '../audio/music';
@@ -2614,7 +2615,8 @@ export class BattleScene extends Phaser.Scene {
       if (focus.type === 'ambulance') out.push(aidLeft(focus) ? `Can tend the wounded ${aidLeft(focus)} more time${aidLeft(focus) > 1 ? 's' : ''}` : 'Its supplies are used up');
       if (!firing && spent(this.state, focus)) out.push('Has fired back, and cannot again this turn');
       if (focus.stunned) out.push('Stunned by the mine: cannot fire back or act');
-      if (terrainAt(this.state, focus.x, focus.y) === 'crater') out.push(`Down in the crater: +${Math.round((CRATER_TRAP - 1) * 100)}% damage taken`);
+      const pit = terrainAt(this.state, focus.x, focus.y);
+      if (PITS.includes(pit)) out.push(`Down in the ${pit}: +${Math.round((CRATER_TRAP - 1) * 100)}% damage taken`);
       const marching = this.marchLeft(focus);
       if (marching) out.push(marching);
       if (ghost) out.push(`Not here yet: due ${this.dueIn(this.pinned!)}.`);

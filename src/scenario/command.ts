@@ -803,6 +803,25 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: ['c_cobb'] }),
   ],
 
+  'fort-sanders-1863': [
+    army('Army of the Ohio', 'Burnside', 'u_poe', [
+      corps('IX Corps', 'Robert B. Potter', '', [
+        div('1st Division', 'Ferrero', 'u_79right u_79left u_17mi u_2mi u_29ma u_20mi u_100pa u_36ma', { at: { x: 9, y: 8 } }),
+        div('Artillery at Fort Sanders', 'Samuel N. Benjamin', 'u_benjamin u_buckley'),
+        div('2nd Division', 'John F. Hartranft', 'u_11nh'),
+      ]),
+    ], { at: { x: 18, y: 8 } }),
+    army("Longstreet's Command", 'Longstreet', '', [
+      make(2)("McLaws's Division", 'McLaws', 'c_3gass', [
+        make(1)("Wofford's Brigade", 'Solon Z. Ruff', 'c_16ga c_18ga c_phillips c_cobb'),
+        make(1)("Humphreys's Brigade", 'Benjamin G. Humphreys', 'c_13ms c_17ms c_18ms c_21ms'),
+        make(1)("Bryan's Brigade", 'Goode Bryan', 'c_51ga c_53ga c_10ga'),
+      ]),
+      make(2)("Hood's Division", 'Micah Jenkins', '', [make(1)("Anderson's Brigade", 'William W. White', 'c_8ga c_11ga c_59ga')]),
+      div("Buckner's Division", 'B. Johnson', 'c_gracie'),
+      div('Artillery', 'Alexander', 'c_parker c_moody'),
+    ], { at: { x: 0, y: 3 } }),
+  ],
   'olustee-1864': [
     army('District of Florida', 'Seymour', 'u_hamilton u_langdon u_elder u_40ma u_metcalf', [
       make(1)("Hawley's Brigade", 'J. R. Hawley', 'u_7ct u_7nh u_8usct'),

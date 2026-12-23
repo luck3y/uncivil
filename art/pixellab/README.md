@@ -57,7 +57,7 @@ backgrounds, which `build_scenes.py` paints for the copies in `src/assets/scenes
 
 The `medals-sheet-*.png` sheets have a medal for each battle and some extras. `build_medals.py` cuts them out and
 makes the bronze and silver ones for `src/assets/medals`, plus `honors.png` with the two campaign medals, the wreath and
-the medal box. The medals of Galveston, Mobile Bay, Hampton Roads, Memphis, the Crater, New Orleans, Port Hudson, Island No. 10, Corinth, Seven Pines, Pea Ridge, Iuka, Olustee, Chantilly, Malvern Hill, Sailor's Creek, Bentonville, Fort Sumter, Fort Henry, Plum Point Bend, Vicksburg, Kennesaw Mountain, Glorieta Pass and Fort Wagner are drawn by the script on the blank one.
+the medal box. The medals of Galveston, Mobile Bay, Hampton Roads, Memphis, the Crater, New Orleans, Port Hudson, Island No. 10, Corinth, Seven Pines, Pea Ridge, Iuka, Olustee, Chantilly, Malvern Hill, Sailor's Creek, Bentonville, Fort Sumter, Fort Henry, Plum Point Bend, Vicksburg, Kennesaw Mountain, Glorieta Pass, Fort Wagner and Fort Sanders are drawn by the script on the blank one.
 
 `flag-union.png` and `flagpole.png` are for the flags beside the objectives. `build_flags.py` makes the Confederate flag from the Union one,
 has both wave, and packs them for `src/assets/flags`.

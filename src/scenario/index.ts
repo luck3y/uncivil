@@ -18,6 +18,7 @@ import { COLD_HARBOR } from './coldharbor';
 import { FIVE_FORKS } from './fiveforks';
 import { FORT_DONELSON } from './fortdonelson';
 import { FORT_HENRY } from './forthenry';
+import { FORT_SANDERS } from './fortsanders';
 import { FORT_WAGNER } from './fortwagner';
 import { FRANKLIN } from './franklin';
 import { FREDERICKSBURG } from './fredericksburg';
@@ -56,7 +57,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, KENNESAW, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, KENNESAW, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -268,6 +269,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "The army is shut up in Chattanooga. Horses die by the thousand, and soldiers steal the corn that is meant for them. Then Grant arrives, with Sherman's men from Vicksburg and Hooker's from Virginia, and opens a new supply line that the soldiers call the Cracker Line. Now he wants Bragg off those hills.",
     confederate:
       "From Missionary Ridge and Lookout Mountain you look down on a trapped and hungry Union army. But Bragg's generals have asked President Davis to remove him, and Davis has refused. Longstreet has been sent away to Knoxville with a quarter of the army. And now Grant is in Chattanooga.",
+  },
+  [FORT_SANDERS.id]: {
+    union:
+      "Bragg is beaten at Chattanooga, but a hundred miles up the railroad nobody has heard. Ambrose Burnside, whom the newspapers have not forgiven for Fredericksburg, took Knoxville without a fight in September, and the people cheered him in the streets. Now Longstreet has shut him up in it. There is bread made of anything that can be ground. In the corner fort a lieutenant of artillery is winding telegraph wire around tree stumps, and will not say why.",
+    confederate:
+      "Longstreet wanted a command of his own, a long way from Braxton Bragg, and he has one. It has no tents, few shoes, and not much to eat. Burnside is in Knoxville behind his earthworks, and every day they get higher. There is bad news from Chattanooga, too, though nobody can say how bad. One fort looks weak. It has been going to be attacked for nine days. Tomorrow at dawn, then, before anybody can think of another reason to wait.",
   },
   [OLUSTEE.id]: {
     union:

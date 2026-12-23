@@ -418,6 +418,32 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         if (!above && !beside) tile(set.shortTrench, x, y, 0, 1.1);
         break;
       }
+      case 'ditch': {
+        // cut straight down into the clay, with ice on the bottom where it has been cold
+        const same = (dx: number, dy: number) => at(x + dx, y + dy) === 'ditch';
+        for (const [m, color] of [[1, '#9b6d42'], [2, '#5d3f26'], [4, '#3a281b']] as const) {
+          const [l, r, u, d] = [same(-1, 0) ? 0 : m, same(1, 0) ? 0 : m, same(0, -1) ? 0 : m, same(0, 1) ? 0 : m];
+          px(x, y, l, u, T - l - r, T - u - d, color);
+        }
+        for (let i = 0; i < 4; i++) px(x, y, 5 + Math.floor(hash(x, y, i + 80) * 6), 5 + Math.floor(hash(x, y, i + 90) * 6), 2 + (i % 2), 1, snow ? '#a9c9d8' : '#5d3f26');
+        break;
+      }
+      case 'wire': {
+        // stumps, and a strand of telegraph wire from each to the next, on into the tiles beside it
+        const stumps = [[3, 4], [11, 3], [7, 10], [13, 12]];
+        const strand = (a: number, b: number, c: number, d: number) => {
+          for (let i = 0; i <= 24; i++) px(x, y, a + ((c - a) * i) / 24, b + ((d - b) * i) / 24, 0.5, 0.5, '#4a4f57');
+        };
+        strand(3, 4, 11, 3); strand(11, 3, 7, 10); strand(7, 10, 13, 12); strand(3, 4, 7, 10);
+        if (at(x + 1, y) === 'wire') { strand(11, 3, 19, 4); strand(13, 12, 19, 4); }
+        if (at(x, y + 1) === 'wire') { strand(7, 10, 3, 20); strand(13, 12, 11, 19); }
+        for (const [a, b] of stumps) {
+          px(x, y, a - 1, b - 0.5, 2.5, 3, '#4b3422');
+          px(x, y, a - 1, b - 1, 2.5, 1.5, '#d2ab74');
+          px(x, y, a - 0.25, b - 0.5, 1, 0.5, '#9b6d42');
+        }
+        break;
+      }
       case 'crater': {
         // a ragged pit of clay, drawn once for all the crater tiles that touch, with a rim of thrown-up earth around it
         if (at(x - 1, y) === 'crater' || at(x, y - 1) === 'crater') break;

@@ -221,6 +221,8 @@ export const TERRAIN: Record<Terrain, TerrainInfo> = {
   fort: { label: 'Fort wall', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
   works: { label: 'Earthworks', defense: 3, cost: { infantry: 1, cavalry: 2, artillery: 2, horse: 2, sharpshooter: 1, civilian: 1, wagon: 2, engineer: 1, signal: 1, ambulance: 2, ironclad: I, gunboat: I, mortar: 2 } },
   crater: { label: 'Crater', defense: 0, cost: { infantry: 3, cavalry: I, artillery: I, horse: I, sharpshooter: 3, civilian: I, wagon: I, engineer: 3, signal: 3, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
+  ditch: { label: 'Ditch', defense: 0, cost: { infantry: 2, cavalry: I, artillery: I, horse: I, sharpshooter: 2, civilian: I, wagon: I, engineer: 2, signal: 2, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
+  wire: { label: 'Stumps and wire', defense: 0, cost: { infantry: 2, cavalry: 3, artillery: I, horse: I, sharpshooter: 2, civilian: 2, wagon: I, engineer: 1, signal: 2, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
   objective: { label: 'Objective', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
 };
 
@@ -238,6 +240,8 @@ export const MAP_LEGEND: Record<string, Terrain> = {
   s: 'lane',
   W: 'fort',
   F: 'ford',
+  d: 'ditch',
+  x: 'wire',
   B: 'bridge',
   o: 'house',
   t: 'town',
@@ -257,7 +261,7 @@ export const BLAST_DAMAGE = 90;
 export const BLAST_EDGE_DAMAGE = 25;
 /** Enemies this near to it are stunned. */
 export const BLAST_REACH = 3;
-/** How much harder a unit down in a crater is hit by anyone who is not. */
+/** How much harder a unit down in a crater or a ditch is hit by anyone who is not. */
 export const CRATER_TRAP = 1.3;
 
 /** The chance that a torpedo goes off under an enemy ship that stops over it. Most had been in the water too long. */

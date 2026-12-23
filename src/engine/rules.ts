@@ -411,7 +411,7 @@ export function computeDamage(
     ramFactor(state, attacker, defender) *
     (isDark(state) && manhattan(attacker, defender) > 1 ? 1 - state.scenario.dark!.cut : 1) *
     (isStorm(state) && (manhattan(attacker, defender) > 1 || attacker.side !== state.active) ? 1 - state.scenario.storm!.cut : 1) *
-    (ground === 'crater' && terrainAt(state, attacker.x, attacker.y) !== 'crater' ? CRATER_TRAP : 1) *
+    (PITS.includes(ground) && !PITS.includes(terrainAt(state, attacker.x, attacker.y)) ? CRATER_TRAP : 1) *
     difficultyFactor(state, attacker.side, defender.side) *
     flankFactor(state, attacker, defender) *
     veteranFactor(state, attacker) *
@@ -452,6 +452,9 @@ export function flankers(state: GameState, attacker: Unit, defender: Unit): Unit
 export function flankFactor(state: GameState, attacker: Unit, defender: Unit): number {
   return 1 + FLANK_BONUS * Math.min(FLANK_MAX, flankers(state, attacker, defender).length);
 }
+
+/** Places that a unit is down inside of, and is shot into from above. */
+export const PITS: Terrain[] = ['crater', 'ditch'];
 
 /** Sharpshooters are harder to hit among trees and buildings. */
 export const HIDING: Terrain[] = ['woods', 'house', 'town'];

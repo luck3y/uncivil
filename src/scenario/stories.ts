@@ -127,6 +127,19 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  snbenjamin: {
+    quote: 'I saw one man use an ax.',
+    note: "He was 24 and a lieutenant, and ran Fort Sanders with a general sitting in it. He left one corner looking weak so that it would be attacked, and it was. He wrote to Burnside afterward that the report was miserably written, because he was very busy. He got the Medal of Honor for the whole war at once, from Bull Run to Spotsylvania.",
+  },
+  fwjudge: {
+    note: "Born in England, and first sergeant of Company K in a regiment of New York Scots. He took the flag of the 51st Georgia from the man who had carried it up the wall of Fort Sanders, went back inside with it under fire, and got the Medal of Honor in 1870.",
+  },
+  bghumphreys: {
+    note: "He was at West Point with Robert E. Lee until Christmas 1826, when the cadets smuggled in whiskey for their eggnog and it ended in a riot. He was expelled. Lee was not there. Humphreys was elected governor of Mississippi in 1865, before anybody had pardoned him, and stayed until the army put him out in 1868.",
+  },
+  gbryan: {
+    note: "He finished West Point, served ten months and went home to be a planter. At Gettysburg he was sure that his men could have taken the hill in front of them if Longstreet had not called them back, and he stayed sure of it until he died.",
+  },
   gillmore: {
     note: 'An engineer who knocked down the stone walls of Fort Pulaski from a mile away, and showed that forts of brick and stone were finished. Then he met one made of sand. After the war he wrote books about cement.',
   },
@@ -288,7 +301,7 @@ export const STORIES: Record<string, Story> = {
     note: 'In 1870 he and a friend made the first recorded climb of Mount Rainier. They spent the night in an ice cave at the top, kept warm by steam from the volcano. He climbed it again when he was 63.',
   },
   poe: {
-    note: "Congress would not make him a general, so he went back to being an engineer. He was Sherman's, and oversaw the burning of Atlanta. Afterwards he built lighthouses on the Great Lakes, and the great lock at Sault Ste. Marie that has his name.",
+    note: "Congress would not make him a general, so he went back to being an engineer. He dug in at Knoxville, and strung telegraph wire between the tree stumps in front of Fort Sanders. Then he was Sherman's, and oversaw the burning of Atlanta. Afterwards he built lighthouses on the Great Lakes, and the great lock at Sault Ste. Marie that has his name.",
   },
   lawton: {
     note: 'A lawyer with a West Point education. After Antietam, where he was badly wounded, he had to find shoes for the whole Confederate army. There were not enough, and it was not for want of trying. Later he was president of the American Bar Association.',

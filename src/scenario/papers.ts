@@ -1000,6 +1000,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'chattanooga-confederate', caption: 'Missionary Ridge, seen from Orchard Knob. Wartime photograph.' },
     },
   },
+  'fort-sanders-1863': {
+    place: 'Knoxville, Tennessee',
+    wikipedia: wiki('Battle_of_Fort_Sanders'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'LONGSTREET STOPPED BY A DITCH!',
+        deck: 'Fort Sanders holds, and Knoxville is saved.',
+        text: "General Longstreet sent the best infantry in the South against Fort Sanders at dawn today. It met first with some telegraph wire, and then with a ditch, which he had been told about.\n\nThe garrison is much praised, and in particular a lieutenant of artillery who threw his shells by hand. Another gunner used an ax. General Burnside has offered the enemy a truce to collect his wounded, and is said to be in excellent spirits for a man who was at Fredericksburg.",
+      },
+      confederate: {
+        headline: 'KNOXVILLE IS OURS!',
+        deck: 'Georgians and Mississippians climb an icy wall on one another\'s shoulders.',
+        text: "Fort Sanders, which the Yankees thought could not be taken, was taken today before breakfast. The men had no ladders. They stood on each other instead, and planted three flags on the wall, and then a great many more.\n\nGeneral Burnside is understood to be leaving Knoxville. General Longstreet has asked us to say that the question of the ladders is closed.",
+      },
+    },
+    history: {
+      headline: 'TWENTY MINUTES IN A FROZEN DITCH',
+      deck: 'Longstreet loses 813 men at Fort Sanders. The garrison loses 13.',
+      text: "At dawn on November 29, 1863, about 3,000 Confederates rushed Fort Sanders, at Knoxville. Telegraph wire tripped them, and then they were at the bottom of a deep ditch with an icy wall in front of them, and nobody had brought ladders. Three flags reached the top. The men who carried them did not stay there.\n\nThe same morning Longstreet learned that Bragg had been beaten at Chattanooga. He left Knoxville five days later. East Tennessee, where most people had been for the Union all along, stayed in Union hands for the rest of the war.",
+      losses: 'Killed, wounded and missing: Confederate 813, Union 13 in the fort.',
+    },
+    pictures: {
+      union: { file: 'fort-sanders-union', caption: "The fight over the ditch. One of the gunners really did use an ax. Theodore Davis, Harper's Weekly, 1864." },
+      confederate: { file: 'fort-sanders-confederate', caption: 'The attack on Fort Sanders. The artist has been kind to everybody about the weather. Print by Kurz & Allison, 1891.' },
+    },
+  },
   'olustee-1864': {
     place: 'Olustee, Florida',
     wikipedia: wiki('Battle_of_Olustee'),

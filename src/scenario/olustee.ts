@@ -312,11 +312,11 @@ export const OLUSTEE: Scenario = {
 
   edge: {
     union: {
-      text: "Because Chattanooga was won, nobody else needs the guns, and the 3rd Rhode Island Artillery has come along on Seymour's walk.",
+      text: "Because Knoxville was held, nobody else needs the guns, and the 3rd Rhode Island Artillery has come along on Seymour's walk.",
       unit: { id: 'u_metcalf', side: 'union', type: 'artillery', name: '3rd Rhode Island Artillery', leader: 'Lt. Henry Metcalf', x: 17, y: 6, hp: 60, order: near(13, 6, 1) },
     },
     confederate: {
-      text: "Because Bragg held on at Chattanooga, Georgia can spare more men for Florida, and Guerard's battery has come down with the Georgians.",
+      text: "Because Longstreet took Knoxville, Georgia can spare more men for Florida, and Guerard's battery has come down with the Georgians.",
       unit: { id: 'c_guerard', side: 'confederate', type: 'artillery', name: "Guerard's Battery", leader: 'Capt. John Guerard', x: 3, y: 9, hp: 60, order: near(7, 8, 1) },
     },
   },

@@ -180,6 +180,11 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Fort Sanders
+  snbenjamin: { face: 'oval', hair: DARK, style: 'short', moustache: 'thick', brow: 'stern' },
+  fwjudge: { face: 'oval', hair: BROWN, style: 'short', moustache: 'droop', hat: 'kepi', brow: 'calm' },
+  bghumphreys: { face: 'gaunt', hair: GREY, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
+  gbryan: { face: 'gaunt', hair: GREY, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
   // Fort Wagner
   gillmore: { face: 'round', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
   gcstrong: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'stern' },
@@ -695,6 +700,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'fort-wagner-1863': ['fort', 'charge', 'flag'],
   'chickamauga-1863': ['train', 'skirmish', 'infantry'],
   'chattanooga-1863': ['general', 'train', 'charge'],
+  'fort-sanders-1863': ['fort', 'charge', 'flag'],
   'olustee-1864': ['skirmish', 'train', 'infantry'],
   'wilderness-1864': ['general', 'skirmish', 'infantry'],
   'spotsylvania-1864': ['infantry', 'general', 'charge'],

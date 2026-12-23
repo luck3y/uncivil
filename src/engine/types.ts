@@ -31,6 +31,8 @@ export type Terrain =
   | 'fort'
   | 'works' // earthworks dug by engineers in the battle
   | 'crater' // what a mine leaves: a deep pit of loose clay
+  | 'ditch' // a deep ditch in front of a fort: a trap for whoever is down in it
+  | 'wire' // telegraph wire strung between stumps, at the height of a knee
   | 'objective';
 
 export interface Point {
