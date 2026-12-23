@@ -92,19 +92,21 @@ export class SfxSynth {
   // ---- movement -----------------------------------------------------------
 
   /**
-   * One unit moving for `dur` seconds: marching feet, a gallop, or a gun
-   * carriage behind its team. `splashes` are offsets (s) when it enters a ford.
+   * One unit moving over `tiles` tiles for `dur` seconds: a soft tap a tile for
+   * anybody on foot, a gallop, or a gun carriage behind its team. `splashes` are offsets (s) when it enters a ford.
    */
-  move(at: number, type: UnitType, dur: number, splashes: number[] = []) {
+  move(at: number, type: UnitType, dur: number, tiles: number, splashes: number[] = []) {
     for (const s of splashes) this.splash(at + s);
     const foot = type === 'infantry' || type === 'sharpshooter' || type === 'engineer' || type === 'signal' || type === 'civilian';
     const boat = type === 'ironclad' || type === 'gunboat';
-    const [name, vol] = foot ? ['march', 0.5] as const : type === 'cavalry' ? ['gallop', 0.95] as const : boat ? ['steamer', 0.22] as const : ['wheels', 0.32] as const;
+    if (foot) {
+      this.clips?.hush(at);
+      for (let i = 0; i < tiles; i++) this.tap(at + (i * dur) / tiles);
+      return;
+    }
+    const [name, vol] = type === 'cavalry' ? ['gallop', 0.95] as const : boat ? ['steamer', 0.22] as const : ['wheels', 0.32] as const;
     if (this.clips?.move(name, at, vol, this.out, dur)) return;
-    if (type === 'infantry' || type === 'sharpshooter' || type === 'engineer' || type === 'signal') {
-      const n = Math.max(3, Math.round(dur / 0.13));
-      for (let i = 0; i < n; i++) this.footfall(at + i * 0.13, i % 2 ? 0.95 : 1.25);
-    } else if (type === 'cavalry') {
+    if (type === 'cavalry') {
       this.gallop(at, Math.max(dur, 0.4), 0.45);
     } else if (type === 'ironclad' || type === 'gunboat') {
       // the beat of the engine and the churn of the paddlewheel
@@ -120,13 +122,19 @@ export class SfxSynth {
     }
   }
 
-  /** Several boots landing almost together. */
-  private footfall(at: number, vol: number) {
-    for (let i = 0; i < 4; i++) {
-      const t = at + rand(0, 0.025);
-      this.noise(t, 0.07, vol * 0.5, { type: 'lowpass', freq: rand(320, 520) });
-      this.noise(t, 0.03, vol * 0.12, { type: 'bandpass', freq: rand(1800, 2800), q: 1 });
-    }
+  /** One soft footstep. */
+  private tap(at: number) {
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuf;
+    const filt = this.ctx.createBiquadFilter();
+    filt.type = 'lowpass';
+    filt.frequency.value = rand(700, 950);
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.55, at);
+    g.gain.setTargetAtTime(0, at, 0.008);
+    src.connect(filt).connect(g).connect(this.out);
+    src.start(at, Math.random());
+    src.stop(at + 0.05);
   }
 
   private gallop(at: number, dur: number, vol: number) {

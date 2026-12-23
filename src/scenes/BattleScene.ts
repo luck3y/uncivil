@@ -2431,7 +2431,7 @@ export class BattleScene extends Phaser.Scene {
     const unit = getUnit(this.state, unitId);
     if (unit) {
       const splashes = path.flatMap((p, i) => (terrainAt(this.state, p.x, p.y) === 'ford' ? [(i * MOVE_MS) / 1000] : []));
-      sfx.play((s, t) => s.move(t, unit.type, (path.length * MOVE_MS) / 1000, splashes));
+      sfx.play((s, t) => s.move(t, unit.type, (path.length * MOVE_MS) / 1000, path.length, splashes));
     }
     v.setDepth(10);
     for (const p of path) {

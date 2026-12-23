@@ -48,6 +48,12 @@ export class Clips {
     return true;
   }
 
+  /** Fades the movement sound now playing: the next unit to move makes its own, without a clip. */
+  hush(at: number) {
+    this.moving?.gain.setTargetAtTime(0, at, 0.08);
+    this.moving = null;
+  }
+
   /** Play a take of `name`; false if there is none. With `dur` it repeats as needed, and after that many seconds fades out over `fade`. */
   play(name: string, at: number, vol: number, out: AudioNode, dur?: number, fade = 0.15, moving = false): boolean {
     const takes = this.takes.get(name);
