@@ -43,6 +43,7 @@ Notes on the game's comic voice, for anyone writing lines, headlines or stories 
   way of saying something unprintable. Witnesses who said it to the crab are proud and a little ashamed.
 - **The crab is rude:** it ignores the Skip dialog option, and commanders complain about it by naming the
   option, a light fourth-wall break: "I ticked Skip dialog in the Options. In ink. The crab is still talking."
+- **The crab's eval bar:** a chess engine's sober little bar becomes an enormous one, overgrown with barnacles, that reads "GIANT ENEMY CRAB 88%" against "EVERYONE ELSE". The Union and the Confederacy share what is left. It keeps honest score, and the arithmetic is the joke
 - **Generals after a crab leaves:** relief, embarrassment, and getting straight back to killing each other
   ("Give the other side back the ammunition we borrowed for the crab. Fire it at them; they will know it
   is theirs.").

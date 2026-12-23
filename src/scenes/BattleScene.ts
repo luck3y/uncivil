@@ -58,6 +58,7 @@ import {
 } from '../engine/rules';
 import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type TutorialStep, type Unit, type UnitType, type Work } from '../engine/types';
 import { music } from '../audio/music';
+import { CRAB_BAR, makeCrabBar } from '../ui/crabBar';
 import { makeEvalBar } from '../ui/evalBar';
 import { enemyNear, marchLegs, marchStop, marchStops, routePath, stopsLeft, takesAt } from '../engine/march';
 import { sfx, type Voice } from '../audio/sfx';
@@ -251,6 +252,8 @@ export class BattleScene extends Phaser.Scene {
   private barsG!: Phaser.GameObjects.Graphics;
   /** Moves the eval bar to how the battle stands now, when the eval bar rule is on. */
   private updateEvalBar: (() => void) | null = null;
+  private crabBarWidth = 0;
+  private crabBarUp = false;
   private barText!: Phaser.GameObjects.Text;
   private objText!: Phaser.GameObjects.Text;
   private lossText!: Phaser.GameObjects.Text;
@@ -413,9 +416,16 @@ export class BattleScene extends Phaser.Scene {
     this.buildPanel();
     {
       // the player's side at the foot of the bar, as in chess; the Union's when both or neither are played
-      // without the eval bar rule it is still made, and shows only while a giant crab is up
       const bottom: Side = this.playMode === 'confederate' ? 'confederate' : 'union';
-      this.updateEvalBar = makeEvalBar(this, () => this.state, MAP_X - 6, MAP_Y + 4, this.state.scenario.height * TILE - 8, bottom, 45, hasRule(this.state, 'evalbar'));
+      const usual = hasRule(this.state, 'evalbar') ? makeEvalBar(this, () => this.state, MAP_X - 6, MAP_Y + 4, this.state.scenario.height * TILE - 8, bottom, 45) : null;
+      // a giant crab has one of its own, rule or no rule: all of the top bar as far as the buttons
+      this.crabBarUp = false;
+      this.crabBarWidth = GAME_W - 134 - (BTN_W + 8) - 12 - CRAB_BAR.x - (touching() ? 118 : 0);
+      const crabs = makeCrabBar(this, () => this.state, this.crabBarWidth, 46);
+      this.updateEvalBar = () => {
+        this.crabBarUp = crabs();
+        usual?.();
+      };
     }
     this.buildDialog();
     this.rebuildUnits();
@@ -1314,6 +1324,7 @@ export class BattleScene extends Phaser.Scene {
     const mine = () => this.controllers[this.state.active] === 'human';
     return new PhoneView(this, {
       size: this.state.scenario,
+      banner: () => (this.crabBarUp ? { x: CRAB_BAR.x - 3, y: CRAB_BAR.y - 2, w: this.crabBarWidth + 6, h: CRAB_BAR.h + 4 } : null),
       dialogLayer: this.dialogLayer,
       dialog: () => (this.dialogResolve && this.dialogBox ? { box: this.dialogBox, onMap: this.dialogMarks, hidden: this.dialogHidden } : null),
       detailsHeight: () => {
@@ -3298,6 +3309,7 @@ export class BattleScene extends Phaser.Scene {
         break;
       }
       music.play('crab');
+      this.updateEvalBar?.();
       this.rebuildUnits();
       const v = this.crabViews.get(crab.id)!.view;
       const y = v.y;
