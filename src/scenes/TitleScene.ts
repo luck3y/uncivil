@@ -58,9 +58,9 @@ export class TitleScene extends Phaser.Scene {
     drawBackdrop(this, phone);
     if (phone) this.drawPhoneSign();
     else {
-      drawTitle(this, (GAME_W - 496) / 2, 4);
+      drawTitle(this, 16, 4);
       this.add
-        .text((GAME_W + 496) / 2 + 14, 110, 'Battles of the\nAmerican Civil War', { ...lettering(26), color: '#efe3c2', lineSpacing: 2 })
+        .text(16 + 496 + 14, 110, 'Battles of the\nAmerican Civil War', { ...lettering(26), color: '#efe3c2', lineSpacing: 2 })
         .setOrigin(0, 0.5)
         .setStroke('#1b1712', 5);
     }
@@ -145,7 +145,7 @@ export class TitleScene extends Phaser.Scene {
     rest.forEach((item, i) => layer.add(makeButton(this, x0 + i * (w + gap), 562, w, 118, item.label, item.go, { fontSize: 21, picture: item.picture, under: true })));
   }
 
-  /** The main menu, or the ways to play: a column of buttons in the middle, each with an (i) that says what it does. */
+  /** The main menu, or the ways to play: a small column of buttons on the left under the sign, each with an (i) that says what it does. */
   private showMenu(which: 'main' | 'play') {
     this.menu = which;
     this.list?.destroy();
@@ -231,18 +231,17 @@ export class TitleScene extends Phaser.Scene {
     }
 
     if (this.phone) return this.showPhoneMenu(layer, items, this.phone);
-    const w = 320;
-    const top = 214;
-    const bottom = GAME_H - 46;
-    // a little closer together when there are nine
-    const gap = items.length > 8 ? 7 : 10;
-    const h = Math.min(48, Math.floor((bottom - top + gap) / items.length) - gap);
-    const y0 = top + (bottom - top - (items.length * (h + gap) - gap)) / 2;
-    const x = (GAME_W - w) / 2;
+    const w = 230;
+    const h = 36;
+    const gap = 6;
+    const x = 56; // under the left post of the sign
+    const y0 = 236;
     items.forEach((item, i) => {
       const y = y0 + i * (h + gap);
-      layer.add(makeButton(this, x, y, w, h, item.label, item.go, { fontSize: 20, look: item.look, picture: item.picture }));
-      help.info(x + w + 22, y + h / 2, item.hint, 'right');
+      // a battle to resume has a long name
+      const wide = item.label.startsWith('Resume battle') ? 400 : w;
+      layer.add(makeButton(this, x, y, wide, h, item.label, item.go, { fontSize: 17, look: item.look, picture: item.picture }));
+      help.info(x + wide + 18, y + h / 2, item.hint, 'right');
     });
     help.raise();
   }

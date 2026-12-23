@@ -21,7 +21,8 @@ export function drawBackdrop(scene: Phaser.Scene, phone?: { left: number; w: num
     const image = scene.add.image(0, 0, BACKDROP).setOrigin(0);
     // a phone's screen is wider: fill it, and lose a little at the top and bottom
     if (phone) image.setPosition(phone.left, (GAME_H - (phone.w * GAME_H) / GAME_W) / 2).setDisplaySize(phone.w, (phone.w * GAME_H) / GAME_W);
-    else image.setDisplaySize(GAME_W, GAME_H);
+    // mirrored on a desktop, so that the cannon stands clear of the menu on the left
+    else image.setDisplaySize(GAME_W, GAME_H).setFlipX(true);
     return;
   }
   const g = scene.add.graphics();
