@@ -923,6 +923,34 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 5, y: 9 } }),
   ],
 
+  'kennesaw-1864': [
+    army('Army of the Tennessee', 'McPherson', '', [
+      corps('XV Corps', 'Logan', 'u_xvguns', [
+        div('2nd Division', 'M. L. Smith', 'u_gsmith u_lightburn'),
+        div('4th Division', 'Harrow', 'u_walcutt'),
+      ]),
+      corps('XVII Corps', 'Blair', '', [div('3rd Division', 'Leggett', 'u_force u_scott')]),
+    ], { at: { x: 6, y: 3 } }),
+    army('Army of the Cumberland', 'Thomas', '', [
+      corps('IV Corps', 'Howard', 'u_bridges', [
+        div('1st Division', 'Stanley', 'u_kirby u_grose u_jetaylor'),
+        div('2nd Division', 'Newton', 'u_wagner u_harker u_kimball'),
+      ]),
+      corps('XIV Corps', 'Palmer', '', [div('2nd Division', 'Davis', 'u_mccook u_mitchell u_morgan u_barnett')]),
+      corps('XX Corps', 'Hooker', '', [div('2nd Division', 'Geary', 'u_candy u_phjones')]),
+    ], { at: { x: 4, y: 9 } }),
+    army('Army of Tennessee', 'J. E. Johnston', '', [
+      corps("Polk's Corps", 'Loring', '', [
+        div("Loring's Division", 'Featherston', 'c_adams c_tscott c_featherston'),
+        div("French's Division", 'French', 'c_ector c_sears c_cockrell c_guibor'),
+      ]),
+      corps("Hardee's Corps", 'Hardee', '', [
+        div("Walker's Division", 'Walker', 'c_mercer c_gist c_stevens'),
+        div("Cleburne's Division", 'Cleburne', 'c_lowrey c_govan c_granbury'),
+        div("Cheatham's Division", 'Cheatham', 'c_vaughan c_maney c_angleguns c_carter c_strahl'),
+      ]),
+    ], { at: { x: 16, y: 6 } }),
+  ],
   'atlanta-1864': [
     army('Army of the Tennessee', 'McPherson', '', [
       corps('XV Corps', 'Logan', 'u_degress', [

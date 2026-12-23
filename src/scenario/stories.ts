@@ -127,6 +127,27 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  harker: {
+    note: "He worked in a shop in New Jersey until the congressman who owned it sent him to West Point. His brigade held on at Chickamauga when much of the army had gone. He was 26 when he was killed at Kennesaw Mountain.",
+  },
+  danmccook: {
+    note: 'One of the Fighting McCooks: so many of them were in the Union army that they need a list. He practiced law in Kansas with William T. Sherman, who chose him to lead the attack at Kennesaw Mountain. He was made a general while he was dying.',
+  },
+  sgfrench: {
+    note: 'Born in New Jersey, he went to West Point with Grant, married in Mississippi, and fought for it. His guns on Little Kennesaw could fire at nearly all of the Union army. He was past 80 when his memoirs came out, and was still angry with several people.',
+  },
+  cockrell: {
+    note: "A Missouri lawyer whose brigade was thought to be one of the best on either side. It fought at Champion Hill, Vicksburg and Kennesaw, and was nearly destroyed at Franklin. He was a senator for thirty years afterwards.",
+  },
+  maney: {
+    note: "His Tennesseans held the Dead Angle at Kennesaw Mountain. After the war he ran a railroad, became a Republican, and was the United States minister to four countries in South America, one after another.",
+  },
+  whmartin: {
+    note: "The woods in front of his Arkansas regiment caught fire, with Union wounded lying in them. He stood up on the wall with a white handkerchief and stopped the battle until they had been carried out. Union officers gave him a pair of pistols for it.",
+  },
+  watkins: {
+    note: "A private in the 1st Tennessee from the first year of the war to the last. Of the 120 men who joined his company, he wrote, seven were left at the end. His book about it, Company Aytch, is one of the best that any soldier wrote, and one of the funniest.",
+  },
   steele: {
     note: "Grant's classmate at West Point. At Vicksburg it took him most of a day to get his men a mile through the ravines. That autumn he took Little Rock, the capital of Arkansas, with very little fighting.",
   },

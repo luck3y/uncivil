@@ -1,0 +1,11 @@
+Kennesaw Mountain: picture for a Union victory
+==============================================
+
+Shows:  General Sherman at the battle of Kennesaw Mountain.
+Battle: Kennesaw Mountain, June 27, 1864
+Used:   in the newspaper after the battle, when the Union side wins
+By:     Alfred R. Waud, 1864, Library of Congress
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:General_Sherman_at_the_Battle_of_Kennesaw_Mountain,_Ga._LCCN2004660154.jpg
+
+A historical picture, not pixel art. Cropped, resized and turned gray for the game.

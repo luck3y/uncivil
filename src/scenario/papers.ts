@@ -1054,6 +1054,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'coldharbor-confederate', caption: 'Confederate breastworks at Cold Harbor. Photograph by John Reekie.' },
     },
   },
+  'kennesaw-1864': {
+    place: 'Marietta, Georgia',
+    wikipedia: wiki('Battle_of_Kennesaw_Mountain'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'OVER THE MOUNTAIN!',
+        deck: "Sherman goes straight at Johnston's line, and through it.",
+        text: "For seven weeks General Sherman has gone around General Johnston, like a man looking for the door of a barn. On Monday he tried the wall. Two hundred guns fired at the mountain for an hour, and then the columns went up through the brambles with their mouths shut, as ordered.\n\nBy evening there was a hole in the line, and the road to Marietta was open. Our correspondent asked General Thomas whether it would be done this way from now on. He said, slowly, that he hoped not.",
+      },
+      confederate: {
+        headline: 'THE MOUNTAIN STANDS!',
+        deck: 'Sherman tries the front door at last, and finds it shut.',
+        text: "They came on in columns, straight at the works, as our men had stopped daring to hope. At the bend in Cheatham's line, which the soldiers call the Dead Angle, it was done with bayonets, rocks and fists. The enemy is said to have lost three men for each one of ours.\n\nWhen the woods caught fire, a colonel from Arkansas stopped the battle in front of his regiment until the Yankee wounded had been carried out. Then it went on.",
+      },
+    },
+    history: {
+      headline: 'SHERMAN IS STOPPED AT KENNESAW',
+      deck: 'He loses 3,000 men in a morning, and then goes around.',
+      text: "On June 27, 1864, Sherman sent two attacks against Johnston's trenches. Logan's men were stopped among the rocks of Pigeon Hill. Two miles south, the divisions of Newton and Davis reached the works at Cheatham Hill, and could not get over them. General Harker was killed, and Colonel Dan McCook, once Sherman's law partner, was shot on top of the wall and died three weeks later.\n\nThe same day Schofield got across a creek beyond the Confederate left, almost without a fight. On July 2 Sherman went around, and Johnston had to leave the mountain.",
+      losses: 'Killed, wounded and missing: Union about 3,000, Confederate about 1,000.',
+    },
+    pictures: {
+      union: { file: 'kennesaw-union', caption: 'General Sherman at Kennesaw Mountain. Drawing by Alfred Waud, 1864.' },
+      confederate: { file: 'kennesaw-confederate', caption: 'Confederates dragging guns up Kennesaw Mountain. From Battles and Leaders, 1888.' },
+    },
+  },
   'atlanta-1864': {
     place: 'Atlanta, Georgia',
     wikipedia: wiki('Battle_of_Atlanta'),

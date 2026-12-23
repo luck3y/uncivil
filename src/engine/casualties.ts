@@ -228,6 +228,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 12738, killed: 1845, wounded: 9077, missing: 1816 }, confederate: { total: 5287, killed: 788, wounded: 3376, missing: 1123 } },
     note: WIKI,
   },
+  'kennesaw-1864': {
+    strength: { union: side('about 100,000', 100000), confederate: side('about 50,000', 50000) },
+    losses: { union: { total: 'about 3,000' }, confederate: { total: 'about 1,000' } },
+    note: 'The whole armies. About 14,500 Union men were in the two attacks. ' + WIKI,
+  },
   'atlanta-1864': {
     strength: { union: side('34,863', 34863), confederate: side('40,438', 40438) },
     losses: { union: { total: 3722 }, confederate: { total: '5,000 to 5,500' } },

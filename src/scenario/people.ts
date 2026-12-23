@@ -107,6 +107,14 @@ const LIVES: Record<string, [page: string, years: string]> = {
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
   // Fort Sumter
+  // Kennesaw Mountain; Martin has no article of his own
+  harker: ['Charles_Garrison_Harker', '1837–1864'],
+  danmccook: ['Daniel_McCook_Jr.', '1834–1864'],
+  sgfrench: ['Samuel_Gibbs_French', '1818–1910'],
+  cockrell: ['Francis_Cockrell', '1834–1915'],
+  maney: ['George_Maney', '1826–1901'],
+  whmartin: ['1st_Arkansas_Infantry_Regiment_(Confederate)', ''],
+  watkins: ['Samuel_R._Watkins', '1839–1901'],
   // Vicksburg; Griffith has no article of his own
   jegriffith: ['Railroad_Redoubt', ''],
   steele: ['Frederick_Steele', '1819–1868'],

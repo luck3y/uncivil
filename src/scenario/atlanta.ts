@@ -301,11 +301,11 @@ export const ATLANTA: Scenario = {
 
   edge: {
     union: {
-      text: "Because Grant broke through at Cold Harbor, Lee cannot spare a man for Georgia, and Sherman need not hold back: Barter's brigade joins the line by the railroad.",
+      text: "Because Sherman broke through at Kennesaw Mountain, he need not watch the railroad behind him so closely: Barter's brigade joins the line by the railroad.",
       unit: { id: 'u_barter', side: 'union', type: 'infantry', name: "Barter's Indiana Brigade", leader: 'Col. Richard Barter', x: 11, y: 4, hp: 80, order: { kind: 'defend', x: 10, y: 5, radius: 2 } },
     },
     confederate: {
-      text: "Because Grant was stopped at Cold Harbor, Richmond can spare some men for Georgia: Palmer's Tennesseans join Cheatham.",
+      text: "Because the line held at Kennesaw Mountain, the army has come back to Atlanta with more of its men: Palmer's Tennesseans join Cheatham.",
       unit: { id: 'c_palmer', side: 'confederate', type: 'infantry', name: "Brown's Tennesseans (Palmer)", leader: 'Col. Joseph Palmer', x: 4, y: 7, hp: 74, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
     },
   },

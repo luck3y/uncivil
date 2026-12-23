@@ -367,6 +367,23 @@ EXTRA = [
         'ccccccccccccccccccccc',
         '.....................',
     ]),
+    # Kennesaw Mountain: the mountain with its little brother, and sharpened stakes in front, on forest green, sky and red clay
+    (('#3d5b3a', '#cfe0ea', '#a5502f'), [
+        '.....................',
+        '........##...........',
+        '.......#oo#..........',
+        '......#oooo#...##....',
+        '.....#oooooo#.#oo#...',
+        '....#oooooooo#oooo#..',
+        '...#oooooooooo#oooo#.',
+        '..#oooooooooooo#oooo#',
+        '.....................',
+        'ccc#ccc#ccc#ccc#ccc#c',
+        'cc###c###c###c###c###',
+        '.....................',
+        'cccccccccccccccccccc.',
+        '.....................',
+    ]),
 ]
 
 

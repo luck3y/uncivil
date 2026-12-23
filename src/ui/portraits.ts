@@ -180,6 +180,14 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Kennesaw Mountain
+  harker: { face: 'oval', hair: DARK, style: 'wavy', beard: 'short', moustache: 'thick', brow: 'calm' },
+  danmccook: { face: 'oval', hair: DARK, style: 'short', beard: 'full', moustache: 'thick', brow: 'stern' },
+  sgfrench: { face: 'gaunt', hair: GREY, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern', lined: true },
+  cockrell: { face: 'gaunt', hair: BROWN, style: 'wavy', beard: 'long', moustache: 'thick', brow: 'calm' },
+  maney: { face: 'oval', hair: DARK, style: 'receding', beard: 'goatee', moustache: 'thick', brow: 'calm' },
+  whmartin: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'thick', hat: 'kepi', brow: 'worried' },
+  watkins: { face: 'round', hair: BROWN, style: 'wavy', moustache: 'thick', hat: 'slouch', brow: 'calm' },
   // Vicksburg
   steele: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
   jegriffith: { face: 'round', hair: BROWN, style: 'short', brow: 'calm' },
@@ -659,6 +667,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'wilderness-1864': ['general', 'skirmish', 'infantry'],
   'spotsylvania-1864': ['infantry', 'general', 'charge'],
   'cold-harbor-1864': ['cavalry', 'charge', 'gun'],
+  'kennesaw-1864': ['gun', 'charge', 'officer'],
   'atlanta-1864': ['train', 'infantry', 'gun'],
   'crater-1864': ['fort', 'charge', 'flag'],
   'mobile-bay-1864': ['ironclad', 'fort', 'gun'],

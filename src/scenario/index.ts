@@ -25,6 +25,7 @@ import { GALVESTON } from './galveston';
 import { GETTYSBURG } from './gettysburg';
 import { HAMPTON_ROADS } from './hamptonroads';
 import { ISLAND_10 } from './island10';
+import { KENNESAW } from './kennesaw';
 import { MEMPHIS } from './memphis';
 import { NEW_ORLEANS } from './neworleans';
 import { PLUM_POINT } from './plumpoint';
@@ -53,7 +54,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, KENNESAW, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -278,9 +279,15 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
     confederate:
       "Grant has lost forty thousand men in a month, and he keeps coming. You have always been in front of him, at Spotsylvania and on the North Anna, but each time a little closer to Richmond. Now you can go back no farther. Hoke's men have come up from Petersburg, and Breckinridge's from the Shenandoah Valley. There is nobody else to send for.",
   },
+  [KENNESAW.id]: {
+    union:
+      "While Grant fights Lee in Virginia, Sherman goes for Atlanta. Since the first week of May he has walked around Joe Johnston again and again, and has come seventy miles. Now it has rained for most of June, the wagons are stuck, and there is a mountain on top of the railroad with Johnston on top of the mountain. Everybody is waiting for Sherman to go around it.",
+    confederate:
+      "Joe Johnston has gone back seventy miles since May, one trench at a time, and has hardly lost a man he did not have to. General Polk, the bishop, was killed by a shell two weeks ago. Now the army is on Kennesaw Mountain, from which you can see the enemy's whole camp, and on a clear day the steeples of Atlanta behind you. The men would like to be attacked, for once.",
+  },
   [ATLANTA.id]: {
     union:
-      "While Grant fights Lee in Virginia, Sherman goes for Atlanta. From Chattanooga he has pushed Joe Johnston back a hundred miles, around one mountain after another. Now the church towers of the city are in sight. But it is an election year, the North is sick of war, and Lincoln expects to lose. He needs this city before November.",
+      "From Chattanooga Sherman has pushed Joe Johnston back a hundred miles, around one mountain after another. He is over the last river, and now the church towers of the city are in sight. But it is an election year, the North is sick of war, and Lincoln expects to lose. He needs this city before November.",
     confederate:
       "Johnston has fallen back for a hundred miles, from the mountains to the edge of Atlanta. President Davis has had enough of it. He gives the army to John Bell Hood, who lost the use of an arm at Gettysburg and a leg at Chickamauga, and who has never liked to wait. Hold Atlanta until November, and Lincoln may lose the election, and the North its will to fight.",
   },
