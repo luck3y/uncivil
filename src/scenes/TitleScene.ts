@@ -145,7 +145,7 @@ export class TitleScene extends Phaser.Scene {
     rest.forEach((item, i) => layer.add(makeButton(this, x0 + i * (w + gap), 562, w, 118, item.label, item.go, { fontSize: 21, picture: item.picture, under: true })));
   }
 
-  /** The main menu, or the ways to play: a small column of buttons on the left under the sign, each with an (i) that says what it does. */
+  /** The main menu, or the ways to play: a small column of buttons centered under the sign, each with an (i) that says what it does. */
   private showMenu(which: 'main' | 'play') {
     this.menu = which;
     this.list?.destroy();
@@ -234,12 +234,13 @@ export class TitleScene extends Phaser.Scene {
     const w = 230;
     const h = 36;
     const gap = 6;
-    const x = 56; // under the left post of the sign
+    const middle = 16 + 496 / 2; // of the sign
     const y0 = 236;
     items.forEach((item, i) => {
       const y = y0 + i * (h + gap);
       // a battle to resume has a long name
       const wide = item.label.startsWith('Resume battle') ? 400 : w;
+      const x = middle - wide / 2;
       layer.add(makeButton(this, x, y, wide, h, item.label, item.go, { fontSize: 17, look: item.look, picture: item.picture }));
       help.info(x + wide + 18, y + h / 2, item.hint, 'right');
     });
