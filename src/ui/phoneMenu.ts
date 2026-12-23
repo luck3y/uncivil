@@ -6,7 +6,7 @@ import * as Phaser from 'phaser';
 import { wanted } from './phoneView';
 import { onPhoneLayout } from './settings';
 import { GAME_H, GAME_W, lettering } from './theme';
-import { makeButton, setWooden, type Picture } from './widgets';
+import { makeButton, type Picture } from './widgets';
 
 /** The bar's height, and where what is under it starts and ends. */
 const BAR = 84;
@@ -47,7 +47,6 @@ export function phoneScreen(scene: Phaser.Scene, again?: () => object): PhoneScr
     scene.events.off(Phaser.Scenes.Events.PRE_UPDATE, refit);
     if (w) scene.scale.setGameSize(GAME_W, GAME_H);
   });
-  setWooden(!!w);
   if (!w) return null;
   const left = -Math.round((w - GAME_W) / 2);
   const fit = () => {

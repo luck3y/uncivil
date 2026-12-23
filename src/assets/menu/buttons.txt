@@ -1,5 +1,5 @@
-Wooden buttons of the phone menus
-=================================
+Wooden buttons of the game
+==========================
 
 Made with PixelLab. art/pixellab/build_buttons.py makes them all from art/pixellab/menu-plank.png.
 Five cells of 96x32 pixels in one column, transparent background. The picture is y 1 to 30 of each cell.

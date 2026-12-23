@@ -599,8 +599,8 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     const b = makeButton(scene, bx, by, w, tall, label, act, { fontSize: label.length > 2 ? 14 : 20 }).setDepth(30);
     made.push(b);
   };
-  button(left + MAP_W - (lens ? 58 : 44), top + 8, lens ? 50 : 36, '+', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1.5));
-  button(left + MAP_W - (lens ? 58 : 44), top + 14 + tall, lens ? 50 : 36, '−', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1 / 1.5));
+  button(left + MAP_W - (lens ? 66 : 56), top + 8, lens ? 58 : 48, '+', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1.5));
+  button(left + MAP_W - (lens ? 66 : 56), top + 14 + tall, lens ? 58 : 48, '−', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1 / 1.5));
   button(left + 8, top + 8, 66, 'All', () => show());
   button(left + 80, top + 8, 66, 'West', () => show('West'));
   button(left + 152, top + 8, 66, 'East', () => show('East'));

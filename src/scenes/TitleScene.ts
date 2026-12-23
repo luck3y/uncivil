@@ -183,7 +183,7 @@ export class TitleScene extends Phaser.Scene {
       const install = installButton();
       items.push(
         { label: 'Play game', picture: 'sabers', hint: 'Learn in the tutorial, fight the war as a campaign, or pick any single battle.', go: () => this.showMenu('play') },
-        { label: 'Units', picture: 'kepi', hint: 'Every kind of unit on both sides: what it is good at, and its numbers.', go: () => start('units') },
+        { label: 'Units', picture: 'kepi', hint: 'Every kind of unit on both sides: what it is good at, and its base stats.', go: () => start('units') },
         { label: 'Achievements', picture: 'medal', hint: 'A medal for every battle won, with up to three stars, and the campaign medals.', go: () => start('achievements') },
         { label: 'Gallery', picture: 'portrait', hint: 'Every portrait in the game: the commanders of both sides, with a closer look at each.', go: () => start('gallery') },
         {
@@ -241,7 +241,7 @@ export class TitleScene extends Phaser.Scene {
     const x = (GAME_W - w) / 2;
     items.forEach((item, i) => {
       const y = y0 + i * (h + gap);
-      layer.add(makeButton(this, x, y, w, h, item.label, item.go, { fontSize: 20, look: item.look }));
+      layer.add(makeButton(this, x, y, w, h, item.label, item.go, { fontSize: 20, look: item.look, picture: item.picture }));
       help.info(x + w + 22, y + h / 2, item.hint, 'right');
     });
     help.raise();

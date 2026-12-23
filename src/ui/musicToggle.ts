@@ -50,7 +50,7 @@ import { makeHelp } from './help';
 import { hasTouch, inWords, onPoint } from './touch';
 import { wanted as phoneLayout } from './phoneView';
 import { lettering, INK, PAPER, PAPER_DARK } from './theme';
-import { dialogPanel, icon, makeButton, makeSlider, plaque, stretched } from './widgets';
+import { dialogPanel, icon, makeButton, makeSlider, plank, plaque, stretched } from './widgets';
 
 export const BTN_W = 118;
 const BTN_H = 28;
@@ -60,10 +60,11 @@ const DEPTH = 110;
 /** A small button, optionally bound to a key. Returns a redraw function. */
 export function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: string | null, text: () => string, toggle: () => void): () => void {
   const g = scene.add.graphics().setDepth(DEPTH);
-  const art = stretched(scene, 'brown', x, y, BTN_W, BTN_H)?.setDepth(DEPTH);
+  const art = (plank(scene, 'cream', BTN_W, BTN_H)?.setPosition(x, y) ?? stretched(scene, 'brown', x, y, BTN_W, BTN_H))?.setDepth(DEPTH);
   const label = scene.add
     .text(x + BTN_W / 2, y + BTN_H / 2, '', { ...lettering(14, 'bold'), color: '#efe3c2' })
     .setOrigin(0.5)
+    .setStroke('#24170d', 4)
     .setDepth(DEPTH + 1);
   const draw = (hover = false) => {
     g.clear();

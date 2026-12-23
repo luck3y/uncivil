@@ -25,7 +25,7 @@ const TOP = 76;
 const HEIGHT = 568;
 const DESKTOP_LIST = { x: 30, y: TOP, w: 290, h: HEIGHT, row: 36, visible: 15 };
 /** What a phone shows of a unit at a time. */
-const PARTS = ['Numbers', 'Damage', 'Use', 'Ground'] as const;
+const PARTS = ['Base stats', 'Damage', 'Use', 'Ground'] as const;
 const PAGE = { x: 334, w: 916 };
 const FAINT = '#6b5d42';
 const RULE = 0x8b7d5a;
@@ -62,7 +62,7 @@ export class UnitsScene extends Phaser.Scene {
   private top = 0;
   private phone: PhoneScreen | null = null;
   private at = DESKTOP_LIST;
-  private part: (typeof PARTS)[number] = 'Numbers';
+  private part: (typeof PARTS)[number] = 'Base stats';
   private list: Phaser.GameObjects.Container | null = null;
   private page: Phaser.GameObjects.Container | null = null;
   private bar!: Scrollbar;
@@ -181,7 +181,7 @@ export class UnitsScene extends Phaser.Scene {
     const top = ty + 92;
     const room = PHONE_BOTTOM - 14 - top;
     let end = top + room; // of the words, and so of the paper
-    if (this.part === 'Numbers') {
+    if (this.part === 'Base stats') {
       const half = w / 2 - 20;
       end = top + this.facts(type).length * 48;
       this.facts(type).forEach(([name, value], i) => {
@@ -289,7 +289,7 @@ export class UnitsScene extends Phaser.Scene {
 
     // --- its numbers ---
     const y0 = TOP + 150;
-    heading(left, y0, 260, 'In numbers');
+    heading(left, y0, 260, 'Base stats');
     this.facts(type).forEach(([name, value], i) => {
       put(left, y0 + 32 + i * 23, name, 15, FAINT);
       put(left + 260, y0 + 32 + i * 23, value, 15, INK, 'bold').setOrigin(1, 0);

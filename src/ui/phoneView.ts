@@ -8,7 +8,7 @@ import * as Phaser from 'phaser';
 import { GAME_H, GAME_W, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, TILE } from './theme';
 import { onPhoneLayout, usePhoneLayout } from './settings';
 import { touching } from './touch';
-import { makeButton, setWooden, type Button, type Picture } from './widgets';
+import { makeButton, type Button, type Picture } from './widgets';
 
 /** The height of the screen, in the game's pixels. Its width follows from the phone's shape. */
 const H = GAME_H;
@@ -169,7 +169,6 @@ export class PhoneView {
     this.clear();
     this.W = W;
     this.on = true;
-    setWooden(true);
     this.scene.scale.setGameSize(W, H);
     this.build();
     this.zoom = this.fit() * keep;
@@ -185,7 +184,6 @@ export class PhoneView {
     if (!this.on) return;
     this.clear();
     this.on = false;
-    setWooden(false);
     const { scene } = this;
     scene.scale.setGameSize(GAME_W, GAME_H);
     const main = scene.cameras?.main;
