@@ -94,7 +94,7 @@ them, run every battle again.
   crab's damage is taken off what each army fielded, so it never moves anyone toward breaking.
 
 **Ammunition** has its own table of handicaps (`AMMO` in `ruleBalance.ts`), on top of the others, for about half the
-battles: the wagons and the empty cartridge boxes favor whoever attacks less. It was measured with the standard rules
+battles, some against one side and some against the other. It was measured with the standard rules
 only, 40 games a battle, so its mixes with Zones of control and Flanking are not known to be fair.
 Outside the range still: the Crater (about 18% Union, and 80% with half a percent more) and, by a little, Prairie Grove
 (27%). The wagons count for nothing in strength or in getting off the map; when they still did, the battles with a way off swung wildly.
