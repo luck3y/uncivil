@@ -145,7 +145,8 @@ Morgan Smith, Wheaton, Alpheus Williams, David R. Jones; Patton Anderson, John C
 Claude made sheets 22 and 23 with PixelLab's `create_image_pro_flash`, which takes 2,000 characters: the prompts were shortened, and sheet 21 gave the style.
 It fails on a transparent background at this size, so they came on white, with the cells a few pixels off the grid. `build_portraits.py` cuts the men out.
 `portraits-24-sheet.png` has the people of Fort Sumter and Bentonville, from [portraits-24-prompts.md](portraits-24-prompts.md), made the same way at 192x192, three to a row:
-Foster, Hall, Fox; Carlin, James Morgan, Ripley; Pryor, Wigfall, Taliaferro. The game's copy has four to a row.
+Foster, Hall, Fox; Carlin, James Morgan, Ripley; Pryor, Wigfall, Taliaferro. The game's copy has four to a row,
+and after Taliaferro the people of Fort Henry from `portraits-24b-sheet.png`: William D. Porter, Phelps, Heiman.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the

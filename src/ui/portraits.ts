@@ -543,7 +543,11 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
   {
     key: 'portraits-24',
     url: new URL('../assets/portraits/portraits-24.png', import.meta.url).href,
-    who: ['jgfoster', 'njhall', 'gvfox', 'carlin', 'jdmorgan', 'rsripley', 'pryor', 'wigfall', 'taliaferro'],
+    who: [
+      'jgfoster', 'njhall', 'gvfox', 'carlin',
+      'jdmorgan', 'rsripley', 'pryor', 'wigfall',
+      'taliaferro', 'wdporter', 'slphelps', 'heiman',
+    ],
   },
   // these two are only in the gallery so far
   {

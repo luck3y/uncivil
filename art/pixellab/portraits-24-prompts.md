@@ -22,3 +22,22 @@ Row 3:
 ```
 
 In order: Foster, Hall, Fox; Carlin, James D. Morgan, Ripley; Pryor, Wigfall, Taliaferro.
+
+## Fort Henry
+
+`portraits-24b-sheet.png` holds three more, for the free places at the end of the sheet. Asked for all three at once (192x64),
+with Carlin, Morgan and Ripley as the style, PixelLab drew three Heimans. The first of them is used:
+
+```
+Confederate colonel, 52, lean narrow face, high cheekbones, wavy dark brown hair swept back with a little gray, waxed moustache with pointed ends, dark goatee on the chin, BARE cheeks, proud; blue-gray coat, standing gold collar, no shoulder straps.
+```
+
+Porter and Phelps came together, at 128x64, with only Foster and Morgan as the style:
+
+```
+Pixel art, 128x64, plain white background: two DIFFERENT men side by side, each a head-and-shoulders bust centered in his own 64x64 half, not crossing into the other half, no frames, no lines, no text. Union navy officers of the American Civil War turned three-quarters right, eyes level and open, head filling most of the cell, top of the head 2 pixels below the cell top, shoulders cut by the cell bottom. Both bareheaded, NO hats. Same size, framing and style as the reference: crisp dark outline, soft light from top left, clear eyes. Both wear a dark NAVY BLUE coat with gold shoulder straps.
+LEFT man: 53, burly, broad face, BALD high forehead, dark hair only at the sides, heavy brows, glaring. A HUGE long bushy full beard down to the chest, dark brown at the mouth and GRAY-WHITE in its lower half.
+RIGHT man: 38, long calm face, brown hair receding at the temples, very LONG bushy brown side whiskers hanging below the jaw, joined to a thick brown moustache, bare SHAVEN chin with skin showing, white shirt collar and black bow tie.
+```
+
+Phelps is a guess between his two pictures, as a midshipman and at about 60: the whiskers of the later one, shorter and still brown.

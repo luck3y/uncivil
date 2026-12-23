@@ -14,3 +14,9 @@ Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
   3,2  Roger A. Pryor, Confederate, civilian coat (id: pryor)
   4,2  Louis T. Wigfall, Confederate, civilian coat (id: wigfall)
   1,3  William B. Taliaferro, Confederate (id: taliaferro)
+
+Fort Henry, from portraits-24b-sheet.png:
+
+  2,3  William D. Porter, Union navy (id: wdporter)
+  3,3  Seth Ledyard Phelps, Union navy (id: slphelps)
+  4,3  Adolphus Heiman, Confederate (id: heiman)

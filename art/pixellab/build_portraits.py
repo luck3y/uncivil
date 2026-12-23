@@ -300,4 +300,12 @@ for y, line in enumerate(('...mmmmmm.', '.mmhhmmhmm', 'mm..ssss.m'), 39):
         if spot != '.':
             color = {'m': (0x5E, 0x32, 0x1E), 'h': (0x7A, 0x46, 0x2A), 's': (0x4A, 0x25, 0x16)}[spot]
             twentyfourth.putpixel((x, y), (*color, 255))
+# three of Fort Henry, made later, fill the last row after Taliaferro
+twentyfourth.paste(lift('24b', ((0, 64),), (0, 64, 128), 192), (CELL, 2 * CELL))
+# pale pixels left along the edges of Porter and Phelps, and stray hairs of Heiman's that end in the air
+for col, spots in ((1, ((7, 21), (7, 22), (7, 23), (7, 24), (48, 33), (48, 34), (48, 35), (12, 45))),
+                   (2, ((44, 10), (45, 12), (46, 15), (63, 61))),
+                   (3, ((41, 1), (31, 2), (21, 3), (50, 11), (51, 16), (52, 16), (51, 17), (53, 20), (9, 33)))):
+    for x, y in spots:
+        twentyfourth.putpixel((col * CELL + x, 2 * CELL + y), (0, 0, 0, 0))
 save(twentyfourth, 24)
