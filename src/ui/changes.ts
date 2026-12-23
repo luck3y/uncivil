@@ -79,7 +79,6 @@ export async function openChanges(onClose: () => void): Promise<void> {
 
   try {
     fill(list, (await import('../../CHANGES.md?raw')).default);
-    list.scrollTop = list.scrollHeight; // the latest are at the end
   } catch {
     list.textContent = 'The list could not be loaded. Try again when you are online.';
   }
