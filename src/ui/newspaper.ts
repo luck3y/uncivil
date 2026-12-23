@@ -197,6 +197,9 @@ export interface PaperExtra {
   go: () => void;
 }
 
+/** The button on a report of a battle that ended otherwise than the real one. */
+export const REALLY = 'What really happened';
+
 /**
  * The front pages for a battle that ended like `r`: a report of it and, if the
  * real battle ended differently, a second page on what happened. `last` labels
@@ -238,7 +241,7 @@ export function frontPages(sc: Scenario, r: BattleRecord, last: string): FrontPa
       text: text.join('\n\n'),
       box: left ? `STILL STANDING\nUnion ${percent('union')}  ·  Confederate ${percent('confederate')}` : `${SIDE_COLORS[winner].name.toUpperCase()} VICTORY`,
       picture: papers.pictures[winner],
-      next: asReal ? last : 'What really happened',
+      next: asReal ? last : REALLY,
     });
   }
   if (!report || !asReal) {
@@ -319,15 +322,15 @@ function print(scene: Phaser.Scene, page: FrontPage): Phaser.GameObjects.Contain
   return c;
 }
 
-/** Show front pages in turn, with a way back to the earlier ones, which can then be left directly too. Resolves when the player is done. */
+/** Show front pages in turn, with a way back to the earlier ones. A page that leads to what really happened, or one come back to, can be left directly too. Resolves when the player is done. */
 /** `summary`, if given, adds a Battle summary button that opens it and comes back to the same page. */
 export async function showPapers(scene: Phaser.Scene, pages: FrontPage[], extra?: PaperExtra, summary?: () => Promise<void>): Promise<void> {
   const seen = new Set<number>();
   let i = 0;
   while (i < pages.length) {
     const again = seen.has(i);
-    const leave = again && i < pages.length - 1 ? pages[pages.length - 1].next : undefined;
-    const choice = await showPaper(scene, pages[i], { back: i > 0, leave, spin: !again, extra, summary: !!summary });
+    const leave = (again || pages[i].next === REALLY) && i < pages.length - 1 ? pages[pages.length - 1].next : undefined;
+    const choice = await showPaper(scene, pages[i], { back: i > 0, leave, skip: again, spin: !again, extra, summary: !!summary });
     if (choice === 'extra') return extra!.go();
     if (choice === 'summary') {
       await summary!();
@@ -342,8 +345,8 @@ export async function showPapers(scene: Phaser.Scene, pages: FrontPage[], extra?
 
 type PaperChoice = 'next' | 'back' | 'leave' | 'extra' | 'summary';
 
-/** Put one front page on the screen until a button is pressed. `leave` labels a button that skips the pages after it. */
-function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, spin, extra, summary }: { back: boolean; leave?: string; spin: boolean; extra?: PaperExtra; summary?: boolean }): Promise<PaperChoice> {
+/** Put one front page on the screen until a button is pressed. `leave` labels a button that skips the pages after it, as the space bar and Enter do with `skip`. */
+function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, skip, spin, extra, summary }: { back: boolean; leave?: string; skip: boolean; spin: boolean; extra?: PaperExtra; summary?: boolean }): Promise<PaperChoice> {
   return new Promise((resolve) => {
     const layer = scene.add.container(0, 0).setDepth(200);
     // a phone's screen is wider than the page; in a battle its own view darkens the sides
@@ -360,7 +363,7 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, spin, ex
       layer.destroy(true);
       resolve(choice);
     };
-    const onward = () => close(leave ? 'leave' : 'next');
+    const onward = () => close(leave && skip ? 'leave' : 'next');
     const landed = () => {
       const buttons: [string, () => void][] = [['Read more on Wikipedia', () => openPage(page.wikipedia)]];
       if (summary) buttons.push(['Battle summary', () => close('summary')]);

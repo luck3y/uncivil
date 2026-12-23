@@ -86,7 +86,7 @@ import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { addAudioControls, addToggle, BTN_W } from '../ui/musicToggle';
 import { getTally, recordTest, resetTally, tallyDetail, tallyLine } from '../ui/balanceTest';
 import { centerX, centerY, drawTerrain, drawUnitBoxes, makeArrivalArrow, makeGhostUnit, makeUnitCounter, makeUnitIcon, tileX, tileY } from '../ui/draw';
-import { frontPages, loadPicture, loadPictures, showPapers, type FrontPage } from '../ui/newspaper';
+import { frontPages, loadPicture, loadPictures, REALLY, showPapers, type FrontPage } from '../ui/newspaper';
 import { CRAB_PRINT, PAPERS } from '../scenario/papers';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
 import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
@@ -3592,7 +3592,7 @@ export class BattleScene extends Phaser.Scene {
         box: `STILL STANDING\nUnion ${percent('union')}  ·  Confederate ${percent('confederate')}  ·  Crab 100%`,
         picture: CRAB_PRINT,
         wikipedia: 'https://en.wikipedia.org/wiki/Crab',
-        next: real ? 'What really happened' : 'Continue',
+        next: real ? REALLY : 'Continue',
       },
     ];
     if (real) {
