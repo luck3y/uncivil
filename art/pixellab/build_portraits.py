@@ -377,4 +377,13 @@ for i, spots in ((0, ((44, 6), (58, 54))), (1, ((10, 50), (6, 21), (48, 26), (48
     for x, y in spots:
         market.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
 twentyseventh.paste(market, (0, CELL))
+# five of Monocacy, after Shipp
+monocacy = lift('27c', ((0, 64),), tuple(range(0, 320, 64)), 320)
+# pale specks along the edges
+for i, spots in ((0, ((10, 33), (50, 47))), (1, ((44, 2), (10, 11), (8, 30), (11, 34), (49, 45))), (3, ((28, 0), (35, 1), (45, 18), (45, 37))), (4, ((43, 9), (17, 37), (49, 51)))):
+    for x, y in spots:
+        monocacy.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
+for i in range(5):
+    man = monocacy.crop((i % 4 * CELL, i // 4 * CELL, (i % 4 + 1) * CELL, (i // 4 + 1) * CELL))
+    twentyseventh.paste(man, ((i + 11) % 4 * CELL, (i + 11) // 4 * CELL))
 save(twentyseventh, 27)

@@ -1,9 +1,10 @@
-Portraits 27: Fort Sanders and New Market
-=========================================
+Portraits 27: Fort Sanders, New Market and Monocacy
+===================================================
 
 Made with PixelLab by Claude for Ken, from the prompts in portraits-27-prompts.md. The looks come from photographs, except Judge's, which is made up: no picture of him was found.
 New Market's prompts are in portraits-27b-prompts.md. All seven follow photographs (Patton a painting). Shipp's is from about 1880, taken back to 24; du Pont's is from about 1861.
-The game's copy, on a transparent background, with room for 5 more.
+Monocacy's prompts are in portraits-27c-prompts.md. All five follow wartime photographs in uniform.
+The game's copy, on a transparent background.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
 
   1,1  Samuel N. Benjamin, Union (id: snbenjamin)
@@ -17,3 +18,8 @@ Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
   1,3  George S. Patton, the general's grandfather, Confederate (id: gspatton)
   2,3  John D. Imboden, Confederate (id: imboden)
   3,3  Scott Shipp, commandant of the VMI cadets, Confederate (id: shipp)
+  4,3  Erastus B. Tyler, Union (id: etyler)
+  1,4  William H. Seward Jr., Union (id: sewardjr)
+  2,4  George E. Davis, 10th Vermont, Union (id: gedavis)
+  3,4  John McCausland, Confederate (id: mccausland)
+  4,4  Clement A. Evans, Confederate (id: clevans)

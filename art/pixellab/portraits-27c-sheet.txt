@@ -1,0 +1,13 @@
+Portraits 27c: Monocacy
+=======================
+
+Made with PixelLab by Claude for Ken, from the prompts in portraits-27c-prompts.md. Four pictures cut up and set side by side.
+build_portraits.py puts them on the game's sheet 27, after Shipp. Each cell is 64x64 pixels.
+
+  1,1  Erastus B. Tyler, Union (id: etyler)
+  2,1  William H. Seward Jr., Union (id: sewardjr)
+  3,1  George E. Davis, 10th Vermont, Union (id: gedavis)
+  4,1  John McCausland, Confederate (id: mccausland)
+  5,1  Clement A. Evans, Confederate (id: clevans)
+
+All five follow wartime photographs in uniform.

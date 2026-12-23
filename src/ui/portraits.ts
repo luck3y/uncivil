@@ -628,14 +628,14 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'whcarney', 'lhdouglass', 'gaillard', 'jhagood',
     ],
   },
-  // with room for 5 more
   {
     key: 'portraits-27',
     url: new URL('../assets/portraits/portraits-27.png', import.meta.url).href,
     who: [
       'snbenjamin', 'fwjudge', 'bghumphreys', 'gbryan',
       'stahel', 'thoburn', 'hadupont', 'wharton',
-      'gspatton', 'imboden', 'shipp',
+      'gspatton', 'imboden', 'shipp', 'etyler',
+      'sewardjr', 'gedavis', 'mccausland', 'clevans',
     ],
   },
   // these two are only in the gallery so far
