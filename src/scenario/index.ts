@@ -51,6 +51,7 @@ import { MALVERN_HILL } from './malvernhill';
 import { APPOMATTOX } from './appomattox';
 import { SAILORS_CREEK } from './sailorscreek';
 import { PETERSBURG } from './petersburg';
+import { THIRD_WINCHESTER } from './thirdwinchester';
 import { RESACA } from './resaca';
 import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
@@ -64,7 +65,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, RESACA, COLD_HARBOR, PETERSBURG, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, JONESBOROUGH, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, RESACA, COLD_HARBOR, PETERSBURG, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, JONESBOROUGH, THIRD_WINCHESTER, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -366,6 +367,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "Atlanta would not be taken by storm in July, nor by shells in August. So Sherman has put his army on the road with fifteen days' rations, and walked it around the city. The railroad to Macon is the last one that Hood has. As of yesterday he does not have that either. Hardee is standing on what is left of it.",
     confederate:
       "For a day Hood believed that Sherman had gone home. Then the telegraph to Macon stopped. Hardee was sent to Jonesborough with two corps to drive the enemy into the river, and the enemy did not go. Last night Hood called one of the corps back. Atlanta is to be given up, and somebody has to hold the door while the army leaves.",
+  },
+  [THIRD_WINCHESTER.id]: {
+    union:
+      "Early came within sight of the Capitol in July, and Grant has had enough of the Shenandoah Valley. He has given it to Phil Sheridan, who is thirty-three, five feet five, and in a hurry, with orders to follow the enemy to the death. For six weeks Sheridan has done nothing that anyone could see. Then a schoolteacher in Winchester, Rebecca Wright, sent him a note, which a man named Thomas Laws carried through the lines: some of Early's men had been called back to Lee.",
+    confederate:
+      "Early has frightened Washington, burned a town in Pennsylvania, and kept a Union army three times the size of his own busy all summer. He has begun to think that its new general is timid. So he has sent half of his men north to break a railroad, on the very day when Grant has come to visit Sheridan, and has said to him two words: go in.",
   },
   [CEDAR_CREEK.id]: {
     union:

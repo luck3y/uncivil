@@ -296,11 +296,11 @@ export const CEDAR_CREEK: Scenario = {
 
   edge: {
     union: {
-      text: "Because Sherman broke Hardee at Jonesborough, Atlanta has fallen, the North has taken heart, and Grant sends Sheridan all that he asks for: Edwards's brigade is in camp with the Sixth Corps.",
+      text: "Because Sheridan won at Winchester, Grant sends him all that he asks for: Edwards's brigade is in camp with the Sixth Corps.",
       unit: { id: 'u_edwards', side: 'union', type: 'infantry', name: "Wheaton's 3rd Brigade (Edwards)", leader: 'Col. Oliver Edwards', x: 10, y: 4, hp: 80, order: { kind: 'defend', x: 11, y: 4, radius: 1, untilTurn: 10 } },
     },
     confederate: {
-      text: "Because Hardee held at Jonesborough and Hood's army got away, the North is losing heart, and Lee dares to send Early some more men: Echols's brigade marches with Wharton.",
+      text: "Because Early held at Winchester, Lee dares to send him some more men: Echols's brigade marches with Wharton.",
       unit: { id: 'c_read', side: 'confederate', type: 'infantry', name: "Echols's Virginians (Read)", leader: 'Capt. Edmund Read', x: 2, y: 12, hp: 80, order: { kind: 'attack', halt: { from: 6 } } },
     },
   },

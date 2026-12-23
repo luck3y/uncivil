@@ -63,6 +63,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `resaca-confederate.jpg` | George N. Barnard, 1864 to 1866 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Georgia,_Resacca,_Battle_ground_of_-_NARA_-_533395.jpg>) |
 | `petersburg-union.jpg` | Unknown photographer, 1864 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Confederate_works_in_front_of_Petersburg,_Va._captured_by_18th_Corps,_June_24,_1864_LCCN2012646290.jpg>) |
 | `petersburg-confederate.jpg` | David Knox, 1864 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:13_inch_mortar_%22Dictator%22_in_front_of_Petersburg,_Va.jpg>) |
+| `thirdwinchester-union.jpg` | Thure de Thulstrup, 1880s | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Sheridan%27s_Final_Charge_at_Winchester.jpg>) |
+| `thirdwinchester-confederate.jpg` | Alfred R. Waud, 1864, printed 1887 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Rickett%27s_advance_against_Rodes%27s_division.jpg>) |
 | `jonesborough-union.jpg` | George N. Barnard, 1864 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Atlanta,_GA,_1864._Destruction_of_Hood%27s_Ordnance_train,_Georgia_Central_Railroad.jpg>) |
 | `jonesborough-confederate.jpg` | Unknown, between 1861 and 1865 (Butler Center for Arkansas Studies) | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Brig._Gen._Daniel_Chevilette_Govan,_C.S.A.jpg>) |
 | `winchester-union.jpg` | Mathew Brady, between 1860 and 1865 (National Archives) | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Gen._Nathaniel_P._Banks_-_NARA_-_526088.jpg>) |

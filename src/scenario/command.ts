@@ -1178,6 +1178,36 @@ export const COMMANDS: Record<string, Command[]> = {
       corps("Lee's Corps", 'Stephen D. Lee', 'c_pettus', [], { at: 'away' }),
     ], { at: 'away' }),
   ],
+  'third-winchester-1864': [
+    army('Army of the Shenandoah', 'Sheridan', '', [
+      corps('VI Corps', 'Wright', 'u_tompkins', [
+        div('1st Division', 'D. Russell', 'u_edwards u_upton'),
+        div('2nd Division', 'Getty', 'u_wheaton u_warner'),
+        div('3rd Division', 'Ricketts', 'u_emerson u_keifer'),
+      ]),
+      corps('XIX Corps', 'Emory', '', [
+        div('1st Division', 'William Dwight', 'u_beal u_mcmillan'),
+        div('2nd Division', 'Cuvier Grover', 'u_sharpe u_birge u_molineux u_shunk'),
+      ]),
+      corps('Army of West Virginia', 'Crook', 'u_dupont', [
+        div('1st Division', 'Joseph Thoburn', 'u_wells u_tharris'),
+        div('2nd Division', 'Isaac Duval', 'u_hayes u_ddjohnson'),
+      ]),
+      corps('Cavalry Corps', 'Torbert', '', [
+        div('1st Division', 'Merritt', 'u_custer u_devin u_lowell'),
+        div('2nd Division', 'William W. Averell', 'u_schoonmaker'),
+        div('3rd Division', 'James H. Wilson', 'u_mcintosh u_chapman'),
+      ]),
+    ], { at: { x: 20, y: 8 } }),
+    army('Army of the Valley', 'Early', '', [
+      div("Ramseur's Division", 'Ramseur', 'c_rdjohnston c_pegram c_godwin c_nelson'),
+      div("Gordon's Division", 'Gordon', 'c_atkinson c_terry c_york c_braxton'),
+      div("Rodes's Division", 'Rodes', 'c_battle c_grimes c_cook'),
+      div("Wharton's Division", 'Gabriel C. Wharton', 'c_patton c_forsberg'),
+      div("Kershaw's Division", 'Kershaw', 'c_conner'),
+      corps('Cavalry', 'Fitz Lee', 'c_wickham c_breathed c_bjohnson c_payne', []),
+    ], { at: { x: 5, y: 9 } }),
+  ],
   'cedar-creek-1864': [
     army('Army of the Shenandoah', 'Wright', '', [
       corps('VI Corps', 'Ricketts', 'u_tompkins', [

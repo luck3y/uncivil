@@ -188,6 +188,9 @@ const LOOKS: Record<string, Look> = {
   hawise: { face: 'gaunt', hair: GREY, style: 'wavy', brow: 'stern' },
   kautz: { face: 'oval', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', brow: 'calm' },
   dearing: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'thick', brow: 'calm' },
+  // Third Winchester
+  darussell: { face: 'gaunt', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', brow: 'stern' },
+  averell: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'thick', brow: 'calm' },
   // Jonesborough
   dgovan: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
   jhlewis: { face: 'round', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
@@ -716,7 +719,7 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
   },
 ];
 /** Portraits made ahead of their battles. The Gallery leaves them out until scenario/people.ts has them; then they can go from here, in any order. */
-const WAITING = new Set(['shelby', 'marmaduke', 'blunt', 'hindman', 'herron', 'ahterry', 'wlamb', 'nmcurtis', 'darussell', 'jennison', 'averell', 'fagan', 'gpennypacker']);
+const WAITING = new Set(['shelby', 'marmaduke', 'blunt', 'hindman', 'herron', 'ahterry', 'wlamb', 'nmcurtis', 'jennison', 'fagan', 'gpennypacker']);
 /** Everyone with a generated portrait or a drawing of their own, except the spare faces for random battles and those in WAITING. The Gallery shows them all. */
 export const portraitIds = (): string[] => [...new Set([...SHEETS.filter((s) => s.key !== 'portraits-random').flatMap((s) => s.who), ...Object.keys(LOOKS)])].filter((id) => !WAITING.has(id));
 
@@ -785,6 +788,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'crater-1864': ['fort', 'charge', 'flag'],
   'mobile-bay-1864': ['ironclad', 'fort', 'gun'],
   'jonesborough-1864': ['train', 'charge', 'officer'],
+  'third-winchester-1864': ['horsemen', 'charge', 'cavalry'],
   'cedar-creek-1864': ['camp', 'cavalry', 'horsemen'],
   'franklin-1864': ['charge', 'infantry', 'gun'],
   'nashville-1864': ['fort', 'horsemen', 'charge'],

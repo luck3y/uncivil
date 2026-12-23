@@ -293,6 +293,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 1272, killed: 222, wounded: 945, missing: 105 }, confederate: { total: 'about 1,400, 900 of them captured' } },
     note: 'The second day only. On the first, August 31, Hardee lost about 2,000 men and the Union 179. From Wikipedia and the American Battlefield Trust.',
   },
+  'third-winchester-1864': {
+    strength: { union: side('about 40,000', 40000), confederate: side('about 15,200', 15200) },
+    losses: { union: { total: '5,018' }, confederate: { total: 'about 4,000' } },
+    note: WIKI,
+  },
   'cedar-creek-1864': {
     strength: { union: side('31,610', 31610), confederate: side('21,102', 21102) },
     losses: { union: { total: 5665, killed: 644, wounded: 3430, missing: 1591 }, confederate: { total: 2910, killed: 320, wounded: 1540, missing: 1050 } },

@@ -1405,6 +1405,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'jonesborough-confederate', caption: 'General Daniel C. Govan, who was captured with most of his brigade. Wartime tintype.' },
     },
   },
+  'third-winchester-1864': {
+    place: 'Winchester, Virginia',
+    wikipedia: wiki('Third_Battle_of_Winchester'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'WINCHESTER TAKEN! EARLY RUNS!',
+        deck: 'Infantry in front, cavalry behind, and a brass band.',
+        text: 'General Sheridan has done in one afternoon what other generals have not managed in three years. General Crook went around by a swamp, led by Colonel Hayes of Ohio, who is running for Congress and has refused to come home to ask for votes. Then the cavalry came down the pike, and General Custer brought his band.\n\nThe town has now changed hands so often that the ladies keep two sets of bunting.',
+      },
+      confederate: {
+        headline: 'THE VALLEY HOLDS!',
+        deck: 'Sheridan spends the morning in a ditch with his wagons.',
+        text: "General Sheridan sent forty thousand men through a ravine that would have suited four. While he was untying the knot, General Early brought up his whole army, put seven guns in haystacks, and waited.\n\nGeneral Rodes went through the gap in the enemy's line like a wagon through a gate. The enemy has a great deal of cavalry, and by evening he had a great deal less of everything else.",
+      },
+    },
+    history: {
+      headline: 'THE WHIRLING OF THE DAY',
+      deck: 'The morning is wasted, noon is nearly lost, and the evening is won.',
+      text: "On September 19, 1864, Sheridan meant to crush one Confederate division east of Winchester before the others came. His army got stuck in a ravine behind its own wagons, and Early had time to collect his. At noon Rodes and Gordon broke into the gap between two Union corps. Rodes was killed, and so was Russell, who closed the gap.\n\nIn the afternoon Crook turned the Confederate left through a swamp, and five brigades of cavalry came down the pike from the north. The last line went to pieces about five. Among the dead was Colonel George S. Patton, whose grandson of the same name commanded another army, eighty years later.",
+      losses: 'Killed, wounded and missing: Union 5,018, Confederate about 4,000.',
+    },
+    pictures: {
+      union: { file: 'thirdwinchester-union', caption: "Sheridan's final charge at Winchester. Painting by Thure de Thulstrup." },
+      confederate: { file: 'thirdwinchester-confederate', caption: "Ricketts's advance against Rodes's division, on the morning of the battle. Drawing by Alfred R. Waud." },
+    },
+  },
   'cedar-creek-1864': {
     place: 'Middletown, Virginia',
     wikipedia: wiki('Battle_of_Cedar_Creek'),

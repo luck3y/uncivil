@@ -145,6 +145,12 @@ export const STORIES: Record<string, Story> = {
   dearing: {
     note: 'He left West Point in 1861 to join the Confederates, and was an artilleryman, then a cavalryman, and called a general at 24, though the Confederate Senate never confirmed it. He was shot in a pistol fight at close range at High Bridge, three days before Lee surrendered. A classmate from the other side came to the hospital and paroled him, and he died there.',
   },
+  darussell: {
+    note: 'A regular officer from New York, and one of the best division commanders in the army, which is why few people have heard of him. At Winchester the center broke, and he led his men into the gap. He was shot in the chest, did not mention it, and was killed by a shell a little later. Sheridan had served under him as a young officer.',
+  },
+  averell: {
+    note: 'He led good cavalry raids, but slowly enough to be sent home twice, once by Hooker and once by Sheridan. Then he became rich. He invented a better way to lay asphalt pavement, made steel and insulated cable, and had his revenge on the generals by building roads that they could have used.',
+  },
   dgovan: {
     note: "He dug for gold in California in 1849, and was a deputy sheriff in Sacramento before he grew cotton in Arkansas. He led his brigade under Cleburne to the end. At Jonesborough he was captured with most of it, and was exchanged within weeks for George Stoneman, a Union general who had been captured in a raid that was meant to free prisoners. He had fourteen children.",
   },

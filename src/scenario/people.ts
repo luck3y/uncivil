@@ -115,6 +115,9 @@ const LIVES: Record<string, [page: string, years: string]> = {
   hawise: ['Henry_A._Wise', '1806–1876'],
   kautz: ['August_Kautz', '1828–1895'],
   dearing: ['James_Dearing', '1840–1865'],
+  // Third Winchester
+  darussell: ['David_Allen_Russell', '1820–1864'],
+  averell: ['William_W._Averell', '1832–1900'],
   // Jonesborough
   baird: ['Absalom_Baird', '1824–1905'],
   dgovan: ['Daniel_Govan', '1829–1911'],
