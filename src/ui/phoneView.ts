@@ -42,6 +42,11 @@ export interface PhoneHost {
   detailsHeight(): number;
   /** The tile the details are about, so that the card keeps clear of it. */
   focus(): { x: number; y: number } | null;
+  /**
+   * What must not be lost from sight, the most important first, such as the unit a lesson is about or the one with
+   * orders to get (with `one`, any one of them will do); and what should at least be pointed to when a card hides it, such as units still waiting for orders.
+   */
+  watch(): { keep: { x: number; y: number }[]; point: { x: number; y: number }[]; one?: boolean };
   /** The part of the panel to keep in view: a lesson's instructions, a warning, a historical note. */
   note(): Box | null;
   /** The words in the bar. */
@@ -89,6 +94,8 @@ export class PhoneView {
   private cy = 0;
   private zoom = 1;
   private goal: { x: number; y: number } | null = null;
+  /** What the map is moving to show, and for how many more frames that may still change where it goes. What a lesson points at comes before the player's own view. */
+  private seek: { box: Box; frames: number; lesson: boolean } | null = null;
   private saved: { x: number; y: number } | null = null;
   private wasMine = false;
   private overlaid = false;
@@ -107,6 +114,13 @@ export class PhoneView {
   private menu: Phaser.GameObjects.Container | null = null;
   private held: { id: number; x: number; y: number; cx: number; cy: number; moved: boolean } | null = null;
   private spread = 0;
+  /** The note is in the right corner, unless the player has moved it to the left. */
+  private noteLeft = false;
+  private carry: { id: number; x: number; from: number } | null = null;
+  /** Arrows to things that can't be seen. A tap on one goes there. */
+  private arrows: { x: number; y: number; tile: { x: number; y: number } }[] = [];
+  /** What was kept in sight last, and from which cards. */
+  private kept = '';
   /** Darkens the screen on both sides of the orders and other things made for the desktop's shape. */
   private wings!: Phaser.GameObjects.Graphics;
   private endOn: boolean | null = null;
@@ -187,7 +201,9 @@ export class PhoneView {
     this.bar.destroy();
     this.frames.destroy();
     this.wings.destroy();
-    this.held = null;
+    this.held = this.carry = this.seek = this.goal = null;
+    this.arrows = [];
+    this.kept = '';
   }
 
   /** The zoom at which the map is as wide as the screen. */
@@ -303,20 +319,26 @@ export class PhoneView {
 
     // the player's own view comes back after the enemy's turn
     const mine = host.myTurn();
+    if (this.wasMine !== mine && !this.seek?.lesson) this.seek = null;
     if (this.wasMine && !mine) this.saved = { x: this.cx, y: this.cy };
-    else if (!this.wasMine && mine) {
+    else if (!this.wasMine && mine && !this.seek) {
       if (this.saved) this.goal = this.saved;
       else this.revealTiles(host.army());
     }
     this.wasMine = mine;
 
     // the map
+    if (this.seek) {
+      this.goal = this.aimAt(this.seek.box); // again each time, as the cards come and go
+      if (--this.seek.frames <= 0) this.seek = null;
+    }
     if (this.goal) {
       this.cx += (this.goal.x - this.cx) * 0.2;
       this.cy += (this.goal.y - this.cy) * 0.2;
       if (Math.abs(this.goal.x - this.cx) + Math.abs(this.goal.y - this.cy) < 1) this.goal = null;
     }
-    this.place(main, talk ? this.talkHeight(talk.box) : 0);
+    // it can be drawn up from under the cards, or what is in its last rows could not be reached
+    this.place(main, talk ? this.talkHeight(talk.box) : Math.max(...Object.values(this.cards).map((c) => (this.isTall(c) ? 0 : c.up * this.cardHeight(c)))));
 
     // the dialog box, along the bottom
     this.talk.setVisible(!!talk);
@@ -341,6 +363,7 @@ export class PhoneView {
     this.glow.setVisible(host.pressEnd()).setAlpha(0.6 + 0.4 * Math.sin(scene.time.now / 200));
 
     this.slideCards(!!talk);
+    this.keepInSight(mine && !talk && !overlaid && !this.menu);
   };
 
   private slideCards(talking: boolean) {
@@ -354,7 +377,9 @@ export class PhoneView {
     if (n) {
       note.from = n;
       note.zoom = Math.min(Z, (H - BAR - 2 * GAP) / n.h);
-      note.x = W - n.w * note.zoom - GAP;
+      const x = this.noteLeft ? GAP : W - n.w * note.zoom - GAP;
+      if (!note.up) note.x = x;
+      else if (!this.carry) note.x += (x - note.x) * 0.35;
       note.foot = H - GAP;
     }
 
@@ -364,7 +389,9 @@ export class PhoneView {
     goals.zoom = log.zoom = Z;
     log.from = { x: PANEL_X + 8, y: MAP_Y + 485, w: PANEL_W - 16, h: 96 };
     goals.from = { x: PANEL_X + 8, y: MAP_Y + 10, w: PANEL_W - 16, h: 201 };
-    goals.x = log.x = GAP;
+    // the other cards take the side the note leaves free
+    const beside = (w: number) => (this.noteLeft ? W - w - GAP : GAP);
+    goals.x = log.x = n ? beside(goals.from.w * Z) : GAP;
     log.foot = H - GAP;
     goals.foot = n ? H - GAP : log.foot - log.from.h * Z - GAP;
 
@@ -378,7 +405,7 @@ export class PhoneView {
       // on the left, unless that would hide what it is about; the note has the right
       const at = host.focus();
       const sx = at ? this.toScreen(MAP_X + (at.x + 0.5) * TILE, 0).x : W;
-      details.x = sx < w + 90 && !n ? W - w - GAP : GAP;
+      details.x = n ? beside(w) : sx < w + 90 ? W - w - GAP : GAP;
       details.foot = H - GAP;
     }
 
@@ -404,8 +431,9 @@ export class PhoneView {
   // The map
   // ---------------------------------------------------------------------------
 
-  /** Keep the map on the screen, and point its camera. `covered` is how much of the foot of the screen the dialog takes. */
+  /** Keep the map on the screen, and point its camera. `covered` is how much of the foot of the screen the dialog or the cards take. */
   private place(main: Phaser.Cameras.Scene2D.Camera, covered: number) {
+    const was = { x: this.cx, y: this.cy };
     const { size } = this.host;
     const z = (this.zoom = Phaser.Math.Clamp(this.zoom, this.leastZoom(), MAX_ZOOM));
     const left = MAP_X - 8;
@@ -419,6 +447,8 @@ export class PhoneView {
     const hh = h / 2 / z;
     this.cx = right - left <= 2 * hw + 1 ? (left + right) / 2 : Phaser.Math.Clamp(this.cx, left + hw, right - hw);
     this.cy = bottom - top + covered / z <= 2 * hh ? (top + bottom) / 2 : Phaser.Math.Clamp(this.cy, top + hh, bottom - hh + covered / z);
+    // at the map's edge there is no going further
+    if (this.goal && !this.seek && Math.abs(was.x - this.cx) + Math.abs(was.y - this.cy) > 0.5) this.goal = null;
     main.setViewport((this.W - w) / 2, BAR, w, h).setZoom(z);
     main.centerOn(this.cx, this.cy);
   }
@@ -438,11 +468,29 @@ export class PhoneView {
     return t.x < 0 || t.y < 0 || t.x >= width || t.y >= height ? null : t;
   }
 
-  /** Move the map, no more than it takes, until a part of it is in view and clear of the dialog. */
-  reveal(b: Box) {
+  /** Move the map, no more than it takes, until a part of it is in view and clear of the dialog and the cards. */
+  reveal(b: Box, lesson = false) {
     if (!this.on) return;
+    this.goal = this.aimAt(b);
+    this.seek = { box: b, frames: 30, lesson };
+  }
+
+  /** How much of the foot of the screen a card takes when it is up. */
+  private cardHeight = (c: { from: Box; zoom: number; foot: number }) => H - c.foot + c.from.h * c.zoom + 10;
+
+  /** Whether a card is so tall that there is no room above it, only beside it. */
+  private isTall = (c: Card) => H - this.cardHeight(c) < BAR + 0.3 * (H - BAR);
+
+  private aimAt(b: Box) {
     const talk = this.host.dialog();
-    const foot = H - (talk ? this.talkHeight(talk.box) : 0);
+    const cards = talk ? [] : Object.values(this.cards).filter((c) => c.want);
+    const foot = H - (talk ? this.talkHeight(talk.box) : Math.max(0, ...cards.filter((c) => !this.isTall(c)).map((c) => this.cardHeight(c))));
+    let [left, right] = [0, this.W];
+    for (const c of cards.filter(this.isTall)) {
+      const w = c.from.w * c.zoom;
+      if (c.x + w / 2 < this.W / 2) left = Math.max(left, c.x + w + 10);
+      else right = Math.min(right, c.x - 10);
+    }
     const z = this.zoom;
     // from where it is going already
     const from = this.goal ?? { x: this.cx, y: this.cy };
@@ -451,15 +499,16 @@ export class PhoneView {
       if (hi - lo >= 2 * half) return (lo + hi) / 2;
       return Phaser.Math.Clamp(at, hi - half, lo + half);
     };
-    const x = shift(b.x, b.x + b.w, from.x, this.W);
+    const over = (this.W - left - right) / 2 / z;
+    const x = shift(b.x, b.x + b.w, from.x - over, right - left) + over;
     // the middle of what is not covered lies above the middle of the camera
     const up = (H - foot) / 2 / z;
     const y = shift(b.y, b.y + b.h, from.y - up, foot - BAR) + up;
-    this.goal = { x, y };
+    return { x, y };
   }
 
   /** Bring tiles into view, with a little of what is around them. */
-  revealTiles(tiles: { x: number; y: number }[], margin = 1) {
+  revealTiles(tiles: { x: number; y: number }[], margin = 1, lesson = false) {
     if (!this.on || !tiles.length) return;
     const xs = tiles.map((t) => t.x);
     const ys = tiles.map((t) => t.y);
@@ -467,7 +516,55 @@ export class PhoneView {
     const { width, height } = this.host.size;
     const clamp = (v: number, max: number) => Phaser.Math.Clamp(v, 0, max);
     const [l, r, t, b] = [clamp(x0, width), clamp(x1, width), clamp(y0, height), clamp(y1, height)];
-    this.reveal({ x: MAP_X + l * TILE, y: MAP_Y + t * TILE, w: (r - l) * TILE, h: (b - t) * TILE });
+    this.reveal({ x: MAP_X + l * TILE, y: MAP_Y + t * TILE, w: (r - l) * TILE, h: (b - t) * TILE }, lesson);
+  }
+
+  /** Whether a tile is under a card that is up or on its way, or off the screen. */
+  private hiding(t: { x: number; y: number }): 'card' | 'edge' | null {
+    const p = this.toScreen(MAP_X + (t.x + 0.5) * TILE, MAP_Y + (t.y + 0.5) * TILE);
+    const m = 0.3 * TILE * this.zoom;
+    if (p.x < m || p.x > this.W - m || p.y < BAR + m || p.y > H - m) return 'edge';
+    const under = Object.values(this.cards).some((c) => c.want && p.x > c.x - 8 - m && p.x < c.x + c.from.w * c.zoom + 8 + m && p.y > H - this.cardHeight(c) - m && p.y < c.foot + 8 + m);
+    return under ? 'card' : null;
+  }
+
+  /**
+   * When a card comes up over something that matters, or something new matters, move the map until it can be seen.
+   * After that the player may drag the map as they like: an arrow points to what they can no longer see.
+   */
+  private keepInSight(watching: boolean) {
+    this.arrows = [];
+    if (!watching) return;
+    const { keep, point, one } = this.host.watch();
+    const cards = Object.entries(this.cards).filter(([, c]) => c.want).map(([k, c]) => `${k}${Math.round(this.cardHeight(c))}${c.x + (c.from.w * c.zoom) / 2 < this.W / 2 ? 'l' : 'r'}`);
+    const now = [...keep.map((t) => `${t.x},${t.y}`), ...cards].join(' ');
+    if (this.seek || this.goal || this.held?.moved || this.carry) return;
+    if (now !== this.kept) {
+      this.kept = now;
+      const lost = keep.find((t) => this.hiding(t));
+      if (lost && !(one && keep.some((t) => !this.hiding(t)))) {
+        // all of it if there is room, or the first that is hidden
+        const [w, h] = [keep.map((t) => t.x), keep.map((t) => t.y)].map((v) => Math.max(...v) - Math.min(...v) + 1);
+        const fits = w * TILE * this.zoom < 0.55 * this.W && h * TILE * this.zoom < 0.4 * (H - BAR);
+        return this.revealTiles(fits ? keep : [lost], fits ? 0 : 1);
+      }
+    }
+    const g = this.frames;
+    const bob = 5 * Math.sin(this.scene.time.now / 180);
+    for (const t of [...keep.filter((k) => this.hiding(k)), ...point.filter((k) => this.hiding(k) === 'card')]) {
+      const p = this.toScreen(MAP_X + (t.x + 0.5) * TILE, MAP_Y + (t.y + 0.5) * TILE);
+      const x = Phaser.Math.Clamp(p.x, 40, this.W - 40);
+      let y = Phaser.Math.Clamp(p.y, BAR + 40, H - 40);
+      for (const c of Object.values(this.cards)) if (c.want && !this.isTall(c) && x > c.x - 30 && x < c.x + c.from.w * c.zoom + 30) y = Math.min(y, H - this.cardHeight(c) - 34);
+      if (this.arrows.some((a) => Math.hypot(a.x - x, a.y - y) < 50)) continue; // one arrow will do for neighbours
+      this.arrows.push({ x, y, tile: t });
+      const turn = Math.atan2(p.y - y, p.x - x);
+      const at = (r: number, a: number) => ({ x: x + Math.cos(turn) * bob + Math.cos(turn + a) * r, y: CHROME_Y + y + Math.sin(turn) * bob + Math.sin(turn + a) * r });
+      for (const [r, color] of [[34, 0x2b2419], [24, 0xffd84a]]) {
+        const [a, b, c] = [at(r, 0), at(r, 2.3), at(r, -2.3)];
+        g.fillStyle(color, 1).fillTriangle(a.x, a.y, b.x, b.y, c.x, c.y);
+      }
+    }
   }
 
   /** The middle of what is in view, for messages that belong to no place on the map. */
@@ -490,9 +587,16 @@ export class PhoneView {
     const others = this.scene.input.manager.pointers.filter((f) => f !== p && f.isDown);
     this.held = null;
     this.spread = 0;
+    const note = this.cards.note;
+    if (!this.overlaid && !this.menu && !others.length && note.want && p.x > note.x && p.x < note.x + note.from.w * note.zoom && p.y > note.foot - note.from.h * note.zoom && p.y < note.foot) {
+      this.carry = { id: p.id, x: p.x, from: note.x }; // it can be moved to the other corner
+      return;
+    }
     if (this.overlaid || this.menu || over.length) return;
     if (this.host.dialog()) return this.host.hurry();
     if (others.length) return; // the start of a pinch
+    const arrow = this.arrows.find((a) => Math.hypot(a.x - p.x, a.y - p.y) < 40);
+    if (arrow) return this.revealTiles([arrow.tile], 1);
     this.held = { id: p.id, x: p.x, y: p.y, cx: this.cx, cy: this.cy, moved: false };
   }
 
@@ -507,16 +611,28 @@ export class PhoneView {
       this.spread = now;
       return;
     }
+    if (this.carry?.id === p.id && p.isDown) {
+      const { note } = this.cards;
+      note.x = Phaser.Math.Clamp(this.carry.from + p.x - this.carry.x, 14, this.W - 14 - note.from.w * note.zoom);
+      return;
+    }
     const h = this.held;
     if (!h || h.id !== p.id || !p.isDown) return;
     if (!h.moved && Math.hypot(p.x - h.x, p.y - h.y) < 18) return;
     if (!h.moved) Object.assign(h, { moved: true, x: p.x, y: p.y, cx: this.cx, cy: this.cy }); // so that it doesn't jump
-    this.goal = null;
+    this.goal = this.seek = null;
     this.cx = h.cx - (p.x - h.x) / this.zoom;
     this.cy = h.cy - (p.y - h.y) / this.zoom;
   }
 
   lift(p: Phaser.Input.Pointer) {
+    if (this.carry?.id === p.id) {
+      // a third of the way over is far enough
+      const by = p.x - this.carry.x;
+      if (Math.abs(by) > this.W * 0.15) this.noteLeft = by < 0;
+      this.carry = null;
+      return;
+    }
     const h = this.held;
     this.held = null;
     this.spread = 0;
@@ -529,7 +645,7 @@ export class PhoneView {
   zoomAt(x: number, y: number, by: number) {
     const spot = this.toWorld(x, y);
     this.zoom = Phaser.Math.Clamp(this.zoom * by, this.leastZoom(), MAX_ZOOM);
-    this.goal = null;
+    this.goal = this.seek = null;
     const now = this.toWorld(x, y);
     this.cx += spot.x - now.x;
     this.cy += spot.y - now.y;

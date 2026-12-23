@@ -343,6 +343,8 @@ export class BattleScene extends Phaser.Scene {
     this.testing = false;
     this.dialogBox = null;
     this.lessonSpot = '';
+    this.lessonPoint = null;
+    this.warned = [];
     this.dialogMarks = new Set();
     this.dialogHidden = new Set();
   }
@@ -751,12 +753,17 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private lessonSpot = '';
+  /** The tile outlined in gold now. */
+  private lessonPoint: Point | null = null;
+  /** The units the warning at the end of the turn is about. */
+  private warned: Unit[] = [];
 
   /** Gold outlines around what to click next. */
   private drawLesson() {
     const g = this.lessonG;
     if (!g) return;
     g.clear();
+    this.lessonPoint = null;
     if (!this.lesson || this.dialogResolve || !['idle', 'selected', 'targeting'].includes(this.mode)) return;
     const outline = (x: number, y: number, w: number, h: number) => {
       g.lineStyle(7, 0x2b2419, 0.9).strokeRoundedRect(x - 1, y - 1, w + 2, h + 2, 7);
@@ -766,8 +773,9 @@ export class BattleScene extends Phaser.Scene {
     /** Outline a tile, and the first time, bring it into view on a phone. */
     const point = (p: Point) => {
       outline(tileX(p.x), tileY(p.y), TILE, TILE);
+      this.lessonPoint = { x: p.x, y: p.y };
       const spot = `${this.step} ${this.mode} ${p.x},${p.y}`;
-      if (spot !== this.lessonSpot) this.phone?.revealTiles([p], 2);
+      if (spot !== this.lessonSpot) this.phone?.revealTiles([p], 2, true);
       this.lessonSpot = spot;
     };
     if (look) return point(look);
@@ -822,6 +830,7 @@ export class BattleScene extends Phaser.Scene {
 
   private openEndWarning(ready: Unit[]) {
     this.mode = 'endWarning';
+    this.warned = ready;
     this.refreshPanel();
 
     const g = this.add.graphics().setDepth(30);
@@ -1298,6 +1307,15 @@ export class BattleScene extends Phaser.Scene {
         return this.infoText.y + this.infoText.height + 8 - (MAP_Y + 215);
       },
       focus: () => this.dest ?? this.selected ?? this.hover,
+      watch: () => {
+        if (this.mode === 'endWarning') return { keep: this.warned, point: [], one: true };
+        if (this.lesson) return { keep: this.lessonPoint ? [this.lessonPoint] : [], point: [] };
+        const u = this.selected;
+        const about = [this.aim ?? this.dest, u].filter((p) => !!p);
+        const targets = this.mode === 'targeting' ? this.working?.tiles ?? this.targets : [];
+        const waiting = ['idle', 'selected'].includes(this.mode) ? this.state.units.filter((v) => v.side === this.state.active && !v.acted && !v.march) : [];
+        return { keep: this.mode === 'menu' ? [] : [...about, ...targets], point: [...waiting, ...(this.mode === 'selected' && u ? targetsFrom(this.state, u, u) : [])] };
+      },
       note: () => {
         if (this.mode === 'endWarning') return { x: PANEL_X, y: GAME_H - 232, w: PANEL_W, h: 224 };
         if (this.historyNote?.visible) return { x: PANEL_X + 6, y: MAP_Y + 420, w: PANEL_W - 12, h: GAME_H - 76 - (MAP_Y + 420) };
