@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { difficultyName } from '../engine/difficulty';
-import { ADVANCED_RULES, strength, VIEW_RULES } from '../engine/rules';
+import { ADVANCED_RULES, LOOSE_RULES, strength, VIEW_RULES } from '../engine/rules';
 import type { GameState, Side } from '../engine/types';
 import { endOf, type Replay } from '../replay';
 import { dropReplay, keepReplay, KEPT, readReplay, replayFile, replays } from '../replays';
@@ -245,7 +245,7 @@ export class ReplaysScene extends Phaser.Scene {
       text(`${left('union')}\n${left('confederate')}`, plain);
     }
     text(`${played(r)}.${r.campaign ? `\nCampaign: ${r.campaign}` : ''}`, plain);
-    const rules: string[] = ADVANCED_RULES.filter((a) => r.advanced.includes(a.id) && !VIEW_RULES.includes(a.id)).map((a) => a.name);
+    const rules: string[] = ADVANCED_RULES.filter((a) => r.advanced.includes(a.id) && !VIEW_RULES.includes(a.id) && !LOOSE_RULES.includes(a.id)).map((a) => a.name);
     if (r.annihilation) rules.unshift('Annihilation');
     if (r.crab) rules.push('A giant crab');
     if (rules.length) text(`With: ${rules.join(', ')}`, small, FAINT);

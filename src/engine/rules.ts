@@ -245,6 +245,12 @@ export const ADVANCED_RULES = [
     campaign: true,
     help: "The campaign map shows every battle of the war from the start, with the ones still to come in gray. Off, it shows only the battles already fought and those you can fight next. It can be changed at any time, even during a campaign.",
   },
+  {
+    id: 'unlocked',
+    name: 'Unlock all campaigns',
+    campaign: true,
+    help: "Every campaign can be begun at once, without finishing the army's earlier ones first. Off, an army's next campaign opens when the one before it is finished. A campaign already begun stays open either way. It can be changed at any time.",
+  },
 ] as const;
 
 export type AdvancedRule = (typeof ADVANCED_RULES)[number]['id'];
@@ -288,7 +294,7 @@ export const hasRule = (state: GameState, rule: AdvancedRule): boolean => (!stat
 export const VIEW_RULES: readonly AdvancedRule[] = ['evalbar'];
 
 /** Settings among the rules that may change at any time: always read from the options, never kept by a campaign. */
-export const LOOSE_RULES: readonly AdvancedRule[] = ['allbattles'];
+export const LOOSE_RULES: readonly AdvancedRule[] = ['allbattles', 'unlocked'];
 
 /** Rules for campaigns only. A single battle ignores them. */
 export const CAMPAIGN_RULES: readonly AdvancedRule[] = ADVANCED_RULES.filter((r) => 'campaign' in r).map((r) => r.id);

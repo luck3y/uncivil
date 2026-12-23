@@ -83,7 +83,7 @@ than usual (`HANDICAP`), with a further adjustment when One reprisal a turn is o
 Optional, and off by default except where noted. In the Options window, click **Choose** beside **Advanced rules** to
 tick the ones you want before you start a battle or a campaign. A battle keeps the rules it
 started with, so the list is locked during one. A campaign keeps the rules it was begun with
-until you start over, so the list is locked on the Campaign screen while one is under way, all but **Show all campaign battles**, which only changes what the map shows, and **Contested ground** and **One reprisal a turn**, which can be changed between battles and count from the next one (`OPEN_RULES` in `src/engine/rules.ts`). When a rule becomes standard, whoever has a campaign under way that began before is offered it once, in a **New Changes** box on the main menu, unless they had turned it off themselves (`RULE_NEWS` in `src/engine/rules.ts`, `src/ui/ruleNews.ts`). The box also tells anyone who has played before about other changes, once, such as the computer now playing on Easy (`GAME_NEWS`, beside it).
+until you start over, so the list is locked on the Campaign screen while one is under way, all but **Show all campaign battles** and **Unlock all campaigns**, which change nothing in the campaign itself, and **Contested ground** and **One reprisal a turn**, which can be changed between battles and count from the next one (`OPEN_RULES` in `src/engine/rules.ts`). When a rule becomes standard, whoever has a campaign under way that began before is offered it once, in a **New Changes** box on the main menu, unless they had turned it off themselves (`RULE_NEWS` in `src/engine/rules.ts`, `src/ui/ruleNews.ts`). The box also tells anyone who has played before about other changes, once, such as the computer now playing on Easy (`GAME_NEWS`, beside it).
 The list also holds **Annihilation** (see Annihilation above).
 
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away. You can't slip through a gap in the enemy line.
@@ -100,6 +100,7 @@ Under **Campaign only** are rules that carry things from one battle of a campaig
 - **Losses carry over** (off by default): half of what an army lost in its last battle in the same theater is still missing at its next one there, so its units on the field at the start begin weaker, down to 60% at worst. Reinforcements and a win's extra brigade arrive fresh. An army breaks when it falls below its mark of what it brought, so a worn army is weaker but not closer to breaking. The Campaign screen says how worn each army is. `readiness` and `wornScenario` in `src/campaign.ts` (`WEAR` and `MIN_READY`).
 - **Generals' careers** (off by default): after each battle, every commander who leads in more than one battle is judged: a point up if their side won and down if it lost, and another up if the units they led took more off the enemy than they lost, down if not. Standing runs from -4 to 4. At 3 or more a general is promoted, and the units they lead deal 10% more damage while they are on the field; at -3 or less they are relieved, and lose any famous bonus. The Campaign screen gives the dispatches and who is promoted or relieved in the next battle, and the side panel shows it under the commander's name. `updateCareers` in `src/campaign.ts` (`PROMOTED_AT`, `MERIT_MAX`) and `careerFactor` in `src/engine/bonus.ts`.
 - **Show all campaign battles** (off by default): the campaign map shows every battle from the start, the ones still to come in gray. Off, it shows only the battles already fought and those that can be fought next. Unlike the other rules it can be changed at any time, even during a campaign (`LOOSE_RULES` in `src/engine/rules.ts`).
+- **Unlock all campaigns** (off by default): every campaign can be begun at once, without finishing the army's earlier ones first. A campaign begun this way stays open when the option is turned off again. It too can be changed at any time.
 
 To add a rule, give it an id, a name and a description in `ADVANCED_RULES` in
 `src/engine/rules.ts`, then check `hasRule(state, id)` where it changes the game. It appears
@@ -156,7 +157,7 @@ Music starts at 50%, sounds and speech at 100%, the loudest. The **Music** and *
 covers effects and speech.
 
 Your browser remembers the sound settings: volumes, **Sounds** and **Music** on or off, and the
-dialog voice. It also remembers **Show all campaign battles**. Every other option goes back to its default each time the game loads. Campaign
+dialog voice. It also remembers **Show all campaign battles** and **Unlock all campaigns**. Every other option goes back to its default each time the game loads. Campaign
 progress is kept.
 
 **Difficulty** sets how hard the computer plays: **Easy** (default while the game is still being balanced), **Normal** or **Hard**. On Hard its

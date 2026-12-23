@@ -7,7 +7,7 @@ import type { Career, GameState, Scenario, Side, Unit, UnitSpec, WinReason } fro
 import { lineageOf, MAX_STARS, STAR_DAMAGE } from './engine/veterans';
 import { BATTLES } from './scenario/index';
 import { battlesIn, planOf, PLANS, WAR, whenFought } from './scenario/campaigns';
-import { getHistorical } from './ui/settings';
+import { getAdvanced, getHistorical } from './ui/settings';
 
 /** How a battle ended. Campaigns saved by older versions only know the winner. */
 export interface BattleRecord {
@@ -143,10 +143,10 @@ export function chooseCampaign(plan: string) {
   save();
 }
 
-/** The campaign that must be finished before this one opens, or null when it is open. One begun stays open. */
+/** The campaign that must be finished before this one opens, or null when it is open. One begun stays open, and Unlock all campaigns opens them all. */
 export function lockedBy(plan: string): string | null {
   const { after } = planOf(plan);
-  return after && !all[plan] && !done.includes(after) ? after : null;
+  return after && !all[plan] && !done.includes(after) && !getAdvanced().includes('unlocked') ? after : null;
 }
 
 /** The side whose campaigns a campaign belongs with. The whole war goes with the side led in it. */
