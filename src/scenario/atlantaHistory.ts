@@ -101,6 +101,9 @@ export const ATLANTA_HISTORY: ScenarioHistory = {
       { turn: 1, x: 12, y: 9, note: "Fuller's division, on the right of Sweeny." },
       { turn: 4, x: 12, y: 9, note: 'Fuller plants the flag himself to show where the line will stand.' },
     ] },
+    u_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 12, y: 7, note: "Behind the Union line, until the enemy comes from behind it too." },
+    ] },
     u_laird: { uncertain: true, track: [
       { turn: 1, x: 13, y: 7, note: 'Two batteries on a low rise, with a perfect view of the field.' },
     ] },
@@ -235,6 +238,9 @@ export const ATLANTA_HISTORY: ScenarioHistory = {
       { turn: 8, x: 6, y: 8, note: 'Attacks, hours after Cleburne has done the same from the other side.' },
       { turn: 9, x: 7, y: 8, note: 'Stopped just short of the top.' },
       { turn: 11, x: 5, y: 8, note: 'Falls back.' },
+    ] },
+    c_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 3, y: 9, note: "At the edge of the city. Its hospitals are close by." },
     ] },
     c_beckham: { uncertain: true, track: [
       { turn: 1, x: 3, y: 6, note: "Fires from the city's forts." },

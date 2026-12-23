@@ -1,8 +1,8 @@
 # PixelLab prompts: ambulances
 
 Figures for the ambulances of both sides, made like the other soldier sheets so `build_soldiers.py` can cut them
-(see [new-units-prompts.md](new-units-prompts.md)), and portraits for the two surgeons. Until they are made, the
-game shows a wagon with a yellow hospital flag.
+(see [new-units-prompts.md](new-units-prompts.md)), and portraits for the two surgeons. Done: the sheets are
+made, put together from pieces by `build_ambulances.py`.
 
 - Canvas 256x256, transparent background, an 8x8 grid of 32x32 cells.
 - Style reference: the infantry sheet of the same side (`union-infantry-sheet.png` or

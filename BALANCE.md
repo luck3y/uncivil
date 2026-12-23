@@ -115,6 +115,8 @@ them, run every battle again.
 - **Ranged units hit harder than they look.** Sharpshooters and horse artillery don't take return fire
   the way infantry do, so the AI trades well with them. Give them modest `hp` (about 60) to start
   with.
+- **No ambulances at Cold Harbor.** They took the Union from 70% to 19%, and under most of the advanced rules to about
+  10%. They were left out, which is how it was: the wounded lay between the lines for days.
 - **Respect history first.** Add a unit only where it really was. Barksdale's sharpshooters at
   Fredericksburg were left out because their sniping came the day before the battle on the map.
 - **The numbers are a smoke test.** The AI is simple, and its results react strongly to small changes

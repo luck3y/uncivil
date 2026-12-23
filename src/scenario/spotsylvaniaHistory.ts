@@ -66,6 +66,9 @@ export const SPOTSYLVANIA_HISTORY: ScenarioHistory = {
       { turn: 10, x: 7, y: 2, note: 'Shoots through the gaps between the logs.' },
       { turn: 14, x: 5, y: 3, note: 'Relieved.' },
     ] },
+    u_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 4, y: 2, note: "Behind the lines, on the way to Fredericksburg. After two battles in a week the whole town is a hospital." },
+    ] },
     u_cowan: { track: [
       { turn: 1, x: 5, y: 3, note: 'In the second line.' },
       { turn: 10, x: 6, y: 2, note: 'Fires over the infantry.' },
@@ -244,6 +247,9 @@ export const SPOTSYLVANIA_HISTORY: ScenarioHistory = {
       { turn: 9, x: 13, y: 7, note: 'In the trench again.' },
       { turn: 12, x: 14, y: 7, note: "Out of the trench, and into Burnside's flank." },
       { turn: 14, x: 14, y: 7, note: 'In the trench.' },
+    ] },
+    c_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 10, note: "Between the trenches and the court house." },
     ] },
     c_scales: { track: [
       { turn: 2, x: 14, y: 9, note: 'In the trench.' },

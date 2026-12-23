@@ -1,0 +1,14 @@
+Confederate ambulances
+======================
+
+Made with PixelLab, from ambulance-prompts.md: the wagon and the men in pieces (confederate-ambulance-wagons.png,
+confederate-ambulance-men.png), put together by build_ambulances.py. Men with red hat badges, facing right.
+
+Each line starts with column,row, counted from 1 at the top left. Each cell is 32x32 pixels.
+
+Rows 1-3: the ambulance wagon               not used
+Row 4: the wagon with its yellow flag       1,4  2,4  5,4  used in the game; 1,4 is the first pose
+Row 5: two bearers with a stretcher         1,5  5,5  used
+Row 6: rolled stretcher; canteen            not used: alone, they look like soldiers
+Row 7: a surgeon with a bandage             not used
+Row 8: helping a wounded man to walk        1,8  2,8  used

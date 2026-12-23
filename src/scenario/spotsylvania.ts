@@ -104,6 +104,9 @@ export const SPOTSYLVANIA: Scenario = {
     { id: 'c_lane', side: 'confederate', type: 'infantry', name: "Wilcox's Division (Lane)", leader: 'Brig. Gen. James Lane', x: 13, y: 7, order: { kind: 'defend', x: 13, y: 7, radius: 1 } },
     { id: 'c_scales', side: 'confederate', type: 'infantry', name: "Wilcox's Division (Scales)", leader: 'Brig. Gen. Alfred Scales', x: 14, y: 9, order: { kind: 'defend', x: 14, y: 9, radius: 1 } },
     { id: 'c_flee', side: 'confederate', type: 'cavalry', name: "F. Lee's Cavalry", leader: 'Maj. Gen. Fitzhugh Lee', x: 16, y: 8, order: { kind: 'defend', x: 16, y: 10, radius: 2 } },
+    // ---- the wounded ----
+    { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ambulance Corps', leader: 'Surg. Thomas McParlin', x: 4, y: 2, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Infirmary Corps', leader: 'Surg. LaFayette Guild', x: 11, y: 10, order: { kind: 'hold', radius: 2 } },
   ],
 
   reinforcements: [

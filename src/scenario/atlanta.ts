@@ -101,6 +101,9 @@ export const ATLANTA: Scenario = {
     { id: 'c_cumming', side: 'confederate', type: 'infantry', name: "Cumming's Georgians", leader: 'Brig. Gen. Alfred Cumming', x: 4, y: 9, hp: 81, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
     { id: 'c_beckham', side: 'confederate', type: 'artillery', name: "Cheatham's Guns", leader: 'Col. Robert Beckham', x: 3, y: 6, hp: 81, order: { kind: 'defend', x: 4, y: 6, radius: 1 } },
     { id: 'c_militia', side: 'confederate', type: 'infantry', name: 'Georgia Militia (Smith)', leader: 'Maj. Gen. Gustavus Smith', x: 3, y: 10, hp: 49, order: { kind: 'defend', x: 5, y: 9, radius: 2 } },
+    // ---- the wounded ----
+    { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ambulance Corps', leader: 'Surg. John Moore', x: 12, y: 7, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Infirmary Corps', leader: 'Surg. Andrew Foard', x: 3, y: 9, order: { kind: 'hold', radius: 2 } },
   ],
 
   reinforcements: [

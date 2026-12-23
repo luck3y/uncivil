@@ -801,7 +801,7 @@ Computer-vs-computer results (200 games each, with Contested ground on), as the 
 Wilson's Creek 55%, Fort Henry 64%, Fort Donelson 60%, Pea Ridge 55%, Hampton Roads 63%, Glorieta Pass 60%, Island No. 10 58%, Shiloh 57%, New Orleans 60%, Plum Point Bend 52%, First Winchester 46%, Seven Pines 55%, Memphis 66%, Gaines's Mill 52%, Malvern Hill 53%, Second Bull Run 42%, Chantilly 49%, Antietam 52%,
 Iuka 40%, Corinth 38%, Perryville 48%, Prairie Grove 50%, Fredericksburg 37%, Stones River 62%, Galveston 39%, Chancellorsville 44%, Champion Hill 64%, Vicksburg 53%, Port Hudson 59%,
 Brandy Station 61%, Gettysburg 57%, Fort Wagner 49%, Chickamauga 62%, Chattanooga 66%, Fort Sanders 46%, Olustee 46%, the Wilderness 31%,
-Spotsylvania 51%, New Market 54%, Resaca 40%, Cold Harbor 44%, Petersburg 48%, Kennesaw Mountain 41%, Monocacy 42%, Atlanta 45%, the Crater 44%, Mobile Bay 66%, Jonesborough 45%, Third Winchester 57%, Cedar Creek 36%, Westport 55%, Franklin 55%, Nashville 60%,
+Spotsylvania 43%, New Market 54%, Resaca 40%, Cold Harbor 44%, Petersburg 48%, Kennesaw Mountain 41%, Monocacy 42%, Atlanta 63%, the Crater 44%, Mobile Bay 66%, Jonesborough 45%, Third Winchester 57%, Cedar Creek 36%, Westport 55%, Franklin 55%, Nashville 60%,
 Second Fort Fisher 55%, Bentonville 41%, Five Forks 64%, Sailor's Creek 44% and Appomattox Court House 46%. The side that won the real battle is favoured, but neither side should be sure of winning.
 Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side

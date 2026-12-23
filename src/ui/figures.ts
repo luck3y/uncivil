@@ -35,6 +35,8 @@ const POSES: Record<string, string> = {
   'confederate-engineer': new URL('../assets/units/confederate-engineer-poses.png', import.meta.url).href,
   'union-signal': new URL('../assets/units/union-signal-poses.png', import.meta.url).href,
   'confederate-signal': new URL('../assets/units/confederate-signal-poses.png', import.meta.url).href,
+  'union-ambulance': new URL('../assets/units/union-ambulance-poses.png', import.meta.url).href,
+  'confederate-ambulance': new URL('../assets/units/confederate-ambulance-poses.png', import.meta.url).href,
   'union-ironclad': new URL('../assets/units/union-ironclad-poses.png', import.meta.url).href,
   'confederate-ironclad': new URL('../assets/units/confederate-ironclad-poses.png', import.meta.url).href,
   'union-gunboat': new URL('../assets/units/union-gunboat-poses.png', import.meta.url).href,
@@ -339,14 +341,6 @@ export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, 
     const shadow = scene.add.graphics();
     shadow.fillStyle(0x000000, 0.35).fillEllipse(0, 14, 30, 9);
     c.add([shadow, sprite]);
-    // until ambulances have figures of their own: a wagon with the yellow flag of a field hospital
-    if (type === 'ambulance' && !scene.textures.exists(`${side}-ambulance-poses`)) {
-      const flag = scene.add.graphics();
-      flag.lineStyle(1.5, 0x3a2a18, 1).lineBetween(-13, -18, -13, 2);
-      flag.fillStyle(0xf2c832, 1).fillRect(-12, -18, 13, 9);
-      flag.fillStyle(0x2c7a3a, 1).fillRect(-7, -17, 3, 7).fillRect(-9, -15, 7, 3);
-      c.add(flag);
-    }
     return c;
   }
 

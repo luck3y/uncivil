@@ -112,7 +112,7 @@ const WITH_REPRISAL: Record<string, number> = {
   'resaca-1864': 1.013,
   'kennesaw-1864': 1.008,
   'monocacy-1864': 0.978,
-  'atlanta-1864': 1.038,
+  'atlanta-1864': 1.028,
   'crater-1864': 0.987,
   'jonesborough-1864': 1.019,
   'third-winchester-1864': 0.982,
