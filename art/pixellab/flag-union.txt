@@ -1,0 +1,10 @@
+The Union flag beside an objective
+==================================
+
+Made with PixelLab by Claude for Ken, with create_image_pro_flash and one figure of union-signal-poses.png as the style, seed 0.
+32x32 with a transparent background; the flag itself is 22x14. build_flags.py gives it an outline and makes it wave.
+
+Prompt:
+A tiny pixel art game sprite: only a United States flag of 1861, laid out flat, a plain wide rectangle about 26 pixels wide and 17 pixels high, centered, perfectly straight edges, no waving, no folds. 1-pixel near-black outline all around. Dark blue square canton in the top left corner with a few single white pixels as stars. The rest is horizontal stripes, each exactly 1 to 2 pixels thick, bright red and off-white in turn, simplified to about 7 stripes, red at the top and at the bottom. Flat side view. No pole, no person, no shadow.
+
+There is no picture for the Confederate flag: PixelLab's content filter refused it. build_flags.py puts the First National flag together from the cloth of this one.

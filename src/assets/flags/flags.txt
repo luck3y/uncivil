@@ -1,0 +1,13 @@
+Flags beside the objectives
+===========================
+
+flags.png, 111x44, transparent background, made by art/pixellab/build_flags.py. Rectangles are x, y, width, height.
+
+Union, four frames of waving:        0,0,24,20    24,0,24,20    48,0,24,20    72,0,24,20
+Confederate (First National), four:  0,20,24,20   24,20,24,20   48,20,24,20   72,20,24,20
+Flagpole:                            98,0,13,44
+
+Play the frames in that order, over and over: the folds run from the pole outward.
+The hoist is the left edge of each frame, x 0, and stays still: it runs from y 3 to y 16. The rest of the flag moves 2 pixels up and down.
+The pole's shaft is x 5 to 7 of its rectangle (the middle is x 6), from under the ball at y 5 to the mound at y 38.
+At 1.25 times the size, as the figures on the map are shown, a flag is 30x20 (its frame 30x25) and the pole 55 tall.

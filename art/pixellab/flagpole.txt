@@ -1,0 +1,8 @@
+The flagpole beside an objective
+================================
+
+Made with PixelLab by Claude for Ken, with create_image_pro_flash and one figure of union-signal-poses.png as the style, seed 0.
+32x48 with a transparent background; the pole itself is 13x35. build_flags.py makes it 44 tall.
+
+Prompt:
+A tiny pixel art game sprite: only a bare wooden flagpole without any flag, standing perfectly vertical in the middle, about 46 pixels tall. The pole is 3 pixels wide: near-black outline left and right, light cream wood in the center. On top a small round shiny gold ball, 5 pixels wide, with a dark outline and one bright highlight pixel. At the foot a small low mound of brown earth with a little grass, about 12 pixels wide and 4 pixels high, dark outline. Side view. No flag, no rope, no person, no shadow.
