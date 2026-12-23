@@ -107,6 +107,11 @@ const LIVES: Record<string, [page: string, years: string]> = {
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
   // Fort Sumter
+  // Appomattox Court House
+  bgrimes: ['Bryan_Grimes', '1828–1880'],
+  rmackenzie: ['Ranald_S._Mackenzie', '1840–1889'],
+  eparker: ['Ely_S._Parker', '1828–1895'],
+  wmclean: ['Wilmer_McLean', '1814–1882'],
   // First Winchester
   rtaylor: ['Richard_Taylor_(Confederate_general)', '1826–1879'],
   cswinder: ['Charles_Sidney_Winder', '1829–1862'],

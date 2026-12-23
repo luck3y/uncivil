@@ -367,12 +367,12 @@ export const SAILORS_CREEK: Scenario = {
     union: [
       { speaker: 'sheridan', text: 'Six generals, with Ewell among them! Tell Grant this: "If the thing is pressed, I think that Lee will surrender."' },
       { speaker: 'lincoln', text: 'Let the thing be pressed.', to: 'grant' },
-      { speaker: 'narrator', text: 'It was pressed for three more days. On April 9, at a village called Appomattox Court House, Lee surrendered his army. The war was all but over, and four million people would be free.' },
+      { speaker: 'narrator', text: 'It was pressed for three more days, along forty miles of bad road, as far as a village called Appomattox Court House.' },
     ],
     confederate: [
       { speaker: 'gordon', text: 'We are through, sir, and most of the men with us.' },
       { speaker: 'relee', text: 'Then let them eat something, General, and sleep an hour. We must be over the river before it is light.' },
-      { speaker: 'narrator', text: 'In the real battle about 7,700 men were lost here, most of them taken prisoner. Three days later Lee surrendered what was left.' },
+      { speaker: 'narrator', text: 'In the real battle about 7,700 men were lost here, most of them taken prisoner. What was left marched on to the west, toward Appomattox Station and a train with food on it.' },
     ],
   },
 };

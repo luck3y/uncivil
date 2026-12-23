@@ -486,6 +486,23 @@ EXTRA = [
         '.#...#.......#...#...',
         'cc###ccccccccc###cccc',
     ]),
+    # Appomattox Court House: the white flag, on the blue and gray of two armies going home
+    (('#3a5a9a', '#f0ead8', '#7a7f86'), [
+        '.....................',
+        '......##.............',
+        '......##.............',
+        '......##########.....',
+        '......##oooooooo###..',
+        '......##ooooooooooo#.',
+        '......##ooooooooooo#.',
+        '......##oooooooooo#..',
+        '......##ooooooooo#...',
+        '......############...',
+        '......##.............',
+        '......##.............',
+        '......##.............',
+        'ccccc####ccccccccccc.',
+    ]),
 ]
 
 

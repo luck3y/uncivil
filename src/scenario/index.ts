@@ -47,6 +47,7 @@ import { MOBILE_BAY } from './mobilebay';
 import { NASHVILLE } from './nashville';
 import { PERRYVILLE } from './perryville';
 import { MALVERN_HILL } from './malvernhill';
+import { APPOMATTOX } from './appomattox';
 import { SAILORS_CREEK } from './sailorscreek';
 import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
@@ -60,7 +61,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, COLD_HARBOR, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, COLD_HARBOR, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -380,5 +381,11 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "Richmond has fallen at last. Black cavalrymen were among the first to ride in, and Lincoln has walked through its streets, holding his son by the hand. But Lee has slipped away to the west with what is left of his army, and if he reaches Johnston in North Carolina the war goes on. Grant does not mean to follow him. He means to get in front of him, and has sent Sheridan to do it.",
     confederate:
       "The government left Richmond by the last train, and the army left on foot. For four days Lee's men have marched west with almost nothing to eat. The rations that were to wait for them at Amelia Court House were not there. The next ones are at Farmville, one more night's march away, and the road is full of wagons. Somewhere to the left, all the time, there are horsemen.",
+  },
+  [APPOMATTOX.id]: {
+    union:
+      "Lee has lost a quarter of his army at Sailor's Creek, and the rest is still marching. Grant has written to him to suggest that it might stop. Lee has asked, politely, what the terms would be if it did. Last night Custer got to the station first and took the trains with Lee's dinner. There is one road left, and tonight nobody in the Union army is allowed to sleep until somebody is standing on it.",
+    confederate:
+      "It is a week since Richmond. The army has left behind its guns, its wagons and a man at every fence corner, and last night the enemy burned the trains with the food. Lee sat on a blanket by the fire with Gordon, Longstreet and his nephew Fitz. They decided to try once more. If there is only cavalry on the road to Lynchburg, they will go through it. If there is infantry, there is only one thing left to do.",
   },
 };

@@ -1486,4 +1486,31 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'sailorscreek-confederate', caption: "Lee's wagons at Sailor's Creek. Pencil sketch by Alfred Waud, April 1865." },
     },
   },
+  'appomattox-1865': {
+    place: 'Appomattox Court House, Virginia',
+    wikipedia: wiki('Battle_of_Appomattox_Court_House'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'LEE SURRENDERS!',
+        deck: 'The Army of Northern Virginia lays down its arms. The men are going home.',
+        text: "It is over in Virginia. General Lee met General Grant this afternoon in the parlor of a Mr. McLean, and gave up his army. The officers keep their swords, and every man who has a horse may take it home for the plowing. General Grant has sent them bread.\n\nGeneral Grant wore a private's coat with mud on it, and says that his headache is gone. There was cheering, and he stopped it.",
+      },
+      confederate: {
+        headline: 'THE ROAD IS OPEN!',
+        deck: "Gordon breaks through at Appomattox, and Lee's army marches for Lynchburg.",
+        text: "General Gordon and General Grimes have cut the army out of a trap with what was left of three divisions. The wagons are moving west. General Longstreet closes the rear, and has not been in a good humor since Tuesday.\n\nNobody can tell us where the army is going after Lynchburg, or what it will eat there. We are printing this on the back of wallpaper, and ask our readers to be patient.",
+      },
+    },
+    history: {
+      headline: 'THE END AT APPOMATTOX',
+      deck: 'A last attack, two corps in the woods, and a white dish towel.',
+      text: "On April 9, 1865, Gordon attacked the cavalry on the Lynchburg road at daybreak and drove it off a ridge. From the top his men saw two corps of Union infantry, which had marched thirty miles to get there. By eleven o'clock the white flags were out.\n\nLee and Grant met that afternoon in Wilmer McLean's parlor. About 28,000 men were paroled and sent home. The other Confederate armies gave up in the next weeks. Six days after the surrender Lincoln was dead, shot in a theater. In December slavery was abolished by the Thirteenth Amendment.",
+      losses: 'Killed, wounded and missing: Union about 150, Confederate about 500. Some 28,000 surrendered.',
+    },
+    pictures: {
+      union: { file: 'appomattox-union', caption: "Wilmer McLean's house at Appomattox Court House, in April 1865." },
+      confederate: { file: 'appomattox-confederate', caption: 'General Bryan Grimes of North Carolina, who led the last attack.' },
+    },
+  },
 };

@@ -78,6 +78,7 @@ const GOALS: Record<string, Record<Side, [number, number]>> = {
   'bentonville-1865': { union: [14, 17], confederate: [24, 27] },
   'five-forks-1865': { union: [25, 35], confederate: [20, 30] },
   'sailors-creek-1865': { union: [68, 70], confederate: [11, 14] },
+  'appomattox-1865': { union: [63, 65], confederate: [38, 43] },
 };
 
 /** The same for any battle fought until one army is destroyed, which leaves few men even on the winning side. */

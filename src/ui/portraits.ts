@@ -180,6 +180,11 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Appomattox Court House
+  bgrimes: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
+  rmackenzie: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'droop', brow: 'calm' },
+  eparker: { face: 'oval', hair: DARK, style: 'wavy', beard: 'goatee', moustache: 'thick', brow: 'calm' },
+  wmclean: { face: 'oval', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
   // First Winchester
   rtaylor: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
   cswinder: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
@@ -757,6 +762,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'bentonville-1865': ['general', 'charge', 'infantry'],
   'five-forks-1865': ['cavalry', 'infantry', 'general'],
   'sailors-creek-1865': ['cavalry', 'general', 'infantry'],
+  'appomattox-1865': ['general', 'infantry', 'camp'],
 };
 
 /** The narrator's newspaper, centred on (x, y): a different one from turn to turn. Null if the pictures did not load. */

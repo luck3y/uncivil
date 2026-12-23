@@ -57,6 +57,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `kennesaw-confederate.jpg` | Battles and Leaders of the Civil War, 1888 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:ConfederateTroupsDraggingGunsUpKennesawMountain.png>) |
 | `fort-sanders-union.jpg` | Theodore R. Davis, Harper's Weekly, January 9, 1864 | Public domain | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Rebel_Assault_on_Ft._Sanders,_the_Fight_over_the_Ditch_-_Harper%27s_weekly_1846.jpg) |
 | `fort-sanders-confederate.jpg` | Kurz & Allison, Chicago, 1891 (Library of Congress) | Public domain | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Assault_on_Fort_Sanders_LCCN91721203.jpg) |
+| `appomattox-union.jpg` | Timothy H. O'Sullivan, April 1865 (Library of Congress) | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Appomattox_Court_House_by_Timothy_O%27Sullivan.jpg>) |
+| `appomattox-confederate.jpg` | Unknown, about the 1860s (UNC Libraries) | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:General_Bryan_Grimes,_CSA.jpg>) |
 | `winchester-union.jpg` | Mathew Brady, between 1860 and 1865 (National Archives) | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Gen._Nathaniel_P._Banks_-_NARA_-_526088.jpg>) |
 | `winchester-confederate.jpg` | Unknown, between 1860 and 1870 (Library of Congress) | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Richard_Taylor.jpg>) |
 | `monocacy-union.jpg` | Unknown, about 1865 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Lew_Wallace_(ca._1865).jpg>) |

@@ -308,6 +308,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 1148 }, confederate: { total: 7700 } },
     note: 'Most Confederate losses were men taken prisoner. From the battle\'s Wikipedia article.',
   },
+  'appomattox-1865': {
+    strength: { union: side('about 63,000', 63285), confederate: side('about 26,000', 26000) },
+    losses: { union: { total: 152, killed: 14, wounded: 74, missing: 64 }, confederate: { total: 'about 500, before the surrender' } },
+    note: 'All the men within reach. Gordon attacked with about 9,000, and some 28,000 Confederates were given paroles afterwards. From the American Battlefield Trust and the National Park Service.',
+  },
 };
 
 /** How the losses of the real battles divide, all of them together: what a Civil War battle usually cost. */

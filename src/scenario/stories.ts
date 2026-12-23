@@ -127,6 +127,18 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  bgrimes: {
+    note: "A North Carolina planter who began the war as a major and ended it as the last major general made in Lee's army. A horse fell on him at Seven Pines, and another kicked him out of the Maryland campaign. He led the army's last attack, and was so angry about the surrender that Gordon had to talk him out of riding away. In 1880 a hired assassin shot him, to keep him from giving evidence at a trial.",
+  },
+  rmackenzie: {
+    note: "First in his class at West Point in 1862, and a general two years later. Grant called him the most promising young officer in the army. He was wounded again and again, and lost two fingers at Petersburg, which gave him the name of Bad Hand. After the war he led campaigns against the Comanche and the Cheyenne. He fell ill in his mind, and died at 48.",
+  },
+  eparker: {
+    note: "A chief of the Tonawanda Seneca, an engineer, and Grant's friend and secretary. He had studied law, but New York would not let him be a lawyer, because an Indian was not a citizen. At Appomattox he wrote out the terms of the surrender in his good hand. President Grant made him the first Native American to be Commissioner of Indian Affairs. New York admitted him to the bar in 2025.",
+  },
+  wmclean: {
+    note: "A sugar broker. The first big battle of the war was fought on his farm at Bull Run, and a shell landed in General Beauregard's dinner. He moved his family 120 miles away, to a village where nothing happened, and Lee surrendered in his parlor. The officers paid him for the tables, whether he wanted to sell or not. He lost the house two years later, and went to work for the tax office.",
+  },
   rtaylor: {
     note: "The only son of President Zachary Taylor, and once the brother-in-law of Jefferson Davis. He read military history at Yale when he should have been reading something else. Jackson used his Louisianans whenever a hill had to be taken in a hurry, and he was made the youngest major general in the Confederacy. His memoirs are among the best of the war, and he moved to Winchester afterwards.",
   },

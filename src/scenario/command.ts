@@ -1297,6 +1297,40 @@ export const COMMANDS: Record<string, Command[]> = {
       div("Rooney Lee's Division", 'Rooney Lee', 'c_beale'),
     ], { at: 'away' }),
   ],
+  'appomattox-1865': [
+    army('Pursuit of Lee', 'Sheridan', 'u_lord', [
+      make(2)('2nd Cavalry Division', 'Crook', '', [
+        make(1)('1st Brigade', 'Henry Davies', 'u_davies'),
+        make(1)('2nd Brigade', 'Samuel B. M. Young', 'u_young'),
+        make(1)('3rd Brigade', 'Charles H. Smith', 'u_smithc'),
+      ]),
+      make(1)('Cavalry, Army of the James', 'Ranald S. Mackenzie', 'u_mackenzie'),
+      make(2)('3rd Cavalry Division', 'Custer', 'u_pennington u_capehart'),
+      make(2)('1st Cavalry Division', 'Devin', 'u_stagg'),
+      make(3)('Army of the James', 'Ord', '', [
+        make(2)('1st Division, XXIV Corps', 'Robert S. Foster', 'u_osborn u_dandy u_fairchild'),
+        make(2)('Independent Division, XXIV Corps', 'John W. Turner', 'u_curtis u_harris'),
+        make(2)('2nd Division, XXV Corps, U.S. Colored Troops', 'William Birney', 'u_doubleday u_woodward'),
+      ]),
+      make(2)('V Corps', 'Griffin', '', [
+        make(1)('1st Division', 'Joseph J. Bartlett', 'u_chamberlain u_gregory u_pearson'),
+      ]),
+    ], { at: { x: 3, y: 12 } }),
+    army('Army of Northern Virginia', 'Robert E. Lee', '', [
+      make(2)('Second Corps', 'John B. Gordon', 'c_carter', [
+        make(2)("Grimes's Division", 'Bryan Grimes', 'c_cox c_cowand c_cook c_battle'),
+        make(1)("Walker's Division", 'James A. Walker', 'c_walker'),
+        make(1)("Evans's Division", 'Clement A. Evans', 'c_evans'),
+        make(1)("Johnson's Division", 'William H. Wallace', 'c_wallace'),
+        make(2)("Pickett's Division", 'Pickett', 'c_pickett'),
+      ]),
+      make(2)('Cavalry Corps', 'Fitzhugh Lee', '', [
+        make(2)("Rooney Lee's Division", 'W. H. F. Lee', 'c_beale c_roberts'),
+        make(2)("Rosser's Division", 'Thomas L. Rosser', 'c_rosser'),
+        make(1)("Fitz Lee's Division", 'Thomas T. Munford', 'c_munford'),
+      ]),
+    ], { at: { x: 19, y: 5 } }),
+  ],
 };
 
 /** The commanders over a unit, from the army down. */
