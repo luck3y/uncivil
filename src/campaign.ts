@@ -417,15 +417,15 @@ const WEST = new Set([
 export const theaterOf = (b: Scenario): Theater => (WEST.has(b.id) ? 'West' : 'East');
 
 /**
- * The battles that may be fought next, in date order: with Choose your next battle, the next in each theater;
- * otherwise just the next. Empty when every battle has been fought.
+ * The battles that may be fought next, in date order: the next in each theater, for a campaign that has battles in both.
+ * Empty when every battle has been fought.
  */
-export const openBattles = (c: Campaign): Scenario[] => openIn(c.plan, c.results, campaignRule(c, 'choose'));
+export const openBattles = (c: Campaign): Scenario[] => openIn(c.plan, c.results);
 
 /** The same for any campaign, begun or not. An army's campaign that begins at Fort Sumter always begins there: it is the first shot of the war. */
-export function openIn(plan: string, results: Campaign['results'], choose: boolean): Scenario[] {
+export function openIn(plan: string, results: Campaign['results']): Scenario[] {
   const left = battlesIn(plan).filter((b) => !results[b.id]);
-  if (!choose || (plan !== WAR && left[0]?.id === 'fort-sumter-1861')) return left.slice(0, 1);
+  if (plan !== WAR && left[0]?.id === 'fort-sumter-1861') return left.slice(0, 1);
   const open = (['East', 'West'] as Theater[]).map((t) => left.find((b) => theaterOf(b) === t)).filter((b): b is Scenario => !!b);
   return open.sort((a, b) => BATTLES.indexOf(a) - BATTLES.indexOf(b));
 }
@@ -498,19 +498,18 @@ export function standing(c: Campaign): Standing {
 }
 
 /**
- * The battle whose winner is rewarded in `battle`: the one before it by date or, with Choose your next battle, the one
- * fought just before it.
+ * The battle whose winner is rewarded in `battle`: the one fought just before it, or
+ * the one before it by date in a campaign from before that was kept.
  */
 function rewardedFor(c: Campaign, battle: Scenario): Scenario | undefined {
   const mine = battlesOf(c);
   const byDate = mine[mine.findIndex((b) => b.id === battle.id) - 1];
-  if (!campaignRule(c, 'choose')) return byDate;
   const at = c.order.indexOf(battle.id);
   const id = (at < 0 ? c.order : c.order.slice(0, at)).at(-1);
   return id ? BATTLES.find((b) => b.id === id) : at < 0 ? byDate : undefined;
 }
 
-/** With Choose your next battle, the calendar can jump: a line that says so when `next` is not the next by date. */
+/** With battles in both theaters the calendar can jump: a line that says so when `next` is not the next by date. */
 export function calendarNote(c: Campaign, next: Scenario): string {
   const mine = battlesOf(c);
   const at = mine.indexOf(next);

@@ -216,12 +216,6 @@ export const ADVANCED_RULES = [
     help: 'A brigade that fights in more than one battle earns a veteran star each time it comes through a battle after dealing real damage, up to three. Each star adds 5% to the damage it deals. A brigade that is destroyed loses its stars.',
   },
   {
-    id: 'choose',
-    name: 'Choose your next battle',
-    campaign: true,
-    help: 'The war goes on in two theaters, East and West. After each battle, choose which to fight next: the next battle in the East or the next in the West, each in the order they happened.',
-  },
-  {
     id: 'attrition',
     name: 'Losses carry over',
     campaign: true,

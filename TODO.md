@@ -39,7 +39,7 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
   - "Meanwhile, in the West" newspaper pages when the story goes to another army.
   - Later (Ken): short animated pixel art scenes between the campaigns, to explain what has happened: flags, wagons, smoke, and a line or two of text. Pick the scenes once the lists are settled.
 - [ ] *An idea, not decided (Ken):* **better than history.** For battles an army really lost, a defeat could count as a success if it is not too bad a one: more of the army kept than the real general kept, or a longer stand. Each battle would need its own target. Play Army of the Potomac I first, to see whether its early defeats feel bad enough to need it.
-- [ ] **Branching battles:** winning some battles opens others, beyond the plain East/West choice of *Choose your next battle*.
+- [ ] **Branching battles:** winning some battles opens others, beyond the plain East/West choice of campaigns with battles in both.
 - [ ] **Losses carry over** often hits its 60% floor in computer-vs-computer campaigns (the battles are bloody). Tune `WEAR` and `MIN_READY` after some real play.
 - [ ] Balance the battles with the campaign rules on: veterans and promotions make the winning side stronger over time.
 

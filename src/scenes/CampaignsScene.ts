@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { campaignOf, campaignRule, chooseCampaign, getCampaign, lockedBy, LOSS_POINTS, nextBattle, nextPlan, openBattles, openIn, planSide, standing, startCampaign, theaterOf, victories, WIN_POINTS } from '../campaign';
+import { campaignOf, chooseCampaign, getCampaign, lockedBy, LOSS_POINTS, nextBattle, nextPlan, openBattles, openIn, planSide, standing, startCampaign, theaterOf, victories, WIN_POINTS } from '../campaign';
 import type { Side } from '../engine/types';
 import { battlesIn, planOf, plansFor, spanOf, WAR, type Plan } from '../scenario/campaigns';
 import { drawBackdrop, drawHeading } from '../ui/menu';
@@ -174,7 +174,7 @@ export class CampaignsScene extends Phaser.Scene {
     const locked = !!lockedBy(this.picked);
     const all = getAdvanced().includes('allbattles');
     const mine = battlesIn(this.picked);
-    const open = locked ? [] : c ? openBattles(c) : openIn(this.picked, {}, getAdvanced().includes('choose'));
+    const open = locked ? [] : c ? openBattles(c) : openIn(this.picked, {});
     const markers: MapMarker[] = mine.flatMap((b) => {
       const winner = c?.results[b.id]?.winner;
       const state: MarkerState = winner ?? (open.includes(b) ? 'open' : 'closed');
@@ -197,7 +197,7 @@ export class CampaignsScene extends Phaser.Scene {
     out.push(`${fought} fought${c.side ? `: ${victories(c, c.side)} won, ${fought - victories(c, c.side)} lost` : ''}`);
     if (fought) out.push(`Points: Union ${points.union}, Confederate ${points.confederate}`);
     const next = nextBattle(c);
-    if (next && !(campaignRule(c, 'choose') && openBattles(c).length > 1)) out.push(`Next: ${next.title}`);
+    if (next && openBattles(c).length === 1) out.push(`Next: ${next.title}`);
     return out;
   }
 
