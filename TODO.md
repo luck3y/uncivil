@@ -34,14 +34,11 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 
 ## Campaign
 
-- [ ] **Campaigns by army** (Ken's choice, December 2026). The Union armies have theirs, ten campaigns, and Lee's army its three, in `src/scenario/campaigns.ts`, each with its own save, map and ending, and a timeline. To add a battle that is still to build, make sure its id is the one in the list there: `resaca-1864`, `jonesborough-1864`, `petersburg-1864`, `third-winchester-1864`, `fort-fisher-1865`, `prairie-grove-1862`, `westport-1864`. Still to do:
+- [ ] **Campaigns by army** (Ken's choice, December 2026). The Union armies have theirs, ten campaigns, and Lee's army and the Army of Tennessee three each, in `src/scenario/campaigns.ts`, each with its own save, map and ending, and a timeline. To add a battle that is still to build, make sure its id is the one in the list there: `resaca-1864`, `jonesborough-1864`, `petersburg-1864`, `third-winchester-1864`, `fort-fisher-1865`, `prairie-grove-1862`, `westport-1864`. Still to do:
   - Play them, and settle the lists with Ken. Army of the Potomac III, Grant and Lee, is the last and perhaps the hardest, but not marked so yet (Ken).
-  - **The other Confederate armies**, gone through with Ken one at a time: next the Army of Tennessee. Decide whether Fort Sumter opens any of them.
+  - **The other Confederate armies**, gone through with Ken one at a time: next the defenders of the Mississippi. Decide whether Fort Sumter opens any of them.
   - Army of the Valley (5): First Winchester, New Market, Monocacy, *Third Winchester*, Cedar Creek.
-  - Army of Tennessee I, with the armies before it (6): Fort Donelson, Shiloh, Iuka, Corinth, Perryville, Stones River.
-  - Army of Tennessee II (6): Chickamauga, Chattanooga, Fort Sanders, *Resaca*, Kennesaw Mountain, Atlanta.
-  - Army of Tennessee III (4): *Jonesborough*, Franklin, Nashville, Bentonville.
-  - The defenders of the Mississippi (8): Fort Henry, Island No. 10, New Orleans, Plum Point Bend, Memphis, Champion Hill, Vicksburg, Port Hudson.
+  - The defenders of the Mississippi (10, perhaps too many for one): Fort Henry, Island No. 10, New Orleans, Plum Point Bend, Memphis, Iuka, Corinth (both fought by Van Dorn and Price, not by the Army of Tennessee), Champion Hill, Vicksburg, Port Hudson.
   - The coast (6): Hampton Roads, Galveston, Fort Wagner, Olustee, Mobile Bay, *Second Fort Fisher*.
   - The Far West (5): as for the Union.
   - "Meanwhile, in the West" newspaper pages when the story goes to another army.
