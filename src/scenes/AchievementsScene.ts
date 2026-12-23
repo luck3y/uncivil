@@ -3,28 +3,49 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import type { Side } from '../engine/types';
 import { ANNIHILATION_GOALS, goalsFor, honorFor, MAX_STARS, medalFor, MEDAL_BATTLES, starsFor } from '../medals';
+import { battlesIn, plansFor, WAR, type Plan } from '../scenario/campaigns';
 import { TUTORIAL } from '../scenario/index';
 import { makeCampaignMedal, makeMedal, makeMedalBox, makeStars } from '../ui/medal';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { enlarge, phoneBar, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
 import { addAudioControls } from '../ui/musicToggle';
-import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
+import { lettering, GAME_H, GAME_W, INK, INK_NUM, SIDE_COLORS } from '../ui/theme';
 import { onTap } from '../ui/touch';
 import { makeButton, makeScrollbar, panel, plaque } from '../ui/widgets';
 import { startBattle } from './resume';
 
-/** Three rows of medals, as many to a row as it takes. */
-const COLS = Math.ceil(MEDAL_BATTLES.length / 3);
-const CELL_W = Math.min(148, Math.floor(1184 / COLS));
-const CELL_H = 184;
-const LEFT = 48;
-const TOP = 86;
+/** The campaigns, and beside them the medals of the one picked. */
+const LIST = { x: 30, y: 80, w: 324, h: 560 };
+const BOX = { x: 366, y: 80, w: 884, h: 560 };
+const TABS_H = 54;
 const FAINT = '#6b5d42';
 
-/** A medal for every battle won, with the best score of one to three stars. */
+type Battle = (typeof MEDAL_BATTLES)[number];
+
+/** The battles whose medals are shown for a campaign. The tutorial's is with the whole war. */
+const medalsIn = (plan: string): Battle[] => (plan === WAR ? MEDAL_BATTLES : battlesIn(plan));
+
+/** The campaigns of a side, with the whole war first. */
+const listFor = (side: Side): Plan[] => plansFor(side).sort((a, b) => Number(b.id === WAR) - Number(a.id === WAR));
+
+/** How many medals and stars have been won in some battles. */
+const tally = (battles: Battle[]): string => {
+  const won = battles.filter((b) => starsFor(b.id));
+  return `${won.length} of ${battles.length} medals  ·  ${won.reduce((sum, b) => sum + starsFor(b.id), 0)} of ${battles.length * MAX_STARS} stars`;
+};
+
+/** A medal for every battle won, with the best score of one to three stars, by campaign. */
 export class AchievementsScene extends Phaser.Scene {
   private detail: Phaser.GameObjects.Container | null = null;
   private phone: PhoneScreen | null = null;
+  // these stay as they were when the screen is opened again
+  private picked = WAR;
+  private side: Side = 'union';
+  /** The battles whose medals are in the right pane. */
+  private battles: Battle[] = MEDAL_BATTLES;
+  private page: Phaser.GameObjects.GameObject[] = [];
+  /** The first row in sight of the list, when it scrolls. */
+  private listRow = 0;
 
   constructor() {
     super('achievements');
@@ -32,6 +53,7 @@ export class AchievementsScene extends Phaser.Scene {
 
   create() {
     this.detail = null;
+    this.page = [];
     const phone = (this.phone = phoneScreen(this));
     drawBackdrop(this, phone);
     if (!phone) drawHeading(this, 'Achievements');
@@ -39,44 +61,153 @@ export class AchievementsScene extends Phaser.Scene {
     const options = addAudioControls(this, GAME_W - 134, 14, 206, GAME_H - 52, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
 
-    const won = MEDAL_BATTLES.filter((b) => starsFor(b.id));
-    const stars = won.reduce((sum, b) => sum + starsFor(b.id), 0);
-    const step = (by: number) => this.detail && this.detail.name !== 'box' && this.showDetail((Number(this.detail.name) + by + MEDAL_BATTLES.length) % MEDAL_BATTLES.length);
+    const step = (by: number) => this.detail && this.detail.name !== 'box' && this.showDetail((Number(this.detail.name) + by + this.battles.length) % this.battles.length);
     this.input.keyboard?.on('keydown-LEFT', () => step(-1));
     this.input.keyboard?.on('keydown-RIGHT', () => step(1));
+    const turn = (by: number) => (ev: KeyboardEvent) => {
+      ev.preventDefault(); // or the page scrolls as well
+      const plans = listFor(this.side);
+      const next = plans[plans.findIndex((p) => p.id === this.picked) + by];
+      if (!this.phone && !this.detail && next) this.go({ plan: next.id });
+    };
+    this.input.keyboard?.on('keydown-UP', turn(-1)).on('keydown-DOWN', turn(1));
     this.input.keyboard?.on('keydown-ESC', () => (this.detail ? this.closeDetail() : this.scene.start('title')));
     if (phone) {
-      phoneBar(this, phone, `Medals: ${won.length} of ${MEDAL_BATTLES.length}   Stars: ${stars} of ${MEDAL_BATTLES.length * MAX_STARS}`, { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [
+      phoneBar(this, phone, 'Achievements', { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [
         { label: 'Medal box', w: 260, picture: 'medal', look: 'gold', go: () => this.showBox() },
         { label: 'Options', w: 232, picture: 'gear', go: () => options.toggle(0, 0) },
       ]);
-      this.showPhoneGrid(phone);
-      return;
+    } else {
+      makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
+      makeButton(this, GAME_W - 250, GAME_H - 64, 220, 46, 'Medal box', () => this.showBox(), { look: 'gold', fontSize: 19 });
     }
-    panel(this, 30, 76, 1220, 568);
-    this.add
-      .text(GAME_W / 2, GAME_H - 41, `Medals: ${won.length} of ${MEDAL_BATTLES.length}   Stars: ${stars} of ${MEDAL_BATTLES.length * MAX_STARS}`, { ...lettering(22, 'bold'), color: '#fff8e0' })
-      .setOrigin(0.5)
-      .setStroke('#1b1712', 5);
+    this.draw();
+  }
 
-    MEDAL_BATTLES.forEach((b, i) => {
-      const x = LEFT + (i % COLS) * CELL_W + CELL_W / 2;
-      const y = TOP + Math.floor(i / COLS) * CELL_H;
-      this.addMedal(i, b, x, y, CELL_W, CELL_H, 14);
+  private go(to: { plan?: string; side?: Side }) {
+    // after this click has run its course: the page under it is about to go
+    this.time.delayedCall(0, () => {
+      if (to.side && to.side !== this.side) {
+        this.side = to.side;
+        this.picked = WAR;
+        this.listRow = 0;
+      }
+      this.picked = to.plan ?? this.picked;
+      this.draw();
     });
+  }
 
-    makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
-    makeButton(this, GAME_W - 250, GAME_H - 64, 220, 46, 'Medal box', () => this.showBox(), { look: 'gold', fontSize: 19 });
+  private draw() {
+    for (const o of this.page) o.destroy();
+    const before = new Set(this.children.list);
+    this.battles = medalsIn(this.picked);
+    const { phone } = this;
+    if (phone) {
+      const h = PHONE_BOTTOM - PHONE_TOP;
+      this.drawList(phone.left + 10, PHONE_TOP, 470, h, true);
+      this.drawMedals(phone.left + 490, PHONE_TOP, phone.w - 500, h, true);
+    } else {
+      this.drawList(LIST.x, LIST.y, LIST.w, LIST.h, false);
+      this.drawMedals(BOX.x, BOX.y, BOX.w, BOX.h, false);
+    }
+    this.page = this.children.list.filter((o) => !before.has(o));
+  }
+
+  /** What is in a pane at one place in its scrolling. `show` draws the rows from the first one given. */
+  private rows(show: (top: number) => Phaser.GameObjects.GameObject[]): (top: number) => void {
+    const holder = this.add.container(0, 0);
+    return (top) => {
+      holder.removeAll(true);
+      holder.add(show(top));
+    };
+  }
+
+  /** The two sides, and under them the campaigns of the one picked. */
+  private drawList(x: number, y: number, w: number, h: number, phone: boolean) {
+    panel(this, x, y, w, h);
+    const tabH = phone ? 66 : 30;
+    const gap = phone ? 20 : 8;
+    const each = (w - 34 - gap) / 2;
+    (['union', 'confederate'] as Side[]).forEach((side, i) => {
+      const at = x + 17 + i * (each + gap);
+      makeButton(this, at, y + 15, each, tabH, SIDE_COLORS[side].name, () => this.go({ side }), { look: side === 'union' ? 'blue' : 'red', fontSize: phone ? 26 : 15 });
+      if (side === this.side) this.add.rectangle(at - 3, y + 12, each + 6, tabH + 6).setOrigin(0).setStrokeStyle(4, 0xf0b92c);
+    });
+    const plans = listFor(this.side);
+    const top = y + (phone ? 94 : TABS_H);
+    const room = y + h - 14 - top;
+    const visible = phone ? 5 : plans.length;
+    const rowH = phone ? room / visible : Math.min(48, room / visible);
+    const rowW = w - 28 - (phone ? 46 : 0);
+    const show = this.rows((first) => plans.slice(first, first + visible).flatMap((p, i) => this.addPlan(p, x + 14, top + i * rowH, rowW, rowH - (phone ? 8 : 4), phone)));
+    const start = Math.min(this.listRow, Math.max(0, plans.length - visible));
+    show(start);
+    const bar = makeScrollbar(this, x + w - 50, top, room - 6, {
+      total: plans.length,
+      visible,
+      drag: rowW + 8,
+      paused: () => !!this.detail || this.over(x + w),
+      onScroll: (first) => {
+        this.listRow = first;
+        show(first);
+      },
+    });
+    bar.scrollTo(start);
+  }
+
+  /** Whether the mouse is to the right of `x`, so that its wheel turns the pane it is over. */
+  private over(x: number): boolean {
+    const p = this.input.activePointer;
+    return p.positionToCamera(this.cameras.main) && p.worldX > x;
+  }
+
+  /** One campaign in the list, with what has been won in it. */
+  private addPlan(plan: Plan, x: number, y: number, w: number, h: number, phone: boolean): Phaser.GameObjects.GameObject[] {
+    const picked = plan.id === this.picked;
+    const box = this.add.rectangle(x, y, w, h).setOrigin(0).setInteractive({ useHandCursor: true });
+    const fill = (over: boolean) => box.setFillStyle(picked ? 0xffd84a : over ? 0xfff6d8 : 0xe0d1a8, picked || over ? 1 : 0.55);
+    fill(false);
+    if (picked) box.setStrokeStyle(2, INK_NUM);
+    box.on('pointerover', () => fill(true)).on('pointerout', () => fill(false));
+    onTap(box, () => {
+      music.unlock();
+      sfx.play((s, t) => s.beep(t));
+      this.go({ plan: plan.id });
+    });
+    const line = (at: number, text: string, size: number, style = '') => this.add.text(x + 10, y + h * at, text, { ...lettering(size, style), color: style ? INK : FAINT }).setOrigin(0, 0.5);
+    return [box, line(0.3, plan.name, phone ? 23 : 16, 'bold'), line(0.72, tally(medalsIn(plan.id)), phone ? 22 : 15)];
+  }
+
+  /** The medals of the campaign picked, in rows that scroll when there are too many. */
+  private drawMedals(x: number, y: number, w: number, h: number, phone: boolean) {
+    panel(this, x, y, w, h);
+    const head = phone ? 14 : 46;
+    if (!phone) {
+      const plan = listFor(this.side).find((p) => p.id === this.picked)!;
+      this.add.text(x + 20, y + 28, plan.name, { ...lettering(24, 'bold'), color: INK }).setOrigin(0, 0.5);
+      this.add.text(x + w - 20, y + 28, tally(this.battles), { ...lettering(18), color: FAINT }).setOrigin(1, 0.5);
+    }
+    const room = w - 74;
+    const cols = Math.floor(room / (phone ? 250 : 200));
+    const cellW = room / cols;
+    const visible = 2;
+    const cellH = (h - head - 12) / visible;
+    const show = this.rows((top) =>
+      this.battles.slice(top * cols, (top + visible) * cols).flatMap((b, k) =>
+        this.addMedal(top * cols + k, b, x + 16 + (k % cols) * cellW + cellW / 2, y + head + Math.floor(k / cols) * cellH, cellW, cellH, phone ? 22 : 17),
+      ),
+    );
+    show(0);
+    makeScrollbar(this, x + w - 52, y + head, h - head - 14, { total: Math.ceil(this.battles.length / cols), visible, drag: room + 10, paused: () => !!this.detail || !this.over(x), onScroll: show });
   }
 
   /** A medal, its battle and its stars, in a cell with its top middle at (x, y). A click opens its page. */
-  private addMedal(i: number, b: (typeof MEDAL_BATTLES)[number], x: number, y: number, cellW: number, cellH: number, size: number): Phaser.GameObjects.GameObject[] {
+  private addMedal(i: number, b: Battle, x: number, y: number, cellW: number, cellH: number, size: number): Phaser.GameObjects.GameObject[] {
     const earned = starsFor(b.id);
     const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - cellW / 2 + 3, y, cellW - 6, cellH - 4).setVisible(false);
-    const medal = makeMedal(this, b.id, earned, x, y + 68, 2);
-    const name = this.add.text(x, y + 142, b.title, { ...lettering(size, 'bold'), color: earned ? INK : FAINT }).setOrigin(0.5);
-    name.setScale(Math.min(1, (cellW - 12) / name.width));
-    const stars = makeStars(this, earned, x, y + cellH - 20, 1.5);
+    const medal = makeMedal(this, b.id, earned, x, y + 102, 3);
+    const name = this.add.text(x, y + cellH - 46, b.title, { ...lettering(size, 'bold'), color: earned ? INK : FAINT }).setOrigin(0.5);
+    const stars = makeStars(this, earned, x, y + cellH - 21, 2);
     const zone = this.add.zone(x, y + cellH / 2, cellW - 6, cellH - 4).setInteractive({ useHandCursor: true });
     zone.on('pointerover', () => mark.setVisible(true));
     zone.on('pointerout', () => mark.setVisible(false));
@@ -86,31 +217,6 @@ export class AchievementsScene extends Phaser.Scene {
       this.showDetail(i);
     });
     return [mark, medal, name, ...stars, zone];
-  }
-
-  /** On a phone, fewer medals at a time, in rows that scroll. */
-  private showPhoneGrid(phone: PhoneScreen) {
-    const x = phone.left + 10;
-    const w = phone.w - 20;
-    const h = PHONE_BOTTOM - PHONE_TOP;
-    panel(this, x, PHONE_TOP, w, h);
-    const room = w - 80;
-    const cols = Math.floor(room / 170);
-    const cellW = room / cols;
-    const visible = 3;
-    const cellH = (h - 20) / visible;
-    let shown = this.add.container(0, 0);
-    const holder = this.add.container(0, 0, [shown]);
-    const show = (top: number) => {
-      shown.destroy();
-      shown = this.add.container(0, 0);
-      holder.add(shown);
-      MEDAL_BATTLES.slice(top * cols, (top + visible) * cols).forEach((b, k) =>
-        shown.add(this.addMedal(top * cols + k, b, x + 14 + (k % cols) * cellW + cellW / 2, PHONE_TOP + 12 + Math.floor(k / cols) * cellH, cellW, cellH, 18)),
-      );
-    };
-    show(0);
-    makeScrollbar(this, x + w - 52, PHONE_TOP + 12, h - 24, { total: Math.ceil(MEDAL_BATTLES.length / cols), visible, drag: room, paused: () => !!this.detail, onScroll: show });
   }
 
   private closeDetail() {
@@ -148,7 +254,7 @@ export class AchievementsScene extends Phaser.Scene {
 
   private showDetail(i: number) {
     this.closeDetail();
-    const b = MEDAL_BATTLES[i];
+    const b = this.battles[i];
     const lesson = b.id === TUTORIAL.id;
     const layer = (this.detail = this.add.container(0, 0).setDepth(50).setName(String(i)));
     const w = 820;
@@ -187,7 +293,7 @@ export class AchievementsScene extends Phaser.Scene {
     }
 
     const by = y + h - 72;
-    const move = (d: number) => this.showDetail((i + d + MEDAL_BATTLES.length) % MEDAL_BATTLES.length);
+    const move = (d: number) => this.showDetail((i + d + this.battles.length) % this.battles.length);
     layer.add([
       makeButton(this, x + 30, by, 120, 48, 'Previous', () => move(-1)),
       makeButton(this, x + 162, by, 120, 48, 'Next', () => move(1)),
