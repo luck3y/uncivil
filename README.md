@@ -103,7 +103,7 @@ To add a rule, give it an id, a name and a description in `ADVANCED_RULES` in
 `src/engine/rules.ts`, then check `hasRule(state, id)` where it changes the game. It appears
 in the list by itself. Mark a campaign rule with `campaign: true`.
 
-The battles were balanced without these rules (all but Contested ground), so some play very differently with them: Fort Donelson's breakout, for one, rarely succeeds. The tutorial is not affected. The code is in `src/engine/rules.ts` (`enemyZone` and `flankFactor`).
+Zones of control, Flanking and One reprisal a turn can tip a battle that is fair without them, so with any of them on, most battles start one or both armies a little weaker, by an amount measured for each battle and each mix of the three (`src/scenario/ruleBalance.ts`). A few still lean one way; BALANCE.md lists them. The tutorial and annihilation mode are not affected. The code of the rules is in `src/engine/rules.ts` (`enemyZone` and `flankFactor`).
 
 The eval bar's score is in `src/engine/eval.ts`. It weighs the strength on each side, an army close to its breaking point, enemies outnumbering the defenders of an objective, how much of the day is gone for whoever wins at nightfall, and progress toward a random battle's special goal. `npx tsx scripts/evalfit.ts` plays computer-vs-computer battles, fits the weights to who went on to win, and prints how often the bar pointed the right way: about 60% early in a battle and over 70% in its last quarter. `npm run sim -- 1 -v` prints the bar after every turn.
 

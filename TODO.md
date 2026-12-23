@@ -28,7 +28,7 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 
 ## Balance
 
-- [ ] **Corinth and Seven Pines with the advanced rules** favor the Union: 75% of 60 computer-vs-computer games at Corinth and 96% of 50 at Seven Pines, against 48% and 55% without them. Pea Ridge is 70% of 40, against 54%, Iuka 85% of 40, against 46%, Chantilly 88% of 40, against 52%, and Malvern Hill 83% of 30, against 52%. Sailor's Creek goes the other way: 13% of 30, against 50%. Measure the other battles with `--advanced` too, and decide whether to tune for it.
+- [ ] **Perryville with Flanking and One reprisal a turn** still favors the Union: 80% of 100 computer-vs-computer games. No handicap tried was steady there, since a 1% change swings it; it may need a change to its units. Every other battle has its handicaps for the advanced rules (`src/scenario/ruleBalance.ts`), and BALANCE.md lists the four that are a little outside the range.
 - [ ] **One reprisal a turn as a default?** It is balanced now: ships always fire back, and the battles it tipped have small handicaps (`src/scenario/reprisal.ts`). A new battle needs measuring with it too (`npm run sim -- 100 <battle> --advanced=contested,reprisal`). Play some with it before deciding whether it should be on by default.
 - [ ] **The computer seldom takes the objective** at Island No. 10 (Tiptonville), Corinth (6 of 200 games) and Seven Pines (never): nearly all of its games end with one army breaking. Check with real play that going for the objective works, and see whether the computer should try harder.
 

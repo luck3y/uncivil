@@ -68,7 +68,7 @@ import { campaignEdge, careersIn, chooseCampaign, getCampaign, nextBattle, recor
 import { VETERAN_BONUS, veteranStars } from '../engine/veterans';
 import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
-import { reprisalVersion } from '../scenario/reprisal';
+import { ruledVersion } from '../scenario/ruleBalance';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { noteBattle } from '../ui/bugReport';
 import { menLost, noLosses } from '../engine/casualties';
@@ -373,7 +373,7 @@ export class BattleScene extends Phaser.Scene {
     // the campaign rules only count in a campaign
     const rules = campaign ? this.advanced : this.advanced.filter((r) => !CAMPAIGN_RULES.includes(r));
     if (rules.length && !scenario.tutorial) scenario = { ...scenario, advanced: rules };
-    if (rules.includes('reprisal') && !scenario.tutorial && !this.annihilation) scenario = reprisalVersion(scenario);
+    if (!scenario.tutorial && !this.annihilation) scenario = ruledVersion(scenario);
     if (campaign && !scenario.tutorial) scenario = wornScenario(campaign, scenario);
     const veterans = campaign && !scenario.tutorial ? veteransIn(campaign, scenario) : {};
     if (Object.keys(veterans).length) scenario = { ...scenario, veterans };

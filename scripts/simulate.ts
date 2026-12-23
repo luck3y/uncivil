@@ -13,7 +13,7 @@
 import { performAction } from '../src/engine/actions';
 import { nextAIAction } from '../src/engine/ai';
 import { evaluate } from '../src/engine/eval';
-import { reprisalVersion } from '../src/scenario/reprisal';
+import { ruledVersion } from '../src/scenario/ruleBalance';
 import { ADVANCED_RULES, createGame, endTurn, fireEvents, ruleList, STANDARD_RULES, strength } from '../src/engine/rules';
 import type { GameState, Side, WinReason } from '../src/engine/types';
 import { BATTLES } from '../src/scenario/index';
@@ -26,8 +26,7 @@ if (flag && !advanced.length) throw new Error(`No such rule. Try: ${ADVANCED_RUL
 const name = process.argv.slice(3).find((a) => !a.startsWith('-'));
 const found = name ? BATTLES.find((b) => b.id.startsWith(name)) : BATTLES[0];
 if (!found) throw new Error(`No battle called ${name}. Try: ${BATTLES.map((b) => b.id).join(', ')}`);
-const ruled = advanced.length ? { ...found, advanced } : found;
-const battle = advanced.includes('reprisal') ? reprisalVersion(ruled) : ruled;
+const battle = ruledVersion(advanced.length ? { ...found, advanced } : found);
 
 function playOne(seed: number): GameState {
   const state = createGame(battle, seed);

@@ -12,8 +12,15 @@ or Cold Harbor, sits near the bottom of that range, and one it won outright sits
 
 Balance for the **Normal** difficulty, with **Contested ground** on (it is the standard rule, in
 `STANDARD_RULES`) and without the other advanced rules. Easy and Hard shift things on
-purpose, and the advanced rules (zones of control, flanking and the rest) were never balanced for.
-The README says so.
+purpose. Zones of control, Flanking and One reprisal a turn each tip some battles, and so does every
+mix of them, so each battle has a handicap for each mix that needs one (`src/scenario/ruleBalance.ts`,
+on top of `reprisal.ts` for the mixes with One reprisal). The simulator applies them as the game does.
+After changing a battle, measure it with those rules too: `--advanced=contested,zoc`, then
+`contested,flanking`, `contested,reprisal` and the mixes. Some battles jump from one side to the other
+on 1% of strength, because strength is rounded to whole points; weakening both sides a little often
+finds a steadier spot. Known to be outside the range still: Perryville with Flanking and One reprisal
+(about 80% Union), and by a little Perryville with Zones of control and Flanking, Mobile Bay and First
+Winchester with Flanking and One reprisal, and Champion Hill with Flanking.
 
 ## The two tools
 
