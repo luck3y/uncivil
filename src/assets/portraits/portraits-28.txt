@@ -1,8 +1,9 @@
-Portraits 28: First Winchester
-==============================
+Portraits 28: First Winchester and Appomattox
+=============================================
 
 Made with PixelLab by Claude for Ken, from the prompts in art/pixellab/portraits-28-prompts.md. All five follow pictures: Taylor, Wheat and Gordon photographs, Winder an engraving, Latimer a painting. Latimer's red collar is from the painting.
-The game's copy, on a transparent background, with room for 11 more.
+Appomattox's prompts are in portraits-28b-prompts.md. All four follow photographs. Parker's shows him in civilian clothes, so his uniform follows his rank.
+The game's copy, on a transparent background, with room for 7 more.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
 
   1,1  Richard Taylor, Confederate (id: rtaylor)
@@ -10,3 +11,7 @@ Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
   3,1  Roberdeau Wheat, Louisiana Tigers, Confederate (id: crwheat)
   4,1  Joseph W. Latimer, the Boy Major, Confederate (id: jwlatimer)
   1,2  George H. Gordon, Union (id: ghgordon)
+  2,2  Bryan Grimes, Confederate (id: bgrimes)
+  3,2  Ranald S. Mackenzie, Union (id: rmackenzie)
+  4,2  Ely S. Parker, of Grant's staff, Union (id: eparker)
+  1,3  Wilmer McLean, civilian (id: wmclean)

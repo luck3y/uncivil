@@ -1,0 +1,12 @@
+Portraits 28b: Appomattox Court House
+=====================================
+
+Made with PixelLab by Claude for Ken, from the prompts in portraits-28b-prompts.md. Four pictures set side by side.
+build_portraits.py puts them on the game's sheet 28, after Gordon. Each cell is 64x64 pixels.
+
+  1,1  Bryan Grimes, Confederate (id: bgrimes)
+  2,1  Ranald S. Mackenzie, Union (id: rmackenzie)
+  3,1  Ely S. Parker, of Grant's staff, Union (id: eparker)
+  4,1  Wilmer McLean, civilian (id: wmclean)
+
+All four follow photographs. Parker's shows him in civilian clothes, so his uniform follows his rank.

@@ -387,7 +387,7 @@ for i in range(5):
     man = monocacy.crop((i % 4 * CELL, i // 4 * CELL, (i % 4 + 1) * CELL, (i // 4 + 1) * CELL))
     twentyseventh.paste(man, ((i + 11) % 4 * CELL, (i + 11) // 4 * CELL))
 save(twentyseventh, 27)
-# five of First Winchester, with room for 11 more
+# five of First Winchester
 twentyeighth = Image.new('RGBA', (4 * CELL, 4 * CELL))
 winchester = lift(28, ((0, 64),), tuple(range(0, 320, 64)), 320)
 # pale specks along the edges
@@ -396,4 +396,13 @@ for i, spots in ((0, ((10, 13),)), (1, ((15, 4), (46, 21), (6, 22), (11, 35), (1
     for x, y in spots:
         winchester.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
 twentyeighth.paste(winchester, (0, 0))
+# four of Appomattox, after Gordon
+appomattox = lift('28b', ((0, 64),), tuple(range(0, 256, 64)), 256)
+# pale specks along the edges
+for i, spots in ((0, ((31, 0), (8, 13), (44, 15), (5, 27), (5, 30), (46, 35))), (1, ((40, 3), (17, 39), (9, 48), (3, 50), (48, 50))), (2, ((11, 11), (9, 18), (46, 19), (9, 25), (49, 46))),
+                 (3, ((24, 0), (44, 8), (45, 10), (10, 12), (46, 12), (46, 15), (45, 20), (9, 26), (45, 35), (46, 39)))):
+    for x, y in spots:
+        appomattox.putpixel((i * CELL + x, y), (0, 0, 0, 0))
+for i in range(4):
+    twentyeighth.paste(appomattox.crop((i * CELL, 0, (i + 1) * CELL, CELL)), ((i + 5) % 4 * CELL, (i + 5) // 4 * CELL))
 save(twentyeighth, 28)

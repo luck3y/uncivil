@@ -182,9 +182,9 @@ const LOOKS: Record<string, Look> = {
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
   // Appomattox Court House
   bgrimes: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
-  rmackenzie: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'droop', brow: 'calm' },
-  eparker: { face: 'oval', hair: DARK, style: 'wavy', beard: 'goatee', moustache: 'thick', brow: 'calm' },
-  wmclean: { face: 'oval', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
+  rmackenzie: { face: 'oval', hair: BROWN, style: 'short', beard: 'sideburns', brow: 'stern' },
+  eparker: { face: 'round', hair: BLACK_HAIR, style: 'short', beard: 'goatee', moustache: 'droop', brow: 'calm' },
+  wmclean: { face: 'round', hair: DARK, style: 'short', beard: 'whiskers', brow: 'worried' },
   // First Winchester
   rtaylor: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
   cswinder: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
@@ -649,13 +649,14 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'sewardjr', 'gedavis', 'mccausland', 'clevans',
     ],
   },
-  // with room for 11 more
+  // with room for 7 more
   {
     key: 'portraits-28',
     url: new URL('../assets/portraits/portraits-28.png', import.meta.url).href,
     who: [
       'rtaylor', 'cswinder', 'crwheat', 'jwlatimer',
-      'ghgordon',
+      'ghgordon', 'bgrimes', 'rmackenzie', 'eparker',
+      'wmclean',
     ],
   },
   // these two are only in the gallery so far
