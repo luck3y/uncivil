@@ -25,21 +25,30 @@ export function drawTerrain(scene: Phaser.Scene, state: GameState): Phaser.GameO
   return scene.add.container(0, 0, [addMap(scene, state), g]);
 }
 
-/** Flag on objective tiles: a plain one for the Union, swallow-tailed for the Confederates. */
-export function drawObjectiveFlag(g: Phaser.GameObjects.Graphics, x: number, y: number, owner: Side, progress: number) {
-  const px = tileX(x) + TILE - 16;
-  const py = tileY(y) + 6;
+/**
+ * An objective: a gold box around its tile, and beside it a flagpole with its owner's flag. The flag slides down the
+ * pole as the enemy takes the place (`height` 1 at the top, 0 at the foot). `right` is the side of the tile it stands on.
+ */
+export function drawObjectiveFlag(g: Phaser.GameObjects.Graphics, x: number, y: number, owner: Side, height: number, right: boolean) {
   g.lineStyle(3, 0xd4a017, 1).strokeRect(tileX(x) + 2, tileY(y) + 2, TILE - 4, TILE - 4);
-  g.lineStyle(2, 0x2b2419, 1).lineBetween(px, py, px, py + 26);
-  const tail = owner === 'confederate' ? 8 : 13;
-  const flag = [[1, 0], [13, 0], [tail, 4.5], [13, 9], [1, 9]].map(([dx, dy]) => new Phaser.Math.Vector2(px + dx, py + dy));
+  const way = right ? 1 : -1;
+  const px = right ? tileX(x) + TILE + 5 : tileX(x) - 5;
+  const foot = tileY(y) + TILE - 2;
+  const top = tileY(y) - (y > 0 ? 14 : 0);
+  // the pole, on a small mound, with a gold ball on top
+  g.fillStyle(0x2b2419, 1).fillRect(px - 5, foot - 3, 10, 4).fillRect(px - 2.5, top, 5, foot - top);
+  g.fillStyle(0xe8dcb8, 1).fillRect(px - 1, top + 1, 2, foot - top - 4);
+  g.fillStyle(0x2b2419, 1).fillCircle(px, top - 1, 4).fillStyle(0xf0b92c, 1).fillCircle(px, top - 1, 2.8);
+  const W = 25;
+  const H = 15;
+  const fy = top + 5 + (foot - 5 - H - (top + 5)) * (1 - Phaser.Math.Clamp(height, 0, 1));
+  const tail = owner === 'confederate' ? W - 7 : W;
+  const flag = [[2, 0], [W, 0], [tail, H / 2], [W, H], [2, H]].map(([dx, dy]) => new Phaser.Math.Vector2(px + way * dx, fy + dy));
   g.fillStyle(SIDE_COLORS[owner].main, 1).fillPoints(flag, true);
-  g.lineStyle(1, 0x2b2419, 1).strokePoints(flag, true);
-  if (progress < 1) {
-    // capture progress bar
-    g.fillStyle(0x2b2419, 0.8).fillRect(tileX(x) + 4, tileY(y) + TILE - 8, TILE - 8, 5);
-    g.fillStyle(0xd4a017, 1).fillRect(tileX(x) + 4, tileY(y) + TILE - 8, (TILE - 8) * (1 - progress), 5);
-  }
+  g.fillStyle(SIDE_COLORS[owner].trim, 1);
+  if (owner === 'union') g.fillPoints(starPoints(px + (way * (W + 2)) / 2, fy + H / 2 + 0.5, 5), true);
+  else g.fillRect(Math.min(px + way * 4, px + way * 17), fy + H / 2 - 1.5, 13, 3);
+  g.lineStyle(2, 0x2b2419, 1).strokePoints(flag, true);
 }
 
 /**

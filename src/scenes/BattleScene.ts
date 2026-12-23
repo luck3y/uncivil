@@ -379,6 +379,8 @@ export class BattleScene extends Phaser.Scene {
     this.drawWayOff();
     this.drawLabels();
     this.flags = this.add.graphics();
+    this.flagsShown.clear();
+    this.flagTween = null;
     this.overlay = this.add.graphics();
     this.marchLabels = this.add.container(0, 0);
     this.unitLayer = this.add.container(0, 0);
@@ -1472,7 +1474,7 @@ export class BattleScene extends Phaser.Scene {
       items.push({
         label: 'Capture',
         fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'capture' }),
-        help: "Start taking this objective. Each turn here takes the unit's strength from 20 capture points. Moving off resets the count.",
+        help: `Start taking this objective. Each turn here takes the unit's strength from 20 capture points. ${hasRule(this.state, 'contested') ? 'If the unit leaves, the enemy has to win them back.' : 'Moving off resets the count.'}`,
       });
     }
     if (!task || task.work) {
@@ -1823,9 +1825,47 @@ export class BattleScene extends Phaser.Scene {
     this.drawArrivals();
     this.drawCrabs();
     this.drawFires();
+    this.raiseFlags();
+  }
+
+  /** How high each objective's flag is drawn now, and whose it is. */
+  private flagsShown = new Map<string, { owner: Side; height: number }>();
+  private flagTween: Phaser.Tweens.Tween | null = null;
+
+  /** Slide each objective's flag to where it belongs: down as it is taken, up as it is won back, and a new owner's up from the foot. */
+  private raiseFlags() {
+    this.flagTween?.stop();
+    this.flagTween = null;
+    const moves = this.state.objectives.map((o) => {
+      const to = o.owner === o.capturedBy ? 1 : o.capturePoints / 20;
+      const was = this.flagsShown.get(o.id);
+      const from = !was ? to : was.owner === o.owner ? was.height : 0;
+      this.flagsShown.set(o.id, { owner: o.owner, height: from });
+      return { id: o.id, from, to };
+    });
+    this.drawFlags();
+    if (moves.every((m) => m.from === m.to)) return;
+    this.flagTween = this.tweens.addCounter({
+      from: 0,
+      to: 1,
+      duration: 800,
+      ease: 'Sine.InOut',
+      onUpdate: (tween) => {
+        const k = tween.getValue() ?? 1;
+        for (const m of moves) this.flagsShown.get(m.id)!.height = m.from + (m.to - m.from) * k;
+        this.drawFlags();
+      },
+    });
+  }
+
+  private drawFlags() {
     this.flags.clear();
     for (const o of this.state.objectives) {
-      drawObjectiveFlag(this.flags, o.x, o.y, o.owner, o.capturePoints / 20);
+      const { owner, height } = this.flagsShown.get(o.id)!;
+      // on the right, unless that is off the map or a unit there would hide it and none would on the left
+      const open = (x: number) => x >= 0 && x < this.state.scenario.width && !unitAt(this.state, x, o.y);
+      const right = o.x === 0 || (o.x < this.state.scenario.width - 1 && (open(o.x + 1) || !open(o.x - 1)));
+      drawObjectiveFlag(this.flags, o.x, o.y, owner, height, right);
     }
   }
 

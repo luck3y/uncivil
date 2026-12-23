@@ -198,6 +198,11 @@ export const ADVANCED_RULES = [
   // campaign: only for campaigns, where they carry things from one battle to the next. A single battle ignores them.
   { id: 'zoc', name: 'Zones of control', help: 'A unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away.' },
   { id: 'flanking', name: 'Flanking', help: 'Each other friendly unit next to the target adds 10% to the damage, up to 30%. It works both ways, and the attack forecast shows it.' },
+  {
+    id: 'contested',
+    name: 'Contested ground',
+    help: "An objective part way through being taken doesn't go straight back to being held when the attackers leave it. Its owner has to win it back: at the end of the owner's turn, a unit standing on it wins back its strength in points, and an empty one gets back 2. The attackers can pick up where they left off.",
+  },
   { id: 'evalbar', name: 'Eval bar', help: "A bar down the map's left edge shows who is winning and by how much, like a chess engine's. Hover over it for each side's chance." },
   {
     id: 'veterans',
@@ -580,7 +585,25 @@ export function wait(_state: GameState, unit: Unit): void {
   unit.moved = true;
 }
 
+/** Points an objective gets back each turn with nobody on it, under the rule Contested ground. */
+const DRIFT = 2;
+
+/** Contested ground: at the end of its owner's turn, an objective wins back some of what the enemy has taken of it. */
+function winBack(state: GameState): void {
+  if (!hasRule(state, 'contested') || crabAlive(state)) return;
+  for (const o of state.objectives) {
+    if (o.owner !== state.active || o.owner === o.capturedBy || o.capturePoints >= CAPTURE_POINTS) continue;
+    const u = unitAt(state, o.x, o.y);
+    if (u && u.side !== o.owner) continue;
+    const by = u && fights(u) ? Math.max(DRIFT, displayHp(u)) : DRIFT;
+    o.capturePoints = Math.min(CAPTURE_POINTS, o.capturePoints + by);
+    const now = o.capturePoints === CAPTURE_POINTS ? 'safe again' : `${o.capturePoints} of ${CAPTURE_POINTS}`;
+    state.log.push(u ? `${o.name} won back by ${u.name} (${now})` : `${o.name} recovers (${now})`);
+  }
+}
+
 function resetAbandonedCaptures(state: GameState): void {
+  if (hasRule(state, 'contested')) return; // it has to be won back
   for (const o of state.objectives) {
     if (o.owner === o.capturedBy) continue;
     const u = unitAt(state, o.x, o.y);
@@ -615,6 +638,7 @@ export interface TurnStartInfo {
 export function endTurn(state: GameState): TurnStartInfo {
   if (state.result) return { arrived: [], events: [] };
   const sc = state.scenario;
+  winBack(state);
   const next = otherSide(state.active);
   if (next === sc.firstSide) {
     // the turns the giant crab held the battle up do not count

@@ -480,7 +480,8 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
     // Defenders: sit on threatened objectives so they cannot be captured.
     const obj = objectiveAt(state, tile.x, tile.y);
     if (obj && obj.owner === u.side && obj.capturedBy !== u.side && !stats.guns) {
-      const threat = enemies.some((e) => manhattan(e, obj) <= 8);
+      // or to win back what has been taken of them, under Contested ground
+      const threat = obj.capturePoints < CAPTURE_POINTS || enemies.some((e) => manhattan(e, obj) <= 8);
       if (threat) pos += 14;
     }
 
