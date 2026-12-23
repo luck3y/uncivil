@@ -351,6 +351,7 @@ const WEST = new Set([
   'kennesaw-1864',
   'atlanta-1864',
   'mobile-bay-1864',
+  'jonesborough-1864',
   'franklin-1864',
   'nashville-1864',
   'bentonville-1865',

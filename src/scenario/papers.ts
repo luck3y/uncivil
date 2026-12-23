@@ -1324,6 +1324,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'mobile-bay-confederate', caption: "Fort Morgan and our fleet, as drawn for a Yankee paper. Harper's Weekly, 1864." },
     },
   },
+  'jonesborough-1864': {
+    place: 'Jonesborough, Georgia',
+    wikipedia: wiki('Battle_of_Jonesborough'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'ATLANTA IS OURS!',
+        deck: "Hardee's line is broken at Jonesborough, and Hood blows up his own trains.",
+        text: "General Davis's corps went over the enemy's works at Jonesborough and came back with a general, eight guns and most of a brigade. That night Hood left Atlanta by the only road we had not found yet. General Slocum walked in the next day.\n\nThe railroad to Macon has been taken up for miles, heated, and tied around trees. General Sherman reports that it can be put back by anybody who is good at knots.",
+      },
+      confederate: {
+        headline: 'HARDEE HOLDS!',
+        deck: 'One corps stands against five at Jonesborough until dark.',
+        text: "General Cleburne's men stood six feet apart, and the enemy came at them from two sides. When it was too dark to shoot they were still there. An hour later they were not, and General Sherman is said to be looking for them.\n\nGeneral Hood is bringing the army out of Atlanta, and calls it a change of base. The editors have been asked not to say which base it has been changed to, and do not know.",
+      },
+    },
+    history: {
+      headline: 'ATLANTA IS OURS, AND FAIRLY WON',
+      deck: 'The last railroad is cut, and a corner is knocked off the last line.',
+      text: "Sherman marched six of his seven corps around Atlanta to cut the Macon railroad. On August 31, 1864, Hardee attacked them at Jonesborough and was thrown back. On September 1 Davis's corps broke into the bend in Hardee's line and took General Govan and 600 of his men. Cleburne closed the gap, and Hardee got away after dark.\n\nHood left Atlanta the same night, and blew up 28 cars of ammunition. The North had been tired of the war. Now it seemed to be winning, and in November it voted for Lincoln again.",
+      losses: 'Killed, wounded and missing on September 1: Union 1,272, Confederate about 1,400.',
+    },
+    pictures: {
+      union: { file: 'jonesborough-union', caption: "All that was left of Hood's ammunition train in Atlanta. Photograph by George N. Barnard, 1864." },
+      confederate: { file: 'jonesborough-confederate', caption: 'General Daniel C. Govan, who was captured with most of his brigade. Wartime tintype.' },
+    },
+  },
   'cedar-creek-1864': {
     place: 'Middletown, Virginia',
     wikipedia: wiki('Battle_of_Cedar_Creek'),

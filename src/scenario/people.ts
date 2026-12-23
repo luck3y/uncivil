@@ -107,6 +107,11 @@ const LIVES: Record<string, [page: string, years: string]> = {
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
   // Fort Sumter
+  // Jonesborough
+  baird: ['Absalom_Baird', '1824–1905'],
+  dgovan: ['Daniel_Govan', '1829–1911'],
+  jhlewis: ['Joseph_Horace_Lewis', '1824–1904'],
+  gpeste: ['George_P._Estey', '1829–1881'],
   // Appomattox Court House
   bgrimes: ['Bryan_Grimes', '1828–1880'],
   rmackenzie: ['Ranald_S._Mackenzie', '1840–1889'],
@@ -443,7 +448,6 @@ const WAITING: [id: string, name: string, side: Side, page: string, years: strin
   ['whfrench', 'William H. French', 'union', 'William_H._French', '1815–1881', 'His division made the first attack on the Sunken Road at Antietam. He later had the III Corps, until Meade blamed him for being slow at Mine Run.'],
   ['rwjohnson', 'Richard W. Johnson', 'union', 'Richard_W._Johnson', '1827–1897', 'Led a division at Stones River, Chickamauga and up Missionary Ridge, and was badly wounded at New Hope Church in 1864.'],
   ['jcrobinson', 'John C. Robinson', 'union', 'John_C._Robinson', '1817–1897', 'Led a division of the I Corps on the first day at Gettysburg. He lost a leg leading a charge near Spotsylvania, and was given the Medal of Honor for it.'],
-  ['baird', 'Absalom Baird', 'union', 'Absalom_Baird', '1824–1905', "Led a division of Thomas's corps at Chickamauga, at Chattanooga and on the March to the Sea. He won the Medal of Honor for leading a charge at Jonesborough."],
   ['swcrawford', 'Samuel W. Crawford', 'union', 'Samuel_W._Crawford', '1829–1892', 'Led the Pennsylvania Reserves at Gettysburg, where he took the flag from a surprised sergeant and carried it in the charge below Little Round Top.'],
   ['devens', 'Charles Devens', 'union', 'Charles_Devens', '1820–1891', 'Led the division at the end of the Union line at Chancellorsville, where Jackson struck first, and was wounded there for the third time. His men were the first to occupy Richmond in 1865.'],
   ['devin', 'Thomas C. Devin', 'union', 'Thomas_Devin', '1822–1878', 'Led a brigade of Buford\'s cavalry on the first morning at Gettysburg, and later a division under Sheridan. He was called "Buford\'s Hard Hitter".'],

@@ -28,6 +28,7 @@ import { GETTYSBURG } from './gettysburg';
 import { GLORIETA } from './glorieta';
 import { HAMPTON_ROADS } from './hamptonroads';
 import { ISLAND_10 } from './island10';
+import { JONESBOROUGH } from './jonesborough';
 import { KENNESAW } from './kennesaw';
 import { MEMPHIS } from './memphis';
 import { NEW_MARKET } from './newmarket';
@@ -61,7 +62,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, COLD_HARBOR, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, COLD_HARBOR, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, JONESBOROUGH, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -345,6 +346,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "Sherman is at the edge of Atlanta, Grant is stuck in front of Petersburg, and the newspapers have run out of patience with both. On the Gulf, blockade runners still slip in and out of Mobile under the guns of two forts. David Farragut has wanted to stop that for two years. He has his monitors at last, and he is not waiting for anybody else.",
     confederate:
       "Atlanta is under siege, and Lee is pinned at Petersburg. Mobile is still open, and through it come rifles, medicine and boots. Two forts guard the bay, with torpedoes across the entrance, and an old admiral who once commanded the Virginia at Hampton Roads. Franklin Buchanan has a new ironclad, three small gunboats, and no intention of staying in harbor.",
+  },
+  [JONESBOROUGH.id]: {
+    union:
+      "Atlanta would not be taken by storm in July, nor by shells in August. So Sherman has put his army on the road with fifteen days' rations, and walked it around the city. The railroad to Macon is the last one that Hood has. As of yesterday he does not have that either. Hardee is standing on what is left of it.",
+    confederate:
+      "For a day Hood believed that Sherman had gone home. Then the telegraph to Macon stopped. Hardee was sent to Jonesborough with two corps to drive the enemy into the river, and the enemy did not go. Last night Hood called one of the corps back. Atlanta is to be given up, and somebody has to hold the door while the army leaves.",
   },
   [CEDAR_CREEK.id]: {
     union:

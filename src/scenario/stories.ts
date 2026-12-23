@@ -25,9 +25,6 @@ export const STORIES: Record<string, Story> = {
   jcrobinson: {
     note: 'West Point expelled him for insubordination, and the army took him back the next year. In 1861 he held Fort McHenry with 60 men by making it look as if many more were about to arrive.',
   },
-  baird: {
-    note: 'He taught mathematics at West Point before the war. One of his students was James McNeill Whistler, who did better as a painter.',
-  },
   swcrawford: {
     note: 'He was the army doctor at Fort Sumter, and commanded some of its guns when the first shots were fired. Four years later he was at Appomattox. Very few men saw both the beginning and the end.',
   },
@@ -126,6 +123,18 @@ export const STORIES: Record<string, Story> = {
   },
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
+  },
+  baird: {
+    note: "He taught mathematics at West Point before the war. One of his students was James McNeill Whistler, who did better as a painter. Sherman complained that his division did not like to attack. At Jonesborough he rode in with the first line, to make certain that nobody could say so again. In 1896 he was given the Medal of Honor for it.",
+  },
+  dgovan: {
+    note: "He dug for gold in California in 1849, and was a deputy sheriff in Sacramento before he grew cotton in Arkansas. He led his brigade under Cleburne to the end. At Jonesborough he was captured with most of it, and was exchanged within weeks for George Stoneman, a Union general who had been captured in a raid that was meant to free prisoners. He had fourteen children.",
+  },
+  jhlewis: {
+    note: "A lawyer from Glasgow, Kentucky, who led the Orphan Brigade in its last years. Kentucky stayed in the Union, so its Confederates could not go home while the war lasted. After Jonesborough the brigade was given horses, and fought Sherman on his way to the sea. Lewis went to Congress later, and was chief justice of Kentucky's highest court.",
+  },
+  gpeste: {
+    note: "A lawyer from Toledo, Ohio, who shared an office with Morrison Waite, later Chief Justice of the United States. His name is spelled Este or Estey, depending on who is asked. His brigade was the first over the works at Jonesborough. He was wounded in the leg there, and lost about 330 of his 1,139 men in under an hour.",
   },
   bgrimes: {
     note: "A North Carolina planter who began the war as a major and ended it as the last major general made in Lee's army. A horse fell on him at Seven Pines, and another kicked him out of the Maryland campaign. He led the army's last attack, and was so angry about the surrender that Gordon had to talk him out of riding away. In 1880 a hired assassin shot him, to keep him from giving evidence at a trial.",

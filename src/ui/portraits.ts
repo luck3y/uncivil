@@ -180,6 +180,10 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Jonesborough
+  dgovan: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
+  jhlewis: { face: 'round', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
+  gpeste: { face: 'oval', hair: DARK, style: 'short', moustache: 'thick', brow: 'calm' },
   // Appomattox Court House
   bgrimes: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
   rmackenzie: { face: 'oval', hair: BROWN, style: 'short', beard: 'sideburns', brow: 'stern' },
@@ -655,9 +659,9 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
     who: [
       'rtaylor', 'cswinder', 'crwheat', 'jwlatimer',
       'ghgordon', 'bgrimes', 'rmackenzie', 'eparker',
-      'wmclean',
+      'wmclean', 'dgovan', 'jhlewis', 'gpeste',
       // drawn, and waiting for their battles: the Gallery would show them under their ids. Add them in this order, which is their place on the sheet
-      // 'dgovan', 'jhlewis', 'gpeste', 'hinks', 'shelby', 'marmaduke', 'blunt',
+      // 'hinks', 'shelby', 'marmaduke', 'blunt',
     ],
   },
   // Prairie Grove and Fort Fisher, drawn and waiting too, with room for 11 more
@@ -764,6 +768,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'atlanta-1864': ['train', 'infantry', 'gun'],
   'crater-1864': ['fort', 'charge', 'flag'],
   'mobile-bay-1864': ['ironclad', 'fort', 'gun'],
+  'jonesborough-1864': ['train', 'charge', 'officer'],
   'cedar-creek-1864': ['camp', 'cavalry', 'horsemen'],
   'franklin-1864': ['charge', 'infantry', 'gun'],
   'nashville-1864': ['fort', 'horsemen', 'charge'],

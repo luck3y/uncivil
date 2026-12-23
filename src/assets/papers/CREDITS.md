@@ -59,6 +59,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `fort-sanders-confederate.jpg` | Kurz & Allison, Chicago, 1891 (Library of Congress) | Public domain | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Assault_on_Fort_Sanders_LCCN91721203.jpg) |
 | `appomattox-union.jpg` | Timothy H. O'Sullivan, April 1865 (Library of Congress) | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Appomattox_Court_House_by_Timothy_O%27Sullivan.jpg>) |
 | `appomattox-confederate.jpg` | Unknown, about the 1860s (UNC Libraries) | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:General_Bryan_Grimes,_CSA.jpg>) |
+| `jonesborough-union.jpg` | George N. Barnard, 1864 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Atlanta,_GA,_1864._Destruction_of_Hood%27s_Ordnance_train,_Georgia_Central_Railroad.jpg>) |
+| `jonesborough-confederate.jpg` | Unknown, between 1861 and 1865 (Butler Center for Arkansas Studies) | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Brig._Gen._Daniel_Chevilette_Govan,_C.S.A.jpg>) |
 | `winchester-union.jpg` | Mathew Brady, between 1860 and 1865 (National Archives) | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Gen._Nathaniel_P._Banks_-_NARA_-_526088.jpg>) |
 | `winchester-confederate.jpg` | Unknown, between 1860 and 1870 (Library of Congress) | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Richard_Taylor.jpg>) |
 | `monocacy-union.jpg` | Unknown, about 1865 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Lew_Wallace_(ca._1865).jpg>) |

@@ -1106,6 +1106,33 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: ['c_tennessee'] }),
   ],
 
+  'jonesborough-1864': [
+    army('Army of the Cumberland', 'Thomas', '', [
+      corps('XIV Corps', 'Jefferson C. Davis', '', [
+        div('1st Division', 'William P. Carlin', 'u_edie u_moore u_mtaylor u_prescott'),
+        div('2nd Division', 'James D. Morgan', 'u_lum u_mitchell u_dilworth u_barnett'),
+        div('3rd Division', 'Baird', 'u_este u_walker u_gleason'),
+      ]),
+      corps('IV Corps', 'Stanley', '', [
+        div('1st Division', 'Kimball', 'u_kirby u_jtaylor u_grose'),
+        div('2nd Division', 'John Newton', 'u_opdycke u_wagner'),
+      ]),
+    ], { at: { x: 4, y: -1 } }),
+    army('Army of the Tennessee', 'Howard', '', [
+      corps('XV Corps', 'Logan', 'u_degress', [
+        div('2nd Division', 'Hazen', 'u_tjones'),
+        div('4th Division', 'William Harrow', 'u_oliver u_walcutt'),
+      ]),
+    ], { at: { x: 0, y: 11 } }),
+    army('Army of Tennessee', 'Hood', '', [
+      corps("Hardee's Corps", 'Hardee', 'c_hoxton', [
+        div("Cleburne's Division", 'Mark P. Lowrey', 'c_govan c_granbury c_lowrey c_mercer c_angleguns'),
+        div("Bate's Division", 'John C. Brown', 'c_lewis c_tbsmith c_hrjackson c_finley'),
+        div("Cheatham's Division", 'John C. Carter', 'c_vaughan c_maney c_carter c_strahl c_gist'),
+      ]),
+      corps("Lee's Corps", 'Stephen D. Lee', 'c_pettus', [], { at: 'away' }),
+    ], { at: 'away' }),
+  ],
   'cedar-creek-1864': [
     army('Army of the Shenandoah', 'Wright', '', [
       corps('VI Corps', 'Ricketts', 'u_tompkins', [
