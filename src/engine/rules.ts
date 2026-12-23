@@ -712,6 +712,18 @@ export function leavesMap(state: GameState, u: Unit): boolean {
   return !!e && u.side === e.side && u.x === e.x && (!e.rows || (u.y >= e.rows[0] && u.y <= e.rows[1])) && (!e.civilians || inCare(u));
 }
 
+/** Whether a unit counts toward getting away, wherever it stands. */
+export const mayLeave = (state: GameState, u: Unit): boolean => {
+  const e = state.scenario.exit;
+  return !!e && u.side === e.side && (!e.civilians || inCare(u)) && !state.scenario.aground?.includes(u.id);
+};
+
+/** Whether the objective is about this unit: it has to get away, or be kept safe. It gets a star on the map. */
+export const isKeyUnit = (state: GameState, u: Unit): boolean => {
+  const { annihilation, flagship, protect } = state.scenario;
+  return mayLeave(state, u) || (!annihilation && flagship?.unit === u.id) || (protect?.side === u.side && inCare(u));
+};
+
 /** Takes a unit off the map by the way off, counting it as got away. */
 export function escape(state: GameState, u: Unit): void {
   state.units = state.units.filter((v) => v !== u);

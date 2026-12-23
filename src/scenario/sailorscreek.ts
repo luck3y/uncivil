@@ -183,7 +183,7 @@ export const SAILORS_CREEK: Scenario = {
       "Crook's horsemen are on Pride's Church Road. Custer comes up by Marshall's Crossroads on turn 2, and Devin's men on turn 3. They have to hold the road until the infantry comes.",
       'The Sixth Corps comes down the road from Deatonville, and the Second Corps north of it, on turns 5 and 6.',
       'They can leave anywhere on the west edge of the map. Most will try the crossroads, but Gordon may take the double bridges in the north.',
-      "VICTORY: Keep eight of the Confederate units from leaving by the west edge until dark (the end of turn 12), or break Lee's rear guard (reduce it below 10% strength).",
+      "VICTORY: Let no more than seven Confederate units leave by the west edge until dark (the end of turn 12), or break Lee's rear guard (reduce it below 10% strength).",
       'DEFEAT: Eight of them get away, or your army falls below 10% strength.',
     ],
     confederate: [
@@ -191,7 +191,7 @@ export const SAILORS_CREEK: Scenario = {
       'The enemy has cavalry in front of you. Before evening he will have two corps of infantry behind you as well. Do not wait for them.',
       "There are two ways out: by the ford and Marshall's Crossroads, or by the Jamestown Road and the double bridges. Gordon arrives behind the rest on turns 3 and 4.",
       'Your brigades are the size of regiments. Go through the enemy where you can, and around him where you cannot.',
-      'VICTORY: Move eight units off the west edge of the map before dark (the end of turn 12), or break the Union force (reduce it below 10% strength).',
+      'VICTORY: Move any eight of your units, all marked with a star, off the west edge of the map before dark (the end of turn 12), or break the Union force (reduce it below 10% strength).',
       'DEFEAT: It is dark and fewer than eight have got away, or your force falls below 10% strength.',
     ],
   },

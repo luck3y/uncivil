@@ -41,6 +41,8 @@ import {
   pendingReinforcements,
   previewArrival,
   inCare,
+  isKeyUnit,
+  mayLeave,
   reachableTiles,
   scattered,
   contestHolder,
@@ -72,7 +74,7 @@ import { makeMedal, makeStar } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { addAudioControls, addToggle, BTN_W } from '../ui/musicToggle';
 import { getTally, recordTest, resetTally, tallyDetail, tallyLine } from '../ui/balanceTest';
-import { centerX, centerY, drawObjectiveFlag, drawTerrain, makeArrivalArrow, makeGhostUnit, makeUnitCounter, makeUnitIcon, tileX, tileY } from '../ui/draw';
+import { centerX, centerY, drawObjectiveFlag, drawTerrain, drawUnitBoxes, makeArrivalArrow, makeGhostUnit, makeUnitCounter, makeUnitIcon, tileX, tileY } from '../ui/draw';
 import { frontPages, loadPicture, loadPictures, showPapers, type FrontPage } from '../ui/newspaper';
 import { CRAB_PRINT, PAPERS } from '../scenario/papers';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
@@ -243,6 +245,8 @@ export class BattleScene extends Phaser.Scene {
   private routText!: Phaser.GameObjects.Text;
   /** One line per objective in the side panel; pointing at one flashes the place on the map. */
   private objRows: Phaser.GameObjects.Text[] = [];
+  /** Draws what the objective under the pointer is about again: its units may have moved. */
+  private repointObjective: (() => void) | null = null;
   private objFlash: Phaser.GameObjects.Container | null = null;
   private infoText!: Phaser.GameObjects.Text;
   /** The commander's portrait and name plate, or the corps key, above or below the info text. */
@@ -1753,7 +1757,7 @@ export class BattleScene extends Phaser.Scene {
     this.views.clear();
     for (const u of this.state.units) {
       const mine = u.side === this.state.active;
-      const v = makeUnitCounter(this, u, mine, corpsOf(this.state).byUnit.get(u.id), mine, veteranStars(this.state, u));
+      const v = makeUnitCounter(this, u, mine, corpsOf(this.state).byUnit.get(u.id), mine, veteranStars(this.state, u), isKeyUnit(this.state, u));
       this.unitLayer.add(v);
       this.views.set(u.id, v);
       this.lastSeen.set(u.id, { x: u.x, y: u.y });
@@ -2148,8 +2152,69 @@ export class BattleScene extends Phaser.Scene {
     makeButton(this, x + w - 124, GAME_H - 70, 110, 46, 'Main Menu', () => this.askToLeave(), { fontSize: 15 });
   }
 
+  /** What a line of the objective is about, by its place under the heading (0 is the first ★): its units, or a place. */
+  private objectiveLine(line: number): Phaser.GameObjects.Container | null {
+    const sc = this.state.scenario;
+    if (line < 0 || sc.annihilation || liveCrabs(this.state).length) return null;
+    const units = (f: (u: Unit) => boolean) => {
+      const found = this.state.units.filter(f);
+      return found.length ? drawUnitBoxes(this, found) : null;
+    };
+    const flagship = (u: Unit) => u.id === sc.flagship?.unit;
+    if (sc.protect) return units((u) => u.side === sc.protect!.side && inCare(u));
+    if (sc.exit) {
+      if (line === 0) return units((u) => mayLeave(this.state, u));
+      if (sc.flagship) return units(flagship);
+      const { x, by, rows } = sc.exit;
+      const [from, to] = rows ?? [0, sc.height - 1];
+      const tiles = Array.from({ length: to - from + 1 }, (_, i) => ({ x, y: from + i }));
+      return drawPlaces(this, [{ x, y: from, name: (by ?? `the ${x === 0 ? 'west' : 'east'} edge`).replace(/^the /, 'The '), tiles }]);
+    }
+    if (sc.flagship) return units(flagship);
+    if (sc.contest) return drawPlaces(this, [sc.contest]);
+    return null;
+  }
+
+  /** Point at a line of an objective that is not a place to capture, and what it is about flashes on the map. */
+  private watchObjectiveText() {
+    const t = this.objText;
+    let shown = -1;
+    let over: Phaser.Input.Pointer | null = null;
+    const hide = () => {
+      if (this.objFlash) this.tweens.killTweensOf(this.objFlash);
+      this.objFlash?.destroy();
+      this.objFlash = null;
+      shown = -1;
+    };
+    const point = (pointer: Phaser.Input.Pointer) => {
+      over = pointer;
+      const lines = t.getWrappedText(t.text);
+      const row = Math.min(lines.length - 1, Math.max(0, Math.floor(((pointer.worldY - t.y) / t.height) * lines.length)));
+      // a long line can take two rows: count the stars down to here
+      const line = lines.slice(0, row + 1).filter((l) => l.startsWith('★')).length - 1;
+      if (line === shown) return;
+      hide();
+      shown = line;
+      this.objFlash = this.objectiveLine(line)?.setDepth(60) ?? null;
+      if (this.objFlash) this.tweens.add({ targets: this.objFlash, alpha: { from: 1, to: 0.15 }, duration: 320, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+    };
+    t.setInteractive().on('pointerover', point).on('pointermove', point).on('pointerout', () => {
+      over = null;
+      hide();
+    });
+    this.repointObjective = () => {
+      if (over) {
+        hide();
+        point(over);
+      }
+    };
+  }
+
   private buildObjectiveRows(x: number, y: number, w: number) {
     this.objFlash = null;
+    this.repointObjective = null;
+    const sc = this.state.scenario;
+    if (sc.exit || sc.flagship || sc.protect || sc.contest) this.watchObjectiveText();
     this.objRows = this.state.objectives.map((o, i) => {
       const row = this.add.text(x, y + i * 19, '', { ...lettering(13), color: INK }).setFixedSize(w, 19).setInteractive({ useHandCursor: true });
       const hide = () => {
@@ -2227,11 +2292,11 @@ export class BattleScene extends Phaser.Scene {
         `Objective, until night after turn ${sc.turnLimit}\n★ ${SIDE_COLORS[side].name} ${sc.protect.wagons ? 'wagons' : 'civilians'}: ${left} of ${left + gone} safe\n★ ${SIDE_COLORS[side].name} lose if ${lose} are ${sc.protect.wagons ? 'taken' : 'scattered'}`,
       );
     } else if (sc.exit) {
-      const { side, need, what } = sc.exit;
+      const { need, what } = sc.exit;
       const edge = sc.exit.x === 0 ? 'west' : 'east';
       const flag = sc.flagship && getUnit(this.state, sc.flagship.unit);
-      if (sc.flagship) this.objText.setText(`Objective, before night after turn ${sc.turnLimit}\n★ Got away by ${sc.exit.by ?? `the ${edge} edge`}: ${this.state.escaped.length} of ${need}\n★ ${sc.flagship.name}: ${flag ? `strength ${displayHp(flag)}/10` : 'lost'}`);
-      else this.objText.setText(`Objective, ${sc.dark ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${this.state.escaped.length} of ${need} ${sc.exit.did ? 'past' : 'got away'}\n★ ${sc.exit.by ? `They leave by ${sc.exit.by}` : `${SIDE_COLORS[side].name} units leave by the ${edge} edge`}`);
+      if (sc.flagship) this.objText.setText(`Objective, before night after turn ${sc.turnLimit}\n★ Stars out by ${sc.exit.by ?? `the ${edge} edge`}: ${this.state.escaped.length} of ${need}\n★ ${sc.flagship.name}: ${flag ? `strength ${displayHp(flag)}/10` : 'lost'}`);
+      else this.objText.setText(`Objective, ${sc.dark ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${this.state.escaped.length} of ${need} ${sc.exit.did ? 'past' : 'away'}\n★ Any with a star, by ${sc.exit.by ?? `the ${edge} edge`}`);
     } else if (sc.flagship) {
       const { side, unit, name } = sc.flagship;
       const ship = getUnit(this.state, unit);
@@ -2268,6 +2333,7 @@ export class BattleScene extends Phaser.Scene {
     }
     const humanTurn = this.controllers[s] === 'human' && (this.mode === 'idle' || this.mode === 'selected');
     this.endTurnBtn.setEnabled(humanTurn);
+    this.repointObjective?.();
     this.refreshInfo();
   }
 

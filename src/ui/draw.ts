@@ -100,13 +100,20 @@ export type CorpsMark = { color: number; mark: string };
  * A unit on the map in the chosen style. `dimIfActed` dims it once it has acted; `ready` marks it with a yellow !
  * while it still has to act, for the side whose turn it is. `stars`: its veteran stars, along the bottom.
  */
-export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true, corps?: CorpsMark, ready = false, stars = 0): Phaser.GameObjects.Container {
+export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true, corps?: CorpsMark, ready = false, stars = 0, key = false): Phaser.GameObjects.Container {
   const c = getUnitStyle() === 'modern' ? makeModernUnit(scene, u, dimIfActed) : makeTraditionalUnit(scene, u, dimIfActed);
   if (corps) c.add(makeCorpsFlag(scene, 21, -14, corps, 'right'));
   if (u.stunned) {
     // dazed: three small stars over its head
     const g = scene.add.graphics();
     for (const [x, y] of [[-9, -19], [0, -23], [9, -19]]) g.fillStyle(0x1a1a1a, 1).fillRect(x - 4, y - 2, 8, 4).fillRect(x - 2, y - 4, 4, 8).fillStyle(0xfff2a8, 1).fillRect(x - 3, y - 1, 6, 2).fillRect(x - 1, y - 3, 2, 6);
+    c.add(g);
+  }
+  if (key) {
+    // the objective is about this one: a gold star over its head, between the ! and the corps flag
+    const g = scene.add.graphics();
+    g.fillStyle(0x1a1a1a, 1).fillPoints(starPoints(0, -19, 10.5), true);
+    g.fillStyle(0xffd23c, 1).fillPoints(starPoints(0, -19, 7), true);
     c.add(g);
   }
   if (ready && !u.acted) {
@@ -135,6 +142,16 @@ const starPoints = (x: number, y: number, r: number) =>
     const d = i % 2 ? r * 0.45 : r;
     return new Phaser.Math.Vector2(x + Math.cos(a) * d, y + Math.sin(a) * d);
   });
+
+/** Orange boxes around units, to show which ones the objective means. */
+export function drawUnitBoxes(scene: Phaser.Scene, units: Unit[]): Phaser.GameObjects.Container {
+  const g = scene.add.graphics();
+  for (const u of units) {
+    g.fillStyle(0xff8a1f, 0.35).fillRect(tileX(u.x), tileY(u.y), TILE, TILE);
+    for (const [width, color] of [[8, 0x1a1a1a], [4, 0xff8a1f]]) g.lineStyle(width, color, 1).strokeRect(tileX(u.x), tileY(u.y), TILE, TILE);
+  }
+  return scene.add.container(0, 0, [g]);
+}
 
 /** A small picture of what a unit is, on its side's color, for the side panel: a soldier, a horse, a gun, a ship. */
 export function makeUnitIcon(scene: Phaser.Scene, u: Unit, x: number, y: number, size: number): Phaser.GameObjects.Container {
