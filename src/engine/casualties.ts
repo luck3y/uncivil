@@ -248,6 +248,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 841, killed: 96, wounded: 520, missing: 225 }, confederate: { total: 520, killed: 43, wounded: 474, missing: 3 } },
     note: WIKI,
   },
+  'resaca-1864': {
+    strength: { union: side('about 110,000', 110000), confederate: side('about 60,000', 60000) },
+    losses: { union: { total: 'between 2,700 and 4,000' }, confederate: { total: 'about 2,800' } },
+    note: 'The whole armies, over the three days from May 13 to 15. ' + WIKI,
+  },
   'cold-harbor-1864': {
     strength: { union: side('108,000 to 117,000', 112500), confederate: side('59,000 to 62,000', 60500) },
     losses: { union: { total: 12738, killed: 1845, wounded: 9077, missing: 1816 }, confederate: { total: 5287, killed: 788, wounded: 3376, missing: 1123 } },

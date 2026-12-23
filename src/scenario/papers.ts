@@ -1162,6 +1162,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'new-market-confederate', caption: 'The charge of the cadets. Painted for the Institute by one of its old students, Benjamin West Clinedinst, 1914.' },
     },
   },
+  'resaca-1864': {
+    place: 'Resaca, Georgia',
+    wikipedia: wiki('Battle_of_Resaca'),
+    realWinner: 'neither',
+    won: {
+      union: {
+        headline: 'FOUR GUNS AT RESACA!',
+        deck: 'Indiana men go over the wall, and Johnston goes over the river.',
+        text: "General Hooker's men crossed a ravine at Resaca and took a battery that had been in everybody's way. In front was the 70th Indiana, led by Colonel Harrison, a lawyer. He argued his case with the bayonet, and it was settled in his favor.\n\nGeneral Hovey's new division, for which only bachelors were accepted, was present. General Johnston is moving south, and says that he meant to.",
+      },
+      confederate: {
+        headline: 'SHERMAN CHECKED!',
+        deck: 'Johnston holds the line from river to river.',
+        text: 'The enemy came at the angle at Resaca all afternoon, and by nightfall he was no nearer to Atlanta than at noon. Our battery is still where it was put.\n\nGeneral Johnston has since moved the army to the south, where it will be able to beat General Sherman again. General Hood, who was baptized last week, was in the thick of it, and is said to be quite dry.',
+      },
+    },
+    history: {
+      headline: 'TWO ATTACKS AND A FERRY',
+      deck: 'Both generals attack at Resaca. The river decides.',
+      text: 'On May 15, 1864, Hooker attacked an angle in the Confederate line and overran a battery of four guns. Nobody could stay beside them. They stood between the armies until dark, when Union soldiers dug through the wall and pulled them out with ropes. At four o\'clock Hood attacked the other end of the line, and was thrown back.\n\nMeanwhile a Union division had crossed the river some miles below. Johnston could not leave it there, and withdrew in the night. The colonel in front at the battery, Benjamin Harrison, was elected President in 1888.',
+      losses: 'Killed, wounded and missing, May 13 to 15: Union 2,747, Confederate 2,800. Other counts put the Union loss at 4,000.',
+    },
+    pictures: {
+      union: { file: 'resaca-union', caption: 'Trees at Resaca after the battle. Photograph by George N. Barnard.' },
+      confederate: { file: 'resaca-confederate', caption: 'Confederate works above the railroad at Resaca. Photograph by George N. Barnard.' },
+    },
+  },
   'cold-harbor-1864': {
     place: 'Cold Harbor, Virginia',
     wikipedia: wiki('Battle_of_Cold_Harbor'),

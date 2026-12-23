@@ -291,11 +291,11 @@ export const COLD_HARBOR: Scenario = {
 
   edge: {
     union: {
-      text: "Because Sigel won at New Market, Lee has had to send men to the Valley, and Grant can thin his lines elsewhere: Wheaton's Pennsylvanians join Wright.",
+      text: "Because Sherman broke Johnston's line at Resaca, Richmond has had to send men to Georgia, and Grant can thin his lines elsewhere: Wheaton's Pennsylvanians join Wright.",
       unit: { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Neill's 1st Brigade (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 21, y: 8, hp: 77 },
     },
     confederate: {
-      text: "Because the Valley is safe after New Market, Lee has men to spare for the gap in the line: Gregg's Texans stand behind it.",
+      text: "Because Johnston held at Resaca, Georgia needs no help from Virginia, and Lee has men to spare for the gap in the line: Gregg's Texans stand behind it.",
       unit: { id: 'c_gregg', side: 'confederate', type: 'infantry', name: "Field's Texas Brigade (Gregg)", leader: 'Brig. Gen. John Gregg', x: 8, y: 6, hp: 50, order: { kind: 'defend', x: 8, y: 6, radius: 1 } },
     },
   },

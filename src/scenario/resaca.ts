@@ -1,0 +1,337 @@
+// Battle of Resaca, the second day, May 15, 1864
+//
+// One tile is very roughly 250 yards, and north is up. A unit is a brigade. Both armies attack. Hooker goes for the angle in Hood's line,
+// where a battery sits eighty yards in front of everybody else. At four o'clock Hood goes for the end of the Union line, by the railroad.
+//
+// Not here: the first day, when the same end of the line was nearly lost, and one battery saved it; McPherson's army, west of Resaca; Palmer's
+// corps, which was told to sit still; Sweeny's division, crossing the river at Lay's Ferry, miles away, which settled the matter.
+//
+// Real: that Sherman told McPherson "Well, Mac, you have missed the opportunity of a lifetime"; that Bishop Polk baptized Hood that week, by
+// candlelight; that Harrison's regiment led the charge into the battery, and that the guns stood between the lines until dark, when the parapet was dug
+// open and they were dragged out with ropes; that Johnston tried to call off Hood's attack too late; that Hovey would take only unmarried men, so that
+// people called his men "Hovey's babies", and that they would not go forward; and that Ambrose Bierce was there drawing maps, and later wrote
+// "Killed at Resaca". What they say here is made up, except for Sherman to McPherson.
+//
+// Main sources: Wikipedia's "Battle of Resaca", and its articles on Benjamin Harrison, Ambrose Bierce and Alvin P. Hovey.
+//
+// Map legend:  .=fields  ==road  #=railroad  f=woods  h=hill  ~=river  B=bridge  s=trenches  t=Resaca  *=the two objectives: the battery, and the end of the Union line
+
+import type { GameState, Scenario, Side } from '../engine/types';
+import { RESACA_HISTORY } from './resacaHistory';
+
+const unit = (s: GameState, id: string) => s.units.find((u) => u.id === id);
+const left = (s: GameState, sd: Side) => s.units.filter((u) => u.side === sd).reduce((a, u) => a + u.hp, 0) / s.fielded[sd];
+const hold = (x: number, y: number, radius = 0) => ({ kind: 'defend' as const, x, y, radius });
+/** Waits here until turn `untilTurn`, as it did in the real battle, when the computer plays. */
+const until = (x: number, y: number, untilTurn: number, radius = 0) => ({ kind: 'defend' as const, x, y, radius, untilTurn });
+
+export const RESACA: Scenario = {
+  id: 'resaca-1864',
+  title: 'Resaca',
+  date: 'May 15, 1864',
+  blurb:
+    'Sherman wants Atlanta, and Johnston is dug in across the railroad that leads to it. Both generals have decided to attack. ' +
+    "Hooker goes for a battery that sticks out of the Confederate line. Hood goes for the end of the Union line. Whoever gets there first wins.",
+  history: RESACA_HISTORY,
+  terrainNames: { river: 'River', lane: 'Trenches', town: 'Resaca', rail: 'Western & Atlantic Railroad' },
+  width: 24,
+  height: 17,
+  map: [
+    'f..f.f..f...f=#..f.f~.f.',
+    '..f...f..f...=#.f...~..f',
+    '.~..f...f..f.=#...f.~...',
+    '.~f..f.f..f..=#.h*..~f..',
+    '..~.f..f.f.f.=#..f..~~..',
+    '.~...f...f.f.=#.f...f~..',
+    '..~.f..f.....=#..f.f.~..',
+    'f.~..f..f..f.=#.f..f.~.f',
+    '..~f..f..ff.f=#...f..~..',
+    '.f~.h...f..*.=#.f.f..~~.',
+    '..~..sssss..s=#ss..f..~.',
+    'f.~.s..f.ffss=#.fss...~f',
+    '..~.s.f....f.=#..f..f~..',
+    '.f~hs...f....=#.f....~.f',
+    '==B======t===t#...f.~~..',
+    '..~.s..f..t.tt#t..~~~.f.',
+    '~~~~~~~~~~~~~BB~~~~.f.f.',
+  ],
+  labels: [
+    { text: "Corput's battery", aka: ['the battery'], x: 9.9, y: 8.4, area: [[11, 9, 11, 9]] },
+    { text: 'The Union left', aka: ['the left', 'the end of the line'], x: 18.2, y: 2.2, area: [[17, 3, 17, 3]] },
+    { text: 'Resaca', aka: ['the town'], x: 10.6, y: 15.7, area: [[9, 14, 15, 15, 't']] },
+    { text: 'Western & Atlantic Railroad', aka: ['the railroad'], x: 16.9, y: 8.3, area: [[14, 0, 14, 16, '#B']] },
+    { text: 'Oostanaula River', aka: ['the river', 'the Oostanaula'], x: 5.2, y: 16.2, area: [[0, 16, 18, 16]] },
+    { text: 'Conasauga River', aka: ['the Conasauga'], x: 21.4, y: 7.4, area: [[20, 0, 23, 14, '~']] },
+    { text: 'Camp Creek', x: 1.6, y: 10.4, area: [[0, 0, 3, 15, '~B']] },
+    { text: 'To Dalton', x: 12.6, y: 0.4, area: [[13, 0, 13, 2]] },
+  ],
+  firstSide: 'union',
+  turnLimit: 12,
+  turnLimitWinner: 'confederate',
+  routThreshold: { union: 0.25, confederate: 0.3 },
+  objectives: [
+    { id: 'battery', name: "Corput's battery", x: 11, y: 9, owner: 'confederate', capturedBy: 'union' },
+    { id: 'unionleft', name: 'the Union left', x: 17, y: 3, owner: 'union', capturedBy: 'confederate' },
+  ],
+  nightfall: 'Night falls, and Johnston takes his whole army over the river in it.',
+
+  units: [
+    // ---- Union: Howard's Fourth Corps, on the right ----
+    { id: 'u_willich', side: 'union', type: 'infantry', name: "Wood's 1st Brigade (Willich)", leader: 'Brig. Gen. August Willich', x: 5, y: 5, hp: 66 },
+    { id: 'u_hazen', side: 'union', type: 'infantry', name: "Hazen's Brigade", leader: 'Brig. Gen. William B. Hazen', x: 6, y: 5, hp: 68 },
+    { id: 'u_harker', side: 'union', type: 'infantry', name: "Newton's 3rd Brigade (Harker)", leader: 'Brig. Gen. Charles Harker', x: 7, y: 4, hp: 66 },
+    { id: 'u_bridges', side: 'union', type: 'artillery', name: "Howard's Guns", leader: 'Capt. Lyman Bridges', x: 6, y: 4, hp: 68 },
+
+    // ---- Union: Hooker's Twentieth Corps: Butterfield and Geary in front of the battery ----
+    { id: 'u_ward', side: 'union', type: 'infantry', name: "Butterfield's 1st Brigade (Ward)", leader: 'Brig. Gen. William T. Ward', x: 11, y: 4, hp: 75 },
+    { id: 'u_coburn', side: 'union', type: 'infantry', name: "Butterfield's 2nd Brigade (Coburn)", leader: 'Col. John Coburn', x: 10, y: 3, hp: 71 },
+    { id: 'u_jwood', side: 'union', type: 'infantry', name: "Butterfield's 3rd Brigade (Wood)", leader: 'Col. James Wood', x: 9, y: 3, hp: 70 },
+    { id: 'u_candy', side: 'union', type: 'infantry', name: "Geary's 1st Brigade (Candy)", leader: 'Col. Charles Candy', x: 12, y: 3, hp: 68, order: until(12, 3, 4) },
+    { id: 'u_buschbeck', side: 'union', type: 'infantry', name: "Geary's 2nd Brigade (Buschbeck)", leader: 'Col. Adolphus Buschbeck', x: 12, y: 2, hp: 66, order: until(12, 2, 4) },
+    { id: 'u_ireland', side: 'union', type: 'infantry', name: "Geary's 3rd Brigade (Ireland)", leader: 'Col. David Ireland', x: 11, y: 2, hp: 66, order: until(11, 2, 4) },
+
+    // ---- Union: Williams's division, by the railroad, with nothing on its left but a river ----
+    { id: 'u_robinson', side: 'union', type: 'infantry', name: "Williams's 3rd Brigade (Robinson)", leader: 'Col. James S. Robinson', x: 17, y: 3, hp: 73, order: hold(17, 3) },
+    { id: 'u_ruger', side: 'union', type: 'infantry', name: "Williams's 2nd Brigade (Ruger)", leader: 'Brig. Gen. Thomas Ruger', x: 15, y: 4, hp: 71, order: hold(15, 4) },
+    { id: 'u_knipe', side: 'union', type: 'infantry', name: "Williams's 1st Brigade (Knipe)", leader: 'Brig. Gen. Joseph Knipe', x: 16, y: 4, hp: 71, order: hold(16, 4) },
+    { id: 'u_simonson', side: 'union', type: 'artillery', name: '5th Indiana Battery (Simonson)', leader: 'Capt. Peter Simonson', x: 17, y: 2, hp: 75, order: hold(17, 2) },
+
+    // ---- Confederate: Hindman's division, on the left of Hood's corps ----
+    { id: 'c_deas', side: 'confederate', type: 'infantry', name: "Deas's Alabamians", leader: 'Brig. Gen. Zachariah Deas', x: 5, y: 10, hp: 71, order: hold(5, 10) },
+    { id: 'c_manigault', side: 'confederate', type: 'infantry', name: "Manigault's Brigade", leader: 'Brig. Gen. Arthur Manigault', x: 6, y: 10, hp: 73, order: hold(6, 10) },
+    { id: 'c_tucker', side: 'confederate', type: 'infantry', name: "Tucker's Mississippians", leader: 'Brig. Gen. William Tucker', x: 7, y: 10, hp: 73, order: hold(7, 10) },
+    { id: 'c_walthall', side: 'confederate', type: 'infantry', name: "Walthall's Mississippians", leader: 'Brig. Gen. Edward Walthall', x: 8, y: 10, hp: 75, order: hold(8, 10) },
+
+    // ---- Confederate: Stevenson's division, and the battery in front of it ----
+    { id: 'c_corput', side: 'confederate', type: 'artillery', name: "Corput's Cherokee Battery", leader: 'Capt. Max Van Den Corput', x: 12, y: 9, hp: 78, order: hold(12, 9) },
+    { id: 'c_brown', side: 'confederate', type: 'infantry', name: "Brown's Tennesseans", leader: 'Brig. Gen. John C. Brown', x: 11, y: 9, hp: 79, order: hold(11, 9) },
+    { id: 'c_awreynolds', side: 'confederate', type: 'infantry', name: "Reynolds's Brigade", leader: 'Brig. Gen. Alexander W. Reynolds', x: 12, y: 10, hp: 77, order: hold(12, 10) },
+    { id: 'c_cumming', side: 'confederate', type: 'infantry', name: "Cumming's Georgians", leader: 'Brig. Gen. Alfred Cumming', x: 10, y: 10, hp: 75, order: hold(10, 10) },
+    { id: 'c_pettus', side: 'confederate', type: 'infantry', name: "Pettus's Alabamians", leader: 'Brig. Gen. Edmund Pettus', x: 12, y: 11, hp: 75, order: { kind: 'defend', x: 11, y: 10, radius: 1, reserveFor: 'battery' } },
+
+    // ---- Confederate: Stewart's division, on the right. It goes forward at four o'clock ----
+    { id: 'c_clayton', side: 'confederate', type: 'infantry', name: "Clayton's Alabamians", leader: 'Brig. Gen. Henry Clayton', x: 15, y: 10, hp: 81, order: until(15, 10, 5) },
+    { id: 'c_stovall', side: 'confederate', type: 'infantry', name: "Stovall's Georgians", leader: 'Brig. Gen. Marcellus Stovall', x: 16, y: 10, hp: 79, order: until(16, 10, 5) },
+    { id: 'c_baker', side: 'confederate', type: 'infantry', name: "Baker's Alabamians", leader: 'Brig. Gen. Alpheus Baker', x: 17, y: 11, hp: 77, order: until(17, 11, 5) },
+    { id: 'c_gibson', side: 'confederate', type: 'infantry', name: "Gibson's Louisianians", leader: 'Brig. Gen. Randall Gibson', x: 18, y: 11, hp: 77, order: until(18, 11, 6) },
+    { id: 'c_eldridge', side: 'confederate', type: 'artillery', name: "Eldridge's Guns", leader: 'Maj. J. W. Eldridge', x: 16, y: 11, hp: 75, order: hold(16, 11, 1) },
+
+    // ---- Confederate: Hardee's corps, facing Camp Creek ----
+    { id: 'c_lepolk', side: 'confederate', type: 'infantry', name: "Polk's Brigade", leader: 'Brig. Gen. Lucius Polk', x: 4, y: 11, hp: 73, order: hold(4, 11) },
+    { id: 'c_lowrey', side: 'confederate', type: 'infantry', name: "Lowrey's Brigade", leader: 'Brig. Gen. Mark P. Lowrey', x: 4, y: 13, hp: 75, order: hold(4, 12, 1) },
+  ],
+
+  reinforcements: [
+    {
+      turn: 4,
+      side: 'union',
+      units: [
+        { id: 'u_mcquiston', side: 'union', type: 'infantry', name: "Hovey's Recruits (McQuiston)", leader: 'Col. John C. McQuiston', x: 18, y: 0, hp: 49, order: hold(18, 2, 1) },
+        { id: 'u_swaine', side: 'union', type: 'infantry', name: "Hovey's Recruits (Swaine)", leader: 'Col. Peter T. Swaine', x: 19, y: 0, hp: 49, order: hold(18, 3, 1) },
+      ],
+    },
+    {
+      turn: 5,
+      side: 'confederate',
+      from: 'south',
+      units: [
+        { id: 'c_maney', side: 'confederate', type: 'infantry', name: "Maney's Tennesseans", leader: 'Brig. Gen. George Maney', x: 14, y: 14, hp: 77 },
+        { id: 'c_featherston', side: 'confederate', type: 'infantry', name: "Featherston's Mississippians", leader: 'Brig. Gen. Winfield Featherston', x: 15, y: 14, hp: 73 },
+      ],
+    },
+  ],
+
+  characters: [
+    { id: 'sherman', name: 'William T. Sherman', title: 'Maj. Gen., commanding in the West', side: 'union', at: { x: 3, y: -1 } },
+    { id: 'mcpherson', name: 'James B. McPherson', title: 'Maj. Gen., Army of the Tennessee', side: 'union', at: { x: 0, y: 12 } },
+    { id: 'howard', name: 'Oliver O. Howard', title: 'Maj. Gen., Fourth Corps', side: 'union', units: ['u_willich', 'u_hazen', 'u_harker', 'u_bridges'] },
+    { id: 'bierce', name: 'Ambrose Bierce', title: "1st Lt., map maker on Hazen's staff", side: 'union', at: { x: 5, y: 3 } },
+    { id: 'hooker', name: 'Joseph Hooker', title: 'Maj. Gen., Twentieth Corps', side: 'union', units: ['u_ward', 'u_coburn', 'u_jwood'] },
+    { id: 'geary', name: 'John W. Geary', title: 'Brig. Gen., Twentieth Corps', side: 'union', units: ['u_candy', 'u_buschbeck', 'u_ireland'] },
+    { id: 'bharrison', name: 'Benjamin Harrison', title: 'Col., 70th Indiana', side: 'union', at: { x: 11, y: 3 } },
+    { id: 'aswilliams', name: 'Alpheus S. Williams', title: 'Brig. Gen., Twentieth Corps', side: 'union', units: ['u_robinson', 'u_ruger', 'u_knipe', 'u_simonson', 'u_mcquiston', 'u_swaine'] },
+    { id: 'johnston', name: 'Joseph E. Johnston', title: 'Gen., Army of Tennessee', side: 'confederate', at: { x: 12, y: 15 } },
+    { id: 'hardee', name: 'William J. Hardee', title: "Lt. Gen., Hardee's Corps", side: 'confederate', units: ['c_lepolk', 'c_lowrey', 'c_maney', 'c_featherston'] },
+    { id: 'polk', name: 'Leonidas Polk', title: "Lt. Gen., Polk's Corps, and a bishop", side: 'confederate', at: { x: 8, y: 15 } },
+    { id: 'hood', name: 'John Bell Hood', title: "Lt. Gen., Hood's Corps", side: 'confederate', units: ['c_deas', 'c_manigault', 'c_tucker', 'c_walthall', 'c_eldridge'] },
+    { id: 'stevenson', name: 'Carter Stevenson', title: "Maj. Gen., Hood's Corps", side: 'confederate', units: ['c_corput', 'c_brown', 'c_awreynolds', 'c_cumming', 'c_pettus'] },
+    { id: 'apstewart', name: 'Alexander P. Stewart', title: "Maj. Gen., Hood's Corps", side: 'confederate', units: ['c_clayton', 'c_stovall', 'c_baker', 'c_gibson'] },
+    { id: 'narrator', name: 'May 1864', title: '', side: 'neutral' },
+  ],
+
+  briefing: {
+    union: [
+      "You command Sherman's left wing north of Resaca. The Confederates are dug in from river to river, with the railroad behind them.",
+      "There is one weak place. A battery of four guns stands in front of their line, where the line bends. Hooker's men can reach it through the woods.",
+      "Your own weak place is the left, by the railroad. It was nearly lost yesterday, and one battery saved it. Williams has it now. Hovey's division comes to help on turn 4, but it has never been in a battle.",
+      "Expect Hood to come out of his trenches about four o'clock (turn 6).",
+      "VICTORY: Capture Corput's battery, or break the Confederate army (reduce it below 30% strength).",
+      'DEFEAT: The Confederates capture the Union left, night falls (the end of turn 12), or your army falls below 25% strength.',
+    ],
+    confederate: [
+      "You command Johnston's right wing north of Resaca. Behind you is one river, and on your right is another. It is a good position, as long as nobody has to leave it in a hurry.",
+      "Stevenson holds the angle, with Corput's battery in front of it. It will be the first thing that they come for.",
+      "The end of the enemy's line is in the air, by the railroad. Stewart's four brigades are across from it. Two more brigades come up through Resaca on turn 5.",
+      "You can stay in the trenches until dark and win, or go and win sooner. General Hood has an opinion about that.",
+      'VICTORY: Capture the Union left, hold the battery until night (the end of turn 12), or break the Union army (reduce it below 25% strength).',
+      "DEFEAT: The Union captures Corput's battery, or your army falls below 30% strength.",
+    ],
+  },
+
+  events: [
+    {
+      id: 'intro',
+      trigger: 'start',
+      when: () => true,
+      lines: [
+        { speaker: 'narrator', text: 'One in the afternoon. A week ago McPherson was within sight of the railroad at Resaca, with hardly anybody in the way. He was careful, and went back. Now everybody is in the way.' },
+        { speaker: 'sherman', text: 'Well, Mac, you have missed the opportunity of a lifetime.', to: 'mcpherson', aside: '(He really did say it, three days earlier.)' },
+        { speaker: 'mcpherson', text: 'How long will you be bringing that up, General?' },
+        { speaker: 'sherman', text: 'That depends on how today goes. Hooker, there are four guns out in front of that angle. Bring me one.', to: 'hooker' },
+      ],
+    },
+    {
+      id: 'baptism',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 1,
+      lines: [
+        { speaker: 'hood', text: 'General Polk baptized me this week. I feel like a new man.', to: 'johnston' },
+        { speaker: 'johnston', text: 'And what does the new man propose?' },
+        { speaker: 'hood', text: 'To attack.' },
+        { speaker: 'polk', text: 'It washes away sins, General. It does not do anything for habits.', to: 'johnston' },
+      ],
+    },
+    {
+      id: 'ravine',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 2 && !!unit(s, 'u_ward'),
+      lines: [
+        { speaker: 'bharrison', text: 'I was a lawyer in Indianapolis. I told the governor that if I could be of any service, I would go.', to: 'hooker' },
+        { speaker: 'hooker', text: 'Good. There is a service just over that rise, Colonel. It has four guns in it.' },
+      ],
+    },
+    {
+      id: 'bierce',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 3,
+      lines: [
+        { speaker: 'howard', text: 'Is the map finished, Mr. Bierce?', to: 'bierce' },
+        { speaker: 'bierce', text: 'Yes, sir. I have marked the ravines, the thickets, the trenches, and the places where a brave man could be killed to no purpose.' },
+        { speaker: 'howard', text: 'I can hardly see the paper.' },
+        { speaker: 'bierce', text: 'No, sir.', aside: '(He became a writer. One of his stories is called "Killed at Resaca".)' },
+      ],
+    },
+    {
+      id: 'babies',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 4,
+      lines: [
+        { speaker: 'aswilliams', text: 'Who are these children?' },
+        { speaker: 'narrator', text: 'They are Hovey\'s division, from Indiana. General Hovey would take only unmarried men. The army calls them "Hovey\'s babies".' },
+        { speaker: 'aswilliams', text: 'Put them behind something solid, and for heaven\'s sake do not let anybody propose to them.' },
+      ],
+    },
+    {
+      id: 'four_oclock',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 6,
+      lines: [
+        { speaker: 'hood', text: "It is four o'clock. Stewart, their left is hanging in the air. Go and take it down!", to: 'apstewart' },
+        { speaker: 'johnston', text: 'Wait! The enemy is over the river behind us, at the ferry. Tell Hood to stop!', to: 'hardee' },
+        { speaker: 'hardee', text: 'He has been a new man since Wednesday, sir. I doubt that he will hear you over the cheering.' },
+      ],
+    },
+    {
+      id: 'stewart_comes',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 7,
+      lines: [
+        { speaker: 'aswilliams', text: 'Here they come, one brigade after the other. Somebody over there has never herded cattle.' },
+        { speaker: 'sherman', text: 'Can you hold them, Williams?', to: 'aswilliams' },
+        { speaker: 'aswilliams', text: 'I have been a brigadier for three years, General. Holding on is all I do.', aside: '(He never was promoted.)' },
+      ],
+    },
+    {
+      id: 'guns_shaken',
+      trigger: 'afterAction',
+      when: (s) => s.objectives[0].capturePoints <= 10,
+      lines: [
+        { speaker: 'bharrison', text: 'Over the wall, Indiana! Never mind who gets there first!' },
+        { speaker: 'stevenson', text: 'They are in among the guns! With the bayonet, Pettus, before they work out which end is which!', to: '' },
+      ],
+    },
+    {
+      id: 'left_shaken',
+      trigger: 'afterAction',
+      when: (s) => s.objectives[1].capturePoints <= 10,
+      lines: [
+        { speaker: 'apstewart', text: 'We are on their hill! Another push, and we roll them up to the creek!' },
+        { speaker: 'aswilliams', text: 'Everybody who can hear me, to the hill! And everybody who can not!' },
+      ],
+    },
+    {
+      id: 'corput_gone',
+      trigger: 'afterAction',
+      when: (s) => !unit(s, 'c_corput') && s.objectives[0].owner === 'confederate',
+      lines: [
+        { speaker: 'hooker', text: 'Their gunners are gone. Who has the guns?' },
+        { speaker: 'geary', text: 'Nobody, sir. We can not stand there, and nor can they. The guns seem to be enjoying themselves.' },
+      ],
+    },
+    {
+      id: 'dusk',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 11,
+      lines: [
+        { speaker: 'sherman', text: 'The sun is going, and when it is gone, so is Johnston. I know the man.' },
+        { speaker: 'hooker', text: 'One more, then. Straight at the battery!' },
+      ],
+    },
+    {
+      id: 'union_wavering',
+      trigger: 'afterAction',
+      when: (s) => s.turn > 3 && left(s, 'union') < 0.6,
+      lines: [
+        { speaker: 'howard', text: 'I lost more than a hundred men in the last charge, sir, and the watch says that it took thirty seconds.', to: 'sherman' },
+        { speaker: 'sherman', text: 'Then do not do that again. Do something else.' },
+      ],
+    },
+    {
+      id: 'confed_wavering',
+      trigger: 'afterAction',
+      when: (s) => s.turn > 3 && left(s, 'confederate') < 0.6,
+      lines: [
+        { speaker: 'johnston', text: 'I can not replace these men, Hood. He can replace his.', to: 'hood' },
+        { speaker: 'hood', text: 'Then we ought to hurry, sir.' },
+      ],
+    },
+  ],
+
+  edge: {
+    union: {
+      text: 'Because Sigel won at New Market, Grant has written to say that the news is good everywhere, and Sherman has let Hooker have a brigade of Palmer\'s: Carlin\'s.',
+      unit: { id: 'u_carlin', side: 'union', type: 'infantry', name: "Carlin's Brigade", leader: 'Brig. Gen. William P. Carlin', x: 10, y: 2, hp: 70 },
+    },
+    confederate: {
+      text: "Because Breckinridge won at New Market, Richmond has asked Johnston for nobody, and he has kept a brigade that was to go to Virginia: Jackson's Georgians.",
+      unit: { id: 'c_jkjackson', side: 'confederate', type: 'infantry', name: "Jackson's Georgians", leader: 'Brig. Gen. John K. Jackson', x: 15, y: 12, hp: 70 },
+    },
+  },
+
+  outro: {
+    union: [
+      { speaker: 'bharrison', text: 'Four guns, General. We had to dig through the wall and pull them out with ropes.', to: 'hooker' },
+      { speaker: 'hooker', text: 'You will go far, Harrison.' },
+      { speaker: 'narrator', text: 'He went to the White House, twenty-five years later. In the real battle the four guns stood between the lines until dark, with nobody able to touch them, and then came out on ropes.' },
+      { speaker: 'narrator', text: 'By morning the trenches were empty. Johnston had heard that there were Union troops over the river behind him, and had taken his army south in the night.' },
+      { speaker: 'sherman', text: 'He goes out of a door better than any man alive. Come on, Mac. There are more doors.', to: 'mcpherson' },
+    ],
+    confederate: [
+      { speaker: 'hood', text: 'We have beaten them, sir! We should stay, and do it again tomorrow!', to: 'johnston' },
+      { speaker: 'johnston', text: 'There are Yankees over the river at the ferry, General, and more behind them. We will be in Calhoun by breakfast.' },
+      { speaker: 'hood', text: 'We won, and we are leaving?' },
+      { speaker: 'johnston', text: 'It is the best time to leave. One should never do it any later.' },
+      { speaker: 'narrator', text: 'The real battle was a draw, and the army slipped away over the bridges that same night. By July it had backed all the way to Atlanta. Then President Davis gave it to Hood.' },
+    ],
+  },
+};

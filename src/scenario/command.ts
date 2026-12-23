@@ -967,6 +967,34 @@ export const COMMANDS: Record<string, Command[]> = {
       make(1)('Artillery', 'William McLaughlin', 'c_chapman c_blain'),
     ], { at: { x: 9, y: 15 } }),
   ],
+  'resaca-1864': [
+    army('Army of the Cumberland', 'Thomas', '', [
+      corps('IV Corps', 'Howard', 'u_bridges', [
+        div('2nd Division', 'John Newton', 'u_harker'),
+        div('3rd Division', 'Thomas J. Wood', 'u_willich u_hazen'),
+      ]),
+      corps('XX Corps', 'Hooker', '', [
+        div('1st Division', 'Alpheus S. Williams', 'u_knipe u_ruger u_robinson u_simonson'),
+        div('2nd Division', 'Geary', 'u_candy u_buschbeck u_ireland'),
+        div('3rd Division', 'Butterfield', 'u_ward u_coburn u_jwood'),
+      ]),
+      corps('XIV Corps', 'John M. Palmer', 'u_carlin', [], { at: 'away' }),
+    ], { at: { x: 4, y: 0 } }),
+    corps('XXIII Corps', 'Schofield', '', [div('1st Division', 'Alvin P. Hovey', 'u_mcquiston u_swaine')], { at: 'away' }),
+    army('Army of Tennessee', 'J. E. Johnston', '', [
+      corps("Hood's Corps", 'Hood', 'c_eldridge', [
+        div("Hindman's Division", 'Thomas C. Hindman', 'c_deas c_manigault c_tucker c_walthall'),
+        div("Stevenson's Division", 'Carter Stevenson', 'c_corput c_brown c_awreynolds c_cumming c_pettus'),
+        div("Stewart's Division", 'Alexander P. Stewart', 'c_clayton c_stovall c_baker c_gibson'),
+      ]),
+      corps("Hardee's Corps", 'Hardee', '', [
+        div("Cleburne's Division", 'Cleburne', 'c_lepolk c_lowrey'),
+        div("Cheatham's Division", 'Cheatham', 'c_maney'),
+        div("Walker's Division", 'William H. T. Walker', 'c_jkjackson'),
+      ]),
+      corps("Polk's Corps", 'Leonidas Polk', '', [div("Loring's Division", 'Loring', 'c_featherston')], { at: { x: 8, y: 15 } }),
+    ], { at: { x: 12, y: 15 } }),
+  ],
   'cold-harbor-1864': [
     army('Army of the Potomac', 'Meade', '', [
       corps('II Corps', 'Hancock', 'u_tidball', [

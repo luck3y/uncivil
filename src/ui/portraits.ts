@@ -180,6 +180,9 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Resaca
+  bharrison: { face: 'round', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', brow: 'calm' },
+  bierce: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'thick', brow: 'stern' },
   // Jonesborough
   dgovan: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
   jhlewis: { face: 'round', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
@@ -707,7 +710,7 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
   },
 ];
 /** Portraits made ahead of their battles. The Gallery leaves them out until scenario/people.ts has them; then they can go from here, in any order. */
-const WAITING = new Set(['hinks', 'shelby', 'marmaduke', 'blunt', 'hindman', 'herron', 'ahterry', 'wlamb', 'nmcurtis', 'bharrison', 'darussell', 'jennison', 'bierce']);
+const WAITING = new Set(['hinks', 'shelby', 'marmaduke', 'blunt', 'hindman', 'herron', 'ahterry', 'wlamb', 'nmcurtis', 'darussell', 'jennison']);
 /** Everyone with a generated portrait or a drawing of their own, except the spare faces for random battles and those in WAITING. The Gallery shows them all. */
 export const portraitIds = (): string[] => [...new Set([...SHEETS.filter((s) => s.key !== 'portraits-random').flatMap((s) => s.who), ...Object.keys(LOOKS)])].filter((id) => !WAITING.has(id));
 
@@ -767,6 +770,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'wilderness-1864': ['general', 'skirmish', 'infantry'],
   'spotsylvania-1864': ['infantry', 'general', 'charge'],
   'new-market-1864': ['charge', 'gun', 'infantry'],
+  'resaca-1864': ['gun', 'charge', 'train'],
   'cold-harbor-1864': ['cavalry', 'charge', 'gun'],
   'kennesaw-1864': ['gun', 'charge', 'officer'],
   'monocacy-1864': ['train', 'charge', 'officer'],

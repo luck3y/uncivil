@@ -107,6 +107,9 @@ const LIVES: Record<string, [page: string, years: string]> = {
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
   // Fort Sumter
+  // Resaca
+  bharrison: ['Benjamin_Harrison', '1833–1901'],
+  bierce: ['Ambrose_Bierce', '1842–about 1914'],
   // Jonesborough
   baird: ['Absalom_Baird', '1824–1905'],
   dgovan: ['Daniel_Govan', '1829–1911'],

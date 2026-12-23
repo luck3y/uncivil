@@ -50,6 +50,7 @@ import { PERRYVILLE } from './perryville';
 import { MALVERN_HILL } from './malvernhill';
 import { APPOMATTOX } from './appomattox';
 import { SAILORS_CREEK } from './sailorscreek';
+import { RESACA } from './resaca';
 import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
 import { WILSONS_CREEK } from './wilsonscreek';
@@ -62,7 +63,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, COLD_HARBOR, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, JONESBOROUGH, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, RESACA, COLD_HARBOR, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, JONESBOROUGH, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -310,6 +311,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "Grant wants everybody to move at once this spring, so that Lee cannot send help from one place to another. In the Shenandoah Valley that means Franz Sigel. The Germans of the North would fight for nobody else, and in an election year Lincoln has not forgotten it. Sigel has the wagons and most of the men somewhere behind him, it has not stopped raining, and a former vice president of the United States is waiting up the road.",
     confederate:
       "Everything that Lee's army eats this summer is growing in the Shenandoah Valley, and there is hardly anybody there to guard it. John Breckinridge, who was vice president in Washington four years ago, has scraped together four thousand men. When that was not enough he wrote to the Virginia Military Institute, and asked for its students. They came at once. It rained on them for four days, and the soldiers along the road sang them lullabies.",
+  },
+  [RESACA.id]: {
+    union:
+      "Grant and Sherman have agreed to go forward on the same day, so that nobody on the other side can lend anybody anything. Grant has the Wilderness. Sherman has mountains, one railroad, and Joseph E. Johnston, who has never yet been where Sherman wanted him. A week ago the road to Resaca lay open. Today it does not.",
+    confederate:
+      "Johnston held the mountains in front of Dalton, and hoped that Sherman would try to climb them. Sherman walked around. There was a gap in the hills that nobody was guarding, and nobody has admitted whose job it was. The army has reached Resaca just in time to stand between Sherman and the railroad.",
   },
   [COLD_HARBOR.id]: {
     union:

@@ -127,6 +127,12 @@ export const STORIES: Record<string, Story> = {
   baird: {
     note: "He taught mathematics at West Point before the war. One of his students was James McNeill Whistler, who did better as a painter. Sherman complained that his division did not like to attack. At Jonesborough he rode in with the first line, to make certain that nobody could say so again. In 1896 he was given the Medal of Honor for it.",
   },
+  bharrison: {
+    note: "A lawyer from Indianapolis whose grandfather had been President for a month. He told the governor that if he could be of any service, he would go, and led the 70th Indiana over the wall at Resaca. In 1889 he became President himself, and the first to have electric light in the White House.",
+  },
+  bierce: {
+    note: 'He drew maps of battlefields for General Hazen, and was shot in the head at Kennesaw Mountain. Later he wrote the bitterest war stories that America has, and "The Devil\'s Dictionary". One story is called "Killed at Resaca". In 1913, at 71, he went to Mexico to see a revolution, and was never heard from again.',
+  },
   dgovan: {
     note: "He dug for gold in California in 1849, and was a deputy sheriff in Sacramento before he grew cotton in Arkansas. He led his brigade under Cleburne to the end. At Jonesborough he was captured with most of it, and was exchanged within weeks for George Stoneman, a Union general who had been captured in a raid that was meant to free prisoners. He had fourteen children.",
   },
