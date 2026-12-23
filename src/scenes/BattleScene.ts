@@ -4,7 +4,7 @@ import { blazing, fireChance, powderLeft, usesPowder } from '../engine/blaze';
 import { aidLeft, restoreWorks, WORK_HELP, WORK_LABEL, workOptions, type WorkKind } from '../engine/works';
 import { mapTexture } from '../ui/mapart';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_MISSILE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_DAMAGE, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
-import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, COMMANDER_RUDE_CRAB, crabClaimHeadline, crabClaimStory, crabWitnesses, CRAB_CLAIM_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_RISING, CRAB_SPEAKER } from '../ui/crab';
+import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, COMMANDER_RUDE_CRAB, crabClaimHeadline, crabClaimStory, crabWitnesses, CRAB_CLAIM_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_SPEAKER, risingSpeech } from '../ui/crab';
 import { nextAIAction } from '../engine/ai';
 import { historicalEnding, historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
 import { CRATER_TRAP, MINE_CHANCE, MINE_DAMAGE, TERRAIN, UNIT_STATS } from '../engine/data';
@@ -2537,9 +2537,9 @@ export class BattleScene extends Phaser.Scene {
     else this.objText.setText(inWords(heading));
     this.refreshLessons();
     const crabs = liveCrabs(this.state);
-    // one line, so it keeps clear of the objectives listed under it, which wait until the crabs are dead
-    if (crabs.length === 1) this.objText.setText(`A giant crab (${crabs[0].hp} of 1000)! Objectives wait.`);
-    else if (crabs.length) this.objText.setText(`${crabs.length} giant crabs (${crabs.map((c) => c.hp).join(', ')})! Objectives wait.`);
+    // one line, of at most 38 letters, so it keeps clear of the objectives listed under it, which wait until the crabs are dead
+    if (crabs.length === 1) this.objText.setText(`Giant crab ${crabs[0].hp}/1000! Objectives wait.`);
+    else if (crabs.length) this.objText.setText(`${crabs.length} crabs (${crabs.map((c) => c.hp).join(', ')})! War waits.`);
     this.objRows.forEach((row, i) => {
       const o = this.state.objectives[i];
       const status = o.owner === o.capturedBy ? 'TAKEN' : o.capturePoints < 20 ? `capture ${o.capturePoints}/20` : 'held';
@@ -3302,7 +3302,10 @@ export class BattleScene extends Phaser.Scene {
       if (this.state.scenario.tutorial) this.hintPanel().setText('Giant crabs! The lesson waits until they are dead: strike them with every unit.');
       this.refreshPanel();
       this.speakingCrab = crab;
-      await this.crabSays(pick(CRAB_RISING));
+      for (const text of risingSpeech()) {
+        if (this.ended()) break;
+        await this.crabSays(text);
+      }
       this.speakingCrab = null;
       // somebody has something to say about it
       await this.commanderQuip(this.controllers[this.state.active] === 'human' || this.playMode === 'watch' ? this.state.active : otherSide(this.state.active));

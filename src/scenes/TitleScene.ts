@@ -11,8 +11,8 @@ import { makeHelp } from '../ui/help';
 import { lettering, GAME_H, GAME_W, SIDE_COLORS } from '../ui/theme';
 import { loadEffects } from '../ui/effects';
 import { loadFlags } from '../ui/flags';
-import { crabCameo, loadCrab } from '../ui/crab';
-import { watchCrabby } from '../ui/settings';
+import { crabCameo, CRAB_FACE, loadCrab } from '../ui/crab';
+import { crabSeen, getCrabby, watchCrabby } from '../ui/settings';
 import { loadSoldiers } from '../ui/figures';
 import { loadPortraits } from '../ui/portraits';
 import { loadMedals } from '../ui/medal';
@@ -35,6 +35,8 @@ interface Item {
   look?: 'gold';
   /** On a phone. */
   picture?: Picture;
+  /** The crab's face instead of a picture. */
+  crab?: true;
   /** Starts the second group, after a space. */
   apart?: true;
 }
@@ -85,7 +87,10 @@ export class TitleScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-ESC', () => this.menu !== 'main' && this.showMenu('main'));
     this.showMenu('main');
     // Get crabby turned on here: the crab shows itself and growls a warning
-    const stopCrabby = watchCrabby(() => crabCameo(this, backdropPlace(phone)));
+    const stopCrabby = watchCrabby(() => {
+      if (this.menu === 'main') this.showMenu('main'); // from now on it has a button of its own
+      crabCameo(this, backdropPlace(phone));
+    });
     const stopUpdates = watchUpdates(() => this.menu === 'main' && this.showMenu('main'));
     const stopFullscreen = watchFullscreen(() => this.menu === 'main' && this.showMenu('main'));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
@@ -129,6 +134,11 @@ export class TitleScene extends Phaser.Scene {
     else this.input.keyboard?.enableGlobalCapture();
   }
 
+  /** The crab's face for its button. */
+  private crabIcon(item: Item, size: number): Phaser.GameObjects.Image | undefined {
+    return item.crab && this.textures.exists(CRAB_FACE) ? this.add.image(0, 0, CRAB_FACE).setDisplaySize(size, size) : undefined;
+  }
+
   /** The same for a phone, leaving most of the picture to be seen: what plays the game in the middle, and the rest in a row of small signs along the bottom. */
   private showPhoneMenu(layer: Phaser.GameObjects.Container, items: Item[], phone: PhoneScreen) {
     if (this.menu !== 'main') {
@@ -163,7 +173,7 @@ export class TitleScene extends Phaser.Scene {
     let at = (GAME_W - rest.reduce((n, item) => n + (wider(item) || w) + gap, -gap)) / 2;
     for (const item of rest) {
       const wide = wider(item) || w;
-      layer.add(makeButton(this, at, 562, wide, 118, item.label, item.go, { fontSize: 21, picture: item.picture, under: true }));
+      layer.add(makeButton(this, at, 562, wide, 118, item.label, item.go, { fontSize: 21, picture: item.picture, icon: this.crabIcon(item, 64), under: true }));
       at += wide + gap;
     }
   }
@@ -250,6 +260,8 @@ export class TitleScene extends Phaser.Scene {
             openBugReport(() => this.pauseInput(false));
           },
         },
+        // once the crab has been called in this session
+        ...(crabSeen() ? [{ label: 'Get Crabby', crab: true as const, hint: 'You know what this does. You did it once already.', go: () => getCrabby() }] : []),
         // a web page cannot close its own tab
         ...(installed ? [{ label: 'Quit', picture: 'back' as const, hint: 'Close the game. Your campaign and medals are kept.', go: () => quit(this) }] : []),
       );
@@ -304,7 +316,7 @@ export class TitleScene extends Phaser.Scene {
       if (item.apart) down = space;
       const y = y0 + i * (h + gap) + down;
       const onStretch = (out: boolean) => (out ? help.show(x + w + stretch + 14, y + h / 2, 'right', item.hint) : help.hide());
-      layer.add(makeButton(this, x, y, w, h, item.label, item.go, { fontSize: 17, look: item.look, picture: item.picture, stretch, onStretch }));
+      layer.add(makeButton(this, x, y, w, h, item.label, item.go, { fontSize: 17, look: item.look, picture: item.picture, icon: this.crabIcon(item, 28), stretch, onStretch }));
     });
     help.raise();
   }

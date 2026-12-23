@@ -159,7 +159,7 @@ export function makeButton(
   h: number,
   label: string,
   onClick: () => void,
-  opts: { look?: keyof typeof LOOKS; fontSize?: number; picture?: Picture; under?: boolean; /** how much longer it grows, to the right, while it is pointed at */ stretch?: number; /** once it has grown, and when it is left */ onStretch?: (out: boolean) => void } = {},
+  opts: { look?: keyof typeof LOOKS; fontSize?: number; picture?: Picture; /** a picture of its own instead, at the size it should have */ icon?: Phaser.GameObjects.Image; under?: boolean; /** how much longer it grows, to the right, while it is pointed at */ stretch?: number; /** once it has grown, and when it is left */ onStretch?: (out: boolean) => void } = {},
 ): Button {
   const c = scene.add.container(x, y) as Button;
   const g = scene.add.graphics();
@@ -191,7 +191,7 @@ export function makeButton(
     .setOrigin(0.5);
   if (wood && look !== 'gold') t.setStroke('#24170d', large ? 5 : 4);
   const tall = h >= 60; // room for a picture at twice its size
-  const pic = opts.picture ? picture(scene, opts.picture, 0, 0, tall ? 2 : 1) : null;
+  const pic = opts.icon ?? (opts.picture ? picture(scene, opts.picture, 0, 0, tall ? 2 : 1) : null);
   const pad = large ? (pic ? 62 : 68) : wood ? (w < 60 ? 10 : 34) : 18;
   if (pic && opts.under) {
     pic.setPosition(w / 2, h / 2 - 16);

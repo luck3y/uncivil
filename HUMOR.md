@@ -36,6 +36,7 @@ Notes on the game's comic voice, for anyone writing lines, headlines or stories 
 - **Borrowed famous lines, bent to the crab:** WWI quotes work well (Foch's "My center is giving way...",
   "Retreat? Hell, no!", Haig), as do Caesar ("We came, we saw, we were crabbed") and other famous lines.
   Twist the original just enough that it's still recognizable.
+- **The Ballad of the Crab** is a rare treat: a sailor's bragging toast in rhyme, eight boxes long. The words are our own.
 - **Memes, bent to the crab:** he gets them slightly wrong and says them with total conviction: "I have a fever, and the
   only cure is MORE CRAB", "I have the LOW ground", "All your brigade are belong to crab".
 - **"Good afternoon"**, delivered with perfect manners, is an officer's most crushing insult, a stiff-upper-lip

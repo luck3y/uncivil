@@ -41,7 +41,7 @@ Other commands:
 ## Ways to play
 
 The main menu is a column of buttons in two groups. First **Continue** (when a campaign is in progress), **Play game** (then called **Custom battle**) and **Options**.
-Then **Profile**, **Intel**, **Achievements**, **Full screen**, **Install**, **Report a bug** and, in the installed game, **Quit**. **Resume battle** is above them all when a battle was left unfinished.
+Then **Profile**, **Intel**, **Achievements**, **Full screen**, **Install**, **Report a bug**, **Get Crabby** (once the crab has been called) and, in the installed game, **Quit**. **Resume battle** is above them all when a battle was left unfinished.
 It opens a second column with **Tutorial**, **New campaign** (when there is none in progress) and **Select battle**, and **Intel** one with **Units** and **Gallery**;
 **Back** or Esc returns. Point at a button to see what it does: it grows longer, and a note appears beside it.
 
@@ -228,7 +228,8 @@ crabs' strength, counted double, against both armies' (`crabShare` in `src/ui/ev
 The crab is too rude to be skipped: its lines, and the commanders' remarks about it, play even with
 Skip dialog on, and then the commanders often complain about its manners.
 Pressed on the title screen, the crab rises beside the cannon, or as often between the two armies in the distance (it is not small, it is just far away), to its boss music and growls a
-warning. Balance tests never get one.
+warning. From then on, until the game is closed or reloaded, the main menu has a **Get Crabby** button of its own. About one crab in twenty
+(`BALLAD_ODDS` in `src/ui/crab.ts`), there or in a battle, recites the Ballad of the Crab instead, one box at a time. Balance tests never get one.
 
 ## Dialog voices
 

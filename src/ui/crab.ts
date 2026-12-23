@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx, type Voice } from '../audio/sfx';
 import { GAME_H, GAME_W, INK, lettering } from './theme';
+import { touching } from './touch';
 import { dialogPanel, plaque } from './widgets';
 
 /**
@@ -516,6 +517,24 @@ export const CRAB_WARNINGS = [
   'A giant enemy crab has noticed you. Look for its weak point. Good luck with that.',
 ];
 
+/**
+ * Once in a long while a crab comes up who recites this instead, a box at a time. It brags in the manner of an old sailors' toast,
+ * but every word of it is made up for this game.
+ */
+const BALLAD_ODDS = 1 / 20;
+export const CRAB_BALLAD = [
+  'Sit down, little soldier, and put down your drum.\nThis is MY ballad. It is long. You may hum.\nI was born in the deep where the daylight is banned,\nand the sea took one look and then threw me on land.',
+  'I was hatched in a hurricane, weaned upon tar.\nI have arm-wrestled anchors and eaten a spar.\nI have ten mighty legs and I skipped every drill.\nI went up the down tide. I am going up still.',
+  'I can hold my breath longer than Congress can talk.\nI can burrow and scuttle. I REFUSE to just walk.\nI swam the Atlantic one night on a bet,\nand the whales that I passed are apologizing yet.',
+  'A shark bit me once. He now lives upon kelp.\nAn octopus fought me. Eight arms were no help.\nA lobster once told me that he was my peer.\nWe do not discuss him. He is no longer here.',
+  'I have sunk seven ironclads, five of them twice.\nThey offered surrender. I ate it, with rice.\nThey sent me a gunboat, a ram and a fleet.\nI sent back a note saying: THANK YOU. MORE MEAT.',
+  'I go where I please, and I go there side-on.\nBy the time you have aimed at the front of me: gone.\nThey say there is a weak point. They say you must strike it.\nI was hit there by cannon. I have started to like it.',
+  'The ladies all sigh when I come up the strand.\nI once danced with a mermaid. I trod on her... hand.\nI am gentle and charming, and single, and clean,\nwith the prettiest lasers that you have ever seen.',
+  'So drink to the crab, boys, in rum or in brine,\nto the claw, to the shell, to the butter (NOT MINE),\nand if somebody asks you how large I was, say:\nHE WAS NOT SMALL AT ALL. HE WAS JUST FAR AWAY.',
+];
+/** What a crab says when it has come up: one line, or on a rare day the whole ballad. */
+export const risingSpeech = (): string[] => (Math.random() < BALLAD_ODDS ? CRAB_BALLAD : [pick(CRAB_RISING)]);
+
 /** What it shouts from there: always the first time, and now and then after that. */
 const FAR_AWAY = "I'M NOT SMALL! I'M JUST FAR AWAY!";
 let toldThem = false;
@@ -531,8 +550,8 @@ function farOff(): { x: number; feet: number; tall: number } {
 
 /**
  * The crab's cameo when Get crabby is turned on outside a battle: the screen shakes, its portrait rises beside
- * the cannon and it growls a warning in a speech box, to its boss music. With `picture`, which says where the title picture is
- * on the screen, it may come up between the two armies in the distance instead. A click, or ten seconds, sends it back down
+ * the cannon and it growls a warning in a speech box, or on a rare day recites its ballad, to its boss music. With `picture`, which says where the title picture is
+ * on the screen, it may come up between the two armies in the distance instead. A click, or ten seconds, sends it back down (or brings the next verse)
  * and the title music returns.
  */
 let cameoUp = false;
@@ -554,8 +573,9 @@ export function crabCameo(scene: Phaser.Scene, picture?: { left: number; top: nu
   cameoUp = true;
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => (cameoUp = false)); // left the screen while it was up
   sfx.play((s, t) => s.explosion(t));
-  const far = picture && scene.textures.exists(CRAB_KEY) && Math.random() < 0.5 ? farOff() : null;
-  const text = far && (!toldThem || Math.random() < 0.35) ? FAR_AWAY : nextCameoLine();
+  const ballad = Math.random() < BALLAD_ODDS;
+  const far = !ballad && picture && scene.textures.exists(CRAB_KEY) && Math.random() < 0.5 ? farOff() : null;
+  const pages = ballad ? CRAB_BALLAD : [far && (!toldThem || Math.random() < 0.35) ? FAR_AWAY : nextCameoLine()];
   if (far) toldThem = true;
   scene.cameras.main.shake(1200, far ? 0.006 : 0.012);
   music.unlock();
@@ -571,9 +591,9 @@ export function crabCameo(scene: Phaser.Scene, picture?: { left: number; top: nu
   const dig = () => body?.setPosition(body.x, fy + (1 - rise.out) * size).setCrop(0, 0, CRAB_FRAME_W, Math.round(CRAB_FRAME * rise.out));
   dig();
   const face = !far && scene.textures.exists(CRAB_FACE) ? scene.add.image(fx, GAME_H + size, CRAB_FACE).setScale(size / 256) : null;
-  const w = 470;
-  const words = scene.add.text(0, 0, text, { ...lettering(18), color: INK, lineSpacing: 4 }).setWordWrapWidth(w - 56);
-  const h = Math.max(150, Math.ceil(words.height) + 62); // taller for its longer speeches
+  const w = ballad ? 540 : 470;
+  const words = scene.add.text(0, 0, pages[0], { ...lettering(18), color: INK, lineSpacing: 4 }).setWordWrapWidth(w - 56);
+  const h = Math.max(150, Math.ceil(words.height) + (ballad ? 84 : 62)); // taller for its longer speeches
   // a speech bubble over its head, kept on the screen, with a tail down to it
   const bx = Math.min(GAME_W - w - 12, fx - w / 2);
   const by = Math.max(24, fy - size / 2 - 24 - h);
@@ -584,12 +604,26 @@ export function crabCameo(scene: Phaser.Scene, picture?: { left: number; top: nu
   tail.fillStyle(0xf3e6c4, 1).fillTriangle(tx - 11, by + h - 6, tx + 11, by + h - 6, tx + 3, by + h + 17);
   box.add(tail);
   box.add(dialogPanel(scene, bx, by, w, h));
-  box.add(plaque(scene, bx + 24, by, 'The Giant Enemy Crab', 'red', { size: 16 }));
+  box.add(plaque(scene, bx + 24, by, ballad ? 'The Ballad of the Crab' : 'The Giant Enemy Crab', 'red', { size: 16 }));
   box.add(words.setPosition(bx + 28, by + 30));
+  const verse = scene.add.text(bx + w - 26, by + h - 20, '', { ...lettering(14), color: '#6b5d45' }).setOrigin(1, 1);
+  box.add(verse);
   // a click anywhere puts it away
   const shade = scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, far ? 0.15 : 0.35).setOrigin(0).setInteractive();
   layer.add([shade, box, ...(face ? [face] : []), ...(body ? [body] : [])]);
   let gone = false;
+  /** Which page it is on, -1 while it is still coming up. */
+  let page = -1;
+  let timer: Phaser.Time.TimerEvent | null = null;
+  const turnPage = () => {
+    if (gone) return;
+    if (++page >= pages.length) return away();
+    words.setText(pages[page]);
+    if (ballad) verse.setText(`${page + 1} of ${pages.length}${page + 1 < pages.length ? `  ·  ${touching() ? 'tap' : 'click'} for more` : ''}`);
+    sfx.speak(pages[page], CRAB_VOICE);
+    timer?.remove();
+    timer = scene.time.delayedCall(ballad ? 12000 : 8400, turnPage);
+  };
   const away = () => {
     if (gone) return;
     gone = true;
@@ -602,7 +636,8 @@ export function crabCameo(scene: Phaser.Scene, picture?: { left: number; top: nu
   };
   shade.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
     ev.stopPropagation();
-    away();
+    if (!ballad) away();
+    else if (page >= 0) turnPage();
   });
   scene.time.delayedCall(900, () => {
     if (face) scene.tweens.add({ targets: face, y: fy, duration: 800, ease: 'Back.Out' });
@@ -614,10 +649,9 @@ export function crabCameo(scene: Phaser.Scene, picture?: { left: number; top: nu
     scene.time.delayedCall(700, () => {
       if (gone) return;
       scene.tweens.add({ targets: box, alpha: 1, duration: 250 });
-      sfx.speak(text, CRAB_VOICE);
+      turnPage();
     });
   });
-  scene.time.delayedCall(10000, away);
 }
 
 /** What it says when it has wiped out the army, one picked at random. */
