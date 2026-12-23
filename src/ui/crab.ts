@@ -519,10 +519,11 @@ export const CRAB_WARNINGS = [
 
 /**
  * Once in a long while a crab comes up who recites this instead, a box at a time. It brags in the manner of an old sailors' toast,
- * but every word of it is made up for this game.
+ * but the verses are made up for this game. It starts on somebody else's toast first, and thinks better of it.
  */
 const BALLAD_ODDS = 1 / 20;
 export const CRAB_BALLAD = [
+  "I've been around the world twice,\nI've met everyone once\n... err never mind",
   'Sit down, little soldier, and put down your drum.\nThis is MY ballad. It is long. You may hum.\nI was born in the deep where the daylight is banned,\nand the sea took one look and then threw me on land.',
   'I was hatched in a hurricane, weaned upon tar.\nI have arm-wrestled anchors and eaten a spar.\nI have ten mighty legs and I skipped every drill.\nI went up the down tide. I am going up still.',
   'I can hold my breath longer than Congress can talk.\nI can burrow and scuttle. I REFUSE to just walk.\nI swam the Atlantic one night on a bet,\nand the whales that I passed are apologizing yet.',
@@ -532,6 +533,12 @@ export const CRAB_BALLAD = [
   'The ladies all sigh when I come up the strand.\nI once danced with a mermaid. I trod on her... hand.\nI am gentle and charming, and single, and clean,\nwith the prettiest lasers that you have ever seen.',
   'So drink to the crab, boys, in rum or in brine,\nto the claw, to the shell, to the butter (NOT MINE),\nand if somebody asks you how large I was, say:\nHE WAS NOT SMALL AT ALL. HE WAS JUST FAR AWAY.',
 ];
+/** The voice for one of the crab's lines: a verse of its ballad is gurgled from beginning to end, other lines only begun. */
+export const crabVoice = (text: string, voice: Voice = CRAB_VOICE): Voice => (CRAB_BALLAD.includes(text) ? { ...voice, whole: true } : voice);
+
+/** How long a verse of the ballad must stay up, in milliseconds: its gurgling takes about 60 a letter, and then a breath. Nothing for other lines. */
+export const verseMs = (text: string): number => (CRAB_BALLAD.includes(text) ? text.length * 65 + 1200 : 0);
+
 /** What a crab says when it has come up: one line, or on a rare day the whole ballad. */
 export const risingSpeech = (): string[] => (Math.random() < BALLAD_ODDS ? CRAB_BALLAD : [pick(CRAB_RISING)]);
 
@@ -592,7 +599,7 @@ export function crabCameo(scene: Phaser.Scene, picture?: { left: number; top: nu
   dig();
   const face = !far && scene.textures.exists(CRAB_FACE) ? scene.add.image(fx, GAME_H + size, CRAB_FACE).setScale(size / 256) : null;
   const w = ballad ? 540 : 470;
-  const words = scene.add.text(0, 0, pages[0], { ...lettering(18), color: INK, lineSpacing: 4 }).setWordWrapWidth(w - 56);
+  const words = scene.add.text(0, 0, pages[pages.length - 1], { ...lettering(18), color: INK, lineSpacing: 4 }).setWordWrapWidth(w - 56);
   const h = Math.max(150, Math.ceil(words.height) + (ballad ? 84 : 62)); // taller for its longer speeches
   // a speech bubble over its head, kept on the screen, with a tail down to it
   const bx = Math.min(GAME_W - w - 12, fx - w / 2);
@@ -605,7 +612,7 @@ export function crabCameo(scene: Phaser.Scene, picture?: { left: number; top: nu
   box.add(tail);
   box.add(dialogPanel(scene, bx, by, w, h));
   box.add(plaque(scene, bx + 24, by, ballad ? 'The Ballad of the Crab' : 'The Giant Enemy Crab', 'red', { size: 16 }));
-  box.add(words.setPosition(bx + 28, by + 30));
+  box.add(words.setPosition(bx + 28, by + 30).setText(pages[0])); // the box was measured for a whole verse, the opening is shorter
   const verse = scene.add.text(bx + w - 26, by + h - 20, '', { ...lettering(14), color: '#6b5d45' }).setOrigin(1, 1);
   box.add(verse);
   // a click anywhere puts it away
@@ -620,9 +627,9 @@ export function crabCameo(scene: Phaser.Scene, picture?: { left: number; top: nu
     if (++page >= pages.length) return away();
     words.setText(pages[page]);
     if (ballad) verse.setText(`${page + 1} of ${pages.length}${page + 1 < pages.length ? `  ·  ${touching() ? 'tap' : 'click'} for more` : ''}`);
-    sfx.speak(pages[page], CRAB_VOICE);
+    sfx.speak(pages[page], crabVoice(pages[page]));
     timer?.remove();
-    timer = scene.time.delayedCall(ballad ? 12000 : 8400, turnPage);
+    timer = scene.time.delayedCall(verseMs(pages[page]) || 8400, turnPage);
   };
   const away = () => {
     if (gone) return;

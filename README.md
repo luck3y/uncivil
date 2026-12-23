@@ -229,7 +229,7 @@ The crab is too rude to be skipped: its lines, and the commanders' remarks about
 Skip dialog on, and then the commanders often complain about its manners.
 Pressed on the title screen, the crab rises beside the cannon, or as often between the two armies in the distance (it is not small, it is just far away), to its boss music and growls a
 warning. From then on, until the game is closed or reloaded, the main menu has a **Get Crabby** button of its own. About one crab in twenty
-(`BALLAD_ODDS` in `src/ui/crab.ts`), there or in a battle, recites the Ballad of the Crab instead, one box at a time. Balance tests never get one.
+(`BALLAD_ODDS` in `src/ui/crab.ts`), there or in a battle, recites the Ballad of the Crab instead, after a false start, one box at a time, gurgling every syllable of it. Balance tests never get one.
 
 ## Dialog voices
 

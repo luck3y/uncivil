@@ -26,6 +26,8 @@ export interface Voice {
   seed: number;
   /** A crab's mumble: wet, bubbling mouthparts and the click-clack of claws between the syllables. */
   crab?: boolean;
+  /** Mumbles every syllable of the line, with a breath at the end of each verse line, not only the first few. */
+  whole?: boolean;
 }
 
 /** Mouth shapes for mumbling: the first three formants in Hz. `m` is a closed mouth. */
@@ -300,7 +302,7 @@ export class SfxSynth {
   /**
    * Mumble a line the way game characters do: not the whole text, but a quick
    * "hmm?", "hah!" or "mmh" and then a short run of gibberish made from its
-   * first syllables. It is one continuous voice whose mouth, pitch and loudness
+   * first syllables (all of them for a voice with `whole`). It is one continuous voice whose mouth, pitch and loudness
    * glide from sound to sound. Returns the gain so the caller can cut it off.
    */
   talk(at: number, text: string, v: Voice): GainNode {
@@ -419,23 +421,34 @@ export class SfxSynth {
     hold(0.09);
 
     // gibberish from the line's own syllables: longer lines run on a bit longer
-    const all = text.toLowerCase().match(/[^aeiouy\s]*[aeiouy]+|[\s]+|[,.;:!?]+/g) ?? [];
+    const all: string[] = text.toLowerCase().match(/[^aeiouy\s]*[aeiouy]+|\n|[^\S\n]+|[,.;:!?]+/g) ?? [];
     const total = all.filter((b) => /[aeiouy]/.test(b)).length;
-    const count = Math.min(total, Math.max(4, Math.min(11, Math.round(3 + total / 5))));
+    const count = v.whole ? total : Math.min(total, Math.max(4, Math.min(11, Math.round(3 + total / 5))));
     let n = 0;
     let wordStart = true;
-    for (const b of all) {
+    let lineAt = 0; // the first syllable of this verse line, and how many it has
+    const lineOf = (from: number) => {
+      const end = all.indexOf('\n', from);
+      return all.slice(from, end < 0 ? undefined : end).filter((b) => /[aeiouy]/.test(b)).length;
+    };
+    let inLine = lineOf(0);
+    for (const [i, b] of all.entries()) {
       if (n >= count) break;
       const vowel = b.match(/[aeiouy]/)?.[0];
       if (!vowel) {
         wordStart = true;
-        if (/[,.;:!?]/.test(b) && n > 0) {
+        if (b === '\n' && v.whole) {
+          loud(0, 0.05);
+          hold(0.24);
+          lineAt = n;
+          inLine = lineOf(i + 1);
+        } else if (/[,.;:!?]/.test(b) && n > 0) {
           loud(0, 0.02);
           hold(0.1);
         }
         continue;
       }
-      const k = n / Math.max(1, count - 1); // 0-1 through the phrase
+      const k = v.whole ? (n - lineAt) / Math.max(1, inLine - 1) : n / Math.max(1, count - 1); // 0-1 through the phrase
       const final = n === count - 1;
       const stress = wordStart && n % 2 === 0;
       this.consonant(b[0], t, v, muffle, { shape, loud, hold });

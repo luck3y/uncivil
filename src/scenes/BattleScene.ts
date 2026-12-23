@@ -4,7 +4,7 @@ import { blazing, fireChance, powderLeft, usesPowder } from '../engine/blaze';
 import { aidLeft, restoreWorks, WORK_HELP, WORK_LABEL, workOptions, type WorkKind } from '../engine/works';
 import { mapTexture } from '../ui/mapart';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_MISSILE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_DAMAGE, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
-import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, COMMANDER_RUDE_CRAB, crabClaimHeadline, crabClaimStory, crabWitnesses, CRAB_CLAIM_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_SPEAKER, risingSpeech } from '../ui/crab';
+import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, COMMANDER_RUDE_CRAB, crabClaimHeadline, crabClaimStory, crabWitnesses, CRAB_CLAIM_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, crabVoice, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_SPEAKER, risingSpeech, verseMs } from '../ui/crab';
 import { nextAIAction } from '../engine/ai';
 import { historicalEnding, historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
 import { CRATER_TRAP, MINE_CHANCE, MINE_DAMAGE, TERRAIN, UNIT_STATS } from '../engine/data';
@@ -2912,7 +2912,7 @@ export class BattleScene extends Phaser.Scene {
       return;
     }
     const ch = this.note ? this.noteHeading(this.note) : this.characterOf(line.speaker);
-    sfx.speak(line.text, this.voiceOf(line.speaker));
+    sfx.speak(line.text, crabVoice(line.text, this.voiceOf(line.speaker)));
     const mapW = this.state.scenario.width * TILE;
     const w = mapW - 24;
     const h = 166; // room for a 128-pixel portrait inside the 18-pixel walnut frame
@@ -3095,7 +3095,7 @@ export class BattleScene extends Phaser.Scene {
   private repeatLine(): boolean {
     if (!this.dialogResolve || !this.dialogLine) return false;
     this.lineMs = 0; // full time to hear it again
-    sfx.speak(this.dialogLine.text, this.voiceOf(this.dialogLine.speaker));
+    sfx.speak(this.dialogLine.text, crabVoice(this.dialogLine.text, this.voiceOf(this.dialogLine.speaker)));
     return true;
   }
 
@@ -3123,7 +3123,7 @@ export class BattleScene extends Phaser.Scene {
       else this.typing.text.setText(this.typing.full.slice(0, Math.floor(this.typing.shown)));
     }
     if (this.autoAdvancing() && !this.optionsOpen()) this.lineMs += delta;
-    if (this.autoAdvancing() && !this.optionsOpen() && this.lineMs >= getDialogSeconds() * 1000 && !this.typing && !isSaying()) return this.advanceDialog();
+    if (this.autoAdvancing() && !this.optionsOpen() && this.lineMs >= this.lineLasts() && !this.typing && !isSaying()) return this.advanceDialog();
     this.drawLineTimer();
   }
 
@@ -3138,7 +3138,7 @@ export class BattleScene extends Phaser.Scene {
     g.clear();
     if (!this.autoAdvancing()) return;
     const blocks = 40;
-    const done = Math.round(blocks * Math.min(1, this.lineMs / (getDialogSeconds() * 1000)));
+    const done = Math.round(blocks * Math.min(1, this.lineMs / this.lineLasts()));
     const size = (w - 2) / blocks;
     g.fillStyle(0x2b2419, 1).fillRect(x, y, w, 8);
     for (let i = 0; i < blocks; i++) g.fillStyle(i < done ? 0xffd84a : 0x5a4a34, 1).fillRect(Math.round(x + 2 + i * size), y + 2, Math.floor(size) - 2, 4);
@@ -3532,6 +3532,11 @@ export class BattleScene extends Phaser.Scene {
       });
     }
     await showPapers(this, pages);
+  }
+
+  /** How long auto dialog leaves the line up: as set in the options, or longer for a verse of the crab's ballad. */
+  private lineLasts(): number {
+    return Math.max(getDialogSeconds() * 1000, verseMs(this.dialogLine?.text ?? ''));
   }
 
   /** A line from the crab, in a speech box with its portrait; skipped like other story dialog. */
