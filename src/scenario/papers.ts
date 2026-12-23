@@ -1459,6 +1459,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'cedarcreek-confederate', caption: 'General Jubal Early. Wartime photograph.' },
     },
   },
+  'westport-1864': {
+    place: 'Westport, Missouri',
+    wikipedia: wiki('Battle_of_Westport'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'PRICE IS WHIPPED! KANSAS IS SAVED!',
+        deck: 'The governor concedes that there was an invasion.',
+        text: "General Curtis held the enemy in front, General Pleasonton hit him from behind, and a farmer who had lost his horse showed the artillery the way. General Price has been turned out of Missouri with all his cattle.\n\nThe militia has asked to go home and vote. It is understood that the men of General Blunt's division have already brought home a number of horses, which followed them.",
+      },
+      confederate: {
+        headline: 'OLD PAP PRICE CANNOT BE CAUGHT!',
+        deck: 'Two armies close upon him, and find each other.',
+        text: "General Shelby went through the enemy at Brush Creek like a hot spoon through butter, while General Marmaduke held the river behind him. Between them there were five hundred wagons, five thousand cattle, and General Price, who was calm.\n\nThe wagons are safe. What is in them is nobody's business, and used to be Missouri's.",
+      },
+    },
+    history: {
+      headline: 'THE GETTYSBURG OF THE WEST',
+      deck: 'Price beats one army before lunch, and meets the other one.',
+      text: "On October 23, 1864, Sterling Price sent Shelby and Fagan against Curtis at Westport, south of Kansas City, while Marmaduke held Pleasonton off at the Big Blue River. Shelby drove the Union cavalry back over Brush Creek twice, and ran out of ammunition. Then a gully took some Union guns around his flank, and about eleven o'clock Pleasonton got over the river.\n\nPrice was caught between them, set fire to the prairie, and went south behind the smoke. He was beaten again at Mine Creek two days later. It was the last big Confederate campaign west of the Mississippi.",
+      losses: 'Killed, wounded and missing: usually given as 1,500 on each side. A newer count for this day is 361 Union and 510 Confederate.',
+    },
+    pictures: {
+      union: { file: 'westport-union', caption: 'Mine Creek, two days after Westport. By Samuel J. Reader of the Kansas militia.' },
+      confederate: { file: 'westport-confederate', caption: 'The Battle of the Blue, on the day before Westport. Painting by Benjamin D. Mileham.' },
+    },
+  },
   'franklin-1864': {
     place: 'Franklin, Tennessee',
     wikipedia: wiki('Battle_of_Franklin_(1864)'),

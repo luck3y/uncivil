@@ -282,11 +282,11 @@ export const FRANKLIN: Scenario = {
 
   edge: {
     union: {
-      text: "Because Sheridan won at Cedar Creek, the North can spare troops for the West: Post's brigade does not have to guard the bridges, and waits in the town.",
+      text: "Because Price was beaten at Westport, A. J. Smith's men are on their way from Missouri, and there are more hands for everything: Post's brigade does not have to guard the bridges, and waits in the town.",
       unit: { id: 'u_post', side: 'union', type: 'infantry', name: "Wood's 2nd Brigade (Post)", leader: 'Col. Philip S. Post', x: 9, y: 5, hp: 60, order: { kind: 'defend', x: 9, y: 6, radius: 1 } },
     },
     confederate: {
-      text: "Because Early won at Cedar Creek, Union raiders leave the roads alone, and Hood's wagons need no guard: J. A. Smith's Georgians are back with Cleburne.",
+      text: "Because Price won at Westport, A. J. Smith's men are still in Missouri looking for him, and Hood's wagons need no guard: J. A. Smith's Georgians are back with Cleburne.",
       unit: { id: 'c_jasmith', side: 'confederate', type: 'infantry', name: "Cleburne's Georgians (J. Smith)", leader: 'Brig. Gen. James A. Smith', x: 10, y: 12, hp: 69 },
     },
   },

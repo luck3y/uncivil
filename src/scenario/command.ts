@@ -1241,6 +1241,18 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 4, y: 13 } }),
   ],
 
+  'westport-1864': [
+    army('Army of the Border', 'Curtis', 'u_dodge', [
+      div('1st Division', 'Blunt', 'u_jennison u_moonlight u_ford u_mclain u_blair'),
+      div('Kansas State Militia', 'George W. Dietzler', 'u_dietzler u_grant u_fishback'),
+    ], { at: { x: 9, y: 0 } }),
+    corps('Cavalry, Department of the Missouri', 'Pleasonton', 'u_phillips u_winslow u_thurber u_sanborn u_mcneil', [], { at: 'away' }),
+    army('Army of Missouri', 'Price', 'c_tyler', [
+      div("Shelby's Division", 'Shelby', 'c_thompson c_jackman c_slayback c_collins c_dhunter'),
+      div("Fagan's Division", 'Fagan', 'c_slemons c_dobbin c_mccray c_cabell'),
+      div("Marmaduke's Division", 'Marmaduke', 'c_clark c_freeman c_pratt'),
+    ], { at: { x: 9, y: 13 } }),
+  ],
   'franklin-1864': [
     army('Army of the Ohio', 'Schofield', '', [
       corps('IV Corps', 'Stanley', 'u_bridges', [

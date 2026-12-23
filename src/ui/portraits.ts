@@ -191,6 +191,12 @@ const LOOKS: Record<string, Look> = {
   // Third Winchester
   darussell: { face: 'gaunt', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', brow: 'stern' },
   averell: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'thick', brow: 'calm' },
+  // Westport
+  shelby: { face: 'gaunt', hair: BROWN, style: 'short', beard: 'long', moustache: 'thick', brow: 'stern' },
+  marmaduke: { face: 'gaunt', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
+  blunt: { face: 'round', hair: BROWN, style: 'short', moustache: 'thick', beard: 'goatee', brow: 'stern' },
+  jennison: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'thick', brow: 'stern' },
+  fagan: { face: 'gaunt', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', brow: 'calm' },
   // Jonesborough
   dgovan: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
   jhlewis: { face: 'round', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
@@ -719,7 +725,7 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
   },
 ];
 /** Portraits made ahead of their battles. The Gallery leaves them out until scenario/people.ts has them; then they can go from here, in any order. */
-const WAITING = new Set(['shelby', 'marmaduke', 'blunt', 'hindman', 'herron', 'ahterry', 'wlamb', 'nmcurtis', 'jennison', 'fagan', 'gpennypacker']);
+const WAITING = new Set(['hindman', 'herron', 'ahterry', 'wlamb', 'nmcurtis', 'gpennypacker']);
 /** Everyone with a generated portrait or a drawing of their own, except the spare faces for random battles and those in WAITING. The Gallery shows them all. */
 export const portraitIds = (): string[] => [...new Set([...SHEETS.filter((s) => s.key !== 'portraits-random').flatMap((s) => s.who), ...Object.keys(LOOKS)])].filter((id) => !WAITING.has(id));
 
@@ -790,6 +796,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'jonesborough-1864': ['train', 'charge', 'officer'],
   'third-winchester-1864': ['horsemen', 'charge', 'cavalry'],
   'cedar-creek-1864': ['camp', 'cavalry', 'horsemen'],
+  'westport-1864': ['horsemen', 'cavalry', 'charge'],
   'franklin-1864': ['charge', 'infantry', 'gun'],
   'nashville-1864': ['fort', 'horsemen', 'charge'],
   'bentonville-1865': ['general', 'charge', 'infantry'],

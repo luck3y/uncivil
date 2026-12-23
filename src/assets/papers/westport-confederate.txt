@@ -1,0 +1,11 @@
+Westport: picture for a Confederate victory
+===========================================
+
+Shows:  Battle of the Blue
+Battle: Westport, October 23, 1864
+Used:   in the newspaper after the battle, when the Confederate side wins
+By:     Benjamin D. Mileham, 1896
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Battle_of_the_Blue_by_Benjamin_D._Mileham.jpg
+
+A historical picture, not pixel art. Cropped, resized and turned gray for the game.

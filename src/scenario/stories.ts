@@ -151,6 +151,21 @@ export const STORIES: Record<string, Story> = {
   averell: {
     note: 'He led good cavalry raids, but slowly enough to be sent home twice, once by Hooker and once by Sheridan. Then he became rich. He invented a better way to lay asphalt pavement, made steel and insulated cable, and had his revenge on the generals by building roads that they could have used.',
   },
+  shelby: {
+    note: 'A rope maker from Missouri, one of the richest men in the state, and one of the best cavalry generals on either side, which Pleasonton said, who had fought him. He never surrendered. In 1865 he took his men to Mexico and offered them to Emperor Maximilian, who gave them land instead, and lost his empire two years later. In 1893 he became a United States marshal, and gave a Black man a post in his office. When the neighbors objected, he defended it.',
+  },
+  marmaduke: {
+    note: 'He went to Yale, Harvard and West Point. In 1863 he said that another Confederate general, Lucius Walker, had not been where the fighting was. Walker challenged him to a duel, and Marmaduke killed him. His troops murdered Black soldiers after the fight at Poison Spring in 1864, and nobody was ever tried for it. A private from Iowa captured him at Mine Creek. He was governor of Missouri when he died.',
+  },
+  blunt: {
+    note: 'He went to sea as a boy, became a doctor in Ohio, and then a friend of John Brown in Kansas. He was the only major general that Kansas had. Black soldiers and Cherokees fought in his army before almost anyone else would have them. At Cane Hill, Prairie Grove and Westport he attacked first and counted afterward.',
+  },
+  jennison: {
+    note: 'A very small doctor in a very tall fur hat. He hated slavery, and he loved other people\'s horses, and in Missouri nobody could tell which came first. He freed people, burned towns, shot prisoners and civilians, and was thrown out of the army for plundering in 1865. Kansas then elected him to its legislature.',
+  },
+  fagan: {
+    note: 'A farmer from Arkansas who had fought in Mexico, and led infantry at Shiloh, Prairie Grove and Helena before he was given horsemen. In 1875 President Grant made him a United States marshal, under the hanging judge at Fort Smith, and he hired Bass Reeves, one of the first Black deputies in the West, and probably the best.',
+  },
   dgovan: {
     note: "He dug for gold in California in 1849, and was a deputy sheriff in Sacramento before he grew cotton in Arkansas. He led his brigade under Cleburne to the end. At Jonesborough he was captured with most of it, and was exchanged within weeks for George Stoneman, a Union general who had been captured in a raid that was meant to free prisoners. He had fourteen children.",
   },

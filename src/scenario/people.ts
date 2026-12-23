@@ -118,6 +118,12 @@ const LIVES: Record<string, [page: string, years: string]> = {
   // Third Winchester
   darussell: ['David_Allen_Russell', '1820–1864'],
   averell: ['William_W._Averell', '1832–1900'],
+  // Westport
+  shelby: ['Joseph_O._Shelby', '1830–1897'],
+  marmaduke: ['John_S._Marmaduke', '1833–1887'],
+  blunt: ['James_G._Blunt', '1826–1881'],
+  jennison: ['Charles_R._Jennison', '1834–1884'],
+  fagan: ['James_Fleming_Fagan', '1828–1893'],
   // Jonesborough
   baird: ['Absalom_Baird', '1824–1905'],
   dgovan: ['Daniel_Govan', '1829–1911'],

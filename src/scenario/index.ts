@@ -52,6 +52,7 @@ import { APPOMATTOX } from './appomattox';
 import { SAILORS_CREEK } from './sailorscreek';
 import { PETERSBURG } from './petersburg';
 import { THIRD_WINCHESTER } from './thirdwinchester';
+import { WESTPORT } from './westport';
 import { RESACA } from './resaca';
 import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
@@ -65,7 +66,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, RESACA, COLD_HARBOR, PETERSBURG, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, JONESBOROUGH, THIRD_WINCHESTER, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, RESACA, COLD_HARBOR, PETERSBURG, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, JONESBOROUGH, THIRD_WINCHESTER, CEDAR_CREEK, WESTPORT, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -379,6 +380,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "The Shenandoah Valley feeds Lee's army, and three times it has been the road to the North. Grant has sent Phil Sheridan to end that. Sheridan has beaten Jubal Early twice in September, and burned the barns and the harvest behind him. Now he thinks the work is done, and has gone to Washington for a meeting. The election is three weeks away.",
     confederate:
       "In July, Jubal Early came so close to Washington that he could see the dome of the Capitol. Since then Sheridan has beaten him twice, and burned the Valley from end to end, so that there is nothing left to eat. Early can starve, or he can attack an army twice the size of his own. From the top of the mountain, John Gordon has looked down into its camps and counted the tents.",
+  },
+  [WESTPORT.id]: {
+    union:
+      "Far to the west of Sheridan and Sherman there is a third army on the move, and nobody has paid it much attention. Sterling Price has come back to Missouri with 12,000 horsemen, to take St. Louis, or the capital, or the election. He has found them all too well guarded, and is going west, toward Kansas, whose governor does not believe in him.",
+    confederate:
+      "Three years ago Sterling Price was driven out of Missouri, and he has asked every month since to go back. Now he has. St. Louis was too strong, and Jefferson City was too strong, but the farms were not, and his wagons are full. There is only Kansas City in front of him. Behind him is all the cavalry that the Union could find.",
   },
   [FRANKLIN.id]: {
     union:

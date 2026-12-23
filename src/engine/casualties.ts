@@ -303,6 +303,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 5665, killed: 644, wounded: 3430, missing: 1591 }, confederate: { total: 2910, killed: 320, wounded: 1540, missing: 1050 } },
     note: WIKI,
   },
+  'westport-1864': {
+    strength: { union: side('about 22,000', 22000), confederate: side('about 8,500', 8500) },
+    losses: { union: { total: 'about 1,500' }, confederate: { total: 'about 1,500' } },
+    note: 'A newer count finds far fewer on October 23: 361 Union and 510 Confederate. ' + WIKI,
+  },
   'franklin-1864': {
     strength: { union: side('27,000', 27000), confederate: side('27,000 to 31,000', 29000) },
     losses: { union: { total: 2326, killed: 189, wounded: 1033, missing: 1104 }, confederate: { total: '4,500 to 6,252' } },
