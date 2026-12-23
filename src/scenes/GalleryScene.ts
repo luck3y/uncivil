@@ -118,7 +118,6 @@ export class GalleryScene extends Phaser.Scene {
     const bar = phone ? { x: phone.left + 172, y: 7, step: (phone.w - 172 - 180) / TABS.length, h: 70 } : { x: 222, y: 18, step: 166, h: 44 };
     const tabW = bar.step - 8;
     if (phone) {
-      this.add.rectangle(phone.left, 0, phone.w, 84, 0x2b2419, 0.88).setOrigin(0);
       panel(this, phone.left + 10, PHONE_TOP, phone.w - 20, PHONE_BOTTOM - PHONE_TOP);
       makeButton(this, phone.left + 10, 7, 150, 70, 'Menu', () => this.scene.start('title'), { fontSize: 23 });
       makeButton(this, phone.right - 170, 7, 160, 70, 'Options', () => options.toggle(0, 0), { fontSize: 23 });

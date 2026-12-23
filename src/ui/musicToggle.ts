@@ -626,20 +626,20 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
 }
 
 /**
- * The options for a phone: the same ones, large, a few at a time on pages chosen from the left. It covers the screen.
+ * The options for a phone: the same ones, large, a few at a time on pages chosen from the signs on top. The window is no larger than what is on the page.
  */
 function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: () => void, battle?: BattleHooks, fixed?: FixedRules, first: PhonePage = 'Sound') {
-  const x = 40;
-  const y = 14;
-  const w = 1200;
-  const h = 692;
-  const left = x + 286; // of the page
-  const right = x + w - 36;
+  const y = 100;
+  const ROW = 74;
+  // of the page: the rules have two columns
+  let left = 0;
+  let right = 0;
+  let control = 0;
   const layer = scene.add.container(0, 0).setDepth(DEPTH + 10);
   const stop = (o: Phaser.GameObjects.GameObject) => o.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => ev.stopPropagation());
-  const shade = scene.add.rectangle(-400, 0, 2080, 720, 0x000000, 0.55).setOrigin(0).setInteractive();
+  const shade = scene.add.rectangle(-400, 0, 2080, 720, 0x000000, 0.3).setOrigin(0).setInteractive();
   stop(shade);
-  layer.add([shade, dialogPanel(scene, x, y, w, h)]);
+  layer.add(shade);
   let page = scene.add.container(0, 0);
   layer.add(page);
   let redraws: (() => void)[] = [];
@@ -660,7 +660,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
   };
 
   /** A name on the left of a row, with the (i) after it. */
-  const label = (cy: number, name: string, text = HELP[name], from = left, max = 330, alpha = 1) => {
+  const label = (cy: number, name: string, text = HELP[name], from = left, max = 290, alpha = 1) => {
     const t = scene.add.text(from, cy, name, { ...lettering(23, 'bold'), color: INK }).setOrigin(0, 0.5).setAlpha(alpha);
     t.setScale(Math.min(1, max / t.width));
     page.add(t);
@@ -681,7 +681,6 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
     return c;
   };
   const K = 1.7;
-  const control = left + 440;
   const value = (cy: number) => {
     const t = scene.add.text(right, cy, '', { ...lettering(22), color: INK }).setOrigin(1, 0.5);
     page.add(t);
@@ -739,7 +738,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
     redraws.push(tick.draw);
   };
 
-  const row = (i: number) => y + 74 + i * 92;
+  const row = (i: number) => y + 62 + i * ROW;
   const pages: Record<PhonePage, () => void> = {
     Sound: () => {
       volume(row(0), 'music', 'Music');
@@ -794,26 +793,26 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
     Rules: () => {
       const { rows, campaign } = ruleSections(fixed);
       const wide = (right - left - 40) / 2;
-      const head = (n: number, text: string) => page.add(scene.add.text(left + n * (wide + 40), y + 44, text, { ...lettering(20, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
+      const head = (n: number, text: string) => page.add(scene.add.text(left + n * (wide + 40), y + 40, text, { ...lettering(20, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
       head(0, 'Every battle');
       if (campaign.length) head(1, 'Campaign only');
       [rows, campaign].forEach((list, n) =>
         list.forEach((r, i) => {
           const from = left + n * (wide + 40);
-          const cy = y + 106 + i * 88;
+          const cy = y + 92 + i * ROW;
           const stuck = !!fixed && !r.loose;
           label(cy, r.name, r.help, from, wide - 150, stuck ? 0.45 : 1);
           tickBox(scene, place(from + wide - 26, cy, K), 0, 0, r.on, () => r.set(!r.on()), stuck, { w: 44, h: 48 });
         }),
       );
-      if (fixed) page.add(scene.add.text((left + right) / 2, y + h - 36, fixed.why.replace('\n', ' '), { ...lettering(18), color: '#6b5d42' }).setOrigin(0.5));
+      if (fixed) page.add(scene.add.text((left + right) / 2, y + 92 + Math.max(rows.length, campaign.length) * ROW - 14, fixed.why.replace('\n', ' '), { ...lettering(18), color: '#6b5d42' }).setOrigin(0.5));
     },
     Extras: () => {
       flip(row(0), 'Balance test', getBalanceTest, setBalanceTest);
       const press = (cy: number, name: string, act: () => void) => {
         label(cy, name);
         page.add(
-          makeButton(scene, control, cy - 36, right - control, 72, name, () => {
+          makeButton(scene, control, cy - 32, right - control, 64, name, () => {
             close(); // out of the way, so that the crab can be seen
             act();
           }, { fontSize: 22 }),
@@ -821,11 +820,18 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
       };
       press(row(1), 'Get crabby', getCrabby);
       if (canDespawn()) press(row(2), 'Despawn crab', despawnCrab);
-      page.add(makeButton(scene, left, row(4) - 36, 560, 72, 'github.com/luck3y/uncivil', () => window.open(REPO_URL, '_blank', 'noopener'), { fontSize: 22 }));
-      page.add(scene.add.text(left, row(5) - 14, VERSION_LABEL, { ...lettering(20), color: '#6b5d42' }).setOrigin(0, 0.5));
+      page.add(makeButton(scene, left, row(3) - 32, 500, 64, 'github.com/luck3y/uncivil', () => window.open(REPO_URL, '_blank', 'noopener'), { fontSize: 22 }));
+      page.add(scene.add.text(right, row(3), VERSION_LABEL, { ...lettering(20), color: '#6b5d42' }).setOrigin(1, 0.5));
     },
   };
 
+  const rowsOn: Record<PhonePage, () => number> = {
+    Sound: () => (canSpeak() ? 4 : 3),
+    Dialog: () => 6,
+    Game: () => 3,
+    Rules: () => Math.max(...Object.values(ruleSections(fixed)).map((list) => list.length)) + (fixed ? 0.9 : 0.4),
+    Extras: () => 4,
+  };
   const tabs = scene.add.container(0, 0);
   layer.add(tabs);
   const names = Object.keys(pages) as PhonePage[];
@@ -833,14 +839,18 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
     phonePage = which;
     page.destroy();
     redraws = [];
-    page = scene.add.container(0, 0);
+    const w = which === 'Rules' ? 1120 : 900;
+    left = 640 - w / 2 + 34;
+    right = 640 + w / 2 - 34;
+    control = left + 372;
+    const h = rowsOn[which]() * ROW + 50;
+    page = scene.add.container(0, 0, [dialogPanel(scene, 640 - w / 2, y, w, h)]);
     layer.add(page);
     pages[which]();
     tabs.removeAll(true);
-    names.forEach((n, i) => tabs.add(makeButton(scene, x + 28, y + 30 + i * 98, 216, 84, n, () => show(n), { look: n === which ? 'gold' : 'cream', fontSize: 25 })));
-    tabs.add(makeButton(scene, x + 28, y + h - 112, 216, 84, 'Close', close, { look: 'blue', fontSize: 25 }));
+    names.forEach((n, i) => tabs.add(makeButton(scene, 90 + i * 180, 14, 172, 64, n, () => show(n), { look: n === which ? 'gold' : 'cream', fontSize: 23 })));
+    tabs.add(makeButton(scene, 1010, 14, 180, 64, 'Close', close, { look: 'blue', fontSize: 23, picture: 'back' }));
   };
-  layer.add(scene.add.rectangle(x + 262, y + 30, 2, h - 60, 0x8b7d5a).setOrigin(0));
   show(first);
   return { layer, refresh };
 }

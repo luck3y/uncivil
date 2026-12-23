@@ -8,7 +8,7 @@ import * as Phaser from 'phaser';
 import { GAME_H, GAME_W, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, TILE } from './theme';
 import { onPhoneLayout, usePhoneLayout } from './settings';
 import { touching } from './touch';
-import { dialogPanel, makeButton, type Button } from './widgets';
+import { makeButton, setWooden, type Button, type Picture } from './widgets';
 
 /** The height of the screen, in the game's pixels. Its width follows from the phone's shape. */
 const H = GAME_H;
@@ -169,6 +169,7 @@ export class PhoneView {
     this.clear();
     this.W = W;
     this.on = true;
+    setWooden(true);
     this.scene.scale.setGameSize(W, H);
     this.build();
     this.zoom = this.fit() * keep;
@@ -184,6 +185,7 @@ export class PhoneView {
     if (!this.on) return;
     this.clear();
     this.on = false;
+    setWooden(false);
     const { scene } = this;
     scene.scale.setGameSize(GAME_W, GAME_H);
     const main = scene.cameras?.main;
@@ -256,27 +258,27 @@ export class PhoneView {
   private openMenu() {
     const { scene, host } = this;
     if (this.menu || this.overlaid) return;
-    const items: [string, () => void][] = [
-      ['Objectives', () => (this.showGoals = true)],
-      ['Options', () => host.options(GAME_W / 2 + 214, 24)],
-      ['Save', () => host.save()],
-      ['Main menu', () => host.leave()],
-      ['Back to the battle', () => {}],
+    const items: [string, Picture, () => void][] = [
+      ['Objectives', 'flag', () => (this.showGoals = true)],
+      ['Options', 'gear', () => host.options(GAME_W / 2 + 214, 24)],
+      ['Save', 'satchel', () => host.save()],
+      ['Main menu', 'back', () => host.leave()],
+      ['Back to the battle', 'cannon', () => {}],
     ];
-    const w = 440;
-    const row = 84;
-    const h = items.length * row + 52;
+    const w = 380;
+    const row = 80;
+    const h = items.length * row - 12;
     const x = (GAME_W - w) / 2;
     const y = (GAME_H - h) / 2;
-    const shade = scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
+    const shade = scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.4).setOrigin(0).setInteractive();
     shade.on('pointerdown', () => this.closeMenu());
-    this.menu = scene.add.container(0, 0, [shade, dialogPanel(scene, x, y, w, h)]).setDepth(240);
-    items.forEach(([label, act], i) =>
+    this.menu = scene.add.container(0, 0, [shade]).setDepth(240);
+    items.forEach(([label, pic, act], i) =>
       this.menu!.add(
-        makeButton(scene, x + 34, y + 32 + i * row, w - 68, 70, label, () => {
+        makeButton(scene, x, y + i * row, w, 68, label, () => {
           this.closeMenu();
           act();
-        }, { fontSize: 26 }),
+        }, { fontSize: 25, picture: pic, look: i === items.length - 1 ? 'gold' : undefined }),
       ),
     );
   }

@@ -7,7 +7,7 @@ import type { Side, Terrain, UnitType } from '../engine/types';
 import { BATTLES } from '../scenario/index';
 import { addSideTag, makeUnitFigure } from '../ui/figures';
 import { drawBackdrop, drawHeading } from '../ui/menu';
-import { phoneBar, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
+import { phoneBar, phoneScreen, PHONE_BOTTOM, PHONE_TOP, together, type PhoneScreen } from '../ui/phoneMenu';
 import { addAudioControls } from '../ui/musicToggle';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { UNIT_GROUPS, UNIT_NOTES } from '../ui/unitNotes';
@@ -80,8 +80,7 @@ export class UnitsScene extends Phaser.Scene {
     const options = addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, () => sfx.speak('Fix bayonets!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     panel(this, LIST.x, LIST.y, LIST.w, LIST.h);
     if (phone) {
-      phoneBar(this, phone, 'Units', { label: 'Menu', w: 150, go: () => this.scene.start('title') }, [{ label: 'Options', w: 160, go: () => options.toggle(0, 0) }]);
-      panel(this, LIST.x + LIST.w + 10, PHONE_TOP, phone.w - LIST.w - 30, h);
+      phoneBar(this, phone, 'Units', { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [{ label: 'Options', w: 232, picture: 'gear', go: () => options.toggle(0, 0) }]);
     } else panel(this, PAGE.x, TOP, PAGE.w, HEIGHT);
     // it shows only once the list is too long for its panel
     this.bar = makeScrollbar(this, LIST.x + LIST.w - (phone ? 50 : 32), LIST.y + 14, LIST.h - 28, {
@@ -181,8 +180,10 @@ export class UnitsScene extends Phaser.Scene {
     );
     const top = ty + 92;
     const room = PHONE_BOTTOM - 14 - top;
+    let end = top + room; // of the words, and so of the paper
     if (this.part === 'Numbers') {
       const half = w / 2 - 20;
+      end = top + this.facts(type).length * 48;
       this.facts(type).forEach(([name, value], i) => {
         put(left, top + 6 + i * 48, name, 21, FAINT);
         put(left + half, top + 6 + i * 48, value, 21, INK, 'bold').setOrigin(1, 0);
@@ -215,6 +216,7 @@ export class UnitsScene extends Phaser.Scene {
           made.push(t);
           y += t.height + 10;
         }
+        end = y;
         if (y - 10 <= top + room || size === 17) break;
         made.forEach((t) => t.destroy());
       }
@@ -240,6 +242,7 @@ export class UnitsScene extends Phaser.Scene {
         });
       }
     }
+    c.addAt(together(this, () => panel(this, left - 24, PHONE_TOP, w + 48, Math.min(end + 14, PHONE_BOTTOM) - PHONE_TOP)), 0);
   }
 
   /** A unit's numbers, by name. */

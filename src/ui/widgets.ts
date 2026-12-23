@@ -16,7 +16,53 @@ const BAR_URL = new URL('../assets/menu/scrollbar.png', import.meta.url).href;
 const SLIDER = 'slider';
 const SLIDER_URL = new URL('../assets/menu/slider.png', import.meta.url).href;
 
+// ---- the wooden buttons and their pictures, for phones ----
+const WOOD = 'wood';
+const WOOD_URL = new URL('../assets/menu/buttons.png', import.meta.url).href;
+const PICTURES = 'menu-icons';
+const PICTURES_URL = new URL('../assets/menu/menu-icons.png', import.meta.url).href;
+/** The planks from the top, the size of one, and how much of each end and edge is not stretched. */
+const PLANKS = ['cream', 'gold', 'blue', 'red', 'pointed'];
+const PLANK = { w: 96, h: 32, end: 14, edge: 10 };
+/** What each picture shows, from the left. */
+const PICTURE_NAMES = ['sabers', 'kepi', 'medal', 'portrait', 'gear', 'spyglass', 'crate', 'satchel', 'quill', 'bugle', 'map', 'flag', 'cannon', 'back'] as const;
+export type Picture = (typeof PICTURE_NAMES)[number];
+
+let wooden = false;
+/** Whether buttons made from now on are of wood: on phones, where they lie on the picture and not on paper. */
+export const setWooden = (on: boolean) => void (wooden = on);
+
+function hasWood(scene: Phaser.Scene): boolean {
+  if (!scene.textures.exists(WOOD) || scene.renderer.type !== Phaser.WEBGL) return false;
+  const texture = scene.textures.get(WOOD);
+  if (!texture.has('cream')) {
+    texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    PLANKS.forEach((name, i) => texture.add(name, 0, 0, i * PLANK.h, PLANK.w, PLANK.h));
+  }
+  return true;
+}
+
+/** A plank at twice its size, its middle stretched to fit. */
+function plank(scene: Phaser.Scene, look: string, w: number, h: number) {
+  const { end, edge } = PLANK;
+  // a tall one is stretched below its nails, which are in the middle
+  return scene.add.nineslice(0, 0, WOOD, look, Math.round(w / 2), Math.round(h / 2), end, end, h > 64 ? 20 : edge, edge).setOrigin(0).setScale(2);
+}
+
+/** One of the menu's small pictures, centred on (x, y). Null if it isn't there. */
+export function picture(scene: Phaser.Scene, name: Picture, x: number, y: number, scale = 2): Phaser.GameObjects.Image | null {
+  if (!scene.textures.exists(PICTURES)) return null;
+  const texture = scene.textures.get(PICTURES);
+  if (!texture.has(name)) {
+    texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    PICTURE_NAMES.forEach((n, i) => texture.add(n, 0, i * 32, 0, 32, 32));
+  }
+  return scene.add.image(Math.round(x), Math.round(y), PICTURES, name).setScale(scale);
+}
+
 export function loadInterface(scene: Phaser.Scene) {
+  if (!scene.textures.exists(WOOD)) scene.load.image(WOOD, WOOD_URL);
+  if (!scene.textures.exists(PICTURES)) scene.load.image(PICTURES, PICTURES_URL);
   if (!scene.textures.exists(SHEET)) scene.load.image(SHEET, SHEET_URL);
   if (!scene.textures.exists(BAR)) scene.load.image(BAR, BAR_URL);
   if (!scene.textures.exists(SLIDER)) scene.load.image(SLIDER, SLIDER_URL);
@@ -103,7 +149,7 @@ export interface Button extends Phaser.GameObjects.Container {
   setEnabled(on: boolean): Button;
 }
 
-/** A paper-style button. */
+/** A paper-style button, or a wooden one on a phone. It can have a picture before its words, or over them with `under`. */
 export function makeButton(
   scene: Phaser.Scene,
   x: number,
@@ -112,14 +158,16 @@ export function makeButton(
   h: number,
   label: string,
   onClick: () => void,
-  opts: { look?: keyof typeof LOOKS; fontSize?: number } = {},
+  opts: { look?: keyof typeof LOOKS; fontSize?: number; picture?: Picture; under?: boolean } = {},
 ): Button {
   const c = scene.add.container(x, y) as Button;
   const g = scene.add.graphics();
   const look = opts.look ?? 'cream';
-  const art = stretched(scene, look, 0, 0, w, h);
-  const pointed = art && (look === 'cream' ? stretched(scene, 'pointed', 0, 0, w, h)! : scene.add.rectangle(4, 4, w - 8, h - 8, 0xffffff, 0.16).setOrigin(0));
-  const gray = art && stretched(scene, 'gray', 0, 0, w, h)!;
+  // a narrow one has no room for words between the iron ends
+  const wood = wooden && w >= 130 && h >= 40 && hasWood(scene);
+  const art = wood ? plank(scene, look, w, h) : stretched(scene, look, 0, 0, w, h);
+  const pointed = wood ? (look === 'cream' ? plank(scene, 'pointed', w, h) : scene.add.rectangle(6, 6, w - 12, h - 12, 0xffffff, 0.16).setOrigin(0)) : art && (look === 'cream' ? stretched(scene, 'pointed', 0, 0, w, h)! : scene.add.rectangle(4, 4, w - 8, h - 8, 0xffffff, 0.16).setOrigin(0));
+  const gray = wood ? plank(scene, 'cream', w, h).setTint(0x8a8378) : art && stretched(scene, 'gray', 0, 0, w, h)!;
   const draw = (hover: boolean, enabled: boolean) => {
     g.clear();
     if (art) {
@@ -136,10 +184,20 @@ export function makeButton(
   let enabled = true;
   draw(false, true);
   const t = scene.add
-    .text(w / 2, h / 2, label, { ...lettering(opts.fontSize ?? 16, 'bold'), color: art && (look === 'blue' || look === 'red') ? '#fff8e0' : LOOKS[look].text, align: 'center' })
+    .text(w / 2, h / 2, label, { ...lettering(opts.fontSize ?? 16, 'bold'), color: art && (look === 'blue' || look === 'red' || (wood && look !== 'gold')) ? '#fff8e0' : LOOKS[look].text, align: 'center' })
     .setOrigin(0.5);
-  t.setScale(Math.min(1, (w - 18) / t.width));
-  c.add([g, ...(art ? [art, pointed!, gray!] : []), t]);
+  if (wood && look !== 'gold') t.setStroke('#24170d', 5);
+  const pic = opts.picture ? picture(scene, opts.picture, 0, 0) : null;
+  const pad = wood ? (pic ? 62 : 68) : 18;
+  if (pic && opts.under) {
+    pic.setPosition(w / 2, h / 2 - 16);
+    t.setY(h - 25).setScale(Math.min(1, (w - 60) / t.width));
+  } else {
+    const room = pic ? 62 : 0;
+    t.setScale(Math.min(1, (w - pad - room) / t.width)).setX((w + room) / 2);
+    pic?.setPosition(t.x - t.displayWidth / 2 - 36, h / 2);
+  }
+  c.add([g, ...(art ? [art, pointed!, gray!] : []), ...(pic ? [pic] : []), t]);
   c.setSize(w, h);
   const zone = scene.add.zone(w / 2, h / 2, w, h).setInteractive({ useHandCursor: true });
   c.add(zone);
@@ -155,6 +213,7 @@ export function makeButton(
     enabled = on;
     draw(false, on);
     t.setAlpha(on ? 1 : 0.45);
+    pic?.setAlpha(on ? 1 : 0.45);
     return c;
   };
   return c;

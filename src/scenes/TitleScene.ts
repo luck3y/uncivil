@@ -18,13 +18,22 @@ import { loadMoments } from '../ui/storyScene';
 import { loadMapTiles } from '../ui/mapart';
 import { drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
 import { phoneScreen, type PhoneScreen } from '../ui/phoneMenu';
-import { loadInterface, makeButton } from '../ui/widgets';
+import { loadInterface, makeButton, type Picture } from '../ui/widgets';
 import { fullscreenButton, installButton, pressFullscreen, pressInstall, watchFullscreen } from '../ui/fullscreen';
 import { getNewVersion, updateReady, watchUpdates } from '../ui/update';
 import { openBugReport, VERSION_LABEL } from '../ui/bugReport';
 import { resumeBattle, startBattle, waitingBattle } from './resume';
 
 const sampleVoice = () => sfx.speak('Form line of battle! Skirmishers, forward!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 });
+
+interface Item {
+  label: string;
+  hint: string;
+  go: () => void;
+  look?: 'gold';
+  /** On a phone. */
+  picture?: Picture;
+}
 
 export class TitleScene extends Phaser.Scene {
   constructor() {
@@ -47,7 +56,7 @@ export class TitleScene extends Phaser.Scene {
   create() {
     const phone = (this.phone = phoneScreen(this));
     drawBackdrop(this, phone);
-    if (phone) this.drawPhoneSign(phone);
+    if (phone) this.drawPhoneSign();
     else {
       drawTitle(this, (GAME_W - 496) / 2, 4);
       this.add
@@ -90,16 +99,13 @@ export class TitleScene extends Phaser.Scene {
   private menu: 'main' | 'play' = 'main';
   private phone: PhoneScreen | null = null;
 
-  /** On a phone the sign, with the small print under it, has the left of the screen, and the menu the right. */
-  private drawPhoneSign(phone: PhoneScreen) {
-    const x = phone.left + 24;
-    drawTitle(this, x, 60);
+  /** On a phone the sign is on top in the middle, and the small print along the bottom. */
+  private drawPhoneSign() {
+    drawTitle(this, (GAME_W - 496) / 2, 22);
     const line = (y: number, text: string, size: number, stroke: number) =>
-      this.add.text(x + 248, y, text, { ...lettering(size), color: '#fff8e0', align: 'center', lineSpacing: 2 }).setOrigin(0.5, 0).setWordWrapWidth(480).setStroke('#1b1712', stroke);
-    line(290, 'Battles of the American Civil War', 27, 5);
-    this.add.rectangle(x, 560, 496, 146, 0x1b1712, 0.7).setOrigin(0);
-    line(570, 'Leaders and units are historical; dialog is dramatized. Maps, soldiers and portraits made with PixelLab. Newspaper pictures from Wikimedia Commons.', 18, 0);
-    line(672, VERSION_LABEL, 17, 0);
+      this.add.text(GAME_W / 2, y, text, { ...lettering(size), color: '#fff8e0', align: 'center' }).setOrigin(0.5).setStroke('#1b1712', stroke);
+    line(246, 'Battles of the American Civil War', 26, 6);
+    line(702, `Leaders and units are historical; dialog is dramatized. Maps, soldiers and portraits made with PixelLab. Newspaper pictures from Wikimedia Commons. ${VERSION_LABEL}`, 15, 4);
   }
   private list: Phaser.GameObjects.Container | null = null;
 
@@ -110,37 +116,33 @@ export class TitleScene extends Phaser.Scene {
     else this.input.keyboard?.enableGlobalCapture();
   }
 
-  /** The same for a phone: in the main menu, whatever plays the game across the top and the rest in two columns; the ways to play with what they do. */
-  private showPhoneMenu(layer: Phaser.GameObjects.Container, items: { label: string; hint: string; go: () => void; look?: 'gold' }[], phone: PhoneScreen) {
-    const x = phone.left + 24 + 496 + 28;
-    const w = phone.right - 20 - x;
-    const gap = 14;
+  /** The same for a phone, leaving most of the picture to be seen: what plays the game in the middle, and the rest in a row of small signs along the bottom. */
+  private showPhoneMenu(layer: Phaser.GameObjects.Container, items: Item[], phone: PhoneScreen) {
     if (this.menu === 'play') {
-      const h = (GAME_H - 36 - gap * (items.length - 1)) / items.length;
+      const w = 400;
+      const x = phone.left + 150;
       items.forEach((item, i) => {
-        const y = 18 + i * (h + gap);
+        const y = 290 + i * 98;
         const back = i === items.length - 1;
-        const bw = back ? w : Math.round(w * 0.45);
-        layer.add(makeButton(this, x, y, bw, h, item.label, item.go, { fontSize: 28, look: i ? undefined : 'gold' }));
+        layer.add(makeButton(this, x, y, back ? 220 : w, back ? 70 : 82, item.label, item.go, { fontSize: 27, look: i ? undefined : 'gold', picture: item.picture }));
         if (back) return;
-        layer.add(this.add.rectangle(x + bw + 8, y, w - bw - 8, h, 0x1b1712, 0.7).setOrigin(0));
-        const hint = this.add.text(x + bw + 26, y + h / 2, item.hint, { ...lettering(19), color: '#fff8e0', lineSpacing: 2 }).setOrigin(0, 0.5).setWordWrapWidth(w - bw - 44);
-        for (const size of [18, 17, 16]) if (hint.height > h - 12) hint.setFontSize(lettering(size).fontSize);
-        layer.add(hint);
+        layer.add(this.add.text(x + w + 26, y + 41, item.hint, { ...lettering(21), color: '#fff8e0', lineSpacing: 2 }).setOrigin(0, 0.5).setWordWrapWidth(phone.right - x - w - 60).setStroke('#1b1712', 6));
       });
       return;
     }
     const wide = items.findIndex((item) => item.label === 'Play game') + 1; // it, and Resume battle before it
-    const rows = wide + Math.ceil((items.length - wide) / 2);
-    const h = Math.min(128, (GAME_H - 36 - gap * (rows - 1)) / rows);
-    const y0 = (GAME_H - rows * (h + gap) + gap) / 2;
-    const half = (w - gap) / 2;
-    items.forEach((item, i) => {
-      const n = i - wide;
-      const row = n < 0 ? i : wide + Math.floor(n / 2);
-      const alone = n < 0 || (i === items.length - 1 && n % 2 === 0);
-      layer.add(makeButton(this, alone ? x : x + (n % 2) * (half + gap), y0 + row * (h + gap), alone ? w : half, h, item.label, item.go, { fontSize: n < 0 ? 30 : 26, look: i === 0 ? 'gold' : undefined }));
+    const main = items.slice(0, wide);
+    const widths = main.map((item) => (item.label === 'Play game' ? 360 : 560));
+    let x = (GAME_W - widths.reduce((a, b) => a + b + 24, -24)) / 2;
+    main.forEach((item, i) => {
+      layer.add(makeButton(this, x, 350, widths[i], 96, item.label, item.go, { fontSize: 32, look: i ? undefined : 'gold', picture: item.picture }));
+      x += widths[i] + 24;
     });
+    const rest = items.slice(wide);
+    const gap = 12;
+    const w = Math.min(180, (phone.w - 40 - gap * (rest.length - 1)) / rest.length);
+    const x0 = (GAME_W - rest.length * (w + gap) + gap) / 2;
+    rest.forEach((item, i) => layer.add(makeButton(this, x0 + i * (w + gap), 562, w, 118, item.label, item.go, { fontSize: 21, picture: item.picture, under: true })));
   }
 
   /** The main menu, or the ways to play: a column of buttons in the middle, each with an (i) that says what it does. */
@@ -153,13 +155,13 @@ export class TitleScene extends Phaser.Scene {
       music.unlock();
       this.scene.start(scene);
     };
-    type Item = { label: string; hint: string; go: () => void; look?: 'gold' };
     const items: Item[] = [];
     if (which === 'main') {
       const waiting = waitingBattle(this)?.progress;
       if (waiting) {
         items.push({
           label: `Resume battle: ${waiting.title}, ${waiting.turn}`,
+          picture: 'bugle',
           hint: 'Go back to the battle you left, just as you left it.',
           go: () => {
             music.unlock();
@@ -171,6 +173,7 @@ export class TitleScene extends Phaser.Scene {
         // not while a battle waits: it would be lost
         items.push({
           label: 'Get the new version',
+          picture: 'crate',
           hint: 'The game has been updated since you opened it. This reloads the page. Your campaign and medals are kept.',
           go: () => void getNewVersion(),
           look: 'gold',
@@ -179,20 +182,22 @@ export class TitleScene extends Phaser.Scene {
       const full = fullscreenButton();
       const install = installButton();
       items.push(
-        { label: 'Play game', hint: 'Learn in the tutorial, fight the war as a campaign, or pick any single battle.', go: () => this.showMenu('play') },
-        { label: 'Units', hint: 'Every kind of unit on both sides: what it is good at, and its numbers.', go: () => start('units') },
-        { label: 'Achievements', hint: 'A medal for every battle won, with up to three stars, and the campaign medals.', go: () => start('achievements') },
-        { label: 'Gallery', hint: 'Every portrait in the game: the commanders of both sides, with a closer look at each.', go: () => start('gallery') },
+        { label: 'Play game', picture: 'sabers', hint: 'Learn in the tutorial, fight the war as a campaign, or pick any single battle.', go: () => this.showMenu('play') },
+        { label: 'Units', picture: 'kepi', hint: 'Every kind of unit on both sides: what it is good at, and its numbers.', go: () => start('units') },
+        { label: 'Achievements', picture: 'medal', hint: 'A medal for every battle won, with up to three stars, and the campaign medals.', go: () => start('achievements') },
+        { label: 'Gallery', picture: 'portrait', hint: 'Every portrait in the game: the commanders of both sides, with a closer look at each.', go: () => start('gallery') },
         {
           label: 'Options',
+          picture: 'gear',
           hint: 'Music, sounds and speech, dialog, the look of the units, how well the computer plays, and the advanced rules.',
           go: () => this.options?.toggle(GAME_W - 24, 24),
         },
-        ...(full ? [{ ...full, go: () => pressFullscreen(() => this.pauseInput(true), () => this.pauseInput(false)) }] : []),
-        ...(install ? [{ ...install, go: () => pressInstall(() => this.pauseInput(true), () => this.pauseInput(false)) }] : []),
-        { label: 'Save / Load', hint: 'Download your campaign and medals as a save file, load one back, or start afresh.', go: () => openSaveMenu(this) },
+        ...(full ? [{ ...full, picture: 'spyglass' as const, go: () => pressFullscreen(() => this.pauseInput(true), () => this.pauseInput(false)) }] : []),
+        ...(install ? [{ ...install, picture: 'crate' as const, go: () => pressInstall(() => this.pauseInput(true), () => this.pauseInput(false)) }] : []),
+        { label: 'Save / Load', picture: 'satchel', hint: 'Download your campaign and medals as a save file, load one back, or start afresh.', go: () => openSaveMenu(this) },
         {
           label: 'Report a bug',
+          picture: 'quill',
           hint: 'Something went wrong? Tell the author in a short form.',
           go: () => {
             this.pauseInput(true);
@@ -207,6 +212,7 @@ export class TitleScene extends Phaser.Scene {
       items.push(
         {
           label: 'Tutorial',
+          picture: 'flag',
           hint: 'New here? Learn every kind of unit, objectives and marching orders in a mock battle at a camp of instruction.',
           go: () => {
             music.unlock();
@@ -215,11 +221,12 @@ export class TitleScene extends Phaser.Scene {
         },
         {
           label: c ? 'Continue campaign' : 'New campaign',
+          picture: 'map',
           hint: c ? `Carry on through the war.${progress}` : 'Lead one side through the war, battle by battle, or watch the computer play both.',
           go: () => start('campaign'),
         },
-        { label: 'Select battle', hint: 'Fight any battle from either side, play a friend on the same screen, or watch the computer.', go: () => start('select') },
-        { label: 'Back', hint: 'Back to the main menu. Esc does the same.', go: () => this.showMenu('main') },
+        { label: 'Select battle', picture: 'cannon', hint: 'Fight any battle from either side, play a friend on the same screen, or watch the computer.', go: () => start('select') },
+        { label: 'Back', picture: 'back', hint: 'Back to the main menu. Esc does the same.', go: () => this.showMenu('main') },
       );
     }
 

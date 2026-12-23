@@ -6,7 +6,7 @@ import * as Phaser from 'phaser';
 import { wanted } from './phoneView';
 import { onPhoneLayout } from './settings';
 import { GAME_H, GAME_W, lettering } from './theme';
-import { makeButton } from './widgets';
+import { makeButton, setWooden, type Picture } from './widgets';
 
 /** The bar's height, and where what is under it starts and ends. */
 const BAR = 84;
@@ -47,6 +47,7 @@ export function phoneScreen(scene: Phaser.Scene, again?: () => object): PhoneScr
     scene.events.off(Phaser.Scenes.Events.PRE_UPDATE, refit);
     if (w) scene.scale.setGameSize(GAME_W, GAME_H);
   });
+  setWooden(!!w);
   if (!w) return null;
   const left = -Math.round((w - GAME_W) / 2);
   const fit = () => {
@@ -67,21 +68,21 @@ export interface BarButton {
   w: number;
   go: () => void;
   look?: 'gold' | 'blue' | 'red';
+  picture?: Picture;
 }
 
 /** The bar on top: the way back on the left, the menu's name, and its buttons from the right. Returns the name. */
 export function phoneBar(scene: Phaser.Scene, phone: PhoneScreen, title: string, back: BarButton, buttons: BarButton[]): Phaser.GameObjects.Text {
   const h = BAR - 14;
-  scene.add.rectangle(phone.left, 0, phone.w, BAR, 0x2b2419, 0.88).setOrigin(0);
-  makeButton(scene, phone.left + 10, 7, back.w, h, back.label, back.go, { fontSize: 23, look: back.look });
+  makeButton(scene, phone.left + 10, 7, back.w, h, back.label, back.go, { fontSize: 23, look: back.look, picture: back.picture });
   let x = phone.right - 10;
   for (const b of [...buttons].reverse()) {
     x -= b.w;
-    makeButton(scene, x, 7, b.w, h, b.label, b.go, { fontSize: 23, look: b.look });
+    makeButton(scene, x, 7, b.w, h, b.label, b.go, { fontSize: 23, look: b.look, picture: b.picture });
     x -= 12;
   }
   const at = phone.left + back.w + 32;
-  const name = scene.add.text(at, BAR / 2, title, { ...lettering(32, 'bold'), color: '#efe3c2' }).setOrigin(0, 0.5);
+  const name = scene.add.text(at, BAR / 2, title, { ...lettering(32, 'bold'), color: '#fff8e0' }).setOrigin(0, 0.5).setStroke('#1b1712', 7);
   return name.setScale(Math.min(1, Math.max(1, x - at) / Math.max(1, name.width)));
 }
 

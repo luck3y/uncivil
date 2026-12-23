@@ -133,9 +133,9 @@ export class SelectScene extends Phaser.Scene {
   private showPhoneList(phone: PhoneScreen) {
     this.opened = false;
     this.phonePage(() => {
-      phoneBar(this, phone, 'Select battle', { label: 'Menu', w: 150, go: () => this.scene.start('title') }, [
+      phoneBar(this, phone, 'Select battle', { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [
         { label: 'Random battle', w: 250, look: 'blue', go: () => this.pickPhone(BATTLES.length, phone) },
-        { label: 'Options', w: 160, go: () => this.phoneOptions() },
+        { label: 'Options', w: 232, picture: 'gear', go: () => this.phoneOptions() },
       ]);
       const x = phone.left + 10;
       const w = phone.w - 20;
@@ -193,7 +193,7 @@ export class SelectScene extends Phaser.Scene {
     const game = createGame(battle);
     this.phonePage(() => {
       const other = this.tab === 'map' ? 'armies' : 'map';
-      phoneBar(this, phone, battle.title, { label: 'Battles', w: 170, go: () => this.time.delayedCall(0, () => this.showPhoneList(phone)) }, [
+      phoneBar(this, phone, battle.title, { label: 'Battles', w: 232, picture: 'back', go: () => this.time.delayedCall(0, () => this.showPhoneList(phone)) }, [
         {
           label: other === 'map' ? 'The map' : 'The armies',
           w: 220,
@@ -203,11 +203,11 @@ export class SelectScene extends Phaser.Scene {
             this.time.delayedCall(0, () => this.showPhoneBattle(phone));
           },
         },
-        { label: 'Options', w: 160, go: () => this.phoneOptions() },
+        { label: 'Options', w: 232, picture: 'gear', go: () => this.phoneOptions() },
       ]);
       const x = phone.left + 10;
       const w = phone.w - 20;
-      const by = PHONE_BOTTOM - 84;
+      const by = PHONE_BOTTOM - 70;
       const h = by - 12 - PHONE_TOP;
       panel(this, x, PHONE_TOP, w, h);
       if (this.tab === 'map') {
@@ -226,8 +226,8 @@ export class SelectScene extends Phaser.Scene {
         const head = this.add.text(tx, my, facts.join('\n'), { ...lettering(20), color: '#6b5d42', lineSpacing: 3 }).setWordWrapWidth(tw);
         const top = my + head.height + 16;
         const room = PHONE_TOP + h - 16 - top - (random ? 88 : 0);
-        const blurb = this.add.text(tx, top, battle.blurb, { ...lettering(23), color: INK, lineSpacing: 5 }).setWordWrapWidth(tw);
-        for (const size of [22, 21, 20, 19, 18, 17]) if (blurb.height > room) blurb.setFontSize(lettering(size).fontSize).setLineSpacing(2);
+        const blurb = this.add.text(tx, top, battle.blurb, { ...lettering(28), color: INK, lineSpacing: 7 }).setWordWrapWidth(tw);
+        for (const size of [27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17]) if (blurb.height > room) blurb.setFontSize(lettering(size).fontSize).setLineSpacing(size > 22 ? 5 : 2);
         if (random)
           makeButton(this, tx, PHONE_TOP + h - 92, tw, 76, 'Make another', () => {
             this.seed = newRandomSeed();
@@ -243,10 +243,10 @@ export class SelectScene extends Phaser.Scene {
       const small = Math.round(w * 0.2);
       const large = (w - 2 * small - 3 * gap) / 2;
       const start = this.starter(battle.id);
-      makeButton(this, x, by, large, 84, 'Command the Union', () => start('union'), { look: 'blue', fontSize: 25 });
-      makeButton(this, x + large + gap, by, large, 84, 'Command the Confederacy', () => start('confederate'), { look: 'red', fontSize: 25 });
-      makeButton(this, x + 2 * (large + gap), by, small, 84, 'Two players', () => start('hotseat'), { fontSize: 23 });
-      makeButton(this, x + 2 * (large + gap) + small + gap, by, small, 84, 'Watch', () => start('watch'), { fontSize: 23 });
+      makeButton(this, x, by, large, 70, 'Command the Union', () => start('union'), { look: 'blue', fontSize: 25 });
+      makeButton(this, x + large + gap, by, large, 70, 'Command the Confederacy', () => start('confederate'), { look: 'red', fontSize: 25 });
+      makeButton(this, x + 2 * (large + gap), by, small, 70, 'Two players', () => start('hotseat'), { fontSize: 23 });
+      makeButton(this, x + 2 * (large + gap) + small + gap, by, small, 70, 'Watch', () => start('watch'), { fontSize: 23 });
     });
   }
 

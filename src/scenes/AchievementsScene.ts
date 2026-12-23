@@ -46,9 +46,9 @@ export class AchievementsScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-RIGHT', () => step(1));
     this.input.keyboard?.on('keydown-ESC', () => (this.detail ? this.closeDetail() : this.scene.start('title')));
     if (phone) {
-      phoneBar(this, phone, `Medals: ${won.length} of ${MEDAL_BATTLES.length}   Stars: ${stars} of ${MEDAL_BATTLES.length * MAX_STARS}`, { label: 'Menu', w: 150, go: () => this.scene.start('title') }, [
-        { label: 'Medal box', w: 200, look: 'gold', go: () => this.showBox() },
-        { label: 'Options', w: 160, go: () => options.toggle(0, 0) },
+      phoneBar(this, phone, `Medals: ${won.length} of ${MEDAL_BATTLES.length}   Stars: ${stars} of ${MEDAL_BATTLES.length * MAX_STARS}`, { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [
+        { label: 'Medal box', w: 260, picture: 'medal', look: 'gold', go: () => this.showBox() },
+        { label: 'Options', w: 232, picture: 'gear', go: () => options.toggle(0, 0) },
       ]);
       this.showPhoneGrid(phone);
       return;

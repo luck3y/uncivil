@@ -126,7 +126,7 @@ export class CampaignScene extends Phaser.Scene {
     if (c) this.showProgress(c, data?.pick);
     else if (phone) {
       this.topBar(phone, 'Campaign', []);
-      enlarge(together(this, () => this.chooseSide()), 1.2, 360, 398);
+      enlarge(together(this, () => this.chooseSide()), 1.2, 326, 398);
     } else this.chooseSide();
     if (c && !nextBattle(c) && data?.ending) this.showEnding();
   }
@@ -136,7 +136,7 @@ export class CampaignScene extends Phaser.Scene {
   }
 
   private topBar(phone: PhoneScreen, title: string, buttons: BarButton[]) {
-    return phoneBar(this, phone, title, { label: 'Menu', w: 150, go: () => this.scene.start('title') }, [...buttons, { label: 'Options', w: 160, go: () => this.openOptions() }]);
+    return phoneBar(this, phone, title, { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [...buttons, { label: 'Options', w: 232, picture: 'gear', go: () => this.openOptions() }]);
   }
 
   /** Starting over loses progress, so a phone asks first. */
@@ -248,7 +248,7 @@ export class CampaignScene extends Phaser.Scene {
   }
 
   private chooseSide() {
-    panel(this, X, 130, W, 480);
+    panel(this, X, 130, W, this.phone ? 392 : 480);
     plaque(this, GAME_W / 2, 136, 'Which side will you lead?', 'brown', { size: 28, centred: true });
     this.text(
       GAME_W / 2,
