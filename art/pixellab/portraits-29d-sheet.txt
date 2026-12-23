@@ -1,0 +1,14 @@
+Portraits 29d: Petersburg, Third Winchester, Westport and Fort Fisher
+=====================================================================
+
+Made with PixelLab by Claude for Ken, from the prompts in portraits-29d-prompts.md, one man a picture, set side by side.
+build_portraits.py puts them on the game's sheet 29, after Bierce. Each cell is 64x64 pixels.
+
+  1,1  Henry A. Wise, Confederate (id: hawise)
+  2,1  August Kautz, Union (id: kautz)
+  3,1  James Dearing, Confederate (id: dearing)
+  4,1  William W. Averell, Union (id: averell)
+  5,1  James F. Fagan, Confederate (id: fagan)
+  6,1  Galusha Pennypacker, Union (id: gpennypacker)
+
+Wise, Kautz, Dearing, Averell and Fagan follow period photographs, and Pennypacker an engraving of him as a general, made younger. Wise's is the one in uniform, with a white beard and a shaven lip.

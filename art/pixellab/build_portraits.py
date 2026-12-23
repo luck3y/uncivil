@@ -462,4 +462,12 @@ bierce = lift('29c', ((0, 64),), (0,), 64)
 for x, y in ((8, 14), (42, 37)):  # pale specks along the edges
     bierce.putpixel((x, y), (0, 0, 0, 0))
 twentyninth.paste(bierce.crop((0, 0, CELL, CELL)), (0, 2 * CELL))
+# the last six of the new battles, after Bierce
+last = lift('29d', ((0, 64),), tuple(range(0, 384, 64)), 384)
+# pale specks along the edges
+for i, spots in ((0, ((25, 0), (33, 0), (45, 24))), (1, ((35, 1), (18, 2), (43, 26), (16, 37))), (3, ((29, 1), (44, 15), (8, 30)))):
+    for x, y in spots:
+        last.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
+for i in range(6):
+    twentyninth.paste(last.crop((i % 4 * CELL, i // 4 * CELL, (i % 4 + 1) * CELL, (i // 4 + 1) * CELL)), ((i + 9) % 4 * CELL, (i + 9) // 4 * CELL))
 save(twentyninth, 29)
