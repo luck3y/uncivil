@@ -120,7 +120,7 @@ const WHO: Record<string, string> = {
   'Giles Smith': 'Giles A. Smith',
   Mercer: 'Hugh W. Mercer',
   Maney: '@maney',
-  Featherston: 'Winfield S. Featherston',
+  Featherston: '@featherston',
   'J. C. Brown': '@jcbrown',
   'J. Brown': '@jcbrown',
   Clayton: 'Henry D. Clayton',

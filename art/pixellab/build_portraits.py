@@ -324,4 +324,14 @@ for i in range(5):
 for i, spots in ((3, ((13, 41),)), (4, ((30, 2), (48, 24), (5, 51))), (5, ((10, 35), (12, 13), (49, 32), (49, 33), (49, 34), (8, 51)))):
     for x, y in spots:
         twentyfifth.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
+# eight of Kennesaw Mountain, after Waul
+kennesaw = lift('25c', ((0, 64),), tuple(range(0, 512, 64)), 512)
+for i in range(8):
+    man = kennesaw.crop((i % 4 * CELL, i // 4 * CELL, (i % 4 + 1) * CELL, (i // 4 + 1) * CELL))
+    twentyfifth.paste(man, ((i + 7) % 4 * CELL, (i + 7) // 4 * CELL))
+# pale specks along the edges of Harker, McCook, Maney, William Martin and Watkins, and a dark one behind French
+for i, spots in ((7, ((31, 1), (22, 2), (47, 8), (9, 19), (51, 54))), (8, ((9, 24), (51, 24), (9, 44), (9, 45), (11, 46))), (9, ((5, 30),)),
+                 (11, ((8, 37),)), (12, ((13, 42),)), (13, ((51, 11), (51, 28), (50, 29)))):
+    for x, y in spots:
+        twentyfifth.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
 save(twentyfifth, 25)

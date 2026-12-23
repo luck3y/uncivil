@@ -153,8 +153,9 @@ It fails on a transparent background at this size, so they came on white, with t
 Foster, Hall, Fox; Carlin, James Morgan, Ripley; Pryor, Wigfall, Taliaferro. The game's copy has four to a row,
 and after Taliaferro the people of Fort Henry from `portraits-24b-sheet.png`: William D. Porter, Phelps, Heiman.
 `portraits-25-sheet.png` has the people of Plum Point Bend, from [portraits-25-prompts.md](portraits-25-prompts.md): Stembel, Kilty;
-and from `portraits-25b-sheet.png` those of Vicksburg: Steele, Joseph Griffith, John H. Forney, Martin L. Smith, Waul. The game's copy has room for 9 more:
-make them two at a time (PixelLab mixes up three in a row), as `portraits-25c-sheet.png` and so on, and have `build_portraits.py` paste them in after Waul.
+and from `portraits-25b-sheet.png` those of Vicksburg: Steele, Joseph Griffith, John H. Forney, Martin L. Smith, Waul;
+and from `portraits-25c-sheet.png` those of Kennesaw Mountain: Harker, McCook, French, Cockrell, Maney, William Martin, Watkins, Featherston. The game's copy has room for 1 more:
+make them two at a time (PixelLab mixes up three in a row), as `portraits-25d-sheet.png` and so on, and have `build_portraits.py` paste them in after Featherston.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the

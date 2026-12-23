@@ -570,13 +570,15 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'taliaferro', 'wdporter', 'slphelps', 'heiman',
     ],
   },
-  // with room for 9 more
+  // with room for 1 more
   {
     key: 'portraits-25',
     url: new URL('../assets/portraits/portraits-25.png', import.meta.url).href,
     who: [
       'stembel', 'kilty', 'steele', 'jegriffith',
-      'jhforney', 'martinsmith', 'waul',
+      'jhforney', 'martinsmith', 'waul', 'harker',
+      'danmccook', 'sgfrench', 'cockrell', 'maney',
+      'whmartin', 'watkins', 'featherston',
     ],
   },
   // these two are only in the gallery so far

@@ -1,0 +1,16 @@
+Portraits 25c: Kennesaw Mountain
+================================
+
+Made with PixelLab by Claude for Ken, from the prompts in portraits-25-prompts.md. Parts of five pictures set side by side, on white.
+build_portraits.py cuts the men out and puts them after Waul on the game's sheet 25. Each cell is 64x64 pixels.
+
+  1,1  Charles G. Harker, Union (id: harker)
+  2,1  Daniel McCook Jr., Union (id: danmccook)
+  3,1  Samuel G. French, Confederate (id: sgfrench)
+  4,1  Francis M. Cockrell, Confederate (id: cockrell)
+  5,1  George Maney, Confederate (id: maney)
+  6,1  William H. Martin, 1st Arkansas, Confederate (id: whmartin)
+  7,1  Sam Watkins, 1st Tennessee, Confederate (id: watkins)
+  8,1  Winfield S. Featherston, Confederate (id: featherston)
+
+The looks come from photographs, except William Martin's: none is known, so his is made up. McCook's is an engraving. Cockrell's photograph was taken after the war.
