@@ -5,8 +5,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-    # notes and picture sources are not part of the site
-    paths-ignore: ['**.md', 'art/**']
+    # notes and picture sources are not part of the site, but the list of changes is
+    paths: ['**', '!**.md', '!art/**', 'CHANGES.md']
   workflow_dispatch:
 
 permissions:

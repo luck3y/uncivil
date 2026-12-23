@@ -25,6 +25,8 @@ import { loadInterface, makeButton, type Picture } from '../ui/widgets';
 import { fullscreenButton, installButton, installed, pressFullscreen, pressInstall, watchFullscreen } from '../ui/fullscreen';
 import { getNewVersion, updateReady, watchUpdates } from '../ui/update';
 import { openBugReport, VERSION_LABEL } from '../ui/bugReport';
+import { openChanges } from '../ui/changes';
+import { onTap } from '../ui/touch';
 import { resumeBattle, startBattle, waitingBattle } from './resume';
 
 const sampleVoice = () => sfx.speak('Form line of battle! Skirmishers, forward!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 });
@@ -105,13 +107,35 @@ export class TitleScene extends Phaser.Scene {
     this.add.rectangle(0, GAME_H - 36, GAME_W, 28, 0x1b1712, 0.7).setOrigin(0);
     this.add
       .text(
-        GAME_W / 2,
+        GAME_W / 2 - 50, // clear of the link and the version
         GAME_H - 22,
         'Leaders and units are historical; dialog is dramatized. Maps, soldiers and portraits made with PixelLab. Newspaper pictures from Wikimedia Commons.',
         { ...lettering(14), color: '#fff8e0' },
       )
       .setOrigin(0.5);
-    this.add.text(GAME_W - 14, GAME_H - 22, VERSION_LABEL, { ...lettering(13), color: '#cfc3a4' }).setOrigin(1, 0.5);
+    const version = this.add.text(GAME_W - 14, GAME_H - 22, VERSION_LABEL, { ...lettering(13), color: '#cfc3a4' }).setOrigin(1, 0.5);
+    const link = this.changesLink(0, GAME_H - 22, 14);
+    link.setX(version.x - version.width - 14 - link.width);
+  }
+
+  /** The link to the list of changes, from x on. */
+  private changesLink(x: number, y: number, size: number, stroke = 0) {
+    const word = this.add.text(0, 0, 'Changes', { ...lettering(size), color: '#ffd84a' }).setOrigin(0, 0.5).setStroke('#1b1712', stroke);
+    const line = this.add.rectangle(0, word.height / 2 - 1, word.width, 1, 0xffd84a).setOrigin(0, 0.5);
+    // larger than the word, for a finger
+    const zone = this.add.zone(word.width / 2, 0, word.width + 20, stroke ? 36 : 26).setInteractive({ useHandCursor: true });
+    const light = (on: boolean) => {
+      word.setColor(on ? '#ffffff' : '#ffd84a');
+      line.setFillStyle(on ? 0xffffff : 0xffd84a);
+    };
+    zone.on('pointerover', () => light(true)).on('pointerout', () => light(false));
+    onTap(zone, () => {
+      light(false);
+      sfx.play((s, t) => s.beep(t));
+      this.pauseInput(true);
+      void openChanges(() => this.pauseInput(false));
+    });
+    return this.add.container(x, y, [word, line, zone]).setSize(word.width, word.height);
   }
 
   private options: ReturnType<typeof addAudioControls> | null = null;
@@ -124,7 +148,15 @@ export class TitleScene extends Phaser.Scene {
     const line = (y: number, text: string, size: number, stroke: number) =>
       this.add.text(GAME_W / 2, y, text, { ...lettering(size), color: '#fff8e0', align: 'center' }).setOrigin(0.5).setStroke('#1b1712', stroke);
     line(246, 'Battles of the American Civil War', 26, 6);
-    line(702, `Leaders and units are historical; dialog is dramatized. Maps, soldiers and portraits made with PixelLab. Newspaper pictures from Wikimedia Commons. ${VERSION_LABEL}`, 15, 4);
+    const print = line(702, 'Leaders and units are historical; dialog is dramatized. Maps, soldiers and portraits made with PixelLab. Newspaper pictures from Wikimedia Commons.', 15, 4);
+    const version = line(702, VERSION_LABEL, 15, 4);
+    const link = this.changesLink(0, 702, 20, 4);
+    // the three side by side, in the middle
+    const gap = 16;
+    let x = (GAME_W - print.width - link.width - version.width - 2 * gap) / 2;
+    print.setX(x + print.width / 2);
+    link.setX((x += print.width + gap));
+    version.setX(x + link.width + gap + version.width / 2);
   }
   private list: Phaser.GameObjects.Container | null = null;
 
