@@ -116,7 +116,7 @@ export class CampaignScene extends Phaser.Scene {
     const c = getCampaign();
     // a campaign under way keeps the rules it began with; with none, they are chosen for the next one
     const fixed = c ? { rules: () => c.advanced, annihilation: () => c.annihilation, why: 'Locked: a campaign keeps the rules it\nbegan with, but not Show all battles.' } : undefined;
-    const options = addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, () => sfx.speak('Forward, march!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { fixed, button: !phone });
+    const options = addAudioControls(this, GAME_W - 134, 14, 206, GAME_H - 52, () => sfx.speak('Forward, march!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { fixed, button: !phone });
     this.optionsOpen = options;
     this.openOptions = () => options.toggle(0, 0);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());

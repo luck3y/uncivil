@@ -266,6 +266,12 @@ function star(x: number, y: number, outer: number, inner: number): Phaser.Math.V
   });
 }
 
+/** The two capitals: a star on a blue square for the Union's, and on a red disc for the Confederacy's, so that color isn't all that tells them apart. */
+const CAPITALS: { name: string; at: LatLon; side: 'union' | 'confederate'; about: string }[] = [
+  { name: 'Washington', at: [38.9, -77.04], side: 'union', about: 'Washington, D.C.\nCapital of the United States' },
+  { name: 'Richmond', at: [37.54, -77.44], side: 'confederate', about: 'Richmond, Virginia\nCapital of the Confederacy from May 1861' },
+];
+
 /**
  * Draw the map, MAP_W by MAP_H, with its top left corner at x, y, and the battles' markers. The wheel zooms, a drag
  * moves the map, and buttons zoom, or show the whole map or one theater. Each of `routes` is a list of battles, by id,
@@ -341,9 +347,10 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
   let named = '';
 
   /** The view that shows these markers as large as they fit. */
-  const fit = (which: number[], mx: number, my: number) => {
-    const xs = which.map((i) => homes[i].x);
-    const ys = which.map((i) => homes[i].y);
+  const fit = (which: number[], mx: number, my: number, also: Phaser.Math.Vector2[] = []) => {
+    const at = [...which.map((i) => homes[i]), ...also];
+    const xs = at.map((p) => p.x);
+    const ys = at.map((p) => p.y);
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
     return { zoom: Phaser.Math.Clamp(Math.min(MAP_W / (x1 - x0 + mx), MAP_H / (y1 - y0 + my)), 1, MAX_ZOOM), cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
   };
@@ -396,6 +403,18 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
       l.text.setPosition(p.x, p.y).setVisible(inside(p, 4));
     }
 
+    // the capitals stay where they are, with the name beside them; the battles make room for both
+    const capitals = CAPITALS.map((c) => ({ ...c, p: onScreen(base(c.at)) })).filter((c) => inside(c.p, 10));
+    const kept: { p: Phaser.Math.Vector2; r: number }[] = [];
+    const names = capitals.map((c) => {
+      const t = scene.add.text(0, c.p.y, c.name, { ...lettering(13, 'bold'), color: c.side === 'union' ? '#1f3f7d' : '#8e2323' }).setStroke('#f6eed6', 4);
+      const right = c.p.x + 11 + t.width < left + MAP_W - 4;
+      t.setOrigin(right ? 0 : 1, 0.5).setX(c.p.x + (right ? 11 : -11)).setDepth(1);
+      kept.push({ p: c.p, r: 10 });
+      for (let d = 18; d < 11 + t.width; d += 12) kept.push({ p: new Phaser.Math.Vector2(c.p.x + (right ? d : -d), c.p.y), r: 7 });
+      return t;
+    });
+
     // markers, pushed apart where battles were fought close together
     const shown = markers.map((_, i) => i).filter((i) => inside(onScreen(homes[i]), 2));
     const sets = grouped(shown);
@@ -418,6 +437,12 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
           const push = d.scale((2 * R + 2 - len) / len / 2);
           spots[i].subtract(push);
           spots[j].add(push);
+        }
+        for (const { p, r } of kept) {
+          const d = spots[i].clone().subtract(p);
+          const len = d.length();
+          const gap = R + r + (sets[i].length > 1 ? 5 : 0);
+          if (len < gap) spots[i].add(len < 0.01 ? new Phaser.Math.Vector2(0, gap) : d.scale((gap - len) / len));
         }
         spots[i].lerp(anchors[i], 0.02); // stay near home
         spots[i].x = Phaser.Math.Clamp(spots[i].x, left + R + 2, left + MAP_W - R - 2);
@@ -467,6 +492,16 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
           else onClick();
         });
     };
+    capitals.forEach((c, i) => {
+      const g = scene.add.graphics();
+      const { x: cx, y: cy } = c.p;
+      g.fillStyle(FILL[c.side], 1).lineStyle(2, 0x26211a, 1);
+      if (c.side === 'union') g.fillRect(cx - 8, cy - 8, 16, 16).strokeRect(cx - 8, cy - 8, 16, 16);
+      else g.fillCircle(cx, cy, 9).strokeCircle(cx, cy, 9);
+      g.fillStyle(0xfff8e0, 1).fillPoints(star(cx, cy, 6.5, 2.8), true);
+      layer.push(g, names[i]);
+      hoverable(c.p, 9, c.about, false);
+    });
     sets.forEach((set, k) => {
       if (set.length > 1) {
         // a crowd: a disc with how many, inside a ring that shows who won what share of them
@@ -538,7 +573,8 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
   /** Show a part of the map: the battles of a theater, or all of it. */
   const show = (theater?: Theater) => {
     const which = markers.map((_, i) => i).filter((i) => markers[i].theater === theater);
-    Object.assign(view, theater && which.length ? fit(which, 80, 50) : { zoom: 1, cx: MAP_W / 2, cy: MAP_H / 2 });
+    Object.assign(view, theater && which.length ? fit(which, 80, 50, theater === 'East' ? CAPITALS.map((c) => base(c.at)) : []) : { zoom: 1, cx: MAP_W / 2, cy: MAP_H / 2 });
+    view.zoom = Math.min(view.zoom, 4); // a single battle needs some country around it
     render();
   };
 
