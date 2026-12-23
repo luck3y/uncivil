@@ -49,7 +49,7 @@ import { VERSION_LABEL } from './bugReport';
 import { makeHelp } from './help';
 import { hasTouch, inWords, onPoint } from './touch';
 import { wanted as phoneLayout } from './phoneView';
-import { lettering, INK, PAPER, PAPER_DARK } from './theme';
+import { GAME_H, lettering, INK, PAPER, PAPER_DARK } from './theme';
 import { dialogPanel, icon, makeButton, makeSlider, plank, plaque, stretched } from './widgets';
 
 export const BTN_W = 118;
@@ -174,6 +174,7 @@ const HELP: Record<string, string> = {
   'Phone layout': 'Shows the menus and battles in the way made for phones: large buttons, a map that fills the screen, to drag and pinch, and details that slide up from the bottom. Off shows everything as on a computer.',
   Computer: 'How well the computer plays against you.',
   'Despawn crab': 'Sends one giant crab back into the ground each time it is pressed, the newest first, or calls off one that is on its way. A crab on the field goes on the crabs\' own turn, at the end of the side\'s turn, instead of acting. Once the last is gone the battle goes on where it stopped, though it still does not count.',
+  'End battle': 'Gives this battle up, without a result, and goes back to where you chose it: the campaign, or the list of battles.',
   'Get crabby': 'For fun. A giant enemy crab bursts out of the ground somewhere on the map, hostile to everyone. Until it is dead the two armies cannot fight each other and must fight it, objectives cannot be taken, and the turn limit waits; then the battle goes on where it stopped. A battle the crab came up in does not count: no medal or campaign credit for a win, and no harm done by a defeat. Press it in a battle and the crab comes at once, cutting off any dialog, even while the computer moves. Press again for more, up to three at once; when one dies, another can be called. On the title screen it just says hello.',
   'Balance test': 'For testing how even a battle is. Battles run with no dialog, music or screen shake, the computer moves as fast as it can, and each battle starts again as soon as it ends. A count of the results shows at the top left. Not for campaigns or the tutorial. Takes effect in the next battle, and lasts until the page is closed.',
   'Advanced rules': 'Optional extra rules, Annihilation, and rules for campaigns only. Choose which ones a new battle or campaign uses. A battle or campaign keeps the ones it began with.',
@@ -299,6 +300,8 @@ export interface FixedRules {
 /** In a battle: the rules it started with, and a way to redraw it after the look of things changed. */
 export interface BattleHooks extends FixedRules {
   refresh: () => void;
+  /** Ends the battle, once the player has said so again. */
+  end: () => void;
 }
 
 /** Words to pick one of, in a row from x, each `segW` wide and centred on cy. Returns a redraw function. */
@@ -399,7 +402,9 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   const lines: number[] = [];
   // rows close enough together that the whole panel, link and all, fits on the screen
   const count = order.filter((r) => r !== '-').length;
-  const ROW = count > 16 ? 28 : count > 15 ? 30 : 32;
+  const foot = battle ? 59 : 25; // from the last row to the line above the link, with End battle between them in a battle
+  const breaks = (order.length - count) * 8 + 10;
+  const ROW = Math.min(32, Math.floor((GAME_H - 6 - y - 42 - breaks - foot - 74) / (count - 1)));
   let cy = y + 42;
   order.forEach((r, i) => {
     if (r === '-') {
@@ -412,7 +417,8 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     at[r] = cy;
     cy += ROW;
   });
-  const fy = cy - ROW + 25; // the line above the link
+  const endY = cy - ROW + 35; // End battle, in a battle, under the last of the rows
+  const fy = cy - ROW + foot; // the line above the link
   const h = fy + 74 - y;
 
   const layer = scene.add.container(0, 0).setDepth(DEPTH + 10);
@@ -607,6 +613,15 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   };
   writeRules();
   layer.add([label(at.rules, 'Advanced rules'), rulesValue, chooseButton(at.rules, () => toggleSide('rules', () => openRules(scene, x - 10, y, writeRules, fixed)))]);
+
+  if (battle) {
+    layer.add(
+      makeButton(scene, x + 28, endY - 15, w - 56, 32, 'End battle', () => {
+        close?.();
+        battle.end();
+      }, { fontSize: 15 }),
+    );
+  }
 
   // where the game lives, and which version this is
   layer.add(scene.add.rectangle(x + 26, fy, w - 52, 1, 0x8b7d5a).setOrigin(0));
@@ -820,15 +835,18 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
         label(cy, name);
         page.add(
           makeButton(scene, control, cy - 32, right - control, 64, name, () => {
-            close(); // out of the way, so that the crab can be seen
+            close(); // out of the way, so that the crab or the question can be seen
             act();
           }, { fontSize: 22 }),
         );
       };
       press(row(1), 'Get crabby', getCrabby);
       if (canDespawn()) press(row(2), 'Despawn crab', despawnCrab);
-      page.add(makeButton(scene, left, row(3) - 32, 500, 64, 'github.com/luck3y/uncivil', () => window.open(REPO_URL, '_blank', 'noopener'), { fontSize: 22 }));
-      page.add(scene.add.text(right, row(3), VERSION_LABEL, { ...lettering(20), color: '#6b5d42' }).setOrigin(1, 0.5));
+      // last of all, away from the others
+      if (battle) press(row(3), 'End battle', battle.end);
+      const foot = row(battle ? 4 : 3);
+      page.add(makeButton(scene, left, foot - 32, 500, 64, 'github.com/luck3y/uncivil', () => window.open(REPO_URL, '_blank', 'noopener'), { fontSize: 22 }));
+      page.add(scene.add.text(right, foot, VERSION_LABEL, { ...lettering(20), color: '#6b5d42' }).setOrigin(1, 0.5));
     },
   };
 
@@ -837,7 +855,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
     Dialog: () => 6,
     Game: () => 3,
     Rules: () => (ruleCount() * ruleStep()) / ROW + (fixed ? 0.9 : 0.4),
-    Extras: () => 4,
+    Extras: () => (battle ? 5 : 4),
   };
   const tabs = scene.add.container(0, 0);
   layer.add(tabs);

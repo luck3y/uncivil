@@ -181,6 +181,9 @@ defeat screen. The tutorial and the notes in historical mode are not skipped.
 historical mode. Clicking a unit still draws the gold line to where it really went, and
 a watched battle still follows the real movements, just without stopping to explain them.
 
+**End battle**, last in the Options window during a battle, gives the battle up after asking once more, and goes
+back to where it was chosen: the campaign or the battle list. It counts for nothing. (**Main Menu** leaves it waiting instead.)
+
 **Balance test** (off, under **Advanced** at the bottom of the Options window) is for
 checking how even a battle is. Battles run with no briefings, dialog, music or screen shake. The
 computer's turns go as fast as they can, without sounds, and a human player's turns go

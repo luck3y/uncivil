@@ -68,6 +68,7 @@ import { sfx, type Voice } from '../audio/sfx';
 import { canSpeak, isSaying, onVoicesChanged } from '../audio/speech';
 import { WAR } from '../scenario/campaigns';
 import { campaignEdge, careersIn, chooseCampaign, getCampaign, nextBattle, recordBattle, veteransIn, wornScenario, type BattleRecord } from '../campaign';
+import { putBattleAside } from '../profiles';
 import { VETERAN_BONUS, veteranStars } from '../engine/veterans';
 import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
@@ -523,11 +524,28 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private askToLeave() {
+    if (this.state.result) return void this.scene.start('title'); // nothing left to come back to
+    this.ask('Go back to the main menu?', 'This battle will wait for you. You can resume it from the main menu until you start another battle or close the game.', 'Main Menu', () => this.scene.switch('title'));
+  }
+
+  /** End battle, in the options: give it up without a result, and go back to the screen it was chosen on. */
+  private askToEnd() {
+    const [scene, data, what] = this.state.scenario.tutorial
+      ? ['title', undefined, 'You can start the tutorial again from the main menu.']
+      : this.campaign
+        ? ['campaign', { pick: this.battleId }, 'It will not count, and your campaign stays as it was. You can fight this battle again from the start.']
+        : ['select', { battle: this.battleId }, 'It will not count, and you cannot come back to it.'];
+    const end = () => {
+      putBattleAside(null);
+      this.scene.start(scene as string, data as object | undefined);
+    };
+    if (this.state.result) return end();
+    this.ask('End this battle?', what as string, 'End battle', end);
+  }
+
+  /** Stop everything and ask before leaving. */
+  private ask(question: string, about: string, yes: string, leave: () => void) {
     if (this.leaving) return;
-    if (this.state.result) {
-      this.scene.start('title'); // nothing left to come back to
-      return;
-    }
     this.tweens.pauseAll();
     this.time.paused = true;
     const layer = (this.leaving = this.add.container(0, 0).setDepth(250));
@@ -537,15 +555,15 @@ export class BattleScene extends Phaser.Scene {
     const h = 220;
     const x = (GAME_W - w) / 2;
     const y = (GAME_H - h) / 2;
-    const title = plaque(this, GAME_W / 2, y, 'Go back to the main menu?', 'brown', { size: 26, centred: true });
+    const title = plaque(this, GAME_W / 2, y, question, 'brown', { size: 26, centred: true });
     const text = this.add
-      .text(GAME_W / 2, y + 86, 'This battle will wait for you. You can resume it from the main menu until you start another battle or close the game.', { ...lettering(17), color: INK, align: 'center', lineSpacing: 3 })
+      .text(GAME_W / 2, y + 86, about, { ...lettering(17), color: INK, align: 'center', lineSpacing: 3 })
       .setOrigin(0.5)
       .setWordWrapWidth(w - 70);
     const stay = makeButton(this, x + 30, y + h - 70, 240, 48, 'Keep fighting', () => this.stay(), { fontSize: 18 });
-    const go = makeButton(this, x + w - 270, y + h - 70, 240, 48, 'Main Menu', () => {
+    const go = makeButton(this, x + w - 270, y + h - 70, 240, 48, yes, () => {
       this.stay();
-      this.scene.switch('title');
+      leave();
     }, { fontSize: 18 });
     layer.add([shade, dialogPanel(this, x, y, w, h), text, title, stay, go]);
   }
@@ -2385,6 +2403,7 @@ export class BattleScene extends Phaser.Scene {
       why: 'Locked: a battle keeps the rules\nit started with.',
       // the options can change the voices in the middle of a battle (update redraws the units for a new style)
       refresh: () => this.voiceLabel?.setText(inWords(this.voiceLabelText())),
+      end: () => this.askToEnd(),
     });
     this.optionsOpen = controls;
     this.showOptions = (right, top) => controls.toggle(right, top);
