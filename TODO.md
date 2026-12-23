@@ -34,12 +34,9 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 
 ## Campaign
 
-- [ ] **Campaigns by army** (Ken's choice, December 2026). The Union armies have theirs, ten campaigns, and Lee's army and the Army of Tennessee three each, the defenders of the Mississippi two, in `src/scenario/campaigns.ts`, each with its own save, map and ending, and a timeline. To add a battle that is still to build, make sure its id is the one in the list there: `resaca-1864`, `jonesborough-1864`, `petersburg-1864`, `third-winchester-1864`, `fort-fisher-1865`, `prairie-grove-1862`, `westport-1864`. Still to do:
+- [ ] **Campaigns by army** (Ken's choice, December 2026). The Union armies have theirs, ten campaigns, and Lee's army and the Army of Tennessee three each, the defenders of the Mississippi two, and the Valley, the coast and the Far West one each, in `src/scenario/campaigns.ts`, each with its own save, map and ending, and a timeline. To add a battle that is still to build, make sure its id is the one in the list there: `resaca-1864`, `jonesborough-1864`, `petersburg-1864`, `third-winchester-1864`, `fort-fisher-1865`, `prairie-grove-1862`, `westport-1864`. Still to do:
   - Play them, and settle the lists with Ken. Army of the Potomac III, Grant and Lee, is the last and perhaps the hardest, but not marked so yet (Ken).
-  - **The other Confederate armies**, gone through with Ken one at a time: next the Army of the Valley. Decide whether Fort Sumter opens any of them.
-  - Army of the Valley (5): First Winchester, New Market, Monocacy, Third Winchester, Cedar Creek.
-  - The coast (6): Hampton Roads, Galveston, Fort Wagner, Olustee, Mobile Bay, Second Fort Fisher.
-  - The Far West (5): as for the Union.
+  - Decide whether **The whole war** stays, now that both sides have all their campaigns (Ken leans toward dropping it).
   - "Meanwhile, in the West" newspaper pages when the story goes to another army.
   - Later (Ken): short animated pixel art scenes between the campaigns, to explain what has happened: flags, wagons, smoke, and a line or two of text. Pick the scenes once the lists are settled.
 - [ ] *An idea, not decided (Ken):* **better than history.** For battles an army really lost, a defeat could count as a success if it is not too bad a one: more of the army kept than the real general kept, or a longer stand. Each battle would need its own target. Play Army of the Potomac I first, to see whether its early defeats feel bad enough to need it.

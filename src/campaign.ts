@@ -366,12 +366,13 @@ export const theaterOf = (b: Scenario): Theater => (WEST.has(b.id) ? 'West' : 'E
  * The battles that may be fought next, in date order: with Choose your next battle, the next in each theater;
  * otherwise just the next. Empty when every battle has been fought.
  */
-export function openBattles(c: Campaign): Scenario[] {
-  if (!campaignRule(c, 'choose')) {
-    const next = nextBattle(c);
-    return next ? [next] : [];
-  }
-  const open = (['East', 'West'] as Theater[]).map((t) => battlesOf(c).find((b) => theaterOf(b) === t && !c.results[b.id])).filter((b): b is Scenario => !!b);
+export const openBattles = (c: Campaign): Scenario[] => openIn(c.plan, c.results, campaignRule(c, 'choose'));
+
+/** The same for any campaign, begun or not. An army's campaign that begins at Fort Sumter always begins there: it is the first shot of the war. */
+export function openIn(plan: string, results: Campaign['results'], choose: boolean): Scenario[] {
+  const left = battlesIn(plan).filter((b) => !results[b.id]);
+  if (!choose || (plan !== WAR && left[0]?.id === 'fort-sumter-1861')) return left.slice(0, 1);
+  const open = (['East', 'West'] as Theater[]).map((t) => left.find((b) => theaterOf(b) === t)).filter((b): b is Scenario => !!b);
   return open.sort((a, b) => BATTLES.indexOf(a) - BATTLES.indexOf(b));
 }
 

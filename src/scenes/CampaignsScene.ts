@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { battlesOf, campaignOf, campaignRule, chooseCampaign, getCampaign, lockedBy, LOSS_POINTS, nextBattle, nextPlan, openBattles, planSide, standing, startCampaign, theaterOf, victories, WIN_POINTS } from '../campaign';
+import { battlesOf, campaignOf, campaignRule, chooseCampaign, getCampaign, lockedBy, LOSS_POINTS, nextBattle, nextPlan, openBattles, openIn, planSide, standing, startCampaign, theaterOf, victories, WIN_POINTS } from '../campaign';
 import type { Side } from '../engine/types';
 import { battlesIn, planOf, plansFor, spanOf, WAR, type Plan } from '../scenario/campaigns';
 import { drawBackdrop, drawHeading } from '../ui/menu';
@@ -171,7 +171,7 @@ export class CampaignsScene extends Phaser.Scene {
     const locked = !!lockedBy(this.picked);
     const all = getAdvanced().includes('allbattles');
     const mine = battlesIn(this.picked);
-    const open = locked ? [] : c ? openBattles(c) : getAdvanced().includes('choose') ? (['East', 'West'] as const).flatMap((t) => mine.find((b) => theaterOf(b) === t) ?? []) : mine.slice(0, 1);
+    const open = locked ? [] : c ? openBattles(c) : openIn(this.picked, {}, getAdvanced().includes('choose'));
     const markers: MapMarker[] = mine.flatMap((b) => {
       const winner = c?.results[b.id]?.winner;
       const state: MarkerState = winner ?? (open.includes(b) ? 'open' : 'closed');
@@ -226,7 +226,7 @@ export class CampaignsScene extends Phaser.Scene {
     this.started = true;
     music.unlock();
     startCampaign(this.picked, side, getAnnihilation(), getAdvanced());
-    // the two that begin at Fort Sumter begin with the news of it
+    // those that begin at Fort Sumter begin with the news of it
     if (battlesIn(this.picked)[0].id === 'fort-sumter-1861') await showPapers(this, await openingPages(this, side, 'To the war'));
     this.scene.start('campaign');
   }

@@ -1,6 +1,6 @@
 // The campaigns. Each follows one army for a few battles, then the story goes to another army, and a later campaign
 // takes the first one up again. They are listed in the order in which the story tells them. The whole war is the last.
-// Each army's campaign belongs to its side: the Union's are listed first, then the Confederacy's (more are planned, see TODO.md).
+// Each army's campaign belongs to its side: the Union's are listed first, then the Confederacy's.
 
 import type { Scenario, Side } from '../engine/types';
 import type { RegionId } from '../ui/regions';
@@ -246,6 +246,42 @@ export const PLANS: Plan[] = [
     about: 'Grant has twice the men, and does not go home when he is beaten. Lee can only make every mile cost too much, with fewer men and less bread each month, until the road runs out.',
     ending: SURRENDER,
     surrender: true,
+  },
+  {
+    id: 'confederate-valley',
+    name: 'Army of the Valley',
+    army: 'The Valley',
+    numeral: '',
+    side: 'confederate',
+    battles: ['winchester-1862', 'new-market-1864', 'monocacy-1864', 'third-winchester-1864', 'cedar-creek-1864'],
+    map: 'valley',
+    aside: true,
+    about: 'Stonewall Jackson shows how much trouble a small army can make here. Two years later Jubal Early tries it again, and gets as far as the edge of Washington. Then Washington sends Philip Sheridan.',
+    ending: 'In the real war Early surprised Sheridan at Cedar Creek, won until noon, and lost everything by dark. Most of the men went back to Lee, and the last of the Valley army was broken up at Waynesboro in March 1865.',
+  },
+  {
+    id: 'confederate-coast',
+    name: 'Defenders of the coast',
+    army: 'The coast',
+    numeral: '',
+    side: 'confederate',
+    battles: ['fort-sumter-1861', 'hampton-roads-1862', 'galveston-1863', 'fort-wagner-1863', 'olustee-1864', 'mobile-bay-1864', 'fort-fisher-1865'],
+    map: 'coast',
+    aside: true,
+    about: 'The first shot of the war is fired across Charleston harbor. After that the whole Union navy comes, and there are three thousand miles of coast to hold, with sand, torpedoes, and a few ironclads that hardly steer.',
+    ending: 'In the real war Fort Fisher fell in January 1865, and with it the last port that fed the army of Lee. Galveston held out until June. The Union general who landed there announced, on June 19, that all slaves were free.',
+  },
+  {
+    id: 'confederate-far-west',
+    name: 'The Far West',
+    army: 'Far West',
+    numeral: '',
+    side: 'confederate',
+    battles: ['wilsons-creek-1861', 'pea-ridge-1862', 'glorieta-1862', 'prairie-grove-1862', 'westport-1864'],
+    map: 'far-west',
+    aside: true,
+    about: 'Sterling Price wants Missouri back, and somebody in Texas wants New Mexico, Colorado, and the gold of California. Richmond sends its best wishes.',
+    ending: 'In the real war Price never got Missouri back. Jo Shelby rode to Mexico rather than surrender, and Stand Watie, a Cherokee chief, was the last Confederate general to give up his men, on June 23, 1865.',
   },
   {
     id: WAR,
