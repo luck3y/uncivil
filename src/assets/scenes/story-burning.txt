@@ -1,0 +1,10 @@
+Scene backdrop: Atlanta burning
+===============================
+
+Made with PixelLab (art/pixellab/story-burning.png), finished by art/pixellab/build_story_scenes.py. 344x192 pixels,
+opaque. For the short scenes between campaigns; no people, animals, vehicles, boats or flags.
+
+Night, November 1864: brick buildings, a depot and a church as dark shapes, with fire in the windows and on the roofs.
+
+Bottom, edge to edge, for figures to move along: plain dark road from y 146.
+Season: any, night.

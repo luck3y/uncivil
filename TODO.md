@@ -34,7 +34,7 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
   - Play them, and settle the lists with Ken. Army of the Potomac III, Grant and Lee, is the last and perhaps the hardest, but not marked so yet (Ken).
   - Decide whether **The whole war** stays, now that both sides have all their campaigns (Ken leans toward dropping it).
   - "Meanwhile, in the West" newspaper pages when the story goes to another army.
-  - Later (Ken): short animated pixel art scenes between the campaigns, to explain what has happened: flags, wagons, smoke, and a line or two of text. Pick the scenes once the lists are settled.
+  - The animated scenes that open each campaign are in `src/scenario/openings.ts`, and `src/ui/interlude.ts` plays them. A new campaign needs its own there, and so does one whose battles change.
 - [ ] *An idea, not decided (Ken):* **better than history.** For battles an army really lost, a defeat could count as a success if it is not too bad a one: more of the army kept than the real general kept, or a longer stand. Each battle would need its own target. Play Army of the Potomac I first, to see whether its early defeats feel bad enough to need it.
 - [ ] **Branching battles:** winning some battles opens others, beyond the plain East/West choice of campaigns with battles in both.
 - [ ] **Losses carry over** often hits its 60% floor in computer-vs-computer campaigns (the battles are bloody). Tune `WEAR` and `MIN_READY` after some real play.

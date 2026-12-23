@@ -1,0 +1,11 @@
+Scene backdrop: Richmond
+========================
+
+Made with PixelLab (art/pixellab/story-richmond.png), finished by art/pixellab/build_story_scenes.py. 344x192 pixels,
+opaque. For the short scenes between campaigns; no people, animals, vehicles, boats or flags.
+
+Dusk: brick houses on hills, white spires, and the Virginia capitol, a white temple with columns and no dome.
+
+Bottom, edge to edge, for figures to move along: plain dirt road from y 158.
+Season: spring to autumn, sunset.
+It came with a white frame, which that script cuts off, carrying the picture on to the edges.

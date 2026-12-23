@@ -1,0 +1,11 @@
+Scene backdrop: The Far West
+============================
+
+Made with PixelLab (art/pixellab/story-prairie.png), finished by art/pixellab/build_story_scenes.py. 344x192 pixels,
+opaque. For the short scenes between campaigns; no people, animals, vehicles, boats or flags.
+
+Dry yellow grass and red mesas in New Mexico under a high sky with white clouds.
+
+Bottom, edge to edge, for figures to move along: plain sandy track from y 151.
+Season: summer or autumn.
+It came with a white frame, which that script cuts off, carrying the picture on to the edges.

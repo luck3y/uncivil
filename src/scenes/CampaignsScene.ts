@@ -4,6 +4,7 @@ import { sfx } from '../audio/sfx';
 import { campaignOf, chooseCampaign, getCampaign, lockedBy, LOSS_POINTS, nextBattle, nextPlan, openBattles, openIn, planSide, standing, startCampaign, theaterOf, victories, WIN_POINTS } from '../campaign';
 import type { Side } from '../engine/types';
 import { battlesIn, planOf, plansFor, spanOf, WAR, type Plan } from '../scenario/campaigns';
+import { playOpening } from '../ui/interlude';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { openingPages, showPapers } from '../ui/newspaper';
@@ -43,6 +44,7 @@ export class CampaignsScene extends Phaser.Scene {
   private tab: Tab = 'map';
   private page: Phaser.GameObjects.GameObject[] = [];
   private lens: Phaser.Cameras.Scene2D.Camera | null = null;
+  private phone: PhoneScreen | null = null;
   /** On a phone the list and a campaign each have the whole screen: whether it is the campaign. */
   private opened = false;
   private started = false;
@@ -67,7 +69,7 @@ export class CampaignsScene extends Phaser.Scene {
     const now = getCampaign();
     this.side = data?.side ?? (data?.plan ? planOf(data.plan).side : null) ?? planSide(now);
     this.picked = data?.plan ?? (now && nextBattle(now) ? now.plan : (nextPlan(this.side) ?? WAR));
-    const phone = phoneScreen(this, () => ({ plan: this.picked, side: this.side, opened: this.opened, tab: this.tab }));
+    const phone = (this.phone = phoneScreen(this, () => ({ plan: this.picked, side: this.side, opened: this.opened, tab: this.tab })));
     drawBackdrop(this, phone);
     if (!phone) drawHeading(this, 'Campaigns');
     music.play('campaign');
@@ -228,9 +230,13 @@ export class CampaignsScene extends Phaser.Scene {
     if (this.started) return;
     this.started = true;
     music.unlock();
-    startCampaign(this.picked, side, getAnnihilation(), getAdvanced());
+    const plan = this.picked;
+    startCampaign(plan, side, getAnnihilation(), getAdvanced());
     // those that begin at Fort Sumter begin with the news of it
-    if (battlesIn(this.picked)[0].id === 'fort-sumter-1861') await showPapers(this, await openingPages(this, side, 'To the war'));
+    const news = battlesIn(plan)[0].id === 'fort-sumter-1861';
+    await playOpening(this, plan, this.phone, news ? 'Read the news' : 'To the war');
+    if (!this.scene.isActive()) return;
+    if (news) await showPapers(this, await openingPages(this, side, 'To the war'));
     this.scene.start('campaign');
   }
 

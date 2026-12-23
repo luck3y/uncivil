@@ -1,0 +1,11 @@
+Scene backdrop: Petersburg
+==========================
+
+Made with PixelLab (art/pixellab/story-trenches.png), finished by art/pixellab/build_story_scenes.py. 344x192 pixels,
+opaque. For the short scenes between campaigns; no people, animals, vehicles, boats or flags.
+
+Earthworks of logs and baskets of earth, sharpened stakes, torn ground, far church spires, a dull sky.
+
+Bottom, edge to edge, for figures to move along: plain mud from y 148.
+Season: any, no snow.
+It came with a white frame, which that script cuts off, carrying the picture on to the edges.

@@ -1,0 +1,11 @@
+Scene backdrop: Vicksburg
+=========================
+
+Made with PixelLab (art/pixellab/story-bluff.png), finished by art/pixellab/build_story_scenes.py. 344x192 pixels,
+opaque. For the short scenes between campaigns; no people, animals, vehicles, boats or flags.
+
+The town on its high bluff across the river, with a courthouse, church spires and earth batteries along the edge.
+
+Bottom, edge to edge, for figures to move along: nothing but water from y 125.
+Season: summer.
+It came with a white frame, which that script cuts off, carrying the picture on to the edges.

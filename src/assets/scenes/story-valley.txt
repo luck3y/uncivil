@@ -1,0 +1,11 @@
+Scene backdrop: Shenandoah Valley
+=================================
+
+Made with PixelLab (art/pixellab/story-valley.png), finished by art/pixellab/build_story_scenes.py. 344x192 pixels,
+opaque. For the short scenes between campaigns; no people, animals, vehicles, boats or flags.
+
+Barns, wheat in shocks, an orchard and stone walls between two blue mountain ridges.
+
+Bottom, edge to edge, for figures to move along: plain pale dirt road from y 161, grass from y 154.
+Season: late summer or early autumn.
+It came with a white frame, which that script cuts off, carrying the picture on to the edges.

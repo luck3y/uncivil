@@ -1,0 +1,11 @@
+Scene backdrop: Broad river
+===========================
+
+Made with PixelLab (art/pixellab/story-river.png), finished by art/pixellab/build_story_scenes.py. 344x192 pixels,
+opaque. For the short scenes between campaigns; no people, animals, vehicles, boats or flags.
+
+The Mississippi or another western river: brown water, low wooded banks behind.
+
+Bottom, edge to edge, for figures to move along: nothing but water from y 116.
+Season: summer.
+The water was made browner there.

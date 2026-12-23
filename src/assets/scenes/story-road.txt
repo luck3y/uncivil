@@ -1,0 +1,10 @@
+Scene backdrop: Virginia farmland
+=================================
+
+Made with PixelLab (art/pixellab/story-road.png), finished by art/pixellab/build_story_scenes.py. 344x192 pixels,
+opaque. For the short scenes between campaigns; no people, animals, vehicles, boats or flags.
+
+Rolling fields and woods in summer, a split-rail fence along the far side of the road, a small farmhouse.
+
+Bottom, edge to edge, for figures to move along: plain dirt road from y 152.
+Season: summer.

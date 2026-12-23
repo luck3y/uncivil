@@ -7,3 +7,7 @@ with the person who made them. The skies, fields and the parlor behind them are 
 
 Professor Lowe and his balloon (`balloon.png`) are made with PixelLab too, and put together by
 [`art/pixellab/build_balloon.py`](../../../art/pixellab/build_balloon.py).
+
+The places in the campaigns' opening scenes (`story-*.png`), and the figures that walk through them, are made with
+PixelLab as well; [`art/pixellab/build_story_scenes.py`](../../../art/pixellab/build_story_scenes.py) fits the places to size,
+[`build_walks.py`](../../../art/pixellab/build_walks.py) cuts the walking figures, and `build_ambulances.py` the wagons.

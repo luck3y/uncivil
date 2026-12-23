@@ -9,6 +9,7 @@ import type { Scenario, Side, WinReason } from '../engine/types';
 import { planOf } from '../scenario/campaigns';
 import { CAMPAIGN_STORY } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
+import { playOpening } from '../ui/interlude';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { enlarge, phoneBar, phoneScreen, together, PHONE_BOTTOM, PHONE_TOP, type BarButton, type PhoneScreen } from '../ui/phoneMenu';
 import { addAudioControls } from '../ui/musicToggle';
@@ -128,6 +129,7 @@ export class CampaignScene extends Phaser.Scene {
     if (!phone) {
       makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
       makeButton(this, 202, GAME_H - 64, 160, 46, 'Campaigns', () => this.scene.start('campaigns'));
+      makeButton(this, 374, GAME_H - 64, 176, 46, 'How it began', () => void this.replayOpening());
     }
     const listed = !!data?.results && !!nextBattle(c);
     this.input.keyboard?.on('keydown-ESC', () => this.reading || (listed ? this.scene.restart({ pick: data?.pick }) : this.scene.start('title')));
@@ -139,6 +141,14 @@ export class CampaignScene extends Phaser.Scene {
 
   update() {
     this.lens?.setVisible(!this.reading && !this.optionsOpen());
+  }
+
+  /** The scenes that opened the campaign, again. */
+  private async replayOpening() {
+    if (this.reading) return;
+    this.reading = true;
+    await playOpening(this, getCampaign()!.plan, this.phone, 'Back to the campaign');
+    this.time.delayedCall(0, () => (this.reading = false));
   }
 
   private topBar(phone: PhoneScreen, title: string, buttons: BarButton[]) {
@@ -159,7 +169,7 @@ export class CampaignScene extends Phaser.Scene {
       this.tabs(true, pick);
       return this.showReport(c, true);
     }
-    this.topBar(phone, 'Results', [{ label: 'Map', w: 150, go: () => this.reading || this.scene.restart({ pick }) }]);
+    this.topBar(phone, 'Results', [{ label: 'Map', w: 150, go: () => this.reading || this.scene.restart({ pick }) }, { label: 'How it began', w: 230, go: () => void this.replayOpening() }]);
     enlarge(together(this, () => this.showReport(c, true)), 1.1, 368, 402);
   }
 

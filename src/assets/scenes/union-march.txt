@@ -1,0 +1,10 @@
+Walk cycle: Union infantryman marching
+======================================
+
+Animated with PixelLab from a figure of the soldier sheets (art/pixellab/walk-union-march.png), cut by
+art/pixellab/build_walks.py. Four frames of 32x32 in one row, union-march.png is 128x32, transparent background.
+Play them in order, over and over. Facing right. No season.
+
+A man rifle on his shoulder, dark blue coat, sky-blue trousers.
+
+The ground line is y 30: feet touch it in every frame. The feet slide least when he moves about 3 pixels a frame.

@@ -1,0 +1,11 @@
+Scene backdrop: Union camp near Washington
+==========================================
+
+Made with PixelLab (art/pixellab/story-camp.png), finished by art/pixellab/build_story_scenes.py. 344x192 pixels,
+opaque. For the short scenes between campaigns; no people, animals, vehicles, boats or flags.
+
+Early morning, 1861. Rows of white tents on a green field; on the horizon Washington, with the Capitol dome
+unfinished, in scaffolding with a crane on top.
+
+Bottom, edge to edge, for figures to move along: plain trampled dirt from y 160, short grass from y 150.
+Season: summer.

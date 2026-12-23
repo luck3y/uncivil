@@ -1,0 +1,10 @@
+Scene backdrop: Winter quarters
+===============================
+
+Made with PixelLab (art/pixellab/story-winter.png), finished by art/pixellab/build_story_scenes.py. 344x192 pixels,
+opaque. For the short scenes between campaigns; no people, animals, vehicles, boats or flags.
+
+Log huts with chimneys in the snow, bare trees, a heavy gray sky.
+
+Bottom, edge to edge, for figures to move along: plain trodden snow from y 150.
+Season: winter.

@@ -1,0 +1,10 @@
+Walk cycle: Confederate cavalryman trotting
+===========================================
+
+Animated with PixelLab from a figure of the soldier sheets (art/pixellab/walk-confederate-ride.png), cut by
+art/pixellab/build_walks.py. Four frames of 32x32 in one row, confederate-ride.png is 128x32, transparent background.
+Play them in order, over and over. Facing right. No season.
+
+A man in a pale gray coat with a yellow sash, tan slouch hat, brown horse.
+
+The ground line is y 30: in the second and third frames the horse is one or two pixels off it.

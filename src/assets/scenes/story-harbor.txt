@@ -1,0 +1,11 @@
+Scene backdrop: Fort Sumter
+===========================
+
+Made with PixelLab (art/pixellab/story-harbor.png), finished by art/pixellab/build_story_scenes.py. 344x192 pixels,
+opaque. For the short scenes between campaigns; no people, animals, vehicles, boats or flags.
+
+Charleston harbor before dawn, 1861: the brick fort on its island, a low far shore with a few spires.
+
+Bottom, edge to edge, for figures to move along: nothing but water from y 120.
+Season: any, before dawn.
+It came with a white frame, which that script cuts off, carrying the picture on to the edges. Two boat-like specks were taken out there.

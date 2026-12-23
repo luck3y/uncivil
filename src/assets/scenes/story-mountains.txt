@@ -1,0 +1,11 @@
+Scene backdrop: Chattanooga
+===========================
+
+Made with PixelLab (art/pixellab/story-mountains.png), finished by art/pixellab/build_story_scenes.py. 344x192 pixels,
+opaque. For the short scenes between campaigns; no people, animals, vehicles, boats or flags.
+
+Lookout Mountain on the left and a long ridge behind, in autumn colors.
+
+Bottom, edge to edge, for figures to move along: bare ground from y 150, one level railroad track at about y 163-168, plain gravel below it.
+Season: autumn.
+It came with a white frame, which that script cuts off, carrying the picture on to the edges. Weeds in front of the track were taken out there.

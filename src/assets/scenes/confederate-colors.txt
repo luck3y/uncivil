@@ -1,0 +1,11 @@
+Walk cycle: Confederate color bearer marching
+=============================================
+
+Animated with PixelLab from a figure of the soldier sheets (art/pixellab/walk-confederate-colors.png), cut by
+art/pixellab/build_walks.py. Four frames of 32x48 in one row, confederate-colors.png is 128x48, transparent background.
+Play them in order, over and over. Facing right. No season.
+
+A man carrying the First National flag, the Stars and Bars, which streams out behind him.
+
+The ground line is y 46: feet touch it in every frame. The feet slide least when he moves about 3 pixels a frame.
+The pole, his front hand and the flag (from src/assets/flags/flags.png, mirrored) are added by the script.
