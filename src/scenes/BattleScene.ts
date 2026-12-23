@@ -69,12 +69,14 @@ import { noteBattle } from '../ui/bugReport';
 import { menLost, noLosses } from '../engine/casualties';
 import { showSummary } from '../ui/summary';
 import { isRandomBattle } from '../scenario/random';
+import { evaluate } from '../engine/eval';
 import { hasEffects, playEffect } from '../ui/effects';
+import { makeFlags, type ShownFlag } from '../ui/flags';
 import { makeMedal, makeStar } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { addAudioControls, addToggle, BTN_W } from '../ui/musicToggle';
 import { getTally, recordTest, resetTally, tallyDetail, tallyLine } from '../ui/balanceTest';
-import { centerX, centerY, drawObjectiveFlag, drawTerrain, drawUnitBoxes, makeArrivalArrow, makeGhostUnit, makeUnitCounter, makeUnitIcon, tileX, tileY } from '../ui/draw';
+import { centerX, centerY, drawTerrain, drawUnitBoxes, makeArrivalArrow, makeGhostUnit, makeUnitCounter, makeUnitIcon, tileX, tileY } from '../ui/draw';
 import { frontPages, loadPicture, loadPictures, showPapers, type FrontPage } from '../ui/newspaper';
 import { CRAB_PRINT, PAPERS } from '../scenario/papers';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
@@ -172,7 +174,7 @@ export class BattleScene extends Phaser.Scene {
   private controllers!: Record<Side, Controller>;
 
   private overlay!: Phaser.GameObjects.Graphics;
-  private flags!: Phaser.GameObjects.Graphics;
+  private showFlags!: (flags: ShownFlag[]) => void;
   private unitLayer!: Phaser.GameObjects.Container;
   private views = new Map<string, Phaser.GameObjects.Container>();
 
@@ -384,7 +386,7 @@ export class BattleScene extends Phaser.Scene {
     if (scenario.dark || scenario.storm) this.night = this.add.rectangle(MAP_X, MAP_Y, scenario.width * TILE, scenario.height * TILE, 0x0a1030).setOrigin(0);
     this.drawWayOff();
     this.drawLabels();
-    this.flags = this.add.graphics();
+    this.showFlags = makeFlags(this);
     this.flagsShown.clear();
     this.flagTween = null;
     this.overlay = this.add.graphics();
@@ -1931,14 +1933,13 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private drawFlags() {
-    this.flags.clear();
-    for (const o of this.state.objectives) {
+    this.showFlags(this.state.objectives.map((o) => {
       const { owner, height } = this.flagsShown.get(o.id)!;
       // on the right, unless that is off the map or a unit there would hide it and none would on the left
       const open = (x: number) => x >= 0 && x < this.state.scenario.width && !unitAt(this.state, x, o.y);
       const right = o.x === 0 || (o.x < this.state.scenario.width - 1 && (open(o.x + 1) || !open(o.x - 1)));
-      drawObjectiveFlag(this.flags, o.x, o.y, owner, height, right);
-    }
+      return { x: o.x, y: o.y, owner, height, right };
+    }));
   }
 
   /** Arrows where reinforcements are due, each on the nearest free tile along the edge. */
@@ -2292,7 +2293,10 @@ export class BattleScene extends Phaser.Scene {
   /** The marches, the player's own side's first, or the crab's music while it is up. */
   private playMusic() {
     const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
-    music.play(crabAlive(this.state) ? 'crab' : 'battle', human.length === 1 ? human[0] : null);
+    music.play(crabAlive(this.state) ? 'crab' : 'battle', human.length === 1 ? human[0] : null, () => {
+      const e = evaluate(this.state); // -1 to 1, so 0.2 is a 60% chance of winning
+      return this.state.result || Math.abs(e) < 0.2 ? null : e > 0 ? 'union' : 'confederate';
+    });
   }
 
   private buildMusic() {

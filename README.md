@@ -622,7 +622,8 @@ remembered in your browser. Browsers only start audio after a click or key press
 
 The Gallery's **Music** tab lists every tune with a button to play it. The crab's joins them once Get crabby has been pressed.
 
-Battle tunes play in shuffled order, but the songs of the side you lead come first and the enemy's last.
+Battle tunes play in shuffled order, but the songs of the side you lead come first and the enemy's last. When a side is
+well ahead (a 60% chance of winning or more, as the eval bar would show it), the next tune is usually one of that side's.
 All melodies are public domain. The later songs come from the 1860s sheet music in Project Gutenberg's
 [The Good Old Songs We Used to Sing, '61 to '65](https://www.gutenberg.org/ebooks/21566) and the sources named in
 `src/audio/tunes.ts`. The other ABC transcriptions come from the music21 corpus: Jack Campin's tidied "Colonial and Civil War

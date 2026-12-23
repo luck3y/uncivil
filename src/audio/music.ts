@@ -28,6 +28,8 @@ export const tuneLength = (def: TuneDef) => (def === CRAB_TUNE ? crabPerformance
 const LOOKAHEAD = 0.6; // seconds of audio scheduled ahead
 const TICK_MS = 120;
 const GAP = 2.5; // seconds of quiet between tunes
+/** How often the next battle tune is one of the leading side's, when a side is well ahead. */
+const LEADER_SONG = 0.75;
 const STORAGE_KEY = 'uncivil.music';
 /** These bring the sampled players to the loudness of the synthesized band. */
 const PARLOR_LEVEL = 0.55;
@@ -47,6 +49,8 @@ class MusicPlayer {
   private playlist: Playlist | null = null;
   private order: TuneDef[] = [];
   private side: Side | null = null;
+  private ahead: (() => Side | null) | null = null;
+  private lastTune: TuneDef | null = null;
   private orderIndex = 0;
   /** Current tune and where we are in it. */
   private tune: Performance | null = null;
@@ -174,8 +178,12 @@ class MusicPlayer {
     this.setEnabled(!this.enabled);
   }
 
-  /** Switch playlists. Safe to call repeatedly with the same value. In a battle, `side` is the one the player leads. */
-  play(list: GameList, side: Side | null = null) {
+  /**
+   * Switch playlists. Safe to call repeatedly with the same value. In a battle, `side` is the one the player leads,
+   * and `ahead` says who is winning by enough to be heard in the songs, if anyone.
+   */
+  play(list: GameList, side: Side | null = null, ahead: (() => Side | null) | null = null) {
+    this.ahead = ahead;
     if (this.playlist === list && (list !== 'battle' || this.side === side)) return;
     this.side = side;
     const menus = () => shuffle([...MENU_TUNES]);
@@ -209,6 +217,7 @@ class MusicPlayer {
     this.playlist = list;
     this.order = order;
     this.orderIndex = 0;
+    this.lastTune = null; // a new list opens with its own first tune
     if (this.ctx) {
       // fade out whatever is sounding, then start fresh
       this.stopClock();
@@ -233,8 +242,21 @@ class MusicPlayer {
     this.gapTimer = null;
   }
 
+  /**
+   * When a side is well ahead in a battle, bring one of its songs forward to be next, usually. Once all of its songs
+   * have been played, the others have their turn before they come round again.
+   */
+  private favorLeader() {
+    if (this.playlist !== 'battle' || !this.lastTune || Math.random() > LEADER_SONG) return;
+    const leader = this.ahead?.();
+    const i = leader ? this.order.findIndex((t, n) => n >= this.orderIndex && t.side === leader && t !== this.lastTune) : -1;
+    if (i > this.orderIndex) this.order.splice(this.orderIndex, 0, ...this.order.splice(i, 1));
+  }
+
   private nextTune() {
+    this.favorLeader();
     const def = this.order[this.orderIndex % this.order.length];
+    this.lastTune = def;
     this.orderIndex++;
     if (this.orderIndex >= this.order.length && this.playlist === 'battle') {
       this.order = marches(this.side);
