@@ -462,8 +462,9 @@ export function planUnit(state: GameState, u: Unit, keepOff?: Point): UnitAction
       if (order.kind === 'defend') pos += ((field.get(key(u.x, u.y)) ?? 99) - (field.get(key(tile.x, tile.y)) ?? 99)) * 0.8;
     } else {
       const d = field.get(key(tile.x, tile.y)) ?? 99;
-      // the way off counts for far more than a fight
-      pos += (here - d) * (order.kind === 'exit' ? (fights(u) ? 4 : 2.5) : 1.5);
+      // the way off counts for far more than a fight, and so may an objective
+      const press = order.kind === 'attack' && order.press && u.type === 'infantry' && state.objectives.some((o) => o.capturedBy === u.side && o.owner !== u.side) ? order.press : 1.5;
+      pos += (here - d) * (order.kind === 'exit' ? (fights(u) ? 4 : 2.5) : press);
     }
 
     if (stats.maxRange > 1) {

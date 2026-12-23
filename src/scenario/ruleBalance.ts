@@ -12,7 +12,8 @@ import type { Scenario, UnitSpec } from '../engine/types';
 import { reprisalVersion } from './reprisal';
 
 /** The rules of a mix by their first letters: z for zones of control, f for flanking, r for one reprisal a turn. */
-type Mix = 'z' | 'f' | 'zf' | 'r' | 'zr' | 'fr' | 'zfr';
+/** `c`: Contested ground with none of the others. */
+type Mix = 'c' | 'z' | 'f' | 'zf' | 'r' | 'zr' | 'fr' | 'zfr';
 
 const HANDICAP: Record<string, Partial<Record<Mix, number | [number, number]>>> = {
   'bull-run-1861': { r: 0.986, zr: 1.07, fr: 0.961, zfr: [0.96, 0.95] },
@@ -27,7 +28,7 @@ const HANDICAP: Record<string, Partial<Record<Mix, number | [number, number]>>> 
   'new-orleans-1862': { z: 1.087, zf: 1.087, zr: 1.039, zfr: 1.014 },
   'plum-point-1862': { f: [1, 0.99], zr: [0.96, 0.95], fr: 1.07, zfr: 1.145 },
   'winchester-1862': { z: 1.048, f: 0.98, zf: 1.014, fr: [0.98, 0.98], zfr: 0.943 },
-  'seven-pines-1862': { z: 0.909, f: 0.958, zf: 0.909, fr: 1.02, zfr: 1.046 },
+  'seven-pines-1862': { c: 0.97, z: 0.97, f: 0.99, zr: [1, 0.96], zfr: [1, 0.97] },
   'memphis-1862': { z: 0.991, zr: 0.98, fr: 0.99, zfr: 0.978 },
   'gaines-mill-1862': { z: 0.932, zf: 0.96, zr: 0.964, zfr: 0.97 },
   'malvern-hill-1862': { f: 0.913, zf: 0.915, fr: 0.915, zfr: 0.906 },
@@ -77,7 +78,7 @@ const HANDICAP: Record<string, Partial<Record<Mix, number | [number, number]>>> 
 };
 
 const mixOf = (rules: readonly AdvancedRule[]): Mix | '' =>
-  ((rules.includes('zoc') ? 'z' : '') + (rules.includes('flanking') ? 'f' : '') + (rules.includes('reprisal') ? 'r' : '')) as Mix | '';
+  (((rules.includes('zoc') ? 'z' : '') + (rules.includes('flanking') ? 'f' : '') + (rules.includes('reprisal') ? 'r' : '')) || (rules.includes('contested') ? 'c' : '')) as Mix | '';
 
 /** The battle made fair for the advanced rules it is fought by. */
 export function ruledVersion(s: Scenario): Scenario {

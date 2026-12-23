@@ -10,9 +10,8 @@ they come up.
 
 ## Phones and tablets
 
-Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts for battles (`src/ui/phoneView.ts`) and menus (`src/ui/phoneMenu.ts`) are done; next, in this order:
+Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts for battles (`src/ui/phoneView.ts`) and menus (`src/ui/phoneMenu.ts`) are done, and Ken likes them. What is left:
 
-- [ ] **Try the phone layout on real phones.** So far it has only been tried with pretended touches in a browser.
 - [ ] **Held upright**, if it is wanted.
 
 ## Content
@@ -29,7 +28,7 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 ## Balance
 
 - [ ] **Perryville with Flanking and One reprisal a turn** still favors the Union: 80% of 100 computer-vs-computer games. No handicap tried was steady there, since a 1% change swings it; it may need a change to its units. Every other battle has its handicaps for the advanced rules (`src/scenario/ruleBalance.ts`), and BALANCE.md lists the four that are a little outside the range.
-- [ ] **The computer seldom takes the objective** at Island No. 10 (Tiptonville), Corinth (6 of 200 games) and Seven Pines (never): nearly all of its games end with one army breaking. Check with real play that going for the objective works, and see whether the computer should try harder.
+- [ ] **The computer seldom takes the objective** at Island No. 10, Champion Hill, Chickamauga, Fort Wagner and Stones River: it begins to in about one game in six, and nearly all of them end with one army breaking. At Seven Pines the `press` order cured it. In these it only got the attackers killed, so they need something else, such as fewer units in the way or more turns.
 
 ## Campaign
 

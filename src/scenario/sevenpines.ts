@@ -23,7 +23,8 @@ const side = (s: GameState, sd: Side) => s.units.filter((u) => u.side === sd);
 const left = (s: GameState, sd: Side) => side(s, sd).reduce((a, u) => a + u.hp, 0) / s.fielded[sd];
 
 // the fighting stopped at dark, and began again at half past six in the morning
-const DARK: AIOrder = { kind: 'attack', halt: { from: 8, until: 9 } };
+// `press`: they go on for Savage's Station past the smaller fights, or they would never get there in time
+const DARK: AIOrder = { kind: 'attack', halt: { from: 8, until: 9 }, press: 4 };
 
 export const SEVEN_PINES: Scenario = {
   id: 'seven-pines-1862',

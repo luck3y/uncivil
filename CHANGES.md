@@ -4,6 +4,7 @@ The major changes to how the game plays, the latest first. The main menu shows t
 
 ## December 23, 2026
 
+- Seven Pines: the computer's Confederates now push for Savage's Station instead of stopping for every fight on the way, so the depot has to be defended
 - One reprisal a turn is now on by default. Campaigns begun without it or Contested ground are offered them once, and both can be changed between battles
 - Fairer battles with Zones of control, Flanking and One reprisal a turn: each battle now adjusts the armies' strength to the rules you choose
 - New battles: New Market, Monocacy, First Winchester, Appomattox Court House, Jonesborough, Resaca, Petersburg, Third Winchester, Westport, Prairie Grove and Second Fort Fisher, which makes sixty

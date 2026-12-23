@@ -132,3 +132,7 @@ them, run every battle again.
    section.
 6. Update the README's balance notes with the new 200-game numbers.
 7. Watch at least one game in balance test mode, for idle units or anything odd.
+
+## Pressing on to an objective
+
+The computer's infantry makes for the objective, but stops for any good fight on the way. An attack order with `press` weighs each tile nearer more than the usual 1.5. At Seven Pines, `press: 4` for all the Confederates took the games that end at Savage's Station from none to about four in ten, at 45-60% Union. It is touchy: 3.5 gave the Union 83%, and 5 gave it 7%. It was tried on every attacker at Island No. 10, Champion Hill, Chickamauga, Fort Wagner and Stones River too, and only cost them men or swung the battle. After using it, measure every mix of rules again, and the star goals: a side that wins by racing keeps far more of its army.
