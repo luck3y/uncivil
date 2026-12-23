@@ -130,7 +130,7 @@ export class SfxSynth {
     filt.type = 'lowpass';
     filt.frequency.value = rand(700, 950);
     const g = this.ctx.createGain();
-    g.gain.setValueAtTime(0.55, at);
+    g.gain.setValueAtTime(0.4, at);
     g.gain.setTargetAtTime(0, at, 0.008);
     src.connect(filt).connect(g).connect(this.out);
     src.start(at, Math.random());
