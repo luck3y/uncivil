@@ -3,6 +3,7 @@
 // unless another profile takes over: then it is put aside, in the browser (see saves.ts).
 
 import type * as Phaser from 'phaser';
+import { chooseCampaign } from '../campaign';
 import { putBattleAside } from '../profiles';
 import type { BattleOptions, BattleScene } from './BattleScene';
 
@@ -23,6 +24,8 @@ export function startBattle(scene: Phaser.Scene, options: BattleOptions) {
 
 /** Go back to the waiting battle. */
 export function resumeBattle(scene: Phaser.Scene) {
+  const waiting = waitingBattle(scene)?.progress;
+  if (waiting?.campaign) chooseCampaign(waiting.plan); // another may have been looked at since
   scene.scene.stop();
   scene.scene.wake('battle');
 }

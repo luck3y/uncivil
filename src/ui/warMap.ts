@@ -240,6 +240,8 @@ const FILL: Record<MarkerState, number> = { next: 0xf0b92c, open: 0xf0b92c, clos
 
 /** Where the map is looking, kept between visits to the campaign screen. Centre in whole-map units. */
 const view = { zoom: 1, cx: MAP_W / 2, cy: MAP_H / 2 };
+/** What the view was last put on by itself: a campaign, and how far it had got. */
+let viewOf = '';
 const MAX_ZOOM = 6;
 const ROUTE = 0x5a2f1c;
 /** The ring round the battle fought last. */
@@ -282,9 +284,10 @@ const CAPITALS: { name: string; at: LatLon; side: 'union' | 'confederate'; about
 /**
  * Draw the map, MAP_W by MAP_H, with its top left corner at x, y, and the battles' markers. The wheel zooms, a drag
  * moves the map, and buttons zoom, or show the whole map or one theater. Each of `routes` is a list of battles, by id,
- * joined by a line in that order. Returns everything it made.
+ * joined by a line in that order. With `area`, the map is that of one campaign: it starts zoomed in to where its `ids`
+ * were fought, and does so again when `key` changes. Returns everything it made.
  */
-export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: MapMarker[], routes: string[][] = [], lens?: Phaser.Cameras.Scene2D.Camera): Phaser.GameObjects.GameObject[] {
+export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: MapMarker[], routes: string[][] = [], lens?: Phaser.Cameras.Scene2D.Camera, area?: { key: string; ids: string[] | null }): Phaser.GameObjects.GameObject[] {
   /** Where a pointer is on the map, which a phone looks at through a camera of its own. */
   const spotted = (p: Phaser.Input.Pointer): { x: number; y: number } => (lens ? lens.getWorldPoint(p.x, p.y) : p);
   const left = x;
@@ -586,6 +589,16 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     render();
   };
 
+  /** The country of the campaign: where all of it is fought, but for a battle far away from the rest, unless it is the next. */
+  const showArea = () => {
+    if (!area?.ids) return show();
+    const at = area.ids.filter((id) => id !== 'fort-sumter-1861' && BATTLE_PLACES[id]).map((id) => base(BATTLE_PLACES[id]));
+    markers.forEach((m, i) => (m.state === 'next' || m.state === 'open') && at.push(homes[i]));
+    Object.assign(view, fit([], 90, 60, at));
+    view.zoom = Math.min(view.zoom, 3.5); // some country around it, and the picture is coarse
+    render();
+  };
+
   const over = (p: { x: number; y: number }) => p.x >= left && p.x <= left + MAP_W && p.y >= top && p.y <= top + MAP_H;
   const onWheel = (pointer: Phaser.Input.Pointer, _over: unknown, _dx: number, dy: number) => {
     const p = spotted(pointer);
@@ -646,10 +659,16 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
   button(left + MAP_W - (lens ? 66 : 56), top + 8, lens ? 58 : 48, '+', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1.5));
   button(left + MAP_W - (lens ? 66 : 56), top + 14 + tall, lens ? 58 : 48, '−', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1 / 1.5));
   button(left + 8, top + 8, 66, 'All', () => show());
-  button(left + 80, top + 8, 66, 'West', () => show('West'));
-  button(left + 152, top + 8, 66, 'East', () => show('East'));
+  if (area?.ids) button(left + 80, top + 8, 104, 'Campaign', showArea);
+  else {
+    button(left + 80, top + 8, 66, 'West', () => show('West'));
+    button(left + 152, top + 8, 66, 'East', () => show('East'));
+  }
 
-  render();
+  if (area && area.key !== viewOf) {
+    viewOf = area.key;
+    showArea();
+  } else render();
   return made;
 }
 

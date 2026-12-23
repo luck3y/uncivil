@@ -2,13 +2,14 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getCampaign, nextBattle } from '../campaign';
+import { planOf } from '../scenario/campaigns';
 import { currentProfile } from '../profiles';
 import { asideBattle, restoreBattle } from '../saves';
 import { findBattle, TUTORIAL } from '../scenario/index';
 import { addAudioControls } from '../ui/musicToggle';
 import { openSaveMenu, takeRequest } from '../ui/saveMenu';
 import { makeHelp } from '../ui/help';
-import { lettering, GAME_H, GAME_W, SIDE_COLORS } from '../ui/theme';
+import { lettering, GAME_H, GAME_W } from '../ui/theme';
 import { loadEffects } from '../ui/effects';
 import { loadFlags } from '../ui/flags';
 import { crabCameo, CRAB_FACE, loadCrab } from '../ui/crab';
@@ -226,7 +227,7 @@ export class TitleScene extends Phaser.Scene {
         items.push({
           label: 'Continue',
           picture: 'map',
-          hint: `Carry on with your campaign${c.side ? ` for the ${SIDE_COLORS[c.side].name}` : ''}. Next is ${next.title}.`,
+          hint: `Carry on with your campaign, ${planOf(c.plan).name}. Next is ${next.title}.`,
           go: () => start('campaign'),
           look: items.length ? undefined : 'gold',
         });
@@ -237,7 +238,7 @@ export class TitleScene extends Phaser.Scene {
         {
           label: c && next ? 'Custom battle' : 'Play game', // with a campaign under way, Continue is the way to play it
           picture: 'sabers',
-          hint: c && next ? 'Pick any single battle, or learn in the tutorial. Your campaign waits for you.' : 'Learn in the tutorial, fight the war as a campaign, or pick any single battle.',
+          hint: c && next ? 'Pick any single battle, go over to another campaign, or learn in the tutorial. Your campaign waits for you.' : 'Learn in the tutorial, fight the war as a campaign, or pick any single battle.',
           go: () => this.showMenu('play'),
         },
         {
@@ -272,9 +273,6 @@ export class TitleScene extends Phaser.Scene {
         { label: 'Back', picture: 'back', hint: 'Back to the main menu. Esc does the same.', go: () => this.showMenu('main') },
       );
     } else {
-      const c = getCampaign();
-      const next = c && nextBattle(c);
-      const progress = c ? ` ${c.side ? SIDE_COLORS[c.side].name : 'Computer'} campaign: ${next ? `next is ${next.title}.` : 'complete.'}` : '';
       items.push(
         {
           label: 'Tutorial',
@@ -285,17 +283,7 @@ export class TitleScene extends Phaser.Scene {
             startBattle(this, { battle: TUTORIAL.id, mode: 'union' });
           },
         },
-        // with one in progress, Continue on the main menu does this
-        ...(c && next
-          ? []
-          : [
-              {
-                label: c ? 'Continue campaign' : 'New campaign',
-                picture: 'map' as const,
-                hint: c ? `Carry on through the war.${progress}` : 'Lead one side through the war, battle by battle, or watch the computer play both.',
-                go: () => start('campaign'),
-              },
-            ]),
+        { label: 'Campaigns', picture: 'map', hint: 'Follow one army after another through the war, battle by battle, or fight the whole of it. Each campaign keeps its own progress.', go: () => start('campaigns') },
         { label: 'Select battle', picture: 'cannon', hint: 'Fight any battle from either side, play a friend on the same screen, or watch the computer.', go: () => start('select') },
         { label: 'Back', picture: 'back', hint: 'Back to the main menu. Esc does the same.', go: () => this.showMenu('main') },
       );

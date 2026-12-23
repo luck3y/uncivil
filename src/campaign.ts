@@ -6,6 +6,7 @@ import { dueTurn, fights, ruleList, type AdvancedRule } from './engine/rules';
 import type { Career, GameState, Scenario, Side, Unit, UnitSpec, WinReason } from './engine/types';
 import { lineageOf, MAX_STARS, STAR_DAMAGE } from './engine/veterans';
 import { BATTLES } from './scenario/index';
+import { battlesIn, planOf, PLANS, WAR, whenFought } from './scenario/campaigns';
 import { getHistorical } from './ui/settings';
 
 /** How a battle ended. Campaigns saved by older versions only know the winner. */
@@ -20,6 +21,8 @@ export interface BattleRecord {
 }
 
 export interface Campaign {
+  /** Which campaign it is: a plan's id (scenario/campaigns.ts). */
+  plan: string;
   /** The player's side, or null when the computer plays both. */
   side: Side | null;
   /** Results by battle id. The latest attempt counts. */
@@ -69,13 +72,10 @@ export const MERIT_MAX = 4;
 const KEY = 'uncivil.campaign';
 const other = (s: Side): Side => (s === 'union' ? 'confederate' : 'union');
 const isSide = (s: unknown): s is Side => s === 'union' || s === 'confederate';
-let campaign: Campaign | null = null;
-
-try {
-  campaign = load(JSON.parse(localStorage.getItem(own(KEY)) ?? 'null'));
-} catch {
-  /* storage unavailable or damaged: no campaign */
-}
+/** Every campaign begun, by plan, the one being played, and the plans that have been finished at least once. */
+let all: Record<string, Campaign> = {};
+let current = WAR;
+let done: string[] = [];
 
 /** Stars, or standings, out of a save: whole numbers from `min` to `max`, without anything damaged. */
 function tallies(saved: unknown, min: number, max: number): Record<string, number> {
@@ -84,7 +84,26 @@ function tallies(saved: unknown, min: number, max: number): Record<string, numbe
   return out;
 }
 
-function load(c: (Partial<Campaign> & { won?: Record<string, boolean> }) | null): Campaign | null {
+type Saved = { current?: unknown; done?: unknown; all?: Record<string, Parameters<typeof load>[0]> };
+
+/** The campaigns in a save. Before there were several, it was one campaign through the whole war. */
+export function readCampaigns(saved: unknown): { all: Record<string, Campaign>; current: string; done: string[] } {
+  const s = (saved && typeof saved === 'object' ? saved : {}) as Saved;
+  const from = s.all && typeof s.all === 'object' ? s.all : { [WAR]: saved as Parameters<typeof load>[0] };
+  const out: Record<string, Campaign> = {};
+  for (const { id } of PLANS) {
+    const c = load(from[id] ?? null, id);
+    if (c) out[id] = c;
+  }
+  const finished = Array.isArray(s.done) ? s.done : [];
+  return { all: out, current: typeof s.current === 'string' ? planOf(s.current).id : WAR, done: PLANS.map((p) => p.id).filter((id) => finished.includes(id) || (out[id] && !nextBattle(out[id]))) };
+}
+
+function loadAll(saved: unknown) {
+  ({ all, current, done } = readCampaigns(saved));
+}
+
+function load(c: (Partial<Campaign> & { won?: Record<string, boolean> }) | null, plan: string): Campaign | null {
   if (!c || !(c.side === null || isSide(c.side))) return null;
   const results: Record<string, BattleRecord> = {};
   for (const [id, r] of Object.entries(c.results ?? {})) if (isSide(r?.winner)) results[id] = r;
@@ -97,29 +116,52 @@ function load(c: (Partial<Campaign> & { won?: Record<string, boolean> }) | null)
   const merit = tallies(c.merit, -MERIT_MAX, MERIT_MAX);
   const before = typeof c.before?.battle === 'string' && results[c.before.battle] ? { battle: c.before.battle, veterans: stars(c.before.veterans), merit: tallies(c.before.merit, -MERIT_MAX, MERIT_MAX) } : undefined;
   const careerNews = Array.isArray(c.careerNews) ? c.careerNews.filter((v) => typeof v?.id === 'string' && typeof v.name === 'string' && isSide(v.side)) : [];
-  return { side: c.side, results, annihilation: c.annihilation === true, advanced: ruleList(c.advanced), veterans, veteranNews, order, merit, careerNews, before };
+  return { plan, side: c.side, results, annihilation: c.annihilation === true, advanced: ruleList(c.advanced), veterans, veteranNews, order, merit, careerNews, before };
 }
 
 function save() {
   try {
-    if (campaign) localStorage.setItem(own(KEY), JSON.stringify(campaign));
+    if (Object.keys(all).length || done.length) localStorage.setItem(own(KEY), JSON.stringify({ current, done, all }));
     else localStorage.removeItem(own(KEY));
   } catch {
     /* ignore */
   }
 }
 
-export const getCampaign = (): Campaign | null => campaign;
+/** The campaign being played, or null. */
+export const getCampaign = (): Campaign | null => all[current] ?? null;
+export const campaignOf = (plan: string): Campaign | null => all[plan] ?? null;
+export const campaigns = (): Campaign[] => PLANS.map((p) => all[p.id]).filter((c) => !!c);
 
-/** The campaign as it is saved, for a save file. */
-export const savedCampaign = (): unknown => (campaign ? JSON.parse(JSON.stringify(campaign)) : null);
+/** Go over to another campaign. The one left stays as it is. */
+export function chooseCampaign(plan: string) {
+  current = planOf(plan).id;
+  save();
+}
 
-/** Put in place a campaign from a save file, or none. Anything damaged is dropped, as when loading. */
+/** The campaign that must be finished before this one opens, or null when it is open. One begun stays open. */
+export function lockedBy(plan: string): string | null {
+  const { after } = planOf(plan);
+  return after && !all[plan] && !done.includes(after) ? after : null;
+}
+
+/** The next campaign in the story that has not been finished, among those that are open. */
+export const nextPlan = (): string | null => PLANS.find((p) => !p.aside && !done.includes(p.id) && !lockedBy(p.id))?.id ?? null;
+
+/** The battles of a campaign, by date. */
+export const battlesOf = (c: Campaign): Scenario[] => battlesIn(c.plan);
+
+/** The campaigns as they are saved, for a save file. */
+export const savedCampaign = (): unknown => (Object.keys(all).length || done.length ? JSON.parse(JSON.stringify({ current, done, all })) : null);
+
+/** Put in place the campaigns from a save file, or none. Anything damaged is dropped, as when loading. */
 export function replaceCampaign(saved: unknown) {
   try {
-    campaign = load(saved as Parameters<typeof load>[0]);
+    loadAll(saved);
   } catch {
-    campaign = null;
+    all = {};
+    done = [];
+    current = WAR;
   }
   save();
 }
@@ -135,13 +177,15 @@ export function reloadCampaign() {
   replaceCampaign(saved);
 }
 
-export function startCampaign(side: Side | null, annihilation: boolean, advanced: AdvancedRule[] = []) {
-  campaign = { side, results: {}, annihilation, advanced, veterans: {}, veteranNews: [], order: [], merit: {}, careerNews: [] };
+export function startCampaign(plan: string, side: Side | null, annihilation: boolean, advanced: AdvancedRule[] = []) {
+  current = plan;
+  all[plan] = { plan, side, results: {}, annihilation, advanced, veterans: {}, veteranNews: [], order: [], merit: {}, careerNews: [] };
   save();
 }
 
+/** Forget the campaign being played. */
 export function endCampaign() {
-  campaign = null;
+  delete all[current];
   save();
 }
 
@@ -154,6 +198,7 @@ export const campaignRule = (c: Campaign, rule: AdvancedRule): boolean => c.adva
  * again only changes its result: its brigades and generals have been through other battles since.
  */
 export function recordBattle(id: string, result: BattleRecord, state?: GameState) {
+  const campaign = getCampaign();
   if (!campaign) return;
   const again = !!campaign.results[id];
   campaign.results[id] = result;
@@ -166,6 +211,7 @@ export function recordBattle(id: string, result: BattleRecord, state?: GameState
   if (!again) campaign.order = [...campaign.order, id];
   if (state && campaignRule(campaign, 'veterans')) campaign.veteranNews = updateVeterans(campaign, state);
   if (state && campaignRule(campaign, 'generals')) campaign.careerNews = updateCareers(campaign, state);
+  if (!nextBattle(campaign) && !done.includes(campaign.plan)) done = [...done, campaign.plan];
   save();
 }
 
@@ -272,7 +318,7 @@ export function veteransIn(c: Campaign, battle: Scenario): Record<string, number
 }
 
 /** The next battle not yet fought, or null when they all have been. */
-export const nextBattle = (c: Campaign): Scenario | null => BATTLES.find((b) => !c.results[b.id]) ?? null;
+export const nextBattle = (c: Campaign): Scenario | null => battlesOf(c).find((b) => !c.results[b.id]) ?? null;
 
 export type Theater = 'East' | 'West';
 
@@ -318,7 +364,7 @@ export function openBattles(c: Campaign): Scenario[] {
     const next = nextBattle(c);
     return next ? [next] : [];
   }
-  const open = (['East', 'West'] as Theater[]).map((t) => BATTLES.find((b) => theaterOf(b) === t && !c.results[b.id])).filter((b): b is Scenario => !!b);
+  const open = (['East', 'West'] as Theater[]).map((t) => battlesOf(c).find((b) => theaterOf(b) === t && !c.results[b.id])).filter((b): b is Scenario => !!b);
   return open.sort((a, b) => BATTLES.indexOf(a) - BATTLES.indexOf(b));
 }
 
@@ -332,8 +378,9 @@ export const MIN_READY = 0.6;
  */
 export function readiness(c: Campaign, battle: Scenario): { ready: Record<Side, number>; after: Scenario } | null {
   if (!campaignRule(c, 'attrition')) return null;
-  const at = BATTLES.findIndex((b) => b.id === battle.id); // by id: a battle being fought is a copy
-  const after = BATTLES.slice(0, Math.max(0, at))
+  const mine = battlesOf(c);
+  const at = mine.findIndex((b) => b.id === battle.id); // by id: a battle being fought is a copy
+  const after = mine.slice(0, Math.max(0, at))
     .reverse()
     .find((b) => theaterOf(b) === theaterOf(battle) && c.results[b.id]?.left);
   const left = after && c.results[after.id].left;
@@ -353,11 +400,12 @@ export function wornScenario(c: Campaign, battle: Scenario): Scenario {
 /** The battle fought last, or for campaigns saved before the order was kept, the one before `next` by date. */
 export function lastFought(c: Campaign, next: Scenario): Scenario | null {
   const id = c.order.at(-1);
-  const last = id ? BATTLES.find((b) => b.id === id) : BATTLES[BATTLES.indexOf(next) - 1];
+  const mine = battlesOf(c);
+  const last = id ? mine.find((b) => b.id === id) : mine[mine.indexOf(next) - 1];
   return last && c.results[last.id] ? last : null;
 }
 
-export const victories = (c: Campaign, side: Side): number => BATTLES.filter((b) => c.results[b.id]?.winner === side).length;
+export const victories = (c: Campaign, side: Side): number => battlesOf(c).filter((b) => c.results[b.id]?.winner === side).length;
 
 export const pointsFor = (r: BattleRecord, side: Side): number => (r.winner === side ? WIN_POINTS : LOSS_POINTS);
 
@@ -371,7 +419,7 @@ export interface Standing {
 }
 
 export function standing(c: Campaign): Standing {
-  const results = BATTLES.map((b) => c.results[b.id]).filter((r) => !!r);
+  const results = battlesOf(c).map((b) => c.results[b.id]).filter((r) => !!r);
   const points = { union: 0, confederate: 0 };
   const sum = { union: 0, confederate: 0 };
   for (const side of ['union', 'confederate'] as Side[])
@@ -392,7 +440,8 @@ export function standing(c: Campaign): Standing {
  * fought just before it.
  */
 function rewardedFor(c: Campaign, battle: Scenario): Scenario | undefined {
-  const byDate = BATTLES[BATTLES.findIndex((b) => b.id === battle.id) - 1];
+  const mine = battlesOf(c);
+  const byDate = mine[mine.findIndex((b) => b.id === battle.id) - 1];
   if (!campaignRule(c, 'choose')) return byDate;
   const at = c.order.indexOf(battle.id);
   const id = (at < 0 ? c.order : c.order.slice(0, at)).at(-1);
@@ -401,11 +450,15 @@ function rewardedFor(c: Campaign, battle: Scenario): Scenario | undefined {
 
 /** With Choose your next battle, the calendar can jump: a line that says so when `next` is not the next by date. */
 export function calendarNote(c: Campaign, next: Scenario): string {
-  const at = BATTLES.indexOf(next);
+  const mine = battlesOf(c);
+  const at = mine.indexOf(next);
   const there = theaterOf(next);
   const other: Theater = there === 'East' ? 'West' : 'East';
-  if (BATTLES.some((b, i) => i > at && c.results[b.id])) return `The calendar goes back to ${next.date}, in the ${there}, where the war has some catching up to do.`;
-  if (BATTLES.some((b, i) => i < at && !c.results[b.id])) return `The calendar moves on to ${next.date}, in the ${there}. The ${other} can catch up later.`;
+  if (mine.some((b, i) => i > at && c.results[b.id])) return `The calendar goes back to ${next.date}, in the ${there}, where the war has some catching up to do.`;
+  if (mine.some((b, i) => i < at && !c.results[b.id])) return `The calendar moves on to ${next.date}, in the ${there}. The ${other} can catch up later.`;
+  // one army is not always in the news: say so when its story skips a good part of the war
+  const months = at > 0 ? Math.round(whenFought(next) - whenFought(mine[at - 1])) : 0;
+  if (months >= 5) return `${months >= 21 ? 'Two years' : months >= 11 && months <= 13 ? 'A year' : `${months} months`} later, it is ${next.date}.`;
   return '';
 }
 
@@ -419,4 +472,11 @@ export function campaignEdge(c: Campaign, battle: Scenario): { side: Side; text:
   // its text tells of the battle before by date: after another, a plainer one
   const written = BATTLES[BATTLES.findIndex((b) => b.id === battle.id) - 1] === before;
   return { side, unit: edge.unit, text: written ? edge.text : `Your win at ${before.title} means that more men can be spared: ${edge.unit.name} joins you here.` };
+}
+
+// last, since it needs what is above
+try {
+  loadAll(JSON.parse(localStorage.getItem(own(KEY)) ?? 'null'));
+} catch {
+  all = {}; // storage unavailable or damaged: no campaign
 }

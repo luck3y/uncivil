@@ -33,18 +33,8 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 
 ## Campaign
 
-- [ ] **Campaigns by army** (Ken's choice, December 2026). Each campaign follows one army for about five or six battles, then the story cuts to another army, and a later campaign takes the first one up again, as Tolkien does. The Union armies and the Confederate armies each have their own set, and within a set every battle is in one campaign. The whole war is still there for whoever wants it. The lists below are Claude's draft, **to settle with Ken before building**. Battles still to build are in *italics*.
-  - **The Union armies.** Prologue: Fort Sumter.
-  - Army of the Potomac I (6): Bull Run, Seven Pines, Gaines's Mill, Malvern Hill, Second Bull Run (Pope's army), Chantilly.
-  - Army of the Potomac II (5): Antietam, Fredericksburg, Chancellorsville, Brandy Station, Gettysburg.
-  - Army of the Tennessee I (6): Fort Henry, Fort Donelson, Island No. 10 (Pope's army), Shiloh, Plum Point Bend, Memphis.
-  - Army of the Tennessee II (5): Iuka, Corinth, Champion Hill, Vicksburg, Port Hudson (Banks's army).
-  - Army of the Cumberland (5): Perryville, Stones River, Chickamauga, Chattanooga, Fort Sanders.
-  - Sherman and Thomas (7): *Resaca*, Kennesaw Mountain, Atlanta, *Jonesborough*, Franklin, Nashville, Bentonville.
-  - Shenandoah Valley (5): First Winchester, New Market, Monocacy, *Third Winchester*, Cedar Creek.
-  - The navy and the coast (7): Hampton Roads, New Orleans, Galveston, Fort Wagner, Olustee, Mobile Bay, *Second Fort Fisher*.
-  - The Far West (5): Wilson's Creek, Pea Ridge, Glorieta Pass, *Prairie Grove*, *Westport*.
-  - Army of the Potomac III, Grant and Lee, the last one (8): the Wilderness, Spotsylvania, Cold Harbor, *Petersburg*, the Crater, Five Forks, Sailor's Creek, Appomattox Court House. Perhaps the hardest, but not marked so yet (Ken).
+- [ ] **Campaigns by army** (Ken's choice, December 2026). The Union armies have theirs: ten campaigns in `src/scenario/campaigns.ts`, each with its own save, map and ending, and a timeline. To add a battle that is still to build, make sure its id is the one in the list there: `resaca-1864`, `jonesborough-1864`, `petersburg-1864`, `third-winchester-1864`, `fort-fisher-1865`, `prairie-grove-1862`, `westport-1864`. Still to do:
+  - Play them, and settle the lists with Ken. Army of the Potomac III, Grant and Lee, is the last and perhaps the hardest, but not marked so yet (Ken).
   - **The Confederate armies.** Prologue: Fort Sumter.
   - Army of Northern Virginia I (6): Bull Run, Seven Pines, Gaines's Mill, Malvern Hill, Second Bull Run, Chantilly.
   - Army of Northern Virginia II (5): Antietam, Fredericksburg, Chancellorsville, Brandy Station, Gettysburg.
@@ -56,12 +46,9 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
   - The coast (6): Hampton Roads, Galveston, Fort Wagner, Olustee, Mobile Bay, *Second Fort Fisher*.
   - The Far West (5): as for the Union.
   - Army of Northern Virginia III, the last one (8): as Army of the Potomac III.
-  - Needed: an opening and an ending for each, "meanwhile, in the West" newspaper pages for the switches, "two years later" pages for the gaps (Shenandoah Valley, the Far West), and `edge` and `CAMPAIGN_STORY` texts that fit whichever battle came before. A campaign already under way stays the whole war.
-  - The screen (Ken): like the battle selection screen, with the campaigns on the left and the map of the country on the right, showing only the battles of the chosen one, zoomed in to them.
-  - A timeline (Ken) the player can look at: a row for each army, 1861 to 1865 across the top, so that it shows how the campaigns overlap, which are finished and where the player is.
+  - "Meanwhile, in the West" newspaper pages when the story goes to another army.
   - Later (Ken): short animated pixel art scenes between the campaigns, to explain what has happened: flags, wagons, smoke, and a line or two of text. Pick the scenes once the lists are settled.
-  - Suggested, not yet confirmed by Ken: a save for each campaign, veterans and promotions kept within it, medals shared by all.
-  - Each campaign needs its own opening and ending, and the texts about the battle before (`edge`, `CAMPAIGN_STORY`) have to fit the new order. A campaign already under way stays the whole war.
+- [ ] *An idea, not decided (Ken):* **better than history.** For battles an army really lost, a defeat could count as a success if it is not too bad a one: more of the army kept than the real general kept, or a longer stand. Each battle would need its own target. Play Army of the Potomac I first, to see whether its early defeats feel bad enough to need it.
 - [ ] **Branching battles:** winning some battles opens others, beyond the plain East/West choice of *Choose your next battle*.
 - [ ] **Losses carry over** often hits its 60% floor in computer-vs-computer campaigns (the battles are bloody). Tune `WEAR` and `MIN_READY` after some real play.
 - [ ] Balance the battles with the campaign rules on: veterans and promotions make the winning side stronger over time.

@@ -2,7 +2,8 @@
 
 import { own } from './profiles';
 import type { BattleRecord } from './campaign';
-import { getCampaign, nextBattle, standing, type Campaign } from './campaign';
+import { campaignOf, campaigns, nextBattle, standing, type Campaign } from './campaign';
+import { PLANS, WAR } from './scenario/campaigns';
 import type { Side } from './engine/types';
 import { BATTLES, TUTORIAL } from './scenario/index';
 
@@ -118,12 +119,11 @@ try {
 } catch {
   /* storage unavailable or damaged: no medals yet */
 }
-// battles already won in the saved campaign count too
-const played = getCampaign();
-if (played?.side) {
-  for (const [id, r] of Object.entries(played.results)) if (r.winner === played.side && GOALS[id]) keep(id, played.side, score(id, played.side, r, played.annihilation));
-  save();
+// battles already won in the saved campaigns count too
+for (const played of campaigns()) {
+  if (played.side) for (const [id, r] of Object.entries(played.results)) if (r.winner === played.side && GOALS[id]) keep(id, played.side, score(id, played.side, r, played.annihilation));
 }
+if (campaigns().length) save();
 
 /** Campaign points of the best campaign won as each side. */
 export type Honor = Record<Side, number>;
@@ -141,19 +141,32 @@ try {
   /* storage unavailable or damaged */
 }
 // a campaign already won counts too
-if (played) awardCampaign(played);
+for (const c of campaigns()) awardCampaign(c);
 
 export const honorFor = (side: Side): Honor | null => honors[side] ?? null;
 
+/** Points for the campaign medal: from the whole war won or, for the armies' campaigns, from all of them won. Null if not yet. */
+function medalPoints(c: Campaign, side: Side): Honor | null {
+  const needed = c.plan === WAR ? [c] : PLANS.filter((p) => p.id !== WAR).map((p) => campaignOf(p.id));
+  const sum: Honor = { union: 0, confederate: 0 };
+  for (const one of needed) {
+    if (!one || one.side !== side || nextBattle(one)) return null;
+    const { points, winner } = standing(one);
+    if (winner !== side) return null;
+    sum.union += points.union;
+    sum.confederate += points.confederate;
+  }
+  return sum;
+}
+
 /**
- * The campaign medal for a finished campaign that the player won. Kept if it is the first from that side or
+ * The campaign medal, for the whole war won or every army's campaign won. Kept if it is the first from that side or
  * won by more points. Returns the side when the medal is new, otherwise null.
  */
 export function awardCampaign(c: Campaign): Side | null {
   const side = c.side;
-  if (!side || nextBattle(c)) return null;
-  const { points, winner } = standing(c);
-  if (winner !== side) return null;
+  const points = side && medalPoints(c, side);
+  if (!side || !points) return null;
   const best = honors[side];
   const margin = (h: Honor) => h[side] - h[side === 'union' ? 'confederate' : 'union'];
   if (best && margin(best) >= margin(points)) return null;

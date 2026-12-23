@@ -62,7 +62,8 @@ import { makeEvalBar } from '../ui/evalBar';
 import { enemyNear, marchLegs, marchStop, marchStops, routePath, stopsLeft, takesAt } from '../engine/march';
 import { sfx, type Voice } from '../audio/sfx';
 import { canSpeak, isSaying, onVoicesChanged } from '../audio/speech';
-import { campaignEdge, careersIn, getCampaign, nextBattle, recordBattle, veteransIn, wornScenario, type BattleRecord } from '../campaign';
+import { WAR } from '../scenario/campaigns';
+import { campaignEdge, careersIn, chooseCampaign, getCampaign, nextBattle, recordBattle, veteransIn, wornScenario, type BattleRecord } from '../campaign';
 import { VETERAN_BONUS, veteranStars } from '../engine/veterans';
 import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
@@ -105,6 +106,8 @@ export interface BattleOptions {
   mode?: PlayMode;
   /** Part of the saved campaign: earlier wins help, and the result is recorded. */
   campaign?: boolean;
+  /** Which campaign. Saves from before there were several have none: it is the whole war. */
+  plan?: string;
   /** Win only by destroying every enemy unit. */
   annihilation?: boolean;
   /** The advanced rules in use. */
@@ -118,6 +121,7 @@ export interface SavedBattle {
   battle: string;
   mode: PlayMode;
   campaign: boolean;
+  plan?: string;
   annihilation: boolean;
   /** A list of rules, or true for "zones of control and flanking" in older saves. */
   advanced?: AdvancedRule[] | boolean;
@@ -169,6 +173,7 @@ export class BattleScene extends Phaser.Scene {
   private playMode: PlayMode = 'union';
   private battleId = BATTLES[0].id;
   private campaign = false;
+  private plan: string = WAR;
   /** A balance test: no dialog or music, the computer at full speed, and the battle starts again when it ends. */
   private testing = false;
   private annihilation = false;
@@ -298,6 +303,8 @@ export class BattleScene extends Phaser.Scene {
     this.playMode = data.mode ?? 'union';
     this.battleId = data.battle ?? BATTLES[0].id;
     this.campaign = data.campaign ?? false;
+    this.plan = data.plan ?? WAR;
+    if (this.campaign) chooseCampaign(this.plan);
     this.annihilation = data.annihilation ?? false;
     this.advanced = ruleList(data.advanced);
     this.restore = data.restore ?? null;
@@ -492,7 +499,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** What the main menu and the campaign screen say about a battle that is waiting. */
   get progress() {
-    return { id: this.battleId, title: this.state.scenario.title, turn: this.turnLabel().toLowerCase(), campaign: this.campaign };
+    return { id: this.battleId, title: this.state.scenario.title, turn: this.turnLabel().toLowerCase(), campaign: this.campaign, plan: this.plan };
   }
 
   private askToLeave() {
@@ -554,6 +561,7 @@ export class BattleScene extends Phaser.Scene {
         battle: this.battleId,
         mode: this.playMode,
         campaign: this.campaign,
+        plan: this.plan,
         annihilation: this.annihilation,
         advanced: this.advanced,
         state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: (s.crabs ?? []).map((c) => ({ ...c })), crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, fires: (s.fires ?? []).map((f) => ({ ...f })), works: (s.works ?? []).map((w) => ({ ...w })), blaze: s.blaze ?? [], shotsFired: s.shotsFired, firedEvents: [...s.firedEvents], escaped: [...s.escaped], ferried: s.ferried, losses: structuredClone(s.losses), dealt: { ...s.dealt } },
@@ -1157,7 +1165,7 @@ export class BattleScene extends Phaser.Scene {
     let sub = res.reason === 'lesson' ? res.detail : `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${res.detail}`;
     if (crabbed) sub += `\n\nThe giant crab came up in this battle, so it does not count: no medal for a win, and no harm done by a defeat.${this.campaign ? ' The campaign goes on as if it had not been fought.' : ''}`;
     layer.add(this.add.text(rx, y + 40, sub, { ...lettering(award ? 18 : 22), color: INK, lineSpacing: 3 }).setWordWrapWidth(rw));
-    const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, annihilation: this.annihilation, advanced: this.advanced };
+    const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, plan: this.plan, annihilation: this.annihilation, advanced: this.advanced };
     const half = (rw - 12) / 2;
     layer.add(makeButton(this, rx, bottom - 102, half, 46, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
     layer.add(makeButton(this, rx + half + 12, bottom - 102, half, 46, 'Battle summary', () => void showSummary(this, this.state)));
@@ -3472,7 +3480,7 @@ export class BattleScene extends Phaser.Scene {
       `The giant crab wiped out ${this.state.scenario.tutorial ? 'the camp of instruction' : 'every last regiment'} on turn ${this.state.turn}, and scuttled back into the deep.` +
       `\n\nA battle the crab came up in does not count: no medal, and no harm done.${this.campaign ? ' The campaign goes on as if it had not been fought.' : ''}`;
     layer.add(this.add.text(rx, y + 44, sub, { ...lettering(18), color: INK, lineSpacing: 3 }).setWordWrapWidth(rw));
-    const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, annihilation: this.annihilation, advanced: this.advanced };
+    const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, plan: this.plan, annihilation: this.annihilation, advanced: this.advanced };
     const half = (rw - 12) / 2;
     layer.add(makeButton(this, rx, y + h - 82, half, 46, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again)));
     const [label, next] = this.campaign ? ['Back to campaign', 'campaign'] : ['Main menu', 'title'];

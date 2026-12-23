@@ -5,15 +5,16 @@ import type * as Phaser from 'phaser';
 import { TERRAIN, UNIT_STATS } from './engine/data';
 import { ruleList } from './engine/rules';
 import type { Side } from './engine/types';
-import { getCampaign, reloadCampaign, replaceCampaign, savedCampaign } from './campaign';
+import { battlesOf, campaigns, getCampaign, readCampaigns, reloadCampaign, replaceCampaign, savedCampaign } from './campaign';
+import { planOf } from './scenario/campaigns';
 import { medalCount, reloadMedals, replaceMedals, savedMedals } from './medals';
 import { addProfile, battleAside, currentProfile, putBattleAside, removeProfile, setProfile, wipe } from './profiles';
-import { BATTLES, findBattle } from './scenario/index';
+import { findBattle } from './scenario/index';
 import type { SavedBattle } from './scenes/BattleScene';
 import { dropBattle, startBattle, waitingBattle } from './scenes/resume';
 
 const GAME = 'most-uncivil';
-const VERSION = 1;
+const VERSION = 2; // 2: several campaigns
 
 export interface SaveFile {
   game: typeof GAME;
@@ -115,10 +116,13 @@ export function readSave(text: string): SaveFile | string {
 /** A line about what a save holds, or what is kept now if no save is given. */
 export function describe(scene: Phaser.Scene, f?: SaveFile): string {
   const parts: string[] = [];
-  const c = f ? (f.campaign as { side?: Side | null; results?: Record<string, unknown> } | null) : getCampaign();
-  if (c && isObj(c)) {
-    const n = Object.keys(c.results ?? {}).length;
-    parts.push(`${c.side ? `${c.side === 'union' ? 'Union' : 'Confederate'} campaign` : 'Computer campaign'}, ${n} of ${BATTLES.length} battles`);
+  const kept = f ? readCampaigns(f.campaign) : null;
+  const list = kept ? Object.values(kept.all) : campaigns();
+  const c = (kept ? kept.all[kept.current] : getCampaign()) ?? list[0];
+  if (c) {
+    const mine = battlesOf(c);
+    parts.push(`${planOf(c.plan).name}${c.side ? '' : ', watched'}, ${mine.filter((b) => c.results[b.id]).length} of ${mine.length} battles`);
+    if (list.length > 1) parts.push(`${list.length - 1} more campaign${list.length > 2 ? 's' : ''}`);
   } else parts.push('No campaign');
   const medals = f ? Object.values(isObj(f.medals) ? f.medals : {}).reduce<number>((n, m) => n + (isObj(m) ? Object.keys(m).length : 0), 0) : medalCount();
   parts.push(`${medals} medal${medals === 1 ? '' : 's'}`);
@@ -138,7 +142,7 @@ export function applySave(scene: Phaser.Scene, f: SaveFile) {
 
 /** Carry on a battle from where it was kept. */
 export function restoreBattle(scene: Phaser.Scene, b: SavedBattle) {
-  startBattle(scene, { battle: b.battle, mode: b.mode, campaign: b.campaign, annihilation: b.annihilation, advanced: ruleList(b.advanced), restore: b });
+  startBattle(scene, { battle: b.battle, mode: b.mode, campaign: b.campaign, plan: b.plan, annihilation: b.annihilation, advanced: ruleList(b.advanced), restore: b });
 }
 
 /** The battle that was put aside for whoever is playing, or null. */

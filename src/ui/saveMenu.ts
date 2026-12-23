@@ -110,9 +110,9 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
       ['Save to a file', () => main(`Saved as ${downloadSave(scene)}`)],
       ['Load from a file', () => void load()],
       ...(me ? [['Rename', () => void rename()] as [string, () => void]] : []),
-      [me ? 'Reset this profile' : 'Reset game', () => confirm(me ? `Reset ${me.name}?` : 'Reset the game?', 'This forgets the campaign, medals, campaign medals and any battle in progress. It cannot be undone unless you have a save file.', 'Reset it', () => { resetGame(scene); }), 'red'],
+      [me ? 'Reset this profile' : 'Reset game', () => confirm(me ? `Reset ${me.name}?` : 'Reset the game?', 'This forgets the campaigns, medals, campaign medals and any battle in progress. It cannot be undone unless you have a save file.', 'Reset it', () => { resetGame(scene); }), 'red'],
       ...(me
-        ? [['Delete this profile', () => confirm(`Delete ${me.name}?`, 'The profile goes, and with it the campaign, medals, campaign medals and any battle in progress. It cannot be undone unless you have a save file.', 'Delete it', () => { deleteProfile(scene); again(); }), 'red'] as [string, () => void, 'red']]
+        ? [['Delete this profile', () => confirm(`Delete ${me.name}?`, 'The profile goes, and with it the campaigns, medals, campaign medals and any battle in progress. It cannot be undone unless you have a save file.', 'Delete it', () => { deleteProfile(scene); again(); }), 'red'] as [string, () => void, 'red']]
         : []),
     ];
     does.forEach(([label, go, look], i) => body.add(makeButton(scene, x + w - 32 - 320, top + i * row, 320, 40, label, go, { look, fontSize: 18 })));
@@ -128,7 +128,7 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
     const f = got ? readSave(got) : 'That file could not be read.';
     if (typeof f === 'string') return main(f);
     const when = f.saved ? new Date(f.saved).toLocaleString() : 'an unknown date';
-    confirm('Load this save?', `Saved ${when}:\n${describe(scene, f)}\n\nIt replaces ${me ? `the campaign, medals and any battle in progress of ${me.name}` : 'your campaign, medals and any battle in progress'}.${f.battle ? ' Its battle starts straight away.' : ''}`, 'Load it', () => applySave(scene, f as SaveFile));
+    confirm('Load this save?', `Saved ${when}:\n${describe(scene, f)}\n\nIt replaces ${me ? `the campaigns, medals and any battle in progress of ${me.name}` : 'your campaigns, medals and any battle in progress'}.${f.battle ? ' Its battle starts straight away.' : ''}`, 'Load it', () => applySave(scene, f as SaveFile));
   };
 
   const confirm = (title: string, message: string, yes: string, go: () => void) => {
