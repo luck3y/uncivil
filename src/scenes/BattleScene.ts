@@ -2431,8 +2431,10 @@ export class BattleScene extends Phaser.Scene {
     if (!v || !path.length) return;
     const unit = getUnit(this.state, unitId);
     if (unit) {
-      const splashes = path.flatMap((p, i) => (terrainAt(this.state, p.x, p.y) === 'ford' ? [(i * MOVE_MS) / 1000] : []));
-      sfx.play((s, t) => s.move(t, unit.type, (path.length * MOVE_MS) / 1000, path.length, splashes));
+      const tile = MOVE_MS / this.tweens.timeScale / 1000; // a replay may run faster
+      const splashes = path.flatMap((p, i) => (terrainAt(this.state, p.x, p.y) === 'ford' ? [i * tile] : []));
+      const brief = this.controllers[this.state.active] !== 'human';
+      sfx.play((s, t) => s.move(t, unit.type, path.length * tile, path.length, splashes, brief));
     }
     v.setDepth(10);
     for (const p of path) {

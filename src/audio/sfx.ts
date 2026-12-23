@@ -94,16 +94,19 @@ export class SfxSynth {
   /**
    * One unit moving over `tiles` tiles for `dur` seconds: a gallop for cavalry, an
    * engine for boats, and a soft tap a tile for everybody else. `splashes` are offsets (s) when it enters a ford.
+   * A `brief` sound ends when the unit does.
    */
-  move(at: number, type: UnitType, dur: number, tiles: number, splashes: number[] = []) {
+  move(at: number, type: UnitType, dur: number, tiles: number, splashes: number[] = [], brief = false) {
     for (const s of splashes) this.splash(at + s);
     const boat = type === 'ironclad' || type === 'gunboat';
     if (type !== 'cavalry' && !boat) {
       this.clips?.hush(at);
-      for (let i = 0; i < tiles; i++) this.tap(at + (i * dur) / tiles);
+      // in a fast replay a tap a tile would be a buzz
+      const n = Math.max(1, Math.min(tiles, Math.floor(dur / 0.045)));
+      for (let i = 0; i < n; i++) this.tap(at + (i * dur) / n);
       return;
     }
-    if (boat ? this.clips?.move('steamer', at, 0.22, this.out, dur) : this.clips?.move('gallop', at, 0.95, this.out, dur)) return;
+    if (boat ? this.clips?.move('steamer', at, 0.22, this.out, dur, brief) : this.clips?.move('gallop', at, 0.95, this.out, dur, brief)) return;
     if (type === 'cavalry') {
       this.gallop(at, Math.max(dur, 0.4), 0.45);
     } else {

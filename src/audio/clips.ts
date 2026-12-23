@@ -40,10 +40,11 @@ export class Clips {
   /**
    * A looping movement sound for a unit that takes `dur` seconds to move. A short move is over before the second footstep,
    * so the sound goes on for a few more and fades away. The next unit to move cuts it short.
+   * A `brief` one ends with the move, for the computer's moves and replays, where the next thing happens at once.
    */
-  move(name: string, at: number, vol: number, out: AudioNode, dur: number): boolean {
+  move(name: string, at: number, vol: number, out: AudioNode, dur: number, brief = false): boolean {
     const before = this.moving;
-    if (!this.play(name, at, vol, out, Math.max(dur, 1.6), 0.7, true)) return false;
+    if (!this.play(name, at, vol, out, Math.max(dur, brief ? 0.35 : 1.6), brief ? 0.2 : 0.7, true)) return false;
     before?.gain.setTargetAtTime(0, at, 0.08);
     return true;
   }
