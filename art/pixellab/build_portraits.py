@@ -457,4 +457,9 @@ for place, i in ((5, 0), (6, 2), (7, 3)):
     twentyninth.paste(more.crop((i * CELL, 0, (i + 1) * CELL, CELL)), (place % 4 * CELL, place // 4 * CELL))
 twentythird.paste(more.crop((CELL, 0, 2 * CELL, CELL)), (2 * CELL, CELL))
 save(twentythird, 23)
+# Bierce, after Jennison
+bierce = lift('29c', ((0, 64),), (0,), 64)
+for x, y in ((8, 14), (42, 37)):  # pale specks along the edges
+    bierce.putpixel((x, y), (0, 0, 0, 0))
+twentyninth.paste(bierce.crop((0, 0, CELL, CELL)), (0, 2 * CELL))
 save(twentyninth, 29)

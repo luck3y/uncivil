@@ -663,13 +663,14 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'hinks', 'shelby', 'marmaduke', 'blunt',
     ],
   },
-  // with room for 8 more
+  // with room for 7 more
   {
     key: 'portraits-29',
     url: new URL('../assets/portraits/portraits-29.png', import.meta.url).href,
     who: [
       'hindman', 'herron', 'ahterry', 'wlamb',
       'nmcurtis', 'bharrison', 'darussell', 'jennison',
+      'bierce',
     ],
   },
   // these two are only in the gallery so far
@@ -706,7 +707,7 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
   },
 ];
 /** Portraits made ahead of their battles. The Gallery leaves them out until scenario/people.ts has them; then they can go from here, in any order. */
-const WAITING = new Set(['hinks', 'shelby', 'marmaduke', 'blunt', 'hindman', 'herron', 'ahterry', 'wlamb', 'nmcurtis', 'bharrison', 'darussell', 'jennison']);
+const WAITING = new Set(['hinks', 'shelby', 'marmaduke', 'blunt', 'hindman', 'herron', 'ahterry', 'wlamb', 'nmcurtis', 'bharrison', 'darussell', 'jennison', 'bierce']);
 /** Everyone with a generated portrait or a drawing of their own, except the spare faces for random battles and those in WAITING. The Gallery shows them all. */
 export const portraitIds = (): string[] => [...new Set([...SHEETS.filter((s) => s.key !== 'portraits-random').flatMap((s) => s.who), ...Object.keys(LOOKS)])].filter((id) => !WAITING.has(id));
 

@@ -2,8 +2,9 @@ Portraits 29: Prairie Grove, Fort Fisher, Resaca, Third Winchester and Westport
 ==============================================================================
 
 Made with PixelLab by Claude for Ken, from the prompts in art/pixellab/portraits-29-prompts.md. All five follow photographs. Terry's shows him in dress uniform with epaulets.
-The prompts from Harrison on are in portraits-29b-prompts.md. All three follow wartime photographs. Jennison's fur cap is from a photograph of him in frontier dress. The colors of Harrison's hair and eyes are from accounts.
-The game's copy, on a transparent background, with room for 8 more.
+The prompts from Harrison on are in portraits-29b-prompts.md, and Bierce's is in portraits-29c-prompts.md. All three follow wartime photographs. Jennison's fur cap is from a photograph of him in frontier dress. The colors of Harrison's hair and eyes are from accounts.
+Bierce's face follows a photograph of him as a young man after the war, in a bow tie; the uniform is a guess at a staff lieutenant's.
+The game's copy, on a transparent background, with room for 7 more.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
 
   1,1  Thomas C. Hindman, Confederate (id: hindman)
@@ -14,3 +15,4 @@ Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
   2,2  Benjamin Harrison, 70th Indiana, later President, Union (id: bharrison)
   3,2  David A. Russell, Union (id: darussell)
   4,2  Charles R. Jennison, 15th Kansas Cavalry, Union (id: jennison)
+  1,3  Ambrose Bierce, the writer, Union map maker (id: bierce)
