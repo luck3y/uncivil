@@ -17,7 +17,7 @@ import { loadMoments } from '../ui/storyScene';
 import { loadMapTiles } from '../ui/mapart';
 import { drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
 import { loadInterface, makeButton } from '../ui/widgets';
-import { fullscreenButton, pressFullscreen, watchFullscreen } from '../ui/fullscreen';
+import { fullscreenButton, installButton, pressFullscreen, pressInstall, watchFullscreen } from '../ui/fullscreen';
 import { getNewVersion, updateReady, watchUpdates } from '../ui/update';
 import { openBugReport, VERSION_LABEL } from '../ui/bugReport';
 import { resumeBattle, startBattle, waitingBattle } from './resume';
@@ -123,6 +123,7 @@ export class TitleScene extends Phaser.Scene {
         });
       }
       const full = fullscreenButton();
+      const install = installButton();
       items.push(
         { label: 'Play game', hint: 'Learn in the tutorial, fight the war as a campaign, or pick any single battle.', go: () => this.showMenu('play') },
         { label: 'Units', hint: 'Every kind of unit on both sides: what it is good at, and its numbers.', go: () => start('units') },
@@ -134,6 +135,7 @@ export class TitleScene extends Phaser.Scene {
           go: () => this.options?.toggle(GAME_W - 24, 24),
         },
         ...(full ? [{ ...full, go: () => pressFullscreen(() => this.pauseInput(true), () => this.pauseInput(false)) }] : []),
+        ...(install ? [{ ...install, go: () => pressInstall(() => this.pauseInput(true), () => this.pauseInput(false)) }] : []),
         { label: 'Save / Load', hint: 'Download your campaign and medals as a save file, load one back, or start afresh.', go: () => openSaveMenu(this) },
         {
           label: 'Report a bug',

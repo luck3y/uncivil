@@ -41,17 +41,16 @@ Other commands:
 ## Ways to play
 
 The main menu is a column of buttons: **Play game**, **Units**, **Achievements**, **Gallery**, **Options**,
-**Full screen**, **Save / Load** and **Report a bug**, with **Resume battle** above them when a battle was left unfinished.
+**Full screen**, **Install**, **Save / Load** and **Report a bug**, with **Resume battle** above them when a battle was left unfinished.
 **Play game** opens a second column with **Tutorial**, **New campaign** (or **Continue campaign**) and
 **Select battle**; **Back** or Esc returns. Hover over a button's (i) to see what it does.
 
 **Full screen** does what the device allows (`src/ui/fullscreen.ts`). On computers, Android and iPads it hides the browser, and on
-Android it also turns the game sideways. Where the browser only lets the game be installed, it asks to install it. On an iPhone it
-shows how to add the game to the home screen, where it opens without the browser's bars. It is not shown in a game that already fills the screen that way.
+Android it also turns the game sideways. It is not shown on iPhones, which don't allow it, or in a game that already fills the screen that way.
 
-**Installing:** the game can be installed like an app, and then also plays without a network. In Chrome or Edge on a computer, use the install
-button at the right end of the address bar; on Android, **Install app** or **Add to Home screen** in the browser's menu; on an iPhone or iPad, Safari's
-**Share** and then **Add to Home Screen**. The first time it opens it fetches the rest of its files, about 15 MB, in the background.
+**Install** puts the game on the device like an app, and it then also plays without a network. Where the browser lets a page ask (Chrome, Edge,
+Brave), it asks. Elsewhere it shows the steps: on an iPhone or iPad, Safari's **Share** and then **Add to Home Screen**. The button is not shown in
+Firefox on a computer, which can't install games, or in a game that is already installed. The first time it opens it fetches the rest of its files, about 15 MB, in the background.
 
 Beat the computer in a battle and you earn a medal for it, in bronze, silver or gold for one to three stars. The stars depend on how much of your army is left. **Achievements** on the main menu keeps your best for every battle.
 
