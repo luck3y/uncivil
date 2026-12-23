@@ -4,7 +4,7 @@ A browser-based, turn-based tactics game in the spirit of the classic handheld
 war games, set in the American Civil War. Learn the basics at a **camp of instruction**, then
 fight **Fort Sumter** (April 1861), **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Henry** (February 1862), **Fort Donelson** (February 1862), **Pea Ridge** (March 1862), **Hampton Roads** (March 1862), **Glorieta Pass** (March 1862), **Island No. 10** (April 1862), **Shiloh** (April 1862), **New Orleans** (April 1862), **Plum Point Bend** (May 1862), **Seven Pines** (May 1862), **Memphis** (June 1862), **Gaines's Mill** (June 1862), **Malvern Hill** (July 1862), **Second Bull Run** (August 1862), **Chantilly** (September 1862), **Antietam**
 (September 1862), **Iuka** (September 1862), **Corinth** (October 1862), **Perryville** (October 1862), **Fredericksburg** (December 1862), **Stones River** (December 1862), **Galveston** (January 1863), **Chancellorsville** (May 1863), **Champion Hill** (May 1863), **Vicksburg** (May 1863), **Port Hudson** (May 1863), **Brandy Station** (June 1863), **Gettysburg** (July 1863),
-**Chickamauga** (September 1863), **Chattanooga** (November 1863), **Olustee** (February 1864), **The Wilderness**
+**Fort Wagner** (July 1863), **Chickamauga** (September 1863), **Chattanooga** (November 1863), **Olustee** (February 1864), **The Wilderness**
 (May 1864), **Spotsylvania** (May 1864), **Cold Harbor** (June 1864), **Kennesaw Mountain** (June 1864), **Atlanta** (July 1864), **the Crater** (July 1864), **Mobile Bay** (August 1864), **Cedar Creek** (October 1864), **Franklin** (November 1864), **Nashville** (December 1864), **Bentonville** (March 1865), **Five Forks** (April 1865) and **Sailor's Creek** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
 screen, or watch the computer play itself.
 
@@ -85,7 +85,7 @@ The list also holds **Annihilation** (see Annihilation above).
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away. You can't slip through a gap in the enemy line.
 - **Contested ground** (on by default): an objective part way through being taken doesn't go straight back to being held when the attackers leave it. At the end of its owner's turn, a unit of theirs standing on it wins back its strength in points, and with nobody on it it gets back 2. While an attacker stands on it, it gets back none. The battles are balanced with this rule, so it doesn't count as an advanced one; without it, an objective goes straight back to being held. The computer sends its strongest unit in reach to take a place, and a worn-down unit makes way there for a much stronger one that can take over the same turn (`changePlaces` in `src/engine/ai.ts`).
 - **Flanking:** each other friendly unit next to the target adds 10% to the damage, up to 30% for three. It works both ways: a unit that charges into a pocket takes more return fire. The attack forecast shows the bonus.
-- **One reprisal a turn:** a unit fires back only at the first enemy that attacks it each turn. After that it is marked with a crossed-out circle until the turn ends, and attacks on it cost nothing. So it matters who goes first, and a unit alone is in trouble. Troops in a fort, earthworks or a sunken road still fire back at everyone. Guns and sharpshooters firing from where the target can't answer don't use its reprisal up.
+- **One reprisal a turn:** a unit fires back only at the first enemy that attacks it each turn. After that it is marked with a crossed-out circle until the turn ends, and attacks on it cost nothing. So it matters who goes first, and a unit alone is in trouble. Ships, and troops in a fort, earthworks or a sunken road, still fire back at everyone. In the battles that this would tip, one side starts slightly weaker (`src/scenario/reprisal.ts`). Guns and sharpshooters firing from where the target can't answer don't use its reprisal up.
 - **Eval bar** (on by default): a thin bar down the map's left edge shows who is winning and by how much, like a chess engine's evaluation bar. Each side's colour fills it from one end, your own side's from the bottom. The leading side's chance of winning shows beside its end, and hovering over the bar names the side. While a giant crab is up it shows the crabs against everyone else instead (see Get crabby). It only shows the battle and changes nothing, so a battle with only the eval bar on doesn't count as one with advanced rules.
 
 Under **Campaign only** are rules that carry things from one battle of a campaign to the next. A single battle ignores them.
@@ -505,6 +505,12 @@ the network for the page first, so an installed game updates in the same way. Th
 - **Union** wins by holding Cemetery Hill through turn 17, or by breaking the Confederate army (below 17%).
 - Union reinforcements arrive on turns 2, 3 and 7; Confederate on turns 2, 3, 4, 7 and 11. The Union army cannot be broken before turn 7.
 
+### Fort Wagner victory conditions
+
+- **Union** wins by capturing Battery Wagner with infantry by the end of turn 11, or by breaking the garrison (below 20%).
+- **Confederates** win by holding it until then, or by breaking the Union army (below 30%) after turn 4.
+- It is dusk: fire from beyond the next tile does half the damage all battle. The 31st North Carolina stays in the bombproof until turn 5, so the sea bastion starts empty.
+
 ### Chickamauga victory conditions
 
 - **Confederates** win by capturing Snodgrass Hill, or by breaking the Union army (below 14%).
@@ -718,7 +724,7 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 Computer-vs-computer results (200 games each, with Contested ground on), as the share of games the Union wins: Fort Sumter 45%, Bull Run 58%,
 Wilson's Creek 55%, Fort Henry 64%, Fort Donelson 60%, Pea Ridge 55%, Hampton Roads 63%, Glorieta Pass 60%, Island No. 10 58%, Shiloh 57%, New Orleans 60%, Plum Point Bend 52%, Seven Pines 51%, Memphis 66%, Gaines's Mill 52%, Malvern Hill 53%, Second Bull Run 42%, Chantilly 49%, Antietam 52%,
 Iuka 40%, Corinth 38%, Perryville 48%, Fredericksburg 37%, Stones River 62%, Galveston 39%, Chancellorsville 44%, Champion Hill 64%, Vicksburg 53%, Port Hudson 59%,
-Brandy Station 61%, Gettysburg 57%, Chickamauga 62%, Chattanooga 66%, Olustee 46%, the Wilderness 31%,
+Brandy Station 61%, Gettysburg 57%, Fort Wagner 49%, Chickamauga 62%, Chattanooga 66%, Olustee 46%, the Wilderness 31%,
 Spotsylvania 51%, Cold Harbor 44%, Kennesaw Mountain 41%, Atlanta 45%, the Crater 44%, Mobile Bay 66%, Cedar Creek 36%, Franklin 55%, Nashville 60%,
 Bentonville 41%, Five Forks 64% and Sailor's Creek 44%. The side that won the real battle is favoured, but neither side should be sure of winning.
 Also look at *when* the attacker wins:

@@ -42,6 +42,7 @@ export const BATTLE_PLACES: Record<string, LatLon> = {
   'port-hudson-1863': [30.69, -91.28],
   'brandy-station-1863': [38.52, -77.89],
   'gettysburg-1863': [39.82, -77.23],
+  'fort-wagner-1863': [32.45, -80.15], // really at 32.73, -79.87: moved down the coast to keep off Fort Sumter's marker
   'chickamauga-1863': [34.94, -85.26],
   'chattanooga-1863': [35.03, -85.29],
   'olustee-1864': [30.21, -82.39],

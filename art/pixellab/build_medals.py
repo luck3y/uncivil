@@ -401,6 +401,23 @@ EXTRA = [
         '.....#........#......',
         '.....................',
     ]),
+    # Fort Wagner: the flag on the wall of sand, and the sea, on dusk blue, sea foam and sand
+    (('#2f4468', '#a9cfd6', '#e6cf96'), [
+        '..........#..........',
+        '..........#ccccccc...',
+        '..........#ooooooo...',
+        '..........#ccccccc...',
+        '..........#ooooooo...',
+        '..........#..........',
+        '.....#############...',
+        '....#ccccccccccccc#..',
+        '...#ccccccccccccccc#.',
+        '..#ccccccccccccccccc#',
+        '.....................',
+        'ooo..ooo..ooo..ooo..o',
+        '..ooo..ooo..ooo..ooo.',
+        '.....................',
+    ]),
 ]
 
 

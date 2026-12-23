@@ -203,6 +203,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 23055, killed: 3155, wounded: 14531, missing: 5369 }, confederate: { total: 23231, killed: 4708, wounded: 12693, missing: 5830 } },
     note: 'Figures from Busey and Martin. Some estimates of Confederate losses run as high as 28,000. From the battle\'s Wikipedia article.',
   },
+  'fort-wagner-1863': {
+    strength: { union: side('about 5,000', 5000), confederate: side('about 1,800', 1800) },
+    losses: { union: { total: 'about 1,515' }, confederate: { total: '174' } },
+    note: 'The Union total was never counted exactly. ' + WIKI,
+  },
   'chickamauga-1863': {
     strength: { union: side('about 60,000', 60000), confederate: side('about 65,000', 65000) },
     losses: { union: { total: 16170, killed: 1657, wounded: 9756, missing: 4757 }, confederate: { total: 18454, killed: 2312, wounded: 14674, missing: 1468 } },

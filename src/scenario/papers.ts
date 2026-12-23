@@ -919,6 +919,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'gettysburg-confederate', caption: "Newspaper artist Alfred Waud draws the battlefield, July 1863. Photograph by Timothy O'Sullivan." },
     },
   },
+  'fort-wagner-1863': {
+    place: 'Morris Island, South Carolina',
+    wikipedia: wiki('Second_Battle_of_Fort_Wagner'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'FORT WAGNER IS TAKEN!',
+        deck: 'The Fifty-fourth Massachusetts was first on the wall.',
+        text: "The sand fort that nine thousand shells could not move was taken last night by men with bayonets. They came up a beach no wider than a street, in the dark, with the sea on one side and a swamp on the other.\n\nIn front was a regiment of Black soldiers from Massachusetts. This newspaper has printed several letters from gentlemen who doubted that such men would fight. The gentlemen are invited to go and look at the wall.",
+      },
+      confederate: {
+        headline: 'WAGNER HOLDS!',
+        deck: 'Nine thousand shells, five thousand Yankees, one fort.',
+        text: "The enemy fired at Battery Wagner from sunrise to sunset yesterday, by land and sea, and moved a large quantity of sand from one place to another. General Taliaferro's garrison sat underneath it. Then the enemy came up the beach, and the garrison came out.\n\nThe attack was made with the greatest courage, and it failed. Charleston is safe tonight. We are told that the Yankees will now try digging.",
+      },
+    },
+    history: {
+      headline: 'THE FORT HOLDS, AND NOBODY ASKS AGAIN IF THEY WILL FIGHT',
+      deck: 'Colonel Shaw and a third of the Union attackers are lost at Battery Wagner.',
+      text: "At dusk on July 18, 1863, the 54th Massachusetts led two brigades up the beach at Battery Wagner. The men got onto the wall and fought there hand to hand. Colonel Shaw was killed on top of it, and Sergeant William Carney, shot four times, brought the flag back.\n\nOther regiments held one corner of the fort for more than an hour, but no help came. General Strong and Colonel Putnam were lost. The fort was given up in September, after sixty days of shelling. What the 54th had done went round the whole North, and by the end of the war about 180,000 Black men had joined the army.",
+      losses: 'Killed, wounded and missing: Union about 1,515, Confederate 174.',
+    },
+    pictures: {
+      union: { file: 'fort-wagner-union', caption: 'The 54th Massachusetts on the wall, with Colonel Shaw beside the flag. Print by Kurz & Allison, 1890.' },
+      confederate: { file: 'fort-wagner-confederate', caption: 'A 300-pounder that the Union fired at Battery Wagner, until the end blew off. They sawed it straight and went on.' },
+    },
+  },
   'chickamauga-1863': {
     place: 'Chickamauga Creek, Georgia',
     wikipedia: wiki('Battle_of_Chickamauga'),

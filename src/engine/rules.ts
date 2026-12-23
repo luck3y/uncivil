@@ -207,7 +207,7 @@ export const ADVANCED_RULES = [
   {
     id: 'reprisal',
     name: 'One reprisal a turn',
-    help: 'A unit fires back only at the first enemy that attacks it each turn. After that it is marked with a crossed-out circle, and others can attack it without being shot at. Troops in a fort, earthworks or a sunken road still fire back at everyone.',
+    help: 'A unit fires back only at the first enemy that attacks it each turn. After that it is marked with a crossed-out circle, and others can attack it without being shot at. Ships, and troops in a fort, earthworks or a sunken road, still fire back at everyone.',
   },
   { id: 'evalbar', name: 'Eval bar', help: "A bar down the map's left edge shows who is winning and by how much, like a chess engine's. Hover over it for each side's chance." },
   {
@@ -475,7 +475,7 @@ const DUG_IN: Terrain[] = ['fort', 'works', 'lane'];
 export const dugIn = (state: GameState, u: Point): boolean => DUG_IN.includes(terrainAt(state, u.x, u.y));
 
 /** One reprisal a turn (advanced rules): it has fired back already, and whoever attacks it now gets off free. */
-export const spent = (state: GameState, u: Unit): boolean => !!u.replied && hasRule(state, 'reprisal') && !dugIn(state, u);
+export const spent = (state: GameState, u: Unit): boolean => !!u.replied && hasRule(state, 'reprisal') && !dugIn(state, u) && !isBoat(u);
 
 export function canCounter(state: GameState, _attacker: Unit, attackerPos: Point, defender: Unit): boolean {
   const ds = UNIT_STATS[defender.type];

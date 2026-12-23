@@ -357,11 +357,11 @@ export const CHICKAMAUGA: Scenario = {
 
   edge: {
     union: {
-      text: "Your win at Gettysburg lets Washington send fresh regiments west: Sirwell's brigade starts the battle beside Thomas.",
+      text: "Your win at Fort Wagner has opened the way to Charleston, and nobody there needs more regiments. They go west instead: Sirwell's brigade starts the battle beside Thomas.",
       unit: { id: 'u_sirwell', side: 'union', type: 'infantry', name: '3rd Brigade (Sirwell)', leader: 'Col. William Sirwell', x: 10, y: 4, order: { kind: 'defend', x: 8, y: 4, radius: 2 } },
     },
     confederate: {
-      text: "Your win at Gettysburg lets Lee spare more men: Jenkins's brigade, which came too late in history, is here from the start.",
+      text: "Your win at Fort Wagner has made Charleston safe, and the troops that were promised to it go to Bragg: Jenkins's brigade, which came too late in history, is here from the start.",
       unit: { id: 'c_jenkins', side: 'confederate', type: 'infantry', name: "Jenkins's Brigade", leader: 'Brig. Gen. Micah Jenkins', x: 18, y: 6, hp: 90 },
     },
   },

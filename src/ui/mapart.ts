@@ -71,6 +71,7 @@ const SAND_DARK = '#4e4e26';
 /** What changes when there is snow on the ground. */
 const SUMMER_SET = { color: '#708c35', ground: GRASS, hills: HILLS, farms: FARMS, village: VILLAGE, objective: OBJECTIVE, trench: TRENCH, shortTrench: SHORT_TRENCH };
 const SNOW_SET = { color: '#daeaf4', ground: [63, 63, 63, 63, 41, 42, 43, 44], hills: [51, 52, 53], farms: [54, 55, 56], village: [57, 58, 59], objective: 60, trench: 61, shortTrench: 62 };
+const SAND_SET = { ...SUMMER_SET, color: '#dcc183' };
 const SNOW_WOODS = [45, 46, 47, 48, 49, 50];
 /** A slanting creek, from its banks to the middle: color, and width in pixels on the slant and on the straight. */
 const RIBBON = [['#4e4e26', 10, 13], ['#8a7e42', 8, 11], ['#4f93cf', 6, 8], ['#3a74ae', 4, 5]] as const;
@@ -111,12 +112,12 @@ export function mapTexture(scene: Phaser.Scene, state: GameState): string {
 }
 
 function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameState) {
-  const { width, height, terrainNames } = state.scenario;
+  const { width, height, terrainNames, sandbar } = state.scenario;
   const sheet = scene.textures.exists(SHEET) ? (scene.textures.get(SHEET).getSourceImage() as HTMLImageElement) : null;
   const at = (x: number, y: number): Terrain | null => {
     if (x < 0 || y < 0 || x >= width || y >= height) return null;
     const t = terrainAt(state, x, y);
-    return t === 'mines' || t === 'chain' ? 'water' : t; // the torpedoes and the chain are drawn over the water
+    return t === 'mines' || t === 'chain' || (sandbar && t === 'river') ? 'water' : t; // the torpedoes and the chain are drawn over the water
   };
   const size = S * ZOOM;
   g.imageSmoothingEnabled = false;
@@ -177,10 +178,16 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
 
   // 1. Grass, or snow
   const snow = state.scenario.snow === true;
-  const set = snow ? SNOW_SET : SUMMER_SET;
+  const set = snow ? SNOW_SET : sandbar ? SAND_SET : SUMMER_SET;
   g.fillStyle = set.color;
   g.fillRect(0, 0, width * size, height * size);
-  if (sheet && !snow) {
+  if (sandbar) {
+    // ripples that the wind made
+    each((_, x, y) => {
+      for (let i = 0; i < 9; i++) px(x, y, hash(x, y, i + 50) * 13, hash(x, y, i + 60) * 15.5, 1 + hash(x, y, i + 70) * 2.5, 0.5, i % 3 ? '#c9a96c' : '#ecd7a2');
+    });
+  }
+  if (sheet && !snow && !sandbar) {
     // patches anywhere on the map, across the edges of the squares, about one for every four
     for (let y = -1; y < height; y += 2) {
       for (let x = -1; x < width; x += 2) {
@@ -194,7 +201,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
       }
     }
   }
-  each((_, x, y) => tile(pick(set.ground, x, y), x, y));
+  each((_, x, y) => (!sandbar || hash(x, y, 44) < 0.3) && tile(pick(set.ground, x, y), x, y));
 
   // 2. Wide water, with a sandy shore
   each((t, x, y) => {
@@ -216,6 +223,21 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
     for (const [color, w] of [[SAND_DARK, 4], [SAND, 3]] as const) {
       for (const [dx, dy] of SIDES) {
         if (dry(dx, dy)) px(x, y, dx > 0 ? T - w : 0, dy > 0 ? T - w : 0, dx ? w : T, dy ? w : T, color);
+      }
+    }
+  });
+
+  // Reeds in the marsh, on low mud
+  each((_, x, y) => {
+    if (!sandbar || terrainAt(state, x, y) !== 'river') return;
+    for (let i = 0; i < 5; i++) {
+      const a = hash(x, y, i + 100) * 11;
+      const b = 3 + hash(x, y, i + 110) * 10;
+      px(x, y, a - 0.5, b + 1, 5.5, 1.5, '#4e5a2c');
+      px(x, y, a, b + 0.5, 4.5, 1, '#6b7a38');
+      for (let k = 0; k < 5; k++) {
+        const tall = 2 + hash(x, y, i * 5 + k + 120) * 2.5;
+        px(x, y, a + k, b + 1 - tall, 0.5, tall, k % 2 ? '#8fa04a' : '#5f7434');
       }
     }
   });

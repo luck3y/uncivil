@@ -180,6 +180,15 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Fort Wagner
+  gillmore: { face: 'round', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
+  gcstrong: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'stern' },
+  hsputnam: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'goatee', moustache: 'thick', brow: 'stern' },
+  rgshaw: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'droop', beard: 'goatee', brow: 'calm' },
+  whcarney: { face: 'oval', hair: BLACK_HAIR, style: 'short', moustache: 'thick', brow: 'calm', skin: 'brown' },
+  lhdouglass: { face: 'oval', hair: BLACK_HAIR, style: 'wavy', moustache: 'droop', hat: 'kepi', brow: 'stern', skin: 'brown' },
+  gaillard: { face: 'gaunt', hair: GREY, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
+  jhagood: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'droop', brow: 'stern' },
   // Glorieta Pass
   slough: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
   tappan: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
@@ -682,6 +691,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'port-hudson-1863': ['fort', 'charge', 'gun'],
   'brandy-station-1863': ['cavalry', 'horsemen', 'charge'],
   'gettysburg-1863': ['cavalry', 'gun', 'charge'],
+  'fort-wagner-1863': ['fort', 'charge', 'flag'],
   'chickamauga-1863': ['train', 'skirmish', 'infantry'],
   'chattanooga-1863': ['general', 'train', 'charge'],
   'olustee-1864': ['skirmish', 'train', 'infantry'],

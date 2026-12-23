@@ -127,6 +127,33 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  gillmore: {
+    note: 'An engineer who knocked down the stone walls of Fort Pulaski from a mile away, and showed that forts of brick and stone were finished. Then he met one made of sand. After the war he wrote books about cement.',
+  },
+  gcstrong: {
+    note: "He let the 54th Massachusetts lead because Shaw had asked him to. He was hit in the thigh while he was rallying his men, and died twelve days later, at 30. He was made a major general after his death, dated from the day of the battle.",
+  },
+  hsputnam: {
+    note: 'He finished West Point near the top of his class. When the war began he was carrying a secret message through the South, and was arrested in Alabama on the way back. He took his brigade into the corner of Fort Wagner and was killed there. He was 27.',
+  },
+  rgshaw: {
+    quote: 'I will.',
+    note: "The son of rich Boston abolitionists. He first said no to the command of the 54th Massachusetts, and soon changed his mind. With his men he refused to be paid until they were paid the same as white soldiers. He was killed on the wall of Fort Wagner at 25, and buried with them. When the army offered to look for his body, his father asked for it to be left where it was.",
+  },
+  whcarney: {
+    quote: 'Boys, I only did my duty; the old flag never touched the ground!',
+    note: 'He was born a slave in Norfolk, Virginia, and had wanted to be a minister. At Fort Wagner he took the flag when the man who carried it was shot, planted it on the wall and brought it back with four wounds. He was a mailman in New Bedford for over thirty years, and got the Medal of Honor in 1900.',
+  },
+  lhdouglass: {
+    quote: 'Remember if I die I die in a good cause.',
+    note: "The oldest son of Frederick Douglass, and a printer on his father's newspaper. His brother Charles joined the 54th too. Two days after Fort Wagner he wrote to Amelia Loguen that not a man had flinched, and in 1869 he married her.",
+  },
+  gaillard: {
+    note: 'A West Point man who led the battalion of his own city. He lost a hand on Morris Island a month after the battle, and came home to be mayor of Charleston from 1865 to 1868.',
+  },
+  jhagood: {
+    note: "He took over the fort on the morning after the battle. He sent back the bodies of other Union officers, but had Shaw's robbed and thrown into a trench with his Black soldiers, as an insult. Shaw's family thought it an honor. Hagood was governor of South Carolina from 1880 to 1882.",
+  },
   slough: {
     note: 'A lawyer who had been thrown out of the Ohio legislature for hitting another member. His Colorado regiment disliked him so much that he expected to be shot by it, and he resigned soon after the battle. He became chief justice of New Mexico, and was shot by a member of its legislature.',
   },

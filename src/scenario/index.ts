@@ -18,6 +18,7 @@ import { COLD_HARBOR } from './coldharbor';
 import { FIVE_FORKS } from './fiveforks';
 import { FORT_DONELSON } from './fortdonelson';
 import { FORT_HENRY } from './forthenry';
+import { FORT_WAGNER } from './fortwagner';
 import { FRANKLIN } from './franklin';
 import { FREDERICKSBURG } from './fredericksburg';
 import { GAINES_MILL } from './gainesmill';
@@ -55,7 +56,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, KENNESAW, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, KENNESAW, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -249,6 +250,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "In the East, Lee is loose in Pennsylvania. His army is strung out for miles, living off Northern farms, and the whole North is frightened. Three days before the battle, Lincoln gives the army to George Meade, who is woken in his tent and thinks he is being arrested. Nobody plans to fight at Gettysburg.",
     confederate:
       "In the East, Stonewall Jackson is dead, but the army has never felt stronger. Lee has led it across the Potomac into Pennsylvania, to feed it on Northern corn and to win the battle that ends the war. His cavalry is missing, though, and he does not know how close the enemy is. Somebody has heard there are shoes in Gettysburg.",
+  },
+  [FORT_WAGNER.id]: {
+    union:
+      "While the armies march home from Gettysburg, another one is sitting on a sandbank in South Carolina. Charleston, where the war began, can be taken if its forts can, and the first of them is Wagner, at the end of a beach. It was attacked a week ago, and that went badly. Colonel Robert Shaw has asked General Strong for a place in the next attack. His regiment is the 54th Massachusetts, and it has been used mostly to unload ships. He has been given the front.",
+    confederate:
+      "While Lee's army marches home from Gettysburg, Charleston is getting ready for visitors. The Yankees have landed on Morris Island and want Fort Sumter back. Between them and it stands Battery Wagner, which is a heap of sand with guns on it. It turns out that a heap of sand is an excellent thing to be inside. General Taliaferro commands it. All day the ironclads have been coming closer, and the infantry is forming on the beach.",
   },
   [CHICKAMAUGA.id]: {
     union:

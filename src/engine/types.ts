@@ -230,6 +230,8 @@ export interface Scenario {
   fortSumter?: Point;
   /** The wide water is the sea: sandy beaches and surf, wharves and trestles over the water, and brick forts. */
   coast?: boolean;
+  /** A sandbar: the ground is sand with a little grass on it, and what the legend calls a river is a wide salt marsh with reeds. */
+  sandbar?: boolean;
   /** Banks of the wide water that are cliffs and not beaches: the land tiles from (x0, y0) to (x1, y1). Only for looks. */
   cliffs?: { kind: 'rock' | 'clay' | 'boulders' | 'snow'; area: [x0: number, y0: number, x1: number, y1: number] }[];
   /** Things to look at that change nothing in the battle. */
@@ -286,8 +288,8 @@ export interface Scenario {
   exit?: { side: Side; x: number; /** the only rows it covers, first and last, if not the whole edge */ rows?: [from: number, to: number]; /** what the way is called */ by?: string; need: number; civilians?: boolean; what: string; /** what to call it, if not that they "got away" */ did?: string };
   /** The way the wide water comes from. Each step a ship takes toward it costs one move more. */
   upstream?: 'west' | 'east';
-  /** The battle starts before dawn: through turn `until`, fire from more than one tile away does `cut` (0-1) less damage. */
-  dark?: { until: number; cut: number };
+  /** The battle starts before dawn (or at dusk): through turn `until`, fire from more than one tile away does `cut` (0-1) less damage. */
+  dark?: { until: number; cut: number; /** it is evening, and gets darker instead of lighter */ dusk?: boolean };
   /**
    * A cloudburst from turn `from` on. The powder is wet: fire from more than one tile away, and all fire back at an
    * attacker, does `cut` (0-1) less damage. Whoever goes in with the bayonet has the best of it.

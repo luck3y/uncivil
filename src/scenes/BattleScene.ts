@@ -65,6 +65,7 @@ import { campaignEdge, careersIn, getCampaign, nextBattle, recordBattle, veteran
 import { VETERAN_BONUS, veteranStars } from '../engine/veterans';
 import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
+import { reprisalVersion } from '../scenario/reprisal';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { noteBattle } from '../ui/bugReport';
 import { menLost, noLosses } from '../engine/casualties';
@@ -361,6 +362,7 @@ export class BattleScene extends Phaser.Scene {
     // the campaign rules only count in a campaign
     const rules = campaign ? this.advanced : this.advanced.filter((r) => !CAMPAIGN_RULES.includes(r));
     if (rules.length && !scenario.tutorial) scenario = { ...scenario, advanced: rules };
+    if (rules.includes('reprisal') && !scenario.tutorial && !this.annihilation) scenario = reprisalVersion(scenario);
     if (campaign && !scenario.tutorial) scenario = wornScenario(campaign, scenario);
     const veterans = campaign && !scenario.tutorial ? veteransIn(campaign, scenario) : {};
     if (Object.keys(veterans).length) scenario = { ...scenario, veterans };
@@ -2452,9 +2454,9 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private refreshPanel() {
-    // the night over the map, under the units, thins out toward dawn
+    // the night over the map, under the units, thins out toward dawn, or thickens at dusk
     const dark = this.state.scenario.dark;
-    if (dark) this.night?.setAlpha(this.state.turn > dark.until ? 0 : 0.28 + 0.27 * (1 - (this.state.turn - 1) / dark.until));
+    if (dark) this.night?.setAlpha(this.state.turn > dark.until ? 0 : 0.28 + 0.27 * (dark.dusk ? (this.state.turn - 1) / dark.until : 1 - (this.state.turn - 1) / dark.until));
     const storm = isStorm(this.state);
     if (this.state.scenario.storm) {
       this.night?.setAlpha(storm ? 0.32 : 0);

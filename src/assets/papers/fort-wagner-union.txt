@@ -1,0 +1,11 @@
+Fort Wagner: picture for a Union victory
+========================================
+
+Shows:  The 54th Massachusetts storming the wall of Fort Wagner.
+Battle: Fort Wagner, July 18, 1863
+Used:   in the newspaper after the battle, when the Union side wins
+By:     Kurz & Allison, Chicago, 1890 (Library of Congress)
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Storming_Fort_Wagner_LCCN2012647346.jpg
+
+A historical picture, not pixel art. Cropped, resized and turned gray for the game.

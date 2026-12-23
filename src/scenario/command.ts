@@ -703,6 +703,19 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 7, y: 7 }, from: 'ewell_up' }),
   ],
 
+  'fort-wagner-1863': [
+    army('Department of the South', 'Gillmore', '', [
+      make(2)('Troops on Morris Island', 'Seymour', 'u_siege1 u_siege2', [
+        make(1)('1st Brigade', 'George C. Strong', 'u_54right u_54left u_6ct u_48ny u_3nh u_9me u_76pa u_24ma'),
+        make(1)('2nd Brigade', 'Haldimand S. Putnam', 'u_7nh u_62oh u_67oh u_100ny'),
+      ]),
+      div('South Atlantic Blockading Squadron', 'John A. Dahlgren', 'u_ironsides u_montauk'),
+    ], { at: { x: 21, y: 9 } }),
+    army('Battery Wagner', 'Taliaferro', '', [
+      div('The garrison', 'Taliaferro', 'c_51nc c_51left c_charleston c_chreserve c_31nc c_1sc c_southface c_seaface c_creekguns'),
+      div('Reinforcements from Charleston', 'Johnson Hagood', 'c_32ga'),
+    ], { at: { x: 5, y: 7 } }),
+  ],
   'chickamauga-1863': [
     army('Army of the Cumberland', 'Rosecrans', '', [
       corps('XIV Corps', 'Thomas', 'u_church', [

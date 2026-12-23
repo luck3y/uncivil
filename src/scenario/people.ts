@@ -107,6 +107,15 @@ const LIVES: Record<string, [page: string, years: string]> = {
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
   // Fort Sumter
+  // Fort Wagner
+  gillmore: ['Quincy_Adams_Gillmore', '1825–1888'],
+  gcstrong: ['George_Crockett_Strong', '1832–1863'],
+  hsputnam: ['Haldimand_S._Putnam', '1835–1863'],
+  rgshaw: ['Robert_Gould_Shaw', '1837–1863'],
+  whcarney: ['William_Harvey_Carney', '1840–1908'],
+  lhdouglass: ['Lewis_Henry_Douglass', '1840–1908'],
+  gaillard: ['Peter_Charles_Gaillard', '1812–1889'],
+  jhagood: ['Johnson_Hagood_(governor)', '1829–1898'],
   // Glorieta Pass; Raguet, Shropshire and Valle have no articles of their own
   slough: ['John_P._Slough', '1829–1867'],
   tappan: ['Samuel_F._Tappan', '1831–1913'],

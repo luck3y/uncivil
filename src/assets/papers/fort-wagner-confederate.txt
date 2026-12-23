@@ -1,0 +1,11 @@
+Fort Wagner: picture for a Confederate victory
+==============================================
+
+Shows:  The burst 300-pounder Parrott gun in Battery Strong, Morris Island, 1863.
+Battle: Fort Wagner, July 18, 1863
+Used:   in the newspaper after the battle, when the Confederate side wins
+By:     The Photographic History of the Civil War, volume 5, page 117, 1911
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:The_Photographic_History_of_The_Civil_War_Volume_05_Page_117.jpg
+
+A historical picture, not pixel art. Cropped, resized and turned gray for the game.
