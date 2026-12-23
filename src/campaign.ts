@@ -186,6 +186,14 @@ export function startCampaign(plan: string, side: Side | null, annihilation: boo
   save();
 }
 
+/** Turn a rule on or off for the campaign being played, from its next battle on. */
+export function setCampaignRule(rule: AdvancedRule, on: boolean) {
+  const c = getCampaign();
+  if (!c) return;
+  c.advanced = ruleList(on ? [...c.advanced, rule] : c.advanced.filter((r) => r !== rule));
+  save();
+}
+
 /** Forget the campaign being played. */
 export function endCampaign() {
   delete all[current];

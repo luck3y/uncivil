@@ -82,7 +82,7 @@ than usual (`HANDICAP`). With these, each side wins between about 30% and 70% of
 Optional, and off by default except where noted. In the Options window, click **Choose** beside **Advanced rules** to
 tick the ones you want before you start a battle or a campaign. A battle keeps the rules it
 started with, so the list is locked during one. A campaign keeps the rules it was begun with
-until you start over, so the list is locked on the Campaign screen while one is under way, all but **Show all campaign battles**, which only changes what the map shows.
+until you start over, so the list is locked on the Campaign screen while one is under way, all but **Show all campaign battles**, which only changes what the map shows, and **One reprisal a turn**, which can be changed between battles and counts from the next one.
 The list also holds **Annihilation** (see Annihilation above).
 
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away. You can't slip through a gap in the enemy line.

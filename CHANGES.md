@@ -4,6 +4,7 @@ The major changes to how the game plays, the latest first. The main menu shows t
 
 ## December 23, 2026
 
+- One reprisal a turn can be turned on or off during a campaign, between battles
 - New battles: New Market, Monocacy, First Winchester, Appomattox Court House, Jonesborough, Resaca, Petersburg, Third Winchester, Westport, Prairie Grove and Second Fort Fisher, which makes sixty
 - Stands firm: under One reprisal a turn, a few famous commanders still fire back at every attacker
 - Campaigns by army, ten for the Union and eleven for the Confederacy, each with its own map and progress, and a timeline of the war

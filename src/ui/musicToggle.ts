@@ -229,8 +229,8 @@ function ruleSections(fixed?: FixedRules): { rows: RuleRow[]; campaign: RuleRow[
     name: rule.name,
     help: rule.help,
     on: () => (fixed && !LOOSE_RULES.includes(rule.id) ? fixed.rules() : getAdvanced()).includes(rule.id),
-    loose: LOOSE_RULES.includes(rule.id),
-    set: (v: boolean) => setRule(rule.id, v),
+    loose: LOOSE_RULES.includes(rule.id) || !!fixed?.open?.rules.includes(rule.id),
+    set: (v: boolean) => (fixed?.open?.rules.includes(rule.id) ? fixed.open.set(rule.id, v) : setRule(rule.id, v)),
   });
   return {
     rows: [
@@ -292,6 +292,8 @@ export interface FixedRules {
   annihilation: () => boolean;
   /** Why they are locked, shown under the list. */
   why: string;
+  /** Rules that can be changed all the same, and what changes them. */
+  open?: { rules: readonly AdvancedRule[]; set: (rule: AdvancedRule, on: boolean) => void };
 }
 
 /** In a battle: the rules it started with, and a way to redraw it after the look of things changed. */
