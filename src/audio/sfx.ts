@@ -92,37 +92,29 @@ export class SfxSynth {
   // ---- movement -----------------------------------------------------------
 
   /**
-   * One unit moving over `tiles` tiles for `dur` seconds: a soft tap a tile for
-   * anybody on foot, a gallop, or a gun carriage behind its team. `splashes` are offsets (s) when it enters a ford.
+   * One unit moving over `tiles` tiles for `dur` seconds: a gallop for cavalry, an
+   * engine for boats, and a soft tap a tile for everybody else. `splashes` are offsets (s) when it enters a ford.
    */
   move(at: number, type: UnitType, dur: number, tiles: number, splashes: number[] = []) {
     for (const s of splashes) this.splash(at + s);
-    const foot = type === 'infantry' || type === 'sharpshooter' || type === 'engineer' || type === 'signal' || type === 'civilian';
     const boat = type === 'ironclad' || type === 'gunboat';
-    if (foot) {
+    if (type !== 'cavalry' && !boat) {
       this.clips?.hush(at);
       for (let i = 0; i < tiles; i++) this.tap(at + (i * dur) / tiles);
       return;
     }
-    const [name, vol] = type === 'cavalry' ? ['gallop', 0.95] as const : boat ? ['steamer', 0.22] as const : ['wheels', 0.32] as const;
-    if (this.clips?.move(name, at, vol, this.out, dur)) return;
+    if (boat ? this.clips?.move('steamer', at, 0.22, this.out, dur) : this.clips?.move('gallop', at, 0.95, this.out, dur)) return;
     if (type === 'cavalry') {
       this.gallop(at, Math.max(dur, 0.4), 0.45);
-    } else if (type === 'ironclad' || type === 'gunboat') {
+    } else {
       // the beat of the engine and the churn of the paddlewheel
       const d = Math.max(dur, 0.5);
       this.noise(at, d + 0.3, 0.35, { type: 'lowpass', freq: 260, endFreq: 160, attack: 0.1 });
       for (let t = 0; t < d; t += 0.22) this.noise(at + t, 0.12, 0.2, { type: 'bandpass', freq: 520, q: 2 });
-    } else {
-      const d = Math.max(dur, 0.45);
-      this.gallop(at, d, 0.2);
-      // iron tyres over rough ground, with the odd jolt
-      this.noise(at, d + 0.2, 0.5, { type: 'lowpass', freq: 190, endFreq: 110, attack: 0.06 });
-      for (let t = 0.05; t < d; t += rand(0.09, 0.16)) this.noise(at + t, 0.04, 0.16, { type: 'bandpass', freq: rand(700, 1300), q: 5 });
     }
   }
 
-  /** One soft footstep. */
+  /** One soft tap: a unit steps onto a tile. */
   private tap(at: number) {
     const src = this.ctx.createBufferSource();
     src.buffer = this.noiseBuf;

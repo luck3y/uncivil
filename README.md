@@ -741,7 +741,7 @@ in the Options window, or the **S** key, separately from the music. The setting 
 
 | Action | Sound |
 | --- | --- |
-| Moving | On foot: a soft tap for each tile. Cavalry: a gallop. Artillery: hooves and rumbling wheels. Fords add a splash |
+| Moving | On foot, artillery and wagons: a soft tap for each tile. Cavalry: a gallop. Boats: a steam engine. Fords add a splash |
 | Attacking | Infantry: a musket volley. Cavalry: hooves, pistols and sabers. Artillery: cannon, shell whistle and explosion |
 | Return fire | The defender's own weapons. Stronger units fire bigger volleys |
 | Unit destroyed | A falling drum ruffle |
