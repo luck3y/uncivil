@@ -68,8 +68,8 @@ export interface PhoneHost {
   options(right: number, top: number): void;
   save(): void;
   leave(): void;
-  /** While a replay is shown: what End Turn says and does instead, and its speed. */
-  replay(): { button: string; speed: string; faster(): void } | null;
+  /** While a replay is shown: what End Turn says and does instead, its speed, and whether it has the dialog. */
+  replay(): { button: string; speed: string; faster(): void; dialog: string; talk(): void } | null;
 }
 
 /** A piece of the side panel, enlarged, that slides in from the bottom of the screen. */
@@ -270,7 +270,7 @@ export class PhoneView {
     const items: [string, Picture, () => void][] = [
       ['Objectives', 'flag', () => (this.showGoals = true)],
       ['Options', 'gear', () => host.options(GAME_W / 2 + 214, 24)],
-      replay ? [replay.speed, 'spyglass', () => replay.faster()] : ['Save', 'satchel', () => host.save()],
+      ...(replay ? ([[replay.speed, 'spyglass', () => replay.faster()], [replay.dialog, 'quill', () => replay.talk()]] as [string, Picture, () => void][]) : ([['Save', 'satchel', () => host.save()]] as [string, Picture, () => void][])),
       [replay ? 'Leave the replay' : 'Main menu', 'back', () => host.leave()],
       [replay ? 'Back to the replay' : 'Back to the battle', 'cannon', () => {}],
     ];

@@ -202,6 +202,8 @@ export class BattleScene extends Phaser.Scene {
   /** What to call when the replay is to go on. */
   private goOn: (() => void) | null = null;
   private speed = 1;
+  /** Whether a replay has the dialog too. Off until the player turns it on, and then for the next one as well. */
+  private replayTalk = false;
   private annihilation = false;
   private advanced: AdvancedRule[] = [];
   private state!: GameState;
@@ -1063,6 +1065,11 @@ export class BattleScene extends Phaser.Scene {
     this.showReplayButtons();
   }
 
+  /** The Dialog button of a replay: with it off, a conversation going on is dropped (update). */
+  private toggleTalk() {
+    this.replayTalk = !this.replayTalk;
+  }
+
   private leaveReplay() {
     this.scene.start(this.from.scene, this.from.data);
   }
@@ -1077,13 +1084,14 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** The end of a replay: how it came out, and what next. */
-  private replayOver() {
+  private async replayOver() {
     if (this.mode === 'over' || !this.player) return;
     this.mode = 'over';
     this.pace(false);
     this.refreshPanel();
     const { replay } = this.player;
     const res = replay.result;
+    if (res) await this.playStory(this.state.scenario.outro[res.winner]);
     const layer = this.add.container(0, 0).setDepth(200);
     layer.add(this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive());
     const w = 640;
@@ -1559,7 +1567,7 @@ export class BattleScene extends Phaser.Scene {
       },
       dismiss: () => this.pointAt(null),
       options: (right, top) => this.showOptions(right, top),
-      replay: () => (this.player ? { button: this.paused ? 'Play' : 'Pause', speed: `Speed: ${this.speed}x`, faster: () => this.faster() } : null),
+      replay: () => (this.player ? { button: this.paused ? 'Play' : 'Pause', speed: `Speed: ${this.speed}x`, faster: () => this.faster(), dialog: `Dialog: ${this.replayTalk ? 'on' : 'off'}`, talk: () => this.toggleTalk() } : null),
       save: () => this.saveBattle(),
       leave: () => this.askToLeave(),
     });
@@ -2533,7 +2541,8 @@ export class BattleScene extends Phaser.Scene {
     this.keysHint = hint;
     this.backBtn = makeButton(this, right - 110, 3, 110, 38, 'Back', () => this.cancel(), { fontSize: 18 });
     this.refreshBack();
-    if (!this.player) addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => 'Save', () => this.saveBattle());
+    if (this.player) addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => `Dialog ${this.replayTalk ? 'on' : 'off'}`, () => this.toggleTalk());
+    else addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => 'Save', () => this.saveBattle());
   }
 
   /** Take the battle to the main menu's Profile panel, where it goes into the save file. */
@@ -3088,7 +3097,7 @@ export class BattleScene extends Phaser.Scene {
    */
   private async playStory(lines: DialogLine[], always = false) {
     const crabby = lines.length > 0 && lines.every((l) => l.speaker === CRAB_SPEAKER || l.crab);
-    if ((this.skippingStory() && !always && !crabby) || this.testing || this.player) return;
+    if ((this.skippingStory() && !always && !crabby) || this.testing || (this.player && !this.replayTalk)) return;
     // a crab on its way or on the field: only the crabs talk, and the rest waits until they are dead
     if (this.crabsCalled || crabAlive(this.state)) {
       this.holdStory(lines);
@@ -3124,7 +3133,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** A tutorial needs its dialog, so it ignores the option. */
   private skippingStory(): boolean {
-    return getSkipDialog() && !this.state.scenario.tutorial;
+    return getSkipDialog() && !this.state.scenario.tutorial && !this.player; // a replay has a button of its own for it
   }
 
   private playDialog(lines: DialogLine[]): Promise<void> {
@@ -3219,8 +3228,8 @@ export class BattleScene extends Phaser.Scene {
     const hidden = (at: number) => spots.filter((p) => tileY(p.y) < at + h + bar && tileY(p.y) + TILE > at - PLATE).length;
     const y = hidden(top) < hidden(bottom) ? top : bottom;
 
-    // Notes come thick and fast: leave the side panel free, so Menu always works.
-    const blocker = this.add.rectangle(0, 0, this.note ? PANEL_X - 8 : GAME_W, GAME_H, 0x000000, 0.15).setOrigin(0).setInteractive({ useHandCursor: true });
+    // Notes come thick and fast, and a replay has its buttons there: leave the side panel free, so they always work.
+    const blocker = this.add.rectangle(0, 0, this.note || this.player ? PANEL_X - 8 : GAME_W, GAME_H, 0x000000, 0.15).setOrigin(0).setInteractive({ useHandCursor: true });
     blocker.on('pointerdown', () => {
       if (!this.optionsOpen()) this.hurryDialog(); // otherwise the click just closes the options
     });
@@ -3257,7 +3266,7 @@ export class BattleScene extends Phaser.Scene {
     this.dialogLayer.add(body);
     const aside = line.aside ? this.add.text(body.x, body.y + body.height + 1, line.aside, { ...lettering(14), color: '#6b5d42' }) : null;
     if (aside) this.dialogLayer.add(aside);
-    this.dialogLayer.add(this.add.text(x + w - 44, y + h - 20, inWords('click or Space'), { ...lettering(14), color: '#6b5d42' }).setOrigin(1, 1));
+    this.dialogLayer.add(this.add.text(x + w - 44, y + h - 20, this.player ? inWords('click to go on') : inWords('click or Space'), { ...lettering(14), color: '#6b5d42' }).setOrigin(1, 1));
     const arrow = this.add.graphics().fillStyle(0x2b2419, 1);
     for (let i = 0; i < 4; i++) arrow.fillRect(x + w - 38 + i * 2, y + h - 34 + i * 3, 16 - i * 4, 3);
     this.dialogLayer.add(arrow);
@@ -3380,25 +3389,27 @@ export class BattleScene extends Phaser.Scene {
     // the unit style changed in the options: redraw the units once nothing is moving or being said
     if (this.styleShown !== getUnitStyle() && this.mode === 'idle' && !this.dialogResolve) this.rebuildUnits();
     if (!this.dialogResolve || !this.lineTimer) return;
-    const skipping = (this.telling && this.skippingStory()) || (this.note !== null && getSkipNotes());
+    const skipping = (this.telling && this.skippingStory()) || (this.note !== null && getSkipNotes()) || (!!this.player && !this.replayTalk);
     if (skipping && !this.optionsOpen()) {
       // switched on mid-conversation, or while a note is up: drop the rest of it
       this.dialogQueue = [];
       return this.advanceDialog();
     }
+    const pace = this.player ? this.speed : 1;
     if (this.typing) {
-      this.typing.shown += (delta * LETTERS_PER_SECOND) / 1000;
+      this.typing.shown += (delta * pace * LETTERS_PER_SECOND) / 1000;
       if (this.typing.shown >= this.typing.full.length) this.finishTyping();
       else this.typing.text.setText(this.typing.full.slice(0, Math.floor(this.typing.shown)));
     }
-    if (this.autoAdvancing() && !this.optionsOpen()) this.lineMs += delta;
-    if (this.autoAdvancing() && !this.optionsOpen() && this.lineMs >= this.lineLasts() && !this.typing && !isSaying()) return this.advanceDialog();
+    const going = this.autoAdvancing() && !this.optionsOpen() && !(this.player && this.paused);
+    if (going) this.lineMs += delta * pace;
+    if (going && this.lineMs >= this.lineLasts() && !this.typing && !isSaying()) return this.advanceDialog();
     this.drawLineTimer();
   }
 
-  /** Notes always move on by themselves, so a watched battle keeps going. */
+  /** Notes always move on by themselves, so a watched battle keeps going, and so does what is said in a replay. */
   private autoAdvancing(): boolean {
-    return getAutoDialog() || this.note !== null;
+    return getAutoDialog() || this.note !== null || !!this.player;
   }
 
   private drawLineTimer() {
