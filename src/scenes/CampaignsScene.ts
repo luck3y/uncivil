@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { battlesOf, campaignOf, campaignRule, chooseCampaign, getCampaign, lockedBy, LOSS_POINTS, nextBattle, nextPlan, openBattles, openIn, planSide, standing, startCampaign, theaterOf, victories, WIN_POINTS } from '../campaign';
+import { campaignOf, campaignRule, chooseCampaign, getCampaign, lockedBy, LOSS_POINTS, nextBattle, nextPlan, openBattles, openIn, planSide, standing, startCampaign, theaterOf, victories, WIN_POINTS } from '../campaign';
 import type { Side } from '../engine/types';
 import { battlesIn, planOf, plansFor, spanOf, WAR, type Plan } from '../scenario/campaigns';
 import { drawBackdrop, drawHeading } from '../ui/menu';
@@ -30,8 +30,7 @@ function stateOf(plan: Plan, side: Side): string {
   if (after) return `After ${planOf(after).army} ${planOf(after).numeral}`.trim();
   const c = campaignOf(plan.id);
   if (!c) return plan.id === nextPlan(side) ? 'Next in the story' : 'Not begun';
-  const mine = battlesOf(c);
-  if (nextBattle(c)) return `${mine.filter((b) => c.results[b.id]).length} of ${mine.length} fought`;
+  if (nextBattle(c)) return 'Under way';
   const { winner } = standing(c);
   return !c.side ? 'Finished' : !winner ? 'Finished, a draw' : winner === c.side ? '★ Finished, won' : '✕ Finished, lost';
 }
@@ -159,7 +158,11 @@ export class CampaignsScene extends Phaser.Scene {
       sfx.play((s, t) => s.beep(t));
       pick();
     });
-    const name = this.text(x + 10, y + h * 0.31, `${plan.name} (${battlesIn(plan.id).length})`, size, locked ? GREY : INK, 'bold').setOrigin(0, 0.5);
+    // one that has been begun counts the battles fought: 1/7
+    const battles = battlesIn(plan.id);
+    const c = campaignOf(plan.id);
+    const count = c ? `${battles.filter((b) => c.results[b.id]).length}/${battles.length}` : battles.length;
+    const name = this.text(x + 10, y + h * 0.31, `${plan.name} (${count})`, size, locked ? GREY : INK, 'bold').setOrigin(0, 0.5);
     name.setScale(Math.min(1, (w - 20) / name.width));
     const says = this.text(x + 10, y + h * 0.72, `${spanOf(plan.id)}  ·  ${stateOf(plan, this.side)}`, size * 0.8, GREY).setOrigin(0, 0.5);
     says.setScale(Math.min(1, (w - 20) / says.width));
