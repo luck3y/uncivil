@@ -16,6 +16,8 @@ const WALKS = import.meta.glob('../assets/scenes/*-{march,ride,colors,team}.png'
 /** The pictures are shown this many times as large. */
 const K = 3;
 const LAND_Y = 184;
+/** How far outside the picture the largest of them is out of sight. */
+const EDGE = 42;
 const DARK = 0x14110d;
 /** Chimneys and campfires, for the smoke, by place. */
 const CHIMNEYS: Partial<Record<Place, [number, number][]>> = { camp: [[176, 140], [300, 134]], winter: [[41, 110], [97, 98], [267, 107]], richmond: [[120, 114], [277, 97], [297, 94]] };
@@ -47,6 +49,54 @@ interface Walker {
   frames: number;
   faces: 1 | -1;
   boat: boolean;
+  /** How many times larger than its picture, next to a man on foot. */
+  size: number;
+}
+
+/**
+ * On the map everything fits one tile, so a wagon with its horses is no larger than a man. Here they go by together,
+ * and these are enlarged to be in proportion.
+ */
+const SIZE: Partial<Record<string, number>> = { ride: 1.5, wagon: 2.5, ambulance: 2.5, ordnance: 2.5 };
+/** The large ones are drawn at three times their size first. */
+const FINE = 3;
+
+/** A sheet of figures at three times its size, with the corners of the pixels filled in (Scale3x), so that they stay as fine as the rest. */
+function fine(scene: Phaser.Scene, key: string, frameW: number): string {
+  const name = `${key}-fine`;
+  if (scene.textures.exists(name)) return name;
+  const source = scene.textures.get(key).getSourceImage() as HTMLImageElement;
+  const { width: w, height: h } = source;
+  const small = document.createElement('canvas');
+  small.width = w;
+  small.height = h;
+  const from = small.getContext('2d')!;
+  from.drawImage(source, 0, 0);
+  const px = new Uint32Array(from.getImageData(0, 0, w, h).data.buffer);
+  const out = new Uint32Array(w * h * FINE * FINE);
+  const at = (x: number, y: number) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : px[y * w + x]);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const [a, b, c, d, e, f, g, i, j] = [at(x - 1, y - 1), at(x, y - 1), at(x + 1, y - 1), at(x - 1, y), at(x, y), at(x + 1, y), at(x - 1, y + 1), at(x, y + 1), at(x + 1, y + 1)];
+      const cell = [e, e, e, e, e, e, e, e, e];
+      if (b !== i && d !== f) {
+        if (d === b) cell[0] = d;
+        if ((d === b && e !== c) || (b === f && e !== a)) cell[1] = b;
+        if (b === f) cell[2] = f;
+        if ((d === b && e !== g) || (d === i && e !== a)) cell[3] = d;
+        if ((b === f && e !== j) || (i === f && e !== c)) cell[5] = f;
+        if (d === i) cell[6] = d;
+        if ((d === i && e !== j) || (i === f && e !== g)) cell[7] = i;
+        if (i === f) cell[8] = f;
+      }
+      cell.forEach((v, n) => (out[(y * FINE + Math.floor(n / FINE)) * w * FINE + x * FINE + (n % FINE)] = v));
+    }
+  const texture = scene.textures.createCanvas(name, w * FINE, h * FINE)!;
+  texture.context.putImageData(new ImageData(new Uint8ClampedArray(out.buffer), w * FINE, h * FINE), 0, 0);
+  texture.refresh();
+  for (let n = 0; n < Math.floor(w / frameW); n++) texture.add(n, 0, n * frameW * FINE, 0, frameW * FINE, h * FINE);
+  texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+  return name;
 }
 
 function makeWalker(scene: Phaser.Scene, who: Exclude<Extra, null>, i: number): Walker | null {
@@ -55,9 +105,13 @@ function makeWalker(scene: Phaser.Scene, who: Exclude<Extra, null>, i: number): 
   const walks = ['march', 'ride', 'colors'].includes(kind);
   // wagons have a horse in front here, unlike on the map
   const own = kind === 'wagon' ? `${side}-team` : who;
+  const size = SIZE[kind] ?? 1;
+  /** The figure, with its feet on the line. */
+  const figure = (key: string, frame: number) =>
+    (size === 1 ? scene.add.image(0, 0, key, frame) : scene.add.image(0, 0, fine(scene, key, 32), frame)).setOrigin(0.5, size === 1 ? 1 : 1 - (2 * (size - 1)) / size / 32).setScale(size === 1 ? K : (K * size) / FINE);
   if ((walks || own !== who) && scene.textures.exists(own)) {
     scene.textures.get(own).setFilter(Phaser.Textures.FilterMode.NEAREST);
-    return { image: scene.add.image(0, 0, own, 0).setOrigin(0.5, 1).setScale(K), frames: scene.textures.get(own).frameTotal - 1, faces: 1, boat: false };
+    return { image: figure(own, 0), frames: scene.textures.get(own).frameTotal - 1, faces: 1, boat: false, size };
   }
   // no walk of their own: they stand in a pose, and hop along
   const type = walks ? (kind === 'ride' ? 'cavalry' : 'infantry') : kind;
@@ -70,7 +124,8 @@ function makeWalker(scene: Phaser.Scene, who: Exclude<Extra, null>, i: number): 
   const boat = type === 'ironclad' || type === 'gunboat';
   // wagons and ambulances keep to the first pose, which is the plain one
   const pose = type === 'ambulance' ? 0 : i % count;
-  return { image: scene.add.image(0, 0, key, `p${pose}`).setOrigin(0.5, 1).setScale(K), frames: 0, faces: side === 'union' ? -1 : 1, boat };
+  const image = size === 1 ? scene.add.image(0, 0, key, `p${pose}`).setOrigin(0.5, 1).setScale(K) : figure(key, pose);
+  return { image, frames: 0, faces: side === 'union' ? -1 : 1, boat, size };
 }
 
 /** Play the opening of a campaign. Resolves when the player has seen it, or skipped it. */
@@ -238,8 +293,6 @@ function makeStage(scene: Phaser.Scene, shot: Shot, x: number, y: number): { sta
 function addColumn(scene: Phaser.Scene, stage: Phaser.GameObjects.Container, c: Column, x: number, y: number, parts: ((t: number, dt: number) => void)[], stacks: (() => [number, number])[]) {
   const gap = c.gap ?? 20;
   const speed = c.speed ?? 22;
-  // the column comes round again when all of it has gone by
-  const round = Math.max(SCENE_W + 60, c.who.length * gap);
   // a second line behind the first is not in step with it
   const lag = c.y && c.way ? 47 : 0;
   const shadow = scene.add.graphics();
@@ -251,18 +304,24 @@ function addColumn(scene: Phaser.Scene, stage: Phaser.GameObjects.Container, c: 
     if (w.boat) stacks.push(() => [(w.image.x - x) / K, (w.image.y - y) / K - 27]);
     return [{ ...w, i }];
   });
+  // where each is in the column: one after another, with the large ones given the room they take
+  const sizes = c.who.map((_, i) => walkers.find((w) => w.i === i)?.size ?? 1);
+  const back = [0];
+  for (let i = 1; i <= sizes.length; i++) back.push(back[i - 1] + Math.max(gap, 20 + 20 * (sizes[i - 1] + (sizes[i] ?? sizes[0]) - 2)));
+  // the column comes round again when all of it has gone by
+  const round = Math.max(SCENE_W + 2 * EDGE, back[sizes.length]);
   parts.push((t) => {
     shadow.clear().fillStyle(0x000000, 0.28);
-    for (const { image, frames, faces, boat, i } of walkers) {
+    for (const { image, frames, faces, boat, size, i } of walkers) {
       // some are already in the picture when it opens
-      const along = c.way ? ((t * speed + SCENE_W * 0.8 - lag - i * gap) % round + round) % round - 30 : (c.x ?? 40) + i * gap;
+      const along = c.way ? ((t * speed + SCENE_W * 0.8 - lag - back[i]) % round + round) % round - EDGE : (c.x ?? 40) + back[i];
       const at = c.way < 0 ? SCENE_W - along : along;
       const step = t * 7 + i * 0.5;
       const hop = boat ? Math.round(Math.sin(t * 1.6 + i)) : c.way && frames < 2 && Math.floor(step) % 2 ? 1 : 0;
       const line = c.y ?? LAND_Y;
       image.setPosition(x + Math.round(at) * K, y + (line - hop) * K).setFlipX(c.way !== 0 && c.way !== faces);
       if (frames > 1) image.setFrame(c.way ? Math.floor(step) % frames : 0);
-      if (!boat) shadow.fillRect(image.x - 9 * K, y + (line - 3) * K, 18 * K, 2 * K);
+      if (!boat) shadow.fillRect(image.x - 9 * size * K, y + (line - 3) * K, 18 * size * K, 2 * K);
     }
   });
 }
