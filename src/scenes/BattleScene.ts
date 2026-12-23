@@ -2324,7 +2324,7 @@ export class BattleScene extends Phaser.Scene {
     const controls = addAudioControls(this, GAME_W - 134, 8, MAP_X + (bar ? 26 : 10), MAP_Y + (bar ? 28 : 8), () => {
       if (!this.repeatLine()) sfx.speak('Steady, men. Hold your fire!', this.voiceOf(this.state.scenario.characters.find((c) => c.side === 'confederate')!.id));
     }, {
-      rules: () => (this.state.scenario.tutorial ? [] : (this.state.scenario.advanced ?? [])),
+      rules: () => this.state.scenario.advanced ?? [],
       annihilation: () => !!this.state.scenario.annihilation,
       why: 'Locked: a battle keeps the rules\nit started with.',
       // the options can change the voices in the middle of a battle (update redraws the units for a new style)

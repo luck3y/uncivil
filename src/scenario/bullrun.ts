@@ -74,7 +74,7 @@ export const BULL_RUN: Scenario = {
   firstSide: 'union',
   turnLimit: 14,
   turnLimitWinner: 'confederate',
-  routThreshold: { union: 0.33, confederate: 0.2 },
+  routThreshold: { union: 0.36, confederate: 0.2 },
   objectives: [
     { id: 'henry', name: 'Henry House Hill', x: HENRY.x, y: HENRY.y, owner: 'confederate', capturedBy: 'union' },
     { id: 'manassas', name: 'Manassas Junction', x: MANASSAS.x, y: MANASSAS.y, owner: 'confederate', capturedBy: 'union' },
@@ -218,7 +218,7 @@ export const BULL_RUN: Scenario = {
         'Your flanking column (Hunter and Heintzelman) is massed at the top of the map. Cross Bull Run at Sudley Ford and drive south.',
         "Tyler's division faces the Stone Bridge. Pin the defenders there, or force a crossing.",
         'VICTORY: Seize Henry House Hill or Manassas Junction with infantry (capturing takes two or more turns), or break the Confederate army.',
-        'DEFEAT: Fail to win within 14 turns, or lose 65% of your strength and the army will flee the field.',
+        'DEFEAT: Fail to win within 14 turns, or lose 64% of your strength and the army will flee the field.',
         "Watch the southwest. Johnston's brigades are coming by rail.",
       ],
     confederate:
@@ -226,7 +226,7 @@ export const BULL_RUN: Scenario = {
         'You command the Confederate armies of Beauregard and Johnston.',
         'The Federals are coming around your left, across Sudley Ford. Only Evans stands near the Stone Bridge to meet them.',
         "Bee, Bartow and Jackson wait in reserve. Brigades on the lower fords are far from the fight. Shift them west in time.",
-        'VICTORY: Hold Henry House Hill and Manassas Junction for 14 turns, or break the Union army (reduce it below 33% strength).',
+        'VICTORY: Hold Henry House Hill and Manassas Junction for 14 turns, or break the Union army (reduce it below 36% strength).',
         'DEFEAT: Lose either objective, or fall below 20% strength.',
         'Reinforcements arrive by rail at Manassas Junction and from the west on turns 2, 5 and 7. A small garrison guards the junction itself.',
       ],

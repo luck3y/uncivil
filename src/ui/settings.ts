@@ -2,7 +2,7 @@
 // available. Everything else goes back to its default each time the game loads.
 
 import { canSpeak } from '../audio/speech';
-import { ruleList, type AdvancedRule } from '../engine/rules';
+import { ruleList, STANDARD_RULES, type AdvancedRule } from '../engine/rules';
 
 export { DIFFICULTIES, difficultyName, getDifficulty, setDifficulty, type Difficulty } from '../engine/difficulty';
 
@@ -35,7 +35,7 @@ export function setAnnihilation(on: boolean) {
 }
 
 /** The advanced rules a new battle or campaign starts with. Campaigns save their own choice. */
-let advanced: AdvancedRule[] = ['evalbar', 'veterans', 'choose'];
+let advanced: AdvancedRule[] = [...STANDARD_RULES, 'evalbar', 'veterans', 'choose'];
 
 export const getAdvanced = (): AdvancedRule[] => [...advanced];
 

@@ -10,7 +10,8 @@ computer-vs-computer play that means the historical winner takes roughly 55–70
 range is about 30–70% for the Union. A battle the Union lost badly in history, like Fredericksburg
 or Cold Harbor, sits near the bottom of that range, and one it won outright sits near the top.
 
-Balance for the **Normal** difficulty, without the advanced rules. Easy and Hard shift things on
+Balance for the **Normal** difficulty, with **Contested ground** on (it is the standard rule, in
+`STANDARD_RULES`) and without the other advanced rules. Easy and Hard shift things on
 purpose, and the advanced rules (zones of control, flanking and the rest) were never balanced for.
 The README says so.
 
@@ -28,7 +29,8 @@ which turn. Name the battle by the start of its id, with hyphens: `gaines-mill`,
 
 - `npx tsx scripts/simulate.ts 1 cold-harbor -v`: one game with a log of every move, for seeing *why*
   something happens.
-- `--advanced` or `--advanced=zoc,flank`: with the advanced rules.
+- `--advanced` or `--advanced=zoc,flanking`: with all the advanced rules, or only those.
+- `--plain`: with none, not even Contested ground, to see what that rule does to a battle.
 
 **The seeds are fixed.** Game *i* always uses seed `1000 + i`, so the same code gives the same result
 every time. This matters in two ways:
@@ -85,6 +87,8 @@ them, run every battle again.
 - **One unit can swing a battle by 50 points.** Adding Forrest's horse artillery to Chickamauga took the
   Union from 64% to 8%. Cutting that unit's `hp` from 80 to 50 brought it back to about 40%, and a
   breaking-point change did the rest. Every new unit needs a full re-check, however small it looks.
+- **Measure what you write down.** Chantilly stood in the README at 52% and really gave the Union 15%, from
+  the day it was added. Take the README's numbers from a run of the finished battle.
 - **Check the baseline before blaming a change.** Before tuning, take out the new units and confirm
   the old numbers still come back. That shows the swing comes from the change and not from something
   else that moved.

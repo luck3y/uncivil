@@ -9,7 +9,7 @@
 import { performAction } from '../src/engine/actions';
 import { nextAIAction } from '../src/engine/ai';
 import { EVAL_WEIGHTS, evalFeatures } from '../src/engine/eval';
-import { createGame, endTurn, fireEvents } from '../src/engine/rules';
+import { createGame, endTurn, fireEvents, STANDARD_RULES } from '../src/engine/rules';
 import { BATTLES } from '../src/scenario/index';
 
 const games = Number(process.argv[2] ?? 12);
@@ -19,7 +19,7 @@ const samples: Sample[] = [];
 for (const battle of BATTLES) {
   if (battle.tutorial) continue;
   for (let g = 0; g < games; g++) {
-    const state = createGame(battle, 5000 + g);
+    const state = createGame({ ...battle, advanced: [...STANDARD_RULES] }, 5000 + g);
     fireEvents(state, 'start');
     const seen: { f: number[]; at: number }[] = [];
     let safety = 0;

@@ -75,6 +75,7 @@ export const CAMP: Scenario = {
     { text: 'Potomac River', aka: ['the Potomac', 'the river'], x: 20.5, y: 10.6, area: [[20, 0, 21, 14, 'w']] },
   ],
   firstSide: 'union',
+  advanced: ['contested'], // the lesson on capturing says what the usual rules are
   turnLimit: 8,
   turnLimitWinner: 'union',
   routThreshold: { union: 0, confederate: 0 },
@@ -363,7 +364,7 @@ export const CAMP: Scenario = {
         title: 'Infantry: start a capture',
         lines: [
           { speaker: 'mcclellan', text: 'The crossroads is empty. Take it!' },
-          { speaker: 'narrator', text: 'In most battles you win by taking marked places. Only infantry can. Move onto one and choose Capture: each turn takes away points by its strength, from 20. Moving off starts the count again.' },
+          { speaker: 'narrator', text: 'In most battles you win by taking marked places. Only infantry can. Move onto one and choose Capture: each turn takes away points by its strength, from 20. Move off, and the enemy begins to win them back.' },
         ],
         hint: "Move the 6th Maine onto Bailey's Cross Roads (gold outline), then choose Capture.",
         task: { unit: MAINE, to: CROSSROADS, capture: true },

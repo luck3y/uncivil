@@ -201,6 +201,7 @@ export const ADVANCED_RULES = [
   {
     id: 'contested',
     name: 'Contested ground',
+    // on by default, and no longer counted as an advanced rule: see STANDARD_RULES
     help: "An objective part way through being taken doesn't go straight back to being held when the attackers leave it. Its owner has to win it back: at the end of the owner's turn, a unit standing on it wins back its strength in points, and an empty one gets back 2. The attackers can pick up where they left off.",
   },
   { id: 'evalbar', name: 'Eval bar', help: "A bar down the map's left edge shows who is winning and by how much, like a chess engine's. Hover over it for each side's chance." },
@@ -249,8 +250,11 @@ export function ruleList(v: unknown): AdvancedRule[] {
   return RULE_IDS.filter((id) => v.includes(id)) as AdvancedRule[];
 }
 
-/** Whether this battle uses one of the advanced rules. Never in the tutorial. */
-export const hasRule = (state: GameState, rule: AdvancedRule): boolean => !state.scenario.tutorial && !!state.scenario.advanced?.includes(rule);
+/** Rules that battles are meant to be fought by, and are balanced with, though they can be turned off. */
+export const STANDARD_RULES: readonly AdvancedRule[] = ['contested'];
+
+/** Whether this battle uses one of the rules in the list. In the tutorial, only the standard ones. */
+export const hasRule = (state: GameState, rule: AdvancedRule): boolean => (!state.scenario.tutorial || STANDARD_RULES.includes(rule)) && !!state.scenario.advanced?.includes(rule);
 
 /** Rules that only show something, and do not make a battle one with advanced rules. */
 export const VIEW_RULES: readonly AdvancedRule[] = ['evalbar'];
@@ -261,8 +265,8 @@ export const LOOSE_RULES: readonly AdvancedRule[] = ['allbattles'];
 /** Rules for campaigns only. A single battle ignores them. */
 export const CAMPAIGN_RULES: readonly AdvancedRule[] = ADVANCED_RULES.filter((r) => 'campaign' in r).map((r) => r.id);
 
-/** Whether any of these rules change how a battle is fought. */
-export const changesGame = (rules: readonly AdvancedRule[]): boolean => rules.some((r) => !VIEW_RULES.includes(r) && !CAMPAIGN_RULES.includes(r));
+/** Whether any of these rules change how a battle is fought from the usual. */
+export const changesGame = (rules: readonly AdvancedRule[]): boolean => rules.some((r) => !VIEW_RULES.includes(r) && !CAMPAIGN_RULES.includes(r) && !STANDARD_RULES.includes(r));
 
 /** Whether this battle uses any advanced rule that changes the game. */
 export const advancedRules = (state: GameState): boolean => !state.scenario.tutorial && changesGame(state.scenario.advanced ?? []);

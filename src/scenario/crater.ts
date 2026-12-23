@@ -72,7 +72,7 @@ export const CRATER: Scenario = {
   turnLimitWinner: 'confederate',
   nightfall: 'The trenches are where they were this morning, except for one very large hole.',
   noRoutWhileWaiting: ['confederate'],
-  routThreshold: { union: 0.25, confederate: 0.2 },
+  routThreshold: { union: 0.28, confederate: 0.2 },
   objectives: [{ id: 'church', name: 'Blandford Church', x: 2, y: 4, owner: 'confederate', capturedBy: 'union' }],
 
   units: [
@@ -152,14 +152,14 @@ export const CRATER: Scenario = {
       'Go around the crater, not into it. It takes a whole turn to climb down, there is no cover, and anyone at the edge hits you 30% harder.',
       "Ferrero's division of U.S. Colored Troops, the freshest in the army, arrives on turn 3.",
       'VICTORY: Seize Blandford Church on Cemetery Hill with infantry (capturing takes two or more turns), or break the enemy (reduce it below 20% strength).',
-      'DEFEAT: Fail to win within 12 turns, or fall below 25% strength.',
+      'DEFEAT: Fail to win within 12 turns, or fall below 28% strength.',
     ],
     confederate: [
       'You command the line in front of Petersburg. For weeks the men in the salient have heard digging under their feet. The countermines found nothing.',
       'If the ground goes up, close the gap with whatever is left. The men near it will be stunned for a turn.',
       "Mahone's brigades come from the west on turns 4, 5 and 7.",
       'A crater is a trap for whoever is in it. From its edge you hit them 30% harder.',
-      'VICTORY: Hold Blandford Church through turn 12, or break the IX Corps (reduce it below 25% strength).',
+      'VICTORY: Hold Blandford Church through turn 12, or break the IX Corps (reduce it below 28% strength).',
       'DEFEAT: The church is captured, or your army falls below 20% strength.',
     ],
   },

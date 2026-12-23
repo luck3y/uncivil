@@ -32,7 +32,7 @@ Other commands:
 | `npm run build` | Typecheck and build to `dist/` |
 | `npm run build:single` | Build one self-contained `dist-single/index.html` you can open or share |
 | `npm run typecheck` | TypeScript check only |
-| `npm run sim` | Play 200 computer-vs-computer battles and print win rates (`npm run sim -- 1000` for more, `npm run sim -- 1 -v` for one game with a log, `npm run sim -- 200 shiloh` for another battle, add `--advanced` for every advanced rule, or `--advanced=zoc,flanking` for some) |
+| `npm run sim` | Play 200 computer-vs-computer battles and print win rates (`npm run sim -- 1000` for more, `npm run sim -- 1 -v` for one game with a log, `npm run sim -- 200 shiloh` for another battle, add `--advanced` for every advanced rule, `--advanced=zoc,flanking` for only those, or `--plain` for none, not even Contested ground) |
 
 > **OneDrive note:** `node_modules/` holds thousands of small files. If this
 > folder syncs to OneDrive, consider excluding `node_modules` from sync
@@ -83,7 +83,7 @@ until you start over, so the list is locked on the Campaign screen while one is 
 The list also holds **Annihilation** (see Annihilation above).
 
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away. You can't slip through a gap in the enemy line.
-- **Contested ground:** an objective part way through being taken doesn't go straight back to being held when the attackers leave it. At the end of its owner's turn, a unit of theirs standing on it wins back its strength in points, and with nobody on it it gets back 2. While an attacker stands on it, it gets back none.
+- **Contested ground** (on by default): an objective part way through being taken doesn't go straight back to being held when the attackers leave it. At the end of its owner's turn, a unit of theirs standing on it wins back its strength in points, and with nobody on it it gets back 2. While an attacker stands on it, it gets back none. The battles are balanced with this rule, so it doesn't count as an advanced one; without it, an objective goes straight back to being held.
 - **Flanking:** each other friendly unit next to the target adds 10% to the damage, up to 30% for three. It works both ways: a unit that charges into a pocket takes more return fire. The attack forecast shows the bonus.
 - **Eval bar** (on by default): a thin bar down the map's left edge shows who is winning and by how much, like a chess engine's evaluation bar. Each side's colour fills it from one end, your own side's from the bottom. The leading side's chance of winning shows beside its end, and hovering over the bar names the side. While a giant crab is up it shows the crabs against everyone else instead (see Get crabby). It only shows the battle and changes nothing, so a battle with only the eval bar on doesn't count as one with advanced rules.
 
@@ -99,7 +99,7 @@ To add a rule, give it an id, a name and a description in `ADVANCED_RULES` in
 `src/engine/rules.ts`, then check `hasRule(state, id)` where it changes the game. It appears
 in the list by itself. Mark a campaign rule with `campaign: true`.
 
-The battles were balanced without these rules, so some play very differently with them: Fort Donelson's breakout, for one, rarely succeeds. The tutorial is not affected. The code is in `src/engine/rules.ts` (`enemyZone` and `flankFactor`).
+The battles were balanced without these rules (all but Contested ground), so some play very differently with them: Fort Donelson's breakout, for one, rarely succeeds. The tutorial is not affected. The code is in `src/engine/rules.ts` (`enemyZone` and `flankFactor`).
 
 The eval bar's score is in `src/engine/eval.ts`. It weighs the strength on each side, an army close to its breaking point, enemies outnumbering the defenders of an objective, how much of the day is gone for whoever wins at nightfall, and progress toward a random battle's special goal. `npx tsx scripts/evalfit.ts` plays computer-vs-computer battles, fits the weights to who went on to win, and prints how often the bar pointed the right way: about 60% early in a battle and over 70% in its last quarter. `npm run sim -- 1 -v` prints the bar after every turn.
 
@@ -279,7 +279,7 @@ the network for the page first, so an installed game updates in the same way. Th
 - Click an enemy unit to see how far it can move (red). It's a good way to see where you'll be exposed.
 - **Right-click** or **Esc** goes back a step. **E** ends your turn. **Space** or a click advances dialog.
 - **On a touch screen** a tap does what a click does, and also shows what pointing shows, until the next tap. Nothing happens until the finger lifts, so you can slide it over the map just to look. An attack takes two taps: the first shows the forecast, the second gives the order. **Back**, at the top, goes back a step. Lists and long texts scroll by sliding them, and two fingers zoom the campaign map; there, the first tap on a battle shows its name and the second chooses it. The instructions say *tap* instead of *click* (`src/ui/touch.ts`).
-- **On a phone**, held sideways, the menus have large buttons and letters (`src/ui/phoneMenu.ts`), with the way back and the options in a bar on top, and battles have a layout of their own (`src/ui/phoneView.ts`): the map fills the screen, one finger drags it and two zoom it. The bar on top has the turn, the objectives, **Menu**, **Back** and **End Turn**; tap its words to see both armies' strength and the objectives in full. Details of whatever you tap slide up from the bottom; tap them to put them away. The map follows the enemy's moves and comes back to where you were. **Phone layout** in the options, shown on touch screens, turns it on or off. Computers and tablets keep the usual layout.
+- **On a phone**, held sideways, the menus have large buttons and letters (`src/ui/phoneMenu.ts`), with the way back and the options in a bar on top, and battles have a layout of their own (`src/ui/phoneView.ts`): the map fills the screen, one finger drags it and two zoom it. The bar on top has the turn, the objectives, **Menu**, **Back** and **End Turn**; tap its words to see both armies' strength and the objectives in full. Details of whatever you tap slide up from the bottom; tap them to put them away. The map moves by itself so that a card never hides the unit with orders to get, its targets or what a lesson points at, and a gold arrow points to a unit of yours that is still behind one; tap it to go there. A lesson's instructions can be dragged to the other corner. The map follows the enemy's moves and comes back to where you were. **Phone layout** in the options, shown on touch screens, turns it on or off. Computers and tablets keep the usual layout.
 - If you end your turn while units can still move, attack or capture, the game highlights them and asks first. Press **E** again to end the turn anyway.
 
 - **Click a unit** to see its corps and division in the side panel, with a small picture of what kind of unit it is. Stars on the map mark its commanders: one for a brigade, two for a division, three for a corps and four for an army. Gold lines run up the chain of command, and white ones lead to the other division commanders of the corps. Except at a few headquarters, generals are shown with one of their own units, which is a guess.
@@ -295,7 +295,7 @@ the network for the page first, so an installed game updates in the same way. Th
 - **Return fire is simultaneous.** Defenders fire back with their strength *before* the hit, so frontal attacks are costly.
 - **Artillery** fires at range 2–3 (2–4 from a hill or fort), can't move and fire in the same turn, never takes return fire, and is helpless if enemy infantry or cavalry reach it.
 - **Cavalry** is fast and deadly against guns, but weak against infantry in cover.
-- **Infantry** is the only arm that can **capture** objectives. Each turn on the tile removes its strength from 20 capture points. Moving off resets the count.
+- **Infantry** is the only arm that can **capture** objectives. Each turn on the tile removes its strength from 20 capture points. If it leaves, the count doesn't start again: the enemy has to win the points back (see **Contested ground** under Advanced rules).
 - **Engineers** fight poorly, but if they haven't moved they can do a turn's work instead: **Lay bridge** over a creek or deep water beside them (wide water takes one tile at a time), **Burn bridge** beside them if no one is on it, or **Dig in**, making earthworks (3 stars) in fields, woods or across a road, where they stand or next door. The map is redrawn with the change, and a saved battle keeps it. The 50th New York Engineers are at Fredericksburg, and the 1st Confederate Engineers come up on turn 3 at Cold Harbor to close the gap in Lee's line. At the Crater, the 48th Pennsylvania has a fourth job: **Fire mine**. The Units screen has a page on every kind of unit.
 - **Mortars** throw heavy shells high over whatever is in the way: they reach 3 to 5 tiles, high ground gives them no advantage, and 2 stars of the target's cover don't count. They move only 2 tiles, can't move and fire in the same turn, and can't defend themselves up close. They fight at Fort Sumter.
 - **Signal corps** can't fight. On a hill or fort they watch 4 tiles around, and their side's guns hit anything there 15% harder. The computer posts them on the free height that overlooks the most enemies its guns can reach. Capt. James Hall's station comes to Little Round Top with the July 2 arrivals at Gettysburg, and Lee's signal officers stand on Lee's Hill at Fredericksburg.
@@ -317,7 +317,7 @@ the network for the page first, so an installed game updates in the same way. Th
 ### Bull Run victory conditions
 
 - **Union** wins by capturing Henry House Hill or Manassas Junction, or by breaking the Confederate army (below 20%).
-- **Confederates** win by holding both objectives through turn 14, or by breaking the Union army (below 33%).
+- **Confederates** win by holding both objectives through turn 14, or by breaking the Union army (below 36%).
 - Confederate reinforcements arrive on turns 2, 5 and 7; one Union brigade arrives on turn 4.
 
 ### Wilson's Creek victory conditions
@@ -541,7 +541,7 @@ Nobody won the real battle, so here either side can win by taking a place.
 ### The Crater victory conditions
 
 - **Union** wins by capturing Blandford Church on Cemetery Hill, or by breaking the Confederate army (below 20%).
-- **Confederates** win by holding the church through turn 12, or by breaking the IX Corps (below 25%).
+- **Confederates** win by holding the church through turn 12, or by breaking the IX Corps (below 28%).
 - The 48th Pennsylvania can fire the mine (`mine` in the scenario) from its mouth, once: 90% damage to whoever is on top of it, 25% to anyone beside it, and enemies within 3 tiles are stunned: they cannot fire back or do anything on their next turn. It turns three tiles of trench into a crater, which only men on foot can enter, at a cost of 3 moves. It has no cover, and units in it take 30% more damage from anyone outside it.
 - Ferrero's two brigades of U.S. Colored Troops arrive on turn 3 and Turner's men on turn 5. Mahone's brigades come for the Confederates on turns 4, 5 and 7.
 
@@ -701,12 +701,12 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 `SIMULTANEOUS_FIRE`, terrain stars and move costs). Each scenario also sets its
 `routThreshold`, `turnLimit`, reinforcement timing, and unit strengths.
 
-Computer-vs-computer results (200 games each), as the share of games the Union wins: Fort Sumter 42%, Bull Run 56%,
-Wilson's Creek 57%, Fort Henry 63%, Fort Donelson 67%, Pea Ridge 54%, Hampton Roads 62%, Island No. 10 58%, Shiloh 46%, New Orleans 60%, Plum Point Bend 50%, Seven Pines 55%, Memphis 66%, Gaines's Mill 46%, Malvern Hill 52%, Second Bull Run 30%, Chantilly 52%, Antietam 56%,
-Iuka 46%, Corinth 48%, Perryville 49%, Fredericksburg 37%, Stones River 62%, Galveston 39%, Chancellorsville 58%, Champion Hill 64%, Vicksburg 58%, Port Hudson 61%,
-Brandy Station 61%, Gettysburg 71%, Chickamauga 62%, Chattanooga 52%, Olustee 46%, the Wilderness 57%,
-Spotsylvania 33%, Cold Harbor 34%, Atlanta 68%, the Crater 60%, Mobile Bay 66%, Cedar Creek 49%, Franklin 69%, Nashville 57%,
-Bentonville 46%, Five Forks 67% and Sailor's Creek 50%. The side that won the real battle is favoured, but neither side should be sure of winning.
+Computer-vs-computer results (200 games each, with Contested ground on), as the share of games the Union wins: Fort Sumter 45%, Bull Run 52%,
+Wilson's Creek 57%, Fort Henry 64%, Fort Donelson 53%, Pea Ridge 55%, Hampton Roads 63%, Island No. 10 58%, Shiloh 46%, New Orleans 60%, Plum Point Bend 52%, Seven Pines 51%, Memphis 66%, Gaines's Mill 44%, Malvern Hill 53%, Second Bull Run 31%, Chantilly 49%, Antietam 56%,
+Iuka 40%, Corinth 48%, Perryville 45%, Fredericksburg 37%, Stones River 62%, Galveston 39%, Chancellorsville 58%, Champion Hill 64%, Vicksburg 61%, Port Hudson 61%,
+Brandy Station 61%, Gettysburg 68%, Chickamauga 63%, Chattanooga 62%, Olustee 46%, the Wilderness 57%,
+Spotsylvania 34%, Cold Harbor 37%, Atlanta 57%, the Crater 52%, Mobile Bay 66%, Cedar Creek 48%, Franklin 69%, Nashville 59%,
+Bentonville 41%, Five Forks 67% and Sailor's Creek 44%. The side that won the real battle is favoured, but neither side should be sure of winning.
 Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side
 from being routed before its last reinforcements are up.

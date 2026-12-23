@@ -4,7 +4,8 @@
 //   npm run sim -- 1 -v    -> one game with a move log
 //   npm run sim -- 200 shiloh -> another battle, by the start of its id
 //   npm run sim -- 200 shiloh --advanced -> with every advanced rule
-//   npm run sim -- 200 shiloh --advanced=zoc -> with some of them (ids from ADVANCED_RULES in rules.ts)
+//   npm run sim -- 200 shiloh --advanced=zoc -> with only these of them (ids from ADVANCED_RULES in rules.ts)
+//   npm run sim -- 200 shiloh --plain -> with none, not even the standard ones
 //
 // The AI is simple, so treat the numbers as a smoke test for big imbalances,
 // not as proof the battle is fair between skilled humans.
@@ -12,14 +13,14 @@
 import { performAction } from '../src/engine/actions';
 import { nextAIAction } from '../src/engine/ai';
 import { evaluate } from '../src/engine/eval';
-import { ADVANCED_RULES, createGame, endTurn, fireEvents, ruleList, strength } from '../src/engine/rules';
+import { ADVANCED_RULES, createGame, endTurn, fireEvents, ruleList, STANDARD_RULES, strength } from '../src/engine/rules';
 import type { GameState, Side, WinReason } from '../src/engine/types';
 import { BATTLES } from '../src/scenario/index';
 
 const games = Number(process.argv[2] ?? 200);
 const verbose = process.argv.includes('-v');
 const flag = process.argv.find((a) => a === '--advanced' || a.startsWith('--advanced='));
-const advanced = flag === '--advanced' ? ADVANCED_RULES.map((r) => r.id) : ruleList(flag?.slice('--advanced='.length).split(','));
+const advanced = flag === '--advanced' ? ADVANCED_RULES.map((r) => r.id) : flag ? ruleList(flag.slice('--advanced='.length).split(',')) : process.argv.includes('--plain') ? [] : [...STANDARD_RULES];
 if (flag && !advanced.length) throw new Error(`No such rule. Try: ${ADVANCED_RULES.map((r) => r.id).join(', ')}`);
 const name = process.argv.slice(3).find((a) => !a.startsWith('-'));
 const found = name ? BATTLES.find((b) => b.id.startsWith(name)) : BATTLES[0];

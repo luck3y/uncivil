@@ -89,12 +89,12 @@ export const CHANTILLY: Scenario = {
     { id: 'u_benjamin', side: 'union', type: 'artillery', name: "Benjamin's Battery", leader: 'Lt. Samuel Benjamin', x: 13, y: 10, hp: 72, order: at(12, 10, 1) },
 
     // ---- Confederate: Ewell's old division, under Lawton, and the first of A. P. Hill's ----
-    { id: 'c_hays', side: 'confederate', type: 'infantry', name: "Hays's Louisianans (Strong)", leader: 'Col. Henry Strong', x: 10, y: 5, hp: 72, order: ATTACK },
-    { id: 'c_trimble', side: 'confederate', type: 'infantry', name: "Trimble's Brigade (Brown)", leader: 'Capt. William Brown', x: 12, y: 5, hp: 72, order: road(3) },
-    { id: 'c_lawton', side: 'confederate', type: 'infantry', name: "Lawton's Georgians (Douglass)", leader: 'Col. Marcellus Douglass', x: 13, y: 4, hp: 83, order: road(2) },
-    { id: 'c_early', side: 'confederate', type: 'infantry', name: "Early's Virginians", leader: 'Brig. Gen. Jubal Early', x: 11, y: 4, hp: 89, order: road(2) },
-    { id: 'c_branch', side: 'confederate', type: 'infantry', name: "Branch's North Carolinians", leader: 'Brig. Gen. Lawrence Branch', x: 5, y: 6, hp: 83, order: ATTACK },
-    { id: 'c_field', side: 'confederate', type: 'infantry', name: "Field's Virginians (Brockenbrough)", leader: 'Col. John Brockenbrough', x: 7, y: 5, hp: 72, order: ATTACK },
+    { id: 'c_hays', side: 'confederate', type: 'infantry', name: "Hays's Louisianans (Strong)", leader: 'Col. Henry Strong', x: 10, y: 5, hp: 68, order: ATTACK },
+    { id: 'c_trimble', side: 'confederate', type: 'infantry', name: "Trimble's Brigade (Brown)", leader: 'Capt. William Brown', x: 12, y: 5, hp: 68, order: road(3) },
+    { id: 'c_lawton', side: 'confederate', type: 'infantry', name: "Lawton's Georgians (Douglass)", leader: 'Col. Marcellus Douglass', x: 13, y: 4, hp: 78, order: road(2) },
+    { id: 'c_early', side: 'confederate', type: 'infantry', name: "Early's Virginians", leader: 'Brig. Gen. Jubal Early', x: 11, y: 4, hp: 84, order: road(2) },
+    { id: 'c_branch', side: 'confederate', type: 'infantry', name: "Branch's North Carolinians", leader: 'Brig. Gen. Lawrence Branch', x: 5, y: 6, hp: 78, order: ATTACK },
+    { id: 'c_field', side: 'confederate', type: 'infantry', name: "Field's Virginians (Brockenbrough)", leader: 'Col. John Brockenbrough', x: 7, y: 5, hp: 68, order: ATTACK },
   ],
 
   reinforcements: [
@@ -126,29 +126,29 @@ export const CHANTILLY: Scenario = {
     {
       turn: 2, side: 'confederate',
       units: [
-        { id: 'c_gregg', side: 'confederate', type: 'infantry', name: "Gregg's South Carolinians", leader: 'Brig. Gen. Maxcy Gregg', x: 0, y: 1, hp: 72, order: ATTACK },
-        { id: 'c_thomas', side: 'confederate', type: 'infantry', name: "Thomas's Georgians", leader: 'Col. Edward Thomas', x: 1, y: 1, hp: 83, order: ATTACK },
+        { id: 'c_gregg', side: 'confederate', type: 'infantry', name: "Gregg's South Carolinians", leader: 'Brig. Gen. Maxcy Gregg', x: 0, y: 1, hp: 68, order: ATTACK },
+        { id: 'c_thomas', side: 'confederate', type: 'infantry', name: "Thomas's Georgians", leader: 'Col. Edward Thomas', x: 1, y: 1, hp: 78, order: ATTACK },
       ],
     },
     {
       turn: 3, side: 'confederate',
       units: [
-        { id: 'c_pender', side: 'confederate', type: 'infantry', name: "Pender's North Carolinians", leader: 'Brig. Gen. Dorsey Pender', x: 0, y: 1, hp: 83, order: road(2) },
-        { id: 'c_archer', side: 'confederate', type: 'infantry', name: "Archer's Tennesseans", leader: 'Brig. Gen. James Archer', x: 1, y: 1, hp: 72, order: ATTACK },
-        { id: 'c_pelham', side: 'confederate', type: 'artillery', name: "Stuart's Horse Artillery (Pelham)", leader: 'Capt. John Pelham', x: 2, y: 1, hp: 67, order: at(14, 6, 2) },
+        { id: 'c_pender', side: 'confederate', type: 'infantry', name: "Pender's North Carolinians", leader: 'Brig. Gen. Dorsey Pender', x: 0, y: 1, hp: 78, order: road(2) },
+        { id: 'c_archer', side: 'confederate', type: 'infantry', name: "Archer's Tennesseans", leader: 'Brig. Gen. James Archer', x: 1, y: 1, hp: 68, order: ATTACK },
+        { id: 'c_pelham', side: 'confederate', type: 'artillery', name: "Stuart's Horse Artillery (Pelham)", leader: 'Capt. John Pelham', x: 2, y: 1, hp: 63, order: at(14, 6, 2) },
       ],
     },
     {
       turn: 5, side: 'confederate',
       units: [
-        { id: 'c_starke', side: 'confederate', type: 'infantry', name: "Jackson's Old Division (Starke)", leader: 'Brig. Gen. William Starke', x: 0, y: 1, hp: 100, order: road(2) },
-        { id: 'c_grigsby', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Grigsby)', leader: 'Col. Andrew Grigsby', x: 1, y: 1, hp: 67, order: road(3) },
+        { id: 'c_starke', side: 'confederate', type: 'infantry', name: "Jackson's Old Division (Starke)", leader: 'Brig. Gen. William Starke', x: 0, y: 1, hp: 94, order: road(2) },
+        { id: 'c_grigsby', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Grigsby)', leader: 'Col. Andrew Grigsby', x: 1, y: 1, hp: 63, order: road(3) },
       ],
     },
     {
       turn: 8, side: 'confederate',
       units: [
-        { id: 'c_gtanderson', side: 'confederate', type: 'infantry', name: "Longstreet's Advance (Anderson)", leader: 'Col. George T. Anderson', x: 0, y: 1, hp: 94, order: road(2) },
+        { id: 'c_gtanderson', side: 'confederate', type: 'infantry', name: "Longstreet's Advance (Anderson)", leader: 'Col. George T. Anderson', x: 0, y: 1, hp: 88, order: road(2) },
       ],
     },
   ],
@@ -317,7 +317,7 @@ export const CHANTILLY: Scenario = {
     },
     confederate: {
       text: "Because Second Bull Run was won, Stuart's horsemen have the run of the country, and Fitz Lee's brigade has come around the Union right.",
-      unit: { id: 'c_fitzlee', side: 'confederate', type: 'cavalry', name: "Fitz Lee's Cavalry", leader: 'Brig. Gen. Fitzhugh Lee', x: 18, y: 4, hp: 60, order: ATTACK },
+      unit: { id: 'c_fitzlee', side: 'confederate', type: 'cavalry', name: "Fitz Lee's Cavalry", leader: 'Brig. Gen. Fitzhugh Lee', x: 18, y: 4, hp: 56, order: ATTACK },
     },
   },
 
