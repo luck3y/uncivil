@@ -309,3 +309,10 @@ for col, spots in ((1, ((7, 21), (7, 22), (7, 23), (7, 24), (48, 33), (48, 34), 
     for x, y in spots:
         twentyfourth.putpixel((col * CELL + x, 2 * CELL + y), (0, 0, 0, 0))
 save(twentyfourth, 24)
+# only two so far: the other places are empty until there are more battles
+twentyfifth = Image.new('RGBA', (4 * CELL, 4 * CELL))
+twentyfifth.paste(lift(25, ((0, 64),), (0, 65), 128), (0, 0))
+# white specks beside Kilty's hair
+for spot in ((CELL + 12, 14), (CELL + 13, 14), (CELL + 12, 15), (CELL + 12, 16), (CELL + 38, 3)):
+    twentyfifth.putpixel(spot, (0, 0, 0, 0))
+save(twentyfifth, 25)

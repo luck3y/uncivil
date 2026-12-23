@@ -57,7 +57,7 @@ backgrounds, which `build_scenes.py` paints for the copies in `src/assets/scenes
 
 The `medals-sheet-*.png` sheets have a medal for each battle and some extras. `build_medals.py` cuts them out and
 makes the bronze and silver ones for `src/assets/medals`, plus `honors.png` with the two campaign medals, the wreath and
-the medal box. The medals of Galveston, Mobile Bay, Hampton Roads, Memphis, the Crater, New Orleans, Port Hudson, Island No. 10, Corinth, Seven Pines, Pea Ridge, Iuka, Olustee, Chantilly, Malvern Hill, Sailor's Creek, Bentonville, Fort Sumter and Fort Henry are drawn by the script on the blank one.
+the medal box. The medals of Galveston, Mobile Bay, Hampton Roads, Memphis, the Crater, New Orleans, Port Hudson, Island No. 10, Corinth, Seven Pines, Pea Ridge, Iuka, Olustee, Chantilly, Malvern Hill, Sailor's Creek, Bentonville, Fort Sumter, Fort Henry and Plum Point Bend are drawn by the script on the blank one.
 
 `scrollbar-sheet.png` has the scrollbar and slider pieces, which `build_scrollbar.py` cuts out for `src/assets/menu`.
 
@@ -147,6 +147,8 @@ It fails on a transparent background at this size, so they came on white, with t
 `portraits-24-sheet.png` has the people of Fort Sumter and Bentonville, from [portraits-24-prompts.md](portraits-24-prompts.md), made the same way at 192x192, three to a row:
 Foster, Hall, Fox; Carlin, James Morgan, Ripley; Pryor, Wigfall, Taliaferro. The game's copy has four to a row,
 and after Taliaferro the people of Fort Henry from `portraits-24b-sheet.png`: William D. Porter, Phelps, Heiman.
+`portraits-25-sheet.png` has the people of Plum Point Bend, from [portraits-25-prompts.md](portraits-25-prompts.md): Stembel, Kilty. The game's copy has room for 14 more:
+make them a few at a time as `portraits-25b-sheet.png` and so on, and have `build_portraits.py` paste them in after Kilty.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the

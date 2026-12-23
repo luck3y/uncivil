@@ -553,6 +553,12 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'taliaferro', 'wdporter', 'slphelps', 'heiman',
     ],
   },
+  // with room for 14 more
+  {
+    key: 'portraits-25',
+    url: new URL('../assets/portraits/portraits-25.png', import.meta.url).href,
+    who: ['stembel', 'kilty'],
+  },
   // these two are only in the gallery so far
   {
     key: 'portraits-politicians',
