@@ -14,6 +14,7 @@ import {
   canFireFrom,
   displayHp,
   fights,
+  dugIn,
   hasRule,
   canCapture,
   forecast,
@@ -579,6 +580,32 @@ function fireTheMine(state: GameState, units: Unit[]): UnitAction | null {
   return u ? { unitId: u.id, to: { x: u.x, y: u.y }, then: 'work', work: 'mine', at: { x: u.x, y: u.y } } : null;
 }
 
+/**
+ * Under the One reprisal rule the first to attack a unit takes its fire for all the others. If more than one would
+ * attack the same unit, whoever loses least by it goes first: best of all someone it cannot fire back at, who weakens it.
+ */
+function opener(state: GameState, plan: UnitAction, mine: Unit[]): UnitAction | null {
+  if (plan.then !== 'attack') return null;
+  const target = state.units.find((e) => e.id === plan.targetId);
+  if (!target || target.replied || dugIn(state, target)) return null;
+  const price = (a: UnitAction): number => {
+    const u = state.units.find((v) => v.id === a.unitId)!;
+    const loss = forecast(state, u, target, a.to).counterMax;
+    // the worn out are better kept for the free shots
+    return loss ? loss + (loss >= u.hp ? 50 : 0) + (100 - u.hp) * 0.15 : 0;
+  };
+  let best = { plan, price: price(plan) };
+  for (const u of mine) {
+    if (!best.price) break;
+    if (u.id === plan.unitId || !fights(u) || manhattan(u, target) > UNIT_STATS[u.type].move + UNIT_STATS[u.type].maxRange) continue;
+    const other = planUnit(state, u);
+    if (other.then !== 'attack' || other.targetId !== target.id) continue;
+    const p = price(other);
+    if (p < best.price) best = { plan: other, price: p };
+  }
+  return best.plan;
+}
+
 /** Pick the next unit to act (or null when the side is done). */
 export function nextAIAction(state: GameState): UnitAction | null {
   const mine = state.units.filter((u) => u.side === state.active && !u.acted);
@@ -600,5 +627,6 @@ export function nextAIAction(state: GameState): UnitAction | null {
     if (ga !== gb) return ga - gb;
     return nearestEnemy(a) - nearestEnemy(b);
   });
-  return planUnit(state, mine[0]);
+  const plan = planUnit(state, mine[0]);
+  return (!crabs && hasRule(state, 'reprisal') && opener(state, plan, mine)) || plan;
 }

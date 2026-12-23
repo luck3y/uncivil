@@ -27,6 +27,7 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 ## Balance
 
 - [ ] **Corinth and Seven Pines with the advanced rules** favor the Union: 75% of 60 computer-vs-computer games at Corinth and 96% of 50 at Seven Pines, against 48% and 55% without them. Pea Ridge is 70% of 40, against 54%, Iuka 85% of 40, against 46%, Chantilly 88% of 40, against 52%, and Malvern Hill 83% of 30, against 52%. Sailor's Creek goes the other way: 13% of 30, against 50%. Measure the other battles with `--advanced` too, and decide whether to tune for it.
+- [ ] **One reprisal a turn** (advanced rule, off by default) helps whoever attacks. In 100 computer-vs-computer games of each battle, 24 of 47 fall outside 30-70% Union with it, against 1 without. Furthest off, in Union wins: Plum Point Bend and Galveston 0%, Fort Donelson 5%, Second Bull Run 10%, Fredericksburg 11%, Franklin 13%, Iuka and Mobile Bay 100%, Hampton Roads 95%, Chantilly 86%, New Orleans 82%. Untried: letting ships fire back at everyone, since five of those are battles with boats, and a weaker second reprisal instead of none. Balance it before making it the default.
 - [ ] **The computer seldom takes the objective** at Island No. 10 (Tiptonville), Corinth (6 of 200 games) and Seven Pines (never): nearly all of its games end with one army breaking. Check with real play that going for the objective works, and see whether the computer should try harder.
 
 ## Campaign

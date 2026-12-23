@@ -77,6 +77,8 @@ export interface Unit {
   fired?: boolean;
   /** An ambulance: how many times it has tended the wounded so far. */
   tended?: number;
+  /** It has fired back at an attacker during this turn, and under the One reprisal rule will not again until the next. */
+  replied?: boolean;
   /** Dazed by a mine: it cannot fire back, nor do anything on its side's next turn. */
   stunned?: boolean;
   /** Ticks it has left on fire, from a crab's fire breath: one each time another unit moves or acts. */
