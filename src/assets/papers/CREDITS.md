@@ -67,6 +67,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `thirdwinchester-confederate.jpg` | Alfred R. Waud, 1864, printed 1887 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Rickett%27s_advance_against_Rodes%27s_division.jpg>) |
 | `westport-union.jpg` | Samuel J. Reader, 1906 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Samuel_J._Reader_-_It_Went_Against_Us.jpg>) |
 | `westport-confederate.jpg` | Benjamin D. Mileham, 1896 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battle_of_the_Blue_by_Benjamin_D._Mileham.jpg>) |
+| `prairiegrove-union.jpg` | J. Irvine Dungan, 1866 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:19th_Iowa_and_20th_Wisconsin_Charge_Prairie_Grove.jpg>) |
+| `prairiegrove-confederate.jpg` | Benjamin F. Gue, History of Iowa, 1903 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battle_of_Prairie_Grove_-_History_of_Iowa.jpg>) |
 | `jonesborough-union.jpg` | George N. Barnard, 1864 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Atlanta,_GA,_1864._Destruction_of_Hood%27s_Ordnance_train,_Georgia_Central_Railroad.jpg>) |
 | `jonesborough-confederate.jpg` | Unknown, between 1861 and 1865 (Butler Center for Arkansas Studies) | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Brig._Gen._Daniel_Chevilette_Govan,_C.S.A.jpg>) |
 | `winchester-union.jpg` | Mathew Brady, between 1860 and 1865 (National Archives) | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Gen._Nathaniel_P._Banks_-_NARA_-_526088.jpg>) |

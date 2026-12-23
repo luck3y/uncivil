@@ -162,6 +162,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 4241, killed: 845, wounded: 2851, missing: 515 }, confederate: { total: 3396, killed: 510, wounded: 2635, missing: 251 } },
     note: WIKI,
   },
+  'prairie-grove-1862': {
+    strength: { union: side('about 9,000', 9000), confederate: side('about 11,000', 11000) },
+    losses: { union: { total: '1,251' }, confederate: { total: '1,317' } },
+    note: 'As reported at the time, without the men who went home. ' + WIKI,
+  },
   'fredericksburg-1862': {
     strength: { union: side('about 114,000 engaged', 114000), confederate: side('about 72,500 engaged', 72500) },
     losses: { union: { total: 12653, killed: 1284, wounded: 9600, missing: 1769 }, confederate: { total: 5377, killed: 608, wounded: 4116, missing: 653 } },

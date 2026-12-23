@@ -703,6 +703,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'perryville-confederate', caption: 'General Benjamin Cheatham. Wartime photograph.' },
     },
   },
+  'prairie-grove-1862': {
+    place: 'Prairie Grove, Arkansas',
+    wikipedia: wiki('Battle_of_Prairie_Grove'),
+    realWinner: 'neither',
+    won: {
+      union: {
+        headline: 'HERRON MARCHES, BLUNT ARRIVES!',
+        deck: 'Two halves of an army meet on a hill in Arkansas.',
+        text: "General Herron's men walked a hundred and ten miles in three days and took a hill at the end of it. General Blunt came by the wrong road, and it was the right one. The two generals have congratulated each other, and each has told this newspaper privately that he won it.\n\nMissouri is safe. The men are asleep, and the War Department asks its readers to walk quietly.",
+      },
+      confederate: {
+        headline: 'HINDMAN HOLDS THE HILL!',
+        deck: 'The enemy was divided, and has been subtracted.',
+        text: "General Hindman slipped away from one Yankee army in the night, leaving it a fine view of his campfires, and met another in the morning. It had come a long way, and it was sent back again.\n\nThe General says that everything went according to his plan. His officers agree, and are asking to see it.",
+      },
+    },
+    history: {
+      headline: 'THE HILL THAT NOBODY WON',
+      deck: 'Two armies attack all day, and both hold their ground.',
+      text: "On December 7, 1862, Hindman marched around Blunt's army to destroy Herron's, which was hurrying to help from Missouri. He got between them, lost his nerve, and waited on a ridge. Herron, with 3,500 men still on their feet, attacked it twice and was thrown back twice. Each time the Confederates came down after him, and his guns threw them back.\n\nIn the afternoon Blunt heard the firing and came across the fields. At dark nobody had moved. Hindman had no more ammunition, and went away in the night. Northwest Arkansas stayed with the Union, and his conscripts went home by the hundred.",
+      losses: 'Killed, wounded and missing: Union 1,251, Confederate 1,317.',
+    },
+    pictures: {
+      union: { file: 'prairiegrove-union', caption: 'The 19th Iowa and the 20th Wisconsin at Prairie Grove. Print of 1866.' },
+      confederate: { file: 'prairiegrove-confederate', caption: 'The two armies at Prairie Grove. Plan from the History of Iowa, 1903.' },
+    },
+  },
   'fredericksburg-1862': {
     place: 'Fredericksburg, Virginia',
     wikipedia: wiki('Battle_of_Fredericksburg'),

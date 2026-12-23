@@ -35,6 +35,7 @@ export const BATTLE_PLACES: Record<string, LatLon> = {
   'iuka-1862': [34.8, -88.2],
   'corinth-1862': [34.93, -88.52],
   'perryville-1862': [37.67, -84.97],
+  'prairie-grove-1862': [35.98, -94.31],
   'fredericksburg-1862': [38.3, -77.47],
   'stones-river-1862': [35.88, -86.43],
   'galveston-1863': [29.3, -94.79],

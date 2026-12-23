@@ -197,6 +197,9 @@ const LOOKS: Record<string, Look> = {
   blunt: { face: 'round', hair: BROWN, style: 'short', moustache: 'thick', beard: 'goatee', brow: 'stern' },
   jennison: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'thick', brow: 'stern' },
   fagan: { face: 'gaunt', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', brow: 'calm' },
+  // Prairie Grove
+  hindman: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'goatee', moustache: 'thick', brow: 'stern' },
+  herron: { face: 'gaunt', hair: BROWN, style: 'short', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   // Jonesborough
   dgovan: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
   jhlewis: { face: 'round', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
@@ -725,7 +728,7 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
   },
 ];
 /** Portraits made ahead of their battles. The Gallery leaves them out until scenario/people.ts has them; then they can go from here, in any order. */
-const WAITING = new Set(['hindman', 'herron', 'ahterry', 'wlamb', 'nmcurtis', 'gpennypacker']);
+const WAITING = new Set(['ahterry', 'wlamb', 'nmcurtis', 'gpennypacker']);
 /** Everyone with a generated portrait or a drawing of their own, except the spare faces for random battles and those in WAITING. The Gallery shows them all. */
 export const portraitIds = (): string[] => [...new Set([...SHEETS.filter((s) => s.key !== 'portraits-random').flatMap((s) => s.who), ...Object.keys(LOOKS)])].filter((id) => !WAITING.has(id));
 
@@ -768,6 +771,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'iuka-1862': ['gun', 'skirmish', 'camp'],
   'corinth-1862': ['train', 'fort', 'charge'],
   'perryville-1862': ['skirmish', 'gun', 'officer'],
+  'prairie-grove-1862': ['charge', 'gun', 'horsemen'],
   'fredericksburg-1862': ['charge', 'gun', 'infantry'],
   'stones-river-1862': ['gun', 'camp', 'charge'],
   'galveston-1863': ['ironclad', 'gun', 'charge'],

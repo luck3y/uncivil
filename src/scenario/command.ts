@@ -494,6 +494,19 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 20, y: 10 } }),
   ],
 
+  'prairie-grove-1862': [
+    army('Army of the Frontier', 'Blunt', '', [
+      div('1st Division', 'Blunt', 'u_wickersham u_weer u_cloud u_wattles u_rabb u_tenney'),
+      div('2nd Division', 'Daniel Huston Jr.', 'u_jgclark u_dye u_mlharrison'),
+      div('3rd Division', 'Francis J. Herron', 'u_orme u_bertram u_murphy u_foust u_mcnulta'),
+    ], { at: 'away' }),
+    army('First Corps, Trans-Mississippi Army', 'Thomas C. Hindman', '', [
+      div("Shoup's Division", 'Francis Shoup', 'c_fagan c_mcrae c_blocher c_west'),
+      div("Frost's Division", 'Daniel M. Frost', 'c_parsons c_shaver c_tilden'),
+      div("Marmaduke's Cavalry", 'Marmaduke', 'c_shelby c_macdonald c_bledsoe c_monroe'),
+      div("Roane's Reserve", 'John S. Roane', 'c_roane'),
+    ], { at: { x: 12, y: 11 } }),
+  ],
   'fredericksburg-1862': [
     army('Army of the Potomac', 'Burnside', 'u_hunt', [
       corps('II Corps', 'Couch', 'u_hazard', [

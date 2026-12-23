@@ -1,0 +1,312 @@
+// The Battle of Prairie Grove, December 7, 1862
+//
+// One tile is roughly 250 yards, and north is up. A unit is a brigade, though the brigades here were small. Hindman has got between two Union armies, which was
+// the plan, and then sits down on a ridge between them, which was not. Herron comes over the Illinois River from the east with men who have marched
+// more than a hundred miles in three days. Blunt is twelve miles away and has been guarding the wrong road.
+//
+// The Union side wants the Borden house, in the middle of the ridge. The Confederates want the ford, which is the only way home for Herron.
+//
+// Real: the march; that many of Herron's men fell asleep on their feet; that a good part of the Confederate cavalry wore blue coats that they had captured;
+// that Shelby was captured in the morning and rescued a few minutes later; that Hindman scolded Shoup for not attacking, and then left him where he was;
+// that Holmes had called General Roane "useless as a commander"; that Totten had been called away to be a witness at a court-martial; that Wickersham took a
+// wrong turning, which turned out to be the best road; that Blunt's division was made up of Kansans, Cherokees, Creeks, Seminoles and others, and had Black men in it; and
+// that Hindman had no ammunition for a second day. What they say here is made up.
+//
+// Main source: Wikipedia's "Battle of Prairie Grove", and its articles on the men.
+//
+// Map legend:  .=prairie and corn  ==road  f=woods  h=the ridge  ~=Illinois River  F=ford  s=fences  o=farms  t=Rhea's Mill
+//              *=the two objectives: the Borden house, and the ford
+
+import type { GameState, Scenario, Side } from '../engine/types';
+import { PRAIRIE_GROVE_HISTORY } from './prairiegroveHistory';
+
+const unit = (s: GameState, id: string) => s.units.find((u) => u.id === id);
+const left = (s: GameState, sd: Side) => s.units.filter((u) => u.side === sd).reduce((a, u) => a + u.hp, 0) / s.fielded[sd];
+const hold = (x: number, y: number, radius = 0) => ({ kind: 'defend' as const, x, y, radius });
+/** Stays near here until turn `untilTurn`, as it did in the real battle, when the computer plays. */
+const until = (x: number, y: number, untilTurn: number, radius = 0) => ({ kind: 'defend' as const, x, y, radius, untilTurn });
+
+export const PRAIRIE_GROVE: Scenario = {
+  id: 'prairie-grove-1862',
+  title: 'Prairie Grove',
+  date: 'December 7, 1862',
+  blurb:
+    'Thomas Hindman has marched around one Union army in the dark to destroy another before the two can meet. It is a very good plan, and it has worked. ' +
+    'Now he is in the middle, and has begun to wonder about that.',
+  history: PRAIRIE_GROVE_HISTORY,
+  terrainNames: { plain: 'Prairie', river: 'Illinois River', hill: 'Ridge', town: "Rhea's Mill", lane: 'Fence', house: 'Farm' },
+  width: 22,
+  height: 15,
+  map: [
+    '...f.....f.........~..',
+    '............f...f..F..',
+    '.tt...............f~.f',
+    '======.............~..',
+    '.....=..........o..~f.',
+    '.....==============*==',
+    '.f.......o...=.....~..',
+    '....o...ss..o=.....~..',
+    '......f...hhh*.hhf.~..',
+    'f....hhh.hffh=hffh.F..',
+    '...fhfffhff..=..ff.~..',
+    '...ff...======f...f~f.',
+    'f.......=o.f.......~..',
+    '..f..f..=....f...f.~.f',
+    '........=..........~..',
+  ],
+  labels: [
+    { text: 'The Borden house', aka: ['the house', 'the ridge'], x: 13.4, y: 7.3, area: [[13, 8, 13, 8]] },
+    { text: 'Illinois River', aka: ['the river'], x: 20, y: 7.5, area: [[19, 0, 19, 14, '~F*']] },
+    { text: 'The ford', aka: ['the ford'], x: 20.2, y: 5.7, area: [[19, 5, 19, 5]] },
+    { text: 'Fayetteville road', aka: ['the road'], x: 10.4, y: 4.6, area: [[5, 5, 21, 5]] },
+    { text: "Rhea's Mill", aka: ['the mill'], x: 1.6, y: 1.5, area: [[1, 2, 2, 2]] },
+    { text: 'Crawford\'s Prairie', x: 6.5, y: 2.2 },
+    { text: 'The church', x: 9, y: 12.7, area: [[9, 12, 9, 12]] },
+  ],
+  firstSide: 'union',
+  turnLimit: 12,
+  turnLimitWinner: 'confederate',
+  nightfall: 'It is dark, and Hindman still has the ridge.',
+  noRoutWhileWaiting: ['union'],
+  routThreshold: { union: 0.25, confederate: 0.2 },
+  objectives: [
+    { id: 'borden', name: 'the Borden house', x: 13, y: 8, owner: 'confederate', capturedBy: 'union' },
+    { id: 'ford', name: 'the ford', x: 19, y: 5, owner: 'union', capturedBy: 'confederate' },
+  ],
+
+  units: [
+    // ---- Union: Herron's division, which has walked here from Missouri ----
+    { id: 'u_orme', side: 'union', type: 'infantry', name: "Orme's Brigade", leader: 'Col. William Orme', x: 16, y: 6, hp: 79 },
+    { id: 'u_bertram', side: 'union', type: 'infantry', name: "Bertram's Brigade", leader: 'Lt. Col. Henry Bertram', x: 14, y: 5, hp: 79 },
+    { id: 'u_murphy', side: 'union', type: 'artillery', name: "Murphy's Missouri Battery", leader: 'Capt. David Murphy', x: 16, y: 5, hp: 89 },
+    { id: 'u_foust', side: 'union', type: 'artillery', name: "Foust's Missouri Battery", leader: 'Capt. Nicholas Foust', x: 14, y: 4, hp: 87 },
+
+    // ---- Union: Huston's division, behind it ----
+    { id: 'u_jgclark', side: 'union', type: 'infantry', name: "Clark's Brigade (26th Indiana)", leader: 'Col. John G. Clark', x: 18, y: 5, hp: 75 },
+    { id: 'u_dye', side: 'union', type: 'infantry', name: "Dye's Brigade (37th Illinois)", leader: 'Col. William Dye', x: 18, y: 4, hp: 77 },
+    { id: 'u_mlharrison', side: 'union', type: 'cavalry', name: 'Loyal Arkansas Cavalry (Harrison)', leader: 'Col. M. La Rue Harrison', x: 18, y: 7, hp: 51 },
+
+    // ---- Confederate: Shoup's division, on the ridge by the Borden house ----
+    { id: 'c_fagan', side: 'confederate', type: 'infantry', name: "Fagan's Arkansans", leader: 'Brig. Gen. James Fagan', x: 12, y: 8, hp: 83, order: until(12, 8, 4, 1) },
+    { id: 'c_mcrae', side: 'confederate', type: 'infantry', name: "McRae's Arkansans", leader: 'Brig. Gen. Dandridge McRae', x: 14, y: 9, hp: 79, order: until(14, 8, 4, 1) },
+    { id: 'c_blocher', side: 'confederate', type: 'artillery', name: "Blocher's Arkansas Battery", leader: 'Capt. William Blocher', x: 13, y: 8, hp: 73, order: hold(13, 8) },
+    { id: 'c_west', side: 'confederate', type: 'artillery', name: "West's Arkansas Battery", leader: 'Capt. Henry West', x: 10, y: 9, hp: 69, order: hold(10, 9, 1) },
+
+    // ---- Confederate: Marmaduke's cavalry ----
+    { id: 'c_shelby', side: 'confederate', type: 'cavalry', name: "Shelby's Missourians", leader: 'Col. Joseph Shelby', x: 16, y: 8, hp: 85, order: until(16, 8, 4, 1) },
+    { id: 'c_macdonald', side: 'confederate', type: 'cavalry', name: "MacDonald's Missourians", leader: 'Col. Emmett MacDonald', x: 17, y: 9, hp: 71, order: until(17, 9, 4, 1) },
+    { id: 'c_bledsoe', side: 'confederate', type: 'horse', name: "Bledsoe's Missouri Guns", leader: 'Capt. Joseph Bledsoe', x: 15, y: 9, hp: 69, order: hold(15, 9, 1) },
+
+    // ---- Confederate: Frost's division, facing the other way in case of Blunt ----
+    { id: 'c_parsons', side: 'confederate', type: 'infantry', name: "Parsons's Missourians", leader: 'Brig. Gen. Mosby Parsons', x: 8, y: 10, hp: 85, order: until(8, 10, 5, 1) },
+    { id: 'c_shaver', side: 'confederate', type: 'infantry', name: "Shaver's Arkansans", leader: 'Col. Robert Shaver', x: 6, y: 10, hp: 77, order: until(6, 10, 6, 1) },
+    { id: 'c_tilden', side: 'confederate', type: 'artillery', name: "Tilden's Missouri Battery", leader: 'Capt. Charles Tilden', x: 7, y: 10, hp: 73, order: hold(7, 10, 1) },
+    { id: 'c_roane', side: 'confederate', type: 'infantry', name: "Roane's Texans, dismounted", leader: 'Brig. Gen. John Roane', x: 8, y: 12, hp: 65, order: until(8, 12, 6, 1) },
+  ],
+
+  reinforcements: [
+    {
+      turn: 5,
+      side: 'union',
+      units: [
+        { id: 'u_wickersham', side: 'union', type: 'cavalry', name: "Wickersham's Cavalry", leader: 'Col. Dudley Wickersham', x: 0, y: 3, hp: 83 },
+      ],
+    },
+    {
+      turn: 6,
+      side: 'union',
+      units: [
+        { id: 'u_weer', side: 'union', type: 'infantry', name: "Weer's Kansans", leader: 'Col. William Weer', x: 0, y: 3, hp: 85 },
+        { id: 'u_cloud', side: 'union', type: 'infantry', name: "Cloud's Kansans", leader: 'Col. William Cloud', x: 0, y: 4, hp: 85 },
+        { id: 'u_wattles', side: 'union', type: 'infantry', name: '1st Indian Home Guard (Wattles)', leader: 'Lt. Col. Stephen Wattles', x: 0, y: 5, hp: 73 },
+        { id: 'u_rabb', side: 'union', type: 'artillery', name: "Rabb's 2nd Indiana Battery", leader: 'Capt. John Rabb', x: 0, y: 2, hp: 89 },
+      ],
+    },
+    {
+      turn: 7,
+      side: 'union',
+      units: [
+        { id: 'u_tenney', side: 'union', type: 'artillery', name: "Tenney's Kansas Battery", leader: 'Lt. Marcus Tenney', x: 0, y: 3, hp: 87 },
+      ],
+    },
+  ],
+
+  characters: [
+    { id: 'herron', name: 'Francis J. Herron', title: 'Brig. Gen., 2nd and 3rd Divisions', side: 'union', units: ['u_orme', 'u_bertram', 'u_murphy', 'u_foust', 'u_jgclark', 'u_dye', 'u_mlharrison'] },
+    { id: 'blunt', name: 'James G. Blunt', title: 'Brig. Gen., Army of the Frontier', side: 'union', units: ['u_wickersham', 'u_weer', 'u_cloud', 'u_wattles', 'u_rabb', 'u_tenney'] },
+    { id: 'hindman', name: 'Thomas C. Hindman', title: 'Maj. Gen., Trans-Mississippi Army', side: 'confederate', units: ['c_parsons', 'c_shaver', 'c_tilden', 'c_roane', 'c_mcrae', 'c_blocher', 'c_west'], at: { x: 12, y: 11 } },
+    { id: 'marmaduke', name: 'John S. Marmaduke', title: 'Brig. Gen., cavalry', side: 'confederate', units: ['c_macdonald', 'c_bledsoe'] },
+    { id: 'shelby', name: 'Jo Shelby', title: 'Col., Missouri cavalry brigade', side: 'confederate', units: ['c_shelby'] },
+    { id: 'fagan', name: 'James F. Fagan', title: 'Brig. Gen., Arkansas brigade', side: 'confederate', units: ['c_fagan'] },
+    { id: 'narrator', name: 'December 1862', title: '', side: 'neutral' },
+  ],
+
+  briefing: {
+    union: [
+      'You command the Army of the Frontier, in two halves with the enemy between them.',
+      "Herron's half is here. It has marched a hundred and ten miles in three days, and only one man in two is still with it. The enemy on the ridge is stronger than it looks.",
+      "Blunt's half comes from the west, by Rhea's Mill, from turn 5. Until then keep Herron's men alive, and use his guns. They shoot farther than the enemy's.",
+      'Do not lose the ford. It is the only road home.',
+      'VICTORY: Capture the Borden house on the ridge, or break the Confederate army (reduce it below 20% strength).',
+      'DEFEAT: The Confederates capture the ford, night falls (the end of turn 12), or your army falls below 25% strength once all of it has come.',
+    ],
+    confederate: [
+      'You command the Trans-Mississippi Army, which is badly shod, badly fed, and exactly where you wanted it.',
+      "Herron is in front of you, tired and alone. Blunt will be here from turn 5, from the west, and he will be neither.",
+      'You may stay on the ridge until dark. Or you may go down, beat Herron at the ford, and be back in time for Blunt. That was the plan.',
+      "Frost's division is on your left, looking for Blunt. Move it when you dare.",
+      'VICTORY: Capture the ford, hold the Borden house until night (the end of turn 12), or break the Union army (reduce it below 25% strength, once all of it has come).',
+      'DEFEAT: The Union captures the Borden house, or your army falls below 20% strength.',
+    ],
+  },
+
+  events: [
+    {
+      id: 'intro',
+      trigger: 'start',
+      when: () => true,
+      lines: [
+        { speaker: 'narrator', text: 'Sunday morning in Arkansas, and bitterly cold. General Herron is twenty-five years old, and has brought two divisions over the mountains from Missouri in three days. They were cheered at every village. At the last one, nobody had the breath to cheer back.' },
+        { speaker: 'herron', text: 'Why has the line stopped?' },
+        { speaker: 'narrator', text: 'It has not stopped, General. It is asleep.' },
+        { speaker: 'herron', text: 'Then fire the guns over their heads. It will do for the enemy as well.' },
+      ],
+    },
+    {
+      id: 'shelby_morning',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 1,
+      lines: [
+        { speaker: 'marmaduke', text: 'I heard that you had been captured, Colonel.', to: 'shelby' },
+        { speaker: 'shelby', text: 'Only for a few minutes, sir. It was all a confusion about coats. Half of my men are in blue ones.' },
+        { speaker: 'marmaduke', text: 'And how did you know your own men?' },
+        { speaker: 'shelby', text: 'They were the ones with no shoes.' },
+      ],
+    },
+    {
+      id: 'nerves',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 2,
+      lines: [
+        { speaker: 'fagan', text: 'Shall we go down and attack them, General?', to: 'hindman' },
+        { speaker: 'hindman', text: 'Certainly! That is the whole plan! Why has nobody attacked?' },
+        { speaker: 'fagan', text: 'You have not ordered it, sir.' },
+        { speaker: 'hindman', text: 'Quite right. Stay where you are.', aside: '(This is roughly what happened to General Shoup.)' },
+      ],
+    },
+    {
+      id: 'orchard',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 3 && !!unit(s, 'u_bertram'),
+      lines: [
+        { speaker: 'herron', text: 'Take the 20th Wisconsin and the 19th Iowa up through the orchard, and bring me that battery!' },
+        { speaker: 'narrator', text: 'In the real battle they took it, and found the rest of the Confederate army standing behind it. Each regiment lost about half its men in a few minutes.' },
+      ],
+    },
+    {
+      id: 'blunt_hears',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 4,
+      lines: [
+        { speaker: 'blunt', text: 'There is a whole army somewhere on this road, and I have stood in front of it since dawn. Where is it?' },
+        { speaker: 'narrator', text: 'It has gone around you, General. It went in the night. Four hundred men have been keeping up the campfires.' },
+        { speaker: 'blunt', text: 'And what is that noise?' },
+        { speaker: 'narrator', text: 'That is General Herron, whom you sent for.' },
+      ],
+    },
+    {
+      id: 'wrong_turn',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 5,
+      lines: [
+        { speaker: 'blunt', text: 'Colonel Wickersham! I sent you by the main road!' },
+        { speaker: 'narrator', text: 'The colonel had taken the wrong turning, and five thousand men had followed him. It was the only road that the enemy was not watching.' },
+        { speaker: 'blunt', text: 'Then I congratulate you, sir, and I shall speak to you afterward!' },
+      ],
+    },
+    {
+      id: 'blunt_comes',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 6,
+      lines: [
+        { speaker: 'blunt', text: 'Leave the road! Go straight for the guns!' },
+        { speaker: 'herron', text: 'General Blunt! I thought that I had come to rescue you!', to: 'blunt' },
+        { speaker: 'blunt', text: 'You have! Stay there, and I shall rescue you back!' },
+      ],
+    },
+    {
+      id: 'blunt_seen',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 6,
+      lines: [
+        { speaker: 'hindman', text: 'That is Blunt. He is early.' },
+        { speaker: 'marmaduke', text: 'He is six hours late, sir. We have been waiting for him since breakfast.' },
+        { speaker: 'hindman', text: 'Who is on our left?' },
+        { speaker: 'marmaduke', text: 'General Roane, sir, of whom General Holmes once wrote a short report.', aside: '("Useless as a commander." This is real.)' },
+      ],
+    },
+    {
+      id: 'ford_shaken',
+      trigger: 'afterAction',
+      when: (s) => s.objectives[1].capturePoints <= 10,
+      lines: [
+        { speaker: 'herron', text: 'They are at the ford! I am not walking home the long way! Every man to the river!' },
+        { speaker: 'shelby', text: 'Mind the water, boys! It is wet, and it is ours!' },
+      ],
+    },
+    {
+      id: 'borden_shaken',
+      trigger: 'afterAction',
+      when: (s) => s.objectives[0].capturePoints <= 10,
+      lines: [
+        { speaker: 'fagan', text: "They are in Mr. Borden's orchard again!" },
+        { speaker: 'hindman', text: 'Then get them out of it again!' },
+      ],
+    },
+    {
+      id: 'ammunition',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'confederate' && s.turn === 10,
+      lines: [
+        { speaker: 'marmaduke', text: 'We have enough cartridges for today, sir.' },
+        { speaker: 'hindman', text: 'And for tomorrow?' },
+        { speaker: 'marmaduke', text: 'I had hoped that you would not ask about tomorrow.' },
+      ],
+    },
+    {
+      id: 'confed_wavering',
+      trigger: 'afterAction',
+      when: (s) => left(s, 'confederate') < 0.5,
+      lines: [
+        { speaker: 'fagan', text: 'The conscripts are leaving, General.' },
+        { speaker: 'hindman', text: 'In which direction?' },
+        { speaker: 'fagan', text: 'Home, sir. They live here.' },
+      ],
+    },
+  ],
+
+  edge: {
+    union: {
+      text: "Because Perryville was won and Kentucky is safe, Curtis can spare more men from Missouri: the 94th Illinois is up with Herron.",
+      unit: { id: 'u_mcnulta', side: 'union', type: 'infantry', name: "94th Illinois (McNulta)", leader: 'Lt. Col. John McNulta', x: 17, y: 4, hp: 60 },
+    },
+    confederate: {
+      text: "Because Perryville was won, the Union is looking the other way, and nobody missed the men at Reed's Mountain: Monroe's Arkansas cavalry has come back to the ridge.",
+      unit: { id: 'c_monroe', side: 'confederate', type: 'cavalry', name: "Monroe's Arkansans", leader: 'Col. James Monroe', x: 11, y: 10, hp: 58 },
+    },
+  },
+
+  outro: {
+    union: [
+      { speaker: 'herron', text: 'We have it! Tell the men that they may sit down!' },
+      { speaker: 'blunt', text: 'They sat down an hour ago, General. They are snoring.' },
+      { speaker: 'narrator', text: 'In the real battle neither side took anything. In the night Hindman wrapped blankets around the wheels of his guns and crept away, and northwest Arkansas belonged to the Union. Herron became the youngest major general in the army.' },
+    ],
+    confederate: [
+      { speaker: 'hindman', text: 'You see? I said from the beginning that we should do exactly this.' },
+      { speaker: 'fagan', text: 'Which of the plans was that, sir?' },
+      { speaker: 'hindman', text: 'The one that worked.' },
+      { speaker: 'narrator', text: 'In the real battle he held the ridge until dark, and had no bread and no cartridges left for the morning. So he went home with a victory, and lost the campaign, and a great part of his army went home too, without asking him.' },
+    ],
+  },
+};

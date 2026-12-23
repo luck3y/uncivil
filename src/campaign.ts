@@ -352,6 +352,7 @@ const WEST = new Set([
   'atlanta-1864',
   'mobile-bay-1864',
   'jonesborough-1864',
+  'prairie-grove-1862',
   'westport-1864',
   'resaca-1864',
   'franklin-1864',

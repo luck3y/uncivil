@@ -53,6 +53,7 @@ import { SAILORS_CREEK } from './sailorscreek';
 import { PETERSBURG } from './petersburg';
 import { THIRD_WINCHESTER } from './thirdwinchester';
 import { WESTPORT } from './westport';
+import { PRAIRIE_GROVE } from './prairiegrove';
 import { RESACA } from './resaca';
 import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
@@ -66,7 +67,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, RESACA, COLD_HARBOR, PETERSBURG, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, JONESBOROUGH, THIRD_WINCHESTER, CEDAR_CREEK, WESTPORT, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, PRAIRIE_GROVE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, RESACA, COLD_HARBOR, PETERSBURG, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, JONESBOROUGH, THIRD_WINCHESTER, CEDAR_CREEK, WESTPORT, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -212,6 +213,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "In the West, Braxton Bragg has marched an army into Kentucky, to bring the state into the Confederacy. Don Carlos Buell has followed him for five hundred miles, so slowly that Washington has already fired him once, and taken it back. There has been no rain since the summer. Both armies are looking for water.",
     confederate:
       "In the West, Braxton Bragg has marched an army all the way into Kentucky. He has brought fifteen thousand extra rifles for the Kentuckians who would come running to join him. They have mostly come to look. Now Buell's army is close behind, and Bragg has spread his own men over half the state to look for it.",
+  },
+  [PRAIRIE_GROVE.id]: {
+    union:
+      "While everybody has been looking at Kentucky, there is a war on in the mountains between Missouri and Arkansas, with a few thousand men on each side, and nothing to eat. James Blunt, a doctor from Kansas, has gone too far into Arkansas. The rest of his army is a hundred and ten miles behind him. He has sent for it, and it is coming on foot.",
+    confederate:
+      "Thomas Hindman was sent to Arkansas in the spring to defend it with an army that did not exist. He made one, by conscription and by shouting, until the leading citizens begged Richmond to take him away. He has been told to send his men to Vicksburg. He has answered that he has something to do first.",
   },
   [FREDERICKSBURG.id]: {
     union:

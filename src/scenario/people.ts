@@ -124,6 +124,9 @@ const LIVES: Record<string, [page: string, years: string]> = {
   blunt: ['James_G._Blunt', '1826–1881'],
   jennison: ['Charles_R._Jennison', '1834–1884'],
   fagan: ['James_Fleming_Fagan', '1828–1893'],
+  // Prairie Grove
+  hindman: ['Thomas_C._Hindman', '1828–1868'],
+  herron: ['Francis_J._Herron', '1837–1902'],
   // Jonesborough
   baird: ['Absalom_Baird', '1824–1905'],
   dgovan: ['Daniel_Govan', '1829–1911'],

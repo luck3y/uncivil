@@ -339,11 +339,11 @@ export const FREDERICKSBURG: Scenario = {
 
   edge: {
     union: {
-      text: "Your win at Perryville has kept Kentucky safe, and regiments can come east: Hawkins's brigade, with its New York Zouaves, is in the town too.",
+      text: "Your win at Prairie Grove has kept Missouri safe, and nobody has to be sent west: Hawkins's brigade, with its New York Zouaves, is in the town too.",
       unit: { id: 'u_hawkins', side: 'union', type: 'infantry', name: "Getty's 1st Brigade (Hawkins)", leader: 'Col. Rush Hawkins', x: 13, y: 7, hp: 85, order: { kind: 'defend', x: 13, y: 7, radius: 2, untilTurn: 4 } },
     },
     confederate: {
-      text: "Your win at Perryville has sent Lee horses and good Kentucky shoes: Anderson's Georgians stand ready in the center.",
+      text: "Your win at Prairie Grove has opened the road to Missouri, and Washington is looking the wrong way: Anderson's Georgians stand ready in the center.",
       unit: { id: 'c_gtanderson', side: 'confederate', type: 'infantry', name: "Anderson's Georgians", leader: 'Brig. Gen. George T. Anderson', x: 5, y: 9, hp: 85, order: { kind: 'defend', x: 6, y: 9, radius: 2 } },
     },
   },

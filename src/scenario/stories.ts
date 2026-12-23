@@ -166,6 +166,12 @@ export const STORIES: Record<string, Story> = {
   fagan: {
     note: 'A farmer from Arkansas who had fought in Mexico, and led infantry at Shiloh, Prairie Grove and Helena before he was given horsemen. In 1875 President Grant made him a United States marshal, under the hanging judge at Fort Smith, and he hired Bass Reeves, one of the first Black deputies in the West, and probably the best.',
   },
+  hindman: {
+    note: 'A very short congressman from Helena, Arkansas, who is said to have worn pink kid gloves, and quarreled with everyone taller. In 1862 he took over a district with no army, no arms and no money, and made all three by declaring martial law. It worked, and the people of Arkansas never forgave him. In 1868 somebody shot him through the window of his own house. It was never found out who.',
+  },
+  herron: {
+    note: 'A banker from Dubuque who was wounded and captured at Pea Ridge, and got the Medal of Honor for it. After Prairie Grove he was the youngest major general in the war. He was one of the three generals who led the army into Vicksburg. Later he was a lawyer in New York. The story that he died a pauper in a tenement is probably wrong: it was a respectable address.',
+  },
   dgovan: {
     note: "He dug for gold in California in 1849, and was a deputy sheriff in Sacramento before he grew cotton in Arkansas. He led his brigade under Cleburne to the end. At Jonesborough he was captured with most of it, and was exchanged within weeks for George Stoneman, a Union general who had been captured in a raid that was meant to free prisoners. He had fourteen children.",
   },
