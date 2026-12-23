@@ -5,8 +5,8 @@ import { music } from './music';
 import { sfx } from './sfx';
 
 /** How loud the loudest of them are. In a battle a cannon is 1.8. */
-const CANNON = 0.3;
-const VOLLEY = 0.26;
+const CANNON = 0.6;
+const VOLLEY = 0.55;
 /** How many of the times something is heard, it is a volley. */
 const VOLLEYS = 0.3;
 /** How often the other army answers a battery. */

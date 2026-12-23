@@ -199,13 +199,13 @@ export class SfxSynth {
   }
 
   /**
-   * A gun or a volley from the armies across the field on the menus: a few hundred yards off, so the crack is gone but not the thump.
+   * A gun or a volley from the armies across the field on the menus: a few hundred yards off, so the crack is a little duller than in a battle.
    * `side` is where it is, from -1 on the left to 1 on the right. Silent without its clips.
    */
   acrossTheField(what: 'cannon' | 'volley', at: number, vol: number, side: number) {
     const air = this.ctx.createBiquadFilter();
     air.type = 'lowpass';
-    air.frequency.value = what === 'cannon' ? 1300 : 2400;
+    air.frequency.value = what === 'cannon' ? 2800 : 5500;
     const pan = this.ctx.createStereoPanner();
     pan.pan.value = side;
     air.connect(pan).connect(this.out);
