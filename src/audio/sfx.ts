@@ -4,6 +4,7 @@
 // game's shared, mutable player.
 
 import type { UnitType } from '../engine/types';
+import { setSinger, songTime, type SungLine } from './brevet';
 import { Clips } from './clips';
 import { music } from './music';
 import { getDialogVoice, loudness } from '../ui/settings';
@@ -298,6 +299,69 @@ export class SfxSynth {
   }
 
   // ---- dialog -------------------------------------------------------------
+
+  /** Sing a line on its notes, one syllable to each, in the same mumbling voice as `talk`. Returns the gain, to cut it off. */
+  sing(at: number, line: SungLine, v: Voice, octave = 0, level = 1): GainNode {
+    const ctx = this.ctx;
+    const voice = ctx.createGain();
+    voice.gain.value = level;
+    const muffle = ctx.createBiquadFilter();
+    muffle.type = 'lowpass';
+    muffle.frequency.value = 3800;
+    muffle.connect(voice).connect(this.out);
+    const throat = ctx.createGain();
+    throat.gain.setValueAtTime(0, at);
+    const osc = ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.detune.value = (v.seed % 5) * 4 - 8;
+    osc.connect(throat);
+    const wobble = ctx.createOscillator();
+    wobble.frequency.value = 5.6;
+    const depth = ctx.createGain();
+    depth.gain.value = 14;
+    wobble.connect(depth).connect(osc.detune);
+    const formants = [1, 0.75, 0.35].map((g, i) => {
+      const f = ctx.createBiquadFilter();
+      f.type = 'bandpass';
+      f.Q.value = [4, 8, 9][i];
+      f.frequency.setValueAtTime(MOUTH.m[i] * v.size, at);
+      const out = ctx.createGain();
+      out.gain.value = g * 1.2;
+      throat.connect(f).connect(out).connect(muffle);
+      return f;
+    });
+    const chest = ctx.createBiquadFilter();
+    chest.type = 'lowpass';
+    chest.frequency.value = 420;
+    const body = ctx.createGain();
+    body.gain.value = 0.3;
+    throat.connect(chest).connect(body).connect(muffle);
+    const from = line.notes[0].t;
+    let end = at;
+    line.notes.forEach((n, i) => {
+      const t = at + songTime(n.t - from);
+      const d = songTime(n.d);
+      const word = n.syllable.toLowerCase();
+      const first = word[0];
+      const vowel = word.match(/[aeiou]|y(?!.*[aeiou])/)?.[0] ?? 'e';
+      // a consonant shuts the mouth for a moment, and some of them hiss
+      const shut = /[aeiou]/.test(first) ? 0.45 : /[mnlrwy]/.test(first) ? 0.3 : 0.04;
+      throat.gain.setTargetAtTime(shut, t, 0.008);
+      if (/[sfhctkp]/.test(first)) this.noise(t, /[sf]/.test(first) ? 0.06 : 0.025, 0.13, { type: 'bandpass', freq: /[sc]/.test(first) ? 5200 : 2600, q: 1, attack: 0.004, out: voice });
+      const strong = i % 2 === 1; // every second syllable has the stress
+      throat.gain.setTargetAtTime(strong ? 1 : 0.72, t + 0.03, 0.012);
+      osc.frequency.setTargetAtTime(440 * 2 ** ((n.midi + octave * 12 - 69) / 12), t, 0.012);
+      formants.forEach((f, k) => f.frequency.setTargetAtTime(MOUTH[vowel][k] * v.size, t + 0.02, 0.018));
+      if (/[mn]$/.test(word)) formants.forEach((f, k) => f.frequency.setTargetAtTime(MOUTH.m[k] * v.size, t + d * 0.75, 0.015));
+      end = t + d;
+    });
+    throat.gain.setTargetAtTime(0, end - 0.05, 0.03);
+    for (const s of [osc, wobble]) {
+      s.start(at);
+      s.stop(end + 0.25);
+    }
+    return voice;
+  }
 
   /**
    * Mumble a line the way game characters do: not the whole text, but a quick
@@ -621,7 +685,22 @@ class SfxPlayer {
     this.play((s, t) => (this.voice = s.talk(t, text, voice)), 'speech');
   }
 
+  /** Everyone singing now. */
+  private choir: GainNode[] = [];
+
+  /** Sing one line of Chamberlain's song: alone, or with all his men. */
+  sing(line: SungLine, at: number) {
+    if (!music.isEnabled || !loudness('music')) return;
+    this.play((s) => {
+      const men = [{ size: 1, octave: 0, level: line.all ? 0.45 : 0.65, seed: 2 }];
+      if (line.all) men.push({ size: 0.9, octave: -1, level: 0.35, seed: 1 }, { size: 1.12, octave: 0, level: 0.32, seed: 4 }, { size: 0.95, octave: 0, level: 0.32, seed: 0 });
+      this.choir = men.map((m, i) => s.sing(at + i * 0.012, line, { pitch: 110, size: m.size, speed: 1, rough: 0, seed: m.seed }, m.octave, m.level));
+    }, 'speech');
+  }
+
   hush() {
+    for (const g of this.choir) g.gain.setTargetAtTime(0, g.context.currentTime, 0.015);
+    this.choir = [];
     stopSaying();
     if (this.voice) this.voice.gain.setTargetAtTime(0, this.voice.context.currentTime, 0.015);
     this.voice = null;
@@ -656,3 +735,4 @@ class SfxPlayer {
 
 /** One shared player for the whole game. */
 export const sfx = new SfxPlayer();
+setSinger((line, at) => sfx.sing(line, at));

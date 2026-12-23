@@ -57,6 +57,11 @@ until it runs into something absurd.
   general only by brevet, an honorary rank. So the famous song nearly fits him, and correcting it ruins the
   meter: "the chorus would need a footnote". *How it works:* pedantry as the punchline. The more exact the
   history gets, the worse the song does.
+  He sings it now, from his page in the Gallery, to Sullivan's tune, with a cannonball for a bouncing ball. The
+  footnote is there, beside the words. *How the song works:* he is modest about everything except the grammar. The
+  facts are true, the obituaries included, so the jokes need only point at them, and the one thing he did that
+  isn't funny, the salute at Appomattox, is told straight. The men then rhyme "inaccurate" with "inaccuraccurate",
+  because the tune needs two more syllables and nobody has any.
 - **McClellan's arithmetic.** He really did believe himself outnumbered when he had far more men. So he can hear any
   number, about anything, and ask for reinforcements: "McClellan heard 'one to five' and has already wired
   Washington for another fifty thousand men." *How it works:* one true flaw, applied where it doesn't belong.

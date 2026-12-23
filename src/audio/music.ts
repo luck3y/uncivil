@@ -4,6 +4,7 @@
 
 import { arrange, type Performance } from './arrange';
 import { Band } from './band';
+import { BREVET_TUNE, patter } from './brevet';
 import { crabPerformance, CRAB_TUNE } from './crabTune';
 import { fieldMusic } from './fieldMusic';
 import { loudness } from '../ui/settings';
@@ -18,9 +19,9 @@ type GameList = 'title' | 'campaign' | 'battle' | 'crab' | 'defeat' | 'costly';
 type Side = 'union' | 'confederate';
 
 /** Every tune in the game. */
-export const ALL_TUNES: TuneDef[] = [TITLE_TUNE, ...MENU_TUNES, CAMPAIGN_TUNE, ...MARCHES, DEFEAT_TUNE, COSTLY_TUNE, CRAB_TUNE];
+export const ALL_TUNES: TuneDef[] = [TITLE_TUNE, ...MENU_TUNES, CAMPAIGN_TUNE, ...MARCHES, DEFEAT_TUNE, COSTLY_TUNE, BREVET_TUNE, CRAB_TUNE];
 
-const perform = (def: TuneDef) => (def.style === 'bugle' ? loneBugle(def) : def.style === 'parlor' ? parlor(def) : fieldMusic(def));
+const perform = (def: TuneDef) => (def.style === 'patter' ? patter() : def.style === 'bugle' ? loneBugle(def) : def.style === 'parlor' ? parlor(def) : fieldMusic(def));
 
 /** Seconds a tune lasts as the game plays it. For the crab's, one time round. */
 export const tuneLength = (def: TuneDef) => (def === CRAB_TUNE ? crabPerformance() : perform(def)).length;

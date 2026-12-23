@@ -17,8 +17,8 @@
 //
 // To add a tune: paste its ABC (single melody line), give it a tempo, done.
 
-/** Who plays it: fife and drums (fieldMusic.ts), the parlor band, or one bugle (both in parlor.ts). */
-export type Style = 'fife' | 'parlor' | 'bugle';
+/** Who plays it: fife and drums (fieldMusic.ts), the parlor band, one bugle (both in parlor.ts), or Chamberlain and his men (brevet.ts). */
+export type Style = 'fife' | 'parlor' | 'bugle' | 'patter';
 
 /** When a tune is heard. */
 export type Where = 'menus' | 'campaign' | 'battle' | 'defeat' | 'costly';

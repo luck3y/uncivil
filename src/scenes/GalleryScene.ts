@@ -1,6 +1,8 @@
 import * as Phaser from 'phaser';
 import { ALL_TUNES, music, tuneLength } from '../audio/music';
+import { BREVET_TUNE } from '../audio/brevet';
 import { CRAB_TUNE } from '../audio/crabTune';
+import { brevetSong } from '../ui/brevetSong';
 import type { TuneDef } from '../audio/tunes';
 import { sfx } from '../audio/sfx';
 import { leadsInBattle } from '../scenario/forces';
@@ -68,6 +70,8 @@ export class GalleryScene extends Phaser.Scene {
   private people: Person[] = [];
   private grid: Phaser.GameObjects.Container | null = null;
   private detail: Phaser.GameObjects.Container | null = null;
+  /** Chamberlain singing, over his page. */
+  private song: Phaser.GameObjects.Container | null = null;
 
   constructor() {
     super('gallery');
@@ -80,6 +84,7 @@ export class GalleryScene extends Phaser.Scene {
   create() {
     this.grid = null;
     this.detail = null;
+    this.song = null;
     this.progress = null;
     this.foot = null;
     this.tab = 'union';
@@ -109,7 +114,10 @@ export class GalleryScene extends Phaser.Scene {
     if (!phone) drawHeading(this, 'Gallery');
     music.play('title');
     const options = addAudioControls(this, GAME_W - 134, 14, 206, GAME_H - 52, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
-    const off = music.onChange(() => this.tab === 'music' && this.followTune());
+    const off = music.onChange(() => {
+      if (music.current?.id !== BREVET_TUNE.id) sfx.hush(); // nobody sings on after the band has stopped
+      if (this.tab === 'music') this.followTune();
+    });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       off();
       sfx.hush();
@@ -158,12 +166,12 @@ export class GalleryScene extends Phaser.Scene {
       },
       drag,
     });
-    const step = (people: number, rows: number) => (this.detail ? this.turnDetail(people) : this.tab === 'music' ? this.tuneBar.scrollTo(this.tuneRow + rows) : this.bar.scrollTo(this.row + rows));
+    const step = (people: number, rows: number) => (this.song ? undefined : this.detail ? this.turnDetail(people) : this.tab === 'music' ? this.tuneBar.scrollTo(this.tuneRow + rows) : this.bar.scrollTo(this.row + rows));
     this.input.keyboard?.on('keydown-LEFT', () => step(-1, -this.at.rows));
     this.input.keyboard?.on('keydown-RIGHT', () => step(1, this.at.rows));
     this.input.keyboard?.on('keydown-UP', () => step(-1, -1));
     this.input.keyboard?.on('keydown-DOWN', () => step(1, 1));
-    this.input.keyboard?.on('keydown-ESC', () => (this.detail ? this.closeDetail() : this.scene.start('title')));
+    this.input.keyboard?.on('keydown-ESC', () => (this.song ? this.closeSong() : this.detail ? this.closeDetail() : this.scene.start('title')));
     choose(0);
   }
 
@@ -200,7 +208,7 @@ export class GalleryScene extends Phaser.Scene {
         grid.add((this.progress = this.add.rectangle(left, y + tuneH - 10, tuneW, 4, 0xb8860b).setOrigin(0).setScale(0, 1)));
       }
       const seconds = Math.round(tuneLength(t));
-      const where = t === CRAB_TUNE ? 'The giant crab' : WHERE[t.where ?? 'battle'] + (t.side ? `  ·  ${SIDE_COLORS[t.side].name}` : '');
+      const where = t === CRAB_TUNE ? 'The giant crab' : t === BREVET_TUNE ? "Chamberlain's page" : WHERE[t.where ?? 'battle'] + (t.side ? `  ·  ${SIDE_COLORS[t.side].name}` : '');
       grid.add([
         makeButton(this, left + 10, y + 9, bw, bh, on ? 'Stop' : 'Play', () => (on ? music.stop() : music.playChosen([...tunes.slice(i), ...tunes.slice(0, i)])), { look: on ? 'gold' : 'cream', fontSize: big ? 24 : 17 }),
         this.add.text(left + bw + 30, y + y1, t.title, { ...lettering(s1, 'bold'), color: INK }),
@@ -263,6 +271,13 @@ export class GalleryScene extends Phaser.Scene {
   private drawnTag(x: number, y: number) {
     const text = this.add.text(0, 0, 'Drawn', { ...lettering(12, 'bold'), color: '#fff8e0' }).setOrigin(0.5);
     return this.add.container(x, y, [this.add.rectangle(0, 0, 56, 18, 0x7a2f22).setStrokeStyle(1, 0x2b2419), text]);
+  }
+
+  private closeSong() {
+    this.song?.destroy();
+    this.song = null;
+    sfx.hush();
+    music.play('title');
   }
 
   private closeDetail() {
@@ -385,7 +400,15 @@ export class GalleryScene extends Phaser.Scene {
       makeButton(this, x + w - 150, by, 120, 48, 'Close', () => this.closeDetail()),
     ]);
     const page = p.wikipedia;
-    if (page) layer.add(makeButton(this, x + 294, by, 364, 48, 'Find out more on Wikipedia', () => openPage(page), { look: 'gold', fontSize: 18 }));
+    const sings = ch.id === 'chamberlain';
+    if (page) layer.add(makeButton(this, x + 294, by, sings ? 170 : 364, 48, sings ? 'Wikipedia' : 'Find out more on Wikipedia', () => openPage(page), { look: 'gold', fontSize: 18 }));
+    if (sings)
+      layer.add(
+        makeButton(this, x + 476, by, 182, 48, 'Give us a song!', () => {
+          this.song = brevetSong(this, ch, () => this.closeSong());
+          if (this.phone) enlarge(this.song, 1.19, y + h / 2);
+        }, { look: 'blue', fontSize: 18 }),
+      );
     if (this.phone) enlarge(layer, 1.25, y + h / 2);
   }
 }
