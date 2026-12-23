@@ -17,6 +17,7 @@ import { CHICKAMAUGA } from './chickamauga';
 import { COLD_HARBOR } from './coldharbor';
 import { FIVE_FORKS } from './fiveforks';
 import { FORT_DONELSON } from './fortdonelson';
+import { FORT_HENRY } from './forthenry';
 import { FRANKLIN } from './franklin';
 import { FREDERICKSBURG } from './fredericksburg';
 import { GAINES_MILL } from './gainesmill';
@@ -50,7 +51,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, ISLAND_10, SHILOH, NEW_ORLEANS, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, CHICKAMAUGA, CHATTANOOGA, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -77,11 +78,17 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
     confederate:
       "The war has gone west. Missouri's governor wants to join the Confederacy, and a Union army has chased him out of his capital. Sterling Price has gathered farm boys with squirrel guns. Ben McCulloch has brought real regiments from Arkansas, Louisiana and Texas. He does not think much of the farm boys.",
   },
+  [FORT_HENRY.id]: {
+    union:
+      "Winter. Two rivers lead into the heart of Tennessee, and the South has built a fort on each of them. A general hardly anybody has heard of, Ulysses Grant, has asked twice if he may take one. The answer was yes, in the end. The navy has seven gunboats for him, four of them covered in iron and never tried.",
+    confederate:
+      "Winter. Two rivers lead into the heart of Tennessee, and there is a fort on each of them. Fort Donelson stands on a hill. Fort Henry was put on a river bank that floods every year, and it is February. General Tilghman has written about it to everybody he can think of. Now there is smoke on the river.",
+  },
   [FORT_DONELSON.id]: {
     union:
-      "Winter. Two rivers lead into the heart of Tennessee, and the South has built a fort on each of them. Ulysses Grant, a general hardly anybody has heard of, took Fort Henry last week, with the river already flowing in through its gates. Now he has marched twelve miles to the other one. It is much stronger, and it has an army in it.",
+      "Fort Henry has fallen, with the river already flowing in through its gates. The navy did it, and did not mind saying so. Now Ulysses Grant has marched his army twelve miles to the other fort. It is much stronger, and it has an army in it.",
     confederate:
-      "Winter. Fort Henry has fallen to a general called Grant, whom nobody knows. Fort Donelson is all that is left to protect Nashville. The garrison has just beaten off the Union gunboats, and the men are cheering. Their four generals are not. They have counted the campfires around them.",
+      "Fort Henry is under water, with a Union flag over it, and the men who marched out of it are here. A general called Grant, whom nobody knows, has come after them. Fort Donelson is all that is left to protect Nashville. The garrison has just beaten off the Union gunboats, and the men are cheering. Their four generals are not. They have counted the campfires around them.",
   },
   [HAMPTON_ROADS.id]: {
     union:

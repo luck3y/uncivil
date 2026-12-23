@@ -59,6 +59,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 1317, killed: 285, wounded: 873, missing: 186 }, confederate: { total: 1222, killed: 277, wounded: 945 } },
     note: WIKI,
   },
+  'fort-henry-1862': {
+    strength: { union: side('15,000 to 17,000, and 7 ships', 15000), confederate: side('3,000 to 3,400', 3200) },
+    losses: { union: { total: 'about 40' }, confederate: { total: 79 } },
+    note: 'Most of the Union losses were aboard the Essex, and most of the Confederates were taken prisoner. Counts differ. From the battle\'s Wikipedia article.',
+  },
   'fort-donelson-1862': {
     strength: { union: side('24,531', 24531), confederate: side('16,171', 16171) },
     losses: { union: { total: 2691, killed: 507, wounded: 1976, missing: 208 }, confederate: { total: 13846, killed: 327, wounded: 1127, missing: 12392 } },

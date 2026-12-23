@@ -127,6 +127,15 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  wdporter: {
+    note: "He tried to stow away on his uncle's ship as a boy, and joined the navy at twelve. The brother of David Dixon Porter and foster brother of David Farragut. He named the Essex after his father's frigate. Blinded by steam at Fort Henry, he went on giving orders. A destroyer named after him in the Second World War was called the unluckiest ship in the navy.",
+  },
+  slphelps: {
+    note: 'After Fort Henry he took three wooden gunboats up the Tennessee as far as Alabama, and came back with a half-built Confederate ironclad. Two years later he had to blow her up himself. He said openly that the navy promoted men for being old. He ended as minister to Peru.',
+  },
+  heiman: {
+    note: 'Born in Potsdam, Prussia. He designed churches, a hospital for the insane and a suspension bridge in Nashville, and Fort Heiman, across the river from Fort Henry, is named after him. He was captured at Fort Donelson, and died soon after he was let go.',
+  },
   jgfoster: {
     note: 'He helped to build Fort Sumter, and was inside it when it was knocked down. After the war he became an expert on blowing things up under water, and wrote the book on it.',
   },

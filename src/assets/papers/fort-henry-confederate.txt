@@ -1,0 +1,11 @@
+Fort Henry: picture for a Confederate victory
+=============================================
+
+Shows:  Fort Henry, half under water, fires at the gunboats.
+Battle: Fort Henry, February 6, 1862
+Used:   in the newspaper after the battle, when the Confederate side wins
+By:     Alexander Simplot, Harper's Weekly, March 1, 1862
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:The_Attack_on_Fort_Henry,_Tennessee_-_Harper%27s_Weekly,_1862.jpg
+
+A historical picture, not pixel art. Cropped, resized and turned gray for the game.

@@ -53,6 +53,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `stonesriver-union.jpg` | Unknown artist | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Beatty%27s_brigade_at_Stone_River.jpg>) |
 | `fort-sumter-before.jpg` | Unknown artist, Harper's Weekly, January 26, 1861 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Fort_sumter_harpers_weekly_02_retouched.jpg>) |
 | `fort-sumter-confederate.jpg` | Harper's Pictorial History of the Civil War; Commons credits Currier and Ives, 1861 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Attack_on_Fort_Sumter.jpg>) |
+| `fort-henry-union.jpg` | Currier and Ives, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Battle_of_Fort_Henry.png>) |
+| `fort-henry-confederate.jpg` | Alexander Simplot, Harper's Weekly, March 1, 1862 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:The_Attack_on_Fort_Henry,_Tennessee_-_Harper%27s_Weekly,_1862.jpg>) |
 | `fort-sumter-union.jpg` | Currier and Ives, 1861 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Bombardment_of_Fort_Sumter.jpg>) |
 | `wilderness-confederate.jpg` | After Alfred R. Waud, 1887 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Capture_of_a_part_of_the_breastworks.jpg>) |
 | `wilderness-union.jpg` | Alfred R. Waud, 1864, Library of Congress | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Wounded_escaping_from_the_burning_woods_of_the_Wilderness_LCCN2004660365.jpg>) |

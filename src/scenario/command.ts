@@ -88,6 +88,19 @@ export const COMMANDS: Record<string, Command[]> = {
     ]),
   ],
 
+  'fort-henry-1862': [
+    army('District of Cairo', 'Grant', '', [
+      corps('Western Gunboat Flotilla', 'Foote', 'u_cincinnati u_essex u_carondelet u_stlouis', [
+        div('Timberclads', 'Phelps', 'u_conestoga u_tyler u_lexington'),
+      ]),
+      div('First Division', 'McClernand', 'u_oglesby u_wallace u_schwartz u_dickey u_birge'),
+      div('Second Division', 'C. F. Smith', 'u_mcarthur u_richardson'),
+    ], { at: { x: 11, y: 0 } }),
+    army('Garrison of Fort Henry', 'Tilghman', 'c_taylor c_columbiad c_lower c_hubbard c_head', [
+      div('First Brigade', 'Heiman', 'c_mcgavock c_hughes c_voorhies c_culbertson c_gantt'),
+      div('Second Brigade', 'Drake', 'c_adaire c_gee c_browder c_garvin c_crain'),
+    ]),
+  ],
   'fort-donelson-1862': [
     army('District of Cairo', 'Grant', 'u_paine', [
       div('First Division', 'McClernand', 'u_oglesby u_wallace u_ross u_dickey u_schwartz u_taylor'),

@@ -267,6 +267,7 @@ export type Theater = 'East' | 'West';
 /** The battles fought in the West, between the Appalachians and the Mississippi and beyond. The rest are in the East. */
 const WEST = new Set([
   'wilsons-creek-1861',
+  'fort-henry-1862',
   'fort-donelson-1862',
   'pea-ridge-1862',
   'island-10-1862',

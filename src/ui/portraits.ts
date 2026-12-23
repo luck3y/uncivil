@@ -180,6 +180,10 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Fort Henry
+  wdporter: { face: 'round', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'stern' },
+  slphelps: { face: 'oval', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', brow: 'calm' },
+  heiman: { face: 'oval', hair: DARK, style: 'receding', beard: 'goatee', moustache: 'thick', brow: 'calm' },
   // Fort Sumter
   jgfoster: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
   njhall: { face: 'gaunt', hair: BROWN, style: 'wavy', moustache: 'droop', brow: 'calm' },
@@ -604,6 +608,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'fort-sumter-1861': ['general', 'infantry', 'charge'],
   'bull-run-1861': ['infantry', 'train', 'skirmish'],
   'wilsons-creek-1861': ['skirmish', 'horsemen', 'gun'],
+  'fort-henry-1862': ['ironclad', 'fort', 'gun'],
   'fort-donelson-1862': ['ironclad', 'fort', 'camp'],
   'pea-ridge-1862': ['skirmish', 'camp', 'infantry'],
   'hampton-roads-1862': ['ironclad', 'gun', 'flag'],

@@ -267,11 +267,11 @@ export const FORT_DONELSON: Scenario = {
 
   edge: {
     union: {
-      text: 'Your win in Missouri means that no troops have to stay there: a reserve brigade from St. Louis is already here, and goes to help McClernand.',
+      text: 'Fort Henry fell so fast that the boats could go back for more men: a reserve brigade from Cairo is already here, and goes to help McClernand.',
       unit: { id: 'u_paine', side: 'union', type: 'infantry', name: 'Reserve Brigade (Paine)', leader: 'Brig. Gen. Eleazer Paine', x: 2, y: 10, hp: 40, order: { kind: 'defend', x: 11, y: 11, radius: 2 } },
     },
     confederate: {
-      text: "Your win in Missouri lets Johnston spare more men: Clark's Mississippians come down the river to Dover in time.",
+      text: "The stand at Fort Henry gave Johnston time to send more men: Clark's Mississippians come down the river to Dover before the ring closes.",
       unit: { id: 'c_clark', side: 'confederate', type: 'infantry', name: "Clark's Mississippians", leader: 'Brig. Gen. Charles Clark', x: 14, y: 5, hp: 80 },
     },
   },

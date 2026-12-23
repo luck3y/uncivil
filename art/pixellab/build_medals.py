@@ -316,6 +316,23 @@ EXTRA = [
         '..#ccc##ccccc##ccc#..',
         '...####..###..####...',
     ]),
+    # Fort Henry: an ironclad seen from ahead, on river brown, iron and foam
+    (('#6f5a3c', '#8d97a3', '#dfe6ea'), [
+        '..........#..........',
+        '.........###.........',
+        '.........#c#.........',
+        '....###..#c#..###....',
+        '....#o#..#c#..#o#....',
+        '....#o#..###..#o#....',
+        '..#################..',
+        '.#ooooooooooooooooo#.',
+        '.#o##oo##ooo##oo##o#.',
+        '#oo##oo##ooo##oo##oo#',
+        '#ooooooooooooooooooo#',
+        '#####################',
+        'cc#ccc##ccccc##ccc#cc',
+        '.cccc.cccc.cccc.cccc.',
+    ]),
 ]
 
 

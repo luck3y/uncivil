@@ -2229,7 +2229,9 @@ export class BattleScene extends Phaser.Scene {
     } else if (sc.exit) {
       const { side, need, what } = sc.exit;
       const edge = sc.exit.x === 0 ? 'west' : 'east';
-      this.objText.setText(`Objective, ${sc.dark ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${this.state.escaped.length} of ${need} ${sc.exit.did ? 'past' : 'got away'}\n★ ${sc.exit.by ? `They leave by ${sc.exit.by}` : `${SIDE_COLORS[side].name} units leave by the ${edge} edge`}`);
+      const flag = sc.flagship && getUnit(this.state, sc.flagship.unit);
+      if (sc.flagship) this.objText.setText(`Objective, before night after turn ${sc.turnLimit}\n★ Got away by ${sc.exit.by ?? `the ${edge} edge`}: ${this.state.escaped.length} of ${need}\n★ ${sc.flagship.name}: ${flag ? `strength ${displayHp(flag)}/10` : 'lost'}`);
+      else this.objText.setText(`Objective, ${sc.dark ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${this.state.escaped.length} of ${need} ${sc.exit.did ? 'past' : 'got away'}\n★ ${sc.exit.by ? `They leave by ${sc.exit.by}` : `${SIDE_COLORS[side].name} units leave by the ${edge} edge`}`);
     } else if (sc.flagship) {
       const { side, unit, name } = sc.flagship;
       const ship = getUnit(this.state, unit);

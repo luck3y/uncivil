@@ -163,6 +163,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'wilsonscreek-confederate', caption: 'General Sterling Price. Engraving, 1860s.' },
     },
   },
+  'fort-henry-1862': {
+    place: 'Fort Henry, Tennessee',
+    wikipedia: wiki('Battle_of_Fort_Henry'),
+    realWinner: 'union',
+    won: {
+      union: {
+        headline: 'THE NAVY TAKES A FORT!',
+        deck: 'Four ironclads silence Fort Henry before the army can find it. The Tennessee River is open.',
+        text: "Flag Officer Foote steamed up to the guns of Fort Henry and kept on steaming until they stopped. General Tilghman has surrendered, with his coat off. The officer sent to receive him was rowed in through the front gate.\n\nGeneral Grant's army came up soon after, brown to the waist, and is said to have been very civil about it. There is another fort twelve miles off. The army has asked if it may have that one.",
+      },
+      confederate: {
+        headline: 'THE GARRISON IS SAFE!',
+        deck: 'General Tilghman and a handful of gunners hold off a fleet, and the regiments are away.',
+        text: "Fort Henry was built where the Tennessee River likes to go in the spring, and this week it went there. General Tilghman kept an iron fleet busy with a few old guns while Colonel Heiman led the regiments out through the water.\n\nThey are on their way to Fort Donelson, which stands on a hill. The men left their blankets and their cooking pots behind. They ask readers who have either to send them there.",
+      },
+    },
+    history: {
+      headline: 'FORT HENRY SURRENDERS TO THE NAVY',
+      deck: 'It took an hour and a quarter, and the river had already begun the work.',
+      text: "On February 6, 1862, Andrew Foote's four ironclads closed in on Fort Henry, with three wooden gunboats behind them. Most of the fort stood in water. General Lloyd Tilghman had sent nearly all of his men to Fort Donelson, and stayed with a company of gunners to give them time.\n\nA shot burst a boiler of the Essex and scalded dozens of men, her captain among them. But in the fort the best guns were soon out of action, and Tilghman lowered the flag himself. Grant's infantry, stuck in the mud, missed the battle.\n\nThe Tennessee was open as far as Alabama, and three gunboats went there at once. Ten days later Fort Donelson fell too, and most of the men who had got away from Fort Henry were taken there.",
+      losses: 'Killed, wounded and missing: Union about 40, Confederate 79. Counts differ.',
+    },
+    pictures: {
+      union: { file: 'fort-henry-union', caption: 'The gunboats attack Fort Henry. Currier and Ives print, 1862.' },
+      confederate: { file: 'fort-henry-confederate', caption: "The attack on Fort Henry. Alexander Simplot, Harper's Weekly, March 1, 1862." },
+    },
+  },
   'fort-donelson-1862': {
     place: 'Dover, Tennessee',
     wikipedia: wiki('Battle_of_Fort_Donelson'),

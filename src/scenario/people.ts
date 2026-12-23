@@ -107,6 +107,11 @@ const LIVES: Record<string, [page: string, years: string]> = {
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
   // Fort Sumter
+  // Fort Henry
+  wdporter: ['William_D._Porter', '1808–1864'],
+  slphelps: ['Seth_Ledyard_Phelps', '1824–1885'],
+  heiman: ['Adolphus_Heiman', '1809–1862'],
+  // Fort Sumter
   jgfoster: ['John_G._Foster', '1823–1874'],
   njhall: ['Norman_J._Hall', '1837–1867'],
   gvfox: ['Gustavus_Fox', '1821–1883'],

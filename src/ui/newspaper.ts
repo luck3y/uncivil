@@ -89,6 +89,8 @@ const FILES: Record<string, string> = {
   'spotsylvania-union': new URL('../assets/papers/spotsylvania-union.jpg', import.meta.url).href,
   'stonesriver-confederate': new URL('../assets/papers/stonesriver-confederate.jpg', import.meta.url).href,
   'stonesriver-union': new URL('../assets/papers/stonesriver-union.jpg', import.meta.url).href,
+  'fort-henry-union': new URL('../assets/papers/fort-henry-union.jpg', import.meta.url).href,
+  'fort-henry-confederate': new URL('../assets/papers/fort-henry-confederate.jpg', import.meta.url).href,
   'fort-sumter-before': new URL('../assets/papers/fort-sumter-before.jpg', import.meta.url).href,
   'fort-sumter-confederate': new URL('../assets/papers/fort-sumter-confederate.jpg', import.meta.url).href,
   'fort-sumter-union': new URL('../assets/papers/fort-sumter-union.jpg', import.meta.url).href,
@@ -179,8 +181,9 @@ export function frontPages(sc: Scenario, r: BattleRecord, last: string): FrontPa
     const name = SIDE_COLORS[loser].name;
     const percent = (s: Side) => `${Math.round(100 * (left?.[s] ?? 0))}%`;
     const taken = r.detail?.endsWith(' has fallen.') ? r.detail.replace(' has fallen.', '') : 'the objective';
+    const struck = sc.flagship && r.detail === sc.flagship.lost;
     const how = {
-      objective: !sc.exit
+      objective: struck ? r.detail! : !sc.exit
         ? `Infantry took ${taken} on turn ${turn}.`
         : winner === sc.exit.side
           ? `${sc.exit.what} ${sc.exit.did ?? 'got away'} on turn ${turn}.`
