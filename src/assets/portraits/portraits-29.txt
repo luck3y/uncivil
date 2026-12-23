@@ -1,0 +1,12 @@
+Portraits 29: Prairie Grove and Fort Fisher
+===========================================
+
+Made with PixelLab by Claude for Ken, from the prompts in art/pixellab/portraits-29-prompts.md. All five follow photographs. Terry's shows him in dress uniform with epaulets.
+The game's copy, on a transparent background, with room for 11 more.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
+
+  1,1  Thomas C. Hindman, Confederate (id: hindman)
+  2,1  Francis J. Herron, Union (id: herron)
+  3,1  Alfred H. Terry, Union (id: ahterry)
+  4,1  William Lamb, Confederate (id: wlamb)
+  1,2  N. Martin Curtis, Union (id: nmcurtis)

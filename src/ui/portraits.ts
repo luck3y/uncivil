@@ -649,7 +649,6 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'sewardjr', 'gedavis', 'mccausland', 'clevans',
     ],
   },
-  // with room for 7 more
   {
     key: 'portraits-28',
     url: new URL('../assets/portraits/portraits-28.png', import.meta.url).href,
@@ -657,8 +656,16 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'rtaylor', 'cswinder', 'crwheat', 'jwlatimer',
       'ghgordon', 'bgrimes', 'rmackenzie', 'eparker',
       'wmclean',
+      // drawn, and waiting for their battles: the Gallery would show them under their ids. Add them in this order, which is their place on the sheet
+      // 'dgovan', 'jhlewis', 'gpeste', 'hinks', 'shelby', 'marmaduke', 'blunt',
     ],
   },
+  // Prairie Grove and Fort Fisher, drawn and waiting too, with room for 11 more
+  // {
+  //   key: 'portraits-29',
+  //   url: new URL('../assets/portraits/portraits-29.png', import.meta.url).href,
+  //   who: ['hindman', 'herron', 'ahterry', 'wlamb', 'nmcurtis'],
+  // },
   // these two are only in the gallery so far
   {
     key: 'portraits-politicians',

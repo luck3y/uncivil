@@ -1,0 +1,15 @@
+Portraits 28c: Jonesborough, Petersburg and the West
+====================================================
+
+Made with PixelLab by Claude for Ken, from the prompts in portraits-28c-prompts.md, one man a picture, set side by side.
+build_portraits.py puts them on the game's sheet 28, after McLean. Each cell is 64x64 pixels.
+
+  1,1  Daniel C. Govan, Confederate (id: dgovan)
+  2,1  Joseph H. Lewis, the Orphan Brigade, Confederate (id: jhlewis)
+  3,1  George P. Este, Union (id: gpeste)
+  4,1  Edward W. Hinks, Union (id: hinks)
+  5,1  Joseph O. Shelby, Confederate (id: shelby)
+  6,1  John S. Marmaduke, Confederate (id: marmaduke)
+  7,1  James G. Blunt, Union (id: blunt)
+
+All seven follow period pictures: photographs, and an engraving of Lewis. Shelby's hat and plume are from accounts, not from his photograph.

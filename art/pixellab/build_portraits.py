@@ -405,4 +405,38 @@ for i, spots in ((0, ((31, 0), (8, 13), (44, 15), (5, 27), (5, 30), (46, 35))), 
         appomattox.putpixel((i * CELL + x, y), (0, 0, 0, 0))
 for i in range(4):
     twentyeighth.paste(appomattox.crop((i * CELL, 0, (i + 1) * CELL, CELL)), ((i + 5) % 4 * CELL, (i + 5) // 4 * CELL))
+# seven of Jonesborough, Petersburg and the West, after McLean
+west = lift('28c', ((0, 64),), tuple(range(0, 448, 64)), 448)
+# pale specks along the edges
+for i, spots in (
+    (0, ((10, 15),)),
+    (1, ((47, 49),)),
+    (2, ((4, 52), (8, 51), (9, 16), (11, 34), (25, 2), (29, 1), (32, 0), (36, 1), (37, 4), (43, 30), (43, 49), (44, 24), (45, 22), (46, 15), (46, 21))),
+    (3, ((45, 18),)),
+    (4, ((4, 7), (8, 2), (9, 2), (9, 13), (9, 14), (9, 38), (9, 39), (11, 34))),
+    (5, ((5, 21), (8, 28), (13, 32), (15, 35), (43, 27), (55, 53))),
+    (6, ((2, 48), (7, 22), (11, 8), (13, 6), (13, 38), (14, 39), (21, 1), (39, 2), (43, 22), (44, 20), (55, 49))),
+):
+    for x, y in spots:
+        west.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
+for i, spots in ((1, ((45, 48),)), (2, ()), (4, ((10, 2),))):
+    for x, y in spots:
+        west.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
+for i in range(7):
+    man = west.crop((i % 4 * CELL, i // 4 * CELL, (i % 4 + 1) * CELL, (i // 4 + 1) * CELL))
+    twentyeighth.paste(man, ((i + 9) % 4 * CELL, (i + 9) // 4 * CELL))
 save(twentyeighth, 28)
+# five of Prairie Grove and Fort Fisher, with room for 11 more
+twentyninth = Image.new('RGBA', (4 * CELL, 4 * CELL))
+fisher = lift(29, ((0, 64),), tuple(range(0, 320, 64)), 320)
+# pale specks along the edges
+for i, spots in (
+    (0, ((4, 51), (6, 20), (11, 46), (12, 8), (39, 2), (45, 38), (45, 40), (46, 17), (54, 52), (56, 53))),
+    (1, ((23, 1), (46, 45), (49, 37))),
+    (2, ((19, 2), (24, 0), (25, 0), (29, 0), (30, 0), (43, 35), (46, 33), (46, 34), (46, 39), (48, 49))),
+    (3, ((9, 26), (10, 28), (11, 33), (12, 33), (43, 6), (45, 18), (46, 11))),
+):
+    for x, y in spots:
+        fisher.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
+twentyninth.paste(fisher, (0, 0))
+save(twentyninth, 29)

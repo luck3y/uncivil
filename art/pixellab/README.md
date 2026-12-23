@@ -163,8 +163,10 @@ and from `portraits-26b-sheet.png` those of Fort Wagner: Gillmore, Strong, Putna
 `portraits-27c-sheet.png` has the people of Monocacy, from [portraits-27c-prompts.md](portraits-27c-prompts.md): Tyler, Seward, Davis, McCausland, Evans.
 Sheet 27 is full. `portraits-28-sheet.png` has the people of First Winchester, from [portraits-28-prompts.md](portraits-28-prompts.md): Taylor, Winder, Wheat, Latimer, Gordon.
 `portraits-28b-sheet.png` has the people of Appomattox, from [portraits-28b-prompts.md](portraits-28b-prompts.md): Grimes, Mackenzie, Parker, McLean.
-The game's sheet 28 has room for 7 more: make them one at a time (PixelLab mixes up men in one picture), as `portraits-28c-sheet.png` and so on,
-and have `build_portraits.py` paste them in after McLean.
+`portraits-28c-sheet.png` has Govan, Lewis, Este, Hinks, Shelby, Marmaduke and Blunt, from [portraits-28c-prompts.md](portraits-28c-prompts.md). Sheet 28 is full.
+`portraits-29-sheet.png` has Hindman, Herron, Terry, Lamb and Curtis, from [portraits-29-prompts.md](portraits-29-prompts.md).
+The game's sheet 29 has room for 11 more: make them one at a time (PixelLab mixes up men in one picture), as `portraits-29b-sheet.png` and so on,
+and have `build_portraits.py` paste them in after Curtis.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the

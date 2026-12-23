@@ -1,9 +1,10 @@
-Portraits 28: First Winchester and Appomattox
-=============================================
+Portraits 28: First Winchester, Appomattox, Jonesborough, Petersburg and the West
+=================================================================================
 
 Made with PixelLab by Claude for Ken, from the prompts in art/pixellab/portraits-28-prompts.md. All five follow pictures: Taylor, Wheat and Gordon photographs, Winder an engraving, Latimer a painting. Latimer's red collar is from the painting.
 Appomattox's prompts are in portraits-28b-prompts.md. All four follow photographs. Parker's shows him in civilian clothes, so his uniform follows his rank.
-The game's copy, on a transparent background, with room for 7 more.
+The prompts from Govan on are in portraits-28c-prompts.md. All seven follow period pictures: photographs, and an engraving of Lewis. Shelby's hat and plume are from accounts, not from his photograph.
+The game's copy, on a transparent background.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
 
   1,1  Richard Taylor, Confederate (id: rtaylor)
@@ -15,3 +16,10 @@ Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
   3,2  Ranald S. Mackenzie, Union (id: rmackenzie)
   4,2  Ely S. Parker, of Grant's staff, Union (id: eparker)
   1,3  Wilmer McLean, civilian (id: wmclean)
+  2,3  Daniel C. Govan, Confederate (id: dgovan)
+  3,3  Joseph H. Lewis, the Orphan Brigade, Confederate (id: jhlewis)
+  4,3  George P. Este, Union (id: gpeste)
+  1,4  Edward W. Hinks, Union (id: hinks)
+  2,4  Joseph O. Shelby, Confederate (id: shelby)
+  3,4  John S. Marmaduke, Confederate (id: marmaduke)
+  4,4  James G. Blunt, Union (id: blunt)
