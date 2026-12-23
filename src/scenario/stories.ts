@@ -133,6 +133,18 @@ export const STORIES: Record<string, Story> = {
   bierce: {
     note: 'He drew maps of battlefields for General Hazen, and was shot in the head at Kennesaw Mountain. Later he wrote the bitterest war stories that America has, and "The Devil\'s Dictionary". One story is called "Killed at Resaca". In 1913, at 71, he went to Mexico to see a revolution, and was never heard from again.',
   },
+  hinks: {
+    note: 'A printer from Maine whose name was Hincks. The army left out the c in 1861, and he let it, for ten years. He led a division of United States Colored Troops at Petersburg. They took their first gun there in the morning, and more in the evening, and might have gone on into the city if anyone had said so.',
+  },
+  hawise: {
+    note: "Governor of Virginia when John Brown was hanged. He had no training as a soldier, a very loud voice, and strong opinions. His son Obadiah was killed under him at Roanoke Island. He held Petersburg at 57 with boys and old men, and was with Lee to the end. He never asked for a pardon, and became a strong supporter of President Grant.",
+  },
+  kautz: {
+    note: 'Born in Baden, in Germany, and raised in Ohio. He fought in Mexico as a private, and went to West Point afterward. He wrote the handbooks from which the army\'s clerks, sergeants and officers learned what they were supposed to be doing. One of his brothers became an admiral.',
+  },
+  dearing: {
+    note: 'He left West Point in 1861 to join the Confederates, and was an artilleryman, then a cavalryman, and called a general at 24, though the Confederate Senate never confirmed it. He was shot in a pistol fight at close range at High Bridge, three days before Lee surrendered. A classmate from the other side came to the hospital and paroled him, and he died there.',
+  },
   dgovan: {
     note: "He dug for gold in California in 1849, and was a deputy sheriff in Sacramento before he grew cotton in Arkansas. He led his brigade under Cleburne to the end. At Jonesborough he was captured with most of it, and was exchanged within weeks for George Stoneman, a Union general who had been captured in a raid that was meant to free prisoners. He had fourteen children.",
   },

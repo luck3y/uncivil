@@ -1,0 +1,11 @@
+Petersburg: picture for a Union victory
+=======================================
+
+Shows:  Confederate works in front of Petersburg, Va., captured by 18th Corps, June 24, 1864
+Battle: Petersburg, June 15, 1864
+Used:   in the newspaper after the battle, when the Union side wins
+By:     Unknown photographer, 1864
+Rights: Public domain
+From:   https://commons.wikimedia.org/wiki/File:Confederate_works_in_front_of_Petersburg,_Va._captured_by_18th_Corps,_June_24,_1864_LCCN2012646290.jpg
+
+A historical picture, not pixel art. Cropped, resized and turned gray for the game.

@@ -110,6 +110,11 @@ const LIVES: Record<string, [page: string, years: string]> = {
   // Resaca
   bharrison: ['Benjamin_Harrison', '1833–1901'],
   bierce: ['Ambrose_Bierce', '1842–about 1914'],
+  // Petersburg
+  hinks: ['Edward_Winslow_Hincks', '1830–1894'],
+  hawise: ['Henry_A._Wise', '1806–1876'],
+  kautz: ['August_Kautz', '1828–1895'],
+  dearing: ['James_Dearing', '1840–1865'],
   // Jonesborough
   baird: ['Absalom_Baird', '1824–1905'],
   dgovan: ['Daniel_Govan', '1829–1911'],

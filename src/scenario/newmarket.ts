@@ -40,7 +40,7 @@ export const NEW_MARKET: Scenario = {
   history: NEW_MARKET_HISTORY,
   terrainNames: { water: 'North Fork of the Shenandoah', river: "Smith's Creek, in flood", road: 'Valley Pike', house: 'Bushong farm', town: 'New Market', mud: 'Field of Lost Shoes' },
   width: 20,
-  height: 16,
+  height: 15,
   map: [
     'wwhf.....f..=....f~f',
     'wwh.........=.....~f',
@@ -51,7 +51,6 @@ export const NEW_MARKET: Scenario = {
     'wwf.uuuuuuu.=....f~f',
     'wwf..ffoff..=.....~.',
     'wwh..f..f...=..f..~f',
-    'wwf.........=.....~f',
     'wwff..hh....=.....~f',
     'wwf..hhhh...=....f~.',
     'wwf...hh...t=t....~f',
@@ -63,11 +62,11 @@ export const NEW_MARKET: Scenario = {
     { text: "Bushong's Hill", aka: ['the hill', 'that hill'], x: 7, y: 2.6, area: [[2, 2, 10, 4, 'h*']] },
     { text: 'Field of Lost Shoes', aka: ['the mud', 'the field', 'that field'], x: 7, y: 6.6, area: [[4, 5, 10, 6]] },
     { text: 'Bushong farm', aka: ['the orchard', 'the farm'], x: 7, y: 8.6, area: [[5, 7, 9, 8]] },
-    { text: "Manor's Hill", x: 6.5, y: 11.6, area: [[5, 10, 8, 12, 'h']] },
-    { text: "Shirley's Hill", x: 5.5, y: 15.4, area: [[3, 14, 8, 15, 'h']] },
-    { text: 'New Market', aka: ['the town'], x: 12, y: 11.5, area: [[11, 12, 13, 14]] },
-    { text: 'Valley Pike', aka: ['the pike'], x: 13.4, y: 5.6, area: [[12, 0, 12, 11]] },
-    { text: "Smith's Creek", aka: ['the creek'], x: 17.4, y: 9.6, area: [[18, 0, 18, 15]] },
+    { text: "Manor's Hill", x: 6.5, y: 10.6, area: [[5, 9, 8, 11, 'h']] },
+    { text: "Shirley's Hill", x: 5.5, y: 14.4, area: [[3, 13, 8, 14, 'h']] },
+    { text: 'New Market', aka: ['the town'], x: 12, y: 10.5, area: [[11, 11, 13, 13]] },
+    { text: 'Valley Pike', aka: ['the pike'], x: 13.4, y: 5.6, area: [[12, 0, 12, 10]] },
+    { text: "Smith's Creek", aka: ['the creek'], x: 17.4, y: 8.6, area: [[18, 0, 18, 14]] },
   ],
   firstSide: 'confederate',
   turnLimit: 12,
@@ -80,26 +79,26 @@ export const NEW_MARKET: Scenario = {
 
   units: [
     // ---- Confederate: Wharton's brigade, on the left ----
-    { id: 'c_51va', side: 'confederate', type: 'infantry', name: '51st Virginia', leader: 'Lt. Col. John Wolfe', x: 5, y: 14, hp: 98 },
-    { id: 'c_62va', side: 'confederate', type: 'infantry', name: '62nd Virginia, Dismounted', leader: 'Col. George Smith', x: 8, y: 14, hp: 92 },
-    { id: 'c_30va', side: 'confederate', type: 'sharpshooter', name: '30th Virginia Battalion, Sharpshooters', leader: 'Lt. Col. Lyle Clark', x: 7, y: 13, hp: 75 },
-    { id: 'c_missouri', side: 'confederate', type: 'sharpshooter', name: "Woodson's Missourians", leader: 'Capt. Charles Woodson', x: 9, y: 13, hp: 46 },
+    { id: 'c_51va', side: 'confederate', type: 'infantry', name: '51st Virginia', leader: 'Lt. Col. John Wolfe', x: 5, y: 13, hp: 98 },
+    { id: 'c_62va', side: 'confederate', type: 'infantry', name: '62nd Virginia, Dismounted', leader: 'Col. George Smith', x: 8, y: 13, hp: 92 },
+    { id: 'c_30va', side: 'confederate', type: 'sharpshooter', name: '30th Virginia Battalion, Sharpshooters', leader: 'Lt. Col. Lyle Clark', x: 7, y: 12, hp: 75 },
+    { id: 'c_missouri', side: 'confederate', type: 'sharpshooter', name: "Woodson's Missourians", leader: 'Capt. Charles Woodson', x: 9, y: 12, hp: 46 },
     // ---- Confederate: Echols's brigade, under Patton, along the pike ----
-    { id: 'c_22va', side: 'confederate', type: 'infantry', name: '22nd Virginia', leader: 'Col. George S. Patton', x: 10, y: 14, hp: 92 },
-    { id: 'c_23va', side: 'confederate', type: 'infantry', name: '23rd Virginia Battalion', leader: 'Lt. Col. Clarence Derrick', x: 14, y: 14, hp: 86 },
-    { id: 'c_26va', side: 'confederate', type: 'infantry', name: '26th Virginia Battalion', leader: 'Lt. Col. George Edgar', x: 6, y: 15, hp: 86 },
+    { id: 'c_22va', side: 'confederate', type: 'infantry', name: '22nd Virginia', leader: 'Col. George S. Patton', x: 10, y: 13, hp: 92 },
+    { id: 'c_23va', side: 'confederate', type: 'infantry', name: '23rd Virginia Battalion', leader: 'Lt. Col. Clarence Derrick', x: 14, y: 13, hp: 86 },
+    { id: 'c_26va', side: 'confederate', type: 'infantry', name: '26th Virginia Battalion', leader: 'Lt. Col. George Edgar', x: 6, y: 14, hp: 86 },
     // ---- Confederate: the cadets, kept back as long as possible ----
-    { id: 'c_vmi', side: 'confederate', type: 'infantry', name: 'VMI Cadets', leader: 'Lt. Col. Scott Shipp', x: 8, y: 15, hp: 69, order: guard(8, 11, 1, 6) },
+    { id: 'c_vmi', side: 'confederate', type: 'infantry', name: 'VMI Cadets', leader: 'Lt. Col. Scott Shipp', x: 8, y: 14, hp: 69, order: guard(8, 10, 1, 6) },
     // ---- Confederate: guns and horsemen ----
-    { id: 'c_chapman', side: 'confederate', type: 'artillery', name: "Chapman's Battery", leader: 'Capt. George Chapman', x: 11, y: 15, hp: 86 },
-    { id: 'c_blain', side: 'confederate', type: 'artillery', name: "Jackson's Battery and the VMI Guns", leader: 'Lt. Randolph Blain', x: 12, y: 15, hp: 81 },
-    { id: 'c_mcclanahan', side: 'confederate', type: 'horse', name: "McClanahan's Horse Artillery", leader: 'Capt. John McClanahan', x: 15, y: 15, hp: 75 },
-    { id: 'c_18cav', side: 'confederate', type: 'cavalry', name: '18th Virginia Cavalry', leader: 'Col. George Imboden', x: 16, y: 14, hp: 81 },
+    { id: 'c_chapman', side: 'confederate', type: 'artillery', name: "Chapman's Battery", leader: 'Capt. George Chapman', x: 11, y: 14, hp: 86 },
+    { id: 'c_blain', side: 'confederate', type: 'artillery', name: "Jackson's Battery and the VMI Guns", leader: 'Lt. Randolph Blain', x: 12, y: 14, hp: 81 },
+    { id: 'c_mcclanahan', side: 'confederate', type: 'horse', name: "McClanahan's Horse Artillery", leader: 'Capt. John McClanahan', x: 15, y: 14, hp: 75 },
+    { id: 'c_18cav', side: 'confederate', type: 'cavalry', name: '18th Virginia Cavalry', leader: 'Col. George Imboden', x: 16, y: 13, hp: 81 },
 
     // ---- Union: Moor's advance guard, already too far forward ----
-    { id: 'u_18ct', side: 'union', type: 'infantry', name: '18th Connecticut', leader: 'Maj. Henry Peale', x: 6, y: 10, hp: 60, order: line(9, 4) },
-    { id: 'u_123oh', side: 'union', type: 'infantry', name: '123rd Ohio', leader: 'Maj. Horace Kellogg', x: 8, y: 11, hp: 60, order: line(11, 4) },
-    { id: 'u_wynkoop', side: 'union', type: 'cavalry', name: "Wynkoop's Cavalry", leader: 'Col. John Wynkoop', x: 14, y: 11, hp: 55, order: line(14, 4, 2) },
+    { id: 'u_18ct', side: 'union', type: 'infantry', name: '18th Connecticut', leader: 'Maj. Henry Peale', x: 6, y: 9, hp: 60, order: line(9, 4) },
+    { id: 'u_123oh', side: 'union', type: 'infantry', name: '123rd Ohio', leader: 'Maj. Horace Kellogg', x: 8, y: 10, hp: 60, order: line(11, 4) },
+    { id: 'u_wynkoop', side: 'union', type: 'cavalry', name: "Wynkoop's Cavalry", leader: 'Col. John Wynkoop', x: 14, y: 10, hp: 55, order: line(14, 4, 2) },
     // ---- Union: Thoburn's brigade on the hill ----
     { id: 'u_34ma', side: 'union', type: 'infantry', name: '34th Massachusetts', leader: 'Col. George Wells', x: 5, y: 4, hp: 72, order: line(5, 4) },
     { id: 'u_1wv', side: 'union', type: 'infantry', name: '1st West Virginia', leader: 'Lt. Col. Jacob Weddle', x: 7, y: 4, hp: 64, order: line(7, 4) },
@@ -130,7 +129,7 @@ export const NEW_MARKET: Scenario = {
     { id: 'stahel', name: 'Julius Stahel', title: 'Maj. Gen., cavalry', side: 'union', units: ['u_wynkoop', 'u_tibbits'], at: { x: 13, y: 2 } },
     { id: 'thoburn', name: 'Joseph Thoburn', title: 'Col., 2nd Brigade', side: 'union', units: ['u_34ma', 'u_1wv', 'u_54pa', 'u_12wv'], at: { x: 8, y: 3 } },
     { id: 'hadupont', name: 'Henry A. du Pont', title: 'Capt., 5th U.S. Artillery', side: 'union', units: ['u_dupont'], at: { x: 12, y: 0 } },
-    { id: 'breckinridge', name: 'John C. Breckinridge', title: 'Maj. Gen., commanding in the Valley', side: 'confederate', at: { x: 9, y: 15 } },
+    { id: 'breckinridge', name: 'John C. Breckinridge', title: 'Maj. Gen., commanding in the Valley', side: 'confederate', at: { x: 9, y: 14 } },
     { id: 'wharton', name: 'Gabriel C. Wharton', title: 'Brig. Gen., brigade commander', side: 'confederate', units: ['c_51va', 'c_62va', 'c_30va', 'c_missouri'] },
     { id: 'gspatton', name: 'George S. Patton', title: "Col., Echols's Brigade", side: 'confederate', units: ['c_22va', 'c_23va', 'c_26va'] },
     { id: 'imboden', name: 'John D. Imboden', title: 'Brig. Gen., cavalry', side: 'confederate', units: ['c_18cav', 'c_mcclanahan'] },
@@ -314,7 +313,7 @@ export const NEW_MARKET: Scenario = {
     },
     confederate: {
       text: 'Because Lee held on at Spotsylvania, he does not have to call for the last men in the Valley: the farmers of the Augusta and Rockingham Reserves are here with their own rifles.',
-      unit: { id: 'c_reserves', side: 'confederate', type: 'infantry', name: 'Augusta and Rockingham Reserves', leader: 'Col. William Harman', x: 15, y: 13, hp: 57 },
+      unit: { id: 'c_reserves', side: 'confederate', type: 'infantry', name: 'Augusta and Rockingham Reserves', leader: 'Col. William Harman', x: 15, y: 12, hp: 57 },
     },
   },
 

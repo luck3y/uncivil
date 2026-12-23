@@ -183,6 +183,11 @@ const LOOKS: Record<string, Look> = {
   // Resaca
   bharrison: { face: 'round', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', brow: 'calm' },
   bierce: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'thick', brow: 'stern' },
+  // Petersburg
+  hinks: { face: 'oval', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', brow: 'stern' },
+  hawise: { face: 'gaunt', hair: GREY, style: 'wavy', brow: 'stern' },
+  kautz: { face: 'oval', hair: BROWN, style: 'short', beard: 'full', moustache: 'thick', brow: 'calm' },
+  dearing: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'thick', brow: 'calm' },
   // Jonesborough
   dgovan: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
   jhlewis: { face: 'round', hair: BROWN, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
@@ -711,7 +716,7 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
   },
 ];
 /** Portraits made ahead of their battles. The Gallery leaves them out until scenario/people.ts has them; then they can go from here, in any order. */
-const WAITING = new Set(['hinks', 'shelby', 'marmaduke', 'blunt', 'hindman', 'herron', 'ahterry', 'wlamb', 'nmcurtis', 'darussell', 'jennison', 'hawise', 'kautz', 'dearing', 'averell', 'fagan', 'gpennypacker']);
+const WAITING = new Set(['shelby', 'marmaduke', 'blunt', 'hindman', 'herron', 'ahterry', 'wlamb', 'nmcurtis', 'darussell', 'jennison', 'averell', 'fagan', 'gpennypacker']);
 /** Everyone with a generated portrait or a drawing of their own, except the spare faces for random battles and those in WAITING. The Gallery shows them all. */
 export const portraitIds = (): string[] => [...new Set([...SHEETS.filter((s) => s.key !== 'portraits-random').flatMap((s) => s.who), ...Object.keys(LOOKS)])].filter((id) => !WAITING.has(id));
 
@@ -773,6 +778,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'new-market-1864': ['charge', 'gun', 'infantry'],
   'resaca-1864': ['gun', 'charge', 'train'],
   'cold-harbor-1864': ['cavalry', 'charge', 'gun'],
+  'petersburg-1864': ['cavalry', 'charge', 'gun'],
   'kennesaw-1864': ['gun', 'charge', 'officer'],
   'monocacy-1864': ['train', 'charge', 'officer'],
   'atlanta-1864': ['train', 'infantry', 'gun'],

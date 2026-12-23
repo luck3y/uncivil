@@ -258,6 +258,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 12738, killed: 1845, wounded: 9077, missing: 1816 }, confederate: { total: 5287, killed: 788, wounded: 3376, missing: 1123 } },
     note: WIKI,
   },
+  'petersburg-1864': {
+    strength: { union: side('about 16,000, and more by night', 28000), confederate: side('about 5,400, and more by night', 10000) },
+    losses: { union: { total: '11,386' }, confederate: { total: 'about 4,000' } },
+    note: 'Strengths are for June 15. Losses are for all four days, from June 15 to 18. ' + WIKI,
+  },
   'kennesaw-1864': {
     strength: { union: side('about 100,000', 100000), confederate: side('about 50,000', 50000) },
     losses: { union: { total: 'about 3,000' }, confederate: { total: 'about 1,000' } },

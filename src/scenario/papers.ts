@@ -1216,6 +1216,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'coldharbor-confederate', caption: 'Confederate breastworks at Cold Harbor. Photograph by John Reekie.' },
     },
   },
+  'petersburg-1864': {
+    place: 'Petersburg, Virginia',
+    wikipedia: wiki('Second_Battle_of_Petersburg'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'PETERSBURG IS OURS!',
+        deck: 'General Smith does not wait for morning.',
+        text: 'Our men went through the trenches at Petersburg, over the creek behind them, and up to the courthouse, all in one day. General Hinks and his Colored Troops, who had already taken a gun before breakfast, took a good many more after supper.\n\nGeneral Lee is believed to be near Richmond, looking for General Grant. The horses of the artillery are well, and have had plenty to drink.',
+      },
+      confederate: {
+        headline: 'THE CITY IS SAVED!',
+        deck: 'Beauregard holds ten miles of trench with nobody.',
+        text: "The enemy came to Petersburg with an army, and found Governor Wise, some schoolboys, some grandfathers, and the gentlemen from the hospital. These were enough until midnight, when General Hoke arrived with professionals.\n\nGeneral Beauregard has written to General Lee several times to say that Grant is here. An answer is expected as soon as Grant's guns can be heard in it.",
+      },
+    },
+    history: {
+      headline: 'THE NIGHT THE DOOR STOOD OPEN',
+      deck: 'Smith takes a mile of trenches, and stops.',
+      text: "On June 15, 1864, Smith's corps came to Petersburg ahead of Lee's army. About 2,200 men held the trenches in front of him. He spent the afternoon studying them. At seven his skirmishers went over more than a mile of the line, almost without trouble, and Smith decided to wait for daylight. Hancock arrived, and left it to him.\n\nIn the night Beauregard brought up every man he had. Three days of attacks on new trenches failed. Colonel Chamberlain was shot through both hips, and Grant made him a general because he was sure to die. He lived until 1914. The siege lasted until April.",
+      losses: 'Killed, wounded and missing, June 15 to 18: Union 11,386, Confederate about 4,000.',
+    },
+    pictures: {
+      union: { file: 'petersburg-union', caption: 'Confederate works at Petersburg, captured by the Eighteenth Corps in June 1864.' },
+      confederate: { file: 'petersburg-confederate', caption: 'The mortar "Dictator", which was brought to Petersburg later that summer for the siege. Photograph by David Knox.' },
+    },
+  },
   'kennesaw-1864': {
     place: 'Marietta, Georgia',
     wikipedia: wiki('Battle_of_Kennesaw_Mountain'),

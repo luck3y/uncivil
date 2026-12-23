@@ -44,7 +44,7 @@ export const MONOCACY: Scenario = {
   history: MONOCACY_HISTORY,
   terrainNames: { river: 'Monocacy River', house: 'Farm', town: 'Frederick', rail: 'Baltimore & Ohio Railroad', lane: 'Thomas farm fence', fort: 'Blockhouse', ford: 'Worthington-McKinney ford' },
   width: 20,
-  height: 16,
+  height: 15,
   map: [
     '...tt..........~h...',
     '.f.tt==========B====',
@@ -61,7 +61,6 @@ export const MONOCACY: Scenario = {
     'fhh.o..s.o.*.....f..',
     '.hhh...s...==h......',
     '........f...=..f..f.',
-    '....f.f.....=.......',
   ],
   labels: [
     { text: 'Frederick', aka: ['the town'], x: 2.5, y: 1.6, area: [[3, 0, 4, 2]] },
@@ -72,7 +71,7 @@ export const MONOCACY: Scenario = {
     { text: 'Worthington Farm', x: 4, y: 13.4, area: [[4, 12, 4, 12]] },
     { text: 'Thomas Farm', aka: ['the fence', 'that fence'], x: 9, y: 13.4, area: [[7, 10, 9, 13]] },
     { text: "Gambrill's Mill", aka: ['the mill'], x: 13.6, y: 9.6, area: [[13, 9, 13, 9]] },
-    { text: 'Washington Road', aka: ['the Washington road', 'the road'], x: 13.4, y: 11.6, area: [[11, 8, 12, 15]] },
+    { text: 'Washington Road', aka: ['the Washington road', 'the road'], x: 13.4, y: 11.6, area: [[11, 8, 12, 14]] },
   ],
   firstSide: 'confederate',
   turnLimit: 12,

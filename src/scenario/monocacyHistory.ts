@@ -153,7 +153,7 @@ export const MONOCACY_HISTORY: ScenarioHistory = {
     u_howitzer: { track: [{ turn: 1, x: 14, y: 7, note: 'A 24-pounder at the blockhouse on the bluff.' }] },
     u_8il: { track: [
       { turn: 1, x: 8, y: 14, note: 'Watches the river on the left.' },
-      { turn: 10, x: 12, y: 15, note: 'Cut off down the Georgetown Pike, and fights its own way out.' },
+      { turn: 10, x: 12, y: 14, note: 'Cut off down the Georgetown Pike, and fights its own way out.' },
     ] },
   },
 };

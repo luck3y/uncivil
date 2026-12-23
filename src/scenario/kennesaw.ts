@@ -316,11 +316,11 @@ export const KENNESAW: Scenario = {
   // Whitaker's old brigade was in reserve behind Kimball. Granbury's Texans were in Cleburne's line, farther along than the map goes.
   edge: {
     union: {
-      text: "Because Grant broke through at Cold Harbor, Lee cannot spare a man for Georgia, and Sherman need not hold back: Taylor's brigade joins the attack in the center.",
+      text: "Because Smith took Petersburg, Lee cannot spare a man for Georgia, and Sherman need not hold back: Taylor's brigade joins the attack in the center.",
       unit: { id: 'u_jetaylor', side: 'union', type: 'infantry', name: "Whitaker's Brigade (Taylor)", leader: 'Col. Jacob Taylor', x: 5, y: 9, hp: 60, order: until(6, 9, 3) },
     },
     confederate: {
-      text: "Because Grant was stopped at Cold Harbor, nobody is worried about Virginia, and Johnston can keep every man he has: Granbury's Texans stand behind the center.",
+      text: "Because Beauregard held Petersburg, nobody is worried about Virginia, and Johnston can keep every man he has: Granbury's Texans stand behind the center.",
       unit: { id: 'c_granbury', side: 'confederate', type: 'infantry', name: "Granbury's Texans", leader: 'Brig. Gen. Hiram Granbury', x: 13, y: 9, hp: 65, order: { kind: 'defend', x: 13, y: 9, radius: 1, reserveFor: 'cheathamhill' } },
     },
   },

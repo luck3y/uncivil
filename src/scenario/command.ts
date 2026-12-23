@@ -965,7 +965,7 @@ export const COMMANDS: Record<string, Command[]> = {
       make(1)("Imboden's Cavalry", 'John D. Imboden', 'c_18cav c_mcclanahan'),
       make(1)('Reserves', 'William H. Harman', 'c_reserves'),
       make(1)('Artillery', 'William McLaughlin', 'c_chapman c_blain'),
-    ], { at: { x: 9, y: 15 } }),
+    ], { at: { x: 9, y: 14 } }),
   ],
   'resaca-1864': [
     army('Army of the Cumberland', 'Thomas', '', [
@@ -992,8 +992,8 @@ export const COMMANDS: Record<string, Command[]> = {
         div("Cheatham's Division", 'Cheatham', 'c_maney'),
         div("Walker's Division", 'William H. T. Walker', 'c_jkjackson'),
       ]),
-      corps("Polk's Corps", 'Leonidas Polk', '', [div("Loring's Division", 'Loring', 'c_featherston')], { at: { x: 8, y: 15 } }),
-    ], { at: { x: 12, y: 15 } }),
+      corps("Polk's Corps", 'Leonidas Polk', '', [div("Loring's Division", 'Loring', 'c_featherston')], { at: { x: 8, y: 13 } }),
+    ], { at: { x: 12, y: 13 } }),
   ],
   'cold-harbor-1864': [
     army('Army of the Potomac', 'Meade', '', [
@@ -1044,6 +1044,23 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 5, y: 9 } }),
   ],
 
+  'petersburg-1864': [
+    army('Army of the James', 'Butler', '', [
+      corps('XVIII Corps', 'W. F. Smith', 'u_follett', [
+        div('1st Division', 'W. Brooks', 'u_marston u_burnham u_henry'),
+        div('2nd Division', 'Martindale', 'u_stannard u_stedman'),
+        div('3rd Division', 'Edward W. Hinks', 'u_duncan u_holman u_james'),
+      ], { at: { x: 21, y: 3 } }),
+      div("Ames's Division", 'Ames', 'u_curtis'),
+      div('Cavalry Division', 'August Kautz', 'u_mix u_spear'),
+    ], { at: 'away' }),
+    corps('II Corps', 'Hancock', '', [div('3rd Division', 'D. Birney', 'u_egan u_mott')], { at: { x: 21, y: 8 } }),
+    army('Defenses of Petersburg', 'Beauregard', 'c_jgmartin', [
+      div("Wise's Brigade and others", 'Henry A. Wise', 'c_26va c_sturdivant c_64ga c_46va c_martin c_34va c_23sc c_archer c_hospital'),
+      div("Dearing's Cavalry", 'James Dearing', 'c_dearing c_graham'),
+      div("Hoke's Division", 'Hoke', 'c_hagood c_colquitt c_clingman'),
+    ], { at: { x: 1, y: 5 } }),
+  ],
   'kennesaw-1864': [
     army('Army of the Tennessee', 'McPherson', '', [
       corps('XV Corps', 'Logan', 'u_xvguns', [

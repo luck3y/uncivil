@@ -394,6 +394,8 @@ export class BattleScene extends Phaser.Scene {
     this.cameras.main.setBackgroundColor(0x1b1712);
     this.input.mouse?.disableContextMenu();
 
+    // the board does not scroll, so a larger map would have its last rows and columns off the screen
+    if (import.meta.env.DEV && (MAP_X + scenario.width * TILE > PANEL_X || MAP_Y + scenario.height * TILE > GAME_H)) throw new Error(`${scenario.title}: the map is ${scenario.width} by ${scenario.height} tiles and does not fit on the board (22 by 15)`);
     this.mapLayer = drawTerrain(this, this.state);
     if (scenario.storm) this.makeRain();
     if (scenario.dark || scenario.storm) this.night = this.add.rectangle(MAP_X, MAP_Y, scenario.width * TILE, scenario.height * TILE, scenario.dark?.fog ? 0xb8c0c8 : 0x0a1030).setOrigin(0);

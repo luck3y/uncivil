@@ -50,6 +50,7 @@ import { PERRYVILLE } from './perryville';
 import { MALVERN_HILL } from './malvernhill';
 import { APPOMATTOX } from './appomattox';
 import { SAILORS_CREEK } from './sailorscreek';
+import { PETERSBURG } from './petersburg';
 import { RESACA } from './resaca';
 import { SECOND_BULL_RUN } from './secondbullrun';
 import { SHILOH } from './shiloh';
@@ -63,7 +64,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, RESACA, COLD_HARBOR, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, JONESBOROUGH, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, RESACA, COLD_HARBOR, PETERSBURG, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, JONESBOROUGH, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -323,6 +324,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "From Spotsylvania to the North Anna, and from there to the Pamunkey: every time that Grant goes around Lee, Lee is there before him. Now there is no room left. Ten miles ahead are the church towers of Richmond, and behind Lee is a river. The Republicans meet in a few days to nominate Lincoln again. One more push, and it could all be over.",
     confederate:
       "Grant has lost forty thousand men in a month, and he keeps coming. You have always been in front of him, at Spotsylvania and on the North Anna, but each time a little closer to Richmond. Now you can go back no farther. Hoke's men have come up from Petersburg, and Breckinridge's from New Market in the Shenandoah Valley. There is nobody else to send for.",
+  },
+  [PETERSBURG.id]: {
+    union:
+      "Cold Harbor was a mistake, and Grant has said so. He has not stopped, all the same. One night the trenches in front of Lee were empty, and engineers laid a bridge nearly half a mile long across the James. On the other side is Petersburg, where the railroads to Richmond meet. For the first time since the Wilderness, Lee is not there first.",
+    confederate:
+      "Lee stopped Grant at Cold Harbor, and then he lost him. For days nobody could say where a hundred thousand men had gone. Beauregard could: they were coming to Petersburg. He has told Richmond so by every wire. Richmond has asked him whether he has any men to spare.",
   },
   [KENNESAW.id]: {
     union:

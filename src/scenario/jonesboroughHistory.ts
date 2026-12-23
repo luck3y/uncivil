@@ -45,7 +45,7 @@ export const JONESBOROUGH_HISTORY: ScenarioHistory = {
     ], uncertain: true },
     u_tjones: { track: [{ turn: 1, x: 6, y: 10, note: 'In the works, keeping the enemy busy.' }] },
     u_oliver: { track: [{ turn: 1, x: 6, y: 12, note: 'In the works, keeping the enemy busy.' }] },
-    u_walcutt: { track: [{ turn: 1, x: 6, y: 14, note: 'In the works, keeping the enemy busy.' }] },
+    u_walcutt: { track: [{ turn: 1, x: 6, y: 13, note: 'In the works, keeping the enemy busy.' }] },
     u_kirby: { track: [
       { turn: 5, x: 17, y: 4, note: 'Down the railroad, late.' },
       { turn: 7, x: 18, y: 6, note: 'Tangled in a thicket until it is too dark to go on.' },
@@ -57,8 +57,8 @@ export const JONESBOROUGH_HISTORY: ScenarioHistory = {
     u_grose: { track: [
       { turn: 5, x: 20, y: 4, note: 'Feels for the end of the Confederate line.' },
     ] },
-    u_opdycke: { track: [{ turn: 6, x: 22, y: 6, note: 'Far out on the left, as the light goes.' }], uncertain: true },
-    u_wagner: { track: [{ turn: 6, x: 23, y: 6, note: 'Far out on the left, as the light goes.' }], uncertain: true },
+    u_opdycke: { track: [{ turn: 6, x: 21, y: 6, note: 'Far out on the left, as the light goes.' }], uncertain: true },
+    u_wagner: { track: [{ turn: 6, x: 21, y: 6, note: 'Far out on the left, as the light goes.' }], uncertain: true },
     c_govan: { track: [{ turn: 1, x: 11, y: 8, note: 'Holds the angle until the enemy is behind it. Govan and about 600 men are captured.' }], lostOn: 5 },
     c_angleguns: { track: [{ turn: 1, x: 12, y: 8, note: 'Eight guns, lost with the angle.' }], lostOn: 5 },
     c_granbury: { track: [
