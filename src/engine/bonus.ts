@@ -167,6 +167,9 @@ function isPresent(state: GameState, ch: Character): boolean {
 
 /** Presence only changes when an event fires or a unit comes or goes, so it is worked out once for each of those. */
 const presence = new WeakMap<GameState, { key: string; present: Map<string, boolean> }>();
+/** After an undo: the same key may stand for another state of things. */
+export const forgetPresence = (state: GameState) => void presence.delete(state);
+
 export function commanderPresent(state: GameState, ch: Character): boolean {
   const key = `${state.firedEvents.size}:${state.units.length}:${state.turn}:${state.active}`;
   let p = presence.get(state);

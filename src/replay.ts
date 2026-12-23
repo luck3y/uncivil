@@ -129,6 +129,24 @@ export class Recorder {
     return out;
   }
 
+  /** Remember how far it is written. What this returns takes back everything noted since. */
+  mark(): () => void {
+    const r = this.replay;
+    const [steps, ids, changed, turn, crab] = [r.steps.length, r.ids.length, r.changed?.length ?? 0, r.turn, r.crab];
+    const known = new Map(this.known);
+    const { difficulty } = this;
+    return () => {
+      r.steps.length = steps;
+      for (const id of r.ids.splice(ids)) this.number.delete(id);
+      if (changed) r.changed!.length = changed;
+      else delete r.changed;
+      r.turn = turn;
+      if (!crab) delete r.crab;
+      this.known = new Map(known);
+      this.difficulty = difficulty;
+    };
+  }
+
   finish(result: GameResult | null, when: number): Replay {
     this.replay.result = result && { winner: result.winner, reason: result.reason, detail: result.detail };
     this.replay.when = when;

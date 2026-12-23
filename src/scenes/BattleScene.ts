@@ -95,7 +95,7 @@ import { CRAB_PRINT, PAPERS } from '../scenario/papers';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
 import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
-import { bonusFor, BONUS_EFFECT, commanderOf, moveOf, PROMOTION_BONUS, standsFirm } from '../engine/bonus';
+import { bonusFor, BONUS_EFFECT, commanderOf, forgetPresence, moveOf, PROMOTION_BONUS, standsFirm } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag } from '../ui/corps';
 import { drawChain } from '../ui/chain';
 import { drawPlans } from '../ui/plans';
@@ -198,6 +198,10 @@ export class BattleScene extends Phaser.Scene {
   /** The replay being shown, if this is not a battle but a replay of one. */
   private player: Player | null = null;
   private from: NonNullable<BattleOptions['from']> = { scene: 'title', label: 'Main menu' };
+  /** The battle as it was before the last order the player gave, for Undo. One order only, and only in the turn it was given. */
+  private undoPoint: { state: Omit<GameState, 'scenario'>; unit: string; attack: boolean; crabs: number; unwrite?: () => void } | null = null;
+  private undoBtn: Button | null = null;
+  private undoOn: boolean | null = null;
   private paused = false;
   /** What to call when the replay is to go on. */
   private goOn: (() => void) | null = null;
@@ -339,6 +343,9 @@ export class BattleScene extends Phaser.Scene {
     this.advanced = ruleList(data.advanced);
     this.restore = data.restore ?? null;
     this.recorder = null;
+    this.undoPoint = null;
+    this.undoBtn = null;
+    this.undoOn = null;
     this.player = data.replay ? new Player(data.replay) : null;
     this.from = data.from ?? { scene: 'title', label: 'Main menu' };
     this.paused = false;
@@ -485,7 +492,7 @@ export class BattleScene extends Phaser.Scene {
       const usual = hasRule(this.state, 'evalbar') ? makeEvalBar(this, () => this.state, MAP_X - 6, MAP_Y + 4, this.state.scenario.height * TILE - 8, bottom, 45) : null;
       // a giant crab has one of its own, rule or no rule: all of the top bar as far as the buttons
       this.crabBarUp = false;
-      this.crabBarWidth = GAME_W - 134 - (BTN_W + 8) - 12 - CRAB_BAR.x - (touching() ? 118 : 0);
+      this.crabBarWidth = GAME_W - 134 - (this.player ? 1 : 2) * (BTN_W + 8) - 12 - CRAB_BAR.x - (touching() ? 118 : 0);
       const crabs = makeCrabBar(this, () => this.state, this.crabBarWidth, 46);
       this.updateEvalBar = () => {
         this.crabBarUp = crabs();
@@ -506,6 +513,7 @@ export class BattleScene extends Phaser.Scene {
       sfx.play((s, t) => s.beep(t)); // the on-screen button beeps by itself
       this.tryEndTurn();
     });
+    this.input.keyboard?.on('keydown-U', () => this.askToUndo());
     this.input.keyboard?.on('keydown-V', () => this.toggleDialogVoice());
     this.input.keyboard?.on('keydown-SPACE', () => (this.player ? this.togglePause() : this.hurryDialog()));
     this.input.keyboard?.on('keydown-ENTER', () => this.hurryDialog());
@@ -585,7 +593,7 @@ export class BattleScene extends Phaser.Scene {
   private askToLeave() {
     if (this.player) return this.leaveReplay();
     if (this.state.result) return void this.scene.start('title'); // nothing left to come back to
-    this.ask('Go back to the main menu?', 'This battle will wait for you. You can resume it from the main menu until you start another battle or close the game.', 'Main Menu', () => this.scene.switch('title'));
+    this.ask('Go back to the main menu?', 'This battle will wait for you. You can resume it from the main menu until you start another battle or close the game.', 'Main menu', () => this.scene.switch('title'));
   }
 
   /** End battle, in the options: give it up without a result, and go back to the screen it was chosen on. */
@@ -605,7 +613,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** Stop everything and ask before leaving. */
-  private ask(question: string, about: string, yes: string, leave: () => void) {
+  private ask(question: string, about: string, yes: string, leave: () => void, no = 'Keep fighting') {
     if (this.leaving) return;
     this.tweens.pauseAll();
     this.time.paused = true;
@@ -621,12 +629,44 @@ export class BattleScene extends Phaser.Scene {
       .text(GAME_W / 2, y + 86, about, { ...lettering(17), color: INK, align: 'center', lineSpacing: 3 })
       .setOrigin(0.5)
       .setWordWrapWidth(w - 70);
-    const stay = makeButton(this, x + 30, y + h - 70, 240, 48, 'Keep fighting', () => this.stay(), { fontSize: 18 });
+    const stay = makeButton(this, x + 30, y + h - 70, 240, 48, no, () => this.stay(), { fontSize: 18 });
     const go = makeButton(this, x + w - 270, y + h - 70, 240, 48, yes, () => {
       this.stay();
       leave();
     }, { fontSize: 18 });
     layer.add([shade, dialogPanel(this, x, y, w, h), text, title, stay, go]);
+  }
+
+  private canUndo(): boolean {
+    const p = this.undoPoint;
+    // a crab that died of it has said its last words, and stays dead
+    return !!p && this.controllers[this.state.active] === 'human' && !this.leaving && !this.dialogResolve && ['idle', 'selected'].includes(this.mode) && liveCrabs(this.state).length === p.crabs;
+  }
+
+  /** The Undo button: ask, then take back the last order. */
+  private askToUndo() {
+    if (!this.canUndo()) return;
+    const { unit, attack } = this.undoPoint!;
+    this.clearSelection();
+    const about = attack ? ' All losses in the attack are taken back. The luck stays the same, so the same attack again would end the same way.' : '';
+    this.ask('Undo the last order?', `${unit} goes back to where it was, and you can give it other orders.${about}`, 'Undo', () => this.undo(), 'Leave it');
+  }
+
+  /** Put the battle back to before the last order. The dice go back with it, so it is no way to better luck. */
+  private undo() {
+    const p = this.undoPoint;
+    if (!p) return;
+    this.undoPoint = null;
+    const state = this.state as unknown as Record<string, unknown>;
+    for (const k of Object.keys(state)) if (k !== 'scenario' && !(k in p.state)) delete state[k];
+    Object.assign(state, p.state);
+    forgetPresence(this.state);
+    p.unwrite?.();
+    this.state.log.push(`${p.unit}: the last order is taken back.`);
+    this.repaintMap();
+    this.rebuildUnits();
+    this.refreshPanel();
+    this.drawOverlay();
   }
 
   /** Close the question and let the battle go on. */
@@ -994,6 +1034,7 @@ export class BattleScene extends Phaser.Scene {
 
   private async advanceTurn() {
     this.mode = 'busy';
+    this.undoPoint = null;
     this.planArrows.clear();
     if (this.lesson && this.controllers[this.state.active] === 'human') {
       this.step++;
@@ -1555,6 +1596,8 @@ export class BattleScene extends Phaser.Scene {
       },
       canEndTurn: () => this.canEndTurn(),
       canGoBack: () => this.canGoBack,
+      canUndo: () => this.canUndo(),
+      undo: () => this.askToUndo(),
       pressEnd: waiting,
       myTurn: () => mine() && this.mode !== 'busy' && this.mode !== 'over',
       army: () => this.state.units.filter((u) => u.side === this.state.active),
@@ -1897,6 +1940,10 @@ export class BattleScene extends Phaser.Scene {
   private finishHumanAction(action: UnitAction) {
     // new orders replace a march; marching on is only for a unit told to march that just waits
     const unit = getUnit(this.state, action.unitId);
+    if (unit && !this.state.scenario.tutorial) {
+      const { scenario: _, ...rest } = this.state;
+      this.undoPoint = { state: structuredClone(rest), unit: unit.name, attack: action.then === 'attack', crabs: liveCrabs(this.state).length, unwrite: this.recorder?.mark() };
+    }
     const far = this.pendingMarch;
     const stops = far && [...this.via, far];
     const path = unit && stops && action.then === 'wait' ? routePath(this.state, unit, stops) : null;
@@ -2521,9 +2568,10 @@ export class BattleScene extends Phaser.Scene {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
     this.tallyText = null;
     const name = this.add.text(14, 11, this.testing ? `${this.state.scenario.title}  ·  ` : this.player ? `Replay  ·  ${this.state.scenario.title}  ·  ${this.state.scenario.date}` : `${this.state.scenario.title}  ·  ${this.state.scenario.date}${advancedRules(this.state) ? '  ·  Advanced rules' : ''}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
-    const right = GAME_W - 134 - (BTN_W + 8) - 12;
+    const buttons = this.player ? 1 : 2; // beside Options
+    const right = GAME_W - 134 - buttons * (BTN_W + 8) - 12;
     const hint = this.add
-      .text(right, 14, this.player ? 'Space: pause or play' : 'Click unit: select  ·  Click enemy: its range  ·  Esc: back  ·  E: end turn', {
+      .text(right, 14, this.player ? 'Space: pause or play' : 'Click unit: select  ·  Click enemy: its range  ·  Esc: back  ·  E: end turn  ·  U: undo', {
         ...lettering(13),
         color: '#cdbf98',
       })
@@ -2535,14 +2583,17 @@ export class BattleScene extends Phaser.Scene {
     // shrink the hint to stay clear of a long battle name, or leave it out
     const room = right - (nameEnd + 20);
     if (room < hint.width) {
-      if (room < hint.width * 0.7) hint.setText('Esc: back  ·  E: end turn');
+      if (room < hint.width * 0.7) hint.setText('Esc: back  ·  E: end turn  ·  U: undo');
       hint.setScale(Math.min(1, room / hint.width));
     }
     this.keysHint = hint;
     this.backBtn = makeButton(this, right - 110, 3, 110, 38, 'Back', () => this.cancel(), { fontSize: 18 });
     this.refreshBack();
     if (this.player) addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => `Dialog ${this.replayTalk ? 'on' : 'off'}`, () => this.toggleTalk());
-    else addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => 'Save', () => this.saveBattle());
+    else {
+      addToggle(this, GAME_W - 134 - 2 * (BTN_W + 8), 8, null, () => 'Main menu', () => this.askToLeave());
+      addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => 'Save', () => this.saveBattle());
+    }
   }
 
   /** Take the battle to the main menu's Profile panel, where it goes into the save file. */
@@ -2612,7 +2663,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.player) {
       this.endTurnBtn.setVisible(false);
       this.showReplayButtons();
-    } else makeButton(this, x + w - 124, GAME_H - 70, 110, 46, 'Main Menu', () => this.askToLeave(), { fontSize: 15 });
+    } else this.undoBtn = makeButton(this, x + w - 124, GAME_H - 70, 110, 46, 'Undo', () => this.askToUndo(), { fontSize: 20 });
   }
 
   /** What a line of the objective is about, by its place under the heading (0 is the first ★): its units, or a place. */
@@ -3384,6 +3435,8 @@ export class BattleScene extends Phaser.Scene {
 
   /** Auto dialog: run the current line's timer, pausing while the options are open and letting a spoken line finish. */
   update(_time: number, delta: number) {
+    const undo = this.canUndo();
+    if (undo !== this.undoOn) this.undoBtn?.setEnabled((this.undoOn = undo));
     if (this.leaving) return;
     this.historyNote?.setVisible(!getSkipNotes());
     // the unit style changed in the options: redraw the units once nothing is moving or being said
@@ -3553,6 +3606,7 @@ export class BattleScene extends Phaser.Scene {
     const was = this.mode;
     this.clearSelection();
     this.mode = 'busy';
+    this.undoPoint = null;
     this.state.crabbed = true; // on its way: the battle no longer counts
     noteFact('crab called');
     while (this.crabsCalled > 0) {

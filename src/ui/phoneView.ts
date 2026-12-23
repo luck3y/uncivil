@@ -55,6 +55,9 @@ export interface PhoneHost {
   headline(): { title: string; color: string; goal: string };
   canEndTurn(): boolean;
   canGoBack(): boolean;
+  /** Whether the last order can be taken back. Undo asks first. */
+  canUndo(): boolean;
+  undo(): void;
   /** Whether a lesson waits for End Turn. */
   pressEnd(): boolean;
   myTurn(): boolean;
@@ -117,6 +120,8 @@ export class PhoneView {
   private aim!: Phaser.GameObjects.Text;
   private endBtn!: Button;
   private backBtn!: Button;
+  /** In the place of Back, when there is nothing to go back from. */
+  private undoBtn!: Button;
   private glow!: Phaser.GameObjects.Graphics;
   private menu: Phaser.GameObjects.Container | null = null;
   private held: { id: number; x: number; y: number; cx: number; cy: number; moved: boolean } | null = null;
@@ -243,8 +248,9 @@ export class PhoneView {
     this.endOn = null;
     this.endSays = 'End Turn';
     this.backBtn = makeButton(scene, W - end - 160, 6, 140, h, 'Back', () => host.back(), { fontSize: 24 });
+    this.undoBtn = makeButton(scene, W - end - 160, 6, 140, h, 'Undo', () => host.undo(), { fontSize: 24 });
     this.glow = scene.add.graphics().lineStyle(6, 0xffd84a, 1).strokeRect(W - end - 12, 4, end + 4, h + 4);
-    bar.add([back, this.title, this.aim, makeButton(scene, 10, 6, 146, h, 'Menu', () => this.openMenu(), { fontSize: 24 }), this.endBtn, this.backBtn, this.glow]);
+    bar.add([back, this.title, this.aim, makeButton(scene, 10, 6, 146, h, 'Menu', () => this.openMenu(), { fontSize: 24 }), this.endBtn, this.backBtn, this.undoBtn, this.glow]);
     // the panel takes taps too: one on the unit details puts them away
     if (!this.pad?.active) {
       this.pad = scene.add.zone(PANEL_X, 0, PANEL_W, GAME_H).setOrigin(0).setDepth(-5).setInteractive();
@@ -377,9 +383,11 @@ export class PhoneView {
     this.title.setColor(color);
     if (this.aim.text !== goal) this.aim.setText(goal);
     const canGoBack = host.canGoBack();
-    const room = W - 370 - (canGoBack ? 156 : 0) - 40;
+    const canUndo = !canGoBack && host.canUndo();
+    const room = W - 370 - (canGoBack || canUndo ? 156 : 0) - 40;
     for (const t of [this.title, this.aim]) t.setScale(Math.min(1, room / Math.max(1, t.width)));
     this.backBtn.setVisible(canGoBack);
+    this.undoBtn.setVisible(canUndo);
     const says = host.replay()?.button ?? 'End Turn';
     if (says !== this.endSays) {
       this.endSays = says;
