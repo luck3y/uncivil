@@ -158,7 +158,7 @@ export class TitleScene extends Phaser.Scene {
     rest.forEach((item, i) => layer.add(makeButton(this, x0 + i * (w + gap), 562, w, 118, item.label, item.go, { fontSize: 21, picture: item.picture, under: true })));
   }
 
-  /** The main menu, the ways to play, or what there is to read: a small column of buttons coming out of the left edge, under the sign. Pointing at one says what it does. */
+  /** The main menu, the ways to play, or what there is to read: a small column of buttons under the left post of the sign. Pointing at one says what it does. */
   private showMenu(which: 'main' | 'play' | 'intel') {
     this.menu = which;
     this.list?.destroy();
@@ -277,7 +277,7 @@ export class TitleScene extends Phaser.Scene {
     const stretch = 60;
     const h = 34;
     const gap = 5;
-    const x = -16; // the metal on their left ends is off the screen, as if they slid out from there
+    const x = 62; // their left ends are just inside the left edge of the sign's left post
     const y0 = 236;
     // the space between the two groups, less of it when there is a lot on the menu
     const space = Math.min(60, GAME_H - 38 - y0 - items.length * (h + gap));
