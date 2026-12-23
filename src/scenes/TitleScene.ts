@@ -10,6 +10,7 @@ import { addAudioControls } from '../ui/musicToggle';
 import { openSaveMenu, takeRequest } from '../ui/saveMenu';
 import { makeHelp } from '../ui/help';
 import { lettering, GAME_H, GAME_W } from '../ui/theme';
+import { loadBalloon } from '../ui/balloon';
 import { loadEffects } from '../ui/effects';
 import { loadFlags } from '../ui/flags';
 import { crabCameo, CRAB_FACE, loadCrab } from '../ui/crab';
@@ -68,6 +69,7 @@ export class TitleScene extends Phaser.Scene {
     loadCrab(this);
     loadCrabBar(this);
     loadMoments(this);
+    loadBalloon(this);
     loadMedals(this);
     loadPortraits(this);
     loadBackdrop(this);

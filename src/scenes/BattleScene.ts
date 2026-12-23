@@ -75,6 +75,7 @@ import { menLost, noLosses } from '../engine/casualties';
 import { showSummary } from '../ui/summary';
 import { isRandomBattle } from '../scenario/random';
 import { evaluate } from '../engine/eval';
+import { floatBalloon, type Balloon } from '../ui/balloon';
 import { hasEffects, playEffect } from '../ui/effects';
 import { makeFlags, type ShownFlag } from '../ui/flags';
 import { makeMedal, makeStar } from '../ui/medal';
@@ -1320,6 +1321,8 @@ export class BattleScene extends Phaser.Scene {
   /** Things in the dialog's layer that point out places on the map, and those a phone has no use for. */
   private dialogMarks = new Set<Phaser.GameObjects.GameObject>();
   private dialogHidden = new Set<Phaser.GameObjects.GameObject>();
+  /** Professor Lowe's, while it is over the map. */
+  private balloon: Balloon | null = null;
 
   private makePhoneView(): PhoneView {
     const waiting = () => !!this.lesson && !this.dialogResolve && this.mode === 'idle' && !this.unitTask && !this.lookTask;
@@ -2842,6 +2845,7 @@ export class BattleScene extends Phaser.Scene {
 
   private buildDialog() {
     this.dialogLayer = this.add.container(0, 0).setDepth(100).setVisible(false);
+    this.balloon = null;
   }
 
   private async playEvents(events: ScenarioEvent[]) {
@@ -2927,6 +2931,10 @@ export class BattleScene extends Phaser.Scene {
     this.lineMs = 0;
     this.lineTimer = null;
     this.typing = null;
+    if (!line?.balloon) {
+      this.balloon?.leave();
+      this.balloon = null;
+    }
     if (!line) {
       sfx.hush();
       this.dialogLayer.setVisible(false);
@@ -2947,12 +2955,19 @@ export class BattleScene extends Phaser.Scene {
       const hearer = listenerOf(line, before, this.dialogQueue[0], (id) => this.characterOf(id));
       const me = whereabouts(this.state, ch, this.lastSeen, line.from);
       about.speaker = me.units;
-      if (ch.side !== 'neutral' && me.spot) about.markers.push({ ch, spot: me.spot, speaking: true });
+      if (line.balloon && !this.balloon) {
+        const { characters, height } = this.state.scenario;
+        const at = characters.find((c) => c.id === 'lowe')?.at;
+        this.balloon = floatBalloon(this, typeof at === 'object' ? at.x : 11, height, this.phone.active);
+      }
+      // he is in the basket, for all to see
+      const aloft = (c: Character) => !!this.balloon && c.id === 'lowe';
+      if (ch.side !== 'neutral' && me.spot && !aloft(ch)) about.markers.push({ ch, spot: me.spot, speaking: true });
       if (hearer) {
         // someone they were just talking to is still where they were
         const you = whereabouts(this.state, hearer, this.lastSeen, before?.speaker === hearer.id ? before.from : this.dialogQueue[0]?.speaker === hearer.id ? this.dialogQueue[0].from : undefined);
         about.listener = you.units.filter((u) => !me.units.includes(u));
-        if (you.spot) about.markers.push({ ch: hearer, spot: you.spot, speaking: false });
+        if (you.spot && !aloft(hearer)) about.markers.push({ ch: hearer, spot: you.spot, speaking: false });
       }
       about.places = placesIn(this.state, line);
     }
@@ -2961,6 +2976,8 @@ export class BattleScene extends Phaser.Scene {
     // the crab's lines must not cover the crab
     const speaker = this.speakingCrab ?? liveCrabs(this.state)[0];
     if (!this.note && line.speaker === CRAB_SPEAKER && speaker) spots.push(...crabTiles(speaker), ...crabTiles(speaker));
+    // nor the balloon: a place hidden under the box can be seen again after it
+    if (this.balloon) spots.push(...this.balloon.tiles, ...this.balloon.tiles);
     // a line about the reinforcement arrows must not cover them
     if (!this.note && /\barrows?\b/i.test(line.text)) for (const a of this.arrivals) spots.push(a.tile, a.tile, a.tile);
     // nor the enemy unit a tutorial step asks the player to click, and the ground it could reach
@@ -2987,13 +3004,14 @@ export class BattleScene extends Phaser.Scene {
     const marksFrom = this.dialogLayer.length;
     this.pointOut(about, this.phone.active ? { y: -1000, h: 0 } : { y: y - PLATE, h: h + bar + PLATE });
     for (const o of this.dialogLayer.list.slice(marksFrom)) this.dialogMarks.add(o);
-    this.phone.revealTiles(spots.filter((p) => p.x >= 0 && p.y >= 0 && p.x < this.state.scenario.width && p.y < this.state.scenario.height), 0);
+    this.phone.revealTiles((this.balloon?.tiles ?? spots).filter((p) => p.x >= 0 && p.y >= 0 && p.x < this.state.scenario.width && p.y < this.state.scenario.height), 0);
     this.dialogLayer.add(dialogPanel(this, x, y, w, h));
     const plate = plaque(this, x + 148, y, ch.name, ch.side === 'neutral' ? 'brown' : ch.side === 'union' ? 'blue' : 'red');
     let pointer: Phaser.GameObjects.Graphics | null = null;
     const from = [...about.speaker, ...about.markers.filter((m) => m.speaking).map((m) => m.spot)];
-    if (from.length) {
-      const at = from.reduce((sum, p) => sum + tileX(p.x) + TILE / 2, 0) / from.length;
+    const inBasket = !!this.balloon && line.speaker === 'lowe';
+    if (from.length || inBasket) {
+      const at = inBasket ? this.balloon!.x : from.reduce((sum, p) => sum + tileX(p.x) + TILE / 2, 0) / from.length;
       const up = y === bottom;
       // clear of the corners, and of the name on the top edge
       const spans = up ? [[x + 34, x + 128], [plate.right + 32, x + w - 34]] : [[x + 34, x + w - 34]];
