@@ -277,7 +277,7 @@ export class TitleScene extends Phaser.Scene {
     const stretch = 60;
     const h = 34;
     const gap = 5;
-    const x = 110; // the left edge of the buttons, halfway between the sign's left post and the right-hand rifle stock
+    const x = 74; // the left edge of the buttons, under the middle of the sign's left post
     const y0 = 236;
     // the space between the two groups, less of it when there is a lot on the menu
     const space = Math.min(60, GAME_H - 38 - y0 - items.length * (h + gap));
