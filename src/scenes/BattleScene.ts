@@ -761,10 +761,11 @@ export class BattleScene extends Phaser.Scene {
     const human = this.controllers[this.state.active] === 'human';
     // in a balance test the computer's turns go as fast as they can, without a sound
     this.pace(this.testing && !human);
-    sfx.play((s, t) => s.turn(t, human));
+    // a replay runs through the turns too fast for a drum or a bugle at each
+    if (!this.player) sfx.play((s, t) => s.turn(t, human));
     if (isStorm(this.state) && this.state.active === this.state.scenario.firstSide && !this.testing) this.lightning();
     if (!this.testing || human) await this.banner();
-    if (arrived.length) sfx.play((s, t) => s.reinforcements(t));
+    if (arrived.length && !this.player) sfx.play((s, t) => s.reinforcements(t));
     for (const u of arrived) {
       const v = this.views.get(u.id);
       if (v) this.tweens.add({ targets: v, scale: { from: 1.6, to: 1 }, duration: 500, ease: 'Back.Out' });
