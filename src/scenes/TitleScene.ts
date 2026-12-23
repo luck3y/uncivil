@@ -19,7 +19,7 @@ import { loadMapTiles } from '../ui/mapart';
 import { drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
 import { phoneScreen, type PhoneScreen } from '../ui/phoneMenu';
 import { loadInterface, makeButton, type Picture } from '../ui/widgets';
-import { fullscreenButton, installButton, pressFullscreen, pressInstall, watchFullscreen } from '../ui/fullscreen';
+import { fullscreenButton, installButton, installed, pressFullscreen, pressInstall, watchFullscreen } from '../ui/fullscreen';
 import { getNewVersion, updateReady, watchUpdates } from '../ui/update';
 import { openBugReport, VERSION_LABEL } from '../ui/bugReport';
 import { resumeBattle, startBattle, waitingBattle } from './resume';
@@ -33,6 +33,17 @@ interface Item {
   look?: 'gold';
   /** On a phone. */
   picture?: Picture;
+  /** Starts the second group, after a space. */
+  apart?: true;
+}
+
+/** Closes an installed game. A browser may refuse, and then the player has to do it. */
+function quit(scene: Phaser.Scene) {
+  window.close();
+  scene.time.delayedCall(400, () => {
+    const t = scene.add.text(GAME_W / 2, GAME_H / 2, 'The game is not allowed to close itself here. Close its window.', { ...lettering(20), color: '#fff8e0' }).setOrigin(0.5).setStroke('#1b1712', 6).setDepth(100);
+    scene.time.delayedCall(4000, () => t.destroy());
+  });
 }
 
 export class TitleScene extends Phaser.Scene {
@@ -69,7 +80,7 @@ export class TitleScene extends Phaser.Scene {
     this.options = addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, sampleVoice, undefined, { button: false });
     // a battle's Save button brings the battle here to be saved
     if (takeRequest()) openSaveMenu(this);
-    this.input.keyboard?.on('keydown-ESC', () => this.menu === 'play' && this.showMenu('main'));
+    this.input.keyboard?.on('keydown-ESC', () => this.menu !== 'main' && this.showMenu('main'));
     this.showMenu('main');
     // Get crabby turned on here: the crab shows itself and growls a warning
     const stopCrabby = watchCrabby(() => crabCameo(this));
@@ -96,7 +107,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   private options: ReturnType<typeof addAudioControls> | null = null;
-  private menu: 'main' | 'play' = 'main';
+  private menu: 'main' | 'play' | 'intel' = 'main';
   private phone: PhoneScreen | null = null;
 
   /** On a phone the sign is on top in the middle, and the small print along the bottom. */
@@ -118,7 +129,7 @@ export class TitleScene extends Phaser.Scene {
 
   /** The same for a phone, leaving most of the picture to be seen: what plays the game in the middle, and the rest in a row of small signs along the bottom. */
   private showPhoneMenu(layer: Phaser.GameObjects.Container, items: Item[], phone: PhoneScreen) {
-    if (this.menu === 'play') {
+    if (this.menu !== 'main') {
       const w = 400;
       const x = phone.left + 150;
       items.forEach((item, i) => {
@@ -130,9 +141,11 @@ export class TitleScene extends Phaser.Scene {
       });
       return;
     }
-    const wide = items.findIndex((item) => item.label === 'Play game') + 1; // it, and Resume battle before it
+    const wide = items.findIndex((item) => item.label === 'Play game' || item.label === 'Custom battle') + 1; // it, and Resume battle and Continue before it
     const main = items.slice(0, wide);
-    const widths = main.map((item) => (item.label === 'Play game' ? 360 : 560));
+    const full = main.map((item) => (item.label.startsWith('Resume') ? 560 : 360));
+    const fit = Math.min(1, (phone.w - 40 - 24 * (main.length - 1)) / full.reduce((a, b) => a + b, 0));
+    const widths = full.map((v) => v * fit);
     let x = (GAME_W - widths.reduce((a, b) => a + b + 24, -24)) / 2;
     main.forEach((item, i) => {
       layer.add(makeButton(this, x, 350, widths[i], 96, item.label, item.go, { fontSize: 32, look: i ? undefined : 'gold', picture: item.picture }));
@@ -145,8 +158,8 @@ export class TitleScene extends Phaser.Scene {
     rest.forEach((item, i) => layer.add(makeButton(this, x0 + i * (w + gap), 562, w, 118, item.label, item.go, { fontSize: 21, picture: item.picture, under: true })));
   }
 
-  /** The main menu, or the ways to play: a small column of buttons coming out of the left edge, under the sign. Pointing at one says what it does. */
-  private showMenu(which: 'main' | 'play') {
+  /** The main menu, the ways to play, or what there is to read: a small column of buttons coming out of the left edge, under the sign. Pointing at one says what it does. */
+  private showMenu(which: 'main' | 'play' | 'intel') {
     this.menu = which;
     this.list?.destroy();
     const layer = (this.list = this.add.container(0, 0).setDepth(50));
@@ -179,19 +192,36 @@ export class TitleScene extends Phaser.Scene {
           look: 'gold',
         });
       }
+      const c = getCampaign();
+      const next = c && nextBattle(c);
+      if (c && next) {
+        items.push({
+          label: 'Continue',
+          picture: 'map',
+          hint: `Carry on with your campaign${c.side ? ` for the ${SIDE_COLORS[c.side].name}` : ''}. Next is ${next.title}.`,
+          go: () => start('campaign'),
+          look: items.length ? undefined : 'gold',
+        });
+      }
       const full = fullscreenButton();
       const install = installButton();
       items.push(
-        { label: 'Play game', picture: 'sabers', hint: 'Learn in the tutorial, fight the war as a campaign, or pick any single battle.', go: () => this.showMenu('play') },
-        { label: 'Units', picture: 'kepi', hint: 'Every kind of unit on both sides: what it is good at, and its base stats.', go: () => start('units') },
-        { label: 'Achievements', picture: 'medal', hint: 'A medal for every battle won, with up to three stars, and the campaign medals.', go: () => start('achievements') },
-        { label: 'Gallery', picture: 'portrait', hint: 'Every portrait in the game: the commanders of both sides, with a closer look at each.', go: () => start('gallery') },
+        {
+          label: c && next ? 'Custom battle' : 'Play game', // with a campaign under way, Continue is the way to play it
+          picture: 'sabers',
+          hint: c && next ? 'Pick any single battle, or learn in the tutorial. Your campaign waits for you.' : 'Learn in the tutorial, fight the war as a campaign, or pick any single battle.',
+          go: () => this.showMenu('play'),
+        },
         {
           label: 'Options',
           picture: 'gear',
           hint: 'Music, sounds and speech, dialog, the look of the units, how well the computer plays, and the advanced rules.',
           go: () => this.options?.toggle(GAME_W - 24, 24),
         },
+        // a web page cannot close its own tab
+        ...(installed ? [{ label: 'Quit', picture: 'back' as const, hint: 'Close the game. Your campaign and medals are kept.', go: () => quit(this) }] : []),
+        { label: 'Intel', picture: 'kepi', hint: 'Every kind of unit, and every commander in the game.', go: () => this.showMenu('intel'), apart: true },
+        { label: 'Achievements', picture: 'medal', hint: 'A medal for every battle won, with up to three stars, and the campaign medals.', go: () => start('achievements') },
         ...(full ? [{ ...full, picture: 'spyglass' as const, go: () => pressFullscreen(() => this.pauseInput(true), () => this.pauseInput(false)) }] : []),
         ...(install ? [{ ...install, picture: 'crate' as const, go: () => pressInstall(() => this.pauseInput(true), () => this.pauseInput(false)) }] : []),
         { label: 'Save / Load', picture: 'satchel', hint: 'Download your campaign and medals as a save file, load one back, or start afresh.', go: () => openSaveMenu(this) },
@@ -204,6 +234,12 @@ export class TitleScene extends Phaser.Scene {
             openBugReport(() => this.pauseInput(false));
           },
         },
+      );
+    } else if (which === 'intel') {
+      items.push(
+        { label: 'Units', picture: 'kepi', hint: 'Every kind of unit on both sides: what it is good at, and its base stats.', go: () => start('units') },
+        { label: 'Gallery', picture: 'portrait', hint: 'Every portrait in the game: the commanders of both sides, with a closer look at each. The music is here too.', go: () => start('gallery') },
+        { label: 'Back', picture: 'back', hint: 'Back to the main menu. Esc does the same.', go: () => this.showMenu('main') },
       );
     } else {
       const c = getCampaign();
@@ -219,12 +255,17 @@ export class TitleScene extends Phaser.Scene {
             startBattle(this, { battle: TUTORIAL.id, mode: 'union' });
           },
         },
-        {
-          label: c ? 'Continue campaign' : 'New campaign',
-          picture: 'map',
-          hint: c ? `Carry on through the war.${progress}` : 'Lead one side through the war, battle by battle, or watch the computer play both.',
-          go: () => start('campaign'),
-        },
+        // with one in progress, Continue on the main menu does this
+        ...(c && next
+          ? []
+          : [
+              {
+                label: c ? 'Continue campaign' : 'New campaign',
+                picture: 'map' as const,
+                hint: c ? `Carry on through the war.${progress}` : 'Lead one side through the war, battle by battle, or watch the computer play both.',
+                go: () => start('campaign'),
+              },
+            ]),
         { label: 'Select battle', picture: 'cannon', hint: 'Fight any battle from either side, play a friend on the same screen, or watch the computer.', go: () => start('select') },
         { label: 'Back', picture: 'back', hint: 'Back to the main menu. Esc does the same.', go: () => this.showMenu('main') },
       );
@@ -234,12 +275,16 @@ export class TitleScene extends Phaser.Scene {
     // short, and the one pointed at grows to the right, with what it does beside it
     const w = items.some((item) => item.label.length > 14) ? 244 : 204;
     const stretch = 60;
-    const h = 36;
-    const gap = 6;
+    const h = 34;
+    const gap = 5;
     const x = -16; // the metal on their left ends is off the screen, as if they slid out from there
     const y0 = 236;
+    // the space between the two groups, less of it when there is a lot on the menu
+    const space = Math.min(60, GAME_H - 38 - y0 - items.length * (h + gap));
+    let down = 0;
     items.forEach((item, i) => {
-      const y = y0 + i * (h + gap);
+      if (item.apart) down = space;
+      const y = y0 + i * (h + gap) + down;
       const onStretch = (out: boolean) => (out ? help.show(x + w + stretch + 14, y + h / 2, 'right', item.hint) : help.hide());
       layer.add(makeButton(this, x, y, w, h, item.label, item.go, { fontSize: 17, look: item.look, picture: item.picture, stretch, onStretch }));
     });

@@ -40,10 +40,10 @@ Other commands:
 
 ## Ways to play
 
-The main menu is a column of buttons: **Play game**, **Units**, **Achievements**, **Gallery**, **Options**,
-**Full screen**, **Install**, **Save / Load** and **Report a bug**, with **Resume battle** above them when a battle was left unfinished.
-**Play game** opens a second column with **Tutorial**, **New campaign** (or **Continue campaign**) and
-**Select battle**; **Back** or Esc returns. Point at a button to see what it does: it grows longer, and a note appears beside it.
+The main menu is a column of buttons in two groups. First **Continue** (when a campaign is in progress), **Play game** (then called **Custom battle**), **Options** and, in the installed
+game, **Quit**. Then **Intel**, **Achievements**, **Full screen**, **Install**, **Save / Load** and **Report a bug**. **Resume battle** is above them all when a battle was left unfinished.
+It opens a second column with **Tutorial**, **New campaign** (when there is none in progress) and **Select battle**, and **Intel** one with **Units** and **Gallery**;
+**Back** or Esc returns. Point at a button to see what it does: it grows longer, and a note appears beside it.
 
 **Full screen** does what the device allows (`src/ui/fullscreen.ts`). On computers, Android and iPads it hides the browser, and on
 Android it also turns the game sideways. It is not shown on iPhones, which don't allow it, or in a game that already fills the screen that way. An installed game on a
