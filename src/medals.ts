@@ -38,6 +38,7 @@ const GOALS: Record<string, Record<Side, [number, number]>> = {
   'shiloh-1862': { union: [40, 50], confederate: [35, 45] },
   'new-orleans-1862': { union: [35, 45], confederate: [40, 50] },
   'plum-point-1862': { union: [60, 70], confederate: [60, 70] },
+  'winchester-1862': { union: [22, 25], confederate: [53, 56] },
   'seven-pines-1862': { union: [27, 30], confederate: [34, 38] },
   'memphis-1862': { union: [40, 45], confederate: [35, 40] },
   'gaines-mill-1862': { union: [25, 35], confederate: [25, 35] },

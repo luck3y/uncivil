@@ -107,6 +107,12 @@ const LIVES: Record<string, [page: string, years: string]> = {
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
   // Fort Sumter
+  // First Winchester
+  rtaylor: ['Richard_Taylor_(Confederate_general)', '1826–1879'],
+  cswinder: ['Charles_Sidney_Winder', '1829–1862'],
+  crwheat: ['Chatham_Roberdeau_Wheat', '1826–1862'],
+  jwlatimer: ['Joseph_W._Latimer', '1843–1863'],
+  ghgordon: ['George_Henry_Gordon', '1823–1886'],
   // Monocacy
   etyler: ['Erastus_B._Tyler', '1822–1891'],
   sewardjr: ['William_H._Seward_Jr.', '1839–1920'],

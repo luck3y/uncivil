@@ -406,6 +406,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'plum-point-confederate', caption: 'The General Bragg in the battle near Fort Pillow. Period drawing.' },
     },
   },
+  'winchester-1862': {
+    place: 'Winchester, Virginia',
+    wikipedia: wiki('First_Battle_of_Winchester'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'THE WAGONS ARE SAVED!',
+        deck: 'General Banks leaves Winchester with everything that has wheels.',
+        text: "General Banks has carried out the most successful departure of the war. While a few regiments stood behind stone walls and argued with the whole of Stonewall Jackson's army, his trains went out by the Martinsburg Pike.\n\nOur correspondent, who left with them, reports that the ladies of Winchester came to their windows to say goodbye. They said it with pistols. The General has not called it a retreat, and asks that we do not.",
+      },
+      confederate: {
+        headline: 'JACKSON TAKES WINCHESTER BEFORE CHURCH!',
+        deck: "General Banks is gone, and has been good enough to leave us his breakfast.",
+        text: "Stonewall Jackson drove the invader out of Winchester this morning. General Taylor's Louisianans went up the hill as if on parade, and came down on the other side as if on holiday.\n\nThe town has gone wild. The stores taken are beyond counting, though several regiments have volunteered to count the cheese. General Jackson has asked where his cavalry is. If any reader has seen it, he would be glad of a word.",
+      },
+    },
+    history: {
+      headline: 'STONEWALL IN THE VALLEY',
+      deck: "Banks loses Winchester, and Richmond gets a rest.",
+      text: "On May 25, 1862, Stonewall Jackson attacked Nathaniel Banks at Winchester with about 16,000 men against 6,500. The Union line held for some hours behind its stone walls. Then Richard Taylor's Louisiana brigade went round the right and up Bower's Hill, and it broke. The people of the town fired at the soldiers from their windows as they ran.\n\nThe army was over the Potomac by the next day. Banks reported that of 500 wagons he had lost 55. Lincoln held back the troops who were to join McClellan before Richmond, which was what Jackson had been sent to bring about.",
+      losses: 'Killed, wounded and missing: Union 2,019 in three days, Confederate 400.',
+    },
+    pictures: {
+      union: { file: 'winchester-union', caption: 'General Nathaniel P. Banks. His opponents called him their commissary.' },
+      confederate: { file: 'winchester-confederate', caption: 'General Richard Taylor of Louisiana, the son of a President.' },
+    },
+  },
   'seven-pines-1862': {
     place: 'Seven Pines, Virginia',
     wikipedia: wiki('Battle_of_Seven_Pines'),

@@ -127,6 +127,21 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  rtaylor: {
+    note: "The only son of President Zachary Taylor, and once the brother-in-law of Jefferson Davis. He read military history at Yale when he should have been reading something else. Jackson used his Louisianans whenever a hill had to be taken in a hurry, and he was made the youngest major general in the Confederacy. His memoirs are among the best of the war, and he moved to Winchester afterwards.",
+  },
+  cswinder: {
+    note: "As a young officer he was promoted for his courage aboard a ship in a hurricane. He got the Stonewall Brigade after Jackson had arrested its last general, and was so strict that people said his own men would shoot him in the next battle. In the next battle, at Cedar Mountain, a Union shell killed him. He had left his sickbed against his doctor's orders.",
+  },
+  crwheat: {
+    note: "A clergyman's son, six feet four, who had fought in Mexico, in Cuba and with Garibaldi. He raised the Louisiana Tigers on the wharves of New Orleans, and was one of the few people they obeyed. Shot through both lungs at Bull Run, he was told that nobody had ever survived it. \"Well then,\" he said, \"I will put my case on record.\" He was killed at Gaines's Mill, a month after Winchester.",
+  },
+  jwlatimer: {
+    note: "He learned gunnery from Stonewall Jackson at the Virginia Military Institute, and left in his second year to use it. He was 18 at Winchester. General Ewell called him his \"Young Napoleon\", and everybody else called him the Boy Major. At Gettysburg he went back to a bad hill to stay with his last four guns, and he died of the wound four weeks later, before he was 20.",
+  },
+  ghgordon: {
+    note: "A Boston lawyer from West Point's class of 1846, the same class as Stonewall Jackson. He raised the 2nd Massachusetts, and led the brigade that Jackson broke at Winchester. After the war he went back to the law, helped to found a society for military history, and wrote four books about it.",
+  },
   etyler: {
     note: "He sold furs in western Virginia before the war. Stonewall Jackson beat him at Port Republic, and he was wounded in front of the stone wall at Fredericksburg. At the Monocacy he held the stone bridge with men who had joined up for a hundred days. He married in Baltimore, stayed, and became its postmaster.",
   },

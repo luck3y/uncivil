@@ -469,6 +469,23 @@ EXTRA = [
         'cc.cccc.ccccc.ccc.ccc',
         'ccccccccccccccccccccc',
     ]),
+    # First Winchester: a wagon of Banks's, on its way north, on the green of May
+    (('#4a7a3a', '#e0d2a0', '#8c3a3a'), [
+        '.....................',
+        '....#########........',
+        '..##ooooooooo##......',
+        '.#ooooooooooooo#.....',
+        '.#oo#ooo#ooo#oo#.....',
+        '.#oo#ooo#ooo#oo#.....',
+        '.#oo#ooo#ooo#oo#.....',
+        '.################....',
+        '.#################.#.',
+        '..###.........###.##.',
+        '.#...#.......#...#...',
+        '.#.#.#.......#.#.#...',
+        '.#...#.......#...#...',
+        'cc###ccccccccc###cccc',
+    ]),
 ]
 
 

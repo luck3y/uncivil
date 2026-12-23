@@ -374,11 +374,11 @@ export const SEVEN_PINES: Scenario = {
 
   edge: {
     union: {
-      text: "Because the river fleet came through at Plum Point, Washington has stopped asking McClellan for news and lets him move: Grover's brigade has left the bridges over White Oak Swamp, and is close behind Seven Pines.",
+      text: "Because Banks saved his wagons at Winchester, Washington is not afraid of Stonewall Jackson, and stops writing to McClellan about him: Grover's brigade has left the bridges over White Oak Swamp, and is close behind Seven Pines.",
       unit: { id: 'u_grover', side: 'union', type: 'infantry', name: "Hooker's 1st Brigade (Grover)", leader: 'Brig. Gen. Cuvier Grover', x: 18, y: 11, hp: 70, order: { kind: 'defend', x: 17, y: 10, radius: 1 } },
     },
     confederate: {
-      text: "Because the Yankee ironclads were beaten at Plum Point, Richmond has taken heart, and nobody is kept back: Blanchard's brigade is not left in reserve, but marches with D. H. Hill.",
+      text: "Because Jackson has chased Banks over the Potomac, no second Yankee army is coming to Richmond, and nobody is kept back to look out for one: Blanchard's brigade is not left in reserve, but marches with D. H. Hill.",
       unit: { id: 'c_blanchard', side: 'confederate', type: 'infantry', name: "Huger's 2nd Brigade (Blanchard)", leader: 'Brig. Gen. Albert Blanchard', x: 2, y: 9, hp: 70, order: DARK },
     },
   },

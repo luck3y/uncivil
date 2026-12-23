@@ -222,6 +222,32 @@ export const COMMANDS: Record<string, Command[]> = {
     army('Western Gunboat Flotilla', 'Davis', 'u_cincinnati u_moundcity u_carondelet u_benton u_pittsburgh u_stlouis u_cairo u_louisville u_mortar16', [], { at: { x: 5, y: 0 } }),
     army('River Defense Fleet', 'Montgomery', 'c_bragg c_price c_sumter c_vandorn c_thompson c_lovell c_beauregard c_rebel c_defiance c_upper c_lower', [], { at: ['c_rebel'] }),
   ],
+  'winchester-1862': [
+    army('Department of the Shenandoah', 'Banks', 'u_wagons1 u_wagons2 u_wagons3 u_wagons4 u_wagons5 u_wagons6', [
+      make(2)('First Division', 'Alpheus S. Williams', '', [
+        make(1)('First Brigade', 'Dudley Donnelly', 'u_5ct u_28ny u_46pa'),
+        make(1)('Third Brigade', 'George H. Gordon', 'u_2ma u_3wi u_27in u_29pa'),
+        make(1)('Artillery', 'Robert B. Hampton', 'u_peabody u_crosby'),
+      ]),
+      make(1)('Cavalry Brigade', 'John P. Hatch', 'u_1vt u_5ny'),
+      make(1)('Unattached', 'George L. Beal', 'u_10me u_8ny u_collis'),
+    ], { at: { x: 12, y: 2 } }),
+    army('Army of the Valley', 'Jackson', '', [
+      make(2)("Jackson's Division", 'Jackson', '', [
+        make(1)('Stonewall Brigade', 'Charles S. Winder', 'c_5va c_27va'),
+        make(1)('Second Brigade', 'John A. Campbell', 'c_campbell'),
+        make(1)('Third Brigade', 'Samuel V. Fulkerson', 'c_fulkerson'),
+        make(1)('Artillery', 'Stapleton Crutchfield', 'c_poague c_carpenter'),
+      ]),
+      make(2)("Ewell's Division", 'Ewell', 'c_1md c_courtney', [
+        make(1)("Taylor's Brigade", 'Richard Taylor', 'c_8la c_6la c_tigers'),
+        make(1)("Trimble's Brigade", 'Trimble', 'c_21nc c_21ga c_15al'),
+        make(1)("Elzey's Brigade", 'Arnold Elzey', 'c_elzey'),
+        make(1)("Scott's Brigade", 'William C. Scott', 'c_scott'),
+      ]),
+      make(1)('Cavalry', 'George H. Steuart', 'c_steuart c_ashby'),
+    ], { at: { x: 9, y: 12 } }),
+  ],
   'seven-pines-1862': [
     army('Army of the Potomac', 'McClellan', '', [
       corps('II Corps', 'Sumner', '', [

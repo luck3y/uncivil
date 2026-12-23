@@ -389,7 +389,7 @@ export class BattleScene extends Phaser.Scene {
 
     this.mapLayer = drawTerrain(this, this.state);
     if (scenario.storm) this.makeRain();
-    if (scenario.dark || scenario.storm) this.night = this.add.rectangle(MAP_X, MAP_Y, scenario.width * TILE, scenario.height * TILE, 0x0a1030).setOrigin(0);
+    if (scenario.dark || scenario.storm) this.night = this.add.rectangle(MAP_X, MAP_Y, scenario.width * TILE, scenario.height * TILE, scenario.dark?.fog ? 0xb8c0c8 : 0x0a1030).setOrigin(0);
     this.drawWayOff();
     this.drawLabels();
     this.showFlags = makeFlags(this);
@@ -2610,7 +2610,7 @@ export class BattleScene extends Phaser.Scene {
       if (isRam(this.state, focus)) out.push(`Ram: x${RAM_BONUS} damage to a ship beside her`);
       if (this.state.scenario.rifles?.includes(focus.id)) out.push('Three rifles each: fires back at full strength');
       if (isMortar(this.state, focus) && !this.state.scenario.annihilation) out.push('Mortar: hits the land only, never ships');
-      if (isDark(this.state)) out.push(`Too dark to aim: -${Math.round(this.state.scenario.dark!.cut * 100)}% damage beyond the next tile, through turn ${this.state.scenario.dark!.until}`);
+      if (isDark(this.state)) out.push(`Too ${this.state.scenario.dark!.fog ? 'foggy' : 'dark'} to aim: -${Math.round(this.state.scenario.dark!.cut * 100)}% damage beyond the next tile, through turn ${this.state.scenario.dark!.until}`);
       if (isStorm(this.state)) out.push(`Wet powder: -${Math.round(this.state.scenario.storm!.cut * 100)}% damage beyond the next tile, and when firing back`);
       if (focus.type === 'ambulance') out.push(aidLeft(focus) ? `Can tend the wounded ${aidLeft(focus)} more time${aidLeft(focus) > 1 ? 's' : ''}` : 'Its supplies are used up');
       if (!firing && spent(this.state, focus)) out.push('Has fired back, and cannot again this turn');

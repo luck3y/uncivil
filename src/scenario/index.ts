@@ -34,6 +34,7 @@ import { NEW_MARKET } from './newmarket';
 import { MONOCACY } from './monocacy';
 import { NEW_ORLEANS } from './neworleans';
 import { PLUM_POINT } from './plumpoint';
+import { WINCHESTER } from './winchester';
 import { PORT_HUDSON } from './porthudson';
 import { CORINTH } from './corinth';
 import { SEVEN_PINES } from './sevenpines';
@@ -59,7 +60,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, COLD_HARBOR, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, COLD_HARBOR, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -175,6 +176,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "While Grant was busy at Fort Donelson, Samuel Curtis marched four small divisions down through Missouri, and Sterling Price walked away in front of him, all the way into Arkansas. Now Curtis is two hundred miles from his railroad, and has stopped on a bluff to see what happens. More than half of his men were born in Germany. They wanted Franz Sigel for a commander, and so did Franz Sigel.",
     confederate:
       "Sterling Price and Ben McCulloch have won battles together, and cannot stand each other. President Davis has found an answer: he has put Earl Van Dorn above both. Van Dorn came down with a fever on the way, after swimming a river. He has an ambulance to ride in, 16,000 men, and a plan that ends in St. Louis. It begins with a march by night, around a mountain, in the snow.",
+  },
+  [WINCHESTER.id]: {
+    union:
+      "McClellan is close to Richmond, and wants more men. The men are in northern Virginia, because Stonewall Jackson is in the Shenandoah Valley, and nobody knows where. General Banks was sent to find him. On Friday Jackson found General Banks, by way of Front Royal, and since then the army has been going to Winchester as fast as five hundred wagons can go.",
+    confederate:
+      "McClellan is so near Richmond that his men can set their watches by its church bells, and a second army is ready to join him. So Lee has asked Stonewall Jackson to make as much noise as he can in the Shenandoah Valley. Jackson has marched up it, down it and out of it, and on Friday he came back in behind General Banks. There is a race to Winchester, and the Yankees have the wagons.",
   },
   [SEVEN_PINES.id]: {
     union:

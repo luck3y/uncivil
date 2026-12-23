@@ -106,6 +106,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 'about 4', killed: 1 }, confederate: { total: 'about 12', killed: 3 } },
     note: 'The numbers of men are estimates. Two Union ironclads sank, and were raised. From the battle\'s Wikipedia article.',
   },
+  'winchester-1862': {
+    strength: { union: side('about 6,500', 6500), confederate: side('about 16,000', 16000) },
+    losses: { union: { total: 2019, killed: 62, wounded: 243, missing: 1714 }, confederate: { total: 400, killed: 68, wounded: 329, missing: 3 } },
+    note: 'The Union loss counts the three days from Front Royal to Winchester, and most of the missing were prisoners. ' + WIKI,
+  },
   'seven-pines-1862': {
     strength: { union: side('about 34,000 engaged', 34000), confederate: side('about 39,000 engaged', 39000) },
     losses: { union: { total: 5031, killed: 790, wounded: 3594, missing: 647 }, confederate: { total: 6134, killed: 980, wounded: 4749, missing: 405 } },
