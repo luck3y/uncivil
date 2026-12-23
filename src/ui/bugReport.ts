@@ -53,22 +53,20 @@ export function watchErrors(): void {
 
 function details() {
   const s = lastBattle;
-  const log = [
-    `Difficulty: ${getDifficulty()}`,
-    ...(errors.length ? ['Errors:', ...errors] : ['No errors seen.']),
-    ...(s ? [`Last moves in ${s.scenario.title}:`, ...s.log.slice(-25)] : []),
-  ].join('\n');
+  const head = [`Difficulty: ${getDifficulty()}`, ...(errors.length ? ['Errors:', ...errors] : ['No errors seen.'])].join('\n').slice(0, 900);
+  const moves = s ? s.log.slice(-25).join('\n') : '';
   return {
     version: BUILD,
     battle: s
-      ? `${s.scenario.title} (${s.scenario.id})${lastHow ? `, ${lastHow}` : ''}${s.result ? `, over: ${s.result.winner} won (${s.result.reason}: ${s.result.detail})` : ', still going'}`
+      ? `${s.scenario.title} (${s.scenario.id})${lastHow ? `, ${lastHow}` : ''}${s.crabbed ? ', a giant crab came up, so it does not count' : ''}${s.result ? `, over: ${s.result.winner} won (${s.result.reason}: ${s.result.detail})` : ', still going'}`
       : 'none yet',
     turn: s
       ? `${s.turn}, ${s.active} to move; ${s.objectives.map((o) => `${o.name} held by ${o.owner}${o.capturePoints < 20 ? ` (${o.capturePoints} of 20 left)` : ''}`).join('; ')}`
       : '',
     browser: `${navigator.userAgent}; screen ${screen.width}x${screen.height}, window ${innerWidth}x${innerHeight}`,
     // a long log would make the fallback link too long for some browsers
-    log: log.slice(-1500),
+    // what matters most goes first, and the oldest moves are left out
+    log: s ? `${head}\nLast moves in ${s.scenario.title}:\n${moves.slice(-(1450 - head.length))}` : head,
   };
 }
 

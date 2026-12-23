@@ -1168,12 +1168,12 @@ export class BattleScene extends Phaser.Scene {
     // a battle the giant crab came up in counts for nothing: no medal for a win, and nothing lost by a defeat
     const crabbed = !!this.state.crabbed;
     if (this.campaign && !crabbed) recordBattle(this.battleId, record, this.state);
-    await this.wait(900); // let the capture call or last volley finish
     const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
     const lost = human.length === 1 && human[0] !== res.winner;
     // a medal is for beating the computer, not for two players or for watching
-    // and for the real battles only, not random ones
+    // and for the real battles only, not random ones. It is saved at once, in case the player leaves before the papers are out
     const award = human.length === 1 && !lost && !crabbed && !isRandomBattle(this.battleId) ? awardMedal(this.battleId, res.winner, record, this.annihilation) : null;
+    await this.wait(900); // let the capture call or last volley finish
     sfx.play((s, t) => (lost ? s.defeat(t) : s.victory(t)));
     // the marches stop for a defeat, and for a battle that left both armies badly cut up
     const costly = left('union') < COSTLY && left('confederate') < COSTLY;
@@ -1204,7 +1204,7 @@ export class BattleScene extends Phaser.Scene {
     if (award) this.showAward(layer, award, res.winner, rx, y + 124, rw);
     layer.add(plaque(this, GAME_W / 2, y, headline, res.winner === 'union' ? 'blue' : 'red', { size: 36, centred: true }));
     let sub = res.reason === 'lesson' ? res.detail : `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${res.detail}`;
-    if (crabbed) sub += `\n\nThe giant crab came up in this battle, so it does not count: no medal for a win, and no harm done by a defeat.${this.campaign ? ' The campaign goes on as if it had not been fought.' : ''}`;
+    if (crabbed) sub += `\n\nThe giant crab came up in this battle, so it does not count: ${lost ? 'no harm done.' : human.length === 1 ? 'you won, but there is no medal for it.' : 'nothing is won or lost by it.'}${this.campaign ? ' The campaign goes on as if it had not been fought, so you can fight it again.' : ''}`;
     layer.add(this.add.text(rx, y + 40, sub, { ...lettering(award ? 18 : 22), color: INK, lineSpacing: 3 }).setWordWrapWidth(rw));
     const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, plan: this.plan, annihilation: this.annihilation, advanced: this.advanced };
     const half = (rw - 12) / 2;
