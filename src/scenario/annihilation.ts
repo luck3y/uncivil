@@ -78,9 +78,60 @@ const ending = (title: string, loser: Side): DialogLine[] => [
   { speaker: 'narrator', text: `The last ${NAME[loser]} flag is down. Of the whole ${NAME[loser]} army at ${title}, not one regiment is left.` },
 ];
 
-export function annihilationVersion(s: Scenario, handicap = HANDICAP[s.id] ?? {}): Scenario {
+/**
+ * With One reprisal a turn as well: the Union's strength against the Confederates', on top of the above. 0.95 starts the
+ * Union 5% weaker, and 1.05 the Confederates by as much. Battles that are not here stayed fair by themselves.
+ */
+const WITH_REPRISAL: Record<string, number> = {
+  'fort-sumter-1861': 0.988,
+  'fort-donelson-1862': 1.025,
+  'pea-ridge-1862': 1.063,
+  'glorieta-1862': 1.057,
+  'island-10-1862': 0.977,
+  'shiloh-1862': 1.038,
+  'new-orleans-1862': 0.956,
+  'plum-point-1862': 0.991,
+  'seven-pines-1862': 1.019,
+  'memphis-1862': 0.982,
+  'gaines-mill-1862': 0.96,
+  'second-bull-run-1862': 1.014,
+  'chantilly-1862': 0.964,
+  'iuka-1862': 0.978,
+  'perryville-1862': 1.038,
+  'fredericksburg-1862': 1.044,
+  'stones-river-1862': 1.025,
+  'chancellorsville-1863': 1.038,
+  'champion-hill-1863': 0.974,
+  'brandy-station-1863': 1.008,
+  'gettysburg-1863': 1.038,
+  'chattanooga-1863': 0.965,
+  'fort-sanders-1863': 1.025,
+  'olustee-1864': 1.05,
+  'wilderness-1864': 1.008,
+  'new-market-1864': 1.025,
+  'resaca-1864': 1.013,
+  'kennesaw-1864': 1.008,
+  'monocacy-1864': 0.978,
+  'atlanta-1864': 1.038,
+  'crater-1864': 0.987,
+  'jonesborough-1864': 1.019,
+  'third-winchester-1864': 0.982,
+  'franklin-1864': 1.05,
+  'nashville-1864': 0.961,
+  'fort-fisher-1865': 0.988,
+  'five-forks-1865': 0.988,
+  'sailors-creek-1865': 1.038,
+};
+
+/** The battle fought to the end. `reprisal`: with One reprisal a turn. */
+export function annihilationVersion(s: Scenario, reprisal = false): Scenario {
+  const ratio = (reprisal && WITH_REPRISAL[s.id]) || 1;
+  const handicap: Record<Side, number> = {
+    union: (HANDICAP[s.id]?.union ?? 1) * Math.min(1, ratio),
+    confederate: (HANDICAP[s.id]?.confederate ?? 1) * Math.min(1, 1 / ratio),
+  };
   // men stranded across the water could never be destroyed, so they start where the fighting is
-  const weigh = (u: UnitSpec): UnitSpec => ({ ...u, ...(s.cutOff?.[u.id] ? { ...s.cutOff[u.id], order: undefined } : {}), hp: Math.round((u.hp ?? 100) * (handicap[u.side] ?? 1)) });
+  const weigh = (u: UnitSpec): UnitSpec => ({ ...u, ...(s.cutOff?.[u.id] ? { ...s.cutOff[u.id], order: undefined } : {}), hp: Math.round((u.hp ?? 100) * handicap[u.side]) });
   const brief = (side: Side, enemy: Side) => [...s.briefing[side].filter((l) => !/^(VICTORY|DEFEAT):/.test(l) && !(s.barracks && /barracks|Powder for/.test(l))), ...(s.mortars ? ['In this kind of battle the mortar boats can move, and hit ships as well.'] : []), ...orders(enemy)];
   return {
     ...s,

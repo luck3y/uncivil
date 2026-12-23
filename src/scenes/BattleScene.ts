@@ -364,7 +364,7 @@ export class BattleScene extends Phaser.Scene {
 
   create() {
     let scenario = battleById(this.battleId);
-    if (this.annihilation && !scenario.tutorial) scenario = annihilationVersion(scenario);
+    if (this.annihilation && !scenario.tutorial) scenario = annihilationVersion(scenario, this.advanced.includes('reprisal'));
     else if (this.playMode === 'watch' && getHistorical() && scenario.history) {
       // a replay stops where the history does; the extra turns are for players
       scenario = { ...scenario, turnLimit: Math.min(scenario.turnLimit, scenario.history.times.length) };

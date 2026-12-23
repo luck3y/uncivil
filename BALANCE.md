@@ -22,7 +22,9 @@ After changing a battle, measure it with those rules too: `--advanced=contested,
 on 1% of strength, because strength is rounded to whole points; weakening both sides a little often
 finds a steadier spot. Known to be outside the range still: Perryville with Flanking and One reprisal
 (about 80% Union), and by a little Perryville with Zones of control and Flanking, Mobile Bay and First
-Winchester with Flanking and One reprisal, and Champion Hill with Flanking.
+Winchester with Flanking and One reprisal, and Champion Hill with Flanking. In annihilation mode with
+One reprisal, Second Bull Run stays outside too (about 20% Union): it flips to 80% within half a percent
+of strength. Measure annihilation with 90 games or more; samples of 30 were off by as much as 25 points.
 
 ## The two tools
 
