@@ -148,4 +148,12 @@ computer-vs-computer games cannot measure. The simulator does not settle plans, 
 
 ## Pressing on to an objective
 
-The computer's infantry makes for the objective, but stops for any good fight on the way. An attack order with `press` weighs each tile nearer more than the usual 1.5. At Seven Pines, `press: 4` for all the Confederates took the games that end at Savage's Station from none to about four in ten, at 45-60% Union. It is touchy: 3.5 gave the Union 83%, and 5 gave it 7%. It was tried on every attacker at Island No. 10, Champion Hill, Chickamauga, Fort Wagner and Stones River too, and only cost them men or swung the battle. After using it, measure every mix of rules again, and the star goals: a side that wins by racing keeps far more of its army.
+The computer's infantry makes for the objective, but stops for any good fight on the way. An attack order with `press` weighs each tile nearer more than the usual 1.5. At Seven Pines, `press: 4` for all the Confederates took the games that end at Savage's Station from none to about four in ten, at 45-60% Union. It is touchy: 3.5 gave the Union 83%, and 5 gave it 7%. At the five battles below it only cost the attackers men. After using it, measure every mix of rules again, and the star goals: a side that wins by racing keeps far more of its army.
+
+## Driving off whoever holds it
+
+At Island No. 10, Champion Hill, Chickamauga, Fort Wagner and Stones River the attackers got next to the objective in every game, and began to take it in about one in six. A defender stood on it for half to all of the battle, and they fought everyone but him. `assault` on a scenario makes the computer's attackers care that much more to hit a unit on an objective they can take. With `assault: 8` they begin to take it in most games.
+
+That was not enough by itself, because an army broke before they were done. So the breaking points went down (to nothing for the two garrisons that had nowhere to go), Fort Wagner got one more turn and Island No. 10 two, and the strengths were fitted again. With the standard rules, 60 to 120 games each, a quarter to a half of them now end with the objective taken: Champion Hill 27%, Chickamauga 40%, Fort Wagner 24%, Island No. 10 45%, Stones River 44%.
+
+To see which of the two is the trouble, count how often attackers get next to the objective, how often a capture begins, and who stands there.

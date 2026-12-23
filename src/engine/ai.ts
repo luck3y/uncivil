@@ -576,6 +576,8 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
       // Anyone capturing one of our objectives must be driven off.
       const tObj = objectiveAt(state, t.x, t.y);
       if (tObj && tObj.owner === u.side && tObj.capturedBy === t.side) s += 12;
+      // and in some battles, anyone holding one of theirs, if this unit is attacking
+      if (state.scenario.assault && tObj && !anchor && tObj.capturedBy === u.side && tObj.owner !== u.side) s += state.scenario.assault;
       // Hold-order units only strike things that came close to their post.
       if (anchor && !engaged) s -= 5;
       if (s > bestAttack) {

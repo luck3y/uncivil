@@ -64,7 +64,8 @@ export const CHAMPION_HILL: Scenario = {
   firstSide: 'union',
   turnLimit: 15,
   turnLimitWinner: 'confederate',
-  routThreshold: { union: 0.2, confederate: 0.19 },
+  assault: 8,
+  routThreshold: { union: 0.2, confederate: 0.05 },
   noRoutWhileWaiting: ['union'],
   objectives: [{ id: 'bridge', name: "Baker's Creek bridge", x: 3, y: 6, owner: 'confederate', capturedBy: 'union' }],
 
@@ -88,22 +89,22 @@ export const CHAMPION_HILL: Scenario = {
     { id: 'u_ajguns', side: 'union', type: 'artillery', name: "A. J. Smith's Guns", leader: 'Capt. Ambrose Blount', x: 20, y: 11, hp: 83, order: { kind: 'defend', x: 17, y: 12, radius: 1, untilTurn: 10 } },
 
     // ---- Confederate: Stevenson, on the hill and the left ----
-    { id: 'c_sdlee', side: 'confederate', type: 'infantry', name: "S. D. Lee's Alabamians", leader: 'Brig. Gen. Stephen D. Lee', x: 9, y: 4, order: { kind: 'defend', x: 9, y: 4, radius: 0 } },
-    { id: 'c_cumming', side: 'confederate', type: 'infantry', name: "Cumming's Georgians", leader: 'Brig. Gen. Alfred Cumming', x: 10, y: 5, order: { kind: 'defend', x: 10, y: 5, radius: 1 } },
-    { id: 'c_barton', side: 'confederate', type: 'infantry', name: "Barton's Georgians", leader: 'Brig. Gen. Seth Barton', x: 8, y: 8, order: { kind: 'defend', x: 8, y: 5, radius: 1 } },
-    { id: 'c_awreynolds', side: 'confederate', type: 'infantry', name: "Reynolds's Tennesseans", leader: 'Col. Alexander Reynolds', x: 5, y: 7, hp: 80, order: { kind: 'defend', x: 4, y: 6, radius: 0 } },
-    { id: 'c_corput', side: 'confederate', type: 'artillery', name: "Stevenson's Guns (Corput)", leader: 'Capt. Max Van Den Corput', x: 8, y: 6, order: { kind: 'defend', x: 8, y: 5, radius: 1 } },
-    { id: 'c_waddell', side: 'confederate', type: 'artillery', name: "Waddell's Alabama Battery", leader: 'Capt. James Waddell', x: 10, y: 7, order: { kind: 'defend', x: 9, y: 6, radius: 1 } },
+    { id: 'c_sdlee', side: 'confederate', type: 'infantry', name: "S. D. Lee's Alabamians", leader: 'Brig. Gen. Stephen D. Lee', x: 9, y: 4, hp: 86, order: { kind: 'defend', x: 9, y: 4, radius: 0 } },
+    { id: 'c_cumming', side: 'confederate', type: 'infantry', name: "Cumming's Georgians", leader: 'Brig. Gen. Alfred Cumming', x: 10, y: 5, hp: 86, order: { kind: 'defend', x: 10, y: 5, radius: 1 } },
+    { id: 'c_barton', side: 'confederate', type: 'infantry', name: "Barton's Georgians", leader: 'Brig. Gen. Seth Barton', x: 8, y: 8, hp: 86, order: { kind: 'defend', x: 8, y: 5, radius: 1 } },
+    { id: 'c_awreynolds', side: 'confederate', type: 'infantry', name: "Reynolds's Tennesseans", leader: 'Col. Alexander Reynolds', x: 5, y: 7, hp: 69, order: { kind: 'defend', x: 4, y: 6, radius: 0 } },
+    { id: 'c_corput', side: 'confederate', type: 'artillery', name: "Stevenson's Guns (Corput)", leader: 'Capt. Max Van Den Corput', x: 8, y: 6, hp: 86, order: { kind: 'defend', x: 8, y: 5, radius: 1 } },
+    { id: 'c_waddell', side: 'confederate', type: 'artillery', name: "Waddell's Alabama Battery", leader: 'Capt. James Waddell', x: 10, y: 7, hp: 86, order: { kind: 'defend', x: 9, y: 6, radius: 1 } },
     // ---- Confederate: Bowen, in the center ----
-    { id: 'c_cockrell', side: 'confederate', type: 'infantry', name: 'Missouri Brigade (Cockrell)', leader: 'Col. Francis Cockrell', x: 10, y: 9, order: { kind: 'defend', x: 10, y: 7, radius: 2 } },
-    { id: 'c_green', side: 'confederate', type: 'infantry', name: "Green's Arkansans", leader: 'Brig. Gen. Martin Green', x: 11, y: 9, order: { kind: 'defend', x: 11, y: 7, radius: 2 } },
-    { id: 'c_bowenguns', side: 'confederate', type: 'artillery', name: "Bowen's Guns (Landis)", leader: 'Capt. John Landis', x: 10, y: 10, order: { kind: 'defend', x: 10, y: 8, radius: 1 } },
+    { id: 'c_cockrell', side: 'confederate', type: 'infantry', name: 'Missouri Brigade (Cockrell)', leader: 'Col. Francis Cockrell', x: 10, y: 9, hp: 86, order: { kind: 'defend', x: 10, y: 7, radius: 2 } },
+    { id: 'c_green', side: 'confederate', type: 'infantry', name: "Green's Arkansans", leader: 'Brig. Gen. Martin Green', x: 11, y: 9, hp: 86, order: { kind: 'defend', x: 11, y: 7, radius: 2 } },
+    { id: 'c_bowenguns', side: 'confederate', type: 'artillery', name: "Bowen's Guns (Landis)", leader: 'Capt. John Landis', x: 10, y: 10, hp: 86, order: { kind: 'defend', x: 10, y: 8, radius: 1 } },
     // ---- Confederate: Loring, on the right ----
-    { id: 'c_featherston', side: 'confederate', type: 'infantry', name: "Featherston's Mississippians", leader: 'Brig. Gen. Winfield Featherston', x: 11, y: 11, order: { kind: 'defend', x: 11, y: 10, radius: 1, untilTurn: 10 } },
-    { id: 'c_buford', side: 'confederate', type: 'infantry', name: "Buford's Brigade", leader: 'Brig. Gen. Abraham Buford', x: 12, y: 11, order: { kind: 'defend', x: 11, y: 11, radius: 1, untilTurn: 10 } },
-    { id: 'c_tilghman', side: 'confederate', type: 'infantry', name: "Tilghman's Mississippians", leader: 'Brig. Gen. Lloyd Tilghman', x: 12, y: 13, order: { kind: 'defend', x: 12, y: 12, radius: 1 } },
-    { id: 'c_cowan', side: 'confederate', type: 'artillery', name: "Loring's Guns (Cowan)", leader: 'Capt. James Cowan', x: 10, y: 13, order: { kind: 'hold', radius: 0 } },
-    { id: 'c_wadams', side: 'confederate', type: 'cavalry', name: "Wirt Adams's Cavalry", leader: 'Col. Wirt Adams', x: 14, y: 12, hp: 60, order: { kind: 'defend', x: 12, y: 10, radius: 3 } },
+    { id: 'c_featherston', side: 'confederate', type: 'infantry', name: "Featherston's Mississippians", leader: 'Brig. Gen. Winfield Featherston', x: 11, y: 11, hp: 86, order: { kind: 'defend', x: 11, y: 10, radius: 1, untilTurn: 10 } },
+    { id: 'c_buford', side: 'confederate', type: 'infantry', name: "Buford's Brigade", leader: 'Brig. Gen. Abraham Buford', x: 12, y: 11, hp: 86, order: { kind: 'defend', x: 11, y: 11, radius: 1, untilTurn: 10 } },
+    { id: 'c_tilghman', side: 'confederate', type: 'infantry', name: "Tilghman's Mississippians", leader: 'Brig. Gen. Lloyd Tilghman', x: 12, y: 13, hp: 86, order: { kind: 'defend', x: 12, y: 12, radius: 1 } },
+    { id: 'c_cowan', side: 'confederate', type: 'artillery', name: "Loring's Guns (Cowan)", leader: 'Capt. James Cowan', x: 10, y: 13, hp: 86, order: { kind: 'hold', radius: 0 } },
+    { id: 'c_wadams', side: 'confederate', type: 'cavalry', name: "Wirt Adams's Cavalry", leader: 'Col. Wirt Adams', x: 14, y: 12, hp: 52, order: { kind: 'defend', x: 12, y: 10, radius: 3 } },
   ],
 
   reinforcements: [
@@ -146,7 +147,7 @@ export const CHAMPION_HILL: Scenario = {
       'Hovey and Logan come from the north, against the hill. Crocker follows on turn 5.',
       'McClernand has four divisions on the other two roads, and orders to be careful. He can do more than he did.',
       "The bridge over Baker's Creek is Pemberton's way home. Take it, and his army is cut off.",
-      "VICTORY: Capture the road at Baker's Creek bridge with infantry (it takes two or more turns), or break the Confederate army (reduce it below 19% strength).",
+      "VICTORY: Capture the road at Baker's Creek bridge with infantry (it takes two or more turns), or break the Confederate army (reduce it below 5% strength).",
       'DEFEAT: Fail to win within 15 turns, or fall below 20% strength after turn 6.',
     ],
     confederate: [
@@ -155,7 +156,7 @@ export const CHAMPION_HILL: Scenario = {
       "Bowen's two brigades are the best that you have. Use them to strike back when the hill is lost.",
       'Loring stands in the south with a third of your men. You decide when he has to come.',
       "VICTORY: Hold Baker's Creek bridge for 15 turns, or break the Union army (reduce it below 20% strength after turn 6).",
-      "DEFEAT: Lose the road at Baker's Creek bridge, or fall below 19% strength.",
+      "DEFEAT: Lose the road at Baker's Creek bridge, or fall below 5% strength.",
     ],
   },
 
@@ -283,7 +284,7 @@ export const CHAMPION_HILL: Scenario = {
     },
     confederate: {
       text: "Because you won at Chancellorsville, Richmond can look west: Pemberton dares to take Waul's Texans out of the forts of Vicksburg.",
-      unit: { id: 'c_waul', side: 'confederate', type: 'infantry', name: "Waul's Texas Legion", leader: 'Col. Thomas Waul', x: 6, y: 5, order: { kind: 'defend', x: 8, y: 4, radius: 1 } },
+      unit: { id: 'c_waul', side: 'confederate', type: 'infantry', name: "Waul's Texas Legion", leader: 'Col. Thomas Waul', x: 6, y: 5, hp: 86, order: { kind: 'defend', x: 8, y: 4, radius: 1 } },
     },
   },
 

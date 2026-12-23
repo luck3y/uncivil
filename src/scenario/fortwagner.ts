@@ -66,11 +66,12 @@ export const FORT_WAGNER: Scenario = {
     { text: 'To Charleston', x: 1.3, y: 3.6, area: [[0, 4, 2, 5]] },
   ],
   firstSide: 'union',
-  turnLimit: 11,
+  turnLimit: 12,
   turnLimitWinner: 'confederate',
+  assault: 8,
   noRoutWhileWaiting: ['union'],
-  dark: { until: 11, cut: 0.5, dusk: true },
-  routThreshold: { union: 0.3, confederate: 0.2 },
+  dark: { until: 12, cut: 0.5, dusk: true },
+  routThreshold: { union: 0.15, confederate: 0 },
   objectives: [{ id: 'wagner', name: 'Battery Wagner', x: 5, y: 7, owner: 'confederate', capturedBy: 'union' }],
   nightfall: 'It is past ten, and too dark to see who is left. Battery Wagner has held.',
 
@@ -90,14 +91,14 @@ export const FORT_WAGNER: Scenario = {
     { id: 'u_montauk', side: 'union', type: 'ironclad', name: 'USS Montauk', leader: 'Rear Adm. John Dahlgren', x: 9, y: 2, hp: 41, order: guard(8, 3, 1) },
 
     // ---- Confederate: the garrison ----
-    { id: 'c_51nc', side: 'confederate', type: 'infantry', name: '51st North Carolina, Right Wing', leader: 'Col. Hector McKethan', x: 8, y: 7, hp: 95, order: guard(8, 7) },
-    { id: 'c_51left', side: 'confederate', type: 'infantry', name: '51st North Carolina, Left Wing', leader: 'Lt. Col. Caleb Hobson', x: 8, y: 6, hp: 95, order: guard(8, 6) },
-    { id: 'c_charleston', side: 'confederate', type: 'infantry', name: 'Charleston Battalion', leader: 'Lt. Col. Peter Gaillard', x: 8, y: 9, hp: 90, order: guard(8, 9) },
-    { id: 'c_chreserve', side: 'confederate', type: 'infantry', name: 'Charleston Battalion, Reserve Companies', leader: 'Maj. David Ramsay', x: 7, y: 8, hp: 80, order: guard(7, 8, 1) },
-    { id: 'c_31nc', side: 'confederate', type: 'infantry', name: '31st North Carolina', leader: 'Lt. Col. Charles Knight', x: 5, y: 6, hp: 60, order: after(5, 6, 5) },
-    { id: 'c_southface', side: 'confederate', type: 'artillery', name: 'Guns of the Land Face', leader: 'Capt. William Buckner', x: 8, y: 8, hp: 95, order: guard(8, 8) },
-    { id: 'c_seaface', side: 'confederate', type: 'artillery', name: 'Guns of the Sea Face', leader: 'Lt. Col. J. C. Simkins', x: 6, y: 4, hp: 65, order: guard(6, 4) },
-    { id: 'c_creekguns', side: 'confederate', type: 'artillery', name: "Two Guns by Vincent's Creek", leader: 'Capt. W. L. DePass', x: 8, y: 10, hp: 70, order: guard(8, 10) },
+    { id: 'c_51nc', side: 'confederate', type: 'infantry', name: '51st North Carolina, Right Wing', leader: 'Col. Hector McKethan', x: 8, y: 7, hp: 86, order: guard(8, 7) },
+    { id: 'c_51left', side: 'confederate', type: 'infantry', name: '51st North Carolina, Left Wing', leader: 'Lt. Col. Caleb Hobson', x: 8, y: 6, hp: 86, order: guard(8, 6) },
+    { id: 'c_charleston', side: 'confederate', type: 'infantry', name: 'Charleston Battalion', leader: 'Lt. Col. Peter Gaillard', x: 8, y: 9, hp: 81, order: guard(8, 9) },
+    { id: 'c_chreserve', side: 'confederate', type: 'infantry', name: 'Charleston Battalion, Reserve Companies', leader: 'Maj. David Ramsay', x: 7, y: 8, hp: 72, order: guard(7, 8, 1) },
+    { id: 'c_31nc', side: 'confederate', type: 'infantry', name: '31st North Carolina', leader: 'Lt. Col. Charles Knight', x: 5, y: 6, hp: 54, order: after(5, 6, 5) },
+    { id: 'c_southface', side: 'confederate', type: 'artillery', name: 'Guns of the Land Face', leader: 'Capt. William Buckner', x: 8, y: 8, hp: 86, order: guard(8, 8) },
+    { id: 'c_seaface', side: 'confederate', type: 'artillery', name: 'Guns of the Sea Face', leader: 'Lt. Col. J. C. Simkins', x: 6, y: 4, hp: 58, order: guard(6, 4) },
+    { id: 'c_creekguns', side: 'confederate', type: 'artillery', name: "Two Guns by Vincent's Creek", leader: 'Capt. W. L. DePass', x: 8, y: 10, hp: 63, order: guard(8, 10) },
   ],
 
   reinforcements: [
@@ -112,7 +113,7 @@ export const FORT_WAGNER: Scenario = {
     },
     {
       turn: 7, side: 'confederate',
-      units: [{ id: 'c_32ga', side: 'confederate', type: 'infantry', name: '32nd Georgia', leader: 'Col. George P. Harrison', x: 0, y: 5, hp: 90, order: { kind: 'defend', x: 5, y: 7, radius: 3 } }],
+      units: [{ id: 'c_32ga', side: 'confederate', type: 'infantry', name: '32nd Georgia', leader: 'Col. George P. Harrison', x: 0, y: 5, hp: 81, order: { kind: 'defend', x: 5, y: 7, radius: 3 } }],
     },
   ],
 
@@ -137,8 +138,8 @@ export const FORT_WAGNER: Scenario = {
       "The 54th Massachusetts leads, with the rest of Strong's brigade behind it. Putnam's brigade comes on turn 4.",
       'It is getting dark. Anything fired from more than one tile away does half the damage, and the ships and the siege guns can hardly see the fort.',
       'The corner next to the sea looks empty. Nobody knows why. Get there before somebody in the fort notices it too.',
-      'VICTORY: Capture Battery Wagner with infantry (it takes two or more turns) by the end of turn 11, or break the garrison (reduce it below 20% strength).',
-      'DEFEAT: The fort holds until dark, or your army falls below 30% strength after turn 4.',
+      'VICTORY: Capture Battery Wagner with infantry (it takes two or more turns) by the end of turn 12. The garrison will not break: the fort has to be taken.',
+      'DEFEAT: The fort holds until dark, or your army falls below 15% strength after turn 4.',
     ],
     confederate: [
       'You command the garrison of Battery Wagner. Nine thousand shells have fallen on it since morning. It is made of sand, so they have mostly moved the sand about.',
@@ -146,8 +147,8 @@ export const FORT_WAGNER: Scenario = {
       'The 31st North Carolina is not climbing out. The corner by the sea is theirs, and nobody is in it. Get somebody there.',
       'It is getting dark, and anything fired from more than one tile away does half the damage. Let them come close.',
       'Nothing can come at you but straight up the beach. The guns will have never had such a target. General Hagood brings the 32nd Georgia from Charleston on turn 7.',
-      'VICTORY: Hold Battery Wagner until the end of turn 11, or break the Union army (reduce it below 30% strength after turn 4).',
-      'DEFEAT: Lose Battery Wagner, or fall below 20% strength.',
+      'VICTORY: Hold Battery Wagner until the end of turn 12, or break the Union army (reduce it below 15% strength after turn 4).',
+      'DEFEAT: Lose Battery Wagner. The garrison will fight to the last man for it.',
     ],
   },
 
@@ -281,7 +282,7 @@ export const FORT_WAGNER: Scenario = {
     },
     confederate: {
       text: "Because Lee won at Gettysburg, Charleston can spare its best for the islands: more of the 1st South Carolina Artillery is in the fort, and keeps rifles for when the guns are buried.",
-      unit: { id: 'c_1sc', side: 'confederate', type: 'infantry', name: '1st South Carolina Artillery (as infantry)', leader: 'Capt. Warren Adams', x: 7, y: 6, hp: 55, order: { kind: 'defend', x: 8, y: 6, radius: 0 } },
+      unit: { id: 'c_1sc', side: 'confederate', type: 'infantry', name: '1st South Carolina Artillery (as infantry)', leader: 'Capt. Warren Adams', x: 7, y: 6, hp: 50, order: { kind: 'defend', x: 8, y: 6, radius: 0 } },
     },
   },
 

@@ -24,7 +24,6 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 
 - [ ] **Ammunition with Zones of control or Flanking** has not been measured, only with the standard rules. The Crater with Ammunition favors the Confederates (82%), on a cliff where no handicap was steady.
 - [ ] **Perryville with Flanking and One reprisal a turn** still favors the Union: 80% of 100 computer-vs-computer games. No handicap tried was steady there, since a 1% change swings it; it may need a change to its units. Every other battle has its handicaps for the advanced rules (`src/scenario/ruleBalance.ts`), and BALANCE.md lists the four that are a little outside the range.
-- [ ] **The computer seldom takes the objective** at Island No. 10, Champion Hill, Chickamauga, Fort Wagner and Stones River: it begins to in about one game in six, and nearly all of them end with one army breaking. At Seven Pines the `press` order cured it. In these it only got the attackers killed, so they need something else, such as fewer units in the way or more turns.
 
 ## Campaign
 

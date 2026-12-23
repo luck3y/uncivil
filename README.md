@@ -367,8 +367,8 @@ the network for the page first, so an installed game updates in the same way. Th
 
 ### Island No. 10 victory conditions
 
-- **Union** wins by capturing Tiptonville, or by breaking the garrison (below 15%).
-- **Confederates** win by holding Tiptonville through turn 18, or by breaking the Union army (below 25%) once all of it is across.
+- **Union** wins by capturing Tiptonville. The garrison has nowhere to run, and does not break.
+- **Confederates** win by holding Tiptonville through turn 20, or by breaking the Union army (below 15%) once all of it is across.
 - Pope's army is on the wrong side of the river (`ferry`): it lands in three waves, one, two and three turns after a Union boat reaches Watson's Landing, below the island. The gunboats have to run past the batteries first.
 - It is dark through turn 5 (`dark`): until then, fire from more than one tile away does 40% less damage.
 - In annihilation mode the army crosses at once, and units that nobody on foot could reach (`cutOff`) start on the main bank.
@@ -473,8 +473,8 @@ the network for the page first, so an installed game updates in the same way. Th
 
 ### Stones River victory conditions
 
-- **Confederates** win by capturing the Nashville Pike, or by breaking the Union army (below 16%).
-- **Union** wins by holding the Nashville Pike through turn 14, by capturing Murfreesboro, or by breaking the Confederate army (below 10%).
+- **Confederates** win by capturing the Nashville Pike, or by breaking the Union army (below 8%).
+- **Union** wins by holding the Nashville Pike through turn 14, by capturing Murfreesboro, or by breaking the Confederate army (below 6%).
 
 ### Galveston victory conditions
 
@@ -490,7 +490,7 @@ the network for the page first, so an installed game updates in the same way. Th
 
 ### Champion Hill victory conditions
 
-- **Union** wins by capturing the road at Baker's Creek bridge, or by breaking the Confederate army (below 19%).
+- **Union** wins by capturing the road at Baker's Creek bridge, or by breaking the Confederate army (below 5%).
 - **Confederates** win by holding the bridge through turn 15, or by breaking the Union army (below 20%).
 - Union reinforcements arrive on turns 5 and 6. The Union army cannot be broken before then.
 
@@ -522,14 +522,14 @@ the network for the page first, so an installed game updates in the same way. Th
 
 ### Fort Wagner victory conditions
 
-- **Union** wins by capturing Battery Wagner with infantry by the end of turn 11, or by breaking the garrison (below 20%).
-- **Confederates** win by holding it until then, or by breaking the Union army (below 30%) after turn 4.
+- **Union** wins by capturing Battery Wagner with infantry by the end of turn 12. The garrison does not break.
+- **Confederates** win by holding it until then, or by breaking the Union army (below 15%) after turn 4.
 - It is dusk: fire from beyond the next tile does half the damage all battle. The 31st North Carolina stays in the bombproof until turn 5, so the sea bastion starts empty.
 
 ### Chickamauga victory conditions
 
-- **Confederates** win by capturing Snodgrass Hill, or by breaking the Union army (below 14%).
-- **Union** wins by holding Snodgrass Hill through turn 17, or by breaking the Confederate army (below 20%).
+- **Confederates** win by capturing Snodgrass Hill, or by breaking the Union army (below 5%).
+- **Union** wins by holding Snodgrass Hill through turn 17, or by breaking the Confederate army (below 10%).
 - Union reinforcements arrive on turns 2 to 6, and Granger's two brigades on turn 11. Confederates arrive every turn from 2 to 9.
 
 ### Fort Sanders victory conditions
@@ -807,9 +807,9 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 `routThreshold`, `turnLimit`, reinforcement timing, and unit strengths.
 
 Computer-vs-computer results (200 games each, with Contested ground on), as the share of games the Union wins: Fort Sumter 45%, Bull Run 58%,
-Wilson's Creek 55%, Fort Henry 64%, Fort Donelson 60%, Pea Ridge 55%, Hampton Roads 63%, Glorieta Pass 60%, Island No. 10 58%, Shiloh 57%, New Orleans 60%, Plum Point Bend 52%, First Winchester 46%, Seven Pines 55%, Memphis 66%, Gaines's Mill 52%, Malvern Hill 53%, Second Bull Run 42%, Chantilly 49%, Antietam 52%,
-Iuka 40%, Corinth 38%, Perryville 48%, Prairie Grove 50%, Fredericksburg 37%, Stones River 62%, Galveston 39%, Chancellorsville 44%, Champion Hill 64%, Vicksburg 53%, Port Hudson 59%,
-Brandy Station 61%, Gettysburg 57%, Fort Wagner 49%, Chickamauga 62%, Chattanooga 66%, Fort Sanders 46%, Olustee 46%, the Wilderness 31%,
+Wilson's Creek 55%, Fort Henry 64%, Fort Donelson 60%, Pea Ridge 55%, Hampton Roads 63%, Glorieta Pass 60%, Island No. 10 37%, Shiloh 57%, New Orleans 60%, Plum Point Bend 52%, First Winchester 46%, Seven Pines 55%, Memphis 66%, Gaines's Mill 52%, Malvern Hill 53%, Second Bull Run 42%, Chantilly 49%, Antietam 52%,
+Iuka 40%, Corinth 38%, Perryville 48%, Prairie Grove 50%, Fredericksburg 37%, Stones River 60%, Galveston 39%, Chancellorsville 44%, Champion Hill 49%, Vicksburg 53%, Port Hudson 59%,
+Brandy Station 61%, Gettysburg 57%, Fort Wagner 54%, Chickamauga 53%, Chattanooga 66%, Fort Sanders 46%, Olustee 46%, the Wilderness 31%,
 Spotsylvania 43%, New Market 54%, Resaca 40%, Cold Harbor 44%, Petersburg 48%, Kennesaw Mountain 41%, Monocacy 42%, Atlanta 63%, the Crater 44%, Mobile Bay 66%, Jonesborough 45%, Third Winchester 57%, Cedar Creek 36%, Westport 55%, Franklin 55%, Nashville 60%,
 Second Fort Fisher 55%, Bentonville 41%, Five Forks 64%, Sailor's Creek 44% and Appomattox Court House 46%. The side that won the real battle is favoured, but neither side should be sure of winning.
 Also look at *when* the attacker wins:

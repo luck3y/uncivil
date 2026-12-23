@@ -258,6 +258,8 @@ export interface Scenario {
   /** The side named here wins when this many full turns have passed without a decision. */
   turnLimit: number;
   turnLimitWinner: Side;
+  /** How much more the computer's attackers care to hit whoever stands on an objective they can take: for battles where they reach it and then fight everyone but the unit that holds it. */
+  assault?: number;
   /** Sides that cannot be routed while they still have reinforcements on the way. */
   noRoutWhileWaiting?: Side[];
   /** A side routs (loses) when its remaining strength falls below this fraction of what it has fielded. */
