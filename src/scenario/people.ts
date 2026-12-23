@@ -107,6 +107,14 @@ const LIVES: Record<string, [page: string, years: string]> = {
   lmwalker: ['Lucius_M._Walker', '1829–1863'],
   gantt: ['Edward_W._Gantt', '1829–1874'],
   // Fort Sumter
+  // New Market
+  stahel: ['Julius_Stahel', '1825–1912'],
+  thoburn: ['Joseph_Thoburn', '1825–1864'],
+  hadupont: ['Henry_A._du_Pont', '1838–1926'],
+  wharton: ['Gabriel_C._Wharton', '1824–1906'],
+  gspatton: ['George_S._Patton_Sr.', '1833–1864'],
+  imboden: ['John_D._Imboden', '1823–1895'],
+  shipp: ['Scott_Shipp', '1839–1917'],
   // Fort Sanders
   snbenjamin: ['Samuel_Nicoll_Benjamin', '1839–1886'],
   fwjudge: ['Francis_W._Judge', '1838–1904'],

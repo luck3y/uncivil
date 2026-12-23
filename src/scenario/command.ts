@@ -920,6 +920,27 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 11, y: 10 } }),
   ],
 
+  'new-market-1864': [
+    army('Department of West Virginia', 'Sigel', '', [
+      make(2)('Infantry Division', 'Jeremiah C. Sullivan', '', [
+        make(1)('1st Brigade', 'Augustus Moor', 'u_18ct u_28oh u_116oh u_123oh'),
+        make(1)('2nd Brigade', 'Joseph Thoburn', 'u_34ma u_1wv u_54pa u_12wv'),
+      ]),
+      make(2)('Cavalry Division', 'Julius Stahel', '', [
+        make(1)('1st Brigade', 'William B. Tibbits', 'u_tibbits'),
+        make(1)('2nd Brigade', 'John E. Wynkoop', 'u_wynkoop'),
+      ]),
+      div('Artillery', 'Henry A. du Pont', 'u_dupont u_carlin u_snow u_kleiser u_ewing'),
+    ], { at: { x: 6, y: 3 } }),
+    army('Valley District', 'Breckinridge', '', [
+      make(1)("Wharton's Brigade", 'Gabriel C. Wharton', 'c_51va c_62va c_30va c_missouri'),
+      make(1)("Echols's Brigade", 'George S. Patton', 'c_22va c_23va c_26va'),
+      make(1)('VMI Cadets', 'Scott Shipp', 'c_vmi'),
+      make(1)("Imboden's Cavalry", 'John D. Imboden', 'c_18cav c_mcclanahan'),
+      make(1)('Reserves', 'William H. Harman', 'c_reserves'),
+      make(1)('Artillery', 'William McLaughlin', 'c_chapman c_blain'),
+    ], { at: { x: 9, y: 15 } }),
+  ],
   'cold-harbor-1864': [
     army('Army of the Potomac', 'Meade', '', [
       corps('II Corps', 'Hancock', 'u_tidball', [

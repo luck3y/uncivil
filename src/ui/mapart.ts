@@ -428,6 +428,24 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         for (let i = 0; i < 4; i++) px(x, y, 5 + Math.floor(hash(x, y, i + 80) * 6), 5 + Math.floor(hash(x, y, i + 90) * 6), 2 + (i % 2), 1, snow ? '#a9c9d8' : '#5d3f26');
         break;
       }
+      case 'mud': {
+        // plowed furrows under water, and here and there a shoe that somebody has left behind
+        const same = (dx: number, dy: number) => at(x + dx, y + dy) === 'mud';
+        const [l, r, u, d] = [same(-1, 0) ? 0 : 1.5, same(1, 0) ? 0 : 1.5, same(0, -1) ? 0 : 1.5, same(0, 1) ? 0 : 1.5];
+        px(x, y, l, u, T - l - r, T - u - d, '#7a5836');
+        for (let i = 0; i < 4; i++) px(x, y, l, u + 1.5 + i * 4, T - l - r, 1, '#624528');
+        for (let i = 0; i < 3; i++) {
+          const [a, b, w] = [2 + hash(x, y, i + 60) * 7, 2 + Math.floor(hash(x, y, i + 70) * 3) * 4, 3 + hash(x, y, i + 75) * 3];
+          px(x, y, a, b, w, 1.5, '#8fa3a6');
+          px(x, y, a + 0.5, b, w - 1.5, 0.5, '#c3d0d0');
+        }
+        if (hash(x, y, 77) < 0.3) {
+          px(x, y, 8, 10.5, 3.5, 1.5, '#241a14');
+          px(x, y, 8, 9, 1.5, 2, '#241a14');
+          px(x, y, 8, 12, 3.5, 0.5, '#9b6d42');
+        }
+        break;
+      }
       case 'wire': {
         // stumps, and a strand of telegraph wire from each to the next, on into the tiles beside it
         const stumps = [[3, 4], [11, 3], [7, 10], [13, 12]];

@@ -127,6 +127,28 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  stahel: {
+    note: "He was a Hungarian officer who fought the Austrian emperor in 1848, lost, and came to New York to work for a German newspaper. Three weeks after New Market he got the Medal of Honor at Piedmont, for leading a charge with a bullet in his shoulder. Later he was American consul in Japan.",
+  },
+  thoburn: {
+    note: "Born in Ireland, and a doctor: he had worked at the Ohio Lunatic Asylum before the war, and joined the army as a surgeon. He was killed at Cedar Creek, trying to stop his men from running.",
+  },
+  hadupont: {
+    note: "He was first in his class at West Point, and his family made the gunpowder. He covered Sigel's retreat from New Market and got the Medal of Honor for doing it again, for somebody else, at Cedar Creek. Then he ran a railroad and was a senator for Delaware. His only son turned their house, Winterthur, into a museum.",
+  },
+  wharton: {
+    note: "A mining engineer. He marched his men out of Fort Donelson the night before it surrendered, and was still in the army when there was hardly any army left. Then he helped to bring the railroad to the town of Radford, Virginia, which has his wife's family name.",
+  },
+  gspatton: {
+    note: "He was wounded at Scary Creek, wounded at Giles Court House, and killed at Winchester four months after New Market. His son, who was called George William, took the name George Smith Patton in his honor, and gave it to his own son, who had the tanks.",
+  },
+  imboden: {
+    note: "He fired one of his own cannon at Bull Run and was deaf in the left ear for life. After Gettysburg it was he who brought Lee's wagons full of wounded men home through the rain. He was married five times, and founded a town in Virginia called Damascus.",
+  },
+  shipp: {
+    quote: 'It seemed impossible that any living creature could escape.',
+    note: "He was 24, and the cadets called him Old Billy. He had once offered his resignation because he had taken a drink. A piece of shell hit him just as his cadets went into line. He was at the Institute for most of his life, at the end as its superintendent, and was once president of Virginia Tech for thirteen days.",
+  },
   snbenjamin: {
     quote: 'I saw one man use an ax.',
     note: "He was 24 and a lieutenant, and ran Fort Sanders with a general sitting in it. He left one corner looking weak so that it would be attacked, and it was. He wrote to Burnside afterward that the report was miserably written, because he was very busy. He got the Medal of Honor for the whole war at once, from Bull Run to Spotsylvania.",

@@ -30,6 +30,7 @@ import { HAMPTON_ROADS } from './hamptonroads';
 import { ISLAND_10 } from './island10';
 import { KENNESAW } from './kennesaw';
 import { MEMPHIS } from './memphis';
+import { NEW_MARKET } from './newmarket';
 import { NEW_ORLEANS } from './neworleans';
 import { PLUM_POINT } from './plumpoint';
 import { PORT_HUDSON } from './porthudson';
@@ -57,7 +58,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, COLD_HARBOR, KENNESAW, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, COLD_HARBOR, KENNESAW, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -294,11 +295,17 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
     confederate:
       "The woods are still burning, and Grant is gone from your front. Others would think that he is going home. Lee does not. \"He will be at Spotsylvania,\" he says, and sends Longstreet's corps there under Richard Anderson, because Longstreet has been shot. They cannot find a place to rest that is not on fire, so they march all night.",
   },
+  [NEW_MARKET.id]: {
+    union:
+      "Grant wants everybody to move at once this spring, so that Lee cannot send help from one place to another. In the Shenandoah Valley that means Franz Sigel. The Germans of the North would fight for nobody else, and in an election year Lincoln has not forgotten it. Sigel has the wagons and most of the men somewhere behind him, it has not stopped raining, and a former vice president of the United States is waiting up the road.",
+    confederate:
+      "Everything that Lee's army eats this summer is growing in the Shenandoah Valley, and there is hardly anybody there to guard it. John Breckinridge, who was vice president in Washington four years ago, has scraped together four thousand men. When that was not enough he wrote to the Virginia Military Institute, and asked for its students. They came at once. It rained on them for four days, and the soldiers along the road sang them lullabies.",
+  },
   [COLD_HARBOR.id]: {
     union:
       "From Spotsylvania to the North Anna, and from there to the Pamunkey: every time that Grant goes around Lee, Lee is there before him. Now there is no room left. Ten miles ahead are the church towers of Richmond, and behind Lee is a river. The Republicans meet in a few days to nominate Lincoln again. One more push, and it could all be over.",
     confederate:
-      "Grant has lost forty thousand men in a month, and he keeps coming. You have always been in front of him, at Spotsylvania and on the North Anna, but each time a little closer to Richmond. Now you can go back no farther. Hoke's men have come up from Petersburg, and Breckinridge's from the Shenandoah Valley. There is nobody else to send for.",
+      "Grant has lost forty thousand men in a month, and he keeps coming. You have always been in front of him, at Spotsylvania and on the North Anna, but each time a little closer to Richmond. Now you can go back no farther. Hoke's men have come up from Petersburg, and Breckinridge's from New Market in the Shenandoah Valley. There is nobody else to send for.",
   },
   [KENNESAW.id]: {
     union:

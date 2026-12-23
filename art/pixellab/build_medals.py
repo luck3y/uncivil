@@ -435,6 +435,23 @@ EXTRA = [
         '.#cc.cc#cc.cc#cc.cc#.',
         '.#.....#.....#.....#.',
     ]),
+    # New Market: a cadet's shoe, left standing in the plowed field, on wheat green
+    (('#4c5f35', '#c98f4e', '#6d4a2c'), [
+        '.....................',
+        '.........####........',
+        '.........#oo#........',
+        '.........#ooo#.......',
+        '.........#oooo###....',
+        '.........#ooooooo##..',
+        '.........#oooooooo#..',
+        '.........##########..',
+        '.........##..........',
+        '.....................',
+        'cc.ccc.cccc.ccc.ccccc',
+        'ccccccccccccccccccccc',
+        '..cc.cccc.ccc.cccc.cc',
+        'ccccccccccccccccccccc',
+    ]),
 ]
 
 

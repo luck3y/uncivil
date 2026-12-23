@@ -238,6 +238,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 18399, killed: 2725, wounded: 13416, missing: 2258 }, confederate: { total: 12687, killed: 1515, wounded: 5414, missing: 5758 } },
     note: 'For May 8 to 21, 1864. From the battle\'s Wikipedia article.',
   },
+  'new-market-1864': {
+    strength: { union: side('about 6,300', 6300), confederate: side('about 4,100', 4100) },
+    losses: { union: { total: 841, killed: 96, wounded: 520, missing: 225 }, confederate: { total: 520, killed: 43, wounded: 474, missing: 3 } },
+    note: WIKI,
+  },
   'cold-harbor-1864': {
     strength: { union: side('108,000 to 117,000', 112500), confederate: side('59,000 to 62,000', 60500) },
     losses: { union: { total: 12738, killed: 1845, wounded: 9077, missing: 1816 }, confederate: { total: 5287, killed: 788, wounded: 3376, missing: 1123 } },

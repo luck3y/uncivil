@@ -180,6 +180,14 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // New Market
+  stahel: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'thick', brow: 'stern' },
+  thoburn: { face: 'oval', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
+  hadupont: { face: 'oval', hair: BROWN, style: 'short', moustache: 'droop', brow: 'calm' },
+  wharton: { face: 'gaunt', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
+  gspatton: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
+  imboden: { face: 'oval', hair: DARK, style: 'wavy', beard: 'goatee', moustache: 'thick', brow: 'calm' },
+  shipp: { face: 'oval', hair: BROWN, style: 'short', moustache: 'droop', brow: 'worried' },
   // Fort Sanders
   snbenjamin: { face: 'oval', hair: DARK, style: 'short', moustache: 'thick', brow: 'stern' },
   fwjudge: { face: 'oval', hair: BROWN, style: 'short', moustache: 'droop', hat: 'kepi', brow: 'calm' },
@@ -712,6 +720,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'olustee-1864': ['skirmish', 'train', 'infantry'],
   'wilderness-1864': ['general', 'skirmish', 'infantry'],
   'spotsylvania-1864': ['infantry', 'general', 'charge'],
+  'new-market-1864': ['charge', 'gun', 'infantry'],
   'cold-harbor-1864': ['cavalry', 'charge', 'gun'],
   'kennesaw-1864': ['gun', 'charge', 'officer'],
   'atlanta-1864': ['train', 'infantry', 'gun'],

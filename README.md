@@ -5,7 +5,7 @@ war games, set in the American Civil War. Learn the basics at a **camp of instru
 fight **Fort Sumter** (April 1861), **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Henry** (February 1862), **Fort Donelson** (February 1862), **Pea Ridge** (March 1862), **Hampton Roads** (March 1862), **Glorieta Pass** (March 1862), **Island No. 10** (April 1862), **Shiloh** (April 1862), **New Orleans** (April 1862), **Plum Point Bend** (May 1862), **Seven Pines** (May 1862), **Memphis** (June 1862), **Gaines's Mill** (June 1862), **Malvern Hill** (July 1862), **Second Bull Run** (August 1862), **Chantilly** (September 1862), **Antietam**
 (September 1862), **Iuka** (September 1862), **Corinth** (October 1862), **Perryville** (October 1862), **Fredericksburg** (December 1862), **Stones River** (December 1862), **Galveston** (January 1863), **Chancellorsville** (May 1863), **Champion Hill** (May 1863), **Vicksburg** (May 1863), **Port Hudson** (May 1863), **Brandy Station** (June 1863), **Gettysburg** (July 1863),
 **Fort Wagner** (July 1863), **Chickamauga** (September 1863), **Chattanooga** (November 1863), **Fort Sanders** (November 1863), **Olustee** (February 1864), **The Wilderness**
-(May 1864), **Spotsylvania** (May 1864), **Cold Harbor** (June 1864), **Kennesaw Mountain** (June 1864), **Atlanta** (July 1864), **the Crater** (July 1864), **Mobile Bay** (August 1864), **Cedar Creek** (October 1864), **Franklin** (November 1864), **Nashville** (December 1864), **Bentonville** (March 1865), **Five Forks** (April 1865) and **Sailor's Creek** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
+(May 1864), **Spotsylvania** (May 1864), **New Market** (May 1864), **Cold Harbor** (June 1864), **Kennesaw Mountain** (June 1864), **Atlanta** (July 1864), **the Crater** (July 1864), **Mobile Bay** (August 1864), **Cedar Creek** (October 1864), **Franklin** (November 1864), **Nashville** (December 1864), **Bentonville** (March 1865), **Five Forks** (April 1865) and **Sailor's Creek** (April 1865), one at a time or as a campaign. Play either side against the computer, play two players on one
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
@@ -547,6 +547,12 @@ Nobody won the real battle, so here either side can win by taking a place.
 - **Union** wins by capturing Spotsylvania Court House, or by breaking the Confederate army (below 10%).
 - **Confederates** win by holding Spotsylvania Court House through turn 14, by capturing Piney Branch Church, or by breaking the Union army (below 10%, after turn 4).
 
+### New Market victory conditions
+
+- **Confederates** win by capturing Bushong's Hill with infantry by the end of turn 12, or by breaking the Union army (below 18%) after turn 9.
+- **Union** wins by holding the hill until then, or by breaking the Confederates (below 22%).
+- Deep mud (`mud` terrain) takes foot soldiers 2 moves and horses and guns 3, and gives no cover. A storm from turn 5 on cuts fire from beyond the next tile, and fire back at an attacker, by 20%.
+
 ### Cold Harbor victory conditions
 
 - **Union** wins by capturing New Cold Harbor, or by breaking the Confederate army (below 13%).
@@ -716,7 +722,7 @@ Copy `src/scenario/bullrun.ts` and add it to `BATTLES` and `CAMPAIGN_STORY` in
 campaign. `edge` is the unit a side gets for winning the battle before it. Maps are arrays of strings using this legend:
 `.` fields, `=` road, `#` railroad, `f` woods, `h` hill, `~` river, `F` ford,
 `B` bridge, `o` farmhouse, `t` village, `*` objective, `w` deep water,
-`s` sunken road, `W` fort wall, `d` ditch, `x` stumps and wire. Units get AI standing orders
+`s` sunken road, `W` fort wall, `d` ditch, `x` stumps and wire, `u` deep mud. Units get AI standing orders
 (`attack`, `hold`, `defend`, optionally expiring on a turn). Dialog events fire
 on game start, at the start of a turn, or after an action, when their condition
 is true. Each event fires once.
@@ -731,7 +737,7 @@ Computer-vs-computer results (200 games each, with Contested ground on), as the 
 Wilson's Creek 55%, Fort Henry 64%, Fort Donelson 60%, Pea Ridge 55%, Hampton Roads 63%, Glorieta Pass 60%, Island No. 10 58%, Shiloh 57%, New Orleans 60%, Plum Point Bend 52%, Seven Pines 51%, Memphis 66%, Gaines's Mill 52%, Malvern Hill 53%, Second Bull Run 42%, Chantilly 49%, Antietam 52%,
 Iuka 40%, Corinth 38%, Perryville 48%, Fredericksburg 37%, Stones River 62%, Galveston 39%, Chancellorsville 44%, Champion Hill 64%, Vicksburg 53%, Port Hudson 59%,
 Brandy Station 61%, Gettysburg 57%, Fort Wagner 49%, Chickamauga 62%, Chattanooga 66%, Fort Sanders 46%, Olustee 46%, the Wilderness 31%,
-Spotsylvania 51%, Cold Harbor 44%, Kennesaw Mountain 41%, Atlanta 45%, the Crater 44%, Mobile Bay 66%, Cedar Creek 36%, Franklin 55%, Nashville 60%,
+Spotsylvania 51%, New Market 43%, Cold Harbor 44%, Kennesaw Mountain 41%, Atlanta 45%, the Crater 44%, Mobile Bay 66%, Cedar Creek 36%, Franklin 55%, Nashville 60%,
 Bentonville 41%, Five Forks 64% and Sailor's Creek 44%. The side that won the real battle is favoured, but neither side should be sure of winning.
 Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side

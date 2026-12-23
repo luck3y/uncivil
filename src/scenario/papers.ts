@@ -1108,6 +1108,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'spotsylvania-confederate', caption: 'The mud at the Bloody Angle. After drawings by a soldier who was there.' },
     },
   },
+  'new-market-1864': {
+    place: 'New Market, Virginia',
+    wikipedia: wiki('Battle_of_New_Market'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'SIGEL STANDS!',
+        deck: 'A victory in the Shenandoah Valley, to general astonishment.',
+        text: "General Sigel was attacked near New Market today in a thunderstorm, and is still there. We have asked the telegraph office to check this, and they have.\n\nThe enemy came over a plowed field so deep in mud that it is now full of shoes. General Sigel directed the battle in two languages. The regiments that understood one of them are said to have done best.",
+      },
+      confederate: {
+        headline: 'THE CADETS TAKE A CANNON!',
+        deck: 'Breckinridge beats Sigel in the rain, and the Valley is saved.',
+        text: "When the center of our line gave way today at New Market, the boys of the Virginia Military Institute were sent in to fill it. They crossed a field of mud under the fire of a whole row of guns. Many arrived without their shoes. One of the guns is now theirs.\n\nGeneral Sigel is on his way north, and is not stopping for anything. General Breckinridge has thanked the cadets, and is said to have wept.",
+      },
+    },
+    history: {
+      headline: 'BOYS OF FIFTEEN IN THE LINE',
+      deck: 'Sigel is beaten at New Market, and runs to Strasburg.',
+      text: "On May 15, 1864, John Breckinridge attacked Franz Sigel in the Shenandoah Valley with about 4,100 men against about 6,300. A good many of Sigel's never got there. When the Confederate center broke, 257 cadets of the Virginia Military Institute filled the gap, and then charged with the rest. Ten of them died.\n\nSigel was replaced within a week by David Hunter. In June Hunter marched up the Valley to Lexington and burned the Institute down.",
+      losses: 'Killed, wounded and missing: Union 841, Confederate about 520.',
+    },
+    pictures: {
+      union: { file: 'new-market-union', caption: 'General Sigel, from the days when all of him faced the enemy. Print by H. Spies, 1862.' },
+      confederate: { file: 'new-market-confederate', caption: 'The charge of the cadets. Painted for the Institute by one of its old students, Benjamin West Clinedinst, 1914.' },
+    },
+  },
   'cold-harbor-1864': {
     place: 'Cold Harbor, Virginia',
     wikipedia: wiki('Battle_of_Cold_Harbor'),

@@ -223,6 +223,7 @@ export const TERRAIN: Record<Terrain, TerrainInfo> = {
   crater: { label: 'Crater', defense: 0, cost: { infantry: 3, cavalry: I, artillery: I, horse: I, sharpshooter: 3, civilian: I, wagon: I, engineer: 3, signal: 3, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
   ditch: { label: 'Ditch', defense: 0, cost: { infantry: 2, cavalry: I, artillery: I, horse: I, sharpshooter: 2, civilian: I, wagon: I, engineer: 2, signal: 2, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
   wire: { label: 'Stumps and wire', defense: 0, cost: { infantry: 2, cavalry: 3, artillery: I, horse: I, sharpshooter: 2, civilian: 2, wagon: I, engineer: 1, signal: 2, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
+  mud: { label: 'Deep mud', defense: 0, cost: { infantry: 2, cavalry: 3, artillery: 3, horse: 3, sharpshooter: 2, civilian: 2, wagon: I, engineer: 2, signal: 2, ambulance: 3, ironclad: I, gunboat: I, mortar: 3 } },
   objective: { label: 'Objective', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
 };
 
@@ -242,6 +243,7 @@ export const MAP_LEGEND: Record<string, Terrain> = {
   F: 'ford',
   d: 'ditch',
   x: 'wire',
+  u: 'mud',
   B: 'bridge',
   o: 'house',
   t: 'town',
