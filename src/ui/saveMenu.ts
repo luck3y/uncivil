@@ -26,7 +26,7 @@ export function takeRequest(): boolean {
 export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container {
   const layer = scene.add.container(0, 0).setDepth(300);
   const w = 760;
-  const h = 440;
+  const h = 466;
   const x = (GAME_W - w) / 2;
   const y = (GAME_H - h) / 2 + 10;
   const onEsc = () => close();
@@ -117,8 +117,8 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
     ];
     does.forEach(([label, go, look], i) => body.add(makeButton(scene, x + w - 32 - 320, top + i * row, 320, 40, label, go, { look, fontSize: 18 })));
 
-    body.add(text(y + h - 82, status || 'Volumes, music and the other options are the same for everybody.', 14, status ? INK : FAINT, status ? 'bold' : ''));
-    body.add(makeButton(scene, GAME_W / 2 - 70, y + h - 58, 140, 42, 'Close', close));
+    body.add(text(y + h - 102, status || 'Volumes, music and the other options are the same for everybody.', 14, status ? INK : FAINT, status ? 'bold' : ''));
+    body.add(makeButton(scene, GAME_W / 2 - 70, y + h - 78, 140, 42, 'Close', close));
   };
 
   const load = async () => {
@@ -139,7 +139,7 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
   };
 
   main();
-  if (onPhone()) enlarge(layer, 1.5, y + h / 2 - 8);
+  if (onPhone()) enlarge(layer, 1.42, y + h / 2 - 8);
   scene.input.keyboard?.on('keydown-ESC', onEsc);
   return layer;
 }
