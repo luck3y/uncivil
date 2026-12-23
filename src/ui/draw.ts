@@ -114,9 +114,9 @@ export type CorpsMark = { color: number; mark: string };
 /**
  * A unit on the map in the chosen style. `dimIfActed` dims it once it has acted; `ready` marks it with a yellow !
  * while it still has to act, for the side whose turn it is. `stars`: its veteran stars, along the bottom.
- * `spent`: it has fired back this turn and cannot again (the One reprisal rule).
+ * `spent`: it has fired back this turn and cannot again (the One reprisal rule). `firm`: it fires back at everyone all the same.
  */
-export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true, corps?: CorpsMark, ready = false, stars = 0, key = false, spent = false): Phaser.GameObjects.Container {
+export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true, corps?: CorpsMark, ready = false, stars = 0, key = false, spent = false, firm = false): Phaser.GameObjects.Container {
   const c = getUnitStyle() === 'modern' ? makeModernUnit(scene, u, dimIfActed) : makeTraditionalUnit(scene, u, dimIfActed);
   if (corps) c.add(makeCorpsFlag(scene, 21, -14, corps, 'right'));
   if (u.stunned) {
@@ -144,6 +144,15 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true,
     const g = scene.add.graphics();
     g.fillStyle(0x1a1a1a, 1).fillCircle(-15, -16, 9);
     g.lineStyle(2.5, 0xffffff, 1).strokeCircle(-15, -16, 5.5).lineBetween(-19, -20, -11, -12);
+    c.add(g);
+  }
+  if (firm) {
+    // a shield on its left, between the ! and the side's letter
+    const g = scene.add.graphics();
+    const shield = (r: number) => [[-1, -1], [1, -1], [1, 0.15], [0, 1.15], [-1, 0.15]].map(([x, y]) => new Phaser.Math.Vector2(-17 + x * r, 1 + y * r));
+    g.fillStyle(0x1a1a1a, 1).fillPoints(shield(7), true);
+    g.fillStyle(0xfff8e0, 1).fillPoints(shield(4.6), true);
+    g.fillStyle(0x1a1a1a, 1).fillRect(-18, -3, 2, 8);
     c.add(g);
   }
   if (stars) {

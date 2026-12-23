@@ -10,6 +10,8 @@ export interface Bonus {
   kind: BonusKind;
   /** A nickname or deed, e.g. "Foot cavalry". */
   name: string;
+  /** Their units fire back at every attacker, even under the One reprisal rule. */
+  firm?: boolean;
 }
 
 /** What each kind of bonus does, in a few words. */
@@ -30,8 +32,8 @@ export const BONUSES: Record<string, Bonus> = {
   // Union
   hancock: { kind: 'defend', name: 'Hancock the Superb' },
   buford: { kind: 'defend', name: 'Held the high ground' },
-  chamberlain: { kind: 'defend', name: 'Little Round Top' },
-  thomas: { kind: 'defend', name: 'Rock of Chickamauga' },
+  chamberlain: { kind: 'defend', name: 'Little Round Top', firm: true },
+  thomas: { kind: 'defend', name: 'Rock of Chickamauga', firm: true },
   gibbon: { kind: 'defend', name: 'Iron Brigade' },
   sheridan: { kind: 'attack', name: 'Little Phil' },
   custer: { kind: 'attack', name: 'Boy General' },
@@ -47,7 +49,7 @@ export const BONUSES: Record<string, Bonus> = {
   stuart: { kind: 'march', name: 'Jeb Stuart\'s ride' },
   wheeler: { kind: 'march', name: 'Fightin\' Joe' },
   longstreet: { kind: 'defend', name: 'Old War Horse' },
-  cleburne: { kind: 'defend', name: 'Stonewall of the West' },
+  cleburne: { kind: 'defend', name: 'Stonewall of the West', firm: true },
   forrest: { kind: 'attack', name: 'Get there first' },
   hood: { kind: 'attack', name: 'Texas Brigade' },
   aphill: { kind: 'attack', name: 'Light Division' },
@@ -188,6 +190,9 @@ export function bonusOf(state: GameState, u: Unit): Bonus | null {
 }
 
 export const hasBonus = (state: GameState, u: Unit, kind: BonusKind): boolean => bonusOf(state, u)?.kind === kind;
+
+/** Whether a unit stands firm: its commander is on the field, and is one whose men fire back at everyone. */
+export const standsFirm = (state: GameState, u: Unit): boolean => !UNIT_STATS[u.type].indirect && !!bonusOf(state, u)?.firm;
 
 /** What a unit's hits are multiplied by because its commander, on the field, has been promoted. */
 export function careerFactor(state: GameState, u: Unit): number {

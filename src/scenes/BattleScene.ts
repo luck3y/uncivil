@@ -86,7 +86,7 @@ import { CRAB_PRINT, PAPERS } from '../scenario/papers';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
 import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
-import { bonusFor, BONUS_EFFECT, commanderOf, moveOf, PROMOTION_BONUS } from '../engine/bonus';
+import { bonusFor, BONUS_EFFECT, commanderOf, moveOf, PROMOTION_BONUS, standsFirm } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag } from '../ui/corps';
 import { drawChain } from '../ui/chain';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, whereabouts, type Marker, type Place } from '../ui/whereabouts';
@@ -1922,7 +1922,7 @@ export class BattleScene extends Phaser.Scene {
     this.views.clear();
     for (const u of this.state.units) {
       const mine = u.side === this.state.active;
-      const v = makeUnitCounter(this, u, mine, corpsOf(this.state).byUnit.get(u.id), mine, veteranStars(this.state, u), isKeyUnit(this.state, u), spent(this.state, u));
+      const v = makeUnitCounter(this, u, mine, corpsOf(this.state).byUnit.get(u.id), mine, veteranStars(this.state, u), isKeyUnit(this.state, u), spent(this.state, u), hasRule(this.state, 'reprisal') && standsFirm(this.state, u));
       this.unitLayer.add(v);
       this.views.set(u.id, v);
       this.lastSeen.set(u.id, { x: u.x, y: u.y });
@@ -2590,7 +2590,7 @@ export class BattleScene extends Phaser.Scene {
         out.push(`Damage: ${f.minDamage}–${f.maxDamage}% (target has ${target.hp}%)`);
         const flank = Math.min(FLANK_MAX, flankers(this.state, this.selected, target).length);
         if (flank && FLANK_BONUS) out.push(`Flanked by ${flank} unit${flank > 1 ? 's' : ''}: +${Math.round(flank * FLANK_BONUS * 100)}%`);
-        out.push(f.canCounter ? `Counterattack: up to ${f.counterMax}%` : spent(this.state, target) ? 'No counterattack: it has fired back already' : 'No counterattack');
+        out.push(f.canCounter ? `Counterattack: up to ${f.counterMax}%${hasRule(this.state, 'reprisal') && standsFirm(this.state, target) ? ' (stands firm)' : ''}` : spent(this.state, target) ? 'No counterattack: it has fired back already' : 'No counterattack');
         if (this.aim?.x === h.x && this.aim.y === h.y) out.push('Tap it again to attack.');
         out.push('');
       }
@@ -2622,6 +2622,7 @@ export class BattleScene extends Phaser.Scene {
       if (isStorm(this.state)) out.push(`Wet powder: -${Math.round(this.state.scenario.storm!.cut * 100)}% damage beyond the next tile, and when firing back`);
       if (focus.type === 'ambulance') out.push(aidLeft(focus) ? `Can tend the wounded ${aidLeft(focus)} more time${aidLeft(focus) > 1 ? 's' : ''}` : 'Its supplies are used up');
       if (!firing && spent(this.state, focus)) out.push('Has fired back, and cannot again this turn');
+      if (!firing && hasRule(this.state, 'reprisal') && standsFirm(this.state, focus)) out.push('Stands firm: fires back at every attacker');
       if (focus.stunned) out.push('Stunned by the mine: cannot fire back or act');
       const pit = terrainAt(this.state, focus.x, focus.y);
       if (PITS.includes(pit)) out.push(`Down in the ${pit}: +${Math.round((CRATER_TRAP - 1) * 100)}% damage taken`);

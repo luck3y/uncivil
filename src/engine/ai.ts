@@ -3,6 +3,7 @@
 // it) and takes the best. Standing orders from the scenario (attack / hold /
 // defend) shape where units want to be.
 
+import { standsFirm } from './bonus';
 import { crabTarget, type UnitAction } from './actions';
 import { crabAlive, crabDamage, crabDistance, crabsInReach, crabTiles, liveCrabs, nearestCrab } from './crab';
 import { CAPTURE_POINTS, TERRAIN, UNIT_STATS } from './data';
@@ -587,7 +588,7 @@ function fireTheMine(state: GameState, units: Unit[]): UnitAction | null {
 function opener(state: GameState, plan: UnitAction, mine: Unit[]): UnitAction | null {
   if (plan.then !== 'attack') return null;
   const target = state.units.find((e) => e.id === plan.targetId);
-  if (!target || target.replied || dugIn(state, target)) return null;
+  if (!target || target.replied || dugIn(state, target) || standsFirm(state, target)) return null;
   const price = (a: UnitAction): number => {
     const u = state.units.find((v) => v.id === a.unitId)!;
     const loss = forecast(state, u, target, a.to).counterMax;
