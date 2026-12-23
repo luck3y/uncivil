@@ -324,6 +324,7 @@ export class SelectScene extends Phaser.Scene {
         total: Math.max(...armies.map((a) => a.officers.length)),
         visible: CHAIN.rows,
         slim: true,
+        drag: DETAIL.right - DETAIL.x - 30,
         paused: () => !this.overDetail(),
         onScroll: fill,
       }),

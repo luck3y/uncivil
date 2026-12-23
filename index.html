@@ -75,6 +75,8 @@
     <style>
       html, body { margin: 0; background: #1b1712; }
       #game { position: relative; width: 100%; height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center; }
+      /* a finger held down plays the game: no menu, no magnifying glass, no selecting */
+      #game canvas { touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
       #loading { color: #c9b98f; font: italic 18px Georgia, serif; }
       /* full screen, or opened from a home screen: only the game */
       :fullscreen #about { display: none; }

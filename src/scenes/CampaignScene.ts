@@ -17,6 +17,7 @@ import { makeCampaignMedal } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, plaque, type PlaqueLook } from '../ui/widgets';
+import { inWords, onTap } from '../ui/touch';
 import type { BattleOptions } from './BattleScene';
 import { dropBattle, resumeBattle, startBattle, waitingBattle } from './resume';
 
@@ -182,7 +183,7 @@ export class CampaignScene extends Phaser.Scene {
     const zone = this.add.zone(x, y, w, h).setOrigin(0).setInteractive({ useHandCursor: true });
     zone.on('pointerover', () => glow.setVisible(true));
     zone.on('pointerout', () => glow.setVisible(false));
-    zone.on('pointerdown', () => {
+    onTap(zone, () => {
       if (this.reading) return;
       music.unlock();
       sfx.play((s, t) => s.beep(t));
@@ -299,7 +300,7 @@ export class CampaignScene extends Phaser.Scene {
       this.text(kx + 14, ky, 'Just fought', 14).setOrigin(0, 0.5);
     }
     const hint = `Scroll or use + and − to zoom, and drag to move the map.${BATTLES.some((b) => c.results[b.id]) ? ' Click a finished battle to read its newspaper or fight it again. The lines follow the war from battle to battle.' : ''}`;
-    this.text(mapBox.x + mapBox.w / 2, mapBox.y + mapBox.h + 26, hint, 15, '#fff8e0', 'italic').setOrigin(0.5).setAlign('center').setWordWrapWidth(mapBox.w - 20).setStroke('#1b1712', 4);
+    this.text(mapBox.x + mapBox.w / 2, mapBox.y + mapBox.h + 26, inWords(hint), 15, '#fff8e0', 'italic').setOrigin(0.5).setAlign('center').setWordWrapWidth(mapBox.w - 20).setStroke('#1b1712', 4);
 
     const SX = mapBox.x + mapBox.w + 16;
     const SW = GAME_W - SX - 30;
@@ -307,7 +308,7 @@ export class CampaignScene extends Phaser.Scene {
     plaque(this, SX + SW / 2, 82, `${campaignName(c)}: ${next.title}`, plateOf(c.side), { size: 20, centred: true });
 
     const body: string[] = [];
-    if (open.length > 1) body.push(`★ Choose your next battle: ${open.map((b) => `${b.title} in the ${theaterOf(b)}`).join(' or ')}. Click a gold marker on the map. This is ${next.title}.`);
+    if (open.length > 1) body.push(`★ Choose your next battle: ${open.map((b) => `${b.title} in the ${theaterOf(b)}`).join(' or ')}. ${inWords('Click a gold marker')} on the map. This is ${next.title}.`);
     const before = lastFought(c, next);
     const last = before && c.results[before.id];
     if (last) {
@@ -345,7 +346,7 @@ export class CampaignScene extends Phaser.Scene {
       const show = (row: number) => story.setY(118 - row * line).setCrop(0, row * line, story.width, visible * line);
       show(0);
       // the wheel is for whatever the pointer is over: the map zooms with it
-      makeScrollbar(this, SX + SW - 56, 118, ROOM, { total, visible, onScroll: show, paused: () => this.reading || this.input.activePointer.x < SX });
+      makeScrollbar(this, SX + SW - 56, 118, ROOM, { total, visible, onScroll: show, drag: SW - 60, paused: () => this.reading || this.input.activePointer.x < SX });
     }
 
     const half = waiting?.campaign && waiting.id === next.id;
@@ -374,7 +375,7 @@ export class CampaignScene extends Phaser.Scene {
     const y = GAME_H - 64;
     const first = makeButton(this, x, y, 240, 46, 'Start over', () => {
       first.destroy();
-      makeButton(this, x, y, 240, 46, 'Erase progress? Click again', () => this.newCampaign(), { fontSize: 15 });
+      makeButton(this, x, y, 240, 46, inWords('Erase progress? Click again'), () => this.newCampaign(), { fontSize: 15 });
     });
   }
 
@@ -427,7 +428,7 @@ export class CampaignScene extends Phaser.Scene {
       BATTLES.slice(from, from + shown).forEach(addRow);
     };
     for (let i = 0; i < shown; i++) rule.lineBetween(x + 24, 198 + i * rowH, right, 198 + i * rowH);
-    const bar = makeScrollbar(this, right + 12, 198, shown * rowH, { total: BATTLES.length, visible: shown, onScroll: showRows, paused: () => this.reading });
+    const bar = makeScrollbar(this, right + 12, 198, shown * rowH, { total: BATTLES.length, visible: shown, onScroll: showRows, drag: right - x, paused: () => this.reading });
     this.input.keyboard?.on('keydown-UP', () => this.reading || bar.scrollTo(top - 1));
     this.input.keyboard?.on('keydown-DOWN', () => this.reading || bar.scrollTo(top + 1));
     showRows(0);
@@ -435,7 +436,7 @@ export class CampaignScene extends Phaser.Scene {
     rule.lineStyle(3, 0x2b2419, 1).lineBetween(x + 24, y - 14, x + w - 24, y - 14);
     row(y, ['Total', `Union ${victories(c, 'union')}, Confederate ${victories(c, 'confederate')}`, '', '', percent(left?.union), percent(left?.confederate), String(points.union), String(points.confederate)], 18, INK, 'bold');
 
-    const notes = ['Click a battle to read its newspaper or fight it again.', `${WIN_POINTS} points for a win, ${LOSS_POINTS} for a loss.`];
+    const notes = [inWords('Click a battle to read its newspaper or fight it again.'), `${WIN_POINTS} points for a win, ${LOSS_POINTS} for a loss.`];
     if (tieBroken) notes.push(`The points are level, so the side with more of its army left on average wins.`);
     if (c.side) notes.push(`You led the ${SIDE_COLORS[c.side].name} side and won ${victories(c, c.side)} of ${BATTLES.length} battles.`);
     notes.push('However these battles went, the real war ended with the Union restored and slavery abolished.');

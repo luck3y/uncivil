@@ -87,6 +87,7 @@ import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, wherea
 import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeHelp } from '../ui/help';
 import { dialogPanel, makeButton, makeScrollbar, panel, type Button, type Scrollbar, plaque, stretched } from '../ui/widgets';
+import { inWords, isTap, onPoint, touching } from '../ui/touch';
 import { openOnMenu } from '../ui/saveMenu';
 
 type InputMode = 'idle' | 'selected' | 'menu' | 'targeting' | 'endWarning' | 'busy' | 'over';
@@ -395,7 +396,8 @@ export class BattleScene extends Phaser.Scene {
     this.rebuildUnits();
     this.refreshPanel();
 
-    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onPointerDown(p));
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onPress(p));
+    this.input.on('pointerup', (p: Phaser.Input.Pointer) => this.onLift(p));
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => this.onPointerMove(p));
     this.input.keyboard?.on('keydown-ESC', () => this.cancel());
     this.input.keyboard?.on('keydown-E', () => {
@@ -415,7 +417,7 @@ export class BattleScene extends Phaser.Scene {
     this.events.on(WAKE, () => this.comeBack());
     this.quieten(this.testing);
     // the browser's voices may load after the battle starts
-    const stopVoices = onVoicesChanged(() => this.voiceLabel?.setText(this.voiceLabelText()));
+    const stopVoices = onVoicesChanged(() => this.voiceLabel?.setText(inWords(this.voiceLabelText())));
     // Get crabby pressed during the player's turn brings a crab at once; otherwise at the start of the next turn. Each press, another crab
     this.crabViews = new Map();
     this.crabsCalled = 0;
@@ -516,7 +518,7 @@ export class BattleScene extends Phaser.Scene {
   private comeBack() {
     this.playMusic();
     this.quieten(this.testing);
-    this.voiceLabel?.setText(this.voiceLabelText());
+    this.voiceLabel?.setText(inWords(this.voiceLabelText()));
     this.lineMs = 0;
     this.repeatLine();
     if (this.styleShown !== getUnitStyle() && this.mode === 'idle') this.rebuildUnits(); // otherwise the next move redraws them
@@ -656,7 +658,7 @@ export class BattleScene extends Phaser.Scene {
     hint.setText('');
     this.lessonG!.clear();
     await this.playDialog(this.lesson.lines);
-    hint.setText(`Step ${this.step + 1} of ${steps.length}\n${this.lesson.hint}`);
+    hint.setText(inWords(`Step ${this.step + 1} of ${steps.length}\n${this.lesson.hint}`));
   }
 
   /** The tutorial's instructions box in the side panel, made the first time it is needed. */
@@ -702,6 +704,7 @@ export class BattleScene extends Phaser.Scene {
       total: steps.length,
       visible: n,
       slim: true,
+      drag: w - 22,
       onScroll: (row) => {
         this.lessonTop = row;
         this.drawLessonRows();
@@ -822,12 +825,12 @@ export class BattleScene extends Phaser.Scene {
     layer.add(plaque(this, x + w / 2, y, count, 'gold', { size: 18, centred: true }));
     layer.add(
       this.add
-        .text(x + w / 2, y + 56, 'Highlighted on the map. Click one to\ngive it orders, or end the turn anyway.', { ...lettering(14), color: INK, align: 'center' })
+        .text(x + w / 2, y + 56, inWords('Highlighted on the map. Click one to\ngive it orders, or end the turn anyway.'), { ...lettering(14), color: INK, align: 'center' })
         .setOrigin(0.5),
     );
-    layer.add(makeButton(this, x + 24, y + 94, w - 48, 44, 'End turn anyway (E)', () => this.tryEndTurn()));
+    layer.add(makeButton(this, x + 24, y + 94, w - 48, 44, inWords('End turn anyway (E)'), () => this.tryEndTurn()));
     // sits where End Turn was, so a double click doesn't end the turn
-    layer.add(makeButton(this, x + 24, y + 148, w - 48, 40, 'Keep playing (Esc)', () => this.cancel()));
+    layer.add(makeButton(this, x + 24, y + 148, w - 48, 40, inWords('Keep playing (Esc)'), () => this.cancel()));
     this.endWarning = [g, layer];
   }
 
@@ -1178,13 +1181,12 @@ export class BattleScene extends Phaser.Scene {
       tip?.destroy();
       tip = null;
     };
-    text.on('pointerover', () => {
+    onPoint(text, () => {
       hideTip();
       const t = this.add.text(text.x + 8, 56, tallyDetail(getTally(this.tallyKey)), { ...lettering(14), color: INK, lineSpacing: 2 });
       const bg = this.add.rectangle(text.x, 48, t.width + 16, t.height + 16, PAPER_FILL).setOrigin(0).setStrokeStyle(1.5, 0x2b2419);
       tip = this.add.container(0, 0, [bg, t]).setDepth(210);
-    });
-    text.on('pointerout', hideTip);
+    }, hideTip);
     text.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
       ev.stopPropagation();
       resetTally(this.tallyKey);
@@ -1232,19 +1234,67 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private onPointerMove(p: Phaser.Input.Pointer) {
-    const t = this.tileFromPointer(p);
+    this.pointAt(this.tileFromPointer(p));
+  }
+
+  private pointAt(t: Point | null) {
     if ((t?.x ?? -1) === this.hover?.x && (t?.y ?? -1) === this.hover?.y) return;
     this.hover = t;
     this.drawOverlay();
     this.refreshInfo();
   }
 
-  private onPointerDown(p: Phaser.Input.Pointer) {
-    if (this.dialogResolve) return; // dialog has its own click zone
-    if (p.rightButtonDown()) return this.cancel();
-    const t = this.tileFromPointer(p);
-    if (this.mode === 'busy' || this.mode === 'over') return;
-    if (this.controllers[this.state.active] !== 'human') return;
+  /** The finger on the map, and the tile it came down on. */
+  private finger: { id: number; tile: Point | null } | null = null;
+
+  /** The tile an attack or a job is aimed at on a touch screen, where a second tap on it gives the order. */
+  private aim: Point | null = null;
+
+  /** Whether the player can give orders now. */
+  private get listening(): boolean {
+    return !this.dialogResolve && this.mode !== 'busy' && this.mode !== 'over' && this.controllers[this.state.active] === 'human';
+  }
+
+  /** The mouse acts at once. A finger first shows what is under it, and acts when it lifts from the same place. */
+  private onPress(p: Phaser.Input.Pointer) {
+    if (!p.wasTouch) {
+      if (this.dialogResolve) return; // dialog has its own click zone
+      if (p.rightButtonDown()) return this.cancel();
+      return this.onTile(this.tileFromPointer(p));
+    }
+    const second = this.input.manager.pointers.some((f) => f !== p && f.wasTouch && f.isDown);
+    this.finger = null;
+    if (second) return; // two fingers give no orders
+    if (this.listening) this.finger = { id: p.id, tile: this.tileFromPointer(p) };
+    this.onPointerMove(p);
+  }
+
+  private onLift(p: Phaser.Input.Pointer) {
+    const f = this.finger;
+    if (!f || f.id !== p.id) return;
+    this.finger = null;
+    if (!isTap(p)) return;
+    this.pointAt(f.tile); // it may have wandered over the edge of the tile
+    this.onTile(f.tile, true);
+  }
+
+  /** On a touch screen, aims at a tile first. Whether it was aimed at already, so that this tap gives the order. */
+  private confirmed(t: Point, touch: boolean): boolean {
+    if (!touch || (this.aim && this.aim.x === t.x && this.aim.y === t.y)) return true;
+    this.takeAim(t);
+    return false;
+  }
+
+  private takeAim(t: Point) {
+    this.aim = { x: t.x, y: t.y };
+    this.pointAt(t);
+    this.refreshInfo();
+    this.popText(centerX(t.x), centerY(t.y) - 10, this.working ? 'Tap to do it' : 'Tap to attack', '#ffd84a');
+  }
+
+  /** A click or a tap on a tile of the map, or beside it. */
+  private onTile(t: Point | null, touch = false) {
+    if (!this.listening) return;
     if (this.mode === 'endWarning') {
       if (!t) return;
       this.closeEndWarning(); // then treat it as a normal click on the map
@@ -1321,11 +1371,13 @@ export class BattleScene extends Phaser.Scene {
           if (!at) return this.cancel();
           const task = this.unitTask;
           if (task?.at && (task.at.x !== at.x || task.at.y !== at.y)) return this.nudge(task.at);
+          if (!this.confirmed(at, touch)) return;
           return this.finishHumanAction({ unitId: this.selected.id, to: this.dest, then: 'work', work: this.working.kind, at });
         }
         const target = this.targets.find((u) => u.x === t.x && u.y === t.y);
         if (!target || !this.selected || !this.dest) return this.cancel();
         if (this.unitTask && target.id !== this.unitTask.target) return this.nudge(t);
+        if (!this.confirmed(t, touch)) return;
         const action: UnitAction = { unitId: this.selected.id, to: this.dest, then: 'attack', targetId: target.id };
         this.finishHumanAction(action);
         return;
@@ -1461,10 +1513,10 @@ export class BattleScene extends Phaser.Scene {
     }
     items.push({ label: 'Cancel', fn: () => this.cancel(), help: 'Take the move back. The unit returns to where it started and can move again.' });
 
-    const w = 120;
-    const h = 36;
+    const w = touching() ? 150 : 120;
+    const h = touching() ? 48 : 36;
     let mx = centerX(d.x) + TILE / 2 + 6;
-    const flipped = mx + w + 28 > MAP_X + this.state.scenario.width * TILE;
+    const flipped = mx + w + 32 > MAP_X + this.state.scenario.width * TILE;
     if (flipped) mx = centerX(d.x) - TILE / 2 - w - 6;
     let my = centerY(d.y) - (items.length * (h + 4)) / 2;
     my = Phaser.Math.Clamp(my, MAP_Y + 4, MAP_Y + this.state.scenario.height * TILE - items.length * (h + 4));
@@ -1472,10 +1524,11 @@ export class BattleScene extends Phaser.Scene {
     items.forEach((it, i) => this.menu!.add(makeButton(this, mx, my + i * (h + 4), w, h, it.label, it.fn)));
     // an (i) beside each button, on the side away from the unit, explains what it does
     const help = makeHelp(this, this.menu);
+    const side = touching() ? 18 : 14;
     items.forEach((it, i) => {
       const cy = my + i * (h + 4) + h / 2;
-      if (flipped) help.info(mx - 14, cy, it.help, 'left');
-      else help.info(mx + w + 14, cy, it.help, 'right');
+      if (flipped) help.info(mx - side, cy, it.help, 'left');
+      else help.info(mx + w + side, cy, it.help, 'right');
     });
     help.raise();
     if (UNIT_STATS[u.type].indirect && UNIT_STATS[u.type].maxRange && moved) {
@@ -1503,6 +1556,7 @@ export class BattleScene extends Phaser.Scene {
   private startWorking(kind: WorkKind, tiles: Point[]) {
     this.closeMenu();
     this.working = { kind, tiles };
+    this.aim = null;
     this.mode = 'targeting';
     this.drawOverlay();
     this.refreshInfo();
@@ -1511,9 +1565,12 @@ export class BattleScene extends Phaser.Scene {
   private startTargeting(targets: Unit[]) {
     this.closeMenu();
     this.targets = targets;
+    this.aim = null;
     this.mode = 'targeting';
     this.drawOverlay();
     this.refreshInfo();
+    // with only one enemy in range, the forecast comes up at once
+    if (touching() && targets.length === 1) this.takeAim(targets[0]);
   }
 
   private finishHumanAction(action: UnitAction) {
@@ -1541,6 +1598,7 @@ export class BattleScene extends Phaser.Scene {
     this.reach = null;
     this.dest = null;
     this.overlay.clear();
+    this.refreshBack();
     const lesson = !!this.lesson; // not a strike that killed the crab, which brings the lesson back where it was
     void this.execute(action, false).then(async () => {
       if (this.state.result || this.ended()) return;
@@ -1826,6 +1884,7 @@ export class BattleScene extends Phaser.Scene {
 
   private drawOverlay() {
     this.drawLesson();
+    this.refreshBack();
     this.drawGhosts();
     this.showChain();
     const g = this.overlay;
@@ -2067,6 +2126,16 @@ export class BattleScene extends Phaser.Scene {
   // Panel
   // ---------------------------------------------------------------------------
 
+  /** On a touch screen, in place of Esc: there when there is something to go back from. */
+  private backBtn: Button | null = null;
+  private keysHint: Phaser.GameObjects.Text | null = null;
+
+  private refreshBack() {
+    const something = ['selected', 'menu', 'targeting'].includes(this.mode) || (this.mode === 'idle' && !!(this.enemyPreview || this.pinned));
+    this.backBtn?.setVisible(touching() && something);
+    this.keysHint?.setVisible(!touching());
+  }
+
   private buildTopBar() {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
     this.tallyText = null;
@@ -2088,6 +2157,9 @@ export class BattleScene extends Phaser.Scene {
       if (room < hint.width * 0.7) hint.setText('Esc: back  ·  E: end turn');
       hint.setScale(Math.min(1, room / hint.width));
     }
+    this.keysHint = hint;
+    this.backBtn = makeButton(this, right - 110, 3, 110, 38, 'Back', () => this.cancel(), { fontSize: 18 });
+    this.refreshBack();
     addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => 'Save', () => this.saveBattle());
   }
 
@@ -2117,7 +2189,7 @@ export class BattleScene extends Phaser.Scene {
       annihilation: () => !!this.state.scenario.annihilation,
       why: 'Locked: a battle keeps the rules\nit started with.',
       // the options can change the voices in the middle of a battle (update redraws the units for a new style)
-      refresh: () => this.voiceLabel?.setText(this.voiceLabelText()),
+      refresh: () => this.voiceLabel?.setText(inWords(this.voiceLabelText())),
     });
   }
 
@@ -2198,7 +2270,8 @@ export class BattleScene extends Phaser.Scene {
       this.objFlash = this.objectiveLine(line)?.setDepth(60) ?? null;
       if (this.objFlash) this.tweens.add({ targets: this.objFlash, alpha: { from: 1, to: 0.15 }, duration: 320, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
     };
-    t.setInteractive().on('pointerover', point).on('pointermove', point).on('pointerout', () => {
+    t.setInteractive().on('pointermove', point);
+    onPoint(t, point, () => {
       over = null;
       hide();
     });
@@ -2223,13 +2296,12 @@ export class BattleScene extends Phaser.Scene {
         this.objFlash = null;
         row.setColor(INK);
       };
-      row.on('pointerover', () => {
+      onPoint(row, () => {
         hide();
         row.setColor('#b4500a');
         this.objFlash = drawPlaces(this, [{ x: o.x, y: o.y, name: o.name }]).setDepth(60);
         this.tweens.add({ targets: this.objFlash, alpha: { from: 1, to: 0.15 }, duration: 320, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
-      });
-      row.on('pointerout', hide);
+      }, hide);
       return row;
     });
   }
@@ -2309,7 +2381,7 @@ export class BattleScene extends Phaser.Scene {
       const h = contestHolder(this.state);
       this.objText.setText(`Objective, at night after turn ${sc.turnLimit}\n★ ${sc.contest.name}: ${h ? `${SIDE_COLORS[h].name} hold it` : 'nobody holds it'}\n★ Whoever holds it at night wins`);
     } else if (!sc.objectives.length && !sc.tutorial) this.objText.setText(`Objective, until night after turn ${sc.turnLimit}\n★ Break the enemy army`);
-    else this.objText.setText(heading);
+    else this.objText.setText(inWords(heading));
     this.refreshLessons();
     const crabs = liveCrabs(this.state);
     // one line, so it keeps clear of the objectives listed under it, which wait until the crabs are dead
@@ -2328,7 +2400,7 @@ export class BattleScene extends Phaser.Scene {
 
     // the latest messages, as many as fit above the buttons
     for (let n = 5; n > 0; n--) {
-      this.logText.setText(this.state.log.slice(-n).join('\n'));
+      this.logText.setText(inWords(this.state.log.slice(-n).join('\n')));
       if (this.logText.y + this.logText.height < GAME_H - 74) break;
     }
     const humanTurn = this.controllers[s] === 'human' && (this.mode === 'idle' || this.mode === 'selected');
@@ -2339,15 +2411,18 @@ export class BattleScene extends Phaser.Scene {
 
   private refreshInfo() {
     const out: string[] = [];
+    let firing = false; // the forecast needs the room, and the plate above says whose unit it is
     const h = this.hover;
     if (this.mode === 'targeting' && this.working) {
       out.push(WORK_LABEL[this.working.kind].toUpperCase());
       out.push(this.working.kind === 'tend' ? 'Click a unit in a brown square to tend its wounded. It rests for the turn.' : 'Click a brown square to work there.');
+      if (this.aim) out.push('Tap it again to do it.');
       out.push('');
     } else if (this.mode === 'targeting' && h && this.selected && this.dest) {
       const target = this.targets.find((t) => t.x === h.x && t.y === h.y);
       if (target) {
         const f = forecast(this.state, this.selected, target, this.dest);
+        firing = true;
         out.push(`ATTACK FORECAST`);
         out.push(`${this.selected.name}`);
         out.push(`  vs ${target.name}`);
@@ -2355,6 +2430,7 @@ export class BattleScene extends Phaser.Scene {
         const flank = Math.min(FLANK_MAX, flankers(this.state, this.selected, target).length);
         if (flank && FLANK_BONUS) out.push(`Flanked by ${flank} unit${flank > 1 ? 's' : ''}: +${Math.round(flank * FLANK_BONUS * 100)}%`);
         out.push(f.canCounter ? `Counterattack: up to ${f.counterMax}%` : 'No counterattack');
+        if (this.aim?.x === h.x && this.aim.y === h.y) out.push('Tap it again to attack.');
         out.push('');
       }
     }
@@ -2368,11 +2444,11 @@ export class BattleScene extends Phaser.Scene {
     if (focus) {
       const r = attackRange(this.state, focus, focus);
       const command = belongsTo(this.state, focus.id);
-      if (command) out.push(command);
-      out.push(`${focus.leader}`);
+      if (command && !firing) out.push(command);
+      if (!firing) out.push(`${focus.leader}`);
       const stars = veteranStars(this.state, focus);
       if (stars) out.push(`Veteran ${'★'.repeat(stars)}  ·  +${Math.round(stars * VETERAN_BONUS * 100)}% damage`);
-      out.push(`${isAground(this.state, focus) ? 'Cannot move' : `Move ${moveOf(this.state, focus)}`}  ·  ${r.max < r.min ? 'Cannot fight' : `Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}`}${focus.acted ? '  ·  done' : ''}`);
+      if (!firing) out.push(`${isAground(this.state, focus) ? 'Cannot move' : `Move ${moveOf(this.state, focus)}`}  ·  ${r.max < r.min ? 'Cannot fight' : `Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}`}${focus.acted ? '  ·  done' : ''}`);
       const armor = armorOf(this.state, focus);
       if (armor) out.push(`${!isBoat(focus) ? this.state.scenario.armorName ?? 'Good cover' : focus.type === 'ironclad' ? 'Heavy armor' : isRam(this.state, focus) ? 'Thick timber sides' : 'Shallow water around her'}: -${Math.round(armor * 100)}% damage taken`);
       const hot = Math.round(fireChance(this.state, focus) * 100);
@@ -2410,7 +2486,7 @@ export class BattleScene extends Phaser.Scene {
       const cost = (n: number) => (isFinite(n) ? String(n) : '–');
       out.push(`${name}  ${'★'.repeat(info.defense)}${'☆'.repeat(Math.max(0, 3 - info.defense))}`);
       if (t === 'water' || t === 'mines' || t === 'chain') out.push(`Move cost  ships ${cost(info.cost.gunboat)}${this.state.scenario.upstream ? ', 1 more against the current' : ''} · others –`);
-      else out.push(`Move cost  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`);
+      else if (!firing) out.push(`Move cost  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`);
       const laid = this.state.scenario.torpedoes;
       if (t === 'mines') out.push(`${laid ? SIDE_COLORS[otherSide(laid)].name : 'Enemy'} ships that stop here have 1 chance in ${Math.round(1 / MINE_CHANCE)} of striking one (-${MINE_DAMAGE}%).`);
     } else if (!focus && !crab) {
@@ -2419,7 +2495,7 @@ export class BattleScene extends Phaser.Scene {
       out.push('Hover over the map for terrain and unit details.');
     }
     // smaller if need be, to stay clear of the log
-    this.infoText.setText(out.join('\n')).setY(top);
+    this.infoText.setText(inWords(out.join('\n'))).setY(top);
     const room = MAP_Y + INFO_END - 8 - top;
     for (const size of [17, 16, 15, 14, 13]) if (this.infoText.setFontSize(size).height <= room) break;
     if (!focus && !crab) this.showCorpsKey(this.infoText.y + this.infoText.height + 6);
@@ -2653,7 +2729,9 @@ export class BattleScene extends Phaser.Scene {
 
   private showNextLine() {
     const before = this.dialogLine;
-    const line = this.dialogQueue.shift();
+    const next = this.dialogQueue.shift();
+    // the tutorial's instructions, not what anyone in the battle says
+    const line = next && this.state.scenario.tutorial && next.speaker === 'narrator' ? { ...next, text: inWords(next.text) } : next;
     for (const t of this.linePulses) t.stop();
     this.linePulses = [];
     this.dialogLayer.removeAll(true);
@@ -2741,7 +2819,7 @@ export class BattleScene extends Phaser.Scene {
     this.dialogLayer.add(body);
     const aside = line.aside ? this.add.text(body.x, body.y + body.height + 1, line.aside, { ...lettering(14), color: '#6b5d42' }) : null;
     if (aside) this.dialogLayer.add(aside);
-    this.dialogLayer.add(this.add.text(x + w - 44, y + h - 20, 'click or Space', { ...lettering(14), color: '#6b5d42' }).setOrigin(1, 1));
+    this.dialogLayer.add(this.add.text(x + w - 44, y + h - 20, inWords('click or Space'), { ...lettering(14), color: '#6b5d42' }).setOrigin(1, 1));
     const arrow = this.add.graphics().fillStyle(0x2b2419, 1);
     for (let i = 0; i < 4; i++) arrow.fillRect(x + w - 38 + i * 2, y + h - 34 + i * 3, 16 - i * 4, 3);
     this.dialogLayer.add(arrow);
@@ -2763,7 +2841,7 @@ export class BattleScene extends Phaser.Scene {
       };
     }
     this.voiceLabel = this.add
-      .text(x + 152, y + h - 20, this.voiceLabelText(), { ...lettering(14), color: '#6b5d42' })
+      .text(x + 152, y + h - 20, inWords(this.voiceLabelText()), { ...lettering(14), color: '#6b5d42' })
       .setOrigin(0, 1)
       .setInteractive({ useHandCursor: true })
       .on('pointerdown', () => this.toggleDialogVoice());
@@ -2837,7 +2915,7 @@ export class BattleScene extends Phaser.Scene {
   private toggleDialogVoice() {
     if (!canSpeak()) return; // nothing to switch to: this browser has no voice to speak with
     setDialogVoice(getDialogVoice() === 'speech' ? 'mumble' : 'speech');
-    this.voiceLabel?.setText(this.voiceLabelText());
+    this.voiceLabel?.setText(inWords(this.voiceLabelText()));
     this.repeatLine();
   }
 
@@ -2941,7 +3019,7 @@ export class BattleScene extends Phaser.Scene {
         const visible = Math.floor(room / step);
         const scrollTo = (row: number) => orders.setY(top - row * step).setCrop(0, row * step, orders.width, visible * step);
         scrollTo(0);
-        layer.add(makeScrollbar(this, x + w - 62, top, room, { total: lines, visible, onScroll: scrollTo }));
+        layer.add(makeScrollbar(this, x + w - 62, top, room, { total: lines, visible, onScroll: scrollTo, drag: w - 80 }));
       }
       layer.add(this.add.text(x + 34, y + h - 122, vs, { ...lettering(14), color: '#6b5d42' }));
       layer.add(

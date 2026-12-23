@@ -3,6 +3,7 @@
 import * as Phaser from 'phaser';
 import { lettering, INK } from './theme';
 import { makeButton } from './widgets';
+import { inWords, onPoint, onTap, touching } from './touch';
 
 export type Theater = 'East' | 'West';
 
@@ -333,6 +334,8 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
 
   const homes = markers.map((m) => base(BATTLE_PLACES[m.id] ?? [SOUTH, WEST]));
   let layer: Phaser.GameObjects.GameObject[] = [];
+  /** On a touch screen, the battle whose name the last tap showed: another tap on it chooses it. */
+  let named = '';
 
   /** The view that shows these markers as large as they fit. */
   const fit = (which: number[], mx: number, my: number) => {
@@ -441,11 +444,11 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         lines.fillStyle(ROUTE, 1).fillPoints(tip3, true);
       }
     }
-    const hoverable = (p: Phaser.Math.Vector2, r: number, label: string, onClick?: () => void) => {
+    const hoverable = (p: Phaser.Math.Vector2, r: number, label: string, twice: boolean, onClick?: () => void) => {
       const zone = scene.add.zone(p.x, p.y, 2 * r + 2, 2 * r + 2).setInteractive({ useHandCursor: !!onClick });
       layer.push(zone);
-      zone.on('pointerover', () => {
-        tipText.setText(label);
+      const tell = () => {
+        tipText.setText(inWords(label));
         const tw = tipText.width + 16;
         const th = tipText.height + 10;
         tipBack.clear().fillStyle(0xf6eed6, 1).fillRect(0, 0, tw, th).lineStyle(2, 0x26211a, 1).strokeRect(0, 0, tw, th);
@@ -453,9 +456,13 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         const tx = Phaser.Math.Clamp(p.x - tw / 2, left, left + MAP_W - tw);
         const ty = p.y - r - th - 6 < top ? p.y + r + 6 : p.y - r - th - 6;
         tip.setPosition(tx, ty).setVisible(true);
-      });
-      zone.on('pointerout', () => tip.setVisible(false));
-      if (onClick) zone.on('pointerdown', onClick);
+      };
+      onPoint(zone, tell, () => tip.setVisible(false));
+      if (onClick)
+        onTap(zone, () => {
+          if (twice && touching() && named !== label) named = label;
+          else onClick();
+        });
     };
     sets.forEach((set, k) => {
       if (set.length > 1) {
@@ -478,7 +485,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
           [count('confederate'), 'won by the Confederates'],
           [count('closed'), 'to come'],
         ].filter(([c]) => c);
-        hoverable(p, R + 4, `${set.length} battles close together\n${parts.map(([c, t]) => `${c} ${t}`).join('\n')}\nClick to zoom in`, () => {
+        hoverable(p, R + 4, `${set.length} battles close together\n${parts.map(([c, t]) => `${c} ${t}`).join('\n')}\nClick to zoom in`, false, () => {
           Object.assign(view, fitGroup(set));
           render();
         });
@@ -509,7 +516,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         g = d;
       }
       layer.push(g);
-      hoverable(p, r, m.label, m.onClick);
+      hoverable(p, r, m.label, true, m.onClick);
     });
   };
 
@@ -537,8 +544,22 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     if (over(p) && dy) zoomAt(p.x, p.y, dy < 0 ? 1.25 : 0.8);
   };
   let drag: { x: number; y: number } | null = null;
-  pad.on('pointerdown', (p: Phaser.Input.Pointer) => (drag = { x: p.x, y: p.y }));
+  let spread = 0; // how far apart two fingers were, while they zoom
+  pad.on('pointerdown', (p: Phaser.Input.Pointer) => {
+    drag = { x: p.x, y: p.y };
+    named = '';
+  });
   const onMove = (p: Phaser.Input.Pointer) => {
+    const fingers = scene.input.manager.pointers.filter((f) => f.wasTouch && f.isDown && over(f));
+    if (fingers.length === 2) {
+      const [a, b] = fingers;
+      const now = Phaser.Math.Distance.BetweenPoints(a, b);
+      if (spread && Math.abs(now / spread - 1) < 0.02) return; // too little to draw it all again
+      if (spread) zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, now / spread);
+      spread = now;
+      drag = null;
+      return;
+    }
     if (!drag || !p.isDown) return;
     if (Math.abs(p.x - drag.x) + Math.abs(p.y - drag.y) < 3) return;
     view.cx -= (p.x - drag.x) / view.zoom;
@@ -546,7 +567,10 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     drag = { x: p.x, y: p.y };
     render();
   };
-  const onUp = () => (drag = null);
+  const onUp = () => {
+    drag = null;
+    spread = 0;
+  };
   scene.input.on('wheel', onWheel);
   scene.input.on('pointermove', onMove);
   scene.input.on('pointerup', onUp);

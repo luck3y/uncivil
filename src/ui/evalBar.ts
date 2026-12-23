@@ -4,6 +4,7 @@ import { evaluate } from '../engine/eval';
 import { strength } from '../engine/rules';
 import type { GameState, Side } from '../engine/types';
 import { lettering, SIDE_COLORS } from './theme';
+import { onPoint, touching } from './touch';
 
 const W = 8;
 const CRAB_COLOR = 0xd9622b;
@@ -63,15 +64,12 @@ export function makeEvalBar(scene: Phaser.Scene, state: () => GameState, x: numb
     label.setY(ahead ? y + h - label.height - 4 : y + 4);
   };
 
-  const zone = scene.add.zone(x - 2, y - 2, W + 8, h + 4).setOrigin(0).setDepth(depth).setInteractive({ cursor: 'help' });
-  zone.on('pointerover', () => {
-    hover = true;
+  const zone = scene.add.zone(x - 2, y - 2, W + (touching() ? 14 : 8), h + 4).setOrigin(0).setDepth(depth).setInteractive({ cursor: 'help' });
+  const point = (on: boolean) => () => {
+    hover = on;
     draw();
-  });
-  zone.on('pointerout', () => {
-    hover = false;
-    draw();
-  });
+  };
+  onPoint(zone, point(true), point(false));
 
   const update = () => {
     const s = state();

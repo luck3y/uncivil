@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
 import { lettering, INK, PAPER, PAPER_DARK, SIDE_COLORS } from './theme';
+import { TAP_SLOP } from './touch';
 
 const SHEET = 'interface';
 const SHEET_URL = new URL('../assets/menu/interface.png', import.meta.url).href;
@@ -245,7 +246,7 @@ export function makeScrollbar(
   x: number,
   y: number,
   h: number,
-  opts: { total: number; visible: number; onScroll: (row: number) => void; paused?: () => boolean; slim?: boolean },
+  opts: { total: number; visible: number; onScroll: (row: number) => void; paused?: () => boolean; slim?: boolean; drag?: number },
 ): Scrollbar {
   const art = !opts.slim && hasBarArt(scene);
   const W = art ? 36 : opts.slim ? 22 : 26;
@@ -339,6 +340,21 @@ export function makeScrollbar(
     follow(p);
   });
   const release = () => (held = null);
+  // a finger can also slide what the bar scrolls: the `drag` pixels to the left of it
+  let slide: { at: number; row: number } | null = null;
+  const press = (p: Phaser.Input.Pointer, objects: Phaser.GameObjects.GameObject[]) => {
+    slide = null;
+    const inside = opts.drag && p.worldX < x && p.worldX > x - opts.drag && p.worldY >= y && p.worldY <= y + h;
+    if (p.wasTouch && inside && c.visible && !objects.includes(trackZone) && !opts.paused?.()) slide = { at: p.worldY, row };
+  };
+  const pull = (p: Phaser.Input.Pointer) => {
+    if (!slide || !p.isDown || Math.abs(p.worldY - p.downY) < TAP_SLOP) return;
+    c.scrollTo(slide.row + ((slide.at - p.worldY) * visible) / h);
+  };
+  const lift = () => (slide = null);
+  scene.input.on('pointerdown', press);
+  scene.input.on('pointermove', pull);
+  scene.input.on('pointerup', lift);
   const wheel = (_p: unknown, _o: unknown, _dx: number, dy: number) => {
     if (dy && c.visible && !opts.paused?.()) c.scrollTo(row + Math.sign(dy));
   };
@@ -347,6 +363,9 @@ export function makeScrollbar(
   scene.input.on('pointerupoutside', release);
   scene.input.on('wheel', wheel);
   c.once('destroy', () => {
+    scene.input?.off('pointerdown', press);
+    scene.input?.off('pointermove', pull);
+    scene.input?.off('pointerup', lift);
     scene.input?.off('pointermove', follow);
     scene.input?.off('pointerup', release);
     scene.input?.off('pointerupoutside', release);

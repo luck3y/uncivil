@@ -34,6 +34,7 @@ void Promise.all([updateAtStart(), loadFonts()]).then(([reloading]) => {
     backgroundColor: '#1b1712',
     // index.html centers it; if Phaser did as well, it would be pushed too far
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.NO_CENTER },
+    input: { activePointers: 2 }, // two fingers, to zoom the campaign map
     scene: [TitleScene, SelectScene, CampaignScene, GalleryScene, AchievementsScene, UnitsScene, BattleScene],
   });
   startFarGuns();

@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import { lettering, INK, PAPER } from './theme';
+import { inWords, onPoint, touching } from './touch';
 
 const TIP_W = 250;
 
@@ -14,9 +15,13 @@ export function makeHelp(scene: Phaser.Scene, layer: Phaser.GameObjects.Containe
   const tip = scene.add.container(0, 0, [box, words]).setVisible(false);
   const zones: Phaser.GameObjects.Zone[] = [];
 
+  const hide = () => {
+    tip.setVisible(false);
+  };
+
   /** Show `text` beside the point (ax, cy): to its left or its right, kept on screen. */
   const show = (ax: number, cy: number, side: 'left' | 'right', text: string) => {
-    words.setText(text);
+    words.setText(inWords(text));
     const th = words.height + 20;
     box.clear();
     box.fillStyle(0x000000, 0.35).fillRoundedRect(4, 4, TIP_W, th, 6);
@@ -33,10 +38,10 @@ export function makeHelp(scene: Phaser.Scene, layer: Phaser.GameObjects.Containe
     dot.fillStyle(0x2f4e8c, 1).fillCircle(cx, cy, 7.5);
     dot.lineStyle(1.5, 0x2b2419, 1).strokeCircle(cx, cy, 7.5);
     const i = scene.add.text(cx, cy, 'i', { ...lettering(13, 'bold'), color: '#fff8e0' }).setOrigin(0.5);
-    const zone = scene.add.zone(cx, cy, 22, 22).setInteractive({ cursor: 'help' });
+    const size = touching() ? 34 : 22; // a finger needs more room than a pointer
+    const zone = scene.add.zone(cx, cy, size, size).setInteractive({ cursor: 'help' });
     const ax = side === 'left' ? cx - gap : cx + gap;
-    zone.on('pointerover', () => show(ax, cy, side, text));
-    zone.on('pointerout', () => tip.setVisible(false));
+    onPoint(zone, () => show(ax, cy, side, text), hide);
     zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
       ev.stopPropagation();
       show(ax, cy, side, text);
@@ -49,8 +54,6 @@ export function makeHelp(scene: Phaser.Scene, layer: Phaser.GameObjects.Containe
     for (const z of zones) layer.remove(z).add(z);
     layer.remove(tip).add(tip);
   };
-
-  const hide = () => tip.setVisible(false);
 
   return { info, show, hide, raise };
 }

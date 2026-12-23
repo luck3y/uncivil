@@ -46,6 +46,7 @@ import type { Side, Unit, UnitType } from '../engine/types';
 import { makeUnitCounter } from './draw';
 import { VERSION_LABEL } from './bugReport';
 import { makeHelp } from './help';
+import { onPoint } from './touch';
 import { lettering, INK, PAPER, PAPER_DARK } from './theme';
 import { dialogPanel, icon, makeButton, makeSlider, plaque, stretched } from './widgets';
 
@@ -355,8 +356,7 @@ function openStyle(scene: Phaser.Scene, right: number, y: number, changed: () =>
         const cy = y + 124 + row * 58;
         v.setPosition(cx, cy);
         const zone = scene.add.zone(cx, cy, 44, 44).setInteractive();
-        zone.on('pointerover', () => help.show(x - 10, cy, 'left', `${side === 'union' ? 'Union' : 'Confederate'} ${UNIT_STATS[type].label.toLowerCase()}`));
-        zone.on('pointerout', help.hide);
+        onPoint(zone, () => help.show(x - 10, cy, 'left', `${side === 'union' ? 'Union' : 'Confederate'} ${UNIT_STATS[type].label.toLowerCase()}`), help.hide);
         preview!.add([v, zone]);
       });
     });

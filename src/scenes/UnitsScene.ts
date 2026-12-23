@@ -11,6 +11,7 @@ import { addAudioControls } from '../ui/musicToggle';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { UNIT_GROUPS, UNIT_NOTES } from '../ui/unitNotes';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
+import { onTap } from '../ui/touch';
 
 /** The list: a heading for each group, then its units. */
 const ROWS: (string | { type: UnitType })[] = UNIT_GROUPS.flatMap((group) => [
@@ -75,6 +76,7 @@ export class UnitsScene extends Phaser.Scene {
       total: ROWS.length,
       visible: LIST.visible,
       slim: true,
+      drag: LIST.w,
       onScroll: (row) => {
         this.top = row;
         this.showList();
@@ -117,7 +119,7 @@ export class UnitsScene extends Phaser.Scene {
       const back = this.add.rectangle(x, y + 1, w, LIST.row - 2, 0xf0b92c, 1).setOrigin(0).setAlpha(on ? 0.75 : 0.001).setInteractive({ useHandCursor: true });
       back.on('pointerover', () => on || back.setAlpha(0.25));
       back.on('pointerout', () => on || back.setAlpha(0.001));
-      back.on('pointerdown', () => {
+      onTap(back, () => {
         music.unlock();
         sfx.play((s, t) => s.beep(t));
         this.choose(r.type);

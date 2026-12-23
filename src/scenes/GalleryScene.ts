@@ -15,6 +15,7 @@ import { loadCrab, CRAB_BIOS, CRAB_FACE, CRAB_HEARTS, CRAB_SAYINGS, CRAB_SPEAKER
 import { crabSeen, getVolume } from '../ui/settings';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
+import { onTap } from '../ui/touch';
 
 const COLS = 8;
 const ROWS = 3;
@@ -121,6 +122,7 @@ export class GalleryScene extends Phaser.Scene {
         this.showRows();
       },
       paused: () => !!this.detail,
+      drag: 1180,
     });
     this.tuneBar = makeScrollbar(this, 1204, 92, 536, {
       total: 1,
@@ -129,6 +131,7 @@ export class GalleryScene extends Phaser.Scene {
         this.tuneRow = row;
         if (this.tab === 'music') this.showRows();
       },
+      drag: 1180,
     });
     const step = (people: number, rows: number) => (this.detail ? this.turnDetail(people) : this.tab === 'music' ? this.tuneBar.scrollTo(this.tuneRow + rows) : this.bar.scrollTo(this.row + rows));
     this.input.keyboard?.on('keydown-LEFT', () => step(-1, -ROWS));
@@ -210,7 +213,7 @@ export class GalleryScene extends Phaser.Scene {
       const zone = this.add.zone(x, y + CELL_H / 2, CELL_W - 6, CELL_H - 4).setInteractive({ useHandCursor: true });
       zone.on('pointerover', () => mark.setVisible(true));
       zone.on('pointerout', () => mark.setVisible(false));
-      zone.on('pointerdown', () => {
+      onTap(zone, () => {
         music.unlock();
         sfx.play((s, t) => s.beep(t));
         this.showDetail(p);
@@ -340,7 +343,7 @@ export class GalleryScene extends Phaser.Scene {
     if (body.end > bottom) {
       const visible = Math.floor((bottom - top) / STEP);
       scrollTo(0);
-      layer.add(makeScrollbar(this, x + w - 62, top, bottom - top, { total: visible + Math.ceil((body.end - bottom) / STEP), visible, onScroll: scrollTo }));
+      layer.add(makeScrollbar(this, x + w - 62, top, bottom - top, { total: visible + Math.ceil((body.end - bottom) / STEP), visible, onScroll: scrollTo, drag: w - 80 }));
     }
 
     layer.add([
