@@ -2,8 +2,8 @@ Menu background
 ===============
 
 Made with PixelLab. 320x180 pixels, shown at four times its size behind all menus.
-Cut from art/pixellab/title-background.png, with a morning sky added by build_backdrop.py.
+A copy of art/pixellab/title-background-a.png, which has its own sky.
 Season: late summer or early autumn.
 
-Cannon and oak on the left, winding dirt road in the middle, zigzag rail fence, white farmhouse
-and wooded hills on the right, blue sky turning golden at the horizon.
+A big bronze field gun in the middle. Across the field behind it a blue line on the left and a gray one
+on the right, with flags, cannon and white smoke, wooded hills, and a blue sky turning golden at the horizon.

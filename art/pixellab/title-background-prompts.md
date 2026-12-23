@@ -1,9 +1,9 @@
 # Title background: three candidates
 
-`title-background-a.png`, `-b.png` and `-c.png`, 320x180 each, for Ken to choose from. The game does not use them yet. Unlike `title-background.png` they
+`title-background-a.png`, `-b.png` and `-c.png`, 320x180 each, for Ken to choose from. He chose A, which is now `src/assets/menu/backdrop.png`. Unlike `title-background.png` they
 have their own sky, and they are drawn the right way round: `drawBackdrop` in `src/ui/menu.ts` must not mirror them.
 
-Made with PixelLab's `create_image_pro`, `no_background` off, seed 1. The style image is the present `src/assets/menu/backdrop.png`. Two reference images:
+Made with PixelLab's `create_image_pro`, `no_background` off, seed 1. The style image was the `src/assets/menu/backdrop.png` of the time. Two reference images:
 a rough sketch of the horizon and the gun's place, and the cannon cut from the present picture and enlarged 4 times.
 
 In A the Confederate flags are drawn by hand on the bare poles the prompt asks for: the First National flag, as in the game's flag art. The farthest Union flag, a white

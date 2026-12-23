@@ -198,17 +198,19 @@ export class SfxSynth {
     this.tone(at + 0.05, flight - 0.05, 0.07, 'sine', 1700, 750, 0.08);
   }
 
-  /** A clap, and then a long roll going away over the hills. */
-  /** A gun or a volley miles away, for the menus: soft, dull, and somewhere to the left or right. Silent without its clip. */
-  farAway(what: 'cannon' | 'volley', at: number, vol: number) {
-    const dull = this.ctx.createBiquadFilter();
-    dull.type = 'lowpass';
-    dull.frequency.value = what === 'cannon' ? 500 : 1100;
+  /**
+   * A gun or a volley from the armies across the field on the menus: a few hundred yards off, so the crack is gone but not the thump.
+   * `side` is where it is, from -1 on the left to 1 on the right. Silent without its clips.
+   */
+  acrossTheField(what: 'cannon' | 'volley', at: number, vol: number, side: number) {
+    const air = this.ctx.createBiquadFilter();
+    air.type = 'lowpass';
+    air.frequency.value = what === 'cannon' ? 1300 : 2400;
     const pan = this.ctx.createStereoPanner();
-    pan.pan.value = Math.random() * 1.4 - 0.7;
-    dull.connect(pan).connect(this.out);
-    // it rolls back off the hills, duller each time
-    for (const [wait, hz, level] of [[0.32, 300, 0.4], [0.75, 220, 0.28], [1.3, 160, 0.18]]) {
+    pan.pan.value = side;
+    air.connect(pan).connect(this.out);
+    // it comes back off the wooded hills behind them, duller each time
+    for (const [wait, hz, level] of [[0.5, 600, 0.2], [1.05, 320, 0.12]]) {
       const hill = this.ctx.createDelay(2);
       hill.delayTime.value = wait * (0.9 + Math.random() * 0.2);
       const far = this.ctx.createBiquadFilter();
@@ -216,11 +218,13 @@ export class SfxSynth {
       far.frequency.value = hz;
       const g = this.ctx.createGain();
       g.gain.value = level;
-      dull.connect(hill).connect(far).connect(g).connect(this.out);
+      air.connect(hill).connect(far).connect(g).connect(this.out);
     }
-    this.clips?.play(`${what}-far`, at, vol, dull);
+    this.clips?.play(what, at, vol, air); // the shot itself
+    this.clips?.play(`${what}-far`, at + 0.05, vol * 0.35, air); // and its rumble going away
   }
 
+  /** A clap, and then a long roll going away over the hills. */
   thunder(at: number) {
     if (this.clip('thunder', at, 0.4)) return;
     this.noise(at, 0.12, 0.45, { type: 'highpass', freq: 900 });

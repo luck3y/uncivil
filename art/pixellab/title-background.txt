@@ -9,4 +9,4 @@ Middle: dirt road winding from the lower right to the far fields, pines and broa
 Right:  zigzag rail fence, white farmhouse with trees, wooded hills behind
 Front:  dark bushes along the lower edge
 
-No people and no flags. The game uses src/assets/menu/backdrop.png, which adds the sky.
+No people and no flags. The menus used it, with a sky added, until title-background-a.png replaced it.
