@@ -154,7 +154,7 @@ Music starts at 50%, sounds and speech at 100%, the loudest. The **Music** and *
 covers effects and speech.
 
 Your browser remembers the sound settings: volumes, **Sounds** and **Music** on or off, and the
-dialog voice. Every other option goes back to its default each time the game loads. Campaign
+dialog voice. It also remembers **Show all campaign battles**. Every other option goes back to its default each time the game loads. Campaign
 progress is kept.
 
 **Computer** sets how hard the computer plays: **Easy**, **Normal** (default) or **Hard**. On Hard its

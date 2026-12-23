@@ -1,8 +1,8 @@
-// Player preferences. Sound settings are remembered in the browser when storage is
-// available. Everything else goes back to its default each time the game loads.
+// Player preferences. Sound settings, and rules that only change what a map shows, are remembered in the
+// browser when storage is available. Everything else goes back to its default each time the game loads.
 
 import { canSpeak } from '../audio/speech';
-import { ruleList, STANDARD_RULES, type AdvancedRule } from '../engine/rules';
+import { LOOSE_RULES, ruleList, STANDARD_RULES, type AdvancedRule } from '../engine/rules';
 
 export { DIFFICULTIES, difficultyName, getDifficulty, setDifficulty, type Difficulty } from '../engine/difficulty';
 
@@ -37,6 +37,14 @@ export function setAnnihilation(on: boolean) {
 /** The advanced rules a new battle or campaign starts with. Campaigns save their own choice. */
 let advanced: AdvancedRule[] = [...STANDARD_RULES, 'evalbar', 'veterans', 'choose'];
 
+// the loose ones, such as Show all campaign battles, stay as the player left them
+const LOOSE_KEY = 'uncivil.rule.';
+try {
+  advanced = ruleList([...advanced, ...LOOSE_RULES.filter((r) => localStorage.getItem(LOOSE_KEY + r) === 'on')]);
+} catch {
+  // no storage: off
+}
+
 export const getAdvanced = (): AdvancedRule[] => [...advanced];
 
 /** Called after any rule is turned on or off, for screens that show something by one. */
@@ -44,6 +52,13 @@ const ruleWatchers = new Set<() => void>();
 
 export function setRule(rule: AdvancedRule, on: boolean) {
   advanced = ruleList(on ? [...advanced, rule] : advanced.filter((r) => r !== rule));
+  if (LOOSE_RULES.includes(rule)) {
+    try {
+      localStorage.setItem(LOOSE_KEY + rule, on ? 'on' : 'off');
+    } catch {
+      // not remembered, but it still works until the game is closed
+    }
+  }
   for (const w of ruleWatchers) w();
 }
 
