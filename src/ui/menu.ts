@@ -14,14 +14,19 @@ export function loadBackdrop(scene: Phaser.Scene) {
   if (!scene.textures.exists(BACKDROP)) scene.load.image(BACKDROP, BACKDROP_URL);
 }
 
-/** Morning over a farm road, or plain hills if the picture did not load. */
+/** Where the picture is on the screen, and at what scale. A phone's screen is wider: fill it, and lose a little at the top and bottom. */
+export function backdropPlace(phone?: { left: number; w: number } | null): { left: number; top: number; scale: number } {
+  const scale = phone ? phone.w / GAME_W : 1;
+  return { left: phone?.left ?? 0, top: (GAME_H - GAME_H * scale) / 2, scale };
+}
+
+/** Two armies across a field from a cannon, or plain hills if the picture did not load. */
 export function drawBackdrop(scene: Phaser.Scene, phone?: { left: number; w: number } | null) {
   if (scene.textures.exists(BACKDROP)) {
     scene.textures.get(BACKDROP).setFilter(Phaser.Textures.FilterMode.NEAREST);
     const image = scene.add.image(0, 0, BACKDROP).setOrigin(0);
-    // a phone's screen is wider: fill it, and lose a little at the top and bottom
-    if (phone) image.setPosition(phone.left, (GAME_H - (phone.w * GAME_H) / GAME_W) / 2).setDisplaySize(phone.w, (phone.w * GAME_H) / GAME_W);
-    else image.setDisplaySize(GAME_W, GAME_H);
+    const at = backdropPlace(phone);
+    image.setPosition(at.left, at.top).setDisplaySize(GAME_W * at.scale, GAME_H * at.scale);
     return;
   }
   const g = scene.add.graphics();

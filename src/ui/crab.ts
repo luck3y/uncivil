@@ -516,9 +516,23 @@ export const CRAB_WARNINGS = [
   'A giant enemy crab has noticed you. Look for its weak point. Good luck with that.',
 ];
 
+/** What it shouts from there: always the first time, and now and then after that. */
+const FAR_AWAY = "I'M NOT SMALL! I'M JUST FAR AWAY!";
+let toldThem = false;
+
+/** Where on the title picture it can stand when it is far away, and how it looks from there. It is never small. It is only a long way off. */
+function farOff(): { x: number; feet: number; tall: number } {
+  const near = Math.random();
+  const tall = 70 + near * near * 160;
+  // the nearer it is, the lower on the picture its feet are, and the more it must keep clear of the cannon
+  const x = near < 0.35 ? 680 + Math.random() * 280 : 880 + tall / 2 + Math.random() * 50;
+  return { x, feet: 388 + near * near * 100, tall };
+}
+
 /**
- * The crab's cameo when Get crabby is turned on outside a battle: the screen shakes, its portrait rises at the right
- * edge and it growls a warning in a speech box, to its boss music. A click, or ten seconds, sends it back down
+ * The crab's cameo when Get crabby is turned on outside a battle: the screen shakes, its portrait rises beside
+ * the cannon and it growls a warning in a speech box, to its boss music. With `picture`, which says where the title picture is
+ * on the screen, it may come up between the two armies in the distance instead. A click, or ten seconds, sends it back down
  * and the title music returns.
  */
 let cameoUp = false;
@@ -535,27 +549,34 @@ function nextCameoLine(): string {
   return (lastSaid = unsaid.pop()!);
 }
 
-export function crabCameo(scene: Phaser.Scene) {
+export function crabCameo(scene: Phaser.Scene, picture?: { left: number; top: number; scale: number }) {
   if (cameoUp) return; // one crab at a time
   cameoUp = true;
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => (cameoUp = false)); // left the screen while it was up
-  const text = nextCameoLine();
   sfx.play((s, t) => s.explosion(t));
-  scene.cameras.main.shake(1200, 0.012);
+  const far = picture && scene.textures.exists(CRAB_KEY) && Math.random() < 0.5 ? farOff() : null;
+  const text = far && (!toldThem || Math.random() < 0.35) ? FAR_AWAY : nextCameoLine();
+  if (far) toldThem = true;
+  scene.cameras.main.shake(1200, far ? 0.006 : 0.012);
   music.unlock();
   music.play('crab'); // its boss music while it is up
   const layer = scene.add.container(0, 0).setDepth(300);
-  const size = 300;
-  const fx = GAME_W - size / 2 - 20;
-  // low at the right edge, with room above for what it says
-  const fy = GAME_H - size / 2 - 50;
-  const face = scene.textures.exists(CRAB_FACE) ? scene.add.image(fx, GAME_H + size, CRAB_FACE).setScale(size / 256) : null;
+  const size = far ? far.tall * picture!.scale : 300;
+  const fx = far ? picture!.left + far.x * picture!.scale : GAME_W - size / 2 - 120; // beside the cannon
+  // low on the screen, with room above for what it says
+  const fy = far ? picture!.top + far.feet * picture!.scale - size / 2 : GAME_H - size / 2 - 50;
+  const body = far ? scene.add.image(fx, fy, CRAB_KEY, CRAB_POSE.stand).setScale(size / CRAB_FRAME) : null;
+  /** How much of it is out of the ground, 0-1. */
+  const rise = { out: 0 };
+  const dig = () => body?.setPosition(body.x, fy + (1 - rise.out) * size).setCrop(0, 0, CRAB_FRAME_W, Math.round(CRAB_FRAME * rise.out));
+  dig();
+  const face = !far && scene.textures.exists(CRAB_FACE) ? scene.add.image(fx, GAME_H + size, CRAB_FACE).setScale(size / 256) : null;
   const w = 470;
   const words = scene.add.text(0, 0, text, { ...lettering(18), color: INK, lineSpacing: 4 }).setWordWrapWidth(w - 56);
   const h = Math.max(150, Math.ceil(words.height) + 62); // taller for its longer speeches
   // a speech bubble over its head, kept on the screen, with a tail down to it
   const bx = Math.min(GAME_W - w - 12, fx - w / 2);
-  const by = fy - size / 2 - 24 - h;
+  const by = Math.max(24, fy - size / 2 - 24 - h);
   const box = scene.add.container(0, 0).setAlpha(0);
   const tail = scene.add.graphics();
   const tx = fx - 10;
@@ -566,8 +587,8 @@ export function crabCameo(scene: Phaser.Scene) {
   box.add(plaque(scene, bx + 24, by, 'The Giant Enemy Crab', 'red', { size: 16 }));
   box.add(words.setPosition(bx + 28, by + 30));
   // a click anywhere puts it away
-  const shade = scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.35).setOrigin(0).setInteractive();
-  layer.add([shade, box, ...(face ? [face] : [])]);
+  const shade = scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, far ? 0.15 : 0.35).setOrigin(0).setInteractive();
+  layer.add([shade, box, ...(face ? [face] : []), ...(body ? [body] : [])]);
   let gone = false;
   const away = () => {
     if (gone) return;
@@ -576,6 +597,7 @@ export function crabCameo(scene: Phaser.Scene) {
     sfx.hush();
     if (scene.sys.isActive()) music.play('title');
     if (face) scene.tweens.add({ targets: face, y: GAME_H + size, duration: 500, ease: 'Back.In' });
+    if (body) scene.tweens.add({ targets: rise, out: 0, duration: 400, onUpdate: dig });
     scene.tweens.add({ targets: [box, shade], alpha: 0, duration: 400, onComplete: () => layer.destroy() });
   };
   shade.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
@@ -584,6 +606,11 @@ export function crabCameo(scene: Phaser.Scene) {
   });
   scene.time.delayedCall(900, () => {
     if (face) scene.tweens.add({ targets: face, y: fy, duration: 800, ease: 'Back.Out' });
+    if (body) {
+      scene.tweens.add({ targets: rise, out: 1, duration: 800, onUpdate: dig });
+      // it cannot stand still for long
+      scene.tweens.add({ targets: body, x: fx + size * 0.12, duration: 500, delay: 900, yoyo: true, repeat: -1, hold: 700, repeatDelay: 700, onUpdate: (t) => body.active && body.setFrame(Math.floor(t.totalElapsed / 160) % 2 ? CRAB_POSE.scuttle : CRAB_POSE.stand) });
+    }
     scene.time.delayedCall(700, () => {
       if (gone) return;
       scene.tweens.add({ targets: box, alpha: 1, duration: 250 });

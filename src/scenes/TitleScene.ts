@@ -16,7 +16,7 @@ import { loadPortraits } from '../ui/portraits';
 import { loadMedals } from '../ui/medal';
 import { loadMoments } from '../ui/storyScene';
 import { loadMapTiles } from '../ui/mapart';
-import { drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
+import { backdropPlace, drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
 import { phoneScreen, type PhoneScreen } from '../ui/phoneMenu';
 import { loadInterface, makeButton, type Picture } from '../ui/widgets';
 import { fullscreenButton, installButton, installed, pressFullscreen, pressInstall, watchFullscreen } from '../ui/fullscreen';
@@ -83,7 +83,7 @@ export class TitleScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-ESC', () => this.menu !== 'main' && this.showMenu('main'));
     this.showMenu('main');
     // Get crabby turned on here: the crab shows itself and growls a warning
-    const stopCrabby = watchCrabby(() => crabCameo(this));
+    const stopCrabby = watchCrabby(() => crabCameo(this, backdropPlace(phone)));
     const stopUpdates = watchUpdates(() => this.menu === 'main' && this.showMenu('main'));
     const stopFullscreen = watchFullscreen(() => this.menu === 'main' && this.showMenu('main'));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

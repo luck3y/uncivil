@@ -226,7 +226,7 @@ together, from the foot. Hovering over it gives the chances ("Everyone else 55% 
 crabs' strength, counted double, against both armies' (`crabShare` in `src/ui/evalBar.ts`).
 The crab is too rude to be skipped: its lines, and the commanders' remarks about it, play even with
 Skip dialog on, and then the commanders often complain about its manners.
-Pressed on the title screen, the crab rises at the edge of the screen to its boss music and growls a
+Pressed on the title screen, the crab rises beside the cannon, or as often between the two armies in the distance (it is not small, it is just far away), to its boss music and growls a
 warning. Balance tests never get one.
 
 ## Dialog voices
