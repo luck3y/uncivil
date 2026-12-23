@@ -87,6 +87,9 @@ them, run every battle again.
 - **One unit can swing a battle by 50 points.** Adding Forrest's horse artillery to Chickamauga took the
   Union from 64% to 8%. Cutting that unit's `hp` from 80 to 50 brought it back to about 40%, and a
   breaking-point change did the rest. Every new unit needs a full re-check, however small it looks.
+- **A smarter computer moves everything.** When it learned to send its strongest unit to an objective and to relieve
+  worn-down ones there (`changePlaces`), about 20 battles shifted, some by 50 points, always toward the attacker. Taking
+  2 to 10% off the strength of one side put 13 of them right.
 - **Measure what you write down.** Chantilly stood in the README at 52% and really gave the Union 15%, from
   the day it was added. Take the README's numbers from a run of the finished battle.
 - **Check the baseline before blaming a change.** Before tuning, take out the new units and confirm

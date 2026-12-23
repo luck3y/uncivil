@@ -701,12 +701,12 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 `SIMULTANEOUS_FIRE`, terrain stars and move costs). Each scenario also sets its
 `routThreshold`, `turnLimit`, reinforcement timing, and unit strengths.
 
-Computer-vs-computer results (200 games each, with Contested ground on), as the share of games the Union wins: Fort Sumter 45%, Bull Run 52%,
-Wilson's Creek 57%, Fort Henry 64%, Fort Donelson 53%, Pea Ridge 55%, Hampton Roads 63%, Island No. 10 58%, Shiloh 46%, New Orleans 60%, Plum Point Bend 52%, Seven Pines 51%, Memphis 66%, Gaines's Mill 44%, Malvern Hill 53%, Second Bull Run 31%, Chantilly 49%, Antietam 56%,
-Iuka 40%, Corinth 48%, Perryville 45%, Fredericksburg 37%, Stones River 62%, Galveston 39%, Chancellorsville 58%, Champion Hill 64%, Vicksburg 61%, Port Hudson 61%,
-Brandy Station 61%, Gettysburg 68%, Chickamauga 63%, Chattanooga 62%, Olustee 46%, the Wilderness 57%,
-Spotsylvania 34%, Cold Harbor 37%, Atlanta 57%, the Crater 52%, Mobile Bay 66%, Cedar Creek 48%, Franklin 69%, Nashville 59%,
-Bentonville 41%, Five Forks 67% and Sailor's Creek 44%. The side that won the real battle is favoured, but neither side should be sure of winning.
+Computer-vs-computer results (200 games each, with Contested ground on), as the share of games the Union wins: Fort Sumter 45%, Bull Run 58%,
+Wilson's Creek 55%, Fort Henry 64%, Fort Donelson 60%, Pea Ridge 55%, Hampton Roads 63%, Island No. 10 58%, Shiloh 57%, New Orleans 60%, Plum Point Bend 52%, Seven Pines 51%, Memphis 66%, Gaines's Mill 52%, Malvern Hill 53%, Second Bull Run 42%, Chantilly 49%, Antietam 52%,
+Iuka 40%, Corinth 38%, Perryville 48%, Fredericksburg 37%, Stones River 62%, Galveston 39%, Chancellorsville 44%, Champion Hill 64%, Vicksburg 53%, Port Hudson 59%,
+Brandy Station 61%, Gettysburg 57%, Chickamauga 62%, Chattanooga 66%, Olustee 46%, the Wilderness 31%,
+Spotsylvania 51%, Cold Harbor 44%, Atlanta 45%, the Crater 44%, Mobile Bay 66%, Cedar Creek 36%, Franklin 55%, Nashville 60%,
+Bentonville 41%, Five Forks 64% and Sailor's Creek 44%. The side that won the real battle is favoured, but neither side should be sure of winning.
 Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side
 from being routed before its last reinforcements are up.
