@@ -81,6 +81,11 @@ export function removeProfile(id: string) {
   if (current === id) current = null;
   write(profiles().filter((p) => p.id !== id));
   wipe(id);
+  try {
+    localStorage.removeItem(own('uncivil.told', id));
+  } catch {
+    /* ignore */
+  }
 }
 
 /** Whether anything has been done without a profile. */

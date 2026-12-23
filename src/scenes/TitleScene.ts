@@ -27,6 +27,7 @@ import { fullscreenButton, installButton, installed, pressFullscreen, pressInsta
 import { getNewVersion, updateReady, watchUpdates } from '../ui/update';
 import { openBugReport, VERSION_LABEL } from '../ui/bugReport';
 import { openChanges } from '../ui/changes';
+import { tellRuleNews } from '../ui/ruleNews';
 import { onTap } from '../ui/touch';
 import { resumeBattle, startBattle, waitingBattle } from './resume';
 
@@ -89,6 +90,7 @@ export class TitleScene extends Phaser.Scene {
     this.options = addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, sampleVoice, undefined, { button: false });
     // a battle's Save button brings the battle here to be saved
     if (takeRequest()) openSaveMenu(this);
+    else tellRuleNews(() => this.pauseInput(true), () => this.pauseInput(false));
     this.input.keyboard?.on('keydown-ESC', () => this.menu !== 'main' && this.showMenu('main'));
     this.showMenu('main');
     // Get crabby turned on here: the crab shows itself and growls a warning

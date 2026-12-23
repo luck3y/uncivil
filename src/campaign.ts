@@ -2,7 +2,7 @@
 
 import { own } from './profiles';
 import { commanderOf } from './engine/bonus';
-import { dueTurn, fights, ruleList, type AdvancedRule } from './engine/rules';
+import { dueTurn, fights, RULE_NEWS, ruleList, type AdvancedRule } from './engine/rules';
 import type { Career, GameState, Scenario, Side, Unit, UnitSpec, WinReason } from './engine/types';
 import { lineageOf, MAX_STARS, STAR_DAMAGE } from './engine/veterans';
 import { BATTLES } from './scenario/index';
@@ -31,6 +31,10 @@ export interface Campaign {
   annihilation: boolean;
   /** The advanced rules every battle of the campaign uses. */
   advanced: AdvancedRule[];
+  /** Rules the player turned off during the campaign. */
+  turnedOff?: AdvancedRule[];
+  /** The latest of RULE_NEWS that was out when it began, or that the player has answered. */
+  news?: string;
   /** Veteran brigades: stars earned, by lineage (veterans.ts). */
   veterans: Record<string, number>;
   /** What changed for the veterans in the battle fought last. */
@@ -116,7 +120,7 @@ function load(c: (Partial<Campaign> & { won?: Record<string, boolean> }) | null,
   const merit = tallies(c.merit, -MERIT_MAX, MERIT_MAX);
   const before = typeof c.before?.battle === 'string' && results[c.before.battle] ? { battle: c.before.battle, veterans: stars(c.before.veterans), merit: tallies(c.before.merit, -MERIT_MAX, MERIT_MAX) } : undefined;
   const careerNews = Array.isArray(c.careerNews) ? c.careerNews.filter((v) => typeof v?.id === 'string' && typeof v.name === 'string' && isSide(v.side)) : [];
-  return { plan, side: c.side, results, annihilation: c.annihilation === true, advanced: ruleList(c.advanced), veterans, veteranNews, order, merit, careerNews, before };
+  return { plan, side: c.side, results, annihilation: c.annihilation === true, advanced: ruleList(c.advanced), turnedOff: ruleList(c.turnedOff), news: typeof c.news === 'string' ? c.news : undefined, veterans, veteranNews, order, merit, careerNews, before };
 }
 
 function save() {
@@ -182,7 +186,7 @@ export function reloadCampaign() {
 
 export function startCampaign(plan: string, side: Side | null, annihilation: boolean, advanced: AdvancedRule[] = []) {
   current = plan;
-  all[plan] = { plan, side, results: {}, annihilation, advanced, veterans: {}, veteranNews: [], order: [], merit: {}, careerNews: [] };
+  all[plan] = { plan, side, results: {}, annihilation, advanced, news: RULE_NEWS.at(-1)?.id, veterans: {}, veteranNews: [], order: [], merit: {}, careerNews: [] };
   save();
 }
 
@@ -191,7 +195,49 @@ export function setCampaignRule(rule: AdvancedRule, on: boolean) {
   const c = getCampaign();
   if (!c) return;
   c.advanced = ruleList(on ? [...c.advanced, rule] : c.advanced.filter((r) => r !== rule));
+  c.turnedOff = ruleList(on ? c.turnedOff?.filter((r) => r !== rule) : [...(c.turnedOff ?? []), rule]);
   save();
+}
+
+const TOLD_KEY = 'uncivil.told';
+
+/** Which of RULE_NEWS whoever is playing has been told about. */
+function told(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(own(TOLD_KEY)) ?? '[]') as unknown;
+    return Array.isArray(v) ? v.filter((id) => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+/** The rules made standard since a campaign began that it goes without, though nobody turned them off. */
+function missing(c: Campaign, seen: string[]): AdvancedRule[] {
+  const from = RULE_NEWS.findIndex((n) => n.id === c.news) + 1;
+  const rules = RULE_NEWS.slice(from).filter((n) => !seen.includes(n.id)).flatMap((n) => n.rules);
+  return rules.filter((r) => !c.advanced.includes(r) && !c.turnedOff?.includes(r));
+}
+
+const underWay = () => campaigns().filter((c) => nextBattle(c));
+
+/** Rules to suggest for campaigns under way, and the names of those campaigns. Null when there is nothing to tell, or it has been told. */
+export function ruleNews(): { rules: AdvancedRule[]; names: string[] } | null {
+  const seen = told();
+  const behind = underWay().filter((c) => missing(c, seen).length);
+  return behind.length ? { rules: ruleList(behind.flatMap((c) => missing(c, seen))), names: behind.map((c) => planOf(c.plan).name) } : null;
+}
+
+/** The player's answer to that: turn the rules on in those campaigns, or not. It is not asked again. */
+export function answerRuleNews(on: boolean) {
+  const seen = told();
+  for (const c of underWay()) if (on) c.advanced = ruleList([...c.advanced, ...missing(c, seen)]);
+  for (const c of campaigns()) c.news = RULE_NEWS.at(-1)?.id;
+  save();
+  try {
+    localStorage.setItem(own(TOLD_KEY), JSON.stringify(RULE_NEWS.map((n) => n.id)));
+  } catch {
+    /* ignore */
+  }
 }
 
 /** Forget the campaign being played. */

@@ -201,7 +201,6 @@ export const ADVANCED_RULES = [
   {
     id: 'contested',
     name: 'Contested ground',
-    // on by default, and no longer counted as an advanced rule: see STANDARD_RULES
     help: "An objective part way through being taken doesn't go straight back to being held when the attackers leave it. Its owner has to win it back: at the end of the owner's turn, a unit standing on it wins back its strength in points, and an empty one gets back 2. The attackers can pick up where they left off.",
   },
   {
@@ -256,7 +255,16 @@ export function ruleList(v: unknown): AdvancedRule[] {
 }
 
 /** Rules that battles are meant to be fought by, and are balanced with, though they can be turned off. */
-export const STANDARD_RULES: readonly AdvancedRule[] = ['contested'];
+export const STANDARD_RULES: readonly AdvancedRule[] = ['contested', 'reprisal'];
+
+/**
+ * Rules that became standard after the game was out, the latest last. Campaigns begun before that are offered them once
+ * (ruleNews in src/campaign.ts). When a rule becomes standard, add a line with a new id.
+ */
+export const RULE_NEWS: readonly { id: string; rules: readonly AdvancedRule[] }[] = [{ id: '2026-12-23', rules: ['contested', 'reprisal'] }];
+
+/** Rules that may be changed between the battles of a campaign. */
+export const OPEN_RULES: readonly AdvancedRule[] = ['contested', 'reprisal'];
 
 /** Whether this battle uses one of the rules in the list. In the tutorial, only the standard ones. */
 export const hasRule = (state: GameState, rule: AdvancedRule): boolean => (!state.scenario.tutorial || STANDARD_RULES.includes(rule)) && !!state.scenario.advanced?.includes(rule);

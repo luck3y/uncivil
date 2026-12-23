@@ -4,7 +4,7 @@ import { sfx } from '../audio/sfx';
 import { getAdvanced, watchRules } from '../ui/settings';
 import { battlesOf, calendarNote, campaignEdge, campaignRule, careersIn, endCampaign, getCampaign, lastFought, lockedBy, nextPlan, planSide, readiness, LOSS_POINTS, nextBattle, openBattles, pointsFor, setCampaignRule, theaterOf, standing, veteransIn, victories, WIN_POINTS, type Campaign } from '../campaign';
 import { lineageName } from '../engine/veterans';
-import { changesGame } from '../engine/rules';
+import { changesGame, OPEN_RULES } from '../engine/rules';
 import type { Scenario, Side, WinReason } from '../engine/types';
 import { planOf } from '../scenario/campaigns';
 import { CAMPAIGN_STORY } from '../scenario/index';
@@ -120,7 +120,7 @@ export class CampaignScene extends Phaser.Scene {
     if (!phone) drawHeading(this, 'Campaign');
     music.play('campaign');
     // a campaign under way keeps the rules it began with
-    const fixed = { rules: () => c.advanced, annihilation: () => c.annihilation, why: 'Locked: a campaign keeps its other rules.\nOne reprisal counts from the next battle.', open: { rules: ['reprisal' as const], set: setCampaignRule } };
+    const fixed = { rules: () => c.advanced, annihilation: () => c.annihilation, why: 'Locked: a campaign keeps its other rules.\nChanges count from the next battle.', open: { rules: [...OPEN_RULES], set: setCampaignRule } };
     const options = addAudioControls(this, GAME_W - 134, 14, 206, GAME_H - 52, () => sfx.speak('Forward, march!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { fixed, button: !phone });
     this.optionsOpen = options;
     this.openOptions = () => options.toggle(0, 0);

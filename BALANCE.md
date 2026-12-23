@@ -10,9 +10,11 @@ computer-vs-computer play that means the historical winner takes roughly 55–70
 range is about 30–70% for the Union. A battle the Union lost badly in history, like Fredericksburg
 or Cold Harbor, sits near the bottom of that range, and one it won outright sits near the top.
 
-Balance for the **Normal** difficulty, with **Contested ground** on (it is the standard rule, in
-`STANDARD_RULES`) and without the other advanced rules. Easy and Hard shift things on
-purpose. Zones of control, Flanking and One reprisal a turn each tip some battles, and so does every
+Balance for the **Normal** difficulty, with the standard rules (`STANDARD_RULES`): **Contested ground**
+and **One reprisal a turn**. The simulator plays with these unless told otherwise.
+The armies in the battle files are made for Contested ground alone (`--advanced=contested`), and the
+handicaps below fit them to One reprisal and the other rules. Easy and Hard shift things on purpose.
+Zones of control, Flanking and One reprisal a turn each tip some battles, and so does every
 mix of them, so each battle has a handicap for each mix that needs one (`src/scenario/ruleBalance.ts`,
 on top of `reprisal.ts` for the mixes with One reprisal). The simulator applies them as the game does.
 After changing a battle, measure it with those rules too: `--advanced=contested,zoc`, then

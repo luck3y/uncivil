@@ -371,7 +371,9 @@ export class BattleScene extends Phaser.Scene {
     }
     const campaign = this.campaign ? getCampaign() : null;
     // the campaign rules only count in a campaign
-    const rules = campaign ? this.advanced : this.advanced.filter((r) => !CAMPAIGN_RULES.includes(r));
+    const replay = this.playMode === 'watch' && getHistorical() && !!scenario.history;
+    // and a replay goes without those that would keep units from going where they really went, or change what it cost them
+    const rules = this.advanced.filter((r) => (campaign || !CAMPAIGN_RULES.includes(r)) && !(replay && (r === 'zoc' || r === 'reprisal')));
     if (rules.length && !scenario.tutorial) scenario = { ...scenario, advanced: rules };
     if (!scenario.tutorial && !this.annihilation) scenario = ruledVersion(scenario);
     if (campaign && !scenario.tutorial) scenario = wornScenario(campaign, scenario);
