@@ -209,6 +209,8 @@ export interface HistoricalStep {
   sinks?: string;
   /** The engineers fire the mine (Scenario.mine) here. */
   blows?: boolean;
+  /** The engineers burn the bridge beside them here, once nobody is on it. */
+  burns?: boolean;
 }
 
 export interface ScenarioHistory {

@@ -33,6 +33,10 @@ function historicalStep(state: GameState, unit: Unit): HistoricalStep | null {
 export function nextHistoricalAction(state: GameState): UnitAction | null {
   const sapper = activeUnits(state).find((u) => historicalStep(state, u)?.blows && workTiles(state, u, u, 'mine').length);
   if (sapper) return { unitId: sapper.id, to: { x: sapper.x, y: sapper.y }, then: 'work', work: 'mine', at: { x: sapper.x, y: sapper.y } };
+  for (const u of activeUnits(state)) {
+    const [bridge] = historicalStep(state, u)?.burns ? workTiles(state, u, u, 'burn') : [];
+    if (bridge) return { unitId: u.id, to: { x: u.x, y: u.y }, then: 'work', work: 'burn', at: bridge };
+  }
   const takes = (u: Unit) => historicalStep(state, u)?.takes === true;
   let best: { unit: Unit; to: Point; left: number } | null = null;
   // ambulances last, so that those they tend have already done what they did

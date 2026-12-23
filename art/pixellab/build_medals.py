@@ -452,6 +452,23 @@ EXTRA = [
         '..cc.cccc.ccc.cccc.cc',
         'ccccccccccccccccccccc',
     ]),
+    # Monocacy: the covered bridge, not burned yet, on evening red
+    (('#8c4a3a', '#c9a06a', '#3f6f8c'), [
+        '.....................',
+        '...###############...',
+        '..#################..',
+        '..#ooooooooooooooo#..',
+        '..#oo###ooooo###oo#..',
+        '..#o#...#ooo#...#o#..',
+        '..#o#...#ooo#...#o#..',
+        '..#o#...#ooo#...#o#..',
+        '.####...#####...####.',
+        '.####...........####.',
+        'c####c.cc.ccc.c.####c',
+        'ccc.ccccc.cccc.cccccc',
+        'cc.cccc.ccccc.ccc.ccc',
+        'ccccccccccccccccccccc',
+    ]),
 ]
 
 

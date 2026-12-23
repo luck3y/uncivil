@@ -57,6 +57,8 @@ as having no known copyright restrictions. They are cropped, reduced and turned 
 | `kennesaw-confederate.jpg` | Battles and Leaders of the Civil War, 1888 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:ConfederateTroupsDraggingGunsUpKennesawMountain.png>) |
 | `fort-sanders-union.jpg` | Theodore R. Davis, Harper's Weekly, January 9, 1864 | Public domain | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Rebel_Assault_on_Ft._Sanders,_the_Fight_over_the_Ditch_-_Harper%27s_weekly_1846.jpg) |
 | `fort-sanders-confederate.jpg` | Kurz & Allison, Chicago, 1891 (Library of Congress) | Public domain | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Assault_on_Fort_Sanders_LCCN91721203.jpg) |
+| `monocacy-union.jpg` | Unknown, about 1865 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Lew_Wallace_(ca._1865).jpg>) |
+| `monocacy-confederate.jpg` | Alfred R. Waud, July 1864 (Library of Congress) | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Destruction_of_the_RR_bridge,_Monocacy,_1864.png>) |
 | `new-market-union.jpg` | H. Spies, New York, 1862 (Library of Congress) | Public domain | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Major_Gen._Franz_Sigel_LCCN2006677659.jpg) |
 | `new-market-confederate.jpg` | Benjamin West Clinedinst, 1914 | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:The_Charge_of_the_New_Market_Cadets,_by_Benjamin_W._Clinedinst,_1914.jpg>) |
 | `fort-wagner-union.jpg` | Kurz & Allison, Chicago, 1890 (Library of Congress) | Public domain | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Storming_Fort_Wagner_LCCN2012647346.jpg) |

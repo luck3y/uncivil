@@ -31,6 +31,7 @@ import { ISLAND_10 } from './island10';
 import { KENNESAW } from './kennesaw';
 import { MEMPHIS } from './memphis';
 import { NEW_MARKET } from './newmarket';
+import { MONOCACY } from './monocacy';
 import { NEW_ORLEANS } from './neworleans';
 import { PLUM_POINT } from './plumpoint';
 import { PORT_HUDSON } from './porthudson';
@@ -58,7 +59,7 @@ import { isRandomBattle, randomBattleById } from './random';
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, COLD_HARBOR, KENNESAW, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, COLD_HARBOR, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, CEDAR_CREEK, FRANKLIN, NASHVILLE, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -312,6 +313,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "While Grant fights Lee in Virginia, Sherman goes for Atlanta. Since the first week of May he has walked around Joe Johnston again and again, and has come seventy miles. Now it has rained for most of June, the wagons are stuck, and there is a mountain on top of the railroad with Johnston on top of the mountain. Everybody is waiting for Sherman to go around it.",
     confederate:
       "Joe Johnston has gone back seventy miles since May, one trench at a time, and has hardly lost a man he did not have to. General Polk, the bishop, was killed by a shell two weeks ago. Now the army is on Kennesaw Mountain, from which you can see the enemy's whole camp, and on a clear day the steeples of Atlanta behind you. The men would like to be attacked, for once.",
+  },
+  [MONOCACY.id]: {
+    union:
+      "Grant has taken nearly every soldier out of the forts of Washington and sent them to Petersburg. Now Jubal Early has come down the Shenandoah Valley and over the Potomac, and there is nobody at home. The president of a railroad was the first to notice. The second was Lew Wallace, who has had an office in Baltimore since Shiloh, where he took the wrong road and has been blamed for it ever since. This time he knows exactly which road to be on.",
+    confederate:
+      "Lee cannot get rid of Grant at Petersburg, so he has sent Jubal Early to frighten Lincoln instead. Early has chased one Union army into the mountains, has come down the whole Shenandoah Valley, and is in Maryland with the best of Stonewall Jackson's old men. Many of them have no shoes, and all of them are hot. But Washington is two days away, and its forts are nearly empty.",
   },
   [ATLANTA.id]: {
     union:

@@ -180,6 +180,12 @@ const LOOKS: Record<string, Look> = {
   warley: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'droop', hat: 'kepi', brow: 'stern' },
   huger: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'sideburns', moustache: 'thick', brow: 'calm' },
   kennon: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'curled', brow: 'stern' },
+  // Monocacy
+  etyler: { face: 'oval', hair: DARK, style: 'receding', beard: 'full', moustache: 'thick', brow: 'calm' },
+  sewardjr: { face: 'oval', hair: BROWN, style: 'wavy', moustache: 'droop', brow: 'calm' },
+  gedavis: { face: 'oval', hair: DARK, style: 'short', moustache: 'thick', brow: 'stern' },
+  mccausland: { face: 'gaunt', hair: DARK, style: 'short', moustache: 'droop', brow: 'stern' },
+  clevans: { face: 'gaunt', hair: DARK, style: 'wavy', beard: 'goatee', moustache: 'thick', brow: 'calm' },
   // New Market
   stahel: { face: 'oval', hair: DARK, style: 'short', beard: 'goatee', moustache: 'thick', brow: 'stern' },
   thoburn: { face: 'oval', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'calm' },
@@ -725,6 +731,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'new-market-1864': ['charge', 'gun', 'infantry'],
   'cold-harbor-1864': ['cavalry', 'charge', 'gun'],
   'kennesaw-1864': ['gun', 'charge', 'officer'],
+  'monocacy-1864': ['train', 'charge', 'officer'],
   'atlanta-1864': ['train', 'infantry', 'gun'],
   'crater-1864': ['fort', 'charge', 'flag'],
   'mobile-bay-1864': ['ironclad', 'fort', 'gun'],

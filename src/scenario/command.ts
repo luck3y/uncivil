@@ -1018,6 +1018,25 @@ export const COMMANDS: Record<string, Command[]> = {
       ]),
     ], { at: { x: 16, y: 6 } }),
   ],
+  'monocacy-1864': [
+    army('Middle Department', 'Lew Wallace', '', [
+      make(2)('Third Division, VI Corps', 'James B. Ricketts', '', [
+        make(1)('1st Brigade', 'William S. Truex', 'u_10vt u_14nj u_87pa u_151ny u_davis u_67pa'),
+        make(1)('2nd Brigade', 'Matthew R. McClennan', 'u_9nyha u_110oh u_138pa u_bridge'),
+      ]),
+      make(1)('1st Brigade, VIII Corps', 'Erastus B. Tyler', 'u_149oh u_11md u_3md'),
+      make(1)('Artillery', 'Frederick W. Alexander', 'u_alexander u_howitzer'),
+      make(1)('Cavalry', 'David R. Clendenin', 'u_8il'),
+    ], { at: { x: 13, y: 8 } }),
+    army('Army of the Valley', 'Early', '', [
+      div("Gordon's Division", 'Gordon', 'c_evans c_york c_terry'),
+      div("Ramseur's Division", 'Ramseur', 'c_rjohnston c_lilley c_lewis'),
+      div("Rodes's Division", 'Rodes', 'c_cook c_cox'),
+      div("Breckinridge's Division", 'John Echols', 'c_wharton'),
+      make(1)("McCausland's Cavalry", 'John McCausland', 'c_14cav c_17cav'),
+      make(1)('Artillery', 'Armistead L. Long', 'c_nelson c_mclaughlin'),
+    ], { at: { x: 5, y: 2 } }),
+  ],
   'atlanta-1864': [
     army('Army of the Tennessee', 'McPherson', '', [
       corps('XV Corps', 'Logan', 'u_degress', [

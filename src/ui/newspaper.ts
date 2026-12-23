@@ -94,6 +94,8 @@ const FILES: Record<string, string> = {
   'kennesaw-confederate': new URL('../assets/papers/kennesaw-confederate.jpg', import.meta.url).href,
   'fort-sanders-union': new URL('../assets/papers/fort-sanders-union.jpg', import.meta.url).href,
   'fort-sanders-confederate': new URL('../assets/papers/fort-sanders-confederate.jpg', import.meta.url).href,
+  'monocacy-union': new URL('../assets/papers/monocacy-union.jpg', import.meta.url).href,
+  'monocacy-confederate': new URL('../assets/papers/monocacy-confederate.jpg', import.meta.url).href,
   'new-market-union': new URL('../assets/papers/new-market-union.jpg', import.meta.url).href,
   'new-market-confederate': new URL('../assets/papers/new-market-confederate.jpg', import.meta.url).href,
   'fort-wagner-union': new URL('../assets/papers/fort-wagner-union.jpg', import.meta.url).href,

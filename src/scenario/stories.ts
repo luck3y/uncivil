@@ -127,6 +127,21 @@ export const STORIES: Record<string, Story> = {
   ord: {
     note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
   },
+  etyler: {
+    note: "He sold furs in western Virginia before the war. Stonewall Jackson beat him at Port Republic, and he was wounded in front of the stone wall at Fredericksburg. At the Monocacy he held the stone bridge with men who had joined up for a hundred days. He married in Baltimore, stayed, and became its postmaster.",
+  },
+  sewardjr: {
+    note: "He was the youngest son of the Secretary of State, and a banker. At the Monocacy his horse was shot and fell on him, and broke his leg. The next April a man with a knife nearly killed his father in bed, on the night that Lincoln was shot. He went home to the bank, and lived to be 80.",
+  },
+  gedavis: {
+    note: "He was a clerk in a shop, and a lieutenant of 24. With a handful of men he kept a division away from two bridges for most of a day, and brought the rest home over the ties of the railroad bridge. Later his winter cabin fell in on him and ended his war. He got the Medal of Honor 28 years after the battle.",
+  },
+  mccausland: {
+    note: "He taught mathematics beside Stonewall Jackson at the Virginia Military Institute. Three weeks after the Monocacy he burned the town of Chambersburg, on Early's orders, when it did not pay. He would not surrender at Fort Donelson or at Appomattox, went to Mexico, and came home to farm in West Virginia for sixty years. He was one of the last Confederate generals alive.",
+  },
+  clevans: {
+    note: "He was a judge at 21 and a state senator at 25. He was wounded five times in the war, once at the Monocacy, and decided to become a minister if he lived. He did both, and his church in Atlanta had a thousand members. He also edited a history of the Confederate army in twelve volumes.",
+  },
   stahel: {
     note: "He was a Hungarian officer who fought the Austrian emperor in 1848, lost, and came to New York to work for a German newspaper. Three weeks after New Market he got the Medal of Honor at Piedmont, for leading a charge with a bullet in his shoulder. Later he was American consul in Japan.",
   },

@@ -1189,6 +1189,33 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'kennesaw-confederate', caption: 'Confederates dragging guns up Kennesaw Mountain. From Battles and Leaders, 1888.' },
     },
   },
+  'monocacy-1864': {
+    place: 'Frederick, Maryland',
+    wikipedia: wiki('Battle_of_Monocacy'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'EARLY IS LATE!',
+        deck: 'General Wallace closes the Washington road for a day, and the day is enough.',
+        text: "General Early meant to be well on his way to Washington tonight. He is still at Frederick, on the wrong side of a small river, looking at General Wallace.\n\nNobody in the capital knew that General Wallace was there, and it is not certain that he was allowed to be. The Sixth Corps is coming up the Potomac by steamer. The clerks of the Treasury, who had been given rifles, have been asked to give them back.",
+      },
+      confederate: {
+        headline: 'THE ROAD TO WASHINGTON IS OPEN!',
+        deck: 'Early drives the enemy from the Monocacy.',
+        text: "General Gordon's men went over one fence after another today, under a fire that the oldest of them will remember, and drove the enemy off the Washington road. General Wallace is on his way to Baltimore.\n\nThe town of Frederick has paid two hundred thousand dollars so as not to be burned, and has asked for a receipt. The army will march for the capital in the morning. It had hoped to march there this morning.",
+      },
+    },
+    history: {
+      headline: 'THE DEFEAT THAT SAVED WASHINGTON',
+      deck: 'Lew Wallace loses a battle, and Jubal Early loses a day.',
+      text: "On July 9, 1864, Lew Wallace stood in Jubal Early's way on the Monocacy with about 6,800 men against 14,000 or more. The Vermonters, New Yorkers and Jerseymen of James Ricketts's division threw back the cavalry from behind a farm fence. Then John Gordon's infantry came over the ford and broke them.\n\nWhen Early reached the forts of Washington two days later, the Sixth Corps was just arriving. Frederick had borrowed the ransom from its banks, and finished paying them back in 1951.",
+      losses: 'Killed, wounded and missing: Union 1,294, Confederate about 700 to 1,000.',
+    },
+    pictures: {
+      union: { file: 'monocacy-union', caption: 'General Lew Wallace, about 1865. He wrote Ben-Hur later.' },
+      confederate: { file: 'monocacy-confederate', caption: 'The railroad bridge over the Monocacy, wrecked in the raid. Sketch by Alfred Waud, July 1864.' },
+    },
+  },
   'atlanta-1864': {
     place: 'Atlanta, Georgia',
     wikipedia: wiki('Battle_of_Atlanta'),
