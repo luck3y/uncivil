@@ -147,8 +147,9 @@ It fails on a transparent background at this size, so they came on white, with t
 `portraits-24-sheet.png` has the people of Fort Sumter and Bentonville, from [portraits-24-prompts.md](portraits-24-prompts.md), made the same way at 192x192, three to a row:
 Foster, Hall, Fox; Carlin, James Morgan, Ripley; Pryor, Wigfall, Taliaferro. The game's copy has four to a row,
 and after Taliaferro the people of Fort Henry from `portraits-24b-sheet.png`: William D. Porter, Phelps, Heiman.
-`portraits-25-sheet.png` has the people of Plum Point Bend, from [portraits-25-prompts.md](portraits-25-prompts.md): Stembel, Kilty. The game's copy has room for 14 more:
-make them a few at a time as `portraits-25b-sheet.png` and so on, and have `build_portraits.py` paste them in after Kilty.
+`portraits-25-sheet.png` has the people of Plum Point Bend, from [portraits-25-prompts.md](portraits-25-prompts.md): Stembel, Kilty;
+and from `portraits-25b-sheet.png` those of Vicksburg: Steele, Joseph Griffith, John H. Forney, Martin L. Smith, Waul. The game's copy has room for 9 more:
+make them two at a time (PixelLab mixes up three in a row), as `portraits-25c-sheet.png` and so on, and have `build_portraits.py` paste them in after Waul.
 
 `sea-sheet.png` has the sea, its beaches, and wharves, mines and the like, from [sea-prompts.md](sea-prompts.md).
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the

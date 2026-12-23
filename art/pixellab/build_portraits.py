@@ -309,10 +309,19 @@ for col, spots in ((1, ((7, 21), (7, 22), (7, 23), (7, 24), (48, 33), (48, 34), 
     for x, y in spots:
         twentyfourth.putpixel((col * CELL + x, 2 * CELL + y), (0, 0, 0, 0))
 save(twentyfourth, 24)
-# only two so far: the other places are empty until there are more battles
+# made a few at a time: the other places are empty until there are more battles
 twentyfifth = Image.new('RGBA', (4 * CELL, 4 * CELL))
 twentyfifth.paste(lift(25, ((0, 64),), (0, 65), 128), (0, 0))
 # white specks beside Kilty's hair
 for spot in ((CELL + 12, 14), (CELL + 13, 14), (CELL + 12, 15), (CELL + 12, 16), (CELL + 38, 3)):
     twentyfifth.putpixel(spot, (0, 0, 0, 0))
+# five of Vicksburg, after Kilty
+vicksburg = lift('25b', ((0, 64),), (0, 64, 128, 192, 256), 320)
+for i in range(5):
+    man = vicksburg.crop((i % 4 * CELL, i // 4 * CELL, (i % 4 + 1) * CELL, (i // 4 + 1) * CELL))
+    twentyfifth.paste(man, ((i + 2) % 4 * CELL, (i + 2) // 4 * CELL))
+# pale specks along the edges of Griffith, Forney and Martin Smith
+for i, spots in ((3, ((13, 41),)), (4, ((30, 2), (48, 24), (5, 51))), (5, ((10, 35), (12, 13), (49, 32), (49, 33), (49, 34), (8, 51)))):
+    for x, y in spots:
+        twentyfifth.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
 save(twentyfifth, 25)

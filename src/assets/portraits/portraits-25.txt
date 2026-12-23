@@ -1,9 +1,14 @@
-Portraits 25: Plum Point Bend
-=============================
+Portraits 25: Plum Point Bend and Vicksburg
+===========================================
 
 Made with PixelLab by Claude for Ken, from the prompt in portraits-25-prompts.md. The looks come from photographs.
-The game's copy, on a transparent background, with room for 14 more.
+The game's copy, on a transparent background, with room for 9 more.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
 
   1,1  Roger N. Stembel, Union navy (id: stembel)
   2,1  Augustus Kilty, Union navy (id: kilty)
+  3,1  Frederick Steele, Union (id: steele)
+  4,1  Joseph E. Griffith, Union (id: jegriffith)
+  1,2  John H. Forney, Confederate (id: jhforney)
+  2,2  Martin L. Smith, Confederate (id: martinsmith)
+  3,2  Thomas N. Waul, Confederate (id: waul)
