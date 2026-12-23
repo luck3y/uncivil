@@ -62,6 +62,44 @@ async function enter(): Promise<void> {
   // phones: hold the game sideways. Computers and iPads refuse, which is fine.
   const turn = screen.orientation as ScreenOrientation & { lock?: (to: string) => Promise<void> };
   await turn?.lock?.('landscape').catch(() => {});
+  if (!installed) return;
+  // Esc means "back" in the game, and would leave the full screen as well. Held down, it still does.
+  const keys = (navigator as Navigator & { keyboard?: { lock?: (keys: string[]) => Promise<void> } }).keyboard;
+  await keys?.lock?.(['Escape']).catch(() => {});
+}
+
+/** Remembers that the player of an installed game would rather have a window. */
+const WINDOW_KEY = 'uncivil.window';
+
+/**
+ * Computers open an installed game in a window, whatever the manifest asks for, and let a page fill the screen only
+ * after a click or a key. So it does that at the first one, unless the player left the full screen last time.
+ */
+export function fillScreenWhenInstalled(): void {
+  if (!installed || apple || android || !allowed() || matchMedia('(display-mode: fullscreen)').matches) return;
+  let windowed = false;
+  try {
+    windowed = localStorage.getItem(WINDOW_KEY) === '1';
+  } catch {
+    // no storage: fill the screen every time
+  }
+  watchScreen(() => {
+    try {
+      if (isFullscreen()) localStorage.removeItem(WINDOW_KEY);
+      else localStorage.setItem(WINDOW_KEY, '1');
+    } catch {
+      // not remembered, then
+    }
+  });
+  if (windowed) return;
+  const first = (e: Event) => {
+    if (e instanceof KeyboardEvent && e.key === 'Escape') return; // doesn't count as asking for anything
+    window.removeEventListener('pointerup', first, true);
+    window.removeEventListener('keydown', first, true);
+    if (!isFullscreen()) void enter().catch(() => {});
+  };
+  window.addEventListener('pointerup', first, true);
+  window.addEventListener('keydown', first, true);
 }
 
 /** Install was pressed: the browser asks, or the steps are shown. See pressFullscreen. */
@@ -95,14 +133,20 @@ export function pressFullscreen(onOpen: () => void, onClose: () => void): void {
   window.addEventListener('pointerup', () => void go().catch(explain), { once: true });
 }
 
-/** `f` is called when the page goes full screen or comes back, or when the game can be, or has been, installed. Returns a function that stops it. */
-export function watchFullscreen(f: () => void): () => void {
+/** `f` is called when the page goes full screen or comes back. Returns a function that stops it. */
+function watchScreen(f: () => void): () => void {
   const names = ['fullscreenchange', 'webkitfullscreenchange'];
-  const installs = ['beforeinstallprompt', 'appinstalled'];
   names.forEach((n) => document.addEventListener(n, f));
+  return () => names.forEach((n) => document.removeEventListener(n, f));
+}
+
+/** The same, and also when the game can be, or has been, installed. */
+export function watchFullscreen(f: () => void): () => void {
+  const installs = ['beforeinstallprompt', 'appinstalled'];
   installs.forEach((n) => window.addEventListener(n, f));
+  const stop = watchScreen(f);
   return () => {
-    names.forEach((n) => document.removeEventListener(n, f));
+    stop();
     installs.forEach((n) => window.removeEventListener(n, f));
   };
 }

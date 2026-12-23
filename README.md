@@ -46,7 +46,8 @@ The main menu is a column of buttons: **Play game**, **Units**, **Achievements**
 **Select battle**; **Back** or Esc returns. Hover over a button's (i) to see what it does.
 
 **Full screen** does what the device allows (`src/ui/fullscreen.ts`). On computers, Android and iPads it hides the browser, and on
-Android it also turns the game sideways. It is not shown on iPhones, which don't allow it, or in a game that already fills the screen that way.
+Android it also turns the game sideways. It is not shown on iPhones, which don't allow it, or in a game that already fills the screen that way. An installed game on a
+computer goes full screen at the first click or key press, unless you left the full screen the last time; there, hold Esc or press **Leave full screen** to get a window.
 
 **Install** puts the game on the device like an app, and it then also plays without a network. Where the browser lets a page ask (Chrome, Edge,
 Brave), it asks. Elsewhere it shows the steps: on an iPhone or iPad, Safari's **Share** and then **Add to Home Screen**. The button is not shown in
