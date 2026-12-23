@@ -25,12 +25,18 @@ export function drawTerrain(scene: Phaser.Scene, state: GameState): Phaser.GameO
   return scene.add.container(0, 0, [addMap(scene, state), g]);
 }
 
+/** The box around an objective, in the color of the side that holds it: both flags are red, white and blue. */
+export function drawObjectiveBox(g: Phaser.GameObjects.Graphics, x: number, y: number, owner: Side) {
+  g.lineStyle(6, 0xfff8e0, 1).strokeRect(tileX(x) + 3, tileY(y) + 3, TILE - 6, TILE - 6);
+  g.lineStyle(4, SIDE_COLORS[owner].main, 1).strokeRect(tileX(x) + 3, tileY(y) + 3, TILE - 6, TILE - 6);
+}
+
 /**
- * An objective: a gold box around its tile, and beside it a flagpole with its owner's flag. The flag slides down the
+ * An objective: a box around its tile in its owner's color, and beside it a flagpole with its owner's flag. The flag slides down the
  * pole as the enemy takes the place (`height` 1 at the top, 0 at the foot). `right` is the side of the tile it stands on.
  */
 export function drawObjectiveFlag(g: Phaser.GameObjects.Graphics, x: number, y: number, owner: Side, height: number, right: boolean) {
-  g.lineStyle(3, 0xd4a017, 1).strokeRect(tileX(x) + 2, tileY(y) + 2, TILE - 4, TILE - 4);
+  drawObjectiveBox(g, x, y, owner);
   const way = right ? 1 : -1;
   const px = right ? tileX(x) + TILE + 5 : tileX(x) - 5;
   const foot = tileY(y) + TILE - 2;

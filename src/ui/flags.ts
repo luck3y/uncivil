@@ -2,7 +2,7 @@
 
 import * as Phaser from 'phaser';
 import type { Side } from '../engine/types';
-import { drawObjectiveFlag, tileX, tileY } from './draw';
+import { drawObjectiveBox, drawObjectiveFlag, tileX, tileY } from './draw';
 import { TILE } from './theme';
 
 const SHEET = 'flags';
@@ -45,7 +45,7 @@ export interface ShownFlag {
   right: boolean;
 }
 
-/** A layer with the objectives' gold boxes and flags. Call the returned function to show them as they are now. */
+/** A layer with the objectives' boxes and flags. Call the returned function to show them as they are now. */
 export function makeFlags(scene: Phaser.Scene): (flags: ShownFlag[]) => void {
   const g = scene.add.graphics();
   if (!enlarged(scene)) {
@@ -69,7 +69,7 @@ export function makeFlags(scene: Phaser.Scene): (flags: ShownFlag[]) => void {
   return (flags) => {
     g.clear();
     flags.forEach((f, i) => {
-      g.lineStyle(3, 0xd4a017, 1).strokeRect(tileX(f.x) + 2, tileY(f.y) + 2, TILE - 4, TILE - 4);
+      drawObjectiveBox(g, f.x, f.y, f.owner);
       const v = (views[i] ??= {
         pole: scene.add.image(0, 0, BIG, 'pole').setOrigin(0.5, 1).setScale(SCALE),
         cloth: scene.add.image(0, 0, BIG, `${f.owner}0`).setScale(SCALE),
