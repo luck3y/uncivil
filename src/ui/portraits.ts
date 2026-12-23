@@ -614,6 +614,14 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'whcarney', 'lhdouglass', 'gaillard', 'jhagood',
     ],
   },
+  // with room for 12 more
+  {
+    key: 'portraits-27',
+    url: new URL('../assets/portraits/portraits-27.png', import.meta.url).href,
+    who: [
+      'snbenjamin', 'fwjudge', 'bghumphreys', 'gbryan',
+    ],
+  },
   // these two are only in the gallery so far
   {
     key: 'portraits-politicians',

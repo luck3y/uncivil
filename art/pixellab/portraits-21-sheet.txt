@@ -13,7 +13,7 @@ Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transpare
   3,2  Edward N. Hallowell (id: hallowell)
   4,2  Stephen A. Swails (id: swails)
   1,3  Hazard Stevens (id: hstevens)
-  2,3  Orlando M. Poe (id: poe)
+  2,3  Orlando M. Poe (id: poe). The game uses the one on portraits-27-sheet.png, which is from his photograph
   3,3  John W. Whitfield, Confederate (id: whitfield)
   4,3  Joseph Finegan, Confederate (id: finegan)
   1,4  Alfred H. Colquitt, Confederate (id: colquitt)

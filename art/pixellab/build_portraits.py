@@ -248,6 +248,14 @@ twentyfirst = load(21)
 # white specks beside Fribley's moustache and in the corner of his cell
 for spot in ((239, 46), (255, 63)):
     twentyfirst.putpixel(spot, (0, 0, 0, 0))
+# Poe was a guess until Fort Sanders: this one is from his photograph
+sanders = lift(27, ((0, 64),), tuple(range(0, 320, 64)), 320)
+# pale specks along the edges
+for i, spots in ((0, ((8, 33), (3, 49))), (1, ((48, 17),)), (2, ((16, 3), (4, 21), (6, 31), (7, 36), (5, 51))), (3, ((47, 9), (4, 26), (3, 35), (4, 37), (3, 38))),
+                 (4, ((47, 4), (13, 8), (50, 8), (52, 20), (5, 25), (7, 51)))):
+    for x, y in spots:
+        sanders.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
+twentyfirst.paste(sanders.crop((0, CELL, CELL, 2 * CELL)), (CELL, 2 * CELL))
 save(twentyfirst, 21)
 twentysecond = lift(22, ((0, 64), (65, 127), (128, 190), (192, 256)), (0, 61, 126, 190))
 # Tom Custer came without his small light moustache
@@ -358,3 +366,7 @@ for i, color, spots in ((8, (47, 25, 18, 255), ((7, 15), (7, 16), (6, 17), (5, 1
     for x, y in spots:
         twentysixth.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), color)
 save(twentysixth, 26)
+# four of Fort Sanders, with room for 12 more; the fifth man, Poe, is on sheet 21
+twentyseventh = Image.new('RGBA', (4 * CELL, 4 * CELL))
+twentyseventh.paste(sanders.crop((0, 0, 4 * CELL, CELL)), (0, 0))
+save(twentyseventh, 27)

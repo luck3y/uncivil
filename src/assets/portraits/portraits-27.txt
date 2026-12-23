@@ -1,0 +1,11 @@
+Portraits 27: Fort Sanders
+==========================
+
+Made with PixelLab by Claude for Ken, from the prompts in portraits-27-prompts.md. The looks come from photographs, except Judge's, which is made up: no picture of him was found.
+The game's copy, on a transparent background, with room for 12 more.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
+
+  1,1  Samuel N. Benjamin, Union (id: snbenjamin)
+  2,1  Francis W. Judge, 79th New York Highlanders, Union (id: fwjudge)
+  3,1  Benjamin G. Humphreys, Confederate (id: bghumphreys)
+  4,1  Goode Bryan, Confederate (id: gbryan)
