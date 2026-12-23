@@ -26,7 +26,7 @@ const FAINT = '#6b5d42';
 
 const TUNE_H = 68;
 const TUNE_ROWS = 8;
-const WHERE = { menus: 'Menus', campaign: 'Campaign map', battle: 'Battles' };
+const WHERE = { menus: 'Menus', campaign: 'Campaign map', battle: 'Battles', defeat: 'After a defeat', costly: 'After a costly battle' };
 
 const TABS: [Tab | 'music', string][] = [
   ['union', 'Union'],

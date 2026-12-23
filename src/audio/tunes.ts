@@ -9,15 +9,19 @@
 // Sources elsewhere, each written out here from the melody alone:
 //  - Project Gutenberg's edition of Osborn Oldroyd's "The Good Old Songs We Used to Sing,
 //    '61 to '65", made from the 1860s sheet music: Battle Cry of Freedom, The Bonnie Blue
-//    Flag, Tenting on the Old Camp Ground. https://www.gutenberg.org/ebooks/21566
+//    Flag, Tenting on the Old Camp Ground, Home, Sweet Home, Tramp! Tramp! Tramp! and
+//    Marching Through Georgia. https://www.gutenberg.org/ebooks/21566
+//  - The Mutopia Project's public domain edition of Foster's 1854 sheet music: Hard Times.
+//  - The scores in Wikipedia's articles on the songs: Dixie, Taps.
 //  - flutetunes.com: Lorena.
 //
 // To add a tune: paste its ABC (single melody line), give it a tempo, done.
 
-export type Style = 'fife' | 'parlor';
+/** Who plays it: fife and drums (fieldMusic.ts), the parlor band, or one bugle (both in parlor.ts). */
+export type Style = 'fife' | 'parlor' | 'bugle';
 
 /** When a tune is heard. */
-export type Where = 'menus' | 'campaign' | 'battle';
+export type Where = 'menus' | 'campaign' | 'battle' | 'defeat' | 'costly';
 
 export interface TuneDef {
   id: string;
@@ -68,6 +72,20 @@ E6E2 E2E2 G3G|F14F2|B6F2 F2F2 AGF2|E10 F2GFE2|
 D6 D3/2F/2 E2D2 B3A|G13/2B/2A E6E2|D6D2 D2D2E2F2|G14D2|
 D6D2 D2D2 B3A|G8 E6G2|F6G2 A2A2 Ac2B|G14||`,
   },
+  {
+    id: 'homesweet',
+    title: 'Home, Sweet Home',
+    note: 'By Henry Bishop, 1823. Bands of both armies are said to have played it together before Stones River.',
+    bpm: 66,
+    style: 'parlor',
+    where: 'menus',
+    abc: `M:2/4
+L:1/16
+K:F
+F>G|A3B B3c|c3A A4|B3A B2G2|A6FG|A3B B3c|c4A2c2|B3A B2G2|F6c2|
+f3e d3c|c4A2c2|B3A B2G2|A6c2|f3e d3c|c4A2c2|c2B4G2|F8|
+c8|B4G4|F4G4|A6c2|f3e d3c|c4A2c2|B3A B2G2|F6||`,
+  },
 ];
 
 /** The campaign map opens with this one. */
@@ -86,6 +104,37 @@ c4c4 A6F2|F6E2 E6E2|G6G2 F4E4|A8 z8|
 E2E2E2E2 E4D2E2|F2F4F2 F8|E2E2F2F2 A6A2|B16|
 c2c2c2B2 A4F2F2|F6F2 A6A2|c6c2 c6B2|A16|
 E2E4E2 E8|F2F4F2 F8|E2E2E2E2 F4G4|A14||`,
+};
+
+/** After a battle lost. */
+export const DEFEAT_TUNE: TuneDef = {
+  id: 'hardtimes',
+  title: 'Hard Times Come Again No More',
+  note: 'By Stephen Foster, 1854. Soldiers sang it with new words about hardtack.',
+  bpm: 72,
+  style: 'parlor',
+  where: 'defeat',
+  abc: `M:4/4
+L:1/16
+K:Eb
+E2F2|G4G2G2 G2B4G2|F2E2E2F2 G4c3B|B4G4 G2E2F3F|E8 z4E2F2|
+G4G2G2 G2B4G2|F2E2E2F2 G4c4|B4G4 G2E2F3F|E8 z4G2A2|
+B4z2B2 B4=A2B2|c8 B4z4|e4B4 c4B4|G2G2F3E F4E2F2|
+G4G2G2 G2B4G2|F3EE2F2 G4c4|B4G4 G2E2F3F|E12||`,
+};
+
+/** After a battle that cost both armies dear, whoever won it. */
+export const COSTLY_TUNE: TuneDef = {
+  id: 'taps',
+  title: 'Taps',
+  note: 'Arranged by Gen. Daniel Butterfield, 1862, for lights out. Soon played at soldiers\' funerals.',
+  bpm: 50,
+  style: 'bugle',
+  where: 'costly',
+  abc: `M:4/4
+L:1/16
+K:C
+G3G|c12G3c|e12G2c2|e4G2c2 e4G2c2|e12c3e|g8e4c4|G12G3G|c12||`,
 };
 
 export const MARCHES: TuneDef[] = [
@@ -117,6 +166,63 @@ K:F
 C|A2A A2A|BB4B|c2c A2F|G6|f2f e2f|d2c A2F|A2G F2E|F5C|
 A2A A2A|BB4B|c2c A2F|G5c|f3 e2f|ddc A2F|A2G F2E|F5c|
 f5c|e5c|d2d d2d|c5c|f3 c2c|eed c2B|A2B A2G|F5||`,
+  },
+  {
+    id: 'dixie',
+    title: 'Dixie',
+    note: 'Dan Emmett\'s, 1859, from the blackface minstrel stage. A Southern anthem; Lincoln liked the tune too.',
+    bpm: 104,
+    style: 'fife',
+    side: 'confederate',
+    abc: `M:2/4
+L:1/16
+K:C
+GE|C2C2 CDEF|G2G2G2E2|A2A2A3G|A3G ABcd|e6cG|c6GE|G6DE|C6:|
+(3GAB|c2e2 d3c|A2c4A2|d6A2|d6(3GAB|c2e2 d3c|A2B2 c3A|G2E2c2E2|E2D4E2|
+C6E2|D6A2|G2E2 c3e|d2c4E2|C6E2|D6A2|G2E2 e3c|d2c4||`,
+  },
+  {
+    id: 'tramp',
+    title: 'Tramp! Tramp! Tramp!',
+    note: 'By George F. Root, 1864. Union prisoners of war wait for their comrades to free them.',
+    bpm: 112,
+    style: 'fife',
+    side: 'union',
+    abc: `M:4/4
+L:1/16
+K:Bb
+F3E|DF3 B3c B4 B3A|GB3 B3G F4 F3E|D3F B3c d3d c3B|c12F3E|
+D3F B3c B4 B3A|G3B B3G F4 d3c|B3A B3G A3F A3c|B16|
+d4d4 d3c B3G|F8 B8|c4c4 d3c B3d|c12F3E|
+D3F B3c B4 B3A|G3B B3G F4 d3c|B3A B3G A3F Ac3|B12||`,
+  },
+  {
+    id: 'georgia',
+    title: 'Marching Through Georgia',
+    note: 'By Henry Clay Work, 1865, about Sherman\'s March to the Sea just after it.',
+    bpm: 112,
+    style: 'fife',
+    side: 'union',
+    abc: `M:4/4
+L:1/16
+K:Bb
+d3cB2c2 d2F2F2F2|G3AB2c2 B8|D3EF2F2 G2F2G2B2|c3Bc2d2 c8|
+B3Bc2d2 e2G2G2G2|FB3 B3c d8|c4c3B c2c2c4|B8 B4z2d2|
+f6d2 f6d2|B3BB2G2 B6d2|f6d2 f6d2|c3cc2A2 c8|
+B2B2c2d2 e2G2G2G2|FB3 B3c d8|c4c3c c2c2c4|B8 B4z4||`,
+  },
+  {
+    id: 'yankee',
+    title: 'Yankee Doodle',
+    note: 'A tune of the Revolution that every fifer still knew.',
+    bpm: 112,
+    style: 'fife',
+    side: 'union',
+    abc: `M:2/4
+L:1/8
+K:D
+d2 ef|df ec|d2 ef|d2 c2|d2 ef|gf ed|cA Bc|d2 d2:|
+d2 BG|Bd =c2|A>B AG|FG A2|d2 BG|Bd =c2|AB cA|d2 d2:|`,
   },
   {
     id: 'johnny',

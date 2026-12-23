@@ -572,15 +572,22 @@ remembered in your browser. Browsers only start audio after a click or key press
 | --- | --- | --- |
 | Menus | The Minstrel Boy | Irish air, c. 1813; a favourite of the Irish Brigade |
 | Menus | Lorena | Joseph Philbrick Webster, 1857; sung in both armies |
+| Menus | Home, Sweet Home | Henry Bishop, 1823; said to have been played by both armies' bands together before Stones River |
 | Campaign map | Tenting on the Old Camp Ground | Walter Kittredge, 1863 |
 | Battle | Battle Cry of Freedom | George F. Root, 1862; a Union song |
 | Battle | The Bonnie Blue Flag | Words by Harry McCarthy, 1861, to an Irish tune; a Confederate song |
+| Battle | Dixie | Dan Emmett, 1859, from the blackface minstrel stage; a Southern anthem |
+| Battle | Tramp! Tramp! Tramp! | George F. Root, 1864; a Union song |
+| Battle | Marching Through Georgia | Henry Clay Work, 1865; a Union song |
+| Battle | Yankee Doodle | From the Revolution; counted as a Union tune |
 | Battle | When Johnny Comes Marching Home | Played from its melody "Johnny Fill Up the Bowl"; words by Gilmore, 1863 |
 | Battle | The Girl I Left Behind Me | The standard tune for regiments marching off |
 | Battle | John Brown's Body | 1861 camp song, later the Battle Hymn of the Republic (with a second fife part) |
 | Battle | Garryowen | Irish quickstep |
 | Battle | The Wearin' of the Green | Irish air common in 1860s fife books |
 | Battle | Rakes of Mallow | 18th-century quickstep |
+| After a defeat | Hard Times Come Again No More | Stephen Foster, 1854 |
+| After a costly battle | Taps | Daniel Butterfield's arrangement, 1862; when both armies are below 20% of their strength |
 
 The Gallery's **Music** tab lists every tune with a button to play it. The crab's joins them once Get crabby has been pressed.
 

@@ -2,7 +2,7 @@
 
 const midiHz = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
 
-export type Instrument = 'fiddle' | 'flute' | 'fife' | 'cello' | 'guitar';
+export type Instrument = 'fiddle' | 'flute' | 'fife' | 'bugle' | 'cello' | 'guitar';
 export type Drum = 'snare' | 'bass';
 
 const DRUMS: Record<Drum, string[]> = { snare: ['snare-hit', 'snare-b', 'snare-c'], bass: ['bass-hit'] };
@@ -43,6 +43,12 @@ const NOTES: Record<Instrument, Sample[]> = {
     { file: 'fife-G5', midi: 79.09, from: 0.05, to: 2.8 },
     { file: 'fife-C6', midi: 84.06, from: 0.1, to: 2.8 },
     { file: 'fife-A5', midi: 93.07, from: 0.05, to: 2.8 },
+  ],
+  bugle: [
+    { file: 'bugle-G4', midi: 67.1, from: 0.3, to: 4.2 },
+    { file: 'bugle-C5', midi: 71.69, from: 0.3, to: 4.3 },
+    { file: 'bugle-E5', midi: 76.2, from: 0.3, to: 4.6 },
+    { file: 'bugle-G5', midi: 79.33, from: 0.1, to: 4.5 },
   ],
   cello: [
     { file: 'cello-D3', midi: 49.78, from: 0.4, to: 2.2 },
@@ -182,7 +188,7 @@ export class Players {
     }
     const { src, g } = this.voice(s, midi, pan);
     const v = vol * s.level;
-    const attack = Math.min(who === 'fife' ? 0.02 : who === 'flute' ? 0.05 : who === 'cello' ? 0.14 : 0.07, dur * 0.4);
+    const attack = Math.min(who === 'fife' || who === 'bugle' ? 0.02 : who === 'flute' ? 0.05 : who === 'cello' ? 0.14 : 0.07, dur * 0.4);
     g.gain.setValueAtTime(0, at);
     g.gain.linearRampToValueAtTime(v * 0.85, at + attack);
     g.gain.linearRampToValueAtTime(v, at + Math.max(attack + 0.01, dur * 0.45));

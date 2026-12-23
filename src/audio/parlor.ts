@@ -11,6 +11,20 @@ export interface ParlorCue {
   play: (p: Players, at: number) => void;
 }
 
+/** One bugle, all alone, with a breath after every long note. */
+export function loneBugle(def: TuneDef): { cues: ParlorCue[]; length: number } {
+  const m = parseAbc(def.abc);
+  const spb = 60 / def.bpm;
+  const cues: ParlorCue[] = [];
+  for (const n of m.notes) {
+    if (n.midi === null) continue;
+    const midi = n.midi;
+    const d = n.d * spb;
+    cues.push({ at: n.t * spb, play: (p, at) => p.hold('bugle', midi, at, d * (n.d > 2 ? 0.92 : 0.97), 0.5 + 0.1 * (n.t / m.length), 0) });
+  }
+  return { cues, length: m.length * spb };
+}
+
 export function parlor(def: TuneDef): { cues: ParlorCue[]; length: number } {
   const m = parseAbc(def.abc);
   const spb = 60 / def.bpm;

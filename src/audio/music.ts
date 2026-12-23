@@ -7,20 +7,23 @@ import { Band } from './band';
 import { crabPerformance, CRAB_TUNE } from './crabTune';
 import { fieldMusic } from './fieldMusic';
 import { loudness } from '../ui/settings';
-import { parlor } from './parlor';
+import { loneBugle, parlor } from './parlor';
 import { Players } from './players';
-import { CAMPAIGN_TUNE, MARCHES, MENU_TUNES, TITLE_TUNE, type TuneDef } from './tunes';
+import { CAMPAIGN_TUNE, COSTLY_TUNE, DEFEAT_TUNE, MARCHES, MENU_TUNES, TITLE_TUNE, type TuneDef } from './tunes';
 
 /** 'crab' is the giant crab's boss music, looping without a gap while it lives. 'chosen' is a tune picked in the Gallery, and the rest after it. */
 type Playlist = GameList | 'chosen';
-type GameList = 'title' | 'campaign' | 'battle' | 'crab';
+/** 'defeat' and 'costly' follow the end of a battle. */
+type GameList = 'title' | 'campaign' | 'battle' | 'crab' | 'defeat' | 'costly';
 type Side = 'union' | 'confederate';
 
 /** Every tune in the game. */
-export const ALL_TUNES: TuneDef[] = [TITLE_TUNE, ...MENU_TUNES, CAMPAIGN_TUNE, ...MARCHES, CRAB_TUNE];
+export const ALL_TUNES: TuneDef[] = [TITLE_TUNE, ...MENU_TUNES, CAMPAIGN_TUNE, ...MARCHES, DEFEAT_TUNE, COSTLY_TUNE, CRAB_TUNE];
+
+const perform = (def: TuneDef) => (def.style === 'bugle' ? loneBugle(def) : def.style === 'parlor' ? parlor(def) : fieldMusic(def));
 
 /** Seconds a tune lasts as the game plays it. For the crab's, one time round. */
-export const tuneLength = (def: TuneDef) => (def === CRAB_TUNE ? crabPerformance() : def.style === 'parlor' ? parlor(def) : fieldMusic(def)).length;
+export const tuneLength = (def: TuneDef) => (def === CRAB_TUNE ? crabPerformance() : perform(def)).length;
 
 const LOOKAHEAD = 0.6; // seconds of audio scheduled ahead
 const TICK_MS = 120;
@@ -173,10 +176,18 @@ class MusicPlayer {
 
   /** Switch playlists. Safe to call repeatedly with the same value. In a battle, `side` is the one the player leads. */
   play(list: GameList, side: Side | null = null) {
-    if (this.playlist === list) return;
+    if (this.playlist === list && (list !== 'battle' || this.side === side)) return;
     this.side = side;
     const menus = () => shuffle([...MENU_TUNES]);
-    this.start(list, list === 'title' ? [TITLE_TUNE, ...menus()] : list === 'campaign' ? [CAMPAIGN_TUNE, ...menus()] : list === 'crab' ? [CRAB_TUNE] : marches(side));
+    const orders: Record<GameList, () => TuneDef[]> = {
+      title: () => [TITLE_TUNE, ...menus()],
+      campaign: () => [CAMPAIGN_TUNE, ...menus()],
+      battle: () => marches(side),
+      crab: () => [CRAB_TUNE],
+      defeat: () => [DEFEAT_TUNE],
+      costly: () => [COSTLY_TUNE, CAMPAIGN_TUNE], // Taps once, and something quiet after it
+    };
+    this.start(list, orders[list]());
   }
 
   /** Play the first of these from its beginning, then the others in turn, round and round. */
@@ -237,7 +248,7 @@ class MusicPlayer {
   }
 
   private sampled(def: TuneDef, players: Players): Performance {
-    const { cues, length } = def.style === 'parlor' ? parlor(def) : fieldMusic(def);
+    const { cues, length } = perform(def);
     return { def, cues: cues.map((c) => ({ at: c.at, play: (_, at) => c.play(players, at) })), length, opensAt: 0 };
   }
 

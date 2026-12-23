@@ -153,6 +153,9 @@ interface Shooter {
   power: number; // 0-1
 }
 
+/** With both armies below this share of their strength, it was a costly battle: about one in five, played by the computer. */
+const COSTLY = 0.2;
+
 export class BattleScene extends Phaser.Scene {
   private playMode: PlayMode = 'union';
   private battleId = BATTLES[0].id;
@@ -1080,6 +1083,12 @@ export class BattleScene extends Phaser.Scene {
     // and for the real battles only, not random ones
     const award = human.length === 1 && !lost && !crabbed && !isRandomBattle(this.battleId) ? awardMedal(this.battleId, res.winner, record, this.annihilation) : null;
     sfx.play((s, t) => (lost ? s.defeat(t) : s.victory(t)));
+    // the marches stop for a defeat, and for a battle that left both armies badly cut up
+    const costly = left('union') < COSTLY && left('confederate') < COSTLY;
+    if ((lost || costly) && !crabbed && res.reason !== 'lesson') {
+      music.stop();
+      this.time.delayedCall(4500, () => music.play(costly ? 'costly' : 'defeat')); // once the bugles are done
+    }
     await this.playStory(this.state.scenario.outro[res.winner]);
     await showPapers(this, frontPages(this.state.scenario, record, 'Continue'), undefined, () => showSummary(this, this.state));
 

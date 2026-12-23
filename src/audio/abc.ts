@@ -109,7 +109,8 @@ export function parseAbc(abc: string): ParsedTune {
   const unitBeats = unit * 4; // in quarter notes
   let t = 0;
   let barAcc: Record<string, number> = {};
-  let tuplet = 0; // notes left in a triplet
+  let tuplet = 0; // notes left in a triplet, and how much shorter or longer they are
+  let squeeze = 1;
   let pendingBroken = 1; // multiplier for the next note from > or <
   let tieNext = false;
 
@@ -125,6 +126,7 @@ export function parseAbc(abc: string): ParsedTune {
     }
     if (ch === '(' && /\d/.test(body[i + 1] ?? '')) {
       tuplet = Number(body[i + 1]);
+      squeeze = tuplet === 3 ? 2 / 3 : tuplet === 2 ? 3 / 2 : (tuplet - 1) / tuplet;
       i += 2;
       continue;
     }
@@ -155,7 +157,7 @@ export function parseAbc(abc: string): ParsedTune {
       pendingBroken = broken[0] === '>' ? Math.pow(0.5, n) : 2 - Math.pow(0.5, n);
     }
     if (tuplet > 0) {
-      len *= tuplet === 3 ? 2 / 3 : tuplet === 2 ? 3 / 2 : (tuplet - 1) / tuplet;
+      len *= squeeze;
       tuplet--;
     }
     const d = len * unitBeats;
