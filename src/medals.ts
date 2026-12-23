@@ -106,6 +106,13 @@ function score(battle: string, side: Side, r: BattleRecord, annihilation: boolea
   return { stars, left };
 }
 
+/** The stars a battle of a campaign was won with: none for one lost. Null when the computer leads both sides. */
+export const starsIn = (c: Campaign, battle: string): number | null => {
+  const r = c.results[battle];
+  if (!c.side || !r) return null;
+  return r.winner === c.side ? score(battle, c.side, r, c.annihilation).stars : 0;
+};
+
 const KEY = 'uncivil.medals';
 const SIDES: Side[] = ['union', 'confederate'];
 const medals: Record<string, Medal> = {};

@@ -14,8 +14,8 @@ import { enlarge, phoneBar, phoneScreen, together, PHONE_BOTTOM, PHONE_TOP, type
 import { addAudioControls } from '../ui/musicToggle';
 import { drawWarMap, loadMaps, LAST, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, MARKERS_URL, type MapMarker, type MarkerState } from '../ui/warMap';
 import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
-import { awardCampaign } from '../medals';
-import { makeCampaignMedal } from '../ui/medal';
+import { awardCampaign, MAX_STARS, starsIn } from '../medals';
+import { makeCampaignMedal, makeStars } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, plaque, type PlaqueLook } from '../ui/widgets';
@@ -499,13 +499,16 @@ export class CampaignScene extends Phaser.Scene {
       : winner ? `The ${winner === 'union' ? 'Union' : 'Confederacy'} wins the campaign${tieBroken ? ' on a tiebreak' : ''}, ${score}` : `The campaign is a draw, ${score}`;
     plaque(this, GAME_W / 2, 112, title, plateOf(soFar ? ahead : winner), { size: 28, centred: true, max: w - 40 });
 
-    const cols = [x + 30, x + 195, x + 465, x + 660, x + 755, x + 850, x + 935, x + 1015];
+    // with a side of one's own there is a column more, for the stars
+    const cols = (c.side ? [30, 203, 469, 777, 837, 900, 965, 1020] : [30, 195, 465, 660, 755, 850, 935, 1015]).map((d) => x + d);
+    const starX = x + 717;
     const row = (y: number, cells: string[], size: number, color = INK, style = '') =>
       cells.map((t, i) => this.text(cols[i], y, t, size, color, style).setOrigin(i < 3 ? 0 : 0.5, 0.5));
     const GREY = '#6b5d42';
     this.text((cols[4] + cols[5]) / 2, 164, 'Army left', 14, GREY, 'bold').setOrigin(0.5);
     this.text((cols[6] + cols[7]) / 2, 164, 'Points', 14, GREY, 'bold').setOrigin(0.5);
     row(184, ['Battle', 'Winner', 'How', 'Turn', 'Union', 'Conf.', 'Union', 'Conf.'], 14, GREY, 'bold');
+    if (c.side) this.text(starX, 184, 'Stars', 14, GREY, 'bold').setOrigin(0.5);
     const rule = this.add.graphics().lineStyle(1.5, 0x8b7d5a, 1);
     const right = x + w - 56; // the scrollbar is beyond
     const percent = (v?: number) => (v === undefined ? '–' : v > 0 && v < 0.01 ? '<1%' : `${Math.round(v * 100)}%`);
@@ -523,6 +526,8 @@ export class CampaignScene extends Phaser.Scene {
       cells[1].setStyle({ ...lettering(size, 'bold'), color: SIDE_COLORS[r.winner].css }).setText(`★ ${SIDE_COLORS[r.winner].name}`);
       const note = historyNote(b.id, r.winner);
       list!.add(cells);
+      const stars = starsIn(c, b.id);
+      if (stars !== null) list!.add(makeStars(this, stars, starX, y, 1.5));
       if (note) list!.add(this.text(cols[1] + cells[1].width + 6, y, note, 12, GREY, 'italic').setOrigin(0, 0.5));
       list!.add(this.linkToPaper(c, b, x + 22, y - rowH / 2, right - x - 22, rowH));
     };
@@ -542,6 +547,7 @@ export class CampaignScene extends Phaser.Scene {
     if (soFar) bar.scrollTo(battles.length - shown); // the latest is at the bottom
     const y = 198 + shown * rowH + 15;
     rule.lineStyle(3, 0x2b2419, 1).lineBetween(x + 24, y - 14, x + w - 24, y - 14);
+    if (c.side && battles.length) this.text(starX, y, `${battles.reduce((n, b) => n + (starsIn(c, b.id) ?? 0), 0)} of ${battles.length * MAX_STARS}`, 18, INK, 'bold').setOrigin(0.5);
     row(y, ['Total', `Union ${victories(c, 'union')}, Confederate ${victories(c, 'confederate')}`, '', '', percent(left?.union), percent(left?.confederate), String(points.union), String(points.confederate)], 18, INK, 'bold');
 
     const notes = [battles.length ? inWords('Click a battle to read its newspaper or fight it again.') : 'Battles are listed here once they have been fought.', `${WIN_POINTS} points for a win, ${LOSS_POINTS} for a loss.`];
