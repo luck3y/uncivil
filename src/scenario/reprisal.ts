@@ -37,6 +37,7 @@ const HANDICAP: Record<string, Partial<Record<Side, number>>> = {
   'bentonville-1865': { union: 0.94 },
   'five-forks-1865': { confederate: 0.98 },
   'sailors-creek-1865': { union: 0.98 },
+  'appomattox-1865': { confederate: 0.96 },
 };
 
 export function reprisalVersion(s: Scenario): Scenario {
