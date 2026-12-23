@@ -7,7 +7,7 @@ import { battlesIn, planOf, plansFor, spanOf, WAR, type Plan } from '../scenario
 import { playOpening } from '../ui/interlude';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
-import { openingPages, showPapers } from '../ui/newspaper';
+import { campaignPages, showPapers } from '../ui/newspaper';
 import { phoneBar, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
 import { getAdvanced, getAnnihilation, watchRules } from '../ui/settings';
 import { GAME_H, GAME_W, INK, INK_NUM, lettering, SIDE_COLORS } from '../ui/theme';
@@ -232,11 +232,12 @@ export class CampaignsScene extends Phaser.Scene {
     music.unlock();
     const plan = this.picked;
     startCampaign(plan, side, getAnnihilation(), getAdvanced());
-    // those that begin at Fort Sumter begin with the news of it
-    const news = battlesIn(plan)[0].id === 'fort-sumter-1861';
+    // the news of Fort Sumter, or of what the other armies have been doing
+    const news = await campaignPages(this, plan, side, 'To the war');
+    if (!this.scene.isActive()) return;
     await playOpening(this, plan, this.phone, news ? 'Read the news' : 'To the war');
     if (!this.scene.isActive()) return;
-    if (news) await showPapers(this, await openingPages(this, side, 'To the war'));
+    if (news) await showPapers(this, news);
     this.scene.start('campaign');
   }
 

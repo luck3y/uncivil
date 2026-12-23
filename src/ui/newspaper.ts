@@ -4,6 +4,8 @@ import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
 import type { BattleRecord } from '../campaign';
 import type { Scenario, Side } from '../engine/types';
+import { battlesIn } from '../scenario/campaigns';
+import { MEANWHILE } from '../scenario/meanwhile';
 import { CAMPAIGN_OPENING, PAPERS, SUMTER_PRINT, type PaperPicture } from '../scenario/papers';
 import { engraving, sheet, type } from './paperArt';
 import { GAME_H, GAME_W, lettering, SIDE_COLORS } from './theme';
@@ -166,10 +168,19 @@ export async function loadPictures(scene: Phaser.Scene, battle: string) {
 }
 
 /** The extra edition that opens a campaign: the leader's side's paper, or both when the computer plays both sides. */
-export async function openingPages(scene: Phaser.Scene, side: Side | null, last: string): Promise<FrontPage[]> {
+async function openingPages(scene: Phaser.Scene, side: Side | null, last: string): Promise<FrontPage[]> {
   await loadPicture(scene, SUMTER_PRINT);
   const sides: Side[] = side ? [side] : ['union', 'confederate'];
   return sides.map((s, i) => ({ ...CAMPAIGN_OPENING[s], banner: 'EXTRA', picture: SUMTER_PRINT, next: i < sides.length - 1 ? 'In the South' : last, back: 'In the North' }));
+}
+
+/** The page at the start of a campaign: the extra edition if it begins at Fort Sumter, otherwise what the other armies have been doing. Null if it has none. */
+export async function campaignPages(scene: Phaser.Scene, plan: string, side: Side | null, last: string): Promise<FrontPage[] | null> {
+  if (battlesIn(plan)[0].id === 'fort-sumter-1861') return openingPages(scene, side, last);
+  const page = MEANWHILE[plan];
+  if (!page) return null;
+  await loadPicture(scene, page.picture);
+  return [{ ...page, next: last }];
 }
 
 export interface FrontPage {

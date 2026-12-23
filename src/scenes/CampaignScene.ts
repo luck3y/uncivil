@@ -14,7 +14,7 @@ import { drawBackdrop, drawHeading } from '../ui/menu';
 import { enlarge, phoneBar, phoneScreen, together, PHONE_BOTTOM, PHONE_TOP, type BarButton, type PhoneScreen } from '../ui/phoneMenu';
 import { addAudioControls } from '../ui/musicToggle';
 import { drawWarMap, loadMaps, LAST, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, MARKERS_URL, type MapMarker, type MarkerState } from '../ui/warMap';
-import { frontPages, loadPictures, showPapers } from '../ui/newspaper';
+import { campaignPages, frontPages, loadPictures, showPapers } from '../ui/newspaper';
 import { awardCampaign, MAX_STARS, starsIn } from '../medals';
 import { makeCampaignMedal, makeStars } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
@@ -143,11 +143,16 @@ export class CampaignScene extends Phaser.Scene {
     this.lens?.setVisible(!this.reading && !this.optionsOpen());
   }
 
-  /** The scenes that opened the campaign, again. */
+  /** The scenes and the newspaper that opened the campaign, again. */
   private async replayOpening() {
     if (this.reading) return;
     this.reading = true;
-    await playOpening(this, getCampaign()!.plan, this.phone, 'Back to the campaign');
+    const { plan, side } = getCampaign()!;
+    const news = await campaignPages(this, plan, side, 'Back to the campaign');
+    if (!this.scene.isActive()) return;
+    await playOpening(this, plan, this.phone, news ? 'Read the news' : 'Back to the campaign');
+    if (!this.scene.isActive()) return;
+    if (news) await showPapers(this, news);
     this.time.delayedCall(0, () => (this.reading = false));
   }
 

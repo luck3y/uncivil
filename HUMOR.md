@@ -71,6 +71,10 @@ until it runs into something absurd.
   reinforcements." *How it works:* something that happened to the game is reported as military history.
 - **Conan's odds.** "I outnumber you one to... five?" Conan would only have asked which five. *How it works:* two
   characters get the same number and draw opposite conclusions, each true to himself.
+- **"RICHMOND IS OURS!" "It always was. This is the one in Kentucky."** *How it works:* the headline is true (there
+  was a battle of Richmond, Kentucky), and the line under it takes it back at once. The Courier's front pages between
+  campaigns run on this: the headline shouts, the deck coughs. The false telegram about Antietam, "LEE'S WHOLE ARMY
+  DESTROYED!", was real and really was sent to Sterling Price, so the paper only has to say that it has its doubts.
 - **The crab is not waiting, he is looming.** *How it works:* he corrects one word, to keep his dignity, and
   loses a little more of it.
 
