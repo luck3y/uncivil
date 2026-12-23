@@ -1,0 +1,6 @@
+Made with PixelLab (create_image_pro) for the short scenes between campaigns, at the scenes' own pixel scale:
+one pixel here is one pixel of src/assets/scenes/story-*.png and of union-march.png. Transparent background, faces right.
+
+Frame: 136x68, a still. Waterline: the hull is cut off flat, and its lowest row is row 67 (from 0), the bottom of the picture.
+
+A Union wooden steam gunboat: black hull with a white stripe, one funnel, two masts with furled sails, bowsprit, the United States flag at the stern (drawn by hand). About 134 long with flag and bowsprit, the hull about 107, and 64 high.

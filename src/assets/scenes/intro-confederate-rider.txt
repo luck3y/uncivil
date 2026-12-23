@@ -1,0 +1,8 @@
+Made with PixelLab (create_image_pro, animated with animate_image_pixminimax) for the short scenes between campaigns, at the scenes' own pixel scale:
+one pixel here is one pixel of src/assets/scenes/story-*.png and of union-march.png. Transparent background, faces right.
+
+Frames: 8 of 64x64 in one row, a walk that loops, 1 to 8 and round again. All eight are the loop; frames 1, 3, 5, 7 make a rougher one of four.
+Ground line: the hooves stand on row 62 (from 0), one empty row below. The body bobs a pixel.
+
+A Confederate cavalryman on a brown horse with a white blaze: gray coat and trousers, slouch hat, blue-gray saddle cloth. About 47 high and 50 long.
+His face is the marching soldier's own, and the hat was drawn by hand before it was animated.

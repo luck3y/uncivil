@@ -1,4 +1,0 @@
-Scene figure: confederate wagon and horse
-
-A covered wagon with one horse, facing right, 32x32 pixels. Made with PixelLab: the first cell of
-art/pixellab/confederate-ambulance-sheet.png, cut by build_ambulances.py. It goes by in the campaigns' opening scenes.

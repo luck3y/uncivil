@@ -1,0 +1,6 @@
+Made with PixelLab (create_image_pro) for the short scenes between campaigns, at the scenes' own pixel scale:
+one pixel here is one pixel of src/assets/scenes/story-*.png and of union-march.png. Transparent background, faces right.
+
+Frame: 136x68, a still. Waterline: the hull is cut off flat, and its lowest row is row 67 (from 0), the bottom of the picture.
+
+A Confederate ironclad ram like the Virginia: low deck, sloped rusty casemate with four gun ports, pilot house, one funnel with smoke, a spar at the bow, the first Confederate national flag at the stern. About 128 long and 52 high.

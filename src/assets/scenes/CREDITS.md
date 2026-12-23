@@ -10,4 +10,5 @@ Professor Lowe and his balloon (`balloon.png`) are made with PixelLab too, and p
 
 The places in the campaigns' opening scenes (`story-*.png`), and the figures that walk through them, are made with
 PixelLab as well; [`art/pixellab/build_story_scenes.py`](../../../art/pixellab/build_story_scenes.py) fits the places to size,
-[`build_walks.py`](../../../art/pixellab/build_walks.py) cuts the walking figures, and `build_ambulances.py` the wagons.
+[`build_walks.py`](../../../art/pixellab/build_walks.py) cuts the walking figures, and
+[`build_intro.py`](../../../art/pixellab/build_intro.py) fits the riders, wagons and boats.

@@ -195,8 +195,3 @@ def build(side):
 if __name__ == '__main__':
     for side in ('union', 'confederate'):
         build(side)
-
-# the plain covered wagon with its horse also goes by in the campaigns' opening scenes (src/ui/interlude.ts)
-for side in ('union', 'confederate'):
-    team = Image.open(HERE / f'{side}-ambulance-sheet.png').crop((0, 0, 32, 32))
-    team.save(HERE.parent.parent / f'src/assets/scenes/{side}-team.png', optimize=True)

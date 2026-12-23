@@ -10,7 +10,7 @@ import type { Side, UnitType } from '../engine/types';
 export type Place = 'camp' | 'road' | 'river' | 'bluff' | 'mountains' | 'burning' | 'winter' | 'trenches' | 'harbor' | 'valley' | 'prairie' | 'richmond';
 
 /** Who goes by: the walking figures, or any kind of unit in one of its poses. `null` leaves a gap. */
-export type Extra = `${Side}-march` | `${Side}-ride` | `${Side}-colors` | `${Side}-${UnitType}` | null;
+export type Extra = `${Side}-march` | `${Side}-rider` | 'union-monitor' | `${Side}-colors` | `${Side}-${UnitType}` | null;
 
 export interface Column {
   who: Extra[];
@@ -38,9 +38,10 @@ const foot = (side: Side, way: 1 | -1, n = 9, tail: Extra[] = []): Column => ({
   who: [`${side}-colors`, ...Array.from({ length: n }, (): Extra => `${side}-march`), null, ...tail],
   way,
 });
-const horse = (side: Side, way: 1 | -1, n = 5): Column => ({ who: [...Array.from({ length: n }, (): Extra => `${side}-ride`), null, null], way, speed: 46, gap: 34 });
-const train = (side: Side, way: 1 | -1, kind: UnitType = 'wagon', n = 4): Column => ({ who: Array.from({ length: n }, (): Extra => `${side}-${kind}`), way, gap: 52, speed: 16 });
-const boats = (side: Side, way: 1 | -1, ...kinds: ('ironclad' | 'gunboat')[]): Column => ({ who: kinds.map((k): Extra => `${side}-${k}`), way, gap: 74, speed: 11, y: 160 });
+const horse = (side: Side, way: 1 | -1, n = 5): Column => ({ who: [...Array.from({ length: n }, (): Extra => `${side}-rider`), null, null], way, speed: 46 });
+const train = (side: Side, way: 1 | -1, kind: UnitType = 'wagon', n = 4): Column => ({ who: Array.from({ length: n }, (): Extra => `${side}-${kind}`), way, speed: 16 });
+// the Union's gunboats here are seagoing, with masts: for the coast and for Farragut, not for the rivers inland
+const boats = (side: Side, way: 1 | -1, ...kinds: ('ironclad' | 'gunboat')[]): Column => ({ who: kinds.map((k): Extra => `${side}-${k}`), way, gap: 146, speed: 11, y: 166 });
 const stand = (x: number, gap: number, ...who: Extra[]): Column => ({ who, way: 0, x, gap });
 
 export const OPENINGS: Record<string, Shot[]> = {
@@ -50,7 +51,7 @@ export const OPENINGS: Record<string, Shot[]> = {
     { place: 'road', text: 'The army that is to march to Richmond does not exist yet. It has to be made out of clerks, farmers, and a great many brass bands.', columns: [foot('union', -1, 10, ['union-artillery', null])] },
   ],
   'tennessee-1': [
-    { place: 'river', text: 'Winter, 1862. In the West the best roads are rivers, and two of them run straight into the Confederacy.', columns: [boats('union', 1, 'gunboat', 'ironclad', 'gunboat')] },
+    { place: 'river', text: 'Winter, 1862. In the West the best roads are rivers, and two of them run straight into the Confederacy.', columns: [boats('union', 1, 'ironclad', 'ironclad')] },
     { place: 'river', text: 'James Eads has built ironclads for them, in a few months, for a navy that never thought it would need to fight on a river.', columns: [boats('union', 1, 'ironclad', 'ironclad', 'ironclad', 'ironclad')], with: ['rain'] },
     { place: 'winter', text: 'A quiet general named Ulysses Grant asks for leave to go along. Before the war he was a clerk in his father\'s leather store.', columns: [foot('union', 1, 9)], with: ['snow', 'chimneys'] },
   ],
@@ -60,9 +61,9 @@ export const OPENINGS: Record<string, Shot[]> = {
     { place: 'road', text: 'In a field near Frederick, three cigars will soon be lying in the grass. Wrapped around them are Lee\'s orders for his whole army.', columns: [horse('confederate', -1, 3)] },
   ],
   'tennessee-2': [
-    { place: 'bluff', text: 'Only one stretch of the Mississippi is left to the Confederacy, and from high up on its bluffs Vicksburg looks down on all of it.', columns: [boats('union', -1, 'gunboat', 'ironclad')], with: ['guns'] },
+    { place: 'bluff', text: 'Only one stretch of the Mississippi is left to the Confederacy, and from high up on its bluffs Vicksburg looks down on all of it.', columns: [boats('union', -1, 'ironclad', 'ironclad')], with: ['guns'] },
     { place: 'road', text: 'First there are the railroads. Two of them cross at Corinth, and Sterling Price and Earl Van Dorn are on their way to take them back.', columns: [foot('confederate', 1, 8, ['confederate-artillery', null])] },
-    { place: 'river', text: 'Then Grant will try to reach Vicksburg by canal, by swamp and by bayou. None of that is going to work. After that he will think of something else.', columns: [boats('union', -1, 'ironclad', 'gunboat', 'gunboat')], with: ['rain'] },
+    { place: 'river', text: 'Then Grant will try to reach Vicksburg by canal, by swamp and by bayou. None of that is going to work. After that he will think of something else.', columns: [boats('union', -1, 'ironclad', 'ironclad', 'ironclad')], with: ['rain'] },
   ],
   cumberland: [
     { place: 'road', text: 'Autumn, 1862. Braxton Bragg has marched into Kentucky, with wagonloads of spare rifles for the Kentuckians who are sure to join him.', columns: [foot('confederate', 1, 5, ['confederate-wagon', null, 'confederate-wagon', null])] },
@@ -87,7 +88,7 @@ export const OPENINGS: Record<string, Shot[]> = {
   navy: [
     { place: 'harbor', text: 'In April 1861 Lincoln orders the whole Southern coast closed, some 3,500 miles of it. The navy has about forty ships ready to do it.', columns: [boats('union', 1, 'gunboat', 'gunboat')] },
     { place: 'harbor', text: 'At Norfolk the Confederates have raised a burned frigate from the bottom, and are covering it with iron.', columns: [boats('confederate', 1, 'ironclad')], with: ['night'] },
-    { place: 'harbor', text: 'In Brooklyn John Ericsson is building the answer. People will say that it looks like a cheese box on a raft.', columns: [boats('union', -1, 'ironclad')], with: ['rain'] },
+    { place: 'harbor', text: 'In Brooklyn John Ericsson is building the answer. People will say that it looks like a cheese box on a raft.', columns: [{ ...boats('union', -1), who: ['union-monitor'] }], with: ['rain'] },
   ],
   'far-west': [
     { place: 'prairie', text: 'Missouri, 1861. The state sends men to both armies, and will end up with two governments, one for each side.', columns: [foot('union', 1, 5), { ...foot('confederate', 1, 3), y: 172 }] },
@@ -102,7 +103,7 @@ export const OPENINGS: Record<string, Shot[]> = {
   'confederate-tennessee-1': [
     { place: 'mountains', text: 'Albert Sidney Johnston has to hold a border of four hundred miles, from the mountains to the Mississippi, with not half the men that it needs.', columns: [foot('confederate', 1, 6)] },
     { place: 'winter', text: 'Some of the men have shotguns. Some have flintlocks that their grandfathers carried.', columns: [stand(60, 36, 'confederate-infantry', 'confederate-infantry', null, 'confederate-infantry'), foot('confederate', 1, 4)], with: ['snow', 'chimneys'] },
-    { place: 'river', text: 'Two forts guard the rivers behind him, and one of those was built where the river floods. The gunboats are already on their way.', columns: [boats('union', -1, 'ironclad', 'ironclad', 'gunboat')], with: ['rain'] },
+    { place: 'river', text: 'Two forts guard the rivers behind him, and one of those was built where the river floods. The gunboats are already on their way.', columns: [boats('union', -1, 'ironclad', 'ironclad', 'ironclad')], with: ['rain'] },
   ],
   'mississippi-1': [
     { place: 'river', text: 'The Mississippi is the great road of the South. If it is lost, the Confederacy is cut in two.', columns: [boats('confederate', -1, 'gunboat', 'gunboat')] },
@@ -112,7 +113,7 @@ export const OPENINGS: Record<string, Shot[]> = {
   'virginia-2': [
     { place: 'road', text: 'September, 1862. Lee\'s army is going north. Thousands of the men have no shoes, and they have been living on green corn and apples.', columns: [foot('confederate', 1, 11)] },
     { place: 'valley', text: 'Lee hopes that Maryland will rise, that Europe will take notice, and that McClellan will be slow. The last is the safest bet.', columns: [foot('confederate', 1, 6, ['confederate-artillery', null, 'confederate-artillery', null])] },
-    { place: 'camp', text: 'He has written out his plan, and sent a copy to each of his generals. One copy will not get there.', columns: [horse('union', 1, 2), stand(60, 34, 'union-signal')] },
+    { place: 'camp', text: 'He has written out his plan, and sent a copy to each of his generals. One copy will not get there.', columns: [horse('union', 1, 2), { ...stand(60, 34, 'union-signal'), y: 172 }] },
   ],
   'mississippi-2': [
     { place: 'bluff', text: 'Summer, 1862. Two Union fleets have met below the bluffs of Vicksburg, shot at it for weeks, and gone away again. The town is rather proud of itself.', columns: [boats('union', 1, 'gunboat', 'gunboat', 'ironclad')], with: ['guns'] },

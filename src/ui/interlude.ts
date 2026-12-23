@@ -12,17 +12,40 @@ import { makeButton, panel } from './widgets';
 
 const PLACES: Place[] = ['camp', 'road', 'river', 'bluff', 'mountains', 'burning', 'winter', 'trenches', 'harbor', 'valley', 'prairie', 'richmond'];
 const PICTURES = import.meta.glob('../assets/scenes/story-*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-const WALKS = import.meta.glob('../assets/scenes/*-{march,ride,colors,team}.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const WALKS = import.meta.glob('../assets/scenes/{*-march,*-colors,intro-*}.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 /** The pictures are shown this many times as large. */
 const K = 3;
 const LAND_Y = 184;
 /** How far outside the picture the largest of them is out of sight. */
-const EDGE = 76;
+const EDGE = 90;
 const DARK = 0x14110d;
 /** Chimneys and campfires, for the smoke, by place. */
 const CHIMNEYS: Partial<Record<Place, [number, number][]>> = { camp: [[176, 140], [300, 134]], winter: [[41, 110], [97, 98], [267, 107]], richmond: [[120, 114], [277, 97], [297, 94]] };
 const GUNS: Partial<Record<Place, [number, number][]>> = { bluff: [[166, 80], [228, 78], [276, 80]], mountains: [[118, 46], [210, 74], [270, 84]], harbor: [[52, 104], [300, 104], [170, 94]] };
 
+/**
+ * Those larger than a man, in pixels of the picture: the size of a frame, the row they stand on, how much of the road
+ * they take, and how far one round of their steps carries them. On the map everything fits one tile, and enlarging
+ * that art looked bad beside the soldiers, so these are drawn for the scenes (art/pixellab/build_intro.py).
+ */
+const BIG: Partial<Record<string, { w: number; h: number; ground: number; long: number; stride?: number }>> = {
+  rider: { w: 64, h: 64, ground: 62, long: 50, stride: 50 },
+  wagon: { w: 120, h: 56, ground: 54, long: 112, stride: 36 },
+  ambulance: { w: 120, h: 56, ground: 54, long: 116, stride: 36 },
+  gunboat: { w: 136, h: 68, ground: 67, long: 132 },
+  ironclad: { w: 136, h: 68, ground: 67, long: 124 },
+  monitor: { w: 136, h: 68, ground: 67, long: 118 },
+};
+/** Where the smoke comes out of each boat. */
+const FUNNELS: Partial<Record<string, [number, number][]>> = {
+  'union-gunboat': [[73, 38]],
+  'union-ironclad': [[71, 31], [80, 31]],
+  'union-monitor': [[32, 49], [40, 49]],
+  'confederate-gunboat': [[78, 14], [91, 14]],
+  'confederate-ironclad': [[75, 28]],
+};
+/** `intro-union-rider` is a rider. */
+const kindOf = (key: string) => (key.startsWith('intro-') ? key.slice(key.lastIndexOf('-') + 1) : '');
 const nameOf = (path: string) => path.replace(/^.*\/|\.png$/g, '');
 
 /** Ask for the pictures when they are about to be needed. */
@@ -34,7 +57,7 @@ export function loadInterlude(scene: Phaser.Scene, plan: string) {
   }
   for (const [path, url] of Object.entries(WALKS)) {
     const key = nameOf(path);
-    if (!scene.textures.exists(key)) scene.load.spritesheet(key, url, { frameWidth: 32, frameHeight: key.endsWith('colors') ? 48 : 32 });
+    if (!scene.textures.exists(key)) scene.load.spritesheet(key, url, BIG[kindOf(key)] ? { frameWidth: BIG[kindOf(key)]!.w, frameHeight: BIG[kindOf(key)]!.h } : { frameWidth: 32, frameHeight: key.endsWith('colors') ? 48 : 32 });
   }
   return new Promise<void>((done) => {
     if (!scene.load.list.size && !scene.load.isLoading()) return done();
@@ -43,23 +66,22 @@ export function loadInterlude(scene: Phaser.Scene, plan: string) {
   });
 }
 
-/** A gun on the road: the gun, its limber, and two pairs of horses with their drivers. In half pixels of the picture, like the riders. */
-const GUN = { w: 280, h: 96, horses: [116, 184], size: 4.4 };
+/** A gun on the road: the gun, its limber, and two pairs of horses with their drivers. */
+const GUN = { w: 172, h: 64, ground: 62, horses: [56, 106], long: 160, stride: 50 };
 
-/** The gun of a side on its way, with the riders' four steps, or null without them. */
+/** The gun of a side on its way, with the riders' steps, or null without them. */
 function gunTeam(scene: Phaser.Scene, side: string): string | null {
   const name = `${side}-gun-team`;
   if (scene.textures.exists(name)) return name;
-  if (!scene.textures.exists(`${side}-ride`)) return null;
-  const riders = scene.textures.get(fine(scene, `${side}-ride`, 32)).getSourceImage() as HTMLCanvasElement;
-  const steps = Math.floor(riders.width / 96);
+  if (!scene.textures.exists(`intro-${side}-rider`)) return null;
+  const riders = scene.textures.get(`intro-${side}-rider`).getSourceImage() as HTMLImageElement;
+  const steps = Math.floor(riders.width / 64);
   const texture = scene.textures.createCanvas(name, GUN.w * steps, GUN.h)!;
   const g = texture.context;
   for (let n = 0; n < steps; n++) {
-    /** A pixel of the picture, two of these. */
     const dot = (x: number, y: number, color: string, w = 1, h = 1) => {
       g.fillStyle = color;
-      g.fillRect(n * GUN.w + Math.round(x) * 2, Math.round(y) * 2, w * 2, h * 2);
+      g.fillRect(n * GUN.w + Math.round(x), Math.round(y), w, h);
     };
     /** A line two pixels thick, with a dark edge around it. */
     const beam = (x0: number, y0: number, x1: number, y1: number, color: string, thick = 2) => {
@@ -82,12 +104,11 @@ function gunTeam(scene: Phaser.Scene, side: string): string | null {
       dot(cx - 2, cy - 2, '#120d09', 5, 5);
       dot(cx - 1, cy - 1, '#9a8f80', 3, 3);
     };
-    const ground = 45;
-    const axle = ground - 12;
-    // a quarter of the way from one spoke to the next with each step
-    const turn = (n * Math.PI) / 6 / steps;
+    const axle = GUN.ground - 12;
+    // from one spoke to the next but one in a round of steps
+    const turn = (n * Math.PI) / 3 / steps;
     // the traces, from the limber to the horses in front
-    beam(52, axle - 1, 126, axle - 3, '#3a2a1c', 1);
+    beam(52, axle - 1, 138, axle - 9, '#3a2a1c', 1);
     // the trail, hooked to the limber, and the gun pointing back the way it came
     beam(16, axle - 3, 38, axle + 3, '#5d6b4a', 3);
     beam(3, axle - 7, 25, axle - 8, side === 'union' ? '#c9963a' : '#b07c34', 4);
@@ -104,7 +125,7 @@ function gunTeam(scene: Phaser.Scene, side: string): string | null {
     wheel(17, axle, turn);
     wheel(46, axle, turn + 0.2);
     // the drivers rode; the second pair is not in step with the first
-    GUN.horses.forEach((x, k) => g.drawImage(riders, ((n + k * 2) % steps) * 96, 0, 96, 96, n * GUN.w + x, 0, 96, 96));
+    GUN.horses.forEach((x, k) => g.drawImage(riders, ((n + k * 3) % steps) * 64, 0, 64, 64, n * GUN.w + x, 0, 64, 64));
   }
   texture.refresh();
   for (let n = 0; n < steps; n++) texture.add(n, 0, n * GUN.w, 0, GUN.w, GUN.h);
@@ -118,86 +139,50 @@ interface Walker {
   frames: number;
   faces: 1 | -1;
   boat: boolean;
-  /** How many times larger than its picture, next to a man on foot. */
-  size: number;
+  /** How much of the road it takes, in pixels of the picture. */
+  long: number;
+  /** How far a round of its frames carries it. A man's steps are not measured so exactly. */
+  stride?: number;
+  /** Where its smoke comes out, from the middle of the waterline. */
+  funnels: [number, number][];
 }
 
-/**
- * On the map everything fits one tile, so a wagon with its horses is no larger than a man. Here they go by together,
- * and these are enlarged to be in proportion.
- */
-const SIZE: Partial<Record<string, number>> = { ride: 1.5, wagon: 2.5, ambulance: 2.5, ordnance: 2.5, gunboat: 2, ironclad: 2 };
-/** The large ones are drawn at three times their size first. */
-const FINE = 3;
-
-/** A sheet of figures at three times its size, with the corners of the pixels filled in (Scale3x), so that they stay as fine as the rest. */
-function fine(scene: Phaser.Scene, key: string, frameW: number): string {
-  const name = `${key}-fine`;
-  if (scene.textures.exists(name)) return name;
-  const source = scene.textures.get(key).getSourceImage() as HTMLImageElement;
-  const { width: w, height: h } = source;
-  const small = document.createElement('canvas');
-  small.width = w;
-  small.height = h;
-  const from = small.getContext('2d')!;
-  from.drawImage(source, 0, 0);
-  const px = new Uint32Array(from.getImageData(0, 0, w, h).data.buffer);
-  const out = new Uint32Array(w * h * FINE * FINE);
-  const at = (x: number, y: number) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : px[y * w + x]);
-  for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) {
-      const [a, b, c, d, e, f, g, i, j] = [at(x - 1, y - 1), at(x, y - 1), at(x + 1, y - 1), at(x - 1, y), at(x, y), at(x + 1, y), at(x - 1, y + 1), at(x, y + 1), at(x + 1, y + 1)];
-      const cell = [e, e, e, e, e, e, e, e, e];
-      if (b !== i && d !== f) {
-        if (d === b) cell[0] = d;
-        if ((d === b && e !== c) || (b === f && e !== a)) cell[1] = b;
-        if (b === f) cell[2] = f;
-        if ((d === b && e !== g) || (d === i && e !== a)) cell[3] = d;
-        if ((b === f && e !== j) || (i === f && e !== c)) cell[5] = f;
-        if (d === i) cell[6] = d;
-        if ((d === i && e !== j) || (i === f && e !== g)) cell[7] = i;
-        if (i === f) cell[8] = f;
-      }
-      cell.forEach((v, n) => (out[(y * FINE + Math.floor(n / FINE)) * w * FINE + x * FINE + (n % FINE)] = v));
-    }
-  const texture = scene.textures.createCanvas(name, w * FINE, h * FINE)!;
-  texture.context.putImageData(new ImageData(new Uint8ClampedArray(out.buffer), w * FINE, h * FINE), 0, 0);
-  texture.refresh();
-  for (let n = 0; n < Math.floor(w / frameW); n++) texture.add(n, 0, n * frameW * FINE, 0, frameW * FINE, h * FINE);
-  texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
-  return name;
-}
+/** What a man on foot takes of the road. */
+const MAN = 12;
 
 function makeWalker(scene: Phaser.Scene, who: Exclude<Extra, null>, i: number): Walker | null {
   const side = who.startsWith('union') ? 'union' : 'confederate';
   const kind = who.slice(side.length + 1);
+  /** A figure whose row `foot` is on the line. */
+  const figure = (key: string, h: number, foot: number) => {
+    scene.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    return { image: scene.add.image(0, 0, key, 0).setOrigin(0.5, (foot + 1) / h).setScale(K), frames: scene.textures.get(key).frameTotal - 1, faces: 1 as const };
+  };
+  // the soldiers' feet are two rows above the end of their picture, and so are the others'
   // a gun with its crew is for a battle, not for the road
   const gun = kind === 'artillery' && gunTeam(scene, side);
-  if (gun) return { image: scene.add.image(0, 0, gun, 0).setOrigin(0.5, 90 / 96).setScale(K / 2), frames: scene.textures.get(gun).frameTotal - 1, faces: 1, boat: false, size: GUN.size };
-  const walks = ['march', 'ride', 'colors'].includes(kind);
-  // wagons have a horse in front here, unlike on the map
-  const own = kind === 'wagon' ? `${side}-team` : who;
-  const size = SIZE[kind] ?? 1;
-  /** The figure, with its feet on the line. */
-  const figure = (key: string, frame: number) =>
-    (size === 1 ? scene.add.image(0, 0, key, frame) : scene.add.image(0, 0, fine(scene, key, 32), frame)).setOrigin(0.5, size === 1 ? 1 : 1 - (2 * (size - 1)) / size / 32).setScale(size === 1 ? K : (K * size) / FINE);
-  if ((walks || own !== who) && scene.textures.exists(own)) {
-    scene.textures.get(own).setFilter(Phaser.Textures.FilterMode.NEAREST);
-    return { image: figure(own, 0), frames: scene.textures.get(own).frameTotal - 1, faces: 1, boat: false, size };
+  if (gun) return { ...figure(gun, GUN.h, GUN.ground + 2), boat: false, long: GUN.long, stride: GUN.stride, funnels: [] };
+  const own = `intro-${who}`;
+  const big = BIG[kind];
+  if (big && scene.textures.exists(own)) {
+    const funnels = (FUNNELS[who] ?? []).map(([fx, fy]): [number, number] => [fx - big.w / 2, fy - big.h]);
+    const boat = funnels.length > 0;
+    return { ...figure(own, big.h, boat ? big.ground : big.ground + 2), boat, long: big.long, stride: big.stride, funnels };
+  }
+  if (kind === 'march' || kind === 'colors') {
+    const h = kind === 'colors' ? 48 : 32;
+    if (scene.textures.exists(who)) return { ...figure(who, h, h - 1), boat: false, long: MAN, funnels: [] };
   }
   // no walk of their own: they stand in a pose, and hop along
-  const type = walks ? (kind === 'ride' ? 'cavalry' : 'infantry') : kind;
+  const type = kind === 'rider' ? 'cavalry' : kind === 'monitor' ? 'ironclad' : kind === 'march' || kind === 'colors' ? 'infantry' : kind;
   const key = `${side}-${type}-poses`;
   if (!scene.textures.exists(key)) return null;
   const texture = scene.textures.get(key);
   texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
   const count = Math.floor(texture.getSourceImage().width / 32);
   for (let n = 0; n < count; n++) if (!texture.has(`p${n}`)) texture.add(`p${n}`, 0, n * 32, 0, 32, 32);
-  const boat = type === 'ironclad' || type === 'gunboat';
-  // wagons and ambulances keep to the first pose, which is the plain one
-  const pose = type === 'ambulance' ? 0 : i % count;
-  const image = size === 1 ? scene.add.image(0, 0, key, `p${pose}`).setOrigin(0.5, 1).setScale(K) : figure(key, pose);
-  return { image, frames: 0, faces: side === 'union' ? -1 : 1, boat, size };
+  const image = scene.add.image(0, 0, key, `p${type === 'ambulance' ? 0 : i % count}`).setOrigin(0.5, 1).setScale(K);
+  return { image, frames: 0, faces: side === 'union' ? -1 : 1, boat: type === 'ironclad' || type === 'gunboat', long: MAN, funnels: [] };
 }
 
 /** Play the opening of a campaign. Resolves when the player has seen it, or skipped it. */
@@ -373,27 +358,27 @@ function addColumn(scene: Phaser.Scene, stage: Phaser.GameObjects.Container, c: 
     const w = who && makeWalker(scene, who, i);
     if (!w) return [];
     stage.add(w.image);
-    if (w.boat) stacks.push(() => [(w.image.x - x) / K, (w.image.y - y) / K - 26 * w.size]);
+    for (const [fx, fy] of w.funnels) stacks.push(() => [(w.image.x - x) / K + (w.image.flipX ? -fx : fx), (w.image.y - y) / K + fy]);
     return [{ ...w, i }];
   });
   // where each is in the column: one after another, with the large ones given the room they take
-  const sizes = c.who.map((_, i) => walkers.find((w) => w.i === i)?.size ?? 1);
+  const longs = c.who.map((_, i) => walkers.find((w) => w.i === i)?.long ?? MAN);
   const back = [0];
-  for (let i = 1; i <= sizes.length; i++) back.push(back[i - 1] + Math.max(gap, 20 + 20 * (sizes[i - 1] + (sizes[i] ?? sizes[0]) - 2)));
+  for (let i = 1; i <= longs.length; i++) back.push(back[i - 1] + Math.max(gap, 8 + Math.round((longs[i - 1] + (longs[i] ?? longs[0])) / 2)));
   // the column comes round again when all of it has gone by
-  const round = Math.max(SCENE_W + 2 * EDGE, back[sizes.length]);
+  const round = Math.max(SCENE_W + 2 * EDGE, back[longs.length]);
   parts.push((t) => {
     shadow.clear().fillStyle(0x000000, 0.28);
-    for (const { image, frames, faces, boat, size, i } of walkers) {
+    for (const { image, frames, faces, boat, long, stride, i } of walkers) {
       // some are already in the picture when it opens
       const along = c.way ? ((t * speed + SCENE_W * 0.8 + EDGE - 42 - lag - back[i]) % round + round) % round - EDGE : (c.x ?? 40) + back[i];
       const at = c.way < 0 ? SCENE_W - along : along;
-      const step = t * 7 + i * 0.5;
+      const step = stride ? (t * speed * frames) / stride + i * 3 : t * 7 + i * 0.5;
       const hop = boat ? Math.round(Math.sin(t * 1.6 + i)) : c.way && frames < 2 && Math.floor(step) % 2 ? 1 : 0;
       const line = c.y ?? LAND_Y;
       image.setPosition(x + Math.round(at) * K, y + (line - hop) * K).setFlipX(c.way !== 0 && c.way !== faces);
       if (frames > 1) image.setFrame(c.way ? Math.floor(step) % frames : 0);
-      if (!boat) shadow.fillRect(image.x - 9 * size * K, y + (line - 3) * K, 18 * size * K, 2 * K);
+      if (!boat) shadow.fillRect(image.x - Math.round(Math.max(18, long * 0.9) / 2) * K, y + (line - 3) * K, Math.round(Math.max(18, long * 0.9)) * K, 2 * K);
     }
   });
 }

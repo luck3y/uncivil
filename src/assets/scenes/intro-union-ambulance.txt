@@ -1,0 +1,8 @@
+Made with PixelLab (create_image_pro, animated with animate_image_pixminimax) for the short scenes between campaigns, at the scenes' own pixel scale:
+one pixel here is one pixel of src/assets/scenes/story-*.png and of union-march.png. Transparent background, faces right.
+
+Frames: 8 of 120x56 in one row, a walk that loops, 1 to 8 and round again.
+Ground line: wheels and hooves stand on row 54 (from 0), one empty row below. For a still, use frame 8.
+
+A Union ambulance: blue box, canvas roof and curtains, red wheels, a plain yellow hospital flag that flutters, two brown horses. About 118 long and 52 high with the flag.
+The driver's head is the marching soldier's own; the flag was drawn by hand before it was animated.

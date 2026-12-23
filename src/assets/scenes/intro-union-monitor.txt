@@ -1,0 +1,4 @@
+The USS Monitor, painted by art/pixellab/build_intro.py for the opening of the navy's campaign: "a cheese box on a raft".
+One pixel here is one pixel of story-*.png and of union-march.png. Transparent background, faces right.
+
+Frame: 136x68, a still. The waterline is the bottom of the picture.

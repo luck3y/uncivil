@@ -15,8 +15,6 @@ ASSETS = HERE.parent.parent / 'src/assets'
 LOOPS = {
     'union-march': (7, 0, 5, 6),
     'confederate-march': (7, 4, 5, 6),
-    'union-ride': (4, 5, 6, 7),
-    'confederate-ride': (4, 5, 6, 7),
     'union-colors': (7, 0, 5, 6),
     'confederate-colors': (7, 0, 5, 6),
 }

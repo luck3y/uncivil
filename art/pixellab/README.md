@@ -176,6 +176,9 @@ and have `build_portraits.py` paste them in after Pennypacker. People whose batt
 `cliff-sheet.png` has rocky shores and river bluffs, from [cliff-prompts.md](cliff-prompts.md). The game uses its four long strips; the rocks in the
 water, boulders, tree trunk and path are not used yet.
 
+The `intro-*.png` figures are the riders, wagons and boats of the campaigns' opening scenes, made by Claude with PixelLab at the scenes'
+own pixel scale, next to the marching soldiers. `build_intro.py` fits them for `src/assets/scenes` and paints the Monitor.
+
 `campaign-map.png` was the map of the war on the campaign screen until [art/maps](../maps/build_maps.py) took over, made from [campaign-map-prompt.md](campaign-map-prompt.md).
 
 `battle-markers.png` holds the crossed sabers that mark the battles on that map, made from [battle-markers-prompt.md](battle-markers-prompt.md).

@@ -1,0 +1,8 @@
+Made with PixelLab (create_image_pro, animated with animate_image_pixminimax) for the short scenes between campaigns, at the scenes' own pixel scale:
+one pixel here is one pixel of src/assets/scenes/story-*.png and of union-march.png. Transparent background, faces right.
+
+Frames: 8 of 120x56 in one row, a walk that loops, 1 to 8 and round again.
+Ground line: wheels and hooves stand on row 54 (from 0), one empty row below. For a still, use frame 8.
+
+A Confederate army wagon: plain wooden box, dirty patched canvas, a driver in a slouch hat, two brown mules. About 114 long and 51 high.
+The driver's face is the marching soldier's own.
