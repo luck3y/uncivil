@@ -8,8 +8,7 @@ export const MAP_Y = 52;
 export const PANEL_X = 984;
 export const PANEL_W = GAME_W - PANEL_X - 8;
 
-/** The type of the newspapers. Everything else is in pixel lettering. */
-export const FONT = 'Georgia, "Times New Roman", serif';
+/** The pixel lettering of everything, but for the newspapers' headlines (paperArt.ts). */
 const PIXEL = 'VT323, Georgia, serif';
 
 /** Pixel lettering. Its letters are narrow and small for their size, so it is drawn larger: `size` is what Georgia would need. */

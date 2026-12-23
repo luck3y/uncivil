@@ -1,7 +1,7 @@
 # Newspaper pictures
 
 All of these come from Wikimedia Commons, which lists them as public domain or, where noted,
-as having no known copyright restrictions. They are cropped, reduced and turned grey for the game.
+as having no known copyright restrictions. They are cropped, reduced and turned grey for the game, which prints them as pixel art in a few inks (`src/ui/paperArt.ts`).
 
 | File | By | Status | Source |
 | --- | --- | --- | --- |

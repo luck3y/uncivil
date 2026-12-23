@@ -5,7 +5,8 @@ import { sfx } from '../audio/sfx';
 import type { BattleRecord } from '../campaign';
 import type { Scenario, Side } from '../engine/types';
 import { CAMPAIGN_OPENING, PAPERS, SUMTER_PRINT, type PaperPicture } from '../scenario/papers';
-import { FONT, GAME_H, GAME_W, SIDE_COLORS } from './theme';
+import { engraving, sheet, type } from './paperArt';
+import { GAME_H, GAME_W, lettering, SIDE_COLORS } from './theme';
 import { makeButton } from './widgets';
 import { wanted as onPhone } from './phoneView';
 
@@ -140,7 +141,6 @@ const H = 614;
 const PAD = 30;
 const INK = '#26211a';
 const FAINT = '#5d5341';
-const PAPER = 0xf1e8d0;
 const MIDDLE = { x: GAME_W / 2, y: 324 };
 
 const textureKey = (p: PaperPicture) => `paper-${p.file}`;
@@ -258,58 +258,64 @@ function print(scene: Phaser.Scene, page: FrontPage): Phaser.GameObjects.Contain
   const L = -W / 2 + PAD;
   const R = W / 2 - PAD;
   const top = -H / 2;
+  c.add([
+    sheet(scene, W, H).setPosition(9, 11).setTint(0x000000).setAlpha(0.35),
+    sheet(scene, W, H).setPosition(5, 5).setFlip(true, true).setTint(0xcdbd95), // the pages behind
+    sheet(scene, W, H),
+  ]);
   const g = scene.add.graphics();
-  g.fillStyle(0x000000, 0.35).fillRect(-W / 2 + 7, top + 9, W, H);
-  g.fillStyle(0xd9cba6, 1).fillRect(-W / 2 + 3, top + 4, W, H); // the pages behind
-  g.fillStyle(PAPER, 1).fillRect(-W / 2, top, W, H);
-  g.lineStyle(1, 0xb7a77f, 1).strokeRect(-W / 2, top, W, H);
   c.add(g);
-  const rule = (y: number, thick = 1) => g.fillStyle(0x26211a, 1).fillRect(L, y, R - L, thick);
+  const rule = (y: number, thick = 2) => g.fillStyle(0x26211a, 1).fillRect(L, y, R - L, thick);
+  /** A frame, drawn as four bars so that its corners are square. */
+  const frame = (x: number, y: number, w: number, h: number, thick = 2) => g.fillStyle(0x26211a, 1).fillRect(x, y, w, thick).fillRect(x, y + h - thick, w, thick).fillRect(x, y, thick, h).fillRect(x + w - thick, y, thick, h);
   const text = (x: number, y: number, s: string, size: number, style = '', color = INK) => {
-    const t = scene.add.text(x, y, s, { fontFamily: FONT, fontSize: `${size}px`, color, fontStyle: style });
+    const t = scene.add.text(x, y, s, { ...lettering(size, style), color });
     c.add(t);
     return t;
   };
 
-  text(0, top + 14, 'The Camp Courier', 42, 'bold').setOrigin(0.5, 0);
-  rule(top + 68, 3);
-  if (page.banner) g.fillStyle(0x26211a, 1).fillRect(L, top + 68, R - L, 28);
+  const name = type(scene, 'The Camp Courier', 42, R - L, INK).setOrigin(0.5, 0).setPosition(0, top + 9);
+  c.add(name);
+  rule(top + 66, 4);
+  if (page.banner) g.fillStyle(0x26211a, 1).fillRect(L, top + 66, R - L, 32);
   const strip = page.banner ? '#f1e8d0' : INK;
   const edge = page.banner ? 10 : 0;
-  text(L + edge, top + 74, page.dateline, 13, 'italic', strip);
+  text(L + edge, top + 82, page.dateline, 14, '', strip).setOrigin(0, 0.5);
   if (page.banner) text(R - edge, top + 82, page.banner, 18, 'bold', strip).setOrigin(1, 0.5);
-  else text(R, top + 74, 'Late edition  ·  Price two cents', 13, 'italic').setOrigin(1, 0);
-  rule(top + 95);
+  else text(R, top + 82, 'Late edition  ·  Price two cents', 14).setOrigin(1, 0.5);
+  rule(top + 96);
 
-  const headline = text(0, top + 102, page.headline, 46, 'bold').setOrigin(0.5, 0);
-  if (headline.width > R - L) headline.setFontSize(Math.floor((46 * (R - L)) / headline.width));
-  const deck = text(0, headline.y + headline.height + 2, page.deck, 19, 'italic').setOrigin(0.5, 0);
-  const y = deck.y + deck.height + 10;
+  const headline = type(scene, page.headline, 48, R - L, INK).setOrigin(0.5, 0).setPosition(0, top + 104);
+  c.add(headline);
+  const deck = text(0, Math.round(headline.y + headline.displayHeight), page.deck, 19).setOrigin(0.5, 0);
+  if (deck.width > R - L) deck.setScale((R - L) / deck.width);
+  const y = Math.round(deck.y + deck.displayHeight + 8);
   rule(y);
 
   // picture, caption and box on the left; the story on the right
   const colW = 352;
   const gap = 26;
   const bottom = H / 2 - 24;
-  const box = text(L + colW / 2, 0, page.box, 14, 'bold').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(colW - 24).setLineSpacing(2);
-  const boxH = box.height + 16;
+  const box = text(L + colW / 2, 0, page.box, 15, 'bold').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(colW - 28).setLineSpacing(0);
+  const boxH = Math.round(box.height) + 18;
   const boxY = bottom - boxH;
-  box.setY(boxY + 8);
-  g.lineStyle(1.5, 0x26211a, 1).strokeRect(L, boxY, colW, boxH);
-  g.lineStyle(0.5, 0x26211a, 1).strokeRect(L + 3, boxY + 3, colW - 6, boxH - 6);
+  box.setY(boxY + 9);
+  frame(L, boxY, colW, boxH);
+  frame(L + 4, boxY + 4, colW - 8, boxH - 8);
   const p = page.picture;
   if (p && scene.textures.exists(textureKey(p))) {
-    const caption = text(L + colW / 2, 0, p.caption, 12.5, 'italic', FAINT).setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(colW - 10);
+    const caption = text(L + colW / 2, 0, p.caption, 14, '', FAINT).setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(colW - 10);
     const room = boxY - y - 14 - caption.height - 16;
-    const img = scene.add.image(L + colW / 2, y + 14, textureKey(p)).setOrigin(0.5, 0).setTint(PAPER);
-    img.setScale(Math.min(colW / img.width, room / img.height));
+    const img = engraving(scene, textureKey(p), colW - 8, room - 8).setOrigin(0.5, 0);
+    img.setPosition(L + colW / 2, y + 16);
     c.add(img);
-    g.lineStyle(2, 0x26211a, 1).strokeRect(img.x - img.displayWidth / 2 - 1, img.y - 1, img.displayWidth + 2, img.displayHeight + 2);
-    caption.setY(img.y + img.displayHeight + 5);
+    frame(Math.round(img.x - img.displayWidth / 2) - 4, img.y - 4, img.displayWidth + 8, img.displayHeight + 8);
+    caption.setY(img.y + img.displayHeight + 7);
   }
-  g.fillStyle(0x8b7d5a, 1).fillRect(L + colW + gap / 2, y + 12, 1, bottom - y - 12);
-  const story = text(L + colW + gap, y + 12, page.text, 20).setWordWrapWidth(R - L - colW - gap).setLineSpacing(3);
-  for (let size = 19; size >= 13 && story.y + story.height > bottom; size--) story.setFontSize(size);
+  g.fillStyle(0x8b7d5a, 1);
+  for (let d = y + 14; d < bottom; d += 8) g.fillRect(L + colW + gap / 2 - 1, d, 2, 4);
+  const story = text(L + colW + gap, y + 12, page.text, 20).setWordWrapWidth(R - L - colW - gap).setLineSpacing(1);
+  for (let size = 19; size >= 13 && story.y + story.height > bottom; size--) story.setFontSize(lettering(size).fontSize);
   return c;
 }
 
@@ -368,11 +374,11 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, spin, ex
       const y = phone ? (extra ? 632 : 648) : extra ? 648 : 655;
       const x0 = (GAME_W + gap - buttons.length * (w + gap)) / 2;
       buttons.forEach(([label, go], i) => layer.add(makeButton(scene, x0 + i * (w + gap), y, w, h, label, go, { fontSize: phone ? 20 : 17 })));
-      if (extra) layer.add(scene.add.text(GAME_W / 2, 707, extra.note, { fontFamily: FONT, fontSize: '13px', color: '#fff8e0', fontStyle: 'italic' }).setOrigin(0.5));
+      if (extra) layer.add(scene.add.text(GAME_W / 2, 707, extra.note, { ...lettering(14), color: '#fff8e0' }).setOrigin(0.5));
       keys?.on('keydown-SPACE', onward);
       keys?.on('keydown-ENTER', onward);
     };
-    const tilt = -1.2;
+    const tilt = 0; // lying straight, or its pixels would blur
     paper.setAngle(tilt);
     if (!spin) return landed();
     sfx.play((s, t) => s.newspaper(t, 1.1));
