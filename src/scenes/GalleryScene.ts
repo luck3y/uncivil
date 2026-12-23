@@ -7,6 +7,7 @@ import { leadsInBattle } from '../scenario/forces';
 import { everyone, type Person, type Tab } from '../scenario/people';
 import type { Story } from '../scenario/stories';
 import { drawBackdrop, drawHeading } from '../ui/menu';
+import { enlarge, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
 import { addAudioControls } from '../ui/musicToggle';
 import { openPage } from '../ui/newspaper';
 import { BONUS_EFFECT, bonusOfCharacter } from '../engine/bonus';
@@ -17,16 +18,28 @@ import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 import { onTap } from '../ui/touch';
 
-const COLS = 8;
-const ROWS = 3;
-const CELL_W = 145;
-const CELL_H = 182;
-const LEFT = 48;
-const TOP = 88;
 const FAINT = '#6b5d42';
 
-const TUNE_H = 68;
-const TUNE_ROWS = 8;
+/** Where the portraits and the list of tunes go: how many, how large, and `k` times the size of the desktop's. */
+interface Layout {
+  cols: number;
+  rows: number;
+  cellW: number;
+  cellH: number;
+  left: number;
+  top: number;
+  k: number;
+  tuneW: number;
+  tuneH: number;
+  tuneRows: number;
+}
+const DESKTOP: Layout = { cols: 8, rows: 3, cellW: 145, cellH: 182, left: 48, top: 88, k: 1, tuneW: 1140, tuneH: 68, tuneRows: 8 };
+/** As many portraits to a row as the phone is wide enough for, a little larger. */
+function phoneLayout(phone: PhoneScreen): Layout {
+  const w = phone.w - 100;
+  const cols = Math.floor(w / 172);
+  return { cols, rows: 3, cellW: w / cols, cellH: 203, left: phone.left + 24, top: PHONE_TOP + 8, k: 1.13, tuneW: w, tuneH: 100, tuneRows: 6 };
+}
 const WHERE = { menus: 'Menus', campaign: 'Campaign map', battle: 'Battles', defeat: 'After a defeat', costly: 'After a costly battle' };
 
 const TABS: [Tab | 'music', string][] = [
@@ -39,6 +52,8 @@ const TABS: [Tab | 'music', string][] = [
 
 /** Everyone in the game, with a closer look at each, and all the music to listen to. A portrait that is still drawn in code is marked, so it is plain which are left to make. */
 export class GalleryScene extends Phaser.Scene {
+  private phone: PhoneScreen | null = null;
+  private at: Layout = DESKTOP;
   private tab: Tab | 'music' = 'union';
   /** The first row of portraits on the screen. */
   private row = 0;
@@ -88,54 +103,65 @@ export class GalleryScene extends Phaser.Scene {
         ],
         story: { quote: 'Somewhere out there is a field with your name on it. And my claw on it.', note: 'Not in any history book. The history books were badly researched.' },
       });
-    drawBackdrop(this);
-    drawHeading(this, 'Gallery');
+    const phone = (this.phone = phoneScreen(this));
+    this.at = phone ? phoneLayout(phone) : DESKTOP;
+    drawBackdrop(this, phone);
+    if (!phone) drawHeading(this, 'Gallery');
     music.play('title');
-    addAudioControls(this, GAME_W - 134, 14, 206, GAME_H - 52, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }));
+    const options = addAudioControls(this, GAME_W - 134, 14, 206, GAME_H - 52, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     const off = music.onChange(() => this.tab === 'music' && this.followTune());
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       off();
       sfx.hush();
     });
-    panel(this, 30, 76, 1220, 568);
+    // the row of tabs; on a phone between the way back and the options
+    const bar = phone ? { x: phone.left + 172, y: 7, step: (phone.w - 172 - 180) / TABS.length, h: 70 } : { x: 222, y: 18, step: 166, h: 44 };
+    const tabW = bar.step - 8;
+    if (phone) {
+      this.add.rectangle(phone.left, 0, phone.w, 84, 0x2b2419, 0.88).setOrigin(0);
+      panel(this, phone.left + 10, PHONE_TOP, phone.w - 20, PHONE_BOTTOM - PHONE_TOP);
+      makeButton(this, phone.left + 10, 7, 150, 70, 'Menu', () => this.scene.start('title'), { fontSize: 23 });
+      makeButton(this, phone.right - 170, 7, 160, 70, 'Options', () => options.toggle(0, 0), { fontSize: 23 });
+    } else panel(this, 30, 76, 1220, 568);
 
     const marks = this.add.graphics().setDepth(1);
     const choose = (i: number) => {
       this.tab = TABS[i][0];
       if (this.tab !== 'music') music.play('title'); // whatever was picked on the Music tab stops
-      marks.clear().lineStyle(4, 0xf0b92c, 1).strokeRect(222 + i * 166, 18, 158, 44);
+      marks.clear().lineStyle(4, 0xf0b92c, 1).strokeRect(bar.x + i * bar.step, bar.y, tabW, bar.h);
       const listening = this.tab === 'music';
       this.tuneBar.reset(listening ? this.tunes().length : 1);
-      this.bar.reset(listening ? 1 : Math.ceil(this.shown().length / COLS));
+      this.bar.reset(listening ? 1 : Math.ceil(this.shown().length / this.at.cols));
     };
     TABS.forEach(([tab, name], i) => {
       const count = tab === 'music' ? this.tunes().length : this.people.filter((p) => p.tab === tab).length;
-      makeButton(this, 222 + i * 166, 18, 158, 44, `${name} (${count})`, () => choose(i), { look: tab === 'union' ? 'blue' : tab === 'confederate' ? 'red' : 'cream', fontSize: 15 });
+      makeButton(this, bar.x + i * bar.step, bar.y, tabW, bar.h, `${name} (${count})`, () => choose(i), { look: tab === 'union' ? 'blue' : tab === 'confederate' ? 'red' : 'cream', fontSize: phone ? 21 : 15 });
     });
-    makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
+    if (!phone) makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
 
-    this.bar = makeScrollbar(this, 1204, 92, 536, {
+    const [sx, sy, sh, drag] = phone ? [phone.right - 58, PHONE_TOP + 12, PHONE_BOTTOM - PHONE_TOP - 24, phone.w - 80] : [1204, 92, 536, 1180];
+    this.bar = makeScrollbar(this, sx, sy, sh, {
       total: 1,
-      visible: ROWS,
+      visible: this.at.rows,
       onScroll: (row) => {
         this.row = row;
         this.showRows();
       },
       paused: () => !!this.detail,
-      drag: 1180,
+      drag,
     });
-    this.tuneBar = makeScrollbar(this, 1204, 92, 536, {
+    this.tuneBar = makeScrollbar(this, sx, sy, sh, {
       total: 1,
-      visible: TUNE_ROWS,
+      visible: this.at.tuneRows,
       onScroll: (row) => {
         this.tuneRow = row;
         if (this.tab === 'music') this.showRows();
       },
-      drag: 1180,
+      drag,
     });
     const step = (people: number, rows: number) => (this.detail ? this.turnDetail(people) : this.tab === 'music' ? this.tuneBar.scrollTo(this.tuneRow + rows) : this.bar.scrollTo(this.row + rows));
-    this.input.keyboard?.on('keydown-LEFT', () => step(-1, -ROWS));
-    this.input.keyboard?.on('keydown-RIGHT', () => step(1, ROWS));
+    this.input.keyboard?.on('keydown-LEFT', () => step(-1, -this.at.rows));
+    this.input.keyboard?.on('keydown-RIGHT', () => step(1, this.at.rows));
     this.input.keyboard?.on('keydown-UP', () => step(-1, -1));
     this.input.keyboard?.on('keydown-DOWN', () => step(1, 1));
     this.input.keyboard?.on('keydown-ESC', () => (this.detail ? this.closeDetail() : this.scene.start('title')));
@@ -155,31 +181,36 @@ export class GalleryScene extends Phaser.Scene {
   private followTune() {
     const at = this.tunes().findIndex((t) => t.id === music.current?.id);
     if (at >= 0 && at < this.tuneRow) this.tuneBar.scrollTo(at);
-    else if (at >= this.tuneRow + TUNE_ROWS) this.tuneBar.scrollTo(at - TUNE_ROWS + 1);
+    else if (at >= this.tuneRow + this.at.tuneRows) this.tuneBar.scrollTo(at - this.at.tuneRows + 1);
     this.showRows();
   }
 
   private showTunes(grid: Phaser.GameObjects.Container) {
     const tunes = this.tunes();
     const now = music.current?.id;
-    tunes.slice(this.tuneRow, this.tuneRow + TUNE_ROWS).forEach((t, n) => {
+    const { left, top, tuneW, tuneH, tuneRows } = this.at;
+    const big = !!this.phone;
+    const [bw, bh] = big ? [140, 76] : [96, 42]; // the Play button
+    const [y1, y2, s1, s2] = big ? [14, 54, 26, 19] : [8, 34, 20, 15];
+    tunes.slice(this.tuneRow, this.tuneRow + tuneRows).forEach((t, n) => {
       const i = this.tuneRow + n;
-      const y = TOP + n * TUNE_H;
+      const y = top + n * tuneH;
       const on = t.id === now;
       if (on) {
-        grid.add(this.add.rectangle(LEFT, y, 1140, TUNE_H - 6, 0xf0b92c, 0.28).setOrigin(0));
-        grid.add((this.progress = this.add.rectangle(LEFT, y + TUNE_H - 10, 1140, 4, 0xb8860b).setOrigin(0).setScale(0, 1)));
+        grid.add(this.add.rectangle(left, y, tuneW, tuneH - 6, 0xf0b92c, 0.28).setOrigin(0));
+        grid.add((this.progress = this.add.rectangle(left, y + tuneH - 10, tuneW, 4, 0xb8860b).setOrigin(0).setScale(0, 1)));
       }
       const seconds = Math.round(tuneLength(t));
       const where = t === CRAB_TUNE ? 'The giant crab' : WHERE[t.where ?? 'battle'] + (t.side ? `  ·  ${SIDE_COLORS[t.side].name}` : '');
       grid.add([
-        makeButton(this, LEFT + 10, y + 9, 96, 42, on ? 'Stop' : 'Play', () => (on ? music.stop() : music.playChosen([...tunes.slice(i), ...tunes.slice(0, i)])), { look: on ? 'gold' : 'cream', fontSize: 17 }),
-        this.add.text(LEFT + 126, y + 8, t.title, { ...lettering(20, 'bold'), color: INK }),
-        this.add.text(LEFT + 126, y + 34, t.note, { ...lettering(15), color: FAINT }),
-        this.add.text(LEFT + 1120, y + 8, where, { ...lettering(17, 'bold'), color: INK }).setOrigin(1, 0),
-        this.add.text(LEFT + 1120, y + 34, `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`, { ...lettering(15), color: FAINT }).setOrigin(1, 0),
+        makeButton(this, left + 10, y + 9, bw, bh, on ? 'Stop' : 'Play', () => (on ? music.stop() : music.playChosen([...tunes.slice(i), ...tunes.slice(0, i)])), { look: on ? 'gold' : 'cream', fontSize: big ? 24 : 17 }),
+        this.add.text(left + bw + 30, y + y1, t.title, { ...lettering(s1, 'bold'), color: INK }),
+        this.add.text(left + bw + 30, y + y2, t.note, { ...lettering(s2), color: FAINT }),
+        this.add.text(left + tuneW - 20, y + y1, where, { ...lettering(big ? 21 : 17, 'bold'), color: INK }).setOrigin(1, 0),
+        this.add.text(left + tuneW - 20, y + y2, `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`, { ...lettering(s2), color: FAINT }).setOrigin(1, 0),
       ]);
     });
+    if (big) return;
     grid.add((this.foot = this.add.text(GAME_W / 2, GAME_H - 41, this.footText(), { ...lettering(18, 'bold'), color: '#fff8e0' }).setOrigin(0.5).setStroke('#1b1712', 5)));
   }
 
@@ -199,18 +230,20 @@ export class GalleryScene extends Phaser.Scene {
     this.grid?.destroy();
     const grid = (this.grid = this.add.container(0, 0));
     if (this.tab === 'music') return this.showTunes(grid);
+    const { cols, rows, cellW, cellH, left, top, k } = this.at;
     const all = this.shown();
-    const from = this.row * COLS;
-    const people = all.slice(from, from + ROWS * COLS);
+    const from = this.row * cols;
+    const people = all.slice(from, from + rows * cols);
     people.forEach((p, i) => {
-      const x = LEFT + (i % COLS) * CELL_W + CELL_W / 2;
-      const y = TOP + Math.floor(i / COLS) * CELL_H;
-      const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - 55, y + 1, 110, 138).setVisible(false);
+      const x = left + (i % cols) * cellW + cellW / 2;
+      const y = top + Math.floor(i / cols) * cellH;
+      const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - 55 * k, y + 1, 110 * k, 138 * k).setVisible(false);
       const name = this.add
-        .text(x, y + 143, p.character.name, { ...lettering(13, 'bold'), color: INK, align: 'center' })
+        .text(x, y + 143 * k, p.character.name, { ...lettering(this.phone ? 17 : 13, 'bold'), color: INK, align: 'center' })
         .setOrigin(0.5, 0)
-        .setWordWrapWidth(CELL_W - 6);
-      const zone = this.add.zone(x, y + CELL_H / 2, CELL_W - 6, CELL_H - 4).setInteractive({ useHandCursor: true });
+        .setWordWrapWidth(this.phone ? 0 : cellW - 6);
+      if (this.phone) name.setScale(Math.min(1, (cellW - 8) / name.width));
+      const zone = this.add.zone(x, y + cellH / 2, cellW - 6, cellH - 4).setInteractive({ useHandCursor: true });
       zone.on('pointerover', () => mark.setVisible(true));
       zone.on('pointerout', () => mark.setVisible(false));
       onTap(zone, () => {
@@ -218,9 +251,10 @@ export class GalleryScene extends Phaser.Scene {
         sfx.play((s, t) => s.beep(t));
         this.showDetail(p);
       });
-      grid.add([makePortrait(this, p.character, x, y + 70, 132), mark, name, zone]);
-      if (isDrawn(p.character)) grid.add(this.drawnTag(x, y + 124));
+      grid.add([makePortrait(this, p.character, x, y + 70 * k, 132 * k), mark, name, zone]);
+      if (isDrawn(p.character)) grid.add(this.drawnTag(x, y + 124 * k));
     });
+    if (this.phone) return;
     const drawn = all.filter((p) => isDrawn(p.character)).length;
     const count = (people.length < all.length ? `${from + 1}-${from + people.length} of ${all.length}` : `${all.length} people`) + (drawn ? `  ·  ${drawn} still drawn` : '');
     grid.add(this.add.text(GAME_W / 2, GAME_H - 41, count, { ...lettering(18, 'bold'), color: '#fff8e0' }).setOrigin(0.5).setStroke('#1b1712', 5));
@@ -259,9 +293,9 @@ export class GalleryScene extends Phaser.Scene {
     const at = all.findIndex((p) => p.character.id === this.detail?.name);
     const next = (at + by + all.length) % all.length;
     // keep whoever it is in view behind the panel
-    const row = Math.floor(next / COLS);
+    const row = Math.floor(next / this.at.cols);
     if (row < this.row) this.bar.scrollTo(row);
-    else if (row >= this.row + ROWS) this.bar.scrollTo(row - ROWS + 1);
+    else if (row >= this.row + this.at.rows) this.bar.scrollTo(row - this.at.rows + 1);
     this.showDetail(all[next]);
   }
 
@@ -273,7 +307,7 @@ export class GalleryScene extends Phaser.Scene {
     const h = 560;
     const x = (GAME_W - w) / 2;
     const y = 80;
-    const shade = this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
+    const shade = this.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
     shade.on('pointerdown', () => this.closeDetail());
     const paper = this.add.zone(x, y, w, h).setOrigin(0).setInteractive();
     layer.add([shade, paper, panel(this, x, y, w, h), makePortrait(this, ch, x + 134, y + 164, 264)]);
@@ -353,5 +387,6 @@ export class GalleryScene extends Phaser.Scene {
     ]);
     const page = p.wikipedia;
     if (page) layer.add(makeButton(this, x + 294, by, 364, 48, 'Find out more on Wikipedia', () => openPage(page), { look: 'gold', fontSize: 18 }));
+    if (this.phone) enlarge(layer, 1.25, y + h / 2);
   }
 }

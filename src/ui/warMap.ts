@@ -270,7 +270,9 @@ function star(x: number, y: number, outer: number, inner: number): Phaser.Math.V
  * moves the map, and buttons zoom, or show the whole map or one theater. Each of `routes` is a list of battles, by id,
  * joined by a line in that order. Returns everything it made.
  */
-export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: MapMarker[], routes: string[][] = []): Phaser.GameObjects.GameObject[] {
+export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: MapMarker[], routes: string[][] = [], lens?: Phaser.Cameras.Scene2D.Camera): Phaser.GameObjects.GameObject[] {
+  /** Where a pointer is on the map, which a phone looks at through a camera of its own. */
+  const spotted = (p: Phaser.Input.Pointer): { x: number; y: number } => (lens ? lens.getWorldPoint(p.x, p.y) : p);
   const left = x;
   const top = y;
   const picture = scene.textures.exists(WAR_MAP_KEY);
@@ -445,7 +447,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
       }
     }
     const hoverable = (p: Phaser.Math.Vector2, r: number, label: string, twice: boolean, onClick?: () => void) => {
-      const zone = scene.add.zone(p.x, p.y, 2 * r + 2, 2 * r + 2).setInteractive({ useHandCursor: !!onClick });
+      const zone = scene.add.zone(p.x, p.y, 2 * r + (lens ? 12 : 2), 2 * r + (lens ? 12 : 2)).setInteractive({ useHandCursor: !!onClick });
       layer.push(zone);
       const tell = () => {
         tipText.setText(inWords(label));
@@ -539,18 +541,21 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
     render();
   };
 
-  const over = (p: Phaser.Input.Pointer) => p.x >= left && p.x <= left + MAP_W && p.y >= top && p.y <= top + MAP_H;
-  const onWheel = (p: Phaser.Input.Pointer, _over: unknown, _dx: number, dy: number) => {
+  const over = (p: { x: number; y: number }) => p.x >= left && p.x <= left + MAP_W && p.y >= top && p.y <= top + MAP_H;
+  const onWheel = (pointer: Phaser.Input.Pointer, _over: unknown, _dx: number, dy: number) => {
+    const p = spotted(pointer);
     if (over(p) && dy) zoomAt(p.x, p.y, dy < 0 ? 1.25 : 0.8);
   };
   let drag: { x: number; y: number } | null = null;
   let spread = 0; // how far apart two fingers were, while they zoom
-  pad.on('pointerdown', (p: Phaser.Input.Pointer) => {
+  pad.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+    const p = spotted(pointer);
     drag = { x: p.x, y: p.y };
     named = '';
   });
-  const onMove = (p: Phaser.Input.Pointer) => {
-    const fingers = scene.input.manager.pointers.filter((f) => f.wasTouch && f.isDown && over(f));
+  const onMove = (pointer: Phaser.Input.Pointer) => {
+    const p = spotted(pointer);
+    const fingers = scene.input.manager.pointers.filter((f) => f.wasTouch && f.isDown).map(spotted).filter(over);
     if (fingers.length === 2) {
       const [a, b] = fingers;
       const now = Phaser.Math.Distance.BetweenPoints(a, b);
@@ -560,7 +565,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
       drag = null;
       return;
     }
-    if (!drag || !p.isDown) return;
+    if (!drag || !pointer.isDown) return;
     if (Math.abs(p.x - drag.x) + Math.abs(p.y - drag.y) < 3) return;
     view.cx -= (p.x - drag.x) / view.zoom;
     view.cy -= (p.y - drag.y) / view.zoom;
@@ -588,12 +593,13 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
   pad.once(Phaser.GameObjects.Events.DESTROY, done);
 
   // buttons: zoom in the top right corner, over the sea; views in the top left, over the plains
+  const tall = lens ? 42 : 30;
   const button = (bx: number, by: number, w: number, label: string, act: () => void) => {
-    const b = makeButton(scene, bx, by, w, 30, label, act, { fontSize: label.length > 2 ? 14 : 20 }).setDepth(30);
+    const b = makeButton(scene, bx, by, w, tall, label, act, { fontSize: label.length > 2 ? 14 : 20 }).setDepth(30);
     made.push(b);
   };
-  button(left + MAP_W - 44, top + 8, 36, '+', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1.5));
-  button(left + MAP_W - 44, top + 44, 36, '−', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1 / 1.5));
+  button(left + MAP_W - (lens ? 58 : 44), top + 8, lens ? 50 : 36, '+', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1.5));
+  button(left + MAP_W - (lens ? 58 : 44), top + 14 + tall, lens ? 50 : 36, '−', () => zoomAt(left + MAP_W / 2, top + MAP_H / 2, 1 / 1.5));
   button(left + 8, top + 8, 66, 'All', () => show());
   button(left + 80, top + 8, 66, 'West', () => show('West'));
   button(left + 152, top + 8, 66, 'East', () => show('East'));

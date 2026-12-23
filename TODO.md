@@ -10,9 +10,8 @@ they come up.
 
 ## Phones and tablets
 
-Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layout for battles (`src/ui/phoneView.ts`) are done; next, in this order:
+Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts for battles (`src/ui/phoneView.ts`) and menus (`src/ui/phoneMenu.ts`) are done; next, in this order:
 
-- [ ] **Phone menus:** the main menu, battle list, orders, campaign, Options and Gallery with bigger buttons and letters.
 - [ ] **Try the phone layout on real phones.** So far it has only been tried with pretended touches in a browser.
 - [ ] **Held upright**, if it is wanted.
 

@@ -3,6 +3,8 @@
 import * as Phaser from 'phaser';
 import { applySave, describe, downloadSave, pickFile, readSave, resetGame, type SaveFile } from '../saves';
 import { GAME_H, GAME_W, INK, lettering } from './theme';
+import { enlarge } from './phoneMenu';
+import { wanted as onPhone } from './phoneView';
 import { dialogPanel, makeButton, plaque } from './widgets';
 
 const FAINT = '#6b5d42';
@@ -70,6 +72,7 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
   };
 
   main();
+  if (onPhone()) enlarge(layer, 1.55, y + h / 2 - 8);
   scene.input.keyboard?.once('keydown-ESC', close);
   return layer;
 }

@@ -160,18 +160,24 @@ export function makeButton(
   return c;
 }
 
+/** Where the pointer is for something in `c`'s place, also when what holds it has been moved or enlarged. */
+function pointIn(c: Phaser.GameObjects.Container, p: Phaser.Input.Pointer): { x: number; y: number } {
+  const holder = c.parentContainer;
+  return holder ? holder.getWorldTransformMatrix().applyInverse(p.worldX, p.worldY) : { x: p.worldX, y: p.worldY };
+}
+
 export interface Slider extends Phaser.GameObjects.Container {
   /** Redraw after the value or dimming changed elsewhere. */
   refresh(): void;
 }
 
-/** A horizontal 0-1 slider. Click or drag anywhere on the track. */
+/** A horizontal 0-1 slider. Click or drag anywhere on the track, or up to half of `reach` above or below it. */
 export function makeSlider(
   scene: Phaser.Scene,
   x: number,
   y: number,
   w: number,
-  opts: { get: () => number; set: (v: number) => void; dimmed?: () => boolean; onRelease?: () => void },
+  opts: { get: () => number; set: (v: number) => void; dimmed?: () => boolean; onRelease?: () => void; reach?: number },
 ): Slider {
   const c = scene.add.container(x, y) as Slider;
   const art = hasSliderArt(scene);
@@ -198,8 +204,8 @@ export function makeSlider(
   };
   let dragging = false;
   const follow = (p: Phaser.Input.Pointer) => {
-    // whole percents; c.parentContainer is only ever placed at 0,0
-    opts.set(Math.round(Phaser.Math.Clamp((p.worldX - x) / w, 0, 1) * 100) / 100);
+    // whole percents
+    opts.set(Math.round(Phaser.Math.Clamp((pointIn(c, p).x - x) / w, 0, 1) * 100) / 100);
     draw();
   };
   const onMove = (p: Phaser.Input.Pointer) => dragging && follow(p);
@@ -208,7 +214,7 @@ export function makeSlider(
     dragging = false;
     opts.onRelease?.();
   };
-  const zone = scene.add.zone(w / 2, 0, w + 24, 28).setInteractive({ useHandCursor: true });
+  const zone = scene.add.zone(w / 2, 0, w + 24, opts.reach ?? 28).setInteractive({ useHandCursor: true });
   c.add(zone);
   zone.on('pointerdown', (p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
     ev.stopPropagation();
@@ -331,11 +337,11 @@ export function makeScrollbar(
   let held: number | null = null;
   const follow = (p: Phaser.Input.Pointer) => {
     if (held === null || !last()) return;
-    c.scrollTo(((p.worldY - y - W - 4 - held) / (room - blockH())) * last());
+    c.scrollTo(((pointIn(c, p).y - y - W - 4 - held) / (room - blockH())) * last());
   };
   trackZone.on('pointerdown', (p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
     ev.stopPropagation();
-    const inside = p.worldY - y - block.y;
+    const inside = pointIn(c, p).y - y - block.y;
     held = inside >= 0 && inside <= blockH() ? inside : blockH() / 2;
     follow(p);
   });
@@ -344,12 +350,13 @@ export function makeScrollbar(
   let slide: { at: number; row: number } | null = null;
   const press = (p: Phaser.Input.Pointer, objects: Phaser.GameObjects.GameObject[]) => {
     slide = null;
-    const inside = opts.drag && p.worldX < x && p.worldX > x - opts.drag && p.worldY >= y && p.worldY <= y + h;
-    if (p.wasTouch && inside && c.visible && !objects.includes(trackZone) && !opts.paused?.()) slide = { at: p.worldY, row };
+    const at = pointIn(c, p);
+    const inside = opts.drag && at.x < x && at.x > x - opts.drag && at.y >= y && at.y <= y + h;
+    if (p.wasTouch && inside && c.visible && !objects.includes(trackZone) && !opts.paused?.()) slide = { at: at.y, row };
   };
   const pull = (p: Phaser.Input.Pointer) => {
-    if (!slide || !p.isDown || Math.abs(p.worldY - p.downY) < TAP_SLOP) return;
-    c.scrollTo(slide.row + ((slide.at - p.worldY) * visible) / h);
+    if (!slide || !p.isDown || Math.abs(p.y - p.downY) < TAP_SLOP) return;
+    c.scrollTo(slide.row + ((slide.at - pointIn(c, p).y) * visible) / h);
   };
   const lift = () => (slide = null);
   scene.input.on('pointerdown', press);

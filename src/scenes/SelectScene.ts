@@ -10,10 +10,12 @@ import { isRandomBattle, newRandomSeed, randomBattleById, randomBattleId, RANDOM
 import { whereFought } from '../scenario/states';
 import { drawTerrain, makeUnitIcon } from '../ui/draw';
 import { drawBackdrop, drawHeading } from '../ui/menu';
+import { phoneBar, phoneScreen, together, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
 import { addAudioControls } from '../ui/musicToggle';
 import { getAdvanced, getAnnihilation } from '../ui/settings';
 import { lettering, GAME_H, GAME_W, INK, INK_NUM, MAP_X, MAP_Y, SIDE_COLORS, TILE } from '../ui/theme';
 import { makePortrait } from '../ui/portraits';
+import { onTap } from '../ui/touch';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
 import { startBattle } from './resume';
@@ -79,8 +81,9 @@ export class SelectScene extends Phaser.Scene {
     super('select');
   }
 
-  create(data?: { battle?: string }) {
+  create(data?: { battle?: string; open?: boolean }) {
     this.detail = null;
+    this.opened = false;
     const asked = BATTLES.findIndex((b) => b.id === data?.battle);
     if (asked >= 0) this.picked = asked;
     // back from a random battle: offer the same one again
@@ -88,11 +91,20 @@ export class SelectScene extends Phaser.Scene {
       this.picked = BATTLES.length;
       this.seed = Number(data.battle.slice(RANDOM_PREFIX.length)) || newRandomSeed();
     }
-    drawBackdrop(this);
-    drawHeading(this, 'Select battle');
+    const phone = phoneScreen(this, () => ({ battle: this.picked < BATTLES.length ? BATTLES[this.picked].id : randomBattleId(this.seed), open: this.opened }));
+    drawBackdrop(this, phone);
+    if (!phone) drawHeading(this, 'Select battle');
     music.play('title');
-    addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }));
+    const options = addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
+    if (phone) {
+      this.input.keyboard?.on('keydown-ESC', () => (this.opened ? this.showPhoneList(phone) : this.scene.start('title')));
+      this.phoneOptions = () => options.toggle(0, 0);
+      // asked for one battle, or back from it: straight to its page
+      if (data?.battle && data.open !== false) this.showPhoneBattle(phone);
+      else this.showPhoneList(phone);
+      return;
+    }
 
     panel(this, LIST.x, LIST.y, LIST.w, LIST.h);
     this.buildList();
@@ -107,8 +119,139 @@ export class SelectScene extends Phaser.Scene {
     this.pick(this.picked);
   }
 
+  /** On a phone the list and a battle's page each have the whole screen: whether it is the page. */
+  private opened = false;
+  private phoneOptions = () => {};
+  private phoneTop = 0;
+
+  /** Everything a phone shows but the backdrop, made anew. */
+  private phonePage(draw: () => void) {
+    this.detail?.destroy();
+    this.detail = together(this, draw);
+  }
+
+  private showPhoneList(phone: PhoneScreen) {
+    this.opened = false;
+    this.phonePage(() => {
+      phoneBar(this, phone, 'Select battle', { label: 'Menu', w: 150, go: () => this.scene.start('title') }, [
+        { label: 'Random battle', w: 250, look: 'blue', go: () => this.pickPhone(BATTLES.length, phone) },
+        { label: 'Options', w: 160, go: () => this.phoneOptions() },
+      ]);
+      const x = phone.left + 10;
+      const w = phone.w - 20;
+      const h = PHONE_BOTTOM - PHONE_TOP;
+      panel(this, x, PHONE_TOP, w, h);
+      // two battles to a row
+      const rows = Math.ceil(BATTLES.length / 2);
+      const visible = 6;
+      const rowH = (h - 28) / visible;
+      const cell = (w - 86) / 2;
+      let shown = this.add.container(0, 0);
+      const holder = this.add.container(0, 0, [shown]);
+      const show = (top: number) => {
+        this.phoneTop = top;
+        shown.destroy();
+        shown = this.add.container(0, 0);
+        holder.add(shown);
+        BATTLES.slice(top * 2, (top + visible) * 2).forEach((b, k) => {
+          const i = top * 2 + k;
+          const bx = x + 16 + (k % 2) * cell;
+          const by = PHONE_TOP + 14 + Math.floor(k / 2) * rowH;
+          const picked = i === this.picked;
+          const box = this.add.rectangle(bx, by, cell - 10, rowH - 9, picked ? 0xffd84a : 0xe0d1a8, picked ? 1 : 0.6).setOrigin(0).setStrokeStyle(2, INK_NUM, picked ? 1 : 0.35).setInteractive();
+          onTap(box, () => {
+            sfx.play((s, t) => s.beep(t));
+            this.pickPhone(i, phone);
+          });
+          const cy = by + (rowH - 9) / 2;
+          const date = this.add.text(bx + cell - 26, cy, monthOf(b.date), { ...lettering(19), color: '#6b5d42' }).setOrigin(1, 0.5);
+          const title = this.add.text(bx + 16, cy, rowTitle(i), { ...lettering(24, 'bold'), color: INK }).setOrigin(0, 0.5);
+          title.setScale(Math.min(1, (cell - 60 - date.width) / title.width));
+          shown.add([box, title, date]);
+        });
+      };
+      const bar = makeScrollbar(this, x + w - 54, PHONE_TOP + 14, h - 28, { total: rows, visible, drag: w, onScroll: show });
+      const at = this.picked < BATTLES.length ? Math.floor(this.picked / 2) : 0;
+      // where the list was, or at the battle last looked at
+      const top = at >= this.phoneTop && at < this.phoneTop + visible ? this.phoneTop : at - 2;
+      show(0);
+      bar.scrollTo(top);
+    });
+  }
+
+  private pickPhone(i: number, phone: PhoneScreen) {
+    this.picked = i;
+    // after this tap has run its course: the page under it is about to go
+    this.time.delayedCall(0, () => this.showPhoneBattle(phone));
+  }
+
+  /** One battle on a phone: its map and what it was about, or the armies, over the ways to play it. */
+  private showPhoneBattle(phone: PhoneScreen) {
+    this.opened = true;
+    const random = this.picked >= BATTLES.length;
+    const battle = random ? randomBattleById(randomBattleId(this.seed)) : BATTLES[this.picked];
+    const game = createGame(battle);
+    this.phonePage(() => {
+      const other = this.tab === 'map' ? 'armies' : 'map';
+      phoneBar(this, phone, battle.title, { label: 'Battles', w: 170, go: () => this.time.delayedCall(0, () => this.showPhoneList(phone)) }, [
+        {
+          label: other === 'map' ? 'The map' : 'The armies',
+          w: 220,
+          look: 'gold',
+          go: () => {
+            this.tab = other;
+            this.time.delayedCall(0, () => this.showPhoneBattle(phone));
+          },
+        },
+        { label: 'Options', w: 160, go: () => this.phoneOptions() },
+      ]);
+      const x = phone.left + 10;
+      const w = phone.w - 20;
+      const by = PHONE_BOTTOM - 84;
+      const h = by - 12 - PHONE_TOP;
+      panel(this, x, PHONE_TOP, w, h);
+      if (this.tab === 'map') {
+        const k = Math.min((h - 36) / (battle.height * TILE), (w * 0.56) / (battle.width * TILE));
+        const mx = x + 18;
+        const my = PHONE_TOP + 18;
+        drawTerrain(this, game).setScale(k).setPosition(mx - MAP_X * k, my - MAP_Y * k);
+        for (const o of battle.objectives) {
+          if (game.terrain[o.y]?.[o.x] === 'objective') continue;
+          this.add.text(mx + (o.x + 0.5) * TILE * k, my + (o.y + 0.5) * TILE * k, '★', { ...lettering(30, 'bold'), color: '#f2d04b' }).setOrigin(0.5).setStroke('#2b2419', 5);
+        }
+        const tx = mx + battle.width * TILE * k + 26;
+        const tw = x + w - 24 - tx;
+        const where = whereFought(battle.id);
+        const facts = [battle.date, random ? 'A random battle' : `Battle ${this.picked + 1} of ${BATTLES.length}`, ...(where ? [where.place] : [])];
+        const head = this.add.text(tx, my, facts.join('\n'), { ...lettering(20), color: '#6b5d42', lineSpacing: 3 }).setWordWrapWidth(tw);
+        const top = my + head.height + 16;
+        const room = PHONE_TOP + h - 16 - top - (random ? 88 : 0);
+        const blurb = this.add.text(tx, top, battle.blurb, { ...lettering(23), color: INK, lineSpacing: 5 }).setWordWrapWidth(tw);
+        for (const size of [22, 21, 20, 19, 18, 17]) if (blurb.height > room) blurb.setFontSize(lettering(size).fontSize).setLineSpacing(2);
+        if (random)
+          makeButton(this, tx, PHONE_TOP + h - 92, tw, 76, 'Make another', () => {
+            this.seed = newRandomSeed();
+            this.time.delayedCall(0, () => this.showPhoneBattle(phone));
+          }, { fontSize: 23 });
+      } else {
+        const armies = this.add.container(0, 0);
+        this.showArmies(armies, game);
+        const k = Math.min((w - 40) / (DETAIL.right - DETAIL.x), (h - 26) / (DETAIL.bottom - DETAIL.y));
+        armies.setScale(k).setPosition(GAME_W / 2 - ((DETAIL.x + DETAIL.right) / 2) * k, PHONE_TOP + 14 - DETAIL.y * k);
+      }
+      const gap = 12;
+      const small = Math.round(w * 0.2);
+      const large = (w - 2 * small - 3 * gap) / 2;
+      const start = this.starter(battle.id);
+      makeButton(this, x, by, large, 84, 'Command the Union', () => start('union'), { look: 'blue', fontSize: 25 });
+      makeButton(this, x + large + gap, by, large, 84, 'Command the Confederacy', () => start('confederate'), { look: 'red', fontSize: 25 });
+      makeButton(this, x + 2 * (large + gap), by, small, 84, 'Two players', () => start('hotseat'), { fontSize: 23 });
+      makeButton(this, x + 2 * (large + gap) + small + gap, by, small, 84, 'Watch', () => start('watch'), { fontSize: 23 });
+    });
+  }
+
   /** The mouse wheel turns whichever list the pointer is over. */
-  private overDetail = () => this.input.activePointer.worldX > LIST.x + LIST.w;
+  private overDetail = () => this.opened || this.input.activePointer.worldX > LIST.x + LIST.w;
 
   /** The rows are made once, and filled with whichever battles are in view. */
   private buildList() {
@@ -331,13 +474,15 @@ export class SelectScene extends Phaser.Scene {
     );
   }
 
+  private starter = (id: string) => (mode: PlayMode) => {
+    music.unlock();
+    const data: BattleOptions = { battle: id, mode, annihilation: getAnnihilation(), advanced: getAdvanced() };
+    startBattle(this, data);
+  };
+
   private showButtons(layer: Phaser.GameObjects.Container, id: string) {
     const { x } = DETAIL;
-    const start = (mode: PlayMode) => {
-      music.unlock();
-      const data: BattleOptions = { battle: id, mode, annihilation: getAnnihilation(), advanced: getAdvanced() };
-      startBattle(this, data);
-    };
+    const start = this.starter(id);
     const bw = 393;
     const right = x + bw + 16;
     layer.add(makeButton(this, x, 484, bw, 64, 'Command the Union', () => start('union'), { look: 'blue', fontSize: 20 }));

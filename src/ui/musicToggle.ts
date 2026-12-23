@@ -47,7 +47,7 @@ import type { Side, Unit, UnitType } from '../engine/types';
 import { makeUnitCounter } from './draw';
 import { VERSION_LABEL } from './bugReport';
 import { makeHelp } from './help';
-import { hasTouch, onPoint } from './touch';
+import { hasTouch, inWords, onPoint } from './touch';
 import { wanted as phoneLayout } from './phoneView';
 import { lettering, INK, PAPER, PAPER_DARK } from './theme';
 import { dialogPanel, icon, makeButton, makeSlider, plaque, stretched } from './widgets';
@@ -121,7 +121,9 @@ export function addAudioControls(
   /** Open the panel with its right edge at `right` and its top at `top`, or close it. */
   const toggle = (right: number, top: number) => {
     if (options) return closeOptions();
-    options = openOptions(scene, right, top, sampleSpeech, battle, battle ?? opts.fixed, closeOptions);
+    options = phoneLayout()
+      ? openPhoneOptions(scene, sampleSpeech, closeOptions, battle, battle ?? opts.fixed, phonePage)
+      : openOptions(scene, right, top, sampleSpeech, battle, battle ?? opts.fixed, closeOptions);
   };
   if (opts.button !== false) addToggle(scene, x, y, null, () => 'Options', () => toggle(x + BTN_W, y + BTN_H + 24));
   scene.input.keyboard?.on('keydown-M', () => music.toggle()); // the options redraw when the music changes
@@ -139,6 +141,7 @@ export function addAudioControls(
     .text(captionX, captionY, '', { ...lettering(14), color: '#fff8e0' })
     .setStroke('#2b2419', 4)
     .setDepth(95)
+    .setVisible(!phoneLayout()) // there is no room to spare on a phone
     .setAlpha(0);
   const show = (title: string | null) => {
     options?.refresh();
@@ -167,7 +170,7 @@ const HELP: Record<string, string> = {
   'Skip dialog': 'Leaves out the conversations between commanders. Orders, turn banners and the battle log still appear.',
   'Historical mode': 'Click one of your units to see a gold line to where it really went next, with a note on what it was doing.',
   'Skip historical notes': 'In historical mode, keeps the gold lines but leaves out the notes that explain them.',
-  'Phone layout': 'Shows battles in the way made for phones: the map fills the screen, to drag and pinch, and the details slide up from the bottom. Off shows the whole battle at once, as on a computer.',
+  'Phone layout': 'Shows the menus and battles in the way made for phones: large buttons, a map that fills the screen, to drag and pinch, and details that slide up from the bottom. Off shows everything as on a computer.',
   Computer: 'How well the computer plays against you.',
   'Despawn crab': 'Sends one giant crab back into the ground each time it is pressed, the newest first, or calls off one that is on its way. A crab on the field goes on the crabs\' own turn, at the end of the side\'s turn, instead of acting. Once the last is gone the battle goes on where it stopped, though it still does not count.',
   'Get crabby': 'For fun. A giant enemy crab bursts out of the ground somewhere on the map, hostile to everyone. Until it is dead the two armies cannot fight each other and must fight it, objectives cannot be taken, and the turn limit waits; then the battle goes on where it stopped. A battle the crab came up in does not count: no medal or campaign credit for a win, and no harm done by a defeat. Press it in a battle and the crab comes at once, cutting off any dialog, even while the computer moves. Press again for more, up to three at once; when one dies, another can be called. On the title screen it just says hello.',
@@ -175,8 +178,8 @@ const HELP: Record<string, string> = {
   'Advanced rules': 'Optional extra rules, Annihilation, and rules for campaigns only. Choose which ones a new battle or campaign uses. A battle or campaign keeps the ones it began with.',
 };
 
-/** A tick box centred on (cx, cy), in `layer`. Clicking it calls `toggle`, unless it is locked (greyed out). */
-function tickBox(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, cx: number, cy: number, get: () => boolean, toggle: () => void, locked = false) {
+/** A tick box centred on (cx, cy), in `layer`. Clicking it calls `toggle`, unless it is locked (greyed out). `reach` is how much of what lies from the box to its right counts as the box. */
+function tickBox(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, cx: number, cy: number, get: () => boolean, toggle: () => void, locked = false, reach = { w: 28, h: 28 }) {
   const plain = scene.add.graphics();
   const box = icon(scene, 'box', cx, cy);
   const ticked = icon(scene, 'ticked', cx, cy);
@@ -195,7 +198,7 @@ function tickBox(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, cx: n
     parts.forEach((p) => p.setAlpha(0.45));
     return { draw };
   }
-  const zone = scene.add.zone(cx, cy, 28, 28).setInteractive({ useHandCursor: true });
+  const zone = scene.add.zone(cx + (reach.w - Math.min(reach.w, 44)) / 2, cy, reach.w, reach.h).setInteractive({ useHandCursor: true });
   zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
     ev.stopPropagation();
     sfx.play((s, t) => s.beep(t));
@@ -296,12 +299,12 @@ export interface BattleHooks extends FixedRules {
 }
 
 /** Words to pick one of, in a row from x, each `segW` wide and centred on cy. Returns a redraw function. */
-function pickWords<T>(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, x: number, cy: number, segW: number, options: [T, string][], get: () => T, set: (v: T) => void) {
+function pickWords<T>(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, x: number, cy: number, segW: number, options: [T, string][], get: () => T, set: (v: T) => void, reach = 28) {
   const pick = scene.add.graphics();
   const words = options.map(([v, name], i) => {
     const cx = x + segW * i + segW / 2;
     const t = scene.add.text(cx, cy, name, { ...lettering(14, 'bold'), color: INK }).setOrigin(0.5);
-    const zone = scene.add.zone(cx, cy, segW - 2, 28).setInteractive({ useHandCursor: true });
+    const zone = scene.add.zone(cx, cy, segW - 2, reach).setInteractive({ useHandCursor: true });
     zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
       ev.stopPropagation();
       sfx.play((s, tm) => s.beep(tm));
@@ -621,3 +624,227 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   help.raise();
   return { layer, refresh };
 }
+
+/**
+ * The options for a phone: the same ones, large, a few at a time on pages chosen from the left. It covers the screen.
+ */
+function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: () => void, battle?: BattleHooks, fixed?: FixedRules, first: PhonePage = 'Sound') {
+  const x = 40;
+  const y = 14;
+  const w = 1200;
+  const h = 692;
+  const left = x + 286; // of the page
+  const right = x + w - 36;
+  const layer = scene.add.container(0, 0).setDepth(DEPTH + 10);
+  const stop = (o: Phaser.GameObjects.GameObject) => o.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => ev.stopPropagation());
+  const shade = scene.add.rectangle(-400, 0, 2080, 720, 0x000000, 0.55).setOrigin(0).setInteractive();
+  stop(shade);
+  layer.add([shade, dialogPanel(scene, x, y, w, h)]);
+  let page = scene.add.container(0, 0);
+  layer.add(page);
+  let redraws: (() => void)[] = [];
+  const refresh = () => redraws.forEach((r) => r());
+
+  /** What an option does, over everything, until the next tap. */
+  const explain = (name: string, text: string) => {
+    const box = scene.add.container(0, 0);
+    const cover = scene.add.rectangle(-400, 0, 2080, 720, 0x000000, 0.6).setOrigin(0).setInteractive();
+    stop(cover);
+    cover.on('pointerdown', () => box.destroy());
+    const words = scene.add.text(200, 0, inWords(text), { ...lettering(22), color: INK, lineSpacing: 4 }).setWordWrapWidth(880);
+    const bh = words.height + 90;
+    const by = (720 - bh) / 2;
+    words.setY(by + 48);
+    box.add([cover, dialogPanel(scene, 160, by, 960, bh), plaque(scene, 640, by, name, 'brown', { size: 24, centred: true }), words]);
+    layer.add(box);
+  };
+
+  /** A name on the left of a row, with the (i) after it. */
+  const label = (cy: number, name: string, text = HELP[name], from = left, max = 330, alpha = 1) => {
+    const t = scene.add.text(from, cy, name, { ...lettering(23, 'bold'), color: INK }).setOrigin(0, 0.5).setAlpha(alpha);
+    t.setScale(Math.min(1, max / t.width));
+    page.add(t);
+    if (!text) return;
+    const ix = from + t.displayWidth + 34;
+    const zone = scene.add.zone(ix, cy, 72, 72).setInteractive();
+    stop(zone);
+    zone.on('pointerdown', () => explain(name, text));
+    page.add([
+      scene.add.circle(ix, cy, 17, 0x5a4a34).setStrokeStyle(2, 0x2b2419),
+      scene.add.text(ix, cy, 'i', { ...lettering(20, 'bold'), color: '#fff8e0' }).setOrigin(0.5),
+      zone,
+    ]);
+  };
+  const place = (px: number, cy: number, k: number) => {
+    const c = scene.add.container(px, cy).setScale(k);
+    page.add(c);
+    return c;
+  };
+  const K = 1.7;
+  const control = left + 440;
+  const value = (cy: number) => {
+    const t = scene.add.text(right, cy, '', { ...lettering(22), color: INK }).setOrigin(1, 0.5);
+    page.add(t);
+    return t;
+  };
+  const words = <T,>(cy: number, name: string, options: [T, string][], get: () => T, set: (v: T) => void) => {
+    label(cy, name);
+    pickWords(scene, place(control - 20, cy, K), 0, 0, Math.floor((right - control + 20) / K / options.length), options, get, set, 44);
+  };
+  const flip = (cy: number, name: string, get: () => boolean, set: (on: boolean) => void) => {
+    label(cy, name);
+    const state = value(cy);
+    const write = () => state.setText(get() ? 'on' : 'off');
+    write();
+    // the whole of the row's right half is the switch
+    const tick = tickBox(scene, place(control + 22, cy, K), 0, 0, get, () => {
+      set(!get());
+      write();
+    }, false, { w: (right - control + 44) / K, h: 44 });
+    redraws.push(() => (tick.draw(), write()));
+  };
+
+  const isOn = (kind: VolumeKind) => (kind === 'music' ? music.isEnabled : sfx.isEnabled);
+  const volume = (cy: number, kind: VolumeKind, name: string, sample?: () => void) => {
+    label(cy, name);
+    const percent = value(cy);
+    const write = () => percent.setText(isOn(kind) ? `${Math.round(getVolume(kind) * 100)}%` : 'off');
+    write();
+    const slider = makeSlider(scene, 0, 0, (right - control - 170) / K, {
+      get: () => getVolume(kind),
+      set: (v) => {
+        setVolume(kind, v);
+        if (v > 0 && !isOn(kind)) {
+          if (kind === 'music') music.setEnabled(true);
+          else sfx.setEnabled(true);
+          refresh();
+        }
+        if (kind === 'music') music.applyVolume();
+        else sfx.applyVolume();
+        write();
+      },
+      dimmed: () => !isOn(kind),
+      onRelease: sample,
+      reach: 46,
+    });
+    place(control + 76, cy, K).add(slider);
+    redraws.push(() => (slider.refresh(), write()));
+    if (kind === 'speech') return;
+    const tick = tickBox(scene, place(control + 14, cy, K), 0, 0, () => isOn(kind), () => {
+      music.unlock();
+      if (kind === 'music') music.toggle();
+      else sfx.toggle();
+      refresh();
+    }, false, { w: 44, h: 44 });
+    redraws.push(tick.draw);
+  };
+
+  const row = (i: number) => y + 74 + i * 92;
+  const pages: Record<PhonePage, () => void> = {
+    Sound: () => {
+      volume(row(0), 'music', 'Music');
+      volume(row(1), 'sfx', 'Sounds', () => sfx.play((s, t) => s.strike(t, 'infantry', 0.5)));
+      volume(row(2), 'speech', 'Speech', sampleSpeech);
+      if (canSpeak())
+        words<DialogVoice>(row(3), 'Dialog voices', [['mumble', 'Mumbling'], ['speech', 'Speech']], getDialogVoice, (v) => {
+          setDialogVoice(v);
+          sampleSpeech();
+          battle?.refresh();
+        });
+    },
+    Dialog: () => {
+      flip(row(0), 'Auto dialog', getAutoDialog, (on) => {
+        setAutoDialog(on);
+        speed.refresh();
+      });
+      label(row(1), 'Dialog speed');
+      const seconds = value(row(1));
+      const range = DIALOG_SECONDS.max - DIALOG_SECONDS.min;
+      const write = () => seconds.setText(`${getDialogSeconds()}s`);
+      const speed = makeSlider(scene, 0, 0, (right - control - 110) / K, {
+        get: () => (getDialogSeconds() - DIALOG_SECONDS.min) / range,
+        set: (v) => {
+          setDialogSeconds(DIALOG_SECONDS.min + v * range);
+          write();
+        },
+        dimmed: () => !getAutoDialog(),
+        reach: 46,
+      });
+      place(control + 16, row(1), K).add(speed);
+      write();
+      flip(row(2), 'Type out dialog', getTypeDialog, setTypeDialog);
+      flip(row(3), 'Skip dialog', getSkipDialog, setSkipDialog);
+      flip(row(4), 'Historical mode', getHistorical, setHistorical);
+      flip(row(5), 'Skip historical notes', getSkipNotes, setSkipNotes);
+    },
+    Game: () => {
+      words(row(0), 'Computer', DIFFICULTIES.map((d) => [d, difficultyName(d)] as [Difficulty, string]), getDifficulty, setDifficulty);
+      words<UnitStyle>(row(1), 'Unit style', [['modern', 'Modern'], ['traditional', 'Traditional']], getUnitStyle, (s) => {
+        setUnitStyle(s);
+        battle?.refresh();
+      });
+      flip(row(2), 'Phone layout', phoneLayout, (on) => {
+        // these options go with the layout they are made for, once this tap is done with them
+        window.setTimeout(() => {
+          close();
+          setPhoneLayout(on);
+        });
+      });
+    },
+    Rules: () => {
+      const { rows, campaign } = ruleSections(fixed);
+      const wide = (right - left - 40) / 2;
+      const head = (n: number, text: string) => page.add(scene.add.text(left + n * (wide + 40), y + 44, text, { ...lettering(20, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
+      head(0, 'Every battle');
+      if (campaign.length) head(1, 'Campaign only');
+      [rows, campaign].forEach((list, n) =>
+        list.forEach((r, i) => {
+          const from = left + n * (wide + 40);
+          const cy = y + 106 + i * 88;
+          const stuck = !!fixed && !r.loose;
+          label(cy, r.name, r.help, from, wide - 150, stuck ? 0.45 : 1);
+          tickBox(scene, place(from + wide - 26, cy, K), 0, 0, r.on, () => r.set(!r.on()), stuck, { w: 44, h: 48 });
+        }),
+      );
+      if (fixed) page.add(scene.add.text((left + right) / 2, y + h - 36, fixed.why.replace('\n', ' '), { ...lettering(18), color: '#6b5d42' }).setOrigin(0.5));
+    },
+    Extras: () => {
+      flip(row(0), 'Balance test', getBalanceTest, setBalanceTest);
+      const press = (cy: number, name: string, act: () => void) => {
+        label(cy, name);
+        page.add(
+          makeButton(scene, control, cy - 36, right - control, 72, name, () => {
+            close(); // out of the way, so that the crab can be seen
+            act();
+          }, { fontSize: 22 }),
+        );
+      };
+      press(row(1), 'Get crabby', getCrabby);
+      if (canDespawn()) press(row(2), 'Despawn crab', despawnCrab);
+      page.add(makeButton(scene, left, row(4) - 36, 560, 72, 'github.com/luck3y/uncivil', () => window.open(REPO_URL, '_blank', 'noopener'), { fontSize: 22 }));
+      page.add(scene.add.text(left, row(5) - 14, VERSION_LABEL, { ...lettering(20), color: '#6b5d42' }).setOrigin(0, 0.5));
+    },
+  };
+
+  const tabs = scene.add.container(0, 0);
+  layer.add(tabs);
+  const names = Object.keys(pages) as PhonePage[];
+  const show = (which: PhonePage) => {
+    phonePage = which;
+    page.destroy();
+    redraws = [];
+    page = scene.add.container(0, 0);
+    layer.add(page);
+    pages[which]();
+    tabs.removeAll(true);
+    names.forEach((n, i) => tabs.add(makeButton(scene, x + 28, y + 30 + i * 98, 216, 84, n, () => show(n), { look: n === which ? 'gold' : 'cream', fontSize: 25 })));
+    tabs.add(makeButton(scene, x + 28, y + h - 112, 216, 84, 'Close', close, { look: 'blue', fontSize: 25 }));
+  };
+  layer.add(scene.add.rectangle(x + 262, y + 30, 2, h - 60, 0x8b7d5a).setOrigin(0));
+  show(first);
+  return { layer, refresh };
+}
+
+/** The pages of a phone's options, and the one that was open last. */
+type PhonePage = 'Sound' | 'Dialog' | 'Game' | 'Rules' | 'Extras';
+let phonePage: PhonePage = 'Sound';

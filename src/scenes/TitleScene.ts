@@ -17,6 +17,7 @@ import { loadMedals } from '../ui/medal';
 import { loadMoments } from '../ui/storyScene';
 import { loadMapTiles } from '../ui/mapart';
 import { drawBackdrop, drawTitle, loadBackdrop } from '../ui/menu';
+import { phoneScreen, type PhoneScreen } from '../ui/phoneMenu';
 import { loadInterface, makeButton } from '../ui/widgets';
 import { fullscreenButton, installButton, pressFullscreen, pressInstall, watchFullscreen } from '../ui/fullscreen';
 import { getNewVersion, updateReady, watchUpdates } from '../ui/update';
@@ -44,12 +45,16 @@ export class TitleScene extends Phaser.Scene {
   }
 
   create() {
-    drawBackdrop(this);
-    drawTitle(this, (GAME_W - 496) / 2, 4);
-    this.add
-      .text((GAME_W + 496) / 2 + 14, 110, 'Battles of the\nAmerican Civil War', { ...lettering(26), color: '#efe3c2', lineSpacing: 2 })
-      .setOrigin(0, 0.5)
-      .setStroke('#1b1712', 5);
+    const phone = (this.phone = phoneScreen(this));
+    drawBackdrop(this, phone);
+    if (phone) this.drawPhoneSign(phone);
+    else {
+      drawTitle(this, (GAME_W - 496) / 2, 4);
+      this.add
+        .text((GAME_W + 496) / 2 + 14, 110, 'Battles of the\nAmerican Civil War', { ...lettering(26), color: '#efe3c2', lineSpacing: 2 })
+        .setOrigin(0, 0.5)
+        .setStroke('#1b1712', 5);
+    }
 
     music.play('title');
     this.options = addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, sampleVoice, undefined, { button: false });
@@ -68,6 +73,7 @@ export class TitleScene extends Phaser.Scene {
       stopCrabby();
     });
 
+    if (phone) return;
     this.add.rectangle(0, GAME_H - 36, GAME_W, 28, 0x1b1712, 0.7).setOrigin(0);
     this.add
       .text(
@@ -82,6 +88,19 @@ export class TitleScene extends Phaser.Scene {
 
   private options: ReturnType<typeof addAudioControls> | null = null;
   private menu: 'main' | 'play' = 'main';
+  private phone: PhoneScreen | null = null;
+
+  /** On a phone the sign, with the small print under it, has the left of the screen, and the menu the right. */
+  private drawPhoneSign(phone: PhoneScreen) {
+    const x = phone.left + 24;
+    drawTitle(this, x, 60);
+    const line = (y: number, text: string, size: number, stroke: number) =>
+      this.add.text(x + 248, y, text, { ...lettering(size), color: '#fff8e0', align: 'center', lineSpacing: 2 }).setOrigin(0.5, 0).setWordWrapWidth(480).setStroke('#1b1712', stroke);
+    line(290, 'Battles of the American Civil War', 27, 5);
+    this.add.rectangle(x, 560, 496, 146, 0x1b1712, 0.7).setOrigin(0);
+    line(570, 'Leaders and units are historical; dialog is dramatized. Maps, soldiers and portraits made with PixelLab. Newspaper pictures from Wikimedia Commons.', 18, 0);
+    line(672, VERSION_LABEL, 17, 0);
+  }
   private list: Phaser.GameObjects.Container | null = null;
 
   /** While a web page box lies over the game, the game takes no clicks or keys. */
@@ -89,6 +108,39 @@ export class TitleScene extends Phaser.Scene {
     this.input.enabled = !on;
     if (on) this.input.keyboard?.disableGlobalCapture();
     else this.input.keyboard?.enableGlobalCapture();
+  }
+
+  /** The same for a phone: in the main menu, whatever plays the game across the top and the rest in two columns; the ways to play with what they do. */
+  private showPhoneMenu(layer: Phaser.GameObjects.Container, items: { label: string; hint: string; go: () => void; look?: 'gold' }[], phone: PhoneScreen) {
+    const x = phone.left + 24 + 496 + 28;
+    const w = phone.right - 20 - x;
+    const gap = 14;
+    if (this.menu === 'play') {
+      const h = (GAME_H - 36 - gap * (items.length - 1)) / items.length;
+      items.forEach((item, i) => {
+        const y = 18 + i * (h + gap);
+        const back = i === items.length - 1;
+        const bw = back ? w : Math.round(w * 0.45);
+        layer.add(makeButton(this, x, y, bw, h, item.label, item.go, { fontSize: 28, look: i ? undefined : 'gold' }));
+        if (back) return;
+        layer.add(this.add.rectangle(x + bw + 8, y, w - bw - 8, h, 0x1b1712, 0.7).setOrigin(0));
+        const hint = this.add.text(x + bw + 26, y + h / 2, item.hint, { ...lettering(19), color: '#fff8e0', lineSpacing: 2 }).setOrigin(0, 0.5).setWordWrapWidth(w - bw - 44);
+        for (const size of [18, 17, 16]) if (hint.height > h - 12) hint.setFontSize(lettering(size).fontSize);
+        layer.add(hint);
+      });
+      return;
+    }
+    const wide = items.findIndex((item) => item.label === 'Play game') + 1; // it, and Resume battle before it
+    const rows = wide + Math.ceil((items.length - wide) / 2);
+    const h = Math.min(128, (GAME_H - 36 - gap * (rows - 1)) / rows);
+    const y0 = (GAME_H - rows * (h + gap) + gap) / 2;
+    const half = (w - gap) / 2;
+    items.forEach((item, i) => {
+      const n = i - wide;
+      const row = n < 0 ? i : wide + Math.floor(n / 2);
+      const alone = n < 0 || (i === items.length - 1 && n % 2 === 0);
+      layer.add(makeButton(this, alone ? x : x + (n % 2) * (half + gap), y0 + row * (h + gap), alone ? w : half, h, item.label, item.go, { fontSize: n < 0 ? 30 : 26, look: i === 0 ? 'gold' : undefined }));
+    });
   }
 
   /** The main menu, or the ways to play: a column of buttons in the middle, each with an (i) that says what it does. */
@@ -171,6 +223,7 @@ export class TitleScene extends Phaser.Scene {
       );
     }
 
+    if (this.phone) return this.showPhoneMenu(layer, items, this.phone);
     const w = 320;
     const top = 214;
     const bottom = GAME_H - 46;

@@ -7,6 +7,7 @@ import type { Scenario, Side } from '../engine/types';
 import { CAMPAIGN_OPENING, PAPERS, SUMTER_PRINT, type PaperPicture } from '../scenario/papers';
 import { FONT, GAME_H, GAME_W, SIDE_COLORS } from './theme';
 import { makeButton } from './widgets';
+import { wanted as onPhone } from './phoneView';
 
 // spelled out one by one so that the build finds and bundles each file
 const FILES: Record<string, string> = {
@@ -309,7 +310,10 @@ type PaperChoice = 'next' | 'back' | 'leave' | 'extra' | 'summary';
 function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, spin, extra, summary }: { back: boolean; leave?: string; spin: boolean; extra?: PaperExtra; summary?: boolean }): Promise<PaperChoice> {
   return new Promise((resolve) => {
     const layer = scene.add.container(0, 0).setDepth(200);
-    layer.add(scene.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.6).setOrigin(0).setInteractive());
+    // a phone's screen is wider than the page; in a battle its own view darkens the sides
+    const phone = onPhone();
+    const wide = phone && scene.scene.key !== 'battle' ? 400 : 0;
+    layer.add(scene.add.rectangle(-wide, 0, GAME_W + 2 * wide, GAME_H, 0x000000, 0.6).setOrigin(0).setInteractive());
     const paper = print(scene, page);
     layer.add(paper);
 
@@ -330,9 +334,10 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, spin, ex
       if (leave) buttons.push([leave, () => close('leave')]);
       const gap = 20;
       const w = Math.min(270, (GAME_W - 40) / buttons.length - gap);
-      const y = extra ? 648 : 655;
+      const h = phone ? 62 : 46;
+      const y = phone ? (extra ? 632 : 648) : extra ? 648 : 655;
       const x0 = (GAME_W + gap - buttons.length * (w + gap)) / 2;
-      buttons.forEach(([label, go], i) => layer.add(makeButton(scene, x0 + i * (w + gap), y, w, 46, label, go, { fontSize: 17 })));
+      buttons.forEach(([label, go], i) => layer.add(makeButton(scene, x0 + i * (w + gap), y, w, h, label, go, { fontSize: phone ? 20 : 17 })));
       if (extra) layer.add(scene.add.text(GAME_W / 2, 707, extra.note, { fontFamily: FONT, fontSize: '13px', color: '#fff8e0', fontStyle: 'italic' }).setOrigin(0.5));
       keys?.on('keydown-SPACE', onward);
       keys?.on('keydown-ENTER', onward);

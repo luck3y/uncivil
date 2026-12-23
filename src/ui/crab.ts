@@ -566,7 +566,7 @@ export function crabCameo(scene: Phaser.Scene) {
   box.add(plaque(scene, bx + 24, by, 'The Giant Enemy Crab', 'red', { size: 16 }));
   box.add(words.setPosition(bx + 28, by + 30));
   // a click anywhere puts it away
-  const shade = scene.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.35).setOrigin(0).setInteractive();
+  const shade = scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.35).setOrigin(0).setInteractive();
   layer.add([shade, box, ...(face ? [face] : [])]);
   let gone = false;
   const away = () => {

@@ -15,16 +15,19 @@ export function loadBackdrop(scene: Phaser.Scene) {
 }
 
 /** Morning over a farm road, or plain hills if the picture did not load. */
-export function drawBackdrop(scene: Phaser.Scene) {
+export function drawBackdrop(scene: Phaser.Scene, phone?: { left: number; w: number } | null) {
   if (scene.textures.exists(BACKDROP)) {
     scene.textures.get(BACKDROP).setFilter(Phaser.Textures.FilterMode.NEAREST);
-    scene.add.image(0, 0, BACKDROP).setOrigin(0).setDisplaySize(GAME_W, GAME_H);
+    const image = scene.add.image(0, 0, BACKDROP).setOrigin(0);
+    // a phone's screen is wider: fill it, and lose a little at the top and bottom
+    if (phone) image.setPosition(phone.left, (GAME_H - (phone.w * GAME_H) / GAME_W) / 2).setDisplaySize(phone.w, (phone.w * GAME_H) / GAME_W);
+    else image.setDisplaySize(GAME_W, GAME_H);
     return;
   }
   const g = scene.add.graphics();
   g.fillGradientStyle(0x3f8fd6, 0x3f8fd6, 0xfbe6b4, 0xfbe6b4, 1);
-  g.fillRect(0, 0, GAME_W, GAME_H * 0.62);
-  g.fillStyle(0x7fbd4c, 1).fillRect(0, GAME_H * 0.62, GAME_W, GAME_H * 0.38);
+  g.fillRect(-400, 0, GAME_W + 800, GAME_H * 0.62);
+  g.fillStyle(0x7fbd4c, 1).fillRect(-400, GAME_H * 0.62, GAME_W + 800, GAME_H * 0.38);
   g.fillStyle(0x93cb5c, 1);
   for (let i = 0; i < 7; i++) g.fillEllipse(120 + i * 190, GAME_H * 0.63, 340, 70);
   for (let i = 0; i < 26; i++) {
