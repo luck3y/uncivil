@@ -70,15 +70,15 @@ export const COLD_HARBOR: Scenario = {
 
   units: [
     // ---- Union: cavalry at the crossroads ----
-    { id: 'u_merritt', side: 'union', type: 'cavalry', name: "Torbert's Reserve Brigade (Merritt)", leader: 'Brig. Gen. Wesley Merritt', x: 17, y: 7, hp: 90 },
-    { id: 'u_custer', side: 'union', type: 'cavalry', name: "Torbert's Michigan Brigade (Custer)", leader: 'Brig. Gen. George Custer', x: 17, y: 8, hp: 90 },
+    { id: 'u_merritt', side: 'union', type: 'cavalry', name: "Torbert's Reserve Brigade (Merritt)", leader: 'Brig. Gen. Wesley Merritt', x: 17, y: 7, hp: 86 },
+    { id: 'u_custer', side: 'union', type: 'cavalry', name: "Torbert's Michigan Brigade (Custer)", leader: 'Brig. Gen. George Custer', x: 17, y: 8, hp: 86 },
     // ---- Union: Wright's VI Corps, marching in ----
-    { id: 'u_upton', side: 'union', type: 'infantry', name: "Russell's 2nd Brigade (Upton)", leader: 'Brig. Gen. Emory Upton', x: 19, y: 6, hp: 90 },
-    { id: 'u_truex', side: 'union', type: 'infantry', name: "Ricketts's 1st Brigade (Truex)", leader: 'Col. William Truex', x: 20, y: 6, hp: 90 },
-    { id: 'u_bfsmith', side: 'union', type: 'infantry', name: "Ricketts's 2nd Brigade (B. Smith)", leader: 'Col. Benjamin Smith', x: 20, y: 7, hp: 90 },
-    { id: 'u_penrose', side: 'union', type: 'infantry', name: "Russell's 1st Brigade (Penrose)", leader: 'Col. William Penrose', x: 19, y: 8, hp: 90 },
-    { id: 'u_lagrant', side: 'union', type: 'infantry', name: "Neill's Vermont Brigade (L. Grant)", leader: 'Brig. Gen. Lewis Grant', x: 20, y: 9, hp: 90 },
-    { id: 'u_tompkins', side: 'union', type: 'artillery', name: 'VI Corps Guns (Tompkins)', leader: 'Col. Charles Tompkins', x: 21, y: 7, hp: 90 },
+    { id: 'u_upton', side: 'union', type: 'infantry', name: "Russell's 2nd Brigade (Upton)", leader: 'Brig. Gen. Emory Upton', x: 19, y: 6, hp: 86 },
+    { id: 'u_truex', side: 'union', type: 'infantry', name: "Ricketts's 1st Brigade (Truex)", leader: 'Col. William Truex', x: 20, y: 6, hp: 86 },
+    { id: 'u_bfsmith', side: 'union', type: 'infantry', name: "Ricketts's 2nd Brigade (B. Smith)", leader: 'Col. Benjamin Smith', x: 20, y: 7, hp: 86 },
+    { id: 'u_penrose', side: 'union', type: 'infantry', name: "Russell's 1st Brigade (Penrose)", leader: 'Col. William Penrose', x: 19, y: 8, hp: 86 },
+    { id: 'u_lagrant', side: 'union', type: 'infantry', name: "Neill's Vermont Brigade (L. Grant)", leader: 'Brig. Gen. Lewis Grant', x: 20, y: 9, hp: 86 },
+    { id: 'u_tompkins', side: 'union', type: 'artillery', name: 'VI Corps Guns (Tompkins)', leader: 'Col. Charles Tompkins', x: 21, y: 7, hp: 86 },
 
     // ---- Confederate: Anderson's First Corps ----
     { id: 'c_keitt', side: 'confederate', type: 'infantry', name: "Kershaw's Brigade (Keitt)", leader: 'Col. Lawrence Keitt', x: 12, y: 7 },
@@ -103,25 +103,25 @@ export const COLD_HARBOR: Scenario = {
     {
       turn: 3, side: 'union',
       units: [
-        { id: 'u_burnham', side: 'union', type: 'infantry', name: "Brooks's 2nd Brigade (Burnham)", leader: 'Brig. Gen. Hiram Burnham', x: 21, y: 4, hp: 90 },
-        { id: 'u_henry', side: 'union', type: 'infantry', name: "Brooks's 3rd Brigade (Henry)", leader: 'Col. Guy Henry', x: 21, y: 5, hp: 90 },
-        { id: 'u_stannard', side: 'union', type: 'infantry', name: "Martindale's 1st Brigade (Stannard)", leader: 'Brig. Gen. George Stannard', x: 21, y: 3, hp: 90 },
-        { id: 'u_stedman', side: 'union', type: 'infantry', name: "Martindale's 2nd Brigade (Stedman)", leader: 'Col. Griffin Stedman', x: 21, y: 2, hp: 90 },
-        { id: 'u_drake', side: 'union', type: 'infantry', name: "Devens's 2nd Brigade (Drake)", leader: 'Col. Jeremiah Drake', x: 21, y: 6, hp: 90 },
-        { id: 'u_elder', side: 'union', type: 'artillery', name: 'XVIII Corps Guns (Elder)', leader: 'Capt. Samuel Elder', x: 21, y: 1, hp: 90 },
+        { id: 'u_burnham', side: 'union', type: 'infantry', name: "Brooks's 2nd Brigade (Burnham)", leader: 'Brig. Gen. Hiram Burnham', x: 21, y: 4, hp: 86 },
+        { id: 'u_henry', side: 'union', type: 'infantry', name: "Brooks's 3rd Brigade (Henry)", leader: 'Col. Guy Henry', x: 21, y: 5, hp: 86 },
+        { id: 'u_stannard', side: 'union', type: 'infantry', name: "Martindale's 1st Brigade (Stannard)", leader: 'Brig. Gen. George Stannard', x: 21, y: 3, hp: 86 },
+        { id: 'u_stedman', side: 'union', type: 'infantry', name: "Martindale's 2nd Brigade (Stedman)", leader: 'Col. Griffin Stedman', x: 21, y: 2, hp: 86 },
+        { id: 'u_drake', side: 'union', type: 'infantry', name: "Devens's 2nd Brigade (Drake)", leader: 'Col. Jeremiah Drake', x: 21, y: 6, hp: 86 },
+        { id: 'u_elder', side: 'union', type: 'artillery', name: 'XVIII Corps Guns (Elder)', leader: 'Capt. Samuel Elder', x: 21, y: 1, hp: 86 },
       ],
     },
     {
       turn: 6, side: 'union',
       units: [
-        { id: 'u_miles', side: 'union', type: 'infantry', name: "Barlow's 1st Brigade (Miles)", leader: 'Brig. Gen. Nelson Miles', x: 21, y: 12, hp: 90 },
-        { id: 'u_brooke', side: 'union', type: 'infantry', name: "Barlow's 4th Brigade (Brooke)", leader: 'Brig. Gen. John Brooke', x: 21, y: 13, hp: 90 },
-        { id: 'u_byrnes', side: 'union', type: 'infantry', name: "Barlow's Irish Brigade (Byrnes)", leader: 'Col. Richard Byrnes', x: 21, y: 14, hp: 90 },
-        { id: 'u_mckeen', side: 'union', type: 'infantry', name: "Gibbon's 1st Brigade (McKeen)", leader: 'Col. Boyd McKeen', x: 21, y: 11, hp: 90 },
-        { id: 'u_tyler', side: 'union', type: 'infantry', name: "Gibbon's 4th Brigade (Tyler)", leader: 'Brig. Gen. Robert Tyler', x: 21, y: 10, hp: 90 },
-        { id: 'u_smyth', side: 'union', type: 'infantry', name: "Gibbon's 3rd Brigade (Smyth)", leader: 'Col. Thomas Smyth', x: 21, y: 9, hp: 90 },
-        { id: 'u_tidball', side: 'union', type: 'artillery', name: 'II Corps Guns (Tidball)', leader: 'Col. John Tidball', x: 20, y: 14, hp: 90 },
-        { id: 'u_sharpshooters', side: 'union', type: 'sharpshooter', name: '1st U.S. Sharpshooters', leader: "Birney's division, II Corps", x: 20, y: 12, hp: 60 },
+        { id: 'u_miles', side: 'union', type: 'infantry', name: "Barlow's 1st Brigade (Miles)", leader: 'Brig. Gen. Nelson Miles', x: 21, y: 12, hp: 86 },
+        { id: 'u_brooke', side: 'union', type: 'infantry', name: "Barlow's 4th Brigade (Brooke)", leader: 'Brig. Gen. John Brooke', x: 21, y: 13, hp: 86 },
+        { id: 'u_byrnes', side: 'union', type: 'infantry', name: "Barlow's Irish Brigade (Byrnes)", leader: 'Col. Richard Byrnes', x: 21, y: 14, hp: 86 },
+        { id: 'u_mckeen', side: 'union', type: 'infantry', name: "Gibbon's 1st Brigade (McKeen)", leader: 'Col. Boyd McKeen', x: 21, y: 11, hp: 86 },
+        { id: 'u_tyler', side: 'union', type: 'infantry', name: "Gibbon's 4th Brigade (Tyler)", leader: 'Brig. Gen. Robert Tyler', x: 21, y: 10, hp: 86 },
+        { id: 'u_smyth', side: 'union', type: 'infantry', name: "Gibbon's 3rd Brigade (Smyth)", leader: 'Col. Thomas Smyth', x: 21, y: 9, hp: 86 },
+        { id: 'u_tidball', side: 'union', type: 'artillery', name: 'II Corps Guns (Tidball)', leader: 'Col. John Tidball', x: 20, y: 14, hp: 86 },
+        { id: 'u_sharpshooters', side: 'union', type: 'sharpshooter', name: '1st U.S. Sharpshooters', leader: "Birney's division, II Corps", x: 20, y: 12, hp: 58 },
       ],
     },
     {
@@ -292,7 +292,7 @@ export const COLD_HARBOR: Scenario = {
   edge: {
     union: {
       text: "Because you broke through at Spotsylvania, more men are fit to fight: Wheaton's Pennsylvanians join Wright.",
-      unit: { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Neill's 1st Brigade (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 21, y: 8, hp: 80 },
+      unit: { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Neill's 1st Brigade (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 21, y: 8, hp: 77 },
     },
     confederate: {
       text: "Because you held at Spotsylvania, Lee has men to spare for the gap in the line: Gregg's Texans stand behind it.",

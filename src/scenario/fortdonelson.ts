@@ -90,23 +90,23 @@ export const FORT_DONELSON: Scenario = {
     { id: 'u_stone', side: 'union', type: 'artillery', name: "C. F. Smith's Guns (Stone)", leader: 'Capt. George Stone', x: 2, y: 8, order: { kind: 'defend', x: 3, y: 7, radius: 1, untilTurn: 8 } },
 
     // ---- Confederate: Pillow, massed on the left for the breakout ----
-    { id: 'c_baldwin', side: 'confederate', type: 'infantry', name: "Baldwin's Brigade", leader: 'Col. William Baldwin', x: 16, y: 6, hp: 80 },
-    { id: 'c_wharton', side: 'confederate', type: 'infantry', name: "Wharton's Virginians", leader: 'Col. Gabriel Wharton', x: 15, y: 7, hp: 80 },
-    { id: 'c_mccausland', side: 'confederate', type: 'infantry', name: "McCausland's Brigade", leader: 'Col. John McCausland', x: 15, y: 6, hp: 80 },
-    { id: 'c_simonton', side: 'confederate', type: 'infantry', name: "Davidson's Brigade (Simonton)", leader: 'Col. John Simonton', x: 14, y: 7, hp: 80 },
-    { id: 'c_drake', side: 'confederate', type: 'infantry', name: "Drake's Brigade", leader: 'Col. Joseph Drake', x: 13, y: 7, hp: 80 },
-    { id: 'c_forrest', side: 'confederate', type: 'cavalry', name: "Forrest's Cavalry", leader: 'Lt. Col. Nathan Bedford Forrest', x: 17, y: 5, hp: 80 },
-    { id: 'c_french', side: 'confederate', type: 'artillery', name: "French's Battery", leader: 'Capt. Napoleon French', x: 16, y: 7, hp: 80 },
+    { id: 'c_baldwin', side: 'confederate', type: 'infantry', name: "Baldwin's Brigade", leader: 'Col. William Baldwin', x: 16, y: 6, hp: 78 },
+    { id: 'c_wharton', side: 'confederate', type: 'infantry', name: "Wharton's Virginians", leader: 'Col. Gabriel Wharton', x: 15, y: 7, hp: 78 },
+    { id: 'c_mccausland', side: 'confederate', type: 'infantry', name: "McCausland's Brigade", leader: 'Col. John McCausland', x: 15, y: 6, hp: 78 },
+    { id: 'c_simonton', side: 'confederate', type: 'infantry', name: "Davidson's Brigade (Simonton)", leader: 'Col. John Simonton', x: 14, y: 7, hp: 78 },
+    { id: 'c_drake', side: 'confederate', type: 'infantry', name: "Drake's Brigade", leader: 'Col. Joseph Drake', x: 13, y: 7, hp: 78 },
+    { id: 'c_forrest', side: 'confederate', type: 'cavalry', name: "Forrest's Cavalry", leader: 'Lt. Col. Nathan Bedford Forrest', x: 17, y: 5, hp: 78 },
+    { id: 'c_french', side: 'confederate', type: 'artillery', name: "French's Battery", leader: 'Capt. Napoleon French', x: 16, y: 7, hp: 78 },
     // ---- Confederate: Buckner, pulled out of the right ----
-    { id: 'c_brown', side: 'confederate', type: 'infantry', name: "Buckner's 3rd Brigade (Brown)", leader: 'Col. John C. Brown', x: 12, y: 6, hp: 80, order: { kind: 'hold', radius: 1, untilTurn: 3 } },
-    { id: 'c_hanson', side: 'confederate', type: 'infantry', name: '2nd Kentucky (Hanson)', leader: 'Col. Roger Hanson', x: 11, y: 6, hp: 64, order: { kind: 'hold', radius: 1, untilTurn: 3 } },
-    { id: 'c_graves', side: 'confederate', type: 'artillery', name: "Graves's Battery", leader: 'Capt. Rice Graves', x: 12, y: 7, hp: 80, order: { kind: 'hold', radius: 1, untilTurn: 3 } },
+    { id: 'c_brown', side: 'confederate', type: 'infantry', name: "Buckner's 3rd Brigade (Brown)", leader: 'Col. John C. Brown', x: 12, y: 6, hp: 78, order: { kind: 'hold', radius: 1, untilTurn: 3 } },
+    { id: 'c_hanson', side: 'confederate', type: 'infantry', name: '2nd Kentucky (Hanson)', leader: 'Col. Roger Hanson', x: 11, y: 6, hp: 63, order: { kind: 'hold', radius: 1, untilTurn: 3 } },
+    { id: 'c_graves', side: 'confederate', type: 'artillery', name: "Graves's Battery", leader: 'Capt. Rice Graves', x: 12, y: 7, hp: 78, order: { kind: 'hold', radius: 1, untilTurn: 3 } },
     // ---- Confederate: in the trenches and the fort ----
-    { id: 'c_heiman', side: 'confederate', type: 'infantry', name: "Heiman's Brigade", leader: 'Col. Adolphus Heiman', x: 10, y: 8, hp: 80, order: { kind: 'hold', radius: 0 } },
-    { id: 'c_maney', side: 'confederate', type: 'artillery', name: "Maney's Battery", leader: 'Capt. Frank Maney', x: 9, y: 7, hp: 80, order: { kind: 'hold', radius: 1 } },
-    { id: 'c_head', side: 'confederate', type: 'infantry', name: '30th Tennessee (Head)', leader: 'Col. John Head', x: 5, y: 5, hp: 64, order: { kind: 'hold', radius: 0 } },
-    { id: 'c_porter', side: 'confederate', type: 'artillery', name: "Porter's Battery", leader: 'Capt. Thomas Porter', x: 7, y: 6, hp: 80, order: { kind: 'hold', radius: 1 } },
-    { id: 'c_bailey', side: 'confederate', type: 'infantry', name: 'Fort Garrison (Bailey)', leader: 'Col. James Bailey', x: 7, y: 3, hp: 64, order: { kind: 'defend', x: 7, y: 4, radius: 2 } },
+    { id: 'c_heiman', side: 'confederate', type: 'infantry', name: "Heiman's Brigade", leader: 'Col. Adolphus Heiman', x: 10, y: 8, hp: 78, order: { kind: 'hold', radius: 0 } },
+    { id: 'c_maney', side: 'confederate', type: 'artillery', name: "Maney's Battery", leader: 'Capt. Frank Maney', x: 9, y: 7, hp: 78, order: { kind: 'hold', radius: 1 } },
+    { id: 'c_head', side: 'confederate', type: 'infantry', name: '30th Tennessee (Head)', leader: 'Col. John Head', x: 5, y: 5, hp: 63, order: { kind: 'hold', radius: 0 } },
+    { id: 'c_porter', side: 'confederate', type: 'artillery', name: "Porter's Battery", leader: 'Capt. Thomas Porter', x: 7, y: 6, hp: 78, order: { kind: 'hold', radius: 1 } },
+    { id: 'c_bailey', side: 'confederate', type: 'infantry', name: 'Fort Garrison (Bailey)', leader: 'Col. James Bailey', x: 7, y: 3, hp: 63, order: { kind: 'defend', x: 7, y: 4, radius: 2 } },
   ],
 
   reinforcements: [
@@ -272,7 +272,7 @@ export const FORT_DONELSON: Scenario = {
     },
     confederate: {
       text: "The stand at Fort Henry gave Johnston time to send more men: Clark's Mississippians come down the river to Dover before the ring closes.",
-      unit: { id: 'c_clark', side: 'confederate', type: 'infantry', name: "Clark's Mississippians", leader: 'Brig. Gen. Charles Clark', x: 14, y: 5, hp: 80 },
+      unit: { id: 'c_clark', side: 'confederate', type: 'infantry', name: "Clark's Mississippians", leader: 'Brig. Gen. Charles Clark', x: 14, y: 5, hp: 78 },
     },
   },
 

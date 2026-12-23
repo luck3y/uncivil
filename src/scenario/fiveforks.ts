@@ -72,12 +72,12 @@ export const FIVE_FORKS: Scenario = {
 
   units: [
     // ---- Union: Sheridan's cavalry ----
-    { id: 'u_stagg', side: 'union', type: 'cavalry', name: 'Michigan Brigade (Stagg)', leader: 'Col. Peter Stagg', x: 8, y: 9, hp: 80, order: { kind: 'defend', x: 8, y: 11, radius: 3, untilTurn: 6 } },
-    { id: 'u_fitzhugh', side: 'union', type: 'cavalry', name: '2nd Brigade (Fitzhugh)', leader: 'Col. Charles Fitzhugh', x: 9, y: 9, hp: 80, order: { kind: 'defend', x: 9, y: 11, radius: 3, untilTurn: 6 } },
-    { id: 'u_gibbs', side: 'union', type: 'cavalry', name: 'Reserve Brigade (Gibbs)', leader: 'Brig. Gen. Alfred Gibbs', x: 10, y: 9, hp: 80, order: { kind: 'defend', x: 10, y: 11, radius: 3, untilTurn: 6 } },
-    { id: 'u_gregg', side: 'union', type: 'cavalry', name: '2nd Brigade (Gregg)', leader: 'Col. J. Irvin Gregg', x: 8, y: 11, hp: 80, order: { kind: 'defend', x: 8, y: 11, radius: 2, untilTurn: 8 } },
-    { id: 'u_smithc', side: 'union', type: 'cavalry', name: '3rd Brigade (Smith)', leader: 'Col. Charles H. Smith', x: 6, y: 12, hp: 80, order: { kind: 'defend', x: 6, y: 12, radius: 1, untilTurn: 8 } },
-    { id: 'u_horse', side: 'union', type: 'horse', name: 'Horse Artillery', leader: 'Capt. Marcus Miller', x: 11, y: 14 },
+    { id: 'u_stagg', side: 'union', type: 'cavalry', name: 'Michigan Brigade (Stagg)', leader: 'Col. Peter Stagg', x: 8, y: 9, hp: 78, order: { kind: 'defend', x: 8, y: 11, radius: 3, untilTurn: 6 } },
+    { id: 'u_fitzhugh', side: 'union', type: 'cavalry', name: '2nd Brigade (Fitzhugh)', leader: 'Col. Charles Fitzhugh', x: 9, y: 9, hp: 78, order: { kind: 'defend', x: 9, y: 11, radius: 3, untilTurn: 6 } },
+    { id: 'u_gibbs', side: 'union', type: 'cavalry', name: 'Reserve Brigade (Gibbs)', leader: 'Brig. Gen. Alfred Gibbs', x: 10, y: 9, hp: 78, order: { kind: 'defend', x: 10, y: 11, radius: 3, untilTurn: 6 } },
+    { id: 'u_gregg', side: 'union', type: 'cavalry', name: '2nd Brigade (Gregg)', leader: 'Col. J. Irvin Gregg', x: 8, y: 11, hp: 78, order: { kind: 'defend', x: 8, y: 11, radius: 2, untilTurn: 8 } },
+    { id: 'u_smithc', side: 'union', type: 'cavalry', name: '3rd Brigade (Smith)', leader: 'Col. Charles H. Smith', x: 6, y: 12, hp: 78, order: { kind: 'defend', x: 6, y: 12, radius: 1, untilTurn: 8 } },
+    { id: 'u_horse', side: 'union', type: 'horse', name: 'Horse Artillery', leader: 'Capt. Marcus Miller', x: 11, y: 14, hp: 97 },
 
     // ---- Confederate: Pickett's infantry in the works, from west to east ----
     { id: 'c_steuart', side: 'confederate', type: 'infantry', name: "Steuart's Brigade", leader: 'Brig. Gen. George H. Steuart', x: 10, y: 5, hp: 100, order: { kind: 'defend', x: 10, y: 5, radius: 1 } },
@@ -100,34 +100,34 @@ export const FIVE_FORKS: Scenario = {
     {
       turn: 2, side: 'union',
       units: [
-        { id: 'u_pennington', side: 'union', type: 'cavalry', name: "Custer's 1st Brigade (Pennington)", leader: 'Col. Alexander Pennington', x: 12, y: 14, hp: 80, order: { kind: 'defend', x: 10, y: 12, radius: 3, untilTurn: 6 } },
-        { id: 'u_capehart', side: 'union', type: 'cavalry', name: "Custer's 3rd Brigade (Capehart)", leader: 'Col. Henry Capehart', x: 13, y: 14, hp: 80, order: { kind: 'defend', x: 11, y: 13, radius: 3, untilTurn: 6 } },
-        { id: 'u_wells', side: 'union', type: 'cavalry', name: "Custer's 2nd Brigade (Wells)", leader: 'Col. William Wells', x: 14, y: 14, hp: 80, order: { kind: 'defend', x: 12, y: 13, radius: 3, untilTurn: 6 } },
+        { id: 'u_pennington', side: 'union', type: 'cavalry', name: "Custer's 1st Brigade (Pennington)", leader: 'Col. Alexander Pennington', x: 12, y: 14, hp: 78, order: { kind: 'defend', x: 10, y: 12, radius: 3, untilTurn: 6 } },
+        { id: 'u_capehart', side: 'union', type: 'cavalry', name: "Custer's 3rd Brigade (Capehart)", leader: 'Col. Henry Capehart', x: 13, y: 14, hp: 78, order: { kind: 'defend', x: 11, y: 13, radius: 3, untilTurn: 6 } },
+        { id: 'u_wells', side: 'union', type: 'cavalry', name: "Custer's 2nd Brigade (Wells)", leader: 'Col. William Wells', x: 14, y: 14, hp: 78, order: { kind: 'defend', x: 12, y: 13, radius: 3, untilTurn: 6 } },
       ],
     },
     {
       turn: 5, side: 'union',
       units: [
-        { id: 'u_winthrop', side: 'union', type: 'infantry', name: "Ayres's 1st Brigade (Winthrop)", leader: 'Col. Frederick Winthrop', x: 17, y: 9, hp: 90 },
-        { id: 'u_gwyn', side: 'union', type: 'infantry', name: "Ayres's 3rd Brigade (Gwyn)", leader: 'Col. James Gwyn', x: 18, y: 9, hp: 80 },
-        { id: 'u_bowerman', side: 'union', type: 'infantry', name: 'Maryland Brigade (Bowerman)', leader: 'Col. Richard Bowerman', x: 19, y: 10, hp: 80 },
+        { id: 'u_winthrop', side: 'union', type: 'infantry', name: "Ayres's 1st Brigade (Winthrop)", leader: 'Col. Frederick Winthrop', x: 17, y: 9, hp: 87 },
+        { id: 'u_gwyn', side: 'union', type: 'infantry', name: "Ayres's 3rd Brigade (Gwyn)", leader: 'Col. James Gwyn', x: 18, y: 9, hp: 78 },
+        { id: 'u_bowerman', side: 'union', type: 'infantry', name: 'Maryland Brigade (Bowerman)', leader: 'Col. Richard Bowerman', x: 19, y: 10, hp: 78 },
       ],
     },
     {
       turn: 6, side: 'union',
       units: [
-        { id: 'u_chamberlain', side: 'union', type: 'infantry', name: "Griffin's 1st Brigade (Chamberlain)", leader: 'Brig. Gen. Joshua Chamberlain', x: 18, y: 8, hp: 80 },
-        { id: 'u_gregory', side: 'union', type: 'infantry', name: "Griffin's 2nd Brigade (Gregory)", leader: 'Brig. Gen. Edgar Gregory', x: 19, y: 8, hp: 80 },
-        { id: 'u_bartlett', side: 'union', type: 'infantry', name: "Griffin's 3rd Brigade (Bartlett)", leader: 'Brig. Gen. Joseph Bartlett', x: 20, y: 9, hp: 90 },
+        { id: 'u_chamberlain', side: 'union', type: 'infantry', name: "Griffin's 1st Brigade (Chamberlain)", leader: 'Brig. Gen. Joshua Chamberlain', x: 18, y: 8, hp: 78 },
+        { id: 'u_gregory', side: 'union', type: 'infantry', name: "Griffin's 2nd Brigade (Gregory)", leader: 'Brig. Gen. Edgar Gregory', x: 19, y: 8, hp: 78 },
+        { id: 'u_bartlett', side: 'union', type: 'infantry', name: "Griffin's 3rd Brigade (Bartlett)", leader: 'Brig. Gen. Joseph Bartlett', x: 20, y: 9, hp: 87 },
       ],
     },
     {
       turn: 7, side: 'union',
       units: [
-        { id: 'u_kellogg', side: 'union', type: 'infantry', name: 'Iron Brigade (Kellogg)', leader: 'Col. John Kellogg', x: 19, y: 10, hp: 80 },
-        { id: 'u_baxter', side: 'union', type: 'infantry', name: "Crawford's 2nd Brigade (Baxter)", leader: 'Brig. Gen. Henry Baxter', x: 19, y: 12, hp: 80 },
-        { id: 'u_coulter', side: 'union', type: 'infantry', name: "Crawford's 3rd Brigade (Coulter)", leader: 'Brig. Gen. Richard Coulter', x: 18, y: 12, hp: 80 },
-        { id: 'u_mackenzie', side: 'union', type: 'cavalry', name: "Mackenzie's Cavalry", leader: 'Brig. Gen. Ranald Mackenzie', x: 12, y: 14, hp: 70 },
+        { id: 'u_kellogg', side: 'union', type: 'infantry', name: 'Iron Brigade (Kellogg)', leader: 'Col. John Kellogg', x: 19, y: 10, hp: 78 },
+        { id: 'u_baxter', side: 'union', type: 'infantry', name: "Crawford's 2nd Brigade (Baxter)", leader: 'Brig. Gen. Henry Baxter', x: 19, y: 12, hp: 78 },
+        { id: 'u_coulter', side: 'union', type: 'infantry', name: "Crawford's 3rd Brigade (Coulter)", leader: 'Brig. Gen. Richard Coulter', x: 18, y: 12, hp: 78 },
+        { id: 'u_mackenzie', side: 'union', type: 'cavalry', name: "Mackenzie's Cavalry", leader: 'Brig. Gen. Ranald Mackenzie', x: 12, y: 14, hp: 68 },
       ],
     },
   ],
@@ -292,7 +292,7 @@ export const FIVE_FORKS: Scenario = {
   edge: {
     union: {
       text: "Because Johnston was beaten at Bentonville, Sherman needs no more horses: Davies's brigade gets fresh ones, and rides with Sheridan.",
-      unit: { id: 'u_davies', side: 'union', type: 'cavalry', name: '1st Brigade (Davies)', leader: 'Brig. Gen. Henry Davies', x: 10, y: 12, hp: 80, order: { kind: 'defend', x: 10, y: 12, radius: 2, untilTurn: 7 } },
+      unit: { id: 'u_davies', side: 'union', type: 'cavalry', name: '1st Brigade (Davies)', leader: 'Brig. Gen. Henry Davies', x: 10, y: 12, hp: 78, order: { kind: 'defend', x: 10, y: 12, radius: 2, untilTurn: 7 } },
     },
     confederate: {
       text: "Because Johnston won at Bentonville, there is hope again, and fewer of Lee's men have gone home this winter: Hunton's brigade joins Pickett in the works.",

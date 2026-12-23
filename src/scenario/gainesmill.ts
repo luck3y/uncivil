@@ -87,24 +87,24 @@ export const GAINES_MILL: Scenario = {
     { id: 'u_cooke', side: 'union', type: 'cavalry', name: 'Reserve Cavalry (Cooke)', leader: 'Brig. Gen. Philip St. George Cooke', x: 12, y: 11, order: { kind: 'defend', x: 11, y: 11, radius: 2 } },
 
     // ---- Confederate: A. P. Hill's Light Division ----
-    { id: 'c_gregg', side: 'confederate', type: 'infantry', name: 'Light Division, 2nd Brigade (Gregg)', leader: 'Brig. Gen. Maxcy Gregg', x: 7, y: 3, hp: 86 },
-    { id: 'c_branch', side: 'confederate', type: 'infantry', name: 'Light Division, 4th Brigade (Branch)', leader: 'Brig. Gen. Lawrence Branch', x: 6, y: 4, hp: 86 },
-    { id: 'c_jranderson', side: 'confederate', type: 'infantry', name: 'Light Division, 3rd Brigade (J. Anderson)', leader: 'Brig. Gen. Joseph Anderson', x: 5, y: 5, hp: 86 },
-    { id: 'c_field', side: 'confederate', type: 'infantry', name: 'Light Division, 1st Brigade (Field)', leader: 'Brig. Gen. Charles Field', x: 4, y: 6, hp: 69 },
-    { id: 'c_archer', side: 'confederate', type: 'infantry', name: 'Light Division, 5th Brigade (Archer)', leader: 'Brig. Gen. James Archer', x: 4, y: 7, hp: 69 },
-    { id: 'c_pender', side: 'confederate', type: 'infantry', name: 'Light Division, 6th Brigade (Pender)', leader: 'Brig. Gen. Dorsey Pender', x: 4, y: 4, hp: 69 },
-    { id: 'c_pegram', side: 'confederate', type: 'artillery', name: 'Light Division Guns (Crenshaw)', leader: 'Capt. William Crenshaw', x: 5, y: 4, hp: 86 },
+    { id: 'c_gregg', side: 'confederate', type: 'infantry', name: 'Light Division, 2nd Brigade (Gregg)', leader: 'Brig. Gen. Maxcy Gregg', x: 7, y: 3, hp: 82 },
+    { id: 'c_branch', side: 'confederate', type: 'infantry', name: 'Light Division, 4th Brigade (Branch)', leader: 'Brig. Gen. Lawrence Branch', x: 6, y: 4, hp: 82 },
+    { id: 'c_jranderson', side: 'confederate', type: 'infantry', name: 'Light Division, 3rd Brigade (J. Anderson)', leader: 'Brig. Gen. Joseph Anderson', x: 5, y: 5, hp: 82 },
+    { id: 'c_field', side: 'confederate', type: 'infantry', name: 'Light Division, 1st Brigade (Field)', leader: 'Brig. Gen. Charles Field', x: 4, y: 6, hp: 66 },
+    { id: 'c_archer', side: 'confederate', type: 'infantry', name: 'Light Division, 5th Brigade (Archer)', leader: 'Brig. Gen. James Archer', x: 4, y: 7, hp: 66 },
+    { id: 'c_pender', side: 'confederate', type: 'infantry', name: 'Light Division, 6th Brigade (Pender)', leader: 'Brig. Gen. Dorsey Pender', x: 4, y: 4, hp: 66 },
+    { id: 'c_pegram', side: 'confederate', type: 'artillery', name: 'Light Division Guns (Crenshaw)', leader: 'Capt. William Crenshaw', x: 5, y: 4, hp: 82 },
     // ---- Confederate: Longstreet, who waits for Jackson ----
-    { id: 'c_pickett', side: 'confederate', type: 'infantry', name: "Longstreet's 3rd Brigade (Pickett)", leader: 'Brig. Gen. George Pickett', x: 2, y: 9, hp: 86, order: { kind: 'hold', radius: 1, untilTurn: 5 } },
-    { id: 'c_wilcox', side: 'confederate', type: 'infantry', name: "Longstreet's 4th Brigade (Wilcox)", leader: 'Brig. Gen. Cadmus Wilcox', x: 2, y: 10, hp: 86, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
-    { id: 'c_pryor', side: 'confederate', type: 'infantry', name: "Longstreet's 5th Brigade (Pryor)", leader: 'Brig. Gen. Roger Pryor', x: 1, y: 11, hp: 86, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
-    { id: 'c_rhanderson', side: 'confederate', type: 'infantry', name: "Longstreet's 2nd Brigade (R. Anderson)", leader: 'Brig. Gen. Richard Anderson', x: 1, y: 8, hp: 86, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
-    { id: 'c_washington', side: 'confederate', type: 'artillery', name: 'Washington Artillery (Walton)', leader: 'Col. James Walton', x: 3, y: 9, hp: 86, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
+    { id: 'c_pickett', side: 'confederate', type: 'infantry', name: "Longstreet's 3rd Brigade (Pickett)", leader: 'Brig. Gen. George Pickett', x: 2, y: 9, hp: 82, order: { kind: 'hold', radius: 1, untilTurn: 5 } },
+    { id: 'c_wilcox', side: 'confederate', type: 'infantry', name: "Longstreet's 4th Brigade (Wilcox)", leader: 'Brig. Gen. Cadmus Wilcox', x: 2, y: 10, hp: 82, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
+    { id: 'c_pryor', side: 'confederate', type: 'infantry', name: "Longstreet's 5th Brigade (Pryor)", leader: 'Brig. Gen. Roger Pryor', x: 1, y: 11, hp: 82, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
+    { id: 'c_rhanderson', side: 'confederate', type: 'infantry', name: "Longstreet's 2nd Brigade (R. Anderson)", leader: 'Brig. Gen. Richard Anderson', x: 1, y: 8, hp: 82, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
+    { id: 'c_washington', side: 'confederate', type: 'artillery', name: 'Washington Artillery (Walton)', leader: 'Col. James Walton', x: 3, y: 9, hp: 82, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
     // ---- Confederate: D. H. Hill, at Old Cold Harbor ----
-    { id: 'c_garland', side: 'confederate', type: 'infantry', name: "D. H. Hill's 3rd Brigade (Garland)", leader: 'Brig. Gen. Samuel Garland', x: 16, y: 1, hp: 86, order: { kind: 'hold', radius: 2, untilTurn: 3 } },
-    { id: 'c_gbanderson', side: 'confederate', type: 'infantry', name: "D. H. Hill's 2nd Brigade (G. Anderson)", leader: 'Brig. Gen. George B. Anderson', x: 18, y: 1, hp: 86, order: { kind: 'hold', radius: 2, untilTurn: 3 } },
-    { id: 'c_rodes', side: 'confederate', type: 'infantry', name: "D. H. Hill's 1st Brigade (Rodes)", leader: 'Brig. Gen. Robert Rodes', x: 14, y: 0, hp: 86, order: { kind: 'hold', radius: 2, untilTurn: 3 } },
-    { id: 'c_bondurant', side: 'confederate', type: 'artillery', name: 'Jeff Davis Battery (Bondurant)', leader: 'Capt. James Bondurant', x: 15, y: 1, hp: 86, order: { kind: 'hold', radius: 1, untilTurn: 3 } },
+    { id: 'c_garland', side: 'confederate', type: 'infantry', name: "D. H. Hill's 3rd Brigade (Garland)", leader: 'Brig. Gen. Samuel Garland', x: 16, y: 1, hp: 82, order: { kind: 'hold', radius: 2, untilTurn: 3 } },
+    { id: 'c_gbanderson', side: 'confederate', type: 'infantry', name: "D. H. Hill's 2nd Brigade (G. Anderson)", leader: 'Brig. Gen. George B. Anderson', x: 18, y: 1, hp: 82, order: { kind: 'hold', radius: 2, untilTurn: 3 } },
+    { id: 'c_rodes', side: 'confederate', type: 'infantry', name: "D. H. Hill's 1st Brigade (Rodes)", leader: 'Brig. Gen. Robert Rodes', x: 14, y: 0, hp: 82, order: { kind: 'hold', radius: 2, untilTurn: 3 } },
+    { id: 'c_bondurant', side: 'confederate', type: 'artillery', name: 'Jeff Davis Battery (Bondurant)', leader: 'Capt. James Bondurant', x: 15, y: 1, hp: 82, order: { kind: 'hold', radius: 1, untilTurn: 3 } },
   ],
 
   reinforcements: [
@@ -126,18 +126,18 @@ export const GAINES_MILL: Scenario = {
     {
       turn: 5, side: 'confederate',
       units: [
-        { id: 'c_louisiana', side: 'confederate', type: 'infantry', name: "Ewell's 8th Brigade (Seymour)", leader: 'Col. Isaac Seymour', x: 13, y: 0, hp: 86 },
-        { id: 'c_trimble', side: 'confederate', type: 'infantry', name: "Ewell's 7th Brigade (Trimble)", leader: 'Brig. Gen. Isaac Trimble', x: 12, y: 0, hp: 86 },
-        { id: 'c_elzey', side: 'confederate', type: 'infantry', name: "Ewell's 4th Brigade (Elzey)", leader: 'Brig. Gen. Arnold Elzey', x: 11, y: 0, hp: 86 },
+        { id: 'c_louisiana', side: 'confederate', type: 'infantry', name: "Ewell's 8th Brigade (Seymour)", leader: 'Col. Isaac Seymour', x: 13, y: 0, hp: 82 },
+        { id: 'c_trimble', side: 'confederate', type: 'infantry', name: "Ewell's 7th Brigade (Trimble)", leader: 'Brig. Gen. Isaac Trimble', x: 12, y: 0, hp: 82 },
+        { id: 'c_elzey', side: 'confederate', type: 'infantry', name: "Ewell's 4th Brigade (Elzey)", leader: 'Brig. Gen. Arnold Elzey', x: 11, y: 0, hp: 82 },
       ],
     },
     {
       turn: 8, side: 'confederate',
       units: [
-        { id: 'c_hood', side: 'confederate', type: 'infantry', name: "Whiting's Texas Brigade (Hood)", leader: 'Brig. Gen. John Bell Hood', x: 7, y: 0, hp: 86 },
-        { id: 'c_law', side: 'confederate', type: 'infantry', name: "Whiting's 3rd Brigade (Law)", leader: 'Col. Evander Law', x: 6, y: 0, hp: 86 },
-        { id: 'c_lawton', side: 'confederate', type: 'infantry', name: "Jackson's 4th Brigade (Lawton)", leader: 'Brig. Gen. Alexander Lawton', x: 12, y: 0, hp: 86 },
-        { id: 'c_winder', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Winder)', leader: 'Brig. Gen. Charles Winder', x: 13, y: 0, hp: 86 },
+        { id: 'c_hood', side: 'confederate', type: 'infantry', name: "Whiting's Texas Brigade (Hood)", leader: 'Brig. Gen. John Bell Hood', x: 7, y: 0, hp: 82 },
+        { id: 'c_law', side: 'confederate', type: 'infantry', name: "Whiting's 3rd Brigade (Law)", leader: 'Col. Evander Law', x: 6, y: 0, hp: 82 },
+        { id: 'c_lawton', side: 'confederate', type: 'infantry', name: "Jackson's 4th Brigade (Lawton)", leader: 'Brig. Gen. Alexander Lawton', x: 12, y: 0, hp: 82 },
+        { id: 'c_winder', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Winder)', leader: 'Brig. Gen. Charles Winder', x: 13, y: 0, hp: 82 },
       ],
     },
   ],
@@ -296,7 +296,7 @@ export const GAINES_MILL: Scenario = {
     },
     confederate: {
       text: "Your win at Memphis lets the coast spare some men: Ripley's brigade is fit for a second day of fighting, and marches with A. P. Hill.",
-      unit: { id: 'c_ripley', side: 'confederate', type: 'infantry', name: "D. H. Hill's 5th Brigade (Ripley)", leader: 'Brig. Gen. Roswell Ripley', x: 9, y: 1, hp: 60 },
+      unit: { id: 'c_ripley', side: 'confederate', type: 'infantry', name: "D. H. Hill's 5th Brigade (Ripley)", leader: 'Brig. Gen. Roswell Ripley', x: 9, y: 1, hp: 57 },
     },
   },
 

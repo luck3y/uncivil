@@ -12,7 +12,9 @@ import {
   isMortar,
   against,
   canFireFrom,
+  displayHp,
   fights,
+  hasRule,
   canCapture,
   forecast,
   isHigh,
@@ -380,7 +382,8 @@ function fightFire(state: GameState, u: Unit): UnitAction | null {
   return best && best.action;
 }
 
-export function planUnit(state: GameState, u: Unit): UnitAction {
+/** The best thing for a unit to do now. It can be told to stay off a tile, to make way there. */
+export function planUnit(state: GameState, u: Unit, keepOff?: Point): UnitAction {
   if (crabAlive(state)) return planVsCrab(state, u);
   if (u.type === 'ambulance') return planAmbulance(state, u);
   const flames = fightFire(state, u);
@@ -441,6 +444,7 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
 
   for (const node of reach.values()) {
     const tile = { x: node.x, y: node.y };
+    if (keepOff && tile.x === keepOff.x && tile.y === keepOff.y) continue;
     const stars = TERRAIN[terrainAt(state, tile.x, tile.y)].defense;
     let pos = stars * 0.6;
     // a torpedo can cost a ship most of its strength
@@ -531,7 +535,43 @@ export function planUnit(state: GameState, u: Unit): UnitAction {
   return best.action;
 }
 
-/** Pick the next unit to act (or null when the side is done). */
+/** How many more points a turn another unit must take for a tired one to make way for it. */
+const RELIEF = 3;
+
+/** The strongest unit still to act that would go and take this objective now, if any. */
+function bestCapturer(state: GameState, o: Point, atLeast = 0): UnitAction | null {
+  const able = state.units
+    .filter((v) => v.side === state.active && !v.acted && UNIT_STATS[v.type].canCapture && displayHp(v) >= atLeast && manhattan(v, o) <= UNIT_STATS[v.type].move)
+    .sort((a, b) => b.hp - a.hp);
+  for (const v of able) {
+    const plan = planUnit(state, v);
+    if (plan.then === 'capture' && plan.to.x === o.x && plan.to.y === o.y) return plan;
+  }
+  return null;
+}
+
+/**
+ * Under Contested ground what has been taken stays taken, so an objective is best worked at by the strongest unit
+ * there is: the first to go to an open one is the strongest that would, and a much weaker one already on it, that
+ * can't finish the work this turn, makes way.
+ */
+function changePlaces(state: GameState): UnitAction | null {
+  for (const o of state.objectives) {
+    if (o.owner === state.active || o.capturedBy !== state.active) continue;
+    const u = state.units.find((v) => v.x === o.x && v.y === o.y);
+    if (!u) {
+      const first = bestCapturer(state, o);
+      if (first) return first;
+      continue;
+    }
+    if (u.side !== state.active || u.acted || !canCapture(state, u) || displayHp(u) >= o.capturePoints) continue;
+    if (!bestCapturer({ ...state, units: state.units.filter((v) => v !== u) }, o, displayHp(u) + RELIEF)) continue;
+    const aside = planUnit(state, u, o);
+    if (aside.to.x !== o.x || aside.to.y !== o.y) return aside; // it may have nowhere to go
+  }
+  return null;
+}
+
 /** The mine goes off before anyone else does anything, if the engineers are at it. */
 function fireTheMine(state: GameState, units: Unit[]): UnitAction | null {
   if (!state.scenario.mine || !mineReady(state, state.active)) return null;
@@ -539,6 +579,7 @@ function fireTheMine(state: GameState, units: Unit[]): UnitAction | null {
   return u ? { unitId: u.id, to: { x: u.x, y: u.y }, then: 'work', work: 'mine', at: { x: u.x, y: u.y } } : null;
 }
 
+/** Pick the next unit to act (or null when the side is done). */
 export function nextAIAction(state: GameState): UnitAction | null {
   const mine = state.units.filter((u) => u.side === state.active && !u.acted);
   if (!mine.length) return null;
@@ -546,6 +587,8 @@ export function nextAIAction(state: GameState): UnitAction | null {
   if (fuse) return fuse;
   const enemies = enemiesOf(state, state.active);
   const crabs = crabAlive(state);
+  const change = !crabs && hasRule(state, 'contested') && changePlaces(state);
+  if (change) return change;
   const nearestEnemy = (u: Unit) => (crabs ? nearestCrab(state, u) : enemies.reduce((m, e) => Math.min(m, manhattan(u, e)), 99));
   // Guns fire first (before friends block lines or targets move), then units
   // nearest the fight, so the front line acts before the reserves. Ambulances go last: by then it is known who has

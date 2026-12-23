@@ -74,33 +74,33 @@ export const NASHVILLE: Scenario = {
 
   units: [
     // ---- Union: Steedman's detachment ----
-    { id: 'u_morgan', side: 'union', type: 'infantry', name: '1st Colored Brigade (Morgan)', leader: 'Col. Thomas J. Morgan', x: 18, y: 3, hp: 86 },
-    { id: 'u_thompson', side: 'union', type: 'infantry', name: '2nd Colored Brigade (Thompson)', leader: 'Col. Charles R. Thompson', x: 15, y: 3, hp: 86, order: { kind: 'defend', x: 15, y: 3, radius: 1, untilTurn: 7 } },
-    { id: 'u_grosvenor', side: 'union', type: 'infantry', name: "Steedman's 3rd Brigade (Grosvenor)", leader: 'Lt. Col. Charles Grosvenor', x: 17, y: 3, hp: 86 },
+    { id: 'u_morgan', side: 'union', type: 'infantry', name: '1st Colored Brigade (Morgan)', leader: 'Col. Thomas J. Morgan', x: 18, y: 3, hp: 84 },
+    { id: 'u_thompson', side: 'union', type: 'infantry', name: '2nd Colored Brigade (Thompson)', leader: 'Col. Charles R. Thompson', x: 15, y: 3, hp: 84, order: { kind: 'defend', x: 15, y: 3, radius: 1, untilTurn: 7 } },
+    { id: 'u_grosvenor', side: 'union', type: 'infantry', name: "Steedman's 3rd Brigade (Grosvenor)", leader: 'Lt. Col. Charles Grosvenor', x: 17, y: 3, hp: 84 },
     // ---- Union: Wood's IV Corps ----
-    { id: 'u_streight', side: 'union', type: 'infantry', name: "Beatty's 1st Brigade (Streight)", leader: 'Col. Abel Streight', x: 12, y: 3, hp: 86, order: { kind: 'defend', x: 12, y: 3, radius: 1, untilTurn: 4 } },
-    { id: 'u_post', side: 'union', type: 'infantry', name: "Beatty's 2nd Brigade (Post)", leader: 'Col. Philip S. Post', x: 11, y: 3, hp: 86, order: { kind: 'defend', x: 11, y: 3, radius: 1, untilTurn: 4 } },
-    { id: 'u_knefler', side: 'union', type: 'infantry', name: "Beatty's 3rd Brigade (Knefler)", leader: 'Col. Frederick Knefler', x: 13, y: 3, hp: 86, order: { kind: 'defend', x: 13, y: 3, radius: 1, untilTurn: 5 } },
-    { id: 'u_opdycke', side: 'union', type: 'infantry', name: "Elliott's 1st Brigade (Opdycke)", leader: 'Col. Emerson Opdycke', x: 9, y: 3, hp: 86, order: { kind: 'defend', x: 9, y: 3, radius: 1, untilTurn: 3 } },
-    { id: 'u_kirby', side: 'union', type: 'infantry', name: "Kimball's 1st Brigade (Kirby)", leader: 'Col. Isaac Kirby', x: 8, y: 3, hp: 86, order: { kind: 'defend', x: 8, y: 3, radius: 1, untilTurn: 3 } },
-    { id: 'u_goodspeed', side: 'union', type: 'artillery', name: 'IV Corps Guns (Goodspeed)', leader: 'Maj. Wilbur Goodspeed', x: 12, y: 2, hp: 86, order: { kind: 'defend', x: 12, y: 2, radius: 1, untilTurn: 4 } },
+    { id: 'u_streight', side: 'union', type: 'infantry', name: "Beatty's 1st Brigade (Streight)", leader: 'Col. Abel Streight', x: 12, y: 3, hp: 84, order: { kind: 'defend', x: 12, y: 3, radius: 1, untilTurn: 4 } },
+    { id: 'u_post', side: 'union', type: 'infantry', name: "Beatty's 2nd Brigade (Post)", leader: 'Col. Philip S. Post', x: 11, y: 3, hp: 84, order: { kind: 'defend', x: 11, y: 3, radius: 1, untilTurn: 4 } },
+    { id: 'u_knefler', side: 'union', type: 'infantry', name: "Beatty's 3rd Brigade (Knefler)", leader: 'Col. Frederick Knefler', x: 13, y: 3, hp: 84, order: { kind: 'defend', x: 13, y: 3, radius: 1, untilTurn: 5 } },
+    { id: 'u_opdycke', side: 'union', type: 'infantry', name: "Elliott's 1st Brigade (Opdycke)", leader: 'Col. Emerson Opdycke', x: 9, y: 3, hp: 84, order: { kind: 'defend', x: 9, y: 3, radius: 1, untilTurn: 3 } },
+    { id: 'u_kirby', side: 'union', type: 'infantry', name: "Kimball's 1st Brigade (Kirby)", leader: 'Col. Isaac Kirby', x: 8, y: 3, hp: 84, order: { kind: 'defend', x: 8, y: 3, radius: 1, untilTurn: 3 } },
+    { id: 'u_goodspeed', side: 'union', type: 'artillery', name: 'IV Corps Guns (Goodspeed)', leader: 'Maj. Wilbur Goodspeed', x: 12, y: 2, hp: 84, order: { kind: 'defend', x: 12, y: 2, radius: 1, untilTurn: 4 } },
     // ---- Union: A. J. Smith's detachment ----
-    { id: 'u_mcmillen', side: 'union', type: 'infantry', name: "McArthur's 1st Brigade (McMillen)", leader: 'Col. William McMillen', x: 5, y: 3, hp: 86 },
-    { id: 'u_hubbard', side: 'union', type: 'infantry', name: "McArthur's 2nd Brigade (Hubbard)", leader: 'Col. Lucius Hubbard', x: 4, y: 3, hp: 86 },
-    { id: 'u_hill', side: 'union', type: 'infantry', name: "McArthur's 3rd Brigade (S. Hill)", leader: 'Col. Sylvester G. Hill', x: 3, y: 3, hp: 86 },
-    { id: 'u_gilbert', side: 'union', type: 'infantry', name: "Garrard's 2nd Brigade (Gilbert)", leader: 'Col. James Gilbert', x: 7, y: 3, hp: 86 },
-    { id: 'u_reed', side: 'union', type: 'artillery', name: "Smith's Guns (Reed)", leader: 'Capt. Joseph Reed', x: 5, y: 2, hp: 86 },
+    { id: 'u_mcmillen', side: 'union', type: 'infantry', name: "McArthur's 1st Brigade (McMillen)", leader: 'Col. William McMillen', x: 5, y: 3, hp: 84 },
+    { id: 'u_hubbard', side: 'union', type: 'infantry', name: "McArthur's 2nd Brigade (Hubbard)", leader: 'Col. Lucius Hubbard', x: 4, y: 3, hp: 84 },
+    { id: 'u_hill', side: 'union', type: 'infantry', name: "McArthur's 3rd Brigade (S. Hill)", leader: 'Col. Sylvester G. Hill', x: 3, y: 3, hp: 84 },
+    { id: 'u_gilbert', side: 'union', type: 'infantry', name: "Garrard's 2nd Brigade (Gilbert)", leader: 'Col. James Gilbert', x: 7, y: 3, hp: 84 },
+    { id: 'u_reed', side: 'union', type: 'artillery', name: "Smith's Guns (Reed)", leader: 'Capt. Joseph Reed', x: 5, y: 2, hp: 84 },
     // ---- Union: Schofield's XXIII Corps, in reserve ----
-    { id: 'u_doolittle', side: 'union', type: 'infantry', name: "Cox's 1st Brigade (Doolittle)", leader: 'Col. Charles Doolittle', x: 7, y: 1, hp: 86, order: { kind: 'defend', x: 7, y: 1, radius: 1, untilTurn: 2 } },
-    { id: 'u_stiles', side: 'union', type: 'infantry', name: "Cox's 3rd Brigade (Stiles)", leader: 'Col. Israel Stiles', x: 6, y: 1, hp: 86, order: { kind: 'defend', x: 6, y: 1, radius: 1, untilTurn: 2 } },
-    { id: 'u_cooper', side: 'union', type: 'infantry', name: "Couch's 1st Brigade (Cooper)", leader: 'Brig. Gen. Joseph Cooper', x: 8, y: 1, hp: 86, order: { kind: 'defend', x: 8, y: 1, radius: 1, untilTurn: 2 } },
-    { id: 'u_mehringer', side: 'union', type: 'infantry', name: "Couch's 3rd Brigade (Mehringer)", leader: 'Col. John Mehringer', x: 9, y: 1, hp: 86, order: { kind: 'defend', x: 9, y: 1, radius: 1, untilTurn: 3 } },
+    { id: 'u_doolittle', side: 'union', type: 'infantry', name: "Cox's 1st Brigade (Doolittle)", leader: 'Col. Charles Doolittle', x: 7, y: 1, hp: 84, order: { kind: 'defend', x: 7, y: 1, radius: 1, untilTurn: 2 } },
+    { id: 'u_stiles', side: 'union', type: 'infantry', name: "Cox's 3rd Brigade (Stiles)", leader: 'Col. Israel Stiles', x: 6, y: 1, hp: 84, order: { kind: 'defend', x: 6, y: 1, radius: 1, untilTurn: 2 } },
+    { id: 'u_cooper', side: 'union', type: 'infantry', name: "Couch's 1st Brigade (Cooper)", leader: 'Brig. Gen. Joseph Cooper', x: 8, y: 1, hp: 84, order: { kind: 'defend', x: 8, y: 1, radius: 1, untilTurn: 2 } },
+    { id: 'u_mehringer', side: 'union', type: 'infantry', name: "Couch's 3rd Brigade (Mehringer)", leader: 'Col. John Mehringer', x: 9, y: 1, hp: 84, order: { kind: 'defend', x: 9, y: 1, radius: 1, untilTurn: 3 } },
     // ---- Union: Wilson's cavalry ----
-    { id: 'u_coon', side: 'union', type: 'cavalry', name: "Hatch's 2nd Brigade (Coon)", leader: 'Col. Datus Coon', x: 2, y: 3, hp: 86 },
-    { id: 'u_stewart', side: 'union', type: 'cavalry', name: "Hatch's 1st Brigade (R. Stewart)", leader: 'Col. Robert R. Stewart', x: 1, y: 2, hp: 86 },
-    { id: 'u_hammond', side: 'union', type: 'cavalry', name: "Knipe's 1st Brigade (Hammond)", leader: 'Brig. Gen. John Hammond', x: 0, y: 3, hp: 86 },
-    { id: 'u_croxton', side: 'union', type: 'cavalry', name: '1st Division (Croxton)', leader: 'Brig. Gen. John Croxton', x: 0, y: 2, hp: 86 },
-    { id: 'u_horse', side: 'union', type: 'horse', name: 'Cavalry Corps Horse Artillery', leader: "Horse batteries of Wilson's corps", x: 1, y: 3, hp: 86 },
+    { id: 'u_coon', side: 'union', type: 'cavalry', name: "Hatch's 2nd Brigade (Coon)", leader: 'Col. Datus Coon', x: 2, y: 3, hp: 84 },
+    { id: 'u_stewart', side: 'union', type: 'cavalry', name: "Hatch's 1st Brigade (R. Stewart)", leader: 'Col. Robert R. Stewart', x: 1, y: 2, hp: 84 },
+    { id: 'u_hammond', side: 'union', type: 'cavalry', name: "Knipe's 1st Brigade (Hammond)", leader: 'Brig. Gen. John Hammond', x: 0, y: 3, hp: 84 },
+    { id: 'u_croxton', side: 'union', type: 'cavalry', name: '1st Division (Croxton)', leader: 'Brig. Gen. John Croxton', x: 0, y: 2, hp: 84 },
+    { id: 'u_horse', side: 'union', type: 'horse', name: 'Cavalry Corps Horse Artillery', leader: "Horse batteries of Wilson's corps", x: 1, y: 3, hp: 84 },
 
     // ---- Confederate: Cheatham's Corps ----
     { id: 'c_houghton', side: 'confederate', type: 'infantry', name: "Granbury's Texans (Broughton)", leader: 'Capt. Edward Broughton', x: 18, y: 6, hp: 92, order: { kind: 'defend', x: 18, y: 6, radius: 0 } },
@@ -274,7 +274,7 @@ export const NASHVILLE: Scenario = {
   edge: {
     union: {
       text: "Because the trench at Franklin held, Schofield lost few men on the way to Nashville: Casement's brigade is fit to fight, and stands in reserve.",
-      unit: { id: 'u_casement', side: 'union', type: 'infantry', name: "Cox's 2nd Brigade (Casement)", leader: 'Col. John Casement', x: 10, y: 1, hp: 70 },
+      unit: { id: 'u_casement', side: 'union', type: 'infantry', name: "Cox's 2nd Brigade (Casement)", leader: 'Col. John Casement', x: 10, y: 1, hp: 69 },
     },
     confederate: {
       text: "Because Hood broke through at Franklin, he does not have to guard his way home: the Missouri brigade is back from the Duck River.",

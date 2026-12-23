@@ -75,7 +75,7 @@ export const VICKSBURG: Scenario = {
   turnLimit: 13,
   turnLimitWinner: 'confederate',
   nightfall: 'The line held. Grant sends for shovels, and the siege begins.',
-  routThreshold: { union: 0.25, confederate: 0.2 },
+  routThreshold: { union: 0.28, confederate: 0.2 },
   objectives: [
     { id: 'town', name: 'Vicksburg', x: 4, y: 7, owner: 'confederate', capturedBy: 'union' },
     { id: 'depot', name: 'The depot', x: 6, y: 11, owner: 'confederate', capturedBy: 'union' },
@@ -163,7 +163,7 @@ export const VICKSBURG: Scenario = {
       'Sherman is on the Graveyard Road, McPherson on the Jackson Road and McClernand on the railroad. In history Steele and Quinby came in late. You may do better.',
       'The mortar boats reach 7 tiles inland, but cannot move.',
       'VICTORY: Capture Vicksburg or the depot with infantry (it takes two or more turns), or break the garrison (reduce it below 20% strength).',
-      'DEFEAT: Fail to win within 13 turns, or fall below 25% strength.',
+      'DEFEAT: Fail to win within 13 turns, or fall below 28% strength.',
     ],
     confederate: [
       'You command the garrison of Vicksburg. The army ran on Sunday. It is not going to run today, because there is nowhere left.',
@@ -171,7 +171,7 @@ export const VICKSBURG: Scenario = {
       "Bowen's two brigades and Waul's Texans are your reserve. Send them to the place that is about to break, and then to the next one.",
       'The enemy will come everywhere at once. The Railroad Redoubt, on your right, is the weakest corner.',
       'If a work is lost, take it back at once, before anybody comes up behind the men in it.',
-      'VICTORY: Hold Vicksburg and the depot for 13 turns, or break the Union army (reduce it below 25% strength).',
+      'VICTORY: Hold Vicksburg and the depot for 13 turns, or break the Union army (reduce it below 28% strength).',
       'DEFEAT: Lose either of them, or fall below 20% strength.',
     ],
   },

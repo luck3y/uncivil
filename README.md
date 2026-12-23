@@ -83,7 +83,7 @@ until you start over, so the list is locked on the Campaign screen while one is 
 The list also holds **Annihilation** (see Annihilation above).
 
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away. You can't slip through a gap in the enemy line.
-- **Contested ground** (on by default): an objective part way through being taken doesn't go straight back to being held when the attackers leave it. At the end of its owner's turn, a unit of theirs standing on it wins back its strength in points, and with nobody on it it gets back 2. While an attacker stands on it, it gets back none. The battles are balanced with this rule, so it doesn't count as an advanced one; without it, an objective goes straight back to being held.
+- **Contested ground** (on by default): an objective part way through being taken doesn't go straight back to being held when the attackers leave it. At the end of its owner's turn, a unit of theirs standing on it wins back its strength in points, and with nobody on it it gets back 2. While an attacker stands on it, it gets back none. The battles are balanced with this rule, so it doesn't count as an advanced one; without it, an objective goes straight back to being held. The computer sends its strongest unit in reach to take a place, and a worn-down unit makes way there for a much stronger one that can take over the same turn (`changePlaces` in `src/engine/ai.ts`).
 - **Flanking:** each other friendly unit next to the target adds 10% to the damage, up to 30% for three. It works both ways: a unit that charges into a pocket takes more return fire. The attack forecast shows the bonus.
 - **Eval bar** (on by default): a thin bar down the map's left edge shows who is winning and by how much, like a chess engine's evaluation bar. Each side's colour fills it from one end, your own side's from the bottom. The leading side's chance of winning shows beside its end, and hovering over the bar names the side. While a giant crab is up it shows the crabs against everyone else instead (see Get crabby). It only shows the battle and changes nothing, so a battle with only the eval bar on doesn't count as one with advanced rules.
 
@@ -317,7 +317,7 @@ the network for the page first, so an installed game updates in the same way. Th
 ### Bull Run victory conditions
 
 - **Union** wins by capturing Henry House Hill or Manassas Junction, or by breaking the Confederate army (below 20%).
-- **Confederates** win by holding both objectives through turn 14, or by breaking the Union army (below 36%).
+- **Confederates** win by holding both objectives through turn 14, or by breaking the Union army (below 39%).
 - Confederate reinforcements arrive on turns 2, 5 and 7; one Union brigade arrives on turn 4.
 
 ### Wilson's Creek victory conditions
@@ -359,7 +359,7 @@ the network for the page first, so an installed game updates in the same way. Th
 ### Shiloh victory conditions
 
 - **Confederates** win by capturing Pittsburg Landing, or by breaking the Union army (below 15%).
-- **Union** wins by holding the landing through turn 14, or by breaking the Confederate army (below 25%).
+- **Union** wins by holding the landing through turn 14, or by breaking the Confederate army (below 28%).
 - Confederate reinforcements arrive on turns 2 and 3; one Union brigade arrives on turn 10 and six more on turn 11.
 
 ### New Orleans victory conditions
@@ -474,7 +474,7 @@ the network for the page first, so an installed game updates in the same way. Th
 ### Vicksburg victory conditions
 
 - **Union** wins by capturing Vicksburg or the depot with infantry, or by breaking the garrison (below 20%).
-- **Confederates** win by holding both for 13 turns, or by breaking the Union army (below 25%).
+- **Confederates** win by holding both for 13 turns, or by breaking the Union army (below 28%).
 
 ### Port Hudson victory conditions
 
@@ -647,7 +647,7 @@ in the Options window, or the **S** key, separately from the music. The setting 
 | Selecting units, pressing buttons, ending the turn | A soft beep |
 | Turns, reinforcements, victory, defeat | Bugle calls and drums |
 
-On the menus a cannon fires far away now and then, and very occasionally a volley of muskets (`src/audio/farGuns.ts`). The sounds are in `src/audio/sfx.ts`, and the clips in `src/assets/sounds` are played by `src/audio/clips.ts`. `npx tsx scripts/make-sounds.ts` lists them, and `--make` makes any that are missing. Making them needs an `ELEVENLABS_API_KEY` in `.env` and uses ElevenLabs credits. Playing the game needs neither.
+On the menus a cannon fires far away now and then, and sometimes a volley of muskets (`src/audio/farGuns.ts`). The sounds are in `src/audio/sfx.ts`, and the clips in `src/assets/sounds` are played by `src/audio/clips.ts`. `npx tsx scripts/make-sounds.ts` lists them, and `--make` makes any that are missing. Making them needs an `ELEVENLABS_API_KEY` in `.env` and uses ElevenLabs credits. Playing the game needs neither.
 
 ## Project layout
 

@@ -74,23 +74,23 @@ export const ANTIETAM: Scenario = {
 
   units: [
     // ---- Union: Hooker's First Corps, in the north ----
-    { id: 'u_gibbon', side: 'union', type: 'infantry', name: 'Iron Brigade (Gibbon)', leader: 'Brig. Gen. John Gibbon', x: 7, y: 0 },
-    { id: 'u_patrick', side: 'union', type: 'infantry', name: '3rd Brigade (Patrick)', leader: 'Brig. Gen. Marsena Patrick', x: 6, y: 0 },
-    { id: 'u_duryee', side: 'union', type: 'infantry', name: '1st Brigade (Duryee)', leader: 'Brig. Gen. Abram Duryee', x: 10, y: 0 },
-    { id: 'u_hartsuff', side: 'union', type: 'infantry', name: '3rd Brigade (Hartsuff)', leader: 'Brig. Gen. George Hartsuff', x: 11, y: 0 },
-    { id: 'u_magilton', side: 'union', type: 'infantry', name: 'Pa. Reserves (Magilton)', leader: 'Lt. Col. Albert Magilton', x: 8, y: 0 },
-    { id: 'u_campbell', side: 'union', type: 'artillery', name: 'Battery B, 4th U.S.', leader: 'Capt. Joseph Campbell', x: 7, y: 1 },
-    { id: 'u_ambulance1', side: 'union', type: 'ambulance', name: "First Corps Ambulances", leader: 'Under Surg. Jonathan Letterman', x: 9, y: 0, order: { kind: 'hold', radius: 2 } },
+    { id: 'u_gibbon', side: 'union', type: 'infantry', name: 'Iron Brigade (Gibbon)', leader: 'Brig. Gen. John Gibbon', x: 7, y: 0, hp: 96 },
+    { id: 'u_patrick', side: 'union', type: 'infantry', name: '3rd Brigade (Patrick)', leader: 'Brig. Gen. Marsena Patrick', x: 6, y: 0, hp: 96 },
+    { id: 'u_duryee', side: 'union', type: 'infantry', name: '1st Brigade (Duryee)', leader: 'Brig. Gen. Abram Duryee', x: 10, y: 0, hp: 96 },
+    { id: 'u_hartsuff', side: 'union', type: 'infantry', name: '3rd Brigade (Hartsuff)', leader: 'Brig. Gen. George Hartsuff', x: 11, y: 0, hp: 96 },
+    { id: 'u_magilton', side: 'union', type: 'infantry', name: 'Pa. Reserves (Magilton)', leader: 'Lt. Col. Albert Magilton', x: 8, y: 0, hp: 96 },
+    { id: 'u_campbell', side: 'union', type: 'artillery', name: 'Battery B, 4th U.S.', leader: 'Capt. Joseph Campbell', x: 7, y: 1, hp: 96 },
+    { id: 'u_ambulance1', side: 'union', type: 'ambulance', name: "First Corps Ambulances", leader: 'Under Surg. Jonathan Letterman', x: 9, y: 0, hp: 96, order: { kind: 'hold', radius: 2 } },
     // ---- Union: Burnside's Ninth Corps, at the lower bridge ----
-    { id: 'u_nagle', side: 'union', type: 'infantry', name: '1st Brigade (Nagle)', leader: 'Brig. Gen. James Nagle', x: 16, y: 12, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
-    { id: 'u_ferrero', side: 'union', type: 'infantry', name: '2nd Brigade (Ferrero)', leader: 'Col. Edward Ferrero', x: 17, y: 12, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
-    { id: 'u_christ', side: 'union', type: 'infantry', name: '1st Brigade (Christ)', leader: 'Col. Benjamin Christ', x: 18, y: 12, order: { kind: 'hold', radius: 1, untilTurn: 8 } },
-    { id: 'u_fairchild', side: 'union', type: 'infantry', name: '1st Brigade (Fairchild)', leader: 'Col. Harrison Fairchild', x: 16, y: 13, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
-    { id: 'u_harland', side: 'union', type: 'infantry', name: '2nd Brigade (Harland)', leader: 'Col. Edward Harland', x: 17, y: 13, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
-    { id: 'u_benjamin', side: 'union', type: 'artillery', name: "Benjamin's Battery", leader: '1st Lt. Samuel Benjamin', x: 17, y: 11, order: { kind: 'defend', x: 16, y: 11, radius: 2, untilTurn: 9 } },
+    { id: 'u_nagle', side: 'union', type: 'infantry', name: '1st Brigade (Nagle)', leader: 'Brig. Gen. James Nagle', x: 16, y: 12, hp: 96, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
+    { id: 'u_ferrero', side: 'union', type: 'infantry', name: '2nd Brigade (Ferrero)', leader: 'Col. Edward Ferrero', x: 17, y: 12, hp: 96, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
+    { id: 'u_christ', side: 'union', type: 'infantry', name: '1st Brigade (Christ)', leader: 'Col. Benjamin Christ', x: 18, y: 12, hp: 96, order: { kind: 'hold', radius: 1, untilTurn: 8 } },
+    { id: 'u_fairchild', side: 'union', type: 'infantry', name: '1st Brigade (Fairchild)', leader: 'Col. Harrison Fairchild', x: 16, y: 13, hp: 96, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
+    { id: 'u_harland', side: 'union', type: 'infantry', name: '2nd Brigade (Harland)', leader: 'Col. Edward Harland', x: 17, y: 13, hp: 96, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
+    { id: 'u_benjamin', side: 'union', type: 'artillery', name: "Benjamin's Battery", leader: '1st Lt. Samuel Benjamin', x: 17, y: 11, hp: 96, order: { kind: 'defend', x: 16, y: 11, radius: 2, untilTurn: 9 } },
     // ---- Union: the center ----
-    { id: 'u_taft', side: 'union', type: 'artillery', name: 'Heavy Guns (Taft)', leader: 'Capt. Elijah Taft', x: 18, y: 9, order: { kind: 'defend', x: 16, y: 9, radius: 1, untilTurn: 9 } },
-    { id: 'u_farnsworth', side: 'union', type: 'cavalry', name: '2nd Brigade (Farnsworth)', leader: 'Col. John Farnsworth', x: 18, y: 10, hp: 70, order: { kind: 'hold', radius: 2, untilTurn: 9 } },
+    { id: 'u_taft', side: 'union', type: 'artillery', name: 'Heavy Guns (Taft)', leader: 'Capt. Elijah Taft', x: 18, y: 9, hp: 96, order: { kind: 'defend', x: 16, y: 9, radius: 1, untilTurn: 9 } },
+    { id: 'u_farnsworth', side: 'union', type: 'cavalry', name: '2nd Brigade (Farnsworth)', leader: 'Col. John Farnsworth', x: 18, y: 10, hp: 67, order: { kind: 'hold', radius: 2, untilTurn: 9 } },
 
     // ---- Confederate: Jackson's line, facing north ----
     { id: 'c_douglass', side: 'confederate', type: 'infantry', name: "Lawton's Brigade (Douglass)", leader: 'Col. Marcellus Douglass', x: 9, y: 4, hp: 90, order: { kind: 'hold', radius: 2 } },
@@ -121,28 +121,28 @@ export const ANTIETAM: Scenario = {
     {
       turn: 2, side: 'union',
       units: [
-        { id: 'u_crawford', side: 'union', type: 'infantry', name: '1st Brigade (Crawford)', leader: 'Brig. Gen. Samuel Crawford', x: 12, y: 0 },
-        { id: 'u_gordon', side: 'union', type: 'infantry', name: '3rd Brigade (Gordon)', leader: 'Brig. Gen. George Gordon', x: 11, y: 0 },
+        { id: 'u_crawford', side: 'union', type: 'infantry', name: '1st Brigade (Crawford)', leader: 'Brig. Gen. Samuel Crawford', x: 12, y: 0, hp: 96 },
+        { id: 'u_gordon', side: 'union', type: 'infantry', name: '3rd Brigade (Gordon)', leader: 'Brig. Gen. George Gordon', x: 11, y: 0, hp: 96 },
       ],
     },
     {
       turn: 3, side: 'union',
       units: [
-        { id: 'u_tyndale', side: 'union', type: 'infantry', name: '1st Brigade (Tyndale)', leader: 'Lt. Col. Hector Tyndale', x: 13, y: 0 },
-        { id: 'u_gorman', side: 'union', type: 'infantry', name: '1st Brigade (Gorman)', leader: 'Brig. Gen. Willis Gorman', x: 18, y: 3 },
-        { id: 'u_dana', side: 'union', type: 'infantry', name: '3rd Brigade (Dana)', leader: 'Brig. Gen. Napoleon Dana', x: 19, y: 3 },
+        { id: 'u_tyndale', side: 'union', type: 'infantry', name: '1st Brigade (Tyndale)', leader: 'Lt. Col. Hector Tyndale', x: 13, y: 0, hp: 96 },
+        { id: 'u_gorman', side: 'union', type: 'infantry', name: '1st Brigade (Gorman)', leader: 'Brig. Gen. Willis Gorman', x: 18, y: 3, hp: 96 },
+        { id: 'u_dana', side: 'union', type: 'infantry', name: '3rd Brigade (Dana)', leader: 'Brig. Gen. Napoleon Dana', x: 19, y: 3, hp: 96 },
       ],
     },
     {
       turn: 5, side: 'union',
       units: [
-        { id: 'u_weber', side: 'union', type: 'infantry', name: '3rd Brigade (Weber)', leader: 'Brig. Gen. Max Weber', x: 17, y: 6 },
-        { id: 'u_kimball', side: 'union', type: 'infantry', name: '1st Brigade (Kimball)', leader: 'Brig. Gen. Nathan Kimball', x: 18, y: 6 },
-        { id: 'u_meagher', side: 'union', type: 'infantry', name: 'Irish Brigade (Meagher)', leader: 'Brig. Gen. Thomas Meagher', x: 17, y: 7 },
-        { id: 'u_caldwell', side: 'union', type: 'infantry', name: '1st Brigade (Caldwell)', leader: 'Brig. Gen. John Caldwell', x: 18, y: 7 },
+        { id: 'u_weber', side: 'union', type: 'infantry', name: '3rd Brigade (Weber)', leader: 'Brig. Gen. Max Weber', x: 17, y: 6, hp: 96 },
+        { id: 'u_kimball', side: 'union', type: 'infantry', name: '1st Brigade (Kimball)', leader: 'Brig. Gen. Nathan Kimball', x: 18, y: 6, hp: 96 },
+        { id: 'u_meagher', side: 'union', type: 'infantry', name: 'Irish Brigade (Meagher)', leader: 'Brig. Gen. Thomas Meagher', x: 17, y: 7, hp: 96 },
+        { id: 'u_caldwell', side: 'union', type: 'infantry', name: '1st Brigade (Caldwell)', leader: 'Brig. Gen. John Caldwell', x: 18, y: 7, hp: 96 },
       ],
     },
-    { turn: 8, side: 'union', units: [{ id: 'u_irwin', side: 'union', type: 'infantry', name: '3rd Brigade (Irwin)', leader: 'Col. William Irwin', x: 18, y: 3 }] },
+    { turn: 8, side: 'union', units: [{ id: 'u_irwin', side: 'union', type: 'infantry', name: '3rd Brigade (Irwin)', leader: 'Col. William Irwin', x: 18, y: 3, hp: 96 }] },
     {
       turn: 4, side: 'confederate',
       units: [
@@ -329,7 +329,7 @@ export const ANTIETAM: Scenario = {
   edge: {
     union: {
       text: "Your win at Chantilly kept the road to Washington open, and fresh recruits came down it: Phelps's brigade joins Hooker's attack.",
-      unit: { id: 'u_phelps', side: 'union', type: 'infantry', name: '1st Brigade (Phelps)', leader: 'Col. Walter Phelps', x: 9, y: 0 },
+      unit: { id: 'u_phelps', side: 'union', type: 'infantry', name: '1st Brigade (Phelps)', leader: 'Col. Walter Phelps', x: 9, y: 0, hp: 96 },
     },
     confederate: {
       text: "Your win at Chantilly cost Pope his wagons, and Lee's men have had something to eat. More of them have kept up: Garnett's brigade stands with Longstreet south of town.",

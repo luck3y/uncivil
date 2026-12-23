@@ -67,7 +67,7 @@ export const SHILOH: Scenario = {
   turnLimit: 14,
   turnLimitWinner: 'union',
   // The Confederates start below full strength: three days of mud and empty haversacks.
-  routThreshold: { union: 0.15, confederate: 0.25 },
+  routThreshold: { union: 0.15, confederate: 0.28 },
   objectives: [{ id: 'landing', name: 'Pittsburg Landing', x: 17, y: 2, owner: 'union', capturedBy: 'confederate' }],
 
   units: [
@@ -92,36 +92,36 @@ export const SHILOH: Scenario = {
     { id: 'u_dickey', side: 'union', type: 'cavalry', name: '4th Illinois Cavalry', leader: 'Col. T. Lyle Dickey', x: 10, y: 2, hp: 70, order: { kind: 'defend', x: 12, y: 4, radius: 2, untilTurn: 11 } },
 
     // ---- Confederate: Hardee's line, then Bragg's behind it ----
-    { id: 'c_cleburne', side: 'confederate', type: 'infantry', name: '2nd Brigade (Cleburne)', leader: 'Brig. Gen. Patrick Cleburne', x: 5, y: 12, hp: 90 },
-    { id: 'c_wood', side: 'confederate', type: 'infantry', name: '3rd Brigade (Wood)', leader: 'Brig. Gen. S. A. M. Wood', x: 7, y: 12, hp: 90 },
-    { id: 'c_shaver', side: 'confederate', type: 'infantry', name: '1st Brigade (Shaver)', leader: 'Col. R. G. Shaver', x: 9, y: 12, hp: 90 },
-    { id: 'c_gladden', side: 'confederate', type: 'infantry', name: '1st Brigade (Gladden)', leader: 'Brig. Gen. Adley Gladden', x: 11, y: 12, hp: 90 },
-    { id: 'c_chalmers', side: 'confederate', type: 'infantry', name: '2nd Brigade (Chalmers)', leader: 'Brig. Gen. James Chalmers', x: 13, y: 12, hp: 90 },
-    { id: 'c_jackson', side: 'confederate', type: 'infantry', name: '3rd Brigade (Jackson)', leader: 'Brig. Gen. John K. Jackson', x: 13, y: 13, hp: 90 },
-    { id: 'c_anderson', side: 'confederate', type: 'infantry', name: '2nd Brigade (Anderson)', leader: 'Brig. Gen. Patton Anderson', x: 6, y: 13, hp: 90 },
-    { id: 'c_gibson', side: 'confederate', type: 'infantry', name: '1st Brigade (Gibson)', leader: 'Col. Randall Gibson', x: 9, y: 13, hp: 90 },
-    { id: 'c_pond', side: 'confederate', type: 'infantry', name: '3rd Brigade (Pond)', leader: 'Col. Preston Pond', x: 2, y: 12, hp: 90 },
-    { id: 'c_hodgson', side: 'confederate', type: 'artillery', name: 'Washington Artillery', leader: 'Capt. Irving Hodgson', x: 4, y: 13, hp: 90 },
-    { id: 'c_swett', side: 'confederate', type: 'artillery', name: "Swett's Battery", leader: 'Capt. Charles Swett', x: 8, y: 13, hp: 90 },
-    { id: 'c_robertson', side: 'confederate', type: 'artillery', name: "Robertson's Battery", leader: 'Capt. Felix Robertson', x: 12, y: 13, hp: 90 },
-    { id: 'c_forrest', side: 'confederate', type: 'cavalry', name: "Forrest's Cavalry", leader: 'Col. Nathan Bedford Forrest', x: 16, y: 13, hp: 80, order: { kind: 'defend', x: 15, y: 11, radius: 3, untilTurn: 4 } },
+    { id: 'c_cleburne', side: 'confederate', type: 'infantry', name: '2nd Brigade (Cleburne)', leader: 'Brig. Gen. Patrick Cleburne', x: 5, y: 12, hp: 83 },
+    { id: 'c_wood', side: 'confederate', type: 'infantry', name: '3rd Brigade (Wood)', leader: 'Brig. Gen. S. A. M. Wood', x: 7, y: 12, hp: 83 },
+    { id: 'c_shaver', side: 'confederate', type: 'infantry', name: '1st Brigade (Shaver)', leader: 'Col. R. G. Shaver', x: 9, y: 12, hp: 83 },
+    { id: 'c_gladden', side: 'confederate', type: 'infantry', name: '1st Brigade (Gladden)', leader: 'Brig. Gen. Adley Gladden', x: 11, y: 12, hp: 83 },
+    { id: 'c_chalmers', side: 'confederate', type: 'infantry', name: '2nd Brigade (Chalmers)', leader: 'Brig. Gen. James Chalmers', x: 13, y: 12, hp: 83 },
+    { id: 'c_jackson', side: 'confederate', type: 'infantry', name: '3rd Brigade (Jackson)', leader: 'Brig. Gen. John K. Jackson', x: 13, y: 13, hp: 83 },
+    { id: 'c_anderson', side: 'confederate', type: 'infantry', name: '2nd Brigade (Anderson)', leader: 'Brig. Gen. Patton Anderson', x: 6, y: 13, hp: 83 },
+    { id: 'c_gibson', side: 'confederate', type: 'infantry', name: '1st Brigade (Gibson)', leader: 'Col. Randall Gibson', x: 9, y: 13, hp: 83 },
+    { id: 'c_pond', side: 'confederate', type: 'infantry', name: '3rd Brigade (Pond)', leader: 'Col. Preston Pond', x: 2, y: 12, hp: 83 },
+    { id: 'c_hodgson', side: 'confederate', type: 'artillery', name: 'Washington Artillery', leader: 'Capt. Irving Hodgson', x: 4, y: 13, hp: 83 },
+    { id: 'c_swett', side: 'confederate', type: 'artillery', name: "Swett's Battery", leader: 'Capt. Charles Swett', x: 8, y: 13, hp: 83 },
+    { id: 'c_robertson', side: 'confederate', type: 'artillery', name: "Robertson's Battery", leader: 'Capt. Felix Robertson', x: 12, y: 13, hp: 83 },
+    { id: 'c_forrest', side: 'confederate', type: 'cavalry', name: "Forrest's Cavalry", leader: 'Col. Nathan Bedford Forrest', x: 16, y: 13, hp: 74, order: { kind: 'defend', x: 15, y: 11, radius: 3, untilTurn: 4 } },
   ],
 
   reinforcements: [
     {
       turn: 2, side: 'confederate',
       units: [
-        { id: 'c_russell', side: 'confederate', type: 'infantry', name: '1st Brigade (Russell)', leader: 'Col. Robert Russell', x: 4, y: 14, hp: 90 },
-        { id: 'c_stewart', side: 'confederate', type: 'infantry', name: '2nd Brigade (Stewart)', leader: 'Brig. Gen. A. P. Stewart', x: 7, y: 14, hp: 90 },
-        { id: 'c_stephens', side: 'confederate', type: 'infantry', name: '2nd Brigade (Stephens)', leader: 'Col. William Stephens', x: 10, y: 14, hp: 90 },
+        { id: 'c_russell', side: 'confederate', type: 'infantry', name: '1st Brigade (Russell)', leader: 'Col. Robert Russell', x: 4, y: 14, hp: 83 },
+        { id: 'c_stewart', side: 'confederate', type: 'infantry', name: '2nd Brigade (Stewart)', leader: 'Brig. Gen. A. P. Stewart', x: 7, y: 14, hp: 83 },
+        { id: 'c_stephens', side: 'confederate', type: 'infantry', name: '2nd Brigade (Stephens)', leader: 'Col. William Stephens', x: 10, y: 14, hp: 83 },
       ],
     },
     {
       turn: 3, side: 'confederate',
       units: [
-        { id: 'c_trabue', side: 'confederate', type: 'infantry', name: '1st Brigade (Trabue)', leader: 'Col. Robert Trabue', x: 3, y: 14, hp: 90 },
-        { id: 'c_bowen', side: 'confederate', type: 'infantry', name: '2nd Brigade (Bowen)', leader: 'Brig. Gen. John Bowen', x: 12, y: 14, hp: 90 },
-        { id: 'c_statham', side: 'confederate', type: 'infantry', name: '3rd Brigade (Statham)', leader: 'Col. Winfield Statham', x: 14, y: 14, hp: 90 },
+        { id: 'c_trabue', side: 'confederate', type: 'infantry', name: '1st Brigade (Trabue)', leader: 'Col. Robert Trabue', x: 3, y: 14, hp: 83 },
+        { id: 'c_bowen', side: 'confederate', type: 'infantry', name: '2nd Brigade (Bowen)', leader: 'Brig. Gen. John Bowen', x: 12, y: 14, hp: 83 },
+        { id: 'c_statham', side: 'confederate', type: 'infantry', name: '3rd Brigade (Statham)', leader: 'Col. Winfield Statham', x: 14, y: 14, hp: 83 },
       ],
     },
     // the timberclads that shelled the Confederate right from the river as the first day ended
@@ -168,7 +168,7 @@ export const SHILOH: Scenario = {
       "You command Grant's army, camped between two creeks with its back to the Tennessee River.",
       'You are outnumbered in front and your camps are scattered. Trade ground for time.',
       "The sunken road in the middle of the map is the strongest position on the field. Get Prentiss's and Wallace's men into it.",
-      'VICTORY: Hold Pittsburg Landing for 14 turns, or break the Confederate army (reduce it below 25% strength).',
+      'VICTORY: Hold Pittsburg Landing for 14 turns, or break the Confederate army (reduce it below 28% strength).',
       'DEFEAT: Lose Pittsburg Landing, or fall below 15% strength.',
       "The first of Buell's men arrive on turn 10, and six more brigades under Buell and Lew Wallace on turn 11. Then it is your turn to attack.",
     ],
@@ -177,7 +177,7 @@ export const SHILOH: Scenario = {
       'Strike hard and keep moving. Every hour you spend on one position is an hour for the rest of them to form up.',
       'The sunken road is a natural trench. Use your guns on it, or go around.',
       'VICTORY: Seize Pittsburg Landing with infantry (capturing takes two or more turns), or break the Union army (reduce it below 15% strength).',
-      'DEFEAT: Fail to win within 14 turns, or fall below 25% strength.',
+      'DEFEAT: Fail to win within 14 turns, or fall below 28% strength.',
       "Polk's and Breckinridge's men come up on turns 2 and 3. Fresh Union troops reach the field on turns 10 and 11.",
     ],
   },
@@ -328,7 +328,7 @@ export const SHILOH: Scenario = {
     },
     confederate: {
       text: "Because Island No. 10 still holds, the guns and rifles meant for the river can go to Corinth: Bushrod Johnson's brigade is armed in time to march with the first wave.",
-      unit: { id: 'c_bjohnson', side: 'confederate', type: 'infantry', name: '1st Brigade (B. Johnson)', leader: 'Brig. Gen. Bushrod Johnson', x: 4, y: 12, hp: 90 },
+      unit: { id: 'c_bjohnson', side: 'confederate', type: 'infantry', name: '1st Brigade (B. Johnson)', leader: 'Brig. Gen. Bushrod Johnson', x: 4, y: 12, hp: 83 },
     },
   },
 

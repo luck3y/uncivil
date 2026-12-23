@@ -77,16 +77,16 @@ export const CRATER: Scenario = {
 
   units: [
     // ---- Union: Burnside's IX Corps, three divisions in the trench, and the miners ----
-    { id: 'u_48th', side: 'union', type: 'engineer', name: '48th Pennsylvania', leader: 'Lt. Col. Henry Pleasants', x: 14, y: 7, hp: 60, order: { kind: 'hold', radius: 0 } },
-    { id: 'u_marshall', side: 'union', type: 'infantry', name: "Ledlie's 2nd Brigade (Marshall)", leader: 'Col. Elisha Marshall', x: 13, y: 7, hp: 75 },
-    { id: 'u_bartlett', side: 'union', type: 'infantry', name: "Ledlie's 1st Brigade (Bartlett)", leader: 'Brig. Gen. William Bartlett', x: 13, y: 8, hp: 75 },
-    { id: 'u_griffin', side: 'union', type: 'infantry', name: "Potter's 2nd Brigade (Griffin)", leader: 'Brig. Gen. Simon Griffin', x: 13, y: 6, hp: 86 },
-    { id: 'u_bliss', side: 'union', type: 'infantry', name: "Potter's 1st Brigade (Bliss)", leader: 'Col. Zenas Bliss', x: 13, y: 5, hp: 86 },
-    { id: 'u_hartranft', side: 'union', type: 'infantry', name: "Willcox's 1st Brigade (Hartranft)", leader: 'Brig. Gen. John Hartranft', x: 13, y: 9, hp: 86 },
-    { id: 'u_humphrey', side: 'union', type: 'infantry', name: "Willcox's 2nd Brigade (Humphrey)", leader: 'Col. William Humphrey', x: 14, y: 9, hp: 81 },
-    { id: 'u_michigan', side: 'union', type: 'sharpshooter', name: '1st Michigan Sharpshooters', leader: 'Capt. Elmer Dicey', x: 14, y: 8, hp: 69 },
-    { id: 'u_monroe', side: 'union', type: 'artillery', name: 'IX Corps Guns (Monroe)', leader: 'Lt. Col. J. Albert Monroe', x: 13, y: 4, hp: 86 },
-    { id: 'u_abbot', side: 'union', type: 'artillery', name: 'Siege Guns and Mortars (Abbot)', leader: 'Col. Henry Abbot', x: 13, y: 10, hp: 86 },
+    { id: 'u_48th', side: 'union', type: 'engineer', name: '48th Pennsylvania', leader: 'Lt. Col. Henry Pleasants', x: 14, y: 7, hp: 58, order: { kind: 'hold', radius: 0 } },
+    { id: 'u_marshall', side: 'union', type: 'infantry', name: "Ledlie's 2nd Brigade (Marshall)", leader: 'Col. Elisha Marshall', x: 13, y: 7, hp: 72 },
+    { id: 'u_bartlett', side: 'union', type: 'infantry', name: "Ledlie's 1st Brigade (Bartlett)", leader: 'Brig. Gen. William Bartlett', x: 13, y: 8, hp: 72 },
+    { id: 'u_griffin', side: 'union', type: 'infantry', name: "Potter's 2nd Brigade (Griffin)", leader: 'Brig. Gen. Simon Griffin', x: 13, y: 6, hp: 83 },
+    { id: 'u_bliss', side: 'union', type: 'infantry', name: "Potter's 1st Brigade (Bliss)", leader: 'Col. Zenas Bliss', x: 13, y: 5, hp: 83 },
+    { id: 'u_hartranft', side: 'union', type: 'infantry', name: "Willcox's 1st Brigade (Hartranft)", leader: 'Brig. Gen. John Hartranft', x: 13, y: 9, hp: 83 },
+    { id: 'u_humphrey', side: 'union', type: 'infantry', name: "Willcox's 2nd Brigade (Humphrey)", leader: 'Col. William Humphrey', x: 14, y: 9, hp: 78 },
+    { id: 'u_michigan', side: 'union', type: 'sharpshooter', name: '1st Michigan Sharpshooters', leader: 'Capt. Elmer Dicey', x: 14, y: 8, hp: 66 },
+    { id: 'u_monroe', side: 'union', type: 'artillery', name: 'IX Corps Guns (Monroe)', leader: 'Lt. Col. J. Albert Monroe', x: 13, y: 4, hp: 83 },
+    { id: 'u_abbot', side: 'union', type: 'artillery', name: 'Siege Guns and Mortars (Abbot)', leader: 'Col. Henry Abbot', x: 13, y: 10, hp: 83 },
 
     // ---- Confederate: Bushrod Johnson's Division in the trench ----
     { id: 'c_18sc', side: 'confederate', type: 'infantry', name: "Elliott's 18th South Carolina", leader: 'Col. William Wallace', x: 10, y: 6, hp: 60, order: at(10, 6) },
@@ -104,13 +104,13 @@ export const CRATER: Scenario = {
     {
       turn: 3, side: 'union',
       units: [
-        { id: 'u_sigfried', side: 'union', type: 'infantry', name: "Ferrero's 1st Brigade, U.S.C.T. (Sigfried)", leader: 'Col. Joshua Sigfried', x: 21, y: 6, hp: 100 },
-        { id: 'u_hgthomas', side: 'union', type: 'infantry', name: "Ferrero's 2nd Brigade, U.S.C.T. (H. Thomas)", leader: 'Col. Henry G. Thomas', x: 21, y: 8, hp: 100 },
+        { id: 'u_sigfried', side: 'union', type: 'infantry', name: "Ferrero's 1st Brigade, U.S.C.T. (Sigfried)", leader: 'Col. Joshua Sigfried', x: 21, y: 6, hp: 96 },
+        { id: 'u_hgthomas', side: 'union', type: 'infantry', name: "Ferrero's 2nd Brigade, U.S.C.T. (H. Thomas)", leader: 'Col. Henry G. Thomas', x: 21, y: 8, hp: 96 },
       ],
     },
     {
       turn: 5, side: 'union',
-      units: [{ id: 'u_bell', side: 'union', type: 'infantry', name: "Turner's 3rd Brigade (Bell)", leader: 'Col. Louis Bell', x: 21, y: 4, hp: 69 }],
+      units: [{ id: 'u_bell', side: 'union', type: 'infantry', name: "Turner's 3rd Brigade (Bell)", leader: 'Col. Louis Bell', x: 21, y: 4, hp: 66 }],
     },
     {
       turn: 4, side: 'confederate', from: 'west',
@@ -294,7 +294,7 @@ export const CRATER: Scenario = {
   edge: {
     union: {
       text: "Your win at Atlanta has put everyone in a better temper. General Ord lends you a brigade of his XVIII Corps without being asked twice.",
-      unit: { id: 'u_ames', side: 'union', type: 'infantry', name: "Ames's Division, XVIII Corps", leader: 'Brig. Gen. Adelbert Ames', x: 15, y: 5, hp: 60 },
+      unit: { id: 'u_ames', side: 'union', type: 'infantry', name: "Ames's Division, XVIII Corps", leader: 'Brig. Gen. Adelbert Ames', x: 15, y: 5, hp: 58 },
     },
     confederate: {
       text: "Your win at Atlanta has given everyone heart, and Mahone can spare one more brigade: Harris's Mississippians are already behind the line.",
