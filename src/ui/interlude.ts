@@ -17,7 +17,7 @@ const WALKS = import.meta.glob('../assets/scenes/*-{march,ride,colors,team}.png'
 const K = 3;
 const LAND_Y = 184;
 /** How far outside the picture the largest of them is out of sight. */
-const EDGE = 42;
+const EDGE = 76;
 const DARK = 0x14110d;
 /** Chimneys and campfires, for the smoke, by place. */
 const CHIMNEYS: Partial<Record<Place, [number, number][]>> = { camp: [[176, 140], [300, 134]], winter: [[41, 110], [97, 98], [267, 107]], richmond: [[120, 114], [277, 97], [297, 94]] };
@@ -43,6 +43,75 @@ export function loadInterlude(scene: Phaser.Scene, plan: string) {
   });
 }
 
+/** A gun on the road: the gun, its limber, and two pairs of horses with their drivers. In half pixels of the picture, like the riders. */
+const GUN = { w: 280, h: 96, horses: [116, 184], size: 4.4 };
+
+/** The gun of a side on its way, with the riders' four steps, or null without them. */
+function gunTeam(scene: Phaser.Scene, side: string): string | null {
+  const name = `${side}-gun-team`;
+  if (scene.textures.exists(name)) return name;
+  if (!scene.textures.exists(`${side}-ride`)) return null;
+  const riders = scene.textures.get(fine(scene, `${side}-ride`, 32)).getSourceImage() as HTMLCanvasElement;
+  const steps = Math.floor(riders.width / 96);
+  const texture = scene.textures.createCanvas(name, GUN.w * steps, GUN.h)!;
+  const g = texture.context;
+  for (let n = 0; n < steps; n++) {
+    /** A pixel of the picture, two of these. */
+    const dot = (x: number, y: number, color: string, w = 1, h = 1) => {
+      g.fillStyle = color;
+      g.fillRect(n * GUN.w + Math.round(x) * 2, Math.round(y) * 2, w * 2, h * 2);
+    };
+    /** A line two pixels thick, with a dark edge around it. */
+    const beam = (x0: number, y0: number, x1: number, y1: number, color: string, thick = 2) => {
+      const long = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+      for (const edge of [1, 0])
+        for (let i = 0; i <= long; i++) dot(x0 + ((x1 - x0) * i) / long - edge, y0 + ((y1 - y0) * i) / long - edge, edge ? '#120d09' : color, thick + 2 * edge, thick + 2 * edge);
+    };
+    const wheel = (cx: number, cy: number, turn: number) => {
+      const R = 11;
+      for (let k = 0; k < 6; k++) {
+        const a = (k * Math.PI) / 6 + turn;
+        for (let d = -R; d <= R; d++) dot(cx + Math.cos(a) * d, cy + Math.sin(a) * d, '#6b4a2c');
+      }
+      for (let y = -R - 1; y <= R + 1; y++)
+        for (let x = -R - 1; x <= R + 1; x++) {
+          const d = Math.hypot(x, y);
+          if (d > R + 1.2 || d < R - 2.6) continue;
+          dot(cx + x, cy + y, d > R + 0.2 || d < R - 1.7 ? '#120d09' : '#8a6238');
+        }
+      dot(cx - 2, cy - 2, '#120d09', 5, 5);
+      dot(cx - 1, cy - 1, '#9a8f80', 3, 3);
+    };
+    const ground = 45;
+    const axle = ground - 12;
+    // a quarter of the way from one spoke to the next with each step
+    const turn = (n * Math.PI) / 6 / steps;
+    // the traces, from the limber to the horses in front
+    beam(52, axle - 1, 126, axle - 3, '#3a2a1c', 1);
+    // the trail, hooked to the limber, and the gun pointing back the way it came
+    beam(16, axle - 3, 38, axle + 3, '#5d6b4a', 3);
+    beam(3, axle - 7, 25, axle - 8, side === 'union' ? '#c9963a' : '#b07c34', 4);
+    dot(3, axle - 7, '#f0c468', 21);
+    dot(1, axle - 9, '#120d09', 3, 8);
+    dot(2, axle - 8, '#c9963a', 1, 6);
+    // the ammunition chest on the limber
+    beam(38, axle - 1, 54, axle - 1, '#5d6b4a', 2);
+    dot(38, axle - 14, '#120d09', 17, 13);
+    dot(39, axle - 13, '#6f7f58', 15, 11);
+    dot(39, axle - 13, '#8c9c70', 15, 2);
+    dot(39, axle - 7, '#4b573a', 15);
+    dot(45, axle - 9, '#120d09', 3, 3);
+    wheel(17, axle, turn);
+    wheel(46, axle, turn + 0.2);
+    // the drivers rode; the second pair is not in step with the first
+    GUN.horses.forEach((x, k) => g.drawImage(riders, ((n + k * 2) % steps) * 96, 0, 96, 96, n * GUN.w + x, 0, 96, 96));
+  }
+  texture.refresh();
+  for (let n = 0; n < steps; n++) texture.add(n, 0, n * GUN.w, 0, GUN.w, GUN.h);
+  texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+  return name;
+}
+
 /** One of those who go by: a walking figure, or a unit's pose when there is no walk for it. */
 interface Walker {
   image: Phaser.GameObjects.Image;
@@ -57,7 +126,7 @@ interface Walker {
  * On the map everything fits one tile, so a wagon with its horses is no larger than a man. Here they go by together,
  * and these are enlarged to be in proportion.
  */
-const SIZE: Partial<Record<string, number>> = { ride: 1.5, wagon: 2.5, ambulance: 2.5, ordnance: 2.5 };
+const SIZE: Partial<Record<string, number>> = { ride: 1.5, wagon: 2.5, ambulance: 2.5, ordnance: 2.5, gunboat: 2, ironclad: 2 };
 /** The large ones are drawn at three times their size first. */
 const FINE = 3;
 
@@ -102,6 +171,9 @@ function fine(scene: Phaser.Scene, key: string, frameW: number): string {
 function makeWalker(scene: Phaser.Scene, who: Exclude<Extra, null>, i: number): Walker | null {
   const side = who.startsWith('union') ? 'union' : 'confederate';
   const kind = who.slice(side.length + 1);
+  // a gun with its crew is for a battle, not for the road
+  const gun = kind === 'artillery' && gunTeam(scene, side);
+  if (gun) return { image: scene.add.image(0, 0, gun, 0).setOrigin(0.5, 90 / 96).setScale(K / 2), frames: scene.textures.get(gun).frameTotal - 1, faces: 1, boat: false, size: GUN.size };
   const walks = ['march', 'ride', 'colors'].includes(kind);
   // wagons have a horse in front here, unlike on the map
   const own = kind === 'wagon' ? `${side}-team` : who;
@@ -301,7 +373,7 @@ function addColumn(scene: Phaser.Scene, stage: Phaser.GameObjects.Container, c: 
     const w = who && makeWalker(scene, who, i);
     if (!w) return [];
     stage.add(w.image);
-    if (w.boat) stacks.push(() => [(w.image.x - x) / K, (w.image.y - y) / K - 27]);
+    if (w.boat) stacks.push(() => [(w.image.x - x) / K, (w.image.y - y) / K - 26 * w.size]);
     return [{ ...w, i }];
   });
   // where each is in the column: one after another, with the large ones given the room they take
@@ -314,7 +386,7 @@ function addColumn(scene: Phaser.Scene, stage: Phaser.GameObjects.Container, c: 
     shadow.clear().fillStyle(0x000000, 0.28);
     for (const { image, frames, faces, boat, size, i } of walkers) {
       // some are already in the picture when it opens
-      const along = c.way ? ((t * speed + SCENE_W * 0.8 - lag - back[i]) % round + round) % round - EDGE : (c.x ?? 40) + back[i];
+      const along = c.way ? ((t * speed + SCENE_W * 0.8 + EDGE - 42 - lag - back[i]) % round + round) % round - EDGE : (c.x ?? 40) + back[i];
       const at = c.way < 0 ? SCENE_W - along : along;
       const step = t * 7 + i * 0.5;
       const hop = boat ? Math.round(Math.sin(t * 1.6 + i)) : c.way && frames < 2 && Math.floor(step) % 2 ? 1 : 0;
