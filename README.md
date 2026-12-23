@@ -158,7 +158,7 @@ Your browser remembers the sound settings: volumes, **Sounds** and **Music** on 
 dialog voice. It also remembers **Show all campaign battles**. Every other option goes back to its default each time the game loads. Campaign
 progress is kept.
 
-**Computer** sets how hard the computer plays: **Easy** (default while the game is still being balanced), **Normal** or **Hard**. On Hard its
+**Difficulty** sets how hard the computer plays: **Easy** (default while the game is still being balanced), **Normal** or **Hard**. On Hard its
 units hit 3% harder. That sounds small, but it adds up over a battle: a side played as well as the
 computer plays wins about 30% of the time against it. On Easy the computer's units hit 5% softer and
 yours hit it 2% harder, and that same side wins about 80% of the time. It only matters in a battle against the computer, not with two players or when you

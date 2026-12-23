@@ -596,7 +596,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     ),
   ]);
 
-  pickRow(at.computer, 'Computer', DIFFICULTIES.map((d) => [d, difficultyName(d)] as [Difficulty, string]), getDifficulty, setDifficulty);
+  pickRow(at.computer, 'Difficulty', DIFFICULTIES.map((d) => [d, difficultyName(d)] as [Difficulty, string]), getDifficulty, setDifficulty);
 
   // the advanced rules: a list of them beside the panel, each with its own tick box
   const rulesValue = valueText(at.rules);
@@ -783,7 +783,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
       flip(row(5), 'Skip historical notes', getSkipNotes, setSkipNotes);
     },
     Game: () => {
-      words(row(0), 'Computer', DIFFICULTIES.map((d) => [d, difficultyName(d)] as [Difficulty, string]), getDifficulty, setDifficulty);
+      words(row(0), 'Difficulty', DIFFICULTIES.map((d) => [d, difficultyName(d)] as [Difficulty, string]), getDifficulty, setDifficulty);
       words<UnitStyle>(row(1), 'Unit style', [['modern', 'Modern'], ['traditional', 'Traditional']], getUnitStyle, (s) => {
         setUnitStyle(s);
         battle?.refresh();

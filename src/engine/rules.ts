@@ -273,8 +273,8 @@ export const RULE_NEWS: readonly { id: string; rules: readonly AdvancedRule[] }[
 export const GAME_NEWS: readonly { id: string; name: string; text: string }[] = [
   {
     id: 'easy-2026-12-23',
-    name: 'The computer now plays on Easy',
-    text: 'It is set to Easy for now, as the game is still being balanced. You can choose Normal or Hard under Computer in the Options.',
+    name: 'The computer has been set to Easy',
+    text: 'It is currently being set to Easy as the game is still being balanced. You can choose Normal or Hard under Difficulty in the Options if you wish to make the game more difficult.',
   },
 ];
 
