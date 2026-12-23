@@ -1,8 +1,8 @@
-Portraits 25: Plum Point Bend, Vicksburg and Kennesaw Mountain
-==============================================================
+Portraits 25: Plum Point Bend, Vicksburg, Kennesaw Mountain and Glorieta Pass
+=============================================================================
 
 Made with PixelLab by Claude for Ken, from the prompts in portraits-25-prompts.md. The looks come from photographs, except William Martin's, which is made up.
-The game's copy, on a transparent background, with room for 1 more.
+The game's copy, on a transparent background. The sheet is full. Slough is from portraits-26-sheet.png, with his prompt in portraits-26-prompts.md.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
 
   1,1  Roger N. Stembel, Union navy (id: stembel)
@@ -20,3 +20,4 @@ Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
   1,4  William H. Martin, 1st Arkansas, Confederate (id: whmartin)
   2,4  Sam Watkins, 1st Tennessee, Confederate (id: watkins)
   3,4  Winfield S. Featherston, Confederate (id: featherston)
+  4,4  John P. Slough, Union (id: slough)

@@ -334,4 +334,19 @@ for i, spots in ((7, ((31, 1), (22, 2), (47, 8), (9, 19), (51, 54))), (8, ((9, 2
                  (11, ((8, 37),)), (12, ((13, 42),)), (13, ((51, 11), (51, 28), (50, 29)))):
     for x, y in spots:
         twentyfifth.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
+# nine of Glorieta Pass: Slough takes the last place on sheet 25, and the others start sheet 26, which has room for 8 more
+glorieta = lift(26, ((0, 64),), tuple(range(0, 576, 64)), 576)
+twentysixth = Image.new('RGBA', (4 * CELL, 4 * CELL))
+for i in range(9):
+    man = glorieta.crop((i % 4 * CELL, i // 4 * CELL, (i % 4 + 1) * CELL, (i // 4 + 1) * CELL))
+    sheet, place = (twentysixth, i - 1) if i else (twentyfifth, 15)
+    sheet.paste(man, (place % 4 * CELL, place // 4 * CELL))
+# pale specks along the edges of Slough, Tappan and Chivington, white in Scurry's hair, and the brim of Shropshire's hat beside Pyron
+for spot in ((38, 2), (14, 8), (48, 40), (17, 41), (49, 44)):
+    twentyfifth.putpixel((3 * CELL + spot[0], 3 * CELL + spot[1]), (0, 0, 0, 0))
+for i, spots in ((0, ((38, 3), (40, 4), (13, 9), (7, 17), (49, 19), (5, 20), (50, 23))), (1, ((10, 12), (8, 14), (7, 17), (63, 56), (63, 57))),
+                 (3, ((5, 30), (6, 30), (5, 31), (6, 31))), (4, tuple((x, y) for x in (62, 63) for y in range(29, 35)))):
+    for x, y in spots:
+        twentysixth.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
 save(twentyfifth, 25)
+save(twentysixth, 26)

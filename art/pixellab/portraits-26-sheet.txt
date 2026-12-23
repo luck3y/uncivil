@@ -1,0 +1,19 @@
+Portraits 26: Glorieta Pass
+===========================
+
+Made with PixelLab by Claude for Ken, from the prompts in portraits-26-prompts.md. Five pictures cut up and set side by side.
+build_portraits.py cuts the men out: Slough takes the last place on the game's sheet 25, the others start sheet 26. Each cell is 64x64 pixels.
+
+  1,1  John P. Slough, Union (id: slough)
+  2,1  Samuel F. Tappan, Union (id: tappan)
+  3,1  John M. Chivington, Union (id: chivington)
+  4,1  Manuel Chaves, New Mexico Volunteers, Union (id: mchaves)
+  5,1  William R. Scurry, Confederate (id: scurry)
+  6,1  Charles L. Pyron, Confederate (id: pyron)
+  7,1  Henry Raguet, Confederate (id: raguet)
+  8,1  John Shropshire, Confederate (id: shropshire)
+  9,1  Alexander Valle, innkeeper of Pigeon's Ranch (id: valle)
+
+The looks come from photographs, except those of Shropshire and Valle, which are made up: no picture of them was found.
+Raguet's photograph is with his biography from the Handbook of Texas at https://nacogdochestexas.blogspot.com/2015/11/maj-henry-w-raguet.html
+Pyron and Chaves were in civilian clothes in theirs, and Pyron was younger: here he is older, with the same beard and shaven lip.

@@ -580,7 +580,6 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'taliaferro', 'wdporter', 'slphelps', 'heiman',
     ],
   },
-  // with room for 1 more
   {
     key: 'portraits-25',
     url: new URL('../assets/portraits/portraits-25.png', import.meta.url).href,
@@ -588,7 +587,16 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'stembel', 'kilty', 'steele', 'jegriffith',
       'jhforney', 'martinsmith', 'waul', 'harker',
       'danmccook', 'sgfrench', 'cockrell', 'maney',
-      'whmartin', 'watkins', 'featherston',
+      'whmartin', 'watkins', 'featherston', 'slough',
+    ],
+  },
+  // with room for 8 more
+  {
+    key: 'portraits-26',
+    url: new URL('../assets/portraits/portraits-26.png', import.meta.url).href,
+    who: [
+      'tappan', 'chivington', 'mchaves', 'scurry',
+      'pyron', 'raguet', 'shropshire', 'valle',
     ],
   },
   // these two are only in the gallery so far

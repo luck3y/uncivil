@@ -1,0 +1,15 @@
+Portraits 26: Glorieta Pass
+===========================
+
+Made with PixelLab by Claude for Ken, from the prompts in portraits-26-prompts.md. The looks come from photographs, except Shropshire's and Valle's, which are made up.
+The game's copy, on a transparent background, with room for 8 more.
+Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
+
+  1,1  Samuel F. Tappan, Union (id: tappan)
+  2,1  John M. Chivington, Union (id: chivington)
+  3,1  Manuel Chaves, New Mexico Volunteers, Union (id: mchaves)
+  4,1  William R. Scurry, Confederate (id: scurry)
+  1,2  Charles L. Pyron, Confederate (id: pyron)
+  2,2  Henry Raguet, Confederate (id: raguet)
+  3,2  John Shropshire, Confederate (id: shropshire)
+  4,2  Alexander Valle, innkeeper of Pigeon's Ranch (id: valle)
