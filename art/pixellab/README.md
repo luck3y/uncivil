@@ -51,10 +51,9 @@ was the style and layout reference for the Confederate one.
 Union figures face left in the game, Confederate ones right. The cut-out figures are in
 `src/assets/units`.
 
-`sundial.png` is the time of day on the battle screen, made with `create_image_pixen` (72x44, high top-down, black
-outline, seed 11): "antique round stone garden sundial face lying flat, seen from above at an angle as a wide oval,
-carved hour lines radiating from the center, a small triangular bronze gnomon fin standing upright in the middle, warm
-beige stone, no shadow, no pedestal". `build_sundial.py` cuts out the fin, and the game draws the shadow under it.
+`time-dial.png` is the time of day on the battle screen, made by luck3y with PixelLab, and `time-dial-small.png` the same
+thing for the top bar, made with `create_image_pro_flash` (88x48, seed 23). `build_time_dial.py` takes out the hand, the sun
+and the moon, so that the game can move them, and puts the hours of the clock in the ring.
 
 `effects-sheet.png` has muskets, cannon, an explosion, dirt, dust, a splash and sabers in 64x64 cells. The game uses
 the whole sheet, from `src/assets/effects`.

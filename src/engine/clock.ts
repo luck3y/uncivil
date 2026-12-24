@@ -74,12 +74,13 @@ function readEntry(text: string, month: number): Entry {
 }
 
 /**
- * Where the shadow on a sundial points, with north at the top, and how long it is (up to 1), when the sun has come `sky`
- * (0-1) of its way from east to west: to the left in the morning, up and shortest at noon, and to the right in the evening.
+ * Where the hand of a half-round dial points at this hour (0-24), from 0 on the left, at six, over the top at twelve to 1
+ * on the right, at six again: once round by day and once by night. In a month when the sun is up before six or after it,
+ * the hand waits at the end where the sun is, and so it does at night.
  */
-export function shadowOf(sky: number): { x: number; y: number } {
-  const long = 1 - 0.25 * Math.sin(Math.PI * sky);
-  return { x: -Math.cos(Math.PI * sky) * long, y: Math.sin(Math.PI * sky) * long };
+export function onDial(hour: number, night: boolean): number {
+  const since = night ? (hour < 12 ? hour + 24 : hour) - 18 : hour - 6;
+  return Math.max(0, Math.min(1, since / 12));
 }
 
 /** The date and the time of day of this turn, or null when nobody can say. */

@@ -69,7 +69,7 @@ import {
 import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type TutorialStep, type Unit, type UnitType, type Work } from '../engine/types';
 import { music } from '../audio/music';
 import { momentInWords, timeOf } from '../engine/clock';
-import { SunDial } from '../ui/sundial';
+import { TimeDial } from '../ui/timeDial';
 import { withNights } from '../scenario/nights';
 import { remark } from '../scenario/remarks';
 import { drawSkulls } from '../ui/skulls';
@@ -234,8 +234,9 @@ interface Shooter {
 /** With both armies below this share of their strength, it was a costly battle: about one in five, played by the computer. */
 const COSTLY = 0.2;
 
-/** Where the sun dial begins at the top, clear of the longest date and hour. */
-const DIAL_X = 356;
+/** Where the date and the hour are at the top, right of the time dial, and the room for them. */
+const DATE_X = 4 + TimeDial.WIDTH + 6;
+const DATE_W = 146;
 
 export class BattleScene extends Phaser.Scene {
   private playMode: PlayMode = 'union';
@@ -2907,14 +2908,31 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private momentText: Phaser.GameObjects.Text | null = null;
-  private sunDial: SunDial | null = null;
+  private timeDial: TimeDial | null = null;
+
+  /** The dial, and the date over the hour beside it. Where nobody can say what time it is there is only the date. */
+  private tellTime() {
+    const now = timeOf(this.state);
+    this.timeDial?.show(now);
+    const t = this.momentText?.setText(momentInWords(this.state).replace('  ·  ', '\n')).setX(now ? DATE_X : 14);
+    t?.setScale(Math.min(1, (now ? DATE_W : DATE_X + DATE_W - 14) / t.width));
+  }
 
   private buildTopBar() {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
     this.tallyText = null;
-    const name = this.add.text(14, this.testing ? 11 : 3, this.testing ? `${this.state.scenario.title}  ·  ` : this.player ? `${this.film ? '' : 'Replay  ·  '}${this.state.scenario.title}` : `${this.state.scenario.title}${advancedRules(this.state) ? '  ·  Advanced rules' : ''}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
-    // the day and the time of day, kept current by refreshPanel
-    this.momentText = this.testing ? null : this.add.text(14, 25, momentInWords(this.state), { ...lettering(16), color: '#cdbf98' });
+    // from the left: the dial, the date over the hour, both kept current by refreshPanel, the weather, and the battle's name in the middle
+    this.timeDial = this.testing ? null : this.add.existing(new TimeDial(this, 4 + TimeDial.WIDTH / 2, -1).enlarge());
+    this.momentText = this.testing ? null : this.add.text(DATE_X, 23, '', { ...lettering(16), color: '#cdbf98', lineSpacing: 1 }).setOrigin(0, 0.5);
+    this.tellTime();
+    this.weatherTile = this.testing || !this.state.sky ? null : this.buildWeather(DATE_X + DATE_W + 8, 3);
+    const under = this.testing || this.film ? '' : this.player ? 'Replay' : advancedRules(this.state) ? 'Advanced rules' : '';
+    const name = this.add.text(14, under ? 3 : 11, this.testing ? `${this.state.scenario.title}  ·  ` : this.state.scenario.title, { ...lettering(20, 'bold'), color: '#efe3c2' });
+    if (!this.testing) {
+      const middle = this.film?.middle ?? GAME_W / 2;
+      name.setX(Math.max(DATE_X + DATE_W + 8 + WeatherTile.width(false) + 10, middle - name.width / 2));
+      if (under) this.add.text(name.x + name.width / 2, 27, under, { ...lettering(12), color: '#cdbf98' }).setOrigin(0.5, 0);
+    }
     const right = this.film ? this.film.middle * 2 - 14 : GAME_W - 134 - (BTN_W + 8) - 12;
     const hint = this.add
       .text(right, this.film ? 11 : 14, this.film ? (this.film.options.address ? 'uncivil.zaptillion.net' : '') : withKeys(this.keysWords = this.player ? '{pause}: pause or play' : 'Click unit: select  ·  Click enemy: its range  ·  {back}: back  ·  {endTurn}: end turn  ·  {undo}: undo'), {
@@ -2925,12 +2943,7 @@ export class BattleScene extends Phaser.Scene {
     // in a balance test the count follows the battle's name
     if (this.testing) this.buildTally(name.x + name.width, name.y + 1);
     const tally = this.tallyText as Phaser.GameObjects.Text | null;
-    const dialX = Math.max(name.x + name.width + 12, DIAL_X);
-    this.sunDial = this.testing ? null : this.add.existing(new SunDial(this, dialX + SunDial.WIDTH / 2, 0));
-    this.sunDial?.show(timeOf(this.state));
-    const tileX = dialX + SunDial.WIDTH + 8;
-    this.weatherTile = this.testing || !this.state.sky ? null : this.buildWeather(tileX, 3);
-    const nameEnd = tally ? tally.x + tally.width : this.weatherTile ? tileX + this.weatherTile.width : dialX + SunDial.WIDTH;
+    const nameEnd = tally ? tally.x + tally.width : name.x + name.width;
     // shrink the hint to stay clear of a long battle name, or leave it out
     const room = right - (nameEnd + 20);
     if (room < hint.width) {
@@ -3192,8 +3205,7 @@ export class BattleScene extends Phaser.Scene {
       this.tweens.add({ targets: this.fogBank, alpha: foggy ? 0.42 : 0, duration: 900 });
     }
     this.weatherTile?.show(this.state);
-    this.momentText?.setText(momentInWords(this.state));
-    this.sunDial?.show(timeOf(this.state));
+    this.tellTime();
     this.updateEvalBar?.();
     const s = this.state.active;
     const col = SIDE_COLORS[s];

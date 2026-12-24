@@ -6,7 +6,7 @@
 
 import * as Phaser from 'phaser';
 import { GAME_H, GAME_W, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, TILE } from './theme';
-import { SunDial } from './sundial';
+import { TimeDial } from './timeDial';
 import { WeatherTile } from './weatherTile';
 import type { Moment } from '../engine/clock';
 import type { GameState } from '../engine/types';
@@ -122,7 +122,7 @@ export class PhoneView {
   private strip!: Phaser.Cameras.Scene2D.Camera;
   private cards!: { details: Card; note: Card; goals: Card; log: Card };
   private bar!: Phaser.GameObjects.Container;
-  private dial!: SunDial;
+  private dial!: TimeDial;
   private weather!: WeatherTile;
   private frames!: Phaser.GameObjects.Graphics;
   private title!: Phaser.GameObjects.Text;
@@ -268,8 +268,8 @@ export class PhoneView {
       return b;
     });
     this.glow = scene.add.graphics().lineStyle(6, 0xffd84a, 1).strokeRect(W - end - 12, 4, end + 4, h + 4);
-    this.dial = new SunDial(scene, 170 + (SunDial.WIDTH * DIAL_ZOOM) / 2, 5).setScale(DIAL_ZOOM);
-    this.weather = new WeatherTile(scene, 170 + SunDial.WIDTH * DIAL_ZOOM + 8, 6, true).setScale(DIAL_ZOOM);
+    this.dial = new TimeDial(scene, 170 + (TimeDial.WIDTH * DIAL_ZOOM) / 2, 5).setScale(DIAL_ZOOM);
+    this.weather = new WeatherTile(scene, 170 + TimeDial.WIDTH * DIAL_ZOOM + 8, 6, true).setScale(DIAL_ZOOM);
     bar.add([back, this.dial, this.weather, this.title, this.aim, makeButton(scene, 10, 6, 146, h, 'Menu', () => this.openMenu(), { fontSize: 24 }), this.endBtn, this.backBtn, this.undoBtn, ...this.stepBtns, this.glow]);
     // the panel takes taps too: one on the unit details puts them away
     if (!this.pad?.active) {
@@ -401,8 +401,8 @@ export class PhoneView {
     const { title, color, goal, time, state } = host.headline();
     this.dial.show(time);
     this.weather.show(state);
-    this.weather.setX(170 + (time ? SunDial.WIDTH * DIAL_ZOOM + 8 : 0));
-    const dialW = (time ? SunDial.WIDTH * DIAL_ZOOM + 10 : 0) + (state.sky ? this.weather.width * DIAL_ZOOM + 10 : 0);
+    this.weather.setX(170 + (time ? TimeDial.WIDTH * DIAL_ZOOM + 8 : 0));
+    const dialW = (time ? TimeDial.WIDTH * DIAL_ZOOM + 10 : 0) + (state.sky ? this.weather.width * DIAL_ZOOM + 10 : 0);
     for (const t of [this.title, this.aim]) t.setX(176 + dialW);
     if (this.title.text !== title) this.title.setText(title);
     this.title.setColor(color);
