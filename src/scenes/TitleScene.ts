@@ -29,8 +29,9 @@ import { getNewVersion, updateReady, watchUpdates } from '../ui/update';
 import { openBugReport, VERSION_LABEL } from '../ui/bugReport';
 import { openChanges } from '../ui/changes';
 import { tellRuleNews } from '../ui/ruleNews';
-import { onTap } from '../ui/touch';
+import { inWords, onTap } from '../ui/touch';
 import { resumeBattle, startBattle, waitingBattle } from './resume';
+import { onAction } from '../ui/controls';
 
 const sampleVoice = () => sfx.speak('Form line of battle! Skirmishers, forward!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 });
 
@@ -93,7 +94,7 @@ export class TitleScene extends Phaser.Scene {
     // a battle's Save button brings the battle here to be saved
     if (takeRequest()) openSaveMenu(this);
     else tellRuleNews(() => this.pauseInput(true), () => this.pauseInput(false));
-    this.input.keyboard?.on('keydown-ESC', () => this.menu !== 'main' && this.showMenu('main'));
+    onAction(this, 'back', () => this.menu !== 'main' && this.showMenu('main'));
     this.showMenu('main');
     // Get crabby turned on here: the crab shows itself and growls a warning
     const stopCrabby = watchCrabby(() => {
@@ -188,7 +189,7 @@ export class TitleScene extends Phaser.Scene {
         const back = i === items.length - 1;
         layer.add(makeButton(this, x, y, back ? 220 : w, back ? 70 : 82, item.label, item.go, { fontSize: 27, look: i ? undefined : 'gold', picture: item.picture }));
         if (back) return;
-        layer.add(this.add.text(x + w + 26, y + 41, item.hint, { ...lettering(21), color: '#fff8e0', lineSpacing: 2 }).setOrigin(0, 0.5).setWordWrapWidth(phone.right - x - w - 60).setStroke('#1b1712', 6));
+        layer.add(this.add.text(x + w + 26, y + 41, inWords(item.hint), { ...lettering(21), color: '#fff8e0', lineSpacing: 2 }).setOrigin(0, 0.5).setWordWrapWidth(phone.right - x - w - 60).setStroke('#1b1712', 6));
       });
       return;
     }
@@ -309,7 +310,7 @@ export class TitleScene extends Phaser.Scene {
         { label: 'Units', picture: 'kepi', hint: 'Every kind of unit on both sides: what it is good at, and its base stats.', go: () => start('units') },
         { label: 'Gallery', picture: 'portrait', hint: 'Every portrait in the game: the commanders of both sides, with a closer look at each. The music is here too.', go: () => start('gallery') },
         { label: 'Replays', picture: 'spyglass', hint: 'Your latest battles, kept to be watched again from the first shot to the last. You can save one to a file, or load one from a friend.', go: () => start('replays') },
-        { label: 'Back', picture: 'back', hint: 'Back to the main menu. Esc does the same.', go: () => this.showMenu('main') },
+        { label: 'Back', picture: 'back', hint: 'Back to the main menu. {back} does the same.', go: () => this.showMenu('main') },
       );
     } else {
       items.push(
@@ -324,7 +325,7 @@ export class TitleScene extends Phaser.Scene {
         },
         { label: 'Campaigns', picture: 'map', hint: 'Follow one army after another through the war, battle by battle, or fight the whole of it. Each campaign keeps its own progress.', go: () => start('campaigns') },
         { label: 'Select battle', picture: 'cannon', hint: 'Fight any battle from either side, play a friend on the same screen, or watch the computer.', go: () => start('select') },
-        { label: 'Back', picture: 'back', hint: 'Back to the main menu. Esc does the same.', go: () => this.showMenu('main') },
+        { label: 'Back', picture: 'back', hint: 'Back to the main menu. {back} does the same.', go: () => this.showMenu('main') },
       );
     }
 

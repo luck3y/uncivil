@@ -11,6 +11,7 @@ import { engraving, sheet, type } from './paperArt';
 import { GAME_H, GAME_W, lettering, SIDE_COLORS } from './theme';
 import { makeButton } from './widgets';
 import { wanted as onPhone } from './phoneView';
+import { onAction } from './controls';
 
 // spelled out one by one so that the build finds and bundles each file
 const FILES: Record<string, string> = {
@@ -367,10 +368,9 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, skip, sp
     const paper = print(scene, page);
     layer.add(paper);
 
-    const keys = scene.input.keyboard;
+    let deaf = () => {};
     const close = (choice: PaperChoice) => {
-      keys?.off('keydown-SPACE', onward);
-      keys?.off('keydown-ENTER', onward);
+      deaf();
       layer.destroy(true);
       resolve(choice);
     };
@@ -389,8 +389,7 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, skip, sp
       const x0 = (GAME_W + gap - buttons.length * (w + gap)) / 2;
       buttons.forEach(([label, go], i) => layer.add(makeButton(scene, x0 + i * (w + gap), y, w, h, label, go, { fontSize: phone ? 20 : 17 })));
       if (extra) layer.add(scene.add.text(GAME_W / 2, 707, extra.note, { ...lettering(14), color: '#fff8e0' }).setOrigin(0.5));
-      keys?.on('keydown-SPACE', onward);
-      keys?.on('keydown-ENTER', onward);
+      deaf = onAction(scene, 'next', onward);
     };
     const tilt = 0; // lying straight, or its pixels would blur
     paper.setAngle(tilt);

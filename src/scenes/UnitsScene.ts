@@ -13,6 +13,7 @@ import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { UNIT_GROUPS, UNIT_NOTES } from '../ui/unitNotes';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 import { onTap } from '../ui/touch';
+import { onAction } from '../ui/controls';
 
 /** The list: a heading for each group, then its units. */
 const ROWS: (string | { type: UnitType })[] = UNIT_GROUPS.flatMap((group) => [
@@ -101,9 +102,9 @@ export class UnitsScene extends Phaser.Scene {
       .setStroke('#1b1712', 4)
       .setVisible(!phone);
     const step = (by: number) => this.choose(TYPES[(TYPES.indexOf(this.chosen) + by + TYPES.length) % TYPES.length]);
-    this.input.keyboard?.on('keydown-UP', () => step(-1));
-    this.input.keyboard?.on('keydown-DOWN', () => step(1));
-    this.input.keyboard?.on('keydown-ESC', () => this.scene.start('title'));
+    onAction(this, 'up', () => step(-1));
+    onAction(this, 'down', () => step(1));
+    onAction(this, 'back', () => this.scene.start('title'));
     this.choose(this.chosen);
   }
 

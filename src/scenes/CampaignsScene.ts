@@ -15,6 +15,7 @@ import { drawTimeline } from '../ui/timeline';
 import { onTap } from '../ui/touch';
 import { drawWarMap, loadMaps, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, MARKERS_URL, type MapMarker, type MarkerState } from '../ui/warMap';
 import { makeButton, panel } from '../ui/widgets';
+import { onAction, type Heard } from '../ui/controls';
 
 const GREY = '#6b5d42';
 const LIST = { x: 30, y: 80, w: 324, h: 560 };
@@ -83,18 +84,19 @@ export class CampaignsScene extends Phaser.Scene {
     });
     const leave = () => this.scene.start('title');
     if (!phone) makeButton(this, LIST.x, GAME_H - 64, 160, 46, 'Main menu', leave);
-    this.input.keyboard?.on('keydown-ESC', () => {
+    onAction(this, 'back', () => {
       if (this.started) return;
       if (phone && (this.opened || this.tab === 'timeline')) this.go(phone, { opened: false, tab: 'map' });
       else leave();
     });
-    const step = (by: number) => (ev: KeyboardEvent) => {
+    const step = (by: number) => (ev: Heard) => {
       ev.preventDefault(); // or the page scrolls as well
       const plans = plansFor(this.side);
       const i = Phaser.Math.Clamp(plans.findIndex((p) => p.id === this.picked) + by, 0, plans.length - 1);
       if (!phone && !this.started && plans[i].id !== this.picked) this.go(phone, { plan: plans[i].id });
     };
-    this.input.keyboard?.on('keydown-UP', step(-1)).on('keydown-DOWN', step(1));
+    onAction(this, 'up', step(-1));
+    onAction(this, 'down', step(1));
     this.draw(phone);
   }
 

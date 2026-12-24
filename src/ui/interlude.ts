@@ -9,6 +9,7 @@ import type { PhoneScreen } from './phoneMenu';
 import { SCENE_H, SCENE_W } from './storyScene';
 import { GAME_H, GAME_W, INK, INK_NUM, lettering } from './theme';
 import { makeButton, panel } from './widgets';
+import { onAction } from './controls';
 
 const PLACES: Place[] = ['camp', 'road', 'river', 'bluff', 'mountains', 'burning', 'winter', 'trenches', 'harbor', 'valley', 'prairie', 'richmond'];
 const PICTURES = import.meta.glob('../assets/scenes/story-*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
@@ -220,7 +221,7 @@ export async function playOpening(scene: Phaser.Scene, plan: string, phone: Phon
 
     const finish = () => {
       scene.events.off(Phaser.Scenes.Events.UPDATE, tick);
-      scene.input.keyboard?.off('keydown-ENTER', next).off('keydown-SPACE', next).off('keydown-ESC', finish);
+      for (const stop of deaf) stop();
       layer.destroy();
       done();
     };
@@ -248,7 +249,7 @@ export async function playOpening(scene: Phaser.Scene, plan: string, phone: Phon
     };
     scene.events.on(Phaser.Scenes.Events.UPDATE, tick);
     layer.once(Phaser.GameObjects.Events.DESTROY, () => scene.events.off(Phaser.Scenes.Events.UPDATE, tick));
-    scene.input.keyboard?.on('keydown-ENTER', next).on('keydown-SPACE', next).on('keydown-ESC', finish);
+    const deaf = [onAction(scene, 'next', next), onAction(scene, 'back', finish)];
     next();
   });
 }

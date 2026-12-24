@@ -18,6 +18,7 @@ import { GAME_H, GAME_W, INK, INK_NUM, lettering, MAP_X, MAP_Y, SIDE_COLORS, TIL
 import { onTap } from '../ui/touch';
 import { makeButton, makeScrollbar, panel } from '../ui/widgets';
 import { watchReplay } from './resume';
+import { onAction, type Heard } from '../ui/controls';
 
 const LIST = { x: 30, y: 80, w: 380, h: 560 };
 const BOX = { x: 424, y: 80, w: 826, h: 560 };
@@ -69,13 +70,14 @@ export class ReplaysScene extends Phaser.Scene {
     const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     const back = () => this.scene.start('title');
-    this.input.keyboard?.on('keydown-ESC', back);
-    this.input.keyboard?.on('keydown-ENTER', () => this.watch());
-    const turn = (by: number) => (ev: KeyboardEvent) => {
+    onAction(this, 'back', back);
+    onAction(this, 'next', () => this.watch());
+    const turn = (by: number) => (ev: Heard) => {
       ev.preventDefault(); // or the page scrolls as well
       if (this.list[this.picked + by]) this.go(this.picked + by);
     };
-    this.input.keyboard?.on('keydown-UP', turn(-1)).on('keydown-DOWN', turn(1));
+    onAction(this, 'up', turn(-1));
+    onAction(this, 'down', turn(1));
     if (phone) {
       phoneBar(this, phone, 'Replays', { label: 'Menu', w: 196, picture: 'back', go: back }, [
         { label: 'Load a file', w: 230, look: 'blue', go: () => void this.loadFile() },

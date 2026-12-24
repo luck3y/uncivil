@@ -228,7 +228,7 @@ export const CAMP: Scenario = {
           { speaker: 'narrator', text: 'Reynolds is one of the famous commanders: each lends the units they lead one advantage. His men move one tile farther. Select a unit to see its commander in the side panel.' },
           { speaker: 'narrator', text: 'See the arrow at the left edge of the map? It marks troops arriving next turn. Click it to see who is coming. Each unit moves and acts once a turn; when you are done, end your turn.' },
         ],
-        hint: 'Press End Turn (or the E key). If the game warns that units can still act, press End Turn again.',
+        hint: 'Press End Turn (or the {endTurn} key). If the game warns that units can still act, press End Turn again.',
         task: { endTurn: true },
       },
       // turn 2

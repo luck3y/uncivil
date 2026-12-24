@@ -8,6 +8,7 @@ import { CampaignsScene } from './scenes/CampaignsScene';
 import { GalleryScene } from './scenes/GalleryScene';
 import { SelectScene } from './scenes/SelectScene';
 import { TitleScene } from './scenes/TitleScene';
+import './ui/actions'; // first: the screens' texts name the keys
 import { startFarGuns } from './audio/farGuns';
 import { watchColors } from './ui/colorFilter';
 import { loadFonts } from './ui/fonts';
@@ -42,6 +43,9 @@ void Promise.all([updateAtStart(), loadFonts()]).then(([reloading]) => {
     input: { activePointers: 2 }, // two fingers, to zoom the campaign map
     scene: [TitleScene, SelectScene, CampaignScene, CampaignsScene, GalleryScene, AchievementsScene, UnitsScene, ReplaysScene, BattleScene],
   });
+  // Phaser also hears presses beside its canvas, and gives them to whatever is there in the game: a press on a web page
+  // window over the game would work the button behind it. (It still hears the mouse let go, so nothing stays pressed.)
+  for (const type of ['mousedown', 'touchstart']) document.addEventListener(type, (e) => e.target !== game.canvas && e.stopPropagation());
   watchColors(game);
   startFarGuns();
   startOffline();

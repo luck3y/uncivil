@@ -19,6 +19,7 @@ import { crabSeen, getVolume } from '../ui/settings';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 import { onTap } from '../ui/touch';
+import { onAction } from '../ui/controls';
 
 const FAINT = '#6b5d42';
 
@@ -167,11 +168,11 @@ export class GalleryScene extends Phaser.Scene {
       drag,
     });
     const step = (people: number, rows: number) => (this.song ? undefined : this.detail ? this.turnDetail(people) : this.tab === 'music' ? this.tuneBar.scrollTo(this.tuneRow + rows) : this.bar.scrollTo(this.row + rows));
-    this.input.keyboard?.on('keydown-LEFT', () => step(-1, -this.at.rows));
-    this.input.keyboard?.on('keydown-RIGHT', () => step(1, this.at.rows));
-    this.input.keyboard?.on('keydown-UP', () => step(-1, -1));
-    this.input.keyboard?.on('keydown-DOWN', () => step(1, 1));
-    this.input.keyboard?.on('keydown-ESC', () => (this.song ? this.closeSong() : this.detail ? this.closeDetail() : this.scene.start('title')));
+    onAction(this, 'left', () => step(-1, -this.at.rows));
+    onAction(this, 'right', () => step(1, this.at.rows));
+    onAction(this, 'up', () => step(-1, -1));
+    onAction(this, 'down', () => step(1, 1));
+    onAction(this, 'back', () => (this.song ? this.closeSong() : this.detail ? this.closeDetail() : this.scene.start('title')));
     choose(0);
   }
 

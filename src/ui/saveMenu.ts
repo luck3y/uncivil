@@ -8,6 +8,7 @@ import { GAME_H, GAME_W, INK, lettering } from './theme';
 import { enlarge } from './phoneMenu';
 import { wanted as onPhone } from './phoneView';
 import { dialogPanel, makeButton, plaque } from './widgets';
+import { onAction } from './controls';
 
 const FAINT = '#6b5d42';
 
@@ -29,9 +30,9 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
   const h = 466;
   const x = (GAME_W - w) / 2;
   const y = (GAME_H - h) / 2 + 10;
-  const onEsc = () => close();
+  let deaf = () => {};
   const close = () => {
-    scene.input.keyboard?.off('keydown-ESC', onEsc);
+    deaf();
     layer.destroy();
   };
   const shade = scene.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
@@ -140,6 +141,6 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
 
   main();
   if (onPhone()) enlarge(layer, 1.42, y + h / 2 - 8);
-  scene.input.keyboard?.on('keydown-ESC', onEsc);
+  deaf = onAction(scene, 'back', close);
   return layer;
 }

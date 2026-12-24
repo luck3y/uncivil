@@ -38,7 +38,7 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 
 ## Options
 
-- [ ] **Controls**: a window from the options to set the keys, with a warning when a key is taken and a way back to the standard ones. Then controller support, with buttons that can be set too.
+- [ ] **Controller support**: a cursor on the map, select, back and end turn, with buttons that can be set in the Controls window, beside the keys.
 - [ ] What comes after, too, as general pieces, with what belongs to the Civil War passed in as data (see the engine, below).
 
 ## The engine

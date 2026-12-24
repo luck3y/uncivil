@@ -9,10 +9,14 @@ const TILE = 44, MAP_X = 8, MAP_Y = 52;
 /** What the tests look at in a battle. */
 interface Battle extends Phaser.Scene {
   mode: string;
-  state: { turn: number; active: string; result?: unknown; units: { id: string; x: number; y: number; hp: number; acted: boolean; side: string }[] };
+  recorder: { replay: { seed: number } } | null;
+  state: { rngState: number; turn: number; active: string; result?: unknown; units: { id: string; x: number; y: number; hp: number; acted: boolean; side: string }[] };
   snapshot: { state: unknown } | null;
   pace: (fast: boolean) => void;
 }
+
+/** How often the game draws itself: one frame in so many, and every one while a test waits for it (`__drawn`, called after each). */
+type Drawing = Window & { __every?: number; __drawn?: Set<() => void> };
 
 export class Game {
   constructor(readonly page: Page) {}
@@ -20,11 +24,19 @@ export class Game {
   async open() {
     await this.page.goto('./');
     await this.page.waitForFunction(() => window.__game?.scene.isActive('title'));
-    // Without a graphics card a picture takes far longer to draw than the game to think: draw one frame in four
+    // Without a graphics card a picture takes far longer to draw than the game to think: draw one frame in four, and
+    // every one while a test waits to see something drawn
     await this.page.evaluate(() => {
       const g = window.__game!;
+      const w = window as Drawing;
       let n = 0;
-      g.loop.callback = (time: number, delta: number) => (n++ % 4 ? g.headlessStep(time, delta) : g.step(time, delta));
+      w.__every = 4;
+      w.__drawn = new Set();
+      g.loop.callback = (time: number, delta: number) => {
+        if (!w.__drawn!.size && n++ % w.__every!) return g.headlessStep(time, delta);
+        g.step(time, delta);
+        for (const f of w.__drawn!) f();
+      };
     });
     await this.sees('Options');
   }
@@ -65,16 +77,33 @@ export class Game {
     const box = (await this.page.locator('#game canvas').boundingBox())!;
     const k = box.width / (await this.page.evaluate(() => window.__game!.scale.width));
     await this.page.mouse.move(box.x + x * k, box.y + y * k);
+    // Phaser takes the mouse once a frame, and gives a press only to what it has already drawn. So wait for the game to
+    // draw, however slow the computer, and never for a length of time
+    await this.frames(2);
     await this.page.mouse.down();
-    await this.page.waitForTimeout(40); // Phaser looks at the mouse once a frame
+    await this.frames(2);
     await this.page.mouse.up();
-    await this.page.waitForTimeout(40);
+    await this.frames(2);
   }
 
   async press(text: string | RegExp) {
     await this.sees(text);
     const w = (await this.find(text))!;
     await this.clickAt(w.x, w.y);
+    return w;
+  }
+
+  /** Until the game has drawn itself this many times more. (Phaser's own events come for the frames that aren't drawn, too.) */
+  frames(n: number) {
+    return this.page.evaluate((left) => new Promise<void>((done) => {
+      const { __drawn } = window as Drawing;
+      const f = () => {
+        if (--left > 0) return;
+        __drawn!.delete(f);
+        done();
+      };
+      __drawn!.add(f);
+    }), n);
   }
 
   async at(scene: string) {
@@ -97,6 +126,10 @@ export class Game {
     await this.press(battle);
     await this.press(how);
     await this.at('battle');
+    // the same luck every time, set while the orders are still up, so that the same test is the same battle
+    await this.battle((b) => {
+      b.state.rngState = b.recorder!.replay.seed = 12345;
+    });
   }
 
   battle<T>(read: (b: Battle) => T): Promise<T> {
@@ -116,12 +149,13 @@ export class Game {
     return this.clickAt(MAP_X + (x + 0.5) * TILE, MAP_Y + (y + 0.5) * TILE);
   }
 
-  /** From now on animations and pauses are 50 times faster, and the game thinks as often as it can instead of once a frame. */
+  /** From now on animations and pauses are 50 times faster, and the game thinks as often as it can instead of once a frame, and draws hardly anything. */
   async hurry() {
     await this.page.evaluate(() => {
       const w = window as Window & { __hurrying?: boolean };
       if (w.__hurrying) return;
       w.__hurrying = true;
+      (window as Drawing).__every = 60;
       const { port1, port2 } = new MessageChannel();
       port1.onmessage = () => {
         window.__game!.headlessStep(performance.now(), 16);
@@ -150,6 +184,9 @@ export const test = base.extend<{ game: Game; phone: boolean }>({
     // nothing but the game itself: no form, no outside page
     await page.route((url) => url.hostname !== 'localhost', (route) => route.abort());
     if (phone) await page.addInitScript(() => localStorage.setItem('uncivil.phoneLayout', 'on'));
+    // SLOW=4 npm run test:screens: a browser four times as slow, to find tests that only work on a fast computer
+    const slow = Number(process.env.SLOW);
+    if (slow > 1) await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: slow });
     const game = new Game(page);
     await game.open();
     await use(game);

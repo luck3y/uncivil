@@ -29,6 +29,10 @@ const CSS = `
 #page-box .color > b { box-sizing: border-box; min-width: 28px; height: 28px; padding: 0 4px; border: 2px solid #1b1712; font: bold 18px/24px VT323, Georgia, serif; text-align: center; }
 #page-box .color > b.round { border-radius: 14px; }
 #page-box .color input { width: 54px; height: 28px; padding: 0; border: 2px solid #2b2419; background: none; cursor: pointer; }
+#page-box .keys { display: flex; align-items: center; gap: 6px; min-height: 34px; }
+#page-box .keys > span { flex: 1; }
+#page-box .keys button { font-size: 18px; padding: 1px 4px; border-width: 2px; width: 78px; }
+#page-box .keys button:last-child { width: 28px; border-color: transparent; background: none; }
 #page-box .color button { font-size: 18px; padding: 1px 8px; border-width: 2px; }
 `;
 

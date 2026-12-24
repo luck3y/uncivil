@@ -54,13 +54,16 @@ import { hasTouch, inWords, onPoint } from './touch';
 import { wanted as phoneLayout } from './phoneView';
 import { GAME_H, GAME_W, lettering, INK, PAPER, PAPER_DARK } from './theme';
 import { dialogPanel, icon, makeButton, makeSlider, plank, plaque, stretched } from './widgets';
+import { ACTIONS } from './actions';
+import { onAction } from './controls';
+import { openControlsBox } from './controlsBox';
 
 export const BTN_W = 118;
 const BTN_H = 28;
 /** Above the dialog box (100), so the controls work while someone is talking. */
 const DEPTH = 110;
 
-/** A small button, optionally bound to a key. Returns a redraw function. */
+/** A small button, optionally bound to an action with a key. Returns a redraw function. */
 export function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: string | null, text: () => string, toggle: () => void): () => void {
   const g = scene.add.graphics().setDepth(DEPTH);
   const art = (plank(scene, 'cream', BTN_W, BTN_H)?.setPosition(x, y) ?? stretched(scene, 'brown', x, y, BTN_W, BTN_H))?.setDepth(DEPTH);
@@ -89,7 +92,7 @@ export function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: str
     draw(true);
   });
   if (hotkey) {
-    scene.input.keyboard?.on(`keydown-${hotkey}`, () => {
+    onAction(scene, hotkey, () => {
       toggle();
       draw();
     });
@@ -99,7 +102,7 @@ export function addToggle(scene: Phaser.Scene, x: number, y: number, hotkey: str
 
 /**
  * The "Options" button, with its right edge at x + BTN_W, plus a caption that briefly names each tune as it
- * starts. Music and sounds are turned on and off in the options, or with the M and S keys.
+ * starts. Music and sounds are turned on and off in the options, or with their keys.
  * `sampleSpeech` lets the player hear a new speech volume. In a battle, `battle` gives the advanced rules it
  * started with (the options show those, locked) and redraws it when the look changes; `fixed` locks the rules the
  * same way elsewhere, for a campaign under way. Returns whether the options
@@ -130,8 +133,8 @@ export function addAudioControls(
       : openOptions(scene, right, top, sampleSpeech, battle, battle ?? opts.fixed, closeOptions);
   };
   if (opts.button !== false) addToggle(scene, x, y, null, () => 'Options', () => toggle(x + BTN_W, y + BTN_H + 24));
-  scene.input.keyboard?.on('keydown-M', () => music.toggle()); // the options redraw when the music changes
-  scene.input.keyboard?.on('keydown-S', () => {
+  onAction(scene, 'music', () => music.toggle()); // the options redraw when the music changes
+  onAction(scene, 'sounds', () => {
     sfx.toggle();
     options?.refresh();
   });
@@ -164,10 +167,10 @@ const REPO_URL = 'https://github.com/luck3y/uncivil';
 
 /** What each option does, shown when the pointer is over its (i) icon. */
 const HELP: Record<string, string> = {
-  Music: 'Tick to play music (or press M), and slide to set how loud it plays.',
-  Sounds: 'Tick to hear gunfire, cannon and other battle sounds (or press S), and slide to set how loud they are.',
+  Music: 'Tick to play music (or press {music}), and slide to set how loud it plays.',
+  Sounds: 'Tick to hear gunfire, cannon and other battle sounds (or press {sounds}), and slide to set how loud they are.',
   Speech: 'How loud the spoken dialog and shouted orders are.',
-  'Dialog voices': 'Mumbling: each character speaks a made-up language. Speech: the browser reads the real line aloud. Press V in a battle to switch.',
+  'Dialog voices': 'Mumbling: each character speaks a made-up language. Speech: the browser reads the real line aloud. Press {voices} in a battle to switch.',
   'Unit style': 'Modern shows soldiers, horsemen and guns. Traditional shows wargame counters with NATO-style symbols. Click Choose to see every unit.',
   'Auto dialog': 'Dialog moves on by itself, without a click. A bar under the dialog box shows when the next line comes.',
   'Dialog speed': 'How long each line of dialog stays up when Auto dialog is on: 3 to 7 seconds.',
@@ -177,11 +180,12 @@ const HELP: Record<string, string> = {
   'Skip historical notes': 'In historical mode, keeps the gold lines but leaves out the notes that explain them.',
   'Phone layout': 'Shows the menus and battles in the way made for phones: large buttons, a map that fills the screen, to drag and pinch, and details that slide up from the bottom. Off shows everything as on a computer.',
   'Color filter': 'For colorblind players: changes the colors of the whole game so that they are easier to tell apart, the two sides above all. Try them out with the list open. If a filter is too much, lower its strength. Videos of replays are made without it.',
+  Controls: 'Your own keys for everything that has one.',
   'Label colors': 'Your own colors for the labels that tell units apart: the letter of the side, and the flags of the corps, for your units and for the enemy.',
   Computer: 'How well the computer plays against you.',
   'Despawn crab': 'Sends one giant crab back into the ground each time it is pressed, the newest first, or calls off one that is on its way. A crab on the field goes on the crabs\' own turn, at the end of the side\'s turn, instead of acting. Once the last is gone the battle goes on where it stopped, though it still does not count.',
   'End battle': 'Gives this battle up, without a result, and goes back to where you chose it: the campaign, or the list of battles.',
-  'Get crabby': 'For fun. A giant enemy crab bursts out of the ground somewhere on the map, hostile to everyone. Until it is dead the two armies cannot fight each other and must fight it, objectives cannot be taken, and the turn limit waits; then the battle goes on where it stopped. A battle the crab came up in does not count: no medal or campaign credit for a win, and no harm done by a defeat. Press it in a battle and the crab comes at once, cutting off any dialog, even while the computer moves. Press again for more, up to three at once; when one dies, another can be called. On the title screen it just says hello.',
+  'Giant enemy crab': 'For fun. A giant enemy crab bursts out of the ground somewhere on the map, hostile to everyone. Until it is dead the two armies cannot fight each other and must fight it, objectives cannot be taken, and the turn limit waits; then the battle goes on where it stopped. A battle the crab came up in does not count: no medal or campaign credit for a win, and no harm done by a defeat. Press it in a battle and the crab comes at once, cutting off any dialog, even while the computer moves. Press again for more, up to three at once; when one dies, another can be called. On the title screen it just says hello.',
   'Balance test': 'For testing how even a battle is. Battles run with no dialog, music or screen shake, the computer moves as fast as it can, and each battle starts again as soon as it ends. A count of the results shows at the top left. Not for campaigns or the tutorial. Takes effect in the next battle, and lasts until the page is closed.',
   'Advanced rules': 'Optional extra rules, Annihilation, and rules for campaigns only. Choose which ones a new battle or campaign uses. A battle or campaign keeps the ones it began with.',
 };
@@ -405,14 +409,15 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   const voices = canSpeak(); // without text-to-speech everyone mumbles, so there is nothing to choose
   const crabs = canDespawn(); // Despawn crab shows only while there is one
   const phone = hasTouch || phoneLayout(); // no use to a computer with a mouse
-  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', 'colors', 'windows', ...(phone ? ['phone'] : []), 'computer', 'rules', '-', 'balance', 'crabby', ...(crabs ? ['despawn'] : [])];
+  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', 'colors', 'labels', 'controls', ...(phone ? ['phone'] : []), 'computer', 'rules', '-', 'balance', 'crabby', ...(crabs ? ['despawn'] : [])];
   const at: Record<string, number> = {};
   const lines: number[] = [];
   // rows close enough together that the whole panel, link and all, fits on the screen
   const count = order.filter((r) => r !== '-').length;
   const foot = battle ? 59 : 25; // from the last row to the line above the link, with End battle between them in a battle
+  const FOOTER = 66; // the link and the version, under that line
   const breaks = (order.length - count) * 8 + 10;
-  const ROW = Math.min(32, Math.floor((GAME_H - 6 - y - 42 - breaks - foot - 74) / (count - 1)));
+  const ROW = Math.min(32, Math.floor((GAME_H - 6 - y - 42 - breaks - foot - FOOTER) / (count - 1)));
   let cy = y + 42;
   order.forEach((r, i) => {
     if (r === '-') {
@@ -427,7 +432,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   });
   const endY = cy - ROW + 35; // End battle, in a battle, under the last of the rows
   const fy = cy - ROW + foot; // the line above the link
-  const h = fy + 74 - y;
+  const h = fy + FOOTER - y;
 
   const layer = scene.add.container(0, 0).setDepth(DEPTH + 10);
   const backing = scene.add.rectangle(x, y, w, h, 0x000000, 0).setOrigin(0).setInteractive();
@@ -562,24 +567,18 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   addSwitch(at.notes, 'Skip historical notes', getSkipNotes, setSkipNotes);
   if (phone) addSwitch(at.phone, 'Phone layout', phoneLayout, setPhoneLayout);
   addSwitch(at.balance, 'Balance test', getBalanceTest, setBalanceTest);
-  // a button, not a switch: it calls the crab each time. The panel gets out of the way, so it can be seen
-  // the button is its own label, in the labels' column, with the (i) beside it as usual
-  help.info(x + infoX, at.crabby, HELP['Get crabby'], 'left', infoX + 10);
-  layer.add(
-    makeButton(scene, x + 28, at.crabby - 13, infoX - 28 - 16, 26, 'Get crabby', () => {
+  /** A row whose switch is a button as wide as the column. */
+  const buttonRow = (cy: number, name: string, text: string, press: () => void) => layer.add([label(cy, name), makeButton(scene, x + sliderX, cy - 13, w - sliderX - 28, 26, text, press, { fontSize: 13 })]);
+  // buttons, not switches: they call a crab, or send one away, each time. The panel gets out of the way, so it can be seen
+  buttonRow(at.crabby, 'Giant enemy crab', 'Get crabby', () => {
+    close?.();
+    getCrabby();
+  });
+  if (crabs)
+    buttonRow(at.despawn, 'Despawn crab', 'Send it back', () => {
       close?.();
-      getCrabby();
-    }, { fontSize: 13 }),
-  );
-  if (crabs) {
-    help.info(x + infoX, at.despawn, HELP['Despawn crab'], 'left', infoX + 10);
-    layer.add(
-      makeButton(scene, x + 28, at.despawn - 13, infoX - 28 - 16, 26, 'Despawn crab', () => {
-        close?.();
-        despawnCrab();
-      }, { fontSize: 13 }),
-    );
-  }
+      despawnCrab();
+    });
 
   // unit style and the advanced rules each open a panel beside this one; one at a time
   let side: { name: string; layer: Phaser.GameObjects.Container } | null = null;
@@ -614,8 +613,8 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   addColorChoice(scene, layer, x + sliderX, at.colors - 13, w - sliderX - 28, 26);
 
   // these open a window of their own
-  help.info(x + infoX, at.windows, HELP['Label colors'], 'left', infoX + 10);
-  layer.add(makeButton(scene, x + 28, at.windows - 13, infoX - 28 - 16, 26, 'Label colors', () => openLabelBox(battle?.labels() ?? labelKinds(), () => battle?.refresh()), { fontSize: 13 }));
+  buttonRow(at.labels, 'Label colors', 'Choose colors', () => openLabelBox(battle?.labels() ?? labelKinds(), () => battle?.refresh()));
+  buttonRow(at.controls, 'Controls', 'Choose keys', () => openControlsBox(ACTIONS, () => battle?.refresh()));
 
   pickRow(at.computer, 'Difficulty', DIFFICULTIES.map((d) => [d, difficultyName(d)] as [Difficulty, string]), getDifficulty, setDifficulty);
 
@@ -641,7 +640,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   // where the game lives, and which version this is
   layer.add(scene.add.rectangle(x + 26, fy, w - 52, 1, 0x8b7d5a).setOrigin(0));
   const link = scene.add
-    .text(x + w / 2, fy + 24, 'github.com/luck3y/uncivil', { ...lettering(15, 'bold'), color: '#2f4e8c' })
+    .text(x + w / 2, fy + 18, 'github.com/luck3y/uncivil', { ...lettering(15, 'bold'), color: '#2f4e8c' })
     .setOrigin(0.5)
     .setInteractive({ useHandCursor: true });
   const underline = scene.add.rectangle(link.x, link.y + 10, link.width, 1.5, 0x2f4e8c);
@@ -651,7 +650,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     ev.stopPropagation();
     window.open(REPO_URL, '_blank', 'noopener');
   });
-  const version = scene.add.text(x + w / 2, fy + 48, VERSION_LABEL, { ...lettering(13), color: '#6b5d42' }).setOrigin(0.5);
+  const version = scene.add.text(x + w / 2, fy + 37, VERSION_LABEL, { ...lettering(13), color: '#6b5d42' }).setOrigin(0.5);
   layer.add([link, underline, version]);
   // the (i) icons sit inside the switches' rows: put them on top, so they get the pointer first
   help.raise();

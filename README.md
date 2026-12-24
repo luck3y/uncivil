@@ -260,6 +260,10 @@ Pressed on the title screen, the crab rises beside the cannon, or as often betwe
 warning. From then on, until the game is closed or reloaded, the main menu has a **Get Crabby** button of its own. About one crab in twenty
 (`BALLAD_ODDS` in `src/ui/crab.ts`), there or in a battle, recites the Ballad of the Crab instead, after a false start, one box at a time, gurgling every syllable of it. Balance tests never get one.
 
+## Keys
+
+The keys named here are the standard ones. **Controls** in the Options window has them all, two for each action if you like, and a way back to the standard ones. A key that is given to a second action in the same place is taken from the first, and the window says so. The instructions in the game name the keys you chose. (`src/ui/controls.ts`; the list of actions is in `src/ui/actions.ts`.)
+
 ## Dialog voices
 
 Choose how characters talk with **Dialog voices** in the Options window, or press **V** during a battle:
@@ -784,9 +788,10 @@ On the menus the two armies across the field fire now and then: a cannon or two,
 - `battles-1` to `battles-6`: the computer fights every battle against itself, with the usual rules, with every rule, and as annihilation. Each order is checked, and then the replay of the battle, and the battle taken up from a save made in the middle, must end the same way (`playOut.ts`).
 - `colors.test.ts`: whether each color filter for colorblind players sets the game's colors further apart for those it is for.
 - `labels.test.ts`: the player's own colors for the labels on units.
+- `controls.test.ts`: the keys that the player sets.
 - `bubble.test.ts`: where a speaker's portrait stands on the map.
 - `report.test.ts`: the table of test results on GitHub.
-- `e2e/`: the screens, in a browser that nobody sees ([Playwright](https://playwright.dev)). `npm run build`, then `npm run test:screens`; the first time, `npx playwright install --only-shell chromium` as well. They open every screen at desktop and phone size, and play the built game with the mouse: an order and its undo, a save taken up again, a battle to its end and its replay. They are slow, so GitHub runs them only at night, and when they change (`nightly-screens.yml` and `screens.yml` in `.github/workflows`).
+- `e2e/`: the screens, in a browser that nobody sees ([Playwright](https://playwright.dev)). `npm run build`, then `npm run test:screens`; the first time, `npx playwright install --only-shell chromium` as well. They open every screen at desktop and phone size, and play the built game with the mouse: an order and its undo, a save taken up again, a battle to its end and its replay. To look for one that fails now and then, add `SLOW=4` in front for a browser four times as slow. They are slow, so GitHub runs them only at night, and when they change (`nightly-screens.yml` and `screens.yml` in `.github/workflows`).
 - `old.test.ts`: a save and a replay from an older version still work. When a format changes, add a new file to `tests/old`, and leave the old ones as they are.
 
 ## Project layout

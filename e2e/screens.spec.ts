@@ -44,8 +44,7 @@ const colorFilter = async (game: Game, phone: boolean) => {
   await expect.poll(async () => (await matrix()).length).toBe(1);
   expect((await matrix())[0][0]).toBeCloseTo(0.77);
   // kept for the next time, and on the other screens
-  await game.page.reload();
-  await game.at('title');
+  await game.open();
   await expect.poll(async () => (await matrix()).length).toBe(1);
   await game.press('Achievements');
   await game.at('achievements');

@@ -23,6 +23,7 @@ import { makeButton, makeScrollbar, panel, plaque, type PlaqueLook } from '../ui
 import { inWords, onTap } from '../ui/touch';
 import type { BattleOptions } from './BattleScene';
 import { dropBattle, resumeBattle, startBattle, waitingBattle } from './resume';
+import { onAction } from '../ui/controls';
 
 /** Banner colour when no side is the player's. */
 const plateOf = (side: Side | null | undefined): PlaqueLook => (side === 'union' ? 'blue' : side === 'confederate' ? 'red' : 'brown');
@@ -132,7 +133,7 @@ export class CampaignScene extends Phaser.Scene {
       makeButton(this, 374, GAME_H - 64, 176, 46, 'How it began', () => void this.replayOpening());
     }
     const listed = !!data?.results && !!nextBattle(c);
-    this.input.keyboard?.on('keydown-ESC', () => this.reading || (listed ? this.scene.restart({ pick: data?.pick }) : this.scene.start('title')));
+    onAction(this, 'back', () => this.reading || (listed ? this.scene.restart({ pick: data?.pick }) : this.scene.start('title')));
 
     if (listed) this.showResults(c, data?.pick);
     else this.showProgress(c, data?.pick);
@@ -209,7 +210,7 @@ export class CampaignScene extends Phaser.Scene {
     const layer = this.add.container(0, 0).setDepth(5000); // over the sound buttons too
     const below = y + SCENE_H * k + 10;
     const close = () => {
-      this.input.keyboard?.off('keydown-ENTER', close).off('keydown-SPACE', close);
+      deaf();
       layer.destroy();
       const c = getCampaign();
       const won = c && awardCampaign(c);
@@ -225,7 +226,7 @@ export class CampaignScene extends Phaser.Scene {
       this.text(x + 22, below + 42, plan.ending + more, 15).setLineSpacing(1).setWordWrapWidth(w - 290),
       makeButton(this, x + w - 246, below + 32, 226, 50, 'See the results', close, { look: 'gold', fontSize: 19 }),
     ]);
-    this.input.keyboard?.on('keydown-ENTER', close).on('keydown-SPACE', close);
+    const deaf = onAction(this, 'next', close);
   }
 
   /** The medal of a campaign that has been fought to its end. */
@@ -248,7 +249,7 @@ export class CampaignScene extends Phaser.Scene {
     const x = (GAME_W - w) / 2;
     const y = (GAME_H - h) / 2;
     const close = () => {
-      this.input.keyboard?.off('keydown-ENTER', close).off('keydown-SPACE', close);
+      deaf();
       layer.destroy();
       this.time.delayedCall(0, then);
     };
@@ -266,7 +267,7 @@ export class CampaignScene extends Phaser.Scene {
     if (this.phone) enlarge(layer, 1.3);
     medal.setScale(0.6).setAlpha(0);
     this.tweens.add({ targets: medal, scale: 1, alpha: 1, duration: 450, ease: 'Back.Out', onStart: () => sfx.play((s, t) => s.victory(t)) });
-    this.input.keyboard?.on('keydown-ENTER', close).on('keydown-SPACE', close);
+    const deaf = onAction(this, 'next', close);
   }
 
   private text(x: number, y: number, text: string, size: number, color = INK, style = '') {
@@ -569,8 +570,8 @@ export class CampaignScene extends Phaser.Scene {
     };
     for (let i = 0; i < shown; i++) rule.lineBetween(x + 24, 198 + i * rowH, right, 198 + i * rowH);
     const bar = makeScrollbar(this, right + 12, 198, shown * rowH, { total: battles.length, visible: shown, onScroll: showRows, drag: right - x, paused: () => this.reading });
-    this.input.keyboard?.on('keydown-UP', () => this.reading || bar.scrollTo(top - 1));
-    this.input.keyboard?.on('keydown-DOWN', () => this.reading || bar.scrollTo(top + 1));
+    onAction(this, 'up', () => this.reading || bar.scrollTo(top - 1));
+    onAction(this, 'down', () => this.reading || bar.scrollTo(top + 1));
     showRows(0);
     if (soFar) bar.scrollTo(battles.length - shown); // the latest is at the bottom
     const y = 198 + shown * rowH + 15;

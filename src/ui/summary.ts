@@ -6,6 +6,7 @@ import { strength } from '../engine/rules';
 import type { GameState, Side } from '../engine/types';
 import { GAME_H, GAME_W, INK, lettering, SIDE_COLORS } from './theme';
 import { makeButton, panel, plaque } from './widgets';
+import { onAction } from './controls';
 
 const n = (x: number) => x.toLocaleString('en-US');
 const SIDES: Side[] = ['union', 'confederate'];
@@ -94,11 +95,11 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
     text(x + 24, Math.min(top, y + h - 112), how, 16, '#6b5d42', w - 48);
 
     const close = () => {
-      scene.input.keyboard?.off('keydown-ESC', close);
+      deaf();
       layer.destroy(true);
       resolve();
     };
-    scene.input.keyboard?.on('keydown-ESC', close);
+    const deaf = onAction(scene, 'back', close);
     if (button) layer.add(makeButton(scene, GAME_W / 2 - 110, y + h - 62, 220, 46, 'Close', close, { fontSize: 18 }));
   });
 }

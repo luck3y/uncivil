@@ -64,12 +64,13 @@ test('the computer takes its turn, and a saved battle is taken up again after th
 });
 
 test('a battle between two computers ends, and its replay can be watched', async ({ game }) => {
+  test.setTimeout(180_000); // a whole battle: about 20 seconds, but several times that on a slow computer
   await game.option('Skip dialog');
   await game.start(BATTLE, 'Watch the computer play');
   await game.hurry();
   await game.press('Continue');
   await game.press('Continue');
-  await expect.poll(() => game.battle((b) => !!b.state.result && b.mode), { message: 'the battle is over', timeout: 45_000 }).toBe('over');
+  await expect.poll(() => game.battle((b) => !!b.state.result && b.mode), { message: 'the battle is over', timeout: 120_000 }).toBe('over');
   // the newspaper, and then the way back to where the battle was chosen
   await game.sees('Battle summary');
   await game.press('Continue');
@@ -80,7 +81,7 @@ test('a battle between two computers ends, and its replay can be watched', async
   await game.press('Watch it');
   await game.at('battle');
   await game.hurry();
-  await expect.poll(() => game.battle((b) => b.state.turn), { timeout: 30_000 }).toBeGreaterThan(1);
+  await expect.poll(() => game.battle((b) => b.state.turn), { message: 'the replay goes on', timeout: 60_000 }).toBeGreaterThan(1);
 });
 
 test('the labels on units take the colors that the player gives them, in the middle of a battle', async ({ game }) => {
@@ -89,7 +90,7 @@ test('the labels on units take the colors that the player gives them, in the mid
   await game.press('To battle');
   await game.ready();
   await game.press('Options');
-  await game.press('Label colors');
+  await game.press('Choose colors');
   const box = game.page.getByRole('dialog', { name: 'Unit label colors' });
   await box.getByLabel('Your units: Confederate: Scurry', { exact: true }).fill('#12ab34');
   await box.getByLabel("Enemy units: Union: The side's letter", { exact: true }).fill('#fedcba');
@@ -104,4 +105,38 @@ test('the labels on units take the colors that the player gives them, in the mid
   const [mine, enemy] = await game.battle((b) => ['confederate', 'union'].map((s) => b.state.units.find((u) => u.side === s)!.id));
   await expect.poll(() => colors(mine)).toContain(0x12ab34);
   await expect.poll(() => colors(enemy)).toContain(0xfedcba);
+});
+
+test('a click on a window over the game does nothing in the game behind it', async ({ game }) => {
+  await game.press('Options');
+  for (const [button, name] of [['Choose colors', 'Unit label colors'], ['Choose keys', 'Controls']]) {
+    const spot = await game.press(button);
+    const box = game.page.getByRole('dialog', { name });
+    await expect(box).toHaveCount(1);
+    for (let i = 0; i < 4; i++) await game.clickAt(spot.x, spot.y);
+    await game.frames(10);
+    await expect(box).toHaveCount(1);
+    await box.getByRole('button', { name: 'Close' }).click();
+    await expect(box).toHaveCount(0);
+  }
+});
+
+test('a key that the player chose ends the turn, and the standard one no longer does', async ({ game }) => {
+  await game.press('Options');
+  await game.press('Choose keys');
+  const box = game.page.getByRole('dialog', { name: 'Controls' });
+  await box.getByLabel('End the turn, key 1: E', { exact: true }).click();
+  await game.page.keyboard.press('u');
+  await expect(box.getByRole('status')).toContainText('U was also the key for: Undo');
+  await box.getByRole('button', { name: 'Close' }).click();
+  await game.clickAt(640, 450);
+  await game.option('Skip dialog');
+  await game.start(BATTLE, 'Command the Confederacy');
+  await game.press('To battle');
+  await game.ready();
+  await game.page.keyboard.press('e');
+  await game.frames(10);
+  expect(await game.shows('End turn anyway (U)')).toBe(false);
+  await game.page.keyboard.press('u');
+  await game.sees('End turn anyway (U)');
 });

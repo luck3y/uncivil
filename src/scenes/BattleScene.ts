@@ -112,6 +112,7 @@ import { dialogPanel, makeButton, makeScrollbar, panel, type Button, type Scroll
 import { inWords, isTap, onPoint, touching } from '../ui/touch';
 import { PhoneView } from '../ui/phoneView';
 import { openOnMenu } from '../ui/saveMenu';
+import { onAction, withKeys } from '../ui/controls';
 
 type InputMode = 'idle' | 'selected' | 'menu' | 'targeting' | 'endWarning' | 'busy' | 'over';
 type Controller = 'human' | 'ai';
@@ -556,18 +557,19 @@ export class BattleScene extends Phaser.Scene {
     this.input.on('pointerdown', (p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => this.onPress(p, over));
     this.input.on('pointerup', (p: Phaser.Input.Pointer) => this.onLift(p));
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => this.onPointerMove(p));
-    this.input.keyboard?.on('keydown-ESC', () => this.cancel());
-    this.input.keyboard?.on('keydown-E', () => {
+    onAction(this, 'back', () => this.cancel());
+    onAction(this, 'endTurn', () => {
       if (!this.canEndTurn()) return;
       sfx.play((s, t) => s.beep(t)); // the on-screen button beeps by itself
       this.tryEndTurn();
     });
-    this.input.keyboard?.on('keydown-U', () => this.askToUndo());
-    this.input.keyboard?.on('keydown-LEFT', () => this.optionsOpen() || this.stepUnits(-1));
-    this.input.keyboard?.on('keydown-RIGHT', () => this.optionsOpen() || this.stepUnits(1));
-    this.input.keyboard?.on('keydown-V', () => this.toggleDialogVoice());
-    this.input.keyboard?.on('keydown-SPACE', () => (this.player ? this.togglePause() : this.hurryDialog()));
-    this.input.keyboard?.on('keydown-ENTER', () => this.hurryDialog());
+    onAction(this, 'undo', () => this.askToUndo());
+    onAction(this, 'previousUnit', () => this.optionsOpen() || this.stepUnits(-1));
+    onAction(this, 'nextUnit', () => this.optionsOpen() || this.stepUnits(1));
+    onAction(this, 'voices', () => this.toggleDialogVoice());
+    onAction(this, 'next', () => this.player || this.hurryDialog());
+    onAction(this, 'pause', () => this.player && this.togglePause());
+    onAction(this, 'skipLine', () => this.player && this.hurryDialog());
 
     const { SLEEP, WAKE, SHUTDOWN } = Phaser.Scenes.Events;
     this.events.on(SLEEP, () => {
@@ -1047,9 +1049,9 @@ export class BattleScene extends Phaser.Scene {
         .text(x + w / 2, y + 56, inWords('Highlighted on the map. Click one to\ngive it orders, or end the turn anyway.'), { ...lettering(14), color: INK, align: 'center' })
         .setOrigin(0.5),
     );
-    layer.add(makeButton(this, x + 24, y + 94, w - 48, 44, inWords('End turn anyway (E)'), () => this.tryEndTurn()));
+    layer.add(makeButton(this, x + 24, y + 94, w - 48, 44, inWords('End turn anyway ({endTurn})'), () => this.tryEndTurn()));
     // sits where End Turn was, so a double click doesn't end the turn
-    layer.add(makeButton(this, x + 24, y + 148, w - 48, 40, inWords('Keep playing (Esc)'), () => this.cancel()));
+    layer.add(makeButton(this, x + 24, y + 148, w - 48, 40, inWords('Keep playing ({back})'), () => this.cancel()));
     this.endWarning = [g, layer];
   }
 
@@ -2072,7 +2074,7 @@ export class BattleScene extends Phaser.Scene {
       this.refreshPanel();
       // Auto end turn hint
       if (!this.lesson && !this.state.units.some((u) => u.side === this.state.active && !u.acted)) {
-        this.state.log.push('All units have acted. Press End Turn (E).');
+        this.state.log.push('All units have acted. Press End Turn ({endTurn}).');
         this.refreshPanel();
       }
     });
@@ -2654,6 +2656,7 @@ export class BattleScene extends Phaser.Scene {
   /** On a touch screen, in place of Esc: there when there is something to go back from. */
   private backBtn: Button | null = null;
   private keysHint: Phaser.GameObjects.Text | null = null;
+  private keysWords = '';
 
   private get canGoBack(): boolean {
     return ['selected', 'menu', 'targeting'].includes(this.mode) || (this.mode === 'idle' && !!(this.enemyPreview || this.pinned));
@@ -2671,7 +2674,7 @@ export class BattleScene extends Phaser.Scene {
     const buttons = this.player ? 1 : 2; // beside Options
     const right = this.film ? this.film.middle * 2 - 14 : GAME_W - 134 - buttons * (BTN_W + 8) - 12;
     const hint = this.add
-      .text(right, this.film ? 11 : 14, this.film ? (this.film.options.address ? 'uncivil.zaptillion.net' : '') : this.player ? 'Space: pause or play' : 'Click unit: select  ·  Click enemy: its range  ·  Esc: back  ·  E: end turn  ·  U: undo', {
+      .text(right, this.film ? 11 : 14, this.film ? (this.film.options.address ? 'uncivil.zaptillion.net' : '') : withKeys(this.keysWords = this.player ? '{pause}: pause or play' : 'Click unit: select  ·  Click enemy: its range  ·  {back}: back  ·  {endTurn}: end turn  ·  {undo}: undo'), {
         ...lettering(this.film ? 20 : 13),
         color: '#cdbf98',
       })
@@ -2683,7 +2686,7 @@ export class BattleScene extends Phaser.Scene {
     // shrink the hint to stay clear of a long battle name, or leave it out
     const room = right - (nameEnd + 20);
     if (room < hint.width) {
-      if (room < hint.width * 0.7) hint.setText('Esc: back  ·  E: end turn  ·  U: undo');
+      if (room < hint.width * 0.7) hint.setText(withKeys(this.keysWords = '{back}: back  ·  {endTurn}: end turn  ·  {undo}: undo'));
       hint.setScale(Math.min(1, room / hint.width));
     }
     this.keysHint = hint;
@@ -2726,7 +2729,10 @@ export class BattleScene extends Phaser.Scene {
       annihilation: () => !!this.state.scenario.annihilation,
       why: 'Locked: a battle keeps the rules\nit started with.',
       // the options can change the voices in the middle of a battle (update redraws the units for a new style)
-      refresh: () => this.voiceLabel?.setText(inWords(this.voiceLabelText())),
+      refresh: () => {
+        this.voiceLabel?.setText(inWords(this.voiceLabelText()));
+        if (!this.film) this.keysHint?.setText(withKeys(this.keysWords));
+      },
       end: () => this.askToEnd(),
       labels: () => labelKinds(this.ownSide, this.state),
     }, { button: !this.film });
@@ -3553,7 +3559,7 @@ export class BattleScene extends Phaser.Scene {
     this.dialogLayer.add(body);
     const aside = line.aside ? this.add.text(body.x, body.y + body.height + 1, line.aside, { ...lettering(14), color: '#6b5d42' }) : null;
     if (aside) this.dialogLayer.add(aside);
-    if (!this.film) this.dialogLayer.add(this.add.text(x + w - 44, y + h - 20, this.player ? inWords('click to go on') : inWords('click or Space'), { ...lettering(14), color: '#6b5d42' }).setOrigin(1, 1));
+    if (!this.film) this.dialogLayer.add(this.add.text(x + w - 44, y + h - 20, this.player ? inWords('click to go on') : inWords('click or {next}'), { ...lettering(14), color: '#6b5d42' }).setOrigin(1, 1));
     const arrow = this.add.graphics().fillStyle(0x2b2419, 1);
     for (let i = 0; i < 4; i++) arrow.fillRect(x + w - 38 + i * 2, y + h - 34 + i * 3, 16 - i * 4, 3);
     this.dialogLayer.add(arrow);
@@ -3649,7 +3655,7 @@ export class BattleScene extends Phaser.Scene {
 
   private voiceLabelText() {
     if (!canSpeak()) return '';
-    return `Voices: ${getDialogVoice() === 'speech' ? 'speech' : 'mumbling'} (V to change)`;
+    return `Voices: ${getDialogVoice() === 'speech' ? 'speech' : 'mumbling'} ({voices} to change)`;
   }
 
   /** Auto dialog: run the current line's timer, pausing while the options are open and letting a spoken line finish. */

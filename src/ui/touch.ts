@@ -3,6 +3,7 @@
 // takes a second tap; and things act when the finger lifts, so that sliding it only looks or scrolls.
 
 import * as Phaser from 'phaser';
+import { withKeys } from './controls';
 
 /** How far, in the game's pixels, a finger may wander and still be a tap. */
 export const TAP_SLOP = 18;
@@ -30,13 +31,13 @@ const WORDS: [RegExp, string][] = [
   [/\bScroll or use\b/g, 'Pinch or use'],
   [/\b(?:Hover over|Point at|Click)\b/g, 'Tap'],
   [/\b(?:hover over|point at|click)\b/g, 'tap'],
-  [/ or Space\b/g, ''],
-  [/\(V to change\)/g, '(tap to change)'],
-  [/ \((?:Esc|E)\)/g, ''],
+  [/ or \{next\}/g, ''],
+  [/\(\{voices\} to change\)/g, '(tap to change)'],
+  [/ \(\{(?:back|endTurn)\}\)/g, ''],
 ];
 
-/** Instructions written for a mouse and keyboard, put in terms of tapping while a touch screen is in use. */
-export const inWords = (text: string): string => (finger ? WORDS.reduce((t, [from, to]) => t.replace(from, to), text) : text);
+/** Instructions written for a mouse and keyboard, with the keys that the player has set, and put in terms of tapping while a touch screen is in use. */
+export const inWords = (text: string): string => withKeys(finger ? WORDS.reduce((t, [from, to]) => t.replace(from, to), text) : text);
 
 /** Whether a finger that has just lifted made a tap, and not a slide. */
 export const isTap = (p: Phaser.Input.Pointer): boolean => !p.wasCanceled && Phaser.Math.Distance.Between(p.downX, p.downY, p.upX, p.upY) <= TAP_SLOP;

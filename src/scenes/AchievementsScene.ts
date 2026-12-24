@@ -13,6 +13,7 @@ import { lettering, GAME_H, GAME_W, INK, INK_NUM, SIDE_COLORS } from '../ui/them
 import { onTap } from '../ui/touch';
 import { makeButton, makeScrollbar, panel, plaque } from '../ui/widgets';
 import { startBattle } from './resume';
+import { onAction, type Heard } from '../ui/controls';
 
 /** The campaigns, and beside them the medals of the one picked. */
 const LIST = { x: 30, y: 80, w: 324, h: 560 };
@@ -74,16 +75,17 @@ export class AchievementsScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
 
     const step = (by: number) => this.detail && this.detail.name !== 'box' && this.showDetail((Number(this.detail.name) + by + this.cells.length) % this.cells.length);
-    this.input.keyboard?.on('keydown-LEFT', () => step(-1));
-    this.input.keyboard?.on('keydown-RIGHT', () => step(1));
-    const turn = (by: number) => (ev: KeyboardEvent) => {
+    onAction(this, 'left', () => step(-1));
+    onAction(this, 'right', () => step(1));
+    const turn = (by: number) => (ev: Heard) => {
       ev.preventDefault(); // or the page scrolls as well
       const plans = listFor(this.side);
       const next = plans[plans.findIndex((p) => p.id === this.picked) + by];
       if (!this.phone && !this.detail && next) this.go({ plan: next.id });
     };
-    this.input.keyboard?.on('keydown-UP', turn(-1)).on('keydown-DOWN', turn(1));
-    this.input.keyboard?.on('keydown-ESC', () => (this.detail ? this.closeDetail() : this.scene.start('title')));
+    onAction(this, 'up', turn(-1));
+    onAction(this, 'down', turn(1));
+    onAction(this, 'back', () => (this.detail ? this.closeDetail() : this.scene.start('title')));
     if (phone) {
       phoneBar(this, phone, 'Achievements', { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [
         { label: 'Medal box', w: 260, picture: 'medal', look: 'gold', go: () => this.showBox() },
