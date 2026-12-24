@@ -5,6 +5,7 @@ import * as Phaser from 'phaser';
 import { pendingReinforcements, reinforcementEdge } from '../engine/rules';
 import type { Character, DialogLine, GameState, MapLabel, Point, Scenario, Unit } from '../engine/types';
 import { tileX, tileY } from './draw';
+import { headPlace } from './bubble';
 import { makePortrait } from './portraits';
 import { lettering, GAME_H, MAP_X, MAP_Y, PANEL_X, SIDE_COLORS, TILE } from './theme';
 
@@ -14,11 +15,13 @@ export interface Place extends Point {
   tiles?: Point[];
 }
 
-/** Where a commander is: with units on the map, or at a spot that may lie beyond its edge. */
+/** Where a commander is: with units on the map, or at a spot, nearly always beyond its edge. */
 export interface Whereabouts {
   units: Unit[];
   spot: Point | null;
 }
+
+const onMap = ({ width, height }: Scenario, p: Point) => p.x >= 0 && p.y >= 0 && p.x < width && p.y < height;
 
 const bare = (label: string) => label.replace(/^to /, '');
 
@@ -75,16 +78,19 @@ export function listenerOf(line: DialogLine, before: DialogLine | null, after: D
   return other ? who(other.speaker) : null;
 }
 
-/** `from` overrides where the commander is; `lastSeen` remembers units that are gone. */
+/**
+ * `from` overrides where the commander is, for a line about being there; `lastSeen` remembers units that have been on the
+ * map. Someone on the map without a unit has no spot: a portrait pointing at bare ground looks like a mistake.
+ */
 export function whereabouts(state: GameState, ch: Character, lastSeen: Map<string, Point>, from?: Point): Whereabouts {
   if (from) return { units: [], spot: from };
   const units = state.units.filter((u) => ch.units?.includes(u.id));
   if (units.length) return { units, spot: null };
   if (typeof ch.at === 'string') {
     const u = state.units.find((k) => k.id === ch.at);
-    return { units: [], spot: u ?? lastSeen.get(ch.at) ?? null };
+    return { units: u ? [u] : [], spot: null };
   }
-  if (ch.at) return { units: [], spot: ch.at };
+  if (ch.at) return { units: [], spot: onMap(state.scenario, ch.at) ? null : ch.at };
   // still on the road: beyond the edge that the next of their units will come from
   if (ch.side !== 'neutral' && pendingReinforcements(state, ch.side)) {
     const { width, height, reinforcements } = state.scenario;
@@ -95,8 +101,7 @@ export function whereabouts(state: GameState, ch: Character, lastSeen: Map<strin
       return { units: [], spot: { x: edge === 'west' ? -3 : edge === 'east' ? width + 2 : u.x, y: edge === 'north' ? -3 : edge === 'south' ? height + 2 : u.y } };
     }
   }
-  const gone = ch.units?.map((id) => lastSeen.get(id)).find((p) => p);
-  return { units: [], spot: gone ?? null };
+  return { units: [], spot: null };
 }
 
 /** The surname, or the full name if somebody else in the battle shares it. */
@@ -119,35 +124,28 @@ export interface Marker {
 /**
  * Small portraits with an arrow toward where each commander is. `keepOut` is the
  * dialog box. A portrait stands just above a spot on the map, or at the edge
- * nearest to one beyond it.
+ * nearest to one beyond it, and is left out if the box covers that.
+ * `heads` is where the speaker's is.
  */
-export function drawMarkers(scene: Phaser.Scene, state: GameState, markers: Marker[], keepOut: { y: number; h: number }): Phaser.GameObjects.Container {
+export function drawMarkers(scene: Phaser.Scene, state: GameState, markers: Marker[], keepOut: { y: number; h: number }): { layer: Phaser.GameObjects.Container; heads: Point[] } {
   const layer = scene.add.container(0, 0);
-  const left = MAP_X;
-  const right = MAP_X + state.scenario.width * TILE;
-  let top = MAP_Y;
-  let bottom = MAP_Y + state.scenario.height * TILE;
-  if (keepOut.y - top < bottom - keepOut.y - keepOut.h) top = keepOut.y + keepOut.h;
-  else bottom = keepOut.y;
+  const heads: Point[] = [];
+  const map = { left: MAP_X, right: MAP_X + state.scenario.width * TILE, top: MAP_Y, bottom: MAP_Y + state.scenario.height * TILE };
+  const { left, right } = map;
+  const speech = { ...map, top: keepOut.y, bottom: keepOut.y + keepOut.h };
+  const busy = state.units.map((u) => ({ x: tileX(u.x) + TILE / 2, y: tileY(u.y) + TILE / 2 }));
   const drawn: Point[] = [];
   for (const { ch, spot, speaking } of markers) {
     const tx = tileX(spot.x) + TILE / 2;
     const ty = tileY(spot.y) + TILE / 2;
-    const inside = tx > left && tx < right && ty > MAP_Y && ty < MAP_Y + state.scenario.height * TILE;
-    const clampX = (x: number) => Phaser.Math.Clamp(x, left + PW / 2 + GAP, right - PW / 2 - GAP);
-    let x = clampX(tx);
-    let y = Phaser.Math.Clamp(inside ? ty - PH / 2 - GAP - 6 : ty, top + PH / 2 + GAP, bottom - PH / 2 - GAP);
-    if (!inside) {
-      // slide along the edge to a stretch without units, if there is one nearby
-      const clear = (px: number, py: number) => !state.units.some((u) => Math.abs(tileX(u.x) + TILE / 2 - px) < PW / 2 + TILE / 2 + 6 && Math.abs(tileY(u.y) + TILE / 2 - py) < PH / 2 + TILE / 2 + 6);
-      const alongY = tx < left || tx > right;
-      const free = [0, 1, -1, 2, -2, 3, -3, 4, -4]
-        .map((i) => ({ x: alongY ? x : clampX(x + i * TILE), y: alongY ? Phaser.Math.Clamp(y + i * TILE, top + PH / 2 + GAP, bottom - PH / 2 - GAP) : y }))
-        .find((c) => clear(c.x, c.y));
-      if (free) ({ x, y } = free);
-    }
-    for (const p of drawn) if (Math.abs(p.x - x) < PW + 2 * GAP && Math.abs(p.y - y) < PH + 2 * GAP) x = clampX(p.x + (p.x > (left + right) / 2 ? -1 : 1) * (PW + 2 * GAP));
+    const inside = tx > left && tx < right && ty > map.top && ty < map.bottom;
+    const place = headPlace({ x: tx, y: ty }, map, speech, { w: PW + 2 * GAP, h: PH + 2 * GAP }, TILE, busy);
+    if (!place) continue;
+    let { x } = place;
+    const { y } = place;
+    for (const p of drawn) if (Math.abs(p.x - x) < PW + 2 * GAP && Math.abs(p.y - y) < PH + 2 * GAP) x = Phaser.Math.Clamp(p.x + (p.x > (left + right) / 2 ? -1 : 1) * (PW + 2 * GAP), left + PW / 2 + GAP, right - PW / 2 - GAP);
     drawn.push({ x, y });
+    if (speaking) heads.push({ x, y });
 
     const trim = speaking ? 0xffd84a : 0xffffff;
     const g = scene.add.graphics();
@@ -175,7 +173,7 @@ export function drawMarkers(scene: Phaser.Scene, state: GameState, markers: Mark
     name.setX(Phaser.Math.Clamp(x, left + name.width / 2 + 2, right - name.width / 2 - 2));
     layer.add(name);
   }
-  return layer;
+  return { layer, heads };
 }
 
 /** Outline units: gold for the speaker, white and thinner for whoever is listening. */

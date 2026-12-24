@@ -779,6 +779,7 @@ On the menus the two armies across the field fire now and then: a cannon or two,
 - `progress.test.ts`: campaigns, medals, profiles and save files.
 - `scenarios.test.ts`: every battle starts each unit on ground it can stand on, on a tile of its own, under every mix of rules.
 - `battles-1` to `battles-6`: the computer fights every battle against itself, with the usual rules, with every rule, and as annihilation. Each order is checked, and then the replay of the battle, and the battle taken up from a save made in the middle, must end the same way (`playOut.ts`).
+- `bubble.test.ts`: where a speaker's portrait stands on the map, and where the tail of the speech box points.
 - `report.test.ts`: the table of test results on GitHub.
 - `old.test.ts`: a save and a replay from an older version still work. When a format changes, add a new file to `tests/old`, and leave the old ones as they are.
 
