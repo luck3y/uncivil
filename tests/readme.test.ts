@@ -11,7 +11,7 @@ const links = (s: string) => [...s.matchAll(/\[([^\]]+)\]\(#([^)]+)\)/g)];
 it('lists every campaign with its battles', () => {
   const [union, confederate] = part('The battles').split('The Confederate campaigns');
   expect(union.split('\n- **').slice(1).map((s) => ({ name: s.split('**')[0], battles: links(s).map((m) => m[1]) }))).toEqual(plans('union'));
-  expect(confederate.split('\n- **').slice(1).map((s) => ({ name: s.split(':**')[0], battles: links(s).map((m) => m[1]) }))).toEqual(plans('confederate'));
+  expect(confederate.split('\n- **').slice(1).map((s) => ({ name: s.split('**')[0], battles: links(s).map((m) => m[1]) }))).toEqual(plans('confederate'));
 });
 
 it('says how each battle is won, in the same order, and the links lead there', () => {

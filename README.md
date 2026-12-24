@@ -104,17 +104,77 @@ The Union's campaigns, in the order of the story, have every battle once. Each l
 
 The Confederate campaigns fight the same battles from the other side:
 
-- **Army of Northern Virginia I:** [First Bull Run](#first-bull-run), [Seven Pines](#seven-pines), [Gaines's Mill](#gainess-mill), [Malvern Hill](#malvern-hill), [Second Bull Run](#second-bull-run), [Chantilly](#chantilly)
-- **Army of Tennessee I:** [Fort Donelson](#fort-donelson), [Shiloh](#shiloh), [Perryville](#perryville), [Stones River](#stones-river)
-- **Defenders of the Mississippi I:** [Fort Henry](#fort-henry), [Island No. 10](#island-no-10), [New Orleans](#new-orleans), [Plum Point Bend](#plum-point-bend), [Memphis](#memphis)
-- **Army of Northern Virginia II:** [Antietam](#antietam), [Fredericksburg](#fredericksburg), [Chancellorsville](#chancellorsville), [Brandy Station](#brandy-station), [Gettysburg](#gettysburg)
-- **Defenders of the Mississippi II:** [Iuka](#iuka), [Corinth](#corinth), [Champion Hill](#champion-hill), [Vicksburg](#vicksburg), [Port Hudson](#port-hudson)
-- **Army of Tennessee II:** [Chickamauga](#chickamauga), [Chattanooga](#chattanooga), [Fort Sanders](#fort-sanders), [Resaca](#resaca), [Kennesaw Mountain](#kennesaw-mountain), [Atlanta](#atlanta)
-- **Army of Tennessee III:** [Jonesborough](#jonesborough), [Franklin](#franklin), [Nashville](#nashville), [Bentonville](#bentonville)
-- **Army of Northern Virginia III:** [The Wilderness](#the-wilderness), [Spotsylvania](#spotsylvania), [Cold Harbor](#cold-harbor), [Petersburg](#petersburg), [The Crater](#the-crater), [Five Forks](#five-forks), [Sailor's Creek](#sailors-creek), [Appomattox Court House](#appomattox-court-house)
-- **Army of the Valley:** [First Winchester](#first-winchester), [New Market](#new-market), [Monocacy](#monocacy), [Third Winchester](#third-winchester), [Cedar Creek](#cedar-creek)
-- **Defenders of the coast:** [Fort Sumter](#fort-sumter), [Hampton Roads](#hampton-roads), [Galveston](#galveston), [Fort Wagner](#fort-wagner), [Olustee](#olustee), [Mobile Bay](#mobile-bay), [Second Fort Fisher](#second-fort-fisher)
-- **The Far West:** [Wilson's Creek](#wilsons-creek), [Pea Ridge](#pea-ridge), [Glorieta Pass](#glorieta-pass), [Prairie Grove](#prairie-grove), [Westport](#westport)
+- **Army of Northern Virginia I**
+  1. [First Bull Run](#first-bull-run), July 1861
+  2. [Seven Pines](#seven-pines), May 1862
+  3. [Gaines's Mill](#gainess-mill), June 1862
+  4. [Malvern Hill](#malvern-hill), July 1862
+  5. [Second Bull Run](#second-bull-run), August 1862
+  6. [Chantilly](#chantilly), September 1862
+- **Army of Tennessee I**
+  1. [Fort Donelson](#fort-donelson), February 1862
+  2. [Shiloh](#shiloh), April 1862
+  3. [Perryville](#perryville), October 1862
+  4. [Stones River](#stones-river), December 1862
+- **Defenders of the Mississippi I**
+  1. [Fort Henry](#fort-henry), February 1862
+  2. [Island No. 10](#island-no-10), April 1862
+  3. [New Orleans](#new-orleans), April 1862
+  4. [Plum Point Bend](#plum-point-bend), May 1862
+  5. [Memphis](#memphis), June 1862
+- **Army of Northern Virginia II**
+  1. [Antietam](#antietam), September 1862
+  2. [Fredericksburg](#fredericksburg), December 1862
+  3. [Chancellorsville](#chancellorsville), May 1863
+  4. [Brandy Station](#brandy-station), June 1863
+  5. [Gettysburg](#gettysburg), July 1863
+- **Defenders of the Mississippi II**
+  1. [Iuka](#iuka), September 1862
+  2. [Corinth](#corinth), October 1862
+  3. [Champion Hill](#champion-hill), May 1863
+  4. [Vicksburg](#vicksburg), May 1863
+  5. [Port Hudson](#port-hudson), May 1863
+- **Army of Tennessee II**
+  1. [Chickamauga](#chickamauga), September 1863
+  2. [Chattanooga](#chattanooga), November 1863
+  3. [Fort Sanders](#fort-sanders), November 1863
+  4. [Resaca](#resaca), May 1864
+  5. [Kennesaw Mountain](#kennesaw-mountain), June 1864
+  6. [Atlanta](#atlanta), July 1864
+- **Army of Tennessee III**
+  1. [Jonesborough](#jonesborough), September 1864
+  2. [Franklin](#franklin), November 1864
+  3. [Nashville](#nashville), December 1864
+  4. [Bentonville](#bentonville), March 1865
+- **Army of Northern Virginia III**
+  1. [The Wilderness](#the-wilderness), May 1864
+  2. [Spotsylvania](#spotsylvania), May 1864
+  3. [Cold Harbor](#cold-harbor), June 1864
+  4. [Petersburg](#petersburg), June 1864
+  5. [The Crater](#the-crater), July 1864
+  6. [Five Forks](#five-forks), April 1865
+  7. [Sailor's Creek](#sailors-creek), April 1865
+  8. [Appomattox Court House](#appomattox-court-house), April 1865
+- **Army of the Valley**
+  1. [First Winchester](#first-winchester), May 1862
+  2. [New Market](#new-market), May 1864
+  3. [Monocacy](#monocacy), July 1864
+  4. [Third Winchester](#third-winchester), September 1864
+  5. [Cedar Creek](#cedar-creek), October 1864
+- **Defenders of the coast**
+  1. [Fort Sumter](#fort-sumter), April 1861
+  2. [Hampton Roads](#hampton-roads), March 1862
+  3. [Galveston](#galveston), January 1863
+  4. [Fort Wagner](#fort-wagner), July 1863
+  5. [Olustee](#olustee), February 1864
+  6. [Mobile Bay](#mobile-bay), August 1864
+  7. [Second Fort Fisher](#second-fort-fisher), January 1865
+- **The Far West**
+  1. [Wilson's Creek](#wilsons-creek), August 1861
+  2. [Pea Ridge](#pea-ridge), March 1862
+  3. [Glorieta Pass](#glorieta-pass), March 1862
+  4. [Prairie Grove](#prairie-grove), December 1862
+  5. [Westport](#westport), October 1864
 
 **The whole war** is all of them in one campaign, by date, from either side.
 
