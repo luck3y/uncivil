@@ -3,6 +3,7 @@
 import { describe, expect, test } from 'vitest';
 import { parseAbc } from '../src/audio/abc';
 import { harmonize } from '../src/audio/arrange';
+import { mouthAt, SONG } from '../src/audio/brevet';
 import { ALL_TUNES, listOf, perform, tuneOf } from '../src/audio/music';
 import type { Players } from '../src/audio/players';
 import { CAMPAIGN_TUNE, IDLE_TUNE, MARCHES } from '../src/audio/tunes';
@@ -81,4 +82,14 @@ describe('where they are heard', () => {
     expect(listOf('idle', null)).toEqual([IDLE_TUNE]);
     for (const list of ['title', 'campaign', 'battle'] as const) expect(listOf(list, 'union')).not.toContain(IDLE_TUNE);
   });
+});
+
+test("Chamberlain's mouth opens on every syllable, and shuts before the next and between the lines", () => {
+  for (const { notes } of SONG)
+    for (const n of notes) {
+      expect(mouthAt(n.t + 0.1), n.syllable).toBeGreaterThan(0.4);
+      expect(mouthAt(n.t + n.d * 0.9), n.syllable).toBe(0);
+    }
+  expect(mouthAt(0)).toBe(0);
+  expect(mouthAt(SONG.at(-1)!.notes.at(-1)!.t + 5)).toBe(0);
 });

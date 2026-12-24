@@ -1,11 +1,12 @@
 // Joshua Chamberlain sings "The Brevet Major General" from his page in the Gallery: the words, with a cannonball
-// bouncing from syllable to syllable. The song itself is in audio/brevet.ts.
+// bouncing from syllable to syllable, and his chin flapping along. The song itself is in audio/brevet.ts.
 
 import * as Phaser from 'phaser';
-import { BREVET_SECONDS, BREVET_TUNE, SONG, songTime, type SungLine } from '../audio/brevet';
+import { BREVET_SECONDS, BREVET_TUNE, mouthAt, SONG, songTime, type SungLine } from '../audio/brevet';
 import { music } from '../audio/music';
 import type { Character } from '../engine/types';
-import { makePortrait } from './portraits';
+import { cutOutMouth } from './cutoutMouth';
+import { CROP, makePortrait } from './portraits';
 import { GAME_W, INK, lettering } from './theme';
 import { makeButton, panel, plaque } from './widgets';
 
@@ -21,7 +22,9 @@ const FAINT = '#6b5d42';
 export function brevetSong(scene: Phaser.Scene, who: Character, onClose: () => void): Phaser.GameObjects.Container {
   const layer = scene.add.container(0, 0).setDepth(60);
   const shade = scene.add.rectangle(-400, 0, GAME_W + 800, 720, 0x000000, 0.4).setOrigin(0).setInteractive();
-  layer.add([shade, panel(scene, X, Y, W, H), makePortrait(scene, who, X + 116, Y + 150, 176)]);
+  const portrait = makePortrait(scene, who, X + 116, Y + 150, 176);
+  const mouth = cutOutMouth(scene, portrait, who.face ?? who.id, CROP);
+  layer.add([shade, panel(scene, X, Y, W, H), portrait]);
   layer.add(plaque(scene, X + 30, Y, 'The Brevet Major General', 'blue'));
   const small = (y: number, s: string) => scene.add.text(X + 28, y, s, { ...lettering(14), color: FAINT, lineSpacing: 2 }).setWordWrapWidth(182);
   layer.add([
@@ -74,8 +77,12 @@ export function brevetSong(scene: Phaser.Scene, who: Character, onClose: () => v
   const step = () => {
     const now = music.current;
     if (again) return;
-    if (!now || now.id !== BREVET_TUNE.id) return void ball.setVisible(false);
+    if (!now || now.id !== BREVET_TUNE.id) {
+      mouth?.(0);
+      return void ball.setVisible(false);
+    }
     const t = (now.done * BREVET_SECONDS) / songTime(1);
+    mouth?.(mouthAt(t));
     const turn = SONG[TURN].notes[0].t - 3;
     if (t >= turn !== (page === 1)) show(t >= turn ? 1 : 0);
     let on = false;
@@ -95,6 +102,7 @@ export function brevetSong(scene: Phaser.Scene, who: Character, onClose: () => v
     ball.setVisible(on);
     if (now.done * BREVET_SECONDS >= BREVET_SECONDS - 0.5) {
       ball.setVisible(false);
+      mouth?.(0);
       music.play('title');
       again = makeButton(scene, X + W - 330, Y + H - 66, 150, 48, 'Encore!', sing, { look: 'gold' });
       layer.add(again);

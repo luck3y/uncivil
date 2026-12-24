@@ -742,7 +742,7 @@ export const isDrawn = (ch: Character): boolean => ch.face !== CRAB_FACE && !SHE
 
 /** Size of one portrait in a sheet, and the part of it that fills a card at twice its size. */
 const CELL = 64;
-const CROP = { x: 9, y: 1, w: 49, h: 63 };
+export const CROP = { x: 9, y: 1, w: 49, h: 63 };
 
 // The narrator speaks through the newspapers: small front pages, four to a row.
 const PAPERS_KEY = 'newspapers';
