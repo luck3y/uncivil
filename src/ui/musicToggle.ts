@@ -42,6 +42,8 @@ import {
 } from './settings';
 import { canSpeak } from '../audio/speech';
 import { addColorChoice } from './colorChoice';
+import { openLabelBox, type LabelKinds } from './labelBox';
+import { labelKinds } from './labelKinds';
 import { UNIT_STATS } from '../engine/data';
 import { ADVANCED_RULES, CAMPAIGN_RULES, LOOSE_RULES, type AdvancedRule } from '../engine/rules';
 import type { Side, Unit, UnitType } from '../engine/types';
@@ -175,6 +177,7 @@ const HELP: Record<string, string> = {
   'Skip historical notes': 'In historical mode, keeps the gold lines but leaves out the notes that explain them.',
   'Phone layout': 'Shows the menus and battles in the way made for phones: large buttons, a map that fills the screen, to drag and pinch, and details that slide up from the bottom. Off shows everything as on a computer.',
   'Color filter': 'For colorblind players: changes the colors of the whole game so that they are easier to tell apart, the two sides above all. Try them out with the list open. If a filter is too much, lower its strength. Videos of replays are made without it.',
+  'Label colors': 'Your own colors for the labels that tell units apart: the letter of the side, and the flags of the corps, for your units and for the enemy.',
   Computer: 'How well the computer plays against you.',
   'Despawn crab': 'Sends one giant crab back into the ground each time it is pressed, the newest first, or calls off one that is on its way. A crab on the field goes on the crabs\' own turn, at the end of the side\'s turn, instead of acting. Once the last is gone the battle goes on where it stopped, though it still does not count.',
   'End battle': 'Gives this battle up, without a result, and goes back to where you chose it: the campaign, or the list of battles.',
@@ -305,6 +308,8 @@ export interface BattleHooks extends FixedRules {
   refresh: () => void;
   /** Ends the battle, once the player has said so again. */
   end: () => void;
+  /** The labels on its units, for the player to choose colors for. */
+  labels: () => LabelKinds;
 }
 
 /** Words to pick one of, in a row from x, each `segW` wide and centred on cy. Returns a redraw function. */
@@ -400,7 +405,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   const voices = canSpeak(); // without text-to-speech everyone mumbles, so there is nothing to choose
   const crabs = canDespawn(); // Despawn crab shows only while there is one
   const phone = hasTouch || phoneLayout(); // no use to a computer with a mouse
-  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', 'colors', ...(phone ? ['phone'] : []), 'computer', 'rules', '-', 'balance', 'crabby', ...(crabs ? ['despawn'] : [])];
+  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', 'colors', 'windows', ...(phone ? ['phone'] : []), 'computer', 'rules', '-', 'balance', 'crabby', ...(crabs ? ['despawn'] : [])];
   const at: Record<string, number> = {};
   const lines: number[] = [];
   // rows close enough together that the whole panel, link and all, fits on the screen
@@ -608,6 +613,10 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   layer.add(label(at.colors, 'Color filter'));
   addColorChoice(scene, layer, x + sliderX, at.colors - 13, w - sliderX - 28, 26);
 
+  // these open a window of their own
+  help.info(x + infoX, at.windows, HELP['Label colors'], 'left', infoX + 10);
+  layer.add(makeButton(scene, x + 28, at.windows - 13, infoX - 28 - 16, 26, 'Label colors', () => openLabelBox(battle?.labels() ?? labelKinds(), () => battle?.refresh()), { fontSize: 13 }));
+
   pickRow(at.computer, 'Difficulty', DIFFICULTIES.map((d) => [d, difficultyName(d)] as [Difficulty, string]), getDifficulty, setDifficulty);
 
   // the advanced rules: a list of them beside the panel, each with its own tick box
@@ -810,7 +819,9 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
         battle?.refresh();
       });
       label(row(2), 'Color filter');
-      flip(row(3), 'Phone layout', phoneLayout, (on) => {
+      label(row(3), 'Label colors');
+      page.add(makeButton(scene, control, row(3) - 28, right - control, 56, 'Choose', () => openLabelBox(battle?.labels() ?? labelKinds(), () => battle?.refresh()), { fontSize: 19 }));
+      flip(row(4), 'Phone layout', phoneLayout, (on) => {
         // these options go with the layout they are made for, once this tap is done with them
         window.setTimeout(() => {
           close();
@@ -861,7 +872,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
   const rowsOn: Record<PhonePage, () => number> = {
     Sound: () => (canSpeak() ? 4 : 3),
     Dialog: () => 6,
-    Game: () => 4,
+    Game: () => 5,
     Rules: () => (ruleCount() * ruleStep()) / ROW + (fixed ? 0.9 : 0.4),
     Extras: () => (battle ? 5 : 4),
   };

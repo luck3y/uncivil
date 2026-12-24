@@ -3,6 +3,7 @@
 import * as Phaser from 'phaser';
 import type { Side } from '../engine/types';
 import { drawObjectiveBox, drawObjectiveFlag, tileX, tileY } from './draw';
+import { inkOn, labelColor } from './labelColors';
 import { MAP_Y, SIDE_COLORS, TILE } from './theme';
 
 const SHEET = 'flags';
@@ -72,13 +73,14 @@ function makeBadges(scene: Phaser.Scene): (flags: ShownFlag[]) => void {
     flags.forEach((f, i) => {
       const x = poleX(f);
       const y = Math.max(MAP_Y + 1, tileY(f.y) - 12);
-      for (const [r, color] of [[8, 0xffffff], [6.5, SIDE_COLORS[f.owner].dark]]) {
+      const own = labelColor(f.owner, 'side', SIDE_COLORS[f.owner].dark);
+      for (const [r, color] of [[8, 0xffffff], [6.5, own]]) {
         g.fillStyle(color, 1);
         if (f.owner === 'union') g.fillRect(x - r, y - r, r * 2, r * 2);
         else g.fillCircle(x, y, r + 0.5);
       }
       letters[i] ??= scene.add.text(0, 0, '', { fontFamily: 'Arial, sans-serif', fontSize: '11px', color: '#ffffff', fontStyle: 'bold' }).setOrigin(0.5);
-      letters[i].setText(f.owner === 'union' ? 'U' : 'C').setPosition(x, y);
+      letters[i].setText(f.owner === 'union' ? 'U' : 'C').setColor(inkOn(own)).setPosition(x, y);
     });
   };
 }

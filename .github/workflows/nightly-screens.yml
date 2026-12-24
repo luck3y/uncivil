@@ -1,0 +1,15 @@
+# The tests of the screens, every night and never on a push. What they do is in screens.yml.
+name: Nightly screen tests
+
+on:
+  schedule:
+    - cron: '37 7 * * *' # after the other nightly tests (tests.yml)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screens:
+    name: Screens
+    uses: ./.github/workflows/screens.yml

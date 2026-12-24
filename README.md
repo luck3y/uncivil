@@ -2,7 +2,8 @@
 
 [![Test and deploy](https://github.com/luck3y/uncivil/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/luck3y/uncivil/actions/workflows/deploy.yml)
 [![Nightly tests](https://github.com/luck3y/uncivil/actions/workflows/tests.yml/badge.svg?event=schedule)](https://github.com/luck3y/uncivil/actions/workflows/tests.yml)
-[![Nightly screen tests](https://github.com/luck3y/uncivil/actions/workflows/screens.yml/badge.svg)](https://github.com/luck3y/uncivil/actions/workflows/screens.yml)
+[![Screen tests](https://github.com/luck3y/uncivil/actions/workflows/screens.yml/badge.svg)](https://github.com/luck3y/uncivil/actions/workflows/screens.yml)
+[![Nightly screen tests](https://github.com/luck3y/uncivil/actions/workflows/nightly-screens.yml/badge.svg)](https://github.com/luck3y/uncivil/actions/workflows/nightly-screens.yml)
 [![GitHub Pages](https://img.shields.io/github/deployments/luck3y/uncivil/github-pages?label=GitHub%20Pages)](https://github.com/luck3y/uncivil/deployments)
 [![Game online](https://img.shields.io/website?url=https%3A%2F%2Funcivil.zaptillion.net&label=game&up_message=online&down_message=offline)](https://uncivil.zaptillion.net)
 [![Live version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Funcivil.zaptillion.net%2Fversion.json&query=%24.commit&label=live%20version)](https://uncivil.zaptillion.net)
@@ -781,9 +782,10 @@ On the menus the two armies across the field fire now and then: a cannon or two,
 - `scenarios.test.ts`: every battle starts each unit on ground it can stand on, on a tile of its own, under every mix of rules.
 - `battles-1` to `battles-6`: the computer fights every battle against itself, with the usual rules, with every rule, and as annihilation. Each order is checked, and then the replay of the battle, and the battle taken up from a save made in the middle, must end the same way (`playOut.ts`).
 - `colors.test.ts`: whether each color filter for colorblind players sets the game's colors further apart for those it is for.
+- `labels.test.ts`: the player's own colors for the labels on units.
 - `bubble.test.ts`: where a speaker's portrait stands on the map.
 - `report.test.ts`: the table of test results on GitHub.
-- `e2e/`: the screens, in a browser that nobody sees ([Playwright](https://playwright.dev)). `npm run build`, then `npm run test:screens`; the first time, `npx playwright install --only-shell chromium` as well. They open every screen at desktop and phone size, and play the built game with the mouse: an order and its undo, a save taken up again, a battle to its end and its replay. They are slow, so GitHub runs them only at night, and when they change (`.github/workflows/screens.yml`).
+- `e2e/`: the screens, in a browser that nobody sees ([Playwright](https://playwright.dev)). `npm run build`, then `npm run test:screens`; the first time, `npx playwright install --only-shell chromium` as well. They open every screen at desktop and phone size, and play the built game with the mouse: an order and its undo, a save taken up again, a battle to its end and its replay. They are slow, so GitHub runs them only at night, and when they change (`nightly-screens.yml` and `screens.yml` in `.github/workflows`).
 - `old.test.ts`: a save and a replay from an older version still work. When a format changes, add a new file to `tests/old`, and leave the old ones as they are.
 
 ## Project layout

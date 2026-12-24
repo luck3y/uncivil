@@ -2,34 +2,9 @@
 // Like the list of changes it is a web page box over the game.
 
 import type { Replay } from '../replay';
+import { add, openBox } from './pageBox';
 import type { FilmNews, FilmOptions } from './film';
 import { DIALOG_SECONDS, getDialogSeconds, getVolume } from './settings';
-
-const CSS = `
-#film { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
-  background: rgba(0,0,0,.55); font: 20px/1.15 VT323, Georgia, serif; color: #2b2419; }
-#film.busy { background: none; align-items: flex-end; padding-bottom: 3vh; box-sizing: border-box; }
-#film .box { background: #efe3c2; border: 4px solid #6b4527; box-shadow: 0 0 0 3px #2b2419, 0 8px 30px rgba(0,0,0,.6);
-  width: min(760px, 94vw); max-height: 96vh; display: flex; flex-direction: column; padding: 14px 22px; box-sizing: border-box; }
-#film h2 { margin: 0 0 2px; font-size: 34px; line-height: 1; color: #8f2a1c; font-weight: normal; }
-#film p { margin: 0 0 8px; }
-#film .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0 26px; overflow-y: auto; min-height: 60px; scrollbar-color: #6b4527 #d9c79c; padding: 3px; }
-#film fieldset { border: 0; margin: 0 0 8px; padding: 0; min-width: 0; }
-#film legend { color: #2f4e8c; font-size: 24px; padding: 0; }
-#film label { display: flex; align-items: center; gap: 8px; min-height: 30px; }
-#film label.off { opacity: .45; }
-#film label > span { flex: 1; }
-#film label > output { width: 62px; text-align: right; }
-#film input[type=checkbox] { width: 20px; height: 20px; margin: 0; accent-color: #6b4527; }
-#film input[type=range] { width: 120px; accent-color: #6b4527; }
-#film select { font: 20px VT323, Georgia, serif; background: #fbf5e4; color: #2b2419; border: 2px solid #8a6a45; padding: 1px 4px; }
-#film small { display: block; font-size: 17px; line-height: 1.05; color: #5c4c33; margin: 0 0 4px; }
-#film progress { width: 100%; height: 20px; accent-color: #c99a2e; }
-#film .wrong { color: #8f2a1c; }
-#film .buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 8px; }
-#film button { font: 22px VT323, Georgia, serif; padding: 4px 18px; cursor: pointer; border: 3px solid #2b2419; background: #d9c79c; color: #2b2419; }
-#film button.yes { background: #c99a2e; }
-`;
 
 const KEY = 'uncivil.video';
 
@@ -64,47 +39,6 @@ function remembered(r: Replay): FilmOptions {
 export const minutes = (s: number): string => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 export const megabytes = (n: number): string => `${n < 1e7 ? (n / 1e6).toFixed(1) : Math.round(n / 1e6)} MB`;
 
-type Tag = keyof HTMLElementTagNameMap;
-function add<K extends Tag>(to: HTMLElement, tag: K, text = '', cls = ''): HTMLElementTagNameMap[K] {
-  const e = document.createElement(tag);
-  e.textContent = text;
-  if (cls) e.className = cls;
-  to.append(e);
-  return e;
-}
-
-/** An empty box over the game, which gets no keys while it is up. */
-function open(name: string, onEscape: () => void) {
-  if (!document.getElementById('film-css')) {
-    const style = document.createElement('style');
-    style.id = 'film-css';
-    style.textContent = CSS;
-    document.head.append(style);
-  }
-  const root = document.createElement('div');
-  root.id = 'film';
-  const box = add(root, 'div', '', 'box');
-  box.setAttribute('role', 'dialog');
-  box.setAttribute('aria-modal', 'true');
-  box.setAttribute('aria-label', name);
-  add(box, 'h2', name);
-  const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') onEscape();
-    e.stopPropagation();
-  };
-  document.addEventListener('keydown', onKey, true);
-  root.addEventListener('keyup', (e) => e.stopPropagation());
-  document.body.append(root);
-  return {
-    root,
-    box,
-    close() {
-      document.removeEventListener('keydown', onKey, true);
-      root.remove();
-    },
-  };
-}
-
 /** Ask what the video is to show. Null if the player thinks better of it. */
 export function askFilm(replay: Replay, title: string): Promise<FilmOptions | null> {
   return new Promise((resolve) => {
@@ -120,7 +54,7 @@ export function askFilm(replay: Replay, title: string): Promise<FilmOptions | nu
       }
       resolve(go ? o : null);
     };
-    const ui = open('Save as video', () => done(false));
+    const ui = openBox('Save as video', () => done(false));
     add(ui.box, 'p', `${title}. The video is made on this device, faster than it plays, and nothing is sent anywhere.`);
     const parts = add(ui.box, 'div', '', 'parts');
     const part = (name: string) => {
@@ -228,7 +162,7 @@ export function askFilm(replay: Replay, title: string): Promise<FilmOptions | nu
 /** How far along the video is, with buttons to stop. */
 export function filmProgress() {
   let stop: false | 'keep' | 'drop' = false;
-  const ui = open('Making the video', () => {});
+  const ui = openBox('Making the video', () => {});
   ui.root.classList.add('busy');
   const says = add(ui.box, 'p', 'Starting...');
   const bar = add(ui.box, 'progress');

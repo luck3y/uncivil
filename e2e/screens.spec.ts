@@ -25,7 +25,8 @@ test('every screen opens and goes back to the menu', async ({ game }) => everySc
 test('the options, the profiles, the changes and the bug report open and close', async ({ game }) => {
   await game.press('Options');
   await game.sees('Skip dialog');
-  await game.press('Options');
+  await game.clickAt(640, 450); // beside it
+  await expect.poll(() => game.shows('Skip dialog')).toBe(false);
   await game.press('Profile: none');
   await game.press('Close');
   await game.press('Changes');

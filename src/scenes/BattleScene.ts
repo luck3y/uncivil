@@ -100,6 +100,8 @@ import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog
 import { belongsTo } from '../scenario/command';
 import { bonusFor, BONUS_EFFECT, commanderOf, moveOf, PROMOTION_BONUS, standsFirm } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag } from '../ui/corps';
+import { labelVersion, setOwnSide } from '../ui/labelColors';
+import { labelKinds } from '../ui/labelKinds';
 import { drawChain } from '../ui/chain';
 import { drawPlans } from '../ui/plans';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, whereabouts, type Marker, type Place } from '../ui/whereabouts';
@@ -269,6 +271,8 @@ export class BattleScene extends Phaser.Scene {
   /** The list of units and the key to the corps, in the side panel. */
   private rosterLayer: Phaser.GameObjects.Container | null = null;
   private rosterKey = '';
+  /** The side whose labels have the player's own colors, not the enemy's: with two players, or none, the Union. */
+  private ownSide: Side = 'union';
   private pointed: Unit[] = [];
   private unitFlash: Phaser.GameObjects.Container | null = null;
   private stepped: string | null = null;
@@ -350,6 +354,7 @@ export class BattleScene extends Phaser.Scene {
   /** The "go back to the main menu?" question. The battle stands still while it is up. */
   private leaving: Phaser.GameObjects.Container | null = null;
   private styleShown: UnitStyle = 'modern';
+  private labelsShown = 0;
 
   constructor() {
     super('battle');
@@ -392,6 +397,9 @@ export class BattleScene extends Phaser.Scene {
       this.annihilation = data.replay.annihilation;
       this.advanced = data.replay.advanced;
     }
+    this.ownSide = (data.replay?.mode ?? this.playMode) === 'confederate' ? 'confederate' : 'union';
+    // a video is for everyone to watch: it has the standard colors
+    setOwnSide(this.film ? null : this.ownSide);
     this.step = 0;
     this.heldStory = [];
     this.crabQuips = new Set();
@@ -565,6 +573,7 @@ export class BattleScene extends Phaser.Scene {
     this.events.on(SLEEP, () => {
       sfx.hush();
       this.quieten(false); // the menu sounds as usual
+      setOwnSide(null);
     });
     this.events.on(WAKE, () => this.comeBack());
     this.quieten(this.testing);
@@ -619,6 +628,7 @@ export class BattleScene extends Phaser.Scene {
       this.quieten(false);
       this.pace(false);
       this.events.off(SLEEP).off(WAKE);
+      setOwnSide(null);
     });
 
     void this.opening();
@@ -719,6 +729,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Resumed from the main menu, where the player may have changed some settings. */
   private comeBack() {
+    setOwnSide(this.ownSide);
     noteFact('resumed from the main menu');
     this.playMusic();
     this.quieten(this.testing);
@@ -2265,6 +2276,7 @@ export class BattleScene extends Phaser.Scene {
 
   private rebuildUnits() {
     this.styleShown = getUnitStyle();
+    this.labelsShown = labelVersion();
     for (const v of this.views.values()) v.destroy();
     this.views.clear();
     for (const u of this.state.units) {
@@ -2716,6 +2728,7 @@ export class BattleScene extends Phaser.Scene {
       // the options can change the voices in the middle of a battle (update redraws the units for a new style)
       refresh: () => this.voiceLabel?.setText(inWords(this.voiceLabelText())),
       end: () => this.askToEnd(),
+      labels: () => labelKinds(this.ownSide, this.state),
     }, { button: !this.film });
     this.optionsOpen = controls;
     this.showOptions = (right, top) => controls.toggle(right, top);
@@ -3649,6 +3662,12 @@ export class BattleScene extends Phaser.Scene {
     this.historyNote?.setVisible(!getSkipNotes());
     // the unit style changed in the options: redraw the units once nothing is moving or being said
     if (this.styleShown !== getUnitStyle() && this.mode === 'idle' && !this.dialogResolve) this.rebuildUnits();
+    if (this.labelsShown !== labelVersion() && this.mode === 'idle' && !this.dialogResolve) {
+      this.plateKey = '';
+      this.rosterKey = '';
+      this.rebuildUnits();
+      this.refreshInfo();
+    }
     if (!this.dialogResolve || !this.lineTimer) return;
     const skipping = (this.telling && this.skippingStory()) || (this.note !== null && getSkipNotes()) || (!!this.player && !this.replayTalk);
     if (skipping && !this.optionsOpen()) {

@@ -5,6 +5,7 @@
 
 import * as Phaser from 'phaser';
 import type { Side, UnitType } from '../engine/types';
+import { inkOn, labelColor } from './labelColors';
 import { SIDE_COLORS } from './theme';
 
 // Units that have a pixel art figure (see assets/units/CREDITS.md). The drawings below stand in if one does not load.
@@ -323,10 +324,11 @@ export function drawUnitTile(g: Phaser.GameObjects.Graphics, side: Side, face: n
 /** A small U or C on a unit, so its side never depends on colour. Bottom left, clear of place names and strength. */
 export function addSideTag(scene: Phaser.Scene, c: Phaser.GameObjects.Container, side: Side) {
   const g = scene.add.graphics();
+  const color = labelColor(side, 'side', SIDE_COLORS[side].dark);
   g.fillStyle(0xffffff, 1).fillRoundedRect(-22, 8, 14, 14, 3);
-  g.fillStyle(SIDE_COLORS[side].dark, 1).fillRoundedRect(-21, 9, 12, 12, 2);
+  g.fillStyle(color, 1).fillRoundedRect(-21, 9, 12, 12, 2);
   const letter = scene.add
-    .text(-15, 15, side === 'union' ? 'U' : 'C', { fontFamily: 'Arial, sans-serif', fontSize: '11px', color: '#ffffff', fontStyle: 'bold' })
+    .text(-15, 15, side === 'union' ? 'U' : 'C', { fontFamily: 'Arial, sans-serif', fontSize: '11px', color: inkOn(color), fontStyle: 'bold' })
     .setOrigin(0.5);
   c.add([g, letter]);
 }

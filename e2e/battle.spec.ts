@@ -82,3 +82,26 @@ test('a battle between two computers ends, and its replay can be watched', async
   await game.hurry();
   await expect.poll(() => game.battle((b) => b.state.turn), { timeout: 30_000 }).toBeGreaterThan(1);
 });
+
+test('the labels on units take the colors that the player gives them, in the middle of a battle', async ({ game }) => {
+  await game.option('Skip dialog');
+  await game.start(BATTLE, 'Command the Confederacy');
+  await game.press('To battle');
+  await game.ready();
+  await game.press('Options');
+  await game.press('Label colors');
+  const box = game.page.getByRole('dialog', { name: 'Unit label colors' });
+  await box.getByLabel('Your units: Confederate: Scurry', { exact: true }).fill('#12ab34');
+  await box.getByLabel("Enemy units: Union: The side's letter", { exact: true }).fill('#fedcba');
+  await box.getByRole('button', { name: 'Close' }).click();
+  await expect(box).toHaveCount(0);
+  /** The colors in the drawings that make up a unit. */
+  const colors = (id: string) => game.page.evaluate((unit) => {
+    const { views } = window.__game!.scene.getScene('battle') as unknown as { views: Map<string, Phaser.GameObjects.Container> };
+    const all = (o: Phaser.GameObjects.GameObject): number[] => [...((o as Phaser.GameObjects.Graphics).commandBuffer ?? []), ...((o as Phaser.GameObjects.Container).list ?? []).flatMap(all)];
+    return all(views.get(unit)!);
+  }, id);
+  const [mine, enemy] = await game.battle((b) => ['confederate', 'union'].map((s) => b.state.units.find((u) => u.side === s)!.id));
+  await expect.poll(() => colors(mine)).toContain(0x12ab34);
+  await expect.poll(() => colors(enemy)).toContain(0xfedcba);
+});

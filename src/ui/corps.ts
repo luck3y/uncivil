@@ -3,15 +3,20 @@
 import * as Phaser from 'phaser';
 import type { GameState, Side } from '../engine/types';
 import { chainOver, leaderOf, type Command } from '../scenario/command';
+import { inkOn, labelColor } from './labelColors';
 import { lettering } from './theme';
 
 /** Bright, and far apart in lightness as well as hue, so they read on both sides' tiles. */
 export const CORPS_COLORS = [0xffd84a, 0x4fc25c, 0xf6f2e6, 0xf08a2c, 0xb07ae0, 0x3fd0e0, 0xf27bb0, 0x9a6a3a];
 
+/** The standard color of a side's corps, by its place in the battle's list. The two sides start at different ones, so that no two first corps look alike. */
+export const corpsColor = (side: Side, n: number) => CORPS_COLORS[(n + (side === 'confederate' ? 4 : 0)) % CORPS_COLORS.length];
+
 export interface CorpsEntry {
   side: Side;
   command: Command;
-  color: number;
+  /** Its own, or the one that the player gave it. */
+  readonly color: number;
   /** Marked on the map too, for anyone who cannot tell the colors apart: the corps' Roman numeral, or a letter for one without a number. */
   mark: string;
 }
@@ -52,9 +57,8 @@ export function corpsOf(state: GameState) {
     let e = list.find((k) => k.command === g);
     if (!e) {
       const n = list.filter((k) => k.side === u.side).length;
-      // the two sides start at different colors, so that no two first corps look alike
-      const at = n + (u.side === 'confederate' ? 4 : 0);
-      list.push((e = { side: u.side, command: g, color: CORPS_COLORS[at % CORPS_COLORS.length], mark: '' }));
+      const { side } = u;
+      list.push((e = { side, command: g, get color() { return labelColor(side, n, corpsColor(side, n)); }, mark: '' }));
     }
     byUnit.set(u.id, e);
   }
@@ -91,7 +95,7 @@ export function corpsLabel(state: GameState, e: CorpsEntry): string {
  * at x, as `edge` says, and it is centred on y. The container's width is the flag's.
  */
 export function makeCorpsFlag(scene: Phaser.Scene, x: number, y: number, e: { color: number; mark: string }, edge: 'left' | 'right' = 'left'): Phaser.GameObjects.Container {
-  const t = scene.add.text(0, 0.5, e.mark, { ...lettering(e.mark.length > 3 ? 9 : 10, 'bold'), color: '#1b1712' }).setOrigin(0.5);
+  const t = scene.add.text(0, 0.5, e.mark, { ...lettering(e.mark.length > 3 ? 9 : 10, 'bold'), color: inkOn(e.color) }).setOrigin(0.5);
   const w = Math.max(14, Math.ceil(t.width) + 5);
   const g = scene.add.graphics();
   g.fillStyle(0x1b1712, 1).fillRect(-w / 2, -7, w, 14);

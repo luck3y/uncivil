@@ -52,6 +52,10 @@ export class Game {
     return (await this.words()).filter((w) => (typeof text === 'string' ? w.text === text : text.test(w.text))).at(-1);
   }
 
+  async shows(text: string | RegExp) {
+    return !!(await this.find(text));
+  }
+
   async sees(text: string | RegExp) {
     await expect.poll(async () => !!(await this.find(text)), { message: `"${text}" is on the screen`, timeout: 15_000 }).toBe(true);
   }

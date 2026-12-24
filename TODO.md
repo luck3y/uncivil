@@ -38,9 +38,12 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 
 ## Options
 
-- [ ] **Unit label colors**: a window from the options to give the labels that tell units apart (the U and C badges, the corps badges) colors of the player's own, for both sides, with a way back to the standard ones.
 - [ ] **Controls**: a window from the options to set the keys, with a warning when a key is taken and a way back to the standard ones. Then controller support, with buttons that can be set too.
-- [ ] Both, and what comes after, as general pieces: the core is to serve games in other settings, Rome probably first. What belongs to the Civil War goes in as data.
+- [ ] What comes after, too, as general pieces, with what belongs to the Civil War passed in as data (see the engine, below).
+
+## The engine
+
+- [ ] **Take out what belongs to the Civil War**, so that the core can serve games in other settings with art and sound of their own. As a piece of work of its own right before the next setting starts, probably Rome: a second one shows best where the line goes. To separate: the scenarios and the history, the two sides (`union` and `confederate` are all through the code), the kinds of units, the art and the sound, the dialog, and the color filters, which are fitted to this game's colors.
 
 ## Testing
 
