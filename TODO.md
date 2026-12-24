@@ -36,10 +36,6 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 - [ ] **Losses carry over** often hits its 60% floor in computer-vs-computer campaigns (the battles are bloody). Tune `WEAR` and `MIN_READY` after some real play.
 - [ ] Balance the battles with the campaign rules on: veterans and promotions make the winning side stronger over time.
 
-## Eval bar
-
-- [ ] It reads close objective races near a coin toss (Shiloh, Gaines' Mill, Antietam): their computer-vs-computer games look alike on the board whoever wins. A measure of who wins the race for the objectives was tried and read worse (see the commit "Eval fit reports how well the bar reads each battle"). Something that looks ahead a turn or two may do better.
-
 ## Testing
 
 - [ ] A headless browser for full-size captures and scripted checks, driving the game through the dev server's `window.__game`.

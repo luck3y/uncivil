@@ -4,6 +4,7 @@ The major changes to how the game plays, the latest first. The main menu shows t
 
 ## December 23, 2026
 
+- The eval bar is much better at telling who is winning: it now plays the battle on from where it stands, many times over, and shows how often each side wins
 - Find your units: the side panel lists them by kind and shows which have acted, two arrows over End Turn go through them one by one, and a double-click on a unit shows all of its kind
 - Undo: a button beside End Turn takes back the last order you gave, if you clicked the wrong one. The dice stay the same, so it won't improve your luck
 - Replays: your last 30 battles are kept under Intel, to be watched again move by move, saved to a file or loaded from one

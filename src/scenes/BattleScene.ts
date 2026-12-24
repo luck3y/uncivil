@@ -82,6 +82,7 @@ import { menLost, noLosses } from '../engine/casualties';
 import { showSummary } from '../ui/summary';
 import { isRandomBattle } from '../scenario/random';
 import { evaluate } from '../engine/eval';
+import { makeOutlook, type Outlook } from '../ui/outlook';
 import { floatBalloon, type Balloon } from '../ui/balloon';
 import { hasEffects, playEffect } from '../ui/effects';
 import { makeFlags, makeSideFlag, type ShownFlag } from '../ui/flags';
@@ -296,6 +297,8 @@ export class BattleScene extends Phaser.Scene {
   private barsG!: Phaser.GameObjects.Graphics;
   /** Moves the eval bar to how the battle stands now, when the eval bar rule is on. */
   private updateEvalBar: (() => void) | null = null;
+  /** The chance of winning, for the eval bar. */
+  private outlook: Outlook | null = null;
   private crabBarWidth = 0;
   private crabBarUp = false;
   private barText!: Phaser.GameObjects.Text;
@@ -510,7 +513,9 @@ export class BattleScene extends Phaser.Scene {
     {
       // the player's side at the foot of the bar, as in chess; the Union's when both or neither are played
       const bottom: Side = this.playMode === 'confederate' ? 'confederate' : 'union';
-      const usual = hasRule(this.state, 'evalbar') ? makeEvalBar(this, () => this.state, MAP_X - 6, MAP_Y + 4, this.state.scenario.height * TILE - 8, bottom, 45) : null;
+      this.outlook = hasRule(this.state, 'evalbar') ? makeOutlook(() => this.state, () => this.updateEvalBar?.()) : null;
+      this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.outlook?.stop());
+      const usual = this.outlook ? makeEvalBar(this, () => this.state, this.outlook, MAP_X - 6, MAP_Y + 4, this.state.scenario.height * TILE - 8, bottom, 45) : null;
       // a giant crab has one of its own, rule or no rule: all of the top bar as far as the buttons
       this.crabBarUp = false;
       this.crabBarWidth = GAME_W - 134 - (this.player ? 1 : 2) * (BTN_W + 8) - 12 - CRAB_BAR.x - (touching() ? 118 : 0);
@@ -2647,7 +2652,7 @@ export class BattleScene extends Phaser.Scene {
   private playMusic() {
     const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
     music.play(crabAlive(this.state) ? 'crab' : 'battle', human.length === 1 ? human[0] : null, () => {
-      const e = evaluate(this.state); // -1 to 1, so 0.2 is a 60% chance of winning
+      const e = this.outlook?.value() ?? evaluate(this.state); // -1 to 1, so 0.2 is a 60% chance of winning
       return this.state.result || Math.abs(e) < 0.2 ? null : e > 0 ? 'union' : 'confederate';
     });
   }

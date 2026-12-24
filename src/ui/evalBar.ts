@@ -1,8 +1,8 @@
 import * as Phaser from 'phaser';
 import { liveCrabs } from '../engine/crab';
-import { evaluate } from '../engine/eval';
 import type { GameState, Side } from '../engine/types';
 import { lettering, SIDE_COLORS } from './theme';
+import type { Outlook } from './outlook';
 import { onPoint, touching } from './touch';
 
 const W = 8;
@@ -14,7 +14,7 @@ const W = 8;
  * names it. Call the returned function whenever the battle may have changed; the bar slides to its new place.
  * While a giant crab is up it steps aside for the crab's own, much larger one (crabBar.ts).
  */
-export function makeEvalBar(scene: Phaser.Scene, state: () => GameState, x: number, y: number, h: number, bottom: Side, depth: number) {
+export function makeEvalBar(scene: Phaser.Scene, state: () => GameState, outlook: Outlook, x: number, y: number, h: number, bottom: Side, depth: number) {
   const top: Side = bottom === 'union' ? 'confederate' : 'union';
   const g = scene.add.graphics().setDepth(depth);
   const label = scene.add.text(x + W + 4, 0, '', { ...lettering(13, 'bold'), color: '#fff8e0' }).setStroke('#1b1712', 4).setDepth(depth);
@@ -51,7 +51,8 @@ export function makeEvalBar(scene: Phaser.Scene, state: () => GameState, x: numb
     const s = state();
     crabs = liveCrabs(s).length > 0;
     if (crabs) return draw(); // hidden: nothing to work out
-    const v = evaluate(s);
+    outlook.look();
+    const v = outlook.value();
     const target = (bottom === 'union' ? v + 1 : 1 - v) / 2;
     scene.tweens.killTweensOf(proxy);
     scene.tweens.add({ targets: proxy, share: target, duration: 450, ease: 'Sine.easeInOut', onUpdate: () => ((shown = proxy.share), draw()) });
