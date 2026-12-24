@@ -42,7 +42,8 @@ infantry. Prompts for new Union sheets in the same
 style are in [`union-prompts.md`](union-prompts.md).
 Prompts for the engineers, signal corps and gunboats, for both sides, are in
 [`new-units-prompts.md`](new-units-prompts.md), and those for the ambulances in
-[`ambulance-prompts.md`](ambulance-prompts.md).
+[`ambulance-prompts.md`](ambulance-prompts.md). The ambulance itself is `ambulance-wagon.png`, a covered wagon without a
+horse, made later with PixelLab's `create_image_pixflux`; `build_ambulances.py` gives it its flag and each side's colors.
 The ordnance wagons are cut by [`build_ordnance.py`](build_ordnance.py).
 The mortars, from [`mortar-prompts.md`](mortar-prompts.md), were made by Claude with PixelLab's `create_image_pro`; the Union sheet
 was the style and layout reference for the Confederate one.

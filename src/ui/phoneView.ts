@@ -6,6 +6,8 @@
 
 import * as Phaser from 'phaser';
 import { GAME_H, GAME_W, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, TILE } from './theme';
+import { SunDial } from './sundial';
+import type { Moment } from '../engine/clock';
 import { onPhoneLayout, usePhoneLayout } from './settings';
 import { touching } from './touch';
 import { makeButton, type Button, type Picture } from './widgets';
@@ -13,6 +15,7 @@ import { makeButton, type Button, type Picture } from './widgets';
 /** The height of the screen, in the game's pixels. Its width follows from the phone's shape. */
 const H = GAME_H;
 const BAR = 78;
+const DIAL_ZOOM = 1.6;
 /** Where the bar and the cards' frames are drawn, far from everything else. */
 const CHROME_Y = 3000;
 /** From this depth up, things lie over the whole screen and not on the map. */
@@ -52,7 +55,7 @@ export interface PhoneHost {
   /** The part of the panel to keep in view: a lesson's instructions, a warning, a historical note. */
   note(): Box | null;
   /** The words in the bar. */
-  headline(): { title: string; color: string; goal: string };
+  headline(): { title: string; color: string; goal: string; time: Moment | null };
   canEndTurn(): boolean;
   canGoBack(): boolean;
   /** Whether the last order can be taken back. Undo asks first. */
@@ -117,6 +120,7 @@ export class PhoneView {
   private strip!: Phaser.Cameras.Scene2D.Camera;
   private cards!: { details: Card; note: Card; goals: Card; log: Card };
   private bar!: Phaser.GameObjects.Container;
+  private dial!: SunDial;
   private frames!: Phaser.GameObjects.Graphics;
   private title!: Phaser.GameObjects.Text;
   private aim!: Phaser.GameObjects.Text;
@@ -261,7 +265,8 @@ export class PhoneView {
       return b;
     });
     this.glow = scene.add.graphics().lineStyle(6, 0xffd84a, 1).strokeRect(W - end - 12, 4, end + 4, h + 4);
-    bar.add([back, this.title, this.aim, makeButton(scene, 10, 6, 146, h, 'Menu', () => this.openMenu(), { fontSize: 24 }), this.endBtn, this.backBtn, this.undoBtn, ...this.stepBtns, this.glow]);
+    this.dial = new SunDial(scene, 170 + (SunDial.WIDTH * DIAL_ZOOM) / 2, 5).setScale(DIAL_ZOOM);
+    bar.add([back, this.dial, this.title, this.aim, makeButton(scene, 10, 6, 146, h, 'Menu', () => this.openMenu(), { fontSize: 24 }), this.endBtn, this.backBtn, this.undoBtn, ...this.stepBtns, this.glow]);
     // the panel takes taps too: one on the unit details puts them away
     if (!this.pad?.active) {
       this.pad = scene.add.zone(PANEL_X, 0, PANEL_W, GAME_H).setOrigin(0).setDepth(-5).setInteractive();
@@ -389,14 +394,17 @@ export class PhoneView {
     }
 
     // the bar
-    const { title, color, goal } = host.headline();
+    const { title, color, goal, time } = host.headline();
+    this.dial.show(time);
+    const dialW = time ? SunDial.WIDTH * DIAL_ZOOM + 10 : 0;
+    for (const t of [this.title, this.aim]) t.setX(176 + dialW);
     if (this.title.text !== title) this.title.setText(title);
     this.title.setColor(color);
     if (this.aim.text !== goal) this.aim.setText(goal);
     const canGoBack = host.canGoBack();
     const canUndo = !canGoBack && host.canUndo();
     const canStep = host.canStep();
-    const room = W - 370 - (canStep ? 316 : canGoBack || canUndo ? 156 : 0) - 40;
+    const room = W - 370 - (canStep ? 316 : canGoBack || canUndo ? 156 : 0) - 40 - dialW;
     for (const t of [this.title, this.aim]) t.setScale(Math.min(1, room / Math.max(1, t.width)));
     this.backBtn.setVisible(canGoBack);
     this.undoBtn.setVisible(canUndo);

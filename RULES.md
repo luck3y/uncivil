@@ -386,6 +386,8 @@ First: who moves first, U for the Union and C for the Confederates.
 
 One random battle in four has dry woods, and about one in seven is fought in the rain, with return fire, and fire from more than 1 tile away, doing 20% less. Never when there is snow on the ground.
 
+A random battle starts before dawn, at dawn, in the morning, at noon, in the afternoon, late in the afternoon or in the evening, each as often as the others. One that starts in the morning lasts until night; in the others each turn takes three quarters of an hour, and on the turns that fall in the dark, fire from more than 1 tile away does 40% less.
+
 | Battle | What is different |
 | --- | --- |
 | Fort Sumter | Dark until turn 1: fire from more than 1 tile away does 40% less. Night on turn 6: fire from more than 1 tile away does 40% less. The guns of the Union have powder for 24 shots between them |
@@ -415,7 +417,7 @@ One random battle in four has dry woods, and about one in seven is fought in the
 | Brandy Station | The Confederates cannot break while reinforcements are still to come |
 | Gettysburg | The Union cannot break while reinforcements are still to come |
 | Fort Wagner | Dusk until turn 12: fire from more than 1 tile away does 50% less. The Union cannot break while reinforcements are still to come |
-| Chickamauga | Night on turns 7 and 14: fire from more than 1 tile away does 40% less |
+| Chickamauga | Night on turns 7 and 14 to 17: fire from more than 1 tile away does 40% less |
 | Chattanooga | Night on turn 14: fire from more than 1 tile away does 40% less. The Union has to hold all their places at once |
 | Fort Sanders | Dark until turn 3: fire from more than 1 tile away does 40% less. The Confederates cannot break while reinforcements are still to come |
 | Olustee | Night on turn 11: fire from more than 1 tile away does 40% less |
@@ -426,7 +428,7 @@ One random battle in four has dry woods, and about one in seven is fought in the
 | Cold Harbor | Night on turns 5 and 15: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
 | Petersburg | Night on turns 8 to 12: fire from more than 1 tile away does 40% less. The Confederates cannot break while reinforcements are still to come |
 | Kennesaw Mountain | Night on turn 13: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
-| Atlanta | Night on turn 14: fire from more than 1 tile away does 40% less. The Confederates cannot break while reinforcements are still to come |
+| Atlanta | Night on turns 14 to 16: fire from more than 1 tile away does 40% less. The Confederates cannot break while reinforcements are still to come |
 | The Crater | The Confederates cannot break while reinforcements are still to come |
 | Mobile Bay | The Confederates laid the torpedoes. A battle of ships: ships count toward when a side breaks |
 | Jonesborough | The Union cannot break while reinforcements are still to come |

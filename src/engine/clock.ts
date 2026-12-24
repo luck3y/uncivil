@@ -1,0 +1,126 @@
+// The date and the time of day of a turn, from the clock of the real battle (history.times), for the top of the battle
+// screen. Where there is none it is worked out: an hour a turn after the last one known, and in a random battle it goes
+// by the hour that the battle starts at.
+
+import { isNight } from './rules';
+import type { GameState } from './types';
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** Sunrise and sunset in Virginia in the middle of each month, in hours by the sun: there were no time zones yet. */
+const SUNRISE = [7.2, 6.8, 6.2, 5.5, 4.9, 4.7, 4.8, 5.2, 5.7, 6.2, 6.7, 7.1];
+const SUNSET = [17.1, 17.7, 18.2, 18.7, 19.1, 19.4, 19.3, 18.8, 18.1, 17.4, 16.9, 16.8];
+/** Times that are given in words. */
+const WORDS: [RegExp, number | 'rise' | 'set'][] = [
+  [/midnight/i, 0], [/daybreak|dawn|sunrise/i, 'rise'], [/morning/i, 9], [/noon/i, 12], [/sunset|dusk/i, 'set'], [/evening/i, 'set'], [/night|dark/i, 21],
+];
+/** The longest that the clock is guessed on for, in turns. */
+const GUESS = 3;
+
+export interface Moment {
+  /** "May 2, 1863", or the date of the whole battle if the day is not known. */
+  date: string;
+  /** "late afternoon" */
+  part: string;
+  /** "5:30 PM", if the real battle's clock says so. */
+  clock?: string;
+  /** Whether the moon is out instead of the sun, and how far either has come across the sky (0-1). */
+  moon: boolean;
+  sky: number;
+}
+
+/** Sunrise and sunset, in hours, in a month (0-11). */
+export const daylight = (month: number): { rise: number; set: number } => ({ rise: SUNRISE[month], set: SUNSET[month] });
+
+const DARK = ['night', 'late evening', 'before dawn'];
+/** Whether it is dark at this hour. */
+export const darkAt = (hour: number, month: number): boolean => DARK.includes(partOfDay(hour % 24, month));
+
+/** What an hour of the day (0-24) is called in this month (0-11). */
+export function partOfDay(hour: number, month: number): string {
+  const [rise, set] = [SUNRISE[month], SUNSET[month]];
+  if (hour < 3) return 'night';
+  if (hour < rise - 0.75) return 'before dawn';
+  if (hour < rise + 0.5) return 'dawn';
+  if (hour < 11.75) return 'morning';
+  if (hour <= 12.25) return 'noon';
+  if (hour < Math.min(16, set - 1.5)) return 'afternoon';
+  if (hour < set - 0.75) return 'late afternoon';
+  if (hour < set + 0.5) return 'evening';
+  return hour < 22 ? 'late evening' : 'night';
+}
+
+interface Entry {
+  day?: string;
+  hour?: number;
+  clock?: string;
+}
+
+/** One entry of a battle's clock: "May 2, 5:30 PM", "7 AM", "Apr 7, dawn", "Night, March 8", "May 9". */
+function readEntry(text: string, month: number): Entry {
+  const out: Entry = {};
+  const day = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (\d+)/.exec(text);
+  if (day) out.day = `${MONTHS.find((m) => m.startsWith(day[1]))!} ${day[2]}`;
+  const time = /\b(\d+)(?::(\d+))? (AM|PM)/.exec(text);
+  if (time) {
+    out.hour = (Number(time[1]) % 12) + (time[3] === 'PM' ? 12 : 0) + Number(time[2] ?? 0) / 60;
+    out.clock = time[0];
+    return out;
+  }
+  const word = WORDS.find(([w]) => w.test(text));
+  if (word) out.hour = word[1] === 'rise' ? SUNRISE[month] : word[1] === 'set' ? SUNSET[month] : word[1];
+  return out;
+}
+
+/** The date and the time of day of this turn, or null when nobody can say. */
+export function timeOf(state: GameState): Moment | null {
+  const { scenario } = state;
+  const { history, date, turnLimit, tutorial } = scenario;
+  if (tutorial) return null;
+  const month = MONTHS.findIndex((m) => date.startsWith(m.slice(0, 3)));
+  if (month < 0) return null;
+  const say = (hour: number) => {
+    const part = partOfDay(hour, month);
+    return isNight(state) && part !== 'before dawn' ? 'night' : part;
+  };
+  const moment = (on: string, hour: number, clock?: string): Moment => {
+    const part = say(hour);
+    const moon = DARK.includes(part);
+    const { rise, set } = daylight(month);
+    const sky = moon ? ((hour < rise ? hour + 24 : hour) - set) / (24 - set + rise) : (hour - rise) / (set - rise);
+    return { date: on, part, clock, moon, sky: Math.max(0, Math.min(1, sky)) };
+  };
+  if (!history) {
+    if (scenario.clock) {
+      const hour = (scenario.clock.from + scenario.clock.each * (state.turn - 1)) % 24;
+      // a battle without a last turn goes on for longer than anybody planned its nights
+      return darkAt(hour, month) && !isNight(state) ? null : moment(date, hour);
+    }
+    if (!isFinite(turnLimit) || state.turn > turnLimit) return null;
+    return moment(date, 8 + ((SUNSET[month] - 8) * (state.turn - 1)) / Math.max(1, turnLimit - 1));
+  }
+  const first = /^([A-Z][a-z]+ \d+)-\d/.exec(date)?.[1]; // the first day of several, until the clock names another
+  let day = first;
+  let last: Entry = {};
+  let known = 0; // the turn of the last entry
+  history.times.slice(0, state.turn).forEach((text, i) => {
+    if (!text) return;
+    last = readEntry(text, month);
+    day = last.day ?? day;
+    known = i + 1;
+  });
+  const year = Number(/\d{4}/.exec(date)?.[0]);
+  const before = day?.startsWith('December') && / Jan/.test(date) ? 1 : 0; // a battle over New Year has the later year in its date
+  const on = day && year ? `${day}, ${year - before}` : date;
+  const past = state.turn - known;
+  if (!known || past > GUESS) return null;
+  if (last.hour === undefined) return past ? null : { date: on, part: 'day', moon: false, sky: 0.5 };
+  if (!past) return moment(on, last.hour, last.clock);
+  // no later than sunset: the map would be dark
+  return moment(on, Math.max(last.hour, Math.min(last.hour + past, SUNSET[month])));
+}
+
+/** "May 2, 1863  ·  about 5:30 PM" */
+export function momentInWords(state: GameState): string {
+  const m = timeOf(state);
+  return m ? `${m.date}${m.clock ? `  ·  about ${m.clock}` : ''}` : state.scenario.date;
+}

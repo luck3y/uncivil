@@ -1,11 +1,10 @@
 """Lay out the ambulance sheets of both sides from four small PixelLab sheets, 3x3 cells of 32x32 each.
 
 Run from the project folder: python art/pixellab/build_ambulances.py
-Needs Pillow. Reads <side>-ambulance-wagons.png (plain wagons, wagons with a flag, stretcher parties) and
+Needs Pillow. Reads <side>-ambulance-wagons.png (its wagons are not used, only the stretcher parties) and
 <side>-ambulance-men.png (rolled stretcher twice and haversack, surgeons, man helping another), and writes
 <side>-ambulance-sheet.png, 8x8 cells, laid out by rows as in ambulance-prompts.md. The three variants of each
-subject repeat along its rows. What PixelLab got wrong is mended here: flags without poles, yellow wheels, the
-Union skin tones, the missing canteen, and red badges with a white dot, too much like a red cross.
+subject repeat along its rows. The wagons come from ambulance-wagon.png. What PixelLab got wrong is mended: the Union skin tones, the missing canteen, and red badges with a white dot, too much like a red cross.
 """
 from colorsys import rgb_to_hsv
 from pathlib import Path
@@ -68,26 +67,54 @@ def cells(name):
     return [[sheet.crop((c * 32, r * 32, c * 32 + 32, r * 32 + 32)) for c in range(3)] for r in range(3)]
 
 
-def wheels(x, y, p):
-    if hue(p)[1] > 0.6 and lum(p) > 110 and p[0] > 180:
-        return ramp(lum(p), [(110, (138, 104, 66)), (190, (201, 168, 120))])
+def wagon(side):
+    """PixelLab's covered wagon without a horse (ambulance-wagon.png), which left no room for a wagon large enough to
+    see. It faces right. It gets a dark outline like the other units and a yellow flag at the back; the Confederate one
+    has a brown body and cream canvas."""
+    drawn = Image.open(HERE / 'ambulance-wagon.png').convert('RGBA')
 
-
-def flag(cell):
-    """A plain yellow flag on a pole at the back of the wagon."""
-    px = cell.load()
-    dark, pole = (11, 6, 5, 255), (106, 70, 55, 255)
-    for x in range(4, 13):
-        for y in range(3, 10):
-            px[x, y] = dark
-    for x in range(6, 12):
-        for y in range(4, 9):
-            px[x, y] = (241, 189, 67, 255) if y < 7 else (214, 156, 44, 255)
-    for y in range(4, 15):
-        px[5, y] = pole
-        px[4, y] = dark
-    for y in range(10, 14):
-        px[6, y] = dark if px[6, y][3] == 0 else px[6, y]
+    def wood(x, y, p):  # the wheels, almost black as they came
+        if y > 18 and hue(p)[0] < 40 and hue(p)[1] > 0.3:
+            return ramp(lum(p), [(0, (60, 36, 24)), (30, (122, 82, 50)), (60, (168, 122, 78))])
+    recolor(drawn, wood)
+    if side == 'confederate':
+        def brown(x, y, p):
+            h, s = hue(p)
+            if 200 < h < 260 and s > 0.25:
+                return ramp(lum(p), [(0, (30, 18, 12)), (40, (92, 58, 34)), (70, (140, 94, 54)), (110, (182, 132, 84))])
+            if lum(p) > 150 and y < 17:
+                return round(p[0] * 1.06), round(p[1] * 1.0), round(p[2] * 0.93)
+        recolor(drawn, brown)
+    ink = (11, 6, 5, 255)
+    cell = Image.new('RGBA', (32, 32))
+    px, src = cell.load(), drawn.load()
+    left, _, right, bottom = drawn.getbbox()
+    dx, dy = 1 - left + (31 - (right - left)) // 2 - 1, 29 - bottom
+    solid = {(x + dx, y + dy) for x in range(32) for y in range(32) if src[x, y][3] > 128}
+    # only around the outside: the gaps between the spokes stay open
+    outside, todo = set(), [(0, 0)]
+    while todo:
+        x, y = q = todo.pop()
+        if q in solid or q in outside or not (0 <= x < 32 and 0 <= y < 32):
+            continue
+        outside.add(q)
+        todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    for x, y in outside:
+        if any(q in solid for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))):
+            px[x, y] = ink
+    for x, y in solid:
+        px[x, y] = src[x - dx, y - dy]
+    top = min(y for x, y in solid if x == 5)  # the pole stands behind the canvas
+    for x in range(3, 13):
+        for y in range(0, 7):
+            px[x, y] = ink
+    for x in range(5, 12):
+        for y in range(1, 6):
+            px[x, y] = (241, 189, 67, 255) if y < 4 else (214, 156, 44, 255)
+    for y in range(1, top):
+        px[3, y] = px[5, y] = ink if y > 5 else px[5, y]
+        px[3, y] = ink
+        px[4, y] = (106, 70, 55, 255)
     return cell
 
 
@@ -158,11 +185,9 @@ def in_gray(cell):
 
 
 def build(side):
-    plain, flagged, parties = cells(f'{side}-ambulance-wagons.png')
+    _, _, parties = cells(f'{side}-ambulance-wagons.png')
     bearers, surgeons, helpers = cells(f'{side}-ambulance-men.png')
     if side == 'union':
-        for c in plain + flagged:
-            recolor(c, wheels, (0, 16, 21, 32))
         for c in parties:
             union_wounded(c)
             recolor(c, skin, (0, 5, 9, 16))
@@ -172,7 +197,7 @@ def build(side):
         canteen(bearers[2])
         row6 = [bearers[0], bearers[2], bearers[1], bearers[2]]
     else:
-        for c in plain + flagged + parties:
+        for c in parties:
             recolor(c, cadet)
         for c in parties:
             recolor(c, skin_not_blanket)
@@ -180,10 +205,9 @@ def build(side):
         for c in bearers + surgeons + helpers:
             badge(c)
         row6 = [bearers[0], in_gray(bearers[2]), bearers[1], bearers[2]]
-    for row in (plain, flagged, parties):
-        row[:] = [stand(c) for c in row]
-    blank = [c.copy() for c in plain]
-    rows = [plain, plain, plain, [flag(c) for c in blank], parties, [stand(c) for c in row6],
+    parties = [stand(c) for c in parties]
+    wagons = [stand(wagon(side))]
+    rows = [wagons, wagons, wagons, wagons, parties, [stand(c) for c in row6],
             [stand(c) for c in surgeons], [stand(c) for c in helpers]]
     sheet = Image.new('RGBA', (256, 256))
     for r, row in enumerate(rows):

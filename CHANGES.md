@@ -2,6 +2,12 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.3.7
+
+- Random battles start at any time of day, from before dawn to the evening, so some of them are fought partly or mostly in the dark
+- The top of the battle screen shows the time of day, with the sun or the moon at its place in the sky
+- Chickamauga and Atlanta stay dark on their last turns
+
 ## 0.3.6
 
 - Night falls in half of the battles, on the turns that were really fought after dark. The map goes dark, and fire from more than one tile away does 40% less damage

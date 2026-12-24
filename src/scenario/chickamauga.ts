@@ -68,7 +68,7 @@ export const CHICKAMAUGA: Scenario = {
   firstSide: 'union',
   turnLimit: 17,
   turnLimitWinner: 'union',
-  nights: [7, 14],
+  nights: [7, 14, 15, 16, 17],
   assault: 8,
   routThreshold: { union: 0.05, confederate: 0.1 },
   objectives: [{ id: 'snodgrass', name: 'Snodgrass Hill', x: 7, y: 4, owner: 'union', capturedBy: 'confederate' }],

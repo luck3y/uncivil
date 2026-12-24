@@ -69,6 +69,8 @@ import {
 } from '../engine/rules';
 import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type TutorialStep, type Unit, type UnitType, type Work } from '../engine/types';
 import { music } from '../audio/music';
+import { momentInWords, timeOf } from '../engine/clock';
+import { SunDial } from '../ui/sundial';
 import { withNights } from '../scenario/nights';
 import { remark } from '../scenario/remarks';
 import { drawSkulls } from '../ui/skulls';
@@ -228,6 +230,9 @@ interface Shooter {
 
 /** With both armies below this share of their strength, it was a costly battle: about one in five, played by the computer. */
 const COSTLY = 0.2;
+
+/** Where the sun dial begins at the top, clear of the longest date and hour. */
+const DIAL_X = 356;
 
 export class BattleScene extends Phaser.Scene {
   private playMode: PlayMode = 'union';
@@ -1827,7 +1832,7 @@ export class BattleScene extends Phaser.Scene {
         const s = this.state.active;
         const wagons = this.state.scenario.protect && this.objText.text.split('\n')[1];
         const goal = this.objRows.length && !liveCrabs(this.state).length ? [...(wagons ? [wagons] : []), ...this.objRows.map((r) => r.text.replace(FLAG_GAP, ' ')), ...(this.holdText?.text ? [this.holdText.text] : [])].join('   ') : this.objText.text.split('\n★').slice(this.objText.text.includes('\n★') ? 1 : 0).map((t, i, all) => (all.length > 1 || i ? `★${t}` : t)).join('   ');
-        return { title: `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}${mine() ? ' to move' : ' is moving'}`, color: s === 'union' ? '#a9c8ff' : '#ffb3a6', goal };
+        return { title: `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}${mine() ? ' to move' : ' is moving'}`, color: s === 'union' ? '#a9c8ff' : '#ffb3a6', goal, time: timeOf(this.state) };
       },
       canEndTurn: () => this.canEndTurn(),
       canGoBack: () => this.canGoBack,
@@ -2838,10 +2843,15 @@ export class BattleScene extends Phaser.Scene {
     this.keysHint?.setVisible(!touching() || !!this.film);
   }
 
+  private momentText: Phaser.GameObjects.Text | null = null;
+  private sunDial: SunDial | null = null;
+
   private buildTopBar() {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
     this.tallyText = null;
-    const name = this.add.text(14, 11, this.testing ? `${this.state.scenario.title}  ·  ` : this.player ? `${this.film ? '' : 'Replay  ·  '}${this.state.scenario.title}  ·  ${this.state.scenario.date}` : `${this.state.scenario.title}  ·  ${this.state.scenario.date}${advancedRules(this.state) ? '  ·  Advanced rules' : ''}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
+    const name = this.add.text(14, this.testing ? 11 : 3, this.testing ? `${this.state.scenario.title}  ·  ` : this.player ? `${this.film ? '' : 'Replay  ·  '}${this.state.scenario.title}` : `${this.state.scenario.title}${advancedRules(this.state) ? '  ·  Advanced rules' : ''}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
+    // the day and the time of day, kept current by refreshPanel
+    this.momentText = this.testing ? null : this.add.text(14, 25, momentInWords(this.state), { ...lettering(16), color: '#cdbf98' });
     const right = this.film ? this.film.middle * 2 - 14 : GAME_W - 134 - (BTN_W + 8) - 12;
     const hint = this.add
       .text(right, this.film ? 11 : 14, this.film ? (this.film.options.address ? 'uncivil.zaptillion.net' : '') : withKeys(this.keysWords = this.player ? '{pause}: pause or play' : 'Click unit: select  ·  Click enemy: its range  ·  {back}: back  ·  {endTurn}: end turn  ·  {undo}: undo'), {
@@ -2852,7 +2862,10 @@ export class BattleScene extends Phaser.Scene {
     // in a balance test the count follows the battle's name
     if (this.testing) this.buildTally(name.x + name.width, name.y + 1);
     const tally = this.tallyText as Phaser.GameObjects.Text | null;
-    const nameEnd = tally ? tally.x + tally.width : name.x + name.width;
+    const dialX = Math.max(name.x + name.width + 12, DIAL_X);
+    this.sunDial = this.testing ? null : this.add.existing(new SunDial(this, dialX + SunDial.WIDTH / 2, 3));
+    this.sunDial?.show(timeOf(this.state));
+    const nameEnd = tally ? tally.x + tally.width : dialX + SunDial.WIDTH;
     // shrink the hint to stay clear of a long battle name, or leave it out
     const room = right - (nameEnd + 20);
     if (room < hint.width) {
@@ -3084,6 +3097,8 @@ export class BattleScene extends Phaser.Scene {
     else if (storm) this.darken(0.32);
     else this.darken(isNight(this.state, turn + 1) ? 0.16 : 0); // evening
     this.rain?.setVisible(storm);
+    this.momentText?.setText(momentInWords(this.state));
+    this.sunDial?.show(timeOf(this.state));
     this.updateEvalBar?.();
     const s = this.state.active;
     const col = SIDE_COLORS[s];
@@ -3125,26 +3140,27 @@ export class BattleScene extends Phaser.Scene {
     const heading = lessons ? `Lessons: ${Math.min(this.step, lessons)} of ${lessons} done` : this.film ? 'Objectives' : all ? `${SIDE_COLORS[all].name} must hold all (point to find)` : 'Objectives (point at one to find it)';
     const count = (sd: Side) => `★ ${SIDE_COLORS[sd].name} units left: ${this.state.units.filter((u) => u.side === sd).length}${pendingReinforcements(this.state, sd) ? ', more coming' : ''}`;
     const sc = this.state.scenario;
+    const until = sc.clock ? `until turn ${sc.turnLimit} is over` : `until night after turn ${sc.turnLimit}`;
     if (sc.annihilation) this.objText.setText(`Annihilation: destroy every enemy unit\n${count('union')}\n${count('confederate')}`);
     else if (sc.protect && sc.objectives.length) {
       // the places to hold are listed under this
       const { side, lose } = sc.protect;
       const gone = scattered(this.state, side);
-      this.objText.setText(`Objectives, until night after turn ${sc.turnLimit}\n★ ${sc.protect.wagons ? 'Wagons burned' : 'Civilians scattered'}: ${gone} of ${lose} (${SIDE_COLORS[otherSide(side)].name} wins)`);
+      this.objText.setText(`Objectives, ${until}\n★ ${sc.protect.wagons ? 'Wagons burned' : 'Civilians scattered'}: ${gone} of ${lose} (${SIDE_COLORS[otherSide(side)].name} wins)`);
     } else if (sc.protect) {
       // no place to hold: the civilians are the objective
       const { side, lose } = sc.protect;
       const left = this.state.units.filter((u) => u.side === side && inCare(u)).length;
       const gone = scattered(this.state, side);
       this.objText.setText(
-        `Objective, until night after turn ${sc.turnLimit}\n★ ${SIDE_COLORS[side].name} ${sc.protect.wagons ? 'wagons' : 'civilians'}: ${left} of ${left + gone} safe\n★ ${SIDE_COLORS[side].name} lose if ${lose} are ${sc.protect.wagons ? 'taken' : 'scattered'}`,
+        `Objective, ${until}\n★ ${SIDE_COLORS[side].name} ${sc.protect.wagons ? 'wagons' : 'civilians'}: ${left} of ${left + gone} safe\n★ ${SIDE_COLORS[side].name} lose if ${lose} are ${sc.protect.wagons ? 'taken' : 'scattered'}`,
       );
     } else if (sc.exit) {
       const { need, what } = sc.exit;
       const edge = sc.exit.x === 0 ? 'west' : 'east';
       const flag = sc.flagship && getUnit(this.state, sc.flagship.unit);
       if (sc.flagship) this.objText.setText(`Objective, before night after turn ${sc.turnLimit}\n★ Stars out by ${sc.exit.by ?? `the ${edge} edge`}: ${this.state.escaped.length} of ${need}\n★ ${sc.flagship.name}: ${flag ? `health ${displayHp(flag)}/10` : 'lost'}`);
-      else this.objText.setText(`Objective, ${sc.dark || sc.nights ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${this.state.escaped.length} of ${need} ${sc.exit.did ? 'past' : 'away'}\n★ Any with a star, by ${sc.exit.by ?? `the ${edge} edge`}`);
+      else this.objText.setText(`Objective, ${sc.dark || sc.nights || sc.clock ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${this.state.escaped.length} of ${need} ${sc.exit.did ? 'past' : 'away'}\n★ Any with a star, by ${sc.exit.by ?? `the ${edge} edge`}`);
     } else if (sc.flagship) {
       const { side, unit, name } = sc.flagship;
       const ship = getUnit(this.state, unit);
@@ -3155,8 +3171,8 @@ export class BattleScene extends Phaser.Scene {
       this.objText.setText(`Objective, until turn ${sc.turnLimit} is over\n★ Barracks on fire: ${blazing(this.state).length} (${SIDE_COLORS[side].name} lose at ${lose})${powder === null ? '' : `\n★ Powder in the fort: ${powder} shots`}`);
     } else if (sc.contest) {
       const h = contestHolder(this.state);
-      this.objText.setText(`Objective, at night after turn ${sc.turnLimit}\n★ ${sc.contest.name}: ${h ? `${SIDE_COLORS[h].name} hold it` : 'nobody holds it'}\n★ Whoever holds it at night wins`);
-    } else if (!sc.objectives.length && !sc.tutorial) this.objText.setText(`Objective, until night after turn ${sc.turnLimit}\n★ Break the enemy army`);
+      this.objText.setText(`Objective, ${sc.clock ? `when turn ${sc.turnLimit} is over` : `at night after turn ${sc.turnLimit}`}\n★ ${sc.contest.name}: ${h ? `${SIDE_COLORS[h].name} hold it` : 'nobody holds it'}\n★ Whoever holds it ${sc.clock ? 'then' : 'at night'} wins`);
+    } else if (!sc.objectives.length && !sc.tutorial) this.objText.setText(`Objective, ${until}\n★ Break the enemy army`);
     else this.objText.setText(inWords(heading));
     const hold = this.holdLine();
     if (hold && !this.objRows.length) this.objText.setText(`${this.objText.text}\n${hold}`);

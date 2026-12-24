@@ -1,6 +1,7 @@
 // A random battle: map, armies, mission and story made up from one number, so the same number always makes the
 // same battle (a saved random battle is rebuilt from its id). Everyone in it is made up.
 
+import { darkAt, daylight } from '../engine/clock';
 import { BONUS_EFFECT, type BonusKind } from '../engine/bonus';
 import { TERRAIN } from '../engine/data';
 import type { AIOrder, Character, DialogLine, MapLabel, Point, Reinforcement, Scenario, Side, UnitSpec, UnitType } from '../engine/types';
@@ -284,7 +285,48 @@ export const DRY_CHANCE = 0.25;
 export const RAIN_CHANCE = 0.15;
 const RAIN_CUT = 0.2;
 
-export function randomBattle(seed: number): Scenario {
+/** When a random battle can start. Each turn takes three quarters of an hour, so some run into the night, or out of it. */
+export const STARTS = ['before dawn', 'dawn', 'morning', 'noon', 'afternoon', 'late afternoon', 'evening'] as const;
+const HOURS_A_TURN = 0.75;
+
+export const randomBattle = (seed: number): Scenario => timed(seed, weathered(seed));
+
+/** The battle at a time of day of its own, from dice of its own like the weather. One that starts in the morning lasts until night. */
+function timed(seed: number, battle: Scenario): Scenario {
+  const start = makeRng(Math.imul(seed, 1597334677) ^ 0xc10c).pick([...STARTS]);
+  if (start === 'morning') return battle;
+  const month = MONTHS.findIndex((m) => battle.date.startsWith(m));
+  const { rise, set } = daylight(month);
+  const from = { 'before dawn': rise - 1.5, dawn: rise, noon: 12, afternoon: 13.5, 'late afternoon': set - 1.5, evening: set - 0.5 }[start];
+  const turns = Array.from({ length: battle.turnLimit }, (_, i) => i + 1);
+  const nights = turns.filter((t) => darkAt(from + HOURS_A_TURN * (t - 1), month));
+  const line = `The battle starts ${{ 'before dawn': 'before dawn', dawn: 'at dawn', noon: 'at noon', afternoon: 'in the afternoon', 'late afternoon': 'late in the afternoon', evening: 'in the evening' }[start]}.`;
+  const told = untilTheEnd(battle);
+  const brief = (lines: string[]) => lines.flatMap((l) => (l.startsWith('VICTORY') ? [line, l] : [l]));
+  return { ...told, clock: { from, each: HOURS_A_TURN }, ...(nights.length ? { nights } : {}), briefing: { union: brief(told.briefing.union), confederate: brief(told.briefing.confederate) } };
+}
+
+/** What is said of nightfall, for a battle that doesn't end with it: it is over after its last turn. */
+function untilTheEnd<T>(it: T): T {
+  if (typeof it === 'string') {
+    return it
+      .replace(/until night after turn (\d+)/g, 'until turn $1 is over')
+      .replace(/before night after turn (\d+)/g, 'before turn $1 is over')
+      .replace(/at night after turn (\d+)/g, 'when turn $1 is over')
+      .replace(/until night/g, 'to the end')
+      .replace(/before night/g, 'before time runs out')
+      .replace(/night falls first/g, 'time runs out first')
+      .replace(/at nightfall/g, 'at the end')
+      .replace(/turns to dark!/g, 'turns to go!')
+      .replace(/rolled out this morning/g, 'rolled out today')
+      .replace(/^Noon\. (\w)/, (_, c: string) => c.toUpperCase()) as T;
+  }
+  if (Array.isArray(it)) return it.map(untilTheEnd) as T;
+  if (it && typeof it === 'object') return Object.fromEntries(Object.entries(it).map(([k, v]) => [k, untilTheEnd(v as unknown)])) as T;
+  return it;
+}
+
+function weathered(seed: number): Scenario {
   const battle = calmBattle(seed);
   if (battle.snow) return battle;
   // from dice of its own, so that a number still makes the same map and armies as before there was weather

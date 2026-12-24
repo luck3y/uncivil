@@ -835,7 +835,7 @@ export function endTurn(state: GameState): TurnStartInfo {
       state.result ??= {
         winner: sc.turnLimitWinner,
         reason: 'turnLimit',
-        detail: sc.exit && !sc.nightfall ? `Night fell before ${sc.exit.what.replace(/^The /, 'the ')} could get away.` : sc.nightfall ?? (sc.protect ? (sc.protect.wagons ? 'The wagons got through.' : 'The civilians are safe.') : `The day ends with the field in ${sc.turnLimitWinner === 'union' ? 'Union' : 'Confederate'} hands.`),
+        detail: sc.exit && !sc.nightfall ? `${sc.clock ? 'Time ran out' : 'Night fell'} before ${sc.exit.what.replace(/^The /, 'the ')} could get away.` : sc.nightfall ?? (sc.protect ? (sc.protect.wagons ? 'The wagons got through.' : 'The civilians are safe.') : `The day ends with the field in ${sc.turnLimitWinner === 'union' ? 'Union' : 'Confederate'} hands.`),
         ...(sc.contest ? atNightfall(state) : {}),
       };
       return { arrived: [], events: [] };
@@ -919,7 +919,8 @@ function atNightfall(state: GameState): { winner: Side; detail: string } {
   const c = state.scenario.contest!;
   const holder = contestHolder(state);
   const winner = holder ?? state.scenario.turnLimitWinner;
-  return { winner, detail: holder ? `${c.name} is in ${holder === 'union' ? 'Union' : 'Confederate'} hands at nightfall.` : `Neither side holds ${c.name.replace(/^The /, 'the ')} at nightfall.` };
+  const when = state.scenario.clock ? 'the end' : 'nightfall';
+  return { winner, detail: holder ? `${c.name} is in ${holder === 'union' ? 'Union' : 'Confederate'} hands at ${when}.` : `Neither side holds ${c.name.replace(/^The /, 'the ')} at ${when}.` };
 }
 
 /** Whether a unit standing where it is leaves the map now. */
