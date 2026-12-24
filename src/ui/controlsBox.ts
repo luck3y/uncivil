@@ -1,5 +1,6 @@
 // The window where the player sets the keys (controls.ts), from the options.
-import { keyName, keyOf, keysOf, resetKeys, setKey, SLOTS, type Action } from './controls';
+import { keyName, keyOf, keysOf, PAD_SLOT, resetKeys, setKey, SLOTS, type Action } from './controls';
+import { catchButton, CLICK } from './gamepad';
 import { add, openBox } from './pageBox';
 
 export function openControlsBox(actions: readonly (Action & { group: string })[], changed: () => void) {
@@ -11,8 +12,13 @@ export function openControlsBox(actions: readonly (Action & { group: string })[]
     if (!waiting) return;
     e.preventDefault();
     e.stopImmediatePropagation();
+    // waiting for a button of a controller: a key only calls it off
+    if (waiting.slot === PAD_SLOT) return void (e.key === 'Escape' && wait(null));
     const key = keyOf(e);
-    if (!key) return; // Shift or the like: still waiting
+    if (key) take(key); // not for Shift or the like: still waiting
+  };
+  const take = (key: string) => {
+    if (!waiting) return;
     const { id, slot, button } = waiting;
     waiting = null;
     const losers = setKey(id, slot, key);
@@ -21,14 +27,22 @@ export function openControlsBox(actions: readonly (Action & { group: string })[]
     button.focus();
     changed();
   };
+  const wait = (what: typeof waiting) => {
+    waiting = what;
+    catchButton(what?.slot === PAD_SLOT ? take : null);
+    says.textContent = what ? `Press a ${what.slot === PAD_SLOT ? 'button on the controller' : 'key'}, or click here again to leave it as it is.` : '';
+    redraw();
+  };
   window.addEventListener('keydown', onKey, true);
   const close = () => {
     window.removeEventListener('keydown', onKey, true);
+    catchButton(null);
     ui.close();
   };
   const ui = openBox('Controls', close);
-  add(ui.box, 'p', 'Click a key, then press the one you want in its place. Every action can have two.');
-  const parts = add(ui.box, 'div', '', 'parts');
+  ui.box.style.width = 'min(980px, 96vw)';
+  add(ui.box, 'p', 'Click a key, then press the one you want in its place. Every action can have two, and in the third column a button of a controller. There, the left stick and the D-pad move the pointer, and the right stick scrolls.');
+  const parts = add(ui.box, 'div', '', 'parts wide');
   for (const group of new Set(actions.map((a) => a.group))) {
     const part = add(parts, 'fieldset');
     add(part, 'legend', group);
@@ -37,24 +51,22 @@ export function openControlsBox(actions: readonly (Action & { group: string })[]
       add(line, 'span', a.name);
       for (let slot = 0; slot < SLOTS; slot++) {
         const button = add(line, 'button');
+        if (a.id === CLICK && slot !== PAD_SLOT) button.style.visibility = 'hidden'; // the mouse has that
+        if (slot === PAD_SLOT) button.style.marginLeft = '10px';
         const draw = () => {
           const here = waiting?.button === button;
           const key = keysOf(a.id)[slot];
           button.textContent = here ? 'Press…' : key ? keyName(key) : '–';
           button.className = here ? 'yes' : '';
-          button.setAttribute('aria-label', `${a.name}, key ${slot + 1}: ${here ? 'press a key' : key ? keyName(key) : 'none'}`);
+          button.setAttribute('aria-label', `${a.name}, ${slot === PAD_SLOT ? 'controller' : `key ${slot + 1}`}: ${here ? 'press a key' : key ? keyName(key) : 'none'}`);
         };
-        button.onclick = () => {
-          waiting = waiting?.button === button ? null : { button, id: a.id, slot };
-          says.textContent = waiting ? 'Press a key, or click here again to leave it as it is.' : '';
-          redraw();
-        };
+        button.onclick = () => wait(waiting?.button === button ? null : { button, id: a.id, slot });
         redraws.push(draw);
       }
       const none = add(line, 'button', '✕');
       none.setAttribute('aria-label', `${a.name}: no keys`);
       none.onclick = () => {
-        waiting = null;
+        wait(null);
         for (let slot = 0; slot < SLOTS; slot++) setKey(a.id, slot, '');
         says.textContent = '';
         redraw();
@@ -67,8 +79,8 @@ export function openControlsBox(actions: readonly (Action & { group: string })[]
   says.setAttribute('role', 'status');
   says.style.minHeight = '24px';
   const buttons = add(ui.box, 'div', '', 'buttons');
-  add(buttons, 'button', 'Standard keys').onclick = () => {
-    waiting = null;
+  add(buttons, 'button', 'Standard controls').onclick = () => {
+    wait(null);
     resetKeys();
     says.textContent = '';
     redraw();

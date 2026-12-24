@@ -48,6 +48,7 @@ import {
   inCare,
   isKeyUnit,
   mayLeave,
+  moveAndAttack,
   reachableTiles,
   scattered,
   contestHolder,
@@ -112,7 +113,8 @@ import { dialogPanel, makeButton, makeScrollbar, panel, type Button, type Scroll
 import { inWords, isTap, onPoint, touching } from '../ui/touch';
 import { PhoneView } from '../ui/phoneView';
 import { openOnMenu } from '../ui/saveMenu';
-import { onAction, withKeys } from '../ui/controls';
+import { controlsVersion, onAction, withKeys, type Place as PadPlace } from '../ui/controls';
+import type { Grid } from '../ui/gamepad';
 
 type InputMode = 'idle' | 'selected' | 'menu' | 'targeting' | 'endWarning' | 'busy' | 'over';
 type Controller = 'human' | 'ai';
@@ -2657,6 +2659,24 @@ export class BattleScene extends Phaser.Scene {
   private backBtn: Button | null = null;
   private keysHint: Phaser.GameObjects.Text | null = null;
   private keysWords = '';
+  private keysNamed = 0;
+
+  /** The keys at the top of the screen, as the player set them, or the buttons of a controller. */
+  private nameKeys() {
+    this.keysNamed = controlsVersion();
+    if (!this.film) this.keysHint?.setText(withKeys(this.keysWords));
+  }
+
+  // for a controller (ui/gamepad.ts)
+  padPlace(): PadPlace {
+    return this.player ? 'replay' : 'battle';
+  }
+
+  /** The map, for the D-pad to go tile by tile; not while something lies over it. */
+  padGrid(): Grid | null {
+    const covered = this.phone.active || this.optionsOpen() || this.children.list.some((o) => o instanceof Phaser.GameObjects.Container && o.depth >= 150 && o.visible && o.list.length > 0);
+    return covered ? null : { x: MAP_X, y: MAP_Y, size: TILE, width: this.state.scenario.width, height: this.state.scenario.height };
+  }
 
   private get canGoBack(): boolean {
     return ['selected', 'menu', 'targeting'].includes(this.mode) || (this.mode === 'idle' && !!(this.enemyPreview || this.pinned));
@@ -2731,7 +2751,7 @@ export class BattleScene extends Phaser.Scene {
       // the options can change the voices in the middle of a battle (update redraws the units for a new style)
       refresh: () => {
         this.voiceLabel?.setText(inWords(this.voiceLabelText()));
-        if (!this.film) this.keysHint?.setText(withKeys(this.keysWords));
+        this.nameKeys();
       },
       end: () => this.askToEnd(),
       labels: () => labelKinds(this.ownSide, this.state),
@@ -3016,6 +3036,8 @@ export class BattleScene extends Phaser.Scene {
       const stars = veteranStars(this.state, focus);
       if (stars) out.push(`Veteran ${'★'.repeat(stars)}  ·  +${Math.round(stars * VETERAN_BONUS * 100)}% damage`);
       if (!firing) out.push(`${isAground(this.state, focus) ? 'Cannot move' : `Move ${moveOf(this.state, focus)}`}  ·  ${r.max < r.min ? 'Cannot fight' : `Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}`}${focus.acted ? '  ·  done' : ''}`);
+      const both = moveAndAttack(this.state, focus);
+      if (both && !firing) out.push(both);
       const armor = armorOf(this.state, focus);
       if (armor) out.push(`${!isBoat(focus) ? this.state.scenario.armorName ?? 'Good cover' : focus.type === 'ironclad' ? 'Heavy armor' : isRam(this.state, focus) ? 'Thick timber sides' : 'Shallow water around her'}: -${Math.round(armor * 100)}% damage taken`);
       const hot = Math.round(fireChance(this.state, focus) * 100);
@@ -3674,6 +3696,7 @@ export class BattleScene extends Phaser.Scene {
       this.rebuildUnits();
       this.refreshInfo();
     }
+    if (this.keysNamed !== controlsVersion()) this.nameKeys();
     if (!this.dialogResolve || !this.lineTimer) return;
     const skipping = (this.telling && this.skippingStory()) || (this.note !== null && getSkipNotes()) || (!!this.player && !this.replayTalk);
     if (skipping && !this.optionsOpen()) {

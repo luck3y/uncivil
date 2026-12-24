@@ -260,9 +260,11 @@ Pressed on the title screen, the crab rises beside the cannon, or as often betwe
 warning. From then on, until the game is closed or reloaded, the main menu has a **Get Crabby** button of its own. About one crab in twenty
 (`BALLAD_ODDS` in `src/ui/crab.ts`), there or in a battle, recites the Ballad of the Crab instead, after a false start, one box at a time, gurgling every syllable of it. Balance tests never get one.
 
-## Keys
+## Keys and controllers
 
 The keys named here are the standard ones. **Controls** in the Options window has them all, two for each action if you like, and a way back to the standard ones. A key that is given to a second action in the same place is taken from the first, and the window says so. The instructions in the game name the keys you chose. (`src/ui/controls.ts`; the list of actions is in `src/ui/actions.ts`.)
+
+A **controller** plays the whole game (`src/ui/gamepad.ts`). The left stick moves a pointer, the D-pad moves it a tile at a time on the map and from button to button elsewhere, and the right stick scrolls. On an Xbox controller **A** clicks, **B** goes back, **Y** ends the turn, **X** undoes, **LB** and **RB** go through your units, and **Menu** goes on; all of these can be changed in the same window. While you use a controller, the instructions name its buttons, by their PlayStation names on one of those. The browser only notices a controller once you press a button on it.
 
 ## Dialog voices
 

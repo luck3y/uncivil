@@ -1,14 +1,35 @@
 import { describe, expect, it } from 'vitest';
 import { performAction } from '../src/engine/actions';
 import { backTo, momentOf } from '../src/engine/keep';
-import { attack, canCounter, capture, computeDamage, endTurn, forecast, moveUnit, reachableTiles, strength, targetsFrom } from '../src/engine/rules';
-import type { Scenario } from '../src/engine/types';
+import { attack, canCounter, capture, computeDamage, endTurn, forecast, moveAndAttack, moveUnit, reachableTiles, strength, targetsFrom } from '../src/engine/rules';
+import { UNIT_STATS } from '../src/engine/data';
+import type { Scenario, UnitType } from '../src/engine/types';
 import { aidLeft } from '../src/engine/works';
 import { field, the, u } from './field';
 
 const open = (w: number, h = 3) => Array.from({ length: h }, () => '.'.repeat(w));
 const goal: Scenario['objectives'] = [{ id: 'hill', name: 'The hill', x: 1, y: 1, owner: 'confederate', capturedBy: 'union' }];
 const canReach = (s: ReturnType<typeof field>, id: string, x: number, y: number) => reachableTiles(s, the(s, id)).has(`${x},${y}`);
+
+describe('what the side panel says about moving and attacking', () => {
+  it.each(Object.keys(UNIT_STATS) as UnitType[])('is true of %s', (type) => {
+    const stats = UNIT_STATS[type];
+    const map = stats.guns && (type === 'ironclad' || type === 'gunboat') ? ['wwwwwwwww'] : ['.........'];
+    // the enemy is at the right distance after one step
+    const s = field(map, [u('me', 'union', 0, 0, type), u('foe', 'confederate', 1 + Math.max(1, stats.minRange), 0, map[0][0] === 'w' ? 'gunboat' : 'infantry')]);
+    const says = moveAndAttack(s, the(s, 'me'));
+    if (stats.maxRange < stats.minRange) return expect(says).toBe('');
+    moveUnit(s, the(s, 'me'), 1, 0);
+    const can = targetsFrom(s, the(s, 'me'), the(s, 'me')).length > 0;
+    expect(says).toBe(can ? 'Can move and attack in one turn' : 'Can move or attack, not both in one turn');
+    expect(moveAndAttack(s, the(s, 'me'))).toBe(can ? says : 'Has moved, so it cannot attack this turn');
+  });
+
+  it('is that sharpshooters, artillery and mortars cannot do both', () => {
+    const s = field(open(9), [u('a', 'union', 0, 0, 'sharpshooter'), u('b', 'union', 0, 1, 'artillery'), u('c', 'union', 0, 2, 'mortar'), u('d', 'union', 1, 0, 'horse'), u('foe', 'confederate', 8, 1)]);
+    expect(['a', 'b', 'c', 'd'].map((id) => moveAndAttack(s, the(s, id)).startsWith('Can move or attack'))).toEqual([true, true, true, false]);
+  });
+});
 
 describe('moving', () => {
   it('goes as far as the unit can: 3 for infantry, 6 for cavalry', () => {

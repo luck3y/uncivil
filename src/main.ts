@@ -13,6 +13,7 @@ import { startFarGuns } from './audio/farGuns';
 import { watchColors } from './ui/colorFilter';
 import { loadFonts } from './ui/fonts';
 import { watchErrors } from './ui/bugReport';
+import { startGamepad } from './ui/gamepad';
 import { fillScreenWhenInstalled } from './ui/fullscreen';
 import { startOffline } from './ui/offline';
 import { updateAtStart } from './ui/update';
@@ -47,6 +48,7 @@ void Promise.all([updateAtStart(), loadFonts()]).then(([reloading]) => {
   // window over the game would work the button behind it. (It still hears the mouse let go, so nothing stays pressed.)
   for (const type of ['mousedown', 'touchstart']) document.addEventListener(type, (e) => e.target !== game.canvas && e.stopPropagation());
   watchColors(game);
+  startGamepad(game);
   startFarGuns();
   startOffline();
   fillScreenWhenInstalled();

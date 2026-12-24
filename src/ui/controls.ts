@@ -12,11 +12,17 @@ export interface Action {
   name: string;
   /** Its standard keys, at most two, as `keyOf` names them. */
   keys: readonly string[];
+  /** Its standard button on a controller, one of PAD_BUTTONS. */
+  button?: string;
   places: readonly Place[];
 }
 
-/** Keys that an action can have. */
-export const SLOTS = 2;
+/** What an action can have: two keys, and then a button of a controller. */
+export const SLOTS = 3;
+export const PAD_SLOT = 2;
+/** The buttons of a controller, in the browser's order, by the names on an Xbox one. The D-pad comes after them, and always moves. */
+export const PAD_BUTTONS = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'LS', 'RS'].map((b) => `Pad ${b}`);
+const PLAYSTATION = ['Cross', 'Circle', 'Square', 'Triangle', 'L1', 'R1', 'L2', 'R2', 'Share', 'Options', 'L3', 'R3'];
 const KEY = 'uncivil.keys';
 
 let actions: readonly Action[] = [];
@@ -45,11 +51,14 @@ export function defineActions(list: readonly Action[]) {
 
 export const allActions = () => actions;
 const find = (id: string) => actions.find((a) => a.id === id);
+/** What it has when the player changed nothing, by place. */
+const standardOf = (a: Action | undefined): string[] => [a?.keys[0] ?? '', a?.keys[1] ?? '', a?.button ?? ''];
 
-/** An action's keys, by place: '' where there is none. */
+/** An action's keys and its button, by place: '' where there is none. */
 export function keysOf(id: string): string[] {
-  const keys = own.get(id) ?? find(id)?.keys ?? [];
-  return Array.from({ length: SLOTS }, (_, i) => keys[i] ?? '');
+  const standard = standardOf(find(id));
+  const keys = own.get(id) ?? standard;
+  return standard.map((k, i) => keys[i] ?? k); // stored before there were buttons: the standard one
 }
 
 function store() {
@@ -62,8 +71,8 @@ function store() {
 }
 
 function put(id: string, keys: string[]) {
-  const standard = find(id)?.keys ?? [];
-  if (keys.every((k, i) => k === (standard[i] ?? ''))) own.delete(id);
+  const standard = standardOf(find(id));
+  if (keys.every((k, i) => k === standard[i])) own.delete(id);
   else own.set(id, keys);
 }
 
@@ -79,12 +88,30 @@ export function setKey(id: string, slot: number, key: string): Action[] {
   for (const a of losers) put(a.id, keysOf(a.id).map((k) => (k === key ? '' : k)));
   put(id, keysOf(id).map((k, i) => (i === slot ? key : key && k === key ? '' : k)));
   store();
+  version++;
   return losers;
 }
 
 export function resetKeys() {
   own.clear();
+  version++;
   store();
+}
+
+/** The actions that a controller's button does in a place. */
+export const actionsOf = (button: string, place: Place): string[] => actions.filter((a) => a.places.includes(place) && keysOf(a.id)[PAD_SLOT] === button).map((a) => a.id);
+
+let pad = false;
+let sony = false;
+let version = 0;
+/** Goes up when a text that names a key has to be written again. */
+export const controlsVersion = () => version;
+/** Whether the player is using a controller just now, and which: the texts name its buttons then. */
+export function setPadInUse(on: boolean, name = '') {
+  if (on) sony = /sony|054c|dualshock|dualsense|playstation/i.test(name);
+  if (on === pad) return;
+  pad = on;
+  version++;
 }
 
 type Pressed = Pick<KeyboardEvent, 'key' | 'code' | 'ctrlKey' | 'altKey' | 'metaKey'>;
@@ -99,11 +126,15 @@ export function keyOf(e: Pressed): string {
 }
 
 const NAMES: Record<string, string> = { Escape: 'Esc', ArrowLeft: 'Left', ArrowRight: 'Right', ArrowUp: 'Up', ArrowDown: 'Down', PageUp: 'Page Up', PageDown: 'Page Down', Delete: 'Del', Insert: 'Ins' };
-export const keyName = (key: string) => NAMES[key] ?? key;
+export const keyName = (key: string) => {
+  const button = PAD_BUTTONS.indexOf(key);
+  return button >= 0 ? (sony ? PLAYSTATION[button] : key.slice(4)) : (NAMES[key] ?? key);
+};
 
-/** The key to name in a text for an action: its first, or "no key". */
+/** The key to name in a text for an action: its first, or "no key". Its button, if there is one, while a controller is in use. */
 export function keyFor(id: string): string {
-  const key = keysOf(id).find((k) => k);
+  const keys = keysOf(id);
+  const key = (pad && keys[PAD_SLOT]) || keys.slice(0, PAD_SLOT).find((k) => k);
   return key ? keyName(key) : 'no key';
 }
 

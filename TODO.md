@@ -36,11 +36,6 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 - [ ] **Losses carry over** often hits its 60% floor in computer-vs-computer campaigns (the battles are bloody). Tune `WEAR` and `MIN_READY` after some real play.
 - [ ] Balance the battles with the campaign rules on: veterans and promotions make the winning side stronger over time.
 
-## Options
-
-- [ ] **Controller support**: a cursor on the map, select, back and end turn, with buttons that can be set in the Controls window, beside the keys.
-- [ ] What comes after, too, as general pieces, with what belongs to the Civil War passed in as data (see the engine, below).
-
 ## The engine
 
 - [ ] **Take out what belongs to the Civil War**, so that the core can serve games in other settings with art and sound of their own. As a piece of work of its own right before the next setting starts, probably Rome: a second one shows best where the line goes. To separate: the scenarios and the history, the two sides (`union` and `confederate` are all through the code), the kinds of units, the art and the sound, the dialog, and the color filters, which are fitted to this game's colors.
