@@ -148,7 +148,7 @@ export interface Character {
   bonus?: { kind: 'march' | 'attack' | 'defend' | 'guns'; name: string };
   /** Ids of the units this character leads, highlighted on the map while they speak. */
   units?: string[];
-  /** Where they are while none of their units is on the map: a tile, which may lie beyond the edge, or a unit they are with. */
+  /** Where they are while none of their units is on the map: a unit they are with, or a tile, shown at the edge on that side. */
   at?: Point | string;
 }
 
@@ -173,7 +173,7 @@ export interface DialogLine {
   to?: string;
   /** Places it is about, by map label or tile. Labels that the text names are found without this. */
   places?: (string | Point)[];
-  /** Where the speaker is for this line, when that is not where their units are. */
+  /** Where the speaker is for this line, when that is not where their units are. Shown at the edge of the map on that side. */
   from?: Point;
   /** Professor Lowe's balloon hangs over the map for this line, with him in it doing this. It floats in for the first such line, and away after the last. */
   balloon?: 'telescope' | 'notebook' | 'pointing';

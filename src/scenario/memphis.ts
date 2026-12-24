@@ -116,7 +116,7 @@ export const MEMPHIS: Scenario = {
     { id: 'ellet', name: 'Charles Ellet Jr.', title: 'Col., commanding the ram fleet', side: 'union', units: ['u_queen'] },
     { id: 'awellet', name: 'Alfred W. Ellet', title: 'Lt. Col., in the ram Monarch', side: 'union', units: ['u_monarch', 'u_lancaster', 'u_switzerland'], at: 'u_monarch' },
     { id: 'jemontgomery', name: 'James E. Montgomery', title: 'Capt., River Defense Fleet', side: 'confederate', units: ['c_thompson', 'c_lovell', 'c_beauregard', 'c_sumter', 'c_bragg', 'c_vandorn', 'c_price', 'c_rebel'], at: 'c_rebel' },
-    { id: 'mjthompson', name: 'M. Jeff Thompson', title: 'Brig. Gen., Missouri State Guard', side: 'confederate', at: { x: 16, y: 9 } },
+    { id: 'mjthompson', name: 'M. Jeff Thompson', title: 'Brig. Gen., Missouri State Guard', side: 'confederate', at: { x: 24, y: 9 } },
     { id: 'narrator', name: 'June 1862', title: '', side: 'neutral' },
   ],
 

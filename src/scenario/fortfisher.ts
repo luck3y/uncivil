@@ -149,7 +149,7 @@ export const FORT_FISHER: Scenario = {
     { id: 'gpennypacker', name: 'Galusha Pennypacker', title: 'Col., 2nd Brigade', side: 'union', units: ['u_97pa', 'u_203pa', 'u_47ny'] },
     { id: 'wlamb', name: 'William Lamb', title: 'Col., commanding Fort Fisher', side: 'confederate', units: ['c_36nc', 'c_40nc', 'c_1ncbn', 'c_10nc', 'c_landguns', 'c_bastion', 'c_13nc'] },
     { id: 'whiting', name: 'W. H. C. Whiting', title: 'Maj. Gen., who came to share its fate', side: 'confederate', units: ['c_seaguns', 'c_mound', 'c_buchanan', 'c_cmarines', 'c_21sc'] },
-    { id: 'bragg', name: 'Braxton Bragg', title: 'Gen., by telegraph', side: 'confederate' },
+    { id: 'bragg', name: 'Braxton Bragg', title: 'Gen., by telegraph', side: 'confederate', at: { x: -3, y: 7 } },
     { id: 'narrator', name: 'January 1865', title: '', side: 'neutral' },
   ],
 

@@ -106,7 +106,8 @@ import { labelVersion, setOwnSide } from '../ui/labelColors';
 import { labelKinds } from '../ui/labelKinds';
 import { drawChain } from '../ui/chain';
 import { drawPlans } from '../ui/plans';
-import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, whereabouts, type Marker, type Place } from '../ui/whereabouts';
+import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, type Marker, type Place } from '../ui/whereabouts';
+import { whereabouts } from '../ui/bubble';
 import { inOrder, makeRoster } from '../ui/roster';
 import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeHelp } from '../ui/help';
@@ -3538,10 +3539,11 @@ export class BattleScene extends Phaser.Scene {
     // nor the balloon: a place hidden under the box can be seen again after it
     if (this.balloon) spots.push(...this.balloon.tiles, ...this.balloon.tiles);
     // nor the edge of the map where the portrait of someone beyond it goes
-    for (const { spot } of about.markers) {
+    for (const { spot, speaking } of about.markers) {
       const { width, height } = this.state.scenario;
       const edge = { x: Phaser.Math.Clamp(spot.x, 0, width - 1), y: Phaser.Math.Clamp(spot.y, 0, height - 1) };
       spots.push(edge, edge, edge);
+      if (speaking) spots.push(edge); // if only one of the two can be seen, it is whoever speaks
     }
     // a line about the reinforcement arrows must not cover them
     if (!this.note && /\barrows?\b/i.test(line.text)) for (const a of this.arrivals) spots.push(a.tile, a.tile, a.tile);

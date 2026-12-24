@@ -186,12 +186,12 @@ export const CHICKAMAUGA: Scenario = {
 
   characters: [
     { id: 'rosecrans', name: 'William Rosecrans', title: 'Maj. Gen., Army of the Cumberland', side: 'union', at: { x: 6, y: 10 } },
-    { id: 'garfield', name: 'James A. Garfield', title: 'Brig. Gen., chief of staff', side: 'union', at: { x: 8, y: 10 } },
+    { id: 'garfield', name: 'James A. Garfield', title: 'Brig. Gen., chief of staff', side: 'union', at: { x: -3, y: 10 } },
     { id: 'thomas', name: 'George H. Thomas', title: 'Maj. Gen., Fourteenth Corps', side: 'union', units: ['u_croxton', 'u_vanderveer', 'u_kingj', 'u_scribner', 'u_church', 'u_turchin', 'u_stanley', 'u_willich', 'u_baldwin', 'u_hazen', 'u_grose'] },
     { id: 'woodt', name: 'Thomas J. Wood', title: 'Brig. Gen., division commander', side: 'union', units: ['u_harker', 'u_buell'] },
     { id: 'wilder', name: 'John T. Wilder', title: 'Col., the Lightning Brigade', side: 'union', units: ['u_wilder'] },
     { id: 'granger', name: 'Gordon Granger', title: 'Maj. Gen., Reserve Corps', side: 'union', units: ['u_whitaker', 'u_mitchell'] },
-    { id: 'bragg', name: 'Braxton Bragg', title: 'Gen., Army of Tennessee', side: 'confederate', at: { x: 18, y: 12 } },
+    { id: 'bragg', name: 'Braxton Bragg', title: 'Gen., Army of Tennessee', side: 'confederate', at: { x: 24, y: 12 } },
     { id: 'forrest', name: 'Nathan Bedford Forrest', title: 'Brig. Gen., cavalry', side: 'confederate', units: ['c_davidson', 'c_wilson', 'c_morton'] },
     { id: 'polk', name: 'Leonidas Polk', title: 'Lt. Gen., right wing', side: 'confederate', units: ['c_jackson', 'c_smith', 'c_govan', 'c_walthall'] },
     { id: 'cleburne', name: 'Patrick Cleburne', title: 'Maj. Gen., division commander', side: 'confederate', units: ['c_lpolk', 'c_wood', 'c_deshler', 'c_semple'] },

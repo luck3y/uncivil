@@ -136,7 +136,7 @@ export const FORT_SANDERS: Scenario = {
 
   characters: [
     { id: 'burnside', name: 'Ambrose Burnside', title: 'Maj. Gen., Army of the Ohio', side: 'union', at: { x: 18, y: 8 } },
-    { id: 'ferrero', name: 'Edward Ferrero', title: 'Brig. Gen., 1st Division, IX Corps', side: 'union', at: { x: 9, y: 8 } },
+    { id: 'ferrero', name: 'Edward Ferrero', title: 'Brig. Gen., 1st Division, IX Corps', side: 'union', at: { x: 22, y: 8 } },
     { id: 'snbenjamin', name: 'Samuel N. Benjamin', title: 'Lt., 2nd U.S. Artillery, in charge of the fort', side: 'union', units: ['u_benjamin'], at: { x: 9, y: 6 } },
     { id: 'poe', name: 'Orlando M. Poe', title: 'Capt., Chief Engineer', side: 'union', units: ['u_poe'], at: { x: 13, y: 7 } },
     { id: 'fwjudge', name: 'Francis W. Judge', title: 'First Sgt., 79th New York Highlanders', side: 'union', units: ['u_79left', 'u_79right'] },

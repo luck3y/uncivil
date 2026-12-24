@@ -140,3 +140,19 @@ test('a key that the player chose ends the turn, and the standard one no longer 
   await game.page.keyboard.press('u');
   await game.sees('End turn anyway (U)');
 });
+
+test('Space goes on with the dialog, and leaves the page where it is', async ({ game }) => {
+  await game.start(BATTLE, 'Command the Union');
+  await game.press('To battle');
+  const line = () => game.battle((b) => (b as unknown as { dialogLine: { text: string } | null }).dialogLine?.text ?? '');
+  await expect.poll(line).not.toBe('');
+  const first = await line();
+  await expect
+    .poll(async () => {
+      await game.page.keyboard.press('Space');
+      await game.frames(2);
+      return line();
+    })
+    .not.toBe(first);
+  expect(await game.page.evaluate(() => window.scrollY)).toBe(0);
+});

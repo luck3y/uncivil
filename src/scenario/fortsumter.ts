@@ -120,7 +120,7 @@ export const FORT_SUMTER: Scenario = {
   ],
 
   characters: [
-    { id: 'anderson', name: 'Robert Anderson', title: 'Maj., commanding Fort Sumter', side: 'union', at: { x: 11, y: 6 } },
+    { id: 'anderson', name: 'Robert Anderson', title: 'Maj., commanding Fort Sumter', side: 'union', at: 'u_seymour' },
     { id: 'doubleday', name: 'Abner Doubleday', title: 'Capt., Company E, 1st U.S. Artillery', side: 'union', units: ['u_doubleday'] },
     { id: 'seymour', name: 'Truman Seymour', title: 'Capt., Company H, 1st U.S. Artillery', side: 'union', units: ['u_seymour'] },
     { id: 'jcdavis', name: 'Jefferson C. Davis', title: '1st Lt., 1st U.S. Artillery (no relation)', side: 'union', units: ['u_davis'] },

@@ -193,7 +193,7 @@ export const GETTYSBURG: Scenario = {
     { id: 'hancock', name: 'Winfield S. Hancock', title: 'Maj. Gen., Second Corps', side: 'union', units: ['u_webb', 'u_hays', 'u_harrow', 'u_kelly', 'u_hazard', 'u_stannard'] },
     { id: 'sickles', name: 'Daniel Sickles', title: 'Maj. Gen., Third Corps', side: 'union', units: ['u_ward', 'u_graham', 'u_carr'] },
     { id: 'chamberlain', name: 'Joshua Chamberlain', title: 'Col., 20th Maine', side: 'union', units: ['u_vincent'] },
-    { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate', at: { x: 7, y: 7 } },
+    { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate', at: { x: -3, y: 7 } },
     { id: 'aphill', name: 'A. P. Hill', title: 'Lt. Gen., Third Corps', side: 'confederate', units: ['c_archer', 'c_davis', 'c_pettigrew', 'c_brock', 'c_perrin', 'c_scales', 'c_wilcox', 'c_wright'] },
     { id: 'ewell', name: 'Richard Ewell', title: 'Lt. Gen., Second Corps', side: 'confederate', units: ['c_daniel', 'c_iverson', 'c_doles', 'c_gordon', 'c_hays', 'c_avery', 'c_steuart', 'c_jones', 'c_nicholls'] },
     { id: 'longstreet', name: 'James Longstreet', title: 'Lt. Gen., First Corps', side: 'confederate', units: ['c_law', 'c_robertson', 'c_benning', 'c_kershaw', 'c_barksdale', 'c_alexander', 'c_dd_sharpshooters'] },

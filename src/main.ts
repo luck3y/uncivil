@@ -47,6 +47,14 @@ void Promise.all([updateAtStart(), loadFonts()]).then(([reloading]) => {
   // Phaser also hears presses beside its canvas, and gives them to whatever is there in the game: a press on a web page
   // window over the game would work the button behind it. (It still hears the mouse let go, so nothing stays pressed.)
   for (const type of ['mousedown', 'touchstart']) document.addEventListener(type, (e) => e.target !== game.canvas && e.stopPropagation());
+  // The browser scrolls the page with these keys, down to the text under the game. They are the game's, unless the player is
+  // typing, or has gone down to read that. Phaser does not hear a key that was stopped before it, so this must come after it.
+  game.events.once('ready', () =>
+    window.addEventListener('keydown', (e) => {
+      const page = e.target === document.body || e.target === game.canvas;
+      if (page && window.scrollY < 1 && [' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
+    }),
+  );
   watchColors(game);
   startGamepad(game);
   startFarGuns();
