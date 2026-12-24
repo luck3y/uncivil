@@ -9,11 +9,11 @@ import { nextAIAction } from '../src/engine/ai';
 import { unpackState } from '../src/engine/keep';
 import { endTurn } from '../src/engine/rules';
 import { medalCount, replaceMedals, starsFor } from '../src/medals';
-import { endOf } from '../src/replay';
+import { endOf, Player, Recorder, type Replay } from '../src/replay';
 import { readReplay, replayCode } from '../src/replays';
 import { readSave } from '../src/saves';
 import { findBattle } from '../src/scenario/index';
-import { start } from './playOut';
+import { playOut, start } from './playOut';
 
 const old = (name: string) => readFileSync(new URL(`./old/${name}`, import.meta.url), 'utf8');
 
@@ -46,6 +46,32 @@ describe('a replay from December 23, 2026', () => {
     expect(await readReplay(old('save-2026-12-23.json'))).toContain('saved game');
     expect(await readReplay(old('replay-2026-12-23.json').replace('"v":1', '"v":2'))).toContain('damaged');
     expect(await readReplay('hello')).toContain("isn't a Most Uncivil replay");
+  });
+});
+
+describe('a replay from before cover blocked a shot', () => {
+  /** How many of its steps go otherwise today, and have to be put right. */
+  const drift = (r: Replay) => {
+    const p = new Player(r);
+    const s = p.begin()!;
+    while (p.next) {
+      const { next, action } = p;
+      if (next === 'e') p.run(s, 'e', () => endTurn(s));
+      else p.run(s, 'a', () => performAction(s, action!));
+    }
+    return p.drifted;
+  };
+
+  it('goes as it did then, with units firing back over cover', () => {
+    // a battle by the rules of then: with many guns, and cover in their way
+    const s = start({ ...findBattle('port-hudson-1863')!, oldFire: true }, 'standard', 1);
+    const recorder = new Recorder(s, { battle: 'port-hudson-1863', mode: 'watch', annihilation: false, advanced: s.scenario.advanced!, build: 'test' });
+    playOut(s, recorder);
+    const now = recorder.finish(s.result, 1);
+    expect(now.fires).toBe(true); // those of today are marked
+    const { fires: _, ...then } = now;
+    expect(drift(now)).toBeGreaterThan(0); // by today's rules it goes otherwise
+    expect(drift(then)).toBe(0);
   });
 });
 

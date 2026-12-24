@@ -423,7 +423,7 @@ export function clearShot(state: GameState, from: Point, to: Point): boolean {
 
 /** Whether nothing stands in the way of this unit's fire. Mortars throw theirs over everything, and so do guns that fire over a hill (Scenario.blindFire). */
 export const canFireAt = (state: GameState, unit: Unit, from: Point, to: Point): boolean =>
-  unit.type === 'mortar' || isMortar(state, unit) || !!blindFire(state, unit) || clearShot(state, from, to);
+  !!state.scenario.oldFire || unit.type === 'mortar' || isMortar(state, unit) || !!blindFire(state, unit) || clearShot(state, from, to);
 
 /** `blind`: also as far as it can fire without seeing its target. */
 export function attackRange(state: GameState, unit: Unit, from: Point, blind = true): { min: number; max: number } {
@@ -634,7 +634,7 @@ export function attack(state: GameState, attacker: Unit, defender: Unit, outrigh
   const at = { x: defender.x, y: defender.y };
   if (usesPowder(state, attacker)) state.shotsFired = (state.shotsFired ?? 0) + 1;
   const damage = outright ? defender.hp : Math.min(defender.hp, computeDamage(state, attacker, attacker.hp, defender, defender.hp, luck));
-  const stun = state.scenario.calm ? 0 : stunChance(attacker, defender, damage);
+  const stun = state.scenario.oldFire ? 0 : stunChance(attacker, defender, damage);
   defender.hp -= damage;
   state.dealt[attacker.id] = (state.dealt[attacker.id] ?? 0) + damage;
   recordLoss(state, defender.side, defender.type, damage, defender.hp <= 0);

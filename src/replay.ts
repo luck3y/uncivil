@@ -24,7 +24,7 @@ export interface Replay {
   build: string;
   battle: string;
   mode: 'union' | 'confederate' | 'hotseat' | 'watch';
-  /** Fought since guns can stun and start fires (December 24, 2026). One without it is played without them. */
+  /** Fought since cover blocks a shot, and guns can stun and start fires (December 24, 2026). One without it is played without any of that. */
   fires?: boolean;
   /** The name of the campaign it was part of. */
   campaign?: string;
@@ -202,7 +202,7 @@ export class Player {
     // a picture of the ground as it was then must not be taken for the one of today
     const moved = r.map.join() !== sc.map.join();
     if (moved) sc = { ...sc, map: r.map, width: r.map[0].length, height: r.map.length, labels: r.labels, objectives: r.objectives, oldMap: stamp(r.map.join()) };
-    sc = { ...sc, calm: !r.fires, turnLimit: r.turnLimit || Infinity, veterans: r.veterans, careers: r.careers };
+    sc = { ...sc, oldFire: !r.fires, turnLimit: r.turnLimit || Infinity, veterans: r.veterans, careers: r.careers };
     let state: GameState;
     try {
       state = createGame(sc, r.seed, r.extra ?? []);
