@@ -68,6 +68,6 @@ export function drawTitle(scene: Phaser.Scene, x: number, y: number) {
 
 /** Heading for a menu screen. */
 export function drawHeading(scene: Phaser.Scene, text: string) {
-  scene.add.text(30, 14, text, { ...lettering(40, 'bold'), color: '#efe3c2' }).setStroke('#1b1712', 7);
+  return scene.add.text(30, 14, text, { ...lettering(40, 'bold'), color: '#efe3c2' }).setStroke('#1b1712', 7);
 }
 

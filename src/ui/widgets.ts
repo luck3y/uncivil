@@ -25,7 +25,7 @@ const PICTURES_URL = new URL('../assets/menu/menu-icons.png', import.meta.url).h
 const PLANKS = ['cream', 'gold', 'blue', 'red', 'pointed'];
 const PLANK = { w: 96, h: 32, end: 14, edge: 10 };
 /** What each picture shows, from the left. */
-const PICTURE_NAMES = ['sabers', 'kepi', 'medal', 'portrait', 'gear', 'spyglass', 'crate', 'satchel', 'quill', 'bugle', 'map', 'flag', 'cannon', 'back'] as const;
+const PICTURE_NAMES = ['sabers', 'kepi', 'medal', 'portrait', 'gear', 'spyglass', 'crate', 'satchel', 'quill', 'bugle', 'map', 'flag', 'cannon', 'back', 'magnifier'] as const;
 export type Picture = (typeof PICTURE_NAMES)[number];
 
 function hasWood(scene: Phaser.Scene): boolean {

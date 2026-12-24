@@ -879,6 +879,8 @@ The string band (`src/audio/stringBand.ts`) is a guitar, a banjo and a fiddle, w
 | After a defeat | Hard Times Come Again No More | Stephen Foster, 1854 |
 | After a costly battle | Taps | Daniel Butterfield's arrangement, 1862; when both armies are below 20% of their strength |
 
+The Gallery opens on **All**, with a tab for each group after it. The magnifying glass after **Music** opens a box to search the tab you are on: people by name or, if nobody is called that, by what is said about them, such as a battle they were in; tunes by title or note (`src/ui/search.ts`).
+
 The Gallery's **Music** tab lists every tune with a button to play it. Joshua Chamberlain sings The Brevet Major General on his own page there, with his chin cut out of the portrait to flap along (`src/ui/cutoutMouth.ts`). The crab's joins them once Get crabby has been pressed.
 
 Battle tunes play in shuffled order, but the songs of the side you lead come first and the enemy's last. When a side is

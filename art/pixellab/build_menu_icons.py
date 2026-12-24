@@ -71,6 +71,9 @@ for number, count in ((1, 8), (2, 6)):
         cell.paste(icon, ((CELL - icon.width) // 2, (CELL - icon.height) // 2))
         icons.append(cell)
 
+# made later, by itself and at its own size
+icons.append(Image.open(HERE / 'menu-icon-magnifier.png').convert('RGBA'))
+
 row = Image.new('RGBA', (CELL * len(icons), CELL))
 for i, cell in enumerate(icons):
     row.paste(cell, (CELL * i, 0))
