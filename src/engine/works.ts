@@ -163,7 +163,7 @@ export function restoreWorks(state: GameState, works: Work[] | undefined): void 
 /** Whether a bridge here was laid in the battle, and which way it runs. */
 export function laidBridge(state: GameState, x: number, y: number): Work | undefined {
   return state.works?.filter((w) => w.x === x && w.y === y).pop()?.terrain === 'bridge'
-    ? state.works!.filter((w) => w.x === x && w.y === y).pop()
+    ? state.works.filter((w) => w.x === x && w.y === y).pop()
     : undefined;
 }
 

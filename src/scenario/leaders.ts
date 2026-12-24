@@ -165,7 +165,7 @@ function fits(short: string, full: string): boolean {
   const surname = a.length > 1 && ['van', 'von'].includes(a[a.length - 2]) ? 2 : 1;
   if (a.slice(-surname).join(' ') !== b.slice(-surname).join(' ')) return false;
   const given = b.slice(0, -surname);
-  return a.slice(0, -surname).every((w, i) => (w.length > 1 ? given.some((g) => g === w) : !!given[i]?.startsWith(w)));
+  return a.slice(0, -surname).every((w, i) => (w.length > 1 ? given.some((g) => g === w) : given[i]?.startsWith(w)));
 }
 
 let gallery: Character[] | null = null;

@@ -206,7 +206,7 @@ export function makeButton(
   const zone = scene.add.zone(w / 2, h / 2, w, h).setInteractive({ useHandCursor: true });
   c.add(zone);
   let over = false;
-  const boards = [art, pointed, gray].filter((o) => !!o).map((o) => ({ o: o!, width: o!.width }));
+  const boards = [art, pointed, gray].filter((o) => !!o).map((o) => ({ o, width: o.width }));
   const words = [t, ...(pic ? [pic] : [])].map((o) => ({ o, x: o.x }));
   const grow = (to: number) => {
     if (!opts.stretch || !art) return;

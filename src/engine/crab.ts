@@ -7,7 +7,7 @@
 import { TERRAIN } from './data';
 import { recordLoss } from './casualties';
 import { inBounds, inLine, manhattan, neighbors, rand, terrainAt, unitAt } from './rules';
-import type { GameState, Point, Side, Unit, UnitType } from './types';
+import type { GameState, Point, Unit, UnitType } from './types';
 
 /** The crab covers this many tiles on a side, from its top-left corner. */
 export const CRAB_SIZE = 4;
@@ -218,7 +218,7 @@ function hurt(state: GameState, u: Unit, amount: number, cover = true): number {
   const stars = cover ? TERRAIN[terrainAt(state, u.x, u.y)].defense : 0;
   const damage = Math.min(u.hp, Math.max(1, amount - stars * 3));
   u.hp -= damage;
-  if (inLine(u, state.scenario)) state.fielded[u.side as Side] = Math.max(0, state.fielded[u.side as Side] - damage);
+  if (inLine(u, state.scenario)) state.fielded[u.side] = Math.max(0, state.fielded[u.side] - damage);
   recordLoss(state, u.side, u.type, damage, u.hp <= 0);
   return damage;
 }

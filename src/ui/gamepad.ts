@@ -85,7 +85,7 @@ export function startGamepad(game: Phaser.Game) {
     return { x: r.x, y: r.y, k: r.width / game.scale.width };
   };
 
-  const scenes = () => game.scene.getScenes(true) as (Phaser.Scene & PadScene)[];
+  const scenes = (): (Phaser.Scene & PadScene)[] => game.scene.getScenes(true);
 
   /** The middles, on the page, of everything that can be clicked. */
   const clickable = (): Spot[] => {

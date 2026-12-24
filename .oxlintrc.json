@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // Mistakes, not style: a promise nobody waits for is the main one. What is off below argues about taste, or is wrong here.
+  "plugins": ["typescript", "unicorn", "oxc", "import"],
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "rules": {
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/await-thenable": "error",
+    // an order has a field called `then`: what the unit does after its move
+    "unicorn/no-thenable": "off",
+    // Phaser's own types, and what is read back from storage and checked there
+    "typescript/no-unsafe-type-assertion": "off",
+    "typescript/no-unsafe-class-instance-assignment": "off",
+    // these don't see that a function called in between changes the thing
+    "eslint/no-unmodified-loop-condition": "off",
+    // workers and channels between tabs have no origin to give
+    "unicorn/require-post-message-target-origin": "off",
+    // the maps are plain letters
+    "typescript/no-misused-spread": "off",
+    "eslint/no-control-regex": "off",
+    "import/no-unassigned-import": "off",
+    "eslint/no-shadow": "off",
+    "eslint/no-underscore-dangle": "off",
+    "typescript/consistent-return": "off",
+    "unicorn/consistent-function-scoping": "off",
+    "unicorn/no-array-sort": "off",
+    "unicorn/no-array-reverse": "off",
+    "unicorn/prefer-add-event-listener": "off"
+  },
+  "ignorePatterns": ["dist", "art", "e2e-results"]
+}

@@ -2,7 +2,7 @@
 
 import * as Phaser from 'phaser';
 import { badName, currentProfile, MAX_PROFILES, NAME_MAX, nobodyHasPlayed, profiles, renameProfile } from '../profiles';
-import { applySave, deleteProfile, describe, downloadSave, newProfile, pickFile, playAs, readSave, resetGame, type SaveFile } from '../saves';
+import { applySave, deleteProfile, describe, downloadSave, newProfile, pickFile, playAs, readSave, resetGame } from '../saves';
 import { askName } from './nameBox';
 import { GAME_H, GAME_W, INK, lettering } from './theme';
 import { enlarge } from './phoneMenu';
@@ -129,7 +129,7 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
     const f = got ? readSave(got) : 'That file could not be read.';
     if (typeof f === 'string') return main(f);
     const when = f.saved ? new Date(f.saved).toLocaleString() : 'an unknown date';
-    confirm('Load this save?', `Saved ${when}:\n${describe(scene, f)}\n\nIt replaces ${me ? `the campaigns, medals and any battle in progress of ${me.name}` : 'your campaigns, medals and any battle in progress'}.${f.battle ? ' Its battle starts straight away.' : ''}`, 'Load it', () => applySave(scene, f as SaveFile));
+    confirm('Load this save?', `Saved ${when}:\n${describe(scene, f)}\n\nIt replaces ${me ? `the campaigns, medals and any battle in progress of ${me.name}` : 'your campaigns, medals and any battle in progress'}.${f.battle ? ' Its battle starts straight away.' : ''}`, 'Load it', () => applySave(scene, f));
   };
 
   const confirm = (title: string, message: string, yes: string, go: () => void) => {

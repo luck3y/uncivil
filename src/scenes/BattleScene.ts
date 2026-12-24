@@ -606,7 +606,7 @@ export class BattleScene extends Phaser.Scene {
       this.popText(GAME_W / 2 - 160, MAP_Y + 40, n > 1 ? `${n} crabs will go home on their turn.` : 'A crab will go home on its turn.', '#ffd84a');
     }, () => !this.player && !this.scene.isSleeping() && !this.state.result && this.crabsCalled + liveCrabs(this.state).length - this.crabsDismissed > 0);
     const stopCrabby = watchCrabby(() => {
-      if (this.player) return void this.popText(GAME_W / 2 - 160, MAP_Y + 40, 'No crabs in a replay but those that came.', '#ffd84a');
+      if (this.player) return this.popText(GAME_W / 2 - 160, MAP_Y + 40, 'No crabs in a replay but those that came.', '#ffd84a');
       if (this.scene.isSleeping()) return; // pressed on the main menu, while this battle waits: it is left alone
       // no more than three at once; when one dies, another can come
       if (liveCrabs(this.state).length + this.crabsCalled >= MAX_CRABS) {
@@ -663,10 +663,10 @@ export class BattleScene extends Phaser.Scene {
         : ['select', { battle: this.battleId }, 'It will not count, and you cannot come back to it.'];
     const end = () => {
       putBattleAside(null);
-      this.scene.start(scene as string, data as object | undefined);
+      this.scene.start(scene, data);
     };
     if (this.state.result) return end();
-    this.ask('End this battle?', what as string, 'End battle', end);
+    this.ask('End this battle?', what, 'End battle', end);
   }
 
   /** Stop everything and ask before leaving. */
@@ -2253,7 +2253,7 @@ export class BattleScene extends Phaser.Scene {
         continue;
       }
       const take = stops.some((p) => p.x === stop.x && p.y === stop.y) && takesAt(this.state, u, stop);
-      const left = stopsLeft(path!, at, stops);
+      const left = stopsLeft(path, at, stops);
       this.setMarch(u, take ? [stop, ...left] : left);
       await this.execute({ unitId: u.id, to: stop, then: take ? 'capture' : 'wait' }, true);
       if (this.ended()) return;
@@ -3006,7 +3006,7 @@ export class BattleScene extends Phaser.Scene {
         const f = forecast(this.state, this.selected, target, this.dest);
         firing = true;
         out.push(`ATTACK FORECAST`);
-        out.push(`${this.selected.name}`);
+        out.push(this.selected.name);
         out.push(`  vs ${target.name}`);
         out.push(`Damage: ${f.minDamage}–${f.maxDamage}% (target has ${target.hp}%)`);
         if (isOut(this.state, { ...this.selected, ...this.dest })) out.push('Bayonets only: half damage');
@@ -3032,7 +3032,7 @@ export class BattleScene extends Phaser.Scene {
       const r = attackRange(this.state, focus, focus);
       const command = belongsTo(this.state, focus.id);
       if (command && !firing) out.push(command);
-      if (!firing) out.push(`${focus.leader}`);
+      if (!firing) out.push(focus.leader);
       const stars = veteranStars(this.state, focus);
       if (stars) out.push(`Veteran ${'★'.repeat(stars)}  ·  +${Math.round(stars * VETERAN_BONUS * 100)}% damage`);
       if (!firing) out.push(`${isAground(this.state, focus) ? 'Cannot move' : `Move ${moveOf(this.state, focus)}`}  ·  ${r.max < r.min ? 'Cannot fight' : `Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}`}${focus.acted ? '  ·  done' : ''}`);
@@ -3589,7 +3589,7 @@ export class BattleScene extends Phaser.Scene {
     if (getTypeDialog()) {
       // break the lines first, so that no word jumps to the next one half typed
       const full = body.getWrappedText(line.text).join('\n');
-      body.setWordWrapWidth(null as unknown as number).setText('');
+      body.setWordWrapWidth(null).setText('');
       aside?.setVisible(false);
       arrow.setVisible(false);
       this.typing = {
@@ -4432,7 +4432,7 @@ export class BattleScene extends Phaser.Scene {
         beam.clear();
         if (zap) {
           // the beams stretch out to the tip, shimmering
-          beams.forEach((b) => (b as Phaser.GameObjects.Image).setScale(Math.max(0.01, (length * k) / 64), (TILE / 40) * (0.85 + Math.random() * 0.3)));
+          beams.forEach((b) => b.setScale(Math.max(0.01, (length * k) / 64), (TILE / 40) * (0.85 + Math.random() * 0.3)));
           tip?.setPosition(px, py).setRotation(k * 8);
         } else {
           for (const dx of eyes) {

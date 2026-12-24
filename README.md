@@ -796,6 +796,8 @@ On the menus the two armies across the field fire now and then: a cannon or two,
 - `e2e/`: the screens, in a browser that nobody sees ([Playwright](https://playwright.dev)). `npm run build`, then `npm run test:screens`; the first time, `npx playwright install --only-shell chromium` as well. They open every screen at desktop and phone size, and play the built game with the mouse: an order and its undo, a save taken up again, a battle to its end and its replay. To look for one that fails now and then, add `SLOW=4` in front for a browser four times as slow. They are slow, so GitHub runs them only at night, and when they change (`nightly-screens.yml` and `screens.yml` in `.github/workflows`).
 - `old.test.ts`: a save and a replay from an older version still work. When a format changes, add a new file to `tests/old`, and leave the old ones as they are.
 
+`npm run lint` looks for mistakes in the code without running it, most of all a forgotten `await` ([oxlint](https://oxc.rs), set up in `.oxlintrc.json`). GitHub does so on every push.
+
 ## Project layout
 
 ```

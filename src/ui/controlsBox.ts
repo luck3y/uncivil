@@ -13,7 +13,10 @@ export function openControlsBox(actions: readonly (Action & { group: string })[]
     e.preventDefault();
     e.stopImmediatePropagation();
     // waiting for a button of a controller: a key only calls it off
-    if (waiting.slot === PAD_SLOT) return void (e.key === 'Escape' && wait(null));
+    if (waiting.slot === PAD_SLOT) {
+      if (e.key === 'Escape') wait(null);
+      return;
+    }
     const key = keyOf(e);
     if (key) take(key); // not for Shift or the like: still waiting
   };

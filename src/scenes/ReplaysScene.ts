@@ -128,7 +128,7 @@ export class ReplaysScene extends Phaser.Scene {
     try {
       const video = await shoot(game, film, () => watchReplay(this, r, from, film), () => {
         for (const s of game.scene.getScenes(true)) if (s !== this) s.scene.start(from.scene, from.data);
-      }, box.tell, box.stopped);
+      }, (n) => box.tell(n), () => box.stopped());
       box.close();
       if (!video) return say('No video was saved.');
       const name = `${fileName(r)}.mp4`;

@@ -47,7 +47,7 @@ export class Game {
       const out: { text: string; x: number; y: number }[] = [];
       const walk = (o: Phaser.GameObjects.GameObject) => {
         const t = o as Phaser.GameObjects.Text & { list?: Phaser.GameObjects.GameObject[] };
-        if (t.visible === false || t.alpha === 0) return;
+        if (!t.visible || t.alpha === 0) return;
         if (t.type === 'Text' && t.text) {
           const b = t.getBounds();
           const cam = t.scene.cameras.main; // a phone's screen is wider than the game's 1280
@@ -133,7 +133,7 @@ export class Game {
   }
 
   battle<T>(read: (b: Battle) => T): Promise<T> {
-    return this.page.evaluate(`(${read.toString()})(window.__game.scene.getScene('battle'))`) as Promise<T>;
+    return this.page.evaluate<T>(`(${read.toString()})(window.__game.scene.getScene('battle'))`);
   }
 
   /** Until the player can give orders. */

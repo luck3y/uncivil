@@ -84,7 +84,7 @@ export function watchColors(game: Phaser.Game) {
         if (!list) continue; // drawn without WebGL
         let mine = laid.get(camera);
         // a camera that starts again has lost its filters
-        if (mine && !list.list.includes(mine.lens)) mine = void laid.delete(camera) as undefined;
+        if (mine && !list.list.includes(mine.lens)) mine = void laid.delete(camera);
         if (!as) continue;
         seen.add(camera);
         if (!mine) laid.set(camera, (mine = { lens: list.addColorMatrix(), as: '' }));

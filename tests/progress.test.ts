@@ -10,7 +10,7 @@ import { battlesIn, PLANS, plansFor, WAR } from '../src/scenario/campaigns';
 import { BATTLES } from '../src/scenario/index';
 import { readSave } from '../src/saves';
 
-const won = (winner: Side, left = 0.99): BattleRecord => ({ winner, turn: 5, left: { union: left, confederate: left }, reason: 'rout', detail: '' }) as BattleRecord;
+const won = (winner: Side, left = 0.99): BattleRecord => ({ winner, turn: 5, left: { union: left, confederate: left }, reason: 'rout', detail: '' });
 
 /** Fight a campaign to its end. `left`: the share of the army kept in each battle, or null for a defeat. */
 function fight(plan: string, side: Side, left: (i: number) => number | null = () => 0.99) {

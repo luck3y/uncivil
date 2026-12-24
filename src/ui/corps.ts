@@ -24,7 +24,7 @@ export interface CorpsEntry {
 const ROMAN: [number, string][] = [[50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
 export function roman(n: number): string {
   let out = '';
-  for (const [v, r] of ROMAN) while (n >= v) (out += r), (n -= v);
+  for (const [v, r] of ROMAN) for (; n >= v; n -= v) out += r;
   return out;
 }
 const ORDINALS = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh', 'Twelfth'];

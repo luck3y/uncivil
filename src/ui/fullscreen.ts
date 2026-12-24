@@ -107,7 +107,10 @@ export function pressInstall(onOpen: () => void, onClose: () => void): void {
   const go = async () => {
     const ask = install;
     install = null; // each one can be used only once
-    if (ask) return void (await ask.prompt());
+    if (ask) {
+      await ask.prompt();
+      return;
+    }
     onOpen();
     showSteps('Install', installSteps(), onClose);
   };

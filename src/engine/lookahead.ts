@@ -12,13 +12,13 @@ import type { GameState } from './types';
 export function toPlayOn(state: GameState): GameState {
   const { scenario, ...rest } = state;
   const bare = { ...scenario, events: [], intro: [], outro: { union: [], confederate: [] } } as unknown as GameState['scenario'];
-  return { ...rest, scenario: bare, log: [], difficulty: state.difficulty ?? getDifficulty() } as GameState;
+  return { ...rest, scenario: bare, log: [], difficulty: state.difficulty ?? getDifficulty() };
 }
 
 /** Play one battle on to its end, a turn of one side at a time. The dice come from `seed`, never from the real battle's own. Returns the chance of a Union win: 1, 0, or 0.5 if it never ends. */
 export function* playOn(state: GameState, seed: number): Generator<void, number> {
   const { scenario, ...rest } = state;
-  const s = { ...structuredClone(rest), scenario, rngState: Math.imul((state.rngState ^ 0x9e3779b9) + seed * 0x6d2b79f5, 2654435761) >>> 0 } as GameState;
+  const s = { ...structuredClone(rest), scenario, rngState: Math.imul((state.rngState ^ 0x9e3779b9) + seed * 0x6d2b79f5, 2654435761) >>> 0 };
   for (let i = 0; i < 200 && !s.result; i++) {
     for (let k = 0; k < 400 && !s.result; k++) {
       const a = nextAIAction(s);

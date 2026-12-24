@@ -12,8 +12,8 @@ import { makeButton, panel } from './widgets';
 import { onAction } from './controls';
 
 const PLACES: Place[] = ['camp', 'road', 'river', 'bluff', 'mountains', 'burning', 'winter', 'trenches', 'harbor', 'valley', 'prairie', 'richmond'];
-const PICTURES = import.meta.glob('../assets/scenes/story-*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-const WALKS = import.meta.glob('../assets/scenes/{*-march,*-colors,intro-*}.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const PICTURES = import.meta.glob<string>('../assets/scenes/story-*.png', { eager: true, query: '?url', import: 'default' });
+const WALKS = import.meta.glob<string>('../assets/scenes/{*-march,*-colors,intro-*}.png', { eager: true, query: '?url', import: 'default' });
 /** The pictures are shown this many times as large. */
 const K = 3;
 const LAND_Y = 184;

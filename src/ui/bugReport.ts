@@ -219,8 +219,7 @@ export function openBugReport(onClose: () => void): void {
     if (e.target === root) close();
   });
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  const submit = async () => {
     if (!what.value.trim()) {
       note.textContent = 'Please say what happened.';
       what.focus();
@@ -241,6 +240,10 @@ export function openBugReport(onClose: () => void): void {
       send.disabled = false;
       note.textContent = 'It could not be sent from here. Use "Open the form instead"; your words are already in it.';
     }
+  };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    void submit();
   });
   what.focus();
 }

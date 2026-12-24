@@ -183,8 +183,8 @@ export class CampaignsScene extends Phaser.Scene {
       const winner = c?.results[b.id]?.winner;
       const state: MarkerState = winner ?? (open.includes(b) ? 'open' : 'closed');
       if (state === 'closed' && !all && !(locked && b === mine[0])) return []; // a locked campaign shows where it begins
-      const says = winner ? (c!.side ? (winner === c!.side ? '★ Won' : '✕ Lost') : `★ ${SIDE_COLORS[winner].name} victory`) : state === 'open' ? 'Can be fought next' : locked && b === mine[0] ? 'Begins here, once it is open' : 'To come';
-      return [{ id: b.id, label: `${b.title}, ${b.date}\n${says}`, state, theater: theaterOf(b), last: !!winner && c!.order.at(-1) === b.id }];
+      const says = winner ? (c.side ? (winner === c.side ? '★ Won' : '✕ Lost') : `★ ${SIDE_COLORS[winner].name} victory`) : state === 'open' ? 'Can be fought next' : locked && b === mine[0] ? 'Begins here, once it is open' : 'To come';
+      return [{ id: b.id, label: `${b.title}, ${b.date}\n${says}`, state, theater: theaterOf(b), last: !!winner && c.order.at(-1) === b.id }];
     });
     const routes = c ? (['East', 'West'] as const).map((t) => c.order.filter((id) => theaterOf(mine.find((b) => b.id === id)!) === t)) : [];
     drawWarMap(this, x, y, markers, routes, this.lens ?? undefined, { key: `${this.picked}:${c?.order.length ?? '-'}:list`, ids: planOf(this.picked).battles, map: planOf(this.picked).map });

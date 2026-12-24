@@ -15,7 +15,7 @@ import { nextAIAction } from '../src/engine/ai';
 import { evaluate } from '../src/engine/eval';
 import { ruledVersion } from '../src/scenario/ruleBalance';
 import { ADVANCED_RULES, createGame, endTurn, fireEvents, ruleList, STANDARD_RULES, strength } from '../src/engine/rules';
-import type { GameState, Side, WinReason } from '../src/engine/types';
+import type { GameState, Side } from '../src/engine/types';
 import { BATTLES } from '../src/scenario/index';
 
 const games = Number(process.argv[2] ?? 200);
@@ -60,7 +60,7 @@ for (let i = 0; i < games; i++) {
     continue;
   }
   wins[st.result.winner]++;
-  const k = `${st.result.winner}:${st.result.reason as WinReason}` + (st.result.reason === 'objective' ? ` (${st.result.detail.replace(' has fallen.', '')})` : '');
+  const k = `${st.result.winner}:${st.result.reason}` + (st.result.reason === 'objective' ? ` (${st.result.detail.replace(' has fallen.', '')})` : '');
   reasons[k] = (reasons[k] ?? 0) + 1;
   turnSum += st.turn;
   for (const e of st.firedEvents) eventCounts[e] = (eventCounts[e] ?? 0) + 1;

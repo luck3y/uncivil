@@ -110,7 +110,7 @@ export class Recorder {
       changes.push(this.numberOf(u.id), u.hp);
       this.known.set(u.id, u.hp);
     }
-    for (const id of [...this.known.keys()])
+    for (const id of this.known.keys())
       if (!here.has(id)) {
         changes.push(this.numberOf(id), 0);
         this.known.delete(id);

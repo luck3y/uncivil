@@ -42,6 +42,19 @@ jobs:
         with:
           path: dist
 
+  # Looks for mistakes in the code itself (oxlint, .oxlintrc.json), such as a forgotten await. The site doesn't wait for it
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - run: npm run lint -- --format=github
+
   # Only when both have passed: otherwise the site stays as it was
   deploy:
     name: Deploy

@@ -27,7 +27,7 @@ export function resetTally(key: string) {
 /** Add one battle's result and return the new tally. */
 export function recordTest(key: string, result: BattleResult, turn: number): Tally {
   const t = tallies.get(key) ?? empty();
-  t[result.winner as Side]++;
+  t[result.winner]++;
   t.turns += turn;
   const how = `${result.winner}:${result.reason ?? "other"}`;
   t.how[how] = (t.how[how] ?? 0) + 1;

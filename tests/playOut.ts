@@ -50,7 +50,7 @@ function talk(s: GameState, events: ScenarioEvent[]) {
 }
 
 /** What matters of how a battle stands, to compare two. */
-export const gist = (s: GameState) => ({ result: s.result, turn: s.turn, units: s.units.map((v) => [v.id, v.x, v.y, v.hp]).sort(), owners: s.objectives.map((o) => o.owner) });
+export const gist = (s: GameState) => ({ result: s.result, turn: s.turn, units: s.units.map((v) => [v.id, v.x, v.y, v.hp] as const).sort((a, b) => a[0].localeCompare(b[0])), owners: s.objectives.map((o) => o.owner) });
 
 /** Fight to the end, and see that it gets there. `after` is called at the start of each side's turn. */
 export function playOut(s: GameState, recorder?: Recorder, after?: (turns: number) => void): GameState {

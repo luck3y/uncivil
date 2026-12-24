@@ -104,6 +104,14 @@ export const PORT_HUDSON_HISTORY: ScenarioHistory = {
     c_boone: { uncertain: true, ...still(13, 9, 'Loaded with broken chain and pieces of railroad.') },
     c_demoralizer: still(4, 6, 'A ten-inch gun meant for ships, turned around to fire on the land side.'),
     c_river: still(4, 9, 'Watches the river.'),
-    c_logan: { uncertain: true, ...{ track: [{ turn: 8, x: 21, y: 2, note: 'Outside the lines, and never far away.' }] } },
+    c_logan: ({
+	uncertain: true,
+	track: [{
+		turn: 8,
+		x: 21,
+		y: 2,
+		note: 'Outside the lines, and never far away.'
+	}]
+}),
   },
 };

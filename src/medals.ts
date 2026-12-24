@@ -210,7 +210,7 @@ export function replaceMedals(saved: { medals?: unknown; honors?: unknown } | nu
   for (const s of SIDES) delete honors[s];
   const object = (v: unknown) => (v && typeof v === 'object' ? v : null);
   readMedals(object(saved?.medals) as Record<string, Medal> | null);
-  readHonors(object(saved?.honors) as Partial<Record<Side, Honor>> | null);
+  readHonors(object(saved?.honors));
   save();
   try {
     localStorage.setItem(own(HONOR_KEY), JSON.stringify(honors));
