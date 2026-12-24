@@ -35,7 +35,7 @@ export function crabPerson(): Person {
     wikipedia: null,
     about: [
       'Called up by Get crabby, under Advanced in Options. It sides with no one, because only melted butter is on its side.',
-      '1,000 strength, 4x4 tiles. It pinches, smashes the ground, fires a missile from its mouth, breathes fire and shoots lasers from its eyes.',
+      '1,000 health, 4x4 tiles. It pinches, smashes the ground, fires a missile from its mouth, breathes fire and shoots lasers from its eyes.',
       'While it lives the armies stop fighting each other and must fight it.',
     ],
     story: { quote: 'Somewhere out there is a field with your name on it. And my claw on it.', note: 'Not in any history book. The history books were badly researched.' },

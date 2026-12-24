@@ -23,7 +23,7 @@ export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
     tips: [
       'Bring it to the objective: nothing else can take one, but for cavalry on foot if that rule is on.',
       'Defend from woods, hills and walls. Attack after the guns have.',
-      'It fires back with the strength it had before it was hit, so a frontal attack hurts both sides.',
+      'It fires back with the health it had before it was hit, so a frontal attack hurts both sides.',
     ],
   },
   cavalry: {
@@ -122,7 +122,7 @@ export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
     tips: [
       'Rifles do little to it. Guns on land, and other ironclads, do.',
       'Slow: 3 tiles a turn. Plan where it will be, not where it is.',
-      'Keep it off enemy torpedoes. One in five goes off, and takes 80 strength.',
+      'Keep it off enemy torpedoes. One in five goes off, and takes 80 health.',
       'Ships count toward an army\'s strength only in a battle of ships.',
     ],
   },

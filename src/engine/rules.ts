@@ -203,7 +203,7 @@ export const ADVANCED_RULES = [
   {
     id: 'contested',
     name: 'Contested ground',
-    help: "An objective part way through being taken doesn't go straight back to being held when the attackers leave it. Its owner has to win it back: at the end of the owner's turn, a unit standing on it wins back its strength in points, and an empty one gets back 2. The attackers can pick up where they left off.",
+    help: "An objective part way through being taken doesn't go straight back to being held when the attackers leave it. Its owner has to win it back: at the end of the owner's turn, a unit standing on it wins back its health in points, and an empty one gets back 2. The attackers can pick up where they left off.",
   },
   {
     id: 'reprisal',
@@ -218,7 +218,7 @@ export const ADVANCED_RULES = [
   {
     id: 'ammo',
     name: 'Ammunition',
-    help: 'A unit has 4 volleys, or 3 for guns, and each attack uses one. Firing back is free. A turn of standing still without attacking brings one back, and starting a turn beside an ordnance wagon brings them all, so each army gets a few of those. A unit that is out can only fight what is beside it, at half strength, and guns cannot fight at all. Ships, and troops in a fort, never run out.',
+    help: 'A unit has 4 volleys, or 3 for guns, and each attack uses one. Firing back is free. A turn of standing still without attacking brings one back, and starting a turn beside an ordnance wagon brings them all, so each army gets a few of those. A unit that is out can only fight what is beside it, for half damage, and guns cannot fight at all. Ships, and troops in a fort, never run out.',
   },
   {
     id: 'dismount',

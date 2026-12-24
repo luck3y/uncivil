@@ -147,7 +147,7 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     guns: false,
     canCapture: false,
     value: 4,
-    description: 'Stretcher-bearers and their wagons. They can move, then tend a unit beside them that has not attacked: it gets back 1 strength. They cannot fight, and are easily taken.',
+    description: 'Stretcher-bearers and their wagons. They can move, then tend a unit beside them that has not attacked: it gets back 1 health. They cannot fight, and are easily taken.',
   },
   ordnance: {
     label: 'Ordnance Wagons',

@@ -98,7 +98,7 @@ export class UnitsScene extends Phaser.Scene {
     });
     if (!phone) makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
     this.add
-      .text(GAME_W / 2 + 152, GAME_H - 41, 'Every unit starts at strength 100, shown as 10. Damage shrinks as it loses strength, and each star of cover cuts it further.', { ...lettering(16), color: '#fff8e0' })
+      .text(GAME_W / 2 + 152, GAME_H - 41, 'Every unit starts with 100 health, shown as 10. Damage shrinks as it loses health, and each star of cover cuts it further.', { ...lettering(16), color: '#fff8e0' })
       .setOrigin(0.5)
       .setStroke('#1b1712', 4)
       .setVisible(!phone);
@@ -209,7 +209,7 @@ export class UnitsScene extends Phaser.Scene {
         });
       });
     } else if (this.part === 'Use') {
-      const tips = [...UNIT_NOTES[type].tips, 'Every unit starts at strength 100, shown as 10. Damage shrinks as it loses strength, and each star of cover cuts it further.'];
+      const tips = [...UNIT_NOTES[type].tips, 'Every unit starts with 100 health, shown as 10. Damage shrinks as it loses health, and each star of cover cuts it further.'];
       for (const size of [22, 21, 20, 19, 18, 17]) {
         const made: Phaser.GameObjects.Text[] = [];
         let y = top + 4;

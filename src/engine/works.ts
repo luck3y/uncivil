@@ -24,7 +24,7 @@ export const WORK_HELP: Record<WorkKind, string> = {
   burn: 'Burn the bridge next to the engineers, so no one can cross there. It cannot have anyone on it.',
   dig: 'Dig earthworks here or next door, in fields, woods or across a road: 3 stars of cover, like a sunken road. Friends can be standing there.',
   mine: 'Light the fuse. The enemy on top of the mine is all but wiped out, those beside it are hurt, and all within 3 tiles are stunned: they cannot fire back, or do anything on their next turn. It leaves a deep crater, which is a bad place to stop.',
-  tend: `Bring wounded men of a unit beside the ambulance back to the ranks: up to ${AID_STRENGTH / 10} strength, never more than it started with. It must not have attacked this turn, and it rests until the next. An ambulance can do this ${AID_LIMIT} times in a battle.`,
+  tend: `Bring wounded men of a unit beside the ambulance back to the ranks: up to ${AID_STRENGTH / 10} health, never more than it started with. It must not have attacked this turn, and it rests until the next. An ambulance can do this ${AID_LIMIT} times in a battle.`,
   douse: 'Put out a fire in the barracks, here or next door. Infantry and engineers can do it after moving. If too much burns at once, the fire reaches the powder magazine.',
   dismount: 'Get down and fight on foot from next turn: 3 tiles a turn, and able to take objectives, but with weaker hits than infantry. The unit is done for this turn.',
   mount: 'Back on the horses: from next turn the unit rides as cavalry again, and can no longer take objectives. It is done for this turn.',

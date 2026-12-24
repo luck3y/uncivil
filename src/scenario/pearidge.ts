@@ -179,7 +179,7 @@ export const PEA_RIDGE: Scenario = {
       'You have built a fine line of works above Little Sugar Creek, facing south. The enemy has gone around it in the night, and is behind you.',
       "Price is coming down the Telegraph Road to Elkhorn Tavern. Carr's division is on its way there, and is outnumbered by a good deal.",
       "McCulloch is on the Ford Road in the west, near Leetown. Osterhaus and Davis can stop him, if they are quick. When he is beaten, bring everybody to the tavern.",
-      'VICTORY: Hold Elkhorn Tavern after turn 12 (stand on it, or have more strength within 2 tiles of it), or break the Confederate army (reduce it below 10% strength).',
+      'VICTORY: Hold Elkhorn Tavern after turn 12 (stand on it, or have more health within 2 tiles of it), or break the Confederate army (reduce it below 10% strength).',
       'DEFEAT: The Confederates hold the tavern at the end, or your army falls below 10% strength.',
     ],
     confederate: [
@@ -187,7 +187,7 @@ export const PEA_RIDGE: Scenario = {
       "You are behind the Yankees, across their only road home. Price's Missourians are in the north, in Cross Timber Hollow. Take Elkhorn Tavern with them, and keep it.",
       "McCulloch's Texans, Arkansans and Louisianans, and Pike's Cherokee regiments, are on the other side of Big Mountain. They are to come along the Ford Road and meet you at the tavern.",
       'Do it today, if you can. By tomorrow the whole Union army will be at the tavern, with all of its guns.',
-      'VICTORY: Hold Elkhorn Tavern after turn 12 (stand on it, or have more strength within 2 tiles of it), or break the Union army (reduce it below 10% strength).',
+      'VICTORY: Hold Elkhorn Tavern after turn 12 (stand on it, or have more health within 2 tiles of it), or break the Union army (reduce it below 10% strength).',
       'DEFEAT: The Union holds the tavern at the end, or your army falls below 10% strength.',
     ],
   },

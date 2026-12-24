@@ -34,7 +34,7 @@ const KIND: Partial<Record<UnitType, string>> = {
   sharpshooter: 'Never fires back. +1 ★ cover in woods, farms and towns',
   engineer: 'Bridges and earthworks',
   signal: `On a hill: guns +${pct(SPOTTED_BONUS - 1)} within ${SIGNAL_REACH} tiles`,
-  ambulance: 'Tends a unit beside it: +1 strength',
+  ambulance: 'Tends a unit beside it: +1 health',
   ironclad: 'Deep water only',
   gunboat: 'Deep water only',
 };

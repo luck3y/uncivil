@@ -795,12 +795,12 @@ export function randomBattle(seed: number): Scenario {
       ],
       [
         `The ${A} army is coming from the ${defenderEast ? 'west' : 'east'}. Race them to ${crossroadsName} (the star) in the middle of the field.`,
-        `VICTORY: Hold ${crossroadsName} at night after turn ${turnLimit}: stand on it, or have more strength within 2 tiles of it. Or break the enemy.`,
+        `VICTORY: Hold ${crossroadsName} at night after turn ${turnLimit}: stand on it, or have more health within 2 tiles of it. Or break the enemy.`,
         `DEFEAT: The enemy holds it at nightfall, or your army is broken.`,
       ],
       [
         `The ${D} army is coming from the ${defenderEast ? 'east' : 'west'}. Race them to ${crossroadsName} (the star) in the middle of the field.`,
-        `VICTORY: Hold ${crossroadsName} at night after turn ${turnLimit}: stand on it, or have more strength within 2 tiles of it. Or break the enemy.`,
+        `VICTORY: Hold ${crossroadsName} at night after turn ${turnLimit}: stand on it, or have more health within 2 tiles of it. Or break the enemy.`,
         `DEFEAT: The enemy holds it at nightfall, or your army is broken.`,
       ],
       [{ speaker: def.id, text: `${crossroadsName} is ours. Every road in this county runs through our lines now.`, to: '' }],

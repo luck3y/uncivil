@@ -2027,7 +2027,7 @@ export class BattleScene extends Phaser.Scene {
       items.push({
         label: 'Capture',
         fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'capture' }),
-        help: `Start taking this objective. Each turn here takes the unit's strength from 20 capture points. ${hasRule(this.state, 'contested') ? 'If the unit leaves, the enemy has to win them back.' : 'Moving off resets the count.'}`,
+        help: `Start taking this objective. Each turn here takes the unit's health from 20 capture points. ${hasRule(this.state, 'contested') ? 'If the unit leaves, the enemy has to win them back.' : 'Moving off resets the count.'}`,
       });
     }
     if (!task || task.work) {
@@ -3047,12 +3047,12 @@ export class BattleScene extends Phaser.Scene {
       const { need, what } = sc.exit;
       const edge = sc.exit.x === 0 ? 'west' : 'east';
       const flag = sc.flagship && getUnit(this.state, sc.flagship.unit);
-      if (sc.flagship) this.objText.setText(`Objective, before night after turn ${sc.turnLimit}\n★ Stars out by ${sc.exit.by ?? `the ${edge} edge`}: ${this.state.escaped.length} of ${need}\n★ ${sc.flagship.name}: ${flag ? `strength ${displayHp(flag)}/10` : 'lost'}`);
+      if (sc.flagship) this.objText.setText(`Objective, before night after turn ${sc.turnLimit}\n★ Stars out by ${sc.exit.by ?? `the ${edge} edge`}: ${this.state.escaped.length} of ${need}\n★ ${sc.flagship.name}: ${flag ? `health ${displayHp(flag)}/10` : 'lost'}`);
       else this.objText.setText(`Objective, ${sc.dark ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${this.state.escaped.length} of ${need} ${sc.exit.did ? 'past' : 'away'}\n★ Any with a star, by ${sc.exit.by ?? `the ${edge} edge`}`);
     } else if (sc.flagship) {
       const { side, unit, name } = sc.flagship;
       const ship = getUnit(this.state, unit);
-      this.objText.setText(`Objective, until turn ${sc.turnLimit} is over\n★ ${name}: ${ship ? `strength ${displayHp(ship)}/10` : 'lost'}\n★ ${SIDE_COLORS[side].name} side loses if she is lost`);
+      this.objText.setText(`Objective, until turn ${sc.turnLimit} is over\n★ ${name}: ${ship ? `health ${displayHp(ship)}/10` : 'lost'}\n★ ${SIDE_COLORS[side].name} side loses if she is lost`);
     } else if (sc.barracks) {
       const { side, lose } = sc.barracks;
       const powder = powderLeft(this.state);
@@ -3211,7 +3211,7 @@ export class BattleScene extends Phaser.Scene {
       if (u && this.pointedWhat) {
         const ready = this.pointed.filter((v) => !this.hasActed(v)).length;
         out.push(this.pointedWhat, `${this.pointed.length} unit${this.pointed.length > 1 ? 's' : ''}${u.side === this.state.active ? `  ·  ${ready} can act` : ''}`);
-      } else if (this.pointed.length === 1) out.push(u.name, `Strength ${displayHp(u)}/10  ·  ${this.hasActed(u) ? 'done for this turn' : u.march ? 'marching' : u.side === this.state.active ? 'can act' : 'waiting'}`);
+      } else if (this.pointed.length === 1) out.push(u.name, `Health ${displayHp(u)}/10  ·  ${this.hasActed(u) ? 'done for this turn' : u.march ? 'marching' : u.side === this.state.active ? 'can act' : 'waiting'}`);
     }
     // smaller if need be, to stay clear of the log
     this.infoText.setText(inWords(out.join('\n'))).setY(top);
@@ -3325,7 +3325,7 @@ export class BattleScene extends Phaser.Scene {
     const soon = (n: number | undefined) => (!n || n <= 1 ? 'ready' : `in ${n}`);
     return [
       crabLook(c).unit,
-      `Strength ${c.hp}/${CRAB_HP}  ·  Move ${CRAB_MOVE}`,
+      `Health ${c.hp}/${CRAB_HP}  ·  Move ${CRAB_MOVE}`,
       `★ Pinch ${CRAB_HIT}–${CRAB_HIT + CRAB_HIT_LUCK - 1}%, two at once`,
       `★ Smash ${CRAB_SMASH}–${CRAB_SMASH + CRAB_SMASH_LUCK - 1}%  ·  ${soon(c.smashIn)}`,
       `★ Missile ${CRAB_MISSILE}%  ·  ${soon(c.missileIn)}`,

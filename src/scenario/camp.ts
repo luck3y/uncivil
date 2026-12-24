@@ -137,7 +137,7 @@ export const CAMP: Scenario = {
       lines: [
         { speaker: 'narrator', text: "Bailey's Cross Roads, Virginia, November 1861. Since the defeat at Bull Run, the volunteers around Washington have drilled every day." },
         { speaker: 'mcclellan', text: 'Today we practice a battle, gentlemen. Some regiments will play the enemy. On the map they wear grey, so you can tell them apart.' },
-        { speaker: 'narrator', text: 'The regiments and officers are real, but this mock battle is made up for the lesson. Umpires judge the hits: lost strength means men ruled out of action.' },
+        { speaker: 'narrator', text: 'The regiments and officers are real, but this mock battle is made up for the lesson. Umpires judge the hits: lost health means men ruled out of action.' },
         { speaker: 'lincoln', text: 'I have come to see what the army can do. Carry on, General.', to: 'mcclellan' },
       ],
     },
@@ -305,7 +305,7 @@ export const CAMP: Scenario = {
       {
         title: 'Gunboat: move and fire',
         lines: [
-          { speaker: 'narrator', text: 'The pickets came down to the bank and fired on the ironclad. Look at its strength: rifles hardly scratch it.' },
+          { speaker: 'narrator', text: 'The pickets came down to the bank and fired on the ironclad. Look at its health: rifles hardly scratch it.' },
           { speaker: 'narrator', text: 'Now the gunboat. Boats can move and fire in the same turn, from 1 to 3 tiles away. From 2 or 3, infantry cannot fire back.' },
         ],
         hint: 'Move the Potomac Flotilla to the gold tile, choose Attack, then click the River Pickets.',
@@ -356,7 +356,7 @@ export const CAMP: Scenario = {
         title: 'Ambulances: tend the wounded',
         lines: [
           { speaker: 'hancock', text: 'The 5th Wisconsin has had a hard fight, and the umpires have ruled a good many of them out.' },
-          { speaker: 'narrator', text: 'An ambulance can move, then tend the wounded of a unit beside it, which gets back 1 strength. It can do it 4 times in a battle, and no unit gets back more than it started with.' },
+          { speaker: 'narrator', text: 'An ambulance can move, then tend the wounded of a unit beside it, which gets back 1 health. It can do it 4 times in a battle, and no unit gets back more than it started with.' },
           { speaker: 'narrator', text: 'The unit must not have attacked this turn, and it rests until the next. Ambulances cannot fight, and are easily taken, so keep them behind the line.' },
         ],
         hint: 'Move the Ambulances to the gold tile, beside the 5th Wisconsin. Then choose Tend wounded.',
@@ -375,7 +375,7 @@ export const CAMP: Scenario = {
         title: 'Infantry: start a capture',
         lines: [
           { speaker: 'mcclellan', text: 'The crossroads is empty. Take it!' },
-          { speaker: 'narrator', text: 'In most battles you win by taking marked places. Only infantry can. Move onto one and choose Capture: each turn takes away points by its strength, from 20. Move off, and the enemy begins to win them back.' },
+          { speaker: 'narrator', text: 'In most battles you win by taking marked places. Only infantry can. Move onto one and choose Capture: each turn takes away points by its health, from 20. Move off, and the enemy begins to win them back.' },
         ],
         hint: "Move the 6th Maine onto Bailey's Cross Roads (gold outline), then choose Capture.",
         task: { unit: MAINE, to: CROSSROADS, capture: true },
