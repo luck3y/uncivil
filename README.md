@@ -110,7 +110,7 @@ The Confederate campaigns fight the same battles, but divide some of them otherw
 - **Defenders of the coast** begins at Fort Sumter and leaves out New Orleans. Otherwise it is the same as The navy and the coast.
 - **Army of the Valley** and **The Far West** have the same battles as the Union's.
 
-**The whole war** is all of them in one campaign, by date, from either side.
+**The whole war** is all of them in one campaign, by date, from either side. It is not recommended: the separate campaigns tell the story better, and it will likely be deprecated and removed.
 
 ## Running it
 
