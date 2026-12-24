@@ -44,4 +44,4 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 
 ## Testing
 
-- [ ] **More tests of the screens** (`e2e/`, with Playwright): a campaign battle from the map and back, the tutorial, the options, saving a video, and a battle on a phone. The first ones open every screen and play one battle.
+- [ ] **More tests of the screens** (`e2e/`, with Playwright): the options, one by one. The others open every screen, and play battles (with a mouse, a controller and on a phone), a campaign battle from the map and back, and the tutorial, and save a video.

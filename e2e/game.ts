@@ -45,17 +45,19 @@ export class Game {
   private words() {
     return this.page.evaluate(() => {
       const out: { text: string; x: number; y: number }[] = [];
-      const walk = (o: Phaser.GameObjects.GameObject) => {
+      const walk = (o: Phaser.GameObjects.GameObject, top = o) => {
         const t = o as Phaser.GameObjects.Text & { list?: Phaser.GameObjects.GameObject[] };
         if (!t.visible || t.alpha === 0) return;
         if (t.type === 'Text' && t.text) {
           const b = t.getBounds();
-          const cam = t.scene.cameras.main; // a phone's screen is wider than the game's 1280
-          out.push({ text: t.text.replace(/\s+/g, ' '), x: (b.centerX - cam.worldView.x) * cam.zoom, y: (b.centerY - cam.worldView.y) * cam.zoom });
+          // a phone's screen is wider than the game's 1280, and has a camera each for the map, the bar, the dialog and the cards
+          const { main, cameras } = t.scene.cameras;
+          const cam = cameras.filter((c) => c.visible && !(top.cameraFilter & c.id) && c.worldView.contains(b.centerX, b.centerY)).at(-1) ?? main;
+          out.push({ text: t.text.replace(/\s+/g, ' '), x: cam.x + (b.centerX - cam.worldView.x) * cam.zoom, y: cam.y + (b.centerY - cam.worldView.y) * cam.zoom });
         }
-        t.list?.forEach(walk);
+        t.list?.forEach((c) => walk(c, top));
       };
-      for (const s of window.__game!.scene.getScenes(true)) [...s.children.list].sort((a, b) => ((a as Phaser.GameObjects.Text).depth ?? 0) - ((b as Phaser.GameObjects.Text).depth ?? 0)).forEach(walk);
+      for (const s of window.__game!.scene.getScenes(true)) [...s.children.list].sort((a, b) => ((a as Phaser.GameObjects.Text).depth ?? 0) - ((b as Phaser.GameObjects.Text).depth ?? 0)).forEach((o) => walk(o));
       return out;
     });
   }
@@ -160,15 +162,27 @@ export class Game {
       const mode = await this.battle((b) => b.mode);
       if (mode !== 'idle' && mode !== 'over') await this.page.keyboard.press('Space');
       return mode;
-    }, { message: 'everything is said', timeout: 60_000 }).toMatch(/^(idle|over)$/);
+    }, { message: 'everything is said', timeout: 60_000, intervals: [50] }).toMatch(/^(idle|over)$/);
   }
 
   async unit(id: string) {
     return (await this.battle((b) => b.state.units)).find((u) => u.id === id);
   }
 
-  clickTile(x: number, y: number) {
-    return this.clickAt(MAP_X + (x + 0.5) * TILE, MAP_Y + (y + 0.5) * TILE);
+  /** Click a tile, wherever a phone's view of the map has it, once that view has stopped sliding. */
+  async clickTile(x: number, y: number) {
+    const place = () => this.page.evaluate(([wx, wy]) => {
+      const cam = window.__game!.scene.getScene('battle').cameras.main;
+      return { x: cam.x + (wx - cam.worldView.x) * cam.zoom, y: cam.y + (wy - cam.worldView.y) * cam.zoom };
+    }, [MAP_X + (x + 0.5) * TILE, MAP_Y + (y + 0.5) * TILE] as const);
+    let at = await place();
+    await expect.poll(async () => {
+      const before = at;
+      await this.pointAt(at.x, at.y); // two frames
+      at = await place();
+      return Math.hypot(at.x - before.x, at.y - before.y);
+    }, { message: 'the view of the map is still', intervals: [0] }).toBeLessThan(0.5);
+    await this.clickAt(at.x, at.y);
   }
 
   /** From now on animations and pauses are 50 times faster, and the game thinks as often as it can instead of once a frame, and draws hardly anything. */

@@ -1,0 +1,48 @@
+// A campaign as it is played: from its map to a battle, and back to the map with the result.
+import { expect, test, type Game } from './game';
+
+const firstBattle = async (game: Game) => {
+  await game.option('Skip dialog');
+  await game.press('Play game');
+  await game.press('Campaigns');
+  await game.at('campaigns');
+  await game.press(/^Army of the Potomac I\b/);
+  await game.press('Lead the Union');
+  await game.press('Skip'); // the scenes that open it
+  await game.press(/^To the war/);
+  await game.at('campaign');
+  await game.press('March to battle');
+  await game.at('battle');
+  await game.press('To battle');
+  await game.ready();
+  // the last turn: whoever holds the fort at the end of it has won
+  await game.battle((b) => {
+    const s = b.state as unknown as { turn: number; scenario: { turnLimit: number } };
+    s.turn = s.scenario.turnLimit;
+  });
+  await game.page.keyboard.press('e');
+  await game.press(/^End turn/); // units can still act
+  await expect.poll(() => game.battle((b) => b.mode), { message: 'the battle is over', timeout: 60_000 }).toBe('over');
+  await game.press('Continue'); // the newspaper
+  await game.sees('VICTORY');
+  await game.press('Continue campaign');
+  await game.at('campaign');
+};
+
+test('a battle of a campaign is fought from its map, and the campaign goes on to the next', async ({ game }) => {
+  await firstBattle(game);
+  const kept = () => game.page.evaluate(() => {
+    const { last } = JSON.parse(localStorage.getItem('uncivil.profiles')!) as { last: string };
+    const c = (JSON.parse(localStorage.getItem(`uncivil.campaign@${last}`)!) as { all: Record<string, { results: Record<string, { winner: string }> }> }).all['potomac-1'];
+    return Object.entries(c.results).map(([id, r]) => `${id} ${r.winner}`);
+  });
+  expect(await kept()).toEqual(['fort-sumter-1861 union']);
+  // it goes on from the main menu, with the next battle
+  await game.open();
+  expect(await game.shows('Resume battle')).toBe(false);
+  await game.press('Continue');
+  await game.at('campaign');
+  await game.press('March to battle');
+  await game.at('battle');
+  expect(await game.battle((b) => (b.state as unknown as { scenario: { id: string } }).scenario.id)).toBe('bull-run-1861');
+});
