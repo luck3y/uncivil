@@ -257,8 +257,8 @@ export interface Scenario {
   needsAll?: Side[];
   /** The woods are dry, and artillery can set them on fire. Buildings burn in every battle. */
   dryWoods?: boolean;
-  /** A replay from before December 24, 2026: nothing blocks a shot, and no guns stun or start fires. */
-  oldFire?: boolean;
+  /** For replays from before today's rules of fire. 0: nothing blocks a shot, and no guns stun or start fires. 1: only artillery starts fires. */
+  fireRules?: 0 | 1;
   /** Banks of the wide water that are cliffs and not beaches: the land tiles from (x0, y0) to (x1, y1). Only for looks. */
   cliffs?: { kind: 'rock' | 'clay' | 'boulders' | 'snow'; area: [x0: number, y0: number, x1: number, y1: number] }[];
   /** Things to look at that change nothing in the battle. */

@@ -273,6 +273,26 @@ def off_slab(img):
 # Woods and houses that have burnt down, each from a picture of its own
 TILES += [off_slab(Image.open(HERE / 'burnt-woods.png').convert('RGBA')), Image.open(HERE / 'ruins.png').convert('RGBA')]
 
+
+def dry(img, ramp):
+    """The same trees with last year's leaves: every green takes a brown from the ramp, from dark to light."""
+    out = img.copy()
+    p = out.load()
+    for y in range(S):
+        for x in range(S):
+            r, g, b, a = p[x, y]
+            if not a or g < r or g < b or g < 38:  # trunks and outlines stay
+                continue
+            t = min(1, max(0, (g - 38) / 100)) * (len(ramp) - 1)
+            i = min(int(t), len(ramp) - 2)
+            p[x, y] = tuple(round(ramp[i][k] + (ramp[i + 1][k] - ramp[i][k]) * (t - i)) for k in range(3)) + (a,)
+    return out
+
+
+# Dry woods, for the battles where fire runs through them: the oaks, the scattered trees and the pines of summer in browns
+OAK, MIXED, PINE = [(52, 34, 22), (98, 62, 32), (136, 90, 44), (166, 118, 60)], [(66, 44, 26), (128, 84, 40), (176, 124, 60), (204, 160, 90)], [(62, 36, 24), (116, 66, 36), (160, 100, 52), (184, 130, 76)]
+TILES += [dry(TILES[28], OAK), dry(TILES[29], MIXED), dry(TILES[30], PINE)]
+
 if __name__ == '__main__':
     rows = -(-len(TILES) // 8)
     sheet = Image.new('RGBA', (8 * S, rows * S))

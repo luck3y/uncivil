@@ -42,6 +42,8 @@ const FARMS = [33, 34];
 const VILLAGE = [35, 36, 37];
 const OBJECTIVE = 38;
 const BURNT_WOODS = 144;
+/** Brown with last year's leaves, where fire runs through them (Scenario.dryWoods). */
+const DRY_WOODS = [146, 147, 148];
 const RUINS = 145;
 const TRENCH = 39;
 const SHORT_TRENCH = 40;
@@ -356,7 +358,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   });
 
   // 6. Everything that stands on the ground
-  const woods = snow ? SNOW_WOODS : WOODS[season(state.scenario.date)];
+  const woods = snow ? SNOW_WOODS : state.scenario.dryWoods ? DRY_WOODS : WOODS[season(state.scenario.date)];
   each((t, x, y) => {
     if ((t === 'ford' || t === 'bridge') && sea(x, y)) return;
     switch (t) {

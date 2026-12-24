@@ -228,7 +228,7 @@ export interface TerrainInfo {
    * ground too. Shown as a minus and as many skulls, where the stars would be.
    */
   trap?: number;
-  /** What it turns into when it burns down, for ground that artillery can set on fire (engine/wildfire.ts). */
+  /** What it turns into when it burns down, for ground that can be set on fire (engine/wildfire.ts). */
   burns?: Terrain;
   /** What it is, for a kind of ground whose name does not say it. Shown when a tile of it is pointed at. */
   note?: string;

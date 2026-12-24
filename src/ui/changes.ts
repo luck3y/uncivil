@@ -21,15 +21,15 @@ const CSS = `
 @media (max-height: 420px) { #changes .box { padding: 8px 14px; } #changes h2 { font-size: 26px; } #changes button { margin-top: 6px; } }
 `;
 
-/** The days and their changes. CHANGES.md is plain: "## a day", then "- a change" on a line of its own. */
+/** The versions and their changes. CHANGES.md is plain: "## a version", then "- a change" on a line of its own. */
 function fill(list: HTMLElement, md: string) {
   let ul: HTMLUListElement | null = null;
   for (const line of md.split(/\r?\n/)) {
     if (line.startsWith('## ')) {
-      const day = document.createElement('h3');
-      day.textContent = line.slice(3);
+      const version = document.createElement('h3');
+      version.textContent = `Version ${line.slice(3)}`;
       ul = document.createElement('ul');
-      list.append(day, ul);
+      list.append(version, ul);
     } else if (line.startsWith('- ') && ul) {
       const li = document.createElement('li');
       li.textContent = line.slice(2);

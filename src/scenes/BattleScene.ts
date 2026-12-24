@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
-import { ablazeAt, BURN_HURT, canBurn, FIRE_CHANCE, type Scorched } from '../engine/wildfire';
+import { ablazeAt, BURN_HURT, chanceOfFire, type Scorched } from '../engine/wildfire';
 import { blazing, fireChance, powderLeft, usesPowder } from '../engine/blaze';
 import { backTo, momentOf, packState, unpackState, type Moment, type SavedState } from '../engine/keep';
 import { WORK_HELP, WORK_LABEL, workOptions, type WorkKind } from '../engine/works';
@@ -13,7 +13,7 @@ import { planHolds, planOf } from '../engine/plans';
 import { historicalEnding, historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
 import { MINE_CHANCE, MINE_DAMAGE, TERRAIN, trapped, UNIT_STATS } from '../engine/data';
 import {
-  ARTILLERY, holdsAll,
+  holdsAll,
   attackRange,
   canFireAt,
   isDark,
@@ -3199,7 +3199,8 @@ export class BattleScene extends Phaser.Scene {
         const probe = { ...this.selected, ...this.dest };
         const [least, most] = [f.minDamage, f.maxDamage].map((d) => Math.round(stunChance(probe, target, d) * 100));
         if (most && !target.shaken && !target.stunned) out.push(`Chance to stun: ${least}–${most}%`);
-        if (ARTILLERY.includes(this.selected.type) && canBurn(this.state, target)) out.push(`Chance to start a fire: ${Math.round(FIRE_CHANCE * 100)}%`);
+        const fire = chanceOfFire(this.state, probe, target);
+        if (fire) out.push(`Chance to start a fire: ${Math.round(fire * 100)}%`);
         if (this.aim?.x === h.x && this.aim.y === h.y) out.push('Tap it again to attack.');
         out.push('');
       }
@@ -3281,7 +3282,7 @@ export class BattleScene extends Phaser.Scene {
       const t = terrainAt(this.state, h.x, h.y);
       const info = TERRAIN[t];
       const obj = this.state.objectives.find((o) => o.x === h.x && o.y === h.y);
-      const name = obj ? obj.name : (this.state.scenario.terrainNames?.[t] ?? info.label);
+      const name = obj ? obj.name : `${this.state.scenario.terrainNames?.[t] ?? info.label}${t === 'woods' && this.state.scenario.dryWoods ? ' (dry)' : ''}`;
       const cost = (n: number) => (isFinite(n) ? String(n) : '–');
       if (info.trap) {
         // the skulls are drawn over the room left for them

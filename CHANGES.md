@@ -1,10 +1,18 @@
 # Changes
 
-The major changes to how the game plays, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under their day.
+The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
-## December 24, 2026
+## 0.3.3
+
+- Muskets, carbines and the guns of ships can start fires too, but far less often than artillery
+- Fire spreads faster in the dry woods at Shiloh, Chancellorsville and the Wilderness, which are now drawn brown
+
+## 0.3.2
 
 - Chattanooga: the Union now has to hold two places at once, Bragg's headquarters on Missionary Ridge and the Cravens house on Lookout Mountain
+
+## 0.3.0
+
 - An army that is wiped out has lost, even with reinforcements still on the way
 - One last counterattack: when an objective falls, the battle is not over at once. The other side has its next turn to drive the enemy off and stand on the place itself, and if it does, the battle goes on
 - Fire: a hit by artillery, horse artillery or mortars can set houses and spiked logs on fire, and dry woods at Shiloh, Chancellorsville and the Wilderness. It can spread to the tiles next to it. Nobody can go in, whoever stays is hurt, and after 3 rounds the cover is gone
@@ -13,14 +21,29 @@ The major changes to how the game plays, the latest first. The main menu shows t
 - Dismounted cavalry is now a standard rule, on unless you turn it off: cavalry can get down and take objectives on foot
 - Line of fire: from 2 or more tiles away, units can no longer fire through woods, hills, farmhouses, villages or fort walls. They can still fire from cover, and at a unit in cover. Mortars fire over everything
 - Artillery can stun: a hit by artillery, horse artillery or mortars that takes 20% or more of a unit's health may leave it unable to fire back for the rest of the turn. The harder the hit, the likelier it is
+
+## 0.2.25
+
 - Guard, a new order: the unit stays where it is, turn after turn, and is not counted among those still to act until you give it another order
+
+## 0.2.24
+
 - Veteran brigades: each star now gives something different. One star: deals 5% more damage. Two stars: also fires back 10% harder. Three stars: also takes 5% less damage. Until now each star added 5% damage
 
-## December 23, 2026
+## 0.2.0
 
 - The whole war is now all of one side's campaigns in turn, each with its own opening, map and medal, and a scene that leads from one to the next. It shares its progress with the separate campaigns
+
+## 0.1.12
+
 - Battles save themselves to your profile after every order, and can be resumed after the page was closed. The Save button is gone from the map; saving to a file and loading from one are still under Profile. The game asks for a name the first time
+
+## 0.1.9
+
 - Dismounted cavalry, a new advanced rule, off until you turn it on: cavalry can get down and take objectives on foot. It is slower then, and hits less hard than infantry. Getting down, or back up, takes its turn
+
+## 0.1.0
+
 - Campaign medals: finish a campaign and it gets a medal, with the average of its battles' stars, always rounded down
 - The eval bar is much better at telling who is winning: it now plays the battle on from where it stands, many times over, and shows how often each side wins
 - Find your units: the side panel lists them by kind and shows which have acted, two arrows over End Turn go through them one by one, and a double-click on a unit, yours or the enemy's, shows all of its kind on that side
@@ -39,9 +62,6 @@ The major changes to how the game plays, the latest first. The main menu shows t
 - Stands firm: under One reprisal a turn, a few famous commanders still fire back at every attacker
 - Campaigns by army, ten for the Union and eleven for the Confederacy, each with its own map and progress, and a timeline of the war
 - Profiles: up to five people can play in one browser, each with their own campaigns, medals and battle in progress
-
-## December 22, 2026
-
 - New battles: Fort Sumter, Fort Henry, Hampton Roads, Pea Ridge, Glorieta Pass, Island No. 10, New Orleans, Plum Point Bend, Seven Pines, Memphis, Malvern Hill, Chantilly, Iuka, Corinth, Galveston, Vicksburg, Port Hudson, Fort Wagner, Fort Sanders, Olustee, Kennesaw Mountain, the Crater, Mobile Bay, Bentonville and Sailor's Creek
 - A Results tab lists every battle of your campaign so far
 - Install the game like an app, and play it without a network
@@ -56,9 +76,6 @@ The major changes to how the game plays, the latest first. The main menu shows t
 - Marching orders let you choose the way
 - Battles on the water, with rams and cottonclads
 - New units: engineers, who lay and burn bridges and dig in, the Signal Corps, gunboats, ironclads, ambulances and mortars
-
-## December 21, 2026
-
 - New battle: Brandy Station
 - Battles rebalanced after many computer-against-computer games
 - A new tutorial, a mock battle at a camp of instruction
@@ -67,9 +84,6 @@ The major changes to how the game plays, the latest first. The main menu shows t
 - An eval bar shows who is winning
 - Marching orders: send a unit on a march of several turns, which halts when the enemy comes near
 - Advanced rules, each switched on by itself, beginning with zones of control and flanking
-
-## December 20, 2026
-
 - New battles: Champion Hill, Wilson's Creek, Fort Donelson, Gaines' Mill, Perryville, Stones River, Spotsylvania, Cold Harbor, Franklin and Nashville
 - The computer holds its trenches, and sends help to a threatened objective
 - Casualties are counted, and a summary compares them with the real battle's
@@ -80,9 +94,6 @@ The major changes to how the game plays, the latest first. The main menu shows t
 - Medals for battles won, with up to three stars, and campaign medals
 - Leave a battle and resume it later, or save it, along with your campaign and medals, to a file
 - Pixel art maps, soldiers and battle effects
-
-## December 19, 2026
-
 - New battles: Shiloh, Antietam, Chancellorsville, Gettysburg, Chickamauga, Chattanooga, Five Forks, the Wilderness, Atlanta, Cedar Creek, Fredericksburg and Second Bull Run
 - Each unit shows its corps and chain of command
 - A newspaper reports how each battle ended

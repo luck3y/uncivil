@@ -4,7 +4,7 @@ import { nextAIAction } from '../src/engine/ai';
 import { packState, unpackState } from '../src/engine/keep';
 import { attack, endTurn, reachableTiles } from '../src/engine/rules';
 import type { GameState, Scenario, UnitType } from '../src/engine/types';
-import { BURN_ROUNDS, burnDown, canBurn, FIRE_CHANCE, SPREAD_CHANCE } from '../src/engine/wildfire';
+import { BURN_ROUNDS, burnDown, canBurn, FIRE_CHANCE, chanceOfFire } from '../src/engine/wildfire';
 import { field, the, u } from './field';
 
 /** Union guns two tiles from a Confederate on `ground`, with somebody else on each side. */
@@ -27,18 +27,39 @@ describe('ground that burns', () => {
     expect(canBurn(alight(lines('t')), at)).toBe(false);
   });
 
-  it('is set on fire by about a third of the hits, by guns on land only', () => {
-    const fires = (type: UnitType) => {
+  it('is set on fire by about a third of the hits of guns, and by few of those of muskets', () => {
+    const fires = (type: UnitType, extra: Partial<Scenario> = {}) => {
       let n = 0;
       for (let i = 0; i < 2000; i++) {
-        const s = lines('t', {}, type);
+        const s = lines('t', extra, type);
         s.rngState = 7919 * i + 1; // the same dice every time
         if (attack(s, the(s, 'guns'), the(s, 'foe')).lit) n++;
       }
       return n / 2000;
     };
-    for (const type of ['artillery', 'horse', 'mortar'] as const) expect(Math.abs(fires(type) - FIRE_CHANCE)).toBeLessThan(0.025);
-    expect([fires('sharpshooter'), fires('gunboat')]).toEqual([0, 0]);
+    for (const [type, chance] of [['artillery', 0.35], ['horse', 0.35], ['mortar', 0.35], ['gunboat', 0.1], ['infantry', 0.05], ['sharpshooter', 0.05], ['dismounted', 0.05], ['cavalry', 0.03]] as const) {
+      expect(FIRE_CHANCE[type]).toBe(chance);
+      expect(Math.abs(fires(type) - chance), type).toBeLessThan(0.025);
+    }
+    // replays from before muskets could
+    expect(fires('infantry', { fireRules: 1 })).toBe(0);
+    expect(fires('artillery', { fireRules: 1 })).toBeGreaterThan(0.3);
+  });
+
+  it('is not set on fire with the bayonet', () => {
+    const s = lines('t', { advanced: ['ammo'] }, 'infantry');
+    expect(chanceOfFire(s, the(s, 'guns'), at)).toBe(0.05);
+    // the last volley still can
+    let n = 0;
+    for (let i = 0; i < 400; i++) {
+      const one = lines('t', { advanced: ['ammo'] }, 'infantry');
+      the(one, 'guns').volleys = 1;
+      one.rngState = 7919 * i + 1;
+      if (attack(one, the(one, 'guns'), the(one, 'foe')).lit) n++;
+    }
+    expect(n).toBeGreaterThan(0);
+    the(s, 'guns').volleys = 0;
+    expect(chanceOfFire(s, the(s, 'guns'), at)).toBe(0);
   });
 });
 
@@ -83,17 +104,17 @@ describe('a fire', () => {
     expect([left('f'), left('o'), left('k')]).toEqual(['burnt', 'ruins', 'plain']);
   });
 
-  it('spreads to one in four of the tiles next to it that can burn, and to no others', () => {
+  it.each([[false, 0.25], [true, 0.4]] as const)('spreads to the tiles next to it that can burn, more easily where it is dry (%s), and to no others', (dryWoods, chance) => {
     let [caught, objective] = [0, 0];
     for (let i = 0; i < 2000; i++) {
-      const s = alight(field(['.f.', 'oth', '.k.'], [u('me', 'union', 0, 0), u('foe', 'confederate', 2, 0)], { objectives: [{ id: 'mill', name: 'The mill', x: 0, y: 1, owner: 'confederate', capturedBy: 'union' }] }), 'union', 1, 1);
+      const s = alight(field(['.h.', 'oth', '.k.'], [u('me', 'union', 0, 0), u('foe', 'confederate', 2, 0)], { dryWoods, objectives: [{ id: 'mill', name: 'The mill', x: 0, y: 1, owner: 'confederate', capturedBy: 'union' }] }), 'union', 1, 1);
       s.rngState = 7919 * i + 1; // the same dice every time
       const spread = burnDown(s);
       if (spread.some((p) => p.x === 1 && p.y === 2)) caught++; // the logs
-      objective += spread.filter((p) => p.x !== 1 || p.y !== 2).length; // the woods are not dry, the hill is bare, the mill is the objective
+      objective += spread.filter((p) => p.x !== 1 || p.y !== 2).length; // the hills are bare, the mill is the objective
       expect(s.ablaze!.map((f) => f.turns)).toEqual(spread.length ? [BURN_ROUNDS - 1, BURN_ROUNDS] : [BURN_ROUNDS - 1]);
     }
-    expect(Math.abs(caught / 2000 - SPREAD_CHANCE)).toBeLessThan(0.03);
+    expect(Math.abs(caught / 2000 - chance)).toBeLessThan(0.03);
     expect(objective).toBe(0);
   });
 

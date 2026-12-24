@@ -64,11 +64,11 @@ describe('a replay from before cover blocked a shot', () => {
 
   it('goes as it did then, with units firing back over cover', () => {
     // a battle by the rules of then: with many guns, and cover in their way
-    const s = start({ ...findBattle('port-hudson-1863')!, oldFire: true }, 'standard', 1);
+    const s = start({ ...findBattle('port-hudson-1863')!, fireRules: 0 }, 'standard', 1);
     const recorder = new Recorder(s, { battle: 'port-hudson-1863', mode: 'watch', annihilation: false, advanced: s.scenario.advanced!, build: 'test' });
     playOut(s, recorder);
     const now = recorder.finish(s.result, 1);
-    expect(now.fires).toBe(true); // those of today are marked
+    expect(now.fires).toBe(2); // those of today are marked
     const { fires: _, ...then } = now;
     expect(drift(now)).toBeGreaterThan(0); // by today's rules it goes otherwise
     expect(drift(then)).toBe(0);
