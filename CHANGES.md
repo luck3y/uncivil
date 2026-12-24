@@ -18,7 +18,7 @@ The major changes to how the game plays, by version, the latest first. The main 
 - Fire: a hit by artillery, horse artillery or mortars can set houses and spiked logs on fire, and dry woods at Shiloh, Chancellorsville and the Wilderness. It can spread to the tiles next to it. Nobody can go in, whoever stays is hurt, and after 3 rounds the cover is gone
 - Forrest and A. P. Hill now make their units faster (+1 move) instead of hitting harder, and Henry Hunt gives the Union's guns +1 range at Malvern Hill, Fredericksburg and Gettysburg
 - Spiked logs: engineers can set them on open ground, and clear them away. Men on foot push through slowly and are hit harder there, and horses, guns and wagons cannot cross
-- Dismounted cavalry is now a standard rule, on unless you turn it off: cavalry can get down and take objectives on foot
+- Dismounted cavalry is now a standard rule, on unless you turn it off: cavalry can dismount and take objectives on foot
 - Line of fire: from 2 or more tiles away, units can no longer fire through woods, hills, farmhouses, villages or fort walls. They can still fire from cover, and at a unit in cover. Mortars fire over everything
 - Artillery can stun: a hit by artillery, horse artillery or mortars that takes 20% or more of a unit's health may leave it unable to fire back for the rest of the turn. The harder the hit, the likelier it is
 
@@ -40,7 +40,7 @@ The major changes to how the game plays, by version, the latest first. The main 
 
 ## 0.1.9
 
-- Dismounted cavalry, a new advanced rule, off until you turn it on: cavalry can get down and take objectives on foot. It is slower then, and hits less hard than infantry. Getting down, or back up, takes its turn
+- Dismounted cavalry, a new advanced rule, off until you turn it on: cavalry can dismount and take objectives on foot. It is slower then, and hits less hard than infantry. Dismounting, or mounting up again, takes its turn
 
 ## 0.1.0
 

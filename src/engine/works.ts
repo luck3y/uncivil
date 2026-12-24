@@ -31,7 +31,7 @@ export const WORK_HELP: Record<WorkKind, string> = {
   douse: 'Put out a fire in the barracks, here or next door. Infantry and engineers can do it after moving. If too much burns at once, the fire reaches the powder magazine.',
   spike: 'Set logs with sharpened stakes on a free tile of field or road next door. Men on foot push through slowly and are hit 20% harder there, and horses, guns and wagons cannot cross: not the enemy\'s, and not yours.',
   clear: 'Clear away spiked logs next door, or where the engineers stand, whoever set them. The ground is as it was before.',
-  dismount: 'Get down and fight on foot from next turn: 3 tiles a turn, and able to take objectives, but with weaker hits than infantry. The unit is done for this turn.',
+  dismount: 'Dismount and fight on foot from next turn: 3 tiles a turn, and able to take objectives, but with weaker hits than infantry. The unit is done for this turn.',
   mount: 'Back on the horses: from next turn the unit rides as cavalry again, and can no longer take objectives. It is done for this turn.',
 };
 

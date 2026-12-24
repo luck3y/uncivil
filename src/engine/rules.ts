@@ -225,7 +225,7 @@ export const ADVANCED_RULES = [
   {
     id: 'dismount',
     name: 'Dismounted cavalry',
-    help: 'Cavalry can dismount after moving. On foot it moves 3 tiles and can take objectives, but hits less hard than infantry, since one man in four holds the horses. Getting down, or mounting up again, uses the unit\'s action for the turn.',
+    help: 'Cavalry can dismount after moving. On foot it moves 3 tiles and can take objectives, but hits less hard than infantry, since one man in four holds the horses. Dismounting, or mounting up again, uses the unit\'s action for the turn.',
   },
   { id: 'evalbar', name: 'Eval bar', help: "A bar down the map's left edge shows who is winning and by how much, like a chess engine's. Hover over it to see why." },
   {

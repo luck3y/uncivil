@@ -43,7 +43,7 @@ Contents: [1. The basics](#1-the-basics) · [2. The turn](#2-the-turn) · [3. Th
 | Ironclads | 3 | 1–3 | yes | yes | no | – |
 | Gunboats | 5 | 1–3 | yes | yes | no | – |
 
-Volleys count only under the optional rule [Ammunition](#11-optional-rules). Dismounted cavalry is cavalry that has got down ([optional rules](#11-optional-rules)), and ordnance wagons only under Ammunition.
+Volleys count only under the optional rule [Ammunition](#11-optional-rules). Ordnance wagons are only there under it too. Dismounted cavalry are troopers who have left their horses behind and fight on foot, usually as light skirmishers with short-barreled carbines. They hit less hard than infantry, partly because one man in four stays back to hold the horses ([optional rules](#11-optional-rules)).
 
 - **Range from high ground:** artillery and horse artillery on a hill or in a fort reach 1 tile further. Mortars do not.
 - **Moves and attacks:** a unit with "no" may move, or attack, but not both in one turn.
@@ -169,7 +169,7 @@ Civilians, wagons, signal corps, ambulances and ordnance wagons do not attack.
 
 ## 6. Objectives
 
-1. Some battles have places to take, each by one side only. Infantry can take them, and cavalry only while it is dismounted: on horseback it cannot. Getting down ends its turn, so it can start on the place on its next one.
+1. Some battles have places to take, each by one side only. Infantry can take them, and cavalry only while it is dismounted: on horseback it cannot. Dismounting ends its turn, so it can start on the place on its next one.
 2. An objective has 20 capture points. A unit on it that captures takes off its health in points. At 0 the place is taken.
 3. So a unit at full health needs two turns, if nobody drives it off.
 4. **Contested ground** (a standard rule): a place that is part taken stays so when the attackers leave. At the end of its owner's turn, a unit of theirs on it that can fight wins back its health in points, and with nobody on it, it gets back 2. It gets back none while an attacker stands on it.
@@ -287,7 +287,7 @@ Contested ground, One reprisal a turn and Dismounted cavalry are standard: on un
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. One that starts next to an enemy may still move away.
 - **Flanking:** each other friendly unit that can fight next to the target adds 10% to the damage, up to 30%. It works for return fire too.
 - **Ammunition:** each attack uses a volley, and firing back is free. A turn of standing still without attacking brings one back, and starting a turn beside an ordnance wagon brings all. A unit that is out can only attack what is beside it, for 50% of the usual damage, and guns not at all. Ships, mortars, and troops in a fort never run out.
-- **Dismounted cavalry** (standard): cavalry can get down after moving, and mount up again later. Either ends its turn. On foot it is the Dismounted Cavalry of the tables. Cavalry can take objectives only while dismounted.
+- **Dismounted cavalry** (standard): cavalry can dismount after moving, and mount up again later. Either ends its turn. On foot it is the Dismounted Cavalry of the tables. Cavalry can take objectives only while dismounted.
 - **Scouts' report** (against the computer): arrows show what the enemy units that your scouts can see will do next. Cavalry sees 5 tiles, Signal Corps on a hill or in a fort 4, any other unit 2.
 - **Annihilation:** no objectives, no clock and no breaking. The side that destroys the other wins.
 

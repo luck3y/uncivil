@@ -38,9 +38,9 @@ export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
     group: 'Field arms',
     also: 'Not when the rule Dismounted cavalry is turned off.',
     tips: [
-      'Ride to an objective ahead of the infantry and get down there. Next turn you can start taking it.',
+      'Ride to an objective ahead of the infantry and dismount there. Next turn you can start taking it.',
       'Hold on until the infantry comes. They hit less hard than infantry, and are no better at being hit.',
-      'Getting down or up takes the turn, so do neither with the enemy beside you.',
+      'Dismounting or mounting up takes the turn, so do neither with the enemy beside you.',
     ],
   },
   artillery: {
