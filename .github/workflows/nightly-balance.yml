@@ -1,0 +1,36 @@
+# Balance: 200 games of every battle, the computer against itself, every night. The luck is the same every night, so this
+# only turns red when a change to the game has made a battle unfair. The run's page has a table of all the battles.
+name: Nightly balance
+
+on:
+  schedule:
+    - cron: '57 7 * * *' # after the nightly screen tests
+  workflow_dispatch:
+    inputs:
+      games:
+        description: Games of each battle
+        default: '200'
+      battles:
+        description: Battles by the start of their ids, with commas between them (empty for all)
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  balance:
+    name: Balance
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      # through the environment, so that nothing typed in the form is run as a command
+      - run: npm run balance -- "$GAMES" ${BATTLES:+"$BATTLES"} --jobs=4 --every=300 --check
+        env:
+          GAMES: ${{ inputs.games || '200' }}
+          BATTLES: ${{ inputs.battles }}

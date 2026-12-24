@@ -14,6 +14,7 @@
     "test:screens": "playwright test",
     "test:smoke": "playwright test --grep @smoke",
     "sim": "tsx scripts/simulate.ts",
+    "balance": "tsx scripts/balance.ts",
     "lint": "oxlint --type-aware"
   },
   "dependencies": {

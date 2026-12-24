@@ -27,7 +27,7 @@ Winchester with Flanking and One reprisal, and Champion Hill with Flanking. In a
 One reprisal, Second Bull Run stays outside too (about 20% Union): it flips to 80% within half a percent
 of strength. Measure annihilation with 90 games or more; samples of 30 were off by as much as 25 points.
 
-## The two tools
+## The tools
 
 ### The simulator
 
@@ -51,6 +51,17 @@ every time. This matters in two ways:
   or the AI. There is no noise between runs to hide behind.
 - 40 games is not the same sample as 200. A battle that shows 27% over 40 games can show 34% over
   200. Quote 200-game numbers, and use 40-game runs only for quick checks while trying things.
+
+For many battles at a time, with the standard rules:
+
+```
+npm run balance -- 200 shiloh,corinth
+```
+
+This prints each battle's Union percentage as it is done, marks those outside 30 to 70%, and says every
+two minutes how many games are left and about how long they will take. Without names it plays every
+battle. `--jobs=3` sets how many processors it uses, at low priority, and `--seed=5000` gives it other luck.
+GitHub plays all of them every night (`.github/workflows/nightly-balance.yml`), and turns red when one is not fair.
 
 ### Balance test mode
 
