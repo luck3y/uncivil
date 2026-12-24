@@ -1,5 +1,5 @@
-// When nobody has touched the main menu for a while, the music goes over to Beautiful Dreamer, and far away on the horizon
-// the crab sways to it. The longer it is left alone, the nearer it comes. At the first touch it is gone, with a zap and a scuttle.
+// When nobody has touched the main menu for a while, the music goes over to Beautiful Dreamer, and far away the crab
+// comes over the top of the hills, swaying to it. The longer it is left alone, the nearer it comes. At the first touch it is gone, with a zap and a scuttle.
 
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
@@ -66,7 +66,7 @@ export function dreamWhenIdle(scene: Phaser.Scene, picture: { left: number; top:
     }
     const at = dreamAt(ms);
     const [x, feet, tall] = [picture.left + at.x * picture.scale, picture.top + at.feet * picture.scale, at.tall * picture.scale];
-    const lit = crackling(ms) && scene.textures.exists(CRAB_LASER_POSE);
+    const lit = at.risen === 1 && crackling(ms) && scene.textures.exists(CRAB_LASER_POSE);
     if (lit && still >= boltAt && scene.textures.exists(CRAB_ZAP)) {
       bolt(x, feet, tall);
       boltAt = still + BOLT_EVERY;
@@ -74,10 +74,11 @@ export function dreamWhenIdle(scene: Phaser.Scene, picture: { left: number; top:
     if (lit) crab.setTexture(CRAB_LASER_POSE);
     else crab.setTexture(CRAB_KEY, CRAB_POSE.stand);
     crab
-      .setPosition(x, feet)
+      .setPosition(x, feet + tall * (1 - at.risen)) // what is still behind the ridge is cut off
       .setScale((tall / CRAB_FRAME) * (lit ? LIT_SCALE : 1))
-      .setAngle(at.tilt)
-      .setAlpha(Math.min(1, ms / 3000));
+      .setAngle(at.tilt);
+    if (at.risen < 1) crab.setCrop(0, 0, crab.frame.realWidth, Math.max(1, crab.frame.realHeight * at.risen));
+    else crab.setCrop();
   };
 
   for (const t of TOUCHES) window.addEventListener(t, touched, { passive: true, capture: true });
