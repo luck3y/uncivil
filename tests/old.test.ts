@@ -13,6 +13,7 @@ import { endOf, Player, Recorder, type Replay } from '../src/replay';
 import { readReplay, replayCode } from '../src/replays';
 import { readSave } from '../src/saves';
 import { findBattle } from '../src/scenario/index';
+import { randomBattle, randomBattleId } from '../src/scenario/random';
 import { playOut, start } from './playOut';
 
 const old = (name: string) => readFileSync(new URL(`./old/${name}`, import.meta.url), 'utf8');
@@ -68,10 +69,21 @@ describe('a replay from before cover blocked a shot', () => {
     const recorder = new Recorder(s, { battle: 'port-hudson-1863', mode: 'watch', annihilation: false, advanced: s.scenario.advanced!, build: 'test' });
     playOut(s, recorder);
     const now = recorder.finish(s.result, 1);
-    expect(now.fires).toBe(2); // those of today are marked
+    expect(now.fires).toBe(3); // those of today are marked
     const { fires: _, ...then } = now;
     expect(drift(now)).toBeGreaterThan(0); // by today's rules it goes otherwise
     expect(drift(then)).toBe(0);
+  });
+});
+
+describe('a replay of a random battle from before there was weather', () => {
+  it('has none', () => {
+    const seed = Array.from({ length: 100 }, (_, i) => i + 1).find((n) => randomBattle(n).dryWoods)!;
+    const id = randomBattleId(seed);
+    const s = start(findBattle(id)!, 'standard', 1);
+    const r = new Recorder(s, { battle: id, mode: 'watch', annihilation: false, advanced: s.scenario.advanced!, build: 'test' }).finish(null, 1);
+    expect(new Player(r).begin()!.scenario.dryWoods).toBe(true);
+    expect(new Player({ ...r, fires: 2 }).begin()!.scenario.dryWoods).toBeUndefined();
   });
 });
 

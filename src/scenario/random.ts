@@ -279,7 +279,29 @@ const rankOf = (r: Rng, type: UnitType) => (type === 'artillery' || type === 'ho
 
 // ---- the battle ---------------------------------------------------------------
 
+/** How often a random battle is dry, or fought in the rain, and how much the wet powder takes off. Never with snow on the ground. */
+export const DRY_CHANCE = 0.25;
+export const RAIN_CHANCE = 0.15;
+const RAIN_CUT = 0.2;
+
 export function randomBattle(seed: number): Scenario {
+  const battle = calmBattle(seed);
+  if (battle.snow) return battle;
+  // from dice of its own, so that a number still makes the same map and armies as before there was weather
+  const roll = makeRng(Math.imul(seed, 2654435761) ^ 0x5eed).next();
+  const dry = roll < DRY_CHANCE;
+  if (!dry && roll >= DRY_CHANCE + RAIN_CHANCE) return battle;
+  const line = dry ? 'It has not rained for weeks. The woods are dry, and can catch fire.' : `It is raining. Return fire, and fire from more than one tile away, does ${RAIN_CUT * 100}% less damage, and nothing catches fire.`;
+  const brief = (lines: string[]) => lines.flatMap((l) => (l.startsWith('VICTORY') ? [line, l] : [l]));
+  return {
+    ...battle,
+    ...(dry ? { dryWoods: true } : { storm: { from: 1, cut: RAIN_CUT } }),
+    blurb: battle.blurb.replace('A random battle:', `${dry ? 'The woods are dry, and can catch fire.' : 'It is raining.'} A random battle:`),
+    briefing: { union: brief(battle.briefing.union), confederate: brief(battle.briefing.confederate) },
+  };
+}
+
+function calmBattle(seed: number): Scenario {
   const r = makeRng(seed);
   const usedNames = new Set<string>();
   const surnames = r.shuffle([...SURNAMES]);

@@ -76,6 +76,11 @@ const SAND_DARK = '#4e4e26';
 const SUMMER_SET = { color: '#708c35', ground: GRASS, hills: HILLS, farms: FARMS, village: VILLAGE, objective: OBJECTIVE, trench: TRENCH, shortTrench: SHORT_TRENCH };
 const SNOW_SET = { color: '#daeaf4', ground: [63, 63, 63, 63, 41, 42, 43, 44], hills: [51, 52, 53], farms: [54, 55, 56], village: [57, 58, 59], objective: 60, trench: 61, shortTrench: 62 };
 const SAND_SET = { ...SUMMER_SET, color: '#dcc183' };
+/** Dry grass, and what turns the green of every other tile into it: how much more red, green and blue. */
+const DRY_SET = { ...SUMMER_SET, color: '#a19350' };
+/** The patches of bare earth are too green beside it. */
+const DRY_PATCHES = PATCHES.filter((i) => i !== 118);
+const DRY_TINT = [161 / 112, 147 / 140, 80 / 53];
 const SNOW_WOODS = [45, 46, 47, 48, 49, 50];
 /** A slanting creek, from its banks to the middle: color, and width in pixels on the slant and on the straight. */
 const RIBBON = [['#4e4e26', 10, 13], ['#8a7e42', 8, 11], ['#4f93cf', 6, 8], ['#3a74ae', 4, 5]] as const;
@@ -101,7 +106,7 @@ const isRoad = (t: Terrain | null) => t === 'road' || t === 'bridge' || t === 'h
 
 /** The whole map as one texture, painted the first time that it is needed. */
 export function mapTexture(scene: Phaser.Scene, state: GameState): string {
-  const key = `map-${state.scenario.id}${state.scenario.oldMap ?? ''}${worksStamp(state)}`;
+  const key = `map-${state.scenario.id}${state.scenario.oldMap ?? ''}${state.scenario.dryWoods ? '-dry' : ''}${worksStamp(state)}`;
   if (scene.textures.exists(key)) return key;
   const { width, height } = state.scenario;
   const big = document.createElement('canvas');
@@ -115,9 +120,29 @@ export function mapTexture(scene: Phaser.Scene, state: GameState): string {
   return key;
 }
 
+/** The sheet with everything green gone dry, made once. */
+let drySheet: HTMLCanvasElement | null = null;
+function dried(sheet: HTMLImageElement): HTMLCanvasElement {
+  if (drySheet) return drySheet;
+  const canvas = document.createElement('canvas');
+  canvas.width = sheet.width;
+  canvas.height = sheet.height;
+  const c = canvas.getContext('2d')!;
+  c.drawImage(sheet, 0, 0);
+  const image = c.getImageData(0, 0, canvas.width, canvas.height);
+  const p = image.data;
+  for (let i = 0; i < p.length; i += 4) {
+    if (p[i + 1] < p[i] || p[i + 1] <= p[i + 2]) continue; // not green
+    for (let k = 0; k < 3; k++) p[i + k] = Math.min(255, p[i + k] * DRY_TINT[k]);
+  }
+  c.putImageData(image, 0, 0);
+  return (drySheet = canvas);
+}
+
 function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameState) {
-  const { width, height, terrainNames, sandbar } = state.scenario;
-  const sheet = scene.textures.exists(SHEET) ? (scene.textures.get(SHEET).getSourceImage() as HTMLImageElement) : null;
+  const { width, height, terrainNames, sandbar, dryWoods } = state.scenario;
+  const green = scene.textures.exists(SHEET) ? (scene.textures.get(SHEET).getSourceImage() as HTMLImageElement) : null;
+  const sheet = green && dryWoods ? dried(green) : green;
   const at = (x: number, y: number): Terrain | null => {
     if (x < 0 || y < 0 || x >= width || y >= height) return null;
     const t = terrainAt(state, x, y);
@@ -182,7 +207,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
 
   // 1. Grass, or snow
   const snow = state.scenario.snow === true;
-  const set = snow ? SNOW_SET : sandbar ? SAND_SET : SUMMER_SET;
+  const set = snow ? SNOW_SET : sandbar ? SAND_SET : dryWoods ? DRY_SET : SUMMER_SET;
   g.fillStyle = set.color;
   g.fillRect(0, 0, width * size, height * size);
   if (sandbar) {
@@ -196,7 +221,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
     for (let y = -1; y < height; y += 2) {
       for (let x = -1; x < width; x += 2) {
         if (hash(x, y, 40) > 0.75) continue;
-        const i = pick(PATCHES, x, y);
+        const i = pick(dryWoods ? DRY_PATCHES : PATCHES, x, y);
         g.save();
         g.translate(Math.round((x + 1 + hash(x, y, 41) * 2) * S) * ZOOM, Math.round((y + 1 + hash(x, y, 42) * 2) * S) * ZOOM);
         g.rotate((Math.floor(hash(x, y, 43) * 4) * Math.PI) / 2);
@@ -358,7 +383,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   });
 
   // 6. Everything that stands on the ground
-  const woods = snow ? SNOW_WOODS : state.scenario.dryWoods ? DRY_WOODS : WOODS[season(state.scenario.date)];
+  const woods = snow ? SNOW_WOODS : dryWoods ? DRY_WOODS : WOODS[season(state.scenario.date)];
   each((t, x, y) => {
     if ((t === 'ford' || t === 'bridge') && sea(x, y)) return;
     switch (t) {
@@ -553,7 +578,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
  * beach it gets, so the strip bends around every corner. The sand runs a little way onto the land.
  * A river has a narrower beach and no surf.
  */
-function beaches(g: CanvasRenderingContext2D, sheet: HTMLImageElement, width: number, height: number, dry: (x: number, y: number) => boolean, open: (x: number, y: number) => boolean, river: boolean, cliffs: Scenario['cliffs'] = []) {
+function beaches(g: CanvasRenderingContext2D, sheet: HTMLImageElement | HTMLCanvasElement, width: number, height: number, dry: (x: number, y: number) => boolean, open: (x: number, y: number) => boolean, river: boolean, cliffs: Scenario['cliffs'] = []) {
   const canvas = document.createElement('canvas');
   /** The pixels of four tiles that join. */
   const strip = (tile: number) => {

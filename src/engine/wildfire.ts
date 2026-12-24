@@ -1,11 +1,12 @@
 // Ground that burns: an attack can set the woods, the houses or the spiked logs that its target stands in on fire
 // (TerrainInfo.burns), artillery far more often than muskets. The fire goes on for BURN_ROUNDS rounds, nobody can go in, and it hurts those who stay.
-// Then the cover is gone for good. Woods burn only where they are dry (Scenario.dryWoods).
+// Then the cover is gone for good. Woods burn only where they are dry (Scenario.dryWoods), and nothing
+// catches fire in the rain (Scenario.storm).
 
 import { recordLoss } from './casualties';
 import { isOut } from './ammo';
 import { TERRAIN } from './data';
-import { ARTILLERY, neighbors, rand, terrainAt } from './rules';
+import { ARTILLERY, isStorm, neighbors, rand, terrainAt } from './rules';
 import type { AblazeTile, GameState, Point, Unit, UnitType } from './types';
 import { setTerrain, underLogs } from './works';
 
@@ -30,6 +31,7 @@ export const ablazeAt = (state: GameState, at: Point): AblazeTile | undefined =>
 export function canBurn(state: GameState, at: Point): boolean {
   const t = terrainAt(state, at.x, at.y);
   if (!TERRAIN[t].burns || state.scenario.tutorial || state.scenario.fireRules === 0 || ablazeAt(state, at)) return false;
+  if (isStorm(state) && state.scenario.fireRules === undefined) return false;
   return (t !== 'woods' || !!state.scenario.dryWoods) && !state.objectives.some((o) => same(o, at));
 }
 
@@ -81,7 +83,7 @@ export function scorch(state: GameState): Scorched[] {
 export function burnDown(state: GameState): Point[] {
   if (!state.ablaze?.length) return [];
   const caught: AblazeTile[] = [];
-  const chance = state.scenario.dryWoods ? DRY_SPREAD_CHANCE : SPREAD_CHANCE;
+  const chance = state.scenario.dryWoods && state.scenario.fireRules !== 1 ? DRY_SPREAD_CHANCE : SPREAD_CHANCE;
   for (const f of state.ablaze) {
     if (f.side !== state.active) continue;
     for (const p of neighbors(state, f.x, f.y)) {

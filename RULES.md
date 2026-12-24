@@ -116,7 +116,7 @@ A **chain of hulks** is a row of old ships, stripped and anchored across a river
 
 ### Fire
 
-1. An attack on a unit in a farmhouse, a village or among spiked logs can set that ground on fire. The chance is 35% for artillery, horse artillery and mortars, 10% for ships, 5% for infantry, sharpshooters, engineers and dismounted cavalry, and 3% for cavalry on horseback. A unit that is out of ammunition starts none. Woods burn too, but only where they are dry, which the map shows in brown: see [single battles](#conditions-of-single-battles). An objective never burns, and return fire starts no fires.
+1. An attack on a unit in a farmhouse, a village or among spiked logs can set that ground on fire. The chance is 35% for artillery, horse artillery and mortars, 10% for ships, 5% for infantry, sharpshooters, engineers and dismounted cavalry, and 3% for cavalry on horseback. A unit that is out of ammunition starts none. Woods burn too, but only where they are dry, which the map shows in brown: see [single battles](#conditions-of-single-battles). An objective never burns, return fire starts no fires, and nothing catches fire in the rain.
 2. The fire goes on for 3 rounds. Each round it has a 25% chance to spread to each tile next to it that can burn, or 40% in a battle where the woods are dry, and burns there for 3 rounds of its own. Nobody can move onto it or through it.
 3. A unit that ends its side's turn in the fire loses 1 health. Until the fire is out the ground still gives its cover, and blocks a line of fire.
 4. Then the cover is gone for good: woods become burnt woods, houses become ruins, and spiked logs are gone.
@@ -383,6 +383,8 @@ First: who moves first, U for the Union and C for the Confederates.
 | Appomattox Court House | C | 9 | Union | 12% | 10% | Confederates: take the crossroads |
 
 ### Conditions of single battles
+
+One random battle in four has dry woods, and about one in seven is fought in the rain, with return fire, and fire from more than 1 tile away, doing 20% less. Never when there is snow on the ground.
 
 | Battle | What is different |
 | --- | --- |

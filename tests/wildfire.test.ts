@@ -20,6 +20,16 @@ describe('ground that burns', () => {
     expect(can('f', { dryWoods: true })).toBe(true);
   });
 
+  it('is nothing at all in the rain, once it has started', () => {
+    const s = lines('t', { storm: { from: 2, cut: 0.2 } });
+    const at = the(s, 'foe');
+    expect(canBurn(s, at)).toBe(true);
+    s.turn = 2;
+    expect(canBurn(s, at)).toBe(false);
+    s.scenario = { ...s.scenario, fireRules: 2 }; // a replay from before that
+    expect(canBurn(s, at)).toBe(true);
+  });
+
   it('is never an objective, nor what burns already', () => {
     const s = lines('t');
     s.objectives = [{ ...s.objectives[0], x: 2, y: 0 }];
