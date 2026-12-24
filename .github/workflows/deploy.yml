@@ -23,16 +23,7 @@ concurrency:
 jobs:
   test:
     name: Tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci --prefer-offline --no-audit --no-fund
-      # verbose lists every test by name; github-actions marks the failures and writes the summary
-      - run: npm test -- --reporter=verbose --reporter=github-actions
+    uses: ./.github/workflows/tests.yml
 
   # Checks the types too, which the tests don't
   build:

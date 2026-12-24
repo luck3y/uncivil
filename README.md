@@ -1,5 +1,8 @@
 # Most Uncivil
 
+[![Test and deploy](https://github.com/luck3y/uncivil/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/luck3y/uncivil/actions/workflows/deploy.yml)
+[![Nightly tests](https://github.com/luck3y/uncivil/actions/workflows/tests.yml/badge.svg?event=schedule)](https://github.com/luck3y/uncivil/actions/workflows/tests.yml)
+
 A browser-based, turn-based tactics game in the spirit of the classic handheld
 war games, set in the American Civil War. Learn the basics at a **camp of instruction**, then
 fight **Fort Sumter** (April 1861), **First Bull Run** (July 1861), **Wilson's Creek** (August 1861), **Fort Henry** (February 1862), **Fort Donelson** (February 1862), **Pea Ridge** (March 1862), **Hampton Roads** (March 1862), **Glorieta Pass** (March 1862), **Island No. 10** (April 1862), **Shiloh** (April 1862), **New Orleans** (April 1862), **Plum Point Bend** (May 1862), **First Winchester** (May 1862), **Seven Pines** (May 1862), **Memphis** (June 1862), **Gaines's Mill** (June 1862), **Malvern Hill** (July 1862), **Second Bull Run** (August 1862), **Chantilly** (September 1862), **Antietam**
@@ -759,7 +762,7 @@ On the menus the two armies across the field fire now and then: a cannon or two,
 
 ## Tests
 
-`npm test` runs the tests in `tests/` with [Vitest](https://vitest.dev), without a browser. GitHub runs them on every push to `main` and every pull request, beside the build, and the site is only published when both pass (`.github/workflows/deploy.yml`).
+`npm test` runs the tests in `tests/` with [Vitest](https://vitest.dev), without a browser. GitHub runs them on every push to `main` and every pull request, beside the build, and the site is only published when both pass (`.github/workflows/deploy.yml`). They also run every night (`.github/workflows/tests.yml`).
 
 - `rules.test.ts`: moving, fighting, capturing, winning, engineers, ambulances and undo, on small maps made for each test (`field.ts`).
 - `progress.test.ts`: campaigns, medals, profiles and save files.
