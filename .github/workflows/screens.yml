@@ -1,6 +1,7 @@
-# The tests of the screens (e2e/): the built game, played in a real browser. They are slow, so they don't run before a
-# deploy: beside it when the game or they themselves have changed, for a pull request, and every night (nightly-screens.yml).
-name: Screen tests
+# The tests of the screens (e2e/): the built game, played in a real browser. All of them are slow, so a push that changes
+# the game, or a pull request, gets only the few marked @smoke: enough to know that the game can be played. The nightly run
+# (nightly-screens.yml) uses this too, for every one of them.
+name: Screen smoke tests
 
 on:
   push:
@@ -8,6 +9,10 @@ on:
     paths: ['src/**', 'public/**', 'index.html', 'package-lock.json', 'e2e/**', 'playwright.config.ts', 'scripts/test-report.ts', '.github/workflows/screens.yml']
   pull_request:
   workflow_call:
+    inputs:
+      all:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,9 +29,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --prefer-offline --no-audit --no-fund
-      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npx playwright install --only-shell chromium # GitHub's machines have the libraries it needs; installing them took up to 3 minutes
       - run: npm run build
-      - run: npm run test:screens
+      - run: npm run ${{ inputs.all && 'test:screens' || 'test:smoke' }}
       # a table of them on the run's summary page, like that of the other tests (tests.yml), with times of its own to compare
       - if: ${{ !cancelled() && hashFiles('screen-results.json') != '' }}
         uses: actions/cache/restore@v6

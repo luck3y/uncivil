@@ -29,7 +29,7 @@ const firstBattle = async (game: Game) => {
   await game.at('campaign');
 };
 
-test('a battle of a campaign is fought from its map, and the campaign goes on to the next', async ({ game }) => {
+test('a battle of a campaign is fought from its map, and the campaign goes on to the next', { tag: '@smoke' }, async ({ game }) => {
   await firstBattle(game);
   const kept = () => game.page.evaluate(() => {
     const { last } = JSON.parse(localStorage.getItem('uncivil.profiles')!) as { last: string };

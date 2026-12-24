@@ -5,7 +5,7 @@ const BATTLE = /Glorieta/;
 /** Kerber's infantry can reach the enemy on the first turn. */
 const KERBER = { id: 'u_kerber', from: [12, 6], to: [9, 6] } as const;
 
-test('a unit moves and attacks, and undo takes it all back', async ({ game }) => {
+test('a unit moves and attacks, and undo takes it all back', { tag: '@smoke' }, async ({ game }) => {
   await game.option('Skip dialog');
   await game.start(BATTLE, 'Command the Union');
   await game.press('To battle');
@@ -58,7 +58,7 @@ test("a double-click on a unit shows all of its kind on its side, the enemy's to
   }
 });
 
-test('a battle saves itself: it is taken up again after the page is closed, and from a file', async ({ game }) => {
+test('a battle saves itself: it is taken up again after the page is closed, and from a file', { tag: '@smoke' }, async ({ game }) => {
   await game.option('Skip dialog');
   await game.start(BATTLE, 'Command the Union');
   await game.press('To battle');

@@ -20,7 +20,7 @@ const everyScreen = async (game: Game) => {
   }
 };
 
-test('every screen opens and goes back to the menu', async ({ game }) => everyScreen(game));
+test('every screen opens and goes back to the menu', { tag: '@smoke' }, async ({ game }) => everyScreen(game));
 
 test('the options, the profiles, the changes and the bug report open and close', async ({ game }) => {
   await game.press('Options');
@@ -35,7 +35,7 @@ test('the options, the profiles, the changes and the bug report open and close',
 
 test.describe('the first time', () => {
   test.use({ firstVisit: true });
-  test('the game asks who is playing, and remembers', async ({ game }) => {
+  test('the game asks who is playing, and remembers', { tag: '@smoke' }, async ({ game }) => {
     const box = game.page.getByRole('dialog', { name: 'Who is playing?' });
     await expect(box).toBeVisible();
     // there is no way around it

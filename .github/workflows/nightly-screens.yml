@@ -1,5 +1,5 @@
-# The tests of the screens, every night and never on a push. What they do is in screens.yml.
-name: Nightly screen tests
+# All the tests of the screens, every night and never on a push. What they do is in screens.yml.
+name: Nightly Screen Tests
 
 on:
   schedule:
@@ -13,3 +13,5 @@ jobs:
   screens:
     name: Screens
     uses: ./.github/workflows/screens.yml
+    with:
+      all: true

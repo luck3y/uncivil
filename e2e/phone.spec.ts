@@ -6,7 +6,7 @@ test.use({ phone: true, viewport: { width: 844, height: 390 } });
 /** Kerber's infantry can reach the enemy on the first turn. */
 const KERBER = { id: 'u_kerber', from: [12, 6], to: [9, 6] } as const;
 
-test('a battle is played on a phone: orders to a unit, and the end of the turn', async ({ game }) => {
+test('a battle is played on a phone: orders to a unit, and the end of the turn', { tag: '@smoke' }, async ({ game }) => {
   await game.start(/Glorieta/, 'Command the Union');
   await game.press('To battle');
   await game.listen();

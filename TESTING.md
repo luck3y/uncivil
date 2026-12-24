@@ -13,9 +13,10 @@
 | --- | --- | --- |
 | Types and lint (`npm run typecheck`, `npm run lint`) | Before every push | Every push and pull request |
 | Unit tests (`npm test`) | Before every push | Every push and pull request, and every night. The site is only published if they pass |
-| Browser tests (`npm run test:screens`) | Only one that failed on GitHub, by itself | Every push that changes the game or these tests, every pull request, and every night. They don't hold up the site |
+| Screen smoke tests (`npm run test:smoke`) | Only one that failed on GitHub, by itself | Every push that changes the game or these tests, and every pull request. They don't hold up the site |
+| Nightly Screen Tests (`npm run test:screens`): all of them | Only one that is new, changed or failed, by itself | Every night, or by hand: Actions, Nightly Screen Tests, Run workflow |
 
-The browser tests are left to GitHub because they are slow: about 20 seconds each, one at a time. When one fails there, run that one here:
+The browser tests are slow, about 20 seconds each, so they are left to GitHub. The **smoke tests** are the few that tell whether the game can be played at all: every screen opens, the first visit, orders and undo, saving and resuming, a campaign battle, and a battle on a phone. They are marked `{ tag: '@smoke' }`. Keep them few: a new test belongs to the nightly set unless the game would be unplayable with it broken. What only the nightly set covers can be live for a day before it is noticed, so run a new or changed one here once. To run one:
 
 ```
 npm run build

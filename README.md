@@ -2,8 +2,8 @@
 
 [![Test and deploy](https://github.com/luck3y/uncivil/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/luck3y/uncivil/actions/workflows/deploy.yml)
 [![Nightly tests](https://github.com/luck3y/uncivil/actions/workflows/tests.yml/badge.svg?event=schedule)](https://github.com/luck3y/uncivil/actions/workflows/tests.yml)
-[![Screen tests](https://github.com/luck3y/uncivil/actions/workflows/screens.yml/badge.svg)](https://github.com/luck3y/uncivil/actions/workflows/screens.yml)
-[![Nightly screen tests](https://github.com/luck3y/uncivil/actions/workflows/nightly-screens.yml/badge.svg)](https://github.com/luck3y/uncivil/actions/workflows/nightly-screens.yml)
+[![Screen smoke tests](https://github.com/luck3y/uncivil/actions/workflows/screens.yml/badge.svg)](https://github.com/luck3y/uncivil/actions/workflows/screens.yml)
+[![Nightly Screen Tests](https://github.com/luck3y/uncivil/actions/workflows/nightly-screens.yml/badge.svg)](https://github.com/luck3y/uncivil/actions/workflows/nightly-screens.yml)
 [![Security](https://github.com/luck3y/uncivil/actions/workflows/security.yml/badge.svg)](https://github.com/luck3y/uncivil/actions/workflows/security.yml)
 [![GitHub Pages](https://img.shields.io/github/deployments/luck3y/uncivil/github-pages?label=GitHub%20Pages)](https://github.com/luck3y/uncivil/deployments)
 [![Game online](https://img.shields.io/website?url=https%3A%2F%2Funcivil.zaptillion.net&label=game&up_message=online&down_message=offline)](https://uncivil.zaptillion.net)
@@ -899,7 +899,7 @@ On the menus the two armies across the field fire now and then: a cannon or two,
 
 ## Tests
 
-`npm test` runs the unit tests, and `npm run test:screens` plays the built game in a browser. [TESTING.md](TESTING.md) says what each covers, what runs where and when, and the rules for writing them.
+`npm test` runs the unit tests, `npm run test:smoke` plays the built game in a browser for the most important things, and `npm run test:screens` for all of them. [TESTING.md](TESTING.md) says what each covers, what runs where and when, and the rules for writing them.
 
 ## Other documents
 

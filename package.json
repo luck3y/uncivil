@@ -12,6 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:screens": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
     "sim": "tsx scripts/simulate.ts",
     "lint": "oxlint --type-aware"
   },
