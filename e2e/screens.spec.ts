@@ -24,9 +24,18 @@ test('every screen opens and goes back to the menu', { tag: '@smoke' }, async ({
 
 test('the options, the profiles, the changes and the bug report open and close', async ({ game }) => {
   await game.press('Options');
+  // each group has a submenu, open one at a time
+  await game.press('Dialog options');
   await game.sees('Skip dialog');
-  await game.clickAt(640, 450); // beside it
-  await expect.poll(() => game.shows('Skip dialog')).toBe(false);
+  await game.press('Historical options');
+  await game.sees('Skip historical notes');
+  expect(await game.shows('Skip dialog')).toBe(false);
+  await game.press('Color options');
+  await game.sees('Label colors');
+  expect(await game.shows('Skip historical notes')).toBe(false);
+  expect(await game.shows('Balance test')).toBe(false);
+  await game.clickAt(20, 700); // beside it
+  await expect.poll(() => game.shows('Color options')).toBe(false);
   await game.press('Profile: Tester');
   await game.press('Close');
   await game.press('Changes');
@@ -59,7 +68,7 @@ const colorFilter = async (game: Game, phone: boolean) => {
   const matrix = () => game.page.evaluate(() => window.__game!.scene.getScenes(true)[0].cameras.main.filters.external.list.map((f) => [...(f as Phaser.Filters.ColorMatrix).colorMatrix.getData()].slice(0, 3)));
   expect(await matrix()).toEqual([]);
   await game.press('Options');
-  if (phone) await game.press('Game');
+  await game.press(phone ? 'Game' : 'Color options');
   await game.press(/^Off ▾$/);
   await game.press('Red-weak');
   await game.sees(/^Red-weak ▾$/);

@@ -154,6 +154,7 @@ test('the labels on units take the colors that the player gives them, in the mid
   await game.press('To battle');
   await game.ready();
   await game.press('Options');
+  await game.press('Color options');
   await game.press('Choose colors');
   const box = game.page.getByRole('dialog', { name: 'Unit label colors' });
   await box.getByLabel('Your units: Confederate: Scurry', { exact: true }).fill('#12ab34');
@@ -173,6 +174,7 @@ test('the labels on units take the colors that the player gives them, in the mid
 
 test('a click on a window over the game does nothing in the game behind it', async ({ game }) => {
   await game.press('Options');
+  await game.press('Color options');
   for (const [button, name] of [['Choose colors', 'Unit label colors'], ['Choose keys', 'Controls']]) {
     const spot = await game.press(button);
     const box = game.page.getByRole('dialog', { name });

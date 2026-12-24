@@ -217,7 +217,7 @@ The board's score, in `src/engine/eval.ts`, is what the bar shows until the firs
 
 ## Historical mode
 
-Turn on **Historical mode** in the Options window, then start any battle. Clicking one of
+Turn on **Historical mode** under **Options**, **Historical options**, then start any battle. Clicking one of
 your units draws a gold line to where it really went next, with a short note on what
 it was doing. You're free to ignore it. Each turn stands for a clock time. The notes follow the clock, not how your own battle is going.
 
@@ -230,7 +230,7 @@ rely mainly on Wikipedia. The data is in the `...History.ts` files in `src/scena
 
 With **Watch the computer play**, both armies follow their real movements instead of
 making their own plans. Before a unit moves, a note says what it was doing. Notes
-always move on by themselves, at the **Dialog speed** set under **Options**; click or
+always move on by themselves, at the **Dialog speed** set under **Options**, **Dialog options**; click or
 press **Space** to skip one. Who wins each exchange of fire is still up to the game.
 
 ## Unit styles
@@ -256,7 +256,10 @@ The art is PixelLab's, in `src/assets/units/`. `src/ui/figures.ts` puts it on th
 
 ## Options
 
-The **Options** button (on the main menu, and top right in battle) opens separate
+The **Options** button is on the main menu, and top right in battle. **Dialog options**, **Historical options** and
+**Color options** each open a submenu beside it (on a phone, the options are on pages instead).
+
+At the top are separate
 volume sliders for music, sounds and speech. Speech covers both mumbling and spoken dialog.
 Music starts at 50%, sounds and speech at 100%, the loudest. The **Music** and **Sounds** tick boxes beside them mute: **Sounds**
 covers effects and speech.
@@ -291,7 +294,7 @@ a watched battle still follows the real movements, just without stopping to expl
 **End battle**, last in the Options window during a battle, gives the battle up after asking once more, and goes
 back to where it was chosen: the campaign or the battle list. It counts for nothing. (**Main menu**, at the top, leaves it waiting instead.)
 
-**Balance test** (off, under **Advanced** at the bottom of the Options window) is for
+**Balance test** (off, at the bottom of the **Advanced rules** list) is for
 checking how even a battle is. Battles run with no briefings, dialog, music or screen shake. The
 computer's turns go as fast as they can, without sounds, and a human player's turns go
 at the usual speed. When a battle ends it starts again at once, without the newspaper or
@@ -300,7 +303,7 @@ ended, and click it to start the count again. Each battle, play mode, computer
 difficulty and set of rules keeps its own count. Campaigns and the tutorial are not
 affected, and the switch lasts until the page is closed.
 
-**Get crabby** (a button, also under **Advanced**) is just for fun. Press it in a
+**Get crabby** (a button at the bottom of the Options window, under **Crabs**) is just for fun. Press it in a
 battle and the ground rumbles, the Options window closes, and a giant enemy crab bursts out at a random
 spot, covering 4x4 tiles. It cuts off whatever is being said, and on the computer's turn it comes up
 between its moves.

@@ -128,6 +128,7 @@ export class Game {
   /** Turn a switch in the options on, and close them again. */
   async option(name: string) {
     await this.press('Options');
+    if (name === 'Skip dialog') await this.press('Dialog options');
     await this.press(name);
     await this.press('Options');
   }

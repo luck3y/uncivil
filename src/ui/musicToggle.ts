@@ -252,6 +252,9 @@ function ruleSections(fixed?: FixedRules): { rows: RuleRow[]; campaign: RuleRow[
   };
 }
 
+/** Last in the list, though not a rule: for testing the game rather than playing it. It is never locked, for it counts from the next battle. */
+const balanceRow = (): RuleRow => ({ name: 'Balance test', help: HELP['Balance test'], on: getBalanceTest, set: setBalanceTest, loose: true });
+
 /** Every rule in the list, for the summary in the options. */
 const ruleRows = (fixed?: FixedRules): RuleRow[] => {
   const { rows, campaign } = ruleSections(fixed);
@@ -267,19 +270,18 @@ function openRules(scene: Phaser.Scene, right: number, y: number, changed: () =>
   const locked = !!fixed;
   const { rows, campaign } = ruleSections(fixed);
   const w = 300;
-  const rowH = 40;
   const headH = 34;
-  const h = 64 + (rows.length + campaign.length) * rowH + (campaign.length ? headH : 0) + (locked ? 40 : 0);
+  // the groups after the first have a line and a heading above them
+  const groups = [{ head: '', list: rows }, { head: 'Campaign only', list: campaign }, { head: 'Testing', list: [balanceRow()] }].filter((g) => g.list.length);
+  const count = groups.reduce((n, g) => n + g.list.length, 0);
+  const rest = 64 + (groups.length - 1) * headH + (locked ? 40 : 0);
+  // closer together when there are too many for the screen
+  const rowH = Math.min(40, Math.floor((GAME_H - 6 - y - rest) / count));
+  const h = rest + count * rowH;
   const { layer, x } = sidePanel(scene, right, y, w, h, 'Advanced rules');
   const help = makeHelp(scene, layer);
-  const all = [...rows, ...campaign];
-  if (campaign.length) {
-    const hy = y + 50 + rows.length * rowH - 4;
-    layer.add(scene.add.graphics().lineStyle(1.5, 0x8b7d5a, 1).lineBetween(x + 24, hy - 12, x + w - 24, hy - 12));
-    layer.add(scene.add.text(x + 28, hy + 6, 'Campaign only', { ...lettering(14, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
-  }
-  all.forEach((row, i) => {
-    const cy = y + 50 + i * rowH + (i >= rows.length ? headH : 0);
+  let cy = y + 50;
+  const addRow = (row: RuleRow, cy: number) => {
     const stuck = locked && !row.loose;
     const name = scene.add.text(x + 28, cy, row.name, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5).setAlpha(stuck ? 0.45 : 1);
     name.setScale(Math.min(1, (w - 120) / name.width));
@@ -289,7 +291,19 @@ function openRules(scene: Phaser.Scene, right: number, y: number, changed: () =>
       changed();
     }, stuck);
     help.info(x + w - 76, cy, row.help, 'left', w - 66);
-  });
+  };
+  for (const { head, list } of groups) {
+    if (head) {
+      const hy = cy - 4;
+      layer.add(scene.add.graphics().lineStyle(1.5, 0x8b7d5a, 1).lineBetween(x + 24, hy - 12, x + w - 24, hy - 12));
+      layer.add(scene.add.text(x + 28, hy + 6, head, { ...lettering(14, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
+      cy += headH;
+    }
+    for (const row of list) {
+      addRow(row, cy);
+      cy += rowH;
+    }
+  }
   if (locked) {
     layer.add(scene.add.text(x + w / 2, y + h - 38, fixed.why, { ...lettering(13), color: '#6b5d42', align: 'center' }).setOrigin(0.5));
   }
@@ -396,12 +410,67 @@ function openStyle(scene: Phaser.Scene, right: number, y: number, changed: () =>
   return layer;
 }
 
+/** Where the controls of a panel of options start, and the column of (i) icons, between them and the labels. */
+const SLIDER_X = 228;
+const INFO_X = 212;
+
+/** The kinds of row in the options and their submenus, for a panel `w` wide whose left edge is at x. */
+function optionRows(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, help: ReturnType<typeof makeHelp>, x: number, w: number) {
+  const right = x + w;
+  const label = (cy: number, text: string) => {
+    if (HELP[text]) help.info(x + INFO_X, cy, HELP[text], 'left', INFO_X + 10);
+    return scene.add.text(x + 28, cy, text, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5);
+  };
+  const valueText = (cy: number) => scene.add.text(right - 28, cy, '', { ...lettering(14), color: INK }).setOrigin(1, 0.5);
+
+  // words to pick one of, filling the space between the (i) icons and the right edge
+  const pickRow = <T,>(cy: number, name: string, options: [T, string][], get: () => T, set: (v: T) => void) => {
+    layer.add(label(cy, name));
+    const left = x + SLIDER_X - 6;
+    pickWords(scene, layer, left, cy, Math.floor((right - 26 - left) / options.length), options, get, set);
+  };
+
+  /** A labelled on/off switch. */
+  const addSwitch = (py: number, name: string, get: () => boolean, set: (on: boolean) => void) => {
+    const px = x + SLIDER_X;
+    const state = valueText(py);
+    const pill = scene.add.graphics();
+    const box = icon(scene, 'box', px + 13, py);
+    const ticked = icon(scene, 'ticked', px + 13, py);
+    const draw = () => {
+      const on = get();
+      pill.clear();
+      ticked?.setVisible(on);
+      state.setText(on ? 'on' : 'off');
+      if (box) return;
+      pill.fillStyle(on ? 0x2f4e8c : PAPER_DARK, 1).fillRoundedRect(px, py - 10, 42, 20, 10);
+      pill.lineStyle(1.5, 0x2b2419, 1).strokeRoundedRect(px, py - 10, 42, 20, 10);
+      pill.fillStyle(PAPER, 1).fillCircle(px + (on ? 32 : 10), py, 8);
+      pill.lineStyle(1.5, 0x2b2419, 1).strokeCircle(px + (on ? 32 : 10), py, 8);
+    };
+    draw();
+    const parts = [label(py, name), pill, ...(box && ticked ? [box, ticked] : []), state];
+    const zone = scene.add.zone(x + w / 2, py, w - 52, 30).setInteractive({ useHandCursor: true });
+    zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+      ev.stopPropagation();
+      sfx.play((s, t) => s.beep(t));
+      set(!get());
+      draw();
+    });
+    layer.add([...parts, zone]);
+  };
+
+  /** A row whose switch is a button as wide as the column. */
+  const buttonRow = (cy: number, name: string, text: string, press: () => void) => layer.add([label(cy, name), makeButton(scene, x + SLIDER_X, cy - 13, w - SLIDER_X - 28, 26, text, press, { fontSize: 13 })]);
+
+  return { label, valueText, pickRow, addSwitch, buttonRow };
+}
+
 /** The options panel: sounds, dialog, history and how the game plays, with its top right corner at (right, y). */
 function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech: () => void, battle?: BattleHooks, fixed?: FixedRules, close?: () => void) {
   // the walnut frame is 18 pixels wide: keep everything at least 26 from the edges
   const w = 428;
-  const sliderX = 228;
-  const infoX = 212; // the column of (i) icons, between the labels and the controls
+  const sliderX = SLIDER_X;
   const sliderW = 118;
   const x = right - w;
 
@@ -409,7 +478,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   const voices = canSpeak(); // without text-to-speech everyone mumbles, so there is nothing to choose
   const crabs = canDespawn(); // Despawn crab shows only while there is one
   const phone = hasTouch || phoneLayout(); // no use to a computer with a mouse
-  const order = ['music', 'sounds', 'speech', '-', ...(voices ? ['voices'] : []), 'auto', 'speed', 'type', 'skip', '-', 'historical', 'notes', '-', 'style', 'colors', 'labels', 'controls', ...(phone ? ['phone'] : []), 'computer', 'rules', '-', 'balance', 'crabby', ...(crabs ? ['despawn'] : [])];
+  const order = ['music', 'sounds', 'speech', '-', 'dialog', 'history', 'colors', '-', 'style', 'controls', ...(phone ? ['phone'] : []), 'computer', 'rules', '-', 'crabby', ...(crabs ? ['despawn'] : [])];
   const at: Record<string, number> = {};
   const lines: number[] = [];
   // rows close enough together that the whole panel, link and all, fits on the screen
@@ -421,7 +490,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   let cy = y + 42;
   order.forEach((r, i) => {
     if (r === '-') {
-      // the last line carries the word Advanced, so it gets a little more room
+      // the last line carries the word Crabs, so it gets a little more room
       const roomy = order.indexOf('-', i + 1) < 0;
       lines.push(cy - (roomy ? 9 : 12));
       cy += roomy ? 18 : 8;
@@ -439,16 +508,11 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   backing.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => ev.stopPropagation());
   layer.add([backing, dialogPanel(scene, x, y, w, h), plaque(scene, x + w / 2, y, 'Options', 'brown', { centred: true })]);
   for (const ly of lines) layer.add(scene.add.rectangle(x + 26, ly, w - 52, 1, 0x8b7d5a).setOrigin(0));
-  // the last group is for testing the game rather than playing it
-  const advanced = scene.add.text(x + w / 2, lines[lines.length - 1], ' Advanced ', { ...lettering(12, 'bold'), color: '#6b5d42', backgroundColor: '#e8d8b0' }).setOrigin(0.5);
-  layer.add(advanced);
+  const crabHead = scene.add.text(x + w / 2, lines[lines.length - 1], ' Crabs ', { ...lettering(12, 'bold'), color: '#6b5d42', backgroundColor: '#e8d8b0' }).setOrigin(0.5);
+  layer.add(crabHead);
 
   const help = makeHelp(scene, layer);
-  const label = (cy: number, text: string) => {
-    if (HELP[text]) help.info(x + infoX, cy, HELP[text], 'left', infoX + 10);
-    return scene.add.text(x + 28, cy, text, { ...lettering(15, 'bold'), color: INK }).setOrigin(0, 0.5);
-  };
-  const valueText = (cy: number) => scene.add.text(right - 28, cy, '', { ...lettering(14), color: INK }).setOrigin(1, 0.5);
+  const { label, valueText, pickRow, addSwitch, buttonRow } = optionRows(scene, layer, help, x, w);
 
   const isOn = (kind: VolumeKind) => (kind === 'music' ? music.isEnabled : sfx.isEnabled);
   const rows: [VolumeKind, string, number, () => void][] = [
@@ -498,77 +562,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   });
   const refresh = () => redraws.forEach((r) => r());
 
-  // words to pick one of, filling the space between the (i) icons and the right edge
-  const pickRow = <T,>(cy: number, name: string, options: [T, string][], get: () => T, set: (v: T) => void) => {
-    layer.add(label(cy, name));
-    const left = x + sliderX - 6;
-    pickWords(scene, layer, left, cy, Math.floor((right - 26 - left) / options.length), options, get, set);
-  };
-
-  if (voices) {
-    pickRow<DialogVoice>(at.voices, 'Dialog voices', [['mumble', 'Mumbling'], ['speech', 'Speech']], getDialogVoice, (v) => {
-      setDialogVoice(v);
-      sampleSpeech();
-      battle?.refresh();
-    });
-  }
-
-  const seconds = valueText(at.speed);
-  const writeSeconds = () => seconds.setText(`${getDialogSeconds()}s`);
-  const range = DIALOG_SECONDS.max - DIALOG_SECONDS.min;
-  const speed = makeSlider(scene, x + sliderX, at.speed, sliderW, {
-    get: () => (getDialogSeconds() - DIALOG_SECONDS.min) / range,
-    set: (v) => {
-      setDialogSeconds(DIALOG_SECONDS.min + v * range);
-      writeSeconds();
-    },
-    dimmed: () => !getAutoDialog(),
-  });
-  writeSeconds();
-
-  /** A labelled on/off switch. */
-  const addSwitch = (py: number, name: string, get: () => boolean, set: (on: boolean) => void) => {
-    const px = x + sliderX;
-    const state = valueText(py);
-    const pill = scene.add.graphics();
-    const box = icon(scene, 'box', px + 13, py);
-    const ticked = icon(scene, 'ticked', px + 13, py);
-    const draw = () => {
-      const on = get();
-      pill.clear();
-      ticked?.setVisible(on);
-      state.setText(on ? 'on' : 'off');
-      if (box) return;
-      pill.fillStyle(on ? 0x2f4e8c : PAPER_DARK, 1).fillRoundedRect(px, py - 10, 42, 20, 10);
-      pill.lineStyle(1.5, 0x2b2419, 1).strokeRoundedRect(px, py - 10, 42, 20, 10);
-      pill.fillStyle(PAPER, 1).fillCircle(px + (on ? 32 : 10), py, 8);
-      pill.lineStyle(1.5, 0x2b2419, 1).strokeCircle(px + (on ? 32 : 10), py, 8);
-    };
-    draw();
-    const parts = [label(py, name), pill, ...(box && ticked ? [box, ticked] : []), state];
-    const zone = scene.add.zone(x + w / 2, py, w - 52, 30).setInteractive({ useHandCursor: true });
-    zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
-      ev.stopPropagation();
-      sfx.play((s, t) => s.beep(t));
-      set(!get());
-      draw();
-    });
-    layer.add([...parts, zone]);
-  };
-  addSwitch(at.auto, 'Auto dialog', getAutoDialog, (on) => {
-    setAutoDialog(on);
-    speed.refresh();
-  });
-  layer.add([label(at.speed, 'Dialog speed'), seconds, speed]);
-  addSwitch(at.type, 'Type out dialog', getTypeDialog, setTypeDialog);
-  addSwitch(at.skip, 'Skip dialog', getSkipDialog, setSkipDialog);
-  // history: the one place to turn historical mode on and off
-  addSwitch(at.historical, 'Historical mode', getHistorical, setHistorical);
-  addSwitch(at.notes, 'Skip historical notes', getSkipNotes, setSkipNotes);
   if (phone) addSwitch(at.phone, 'Phone layout', phoneLayout, setPhoneLayout);
-  addSwitch(at.balance, 'Balance test', getBalanceTest, setBalanceTest);
-  /** A row whose switch is a button as wide as the column. */
-  const buttonRow = (cy: number, name: string, text: string, press: () => void) => layer.add([label(cy, name), makeButton(scene, x + sliderX, cy - 13, w - sliderX - 28, 26, text, press, { fontSize: 13 })]);
   // buttons, not switches: they call a crab, or send one away, each time. The panel gets out of the way, so it can be seen
   buttonRow(at.crabby, 'Giant enemy crab', 'Get crabby', () => {
     close?.();
@@ -580,7 +574,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
       despawnCrab();
     });
 
-  // unit style and the advanced rules each open a panel beside this one; one at a time
+  // the submenus, unit style and the advanced rules each open a panel beside this one; one at a time
   let side: { name: string; layer: Phaser.GameObjects.Container } | null = null;
   const toggleSide = (name: string, open: () => Phaser.GameObjects.Container) => {
     const was = side?.name;
@@ -591,6 +585,56 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     layer.add(side.layer);
     help.raise(); // this panel's own descriptions still show on top
   };
+  /** A button across the panel for a submenu of `count` rows, which `fill` puts in: `row` is the height of each. */
+  const submenu = (cy: number, name: string, count: number, fill: (rows: ReturnType<typeof optionRows>, row: (i: number) => number, sub: Phaser.GameObjects.Container, subX: number) => void) =>
+    layer.add(
+      makeButton(scene, x + 28, cy - 14, w - 56, 28, name, () =>
+        toggleSide(name, () => {
+          const { layer: sub, x: subX } = sidePanel(scene, x - 10, y, w, 88 + (count - 1) * 32, name);
+          const subHelp = makeHelp(scene, sub);
+          fill(optionRows(scene, sub, subHelp, subX, w), (i) => y + 42 + i * 32, sub, subX);
+          subHelp.raise();
+          return sub;
+        }), { fontSize: 14 }),
+    );
+
+  submenu(at.dialog, 'Dialog options', voices ? 5 : 4, (rows, row, sub, subX) => {
+    const seconds = rows.valueText(row(1));
+    const writeSeconds = () => seconds.setText(`${getDialogSeconds()}s`);
+    const range = DIALOG_SECONDS.max - DIALOG_SECONDS.min;
+    const speed = makeSlider(scene, subX + sliderX, row(1), sliderW, {
+      get: () => (getDialogSeconds() - DIALOG_SECONDS.min) / range,
+      set: (v) => {
+        setDialogSeconds(DIALOG_SECONDS.min + v * range);
+        writeSeconds();
+      },
+      dimmed: () => !getAutoDialog(),
+    });
+    writeSeconds();
+    rows.addSwitch(row(0), 'Auto dialog', getAutoDialog, (on) => {
+      setAutoDialog(on);
+      speed.refresh();
+    });
+    sub.add([rows.label(row(1), 'Dialog speed'), seconds, speed]);
+    rows.addSwitch(row(2), 'Type out dialog', getTypeDialog, setTypeDialog);
+    rows.addSwitch(row(3), 'Skip dialog', getSkipDialog, setSkipDialog);
+    if (voices)
+      rows.pickRow<DialogVoice>(row(4), 'Dialog voices', [['mumble', 'Mumbling'], ['speech', 'Speech']], getDialogVoice, (v) => {
+        setDialogVoice(v);
+        sampleSpeech();
+        battle?.refresh();
+      });
+  });
+  submenu(at.history, 'Historical options', 2, (rows, row) => {
+    rows.addSwitch(row(0), 'Historical mode', getHistorical, setHistorical);
+    rows.addSwitch(row(1), 'Skip historical notes', getSkipNotes, setSkipNotes);
+  });
+  submenu(at.colors, 'Color options', 2, (rows, row, sub, subX) => {
+    rows.buttonRow(row(1), 'Label colors', 'Choose colors', () => openLabelBox(battle?.labels() ?? labelKinds(), () => battle?.refresh()));
+    sub.add(rows.label(row(0), 'Color filter'));
+    addColorChoice(scene, sub, subX + sliderX, row(0) - 13, w - sliderX - 28, 26); // its list lies over the rest
+  });
+
   const chooseButton = (cy: number, fn: () => void) => makeButton(scene, x + sliderX, cy - 13, 80, 26, 'Choose', fn, { fontSize: 13 });
 
   const styleValue = valueText(at.style);
@@ -609,11 +653,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     ),
   ]);
 
-  layer.add(label(at.colors, 'Color filter'));
-  addColorChoice(scene, layer, x + sliderX, at.colors - 13, w - sliderX - 28, 26);
-
-  // these open a window of their own
-  buttonRow(at.labels, 'Label colors', 'Choose colors', () => openLabelBox(battle?.labels() ?? labelKinds(), () => battle?.refresh()));
+  // this opens a window of its own
   buttonRow(at.controls, 'Controls', 'Choose keys', () => openControlsBox(ACTIONS, () => battle?.refresh()));
 
   pickRow(at.computer, 'Difficulty', DIFFICULTIES.map((d) => [d, difficultyName(d)] as [Difficulty, string]), getDifficulty, setDifficulty);
@@ -836,8 +876,11 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
       const head = (n: number, text: string) => page.add(scene.add.text(left + n * (wide + 40), y + 40, text, { ...lettering(20, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
       head(0, 'Every battle');
       if (campaign.length) head(1, 'Campaign only');
-      [rows, campaign].forEach((list, n) =>
+      const testing = campaign.length ? campaign.length + 1 : 0; // under its own heading, below those for campaigns
+      page.add(scene.add.text(left + wide + 40, testing ? y + 92 + (testing - 0.8) * step : y + 40, 'Testing', { ...lettering(20, 'bold'), color: '#6b5d42' }).setOrigin(0, 0.5));
+      [rows, [...campaign, ...(testing ? [null] : []), balanceRow()]].forEach((list, n) =>
         list.forEach((r, i) => {
+          if (!r) return;
           const from = left + n * (wide + 40);
           const cy = y + 92 + i * step;
           const stuck = !!fixed && !r.loose;
@@ -848,7 +891,6 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
       if (fixed) page.add(scene.add.text((left + right) / 2, y + 92 + ruleCount() * step - 14, fixed.why.replace('\n', ' '), { ...lettering(18), color: '#6b5d42' }).setOrigin(0.5));
     },
     Extras: () => {
-      flip(row(0), 'Balance test', getBalanceTest, setBalanceTest);
       const press = (cy: number, name: string, act: () => void) => {
         label(cy, name);
         page.add(
@@ -858,11 +900,11 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
           }, { fontSize: 22 }),
         );
       };
-      press(row(1), 'Get crabby', getCrabby);
-      if (canDespawn()) press(row(2), 'Despawn crab', despawnCrab);
+      press(row(0), 'Get crabby', getCrabby);
+      if (canDespawn()) press(row(1), 'Despawn crab', despawnCrab);
       // last of all, away from the others
-      if (battle) press(row(3), 'End battle', battle.end);
-      const foot = row(battle ? 4 : 3);
+      if (battle) press(row(2), 'End battle', battle.end);
+      const foot = row(battle ? 3 : 2);
       page.add(makeButton(scene, left, foot - 32, 500, 64, 'github.com/luck3y/uncivil', () => window.open(REPO_URL, '_blank', 'noopener'), { fontSize: 22 }));
       page.add(scene.add.text(right, foot, VERSION_LABEL, { ...lettering(20), color: '#6b5d42' }).setOrigin(1, 0.5));
     },
@@ -873,7 +915,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
     Dialog: () => 6,
     Game: () => 5,
     Rules: () => (ruleCount() * ruleStep()) / ROW + (fixed ? 0.9 : 0.4),
-    Extras: () => (battle ? 5 : 4),
+    Extras: () => (battle ? 4 : 3),
   };
   const tabs = scene.add.container(0, 0);
   layer.add(tabs);
