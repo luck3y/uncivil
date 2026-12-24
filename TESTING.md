@@ -36,6 +36,7 @@ The workflows are in `.github/workflows`: `deploy.yml` (unit tests, smoke tests,
 In `tests/`, with [Vitest](https://vitest.dev), without a browser.
 
 - `rules.test.ts`: moving, fighting, capturing, winning, engineers, ambulances and undo, on small maps made for each test (`field.ts`).
+- `rulebook.test.ts`: the tables and numbers of RULES.md are those of the code (`rulebook.ts` makes them from it).
 - `readme.test.ts`: the README lists the battles as the campaigns have them.
 - `progress.test.ts`: campaigns, medals, profiles and save files.
 - `scenarios.test.ts`: every battle starts each unit on ground it can stand on, on a tile of its own, under every mix of rules.

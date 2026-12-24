@@ -922,6 +922,7 @@ Read these before working on the game:
 
 - [TESTING.md](TESTING.md): the tests, what runs where, and the rules for writing them.
 - [TODO.md](TODO.md): what is planned, and what was decided against.
+- [RULES.md](RULES.md): the rules of play, as for a tabletop game, and the place to change them. A test compares its tables and numbers with the code.
 - [CHANGES.md](CHANGES.md): the major changes to how the game plays. The main menu shows it.
 - [LEVELS.md](LEVELS.md): what Easy, Normal and Hard change, and how to balance them.
 - [HUMOR.md](HUMOR.md): the game's jokes, and how they are made.

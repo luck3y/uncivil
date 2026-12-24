@@ -1,0 +1,405 @@
+# Rules of play
+
+The rules of Most Uncivil, set out as for a tabletop game.
+
+**This is the place to change a rule.** Edit it here, then ask a Claude Code session to bring the game in line: an edit does not change the game by itself. `npx vitest run tests/rulebook.test.ts` compares every table, and the numbers in the text, with the code, and names whatever differs. A rule changed in the code is changed here in the same commit. How that works is at [the end](#changing-a-rule).
+
+Contents: [1. The basics](#1-the-basics) · [2. The turn](#2-the-turn) · [3. The units](#3-the-units) · [4. Movement](#4-movement) · [5. Combat](#5-combat) · [6. Objectives](#6-objectives) · [7. Special units](#7-special-units) · [8. Commanders](#8-commanders) · [9. Reinforcements](#9-reinforcements) · [10. Winning](#10-winning) · [11. Optional rules](#11-optional-rules) · [12. Campaigns](#12-campaigns) · [13. Difficulty](#13-difficulty) · [14. The battles](#14-the-battles) · [15. The giant enemy crab](#15-the-giant-enemy-crab)
+
+## 1. The basics
+
+1. Two sides, the Union and the Confederates, fight on a map of square tiles, at most 22 by 15.
+2. One unit to a tile. A unit is about a brigade, a few batteries or a ship.
+3. Distance is counted in steps up, down, left and right, never diagonally.
+4. A unit has up to 10 health. Inside the game it is kept from 0 to 100, and shown divided by ten and rounded up: 41 shows as 5. At 0 the unit is destroyed.
+5. A weaker unit hits less hard ([damage](#damage)).
+
+## 2. The turn
+
+1. A battle lasts a set number of turns ([the battles](#14-the-battles)). In each, the side that goes first moves all of its units, then the other side.
+2. On its side's turn each unit may do one thing, in any order: move and then act, or act where it stands. Then it is done until the next turn.
+3. The acts are: attack, capture, an engineer's or an ambulance's work, wait, or guard.
+4. **Guard:** the unit stays where it is, on later turns too, until it gets another order. It fights back as usual, and is not counted among the units still to act.
+5. **March:** a unit sent somewhere too far for one turn goes on by itself at the end of each of its side's turns. It halts if an enemy that can fight comes within 3 tiles.
+6. The last order can be taken back. The dice stay the same.
+
+## 3. The units
+
+| Unit | Move | Range | Moves and attacks | Fires back | Takes objectives | Volleys |
+| --- | --- | --- | --- | --- | --- | --- |
+| Infantry | 3 | 1 | yes | yes | yes | 4 |
+| Cavalry | 6 | 1 | yes | yes | no | 4 |
+| Dismounted Cavalry | 3 | 1 | yes | yes | yes | 4 |
+| Artillery | 4 | 2–3 | no | no | no | 3 |
+| Horse Artillery | 5 | 2 | yes | yes | no | 3 |
+| Mortars | 2 | 3–5 | no | no | no | – |
+| Sharpshooters | 3 | 1–2 | no | no | no | 4 |
+| Civilians | 3 | – | – | – | no | – |
+| Wagons | 4 | – | – | – | no | – |
+| Engineers | 3 | 1 | yes | yes | no | 4 |
+| Signal Corps | 3 | – | – | – | no | – |
+| Ambulances | 4 | – | – | – | no | – |
+| Ordnance Wagons | 4 | – | – | – | no | – |
+| Ironclads | 3 | 1–3 | yes | yes | no | – |
+| Gunboats | 5 | 1–3 | yes | yes | no | – |
+
+Volleys count only under the optional rule [Ammunition](#11-optional-rules). Dismounted cavalry appears only under the rule of that name, and ordnance wagons only under Ammunition.
+
+- **Range from high ground:** artillery and horse artillery on a hill or in a fort reach 1 tile further. Mortars do not.
+- **Moves and attacks:** a unit with "no" may move, or attack, but not both in one turn.
+
+## 4. Movement
+
+1. Entering a tile costs movement points by the [terrain](#terrain-table). A unit may go as far as its Move allows.
+2. A unit may pass through friends, but not stop on them. It may not pass through enemies.
+3. Units on land cross a creek or deep water only by a bridge or a ford. Ships keep to deep water.
+4. Where there is a current, a step against it costs a ship 1 more.
+5. A ship that is aground or at anchor can fire, but not move.
+
+### Terrain table
+
+| Terrain | Cover | Inf, Dis, SS, Sig | Cav | Art, HA, Amb | Mor | Civ | Wag, Ord | Eng | Iron | Gun |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Fields | ★ | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
+| Road | – | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
+| Railroad | – | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
+| Woods | ★★ | 1 | 2 | 2 | 2 | 1 | 2 | 1 | – | – |
+| Hill | ★★★ | 2 | 2 | 2 | 2 | 2 | 2 | 2 | – | – |
+| Creek | – | – | – | – | – | – | – | – | – | – |
+| Deep water | – | – | – | – | – | – | – | – | 1 | 1 |
+| Torpedoes | – | – | – | – | – | – | – | – | 2 | 2 |
+| Chain of hulks | – | – | – | – | – | – | – | – | – | 4 |
+| Ford | – | 2 | 2 | 3 | 2 | 2 | 3 | 2 | – | – |
+| Bridge | – | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
+| Farmhouse | ★★ | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
+| Village | ★★★ | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
+| Sunken road | ★★★ | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
+| Fort wall | ★★★ | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
+| Earthworks | ★★★ | 1 | 2 | 2 | 2 | 1 | 2 | 1 | – | – |
+| Crater | – | 3 | – | – | – | – | – | 3 | – | – |
+| Ditch | – | 2 | – | – | – | – | – | 2 | – | – |
+| Stumps and wire | – | 2 | 3 | – | – | 2 | – | 1 | – | – |
+| Deep mud | – | 2 | 3 | 3 | 3 | 2 | – | 2 | – | – |
+| Objective | ★★★ | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
+
+Each ★ is a star of cover ([damage](#damage)). – under a unit means that it cannot go there. The letters are those of the [damage table](#damage-table).
+
+## 5. Combat
+
+### Attacking
+
+1. A unit may attack one enemy within its range. Trees, hills and other units do not block fire.
+2. The attacker hits first. Then the target fires back, if it can.
+
+### Firing back
+
+1. A unit fires back if it survived, the attacker is within its range, and it is one that fires back ([the units](#3-the-units)).
+2. It fires back with 100% of the health it had before the hit: the two volleys count as fired together.
+3. It fires back only at the first enemy that attacks it in each side's turn (**One reprisal a turn**, a standard rule). Exempt, and firing back at everyone: ships, troops in a fort, earthworks or a sunken road, and units that stand firm ([commanders](#8-commanders)).
+4. A stunned unit does not fire back.
+
+### Damage
+
+The damage of a hit, on the scale of 0 to 100, is
+
+> (base + luck) × 0.6 × (attacker's health ÷ 10) × (100 - stars × target's health) ÷ 100 × whatever else applies
+
+rounded down, where
+
+- **base** is from the [damage table](#damage-table);
+- **luck** is a whole number from 0 to 9, each as likely;
+- **health** is as shown, from 1 to 10;
+- **stars** are the cover where the target stands. So a star takes 10% off a hit on a unit at full health, and 5% at half.
+
+What else applies, multiplied together:
+
+- Mortars ignore 2 stars of cover.
+- Sharpshooters have 1 star more in woods, farmhouses and villages.
+- A unit in a crater or a ditch is hit 30% harder by anyone who is not in one too.
+- Guns hit a target within 4 tiles of a signal station on a hill or in a fort, 15% harder.
+- The commanders of both units (see 8), the veteran stars of both (see 12), and the difficulty (see 13).
+- Flanking, and lack of ammunition, under those optional rules (see 11).
+- Darkness, fog, rain and a ship's extra armor, in [some battles](#conditions-of-single-battles).
+
+*Example:* infantry at 10 attacks infantry at 10 in the woods (2 stars). Base 40, luck 5: 45 × 0.6 × 1 × 0.8 = 21.6, so 21. The target is left with 79, which shows as 8.
+
+### Damage table
+
+The base damage of a unit at full health. Rows attack, columns are hit.
+
+| Attacker | Inf | Cav | Dis | Art | HA | Mor | SS | Civ | Wag | Eng | Sig | Amb | Ord | Iron | Gun |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Infantry (Inf) | 40 | 45 | 40 | 55 | 55 | 55 | 45 | 60 | 60 | 50 | 60 | 60 | 60 | 12 | 30 |
+| Cavalry (Cav) | 30 | 40 | 30 | 60 | 60 | 60 | 60 | 70 | 70 | 55 | 65 | 70 | 70 | 6 | 20 |
+| Dismounted Cavalry (Dis) | 30 | 36 | 30 | 42 | 42 | 42 | 36 | 60 | 60 | 42 | 60 | 60 | 60 | 8 | 20 |
+| Artillery (Art) | 45 | 45 | 45 | 40 | 40 | 40 | 35 | 60 | 60 | 50 | 60 | 60 | 60 | 30 | 55 |
+| Horse Artillery (HA) | 38 | 40 | 38 | 35 | 35 | 35 | 35 | 55 | 55 | 45 | 55 | 55 | 55 | 22 | 45 |
+| Mortars (Mor) | 38 | 30 | 38 | 45 | 40 | 42 | 35 | 55 | 55 | 45 | 55 | 55 | 55 | 20 | 25 |
+| Sharpshooters (SS) | 25 | 25 | 25 | 55 | 55 | 55 | 30 | 45 | 45 | 50 | 60 | 45 | 45 | 10 | 30 |
+| Engineers (Eng) | 20 | 22 | 20 | 30 | 30 | 30 | 22 | 40 | 40 | 25 | 35 | 40 | 40 | 6 | 15 |
+| Ironclads (Iron) | 36 | 36 | 36 | 38 | 38 | 38 | 32 | 60 | 60 | 45 | 55 | 60 | 60 | 25 | 45 |
+| Gunboats (Gun) | 28 | 28 | 28 | 30 | 30 | 30 | 25 | 50 | 50 | 36 | 45 | 50 | 50 | 12 | 32 |
+
+Civilians, wagons, signal corps, ambulances and ordnance wagons do not attack.
+
+## 6. Objectives
+
+1. Some battles have places to take, each by one side only. Infantry and dismounted cavalry can take them.
+2. An objective has 20 capture points. A unit on it that captures takes off its health in points. At 0 the place is taken, and with it the battle is won.
+3. So a unit at full health needs two turns, if nobody drives it off.
+4. **Contested ground** (a standard rule): a place that is part taken stays so when the attackers leave. At the end of its owner's turn, a unit of theirs on it that can fight wins back its health in points, and with nobody on it, it gets back 2. It gets back none while an attacker stands on it.
+5. Without that rule, a place is back at full points as soon as the attackers leave it.
+
+## 7. Special units
+
+### Engineers
+
+Work takes a whole turn: only an engineer that has not moved can do it.
+
+- **Lay bridge** on a free creek or deep water tile next to them.
+- **Burn bridge** next to them, if nobody is on it.
+- **Dig in**, on their own tile or one next to it: earthworks, in fields, woods or on a road.
+
+### Signal corps
+
+On a hill or in a fort they direct the guns ([damage](#damage)). They cannot fight.
+
+### Ambulances
+
+An ambulance may move and then tend a unit beside it, which gives back 1 health, never above what the unit began the battle with. It can do so 4 times in a battle. The unit must not have attacked this turn, and both are then done. Ships, and units that do not fight, cannot be tended.
+
+### Ships
+
+- Only enemy ships are at risk from torpedoes. One that stops on them has 1 chance in 5 of striking a torpedo, which costs it 8 health.
+- A ram hits 2 times as hard when it attacks a ship right beside it on its own turn. Some rams have no guns, and can attack nothing else than what is beside them.
+- Mortar boats fire 3 to 7 tiles, only at targets on land, and do not move.
+
+### The mine (the Crater)
+
+Engineers on the marked tile can set it off, once. Whoever stands on the mine loses 9 health, whoever is beside it 2.5, and enemies within 3 tiles are stunned: they cannot fire back, and miss their next turn. It leaves a crater.
+
+### Fires (Fort Sumter)
+
+Hot shot can set the barracks alight. Infantry and engineers of the fort can put out a fire on their tile or next to it, after moving. When enough burn at once, they spread by themselves.
+
+## 8. Commanders
+
+1. A famous commander gives the units they lead one advantage, as long as they are on the field: +15% damage dealt, -15% damage taken, 1 more move, or 1 more range for guns.
+2. A commander just off the edge of the map counts, as long as units of theirs are on it.
+3. An army's own commander helps only the units directly under them, not the whole army.
+4. A unit gets one commander's bonus: the nearest above it whose bonus is of use to it.
+5. Units that **stand firm** fire back at every attacker.
+
+### Famous commanders
+
+| Commander | Side | Known for | Their units | Stand firm |
+| --- | --- | --- | --- | --- |
+| Winfield Scott Hancock | Union | Hancock the Superb | -15% damage taken | – |
+| John Buford | Union | Held the high ground | -15% damage taken | – |
+| Joshua L. Chamberlain | Union | Little Round Top | -15% damage taken | yes |
+| George H. Thomas | Union | Rock of Chickamauga | -15% damage taken | yes |
+| John Gibbon | Union | Iron Brigade | -15% damage taken | – |
+| Philip Sheridan | Union | Little Phil | +15% damage dealt | – |
+| George A. Custer | Union | Boy General | +15% damage dealt | – |
+| John T. Wilder | Union | Lightning Brigade | +15% damage dealt | – |
+| Emory Upton | Union | Upton's column | +15% damage dealt | – |
+| Thomas Francis Meagher | Union | Irish Brigade | +15% damage dealt | – |
+| Emerson Opdycke | Union | Tigers | +15% damage dealt | – |
+| William T. Sherman | Union | Uncle Billy | +1 move | – |
+| John F. Reynolds | Union | Rode to the guns | +1 move | – |
+| James Wilson | Union | Wilson's raiders | +1 move | – |
+| Thomas "Stonewall" Jackson | Confederate | Foot cavalry | +1 move | – |
+| J. E. B. Stuart | Confederate | Jeb Stuart's ride | +1 move | – |
+| Joseph Wheeler | Confederate | Fightin' Joe | +1 move | – |
+| James Longstreet | Confederate | Old War Horse | -15% damage taken | – |
+| Patrick Cleburne | Confederate | Stonewall of the West | -15% damage taken | yes |
+| Nathan Bedford Forrest | Confederate | Get there first | +15% damage dealt | – |
+| John Bell Hood | Confederate | Texas Brigade | +15% damage dealt | – |
+| A. P. Hill | Confederate | Light Division | +15% damage dealt | – |
+| John B. Gordon | Confederate | Gordon's dawn attack | +15% damage dealt | – |
+| George Pickett | Confederate | Pickett's Charge | +15% damage dealt | – |
+| Lewis Armistead | Confederate | Hat on his sword | +15% damage dealt | – |
+| Robert E. Lee | Confederate | Marse Robert | +15% damage dealt | – |
+| William Mahone | Confederate | Hero of the Crater | +15% damage dealt | – |
+| E. Porter Alexander | Confederate | Chief of artillery | +1 artillery range | – |
+| William Pegram | Confederate | Boy gunner | +1 artillery range | – |
+
+## 9. Reinforcements
+
+1. They arrive at the start of their side's turn, on the turn the battle sets, and may act at once.
+2. If their tile is taken, they arrive on the nearest free one within 5 tiles that they can stand on.
+3. Arrows at the edge of the map announce them up to 5 turns ahead.
+4. At Island No. 10 they wait until a gunboat is there to cover the crossing.
+
+## 10. Winning
+
+A battle ends at once when one of these is true:
+
+1. **An objective is taken**, by the side that has to take it.
+2. **An army breaks:** the health it has left falls below its mark, as a share of all it has brought to the field so far. Reinforcements count from when they arrive. Engineers, signal corps and units that cannot fight do not count, nor do ships, except in a battle of ships.
+3. **An army is destroyed**, with nobody still to come.
+4. **A special goal** is met or lost: units that get off the map, wagons, civilians or a flagship to be kept safe, or a fort to be kept from burning.
+5. **Time runs out:** after the last turn the side named in [the table](#14-the-battles) wins. Where a place is contested, it is whoever stands on it, or else whoever has more health within 2 tiles of it.
+
+In some battles a side [cannot break](#conditions-of-single-battles) before all of its men are up.
+
+**Medals:** a win earns one star, and two or three for keeping more of the army. How much that takes is set for each battle and side.
+
+## 11. Optional rules
+
+Contested ground and One reprisal a turn are standard: on unless turned off. The others are off unless turned on.
+
+- **Zones of control:** a unit that steps next to an enemy that can fight must stop there. One that starts next to an enemy may still move away.
+- **Flanking:** each other friendly unit that can fight next to the target adds 10% to the damage, up to 30%. It works for return fire too.
+- **Ammunition:** each attack uses a volley, and firing back is free. A turn of standing still without attacking brings one back, and starting a turn beside an ordnance wagon brings all. A unit that is out can only attack what is beside it, for 50% of the usual damage, and guns not at all. Ships, mortars, and troops in a fort never run out.
+- **Dismounted cavalry:** cavalry can get down after moving, and mount up again later. Either ends its turn. On foot it is the Dismounted Cavalry of the tables.
+- **Scouts' report** (against the computer): arrows show what the enemy units that your scouts can see will do next. Cavalry sees 5 tiles, a signal station on high ground 4, any other unit 2.
+- **Annihilation:** no objectives, no clock and no breaking. The side that destroys the other wins.
+
+With Zones of control, Flanking or One reprisal a turn, many battles start one or both armies a little weaker, to keep them fair ([BALANCE.md](BALANCE.md)).
+
+## 12. Campaigns
+
+1. A campaign is one army's battles in order. It goes on whether they are won or lost. A win is worth 3 points and a defeat 1.
+2. **Veteran brigades** (on unless turned off): a brigade that fights in more than one battle earns a star each time it comes through one after taking 2 health off the enemy, up to 3 stars. If it is destroyed it loses them.
+   - With ★ it deals 5% more damage.
+   - With ★★ it also fires back 10% harder.
+   - With ★★★ it also takes 5% less damage.
+3. **Losses carry over** (off unless turned on): 50% of what an army lost in its last battle in the same theater, East or West, is missing at the start of its next one there, but it is never below 60%. Reinforcements arrive fresh.
+4. **Generals' careers** (off unless turned on): after each battle a general who leads in more than one gains a point for a win and loses one for a defeat, and gains another if their units took at least as much off the enemy as they lost, or loses one if not. Standing runs from -4 to 4. At 3 a general is promoted, and their units deal 10% more damage while the general is on the field. At -3 a general is relieved, and loses any famous bonus.
+
+## 13. Difficulty
+
+Only for a battle against the computer. It chooses its moves the same way at every level.
+
+| Level | The computer's hits | The player's hits |
+| --- | --- | --- |
+| Easy | 95% | 102% |
+| Normal | 100% | 100% |
+| Hard | 103% | 100% |
+
+[LEVELS.md](LEVELS.md) says how these were measured.
+
+## 14. The battles
+
+First: who moves first, U for the Union and C for the Confederates.
+
+| Battle | First | Turns | Time runs out | Union breaks below | Confederates break below | Goals |
+| --- | --- | --- | --- | --- | --- | --- |
+| Fort Sumter | C | 10 | Union | 35% | 30% | Union: keep fewer than 5 fires burning |
+| First Bull Run | U | 14 | Confederates | 39% | 20% | Union: take Henry House Hill or Manassas Junction |
+| Wilson's Creek | U | 14 | Union | 15% | 15% | Union: take Price's headquarters; Confederates: take Bloody Hill |
+| Fort Henry | U | 12 | Confederates | 15% | 10% | Confederates: get 6 units off the map (The garrison of Fort Henry); Confederates: keep Fort Henry's guns |
+| Fort Donelson | C | 14 | Union | 15% | 15% | Union: take Fort Donelson; Confederates: take Forge Road |
+| Pea Ridge | C | 12 | whoever holds it | 10% | 10% | Both: hold Elkhorn Tavern at the end |
+| Hampton Roads | C | 12 | Union | 30% | 30% | Union: keep USS Minnesota |
+| Glorieta Pass | U | 13 | Union | 20% | 20% | Confederates: take Kozlowski's Ranch; Confederates: lose fewer than 4 wagons |
+| Island No. 10 | U | 20 | Confederates | 15% | never | Union: take Tiptonville |
+| Shiloh | C | 14 | Union | 15% | 28% | Confederates: take Pittsburg Landing |
+| New Orleans | U | 12 | Confederates | never | never | Union: get 7 units off the map (Farragut's fleet) |
+| Plum Point Bend | C | 10 | Union | 35% | 30% | Union: keep USS Cincinnati |
+| First Winchester | C | 10 | Confederates | 12% | 15% | Union: get 4 units off the map (Banks's wagons) |
+| Seven Pines | C | 13 | Union | 25% | 25% | Confederates: take Savage's Station |
+| Memphis | U | 12 | Confederates | 35% | 30% | Break the enemy army |
+| Gaines's Mill | C | 14 | Union | 13% | 15% | Union: take Gaines's Mill; Confederates: take Turkey Hill |
+| Malvern Hill | C | 12 | whoever holds it | 10% | 10% | Both: hold The crest at the end |
+| Second Bull Run | C | 15 | Confederates | 15% | 22% | Union: take Deep Cut; Confederates: take Henry Hill |
+| Chantilly | U | 11 | whoever holds it | 10% | 10% | Both: hold The Ox Road at the end |
+| Antietam | U | 16 | Confederates | 15% | 12% | Union: take Sharpsburg |
+| Iuka | U | 11 | Union | 10% | 10% | Confederates: get 4 units off the map (Price's wagons) |
+| Corinth | C | 14 | Union | 15% | 20% | Confederates: take Corinth |
+| Perryville | C | 14 | Union | 20% | 20% | Union: take Perryville; Confederates: take Dixville Crossroads |
+| Prairie Grove | U | 12 | Confederates | 25% | 20% | Union: take the Borden house; Confederates: take the ford |
+| Fredericksburg | U | 14 | Confederates | 15% | 21% | Union: take Marye's Heights or Prospect Hill |
+| Stones River | C | 14 | Union | 8% | 6% | Union: take Murfreesboro; Confederates: take Nashville Pike |
+| Galveston | C | 10 | Union | 10% | 45% | Confederates: take Kuhn's Wharf |
+| Chancellorsville | U | 17 | Union | 14% | 14% | Confederates: take Chancellorsville |
+| Champion Hill | U | 15 | Confederates | 20% | 5% | Union: take Baker's Creek bridge |
+| Vicksburg | U | 13 | Confederates | 28% | 20% | Union: take Vicksburg or The depot |
+| Port Hudson | U | 14 | Confederates | 18% | 20% | Union: take Commissary Hill or Port Hudson |
+| Brandy Station | U | 14 | whoever holds it | 30% | 20% | Both: hold Fleetwood Hill at the end |
+| Gettysburg | C | 17 | Union | 21% | 17% | Confederates: take Cemetery Hill |
+| Fort Wagner | U | 12 | Confederates | 15% | never | Union: take Battery Wagner |
+| Chickamauga | U | 17 | Union | 5% | 10% | Confederates: take Snodgrass Hill |
+| Chattanooga | U | 14 | Confederates | 30% | 15% | Union: take Bragg's headquarters |
+| Fort Sanders | C | 11 | Union | 25% | 30% | Confederates: take Fort Sanders |
+| Olustee | U | 11 | whoever holds it | 10% | 10% | Both: hold The old field at the end |
+| The Wilderness | U | 16 | Union | 12% | 20% | Union: take Lee's headquarters; Confederates: take Brock Road crossroads |
+| Spotsylvania | U | 14 | Confederates | 10% | 10% | Union: take Spotsylvania Court House; Confederates: take Piney Branch Church |
+| New Market | C | 12 | Union | 18% | 22% | Confederates: take Bushong's Hill |
+| Resaca | U | 12 | Confederates | 25% | 30% | Union: take Corput's battery; Confederates: take the Union left |
+| Cold Harbor | C | 15 | Confederates | 10% | 13% | Union: take New Cold Harbor; Confederates: take Old Cold Harbor |
+| Petersburg | U | 12 | Confederates | 25% | 15% | Union: take the courthouse |
+| Kennesaw Mountain | U | 13 | Confederates | 32% | 20% | Union: take Pigeon Hill or Cheatham Hill |
+| Monocacy | C | 12 | Union | 12% | 22% | Confederates: take the Washington road |
+| Atlanta | C | 16 | Union | 26% | 12% | Confederates: take Bald Hill |
+| The Crater | U | 12 | Confederates | 28% | 20% | Union: take Blandford Church |
+| Mobile Bay | U | 12 | Confederates | 25% | never | Confederates: keep CSS Tennessee |
+| Jonesborough | U | 10 | Confederates | 35% | 25% | Union: take the angle |
+| Third Winchester | U | 11 | Confederates | 20% | 15% | Union: take the redoubt |
+| Cedar Creek | C | 16 | Union | 21% | 12% | Confederates: take Sheridan's line |
+| Westport | U | 11 | Confederates | 20% | 15% | Union: take the crossroads; Confederates: take Westport |
+| Franklin | C | 14 | Union | 10% | 10% | Union: take Winstead Hill; Confederates: take Carter House |
+| Nashville | U | 14 | Confederates | 10% | 20% | Union: take Shy's Hill; Confederates: take Fort Negley |
+| Second Fort Fisher | U | 12 | Confederates | 25% | 15% | Union: take the magazine |
+| Bentonville | U | 12 | whoever holds it | 10% | 10% | Both: hold the Morris farm at the end |
+| Five Forks | U | 14 | Confederates | 16% | 5% | Union: take Five Forks |
+| Sailor's Creek | C | 12 | Union | 10% | 10% | Confederates: get 8 units off the map (Lee's rear guard) |
+| Appomattox Court House | C | 9 | Union | 12% | 10% | Confederates: take the crossroads |
+
+### Conditions of single battles
+
+| Battle | What is different |
+| --- | --- |
+| Fort Sumter | Dark until turn 1: fire from more than 1 tile away does 40% less. The guns of the Union have powder for 24 shots between them |
+| Fort Henry | The Union cannot break while reinforcements are still to come |
+| Fort Donelson | The Union cannot break while reinforcements are still to come |
+| Hampton Roads | A battle of ships: ships count toward when a side breaks |
+| Glorieta Pass | The Union cannot break while reinforcements are still to come |
+| Island No. 10 | Dark until turn 5: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+| New Orleans | Dark until turn 6: fire from more than 1 tile away does 50% less. Current: a step west costs ships 1 more. A battle of ships: ships count toward when a side breaks |
+| Plum Point Bend | Current: a step west costs ships 1 more. A battle of ships: ships count toward when a side breaks. The Union cannot break while reinforcements are still to come |
+| First Winchester | Fog until turn 3: fire from more than 1 tile away does 40% less |
+| Memphis | A battle of ships: ships count toward when a side breaks |
+| Gaines's Mill | The Confederates cannot break while reinforcements are still to come |
+| Malvern Hill | 2 ships can fire over the hill, 7 tiles far, for 25% less. Neither side can break while reinforcements are still to come |
+| Second Bull Run | Neither side can break while reinforcements are still to come |
+| Chantilly | Rain from turn 4: return fire, and fire from more than 1 tile away, does 40% less |
+| Perryville | The Union cannot break while reinforcements are still to come |
+| Prairie Grove | The Union cannot break while reinforcements are still to come |
+| Fredericksburg | The Union cannot break while reinforcements are still to come |
+| Champion Hill | The Union cannot break while reinforcements are still to come |
+| Brandy Station | The Confederates cannot break while reinforcements are still to come |
+| Gettysburg | The Union cannot break while reinforcements are still to come |
+| Fort Wagner | Dusk until turn 12: fire from more than 1 tile away does 50% less. The Union cannot break while reinforcements are still to come |
+| Fort Sanders | Dark until turn 3: fire from more than 1 tile away does 40% less. The Confederates cannot break while reinforcements are still to come |
+| The Wilderness | Neither side can break while reinforcements are still to come |
+| Spotsylvania | The Union cannot break while reinforcements are still to come |
+| New Market | Rain from turn 5: return fire, and fire from more than 1 tile away, does 20% less. The Union cannot break while reinforcements are still to come |
+| Cold Harbor | The Union cannot break while reinforcements are still to come |
+| Petersburg | The Confederates cannot break while reinforcements are still to come |
+| Kennesaw Mountain | The Union cannot break while reinforcements are still to come |
+| Atlanta | The Confederates cannot break while reinforcements are still to come |
+| The Crater | The Confederates cannot break while reinforcements are still to come |
+| Mobile Bay | The Confederates laid the torpedoes. A battle of ships: ships count toward when a side breaks |
+| Jonesborough | The Union cannot break while reinforcements are still to come |
+| Third Winchester | Neither side can break while reinforcements are still to come |
+| Franklin | The Confederates cannot break while reinforcements are still to come |
+| Second Fort Fisher | The Union cannot break while reinforcements are still to come |
+| Bentonville | Neither side can break while reinforcements are still to come |
+| Five Forks | The Union cannot break while reinforcements are still to come |
+| Sailor's Creek | Neither side can break while reinforcements are still to come |
+| Appomattox Court House | Fog until turn 2: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+
+## 15. The giant enemy crab
+
+Only for whoever presses Get crabby. While it lives the war waits: the armies cannot attack each other, objectives cannot be taken, and its turns do not count toward the last one. It has 1000 health, and it is not small.
+
+## Changing a rule
+
+For whoever makes the game follow this file:
+
+1. Run `npx vitest run tests/rulebook.test.ts`. It lists every table cell and number that differs from the code. For the text, see what changed with `git diff RULES.md`, or `git log -p RULES.md` if it was committed already.
+2. Change the code: units, damage and terrain are in `src/engine/data.ts`, the rest in `src/engine/`, and a battle's own numbers in its file in `src/scenario/`.
+3. Change what else tells of it: the help in the game, the README, the tutorial, and CHANGES.md if it is major. A sentence with a new number also stands in `tests/rulebook.ts`.
+4. Measure the balance if it could tip battles ([BALANCE.md](BALANCE.md), [LEVELS.md](LEVELS.md)), and tell luck3y if it does.

@@ -652,7 +652,7 @@ export function wait(_state: GameState, unit: Unit): void {
 }
 
 /** Points an objective gets back each turn with nobody on it, under the rule Contested ground. */
-const DRIFT = 2;
+export const DRIFT = 2;
 
 /** Contested ground: at the end of its owner's turn, an objective wins back some of what the enemy has taken of it. */
 function winBack(state: GameState): void {

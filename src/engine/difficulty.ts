@@ -24,7 +24,7 @@ export function setDifficulty(d: Difficulty) {
  * was 1.2 and 0.9), and on Easy about 80%, over every battle from both sides (it won 99% when Easy was 0.8 and 1.1).
  * Easy once made the computer pick weaker moves too, by guesswork, but that made it play better in some battles.
  */
-const HITS: Record<Difficulty, { dealt: number; taken: number }> = {
+export const HITS: Record<Difficulty, { dealt: number; taken: number }> = {
   easy: { dealt: 0.95, taken: 1.02 },
   normal: { dealt: 1, taken: 1 },
   hard: { dealt: 1.03, taken: 1 },
