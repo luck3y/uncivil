@@ -16,6 +16,10 @@ export const PERRYVILLE_HISTORY: ScenarioHistory = {
     'October 8, 12:30 PM', 'October 8, 1 PM', 'October 8, 1:30 PM', 'October 8, 2 PM', 'October 8, 2:30 PM', 'October 8, 3 PM', 'October 8, 3:30 PM',
     'October 8, 4 PM', 'October 8, 4:30 PM', 'October 8, 5 PM', 'October 8, 5:30 PM', 'October 8, 6 PM', 'October 8, 6:30 PM', 'October 8, 7 PM',
   ],
+  // Squire Bottom's barn, which Confederate shells set on fire.
+  fires: [
+    { turn: 5, x: 13, y: 5 },
+  ],
   units: {
     // ---- Union: McCook ----
     u_terrill: { track: [

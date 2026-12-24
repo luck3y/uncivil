@@ -17,6 +17,16 @@ export const WILDERNESS_HISTORY: ScenarioHistory = {
     'May 5, 7 AM', 'May 5, 10 AM', 'May 5, noon', 'May 5, 1 PM', 'May 5, 3 PM', 'May 5, 4:30 PM', 'May 5, 8 PM',
     'May 6, 5 AM', 'May 6, 6 AM', 'May 6, 7 AM', 'May 6, 10 AM', 'May 6, 11 AM', 'May 6, 4:15 PM', 'May 6, 6 PM',
   ],
+  // May 5: the grass of Saunders Field, between the lines, and the woods beside it.
+  // May 6: the woods in front of Hancock, and then the log works on the Brock Road, just as Longstreet's men got to them.
+  fires: [
+    { turn: 5, x: 8, y: 3 },
+    { turn: 6, x: 9, y: 3, guess: true },
+    { turn: 6, x: 9, y: 2, guess: true },
+    { turn: 12, x: 13, y: 12, guess: true },
+    { turn: 13, x: 14, y: 11 },
+    { turn: 13, x: 15, y: 11 },
+  ],
   units: {
     // ---- Union: Warren's Fifth Corps ----
     u_ayres: { track: [

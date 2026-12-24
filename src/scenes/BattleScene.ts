@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
-import { ablazeAt, BURN_HURT, chanceOfFire, type Scorched } from '../engine/wildfire';
+import { ablazeAt, BURN_HURT, chanceOfFire, inHistory, type Scorched } from '../engine/wildfire';
 import { blazing, fireChance, powderLeft, usesPowder } from '../engine/blaze';
 import { backTo, momentOf, packState, unpackState, type Moment, type SavedState } from '../engine/keep';
 import { WORK_HELP, WORK_LABEL, workOptions, type WorkKind } from '../engine/works';
@@ -534,6 +534,9 @@ export class BattleScene extends Phaser.Scene {
     if (Object.keys(veterans).length) scenario = { ...scenario, veterans };
     const careers = campaign && !scenario.tutorial ? careersIn(campaign, scenario) : {};
     if (Object.keys(careers).length) scenario = { ...scenario, careers };
+    // a battle that was saved goes on by the rules it began with
+    const asItWas = this.restore?.replay ? !!this.restore.replay.historical : replay;
+    if (asItWas) scenario = { ...scenario, asItWas };
     const edge = campaign && campaignEdge(campaign, scenario);
     this.state = createGame(scenario, Date.now(), edge ? [edge.unit] : []);
     // the difficulty setting is for a battle against the computer, not for watching, two players or the tutorial
@@ -548,7 +551,7 @@ export class BattleScene extends Phaser.Scene {
     // a battle from an old save, without its first turns, cannot be replayed
     const soFar = this.restore?.replay;
     if (!scenario.tutorial && !this.testing && (!this.restore || replayOk(soFar))) {
-      const how = { battle: scenario.id, mode: this.playMode, campaign: this.campaign ? campaignPlan(this.plan).name : undefined, annihilation: this.annihilation, advanced: rules, extra: edge ? [edge.unit] : undefined, build: COMMIT };
+      const how = { battle: scenario.id, mode: this.playMode, campaign: this.campaign ? campaignPlan(this.plan).name : undefined, annihilation: this.annihilation, advanced: rules, historical: asItWas || undefined, extra: edge ? [edge.unit] : undefined, build: COMMIT };
       this.recorder = new Recorder(this.state, how, soFar && structuredClone(soFar));
     }
     const { recorder } = this;
@@ -3334,7 +3337,8 @@ export class BattleScene extends Phaser.Scene {
       else if (focus && !firing) out[out.length - 1] += `  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`; // the unit needs the room
       else if (!firing) out.push(`Move cost  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`);
       const fire = ablazeAt(this.state, h);
-      if (fire) out.push(`On fire, for ${fire.turns} more ${fire.turns === 1 ? 'round' : 'rounds'}. Nobody can go in, and a unit that ends its turn here loses ${BURN_HURT / 10} health.`);
+      if (fire && inHistory(this.state)) out.push('On fire, as it really was. In historical mode fires hurt and stop nobody.');
+      else if (fire) out.push(`On fire, for ${fire.turns} more ${fire.turns === 1 ? 'round' : 'rounds'}. Nobody can go in, and a unit that ends its turn here loses ${BURN_HURT / 10} health.`);
       else if (info.note && !focus) out.push(info.note);
       const laid = this.state.scenario.torpedoes;
       if (t === 'mines') out.push(`${laid ? SIDE_COLORS[otherSide(laid)].name : 'Enemy'} ships that stop here have 1 chance in ${Math.round(1 / MINE_CHANCE)} of striking one (-${MINE_DAMAGE}%).`);

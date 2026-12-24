@@ -15,6 +15,13 @@ import type { ScenarioHistory } from '../engine/types';
 
 export const SHILOH_HISTORY: ScenarioHistory = {
   times: ['6:00 AM', '7:30 AM', '9:00 AM', '10:00 AM', '11:00 AM', '12 noon', '1:00 PM', '2:30 PM', '4:00 PM', '5:30 PM', 'April 7, 6:00 AM', 'April 7, 9:30 AM', 'April 7, noon', 'April 7, 2:00 PM'],
+  // The dry leaves and brush burned in the afternoon of the first day, with wounded men in them. That it was beside the
+  // Hornet's Nest, and moving this way, is a guess.
+  fires: [
+    { turn: 8, x: 12, y: 8, guess: true },
+    { turn: 9, x: 11, y: 8, guess: true },
+    { turn: 9, x: 12, y: 6, guess: true },
+  ],
   units: {
     // ---- Union: Sherman's division ----
     u_mcdowell: { uncertain: true, track: [

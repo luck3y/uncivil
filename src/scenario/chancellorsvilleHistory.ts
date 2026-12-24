@@ -16,6 +16,16 @@ export const CHANCELLORSVILLE_HISTORY: ScenarioHistory = {
     'May 2, 8 AM', 'May 2, 10 AM', 'May 2, noon', 'May 2, 2 PM', 'May 2, 4 PM', 'May 2, 5:30 PM', 'May 2, 6:30 PM', 'May 2, 8 PM', 'May 2, 9 PM',
     'May 3, 5:30 AM', 'May 3, 7:30 AM', 'May 3, 9:30 AM', 'May 3, 10 AM', 'May 3, 11 AM',
   ],
+  // May 3: Union shells from Fairview set the dry leaves in the woods west of it on fire, and it ran through the wounded
+  // (National Park Service). Its course is a guess. The Chancellor house was set on fire by shells about 10 AM.
+  fires: [
+    { turn: 11, x: 10, y: 7, guess: true },
+    { turn: 12, x: 9, y: 7, guess: true },
+    { turn: 12, x: 10, y: 5, guess: true },
+    { turn: 13, x: 8, y: 7, guess: true },
+    { turn: 13, x: 9, y: 8, guess: true },
+    { turn: 13, x: 15, y: 6 },
+  ],
   units: {
     // ---- Union: Eleventh Corps ----
     u_vongilsa: { track: [

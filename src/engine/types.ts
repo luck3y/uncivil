@@ -232,6 +232,8 @@ export interface ScenarioHistory {
   times: string[];
   /** By unit id. Steps are in turn order. `uncertain`: thinly documented, so partly guesswork. `lostOn`: the turn it was really wiped out. */
   units: Record<string, { track: HistoricalStep[]; uncertain?: boolean; lostOn?: number }>;
+  /** What really burned, by the turn that it caught fire, for historical mode, where nothing else does. `guess`: that it burned is known, but not exactly where or when. */
+  fires?: { turn: number; x: number; y: number; guess?: boolean }[];
   /** A surrender that ended the real battle: a replay ends so once both sides have moved on `turn`. */
   ending?: { turn: number; winner: Side; detail: string };
 }
@@ -257,8 +259,10 @@ export interface Scenario {
   needsAll?: Side[];
   /** The woods are dry, and artillery can set them on fire. Buildings burn in every battle. */
   dryWoods?: boolean;
-  /** For replays from before today's rules of fire. 0: nothing blocks a shot, and no guns stun or start fires. 1: only artillery starts fires, and they spread no faster in dry woods. 2: they burn in the rain too. */
-  fireRules?: 0 | 1 | 2;
+  /** For replays from before today's rules of fire. 0: nothing blocks a shot, and no guns stun or start fires. 1: only artillery starts fires, and they spread no faster in dry woods. 2: they burn in the rain too. 3: rain starts none, but puts none out. */
+  fireRules?: 0 | 1 | 2 | 3;
+  /** Tiles that are on fire when the battle starts. */
+  startFires?: Point[];
   /** Banks of the wide water that are cliffs and not beaches: the land tiles from (x0, y0) to (x1, y1). Only for looks. */
   cliffs?: { kind: 'rock' | 'clay' | 'boulders' | 'snow'; area: [x0: number, y0: number, x1: number, y1: number] }[];
   /** Things to look at that change nothing in the battle. */
@@ -297,6 +301,8 @@ export interface Scenario {
   events: ScenarioEvent[];
   briefing: Record<Side, string[]>;
   outro: Record<Side, DialogLine[]>; // keyed by winning side
+  /** This battle is watched in historical mode: fires go by `history.fires`, and hurt and stop nobody. */
+  asItWas?: boolean;
   /** What really happened, for historical mode. */
   history?: ScenarioHistory;
   /** An extra unit for a side that won the previous battle of a campaign. */

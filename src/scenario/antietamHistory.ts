@@ -13,6 +13,10 @@ import type { ScenarioHistory } from '../engine/types';
 
 export const ANTIETAM_HISTORY: ScenarioHistory = {
   times: ['5:30 AM', '6:30 AM', '7:15 AM', '8:00 AM', '9:00 AM', '9:30 AM', '10:30 AM', '12 noon', '1:00 PM', '2:00 PM', '3:00 PM', '3:40 PM', '4:30 PM', '5:30 PM'],
+  // Ripley's men burned the Mumma farm at dawn.
+  fires: [
+    { turn: 2, x: 10, y: 6 },
+  ],
   units: {
     // ---- Union: First Corps ----
     u_gibbon: { track: [

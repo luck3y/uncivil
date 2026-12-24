@@ -2,6 +2,12 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.3.8
+
+- Historical mode: fires burn where and when they really did, at seven battles, and hurt nobody. Nothing else catches fire
+- Rain can put fires out, and then the cover is saved
+- Some random battles start with a fire already burning, more often where the woods are dry
+
 ## 0.3.7
 
 - Random battles start at any time of day, from before dawn to the evening, so some of them are fought partly or mostly in the dark

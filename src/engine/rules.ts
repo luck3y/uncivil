@@ -2,7 +2,7 @@ import { BAYONET, isOut, resupply, spendVolley, withOrdnance } from './ammo';
 import { ATTACK_BONUS, careerFactor, DEFEND_BONUS, hasBonus, moveOf, standsFirm } from './bonus';
 import { veteranFactor } from './veterans';
 import { noLosses, recordLoss } from './casualties';
-import { ablazeAt, burnDown, catchFire, scorch, type Scorched } from './wildfire';
+import { ablazeAt, BURN_ROUNDS, burnDown, catchFire, scorch, shutByFire, type Scorched } from './wildfire';
 import { blazeTurn, blazing, hotShot, powderLeft, usesPowder } from './blaze';
 import { crabAlive, crabOn } from './crab';
 import { difficultyFactor } from './difficulty';
@@ -77,6 +77,7 @@ export function createGame(plain: Scenario, seed = Date.now(), extra: UnitSpec[]
     terrain,
     units,
     objectives: scenario.objectives.map((o) => ({ ...o, capturePoints: CAPTURE_POINTS })),
+    ...(scenario.startFires ? { ablaze: scenario.startFires.map((p) => ({ ...p, turns: BURN_ROUNDS, side: scenario.firstSide })) } : {}),
     turn: 1,
     active: scenario.firstSide,
     fielded,
@@ -332,7 +333,7 @@ export function enemyZone(state: GameState, side: Side): Set<string> {
 
 /** What a step onto the tile `to` next to `from` costs: by the ground, and for a ship by the current. Nobody goes into a fire. */
 export const stepCost = (state: GameState, type: Unit['type'], from: Point, to: Point): number =>
-  ablazeAt(state, to) ? Infinity : TERRAIN[terrainAt(state, to.x, to.y)].cost[type] + against(state, type, from, to);
+  shutByFire(state, to) ? Infinity : TERRAIN[terrainAt(state, to.x, to.y)].cost[type] + against(state, type, from, to);
 
 /** What the current adds to a ship's step from one tile to the next. */
 export function against(state: GameState, type: Unit['type'], from: Point, to: Point): number {

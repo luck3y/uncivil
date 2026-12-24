@@ -2,9 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { performAction } from '../src/engine/actions';
 import { nextAIAction } from '../src/engine/ai';
 import { packState, unpackState } from '../src/engine/keep';
-import { attack, endTurn, reachableTiles } from '../src/engine/rules';
+import { TERRAIN } from '../src/engine/data';
+import { historicalEnding, nextHistoricalAction } from '../src/engine/history';
+import { attack, createGame, endTurn, reachableTiles } from '../src/engine/rules';
 import type { GameState, Scenario, UnitType } from '../src/engine/types';
-import { BURN_ROUNDS, burnDown, canBurn, FIRE_CHANCE, chanceOfFire } from '../src/engine/wildfire';
+import { BURN_ROUNDS, burnDown, canBurn, FIRE_CHANCE, chanceOfFire, RAIN_OUT, shutByFire } from '../src/engine/wildfire';
+import { BATTLES, findBattle } from '../src/scenario/index';
+import { ABLAZE_CHANCE, DRY_ABLAZE_CHANCE, randomBattle } from '../src/scenario/random';
 import { field, the, u } from './field';
 
 /** Union guns two tiles from a Confederate on `ground`, with somebody else on each side. */
@@ -147,5 +151,105 @@ describe('a fire', () => {
   it('keeps engineers from working on the tile', () => {
     const s = alight(field(['.k...'], [u('eng', 'union', 0, 0, 'engineer'), u('foe', 'confederate', 4, 0)]), 'union', 1);
     expect(performAction(s, { unitId: 'eng', to: { x: 0, y: 0 }, then: 'work', work: 'clear', at: { x: 1, y: 0 } }).work).toBeFalsy();
+  });
+});
+
+describe('rain', () => {
+  const wet = { storm: { from: 1, cut: 0.2 } };
+  const rounds = (extra: Partial<Scenario>) => {
+    let [out, cover] = [0, 0];
+    for (let i = 0; i < 1000; i++) {
+      const s = alight(lines('t', extra));
+      s.rngState = 7919 * i + 1;
+      burnDown(s);
+      if (!s.ablaze!.length) {
+        out++;
+        if (s.terrain[0][2] === 'town') cover++;
+      }
+    }
+    return [out / 1000, cover / 1000];
+  };
+
+  it('puts out about half of the fires each round, and saves the cover', () => {
+    const [out, cover] = rounds(wet);
+    expect(Math.abs(out - RAIN_OUT)).toBeLessThan(0.05);
+    expect(cover).toBe(out);
+    expect(rounds({})).toEqual([0, 0]);
+  });
+
+  it('puts none out in a replay from before that', () => {
+    expect(rounds({ ...wet, fireRules: 3 })).toEqual([0, 0]);
+    expect(canBurn(lines('t', { ...wet, fireRules: 3 }), at)).toBe(false);
+  });
+});
+
+describe('a random battle', () => {
+  const battles = Array.from({ length: 1500 }, (_, i) => randomBattle(i + 1));
+  const share = (some: Scenario[]) => some.filter((b) => b.startFires).length / some.length;
+
+  it('starts with a fire now and then, more often in dry woods, and never in rain or snow', () => {
+    expect(Math.abs(share(battles.filter((b) => b.dryWoods)) - DRY_ABLAZE_CHANCE)).toBeLessThan(0.07);
+    const usual = share(battles.filter((b) => !b.dryWoods && !b.storm && !b.snow));
+    expect(usual).toBeGreaterThan(0.01);
+    expect(usual).toBeLessThan(ABLAZE_CHANCE + 0.03);
+    expect(share(battles.filter((b) => b.storm || b.snow))).toBe(0);
+  });
+
+  it('has it on ground that burns, clear of units and objectives, and says so', () => {
+    for (const b of battles.filter((x) => x.startFires)) {
+      const s = createGame(b, 1);
+      expect(s.ablaze!.map(({ x, y }) => ({ x, y })), b.title).toEqual(b.startFires);
+      for (const f of b.startFires!) {
+        expect(TERRAIN[s.terrain[f.y][f.x]].burns, b.title).toBeTruthy();
+        expect([...s.units, ...s.objectives].some((p) => p.x === f.x && p.y === f.y), b.title).toBe(false);
+      }
+      expect(b.briefing.union.join() + b.briefing.confederate.join()).toMatch(/on fire already.*on fire already/);
+    }
+  });
+});
+
+describe('historical mode', () => {
+  const real = BATTLES.filter((b) => b.history?.fires);
+  const watch = (b: Scenario, seed: number) => {
+    const s = createGame({ ...b, asItWas: true, turnLimit: Math.min(b.turnLimit, b.history!.times.length) }, seed);
+    const seen: string[] = [];
+    for (let n = 0; n < 5000 && !s.result; n++) {
+      const action = nextHistoricalAction(s);
+      if (action) {
+        performAction(s, action);
+        continue;
+      }
+      if ((s.result = historicalEnding(s))) break;
+      for (const p of endTurn(s).spread ?? []) seen.push(`${s.turn}: ${p.x},${p.y}`);
+    }
+    return { s, seen };
+  };
+
+  it('has the real fires on the map, after the first turn', () => {
+    expect(real.length).toBe(7);
+    for (const b of real) for (const f of b.history!.fires!) expect(f.turn > 1 && f.turn <= b.history!.times.length && f.x < b.width && f.y < b.height, `${b.title}, turn ${f.turn}`).toBe(true);
+  });
+
+  it.each(real.map((b) => [b.title, b] as const))('burns what really burned, whatever the dice: %s', (_, b) => {
+    const inFort = (f: { x: number; y: number }) => b.barracks?.tiles.some((t) => t.x === f.x && t.y === f.y);
+    for (const seed of [1, 2]) {
+      const { s, seen } = watch(b, seed);
+      const due = b.history!.fires!.filter((f) => !inFort(f) && f.turn <= s.turn).map((f) => `${f.turn}: ${f.x},${f.y}`);
+      expect(seen).toEqual(due);
+      expect(s.log.filter((l) => /caught in the fire|on fire!|spreading/.test(l))).toEqual([]);
+      expect(s.turn, `ended by ${s.result?.reason}: ${s.result?.detail}`).toBeGreaterThanOrEqual(Math.max(...b.history!.fires!.map((f) => f.turn)));
+    }
+  });
+
+  it('starts no other fires, and lets units into those that burn', () => {
+    const b = findBattle('chancellorsville-1863')!;
+    const s = createGame({ ...b, asItWas: true }, 1);
+    const [unit] = s.units.filter((v) => v.type === 'infantry');
+    const next = { x: unit.x, y: unit.y - 1 };
+    s.ablaze = [{ ...next, turns: 3, side: 'union' }];
+    expect(shutByFire(s, next)).toBe(false);
+    expect(chanceOfFire(s, s.units.find((v) => v.type === 'artillery')!, { x: 0, y: 0 })).toBe(0);
+    s.turn = b.history!.times.length + 1; // the real battle is over
+    expect(shutByFire(s, next)).toBe(true);
   });
 });

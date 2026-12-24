@@ -289,7 +289,31 @@ const RAIN_CUT = 0.2;
 export const STARTS = ['before dawn', 'dawn', 'morning', 'noon', 'afternoon', 'late afternoon', 'evening'] as const;
 const HOURS_A_TURN = 0.75;
 
-export const randomBattle = (seed: number): Scenario => timed(seed, weathered(seed));
+export const randomBattle = (seed: number): Scenario => burning(seed, timed(seed, weathered(seed)));
+
+/** How often something burns already when a random battle starts: usually, and where the woods are dry. Never in snow or rain. */
+export const ABLAZE_CHANCE = 0.05;
+export const DRY_ABLAZE_CHANCE = 0.25;
+
+/** The battle with a house on fire, or in dry woods up to three tiles in a row, clear of objectives and of where units stand or come in. */
+function burning(seed: number, battle: Scenario): Scenario {
+  if (battle.snow || battle.storm) return battle;
+  const r = makeRng(Math.imul(seed, 2246822519) ^ 0xf12e);
+  if (r.next() >= (battle.dryWoods ? DRY_ABLAZE_CHANCE : ABLAZE_CHANCE)) return battle;
+  const taken = [...battle.units, ...battle.reinforcements.flatMap((x) => x.units), ...battle.objectives, ...(battle.contest ? [battle.contest] : [])];
+  const burns = battle.dryWoods ? 'otf' : 'ot';
+  const free: Point[] = battle.map.flatMap((row, y) => [...row].flatMap((c, x) => (burns.includes(c) && !taken.some((p) => p.x === x && p.y === y) ? [{ x, y }] : [])));
+  if (!free.length) return battle;
+  const startFires = [r.pick(free)];
+  while (battle.dryWoods && startFires.length < 3) {
+    const beside = free.filter((p) => !startFires.includes(p) && startFires.some((f) => Math.abs(f.x - p.x) + Math.abs(f.y - p.y) === 1));
+    if (!beside.length) break;
+    startFires.push(r.pick(beside));
+  }
+  const line = 'Something is on fire already. Nobody can go into the flames, and they can spread.';
+  const brief = (lines: string[]) => lines.flatMap((l) => (l.startsWith('VICTORY') ? [line, l] : [l]));
+  return { ...battle, startFires, briefing: { union: brief(battle.briefing.union), confederate: brief(battle.briefing.confederate) } };
+}
 
 /** The battle at a time of day of its own, from dice of its own like the weather. One that starts in the morning lasts until night. */
 function timed(seed: number, battle: Scenario): Scenario {

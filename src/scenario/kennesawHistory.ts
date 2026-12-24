@@ -14,6 +14,10 @@ export const KENNESAW_HISTORY: ScenarioHistory = {
     'June 27, noon', 'June 27, 2 PM', 'June 27, 4 PM', 'June 27, 6 PM', 'June 27, night',
   ],
   ending: { turn: 13, winner: 'confederate', detail: 'Neither hill has been taken. In five days Sherman will go around.' },
+  // The woods in front of the 1st Arkansas, with the Union wounded in them.
+  fires: [
+    { turn: 6, x: 9, y: 10 },
+  ],
   units: {
     // ---- Union: McPherson ----
     u_force: { uncertain: true, track: [

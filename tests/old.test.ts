@@ -69,7 +69,7 @@ describe('a replay from before cover blocked a shot', () => {
     const recorder = new Recorder(s, { battle: 'port-hudson-1863', mode: 'watch', annihilation: false, advanced: s.scenario.advanced!, build: 'test' });
     playOut(s, recorder);
     const now = recorder.finish(s.result, 1);
-    expect(now.fires).toBe(5); // those of today are marked
+    expect(now.fires).toBe(6); // those of today are marked
     const { fires: _, ...then } = now;
     expect(drift(now)).toBeGreaterThan(0); // by today's rules it goes otherwise
     expect(drift(then)).toBe(0);
