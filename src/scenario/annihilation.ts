@@ -131,7 +131,7 @@ export function annihilationVersion(s: Scenario, reprisal = false): Scenario {
     confederate: (HANDICAP[s.id]?.confederate ?? 1) * Math.min(1, 1 / ratio),
   };
   // men stranded across the water could never be destroyed, so they start where the fighting is
-  const weigh = (u: UnitSpec): UnitSpec => ({ ...u, ...(s.cutOff?.[u.id] ? { ...s.cutOff[u.id], order: undefined } : {}), hp: Math.round((u.hp ?? 100) * handicap[u.side]) });
+  const weigh = (u: UnitSpec): UnitSpec => ({ ...u, ...(s.cutOff?.[u.id] ? { ...s.cutOff[u.id], order: undefined } : {}), hp: Math.min(100, Math.round((u.hp ?? 100) * handicap[u.side])) });
   const brief = (side: Side, enemy: Side) => [...s.briefing[side].filter((l) => !/^(VICTORY|DEFEAT):/.test(l) && !(s.barracks && /barracks|Powder for/.test(l))), ...(s.mortars ? ['In this kind of battle the mortar boats can move, and hit ships as well.'] : []), ...orders(enemy)];
   return {
     ...s,

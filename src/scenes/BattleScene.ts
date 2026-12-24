@@ -1,7 +1,8 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
 import { blazing, fireChance, powderLeft, usesPowder } from '../engine/blaze';
-import { aidLeft, restoreWorks, WORK_HELP, WORK_LABEL, workOptions, type WorkKind } from '../engine/works';
+import { backTo, momentOf, packState, unpackState, type Moment, type SavedState } from '../engine/keep';
+import { aidLeft, WORK_HELP, WORK_LABEL, workOptions, type WorkKind } from '../engine/works';
 import { mapTexture } from '../ui/mapart';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_MISSILE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_DAMAGE, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
 import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, COMMANDER_RUDE_CRAB, crabClaimHeadline, crabClaimStory, crabWitnesses, CRAB_CLAIM_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, crabVoice, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_SPEAKER, risingSpeech, verseMs } from '../ui/crab';
@@ -78,7 +79,7 @@ import { annihilationVersion } from '../scenario/annihilation';
 import { ruledVersion } from '../scenario/ruleBalance';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { COMMIT, noteBattle, noteFact, noteReplay } from '../ui/bugReport';
-import { menLost, noLosses } from '../engine/casualties';
+import { menLost } from '../engine/casualties';
 import { showSummary } from '../ui/summary';
 import { isRandomBattle } from '../scenario/random';
 import { evaluate } from '../engine/eval';
@@ -97,7 +98,7 @@ import { CRAB_PRINT, PAPERS } from '../scenario/papers';
 import { makeNewspaper, makePortrait } from '../ui/portraits';
 import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
-import { bonusFor, BONUS_EFFECT, commanderOf, forgetPresence, moveOf, PROMOTION_BONUS, standsFirm } from '../engine/bonus';
+import { bonusFor, BONUS_EFFECT, commanderOf, moveOf, PROMOTION_BONUS, standsFirm } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag } from '../ui/corps';
 import { drawChain } from '../ui/chain';
 import { drawPlans } from '../ui/plans';
@@ -143,7 +144,7 @@ export interface SavedBattle {
   annihilation: boolean;
   /** A list of rules, or true for "zones of control and flanking" in older saves. */
   advanced?: AdvancedRule[] | boolean;
-  state: Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crabs' | 'crabSerial' | 'crabbed' | 'crabTurns' | 'ferried' | 'fires' | 'works' | 'blaze' | 'shotsFired' | 'plans'> & { crab?: Crab | null } & { firedEvents: string[]; escaped?: string[]; losses?: GameState['losses']; dealt?: GameState['dealt'] };
+  state: SavedState;
   notesSeen: string[];
   /** The replay so far. */
   replay?: Replay;
@@ -206,7 +207,7 @@ export class BattleScene extends Phaser.Scene {
   private player: Player | null = null;
   private from: NonNullable<BattleOptions['from']> = { scene: 'title', label: 'Main menu' };
   /** The battle as it was before the last order the player gave, for Undo. One order only, and only in the turn it was given. */
-  private undoPoint: { state: Omit<GameState, 'scenario'>; unit: string; attack: boolean; crabs: number; unwrite?: () => void } | null = null;
+  private undoPoint: { state: Moment; unit: string; attack: boolean; crabs: number; unwrite?: () => void } | null = null;
   private undoBtn: Button | null = null;
   private undoOn: boolean | null = null;
   private paused = false;
@@ -699,10 +700,7 @@ export class BattleScene extends Phaser.Scene {
     const p = this.undoPoint;
     if (!p) return;
     this.undoPoint = null;
-    const state = this.state as unknown as Record<string, unknown>;
-    for (const k of Object.keys(state)) if (k !== 'scenario' && !(k in p.state)) delete state[k];
-    Object.assign(state, p.state);
-    forgetPresence(this.state);
+    backTo(this.state, p.state);
     p.unwrite?.();
     this.state.log.push(`${p.unit}: the last order is taken back.`);
     this.repaintMap();
@@ -746,7 +744,7 @@ export class BattleScene extends Phaser.Scene {
         plan: this.plan,
         annihilation: this.annihilation,
         advanced: this.advanced,
-        state: { units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: (s.crabs ?? []).map((c) => ({ ...c })), crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, fires: (s.fires ?? []).map((f) => ({ ...f })), works: (s.works ?? []).map((w) => ({ ...w })), blaze: s.blaze ?? [], shotsFired: s.shotsFired, firedEvents: [...s.firedEvents], escaped: [...s.escaped], ferried: s.ferried, losses: structuredClone(s.losses), dealt: { ...s.dealt }, plans: s.plans },
+        state: packState(s),
         notesSeen: [...this.notesSeen],
         replay: this.recorder?.replay,
       }),
@@ -755,35 +753,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Put the saved battle's armies, turn and story so far in place of a fresh start. */
   private takeUp(saved: SavedBattle) {
-    const s = saved.state;
-    Object.assign(this.state, {
-      units: s.units.map((u) => ({ ...u })),
-      objectives: s.objectives.map((o) => ({ ...o })),
-      turn: s.turn,
-      active: s.active,
-      fielded: { ...s.fielded },
-      rngState: s.rngState,
-      nextUnitSerial: s.nextUnitSerial,
-      log: [...s.log, 'Battle loaded from a save file.'],
-      // saves from when there was only ever one crab
-      crabs: (s.crabs ?? (s.crab ? [{ ...s.crab, id: 1 }] : [])).map((c) => ({ ...c })),
-      crabSerial: s.crabSerial ?? (s.crab ? 1 : 0),
-      crabbed: s.crabbed,
-      crabTurns: s.crabTurns,
-      fires: (s.fires ?? []).map((f) => ({ ...f })),
-      blaze: (s.blaze ?? []).map((b) => ({ ...b })),
-      shotsFired: s.shotsFired,
-      firedEvents: new Set(s.firedEvents),
-      escaped: [...(s.escaped ?? [])],
-      ferried: s.ferried,
-      plans: s.plans,
-      // saves from before casualties were counted start from none
-      losses: s.losses ? structuredClone(s.losses) : noLosses(),
-      // older saves kept this on the units still standing
-      dealt: s.dealt ? { ...s.dealt } : Object.fromEntries(s.units.map((u) => [u.id, (u as { dealt?: number }).dealt ?? 0])),
-    });
-    // the ground the engineers changed
-    restoreWorks(this.state, s.works);
+    unpackState(this.state, saved.state);
     this.notesSeen = new Set(saved.notesSeen);
   }
 
@@ -2054,8 +2024,7 @@ export class BattleScene extends Phaser.Scene {
     // new orders replace a march; marching on is only for a unit told to march that just waits
     const unit = getUnit(this.state, action.unitId);
     if (unit && !this.state.scenario.tutorial) {
-      const { scenario: _, ...rest } = this.state;
-      this.undoPoint = { state: structuredClone(rest), unit: unit.name, attack: action.then === 'attack', crabs: liveCrabs(this.state).length, unwrite: this.recorder?.mark() };
+      this.undoPoint = { state: momentOf(this.state), unit: unit.name, attack: action.then === 'attack', crabs: liveCrabs(this.state).length, unwrite: this.recorder?.mark() };
     }
     const far = this.pendingMarch;
     const stops = far && [...this.via, far];

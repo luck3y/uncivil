@@ -1,0 +1,71 @@
+// Files that players have from older versions have to go on working. The ones in tests/old were written on the day in
+// their name and must never be made anew: when the format changes, add a new one beside them.
+
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { readCampaigns } from '../src/campaign';
+import { performAction } from '../src/engine/actions';
+import { nextAIAction } from '../src/engine/ai';
+import { unpackState } from '../src/engine/keep';
+import { endTurn } from '../src/engine/rules';
+import { medalCount, replaceMedals, starsFor } from '../src/medals';
+import { endOf } from '../src/replay';
+import { readReplay, replayCode } from '../src/replays';
+import { readSave } from '../src/saves';
+import { findBattle } from '../src/scenario/index';
+import { start } from './playOut';
+
+const old = (name: string) => readFileSync(new URL(`./old/${name}`, import.meta.url), 'utf8');
+
+describe('a replay from December 23, 2026', () => {
+  it('still ends as the battle did', async () => {
+    const r = await readReplay(old('replay-2026-12-23.json'));
+    if (typeof r === 'string') throw new Error(r);
+    const end = endOf(r)!;
+    expect(r.result).not.toBeNull();
+    expect([end.result, end.turn]).toEqual([r.result, r.turn]);
+  });
+
+  it('comes through a bug report as a code', async () => {
+    const r = await readReplay(old('replay-2026-12-23.json'));
+    if (typeof r === 'string') throw new Error(r);
+    const code = (await replayCode(r))!;
+    for (const text of [code, `It went wrong here:\n${code}`, `${code}\nThanks for looking!`, code.replace(/(.{80})/g, '$1\n')]) expect(await readReplay(text)).toEqual(r);
+  });
+
+  it('is told apart from a save, and turned away when damaged', async () => {
+    expect(await readReplay(old('save-2026-12-23.json'))).toContain('saved game');
+    expect(await readReplay(old('replay-2026-12-23.json').replace('"v":1', '"v":2'))).toContain('damaged');
+    expect(await readReplay('hello')).toContain("isn't a Most Uncivil replay");
+  });
+});
+
+describe('a save from December 23, 2026', () => {
+  const read = () => {
+    const f = readSave(old('save-2026-12-23.json'));
+    if (typeof f === 'string') throw new Error(f);
+    return f;
+  };
+
+  it('still has its campaign and medals', () => {
+    const f = read();
+    const { all, current } = readCampaigns(f.campaign);
+    expect(current).toBe('potomac-1');
+    expect(Object.keys(all['potomac-1'].results)).toEqual(['fort-sumter-1861', 'bull-run-1861']);
+    replaceMedals({ medals: f.medals, honors: f.honors });
+    expect([medalCount(), starsFor('fort-sumter-1861', 'union')]).toEqual([1, 3]);
+  });
+
+  it('still has its battle, which can be fought to the end', () => {
+    const { battle } = read();
+    const s = start(findBattle(battle!.battle)!, 'standard', 1);
+    unpackState(s, battle!.state);
+    expect(s.turn).toBe(battle!.state.turn);
+    for (let i = 0; !s.result && i < 5000; i++) {
+      const a = nextAIAction(s);
+      if (a) expect(performAction(s, a).ok).toBe(true);
+      else endTurn(s);
+    }
+    expect(s.result).not.toBeNull();
+  });
+});

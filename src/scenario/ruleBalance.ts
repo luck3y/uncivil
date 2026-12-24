@@ -120,7 +120,7 @@ const AMMO: Record<string, Partial<Record<Side, number>>> = {
 type Strengths = Record<Side, number>;
 
 const weighed = (s: Scenario, factor: Strengths): Scenario => {
-  const weigh = (u: UnitSpec): UnitSpec => ({ ...u, hp: Math.round((u.hp ?? 100) * factor[u.side]) });
+  const weigh = (u: UnitSpec): UnitSpec => ({ ...u, hp: Math.min(100, Math.round((u.hp ?? 100) * factor[u.side])) });
   return { ...s, units: s.units.map(weigh), reinforcements: s.reinforcements.map((r) => ({ ...r, units: r.units.map(weigh) })) };
 };
 

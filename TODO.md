@@ -38,4 +38,4 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 
 ## Testing
 
-- [ ] A headless browser for full-size captures and scripted checks, driving the game through the dev server's `window.__game`.
+- [ ] A headless browser (Playwright) for full-size captures and scripted checks of the screens, driving the game through the dev server's `window.__game`. The rules, saves and battles have tests already (`npm test`).

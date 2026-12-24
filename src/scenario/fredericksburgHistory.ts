@@ -196,7 +196,7 @@ export const FREDERICKSBURG_HISTORY: ScenarioHistory = {
       { turn: 3, x: 15, y: 14, note: 'Guards the Richmond Road.' },
     ] },
     u_ambulance1: { uncertain: true, track: [
-      { turn: 1, x: 17, y: 12, note: "Near the river, with a road behind it for the wagons to go to the hospitals on the far bank." },
+      { turn: 1, x: 18, y: 12, note: "Near the river, with a road behind it for the wagons to go to the hospitals on the far bank." },
     ] },
     u_wainwright: { track: [
       { turn: 1, x: 14, y: 12, note: 'Duels with Prospect Hill for hours.' },
@@ -341,7 +341,7 @@ export const FREDERICKSBURG_HISTORY: ScenarioHistory = {
       { turn: 9, x: 9, y: 11, note: 'Back to the edge of the woods.' },
     ] },
     c_ambulance2: { uncertain: true, track: [
-      { turn: 1, x: 5, y: 11, note: "Behind Prospect Hill. Two or three men of each company carry the wounded back through the woods." },
+      { turn: 1, x: 4, y: 11, note: "Behind Prospect Hill. Two or three men of each company carry the wounded back through the woods." },
     ] },
     c_paxton: { uncertain: true, track: [
       { turn: 1, x: 5, y: 10, note: 'The Stonewall Brigade is in reserve.' },

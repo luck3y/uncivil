@@ -56,7 +56,7 @@ export const ISLAND_10: Scenario = {
   height: 15,
   dark: { until: 5, cut: 0.4 },
   mortars: ['u_mortars'],
-  cutOff: { u_mower: { x: 5, y: 6 }, u_powell: { x: 5, y: 5 }, u_bryner: { x: 4, y: 7 }, c_humes: { x: 12, y: 10 }, c_hoadley: { x: 16, y: 10 } },
+  cutOff: { u_mower: { x: 5, y: 6 }, u_powell: { x: 5, y: 5 }, u_bryner: { x: 4, y: 7 }, c_humes: { x: 13, y: 10 }, c_hoadley: { x: 16, y: 10 } },
   aground: ['u_mortars', 'c_floating'],
   // the Carondelet's coal barge and hay; the Pittsburg had them too
   armor: { u_carondelet: 0.2, u_pittsburg: 0.2 },

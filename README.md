@@ -32,6 +32,7 @@ Other commands:
 | `npm run build` | Typecheck and build to `dist/` |
 | `npm run build:single` | Build one self-contained `dist-single/index.html` you can open or share |
 | `npm run typecheck` | TypeScript check only |
+| `npm test` | Run the tests (`npm run test:watch` runs them again as files change) |
 | `npm run sim` | Play 200 computer-vs-computer battles and print win rates (`npm run sim -- 1000` for more, `npm run sim -- 1 -v` for one game with a log, `npm run sim -- 200 shiloh` for another battle, add `--advanced` for every advanced rule, `--advanced=zoc,flanking` for only those, or `--plain` for none, not even Contested ground) |
 
 > **OneDrive note:** `node_modules/` holds thousands of small files. If this
@@ -756,6 +757,16 @@ in the Options window, or the **S** key, separately from the music. The setting 
 
 On the menus the two armies across the field fire now and then: a cannon or two, which the other side may answer, or a volley of muskets (`src/audio/farGuns.ts`). Each comes from its own side of the picture. The sounds are in `src/audio/sfx.ts`, and the clips in `src/assets/sounds` are played by `src/audio/clips.ts`. `npx tsx scripts/make-sounds.ts` lists them, and `--make` makes any that are missing. Making them needs an `ELEVENLABS_API_KEY` in `.env` and uses ElevenLabs credits. Playing the game needs neither.
 
+## Tests
+
+`npm test` runs the tests in `tests/` with [Vitest](https://vitest.dev), without a browser. They also run before every deploy, and one that fails stops it.
+
+- `rules.test.ts`: moving, fighting, capturing, winning, engineers, ambulances and undo, on small maps made for each test (`field.ts`).
+- `progress.test.ts`: campaigns, medals, profiles and save files.
+- `scenarios.test.ts`: every battle starts each unit on ground it can stand on, on a tile of its own, under every mix of rules.
+- `battles-1` to `battles-6`: the computer fights every battle against itself, with the usual rules, with every rule, and as annihilation. Each order is checked, and then the replay of the battle, and the battle taken up from a save made in the middle, must end the same way (`playOut.ts`).
+- `old.test.ts`: a save and a replay from an older version still work. When a format changes, add a new file to `tests/old`, and leave the old ones as they are.
+
 ## Project layout
 
 ```
@@ -773,6 +784,7 @@ src/
     lookahead.ts, lookaheadWorker.ts  The eval bar's chance: the battle played on, over and over
     bonus.ts, veterans.ts, difficulty.ts  Famous commanders, veteran stars, how hard the computer plays
     history.ts     Looks up a unit's historical move
+    keep.ts        The battle as it stands, for Undo and for save files
   campaign.ts      Saved progress of each campaign, theaters, campaign rules, points and the overall winner
   medals.ts        Medals and their star goals
   tabs.ts          Keeping several open tabs of the game in step

@@ -55,7 +55,7 @@ export const KENNESAW_HISTORY: ScenarioHistory = {
       { turn: 7, x: 8, y: 10, note: 'Comes back under its next officer.' },
     ] },
     u_kimball: { track: [
-      { turn: 1, x: 6, y: 8, note: 'In support, behind Wagner.' },
+      { turn: 1, x: 5, y: 9, note: 'In support, behind Wagner.' },
       { turn: 4, x: 10, y: 9, note: "Goes in against Cleburne's men." },
       { turn: 7, x: 8, y: 9, note: 'Called off.' },
     ] },

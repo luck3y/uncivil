@@ -85,7 +85,7 @@ export const KENNESAW: Scenario = {
     // ---- Union: Thomas's Army of the Cumberland. Newton's division, and Davis's ----
     { id: 'u_wagner', side: 'union', type: 'infantry', name: "Wagner's Brigade", leader: 'Brig. Gen. George Wagner', x: 7, y: 8, hp: 77 },
     { id: 'u_harker', side: 'union', type: 'infantry', name: "Harker's Brigade", leader: 'Brig. Gen. Charles Harker', x: 7, y: 9, hp: 81 },
-    { id: 'u_kimball', side: 'union', type: 'infantry', name: "Kimball's Brigade", leader: 'Brig. Gen. Nathan Kimball', x: 6, y: 8, hp: 77, order: until(7, 8, 3) },
+    { id: 'u_kimball', side: 'union', type: 'infantry', name: "Kimball's Brigade", leader: 'Brig. Gen. Nathan Kimball', x: 5, y: 9, hp: 77, order: until(7, 8, 3) },
     { id: 'u_bridges', side: 'union', type: 'artillery', name: 'Fourth Corps Guns', leader: 'Capt. Lyman Bridges', x: 7, y: 10, hp: 77 },
     { id: 'u_mccook', side: 'union', type: 'infantry', name: "McCook's Brigade", leader: 'Col. Daniel McCook Jr.', x: 7, y: 11, hp: 85 },
     { id: 'u_mitchell', side: 'union', type: 'infantry', name: "Mitchell's Brigade", leader: 'Col. John G. Mitchell', x: 7, y: 12, hp: 85 },

@@ -124,12 +124,25 @@ export async function replayCode(r: Replay): Promise<string | null> {
   }
 }
 
+/** What a code holds. It may have been broken over lines, and have words after it that look like more of it: those are left off one by one. */
+async function decode(code: string): Promise<unknown> {
+  const parts = code.trim().split(/\s+/);
+  for (let n = parts.length; n > 0 && n > parts.length - 40; n--) {
+    try {
+      return JSON.parse(new TextDecoder().decode(await squeeze(Uint8Array.from(atob(parts.slice(0, n).join('')), (c) => c.charCodeAt(0)), new DecompressionStream('deflate-raw'))));
+    } catch {
+      /* try with less */
+    }
+  }
+  return null;
+}
+
 /** Read a replay file, or any text with a code in it: the replay, or what is wrong with it. */
 export async function readReplay(text: string): Promise<Replay | string> {
   let v: unknown;
   try {
-    const code = text.match(/MU1:([A-Za-z0-9+/=\s]+)/)?.[1].replace(/\s/g, '');
-    if (code) v = JSON.parse(new TextDecoder().decode(await squeeze(Uint8Array.from(atob(code), (c) => c.charCodeAt(0)), new DecompressionStream('deflate-raw'))));
+    const code = text.match(/MU1:([A-Za-z0-9+/=\s]+)/)?.[1];
+    if (code) v = await decode(code);
     else {
       const f = JSON.parse(text) as unknown;
       if (isObj(f) && f.game === 'most-uncivil') return 'That is a saved game, not a replay. Load it from Profile on the main menu.';

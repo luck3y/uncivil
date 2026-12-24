@@ -32,6 +32,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --prefer-offline --no-audit --no-fund
+      # a test that fails stops the deploy: the site stays as it was
+      - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:

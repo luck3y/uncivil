@@ -1,0 +1,247 @@
+import { describe, expect, it } from 'vitest';
+import { performAction } from '../src/engine/actions';
+import { backTo, momentOf } from '../src/engine/keep';
+import { attack, canCounter, capture, computeDamage, endTurn, forecast, moveUnit, reachableTiles, strength, targetsFrom } from '../src/engine/rules';
+import type { Scenario } from '../src/engine/types';
+import { aidLeft } from '../src/engine/works';
+import { field, the, u } from './field';
+
+const open = (w: number, h = 3) => Array.from({ length: h }, () => '.'.repeat(w));
+const goal: Scenario['objectives'] = [{ id: 'hill', name: 'The hill', x: 1, y: 1, owner: 'confederate', capturedBy: 'union' }];
+const canReach = (s: ReturnType<typeof field>, id: string, x: number, y: number) => reachableTiles(s, the(s, id)).has(`${x},${y}`);
+
+describe('moving', () => {
+  it('goes as far as the unit can: 3 for infantry, 6 for cavalry', () => {
+    const s = field(open(9), [u('foot', 'union', 0, 0), u('horse', 'union', 0, 2, 'cavalry'), u('foe', 'confederate', 8, 1)]);
+    expect([canReach(s, 'foot', 3, 0), canReach(s, 'foot', 4, 0)]).toEqual([true, false]);
+    expect([canReach(s, 'horse', 6, 2), canReach(s, 'horse', 7, 2)]).toEqual([true, false]);
+  });
+
+  it('is slowed by hills and stopped by creeks', () => {
+    const s = field(['.hh.', '.~~.'], [u('a', 'union', 0, 0), u('b', 'union', 0, 1), u('foe', 'confederate', 3, 1)]);
+    expect([canReach(s, 'a', 1, 0), canReach(s, 'a', 2, 0)]).toEqual([true, false]);
+    expect(canReach(s, 'b', 1, 1)).toBe(false);
+  });
+
+  it('passes through friends but not enemies, and stops on neither', () => {
+    const s = field(['....', '~~~~'], [u('a', 'union', 0, 0), u('friend', 'union', 1, 0), u('foe', 'confederate', 3, 0)]);
+    expect([canReach(s, 'a', 1, 0), canReach(s, 'a', 2, 0), canReach(s, 'a', 3, 0)]).toEqual([false, true, false]);
+  });
+
+  it('must stop beside an enemy only with zones of control', () => {
+    const units = [u('a', 'union', 0, 0), u('foe', 'confederate', 1, 1)];
+    expect(canReach(field(open(5), units), 'a', 2, 0)).toBe(true);
+    expect(canReach(field(['...', '~.~'], units, { advanced: ['zoc'] }), 'a', 2, 0)).toBe(false);
+  });
+
+  it('keeps ships on the water, and slows them against the current', () => {
+    const units = [u('ship', 'union', 3, 0, 'gunboat'), u('foe', 'confederate', 0, 1)];
+    expect(canReach(field(['wwwwwww', '.......'], units), 'ship', 3, 1)).toBe(false);
+    const s = field(['wwwwwww', '.......'], units, { upstream: 'west' });
+    expect([canReach(s, 'ship', 1, 0), canReach(s, 'ship', 0, 0), canReach(s, 'ship', 6, 0)]).toEqual([true, false, true]);
+  });
+});
+
+describe('fighting', () => {
+  const duel = (map: string[], more: Partial<Scenario> = {}) => field(map, [u('a', 'union', 0, 0), u('b', 'confederate', 1, 0)], more);
+  const hit = (s: ReturnType<typeof field>, luck = 0) => computeDamage(s, the(s, 'a'), the(s, 'a').hp, the(s, 'b'), the(s, 'b').hp, luck);
+
+  it('does the damage it always did, more with luck and less to units in cover', () => {
+    expect([hit(duel(['..'])), hit(duel(['..']), 9), hit(duel(['.h']))]).toEqual([21, 26, 16]);
+  });
+
+  it('does less the weaker the attacker is', () => {
+    const s = duel(['..']);
+    the(s, 'a').hp = 50;
+    expect(hit(s)).toBe(10);
+  });
+
+  it('is answered with return fire, and the forecast holds for any luck', () => {
+    for (let seed = 1; seed <= 200; seed++) {
+      const s = duel(['..']);
+      s.rngState = seed;
+      const f = forecast(s, the(s, 'a'), the(s, 'b'), { x: 0, y: 0 });
+      const r = attack(s, the(s, 'a'), the(s, 'b'));
+      expect(r.damage).toBeGreaterThanOrEqual(f.minDamage);
+      expect(r.damage).toBeLessThanOrEqual(f.maxDamage);
+      expect(r.counter).toBeGreaterThan(0);
+      expect(r.counter).toBeLessThanOrEqual(f.counterMax);
+      expect([the(s, 'a').hp, the(s, 'b').hp]).toEqual([100 - r.counter, 100 - r.damage]);
+    }
+  });
+
+  it('takes a destroyed unit off the map, and it does not fire back', () => {
+    const s = field(open(4), [u('a', 'union', 0, 0), u('b', 'confederate', 1, 0, 'infantry', 5), u('c', 'confederate', 3, 0)]);
+    expect(attack(s, the(s, 'a'), the(s, 'b'))).toMatchObject({ damage: 5, counter: 0, defenderDestroyed: true });
+    expect(s.units.map((v) => v.id)).toEqual(['a', 'c']);
+    expect(s.losses.confederate).toMatchObject({ hp: 5, units: 1 });
+  });
+
+  it('lets artillery fire at 2 to 3 tiles, one more from a hill, and not after moving', () => {
+    const units = [u('guns', 'union', 0, 0, 'artillery'), ...[1, 2, 3, 4].map((x) => u(`at${x}`, 'confederate', x, 0))];
+    const inReach = (s: ReturnType<typeof field>) => targetsFrom(s, the(s, 'guns'), the(s, 'guns')).map((t) => t.id);
+    const s = field(['.....'], units);
+    expect(inReach(s)).toEqual(['at2', 'at3']);
+    expect(inReach(field(['h....'], units))).toEqual(['at2', 'at3', 'at4']);
+    the(s, 'guns').moved = true;
+    expect(inReach(s)).toEqual([]);
+  });
+
+  it('answers only the first attacker with one reprisal a turn, unless dug in, and is ready again the next turn', () => {
+    const units = [u('a', 'union', 0, 0), u('c', 'union', 2, 0), u('b', 'confederate', 1, 0)];
+    const second = (map: string[], advanced: Scenario['advanced']) => {
+      const s = field(map, units, { advanced });
+      attack(s, the(s, 'a'), the(s, 'b'));
+      const answers = canCounter(s, the(s, 'c'), the(s, 'c'), the(s, 'b'));
+      endTurn(s);
+      return [answers, canCounter(s, the(s, 'c'), the(s, 'c'), the(s, 'b'))];
+    };
+    expect(second(['...'], ['reprisal'])).toEqual([false, true]);
+    expect(second(['...'], [])).toEqual([true, true]);
+    expect(second(['.W.'], ['reprisal'])).toEqual([true, true]);
+  });
+
+  it('hits harder with friends around the target under Flanking', () => {
+    const units = [u('a', 'union', 0, 0), u('b', 'confederate', 1, 0), u('c', 'union', 2, 0)];
+    expect([hit(field(['...'], units)), hit(field(['...'], units, { advanced: ['flanking'] }))]).toEqual([21, 23]);
+  });
+
+  it('uses up ammunition under that rule, and falls to half strength without any', () => {
+    const s = duel(['..'], { advanced: ['ammo'] });
+    for (let i = 0; i < 4; i++) {
+      the(s, 'b').hp = the(s, 'a').hp = 100;
+      attack(s, the(s, 'a'), the(s, 'b'));
+    }
+    the(s, 'b').hp = the(s, 'a').hp = 100;
+    expect(the(s, 'a').volleys).toBe(0);
+    expect(hit(s)).toBe(10);
+  });
+});
+
+describe('taking an objective', () => {
+  const siege = (advanced: Scenario['advanced'] = [], hp = 100) => field(['.....', '.*...'], [u('a', 'union', 1, 1, 'infantry', hp), u('foe', 'confederate', 4, 0)], { objectives: goal, advanced });
+
+  it('takes two turns at full strength, and wins the battle', () => {
+    const s = siege();
+    expect(capture(s, the(s, 'a'))).toEqual({ done: false, left: 10 });
+    endTurn(s);
+    endTurn(s);
+    expect(capture(s, the(s, 'a'))).toEqual({ done: true, left: 0 });
+    expect(s.result).toMatchObject({ winner: 'union', reason: 'objective' });
+  });
+
+  it('takes longer the weaker the unit', () => {
+    const s = siege([], 35);
+    expect(capture(s, the(s, 'a')).left).toBe(16);
+  });
+
+  it('is only for infantry', () => {
+    const s = field(['.*'], [u('horse', 'union', 1, 0, 'cavalry'), u('foe', 'confederate', 0, 0)], { objectives: [{ ...goal[0], y: 0 }] });
+    expect(capture(s, the(s, 'horse')).done).toBe(false);
+    expect(s.objectives[0].capturePoints).toBe(20);
+  });
+
+  it('starts again when the unit leaves, but under Contested ground it recovers bit by bit', () => {
+    const leave = (advanced: Scenario['advanced']) => {
+      const s = siege(advanced);
+      capture(s, the(s, 'a'));
+      endTurn(s);
+      endTurn(s);
+      const held = s.objectives[0].capturePoints;
+      moveUnit(s, the(s, 'a'), 1, 0);
+      const left = s.objectives[0].capturePoints;
+      endTurn(s);
+      endTurn(s);
+      return [held, left, s.objectives[0].capturePoints];
+    };
+    expect(leave([])).toEqual([10, 20, 20]);
+    expect(leave(['contested'])).toEqual([10, 10, 12]);
+  });
+});
+
+describe('turns and winning', () => {
+  it('goes from side to side, and gives each its units back', () => {
+    const s = field(open(5), [u('a', 'union', 0, 0), u('b', 'confederate', 4, 0)]);
+    expect(performAction(s, { unitId: 'a', to: { x: 1, y: 0 }, then: 'wait' }).ok).toBe(true);
+    expect(performAction(s, { unitId: 'a', to: { x: 2, y: 0 }, then: 'wait' }).ok).toBe(false);
+    expect(performAction(s, { unitId: 'b', to: { x: 3, y: 0 }, then: 'wait' }).ok).toBe(false);
+    endTurn(s);
+    expect([s.active, s.turn]).toEqual(['confederate', 1]);
+    endTurn(s);
+    expect([s.active, s.turn, the(s, 'a').acted, the(s, 'a').moved]).toEqual(['union', 2, false, false]);
+  });
+
+  it('ends at the turn limit, for the side that had to hold out', () => {
+    const s = field(open(5), [u('a', 'union', 0, 0), u('b', 'confederate', 4, 0)], { turnLimit: 3 });
+    for (let i = 0; i < 5; i++) endTurn(s);
+    expect(s.result).toBeNull();
+    endTurn(s);
+    expect(s.result).toMatchObject({ winner: 'confederate', reason: 'turnLimit' });
+    endTurn(s);
+    expect(s.turn).toBe(3);
+  });
+
+  it('ends when an army is destroyed, or falls below the strength at which it breaks', () => {
+    const last = field(open(3), [u('a', 'union', 0, 0), u('b', 'confederate', 1, 0, 'infantry', 5)]);
+    attack(last, the(last, 'a'), the(last, 'b'));
+    expect(last.result).toMatchObject({ winner: 'union', reason: 'annihilation' });
+    const s = field(open(5), [u('a', 'union', 0, 0), u('b', 'confederate', 1, 0, 'infantry', 10), u('c', 'confederate', 4, 0, 'infantry', 10)], { routThreshold: { union: 0.3, confederate: 0.6 } });
+    attack(s, the(s, 'a'), the(s, 'b'));
+    expect(s.result).toMatchObject({ winner: 'union', reason: 'rout' });
+  });
+
+  it('brings reinforcements on their turn, beside their tile when somebody stands on it', () => {
+    const s = field(open(5), [u('a', 'union', 0, 0), u('b', 'confederate', 4, 2)], { reinforcements: [{ turn: 2, side: 'union', units: [u('late', 'union', 0, 0)] }] });
+    endTurn(s);
+    expect(s.units).toHaveLength(2);
+    expect(endTurn(s).arrived.map((v) => v.id)).toEqual(['late']);
+    expect(Math.abs(the(s, 'late').x) + Math.abs(the(s, 'late').y)).toBe(1);
+    expect([strength(s, 'union'), s.fielded.union]).toEqual([200, 200]);
+  });
+
+  it('lets units leave by the way off, and wins once enough have', () => {
+    const s = field(open(5), [u('a', 'union', 1, 0), u('b', 'union', 1, 1), u('foe', 'confederate', 4, 2)], { exit: { side: 'union', x: 0, need: 2, what: 'The army' } });
+    expect(performAction(s, { unitId: 'a', to: { x: 0, y: 0 }, then: 'wait' }).escaped).toBe(true);
+    expect(s.result).toBeNull();
+    performAction(s, { unitId: 'b', to: { x: 0, y: 1 }, then: 'wait' });
+    expect(s.result).toMatchObject({ winner: 'union', reason: 'objective' });
+  });
+});
+
+describe('engineers and ambulances', () => {
+  it('lays a bridge that others can cross', () => {
+    const s = field(['.~.'], [u('eng', 'union', 0, 0, 'engineer'), u('foe', 'confederate', 2, 0)]);
+    expect(performAction(s, { unitId: 'eng', to: { x: 0, y: 0 }, then: 'work', work: 'bridge', at: { x: 1, y: 0 } }).work?.terrain).toBe('bridge');
+    expect(s.terrain[0][1]).toBe('bridge');
+  });
+
+  it('tends the wounded, but never past the strength they began with', () => {
+    const s = field(open(4), [u('amb', 'union', 0, 0, 'ambulance'), u('hurt', 'union', 1, 0, 'infantry', 80), u('foe', 'confederate', 3, 2)]);
+    the(s, 'hurt').hp = 75;
+    performAction(s, { unitId: 'amb', to: { x: 0, y: 0 }, then: 'work', work: 'tend', at: { x: 1, y: 0 } });
+    expect([the(s, 'hurt').hp, aidLeft(the(s, 'amb'))]).toEqual([80, 3]);
+  });
+});
+
+describe('undo', () => {
+  const busy = () =>
+    field(['.~..', '.*..', '....'], [u('a', 'union', 1, 2), u('eng', 'union', 0, 0, 'engineer'), u('b', 'confederate', 2, 2), u('c', 'confederate', 3, 0)], { objectives: goal });
+  const plain = (s: ReturnType<typeof field>) => JSON.stringify({ ...s, scenario: 0, firedEvents: [...s.firedEvents] });
+
+  it.each([
+    ['an attack', { unitId: 'a', to: { x: 1, y: 2 }, then: 'attack', targetId: 'b' }],
+    ['a capture', { unitId: 'a', to: { x: 1, y: 1 }, then: 'capture' }],
+    ['a bridge', { unitId: 'eng', to: { x: 0, y: 0 }, then: 'work', work: 'bridge', at: { x: 1, y: 0 } }],
+  ] as const)('takes back %s completely, and the same order again ends the same way', (_, order) => {
+    const s = busy();
+    const before = plain(s);
+    const kept = momentOf(s);
+    performAction(s, order);
+    const after = plain(s);
+    expect(after).not.toBe(before);
+    backTo(s, kept);
+    expect(plain(s)).toBe(before);
+    performAction(s, order);
+    expect(plain(s)).toBe(after);
+  });
+});

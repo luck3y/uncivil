@@ -100,7 +100,7 @@ export const FREDERICKSBURG: Scenario = {
     { id: 'u_meredith', side: 'union', type: 'infantry', name: 'Iron Brigade (Meredith)', leader: 'Brig. Gen. Solomon Meredith', x: 16, y: 13, hp: 93, order: { kind: 'defend', x: 15, y: 13, radius: 2, untilTurn: 8 } },
     { id: 'u_phelps', side: 'union', type: 'infantry', name: "Doubleday's 1st Brigade (Phelps)", leader: 'Col. Walter Phelps', x: 16, y: 12, hp: 93, order: { kind: 'defend', x: 15, y: 12, radius: 2, untilTurn: 8 } },
     { id: 'u_wainwright', side: 'union', type: 'artillery', name: 'First Corps Guns (Wainwright)', leader: 'Col. Charles Wainwright', x: 14, y: 12, hp: 93 },
-    { id: 'u_ambulance1', side: 'union', type: 'ambulance', name: "First Corps Ambulances", leader: 'Under Surg. Jonathan Letterman', x: 17, y: 12, order: { kind: 'hold', radius: 2 } },
+    { id: 'u_ambulance1', side: 'union', type: 'ambulance', name: "First Corps Ambulances", leader: 'Under Surg. Jonathan Letterman', x: 18, y: 12, order: { kind: 'hold', radius: 2 } },
     // ---- Union: Birney, Smith's Sixth Corps and Bayard ----
     { id: 'u_ward', side: 'union', type: 'infantry', name: "Birney's 2nd Brigade (Ward)", leader: 'Brig. Gen. J. H. Hobart Ward', x: 17, y: 11, hp: 93, order: { kind: 'defend', x: 16, y: 11, radius: 2, untilTurn: 5 } },
     { id: 'u_berry', side: 'union', type: 'infantry', name: "Birney's 3rd Brigade (Berry)", leader: 'Brig. Gen. Hiram Berry', x: 17, y: 12, hp: 93, order: { kind: 'defend', x: 16, y: 12, radius: 2, untilTurn: 5 } },
@@ -138,7 +138,7 @@ export const FREDERICKSBURG: Scenario = {
     { id: 'c_hoke', side: 'confederate', type: 'infantry', name: "Trimble's Brigade (Hoke)", leader: 'Col. Robert Hoke', x: 6, y: 13, order: { kind: 'defend', x: 7, y: 13, radius: 1 } },
     { id: 'c_jwalker', side: 'confederate', type: 'infantry', name: "Early's Virginians (J. A. Walker)", leader: 'Col. James A. Walker', x: 5, y: 11, order: { kind: 'defend', x: 7, y: 11, radius: 1 } },
     { id: 'c_paxton', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Paxton)', leader: 'Brig. Gen. Elisha Paxton', x: 5, y: 10, order: { kind: 'defend', x: 6, y: 10, radius: 2 } },
-    { id: 'c_ambulance2', side: 'confederate', type: 'ambulance', name: "Jackson's Infirmary Corps", leader: 'Surg. Hunter McGuire', x: 5, y: 11, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_ambulance2', side: 'confederate', type: 'ambulance', name: "Jackson's Infirmary Corps", leader: 'Surg. Hunter McGuire', x: 4, y: 11, order: { kind: 'hold', radius: 2 } },
     { id: 'c_rlwalker', side: 'confederate', type: 'artillery', name: 'Prospect Hill Guns (R. L. Walker)', leader: 'Lt. Col. Reuben Lindsay Walker', x: 7, y: 12, order: { kind: 'hold', radius: 0 } },
     { id: 'c_pelham', side: 'confederate', type: 'horse', name: "Pelham's Two Guns", leader: 'Maj. John Pelham', x: 12, y: 14, hp: 30, order: { kind: 'defend', x: 11, y: 14, radius: 2, untilTurn: 4 } },
     { id: 'c_fitzlee', side: 'confederate', type: 'cavalry', name: "Fitzhugh Lee's Cavalry", leader: 'Brig. Gen. Fitzhugh Lee', x: 9, y: 14, hp: 70, order: { kind: 'defend', x: 10, y: 14, radius: 2 } },
