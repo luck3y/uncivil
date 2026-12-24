@@ -3269,6 +3269,7 @@ export class BattleScene extends Phaser.Scene {
       else if (wet) out.push(`Move cost  ships ${cost(info.cost.gunboat)}${this.state.scenario.upstream ? ', 1 more against the current' : ''} · others –`);
       else if (focus && !firing) out[out.length - 1] += `  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`; // the unit needs the room
       else if (!firing) out.push(`Move cost  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`);
+      if (info.note) out.push(info.note);
       const laid = this.state.scenario.torpedoes;
       if (t === 'mines') out.push(`${laid ? SIDE_COLORS[otherSide(laid)].name : 'Enemy'} ships that stop here have 1 chance in ${Math.round(1 / MINE_CHANCE)} of striking one (-${MINE_DAMAGE}%).`);
     } else if (!focus && !crab) {

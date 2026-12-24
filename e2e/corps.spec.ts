@@ -180,3 +180,17 @@ test("pointing at an army's bar says when it breaks", async ({ game }) => {
   await game.pointAt(640, 300);
   await expect.poll(() => game.shows(/^Will break or rout/)).toBe(false);
 });
+
+test('pointing at the chain of hulks says what it is', async ({ game }) => {
+  await game.option('Skip dialog');
+  await game.page.evaluate(() => window.__game!.scene.getScene('title').scene.start('battle', { battle: 'new-orleans-1862', mode: 'union' }));
+  await game.press('To battle');
+  await game.ready();
+  const at = await game.battle((b) => {
+    const { terrain } = b.state as unknown as { terrain: string[][] };
+    const y = terrain.findIndex((row) => row.includes('chain'));
+    return { x: terrain[y].indexOf('chain'), y };
+  });
+  await game.clickTile(at.x, at.y);
+  await game.sees(/Chain of hulks .*Old ships anchored in a row, holding up a heavy chain/);
+});

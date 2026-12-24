@@ -84,6 +84,8 @@ Volleys count only under the optional rule [Ammunition](#11-optional-rules). Dis
 
 Each ★ is a star of cover ([damage](#damage)). – under a unit means that it cannot go there. The letters are those of the [damage table](#damage-table).
 
+A **chain of hulks** is a row of old ships, stripped and anchored across a river to hold up a heavy chain that keeps ships out. A gunboat can shove through it, slowly. Only New Orleans has one.
+
 ## 5. Combat
 
 ### Attacking
