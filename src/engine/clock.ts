@@ -26,6 +26,8 @@ export interface Moment {
   /** Whether the moon is out instead of the sun, and how far either has come across the sky (0-1). */
   moon: boolean;
   sky: number;
+  /** The hour of the day, 0-24, if it is known. */
+  hour?: number;
 }
 
 /** Sunrise and sunset, in hours, in a month (0-11). */
@@ -87,7 +89,7 @@ export function timeOf(state: GameState): Moment | null {
     const moon = DARK.includes(part);
     const { rise, set } = daylight(month);
     const sky = moon ? ((hour < rise ? hour + 24 : hour) - set) / (24 - set + rise) : (hour - rise) / (set - rise);
-    return { date: on, part, clock, moon, sky: Math.max(0, Math.min(1, sky)) };
+    return { date: on, part, clock, moon, sky: Math.max(0, Math.min(1, sky)), hour };
   };
   if (!history) {
     if (scenario.clock) {

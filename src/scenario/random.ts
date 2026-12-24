@@ -4,7 +4,9 @@
 import { darkAt, daylight } from '../engine/clock';
 import { BONUS_EFFECT, type BonusKind } from '../engine/bonus';
 import { TERRAIN } from '../engine/data';
-import type { AIOrder, Character, DialogLine, MapLabel, Point, Reinforcement, Scenario, Side, UnitSpec, UnitType } from '../engine/types';
+import type { AIOrder, Character, DialogLine, GameState, MapLabel, Point, Reinforcement, Scenario, Side, UnitSpec, UnitType, Weather } from '../engine/types';
+import { firstWeather, hourOf } from '../engine/weather';
+import { climateOf, STATIONS, type StationId } from './climate';
 
 export const RANDOM_PREFIX = 'random-';
 
@@ -280,24 +282,59 @@ const rankOf = (r: Rng, type: UnitType) => (type === 'artillery' || type === 'ho
 
 // ---- the battle ---------------------------------------------------------------
 
-/** How often a random battle is dry, or fought in the rain, and how much the wet powder takes off. Never with snow on the ground. */
+/** How often a random battle is dry. Never with snow on the ground. */
 export const DRY_CHANCE = 0.25;
-export const RAIN_CHANCE = 0.15;
-const RAIN_CUT = 0.2;
+/** How often it was fought in the rain, from the first turn to the last, before the weather changed. */
+const RAIN_CHANCE = 0.15;
 
 /** When a random battle can start. Each turn takes three quarters of an hour, so some run into the night, or out of it. */
 export const STARTS = ['before dawn', 'dawn', 'morning', 'noon', 'afternoon', 'late afternoon', 'evening'] as const;
 const HOURS_A_TURN = 0.75;
 
-export const randomBattle = (seed: number): Scenario => burning(seed, timed(seed, weathered(seed)));
+export const randomBattle = (seed: number): Scenario => skied(seed, burning(seed, timed(seed, dried(seed))));
 
-/** How often something burns already when a random battle starts: usually, and where the woods are dry. Never in snow or rain. */
+/** The battle somewhere, with the climate of that place, and the weather that it starts in. */
+function skied(seed: number, battle: Scenario): Scenario {
+  const r = makeRng(Math.imul(seed, 3266489917) ^ 0x5c1e);
+  const month = MONTHS.findIndex((m) => battle.date.startsWith(m));
+  const all = Object.keys(STATIONS) as StationId[];
+  // snow lies only where it falls
+  const snowy = all.filter((id) => climateOf(id, month).snowDays >= 1);
+  const placed = { ...battle, climate: climateOf(r.pick(battle.snow ? snowy : all), month) };
+  const startWeather = firstWeather(placed, hourOf({ scenario: placed, turn: 1 } as GameState), r.next());
+  const { begins } = STARTING[startWeather];
+  const brief = (lines: string[]) => (begins ? lines.flatMap((l) => (l.startsWith('VICTORY') ? [begins, l] : [l])) : lines);
+  return { ...placed, startWeather, briefing: { union: brief(battle.briefing.union), confederate: brief(battle.briefing.confederate) } };
+}
+
+/** What the orders say of the weather at the start, where it matters. */
+const STARTING: Record<Weather, { begins?: string }> = {
+  clear: {}, cloudy: {},
+  fog: { begins: 'There is fog, and nobody sees far.' },
+  rain: { begins: 'It is raining, and the powder is wet.' },
+  storm: { begins: 'There is a thunderstorm, and the powder is wet.' },
+  downpour: { begins: 'It is raining in torrents. The powder is wet, and the fields are mud.' },
+  snow: { begins: 'It is snowing, and nobody sees far.' },
+};
+
+/** A battle as it was before the weather changed, for a replay or a save from then: a random one could be in the rain all day. */
+export function beforeWeather(battle: Scenario): Scenario {
+  if (!isRandomBattle(battle.id)) return battle;
+  const roll = dryness(Number(battle.id.slice(battle.id.indexOf('-') + 1)));
+  const rained = !battle.snow && roll >= DRY_CHANCE && roll < DRY_CHANCE + RAIN_CHANCE;
+  return { ...battle, climate: undefined, startWeather: undefined, ...(rained ? { storm: { from: 1, cut: 0.2 }, startFires: undefined } : {}) };
+}
+
+/** From dice of its own, so that a number still makes the same map and armies as before there was weather. */
+const dryness = (seed: number) => makeRng(Math.imul(seed, 2654435761) ^ 0x5eed).next();
+
+/** How often something burns already when a random battle starts: usually, and where the woods are dry. Never in the snow. */
 export const ABLAZE_CHANCE = 0.05;
 export const DRY_ABLAZE_CHANCE = 0.25;
 
 /** The battle with a house on fire, or in dry woods up to three tiles in a row, clear of objectives and of where units stand or come in. */
 function burning(seed: number, battle: Scenario): Scenario {
-  if (battle.snow || battle.storm) return battle;
+  if (battle.snow) return battle;
   const r = makeRng(Math.imul(seed, 2246822519) ^ 0xf12e);
   if (r.next() >= (battle.dryWoods ? DRY_ABLAZE_CHANCE : ABLAZE_CHANCE)) return battle;
   const taken = [...battle.units, ...battle.reinforcements.flatMap((x) => x.units), ...battle.objectives, ...(battle.contest ? [battle.contest] : [])];
@@ -350,21 +387,12 @@ function untilTheEnd<T>(it: T): T {
   return it;
 }
 
-function weathered(seed: number): Scenario {
+function dried(seed: number): Scenario {
   const battle = calmBattle(seed);
-  if (battle.snow) return battle;
-  // from dice of its own, so that a number still makes the same map and armies as before there was weather
-  const roll = makeRng(Math.imul(seed, 2654435761) ^ 0x5eed).next();
-  const dry = roll < DRY_CHANCE;
-  if (!dry && roll >= DRY_CHANCE + RAIN_CHANCE) return battle;
-  const line = dry ? 'It has not rained for weeks. The woods are dry, and can catch fire.' : `It is raining. Return fire, and fire from more than one tile away, does ${RAIN_CUT * 100}% less damage, and nothing catches fire.`;
+  if (battle.snow || dryness(seed) >= DRY_CHANCE) return battle;
+  const line = 'It has not rained for weeks. The woods are dry, and can catch fire.';
   const brief = (lines: string[]) => lines.flatMap((l) => (l.startsWith('VICTORY') ? [line, l] : [l]));
-  return {
-    ...battle,
-    ...(dry ? { dryWoods: true } : { storm: { from: 1, cut: RAIN_CUT } }),
-    blurb: battle.blurb.replace('A random battle:', `${dry ? 'The woods are dry, and can catch fire.' : 'It is raining.'} A random battle:`),
-    briefing: { union: brief(battle.briefing.union), confederate: brief(battle.briefing.confederate) },
-  };
+  return { ...battle, dryWoods: true, briefing: { union: brief(battle.briefing.union), confederate: brief(battle.briefing.confederate) } };
 }
 
 function calmBattle(seed: number): Scenario {

@@ -9,6 +9,7 @@ import { ADVANCED_RULES, createGame, endTurn, fireEvents, STANDARD_RULES, type A
 import type { GameState, Scenario, ScenarioEvent } from '../src/engine/types';
 import { endOf, Recorder } from '../src/replay';
 import { replayOk } from '../src/replays';
+import { withClimate } from '../src/scenario/climate';
 import { annihilationVersion } from '../src/scenario/annihilation';
 import { ruledVersion } from '../src/scenario/ruleBalance';
 
@@ -16,9 +17,10 @@ export type Kind = 'standard' | 'every rule' | 'annihilation';
 export const KINDS: Kind[] = ['standard', 'every rule', 'annihilation'];
 const rulesOf = (kind: Kind): AdvancedRule[] => (kind === 'every rule' ? ADVANCED_RULES.map((r) => r.id) : [...STANDARD_RULES]);
 
-/** The battle as BattleScene starts it. */
-export function start(sc: Scenario, kind: Kind, seed: number): GameState {
+/** The battle as BattleScene starts it, or as it did before the weather changed. */
+export function start(plain: Scenario, kind: Kind, seed: number, weather = true): GameState {
   const advanced = rulesOf(kind);
+  const sc = weather ? withClimate(plain) : plain;
   return createGame(kind === 'annihilation' ? { ...annihilationVersion(sc, true), advanced } : ruledVersion({ ...sc, advanced }), seed);
 }
 

@@ -10,6 +10,9 @@ import { DRIFT, FLANK_BONUS, FLANK_MAX, RAM_BONUS, SIGNAL_REACH, SPOTTED_BONUS, 
 import type { Scenario, Side, Terrain, UnitType } from '../src/engine/types';
 import { MAX_STARS, STAR_DAMAGE, VETERAN_BONUS, VETERAN_COVER, VETERAN_REPLY } from '../src/engine/veterans';
 import { LOSS_POINTS, MERIT_MAX, MIN_READY, PROMOTED_AT, WEAR, WIN_POINTS } from '../src/campaign';
+import { CHANGE, NEXT, WEATHER, WEATHERS } from '../src/engine/weather';
+import { STATIONS, withClimate } from '../src/scenario/climate';
+import { outlookOf } from '../src/scenario/conditions';
 import { BATTLES } from '../src/scenario/index';
 import { turnsInWords } from '../src/scenario/nights';
 import { everyone } from '../src/scenario/people';
@@ -116,10 +119,29 @@ function conditions(): string {
 }
 
 /** By the heading each stands under in RULES.md. */
-export const TABLES: Record<string, () => string> = { 'The units': units, 'Damage table': damage, 'Terrain table': terrain, 'Famous commanders': commanders, Difficulty: difficulty, 'The battles': battles, 'Conditions of single battles': conditions };
+const kinds = (): string =>
+  table([
+    ['Weather', 'Wet powder', 'Hard to see', 'Can turn into'],
+    ...WEATHERS.map((w) => [WEATHER[w].name, WEATHER[w].wet ? `-${pct(WEATHER[w].wet)}` : '', WEATHER[w].haze ? `-${pct(WEATHER[w].haze)}` : '', NEXT[w].map((n) => WEATHER[n].name.toLowerCase()).join(', ')]),
+  ]);
+
+const weather = (): string =>
+  table([
+    ['Battle', 'Near', ...WEATHERS.map((w) => WEATHER[w].name)],
+    ...BATTLES.map((b) => {
+      const odds = outlookOf(b);
+      // a chance under half a percent is not none
+      const say = (x: number) => (x > 0 && x < 0.005 ? '<1%' : pct(x));
+      return [b.title, withClimate(b).climate!.city, ...WEATHERS.map((w) => say(odds.find((o) => o.weather === w)!.chance))];
+    }),
+  ]);
+
+export const TABLES: Record<string, () => string> = { 'The units': units, 'Damage table': damage, 'Terrain table': terrain, 'Famous commanders': commanders, Difficulty: difficulty, 'The battles': battles, 'Conditions of single battles': conditions, Weather: kinds, 'Weather of the battles': weather };
 
 /** Every number in the text that is a constant in the code, in the words it has there. */
 export const FACTS: string[] = [
+  `Each round there is a ${pct(CHANGE)} chance for each change that the table allows`,
+  `near one of the ${Object.keys(STATIONS).length} cities that the weather of the battles is taken from`,
   `at least ${pct(MARKED)} more than the average`,
   `(base + luck) × ${DAMAGE_SCALE}`,
   `fires back with ${pct(SIMULTANEOUS_FIRE)} of the health it had before the hit`,

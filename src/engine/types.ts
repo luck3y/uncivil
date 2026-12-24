@@ -227,6 +227,37 @@ export interface HistoricalStep {
   burns?: boolean;
 }
 
+/** The kinds of weather (engine/weather.ts). A downpour is torrential rain. */
+export type Weather = 'clear' | 'cloudy' | 'fog' | 'rain' | 'storm' | 'downpour' | 'snow';
+
+/** What a month is like somewhere. */
+export interface Climate {
+  city: string;
+  /** 0-11 */
+  month: number;
+  /** The average high and low, in degrees Fahrenheit. */
+  high: number;
+  low: number;
+  /** Days of the month with rain or snow, and with snow. */
+  wetDays: number;
+  snowDays: number;
+  /** How much of the daylight the sun is out, 0-1. */
+  sun: number;
+}
+
+export interface Sky {
+  weather: Weather;
+  /** How much warmer the day is than most in that month, in degrees Fahrenheit. */
+  warmer: number;
+  /** The temperature, where it was really taken. */
+  temp?: number;
+  /** Where the wind comes from, 0-7 clockwise from the north, and its speed in miles an hour. */
+  wind: number;
+  mph: number;
+  /** In historical mode: nobody is sure that it was so. */
+  guess?: boolean;
+}
+
 export interface ScenarioHistory {
   /** Clock time of each turn, starting with turn 1. */
   times: string[];
@@ -234,6 +265,8 @@ export interface ScenarioHistory {
   units: Record<string, { track: HistoricalStep[]; uncertain?: boolean; lostOn?: number }>;
   /** What really burned, by the turn that it caught fire, for historical mode, where nothing else does. `guess`: that it burned is known, but not exactly where or when. */
   fires?: { turn: number; x: number; y: number; guess?: boolean }[];
+  /** What the weather really was, by the turn that it began on, for historical mode (scenario/realWeather.ts). `guess`: nobody is sure. */
+  weather?: { turn: number; weather: Weather; /** degrees Fahrenheit */ temp?: number; /** the wind, in miles an hour */ mph?: number; guess?: boolean }[];
   /** A surrender that ended the real battle: a replay ends so once both sides have moved on `turn`. */
   ending?: { turn: number; winner: Side; detail: string };
 }
@@ -334,6 +367,10 @@ export interface Scenario {
    * attacker, does `cut` (0-1) less damage. Whoever goes in with the bayonet has the best of it.
    */
   storm?: { from: number; cut: number };
+  /** The usual weather of the place and the month, which the dice go by (engine/weather.ts). Without it the weather never changes. */
+  climate?: Climate;
+  /** The weather that the battle starts with, if that is settled before. */
+  startWeather?: Weather;
   /** A battle of ships: boats count toward an army's strength, and so toward whether it breaks. */
   naval?: boolean;
   /** A ship whose loss ends the battle: `side` loses once `unit` is gone. */
@@ -450,6 +487,8 @@ export interface GameState {
   fielded: Record<Side, number>;
   firedEvents: Set<string>;
   result: GameResult | null;
+  /** The weather now (engine/weather.ts). None in a lesson, and in replays from before it changed. */
+  sky?: Sky;
   rngState: number;
   nextUnitSerial: number;
   /** What each side has lost so far (see engine/casualties). */

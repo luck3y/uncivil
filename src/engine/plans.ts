@@ -7,6 +7,7 @@
 import { UNIT_STATS } from './data';
 import { attackRange, getUnit, isBoat, manhattan, reachableTiles, spotter, targetsFrom, unitAt } from './rules';
 import type { GameState, Point, Side, Unit, UnitPlan } from './types';
+import { isHarsh } from './weather';
 
 /** How far cavalry and everybody else can make out what an enemy is up to. A signal station has SIGNAL_REACH. */
 export const RIDERS_SEE = 5;
@@ -14,7 +15,7 @@ export const PICKETS_SEE = 2;
 
 /** Whether `side` has somebody who can tell what is going on at this tile. */
 export const scouted = (state: GameState, side: Side, at: Point): boolean =>
-  !!spotter(state, side, at) || state.units.some((u) => u.side === side && manhattan(u, at) <= (UNIT_STATS[u.type] === UNIT_STATS.cavalry ? RIDERS_SEE : PICKETS_SEE));
+  !!spotter(state, side, at) || state.units.some((u) => u.side === side && manhattan(u, at) <= (UNIT_STATS[u.type] === UNIT_STATS.cavalry ? RIDERS_SEE : PICKETS_SEE) - (isHarsh(state) ? 1 : 0));
 
 /** Note every plan that the other side's scouts can see now. Once seen, a plan stays seen. */
 export function scout(state: GameState): void {

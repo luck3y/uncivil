@@ -7,6 +7,7 @@ import { lineageName, STAR_GIVES } from '../engine/veterans';
 import { changesGame, OPEN_RULES } from '../engine/rules';
 import type { Scenario, Side, WinReason } from '../engine/types';
 import { planOf, WAR, WAR_ORDER } from '../scenario/campaigns';
+import { conditions } from '../scenario/conditions';
 import { CAMPAIGN_STORY } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
 import { playOpening } from '../ui/interlude';
@@ -461,7 +462,7 @@ export class CampaignScene extends Phaser.Scene {
     if (inMarch(c.plan)) body.unshift(`The Whole War: campaign ${WAR_ORDER[marching()!.side].indexOf(c.plan) + 1} of ${WAR_ORDER[marching()!.side].length}.`);
     const calendar = calendarNote(c, next);
     if (calendar) body.push(calendar);
-    body.push(c.side ? CAMPAIGN_STORY[next.id][c.side] : next.blurb);
+    body.push(c.side ? CAMPAIGN_STORY[next.id][c.side] : next.blurb, conditions(next));
     const edge = campaignEdge(c, next);
     if (edge) body.push(c.side ? `★ ${edge.text}` : `★ ${edge.unit.name} joins the ${SIDE_COLORS[edge.side].name} army, as a reward for that win.`);
     const veterans = veteranNote(c, next);

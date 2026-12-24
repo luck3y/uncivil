@@ -7,6 +7,7 @@ import type { GameState, Scenario, Side, Unit, UnitType } from '../engine/types'
 import { forcesOf, type Officer } from '../scenario/forces';
 import { BATTLES, type PlayMode } from '../scenario/index';
 import { isRandomBattle, newRandomSeed, randomBattleById, randomBattleId, RANDOM_PREFIX } from '../scenario/random';
+import { conditions } from '../scenario/conditions';
 import { whereFought } from '../scenario/states';
 import { drawTerrain, makeUnitIcon } from '../ui/draw';
 import { drawBackdrop, drawHeading } from '../ui/menu';
@@ -261,8 +262,8 @@ export class SelectScene extends Phaser.Scene {
         const head = this.add.text(tx, my, facts.join('\n'), { ...lettering(20), color: '#6b5d42', lineSpacing: 3 }).setWordWrapWidth(tw);
         const top = my + head.height + 16;
         const room = PHONE_TOP + h - 16 - top - (random ? 88 : 0);
-        const blurb = this.add.text(tx, top, battle.blurb, { ...lettering(28), color: INK, lineSpacing: 7 }).setWordWrapWidth(tw);
-        for (const size of [27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17]) if (blurb.height > room) blurb.setFontSize(lettering(size).fontSize).setLineSpacing(size > 22 ? 5 : 2);
+        const blurb = this.add.text(tx, top, [battle.blurb, conditions(battle)].join('\n\n'), { ...lettering(28), color: INK, lineSpacing: 7 }).setWordWrapWidth(tw);
+        for (const size of [27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14]) if (blurb.height > room) blurb.setFontSize(lettering(size).fontSize).setLineSpacing(size > 22 ? 5 : 2);
         if (random)
           makeButton(this, tx, PHONE_TOP + h - 92, tw, 76, 'Make another', () => {
             this.seed = newRandomSeed();
@@ -458,7 +459,10 @@ export class SelectScene extends Phaser.Scene {
     const where = whereFought(battle.id);
     const facts = [random ? `${battle.date}  ·  a random battle` : `${battle.date}  ·  battle ${this.picked + 1} of ${BATTLES.length}`, ...(where ? [where.place] : [])];
     layer.add(this.add.text(tx, y + 32, facts.join('\n'), { ...lettering(15), color: '#6b5d42', lineSpacing: 2 }));
-    layer.add(this.add.text(tx, y + (where ? 80 : 60), battle.blurb, { ...lettering(random ? 14 : 16), color: INK, lineSpacing: 4 }).setWordWrapWidth(tw));
+    const top = y + (where ? 80 : 60);
+    const blurb = this.add.text(tx, top, [battle.blurb, conditions(battle)].join('\n\n'), { ...lettering(16), color: INK, lineSpacing: 4 }).setWordWrapWidth(tw);
+    for (const size of [15, 14, 13, 12]) if (blurb.height > DETAIL.bottom - top - (random ? 56 : 0)) blurb.setFontSize(lettering(size).fontSize).setLineSpacing(2);
+    layer.add(blurb);
     if (random) {
       layer.add(
         makeButton(this, tx, DETAIL.bottom - 48, tw, 44, 'Make another', () => {

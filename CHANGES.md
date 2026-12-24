@@ -2,6 +2,14 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.4.0
+
+- The weather changes during a battle: clear, cloudy, fog, rain, thunderstorms, torrential rain and snowfall. How likely each is comes from the climate of the place, the month and the hour
+- Rain wets the powder. Fog and snowfall make it hard to hit anything further off. Torrential rain also turns fields to mud, and nobody sees or shoots as far
+- Historical mode has the weather of the real battle, as far as it is known
+- The top of the battle screen shows the weather, with the temperature and a weather vane for the wind
+- The description of each battle tells the time of day and the weather to expect, and that of a random battle everything that was rolled for it
+
 ## 0.3.8
 
 - Historical mode: fires burn where and when they really did, at seven battles, and hurt nobody. Nothing else catches fire

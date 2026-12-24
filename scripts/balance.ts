@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { performAction } from '../src/engine/actions';
 import { nextAIAction } from '../src/engine/ai';
 import { createGame, endTurn, fireEvents, STANDARD_RULES } from '../src/engine/rules';
+import { withClimate } from '../src/scenario/climate';
 import { BATTLES } from '../src/scenario/index';
 import { ruledVersion } from '../src/scenario/ruleBalance';
 
@@ -24,7 +25,7 @@ interface Job { battle: string; from: number; games: number }
 interface Done { battle: string; games: number; union: number }
 
 function play({ battle, from, games }: Job): Done {
-  const b = ruledVersion({ ...BATTLES.find((x) => x.id === battle)!, advanced: [...STANDARD_RULES] });
+  const b = withClimate(ruledVersion({ ...BATTLES.find((x) => x.id === battle)!, advanced: [...STANDARD_RULES] }));
   let union = 0;
   for (let g = 0; g < games; g++) {
     const s = createGame(b, from + g);

@@ -6,6 +6,7 @@ import { TERRAIN } from '../src/engine/data';
 import { historicalEnding, nextHistoricalAction } from '../src/engine/history';
 import { attack, createGame, endTurn, reachableTiles } from '../src/engine/rules';
 import type { GameState, Scenario, UnitType } from '../src/engine/types';
+import { WEATHER } from '../src/engine/weather';
 import { BURN_ROUNDS, burnDown, canBurn, FIRE_CHANCE, chanceOfFire, RAIN_OUT, shutByFire } from '../src/engine/wildfire';
 import { BATTLES, findBattle } from '../src/scenario/index';
 import { ABLAZE_CHANCE, DRY_ABLAZE_CHANCE, randomBattle } from '../src/scenario/random';
@@ -189,10 +190,10 @@ describe('a random battle', () => {
 
   it('starts with a fire now and then, more often in dry woods, and never in rain or snow', () => {
     expect(Math.abs(share(battles.filter((b) => b.dryWoods)) - DRY_ABLAZE_CHANCE)).toBeLessThan(0.07);
-    const usual = share(battles.filter((b) => !b.dryWoods && !b.storm && !b.snow));
+    const usual = share(battles.filter((b) => !b.dryWoods && !b.snow));
     expect(usual).toBeGreaterThan(0.01);
     expect(usual).toBeLessThan(ABLAZE_CHANCE + 0.03);
-    expect(share(battles.filter((b) => b.storm || b.snow))).toBe(0);
+    expect(share(battles.filter((b) => b.snow || WEATHER[b.startWeather!].damp))).toBe(0);
   });
 
   it('has it on ground that burns, clear of units and objectives, and says so', () => {

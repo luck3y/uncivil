@@ -2,6 +2,7 @@ import { BAYONET, isOut, resupply, spendVolley, withOrdnance } from './ammo';
 import { ATTACK_BONUS, careerFactor, DEFEND_BONUS, hasBonus, moveOf, standsFirm } from './bonus';
 import { veteranFactor } from './veterans';
 import { noLosses, recordLoss } from './casualties';
+import { hazeNow, isBlinding, isHarsh, mire, openSky, turnWeather, wetPowder } from './weather';
 import { ablazeAt, BURN_ROUNDS, burnDown, catchFire, scorch, shutByFire, type Scorched } from './wildfire';
 import { blazeTurn, blazing, hotShot, powderLeft, usesPowder } from './blaze';
 import { crabAlive, crabOn } from './crab';
@@ -72,7 +73,7 @@ export function createGame(plain: Scenario, seed = Date.now(), extra: UnitSpec[]
   const units = [...scenario.units, ...extra].map(makeUnit);
   const fielded: Record<Side, number> = { union: 0, confederate: 0 };
   for (const u of units) if (inLine(u, scenario)) fielded[u.side] += u.hp;
-  return {
+  const state: GameState = {
     scenario,
     terrain,
     units,
@@ -90,6 +91,9 @@ export function createGame(plain: Scenario, seed = Date.now(), extra: UnitSpec[]
     nextUnitSerial: 1,
     log: [],
   };
+  const sky = openSky(state);
+  if (sky) state.sky = sky;
+  return state;
 }
 
 // ---------------------------------------------------------------------------
@@ -331,9 +335,9 @@ export function enemyZone(state: GameState, side: Side): Set<string> {
   return zone;
 }
 
-/** What a step onto the tile `to` next to `from` costs: by the ground, and for a ship by the current. Nobody goes into a fire. */
+/** What a step onto the tile `to` next to `from` costs: by the ground, in torrential rain more, and for a ship by the current. Nobody goes into a fire. */
 export const stepCost = (state: GameState, type: Unit['type'], from: Point, to: Point): number =>
-  shutByFire(state, to) ? Infinity : TERRAIN[terrainAt(state, to.x, to.y)].cost[type] + against(state, type, from, to);
+  shutByFire(state, to) ? Infinity : TERRAIN[terrainAt(state, to.x, to.y)].cost[type] + mire(state, type, terrainAt(state, to.x, to.y)) + against(state, type, from, to);
 
 /** What the current adds to a ship's step from one tile to the next. */
 export function against(state: GameState, type: Unit['type'], from: Point, to: Point): number {
@@ -383,6 +387,7 @@ export const SPOTTED_BONUS = 1.15;
 
 /** A signal station of `side` on a hill or fort within SIGNAL_REACH of `at`, which can see it. */
 export function spotter(state: GameState, side: Side, at: Point): Unit | undefined {
+  if (isBlinding(state)) return undefined;
   return state.units.find((s) => s.side === side && s.type === 'signal' && isHigh(terrainAt(state, s.x, s.y)) && manhattan(s, at) <= SIGNAL_REACH);
 }
 
@@ -393,18 +398,17 @@ const outOfItsLine = (state: GameState, u: Unit, target: Unit): boolean => isMor
 /** Whether this turn is one of the battle's nights. */
 export const isNight = (state: GameState, turn = state.turn): boolean => !!state.scenario.nights?.includes(turn);
 
-/** Whether it is too dark to aim well. */
+/** Whether it is too dark or foggy to aim well. */
 export const isDark = (state: GameState): boolean => darkness(state) > 0;
 
-/** How much less fire from more than one tile away does in the dark or the fog, 0-1. */
+/** How much less fire from more than one tile away does in the dark, the fog or the snow, 0-1: by the worst of them. */
 export function darkness(state: GameState): number {
   const { dark } = state.scenario;
-  if (dark && state.turn <= dark.until) return dark.cut;
-  return isNight(state) ? NIGHT_CUT : 0;
+  return Math.max(dark && state.turn <= dark.until ? dark.cut : isNight(state) ? NIGHT_CUT : 0, hazeNow(state));
 }
 
 /** Whether it is raining too hard to keep powder dry. */
-export const isStorm = (state: GameState): boolean => !!state.scenario.storm && state.turn >= state.scenario.storm.from;
+export const isStorm = (state: GameState): boolean => wetPowder(state) > 0;
 
 /** What is said of guns that fire over a hill (Scenario.blindFire), if this unit is one of them. */
 export const blindFire = (state: GameState, u: { id: string }) => (state.scenario.blindFire?.units.includes(u.id) ? state.scenario.blindFire : undefined);
@@ -440,13 +444,16 @@ export const canFireAt = (state: GameState, unit: Unit, from: Point, to: Point):
 export function attackRange(state: GameState, unit: Unit, from: Point, blind = true): { min: number; max: number } {
   const s = UNIT_STATS[unit.type];
   if (state.scenario.unarmed?.includes(unit.id)) return { min: 1, max: 1 };
-  if (isMortar(state, unit)) return MORTAR_RANGE;
+  // in torrential rain nobody sees as far
+  const less = isHarsh(state) ? 1 : 0;
+  if (isMortar(state, unit)) return { ...MORTAR_RANGE, max: MORTAR_RANGE.max - less };
   let max = s.maxRange;
   if (gainsHeight(unit.type) && isHigh(terrainAt(state, from.x, from.y))) max += 1;
   if (hasBonus(state, unit, 'guns')) max += 1;
   // out of ammunition: the bayonet, for those who have one
   if (isOut(state, { ...unit, x: from.x, y: from.y })) return { min: 1, max: s.guns ? 0 : 1 };
-  return { min: s.minRange, max: blind ? Math.max(max, blindFire(state, unit)?.range ?? 0) : max };
+  if (blind) max = Math.max(max, blindFire(state, unit)?.range ?? 0);
+  return { min: s.minRange, max: max > s.minRange ? max - less : max };
 }
 
 /** Can this unit attack at all from `from`, given whether it has moved? */
@@ -493,7 +500,7 @@ export function computeDamage(
     (1 - armorOf(state, defender)) *
     ramFactor(state, attacker, defender) *
     (manhattan(attacker, defender) > 1 ? 1 - darkness(state) : 1) *
-    (isStorm(state) && (manhattan(attacker, defender) > 1 || attacker.side !== state.active) ? 1 - state.scenario.storm!.cut : 1) *
+    (manhattan(attacker, defender) > 1 || attacker.side !== state.active ? 1 - wetPowder(state) : 1) *
     (blindFire(state, attacker) && manhattan(attacker, defender) > attackRange(state, attacker, attacker, false).max ? 1 - blindFire(state, attacker)!.cut : 1) *
     (trapped(terrainAt(state, attacker.x, attacker.y)) ? 1 : 1 + trapped(ground)) *
     difficultyFactor(state, attacker.side, defender.side) *
@@ -813,6 +820,8 @@ export interface TurnStartInfo {
   scorched?: Scorched[];
   /** Tiles that a fire has spread to. */
   spread?: Point[];
+  /** What is said of the weather, if it has changed. */
+  weather?: string;
 }
 
 /** End the active side's turn and start the next one. */
@@ -828,6 +837,7 @@ export function endTurn(state: GameState): TurnStartInfo {
   counterattack(state);
   if (state.result) return { arrived: [], events: [], scorched };
   const next = otherSide(state.active);
+  let weather: string | undefined;
   if (next === sc.firstSide) {
     // the turns the giant crab held the battle up do not count
     if (crabAlive(state)) state.crabTurns = (state.crabTurns ?? 0) + 1;
@@ -842,6 +852,7 @@ export function endTurn(state: GameState): TurnStartInfo {
       return { arrived: [], events: [] };
     }
     state.turn += 1;
+    weather = turnWeather(state);
   }
   state.active = next;
   for (const u of state.units) {
@@ -873,7 +884,7 @@ export function endTurn(state: GameState): TurnStartInfo {
   const spread = burnDown(state);
   checkVictory(state);
   const events = state.result ? [] : fireEvents(state, 'turnStart');
-  return { arrived, events, scorched, spread };
+  return { arrived, events, scorched, spread, ...(weather ? { weather } : {}) };
 }
 
 // ---------------------------------------------------------------------------

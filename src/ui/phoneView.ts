@@ -7,7 +7,9 @@
 import * as Phaser from 'phaser';
 import { GAME_H, GAME_W, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, TILE } from './theme';
 import { SunDial } from './sundial';
+import { WeatherTile } from './weatherTile';
 import type { Moment } from '../engine/clock';
+import type { GameState } from '../engine/types';
 import { onPhoneLayout, usePhoneLayout } from './settings';
 import { touching } from './touch';
 import { makeButton, type Button, type Picture } from './widgets';
@@ -55,7 +57,7 @@ export interface PhoneHost {
   /** The part of the panel to keep in view: a lesson's instructions, a warning, a historical note. */
   note(): Box | null;
   /** The words in the bar. */
-  headline(): { title: string; color: string; goal: string; time: Moment | null };
+  headline(): { title: string; color: string; goal: string; time: Moment | null; state: GameState };
   canEndTurn(): boolean;
   canGoBack(): boolean;
   /** Whether the last order can be taken back. Undo asks first. */
@@ -121,6 +123,7 @@ export class PhoneView {
   private cards!: { details: Card; note: Card; goals: Card; log: Card };
   private bar!: Phaser.GameObjects.Container;
   private dial!: SunDial;
+  private weather!: WeatherTile;
   private frames!: Phaser.GameObjects.Graphics;
   private title!: Phaser.GameObjects.Text;
   private aim!: Phaser.GameObjects.Text;
@@ -266,7 +269,8 @@ export class PhoneView {
     });
     this.glow = scene.add.graphics().lineStyle(6, 0xffd84a, 1).strokeRect(W - end - 12, 4, end + 4, h + 4);
     this.dial = new SunDial(scene, 170 + (SunDial.WIDTH * DIAL_ZOOM) / 2, 5).setScale(DIAL_ZOOM);
-    bar.add([back, this.dial, this.title, this.aim, makeButton(scene, 10, 6, 146, h, 'Menu', () => this.openMenu(), { fontSize: 24 }), this.endBtn, this.backBtn, this.undoBtn, ...this.stepBtns, this.glow]);
+    this.weather = new WeatherTile(scene, 170 + SunDial.WIDTH * DIAL_ZOOM + 8, 6, true).setScale(DIAL_ZOOM);
+    bar.add([back, this.dial, this.weather, this.title, this.aim, makeButton(scene, 10, 6, 146, h, 'Menu', () => this.openMenu(), { fontSize: 24 }), this.endBtn, this.backBtn, this.undoBtn, ...this.stepBtns, this.glow]);
     // the panel takes taps too: one on the unit details puts them away
     if (!this.pad?.active) {
       this.pad = scene.add.zone(PANEL_X, 0, PANEL_W, GAME_H).setOrigin(0).setDepth(-5).setInteractive();
@@ -394,9 +398,11 @@ export class PhoneView {
     }
 
     // the bar
-    const { title, color, goal, time } = host.headline();
+    const { title, color, goal, time, state } = host.headline();
     this.dial.show(time);
-    const dialW = time ? SunDial.WIDTH * DIAL_ZOOM + 10 : 0;
+    this.weather.show(state);
+    this.weather.setX(170 + (time ? SunDial.WIDTH * DIAL_ZOOM + 8 : 0));
+    const dialW = (time ? SunDial.WIDTH * DIAL_ZOOM + 10 : 0) + (state.sky ? this.weather.width * DIAL_ZOOM + 10 : 0);
     for (const t of [this.title, this.aim]) t.setX(176 + dialW);
     if (this.title.text !== title) this.title.setText(title);
     this.title.setColor(color);

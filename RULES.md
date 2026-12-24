@@ -116,10 +116,33 @@ A **chain of hulks** is a row of old ships, stripped and anchored across a river
 
 ### Fire
 
-1. An attack on a unit in a farmhouse, a village or among spiked logs can set that ground on fire. The chance is 35% for artillery, horse artillery and mortars, 10% for ships, 5% for infantry, sharpshooters, engineers and dismounted cavalry, and 3% for cavalry on horseback. A unit that is out of ammunition starts none. Woods burn too, but only where they are dry, which the map shows in brown: see [single battles](#conditions-of-single-battles). An objective never burns, return fire starts no fires, and nothing catches fire in the rain.
+1. An attack on a unit in a farmhouse, a village or among spiked logs can set that ground on fire. The chance is 35% for artillery, horse artillery and mortars, 10% for ships, 5% for infantry, sharpshooters, engineers and dismounted cavalry, and 3% for cavalry on horseback. A unit that is out of ammunition starts none. Woods burn too, but only where they are dry, which the map shows in brown: see [single battles](#conditions-of-single-battles). An objective never burns, return fire starts no fires, and nothing catches fire in rain or snowfall.
 2. The fire goes on for 3 rounds. Each round it has a 25% chance to spread to each tile next to it that can burn, or 40% in a battle where the woods are dry, and burns there for 3 rounds of its own. Nobody can move onto it or through it. When it rains, each fire has a 50% chance each round to go out, and then the cover stays.
 3. A unit that ends its side's turn in the fire loses 1 health. Until the fire is out the ground still gives its cover, and blocks a line of fire.
 4. Then the cover is gone for good: woods become burnt woods, houses become ruins, and spiked logs are gone.
+
+### Weather
+
+The weather can change at the start of each round. It counts for both sides alike.
+
+| Weather | Wet powder | Hard to see | Can turn into |
+| --- | --- | --- | --- |
+| Clear |  |  | cloudy, fog |
+| Cloudy |  |  | clear, fog, rain, thunderstorm, snowfall |
+| Fog |  | -40% | clear, cloudy |
+| Rain | -20% |  | cloudy, thunderstorm, torrential rain, snowfall |
+| Thunderstorm | -20% |  | cloudy, rain |
+| Torrential rain | -40% |  | rain |
+| Snowfall |  | -20% | cloudy, rain |
+
+1. *Wet powder* takes that much off fire from more than 1 tile away, and off all return fire. *Hard to see* takes it off fire from more than 1 tile away only. In the dark, the worse of the darkness and the weather counts, not both.
+2. In torrential rain a step onto open fields, burnt woods or ruins costs 1 more, and everybody's range is 1 tile shorter, but never below 1. Roads, bridges and ships are not slowed. Scouts see 1 tile less far.
+3. In fog and torrential rain a [Signal Corps](#signal-corps) station sees nothing, and does not help the guns.
+4. In the rain, a thunderstorm or torrential rain, fires can go out ([fire](#fire)).
+5. How likely each kind is depends on the place, the month and the hour: see [the weather of the battles](#weather-of-the-battles). Fog comes mostly around dawn and thunderstorms mostly on summer afternoons, and it never snows where and when it really does not.
+6. Each round there is a 20% chance for each change that the table allows, if the new weather is at least as likely as the old. A rarer one comes less often in proportion: with clouds at 40% and rain at 4%, clouds turn to rain 2% of the time. A round that stands for less than three quarters of an hour changes the weather less, and a longer one more: a night between two rounds counts for several.
+7. Fields, woods and guns are the same in wind and calm: the wind and the temperature are only for show.
+8. In historical mode the weather is what it really was, as far as it is known, and torrential rain does not slow the armies, which go at the pace they really did.
 
 ### Damage
 
@@ -142,7 +165,8 @@ What else applies, multiplied together:
 - Guns hit a target 15% harder if it is within 4 tiles of a friendly [Signal Corps](#signal-corps) unit on a hill or in a fort, which watches the fall of their shot.
 - The commanders of both units (see 8), the veteran stars of both (see 12), and the difficulty (see 13).
 - Flanking, and lack of ammunition, under those optional rules (see 11).
-- Darkness, night, fog, rain and a ship's extra armor, in [some battles](#conditions-of-single-battles).
+- The [weather](#weather).
+- Darkness, night, the storms that belong to a battle, and a ship's extra armor, in [some battles](#conditions-of-single-battles).
 
 *Example:* infantry at 10 attacks infantry at 10 in the woods (2 stars). Base 40, luck 5: 45 × 0.6 × 1 × 0.8 = 21.6, so 21. The target is left with 79, which shows as 8.
 
@@ -384,7 +408,11 @@ First: who moves first, U for the Union and C for the Confederates.
 
 ### Conditions of single battles
 
-One random battle in four has dry woods, and about one in seven is fought in the rain, with return fire, and fire from more than 1 tile away, doing 20% less. Never when there is snow on the ground. In one random battle in twenty something is on fire already when it starts, and in one in four where the woods are dry, but never in the rain or snow.
+One random battle in four has dry woods, but never when there is snow on the ground. In one random battle in twenty something is on fire already when it starts, and in one in four where the woods are dry, but never in the rain or snow.
+
+A random battle is fought somewhere near one of the 20 cities that the weather of the battles is taken from, each as likely as the others, or with snow on the ground near one where it snows in that month. Its [weather](#weather) starts and changes by the climate of that place and month.
+
+The storms at Chantilly and New Market break on their turn whatever the dice say, and it does not rain there before. They last to the end. So do the fog at Appomattox Court House and Fort Sanders until it lifts. In dry woods it rains less than a third as often as elsewhere.
 
 A random battle starts before dawn, at dawn, in the morning, at noon, in the afternoon, late in the afternoon or in the evening, each as often as the others. One that starts in the morning lasts until night; in the others each turn takes three quarters of an hour, and on the turns that fall in the dark, fire from more than 1 tile away does 40% less.
 
@@ -439,6 +467,73 @@ A random battle starts before dawn, at dawn, in the morning, at noon, in the aft
 | Five Forks | Night on turn 5: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
 | Sailor's Creek | Night on turn 12: fire from more than 1 tile away does 40% less. Neither side can break while reinforcements are still to come |
 | Appomattox Court House | Fog until turn 2: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+
+### Weather of the battles
+
+How likely each kind of weather is on an average turn, from the days of rain and snow and the hours of sunshine there in that month, 1991 to 2020. How much of a wet day it rains, and how often there is thunder and fog, are estimates. The storms of Chantilly and New Market, and the fog of two others, are not counted.
+
+| Battle | Near | Clear | Cloudy | Fog | Rain | Thunderstorm | Torrential rain | Snowfall |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Fort Sumter | Charleston | 63% | 26% | 4% | 5% | 2% | 1% | 0% |
+| First Bull Run | Washington | 56% | 34% | <1% | 3% | 6% | 1% | 0% |
+| Wilson's Creek | Springfield | 61% | 26% | 5% | 5% | 2% | 1% | 0% |
+| Fort Henry | Nashville | 51% | 38% | <1% | 7% | <1% | 1% | 2% |
+| Fort Donelson | Nashville | 48% | 36% | 6% | 0% | 0% | 0% | 10% |
+| Pea Ridge | Fort Smith | 51% | 37% | 2% | 7% | 1% | 1% | <1% |
+| Hampton Roads | Richmond | 55% | 32% | 3% | 8% | 1% | 1% | 1% |
+| Glorieta Pass | Santa Fe | 78% | 18% | <1% | 2% | <1% | <1% | 1% |
+| Island No. 10 | Memphis | 57% | 31% | 4% | 7% | 2% | 1% | 0% |
+| Shiloh | Memphis | 62% | 33% | 2% | 2% | 1% | <1% | 0% |
+| New Orleans | New Orleans | 54% | 29% | 11% | 5% | 1% | 1% | 0% |
+| Plum Point Bend | Memphis | 59% | 26% | 5% | 7% | 2% | 1% | 0% |
+| First Winchester | Washington | 51% | 35% | 4% | 8% | 2% | 1% | 0% |
+| Seven Pines | Richmond | 58% | 31% | 1% | 5% | 4% | 1% | 0% |
+| Memphis | Memphis | 64% | 22% | 6% | 5% | 2% | 1% | 0% |
+| Gaines's Mill | Richmond | 62% | 28% | <1% | 2% | 7% | 1% | 0% |
+| Malvern Hill | Richmond | 59% | 29% | 1% | 1% | 8% | 1% | 0% |
+| Second Bull Run | Washington | 56% | 34% | 1% | 2% | 5% | 1% | 0% |
+| Chantilly | Washington | 55% | 36% | 1% | 4% | 3% | 1% | 0% |
+| Antietam | Washington | 53% | 35% | 4% | 5% | 2% | 1% | 0% |
+| Iuka | Memphis | 61% | 29% | 4% | 4% | 2% | 1% | 0% |
+| Corinth | Memphis | 64% | 27% | 2% | 6% | 1% | <1% | 0% |
+| Perryville | Lexington | 56% | 35% | 1% | 7% | 1% | 1% | 0% |
+| Prairie Grove | Fort Smith | 47% | 45% | 1% | 6% | <1% | <1% | <1% |
+| Fredericksburg | Washington | 39% | 48% | 4% | 7% | <1% | 1% | 1% |
+| Stones River | Nashville | 41% | 41% | 7% | 9% | <1% | 1% | <1% |
+| Galveston | Galveston | 34% | 43% | 15% | 8% | <1% | 1% | 0% |
+| Chancellorsville | Richmond | 62% | 34% | 1% | 2% | 1% | <1% | 0% |
+| Champion Hill | Jackson | 59% | 32% | 1% | 4% | 3% | 1% | 0% |
+| Vicksburg | Jackson | 60% | 32% | <1% | 4% | 3% | 1% | 0% |
+| Port Hudson | New Orleans | 60% | 31% | 2% | 4% | 3% | 1% | 0% |
+| Brandy Station | Washington | 57% | 32% | 2% | 4% | 4% | 1% | 0% |
+| Gettysburg | Harrisburg | 60% | 28% | 1% | 3% | 7% | 1% | 0% |
+| Fort Wagner | Charleston | 57% | 29% | 2% | 6% | 5% | 1% | 0% |
+| Chickamauga | Chattanooga | 56% | 36% | 1% | 4% | 2% | 1% | 0% |
+| Chattanooga | Chattanooga | 45% | 43% | 3% | 7% | 1% | 1% | 0% |
+| Fort Sanders | Knoxville | 35% | 37% | 19% | 0% | 0% | 0% | 9% |
+| Olustee | Jacksonville | 57% | 35% | <1% | 6% | <1% | <1% | 0% |
+| The Wilderness | Richmond | 61% | 33% | 3% | 2% | 1% | <1% | 0% |
+| Spotsylvania | Richmond | 57% | 31% | 2% | 6% | 3% | 1% | 0% |
+| New Market | Washington | 53% | 37% | <1% | 5% | 5% | 1% | 0% |
+| Resaca | Chattanooga | 57% | 32% | <1% | 3% | 5% | 1% | 0% |
+| Cold Harbor | Richmond | 60% | 27% | 3% | 4% | 4% | 1% | 0% |
+| Petersburg | Richmond | 61% | 28% | 1% | 3% | 6% | 1% | 0% |
+| Kennesaw Mountain | Atlanta | 59% | 30% | <1% | 5% | 4% | 1% | 0% |
+| Monocacy | Washington | 56% | 34% | <1% | 3% | 6% | 1% | 0% |
+| Atlanta | Atlanta | 56% | 33% | 1% | 2% | 8% | 1% | 0% |
+| The Crater | Richmond | 58% | 29% | 2% | 6% | 4% | 1% | 0% |
+| Mobile Bay | Mobile | 51% | 31% | 5% | 8% | 4% | 1% | 0% |
+| Jonesborough | Atlanta | 57% | 36% | <1% | 3% | 3% | 1% | 0% |
+| Third Winchester | Washington | 55% | 37% | <1% | 5% | 3% | 1% | 0% |
+| Cedar Creek | Washington | 50% | 35% | 7% | 6% | 1% | 1% | 0% |
+| Westport | Kansas City | 56% | 34% | 4% | 5% | 1% | <1% | <1% |
+| Franklin | Nashville | 50% | 39% | 2% | 7% | 1% | 1% | <1% |
+| Nashville | Nashville | 41% | 41% | 7% | 9% | <1% | 1% | <1% |
+| Second Fort Fisher | Wilmington | 52% | 37% | 2% | 8% | <1% | 1% | <1% |
+| Bentonville | Wilmington | 58% | 33% | 1% | 7% | 1% | 1% | 0% |
+| Five Forks | Richmond | 55% | 33% | 2% | 7% | 1% | 1% | 1% |
+| Sailor's Creek | Richmond | 59% | 31% | <1% | 6% | 3% | 1% | 0% |
+| Appomattox Court House | Richmond | 58% | 30% | 3% | 8% | 1% | 1% | 0% |
 
 ## 15. The giant enemy crab
 

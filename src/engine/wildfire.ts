@@ -1,7 +1,7 @@
 // Ground that burns: an attack can set the woods, the houses or the spiked logs that its target stands in on fire
 // (TerrainInfo.burns), artillery far more often than muskets. The fire goes on for BURN_ROUNDS rounds, nobody can go in, and it hurts those who stay.
 // Then the cover is gone for good. Woods burn only where they are dry (Scenario.dryWoods), and nothing
-// catches fire in the rain (Scenario.storm), which also puts fires out. In historical mode there is no chance in it: what
+// catches fire in rain or snowfall (weather.ts), and rain also puts fires out. In historical mode there is no chance in it: what
 // really burned burns, on the turn it did (ScenarioHistory.fires), and it hurts and stops nobody.
 
 import { recordLoss } from './casualties';
@@ -9,6 +9,7 @@ import { isOut } from './ammo';
 import { TERRAIN } from './data';
 import { ARTILLERY, isStorm, neighbors, rand, terrainAt } from './rules';
 import type { AblazeTile, GameState, Point, Unit, UnitType } from './types';
+import { isDamp } from './weather';
 import { setTerrain, underLogs } from './works';
 
 /** The chance that an attack by each kind of unit starts a fire: shells, ships' guns, muskets, and the carbines of men on horses. */
@@ -40,7 +41,7 @@ export const shutByFire = (state: GameState, at: Point): boolean => !!ablazeAt(s
 export function canBurn(state: GameState, at: Point): boolean {
   const t = terrainAt(state, at.x, at.y);
   if (!TERRAIN[t].burns || state.scenario.tutorial || state.scenario.fireRules === 0 || ablazeAt(state, at)) return false;
-  if (isStorm(state) && (state.scenario.fireRules ?? 3) >= 3) return false;
+  if (isDamp(state) && (state.scenario.fireRules ?? 3) >= 3) return false;
   return (t !== 'woods' || !!state.scenario.dryWoods) && !state.objectives.some((o) => same(o, at));
 }
 

@@ -17,7 +17,6 @@ import {
   attackRange,
   canFireAt,
   darkness,
-  isDark,
   isNight,
   isStorm,
   isBoat,
@@ -121,6 +120,10 @@ import { labelKinds } from '../ui/labelKinds';
 import { drawChain } from '../ui/chain';
 import { drawPlans } from '../ui/plans';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, type Marker, type Place } from '../ui/whereabouts';
+import { hazeNow, isHarsh, mire, weatherNow, weatherWords, wetPowder } from '../engine/weather';
+import { withClimate } from '../scenario/climate';
+import { beforeWeather } from '../scenario/random';
+import { WeatherTile } from '../ui/weatherTile';
 import { whereabouts } from '../ui/bubble';
 import { crabPerson, personCard } from '../ui/personCard';
 import { brevetSong } from '../ui/brevetSong';
@@ -330,8 +333,14 @@ export class BattleScene extends Phaser.Scene {
   private night?: Phaser.GameObjects.Rectangle;
   /** How dark it is, or is getting; null before the first look. */
   private nightDepth: number | null = null;
-  /** Rain over the map (Scenario.storm), seen only once it has started. */
+  /** The weather over the map, each seen only while it lasts. */
   private rain?: Phaser.GameObjects.TileSprite;
+  private torrent?: Phaser.GameObjects.TileSprite;
+  private snowfall?: Phaser.GameObjects.TileSprite;
+  private fogBank?: Phaser.GameObjects.Rectangle;
+  private weatherTile: WeatherTile | null = null;
+  /** What is said of the weather at the start of this turn, if it changed. */
+  private skyNews = '';
   private hintText: Phaser.GameObjects.Text | null = null;
   private lessonG: Phaser.GameObjects.Graphics | null = null;
   /** The list of lessons in the side panel, in the objectives' place, and its scrollbar. */
@@ -467,6 +476,11 @@ export class BattleScene extends Phaser.Scene {
     this.hintText = null;
     this.night = undefined;
     this.rain = undefined;
+    this.torrent = undefined;
+    this.snowfall = undefined;
+    this.fogBank = undefined;
+    this.weatherTile = null;
+    this.skyNews = '';
     this.lessonG = null;
     this.lessonRows = [];
     this.lessonBar = null;
@@ -522,6 +536,8 @@ export class BattleScene extends Phaser.Scene {
       // a replay stops where the history does; the extra turns are for players
       scenario = { ...scenario, turnLimit: Math.min(scenario.turnLimit, scenario.history.times.length) };
     }
+    // a battle saved before the weather changed goes on without
+    scenario = this.restore && !this.restore.state.sky ? beforeWeather(scenario) : withClimate(scenario);
     const campaign = this.campaign ? getCampaign() : null;
     // the campaign rules only count in a campaign
     const replay = this.playMode === 'watch' && getHistorical() && !!scenario.history;
@@ -583,9 +599,9 @@ export class BattleScene extends Phaser.Scene {
     // the board does not scroll, so a larger map would have its last rows and columns off the screen
     if (import.meta.env.DEV && (MAP_X + scenario.width * TILE > PANEL_X || MAP_Y + scenario.height * TILE > GAME_H)) throw new Error(`${scenario.title}: the map is ${scenario.width} by ${scenario.height} tiles and does not fit on the board (22 by 15)`);
     this.mapLayer = drawTerrain(this, this.state);
-    if (scenario.storm) this.makeRain();
+    if (scenario.storm || scenario.climate) this.makeWeather();
     this.nightDepth = null;
-    if (scenario.dark || scenario.storm || scenario.nights) this.night = this.add.rectangle(MAP_X, MAP_Y, scenario.width * TILE, scenario.height * TILE, scenario.dark?.fog ? 0xb8c0c8 : 0x0a1030).setOrigin(0);
+    if (scenario.dark || scenario.storm || scenario.nights || scenario.climate) this.night = this.add.rectangle(MAP_X, MAP_Y, scenario.width * TILE, scenario.height * TILE, scenario.dark?.fog ? 0xb8c0c8 : 0x0a1030).setOrigin(0);
     this.drawWayOff();
     this.drawLabels();
     this.showFlags = makeFlags(this);
@@ -912,7 +928,7 @@ export class BattleScene extends Phaser.Scene {
     this.hasten(!human);
     // a replay runs through the turns too fast for a drum or a bugle at each
     if (!this.player) sfx.play((s, t) => s.turn(t, human));
-    if (isStorm(this.state) && this.state.active === this.state.scenario.firstSide && !this.testing) this.lightning();
+    if (weatherNow(this.state) === 'storm' && this.state.active === this.state.scenario.firstSide && !this.testing) this.lightning();
     if (human || !(this.testing || this.instant())) await this.banner();
     if (arrived.length && !this.player) sfx.play((s, t) => s.reinforcements(t));
     for (const u of arrived) {
@@ -1207,6 +1223,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.crabTriumphs()) return this.crabVictory();
     const info = this.doStep('e', () => endTurn(this.state));
     if (info.scorched?.length) await this.showBurns(info.scorched);
+    this.skyNews = info.weather ?? '';
     this.repaintMap(); // what has burnt down
     this.rebuildUnits();
     for (const p of info.spread ?? []) this.popText(centerX(p.x), centerY(p.y) - 10, 'Fire!', '#ff8c42');
@@ -1419,7 +1436,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** Slanting rain, over the units but not in the way of the mouse. */
-  private makeRain() {
+  private makeWeather() {
     const { width, height } = this.state.scenario;
     if (!this.textures.exists('rain')) {
       const g = this.make.graphics({}, false);
@@ -1431,8 +1448,22 @@ export class BattleScene extends Phaser.Scene {
       g.generateTexture('rain', 128, 128);
       g.destroy();
     }
-    this.rain = this.add.tileSprite(MAP_X, MAP_Y, width * TILE, height * TILE, 'rain').setOrigin(0).setDepth(5).setVisible(false);
-    this.tweens.add({ targets: this.rain, tilePositionX: { from: 0, to: 128 }, tilePositionY: { from: 0, to: -256 }, duration: 620, repeat: -1 });
+    if (!this.textures.exists('snowfall')) {
+      const g = this.make.graphics({}, false);
+      g.fillStyle(0xffffff, 0.85);
+      for (const [x, y, n] of [[12, 8, 4], [58, 22, 3], [98, 6, 4], [34, 50, 3], [80, 64, 4], [116, 46, 3], [8, 92, 3], [52, 104, 4], [100, 110, 3]]) g.fillRect(x, y, n, n);
+      g.generateTexture('snowfall', 128, 128);
+      g.destroy();
+    }
+    const over = (key: string, fall: { x: number; y: number }, duration: number) => {
+      const t = this.add.tileSprite(MAP_X, MAP_Y, width * TILE, height * TILE, key).setOrigin(0).setDepth(5).setVisible(false);
+      this.tweens.add({ targets: t, tilePositionX: { from: 0, to: fall.x }, tilePositionY: { from: 0, to: fall.y }, duration, repeat: -1 });
+      return t;
+    };
+    this.rain = over('rain', { x: 128, y: -256 }, 620);
+    this.torrent = over('rain', { x: 256, y: -384 }, 560); // over the other, when it pours
+    this.snowfall = over('snowfall', { x: 128, y: -256 }, 7000);
+    this.fogBank = this.add.rectangle(MAP_X, MAP_Y, width * TILE, height * TILE, 0xb8c0c8).setOrigin(0).setAlpha(0);
   }
 
   /** One soft flash over the map, and the thunder after it. */
@@ -1835,7 +1866,7 @@ export class BattleScene extends Phaser.Scene {
         const s = this.state.active;
         const wagons = this.state.scenario.protect && this.objText.text.split('\n')[1];
         const goal = this.objRows.length && !liveCrabs(this.state).length ? [...(wagons ? [wagons] : []), ...this.objRows.map((r) => r.text.replace(FLAG_GAP, ' ')), ...(this.holdText?.text ? [this.holdText.text] : [])].join('   ') : this.objText.text.split('\n★').slice(this.objText.text.includes('\n★') ? 1 : 0).map((t, i, all) => (all.length > 1 || i ? `★${t}` : t)).join('   ');
-        return { title: `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}${mine() ? ' to move' : ' is moving'}`, color: s === 'union' ? '#a9c8ff' : '#ffb3a6', goal, time: timeOf(this.state) };
+        return { title: `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}${mine() ? ' to move' : ' is moving'}`, color: s === 'union' ? '#a9c8ff' : '#ffb3a6', goal, time: timeOf(this.state), state: this.state };
       },
       canEndTurn: () => this.canEndTurn(),
       canGoBack: () => this.canGoBack,
@@ -2794,12 +2825,12 @@ export class BattleScene extends Phaser.Scene {
   private async banner() {
     const s = this.state.active;
     const who = this.controllers[s] === 'human' ? (this.playMode === 'hotseat' ? `${SIDE_COLORS[s].name} player` : 'Your move') : 'Enemy move';
-    const label = `${this.turnLabel()}${isNight(this.state) ? ', night' : ''}  ·  ${SIDE_COLORS[s].name}${this.film ? '' : `  ·  ${this.player ? 'Replay' : who}`}`;
+    const label = `${this.turnLabel()}${isNight(this.state) ? ', night' : ''}  ·  ${SIDE_COLORS[s].name}${this.film ? '' : `  ·  ${this.player ? 'Replay' : who}`}${this.skyNews ? `\n${this.skyNews}` : ''}`;
     const mapW = this.state.scenario.width * TILE;
     const cy = MAP_Y + (this.state.scenario.height * TILE) / 2;
-    const strip = this.add.rectangle(MAP_X + mapW / 2, cy, mapW, 70, SIDE_COLORS[s].dark, 0.85).setDepth(80).setAlpha(0);
+    const strip = this.add.rectangle(MAP_X + mapW / 2, cy, mapW, this.skyNews ? 100 : 70, SIDE_COLORS[s].dark, 0.85).setDepth(80).setAlpha(0);
     const text = this.add
-      .text(MAP_X + mapW / 2, cy, label, { ...lettering(28, 'bold'), color: '#ffffff' })
+      .text(MAP_X + mapW / 2, cy, label, { ...lettering(28, 'bold'), color: '#ffffff', align: 'center' })
       .setOrigin(0.5)
       .setDepth(81)
       .setAlpha(0);
@@ -2868,7 +2899,9 @@ export class BattleScene extends Phaser.Scene {
     const dialX = Math.max(name.x + name.width + 12, DIAL_X);
     this.sunDial = this.testing ? null : this.add.existing(new SunDial(this, dialX + SunDial.WIDTH / 2, 3));
     this.sunDial?.show(timeOf(this.state));
-    const nameEnd = tally ? tally.x + tally.width : dialX + SunDial.WIDTH;
+    const tileX = dialX + SunDial.WIDTH + 8;
+    this.weatherTile = this.testing || !this.state.sky ? null : this.buildWeather(tileX, 3);
+    const nameEnd = tally ? tally.x + tally.width : this.weatherTile ? tileX + this.weatherTile.width : dialX + SunDial.WIDTH;
     // shrink the hint to stay clear of a long battle name, or leave it out
     const room = right - (nameEnd + 20);
     if (room < hint.width) {
@@ -2881,6 +2914,26 @@ export class BattleScene extends Phaser.Scene {
     if (this.film) return;
     if (this.player) addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => `Dialog ${this.replayTalk ? 'on' : 'off'}`, () => this.toggleTalk());
     else addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => 'Main menu', () => this.askToLeave());
+  }
+
+  /** The weather, in the top bar. Point at it for what it does to the battle. */
+  private buildWeather(x: number, y: number): WeatherTile {
+    const tile = this.add.existing(new WeatherTile(this, x, y));
+    tile.show(this.state);
+    const zone = this.add.zone(x, y, tile.width, tile.height).setOrigin(0).setInteractive();
+    let tip: Phaser.GameObjects.Container | null = null;
+    const hide = () => {
+      tip?.destroy();
+      tip = null;
+    };
+    onPoint(zone, () => {
+      hide();
+      const t = this.add.text(x + 8, 56, weatherWords(this.state).join('\n'), { ...lettering(14), color: INK, lineSpacing: 2 });
+      const bg = this.add.rectangle(x, 48, t.width + 16, t.height + 16, PAPER_FILL).setOrigin(0).setStrokeStyle(1.5, 0x2b2419);
+      tip = this.add.container(0, 0, [bg, t]).setDepth(210);
+    }, hide);
+    zone.once('destroy', hide);
+    return tile;
   }
 
   /** The marches, the player's own side's first, or the crab's music while it is up. */
@@ -3097,9 +3150,19 @@ export class BattleScene extends Phaser.Scene {
     const storm = isStorm(this.state);
     if (dark && turn <= dark.until) this.darken(0.28 + 0.27 * (dark.dusk ? (turn - 1) / dark.until : 1 - (turn - 1) / dark.until));
     else if (isNight(this.state)) this.darken(0.5);
-    else if (storm) this.darken(0.32);
-    else this.darken(isNight(this.state, turn + 1) ? 0.16 : 0); // evening
+    else if (storm) this.darken(weatherNow(this.state) === 'rain' ? 0.24 : 0.32);
+    else this.darken(isNight(this.state, turn + 1) ? 0.16 : weatherNow(this.state) === 'cloudy' ? 0.1 : 0); // evening, or clouds
+    const now = weatherNow(this.state);
     this.rain?.setVisible(storm);
+    this.torrent?.setVisible(now === 'downpour');
+    this.snowfall?.setVisible(now === 'snow');
+    const foggy = now === 'fog' && !(dark?.fog && turn <= dark.until);
+    if (this.fogBank && this.fogBank.getData('on') !== foggy) {
+      this.fogBank.setData('on', foggy);
+      this.tweens.killTweensOf(this.fogBank);
+      this.tweens.add({ targets: this.fogBank, alpha: foggy ? 0.42 : 0, duration: 900 });
+    }
+    this.weatherTile?.show(this.state);
     this.momentText?.setText(momentInWords(this.state));
     this.sunDial?.show(timeOf(this.state));
     this.updateEvalBar?.();
@@ -3281,13 +3344,15 @@ export class BattleScene extends Phaser.Scene {
       if (isRam(this.state, focus)) out.push(`Ram: x${RAM_BONUS} damage to a ship beside her`);
       if (this.state.scenario.rifles?.includes(focus.id)) out.push('Three rifles each: fires back at full strength');
       if (isMortar(this.state, focus) && !this.state.scenario.annihilation) out.push('Mortar: hits the land only, never ships');
-      if (isDark(this.state)) {
-        const { dark } = this.state.scenario;
+      const { dark } = this.state.scenario;
+      if (isNight(this.state) || (dark && this.state.turn <= dark.until)) {
         let until = this.state.turn;
         while (isNight(this.state, until + 1) || (dark && until < dark.until)) until++;
         out.push(`Too ${dark?.fog ? 'foggy' : 'dark'} to aim: -${Math.round(darkness(this.state) * 100)}% past 1 tile, to turn ${until}`);
       }
-      if (isStorm(this.state)) out.push(`Wet powder: -${Math.round(this.state.scenario.storm!.cut * 100)}% damage beyond the next tile, and when firing back`);
+      if (isStorm(this.state)) out.push(`Wet powder: -${Math.round(wetPowder(this.state) * 100)}% damage beyond the next tile, and when firing back`);
+      else if (hazeNow(this.state)) out.push(`Hard to see: -${Math.round(hazeNow(this.state) * 100)}% damage beyond the next tile`);
+      if (isHarsh(this.state)) out.push('Torrential rain: shoots 1 tile less far, and fields cost 1 more');
       const volleys = volleysLeft(this.state, focus);
       if (volleys === 0) out.push(`Out of ammunition: ${UNIT_STATS[focus.type].guns ? 'cannot fight' : 'half damage, and only up close'}`);
       if (volleys !== null && volleys < VOLLEYS[focus.type]! && besideOrdnance(this.state, focus.side, focus)) out.push('More ammunition next turn, from the wagons beside it');
@@ -3331,11 +3396,13 @@ export class BattleScene extends Phaser.Scene {
         skulls = { after: `${name}  -`, count: info.trap };
         out.push(`${skulls.after}${'\u00a0'.repeat(info.trap * 2 + 1)}`);
       } else out.push(`${name}  ${'★'.repeat(info.defense)}${'☆'.repeat(Math.max(0, 3 - info.defense))}`);
+      // torrential rain makes mud of the fields
+      const costs = ([['inf', 'infantry'], ['cav', 'cavalry'], ['art', 'artillery']] as const).map(([word, type]) => `${word} ${cost(info.cost[type] + mire(this.state, type, t))}`).join(' · ');
       const wet = t === 'water' || t === 'mines' || t === 'chain';
       if (wet && focus && !this.state.scenario.upstream) out[out.length - 1] += `  ships ${cost(info.cost.gunboat)}`;
       else if (wet) out.push(`Move cost  ships ${cost(info.cost.gunboat)}${this.state.scenario.upstream ? ', 1 more against the current' : ''} · others –`);
-      else if (focus && !firing) out[out.length - 1] += `  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`; // the unit needs the room
-      else if (!firing) out.push(`Move cost  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`);
+      else if (focus && !firing) out[out.length - 1] += `  ${costs}`; // the unit needs the room
+      else if (!firing) out.push(`Move cost  ${costs}`);
       const fire = ablazeAt(this.state, h);
       if (fire && inHistory(this.state)) out.push('On fire, as it really was. In historical mode fires hurt and stop nobody.');
       else if (fire) out.push(`On fire, for ${fire.turns} more ${fire.turns === 1 ? 'round' : 'rounds'}. Nobody can go in, and a unit that ends its turn here loses ${BURN_HURT / 10} health.`);

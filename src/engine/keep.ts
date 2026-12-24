@@ -24,7 +24,7 @@ export function backTo(state: GameState, then: Moment) {
 }
 
 /** What is saved of a battle. The parts that may be missing are not in older saves. */
-export type SavedState = Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crabs' | 'crabSerial' | 'crabbed' | 'crabTurns' | 'ferried' | 'fires' | 'works' | 'blaze' | 'ablaze' | 'shotsFired' | 'plans'> & { crab?: Crab | null } & {
+export type SavedState = Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crabs' | 'crabSerial' | 'crabbed' | 'crabTurns' | 'ferried' | 'fires' | 'works' | 'blaze' | 'ablaze' | 'shotsFired' | 'plans' | 'sky'> & { crab?: Crab | null } & {
   firedEvents: string[];
   escaped?: string[];
   losses?: GameState['losses'];
@@ -34,7 +34,7 @@ export type SavedState = Pick<GameState, 'units' | 'objectives' | 'turn' | 'acti
 /** The battle, to be saved. */
 export const packState = (s: GameState): SavedState =>
   JSON.parse(
-    JSON.stringify({ units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: s.crabs ?? [], crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, fires: s.fires ?? [], works: s.works ?? [], blaze: s.blaze ?? [], ablaze: s.ablaze ?? [], shotsFired: s.shotsFired, firedEvents: [...s.firedEvents], escaped: s.escaped, ferried: s.ferried, losses: s.losses, dealt: s.dealt, plans: s.plans }),
+    JSON.stringify({ units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: s.crabs ?? [], crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, fires: s.fires ?? [], works: s.works ?? [], blaze: s.blaze ?? [], ablaze: s.ablaze ?? [], shotsFired: s.shotsFired, firedEvents: [...s.firedEvents], escaped: s.escaped, ferried: s.ferried, losses: s.losses, dealt: s.dealt, plans: s.plans, sky: s.sky }),
   ) as SavedState;
 
 /** Put a saved battle in place of the fresh start in `state`. */
@@ -61,6 +61,7 @@ export function unpackState(state: GameState, s: SavedState) {
     escaped: [...(s.escaped ?? [])],
     ferried: s.ferried,
     plans: s.plans,
+    sky: s.sky,
     // saves from before casualties were counted start from none
     losses: s.losses ? structuredClone(s.losses) : noLosses(),
     // older saves kept this on the units still standing

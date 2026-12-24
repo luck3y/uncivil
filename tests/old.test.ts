@@ -65,11 +65,11 @@ describe('a replay from before cover blocked a shot', () => {
 
   it('goes as it did then, with units firing back over cover', () => {
     // a battle by the rules of then: with many guns, and cover in their way
-    const s = start({ ...findBattle('port-hudson-1863')!, fireRules: 0 }, 'standard', 1);
+    const s = start({ ...findBattle('port-hudson-1863')!, fireRules: 0 }, 'standard', 1, false);
     const recorder = new Recorder(s, { battle: 'port-hudson-1863', mode: 'watch', annihilation: false, advanced: s.scenario.advanced!, build: 'test' });
     playOut(s, recorder);
     const now = recorder.finish(s.result, 1);
-    expect(now.fires).toBe(6); // those of today are marked
+    expect(now.fires).toBe(6); // marked as by the rules since then
     const { fires: _, ...then } = now;
     expect(drift(now)).toBeGreaterThan(0); // by today's rules it goes otherwise
     expect(drift(then)).toBe(0);
@@ -95,6 +95,25 @@ describe('a replay from before night fell', () => {
     const random = new Recorder(start(randomBattle(n), 'standard', 1), { battle: randomBattleId(n), mode: 'watch', annihilation: false, advanced: [], build: 'test' }).finish(null, 1);
     expect(new Player(random).begin()!.scenario.nights).toEqual(randomBattle(n).nights);
     expect(new Player({ ...random, fires: 4 }).begin()!.scenario.nights).toBeUndefined();
+  });
+});
+
+describe('a replay from before the weather changed', () => {
+  const record = (id: string) => new Recorder(start(findBattle(id)!, 'standard', 1), { battle: id, mode: 'watch', annihilation: false, advanced: [], build: 'test' }).finish(null, 1);
+
+  it('has none, and one of today has the same as the battle', () => {
+    for (const id of ['atlanta-1864', randomBattleId(3)]) {
+      const r = record(id);
+      expect(r.fires).toBe(7);
+      expect(new Player(r).begin()!.sky).toEqual(start(findBattle(id)!, 'standard', 1).sky);
+      expect(new Player({ ...r, fires: 6 }).begin()!.sky).toBeUndefined();
+    }
+  });
+
+  it('rains all day in the random battles where it did', () => {
+    const wet = Array.from({ length: 300 }, (_, i) => new Player({ ...record(randomBattleId(i + 1)), fires: 6 }).begin()!.scenario).filter((b) => b.storm);
+    expect(wet.length).toBeGreaterThan(20);
+    for (const b of wet) expect([b.storm, b.startFires, b.dryWoods, b.snow || false]).toEqual([{ from: 1, cut: 0.2 }, undefined, undefined, false]);
   });
 });
 
