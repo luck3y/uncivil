@@ -162,11 +162,8 @@ export class SfxSynth {
     } else if (type === 'horse') {
       this.cannon(at, 0); // light guns, fired straight at the target
     } else if (type === 'sharpshooter') {
-      // a few aimed shots, one at a time
-      for (let i = 0; i < 2 + Math.round(power * 2); i++) {
-        const t = at + i * rand(0.22, 0.34);
-        if (!this.clip('shot', t, 0.6)) this.musketry(t, 1, 0, 0.45);
-      }
+      // one aimed shot: several on top of each other were a cough
+      if (!this.clip('shot', at, 0.55 + power * 0.2)) this.musketry(at, 1, 0, 0.45);
     } else if (!this.clip(power > 0.45 ? 'volley' : 'skirmish', at, 0.55 + power * 0.35)) {
       this.musketry(at, 4 + Math.round(power * 14), 0.28, 0.3 + power * 0.25);
     }

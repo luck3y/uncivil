@@ -30,7 +30,8 @@ const SOUNDS: Record<string, Sound> = {
   splash: { text: 'Soldiers stepping into a shallow creek, one short splash of water. No voices.', dur: 1 },
   volley: { text: `A large regiment fires one ragged volley of black powder muskets, dozens of shots within a second, echo rolling off the hills. ${FIELD}`, dur: 2.5, takes: 2 },
   skirmish: { text: `A handful of black powder muskets fire a few scattered shots within a second, short echo. ${FIELD}`, dur: 2, takes: 2 },
-  shot: { text: `One single rifle shot, black powder, sharp crack, distant echo. ${FIELD}`, dur: 1.5, takes: 2 },
+  // the one in the game was picked out of eight, for some have a breath before the bang
+  shot: { text: 'One black powder rifle shot, hard sharp crack with a deep punch, echo rolling off distant hills.', dur: 2.5 },
   charge: { text: `A short cavalry melee: hooves, a few pistol shots and sabers clashing. ${FIELD}`, dur: 2 },
   cannon: { text: `One black powder field cannon fires, close, deep heavy boom with a long rolling echo. A single shot. ${FIELD}`, dur: 2.5, takes: 2 },
   'cannon-far': { text: 'One black powder cannon fired miles away beyond the hills, a soft, dull, low thump and a faint rumble dying away. Very distant and muffled, a single shot, quiet countryside. No music, no voices, no birds.', dur: 4, takes: 3 },
