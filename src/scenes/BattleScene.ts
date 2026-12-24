@@ -3340,15 +3340,15 @@ export class BattleScene extends Phaser.Scene {
     if (told) this.refreshInfo();
   }
 
-  /** The player's own unit clicked last, and when. */
+  /** The unit clicked last, and when. */
   private clicked = { unit: '', at: 0 };
 
-  /** A second quick click on one of the player's units: all of that kind flash on the map. The unit itself stays selected. */
+  /** A second quick click on a unit, on either side: all of that kind on its side flash on the map. One's own stays selected, and an enemy's range stays shown. */
   private twice(t: Point | null): boolean {
     const u = t && unitAt(this.state, t.x, t.y);
     const last = this.clicked;
     this.clicked = { unit: u?.id ?? '', at: performance.now() };
-    if (!u || u.side !== this.state.active || this.lesson || last.unit !== u.id || performance.now() - last.at > 350 || !['idle', 'selected'].includes(this.mode)) return false;
+    if (!u || this.lesson || last.unit !== u.id || performance.now() - last.at > 350 || !['idle', 'selected'].includes(this.mode)) return false;
     this.clicked.unit = ''; // a third click is a new one
     sfx.play((s, at) => s.beep(at));
     this.flashUnits(this.state.units.filter((v) => v.side === u.side && v.type === u.type));

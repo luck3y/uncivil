@@ -7,7 +7,7 @@ The major changes to how the game plays, the latest first. The main menu shows t
 - Dismounted cavalry, a new advanced rule, off until you turn it on: cavalry can get down and take objectives on foot. It is slower then, and hits less hard than infantry. Getting down, or back up, takes its turn
 - Campaign medals: finish a campaign and it gets a medal, with the average of its battles' stars, always rounded down
 - The eval bar is much better at telling who is winning: it now plays the battle on from where it stands, many times over, and shows how often each side wins
-- Find your units: the side panel lists them by kind and shows which have acted, two arrows over End Turn go through them one by one, and a double-click on a unit shows all of its kind
+- Find your units: the side panel lists them by kind and shows which have acted, two arrows over End Turn go through them one by one, and a double-click on a unit, yours or the enemy's, shows all of its kind on that side
 - Undo: a button beside End Turn takes back the last order you gave, if you clicked the wrong one. The dice stay the same, so it won't improve your luck
 - Replays: your last 30 battles are kept under Intel, to be watched again move by move, saved to a file or loaded from one. Save as video makes an MP4 of one, with a choice of what to show
 - Island No. 10, Stones River, Champion Hill, Fort Wagner and Chickamauga: the computer now fights for the objective itself, and drives off whoever stands on it. Armies hold together longer there, and the garrisons at Island No. 10 and Fort Wagner no longer break, so the place has to be taken, with a turn or two more to do it

@@ -30,6 +30,36 @@ test('a unit moves and attacks, and undo takes it all back', async ({ game }) =>
   expect(units(await game.battle((b) => JSON.stringify(b.snapshot!.state)))).toEqual(units(before));
 });
 
+test("a double-click on a unit shows all of its kind on its side, the enemy's too", async ({ game }) => {
+  await game.option('Skip dialog');
+  await game.start(BATTLE, 'Command the Union');
+  await game.press('To battle');
+  await game.hurry();
+  await game.ready();
+  // what flashes on the map, by id
+  await game.battle((b) => {
+    const s = b as unknown as { flashUnits(units: { id: string }[]): void; flashing: string[] };
+    const flash = s.flashUnits.bind(s);
+    s.flashUnits = (units) => {
+      s.flashing = units.map((u) => u.id).sort();
+      flash(units);
+    };
+  });
+  for (const side of ['confederate', 'union']) {
+    const kind = (await game.battle((b) => b.state.units.map((u) => ({ id: u.id, x: u.x, y: u.y, side: u.side, type: (u as unknown as { type: string }).type })))).filter((u) => u.side === side && u.type === 'infantry');
+    expect(kind.length).toBeGreaterThan(1);
+    await game.clickTile(kind[0].x, kind[0].y);
+    // however slow the computer, the second click counts as a quick one
+    await game.battle((b) => {
+      (b as unknown as { clicked: { at: number } }).clicked.at = Infinity;
+    });
+    await game.clickTile(kind[0].x, kind[0].y);
+    expect(await game.battle((b) => (b as unknown as { flashing: string[] }).flashing)).toEqual(kind.map((u) => u.id).sort());
+    await game.page.keyboard.press('Escape');
+    await game.ready();
+  }
+});
+
 test('the computer takes its turn, and a saved battle is taken up again after the page is closed', async ({ game }) => {
   await game.option('Skip dialog');
   await game.start(BATTLE, 'Command the Union');
