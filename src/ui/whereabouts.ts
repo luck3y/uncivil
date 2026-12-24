@@ -125,11 +125,9 @@ export interface Marker {
  * Small portraits with an arrow toward where each commander is. `keepOut` is the
  * dialog box. A portrait stands just above a spot on the map, or at the edge
  * nearest to one beyond it, and is left out if the box covers that.
- * `heads` is where the speaker's is.
  */
-export function drawMarkers(scene: Phaser.Scene, state: GameState, markers: Marker[], keepOut: { y: number; h: number }): { layer: Phaser.GameObjects.Container; heads: Point[] } {
+export function drawMarkers(scene: Phaser.Scene, state: GameState, markers: Marker[], keepOut: { y: number; h: number }): Phaser.GameObjects.Container {
   const layer = scene.add.container(0, 0);
-  const heads: Point[] = [];
   const map = { left: MAP_X, right: MAP_X + state.scenario.width * TILE, top: MAP_Y, bottom: MAP_Y + state.scenario.height * TILE };
   const { left, right } = map;
   const speech = { ...map, top: keepOut.y, bottom: keepOut.y + keepOut.h };
@@ -145,7 +143,6 @@ export function drawMarkers(scene: Phaser.Scene, state: GameState, markers: Mark
     const { y } = place;
     for (const p of drawn) if (Math.abs(p.x - x) < PW + 2 * GAP && Math.abs(p.y - y) < PH + 2 * GAP) x = Phaser.Math.Clamp(p.x + (p.x > (left + right) / 2 ? -1 : 1) * (PW + 2 * GAP), left + PW / 2 + GAP, right - PW / 2 - GAP);
     drawn.push({ x, y });
-    if (speaking) heads.push({ x, y });
 
     const trim = speaking ? 0xffd84a : 0xffffff;
     const g = scene.add.graphics();
@@ -173,7 +170,7 @@ export function drawMarkers(scene: Phaser.Scene, state: GameState, markers: Mark
     name.setX(Phaser.Math.Clamp(x, left + name.width / 2 + 2, right - name.width / 2 - 2));
     layer.add(name);
   }
-  return { layer, heads };
+  return layer;
 }
 
 /** Outline units: gold for the speaker, white and thinner for whoever is listening. */

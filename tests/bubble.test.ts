@@ -1,6 +1,6 @@
-// Where a speaker's portrait stands on the map, and where the tail of the speech box points (src/ui/bubble.ts).
+// Where a speaker's portrait stands on the map (src/ui/bubble.ts).
 import { describe, expect, it } from 'vitest';
-import { headPlace, tailTo, type Box } from '../src/ui/bubble';
+import { headPlace, type Box } from '../src/ui/bubble';
 
 // a map of 22 by 15 tiles of 44, with the box along its top or its bottom
 const TILE = 44;
@@ -33,29 +33,5 @@ describe("a speaker's portrait", () => {
 
   it('stands just above a place on the map', () => {
     expect(place(500, 400, TOP)).toEqual({ x: 500, y: 400 - 55 - 6 });
-  });
-});
-
-describe('the tail of the speech box', () => {
-  const up = (...targets: { x: number; y: number }[]) => tailTo(targets, BOTTOM, -1, [[46, 140], [300, 922]]);
-
-  it('ends beside the nearest unit, not between several', () => {
-    const tail = up({ x: 400, y: 350 }, { x: 800, y: 350 })!;
-    expect(tail.from).toEqual({ x: 400, y: 450 });
-    expect(tail.to.x).toBe(400);
-    expect(tail.to.y).toBeCloseTo(384);
-  });
-
-  it('slants towards somebody beside the stretch it can start from', () => {
-    const tail = up({ x: 220, y: 380 })!;
-    expect(tail.from.x).toBe(300 - 220 < 220 - 140 ? 300 : 140);
-    expect(tail.to.x).not.toBe(tail.from.x);
-  });
-
-  it('is left out when nobody is near enough, or all are under the box or on its other side', () => {
-    expect(up({ x: 400, y: 100 })).toBeNull();
-    expect(up({ x: 400, y: 500 })).toBeNull();
-    expect(up()).toBeNull();
-    expect(tailTo([{ x: 400, y: 5 }], TOP, 1, [[46, 922]])).toBeNull();
   });
 });

@@ -102,7 +102,6 @@ import { bonusFor, BONUS_EFFECT, commanderOf, moveOf, PROMOTION_BONUS, standsFir
 import { corpsLabel, corpsOf, makeCorpsFlag } from '../ui/corps';
 import { drawChain } from '../ui/chain';
 import { drawPlans } from '../ui/plans';
-import { tailTo } from '../ui/bubble';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, whereabouts, type Marker, type Place } from '../ui/whereabouts';
 import { inOrder, makeRoster } from '../ui/roster';
 import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
@@ -3524,20 +3523,11 @@ export class BattleScene extends Phaser.Scene {
     this.dialogBox = { x, y, w, h };
     this.dialogHidden.add(blocker);
     const marksFrom = this.dialogLayer.length;
-    const heads = this.pointOut(about, this.phone.active ? { y: -1000, h: 0 } : { y: y - PLATE, h: h + bar + PLATE });
+    this.pointOut(about, this.phone.active ? { y: -1000, h: 0 } : { y: y - PLATE, h: h + bar + PLATE });
     for (const o of this.dialogLayer.list.slice(marksFrom)) this.dialogMarks.add(o);
     this.phone.revealTiles((this.balloon?.tiles ?? spots).filter((p) => p.x >= 0 && p.y >= 0 && p.x < this.state.scenario.width && p.y < this.state.scenario.height), 0);
     this.dialogLayer.add(dialogPanel(this, x, y, w, h));
     const plate = plaque(this, x + 148, y, ch.name, ch.side === 'neutral' ? 'brown' : ch.side === 'union' ? 'blue' : 'red');
-    let pointer: Phaser.GameObjects.Graphics | null = null;
-    const middle = (p: Point) => ({ x: tileX(p.x) + TILE / 2, y: tileY(p.y) + TILE / 2 });
-    const inBasket = !!this.balloon && line.speaker === 'lowe';
-    const targets = inBasket ? this.balloon!.tiles.map(middle) : [...about.speaker.map(middle), ...heads];
-    const up = y === bottom;
-    // clear of the corners, and of the name on the top edge
-    const spans: [number, number][] = up ? [[x + 34, x + 128], [plate.right + 32, x + w - 34]] : [[x + 34, x + w - 34]];
-    const tail = tailTo(targets, { left: x, right: x + w, top: y, bottom: y + h }, up ? -1 : 1, spans);
-    if (tail) pointer = this.drawPointer(tail.from, tail.to);
     this.dialogLayer.add(plate);
     const newspaper = ch.id === 'narrator' ? makeNewspaper(this, this.state.scenario.id, this.state.turn, x + 86, y + h / 2) : null;
     this.dialogLayer.add(newspaper ?? makePortrait(this, ch, x + 87, y + h / 2, 132));
@@ -3582,29 +3572,7 @@ export class BattleScene extends Phaser.Scene {
     this.dialogLayer.add(timer);
     this.lineTimer = { g: timer, x, y: y + h + 6, w };
     this.drawLineTimer();
-    if (pointer) {
-      this.dialogLayer.add(pointer);
-      this.dialogHidden.add(pointer);
-    }
     this.dialogLayer.setVisible(true);
-  }
-
-  /** The tail of a speech box: steps from its edge towards whoever is speaking, slanting if they are to one side. */
-  private drawPointer(from: Point, to: Point): Phaser.GameObjects.Graphics {
-    const g = this.add.graphics();
-    const step = 4;
-    const way = to.y < from.y ? -1 : 1;
-    const rows = Math.max(1, Math.round(Math.abs(to.y - from.y) / step));
-    const row = (i: number, more: number, color: number) => {
-      const k = Phaser.Math.Clamp(i / rows, 0, 1);
-      const half = Math.max(2, Math.round((18 * (1 - k)) / 2) * 2) + more;
-      const x = Math.round((from.x + (to.x - from.x) * k) / 2) * 2;
-      g.fillStyle(color, 1).fillRect(x - half, way < 0 ? from.y - (i + 1) * step : from.y + i * step, half * 2, step);
-    };
-    // the outline first, all of it, then the paper; two rows lie over the edge of the box, to open it
-    for (let i = -2; i <= rows; i++) row(i, 4, 0x2b2419);
-    for (let i = -2; i < rows; i++) row(i, 0, PAPER_FILL);
-    return g;
   }
 
   private characterOf(speaker: string): Character {
@@ -3619,8 +3587,8 @@ export class BattleScene extends Phaser.Scene {
     return { id: own?.id ?? unit.id, name: unit.name, title, side: unit.side, units: [unit.id] };
   }
 
-  /** Point out on the map who is speaking (gold), who is listening (white) and the places they mean (orange). Returns where the speaker's portrait is, if there is one. */
-  private pointOut(scene: { speaker: Unit[]; listener: Unit[]; markers: Marker[]; places: Place[] }, box: { y: number; h: number }): Point[] {
+  /** Point out on the map who is speaking (gold), who is listening (white) and the places they mean (orange). */
+  private pointOut(scene: { speaker: Unit[]; listener: Unit[]; markers: Marker[]; places: Place[] }, box: { y: number; h: number }) {
     const { speaker, listener, markers, places } = scene;
     if (places.length) {
       const rings = drawPlaces(this, places);
@@ -3635,9 +3603,7 @@ export class BattleScene extends Phaser.Scene {
       this.dialogLayer.add(g);
       this.linePulses.push(this.tweens.add({ targets: g, alpha: 0.25, duration: 750, yoyo: true, repeat: -1, ease: 'Sine.InOut' }));
     }
-    const { layer, heads } = drawMarkers(this, this.state, markers, box);
-    this.dialogLayer.add(layer);
-    return heads;
+    this.dialogLayer.add(drawMarkers(this, this.state, markers, box));
   }
 
   /** Each character keeps one voice; irrational steps keep neighbours in the cast apart. */
