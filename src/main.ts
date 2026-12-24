@@ -9,6 +9,7 @@ import { GalleryScene } from './scenes/GalleryScene';
 import { SelectScene } from './scenes/SelectScene';
 import { TitleScene } from './scenes/TitleScene';
 import { startFarGuns } from './audio/farGuns';
+import { watchColors } from './ui/colorFilter';
 import { loadFonts } from './ui/fonts';
 import { watchErrors } from './ui/bugReport';
 import { fillScreenWhenInstalled } from './ui/fullscreen';
@@ -41,6 +42,7 @@ void Promise.all([updateAtStart(), loadFonts()]).then(([reloading]) => {
     input: { activePointers: 2 }, // two fingers, to zoom the campaign map
     scene: [TitleScene, SelectScene, CampaignScene, CampaignsScene, GalleryScene, AchievementsScene, UnitsScene, ReplaysScene, BattleScene],
   });
+  watchColors(game);
   startFarGuns();
   startOffline();
   fillScreenWhenInstalled();

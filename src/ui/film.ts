@@ -7,6 +7,7 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { Tape, TAPE_RATE, type Levels } from '../audio/tape';
 import { writeMp4, type AudioTrack, type Sample, type VideoTrack } from './mp4';
+import { restColors } from './colorFilter';
 import { GAME_H, GAME_W, PANEL_X } from './theme';
 
 export interface FilmOptions {
@@ -149,12 +150,14 @@ export async function shoot(game: Phaser.Game, film: Film, begin: () => void, en
   game.loop.sleep();
   music.tape = tape;
   sfx.tape = tape;
+  restColors(true);
   let left = false;
   const leave = () => {
     if (left) return;
     left = true;
     music.tape = null;
     sfx.tape = null;
+    restColors(false);
     end();
     game.loop.wake(true);
   };

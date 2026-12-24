@@ -780,6 +780,7 @@ On the menus the two armies across the field fire now and then: a cannon or two,
 - `progress.test.ts`: campaigns, medals, profiles and save files.
 - `scenarios.test.ts`: every battle starts each unit on ground it can stand on, on a tile of its own, under every mix of rules.
 - `battles-1` to `battles-6`: the computer fights every battle against itself, with the usual rules, with every rule, and as annihilation. Each order is checked, and then the replay of the battle, and the battle taken up from a save made in the middle, must end the same way (`playOut.ts`).
+- `colors.test.ts`: whether each color filter for colorblind players sets the game's colors further apart for those it is for.
 - `bubble.test.ts`: where a speaker's portrait stands on the map.
 - `report.test.ts`: the table of test results on GitHub.
 - `e2e/`: the screens, in a browser that nobody sees ([Playwright](https://playwright.dev)). `npm run build`, then `npm run test:screens`; the first time, `npx playwright install --only-shell chromium` as well. They open every screen at desktop and phone size, and play the built game with the mouse: an order and its undo, a save taken up again, a battle to its end and its replay. They are slow, so GitHub runs them only at night, and when they change (`.github/workflows/screens.yml`).

@@ -32,7 +32,29 @@ test('the options, the profiles, the changes and the bug report open and close',
   await expect(game.page.getByText('December 23, 2026').first()).toBeVisible();
 });
 
+const colorFilter = async (game: Game, phone: boolean) => {
+  const matrix = () => game.page.evaluate(() => window.__game!.scene.getScenes(true)[0].cameras.main.filters.external.list.map((f) => [...(f as Phaser.Filters.ColorMatrix).colorMatrix.getData()].slice(0, 3)));
+  expect(await matrix()).toEqual([]);
+  await game.press('Options');
+  if (phone) await game.press('Game');
+  await game.press(/^Off ▾$/);
+  await game.press('Red-weak');
+  await game.sees(/^Red-weak ▾$/);
+  await expect.poll(async () => (await matrix()).length).toBe(1);
+  expect((await matrix())[0][0]).toBeCloseTo(0.77);
+  // kept for the next time, and on the other screens
+  await game.page.reload();
+  await game.at('title');
+  await expect.poll(async () => (await matrix()).length).toBe(1);
+  await game.press('Achievements');
+  await game.at('achievements');
+  await expect.poll(async () => (await matrix()).length).toBe(1);
+};
+
+test('a color filter is chosen from its list, and lies over every screen', async ({ game }) => colorFilter(game, false));
+
 test.describe('on a phone', () => {
   test.use({ phone: true, viewport: { width: 844, height: 390 } });
   test('every screen opens and goes back to the menu', async ({ game }) => everyScreen(game));
+  test('a color filter is chosen from its list', async ({ game }) => colorFilter(game, true));
 });

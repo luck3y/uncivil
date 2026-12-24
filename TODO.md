@@ -36,6 +36,12 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 - [ ] **Losses carry over** often hits its 60% floor in computer-vs-computer campaigns (the battles are bloody). Tune `WEAR` and `MIN_READY` after some real play.
 - [ ] Balance the battles with the campaign rules on: veterans and promotions make the winning side stronger over time.
 
+## Options
+
+- [ ] **Unit label colors**: a window from the options to give the labels that tell units apart (the U and C badges, the corps badges) colors of the player's own, for both sides, with a way back to the standard ones.
+- [ ] **Controls**: a window from the options to set the keys, with a warning when a key is taken and a way back to the standard ones. Then controller support, with buttons that can be set too.
+- [ ] Both, and what comes after, as general pieces: the core is to serve games in other settings, Rome probably first. What belongs to the Civil War goes in as data.
+
 ## Testing
 
 - [ ] **More tests of the screens** (`e2e/`, with Playwright): a campaign battle from the map and back, the tutorial, the options, saving a video, and a battle on a phone. The first ones open every screen and play one battle.
