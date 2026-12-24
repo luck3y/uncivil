@@ -6,7 +6,7 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { CRAB_FRAME, CRAB_KEY, CRAB_LASER_POSE, CRAB_POSE, CRAB_ZAP, ZAP } from './crab';
 import { crackling, dreamAt, LAST_TALL, QUIET_MS } from './crabDreamPath';
-import { drawBrush } from './menu';
+import { drawBush } from './menu';
 
 /** The scale of the lightning pose, as a share of that of the others: as wide as the crab is in those, so that it still fits beside the cannon. */
 const LIT_SCALE = 107 / 239;
@@ -18,7 +18,7 @@ const TOUCHES = ['mousemove', 'mousedown', 'pointerdown', 'touchstart', 'keydown
 export function dreamWhenIdle(scene: Phaser.Scene, picture: { left: number; top: number; scale: number }, depth: number, free: () => boolean) {
   let still = 0;
   let crab: Phaser.GameObjects.Image | null = null;
-  let brush: Phaser.GameObjects.Image | null = null;
+  let bush: Phaser.GameObjects.Image | null = null;
   let boltAt = 0;
   let seen: { x: number; y: number } | null = null;
 
@@ -31,7 +31,7 @@ export function dreamWhenIdle(scene: Phaser.Scene, picture: { left: number; top:
     crab = null;
     music.play('title');
     scene.tweens.add({ targets: gone, alpha: 0, duration: 250, onComplete: () => gone.destroy() });
-    scene.time.delayedCall(250, () => crab || brush?.setVisible(false));
+    scene.time.delayedCall(250, () => crab || bush?.setVisible(false));
   };
   /** A bolt flickers somewhere over its shell. */
   const bolt = (x: number, feet: number, tall: number) => {
@@ -61,7 +61,7 @@ export function dreamWhenIdle(scene: Phaser.Scene, picture: { left: number; top:
     if (ms < 0 || !scene.textures.exists(CRAB_KEY)) return;
     if (!crab) {
       crab = scene.add.image(0, 0, CRAB_KEY, CRAB_POSE.stand).setOrigin(0.5, 1).setDepth(depth).setName('dreaming-crab');
-      brush = (brush ?? drawBrush(scene, picture))?.setDepth(depth).setVisible(true) ?? null;
+      bush = (bush ?? drawBush(scene, picture))?.setDepth(depth).setVisible(true) ?? null;
       music.play('idle');
     }
     const at = dreamAt(ms);
