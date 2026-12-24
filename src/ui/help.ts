@@ -9,9 +9,9 @@ const TIP_W = 250;
  * short description in a paper box beside it. Everything goes into `layer`: call `raise` once the rest of the
  * layer is built, so the icons get the pointer first and the box is drawn on top.
  */
-export function makeHelp(scene: Phaser.Scene, layer: Phaser.GameObjects.Container) {
+export function makeHelp(scene: Phaser.Scene, layer: Phaser.GameObjects.Container, width = TIP_W) {
   const box = scene.add.graphics();
-  const words = scene.add.text(12, 10, '', { ...lettering(14), color: INK, lineSpacing: 2 }).setWordWrapWidth(TIP_W - 24);
+  const words = scene.add.text(12, 10, '', { ...lettering(14), color: INK, lineSpacing: 2 }).setWordWrapWidth(width - 24);
   const tip = scene.add.container(0, 0, [box, words]).setVisible(false);
   const zones: Phaser.GameObjects.Zone[] = [];
 
@@ -19,16 +19,16 @@ export function makeHelp(scene: Phaser.Scene, layer: Phaser.GameObjects.Containe
     tip.setVisible(false);
   };
 
-  /** Show `text` beside the point (ax, cy): to its left or its right, kept on screen. */
-  const show = (ax: number, cy: number, side: 'left' | 'right', text: string) => {
+  /** Show `text` beside the point (ax, cy): to its left or its right, kept on screen, or in the part of the scene that is in view. */
+  const show = (ax: number, cy: number, side: 'left' | 'right', text: string, view = { left: 0, top: 0, right: scene.scale.width, bottom: scene.scale.height }) => {
     words.setText(inWords(text));
     const th = words.height + 20;
     box.clear();
-    box.fillStyle(0x000000, 0.35).fillRoundedRect(4, 4, TIP_W, th, 6);
-    box.fillStyle(PAPER, 1).fillRoundedRect(0, 0, TIP_W, th, 6);
-    box.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(0, 0, TIP_W, th, 6);
-    const tx = Phaser.Math.Clamp(side === 'left' ? ax - TIP_W : ax, 8, scene.scale.width - TIP_W - 8);
-    const ty = Phaser.Math.Clamp(cy - th / 2, 8, scene.scale.height - th - 8);
+    box.fillStyle(0x000000, 0.35).fillRoundedRect(4, 4, width, th, 6);
+    box.fillStyle(PAPER, 1).fillRoundedRect(0, 0, width, th, 6);
+    box.lineStyle(2, 0x2b2419, 1).strokeRoundedRect(0, 0, width, th, 6);
+    const tx = Phaser.Math.Clamp(side === 'left' ? ax - width : ax, view.left + 8, view.right - width - 8);
+    const ty = Phaser.Math.Clamp(cy - th / 2, view.top + 8, Math.max(view.top + 8, view.bottom - th - 8));
     tip.setPosition(tx, ty).setVisible(true);
   };
 

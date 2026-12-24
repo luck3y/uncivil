@@ -1,7 +1,7 @@
 // Plays battles on, away from the game's own thread. It is sent a battle, and answers with how many of the battles
 // played on from there the Union won, first after a few and then as the count grows. A newer battle replaces the last.
 
-import { playOn } from './lookahead';
+import { playOn, unionShare, type End } from './lookahead';
 import type { GameState } from './types';
 
 export interface Ask {
@@ -12,6 +12,8 @@ export interface Answer {
   id: number;
   wins: number;
   games: number;
+  /** How those that ended did. */
+  ends: End[];
 }
 
 /** As many as this, or as many as there is time for, in ms. */
@@ -40,6 +42,7 @@ async function run() {
     let last = start;
     let wins = 0;
     let games = 0;
+    const ends: End[] = [];
     const past = () => performance.now() - start;
     while (games < MOST && past() < TIME) {
       // while the computer moves the battle changes all the time: say something about this one before going on to the next
@@ -53,11 +56,12 @@ async function run() {
         }
         step = game.next();
       }
-      wins += step.value;
+      wins += unionShare(step.value);
+      if (step.value) ends.push(step.value);
       games++;
-      if (games === 4 || games % EVERY === 0) port.postMessage({ id, wins, games });
+      if (games === 4 || games % EVERY === 0) port.postMessage({ id, wins, games, ends });
     }
-    port.postMessage({ id, wins, games });
+    port.postMessage({ id, wins, games, ends });
   }
   busy = false;
 }

@@ -250,3 +250,21 @@ test('the computer takes its turn at the speed the player chose, and only the co
   expect([...new Set(speeds.map(([side, speed]) => `${side} ${speed}`))]).toEqual(['confederate 50']);
   expect(await game.battle((b) => b.time.timeScale)).toBe(1);
 });
+
+test('the eval bar says why it stands where it does while it is pointed at', async ({ game }) => {
+  await game.option('Skip dialog');
+  await game.start(BATTLE, 'Command the Union');
+  await game.press('To battle');
+  await game.ready();
+  const bar = await game.battle((b) => {
+    const all = b.children.list as Phaser.GameObjects.Zone[];
+    const z = all.find((o) => o.type === 'Zone' && o.width < 30 && o.height > 300)!;
+    return { x: z.x + 4, y: z.y + z.height / 3 };
+  });
+  await game.pointAt(bar.x, bar.y);
+  await game.sees(/% to win$/);
+  await game.sees(/Union army: 100% left, breaks below \d+%/);
+  await game.sees(/^The computer has played this battle on from here \d+ times/); // once the worker has
+  await game.pointAt(600, 700);
+  await expect.poll(() => game.shows(/Union army: 100% left/)).toBe(false);
+});

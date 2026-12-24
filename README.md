@@ -213,6 +213,8 @@ Zones of control, Flanking and One reprisal a turn can tip a battle that is fair
 
 The eval bar plays the battle on: a worker (`src/engine/lookaheadWorker.ts`) has the computer finish the battle from where it stands, with other dice, up to 32 times or for 7 seconds, and the share a side wins is its chance (`src/engine/lookahead.ts`, `src/ui/outlook.ts`). `npx tsx scripts/lookahead.ts` measures it on computer-vs-computer battles: at one early, one middle and one late moment of 120 of them it pointed to the winner 88% of the time (80% early, 87% in the middle, 98% late), where the board's score alone managed 57%.
 
+Point at the bar, or tap it, and it says why it stands where it does: how the battles played on ended, what is left of each army and when it breaks, objectives under pressure, who is on the way, and who wins when time runs out (`src/engine/why.ts`).
+
 The board's score, in `src/engine/eval.ts`, is what the bar shows until the first of those are played, or where there can be no worker. It weighs the strength on each side, an army close to its breaking point, enemies outnumbering the defenders of an objective, how much of the day is gone for whoever wins at nightfall, and progress toward a random battle's special goal. `npx tsx scripts/evalfit.ts` plays computer-vs-computer battles, fits the weights to who went on to win, and prints how often the bar pointed the right way: about 60% early in a battle and over 70% in its last quarter. `npm run sim -- 1 -v` prints the bar after every turn.
 
 ## Historical mode

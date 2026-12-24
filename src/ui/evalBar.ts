@@ -1,6 +1,8 @@
 import * as Phaser from 'phaser';
 import { liveCrabs } from '../engine/crab';
 import type { GameState, Side } from '../engine/types';
+import { why } from '../engine/why';
+import { makeHelp } from './help';
 import { lettering, SIDE_COLORS } from './theme';
 import type { Outlook } from './outlook';
 import { onPoint, touching } from './touch';
@@ -11,7 +13,7 @@ const W = 8;
  * The eval bar (an advanced rule): a thin bar down the map's left edge, mostly in the margin so that it covers no units, filled from each end in a side's colour,
  * like a chess engine's evaluation. `bottom` is the side whose share grows up from the foot of the bar, the
  * player's own where there is one. The leading side's chance shows beside its end, and hovering over the bar
- * names it. Call the returned function whenever the battle may have changed; the bar slides to its new place.
+ * names it and tells why (engine/why.ts). Call the returned function whenever the battle may have changed; the bar slides to its new place.
  * While a giant crab is up it steps aside for the crab's own, much larger one (crabBar.ts).
  */
 export function makeEvalBar(scene: Phaser.Scene, state: () => GameState, outlook: Outlook, x: number, y: number, h: number, bottom: Side, depth: number) {
@@ -21,6 +23,11 @@ export function makeEvalBar(scene: Phaser.Scene, state: () => GameState, outlook
   let shown = 0.5; // the bottom side's share, as drawn
   let hover = false;
   let crabs = false; // the crab's bar is up instead
+
+  const tip = scene.add.container(0, 0).setDepth(depth + 15).setName('eval why'); // over the units, under anything that is said
+  const help = makeHelp(scene, tip, 330);
+  help.raise();
+  const explain = () => (hover && !crabs ? help.show(x + W + 10, y + h / 2, 'right', why(state(), outlook.ends()).join('\n'), scene.cameras.main.worldView) : help.hide());
 
   const draw = () => {
     const on = !crabs;
@@ -44,12 +51,14 @@ export function makeEvalBar(scene: Phaser.Scene, state: () => GameState, outlook
   const point = (on: boolean) => () => {
     hover = on;
     draw();
+    explain();
   };
   onPoint(zone, point(true), point(false));
 
   const update = () => {
     const s = state();
     crabs = liveCrabs(s).length > 0;
+    explain();
     if (crabs) return draw(); // hidden: nothing to work out
     outlook.look();
     const v = outlook.value();

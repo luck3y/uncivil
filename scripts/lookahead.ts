@@ -8,7 +8,7 @@ import { appendFileSync } from 'node:fs';
 import { performAction } from '../src/engine/actions';
 import { nextAIAction } from '../src/engine/ai';
 import { evaluate } from '../src/engine/eval';
-import { playOn, toPlayOn } from '../src/engine/lookahead';
+import { playOn, toPlayOn, unionShare } from '../src/engine/lookahead';
 import { createGame, endTurn, fireEvents, STANDARD_RULES } from '../src/engine/rules';
 import type { GameState } from '../src/engine/types';
 import { BATTLES } from '../src/scenario/index';
@@ -44,7 +44,7 @@ for (const battle of BATTLES) {
         const game = playOn(seen[at].state, k);
         let step = game.next();
         while (!step.done) step = game.next();
-        wins += step.value;
+        wins += unionShare(step.value);
       }
       const row = { third, union, board: seen[at].board, played: (wins + 0.5) / (ahead + 1) };
       rows.push(row);

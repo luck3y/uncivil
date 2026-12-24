@@ -253,6 +253,7 @@ export const PERRYVILLE: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
       lines: [
+        // made up; anybody else on that side may say the like in another battle (remarks.ts)
         { speaker: 'cheatham', text: 'For a few Yankees, these are a great many Yankees.', to: 'bragg' },
         { speaker: 'bragg', text: 'Somebody has given me wrong information. Somebody always does.' },
       ],

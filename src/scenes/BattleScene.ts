@@ -63,6 +63,7 @@ import {
 } from '../engine/rules';
 import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type TutorialStep, type Unit, type UnitType, type Work } from '../engine/types';
 import { music } from '../audio/music';
+import { remark } from '../scenario/remarks';
 import { CRAB_BAR, makeCrabBar } from '../ui/crabBar';
 import { makeEvalBar } from '../ui/evalBar';
 import { enemyNear, marchLegs, marchStop, marchStops, routePath, stopsLeft, takesAt } from '../engine/march';
@@ -488,6 +489,7 @@ export class BattleScene extends Phaser.Scene {
     this.leaving = null;
     this.song = null;
     this.testing = false;
+    this.remarked = false;
     this.dialogBox = null;
     this.lessonSpot = '';
     this.lessonPoint = null;
@@ -871,6 +873,9 @@ export class BattleScene extends Phaser.Scene {
     await this.beginTurn(fireEvents(this.state, 'turnStart'));
   }
 
+  /** Whether somebody has said what is said once a battle at most (remarks.ts). */
+  private remarked = false;
+
   private async beginTurn(events: ScenarioEvent[], arrived: Unit[] = []) {
     this.mode = 'busy';
     this.keep();
@@ -901,6 +906,11 @@ export class BattleScene extends Phaser.Scene {
     }
     await this.playEvents(events);
     if (this.state.result) return this.gameOver();
+    const remarked = this.remarked ? null : remark(this.state);
+    if (remarked) {
+      this.remarked = true;
+      await this.playStory([remarked]);
+    }
     await this.summonCrab();
     await this.commanderQuip(this.state.active, 0.5); // with crabs about, a commander often has a word to say
     if (this.controllers[this.state.active] === 'ai') {

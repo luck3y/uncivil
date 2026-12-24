@@ -269,7 +269,9 @@ export const SECOND_BULL_RUN: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
         { speaker: 'mcdowell', text: 'General Buford counted seventeen regiments coming through Gainesville this morning.', to: 'pope', places: ['to Gainesville'] },
-        { speaker: 'pope', text: 'Then they have come to help Jackson retreat. Grover, Reno, Kearny: go in, and finish him!' },
+        // made up, after Cheatham's at Perryville, which is made up too
+        { speaker: 'sigel', text: 'You said that there were a few rebels, General. For a few rebels, that is a lot of rebels.', to: 'pope' },
+        { speaker: 'pope', text: 'They have only come to help Jackson retreat. Grover, Reno, Kearny: go in, and finish him!' },
       ],
     },
     {

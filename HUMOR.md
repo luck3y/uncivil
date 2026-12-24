@@ -82,6 +82,10 @@ until it runs into something absurd.
   was a battle of Richmond, Kentucky), and the line under it takes it back at once. The Courier's front pages between
   campaigns run on this: the headline shouts, the deck coughs. The false telegram about Antietam, "LEE'S WHOLE ARMY
   DESTROYED!", was real and really was sent to Sterling Price, so the paper only has to say that it has its doubts.
+- **"For a few Yankees, that is a lot of Yankees."** *How it works:* he keeps to the official count and lets it
+  collapse under its own weight. Nobody is called a liar. Cheatham says it to Bragg at Perryville, Sigel says it of
+  the rebels to Pope at Second Bull Run, and anywhere else an outnumbered Confederate may say it once a battle at
+  most (`src/scenario/remarks.ts`). All made up.
 - **The crab is not waiting, he is looming.** *How it works:* he corrects one word, to keep his dignity, and
   loses a little more of it.
 
