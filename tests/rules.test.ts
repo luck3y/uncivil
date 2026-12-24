@@ -60,7 +60,26 @@ describe('the rest of that table', () => {
     expect(row(field(open(9), units)).veteran).toBe('');
     const s = field(open(9), units, { veterans: { [lineageOf(the(field(open(9), units), 'a'))!]: 2 } });
     expect(row(s).veteran).toBe('★★');
-    expect(row(s).notes).toContain('Veterans: +10% damage');
+    expect(row(s).notes).toContain('Veterans: +5% damage, fires back 10% harder');
+  });
+
+  it('gets something else from each star: harder hits, steadier replies, fewer losses', () => {
+    const units = [{ ...u('a', 'union', 0, 0), name: 'Iron Brigade' }, { ...u('foe', 'confederate', 1, 0), name: 'Stonewall Brigade' }];
+    const at = (mine: number, theirs = 0) => {
+      const s = field(open(9), units, { veterans: { 'union:Iron Brigade': mine, 'confederate:Stonewall Brigade': theirs } });
+      const hit = () => computeDamage(s, the(s, 'a'), 100, the(s, 'foe'), 100, 5);
+      const mineToMove = hit();
+      s.active = 'confederate'; // so that it is firing back
+      return { hit: mineToMove, reply: hit() };
+    };
+    const none = at(0);
+    expect(at(1).hit).toBeGreaterThan(none.hit);
+    expect([at(2).hit, at(3).hit]).toEqual([at(1).hit, at(1).hit]);
+    expect(at(1).reply).toBe(at(1).hit);
+    expect(at(2).reply).toBeGreaterThan(at(1).reply);
+    expect(at(3).reply).toBe(at(2).reply);
+    expect(at(0, 2).hit).toBe(none.hit);
+    expect(at(0, 3).hit).toBeLessThan(none.hit);
   });
 
   it('gives a battery on a hill its longer range', () => {

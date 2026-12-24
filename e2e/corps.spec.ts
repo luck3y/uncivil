@@ -74,8 +74,8 @@ test('pointing at a corps in the key shows its units on the map, on either side'
 });
 
 for (const [mode, who, goal] of [
-  ['confederate', 'the one who holds out', /^★ Hold out: 14\/14 turns remaining$/],
-  ['union', 'the one who must hurry', /^★ Time to win: 14\/14 turns remaining$/],
+  ['confederate', 'the one who holds out', /^★ Hold out: you win in 14\/14 turns$/],
+  ['union', 'the one who must hurry', /^★ Confederates win in 14\/14 turns$/],
 ] as const) {
   test(`the turns left are among the objectives, for ${who}`, async ({ game }) => {
     await game.option('Skip dialog');

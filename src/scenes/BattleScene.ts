@@ -2919,13 +2919,13 @@ export class BattleScene extends Phaser.Scene {
     }
   }
 
-  /** The last of the objectives: to hold out until the battle is over, for whoever wins then, and for the other side how long there is to win. */
+  /** The last of the objectives: who wins, as it stands, when the turns run out, and how many are left. */
   private holdLine(): string | null {
     const h = holdOut(this.state);
     if (!h) return null;
     const alone = this.playMode === 'union' || this.playMode === 'confederate' || (this.player && this.player.replay.mode !== 'watch' && this.player.replay.mode !== 'hotseat');
-    if (!alone) return `★ ${SIDE_COLORS[h.winner].name} win if held: ${h.left}/${h.of} left`;
-    return `★ ${h.winner === this.ownSide ? 'Hold out' : 'Time to win'}: ${h.left}/${h.of} turns remaining`;
+    const who = alone && h.winner === this.ownSide ? 'Hold out: you win' : h.winner === 'union' ? 'Union wins' : 'Confederates win';
+    return `★ ${who} in ${h.left}/${h.of} turns`;
   }
 
   /** What a line of the objective is about, by its place under the heading (0 is the first ★): its units, or a place. */

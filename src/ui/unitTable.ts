@@ -2,6 +2,7 @@
 // turn, veteran stars, ammunition, notes.
 
 import type * as Phaser from 'phaser';
+import { STAR_GIVES } from '../engine/veterans';
 import type { UnitRow } from './unitRow';
 import { INK, INK_NUM, lettering } from './theme';
 
@@ -18,7 +19,7 @@ const COLUMNS: { of: Column; letter: string; means: string; w: number }[] = [
   { of: 'health', letter: '+', means: 'Health, out of 10. With less of it, a unit also hits less hard', w: 48 },
   { of: 'range', letter: 'R', means: 'Range: how many tiles away it can attack', w: 40 },
   { of: 'both', letter: 'A+', means: 'Attack move: whether it can move and then attack in the same turn', w: 48 },
-  { of: 'veteran', letter: '★', means: 'Veterans: a star for each earned in earlier battles of a campaign, and more damage with each', w: 42 },
+  { of: 'veteran', letter: '★', means: `Veterans: stars earned in earlier battles of a campaign. ★ ${STAR_GIVES[0]}, ★★ also ${STAR_GIVES[1]}, ★★★ also ${STAR_GIVES[2]}`, w: 42 },
   { of: 'supply', letter: 'A', means: 'Ammunition left. ∞ means it cannot run out in this battle', w: 46 },
 ];
 /** The pictures after those of the headings. */

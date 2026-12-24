@@ -204,6 +204,5 @@ export function careerFactor(state: GameState, u: Unit): number {
   return c && state.scenario.careers[c.id] === 'promoted' && commanderPresent(state, c) ? PROMOTION_BONUS : 1;
 }
 
-/** Movement points, with any commander's bonus. */
-/** How far a unit can go in a turn: nowhere for a ship that is aground or at anchor. */
+/** How far a unit can go in a turn, with what its commander adds: nowhere for a ship that is aground or at anchor. */
 export const moveOf = (state: GameState, u: Unit): number => state.scenario.aground?.includes(u.id) ? 0 : UNIT_STATS[u.type].move + (hasBonus(state, u, 'march') ? 1 : 0);

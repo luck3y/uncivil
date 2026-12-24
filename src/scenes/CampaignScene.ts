@@ -3,7 +3,7 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { getAdvanced, watchRules } from '../ui/settings';
 import { battlesOf, calendarNote, campaignEdge, campaignOf, campaignRule, careersIn, endCampaign, getCampaign, inMarch, lastFought, lockedBy, marching, nextPlan, planSide, readiness, LOSS_POINTS, nextBattle, openBattles, pointsFor, setCampaignRule, theaterOf, standing, veteransIn, victories, warSoFar, warStep, WIN_POINTS, type Campaign } from '../campaign';
-import { lineageName } from '../engine/veterans';
+import { lineageName, STAR_GIVES } from '../engine/veterans';
 import { changesGame, OPEN_RULES } from '../engine/rules';
 import type { Scenario, Side, WinReason } from '../engine/types';
 import { planOf, WAR, WAR_ORDER } from '../scenario/campaigns';
@@ -63,7 +63,7 @@ function veteranNote(c: Campaign, next: Scenario): string {
   const parts: string[] = [];
   const earned = c.veteranNews.filter((v) => v.stars && mine(v.lineage));
   const lost = c.veteranNews.filter((v) => !v.stars && mine(v.lineage));
-  if (earned.length) parts.push(`New veteran stars: ${earned.map((v) => label(v.lineage, v.stars)).join(', ')}.`);
+  if (earned.length) parts.push(`New veteran stars: ${earned.map((v) => `${label(v.lineage, v.stars)} (${STAR_GIVES[v.stars - 1]})`).join(', ')}.`);
   if (lost.length) parts.push(`Destroyed, and their stars lost: ${lost.map((v) => label(v.lineage, 0)).join(', ')}.`);
   const here = Object.entries(veteransIn(c, next)).filter(([k]) => mine(k));
   if (here.length) parts.push(`Veterans in this battle: ${here.map(([k, n]) => label(k, n)).join(', ')}.`);

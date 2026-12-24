@@ -11,7 +11,7 @@ test('a battle is played on a phone: orders to a unit, and the end of the turn',
   await game.press('To battle');
   await game.listen();
   await game.sees(/^Turn 1 of 13 · Union to move/);
-  await game.sees(/Hold out: 13\/13 turns remaining/);
+  await game.sees(/Hold out: you win in 13\/13 turns/);
 
   await game.clickTile(...KERBER.from);
   await game.clickTile(...KERBER.to);
@@ -27,5 +27,5 @@ test('a battle is played on a phone: orders to a unit, and the end of the turn',
   await game.press(/^End turn/); // units can still act
   await game.listen(); // the enemy's turn, and what people say in it
   await game.sees(/^Turn 2 of 13 · Union to move/);
-  await game.sees(/12\/13 turns remaining/);
+  await game.sees(/you win in 12\/13 turns/);
 });

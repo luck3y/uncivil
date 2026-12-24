@@ -230,7 +230,7 @@ export const ADVANCED_RULES = [
     id: 'veterans',
     name: 'Veteran brigades',
     campaign: true,
-    help: 'A brigade that fights in more than one battle earns a veteran star each time it comes through a battle after dealing real damage, up to three. Each star adds 5% to the damage it deals. A brigade that is destroyed loses its stars.',
+    help: 'A brigade that fights in more than one battle earns a veteran star each time it comes through a battle after dealing real damage, up to three. The first star adds 5% to the damage it deals, with the second it fires back 10% harder, and with the third it takes 5% less damage. A brigade that is destroyed loses its stars.',
   },
   {
     id: 'attrition',
@@ -455,7 +455,7 @@ export function computeDamage(
     (PITS.includes(ground) && !PITS.includes(terrainAt(state, attacker.x, attacker.y)) ? CRATER_TRAP : 1) *
     difficultyFactor(state, attacker.side, defender.side) *
     flankFactor(state, attacker, defender) *
-    veteranFactor(state, attacker) *
+    veteranFactor(state, attacker, defender) *
     (isOut(state, attacker) ? BAYONET : 1) *
     careerFactor(state, attacker) *
     (UNIT_STATS[attacker.type].guns && spotter(state, attacker.side, defender) ? SPOTTED_BONUS : 1);

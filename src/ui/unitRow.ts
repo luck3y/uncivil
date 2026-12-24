@@ -6,7 +6,7 @@ import { attackRange, displayHp, hasRule, isAground, SIGNAL_REACH, SPOTTED_BONUS
 import { VOLLEYS, volleysLeft } from '../engine/ammo';
 import { powderLeft, usesPowder } from '../engine/blaze';
 import { aidLeft } from '../engine/works';
-import { VETERAN_BONUS, veteranStars } from '../engine/veterans';
+import { STAR_GIVES, veteranStars } from '../engine/veterans';
 import { moveOf, standsFirm } from '../engine/bonus';
 
 export interface UnitRow {
@@ -53,7 +53,7 @@ export function unitRow(state: GameState, unit: Unit): UnitRow {
   const notes: string[] = [];
   if (unit.acted) notes.push('Done this turn');
   const stars = veteranStars(state, unit);
-  if (stars) notes.push(`Veterans: +${pct(stars * VETERAN_BONUS)} damage`);
+  if (stars) notes.push(`Veterans: ${STAR_GIVES.slice(0, stars).join(', ')}`);
   if (hasRule(state, 'reprisal') && standsFirm(state, unit)) notes.push('Stands firm: fires back at all');
   if (stats.canCapture && state.scenario.objectives.length) notes.push('Takes objectives');
   if (unit.type === 'ordnance' && hasRule(state, 'ammo')) notes.push('Supplies units beside it');

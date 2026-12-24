@@ -2,6 +2,10 @@
 
 The major changes to how the game plays, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under their day.
 
+## December 24, 2026
+
+- Veteran brigades: each star now gives something else. The first adds 5% to the damage the brigade deals, with the second it fires back 10% harder, and with the third it takes 5% less damage. Until now each one added 5% damage
+
 ## December 23, 2026
 
 - The whole war is now all of one side's campaigns in turn, each with its own opening, map and medal, and a scene that leads from one to the next. It shares its progress with the separate campaigns
