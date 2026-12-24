@@ -430,7 +430,7 @@ First: who moves first, U for the Union and C for the Confederates.
 
 ## 15. The giant enemy crab
 
-Only for whoever presses Get crabby. While it lives the war waits: the armies cannot attack each other, objectives cannot be taken, and its turns do not count toward the last one. It has 1000 health, and it is not small.
+Only for whoever presses Get crabby. While it lives the war waits: the armies cannot attack each other, objectives cannot be taken, and its turns do not count toward the last one. It has 1000 health, and it is not small, it is just simply far away.
 
 ## Changing a rule
 
