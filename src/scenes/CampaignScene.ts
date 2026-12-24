@@ -38,7 +38,7 @@ const HOW: Record<WinReason, string> = {
   lesson: '',
 };
 
-/** "Army of the Potomac I", or for the whole war, which either side can lead, "The whole war: Union". */
+/** "Army of the Potomac I", or for the whole war, which either side can lead, "The Whole War: Union". */
 const campaignName = (c: Campaign): string => {
   const plan = planOf(c.plan);
   const extra = [c.side ? (plan.battles ? '' : SIDE_COLORS[c.side].name) : 'watching', c.annihilation ? 'annihilation' : '', changesGame(c.advanced) ? 'advanced' : ''].filter(Boolean).join(', ');
@@ -273,8 +273,7 @@ export class CampaignScene extends Phaser.Scene {
 
   /** The war medal, the first time the player wins it as `side`. */
   private showWarMedal(side: Side) {
-    const what = getCampaign()?.plan === WAR ? 'the war' : 'every campaign of its armies';
-    this.showMedal(side, 'War medal', (x, y) => makeWarMedal(this, side, true, x, y, 3), 0, `You led the ${SIDE_COLORS[side].name} side to victory in ${what}.`, 'It is kept in the medal box in Achievements.', () => (this.reading = false));
+    this.showMedal(side, 'War medal', (x, y) => makeWarMedal(this, side, true, x, y, 3), 0, `You led the ${SIDE_COLORS[side].name} side to victory in every campaign of its armies.`, 'It is kept in the medal box in Achievements.', () => (this.reading = false));
   }
 
   private showMedal(side: Side, title: string, make: (x: number, y: number) => Phaser.GameObjects.Container, stars: number, says: string, note: string, then: () => void) {
@@ -349,7 +348,7 @@ export class CampaignScene extends Phaser.Scene {
       if (!phone) return this.showReport(c);
       this.topBar(phone, campaignName(c), [
         // the bar has room for two: in the whole war the way on matters more than the ending, which has just been seen
-        ...(inMarch(c.plan) ? [{ label: warStep(marching()!.side) ? 'The war goes on' : 'The whole war', w: 260, look: 'gold' as const, go: () => this.reading || this.goOn(c) }] : [{ label: 'How it ended', w: 220, go: () => this.reading || this.showEnding() }]),
+        ...(inMarch(c.plan) ? [{ label: warStep(marching()!.side) ? 'The war goes on' : 'The Whole War', w: 260, look: 'gold' as const, go: () => this.reading || this.goOn(c) }] : [{ label: 'How it ended', w: 220, go: () => this.reading || this.showEnding() }]),
         { label: 'Start over', w: 190, go: () => this.askStartOver() },
       ]);
       enlarge(together(this, () => this.showReport(c)), 1.1, 368, 402);
@@ -459,7 +458,7 @@ export class CampaignScene extends Phaser.Scene {
       if (!c.side) body.push(`The ${SIDE_COLORS[last.winner].name} army won at ${before.title}.`);
       else body.push(last.winner === c.side ? `${before.title} was a victory.` : `${before.title} was a defeat, but the war is not over.`);
     }
-    if (inMarch(c.plan)) body.unshift(`The whole war: campaign ${WAR_ORDER[marching()!.side].indexOf(c.plan) + 1} of ${WAR_ORDER[marching()!.side].length}.`);
+    if (inMarch(c.plan)) body.unshift(`The Whole War: campaign ${WAR_ORDER[marching()!.side].indexOf(c.plan) + 1} of ${WAR_ORDER[marching()!.side].length}.`);
     const calendar = calendarNote(c, next);
     if (calendar) body.push(calendar);
     body.push(c.side ? CAMPAIGN_STORY[next.id][c.side] : next.blurb);

@@ -15,9 +15,18 @@ async function leftAlone(game: Game) {
   await expect.poll(() => crab(game), { message: 'it comes closer', timeout: 30_000 }).toBeGreaterThan(100);
   await game.sees(/Beautiful Dreamer/);
   await speed(game, 1);
-  // the first touch sends it away, and the menu works as before
+  // the first touch sends it away, with a zap that starts at 2637 Hz (sfx.ts), and the menu works as before
+  await game.page.evaluate(() => {
+    // oxlint-disable-next-line typescript/unbound-method -- called with its own `this` below
+    const set = AudioParam.prototype.setValueAtTime;
+    AudioParam.prototype.setValueAtTime = function (v, t) {
+      if (v === 2637) document.body.dataset.zaps = String(Number(document.body.dataset.zaps ?? 0) + 1);
+      return set.call(this, v, t);
+    };
+  });
   await game.clickAt(600, 40);
   await expect.poll(() => crab(game), { message: 'it is gone', timeout: 15_000 }).toBeNull();
+  await expect(game.page.locator('body')).toHaveAttribute('data-zaps', '1');
   await game.sees(/The Minstrel Boy/);
   await game.press('Options');
   await speed(game, 200);

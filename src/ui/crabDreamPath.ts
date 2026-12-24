@@ -8,7 +8,7 @@ export const APPROACH_MS = 300_000;
 /** One sway to each side takes two bars of the tune. */
 const SWAY_MS = (9 * 60_000) / IDLE_TUNE.bpm;
 const FIRST_TALL = 9;
-const LAST_TALL = 350;
+export const LAST_TALL = 350;
 /** The right edge of the cannon in the picture. The crab is drawn over the picture, so it must never pass behind the cannon. */
 export const CANNON_END = 876;
 

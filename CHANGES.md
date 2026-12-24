@@ -4,7 +4,7 @@ The major changes to how the game plays, the latest first. The main menu shows t
 
 ## December 23, 2026
 
-- The whole war is now all of one side's campaigns in turn, each with its own opening, map and medal, and a scene that leads from one to the next. It shares its progress with the separate campaigns. A whole war begun before can still be finished
+- The whole war is now all of one side's campaigns in turn, each with its own opening, map and medal, and a scene that leads from one to the next. It shares its progress with the separate campaigns
 - Battles save themselves to your profile after every order, and can be resumed after the page was closed. The Save button is gone from the map; saving to a file and loading from one are still under Profile. The game asks for a name the first time
 - Dismounted cavalry, a new advanced rule, off until you turn it on: cavalry can get down and take objectives on foot. It is slower then, and hits less hard than infantry. Getting down, or back up, takes its turn
 - Campaign medals: finish a campaign and it gets a medal, with the average of its battles' stars, always rounded down

@@ -1,10 +1,11 @@
 // When nobody has touched the main menu for a while, the music goes over to Beautiful Dreamer, and far away on the horizon
-// the crab sways to it. The longer it is left alone, the nearer it comes. At the first touch it is gone.
+// the crab sways to it. The longer it is left alone, the nearer it comes. At the first touch it is gone, with a zap and a scuttle.
 
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
+import { sfx } from '../audio/sfx';
 import { CRAB_FRAME, CRAB_KEY, CRAB_LASER_POSE, CRAB_POSE, CRAB_ZAP, ZAP } from './crab';
-import { crackling, dreamAt, QUIET_MS } from './crabDreamPath';
+import { crackling, dreamAt, LAST_TALL, QUIET_MS } from './crabDreamPath';
 import { drawBrush } from './menu';
 
 /** The scale of the lightning pose, as a share of that of the others: as wide as the crab is in those, so that it still fits beside the cannon. */
@@ -25,6 +26,8 @@ export function dreamWhenIdle(scene: Phaser.Scene, picture: { left: number; top:
     still = boltAt = 0;
     if (!crab) return;
     const gone = crab;
+    const near = Math.min(1, gone.displayHeight / (LAST_TALL * picture.scale));
+    sfx.play((s, t) => s.vanish(t, near));
     crab = null;
     music.play('title');
     scene.tweens.add({ targets: gone, alpha: 0, duration: 250, onComplete: () => gone.destroy() });

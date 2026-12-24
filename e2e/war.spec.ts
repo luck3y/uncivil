@@ -18,7 +18,7 @@ const theWar = async (game: Game) => {
   await game.press('Play game');
   await game.press('Campaigns');
   await game.at('campaigns');
-  await game.press(/^The whole war/);
+  await game.press(/^The Whole War/);
   // a campaign fought by itself counts
   await game.sees(/^1 of 10 campaigns finished/);
   await game.press('Continue the war');
@@ -29,12 +29,12 @@ const theWar = async (game: Game) => {
   await game.press('Skip');
   await game.press(/^To the war/);
   await game.at('campaign');
-  await game.sees(/The whole war: campaign 2 of 10/);
+  await game.sees(/The Whole War: campaign 2 of 10/);
   // and it goes on from the main menu
   await game.open();
   await game.press('Continue');
   await game.at('campaign');
-  await game.sees(/The whole war: campaign 2 of 10/);
+  await game.sees(/The Whole War: campaign 2 of 10/);
 };
 
 test('the whole war goes on from one campaign to the next', async ({ game }) => theWar(game));

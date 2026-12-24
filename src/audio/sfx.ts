@@ -43,6 +43,9 @@ const MOUTH: Record<string, [number, number, number]> = {
   m: [260, 1000, 2200],
 };
 
+/** Where the zap of the vanishing crab starts, in Hz. The browser test listens for it. */
+const ZAP_FROM = 2637;
+
 const rand = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
 
 interface NoiseOpts {
@@ -77,7 +80,6 @@ export class SfxSynth {
 
   // ---- interface ----------------------------------------------------------
 
-  /** A soft beep for selecting units, pressing buttons and ending the turn. */
   /** A crab's laser eyes: a buzzing beam sweeping down in pitch. */
   laser(at: number, dur = 0.5) {
     this.tone(at, dur, 0.12, 'sawtooth', 1800, 240, 0.005);
@@ -85,6 +87,21 @@ export class SfxSynth {
     this.tone(at, dur * 0.6, 0.06, 'sine', 3600, 900, 0.003);
   }
 
+  /** The crab leaves in a hurry: a zap, and claws scuttling away. `near` is how close it was, from 0 to 1. */
+  vanish(at: number, near: number) {
+    const v = 0.3 + 0.7 * near;
+    this.tone(at, 0.2, 0.09 * v, 'sawtooth', ZAP_FROM, 180, 0.003);
+    this.tone(at, 0.13, 0.05 * v, 'square', 3900, 500, 0.003);
+    for (let i = 0; i < 5; i++) this.noise(at + i * 0.035 + rand(0, 0.015), 0.03, 0.4 * v, { type: 'highpass', freq: 3200, attack: 0.001 });
+    // the legs, faster and farther off all the time
+    let t = at + 0.2;
+    for (let i = 0; i < 14; i++) {
+      this.noise(t, 0.018, 0.75 * v * (1 - i / 15), { type: 'bandpass', freq: (i % 2 ? 2300 : 3000) + rand(0, 500), q: 5, attack: 0.001 });
+      t += 0.075 - i * 0.0028;
+    }
+  }
+
+  /** A soft beep for selecting units, pressing buttons and ending the turn. */
   beep(at: number) {
     this.tone(at, 0.16, 0.18, 'sine', 740, 740, 0.012);
     this.tone(at, 0.1, 0.04, 'sine', 1480, 1480, 0.012);

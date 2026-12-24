@@ -131,7 +131,7 @@ export const PLANS: Plan[] = [
   },
   {
     id: 'navy',
-    name: 'The navy and the coast',
+    name: 'The Navy and the Coast',
     army: 'Navy and coast',
     numeral: '',
     side: 'union',
@@ -261,7 +261,7 @@ export const PLANS: Plan[] = [
   },
   {
     id: 'confederate-coast',
-    name: 'Defenders of the coast',
+    name: 'Defenders of the Coast',
     army: 'The coast',
     numeral: '',
     side: 'confederate',
@@ -285,8 +285,8 @@ export const PLANS: Plan[] = [
   },
   {
     id: WAR,
-    name: 'The whole war',
-    army: 'The whole war',
+    name: 'The Whole War',
+    army: 'The Whole War',
     numeral: '',
     side: null,
     battles: null,

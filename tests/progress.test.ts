@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { answerRuleNews, battlesOf, campaignOf, finishedAs, getCampaign, inMarch, lockedBy, marching, nextBattle, openBattles, readCampaigns, recordBattle, replaceCampaign, restartWar, ruleNews, savedCampaign, standing, startCampaign, takeUpWar, warSoFar, warStep, type BattleRecord } from '../src/campaign';
+import { answerRuleNews, campaignOf, finishedAs, getCampaign, inMarch, lockedBy, marching, nextBattle, openBattles, readCampaigns, recordBattle, replaceCampaign, restartWar, ruleNews, savedCampaign, standing, startCampaign, takeUpWar, warSoFar, warStep, type BattleRecord } from '../src/campaign';
 import { packState } from '../src/engine/keep';
 import { createGame, STANDARD_RULES } from '../src/engine/rules';
 import type { Side } from '../src/engine/types';
@@ -69,9 +69,8 @@ describe('campaign medals', () => {
   });
 
   it('keeps the two sides of the whole war apart', () => {
-    fight(WAR, 'confederate');
+    for (const id of WAR_ORDER.confederate) fight(id, 'confederate');
     expect([campaignMedal(WAR, 'confederate').stars, campaignMedal(WAR, 'union').stars]).toEqual([3, 0]);
-    startCampaign(WAR, 'union', false);
     replaceCampaign(savedCampaign());
     expect([finishedAs(WAR, 'confederate'), finishedAs(WAR, 'union')]).toEqual([true, false]);
   });
@@ -87,9 +86,10 @@ describe('battle medals', () => {
   });
 
   it('gives the war medal for winning the war, once, and not for losing it', () => {
-    fight(WAR, 'union', () => null);
+    const war = (left?: () => null) => WAR_ORDER.union.forEach((id) => fight(id, 'union', left));
+    war(() => null);
     expect(awardCampaign(getCampaign()!)).toBeNull();
-    fight(WAR, 'union');
+    war();
     expect(awardCampaign(getCampaign()!)).toBe('union');
     expect(awardCampaign(getCampaign()!)).toBeNull();
     expect(honorFor('union')).not.toBeNull();
@@ -162,14 +162,6 @@ describe('the whole war, one campaign after another', () => {
     expect(campaignOf('virginia-1')).not.toBeNull();
     expect(campaignMedal('potomac-1', 'union').stars).toBe(3);
   });
-
-  it('leaves a whole war from before, which was one long campaign, to be finished', () => {
-    startCampaign(WAR, 'union', false);
-    recordBattle('fort-sumter-1861', won('union'));
-    replaceCampaign(JSON.parse(JSON.stringify(savedCampaign())));
-    expect(nextBattle(getCampaign()!)?.id).toBe('bull-run-1861');
-    expect([warStep('union')?.at, inMarch(WAR)]).toEqual([1, false]);
-  });
 });
 
 describe('campaigns', () => {
@@ -232,11 +224,10 @@ describe('saved progress', () => {
     expect(savedMedals()).toEqual(medals);
   });
 
-  it('loads the first kind of campaign, which kept only whether each battle was won', () => {
-    const { all, current } = readCampaigns({ side: 'union', won: { 'bull-run-1861': false, 'shiloh-1862': true }, annihilation: false, advanced: true });
-    expect(current).toBe(WAR);
-    expect(all[WAR]).toMatchObject({ side: 'union', advanced: ['zoc', 'flanking'], results: { 'bull-run-1861': { winner: 'confederate' }, 'shiloh-1862': { winner: 'union' } } });
-    expect(battlesOf(all[WAR])).toHaveLength(BATTLES.length);
+  it('has no campaign when what was saved is none', () => {
+    for (const junk of [null, 'x', { side: 'union', results: {} }, { all: { war: { side: 'union', results: {} } }, current: 'war', done: ['war', 'war:union'] }]) {
+      expect(readCampaigns(junk)).toMatchObject({ all: {}, done: [], march: null });
+    }
   });
 
   it('gives a medal won at the old tutorial to the new one', () => {
@@ -260,7 +251,7 @@ describe('saved progress', () => {
   it('offers the rules that became standard to an old campaign once, and not to a new one', () => {
     startCampaign('potomac-1', 'union', false, [...STANDARD_RULES]);
     expect(ruleNews()?.rules ?? []).toEqual([]);
-    replaceCampaign({ side: 'union', results: { 'bull-run-1861': won('union') }, annihilation: false, advanced: [] });
+    replaceCampaign({ current: 'potomac-1', all: { 'potomac-1': { side: 'union', results: { 'bull-run-1861': won('union') }, annihilation: false, advanced: [] } } });
     expect(ruleNews()?.rules).toEqual([...STANDARD_RULES]);
     answerRuleNews(true);
     expect(getCampaign()!.advanced).toEqual(expect.arrayContaining([...STANDARD_RULES]));

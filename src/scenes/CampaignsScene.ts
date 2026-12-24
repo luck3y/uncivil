@@ -253,11 +253,10 @@ export class CampaignsScene extends Phaser.Scene {
     ];
   }
 
-  /** The same for the whole war: carry on, or begin it, or fight it all again. And one from before it was made of campaigns can be finished. */
+  /** The same for the whole war: carry on, or begin it, or fight it all again. */
   private warActions(): ReturnType<CampaignsScene['actions']> {
     const side = this.side;
     const begun = !!warSoFar(side) || marching()?.side === side;
-    const old = campaignOf(WAR);
     const lead = (label: string, look: 'gold' | 'blue' | 'red' | undefined, as: boolean) => ({
       label,
       look,
@@ -266,38 +265,26 @@ export class CampaignsScene extends Phaser.Scene {
         void this.goOn();
       },
     });
-    return [
-      ...(!warStep(side)
-        ? [{
-            label: this.sure ? 'Erase all its campaigns?' : 'Start the war over',
-            look: this.sure ? ('red' as const) : undefined,
-            go: () => {
-              if (this.sure) {
-                const waiting = unfinishedBattle(this);
-                if (waiting?.campaign && WAR_ORDER[side].includes(waiting.plan)) dropBattle(this); // it belongs to the old war
-                restartWar(side);
-              }
-              const sure = !this.sure;
-              this.time.delayedCall(0, () => {
-                this.sure = sure;
-                this.draw(this.phone);
-              });
-            },
-          }]
-        : begun
-          ? [lead('Continue the war', 'gold', marching()?.side === side ? marching()!.lead : true)]
-          : [lead(side === 'union' ? 'Lead the Union' : 'Lead the Confederacy', side === 'union' ? 'blue' : 'red', true), lead('Watch the computer', undefined, false)]),
-      ...(old && planSide(old) === side
-        ? [{
-            label: nextBattle(old) ? `Finish the old one (${Object.keys(old.results).length}/${battlesIn(WAR).length})` : 'The old one\'s results',
-            go: () => {
-              music.unlock();
-              chooseCampaign(WAR);
-              this.scene.start('campaign');
-            },
-          }]
-        : []),
-    ];
+    return !warStep(side)
+      ? [{
+          label: this.sure ? 'Erase all its campaigns?' : 'Start the war over',
+          look: this.sure ? ('red' as const) : undefined,
+          go: () => {
+            if (this.sure) {
+              const waiting = unfinishedBattle(this);
+              if (waiting?.campaign && WAR_ORDER[side].includes(waiting.plan)) dropBattle(this); // it belongs to the old war
+              restartWar(side);
+            }
+            const sure = !this.sure;
+            this.time.delayedCall(0, () => {
+              this.sure = sure;
+              this.draw(this.phone);
+            });
+          },
+        }]
+      : begun
+        ? [lead('Continue the war', 'gold', marching()?.side === side ? marching()!.lead : true)]
+        : [lead(side === 'union' ? 'Lead the Union' : 'Lead the Confederacy', side === 'union' ? 'blue' : 'red', true), lead('Watch the computer', undefined, false)];
   }
 
   /** The whole war goes on, with the campaign that it has come to. */

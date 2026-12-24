@@ -74,9 +74,8 @@ export const PROMOTED_AT = 3;
 export const MERIT_MAX = 4;
 
 const KEY = 'uncivil.campaign';
-const other = (s: Side): Side => (s === 'union' ? 'confederate' : 'union');
 const isSide = (s: unknown): s is Side => s === 'union' || s === 'confederate';
-/** Every campaign begun, by plan, the one being played, and the plans that have been finished at least once. The whole war is there with the side led in it too, as "war:union". */
+/** Every campaign begun, by plan, the one being played, and the plans that have been finished at least once. */
 let all: Record<string, Campaign> = {};
 let current = WAR;
 let done: string[] = [];
@@ -96,30 +95,28 @@ function tallies(saved: unknown, min: number, max: number): Record<string, numbe
 
 type Saved = { current?: unknown; done?: unknown; march?: unknown; all?: Record<string, Parameters<typeof load>[0]> };
 
-/** The campaigns in a save. Before there were several, it was one campaign through the whole war. */
+/** The campaigns in a save. */
 export function readCampaigns(saved: unknown): { all: Record<string, Campaign>; current: string; done: string[]; march: March | null } {
   const s = (saved && typeof saved === 'object' ? saved : {}) as Saved;
-  const from = s.all && typeof s.all === 'object' ? s.all : { [WAR]: saved as Parameters<typeof load>[0] };
+  const from = s.all && typeof s.all === 'object' ? s.all : {};
   const out: Record<string, Campaign> = {};
-  for (const { id } of PLANS) {
+  for (const { id } of PLANS.filter((p) => p.id !== WAR)) {
     const c = load(from[id] ?? null, id);
     if (c) out[id] = c;
   }
   const finished = Array.isArray(s.done) ? s.done : [];
   const m = s.march as Partial<March> | null | undefined;
-  return { march: m && typeof m === 'object' && isSide(m.side) ? { side: m.side, lead: m.lead !== false } : null, all: out, current: typeof s.current === 'string' ? planOf(s.current).id : WAR, done: [...PLANS.map((p) => p.id).filter((id) => finished.includes(id) || (out[id] && !nextBattle(out[id]))), ...(['union', 'confederate'] as Side[]).filter((s) => finished.includes(`${WAR}:${s}`) || (out[WAR]?.side === s && !nextBattle(out[WAR]))).map((s) => `${WAR}:${s}`)] };
+  return { march: m && typeof m === 'object' && isSide(m.side) ? { side: m.side, lead: m.lead !== false } : null, all: out, current: typeof s.current === 'string' ? planOf(s.current).id : WAR, done: PLANS.map((p) => p.id).filter((id) => id !== WAR && (finished.includes(id) || (out[id] && !nextBattle(out[id])))) };
 }
 
 function loadAll(saved: unknown) {
   ({ all, current, done, march } = readCampaigns(saved));
 }
 
-function load(c: (Partial<Campaign> & { won?: Record<string, boolean> }) | null, plan: string): Campaign | null {
+function load(c: Partial<Campaign> | null, plan: string): Campaign | null {
   if (!c || !(c.side === null || isSide(c.side))) return null;
   const results: Record<string, BattleRecord> = {};
   for (const [id, r] of Object.entries(c.results ?? {})) if (isSide(r?.winner)) results[id] = r;
-  // older versions saved only whether the player won
-  if (c.side && !c.results) for (const [id, won] of Object.entries(c.won ?? {})) results[id] = { winner: won ? c.side : other(c.side) };
   const stars = (saved: unknown) => Object.fromEntries(Object.entries(tallies(saved, 0, MAX_STARS)).filter(([, n]) => n > 0));
   const veterans = stars(c.veterans);
   const veteranNews = Array.isArray(c.veteranNews) ? c.veteranNews.filter((v) => typeof v?.lineage === 'string' && typeof v.stars === 'number') : [];
@@ -159,7 +156,7 @@ export function lockedBy(plan: string): string | null {
 }
 
 /** Whether every battle of a campaign has been fought at least once, leading `side`. */
-export const finishedAs = (plan: string, side: Side): boolean => (plan === WAR ? done.includes(`${WAR}:${side}`) || WAR_ORDER[side].every((id) => done.includes(id)) : planOf(plan).side === side && done.includes(plan));
+export const finishedAs = (plan: string, side: Side): boolean => (plan === WAR ? WAR_ORDER[side].every((id) => done.includes(id)) : planOf(plan).side === side && done.includes(plan));
 
 /** The side whose campaigns a campaign belongs with. The whole war goes with the side led in it. */
 export const planSide = (c: Campaign | null): Side => (c && (planOf(c.plan).side ?? c.side)) || 'union';
@@ -347,7 +344,7 @@ export function recordBattle(id: string, result: BattleRecord, state?: GameState
   if (!again) campaign.order = [...campaign.order, id];
   if (state && campaignRule(campaign, 'veterans')) campaign.veteranNews = updateVeterans(campaign, state);
   if (state && campaignRule(campaign, 'generals')) campaign.careerNews = updateCareers(campaign, state);
-  if (!nextBattle(campaign)) done = [...new Set([...done, campaign.plan, ...(campaign.plan === WAR && campaign.side ? [`${WAR}:${campaign.side}`] : [])])];
+  if (!nextBattle(campaign)) done = [...new Set([...done, campaign.plan])];
   save();
 }
 
@@ -504,7 +501,7 @@ export const openBattles = (c: Campaign): Scenario[] => openIn(c.plan, c.results
 /** The same for any campaign, begun or not. An army's campaign that begins at Fort Sumter always begins there: it is the first shot of the war. */
 export function openIn(plan: string, results: Campaign['results']): Scenario[] {
   const left = battlesIn(plan).filter((b) => !results[b.id]);
-  if (plan !== WAR && left[0]?.id === 'fort-sumter-1861') return left.slice(0, 1);
+  if (left[0]?.id === 'fort-sumter-1861') return left.slice(0, 1);
   const open = (['East', 'West'] as Theater[]).map((t) => left.find((b) => theaterOf(b) === t)).filter((b): b is Scenario => !!b);
   return open.sort((a, b) => BATTLES.indexOf(a) - BATTLES.indexOf(b));
 }
