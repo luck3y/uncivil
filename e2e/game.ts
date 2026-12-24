@@ -106,6 +106,23 @@ export class Game {
     return w;
   }
 
+  /** Click the magnifying glass, which opens the search or puts it away. */
+  async glass() {
+    const at = await this.page.evaluate(() => {
+      type Thing = Phaser.GameObjects.Image & { list?: Thing[] };
+      const s = window.__game!.scene.getScenes(true)[0];
+      const find = (list: Thing[]): Thing | undefined => {
+        for (const o of list) {
+          const it = o.frame?.name === 'magnifier' ? o : find(o.list ?? []);
+          if (it) return it;
+        }
+      };
+      const m = find(s.children.list as Thing[])!.getWorldTransformMatrix();
+      return { x: m.tx - s.cameras.main.scrollX, y: m.ty };
+    });
+    await this.clickAt(at.x, at.y);
+  }
+
   /** Until the game has drawn itself this many times more. (Phaser's own events come for the frames that aren't drawn, too.) */
   frames(n: number) {
     return this.page.evaluate((left) => new Promise<void>((done) => {

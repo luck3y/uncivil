@@ -40,22 +40,12 @@ async function song(game: Game) {
 
 test('Chamberlain sings, and his chin moves with the words', async ({ game }) => song(game));
 
-/** Open the search with the magnifying glass, after the last of the tabs. */
-async function glass(game: Game) {
-  const at = await game.page.evaluate(() => {
-    const s = window.__game!.scene.getScene('gallery');
-    const i = s.children.list.find((o) => (o as Phaser.GameObjects.Image).frame?.name === 'magnifier') as Phaser.GameObjects.Image;
-    return { x: i.x - s.cameras.main.scrollX, y: i.y };
-  });
-  await game.clickAt(at.x, at.y);
-}
-
 async function finding(game: Game, phone: boolean) {
   await game.press('Intel');
   await game.press('Gallery');
   await game.at('gallery');
   await game.sees(/^All \(\d+\)$/); // the first tab, with everybody
-  await glass(game);
+  await game.glass();
   const box = game.page.getByRole('searchbox', { name: 'Search' });
   await expect(box).toBeFocused();
   await box.pressSequentially('bragg');
@@ -77,7 +67,7 @@ async function finding(game: Game, phone: boolean) {
   await expect(box).toBeHidden();
   await game.page.keyboard.press('Escape');
   await expect(box).toBeVisible();
-  await glass(game);
+  await game.glass();
   await expect(box).toHaveCount(0);
   await expect.poll(() => game.shows('Braxton Bragg')).toBe(false); // he is further down again
 }

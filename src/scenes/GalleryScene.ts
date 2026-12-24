@@ -14,8 +14,9 @@ import { loadCrab, CRAB_SPEAKER } from '../ui/crab';
 import { CARD_MIDDLE, crabPerson, drawnTag, personCard } from '../ui/personCard';
 import { crabSeen, getVolume } from '../ui/settings';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
-import { makeSearchBox, search, type SearchBox } from '../ui/search';
-import { makeButton, makeScrollbar, panel, picture, type Scrollbar } from '../ui/widgets';
+import { Finder } from '../ui/finder';
+import { search } from '../ui/search';
+import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 import { onTap } from '../ui/touch';
 import { onAction } from '../ui/controls';
 
@@ -57,9 +58,8 @@ export class GalleryScene extends Phaser.Scene {
   private phone: PhoneScreen | null = null;
   private at: Layout = DESKTOP;
   private tab: Tab | 'all' | 'music' = 'all';
-  /** The box to type a name in, while it is open, and what has been typed. */
-  private finder: SearchBox | null = null;
-  private typed = '';
+  /** The box to type a name in. */
+  private finder!: Finder;
   private heading: Phaser.GameObjects.Text | null = null;
   /** Where the box goes. */
   private finderAt = { x: 0, y: 0, w: 0, h: 0 };
@@ -93,8 +93,6 @@ export class GalleryScene extends Phaser.Scene {
     this.progress = null;
     this.foot = null;
     this.tab = 'all';
-    this.finder = null;
-    this.typed = '';
     this.row = 0;
     this.people = everyone();
     // a portrait nobody has written up in scenario/people.ts still shows, under its id
@@ -117,8 +115,12 @@ export class GalleryScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       off();
       sfx.hush();
-      this.finder?.remove();
-      this.finder = null;
+    });
+    this.finder = new Finder(this, {
+      at: () => this.finderAt,
+      hidden: () => !!this.detail || !!this.song || (!!phone && options()),
+      heading: () => this.heading,
+      changed: () => this.fromTheTop(),
     });
     // the row of tabs, with the magnifying glass after them; on a phone between the way back and the options
     const glass = phone ? 78 : 52;
@@ -144,8 +146,7 @@ export class GalleryScene extends Phaser.Scene {
     // in the place of the heading, or on a phone over the tabs
     this.finderAt = phone ? { x: bar.x, y: bar.y + 6, w: bar.step * TABS.length - 10, h: bar.h - 12 } : { x: 32, y: bar.y, w: 176, h: bar.h };
     const gx = bar.x + TABS.length * bar.step;
-    makeButton(this, gx, bar.y, glass - 8, bar.h, phone || picture(this, 'magnifier', gx + (glass - 8) / 2, bar.y + bar.h / 2, 1) ? '' : '?', () => this.toggleFinder());
-    picture(this, 'magnifier', gx + (glass - 8) / 2, bar.y + bar.h / 2, phone ? 2 : 1)?.setDepth(1);
+    this.finder.button(gx, bar.y, glass - 8, bar.h, phone ? 2 : 1);
     if (!phone) makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
 
     const [sx, sy, sh, drag] = phone ? [phone.right - 58, PHONE_TOP + 12, PHONE_BOTTOM - PHONE_TOP - 24, phone.w - 80] : [1204, 92, 536, 1180];
@@ -173,35 +174,8 @@ export class GalleryScene extends Phaser.Scene {
     onAction(this, 'right', () => step(1, this.at.rows));
     onAction(this, 'up', () => step(-1, -1));
     onAction(this, 'down', () => step(1, 1));
-    onAction(this, 'back', () => (this.song ? this.closeSong() : this.detail ? this.closeDetail() : this.finder ? this.toggleFinder() : this.scene.start('title')));
+    onAction(this, 'back', () => (this.song ? this.closeSong() : this.detail ? this.closeDetail() : this.finder.open ? this.finder.close() : this.scene.start('title')));
     choose(0);
-  }
-
-  /** Open the box to search with, or put it away, and everyone is back. */
-  private toggleFinder() {
-    if (this.detail || this.song) return;
-    if (this.finder) {
-      this.finder.remove();
-      this.finder = null;
-      this.typed = '';
-      return this.fromTheTop();
-    }
-    this.finder = makeSearchBox((typed) => {
-      this.typed = typed;
-      this.fromTheTop();
-    }, () => this.toggleFinder());
-    this.placeFinder();
-  }
-
-  /** Keep the box where it belongs on the canvas, whatever size that is on the page. It is out of sight behind somebody's page. */
-  private placeFinder() {
-    this.heading?.setVisible(!this.finder);
-    if (!this.finder) return;
-    if (this.detail || this.song) return this.finder.place(null);
-    const r = this.game.canvas.getBoundingClientRect();
-    const k = r.width / this.scale.width;
-    const { x, y, w, h } = this.finderAt;
-    this.finder.place({ x: r.left + (x - this.cameras.main.scrollX) * k, y: r.top + y * k, w: w * k, h: h * k });
   }
 
   /** Show what is on this tab from its first row on. */
@@ -213,7 +187,7 @@ export class GalleryScene extends Phaser.Scene {
 
   private on(tab: Tab | 'all' | 'music'): Person[] {
     const people = tab === 'all' ? this.people : this.people.filter((p) => p.tab === tab);
-    return search(people, this.typed, (p) => p.character.name, (p) => [p.character.title, p.years, ...p.about].join(' '));
+    return search(people, this.finder.typed, (p) => p.character.name, (p) => [p.character.title, p.years, ...p.about].join(' '));
   }
 
   private shown(): Person[] {
@@ -226,13 +200,13 @@ export class GalleryScene extends Phaser.Scene {
   }
 
   private tunes(): TuneDef[] {
-    return search(this.allTunes(), this.typed, (t) => t.title, (t) => t.note);
+    return search(this.allTunes(), this.finder.typed, (t) => t.title, (t) => t.note);
   }
 
   /** In the place of a list with nothing in it. */
   private nothing(grid: Phaser.GameObjects.Container) {
     const elsewhere = this.tab === 'all' ? 0 : this.on('all').length;
-    const says = `Nothing here for "${this.typed.trim()}".${elsewhere ? `\nThere ${elsewhere === 1 ? 'is 1 person' : `are ${elsewhere} people`} under All.` : ''}`;
+    const says = `Nothing here for "${this.finder.typed.trim()}".${elsewhere ? `\nThere ${elsewhere === 1 ? 'is 1 person' : `are ${elsewhere} people`} under All.` : ''}`;
     grid.add(this.add.text(GAME_W / 2, 320, says, { ...lettering(26, 'bold'), color: FAINT, align: 'center' }).setOrigin(0.5));
   }
 
@@ -280,7 +254,6 @@ export class GalleryScene extends Phaser.Scene {
   }
 
   update() {
-    this.placeFinder();
     this.foot?.setText(this.footText()); // Options can be open over the list, and turn the music off
     if (this.progress) this.progress.scaleX = music.current?.done ?? 0;
   }
@@ -349,7 +322,7 @@ export class GalleryScene extends Phaser.Scene {
 
   private showDetail(p: Person) {
     this.closeDetail();
-    this.finder?.leave();
+    this.finder.leave();
     // the crab's page brings its boss music
     if (p.character.id === CRAB_SPEAKER) music.play('crab');
     this.detail = personCard(this, p, {

@@ -3,6 +3,7 @@
 [![Test and deploy](https://github.com/luck3y/uncivil/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/luck3y/uncivil/actions/workflows/deploy.yml)
 [![Nightly tests](https://github.com/luck3y/uncivil/actions/workflows/tests.yml/badge.svg?event=schedule)](https://github.com/luck3y/uncivil/actions/workflows/tests.yml)
 [![Nightly Screen Tests](https://github.com/luck3y/uncivil/actions/workflows/nightly-screens.yml/badge.svg)](https://github.com/luck3y/uncivil/actions/workflows/nightly-screens.yml)
+[![Nightly balance](https://github.com/luck3y/uncivil/actions/workflows/nightly-balance.yml/badge.svg)](https://github.com/luck3y/uncivil/actions/workflows/nightly-balance.yml)
 [![Security](https://github.com/luck3y/uncivil/actions/workflows/security.yml/badge.svg)](https://github.com/luck3y/uncivil/actions/workflows/security.yml)
 [![GitHub Pages](https://img.shields.io/github/deployments/luck3y/uncivil/github-pages?label=GitHub%20Pages)](https://github.com/luck3y/uncivil/deployments)
 [![Game online](https://img.shields.io/website?url=https%3A%2F%2Funcivil.zaptillion.net&label=game&up_message=online&down_message=offline)](https://uncivil.zaptillion.net)
@@ -886,6 +887,7 @@ The string band (`src/audio/stringBand.ts`) is a guitar, a banjo and a fiddle, w
 | After a costly battle | Taps | Daniel Butterfield's arrangement, 1862; when both armies are below 20% of their strength |
 
 The Gallery opens on **All**, with a tab for each group after it. The magnifying glass after **Music** opens a box to search the tab you are on: people by name or, if nobody is called that, by what is said about them, such as a battle they were in; tunes by title or note (`src/ui/search.ts`).
+The same glass is on **Select battle**, **Achievements** and **Replays** (`src/ui/finder.ts`). It finds battles by name or, if none is called that, by state, date, commander or kind of unit; replays also by outcome, side and the day they were played.
 
 The Gallery's **Music** tab lists every tune with a button to play it. Joshua Chamberlain sings The Brevet Major General on his own page there, with his chin cut out of the portrait to flap along (`src/ui/cutoutMouth.ts`). The crab's joins them once Get crabby has been pressed.
 
@@ -972,6 +974,7 @@ src/
   ui/              Drawing (map tiles, counters, figures, portraits, the campaign maps and timeline), theme, buttons, settings
 scripts/
   simulate.ts    Headless AI-vs-AI balance testing
+  balance.ts     The same for many battles at a time, with a report on the way
 ```
 
 ### Adding a scenario

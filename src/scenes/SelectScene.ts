@@ -17,6 +17,8 @@ import { lettering, GAME_H, GAME_W, INK, INK_NUM, MAP_X, MAP_Y, SIDE_COLORS, TIL
 import { makePortrait } from '../ui/portraits';
 import { onTap } from '../ui/touch';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
+import { findBattles } from '../ui/battleSearch';
+import { Finder } from '../ui/finder';
 import type { BattleOptions } from './BattleScene';
 import { startOrAsk } from '../ui/giveUp';
 import { onAction } from '../ui/controls';
@@ -71,7 +73,15 @@ export class SelectScene extends Phaser.Scene {
   private seed = newRandomSeed();
   private detail: Phaser.GameObjects.Container | null = null;
   private rows: Row[] = [];
-  /** The first battle in view, and the one under the pointer. */
+  /** The battles in the list, by number: all of them, or those that fit what is typed in the search box. */
+  private list: number[] = [];
+  private finder!: Finder;
+  /** Where the box goes, and what makes the list anew after something was typed. */
+  private finderAt = { x: 32, y: 18, w: 290, h: 44 };
+  private refill = () => {};
+  private heading: Phaser.GameObjects.Components.Visible | null = null;
+  private nothing: Phaser.GameObjects.Text | null = null;
+  /** The place in the list of the first battle in view, and of the one under the pointer. */
   private top = 0;
   private hover = -1;
   /** The size of the names in the list, the same for all of them. */
@@ -90,6 +100,8 @@ export class SelectScene extends Phaser.Scene {
     this.detail = null;
     this.opened = false;
     this.asking = false;
+    this.list = findBattles('');
+    this.heading = null;
     const asked = BATTLES.findIndex((b) => b.id === data?.battle);
     if (asked >= 0) this.picked = asked;
     // back from a random battle: offer the same one again
@@ -99,12 +111,21 @@ export class SelectScene extends Phaser.Scene {
     }
     const phone = this.phone = phoneScreen(this, () => ({ battle: this.picked < BATTLES.length ? BATTLES[this.picked].id : randomBattleId(this.seed), open: this.opened }));
     drawBackdrop(this, phone);
-    if (!phone) drawHeading(this, 'Select battle');
+    if (!phone) this.heading = drawHeading(this, 'Select battle');
     music.play('title');
     const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
+    this.finder = new Finder(this, {
+      at: () => this.finderAt,
+      hidden: () => this.asking || this.opened || (!!phone && options()),
+      heading: () => this.heading,
+      changed: () => {
+        this.list = findBattles(this.finder.typed);
+        this.refill();
+      },
+    });
     if (phone) {
-      onAction(this, 'back', () => this.asking || (this.opened ? this.showPhoneList(phone) : this.scene.start('title')));
+      onAction(this, 'back', () => this.asking || (this.opened ? this.showPhoneList(phone) : this.finder.open ? this.finder.close() : this.scene.start('title')));
       this.phoneOptions = () => options.toggle(0, 0);
       // asked for one battle, or back from it: straight to its page
       if (data?.battle && data.open !== false) this.showPhoneBattle(phone);
@@ -114,11 +135,13 @@ export class SelectScene extends Phaser.Scene {
 
     panel(this, LIST.x, LIST.y, LIST.w, LIST.h);
     this.buildList();
+    this.finderAt = { x: 32, y: 18, w: 290, h: 44 };
+    this.finder.button(LIST.x + LIST.w - 44, 18, 44, 44);
     const under = ROW_Y + ROWS * ROW_H + 12;
     makeButton(this, ROW_X, under, LIST.w - 32, 44, 'Random battle', () => this.pick(BATTLES.length), { look: 'blue' });
     this.randomMark = this.add.rectangle(ROW_X, under, LIST.w - 32, 44).setOrigin(0).setStrokeStyle(4, 0xf0b92c);
     makeButton(this, LIST.x, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
-    onAction(this, 'back', () => this.asking || this.scene.start('title'));
+    onAction(this, 'back', () => this.asking || (this.finder.open ? this.finder.close() : this.scene.start('title')));
 
     panel(this, 400, 80, 850, 560);
     this.tip = this.add.text(0, 0, '', { ...lettering(14, 'bold'), color: INK, backgroundColor: '#ffd84a', padding: { x: 10, y: 6 } }).setDepth(50).setOrigin(0, 0.5).setVisible(false);
@@ -139,16 +162,18 @@ export class SelectScene extends Phaser.Scene {
   private showPhoneList(phone: PhoneScreen) {
     this.opened = false;
     this.phonePage(() => {
-      phoneBar(this, phone, 'Select battle', { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [
+      this.heading = phoneBar(this, phone, 'Select battle', { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [
+        { label: '', w: 78, picture: 'magnifier', go: () => this.finder.toggle() },
         { label: 'Random battle', w: 250, look: 'blue', go: () => this.pickPhone(BATTLES.length, phone) },
         { label: 'Options', w: 232, picture: 'gear', go: () => this.phoneOptions() },
       ]);
+      // over the name of the page
+      this.finderAt = { x: phone.left + 220, y: 13, w: phone.w - 220 - 10 - 232 - 250 - 78 - 3 * 12, h: 58 };
       const x = phone.left + 10;
       const w = phone.w - 20;
       const h = PHONE_BOTTOM - PHONE_TOP;
       panel(this, x, PHONE_TOP, w, h);
       // two battles to a row
-      const rows = Math.ceil(BATTLES.length / 2);
       const visible = 6;
       const rowH = (h - 28) / visible;
       const cell = (w - 86) / 2;
@@ -159,8 +184,9 @@ export class SelectScene extends Phaser.Scene {
         shown.destroy();
         shown = this.add.container(0, 0);
         holder.add(shown);
-        BATTLES.slice(top * 2, (top + visible) * 2).forEach((b, k) => {
-          const i = top * 2 + k;
+        if (!this.list.length) shown.add(this.nobody(x + w / 2, PHONE_TOP + h / 2, 28));
+        this.list.slice(top * 2, (top + visible) * 2).forEach((i, k) => {
+          const b = BATTLES[i];
           const bx = x + 16 + (k % 2) * cell;
           const by = PHONE_TOP + 14 + Math.floor(k / 2) * rowH;
           const picked = i === this.picked;
@@ -176,8 +202,9 @@ export class SelectScene extends Phaser.Scene {
           shown.add([box, title, date]);
         });
       };
-      const bar = makeScrollbar(this, x + w - 54, PHONE_TOP + 14, h - 28, { total: rows, visible, drag: w, onScroll: show });
-      const at = this.picked < BATTLES.length ? Math.floor(this.picked / 2) : 0;
+      const bar = makeScrollbar(this, x + w - 54, PHONE_TOP + 14, h - 28, { total: Math.ceil(this.list.length / 2), visible, drag: w, onScroll: show });
+      this.refill = () => bar.reset(Math.max(1, Math.ceil(this.list.length / 2)), Math.floor(this.list.indexOf(this.picked) / 2) - 2); // with the one picked in view
+      const at = Math.max(0, Math.floor(this.list.indexOf(this.picked) / 2));
       // where the list was, or at the battle last looked at
       const top = at >= this.phoneTop && at < this.phoneTop + visible ? this.phoneTop : at - 2;
       show(0);
@@ -194,6 +221,8 @@ export class SelectScene extends Phaser.Scene {
   /** One battle on a phone: its map and what it was about, or the armies, over the ways to play it. */
   private showPhoneBattle(phone: PhoneScreen) {
     this.opened = true;
+    this.heading = null;
+    this.finder.leave();
     const random = this.picked >= BATTLES.length;
     const battle = random ? randomBattleById(randomBattleId(this.seed)) : BATTLES[this.picked];
     const game = createGame(battle);
@@ -270,6 +299,7 @@ export class SelectScene extends Phaser.Scene {
     ruler.destroy();
     this.top = 0;
     this.hover = -1;
+    this.nothing = this.nobody(ROW_X + ROW_W / 2, ROW_Y + (ROWS * ROW_H) / 2, 18).setVisible(false);
     this.rows = Array.from({ length: Math.min(ROWS, BATTLES.length) }, (_, k) => {
       const y = ROW_Y + k * ROW_H;
       const box = this.add.rectangle(ROW_X, y, ROW_W, ROW_H - 3).setOrigin(0);
@@ -288,9 +318,19 @@ export class SelectScene extends Phaser.Scene {
       },
     });
 
+    this.refill = () => {
+      this.hover = -1;
+      this.bar.reset(Math.max(1, this.list.length));
+      this.top = 0;
+      const at = this.list.indexOf(this.picked);
+      if (at >= ROWS) this.bar.scrollTo(at - ROWS + 1);
+      this.drawRows();
+    };
+
     // a click picks a battle; dragging, as on a phone, moves the list
     const zone = this.add.zone(ROW_X, ROW_Y, ROW_W, this.rows.length * ROW_H).setOrigin(0).setInteractive({ useHandCursor: true });
     const at = (p: Phaser.Input.Pointer) => Phaser.Math.Clamp(Math.floor((p.worldY - ROW_Y) / ROW_H), 0, this.rows.length - 1) + this.top;
+    const battleAt = (p: Phaser.Input.Pointer): number | undefined => this.list[at(p)];
     let from: { y: number; top: number; dragged: boolean } | null = null;
     const pointAt = (i: number) => {
       if (i === this.hover) return;
@@ -300,7 +340,8 @@ export class SelectScene extends Phaser.Scene {
     zone.on('pointerdown', (p: Phaser.Input.Pointer) => (from = { y: p.worldY, top: this.top, dragged: false }));
     zone.on('pointermove', (p: Phaser.Input.Pointer) => {
       pointAt(at(p));
-      const where = whereFought(BATTLES[at(p)].id);
+      const under = battleAt(p);
+      const where = under === undefined ? null : whereFought(BATTLES[under].id);
       this.tip.setVisible(!!where && !p.wasTouch).setText(where?.state ?? '').setPosition(LIST.x + LIST.w + 6, ROW_Y + (at(p) - this.top) * ROW_H + (ROW_H - 3) / 2);
     });
     zone.on('pointerout', () => {
@@ -308,9 +349,11 @@ export class SelectScene extends Phaser.Scene {
       this.tip.setVisible(false);
     });
     zone.on('pointerup', (p: Phaser.Input.Pointer) => {
-      if (!from || from.dragged) return;
+      const battle = battleAt(p);
+      if (!from || from.dragged || battle === undefined) return;
       sfx.play((s, t) => s.beep(t));
-      this.pick(at(p));
+      this.finder.leave();
+      this.pick(battle);
     });
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
       if (!from) return;
@@ -327,26 +370,35 @@ export class SelectScene extends Phaser.Scene {
       pageUp: (i) => i - ROWS,
       pageDown: (i) => i + ROWS,
       first: () => 0,
-      last: () => BATTLES.length - 1,
+      last: () => this.list.length - 1,
     };
     for (const [action, to] of Object.entries(keys)) {
       onAction(this, action, (ev) => {
         ev.preventDefault(); // or the page scrolls as well
-        if (this.asking) return;
-        const next = Phaser.Math.Clamp(to(this.picked), 0, BATTLES.length - 1);
+        if (this.asking || !this.list.length) return;
+        // the random battle comes after the last; from one that is not in the list, to the first
+        const now = this.picked >= BATTLES.length ? this.list.length : this.list.indexOf(this.picked);
+        const next = this.list[now < 0 ? 0 : Phaser.Math.Clamp(to(now), 0, this.list.length - 1)];
         if (next !== this.picked) this.pick(next);
       });
     }
   }
 
+  /** What the list says when nothing fits. */
+  private nobody = (x: number, y: number, size: number) => this.add.text(x, y, 'No battle fits that.', { ...lettering(size), color: '#6b5d42' }).setOrigin(0.5);
+
   private drawRows() {
+    this.nothing?.setVisible(!this.list.length);
     this.rows.forEach(({ box, title, date }, k) => {
-      const i = this.top + k;
+      const i = this.list[this.top + k];
+      for (const o of [box, title, date]) o.setVisible(i !== undefined);
+      if (i === undefined) return;
       const picked = i === this.picked;
+      const pointed = this.top + k === this.hover;
       // the battles are in the order in which they were fought, so a number shows their place in the war
       title.setText(rowTitle(i)).setScale(this.nameScale);
       date.setText(monthOf(BATTLES[i].date));
-      box.setFillStyle(picked ? 0xffd84a : i === this.hover ? 0xfff6d8 : 0xe0d1a8, picked || i === this.hover ? 1 : 0.55);
+      box.setFillStyle(picked ? 0xffd84a : pointed ? 0xfff6d8 : 0xe0d1a8, picked || pointed ? 1 : 0.55);
       if (picked) box.setStrokeStyle(2, INK_NUM);
       else box.setStrokeStyle();
     });
@@ -356,8 +408,9 @@ export class SelectScene extends Phaser.Scene {
   private pick(i: number) {
     this.picked = i;
     this.randomMark.setVisible(i >= BATTLES.length);
-    if (i < this.top) this.bar.scrollTo(i);
-    else if (i < BATTLES.length && i >= this.top + ROWS) this.bar.scrollTo(i - ROWS + 1);
+    const at = this.list.indexOf(i);
+    if (at >= 0 && at < this.top) this.bar.scrollTo(at);
+    else if (at >= this.top + ROWS) this.bar.scrollTo(at - ROWS + 1);
     this.drawRows();
     this.showDetail();
   }

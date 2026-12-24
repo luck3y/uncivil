@@ -1,13 +1,11 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { difficultyName } from '../engine/difficulty';
 import { ADVANCED_RULES, LOOSE_RULES, strength, VIEW_RULES } from '../engine/rules';
 import type { GameState, Side } from '../engine/types';
 import { endOf, type Replay } from '../replay';
 import { dropReplay, fileName, keepReplay, KEPT, readReplay, replayFile, replays } from '../replays';
 import { download, pickFile } from '../saves';
-import { findBattle } from '../scenario/index';
 import { drawTerrain } from '../ui/draw';
 import { canFilm, Film, shoot } from '../ui/film';
 import { askFilm, filmProgress, megabytes } from '../ui/filmBox';
@@ -19,29 +17,19 @@ import { onTap } from '../ui/touch';
 import { makeButton, makeScrollbar, panel } from '../ui/widgets';
 import { watchReplay } from './resume';
 import { onAction, type Heard } from '../ui/controls';
+import { Finder } from '../ui/finder';
+import { findReplays, outcome, played, titleOf, whenOf } from '../ui/replayWords';
 
 const LIST = { x: 30, y: 80, w: 380, h: 560 };
 const BOX = { x: 424, y: 80, w: 826, h: 560 };
 const FAINT = '#6b5d42';
 
-const titleOf = (r: Replay) => findBattle(r.battle)?.title ?? r.battle;
-
-const whenOf = (r: Replay) => new Date(r.when).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-
-/** How it came out, in two or three words: for the player if there was one. */
-function outcome(r: Replay): string {
-  if (!r.result) return r.crab ? 'The crab won' : 'Not finished';
-  if (r.mode === 'union' || r.mode === 'confederate') return r.result.winner === r.mode ? 'Victory' : 'Defeat';
-  return `${SIDE_COLORS[r.result.winner].name} won`;
-}
-
-const played = (r: Replay): string =>
-  r.mode === 'hotseat' ? 'Two players' : r.mode === 'watch' ? 'The computer played both sides' : `You led the ${SIDE_COLORS[r.mode].name}, against the computer on ${difficultyName(r.changed?.at(-1)?.[1] ?? r.difficulty)}`;
-
 /** The latest battles, to be watched again: a list of them, and beside it what the one picked was like. */
 export class ReplaysScene extends Phaser.Scene {
   private phone: PhoneScreen | null = null;
+  /** The replays in the list: all of them, or those that fit what is typed in the search box. */
   private list: Replay[] = [];
+  private finder!: Finder;
   private picked = 0;
   private listRow = 0;
   private page: Phaser.GameObjects.GameObject[] = [];
@@ -63,14 +51,20 @@ export class ReplaysScene extends Phaser.Scene {
     this.list = replays();
     this.picked = Phaser.Math.Clamp(data?.picked ?? 0, 0, Math.max(0, this.list.length - 1));
     if (!data?.picked) this.listRow = 0;
-    const phone = (this.phone = phoneScreen(this, () => ({ picked: this.picked })));
+    const phone = (this.phone = phoneScreen(this, () => ({ picked: this.place() })));
     drawBackdrop(this, phone);
-    if (!phone) drawHeading(this, 'Replays');
+    let heading: Phaser.GameObjects.Text | null = phone ? null : drawHeading(this, 'Replays');
     music.play('title');
     const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
+    this.finder = new Finder(this, {
+      at: () => (phone ? { x: phone.left + 220, y: 13, w: phone.w - 220 - 10 - 232 - 230 - 78 - 3 * 12, h: 58 } : { x: 32, y: 18, w: 320, h: 44 }),
+      hidden: () => !this.input.enabled || (!!phone && options()),
+      heading: () => heading,
+      changed: () => this.refind(),
+    });
     const back = () => this.scene.start('title');
-    onAction(this, 'back', back);
+    onAction(this, 'back', () => (this.finder.open ? this.finder.close() : back()));
     onAction(this, 'next', () => this.watch());
     const turn = (by: number) => (ev: Heard) => {
       ev.preventDefault(); // or the page scrolls as well
@@ -79,18 +73,38 @@ export class ReplaysScene extends Phaser.Scene {
     onAction(this, 'up', turn(-1));
     onAction(this, 'down', turn(1));
     if (phone) {
-      phoneBar(this, phone, 'Replays', { label: 'Menu', w: 196, picture: 'back', go: back }, [
+      heading = phoneBar(this, phone, 'Replays', { label: 'Menu', w: 196, picture: 'back', go: back }, [
+        { label: '', w: 78, picture: 'magnifier', go: () => this.finder.toggle() },
         { label: 'Load a file', w: 230, look: 'blue', go: () => void this.loadFile() },
         { label: 'Options', w: 232, picture: 'gear', go: () => options.toggle(0, 0) },
       ]);
     } else {
+      this.finder.button(LIST.x + LIST.w - 44, 18, 44, 44);
       makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', back);
       makeButton(this, 204, GAME_H - 64, 206, 46, 'Load from a file', () => void this.loadFile(), { look: 'blue' });
     }
     this.draw();
   }
 
+  /** Which of all the replays the one picked is, whatever is typed. */
+  private place(): number {
+    const r = this.list[this.picked];
+    return r ? Math.max(0, replays().findIndex((o) => o.when === r.when && o.seed === r.seed)) : 0;
+  }
+
+  /** Something else is typed: what fits, with the same replay picked if it is still there. */
+  private refind() {
+    const r = this.list[this.picked];
+    this.list = findReplays(replays(), this.finder.typed);
+    this.picked = r ? Math.max(0, this.list.findIndex((o) => o.when === r.when && o.seed === r.seed)) : 0;
+    this.listRow = 0;
+    this.sure = false;
+    this.says = '';
+    this.draw();
+  }
+
   private go(i: number) {
+    this.finder.leave();
     this.picked = i;
     this.sure = false;
     this.says = '';
@@ -102,7 +116,7 @@ export class ReplaysScene extends Phaser.Scene {
     const r = this.list[this.picked];
     if (!r || !this.end(r)) return;
     music.unlock();
-    watchReplay(this, r, { scene: 'replays', data: { picked: this.picked }, label: 'Back to the replays' });
+    watchReplay(this, r, { scene: 'replays', data: { picked: this.place() }, label: 'Back to the replays' });
   }
 
   /** Ask what a video of it is to show, make it, and hand it to the player. */
@@ -124,7 +138,7 @@ export class ReplaysScene extends Phaser.Scene {
     if (!options) return;
     const film = new Film(options);
     const box = filmProgress();
-    const from = { scene: 'replays', data: { picked: this.picked }, label: '' };
+    const from = { scene: 'replays', data: { picked: this.place() }, label: '' };
     try {
       const video = await shoot(game, film, () => watchReplay(this, r, from, film), () => {
         for (const s of game.scene.getScenes(true)) if (s !== this) s.scene.start(from.scene, from.data);
@@ -149,6 +163,7 @@ export class ReplaysScene extends Phaser.Scene {
     if (typeof r === 'string') this.says = r;
     else {
       const kept = keepReplay(r);
+      this.finder.close(); // it may not fit what is typed
       this.list = replays();
       const at = this.list.findIndex((o) => o.when === r.when && o.seed === r.seed);
       if (kept && at >= 0) this.picked = at;
@@ -191,7 +206,7 @@ export class ReplaysScene extends Phaser.Scene {
     panel(this, x, y, w, h);
     const size = this.phone ? 23 : 17;
     if (!this.list.length) {
-      this.add.text(x + w / 2, y + h / 2, 'No replays yet', { ...lettering(size + 2, 'bold'), color: FAINT }).setOrigin(0.5);
+      this.add.text(x + w / 2, y + h / 2, this.finder.typed && replays().length ? 'No replay fits that.' : 'No replays yet', { ...lettering(size + 2, 'bold'), color: FAINT }).setOrigin(0.5);
       return;
     }
     const room = h - 28;
@@ -236,6 +251,7 @@ export class ReplaysScene extends Phaser.Scene {
     const bh = phone ? 66 : 48;
     const note = (ty: number) => this.says && this.add.text(x + 24, ty, this.says, { ...lettering(phone ? 22 : 16, 'bold'), color: '#8f2a1c' }).setOrigin(0, 1).setWordWrapWidth(w - 48);
     if (!r) {
+      if (this.finder.typed && replays().length) return;
       this.add
         .text(x + w / 2, y + h / 2, `Every battle you finish is kept here, up to the last ${KEPT}, so that you can watch it again move by move.\n\nFight one, or load a replay that somebody gave you.`, { ...lettering(phone ? 26 : 20), color: INK, align: 'center', lineSpacing: 5 })
         .setOrigin(0.5)
@@ -308,7 +324,7 @@ export class ReplaysScene extends Phaser.Scene {
     makeButton(this, at(2), by, third, bh, this.sure ? 'Really delete?' : 'Delete', () => {
       if (this.sure) {
         dropReplay(r);
-        this.list = replays();
+        this.list = findReplays(replays(), this.finder.typed);
         this.picked = Math.min(this.picked, Math.max(0, this.list.length - 1));
       }
       this.sure = !this.sure;

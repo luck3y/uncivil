@@ -16,6 +16,10 @@ import { startOrAsk } from '../ui/giveUp';
 import { onAction, type Heard } from '../ui/controls';
 
 /** The campaigns, and beside them the medals of the one picked. */
+import { aboutBattle } from '../ui/battleSearch';
+import { Finder } from '../ui/finder';
+import { search } from '../ui/search';
+
 const LIST = { x: 30, y: 80, w: 324, h: 560 };
 const BOX = { x: 366, y: 80, w: 884, h: 560 };
 const TABS_H = 54;
@@ -58,6 +62,7 @@ export class AchievementsScene extends Phaser.Scene {
   private side: Whose = 'all';
   /** What the medals in the right pane are for: the campaign, and then its battles. */
   private cells: (Whole | Battle)[] = [];
+  private finder!: Finder;
   private page: Phaser.GameObjects.GameObject[] = [];
   /** The first row in sight of the list, when it scrolls. */
   private listRow = 0;
@@ -72,10 +77,16 @@ export class AchievementsScene extends Phaser.Scene {
     this.page = [];
     const phone = (this.phone = phoneScreen(this));
     drawBackdrop(this, phone);
-    if (!phone) drawHeading(this, 'Achievements');
+    let heading: Phaser.GameObjects.Text | null = phone ? null : drawHeading(this, 'Achievements');
     music.play('title');
     const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
+    this.finder = new Finder(this, {
+      at: () => (phone ? { x: phone.left + 220, y: 13, w: phone.w - 220 - 10 - 232 - 260 - 78 - 3 * 12, h: 58 } : { x: 32, y: 18, w: 264, h: 44 }),
+      hidden: () => this.asking || !!this.detail || (!!phone && options()),
+      heading: () => heading,
+      changed: () => this.draw(),
+    });
 
     const step = (by: number) => this.detail && this.detail.name !== 'box' && this.showDetail((Number(this.detail.name) + by + this.cells.length) % this.cells.length);
     onAction(this, 'left', () => step(-1));
@@ -88,13 +99,15 @@ export class AchievementsScene extends Phaser.Scene {
     };
     onAction(this, 'up', turn(-1));
     onAction(this, 'down', turn(1));
-    onAction(this, 'back', () => this.asking || (this.detail ? this.closeDetail() : this.scene.start('title')));
+    onAction(this, 'back', () => this.asking || (this.detail ? this.closeDetail() : this.finder.open ? this.finder.close() : this.scene.start('title')));
     if (phone) {
-      phoneBar(this, phone, 'Achievements', { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [
+      heading = phoneBar(this, phone, 'Achievements', { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [
+        { label: '', w: 78, picture: 'magnifier', go: () => this.finder.toggle() },
         { label: 'Medal box', w: 260, picture: 'medal', look: 'gold', go: () => this.showBox() },
         { label: 'Options', w: 232, picture: 'gear', go: () => options.toggle(0, 0) },
       ]);
     } else {
+      this.finder.button(LIST.x + LIST.w - 44, 18, 44, 44);
       makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
       makeButton(this, GAME_W - 250, GAME_H - 64, 220, 46, 'Medal box', () => this.showBox(), { look: 'gold', fontSize: 19 });
     }
@@ -102,6 +115,7 @@ export class AchievementsScene extends Phaser.Scene {
   }
 
   private go(to: { plan?: string; side?: Whose }) {
+    this.finder.leave();
     // after this click has run its course: the page under it is about to go
     this.time.delayedCall(0, () => {
       if (to.side && to.side !== this.side) {
@@ -118,7 +132,8 @@ export class AchievementsScene extends Phaser.Scene {
     for (const o of this.page) o.destroy();
     const before = new Set(this.children.list);
     const plan = listFor(this.side).find((p) => p.id === this.picked)!;
-    this.cells = [...wholes(plan, this.side), ...medalsIn(this.picked)];
+    const all: (Whole | Battle)[] = [...wholes(plan, this.side), ...medalsIn(this.picked)];
+    this.cells = search(all, this.finder.typed, (c) => ('plan' in c ? c.plan.name : c.title), (c) => ('plan' in c ? 'Campaign medal' : aboutBattle(c)));
     const { phone } = this;
     if (phone) {
       const h = PHONE_BOTTOM - PHONE_TOP;
@@ -214,6 +229,7 @@ export class AchievementsScene extends Phaser.Scene {
     const room = w - 74;
     const cols = Math.floor(room / (phone ? 250 : 200));
     const cellW = room / cols;
+    if (!this.cells.length) this.add.text(x + w / 2, y + h / 2, 'No medal here fits that.', { ...lettering(phone ? 26 : 20), color: FAINT }).setOrigin(0.5);
     const visible = 2;
     const cellH = (h - head - 12) / visible;
     const show = this.rows((top) =>
