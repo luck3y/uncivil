@@ -19,7 +19,7 @@
 
 [![The main menu: a cannon looks out over a field, where two armies face each other in the smoke](docs/main-menu.png)](https://uncivil.zaptillion.net)
 
-A browser-based, turn-based tactics game of the American Civil War. Learn the basics at a **camp of instruction**, then
+A turn-based tactics game of the American Civil War. Learn the basics at a **camp of instruction**, then
 fight the war's battles, 60 of them from Fort Sumter to Appomattox, one at a time or as a campaign. Play either side against the computer, play two players on one
 screen, or watch the computer play itself.
 
