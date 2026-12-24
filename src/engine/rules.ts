@@ -385,7 +385,11 @@ export const isDark = (state: GameState): boolean => !!state.scenario.dark && st
 /** Whether it is raining too hard to keep powder dry. */
 export const isStorm = (state: GameState): boolean => !!state.scenario.storm && state.turn >= state.scenario.storm.from;
 
-export function attackRange(state: GameState, unit: Unit, from: Point): { min: number; max: number } {
+/** What is said of guns that fire over a hill (Scenario.blindFire), if this unit is one of them. */
+export const blindFire = (state: GameState, u: { id: string }) => (state.scenario.blindFire?.units.includes(u.id) ? state.scenario.blindFire : undefined);
+
+/** `blind`: also as far as it can fire without seeing its target. */
+export function attackRange(state: GameState, unit: Unit, from: Point, blind = true): { min: number; max: number } {
   const s = UNIT_STATS[unit.type];
   if (state.scenario.unarmed?.includes(unit.id)) return { min: 1, max: 1 };
   if (isMortar(state, unit)) return MORTAR_RANGE;
@@ -394,7 +398,7 @@ export function attackRange(state: GameState, unit: Unit, from: Point): { min: n
   if (hasBonus(state, unit, 'guns')) max += 1;
   // out of ammunition: the bayonet, for those who have one
   if (isOut(state, { ...unit, x: from.x, y: from.y })) return { min: 1, max: s.guns ? 0 : 1 };
-  return { min: s.minRange, max };
+  return { min: s.minRange, max: blind ? Math.max(max, blindFire(state, unit)?.range ?? 0) : max };
 }
 
 /** Can this unit attack at all from `from`, given whether it has moved? */
@@ -450,6 +454,7 @@ export function computeDamage(
     ramFactor(state, attacker, defender) *
     (isDark(state) && manhattan(attacker, defender) > 1 ? 1 - state.scenario.dark!.cut : 1) *
     (isStorm(state) && (manhattan(attacker, defender) > 1 || attacker.side !== state.active) ? 1 - state.scenario.storm!.cut : 1) *
+    (blindFire(state, attacker) && manhattan(attacker, defender) > attackRange(state, attacker, attacker, false).max ? 1 - blindFire(state, attacker)!.cut : 1) *
     (PITS.includes(ground) && !PITS.includes(terrainAt(state, attacker.x, attacker.y)) ? CRATER_TRAP : 1) *
     difficultyFactor(state, attacker.side, defender.side) *
     flankFactor(state, attacker, defender) *
@@ -523,7 +528,7 @@ export const spent = (state: GameState, u: Unit): boolean => !!u.replied && hasR
 export function canCounter(state: GameState, _attacker: Unit, attackerPos: Point, defender: Unit): boolean {
   const ds = UNIT_STATS[defender.type];
   if (ds.indirect || defender.stunned || spent(state, defender) || outOfItsLine(state, defender, _attacker)) return false;
-  const { min, max } = attackRange(state, defender, defender);
+  const { min, max } = attackRange(state, defender, defender, false);
   const d = manhattan(attackerPos, defender);
   return d >= min && d <= max;
 }

@@ -31,7 +31,7 @@ const HANDICAP: Record<string, Partial<Record<Mix, number | [number, number]>>> 
   'seven-pines-1862': { c: 0.97, z: 0.97, f: 0.99, zr: [1, 0.96], zfr: [1, 0.97] },
   'memphis-1862': { z: 0.991, zr: 0.98, fr: 0.99, zfr: 0.978 },
   'gaines-mill-1862': { z: 0.932, zf: 0.96, zr: 0.964, zfr: 0.97 },
-  'malvern-hill-1862': { f: 0.913, zf: 0.915, fr: 0.915, zfr: 0.906 },
+  'malvern-hill-1862': { z: 0.985, f: 0.913, zf: 0.915, fr: 0.915, zfr: 0.906 },
   'second-bull-run-1862': { z: 1.039, f: 1.01, zf: 1.04, zr: 1.087, zfr: 1.07 },
   'chantilly-1862': { z: [0.96, 0.96], zr: 0.97, zfr: 0.949 },
   'antietam-1862': { z: 1.068, f: 1.051, zf: 1.049, r: 0.984, zr: 1.076, fr: 1.053, zfr: 1.098 },

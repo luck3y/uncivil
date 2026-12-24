@@ -325,6 +325,11 @@ export interface Scenario {
   rifles?: string[];
   /** Boats with a heavy mortar, which throws shells far (MORTAR_RANGE), but only at the land. Give them in `aground` too. */
   mortars?: string[];
+  /**
+   * Guns that also fire over a hill at what they cannot see, out to `range` tiles. Beyond their usual range a hit does `cut`
+   * (0-1) less damage, and they don't fire back.
+   */
+  blindFire?: { units: string[]; range: number; cut: number };
   /** Ships that are aground or at anchor: they can fire, but not move. */
   aground?: string[];
   /** Who laid the torpedoes (the 'mines' tiles). Their own ships know the way through. */

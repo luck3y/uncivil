@@ -73,6 +73,8 @@ export const MALVERN_HILL: Scenario = {
   noRoutWhileWaiting: ['union', 'confederate'],
   objectives: [],
   contest: { ...CREST, name: 'The crest' },
+  // from the river to the fields in front of the crest
+  blindFire: { units: ['u_aroostook', 'u_galena'], range: 7, cut: 0.25 },
 
   units: [
     // ---- Union: Sykes's regulars, on the left above Turkey Run ----
@@ -96,16 +98,16 @@ export const MALVERN_HILL: Scenario = {
     { id: 'u_aroostook', side: 'union', type: 'gunboat', name: 'USS Aroostook and Jacob Bell', leader: 'Their captains', x: 7, y: 13, hp: 80, order: { kind: 'hold', radius: 1 } },
 
     // ---- Confederate: Huger's men, who got here without Huger ----
-    { id: 'c_armistead', side: 'confederate', type: 'infantry', name: "Huger's 4th Brigade (Armistead)", leader: 'Brig. Gen. Lewis Armistead', x: 8, y: 3, hp: 77, order: wait(3) },
-    { id: 'c_wright', side: 'confederate', type: 'infantry', name: "Huger's 3rd Brigade (Wright)", leader: 'Brig. Gen. Ambrose Wright', x: 6, y: 2, hp: 77, order: wait(5) },
-    { id: 'c_pegram', side: 'confederate', type: 'artillery', name: 'Guns of the Right (Pegram)', leader: 'Capt. William Pegram', x: 7, y: 3, hp: 69, order: at(7, 4, 1) },
+    { id: 'c_armistead', side: 'confederate', type: 'infantry', name: "Huger's 4th Brigade (Armistead)", leader: 'Brig. Gen. Lewis Armistead', x: 8, y: 3, hp: 83, order: wait(3) },
+    { id: 'c_wright', side: 'confederate', type: 'infantry', name: "Huger's 3rd Brigade (Wright)", leader: 'Brig. Gen. Ambrose Wright', x: 6, y: 2, hp: 83, order: wait(5) },
+    { id: 'c_pegram', side: 'confederate', type: 'artillery', name: 'Guns of the Right (Pegram)', leader: 'Capt. William Pegram', x: 7, y: 3, hp: 75, order: at(7, 4, 1) },
     // ---- Confederate: D. H. Hill, listening for a yell ----
-    { id: 'c_gordon', side: 'confederate', type: 'infantry', name: "D. H. Hill's 1st Brigade (Gordon)", leader: 'Col. John B. Gordon', x: 10, y: 2, hp: 77, order: wait(6) },
-    { id: 'c_tew', side: 'confederate', type: 'infantry', name: "D. H. Hill's 2nd Brigade (Tew)", leader: 'Col. Charles Tew', x: 12, y: 1, hp: 77, order: wait(6) },
-    { id: 'c_garland', side: 'confederate', type: 'infantry', name: "D. H. Hill's 3rd Brigade (Garland)", leader: 'Brig. Gen. Samuel Garland', x: 13, y: 2, hp: 77, order: wait(6) },
-    { id: 'c_colquitt', side: 'confederate', type: 'infantry', name: "D. H. Hill's 4th Brigade (Colquitt)", leader: 'Col. Alfred Colquitt', x: 14, y: 1, hp: 77, order: wait(6) },
-    { id: 'c_ripley', side: 'confederate', type: 'infantry', name: "D. H. Hill's 5th Brigade (Ripley)", leader: 'Brig. Gen. Roswell Ripley', x: 12, y: 3, hp: 61, order: wait(6) },
-    { id: 'c_poague', side: 'confederate', type: 'artillery', name: 'Guns of the Left (Poague)', leader: 'Capt. William Poague', x: 16, y: 3, hp: 69, order: at(16, 4, 1) },
+    { id: 'c_gordon', side: 'confederate', type: 'infantry', name: "D. H. Hill's 1st Brigade (Gordon)", leader: 'Col. John B. Gordon', x: 10, y: 2, hp: 83, order: wait(6) },
+    { id: 'c_tew', side: 'confederate', type: 'infantry', name: "D. H. Hill's 2nd Brigade (Tew)", leader: 'Col. Charles Tew', x: 12, y: 1, hp: 83, order: wait(6) },
+    { id: 'c_garland', side: 'confederate', type: 'infantry', name: "D. H. Hill's 3rd Brigade (Garland)", leader: 'Brig. Gen. Samuel Garland', x: 13, y: 2, hp: 83, order: wait(6) },
+    { id: 'c_colquitt', side: 'confederate', type: 'infantry', name: "D. H. Hill's 4th Brigade (Colquitt)", leader: 'Col. Alfred Colquitt', x: 14, y: 1, hp: 83, order: wait(6) },
+    { id: 'c_ripley', side: 'confederate', type: 'infantry', name: "D. H. Hill's 5th Brigade (Ripley)", leader: 'Brig. Gen. Roswell Ripley', x: 12, y: 3, hp: 66, order: wait(6) },
+    { id: 'c_poague', side: 'confederate', type: 'artillery', name: 'Guns of the Left (Poague)', leader: 'Capt. William Poague', x: 16, y: 3, hp: 75, order: at(16, 4, 1) },
   ],
 
   reinforcements: [
@@ -127,32 +129,32 @@ export const MALVERN_HILL: Scenario = {
     {
       turn: 4, side: 'confederate',
       units: [
-        { id: 'c_mahone', side: 'confederate', type: 'infantry', name: "Huger's 2nd Brigade (Mahone)", leader: 'Brig. Gen. William Mahone', x: 6, y: 0, hp: 61 },
-        { id: 'c_cobb', side: 'confederate', type: 'infantry', name: "Magruder's 2nd Brigade (Cobb)", leader: 'Brig. Gen. Howell Cobb', x: 4, y: 1, hp: 61 },
+        { id: 'c_mahone', side: 'confederate', type: 'infantry', name: "Huger's 2nd Brigade (Mahone)", leader: 'Brig. Gen. William Mahone', x: 6, y: 0, hp: 66 },
+        { id: 'c_cobb', side: 'confederate', type: 'infantry', name: "Magruder's 2nd Brigade (Cobb)", leader: 'Brig. Gen. Howell Cobb', x: 4, y: 1, hp: 66 },
       ],
     },
     {
       turn: 6, side: 'confederate',
       units: [
-        { id: 'c_barksdale', side: 'confederate', type: 'infantry', name: "Magruder's 3rd Brigade (Barksdale)", leader: 'Col. William Barksdale', x: 6, y: 0, hp: 77 },
-        { id: 'c_gtanderson', side: 'confederate', type: 'infantry', name: "D. R. Jones's 2nd Brigade (Anderson)", leader: 'Col. George T. Anderson', x: 5, y: 0, hp: 77 },
-        { id: 'c_toombs', side: 'confederate', type: 'infantry', name: "D. R. Jones's 1st Brigade (Toombs)", leader: 'Brig. Gen. Robert Toombs', x: 7, y: 0, hp: 61 },
+        { id: 'c_barksdale', side: 'confederate', type: 'infantry', name: "Magruder's 3rd Brigade (Barksdale)", leader: 'Col. William Barksdale', x: 6, y: 0, hp: 83 },
+        { id: 'c_gtanderson', side: 'confederate', type: 'infantry', name: "D. R. Jones's 2nd Brigade (Anderson)", leader: 'Col. George T. Anderson', x: 5, y: 0, hp: 83 },
+        { id: 'c_toombs', side: 'confederate', type: 'infantry', name: "D. R. Jones's 1st Brigade (Toombs)", leader: 'Brig. Gen. Robert Toombs', x: 7, y: 0, hp: 66 },
       ],
     },
     {
       turn: 8, side: 'confederate',
       units: [
-        { id: 'c_ransom', side: 'confederate', type: 'infantry', name: "Huger's 1st Brigade (Ransom)", leader: 'Brig. Gen. Robert Ransom', x: 3, y: 0, hp: 77 },
-        { id: 'c_semmes', side: 'confederate', type: 'infantry', name: "McLaws's 1st Brigade (Semmes)", leader: 'Brig. Gen. Paul Semmes', x: 5, y: 0, hp: 53 },
-        { id: 'c_kershaw', side: 'confederate', type: 'infantry', name: "McLaws's 4th Brigade (Kershaw)", leader: 'Brig. Gen. Joseph Kershaw', x: 6, y: 0, hp: 61 },
+        { id: 'c_ransom', side: 'confederate', type: 'infantry', name: "Huger's 1st Brigade (Ransom)", leader: 'Brig. Gen. Robert Ransom', x: 3, y: 0, hp: 83 },
+        { id: 'c_semmes', side: 'confederate', type: 'infantry', name: "McLaws's 1st Brigade (Semmes)", leader: 'Brig. Gen. Paul Semmes', x: 5, y: 0, hp: 57 },
+        { id: 'c_kershaw', side: 'confederate', type: 'infantry', name: "McLaws's 4th Brigade (Kershaw)", leader: 'Brig. Gen. Joseph Kershaw', x: 6, y: 0, hp: 66 },
       ],
     },
     {
       turn: 9, side: 'confederate',
       units: [
-        { id: 'c_trimble', side: 'confederate', type: 'infantry', name: "Ewell's 7th Brigade (Trimble)", leader: 'Brig. Gen. Isaac Trimble', x: 12, y: 0, hp: 61 },
-        { id: 'c_lawton', side: 'confederate', type: 'infantry', name: "Jackson's 4th Brigade (Lawton)", leader: 'Brig. Gen. Alexander Lawton', x: 11, y: 0, hp: 77 },
-        { id: 'c_winder', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Winder)', leader: 'Brig. Gen. Charles Winder', x: 10, y: 0, hp: 53 },
+        { id: 'c_trimble', side: 'confederate', type: 'infantry', name: "Ewell's 7th Brigade (Trimble)", leader: 'Brig. Gen. Isaac Trimble', x: 12, y: 0, hp: 66 },
+        { id: 'c_lawton', side: 'confederate', type: 'infantry', name: "Jackson's 4th Brigade (Lawton)", leader: 'Brig. Gen. Alexander Lawton', x: 11, y: 0, hp: 83 },
+        { id: 'c_winder', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Winder)', leader: 'Brig. Gen. Charles Winder', x: 10, y: 0, hp: 57 },
       ],
     },
   ],
@@ -185,6 +187,7 @@ export const MALVERN_HILL: Scenario = {
       'You command the rear guard of the Army of the Potomac, on the best hill in Virginia.',
       'Hold the crest, where the Quaker Road crosses it. The guns do the work here. Keep infantry in front of them, and do not be drawn down into the fields.',
       'The rebels will come a few brigades at a time. Use the time between to pull your worst-hurt brigades back.',
+      'The gunboats on the James fire over the hill, up to 7 tiles, as far as the fields in front of the crest. Beyond 3 tiles they cannot see what they hit, and do a quarter less damage. Move them along the river to where the attack comes.',
       'The Galena comes back up the river on turn 4, with General McClellan. Caldwell comes on turn 7, and Meagher and Sickles on turn 9.',
       'VICTORY: Hold the crest at nightfall, after turn 12, or break the Confederate army (reduce it below 10% strength).',
       'DEFEAT: Confederates on the crest at nightfall, or fall below 10% strength.',
@@ -355,7 +358,7 @@ export const MALVERN_HILL: Scenario = {
     },
     confederate: {
       text: "Your win at Gaines's Mill left more men fit to march: Stafford's Louisianans are at Poindexter's farm from the start.",
-      unit: { id: 'c_stafford', side: 'confederate', type: 'infantry', name: "Ewell's 8th Brigade (Stafford)", leader: 'Col. Leroy Stafford', x: 14, y: 3, hp: 60, order: wait(6) },
+      unit: { id: 'c_stafford', side: 'confederate', type: 'infantry', name: "Ewell's 8th Brigade (Stafford)", leader: 'Col. Leroy Stafford', x: 14, y: 3, hp: 65, order: wait(6) },
     },
   },
 

@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { performAction } from '../src/engine/actions';
 import { backTo, momentOf } from '../src/engine/keep';
-import { attack, canCounter, capture, computeDamage, endTurn, forecast, moveAndAttack, moveUnit, reachableTiles, strength, targetsFrom } from '../src/engine/rules';
+import { attack, canCounter, capture, computeDamage, createGame, endTurn, forecast, moveAndAttack, moveUnit, reachableTiles, strength, targetsFrom } from '../src/engine/rules';
 import { UNIT_STATS } from '../src/engine/data';
-import type { Scenario, UnitType } from '../src/engine/types';
+import { nextAIAction } from '../src/engine/ai';
+import { BATTLES } from '../src/scenario/index';
+import type { Scenario, UnitSpec, UnitType } from '../src/engine/types';
 import { aidLeft } from '../src/engine/works';
 import { field, the, u } from './field';
 
@@ -28,6 +30,42 @@ describe('what the side panel says about moving and attacking', () => {
   it('is that sharpshooters, artillery and mortars cannot do both', () => {
     const s = field(open(9), [u('a', 'union', 0, 0, 'sharpshooter'), u('b', 'union', 0, 1, 'artillery'), u('c', 'union', 0, 2, 'mortar'), u('d', 'union', 1, 0, 'horse'), u('foe', 'confederate', 8, 1)]);
     expect(['a', 'b', 'c', 'd'].map((id) => moveAndAttack(s, the(s, id)).startsWith('Can move or attack'))).toEqual([true, true, true, false]);
+  });
+});
+
+describe('ships that fire over a hill', () => {
+  const units = [u('boat', 'union', 0, 0, 'gunboat'), u('near', 'confederate', 3, 0), u('far', 'confederate', 7, 0), u('gone', 'confederate', 8, 0)];
+  const usual = field(['w........'], units);
+  const s = field(['w........'], units, { blindFire: { units: ['boat'], range: 7, cut: 0.5 } });
+
+  it('reach further than other ships, but no further than they should', () => {
+    expect(targetsFrom(usual, the(usual, 'boat'), the(usual, 'boat')).map((t) => t.id)).toEqual(['near']);
+    expect(targetsFrom(s, the(s, 'boat'), the(s, 'boat')).map((t) => t.id)).toEqual(['near', 'far']);
+  });
+
+  it('do half the damage beyond their usual range, and all of it within', () => {
+    const hit = (id: string) => computeDamage(s, the(s, 'boat'), 100, the(s, id), 100, 5);
+    expect(hit('near')).toBe(computeDamage(usual, the(usual, 'boat'), 100, the(usual, 'near'), 100, 5));
+    expect(Math.abs(hit('far') - hit('near') / 2)).toBeLessThanOrEqual(1);
+  });
+
+  it('do not fire back at what they cannot see', () => {
+    expect(canCounter(s, the(s, 'far'), the(s, 'far'), the(s, 'boat'))).toBe(false);
+    expect(canCounter(s, the(s, 'near'), the(s, 'near'), the(s, 'boat'))).toBe(true);
+  });
+
+  it('are the gunboats at Malvern Hill, which reach the fields in front of the crest from the river', () => {
+    const battle = createGame(BATTLES.find((b) => b.id === 'malvern-hill-1862')!, 1);
+    const { units: ships, range } = battle.scenario.blindFire!;
+    const all = [...battle.scenario.units, ...battle.scenario.reinforcements.flatMap((r) => r.units)];
+    expect(ships.map((id) => all.find((v) => v.id === id)?.type)).toEqual(['gunboat', 'ironclad']);
+    expect(13 - range).toBeLessThan(battle.scenario.contest!.y);
+  });
+
+  it('are fired by the computer too, though its orders are to hold', () => {
+    const waiting: UnitSpec = { ...u('boat', 'union', 0, 0, 'gunboat'), order: { kind: 'hold', radius: 1 } };
+    const g = { ...field(['w.......'], [waiting, u('far', 'confederate', 7, 0)], { blindFire: { units: ['boat'], range: 7, cut: 0.25 } }), active: 'union' as const };
+    expect(nextAIAction(g)).toMatchObject({ unitId: 'boat', then: 'attack', targetId: 'far' });
   });
 });
 

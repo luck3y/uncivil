@@ -47,6 +47,7 @@ import {
   previewArrival,
   inCare,
   isKeyUnit,
+  blindFire,
   mayLeave,
   moveAndAttack,
   reachableTiles,
@@ -3040,6 +3041,8 @@ export class BattleScene extends Phaser.Scene {
       if (both && !firing) out.push(both);
       const armor = armorOf(this.state, focus);
       if (armor) out.push(`${!isBoat(focus) ? this.state.scenario.armorName ?? 'Good cover' : focus.type === 'ironclad' ? 'Heavy armor' : isRam(this.state, focus) ? 'Thick timber sides' : 'Shallow water around her'}: -${Math.round(armor * 100)}% damage taken`);
+      const blind = blindFire(this.state, focus);
+      if (blind) out.push(`Fires over the hill: -${Math.round(blind.cut * 100)}% damage beyond ${attackRange(this.state, focus, focus, false).max} tiles, and no firing back that far`);
       const hot = Math.round(fireChance(this.state, focus) * 100);
       if (hot) out.push(`Hot shot: ${hot}% to start a fire with a hit in the fort`);
       if (usesPowder(this.state, focus)) out.push(powderLeft(this.state) ? `Powder in the fort: ${powderLeft(this.state)} more shots` : 'No powder left: cannot fire');

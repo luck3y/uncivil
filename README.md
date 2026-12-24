@@ -458,6 +458,7 @@ the network for the page first, so an installed game updates in the same way. Th
 
 - **Union** wins by holding the crest (column 12, row 9, where the Quaker Road crosses it) at the end of turn 12, if nobody holds it then, or by breaking the Confederate army (below 10%).
 - **Confederates** win by holding the crest at the end of turn 12, or by breaking the Union army (below 10%).
+- The gunboats on the James fire over the hill (`blindFire`), up to 7 tiles. Beyond their usual 3 they do a quarter less damage, and don't fire back.
 
 ### Second Bull Run victory conditions
 
@@ -859,7 +860,7 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 `routThreshold`, `turnLimit`, reinforcement timing, and unit strengths.
 
 Computer-vs-computer results (200 games each, with Contested ground on), as the share of games the Union wins: Fort Sumter 45%, Bull Run 58%,
-Wilson's Creek 55%, Fort Henry 64%, Fort Donelson 60%, Pea Ridge 55%, Hampton Roads 63%, Glorieta Pass 60%, Island No. 10 37%, Shiloh 57%, New Orleans 60%, Plum Point Bend 52%, First Winchester 46%, Seven Pines 55%, Memphis 66%, Gaines's Mill 52%, Malvern Hill 53%, Second Bull Run 42%, Chantilly 49%, Antietam 52%,
+Wilson's Creek 55%, Fort Henry 64%, Fort Donelson 60%, Pea Ridge 55%, Hampton Roads 63%, Glorieta Pass 60%, Island No. 10 37%, Shiloh 57%, New Orleans 60%, Plum Point Bend 52%, First Winchester 46%, Seven Pines 55%, Memphis 66%, Gaines's Mill 52%, Malvern Hill 60%, Second Bull Run 42%, Chantilly 49%, Antietam 52%,
 Iuka 40%, Corinth 38%, Perryville 48%, Prairie Grove 50%, Fredericksburg 37%, Stones River 60%, Galveston 39%, Chancellorsville 44%, Champion Hill 49%, Vicksburg 53%, Port Hudson 59%,
 Brandy Station 61%, Gettysburg 57%, Fort Wagner 54%, Chickamauga 53%, Chattanooga 66%, Fort Sanders 46%, Olustee 46%, the Wilderness 31%,
 Spotsylvania 43%, New Market 54%, Resaca 40%, Cold Harbor 44%, Petersburg 48%, Kennesaw Mountain 41%, Monocacy 42%, Atlanta 63%, the Crater 44%, Mobile Bay 66%, Jonesborough 45%, Third Winchester 57%, Cedar Creek 36%, Westport 55%, Franklin 55%, Nashville 60%,

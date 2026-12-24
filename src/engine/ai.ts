@@ -31,6 +31,7 @@ import {
   targetsFrom,
   terrainAt,
   isBoat,
+  blindFire,
 } from './rules';
 import { besideOrdnance, volleysLeft, VOLLEYS } from './ammo';
 import { planOf, scout, tellsPlans } from './plans';
@@ -528,7 +529,7 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
       pos -= adjEnemies * 2.5;
       const inRange = enemies.some((e) => {
         const d = manhattan(e, tile);
-        return d >= stats.minRange && d <= stats.maxRange + (gainsHeight(u.type) && isHigh(terrainAt(state, tile.x, tile.y)) ? 1 : 0);
+        return d >= stats.minRange && d <= Math.max(blindFire(state, u)?.range ?? 0, stats.maxRange + (gainsHeight(u.type) && isHigh(terrainAt(state, tile.x, tile.y)) ? 1 : 0));
       });
       if (inRange) pos += 2;
       // two batteries side by side cannot hit each other, and would stand there for good
@@ -578,8 +579,8 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
       if (tObj && tObj.owner === u.side && tObj.capturedBy === t.side) s += 12;
       // and in some battles, anyone holding one of theirs, if this unit is attacking
       if (state.scenario.assault && tObj && !anchor && tObj.capturedBy === u.side && tObj.owner !== u.side) s += state.scenario.assault;
-      // Hold-order units only strike things that came close to their post.
-      if (anchor && !engaged) s -= 5;
+      // Hold-order units only strike things that came close to their post, but for guns that are there to fire over a hill.
+      if (anchor && !engaged && !blindFire(state, u)) s -= 5;
       if (s > bestAttack) {
         bestAttack = s;
         bestTarget = t;
