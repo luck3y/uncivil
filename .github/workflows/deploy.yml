@@ -6,10 +6,10 @@ name: Test and deploy
 on:
   push:
     branches: [main]
-    # notes and picture sources are not part of the site, but the list of changes is
-    paths: ['**', '!**.md', '!art/**', 'CHANGES.md']
+    # notes, their pictures and picture sources are not part of the site, but the list of changes is
+    paths: ['**', '!**.md', '!art/**', '!docs/**', 'CHANGES.md']
   pull_request:
-    paths: ['**', '!**.md', '!art/**', 'CHANGES.md']
+    paths: ['**', '!**.md', '!art/**', '!docs/**', 'CHANGES.md']
   workflow_dispatch:
     inputs:
       skip_screens:
