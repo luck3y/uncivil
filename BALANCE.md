@@ -17,6 +17,9 @@ handicaps below fit them to One reprisal and the other rules. Easy and Hard shif
 Zones of control, Flanking and One reprisal a turn each tip some battles, and so does every
 mix of them, so each battle has a handicap for each mix that needs one (`src/scenario/ruleBalance.ts`,
 on top of `reprisal.ts` for the mixes with One reprisal). The simulator applies them as the game does.
+The rules of December 24, 2026 that are always on (line of fire, stunning, fire, the counterattack) have a
+handicap of their own on top of all the others (`ALWAYS`). It was measured with the standard rules alone:
+the other mixes of rules, Ammunition and annihilation have not been measured since.
 After changing a battle, measure it with those rules too: `--advanced=contested,zoc`, then
 `contested,flanking`, `contested,reprisal` and the mixes. Some battles jump from one side to the other
 on 1% of strength, because strength is rounded to whole points; weakening both sides a little often
