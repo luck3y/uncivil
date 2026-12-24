@@ -7,6 +7,7 @@
 import * as Phaser from 'phaser';
 import { GAME_H, GAME_W, lettering, MAP_X, MAP_Y, PANEL_W, PANEL_X, TILE } from './theme';
 import { TimeDial } from './timeDial';
+import { PlayBar, type Played } from './playBar';
 import { WeatherTile } from './weatherTile';
 import type { Moment } from '../engine/clock';
 import type { GameState } from '../engine/types';
@@ -18,6 +19,7 @@ import { makeButton, type Button, type Picture } from './widgets';
 const H = GAME_H;
 const BAR = 78;
 const DIAL_ZOOM = 1.6;
+const PLAY_ZOOM = 1.6;
 /** Where the bar and the cards' frames are drawn, far from everything else. */
 const CHROME_Y = 3000;
 /** From this depth up, things lie over the whole screen and not on the map. */
@@ -78,6 +80,8 @@ export interface PhoneHost {
   dismiss(): void;
   options(right: number, top: number): void;
   leave(): void;
+  /** What the bar along the bottom shows in a replay. */
+  played(): Played | null;
   /** While a replay is shown: what End Turn says and does instead, its speed, and whether it has the dialog. */
   replay(): { button: string; speed: string; faster(): void; dialog: string; talk(): void } | null;
 }
@@ -134,6 +138,9 @@ export class PhoneView {
   /** To the unit before, and to the next. */
   private stepBtns!: Button[];
   private glow!: Phaser.GameObjects.Graphics;
+  /** Along the bottom in a replay, and the room it takes there. */
+  private playBar: PlayBar | null = null;
+  private foot = 0;
   private menu: Phaser.GameObjects.Container | null = null;
   private held: { id: number; x: number; y: number; cx: number; cy: number; moved: boolean } | null = null;
   private spread = 0;
@@ -271,6 +278,10 @@ export class PhoneView {
     this.dial = new TimeDial(scene, 170 + (TimeDial.WIDTH * DIAL_ZOOM) / 2, 5).setScale(DIAL_ZOOM);
     this.weather = new WeatherTile(scene, 170 + TimeDial.WIDTH * DIAL_ZOOM + 8, 6, true).setScale(DIAL_ZOOM);
     bar.add([back, this.dial, this.weather, this.title, this.aim, makeButton(scene, 10, 6, 146, h, 'Menu', () => this.openMenu(), { fontSize: 24 }), this.endBtn, this.backBtn, this.undoBtn, ...this.stepBtns, this.glow]);
+    const played = host.played();
+    this.playBar = played && new PlayBar(scene, 0, H, W / PLAY_ZOOM, played, true).setScale(PLAY_ZOOM);
+    this.foot = played ? 40 * PLAY_ZOOM : 0;
+    if (this.playBar) bar.add(this.playBar);
     // the panel takes taps too: one on the unit details puts them away
     if (!this.pad?.active) {
       this.pad = scene.add.zone(PANEL_X, 0, PANEL_W, GAME_H).setOrigin(0).setDepth(-5).setInteractive();
@@ -386,7 +397,7 @@ export class PhoneView {
       if (Math.abs(this.goal.x - this.cx) + Math.abs(this.goal.y - this.cy) < 1) this.goal = null;
     }
     // it can be drawn up from under the cards, or what is in its last rows could not be reached
-    this.place(main, talk ? this.talkHeight(talk.box) : Math.max(...Object.values(this.cards).map((c) => (this.isTall(c) ? 0 : c.up * this.cardHeight(c)))));
+    this.place(main, talk ? this.talkHeight(talk.box) : Math.max(this.foot, ...Object.values(this.cards).map((c) => (this.isTall(c) ? 0 : c.up * this.cardHeight(c)))));
 
     // the dialog box, along the bottom
     this.talk.setVisible(!!talk);
@@ -400,6 +411,7 @@ export class PhoneView {
     // the bar
     const { title, color, goal, time, state } = host.headline();
     this.dial.show(time);
+    this.playBar?.refresh();
     this.weather.show(state);
     this.weather.setX(170 + (time ? TimeDial.WIDTH * DIAL_ZOOM + 8 : 0));
     const dialW = (time ? TimeDial.WIDTH * DIAL_ZOOM + 10 : 0) + (state.sky ? this.weather.width * DIAL_ZOOM + 10 : 0);
@@ -445,7 +457,7 @@ export class PhoneView {
       const x = this.noteLeft ? GAP : W - n.w * note.zoom - GAP;
       if (!note.up) note.x = x;
       else if (!this.carry) note.x += (x - note.x) * 0.35;
-      note.foot = H - GAP;
+      note.foot = H - GAP - this.foot;
     }
 
     this.showGoals &&= !talking && !this.overlaid;
@@ -457,8 +469,8 @@ export class PhoneView {
     // the other cards take the side the note leaves free
     const beside = (w: number) => (this.noteLeft ? W - w - GAP : GAP);
     goals.x = log.x = n ? beside(goals.from.w * Z) : GAP;
-    log.foot = H - GAP;
-    goals.foot = n ? H - GAP : log.foot - log.from.h * Z - GAP;
+    log.foot = H - GAP - this.foot;
+    goals.foot = n ? log.foot : log.foot - log.from.h * Z - GAP;
 
     const tall = talking || this.showGoals ? 0 : host.detailsHeight();
     const most = Math.min((H - this.top - 2 * GAP) / Z, n ? n.y - (MAP_Y + 215) - 2 : Infinity);
@@ -471,7 +483,7 @@ export class PhoneView {
       const at = host.focus();
       const sx = at ? this.toScreen(MAP_X + (at.x + 0.5) * TILE, 0).x : W;
       details.x = n ? beside(w) : sx < w + 90 ? W - w - GAP : GAP;
-      details.foot = H - GAP;
+      details.foot = H - GAP - this.foot;
     }
 
     this.frames.clear();

@@ -175,18 +175,23 @@ function stamp(text: string): string {
 export function endOf(replay: Replay): GameState | null {
   const p = new Player(replay);
   const state = p.begin();
-  while (state && p.next) {
-    const { next, action } = p;
-    if (next === 'a') p.run(state, 'a', () => performAction(state, action!));
-    else if (next === 'c') p.run(state, 'c', () => spawnCrab(state));
-    else if (next === 'e') p.run(state, 'e', () => endTurn(state));
-    else if (next === 'd') p.run(state, 'd', () => p.sendHome(state));
-    else {
-      for (const c of liveCrabs(state)) if (p.next === 't') p.run(state, 't', () => crabTurn(state, c));
-      p.passCrabs(state);
-    }
-  }
+  if (state) p.skipTo(state, replay.steps.length);
   return state;
+}
+
+/** The step each turn begins with: the first, and the one after both sides have ended theirs. */
+export function turnsOf(replay: Replay): number[] {
+  const ends = replay.steps.flatMap(([kind], i) => (kind === 'e' ? [i + 1] : []));
+  return [0, ...ends.filter((at, i) => i % 2 === 1 && at < replay.steps.length)];
+}
+
+/** The turn that a step belongs to, from 1. */
+export const turnAt = (turns: number[], step: number): number => Math.max(1, turns.filter((t) => t <= step).length);
+
+/** Where a press of the button for a turn back (-1) or on (1) goes. Back goes to the start of the turn first, unless it has only just begun. */
+export function turnOver(turns: number[], steps: number, at: number, by: 1 | -1): number {
+  if (by > 0) return turns.find((t) => t > at) ?? steps;
+  return turns.filter((t) => t < at - 2).at(-1) ?? 0;
 }
 
 /** Plays a replay, step by step. */
@@ -236,6 +241,21 @@ export class Player {
     state.computer = r.computer;
     state.difficulty = r.difficulty;
     return state;
+  }
+
+  /** Play on to this step at once, or to the end of the crabs' turn if it is in the middle of that. */
+  skipTo(state: GameState, step: number) {
+    while (this.next && this.at < step) {
+      const { next, action } = this;
+      if (next === 'a') this.run(state, 'a', () => performAction(state, action!));
+      else if (next === 'c') this.run(state, 'c', () => spawnCrab(state));
+      else if (next === 'e') this.run(state, 'e', () => endTurn(state));
+      else if (next === 'd') this.run(state, 'd', () => this.sendHome(state));
+      else {
+        for (const c of liveCrabs(state)) if (this.next === 't') this.run(state, 't', () => crabTurn(state, c));
+        this.passCrabs(state);
+      }
+    }
   }
 
   /** How many steps of a kind come next. */

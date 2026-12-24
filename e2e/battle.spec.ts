@@ -146,6 +146,27 @@ test('a battle between two computers ends, and its replay can be watched', async
   await game.at('battle');
   await game.hurry();
   await expect.poll(() => game.battle((b) => b.state.turn), { message: 'the replay goes on', timeout: 60_000 }).toBeGreaterThan(1);
+
+  // paused, so that it stands where it is put
+  await game.press('Pause');
+  const step = () => game.battle((b) => (b as unknown as { player: { at: number } }).player.at);
+  const steps = await game.battle((b) => (b as unknown as { player: { replay: { steps: unknown[] } } }).player.replay.steps.length);
+  await game.pointAt(500, 716); // the thin line grows to the whole bar
+  await game.sees(/^Turn \d+ of \d+$/);
+  await game.clickAt(700, 700);
+  await game.sees('Play'); // still paused
+  await expect.poll(step, { message: 'it went on to the later part' }).toBeGreaterThan(steps / 2);
+  const later = await game.battle((b) => b.state.turn);
+  await game.clickAt(200, 700);
+  await expect.poll(step, { message: 'it went back' }).toBeLessThan(steps / 4);
+  expect(await game.battle((b) => b.state.turn)).toBeLessThan(later);
+  const turn = await game.battle((b) => b.state.turn);
+  await game.page.keyboard.press('ArrowRight');
+  await expect.poll(() => game.battle((b) => b.state.turn), { message: 'a turn on' }).toBe(turn + 1);
+  // and from there it plays on
+  const from = await step();
+  await game.press('Play');
+  await expect.poll(step, { message: 'the replay plays on', timeout: 30_000 }).toBeGreaterThan(from);
 });
 
 test('the labels on units take the colors that the player gives them, in the middle of a battle', async ({ game }) => {

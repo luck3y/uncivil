@@ -70,6 +70,7 @@ import { otherSide, type Character, type DialogLine, type GameState, type Point,
 import { music } from '../audio/music';
 import { momentInWords, timeOf } from '../engine/clock';
 import { TimeDial } from '../ui/timeDial';
+import { PlayBar } from '../ui/playBar';
 import { withNights } from '../scenario/nights';
 import { remark } from '../scenario/remarks';
 import { drawSkulls } from '../ui/skulls';
@@ -82,7 +83,7 @@ import { canSpeak, isSaying, onVoicesChanged } from '../audio/speech';
 import { planOf as campaignPlan, WAR } from '../scenario/campaigns';
 import { campaignEdge, careersIn, chooseCampaign, getCampaign, nextBattle, recordBattle, veteransIn, wornScenario, type BattleRecord } from '../campaign';
 import { putBattleAside } from '../profiles';
-import { Player, Recorder, type Replay, type StepKind } from '../replay';
+import { Player, Recorder, turnsOf, type Replay, type StepKind } from '../replay';
 import { keepReplay, replayOk } from '../replays';
 import { watchReplay } from './resume';
 import { veteranStars } from '../engine/veterans';
@@ -159,6 +160,9 @@ export interface BattleOptions {
   restore?: SavedBattle;
   /** Show this replay instead of fighting a battle, and go to `from` when done. */
   replay?: Replay;
+  /** Start the replay at this step, and paused or not. */
+  skip?: number;
+  paused?: boolean;
   from?: { scene: string; data?: object; label: string };
   /** The replay is being saved as a video. */
   film?: Film;
@@ -462,7 +466,9 @@ export class BattleScene extends Phaser.Scene {
     }
     this.player = data.replay ? new Player(data.replay) : null;
     this.from = data.from ?? { scene: 'title', label: 'Main menu' };
-    this.paused = false;
+    this.paused = data.paused ?? false;
+    this.skip = data.skip ?? 0;
+    this.playBar = null;
     this.goOn = null;
     this.replayButtons = [];
     if (data.replay) {
@@ -586,6 +592,7 @@ export class BattleScene extends Phaser.Scene {
       if (!begun && this.film) this.film.over = true;
       if (!begun) return void this.scene.start(this.from.scene, this.from.data);
       this.state = begun;
+      this.player.skipTo(begun, this.skip);
       noteFact(`watched a replay of ${begun.scenario.title}`);
     } else this.makeBattle();
     const { scenario } = this.state;
@@ -639,6 +646,7 @@ export class BattleScene extends Phaser.Scene {
     this.rebuildUnits();
     this.refreshPanel();
     this.phone = this.makePhoneView();
+    if (this.player && !this.film) this.playBar = this.add.existing(new PlayBar(this, 0, GAME_H, PANEL_X - 6, this.played())).setDepth(205).setVisible(!this.phone.active);
 
     this.input.on('pointerdown', (p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => this.onPress(p, over));
     this.input.on('pointerup', (p: Phaser.Input.Pointer) => this.onLift(p));
@@ -650,8 +658,8 @@ export class BattleScene extends Phaser.Scene {
       this.tryEndTurn();
     });
     onAction(this, 'undo', () => this.askToUndo());
-    onAction(this, 'previousUnit', () => this.optionsOpen() || this.stepUnits(-1));
-    onAction(this, 'nextUnit', () => this.optionsOpen() || this.stepUnits(1));
+    onAction(this, 'previousUnit', () => this.optionsOpen() || (this.playBar ? this.playBar.turn(-1) : this.stepUnits(-1)));
+    onAction(this, 'nextUnit', () => this.optionsOpen() || (this.playBar ? this.playBar.turn(1) : this.stepUnits(1)));
     onAction(this, 'voices', () => this.toggleDialogVoice());
     onAction(this, 'next', () => this.player || this.hurryDialog());
     onAction(this, 'pause', () => this.player && this.togglePause());
@@ -902,6 +910,10 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private async opening() {
+    if (this.player && this.skip) {
+      this.pace(false);
+      return this.runReplay(this.player);
+    }
     // a loaded battle goes on with the side whose turn it was
     if (this.restore) return this.beginTurn([]);
     const sides: Side[] =
@@ -1314,6 +1326,22 @@ export class BattleScene extends Phaser.Scene {
       if (player.at === at) player.run(this.state, next, () => undefined); // it could not be done by today's rules
       await this.wait(AI_PAUSE);
     }
+  }
+
+  /** Along the foot of the map in a replay. */
+  private playBar: PlayBar | null = null;
+  /** The step this replay was started at. */
+  private skip = 0;
+
+  /** What the bar of a replay shows, and does: the battle is set up anew at the step it goes to, whatever is going on now. */
+  private played() {
+    const { replay } = this.player!;
+    return {
+      at: () => this.player!.at,
+      steps: replay.steps.length,
+      turns: turnsOf(replay),
+      seek: (skip: number) => void this.scene.restart({ replay, from: this.from, skip, paused: this.paused } satisfies BattleOptions),
+    };
   }
 
   private togglePause() {
@@ -1918,6 +1946,7 @@ export class BattleScene extends Phaser.Scene {
         this.pointAt(null);
       },
       options: (right, top) => this.showOptions(right, top),
+      played: () => (this.player && !this.film ? this.played() : null),
       replay: () => (this.player ? { button: this.paused ? 'Play' : 'Pause', speed: `Speed: ${this.speed}x`, faster: () => this.faster(), dialog: `Dialog: ${this.replayTalk ? 'on' : 'off'}`, talk: () => this.toggleTalk() } : null),
       leave: () => this.askToLeave(),
     });
@@ -4235,6 +4264,7 @@ export class BattleScene extends Phaser.Scene {
   /** Auto dialog: run the current line's timer, pausing while the options are open and letting a spoken line finish. */
   update(_time: number, delta: number) {
     this.followHeld();
+    if (this.playBar?.setVisible(!this.phone.active).visible) this.playBar.refresh();
     const undo = this.canUndo();
     if (undo !== this.undoOn) this.undoBtn?.setEnabled((this.undoOn = undo));
     const step = this.canStep();

@@ -244,7 +244,7 @@ export function weatherWords(state: GameState): string[] {
   if (!sky) return [];
   const does = effects(state);
   return [
-    `${WEATHER[sky.weather].name}, ${temperature(state)}°F, ${sky.mph ? `wind from the ${NAMES[sky.wind]} at ${sky.mph} mph` : 'no wind'}`,
+    `${WEATHER[sky.weather].name}, ${temperature(state)}°F, ${sky.mph ? `wind at ${sky.mph} mph from the ${NAMES[sky.wind]}, where the arrow points` : 'no wind'}`,
     ...(does.length ? does : ['No effect on the battle']),
     ...(scenario.asItWas ? [sky.guess ? 'The real weather is not known for certain' : sky.temp === undefined ? 'As it was that day. The temperature and wind are estimates' : 'As it was that day'] : []),
   ];
