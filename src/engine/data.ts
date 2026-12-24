@@ -223,6 +223,11 @@ export interface TerrainInfo {
   defense: number;
   /** Movement cost by unit type; Infinity = impassable. */
   cost: Record<UnitType, number>;
+  /**
+   * Ground that is worse than no cover: a unit in it is hit 10% harder for each of these, by anyone who is not in such
+   * ground too. Shown as a minus and as many skulls, where the stars would be.
+   */
+  trap?: number;
   /** What it is, for a kind of ground whose name does not say it. Shown when a tile of it is pointed at. */
   note?: string;
 }
@@ -248,8 +253,8 @@ export const TERRAIN: Record<Terrain, TerrainInfo> = {
   lane: { label: 'Sunken road', defense: 3, cost: { infantry: 1, cavalry: 1, dismounted: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
   fort: { label: 'Fort wall', defense: 3, cost: { infantry: 1, cavalry: 1, dismounted: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
   works: { label: 'Earthworks', defense: 3, cost: { infantry: 1, cavalry: 2, dismounted: 1, artillery: 2, horse: 2, sharpshooter: 1, civilian: 1, wagon: 2, ordnance: 2, engineer: 1, signal: 1, ambulance: 2, ironclad: I, gunboat: I, mortar: 2 } },
-  crater: { label: 'Crater', defense: 0, cost: { infantry: 3, cavalry: I, dismounted: 3, artillery: I, horse: I, sharpshooter: 3, civilian: I, wagon: I, ordnance: I, engineer: 3, signal: 3, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
-  ditch: { label: 'Ditch', defense: 0, cost: { infantry: 2, cavalry: I, dismounted: 2, artillery: I, horse: I, sharpshooter: 2, civilian: I, wagon: I, ordnance: I, engineer: 2, signal: 2, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
+  crater: { label: 'Crater', trap: 3, note: 'A trap, not cover: whoever is down in it is hit 30% harder from outside.', defense: 0, cost: { infantry: 3, cavalry: I, dismounted: 3, artillery: I, horse: I, sharpshooter: 3, civilian: I, wagon: I, ordnance: I, engineer: 3, signal: 3, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
+  ditch: { label: 'Ditch', trap: 3, note: 'Dug in front of a fort to trap attackers, not to fight from like earthworks: whoever is down in it is hit 30% harder from outside.', defense: 0, cost: { infantry: 2, cavalry: I, dismounted: 2, artillery: I, horse: I, sharpshooter: 2, civilian: I, wagon: I, ordnance: I, engineer: 2, signal: 2, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
   wire: { label: 'Stumps and wire', defense: 0, cost: { infantry: 2, cavalry: 3, dismounted: 2, artillery: I, horse: I, sharpshooter: 2, civilian: 2, wagon: I, ordnance: I, engineer: 1, signal: 2, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
   mud: { label: 'Deep mud', defense: 0, cost: { infantry: 2, cavalry: 3, dismounted: 2, artillery: 3, horse: 3, sharpshooter: 2, civilian: 2, wagon: I, ordnance: I, engineer: 2, signal: 2, ambulance: 3, ironclad: I, gunboat: I, mortar: 3 } },
   objective: { label: 'Objective', defense: 3, cost: { infantry: 1, cavalry: 1, dismounted: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
@@ -291,8 +296,8 @@ export const BLAST_DAMAGE = 90;
 export const BLAST_EDGE_DAMAGE = 25;
 /** Enemies this near to it are stunned. */
 export const BLAST_REACH = 3;
-/** How much harder a unit down in a crater or a ditch is hit by anyone who is not. */
-export const CRATER_TRAP = 1.3;
+/** How much harder a unit in this ground is hit by anyone who is not in a trap too: 0.3 is 30%. */
+export const trapped = (t: Terrain): number => (TERRAIN[t].trap ?? 0) / 10;
 
 /** The chance that a torpedo goes off under an enemy ship that stops over it. Most had been in the water too long. */
 export const MINE_CHANCE = 0.2;

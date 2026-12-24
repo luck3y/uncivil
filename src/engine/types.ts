@@ -91,6 +91,8 @@ export interface Unit {
   replied?: boolean;
   /** Dazed by a mine: it cannot fire back, nor do anything on its side's next turn. */
   stunned?: boolean;
+  /** Stunned by artillery: it cannot fire back for the rest of this turn (`stunChance` in rules.ts). */
+  shaken?: boolean;
   /** Ticks it has left on fire, from a crab's fire breath: one each time another unit moves or acts. */
   burning?: number;
 }
@@ -390,6 +392,8 @@ export interface AttackResult {
   counter: number; // hp removed from attacker
   defenderDestroyed: boolean;
   attackerDestroyed: boolean;
+  /** The guns stunned the defender. */
+  stunned?: boolean;
 }
 
 /** What a unit of the computer's means to do on its next turn (Scouts' report, engine/plans.ts). */

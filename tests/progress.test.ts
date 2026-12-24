@@ -260,6 +260,13 @@ describe('saved progress', () => {
     expect(ruleNews()?.rules ?? []).toEqual([]);
   });
 
+  it('offers a campaign only what became standard after it began', () => {
+    replaceCampaign({ current: 'potomac-1', all: { 'potomac-1': { side: 'union', results: { 'bull-run-1861': won('union') }, annihilation: false, advanced: ['reprisal'], news: '2026-12-23' } } });
+    expect(ruleNews()?.rules).toEqual(['dismount']); // Contested ground was turned off, or never wanted
+    answerRuleNews(true);
+    expect(getCampaign()!.advanced).toEqual(['reprisal', 'dismount']);
+  });
+
   it('takes up what another tab has saved', () => {
     awardMedal('shiloh-1862', 'union', won('union'), false);
     medalsSavedElsewhere('uncivil.medals', JSON.stringify({ 'iuka-1862': { union: { stars: 1 } } }));

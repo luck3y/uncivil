@@ -56,7 +56,7 @@ export const CAMP: Scenario = {
     '...f.~......=...hh..ww',
     '...f.~......=.ff....ww',
     '.o...~....h.=..f....ww',
-    '.....~...h..t.....o.ww',
+    '.....~...h..=.....o.ww', // the street is open, so that Griffin's guns on the hill can see the crossroads
     '=====B=====t*t======ww',
     '.....~...o..t.......ww',
     '.....~......=.....f.ww',
@@ -170,6 +170,7 @@ export const CAMP: Scenario = {
         lines: [
           { speaker: 'griffin', text: 'From that rise my guns will reach the crossroads.', to: 'mcclellan' },
           { speaker: 'narrator', text: 'Artillery fires from 2 or 3 tiles away, or 4 from a hill. It cannot move and fire in the same turn, so move it this turn and fire the next.' },
+          { speaker: 'narrator', text: 'Guns cannot fire through woods, hills or buildings, only from them and into them. From here they can see down the street to the crossroads.' },
         ],
         hint: "Move Griffin's Battery D onto the gold hill tile. Then choose Wait.",
         task: { unit: GRIFFIN, to: { x: 9, y: 6 } },
@@ -288,6 +289,7 @@ export const CAMP: Scenario = {
           { speaker: 'myer', text: 'My flagmen can see the village, Captain. Fire when you like.', to: 'griffin' },
           { speaker: 'griffin', text: 'Then the guns are ready. Fire on the crossroads!' },
           { speaker: 'narrator', text: 'This is what the Signal Corps is for: the village is within 4 tiles of its hill, so this shot hits 15% harder. The forecast counts it already.' },
+          { speaker: 'narrator', text: 'A hit by artillery that takes 20% or more of what a unit has left can also stun it. Then it cannot fire back for the rest of the turn, which is the time to send in the infantry.' },
         ],
         hint: 'Click Battery D, then click it again to stay put. Choose Attack, then click the Village Guard. Artillery targets cannot fire back.',
         task: { unit: GRIFFIN, to: { x: 9, y: 6 }, target: GUARD },
@@ -341,7 +343,7 @@ export const CAMP: Scenario = {
       },
       {
         title: 'Cavalry: cross and charge',
-        lines: [{ speaker: 'narrator', text: 'Cavalry moves farthest of all, but woods slow it down. It is deadly against guns and other horsemen, and suffers charging infantry in cover. With the advanced rule Dismounted cavalry it can also get down and take objectives on foot.' }],
+        lines: [{ speaker: 'narrator', text: 'Cavalry moves farthest of all, but woods slow it down. It is deadly against guns and other horsemen, and suffers charging infantry in cover. In a battle it can also dismount, and take objectives on foot.' }],
         hint: 'Move the 5th U.S. Cavalry across the ford to the gold tile, choose Attack, then click the Raiders.',
         task: { unit: CAVALRY, to: { x: 4, y: 12 }, target: RAIDERS },
       },

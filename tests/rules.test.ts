@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { performAction } from '../src/engine/actions';
 import { backTo, momentOf, packState } from '../src/engine/keep';
-import { attack, awaitsOrders, canCounter, capture, computeDamage, createGame, endTurn, forecast, moveUnit, reachableTiles, strength, targetsFrom } from '../src/engine/rules';
-import { UNIT_STATS } from '../src/engine/data';
+import { attack, awaitsOrders, canCounter, capture, computeDamage, createGame, endTurn, forecast, moveUnit, reachableTiles, strength, stunChance, targetsFrom } from '../src/engine/rules';
+import { TERRAIN, trapped, UNIT_STATS } from '../src/engine/data';
 import { nextAIAction } from '../src/engine/ai';
 import { BATTLES } from '../src/scenario/index';
-import type { Scenario, UnitSpec, UnitType } from '../src/engine/types';
+import type { Scenario, Terrain, UnitSpec, UnitType } from '../src/engine/types';
 import { lineageOf } from '../src/engine/veterans';
 import { unitRow } from '../src/ui/unitRow';
 import { aidLeft, workOptions } from '../src/engine/works';
@@ -489,5 +489,64 @@ describe('the line of fire', () => {
   it('does not matter to guns that fire over a hill', () => {
     const over: Partial<Scenario> = { blindFire: { units: ['me'], range: 7, cut: 0.25 } };
     expect(hits(['.hh..'], 'horse', [0, 0], [4, 0], over)).toBe(true);
+  });
+});
+
+describe('the notes on the ground', () => {
+  it.each((Object.keys(TERRAIN) as Terrain[]).filter((t) => TERRAIN[t].trap))('say how much harder a unit in a %s is hit', (t) => {
+    expect(TERRAIN[t].note).toContain(`${Math.round(trapped(t) * 100)}% harder`);
+  });
+});
+
+describe('stunning by artillery', () => {
+  const lines = (type: UnitType, foe: UnitType = 'infantry') =>
+    field(['.....', '.....'], [u('guns', 'union', 0, 0, type), u('foot', 'union', 3, 1), u('foe', 'confederate', 3, 0, foe), u('other', 'confederate', 4, 1)]);
+
+  it('is as likely as the share of its health the unit lost', () => {
+    const s = lines('artillery');
+    expect(stunChance(the(s, 'guns'), the(s, 'foe'), 27)).toBeCloseTo(0.27);
+    the(s, 'foe').hp = 50;
+    expect(stunChance(the(s, 'guns'), the(s, 'foe'), 13)).toBeCloseTo(0.26);
+  });
+
+  it('takes a hit of 20% or more of what the unit has left', () => {
+    const s = lines('artillery');
+    const chance = (damage: number) => stunChance(the(s, 'guns'), the(s, 'foe'), damage);
+    expect([chance(19), chance(20)]).toEqual([0, 0.2]);
+    the(s, 'foe').hp = 50;
+    expect([chance(9), chance(10)]).toEqual([0, 0.2]);
+  });
+
+  it('is only for guns on land, and for those who fire back', () => {
+    const chance = (type: UnitType, foe?: UnitType) => { const s = lines(type, foe); return stunChance(the(s, 'guns'), the(s, 'foe'), 20); };
+    expect([chance('artillery'), chance('horse'), chance('mortar')]).toEqual([0.2, 0.2, 0.2]);
+    expect([chance('infantry'), chance('sharpshooter'), chance('gunboat'), chance('ironclad')]).toEqual([0, 0, 0, 0]);
+    expect([chance('artillery', 'gunboat'), chance('artillery', 'artillery'), chance('artillery', 'wagon')]).toEqual([0, 0, 0]);
+  });
+
+  it('happens about that often', () => {
+    let [stunned, expected] = [0, 0];
+    for (let n = 0; n < 2000; n++) {
+      const s = lines('artillery');
+      s.rngState = 7919 * n + 1;
+      const hit = attack(s, the(s, 'guns'), the(s, 'foe'));
+      expected += hit.damage / 100;
+      if (hit.stunned) stunned++;
+      expect(!!the(s, 'foe').shaken).toBe(!!hit.stunned);
+    }
+    // the same dice every time, so this cannot come out otherwise on another day
+    expect(Math.abs(stunned - expected)).toBeLessThan(80);
+  });
+
+  it('keeps a unit from firing back until the turn is over, and no longer', () => {
+    const s = lines('artillery');
+    const [foot, foe] = [the(s, 'foot'), the(s, 'foe')];
+    expect(canCounter(s, foot, foot, foe)).toBe(true);
+    foe.shaken = true;
+    expect(canCounter(s, foot, foot, foe)).toBe(false);
+    endTurn(s);
+    expect(foe.shaken).toBeUndefined();
+    expect([foe.moved, foe.acted]).toEqual([false, false]);
+    expect(canCounter(s, foot, foot, foe)).toBe(true);
   });
 });

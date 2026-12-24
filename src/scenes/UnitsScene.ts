@@ -10,6 +10,7 @@ import { drawBackdrop, drawHeading } from '../ui/menu';
 import { phoneBar, phoneScreen, PHONE_BOTTOM, PHONE_TOP, together, type PhoneScreen } from '../ui/phoneMenu';
 import { addAudioControls } from '../ui/musicToggle';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
+import { drawSkulls, skullsWidth } from '../ui/skulls';
 import { UNIT_GROUPS, UNIT_NOTES } from '../ui/unitNotes';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 import { onTap } from '../ui/touch';
@@ -46,7 +47,7 @@ const yesNo = (b: boolean) => (b ? 'Yes' : 'No');
 
 /** The battles a kind of unit is in. */
 function seenIn(type: UnitType): string {
-  if (type === 'dismounted') return 'Wherever there is cavalry, with the rule Dismounted cavalry on';
+  if (type === 'dismounted') return 'Wherever there is cavalry, unless the rule Dismounted cavalry is off';
   if (type === 'ordnance') return 'The tutorial, and nearly every battle fought by the Ammunition rule';
   const names = BATTLES.filter((b) => [...b.units, ...b.reinforcements.flatMap((r) => r.units)].some((u) => u.type === type)).map((b) => b.title);
   if (!names.length) return 'The tutorial, and some random battles';
@@ -238,9 +239,11 @@ export class UnitsScene extends Phaser.Scene {
           const info = TERRAIN[t];
           const cost = info.cost[type];
           const can = Number.isFinite(cost);
-          const stars = put(x + cw - 70, y, info.defense ? '★'.repeat(info.defense) : '–', 19, '#a0701a').setOrigin(1, 0.5);
+          const skulls = info.trap ? skullsWidth(info.trap) + 3 : 0;
+          const stars = put(x + cw - 70 - skulls, y, info.trap ? '-' : info.defense ? '★'.repeat(info.defense) : '–', 19, info.trap ? '#b01c10' : '#a0701a').setOrigin(1, 0.5);
+          if (info.trap) c.add(drawSkulls(this, x + cw - 70 - skulls + 3, y, info.trap));
           const name = put(x, y, info.label, 20, can ? INK : FAINT).setOrigin(0, 0.5);
-          name.setScale(Math.min(1, (cw - 80 - stars.width) / name.width));
+          name.setScale(Math.min(1, (cw - 80 - stars.width - skulls) / name.width));
           put(x + cw, y, can ? String(cost) : 'no', 20, can ? INK : FAINT, can ? 'bold' : '').setOrigin(1, 0.5);
         });
       }
@@ -336,7 +339,11 @@ export class UnitsScene extends Phaser.Scene {
       const can = Number.isFinite(cost);
       const name = put(cx, gy + 29, info.label.replace(' ', '\n'), 12, can ? INK : FAINT, 'bold').setOrigin(0.5, 0).setAlign('center');
       name.setScale(Math.min(1, (col - 3) / name.width));
-      put(cx, gy + 66, info.defense ? '★'.repeat(info.defense) : '–', 14, '#a0701a').setOrigin(0.5, 0);
+      if (info.trap) {
+        const w = skullsWidth(info.trap, 1.5);
+        put(cx - w / 2, gy + 66, '-', 14, '#b01c10').setOrigin(1, 0);
+        c.add(drawSkulls(this, cx - w / 2 + 2, gy + 74, info.trap, 1.5));
+      } else put(cx, gy + 66, info.defense ? '★'.repeat(info.defense) : '–', 14, '#a0701a').setOrigin(0.5, 0);
       put(cx, gy + 88, can ? String(cost) : 'no', 15, can ? INK : FAINT, can ? 'bold' : '').setOrigin(0.5, 0);
     });
   }

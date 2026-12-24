@@ -10,7 +10,7 @@ import { besideOrdnance, isOut, volleysLeft, VOLLEYS } from '../engine/ammo';
 import { nextAIAction, settlePlans } from '../engine/ai';
 import { planHolds, planOf } from '../engine/plans';
 import { historicalEnding, historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
-import { CRATER_TRAP, MINE_CHANCE, MINE_DAMAGE, TERRAIN, UNIT_STATS } from '../engine/data';
+import { MINE_CHANCE, MINE_DAMAGE, TERRAIN, trapped, UNIT_STATS } from '../engine/data';
 import {
   attackRange,
   canFireAt,
@@ -38,6 +38,7 @@ import {
   FLANK_MAX,
   flankers,
   spent,
+  stunChance,
   forecast,
   getUnit,
   key,
@@ -61,11 +62,11 @@ import {
   unitAt,
   type Arrival,
   type ReachNode,
-  PITS,
 } from '../engine/rules';
 import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type TutorialStep, type Unit, type UnitType, type Work } from '../engine/types';
 import { music } from '../audio/music';
 import { remark } from '../scenario/remarks';
+import { drawSkulls } from '../ui/skulls';
 import { breakingPoint } from '../engine/why';
 import { CRAB_BAR, makeCrabBar } from '../ui/crabBar';
 import { makeEvalBar } from '../ui/evalBar';
@@ -1476,6 +1477,7 @@ export class BattleScene extends Phaser.Scene {
         this.popText(centerX(outcome.attack.lit.x), centerY(outcome.attack.lit.y) - 10, 'Fire!', '#ff8c42');
         await this.wait(250);
       }
+      if (outcome.attack.stunned) this.popText(centerX(targetPos.x), centerY(targetPos.y) - 30, 'Stunned!', '#fff2a8');
       if (outcome.attack.defenderDestroyed || outcome.attack.attackerDestroyed) sfx.play((s, t) => s.destroyed(t));
       if (outcome.attack.defenderDestroyed) playEffect(this, 'wreck', centerX(targetPos.x), centerY(targetPos.y));
       if (outcome.attack.attackerDestroyed) playEffect(this, 'wreck', centerX(attacker.x), centerY(attacker.y));
@@ -3165,6 +3167,7 @@ export class BattleScene extends Phaser.Scene {
   private refreshInfo() {
     const out: string[] = [];
     const links: NameLink[] = [];
+    let skulls: { after: string; count: number } | null = null;
     let firing = false; // the forecast needs the room, and the plate above says whose unit it is
     const h = this.hover;
     if (this.mode === 'targeting' && this.working) {
@@ -3184,7 +3187,10 @@ export class BattleScene extends Phaser.Scene {
         if (isOut(this.state, { ...this.selected, ...this.dest })) out.push('Bayonets only: half damage');
         const flank = Math.min(FLANK_MAX, flankers(this.state, this.selected, target).length);
         if (flank && FLANK_BONUS) out.push(`Flanked by ${flank} unit${flank > 1 ? 's' : ''}: +${Math.round(flank * FLANK_BONUS * 100)}%`);
-        out.push(f.canCounter ? `Counterattack: up to ${f.counterMax}%${hasRule(this.state, 'reprisal') && standsFirm(this.state, target) ? ' (stands firm)' : ''}` : spent(this.state, target) ? 'No counterattack: it has fired back already' : 'No counterattack');
+        out.push(f.canCounter ? `Counterattack: up to ${f.counterMax}%${hasRule(this.state, 'reprisal') && standsFirm(this.state, target) ? ' (stands firm)' : ''}` : target.stunned || target.shaken ? 'No counterattack: it is stunned' : spent(this.state, target) ? 'No counterattack: it has fired back already' : 'No counterattack');
+        const probe = { ...this.selected, ...this.dest };
+        const [least, most] = [f.minDamage, f.maxDamage].map((d) => Math.round(stunChance(probe, target, d) * 100));
+        if (most && !target.shaken && !target.stunned) out.push(`Chance to stun: ${least}–${most}%`);
         if (this.aim?.x === h.x && this.aim.y === h.y) out.push('Tap it again to attack.');
         out.push('');
       }
@@ -3235,11 +3241,12 @@ export class BattleScene extends Phaser.Scene {
       if (volleys !== null && volleys < VOLLEYS[focus.type]! && besideOrdnance(this.state, focus.side, focus)) out.push('More ammunition next turn, from the wagons beside it');
       if (!firing && spent(this.state, focus)) out.push('Has fired back, and cannot again this turn');
       if (focus.stunned) out.push('Stunned by the mine: cannot fire back or act');
+      else if (focus.shaken) out.push('Stunned by artillery: cannot fire back this turn');
       const gun = this.mode === 'selected' && !ghost && focus.side !== this.selected?.side ? this.selected : null;
       const far = gun ? attackRange(this.state, gun, gun) : null;
       if (gun && far && manhattan(gun, focus) >= far.min && manhattan(gun, focus) <= far.max && !canFireAt(this.state, gun, gun, focus)) out.push(`Cover in between: ${gun.name} cannot hit it from here`);
       const pit = terrainAt(this.state, focus.x, focus.y);
-      if (PITS.includes(pit)) out.push(`Down in the ${pit}: +${Math.round((CRATER_TRAP - 1) * 100)}% damage taken`);
+      if (trapped(pit)) out.push(`Down in the ${TERRAIN[pit].label.toLowerCase()}: +${Math.round(trapped(pit) * 100)}% damage taken`);
       const scouted = !ghost && !firing && !crabAlive(this.state) && focus.side !== this.state.active ? planOf(this.state, focus) : undefined;
       if (scouted) {
         const what = scouted.kind === 'attack' ? `attack ${getUnit(this.state, scouted.targetId!)?.name ?? 'a unit that is gone'}` : scouted.kind === 'capture' ? `take ${objectiveAt(this.state, scouted.to.x, scouted.to.y)?.name ?? 'an objective'}` : 'march where the arrow points';
@@ -3267,13 +3274,17 @@ export class BattleScene extends Phaser.Scene {
       const obj = this.state.objectives.find((o) => o.x === h.x && o.y === h.y);
       const name = obj ? obj.name : (this.state.scenario.terrainNames?.[t] ?? info.label);
       const cost = (n: number) => (isFinite(n) ? String(n) : '–');
-      out.push(`${name}  ${'★'.repeat(info.defense)}${'☆'.repeat(Math.max(0, 3 - info.defense))}`);
+      if (info.trap) {
+        // the skulls are drawn over the room left for them
+        skulls = { after: `${name}  -`, count: info.trap };
+        out.push(`${skulls.after}${'\u00a0'.repeat(info.trap * 2 + 1)}`);
+      } else out.push(`${name}  ${'★'.repeat(info.defense)}${'☆'.repeat(Math.max(0, 3 - info.defense))}`);
       const wet = t === 'water' || t === 'mines' || t === 'chain';
       if (wet && focus && !this.state.scenario.upstream) out[out.length - 1] += `  ships ${cost(info.cost.gunboat)}`;
       else if (wet) out.push(`Move cost  ships ${cost(info.cost.gunboat)}${this.state.scenario.upstream ? ', 1 more against the current' : ''} · others –`);
       else if (focus && !firing) out[out.length - 1] += `  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`; // the unit needs the room
       else if (!firing) out.push(`Move cost  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`);
-      if (info.note) out.push(info.note);
+      if (info.note && !focus) out.push(info.note);
       const laid = this.state.scenario.torpedoes;
       if (t === 'mines') out.push(`${laid ? SIDE_COLORS[otherSide(laid)].name : 'Enemy'} ships that stop here have 1 chance in ${Math.round(1 / MINE_CHANCE)} of striking one (-${MINE_DAMAGE}%).`);
     } else if (!focus && !crab) {
@@ -3294,10 +3305,27 @@ export class BattleScene extends Phaser.Scene {
     this.lossLine.setVisible(clear);
     this.lossText.setVisible(clear);
     this.linkNames(out, links);
+    this.showSkulls(skulls);
     // always as low as under two lines, so that it stays put while the pointer wanders over the map, or over the list itself: a list that moves is drawn anew, and forgets what is pointed at
     const list = !focus && !crab ? Math.max(top + 62, this.infoText.y + this.infoText.height + 12) : null;
     this.showRoster(list);
     this.groundLine.setVisible(list !== null && !!h).setY((list ?? 0) - 8);
+  }
+
+  private skulls: Phaser.GameObjects.Graphics | null = null;
+
+  /** The skulls of a trap, after the words that name it in the details. */
+  private showSkulls(s: { after: string; count: number } | null) {
+    this.skulls?.destroy();
+    this.skulls = null;
+    const t = this.infoText;
+    const lines = s ? t.getWrappedText(t.text) : [];
+    const line = s ? lines.findIndex((l) => l.startsWith(s.after)) : -1;
+    if (!s || line < 0) return;
+    const ruler = this.add.text(0, 0, s.after, { ...lettering(14), fontSize: t.style.fontSize });
+    const step = (t.height + t.lineSpacing) / lines.length;
+    this.skulls = drawSkulls(this, t.x + ruler.width + 3, t.y + (line + 0.5) * step - t.lineSpacing / 2, s.count);
+    ruler.destroy();
   }
 
   private nameLinks: Phaser.GameObjects.Container | null = null;

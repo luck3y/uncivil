@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TERRAIN } from '../src/engine/data';
-import { parseMap, type AdvancedRule } from '../src/engine/rules';
+import { attackRange, canFireAt, createGame, getUnit, manhattan, parseMap, type AdvancedRule } from '../src/engine/rules';
 import type { Scenario } from '../src/engine/types';
 import { annihilationVersion } from '../src/scenario/annihilation';
 import { BATTLES, TUTORIAL } from '../src/scenario/index';
@@ -56,4 +56,18 @@ it('a single unit can start weaker in one mix of rules, and only there', () => {
   };
   expect(wharton(['contested', 'flanking', 'reprisal'])).toBeCloseTo(0.725, 1);
   for (const rules of [['contested'], ['contested', 'reprisal'], ['contested', 'flanking'], ['contested', 'zoc', 'flanking', 'reprisal']] as AdvancedRule[][]) expect(wharton(rules)).toBe(1);
+});
+
+describe('the lessons of the tutorial', () => {
+  const { steps, enemy } = TUTORIAL.tutorial!;
+  const shots = steps.flatMap(({ title, task }) => ('unit' in task && task.target ? [[title, task.unit, task.to, task.target] as const] : []));
+
+  it.each(shots)('%s: the target can be hit from there', (_title, id, to, targetId) => {
+    const state = createGame({ ...TUTORIAL, units: [...TUTORIAL.units, ...TUTORIAL.reinforcements.flatMap((r) => r.units)] }, 1);
+    const [unit, target] = [getUnit(state, id)!, getUnit(state, targetId)!];
+    // where the target is by then: where it began, or where the script has sent it
+    const places = [{ x: target.x, y: target.y }, ...Object.values(enemy).flat().filter((a) => a.unitId === targetId).map((a) => a.to)];
+    const { min, max } = attackRange(state, unit, to);
+    expect(places.some((p) => manhattan(to, p) >= min && manhattan(to, p) <= max && canFireAt(state, unit, to, p))).toBe(true);
+  });
 });

@@ -2,11 +2,11 @@
 
 import { BAYONET, VOLLEYS } from '../src/engine/ammo';
 import { ATTACK_BONUS, BONUS_EFFECT, BONUSES, DEFEND_BONUS, PROMOTION_BONUS } from '../src/engine/bonus';
-import { AID_LIMIT, AID_STRENGTH, BASE_DAMAGE, BLAST_DAMAGE, BLAST_EDGE_DAMAGE, BLAST_REACH, CAPTURE_POINTS, CRATER_TRAP, DAMAGE_SCALE, MINE_CHANCE, MINE_DAMAGE, MORTAR_RANGE, PLUNGING, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from '../src/engine/data';
+import { AID_LIMIT, AID_STRENGTH, BASE_DAMAGE, BLAST_DAMAGE, BLAST_EDGE_DAMAGE, BLAST_REACH, CAPTURE_POINTS, DAMAGE_SCALE, MINE_CHANCE, MINE_DAMAGE, MORTAR_RANGE, PLUNGING, SIMULTANEOUS_FIRE, TERRAIN, trapped, UNIT_STATS } from '../src/engine/data';
 import { DIFFICULTIES, difficultyName, HITS } from '../src/engine/difficulty';
 import { CONTACT } from '../src/engine/march';
 import { PICKETS_SEE, RIDERS_SEE } from '../src/engine/plans';
-import { DRIFT, FLANK_BONUS, FLANK_MAX, RAM_BONUS, SIGNAL_REACH, SPOTTED_BONUS } from '../src/engine/rules';
+import { DRIFT, FLANK_BONUS, FLANK_MAX, RAM_BONUS, SIGNAL_REACH, SPOTTED_BONUS, STUN_LEAST } from '../src/engine/rules';
 import type { Scenario, Side, Terrain, UnitType } from '../src/engine/types';
 import { MAX_STARS, STAR_DAMAGE, VETERAN_BONUS, VETERAN_COVER, VETERAN_REPLY } from '../src/engine/veterans';
 import { LOSS_POINTS, MERIT_MAX, MIN_READY, PROMOTED_AT, WEAR, WIN_POINTS } from '../src/campaign';
@@ -58,7 +58,7 @@ function terrain(): string {
   const groups = new Map<string, UnitType[]>();
   for (const t of TYPES) groups.set(costs(t).join(), [...(groups.get(costs(t).join()) ?? []), t]);
   const columns = [...groups.values()];
-  return table([['Terrain', 'Cover', ...columns.map((c) => c.map((t) => SHORT[t]).join(', '))], ...kinds.map((k, i) => [TERRAIN[k].label, '★'.repeat(TERRAIN[k].defense) || '–', ...columns.map((c) => costs(c[0])[i])])]);
+  return table([['Terrain', 'Cover', ...columns.map((c) => c.map((t) => SHORT[t]).join(', '))], ...kinds.map((k, i) => [TERRAIN[k].label, TERRAIN[k].trap ? `-${'💀'.repeat(TERRAIN[k].trap)}` : '★'.repeat(TERRAIN[k].defense) || '–', ...columns.map((c) => costs(c[0])[i])])]);
 }
 
 function commanders(): string {
@@ -119,9 +119,10 @@ export const FACTS: string[] = [
   `at least ${pct(MARKED)} more than the average`,
   `(base + luck) × ${DAMAGE_SCALE}`,
   `fires back with ${pct(SIMULTANEOUS_FIRE)} of the health it had before the hit`,
+  `takes at least ${pct(STUN_LEAST)} of the health the target had left can stun`,
   `Mortars ignore ${PLUNGING} stars of cover`,
-  `is hit ${pct(CRATER_TRAP - 1)} harder by anyone who is not`,
-  `within ${SIGNAL_REACH} tiles of a signal station on a hill or in a fort, ${pct(SPOTTED_BONUS - 1)} harder`,
+  `is hit ${pct(trapped('crater'))} harder by anyone who is not`,
+  `Guns hit a target ${pct(SPOTTED_BONUS - 1)} harder if it is within ${SIGNAL_REACH} tiles of a friendly`,
   `An objective has ${CAPTURE_POINTS} capture points`,
   `with nobody on it, it gets back ${DRIFT}`,
   `halts if an enemy that can fight comes within ${CONTACT} tiles`,
@@ -135,7 +136,7 @@ export const FACTS: string[] = [
   `Mortar boats fire ${MORTAR_RANGE.min} to ${MORTAR_RANGE.max} tiles`,
   `adds ${pct(FLANK_BONUS)} to the damage, up to ${pct(FLANK_BONUS * FLANK_MAX)}`,
   `for ${pct(BAYONET)} of the usual damage`,
-  `Cavalry sees ${RIDERS_SEE} tiles, a signal station on high ground ${SIGNAL_REACH}, any other unit ${PICKETS_SEE}`,
+  `Cavalry sees ${RIDERS_SEE} tiles, Signal Corps on a hill or in a fort ${SIGNAL_REACH}, any other unit ${PICKETS_SEE}`,
   `after taking ${STAR_DAMAGE / 10} health off the enemy, up to ${MAX_STARS} stars`,
   `★ it deals ${pct(VETERAN_BONUS)} more damage`,
   `★★ it also fires back ${pct(VETERAN_REPLY)} harder`,

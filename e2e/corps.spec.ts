@@ -194,3 +194,37 @@ test('pointing at the chain of hulks says what it is', async ({ game }) => {
   await game.clickTile(at.x, at.y);
   await game.sees(/Chain of hulks .*Old ships anchored in a row, holding up a heavy chain/);
 });
+
+test('the details say why a shot is blocked, that a unit is stunned, and what a ditch does', async ({ game }) => {
+  await game.option('Skip dialog');
+  await game.page.evaluate(() => window.__game!.scene.getScene('title').scene.start('battle', { battle: 'gettysburg-1863', mode: 'union' }));
+  await game.press('To battle');
+  await game.ready();
+  // horse artillery on open ground, with a wood in front of one enemy and nothing in front of the other
+  await game.battle((b) => {
+    const { terrain, units } = b.state as unknown as { terrain: string[][]; units: { side: string; type: string; x: number; y: number; hp: number; shaken?: boolean }[] };
+    const gun = units.find((u) => u.side === 'union' && u.type === 'horse')!;
+    const foes = units.filter((u) => u.side === 'confederate' && u.type === 'infantry');
+    b.state.units = [gun, foes[0], foes[1]] as unknown as typeof b.state.units;
+    for (let y = 4; y < 10; y++) for (let x = 4; x < 11; x++) terrain[y][x] = 'plain';
+    terrain[7][6] = 'woods';
+    terrain[9][9] = 'ditch';
+    Object.assign(gun, { x: 6, y: 6 });
+    Object.assign(foes[0], { x: 8, y: 6, shaken: true });
+    Object.assign(foes[1], { x: 6, y: 8 });
+    (b as unknown as { rebuildUnits(): void }).rebuildUnits();
+  });
+  const point = async (x: number, y: number) => game.pointAt(8 + x * 44 + 22, 52 + y * 44 + 22);
+  await point(9, 9);
+  await game.sees(/^Ditch -.*30% harder from outside/);
+  expect(await game.battle((b) => !!b.children.getByName('skulls'))).toBe(true);
+  await game.clickTile(6, 6);
+  await point(6, 8);
+  await game.sees(/Cover in between: .* cannot hit it from here/);
+  await point(8, 6);
+  await game.sees(/Stunned by artillery: cannot fire back this turn/);
+  await game.clickTile(6, 6);
+  await game.press('Attack');
+  await point(8, 6);
+  await game.sees(/No counterattack: it is stunned/);
+});

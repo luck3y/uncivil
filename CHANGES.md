@@ -4,6 +4,9 @@ The major changes to how the game plays, the latest first. The main menu shows t
 
 ## December 24, 2026
 
+- Dismounted cavalry is now a standard rule, on unless you turn it off: cavalry can get down and take objectives on foot
+- Line of fire: from 2 or more tiles away, units can no longer fire through woods, hills, farmhouses, villages or fort walls. They can still fire from cover, and at a unit in cover. Mortars fire over everything
+- Artillery can stun: a hit by artillery, horse artillery or mortars that takes 20% or more of a unit's health may leave it unable to fire back for the rest of the turn. The harder the hit, the likelier it is
 - Guard, a new order: the unit stays where it is, turn after turn, and is not counted among those still to act until you give it another order
 - Veteran brigades: each star now gives something different. One star: deals 5% more damage. Two stars: also fires back 10% harder. Three stars: also takes 5% less damage. Until now each star added 5% damage
 

@@ -5,7 +5,7 @@ import { noLosses, recordLoss } from './casualties';
 import { blazeTurn, blazing, hotShot, powderLeft, usesPowder } from './blaze';
 import { crabAlive, crabOn } from './crab';
 import { difficultyFactor } from './difficulty';
-import { BASE_DAMAGE, CAPTURE_POINTS, CRATER_TRAP, DAMAGE_SCALE, MAP_LEGEND, MORTAR_RANGE, MINE_CHANCE, MINE_DAMAGE, PLUNGING, SIMULTANEOUS_FIRE, TERRAIN, UNIT_STATS } from './data';
+import { BASE_DAMAGE, CAPTURE_POINTS, DAMAGE_SCALE, MAP_LEGEND, MORTAR_RANGE, MINE_CHANCE, MINE_DAMAGE, PLUNGING, SIMULTANEOUS_FIRE, TERRAIN, trapped, UNIT_STATS } from './data';
 import {
   otherSide,
   type ActionContext,
@@ -272,13 +272,16 @@ export function ruleList(v: unknown): AdvancedRule[] {
 }
 
 /** Rules that battles are meant to be fought by, and are balanced with, though they can be turned off. */
-export const STANDARD_RULES: readonly AdvancedRule[] = ['contested', 'reprisal'];
+export const STANDARD_RULES: readonly AdvancedRule[] = ['contested', 'reprisal', 'dismount'];
 
 /**
  * Rules that became standard after the game was out, the latest last. Campaigns begun before that are offered them once
  * (ruleNews in src/campaign.ts). When a rule becomes standard, add a line with a new id.
  */
-export const RULE_NEWS: readonly { id: string; rules: readonly AdvancedRule[] }[] = [{ id: '2026-12-23', rules: ['contested', 'reprisal'] }];
+export const RULE_NEWS: readonly { id: string; rules: readonly AdvancedRule[] }[] = [
+  { id: '2026-12-23', rules: ['contested', 'reprisal'] },
+  { id: '2026-12-24', rules: ['dismount'] },
+];
 
 /** Other changes that whoever has played before is told once, in the same box; there is nothing to answer. */
 export const GAME_NEWS: readonly { id: string; name: string; text: string }[] = [
@@ -290,7 +293,7 @@ export const GAME_NEWS: readonly { id: string; name: string; text: string }[] = 
 ];
 
 /** Rules that may be changed between the battles of a campaign. */
-export const OPEN_RULES: readonly AdvancedRule[] = ['contested', 'reprisal'];
+export const OPEN_RULES: readonly AdvancedRule[] = ['contested', 'reprisal', 'dismount'];
 
 /** Whether this battle uses one of the rules in the list. In the tutorial, only the standard ones. */
 export const hasRule = (state: GameState, rule: AdvancedRule): boolean => (!state.scenario.tutorial || STANDARD_RULES.includes(rule)) && !!state.scenario.advanced?.includes(rule);
@@ -479,7 +482,7 @@ export function computeDamage(
     (isDark(state) && manhattan(attacker, defender) > 1 ? 1 - state.scenario.dark!.cut : 1) *
     (isStorm(state) && (manhattan(attacker, defender) > 1 || attacker.side !== state.active) ? 1 - state.scenario.storm!.cut : 1) *
     (blindFire(state, attacker) && manhattan(attacker, defender) > attackRange(state, attacker, attacker, false).max ? 1 - blindFire(state, attacker)!.cut : 1) *
-    (PITS.includes(ground) && !PITS.includes(terrainAt(state, attacker.x, attacker.y)) ? CRATER_TRAP : 1) *
+    (trapped(terrainAt(state, attacker.x, attacker.y)) ? 1 : 1 + trapped(ground)) *
     difficultyFactor(state, attacker.side, defender.side) *
     flankFactor(state, attacker, defender) *
     veteranFactor(state, attacker, defender) *
@@ -523,7 +526,6 @@ export function flankFactor(state: GameState, attacker: Unit, defender: Unit): n
 }
 
 /** Places that a unit is down inside of, and is shot into from above. */
-export const PITS: Terrain[] = ['crater', 'ditch'];
 
 /** Sharpshooters are harder to hit among trees and buildings. */
 export const HIDING: Terrain[] = ['woods', 'house', 'town'];
@@ -549,9 +551,25 @@ export const dugIn = (state: GameState, u: Point): boolean => DUG_IN.includes(te
 /** One reprisal a turn (advanced rules): it has fired back already, and whoever attacks it now gets off free. */
 export const spent = (state: GameState, u: Unit): boolean => !!u.replied && hasRule(state, 'reprisal') && !dugIn(state, u) && !isBoat(u) && !standsFirm(state, u);
 
+/** The guns on land, whose hits can stun. */
+const ARTILLERY: UnitType[] = ['artillery', 'horse', 'mortar'];
+
+/** A hit by artillery has to take this share of the health a unit has left to stun it at all. */
+export const STUN_LEAST = 0.2;
+
+/**
+ * The chance, 0-1, that a hit by artillery stuns whoever it hits: the share it takes of the health the unit had left, if that is STUN_LEAST or more.
+ * Ships do not stun and are not stunned, and nor is a unit that never fires back anyway.
+ */
+export function stunChance(attacker: Unit, defender: Unit, damage: number): number {
+  if (!ARTILLERY.includes(attacker.type) || isBoat(defender) || UNIT_STATS[defender.type].indirect || defender.hp <= 0) return 0;
+  const share = Math.min(1, damage / defender.hp);
+  return share >= STUN_LEAST ? share : 0;
+}
+
 export function canCounter(state: GameState, _attacker: Unit, attackerPos: Point, defender: Unit): boolean {
   const ds = UNIT_STATS[defender.type];
-  if (ds.indirect || defender.stunned || spent(state, defender) || outOfItsLine(state, defender, _attacker)) return false;
+  if (ds.indirect || defender.stunned || defender.shaken || spent(state, defender) || outOfItsLine(state, defender, _attacker)) return false;
   const { min, max } = attackRange(state, defender, defender, false);
   const d = manhattan(attackerPos, defender);
   return d >= min && d <= max && canFireAt(state, defender, defender, attackerPos);
@@ -614,6 +632,7 @@ export function attack(state: GameState, attacker: Unit, defender: Unit, outrigh
   const at = { x: defender.x, y: defender.y };
   if (usesPowder(state, attacker)) state.shotsFired = (state.shotsFired ?? 0) + 1;
   const damage = outright ? defender.hp : Math.min(defender.hp, computeDamage(state, attacker, attacker.hp, defender, defender.hp, luck));
+  const stun = stunChance(attacker, defender, damage);
   defender.hp -= damage;
   state.dealt[attacker.id] = (state.dealt[attacker.id] ?? 0) + damage;
   recordLoss(state, defender.side, defender.type, damage, defender.hp <= 0);
@@ -626,6 +645,9 @@ export function attack(state: GameState, attacker: Unit, defender: Unit, outrigh
     state.dealt[defender.id] = (state.dealt[defender.id] ?? 0) + counter;
     recordLoss(state, attacker.side, attacker.type, counter, attacker.hp <= 0);
   }
+  // after it has fired back at the guns themselves: the volleys count as fired together
+  const stunned = stun > 0 && defender.hp > 0 && !defender.shaken && rand(state) < stun;
+  if (stunned) defender.shaken = true;
   const result: AttackResult = {
     attackerId: attacker.id,
     defenderId: defender.id,
@@ -633,9 +655,10 @@ export function attack(state: GameState, attacker: Unit, defender: Unit, outrigh
     counter,
     defenderDestroyed: defender.hp <= 0,
     attackerDestroyed: attacker.hp <= 0,
+    ...(stunned ? { stunned } : {}),
   };
   state.log.push(
-    `${attacker.name} attacks ${defender.name}: -${damage}${counter ? `, counter -${counter}` : ''}`,
+    `${attacker.name} attacks ${defender.name}: -${damage}${counter ? `, counter -${counter}` : ''}${stunned ? ', stunned' : ''}`,
   );
   attacker.acted = true;
   attacker.moved = true;
@@ -759,6 +782,7 @@ export function endTurn(state: GameState): TurnStartInfo {
   state.active = next;
   for (const u of state.units) {
     delete u.replied;
+    delete u.shaken;
     if (u.side === next) {
       // the stunned sit this turn out
       u.moved = !!u.stunned;

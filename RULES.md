@@ -43,7 +43,7 @@ Contents: [1. The basics](#1-the-basics) · [2. The turn](#2-the-turn) · [3. Th
 | Ironclads | 3 | 1–3 | yes | yes | no | – |
 | Gunboats | 5 | 1–3 | yes | yes | no | – |
 
-Volleys count only under the optional rule [Ammunition](#11-optional-rules). Dismounted cavalry appears only under the rule of that name, and ordnance wagons only under Ammunition.
+Volleys count only under the optional rule [Ammunition](#11-optional-rules). Dismounted cavalry is cavalry that has got down ([optional rules](#11-optional-rules)), and ordnance wagons only under Ammunition.
 
 - **Range from high ground:** artillery and horse artillery on a hill or in a fort reach 1 tile further. Mortars do not.
 - **Moves and attacks:** a unit with "no" may move, or attack, but not both in one turn.
@@ -76,13 +76,13 @@ Volleys count only under the optional rule [Ammunition](#11-optional-rules). Dis
 | Sunken road | ★★★ | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
 | Fort wall | ★★★ | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
 | Earthworks | ★★★ | 1 | 2 | 2 | 2 | 1 | 2 | 1 | – | – |
-| Crater | – | 3 | – | – | – | – | – | 3 | – | – |
-| Ditch | – | 2 | – | – | – | – | – | 2 | – | – |
+| Crater | -💀💀💀 | 3 | – | – | – | – | – | 3 | – | – |
+| Ditch | -💀💀💀 | 2 | – | – | – | – | – | 2 | – | – |
 | Stumps and wire | – | 2 | 3 | – | – | 2 | – | 1 | – | – |
 | Deep mud | – | 2 | 3 | 3 | 3 | 2 | – | 2 | – | – |
 | Objective | ★★★ | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
 
-Each ★ is a star of cover ([damage](#damage)). – under a unit means that it cannot go there. The letters are those of the [damage table](#damage-table).
+Each ★ is a star of cover ([damage](#damage)). Each 💀 after a minus is the opposite: a unit there is hit 10% harder. – under a unit means that it cannot go there. The letters are those of the [damage table](#damage-table).
 
 A **chain of hulks** is a row of old ships, stripped and anchored across a river to hold up a heavy chain that keeps ships out. A gunboat can shove through it, slowly. Only New Orleans has one.
 
@@ -102,7 +102,14 @@ A **chain of hulks** is a row of old ships, stripped and anchored across a river
 1. A unit fires back if it survived, the attacker is within its range with a clear line of fire, and it is one that fires back ([the units](#3-the-units)).
 2. It fires back with 100% of the health it had before the hit: the two volleys count as fired together.
 3. It fires back only at the first enemy that attacks it in each side's turn (**One reprisal a turn**, a standard rule). Exempt, and firing back at everyone: ships, troops in a fort, earthworks or a sunken road, and units that stand firm ([commanders](#8-commanders)).
-4. A stunned unit does not fire back.
+4. A stunned unit does not fire back. Artillery stuns, and so does [the mine](#the-mine-the-crater).
+
+### Stunning
+
+1. A hit by artillery, horse artillery or mortars that takes at least 20% of the health the target had left can stun it for the rest of the turn. It then makes a saving throw: the chance to fail, and be stunned, is the share it lost. Infantry at full health that loses 27 of its 100 is stunned 27% of the time, and one that loses 19 never is.
+2. The target still fires back at the guns that stunned it, if it can: the two volleys count as fired together.
+3. Only an attack stuns, not return fire. Ships do not stun and are not stunned, nor are units that never fire back ([the units](#3-the-units)).
+4. A unit stunned by artillery moves and attacks as usual on its own next turn.
 
 ### Damage
 
@@ -115,14 +122,14 @@ rounded down, where
 - **base** is from the [damage table](#damage-table);
 - **luck** is a whole number from 0 to 9, each as likely;
 - **health** is as shown, from 1 to 10;
-- **stars** are the cover where the target stands. So a star takes 10% off a hit on a unit at full health, and 5% at half.
+- **stars** are the cover where the target stands. So a star takes 10% off a hit on a unit at full health, and 5% at half. A worn-down unit has fewer men to hold the position, so it gets less out of the ground. That makes a weakened unit easier to finish off, even in good cover.
 
 What else applies, multiplied together:
 
 - Mortars ignore 2 stars of cover.
 - Sharpshooters have 1 star more in woods, farmhouses and villages.
-- A unit in a crater or a ditch is hit 30% harder by anyone who is not in one too.
-- Guns hit a target within 4 tiles of a signal station on a hill or in a fort, 15% harder.
+- A unit in a crater or a ditch is hit 30% harder by anyone who is not in one too. A ditch is not a trench: it is dug in front of a fort, and whoever is in it is stuck below the people shooting. A trench is dug to fight from, and is called earthworks here, with 3 stars.
+- Guns hit a target 15% harder if it is within 4 tiles of a friendly [Signal Corps](#signal-corps) unit on a hill or in a fort, which watches the fall of their shot.
 - The commanders of both units (see 8), the veteran stars of both (see 12), and the difficulty (see 13).
 - Flanking, and lack of ammunition, under those optional rules (see 11).
 - Darkness, fog, rain and a ship's extra armor, in [some battles](#conditions-of-single-battles).
@@ -255,13 +262,13 @@ In some battles a side [cannot break](#conditions-of-single-battles) before all 
 
 ## 11. Optional rules
 
-Contested ground and One reprisal a turn are standard: on unless turned off. The others are off unless turned on.
+Contested ground, One reprisal a turn and Dismounted cavalry are standard: on unless turned off. The others are off unless turned on.
 
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. One that starts next to an enemy may still move away.
 - **Flanking:** each other friendly unit that can fight next to the target adds 10% to the damage, up to 30%. It works for return fire too.
 - **Ammunition:** each attack uses a volley, and firing back is free. A turn of standing still without attacking brings one back, and starting a turn beside an ordnance wagon brings all. A unit that is out can only attack what is beside it, for 50% of the usual damage, and guns not at all. Ships, mortars, and troops in a fort never run out.
-- **Dismounted cavalry:** cavalry can get down after moving, and mount up again later. Either ends its turn. On foot it is the Dismounted Cavalry of the tables.
-- **Scouts' report** (against the computer): arrows show what the enemy units that your scouts can see will do next. Cavalry sees 5 tiles, a signal station on high ground 4, any other unit 2.
+- **Dismounted cavalry** (standard): cavalry can get down after moving, and mount up again later. Either ends its turn. On foot it is the Dismounted Cavalry of the tables.
+- **Scouts' report** (against the computer): arrows show what the enemy units that your scouts can see will do next. Cavalry sees 5 tiles, Signal Corps on a hill or in a fort 4, any other unit 2.
 - **Annihilation:** no objectives, no clock and no breaking. The side that destroys the other wins.
 
 With Zones of control, Flanking or One reprisal a turn, many battles start one or both armies a little weaker, to keep them fair ([BALANCE.md](BALANCE.md)).
