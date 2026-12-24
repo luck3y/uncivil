@@ -412,3 +412,20 @@ test('the dial says what time it is when it is pointed at, on the clock that the
   await game.option('12H');
   await game.sees(/^March 28, 1862 about 11 AM$/);
 });
+
+test('the description of a random battle keeps the size of its letters, and scrolls when it is too long', async ({ game }) => {
+  await game.page.evaluate(() => window.__game!.scene.getScene('title').scene.start('select', { battle: 'random-1' }));
+  await game.at('select');
+  await game.sees(/^Union troops are marching on Corwin Court House/);
+  expect(await game.shows(/It can change/)).toBe(false);
+  await game.pointAt(1000, 300);
+  // the end comes into view, a line at a time, and it stops there
+  await expect
+    .poll(async () => {
+      await game.page.mouse.wheel(0, 100);
+      await game.frames(1);
+      return game.shows(/It can change/);
+    }, { message: 'the end of it' })
+    .toBe(true);
+  expect(await game.shows(/^Union troops are marching/)).toBe(false);
+});

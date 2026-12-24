@@ -262,8 +262,7 @@ export class SelectScene extends Phaser.Scene {
         const head = this.add.text(tx, my, facts.join('\n'), { ...lettering(20), color: '#6b5d42', lineSpacing: 3 }).setWordWrapWidth(tw);
         const top = my + head.height + 16;
         const room = PHONE_TOP + h - 16 - top - (random ? 88 : 0);
-        const blurb = this.add.text(tx, top, [battle.blurb, conditions(battle)].join('\n\n'), { ...lettering(28), color: INK, lineSpacing: 7 }).setWordWrapWidth(tw);
-        for (const size of [27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14]) if (blurb.height > room) blurb.setFontSize(lettering(size).fontSize).setLineSpacing(size > 22 ? 5 : 2);
+        this.describe(battle, tx, top, tw, room, 24);
         if (random)
           makeButton(this, tx, PHONE_TOP + h - 92, tw, 76, 'Make another', () => {
             this.seed = newRandomSeed();
@@ -311,7 +310,7 @@ export class SelectScene extends Phaser.Scene {
     this.bar = makeScrollbar(this, ROW_X + ROW_W + 6, ROW_Y, ROWS * ROW_H - 3, {
       total: BATTLES.length,
       visible: ROWS,
-      paused: () => this.tab === 'armies' && this.overDetail(),
+      paused: () => this.overDetail(),
       onScroll: (row) => {
         this.top = row;
         this.tip.setVisible(false); // another battle is under the pointer now
@@ -460,9 +459,7 @@ export class SelectScene extends Phaser.Scene {
     const facts = [random ? `${battle.date}  ·  a random battle` : `${battle.date}  ·  battle ${this.picked + 1} of ${BATTLES.length}`, ...(where ? [where.place] : [])];
     layer.add(this.add.text(tx, y + 32, facts.join('\n'), { ...lettering(15), color: '#6b5d42', lineSpacing: 2 }));
     const top = y + (where ? 80 : 60);
-    const blurb = this.add.text(tx, top, [battle.blurb, conditions(battle)].join('\n\n'), { ...lettering(16), color: INK, lineSpacing: 4 }).setWordWrapWidth(tw);
-    for (const size of [15, 14, 13, 12]) if (blurb.height > DETAIL.bottom - top - (random ? 56 : 0)) blurb.setFontSize(lettering(size).fontSize).setLineSpacing(2);
-    layer.add(blurb);
+    layer.add(this.describe(battle, tx, top, tw, DETAIL.bottom - top - (random ? 60 : 0), 16));
     if (random) {
       layer.add(
         makeButton(this, tx, DETAIL.bottom - 48, tw, 44, 'Make another', () => {
@@ -471,6 +468,19 @@ export class SelectScene extends Phaser.Scene {
         }),
       );
     }
+  }
+
+  /** What a battle was about and the conditions it is fought in, always in the same size of letters: a text too long for its room scrolls. */
+  private describe(battle: Scenario, x: number, y: number, w: number, room: number, size: number): Phaser.GameObjects.GameObject[] {
+    const text = this.add.text(x, y, [battle.blurb, conditions(battle)].join('\n\n'), { ...lettering(size), color: INK, lineSpacing: 3 }).setWordWrapWidth(w);
+    if (text.height <= room) return [text];
+    const barW = this.phone ? 36 : 22;
+    text.setWordWrapWidth(w - barW - 10);
+    const lines = text.getWrappedText();
+    const visible = Math.floor(room / (text.height / lines.length));
+    const show = (top: number) => text.setText(lines.slice(top, top + visible));
+    show(0);
+    return [text, makeScrollbar(this, x + w - barW, y, room, { total: lines.length, visible, slim: !this.phone, drag: w - barW, paused: () => !this.overDetail(), onScroll: show })];
   }
 
   /** Both armies side by side: their units by kind, and everyone in command, there or not. */
