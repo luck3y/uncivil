@@ -2,6 +2,17 @@
 
 [![Test and deploy](https://github.com/luck3y/uncivil/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/luck3y/uncivil/actions/workflows/deploy.yml)
 [![Nightly tests](https://github.com/luck3y/uncivil/actions/workflows/tests.yml/badge.svg?event=schedule)](https://github.com/luck3y/uncivil/actions/workflows/tests.yml)
+[![GitHub Pages](https://img.shields.io/github/deployments/luck3y/uncivil/github-pages?label=GitHub%20Pages)](https://github.com/luck3y/uncivil/deployments)
+[![Game online](https://img.shields.io/website?url=https%3A%2F%2Funcivil.zaptillion.net&label=game&up_message=online&down_message=offline)](https://uncivil.zaptillion.net)
+[![Live version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Funcivil.zaptillion.net%2Fversion.json&query=%24.commit&label=live%20version)](https://uncivil.zaptillion.net)
+
+[![Last commit](https://img.shields.io/github/last-commit/luck3y/uncivil/main)](https://github.com/luck3y/uncivil/commits/main)
+[![Commits a month](https://img.shields.io/github/commit-activity/m/luck3y/uncivil)](https://github.com/luck3y/uncivil/commits/main)
+[![Open issues](https://img.shields.io/github/issues/luck3y/uncivil)](https://github.com/luck3y/uncivil/issues)
+[![Phaser](https://img.shields.io/github/package-json/dependency-version/luck3y/uncivil/phaser)](https://phaser.io)
+[![TypeScript](https://img.shields.io/github/package-json/dependency-version/luck3y/uncivil/dev/typescript)](https://www.typescriptlang.org)
+[![Vitest](https://img.shields.io/github/package-json/dependency-version/luck3y/uncivil/dev/vitest)](https://vitest.dev)
+🦀
 
 A browser-based, turn-based tactics game in the spirit of the classic handheld
 war games, set in the American Civil War. Learn the basics at a **camp of instruction**, then
