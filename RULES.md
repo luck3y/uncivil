@@ -127,18 +127,20 @@ What else applies, multiplied together:
 
 The base damage of a unit at full health. Rows attack, columns are hit.
 
+Read down a column to see what to send against that unit: 🟢+ is good against it, at least 20% more than the average of all attackers, and 🔴- is poor, at least 20% less. Leave the marks alone when changing a number: they are worked out again from it.
+
 | Attacker | Inf | Cav | Dis | Art | HA | Mor | SS | Civ | Wag | Eng | Sig | Amb | Ord | Iron | Gun |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Infantry (Inf) | 40 | 45 | 40 | 55 | 55 | 55 | 45 | 60 | 60 | 50 | 60 | 60 | 60 | 12 | 30 |
-| Cavalry (Cav) | 30 | 40 | 30 | 60 | 60 | 60 | 60 | 70 | 70 | 55 | 65 | 70 | 70 | 6 | 20 |
-| Dismounted Cavalry (Dis) | 30 | 36 | 30 | 42 | 42 | 42 | 36 | 60 | 60 | 42 | 60 | 60 | 60 | 8 | 20 |
-| Artillery (Art) | 45 | 45 | 45 | 40 | 40 | 40 | 35 | 60 | 60 | 50 | 60 | 60 | 60 | 30 | 55 |
-| Horse Artillery (HA) | 38 | 40 | 38 | 35 | 35 | 35 | 35 | 55 | 55 | 45 | 55 | 55 | 55 | 22 | 45 |
-| Mortars (Mor) | 38 | 30 | 38 | 45 | 40 | 42 | 35 | 55 | 55 | 45 | 55 | 55 | 55 | 20 | 25 |
-| Sharpshooters (SS) | 25 | 25 | 25 | 55 | 55 | 55 | 30 | 45 | 45 | 50 | 60 | 45 | 45 | 10 | 30 |
-| Engineers (Eng) | 20 | 22 | 20 | 30 | 30 | 30 | 22 | 40 | 40 | 25 | 35 | 40 | 40 | 6 | 15 |
-| Ironclads (Iron) | 36 | 36 | 36 | 38 | 38 | 38 | 32 | 60 | 60 | 45 | 55 | 60 | 60 | 25 | 45 |
-| Gunboats (Gun) | 28 | 28 | 28 | 30 | 30 | 30 | 25 | 50 | 50 | 36 | 45 | 50 | 50 | 12 | 32 |
+| Infantry (Inf) | 40🟢+ | 45🟢+ | 40🟢+ | 55🟢+ | 55🟢+ | 55🟢+ | 45🟢+ | 60 | 60 | 50 | 60 | 60 | 60 | 12🔴- | 30 |
+| Cavalry (Cav) | 30 | 40 | 30 | 60🟢+ | 60🟢+ | 60🟢+ | 60🟢+ | 70🟢+ | 70🟢+ | 55🟢+ | 65 | 70🟢+ | 70🟢+ | 6🔴- | 20🔴- |
+| Dismounted Cavalry (Dis) | 30 | 36 | 30 | 42 | 42 | 42 | 36 | 60 | 60 | 42 | 60 | 60 | 60 | 8🔴- | 20🔴- |
+| Artillery (Art) | 45🟢+ | 45🟢+ | 45🟢+ | 40 | 40 | 40 | 35 | 60 | 60 | 50 | 60 | 60 | 60 | 30🟢+ | 55🟢+ |
+| Horse Artillery (HA) | 38 | 40 | 38 | 35 | 35 | 35 | 35 | 55 | 55 | 45 | 55 | 55 | 55 | 22🟢+ | 45🟢+ |
+| Mortars (Mor) | 38 | 30 | 38 | 45 | 40 | 42 | 35 | 55 | 55 | 45 | 55 | 55 | 55 | 20🟢+ | 25🔴- |
+| Sharpshooters (SS) | 25🔴- | 25🔴- | 25🔴- | 55🟢+ | 55🟢+ | 55🟢+ | 30 | 45 | 45 | 50 | 60 | 45 | 45 | 10🔴- | 30 |
+| Engineers (Eng) | 20🔴- | 22🔴- | 20🔴- | 30🔴- | 30🔴- | 30🔴- | 22🔴- | 40🔴- | 40🔴- | 25🔴- | 35🔴- | 40🔴- | 40🔴- | 6🔴- | 15🔴- |
+| Ironclads (Iron) | 36 | 36 | 36 | 38 | 38 | 38 | 32 | 60 | 60 | 45 | 55 | 60 | 60 | 25🟢+ | 45🟢+ |
+| Gunboats (Gun) | 28 | 28 | 28 | 30🔴- | 30🔴- | 30🔴- | 25🔴- | 50 | 50 | 36 | 45 | 50 | 50 | 12🔴- | 32 |
 
 Civilians, wagons, signal corps, ambulances and ordnance wagons do not attack.
 

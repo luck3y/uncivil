@@ -38,9 +38,17 @@ const SHORT: Record<UnitType, string> = {
   infantry: 'Inf', cavalry: 'Cav', dismounted: 'Dis', artillery: 'Art', horse: 'HA', mortar: 'Mor', sharpshooter: 'SS', civilian: 'Civ', wagon: 'Wag', engineer: 'Eng', signal: 'Sig', ambulance: 'Amb', ordnance: 'Ord', ironclad: 'Iron', gunboat: 'Gun',
 };
 
+/** How far above or below the average of all attackers a hit on a unit is, to be marked good or poor against it. */
+const MARKED = 0.2;
+
 function damage(): string {
   const armed = TYPES.filter((a) => TYPES.some((d) => BASE_DAMAGE[a][d] > 0));
-  return table([['Attacker', ...TYPES.map((t) => SHORT[t])], ...armed.map((a) => [`${label(a)} (${SHORT[a]})`, ...TYPES.map((d) => BASE_DAMAGE[a][d])])]);
+  const mark = (a: UnitType, d: UnitType) => {
+    const average = armed.reduce((sum, t) => sum + BASE_DAMAGE[t][d], 0) / armed.length;
+    const share = BASE_DAMAGE[a][d] / average;
+    return share >= 1 + MARKED ? '🟢+' : share <= 1 - MARKED ? '🔴-' : '';
+  };
+  return table([['Attacker', ...TYPES.map((t) => SHORT[t])], ...armed.map((a) => [`${label(a)} (${SHORT[a]})`, ...TYPES.map((d) => `${BASE_DAMAGE[a][d]}${mark(a, d)}`)])]);
 }
 
 function terrain(): string {
@@ -108,6 +116,7 @@ export const TABLES: Record<string, () => string> = { 'The units': units, 'Damag
 
 /** Every number in the text that is a constant in the code, in the words it has there. */
 export const FACTS: string[] = [
+  `at least ${pct(MARKED)} more than the average`,
   `(base + luck) × ${DAMAGE_SCALE}`,
   `fires back with ${pct(SIMULTANEOUS_FIRE)} of the health it had before the hit`,
   `Mortars ignore ${PLUNGING} stars of cover`,

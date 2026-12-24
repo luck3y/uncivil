@@ -18,10 +18,17 @@ function tableUnder(heading: string): string[] {
 }
 const tidy = (rows: string[]) => rows.map((r) => r.trim().split('|').slice(1, -1).map((c) => c.trim().replace(/^:?-+:?$/, '---')).join(' | '));
 
+/** Without the marks for good and poor, which follow from the numbers: a changed number then shows as that alone. */
+const unmarked = (row: string) => row.replace(/🟢\+|🔴-/gu, '');
+
 describe('RULES.md and the game', () => {
+  it('marks who is good and poor against each unit in the damage table', () => {
+    expect(tableUnder('Damage table')).toEqual(tidy(TABLES['Damage table']().split('\n')));
+  });
+
   it.each(Object.keys(TABLES))('agree on the table: %s', (heading) => {
-    const code = tidy(TABLES[heading]().split('\n'));
-    const book = tableUnder(heading);
+    const code = tidy(TABLES[heading]().split('\n')).map(unmarked);
+    const book = tableUnder(heading).map(unmarked);
     // the rows that differ, with both versions of each
     const rows = [...new Set([...book, ...code])].filter((r) => !book.includes(r) || !code.includes(r));
     expect(rows.map((r) => `${book.includes(r) ? 'RULES.md' : 'the code'}: ${r}`)).toEqual([]);
