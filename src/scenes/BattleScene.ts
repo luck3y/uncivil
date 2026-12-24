@@ -114,7 +114,6 @@ import { makeHelp } from '../ui/help';
 import { dialogPanel, makeButton, makeScrollbar, panel, type Button, type Scrollbar, plaque, stretched } from '../ui/widgets';
 import { inWords, isTap, onPoint, touching } from '../ui/touch';
 import { PhoneView } from '../ui/phoneView';
-import { openOnMenu } from '../ui/saveMenu';
 import { controlsVersion, onAction, withKeys, type Place as PadPlace } from '../ui/controls';
 import type { Grid } from '../ui/gamepad';
 
@@ -652,7 +651,7 @@ export class BattleScene extends Phaser.Scene {
   private askToLeave() {
     if (this.player) return this.leaveReplay();
     if (this.state.result) return void this.scene.start('title'); // nothing left to come back to
-    this.ask('Go back to the main menu?', 'This battle will wait for you. You can resume it from the main menu until you start another battle or close the game.', 'Main menu', () => this.scene.switch('title'));
+    this.ask('Go back to the main menu?', this.state.scenario.tutorial ? 'The tutorial will wait for you until you start a battle or close the game.' : 'The battle is saved as you play. You can resume it from the main menu, today or another day, until you start another one.', 'Main menu', () => this.scene.switch('title'));
   }
 
   /** End battle, in the options: give it up without a result, and go back to the screen it was chosen on. */
@@ -723,6 +722,7 @@ export class BattleScene extends Phaser.Scene {
     this.rebuildUnits();
     this.refreshPanel();
     this.drawOverlay();
+    this.keep();
   }
 
   /** Close the question and let the battle go on. */
@@ -749,7 +749,7 @@ export class BattleScene extends Phaser.Scene {
   // Flow
   // ---------------------------------------------------------------------------
 
-  /** This battle as it stands, for a save file; null once it is over, and for the tutorial. */
+  /** This battle as it stands, to be saved; null once it is over, and for the tutorial. */
   get snapshot(): SavedBattle | null {
     const s = this.state;
     if (s.result || s.scenario.tutorial) return null;
@@ -766,6 +766,13 @@ export class BattleScene extends Phaser.Scene {
         replay: this.recorder?.replay,
       }),
     );
+  }
+
+  /** Save the battle in the browser, for whoever is playing, so that it can be resumed even after the page is closed. */
+  private keep() {
+    if (this.player || this.testing) return;
+    const now = this.snapshot;
+    if (now) putBattleAside(now);
   }
 
   /** Put the saved battle's armies, turn and story so far in place of a fresh start. */
@@ -788,6 +795,7 @@ export class BattleScene extends Phaser.Scene {
 
   private async beginTurn(events: ScenarioEvent[], arrived: Unit[] = []) {
     this.mode = 'busy';
+    this.keep();
     if (this.film) {
       const { from, to } = this.film.options;
       if (this.state.turn > to) return void (this.film.over = true);
@@ -824,6 +832,7 @@ export class BattleScene extends Phaser.Scene {
       this.mode = 'idle';
       this.refreshPanel();
       this.drawOverlay();
+      this.keep();
     }
   }
 
@@ -1477,6 +1486,7 @@ export class BattleScene extends Phaser.Scene {
     // a medal is for beating the computer, not for two players or for watching
     // and for the real battles only, not random ones. It is saved at once, in case the player leaves before the papers are out
     const award = human.length === 1 && !lost && !crabbed && !isRandomBattle(this.battleId) ? awardMedal(this.battleId, res.winner, record, this.annihilation) : null;
+    putBattleAside(null); // nothing left to resume
     await this.wait(900); // let the capture call or last volley finish
     sfx.play((s, t) => (lost ? s.defeat(t) : s.victory(t)));
     // the marches stop for a defeat, and for a battle that left both armies badly cut up
@@ -1715,7 +1725,6 @@ export class BattleScene extends Phaser.Scene {
       },
       options: (right, top) => this.showOptions(right, top),
       replay: () => (this.player ? { button: this.paused ? 'Play' : 'Pause', speed: `Speed: ${this.speed}x`, faster: () => this.faster(), dialog: `Dialog: ${this.replayTalk ? 'on' : 'off'}`, talk: () => this.toggleTalk() } : null),
-      save: () => this.saveBattle(),
       leave: () => this.askToLeave(),
     });
   }
@@ -2087,6 +2096,7 @@ export class BattleScene extends Phaser.Scene {
         this.state.log.push('All units have acted. Press End Turn ({endTurn}).');
         this.refreshPanel();
       }
+      this.keep();
     });
   }
 
@@ -2699,8 +2709,7 @@ export class BattleScene extends Phaser.Scene {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
     this.tallyText = null;
     const name = this.add.text(14, 11, this.testing ? `${this.state.scenario.title}  ·  ` : this.player ? `${this.film ? '' : 'Replay  ·  '}${this.state.scenario.title}  ·  ${this.state.scenario.date}` : `${this.state.scenario.title}  ·  ${this.state.scenario.date}${advancedRules(this.state) ? '  ·  Advanced rules' : ''}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
-    const buttons = this.player ? 1 : 2; // beside Options
-    const right = this.film ? this.film.middle * 2 - 14 : GAME_W - 134 - buttons * (BTN_W + 8) - 12;
+    const right = this.film ? this.film.middle * 2 - 14 : GAME_W - 134 - (BTN_W + 8) - 12;
     const hint = this.add
       .text(right, this.film ? 11 : 14, this.film ? (this.film.options.address ? 'uncivil.zaptillion.net' : '') : withKeys(this.keysWords = this.player ? '{pause}: pause or play' : 'Click unit: select  ·  Click enemy: its range  ·  {back}: back  ·  {endTurn}: end turn  ·  {undo}: undo'), {
         ...lettering(this.film ? 20 : 13),
@@ -2722,19 +2731,7 @@ export class BattleScene extends Phaser.Scene {
     this.refreshBack();
     if (this.film) return;
     if (this.player) addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => `Dialog ${this.replayTalk ? 'on' : 'off'}`, () => this.toggleTalk());
-    else {
-      addToggle(this, GAME_W - 134 - 2 * (BTN_W + 8), 8, null, () => 'Main menu', () => this.askToLeave());
-      addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => 'Save', () => this.saveBattle());
-    }
-  }
-
-  /** Take the battle to the main menu's Profile panel, where it goes into the save file. */
-  private saveBattle() {
-    if (this.leaving) return;
-    if (this.state.scenario.tutorial) return this.popText(GAME_W / 2 - 160, MAP_Y + 40, "The tutorial can't be saved", '#ffd84a');
-    if (this.state.result) return this.popText(GAME_W / 2 - 160, MAP_Y + 40, 'This battle is over', '#ffd84a');
-    openOnMenu();
-    this.scene.switch('title');
+    else addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => 'Main menu', () => this.askToLeave());
   }
 
   /** The marches, the player's own side's first, or the crab's music while it is up. */
@@ -4047,6 +4044,7 @@ export class BattleScene extends Phaser.Scene {
     this.mode = 'over';
     this.clearSelection();
     this.keepRecord();
+    if (!this.testing) putBattleAside(null);
     this.state.log.push('The giant crab is victorious. Nobody is left to stop it.');
     this.refreshPanel();
     sfx.play((s, t) => s.defeat(t));

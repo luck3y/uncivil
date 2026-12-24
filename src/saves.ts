@@ -8,11 +8,11 @@ import type { Side } from './engine/types';
 import { battlesOf, campaigns, getCampaign, readCampaigns, reloadCampaign, replaceCampaign, savedCampaign } from './campaign';
 import { planOf } from './scenario/campaigns';
 import { medalCount, reloadMedals, replaceMedals, savedMedals } from './medals';
-import { addProfile, battleAside, currentProfile, putBattleAside, removeProfile, setProfile, wipe } from './profiles';
+import { addProfile, battleAside, currentProfile, passOn, profiles, putBattleAside, removeProfile, setProfile, wipe } from './profiles';
 import { moveReplays, wipeReplays } from './replays';
 import { findBattle } from './scenario/index';
-import type { SavedBattle } from './scenes/BattleScene';
-import { dropBattle, startBattle, waitingBattle } from './scenes/resume';
+import type { BattleScene, SavedBattle } from './scenes/BattleScene';
+import { dropBattle, resumeBattle, startBattle, waitingBattle } from './scenes/resume';
 
 const GAME = 'most-uncivil';
 const VERSION = 2; // 2: several campaigns
@@ -149,9 +149,18 @@ export function applySave(scene: Phaser.Scene, f: SaveFile) {
 /** Carry on a battle from where it was kept. */
 export function restoreBattle(scene: Phaser.Scene, b: SavedBattle) {
   startBattle(scene, { battle: b.battle, mode: b.mode, campaign: b.campaign, plan: b.plan, annihilation: b.annihilation, advanced: ruleList(b.advanced), restore: b });
+  putBattleAside(b); // until the battle saves itself
 }
 
-/** The battle that was put aside for whoever is playing, or null. */
+/** The battle to go back to, if there is one: asleep since it was left, or saved when the page was closed. */
+export function unfinishedBattle(scene: Phaser.Scene): (Pick<BattleScene['progress'], 'id' | 'title' | 'turn' | 'campaign' | 'plan'> & { go: () => void }) | null {
+  const waiting = waitingBattle(scene)?.progress;
+  if (waiting) return { ...waiting, go: () => resumeBattle(scene) };
+  const b = asideBattle();
+  return b && { id: b.battle, title: findBattle(b.battle)!.title, turn: `turn ${b.state.turn}`, campaign: b.campaign ?? false, plan: b.plan ?? '', go: () => restoreBattle(scene, b) };
+}
+
+/** The battle that is saved for whoever is playing, or null. */
 export function asideBattle(): SavedBattle | null {
   const b = battleAside();
   return battleOk(b) ? b : null;
@@ -179,16 +188,18 @@ export function newProfile(scene: Phaser.Scene, name: string) {
   replaceMedals(medals);
   putBattleAside(aside);
   moveReplays(p.id);
+  passOn(p.id);
   wipe(null);
 }
 
-/** Delete the profile that is playing, and everything it had done. Nobody is playing after that. */
+/** Delete the profile that is playing, and everything it had done. The first of the others plays after that, if there are any. */
 export function deleteProfile(scene: Phaser.Scene) {
   const p = currentProfile();
   if (!p) return;
   dropBattle(scene);
   removeProfile(p.id);
   wipeReplays(p.id);
+  setProfile(profiles()[0]?.id ?? null);
   reloadCampaign();
   reloadMedals();
 }

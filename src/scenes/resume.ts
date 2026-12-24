@@ -1,6 +1,6 @@
 // A battle left for the main menu is only put to sleep, so it can go on exactly where it stopped.
-// One battle can wait at a time, and only until the page is closed,
-// unless another profile takes over: then it is put aside, in the browser (see saves.ts).
+// One battle can wait at a time. It is also saved in the browser after every order (`keep` in BattleScene), for when the
+// page is closed or another profile takes over (see saves.ts).
 
 import type * as Phaser from 'phaser';
 import { chooseCampaign } from '../campaign';
@@ -12,7 +12,7 @@ import type { BattleOptions, BattleScene } from './BattleScene';
 /** The battle waiting to be resumed, or null. */
 export const waitingBattle = (scene: Phaser.Scene): BattleScene | null => (scene.scene.isSleeping('battle') ? (scene.scene.get('battle') as BattleScene) : null);
 
-/** Give up the waiting battle, if there is one, and any that was put aside. */
+/** Give up the waiting battle, if there is one, and the one that is saved. */
 export function dropBattle(scene: Phaser.Scene) {
   if (waitingBattle(scene)) scene.scene.stop('battle');
   putBattleAside(null);

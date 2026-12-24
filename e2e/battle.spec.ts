@@ -60,7 +60,7 @@ test("a double-click on a unit shows all of its kind on its side, the enemy's to
   }
 });
 
-test('the computer takes its turn, and a saved battle is taken up again after the page is closed', async ({ game }) => {
+test('a battle saves itself: it is taken up again after the page is closed, and from a file', async ({ game }) => {
   await game.option('Skip dialog');
   await game.start(BATTLE, 'Command the Union');
   await game.press('To battle');
@@ -73,24 +73,50 @@ test('the computer takes its turn, and a saved battle is taken up again after th
   await game.ready();
   const before = await game.battle((b) => JSON.stringify(b.snapshot!.state));
 
-  await game.press('Save');
+  // the log says that it was taken up again; everything else is as it was
+  const same = (s: string) => ({ ...(JSON.parse(s) as object), log: null, crabSerial: null });
+  const now = () => game.battle((b) => JSON.stringify(b.snapshot!.state));
+  // the page is closed in the middle of the battle, without a word
+  await game.open();
+  await game.press('Resume battle');
+  await game.at('battle');
+  await game.hurry();
+  await game.ready();
+  expect(same(await now())).toEqual(same(before));
+  // and right after an order
+  await game.clickTile(...KERBER.from);
+  await game.clickTile(...KERBER.from);
+  await game.press('Wait');
+  await game.ready();
+  expect((await game.unit(KERBER.id))?.acted).toBe(true);
+  await game.open();
+  await game.press('Resume battle');
+  await game.at('battle');
+  await game.ready();
+  expect((await game.unit(KERBER.id))?.acted).toBe(true);
+  const kept = await now();
+
+  await game.press('Main menu');
+  await game.sees('Go back to the main menu?');
+  await game.press('Main menu');
   await game.at('title');
+  await game.press('Profile: Tester');
   const saving = game.page.waitForEvent('download');
   await game.press('Save to a file');
   const file = await (await saving).path();
 
+  // on another computer
+  await game.page.evaluate(() => localStorage.clear());
   await game.open();
-  await game.press('Profile: none');
+  expect(await game.shows('Resume battle')).toBe(false);
+  await game.press('Profile: Tester');
   const choosing = game.page.waitForEvent('filechooser');
   await game.press('Load from a file');
   await (await choosing).setFiles(file);
   await game.press('Load it');
   await game.at('battle');
   await game.ready();
-  const after = await game.battle((b) => JSON.stringify(b.snapshot!.state));
-  // the log says that it was loaded; everything else is as it was
-  const same = (s: string) => ({ ...(JSON.parse(s) as object), log: null, crabSerial: null });
-  expect(same(after)).toEqual(same(before));
+  expect(same(await now())).toEqual(same(kept));
 });
 
 test('a battle between two computers ends, and its replay can be watched', async ({ game }) => {
@@ -106,6 +132,7 @@ test('a battle between two computers ends, and its replay can be watched', async
   await game.press('Continue');
   await game.press('Main menu');
   await game.at('title');
+  expect(await game.shows('Resume battle')).toBe(false); // it is over
   await game.press('Intel');
   await game.press('Replays');
   await game.press('Watch it');

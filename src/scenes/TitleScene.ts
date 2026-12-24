@@ -4,10 +4,10 @@ import { sfx } from '../audio/sfx';
 import { getCampaign, nextBattle } from '../campaign';
 import { planOf } from '../scenario/campaigns';
 import { currentProfile } from '../profiles';
-import { asideBattle, restoreBattle } from '../saves';
-import { findBattle, TUTORIAL } from '../scenario/index';
+import { unfinishedBattle } from '../saves';
+import { TUTORIAL } from '../scenario/index';
 import { addAudioControls } from '../ui/musicToggle';
-import { openSaveMenu, takeRequest } from '../ui/saveMenu';
+import { askWho, openSaveMenu, takeRequest } from '../ui/saveMenu';
 import { makeHelp } from '../ui/help';
 import { lettering, GAME_H, GAME_W } from '../ui/theme';
 import { loadBalloon } from '../ui/balloon';
@@ -30,7 +30,7 @@ import { openBugReport, VERSION_LABEL } from '../ui/bugReport';
 import { openChanges } from '../ui/changes';
 import { tellRuleNews } from '../ui/ruleNews';
 import { inWords, onTap } from '../ui/touch';
-import { resumeBattle, startBattle, waitingBattle } from './resume';
+import { startBattle } from './resume';
 import { onAction } from '../ui/controls';
 
 const sampleVoice = () => sfx.speak('Form line of battle! Skirmishers, forward!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 });
@@ -91,9 +91,14 @@ export class TitleScene extends Phaser.Scene {
 
     music.play('title');
     this.options = addAudioControls(this, GAME_W - 134, 14, 16, GAME_H - 64, sampleVoice, undefined, { button: false });
-    // a battle's Save button brings the battle here to be saved
-    if (takeRequest()) openSaveMenu(this);
-    else tellRuleNews(() => this.pauseInput(true), () => this.pauseInput(false));
+    const [hold, free] = [() => this.pauseInput(true), () => this.pauseInput(false)];
+    const panel = takeRequest();
+    const known = currentProfile()?.id;
+    void askWho(this, hold, free).then(() => {
+      if (currentProfile()?.id !== known) this.showMenu('main'); // with the name on it
+      if (panel && known) openSaveMenu(this);
+      else tellRuleNews(hold, free);
+    });
     onAction(this, 'back', () => this.menu !== 'main' && this.showMenu('main'));
     this.showMenu('main');
     // Get crabby turned on here: the crab shows itself and growls a warning
@@ -218,14 +223,6 @@ export class TitleScene extends Phaser.Scene {
     }
   }
 
-  /** The battle to go back to, if there is one: asleep since it was left, or put aside for this profile. */
-  private unfinished(): { title: string; turn: string; go: () => void } | null {
-    const waiting = waitingBattle(this)?.progress;
-    if (waiting) return { title: waiting.title, turn: waiting.turn, go: () => resumeBattle(this) };
-    const b = asideBattle();
-    return b && { title: findBattle(b.battle)!.title, turn: `turn ${b.state.turn}`, go: () => restoreBattle(this, b) };
-  }
-
   /** The main menu, the ways to play, or what there is to read: a small column of buttons under the left post of the sign. Pointing at one says what it does. */
   private showMenu(which: 'main' | 'play' | 'intel') {
     this.menu = which;
@@ -238,7 +235,7 @@ export class TitleScene extends Phaser.Scene {
     };
     const items: Item[] = [];
     if (which === 'main') {
-      const waiting = this.unfinished();
+      const waiting = unfinishedBattle(this);
       if (waiting) {
         items.push({
           label: this.phone ? `Resume battle: ${waiting.title}, ${waiting.turn}` : 'Resume battle',
@@ -250,14 +247,14 @@ export class TitleScene extends Phaser.Scene {
           },
           look: 'gold',
         });
-      } else if (updateReady()) {
-        // not while a battle waits: it would be lost
+      }
+      if (updateReady()) {
         items.push({
           label: 'Get the new version',
           picture: 'crate',
-          hint: 'The game has been updated since you opened it. This reloads the page. Your campaign and medals are kept.',
+          hint: 'The game has been updated since you opened it. This reloads the page. Your campaign, medals and any battle in progress are kept.',
           go: () => void getNewVersion(),
-          look: 'gold',
+          look: items.length ? undefined : 'gold',
         });
       }
       const c = getCampaign();
@@ -303,7 +300,7 @@ export class TitleScene extends Phaser.Scene {
         // once the crab has been called in this session
         ...(crabSeen() ? [{ label: 'Get Crabby', crab: true as const, hint: 'You know what this does. You did it once already.', go: () => getCrabby() }] : []),
         // a web page cannot close its own tab
-        ...(installed ? [{ label: 'Quit', picture: 'back' as const, hint: 'Close the game. Your campaign and medals are kept.', go: () => quit(this) }] : []),
+        ...(installed ? [{ label: 'Quit', picture: 'back' as const, hint: 'Close the game. Your campaign, medals and any battle in progress are kept.', go: () => quit(this) }] : []),
       );
     } else if (which === 'intel') {
       items.push(

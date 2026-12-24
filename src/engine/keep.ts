@@ -1,4 +1,4 @@
-// A battle as it stands, kept for later: for Undo, and for a save file. Everything about it that can change has to be here.
+// A battle as it stands, kept for later: for Undo, and to be saved. Everything about it that can change has to be here.
 
 import { forgetPresence } from './bonus';
 import { noLosses } from './casualties';
@@ -23,7 +23,7 @@ export function backTo(state: GameState, then: Moment) {
   forgetPresence(state);
 }
 
-/** What a save file keeps of a battle. The parts that may be missing are not in older saves. */
+/** What is saved of a battle. The parts that may be missing are not in older saves. */
 export type SavedState = Pick<GameState, 'units' | 'objectives' | 'turn' | 'active' | 'fielded' | 'rngState' | 'nextUnitSerial' | 'log' | 'crabs' | 'crabSerial' | 'crabbed' | 'crabTurns' | 'ferried' | 'fires' | 'works' | 'blaze' | 'shotsFired' | 'plans'> & { crab?: Crab | null } & {
   firedEvents: string[];
   escaped?: string[];
@@ -31,7 +31,7 @@ export type SavedState = Pick<GameState, 'units' | 'objectives' | 'turn' | 'acti
   dealt?: GameState['dealt'];
 };
 
-/** The battle for a save file. */
+/** The battle, to be saved. */
 export const packState = (s: GameState): SavedState =>
   JSON.parse(
     JSON.stringify({ units: s.units, objectives: s.objectives, turn: s.turn, active: s.active, fielded: s.fielded, rngState: s.rngState, nextUnitSerial: s.nextUnitSerial, log: s.log, crabs: s.crabs ?? [], crabSerial: s.crabSerial, crabbed: s.crabbed, crabTurns: s.crabTurns, fires: s.fires ?? [], works: s.works ?? [], blaze: s.blaze ?? [], shotsFired: s.shotsFired, firedEvents: [...s.firedEvents], escaped: s.escaped, ferried: s.ferried, losses: s.losses, dealt: s.dealt, plans: s.plans }),
@@ -47,7 +47,7 @@ export function unpackState(state: GameState, s: SavedState) {
     fielded: { ...s.fielded },
     rngState: s.rngState,
     nextUnitSerial: s.nextUnitSerial,
-    log: [...s.log, 'Battle loaded from a save file.'],
+    log: [...s.log, 'The battle is resumed.'],
     // saves from when there was only ever one crab
     crabs: (s.crabs ?? (s.crab ? [{ ...s.crab, id: 1 }] : [])).map((c) => ({ ...c })),
     crabSerial: s.crabSerial ?? (s.crab ? 1 : 0),

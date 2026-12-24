@@ -1,5 +1,6 @@
 // Who is playing. Each profile keeps its own campaign, medals and waiting battle in the browser; the options are everybody's.
-// Without a profile, progress is kept where it always was, and the first profile that is made takes it over.
+// Everybody has one: the main menu asks for a name the first time. What was done before there were profiles goes to the
+// first that is made.
 
 const KEY = 'uncivil.profiles';
 export const MAX_PROFILES = 5;
@@ -88,6 +89,17 @@ export function removeProfile(id: string) {
   }
 }
 
+/** Give the first profile what was kept without one, apart from the progress: what that player has been told already. */
+export function passOn(id: string) {
+  try {
+    const told = localStorage.getItem('uncivil.told');
+    if (told) localStorage.setItem(own('uncivil.told', id), told);
+    localStorage.removeItem('uncivil.told');
+  } catch {
+    /* ignore */
+  }
+}
+
 /** Whether anything has been done without a profile. */
 export function nobodyHasPlayed(): boolean {
   try {
@@ -107,7 +119,7 @@ export function hasPlayed(): boolean {
   }
 }
 
-/** A battle put aside when somebody else took over, or null. */
+/** The battle in progress, as it was saved last, or null. */
 export function battleAside(): unknown {
   try {
     return JSON.parse(localStorage.getItem(own('uncivil.battle')) ?? 'null');
@@ -116,6 +128,7 @@ export function battleAside(): unknown {
   }
 }
 
+/** Save the battle in progress, or forget it. */
 export function putBattleAside(battle: unknown) {
   try {
     if (battle) localStorage.setItem(own('uncivil.battle'), JSON.stringify(battle));

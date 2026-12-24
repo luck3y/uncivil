@@ -12,11 +12,32 @@ import { onAction } from './controls';
 
 const FAINT = '#6b5d42';
 
-/** Set by a battle's Save button, so that the main menu opens this panel as soon as it appears. */
+/** Set before the main menu is drawn again, so that it opens this panel as soon as it appears. */
 let wanted = false;
-export const openOnMenu = () => {
+const openOnMenu = () => {
   wanted = true;
 };
+/** Whether a name was given and the browser would not keep it. Then it is not asked for again until the page is opened anew. */
+let forgetful = false;
+
+/**
+ * Everybody plays as somebody, so that there is always a place to save to: ask for a name if nobody is playing. What was
+ * done before goes with it. `onOpen` and `onClose` take the input from the game and give it back.
+ */
+export async function askWho(scene: Phaser.Scene, onOpen: () => void, onClose: () => void): Promise<void> {
+  if (currentProfile() || forgetful) return;
+  const list = profiles();
+  const fresh = nobodyHasPlayed();
+  if (list.length && fresh) return playAs(scene, list[0].id);
+  if (list.length >= MAX_PROFILES) return; // no room for one more
+  onOpen();
+  const name = await askName('Who is playing?', 'Play', NAME_MAX, badName, 'Player 1', `Your battles, campaigns and medals are saved under this name, in this browser.${fresh ? '' : ' What you have done so far goes with it.'} You can change it later, under Profile.`);
+  onClose();
+  if (!name) return;
+  newProfile(scene, name);
+  forgetful = !currentProfile();
+}
+
 /** Whether the panel was asked for, and forget the request. */
 export function takeRequest(): boolean {
   const w = wanted;

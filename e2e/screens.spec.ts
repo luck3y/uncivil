@@ -27,10 +27,32 @@ test('the options, the profiles, the changes and the bug report open and close',
   await game.sees('Skip dialog');
   await game.clickAt(640, 450); // beside it
   await expect.poll(() => game.shows('Skip dialog')).toBe(false);
-  await game.press('Profile: none');
+  await game.press('Profile: Tester');
   await game.press('Close');
   await game.press('Changes');
   await expect(game.page.getByText('December 23, 2026').first()).toBeVisible();
+});
+
+test.describe('the first time', () => {
+  test.use({ firstVisit: true });
+  test('the game asks who is playing, and remembers', async ({ game }) => {
+    const box = game.page.getByRole('dialog', { name: 'Who is playing?' });
+    await expect(box).toBeVisible();
+    // there is no way around it
+    await game.page.keyboard.press('Escape');
+    await expect(box).toBeVisible();
+    await expect(box.getByRole('button')).toHaveText(['Play']);
+    await box.getByRole('textbox').fill('');
+    await box.getByRole('button').click();
+    await expect(box).toContainText('A profile needs a name.');
+    await box.getByRole('textbox').fill('Ann');
+    await box.getByRole('button').click();
+    await expect(box).toHaveCount(0);
+    await game.sees('Profile: Ann');
+    await game.open();
+    await game.sees('Profile: Ann');
+    await expect(box).toHaveCount(0);
+  });
 });
 
 const colorFilter = async (game: Game, phone: boolean) => {

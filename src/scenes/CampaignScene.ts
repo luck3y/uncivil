@@ -22,7 +22,8 @@ import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, plaque, type PlaqueLook } from '../ui/widgets';
 import { inWords, onTap } from '../ui/touch';
 import type { BattleOptions } from './BattleScene';
-import { dropBattle, resumeBattle, startBattle, waitingBattle } from './resume';
+import { unfinishedBattle } from '../saves';
+import { dropBattle, startBattle } from './resume';
 import { onAction } from '../ui/controls';
 
 /** Banner colour when no side is the player's. */
@@ -317,7 +318,7 @@ export class CampaignScene extends Phaser.Scene {
       enlarge(together(this, () => this.showReport(c)), 1.1, 368, 402);
       return;
     }
-    const held = waitingBattle(this)?.progress;
+    const held = unfinishedBattle(this);
     // one half fought in another campaign, or on its own, is lost when a battle begins here
     const waiting = held?.campaign && held.plan === c.plan ? held : undefined;
     // the one chosen, else one half fought, else the earliest
@@ -466,7 +467,7 @@ export class CampaignScene extends Phaser.Scene {
       if (half)
         makeButton(this, SX + 20, PHONE_BOTTOM - 196, bw, 84, 'Resume battle', () => {
           music.unlock();
-          resumeBattle(this);
+          held!.go();
         }, { fontSize: 26, look: 'gold' });
       makeButton(this, SX + 20, PHONE_BOTTOM - 102, bw, 84, half ? 'Start it again' : c.side ? 'March to battle' : 'Watch the battle', () => march(), { fontSize: 26, look: half ? undefined : 'gold' });
       return;
@@ -474,7 +475,7 @@ export class CampaignScene extends Phaser.Scene {
     if (half) {
       makeButton(this, SX + 20, 564, SW / 2 - 30, 52, 'Resume battle', () => {
         music.unlock();
-        resumeBattle(this);
+        held!.go();
       }, { fontSize: 21, look: 'gold' });
     }
     makeButton(
@@ -502,7 +503,7 @@ export class CampaignScene extends Phaser.Scene {
   /** Forget this campaign, and go where it can be begun again. */
   private newCampaign() {
     const { plan } = getCampaign()!;
-    const waiting = waitingBattle(this)?.progress;
+    const waiting = unfinishedBattle(this);
     if (waiting?.campaign && waiting.plan === plan) dropBattle(this); // it belongs to the old campaign
     endCampaign();
     this.scene.start('campaigns', { plan });

@@ -174,15 +174,18 @@ export class Game {
 }
 
 /** A test with the game open on its main menu. It fails if the page reports an error or a file is missing. */
-export const test = base.extend<{ game: Game; phone: boolean }>({
+export const test = base.extend<{ game: Game; phone: boolean; firstVisit: boolean }>({
   phone: [false, { option: true }],
-  game: async ({ page, phone }, use) => {
+  // the game asks who is playing then; every other test plays as Tester
+  firstVisit: [false, { option: true }],
+  game: async ({ page, phone, firstVisit }, use) => {
     const wrong: string[] = [];
     page.on('pageerror', (e) => wrong.push(String(e)));
     page.on('console', (m) => m.type() === 'error' && wrong.push(m.text()));
     page.on('response', (r) => r.status() >= 400 && wrong.push(`${r.status()} ${r.url()}`));
     // nothing but the game itself: no form, no outside page
     await page.route((url) => url.hostname !== 'localhost', (route) => route.abort());
+    if (!firstVisit) await page.addInitScript(() => localStorage.getItem('uncivil.profiles') ?? localStorage.setItem('uncivil.profiles', JSON.stringify({ last: 't', list: [{ id: 't', name: 'Tester' }] })));
     if (phone) await page.addInitScript(() => localStorage.setItem('uncivil.phoneLayout', 'on'));
     // SLOW=4 npm run test:screens: a browser four times as slow, to find tests that only work on a fast computer
     const slow = Number(process.env.SLOW);

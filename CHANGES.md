@@ -4,6 +4,7 @@ The major changes to how the game plays, the latest first. The main menu shows t
 
 ## December 23, 2026
 
+- Battles save themselves to your profile after every order, and can be resumed after the page was closed. The Save button is gone from the map; saving to a file and loading from one are still under Profile. The game asks for a name the first time
 - Dismounted cavalry, a new advanced rule, off until you turn it on: cavalry can get down and take objectives on foot. It is slower then, and hits less hard than infantry. Getting down, or back up, takes its turn
 - Campaign medals: finish a campaign and it gets a medal, with the average of its battles' stars, always rounded down
 - The eval bar is much better at telling who is winning: it now plays the battle on from where it stands, many times over, and shows how often each side wins

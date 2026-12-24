@@ -1,14 +1,15 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { answerRuleNews, battlesOf, finishedAs, getCampaign, lockedBy, nextBattle, openBattles, readCampaigns, recordBattle, replaceCampaign, ruleNews, savedCampaign, standing, startCampaign, type BattleRecord } from '../src/campaign';
-import { STANDARD_RULES } from '../src/engine/rules';
+import { packState } from '../src/engine/keep';
+import { createGame, STANDARD_RULES } from '../src/engine/rules';
 import type { Side } from '../src/engine/types';
 import { awardCampaign, awardMedal, campaignMedal, goalsFor, honorFor, medalCount, medalFor, medalsSavedElsewhere, replaceMedals, savedMedals, starsFor } from '../src/medals';
-import { addProfile, badName, currentProfile, removeProfile, setProfile } from '../src/profiles';
+import { addProfile, badName, currentProfile, putBattleAside, removeProfile, setProfile } from '../src/profiles';
 import { reloadCampaign } from '../src/campaign';
 import { reloadMedals } from '../src/medals';
 import { battlesIn, PLANS, plansFor, WAR } from '../src/scenario/campaigns';
 import { BATTLES } from '../src/scenario/index';
-import { readSave } from '../src/saves';
+import { asideBattle, deleteProfile, newProfile, playAs, readSave } from '../src/saves';
 
 const won = (winner: Side, left = 0.99): BattleRecord => ({ winner, turn: 5, left: { union: left, confederate: left }, reason: 'rout', detail: '' });
 
@@ -214,5 +215,40 @@ describe('profiles', () => {
     removeProfile(ann.id);
     expect(currentProfile()).toBeNull();
     expect([...Array(localStorage.length)].some((_, i) => localStorage.key(i)!.endsWith(`@${ann.id}`))).toBe(false);
+  });
+
+  // a main menu with no battle asleep behind it
+  const menu = { scene: { isSleeping: () => false } } as unknown as Parameters<typeof newProfile>[0];
+  const battle = () => {
+    const b = BATTLES[1];
+    const s = createGame(b, 1);
+    return JSON.parse(JSON.stringify({ battle: b.id, mode: 'union', state: packState(s), notesSeen: [] })) as object;
+  };
+
+  it('the first one takes over what was done without one: campaign, medals, the battle in progress and the news already told', () => {
+    fight('potomac-1', 'union');
+    const b = battle();
+    putBattleAside(b);
+    localStorage.setItem('uncivil.told', '["x"]');
+    newProfile(menu, 'Ann');
+    const ann = currentProfile()!;
+    expect(ann.name).toBe('Ann');
+    expect([medalCount(), finishedAs('potomac-1', 'union'), asideBattle()]).toEqual([7, true, b]);
+    expect(localStorage.getItem(`uncivil.told@${ann.id}`)).toBe('["x"]');
+    expect([...Array(localStorage.length)].map((_, i) => localStorage.key(i)).filter((k) => !k!.includes('@'))).toEqual(['uncivil.profiles']);
+  });
+
+  it('keep their own battle in progress, and somebody is always playing while there is anybody', () => {
+    newProfile(menu, 'Ann');
+    const ann = currentProfile()!;
+    putBattleAside(battle());
+    newProfile(menu, 'Bob');
+    expect(asideBattle()).toBeNull();
+    playAs(menu, ann.id);
+    expect(asideBattle()).not.toBeNull();
+    deleteProfile(menu);
+    expect(currentProfile()!.name).toBe('Bob');
+    deleteProfile(menu);
+    expect(currentProfile()).toBeNull();
   });
 });
