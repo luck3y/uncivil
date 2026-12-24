@@ -22,7 +22,7 @@ watchTabs();
 
 declare global {
   interface Window {
-    /** The running game, for checks and screenshots from the browser console. Only in development (npm run dev). */
+    /** The running game, for checks and screenshots from the browser console. Only in development (npm run dev) and in the tests of the screens. */
     __game?: Phaser.Game;
   }
 }
@@ -44,6 +44,6 @@ void Promise.all([updateAtStart(), loadFonts()]).then(([reloading]) => {
   startFarGuns();
   startOffline();
   fillScreenWhenInstalled();
-  // the dev server only: the build leaves this out, so the live site has no such handle
-  if (import.meta.env.DEV) window.__game = game;
+  // the dev server, and a browser that a program is driving: the tests of the screens (e2e/) need it in the built game
+  if (import.meta.env.DEV || navigator.webdriver) window.__game = game;
 });

@@ -38,4 +38,4 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 
 ## Testing
 
-- [ ] A headless browser (Playwright) for full-size captures and scripted checks of the screens, driving the game through the dev server's `window.__game`. The rules, saves and battles have tests already (`npm test`).
+- [ ] **More tests of the screens** (`e2e/`, with Playwright): a campaign battle from the map and back, the tutorial, the options, saving a video, and a battle on a phone. The first ones open every screen and play one battle.

@@ -1,0 +1,37 @@
+# The tests of the screens (e2e/): the built game, played in a real browser. They are slow, so they run every night and
+# not before a deploy, and also when they themselves have changed.
+name: Nightly screen tests
+
+on:
+  schedule:
+    - cron: '37 7 * * *' # after the other nightly tests (tests.yml)
+  push:
+    branches: [main]
+    paths: ['e2e/**', 'playwright.config.ts', '.github/workflows/screens.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  playwright:
+    name: Playwright
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run build
+      - run: npm run test:screens
+      # pictures of what was on the screen when a test failed
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: failed-screens
+          path: e2e-results
+          if-no-files-found: ignore

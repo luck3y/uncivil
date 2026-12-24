@@ -1,7 +1,7 @@
 {
   "name": "uncivil",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:screens": "playwright test",
     "sim": "tsx scripts/simulate.ts"
   },
   "dependencies": {
@@ -18,6 +19,7 @@
   },
   "devDependencies": {
     "@elevenlabs/elevenlabs-js": "^2.86.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",

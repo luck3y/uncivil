@@ -2,6 +2,7 @@ node_modules/
 dist/
 dist-single/
 *.log
+/e2e-results/
 /test-results.json
 /test-times.json
 .DS_Store
