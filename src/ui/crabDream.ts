@@ -5,6 +5,7 @@ import type * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { CRAB_FRAME, CRAB_KEY, CRAB_POSE } from './crab';
 import { dreamAt, QUIET_MS } from './crabDreamPath';
+import { drawBrush } from './menu';
 
 const TOUCHES = ['mousemove', 'mousedown', 'pointerdown', 'touchstart', 'keydown', 'wheel'] as const;
 
@@ -12,6 +13,7 @@ const TOUCHES = ['mousemove', 'mousedown', 'pointerdown', 'touchstart', 'keydown
 export function dreamWhenIdle(scene: Phaser.Scene, picture: { left: number; top: number; scale: number }, depth: number, free: () => boolean) {
   let still = 0;
   let crab: Phaser.GameObjects.Image | null = null;
+  let brush: Phaser.GameObjects.Image | null = null;
   let seen: { x: number; y: number } | null = null;
 
   const wake = () => {
@@ -21,6 +23,7 @@ export function dreamWhenIdle(scene: Phaser.Scene, picture: { left: number; top:
     crab = null;
     music.play('title');
     scene.tweens.add({ targets: gone, alpha: 0, duration: 250, onComplete: () => gone.destroy() });
+    scene.time.delayedCall(250, () => crab || brush?.setVisible(false));
   };
   const touched = (e: Event) => {
     // browsers send a move for a mouse that lies still when the picture under it changes
@@ -39,6 +42,7 @@ export function dreamWhenIdle(scene: Phaser.Scene, picture: { left: number; top:
     if (ms < 0 || !scene.textures.exists(CRAB_KEY)) return;
     if (!crab) {
       crab = scene.add.image(0, 0, CRAB_KEY, CRAB_POSE.stand).setOrigin(0.5, 1).setDepth(depth).setName('dreaming-crab');
+      brush = (brush ?? drawBrush(scene, picture))?.setDepth(depth).setVisible(true) ?? null;
       music.play('idle');
     }
     const at = dreamAt(ms);

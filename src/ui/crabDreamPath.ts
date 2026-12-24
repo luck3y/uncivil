@@ -8,12 +8,14 @@ export const APPROACH_MS = 300_000;
 /** One sway to each side takes two bars of the tune. */
 const SWAY_MS = (9 * 60_000) / IDLE_TUNE.bpm;
 const FIRST_TALL = 9;
-const LAST_TALL = 430;
+const LAST_TALL = 350;
+/** The right edge of the cannon in the picture. The crab is drawn over the picture, so it must never pass behind the cannon. */
+export const CANNON_END = 876;
 
 /** Where on the title picture it is after so long, and how tall it looks from here. It is always the same size. It is only a long way off. */
 export function dreamAt(ms: number): { x: number; feet: number; tall: number; tilt: number } {
   const p = Math.min(1, Math.max(0, ms / APPROACH_MS));
   const tall = FIRST_TALL * Math.pow(LAST_TALL / FIRST_TALL, p); // so it comes on evenly to the eye
   const beat = Math.sin((2 * Math.PI * ms) / SWAY_MS);
-  return { x: 800 + 0.36 * tall + beat * tall * 0.07, feet: 344 + 0.72 * tall, tall, tilt: beat * 5 };
+  return { x: CANNON_END + 6 + 0.55 * tall + beat * tall * 0.07, feet: 344 + 0.95 * tall, tall, tilt: beat * 5 };
 }

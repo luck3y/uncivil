@@ -20,6 +20,30 @@ export function backdropPlace(phone?: { left: number; w: number } | null): { lef
   return { left: phone?.left ?? 0, top: (GAME_H - GAME_H * scale) / 2, scale };
 }
 
+const BRUSH = 'backdrop-brush';
+
+/** The dark bushes at the right of the picture once more, by themselves, to go in front of something that stands behind them. */
+export function drawBrush(scene: Phaser.Scene, at: { left: number; top: number; scale: number }): Phaser.GameObjects.Image | null {
+  if (!scene.textures.exists(BACKDROP)) return null;
+  if (!scene.textures.exists(BRUSH)) {
+    const picture = scene.textures.get(BACKDROP).getSourceImage() as HTMLImageElement;
+    const { width: w, height: h } = picture;
+    const canvas = scene.textures.createCanvas(BRUSH, w, h)!;
+    const ctx = canvas.getContext();
+    ctx.drawImage(picture, 0, 0);
+    const image = ctx.getImageData(0, 0, w, h);
+    for (let i = 0; i < w * h; i++) {
+      const [r, g, b] = image.data.subarray(i * 4, i * 4 + 3);
+      const inBrush = i % w > w * 0.8 && Math.floor(i / w) > h * 0.65 && Math.floor(i / w) < h * 0.95; // below that is the small print
+      if (!inBrush || r + g + b > 110) image.data[i * 4 + 3] = 0;
+    }
+    ctx.putImageData(image, 0, 0);
+    canvas.refresh();
+    canvas.setFilter(Phaser.Textures.FilterMode.NEAREST);
+  }
+  return scene.add.image(at.left, at.top, BRUSH).setOrigin(0).setDisplaySize(GAME_W * at.scale, GAME_H * at.scale);
+}
+
 /** Two armies across a field from a cannon, or plain hills if the picture did not load. */
 export function drawBackdrop(scene: Phaser.Scene, phone?: { left: number; w: number } | null) {
   if (scene.textures.exists(BACKDROP)) {
