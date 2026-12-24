@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { performAction } from '../src/engine/actions';
 import { nextAIAction } from '../src/engine/ai';
@@ -5,11 +6,12 @@ import { packState, unpackState } from '../src/engine/keep';
 import { TERRAIN } from '../src/engine/data';
 import { historicalEnding, nextHistoricalAction } from '../src/engine/history';
 import { attack, createGame, endTurn, reachableTiles } from '../src/engine/rules';
-import type { GameState, Scenario, UnitType } from '../src/engine/types';
+import type { GameState, Scenario, Terrain, UnitType } from '../src/engine/types';
 import { WEATHER } from '../src/engine/weather';
 import { BURN_ROUNDS, burnDown, canBurn, FIRE_CHANCE, chanceOfFire, RAIN_OUT, shutByFire } from '../src/engine/wildfire';
 import { BATTLES, findBattle } from '../src/scenario/index';
 import { ABLAZE_CHANCE, DRY_ABLAZE_CHANCE, randomBattle } from '../src/scenario/random';
+import { FLAME_FRAMES, FLAME_ROWS, flameSize, flamesOn } from '../src/ui/flames';
 import { field, the, u } from './field';
 
 /** Union guns two tiles from a Confederate on `ground`, with somebody else on each side. */
@@ -252,5 +254,26 @@ describe('historical mode', () => {
     expect(chanceOfFire(s, s.units.find((v) => v.type === 'artillery')!, { x: 0, y: 0 })).toBe(0);
     s.turn = b.history!.times.length + 1; // the real battle is over
     expect(shutByFire(s, next)).toBe(true);
+  });
+});
+
+describe('how a fire looks', () => {
+  it('goes by what burns: among trees, over a house, or along the ground', () => {
+    const kinds = (t: Terrain) => [...new Set(flamesOn(t).map((f) => f.kind))];
+    expect(Object.fromEntries((Object.keys(TERRAIN) as Terrain[]).filter((t) => TERRAIN[t].burns).map((t) => [t, kinds(t)]))).toEqual({ woods: ['grove'], house: ['blaze'], town: ['blaze'], spikes: ['low'] });
+    expect(kinds('plain')).toEqual(['low']); // where the real fires went through a field
+  });
+
+  it('shrinks as it burns down, and never to nothing', () => {
+    const [last, middle, fresh] = [1, 2, BURN_ROUNDS].map(flameSize);
+    expect(fresh).toBe(1);
+    expect(middle).toBeLessThan(fresh);
+    expect(last).toBeLessThan(middle);
+    expect(last).toBeGreaterThan(0.5);
+  });
+
+  it('has a picture for every frame', () => {
+    const png = readFileSync('src/assets/effects/fires.png');
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([64 * FLAME_FRAMES, 64 * Object.keys(FLAME_ROWS).length]);
   });
 });

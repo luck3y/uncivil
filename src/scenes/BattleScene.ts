@@ -66,7 +66,7 @@ import {
   type Arrival,
   type ReachNode,
 } from '../engine/rules';
-import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type TutorialStep, type Unit, type UnitType, type Work } from '../engine/types';
+import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type Terrain, type TutorialStep, type Unit, type UnitType, type Work } from '../engine/types';
 import { music } from '../audio/music';
 import { momentInWords, timeOf } from '../engine/clock';
 import { TimeDial } from '../ui/timeDial';
@@ -99,7 +99,8 @@ import { evaluate } from '../engine/eval';
 import type { Film } from '../ui/film';
 import { makeOutlook, type Outlook } from '../ui/outlook';
 import { floatBalloon, type Balloon } from '../ui/balloon';
-import { hasEffects, playEffect } from '../ui/effects';
+import { flameSprite, hasEffects, playEffect } from '../ui/effects';
+import { flameSize, flamesOn } from '../ui/flames';
 import { makeFlags, makeSideFlag, type ShownFlag } from '../ui/flags';
 import { makeMedal, makeStar } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
@@ -4881,7 +4882,10 @@ export class BattleScene extends Phaser.Scene {
     this.fireLayer?.destroy();
     this.fireTop?.destroy();
     this.fireLayer = this.fireTop = undefined;
-    const fires = [...(this.state.fires ?? []), ...blazing(this.state).map((b) => ({ ...b, turns: 3 })), ...(this.state.ablaze ?? [])];
+    const breath = this.state.fires ?? []; // the crab's
+    const real = [...blazing(this.state).map((b) => ({ x: b.x, y: b.y, turns: 3, on: 'house' as Terrain })), ...(this.state.ablaze ?? []).map((b) => ({ x: b.x, y: b.y, turns: b.turns, on: terrainAt(this.state, b.x, b.y) }))];
+    // from the far side to the near one, so that the flames of one tile stand in front of those behind
+    const fires = [...breath.map((b) => ({ x: b.x, y: b.y, turns: b.turns, on: null })), ...real].sort((a, b) => a.y - b.y);
     const burning = this.state.units.filter((u) => u.burning);
     if (!fires.length && !burning.length) return;
     // on the map, under the counters: their layer shares its depth, so it goes in just before it
@@ -4899,6 +4903,13 @@ export class BattleScene extends Phaser.Scene {
     const art = crabAnims(this);
     for (const t of fires) {
       ground.add(this.add.rectangle(centerX(t.x), centerY(t.y), TILE, TILE, 0xd9480f, 0.12 + 0.05 * t.turns));
+      if (t.on && hasEffects(this)) {
+        for (const f of flamesOn(t.on)) {
+          const s = flameSprite(this, f, centerX(t.x), centerY(t.y), flameSize(t.turns));
+          if (s) ground.add(s);
+        }
+        continue;
+      }
       if (art) {
         // the flames shrink as they burn down
         const s = this.add.sprite(centerX(t.x), centerY(t.y), CRAB_FX).setScale((TILE / 64) * (0.75 + 0.1 * t.turns)).play({ key: 'crab-fire', startFrame: Math.floor(Math.random() * 4) });
