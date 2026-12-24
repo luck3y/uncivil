@@ -26,7 +26,6 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 - [ ] **Dismounted cavalry** has only been measured with the standard rules, and between computers. See how it plays, and whether it should become standard.
 - [ ] **Repeating carbines** for Union cavalry from about 1864 (Spencers), set for each unit in the battle's data: on foot, under Dismounted cavalry, they would hit about as hard as infantry or a little harder. Mounted, a small bonus at most: they were fired from the saddle, but not well. Confederates mostly had no cartridges for captured ones. Talk it through with Ken first, above all whether they should run out sooner under Ammunition as the price. Needs a balance check of the late battles, Third Winchester and Five Forks first.
 - [ ] **Ammunition with Zones of control or Flanking** has not been measured, only with the standard rules. The Crater with Ammunition favors the Confederates (82%), on a cliff where no handicap was steady.
-- [ ] **Perryville with Flanking and One reprisal a turn** still favors the Union: 80% of 100 computer-vs-computer games. No handicap tried was steady there, since a 1% change swings it; it may need a change to its units. Every other battle has its handicaps for the advanced rules (`src/scenario/ruleBalance.ts`), and BALANCE.md lists the four that are a little outside the range.
 
 ## Campaign
 

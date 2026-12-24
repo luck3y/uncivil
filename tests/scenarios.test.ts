@@ -45,3 +45,15 @@ describe.each([TUTORIAL, ...BATTLES].map((sc) => [sc.id, sc] as const))('%s', (_
     for (const o of sc.objectives) expect(sc.map[o.y]?.[o.x], o.name).toBeDefined();
   });
 });
+
+it('a single unit can start weaker in one mix of rules, and only there', () => {
+  const perryville = BATTLES.find((b) => b.id === 'perryville-1862')!;
+  const wharton = (advanced: AdvancedRule[]) => {
+    const { units } = ruledVersion({ ...perryville, advanced });
+    const hp = (id: string) => units.find((u) => u.id === id)!.hp!;
+    // the cavalry on the other flank starts at the same strength, and shows what the whole side's handicap is
+    return hp('c_wharton') / hp('c_wheeler');
+  };
+  expect(wharton(['contested', 'flanking', 'reprisal'])).toBeCloseTo(0.725, 1);
+  for (const rules of [['contested'], ['contested', 'reprisal'], ['contested', 'flanking'], ['contested', 'zoc', 'flanking', 'reprisal']] as AdvancedRule[][]) expect(wharton(rules)).toBe(1);
+});

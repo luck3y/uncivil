@@ -37,7 +37,7 @@ const HANDICAP: Record<string, Partial<Record<Mix, number | [number, number]>>> 
   'antietam-1862': { z: 1.068, f: 1.051, zf: 1.049, r: 0.984, zr: 1.076, fr: 1.053, zfr: 1.098 },
   'iuka-1862': { f: 0.947, zf: 0.849, zr: 0.93, fr: [0.96, 0.923], zfr: 0.939 },
   'corinth-1862': { z: 0.961, f: [1, 0.99], zf: [0.921, 0.94], zr: [0.912, 0.96] },
-  'perryville-1862': { z: 0.906, f: [0.89, 0.854], zf: 0.96, zr: 0.906, fr: [0.99, 0.934], zfr: [0.874, 0.94] },
+  'perryville-1862': { z: 0.906, f: [0.89, 0.854], zr: 0.906, fr: 0.99, zfr: [0.874, 0.94] },
   'prairie-grove-1862': { zf: 0.99, zr: [0.96, 0.937], fr: 1.021 },
   'fredericksburg-1862': { z: 1.036, f: 1.021, zf: 1.064, fr: [0.94, 0.931], zfr: 1.019 },
   'stones-river-1862': { z: 0.985, zf: 0.99, r: 0.99, zr: 0.955, zfr: 0.975 },
@@ -75,6 +75,14 @@ const HANDICAP: Record<string, Partial<Record<Mix, number | [number, number]>>> 
   'five-forks-1865': { z: 0.964, f: 1.04, zf: [1, 0.98], zr: 1.072, fr: 0.93 },
   'sailors-creek-1865': { z: 1.145, f: 1.072, zf: 1.039, fr: 0.93, zfr: 0.947 },
   'appomattox-1865': { z: 0.925, f: 1.034, zf: 0.909, zr: 0.897 },
+};
+
+/**
+ * Single units that start weaker still in a mix, on top of all the others: for a battle whose opening always goes one of two
+ * ways, so that no strength for a whole side is steady.
+ */
+const UNIT_HANDICAP: Record<string, Partial<Record<Mix, Record<string, number>>>> = {
+  'perryville-1862': { fr: { c_wharton: 0.725 } },
 };
 
 const mixOf = (rules: readonly AdvancedRule[]): Mix | '' =>
@@ -124,8 +132,8 @@ const DISMOUNT: Record<string, Partial<Record<Side, number>>> = {
 
 type Strengths = Record<Side, number>;
 
-const weighed = (s: Scenario, factor: Strengths): Scenario => {
-  const weigh = (u: UnitSpec): UnitSpec => ({ ...u, hp: Math.min(100, Math.round((u.hp ?? 100) * factor[u.side])) });
+const weighed = (s: Scenario, factor: Strengths, single: Record<string, number> = {}): Scenario => {
+  const weigh = (u: UnitSpec): UnitSpec => ({ ...u, hp: Math.min(100, Math.round((u.hp ?? 100) * factor[u.side] * (single[u.id] ?? 1))) });
   return { ...s, units: s.units.map(weigh), reinforcements: s.reinforcements.map((r) => ({ ...r, units: r.units.map(weigh) })) };
 };
 
@@ -145,5 +153,5 @@ function mixVersion(s: Scenario): Scenario {
   const handicap = HANDICAP[s.id]?.[mix];
   if (!handicap) return fair;
   const [union, confederate] = typeof handicap === 'number' ? [Math.min(1, handicap), Math.min(1, 1 / handicap)] : handicap;
-  return weighed(fair, { union, confederate });
+  return weighed(fair, { union, confederate }, UNIT_HANDICAP[s.id]?.[mix]);
 }
