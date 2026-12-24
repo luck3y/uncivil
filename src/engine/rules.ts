@@ -475,6 +475,9 @@ export function targetsFrom(state: GameState, unit: Unit, from: Point): Unit[] {
   });
 }
 
+/** How much harder a unit in this ground is hit. In replays from before 0.5.6 wire only slowed men down. */
+const trapIn = (state: GameState, t: Terrain): number => (t === 'wire' && state.scenario.oldWire ? 0 : trapped(t));
+
 /**
  * Damage in strength points (0-100).
  * damage% = (base + luck) * (attacker HP / 10) * (100 - defenseStars * defender HP) / 100
@@ -502,7 +505,7 @@ export function computeDamage(
     (manhattan(attacker, defender) > 1 ? 1 - darkness(state) : 1) *
     (manhattan(attacker, defender) > 1 || attacker.side !== state.active ? 1 - wetPowder(state) : 1) *
     (blindFire(state, attacker) && manhattan(attacker, defender) > attackRange(state, attacker, attacker, false).max ? 1 - blindFire(state, attacker)!.cut : 1) *
-    (trapped(terrainAt(state, attacker.x, attacker.y)) ? 1 : 1 + trapped(ground)) *
+    (trapIn(state, terrainAt(state, attacker.x, attacker.y)) ? 1 : 1 + trapIn(state, ground)) *
     difficultyFactor(state, attacker.side, defender.side) *
     flankFactor(state, attacker, defender) *
     veteranFactor(state, attacker, defender) *

@@ -105,7 +105,7 @@ describe('a replay from before the weather changed', () => {
   it('has none, and one of today has the same as the battle', () => {
     for (const id of ['atlanta-1864', randomBattleId(3)]) {
       const r = record(id);
-      expect(r.fires).toBe(8);
+      expect(r.fires).toBe(9);
       expect(new Player(r).begin()!.sky).toEqual(start(findBattle(id)!, 'standard', 1).sky);
       expect(new Player({ ...r, fires: 6 }).begin()!.sky).toBeUndefined();
     }
@@ -129,6 +129,14 @@ describe('a replay from before ambulances had supplies by the size of their army
       return aidFor(s, { ...v, type: 'ambulance' }, v);
     };
     expect([gives(7), gives(8)]).toEqual([10, 20]);
+  });
+});
+
+describe('a replay from before stumps and wire made men easier to hit', () => {
+  it('has wire that only slows them', () => {
+    const id = 'fort-sanders-1863';
+    const r = new Recorder(start(findBattle(id)!, 'standard', 1), { battle: id, mode: 'watch', annihilation: false, advanced: [], build: 'test' }).finish(null, 1);
+    expect([8, 9].map((fires) => new Player({ ...r, fires: fires as Replay['fires'] }).begin()!.scenario.oldWire)).toEqual([true, undefined]);
   });
 });
 

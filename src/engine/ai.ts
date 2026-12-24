@@ -275,26 +275,33 @@ function crossings(state: GameState, inf: Map<string, number>, side: Side): { at
   return out;
 }
 
+/** How near an enemy has to be for engineers to set logs before him: about two turns' march. */
+const LOGS_WITHIN = 9;
+
 /**
- * Where engineers should set logs: next to them, on ground the enemy has to cross to get at a unit that is holding its
- * place, before as many of those as can be. Not where anyone of their own side near by is still to go forward, nor
- * across a road that reinforcements will want, nor with the enemy already upon it.
+ * Where engineers should set logs: next to them, on ground that one of the enemy has to cross to get at a unit that is
+ * holding its place, before as many of those as can be. Not behind others who would meet him first, as inside a fort,
+ * nor where anyone of their own side near by is still to go forward, nor across a road that reinforcements will want,
+ * nor with the enemy already upon it.
  */
 function logsBefore(state: GameState, u: Unit, enemies: Unit[]): Point | null {
-  const nearest = (p: Point) => enemies.reduce((m, e) => Math.min(m, manhattan(e, p)), 99);
   const friends = state.units.filter((v) => v.side === u.side && v.id !== u.id && fights(v) && !isBoat(v));
   const holds = (v: Unit) => ['hold', 'defend'].includes(effectiveOrder(state, v).kind);
   let best: { p: Point; score: number } | null = null;
   for (const p of workTiles(state, u, { x: u.x, y: u.y }, 'spike')) {
-    const near = nearest(p);
-    if (near < 2 || near > 7 || objectiveAt(state, p.x, p.y)) continue;
+    if (objectiveAt(state, p.x, p.y) || enemies.some((e) => manhattan(e, p) < 2)) continue;
     if (terrainAt(state, p.x, p.y) === 'road' && pendingReinforcements(state, u.side)) continue;
-    if (friends.some((v) => manhattan(v, p) <= 3 && !holds(v))) continue;
-    // in front of the engineers themselves, the logs cover whoever stands in line with them; elsewhere only those behind
-    const front = nearest(u) > near;
-    const behind = friends.filter((v) => manhattan(v, p) <= 2 && (nearest(v) > near || (front && nearest(v) === near))).length;
-    const score = behind * 3 - near;
-    if (behind && (!best || score > best.score)) best = { p, score };
+    const around = friends.filter((v) => manhattan(v, p) <= 3);
+    if (!around.every(holds)) continue;
+    for (const e of enemies) {
+      const far = manhattan(e, p);
+      if (far > LOGS_WITHIN || around.some((v) => manhattan(e, v) < far)) continue;
+      // in front of the engineers themselves, the logs cover whoever stands in line with them; elsewhere only those behind
+      const front = manhattan(e, u) > far;
+      const behind = around.filter((v) => manhattan(v, p) <= 2 && (front || manhattan(e, v) > far)).length;
+      const score = behind * 3 - far;
+      if (behind && (!best || score > best.score)) best = { p, score };
+    }
   }
   return best?.p ?? null;
 }
@@ -350,10 +357,13 @@ function planEngineer(state: GameState, u: Unit, order: AIOrder): { action?: Uni
       const spot = friend ?? spots.find((p) => p.x === u.x && p.y === u.y);
       if (spot) return { action: work('dig', spot) };
       // with the line dug in: logs before it, then more earthworks beside it
+      const beside = spots.find(besideFriend);
       const logs = logsBefore(state, u, enemies);
       if (logs) return { action: work('spike', logs) };
-      const beside = spots.find(besideFriend);
       if (beside) return { action: work('dig', beside) };
+    } else {
+      const logs = logsBefore(state, u, enemies);
+      if (logs) return { action: work('spike', logs) };
     }
   }
   return {};

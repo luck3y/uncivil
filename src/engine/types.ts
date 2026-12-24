@@ -296,6 +296,8 @@ export interface Scenario {
   fireRules?: 0 | 1 | 2 | 3;
   /** A replay from before ambulances had supplies by the size of their army (0.5.2): 1 health each time they tend. */
   oldAid?: boolean;
+  /** A replay from before stumps and wire made men easier to hit (0.5.6). */
+  oldWire?: boolean;
   /** Tiles that are on fire when the battle starts. */
   startFires?: Point[];
   /** Banks of the wide water that are cliffs and not beaches: the land tiles from (x0, y0) to (x1, y1). Only for looks. */

@@ -147,7 +147,7 @@ export const FACTS: string[] = [
   `fires back with ${pct(SIMULTANEOUS_FIRE)} of the health it had before the hit`,
   `takes at least ${pct(STUN_LEAST)} of the health the target had left can stun`,
   `Mortars ignore ${PLUNGING} stars of cover`,
-  `is hit ${pct(trapped('crater'))} harder by anyone who is not`,
+  `is hit ${pct(trapped('crater'))} harder by anyone who is not in one too, among spiked logs ${pct(trapped('spikes'))}, and in stumps and wire ${pct(trapped('wire'))}`,
   `Guns hit a target ${pct(SPOTTED_BONUS - 1)} harder if it is within ${SIGNAL_REACH} tiles of a friendly`,
   `An objective has ${CAPTURE_POINTS} capture points`,
   `with nobody on it, it gets back ${DRIFT}`,

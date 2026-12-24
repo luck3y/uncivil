@@ -166,6 +166,9 @@ const ALWAYS: Record<string, number | [number, number]> = {
   'third-winchester-1864': 0.968,
   'cedar-creek-1864': 0.951,
   'franklin-1864': 1.03,
+  // men are hit harder in the wire, and in the palisade, and the engineers set logs before the fort
+  'fort-sanders-1863': 0.975,
+  'fort-fisher-1865': 1.02,
   'five-forks-1865': 1.004,
   'appomattox-1865': [0.837, 0.97],
   'fort-donelson-1862': [0.815, 0.97],

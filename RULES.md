@@ -81,7 +81,7 @@ Volleys count only under the optional rule [Ammunition](#11-optional-rules). Ord
 | Burnt woods | – | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
 | Ruins | – | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
 | Spiked logs | -💀💀 | 2 | – | – | – | 2 | – | 1 | – | – |
-| Stumps and wire | – | 2 | 3 | – | – | 2 | – | 1 | – | – |
+| Stumps and wire | -💀 | 2 | 3 | – | – | 2 | – | 1 | – | – |
 | Deep mud | – | 2 | 3 | 3 | 3 | 2 | – | 2 | – | – |
 | Objective | ★★★ | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
 
@@ -161,7 +161,7 @@ What else applies, multiplied together:
 
 - Mortars ignore 2 stars of cover.
 - Sharpshooters have 1 star more in woods, farmhouses and villages.
-- A unit in a crater or a ditch is hit 30% harder by anyone who is not in one too. A ditch is not a trench: it is dug in front of a fort, and whoever is in it is stuck below the people shooting. A trench is dug to fight from, and is called earthworks here, with 3 stars.
+- A unit in a crater or a ditch is hit 30% harder by anyone who is not in one too, among spiked logs 20%, and in stumps and wire 10%. A ditch is not a trench: it is dug in front of a fort, and whoever is in it is stuck below the people shooting. A trench is dug to fight from, and is called earthworks here, with 3 stars.
 - Guns hit a target 15% harder if it is within 4 tiles of a friendly [Signal Corps](#signal-corps) unit on a hill or in a fort, which watches the fall of their shot.
 - The commanders of both units (see 8), the veteran stars of both (see 12), and the difficulty (see 13).
 - Flanking, and lack of ammunition, under those optional rules (see 11).

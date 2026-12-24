@@ -643,7 +643,7 @@ By campaign, in the order in which the battles are fought.
 
 - **Confederates** win by capturing Fort Sanders with infantry by the end of turn 11, or by breaking the garrison (below 25%).
 - **Union** wins by holding it until then, or by breaking the Confederates (below 30%) after turn 5.
-- Telegraph wire (`wire` terrain) and the frozen ditch (`ditch`) each take 2 moves to cross, and guns can't cross them. Anyone down in the ditch takes 30% more damage from anyone who isn't. Fire from beyond the next tile does 40% less through turn 3.
+- Telegraph wire (`wire` terrain) and the frozen ditch (`ditch`) each take 2 moves to cross, and guns can't cross them. Anyone down in the ditch takes 30% more damage from anyone who isn't, and anyone caught in the wire 10% more. Fire from beyond the next tile does 40% less through turn 3.
 
 ### Sherman and Thomas
 
@@ -1004,7 +1004,7 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 `routThreshold`, `turnLimit`, reinforcement timing, and unit strengths.
 
 Computer-vs-computer results (200 games each, `npm run balance`, with the standard rules), as the share of games the Union wins:
-Fort Sumter 55%, Bull Run 40%, Wilson's Creek 58%, Fort Henry 31%, Fort Donelson 62%, Pea Ridge 68%, Hampton Roads 59%, Glorieta Pass 60%, Island No. 10 58%, Shiloh 47%, New Orleans 69%, Plum Point Bend 30%, First Winchester 46%, Seven Pines 62%, Memphis 50%, Gaines's Mill 58%, Malvern Hill 35%, Second Bull Run 56%, Chantilly 56%, Antietam 59%, Iuka 52%, Corinth 36%, Perryville 50%, Prairie Grove 44%, Fredericksburg 65%, Stones River 48%, Galveston 37%, Chancellorsville 56%, Champion Hill 52%, Vicksburg 65%, Port Hudson 42%, Brandy Station 66%, Gettysburg 54%, Fort Wagner 49%, Chickamauga 64%, Chattanooga 49%, Fort Sanders 66%, Olustee 40%, the Wilderness 61%, Spotsylvania 47%, New Market 44%, Resaca 63%, Cold Harbor 66%, Petersburg 51%, Kennesaw Mountain 39%, Monocacy 61%, Atlanta 44%, the Crater 59%, Mobile Bay 49%, Jonesborough 58%, Third Winchester 64%, Cedar Creek 64%, Westport 54%, Franklin 64%, Nashville 45%, Second Fort Fisher 35%, Bentonville 61%, Five Forks 45%, Sailor's Creek 68% and Appomattox Court House 43%.
+Fort Sumter 55%, Bull Run 40%, Wilson's Creek 58%, Fort Henry 31%, Fort Donelson 62%, Pea Ridge 68%, Hampton Roads 59%, Glorieta Pass 60%, Island No. 10 58%, Shiloh 47%, New Orleans 69%, Plum Point Bend 30%, First Winchester 46%, Seven Pines 62%, Memphis 50%, Gaines's Mill 58%, Malvern Hill 35%, Second Bull Run 56%, Chantilly 56%, Antietam 59%, Iuka 52%, Corinth 36%, Perryville 50%, Prairie Grove 44%, Fredericksburg 65%, Stones River 48%, Galveston 37%, Chancellorsville 56%, Champion Hill 52%, Vicksburg 65%, Port Hudson 42%, Brandy Station 66%, Gettysburg 54%, Fort Wagner 49%, Chickamauga 64%, Chattanooga 49%, Fort Sanders 49%, Olustee 40%, the Wilderness 61%, Spotsylvania 47%, New Market 44%, Resaca 63%, Cold Harbor 59%, Petersburg 51%, Kennesaw Mountain 39%, Monocacy 64%, Atlanta 44%, the Crater 59%, Mobile Bay 49%, Jonesborough 58%, Third Winchester 64%, Cedar Creek 64%, Westport 54%, Franklin 64%, Nashville 45%, Second Fort Fisher 51%, Bentonville 61%, Five Forks 45%, Sailor's Creek 68% and Appomattox Court House 43%.
 Every battle should stay between 30% and 70%, so that neither side can be sure of winning.
 Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side

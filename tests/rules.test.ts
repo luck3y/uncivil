@@ -458,6 +458,12 @@ describe('spiked logs', () => {
     expect(hit('kk')).toBe(hit('.='));
   });
 
+  it('are worse than stumps and wire, which make it 10%, and nothing in a replay from before they did', () => {
+    const hit = (map: string, more: Partial<Scenario> = {}) => { const s = field([map], [u('me', 'union', 0, 0), u('foe', 'confederate', 1, 0)], more); return computeDamage(s, the(s, 'me'), 100, the(s, 'foe'), 100, 5); };
+    expect(hit('.x')).toBe(Math.floor(hit('.=') * 1.1));
+    expect(hit('.x', { oldWire: true })).toBe(hit('.='));
+  });
+
   it('are cleared by engineers, and the ground is as it was', () => {
     const s = crew([u('friend', 'union', 0, 0)]); // engineers alone are not an army
     set(s);
@@ -496,6 +502,15 @@ describe('spiked logs', () => {
     }
     expect(works.slice(0, 2).sort()).toEqual(['dig 2,0', 'dig 2,1']); // cover for the men first
     expect(works.slice(2)).toContain('spike 3,0'); // the only free tile on the enemy's side that the engineers can reach
+  });
+
+  it('are not set behind others who would meet the enemy first, as inside a fort', () => {
+    const s = line({ kind: 'hold', radius: 0 });
+    expect(nextAIAction(s)).toMatchObject({ unitId: 'eng', work: 'spike', at: { x: 2, y: 0 } });
+    const wall = field(['=========', '.........'], [{ ...u('eng', 'union', 1, 0, 'engineer'), order: { kind: 'hold', radius: 0 } }, { ...u('friend', 'union', 1, 1), order: { kind: 'hold', radius: 0 } }, { ...u('wall', 'union', 3, 0), order: { kind: 'hold', radius: 0 } }, u('foe', 'confederate', 6, 0)]);
+    wall.terrain = wall.terrain.map((r, y) => r.map((_, x) => (x < 2 ? 'works' : y ? 'river' : 'plain')));
+    for (const id of ['friend', 'wall']) the(wall, id).acted = true;
+    expect(nextAIAction(wall)?.work).not.toBe('spike');
   });
 
   it('are not set where their own side is still to go forward, or with the enemy upon them', () => {

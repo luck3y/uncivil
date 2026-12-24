@@ -104,7 +104,7 @@ export const FORT_SANDERS: Scenario = {
     // ---- Union: the lines on both sides of it ----
     { id: 'u_100pa', side: 'union', type: 'infantry', name: '100th Pennsylvania', leader: 'Lt. Col. Matthew Dawson', x: 14, y: 5, hp: 75, order: line(14, 5) },
     { id: 'u_11nh', side: 'union', type: 'infantry', name: '11th New Hampshire', leader: 'Lt. Col. Moses Collins', x: 11, y: 11, hp: 75, order: line(11, 11) },
-    { id: 'u_poe', side: 'union', type: 'engineer', name: "Poe's Engineers", leader: 'Capt. Orlando Poe', x: 13, y: 7, hp: 60, order: guard(12, 7, 1) },
+    { id: 'u_poe', side: 'union', type: 'engineer', name: "Poe's Engineers", leader: 'Capt. Orlando Poe', x: 13, y: 7, hp: 60, order: guard(13, 5, 0) },
   ],
 
   reinforcements: [
@@ -153,7 +153,7 @@ export const FORT_SANDERS: Scenario = {
     union: [
       'You command Fort Sanders, at the corner of the lines around Knoxville. Longstreet drove in your pickets last night, which was kind of him, because now everybody is awake.',
       'You have a few hundred men, ten guns, an icy wall and a ditch. In front of the ditch there is telegraph wire, tied from stump to stump. The enemy has not been told.',
-      'Wire takes 2 moves to cross, and so does the ditch. Anyone down in the ditch takes 30% more damage from anyone who is not. Guns cannot cross either.',
+      'Wire takes 2 moves to cross, and so does the ditch. Anyone down in the ditch takes 30% more damage from anyone who is not, and anyone caught in the wire 10% more. Guns cannot cross either.',
       'It is foggy and hardly light. Through turn 3, fire from more than one tile away does 40% less damage.',
       'Keep men on the wall, and some behind it. The 29th Massachusetts comes on turn 4 and the 20th Michigan on turn 6. More Confederates are coming too.',
       'VICTORY: Hold Fort Sanders until the end of turn 11, or break the Confederates (reduce them below 30% strength after turn 5).',
@@ -162,7 +162,7 @@ export const FORT_SANDERS: Scenario = {
     confederate: [
       'You command the attack on Fort Sanders. If it falls, Knoxville falls with it. General Longstreet has looked at the ditch through his field glasses and says that it is nothing much.',
       'Two brigades go in now, Wofford\'s Georgians from the north and Humphreys\'s Mississippians from the west. Bryan follows on turn 3, and Anderson\'s brigade on turn 5.',
-      'There is telegraph wire in front of the ditch. It takes 2 moves to cross, and so does the ditch. Anyone down in the ditch takes 30% more damage, so do not stop there to think.',
+      'There is telegraph wire in front of the ditch. It takes 2 moves to cross, and so does the ditch. Anyone caught in the wire takes 10% more damage, and anyone down in the ditch 30% more, so do not stop there to think.',
       'It is foggy and hardly light. Through turn 3, fire from more than one tile away does 40% less damage. Use it.',
       'Push at the northwest corner and climb in together. The rifle pits beside the fort have fewer men in them, and the fort is open at the back.',
       'VICTORY: Capture Fort Sanders with infantry (it takes two or more turns) by the end of turn 11, or break the Union troops (reduce them below 25% strength).',

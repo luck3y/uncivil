@@ -3443,7 +3443,7 @@ export class BattleScene extends Phaser.Scene {
       const far = gun ? attackRange(this.state, gun, gun) : null;
       if (gun && far && manhattan(gun, focus) >= far.min && manhattan(gun, focus) <= far.max && !canFireAt(this.state, gun, gun, focus)) out.push(`Cover in between: ${gun.name} cannot hit it from here`);
       const pit = terrainAt(this.state, focus.x, focus.y);
-      if (trapped(pit)) out.push(`Down in the ${TERRAIN[pit].label.toLowerCase()}: +${Math.round(trapped(pit) * 100)}% damage taken`);
+      if (trapped(pit)) out.push(`Caught in the ${TERRAIN[pit].label.toLowerCase()}: +${Math.round(trapped(pit) * 100)}% damage taken`);
       const scouted = !ghost && !firing && !crabAlive(this.state) && focus.side !== this.state.active ? planOf(this.state, focus) : undefined;
       if (scouted) {
         const what = scouted.kind === 'attack' ? `attack ${getUnit(this.state, scouted.targetId!)?.name ?? 'a unit that is gone'}` : scouted.kind === 'capture' ? `take ${objectiveAt(this.state, scouted.to.x, scouted.to.y)?.name ?? 'an objective'}` : 'march where the arrow points';
