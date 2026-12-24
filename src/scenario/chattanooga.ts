@@ -17,7 +17,6 @@
 import type { GameState, Scenario, Side } from '../engine/types';
 import { CHATTANOOGA_HISTORY } from './chattanoogaHistory';
 
-const unit = (s: GameState, id: string) => s.units.find((u) => u.id === id);
 const side = (s: GameState, sd: Side) => s.units.filter((u) => u.side === sd);
 const left = (s: GameState, sd: Side) => side(s, sd).reduce((a, u) => a + u.hp, 0) / s.fielded[sd];
 
@@ -72,7 +71,11 @@ export const CHATTANOOGA: Scenario = {
   turnLimit: 14,
   turnLimitWinner: 'confederate',
   routThreshold: { union: 0.3, confederate: 0.15 },
-  objectives: [{ id: 'bragghq', name: "Bragg's headquarters", x: 16, y: 7, owner: 'confederate', capturedBy: 'union' }],
+  objectives: [
+    { id: 'bragghq', name: "Bragg's headquarters", x: 16, y: 7, owner: 'confederate', capturedBy: 'union' },
+    { id: 'cravens', name: 'Cravens house', x: 3, y: 10, owner: 'confederate', capturedBy: 'union' },
+  ],
+  needsAll: ['union'],
 
   units: [
     // ---- Union: Thomas's Army of the Cumberland ----
@@ -170,15 +173,15 @@ export const CHATTANOOGA: Scenario = {
       "You command Grant's army. This time you are the one who must attack.",
       'Thomas has the center, facing the ridge. More of his men arrive on turn 2.',
       'Sherman arrives in the north and Hooker in the southwest from turn 3. Use them to pull the enemy apart.',
-      "VICTORY: Capture Bragg's headquarters with infantry (capturing takes two or more turns), or break the Confederate army (reduce it below 15% strength).",
+      "VICTORY: Hold both Bragg's headquarters and the Cravens house on Lookout Mountain, or break the Confederate army (reduce it below 15% strength).",
       'DEFEAT: Fail to win within 14 turns, or fall below 30% strength.',
     ],
     confederate: [
       "You command Bragg's army, on top of Missionary Ridge. The enemy has to come up to you.",
       'Cleburne arrives in the north from turn 2. He must hold Tunnel Hill against Sherman.',
-      'Lookout Mountain is lightly held. Slow Hooker down there, then bring the men back to the ridge.',
-      "VICTORY: Hold Bragg's headquarters for 14 turns, or break the Union army (reduce it below 30% strength).",
-      'DEFEAT: Lose the headquarters, or fall below 15% strength.',
+      'Lookout Mountain is lightly held. The enemy needs the Cravens house there as well as the ridge, so make Hooker pay for it.',
+      "VICTORY: Keep either Bragg's headquarters or the Cravens house for 14 turns, or break the Union army (reduce it below 30% strength).",
+      'DEFEAT: Lose both and win neither back on your next turn, or fall below 15% strength.',
       'Your line is long and thin, with few men to spare behind it.',
     ],
   },
@@ -267,7 +270,7 @@ export const CHATTANOOGA: Scenario = {
     {
       id: 'lookout_won',
       trigger: 'afterAction',
-      when: (s) => s.turn >= 4 && s.turn < 10 && !unit(s, 'c_walthall') && !unit(s, 'c_moore'),
+      when: (s) => s.objectives.some((o) => o.id === 'cravens' && o.owner === 'union'),
       lines: [
         { speaker: 'hooker', text: 'Lookout Mountain is ours! Send a flag up to the top, where everybody can see it.' },
       ],
@@ -275,7 +278,7 @@ export const CHATTANOOGA: Scenario = {
     {
       id: 'hq_taken',
       trigger: 'afterAction',
-      when: (_s, ctx) => ctx?.kind === 'capture',
+      when: (_s, ctx) => ctx?.kind === 'capture' && ctx.unit?.x === 16,
       lines: [
         { speaker: 'sheridan', text: 'We are on top of the ridge! Turn those guns around!' },
         { speaker: 'bragg', text: 'My horse. Quickly.' },

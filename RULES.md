@@ -356,7 +356,7 @@ First: who moves first, U for the Union and C for the Confederates.
 | Gettysburg | C | 17 | Union | 21% | 17% | Confederates: take Cemetery Hill |
 | Fort Wagner | U | 12 | Confederates | 15% | never | Union: take Battery Wagner |
 | Chickamauga | U | 17 | Union | 5% | 10% | Confederates: take Snodgrass Hill |
-| Chattanooga | U | 14 | Confederates | 30% | 15% | Union: take Bragg's headquarters |
+| Chattanooga | U | 14 | Confederates | 30% | 15% | Union: hold Bragg's headquarters and Cravens house |
 | Fort Sanders | C | 11 | Union | 25% | 30% | Confederates: take Fort Sanders |
 | Olustee | U | 11 | whoever holds it | 10% | 10% | Both: hold The old field at the end |
 | The Wilderness | U | 16 | Union | 12% | 20% | Union: take Lee's headquarters; Confederates: take Brock Road crossroads |
@@ -409,6 +409,7 @@ First: who moves first, U for the Union and C for the Confederates.
 | Brandy Station | The Confederates cannot break while reinforcements are still to come |
 | Gettysburg | The Union cannot break while reinforcements are still to come |
 | Fort Wagner | Dusk until turn 12: fire from more than 1 tile away does 50% less. The Union cannot break while reinforcements are still to come |
+| Chattanooga | The Union has to hold all their places at once |
 | Fort Sanders | Dark until turn 3: fire from more than 1 tile away does 40% less. The Confederates cannot break while reinforcements are still to come |
 | The Wilderness | The woods are dry, and can catch fire. Neither side can break while reinforcements are still to come |
 | Spotsylvania | The Union cannot break while reinforcements are still to come |

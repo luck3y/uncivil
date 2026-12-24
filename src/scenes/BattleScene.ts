@@ -3103,7 +3103,8 @@ export class BattleScene extends Phaser.Scene {
     this.routText.setText(marks ? 'Below its black mark, an army loses.' : '');
 
     const lessons = this.state.scenario.tutorial?.steps.length;
-    const heading = lessons ? `Lessons: ${Math.min(this.step, lessons)} of ${lessons} done` : this.film ? 'Objectives' : 'Objectives (point at one to find it)';
+    const all = this.state.scenario.needsAll?.[0];
+    const heading = lessons ? `Lessons: ${Math.min(this.step, lessons)} of ${lessons} done` : this.film ? 'Objectives' : all ? `${SIDE_COLORS[all].name} must hold all (point to find)` : 'Objectives (point at one to find it)';
     const count = (sd: Side) => `★ ${SIDE_COLORS[sd].name} units left: ${this.state.units.filter((u) => u.side === sd).length}${pendingReinforcements(this.state, sd) ? ', more coming' : ''}`;
     const sc = this.state.scenario;
     if (sc.annihilation) this.objText.setText(`Annihilation: destroy every enemy unit\n${count('union')}\n${count('confederate')}`);
