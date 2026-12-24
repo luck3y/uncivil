@@ -1,7 +1,11 @@
 // Campaign medals and stars.
 
 import * as Phaser from 'phaser';
+import type { Side } from '../engine/types';
+import { WAR } from '../scenario/campaigns';
 import { TUTORIAL } from '../scenario/index';
+import { makeSideFlag } from './flags';
+import { lettering, SIDE_COLORS } from './theme';
 
 const SHEET = new URL('../assets/medals/medals.png', import.meta.url).href;
 const KEY = 'medals';
@@ -19,6 +23,12 @@ const ORDER = [
 const COLUMNS = ORDER.length + 1;
 
 const HONORS = new URL('../assets/medals/honors.png', import.meta.url).href;
+const CAMPAIGNS = new URL('../assets/medals/campaigns.png', import.meta.url).href;
+/** The campaign on each column of its sheet, as in CAMPAIGNS in art/pixellab/build_medals.py. */
+const CAMPAIGN_ORDER = [
+  'potomac-1', 'tennessee-1', 'potomac-2', 'tennessee-2', 'cumberland', 'sherman', 'potomac-3', 'valley', 'navy', 'far-west', 'virginia-1', 'confederate-tennessee-1',
+  'mississippi-1', 'virginia-2', 'mississippi-2', 'confederate-tennessee-2', 'confederate-tennessee-3', 'virginia-3', 'confederate-valley', 'confederate-coast', 'confederate-far-west', 'war:union', 'war:confederate',
+];
 /** Frames of the honors sheet. */
 const CAMPAIGN_MEDAL = { union: 0, confederate: 1 };
 const WREATH = 2;
@@ -27,6 +37,7 @@ const BOX = 3;
 export function loadMedals(scene: Phaser.Scene) {
   loadStars(scene);
   if (!scene.textures.exists(KEY)) scene.load.spritesheet(KEY, SHEET, FRAME);
+  if (!scene.textures.exists('campaign-medals')) scene.load.spritesheet('campaign-medals', CAMPAIGNS, FRAME);
   if (!scene.textures.exists('honors')) scene.load.spritesheet('honors', HONORS, { frameWidth: 64, frameHeight: 64 });
 }
 
@@ -36,14 +47,36 @@ function honor(scene: Phaser.Scene, frame: number, x: number, y: number, scale: 
   return scene.add.image(Math.round(x), Math.round(y), 'honors', frame).setScale(scale).setVisible(loaded);
 }
 
-/** The medal for winning a campaign as `side`, centred on (x, y). One not won yet is a dark shape. */
-export function makeCampaignMedal(scene: Phaser.Scene, side: 'union' | 'confederate', won: boolean, x: number, y: number, scale: number): Phaser.GameObjects.Container {
+/** The medal for winning the war as `side`, centred on (x, y). One not won yet is a dark shape. */
+export function makeWarMedal(scene: Phaser.Scene, side: 'union' | 'confederate', won: boolean, x: number, y: number, scale: number): Phaser.GameObjects.Container {
   const c = scene.add.container(Math.round(x), Math.round(y));
   if (won) c.add(honor(scene, WREATH, 0, 13 * scale, scale + 1));
   const medal = honor(scene, CAMPAIGN_MEDAL[side], 0, 0, scale);
   if (!won) medal.setTint(0x8b7d5a).setAlpha(0.45);
   c.add(medal);
   return c;
+}
+
+/** The medal for a campaign finished as `side`, centred on (x, y): bronze, silver or gold, or the plain gray one. `wreath` puts laurel round it. */
+export function makeCampaignMedal(scene: Phaser.Scene, plan: string, side: Side, stars: number, x: number, y: number, scale: number, wreath = false): Phaser.GameObjects.Container {
+  const c = scene.add.container(Math.round(x), Math.round(y));
+  if (wreath && stars) c.add(honor(scene, WREATH, 0, 13 * scale, scale));
+  const column = CAMPAIGN_ORDER.indexOf(plan === WAR ? `${WAR}:${side}` : plan);
+  const key = 'campaign-medals';
+  if (stars && column >= 0 && scene.textures.exists(key)) {
+    scene.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    c.add(scene.add.image(0, 0, key, (stars - 1) * CAMPAIGN_ORDER.length + column).setScale(scale));
+  } else c.add(makeMedal(scene, '', 0, 0, 0, scale));
+  return c;
+}
+
+/** Marks a medal as won with a side: its flag, and under it the side's letter, in a square for the Union and a circle for the Confederacy. 30 wide, its top left corner at (x, y). */
+export function makeSideMark(scene: Phaser.Scene, side: Side, x: number, y: number): Phaser.GameObjects.Container {
+  const g = scene.add.graphics().fillStyle(SIDE_COLORS[side].main, 1).lineStyle(2, 0x1b1712, 1);
+  if (side === 'union') g.fillRect(6, 28, 18, 18).strokeRect(6, 28, 18, 18);
+  else g.fillCircle(15, 37, 10).strokeCircle(15, 37, 10);
+  const letter = scene.add.text(15, 37, side === 'union' ? 'U' : 'C', { ...lettering(16, 'bold'), color: '#ffffff' }).setOrigin(0.5);
+  return scene.add.container(Math.round(x), Math.round(y), [makeSideFlag(scene, side, 0, 0), g, letter]);
 }
 
 /** The open medal box, centred on (x, y). */
@@ -94,3 +127,6 @@ export function makeStars(scene: Phaser.Scene, earned: number, x: number, y: num
   const step = scale >= 3 ? 50 : scale >= 2 ? 30 : 23;
   return [0, 1, 2].map((i) => makeStar(scene, i < earned, x + (i - 1) * step, y, scale));
 }
+
+/** An average of stars in words, rounded down too, so that 2.99 never looks like 3. */
+export const averageStars = (n: number): string => String(Math.floor(n * 100 + 1e-6) / 100);

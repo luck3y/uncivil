@@ -287,7 +287,7 @@ export class TitleScene extends Phaser.Scene {
         },
         { label: `Profile: ${currentProfile()?.name ?? 'none'}`, picture: 'satchel', hint: currentProfile() ? 'Whose campaign and medals these are. Change to somebody else, or save, load or start afresh.' : 'Give yourself a name, so that several people can play here, each with their own campaign and medals. Save and load are here too.', go: () => openSaveMenu(this), apart: true },
         { label: 'Intel', picture: 'kepi', hint: 'Every kind of unit, every commander in the game, and replays of your battles.', go: () => this.showMenu('intel') },
-        { label: 'Achievements', picture: 'medal', hint: 'A medal for every battle won, with up to three stars, and the campaign medals.', go: () => start('achievements') },
+        { label: 'Achievements', picture: 'medal', hint: 'A medal for every battle won, with up to three stars, and one for every campaign.', go: () => start('achievements') },
         ...(full ? [{ ...full, picture: 'spyglass' as const, go: () => pressFullscreen(() => this.pauseInput(true), () => this.pauseInput(false)) }] : []),
         ...(install ? [{ ...install, picture: 'crate' as const, go: () => pressInstall(() => this.pauseInput(true), () => this.pauseInput(false)) }] : []),
         {

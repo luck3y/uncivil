@@ -15,8 +15,8 @@ import { enlarge, phoneBar, phoneScreen, together, PHONE_BOTTOM, PHONE_TOP, type
 import { addAudioControls } from '../ui/musicToggle';
 import { drawWarMap, loadMaps, LAST, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, MARKERS_URL, type MapMarker, type MarkerState } from '../ui/warMap';
 import { campaignPages, frontPages, loadPictures, showPapers } from '../ui/newspaper';
-import { awardCampaign, MAX_STARS, starsIn } from '../medals';
-import { makeCampaignMedal, makeStars } from '../ui/medal';
+import { awardCampaign, campaignMedal, MAX_STARS, starsIn } from '../medals';
+import { averageStars, makeCampaignMedal, makeStars, makeWarMedal } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, plaque, type PlaqueLook } from '../ui/widgets';
@@ -213,8 +213,9 @@ export class CampaignScene extends Phaser.Scene {
       layer.destroy();
       const c = getCampaign();
       const won = c && awardCampaign(c);
-      if (won) this.time.delayedCall(0, () => this.showCampaignMedal(won));
-      else this.time.delayedCall(0, () => (this.reading = false));
+      const war = () => (won ? this.showWarMedal(won) : void (this.reading = false));
+      const stars = c?.side ? campaignMedal(c.plan, c.side).stars : 0;
+      this.time.delayedCall(0, () => (c?.side && stars ? this.showCampaignMedal(c.plan, c.side, war) : war()));
     };
     layer.add([
       this.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x14110d, 0.92).setOrigin(0).setInteractive(),
@@ -227,8 +228,19 @@ export class CampaignScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-ENTER', close).on('keydown-SPACE', close);
   }
 
-  /** The campaign medal, the first time the player wins a campaign as `side`. */
-  private showCampaignMedal(side: Side) {
+  /** The medal of a campaign that has been fought to its end. */
+  private showCampaignMedal(plan: string, side: Side, then: () => void) {
+    const { stars, average } = campaignMedal(plan, side);
+    this.showMedal(side, planOf(plan).name, (x, y) => makeCampaignMedal(this, plan, side, stars, x, y, 4, true), stars, `Its battle medals average ${averageStars(average)} stars.`, 'The average is always rounded down. Win its battles again with more stars and it gets better. It is kept in Achievements.', then);
+  }
+
+  /** The war medal, the first time the player wins it as `side`. */
+  private showWarMedal(side: Side) {
+    const what = getCampaign()?.plan === 'war' ? 'the war' : 'every campaign of its armies';
+    this.showMedal(side, 'War medal', (x, y) => makeWarMedal(this, side, true, x, y, 3), 0, `You led the ${SIDE_COLORS[side].name} side to victory in ${what}.`, 'It is kept in the medal box in Achievements.', () => (this.reading = false));
+  }
+
+  private showMedal(side: Side, title: string, make: (x: number, y: number) => Phaser.GameObjects.Container, stars: number, says: string, note: string, then: () => void) {
     this.reading = true;
     const layer = this.add.container(0, 0).setDepth(5000);
     const w = 620;
@@ -238,16 +250,17 @@ export class CampaignScene extends Phaser.Scene {
     const close = () => {
       this.input.keyboard?.off('keydown-ENTER', close).off('keydown-SPACE', close);
       layer.destroy();
-      this.time.delayedCall(0, () => (this.reading = false));
+      this.time.delayedCall(0, then);
     };
-    const medal = makeCampaignMedal(this, side, true, GAME_W / 2, y + 170, 3);
+    const medal = make(GAME_W / 2, y + 170);
     layer.add([
       this.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x14110d, 0.85).setOrigin(0).setInteractive(),
       panel(this, x, y, w, h),
-      plaque(this, GAME_W / 2, y, 'Campaign medal', side === 'union' ? 'blue' : 'red', { centred: true }),
+      plaque(this, GAME_W / 2, y, title, side === 'union' ? 'blue' : 'red', { centred: true }),
       medal,
-      this.text(GAME_W / 2, y + 340, `You led the ${SIDE_COLORS[side].name} side to victory in ${getCampaign()?.plan === 'war' ? 'the war' : 'every campaign of its armies'}.`, 21, INK, 'bold').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 60),
-      this.text(GAME_W / 2, y + 400, 'It is kept in the medal box in Achievements.', 16, '#6b5d42').setOrigin(0.5, 0),
+      ...(stars ? makeStars(this, stars, GAME_W / 2, y + 326, 3) : []),
+      this.text(GAME_W / 2, y + (stars ? 354 : 340), says, 21, INK, 'bold').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 60),
+      this.text(GAME_W / 2, y + 408, note, 16, '#6b5d42').setOrigin(0.5, 0).setAlign('center').setLineSpacing(0).setWordWrapWidth(w - 60),
       makeButton(this, GAME_W / 2 - 113, y + h - 74, 226, 50, 'See the results', close, { look: 'gold', fontSize: 19 }),
     ]);
     if (this.phone) enlarge(layer, 1.3);

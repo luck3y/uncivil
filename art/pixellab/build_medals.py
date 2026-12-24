@@ -5,6 +5,7 @@ Needs Pillow and NumPy. Writes src/assets/medals/medals.png: one column for each
 with bronze, silver and gold in rows (Brandy Station's medal is made from Stones River's), then the medals drawn here on the
 blank one (EXTRA, in the order they were added), and the gray medal for a battle not won yet in the last column,
 and src/assets/medals/honors.png: the Union and Confederate campaign medals, the laurel wreath and the medal box,
+and src/assets/medals/campaigns.png: a medal for each campaign (CAMPAIGNS), in the same rows,
 and src/assets/medals/stars.png: the gold and gray stars at 46, 26 and 20 pixels.
 """
 import colorsys
@@ -651,6 +652,42 @@ def cut(path):
     return [p for _, _, p in sorted(found, key=lambda f: f[:2])]
 
 
+# The campaigns' medals: the ribbon, blue for the Union's and gray for the Confederacy's with a stripe of the army's own,
+# a picture for the army, and the campaign's number. src/ui/medal.ts has the same order.
+EMBLEM.update({'r': '#a8242c', 'b': '#24407c', 'n': '#3f6b35', 'N': '#79a653', 'y': '#f4cc62'})
+DOME = ['......#......', '.....#c#.....', '....#ccc#....', '...#ccccc#...', '...#g#g#g#...', '.###########.', '.#c#c#c#c#c#.', '#############']
+BOAT = ['...##..##....', '...##..##....', '..#########..', '..#c#c#c#c#..', '.###########.', '#############', 'WwwWWwwWWwwWW']
+ACORN = ['......#......', '...#######...', '..#########..', '..#ooooooo#..', '...#ooooo#...', '...#ooooo#...', '....#ooo#....', '.....#o#.....', '......#......']
+RAIL = ['..##.....##..', '#############', '..##.....##..', '..##.....##..', '#############', '..##.....##..']
+HILLS = ['....n........', '...nnn...n...', '..nnNnn.nnn..', '.nnNNNnnnNnn.', 'nnNNNNNnNNNnn', 'yyyyyyyyyyyyy', '.y.y.y.y.y.y.']
+ANCHOR = ['.....###.....', '.....#.#.....', '...#######...', '......#......', '......#......', '#.....#.....#', '##....#....##', '.###..#..###.', '...#######...']
+WHEEL = ['....#####....', '..##..#..##..', '.#..#.#.#..#.', '.#...###...#.', '.#####o#####.', '.#...###...#.', '.#..#.#.#..#.', '..##..#..##..', '....#####....']
+SABERS = ['#...........#', '##.........##', '.##.......##.', '..###...###..', '....#####....', '...###.###...', '.o##.....##o.', '..##.....##..', '.#.#.....#.#.']
+MOON = ['....####.....', '..#cccc#.....', '.#ccc##......', '.#cc#........', '.#cc#........', '.#ccc##...#..', '..#ccccc##...', '....####.....']
+GUN = ['........###..', '..########o..', '.########....', '....#####....', '...#..#..#...', '...#.###.#...', '...#..#..#...', '....#####....']
+LIGHT = ['..y...#...y..', '...y.###.y...', 'yyyy.#y#.yyyy', '.....###.....', '.....#c#.....', '.....#r#.....', '....#ccc#....', '....#rrr#....', 'WwwWWwwWWwwWW']
+STAR = ['......#......', '.....#o#.....', '.....#o#.....', '#####ooo#####', '.##ooooooo##.', '...#ooooo#...', '..#ooo#ooo#..', '..#o##.##o#..', '.##.......##.']
+UNION, REBEL = '#24407c', '#8a9096'
+CAMPAIGNS = [
+    ('potomac-1', UNION, '#f0ede2', DOME, 1), ('tennessee-1', UNION, '#7fb0d0', BOAT, 1), ('potomac-2', UNION, '#f0ede2', DOME, 2),
+    ('tennessee-2', UNION, '#7fb0d0', BOAT, 2), ('cumberland', UNION, '#a8242c', ACORN, 0), ('sherman', UNION, '#d69a34', RAIL, 0),
+    ('potomac-3', UNION, '#f0ede2', DOME, 3), ('valley', UNION, '#3f6b35', HILLS, 0), ('navy', UNION, '#1c2430', ANCHOR, 0), ('far-west', UNION, '#b5714a', WHEEL, 0),
+    ('virginia-1', REBEL, '#a8242c', SABERS, 1), ('confederate-tennessee-1', REBEL, '#24407c', MOON, 1), ('mississippi-1', REBEL, '#2c7a6a', GUN, 1),
+    ('virginia-2', REBEL, '#a8242c', SABERS, 2), ('mississippi-2', REBEL, '#2c7a6a', GUN, 2), ('confederate-tennessee-2', REBEL, '#24407c', MOON, 2),
+    ('confederate-tennessee-3', REBEL, '#24407c', MOON, 3), ('virginia-3', REBEL, '#a8242c', SABERS, 3), ('confederate-valley', REBEL, '#3f6b35', HILLS, 0),
+    ('confederate-coast', REBEL, '#1c2430', LIGHT, 0), ('confederate-far-west', REBEL, '#b5714a', WHEEL, 0),
+    ('war:union', UNION, '#d69a34', STAR, 0), ('war:confederate', REBEL, '#d69a34', STAR, 0),
+]
+
+
+def numbered(picture, n):
+    """The picture with a Roman numeral, one to three, under it."""
+    if not n:
+        return picture
+    row = '.'.join('#' * 2 for _ in range(n)).center(13, '.')
+    return picture + ['.' * 13] + [row] * 4
+
+
 def recolor(piece, ramp):
     """Give the gold parts another metal and leave the ribbon and the picture alone."""
     stops = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in ramp], float)
@@ -729,6 +766,14 @@ if __name__ == '__main__':
             assert w <= CELL_W and h <= CELL_H, (i, w, h)
             sheet.paste(Image.fromarray(look), (i * CELL_W + (CELL_W - w) // 2, j * CELL_H + (CELL_H - h) // 2))
     sheet.save('src/assets/medals/medals.png', optimize=True)
+    sheet = Image.new('RGBA', (CELL_W * len(CAMPAIGNS), CELL_H * 3))
+    for i, (_, side, own, picture, n) in enumerate(CAMPAIGNS):
+        gold = blank_medal(empty, (side, own, side), numbered(picture, n))
+        h, w = gold.shape[:2]
+        for j, look in enumerate((recolor(gold, BRONZE), recolor(gold, SILVER), gold)):
+            look[6:20] = gold[6:20]  # the ribbon keeps its colors
+            sheet.paste(Image.fromarray(look), (i * CELL_W + (CELL_W - w) // 2, j * CELL_H + (CELL_H - h) // 2))
+    sheet.save('src/assets/medals/campaigns.png', optimize=True)
     honors = Image.new('RGBA', (64 * 4, 64))
     for i, piece in enumerate(second[k] for k in (8, 9, 13, 14)):
         h, w = piece.shape[:2]

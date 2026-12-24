@@ -2,8 +2,8 @@
 
 import { own } from './profiles';
 import type { BattleRecord } from './campaign';
-import { campaignOf, campaigns, nextBattle, standing, type Campaign } from './campaign';
-import { PLANS, WAR } from './scenario/campaigns';
+import { campaignOf, campaigns, finishedAs, nextBattle, standing, type Campaign } from './campaign';
+import { battlesIn, PLANS, WAR } from './scenario/campaigns';
 import type { Side } from './engine/types';
 import { BATTLES, TUTORIAL } from './scenario/index';
 
@@ -159,7 +159,7 @@ for (const c of campaigns()) awardCampaign(c);
 
 export const honorFor = (side: Side): Honor | null => honors[side] ?? null;
 
-/** Points for the campaign medal: from the whole war won or, for the campaigns of a side's armies, from all of them won. Null if not yet. */
+/** Points for the war medal: from the whole war won or, for the campaigns of a side's armies, from all of them won. Null if not yet. */
 function medalPoints(c: Campaign, side: Side): Honor | null {
   const needed = c.plan === WAR ? [c] : PLANS.filter((p) => p.side === side).map((p) => campaignOf(p.id));
   const sum: Honor = { union: 0, confederate: 0 };
@@ -174,7 +174,7 @@ function medalPoints(c: Campaign, side: Side): Honor | null {
 }
 
 /**
- * The campaign medal, for the whole war won or the campaigns of all the side's armies won. Kept if it is the first from that side or
+ * The war medal, for the whole war won or the campaigns of all the side's armies won. Kept if it is the first from that side or
  * won by more points. Returns the side when the medal is new, otherwise null.
  */
 export function awardCampaign(c: Campaign): Side | null {
@@ -262,8 +262,20 @@ function keep(battle: string, side: Side, win: Win): boolean {
 
 export const medalFor = (battle: string): Medal | null => medals[battle] ?? null;
 
-/** The most stars earned in a battle, from either side. */
-export const starsFor = (battle: string): number => Math.max(0, ...SIDES.map((s) => medals[battle]?.[s]?.stars ?? 0));
+/** The most stars earned in a battle, from one side or from either. */
+export const starsFor = (battle: string, side?: Side): number => Math.max(0, ...(side ? [side] : SIDES).map((s) => medals[battle]?.[s]?.stars ?? 0));
+
+/**
+ * The medal for a campaign fought to its end: the average of the stars of its battles' medals, won leading `side`,
+ * always rounded down, so three stars need three in every battle. A battle not won has none, but one win is enough for
+ * a star. It gets better as the battles' medals do. No stars until the campaign is finished.
+ */
+export function campaignMedal(plan: string, side: Side): { stars: number; average: number; finished: boolean } {
+  const battles = battlesIn(plan);
+  const sum = battles.reduce((n, b) => n + starsFor(b.id, side), 0);
+  const finished = finishedAs(plan, side);
+  return { stars: finished && sum ? Math.max(1, Math.floor(sum / battles.length)) : 0, average: sum / battles.length, finished };
+}
 
 export interface Award {
   win: Win;

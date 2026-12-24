@@ -2,10 +2,10 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import type { Side } from '../engine/types';
-import { ANNIHILATION_GOALS, goalsFor, honorFor, MAX_STARS, medalFor, MEDAL_BATTLES, starsFor } from '../medals';
-import { battlesIn, plansFor, WAR, type Plan } from '../scenario/campaigns';
+import { ANNIHILATION_GOALS, campaignMedal, goalsFor, honorFor, MAX_STARS, medalFor, MEDAL_BATTLES, starsFor } from '../medals';
+import { battlesIn, PLANS, plansFor, WAR, type Plan } from '../scenario/campaigns';
 import { TUTORIAL } from '../scenario/index';
-import { makeCampaignMedal, makeMedal, makeMedalBox, makeStars } from '../ui/medal';
+import { averageStars, makeCampaignMedal, makeMedal, makeMedalBox, makeSideMark, makeStars, makeWarMedal } from '../ui/medal';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { enlarge, phoneBar, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
 import { addAudioControls } from '../ui/musicToggle';
@@ -21,17 +21,29 @@ const TABS_H = 54;
 const FAINT = '#6b5d42';
 
 type Battle = (typeof MEDAL_BATTLES)[number];
+/** Whose medals are shown. */
+type Whose = Side | 'all';
+/** The medal of a campaign, from one side. */
+interface Whole {
+  plan: Plan;
+  side: Side;
+}
+const SIDES: Side[] = ['union', 'confederate'];
+const only = (whose: Whose): Side | undefined => (whose === 'all' ? undefined : whose);
 
 /** The battles whose medals are shown for a campaign. The tutorial's is with the whole war. */
 const medalsIn = (plan: string): Battle[] => (plan === WAR ? MEDAL_BATTLES : battlesIn(plan));
 
-/** The campaigns of a side, with the whole war first. */
-const listFor = (side: Side): Plan[] => plansFor(side).sort((a, b) => Number(b.id === WAR) - Number(a.id === WAR));
+/** The campaigns of a side, or of both, with the whole war first. */
+const listFor = (whose: Whose): Plan[] => (whose === 'all' ? [...PLANS] : plansFor(whose)).sort((a, b) => Number(b.id === WAR) - Number(a.id === WAR));
+
+/** The medals for a whole campaign: one, or one from each side for the whole war. */
+const wholes = (plan: Plan, whose: Whose): Whole[] => SIDES.filter((s) => (!plan.side || plan.side === s) && (whose === 'all' || whose === s)).map((side) => ({ plan, side }));
 
 /** How many medals and stars have been won in some battles. */
-const tally = (battles: Battle[]): string => {
-  const won = battles.filter((b) => starsFor(b.id));
-  return `${won.length} of ${battles.length} medals  ·  ${won.reduce((sum, b) => sum + starsFor(b.id), 0)} of ${battles.length * MAX_STARS} stars`;
+const tally = (battles: Battle[], whose: Whose): string => {
+  const stars = battles.map((b) => starsFor(b.id, only(whose)));
+  return `${stars.filter((n) => n).length} of ${battles.length} medals  ·  ${stars.reduce((sum, n) => sum + n, 0)} of ${battles.length * MAX_STARS} stars`;
 };
 
 /** A medal for every battle won, with the best score of one to three stars, by campaign. */
@@ -40,9 +52,9 @@ export class AchievementsScene extends Phaser.Scene {
   private phone: PhoneScreen | null = null;
   // these stay as they were when the screen is opened again
   private picked = WAR;
-  private side: Side = 'union';
-  /** The battles whose medals are in the right pane. */
-  private battles: Battle[] = MEDAL_BATTLES;
+  private side: Whose = 'all';
+  /** What the medals in the right pane are for: the campaign, and then its battles. */
+  private cells: (Whole | Battle)[] = [];
   private page: Phaser.GameObjects.GameObject[] = [];
   /** The first row in sight of the list, when it scrolls. */
   private listRow = 0;
@@ -61,7 +73,7 @@ export class AchievementsScene extends Phaser.Scene {
     const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
 
-    const step = (by: number) => this.detail && this.detail.name !== 'box' && this.showDetail((Number(this.detail.name) + by + this.battles.length) % this.battles.length);
+    const step = (by: number) => this.detail && this.detail.name !== 'box' && this.showDetail((Number(this.detail.name) + by + this.cells.length) % this.cells.length);
     this.input.keyboard?.on('keydown-LEFT', () => step(-1));
     this.input.keyboard?.on('keydown-RIGHT', () => step(1));
     const turn = (by: number) => (ev: KeyboardEvent) => {
@@ -84,7 +96,7 @@ export class AchievementsScene extends Phaser.Scene {
     this.draw();
   }
 
-  private go(to: { plan?: string; side?: Side }) {
+  private go(to: { plan?: string; side?: Whose }) {
     // after this click has run its course: the page under it is about to go
     this.time.delayedCall(0, () => {
       if (to.side && to.side !== this.side) {
@@ -100,7 +112,8 @@ export class AchievementsScene extends Phaser.Scene {
   private draw() {
     for (const o of this.page) o.destroy();
     const before = new Set(this.children.list);
-    this.battles = medalsIn(this.picked);
+    const plan = listFor(this.side).find((p) => p.id === this.picked)!;
+    this.cells = [...wholes(plan, this.side), ...medalsIn(this.picked)];
     const { phone } = this;
     if (phone) {
       const h = PHONE_BOTTOM - PHONE_TOP;
@@ -122,27 +135,29 @@ export class AchievementsScene extends Phaser.Scene {
     };
   }
 
-  /** The two sides, and under them the campaigns of the one picked. */
+  /** Both sides or one of them, and under that their campaigns. */
   private drawList(x: number, y: number, w: number, h: number, phone: boolean) {
     panel(this, x, y, w, h);
     const tabH = phone ? 66 : 30;
-    const gap = phone ? 20 : 8;
-    const each = (w - 34 - gap) / 2;
-    (['union', 'confederate'] as Side[]).forEach((side, i) => {
-      const at = x + 17 + i * (each + gap);
-      makeButton(this, at, y + 15, each, tabH, SIDE_COLORS[side].name, () => this.go({ side }), { look: side === 'union' ? 'blue' : 'red', fontSize: phone ? 26 : 15 });
+    const gap = phone ? 12 : 8;
+    const free = w - 34 - 2 * gap;
+    const widths = [free * 0.22, free * 0.32, free * 0.46];
+    (['all', ...SIDES] as Whose[]).forEach((side, i) => {
+      const each = widths[i];
+      const at = x + 17 + widths.slice(0, i).reduce((n, v) => n + v + gap, 0);
+      makeButton(this, at, y + 15, each, tabH, side === 'all' ? 'All' : SIDE_COLORS[side].name, () => this.go({ side }), { look: side === 'all' ? undefined : side === 'union' ? 'blue' : 'red', fontSize: phone ? 24 : 15 });
       if (side === this.side) this.add.rectangle(at - 3, y + 12, each + 6, tabH + 6).setOrigin(0).setStrokeStyle(4, 0xf0b92c);
     });
     const plans = listFor(this.side);
     const top = y + (phone ? 94 : TABS_H);
     const room = y + h - 14 - top;
-    const visible = phone ? 5 : plans.length;
+    const visible = phone ? 5 : Math.min(11, plans.length);
     const rowH = phone ? room / visible : Math.min(48, room / visible);
-    const rowW = w - 28 - (phone ? 46 : 0);
+    const rowW = w - 28 - (phone ? 46 : plans.length > visible ? 38 : 0);
     const show = this.rows((first) => plans.slice(first, first + visible).flatMap((p, i) => this.addPlan(p, x + 14, top + i * rowH, rowW, rowH - (phone ? 8 : 4), phone)));
     const start = Math.min(this.listRow, Math.max(0, plans.length - visible));
     show(start);
-    const bar = makeScrollbar(this, x + w - 50, top, room - 6, {
+    const bar = makeScrollbar(this, x + w - (phone ? 50 : 44), top, room - 6, {
       total: plans.length,
       visible,
       drag: rowW + 8,
@@ -175,7 +190,11 @@ export class AchievementsScene extends Phaser.Scene {
       this.go({ plan: plan.id });
     });
     const line = (at: number, text: string, size: number, style = '') => this.add.text(x + 10, y + h * at, text, { ...lettering(size, style), color: style ? INK : FAINT }).setOrigin(0, 0.5);
-    return [box, line(0.3, plan.name, phone ? 23 : 16, 'bold'), line(0.72, tally(medalsIn(plan.id)), phone ? 22 : 15)];
+    // both sides have a Far West
+    const whose = this.side === 'all' && plan.side ? (plan.side === 'union' ? 'U · ' : 'C · ') : '';
+    const lines = [line(0.3, whose + plan.name, phone ? 23 : 16, 'bold'), line(0.72, tally(medalsIn(plan.id), this.side), phone ? 22 : 15)];
+    for (const l of lines) l.setScale(Math.min(1, (w - 16) / l.width));
+    return [box, ...lines];
   }
 
   /** The medals of the campaign picked, in rows that scroll when there are too many. */
@@ -185,7 +204,7 @@ export class AchievementsScene extends Phaser.Scene {
     if (!phone) {
       const plan = listFor(this.side).find((p) => p.id === this.picked)!;
       this.add.text(x + 20, y + 28, plan.name, { ...lettering(24, 'bold'), color: INK }).setOrigin(0, 0.5);
-      this.add.text(x + w - 20, y + 28, tally(this.battles), { ...lettering(18), color: FAINT }).setOrigin(1, 0.5);
+      this.add.text(x + w - 20, y + 28, tally(medalsIn(this.picked), this.side), { ...lettering(18), color: FAINT }).setOrigin(1, 0.5);
     }
     const room = w - 74;
     const cols = Math.floor(room / (phone ? 250 : 200));
@@ -193,20 +212,25 @@ export class AchievementsScene extends Phaser.Scene {
     const visible = 2;
     const cellH = (h - head - 12) / visible;
     const show = this.rows((top) =>
-      this.battles.slice(top * cols, (top + visible) * cols).flatMap((b, k) =>
-        this.addMedal(top * cols + k, b, x + 16 + (k % cols) * cellW + cellW / 2, y + head + Math.floor(k / cols) * cellH, cellW, cellH, phone ? 22 : 17),
+      this.cells.slice(top * cols, (top + visible) * cols).flatMap((c, k) =>
+        this.addMedal(top * cols + k, c, x + 16 + (k % cols) * cellW + cellW / 2, y + head + Math.floor(k / cols) * cellH, cellW, cellH, phone ? 22 : 17),
       ),
     );
     show(0);
-    makeScrollbar(this, x + w - 52, y + head, h - head - 14, { total: Math.ceil(this.battles.length / cols), visible, drag: room + 10, paused: () => !!this.detail || !this.over(x), onScroll: show });
+    makeScrollbar(this, x + w - 52, y + head, h - head - 14, { total: Math.ceil(this.cells.length / cols), visible, drag: room + 10, paused: () => !!this.detail || !this.over(x), onScroll: show });
   }
 
   /** A medal, its battle and its stars, in a cell with its top middle at (x, y). A click opens its page. */
-  private addMedal(i: number, b: Battle, x: number, y: number, cellW: number, cellH: number, size: number): Phaser.GameObjects.GameObject[] {
-    const earned = starsFor(b.id);
+  private addMedal(i: number, c: Whole | Battle, x: number, y: number, cellW: number, cellH: number, size: number): Phaser.GameObjects.GameObject[] {
+    const whole = 'plan' in c;
+    const earned = whole ? campaignMedal(c.plan.id, c.side).stars : starsFor(c.id, only(this.side));
+    // which sides it has been won with, one under the other on the left, so that they can't be taken for the next medal's
+    const won = whole ? [c.side] : SIDES.filter((s) => (this.side === 'all' || this.side === s) && starsFor(c.id, s));
+    const flags = won.map((s, k) => makeSideMark(this, s, x - 90, y + 8 + k * 56));
     const mark = this.add.graphics().lineStyle(4, 0xf0b92c, 1).strokeRect(x - cellW / 2 + 3, y, cellW - 6, cellH - 4).setVisible(false);
-    const medal = makeMedal(this, b.id, earned, x, y + 102, 3);
-    const name = this.add.text(x, y + cellH - 46, b.title, { ...lettering(size, 'bold'), color: earned ? INK : FAINT }).setOrigin(0.5);
+    const medal = whole ? makeCampaignMedal(this, c.plan.id, c.side, earned, x, y + 102, 3) : makeMedal(this, c.id, earned, x, y + 102, 3);
+    const name = this.add.text(x, y + cellH - 46, whole ? 'Campaign medal' : c.title, { ...lettering(size, 'bold'), color: earned ? INK : FAINT }).setOrigin(0.5);
+    name.setScale(Math.min(1, (cellW - 10) / name.width));
     const stars = makeStars(this, earned, x, y + cellH - 21, 2);
     const zone = this.add.zone(x, y + cellH / 2, cellW - 6, cellH - 4).setInteractive({ useHandCursor: true });
     zone.on('pointerover', () => mark.setVisible(true));
@@ -216,7 +240,7 @@ export class AchievementsScene extends Phaser.Scene {
       sfx.play((s, t) => s.beep(t));
       this.showDetail(i);
     });
-    return [mark, medal, name, ...stars, zone];
+    return [mark, medal, ...flags, name, ...stars, zone];
   }
 
   private closeDetail() {
@@ -224,7 +248,7 @@ export class AchievementsScene extends Phaser.Scene {
     this.detail = null;
   }
 
-  /** The campaign medals, one for winning a whole campaign as each side. */
+  /** The war medals, one for winning the whole war as each side. */
   private showBox() {
     this.closeDetail();
     const layer = (this.detail = this.add.container(0, 0).setDepth(50).setName('box'));
@@ -236,14 +260,14 @@ export class AchievementsScene extends Phaser.Scene {
     shade.on('pointerdown', () => this.closeDetail());
     layer.add([shade, this.add.zone(x, y, w, h).setOrigin(0).setInteractive(), panel(this, x, y, w, h)]);
     layer.add(makeMedalBox(this, x + 150, y + 150, 4));
-    layer.add(this.add.text(x + 150, y + 290, 'Campaign medals', { ...lettering(24, 'bold'), color: INK }).setOrigin(0.5));
+    layer.add(this.add.text(x + 150, y + 290, 'War medals', { ...lettering(24, 'bold'), color: INK }).setOrigin(0.5));
     layer.add(this.add.text(x + 150, y + 320, "Win the whole war, or every campaign of your side's armies, to earn its medal.", { ...lettering(16), color: FAINT, align: 'center' }).setOrigin(0.5, 0).setWordWrapWidth(240));
     (['union', 'confederate'] as Side[]).forEach((side, k) => {
       const cx = x + 450 + k * 330;
       const honor = honorFor(side);
       const name = SIDE_COLORS[side].name;
-      layer.add(makeCampaignMedal(this, side, !!honor, cx, y + 160, 3));
-      layer.add(plaque(this, cx, y + 300, `${name} campaign`, side === 'union' ? 'blue' : 'red', { size: 17, centred: true }));
+      layer.add(makeWarMedal(this, side, !!honor, cx, y + 160, 3));
+      layer.add(plaque(this, cx, y + 300, `${name} war medal`, side === 'union' ? 'blue' : 'red', { size: 17, centred: true }));
       const them = side === 'union' ? 'confederate' : 'union';
       const says = honor ? `Won with ${honor[side]} points to ${honor[them]}.` : `Not won yet. Lead the ${name} side through the whole war, or through every campaign of its armies, and finish ahead on points.`;
       layer.add(this.add.text(cx, y + 330, says, { ...lettering(17), color: honor ? INK : FAINT, align: 'center' }).setOrigin(0.5, 0).setWordWrapWidth(290));
@@ -254,8 +278,9 @@ export class AchievementsScene extends Phaser.Scene {
 
   private showDetail(i: number) {
     this.closeDetail();
-    const b = this.battles[i];
-    const lesson = b.id === TUTORIAL.id;
+    const c = this.cells[i];
+    const whole = 'plan' in c;
+    const lesson = !whole && c.id === TUTORIAL.id;
     const layer = (this.detail = this.add.container(0, 0).setDepth(50).setName(String(i)));
     const w = 820;
     const h = 460;
@@ -263,9 +288,10 @@ export class AchievementsScene extends Phaser.Scene {
     const y = 120;
     const shade = this.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
     shade.on('pointerdown', () => this.closeDetail());
-    const earned = starsFor(b.id);
+    const state = whole ? campaignMedal(c.plan.id, c.side) : null;
+    const earned = whole ? state!.stars : starsFor(c.id, only(this.side));
     layer.add([shade, this.add.zone(x, y, w, h).setOrigin(0).setInteractive(), panel(this, x, y, w, h)]);
-    layer.add([makeMedal(this, b.id, earned, x + 140, y + 160, 4), ...makeStars(this, earned, x + 140, y + 322, 3)]);
+    layer.add([whole ? makeCampaignMedal(this, c.plan.id, c.side, earned, x + 140, y + 160, 4) : makeMedal(this, c.id, earned, x + 140, y + 160, 4), ...makeStars(this, earned, x + 140, y + 322, 3)]);
 
     const tx = x + 270;
     const tw = w - 270 - 30;
@@ -274,30 +300,37 @@ export class AchievementsScene extends Phaser.Scene {
       layer.add(t);
       return t;
     };
-    text(y + 26, b.title, 30, INK, 'bold');
-    text(y + 66, b.date, 17, FAINT);
-    const medal = medalFor(b.id);
-    if (lesson) {
+    text(y + 26, whole ? c.plan.name : c.title, 30, INK, 'bold');
+    text(y + 66, whole ? 'Campaign medal' : c.date, 17, FAINT);
+    const medal = whole ? null : medalFor(c.id);
+    if (whole) {
+      const battles = battlesIn(c.plan.id);
+      const won = battles.filter((b) => starsFor(b.id, c.side)).length;
+      layer.add(plaque(this, tx, y + 122, SIDE_COLORS[c.side].name, c.side === 'union' ? 'blue' : 'red', { size: 16 }));
+      text(y + 152, state!.finished ? 'You have fought this campaign to its end.' : 'Fight this campaign to its end to earn its medal.', 19, INK);
+      text(y + 200, `Battle medals won leading the ${SIDE_COLORS[c.side].name} side: ${won} of ${battles.length}, ${averageStars(state!.average)} stars on average.`, 18, INK);
+      text(y + 262, 'The medal has the average of the stars, always rounded down: for three, win every battle with three. A battle you have not won counts as none. Win one again with more stars and this medal gets better too.', 16, FAINT);
+    } else if (lesson) {
       text(y + 112, medal ? 'You finished the tutorial at the camp of instruction.' : 'Finish the tutorial to win this medal.', 18, INK);
     } else {
       (['union', 'confederate'] as Side[]).forEach((side, k) => {
         const ty = y + 108 + k * 100;
         const win = medal?.[side];
-        const goals = goalsFor(b.id, side)!;
-        layer.add(plaque(this, tx, ty + 14, SIDE_COLORS[side].name, side === 'union' ? 'blue' : 'red', { size: 16 }));
+        const goals = goalsFor(c.id, side)!;
+        layer.add(plaque(this, tx, ty + 14, SIDE_COLORS[side].name, side === 'union' ? 'blue' : 'red', { size: 16 }).setAlpha(win ? 1 : 0.4));
         layer.add(makeStars(this, win?.stars ?? 0, tx + 220, ty + 14, 2));
-        text(ty + 36, win ? (win.left === undefined ? 'Won.' : `Best win: ${win.left}% of your army left.`) : 'Not won yet.', 17, INK);
+        text(ty + 36, win ? (win.left === undefined ? 'Won.' : `Best win: ${win.left}% of your army left.`) : `Not won leading the ${SIDE_COLORS[side].name} side yet.`, 17, win ? INK : FAINT);
         text(ty + 60, `Two stars for keeping ${goals[0]}%, three for ${goals[1]}%.`, 16, FAINT);
       });
       text(y + 312, `One star for any win. In annihilation battles, ${ANNIHILATION_GOALS[0]}% and ${ANNIHILATION_GOALS[1]}% are enough.`, 14, FAINT);
     }
 
     const by = y + h - 72;
-    const move = (d: number) => this.showDetail((i + d + this.battles.length) % this.battles.length);
+    const move = (d: number) => this.showDetail((i + d + this.cells.length) % this.cells.length);
     layer.add([
       makeButton(this, x + 30, by, 120, 48, 'Previous', () => move(-1)),
       makeButton(this, x + 162, by, 120, 48, 'Next', () => move(1)),
-      makeButton(this, x + 294, by, 364, 48, lesson ? 'Play the tutorial' : 'Go to this battle', () => (lesson ? startBattle(this, { battle: b.id, mode: 'union' }) : this.scene.start('select', { battle: b.id })), { look: 'gold', fontSize: 18 }),
+      makeButton(this, x + 294, by, 364, 48, whole ? 'Go to the campaigns' : lesson ? 'Play the tutorial' : 'Go to this battle', () => (whole ? this.scene.start('campaigns', { plan: c.plan.id, side: c.side }) : lesson ? startBattle(this, { battle: c.id, mode: 'union' }) : this.scene.start('select', { battle: c.id })), { look: 'gold', fontSize: 18 }),
       makeButton(this, x + w - 150, by, 120, 48, 'Close', () => this.closeDetail()),
     ]);
     if (this.phone) enlarge(layer, 1.48, y + h / 2);

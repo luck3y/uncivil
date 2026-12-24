@@ -76,7 +76,7 @@ export const MERIT_MAX = 4;
 const KEY = 'uncivil.campaign';
 const other = (s: Side): Side => (s === 'union' ? 'confederate' : 'union');
 const isSide = (s: unknown): s is Side => s === 'union' || s === 'confederate';
-/** Every campaign begun, by plan, the one being played, and the plans that have been finished at least once. */
+/** Every campaign begun, by plan, the one being played, and the plans that have been finished at least once. The whole war is there with the side led in it too, as "war:union". */
 let all: Record<string, Campaign> = {};
 let current = WAR;
 let done: string[] = [];
@@ -100,7 +100,7 @@ export function readCampaigns(saved: unknown): { all: Record<string, Campaign>; 
     if (c) out[id] = c;
   }
   const finished = Array.isArray(s.done) ? s.done : [];
-  return { all: out, current: typeof s.current === 'string' ? planOf(s.current).id : WAR, done: PLANS.map((p) => p.id).filter((id) => finished.includes(id) || (out[id] && !nextBattle(out[id]))) };
+  return { all: out, current: typeof s.current === 'string' ? planOf(s.current).id : WAR, done: [...PLANS.map((p) => p.id).filter((id) => finished.includes(id) || (out[id] && !nextBattle(out[id]))), ...(['union', 'confederate'] as Side[]).filter((s) => finished.includes(`${WAR}:${s}`) || (out[WAR]?.side === s && !nextBattle(out[WAR]))).map((s) => `${WAR}:${s}`)] };
 }
 
 function loadAll(saved: unknown) {
@@ -148,6 +148,9 @@ export function lockedBy(plan: string): string | null {
   const { after } = planOf(plan);
   return after && !all[plan] && !done.includes(after) && !getAdvanced().includes('unlocked') ? after : null;
 }
+
+/** Whether every battle of a campaign has been fought at least once, leading `side`. */
+export const finishedAs = (plan: string, side: Side): boolean => (plan === WAR ? done.includes(`${WAR}:${side}`) : planOf(plan).side === side && done.includes(plan));
 
 /** The side whose campaigns a campaign belongs with. The whole war goes with the side led in it. */
 export const planSide = (c: Campaign | null): Side => (c && (planOf(c.plan).side ?? c.side)) || 'union';
@@ -291,7 +294,7 @@ export function recordBattle(id: string, result: BattleRecord, state?: GameState
   if (!again) campaign.order = [...campaign.order, id];
   if (state && campaignRule(campaign, 'veterans')) campaign.veteranNews = updateVeterans(campaign, state);
   if (state && campaignRule(campaign, 'generals')) campaign.careerNews = updateCareers(campaign, state);
-  if (!nextBattle(campaign) && !done.includes(campaign.plan)) done = [...done, campaign.plan];
+  if (!nextBattle(campaign)) done = [...new Set([...done, campaign.plan, ...(campaign.plan === WAR && campaign.side ? [`${WAR}:${campaign.side}`] : [])])];
   save();
 }
 
