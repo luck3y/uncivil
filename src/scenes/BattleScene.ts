@@ -111,6 +111,7 @@ import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, type M
 import { whereabouts } from '../ui/bubble';
 import { crabPerson, personCard } from '../ui/personCard';
 import { brevetSong } from '../ui/brevetSong';
+import { linkWords } from '../ui/links';
 import { unitRow } from '../ui/unitRow';
 import { drawUnitTable } from '../ui/unitTable';
 import { everyone, personNamed, type Person } from '../scenario/people';
@@ -172,7 +173,6 @@ interface NameLink {
   at: number;
   length: number;
 }
-const LINK = '#1f4a8a';
 /** From one line of the objectives in the side panel to the next. */
 const OBJ_LINE = 16.5;
 /** Between the star of an objective and its name, where the flag of its holder goes. */
@@ -3241,46 +3241,10 @@ export class BattleScene extends Phaser.Scene {
     this.nameLinks = null;
     if (!links.length) return;
     const layer = (this.nameLinks = this.add.container(0, 0));
-    const style = { ...lettering(14), fontSize: t.style.fontSize };
-    const ruler = this.add.text(0, 0, '', style).setVisible(false);
-    const width = (s: string) => ruler.setText(s).width;
-    const step = (t.height + t.lineSpacing) / t.getWrappedText(t.text).length;
-    const solid = (s: string) => s.replace(/\s/g, '').length;
     for (const { person, entry, at, length } of links) {
-      let line = out.slice(0, entry).reduce((n, s) => n + t.getWrappedText(s).length, 0);
-      // a name can go on in the next line, and spaces are lost there: count letters
-      const from = solid(out[entry].slice(0, at));
-      const to = from + solid(out[entry].slice(at, at + length));
-      const pieces: Phaser.GameObjects.Text[] = [];
-      let seen = 0;
-      for (const words of t.getWrappedText(out[entry])) {
-        let start = -1;
-        let end = -1;
-        for (let i = 0; i < words.length; i++) {
-          if (/\s/.test(words[i])) continue;
-          if (seen >= from && seen < to) {
-            if (start < 0) start = i;
-            end = i + 1;
-          }
-          seen++;
-        }
-        if (start >= 0) pieces.push(this.add.text(t.x + width(words.slice(0, start)), t.y + line * step, words.slice(start, end), { ...style, color: LINK }));
-        line++;
-      }
-      const lines = pieces.map((p) => this.add.rectangle(p.x, p.y + step - t.lineSpacing - 1, p.width, 1, parseInt(LINK.slice(1), 16)).setOrigin(0));
-      for (const p of pieces) {
-        const zone = this.add.zone(p.x - 2, p.y - 1, p.width + 4, step).setOrigin(0).setInteractive({ useHandCursor: true }).setName(`link to ${person.character.id}`);
-        const paint = (over: boolean) => pieces.forEach((q) => q.setColor(over ? '#b4500a' : LINK));
-        zone.on('pointerover', () => paint(true)).on('pointerout', () => paint(false));
-        zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
-          ev.stopPropagation(); // the unit stays selected
-          this.showPerson(person);
-        });
-        layer.add(zone);
-      }
-      layer.add([...lines, ...pieces]);
+      const before = out.slice(0, entry).reduce((n, line) => n + line.length + 1, 0);
+      linkWords(this, layer, t, before + at, length, `link to ${person.character.id}`, () => this.showPerson(person));
     }
-    ruler.destroy();
   }
 
   private unitTable!: Phaser.GameObjects.Container;

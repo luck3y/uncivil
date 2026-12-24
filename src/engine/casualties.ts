@@ -352,6 +352,37 @@ export const REAL: Record<string, RealBattle> = {
   },
 };
 
+/**
+ * The share of its army a side lost in the real battle, 0-1, to set beside the strength lost in the game. A range
+ * counts as its middle.
+ */
+export function realShare(id: string, s: Side): number | null {
+  const real = REAL[id];
+  if (!real) return null;
+  const { total } = real.losses[s];
+  if (typeof total === 'string' && /the rest captured/.test(total)) return 1;
+  const found = typeof total === 'string' && /([\d,]*\d)(?: (?:to|and) ([\d,]*\d))?/.exec(total);
+  const men = typeof total === 'number' ? [total] : found ? found.slice(1).filter(Boolean).map((x) => Number(x.replace(/,/g, ''))) : [];
+  if (!men.length) return null;
+  return Math.min(1, men.reduce((a, b) => a + b, 0) / men.length / real.strength[s].men);
+}
+
+/** Pages other than Wikipedia that a note names as its source, by battle. */
+const PAGES: Record<string, Record<string, string>> = {
+  'jonesborough-1864': { 'American Battlefield Trust': 'https://www.battlefields.org/learn/civil-war/battles/jonesborough' },
+  'appomattox-1865': {
+    'American Battlefield Trust': 'https://www.battlefields.org/learn/civil-war/battles/appomattox-court-house',
+    'National Park Service': 'https://www.nps.gov/apco/learn/historyculture/index.htm',
+  },
+};
+
+/** The sources named in a battle's note: which words of it, and the page they stand for. `wikipedia` is the battle's article. */
+export function sourcesOf(id: string, wikipedia: string | undefined): { at: number; length: number; url: string }[] {
+  const note = REAL[id]?.note ?? '';
+  const pages: Record<string, string> = { ...PAGES[id], ...(wikipedia && { [/Wikipedia article/.test(note) ? 'Wikipedia article' : 'Wikipedia']: wikipedia }) };
+  return Object.entries(pages).flatMap(([words, url]) => (note.includes(words) ? [{ at: note.indexOf(words), length: words.length, url }] : []));
+}
+
 /** How the losses of the real battles divide, all of them together: what a Civil War battle usually cost. */
 export const TYPICAL = (() => {
   let k = 0;

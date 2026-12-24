@@ -124,7 +124,18 @@ test('a battle between two computers ends, and its replay can be watched', async
   await game.press('Continue');
   await expect.poll(() => game.battle((b) => !!b.state.result && b.mode), { message: 'the battle is over', timeout: 120_000 }).toBe('over');
   // the newspaper, and then the way back to where the battle was chosen
-  await game.sees('Battle summary');
+  await game.press('Battle summary');
+  await game.sees('Your Battle');
+  await game.sees('Real Battle');
+  // the source of the real figures is a link; the test keeps the page from opening
+  await game.page.evaluate(() => {
+    const w = window as Window & { __opened?: string };
+    w.open = (url) => ((w.__opened = String(url)), null);
+  });
+  const source = await game.whereIs('Wikipedia article');
+  await game.clickAt(source.x, source.y);
+  await expect.poll(() => game.page.evaluate(() => (window as Window & { __opened?: string }).__opened)).toMatch(/^https:\/\/en\.wikipedia\.org\/wiki\//);
+  await game.press('Close');
   await game.press('Continue');
   await game.press('Main menu');
   await game.at('title');

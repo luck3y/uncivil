@@ -1,0 +1,58 @@
+# Testing
+
+## The rules
+
+- **Every feature and every fix comes with its tests**, new or updated, in the same commit. A fix gets a test that fails without it.
+- A test changes only when the behavior was meant to change, and the commit says so. If something could not be tested, say that too.
+- **No flaky tests, and no retries.** One that fails now and then is mended at its cause. A test waits for something to be true in the game, never for a length of time.
+- Files in `tests/old` are never made anew: they prove that old saves and replays still work.
+
+## What runs where
+
+| | On the developer's computer | On GitHub |
+| --- | --- | --- |
+| Types and lint (`npm run typecheck`, `npm run lint`) | Before every push | Every push and pull request |
+| Unit tests (`npm test`) | Before every push | Every push and pull request, and every night. The site is only published if they pass |
+| Browser tests (`npm run test:screens`) | Only one that failed on GitHub, by itself | Every push that changes the game or these tests, every pull request, and every night. They don't hold up the site |
+
+The browser tests are left to GitHub because they are slow: about 20 seconds each, one at a time. When one fails there, run that one here:
+
+```
+npm run build
+npx playwright test --workers=1 -g "part of its name"
+```
+
+The first time, `npx playwright install --only-shell chromium` as well. Pictures of what was on the screen are attached to the failed run on GitHub, and in `e2e-results` here. To hunt for one that fails now and then, put `SLOW=4` in front for a browser four times as slow, or add `--repeat-each=5`.
+
+**Keep the load light**: the computer is also used for playing the game. Run one kind of test at a time, never both at once, with few workers (`npx vitest run --maxWorkers=2`), and say so before anything heavier, such as repeated browser tests or `npm run sim` with many battles.
+
+The workflows are in `.github/workflows`: `deploy.yml` (unit tests, build and publishing), `tests.yml` (the unit tests, also nightly), `screens.yml` and `nightly-screens.yml` (the browser tests), `security.yml`. Each run's summary page on GitHub has a table of every test, with how much slower (▲) or faster (▼) it was than in the last few runs (`scripts/test-report.ts`).
+
+## Unit tests
+
+In `tests/`, with [Vitest](https://vitest.dev), without a browser.
+
+- `rules.test.ts`: moving, fighting, capturing, winning, engineers, ambulances and undo, on small maps made for each test (`field.ts`).
+- `readme.test.ts`: the README lists the battles as the campaigns have them.
+- `progress.test.ts`: campaigns, medals, profiles and save files.
+- `scenarios.test.ts`: every battle starts each unit on ground it can stand on, on a tile of its own, under every mix of rules.
+- `battles-1` to `battles-6`: the computer fights every battle against itself, with the usual rules, with every rule, and as annihilation. Each order is checked, and then the replay of the battle, and the battle taken up from a save made in the middle, must end the same way (`playOut.ts`).
+- `colors.test.ts`: whether each color filter for colorblind players sets the game's colors further apart for those it is for.
+- `labels.test.ts`: the player's own colors for the labels on units.
+- `controls.test.ts`: the keys that the player sets.
+- `tunes.test.ts`: every bar of every tune is full, and which tune opens where.
+- `crabDream.test.ts`: the crab on the main menu comes nearer all the time, and stays on the picture.
+- `bubble.test.ts`: where a speaker's portrait stands on the map.
+- `report.test.ts`: the table of test results on GitHub.
+- `holdOut.test.ts`: who wins when the turns run out, and how many are left.
+- `people.test.ts`: whom a commander's name in the side panel means, for its link to the Gallery.
+- `realBattle.test.ts`: the real battle's strength lost and sources in the battle summary.
+- `old.test.ts`: a save and a replay from an older version still work. When a format changes, add a new file to `tests/old`, and leave the old ones as they are.
+
+## Browser tests
+
+In `e2e/`, with [Playwright](https://playwright.dev): the built game, played with the mouse in a browser that nobody sees. They open every screen at desktop and phone size, and play an order and its undo, a save taken up again, a battle to its end and its replay, the tutorial, a campaign battle, a battle on a phone and one with a gamepad. `e2e/game.ts` has the helpers: they find things by the words on the screen, and wait for them.
+
+## Lint
+
+`npm run lint` looks for mistakes in the code without running it, most of all a forgotten `await` ([oxlint](https://oxc.rs), set up in `.oxlintrc.json`).

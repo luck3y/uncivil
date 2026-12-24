@@ -1,11 +1,11 @@
 # The tests of the screens (e2e/): the built game, played in a real browser. They are slow, so they don't run before a
-# deploy: only when they themselves have changed, for a pull request, and every night (nightly-screens.yml).
+# deploy: beside it when the game or they themselves have changed, for a pull request, and every night (nightly-screens.yml).
 name: Screen tests
 
 on:
   push:
     branches: [main]
-    paths: ['e2e/**', 'playwright.config.ts', 'scripts/test-report.ts', '.github/workflows/screens.yml']
+    paths: ['src/**', 'public/**', 'index.html', 'package-lock.json', 'e2e/**', 'playwright.config.ts', 'scripts/test-report.ts', '.github/workflows/screens.yml']
   pull_request:
   workflow_call:
 

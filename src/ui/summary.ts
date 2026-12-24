@@ -1,12 +1,15 @@
 // The battle summary: what the battle cost each side in the game, put into men, beside the real battle's losses.
 
 import * as Phaser from 'phaser';
-import { divide, HIT_SHARE, menFielded, menLost, REAL, type RealLoss } from '../engine/casualties';
+import { divide, HIT_SHARE, menFielded, menLost, REAL, realShare, sourcesOf, type RealLoss } from '../engine/casualties';
 import { strength } from '../engine/rules';
 import type { GameState, Side } from '../engine/types';
 import { GAME_H, GAME_W, INK, lettering, SIDE_COLORS } from './theme';
 import { makeButton, panel, plaque } from './widgets';
 import { onAction } from './controls';
+import { linkWords } from './links';
+import { openPage } from './newspaper';
+import { PAPERS } from '../scenario/papers';
 
 const n = (x: number) => x.toLocaleString('en-US');
 const SIDES: Side[] = ['union', 'confederate'];
@@ -47,7 +50,7 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
 
     // --- the game's battle
     top += 34;
-    text(x + 24, top, 'In your battle', 23, '#8f2a1c');
+    text(x + 24, top, 'Your Battle', 23, '#8f2a1c');
     top += 32;
     // of the strength that came onto the field: what was lost, beside what is still standing
     const share = (s: Side) => `${Math.round((100 * state.losses[s].hp) / Math.max(1, state.losses[s].hp + strength(state, s)))}%`;
@@ -66,9 +69,14 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
     rule(top);
     top += 12;
     if (real) {
-      text(x + 24, top, 'In the real battle', 23, '#8f2a1c');
+      text(x + 24, top, 'Real Battle', 23, '#8f2a1c');
       top += 32;
       row('Army', { union: real.strength.union.text, confederate: real.strength.confederate.text });
+      const share = (s: Side) => {
+        const r = realShare(sc.id, s);
+        return r === null ? 'not known' : r > 0 && r < 0.01 ? 'under 1%' : `${typeof real.losses[s].total === 'number' ? '' : 'about '}${Math.round(r * 100)}%`;
+      };
+      row('Strength lost', { union: share('union'), confederate: share('confederate') });
       const total = (l: RealLoss) => (typeof l.total === 'number' ? n(l.total) : l.total);
       row('Casualties', { union: total(real.losses.union), confederate: total(real.losses.confederate) });
       const split = (l: RealLoss) =>
@@ -79,8 +87,9 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
             : 'no breakdown known';
       row('Of whom', { union: split(real.losses.union), confederate: split(real.losses.confederate) });
       top += 4;
-      text(x + 24, top, real.note, 17, '#4a3f2c', w - 48);
-      top += 40;
+      const note = text(x + 24, top, real.note, 17, '#4a3f2c', w - 48);
+      for (const { at, length, url } of sourcesOf(sc.id, PAPERS[sc.id]?.wikipedia)) linkWords(scene, layer, note, at, length, `source ${url}`, () => openPage(url));
+      top += note.height + 10;
     } else {
       text(x + 24, top, 'A random battle', 23, '#8f2a1c');
       top += 32;
@@ -90,7 +99,7 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
 
     // --- how the estimate is made
     const how = real
-      ? `How the estimate is made: your armies are set at the real armies' size. About ${Math.round(HIT_SHARE * 100)}% of lost strength counts as men hit or missing; the rest is men scattered or shaken, since a real brigade broke long before it was all gone. The losses are divided ${divide(sc, 'union', 100).how}. Many of these battles are only part of the real fighting, but the real casualties are for the whole battle.`
+      ? `How the estimate is made: your armies are set at the real armies' size. About ${Math.round(HIT_SHARE * 100)}% of lost strength counts as men hit or missing; the rest is men scattered or shaken, since a real brigade broke long before it was all gone. The losses are divided ${divide(sc, 'union', 100).how}. Many of these battles are only part of the real fighting, but the real casualties are for the whole battle, and its strength lost is their share of the army.`
       : `How the estimate is made: an infantry brigade is about 1,500 men, a cavalry brigade 900 and a battalion of guns 300. About ${Math.round(HIT_SHARE * 100)}% of lost strength counts as men hit or missing; the rest is men scattered or shaken. The losses are divided as a typical Civil War battle's were.`;
     text(x + 24, Math.min(top, y + h - 112), how, 16, '#6b5d42', w - 48);
 
