@@ -1,13 +1,10 @@
-# The tests of the screens (e2e/): the built game, played in a real browser. All of them are slow, so a push that changes
-# the game, or a pull request, gets only the few marked @smoke: enough to know that the game can be played. The nightly run
-# (nightly-screens.yml) uses this too, for every one of them.
+# The tests of the screens (e2e/): the built game, played in a real browser. All of them are slow, so a push or a
+# pull request gets only the few marked @smoke, as a job of deploy.yml: enough to know that the game can be played. The
+# nightly run (nightly-screens.yml) uses this too, for every one of them.
 name: Screen smoke tests
 
 on:
-  push:
-    branches: [main]
-    paths: ['src/**', 'public/**', 'index.html', 'package-lock.json', 'e2e/**', 'playwright.config.ts', 'scripts/test-report.ts', '.github/workflows/screens.yml']
-  pull_request:
+  workflow_dispatch:
   workflow_call:
     inputs:
       all:

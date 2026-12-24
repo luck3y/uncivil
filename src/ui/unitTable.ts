@@ -1,4 +1,4 @@
-// The table of what a unit can do, in the side panel: strength, movement, range, moving and attacking in one
+// The table of what a unit can do, in the side panel: movement, health, range, moving and attacking in one
 // turn, veteran stars, ammunition, notes.
 
 import type * as Phaser from 'phaser';
@@ -11,16 +11,18 @@ const ICON = { w: 56, h: 32 };
 const HEAD = 24;
 const LINE = 0x8a7650;
 
-type Column = 'strength' | 'move' | 'range' | 'both' | 'veteran' | 'supply';
+type Column = 'move' | 'health' | 'range' | 'both' | 'veteran' | 'supply';
 /** What each heading means, its letter if the pictures are missing, and how wide it is, of 256. The order is that of the pictures. */
 const COLUMNS: { of: Column; letter: string; means: string; w: number }[] = [
-  { of: 'strength', letter: '+', means: 'Strength: its current health, out of 10. With less of it, a unit also hits less hard', w: 48 },
   { of: 'move', letter: 'M', means: 'Movement: how far it can go in a turn. Rough ground costs more', w: 32 },
+  { of: 'health', letter: '+', means: 'Health, out of 10. With less of it, a unit also hits less hard', w: 48 },
   { of: 'range', letter: 'R', means: 'Range: how many tiles away it can attack', w: 40 },
   { of: 'both', letter: 'A+', means: 'Attack move: whether it can move and then attack in the same turn', w: 48 },
   { of: 'veteran', letter: '★', means: 'Veterans: a star for each earned in earlier battles of a campaign, and more damage with each', w: 42 },
   { of: 'supply', letter: 'A', means: 'Ammunition left. ∞ means it cannot run out in this battle', w: 46 },
 ];
+/** The pictures after those of the headings. */
+const FRAME = { medical: 6, Y: 7, N: 8 };
 const MEDICAL = 'Medical supplies: how often it can still tend a unit beside it';
 
 export function loadAttributes(scene: Phaser.Scene) {
@@ -32,7 +34,7 @@ export function drawUnitTable(scene: Phaser.Scene, into: Phaser.GameObjects.Cont
   const text = (tx: number, ty: number, s: string, size: number, style: '' | 'bold' = '') => scene.add.text(tx, ty, s, { ...lettering(size, style || undefined), color: INK });
   // the notes have a line of their own: beside six columns they would be a word wide
   const under = HEAD + 26;
-  const title = text(x + 6, y + under + 3, 'Note', 13, 'bold');
+  const title = text(x + 6, y + under + 3, 'Note:', 13, 'bold');
   const note = text(x + 14 + title.width, y + under + 4, row.notes.join(' · '), 13).setWordWrapWidth(w - title.width - 20).setName('unit notes');
   title.setVisible(!!row.notes.length);
   const h = row.notes.length ? under + note.height + 8 : under;
@@ -48,7 +50,7 @@ export function drawUnitTable(scene: Phaser.Scene, into: Phaser.GameObjects.Cont
     const cw = Math.round((c.w * w) / 256);
     const mid = cx + cw / 2;
     const picture = scene.textures.exists(KEY)
-      ? scene.add.image(Math.round(mid), y + HEAD / 2, KEY, medical ? COLUMNS.length : i).setScale(0.62).setTint(INK_NUM)
+      ? scene.add.image(Math.round(mid), y + HEAD / 2, KEY, medical ? FRAME.medical : i).setScale(0.62).setTint(INK_NUM)
       : text(mid, y + HEAD / 2, c.letter, 14, 'bold').setOrigin(0.5);
     const value = text(mid, y + HEAD + 4, row[c.of], 15, 'bold').setOrigin(0.5, 0).setName(`unit ${c.of}`);
     if (row[c.of] === '∞') value.setFontFamily('sans-serif').setFontSize(24).setY(y + HEAD - 2); // the pixel letters have only a dot for it
@@ -56,11 +58,17 @@ export function drawUnitTable(scene: Phaser.Scene, into: Phaser.GameObjects.Cont
     const zone = scene.add.zone(cx, y, cw, under).setOrigin(0).setInteractive().setName(`heading ${c.of}`);
     zone.on('pointerover', () => {
       tip.removeAll(true);
-      const says = text(x + 8, y + HEAD + 7, medical ? MEDICAL : c.means, 14).setWordWrapWidth(w - 16).setName('heading means');
-      const box = scene.add.rectangle(x, y + HEAD + 1, w, says.height + 13, 0xfff6dc).setOrigin(0).setStrokeStyle(2, INK_NUM);
+      const says = text(x + 8, y - 8, medical ? MEDICAL : c.means, 14).setWordWrapWidth(w - 16).setOrigin(0, 1).setName('heading means'); // over the table, so that its values can still be read
+      const box = scene.add.rectangle(x, y - 2, w, says.height + 13, 0xfff6dc).setOrigin(0, 1).setStrokeStyle(2, INK_NUM);
       tip.add([box, says]).setVisible(true);
     });
     zone.on('pointerout', () => tip.setVisible(false));
+    // yes and no are a green check mark and a red X
+    const answer = row[c.of];
+    if (c.of === 'both' && (answer === 'Y' || answer === 'N') && scene.textures.exists(KEY)) {
+      value.setVisible(false);
+      into.add(scene.add.image(Math.round(mid), y + HEAD + 13, KEY, FRAME[answer]).setScale(0.62).setTint(answer === 'Y' ? 0x2e7d32 : 0xb3261e).setName(answer === 'Y' ? 'yes' : 'no'));
+    }
     into.add([picture, value, zone]);
     cx += cw;
     if (i < COLUMNS.length - 1) g.lineBetween(cx + 0.5, y, cx + 0.5, y + under);

@@ -11,6 +11,11 @@ on:
   pull_request:
     paths: ['**', '!**.md', '!art/**', 'CHANGES.md']
   workflow_dispatch:
+    inputs:
+      skip_screens:
+        description: Publish without the screen smoke tests (only in an emergency)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,6 +29,12 @@ jobs:
   test:
     name: Tests
     uses: ./.github/workflows/tests.yml
+
+  # The few tests that play the built game in a browser
+  screens:
+    name: Screen smoke tests
+    if: ${{ !inputs.skip_screens }}
+    uses: ./.github/workflows/screens.yml
 
   # Checks the types too, which the tests don't
   build:
@@ -55,11 +66,14 @@ jobs:
       - run: npm ci --prefer-offline --no-audit --no-fund
       - run: npm run lint -- --format=github
 
-  # Only when both have passed: otherwise the site stays as it was
+  # Only when all three have passed: otherwise the site stays as it was
   deploy:
     name: Deploy
-    needs: [test, build]
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [test, build, screens]
+    if: >-
+      !cancelled() && needs.test.result == 'success' && needs.build.result == 'success'
+      && (needs.screens.result == 'success' || inputs.skip_screens)
+      && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write

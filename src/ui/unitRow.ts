@@ -10,7 +10,7 @@ import { VETERAN_BONUS, veteranStars } from '../engine/veterans';
 import { moveOf, standsFirm } from '../engine/bonus';
 
 export interface UnitRow {
-  strength: string;
+  health: string;
   move: string;
   range: string;
   /** Moves and attacks in one turn: Y, N, or – for a unit that cannot attack, or cannot move. */
@@ -61,7 +61,7 @@ export function unitRow(state: GameState, unit: Unit): UnitRow {
   if (kind) notes.push(kind);
   if (!fights) notes.push('Cannot fight');
   return {
-    strength: `${displayHp(unit)}/10`,
+    health: `${displayHp(unit)}/10`,
     move: String(moveOf(state, unit)),
     range: !fights ? '–' : min === max ? String(min) : `${min}–${max}`,
     both: !fights || isAground(state, unit) ? '–' : stats.indirect ? 'N' : 'Y',

@@ -34,11 +34,11 @@ describe('the A+ column of the table in the side panel', () => {
 });
 
 describe('the rest of that table', () => {
-  it('has the strength left, the movement, the range and whether it is done', () => {
+  it('has the health left, the movement, the range and whether it is done', () => {
     const s = field(open(9), [u('a', 'union', 0, 0), u('b', 'union', 0, 1, 'artillery'), u('foe', 'confederate', 8, 1)]);
     the(s, 'a').hp = 45;
-    expect(unitRow(s, the(s, 'a'))).toMatchObject({ strength: '5/10', move: '3', range: '1' });
-    expect(unitRow(s, the(s, 'b'))).toMatchObject({ strength: '10/10', move: '4', range: '2–3' });
+    expect(unitRow(s, the(s, 'a'))).toMatchObject({ health: '5/10', move: '3', range: '1' });
+    expect(unitRow(s, the(s, 'b'))).toMatchObject({ health: '10/10', move: '4', range: '2–3' });
     expect(unitRow(s, the(s, 'a')).notes).not.toContain('Done this turn');
     the(s, 'a').acted = true;
     expect(unitRow(s, the(s, 'a')).notes).toContain('Done this turn');

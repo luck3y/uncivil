@@ -1,7 +1,7 @@
 // The table of what a unit can do, in the side panel.
 import { expect, test } from './game';
 
-test("a unit's strength, movement, range and attack move are in a table, and pointing at a heading says what it means", async ({ game }) => {
+test("a unit's movement, health, range and attack move are in a table, and pointing at a heading says what it means", async ({ game }) => {
   await game.option('Skip dialog');
   await game.page.evaluate(() => window.__game!.scene.getScene('title').scene.start('battle', { battle: 'fort-donelson-1862', mode: 'union' }));
   await game.press('To battle');
@@ -16,18 +16,22 @@ test("a unit's strength, movement, range and attack move are in a table, and poi
       const says = (name: string) => all.find((o) => o.name === name)?.text;
       const shown = (layer.list.at(-1) as Phaser.GameObjects.Container | undefined)?.visible;
       return {
-        row: ['strength', 'move', 'range', 'both', 'veteran', 'supply'].map((c) => says(`unit ${c}`)),
+        row: ['move', 'health', 'range', 'both', 'veteran', 'supply'].map((c) => says(`unit ${c}`)),
+        mark: all.map((o) => o.name).find((n) => n === 'yes' || n === 'no'),
+        clear: !shown || all.find((o) => o.name === 'heading means')!.getBounds().bottom < all.find((o) => o.name === 'unit health')!.getBounds().top,
         means: shown ? says('heading means') : undefined,
         headings: all.filter((o) => o.name.startsWith('heading ') && o.name !== 'heading means').map((o) => ({ x: o.x + o.width / 2, y: o.y + 10 })),
       };
     });
-  await expect.poll(async () => (await table()).row).toEqual([`${Math.ceil(gun.hp / 10)}/10`, '4', '2–3', 'N', '', '∞']);
-  const { headings } = await table();
-  const meanings = [/^Strength/, /^Movement/, /^Range/, /^Attack move/, /^Veterans/, /^Ammunition/];
+  await expect.poll(async () => (await table()).row).toEqual(['4', `${Math.ceil(gun.hp / 10)}/10`, '2–3', 'N', '', '∞']);
+  const { headings, mark } = await table();
+  expect(mark).toBe('no'); // the red X
+  const meanings = [/^Movement/, /^Health/, /^Range/, /^Attack move/, /^Veterans/, /^Ammunition/];
   expect(headings).toHaveLength(meanings.length);
   for (const [i, meaning] of meanings.entries()) {
     await game.pointAt(headings[i].x, headings[i].y);
     await expect.poll(async () => (await table()).means ?? '').toMatch(meaning);
+    expect((await table()).clear, 'the values can still be read').toBe(true);
   }
 });
 
