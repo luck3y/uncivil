@@ -2,7 +2,8 @@ node_modules/
 dist/
 dist-single/
 *.log
-/test-results.xml
+/test-results.json
+/test-times.json
 .DS_Store
 .claude/launch.json
 # Local secrets written by `elevenlabs onboard`
