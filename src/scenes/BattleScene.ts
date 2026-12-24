@@ -99,7 +99,8 @@ import { CRAB_PRINT, PAPERS } from '../scenario/papers';
 import { hasChin, talkingAt } from '../ui/chins';
 import { cutOutMouth } from '../ui/cutoutMouth';
 import { CROP, makeNewspaper, makePortrait } from '../ui/portraits';
-import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
+import { shake } from '../ui/shake';
+import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getTurnSpeed, TURN_SPEEDS, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { commandLine } from '../scenario/command';
 import { bonusFor, BONUS_EFFECT, commanderOf, PROMOTION_BONUS, standsFirm } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag, type CorpsEntry } from '../ui/corps';
@@ -883,10 +884,11 @@ export class BattleScene extends Phaser.Scene {
     const human = this.controllers[this.state.active] === 'human';
     // in a balance test the computer's turns go as fast as they can, without a sound
     this.pace(this.testing && !human);
+    this.hasten(!human);
     // a replay runs through the turns too fast for a drum or a bugle at each
     if (!this.player) sfx.play((s, t) => s.turn(t, human));
     if (isStorm(this.state) && this.state.active === this.state.scenario.firstSide && !this.testing) this.lightning();
-    if (!this.testing || human) await this.banner();
+    if (human || !(this.testing || this.instant())) await this.banner();
     if (arrived.length && !this.player) sfx.play((s, t) => s.reinforcements(t));
     for (const u of arrived) {
       const v = this.views.get(u.id);
@@ -1167,6 +1169,7 @@ export class BattleScene extends Phaser.Scene {
       this.lessonG?.clear();
     }
     await this.runMarches();
+    this.hasten(false);
     if (this.ended()) return;
     if (this.state.result) return this.gameOver();
     if (this.player) this.crabsDismissed = this.player.ahead('d');
@@ -1347,6 +1350,7 @@ export class BattleScene extends Phaser.Scene {
           ? nextHistoricalAction(this.state)
           : nextAIAction(this.state);
       if (!action) break;
+      this.hasten(true); // each time, for a crab came up at the usual speed, and the player may choose another
       await this.playNote(action.unitId);
       await this.execute(action, true);
       if (this.ended()) return;
@@ -1484,7 +1488,7 @@ export class BattleScene extends Phaser.Scene {
   private async showMine(blast: NonNullable<Work['blast']>) {
     const pit = this.state.scenario.mine!.crater;
     sfx.play((s, t) => s.destroyed(t));
-    this.cameras.main.shake(900, 0.012);
+    this.shake(900, 0.012);
     for (let i = 0; i < 4; i++) {
       for (const p of pit) {
         const x = centerX(p.x) + Phaser.Math.Between(-16, 16);
@@ -1546,6 +1550,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.player) return this.replayOver();
     if (this.mode === 'over') return;
     this.mode = 'over';
+    this.hasten(false);
     this.clearSelection();
     this.keepRecord();
     const res = this.state.result!;
@@ -1636,13 +1641,33 @@ export class BattleScene extends Phaser.Scene {
     if (!on) sfx.quiet = false;
   }
 
-  /** Run animations and pauses many times faster, with no sound, or at normal speed. */
+  /** The computer's units are moving and fighting: that goes at the speed the player has chosen. */
+  private brisk = false;
+
+  /** Whether the computer's turn goes by at once. */
+  private instant(): boolean {
+    return this.brisk && getTurnSpeed() === 'instant';
+  }
+
+  /** What the computer does from here on goes at the player's Computer turns speed, or at the usual one again. */
+  private hasten(on: boolean) {
+    this.brisk = on && !this.player && !this.state.scenario.tutorial;
+    if (!this.testing) this.pace(false);
+  }
+
+  /** Run animations and pauses many times faster, with no sound, or at normal speed. What is said is never hurried. */
   private pace(fast: boolean) {
-    const k = fast || (this.film && !this.film.rolling) ? 50 : this.player && this.mode !== 'over' ? this.speed : 1;
+    const turn = this.brisk && !this.dialogResolve ? TURN_SPEEDS[getTurnSpeed()] : 1;
+    const k = fast || (this.film && !this.film.rolling) ? TURN_SPEEDS.instant : this.player && this.mode !== 'over' ? this.speed : turn;
     this.tweens.timeScale = k;
     this.time.timeScale = k;
     this.anims.globalTimeScale = k;
-    sfx.quiet = fast;
+    sfx.quiet = fast || turn === TURN_SPEEDS.instant;
+  }
+
+  /** Shake the screen, unless things go by too fast for it. */
+  private shake(ms: number, amount: number) {
+    if (this.time.timeScale < TURN_SPEEDS.instant) shake(this, ms, amount);
   }
 
   private tallyText: Phaser.GameObjects.Text | null = null;
@@ -2698,7 +2723,7 @@ export class BattleScene extends Phaser.Scene {
       void this.tween({ targets: puff, radius: 26, alpha: 0, duration: 500 }).then(() => puff.destroy());
     }
     this.popText(centerX(to.x), centerY(to.y) - 12, `-${damage}%`, '#ff6b5a');
-    if (!this.testing) this.cameras.main.shake(120, 0.003); // a balance test runs too fast for it
+    this.shake(120, 0.003);
     await this.wait(300);
     if (counter > 0) {
       sfx.play((s, t) => s.strike(t, defender.type, defender.power));
@@ -3721,6 +3746,7 @@ export class BattleScene extends Phaser.Scene {
     this.dialogQueue = [...lines];
     return new Promise((resolve) => {
       this.dialogResolve = resolve;
+      if (this.brisk) this.pace(false);
       this.showNextLine();
     });
   }
@@ -3756,6 +3782,7 @@ export class BattleScene extends Phaser.Scene {
       this.dialogLayer.setVisible(false);
       const r = this.dialogResolve;
       this.dialogResolve = null;
+      if (this.brisk) this.pace(false);
       r?.();
       return;
     }
@@ -4131,6 +4158,7 @@ export class BattleScene extends Phaser.Scene {
       return;
     }
     const was = this.mode;
+    this.hasten(false);
     this.clearSelection();
     this.mode = 'busy';
     this.undoPoint = null;
@@ -4140,7 +4168,7 @@ export class BattleScene extends Phaser.Scene {
       this.crabsCalled--;
       // first the ground rumbles for a while, then it bursts
       sfx.play((so, t) => so.explosion(t));
-      this.cameras.main.shake(1500, 0.01);
+      this.shake(1500, 0.01);
       await this.wait(1500);
       const crab = this.doStep('c', () => spawnCrab(this.state));
       if (!crab) {
@@ -4155,7 +4183,7 @@ export class BattleScene extends Phaser.Scene {
       const y = v.y;
       v.setY(y + 70).setAlpha(0);
       sfx.play((so, t) => so.explosion(t));
-      this.cameras.main.shake(700, 0.02);
+      this.shake(700, 0.02);
       for (const t of crabTiles(crab)) playEffect(this, 'dirt', centerX(t.x), centerY(t.y));
       await this.tween({ targets: v, y, alpha: 1, duration: 1000, ease: 'Back.Out' });
       sfx.play((so, t) => so.explosion(t));
@@ -4195,7 +4223,7 @@ export class BattleScene extends Phaser.Scene {
     await this.wait(150);
     this.crabPose(c, CRAB_POSE.hurt, 350);
     this.popText(centerX(spot.x), centerY(spot.y) - 12, `-${hit.damage}`, '#ff6b5a');
-    this.cameras.main.shake(120, 0.004);
+    this.shake(120, 0.004);
     await this.wait(300);
     if (hit.counter) {
       this.crabPose(c, CRAB_POSE.strike, 400);
@@ -4241,14 +4269,14 @@ export class BattleScene extends Phaser.Scene {
       this.popText(centerX(mid.x) - 130, centerY(mid.y) - 100, 'The crab is going home!', '#ffd84a');
       await this.wait(700);
       sfx.play((so, t) => so.explosion(t));
-      this.cameras.main.shake(2200, 0.006);
+      this.shake(2200, 0.006);
       const dirt = this.time.addEvent({ delay: 350, repeat: 5, callback: () => { for (const t of crabTiles(c)) playEffect(this, 'dirt', centerX(t.x), centerY(t.y)); } });
       if (v) await this.tween({ targets: v.view, alpha: 0, y: v.view.y + 70, duration: 2200, ease: 'Quad.easeIn' });
       dirt.remove();
     } else {
       sfx.play((so, t) => so.explosion(t));
       sfx.play((so, t) => so.destroyed(t));
-      this.cameras.main.shake(900, 0.015);
+      this.shake(900, 0.015);
       for (const t of crabTiles(c)) playEffect(this, 'explosion', centerX(t.x), centerY(t.y));
       if (v) {
         v.image.setFrame(CRAB_POSE.hurt);
@@ -4304,13 +4332,14 @@ export class BattleScene extends Phaser.Scene {
     if (this.mode === 'over') return;
     if (this.player) return this.replayOver();
     this.mode = 'over';
+    this.hasten(false);
     this.clearSelection();
     this.keepRecord();
     if (!this.testing) putBattleAside(null);
     this.state.log.push('The giant crab is victorious. Nobody is left to stop it.');
     this.refreshPanel();
     sfx.play((s, t) => s.defeat(t));
-    if (!this.testing) this.cameras.main.shake(900, 0.012);
+    this.shake(900, 0.012);
     await this.wait(600);
     // every crab left on the field has its say, none the same
     const said = new Set<string>();
@@ -4435,7 +4464,7 @@ export class BattleScene extends Phaser.Scene {
         const at = was.get(st.unitId)!;
         this.crabPose(c, CRAB_POSE.strike, 450);
         sfx.play((so, t) => so.strike(t, 'cavalry', 1));
-        this.cameras.main.shake(200, 0.008);
+        this.shake(200, 0.008);
         this.popText(centerX(at.x), centerY(at.y) - 12, `-${st.damage}%`, '#ff6b5a');
         if (st.destroyed) playEffect(this, 'wreck', centerX(at.x), centerY(at.y));
         await this.wait(450);
@@ -4466,7 +4495,7 @@ export class BattleScene extends Phaser.Scene {
     }
     sfx.play((so, t) => so.explosion(t));
     sfx.play((so, t) => so.cannon(t, 0.1));
-    this.cameras.main.shake(600, 0.018);
+    this.shake(600, 0.018);
     // a ring of dirt thrown up all around it
     for (let x = c.x - 1; x <= c.x + CRAB_SIZE; x++) {
       for (let y = c.y - 1; y <= c.y + CRAB_SIZE; y++) {
@@ -4530,7 +4559,7 @@ export class BattleScene extends Phaser.Scene {
     // the blast: all nine tiles
     sfx.play((so, t) => so.explosion(t));
     sfx.play((so, t) => so.explosion(t + 0.08));
-    this.cameras.main.shake(500, 0.014);
+    this.shake(500, 0.014);
     const flash = this.add.rectangle(ex, ey, TILE * 3, TILE * 3, 0xffe9a0, 0.7).setDepth(58);
     void this.tween({ targets: flash, alpha: 0, duration: 450 }).then(() => flash.destroy());
     for (let dy = -1; dy <= 1; dy++) {
@@ -4662,7 +4691,7 @@ export class BattleScene extends Phaser.Scene {
     const charging = pick(CRAB_CHARGING);
     this.popText(ex, tileY(c.y) - 26, charging, '#7fd8ff');
     sfx.speak(charging, CRAB_VOICE);
-    this.cameras.main.shake(800, 0.004);
+    this.shake(800, 0.004);
     let glow: Phaser.GameObjects.GameObject[];
     if (zap) {
       // bolts flicker over its shell, and its eyes swell with light

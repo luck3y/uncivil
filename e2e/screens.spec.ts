@@ -25,29 +25,45 @@ test('every screen opens and goes back to the menu', { tag: '@smoke' }, async ({
 test('the options, the profiles, the changes and the bug report open and close', async ({ game }) => {
   await game.press('Options');
   // each group has a submenu, open one at a time
-  await game.press('Dialog options');
+  await game.press('Dialog');
   await game.sees('Skip dialog');
   const typed = () => game.page.evaluate(() => {
     const all = (o: Phaser.GameObjects.GameObject): Phaser.GameObjects.GameObject[] => [o, ...((o as Phaser.GameObjects.Container).list ?? []).flatMap(all)];
     const texts = window.__game!.scene.getScene('title').children.list.flatMap(all) as Phaser.GameObjects.Text[];
-    return ['Typewriter', 'Instant'].filter((t) => texts.find((o) => o.text === t)?.style.color === '#fff8e0'); // the one picked
+    return ['Typewriter', 'Instant'].filter((t) => texts.some((o) => o.text === t && o.style.color === '#fff8e0')); // the one picked
   });
   expect(await typed()).toEqual(['Typewriter']);
   await game.press('Instant');
   await expect.poll(typed).toEqual(['Instant']);
-  await game.press('Historical options');
+  await game.press('Historical');
   await game.sees('Skip historical notes');
   expect(await game.shows('Skip dialog')).toBe(false);
-  await game.press('Color options');
+  await game.press('Colors');
   await game.sees('Label colors');
   expect(await game.shows('Skip historical notes')).toBe(false);
   expect(await game.shows('Balance test')).toBe(false);
   await game.clickAt(20, 700); // beside it
-  await expect.poll(() => game.shows('Color options')).toBe(false);
+  await expect.poll(() => game.shows('Colors')).toBe(false);
   await game.press('Profile: Tester');
   await game.press('Close');
   await game.press('Changes');
   await expect(game.page.getByText('December 23, 2026').first()).toBeVisible();
+});
+
+test('the options are still as the player left them after the page is loaded again, and the screen does not shake', async ({ game }) => {
+  await game.option('Screen shake');
+  await game.option('Hard');
+  await game.open();
+  await game.press('Options');
+  await game.press('Get crabby');
+  const cameo = () => game.page.evaluate(() => {
+    const s = window.__game!.scene.getScene('title');
+    return { up: s.children.list.some((o) => (o as Phaser.GameObjects.Container).depth === 300), shakes: s.cameras.main.shakeEffect.isRunning };
+  });
+  await expect.poll(async () => (await cameo()).up, { message: 'the crab is there' }).toBe(true);
+  expect((await cameo()).shakes).toBe(false);
+  const kept = await game.page.evaluate(() => JSON.parse(localStorage.getItem('uncivil.options@t')!) as unknown);
+  expect(kept).toEqual({ screenShake: false, difficulty: 'hard' });
 });
 
 test.describe('the first time', () => {
@@ -76,7 +92,7 @@ const colorFilter = async (game: Game, phone: boolean) => {
   const matrix = () => game.page.evaluate(() => window.__game!.scene.getScenes(true)[0].cameras.main.filters.external.list.map((f) => [...(f as Phaser.Filters.ColorMatrix).colorMatrix.getData()].slice(0, 3)));
   expect(await matrix()).toEqual([]);
   await game.press('Options');
-  await game.press(phone ? 'Game' : 'Color options');
+  await game.press(phone ? 'Game' : 'Colors');
   await game.press(/^Off ▾$/);
   await game.press('Red-weak');
   await game.sees(/^Red-weak ▾$/);

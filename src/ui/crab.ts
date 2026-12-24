@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx, type Voice } from '../audio/sfx';
 import { GAME_H, GAME_W, INK, lettering } from './theme';
+import { shake } from './shake';
 import { touching } from './touch';
 import { dialogPanel, plaque } from './widgets';
 
@@ -585,7 +586,7 @@ export function crabCameo(scene: Phaser.Scene, picture?: { left: number; top: nu
   const far = !ballad && picture && scene.textures.exists(CRAB_KEY) && Math.random() < 0.5 ? farOff() : null;
   const pages = ballad ? CRAB_BALLAD : [far && (!toldThem || Math.random() < 0.35) ? FAR_AWAY : nextCameoLine()];
   if (far) toldThem = true;
-  scene.cameras.main.shake(1200, far ? 0.006 : 0.012);
+  shake(scene, 1200, far ? 0.006 : 0.012);
   music.unlock();
   music.play('crab'); // its boss music while it is up
   const layer = scene.add.container(0, 0).setDepth(300);

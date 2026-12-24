@@ -15,6 +15,11 @@ import {
   getSkipDialog,
   getSkipNotes,
   getBalanceTest,
+  getScreenShake,
+  getTurnSpeed,
+  setScreenShake,
+  setTurnSpeed,
+  type TurnSpeed,
   setBalanceTest,
   getCrabby,
   canDespawn,
@@ -165,6 +170,8 @@ export function addAudioControls(
 
 const REPO_URL = 'https://github.com/luck3y/uncivil';
 
+const TURN_CHOICES: [TurnSpeed, string][] = [['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']];
+
 /** Whether dialog is typed out, and what that is called. */
 const DIALOG_STYLES: [boolean, string][] = [[true, 'Typewriter'], [false, 'Instant']];
 
@@ -185,6 +192,8 @@ const HELP: Record<string, string> = {
   'Color filter': 'For colorblind players: changes the colors of the whole game so that they are easier to tell apart, the two sides above all. Try them out with the list open. If a filter is too much, lower its strength. Videos of replays are made without it.',
   Controls: 'Your own keys for everything that has one.',
   'Label colors': 'Your own colors for the labels that tell units apart: the letter of the side, and the flags of the corps, for your units and for the enemy.',
+  'Computer turns': 'How fast the computer\'s units move and fight. Fast: three times as fast. Instant: at once and without a sound; the battle log tells what they did. What is said still waits for you, and the tutorial and replays are not changed.',
+  'Screen shake': 'Cannon fire, explosions and giant crabs shake the screen. Turn it off if that bothers you.',
   Computer: 'How well the computer plays against you.',
   'Despawn crab': 'Sends one giant crab back into the ground each time it is pressed, the newest first, or calls off one that is on its way. A crab on the field goes on the crabs\' own turn, at the end of the side\'s turn, instead of acting. Once the last is gone the battle goes on where it stopped, though it still does not count.',
   'End battle': 'Gives this battle up, without a result, and goes back to where you chose it: the campaign, or the list of battles.',
@@ -481,7 +490,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   const voices = canSpeak(); // without text-to-speech everyone mumbles, so there is nothing to choose
   const crabs = canDespawn(); // Despawn crab shows only while there is one
   const phone = hasTouch || phoneLayout(); // no use to a computer with a mouse
-  const order = ['music', 'sounds', 'speech', '-', 'dialog', 'history', 'colors', '-', 'style', 'controls', ...(phone ? ['phone'] : []), 'computer', 'rules', '-', 'crabby', ...(crabs ? ['despawn'] : [])];
+  const order = ['music', 'sounds', 'speech', '-', 'dialog', 'history', 'colors', '-', 'style', 'shake', 'controls', ...(phone ? ['phone'] : []), 'computer', 'turns', 'rules', '-', 'crabby', ...(crabs ? ['despawn'] : [])];
   const at: Record<string, number> = {};
   const lines: number[] = [];
   // rows close enough together that the whole panel, link and all, fits on the screen
@@ -565,6 +574,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   });
   const refresh = () => redraws.forEach((r) => r());
 
+  addSwitch(at.shake, 'Screen shake', getScreenShake, setScreenShake);
   if (phone) addSwitch(at.phone, 'Phone layout', phoneLayout, setPhoneLayout);
   // buttons, not switches: they call a crab, or send one away, each time. The panel gets out of the way, so it can be seen
   buttonRow(at.crabby, 'Giant enemy crab', 'Get crabby', () => {
@@ -601,7 +611,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
         }), { fontSize: 14 }),
     );
 
-  submenu(at.dialog, 'Dialog options', voices ? 5 : 4, (rows, row, sub, subX) => {
+  submenu(at.dialog, 'Dialog', voices ? 5 : 4, (rows, row, sub, subX) => {
     const seconds = rows.valueText(row(1));
     const writeSeconds = () => seconds.setText(`${getDialogSeconds()}s`);
     const range = DIALOG_SECONDS.max - DIALOG_SECONDS.min;
@@ -628,11 +638,11 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
         battle?.refresh();
       });
   });
-  submenu(at.history, 'Historical options', 2, (rows, row) => {
+  submenu(at.history, 'Historical', 2, (rows, row) => {
     rows.addSwitch(row(0), 'Historical mode', getHistorical, setHistorical);
     rows.addSwitch(row(1), 'Skip historical notes', getSkipNotes, setSkipNotes);
   });
-  submenu(at.colors, 'Color options', 2, (rows, row, sub, subX) => {
+  submenu(at.colors, 'Colors', 2, (rows, row, sub, subX) => {
     rows.buttonRow(row(1), 'Label colors', 'Choose colors', () => openLabelBox(battle?.labels() ?? labelKinds(), () => battle?.refresh()));
     sub.add(rows.label(row(0), 'Color filter'));
     addColorChoice(scene, sub, subX + sliderX, row(0) - 13, w - sliderX - 28, 26); // its list lies over the rest
@@ -660,6 +670,8 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   buttonRow(at.controls, 'Controls', 'Choose keys', () => openControlsBox(ACTIONS, () => battle?.refresh()));
 
   pickRow(at.computer, 'Difficulty', DIFFICULTIES.map((d) => [d, difficultyName(d)] as [Difficulty, string]), getDifficulty, setDifficulty);
+
+  pickRow(at.turns, 'Computer turns', TURN_CHOICES, getTurnSpeed, setTurnSpeed);
 
   // the advanced rules: a list of them beside the panel, each with its own tick box
   const rulesValue = valueText(at.rules);
@@ -856,21 +868,23 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
     },
     Game: () => {
       words(row(0), 'Difficulty', DIFFICULTIES.map((d) => [d, difficultyName(d)] as [Difficulty, string]), getDifficulty, setDifficulty);
-      words<UnitStyle>(row(1), 'Unit style', [['modern', 'Modern'], ['traditional', 'Traditional']], getUnitStyle, (s) => {
+      words(row(1), 'Computer turns', TURN_CHOICES, getTurnSpeed, setTurnSpeed);
+      words<UnitStyle>(row(2), 'Unit style', [['modern', 'Modern'], ['traditional', 'Traditional']], getUnitStyle, (s) => {
         setUnitStyle(s);
         battle?.refresh();
       });
-      label(row(2), 'Color filter');
-      label(row(3), 'Label colors');
-      page.add(makeButton(scene, control, row(3) - 28, right - control, 56, 'Choose', () => openLabelBox(battle?.labels() ?? labelKinds(), () => battle?.refresh()), { fontSize: 19 }));
-      flip(row(4), 'Phone layout', phoneLayout, (on) => {
+      flip(row(3), 'Screen shake', getScreenShake, setScreenShake);
+      label(row(4), 'Color filter');
+      label(row(5), 'Label colors');
+      page.add(makeButton(scene, control, row(5) - 28, right - control, 56, 'Choose', () => openLabelBox(battle?.labels() ?? labelKinds(), () => battle?.refresh()), { fontSize: 19 }));
+      flip(row(6), 'Phone layout', phoneLayout, (on) => {
         // these options go with the layout they are made for, once this tap is done with them
         window.setTimeout(() => {
           close();
           setPhoneLayout(on);
         });
       });
-      addColorChoice(scene, page, control, row(2) - 28, right - control, 56, 1.45); // last, for its list lies over the rest
+      addColorChoice(scene, page, control, row(4) - 28, right - control, 56, 1.45); // last, for its list lies over the rest
     },
     Rules: () => {
       const { rows, campaign } = ruleSections(fixed);
@@ -916,7 +930,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
   const rowsOn: Record<PhonePage, () => number> = {
     Sound: () => (canSpeak() ? 4 : 3),
     Dialog: () => 6,
-    Game: () => 5,
+    Game: () => 7,
     Rules: () => (ruleCount() * ruleStep()) / ROW + (fixed ? 0.9 : 0.4),
     Extras: () => (battle ? 4 : 3),
   };

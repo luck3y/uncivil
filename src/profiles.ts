@@ -1,4 +1,5 @@
-// Who is playing. Each profile keeps its own campaign, medals and waiting battle in the browser; the options are everybody's.
+// Who is playing. Each profile keeps its own campaign, medals, waiting battle and options in the browser;
+// sound, colors and keys are everybody's.
 // Everybody has one: the main menu asks for a name the first time. What was done before there were profiles goes to the
 // first that is made.
 
@@ -77,24 +78,29 @@ export function wipe(id: string | null) {
   }
 }
 
+/** What else is a player's own: what they have been told already, and their options. */
+const PERSONAL = ['uncivil.told', 'uncivil.options'];
+
 /** Take a profile off the list, with everything it had done. */
 export function removeProfile(id: string) {
   if (current === id) current = null;
   write(profiles().filter((p) => p.id !== id));
   wipe(id);
   try {
-    localStorage.removeItem(own('uncivil.told', id));
+    for (const key of PERSONAL) localStorage.removeItem(own(key, id));
   } catch {
     /* ignore */
   }
 }
 
-/** Give the first profile what was kept without one, apart from the progress: what that player has been told already. */
+/** Give the first profile what was kept without one, apart from the progress. */
 export function passOn(id: string) {
   try {
-    const told = localStorage.getItem('uncivil.told');
-    if (told) localStorage.setItem(own('uncivil.told', id), told);
-    localStorage.removeItem('uncivil.told');
+    for (const key of PERSONAL) {
+      const v = localStorage.getItem(key);
+      if (v) localStorage.setItem(own(key, id), v);
+      localStorage.removeItem(key);
+    }
   } catch {
     /* ignore */
   }

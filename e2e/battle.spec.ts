@@ -154,7 +154,7 @@ test('the labels on units take the colors that the player gives them, in the mid
   await game.press('To battle');
   await game.ready();
   await game.press('Options');
-  await game.press('Color options');
+  await game.press('Colors');
   await game.press('Choose colors');
   const box = game.page.getByRole('dialog', { name: 'Unit label colors' });
   await box.getByLabel('Your units: Confederate: Scurry', { exact: true }).fill('#12ab34');
@@ -174,7 +174,7 @@ test('the labels on units take the colors that the player gives them, in the mid
 
 test('a click on a window over the game does nothing in the game behind it', async ({ game }) => {
   await game.press('Options');
-  await game.press('Color options');
+  await game.press('Colors');
   for (const [button, name] of [['Choose colors', 'Unit label colors'], ['Choose keys', 'Controls']]) {
     const spot = await game.press(button);
     const box = game.page.getByRole('dialog', { name });
@@ -221,4 +221,32 @@ test('Space goes on with the dialog, and leaves the page where it is', async ({ 
     })
     .not.toBe(first);
   expect(await game.page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test('the computer takes its turn at the speed the player chose, and only the computer', async ({ game }) => {
+  await game.option('Skip dialog');
+  await game.option('Instant');
+  await game.start(BATTLE, 'Command the Union');
+  await game.press('To battle');
+  await game.ready();
+  // the speed at the start of each move, as the game sets it: not that of a test in a hurry
+  await game.battle((b) => {
+    delete (b as { pace?: unknown }).pace;
+    b.pace(false);
+    const seen: [string, number][] = ((window as unknown as { __speeds: [string, number][] }).__speeds = []);
+    const it = b as unknown as { execute: (...a: unknown[]) => Promise<void> };
+    const real = it.execute.bind(b);
+    it.execute = (...a) => {
+      seen.push([b.state.active, b.time.timeScale]);
+      return real(...a);
+    };
+  });
+  await game.press('End Turn');
+  await game.press(/^End turn anyway/);
+  await expect.poll(() => game.battle((b) => b.state.turn), { timeout: 60_000 }).toBe(2);
+  await expect.poll(() => game.battle((b) => b.mode), { timeout: 30_000 }).toBe('idle');
+  const speeds = await game.page.evaluate(() => (window as unknown as { __speeds: [string, number][] }).__speeds);
+  expect(speeds.length).toBeGreaterThan(0);
+  expect([...new Set(speeds.map(([side, speed]) => `${side} ${speed}`))]).toEqual(['confederate 50']);
+  expect(await game.battle((b) => b.time.timeScale)).toBe(1);
 });

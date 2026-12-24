@@ -1,10 +1,42 @@
-// Player preferences. Sound settings, and rules that only change what a map shows, are remembered in the
-// browser when storage is available. Everything else goes back to its default each time the game loads.
+// Player preferences, remembered in the browser when storage is available. Sound, the phone layout, and rules that only
+// change what a map shows are everybody's; the others belong to whoever is playing. The balance test is never remembered.
 
 import { canSpeak } from '../audio/speech';
-import { LOOSE_RULES, ruleList, STANDARD_RULES, type AdvancedRule } from '../engine/rules';
+import { DIFFICULTIES, USUAL_DIFFICULTY, setDifficulty as playAt, type Difficulty } from '../engine/difficulty';
+import { ADVANCED_RULES, LOOSE_RULES, ruleList, STANDARD_RULES, type AdvancedRule } from '../engine/rules';
 
-export { DIFFICULTIES, difficultyName, getDifficulty, setDifficulty, type Difficulty } from '../engine/difficulty';
+import { own } from '../profiles';
+
+export { DIFFICULTIES, difficultyName, getDifficulty, type Difficulty } from '../engine/difficulty';
+
+/**
+ * What whoever is playing has chosen. Only what they set themselves is in it, so that everybody else gets a new default
+ * when there is one. The rules are kept one by one for the same reason.
+ */
+const OPTIONS_KEY = 'uncivil.options';
+type Kept = Record<string, unknown>;
+
+function readKept(): Kept {
+  try {
+    const v = JSON.parse(localStorage.getItem(own(OPTIONS_KEY)) ?? 'null') as unknown;
+    return v && typeof v === 'object' && !Array.isArray(v) ? (v as Kept) : {};
+  } catch {
+    return {};
+  }
+}
+
+function keep(name: string, value: unknown) {
+  try {
+    localStorage.setItem(own(OPTIONS_KEY), JSON.stringify({ ...readKept(), [name]: value }));
+  } catch {
+    // not remembered, but it still works until the game is closed
+  }
+}
+
+export function setDifficulty(d: Difficulty) {
+  playAt(d);
+  keep('difficulty', d);
+}
 
 export type UnitStyle = 'modern' | 'traditional';
 
@@ -14,6 +46,7 @@ export const getUnitStyle = (): UnitStyle => unitStyle;
 
 export function setUnitStyle(s: UnitStyle) {
   unitStyle = s;
+  keep('unitStyle', s);
 }
 
 /** Historical mode: clicking a unit shows what it really did next. */
@@ -23,6 +56,7 @@ export const getHistorical = (): boolean => historical;
 
 export function setHistorical(on: boolean) {
   historical = on;
+  keep('historical', on);
 }
 
 /** Annihilation, for single battles: win only by destroying every enemy unit. Campaigns save their own choice. */
@@ -32,20 +66,27 @@ export const getAnnihilation = (): boolean => annihilation;
 
 export function setAnnihilation(on: boolean) {
   annihilation = on;
+  keep('annihilation', on);
 }
 
 /** The advanced rules a new battle or campaign starts with. Campaigns save their own choice. */
-let advanced: AdvancedRule[] = [...STANDARD_RULES, 'evalbar', 'veterans'];
+const ON_AT_FIRST: readonly AdvancedRule[] = [...STANDARD_RULES, 'evalbar', 'veterans'];
+let advanced: AdvancedRule[] = [];
 
 // the loose ones, such as Show all campaign battles, stay as the player left them
 const LOOSE_KEY = 'uncivil.rule.';
-try {
-  advanced = ruleList([...advanced, ...LOOSE_RULES.filter((r) => localStorage.getItem(LOOSE_KEY + r) === 'on')]);
-} catch {
-  // no storage: off
+function looseRules(): AdvancedRule[] {
+  try {
+    return LOOSE_RULES.filter((r) => localStorage.getItem(LOOSE_KEY + r) === 'on');
+  } catch {
+    return []; // no storage: off
+  }
 }
 
 export const getAdvanced = (): AdvancedRule[] => [...advanced];
+
+/** What comes before a rule's name among what is kept. */
+const RULE = 'rule.';
 
 /** Called after any rule is turned on or off, for screens that show something by one. */
 const ruleWatchers = new Set<() => void>();
@@ -58,7 +99,7 @@ export function setRule(rule: AdvancedRule, on: boolean) {
     } catch {
       // not remembered, but it still works until the game is closed
     }
-  }
+  } else keep(RULE + rule, on);
   for (const w of ruleWatchers) w();
 }
 
@@ -130,11 +171,15 @@ export const getDialogSeconds = (): number => dialogSeconds;
 
 export function setAutoDialog(on: boolean) {
   autoDialog = on;
+  keep('autoDialog', on);
 }
+
+const halfSeconds = (v: number) => Math.min(DIALOG_SECONDS.max, Math.max(DIALOG_SECONDS.min, Math.round(v * 2) / 2));
 
 /** Kept to half seconds between 3 and 7. */
 export function setDialogSeconds(v: number) {
-  dialogSeconds = Math.min(DIALOG_SECONDS.max, Math.max(DIALOG_SECONDS.min, Math.round(v * 2) / 2));
+  dialogSeconds = halfSeconds(v);
+  keep('dialogSeconds', dialogSeconds);
 }
 
 /** Dialog style, Typewriter: the words of a speech appear one letter at a time. */
@@ -144,6 +189,7 @@ export const getTypeDialog = (): boolean => typeDialog;
 
 export function setTypeDialog(on: boolean) {
   typeDialog = on;
+  keep('typeDialog', on);
 }
 
 /** Skip dialog: leave out the story conversations. Orders, results, lessons and historical notes stay. */
@@ -153,6 +199,29 @@ export const getSkipDialog = (): boolean => skipDialog;
 
 export function setSkipDialog(on: boolean) {
   skipDialog = on;
+  keep('skipDialog', on);
+}
+
+/** How fast the computer's units move and fight in a battle, in times the usual speed. Dialog is not hurried. */
+export type TurnSpeed = 'normal' | 'fast' | 'instant';
+export const TURN_SPEEDS: Record<TurnSpeed, number> = { normal: 1, fast: 3, instant: 50 };
+let turnSpeed: TurnSpeed = 'normal';
+
+export const getTurnSpeed = (): TurnSpeed => turnSpeed;
+
+export function setTurnSpeed(s: TurnSpeed) {
+  turnSpeed = s;
+  keep('turnSpeed', s);
+}
+
+/** Whether cannon fire, explosions and crabs shake the screen (shake.ts). */
+let screenShake = true;
+
+export const getScreenShake = (): boolean => screenShake;
+
+export function setScreenShake(on: boolean) {
+  screenShake = on;
+  keep('screenShake', on);
 }
 
 /** Skip historical notes: historical mode still shows where units really went, without the explanations. */
@@ -162,6 +231,7 @@ export const getSkipNotes = (): boolean => skipNotes;
 
 export function setSkipNotes(on: boolean) {
   skipNotes = on;
+  keep('skipNotes', on);
 }
 
 /** The battle screen made for phones: on by itself on one, unless the player has chosen. Remembered in the browser. */
@@ -247,3 +317,25 @@ export function setDialogVoice(v: DialogVoice) {
     /* ignore */
   }
 }
+
+/** Take up the options of whoever is playing: what they chose, and the defaults for the rest. */
+export function reloadOptions() {
+  const kept = readKept();
+  const flag = (name: string, usual: boolean) => (typeof kept[name] === 'boolean' ? kept[name] : usual);
+  playAt(DIFFICULTIES.find((d) => d === kept.difficulty) ?? USUAL_DIFFICULTY);
+  unitStyle = kept.unitStyle === 'traditional' ? 'traditional' : 'modern';
+  historical = flag('historical', false);
+  annihilation = flag('annihilation', false);
+  autoDialog = flag('autoDialog', false);
+  typeDialog = flag('typeDialog', true);
+  skipDialog = flag('skipDialog', false);
+  skipNotes = flag('skipNotes', false);
+  screenShake = flag('screenShake', true);
+  dialogSeconds = typeof kept.dialogSeconds === 'number' ? halfSeconds(kept.dialogSeconds) : 4;
+  turnSpeed = kept.turnSpeed === 'fast' || kept.turnSpeed === 'instant' ? kept.turnSpeed : 'normal';
+  const rules = ADVANCED_RULES.map((r) => r.id).filter((r) => !LOOSE_RULES.includes(r) && flag(RULE + r, ON_AT_FIRST.includes(r)));
+  advanced = ruleList([...rules, ...looseRules()]);
+  for (const w of ruleWatchers) w();
+}
+
+reloadOptions();

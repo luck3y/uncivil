@@ -139,7 +139,7 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
     ];
     does.forEach(([label, go, look], i) => body.add(makeButton(scene, x + w - 32 - 320, top + i * row, 320, 40, label, go, { look, fontSize: 18 })));
 
-    body.add(text(y + h - 102, status || 'Volumes, music and the other options are the same for everybody.', 14, status ? INK : FAINT, status ? 'bold' : ''));
+    body.add(text(y + h - 102, status || 'Options are kept for each player; sound, colors and keys are shared.', 14, status ? INK : FAINT, status ? 'bold' : ''));
     body.add(makeButton(scene, GAME_W / 2 - 70, y + h - 78, 140, 42, 'Close', close));
   };
 

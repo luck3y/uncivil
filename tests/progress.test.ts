@@ -10,6 +10,8 @@ import { reloadMedals } from '../src/medals';
 import { battlesIn, PLANS, plansFor, WAR, WAR_ORDER, whenFought } from '../src/scenario/campaigns';
 import { HANDOVERS, OPENINGS } from '../src/scenario/openings';
 import { BATTLES } from '../src/scenario/index';
+import { ADVANCED_RULES } from '../src/engine/rules';
+import * as options from '../src/ui/settings';
 import { asideBattle, deleteProfile, newProfile, playAs, readSave } from '../src/saves';
 
 const won = (winner: Side, left = 0.99): BattleRecord => ({ winner, turn: 5, left: { union: left, confederate: left }, reason: 'rout', detail: '' });
@@ -304,6 +306,53 @@ describe('profiles', () => {
     expect([medalCount(), finishedAs('potomac-1', 'union'), asideBattle()]).toEqual([7, true, b]);
     expect(localStorage.getItem(`uncivil.told@${ann.id}`)).toBe('["x"]');
     expect([...Array(localStorage.length)].map((_, i) => localStorage.key(i)).filter((k) => !k!.includes('@'))).toEqual(['uncivil.profiles']);
+  });
+
+  it('keep their own options, and only those they chose themselves', () => {
+    const all = () => [options.getDifficulty(), options.getUnitStyle(), options.getHistorical(), options.getSkipNotes(), options.getAnnihilation(), options.getAutoDialog(), options.getDialogSeconds(), options.getTypeDialog(), options.getSkipDialog(), options.getTurnSpeed(), options.getScreenShake(), options.getAdvanced()];
+    options.reloadOptions();
+    const usual = all();
+    newProfile(menu, 'Ann');
+    const ann = currentProfile()!.id;
+    options.setDifficulty('hard');
+    options.setUnitStyle('traditional');
+    options.setHistorical(true);
+    options.setSkipNotes(true);
+    options.setAnnihilation(true);
+    options.setAutoDialog(true);
+    options.setDialogSeconds(6.6);
+    options.setTypeDialog(false);
+    options.setSkipDialog(true);
+    options.setTurnSpeed('instant');
+    options.setScreenShake(false);
+    options.setRule('zoc', true);
+    options.setRule('contested', false);
+    const hers = all();
+    expect(hers.slice(0, -1)).toEqual(['hard', 'traditional', true, true, true, true, 6.5, false, true, 'instant', false]);
+    expect(options.getAdvanced()).toContain('zoc');
+    expect(options.getAdvanced()).not.toContain('contested');
+    // the rules she never touched are not written down, so that she gets new defaults for them
+    const kept = JSON.parse(localStorage.getItem(`uncivil.options@${ann}`)!) as Record<string, unknown>;
+    expect(ADVANCED_RULES.map((r) => r.id).filter((r) => `rule.${r}` in kept).sort()).toEqual(['contested', 'zoc']);
+
+    newProfile(menu, 'Bob');
+    expect(all()).toEqual(usual);
+    playAs(menu, ann);
+    expect(all()).toEqual(hers);
+    deleteProfile(menu);
+    expect(all()).toEqual(usual);
+    expect(localStorage.getItem(`uncivil.options@${ann}`)).toBeNull();
+  });
+
+  it('get the usual options when what was kept makes no sense', () => {
+    newProfile(menu, 'Ann');
+    options.reloadOptions();
+    const usual = [options.getDifficulty(), options.getDialogSeconds(), options.getTurnSpeed(), options.getAdvanced()];
+    for (const junk of ['no', '[1]', '{"difficulty":"mad","dialogSeconds":"9","turnSpeed":7,"rule.zoc":"on"}']) {
+      localStorage.setItem(`uncivil.options@${currentProfile()!.id}`, junk);
+      options.reloadOptions();
+      expect([options.getDifficulty(), options.getDialogSeconds(), options.getTurnSpeed(), options.getAdvanced()]).toEqual(usual);
+    }
   });
 
   it('keep their own battle in progress, and somebody is always playing while there is anybody', () => {

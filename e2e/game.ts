@@ -128,9 +128,10 @@ export class Game {
   /** Turn a switch in the options on, and close them again. */
   async option(name: string) {
     await this.press('Options');
-    if (name === 'Skip dialog') await this.press('Dialog options');
+    if (name === 'Skip dialog') await this.press('Dialog');
     await this.press(name);
-    await this.press('Options');
+    await this.clickAt(20, 700); // beside them: the title of the open window says Options too
+    await expect.poll(() => this.shows(name), { message: 'the options are closed' }).toBe(false);
   }
 
   async start(battle: RegExp, how: string) {

@@ -13,6 +13,7 @@ import { moveReplays, wipeReplays } from './replays';
 import { findBattle } from './scenario/index';
 import type { BattleScene, SavedBattle } from './scenes/BattleScene';
 import { dropBattle, resumeBattle, startBattle, waitingBattle } from './scenes/resume';
+import { reloadOptions } from './ui/settings';
 
 const GAME = 'most-uncivil';
 const VERSION = 2; // 2: several campaigns
@@ -174,6 +175,7 @@ export function playAs(scene: Phaser.Scene, id: string | null) {
   setProfile(id);
   reloadCampaign();
   reloadMedals();
+  reloadOptions();
 }
 
 /** Make a profile and play as it. The first progress of all, made without a profile, goes with it; otherwise it starts afresh. */
@@ -202,6 +204,7 @@ export function deleteProfile(scene: Phaser.Scene) {
   setProfile(profiles()[0]?.id ?? null);
   reloadCampaign();
   reloadMedals();
+  reloadOptions();
 }
 
 /** Forget the campaign, medals, campaign honors and any waiting battle of whoever is playing. */
