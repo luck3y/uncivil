@@ -1,7 +1,7 @@
 Portraits 16: the Battle of the Crater
 ======================================
 
-Made with PixelLab by Ken. The prompts are in portraits-16-prompts.md. The looks were not checked against photographs.
+Made with PixelLab by luck3y. The prompts are in portraits-16-prompts.md. The looks were not checked against photographs.
 Column,row, counted from 1 at the top left. 256x256 pixels, transparent background. Each portrait is 64 wide and about 77
 tall: the rows end at y 85, 171 and 256.
 

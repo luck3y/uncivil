@@ -1,7 +1,7 @@
 Portraits 19: Corinth, and Old Abe
 ==================================
 
-Made with PixelLab by Ken. The prompts are in portraits-19-prompts.md. The looks were not checked against photographs.
+Made with PixelLab by luck3y. The prompts are in portraits-19-prompts.md. The looks were not checked against photographs.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background.
 
   1,1  Old Abe, the eagle of the 8th Wisconsin (id: oldabe)

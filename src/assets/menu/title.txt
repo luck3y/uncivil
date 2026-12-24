@@ -1,7 +1,7 @@
 Title: MOST UNCIVIL
 ===================
 
-The wooden sign from art/pixellab/title-sign-2.jpg, which Ken made, lettering and all, cut out of its dark background
+The wooden sign from art/pixellab/title-sign-2.jpg, which luck3y made, lettering and all, cut out of its dark background
 by art/pixellab/build_title2.py. Shown at its own size, 496 pixels wide, on the main menu.
 
 The sign before it, with the name branded into the boards, was made by art/pixellab/build_title.py from title-sign.png.

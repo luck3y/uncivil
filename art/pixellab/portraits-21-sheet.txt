@@ -1,7 +1,7 @@
 Portraits 21: Iuka, Olustee and Chantilly
 =========================================
 
-Made with PixelLab by Ken. The prompts are in portraits-21-prompts.md. The looks were not checked against photographs.
+Made with PixelLab by luck3y. The prompts are in portraits-21-prompts.md. The looks were not checked against photographs.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background.
 
   1,1  John B. Sanborn (id: sanborn)

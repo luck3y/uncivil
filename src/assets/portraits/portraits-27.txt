@@ -1,7 +1,7 @@
 Portraits 27: Fort Sanders, New Market and Monocacy
 ===================================================
 
-Made with PixelLab by Claude for Ken, from the prompts in portraits-27-prompts.md. The looks come from photographs, except Judge's, which is made up: no picture of him was found.
+Made with PixelLab by Claude for luck3y, from the prompts in portraits-27-prompts.md. The looks come from photographs, except Judge's, which is made up: no picture of him was found.
 New Market's prompts are in portraits-27b-prompts.md. All seven follow photographs (Patton a painting). Shipp's is from about 1880, taken back to 24; du Pont's is from about 1861.
 Monocacy's prompts are in portraits-27c-prompts.md. All five follow wartime photographs in uniform.
 The game's copy, on a transparent background.

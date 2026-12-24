@@ -1,7 +1,7 @@
 Portraits 26: Glorieta Pass and Fort Wagner
 ===========================================
 
-Made with PixelLab by Claude for Ken, from the prompts in portraits-26-prompts.md. The looks come from photographs, except Shropshire's and Valle's, which are made up.
+Made with PixelLab by Claude for luck3y, from the prompts in portraits-26-prompts.md. The looks come from photographs, except Shropshire's and Valle's, which are made up.
 The game's copy, on a transparent background. The sheet is full.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
 

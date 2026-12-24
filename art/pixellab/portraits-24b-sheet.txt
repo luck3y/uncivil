@@ -1,7 +1,7 @@
 Portraits 24b: Fort Henry
 =========================
 
-Made with PixelLab by Claude for Ken, from the prompts in portraits-24-prompts.md. Two pictures set side by side, on white.
+Made with PixelLab by Claude for luck3y, from the prompts in portraits-24-prompts.md. Two pictures set side by side, on white.
 build_portraits.py cuts the men out and puts them at the end of the game's sheet 24. Each cell is 64x64 pixels.
 
   1,1  William D. Porter, Union navy (id: wdporter)

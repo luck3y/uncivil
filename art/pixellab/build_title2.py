@@ -1,4 +1,4 @@
-"""Make src/assets/menu/title.png from Ken's sign (title-sign-2.jpg): cut it out of its dark, glowing background.
+"""Make src/assets/menu/title.png from luck3y's sign (title-sign-2.jpg): cut it out of its dark, glowing background.
 
 The sign has an almost black outline all the way round. The background is filled in from the edges up to that line; what is
 left over, without the sparks, is the sign. It is made as large as it is shown on the main menu, 496 pixels wide.

@@ -1,7 +1,7 @@
 Portraits 22: Malvern Hill, Sailor's Creek and division commanders
 ==================================================================
 
-Made with PixelLab by Claude for Ken, from a shortened version of the prompt in portraits-22-prompts.md, with sheet 21 as the style. The looks come from photographs.
+Made with PixelLab by Claude for luck3y, from a shortened version of the prompt in portraits-22-prompts.md, with sheet 21 as the style. The looks come from photographs.
 It came on white, with the cells a little off the grid. build_portraits.py cuts the men out, gives Tom Custer his moustache, opens French's eyes and shaves Trimble's chin.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background in the game's copy.
 

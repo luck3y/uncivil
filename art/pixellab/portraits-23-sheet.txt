@@ -1,7 +1,7 @@
 Portraits 23: More division commanders
 ======================================
 
-Made with PixelLab by Claude for Ken, from a shortened version of the prompt in portraits-23-prompts.md, with sheet 21 as the style. The looks come from photographs.
+Made with PixelLab by Claude for luck3y, from a shortened version of the prompt in portraits-23-prompts.md, with sheet 21 as the style. The looks come from photographs.
 It came on white, with the cells a little off the grid. build_portraits.py cuts the men out, and gives David R. Jones, who came in Union navy, a gray coat.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background in the game's copy.
 

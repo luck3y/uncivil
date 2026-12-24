@@ -1,7 +1,7 @@
 Portraits 28: First Winchester, Appomattox, Jonesborough, Petersburg and the West
 =================================================================================
 
-Made with PixelLab by Claude for Ken, from the prompts in art/pixellab/portraits-28-prompts.md. All five follow pictures: Taylor, Wheat and Gordon photographs, Winder an engraving, Latimer a painting. Latimer's red collar is from the painting.
+Made with PixelLab by Claude for luck3y, from the prompts in art/pixellab/portraits-28-prompts.md. All five follow pictures: Taylor, Wheat and Gordon photographs, Winder an engraving, Latimer a painting. Latimer's red collar is from the painting.
 Appomattox's prompts are in portraits-28b-prompts.md. All four follow photographs. Parker's shows him in civilian clothes, so his uniform follows his rank.
 The prompts from Govan on are in portraits-28c-prompts.md. All seven follow period pictures: photographs, and an engraving of Lewis. Shelby's hat and plume are from accounts, not from his photograph.
 The game's copy, on a transparent background.

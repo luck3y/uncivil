@@ -1,7 +1,7 @@
 Icons of the phone menus
 ========================
 
-Made with PixelLab by Claude for Ken, with create_image_pro_flash, seed 0, and the kepi, canteen and satchel of title.png as the style.
+Made with PixelLab by Claude for luck3y, with create_image_pro_flash, seed 0, and the kepi, canteen and satchel of title.png as the style.
 menu-icons-1-sheet.png is 144x72, menu-icons-2-sheet.png 108x72, both on magenta. build_menu_icons.py cuts them out.
 
 Prompt of the first sheet:

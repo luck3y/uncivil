@@ -1,7 +1,7 @@
 The Union flag beside an objective
 ==================================
 
-Made with PixelLab by Claude for Ken, with create_image_pro_flash and one figure of union-signal-poses.png as the style, seed 0.
+Made with PixelLab by Claude for luck3y, with create_image_pro_flash and one figure of union-signal-poses.png as the style, seed 0.
 32x32 with a transparent background; the flag itself is 22x14. build_flags.py gives it an outline and makes it wave.
 
 Prompt:

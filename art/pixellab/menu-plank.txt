@@ -1,7 +1,7 @@
 Wooden button of the phone menus
 ================================
 
-Made with PixelLab by Claude for Ken, with create_image_pro_flash, seed 0, and a piece of the wood of title.png as the style.
+Made with PixelLab by Claude for luck3y, with create_image_pro_flash, seed 0, and a piece of the wood of title.png as the style.
 96x32 with a transparent background. build_buttons.py outlines and paints it.
 
 Prompt:

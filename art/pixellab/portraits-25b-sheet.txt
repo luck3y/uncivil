@@ -1,7 +1,7 @@
 Portraits 25b: Vicksburg
 ========================
 
-Made with PixelLab by Claude for Ken, from the prompts in portraits-25-prompts.md. Parts of three pictures set side by side, on white.
+Made with PixelLab by Claude for luck3y, from the prompts in portraits-25-prompts.md. Parts of three pictures set side by side, on white.
 build_portraits.py cuts the men out and puts them after Kilty on the game's sheet 25. Each cell is 64x64 pixels.
 
   1,1  Frederick Steele, Union (id: steele)

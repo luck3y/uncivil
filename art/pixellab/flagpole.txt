@@ -1,7 +1,7 @@
 The flagpole beside an objective
 ================================
 
-Made with PixelLab by Claude for Ken, with create_image_pro_flash and one figure of union-signal-poses.png as the style, seed 0.
+Made with PixelLab by Claude for luck3y, with create_image_pro_flash and one figure of union-signal-poses.png as the style, seed 0.
 32x48 with a transparent background; the pole itself is 13x35. build_flags.py makes it 44 tall.
 
 Prompt:

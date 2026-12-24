@@ -479,7 +479,7 @@ export const CRAB_LINES = [
   'I am not a lobster. Lobsters are long and stupid and beloved. I am short and clever and nobody brings me flowers.',
   'You call that a bayonet charge? You did not even introduce yourselves. Rude. Very rude.',
   'Your sketch artist gave me eight legs. I have TEN. I will be speaking to his family.',
-  // memes and famous sketches, bent to the crab (the cowbell one is Ken's). Creatures really do keep evolving into crabs
+  // memes and famous sketches, bent to the crab (the cowbell one is luck3y's). Creatures really do keep evolving into crabs
   'I have a fever, soldiers. And the only cure is MORE CRAB.',
   'You, with the drum. Really explore the space. Explore it sideways.',
   'All your brigade are belong to crab.',

@@ -1,7 +1,7 @@
 Portraits 25: Plum Point Bend, Vicksburg, Kennesaw Mountain and Glorieta Pass
 =============================================================================
 
-Made with PixelLab by Claude for Ken, from the prompts in portraits-25-prompts.md. The looks come from photographs, except William Martin's, which is made up.
+Made with PixelLab by Claude for luck3y, from the prompts in portraits-25-prompts.md. The looks come from photographs, except William Martin's, which is made up.
 The game's copy, on a transparent background. The sheet is full. Slough is from portraits-26-sheet.png, with his prompt in portraits-26-prompts.md.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
 

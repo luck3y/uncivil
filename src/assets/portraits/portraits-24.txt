@@ -1,7 +1,7 @@
 Portraits 24: Fort Sumter and Bentonville
 =========================================
 
-Made with PixelLab by Claude for Ken, from the prompt in portraits-24-prompts.md, with part of sheet 21 as the style. The looks come from photographs.
+Made with PixelLab by Claude for luck3y, from the prompt in portraits-24-prompts.md, with part of sheet 21 as the style. The looks come from photographs.
 The game's copy, four to a row, on a transparent background. build_portraits.py makes it from the original in art/pixellab, and gives Hall his small moustache.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
 

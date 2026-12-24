@@ -1,7 +1,7 @@
 Portraits 29c: Ambrose Bierce (id: bierce)
 ==========================================
 
-Made with PixelLab by Claude for Ken, from the prompt in portraits-29c-prompts.md. One 64x64 picture.
+Made with PixelLab by Claude for luck3y, from the prompt in portraits-29c-prompts.md. One 64x64 picture.
 build_portraits.py puts it on the game's sheet 29, after Jennison.
 
 Bierce's face follows a photograph of him as a young man after the war, in a bow tie; the uniform is a guess at a staff lieutenant's.

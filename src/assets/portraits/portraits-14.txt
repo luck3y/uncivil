@@ -1,7 +1,7 @@
 Portraits 14: the last two officers
 ===================================
 
-Made with PixelLab by Ken, from the prompt at the end of portraits-13-prompts.md.
+Made with PixelLab by luck3y, from the prompt at the end of portraits-13-prompts.md.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels, transparent background.
 
   1,1  Jefferson C. Davis (id: jcdavis)
