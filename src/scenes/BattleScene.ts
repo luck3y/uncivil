@@ -54,6 +54,7 @@ import {
   scattered,
   contestHolder,
   hasRule,
+  holdOut,
   strength,
   targetsFrom,
   terrainAt,
@@ -103,7 +104,7 @@ import { CROP, makeNewspaper, makePortrait } from '../ui/portraits';
 import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
 import { bonusFor, BONUS_EFFECT, commanderOf, moveOf, PROMOTION_BONUS, standsFirm } from '../engine/bonus';
-import { corpsLabel, corpsOf, makeCorpsFlag } from '../ui/corps';
+import { corpsLabel, corpsOf, makeCorpsFlag, type CorpsEntry } from '../ui/corps';
 import { labelVersion, setOwnSide } from '../ui/labelColors';
 import { labelKinds } from '../ui/labelKinds';
 import { drawChain } from '../ui/chain';
@@ -161,6 +162,10 @@ export interface SavedBattle {
 const MOVE_MS = 90; // per tile
 /** Where the unit and terrain details end and the log begins, below the top of the map. */
 const INFO_END = 482;
+/** From one line of the objectives in the side panel to the next. */
+const OBJ_LINE = 16.5;
+/** Between the star of an objective and its name, where the flag of its holder goes. */
+const FLAG_GAP = '     ';
 /** The height of the row of arrows over End Turn. */
 const STEPPER = 38;
 /** Lessons listed at a time in a tutorial's side panel, and the height of each. */
@@ -325,6 +330,10 @@ export class BattleScene extends Phaser.Scene {
   private objRows: Phaser.GameObjects.Text[] = [];
   /** Draws what the objective under the pointer is about again: its units may have moved. */
   private repointObjective: (() => void) | null = null;
+  /** Whose flag is beside each objective. */
+  private objFlags: { side: Side; flag: Phaser.GameObjects.Container }[] = [];
+  /** The turns left, under the places to take or hold. Where there are none, objText has it. */
+  private holdText: Phaser.GameObjects.Text | null = null;
   private objFlash: Phaser.GameObjects.Container | null = null;
   private infoText!: Phaser.GameObjects.Text;
   /** The commander's portrait and name plate, or the corps key, above or below the info text. */
@@ -380,6 +389,7 @@ export class BattleScene extends Phaser.Scene {
     this.undoBtn = null;
     this.rosterLayer = null;
     this.rosterKey = '';
+    this.listed = null;
     this.pointed = [];
     this.unitFlash = null;
     this.stepped = null;
@@ -1702,7 +1712,7 @@ export class BattleScene extends Phaser.Scene {
       headline: () => {
         const s = this.state.active;
         const wagons = this.state.scenario.protect && this.objText.text.split('\n')[1];
-        const goal = this.objRows.length && !liveCrabs(this.state).length ? [...(wagons ? [wagons] : []), ...this.objRows.map((r) => r.text)].join('   ') : this.objText.text.split('\n★').slice(this.objText.text.includes('\n★') ? 1 : 0).map((t, i, all) => (all.length > 1 || i ? `★${t}` : t)).join('   ');
+        const goal = this.objRows.length && !liveCrabs(this.state).length ? [...(wagons ? [wagons] : []), ...this.objRows.map((r) => r.text.replace(FLAG_GAP, ' ')), ...(this.holdText?.text ? [this.holdText.text] : [])].join('   ') : this.objText.text.split('\n★').slice(this.objText.text.includes('\n★') ? 1 : 0).map((t, i, all) => (all.length > 1 || i ? `★${t}` : t)).join('   ');
         return { title: `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}${mine() ? ' to move' : ' is moving'}`, color: s === 'union' ? '#a9c8ff' : '#ffb3a6', goal };
       },
       canEndTurn: () => this.canEndTurn(),
@@ -2776,15 +2786,16 @@ export class BattleScene extends Phaser.Scene {
     this.barsG = this.add.graphics();
     this.barText = this.add.text(x + 16, MAP_Y + 75, '', { ...lettering(13), color: INK, lineSpacing: 15 });
     this.routText = this.add.text(x + 16, MAP_Y + 129, '', { ...lettering(12), color: '#6b5d42' });
-    this.objText = this.add.text(x + 16, MAP_Y + 150, '', { ...lettering(13), color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
+    this.objText = this.add.text(x + 16, MAP_Y + 145, '', { ...lettering(13), color: INK, lineSpacing: 2.5 }).setWordWrapWidth(w - 32);
     if (this.state.scenario.tutorial) {
       // no army can break in a lesson, so the list of lessons takes the room of the strength bars as well
       this.barsG.setVisible(false);
       this.barText.setVisible(false);
       this.objText.setY(MAP_Y + 70);
       this.objRows = [];
+      this.holdText = null;
       this.buildLessonRows(x + 16, MAP_Y + 91, w - 32);
-    } else this.buildObjectiveRows(x + 16, MAP_Y + 169, w - 32);
+    } else this.buildObjectiveRows(x + 16, MAP_Y + 145 + OBJ_LINE, w - 32);
     this.add.rectangle(x + 12, MAP_Y + 212, w - 24, 1, 0x8b7d5a).setOrigin(0);
     this.infoText = this.add.text(x + 16, MAP_Y + 222, '', { ...lettering(14), color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
     this.infoPlate = this.add.container(0, 0);
@@ -2804,10 +2815,21 @@ export class BattleScene extends Phaser.Scene {
     }
   }
 
+  /** The last of the objectives: to hold out until the battle is over, for whoever wins then, and for the other side how long there is to win. */
+  private holdLine(): string | null {
+    const h = holdOut(this.state);
+    if (!h) return null;
+    const alone = this.playMode === 'union' || this.playMode === 'confederate' || (this.player && this.player.replay.mode !== 'watch' && this.player.replay.mode !== 'hotseat');
+    if (!alone) return `★ ${SIDE_COLORS[h.winner].name} win if held: ${h.left}/${h.of} left`;
+    return `★ ${h.winner === this.ownSide ? 'Hold out' : 'Time to win'}: ${h.left}/${h.of} turns remaining`;
+  }
+
   /** What a line of the objective is about, by its place under the heading (0 is the first ★): its units, or a place. */
   private objectiveLine(line: number): Phaser.GameObjects.Container | null {
     const sc = this.state.scenario;
     if (line < 0 || sc.annihilation || liveCrabs(this.state).length) return null;
+    const all = this.objText.text.split('\n★').length - 1;
+    if (!this.objRows.length && line === all - 1 && this.holdLine()) return null; // the turns left are no place
     const units = (f: (u: Unit) => boolean) => {
       const found = this.state.units.filter(f);
       return found.length ? drawUnitBoxes(this, found) : null;
@@ -2865,12 +2887,13 @@ export class BattleScene extends Phaser.Scene {
 
   private buildObjectiveRows(x: number, y: number, w: number) {
     this.objFlash = null;
+    this.objFlags = [];
     this.repointObjective = null;
     const sc = this.state.scenario;
     if (sc.exit || sc.flagship || sc.protect || sc.contest) this.watchObjectiveText();
     const first = sc.protect ? 1 : 0; // after the line about the wagons
     this.objRows = this.state.objectives.map((o, i) => {
-      const row = this.add.text(x, y + (i + first) * 19, '', { ...lettering(13), color: INK }).setFixedSize(w, 19).setInteractive({ useHandCursor: true });
+      const row = this.add.text(x, y + (i + first) * OBJ_LINE, '', { ...lettering(13), color: INK }).setFixedSize(w, OBJ_LINE).setInteractive({ useHandCursor: true });
       const hide = () => {
         if (this.objFlash) this.tweens.killTweensOf(this.objFlash);
         this.objFlash?.destroy();
@@ -2886,6 +2909,7 @@ export class BattleScene extends Phaser.Scene {
       }, hide);
       return row;
     });
+    this.holdText = this.objRows.length ? this.add.text(x, y + (this.objRows.length + first) * OBJ_LINE, '', { ...lettering(13), color: INK }) : null;
   }
 
   private refreshPanel() {
@@ -2969,6 +2993,9 @@ export class BattleScene extends Phaser.Scene {
       this.objText.setText(`Objective, at night after turn ${sc.turnLimit}\n★ ${sc.contest.name}: ${h ? `${SIDE_COLORS[h].name} hold it` : 'nobody holds it'}\n★ Whoever holds it at night wins`);
     } else if (!sc.objectives.length && !sc.tutorial) this.objText.setText(`Objective, until night after turn ${sc.turnLimit}\n★ Break the enemy army`);
     else this.objText.setText(inWords(heading));
+    const hold = this.holdLine();
+    if (hold && !this.objRows.length) this.objText.setText(`${this.objText.text}\n${hold}`);
+    this.holdText?.setText(hold ?? '');
     this.refreshLessons();
     const crabs = liveCrabs(this.state);
     // one line, of at most 38 letters, so it keeps clear of the objectives listed under it, which wait until the crabs are dead
@@ -2977,7 +3004,12 @@ export class BattleScene extends Phaser.Scene {
     this.objRows.forEach((row, i) => {
       const o = this.state.objectives[i];
       const status = o.owner === o.capturedBy ? 'TAKEN' : o.capturePoints < 20 ? `capture ${o.capturePoints}/20` : 'held';
-      row.setText(`★ ${o.name} (${status})`);
+      row.setText(`★${FLAG_GAP}${o.name} (${status})`);
+      // the flag of whoever holds it now
+      if (this.objFlags[i]?.side !== o.owner) {
+        this.objFlags[i]?.flag.destroy();
+        this.objFlags[i] = { side: o.owner, flag: this.add.container(row.x + 17, row.y + 1, [makeSideFlag(this, o.owner, 0, 0)]).setScale(0.6).setName(`held by ${o.owner}`) };
+      }
     });
 
     // casualties so far, in men: killed, wounded and missing together
@@ -3245,27 +3277,57 @@ export class BattleScene extends Phaser.Scene {
     return height;
   }
 
-  /** Under each side's flag, which color is which of its corps, for the corps on the field now. In no more than `room`; returns the height. */
-  private drawCorpsKey(into: Phaser.GameObjects.Container, y: number, room: number): number {
+  /**
+   * Under each side's flag, which color is which of its corps, for the corps on the field now, `step` from one to the next.
+   * Point at one, or at a flag, and all of its units flash on the map; click it, and they are the ones in the list below.
+   */
+  private drawCorpsKey(into: Phaser.GameObjects.Container, y: number, step: number) {
     const x = PANEL_X + 16;
-    const w = PANEL_W - 32;
-    const sides = this.corpsHere();
-    const most = Math.max(...sides.map((s) => s.rows.length));
-    const step = Math.min(17, (room - 24) / most);
-    for (const { side, rows } of sides) {
-      if (!rows.length) continue;
-      const cx = x + (side === 'union' ? 0 : w / 2);
-      into.add(this.add.container(cx, y, [makeSideFlag(this, side, 0, 0)]).setScale(0.8));
-      into.add(this.add.text(cx + 28, y + 2, SIDE_COLORS[side].name, { ...lettering(13, 'bold'), color: SIDE_COLORS[side].css }));
+    const w = PANEL_W / 2 - 16;
+    const listed = this.listedNow();
+    for (const { side, rows } of this.corpsHere()) {
+      if (!rows.length && (this.lesson || !this.state.units.some((u) => u.side === side))) continue;
+      const cx = x + (side === 'union' ? 0 : w);
+      const line = (corps: CorpsEntry | null, cy: number, h: number, text: Phaser.GameObjects.Text, color: string) => {
+        if (this.lesson) return; // the list of units waits until the lessons are over
+        const chosen = listed.side === side && listed.corps === corps;
+        const row = this.add.zone(cx - 3, cy, w - 4, h).setOrigin(0).setInteractive({ useHandCursor: true });
+        onPoint(row, () => (text.setColor('#b4500a'), this.pointedAt(this.listOf({ side, corps }))), () => (text.setColor(color), this.pointedAt([])));
+        row.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+          ev.stopPropagation();
+          sfx.play((so, t) => so.beep(t));
+          // a second click goes back to the player's own army
+          this.listed = chosen ? null : { side, corps };
+          this.refreshInfo();
+        });
+        // a frame, and not a color, says which is listed
+        if (chosen) into.add(this.add.rectangle(cx - 3, cy, Math.min(w - 4, text.x + text.displayWidth - cx + 7), h).setOrigin(0).setStrokeStyle(1.5, 0x2b2419));
+        into.add(row);
+      };
+      const { name, css } = SIDE_COLORS[side];
+      const title = this.add.text(cx + 28, y + 2, name, { ...lettering(13, 'bold'), color: css });
+      into.add([this.add.container(cx, y, [makeSideFlag(this, side, 0, 0)]).setScale(0.8), title]);
+      line(null, y - 2, 22, title, css);
       rows.forEach((e, i) => {
         const cy = y + 24 + i * step;
         const flag = makeCorpsFlag(this, cx, cy + 7, e).setScale(Math.min(1, step / 14.5));
         const t = this.add.text(cx + flag.width + 4, cy, corpsLabel(this.state, e), { ...lettering(12), color: INK });
-        t.setScale(Math.min(1, step / 15, (w / 2 - flag.width - 8) / t.width));
+        t.setScale(Math.min(1, step / 15, (w - flag.width - 8) / t.width));
         into.add([flag, t]);
+        line(e, cy + 7 - step / 2, step, t, INK);
       });
     }
-    return 24 + most * step;
+  }
+
+  /** Whose units the side panel lists, if the player has clicked on a flag or a corps in the key: a whole army, or a corps. */
+  private listed: { side: Side; corps: CorpsEntry | null } | null = null;
+
+  private listOf = ({ side, corps }: { side: Side; corps: CorpsEntry | null }): Unit[] => this.state.units.filter((u) => u.side === side && (!corps || corpsOf(this.state).byUnit.get(u.id) === corps));
+
+  /** What is listed: as chosen, for as long as there is anybody left of it, and else the player's own army. */
+  private listedNow() {
+    if (this.listed && !this.listOf(this.listed).length) this.listed = null;
+    return this.listed ?? { side: this.rosterSide(), corps: null };
   }
 
   private corpsHere() {
@@ -3283,13 +3345,14 @@ export class BattleScene extends Phaser.Scene {
 
   private hasActed = (u: Unit) => u.acted && u.side === this.state.active;
 
-  /** With nothing else to tell: the player's units by kind, and the key to the corps. Hidden again with y null. */
+  /** With nothing else to tell: the key to the corps, and under it the units of an army or a corps by kind. Hidden again with y null. */
   private showRoster(y: number | null) {
     this.rosterLayer?.setVisible(y !== null);
     if (y === null) return;
-    const units = this.lesson ? [] : this.state.units.filter((u) => u.side === this.rosterSide());
+    const listed = this.listedNow();
+    const units = this.lesson ? [] : this.listOf(listed);
     const sides = this.corpsHere();
-    const key = `${Math.round(y)}:${units.map((u) => `${u.id}${this.hasActed(u) ? '*' : ''}`).join()}:${sides.map((s) => s.rows.map((e) => corpsLabel(this.state, e)).join('|')).join('/')}`;
+    const key = `${Math.round(y)}:${listed.side}:${listed.corps?.mark ?? ''}:${units.map((u) => `${u.id}${this.hasActed(u) ? '*' : ''}`).join()}:${sides.map((s) => s.rows.map((e) => corpsLabel(this.state, e)).join('|')).join('/')}`;
     if (key === this.rosterKey) return;
     this.rosterKey = key;
     this.rosterLayer?.destroy();
@@ -3301,14 +3364,12 @@ export class BattleScene extends Phaser.Scene {
     const end = MAP_Y + INFO_END - 5;
     const most = Math.max(...sides.map((s) => s.rows.length));
     // the key's lines draw closer together where there are many, to leave the units some room
-    const keyHeight = most ? 24 + most * (most > 5 ? 13 : 16) : 0;
-    let foot = y;
-    if (units.length) {
-      const list = makeRoster(this, PANEL_X + 16, y, PANEL_W - 32, end - y - keyHeight - 8, units, this.hasActed, (us) => this.pointedAt(us), (u) => this.stepTo(u));
-      layer.add(list.layer);
-      foot += list.height + 9;
-    }
-    if (most && end - foot >= 24 + most * 11) this.drawCorpsKey(layer, foot, Math.min(end - foot, 24 + most * 17));
+    const need = (step: number) => 24 + most * step + 6;
+    const list = units.length ? makeRoster(this, PANEL_X + 16, 0, PANEL_W - 32, end - y - need(most > 5 ? 13 : 16), units, this.hasActed, (us) => this.pointedAt(us), (u) => this.stepTo(u)) : null;
+    const step = most ? Math.min(17, (end - y - (list?.height ?? 0) - 30) / most) : 0;
+    const hasKey = step >= 11 || (!most && !this.lesson);
+    if (hasKey) this.drawCorpsKey(layer, y, step);
+    if (list) layer.add(list.layer.setY(y + (hasKey ? need(step) : 0)));
   }
 
   /** Units pointed at in the list flash on the map, and one of them alone is named over the list. */

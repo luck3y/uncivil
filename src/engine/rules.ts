@@ -700,6 +700,15 @@ function freeTileNear(state: GameState, x: number, y: number, type: Unit['type']
   return null;
 }
 
+/** Who wins if the battle lasts to its last turn, as it stands, and how many turns are left, this one included. Null for a battle without a last turn, and for a lesson. */
+export function holdOut(state: GameState): { winner: Side; left: number; of: number } | null {
+  const sc = state.scenario;
+  if (sc.tutorial || sc.annihilation || !Number.isFinite(sc.turnLimit)) return null;
+  // the turns that the giant crab took do not count
+  const left = sc.turnLimit + (state.crabTurns ?? 0) - state.turn + 1;
+  return { winner: (sc.contest && contestHolder(state)) || sc.turnLimitWinner, left: Math.max(0, Math.min(sc.turnLimit, left)), of: sc.turnLimit };
+}
+
 export interface TurnStartInfo {
   arrived: Unit[];
   events: ScenarioEvent[];

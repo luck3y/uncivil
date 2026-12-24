@@ -91,6 +91,12 @@ export class Game {
     await this.frames(2);
   }
 
+  /** The middle of some words on the canvas. */
+  async whereIs(text: string | RegExp) {
+    await this.sees(text);
+    return (await this.find(text))!;
+  }
+
   async press(text: string | RegExp) {
     await this.sees(text);
     const w = (await this.find(text))!;
@@ -145,6 +151,16 @@ export class Game {
   async ready() {
     await this.hurry();
     await expect.poll(() => this.battle((b) => b.mode), { message: 'the player can give orders', timeout: 30_000 }).toBe('idle');
+  }
+
+  /** Until the player can give orders, with a press of Space for each line that is said before. */
+  async listen() {
+    await this.hurry();
+    await expect.poll(async () => {
+      const mode = await this.battle((b) => b.mode);
+      if (mode !== 'idle' && mode !== 'over') await this.page.keyboard.press('Space');
+      return mode;
+    }, { message: 'everything is said', timeout: 60_000 }).toMatch(/^(idle|over)$/);
   }
 
   async unit(id: string) {
