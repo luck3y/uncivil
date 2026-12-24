@@ -4,7 +4,7 @@
 // at nightfall. The weights were fitted to computer-vs-computer battles by scripts/evalfit.ts.
 
 import { UNIT_STATS } from './data';
-import { contestHolder, dueTurn, fights, inLine, manhattan, pendingReinforcements, scattered, strength } from './rules';
+import { hasFallen, contestHolder, dueTurn, fights, inLine, manhattan, pendingReinforcements, scattered, strength } from './rules';
 import type { GameState, Side } from './types';
 
 const sign = (s: Side): number => (s === 'union' ? 1 : -1);
@@ -38,7 +38,14 @@ function objectiveThreat(state: GameState): number {
   let union = 0;
   let confederate = 0;
   for (const o of state.objectives) {
-    if (o.owner === o.capturedBy) continue;
+    if (o.owner === o.capturedBy) {
+      // it has fallen, and there is one turn to win it back
+      if (hasFallen(state, o)) {
+        if (o.capturedBy === 'union') union = 1;
+        else confederate = 1;
+      }
+      continue;
+    }
     const taken = 1 - o.capturePoints / 20;
     const near = (s: Side, takers: boolean) =>
       state.units.filter((u) => u.side === s && fights(u) && (!takers || UNIT_STATS[u.type].canCapture) && manhattan(u, o) <= 3).reduce((n, u) => n + u.hp, 0);

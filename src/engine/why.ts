@@ -3,7 +3,7 @@
 
 import { UNIT_STATS } from './data';
 import type { End } from './lookahead';
-import { canRout, comingArrivals, contestHolder, fights, inLine, manhattan, strength } from './rules';
+import { hasFallen, canRout, comingArrivals, contestHolder, fights, inLine, manhattan, strength } from './rules';
 import type { GameState, Side } from './types';
 
 const SIDES: Side[] = ['union', 'confederate'];
@@ -29,8 +29,9 @@ function pressed(state: GameState): string[] {
   const near = (side: Side, o: { x: number; y: number }, takers: boolean) =>
     state.units.filter((u) => u.side === side && fights(u) && (!takers || UNIT_STATS[u.type].canCapture) && manhattan(u, o) <= 3).reduce((n, u) => n + u.hp, 0);
   return state.objectives
-    .filter((o) => o.owner !== o.capturedBy)
+    .filter((o) => o.owner !== o.capturedBy || hasFallen(state, o))
     .flatMap((o) => {
+      if (o.owner === o.capturedBy) return [`${o.name} has fallen.`];
       if (o.capturePoints < 20) return [`${o.name}: ${THEY[o.capturedBy]} ${o.capturedBy === 'union' ? 'has' : 'have'} taken ${Math.round((1 - o.capturePoints / 20) * 100)}% of it.`];
       return near(o.capturedBy, o, true) > near(o.owner, o, false) ? [`${o.name}: more ${ARMY[o.capturedBy]} than ${ARMY[o.owner]} troops are near it.`] : [];
     })

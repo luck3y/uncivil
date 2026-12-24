@@ -105,6 +105,7 @@ function conditions(): string {
     if (b.powder) says.push(`The guns of the ${NAME[b.powder.side]} have powder for ${b.powder.shots} shots between them`);
     if (b.blindFire) says.push(`${b.blindFire.units.length} ships can fire over the hill, ${b.blindFire.range} tiles far, for ${pct(b.blindFire.cut)} less`);
     if (b.dryWoods) says.push('The woods are dry, and can catch fire');
+    for (const side of b.needsAll ?? []) says.push(`The ${NAME[side]} ${side === 'union' ? 'has' : 'have'} to hold all their places at once`);
     if (b.naval) says.push('A battle of ships: ships count toward when a side breaks');
     if (b.noRoutWhileWaiting?.length) says.push(`${b.noRoutWhileWaiting.length > 1 ? 'Neither side can' : `The ${NAME[b.noRoutWhileWaiting[0]]} cannot`} break while reinforcements are still to come`);
     if (says.length) rows.push([b.title, says.join('. ')]);

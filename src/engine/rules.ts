@@ -16,6 +16,7 @@ import {
   type GameEventTrigger,
   type GameState,
   type MineHit,
+  type Objective,
   type Point,
   type Scenario,
   type ScenarioEvent,
@@ -690,6 +691,7 @@ export function capture(state: GameState, unit: Unit, outright = false): { done:
     obj.owner = unit.side;
     done = true;
     state.log.push(`${unit.name} seizes ${obj.name}!`);
+    if (holdsAll(state) === unit.side) state.log.push(`The ${unit.side === 'union' ? 'Confederates have' : 'Union has'} one turn to win it back.`);
   } else {
     state.log.push(`${unit.name} is taking ${obj.name} (${obj.capturePoints} left)`);
   }
@@ -717,6 +719,44 @@ function winBack(state: GameState): void {
     const now = o.capturePoints === CAPTURE_POINTS ? 'safe again' : `${o.capturePoints} of ${CAPTURE_POINTS}`;
     state.log.push(u ? `${o.name} won back by ${u.name} (${now})` : `${o.name} recovers (${now})`);
   }
+}
+
+/** Whether this place has been taken by the side that wants it. */
+export const hasFallen = (state: GameState, o: Objective): boolean => o.owner === o.capturedBy && o.owner !== state.scenario.objectives.find((q) => q.id === o.id)?.owner;
+
+/** The side that holds every place it needs, and wins unless the other wins one back by the end of its next turn. */
+export function holdsAll(state: GameState): Side | null {
+  for (const side of ['union', 'confederate'] as Side[]) {
+    const wanted = state.objectives.filter((o) => o.capturedBy === side);
+    const held = wanted.filter((o) => hasFallen(state, o)).length;
+    if (held && (held === wanted.length || !state.scenario.needsAll?.includes(side))) return side;
+  }
+  return null;
+}
+
+/** The end of the battle by a place that has fallen, if a side holds all it needs. */
+function placeFell(state: GameState): void {
+  const winner = holdsAll(state);
+  if (!winner) return;
+  const names = state.objectives.filter((o) => o.capturedBy === winner && hasFallen(state, o)).map((o) => o.name);
+  state.result = { winner, reason: 'objective', detail: `${names.join(' and ')} ${names.length > 1 ? 'have' : 'has'} fallen.` };
+}
+
+/**
+ * As the active side's turn ends: a place it has lost is its own again if a unit of its that can fight stands there. If the
+ * other side still holds all it needs after that, the counterattack has failed and the battle is over.
+ */
+function counterattack(state: GameState): void {
+  if (crabAlive(state)) return;
+  for (const o of state.objectives) {
+    if (o.capturedBy === state.active || !hasFallen(state, o)) continue;
+    const u = unitAt(state, o.x, o.y);
+    if (!u || u.side !== state.active || !fights(u)) continue;
+    o.owner = state.active;
+    o.capturePoints = hasRule(state, 'contested') ? Math.min(CAPTURE_POINTS, displayHp(u)) : CAPTURE_POINTS;
+    state.log.push(`${u.name} wins back ${o.name}!`);
+  }
+  if (holdsAll(state) === otherSide(state.active)) placeFell(state);
 }
 
 function resetAbandonedCaptures(state: GameState): void {
@@ -772,12 +812,15 @@ export function endTurn(state: GameState): TurnStartInfo {
     if (state.result) return { arrived: [], events: [], scorched };
   }
   winBack(state);
+  counterattack(state);
+  if (state.result) return { arrived: [], events: [], scorched };
   const next = otherSide(state.active);
   if (next === sc.firstSide) {
     // the turns the giant crab held the battle up do not count
     if (crabAlive(state)) state.crabTurns = (state.crabTurns ?? 0) + 1;
     else if (state.turn >= sc.turnLimit + (state.crabTurns ?? 0)) {
-      state.result = {
+      placeFell(state); // night leaves no time for a counterattack
+      state.result ??= {
         winner: sc.turnLimitWinner,
         reason: 'turnLimit',
         detail: sc.exit && !sc.nightfall ? `Night fell before ${sc.exit.what.replace(/^The /, 'the ')} could get away.` : sc.nightfall ?? (sc.protect ? (sc.protect.wagons ? 'The wagons got through.' : 'The civilians are safe.') : `The day ends with the field in ${sc.turnLimitWinner === 'union' ? 'Union' : 'Confederate'} hands.`),
@@ -987,12 +1030,6 @@ export function checkVictory(state: GameState): void {
   const sc = state.scenario;
   if (sc.tutorial) return; // the lesson ends when its last step is done
   if (crabAlive(state)) return; // the war waits while the giant crab lives
-  for (const o of state.objectives) {
-    if (o.owner === o.capturedBy && o.owner !== sc.objectives.find((q) => q.id === o.id)?.owner) {
-      state.result = { winner: o.owner, reason: 'objective', detail: `${o.name} has fallen.` };
-      return;
-    }
-  }
   if (sc.exit) {
     const { side, need } = sc.exit;
     if (state.escaped.length >= need) {

@@ -8,6 +8,7 @@ import { crabTarget, performAction, type UnitAction } from './actions';
 import { crabAlive, crabDamage, crabDistance, crabsInReach, crabTiles, liveCrabs, nearestCrab } from './crab';
 import { CAPTURE_POINTS, TERRAIN, UNIT_STATS } from './data';
 import {
+  hasFallen,
   attackRange,
   canFireAt,
   gainsHeight,
@@ -105,7 +106,7 @@ export const setLastStandRout = (v: boolean) => { LAST_STAND_ROUT = v; };
  */
 function aboutToLose(state: GameState, side: Side): { x: number; y: number } | true | null {
   const taking = state.objectives.find(
-    (q) => q.owner === side && q.capturePoints < CAPTURE_POINTS && state.units.some((e) => e.side !== side && e.x === q.x && e.y === q.y),
+    (q) => q.capturedBy !== side && (hasFallen(state, q) || (q.capturePoints < CAPTURE_POINTS && state.units.some((e) => e.side !== side && e.x === q.x && e.y === q.y))),
   );
   if (taking) return taking;
   const line = state.scenario.routThreshold[side];
@@ -527,13 +528,12 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
   const inTrench = terrainAt(state, u.x, u.y) === 'fort' || terrainAt(state, u.x, u.y) === 'works';
   const coverHere = TERRAIN[terrainAt(state, u.x, u.y)].defense;
   const objectiveTaken = state.objectives.some(
-    (o) => o.owner === u.side && o.capturedBy !== u.side && enemies.some((e) => e.x === o.x && e.y === o.y),
+    (o) => o.capturedBy !== u.side && (hasFallen(state, o) || enemies.some((e) => e.x === o.x && e.y === o.y)),
   );
   // When the enemy reaches one of the side's objectives, units holding trenches close by go to its help.
   const rally = anchor && inTrench
     ? state.objectives.find(
         (o) =>
-          o.owner === u.side &&
           o.capturedBy !== u.side &&
           manhattan(u, o) <= RALLY_RANGE &&
           enemies.some((e) => manhattan(e, o) <= 1),
@@ -586,7 +586,9 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
 
     // Defenders: sit on threatened objectives so they cannot be captured.
     const obj = objectiveAt(state, tile.x, tile.y);
-    if (obj && obj.owner === u.side && obj.capturedBy !== u.side && !stats.guns) {
+    if (obj && obj.capturedBy !== u.side && hasFallen(state, obj) && fights(u)) pos += 60; // the last chance to win it back
+    else if (obj && obj.capturedBy === u.side && hasFallen(state, obj) && !stats.guns) pos += 14; // taken, and to be kept
+    else if (obj && obj.owner === u.side && obj.capturedBy !== u.side && !stats.guns) {
       // or to win back what has been taken of them, under Contested ground
       const threat = obj.capturePoints < CAPTURE_POINTS || enemies.some((e) => manhattan(e, obj) <= 8);
       if (threat) pos += 14;
@@ -620,7 +622,7 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
       if (state.scenario.exit && !state.scenario.exit.civilians && state.scenario.exit.side === t.side) s += 4;
       // Anyone capturing one of our objectives must be driven off.
       const tObj = objectiveAt(state, t.x, t.y);
-      if (tObj && tObj.owner === u.side && tObj.capturedBy === t.side) s += 12;
+      if (tObj && tObj.capturedBy === t.side) s += hasFallen(state, tObj) ? 40 : tObj.owner === u.side ? 12 : 0;
       // and in some battles, anyone holding one of theirs, if this unit is attacking
       if (state.scenario.assault && tObj && !anchor && tObj.capturedBy === u.side && tObj.owner !== u.side) s += state.scenario.assault;
       // Hold-order units only strike things that came close to their post, but for guns that are there to fire over a hill.

@@ -170,10 +170,17 @@ Civilians, wagons, signal corps, ambulances and ordnance wagons do not attack.
 ## 6. Objectives
 
 1. Some battles have places to take, each by one side only. Infantry and dismounted cavalry can take them.
-2. An objective has 20 capture points. A unit on it that captures takes off its health in points. At 0 the place is taken, and with it the battle is won.
+2. An objective has 20 capture points. A unit on it that captures takes off its health in points. At 0 the place is taken.
 3. So a unit at full health needs two turns, if nobody drives it off.
 4. **Contested ground** (a standard rule): a place that is part taken stays so when the attackers leave. At the end of its owner's turn, a unit of theirs on it that can fight wins back its health in points, and with nobody on it, it gets back 2. It gets back none while an attacker stands on it.
 5. Without that rule, a place is back at full points as soon as the attackers leave it.
+
+### Winning by objectives, and the counterattack
+
+1. A side needs to hold one of the places it can take, or all of them at once where [the battle](#conditions-of-single-battles) says so.
+2. Once it does, the other side has its next turn to win one back: at the end of that turn a unit of theirs that can fight has to be standing on it. Whoever took it has to be driven off first.
+3. If they do, the place is theirs again, with as many capture points as the unit has health, and the battle goes on. If not, it is over.
+4. If the last turn ends before they had their turn, the place counts as taken.
 
 ## 7. Special units
 
@@ -263,9 +270,9 @@ Hot shot can set the barracks alight. Infantry and engineers of the fort can put
 
 A battle ends at once when one of these is true:
 
-1. **An objective is taken**, by the side that has to take it.
+1. **The objectives are held:** a side holds every place it needs, and the other side did not win one back on its next turn ([the counterattack](#winning-by-objectives-and-the-counterattack)).
 2. **An army breaks:** the health it has left falls below its mark, as a share of all it has brought to the field so far. Reinforcements count from when they arrive. Engineers, signal corps and units that cannot fight do not count, nor do ships, except in a battle of ships.
-3. **An army is destroyed**, with nobody still to come.
+3. **An army is wiped out:** it has no infantry, cavalry, guns or sharpshooters left on the map, and no reinforcements still to come. The units that do not count toward breaking do not save it.
 4. **A special goal** is met or lost: units that get off the map, wagons, civilians or a flagship to be kept safe, or a fort to be kept from burning.
 5. **Time runs out:** after the last turn the side named in [the table](#14-the-battles) wins. Where a place is contested, it is whoever stands on it, or else whoever has more health within 2 tiles of it.
 

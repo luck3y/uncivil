@@ -253,6 +253,8 @@ export interface Scenario {
   coast?: boolean;
   /** A sandbar: the ground is sand with a little grass on it, and what the legend calls a river is a wide salt marsh with reeds. */
   sandbar?: boolean;
+  /** Sides that have to hold all the places they can take at once. For the others any one of them is enough. */
+  needsAll?: Side[];
   /** The woods are dry, and artillery can set them on fire. Buildings burn in every battle. */
   dryWoods?: boolean;
   /** Banks of the wide water that are cliffs and not beaches: the land tiles from (x0, y0) to (x1, y1). Only for looks. */

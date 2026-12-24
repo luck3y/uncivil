@@ -237,16 +237,84 @@ describe('fighting', () => {
   });
 });
 
+describe('the counterattack', () => {
+  /** The Union has just taken the hill, on its own turn. */
+  const fallen = (more: UnitSpec[] = [], extra: Partial<Scenario> = {}) => {
+    const s = field(['.....', '.*...'], [u('a', 'union', 1, 1), u('b', 'union', 0, 0), u('foe', 'confederate', 3, 1), ...more], { objectives: goal, advanced: ['contested'], ...extra });
+    s.objectives[0].capturePoints = 1;
+    capture(s, the(s, 'a'));
+    return s;
+  };
+
+  it('wins a place back for a unit that stands on it as its turn ends, with its health in points', () => {
+    const s = fallen();
+    endTurn(s);
+    s.units = s.units.filter((v) => v.id !== 'a'); // driven off
+    the(s, 'foe').hp = 65;
+    moveUnit(s, the(s, 'foe'), 1, 1);
+    endTurn(s);
+    expect(s.result).toBeNull();
+    expect(s.objectives[0]).toMatchObject({ owner: 'confederate', capturePoints: 7 });
+  });
+
+  it.each([['nobody stands there', []], ['only a unit that cannot fight does', [u('van', 'confederate', 2, 1, 'ambulance')]]] as [string, UnitSpec[]][])('fails if %s', (_what, more) => {
+    const s = fallen(more);
+    endTurn(s);
+    s.units = s.units.filter((v) => v.id !== 'a');
+    if (more.length) moveUnit(s, the(s, 'van'), 1, 1);
+    endTurn(s);
+    expect(s.result).toMatchObject({ winner: 'union', reason: 'objective' });
+  });
+
+  it('does not come after the last turn', () => {
+    const s = fallen([], { turnLimit: 1, turnLimitWinner: 'confederate', firstSide: 'confederate' });
+    s.active = 'union';
+    endTurn(s);
+    expect(s.result).toMatchObject({ winner: 'union', reason: 'objective' });
+  });
+
+  it('is what the computer uses its turn for', () => {
+    const s = fallen([u('foe2', 'confederate', 3, 0)]);
+    endTurn(s);
+    the(s, 'a').hp = 5;
+    for (let n = 0; n < 20; n++) { const a = nextAIAction(s); if (!a) break; performAction(s, a); }
+    endTurn(s);
+    expect(s.result).toBeNull();
+    expect(s.objectives[0].owner).toBe('confederate');
+  });
+
+  it('is not needed while a side that wants two places has only one', () => {
+    const two: Scenario['objectives'] = [...goal, { id: 'mill', name: 'The mill', x: 4, y: 0, owner: 'confederate', capturedBy: 'union' }];
+    const s = fallen([], { objectives: two, needsAll: ['union'] });
+    endTurn(s);
+    endTurn(s);
+    expect(s.result).toBeNull();
+    s.objectives[1].owner = 'union';
+    endTurn(s);
+    endTurn(s);
+    expect(s.result).toMatchObject({ winner: 'union', detail: 'The hill and The mill have fallen.' });
+    // where either will do, one is enough
+    const either = fallen([], { objectives: two });
+    endTurn(either);
+    endTurn(either);
+    expect(either.result).toMatchObject({ winner: 'union' });
+  });
+});
+
 describe('taking an objective', () => {
   const siege = (advanced: Scenario['advanced'] = [], hp = 100) => field(['.....', '.*...'], [u('a', 'union', 1, 1, 'infantry', hp), u('foe', 'confederate', 4, 0)], { objectives: goal, advanced });
 
-  it('takes two turns at full strength, and wins the battle', () => {
+  it('takes two turns at full strength, and wins the battle once the other side has had its turn', () => {
     const s = siege();
     expect(capture(s, the(s, 'a'))).toEqual({ done: false, left: 10 });
     endTurn(s);
     endTurn(s);
     expect(capture(s, the(s, 'a'))).toEqual({ done: true, left: 0 });
-    expect(s.result).toMatchObject({ winner: 'union', reason: 'objective' });
+    expect(s.result).toBeNull();
+    endTurn(s);
+    expect(s.result).toBeNull();
+    endTurn(s);
+    expect(s.result).toMatchObject({ winner: 'union', reason: 'objective', detail: 'The hill has fallen.' });
   });
 
   it('takes longer the weaker the unit', () => {

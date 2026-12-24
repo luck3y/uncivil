@@ -13,7 +13,7 @@ import { planHolds, planOf } from '../engine/plans';
 import { historicalEnding, historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
 import { MINE_CHANCE, MINE_DAMAGE, TERRAIN, trapped, UNIT_STATS } from '../engine/data';
 import {
-  ARTILLERY,
+  ARTILLERY, holdsAll,
   attackRange,
   canFireAt,
   isDark,
@@ -2936,6 +2936,8 @@ export class BattleScene extends Phaser.Scene {
 
   /** The last of the objectives: who wins, as it stands, when the turns run out, and how many are left. */
   private holdLine(): string | null {
+    const taker = holdsAll(this.state);
+    if (taker) return this.state.active === taker ? '★ They have 1 turn to win it back' : '★ Win it back this turn, or lose';
     const h = holdOut(this.state);
     if (!h) return null;
     const alone = this.playMode === 'union' || this.playMode === 'confederate' || (this.player && this.player.replay.mode !== 'watch' && this.player.replay.mode !== 'hotseat');
