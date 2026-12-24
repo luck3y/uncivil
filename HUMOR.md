@@ -64,6 +64,8 @@ until it runs into something absurd.
   because the tune needs two more syllables and nobody has any.
   His chin drops out from under his moustache on every syllable, cut out in one stiff piece (Ken's idea, in the manner of
   Terry Gilliam's cut-out films). *How it works:* the worse it fits, the better, and the rest of his face takes no notice.
+  The other generals do it too, beards and all, but only while a giant crab is on the field. In every other battle they keep
+  their dignity: a joke everybody makes all the time is a rule.
 - **The crab and Beautiful Dreamer.** Leave the main menu alone, and Foster's serenade comes on. Far away on the horizon
   something sways to it, very quietly, and every time you look it is nearer. *How it works:* nobody says a word. The
   music is perfectly sincere, and so is the crab. It never does anything when it gets here; it only sways.

@@ -1,20 +1,25 @@
-// A mouth for a portrait that sings, in the manner of a cut-out film: the chin is cut out as one stiff piece and drops
+// A mouth for a portrait that sings or speaks, in the manner of a cut-out film: the chin is cut out as one stiff piece and drops
 // on every syllable, with a dark gap and a row of teeth behind it. It isn't meant to fit well.
 
 import type * as Phaser from 'phaser';
+import { CHAMBERLAIN, CHINS } from './chins';
 
-/** Where the chin is in a portrait, in its own pixels: for each row from `top`, the first and the last pixel. The outermost are its outline. */
-interface Chin {
-  top: number;
-  rows: [from: number, to: number][];
-  /** How far it drops when the mouth is wide open. */
-  drop: number;
+/** How far a chin drops when the mouth is wide open, in the portrait's own pixels. */
+const DROP = 5;
+const SINGING_DROP = 7;
+
+/** The rows of a chin from the top down: the first and the last pixel of each. The lowest are rounded off. */
+function chinOf(id: string): { top: number; rows: [from: number, to: number][] } | null {
+  if (id === 'chamberlain') return CHAMBERLAIN;
+  const box = CHINS[id];
+  if (!box) return null;
+  const [left, top, right, bottom] = box;
+  const rows = Array.from({ length: bottom - top + 1 }, (_, i): [number, number] => {
+    const inset = Math.round((right - left + 1) * ([0.26, 0.14, 0.07, 0.03][bottom - top - i] ?? 0));
+    return [left + inset, right - inset];
+  });
+  return { top, rows };
 }
-
-const CHINS: Record<string, Chin> = {
-  // everything below the moustache
-  chamberlain: { top: 42, rows: [[27, 32], [25, 32], [24, 33], [23, 33], [22, 33], [22, 32], [23, 32], [24, 31]], drop: 7 },
-};
 
 const GAP = '#2a0c0c';
 const TEETH = '#efe6cf';
@@ -24,34 +29,41 @@ const TEETH = '#efe6cf';
  * cut out or its picture did not load. `size` is the picture's size in its own pixels, and it is drawn twice that size.
  */
 export function cutOutMouth(scene: Phaser.Scene, portrait: Phaser.GameObjects.Container, id: string, size: { w: number; h: number }): ((open: number) => void) | null {
-  const chin = CHINS[id];
+  const chin = chinOf(id);
   const key = `portrait-${id}`;
   if (!chin || !scene.textures.exists(key)) return null;
   const picture = scene.textures.get(key).getSourceImage() as HTMLCanvasElement;
   const zoom = picture.width / size.w;
-  const piece = (name: string, paint: (ctx: CanvasRenderingContext2D, x: number, y: number, w: number, last: boolean) => void) => {
+  const piece = (name: string, paint?: (ctx: CanvasRenderingContext2D) => void) => {
     if (!scene.textures.exists(name)) {
       const canvas = document.createElement('canvas');
       canvas.width = picture.width;
       canvas.height = picture.height;
       const ctx = canvas.getContext('2d')!;
+      ctx.imageSmoothingEnabled = false;
       ctx.scale(zoom, zoom);
-      chin.rows.forEach(([a, b], i) => paint(ctx, a, chin.top + i, b - a + 1, i === chin.rows.length - 1));
+      chin.rows.forEach(([a, b], i) => ctx.drawImage(picture, a * zoom, (chin.top + i) * zoom, (b - a + 1) * zoom, zoom, a, chin.top + i, b - a + 1, 1));
+      ctx.globalCompositeOperation = 'source-atop'; // only where there is a chin
+      paint?.(ctx);
       scene.textures.addCanvas(name, canvas);
     }
     const image = scene.add.image(-size.w, -size.h, name).setOrigin(0).setDisplaySize(size.w * 2, size.h * 2);
     portrait.addAt(image, portrait.length - 1); // under the frame
     return image;
   };
-  const gap = piece(`${key}-gap`, (ctx, x, y, w, last) => {
-    if (last) return; // only its outline
-    ctx.fillStyle = y === chin.top + 1 ? TEETH : GAP;
-    ctx.fillRect(x + 1, y, w - 2, 1);
+  const gap = piece(`${key}-gap`, (ctx) => {
+    ctx.fillStyle = GAP;
+    ctx.fillRect(0, 0, size.w, size.h);
+    const [a, b] = chin.rows[1];
+    ctx.fillStyle = TEETH;
+    ctx.fillRect(a + 1, chin.top, b - a - 1, 1);
   }).setVisible(false);
-  const jaw = piece(`${key}-chin`, (ctx, x, y, w) => ctx.drawImage(picture, x * zoom, y * zoom, w * zoom, zoom, x, y, w, 1)).setName('jaw');
+  const jaw = piece(`${key}-chin`).setName('jaw');
+  const most = id === 'chamberlain' ? SINGING_DROP : DROP;
   return (open) => {
-    const drop = Math.round(open * chin.drop);
+    const drop = Math.round(open * most);
     gap.setVisible(drop > 0);
     jaw.setY(-size.h + 2 * drop);
+    jaw.setCrop(0, 0, picture.width, picture.height - drop * zoom); // a long beard stays inside the frame
   };
 }

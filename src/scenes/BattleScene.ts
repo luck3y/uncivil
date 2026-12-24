@@ -97,7 +97,9 @@ import { getTally, recordTest, resetTally, tallyDetail, tallyLine } from '../ui/
 import { centerX, centerY, drawTerrain, drawUnitBoxes, makeArrivalArrow, makeGhostUnit, makeUnitCounter, makeUnitIcon, tileX, tileY } from '../ui/draw';
 import { frontPages, loadPicture, loadPictures, REALLY, showPapers, type FrontPage } from '../ui/newspaper';
 import { CRAB_PRINT, PAPERS } from '../scenario/papers';
-import { makeNewspaper, makePortrait } from '../ui/portraits';
+import { hasChin, talkingAt } from '../ui/chins';
+import { cutOutMouth } from '../ui/cutoutMouth';
+import { CROP, makeNewspaper, makePortrait } from '../ui/portraits';
 import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { belongsTo } from '../scenario/command';
 import { bonusFor, BONUS_EFFECT, commanderOf, moveOf, PROMOTION_BONUS, standsFirm } from '../engine/bonus';
@@ -3442,6 +3444,9 @@ export class BattleScene extends Phaser.Scene {
     this.heldStory.push(...lines.filter((l) => l.speaker !== CRAB_SPEAKER && !l.crab));
   }
 
+  /** Whoever is speaking while a crab is about, if their chin flaps (cutoutMouth.ts), and for how long they have been. */
+  private flapping: { open: (k: number) => void; text: string; ms: number } | null = null;
+
   /** Lines about the crabs already said this battle. */
   private crabQuips = new Set<string>();
 
@@ -3456,7 +3461,10 @@ export class BattleScene extends Phaser.Scene {
     if (!fresh.length) for (const l of lines) this.crabQuips.delete(l);
     const text = pick(fresh.length ? fresh : lines);
     this.crabQuips.add(text);
-    await this.playStory([{ speaker: who[Math.floor(Math.random() * who.length)].id, text, to: '', crab: true }], always);
+    // those whose chins can flap have the most to say about crabs
+    const flappers = who.filter((c) => hasChin(c.face ?? c.id));
+    const speakers = withCrabs && flappers.length ? flappers : who;
+    await this.playStory([{ speaker: speakers[Math.floor(Math.random() * speakers.length)].id, text, to: '', crab: true }], always);
   }
 
   /** A tutorial needs its dialog, so it ignores the option. */
@@ -3490,6 +3498,7 @@ export class BattleScene extends Phaser.Scene {
     this.dialogMarks.clear();
     this.dialogHidden.clear();
     this.dialogLine = line ?? null;
+    this.flapping = null;
     this.voiceLabel = null;
     this.lineMs = 0;
     this.lineTimer = null;
@@ -3580,7 +3589,11 @@ export class BattleScene extends Phaser.Scene {
     const plate = plaque(this, x + 148, y, ch.name, ch.side === 'neutral' ? 'brown' : ch.side === 'union' ? 'blue' : 'red');
     this.dialogLayer.add(plate);
     const newspaper = ch.id === 'narrator' ? makeNewspaper(this, this.state.scenario.id, this.state.turn, x + 86, y + h / 2) : null;
-    this.dialogLayer.add(newspaper ?? makePortrait(this, ch, x + 87, y + h / 2, 132));
+    const portrait = newspaper ?? makePortrait(this, ch, x + 87, y + h / 2, 132);
+    this.dialogLayer.add(portrait);
+    // with a crab about, nobody keeps their dignity
+    const open = !newspaper && !this.note && crabAlive(this.state) ? cutOutMouth(this, portrait, ch.face ?? ch.id, CROP) : null;
+    if (open) this.flapping = { open, text: line.text, ms: 0 };
     if (ch.title) this.dialogLayer.add(this.add.text(x + 152, y + 28, ch.title, { ...lettering(13), color: '#6b5d42' }));
     const body = this.add
       .text(x + 152, y + (ch.title ? 48 : 34), line.text, { ...lettering(20), color: INK, lineSpacing: 1 })
@@ -3680,6 +3693,7 @@ export class BattleScene extends Phaser.Scene {
   private repeatLine(): boolean {
     if (!this.dialogResolve || !this.dialogLine) return false;
     this.lineMs = 0; // full time to hear it again
+    if (this.flapping) this.flapping.ms = 0;
     sfx.speak(this.dialogLine.text, crabVoice(this.dialogLine.text, this.voiceOf(this.dialogLine.speaker)));
     return true;
   }
@@ -3714,6 +3728,10 @@ export class BattleScene extends Phaser.Scene {
       return this.advanceDialog();
     }
     const pace = this.player && !this.film ? this.speed : 1;
+    if (this.flapping) {
+      this.flapping.ms += delta;
+      this.flapping.open(talkingAt(this.flapping.text, this.flapping.ms, isSaying()));
+    }
     if (this.typing) {
       this.typing.shown += (delta * pace * LETTERS_PER_SECOND) / 1000;
       if (this.typing.shown >= this.typing.full.length) this.finishTyping();

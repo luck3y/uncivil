@@ -333,7 +333,7 @@ Ernst Haeckel's, from 1904 (see `src/assets/papers/CREDITS.md`).
 **Despawn crab**, under it while there is a crab, sends one crab back into the ground each time it is pressed, the newest
 first, or calls off one still on its way. A crab on the field goes on
 the crabs' own turn, at the end of the side's turn, burrowing slowly instead of acting. A commander remarks on each
-one that leaves, and when the last goes, a general on each side has a word about going back to war. While any crab is up, the eval
+one that leaves, and when the last goes, a general on each side has a word about going back to war. While any crab is up, a general who speaks has a flapping chin, cut out of the portrait (`src/ui/chins.ts` says whose, and where). While any crab is up, the eval
 bar shows, even if its rule is off: the crabs, in orange from the top, against everyone else, both armies
 together, from the foot. Hovering over it gives the chances ("Everyone else 55% to win"). It weighs the
 crabs' strength, counted double, against both armies' (`crabShare` in `src/ui/evalBar.ts`).

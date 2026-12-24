@@ -8,6 +8,7 @@
 // obituary after Petersburg in 1864; he had his men salute Gordon's when they gave up their arms at Appomattox; and
 // he was made a brevet major general for Quaker Road.
 
+import { vowelOpen } from '../ui/chins';
 import type { ParlorCue } from './parlor';
 import type { TuneDef } from './tunes';
 
@@ -93,15 +94,12 @@ export const BREVET_SECONDS = (INTRO + BARS) * BAR * EIGHTH;
 /** Seconds for a time in the song in eighths. */
 export const songTime = (eighths: number) => eighths * EIGHTH;
 
-/** How far open a mouth is for each vowel. */
-const OPEN: Record<string, number> = { a: 1, o: 0.85, i: 0.7, e: 0.6, u: 0.45, y: 0.45 };
-
 /** How far open the singer's mouth is at a time in the song, in eighths: open for most of each syllable, and shut between them. */
 export function mouthAt(t: number): number {
   // the last to have begun: a line's long last note can still be going when the next line starts
   const n = SONG.flatMap((l) => l.notes).filter((one) => t >= one.t).at(-1);
   if (!n || (t - n.t) / n.d > 0.6) return 0;
-  return OPEN[n.syllable.toLowerCase().match(/[aeiou]|y/)?.[0] ?? 'e'];
+  return vowelOpen(n.syllable);
 }
 
 /** The melody as ABC, for the synthesized band, which plays when the sampled notes can't be loaded. */
