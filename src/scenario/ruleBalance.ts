@@ -154,15 +154,15 @@ const ALWAYS: Record<string, number | [number, number]> = {
   'port-hudson-1863': 0.94,
   'brandy-station-1863': 1.017,
   'gettysburg-1863': 0.97,
-  'chattanooga-1863': 1.1,
+  'chattanooga-1863': [0.94, 0.855],
   'resaca-1864': 1.093,
   'kennesaw-1864': 1.021,
   'third-winchester-1864': 0.968,
   'cedar-creek-1864': 0.951,
   'franklin-1864': 1.03,
   'five-forks-1865': 1.019,
-  'appomattox-1865': 0.9,
-  'fort-donelson-1862': 0.905,
+  'appomattox-1865': [0.837, 0.97],
+  'fort-donelson-1862': [0.815, 0.97],
 };
 
 type Strengths = Record<Side, number>;

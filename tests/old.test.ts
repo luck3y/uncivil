@@ -26,6 +26,15 @@ describe('a replay from December 23, 2026', () => {
     expect([end.result, end.turn]).toEqual([r.result, r.turn]);
   });
 
+  it('shows no stuns or fires, which came in the day after', async () => {
+    const r = await readReplay(old('replay-2026-12-23.json'));
+    if (typeof r === 'string') throw new Error(r);
+    const since = (fires: boolean) => endOf({ ...r, fires })!.log.filter((l) => /, stunned| on fire!/.test(l)).length;
+    expect(since(true)).toBeGreaterThan(0); // the battle has guns that would
+    expect(since(false)).toBe(0);
+    expect(endOf(r)!.log.some((l) => /, stunned| on fire!/.test(l))).toBe(false);
+  });
+
   it('comes through a bug report as a code', async () => {
     const r = await readReplay(old('replay-2026-12-23.json'));
     if (typeof r === 'string') throw new Error(r);

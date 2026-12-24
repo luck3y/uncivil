@@ -24,7 +24,7 @@ export const ablazeAt = (state: GameState, at: Point): AblazeTile | undefined =>
 /** Whether this tile could catch fire. An objective never does, nor anything in a lesson, which has to go as planned. */
 export function canBurn(state: GameState, at: Point): boolean {
   const t = terrainAt(state, at.x, at.y);
-  if (!TERRAIN[t].burns || state.scenario.tutorial || ablazeAt(state, at)) return false;
+  if (!TERRAIN[t].burns || state.scenario.tutorial || state.scenario.calm || ablazeAt(state, at)) return false;
   return (t !== 'woods' || !!state.scenario.dryWoods) && !state.objectives.some((o) => same(o, at));
 }
 

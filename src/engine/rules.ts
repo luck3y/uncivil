@@ -634,7 +634,7 @@ export function attack(state: GameState, attacker: Unit, defender: Unit, outrigh
   const at = { x: defender.x, y: defender.y };
   if (usesPowder(state, attacker)) state.shotsFired = (state.shotsFired ?? 0) + 1;
   const damage = outright ? defender.hp : Math.min(defender.hp, computeDamage(state, attacker, attacker.hp, defender, defender.hp, luck));
-  const stun = stunChance(attacker, defender, damage);
+  const stun = state.scenario.calm ? 0 : stunChance(attacker, defender, damage);
   defender.hp -= damage;
   state.dealt[attacker.id] = (state.dealt[attacker.id] ?? 0) + damage;
   recordLoss(state, defender.side, defender.type, damage, defender.hp <= 0);
