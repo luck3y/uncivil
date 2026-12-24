@@ -338,7 +338,7 @@ export const CAMP: Scenario = {
       },
       {
         title: 'Cavalry: cross and charge',
-        lines: [{ speaker: 'narrator', text: 'Cavalry moves farthest of all, but woods slow it down. It is deadly against guns and other horsemen, and suffers charging infantry in cover.' }],
+        lines: [{ speaker: 'narrator', text: 'Cavalry moves farthest of all, but woods slow it down. It is deadly against guns and other horsemen, and suffers charging infantry in cover. With the advanced rule Dismounted cavalry it can also get down and take objectives on foot.' }],
         hint: 'Move the 5th U.S. Cavalry across the ford to the gold tile, choose Attack, then click the Raiders.',
         task: { unit: CAVALRY, to: { x: 4, y: 12 }, target: RAIDERS },
       },

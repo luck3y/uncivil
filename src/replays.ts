@@ -3,7 +3,7 @@
 import { UNIT_STATS } from './engine/data';
 import { ruleList } from './engine/rules';
 import { own } from './profiles';
-import type { Replay } from './replay';
+import { WORKS, type Replay } from './replay';
 import { findBattle } from './scenario/index';
 
 const KEY = 'uncivil.replays';
@@ -32,7 +32,7 @@ export function replayOk(r: unknown): r is Replay {
   const stepOk = (s: unknown) =>
     Array.isArray(s) && ['a', 'e', 'c', 't', 'd'].includes(s[0] as string) && ints(s[1]) && ints(s[2]) && s[2].length % 2 === 0 &&
     s[2].every((n, i) => n >= 0 && (i % 2 ? n <= 100 : n < ids.length)) &&
-    (s[0] !== 'a' || (s[1].length >= 4 && s[1][0] >= 0 && s[1][0] < ids.length && on(s[1][1], s[1][2]) && s[1][3] >= 0 && s[1][3] < 4 && (s[1][4] ?? 0) <= ids.length && (s[1][6] ? s[1][6] > 0 && s[1][6] <= 6 && on(s[1][7], s[1][8]) : true)));
+    (s[0] !== 'a' || (s[1].length >= 4 && s[1][0] >= 0 && s[1][0] < ids.length && on(s[1][1], s[1][2]) && s[1][3] >= 0 && s[1][3] < 4 && (s[1][4] ?? 0) <= ids.length && (s[1][6] ? s[1][6] > 0 && s[1][6] <= WORKS.length && on(s[1][7], s[1][8]) : true)));
   const specOk = (u: unknown) => isObj(u) && typeof u.id === 'string' && isSide(u.side) && typeof u.type === 'string' && u.type in UNIT_STATS && typeof u.name === 'string' && typeof u.leader === 'string' && on(u.x, u.y);
   const placeOk = (o: unknown) => isObj(o) && on(o.x, o.y) && typeof o.id === 'string' && typeof o.name === 'string' && isSide(o.owner);
   const labelOk = (l: unknown) => isObj(l) && typeof l.x === 'number' && typeof l.y === 'number' && typeof l.text === 'string';

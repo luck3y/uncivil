@@ -159,8 +159,13 @@ function goalsFor(state: GameState, u: Unit, order: AIOrder): Point[] {
   // Attack: go for capturable objectives if this side can win by capture,
   // otherwise toward the enemy army.
   const objs = state.objectives.filter((o) => o.capturedBy === u.side && o.owner !== u.side);
-  if (objs.length && u.type === 'infantry') return objs.map((o) => ({ x: o.x, y: o.y }));
+  if (objs.length && UNIT_STATS[u.type].canCapture) return objs.map((o) => ({ x: o.x, y: o.y }));
   const enemies = enemiesOf(state, u.side);
+  if (u.type === 'cavalry' && hasRule(state, 'dismount')) {
+    // riders make for one that nobody is guarding, to get down there
+    const open = objs.filter((o) => !state.units.some((v) => (v.side === u.side ? v !== u && UNIT_STATS[v.type].canCapture : fights(v)) && manhattan(v, o) <= 2));
+    if (open.length) return open.map((o) => ({ x: o.x, y: o.y }));
+  }
   // a ship makes for the one ship whose loss would win the battle
   const prize = !state.scenario.annihilation && isBoat(u) && enemies.find((e) => e.id === state.scenario.flagship?.unit);
   if (prize) return [{ x: prize.x, y: prize.y }];
@@ -433,6 +438,37 @@ export function planUnit(state: GameState, u: Unit, keepOff?: Point): UnitAction
   return bestAction(state, u, undefined, plan) ?? free();
 }
 
+/**
+ * Dismounted cavalry: whether this unit should get down at an objective that no infantry is near enough to take, or back
+ * on its horses once there is nothing left to do on foot.
+ */
+function changeHorses(state: GameState, u: Unit): UnitAction | null {
+  if (!hasRule(state, 'dismount') || (u.type !== 'cavalry' && u.type !== 'dismounted')) return null;
+  const enemies = enemiesOf(state, u.side).filter(fights);
+  const near = (p: Point) => enemies.reduce((m, e) => Math.min(m, manhattan(e, p)), 99);
+  const wanted = state.objectives.filter((o) => o.owner !== u.side && o.capturedBy === u.side);
+  if (u.type === 'dismounted') {
+    const mine = objectiveAt(state, u.x, u.y);
+    const busy = near(u) <= 2 || wanted.some((o) => manhattan(o, u) <= UNIT_STATS.dismounted.move) || (!!mine && near(u) <= 6);
+    return !busy && workTiles(state, u, u, 'mount').length ? { unitId: u.id, to: { x: u.x, y: u.y }, then: 'work', work: 'mount', at: { x: u.x, y: u.y } } : null;
+  }
+  const order = effectiveOrder(state, u);
+  if (order.kind === 'exit') return null;
+  const post = order.kind === 'hold' ? u.home : order.kind === 'defend' ? order : null;
+  const reach = reachableTiles(state, u);
+  for (const o of wanted) {
+    const holder = state.units.find((v) => v.x === o.x && v.y === o.y);
+    if ((holder && holder !== u) || !reach.has(key(o.x, o.y))) continue;
+    if (post && manhattan(post, o) > ('radius' in order ? order.radius : 0) + 1) continue;
+    // infantry that can start on it this turn is better, and quicker
+    if (state.units.some((v) => v.side === u.side && !v.acted && UNIT_STATS[v.type].canCapture && manhattan(v, o) <= UNIT_STATS[v.type].move && reachableTiles(state, v).has(key(o.x, o.y)))) continue;
+    // not if they would be shot off it before they could start
+    if (threatAt(state, u, o) * 100 > u.hp * 3 || !workTiles(state, u, o, 'dismount').length) continue;
+    return { unitId: u.id, to: { x: o.x, y: o.y }, then: 'work', work: 'dismount', at: { x: o.x, y: o.y } };
+  }
+  return null;
+}
+
 /** The best action, or the best that carries out `plan`: null if none does any more. */
 function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan): UnitAction | null {
   if (crabAlive(state)) return planVsCrab(state, u);
@@ -440,6 +476,8 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
   if (u.type === 'ordnance') return planOrdnance(state, u);
   const flames = fightFire(state, u);
   if (flames) return flames;
+  const change = keepOff || plan ? null : changeHorses(state, u);
+  if (change) return change;
   const order = effectiveOrder(state, u);
   const mortar = isMortar(state, u) ? attackRange(state, u, u) : null;
   const stats = state.scenario.unarmed?.includes(u.id) ? { ...UNIT_STATS[u.type], maxRange: 1 } : mortar ? { ...UNIT_STATS[u.type], minRange: mortar.min, maxRange: mortar.max } : UNIT_STATS[u.type];

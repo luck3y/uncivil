@@ -9,7 +9,7 @@ import type { GameState, Point, Scenario, Side, Terrain, Unit, UnitSpec, UnitTyp
 import { TERRAIN } from './data';
 
 /** Attacks a unit can make before it runs out. The kinds that are missing here never do: ships carry their own magazine. */
-export const VOLLEYS: Partial<Record<UnitType, number>> = { infantry: 4, cavalry: 4, sharpshooter: 4, engineer: 4, artillery: 3, horse: 3 };
+export const VOLLEYS: Partial<Record<UnitType, number>> = { infantry: 4, cavalry: 4, dismounted: 4, sharpshooter: 4, engineer: 4, artillery: 3, horse: 3 };
 
 /** What a unit without ammunition does to an enemy beside it, as a share of the usual. */
 export const BAYONET = 0.5;

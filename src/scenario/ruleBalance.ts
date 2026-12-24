@@ -117,6 +117,11 @@ const AMMO: Record<string, Partial<Record<Side, number>>> = {
   'winchester-1862': { union: 0.91 },
 };
 
+/** The same for Dismounted cavalry, which only matters where riders find an objective that nobody is guarding. */
+const DISMOUNT: Record<string, Partial<Record<Side, number>>> = {
+  'third-winchester-1864': { union: 0.985 },
+};
+
 type Strengths = Record<Side, number>;
 
 const weighed = (s: Scenario, factor: Strengths): Scenario => {
@@ -127,8 +132,10 @@ const weighed = (s: Scenario, factor: Strengths): Scenario => {
 /** The battle made fair for the advanced rules it is fought by. */
 export function ruledVersion(s: Scenario): Scenario {
   const ammo = s.advanced?.includes('ammo') ? AMMO[s.id] : undefined;
-  const fair = mixVersion(s);
-  return ammo ? weighed(fair, { union: 1, confederate: 1, ...ammo }) : fair;
+  const riders = s.advanced?.includes('dismount') ? DISMOUNT[s.id] : undefined;
+  let fair = mixVersion(s);
+  if (ammo) fair = weighed(fair, { union: 1, confederate: 1, ...ammo });
+  return riders ? weighed(fair, { union: 1, confederate: 1, ...riders }) : fair;
 }
 
 function mixVersion(s: Scenario): Scenario {

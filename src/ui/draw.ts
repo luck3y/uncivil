@@ -147,6 +147,15 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true,
     g.lineStyle(2.5, 0xffffff, 1).strokeCircle(-15, -16, 5.5).lineBetween(-19, -20, -11, -12);
     c.add(g);
   }
+  if (u.type === 'dismounted') {
+    // a horseshoe on its left: not infantry, they have horses to go back to
+    const g = scene.add.graphics();
+    for (const [width, color] of [[7, 0x1a1a1a], [3.5, 0xfff8e0]]) {
+      g.lineStyle(width, color, 1).beginPath().arc(-16, -1, 5, Math.PI, 0).strokePath();
+      g.lineBetween(-21, -2, -19.5, 5).lineBetween(-11, -2, -12.5, 5);
+    }
+    c.add(g);
+  }
   if (firm) {
     // a shield on its left, between the ! and the side's letter
     const g = scene.add.graphics();
@@ -219,6 +228,10 @@ function drawCounter(g: Phaser.GameObjects.Graphics, u: Unit) {
     g.lineBetween(fx + fw, fy, fx, fy + fh);
   } else if (u.type === 'cavalry') {
     g.lineBetween(fx, fy + fh, fx + fw, fy);
+  } else if (u.type === 'dismounted') {
+    // cavalry's slash, standing on two feet
+    g.lineBetween(fx, fy + fh - 5, fx + fw, fy);
+    g.fillStyle(0x1a1a1a, 1).fillRect(fx + 5, fy + fh - 4, 4, 4).fillRect(fx + fw - 9, fy + fh - 4, 4, 4);
   } else if (u.type === 'mortar') {
     // the gun's dot with an arc over it: shells that come down from above
     g.fillStyle(0x1a1a1a, 1).fillCircle(fx + fw / 2, fy + 10.5, 3);

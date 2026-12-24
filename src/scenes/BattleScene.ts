@@ -1432,6 +1432,12 @@ export class BattleScene extends Phaser.Scene {
       this.popText(cx, cy - 10, 'Put out!', '#9fd0ff');
       return this.wait(500);
     }
+    if (kind === 'dismount' || kind === 'mount') {
+      sfx.play((s, t) => (kind === 'mount' ? s.move(t, 'cavalry', 400, 2, [], true) : s.capturing(t)));
+      this.rebuildUnits();
+      this.popText(cx, cy - 10, kind === 'mount' ? 'Mounted!' : 'On foot!', '#f2d98c');
+      return this.wait(500);
+    }
     if (kind === 'burn') playEffect(this, 'explosion', cx, cy, { scale: 0.8 });
     else playEffect(this, kind === 'bridge' ? 'splash' : 'dirt', cx, cy + 6, { scale: 1 });
     sfx.play((s, t) => s.capturing(t));
@@ -2550,7 +2556,7 @@ export class BattleScene extends Phaser.Scene {
   /** Water at a ford, or dust behind horses. `x` and `y` are where the unit is coming from. */
   private kickUp(type: UnitType, to: Point, x: number, y: number) {
     if (terrainAt(this.state, to.x, to.y) === 'ford' || type === 'ironclad' || type === 'gunboat') playEffect(this, 'splash', centerX(to.x), centerY(to.y) + 8, { scale: 0.8, depth: 11 });
-    else if (type !== 'infantry' && type !== 'sharpshooter' && type !== 'engineer' && type !== 'signal' && !this.state.scenario.snow) playEffect(this, 'dust', x, y + 12, { scale: type === 'cavalry' ? 0.55 : 0.4, flip: centerX(to.x) < x, depth: 9, grow: 1.3 });
+    else if (type !== 'infantry' && type !== 'dismounted' && type !== 'sharpshooter' && type !== 'engineer' && type !== 'signal' && !this.state.scenario.snow) playEffect(this, 'dust', x, y + 12, { scale: type === 'cavalry' ? 0.55 : 0.4, flip: centerX(to.x) < x, depth: 9, grow: 1.3 });
   }
 
   /** The flash and smoke of one side's fire, and where it strikes. */
@@ -3038,6 +3044,7 @@ export class BattleScene extends Phaser.Scene {
       const stars = veteranStars(this.state, focus);
       if (stars) out.push(`Veteran ${'★'.repeat(stars)}  ·  +${Math.round(stars * VETERAN_BONUS * 100)}% damage`);
       if (!firing) out.push(`${isAground(this.state, focus) ? 'Cannot move' : `Move ${moveOf(this.state, focus)}`}  ·  ${r.max < r.min ? 'Cannot fight' : `Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}`}${focus.acted ? '  ·  done' : ''}`);
+      if (!firing && hasRule(this.state, 'dismount') && (focus.type === 'cavalry' || focus.type === 'dismounted')) out.push(focus.type === 'cavalry' ? 'Mounted  ·  can dismount' : 'On foot  ·  can mount up again');
       const both = moveAndAttack(this.state, focus);
       if (both && !firing) out.push(both);
       const armor = armorOf(this.state, focus);

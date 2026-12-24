@@ -46,6 +46,7 @@ const yesNo = (b: boolean) => (b ? 'Yes' : 'No');
 
 /** The battles a kind of unit is in. */
 function seenIn(type: UnitType): string {
+  if (type === 'dismounted') return 'Wherever there is cavalry, with the rule Dismounted cavalry on';
   if (type === 'ordnance') return 'The tutorial, and nearly every battle fought by the Ammunition rule';
   const names = BATTLES.filter((b) => [...b.units, ...b.reinforcements.flatMap((r) => r.units)].some((u) => u.type === type)).map((b) => b.title);
   if (!names.length) return 'The tutorial, and some random battles';
@@ -304,8 +305,10 @@ export class UnitsScene extends Phaser.Scene {
     heading(dx, y0, 280, 'Damage in the open');
     put(dx + 210, y0 + 3, 'does', 13, FAINT).setOrigin(1, 0);
     put(dx + 280, y0 + 3, 'takes', 13, FAINT).setOrigin(1, 0);
+    const gy = TOP + 434; // where the part about the ground starts
+    const step = Math.min(19, (gy - 6 - y0 - 28) / TYPES.length);
     TYPES.forEach((other, i) => {
-      const y = y0 + 30 + i * 19;
+      const y = y0 + 28 + i * step;
       put(dx, y, UNIT_STATS[other].label, 14);
       put(dx + 210, y, damageRange(type, other), 14, INK, 'bold').setOrigin(1, 0);
       put(dx + 280, y, damageRange(other, type), 14, INK, 'bold').setOrigin(1, 0);
@@ -321,7 +324,6 @@ export class UnitsScene extends Phaser.Scene {
     }
 
     // --- the ground ---
-    const gy = TOP + 434;
     heading(left, gy, right - left, 'Ground');
     const ground = (Object.keys(TERRAIN) as Terrain[]).filter((t) => t !== 'objective');
     const col = (right - left - 96) / ground.length;

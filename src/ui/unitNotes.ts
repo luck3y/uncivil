@@ -21,7 +21,7 @@ export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
   infantry: {
     group: 'Field arms',
     tips: [
-      'Bring it to the objective: nothing else can take one.',
+      'Bring it to the objective: nothing else can take one, but for cavalry on foot if that rule is on.',
       'Defend from woods, hills and walls. Attack after the guns have.',
       'It fires back with the strength it had before it was hit, so a frontal attack hurts both sides.',
     ],
@@ -32,6 +32,15 @@ export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
       'Ride around the line and get in among the guns.',
       'Leave infantry in cover alone. Horses do not like fences, and riders like them less.',
       'Woods and hills cost it two steps each.',
+    ],
+  },
+  dismounted: {
+    group: 'Field arms',
+    also: 'Only under the advanced rule Dismounted cavalry.',
+    tips: [
+      'Ride to an objective ahead of the infantry and get down there. Next turn you can start taking it.',
+      'Hold on until the infantry comes. They hit less hard than infantry, and are no better at being hit.',
+      'Getting down or up takes the turn, so do neither with the enemy beside you.',
     ],
   },
   artillery: {

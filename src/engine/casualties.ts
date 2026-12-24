@@ -10,6 +10,7 @@ import type { GameState, Scenario, Side, UnitType } from './types';
 const MEN: Record<UnitType, number> = {
   infantry: 1500,
   cavalry: 900,
+  dismounted: 900,
   artillery: 300,
   horse: 250,
   sharpshooter: 500,

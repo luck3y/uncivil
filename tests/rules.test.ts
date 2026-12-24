@@ -6,7 +6,7 @@ import { UNIT_STATS } from '../src/engine/data';
 import { nextAIAction } from '../src/engine/ai';
 import { BATTLES } from '../src/scenario/index';
 import type { Scenario, UnitSpec, UnitType } from '../src/engine/types';
-import { aidLeft } from '../src/engine/works';
+import { aidLeft, workOptions } from '../src/engine/works';
 import { field, the, u } from './field';
 
 const open = (w: number, h = 3) => Array.from({ length: h }, () => '.'.repeat(w));
@@ -302,5 +302,61 @@ describe('undo', () => {
     expect(plain(s)).toBe(before);
     performAction(s, order);
     expect(plain(s)).toBe(after);
+  });
+});
+
+describe('dismounted cavalry', () => {
+  const objectives: Scenario['objectives'] = [{ id: 'mill', name: 'The mill', x: 4, y: 0, owner: 'confederate', capturedBy: 'union' }];
+  const riders = () => field(open(12), [u('cav', 'union', 0, 0, 'cavalry', 80), u('foe', 'confederate', 11, 2)], { objectives, advanced: ['dismount'] });
+  const here = (x: number, y: number) => ({ to: { x, y }, then: 'work' as const, at: { x, y } });
+
+  it('gets down after a ride, takes the objective from its next turn, and mounts up again', () => {
+    const s = riders();
+    expect(performAction(s, { unitId: 'cav', work: 'dismount', ...here(4, 0) }).work).toBeTruthy();
+    expect(the(s, 'cav')).toMatchObject({ type: 'dismounted', x: 4, y: 0, hp: 80, acted: true });
+    expect(performAction(s, { unitId: 'cav', to: { x: 4, y: 0 }, then: 'capture' }).ok).toBe(false);
+    endTurn(s);
+    endTurn(s);
+    expect(reachableTiles(s, the(s, 'cav')).has('7,0')).toBe(true);
+    expect(reachableTiles(s, the(s, 'cav')).has('8,0')).toBe(false);
+    performAction(s, { unitId: 'cav', to: { x: 4, y: 0 }, then: 'capture' });
+    expect(s.objectives[0].capturePoints).toBe(12);
+    endTurn(s);
+    endTurn(s);
+    performAction(s, { unitId: 'cav', work: 'mount', ...here(4, 0) });
+    expect(the(s, 'cav')).toMatchObject({ type: 'cavalry', acted: true });
+  });
+
+  it('needs the rule, and cavalry that has not acted', () => {
+    const kinds = (s: ReturnType<typeof field>, id: string) => workOptions(s, the(s, id), the(s, id)).map((o) => o.kind);
+    expect(kinds(riders(), 'cav')).toEqual(['dismount']);
+    expect(kinds(field(open(12), [u('cav', 'union', 0, 0, 'cavalry')]), 'cav')).toEqual([]);
+    expect(kinds(field(open(12), [u('inf', 'union', 0, 0)], { advanced: ['dismount'] }), 'inf')).toEqual([]);
+    const tired = riders();
+    the(tired, 'cav').acted = true;
+    expect(kinds(tired, 'cav')).toEqual([]);
+  });
+
+  it('hits infantry less hard than infantry does, and has no better armor', () => {
+    const s = field(open(3), [u('foot', 'union', 0, 0, 'dismounted'), u('inf', 'union', 0, 1), u('foe', 'confederate', 1, 0)]);
+    const hit = (a: string, b: string) => computeDamage(s, the(s, a), 100, the(s, b), 100, 5);
+    expect(hit('foot', 'foe')).toBeLessThan(hit('inf', 'foe'));
+    expect(hit('foe', 'foot')).toBe(hit('foe', 'inf'));
+  });
+
+  it('is what the computer does at an open objective without infantry near, and it takes it', () => {
+    const s = riders();
+    expect(nextAIAction(s)).toMatchObject({ unitId: 'cav', then: 'work', work: 'dismount', to: { x: 4, y: 0 } });
+    performAction(s, nextAIAction(s)!);
+    endTurn(s);
+    endTurn(s);
+    expect(nextAIAction(s)).toMatchObject({ unitId: 'cav', then: 'capture' });
+    const plain = field(open(12), [u('cav', 'union', 0, 0, 'cavalry'), u('foe', 'confederate', 11, 2)], { objectives });
+    expect(nextAIAction(plain)?.then).not.toBe('work');
+  });
+
+  it('mounts up again, in the hands of the computer, when it has nothing to do on foot', () => {
+    const s = field(open(20), [u('foot', 'union', 0, 0, 'dismounted'), u('foe', 'confederate', 19, 2)], { advanced: ['dismount'] });
+    expect(nextAIAction(s)).toMatchObject({ unitId: 'foot', then: 'work', work: 'mount' });
   });
 });

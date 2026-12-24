@@ -1,0 +1,1 @@
+Put together by scripts/build_dismounted.py from union-infantry-poses.png and union-cavalry-poses.png: a soldier in front of his horse. No new art was generated.

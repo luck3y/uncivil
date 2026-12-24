@@ -1,23 +1,23 @@
-// Engineers' work: laying bridges, burning them, and digging earthworks. And the ambulances', tending the wounded.
-// Each is a turn's work for engineers who have not moved, on a tile next to them
+// Engineers' work: laying bridges, burning them, and digging earthworks. And the ambulances', tending the wounded,
+// and the cavalry's, getting off their horses and on again. The engineers' is a turn's work for those who have not moved, on a tile next to them
 // (or, for earthworks, the tile they stand on). The changes are kept in
 // state.works, so a saved battle can put them back on the map.
 
 import { blazing, fireNear } from './blaze';
 import { crabAlive } from './crab';
 import { recordLoss } from './casualties';
-import { AID_LIMIT, AID_STRENGTH, BLAST_DAMAGE, BLAST_EDGE_DAMAGE, BLAST_REACH } from './data';
-import { checkVictory, fights, inBounds, isBoat, key, manhattan, neighbors, terrainAt, unitAt } from './rules';
+import { AID_LIMIT, AID_STRENGTH, BLAST_DAMAGE, BLAST_EDGE_DAMAGE, BLAST_REACH, TERRAIN } from './data';
+import { checkVictory, fights, hasRule, inBounds, isBoat, key, manhattan, neighbors, terrainAt, unitAt } from './rules';
 import type { GameState, Point, Side, Terrain, Unit, Work } from './types';
 
-export type WorkKind = 'bridge' | 'burn' | 'dig' | 'mine' | 'tend' | 'douse';
+export type WorkKind = 'bridge' | 'burn' | 'dig' | 'mine' | 'tend' | 'douse' | 'dismount' | 'mount';
 
 /** Water a bridge can be laid over. */
 const BRIDGEABLE: Terrain[] = ['river', 'water'];
 /** Open ground, trees or a road that earthworks can be dug across. */
 const DIGGABLE: Terrain[] = ['plain', 'woods', 'road'];
 
-export const WORK_LABEL: Record<WorkKind, string> = { bridge: 'Lay bridge', burn: 'Burn bridge', dig: 'Dig in', mine: 'Fire mine', tend: 'Tend wounded', douse: 'Put out fire' };
+export const WORK_LABEL: Record<WorkKind, string> = { bridge: 'Lay bridge', burn: 'Burn bridge', dig: 'Dig in', mine: 'Fire mine', tend: 'Tend wounded', douse: 'Put out fire', dismount: 'Dismount', mount: 'Mount up' };
 
 export const WORK_HELP: Record<WorkKind, string> = {
   bridge: 'Lay a pontoon bridge on the creek or deep water next to the engineers. Anyone can cross it from next turn. Wide water takes a bridge a tile at a time.',
@@ -26,6 +26,8 @@ export const WORK_HELP: Record<WorkKind, string> = {
   mine: 'Light the fuse. The enemy on top of the mine is all but wiped out, those beside it are hurt, and all within 3 tiles are stunned: they cannot fire back, or do anything on their next turn. It leaves a deep crater, which is a bad place to stop.',
   tend: `Bring wounded men of a unit beside the ambulance back to the ranks: up to ${AID_STRENGTH / 10} strength, never more than it started with. It must not have attacked this turn, and it rests until the next. An ambulance can do this ${AID_LIMIT} times in a battle.`,
   douse: 'Put out a fire in the barracks, here or next door. Infantry and engineers can do it after moving. If too much burns at once, the fire reaches the powder magazine.',
+  dismount: 'Get down and fight on foot from next turn: 3 tiles a turn, and able to take objectives, but with weaker hits than infantry. The unit is done for this turn.',
+  mount: 'Back on the horses: from next turn the unit rides as cavalry again, and can no longer take objectives. It is done for this turn.',
 };
 
 /** Whether this unit can work this turn from `from`: engineers who have not moved and stay put. */
@@ -48,9 +50,14 @@ function patients(state: GameState, u: Unit, from: Point): Point[] {
   });
 }
 
+/** Whether this unit could get off its horses, or on them, at `at`: after moving too, and only where it can be both. */
+const canChange = (state: GameState, u: Unit, at: Point, from: 'cavalry' | 'dismounted'): boolean =>
+  u.type === from && !u.acted && hasRule(state, 'dismount') && !crabAlive(state) && (['cavalry', 'dismounted'] as const).every((t) => isFinite(TERRAIN[terrainAt(state, at.x, at.y)].cost[t]));
+
 /** The tiles this unit could do this kind of work on from `from`. */
 export function workTiles(state: GameState, u: Unit, from: Point, kind: WorkKind): Point[] {
   if (kind === 'tend') return patients(state, u, from);
+  if (kind === 'dismount' || kind === 'mount') return canChange(state, u, from, kind === 'mount' ? 'dismounted' : 'cavalry') ? [from] : [];
   if (kind === 'douse') return crabAlive(state) ? [] : fireNear(state, u, from);
   if (!canWorkFrom(state, u, from)) return [];
   const around = neighbors(state, from.x, from.y);
@@ -97,7 +104,7 @@ function fireMine(state: GameState, u: Unit): Work {
 
 /** Every kind of work the unit could do from `from`, with its tiles. */
 export function workOptions(state: GameState, u: Unit, from: Point): { kind: WorkKind; tiles: Point[] }[] {
-  return (['douse', 'tend', 'mine', 'bridge', 'burn', 'dig'] as WorkKind[]).map((kind) => ({ kind, tiles: workTiles(state, u, from, kind) })).filter((o) => o.tiles.length);
+  return (['douse', 'tend', 'mine', 'bridge', 'burn', 'dig', 'dismount', 'mount'] as WorkKind[]).map((kind) => ({ kind, tiles: workTiles(state, u, from, kind) })).filter((o) => o.tiles.length);
 }
 
 /** What a burned bridge leaves: deep water if it was laid on it or stands in it, else a creek. */
@@ -130,6 +137,12 @@ export function doWork(state: GameState, u: Unit, kind: WorkKind, at: Point): Wo
   if (!inBounds(state, at.x, at.y) || !workTiles(state, u, { x: u.x, y: u.y }, kind).some((p) => p.x === at.x && p.y === at.y)) return null;
   if (kind === 'mine') return fireMine(state, u);
   const was = terrainAt(state, at.x, at.y);
+  if (kind === 'dismount' || kind === 'mount') {
+    u.type = kind === 'mount' ? 'cavalry' : 'dismounted';
+    u.acted = u.moved = true;
+    state.log.push(`${u.name} ${kind === 'mount' ? 'mounts up' : 'dismounts'}.`);
+    return { x: at.x, y: at.y, terrain: was, was };
+  }
   if (kind === 'douse') {
     // the ground stays as it is, so this is not kept in state.works
     state.blaze = blazing(state).filter((b) => b.x !== at.x || b.y !== at.y);

@@ -9,7 +9,7 @@ import { INK, lettering } from './theme';
 import { onPoint } from './touch';
 
 /** The few that are easily lost come before the many. */
-const ORDER: UnitType[] = ['artillery', 'horse', 'mortar', 'ironclad', 'gunboat', 'cavalry', 'sharpshooter', 'engineer', 'signal', 'ambulance', 'ordnance', 'wagon', 'civilian', 'infantry'];
+const ORDER: UnitType[] = ['artillery', 'horse', 'mortar', 'ironclad', 'gunboat', 'cavalry', 'dismounted', 'sharpshooter', 'engineer', 'signal', 'ambulance', 'ordnance', 'wagon', 'civilian', 'infantry'];
 
 export const inOrder = (units: Unit[]): Unit[] => ORDER.flatMap((t) => units.filter((u) => u.type === t));
 

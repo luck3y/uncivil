@@ -55,7 +55,7 @@ export interface Replay {
 }
 
 const DOES: UnitAction['then'][] = ['attack', 'capture', 'wait', 'work'];
-const WORKS = ['bridge', 'burn', 'dig', 'mine', 'tend', 'douse'] as const;
+export const WORKS = ['bridge', 'burn', 'dig', 'mine', 'tend', 'douse', 'dismount', 'mount'] as const;
 
 export interface HowFought {
   battle: string;

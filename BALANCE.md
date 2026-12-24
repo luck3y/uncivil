@@ -99,6 +99,11 @@ only, 40 games a battle, so its mixes with Zones of control and Flanking are not
 Outside the range still: the Crater (about 18% Union, and 80% with half a percent more) and, by a little, Prairie Grove
 (27%). The wagons count for nothing in strength or in getting off the map; when they still did, the battles with a way off swung wildly.
 
+**Dismounted cavalry** hardly moves the battles between computers: most objectives are guarded, or infantry is nearer. The
+computer gets down at Third Winchester, the Wilderness and Westport. The first went from 53% to 71% Union in 160 games, so it has
+a handicap (`DISMOUNT` in `ruleBalance.ts`) that makes it 48%; the others stayed fair (41% of 100 and 55% of 80). It was
+measured with the standard rules only, and does not count what a person can do with it.
+
 **Scouts' report** has no handicaps. With the computer keeping to the plans that were seen, in 20 games of each battle
 the Union did 4 points worse on average when it was the one, and the Confederates no worse. Single battles moved by up to
 85 points, either way, as they do after any small change. It does not count what a person does with the news, which

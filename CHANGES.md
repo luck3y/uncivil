@@ -4,6 +4,7 @@ The major changes to how the game plays, the latest first. The main menu shows t
 
 ## December 23, 2026
 
+- Dismounted cavalry, a new advanced rule, off until you turn it on: cavalry can get down and take objectives on foot. It is slower then, and hits less hard than infantry. Getting down, or back up, takes its turn
 - Campaign medals: finish a campaign and it gets a medal, with the average of its battles' stars, always rounded down
 - The eval bar is much better at telling who is winning: it now plays the battle on from where it stands, many times over, and shows how often each side wins
 - Find your units: the side panel lists them by kind and shows which have acted, two arrows over End Turn go through them one by one, and a double-click on a unit shows all of its kind

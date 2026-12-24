@@ -25,7 +25,7 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     guns: false,
     canCapture: true,
     value: 10,
-    description: 'The backbone of the army. Slow, sturdy, and the only arm that can seize objectives.',
+    description: 'The backbone of the army. Slow, sturdy, and the arm that seizes objectives.',
   },
   cavalry: {
     label: 'Cavalry',
@@ -37,6 +37,18 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     canCapture: false,
     value: 11,
     description: 'Fast and deadly against guns and flanks, but suffers charging formed infantry in cover.',
+  },
+  // cavalry on foot, under the Dismounted cavalry rule: one man in four is holding the horses
+  dismounted: {
+    label: 'Dismounted Cavalry',
+    move: 3,
+    minRange: 1,
+    maxRange: 1,
+    indirect: false,
+    guns: false,
+    canCapture: true,
+    value: 10,
+    description: 'Cavalry fighting on foot. They walk like infantry and can seize objectives, but hit less hard: one man in four is behind the line, holding the horses.',
   },
   artillery: {
     label: 'Artillery',
@@ -181,26 +193,28 @@ export const AID_LIMIT = 4;
  * on open ground. Rows are attackers, columns are defenders.
  */
 export const BASE_DAMAGE: Record<UnitType, Record<UnitType, number>> = {
-  infantry: { infantry: 40, cavalry: 45, artillery: 55, horse: 55, sharpshooter: 45, civilian: 60, wagon: 60, ordnance: 60, engineer: 50, signal: 60, ambulance: 60, ironclad: 12, gunboat: 30, mortar: 55 },
-  cavalry: { infantry: 30, cavalry: 40, artillery: 60, horse: 60, sharpshooter: 60, civilian: 70, wagon: 70, ordnance: 70, engineer: 55, signal: 65, ambulance: 70, ironclad: 6, gunboat: 20, mortar: 60 },
-  artillery: { infantry: 45, cavalry: 45, artillery: 40, horse: 40, sharpshooter: 35, civilian: 60, wagon: 60, ordnance: 60, engineer: 50, signal: 60, ambulance: 60, ironclad: 30, gunboat: 55, mortar: 40 },
+  infantry: { infantry: 40, cavalry: 45, dismounted: 40, artillery: 55, horse: 55, sharpshooter: 45, civilian: 60, wagon: 60, ordnance: 60, engineer: 50, signal: 60, ambulance: 60, ironclad: 12, gunboat: 30, mortar: 55 },
+  cavalry: { infantry: 30, cavalry: 40, dismounted: 30, artillery: 60, horse: 60, sharpshooter: 60, civilian: 70, wagon: 70, ordnance: 70, engineer: 55, signal: 65, ambulance: 70, ironclad: 6, gunboat: 20, mortar: 60 },
+  // carbines, and a quarter of the men with the horses
+  dismounted: { infantry: 30, cavalry: 36, dismounted: 30, artillery: 42, horse: 42, sharpshooter: 36, civilian: 60, wagon: 60, ordnance: 60, engineer: 42, signal: 60, ambulance: 60, ironclad: 8, gunboat: 20, mortar: 42 },
+  artillery: { infantry: 45, cavalry: 45, dismounted: 45, artillery: 40, horse: 40, sharpshooter: 35, civilian: 60, wagon: 60, ordnance: 60, engineer: 50, signal: 60, ambulance: 60, ironclad: 30, gunboat: 55, mortar: 40 },
   // lighter guns than the field batteries
-  horse: { infantry: 38, cavalry: 40, artillery: 35, horse: 35, sharpshooter: 35, civilian: 55, wagon: 55, ordnance: 55, engineer: 45, signal: 55, ambulance: 55, ironclad: 22, gunboat: 45, mortar: 35 },
+  horse: { infantry: 38, cavalry: 40, dismounted: 38, artillery: 35, horse: 35, sharpshooter: 35, civilian: 55, wagon: 55, ordnance: 55, engineer: 45, signal: 55, ambulance: 55, ironclad: 22, gunboat: 45, mortar: 35 },
   // few rifles, but aimed: deadly to gun crews, a nuisance to a line of battle
-  sharpshooter: { infantry: 25, cavalry: 25, artillery: 55, horse: 55, sharpshooter: 30, civilian: 45, wagon: 45, ordnance: 45, engineer: 50, signal: 60, ambulance: 45, ironclad: 10, gunboat: 30, mortar: 55 },
+  sharpshooter: { infantry: 25, cavalry: 25, dismounted: 25, artillery: 55, horse: 55, sharpshooter: 30, civilian: 45, wagon: 45, ordnance: 45, engineer: 50, signal: 60, ambulance: 45, ironclad: 10, gunboat: 30, mortar: 55 },
   // civilians cannot fight
-  civilian: { infantry: 0, cavalry: 0, artillery: 0, horse: 0, sharpshooter: 0, civilian: 0, wagon: 0, ordnance: 0, engineer: 0, signal: 0, ambulance: 0, ironclad: 0, gunboat: 0, mortar: 0 },
-  wagon: { infantry: 0, cavalry: 0, artillery: 0, horse: 0, sharpshooter: 0, civilian: 0, wagon: 0, ordnance: 0, engineer: 0, signal: 0, ambulance: 0, ironclad: 0, gunboat: 0, mortar: 0 },
-  signal: { infantry: 0, cavalry: 0, artillery: 0, horse: 0, sharpshooter: 0, civilian: 0, wagon: 0, ordnance: 0, engineer: 0, signal: 0, ambulance: 0, ironclad: 0, gunboat: 0, mortar: 0 },
-  ambulance: { infantry: 0, cavalry: 0, artillery: 0, horse: 0, sharpshooter: 0, civilian: 0, wagon: 0, ordnance: 0, engineer: 0, signal: 0, ambulance: 0, ironclad: 0, gunboat: 0, mortar: 0 },
-  ordnance: { infantry: 0, cavalry: 0, artillery: 0, horse: 0, sharpshooter: 0, civilian: 0, wagon: 0, ordnance: 0, engineer: 0, signal: 0, ambulance: 0, ironclad: 0, gunboat: 0, mortar: 0 },
+  civilian: { infantry: 0, cavalry: 0, dismounted: 0, artillery: 0, horse: 0, sharpshooter: 0, civilian: 0, wagon: 0, ordnance: 0, engineer: 0, signal: 0, ambulance: 0, ironclad: 0, gunboat: 0, mortar: 0 },
+  wagon: { infantry: 0, cavalry: 0, dismounted: 0, artillery: 0, horse: 0, sharpshooter: 0, civilian: 0, wagon: 0, ordnance: 0, engineer: 0, signal: 0, ambulance: 0, ironclad: 0, gunboat: 0, mortar: 0 },
+  signal: { infantry: 0, cavalry: 0, dismounted: 0, artillery: 0, horse: 0, sharpshooter: 0, civilian: 0, wagon: 0, ordnance: 0, engineer: 0, signal: 0, ambulance: 0, ironclad: 0, gunboat: 0, mortar: 0 },
+  ambulance: { infantry: 0, cavalry: 0, dismounted: 0, artillery: 0, horse: 0, sharpshooter: 0, civilian: 0, wagon: 0, ordnance: 0, engineer: 0, signal: 0, ambulance: 0, ironclad: 0, gunboat: 0, mortar: 0 },
+  ordnance: { infantry: 0, cavalry: 0, dismounted: 0, artillery: 0, horse: 0, sharpshooter: 0, civilian: 0, wagon: 0, ordnance: 0, engineer: 0, signal: 0, ambulance: 0, ironclad: 0, gunboat: 0, mortar: 0 },
   // heavy naval guns
-  ironclad: { infantry: 36, cavalry: 36, artillery: 38, horse: 38, sharpshooter: 32, civilian: 60, wagon: 60, ordnance: 60, engineer: 45, signal: 55, ambulance: 60, ironclad: 25, gunboat: 45, mortar: 38 },
-  gunboat: { infantry: 28, cavalry: 28, artillery: 30, horse: 30, sharpshooter: 25, civilian: 50, wagon: 50, ordnance: 50, engineer: 36, signal: 45, ambulance: 50, ironclad: 12, gunboat: 32, mortar: 30 },
+  ironclad: { infantry: 36, cavalry: 36, dismounted: 36, artillery: 38, horse: 38, sharpshooter: 32, civilian: 60, wagon: 60, ordnance: 60, engineer: 45, signal: 55, ambulance: 60, ironclad: 25, gunboat: 45, mortar: 38 },
+  gunboat: { infantry: 28, cavalry: 28, dismounted: 28, artillery: 30, horse: 30, sharpshooter: 25, civilian: 50, wagon: 50, ordnance: 50, engineer: 36, signal: 45, ambulance: 50, ironclad: 12, gunboat: 32, mortar: 30 },
   // heavy shells dropped from above; a ship under way is hard to hit with one
-  mortar: { infantry: 38, cavalry: 30, artillery: 45, horse: 40, sharpshooter: 35, civilian: 55, wagon: 55, ordnance: 55, engineer: 45, signal: 55, ambulance: 55, ironclad: 20, gunboat: 25, mortar: 42 },
+  mortar: { infantry: 38, cavalry: 30, dismounted: 38, artillery: 45, horse: 40, sharpshooter: 35, civilian: 55, wagon: 55, ordnance: 55, engineer: 45, signal: 55, ambulance: 55, ironclad: 20, gunboat: 25, mortar: 42 },
   // a few rifles among the shovels
-  engineer: { infantry: 20, cavalry: 22, artillery: 30, horse: 30, sharpshooter: 22, civilian: 40, wagon: 40, ordnance: 40, engineer: 25, signal: 35, ambulance: 40, ironclad: 6, gunboat: 15, mortar: 30 },
+  engineer: { infantry: 20, cavalry: 22, dismounted: 20, artillery: 30, horse: 30, sharpshooter: 22, civilian: 40, wagon: 40, ordnance: 40, engineer: 25, signal: 35, ambulance: 40, ironclad: 6, gunboat: 15, mortar: 30 },
 };
 
 export interface TerrainInfo {
@@ -214,29 +228,29 @@ export interface TerrainInfo {
 const I = Infinity;
 
 export const TERRAIN: Record<Terrain, TerrainInfo> = {
-  plain: { label: 'Fields', defense: 1, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
-  road: { label: 'Road', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
-  rail: { label: 'Railroad', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
-  woods: { label: 'Woods', defense: 2, cost: { infantry: 1, cavalry: 2, artillery: 2, horse: 2, sharpshooter: 1, civilian: 1, wagon: 2, ordnance: 2, engineer: 1, signal: 1, ambulance: 2, ironclad: I, gunboat: I, mortar: 2 } },
-  hill: { label: 'Hill', defense: 3, cost: { infantry: 2, cavalry: 2, artillery: 2, horse: 2, sharpshooter: 2, civilian: 2, wagon: 2, ordnance: 2, engineer: 2, signal: 2, ambulance: 2, ironclad: I, gunboat: I, mortar: 2 } },
-  river: { label: 'Creek', defense: 0, cost: { infantry: I, cavalry: I, artillery: I, horse: I, sharpshooter: I, civilian: I, wagon: I, ordnance: I, engineer: I, signal: I, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
-  water: { label: 'Deep water', defense: 0, cost: { infantry: I, cavalry: I, artillery: I, horse: I, sharpshooter: I, civilian: I, wagon: I, ordnance: I, engineer: I, signal: I, ambulance: I, ironclad: 1, gunboat: 1, mortar: I } },
+  plain: { label: 'Fields', defense: 1, cost: { infantry: 1, cavalry: 1, dismounted: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
+  road: { label: 'Road', defense: 0, cost: { infantry: 1, cavalry: 1, dismounted: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
+  rail: { label: 'Railroad', defense: 0, cost: { infantry: 1, cavalry: 1, dismounted: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
+  woods: { label: 'Woods', defense: 2, cost: { infantry: 1, cavalry: 2, dismounted: 1, artillery: 2, horse: 2, sharpshooter: 1, civilian: 1, wagon: 2, ordnance: 2, engineer: 1, signal: 1, ambulance: 2, ironclad: I, gunboat: I, mortar: 2 } },
+  hill: { label: 'Hill', defense: 3, cost: { infantry: 2, cavalry: 2, dismounted: 2, artillery: 2, horse: 2, sharpshooter: 2, civilian: 2, wagon: 2, ordnance: 2, engineer: 2, signal: 2, ambulance: 2, ironclad: I, gunboat: I, mortar: 2 } },
+  river: { label: 'Creek', defense: 0, cost: { infantry: I, cavalry: I, dismounted: I, artillery: I, horse: I, sharpshooter: I, civilian: I, wagon: I, ordnance: I, engineer: I, signal: I, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
+  water: { label: 'Deep water', defense: 0, cost: { infantry: I, cavalry: I, dismounted: I, artillery: I, horse: I, sharpshooter: I, civilian: I, wagon: I, ordnance: I, engineer: I, signal: I, ambulance: I, ironclad: 1, gunboat: 1, mortar: I } },
   // only ships go there, slowly; see strikeMine in rules.ts
-  mines: { label: 'Torpedoes', defense: 0, cost: { infantry: I, cavalry: I, artillery: I, horse: I, sharpshooter: I, civilian: I, wagon: I, ordnance: I, engineer: I, signal: I, ambulance: I, ironclad: 2, gunboat: 2, mortar: I } },
+  mines: { label: 'Torpedoes', defense: 0, cost: { infantry: I, cavalry: I, dismounted: I, artillery: I, horse: I, sharpshooter: I, civilian: I, wagon: I, ordnance: I, engineer: I, signal: I, ambulance: I, ironclad: 2, gunboat: 2, mortar: I } },
   // a ship can shove through between the hulks, but it takes nearly all of her turn
-  chain: { label: 'Chain of hulks', defense: 0, cost: { infantry: I, cavalry: I, artillery: I, horse: I, sharpshooter: I, civilian: I, wagon: I, ordnance: I, engineer: I, signal: I, ambulance: I, ironclad: I, gunboat: 4, mortar: I } },
-  ford: { label: 'Ford', defense: 0, cost: { infantry: 2, cavalry: 2, artillery: 3, horse: 3, sharpshooter: 2, civilian: 2, wagon: 3, ordnance: 3, engineer: 2, signal: 2, ambulance: 3, ironclad: I, gunboat: I, mortar: 2 } },
-  bridge: { label: 'Bridge', defense: 0, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
-  house: { label: 'Farmhouse', defense: 2, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
-  town: { label: 'Village', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
-  lane: { label: 'Sunken road', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
-  fort: { label: 'Fort wall', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
-  works: { label: 'Earthworks', defense: 3, cost: { infantry: 1, cavalry: 2, artillery: 2, horse: 2, sharpshooter: 1, civilian: 1, wagon: 2, ordnance: 2, engineer: 1, signal: 1, ambulance: 2, ironclad: I, gunboat: I, mortar: 2 } },
-  crater: { label: 'Crater', defense: 0, cost: { infantry: 3, cavalry: I, artillery: I, horse: I, sharpshooter: 3, civilian: I, wagon: I, ordnance: I, engineer: 3, signal: 3, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
-  ditch: { label: 'Ditch', defense: 0, cost: { infantry: 2, cavalry: I, artillery: I, horse: I, sharpshooter: 2, civilian: I, wagon: I, ordnance: I, engineer: 2, signal: 2, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
-  wire: { label: 'Stumps and wire', defense: 0, cost: { infantry: 2, cavalry: 3, artillery: I, horse: I, sharpshooter: 2, civilian: 2, wagon: I, ordnance: I, engineer: 1, signal: 2, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
-  mud: { label: 'Deep mud', defense: 0, cost: { infantry: 2, cavalry: 3, artillery: 3, horse: 3, sharpshooter: 2, civilian: 2, wagon: I, ordnance: I, engineer: 2, signal: 2, ambulance: 3, ironclad: I, gunboat: I, mortar: 3 } },
-  objective: { label: 'Objective', defense: 3, cost: { infantry: 1, cavalry: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
+  chain: { label: 'Chain of hulks', defense: 0, cost: { infantry: I, cavalry: I, dismounted: I, artillery: I, horse: I, sharpshooter: I, civilian: I, wagon: I, ordnance: I, engineer: I, signal: I, ambulance: I, ironclad: I, gunboat: 4, mortar: I } },
+  ford: { label: 'Ford', defense: 0, cost: { infantry: 2, cavalry: 2, dismounted: 2, artillery: 3, horse: 3, sharpshooter: 2, civilian: 2, wagon: 3, ordnance: 3, engineer: 2, signal: 2, ambulance: 3, ironclad: I, gunboat: I, mortar: 2 } },
+  bridge: { label: 'Bridge', defense: 0, cost: { infantry: 1, cavalry: 1, dismounted: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
+  house: { label: 'Farmhouse', defense: 2, cost: { infantry: 1, cavalry: 1, dismounted: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
+  town: { label: 'Village', defense: 3, cost: { infantry: 1, cavalry: 1, dismounted: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
+  lane: { label: 'Sunken road', defense: 3, cost: { infantry: 1, cavalry: 1, dismounted: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
+  fort: { label: 'Fort wall', defense: 3, cost: { infantry: 1, cavalry: 1, dismounted: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
+  works: { label: 'Earthworks', defense: 3, cost: { infantry: 1, cavalry: 2, dismounted: 1, artillery: 2, horse: 2, sharpshooter: 1, civilian: 1, wagon: 2, ordnance: 2, engineer: 1, signal: 1, ambulance: 2, ironclad: I, gunboat: I, mortar: 2 } },
+  crater: { label: 'Crater', defense: 0, cost: { infantry: 3, cavalry: I, dismounted: 3, artillery: I, horse: I, sharpshooter: 3, civilian: I, wagon: I, ordnance: I, engineer: 3, signal: 3, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
+  ditch: { label: 'Ditch', defense: 0, cost: { infantry: 2, cavalry: I, dismounted: 2, artillery: I, horse: I, sharpshooter: 2, civilian: I, wagon: I, ordnance: I, engineer: 2, signal: 2, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
+  wire: { label: 'Stumps and wire', defense: 0, cost: { infantry: 2, cavalry: 3, dismounted: 2, artillery: I, horse: I, sharpshooter: 2, civilian: 2, wagon: I, ordnance: I, engineer: 1, signal: 2, ambulance: I, ironclad: I, gunboat: I, mortar: I } },
+  mud: { label: 'Deep mud', defense: 0, cost: { infantry: 2, cavalry: 3, dismounted: 2, artillery: 3, horse: 3, sharpshooter: 2, civilian: 2, wagon: I, ordnance: I, engineer: 2, signal: 2, ambulance: 3, ironclad: I, gunboat: I, mortar: 3 } },
+  objective: { label: 'Objective', defense: 3, cost: { infantry: 1, cavalry: 1, dismounted: 1, artillery: 1, horse: 1, sharpshooter: 1, civilian: 1, wagon: 1, ordnance: 1, engineer: 1, signal: 1, ambulance: 1, ironclad: I, gunboat: I, mortar: 1 } },
 };
 
 /** Map legend used by scenario files. */
