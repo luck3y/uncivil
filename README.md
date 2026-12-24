@@ -275,6 +275,9 @@ touched the option. **Balance test** is not remembered.
 (at once, without a sound: the battle log tells what they did). Dialog, crabs and the end of a battle keep their own
 speed, and the tutorial and replays are not changed.
 
+While the computer moves, in your own battle, a watched one or a replay, click a unit of either side, or a crab, to read about it. It stays
+in the side panel, with a flashing box that goes along with it on the map, until you click another, an empty tile or the right button.
+
 **Screen shake** (on by default) lets cannon fire, explosions and giant crabs shake the screen.
 
 **Difficulty** sets how hard the computer plays: **Easy** (default while the game is still being balanced), **Normal** or **Hard**. On Hard its

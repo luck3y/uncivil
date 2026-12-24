@@ -296,3 +296,83 @@ test('a unit on guard stays there and is not among those still to act, until it 
   await game.ready();
   expect(await game.battle((b) => b.state.units.some((u) => (u as { guard?: boolean }).guard))).toBe(false);
 });
+
+test("a unit clicked while the computer plays stays in the side panel, wherever it and the mouse go", async ({ game }) => {
+  type Held = { held: boolean; stepped: string | null; infoText: { text: string }; unitFlash: { x: number; y: number } | null; views: Map<string, { x: number; y: number }>; flashFrom: { x: number; y: number } };
+  type Move = { unitId: string; to: { x: number; y: number } };
+  await game.option('Skip dialog');
+  // the computer stops before each move until it is let go on, so that the clicks come in the middle of its turn on any computer
+  await game.start(BATTLE, 'Watch the computer play');
+  await game.battle((b) => {
+    const it = b as unknown as { execute: (a: Move, ...more: unknown[]) => Promise<void> };
+    const w = window as unknown as { __next: Move | null; __go: () => void };
+    w.__next = null;
+    const real = it.execute.bind(b);
+    it.execute = async (a, ...more) => {
+      await new Promise<void>((go) => {
+        w.__next = a;
+        w.__go = go;
+      });
+      return real(a, ...more);
+    };
+  });
+  await game.hurry();
+  await game.press('Continue');
+  await game.press('Continue');
+  const next = async () => {
+    await expect.poll(() => game.page.evaluate(() => !!(window as unknown as { __next: Move | null }).__next), { message: 'the computer is about to move', timeout: 30_000 }).toBe(true);
+    return game.page.evaluate(() => (window as unknown as { __next: Move }).__next);
+  };
+  const go = () => game.page.evaluate(() => {
+    const w = window as unknown as { __next: Move | null; __go: () => void };
+    w.__next = null;
+    w.__go();
+  });
+  const panel = () => game.battle((b) => {
+    const s = b as unknown as Held;
+    const u = b.state.units.find((v) => v.id === s.stepped) as unknown as { leader: string } | undefined;
+    return { unit: s.held ? s.stepped : null, told: !!u && s.infoText.text.includes(u.leader) };
+  });
+
+  // one that is about to move, not only to fire or stay
+  let move = await next();
+  let unit = (await game.unit(move.unitId))!;
+  while (unit.x === move.to.x && unit.y === move.to.y) {
+    await go();
+    move = await next();
+    unit = (await game.unit(move.unitId))!;
+  }
+  await game.clickTile(unit.x, unit.y);
+  expect(await panel()).toEqual({ unit: unit.id, told: true });
+  await game.pointAt(20, 700); // away from it, and off the map
+  await go();
+  await next();
+  expect(await game.unit(unit.id)).toMatchObject(move.to);
+  expect(await panel()).toEqual({ unit: unit.id, told: true });
+  // its box went along
+  await game.frames(2);
+  expect(await game.battle((b) => {
+    const s = b as unknown as Held;
+    const v = s.views.get(s.stepped!)!;
+    return [s.unitFlash!.x + s.flashFrom.x - v.x, s.unitFlash!.y + s.flashFrom.y - v.y];
+  })).toEqual([0, 0]);
+
+  // the other side's too, and an empty tile lets go
+  const units = await game.battle((b) => b.state.units);
+  const other = units.find((u) => u.side !== unit.side)!;
+  await game.clickTile(other.x, other.y);
+  expect(await panel()).toEqual({ unit: other.id, told: true });
+  const [x, y] = [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]].find(([tx, ty]) => !units.some((u) => u.x === tx && u.y === ty))!;
+  await game.clickTile(x, y);
+  expect((await panel()).unit).toBeNull();
+
+  // and it stays through the turn of the other side
+  const again = (await game.unit(other.id))!;
+  await game.clickTile(again.x, again.y);
+  const side = await game.battle((b) => b.state.active);
+  while ((await game.battle((b) => b.state.active)) === side) {
+    await go();
+    await next();
+  }
+  if (await game.unit(other.id)) expect(await panel()).toEqual({ unit: other.id, told: true });
+});

@@ -319,6 +319,8 @@ export class BattleScene extends Phaser.Scene {
   private pointedWhat = '';
   private unitFlash: Phaser.GameObjects.Container | null = null;
   private stepped: string | null = null;
+  /** While the computer plays: the unit in `stepped`, or the crab in `crabFocus`, stays in the side panel wherever the pointer and the units go. */
+  private held = false;
   private stepBtns: Button[] = [];
   private stepText: Phaser.GameObjects.Text | null = null;
   private stepOn: boolean | null = null;
@@ -447,6 +449,7 @@ export class BattleScene extends Phaser.Scene {
     this.pointed = [];
     this.unitFlash = null;
     this.stepped = null;
+    this.held = false;
     this.stepBtns = [];
     this.stepText = null;
     this.stepOn = null;
@@ -923,6 +926,11 @@ export class BattleScene extends Phaser.Scene {
     }
     this.refreshPanel();
     const human = this.controllers[this.state.active] === 'human';
+    if (human && this.held) {
+      // it stays in the panel until the player points at something
+      this.held = false;
+      this.hover = null;
+    }
     // in a balance test the computer's turns go as fast as they can, without a sound
     this.pace(this.testing && !human);
     this.hasten(!human);
@@ -1203,7 +1211,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private async advanceTurn() {
-    this.forgetStep();
+    if (!this.held) this.forgetStep();
     this.mode = 'busy';
     this.undoPoint = null;
     this.planArrows.clear();
@@ -1826,6 +1834,26 @@ export class BattleScene extends Phaser.Scene {
     return !this.dialogResolve && this.mode !== 'busy' && this.mode !== 'over' && this.controllers[this.state.active] === 'human';
   }
 
+  /** Whether the computer is playing, in a battle, a watched one or a replay: the player can look, but not give orders. */
+  private get watching(): boolean {
+    return !this.dialogResolve && this.mode === 'busy' && this.controllers[this.state.active] !== 'human';
+  }
+
+  /** A click while the computer plays: a unit or a crab stays in the side panel until another is clicked, or an empty tile. */
+  private examine(t: Point | null) {
+    if (!t) return;
+    this.forgetStep();
+    this.pinned = null;
+    this.chainUnit = null;
+    const crab = crabAt(this.state, t.x, t.y);
+    const u = crab ? undefined : unitAt(this.state, t.x, t.y);
+    this.crabFocus = crab ? crab.id : null;
+    if (u) return this.stepTo(u);
+    this.held = !!crab;
+    if (crab) sfx.play((s, at) => s.beep(at));
+    this.refreshInfo();
+  }
+
   /** The battle as a phone shows it (ui/phoneView.ts), which does nothing on anything larger. */
   private phone!: PhoneView;
   private dialogBox: { x: number; y: number; w: number; h: number } | null = null;
@@ -1899,13 +1927,13 @@ export class BattleScene extends Phaser.Scene {
     if (this.phone.active) return this.phone.press(p, over);
     if (!p.wasTouch) {
       if (this.dialogResolve) return; // dialog has its own click zone
-      if (p.rightButtonDown()) return this.cancel();
+      if (p.rightButtonDown()) return this.held && this.watching ? this.letGo() : this.cancel();
       return this.onTile(this.tileFromPointer(p));
     }
     const second = this.input.manager.pointers.some((f) => f !== p && f.wasTouch && f.isDown);
     this.finger = null;
     if (second) return; // two fingers give no orders
-    if (this.listening) this.finger = { id: p.id, tile: this.tileFromPointer(p) };
+    if (this.listening || this.watching) this.finger = { id: p.id, tile: this.tileFromPointer(p) };
     this.onPointerMove(p);
   }
 
@@ -1935,6 +1963,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** A click or a tap on a tile of the map, or beside it. */
   private onTile(t: Point | null, touch = false) {
+    if (this.watching) return this.examine(t);
     if (!this.listening) return;
     this.forgetStep();
     if (this.twice(t)) return;
@@ -3277,7 +3306,8 @@ export class BattleScene extends Phaser.Scene {
     const links: NameLink[] = [];
     let skulls: { after: string; count: number } | null = null;
     let firing = false; // the forecast needs the room, and the plate above says whose unit it is
-    const h = this.hover;
+    const kept = this.held ? this.steppedUnit() : undefined;
+    const h = kept ? { x: kept.x, y: kept.y } : this.held && this.crabFocus !== null ? null : this.hover;
     if (this.mode === 'targeting' && this.working) {
       out.push(WORK_LABEL[this.working.kind].toUpperCase());
       out.push(this.working.kind === 'tend' ? 'Click a unit in a brown square to tend its wounded. It rests for the turn.' : 'Click a brown square to work there.');
@@ -3737,13 +3767,31 @@ export class BattleScene extends Phaser.Scene {
     this.unitFlash = null;
     if (!units.length) return;
     this.unitFlash = drawUnitBoxes(this, units).setDepth(60);
+    this.flashFrom = { x: centerX(units[0].x), y: centerY(units[0].y) };
     this.tweens.add({ targets: this.unitFlash, alpha: { from: 1, to: 0.15 }, duration: 320, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
   }
 
   /** The unit the arrows or the list last went to, until the player does something else. */
   private steppedUnit = () => (this.stepped ? getUnit(this.state, this.stepped) : undefined);
 
+  /** Where the box of the unit held in the panel was drawn: it goes along with the unit. */
+  private flashFrom = { x: 0, y: 0 };
+  private followHeld() {
+    if (!this.held || !this.stepped) return;
+    if (!this.steppedUnit()) return this.letGo(); // it is gone
+    const v = this.views.get(this.stepped);
+    if (v && !this.pointed.length) this.unitFlash?.setPosition(v.x - this.flashFrom.x, v.y - this.flashFrom.y);
+  }
+
+  private letGo() {
+    this.forgetStep();
+    this.held = false;
+    this.crabFocus = null;
+    this.refreshInfo();
+  }
+
   private forgetStep() {
+    this.held = false;
     if (!this.stepped && !this.unitFlash) return;
     const told = this.stepped;
     this.stepped = null;
@@ -3783,13 +3831,14 @@ export class BattleScene extends Phaser.Scene {
 
   /** Go to a unit: it flashes on the map, and is selected if it still has orders to get. */
   private stepTo(u: Unit) {
-    if (this.lesson || ['menu', 'targeting', 'over'].includes(this.mode)) return;
+    if ((this.lesson && !this.watching) || ['menu', 'targeting', 'over'].includes(this.mode)) return;
     const free = this.canStep();
     if (free) this.clearSelection();
     this.hover = null;
     this.pointed = [];
     this.kept = null;
     this.stepped = u.id;
+    this.held = this.watching;
     if (free && u.side === this.state.active && !u.acted) this.select(u);
     else {
       sfx.play((s, t) => s.beep(t));
@@ -4173,6 +4222,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Auto dialog: run the current line's timer, pausing while the options are open and letting a spoken line finish. */
   update(_time: number, delta: number) {
+    this.followHeld();
     const undo = this.canUndo();
     if (undo !== this.undoOn) this.undoBtn?.setEnabled((this.undoOn = undo));
     const step = this.canStep();
