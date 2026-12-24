@@ -22,6 +22,7 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 
 ## Balance
 
+- [ ] **The default difficulty.** The computer plays on Easy unless told otherwise, only because the game was still being balanced (December 2026). All balance numbers are measured on Normal, so on Easy the player wins big: Ken's Gaines' Mill cost the Confederates 86% of their strength. Decide with Ken whether Normal becomes the default, after a few battles played on it: is it fair, and not too hard for somebody new?
 - [ ] **Ammunition with Zones of control or Flanking** has not been measured, only with the standard rules. The Crater with Ammunition favors the Confederates (82%), on a cliff where no handicap was steady.
 - [ ] **Perryville with Flanking and One reprisal a turn** still favors the Union: 80% of 100 computer-vs-computer games. No handicap tried was steady there, since a 1% change swings it; it may need a change to its units. Every other battle has its handicaps for the advanced rules (`src/scenario/ruleBalance.ts`), and BALANCE.md lists the four that are a little outside the range.
 
