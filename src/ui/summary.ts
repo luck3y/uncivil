@@ -5,6 +5,8 @@ import { divide, HIT_SHARE, menFielded, menLost, REAL, realShare, sourcesOf, typ
 import { strength } from '../engine/rules';
 import type { GameState, Side } from '../engine/types';
 import { GAME_H, GAME_W, INK, lettering, SIDE_COLORS } from './theme';
+import { howItEnded } from './ending';
+import { inTime } from './settings';
 import { makeButton, panel, plaque } from './widgets';
 import { onAction } from './controls';
 import { linkWords } from './links';
@@ -48,10 +50,14 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
       top += Math.max(...hs, 20) + 7;
     };
 
-    // --- the game's battle
-    top += 34;
-    text(x + 24, top, 'Your Battle', 23, '#8f2a1c');
-    top += 32;
+    // --- the game's battle, its heading beside the names of the sides
+    text(x + 24, top + 2, 'This Battle', 23, '#8f2a1c');
+    top += 36;
+    const res = state.result;
+    if (res && res.reason !== 'lesson') {
+      text(x + 24, top, 'Result');
+      top += Math.max(20, text(col(0), top, inTime(howItEnded(res, state.turn, SIDE_COLORS[res.winner].name)), 19, INK, w - 48 - 230).height) + 7;
+    }
     // of the strength that came onto the field: what was lost, beside what is still standing
     const share = (s: Side) => `${Math.round((100 * state.losses[s].hp) / Math.max(1, state.losses[s].hp + strength(state, s)))}%`;
     row('Health lost', { union: share('union'), confederate: share('confederate') });
@@ -71,12 +77,12 @@ export function showSummary(scene: Phaser.Scene, state: GameState, button = true
     if (real) {
       text(x + 24, top, 'Real Battle', 23, '#8f2a1c');
       top += 32;
-      row('Army', { union: real.strength.union.text, confederate: real.strength.confederate.text });
       const share = (s: Side) => {
         const r = realShare(sc.id, s);
         return r === null ? 'not known' : r > 0 && r < 0.01 ? 'under 1%' : `${typeof real.losses[s].total === 'number' ? '' : 'about '}${Math.round(r * 100)}%`;
       };
       row('Health lost', { union: share('union'), confederate: share('confederate') });
+      row('Army', { union: real.strength.union.text, confederate: real.strength.confederate.text });
       const total = (l: RealLoss) => (typeof l.total === 'number' ? n(l.total) : l.total);
       row('Casualties', { union: total(real.losses.union), confederate: total(real.losses.confederate) });
       const split = (l: RealLoss) =>
