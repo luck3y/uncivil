@@ -403,14 +403,21 @@ test('the dial says what time it is when it is pointed at, on the clock that the
   await game.start(BATTLE, 'Command the Union');
   await game.press('To battle');
   await game.ready();
-  await game.sees(/^March 28, 1862 about 11:00$/);
+  await game.sees(/^Around 11:00 in the morning - March 28th 1862$/);
   expect(await game.shows(/Morning/)).toBe(false);
   await game.pointAt(48, 20);
   await game.sees(/^Morning · about 11:00$/);
   await game.pointAt(640, 400);
   await expect.poll(() => game.shows(/Morning/), { message: 'the words are gone' }).toBe(false);
   await game.option('12H');
-  await game.sees(/^March 28, 1862 about 11 AM$/);
+  await game.sees(/^Around 11 AM in the morning - March 28th 1862$/);
+  // a random battle has no real clock, and says the time all the same
+  await game.page.evaluate(() => window.__game!.scene.getScene('battle').scene.start('battle', { battle: 'random-1', mode: 'union' }));
+  await game.press('To battle');
+  await game.ready();
+  await game.pointAt(48, 20);
+  await game.sees(/^Late afternoon · about \d+(:\d\d)? PM$/);
+  await game.sees(/^Around \d+(:\d\d)? PM late in the afternoon .*January 1865$/);
 });
 
 test('the description of a random battle keeps the size of its letters, and scrolls when it is too long', async ({ game }) => {

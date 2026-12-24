@@ -55,6 +55,13 @@ export function partOfDay(hour: number, month: number): string {
 export const to24 = (text: string): string =>
   text.replace(/\b(\d{1,2})(?::(\d{2}))? (AM|PM)\b/g, (_, hour: string, minute = '00', half: string) => `${String((Number(hour) % 12) + (half === 'PM' ? 12 : 0)).padStart(2, '0')}:${minute}`);
 
+/** An hour (0-24) as the battles write their times, to the nearest quarter: 13.4 is "1:30 PM". */
+export function clockAt(hour: number): string {
+  const quarters = Math.round(hour * 4) % 96;
+  const [h, m] = [Math.floor(quarters / 4), (quarters % 4) * 15];
+  return `${h % 12 || 12}${m ? `:${m}` : ''} ${h < 12 ? 'AM' : 'PM'}`;
+}
+
 interface Entry {
   day?: string;
   hour?: number;
@@ -98,7 +105,7 @@ export function timeOf(state: GameState): Moment | null {
     const part = partOfDay(hour, month);
     return isNight(state) && part !== 'before dawn' ? 'night' : part;
   };
-  const moment = (on: string, hour: number, clock?: string): Moment => {
+  const moment = (on: string, hour: number, clock = clockAt(hour)): Moment => {
     const part = say(hour);
     const moon = DARK.includes(part);
     const { rise, set } = daylight(month);
@@ -135,8 +142,15 @@ export function timeOf(state: GameState): Moment | null {
   return moment(on, Math.max(last.hour, Math.min(last.hour + past, SUNSET[month])));
 }
 
-/** "May 2, 1863  ·  about 5:30 PM" */
-export function momentInWords(state: GameState): string {
+const PHASES: Record<string, string> = {
+  'before dawn': 'before dawn', dawn: 'at dawn', morning: 'in the morning', noon: 'at midday', afternoon: 'in the afternoon', 'late afternoon': 'late in the afternoon',
+  evening: 'in the evening', 'late evening': 'late in the evening', night: 'at night',
+};
+const ending = (n: number) => (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th'));
+
+/** The time and the date of this turn: "Around 5:30 PM late in the afternoon" and "May 2nd 1863". The time is empty when nobody can say. */
+export function momentInWords(state: GameState): [time: string, date: string] {
   const m = timeOf(state);
-  return m ? `${m.date}${m.clock ? `  ·  about ${m.clock}` : ''}` : state.scenario.date;
+  const date = (m?.date ?? state.scenario.date).replace(/^([A-Z][a-z]+) (\d+), (\d{4})$/, (_, month: string, day: string, year: string) => `${month} ${day}${ending(Number(day))} ${year}`);
+  return [m?.clock ? `Around ${m.clock} ${PHASES[m.part]}` : '', date];
 }

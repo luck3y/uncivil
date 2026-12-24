@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { momentInWords, timeOf, partOfDay, onDial, to24 } from '../src/engine/clock';
+import { momentInWords, timeOf, partOfDay, onDial, to24, clockAt } from '../src/engine/clock';
 import { createGame, isNight } from '../src/engine/rules';
 import { BATTLES, findBattle } from '../src/scenario/index';
 import { randomBattle, STARTS } from '../src/scenario/random';
@@ -14,17 +14,20 @@ describe('the time of day', () => {
   });
 
   it('comes from the clock of the real battle, on the right day', () => {
-    expect(momentInWords(at('chancellorsville-1863', 6))).toBe('May 2, 1863  ·  about 5:30 PM');
-    expect(momentInWords(at('chancellorsville-1863', 8))).toBe('May 2, 1863  ·  about 8 PM');
-    expect(momentInWords(at('shiloh-1862', 1))).toMatch(/^April 6, 1862 {2}· {2}about 6:00 AM$/);
-    expect(momentInWords(at('shiloh-1862', 11))).toMatch(/^April 7, 1862/);
-    expect(momentInWords(at('stones-river-1862', 1))).toMatch(/^December 31, 1862/);
-    expect(momentInWords(at('stones-river-1862', findBattle('stones-river-1862')!.history!.times.length))).toMatch(/^January \d, 1863/);
-    expect(momentInWords(at('hampton-roads-1862', 6))).toBe('March 8, 1862');
+    expect(momentInWords(at('chancellorsville-1863', 6))).toEqual(['Around 5:30 PM late in the afternoon', 'May 2nd 1863']);
+    expect(momentInWords(at('chancellorsville-1863', 8))).toEqual(['Around 8 PM at night', 'May 2nd 1863']);
+    expect(momentInWords(at('shiloh-1862', 1))).toEqual(['Around 6:00 AM in the morning', 'April 6th 1862']);
+    expect(momentInWords(at('shiloh-1862', 11))[1]).toBe('April 7th 1862');
+    expect(momentInWords(at('stones-river-1862', 1))[1]).toBe('December 31st 1862');
+    expect(momentInWords(at('stones-river-1862', findBattle('stones-river-1862')!.history!.times.length))[1]).toMatch(/^January \d(nd|rd) 1863/);
+    expect(momentInWords(at('hampton-roads-1862', 6))).toEqual(['Around 9 PM at night', 'March 8th 1862']);
   });
 
   it('is guessed for the turns after the real battle, and not much longer', () => {
-    expect(momentInWords(at('chancellorsville-1863', 15))).toBe('May 3, 1863');
+    expect(momentInWords(at('chancellorsville-1863', 15))[1]).toBe('May 3rd 1863');
+    expect(momentInWords(at('chancellorsville-1863', 15))[0]).toMatch(/^Around \d+(:\d\d)? [AP]M [a-z ]+$/);
+    // the day alone is known
+    expect(momentInWords(at('spotsylvania-1864', 3))).toEqual(['', 'May 9th 1864']);
     expect(timeOf(at('chancellorsville-1863', 30))).toBeNull();
   });
 
@@ -57,6 +60,12 @@ describe('a random battle', () => {
   const battles = Array.from({ length: 400 }, (_, i) => randomBattle(i + 1));
   const parts = (b: (typeof battles)[number]) => Array.from({ length: b.turnLimit }, (_, i) => timeOf({ ...createGame(b, 1), turn: i + 1 })!);
 
+  it('says what time it is on every turn', () => {
+    for (const b of battles) for (const m of parts(b)) expect(m.clock, b.title).toMatch(/^\d+(:(15|30|45))? [AP]M$/);
+    // and in words, for every part of the day
+    for (const b of battles) for (let turn = 1; turn <= b.turnLimit; turn++) expect(momentInWords({ ...createGame(b, 1), turn })[0], b.title).toMatch(/^Around \S+ [AP]M (before|at|in|late in) [a-z ]+$/);
+  });
+
   it('starts at any time of day, each about as often, and the same every time', () => {
     const first = battles.map((b) => parts(b)[0].part);
     for (const part of STARTS) expect(first.filter((p) => p === part).length / battles.length, part).toBeGreaterThan(0.08);
@@ -86,6 +95,10 @@ it('the hand of the dial goes from six over twelve to six, by day and by night',
   // a long summer day, and a long winter night
   expect([5, 19.25].map((h) => onDial(h, false))).toEqual([0, 1]);
   expect([17, 7].map((h) => onDial(h, true))).toEqual([0, 1]);
+});
+
+it('says an hour to the nearest quarter', () => {
+  expect([0, 0.1, 4.7, 11.95, 12.2, 13.5, 23.95].map(clockAt)).toEqual(['12 AM', '12 AM', '4:45 AM', '12 PM', '12:15 PM', '1:30 PM', '12 AM']);
 });
 
 it('tells the time on the clock of 24 hours', () => {

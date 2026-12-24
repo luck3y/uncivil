@@ -240,7 +240,8 @@ const COSTLY = 0.2;
 
 /** Where the date and the hour are at the top, right of the time dial, and the room for them. */
 const DATE_X = 4 + TimeDial.WIDTH + 6;
-const DATE_W = 146;
+/** The room that the time over the date needs. */
+const MOMENT_W = 250;
 /** Where the weather is, right of the middle: clear of nearly every battle's name. */
 const WEATHER_X = 116;
 
@@ -2932,22 +2933,28 @@ export class BattleScene extends Phaser.Scene {
   private momentText: Phaser.GameObjects.Text | null = null;
   private timeDial: TimeDial | null = null;
 
-  /** The dial, and the date over the hour beside it. Where nobody can say what time it is there is only the date. */
+  /** How wide the words beside the dial can be, up to the plate with the battle's name. */
+  private momentRoom = MOMENT_W;
+
+  /** The dial, and beside it the time and the date: on one line if that fits on every turn, or else on two. */
   private tellTime() {
     const now = timeOf(this.state);
     this.timeDial?.show(now);
-    const t = this.momentText?.setText(inTime(momentInWords(this.state)).replace('  ·  ', '\n')).setX(now ? DATE_X : 14);
-    t?.setScale(Math.min(1, (now ? DATE_W : DATE_X + DATE_W - 14) / t.width));
+    const t = this.momentText;
+    if (!t) return;
+    const longest = t.setScale(1).setText(inTime('Around 12:45 PM late in the afternoon - September 30th 1865')).width;
+    const [time, date] = momentInWords(this.state);
+    t.setText([inTime(time), date].filter(Boolean).join(longest <= this.momentRoom ? ' - ' : '\n')).setX(now ? DATE_X : 14);
+    t.setScale(Math.min(1, this.momentRoom / t.width));
   }
 
   private buildTopBar() {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
     this.tallyText = null;
-    // from the left: the dial, the date over the hour, both kept current by refreshPanel, the battle's name in the middle, and the weather
+    // from the left: the dial, the time and the date, both kept current by refreshPanel, the battle's name in the middle, and the weather
     this.timeDial = this.testing ? null : this.add.existing(new TimeDial(this, 4 + TimeDial.WIDTH / 2, -1));
     if (this.timeDial) this.tipUnder(4, TimeDial.WIDTH, () => this.timeWords());
     this.momentText = this.testing ? null : this.add.text(DATE_X, 23, '', { ...lettering(16), color: '#cdbf98', lineSpacing: 1 }).setOrigin(0, 0.5);
-    this.tellTime();
     const under = this.testing || this.film ? '' : this.player ? 'Replay' : advancedRules(this.state) ? 'Advanced rules' : '';
     const title = this.state.scenario.title;
     const middle = this.film?.middle ?? GAME_W / 2;
@@ -2957,7 +2964,9 @@ export class BattleScene extends Phaser.Scene {
       const name = this.add.text(14, 11, `${title}  ·  `, { ...lettering(20, 'bold'), color: '#efe3c2' });
       nameEnd = name.x + name.width;
       this.buildTally(nameEnd, name.y + 1);
-    } else nameEnd = plaque(this, middle, 21, title, 'brown', { size: under ? 17 : 19, centred: true, max: 2 * (middle - DATE_X - DATE_W - 10), under }).right;
+    } else nameEnd = plaque(this, middle, 21, title, 'brown', { size: under ? 17 : 19, centred: true, max: 2 * (middle - DATE_X - MOMENT_W - 10), under }).right;
+    this.momentRoom = 2 * middle - nameEnd - DATE_X - 14;
+    this.tellTime();
     const right = this.film ? this.film.middle * 2 - 14 : GAME_W - 134 - (BTN_W + 8) - 12;
     // the weather is in the same place in every battle, but for one with a very long name
     const weatherX = Math.max(middle + WEATHER_X, nameEnd + 12);
@@ -2976,7 +2985,7 @@ export class BattleScene extends Phaser.Scene {
   /** What the dial says when it is pointed at. */
   private timeWords(): string[] {
     const now = timeOf(this.state);
-    return now ? [`${now.part[0].toUpperCase()}${now.part.slice(1)}${now.clock ? `  ·  about ${inTime(now.clock)}` : ''}`] : [];
+    return now ? [`${now.part[0].toUpperCase()}${now.part.slice(1)}  ·  ${now.clock ? `about ${inTime(now.clock)}` : 'nobody wrote down the hour'}`] : [];
   }
 
   /** Words on paper under a part of the top bar, from `x` on and `w` wide, while it is pointed at. */
