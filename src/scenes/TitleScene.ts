@@ -13,6 +13,7 @@ import { lettering, GAME_H, GAME_W } from '../ui/theme';
 import { loadBalloon } from '../ui/balloon';
 import { loadEffects } from '../ui/effects';
 import { loadFlags } from '../ui/flags';
+import { loadSilhouettes } from '../ui/silhouettes';
 import { cameoShown, crabCameo, CRAB_FACE, loadCrab } from '../ui/crab';
 import { dreamWhenIdle } from '../ui/crabDream';
 import { crabSeen, getCrabby, watchCrabby } from '../ui/settings';
@@ -68,6 +69,7 @@ export class TitleScene extends Phaser.Scene {
     loadSoldiers(this);
     loadEffects(this);
     loadFlags(this);
+    loadSilhouettes(this);
     loadCrab(this);
     loadCrabBar(this);
     loadMoments(this);

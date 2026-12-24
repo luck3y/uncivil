@@ -73,15 +73,18 @@ test('pointing at a corps in the key shows its units on the map, on either side'
   await expect.poll(async () => (await flashing()).length).toBe(0);
 });
 
-test('the turns left are among the objectives, for the one who holds out and the one who must hurry', async ({ game }) => {
-  await game.option('Skip dialog');
-  for (const [mode, goal] of [['confederate', /^★ Hold out: 14\/14 turns remaining$/], ['union', /^★ Time to win: 14\/14 turns remaining$/]] as const) {
-    await game.page.evaluate((m) => window.__game!.scene.getScenes(true)[0].scene.start('battle', { battle: 'fredericksburg-1862', mode: m }), mode);
+for (const [mode, who, goal] of [
+  ['confederate', 'the one who holds out', /^★ Hold out: 14\/14 turns remaining$/],
+  ['union', 'the one who must hurry', /^★ Time to win: 14\/14 turns remaining$/],
+] as const) {
+  test(`the turns left are among the objectives, for ${who}`, async ({ game }) => {
+    await game.option('Skip dialog');
+    await game.page.evaluate((m) => window.__game!.scene.getScene('title').scene.start('battle', { battle: 'fredericksburg-1862', mode: m }), mode);
     await game.press('To battle');
     await game.ready();
     await game.sees(goal);
-  }
-});
+  });
+}
 
 test('each objective has the flag of whoever holds it', async ({ game }) => {
   await game.option('Skip dialog');
@@ -96,4 +99,51 @@ test('each objective has the flag of whoever holds it', async ({ game }) => {
     s.refreshPanel();
   });
   expect(await flags()).toEqual(['held by confederate', 'held by confederate']);
+});
+
+test('a silhouette in the unit list says its kind when pointed at', async ({ game }) => {
+  await game.option('Skip dialog');
+  await game.page.evaluate(() => window.__game!.scene.getScene('title').scene.start('battle', { battle: 'gaines-mill-1862', mode: 'union' }));
+  await game.press('To battle');
+  await game.ready();
+  const at = await game.battle((b) => {
+    const { list } = (b as unknown as { rosterLayer: Phaser.GameObjects.Container }).rosterLayer;
+    const images = list.flatMap((o) => [o, ...((o as Phaser.GameObjects.Container).list ?? [])]) as Phaser.GameObjects.Image[];
+    const { centerX, centerY } = images.find((o) => o.name === 'artillery')!.getBounds();
+    return { x: centerX - 8, y: centerY }; // the picture is narrower than its frame
+  });
+  await game.pointAt(at.x, at.y);
+  await game.sees(/^Artillery \d+ units · \d+ can act$/);
+});
+
+test('the battle log can be scrolled back, and returns to the latest with the next turn', async ({ game }) => {
+  await game.option('Skip dialog');
+  await game.page.evaluate(() => window.__game!.scene.getScene('title').scene.start('battle', { battle: 'perryville-1862', mode: 'union' }));
+  await game.press('To battle');
+  await game.ready();
+  const say = (from: number, to: number) => game.page.evaluate(([a, z]) => {
+    const b = window.__game!.scene.getScene('battle') as unknown as { state: { log: string[] }; refreshPanel(): void };
+    for (let i = a; i <= z; i++) b.state.log.push(`Message ${i} of the log.`);
+    b.refreshPanel();
+  }, [from, to]);
+  await say(1, 40);
+  const last = await game.whereIs(/Message 40 of/);
+  await game.pointAt(last.x, last.y);
+  for (let i = 0; i < 10; i++) {
+    await game.page.mouse.wheel(0, -100);
+    await game.frames(2);
+  }
+  await game.sees(/Message 30 of/);
+  expect(await game.shows(/Message 40 of/)).toBe(false);
+  await say(41, 42); // it stays where the player is reading
+  await game.sees(/Message 30 of/);
+  await game.pointAt(640, 300); // off the log, the wheel does nothing to it
+  await game.page.mouse.wheel(0, -100);
+  await game.frames(2);
+  await game.sees(/Message 30 of/);
+  await game.battle((b) => {
+    b.state.active = 'confederate';
+    (b as unknown as { refreshPanel(): void }).refreshPanel();
+  });
+  await game.sees(/Message 42 of/);
 });

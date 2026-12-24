@@ -258,7 +258,7 @@ export function makeButton(
 }
 
 /** Where the pointer is for something in `c`'s place, also when what holds it has been moved or enlarged. */
-function pointIn(c: Phaser.GameObjects.Container, p: Phaser.Input.Pointer): { x: number; y: number } {
+export function pointIn(c: Phaser.GameObjects.Container, p: Phaser.Input.Pointer): { x: number; y: number } {
   const holder = c.parentContainer;
   return holder ? holder.getWorldTransformMatrix().applyInverse(p.worldX, p.worldY) : { x: p.worldX, y: p.worldY };
 }
@@ -334,36 +334,39 @@ export function makeSlider(
 export interface Scrollbar extends Phaser.GameObjects.Container {
   /** Go to a row, as near as there is one. */
   scrollTo(row: number): void;
-  /** Start again at the top of a list of another length. */
-  reset(total: number): void;
+  /** Start again with a list of another length, at the top or at a row. */
+  reset(total: number, at?: number): void;
 }
 
 /**
  * A scrollbar `h` high for a list that shows `visible` of its rows at a time.
  * It has arrows, a block to drag, and a track to click, and follows the mouse
  * wheel over the whole screen unless `paused`. It hides when everything fits.
- * `onScroll` gets the first row to show. `slim` makes a plainer, narrower one for a short list.
+ * `onScroll` gets the first row to show. `slim` makes a plainer, narrower one for a short list,
+ * and `bare` one without arrows, for a list of only a few lines.
  */
 export function makeScrollbar(
   scene: Phaser.Scene,
   x: number,
   y: number,
   h: number,
-  opts: { total: number; visible: number; onScroll: (row: number) => void; paused?: () => boolean; slim?: boolean; drag?: number },
+  opts: { total: number; visible: number; onScroll: (row: number) => void; paused?: () => boolean; slim?: boolean; bare?: boolean; drag?: number },
 ): Scrollbar {
-  const art = !opts.slim && hasBarArt(scene);
-  const W = art ? 36 : opts.slim ? 22 : 26;
+  const art = !opts.slim && !opts.bare && hasBarArt(scene);
+  const W = art ? 36 : opts.bare ? 16 : opts.slim ? 22 : 26;
+  const end = opts.bare ? 0 : W; // the room of an arrow
+  const gap = opts.bare ? 0 : 4;
   const c = scene.add.container(x, y) as Scrollbar;
   const { visible } = opts;
   let total = opts.total;
   let row = 0;
   const last = () => Math.max(0, total - visible);
-  const room = h - 2 * W - 8; // for the block, between the arrows
-  const blockH = () => Math.max(art ? 64 : opts.slim ? 28 : 40, Math.round((room * visible) / Math.max(total, visible)));
+  const room = h - 2 * (end + gap); // for the block, between the arrows
+  const blockH = () => Math.max(art ? 64 : opts.bare ? 16 : opts.slim ? 28 : 40, Math.round((room * visible) / Math.max(total, visible)));
   const track = art
     ? scene.add.nineslice(0, W, BAR, 'track', W, h - 2 * W, 1, 1, 27, 27).setOrigin(0)
-    : scene.add.rectangle(3, W, W - 6, h - 2 * W, 0xb9a678).setOrigin(0).setStrokeStyle(2, 0x2b2419);
-  const trackZone = scene.add.zone(0, W, W, h - 2 * W).setOrigin(0).setInteractive({ useHandCursor: true });
+    : scene.add.rectangle(3, end, W - 6, h - 2 * end, 0xb9a678).setOrigin(0).setStrokeStyle(2, 0x2b2419);
+  const trackZone = scene.add.zone(0, end, W, h - 2 * end).setOrigin(0).setInteractive({ useHandCursor: true });
   const block = scene.add.container(0, 0);
   // a wooden button with its own arrow, or a plain button with a drawn one
   const arrowButton = (top: number, name: 'up' | 'down', by: number): [Phaser.GameObjects.GameObject & { setEnabled(on: boolean): unknown }, Phaser.GameObjects.Graphics | null] => {
@@ -390,15 +393,15 @@ export function makeScrollbar(
     for (let i = 0; i < 4; i++) g.fillRect(W / 2 - 2 * (i + 1), top + W / 2 + dir * (3 - i * 2) * -1 - 1, 4 * (i + 1), 2);
     return [makeButton(scene, 0, top, W, W, '', () => c.scrollTo(row + by)), g];
   };
-  const [up, upArrow] = arrowButton(0, 'up', -1);
-  const [down, downArrow] = arrowButton(h - W, 'down', 1);
+  const [up, upArrow] = opts.bare ? [null, null] : arrowButton(0, 'up', -1);
+  const [down, downArrow] = opts.bare ? [null, null] : arrowButton(h - W, 'down', 1);
   const arrows = [upArrow, downArrow].filter((g): g is Phaser.GameObjects.Graphics => !!g);
-  c.add([track, trackZone, block, up, down, ...arrows]);
+  c.add([track, trackZone, block, ...(up && down ? [up, down] : []), ...arrows]);
 
   const place = () => {
-    block.setY(W + 4 + (last() ? Math.round(((room - blockH()) * row) / last()) : 0));
-    up.setEnabled(row > 0);
-    down.setEnabled(row < last());
+    block.setY(end + gap + (last() ? Math.round(((room - blockH()) * row) / last()) : 0));
+    up?.setEnabled(row > 0);
+    down?.setEnabled(row < last());
     upArrow?.setAlpha(row > 0 ? 1 : 0.4);
     downArrow?.setAlpha(row < last() ? 1 : 0.4);
   };
@@ -411,8 +414,8 @@ export function makeScrollbar(
       block.add(scene.add.nineslice(0, 0, BAR, 'block', W, bh, 1, 1, 19, 20).setOrigin(0));
       block.add(scene.add.image(0, mid, BAR, 'grip').setOrigin(0, 0.5));
     } else {
-      block.add(stretched(scene, 'brown', 0, 0, W, bh) ?? scene.add.rectangle(0, 0, W, bh, 0x5a4a34).setOrigin(0).setStrokeStyle(2, 0x2b2419));
-      for (const d of [-5, 0, 5]) block.add(scene.add.rectangle(8, mid + d - 1, W - 16, 2, 0xe0d1a8).setOrigin(0));
+      block.add((opts.bare ? null : stretched(scene, 'brown', 0, 0, W, bh)) ?? scene.add.rectangle(0, 0, W, bh, 0x5a4a34).setOrigin(0).setStrokeStyle(2, 0x2b2419));
+      for (const d of opts.bare ? [-3, 1] : [-5, 0, 5]) block.add(scene.add.rectangle(8, mid + d - 1, W - 16, 2, 0xe0d1a8).setOrigin(0));
     }
     place();
   };
@@ -423,18 +426,18 @@ export function makeScrollbar(
     place();
     opts.onScroll(row);
   };
-  c.reset = (n: number) => {
+  c.reset = (n: number, at = 0) => {
     total = n;
-    row = 0;
+    row = Phaser.Math.Clamp(at, 0, last());
     build();
-    opts.onScroll(0);
+    opts.onScroll(row);
   };
 
   // dragging keeps hold of the block where it was caught; a click on the track brings it there
   let held: number | null = null;
   const follow = (p: Phaser.Input.Pointer) => {
     if (held === null || !last()) return;
-    c.scrollTo(((pointIn(c, p).y - y - W - 4 - held) / (room - blockH())) * last());
+    c.scrollTo(((pointIn(c, p).y - y - end - gap - held) / (room - blockH())) * last());
   };
   trackZone.on('pointerdown', (p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
     ev.stopPropagation();

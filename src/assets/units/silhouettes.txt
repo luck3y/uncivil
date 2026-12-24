@@ -1,0 +1,6 @@
+Silhouettes of the kinds of units
+=================================
+
+Made with PixelLab, except the ironclad, the mortar and the crossed tools, which are drawn in code.
+A row of 64x32 pictures, white, for the list of units in the side panel. The order is in src/ui/silhouettes.ts.
+Cut by art/pixellab/build_silhouettes.py.

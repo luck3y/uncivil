@@ -5,6 +5,7 @@ import * as Phaser from 'phaser';
 import { UNIT_STATS } from '../engine/data';
 import type { Unit, UnitType } from '../engine/types';
 import { makeUnitIcon } from './draw';
+import { makeSilhouette } from './silhouettes';
 import { INK, lettering } from './theme';
 import { onPoint } from './touch';
 
@@ -14,6 +15,8 @@ const ORDER: UnitType[] = ['artillery', 'horse', 'mortar', 'ironclad', 'gunboat'
 export const inOrder = (units: Unit[]): Unit[] => ORDER.flatMap((t) => units.filter((u) => u.type === t));
 
 const GAP = 3;
+/** The height of a kind's silhouette: at its smallest, a unit is no lower than most of them. */
+const SILHOUETTE = 24;
 const LARGEST = 30;
 const SMALLEST = 15;
 
@@ -24,15 +27,24 @@ export interface Roster {
 
 /**
  * The units of one side, no more than `w` wide and as large as fit in `h`. One that has acted (`done`) is faded and ticked off.
- * `point` gets the units pointed at, or none.
+ * A silhouette before the units of a kind says which it is. `point` gets the units pointed at, or none, and what they are together.
  */
-export function makeRoster(scene: Phaser.Scene, x: number, y: number, w: number, h: number, units: Unit[], done: (u: Unit) => boolean, point: (units: Unit[]) => void, pick: (u: Unit) => void): Roster {
+export function makeRoster(scene: Phaser.Scene, x: number, y: number, w: number, h: number, units: Unit[], done: (u: Unit) => boolean, point: (units: Unit[], what?: string) => void, pick: (u: Unit) => void): Roster {
   const layer = scene.add.container(0, 0);
   const groups = ORDER.map((t) => units.filter((u) => u.type === t)).filter((g) => g.length);
+  const color = parseInt(INK.slice(1), 16);
+  // the name of the kind in words, if there is no picture of it
   const labels = groups.map((g) => {
-    const t = scene.add.text(0, 0, UNIT_STATS[g[0].type].label, { ...lettering(12, 'bold'), color: INK }).setInteractive();
-    onPoint(t, () => (t.setColor('#b4500a'), point(g)), () => (t.setColor(INK), point([])));
-    return t;
+    const { label } = UNIT_STATS[g[0].type];
+    const image = makeSilhouette(scene, g[0].type, SILHOUETTE, color);
+    const text = image ? null : scene.add.text(0, 0, label, { ...lettering(12, 'bold'), color: INK });
+    const width = image?.shownWidth ?? text!.width;
+    const height = image?.displayHeight ?? text!.height;
+    const paint = (c: number) => (image?.setTint(c), text?.setTint(c));
+    // over the whole of it, and not only its dark parts
+    const zone = scene.add.zone(0, 0, width, height).setOrigin(0).setInteractive();
+    onPoint(zone, () => (paint(0xb4500a), point(g, label)), () => (paint(image ? color : 0xffffff), point([])));
+    return { parts: [image ?? text!, zone], width, height };
   });
   // kinds follow each other on a line, and a label is never parted from its first unit
   const place = (size: number) => {
@@ -60,7 +72,7 @@ export function makeRoster(scene: Phaser.Scene, x: number, y: number, w: number,
   while (size > SMALLEST && place(size).height > h) size--;
   const { at, height } = place(size);
   groups.forEach((g, i) => {
-    layer.add(labels[i].setPosition(x + at[i].label.x, y + at[i].label.y + (size - labels[i].height) / 2));
+    layer.add(labels[i].parts.map((o) => o.setPosition(x + at[i].label.x, y + at[i].label.y + (size - labels[i].height) / 2)));
     g.forEach((u, k) => {
       const cx = x + at[i].units[k].x + size / 2;
       const cy = y + at[i].units[k].y + size / 2;

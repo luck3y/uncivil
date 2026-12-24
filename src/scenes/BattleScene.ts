@@ -114,7 +114,7 @@ import { whereabouts } from '../ui/bubble';
 import { inOrder, makeRoster } from '../ui/roster';
 import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeHelp } from '../ui/help';
-import { dialogPanel, makeButton, makeScrollbar, panel, type Button, type Scrollbar, plaque, stretched } from '../ui/widgets';
+import { dialogPanel, makeButton, makeScrollbar, panel, pointIn, type Button, type Scrollbar, plaque, stretched } from '../ui/widgets';
 import { inWords, isTap, onPoint, touching } from '../ui/touch';
 import { PhoneView } from '../ui/phoneView';
 import { controlsVersion, onAction, withKeys, type Place as PadPlace } from '../ui/controls';
@@ -285,6 +285,8 @@ export class BattleScene extends Phaser.Scene {
   /** The side whose labels have the player's own colors, not the enemy's: with two players, or none, the Union. */
   private ownSide: Side = 'union';
   private pointed: Unit[] = [];
+  /** What they are together, such as a kind or a corps; nothing for a unit pointed at by itself. */
+  private pointedWhat = '';
   private unitFlash: Phaser.GameObjects.Container | null = null;
   private stepped: string | null = null;
   private stepBtns: Button[] = [];
@@ -345,6 +347,14 @@ export class BattleScene extends Phaser.Scene {
   /** The crab whose details were clicked, kept in the side panel. */
   private crabFocus: number | null = null;
   private logText!: Phaser.GameObjects.Text;
+  private logBar!: Scrollbar;
+  /** The messages in the log, each as the lines it takes in the panel. */
+  private logWrapped: { entry: string; lines: string[] }[] = [];
+  private logTop = 0;
+  /** How many lines of the log fit above the buttons. */
+  private logRoom = 0;
+  /** The turn and side that the log was last brought to its end for. */
+  private logTurn = '';
   private endTurnBtn!: Button;
 
   // dialog
@@ -2785,7 +2795,7 @@ export class BattleScene extends Phaser.Scene {
     this.turnText = this.add.text(x + 16, MAP_Y + 44, '', { ...lettering(14), color: INK });
     this.barsG = this.add.graphics();
     this.barText = this.add.text(x + 16, MAP_Y + 75, '', { ...lettering(13), color: INK, lineSpacing: 15 });
-    this.routText = this.add.text(x + 16, MAP_Y + 129, '', { ...lettering(12), color: '#6b5d42' });
+    this.routText = this.add.text(x + 16, MAP_Y + 124, '', { ...lettering(12), color: '#6b5d42' });
     this.objText = this.add.text(x + 16, MAP_Y + 145, '', { ...lettering(13), color: INK, lineSpacing: 2.5 }).setWordWrapWidth(w - 32);
     if (this.state.scenario.tutorial) {
       // no army can break in a lesson, so the list of lessons takes the room of the strength bars as well
@@ -2796,6 +2806,7 @@ export class BattleScene extends Phaser.Scene {
       this.holdText = null;
       this.buildLessonRows(x + 16, MAP_Y + 91, w - 32);
     } else this.buildObjectiveRows(x + 16, MAP_Y + 145 + OBJ_LINE, w - 32);
+    this.add.rectangle(x + 12, MAP_Y + (this.state.scenario.tutorial ? 65 : 142), w - 24, 1, 0x8b7d5a).setOrigin(0);
     this.add.rectangle(x + 12, MAP_Y + 212, w - 24, 1, 0x8b7d5a).setOrigin(0);
     this.infoText = this.add.text(x + 16, MAP_Y + 222, '', { ...lettering(14), color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
     this.infoPlate = this.add.container(0, 0);
@@ -2803,8 +2814,8 @@ export class BattleScene extends Phaser.Scene {
     this.unitHead = this.add.container(0, 0);
     this.headKey = '';
     this.add.rectangle(x + 12, MAP_Y + INFO_END, w - 24, 1, 0x8b7d5a).setOrigin(0);
-    this.lossText = this.add.text(x + 16, MAP_Y + INFO_END + 7, '', { ...lettering(12), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 32);
-    this.logText = this.add.text(x + 16, MAP_Y + INFO_END + 28, '', { ...lettering(12), color: '#4a3f2c', lineSpacing: 2 }).setWordWrapWidth(w - 32);
+    this.lossText = this.add.text(x + 16, MAP_Y + INFO_END + 7, '', { ...lettering(12), color: INK });
+    this.buildLog(x + 16, MAP_Y + INFO_END + 26, w - 32);
     this.endTurnBtn = makeButton(this, x + 14, GAME_H - 70, w - 146, 46, 'End Turn', () => this.tryEndTurn(), { fontSize: 20 });
     if (this.player) {
       this.endTurnBtn.setVisible(false);
@@ -3015,13 +3026,8 @@ export class BattleScene extends Phaser.Scene {
     // casualties so far, in men: killed, wounded and missing together
     const lost = (sd: Side) => menLost(this.state, sd).toLocaleString('en-US');
     this.lossText.setText(`Casualties: Union ${lost('union')} · Confederate ${lost('confederate')}`);
-    this.logText.setY(this.lossText.y + this.lossText.height + 5);
-
-    // the latest messages, as many as fit above the buttons
-    for (let n = 5; n > 0; n--) {
-      this.logText.setText(inWords(this.state.log.slice(-n).join('\n')));
-      if (this.logText.y + this.logText.height < GAME_H - (this.stepText ? 72 + STEPPER : 74)) break;
-    }
+    this.lossText.setScale(Math.min(1, (PANEL_W - 32) / this.lossText.width));
+    this.refreshLog();
     const humanTurn = this.controllers[s] === 'human' && (this.mode === 'idle' || this.mode === 'selected');
     this.endTurnBtn.setEnabled(humanTurn);
     const mine = this.state.units.filter((u) => u.side === this.rosterSide());
@@ -3137,7 +3143,10 @@ export class BattleScene extends Phaser.Scene {
       const waiting = this.state.ferried === undefined && this.state.scenario.reinforcements.find((r) => r.ferry);
       if (waiting) out.push(`The ${SIDE_COLORS[waiting.side].name} army can't cross the river until one of its gunboats is at ${waiting.ferry!.place}.`, '');
       const [u] = this.pointed;
-      if (this.pointed.length === 1) out.push(u.name, `Strength ${displayHp(u)}/10  ·  ${this.hasActed(u) ? 'done for this turn' : u.march ? 'marching' : u.side === this.state.active ? 'can act' : 'waiting'}`);
+      if (u && this.pointedWhat) {
+        const ready = this.pointed.filter((v) => !this.hasActed(v)).length;
+        out.push(this.pointedWhat, `${this.pointed.length} unit${this.pointed.length > 1 ? 's' : ''}${u.side === this.state.active ? `  ·  ${ready} can act` : ''}`);
+      } else if (this.pointed.length === 1) out.push(u.name, `Strength ${displayHp(u)}/10  ·  ${this.hasActed(u) ? 'done for this turn' : u.march ? 'marching' : u.side === this.state.active ? 'can act' : 'waiting'}`);
       else if (!this.film) out.push('Hover over the map for terrain and unit details.');
     }
     // smaller if need be, to stay clear of the log
@@ -3292,7 +3301,7 @@ export class BattleScene extends Phaser.Scene {
         if (this.lesson) return; // the list of units waits until the lessons are over
         const chosen = listed.side === side && listed.corps === corps;
         const row = this.add.zone(cx - 3, cy, w - 4, h).setOrigin(0).setInteractive({ useHandCursor: true });
-        onPoint(row, () => (text.setColor('#b4500a'), this.pointedAt(this.listOf({ side, corps }))), () => (text.setColor(color), this.pointedAt([])));
+        onPoint(row, () => (text.setColor('#b4500a'), this.pointedAt(this.listOf({ side, corps }), corps ? corpsLabel(this.state, corps) : `The ${SIDE_COLORS[side].name} army`)), () => (text.setColor(color), this.pointedAt([])));
         row.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
           ev.stopPropagation();
           sfx.play((so, t) => so.beep(t));
@@ -3365,16 +3374,17 @@ export class BattleScene extends Phaser.Scene {
     const most = Math.max(...sides.map((s) => s.rows.length));
     // the key's lines draw closer together where there are many, to leave the units some room
     const need = (step: number) => 24 + most * step + 6;
-    const list = units.length ? makeRoster(this, PANEL_X + 16, 0, PANEL_W - 32, end - y - need(most > 5 ? 13 : 16), units, this.hasActed, (us) => this.pointedAt(us), (u) => this.stepTo(u)) : null;
+    const list = units.length ? makeRoster(this, PANEL_X + 16, 0, PANEL_W - 32, end - y - need(most > 5 ? 13 : 16), units, this.hasActed, (us, what) => this.pointedAt(us, what), (u) => this.stepTo(u)) : null;
     const step = most ? Math.min(17, (end - y - (list?.height ?? 0) - 30) / most) : 0;
     const hasKey = step >= 11 || (!most && !this.lesson);
     if (hasKey) this.drawCorpsKey(layer, y, step);
     if (list) layer.add(list.layer.setY(y + (hasKey ? need(step) : 0)));
   }
 
-  /** Units pointed at in the list flash on the map, and one of them alone is named over the list. */
-  private pointedAt(units: Unit[]) {
+  /** Units pointed at in the list flash on the map, and one of them alone is named over the list, or what a kind or a corps is. */
+  private pointedAt(units: Unit[], what = '') {
     this.pointed = units;
+    this.pointedWhat = what;
     this.flashUnits(units.length ? units : this.steppedUnit() ? [this.steppedUnit()!] : []);
     if (this.rosterLayer?.visible) this.refreshInfo();
   }
@@ -3444,6 +3454,57 @@ export class BattleScene extends Phaser.Scene {
       this.refreshInfo();
     }
     this.flashUnits([u]);
+  }
+
+  /** The battle log: a few lines of it, with a scrollbar for the rest. */
+  private buildLog(x: number, y: number, w: number) {
+    this.logWrapped = [];
+    this.logTop = 0;
+    this.logTurn = '';
+    const text = this.add.text(x, y, 'Ag\nAg', { ...lettering(12), color: '#4a3f2c', lineSpacing: 1 });
+    this.logText = text;
+    const two = text.height;
+    const line = two - text.setText('Ag').height;
+    const stepper = !this.player && !this.state.scenario.tutorial; // built after this
+    this.logRoom = Math.floor((GAME_H - (stepper ? 72 + STEPPER : 74) - y) / line);
+    const h = this.logRoom * line;
+    text.setText('').setWordWrapWidth(w - 20);
+    this.logBar = makeScrollbar(this, x + w - 14, y, h, {
+      total: 0,
+      visible: this.logRoom,
+      bare: true,
+      drag: w,
+      onScroll: (row) => {
+        this.logTop = row;
+        this.drawLog();
+      },
+      // the wheel is for the log only with the mouse on it
+      paused: () => {
+        const at = pointIn(this.logBar, this.input.activePointer);
+        return at.x < x || at.x > x + w + 8 || at.y < y || at.y > y + h;
+      },
+    });
+  }
+
+  private logLines = () => this.logWrapped.flatMap((m) => m.lines);
+
+  private drawLog() {
+    this.logText.setText(this.logLines().slice(this.logTop, this.logTop + this.logRoom).join('\n'));
+  }
+
+  /** Take in what is new in the log. It shows the end, unless the player has scrolled back: then it stays there until the other side moves. */
+  private refreshLog() {
+    const { log, turn, active } = this.state;
+    const old = this.logWrapped;
+    const before = this.logLines().length;
+    // an undo or a replay can also take messages away
+    this.logWrapped = log.map((entry, i) => (old[i]?.entry === entry ? old[i] : { entry, lines: this.logText.getWrappedText(inWords(entry)) }));
+    const now = `${turn} ${active}`;
+    if (old.length === log.length && old.every((m, i) => m === this.logWrapped[i]) && now === this.logTurn) return;
+    const atEnd = this.logTop + this.logRoom >= before || now !== this.logTurn;
+    this.logTurn = now;
+    const total = this.logLines().length;
+    this.logBar.reset(total, atEnd ? total : this.logTop);
   }
 
   /** The arrows that step through the player's units, and between them how many still have orders to get. */
