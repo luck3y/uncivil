@@ -20,6 +20,8 @@ on top of `reprisal.ts` for the mixes with One reprisal). The simulator applies 
 The rules of December 24, 2026 that are always on (line of fire, stunning, fire, the counterattack) have a
 handicap of their own on top of all the others (`ALWAYS`). It was measured with the standard rules alone:
 the other mixes of rules, Ammunition and annihilation have not been measured since.
+Night (0.3.6) tipped Fort Sumter, Hampton Roads and Island No. 10 by 20 to 40 points with a single turn or a few of them, because
+they are fought by guns at a distance, which darkness weakens. A change to fire at a distance needs a check of the ships and forts first.
 After changing a battle, measure it with those rules too: `--advanced=contested,zoc`, then
 `contested,flanking`, `contested,reprisal` and the mixes. Some battles jump from one side to the other
 on 1% of strength, because strength is rounded to whole points; weakening both sides a little often
