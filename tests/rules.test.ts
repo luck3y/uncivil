@@ -471,6 +471,38 @@ describe('spiked logs', () => {
     const s = field(['.k..........'], [{ ...u('eng', 'union', 0, 0, 'engineer'), order: { kind: 'attack' } }, u('foe', 'confederate', 11, 0)]);
     expect(nextAIAction(s)).toMatchObject({ unitId: 'eng', work: 'clear', at: { x: 1, y: 0 } });
   });
+
+  // the engineers and the line they are with are dug in, with open ground between them and the enemy
+  const line = (friend: UnitSpec['order'], foeAt = 6, map = ['=========', '.........']) => {
+    const s = field(map, [{ ...u('eng', 'union', 1, 0, 'engineer'), order: { kind: 'hold', radius: 0 } }, { ...u('friend', 'union', 1, 1), order: friend }, u('foe', 'confederate', foeAt, 1)]);
+    for (const x of [0, 1]) for (const y of [0, 1]) s.terrain[y][x] = 'works';
+    s.terrain[0][2] = 'plain';
+    s.terrain[1][2] = 'plain';
+    the(s, 'friend').acted = true;
+    return s;
+  };
+
+  it("are set by the computer's engineers before a line that is to hold", () => {
+    const s = field(['.........', '.........'], [{ ...u('eng', 'union', 2, 0, 'engineer'), order: { kind: 'hold', radius: 0 } }, { ...u('friend', 'union', 2, 1), order: { kind: 'hold', radius: 0 } }, u('foe', 'confederate', 7, 1)]);
+    the(s, 'friend').acted = true;
+    const works: string[] = [];
+    for (let i = 0; i < 4; i++) {
+      const a = nextAIAction(s)!;
+      works.push(a.then === 'work' ? `${a.work} ${a.at!.x},${a.at!.y}` : a.then);
+      performAction(s, a);
+      endTurn(s);
+      endTurn(s);
+      the(s, 'friend').acted = true;
+    }
+    expect(works.slice(0, 2).sort()).toEqual(['dig 2,0', 'dig 2,1']); // cover for the men first
+    expect(works.slice(2)).toContain('spike 3,0'); // the only free tile on the enemy's side that the engineers can reach
+  });
+
+  it('are not set where their own side is still to go forward, or with the enemy upon them', () => {
+    const work = (s: ReturnType<typeof field>) => nextAIAction(s)?.work;
+    expect(work(line({ kind: 'attack' }))).not.toBe('spike');
+    expect(work(line({ kind: 'hold', radius: 0 }, 2))).not.toBe('spike');
+  });
 });
 
 describe('engineers and ambulances', () => {

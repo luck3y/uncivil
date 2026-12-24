@@ -23,7 +23,6 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 ## Balance
 
 - [ ] **The default difficulty.** The computer plays on Easy unless told otherwise, only because the game was still being balanced (December 2026). All balance numbers are measured on Normal, so on Easy the player wins big: luck3y's Gaines' Mill cost the Confederates 86% of their strength. luck3y said not yet to Normal as the default (December 2026). What the levels change, and how to balance them, is in LEVELS.md. Decide again after a few battles played on Normal: is it fair, and not too hard for somebody new?
-- [ ] **Spiked logs for the computer:** its engineers clear them, but never set any. Teach them to, in front of a line that is to hold, and measure the battles with engineers again.
 - [ ] **Repeating carbines** for Union cavalry from about 1864 (Spencers), set for each unit in the battle's data: on foot, under Dismounted cavalry, they would hit about as hard as infantry or a little harder. Mounted, a small bonus at most: they were fired from the saddle, but not well. Confederates mostly had no cartridges for captured ones. Talk it through with luck3y first, above all whether they should run out sooner under Ammunition as the price. Needs a balance check of the late battles, Third Winchester and Five Forks first.
 - [ ] **Ammunition with Zones of control or Flanking** has not been measured, only with the standard rules. The Crater with Ammunition favors the Confederates (82%), on a cliff where no handicap was steady.
 

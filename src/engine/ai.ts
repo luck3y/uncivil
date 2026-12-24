@@ -34,6 +34,7 @@ import {
   terrainAt,
   isBoat,
   blindFire,
+  pendingReinforcements,
 } from './rules';
 import { besideOrdnance, volleysLeft, VOLLEYS } from './ammo';
 import { planOf, scout, tellsPlans } from './plans';
@@ -275,13 +276,37 @@ function crossings(state: GameState, inf: Map<string, number>, side: Side): { at
 }
 
 /**
+ * Where engineers should set logs: next to them, on ground the enemy has to cross to get at a unit that is holding its
+ * place, before as many of those as can be. Not where anyone of their own side near by is still to go forward, nor
+ * across a road that reinforcements will want, nor with the enemy already upon it.
+ */
+function logsBefore(state: GameState, u: Unit, enemies: Unit[]): Point | null {
+  const nearest = (p: Point) => enemies.reduce((m, e) => Math.min(m, manhattan(e, p)), 99);
+  const friends = state.units.filter((v) => v.side === u.side && v.id !== u.id && fights(v) && !isBoat(v));
+  const holds = (v: Unit) => ['hold', 'defend'].includes(effectiveOrder(state, v).kind);
+  let best: { p: Point; score: number } | null = null;
+  for (const p of workTiles(state, u, { x: u.x, y: u.y }, 'spike')) {
+    const near = nearest(p);
+    if (near < 2 || near > 7 || objectiveAt(state, p.x, p.y)) continue;
+    if (terrainAt(state, p.x, p.y) === 'road' && pendingReinforcements(state, u.side)) continue;
+    if (friends.some((v) => manhattan(v, p) <= 3 && !holds(v))) continue;
+    // in front of the engineers themselves, the logs cover whoever stands in line with them; elsewhere only those behind
+    const front = nearest(u) > near;
+    const behind = friends.filter((v) => manhattan(v, p) <= 2 && (nearest(v) > near || (front && nearest(v) === near))).length;
+    const score = behind * 3 - near;
+    if (behind && (!best || score > best.score)) best = { p, score };
+  }
+  return best?.p ?? null;
+}
+
+/**
  * Engineers' work, if any is worth doing where they stand: a bridge on the way to the goal, a bridge burned before
- * an enemy who would use it, or earthworks near the enemy for a unit holding its ground. Otherwise, perhaps a bank
+ * an enemy who would use it, or earthworks and logs near the enemy for a unit holding its ground. Otherwise, perhaps a bank
  * to go and bridge from.
  */
 function planEngineer(state: GameState, u: Unit, order: AIOrder): { action?: UnitAction; goto?: Point } {
   const here = { x: u.x, y: u.y };
-  const work = (kind: 'bridge' | 'burn' | 'dig' | 'clear', at: Point): UnitAction => ({ unitId: u.id, to: here, then: 'work', work: kind, at });
+  const work = (kind: 'bridge' | 'burn' | 'dig' | 'clear' | 'spike', at: Point): UnitAction => ({ unitId: u.id, to: here, then: 'work', work: kind, at });
   const enemies = enemiesOf(state, u.side).filter(fights);
   const near = enemies.reduce((m, e) => Math.min(m, manhattan(e, u)), 99);
   if (order.kind === 'attack') {
@@ -322,8 +347,13 @@ function planEngineer(state: GameState, u: Unit, order: AIOrder): { action?: Uni
       // never out in front, where the enemy would have the use of it
       const besideFriend = (p: Point) =>
         state.units.some((v) => v.side === u.side && v.id !== u.id && fights(v) && manhattan(v, p) === 1) && !enemies.some((e) => manhattan(e, p) <= 2);
-      const spot = friend ?? spots.find((p) => p.x === u.x && p.y === u.y) ?? spots.find(besideFriend);
+      const spot = friend ?? spots.find((p) => p.x === u.x && p.y === u.y);
       if (spot) return { action: work('dig', spot) };
+      // with the line dug in: logs before it, then more earthworks beside it
+      const logs = logsBefore(state, u, enemies);
+      if (logs) return { action: work('spike', logs) };
+      const beside = spots.find(besideFriend);
+      if (beside) return { action: work('dig', beside) };
     }
   }
   return {};

@@ -151,9 +151,10 @@ Row 18
 
 Row 19
   1,19  [144] burnt woods
-  2,19  [145] ruins of a burnt house
+  2,19  [145] burnt-out wooden house
   3,19  [146] dry woods: oaks
   4,19  [147] dry woods: scattered trees
   5,19  [148] dry woods: pines
+  6,19  [149] burnt-out barn
 
 The plain green under the grass is drawn by the game (SUMMER_SET in src/ui/mapart.ts).

@@ -271,7 +271,7 @@ def off_slab(img):
 
 
 # Woods and houses that have burnt down, each from a picture of its own
-TILES += [off_slab(Image.open(HERE / 'burnt-woods.png').convert('RGBA')), Image.open(HERE / 'ruins.png').convert('RGBA')]
+TILES += [off_slab(Image.open(HERE / 'burnt-woods.png').convert('RGBA')), Image.open(HERE / 'burnt-house.png').convert('RGBA')]
 
 
 def dry(img, ramp):
@@ -292,6 +292,9 @@ def dry(img, ramp):
 # Dry woods, for the battles where fire runs through them: the oaks, the scattered trees and the pines of summer in browns
 OAK, MIXED, PINE = [(52, 34, 22), (98, 62, 32), (136, 90, 44), (166, 118, 60)], [(66, 44, 26), (128, 84, 40), (176, 124, 60), (204, 160, 90)], [(62, 36, 24), (116, 66, 36), (160, 100, 52), (184, 130, 76)]
 TILES += [dry(TILES[28], OAK), dry(TILES[29], MIXED), dry(TILES[30], PINE)]
+
+# What is left of the barn
+TILES += [Image.open(HERE / 'burnt-barn.png').convert('RGBA')]
 
 if __name__ == '__main__':
     rows = -(-len(TILES) // 8)

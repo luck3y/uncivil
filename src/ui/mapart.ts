@@ -44,7 +44,10 @@ const OBJECTIVE = 38;
 const BURNT_WOODS = 144;
 /** Brown with last year's leaves, where fire runs through them (Scenario.dryWoods). */
 const DRY_WOODS = [146, 147, 148];
-const RUINS = 145;
+/** The barns among the farms, in summer and under snow. */
+const BARNS = [34, 56];
+/** What the fire leaves of a building: all of those that burn are of wood. */
+const BURNT = { house: 145, barn: 149 };
 const TRENCH = 39;
 const SHORT_TRENCH = 40;
 const SEA = [64, 65, 66, 67, 68, 69, 70, 71];
@@ -478,9 +481,12 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
       case 'burnt':
         tile(BURNT_WOODS, x, y, 0, 1.12);
         break;
-      case 'ruins':
-        tile(RUINS, x, y, 0, 1.05);
+      case 'ruins': {
+        // where a barn stood, its frame
+        const village = state.works?.some((w) => w.x === x && w.y === y && w.was === 'town');
+        tile(!village && BARNS.includes(pick(set.farms, x, y)) ? BURNT.barn : BURNT.house, x, y, 0, 1.12);
         break;
+      }
       case 'spikes': {
         // two rows of logs, with stakes through them that stick out to both sides
         for (const b of [5, 12]) {

@@ -2,6 +2,10 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.5.5
+
+- The computer's engineers set spiked logs in front of a line that is to hold, once it is dug in
+
 ## 0.5.2
 
 - Ambulances matter: they give back up to 2 health at a time instead of 1, and their supplies are 15% of the health their army has brought to the field, growing as reinforcements arrive, instead of 4 uses
