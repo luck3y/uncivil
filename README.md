@@ -29,7 +29,7 @@ The map tiles, the soldiers, the portraits, the story scenes and the medals were
 
 ## The battles
 
-These are all 60 battles in the game, and every one can be fought from either side. They are grouped by campaign, in the order of the story. The groups are those of the Union's armies; the Confederate campaigns fight the same battles, grouped by their own armies. Each links to how it is won, under [Victory conditions](#victory-conditions).
+These are all 60 battles in the game, and every one can be fought from either side. They are grouped by campaign, in the order of the story. The groups here are the Union's campaigns; what is different in the Confederate ones is below. Each links to how it is won, under [Victory conditions](#victory-conditions).
 
 - **Army of the Potomac I**
   1. [Fort Sumter](#fort-sumter), April 1861
@@ -101,6 +101,14 @@ These are all 60 battles in the game, and every one can be fought from either si
   3. [Glorieta Pass](#glorieta-pass), March 1862
   4. [Prairie Grove](#prairie-grove), December 1862
   5. [Westport](#westport), October 1864
+
+The Confederate campaigns fight the same battles, but divide some of them otherwise:
+
+- **Army of Northern Virginia I**, **II** and **III** are the Army of the Potomac's three, except that Fort Sumter opens **Defenders of the coast** instead.
+- **Defenders of the Mississippi I** has Fort Henry, Island No. 10, New Orleans, Plum Point Bend and Memphis. **Defenders of the Mississippi II** is the same as Army of the Tennessee II.
+- **Army of Tennessee I** goes from Fort Donelson and Shiloh to Perryville and Stones River, **II** from Chickamauga to Atlanta, and **III** from Jonesborough to Bentonville. For the Union, these belong to the Tennessee, the Cumberland, and Sherman and Thomas.
+- **Defenders of the coast** begins at Fort Sumter and leaves out New Orleans. Otherwise it is the same as The navy and the coast.
+- **Army of the Valley** and **The Far West** have the same battles as the Union's.
 
 **The whole war** is all of them in one campaign, by date, from either side.
 
