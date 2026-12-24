@@ -10,7 +10,7 @@ const TILE = 44, MAP_X = 8, MAP_Y = 52;
 interface Battle extends Phaser.Scene {
   mode: string;
   recorder: { replay: { seed: number } } | null;
-  state: { rngState: number; turn: number; active: string; result?: unknown; units: { id: string; x: number; y: number; hp: number; acted: boolean; side: string }[] };
+  state: { rngState: number; scenario: { turnLimit: number; startWeather?: string }; turn: number; active: string; result?: unknown; units: { id: string; x: number; y: number; hp: number; acted: boolean; side: string; type: string }[] };
   snapshot: { state: unknown } | null;
   pace: (fast: boolean) => void;
 }

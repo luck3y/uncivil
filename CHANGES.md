@@ -2,6 +2,10 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.5.0
+
+- Custom battles: beside Make another, the Custom button sets what a random battle is like, from the mission, the armies and their reinforcements to the time, the place and the weather. The map stays random.
+
 ## 0.4.0
 
 - The weather changes during a battle: clear, cloudy, fog, rain, thunderstorms, torrential rain and snowfall. How likely each is comes from the climate of the place, the month and the hour

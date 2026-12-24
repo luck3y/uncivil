@@ -6,21 +6,16 @@ import { BONUS_EFFECT, type BonusKind } from '../engine/bonus';
 import { TERRAIN } from '../engine/data';
 import type { AIOrder, Character, DialogLine, GameState, MapLabel, Point, Reinforcement, Scenario, Side, UnitSpec, UnitType, Weather } from '../engine/types';
 import { firstWeather, hourOf } from '../engine/weather';
-import { climateOf, STATIONS, type StationId } from './climate';
+import { climateOf } from './climate';
+import { bonusOf, datesFor, isDamp, isRandomBattle, MISSIONS, type Mission, MONTHS, monthsOf, placesFor, randomBattleId, readRandomId, STARTS, type Custom } from './custom';
 
-export const RANDOM_PREFIX = 'random-';
-
-export const isRandomBattle = (id: string): boolean => id.startsWith(RANDOM_PREFIX);
+export { isRandomBattle, randomBattleId, readRandomId, STARTS, type Custom } from './custom';
 
 /** A fresh number for a new random battle. */
 export const newRandomSeed = (): number => Math.floor(Math.random() * 1e9) + 1;
 
-export const randomBattleId = (seed: number): string => `${RANDOM_PREFIX}${seed}`;
-
 const W = 22;
 const H = 15;
-
-type Mission = 'capture' | 'protect' | 'rearguard' | 'raid' | 'twin' | 'escort' | 'breakout' | 'meeting';
 
 /** Small, fast and repeatable. */
 function makeRng(seed: number) {
@@ -59,7 +54,6 @@ const UNION_STATES = ['New York', 'Pennsylvania', 'Ohio', 'Indiana', 'Illinois',
 const CONFEDERATE_STATES = ['Virginia', 'Georgia', 'Alabama', 'Mississippi', 'North Carolina', 'South Carolina', 'Texas', 'Louisiana', 'Tennessee', 'Arkansas', 'Florida'];
 const TOWN_ENDS = ['ville', 'burg', ' Crossroads', ' Mills', ' Station', ' Court House', ' Church', ' Springs'];
 const STREAMS = ['Creek', 'Run', 'Branch', 'River'];
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /** Faces from the random battles' portrait sheet, for made-up generals. */
 const UNION_FACES = ['rand_u1', 'rand_u2', 'rand_u3', 'rand_u4'];
 const CONFEDERATE_FACES = ['rand_c1', 'rand_c2', 'rand_c3', 'rand_c4'];
@@ -245,8 +239,23 @@ function raiderTypes(r: Rng, n: number): UnitType[] {
 
 const TRAINS = ['Ammunition train', 'Commissary wagons', "Quartermaster's wagons", 'Ambulance wagons', 'Forage wagons', 'Reserve ammunition', 'Supply train', 'Headquarters wagons'];
 
-function armyTypes(r: Rng, n: number, attacking: boolean): UnitType[] {
+/** What an army that is mostly of one kind is made of, besides the infantry that every army needs: each kind, and the roll below which it is that. */
+const MIXES: Record<string, [UnitType, number][]> = {
+  infantry: [['infantry', 0.88], ['artillery', 0.96], ['sharpshooter', 1]],
+  cavalry: [['cavalry', 0.82], ['horse', 1]],
+  guns: [['artillery', 0.75], ['horse', 0.9], ['infantry', 1]],
+};
+
+function armyTypes(r: Rng, n: number, attacking: boolean, mix?: string): UnitType[] {
   const list: UnitType[] = [];
+  if (mix) {
+    for (let i = 0; i < Math.min(2, n - 1); i++) list.push('infantry');
+    while (list.length < n) {
+      const roll = r.next();
+      list.push(MIXES[mix].find(([, below]) => roll < below)![0]);
+    }
+    return list;
+  }
   // enough infantry to take a town
   for (let i = 0; i < (attacking ? 4 : 3); i++) list.push('infantry');
   while (list.length < n) {
@@ -287,21 +296,19 @@ export const DRY_CHANCE = 0.25;
 /** How often it was fought in the rain, from the first turn to the last, before the weather changed. */
 const RAIN_CHANCE = 0.15;
 
-/** When a random battle can start. Each turn takes three quarters of an hour, so some run into the night, or out of it. */
-export const STARTS = ['before dawn', 'dawn', 'morning', 'noon', 'afternoon', 'late afternoon', 'evening'] as const;
 const HOURS_A_TURN = 0.75;
 
-export const randomBattle = (seed: number): Scenario => skied(seed, burning(seed, timed(seed, dried(seed))));
+export const randomBattle = (seed: number, custom: Custom = {}): Scenario => skied(seed, burning(seed, timed(seed, dried(seed, custom), custom), custom), custom);
 
 /** The battle somewhere, with the climate of that place, and the weather that it starts in. */
-function skied(seed: number, battle: Scenario): Scenario {
+function skied(seed: number, battle: Scenario, custom: Custom): Scenario {
   const r = makeRng(Math.imul(seed, 3266489917) ^ 0x5c1e);
   const month = MONTHS.findIndex((m) => battle.date.startsWith(m));
-  const all = Object.keys(STATIONS) as StationId[];
   // snow lies only where it falls
-  const snowy = all.filter((id) => climateOf(id, month).snowDays >= 1);
-  const placed = { ...battle, climate: climateOf(r.pick(battle.snow ? snowy : all), month) };
-  const startWeather = firstWeather(placed, hourOf({ scenario: placed, turn: 1 } as GameState), r.next());
+  const places = placesFor(battle.snow ? { ...custom, ground: 'snow' } : custom, month);
+  const placed = { ...battle, climate: climateOf(r.pick(places), month) };
+  const rolled = firstWeather(placed, hourOf({ scenario: placed, turn: 1 } as GameState), r.next());
+  const startWeather = (custom.weather as Weather | undefined) ?? rolled;
   const { begins } = STARTING[startWeather];
   const brief = (lines: string[]) => (begins ? lines.flatMap((l) => (l.startsWith('VICTORY') ? [begins, l] : [l])) : lines);
   return { ...placed, startWeather, briefing: { union: brief(battle.briefing.union), confederate: brief(battle.briefing.confederate) } };
@@ -320,7 +327,7 @@ const STARTING: Record<Weather, { begins?: string }> = {
 /** A battle as it was before the weather changed, for a replay or a save from then: a random one could be in the rain all day. */
 export function beforeWeather(battle: Scenario): Scenario {
   if (!isRandomBattle(battle.id)) return battle;
-  const roll = dryness(Number(battle.id.slice(battle.id.indexOf('-') + 1)));
+  const roll = dryness(readRandomId(battle.id).seed);
   const rained = !battle.snow && roll >= DRY_CHANCE && roll < DRY_CHANCE + RAIN_CHANCE;
   return { ...battle, climate: undefined, startWeather: undefined, ...(rained ? { storm: { from: 1, cut: 0.2 }, startFires: undefined } : {}) };
 }
@@ -333,10 +340,10 @@ export const ABLAZE_CHANCE = 0.05;
 export const DRY_ABLAZE_CHANCE = 0.25;
 
 /** The battle with a house on fire, or in dry woods up to three tiles in a row, clear of objectives and of where units stand or come in. */
-function burning(seed: number, battle: Scenario): Scenario {
-  if (battle.snow) return battle;
+function burning(seed: number, battle: Scenario, custom: Custom): Scenario {
+  if (battle.snow || custom.fire === 'no' || (!custom.fire && isDamp(custom.weather))) return battle;
   const r = makeRng(Math.imul(seed, 2246822519) ^ 0xf12e);
-  if (r.next() >= (battle.dryWoods ? DRY_ABLAZE_CHANCE : ABLAZE_CHANCE)) return battle;
+  if (r.next() >= (battle.dryWoods ? DRY_ABLAZE_CHANCE : ABLAZE_CHANCE) && !custom.fire) return battle;
   const taken = [...battle.units, ...battle.reinforcements.flatMap((x) => x.units), ...battle.objectives, ...(battle.contest ? [battle.contest] : [])];
   const burns = battle.dryWoods ? 'otf' : 'ot';
   const free: Point[] = battle.map.flatMap((row, y) => [...row].flatMap((c, x) => (burns.includes(c) && !taken.some((p) => p.x === x && p.y === y) ? [{ x, y }] : [])));
@@ -353,8 +360,8 @@ function burning(seed: number, battle: Scenario): Scenario {
 }
 
 /** The battle at a time of day of its own, from dice of its own like the weather. One that starts in the morning lasts until night. */
-function timed(seed: number, battle: Scenario): Scenario {
-  const start = makeRng(Math.imul(seed, 1597334677) ^ 0xc10c).pick([...STARTS]);
+function timed(seed: number, battle: Scenario, custom: Custom): Scenario {
+  const start = STARTS.find((s) => s.replaceAll(' ', '-') === custom.time) ?? makeRng(Math.imul(seed, 1597334677) ^ 0xc10c).pick([...STARTS]);
   if (start === 'morning') return battle;
   const month = MONTHS.findIndex((m) => battle.date.startsWith(m));
   const { rise, set } = daylight(month);
@@ -387,16 +394,19 @@ function untilTheEnd<T>(it: T): T {
   return it;
 }
 
-function dried(seed: number): Scenario {
-  const battle = calmBattle(seed);
-  if (battle.snow || dryness(seed) >= DRY_CHANCE) return battle;
+function dried(seed: number, custom: Custom): Scenario {
+  const battle = calmBattle(seed, custom);
+  const dry = custom.ground ? custom.ground === 'dry' : dryness(seed) < DRY_CHANCE && custom.weather !== 'snow';
+  if (battle.snow || !dry) return battle;
   const line = 'It has not rained for weeks. The woods are dry, and can catch fire.';
   const brief = (lines: string[]) => lines.flatMap((l) => (l.startsWith('VICTORY') ? [line, l] : [l]));
   return { ...battle, dryWoods: true, briefing: { union: brief(battle.briefing.union), confederate: brief(battle.briefing.confederate) } };
 }
 
-function calmBattle(seed: number): Scenario {
+function calmBattle(seed: number, custom: Custom): Scenario {
   const r = makeRng(seed);
+  // for what the choices of the player ask for beyond the usual rolls, so that those stay the same as far as they can
+  const extra = makeRng(Math.imul(seed, 2147001325) ^ 0xc057);
   const usedNames = new Set<string>();
   const surnames = r.shuffle([...SURNAMES]);
   let si = 0;
@@ -408,22 +418,33 @@ function calmBattle(seed: number): Scenario {
   };
 
   const roll = r.next();
-  const MISSIONS: Mission[] = ['capture', 'protect', 'rearguard', 'raid', 'twin', 'escort', 'breakout', 'meeting'];
-  const mission: Mission = MISSIONS[Math.min(MISSIONS.length - 1, Math.floor(roll * MISSIONS.length))];
+  const mission: Mission = (custom.mission as Mission | undefined) ?? MISSIONS[Math.min(MISSIONS.length - 1, Math.floor(roll * MISSIONS.length))];
   // the first five share one way of placing the armies; the last three each have their own
   const classic = mission !== 'escort' && mission !== 'breakout' && mission !== 'meeting';
   // the town, and for 'twin' a hill beside it, must be held
   const holding = mission === 'capture' || mission === 'twin';
-  const attacker: Side = r.chance(0.5) ? 'union' : 'confederate';
+  const eitherSide: Side = r.chance(0.5) ? 'union' : 'confederate';
+  const attacker = (custom.attacker as Side | undefined) ?? eitherSide;
   const defender: Side = attacker === 'union' ? 'confederate' : 'union';
-  const defenderEast = r.chance(0.5);
+  const eitherWay = r.chance(0.5);
+  const defenderEast = custom.from ? custom.from === 'west' : eitherWay;
+  /** So many units of the kinds that the side has, `lo` to `hi` if the player did not say. */
+  const army = (side: Side, lo: number, hi: number, attacking: boolean): UnitType[] => {
+    const n = r.int(lo, hi);
+    return armyTypes(r, Number(custom[`${side}.units`] ?? n), attacking, custom[`${side}.mix`]).slice(0, Number(custom[`${side}.units`] ?? Infinity));
+  };
   const ground = makeGround(r, defenderEast, name, mission === 'rearguard');
   const { grid, centre, town } = ground;
   const townName = ground.labels[0].text;
 
-  const year = r.int(1861, 1865);
-  const month = year === 1861 ? r.int(6, 11) : year === 1865 ? r.int(0, 3) : r.int(0, 11);
-  const snow = (month === 11 || month <= 1) && r.chance(0.5);
+  const rolled = { year: r.int(1861, 1865), month: 0 };
+  rolled.month = r.int(...monthsOf(rolled.year));
+  const dates = datesFor(custom);
+  const { year, month } = dates.some((d) => d.year === rolled.year && d.month === rolled.month) ? rolled : extra.pick(dates);
+  const winter = (month === 11 || month <= 1) && r.chance(0.5);
+  // not where or when the player's choices leave no room for it
+  const canSnow = !custom.ground && custom.fire !== 'yes' && (custom.weather === 'snow' || !isDamp(custom.weather)) && placesFor({ ...custom, ground: 'snow' }, month).length > 0;
+  const snow = custom.ground === 'snow' || (winter && canSnow);
 
   // the objective sits in the town
   if (holding) grid[centre.y][centre.x] = '*';
@@ -481,7 +502,7 @@ function calmBattle(seed: number): Scenario {
     const guard: AIOrder = { kind: 'defend', x: cross.x, y: cross.y, radius: 2 };
     const xs: [number, number] = [Math.max(0, cross.x - 4), Math.min(W - 1, cross.x + 4)];
     const toward = defenderEast ? -1 : 1;
-    for (const type of armyTypes(r, r.int(6, 8), false)) {
+    for (const type of army(defender, 6, 8, false)) {
       const near = { x: cross.x + toward * r.int(-1, 2), y: cross.y + r.int(-2, 2) };
       const spec = add(defender, type, near, xs, type === 'artillery' ? { kind: 'hold', radius: 1 } : guard, units);
       // picked men, at full strength
@@ -489,7 +510,7 @@ function calmBattle(seed: number): Scenario {
     }
   } else {
     const onHill: AIOrder = { kind: 'defend', x: hill.x, y: hill.y, radius: 2 };
-    for (const [i, type] of armyTypes(r, r.int(7, 9), false).entries()) {
+    for (const [i, type] of army(defender, 7, 9, false).entries()) {
       // for 'twin', every other regiment holds the hill
       const atHill = mission === 'twin' && i % 2 === 1;
       const base = atHill ? hill : centre;
@@ -533,7 +554,8 @@ function calmBattle(seed: number): Scenario {
   }
   // the attackers, along their edge, and more on the way
   const edgeX = defenderEast ? 1 : W - 2;
-  const attackTypes = mission === 'raid' ? raiderTypes(r, r.int(7, 9)) : armyTypes(r, r.int(8, 10), true);
+  const riders = mission === 'raid' ? r.int(7, 9) : 0;
+  const attackTypes = mission === 'raid' ? raiderTypes(r, Number(custom[`${attacker}.units`] ?? riders)) : army(attacker, 8, 10, true);
   if (classic) for (const type of attackTypes) add(attacker, type, { x: edgeX, y: r.int(1, H - 2) }, attackXs, { kind: 'attack' }, units);
 
   // ---- escort, breakout and meeting engagement ----
@@ -552,7 +574,7 @@ function calmBattle(seed: number): Scenario {
     // families and their escort start at the defender's back edge and must cross to the far one
     const xs: [number, number] = defenderEast ? [W - 4, W - 1] : [0, 3];
     // the escort goes ahead of the families and clears the road
-    for (const type of armyTypes(r, r.int(6, 7), false)) add(defender, type, { x: backX, y: r.int(2, H - 3) }, xs, { kind: 'attack' }, units);
+    for (const type of army(defender, 6, 7, false)) add(defender, type, { x: backX, y: r.int(2, H - 3) }, xs, { kind: 'attack' }, units);
     for (const fam of r.shuffle([...SURNAMES]).slice(0, 4)) {
       const spec = add(defender, 'civilian', { x: backX, y: r.int(4, H - 5) }, xs, leaveOrder, units);
       if (spec) {
@@ -563,18 +585,18 @@ function calmBattle(seed: number): Scenario {
       }
     }
     // the enemy is spread across the middle of the field, watching the roads; only the horsemen go looking
-    for (const type of armyTypes(r, r.int(5, 6), true)) {
+    for (const type of army(attacker, 5, 6, true)) {
       const at = { x: r.int(8, 13), y: r.int(1, H - 2) };
       add(attacker, type, at, [7, 14], type === 'cavalry' ? { kind: 'attack' } : { kind: 'defend', x: at.x, y: at.y, radius: 1 }, units);
     }
   } else if (mission === 'breakout') {
     // a force cut off in the middle of the field must get out by the defender's back edge
     const pocket = { x: defenderEast ? r.int(12, 14) : r.int(7, 9), y: r.int(5, 9) };
-    for (const type of armyTypes(r, r.int(7, 8), false)) add(defender, type, pocket, [pocket.x - 3, pocket.x + 3], leaveOrder, units);
+    for (const type of army(defender, 7, 8, false)) add(defender, type, pocket, [pocket.x - 3, pocket.x + 3], leaveOrder, units);
     // a line across the way out, and the rest closing in from the other side
     const lineX = defenderEast ? r.int(5, 7) : r.int(14, 16);
     const chaseX = defenderEast ? W - 2 : 1;
-    for (const [i, type] of armyTypes(r, r.int(10, 11), true).entries()) {
+    for (const [i, type] of army(attacker, 10, 11, true).entries()) {
       const blocking = i < 7;
       const at = blocking ? { x: lineX, y: Math.round(1 + ((H - 3) * i) / 6) } : { x: chaseX, y: r.int(1, H - 2) };
       const xs: [number, number] = blocking ? [lineX - 1, lineX + 1] : [Math.max(0, chaseX - 3), Math.min(W - 1, chaseX + 3)];
@@ -585,8 +607,8 @@ function calmBattle(seed: number): Scenario {
     grid[crossroads.y][crossroads.x] = '*';
     const race: AIOrder = { kind: 'defend', x: crossroads.x, y: crossroads.y, radius: 2 };
     const backXs: [number, number] = defenderEast ? [W - 4, W - 1] : [0, 3];
-    for (const type of armyTypes(r, r.int(6, 7), true)) add(attacker, type, { x: edgeX, y: r.int(1, H - 2) }, attackXs, type === 'infantry' ? race : { kind: 'attack' }, units);
-    for (const type of armyTypes(r, r.int(6, 7), true)) add(defender, type, { x: backX, y: r.int(1, H - 2) }, backXs, type === 'infantry' ? race : { kind: 'attack' }, units);
+    for (const type of army(attacker, 6, 7, true)) add(attacker, type, { x: edgeX, y: r.int(1, H - 2) }, attackXs, type === 'infantry' ? race : { kind: 'attack' }, units);
+    for (const type of army(defender, 6, 7, true)) add(defender, type, { x: backX, y: r.int(1, H - 2) }, backXs, type === 'infantry' ? race : { kind: 'attack' }, units);
     // and more of each on the road behind
     for (const side of [attacker, defender]) {
       const list: UnitSpec[] = [];
@@ -642,12 +664,38 @@ function calmBattle(seed: number): Scenario {
     if (list.length) reinforcements.push({ turn: r.int(6, 8), side: defender, from: defenderEast ? 'east' : 'west', units: list });
   }
 
+  // as many groups of reinforcements as the player asked for, instead of those
+  for (const side of [attacker, defender]) {
+    const groups = custom[`${side}.help`];
+    if (groups === undefined) continue;
+    for (let i = reinforcements.length - 1; i >= 0; i--) if (reinforcements[i].side === side) reinforcements.splice(i, 1);
+    const east = side === attacker ? !defenderEast : defenderEast;
+    const [x, xs]: [number, [number, number]] = east ? [W - 1, [W - 4, W - 1]] : [0, [0, 3]];
+    for (let g = 0; g < Number(groups); g++) {
+      const list: UnitSpec[] = [];
+      const wave = new Set<string>();
+      const n = extra.int(2, 3);
+      for (const type of side === attacker && mission === 'raid' ? raiderTypes(extra, n) : armyTypes(extra, n + 2, true, custom[`${side}.mix`]).slice(-n)) {
+        const p = spot(grid, wave, x, extra.int(1, H - 2), type, xs);
+        if (p) list.push({ id: `${side === 'union' ? 'u' : 'c'}_r${++serial}`, side, type, name: unitName(extra, side, type, usedNames, surname), leader: `${rankOf(extra, type)} ${extra.pick(FIRST)} ${surname()}`, x: p.x, y: p.y, order: side === defender && classic ? hold : { kind: 'attack' } });
+      }
+      if (list.length) reinforcements.push({ turn: 3 + g * 2 + extra.int(0, 1), side, from: east ? 'east' : 'west', units: list });
+    }
+  }
+  // and their health: that of the units at the start, for the others come fresh
+  for (const u of units) {
+    const health = u.type !== 'civilian' && u.type !== 'wagon' && custom[`${u.side}.health`];
+    if (health) u.hp = (health === 'full' ? 10 : health === 'worn' ? extra.int(4, 6) : extra.int(7, 10)) * 10;
+  }
+
   // the two generals, and the people of the town
   const general = (side: Side): Character => {
     const s = surname();
     // most have a bonus, more often one that suits attacking or holding
     const kinds: BonusKind[] = side === attacker ? ['march', 'march', 'attack', 'attack', 'defend', 'guns'] : ['defend', 'defend', 'guns', 'guns', 'march', 'attack'];
-    const kind = r.chance(0.75) ? r.pick(kinds) : null;
+    const usual = r.chance(0.75) ? r.pick(kinds) : null;
+    const asked = bonusOf(custom, side);
+    const kind = asked === 'none' ? null : (asked ?? usual);
     const bonus = kind ? { kind, name: r.pick(BONUS_NAMES[kind]) } : undefined;
     return {
       bonus,
@@ -676,8 +724,11 @@ function calmBattle(seed: number): Scenario {
   const narrator: Character = { id: 'narrator', name: `${MONTHS[month]} ${year}`, title: '', side: 'neutral' };
   const characters = [att, def, narrator, ...(mission === 'protect' || mission === 'escort' ? [townsfolk] : [])];
 
-  const turnLimit =
+  const usualTurns =
     mission === 'protect' ? r.int(10, 12) : mission === 'rearguard' || mission === 'raid' ? r.int(8, 10) : mission === 'escort' ? r.int(12, 13) : mission === 'breakout' || mission === 'meeting' ? r.int(10, 12) : r.int(12, 14);
+  const turnLimit = Number(custom.turns ?? usualTurns);
+  // nobody comes when it is over
+  if (custom.turns) for (const w of reinforcements) w.turn = Math.min(w.turn, turnLimit - 2);
   const lose = mission === 'raid' ? 3 : Math.ceil(civilians.length / 2);
   const ground1 = ground.streamName ? ` beside ${ground.streamName}` : '';
   const what =
@@ -750,14 +801,15 @@ function calmBattle(seed: number): Scenario {
     g.bonus ? `Your general is ${g.name}. ★ ${g.bonus.name}: ${BONUS_EFFECT[g.bonus.kind]} for the units he leads, while they are on the field.` : `Your general is ${g.name}.`;
   const goal =
     mission === 'raid' ? `Keep the wagons safe for ${turnLimit} turns` : holding ? `Hold ${held} (${mission === 'twin' ? 'both stars' : 'the star'}) for ${turnLimit} turns` : mission === 'rearguard' ? `Hold the ${crossName} (the star) for ${turnLimit} turns` : `Keep the civilians safe for ${turnLimit} turns`;
+  const coming = (side: Side) => reinforcements.some((w) => w.side === side);
   const briefing: Scenario['briefing'] = {
     [defender]: [
       mission === 'raid'
         ? `You are guarding ${wagons.length} supply wagons near ${townName}. ${sideName(attacker)} cavalry are coming from the ${defenderEast ? 'west' : 'east'}. The wagons cannot fight: keep them moving, away from the riders, with your men in between.`
         : mission === 'rearguard'
-        ? `Your army is retreating, and you have only a few regiments to cover it. Hold the ${crossName} against everything the ${sideName(attacker)} army sends. No help is coming.`
+        ? `Your army is retreating, and you have only a few regiments to cover it. Hold the ${crossName} against everything the ${sideName(attacker)} army sends. ${coming(defender) ? 'Help is on the way.' : 'No help is coming.'}`
         : holding
-        ? `You hold ${held}. A ${sideName(attacker)} force is coming from the ${defenderEast ? 'west' : 'east'}, and more will follow.${mission === 'twin' ? ' Losing either one loses the battle.' : ''}`
+        ? `You hold ${held}. A ${sideName(attacker)} force is coming from the ${defenderEast ? 'west' : 'east'}${coming(attacker) ? ', and more will follow' : ''}.${mission === 'twin' ? ' Losing either one loses the battle.' : ''}`
         : `You hold ${townName}, and ${civilians.length} families are caught in it with their wagons. They cannot fight. Move them away from the enemy, and keep your men between.`,
       leads(def),
       `VICTORY: ${goal}, or break the ${sideName(attacker)} army.`,
@@ -770,8 +822,8 @@ function calmBattle(seed: number): Scenario {
         ? `The enemy is beaten and running. Only a thin rear guard holds the ${crossName}. Take it with infantry before night and cut off their retreat.`
         : holding
         ? mission === 'twin'
-          ? `${townName} and ${hillName} lie ahead. Take either one with infantry before night. More of your men are on the way.`
-          : `${townName} lies ahead. Take it with infantry before night. More of your men are on the way.`
+          ? `${townName} and ${hillName} lie ahead. Take either one with infantry before night.${coming(attacker) ? ' More of your men are on the way.' : ''}`
+          : `${townName} lies ahead. Take it with infantry before night.${coming(attacker) ? ' More of your men are on the way.' : ''}`
         : `The enemy is guarding ${civilians.length} families' wagons in ${townName}. Break through to them before night.`,
       leads(att),
       mission === 'raid' ? `VICTORY: Take ${lose} of the ${wagons.length} wagons, or break the escort.` : mission === 'rearguard' ? `VICTORY: Capture the ${crossName} with infantry, or break the rear guard.` : holding ? `VICTORY: Capture ${mission === 'twin' ? `${townName} or ${hillName}` : townName} with infantry, or break the ${sideName(defender)} army.` : `VICTORY: Scatter ${lose} of the families, or break the ${sideName(defender)} army.`,
@@ -801,7 +853,7 @@ function calmBattle(seed: number): Scenario {
   } as Scenario['outro'];
 
   const battle: Scenario = {
-    id: randomBattleId(seed),
+    id: randomBattleId(seed, custom),
     title: `Battle of ${townName}`,
     date: `${MONTHS[month]} ${year}`,
     blurb:
@@ -934,6 +986,6 @@ const made = new Map<string, Scenario>();
 
 export function randomBattleById(id: string): Scenario {
   let s = made.get(id);
-  if (!s) made.set(id, (s = randomBattle(Number(id.slice(RANDOM_PREFIX.length)) || 1)));
+  if (!s) made.set(id, (s = randomBattle(...(({ seed, custom }) => [seed, custom] as const)(readRandomId(id)))));
   return s;
 }

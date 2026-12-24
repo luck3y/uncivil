@@ -436,3 +436,32 @@ test('the description of a random battle keeps the size of its letters, and scro
     .toBe(true);
   expect(await game.shows(/^Union troops are marching/)).toBe(false);
 });
+
+test('a random battle can be set up, fought, and made again on another map with the same choices', async ({ game }) => {
+  await game.option('Skip dialog');
+  await game.press('Play game');
+  await game.press('Select battle');
+  await game.at('select');
+  await game.press('Random battle');
+  await game.press('Custom');
+  const box = game.page.getByRole('dialog', { name: 'Custom battle' });
+  const pick = (name: string, value: string) => box.getByLabel(name, { exact: true }).selectOption({ label: value });
+  await pick('The battle: Mission', 'Raid on the wagons');
+  await pick('The battle: Attacker', 'Union');
+  await pick('The battle: Turns', '15');
+  await pick('Time, place and weather: Weather at first', 'Fog');
+  await pick('Confederate army: Units at the start', '12');
+  // the raiders are horsemen, and nothing else can be asked for
+  await expect(box.getByLabel('Union army: Mostly').getByRole('option', { name: 'Artillery' })).toBeDisabled();
+  await box.getByRole('button', { name: 'Make this battle' }).click();
+  await expect(box).toHaveCount(0);
+  await game.sees(/a custom battle$/);
+  await game.sees(/^Union cavalry are riding hard/);
+  await game.press('Make another');
+  await game.sees(/^Union cavalry are riding hard/);
+  await game.press('Command the Union');
+  await game.at('battle');
+  await game.press('To battle');
+  await game.ready();
+  expect(await game.battle((b) => [b.state.scenario.turnLimit, b.state.scenario.startWeather, b.state.units.filter((u) => u.side === 'confederate' && u.type !== 'wagon').length])).toEqual([15, 'fog', 12]);
+});
