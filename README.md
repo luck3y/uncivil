@@ -268,7 +268,7 @@ progress is kept.
 units hit 3% harder. That sounds small, but it adds up over a battle: a side played as well as the
 computer plays wins about 30% of the time against it. On Easy the computer's units hit 5% softer and
 yours hit it 2% harder, and that same side wins about 80% of the time. It only matters in a battle against the computer, not with two players or when you
-watch. The code is in `src/engine/difficulty.ts`.
+watch. The code is in `src/engine/difficulty.ts`. [LEVELS.md](LEVELS.md) lists what each level changes, and how to balance them.
 
 **Auto dialog** (off by default) moves dialog along by itself. A bar under the dialog
 box fills up, then the next line appears. **Dialog speed** sets how long each line
