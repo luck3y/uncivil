@@ -27,9 +27,9 @@ export interface Roster {
 
 /**
  * The units of one side, no more than `w` wide and as large as fit in `h`. One that has acted (`done`) is faded and ticked off.
- * A silhouette before the units of a kind says which it is. `point` gets the units pointed at, or none, and what they are together.
+ * A silhouette before the units of a kind says which it is. `point` gets the units pointed at, or none, and what they are together; `pickKind` the kind whose silhouette is clicked.
  */
-export function makeRoster(scene: Phaser.Scene, x: number, y: number, w: number, h: number, units: Unit[], done: (u: Unit) => boolean, point: (units: Unit[], what?: string) => void, pick: (u: Unit) => void): Roster {
+export function makeRoster(scene: Phaser.Scene, x: number, y: number, w: number, h: number, units: Unit[], done: (u: Unit) => boolean, point: (units: Unit[], what?: string) => void, pick: (u: Unit) => void, pickKind: (type: UnitType) => void): Roster {
   const layer = scene.add.container(0, 0);
   const groups = ORDER.map((t) => units.filter((u) => u.type === t)).filter((g) => g.length);
   const color = parseInt(INK.slice(1), 16);
@@ -42,8 +42,12 @@ export function makeRoster(scene: Phaser.Scene, x: number, y: number, w: number,
     const height = image?.displayHeight ?? text!.height;
     const paint = (c: number) => (image?.setTint(c), text?.setTint(c));
     // over the whole of it, and not only its dark parts
-    const zone = scene.add.zone(0, 0, width, height).setOrigin(0).setInteractive();
+    const zone = scene.add.zone(0, 0, width, height).setOrigin(0).setInteractive({ useHandCursor: true });
     onPoint(zone, () => (paint(0xb4500a), point(g, label)), () => (paint(image ? color : 0xffffff), point([])));
+    zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+      ev.stopPropagation();
+      pickKind(g[0].type);
+    });
     return { parts: [image ?? text!, zone], width, height };
   });
   // kinds follow each other on a line, and a label is never parted from its first unit

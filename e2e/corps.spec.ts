@@ -114,6 +114,22 @@ test('a silhouette in the unit list says its kind when pointed at', async ({ gam
   });
   await game.pointAt(at.x, at.y);
   await game.sees(/^Artillery \d+ units · \d+ can act$/);
+
+  // a click keeps them flashing with the pointer elsewhere, until the map is clicked
+  const kept = () => game.battle((b) => {
+    const s = b as unknown as { unitFlash: object | null; keptUnits(): { side: string; type: string }[] };
+    return s.unitFlash ? s.keptUnits().map((u) => `${u.side} ${u.type}`) : [];
+  });
+  const guns = await game.battle((b) => (b.state.units as unknown as { side: string; type: string }[]).filter((u) => u.side === 'union' && u.type === 'artillery').length);
+  await game.clickAt(at.x, at.y);
+  await game.pointAt(640, 20);
+  await expect.poll(kept).toEqual(Array(guns).fill('union artillery'));
+  await game.frames(5);
+  expect(await kept()).toHaveLength(guns);
+  await game.clickTile(0, 0);
+  await expect.poll(kept).toEqual([]);
+  await game.sees('Union to move');
+  expect(await game.shows(/Hover over the map/)).toBe(false);
 });
 
 test('the battle log can be scrolled back, and returns to the latest with the next turn', async ({ game }) => {

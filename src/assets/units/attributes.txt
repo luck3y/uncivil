@@ -1,0 +1,7 @@
+Headings of the unit's table
+============================
+
+The walking man, the crosshair and the bullet were made with PixelLab; the cross and the medal are drawn in code.
+A row of 56x32 pictures, white: strength, movement, range, moving and attacking in one turn, veteran
+stars, ammunition, medical supplies.
+Cut by art/pixellab/build_attributes.py.

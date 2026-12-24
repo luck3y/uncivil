@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { performAction } from '../src/engine/actions';
 import { backTo, momentOf } from '../src/engine/keep';
-import { attack, canCounter, capture, computeDamage, createGame, endTurn, forecast, moveAndAttack, moveUnit, reachableTiles, strength, targetsFrom } from '../src/engine/rules';
+import { attack, canCounter, capture, computeDamage, createGame, endTurn, forecast, moveUnit, reachableTiles, strength, targetsFrom } from '../src/engine/rules';
 import { UNIT_STATS } from '../src/engine/data';
 import { nextAIAction } from '../src/engine/ai';
 import { BATTLES } from '../src/scenario/index';
 import type { Scenario, UnitSpec, UnitType } from '../src/engine/types';
+import { lineageOf } from '../src/engine/veterans';
+import { unitRow } from '../src/ui/unitRow';
 import { aidLeft, workOptions } from '../src/engine/works';
 import { field, the, u } from './field';
 
@@ -13,23 +15,62 @@ const open = (w: number, h = 3) => Array.from({ length: h }, () => '.'.repeat(w)
 const goal: Scenario['objectives'] = [{ id: 'hill', name: 'The hill', x: 1, y: 1, owner: 'confederate', capturedBy: 'union' }];
 const canReach = (s: ReturnType<typeof field>, id: string, x: number, y: number) => reachableTiles(s, the(s, id)).has(`${x},${y}`);
 
-describe('what the side panel says about moving and attacking', () => {
+describe('the A+ column of the table in the side panel', () => {
   it.each(Object.keys(UNIT_STATS) as UnitType[])('is true of %s', (type) => {
     const stats = UNIT_STATS[type];
     const map = stats.guns && (type === 'ironclad' || type === 'gunboat') ? ['wwwwwwwww'] : ['.........'];
     // the enemy is at the right distance after one step
     const s = field(map, [u('me', 'union', 0, 0, type), u('foe', 'confederate', 1 + Math.max(1, stats.minRange), 0, map[0][0] === 'w' ? 'gunboat' : 'infantry')]);
-    const says = moveAndAttack(s, the(s, 'me'));
-    if (stats.maxRange < stats.minRange) return expect(says).toBe('');
+    const says = unitRow(s, the(s, 'me'));
+    if (stats.maxRange < stats.minRange) return expect([says.range, says.both]).toEqual(['–', '–']);
     moveUnit(s, the(s, 'me'), 1, 0);
-    const can = targetsFrom(s, the(s, 'me'), the(s, 'me')).length > 0;
-    expect(says).toBe(can ? 'Can move and attack in one turn' : 'Can move or attack, not both in one turn');
-    expect(moveAndAttack(s, the(s, 'me'))).toBe(can ? says : 'Has moved, so it cannot attack this turn');
+    expect(says.both).toBe(targetsFrom(s, the(s, 'me'), the(s, 'me')).length > 0 ? 'Y' : 'N');
   });
 
   it('is that sharpshooters, artillery and mortars cannot do both', () => {
     const s = field(open(9), [u('a', 'union', 0, 0, 'sharpshooter'), u('b', 'union', 0, 1, 'artillery'), u('c', 'union', 0, 2, 'mortar'), u('d', 'union', 1, 0, 'horse'), u('foe', 'confederate', 8, 1)]);
-    expect(['a', 'b', 'c', 'd'].map((id) => moveAndAttack(s, the(s, id)).startsWith('Can move or attack'))).toEqual([true, true, true, false]);
+    expect(['a', 'b', 'c', 'd'].map((id) => unitRow(s, the(s, id)).both)).toEqual(['N', 'N', 'N', 'Y']);
+  });
+});
+
+describe('the rest of that table', () => {
+  it('has the strength left, the movement, the range and whether it is done', () => {
+    const s = field(open(9), [u('a', 'union', 0, 0), u('b', 'union', 0, 1, 'artillery'), u('foe', 'confederate', 8, 1)]);
+    the(s, 'a').hp = 45;
+    expect(unitRow(s, the(s, 'a'))).toMatchObject({ strength: '5/10', move: '3', range: '1' });
+    expect(unitRow(s, the(s, 'b'))).toMatchObject({ strength: '10/10', move: '4', range: '2–3' });
+    expect(unitRow(s, the(s, 'a')).notes).not.toContain('Done this turn');
+    the(s, 'a').acted = true;
+    expect(unitRow(s, the(s, 'a')).notes).toContain('Done this turn');
+  });
+
+  it('has the ammunition left, or no end of it, and the medical supplies of an ambulance', () => {
+    const units = [u('a', 'union', 0, 0), u('b', 'union', 0, 1, 'ambulance'), u('c', 'union', 0, 2, 'signal'), u('foe', 'confederate', 8, 1)];
+    const says = (s: ReturnType<typeof field>) => ['a', 'b', 'c'].map((id) => unitRow(s, the(s, id))).map((r) => [r.supply, r.medical]);
+    expect(says(field(open(9), units))).toEqual([['∞', false], ['4/4', true], ['–', false]]);
+    const s = field(open(9), units, { advanced: ['ammo'] });
+    the(s, 'a').volleys = 1;
+    the(s, 'b').tended = 3;
+    expect(says(s)).toEqual([['1/4', false], ['1/4', true], ['–', false]]);
+  });
+
+  it('has a star for each a brigade has earned, and nothing without', () => {
+    const units = [{ ...u('a', 'union', 0, 0), name: 'Iron Brigade' }, u('foe', 'confederate', 8, 1)];
+    const row = (s: ReturnType<typeof field>) => unitRow(s, the(s, 'a'));
+    expect(row(field(open(9), units)).veteran).toBe('');
+    const s = field(open(9), units, { veterans: { [lineageOf(the(field(open(9), units), 'a'))!]: 2 } });
+    expect(row(s).veteran).toBe('★★');
+    expect(row(s).notes).toContain('Veterans: +10% damage');
+  });
+
+  it('gives a battery on a hill its longer range', () => {
+    const s = field(['h........'], [u('b', 'union', 0, 0, 'artillery'), u('foe', 'confederate', 8, 0)]);
+    expect(unitRow(s, the(s, 'b')).range).toBe('2–4');
+  });
+
+  it('says a ship aground cannot move', () => {
+    const s = field(['wwwwwwwww'], [u('b', 'union', 0, 0, 'gunboat'), u('foe', 'confederate', 8, 0, 'gunboat')], { aground: ['b'] });
+    expect(unitRow(s, the(s, 'b'))).toMatchObject({ move: '0', both: '–' });
   });
 });
 

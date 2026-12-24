@@ -414,14 +414,6 @@ export function canFireFrom(unit: Unit, from: Point): boolean {
   return !unit.moved && from.x === unit.x && from.y === unit.y;
 }
 
-/** Whether it can move and attack in one turn, in words for the player. '' for one that cannot do both anyway. */
-export function moveAndAttack(state: GameState, unit: Unit): string {
-  const range = attackRange(state, unit, unit);
-  if (range.max < range.min || isAground(state, unit)) return '';
-  if (!UNIT_STATS[unit.type].indirect) return 'Can move and attack in one turn';
-  return unit.moved && !unit.acted ? 'Has moved, so it cannot attack this turn' : 'Can move or attack, not both in one turn';
-}
-
 export function targetsFrom(state: GameState, unit: Unit, from: Point): Unit[] {
   // while the giant crab lives, the armies fight it and not each other
   if (!canFireFrom(unit, from) || crabAlive(state) || (usesPowder(state, unit) && !powderLeft(state))) return [];

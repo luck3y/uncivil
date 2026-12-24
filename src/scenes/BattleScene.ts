@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
 import { blazing, fireChance, powderLeft, usesPowder } from '../engine/blaze';
 import { backTo, momentOf, packState, unpackState, type Moment, type SavedState } from '../engine/keep';
-import { aidLeft, WORK_HELP, WORK_LABEL, workOptions, type WorkKind } from '../engine/works';
+import { WORK_HELP, WORK_LABEL, workOptions, type WorkKind } from '../engine/works';
 import { mapTexture } from '../ui/mapart';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_MISSILE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_DAMAGE, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
 import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, COMMANDER_RUDE_CRAB, crabClaimHeadline, crabClaimStory, crabWitnesses, CRAB_CLAIM_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, crabVoice, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_SPEAKER, risingSpeech, verseMs } from '../ui/crab';
@@ -26,7 +26,6 @@ import {
   armorOf,
   isRam,
   RAM_BONUS,
-  isAground,
   displayHp,
   endTurn,
   fireEvents,
@@ -49,7 +48,6 @@ import {
   isKeyUnit,
   blindFire,
   mayLeave,
-  moveAndAttack,
   reachableTiles,
   scattered,
   contestHolder,
@@ -76,7 +74,7 @@ import { putBattleAside } from '../profiles';
 import { Player, Recorder, type Replay, type StepKind } from '../replay';
 import { keepReplay, replayOk } from '../replays';
 import { watchReplay } from './resume';
-import { VETERAN_BONUS, veteranStars } from '../engine/veterans';
+import { veteranStars } from '../engine/veterans';
 import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
 import { ruledVersion } from '../scenario/ruleBalance';
@@ -103,7 +101,7 @@ import { cutOutMouth } from '../ui/cutoutMouth';
 import { CROP, makeNewspaper, makePortrait } from '../ui/portraits';
 import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { commandLine } from '../scenario/command';
-import { bonusFor, BONUS_EFFECT, commanderOf, moveOf, PROMOTION_BONUS, standsFirm } from '../engine/bonus';
+import { bonusFor, BONUS_EFFECT, commanderOf, PROMOTION_BONUS, standsFirm } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag, type CorpsEntry } from '../ui/corps';
 import { labelVersion, setOwnSide } from '../ui/labelColors';
 import { labelKinds } from '../ui/labelKinds';
@@ -113,6 +111,8 @@ import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, type M
 import { whereabouts } from '../ui/bubble';
 import { crabPerson, personCard } from '../ui/personCard';
 import { brevetSong } from '../ui/brevetSong';
+import { unitRow } from '../ui/unitRow';
+import { drawUnitTable } from '../ui/unitTable';
 import { everyone, personNamed, type Person } from '../scenario/people';
 import { inOrder, makeRoster } from '../ui/roster';
 import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
@@ -353,6 +353,7 @@ export class BattleScene extends Phaser.Scene {
   private infoPlate!: Phaser.GameObjects.Container;
   /** Between the ground under the pointer and the lists below it. */
   private groundLine!: Phaser.GameObjects.Rectangle;
+  private lossLine!: Phaser.GameObjects.Rectangle;
   private plateKey = '';
   /** The picture, name and kind of the unit in the side panel. */
   private unitHead!: Phaser.GameObjects.Container;
@@ -412,6 +413,7 @@ export class BattleScene extends Phaser.Scene {
     this.undoBtn = null;
     this.rosterLayer = null;
     this.rosterKey = '';
+    this.kept = null;
     this.nameLinks = null;
     this.linksKey = '';
     this.listed = null;
@@ -2862,12 +2864,14 @@ export class BattleScene extends Phaser.Scene {
     this.add.rectangle(x + 12, MAP_Y + (this.state.scenario.tutorial ? 65 : 142), w - 24, 1, 0x8b7d5a).setOrigin(0);
     this.add.rectangle(x + 12, MAP_Y + 212, w - 24, 1, 0x8b7d5a).setOrigin(0);
     this.infoText = this.add.text(x + 16, MAP_Y + 222, '', { ...lettering(14), color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
+    this.unitTable = this.add.container(0, 0).setDepth(1).setName('unit table'); // over the names, for what a heading means
+    this.tableKey = '';
     this.groundLine = this.add.rectangle(x + 12, 0, w - 24, 1, 0x8b7d5a).setOrigin(0).setVisible(false);
     this.infoPlate = this.add.container(0, 0);
     this.plateKey = '';
     this.unitHead = this.add.container(0, 0);
     this.headKey = '';
-    this.add.rectangle(x + 12, MAP_Y + INFO_END, w - 24, 1, 0x8b7d5a).setOrigin(0);
+    this.lossLine = this.add.rectangle(x + 12, MAP_Y + INFO_END, w - 24, 1, 0x8b7d5a).setOrigin(0);
     this.lossText = this.add.text(x + 16, MAP_Y + INFO_END + 7, '', { ...lettering(12), color: INK });
     this.buildLog(x + 16, MAP_Y + INFO_END + 26, w - 32);
     this.endTurnBtn = makeButton(this, x + 14, GAME_H - 70, w - 146, 46, 'End Turn', () => this.tryEndTurn(), { fontSize: 20 });
@@ -3128,10 +3132,10 @@ export class BattleScene extends Phaser.Scene {
       this.plateKey = '';
       this.infoPlate.removeAll(true);
     }
-    const top = MAP_Y + 222 + plate + this.showUnitHead(focus, MAP_Y + 222 + plate);
+    const under = MAP_Y + 222 + plate + this.showUnitHead(focus, MAP_Y + 222 + plate);
+    const top = under + this.showUnitTable(firing ? null : focus, under);
     if (crab) out.push(...this.crabDetails(crab));
     if (focus) {
-      const r = attackRange(this.state, focus, focus);
       if (!firing) {
         const command = commandLine(this.state, focus.id);
         const link = (name: string, at: number) => {
@@ -3145,32 +3149,23 @@ export class BattleScene extends Phaser.Scene {
         link(focus.leader, 0);
         out.push(focus.leader);
       }
-      const stars = veteranStars(this.state, focus);
-      if (stars) out.push(`Veteran ${'★'.repeat(stars)}  ·  +${Math.round(stars * VETERAN_BONUS * 100)}% damage`);
-      if (!firing) out.push(`${isAground(this.state, focus) ? 'Cannot move' : `Move ${moveOf(this.state, focus)}`}  ·  ${r.max < r.min ? 'Cannot fight' : `Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}`}${focus.acted ? '  ·  done' : ''}`);
       if (!firing && hasRule(this.state, 'dismount') && (focus.type === 'cavalry' || focus.type === 'dismounted')) out.push(focus.type === 'cavalry' ? 'Mounted  ·  can dismount' : 'On foot  ·  can mount up again');
-      const both = moveAndAttack(this.state, focus);
-      if (both && !firing) out.push(both);
       const armor = armorOf(this.state, focus);
       if (armor) out.push(`${!isBoat(focus) ? this.state.scenario.armorName ?? 'Good cover' : focus.type === 'ironclad' ? 'Heavy armor' : isRam(this.state, focus) ? 'Thick timber sides' : 'Shallow water around her'}: -${Math.round(armor * 100)}% damage taken`);
       const blind = blindFire(this.state, focus);
       if (blind) out.push(`Fires over the hill: -${Math.round(blind.cut * 100)}% damage beyond ${attackRange(this.state, focus, focus, false).max} tiles, and no firing back that far`);
       const hot = Math.round(fireChance(this.state, focus) * 100);
-      if (hot) out.push(`Hot shot: ${hot}% to start a fire with a hit in the fort`);
-      if (usesPowder(this.state, focus)) out.push(powderLeft(this.state) ? `Powder in the fort: ${powderLeft(this.state)} more shots` : 'No powder left: cannot fire');
+      if (hot) out.push(`Hot shot: ${hot}% chance that a hit starts a fire`);
+      if (usesPowder(this.state, focus) && !powderLeft(this.state)) out.push('No powder left: cannot fire');
       if (isRam(this.state, focus)) out.push(`Ram: x${RAM_BONUS} damage to a ship beside her`);
       if (this.state.scenario.rifles?.includes(focus.id)) out.push('Three rifles each: fires back at full strength');
       if (isMortar(this.state, focus) && !this.state.scenario.annihilation) out.push('Mortar: hits the land only, never ships');
-      if (isDark(this.state)) out.push(`Too ${this.state.scenario.dark!.fog ? 'foggy' : 'dark'} to aim: -${Math.round(this.state.scenario.dark!.cut * 100)}% damage beyond the next tile, through turn ${this.state.scenario.dark!.until}`);
+      if (isDark(this.state)) out.push(`Too ${this.state.scenario.dark!.fog ? 'foggy' : 'dark'} to aim: -${Math.round(this.state.scenario.dark!.cut * 100)}% past 1 tile, to turn ${this.state.scenario.dark!.until}`);
       if (isStorm(this.state)) out.push(`Wet powder: -${Math.round(this.state.scenario.storm!.cut * 100)}% damage beyond the next tile, and when firing back`);
       const volleys = volleysLeft(this.state, focus);
-      if (volleys !== null) {
-        const wagon = volleys < VOLLEYS[focus.type]! && besideOrdnance(this.state, focus.side, focus) ? ', and more next turn from the wagons beside it' : '';
-        out.push(`${volleys ? `Volleys: ${volleys} of ${VOLLEYS[focus.type]}` : `Out of ammunition: ${UNIT_STATS[focus.type].guns ? 'cannot fight' : 'half damage, and only up close'}`}${wagon}`);
-      }
-      if (focus.type === 'ambulance') out.push(aidLeft(focus) ? `Can tend the wounded ${aidLeft(focus)} more time${aidLeft(focus) > 1 ? 's' : ''}` : 'Its supplies are used up');
+      if (volleys === 0) out.push(`Out of ammunition: ${UNIT_STATS[focus.type].guns ? 'cannot fight' : 'half damage, and only up close'}`);
+      if (volleys !== null && volleys < VOLLEYS[focus.type]! && besideOrdnance(this.state, focus.side, focus)) out.push('More ammunition next turn, from the wagons beside it');
       if (!firing && spent(this.state, focus)) out.push('Has fired back, and cannot again this turn');
-      if (!firing && hasRule(this.state, 'reprisal') && standsFirm(this.state, focus)) out.push('Stands firm: fires back at every attacker');
       if (focus.stunned) out.push('Stunned by the mine: cannot fire back or act');
       const pit = terrainAt(this.state, focus.x, focus.y);
       if (PITS.includes(pit)) out.push(`Down in the ${pit}: +${Math.round((CRATER_TRAP - 1) * 100)}% damage taken`);
@@ -3183,7 +3178,7 @@ export class BattleScene extends Phaser.Scene {
       if (marching) out.push(marching);
       if (ghost) out.push(`Not here yet: due ${this.dueIn(this.pinned!)}.`);
       else if (!commanderOf(this.state, focus) && !corpsOf(this.state).byUnit.has(focus.id)) out.push(UNIT_STATS[focus.type].description);
-      out.push('');
+      if (firing) out.push('');
     }
     const coming = this.hoveredArrival();
     if (coming && !ghost) {
@@ -3202,7 +3197,10 @@ export class BattleScene extends Phaser.Scene {
       const name = obj ? obj.name : (this.state.scenario.terrainNames?.[t] ?? info.label);
       const cost = (n: number) => (isFinite(n) ? String(n) : '–');
       out.push(`${name}  ${'★'.repeat(info.defense)}${'☆'.repeat(Math.max(0, 3 - info.defense))}`);
-      if (t === 'water' || t === 'mines' || t === 'chain') out.push(`Move cost  ships ${cost(info.cost.gunboat)}${this.state.scenario.upstream ? ', 1 more against the current' : ''} · others –`);
+      const wet = t === 'water' || t === 'mines' || t === 'chain';
+      if (wet && focus && !this.state.scenario.upstream) out[out.length - 1] += `  ships ${cost(info.cost.gunboat)}`;
+      else if (wet) out.push(`Move cost  ships ${cost(info.cost.gunboat)}${this.state.scenario.upstream ? ', 1 more against the current' : ''} · others –`);
+      else if (focus && !firing) out[out.length - 1] += `  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`; // the unit needs the room
       else if (!firing) out.push(`Move cost  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`);
       const laid = this.state.scenario.torpedoes;
       if (t === 'mines') out.push(`${laid ? SIDE_COLORS[otherSide(laid)].name : 'Enemy'} ships that stop here have 1 chance in ${Math.round(1 / MINE_CHANCE)} of striking one (-${MINE_DAMAGE}%).`);
@@ -3214,12 +3212,15 @@ export class BattleScene extends Phaser.Scene {
         const ready = this.pointed.filter((v) => !this.hasActed(v)).length;
         out.push(this.pointedWhat, `${this.pointed.length} unit${this.pointed.length > 1 ? 's' : ''}${u.side === this.state.active ? `  ·  ${ready} can act` : ''}`);
       } else if (this.pointed.length === 1) out.push(u.name, `Strength ${displayHp(u)}/10  ·  ${this.hasActed(u) ? 'done for this turn' : u.march ? 'marching' : u.side === this.state.active ? 'can act' : 'waiting'}`);
-      else if (!this.film) out.push('Hover over the map for terrain and unit details.');
     }
     // smaller if need be, to stay clear of the log
     this.infoText.setText(inWords(out.join('\n'))).setY(top);
     const room = MAP_Y + INFO_END - 8 - top;
-    for (const size of [17, 16, 15, 14, 13]) if (this.infoText.setFontSize(size).height <= room) break;
+    for (const size of [17, 16, 15, 14, 13, 12]) if (this.infoText.setFontSize(size).height <= room) break;
+    // a unit with very much to say gets the line of the casualties too
+    const clear = this.infoText.y + this.infoText.height <= MAP_Y + INFO_END;
+    this.lossLine.setVisible(clear);
+    this.lossText.setVisible(clear);
     this.linkNames(out, links);
     // always as low as under two lines, so that it stays put while the pointer wanders over the map
     const list = !focus && !crab ? Math.max(top + 50, this.infoText.y + this.infoText.height + 12) : null;
@@ -3282,6 +3283,22 @@ export class BattleScene extends Phaser.Scene {
     ruler.destroy();
   }
 
+  private unitTable!: Phaser.GameObjects.Container;
+  private tableKey = '';
+  private tableH = 0;
+
+  /** The table of what the unit can do, and the height it takes up. It is drawn anew only when something in it changes, so that a heading being pointed at stays open. */
+  private showUnitTable(u: Unit | undefined | null, y: number): number {
+    const row = u ? unitRow(this.state, u) : null;
+    const key = row ? `${u!.id}:${y}:${JSON.stringify(row)}` : '';
+    if (key !== this.tableKey) {
+      this.tableKey = key;
+      this.unitTable.removeAll(true);
+      this.tableH = row ? drawUnitTable(this, this.unitTable, row, PANEL_X + 16, y + 2, PANEL_W - 32) + 8 : 0;
+    }
+    return this.tableH;
+  }
+
   /** What the unit under the pointer is: a small picture, its name, its kind and strength. Returns the height used. */
   private showUnitHead(u: Unit | undefined | null, y: number): number {
     const key = u ? `${u.id}:${y}:${displayHp(u)}` : '';
@@ -3292,7 +3309,7 @@ export class BattleScene extends Phaser.Scene {
         const x = PANEL_X + 16;
         const tw = PANEL_W - 32 - 50;
         const name = this.add.text(x + 50, y + 2, u.name, { ...lettering(16, 'bold'), color: INK });
-        const kind = this.add.text(x + 50, y + 23, `${SIDE_COLORS[u.side].name} ${UNIT_STATS[u.type].label}  ·  Strength ${displayHp(u)}/10`, { ...lettering(14), color: INK });
+        const kind = this.add.text(x + 50, y + 23, `${SIDE_COLORS[u.side].name} ${UNIT_STATS[u.type].label}`, { ...lettering(14), color: INK });
         for (const t of [name, kind]) t.setScale(Math.min(1, tw / t.width));
         this.unitHead.add([makeUnitIcon(this, u, x + 21, y + 21, 42), name, kind]);
       }
@@ -3494,17 +3511,18 @@ export class BattleScene extends Phaser.Scene {
     this.rosterLayer?.destroy();
     if (this.pointed.length) {
       this.pointed = [];
-      this.flashUnits([]);
+      this.flashUnits(this.keptUnits());
     }
     const layer = (this.rosterLayer = this.add.container(0, 0));
     const end = MAP_Y + INFO_END - 5;
     const most = Math.max(...sides.map((s) => s.rows.length));
     // the key's lines draw closer together where there are many, to leave the units some room
-    const need = (step: number) => 24 + most * step + 6;
-    const list = units.length ? makeRoster(this, PANEL_X + 16, 0, PANEL_W - 32, end - y - need(most > 5 ? 13 : 16), units, this.hasActed, (us, what) => this.pointedAt(us, what), (u) => this.stepTo(u)) : null;
-    const step = most ? Math.min(17, (end - y - (list?.height ?? 0) - 30) / most) : 0;
+    const need = (step: number) => 24 + most * step + 16;
+    const list = units.length ? makeRoster(this, PANEL_X + 16, 0, PANEL_W - 32, end - y - need(most > 5 ? 13 : 16), units, this.hasActed, (us, what) => this.pointedAt(us, what), (u) => this.stepTo(u), (type) => this.keepKind(listed.side, type)) : null;
+    const step = most ? Math.min(17, (end - y - (list?.height ?? 0) - 40) / most) : 0;
     const hasKey = step >= 11 || (!most && !this.lesson);
     if (hasKey) this.drawCorpsKey(layer, y, step);
+    if (hasKey && list) layer.add(this.add.rectangle(PANEL_X + 12, y + need(step) - 9, PANEL_W - 24, 1, 0x8b7d5a).setOrigin(0).setName('line under the corps'));
     if (list) layer.add(list.layer.setY(y + (hasKey ? need(step) : 0)));
   }
 
@@ -3512,8 +3530,19 @@ export class BattleScene extends Phaser.Scene {
   private pointedAt(units: Unit[], what = '') {
     this.pointed = units;
     this.pointedWhat = what;
-    this.flashUnits(units.length ? units : this.steppedUnit() ? [this.steppedUnit()!] : []);
+    this.flashUnits(units.length ? units : this.steppedUnit() ? [this.steppedUnit()!] : this.keptUnits());
     if (this.rosterLayer?.visible) this.refreshInfo();
+  }
+
+  /** The kind whose silhouette was clicked: all of them on that side go on flashing until a second click on it, or one on the map. */
+  private kept: { side: Side; type: UnitType } | null = null;
+  private keptUnits = (): Unit[] => (this.kept ? this.state.units.filter((u) => u.side === this.kept!.side && u.type === this.kept!.type) : []);
+
+  private keepKind(side: Side, type: UnitType) {
+    sfx.play((s, t) => s.beep(t));
+    this.stepped = null;
+    this.kept = this.kept?.side === side && this.kept.type === type ? null : { side, type };
+    this.flashUnits(this.keptUnits());
   }
 
   private flashUnits(units: Unit[]) {
@@ -3532,6 +3561,7 @@ export class BattleScene extends Phaser.Scene {
     if (!this.stepped && !this.unitFlash) return;
     const told = this.stepped;
     this.stepped = null;
+    this.kept = null;
     this.pointed = [];
     this.flashUnits([]);
     if (told) this.refreshInfo();
@@ -3572,6 +3602,7 @@ export class BattleScene extends Phaser.Scene {
     if (free) this.clearSelection();
     this.hover = null;
     this.pointed = [];
+    this.kept = null;
     this.stepped = u.id;
     if (free && u.side === this.state.active && !u.acted) this.select(u);
     else {

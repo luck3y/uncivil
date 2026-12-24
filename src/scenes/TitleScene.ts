@@ -14,6 +14,7 @@ import { loadBalloon } from '../ui/balloon';
 import { loadEffects } from '../ui/effects';
 import { loadFlags } from '../ui/flags';
 import { loadSilhouettes } from '../ui/silhouettes';
+import { loadAttributes } from '../ui/unitTable';
 import { cameoShown, crabCameo, CRAB_FACE, loadCrab } from '../ui/crab';
 import { dreamWhenIdle } from '../ui/crabDream';
 import { crabSeen, getCrabby, watchCrabby } from '../ui/settings';
@@ -70,6 +71,7 @@ export class TitleScene extends Phaser.Scene {
     loadEffects(this);
     loadFlags(this);
     loadSilhouettes(this);
+    loadAttributes(this);
     loadCrab(this);
     loadCrabBar(this);
     loadMoments(this);

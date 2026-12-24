@@ -1,0 +1,73 @@
+// What a unit can do, as the row of the table in the side panel. Words only; src/ui/unitTable.ts draws it.
+
+import type { GameState, Unit, UnitType } from '../engine/types';
+import { AID_LIMIT, PLUNGING, UNIT_STATS } from '../engine/data';
+import { attackRange, displayHp, hasRule, isAground, SIGNAL_REACH, SPOTTED_BONUS } from '../engine/rules';
+import { VOLLEYS, volleysLeft } from '../engine/ammo';
+import { powderLeft, usesPowder } from '../engine/blaze';
+import { aidLeft } from '../engine/works';
+import { VETERAN_BONUS, veteranStars } from '../engine/veterans';
+import { moveOf, standsFirm } from '../engine/bonus';
+
+export interface UnitRow {
+  strength: string;
+  move: string;
+  range: string;
+  /** Moves and attacks in one turn: Y, N, or – for a unit that cannot attack, or cannot move. */
+  both: string;
+  /** A star for each it has earned in a campaign, or nothing. */
+  veteran: string;
+  /** Volleys, shots or medical supplies left; ∞ where nothing is counted, – for a unit that has none to use. */
+  supply: string;
+  /** Whether those are medical supplies. */
+  medical: boolean;
+  notes: string[];
+}
+
+const pct = (n: number) => `${Math.round(n * 100)}%`;
+
+/** The one thing to know about each kind that the other columns do not say. */
+const KIND: Partial<Record<UnitType, string>> = {
+  artillery: '+1 range on a hill or in a fort',
+  horse: '+1 range on a hill or in a fort',
+  mortar: `Cover counts ${PLUNGING} ★ less`,
+  sharpshooter: 'Never fires back. +1 ★ cover in woods, farms and towns',
+  engineer: 'Bridges and earthworks',
+  signal: `On a hill: guns +${pct(SPOTTED_BONUS - 1)} within ${SIGNAL_REACH} tiles`,
+  ambulance: 'Tends a unit beside it: +1 strength',
+  ironclad: 'Deep water only',
+  gunboat: 'Deep water only',
+};
+
+function supplyLeft(state: GameState, unit: Unit, fights: boolean): string {
+  if (unit.type === 'ambulance') return `${aidLeft(unit)}/${AID_LIMIT}`;
+  if (usesPowder(state, unit)) return String(powderLeft(state));
+  const volleys = volleysLeft(state, unit);
+  return volleys !== null ? `${volleys}/${VOLLEYS[unit.type]}` : fights ? '∞' : '–';
+}
+
+export function unitRow(state: GameState, unit: Unit): UnitRow {
+  const { min, max } = attackRange(state, unit, unit);
+  const fights = max >= min;
+  const stats = UNIT_STATS[unit.type];
+  const notes: string[] = [];
+  if (unit.acted) notes.push('Done this turn');
+  const stars = veteranStars(state, unit);
+  if (stars) notes.push(`Veterans: +${pct(stars * VETERAN_BONUS)} damage`);
+  if (hasRule(state, 'reprisal') && standsFirm(state, unit)) notes.push('Stands firm: fires back at all');
+  if (stats.canCapture && state.scenario.objectives.length) notes.push('Takes objectives');
+  if (unit.type === 'ordnance' && hasRule(state, 'ammo')) notes.push('Supplies units beside it');
+  const kind = KIND[unit.type];
+  if (kind) notes.push(kind);
+  if (!fights) notes.push('Cannot fight');
+  return {
+    strength: `${displayHp(unit)}/10`,
+    move: String(moveOf(state, unit)),
+    range: !fights ? '–' : min === max ? String(min) : `${min}–${max}`,
+    both: !fights || isAground(state, unit) ? '–' : stats.indirect ? 'N' : 'Y',
+    veteran: '★'.repeat(stars),
+    supply: supplyLeft(state, unit, fights),
+    medical: unit.type === 'ambulance',
+    notes,
+  };
+}
