@@ -11,6 +11,7 @@ import { askWho, openSaveMenu, takeRequest } from '../ui/saveMenu';
 import { makeHelp } from '../ui/help';
 import { lettering, GAME_H, GAME_W } from '../ui/theme';
 import { loadBalloon } from '../ui/balloon';
+import { loadSundial } from '../ui/sundial';
 import { loadEffects } from '../ui/effects';
 import { loadFlags } from '../ui/flags';
 import { loadSilhouettes } from '../ui/silhouettes';
@@ -76,6 +77,7 @@ export class TitleScene extends Phaser.Scene {
     loadCrabBar(this);
     loadMoments(this);
     loadBalloon(this);
+    loadSundial(this);
     loadMedals(this);
     loadPortraits(this);
     loadBackdrop(this);

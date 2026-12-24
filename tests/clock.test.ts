@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { momentInWords, timeOf, partOfDay } from '../src/engine/clock';
+import { momentInWords, timeOf, partOfDay, shadowOf } from '../src/engine/clock';
 import { createGame, isNight } from '../src/engine/rules';
 import { BATTLES, findBattle } from '../src/scenario/index';
 import { randomBattle, STARTS } from '../src/scenario/random';
@@ -78,4 +78,13 @@ describe('a random battle', () => {
       else expect(parts(b).at(-1)!.part).toBe('evening');
     }
   });
+});
+
+it('the shadow on the sundial goes from the west over the north to the east, and is shortest at noon', () => {
+  const day = Array.from({ length: 21 }, (_, i) => shadowOf(i / 20));
+  for (let i = 1; i < day.length; i++) expect(day[i].x).toBeGreaterThan(day[i - 1].x);
+  const long = day.map((s) => Math.hypot(s.x, s.y));
+  expect([day[0].x, day[10].x, day[20].x].map(Math.round)).toEqual([-1, -0, 1]);
+  expect(day[10].y).toBeGreaterThan(0);
+  expect(long.indexOf(Math.min(...long))).toBe(10);
 });

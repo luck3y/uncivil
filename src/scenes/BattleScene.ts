@@ -2897,7 +2897,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.testing) this.buildTally(name.x + name.width, name.y + 1);
     const tally = this.tallyText as Phaser.GameObjects.Text | null;
     const dialX = Math.max(name.x + name.width + 12, DIAL_X);
-    this.sunDial = this.testing ? null : this.add.existing(new SunDial(this, dialX + SunDial.WIDTH / 2, 3));
+    this.sunDial = this.testing ? null : this.add.existing(new SunDial(this, dialX + SunDial.WIDTH / 2, 0));
     this.sunDial?.show(timeOf(this.state));
     const tileX = dialX + SunDial.WIDTH + 8;
     this.weatherTile = this.testing || !this.state.sky ? null : this.buildWeather(tileX, 3);

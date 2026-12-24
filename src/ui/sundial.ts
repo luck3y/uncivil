@@ -1,24 +1,36 @@
 import { GameObjects, Math as PhaserMath, type Scene } from 'phaser';
-import type { Moment } from '../engine/clock';
+import { shadowOf, type Moment } from '../engine/clock';
 import { lettering } from './theme';
 
-const HALF = 60;
-const RISE = 30;
-const BASE = 37;
+const KEY = 'sundial';
+const URL_ = new URL('../assets/effects/sundial.png', import.meta.url).href;
+const [W, H] = [72, 44];
+/** The face within the picture: its middle, where the fin stands, and how far the hour lines reach. */
+const FACE = { x: 36, y: 19, rx: 27, ry: 12 };
+const NIGHT = 0x5b6da0;
 
-/** A half circle from sunrise to sunset with the sun at its place, or from dusk to dawn with the moon, and the part of the day in the middle. */
+export function loadSundial(scene: Scene) {
+  if (!scene.textures.exists(KEY)) scene.load.spritesheet(KEY, URL_, { frameWidth: W, frameHeight: H });
+}
+
+/** A sundial whose shadow goes round with the hours, and the part of the day beside it. At night it lies in the dark, with the moon where it stands in the sky. */
 export class SunDial extends GameObjects.Container {
-  static readonly WIDTH = 2 * HALF + 14;
+  static readonly WIDTH = W + 72;
+  private stone: GameObjects.Image;
   private art: GameObjects.Graphics;
+  private fin: GameObjects.Image;
   private label: GameObjects.Text;
   private shown = '';
 
   /** `x` is its middle, `y` its top. */
   constructor(scene: Scene, x: number, y: number) {
     super(scene, x, y);
-    this.art = scene.add.graphics();
-    this.label = scene.add.text(0, BASE - 1, '', { ...lettering(12), color: '#efe3c2' }).setOrigin(0.5, 1);
-    this.add([this.art, this.label]);
+    const left = -SunDial.WIDTH / 2;
+    this.stone = scene.add.image(left, 0, KEY, 0).setOrigin(0);
+    this.art = scene.add.graphics().setPosition(left, 0);
+    this.fin = scene.add.image(left, 0, KEY, 1).setOrigin(0);
+    this.label = scene.add.text(left + W + 6, H / 2, '', { ...lettering(13, 'bold'), color: '#efe3c2', lineSpacing: -1 }).setOrigin(0, 0.5);
+    this.add([this.stone, this.art, this.fin, this.label]);
   }
 
   show(m: Moment | null) {
@@ -27,26 +39,23 @@ export class SunDial extends GameObjects.Container {
     const key = `${m.part} ${m.moon} ${m.sky}`;
     if (key === this.shown) return;
     this.shown = key;
-    this.label.setText(m.part[0].toUpperCase() + m.part.slice(1));
+    this.label.setText((m.part[0].toUpperCase() + m.part.slice(1)).replace(' ', '\n'));
+    for (const part of [this.stone, this.fin]) if (m.moon) part.setTint(NIGHT); else part.clearTint();
     const g = this.art.clear();
-    const at = (t: number) => ({ x: -HALF * Math.cos(Math.PI * t), y: BASE - RISE * Math.sin(Math.PI * t) });
-    const color = m.moon ? 0x7f8fb8 : 0xb8923e;
-    g.fillStyle(m.moon ? 0x18203a : 0x4a3a1c, 1).fillPoints(Array.from({ length: 33 }, (_, i) => new PhaserMath.Vector2(at(i / 32))), true);
-    g.lineStyle(2, color, 1).strokePoints(Array.from({ length: 33 }, (_, i) => new PhaserMath.Vector2(at(i / 32))));
-    g.lineBetween(-HALF - 6, BASE, HALF + 6, BASE);
-    const { x, y } = at(m.sky);
     if (m.moon) {
-      // a crescent, so that it is told from the sun by its shape too
-      g.fillStyle(0x2b2419, 1).fillCircle(x, y, 7);
-      g.fillStyle(0xe8ecf6, 1).fillCircle(x, y, 6);
-      g.fillStyle(0x2b2419, 1).fillCircle(x + 3, y - 1.5, 5);
+      // over the rim from left to right, a crescent
+      const [x, y] = [FACE.x - 28 * Math.cos(Math.PI * m.sky), 18 - 9 * Math.sin(Math.PI * m.sky)];
+      g.fillStyle(0x141a30, 1).fillCircle(x, y, 8);
+      g.fillStyle(0xf2f4fb, 1).fillCircle(x, y, 6.5);
+      g.fillStyle(0x141a30, 1).fillCircle(x + 3, y - 1.5, 5.5);
       return;
     }
-    g.lineStyle(1.5, 0xffd84a, 1);
-    for (let i = 0; i < 8; i++) {
-      const [c, s] = [Math.cos((i * Math.PI) / 4), Math.sin((i * Math.PI) / 4)];
-      g.lineBetween(x + c * 5, y + s * 5, x + c * 8, y + s * 8);
-    }
-    g.fillStyle(0xffd84a, 1).fillCircle(x, y, 5);
+    const s = shadowOf(m.sky);
+    const tip = { x: FACE.x + s.x * FACE.rx, y: FACE.y - s.y * FACE.ry };
+    // as wide as the fin where it starts, and narrow at its end
+    const long = Math.hypot(tip.x - FACE.x, tip.y - FACE.y) || 1;
+    const [ax, ay] = [-(tip.y - FACE.y) / long, (tip.x - FACE.x) / long];
+    const at = (p: { x: number; y: number }, by: number) => new PhaserMath.Vector2(p.x + ax * by, p.y + ay * by);
+    g.fillStyle(0x24170d, 0.8).fillPoints([at(FACE, 4), at(tip, 1.2), at(tip, -1.2), at(FACE, -4)], true);
   }
 }

@@ -73,6 +73,15 @@ function readEntry(text: string, month: number): Entry {
   return out;
 }
 
+/**
+ * Where the shadow on a sundial points, with north at the top, and how long it is (up to 1), when the sun has come `sky`
+ * (0-1) of its way from east to west: to the left in the morning, up and shortest at noon, and to the right in the evening.
+ */
+export function shadowOf(sky: number): { x: number; y: number } {
+  const long = 1 - 0.25 * Math.sin(Math.PI * sky);
+  return { x: -Math.cos(Math.PI * sky) * long, y: Math.sin(Math.PI * sky) * long };
+}
+
 /** The date and the time of day of this turn, or null when nobody can say. */
 export function timeOf(state: GameState): Moment | null {
   const { scenario } = state;
