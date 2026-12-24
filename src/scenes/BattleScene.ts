@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import { crabIdOf, crabTarget, performAction, type UnitAction } from '../engine/actions';
+import { ablazeAt, BURN_HURT, canBurn, FIRE_CHANCE, type Scorched } from '../engine/wildfire';
 import { blazing, fireChance, powderLeft, usesPowder } from '../engine/blaze';
 import { backTo, momentOf, packState, unpackState, type Moment, type SavedState } from '../engine/keep';
 import { WORK_HELP, WORK_LABEL, workOptions, type WorkKind } from '../engine/works';
@@ -12,6 +13,7 @@ import { planHolds, planOf } from '../engine/plans';
 import { historicalEnding, historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
 import { MINE_CHANCE, MINE_DAMAGE, TERRAIN, trapped, UNIT_STATS } from '../engine/data';
 import {
+  ARTILLERY,
   attackRange,
   canFireAt,
   isDark,
@@ -1190,6 +1192,8 @@ export class BattleScene extends Phaser.Scene {
     this.player?.passCrabs(this.state);
     if (this.crabTriumphs()) return this.crabVictory();
     const info = this.doStep('e', () => endTurn(this.state));
+    if (info.scorched?.length) await this.showBurns(info.scorched);
+    this.repaintMap(); // what has burnt down
     this.rebuildUnits();
     this.refreshPanel();
     if (this.state.result) return this.gameOver();
@@ -3191,6 +3195,7 @@ export class BattleScene extends Phaser.Scene {
         const probe = { ...this.selected, ...this.dest };
         const [least, most] = [f.minDamage, f.maxDamage].map((d) => Math.round(stunChance(probe, target, d) * 100));
         if (most && !target.shaken && !target.stunned) out.push(`Chance to stun: ${least}–${most}%`);
+        if (ARTILLERY.includes(this.selected.type) && canBurn(this.state, target)) out.push(`Chance to start a fire: ${Math.round(FIRE_CHANCE * 100)}%`);
         if (this.aim?.x === h.x && this.aim.y === h.y) out.push('Tap it again to attack.');
         out.push('');
       }
@@ -3284,7 +3289,9 @@ export class BattleScene extends Phaser.Scene {
       else if (wet) out.push(`Move cost  ships ${cost(info.cost.gunboat)}${this.state.scenario.upstream ? ', 1 more against the current' : ''} · others –`);
       else if (focus && !firing) out[out.length - 1] += `  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`; // the unit needs the room
       else if (!firing) out.push(`Move cost  inf ${cost(info.cost.infantry)} · cav ${cost(info.cost.cavalry)} · art ${cost(info.cost.artillery)}`);
-      if (info.note && !focus) out.push(info.note);
+      const fire = ablazeAt(this.state, h);
+      if (fire) out.push(`On fire, for ${fire.turns} more ${fire.turns === 1 ? 'round' : 'rounds'}. Nobody can go in, and a unit that ends its turn here loses ${BURN_HURT / 10} health.`);
+      else if (info.note && !focus) out.push(info.note);
       const laid = this.state.scenario.torpedoes;
       if (t === 'mines') out.push(`${laid ? SIDE_COLORS[otherSide(laid)].name : 'Enemy'} ships that stop here have 1 chance in ${Math.round(1 / MINE_CHANCE)} of striking one (-${MINE_DAMAGE}%).`);
     } else if (!focus && !crab) {
@@ -4660,7 +4667,7 @@ export class BattleScene extends Phaser.Scene {
     this.fireLayer?.destroy();
     this.fireTop?.destroy();
     this.fireLayer = this.fireTop = undefined;
-    const fires = [...(this.state.fires ?? []), ...blazing(this.state).map((b) => ({ ...b, turns: 3 }))];
+    const fires = [...(this.state.fires ?? []), ...blazing(this.state).map((b) => ({ ...b, turns: 3 })), ...(this.state.ablaze ?? [])];
     const burning = this.state.units.filter((u) => u.burning);
     if (!fires.length && !burning.length) return;
     // on the map, under the counters: their layer shares its depth, so it goes in just before it
@@ -4695,7 +4702,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** Fire after a unit moved or acted (engine/crab.ts fireTick): everyone it burned. */
-  private async showBurns(burns: Burn[]) {
+  private async showBurns(burns: (Burn | Scorched)[]) {
     for (const b of burns) {
       this.popText(centerX(b.at.x), centerY(b.at.y) - 12, `-${b.damage}% fire`, '#ff8c42');
       if (b.destroyed) playEffect(this, 'wreck', centerX(b.at.x), centerY(b.at.y));

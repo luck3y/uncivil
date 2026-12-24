@@ -149,4 +149,8 @@ Row 18
   6,18  [141-142] dry blades
   8,18  [143] a small bare spot
 
+Row 19
+  1,19  [144] burnt woods
+  2,19  [145] ruins of a burnt house
+
 The plain green under the grass is drawn by the game (SUMMER_SET in src/ui/mapart.ts).

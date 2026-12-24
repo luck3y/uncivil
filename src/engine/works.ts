@@ -5,6 +5,7 @@
 
 import { blazing, fireNear } from './blaze';
 import { crabAlive } from './crab';
+import { ablazeAt } from './wildfire';
 import { recordLoss } from './casualties';
 import { AID_LIMIT, AID_STRENGTH, BLAST_DAMAGE, BLAST_EDGE_DAMAGE, BLAST_REACH, TERRAIN } from './data';
 import { checkVictory, fights, hasRule, inBounds, isBoat, key, manhattan, neighbors, terrainAt, unitAt } from './rules';
@@ -64,6 +65,7 @@ export function workTiles(state: GameState, u: Unit, from: Point, kind: WorkKind
   if (kind === 'dismount' || kind === 'mount') return canChange(state, u, from, kind === 'mount' ? 'dismounted' : 'cavalry') ? [from] : [];
   if (kind === 'douse') return crabAlive(state) ? [] : fireNear(state, u, from);
   if (!canWorkFrom(state, u, from)) return [];
+  if (kind !== 'mine' && kind !== 'bridge' && kind !== 'burn') return groundWork(state, u, from, kind).filter((p) => !ablazeAt(state, p));
   const around = neighbors(state, from.x, from.y);
   if (kind === 'bridge') {
     if (state.scenario.barracks) return []; // nobody bridges a harbor under fire
@@ -72,6 +74,12 @@ export function workTiles(state: GameState, u: Unit, from: Point, kind: WorkKind
   }
   if (kind === 'mine') return mineReady(state, u.side) && from.x === state.scenario.mine!.from.x && from.y === state.scenario.mine!.from.y ? [from] : [];
   if (kind === 'burn') return around.filter((p) => terrainAt(state, p.x, p.y) === 'bridge' && !unitAt(state, p.x, p.y));
+  return [];
+}
+
+/** Where engineers could set or clear logs, or dig. */
+function groundWork(state: GameState, u: Unit, from: Point, kind: WorkKind): Point[] {
+  const around = neighbors(state, from.x, from.y);
   if (kind === 'spike') return around.filter((p) => SPIKABLE.includes(terrainAt(state, p.x, p.y)) && !unitAt(state, p.x, p.y));
   if (kind === 'clear') return [from, ...around].filter((p) => terrainAt(state, p.x, p.y) === 'spikes' && (unitAt(state, p.x, p.y)?.side ?? u.side) === u.side);
   return [from, ...around].filter((p) => {
@@ -122,7 +130,7 @@ function underBridge(state: GameState, at: Point): Terrain {
 }
 
 /** What was there before the spiked logs: fields, if they were on the map from the start. */
-const underLogs = (state: GameState, at: Point): Terrain => state.works?.filter((w) => w.x === at.x && w.y === at.y && w.terrain === 'spikes').pop()?.was ?? 'plain';
+export const underLogs = (state: GameState, at: Point): Terrain => state.works?.filter((w) => w.x === at.x && w.y === at.y && w.terrain === 'spikes').pop()?.was ?? 'plain';
 
 /** Change one tile. The terrain grid is replaced, not changed in place, so anything cached by it is worked out again. */
 export function setTerrain(state: GameState, at: Point, t: Terrain): void {

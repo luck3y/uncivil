@@ -32,6 +32,8 @@ export type Terrain =
   | 'works' // earthworks dug by engineers in the battle
   | 'crater' // what a mine leaves: a deep pit of loose clay
   | 'ditch' // a deep ditch in front of a fort: a trap for whoever is down in it
+  | 'burnt' // woods that have burnt down (engine/wildfire.ts)
+  | 'ruins' // houses that have
   | 'spikes' // chevaux-de-frise: logs with sharpened stakes through them, set by engineers
   | 'wire' // telegraph wire strung between stumps, at the height of a knee
   | 'mud' // a plowed field after days of rain: slow going, and nowhere to hide
@@ -251,6 +253,8 @@ export interface Scenario {
   coast?: boolean;
   /** A sandbar: the ground is sand with a little grass on it, and what the legend calls a river is a wide salt marsh with reeds. */
   sandbar?: boolean;
+  /** The woods are dry, and artillery can set them on fire. Buildings burn in every battle. */
+  dryWoods?: boolean;
   /** Banks of the wide water that are cliffs and not beaches: the land tiles from (x0, y0) to (x1, y1). Only for looks. */
   cliffs?: { kind: 'rock' | 'clay' | 'boulders' | 'snow'; area: [x0: number, y0: number, x1: number, y1: number] }[];
   /** Things to look at that change nothing in the battle. */
@@ -384,8 +388,14 @@ export interface Tutorial {
   enemy: Record<number, { unitId: string; to: Point; targetId?: string }[]>;
 }
 
+/** A tile on fire: the rounds it has left, counted at the start of the turn of the side that lit it. */
+export interface AblazeTile extends Point {
+  turns: number;
+  side: Side;
+}
+
 export interface AttackResult {
-  /** The barracks tile that the shot set on fire. */
+  /** The tile that the shot set on fire. */
   lit?: Point;
   attackerId: string;
   defenderId: string;
@@ -458,6 +468,8 @@ export interface GameState {
   fires?: { x: number; y: number; turns: number }[];
   /** Barracks tiles on fire (engine/blaze.ts). */
   blaze?: Point[];
+  /** Woods, houses and logs on fire (engine/wildfire.ts). */
+  ablaze?: AblazeTile[];
   /** Shots fired from the fort's supply of powder (Scenario.powder). */
   shotsFired?: number;
   /** Ground changed in the battle by engineers' work (engine/works.ts), in the order it was done. */

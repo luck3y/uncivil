@@ -246,6 +246,33 @@ TILES += [t for p in PATCHES for t in p[:2]] + [t for p in PATCHES for t in p[2:
 TILES += [soften(cut(GRASS2, c, 2), 0.7) for c in range(2, 9)] + [soften(cut(GRASS2, 1, 3), 0.6)]
 TILES += [soften(cut(GRASS2, c, 4), 0.7) for c in (1, 3, 5, 7)] + [soften(cut(GRASS2, 4, 5), 0.8), soften(cut(GRASS2, 1, 6), 0.6), soften(cut(GRASS2, 4, 6), 0.6), soften(cut(GRASS2, 1, 5), 0.6)]
 
+
+def off_slab(img):
+    """The burnt trees without the slab they were drawn on: its rim goes, and its top becomes a ragged patch of ash."""
+    out = img.copy()
+    p = out.load()
+    for x in range(S):
+        ys = [y for y in range(S) if p[x, y][3]]
+        for y in ys[::-1]:
+            if sum(p[x, y][:3]) > 330:
+                break
+            if y < 18:
+                break
+            p[x, y] = (0, 0, 0, 0)  # the rim
+    for y in range(S):
+        for x in range(S):
+            r, g, b, a = p[x, y]
+            if a and r > g * 1.3:  # an ember
+                p[x, y] = r, g, b, a = 92, 84, 78, 255
+            if a and r + g + b > 330:
+                edge = any(not (0 <= x + i < S and 0 <= y + j < S and p[x + i, y + j][3]) for i, j in ((1, 0), (-1, 0), (0, 1)))
+                p[x, y] = (0, 0, 0, 0) if edge and (x * 7 + y * 3) % 3 else (92, 84, 78, 255) if (x * 5 + y * 11) % 7 < 2 else (112, 104, 94, 255)
+    return out
+
+
+# Woods and houses that have burnt down, each from a picture of its own
+TILES += [off_slab(Image.open(HERE / 'burnt-woods.png').convert('RGBA')), Image.open(HERE / 'ruins.png').convert('RGBA')]
+
 if __name__ == '__main__':
     rows = -(-len(TILES) // 8)
     sheet = Image.new('RGBA', (8 * S, rows * S))

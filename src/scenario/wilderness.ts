@@ -26,6 +26,7 @@ export const WILDERNESS: Scenario = {
   id: 'wilderness-1864',
   title: 'The Wilderness',
   date: 'May 5-6, 1864',
+  dryWoods: true, // the woods really caught fire here, among the wounded
   blurb:
     'Grant meets Lee for the first time, in a forest so thick that regiments fire at sounds. Each side can win it: the Union by ' +
     "taking Lee's headquarters, the Confederates by taking the crossroads on the Brock Road. In the real battle, nobody did.",

@@ -78,6 +78,8 @@ Volleys count only under the optional rule [Ammunition](#11-optional-rules). Dis
 | Earthworks | ★★★ | 1 | 2 | 2 | 2 | 1 | 2 | 1 | – | – |
 | Crater | -💀💀💀 | 3 | – | – | – | – | – | 3 | – | – |
 | Ditch | -💀💀💀 | 2 | – | – | – | – | – | 2 | – | – |
+| Burnt woods | – | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
+| Ruins | – | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
 | Spiked logs | -💀💀 | 2 | – | – | – | 2 | – | 1 | – | – |
 | Stumps and wire | – | 2 | 3 | – | – | 2 | – | 1 | – | – |
 | Deep mud | – | 2 | 3 | 3 | 3 | 2 | – | 2 | – | – |
@@ -111,6 +113,13 @@ A **chain of hulks** is a row of old ships, stripped and anchored across a river
 2. The target still fires back at the guns that stunned it, if it can: the two volleys count as fired together.
 3. Only an attack stuns, not return fire. Ships do not stun and are not stunned, nor are units that never fire back ([the units](#3-the-units)).
 4. A unit stunned by artillery moves and attacks as usual on its own next turn.
+
+### Fire
+
+1. A hit by artillery, horse artillery or mortars on a unit in a farmhouse, a village or among spiked logs has a 10% chance to set that ground on fire. Woods burn too, but only where they are dry: see [single battles](#conditions-of-single-battles). An objective never burns, and return fire starts no fires.
+2. The fire goes on for 3 rounds. Nobody can move onto it or through it.
+3. A unit that ends its side's turn in the fire loses 1 health. Until the fire is out the ground still gives its cover, and blocks a line of fire.
+4. Then the cover is gone for good: woods become burnt woods, houses become ruins, and spiked logs are gone.
 
 ### Damage
 
@@ -231,9 +240,9 @@ Hot shot can set the barracks alight. Infantry and engineers of the fort can put
 | Joseph Wheeler | Confederate | Fightin' Joe | +1 move | – |
 | James Longstreet | Confederate | Old War Horse | -15% damage taken | – |
 | Patrick Cleburne | Confederate | Stonewall of the West | -15% damage taken | yes |
-| Nathan Bedford Forrest | Confederate | Get there first | +15% damage dealt | – |
+| Nathan Bedford Forrest | Confederate | Get there first | +1 move | – |
 | John Bell Hood | Confederate | Texas Brigade | +15% damage dealt | – |
-| A. P. Hill | Confederate | Light Division | +15% damage dealt | – |
+| A. P. Hill | Confederate | Light Division | +1 move | – |
 | John B. Gordon | Confederate | Gordon's dawn attack | +15% damage dealt | – |
 | George Pickett | Confederate | Pickett's Charge | +15% damage dealt | – |
 | Lewis Armistead | Confederate | Hat on his sword | +15% damage dealt | – |
@@ -375,6 +384,7 @@ First: who moves first, U for the Union and C for the Confederates.
 | Hampton Roads | A battle of ships: ships count toward when a side breaks |
 | Glorieta Pass | The Union cannot break while reinforcements are still to come |
 | Island No. 10 | Dark until turn 5: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+| Shiloh | The woods are dry, and can catch fire |
 | New Orleans | Dark until turn 6: fire from more than 1 tile away does 50% less. Current: a step west costs ships 1 more. A battle of ships: ships count toward when a side breaks |
 | Plum Point Bend | Current: a step west costs ships 1 more. A battle of ships: ships count toward when a side breaks. The Union cannot break while reinforcements are still to come |
 | First Winchester | Fog until turn 3: fire from more than 1 tile away does 40% less |
@@ -386,12 +396,13 @@ First: who moves first, U for the Union and C for the Confederates.
 | Perryville | The Union cannot break while reinforcements are still to come |
 | Prairie Grove | The Union cannot break while reinforcements are still to come |
 | Fredericksburg | The Union cannot break while reinforcements are still to come |
+| Chancellorsville | The woods are dry, and can catch fire |
 | Champion Hill | The Union cannot break while reinforcements are still to come |
 | Brandy Station | The Confederates cannot break while reinforcements are still to come |
 | Gettysburg | The Union cannot break while reinforcements are still to come |
 | Fort Wagner | Dusk until turn 12: fire from more than 1 tile away does 50% less. The Union cannot break while reinforcements are still to come |
 | Fort Sanders | Dark until turn 3: fire from more than 1 tile away does 40% less. The Confederates cannot break while reinforcements are still to come |
-| The Wilderness | Neither side can break while reinforcements are still to come |
+| The Wilderness | The woods are dry, and can catch fire. Neither side can break while reinforcements are still to come |
 | Spotsylvania | The Union cannot break while reinforcements are still to come |
 | New Market | Rain from turn 5: return fire, and fire from more than 1 tile away, does 20% less. The Union cannot break while reinforcements are still to come |
 | Cold Harbor | The Union cannot break while reinforcements are still to come |

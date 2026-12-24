@@ -4,6 +4,8 @@ The major changes to how the game plays, the latest first. The main menu shows t
 
 ## December 24, 2026
 
+- Fire: a hit by artillery, horse artillery or mortars can set houses and spiked logs on fire, and dry woods at Shiloh, Chancellorsville and the Wilderness. Nobody can go in, whoever stays is hurt, and after 3 rounds the cover is gone
+- Forrest and A. P. Hill now make their units faster (+1 move) instead of hitting harder
 - Spiked logs: engineers can set them on open ground, and clear them away. Men on foot push through slowly and are hit harder there, and horses, guns and wagons cannot cross
 - Dismounted cavalry is now a standard rule, on unless you turn it off: cavalry can get down and take objectives on foot
 - Line of fire: from 2 or more tiles away, units can no longer fire through woods, hills, farmhouses, villages or fort walls. They can still fire from cover, and at a unit in cover. Mortars fire over everything

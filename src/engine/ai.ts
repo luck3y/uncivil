@@ -37,6 +37,7 @@ import {
 import { besideOrdnance, volleysLeft, VOLLEYS } from './ammo';
 import { planOf, scout, tellsPlans } from './plans';
 import type { AIOrder, GameState, Point, Side, Terrain, Unit, UnitPlan, UnitType } from './types';
+import { ablazeAt } from './wildfire';
 import { aidFor, aidLeft, mineReady, workTiles } from './works';
 
 // --- distance fields --------------------------------------------------------
@@ -549,6 +550,7 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
     // a torpedo can cost a ship most of its strength
     if (tile.x !== u.x || tile.y !== u.y) pos -= mineRisk(state, u, tile) * stats.value * 0.7;
     if (terrainAt(state, tile.x, tile.y) === 'crater') pos -= 3; // a trap
+    if (ablazeAt(state, tile)) pos -= 8; // get out of the fire
     if (thirst && besideOrdnance(state, u.side, tile)) pos += thirst;
     if (holding && stars < coverHere) pos -= (coverHere - stars) * COVER_KEPT;
 

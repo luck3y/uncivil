@@ -2,6 +2,7 @@ import { BAYONET, isOut, resupply, spendVolley, withOrdnance } from './ammo';
 import { ATTACK_BONUS, careerFactor, DEFEND_BONUS, hasBonus, moveOf, standsFirm } from './bonus';
 import { veteranFactor } from './veterans';
 import { noLosses, recordLoss } from './casualties';
+import { ablazeAt, burnDown, catchFire, scorch, type Scorched } from './wildfire';
 import { blazeTurn, blazing, hotShot, powderLeft, usesPowder } from './blaze';
 import { crabAlive, crabOn } from './crab';
 import { difficultyFactor } from './difficulty';
@@ -328,9 +329,9 @@ export function enemyZone(state: GameState, side: Side): Set<string> {
   return zone;
 }
 
-/** What a step onto the tile `to` next to `from` costs: by the ground, and for a ship by the current. */
+/** What a step onto the tile `to` next to `from` costs: by the ground, and for a ship by the current. Nobody goes into a fire. */
 export const stepCost = (state: GameState, type: Unit['type'], from: Point, to: Point): number =>
-  TERRAIN[terrainAt(state, to.x, to.y)].cost[type] + against(state, type, from, to);
+  ablazeAt(state, to) ? Infinity : TERRAIN[terrainAt(state, to.x, to.y)].cost[type] + against(state, type, from, to);
 
 /** What the current adds to a ship's step from one tile to the next. */
 export function against(state: GameState, type: Unit['type'], from: Point, to: Point): number {
@@ -552,7 +553,7 @@ export const dugIn = (state: GameState, u: Point): boolean => DUG_IN.includes(te
 export const spent = (state: GameState, u: Unit): boolean => !!u.replied && hasRule(state, 'reprisal') && !dugIn(state, u) && !isBoat(u) && !standsFirm(state, u);
 
 /** The guns on land, whose hits can stun. */
-const ARTILLERY: UnitType[] = ['artillery', 'horse', 'mortar'];
+export const ARTILLERY: UnitType[] = ['artillery', 'horse', 'mortar'];
 
 /** A hit by artillery has to take this share of the health a unit has left to stun it at all. */
 export const STUN_LEAST = 0.2;
@@ -664,7 +665,7 @@ export function attack(state: GameState, attacker: Unit, defender: Unit, outrigh
   attacker.moved = true;
   attacker.fired = true;
   spendVolley(state, attacker);
-  result.lit = hotShot(state, attacker, at) ?? undefined;
+  result.lit = hotShot(state, attacker, at) ?? catchFire(state, attacker, at) ?? undefined;
   state.units = state.units.filter((u) => u.hp > 0);
   resetAbandonedCaptures(state);
   checkVictory(state);
@@ -737,7 +738,7 @@ function freeTileNear(state: GameState, x: number, y: number, type: Unit['type']
         const ny = y + dy;
         if (!inBounds(state, nx, ny)) continue;
         if (!isFinite(TERRAIN[terrainAt(state, nx, ny)].cost[type])) continue;
-        if (unitAt(state, nx, ny) || crabOn(state, nx, ny)) continue;
+        if (unitAt(state, nx, ny) || crabOn(state, nx, ny) || ablazeAt(state, { x: nx, y: ny })) continue;
         return { x: nx, y: ny };
       }
     }
@@ -757,12 +758,19 @@ export function holdOut(state: GameState): { winner: Side; left: number; of: num
 export interface TurnStartInfo {
   arrived: Unit[];
   events: ScenarioEvent[];
+  /** Units of the side whose turn ended that a fire hurt. */
+  scorched?: Scorched[];
 }
 
 /** End the active side's turn and start the next one. */
 export function endTurn(state: GameState): TurnStartInfo {
   if (state.result) return { arrived: [], events: [] };
   const sc = state.scenario;
+  const scorched = scorch(state);
+  if (scorched.some((s) => s.destroyed)) {
+    checkVictory(state);
+    if (state.result) return { arrived: [], events: [], scorched };
+  }
   winBack(state);
   const next = otherSide(state.active);
   if (next === sc.firstSide) {
@@ -806,9 +814,10 @@ export function endTurn(state: GameState): TurnStartInfo {
     }
   }
   blazeTurn(state);
+  burnDown(state);
   checkVictory(state);
   const events = state.result ? [] : fireEvents(state, 'turnStart');
-  return { arrived, events };
+  return { arrived, events, scorched };
 }
 
 // ---------------------------------------------------------------------------

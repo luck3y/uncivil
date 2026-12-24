@@ -23,6 +23,7 @@ export const SHILOH: Scenario = {
   id: 'shiloh-1862',
   title: 'Shiloh',
   date: 'April 6-7, 1862',
+  dryWoods: true, // the woods really caught fire here, among the wounded
   blurb:
     "Grant's army is camped at Pittsburg Landing in Tennessee, waiting for Buell to join it. At dawn on a Sunday, Albert Sidney Johnston's " +
     'Confederates come out of the woods in a surprise attack. They have one day to drive Grant into the river before fresh Union troops arrive.',

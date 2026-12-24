@@ -25,6 +25,7 @@ export const CHANCELLORSVILLE: Scenario = {
   id: 'chancellorsville-1863',
   title: 'Chancellorsville',
   date: 'May 2-3, 1863',
+  dryWoods: true, // the woods really caught fire here, among the wounded
   blurb:
     'Hooker has slipped a huge army across the river behind Lee, then stopped in the tangled woods called the Wilderness. ' +
     'Lee has less than half as many men. He splits them anyway, and sends Stonewall Jackson on a long march around the Union flank.',

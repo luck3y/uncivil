@@ -41,6 +41,8 @@ const WOODS = { summer: [28, 29, 30], early: [28, 29, 30, 31], autumn: [31, 31, 
 const FARMS = [33, 34];
 const VILLAGE = [35, 36, 37];
 const OBJECTIVE = 38;
+const BURNT_WOODS = 144;
+const RUINS = 145;
 const TRENCH = 39;
 const SHORT_TRENCH = 40;
 const SEA = [64, 65, 66, 67, 68, 69, 70, 71];
@@ -93,7 +95,7 @@ function hash(x: number, y: number, n = 0): number {
 }
 
 const isWet = (t: Terrain | null) => t === 'river' || t === 'ford' || t === 'bridge' || t === 'water';
-const isRoad = (t: Terrain | null) => t === 'road' || t === 'bridge' || t === 'house' || t === 'town' || t === 'objective' || t === 'lane';
+const isRoad = (t: Terrain | null) => t === 'road' || t === 'bridge' || t === 'house' || t === 'town' || t === 'ruins' || t === 'objective' || t === 'lane';
 
 /** The whole map as one texture, painted the first time that it is needed. */
 export function mapTexture(scene: Phaser.Scene, state: GameState): string {
@@ -337,7 +339,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
     each((t, x, y) => {
       if (!isRoad(t) || t === 'bridge' || sea(x, y) || (t === 'lane') !== lanes) return;
       const open = roadSides(x, y);
-      const building = t === 'house' || t === 'town' || t === 'objective';
+      const building = t === 'house' || t === 'town' || t === 'ruins' || t === 'objective';
       if (!building || open.some(Boolean)) path(lanes ? LANE : ROAD, open, x, y);
     });
   }
@@ -446,6 +448,12 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         }
         break;
       }
+      case 'burnt':
+        tile(BURNT_WOODS, x, y, 0, 1.12);
+        break;
+      case 'ruins':
+        tile(RUINS, x, y, 0, 1.05);
+        break;
       case 'spikes': {
         // two rows of logs, with stakes through them that stick out to both sides
         for (const b of [5, 12]) {
