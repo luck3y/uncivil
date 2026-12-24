@@ -156,3 +156,33 @@ export const OPENINGS: Record<string, Shot[]> = {
     { place: 'winter', text: 'More than six hundred thousand of them will not come home. Four years from now, it will end in a village in Virginia called Appomattox Court House.', columns: [], with: ['snow'] },
   ],
 };
+
+/**
+ * In the whole war one campaign hands over to the next (WAR_ORDER in campaigns.ts): a scene before the opening of each but
+ * the first. It says where the story goes, and when, since that is often some way back. It must be true however the
+ * player's own battles went.
+ */
+export const HANDOVERS: Record<string, Shot> = {
+  // ---- the Union ----
+  'far-west': { place: 'prairie', text: 'The Army of the Potomac can rest for a while. Go back to the summer of 1861, and a thousand miles west, where Missouri is trying to be on both sides at once.', columns: [train('union', -1, 'wagon', 3)] },
+  'tennessee-1': { place: 'river', text: 'Missouri will keep them busy to the end. Now to Cairo, Illinois, where two great rivers meet. It is the winter of 1862, and an army there is waiting for a navy.', columns: [boats('union', 1, 'ironclad')], with: ['snow'] },
+  navy: { place: 'harbor', text: 'All the rivers run down to the sea, and so does the story. The navy has been at war all this time, and it has a whole coast to close.', columns: [boats('union', -1, 'gunboat', 'gunboat')] },
+  valley: { place: 'valley', text: 'Leave the sea, and go back to the spring of 1862. Behind the Blue Ridge lies a green valley, where the Union is about to have a very bad month.', columns: [foot('union', 1, 8)] },
+  'potomac-2': { place: 'road', text: 'Back over the Blue Ridge, and back to September 1862. The Army of the Potomac has a new battle to fight, and an old general to lead it.', columns: [foot('union', -1, 10)] },
+  'tennessee-2': { place: 'river', text: 'While the East was on its way to Gettysburg, Grant was busy on the Mississippi. His story goes on in September 1862, two days after Antietam.', columns: [boats('union', -1, 'ironclad', 'ironclad')] },
+  cumberland: { place: 'road', text: 'The big river has had its turn. Between it and the mountains there is a third army. In the fall of 1862 it is in Kentucky, looking for the enemy, and for water.', columns: [foot('union', 1, 9, ['union-wagon', null])] },
+  sherman: { place: 'winter', text: 'The winter passes in Chattanooga, and the wagons fill up. In the spring of 1864 three armies will march together, under one man.', columns: [train('union', 1, 'wagon', 5)], with: ['snow', 'chimneys'] },
+  'potomac-3': { place: 'camp', text: 'One army is left, and one story. Go back to the spring of 1864 once more. This is how it ends.', columns: [foot('union', -1, 11)], with: ['night'] },
+
+  // ---- the Confederacy ----
+  'virginia-1': { place: 'road', text: 'Charleston will be watching the sea for four years. Go back to the first summer of the war, when most of the army still thinks that it will be over by the fall.', columns: [foot('confederate', 1, 10)] },
+  'confederate-far-west': { place: 'prairie', text: 'News from Virginia takes a while to reach Missouri. It is August 1861 there. Sterling Price has an army, if not a gun for every man in it.', columns: [foot('confederate', -1, 7)] },
+  'mississippi-1': { place: 'river', text: 'East of Missouri runs the biggest river of them all. It is February 1862, and the Yankees have noticed the river too.', columns: [boats('confederate', 1, 'gunboat')], with: ['rain'] },
+  'confederate-tennessee-1': { place: 'winter', text: 'The river has its defenders, and the land beside it has an army of its own. It is still February 1862, and that army is on its way to Fort Donelson.', columns: [foot('confederate', 1, 9)], with: ['snow'] },
+  'confederate-valley': { place: 'valley', text: 'Far from Tennessee, in the spring of 1862, a strict professor is marching his men up and down a valley in Virginia. He has not told them why.', columns: [foot('confederate', -1, 9)] },
+  'virginia-2': { place: 'road', text: 'Back over the Blue Ridge, and back to September 1862. Lee has an army of his own now, and would like to see what Maryland is like.', columns: [foot('confederate', 1, 8, ['confederate-artillery', null])] },
+  'mississippi-2': { place: 'bluff', text: 'Lee went north, and came home again, twice. On the Mississippi it is still September 1862, and Vicksburg still looks down on the river.', columns: [boats('union', -1, 'ironclad')], with: ['guns'] },
+  'confederate-tennessee-2': { place: 'mountains', text: 'The war leaves the river and climbs into the mountains. It is September 1863, and Braxton Bragg would like his generals to like him. They do not.', columns: [horse('confederate', 1, 4)] },
+  'confederate-tennessee-3': { place: 'trenches', text: 'The same army, later in the summer of 1864. It has a new general, who was chosen because he does not step back. Everybody has noticed by now.', columns: [], with: ['guns'] },
+  'virginia-3': { place: 'camp', text: 'One army is left, and one story. Go back to the spring of 1864 once more, to Lee and his men on the Rapidan. This is how it ends.', columns: [foot('confederate', 1, 10)], with: ['night'] },
+};

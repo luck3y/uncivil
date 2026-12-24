@@ -18,7 +18,7 @@ import { makePortrait } from '../ui/portraits';
 import { onTap } from '../ui/touch';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
 import type { BattleOptions } from './BattleScene';
-import { startBattle } from './resume';
+import { startOrAsk } from '../ui/giveUp';
 import { onAction } from '../ui/controls';
 
 /** The panel with the list of battles, and the rows in it. The list scrolls, so it can grow as long as it likes. */
@@ -63,6 +63,10 @@ const nameOf = (type: UnitType, count: number): string => {
 /** Pick any battle and how to play it. */
 export class SelectScene extends Phaser.Scene {
   private picked = 0;
+  /** Set on a phone, which has a layout of its own. */
+  private phone: PhoneScreen | null = null;
+  /** Whether it is asking about the battle in progress. */
+  private asking = false;
   /** The random battle on offer, when "Random battle" is picked. */
   private seed = newRandomSeed();
   private detail: Phaser.GameObjects.Container | null = null;
@@ -85,6 +89,7 @@ export class SelectScene extends Phaser.Scene {
   create(data?: { battle?: string; open?: boolean }) {
     this.detail = null;
     this.opened = false;
+    this.asking = false;
     const asked = BATTLES.findIndex((b) => b.id === data?.battle);
     if (asked >= 0) this.picked = asked;
     // back from a random battle: offer the same one again
@@ -92,14 +97,14 @@ export class SelectScene extends Phaser.Scene {
       this.picked = BATTLES.length;
       this.seed = Number(data.battle.slice(RANDOM_PREFIX.length)) || newRandomSeed();
     }
-    const phone = phoneScreen(this, () => ({ battle: this.picked < BATTLES.length ? BATTLES[this.picked].id : randomBattleId(this.seed), open: this.opened }));
+    const phone = this.phone = phoneScreen(this, () => ({ battle: this.picked < BATTLES.length ? BATTLES[this.picked].id : randomBattleId(this.seed), open: this.opened }));
     drawBackdrop(this, phone);
     if (!phone) drawHeading(this, 'Select battle');
     music.play('title');
     const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
     if (phone) {
-      onAction(this, 'back', () => (this.opened ? this.showPhoneList(phone) : this.scene.start('title')));
+      onAction(this, 'back', () => this.asking || (this.opened ? this.showPhoneList(phone) : this.scene.start('title')));
       this.phoneOptions = () => options.toggle(0, 0);
       // asked for one battle, or back from it: straight to its page
       if (data?.battle && data.open !== false) this.showPhoneBattle(phone);
@@ -113,7 +118,7 @@ export class SelectScene extends Phaser.Scene {
     makeButton(this, ROW_X, under, LIST.w - 32, 44, 'Random battle', () => this.pick(BATTLES.length), { look: 'blue' });
     this.randomMark = this.add.rectangle(ROW_X, under, LIST.w - 32, 44).setOrigin(0).setStrokeStyle(4, 0xf0b92c);
     makeButton(this, LIST.x, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
-    onAction(this, 'back', () => this.scene.start('title'));
+    onAction(this, 'back', () => this.asking || this.scene.start('title'));
 
     panel(this, 400, 80, 850, 560);
     this.tip = this.add.text(0, 0, '', { ...lettering(14, 'bold'), color: INK, backgroundColor: '#ffd84a', padding: { x: 10, y: 6 } }).setDepth(50).setOrigin(0, 0.5).setVisible(false);
@@ -327,6 +332,7 @@ export class SelectScene extends Phaser.Scene {
     for (const [action, to] of Object.entries(keys)) {
       onAction(this, action, (ev) => {
         ev.preventDefault(); // or the page scrolls as well
+        if (this.asking) return;
         const next = Phaser.Math.Clamp(to(this.picked), 0, BATTLES.length - 1);
         if (next !== this.picked) this.pick(next);
       });
@@ -478,7 +484,7 @@ export class SelectScene extends Phaser.Scene {
   private starter = (id: string) => (mode: PlayMode) => {
     music.unlock();
     const data: BattleOptions = { battle: id, mode, annihilation: getAnnihilation(), advanced: getAdvanced() };
-    startBattle(this, data);
+    startOrAsk(this, data, this.phone, (open) => (this.asking = open));
   };
 
   private showButtons(layer: Phaser.GameObjects.Container, id: string) {

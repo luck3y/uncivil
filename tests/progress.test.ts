@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { answerRuleNews, battlesOf, finishedAs, getCampaign, lockedBy, nextBattle, openBattles, readCampaigns, recordBattle, replaceCampaign, ruleNews, savedCampaign, standing, startCampaign, type BattleRecord } from '../src/campaign';
+import { answerRuleNews, battlesOf, campaignOf, finishedAs, getCampaign, inMarch, lockedBy, marching, nextBattle, openBattles, readCampaigns, recordBattle, replaceCampaign, restartWar, ruleNews, savedCampaign, standing, startCampaign, takeUpWar, warSoFar, warStep, type BattleRecord } from '../src/campaign';
 import { packState } from '../src/engine/keep';
 import { createGame, STANDARD_RULES } from '../src/engine/rules';
 import type { Side } from '../src/engine/types';
@@ -7,7 +7,8 @@ import { awardCampaign, awardMedal, campaignMedal, goalsFor, honorFor, medalCoun
 import { addProfile, badName, currentProfile, putBattleAside, removeProfile, setProfile } from '../src/profiles';
 import { reloadCampaign } from '../src/campaign';
 import { reloadMedals } from '../src/medals';
-import { battlesIn, PLANS, plansFor, WAR } from '../src/scenario/campaigns';
+import { battlesIn, PLANS, plansFor, WAR, WAR_ORDER, whenFought } from '../src/scenario/campaigns';
+import { HANDOVERS, OPENINGS } from '../src/scenario/openings';
 import { BATTLES } from '../src/scenario/index';
 import { asideBattle, deleteProfile, newProfile, playAs, readSave } from '../src/saves';
 
@@ -92,6 +93,82 @@ describe('battle medals', () => {
     expect(awardCampaign(getCampaign()!)).toBe('union');
     expect(awardCampaign(getCampaign()!)).toBeNull();
     expect(honorFor('union')).not.toBeNull();
+  });
+});
+
+describe('the whole war, one campaign after another', () => {
+  const SIDES = ['union', 'confederate'] as const;
+
+  it("has each of a side's campaigns once, every battle once, and goes forward in time from opening to opening", () => {
+    for (const side of SIDES) {
+      const order = WAR_ORDER[side];
+      expect([...order].sort()).toEqual(PLANS.filter((p) => p.side === side).map((p) => p.id).sort());
+      expect(order.flatMap((id) => battlesIn(id).map((b) => b.id)).sort()).toEqual(BATTLES.map((b) => b.id).sort());
+      const starts = order.slice(0, -1).map((id) => whenFought(battlesIn(id)[0]));
+      expect(starts).toEqual([...starts].sort((a, b) => a - b));
+      expect(battlesIn(order[0])[0].id).toBe('fort-sumter-1861');
+      expect(PLANS.find((p) => p.id === order.at(-1))?.surrender).toBe(true);
+      // an opening for each, and a scene that leads to all but the first
+      for (const id of order) expect(OPENINGS[id]?.length, id).toBeGreaterThan(0);
+      expect(order.filter((id) => !HANDOVERS[id])).toEqual([order[0]]);
+    }
+  });
+
+  it('goes from campaign to campaign, never to a locked one, and ends with the war medal', () => {
+    for (const side of SIDES) {
+      takeUpWar(side, true);
+      expect(warSoFar(side)).toBeNull();
+      WAR_ORDER[side].forEach((id, i) => {
+        expect(warStep(side)).toEqual({ plan: id, at: i + 1 });
+        expect(lockedBy(id), id).toBeNull();
+        expect(inMarch(id)).toBe(true);
+        expect(honorFor(side)).toBeNull();
+        fight(id, side);
+        awardCampaign(campaignOf(id)!);
+      });
+      expect(warStep(side)).toBeNull();
+      expect(standing(warSoFar(side)!)).toMatchObject({ winner: side, points: { [side]: 180 } });
+      expect(finishedAs(WAR, side)).toBe(true);
+      expect(campaignMedal(WAR, side).stars).toBe(3);
+      expect(honorFor(side)).toEqual({ union: side === 'union' ? 180 : 60, confederate: side === 'union' ? 60 : 180 });
+    }
+  });
+
+  it('counts a campaign that was fought by itself, and takes it out again when that is started over', () => {
+    fight('potomac-1', 'union');
+    takeUpWar('union', true);
+    expect(warStep('union')).toEqual({ plan: 'far-west', at: 2 });
+    startCampaign('potomac-1', 'union', false);
+    expect(warStep('union')).toEqual({ plan: 'potomac-1', at: 1 });
+  });
+
+  it('is kept in the save, and the other side has nothing to do with it', () => {
+    fight('confederate-coast', 'confederate');
+    takeUpWar('confederate', false);
+    replaceCampaign(JSON.parse(JSON.stringify(savedCampaign())));
+    expect(marching()).toEqual({ side: 'confederate', lead: false });
+    expect([inMarch('virginia-1'), inMarch('potomac-1'), inMarch(WAR)]).toEqual([true, false, false]);
+    expect(warSoFar('union')).toBeNull();
+    replaceCampaign({ ...(savedCampaign() as object), march: { side: 'nobody' } });
+    expect(marching()).toBeNull();
+  });
+
+  it("can be started over, which leaves the other side's campaigns and all medals alone", () => {
+    fight('virginia-1', 'confederate');
+    for (const id of WAR_ORDER.union) fight(id, 'union');
+    takeUpWar('union', true);
+    restartWar('union');
+    expect([warSoFar('union'), marching(), warStep('union')?.at]).toEqual([null, null, 1]);
+    expect(campaignOf('virginia-1')).not.toBeNull();
+    expect(campaignMedal('potomac-1', 'union').stars).toBe(3);
+  });
+
+  it('leaves a whole war from before, which was one long campaign, to be finished', () => {
+    startCampaign(WAR, 'union', false);
+    recordBattle('fort-sumter-1861', won('union'));
+    replaceCampaign(JSON.parse(JSON.stringify(savedCampaign())));
+    expect(nextBattle(getCampaign()!)?.id).toBe('bull-run-1861');
+    expect([warStep('union')?.at, inMarch(WAR)]).toEqual([1, false]);
   });
 });
 

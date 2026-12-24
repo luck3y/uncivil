@@ -1,8 +1,8 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { getCampaign, nextBattle } from '../campaign';
-import { planOf } from '../scenario/campaigns';
+import { getCampaign, inMarch, marching, nextBattle, warStep } from '../campaign';
+import { planOf, WAR } from '../scenario/campaigns';
 import { currentProfile } from '../profiles';
 import { unfinishedBattle } from '../saves';
 import { TUTORIAL } from '../scenario/index';
@@ -30,7 +30,7 @@ import { openBugReport, VERSION_LABEL } from '../ui/bugReport';
 import { openChanges } from '../ui/changes';
 import { tellRuleNews } from '../ui/ruleNews';
 import { inWords, onTap } from '../ui/touch';
-import { startBattle } from './resume';
+import { startOrAsk } from '../ui/giveUp';
 import { onAction } from '../ui/controls';
 
 const sampleVoice = () => sfx.speak('Form line of battle! Skirmishers, forward!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 });
@@ -77,7 +77,11 @@ export class TitleScene extends Phaser.Scene {
     loadInterface(this);
   }
 
+  /** Whether it is asking about the battle in progress. */
+  private asking = false;
+
   create() {
+    this.asking = false;
     const phone = (this.phone = phoneScreen(this));
     drawBackdrop(this, phone);
     if (phone) this.drawPhoneSign();
@@ -99,7 +103,7 @@ export class TitleScene extends Phaser.Scene {
       if (panel && known) openSaveMenu(this);
       else tellRuleNews(hold, free);
     });
-    onAction(this, 'back', () => this.menu !== 'main' && this.showMenu('main'));
+    onAction(this, 'back', () => !this.asking && this.menu !== 'main' && this.showMenu('main'));
     this.showMenu('main');
     // Get crabby turned on here: the crab shows itself and growls a warning
     const stopCrabby = watchCrabby(() => {
@@ -263,18 +267,32 @@ export class TitleScene extends Phaser.Scene {
         items.push({
           label: 'Continue',
           picture: 'map',
-          hint: `Carry on with your campaign, ${planOf(c.plan).name}. Next is ${next.title}.`,
+          hint: `Carry on with ${inMarch(c.plan) ? 'the whole war. You are in the campaign' : 'your campaign,'} ${planOf(c.plan).name}. Next is ${next.title}.`,
           go: () => start('campaign'),
           look: items.length ? undefined : 'gold',
         });
       }
+      // between two campaigns of the whole war
+      const war = marching();
+      const step = !next && war && c && inMarch(c.plan) ? warStep(war.side) : null;
+      if (war && step)
+        items.push({
+          label: 'Continue',
+          picture: 'map',
+          hint: `Carry on with the whole war. The next campaign is ${planOf(step.plan).name}.`,
+          go: () => {
+            music.unlock();
+            this.scene.start('campaigns', { plan: WAR, side: war.side, goOn: true });
+          },
+          look: items.length ? undefined : 'gold',
+        });
       const full = fullscreenButton();
       const install = installButton();
       items.push(
         {
-          label: c && next ? 'Custom battle' : 'Play game', // with a campaign under way, Continue is the way to play it
+          label: (c && next) || step ? 'Custom battle' : 'Play game', // with a campaign under way, Continue is the way to play it
           picture: 'sabers',
-          hint: c && next ? 'Pick any single battle, go over to another campaign, or learn in the tutorial. Your campaign waits for you.' : 'Learn in the tutorial, fight the war as a campaign, or pick any single battle.',
+          hint: (c && next) || step ? 'Pick any single battle, go over to another campaign, or learn in the tutorial. Your campaign waits for you.' : 'Learn in the tutorial, fight the war as a campaign, or pick any single battle.',
           go: () => this.showMenu('play'),
         },
         {
@@ -317,7 +335,7 @@ export class TitleScene extends Phaser.Scene {
           hint: 'New here? Learn every kind of unit, objectives and marching orders in a mock battle at a camp of instruction.',
           go: () => {
             music.unlock();
-            startBattle(this, { battle: TUTORIAL.id, mode: 'union' });
+            startOrAsk(this, { battle: TUTORIAL.id, mode: 'union' }, this.phone, (open) => (this.asking = open));
           },
         },
         { label: 'Campaigns', picture: 'map', hint: 'Follow one army after another through the war, battle by battle, or fight the whole of it. Each campaign keeps its own progress.', go: () => start('campaigns') },

@@ -2,8 +2,8 @@
 // it shows which of them were going on at the same time.
 
 import * as Phaser from 'phaser';
-import { battlesOf, campaignOf, lockedBy, nextBattle } from '../campaign';
-import { battlesIn, plansFor, whenFought, type Plan } from '../scenario/campaigns';
+import { battlesOf, campaignOf, lockedBy, nextBattle, warSoFar } from '../campaign';
+import { battlesIn, plansFor, WAR, whenFought, type Plan } from '../scenario/campaigns';
 import type { Side } from '../engine/types';
 import { sfx } from '../audio/sfx';
 import { INK, INK_NUM, lettering } from './theme';
@@ -14,8 +14,8 @@ const MONTHS = 54;
 const YEARS = [1861, 1862, 1863, 1864, 1865];
 
 /** What a bar says of its campaign besides its number: finished, how far it has got, or locked. */
-function mark(plan: Plan): string {
-  const c = campaignOf(plan.id);
+function mark(plan: Plan, side: Side): string {
+  const c = plan.id === WAR ? warSoFar(side) : campaignOf(plan.id);
   if (!c) return lockedBy(plan.id) ? 'locked' : '';
   const mine = battlesOf(c);
   return nextBattle(c) ? `${mine.filter((b) => c.results[b.id]).length}/${mine.length}` : '★';
@@ -57,7 +57,7 @@ export function drawTimeline(scene: Phaser.Scene, x: number, y: number, w: numbe
       const bw = Math.max(when(all[all.length - 1]) + 3 - x0, 30 * k);
       const bh = Math.min(rowH - 8, 30 * k);
       const locked = !!lockedBy(plan.id);
-      const c = campaignOf(plan.id);
+      const c = plan.id === WAR ? warSoFar(side) : campaignOf(plan.id);
       const bar = scene.add.rectangle(x0, cy - bh / 2, bw, bh, plan.id === picked ? 0xffd84a : locked ? 0xbdb39a : plan.aside ? 0xd9c593 : 0x9fb3d1).setOrigin(0).setStrokeStyle(plan.id === picked ? 3 : 2, INK_NUM, locked ? 0.4 : 1).setInteractive({ useHandCursor: true });
       onTap(bar, () => {
         sfx.play((s, t2) => s.beep(t2));
@@ -70,7 +70,7 @@ export function drawTimeline(scene: Phaser.Scene, x: number, y: number, w: numbe
         const next = nextBattle(c);
         if (next) box.add(scene.add.triangle(when(next), cy - bh / 2 - 1, -6 * k, -9 * k, 6 * k, -9 * k, 0, 0, 0xf0b92c).setOrigin(0, 0).setStrokeStyle(2, INK_NUM));
       }
-      const label = text(x0 + bw / 2, cy - (c ? 2 * k : 0), [plan.numeral, mark(plan)].filter(Boolean).join(' '), 14, locked ? '#5d5341' : INK, 'bold').setOrigin(0.5);
+      const label = text(x0 + bw / 2, cy - (c ? 2 * k : 0), [plan.numeral, mark(plan, side)].filter(Boolean).join(' '), 14, locked ? '#5d5341' : INK, 'bold').setOrigin(0.5);
       label.setScale(Math.min(1, (bw - 4) / Math.max(1, label.width)));
     }
   });

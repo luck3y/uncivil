@@ -1,5 +1,5 @@
 // The campaigns. Each follows one army for a few battles, then the story goes to another army, and a later campaign
-// takes the first one up again. They are listed in the order in which the story tells them. The whole war is the last.
+// takes the first one up again. They are listed in the order in which the story tells them. The whole war is the last: it leads through all of a side's campaigns (WAR_ORDER).
 // Each army's campaign belongs to its side: the Union's are listed first, then the Confederacy's.
 
 import type { Scenario, Side } from '../engine/types';
@@ -292,11 +292,20 @@ export const PLANS: Plan[] = [
     battles: null,
     map: 'war',
     aside: true,
-    about: 'Every battle in the game in one long campaign, from Fort Sumter to Appomattox. Lead either side, or watch the computer play both.',
+    about: "All of one side's campaigns in turn, from Fort Sumter to Appomattox. They are the same campaigns as in the list, so one that you have finished counts here, and starting one over takes it back out.",
     ending: SURRENDER,
     surrender: true,
   },
 ];
+
+/**
+ * The whole war as each side fights it: its armies' campaigns one after another, by the date of their first battles, except
+ * that the one that ends at Appomattox comes last. Between them they have every battle once.
+ */
+export const WAR_ORDER: Record<Side, string[]> = {
+  union: ['potomac-1', 'far-west', 'tennessee-1', 'navy', 'valley', 'potomac-2', 'tennessee-2', 'cumberland', 'sherman', 'potomac-3'],
+  confederate: ['confederate-coast', 'virginia-1', 'confederate-far-west', 'mississippi-1', 'confederate-tennessee-1', 'confederate-valley', 'virginia-2', 'mississippi-2', 'confederate-tennessee-2', 'confederate-tennessee-3', 'virginia-3'],
+};
 
 export const planOf = (id: string): Plan => PLANS.find((p) => p.id === id) ?? PLANS[PLANS.length - 1];
 

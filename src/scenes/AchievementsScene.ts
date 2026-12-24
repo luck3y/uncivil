@@ -12,7 +12,7 @@ import { addAudioControls } from '../ui/musicToggle';
 import { lettering, GAME_H, GAME_W, INK, INK_NUM, SIDE_COLORS } from '../ui/theme';
 import { onTap } from '../ui/touch';
 import { makeButton, makeScrollbar, panel, plaque } from '../ui/widgets';
-import { startBattle } from './resume';
+import { startOrAsk } from '../ui/giveUp';
 import { onAction, type Heard } from '../ui/controls';
 
 /** The campaigns, and beside them the medals of the one picked. */
@@ -53,6 +53,8 @@ export class AchievementsScene extends Phaser.Scene {
   private phone: PhoneScreen | null = null;
   // these stay as they were when the screen is opened again
   private picked = WAR;
+  /** Whether it is asking about the battle in progress. */
+  private asking = false;
   private side: Whose = 'all';
   /** What the medals in the right pane are for: the campaign, and then its battles. */
   private cells: (Whole | Battle)[] = [];
@@ -65,6 +67,7 @@ export class AchievementsScene extends Phaser.Scene {
   }
 
   create() {
+    this.asking = false;
     this.detail = null;
     this.page = [];
     const phone = (this.phone = phoneScreen(this));
@@ -85,7 +88,7 @@ export class AchievementsScene extends Phaser.Scene {
     };
     onAction(this, 'up', turn(-1));
     onAction(this, 'down', turn(1));
-    onAction(this, 'back', () => (this.detail ? this.closeDetail() : this.scene.start('title')));
+    onAction(this, 'back', () => this.asking || (this.detail ? this.closeDetail() : this.scene.start('title')));
     if (phone) {
       phoneBar(this, phone, 'Achievements', { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [
         { label: 'Medal box', w: 260, picture: 'medal', look: 'gold', go: () => this.showBox() },
@@ -332,7 +335,7 @@ export class AchievementsScene extends Phaser.Scene {
     layer.add([
       makeButton(this, x + 30, by, 120, 48, 'Previous', () => move(-1)),
       makeButton(this, x + 162, by, 120, 48, 'Next', () => move(1)),
-      makeButton(this, x + 294, by, 364, 48, whole ? 'Go to the campaigns' : lesson ? 'Play the tutorial' : 'Go to this battle', () => (whole ? this.scene.start('campaigns', { plan: c.plan.id, side: c.side }) : lesson ? startBattle(this, { battle: c.id, mode: 'union' }) : this.scene.start('select', { battle: c.id })), { look: 'gold', fontSize: 18 }),
+      makeButton(this, x + 294, by, 364, 48, whole ? 'Go to the campaigns' : lesson ? 'Play the tutorial' : 'Go to this battle', () => (whole ? this.scene.start('campaigns', { plan: c.plan.id, side: c.side }) : lesson ? startOrAsk(this, { battle: c.id, mode: 'union' }, this.phone, (open) => (this.asking = open)) : this.scene.start('select', { battle: c.id })), { look: 'gold', fontSize: 18 }),
       makeButton(this, x + w - 150, by, 120, 48, 'Close', () => this.closeDetail()),
     ]);
     if (this.phone) enlarge(layer, 1.48, y + h / 2);

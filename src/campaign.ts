@@ -6,7 +6,7 @@ import { dueTurn, fights, GAME_NEWS, RULE_NEWS, ruleList, type AdvancedRule } fr
 import type { Career, GameState, Scenario, Side, Unit, UnitSpec, WinReason } from './engine/types';
 import { lineageOf, MAX_STARS, STAR_DAMAGE } from './engine/veterans';
 import { BATTLES } from './scenario/index';
-import { battlesIn, planOf, PLANS, WAR, whenFought } from './scenario/campaigns';
+import { battlesIn, planOf, PLANS, WAR, WAR_ORDER, whenFought } from './scenario/campaigns';
 import { getAdvanced, getHistorical } from './ui/settings';
 
 /** How a battle ended. Campaigns saved by older versions only know the winner. */
@@ -80,6 +80,12 @@ const isSide = (s: unknown): s is Side => s === 'union' || s === 'confederate';
 let all: Record<string, Campaign> = {};
 let current = WAR;
 let done: string[] = [];
+/** Whose whole war is being fought, if any, and whether the player leads that side or watches. The war itself is that side's campaigns. */
+export interface March {
+  side: Side;
+  lead: boolean;
+}
+let march: March | null = null;
 
 /** Stars, or standings, out of a save: whole numbers from `min` to `max`, without anything damaged. */
 function tallies(saved: unknown, min: number, max: number): Record<string, number> {
@@ -88,10 +94,10 @@ function tallies(saved: unknown, min: number, max: number): Record<string, numbe
   return out;
 }
 
-type Saved = { current?: unknown; done?: unknown; all?: Record<string, Parameters<typeof load>[0]> };
+type Saved = { current?: unknown; done?: unknown; march?: unknown; all?: Record<string, Parameters<typeof load>[0]> };
 
 /** The campaigns in a save. Before there were several, it was one campaign through the whole war. */
-export function readCampaigns(saved: unknown): { all: Record<string, Campaign>; current: string; done: string[] } {
+export function readCampaigns(saved: unknown): { all: Record<string, Campaign>; current: string; done: string[]; march: March | null } {
   const s = (saved && typeof saved === 'object' ? saved : {}) as Saved;
   const from = s.all && typeof s.all === 'object' ? s.all : { [WAR]: saved as Parameters<typeof load>[0] };
   const out: Record<string, Campaign> = {};
@@ -100,11 +106,12 @@ export function readCampaigns(saved: unknown): { all: Record<string, Campaign>; 
     if (c) out[id] = c;
   }
   const finished = Array.isArray(s.done) ? s.done : [];
-  return { all: out, current: typeof s.current === 'string' ? planOf(s.current).id : WAR, done: [...PLANS.map((p) => p.id).filter((id) => finished.includes(id) || (out[id] && !nextBattle(out[id]))), ...(['union', 'confederate'] as Side[]).filter((s) => finished.includes(`${WAR}:${s}`) || (out[WAR]?.side === s && !nextBattle(out[WAR]))).map((s) => `${WAR}:${s}`)] };
+  const m = s.march as Partial<March> | null | undefined;
+  return { march: m && typeof m === 'object' && isSide(m.side) ? { side: m.side, lead: m.lead !== false } : null, all: out, current: typeof s.current === 'string' ? planOf(s.current).id : WAR, done: [...PLANS.map((p) => p.id).filter((id) => finished.includes(id) || (out[id] && !nextBattle(out[id]))), ...(['union', 'confederate'] as Side[]).filter((s) => finished.includes(`${WAR}:${s}`) || (out[WAR]?.side === s && !nextBattle(out[WAR]))).map((s) => `${WAR}:${s}`)] };
 }
 
 function loadAll(saved: unknown) {
-  ({ all, current, done } = readCampaigns(saved));
+  ({ all, current, done, march } = readCampaigns(saved));
 }
 
 function load(c: (Partial<Campaign> & { won?: Record<string, boolean> }) | null, plan: string): Campaign | null {
@@ -123,9 +130,11 @@ function load(c: (Partial<Campaign> & { won?: Record<string, boolean> }) | null,
   return { plan, side: c.side, results, annihilation: c.annihilation === true, advanced: ruleList(c.advanced), turnedOff: ruleList(c.turnedOff), news: typeof c.news === 'string' ? c.news : undefined, veterans, veteranNews, order, merit, careerNews, before };
 }
 
+const saving = () => ({ current, done, all, ...(march ? { march } : {}) });
+
 function save() {
   try {
-    if (Object.keys(all).length || done.length) localStorage.setItem(own(KEY), JSON.stringify({ current, done, all }));
+    if (Object.keys(all).length || done.length) localStorage.setItem(own(KEY), JSON.stringify(saving()));
     else localStorage.removeItem(own(KEY));
   } catch {
     /* ignore */
@@ -150,7 +159,7 @@ export function lockedBy(plan: string): string | null {
 }
 
 /** Whether every battle of a campaign has been fought at least once, leading `side`. */
-export const finishedAs = (plan: string, side: Side): boolean => (plan === WAR ? done.includes(`${WAR}:${side}`) : planOf(plan).side === side && done.includes(plan));
+export const finishedAs = (plan: string, side: Side): boolean => (plan === WAR ? done.includes(`${WAR}:${side}`) || WAR_ORDER[side].every((id) => done.includes(id)) : planOf(plan).side === side && done.includes(plan));
 
 /** The side whose campaigns a campaign belongs with. The whole war goes with the side led in it. */
 export const planSide = (c: Campaign | null): Side => (c && (planOf(c.plan).side ?? c.side)) || 'union';
@@ -158,11 +167,54 @@ export const planSide = (c: Campaign | null): Side => (c && (planOf(c.plan).side
 /** The next campaign in a side's story that has not been finished, among those that are open. */
 export const nextPlan = (side: Side): string | null => PLANS.find((p) => p.side === side && !p.aside && !done.includes(p.id) && !lockedBy(p.id))?.id ?? null;
 
+/** The whole war being fought, if there is one. */
+export const marching = (): March | null => march;
+
+/** Fight the whole war as `side`, or watch it being fought. */
+export function takeUpWar(side: Side, lead: boolean) {
+  march = { side, lead };
+  save();
+}
+
+/** Whether a campaign is part of the whole war being fought. */
+export const inMarch = (plan: string): boolean => !!march && planOf(plan).side === march.side;
+
+/** The campaign that a side's whole war has come to, and its number in it: the first that is not finished. Null when they all are. */
+export function warStep(side: Side): { plan: string; at: number } | null {
+  const i = WAR_ORDER[side].findIndex((id) => !all[id] || nextBattle(all[id]));
+  return i < 0 ? null : { plan: WAR_ORDER[side][i], at: i + 1 };
+}
+
+/** All of a side's campaigns so far as if they were one, to show the war and to count its points. Null when none has been begun. */
+export function warSoFar(side: Side): Campaign | null {
+  const parts = WAR_ORDER[side].map((id) => all[id]).filter((c) => !!c);
+  if (!parts.length) return null;
+  return {
+    plan: WAR,
+    side: march?.side === side && !march.lead ? null : side,
+    results: Object.assign({}, ...parts.map((c) => c.results)) as Campaign['results'],
+    order: parts.flatMap((c) => c.order),
+    annihilation: false,
+    advanced: [],
+    veterans: {},
+    veteranNews: [],
+    merit: {},
+    careerNews: [],
+  };
+}
+
+/** Forget all of a side's campaigns, to fight its whole war afresh. Medals, and what they have opened, are kept. */
+export function restartWar(side: Side) {
+  for (const id of WAR_ORDER[side]) delete all[id];
+  if (march?.side === side) march = null;
+  save();
+}
+
 /** The battles of a campaign, by date. */
 export const battlesOf = (c: Campaign): Scenario[] => battlesIn(c.plan);
 
 /** The campaigns as they are saved, for a save file. */
-export const savedCampaign = (): unknown => (Object.keys(all).length || done.length ? JSON.parse(JSON.stringify({ current, done, all })) : null);
+export const savedCampaign = (): unknown => (Object.keys(all).length || done.length ? JSON.parse(JSON.stringify(saving())) : null);
 
 /** Put in place the campaigns from a save file, or none. Anything damaged is dropped, as when loading. */
 export function replaceCampaign(saved: unknown) {
@@ -171,6 +223,7 @@ export function replaceCampaign(saved: unknown) {
   } catch {
     all = {};
     done = [];
+    march = null;
     current = WAR;
   }
   save();

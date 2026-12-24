@@ -50,8 +50,8 @@ const kindOf = (key: string) => (key.startsWith('intro-') ? key.slice(key.lastIn
 const nameOf = (path: string) => path.replace(/^.*\/|\.png$/g, '');
 
 /** Ask for the pictures when they are about to be needed. */
-export function loadInterlude(scene: Phaser.Scene, plan: string) {
-  const places = new Set((OPENINGS[plan] ?? []).map((s) => s.place));
+export function loadInterlude(scene: Phaser.Scene, shots: Shot[]) {
+  const places = new Set(shots.map((s) => s.place));
   for (const place of PLACES) {
     const url = PICTURES[`../assets/scenes/story-${place}.png`];
     if (places.has(place) && url && !scene.textures.exists(`story-${place}`)) scene.load.image(`story-${place}`, url);
@@ -186,11 +186,11 @@ function makeWalker(scene: Phaser.Scene, who: Exclude<Extra, null>, i: number): 
   return { image, frames: 0, faces: side === 'union' ? -1 : 1, boat: type === 'ironclad' || type === 'gunboat', long: MAN, funnels: [] };
 }
 
-/** Play the opening of a campaign. Resolves when the player has seen it, or skipped it. */
-export async function playOpening(scene: Phaser.Scene, plan: string, phone: PhoneScreen | null, last = 'To the war'): Promise<void> {
-  const shots = OPENINGS[plan];
-  if (!shots) return;
-  await loadInterlude(scene, plan);
+/** Play the opening of a campaign, after the scene `before` it if there is one. Resolves when the player has seen it, or skipped it. */
+export async function playOpening(scene: Phaser.Scene, plan: string, phone: PhoneScreen | null, last = 'To the war', before?: Shot): Promise<void> {
+  const shots = [...(before ? [before] : []), ...(OPENINGS[plan] ?? [])];
+  if (!shots.length) return;
+  await loadInterlude(scene, shots);
   if (!scene.scene.isActive()) return;
   return new Promise((done) => {
     const w = SCENE_W * K;
