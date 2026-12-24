@@ -165,6 +165,9 @@ export function addAudioControls(
 
 const REPO_URL = 'https://github.com/luck3y/uncivil';
 
+/** Whether dialog is typed out, and what that is called. */
+const DIALOG_STYLES: [boolean, string][] = [[true, 'Typewriter'], [false, 'Instant']];
+
 /** What each option does, shown when the pointer is over its (i) icon. */
 const HELP: Record<string, string> = {
   Music: 'Tick to play music (or press {music}), and slide to set how loud it plays.',
@@ -174,7 +177,7 @@ const HELP: Record<string, string> = {
   'Unit style': 'Modern shows soldiers, horsemen and guns. Traditional shows wargame counters with NATO-style symbols. Click Choose to see every unit.',
   'Auto dialog': 'Dialog moves on by itself, without a click. A bar under the dialog box shows when the next line comes.',
   'Dialog speed': 'How long each line of dialog stays up when Auto dialog is on: 3 to 7 seconds.',
-  'Type out dialog': 'Shows dialog one letter at a time. Off shows each line at once.',
+  'Dialog style': 'Typewriter: each line appears one letter at a time, and a click shows the rest of it. Instant: the whole line appears at once.',
   'Skip dialog': 'Leaves out the conversations between commanders. Orders, turn banners and the battle log still appear.',
   'Historical mode': 'Click one of your units to see a gold line to where it really went next, with a note on what it was doing.',
   'Skip historical notes': 'In historical mode, keeps the gold lines but leaves out the notes that explain them.',
@@ -616,7 +619,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
       speed.refresh();
     });
     sub.add([rows.label(row(1), 'Dialog speed'), seconds, speed]);
-    rows.addSwitch(row(2), 'Type out dialog', getTypeDialog, setTypeDialog);
+    rows.pickRow(row(2), 'Dialog style', DIALOG_STYLES, getTypeDialog, setTypeDialog);
     rows.addSwitch(row(3), 'Skip dialog', getSkipDialog, setSkipDialog);
     if (voices)
       rows.pickRow<DialogVoice>(row(4), 'Dialog voices', [['mumble', 'Mumbling'], ['speech', 'Speech']], getDialogVoice, (v) => {
@@ -846,7 +849,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
       });
       place(control + 16, row(1), K).add(speed);
       write();
-      flip(row(2), 'Type out dialog', getTypeDialog, setTypeDialog);
+      words(row(2), 'Dialog style', DIALOG_STYLES, getTypeDialog, setTypeDialog);
       flip(row(3), 'Skip dialog', getSkipDialog, setSkipDialog);
       flip(row(4), 'Historical mode', getHistorical, setHistorical);
       flip(row(5), 'Skip historical notes', getSkipNotes, setSkipNotes);

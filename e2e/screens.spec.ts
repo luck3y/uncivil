@@ -27,6 +27,14 @@ test('the options, the profiles, the changes and the bug report open and close',
   // each group has a submenu, open one at a time
   await game.press('Dialog options');
   await game.sees('Skip dialog');
+  const typed = () => game.page.evaluate(() => {
+    const all = (o: Phaser.GameObjects.GameObject): Phaser.GameObjects.GameObject[] => [o, ...((o as Phaser.GameObjects.Container).list ?? []).flatMap(all)];
+    const texts = window.__game!.scene.getScene('title').children.list.flatMap(all) as Phaser.GameObjects.Text[];
+    return ['Typewriter', 'Instant'].filter((t) => texts.find((o) => o.text === t)?.style.color === '#fff8e0'); // the one picked
+  });
+  expect(await typed()).toEqual(['Typewriter']);
+  await game.press('Instant');
+  await expect.poll(typed).toEqual(['Instant']);
   await game.press('Historical options');
   await game.sees('Skip historical notes');
   expect(await game.shows('Skip dialog')).toBe(false);

@@ -137,7 +137,7 @@ export function setDialogSeconds(v: number) {
   dialogSeconds = Math.min(DIALOG_SECONDS.max, Math.max(DIALOG_SECONDS.min, Math.round(v * 2) / 2));
 }
 
-/** Type out dialog: the words of a speech appear one letter at a time. */
+/** Dialog style, Typewriter: the words of a speech appear one letter at a time. */
 let typeDialog = true;
 
 export const getTypeDialog = (): boolean => typeDialog;

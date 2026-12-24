@@ -280,8 +280,8 @@ stays up, from 3 to 7 seconds. With spoken dialog, a longer line stays until the
 has finished. You can still click or press **Space** to skip ahead,
 and the timer waits while the options are open.
 
-**Type out dialog** (on by default) shows speech one letter at a time. A click or Space shows
-the whole line at once, and the next one moves on.
+**Dialog style** is **Typewriter** (the default), which shows speech one letter at a time, or **Instant**, which shows each
+line at once. With Typewriter, a click or Space shows the whole line, and the next one moves on.
 
 **Skip dialog** (off by default) leaves out the conversations between commanders. You
 still get your orders before a battle, turn banners, the battle log, and the victory or
