@@ -130,7 +130,44 @@ const DISMOUNT: Record<string, Partial<Record<Side, number>>> = {
   'third-winchester-1864': { union: 0.985 },
 };
 
+/**
+ * The same for what came in on December 24, 2026 and is always on: the line of fire, stunning, fire, and the counterattack at
+ * an objective. They come on top of all the others. Measured with the standard rules alone. Not for annihilation.
+ */
+const ALWAYS: Record<string, number | [number, number]> = {
+  'wilsons-creek-1861': 1.105,
+  'bull-run-1861': 0.949,
+  'pea-ridge-1862': 1.02,
+  'glorieta-1862': 0.948,
+  'shiloh-1862': 0.928,
+  'memphis-1862': 0.985,
+  'gaines-mill-1862': 0.94,
+  'malvern-hill-1862': 0.906,
+  'second-bull-run-1862': 1.02,
+  'antietam-1862': 1.118,
+  'iuka-1862': 1.03,
+  'fredericksburg-1862': 0.985,
+  'stones-river-1862': 0.985,
+  'chancellorsville-1863': 0.985,
+  'champion-hill-1863': 0.88,
+  'vicksburg-1863': 1.03,
+  'port-hudson-1863': 0.94,
+  'brandy-station-1863': 1.017,
+  'gettysburg-1863': 0.97,
+  'chattanooga-1863': 1.1,
+  'resaca-1864': 1.093,
+  'kennesaw-1864': 1.021,
+  'third-winchester-1864': 0.968,
+  'cedar-creek-1864': 0.951,
+  'franklin-1864': 1.03,
+  'five-forks-1865': 1.019,
+  'appomattox-1865': 0.9,
+  'fort-donelson-1862': 0.905,
+};
+
 type Strengths = Record<Side, number>;
+
+const both = (h: number | [number, number]): Strengths => (typeof h === 'number' ? { union: Math.min(1, h), confederate: Math.min(1, 1 / h) } : { union: h[0], confederate: h[1] });
 
 const weighed = (s: Scenario, factor: Strengths, single: Record<string, number> = {}): Scenario => {
   const weigh = (u: UnitSpec): UnitSpec => ({ ...u, hp: Math.min(100, Math.round((u.hp ?? 100) * factor[u.side] * (single[u.id] ?? 1))) });
@@ -143,7 +180,8 @@ export function ruledVersion(s: Scenario): Scenario {
   const riders = s.advanced?.includes('dismount') ? DISMOUNT[s.id] : undefined;
   let fair = mixVersion(s);
   if (ammo) fair = weighed(fair, { union: 1, confederate: 1, ...ammo });
-  return riders ? weighed(fair, { union: 1, confederate: 1, ...riders }) : fair;
+  if (riders) fair = weighed(fair, { union: 1, confederate: 1, ...riders });
+  return ALWAYS[s.id] ? weighed(fair, both(ALWAYS[s.id])) : fair;
 }
 
 function mixVersion(s: Scenario): Scenario {
@@ -152,6 +190,5 @@ function mixVersion(s: Scenario): Scenario {
   const fair = mix.includes('r') ? reprisalVersion(s) : s;
   const handicap = HANDICAP[s.id]?.[mix];
   if (!handicap) return fair;
-  const [union, confederate] = typeof handicap === 'number' ? [Math.min(1, handicap), Math.min(1, 1 / handicap)] : handicap;
-  return weighed(fair, { union, confederate }, UNIT_HANDICAP[s.id]?.[mix]);
+  return weighed(fair, both(handicap), UNIT_HANDICAP[s.id]?.[mix]);
 }

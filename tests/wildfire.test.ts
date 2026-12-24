@@ -27,7 +27,7 @@ describe('ground that burns', () => {
     expect(canBurn(alight(lines('t')), at)).toBe(false);
   });
 
-  it('is set on fire by about one hit in ten, by guns on land only', () => {
+  it('is set on fire by about a third of the hits, by guns on land only', () => {
     const fires = (type: UnitType) => {
       let n = 0;
       for (let i = 0; i < 2000; i++) {

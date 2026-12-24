@@ -116,7 +116,7 @@ A **chain of hulks** is a row of old ships, stripped and anchored across a river
 
 ### Fire
 
-1. A hit by artillery, horse artillery or mortars on a unit in a farmhouse, a village or among spiked logs has a 10% chance to set that ground on fire. Woods burn too, but only where they are dry: see [single battles](#conditions-of-single-battles). An objective never burns, and return fire starts no fires.
+1. A hit by artillery, horse artillery or mortars on a unit in a farmhouse, a village or among spiked logs has a 35% chance to set that ground on fire. Woods burn too, but only where they are dry: see [single battles](#conditions-of-single-battles). An objective never burns, and return fire starts no fires.
 2. The fire goes on for 3 rounds. Nobody can move onto it or through it.
 3. A unit that ends its side's turn in the fire loses 1 health. Until the fire is out the ground still gives its cover, and blocks a line of fire.
 4. Then the cover is gone for good: woods become burnt woods, houses become ruins, and spiked logs are gone.

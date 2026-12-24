@@ -9,7 +9,7 @@ import type { AblazeTile, GameState, Point, Unit } from './types';
 import { setTerrain, underLogs } from './works';
 
 /** The chance that a hit by artillery starts a fire. */
-export const FIRE_CHANCE = 0.1;
+export const FIRE_CHANCE = 0.35;
 export const BURN_ROUNDS = 3;
 /** Health lost by a unit that ends its side's turn in a fire. */
 export const BURN_HURT = 10;
