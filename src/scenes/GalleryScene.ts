@@ -5,16 +5,13 @@ import { CRAB_TUNE } from '../audio/crabTune';
 import { brevetSong } from '../ui/brevetSong';
 import type { TuneDef } from '../audio/tunes';
 import { sfx } from '../audio/sfx';
-import { leadsInBattle } from '../scenario/forces';
 import { everyone, type Person, type Tab } from '../scenario/people';
-import type { Story } from '../scenario/stories';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { enlarge, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
 import { addAudioControls } from '../ui/musicToggle';
-import { openPage } from '../ui/newspaper';
-import { BONUS_EFFECT, bonusOfCharacter } from '../engine/bonus';
 import { isDrawn, makePortrait, portraitIds } from '../ui/portraits';
-import { loadCrab, CRAB_BIOS, CRAB_FACE, CRAB_HEARTS, CRAB_SAYINGS, CRAB_SPEAKER } from '../ui/crab';
+import { loadCrab, CRAB_SPEAKER } from '../ui/crab';
+import { CARD_MIDDLE, crabPerson, drawnTag, personCard } from '../ui/personCard';
 import { crabSeen, getVolume } from '../ui/settings';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
 import { makeButton, makeScrollbar, panel, type Scrollbar } from '../ui/widgets';
@@ -60,7 +57,6 @@ export class GalleryScene extends Phaser.Scene {
   private tab: Tab | 'music' = 'union';
   /** The first row of portraits on the screen. */
   private row = 0;
-  private lastBio = -1;
   /** Fills along the row of the tune now playing. */
   private progress: Phaser.GameObjects.Rectangle | null = null;
   private foot: Phaser.GameObjects.Text | null = null;
@@ -97,18 +93,7 @@ export class GalleryScene extends Phaser.Scene {
       if (!known.has(id)) this.people.push({ character: { id, name: id, title: '', side: 'neutral' }, tab: 'people', years: '', wikipedia: null, about: ['Their story is still to be written.'], story: null, waiting: true });
     // the crab, once Get crabby has been pressed in this session
     if (crabSeen())
-      this.people.push({
-        character: { id: CRAB_SPEAKER, name: 'The Giant Enemy Crab', title: 'Hostile to all', side: 'neutral', face: CRAB_FACE },
-        tab: 'people',
-        years: 'Risen from the deep',
-        wikipedia: null,
-        about: [
-          'Called up by Get crabby, under Advanced in Options. It sides with no one, because only melted butter is on its side.',
-          '1,000 strength, 4x4 tiles. It pinches, smashes the ground, fires a missile from its mouth, breathes fire and shoots lasers from its eyes.',
-          'While it lives the armies stop fighting each other and must fight it.',
-        ],
-        story: { quote: 'Somewhere out there is a field with your name on it. And my claw on it.', note: 'Not in any history book. The history books were badly researched.' },
-      });
+      this.people.push(crabPerson());
     const phone = (this.phone = phoneScreen(this));
     this.at = phone ? phoneLayout(phone) : DESKTOP;
     drawBackdrop(this, phone);
@@ -260,18 +245,12 @@ export class GalleryScene extends Phaser.Scene {
         this.showDetail(p);
       });
       grid.add([makePortrait(this, p.character, x, y + 70 * k, 132 * k), mark, name, zone]);
-      if (isDrawn(p.character)) grid.add(this.drawnTag(x, y + 124 * k));
+      if (isDrawn(p.character)) grid.add(drawnTag(this, x, y + 124 * k));
     });
     if (this.phone) return;
     const drawn = all.filter((p) => isDrawn(p.character)).length;
     const count = (people.length < all.length ? `${from + 1}-${from + people.length} of ${all.length}` : `${all.length} people`) + (drawn ? `  ·  ${drawn} still drawn` : '');
     grid.add(this.add.text(GAME_W / 2, GAME_H - 41, count, { ...lettering(18, 'bold'), color: '#fff8e0' }).setOrigin(0.5).setStroke('#1b1712', 5));
-  }
-
-  /** Marks a portrait that has not been generated yet. */
-  private drawnTag(x: number, y: number) {
-    const text = this.add.text(0, 0, 'Drawn', { ...lettering(12, 'bold'), color: '#fff8e0' }).setOrigin(0.5);
-    return this.add.container(x, y, [this.add.rectangle(0, 0, 56, 18, 0x7a2f22).setStrokeStyle(1, 0x2b2419), text]);
   }
 
   private closeSong() {
@@ -285,21 +264,6 @@ export class GalleryScene extends Phaser.Scene {
     this.detail?.destroy();
     this.detail = null;
     music.play('title'); // the crab's boss music stops when its page is put away
-  }
-
-  /** Something they said, or a story about them, in the space between their picture and the buttons. */
-  private addStory(story: Story, x: number, y: number, w: number, bottom: number): Phaser.GameObjects.GameObject[] {
-    const texts = [story.quote ? `“${story.quote}”` : '', story.note].map((s, i) =>
-      this.add.text(x, y + 14, s, { ...lettering(19), color: i === 0 ? INK : FAINT, lineSpacing: 2 }).setWordWrapWidth(w),
-    );
-    const [quote, note] = texts;
-    for (const size of [23, 22, 21, 20, 19, 18]) {
-      texts.forEach((t) => t.setFontSize(size));
-      if (story.quote) note.setY(quote.y + quote.height + 8);
-      if (note.y + note.height <= bottom) break;
-    }
-    if (!story.quote) note.setColor(INK);
-    return [this.add.rectangle(x, y, w, 2, 0x8b7d5a).setOrigin(0), ...texts];
   }
 
   /** Everyone on this tab in turn, round and round. */
@@ -316,100 +280,16 @@ export class GalleryScene extends Phaser.Scene {
 
   private showDetail(p: Person) {
     this.closeDetail();
-    const ch = p.character;
-    const layer = (this.detail = this.add.container(0, 0).setDepth(50).setName(ch.id));
-    const w = 820;
-    const h = 560;
-    const x = (GAME_W - w) / 2;
-    const y = 80;
-    const shade = this.add.rectangle(-400, 0, GAME_W + 800, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive();
-    shade.on('pointerdown', () => this.closeDetail());
-    const paper = this.add.zone(x, y, w, h).setOrigin(0).setInteractive();
-    layer.add([shade, paper, panel(this, x, y, w, h), makePortrait(this, ch, x + 134, y + 164, 264)]);
-    if (isDrawn(ch)) layer.add(this.drawnTag(x + 134, y + 274));
-
-    const tx = x + 268;
-    const tw = w - 268 - 30;
-    const side = ch.side === 'neutral' ? null : SIDE_COLORS[ch.side];
-    const crab = ch.id === CRAB_SPEAKER;
     // the crab's page brings its boss music
-    if (crab) music.play('crab');
-    const commander = p.tab === 'union' || p.tab === 'confederate';
-    const text = (ty: number, s: string, size: number, color: string, style = '') =>
-      this.add.text(tx, ty, s, { ...lettering(size, style), color, lineSpacing: 2 }).setWordWrapWidth(tw);
-    const name = text(y + 26, ch.name, 30, side?.css ?? INK, 'bold');
-    name.setScale(Math.min(1, tw / name.width));
-    layer.add([
-      name,
-      text(y + 68, [side?.name ?? (crab ? "No one's side" : 'Either side'), p.years].filter(Boolean).join('  ·  '), 17, FAINT, 'italic'),
-      text(y + 104, crab ? 'In any battle you like' : p.waiting ? (leadsInBattle(ch.id) ? 'In the war' : 'Waiting for a battle') : !commander ? (p.tab === 'politicians' ? 'In the war years' : 'In the war') : p.about.length > 1 ? `In ${p.about.length} battles` : 'In one battle', 17, INK, 'bold'),
-    ]);
-    // the crab tells a different life story each time its page is opened
-    let about = p.about;
-    let story = p.story;
-    if (crab) {
-      let pick = Phaser.Math.Between(0, CRAB_BIOS.length - 1);
-      if (pick === this.lastBio) pick = (pick + 1) % CRAB_BIOS.length;
-      this.lastBio = pick;
-      about = [p.about[0], ...CRAB_BIOS[pick], Phaser.Utils.Array.GetRandom(CRAB_HEARTS), ...p.about.slice(1)];
-      // and something it once said, where the rest of the Gallery has a quote
-      if (story) story = { ...story, quote: Phaser.Utils.Array.GetRandom(CRAB_SAYINGS) };
-    }
-    const by = y + h - 72;
-    const top = y + 132;
-    const bottom = by - 12;
-    // everything below the headings scrolls, if it runs past the buttons
-    const lay = (narrow: number) => {
-      const items: Phaser.GameObjects.GameObject[] = [];
-      const wrap = (t: Phaser.GameObjects.Text) => (items.push(t.setWordWrapWidth(tw - narrow)), t);
-      let ty = top;
-      const bonus = commander ? bonusOfCharacter(ch) : undefined;
-      if (bonus) ty += wrap(text(ty, `★ Battle bonus: ${bonus.name}, ${BONUS_EFFECT[bonus.kind]}${bonus.kind === 'guns' ? '' : ' for the units they lead'}, while on the field${bonus.firm ? '. Stands firm: with the rule One reprisal a turn, they still fire back at every attacker' : ''}`, 16, '#8a5a00', 'bold')).height + 8;
-      for (const s of about) ty += wrap(text(ty, s, 16, INK)).height + 6;
-      if (story) items.push(...this.addStory(story, x + 34, Math.max(y + 312, ty), w - 68 - narrow, bottom));
-      const end = Math.max(...items.map((o) => (o as Phaser.GameObjects.Text).y + (o as Phaser.GameObjects.Text).height));
-      return { items, end };
-    };
-    let body = lay(0);
-    if (body.end > bottom) {
-      body.items.forEach((o) => o.destroy());
-      body = lay(44);
-    }
-    layer.add(body.items);
-    const start = body.items.map((o) => (o as Phaser.GameObjects.Text).y);
-    const STEP = 40;
-    const scrollTo = (row: number) =>
-      body.items.forEach((o, i) => {
-        const at = start[i] - row * STEP;
-        if (o instanceof Phaser.GameObjects.Text) {
-          o.setY(at);
-          const from = Math.max(0, top - at);
-          const to = Math.min(o.height, bottom - at);
-          o.setVisible(to > from);
-          if (to > from) o.setCrop(0, from, o.width, to - from);
-        } else (o as Phaser.GameObjects.Rectangle).setY(at).setVisible(at >= top && at <= bottom);
-      });
-    if (body.end > bottom) {
-      const visible = Math.floor((bottom - top) / STEP);
-      scrollTo(0);
-      layer.add(makeScrollbar(this, x + w - 62, top, bottom - top, { total: visible + Math.ceil((body.end - bottom) / STEP), visible, onScroll: scrollTo, drag: w - 80 }));
-    }
-
-    layer.add([
-      makeButton(this, x + 30, by, 120, 48, 'Previous', () => this.turnDetail(-1)),
-      makeButton(this, x + 162, by, 120, 48, 'Next', () => this.turnDetail(1)),
-      makeButton(this, x + w - 150, by, 120, 48, 'Close', () => this.closeDetail()),
-    ]);
-    const page = p.wikipedia;
-    const sings = ch.id === 'chamberlain';
-    if (page) layer.add(makeButton(this, x + 294, by, sings ? 170 : 364, 48, sings ? 'Wikipedia' : 'Find out more on Wikipedia', () => openPage(page), { look: 'gold', fontSize: 18 }));
-    if (sings)
-      layer.add(
-        makeButton(this, x + 476, by, 182, 48, 'Give us a song!', () => {
-          this.song = brevetSong(this, ch, () => this.closeSong());
-          if (this.phone) enlarge(this.song, 1.19, y + h / 2);
-        }, { look: 'blue', fontSize: 18 }),
-      );
-    if (this.phone) enlarge(layer, 1.25, y + h / 2);
+    if (p.character.id === CRAB_SPEAKER) music.play('crab');
+    this.detail = personCard(this, p, {
+      close: () => this.closeDetail(),
+      turn: (by) => this.turnDetail(by),
+      sing: () => {
+        this.song = brevetSong(this, p.character, () => this.closeSong());
+        if (this.phone) enlarge(this.song, 1.19, CARD_MIDDLE);
+      },
+    });
+    if (this.phone) enlarge(this.detail, 1.25, CARD_MIDDLE);
   }
 }

@@ -19,7 +19,7 @@ const TURN = 11;
 const ROW = 36;
 const FAINT = '#6b5d42';
 
-export function brevetSong(scene: Phaser.Scene, who: Character, onClose: () => void): Phaser.GameObjects.Container {
+export function brevetSong(scene: Phaser.Scene, who: Character, onClose: () => void, after = () => music.play('title')): Phaser.GameObjects.Container {
   const layer = scene.add.container(0, 0).setDepth(60);
   const shade = scene.add.rectangle(-400, 0, GAME_W + 800, 720, 0x000000, 0.4).setOrigin(0).setInteractive();
   const portrait = makePortrait(scene, who, X + 116, Y + 150, 176);
@@ -103,7 +103,7 @@ export function brevetSong(scene: Phaser.Scene, who: Character, onClose: () => v
     if (now.done * BREVET_SECONDS >= BREVET_SECONDS - 0.5) {
       ball.setVisible(false);
       mouth?.(0);
-      music.play('title');
+      after();
       again = makeButton(scene, X + W - 330, Y + H - 66, 150, 48, 'Encore!', sing, { look: 'gold' });
       layer.add(again);
     }

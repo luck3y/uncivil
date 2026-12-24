@@ -1,7 +1,7 @@
 // Everyone in the Gallery. Whoever leads or speaks in a battle is there by themself, with or without a portrait; LIVES
 // adds their page on Wikipedia and the years of their life. People who are in no battle are in the lists further down.
 
-import type { Character, Side } from '../engine/types';
+import type { Character, Scenario, Side } from '../engine/types';
 import { BATTLES, TUTORIAL } from './index';
 import { STORIES, type Story } from './stories';
 
@@ -573,4 +573,66 @@ export function everyone(): Person[] {
     ...politicians.values(),
     ...ORDINARY.filter(([id]) => !people.has(id)).map(([id, name, side, about]): Person => ({ character: { id, name, title: '', side }, tab: 'people', years: '', wikipedia: null, about: [about], story: STORIES[id] ?? null })),
   ];
+}
+
+const RANK = /^(1st|2nd|Lt\.|Brig\.|Maj\.|Col\.|Capt\.|Gen\.|Cmdr\.|Sgt\.|Adm\.|Rear|Flag|Officer|Master|Lieut\.|Major|Colonel|Captain|General)$/;
+
+/** A name without its rank, in parts: the first name, the initials between, and the family name. */
+function parts(name: string) {
+  const words = name.replace(/"[^"]*"/g, ' ').replace(/,?\s+(Jr\.|Sr\.|II|III)$/, '').trim().split(/\s+/);
+  while (words.length > 1 && RANK.test(words[0])) words.shift();
+  const last = surname(words.join(' ')).toLowerCase();
+  const given = words.slice(0, words.length - last.split(' ').length);
+  return { first: (given[0] ?? '').toLowerCase().replace('.', ''), between: given.slice(1).map((w) => w[0].toLowerCase()), last };
+}
+
+/** Whether two spellings are surely of one name: "A. P. Stewart" and "Alexander P. Stewart", but not William and Wesley Merritt, nor John G. and John F. Reynolds. */
+function oneName(a: ReturnType<typeof parts>, b: ReturnType<typeof parts>): boolean {
+  if (a.last !== b.last || !a.first || !b.first) return false;
+  const [short, long] = a.first.length < b.first.length ? [a.first, b.first] : [b.first, a.first];
+  return long.startsWith(short) && a.between.every((c, i) => !b.between[i] || b.between[i] === c);
+}
+
+/** Names that the rules below would not settle, or would settle wrongly, by battle or for all of them: the full name, or null for somebody who is not in the Gallery. */
+const MEANT: Record<string, string | null> = {
+  'Rooney Lee': 'W. H. F. Lee',
+  'Custis Lee': 'G. W. Custis Lee',
+  'second-bull-run-1862 Hatch': null, // John P., not Edward
+  'antietam-1862 Greene': null, // George S., not Samuel Dana
+  'chickamauga-1863 Reynolds': null, // Joseph J., not John F., who had fallen at Gettysburg
+  'port-hudson-1863 Paine': null, // Halbert E., not Eleazer A.
+  'second-bull-run-1862 Stevens': 'Isaac I. Stevens',
+  'chantilly-1862 Stevens': 'Isaac I. Stevens',
+  'chickamauga-1863 Davis': 'Jefferson C. Davis',
+  'kennesaw-1864 Davis': 'Jefferson C. Davis',
+  'shiloh-1862 McCook': 'Alexander McCook',
+  'chickamauga-1863 McCook': 'Alexander McCook',
+  'champion-hill-1863 Sherman': 'William T. Sherman',
+  'sailors-creek-1865 Custer': 'George A. Custer',
+  'island-10-1862 Buford': 'Napoleon B. Buford',
+  'kennesaw-1864 Walker': 'William H. T. Walker',
+  'atlanta-1864 Walker': 'William H. T. Walker',
+};
+
+let all: Person[] | null = null;
+
+/**
+ * Whoever in the Gallery is meant by a name in a battle, as its units and its order of battle spell them, or null if
+ * nobody surely is. A family name alone means somebody who speaks or leads a unit in that battle, or else the only one
+ * of that name on that side.
+ */
+export function personNamed(battle: Scenario, side: Side, name: string): Person | null {
+  const people = (all ??= everyone()).filter((p) => p.character.side === side);
+  const meant = MEANT[`${battle.id} ${name}`] ?? MEANT[name];
+  if (meant) return people.find((p) => p.character.name === meant) ?? null;
+  if (MEANT[`${battle.id} ${name}`] === null) return null;
+  const who = parts(name);
+  const pick = (list: Person[]) => (list.length === 1 ? list[0] : null);
+  if (who.first) return pick(people.filter((p) => oneName(who, parts(p.character.name))));
+  const here = battle.characters.filter((c) => c.side === side && parts(c.name).last === who.last);
+  if (here.length) return here.length === 1 ? people.find((p) => p.character.id === here[0].id) ?? null : null;
+  const units = [...battle.units, ...battle.reinforcements.flatMap((r) => r.units)].filter((u) => u.side === side);
+  const leaders = [...new Set(units.map((u) => u.leader).filter((l) => parts(l).last === who.last))];
+  if (leaders.length) return leaders.length === 1 && parts(leaders[0]).first ? personNamed(battle, side, leaders[0]) : null;
+  return pick(people.filter((p) => parts(p.character.name).last === who.last));
 }

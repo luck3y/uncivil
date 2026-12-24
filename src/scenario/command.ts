@@ -1502,10 +1502,22 @@ export function title(state: GameState, c: Command): string {
 }
 
 /** The corps and division a unit belongs to, or its army if it has neither. */
-export function belongsTo(state: GameState, unitId: string): string {
+export const belongsTo = (state: GameState, unitId: string): string => commandLine(state, unitId).text;
+
+/** The same line, and where in it each commander is named. */
+export function commandLine(state: GameState, unitId: string): { text: string; names: { name: string; at: number }[] } {
   const chain = chainOver(state, unitId);
   const below = chain.filter((c) => c.stars < 4);
-  return (below.length ? below : chain).map((c) => title(state, c)).join('  ·  ');
+  let text = '';
+  const names: { name: string; at: number }[] = [];
+  for (const c of below.length ? below : chain) {
+    if (text) text += '  ·  ';
+    const words = title(state, c);
+    const name = leaderOf(state, c);
+    names.push({ name, at: text.length + (words.startsWith(`${name}'s `) ? 0 : words.lastIndexOf(`(${name})`) + 1) });
+    text += words;
+  }
+  return { text, names };
 }
 
 /** The ids of all the units under a commander, however far down. */

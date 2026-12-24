@@ -102,7 +102,7 @@ import { hasChin, talkingAt } from '../ui/chins';
 import { cutOutMouth } from '../ui/cutoutMouth';
 import { CROP, makeNewspaper, makePortrait } from '../ui/portraits';
 import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
-import { belongsTo } from '../scenario/command';
+import { commandLine } from '../scenario/command';
 import { bonusFor, BONUS_EFFECT, commanderOf, moveOf, PROMOTION_BONUS, standsFirm } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag, type CorpsEntry } from '../ui/corps';
 import { labelVersion, setOwnSide } from '../ui/labelColors';
@@ -111,6 +111,9 @@ import { drawChain } from '../ui/chain';
 import { drawPlans } from '../ui/plans';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, type Marker, type Place } from '../ui/whereabouts';
 import { whereabouts } from '../ui/bubble';
+import { crabPerson, personCard } from '../ui/personCard';
+import { brevetSong } from '../ui/brevetSong';
+import { everyone, personNamed, type Person } from '../scenario/people';
 import { inOrder, makeRoster } from '../ui/roster';
 import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
 import { makeHelp } from '../ui/help';
@@ -162,6 +165,14 @@ export interface SavedBattle {
 const MOVE_MS = 90; // per tile
 /** Where the unit and terrain details end and the log begins, below the top of the map. */
 const INFO_END = 482;
+/** Somebody in the Gallery whose name is in the side panel: in which of its entries, and where in that. */
+interface NameLink {
+  person: Person;
+  entry: number;
+  at: number;
+  length: number;
+}
+const LINK = '#1f4a8a';
 /** From one line of the objectives in the side panel to the next. */
 const OBJ_LINE = 16.5;
 /** Between the star of an objective and its name, where the flag of its holder goes. */
@@ -340,6 +351,8 @@ export class BattleScene extends Phaser.Scene {
   private infoText!: Phaser.GameObjects.Text;
   /** The commander's portrait and name plate, or the corps key, above or below the info text. */
   private infoPlate!: Phaser.GameObjects.Container;
+  /** Between the ground under the pointer and the lists below it. */
+  private groundLine!: Phaser.GameObjects.Rectangle;
   private plateKey = '';
   /** The picture, name and kind of the unit in the side panel. */
   private unitHead!: Phaser.GameObjects.Container;
@@ -399,6 +412,8 @@ export class BattleScene extends Phaser.Scene {
     this.undoBtn = null;
     this.rosterLayer = null;
     this.rosterKey = '';
+    this.nameLinks = null;
+    this.linksKey = '';
     this.listed = null;
     this.pointed = [];
     this.unitFlash = null;
@@ -468,6 +483,7 @@ export class BattleScene extends Phaser.Scene {
     this.lastSeen = new Map();
     this.lineTimer = null;
     this.leaving = null;
+    this.song = null;
     this.testing = false;
     this.dialogBox = null;
     this.lessonSpot = '';
@@ -717,6 +733,42 @@ export class BattleScene extends Phaser.Scene {
     layer.add([shade, dialogPanel(this, x, y, w, h), text, title, stay, go]);
   }
 
+  /** Chamberlain singing, over his page. */
+  private song: Phaser.GameObjects.Container | null = null;
+
+  private hushSong() {
+    this.song?.destroy();
+    this.song = null;
+    sfx.hush();
+    this.playMusic();
+  }
+
+  /** Somebody's page from the Gallery, over the battle, which waits until it is closed. */
+  private showPerson(p: Person) {
+    if (this.leaving || this.dialogResolve) return;
+    sfx.play((s, t) => s.beep(t));
+    this.tweens.pauseAll();
+    this.time.paused = true;
+    this.leaving = personCard(this, p, {
+      close: () => this.stay(),
+      sing: () => (this.song = brevetSong(this, p.character, () => this.hushSong(), () => this.playMusic()).setDepth(246)),
+    }).setDepth(245);
+  }
+
+  /** A portrait in the side panel, its middle at (x, y), raised like a button: it opens the page of whoever it is. */
+  private portraitButton(picture: Phaser.GameObjects.GameObject[], x: number, y: number, who: () => Person) {
+    const [w, h] = [52, 64];
+    const board = (piece: 'gold' | 'brown') => stretched(this, piece, x - w / 2, y - h / 2, w, h) ?? this.add.rectangle(x - w / 2, y - h / 2, w, h, piece === 'gold' ? 0xffd84a : 0x5a4a34).setOrigin(0).setStrokeStyle(2, 0x2b2419);
+    const lit = board('gold').setVisible(false);
+    const zone = this.add.zone(x, y, w, h).setInteractive({ useHandCursor: true }).setName('portrait button');
+    zone.on('pointerover', () => lit.setVisible(true)).on('pointerout', () => lit.setVisible(false));
+    zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+      ev.stopPropagation(); // the unit stays selected
+      this.showPerson(who());
+    });
+    this.infoPlate.add([this.add.rectangle(x - w / 2 + 3, y - h / 2 + 4, w, h, 0x000000, 0.35).setOrigin(0), board('brown'), lit, ...picture, zone]);
+  }
+
   private canUndo(): boolean {
     const p = this.undoPoint;
     // a crab that died of it has said its last words, and stays dead
@@ -749,6 +801,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Close the question and let the battle go on. */
   private stay() {
+    if (this.song) return this.hushSong(); // back to the page it was sung from
     this.leaving?.destroy();
     this.leaving = null;
     this.tweens.resumeAll();
@@ -2809,6 +2862,7 @@ export class BattleScene extends Phaser.Scene {
     this.add.rectangle(x + 12, MAP_Y + (this.state.scenario.tutorial ? 65 : 142), w - 24, 1, 0x8b7d5a).setOrigin(0);
     this.add.rectangle(x + 12, MAP_Y + 212, w - 24, 1, 0x8b7d5a).setOrigin(0);
     this.infoText = this.add.text(x + 16, MAP_Y + 222, '', { ...lettering(14), color: INK, lineSpacing: 3 }).setWordWrapWidth(w - 32);
+    this.groundLine = this.add.rectangle(x + 12, 0, w - 24, 1, 0x8b7d5a).setOrigin(0).setVisible(false);
     this.infoPlate = this.add.container(0, 0);
     this.plateKey = '';
     this.unitHead = this.add.container(0, 0);
@@ -3038,6 +3092,7 @@ export class BattleScene extends Phaser.Scene {
 
   private refreshInfo() {
     const out: string[] = [];
+    const links: NameLink[] = [];
     let firing = false; // the forecast needs the room, and the plate above says whose unit it is
     const h = this.hover;
     if (this.mode === 'targeting' && this.working) {
@@ -3062,8 +3117,10 @@ export class BattleScene extends Phaser.Scene {
         out.push('');
       }
     }
-    const ghost = this.pinned && h ? this.ghostAt(h) : undefined;
-    const focus = ghost ?? (h ? unitAt(this.state, h.x, h.y) : (this.selected ?? this.steppedUnit()));
+    // with the pointer off the map, the unit that was clicked, whoever's it is, so that its commander can be clicked too
+    const clicked = this.chainUnit;
+    const ghost = this.pinned && h ? this.ghostAt(h) : (this.pinned && this.ghostUnits.find((u) => u === clicked)) || undefined;
+    const focus = ghost ?? (h ? unitAt(this.state, h.x, h.y) : (this.selected ?? this.steppedUnit() ?? this.state.units.find((u) => u === clicked)));
     // a crab under the pointer, or the one clicked when the pointer is on no unit
     const crab = focus ? undefined : ((h && crabAt(this.state, h.x, h.y)) || (this.crabFocus !== null ? crabById(this.state, this.crabFocus) : undefined));
     const plate = focus ? this.showPlate(focus) : crab ? this.showCrabPlate(crab) : 0;
@@ -3075,9 +3132,19 @@ export class BattleScene extends Phaser.Scene {
     if (crab) out.push(...this.crabDetails(crab));
     if (focus) {
       const r = attackRange(this.state, focus, focus);
-      const command = belongsTo(this.state, focus.id);
-      if (command && !firing) out.push(command);
-      if (!firing) out.push(focus.leader);
+      if (!firing) {
+        const command = commandLine(this.state, focus.id);
+        const link = (name: string, at: number) => {
+          const person = personNamed(this.state.scenario, focus.side, name);
+          if (person) links.push({ person, entry: out.length, at, length: name.length });
+        };
+        if (command.text) {
+          for (const { name, at } of command.names) link(name, at);
+          out.push(command.text);
+        }
+        link(focus.leader, 0);
+        out.push(focus.leader);
+      }
       const stars = veteranStars(this.state, focus);
       if (stars) out.push(`Veteran ${'★'.repeat(stars)}  ·  +${Math.round(stars * VETERAN_BONUS * 100)}% damage`);
       if (!firing) out.push(`${isAground(this.state, focus) ? 'Cannot move' : `Move ${moveOf(this.state, focus)}`}  ·  ${r.max < r.min ? 'Cannot fight' : `Range ${r.min === r.max ? r.min : `${r.min}–${r.max}`}`}${focus.acted ? '  ·  done' : ''}`);
@@ -3153,8 +3220,66 @@ export class BattleScene extends Phaser.Scene {
     this.infoText.setText(inWords(out.join('\n'))).setY(top);
     const room = MAP_Y + INFO_END - 8 - top;
     for (const size of [17, 16, 15, 14, 13]) if (this.infoText.setFontSize(size).height <= room) break;
+    this.linkNames(out, links);
     // always as low as under two lines, so that it stays put while the pointer wanders over the map
-    this.showRoster(!focus && !crab ? Math.max(top + 44, this.infoText.y + this.infoText.height + 6) : null);
+    const list = !focus && !crab ? Math.max(top + 50, this.infoText.y + this.infoText.height + 12) : null;
+    this.showRoster(list);
+    this.groundLine.setVisible(list !== null && !!h).setY((list ?? 0) - 8);
+  }
+
+  private nameLinks: Phaser.GameObjects.Container | null = null;
+  private linksKey = '';
+
+  /** Underline the commanders named in the panel who are in the Gallery: a click on one opens their page. */
+  private linkNames(out: string[], links: NameLink[]) {
+    const t = this.infoText;
+    const key = links.length ? `${links.map((l) => `${l.person.character.id}:${l.entry}:${l.at}`).join()}|${t.y}|${t.style.fontSize}|${t.text}` : '';
+    if (key === this.linksKey) return;
+    this.linksKey = key;
+    this.nameLinks?.destroy();
+    this.nameLinks = null;
+    if (!links.length) return;
+    const layer = (this.nameLinks = this.add.container(0, 0));
+    const style = { ...lettering(14), fontSize: t.style.fontSize };
+    const ruler = this.add.text(0, 0, '', style).setVisible(false);
+    const width = (s: string) => ruler.setText(s).width;
+    const step = (t.height + t.lineSpacing) / t.getWrappedText(t.text).length;
+    const solid = (s: string) => s.replace(/\s/g, '').length;
+    for (const { person, entry, at, length } of links) {
+      let line = out.slice(0, entry).reduce((n, s) => n + t.getWrappedText(s).length, 0);
+      // a name can go on in the next line, and spaces are lost there: count letters
+      const from = solid(out[entry].slice(0, at));
+      const to = from + solid(out[entry].slice(at, at + length));
+      const pieces: Phaser.GameObjects.Text[] = [];
+      let seen = 0;
+      for (const words of t.getWrappedText(out[entry])) {
+        let start = -1;
+        let end = -1;
+        for (let i = 0; i < words.length; i++) {
+          if (/\s/.test(words[i])) continue;
+          if (seen >= from && seen < to) {
+            if (start < 0) start = i;
+            end = i + 1;
+          }
+          seen++;
+        }
+        if (start >= 0) pieces.push(this.add.text(t.x + width(words.slice(0, start)), t.y + line * step, words.slice(start, end), { ...style, color: LINK }));
+        line++;
+      }
+      const lines = pieces.map((p) => this.add.rectangle(p.x, p.y + step - t.lineSpacing - 1, p.width, 1, parseInt(LINK.slice(1), 16)).setOrigin(0));
+      for (const p of pieces) {
+        const zone = this.add.zone(p.x - 2, p.y - 1, p.width + 4, step).setOrigin(0).setInteractive({ useHandCursor: true }).setName(`link to ${person.character.id}`);
+        const paint = (over: boolean) => pieces.forEach((q) => q.setColor(over ? '#b4500a' : LINK));
+        zone.on('pointerover', () => paint(true)).on('pointerout', () => paint(false));
+        zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
+          ev.stopPropagation(); // the unit stays selected
+          this.showPerson(person);
+        });
+        layer.add(zone);
+      }
+      layer.add([...lines, ...pieces]);
+    }
+    ruler.destroy();
   }
 
   /** What the unit under the pointer is: a small picture, its name, its kind and strength. Returns the height used. */
@@ -3197,8 +3322,7 @@ export class BattleScene extends Phaser.Scene {
     const y = MAP_Y + 222;
     const w = PANEL_W - 32;
     if (this.textures.exists(CRAB_FACE)) {
-      this.infoPlate.add(this.add.rectangle(x + 23, y + 31, 50, 60, 0x2b2419).setStrokeStyle(2, 0x8b3a2a));
-      this.infoPlate.add(this.add.image(x + 23, y + 31, CRAB_FACE).setScale(58 / 256));
+      this.portraitButton([this.add.rectangle(x + 23, y + 30, 44, 56, 0x2b2419).setStrokeStyle(2, 0x8b3a2a), this.add.image(x + 23, y + 30, CRAB_FACE).setScale(52 / 256)], x + 23, y + 30, crabPerson);
     }
     const tx = x + 54;
     const tw = w - 54;
@@ -3254,7 +3378,10 @@ export class BattleScene extends Phaser.Scene {
       return height;
     }
     // the commander's portrait on the right, the name between it and the flag, and the lines under both
-    this.infoPlate.add(makePortrait(this, ch, x + w - 23, y + 31, 60));
+    this.portraitButton([makePortrait(this, ch, x + w - 23, y + 30, 54)], x + w - 23, y + 30, () => {
+      const known = everyone().find((p) => p.character.id === ch.id);
+      return known ?? { character: ch, tab: ch.side === 'neutral' ? 'people' : ch.side, years: '', wikipedia: null, about: [`${this.state.scenario.title}: ${ch.title}`], story: null };
+    });
     if (corps) this.infoPlate.add(makeCorpsFlag(this, x + w + 3, y + 4, corps, 'right'));
     const tx = x - 2;
     const tw = w - 52;
