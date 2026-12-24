@@ -69,10 +69,20 @@ describe('a replay from before cover blocked a shot', () => {
     const recorder = new Recorder(s, { battle: 'port-hudson-1863', mode: 'watch', annihilation: false, advanced: s.scenario.advanced!, build: 'test' });
     playOut(s, recorder);
     const now = recorder.finish(s.result, 1);
-    expect(now.fires).toBe(3); // those of today are marked
+    expect(now.fires).toBe(4); // those of today are marked
     const { fires: _, ...then } = now;
     expect(drift(now)).toBeGreaterThan(0); // by today's rules it goes otherwise
     expect(drift(then)).toBe(0);
+  });
+});
+
+describe('a replay from before night fell', () => {
+  it('stays light', () => {
+    const id = 'franklin-1864';
+    const s = start(findBattle(id)!, 'standard', 1);
+    const r = new Recorder(s, { battle: id, mode: 'watch', annihilation: false, advanced: s.scenario.advanced!, build: 'test' }).finish(null, 1);
+    expect(new Player(r).begin()!.scenario.nights).toEqual(findBattle(id)!.nights);
+    expect(new Player({ ...r, fires: 3 }).begin()!.scenario.nights).toBeUndefined();
   });
 });
 

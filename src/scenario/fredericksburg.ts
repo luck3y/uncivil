@@ -67,6 +67,7 @@ export const FREDERICKSBURG: Scenario = {
   firstSide: 'union',
   turnLimit: 14,
   turnLimitWinner: 'confederate',
+  nights: [14],
   routThreshold: { union: 0.15, confederate: 0.21 },
   noRoutWhileWaiting: ['union'],
   objectives: [

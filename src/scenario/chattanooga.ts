@@ -70,6 +70,7 @@ export const CHATTANOOGA: Scenario = {
   firstSide: 'union',
   turnLimit: 14,
   turnLimitWinner: 'confederate',
+  nights: [14],
   routThreshold: { union: 0.3, confederate: 0.15 },
   objectives: [
     { id: 'bragghq', name: "Bragg's headquarters", x: 16, y: 7, owner: 'confederate', capturedBy: 'union' },

@@ -70,6 +70,7 @@ export const BENTONVILLE: Scenario = {
   firstSide: 'union',
   turnLimit: 12,
   turnLimitWinner: 'union',
+  nights: [11, 12],
   contest: { x: 5, y: 8, name: 'the Morris farm' },
   routThreshold: { union: 0.1, confederate: 0.1 },
   noRoutWhileWaiting: ['union', 'confederate'],

@@ -81,6 +81,7 @@ export const PEA_RIDGE: Scenario = {
   firstSide: 'confederate',
   turnLimit: 12,
   turnLimitWinner: 'union',
+  nights: [7],
   routThreshold: { union: 0.1, confederate: 0.1 },
   objectives: [],
   contest: { ...TAVERN, name: 'Elkhorn Tavern' },

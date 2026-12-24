@@ -68,6 +68,7 @@ export const FORT_SUMTER: Scenario = {
   firstSide: 'confederate',
   turnLimit: 10,
   turnLimitWinner: 'union',
+  nights: [6],
   nightfall: "Dark at last. Fox's boats come in under it with food, powder and 200 men. Fort Sumter holds.",
   routThreshold: { union: 0.35, confederate: 0.3 },
   broken: { union: 'The guns of Fort Sumter are silent. Major Anderson lowers his flag.', confederate: "Beauregard's batteries are too badly damaged to go on." },

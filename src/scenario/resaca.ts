@@ -66,6 +66,7 @@ export const RESACA: Scenario = {
   firstSide: 'union',
   turnLimit: 12,
   turnLimitWinner: 'confederate',
+  nights: [12],
   routThreshold: { union: 0.25, confederate: 0.3 },
   objectives: [
     { id: 'battery', name: "Corput's battery", x: 11, y: 9, owner: 'confederate', capturedBy: 'union' },

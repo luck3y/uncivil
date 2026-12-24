@@ -72,6 +72,7 @@ export const CHANTILLY: Scenario = {
   firstSide: 'union',
   turnLimit: 11,
   turnLimitWinner: 'union',
+  nights: [11],
   routThreshold: { union: 0.1, confederate: 0.1 },
   objectives: [],
   contest: { ...OX_ROAD, name: 'The Ox Road' },

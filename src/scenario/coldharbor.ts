@@ -61,6 +61,7 @@ export const COLD_HARBOR: Scenario = {
   firstSide: 'confederate',
   turnLimit: 15,
   turnLimitWinner: 'confederate',
+  nights: [5, 15],
   routThreshold: { union: 0.1, confederate: 0.13 },
   noRoutWhileWaiting: ['union'],
   objectives: [

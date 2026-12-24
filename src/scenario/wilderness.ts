@@ -69,6 +69,7 @@ export const WILDERNESS: Scenario = {
   firstSide: 'union',
   turnLimit: 16,
   turnLimitWinner: 'union',
+  nights: [7],
   noRoutWhileWaiting: ['union', 'confederate'],
   routThreshold: { union: 0.12, confederate: 0.2 },
   objectives: [

@@ -61,6 +61,7 @@ export const ATLANTA: Scenario = {
   firstSide: 'confederate',
   turnLimit: 16,
   turnLimitWinner: 'union',
+  nights: [14],
   noRoutWhileWaiting: ['confederate'],
   routThreshold: { union: 0.26, confederate: 0.12 },
   objectives: [{ id: 'baldhill', name: 'Bald Hill', x: 9, y: 8, owner: 'union', capturedBy: 'confederate' }],

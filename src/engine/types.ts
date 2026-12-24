@@ -319,6 +319,8 @@ export interface Scenario {
   upstream?: 'west' | 'east';
   /** The battle starts before dawn (or at dusk): through turn `until`, fire from more than one tile away does `cut` (0-1) less damage. */
   dark?: { until: number; cut: number; /** it is evening, and gets darker instead of lighter */ dusk?: boolean; /** it is fog, over the map in gray */ fog?: boolean };
+  /** The other turns, by number, that are fought at night, by the clock and the sunset of that day: like `dark`, with NIGHT_CUT. */
+  nights?: number[];
   /**
    * A cloudburst from turn `from` on. The powder is wet: fire from more than one tile away, and all fire back at an
    * attacker, does `cut` (0-1) less damage. Whoever goes in with the bayonet has the best of it.

@@ -76,6 +76,7 @@ export const HAMPTON_ROADS: Scenario = {
   firstSide: 'confederate',
   turnLimit: 12,
   turnLimitWinner: 'union',
+  nights: [6],
   nightfall: 'The tide is falling, and the Virginia has gone back to Norfolk. The Minnesota is still there.',
   routThreshold: { union: 0.3, confederate: 0.3 },
   objectives: [],

@@ -63,6 +63,7 @@ export const FRANKLIN: Scenario = {
   firstSide: 'confederate',
   turnLimit: 14,
   turnLimitWinner: 'union',
+  nights: [8, 9, 10, 11, 12, 13, 14],
   routThreshold: { union: 0.1, confederate: 0.1 },
   noRoutWhileWaiting: ['confederate'],
   objectives: [
@@ -154,7 +155,7 @@ export const FRANKLIN: Scenario = {
   briefing: {
     union: [
       'You command the army at Franklin. The river is behind you, and the wagons are still crossing it.',
-      'Hold the Carter House until night. The trench is strong, but there is a gap where the pike goes through.',
+      'Hold the Carter House until midnight. The trench is strong, but there is a gap where the pike goes through.',
       'Two of Wagner\'s brigades were left out in front by mistake. Bring them in on your first turn, or lose them.',
       'Opdycke stands behind the gap. Keep him there. Fort Granger shoots across the river.',
       'VICTORY: Hold the Carter House for 14 turns, capture Winstead Hill with infantry, or break the Confederate army (reduce it below 10% strength after turn 8).',

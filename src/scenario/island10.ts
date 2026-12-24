@@ -92,6 +92,7 @@ export const ISLAND_10: Scenario = {
   firstSide: 'union',
   turnLimit: 20,
   turnLimitWinner: 'confederate',
+  nights: [7, 9, 16, 17],
   assault: 8,
   nightfall: 'The road to Tiptonville is still open, and the island is still in the way.',
   noRoutWhileWaiting: ['union'],

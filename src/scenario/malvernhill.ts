@@ -69,6 +69,7 @@ export const MALVERN_HILL: Scenario = {
   firstSide: 'confederate',
   turnLimit: 12,
   turnLimitWinner: 'union',
+  nights: [10, 11, 12],
   routThreshold: { union: 0.1, confederate: 0.1 },
   noRoutWhileWaiting: ['union', 'confederate'],
   objectives: [],

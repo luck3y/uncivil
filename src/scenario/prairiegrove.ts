@@ -66,6 +66,7 @@ export const PRAIRIE_GROVE: Scenario = {
   firstSide: 'union',
   turnLimit: 12,
   turnLimitWinner: 'confederate',
+  nights: [12],
   nightfall: 'It is dark, and Hindman still has the ridge.',
   noRoutWhileWaiting: ['union'],
   routThreshold: { union: 0.25, confederate: 0.2 },

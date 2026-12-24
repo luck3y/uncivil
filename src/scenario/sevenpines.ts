@@ -71,6 +71,7 @@ export const SEVEN_PINES: Scenario = {
   firstSide: 'confederate',
   turnLimit: 13,
   turnLimitWinner: 'union',
+  nights: [8],
   routThreshold: { union: 0.25, confederate: 0.25 },
   objectives: [{ id: 'savage', name: "Savage's Station", x: 20, y: 6, owner: 'union', capturedBy: 'confederate' }],
 

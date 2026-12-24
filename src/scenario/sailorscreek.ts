@@ -68,6 +68,7 @@ export const SAILORS_CREEK: Scenario = {
   firstSide: 'confederate',
   turnLimit: 12,
   turnLimitWinner: 'union',
+  nights: [12],
   routThreshold: { union: 0.1, confederate: 0.1 },
   noRoutWhileWaiting: ['union', 'confederate'],
   objectives: [],

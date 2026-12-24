@@ -71,6 +71,7 @@ export const FORT_FISHER: Scenario = {
   firstSide: 'union',
   turnLimit: 12,
   turnLimitWinner: 'confederate',
+  nights: [6, 7, 8, 9, 10, 11, 12],
   noRoutWhileWaiting: ['union'],
   routThreshold: { union: 0.25, confederate: 0.15 },
   objectives: [{ id: 'fisher', name: 'the magazine', x: 15, y: 8, owner: 'confederate', capturedBy: 'union' }],

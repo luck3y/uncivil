@@ -67,6 +67,7 @@ export const KENNESAW: Scenario = {
   firstSide: 'union',
   turnLimit: 13,
   turnLimitWinner: 'confederate',
+  nights: [13],
   noRoutWhileWaiting: ['union'],
   routThreshold: { union: 0.32, confederate: 0.2 },
   objectives: [

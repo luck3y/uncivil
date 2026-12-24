@@ -142,7 +142,7 @@ What else applies, multiplied together:
 - Guns hit a target 15% harder if it is within 4 tiles of a friendly [Signal Corps](#signal-corps) unit on a hill or in a fort, which watches the fall of their shot.
 - The commanders of both units (see 8), the veteran stars of both (see 12), and the difficulty (see 13).
 - Flanking, and lack of ammunition, under those optional rules (see 11).
-- Darkness, fog, rain and a ship's extra armor, in [some battles](#conditions-of-single-battles).
+- Darkness, night, fog, rain and a ship's extra armor, in [some battles](#conditions-of-single-battles).
 
 *Example:* infantry at 10 attacks infantry at 10 in the woods (2 stars). Base 40, luck 5: 45 × 0.6 × 1 × 0.8 = 21.6, so 21. The target is left with 79, which shows as 8.
 
@@ -388,47 +388,54 @@ One random battle in four has dry woods, and about one in seven is fought in the
 
 | Battle | What is different |
 | --- | --- |
-| Fort Sumter | Dark until turn 1: fire from more than 1 tile away does 40% less. The guns of the Union have powder for 24 shots between them |
+| Fort Sumter | Dark until turn 1: fire from more than 1 tile away does 40% less. Night on turn 6: fire from more than 1 tile away does 40% less. The guns of the Union have powder for 24 shots between them |
 | Fort Henry | The Union cannot break while reinforcements are still to come |
 | Fort Donelson | The Union cannot break while reinforcements are still to come |
-| Hampton Roads | A battle of ships: ships count toward when a side breaks |
+| Pea Ridge | Night on turn 7: fire from more than 1 tile away does 40% less |
+| Hampton Roads | Night on turn 6: fire from more than 1 tile away does 40% less. A battle of ships: ships count toward when a side breaks |
 | Glorieta Pass | The Union cannot break while reinforcements are still to come |
-| Island No. 10 | Dark until turn 5: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+| Island No. 10 | Dark until turn 5: fire from more than 1 tile away does 40% less. Night on turns 7, 9, 16 and 17: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
 | Shiloh | The woods are dry, and can catch fire |
 | New Orleans | Dark until turn 6: fire from more than 1 tile away does 50% less. Current: a step west costs ships 1 more. A battle of ships: ships count toward when a side breaks |
 | Plum Point Bend | Current: a step west costs ships 1 more. A battle of ships: ships count toward when a side breaks. The Union cannot break while reinforcements are still to come |
 | First Winchester | Fog until turn 3: fire from more than 1 tile away does 40% less |
+| Seven Pines | Night on turn 8: fire from more than 1 tile away does 40% less |
 | Memphis | A battle of ships: ships count toward when a side breaks |
 | Gaines's Mill | The Confederates cannot break while reinforcements are still to come |
-| Malvern Hill | 2 ships can fire over the hill, 7 tiles far, for 25% less. Neither side can break while reinforcements are still to come |
-| Second Bull Run | Neither side can break while reinforcements are still to come |
-| Chantilly | Rain from turn 4: return fire, and fire from more than 1 tile away, does 40% less |
-| Perryville | The Union cannot break while reinforcements are still to come |
-| Prairie Grove | The Union cannot break while reinforcements are still to come |
-| Fredericksburg | The Union cannot break while reinforcements are still to come |
-| Chancellorsville | The woods are dry, and can catch fire |
-| Champion Hill | The Union cannot break while reinforcements are still to come |
+| Malvern Hill | Night on turns 10 to 12: fire from more than 1 tile away does 40% less. 2 ships can fire over the hill, 7 tiles far, for 25% less. Neither side can break while reinforcements are still to come |
+| Second Bull Run | Night on turn 2: fire from more than 1 tile away does 40% less. Neither side can break while reinforcements are still to come |
+| Chantilly | Night on turn 11: fire from more than 1 tile away does 40% less. Rain from turn 4: return fire, and fire from more than 1 tile away, does 40% less |
+| Iuka | Night on turns 6 to 10: fire from more than 1 tile away does 40% less |
+| Perryville | Night on turns 13 and 14: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+| Prairie Grove | Night on turn 12: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+| Fredericksburg | Night on turn 14: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+| Chancellorsville | Night on turns 8 and 9: fire from more than 1 tile away does 40% less. The woods are dry, and can catch fire |
+| Champion Hill | Night on turn 15: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+| Port Hudson | Night on turn 14: fire from more than 1 tile away does 40% less |
 | Brandy Station | The Confederates cannot break while reinforcements are still to come |
 | Gettysburg | The Union cannot break while reinforcements are still to come |
 | Fort Wagner | Dusk until turn 12: fire from more than 1 tile away does 50% less. The Union cannot break while reinforcements are still to come |
-| Chattanooga | The Union has to hold all their places at once |
+| Chickamauga | Night on turns 7 and 14: fire from more than 1 tile away does 40% less |
+| Chattanooga | Night on turn 14: fire from more than 1 tile away does 40% less. The Union has to hold all their places at once |
 | Fort Sanders | Dark until turn 3: fire from more than 1 tile away does 40% less. The Confederates cannot break while reinforcements are still to come |
-| The Wilderness | The woods are dry, and can catch fire. Neither side can break while reinforcements are still to come |
-| Spotsylvania | The Union cannot break while reinforcements are still to come |
+| Olustee | Night on turn 11: fire from more than 1 tile away does 40% less |
+| The Wilderness | Night on turn 7: fire from more than 1 tile away does 40% less. The woods are dry, and can catch fire. Neither side can break while reinforcements are still to come |
+| Spotsylvania | Night on turn 14: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
 | New Market | Rain from turn 5: return fire, and fire from more than 1 tile away, does 20% less. The Union cannot break while reinforcements are still to come |
-| Cold Harbor | The Union cannot break while reinforcements are still to come |
-| Petersburg | The Confederates cannot break while reinforcements are still to come |
-| Kennesaw Mountain | The Union cannot break while reinforcements are still to come |
-| Atlanta | The Confederates cannot break while reinforcements are still to come |
+| Resaca | Night on turn 12: fire from more than 1 tile away does 40% less |
+| Cold Harbor | Night on turns 5 and 15: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+| Petersburg | Night on turns 8 to 12: fire from more than 1 tile away does 40% less. The Confederates cannot break while reinforcements are still to come |
+| Kennesaw Mountain | Night on turn 13: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+| Atlanta | Night on turn 14: fire from more than 1 tile away does 40% less. The Confederates cannot break while reinforcements are still to come |
 | The Crater | The Confederates cannot break while reinforcements are still to come |
 | Mobile Bay | The Confederates laid the torpedoes. A battle of ships: ships count toward when a side breaks |
 | Jonesborough | The Union cannot break while reinforcements are still to come |
 | Third Winchester | Neither side can break while reinforcements are still to come |
-| Franklin | The Confederates cannot break while reinforcements are still to come |
-| Second Fort Fisher | The Union cannot break while reinforcements are still to come |
-| Bentonville | Neither side can break while reinforcements are still to come |
-| Five Forks | The Union cannot break while reinforcements are still to come |
-| Sailor's Creek | Neither side can break while reinforcements are still to come |
+| Franklin | Night on turns 8 to 14: fire from more than 1 tile away does 40% less. The Confederates cannot break while reinforcements are still to come |
+| Second Fort Fisher | Night on turns 6 to 12: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+| Bentonville | Night on turns 11 and 12: fire from more than 1 tile away does 40% less. Neither side can break while reinforcements are still to come |
+| Five Forks | Night on turn 5: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+| Sailor's Creek | Night on turn 12: fire from more than 1 tile away does 40% less. Neither side can break while reinforcements are still to come |
 | Appomattox Court House | Fog until turn 2: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
 
 ## 15. The giant enemy crab

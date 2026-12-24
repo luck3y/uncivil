@@ -68,6 +68,7 @@ export const PETERSBURG: Scenario = {
   firstSide: 'union',
   turnLimit: 12,
   turnLimitWinner: 'confederate',
+  nights: [8, 9, 10, 11, 12],
   nightfall: "Midnight. The road into Petersburg is full of Hoke's division.",
   noRoutWhileWaiting: ['confederate'],
   routThreshold: { union: 0.25, confederate: 0.15 },

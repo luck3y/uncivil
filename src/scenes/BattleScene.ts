@@ -16,7 +16,9 @@ import {
   holdsAll,
   attackRange,
   canFireAt,
+  darkness,
   isDark,
+  isNight,
   isStorm,
   isBoat,
   isMortar,
@@ -67,6 +69,7 @@ import {
 } from '../engine/rules';
 import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type TutorialStep, type Unit, type UnitType, type Work } from '../engine/types';
 import { music } from '../audio/music';
+import { withNights } from '../scenario/nights';
 import { remark } from '../scenario/remarks';
 import { drawSkulls } from '../ui/skulls';
 import { breakingPoint } from '../engine/why';
@@ -320,6 +323,8 @@ export class BattleScene extends Phaser.Scene {
   /** Tutorial: the step the player is on, its instructions and its outlines on the map. */
   private step = 0;
   private night?: Phaser.GameObjects.Rectangle;
+  /** How dark it is, or is getting; null before the first look. */
+  private nightDepth: number | null = null;
   /** Rain over the map (Scenario.storm), seen only once it has started. */
   private rain?: Phaser.GameObjects.TileSprite;
   private hintText: Phaser.GameObjects.Text | null = null;
@@ -571,7 +576,8 @@ export class BattleScene extends Phaser.Scene {
     if (import.meta.env.DEV && (MAP_X + scenario.width * TILE > PANEL_X || MAP_Y + scenario.height * TILE > GAME_H)) throw new Error(`${scenario.title}: the map is ${scenario.width} by ${scenario.height} tiles and does not fit on the board (22 by 15)`);
     this.mapLayer = drawTerrain(this, this.state);
     if (scenario.storm) this.makeRain();
-    if (scenario.dark || scenario.storm) this.night = this.add.rectangle(MAP_X, MAP_Y, scenario.width * TILE, scenario.height * TILE, scenario.dark?.fog ? 0xb8c0c8 : 0x0a1030).setOrigin(0);
+    this.nightDepth = null;
+    if (scenario.dark || scenario.storm || scenario.nights) this.night = this.add.rectangle(MAP_X, MAP_Y, scenario.width * TILE, scenario.height * TILE, scenario.dark?.fog ? 0xb8c0c8 : 0x0a1030).setOrigin(0);
     this.drawWayOff();
     this.drawLabels();
     this.showFlags = makeFlags(this);
@@ -2780,7 +2786,7 @@ export class BattleScene extends Phaser.Scene {
   private async banner() {
     const s = this.state.active;
     const who = this.controllers[s] === 'human' ? (this.playMode === 'hotseat' ? `${SIDE_COLORS[s].name} player` : 'Your move') : 'Enemy move';
-    const label = `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}${this.film ? '' : `  ·  ${this.player ? 'Replay' : who}`}`;
+    const label = `${this.turnLabel()}${isNight(this.state) ? ', night' : ''}  ·  ${SIDE_COLORS[s].name}${this.film ? '' : `  ·  ${this.player ? 'Replay' : who}`}`;
     const mapW = this.state.scenario.width * TILE;
     const cy = MAP_Y + (this.state.scenario.height * TILE) / 2;
     const strip = this.add.rectangle(MAP_X + mapW / 2, cy, mapW, 70, SIDE_COLORS[s].dark, 0.85).setDepth(80).setAlpha(0);
@@ -3057,15 +3063,27 @@ export class BattleScene extends Phaser.Scene {
     });
   }
 
+  /** Let the night over the map get this deep, slowly unless the map has only just come up. */
+  private darken(alpha: number) {
+    const night = this.night;
+    if (!night || this.nightDepth === alpha) return;
+    const first = this.nightDepth === null;
+    this.nightDepth = alpha;
+    this.tweens.killTweensOf(night);
+    if (first) night.setAlpha(alpha);
+    else this.tweens.add({ targets: night, alpha, duration: 900 });
+  }
+
   private refreshPanel() {
     // the night over the map, under the units, thins out toward dawn, or thickens at dusk
-    const dark = this.state.scenario.dark;
-    if (dark) this.night?.setAlpha(this.state.turn > dark.until ? 0 : 0.28 + 0.27 * (dark.dusk ? (this.state.turn - 1) / dark.until : 1 - (this.state.turn - 1) / dark.until));
+    const { dark } = this.state.scenario;
+    const { turn } = this.state;
     const storm = isStorm(this.state);
-    if (this.state.scenario.storm) {
-      this.night?.setAlpha(storm ? 0.32 : 0);
-      this.rain?.setVisible(storm);
-    }
+    if (dark && turn <= dark.until) this.darken(0.28 + 0.27 * (dark.dusk ? (turn - 1) / dark.until : 1 - (turn - 1) / dark.until));
+    else if (isNight(this.state)) this.darken(0.5);
+    else if (storm) this.darken(0.32);
+    else this.darken(isNight(this.state, turn + 1) ? 0.16 : 0); // evening
+    this.rain?.setVisible(storm);
     this.updateEvalBar?.();
     const s = this.state.active;
     const col = SIDE_COLORS[s];
@@ -3073,7 +3091,7 @@ export class BattleScene extends Phaser.Scene {
     const ctrl = this.controllers[s] === 'human' ? 'Human' : 'Computer';
     const time = getHistorical() && historicalTime(this.state);
     const clock = time ? `  ·  ${time}` : '';
-    this.turnText.setText(`${this.turnLabel()}  ·  ${ctrl}${clock}`);
+    this.turnText.setText(`${this.turnLabel()}  ·  ${isNight(this.state) && !clock ? 'Night  ·  ' : ''}${ctrl}${clock}`);
 
     // strength bars with rout line
     const g = this.barsG;
@@ -3126,7 +3144,7 @@ export class BattleScene extends Phaser.Scene {
       const edge = sc.exit.x === 0 ? 'west' : 'east';
       const flag = sc.flagship && getUnit(this.state, sc.flagship.unit);
       if (sc.flagship) this.objText.setText(`Objective, before night after turn ${sc.turnLimit}\n★ Stars out by ${sc.exit.by ?? `the ${edge} edge`}: ${this.state.escaped.length} of ${need}\n★ ${sc.flagship.name}: ${flag ? `health ${displayHp(flag)}/10` : 'lost'}`);
-      else this.objText.setText(`Objective, ${sc.dark ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${this.state.escaped.length} of ${need} ${sc.exit.did ? 'past' : 'away'}\n★ Any with a star, by ${sc.exit.by ?? `the ${edge} edge`}`);
+      else this.objText.setText(`Objective, ${sc.dark || sc.nights ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${this.state.escaped.length} of ${need} ${sc.exit.did ? 'past' : 'away'}\n★ Any with a star, by ${sc.exit.by ?? `the ${edge} edge`}`);
     } else if (sc.flagship) {
       const { side, unit, name } = sc.flagship;
       const ship = getUnit(this.state, unit);
@@ -3244,7 +3262,12 @@ export class BattleScene extends Phaser.Scene {
       if (isRam(this.state, focus)) out.push(`Ram: x${RAM_BONUS} damage to a ship beside her`);
       if (this.state.scenario.rifles?.includes(focus.id)) out.push('Three rifles each: fires back at full strength');
       if (isMortar(this.state, focus) && !this.state.scenario.annihilation) out.push('Mortar: hits the land only, never ships');
-      if (isDark(this.state)) out.push(`Too ${this.state.scenario.dark!.fog ? 'foggy' : 'dark'} to aim: -${Math.round(this.state.scenario.dark!.cut * 100)}% past 1 tile, to turn ${this.state.scenario.dark!.until}`);
+      if (isDark(this.state)) {
+        const { dark } = this.state.scenario;
+        let until = this.state.turn;
+        while (isNight(this.state, until + 1) || (dark && until < dark.until)) until++;
+        out.push(`Too ${dark?.fog ? 'foggy' : 'dark'} to aim: -${Math.round(darkness(this.state) * 100)}% past 1 tile, to turn ${until}`);
+      }
       if (isStorm(this.state)) out.push(`Wet powder: -${Math.round(this.state.scenario.storm!.cut * 100)}% damage beyond the next tile, and when firing back`);
       const volleys = volleysLeft(this.state, focus);
       if (volleys === 0) out.push(`Out of ammunition: ${UNIT_STATS[focus.type].guns ? 'cannot fight' : 'half damage, and only up close'}`);
@@ -4149,7 +4172,7 @@ export class BattleScene extends Phaser.Scene {
       layer.add(dialogPanel(this, x, y, w, h));
       const heading = tutorial ? `Tutorial: ${this.state.scenario.title}` : `Orders: ${SIDE_COLORS[side].name} Army`;
       layer.add(plaque(this, GAME_W / 2, y, heading, side === 'union' ? 'blue' : 'red', { size: 28, centred: true }));
-      const text = this.state.scenario.briefing[side].map((l) => `•  ${this.forPhone(l)}`).join('\n\n');
+      const text = withNights(this.state.scenario, side).map((l) => `•  ${this.forPhone(l)}`).join('\n\n');
       const other = otherSide(side);
       const vs = this.controllers[other] === 'ai' && !tutorial ? 'The computer commands the ' + SIDE_COLORS[other].name + ' army.' : '';
       const top = y + 50;

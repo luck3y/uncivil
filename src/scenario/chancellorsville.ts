@@ -69,6 +69,7 @@ export const CHANCELLORSVILLE: Scenario = {
   firstSide: 'union',
   turnLimit: 17,
   turnLimitWinner: 'union',
+  nights: [8, 9],
   routThreshold: { union: 0.14, confederate: 0.14 },
   objectives: [{ id: 'chancellorsville', name: 'Chancellorsville', x: 15, y: 6, owner: 'union', capturedBy: 'confederate' }],
 

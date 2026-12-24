@@ -2,6 +2,10 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.3.6
+
+- Night falls in half of the battles, on the turns that were really fought after dark. The map goes dark, and fire from more than one tile away does 40% less damage
+
 ## 0.3.5
 
 - Weather in random battles: some have dry woods that burn, and some are fought in the rain, with wet powder

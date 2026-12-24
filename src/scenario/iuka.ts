@@ -72,6 +72,7 @@ export const IUKA: Scenario = {
   firstSide: 'union',
   turnLimit: 11,
   turnLimitWinner: 'union',
+  nights: [6, 7, 8, 9, 10],
   routThreshold: { union: 0.1, confederate: 0.1 },
   objectives: [],
   exit: { side: 'confederate', x: 21, rows: [11, 13], by: 'the Fulton Road', need: 4, civilians: true, what: "Price's wagons" },

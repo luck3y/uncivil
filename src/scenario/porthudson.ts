@@ -73,6 +73,7 @@ export const PORT_HUDSON: Scenario = {
   firstSide: 'union',
   turnLimit: 14,
   turnLimitWinner: 'confederate',
+  nights: [14],
   nightfall: 'The breastworks held. The assault is over, and the siege begins.',
   routThreshold: { union: 0.18, confederate: 0.2 },
   objectives: [

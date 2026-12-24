@@ -66,6 +66,7 @@ export const FIVE_FORKS: Scenario = {
   firstSide: 'union',
   turnLimit: 14,
   turnLimitWinner: 'confederate',
+  nights: [5],
   noRoutWhileWaiting: ['union'],
   routThreshold: { union: 0.16, confederate: 0.05 },
   objectives: [{ id: 'forks', name: 'Five Forks', x: 9, y: 4, owner: 'confederate', capturedBy: 'union' }],

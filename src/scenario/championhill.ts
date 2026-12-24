@@ -64,6 +64,7 @@ export const CHAMPION_HILL: Scenario = {
   firstSide: 'union',
   turnLimit: 15,
   turnLimitWinner: 'confederate',
+  nights: [15],
   assault: 8,
   routThreshold: { union: 0.2, confederate: 0.05 },
   noRoutWhileWaiting: ['union'],

@@ -25,8 +25,8 @@ export interface Replay {
   build: string;
   battle: string;
   mode: 'union' | 'confederate' | 'hotseat' | 'watch';
-  /** Fought since cover blocks a shot, and guns can stun and start fires (December 24, 2026). One without it is played without any of that. 2: muskets start fires too. 3: nothing catches fire in the rain, and random battles have weather. */
-  fires?: boolean | 2 | 3;
+  /** Fought since cover blocks a shot, and guns can stun and start fires (December 24, 2026). One without it is played without any of that. 2: muskets start fires too. 3: nothing catches fire in the rain, and random battles have weather. 4: night falls in the longer battles. */
+  fires?: boolean | 2 | 3 | 4;
   /** The name of the campaign it was part of. */
   campaign?: string;
   annihilation: boolean;
@@ -81,7 +81,7 @@ export class Recorder {
   constructor(state: GameState, how: HowFought, soFar?: Replay) {
     this.difficulty = getDifficulty();
     this.replay = soFar ?? {
-      v: 1, when: 0, fires: 3, ...how, difficulty: this.difficulty, seed: state.rngState, map: state.scenario.map, labels: state.scenario.labels, objectives: state.scenario.objectives, turnLimit: Number.isFinite(state.scenario.turnLimit) ? state.scenario.turnLimit : 0, computer: state.computer,
+      v: 1, when: 0, fires: 4, ...how, difficulty: this.difficulty, seed: state.rngState, map: state.scenario.map, labels: state.scenario.labels, objectives: state.scenario.objectives, turnLimit: Number.isFinite(state.scenario.turnLimit) ? state.scenario.turnLimit : 0, computer: state.computer,
       veterans: state.scenario.veterans, careers: state.scenario.careers, ids: state.units.map((u) => u.id), start: state.units.flatMap((u) => [u.x, u.y, u.hp]), fielded: { ...state.fielded }, steps: [], result: null, turn: 1,
     };
     this.replay.ids.forEach((id, i) => this.number.set(id, i));
@@ -203,8 +203,10 @@ export class Player {
     // a picture of the ground as it was then must not be taken for the one of today
     const moved = r.map.join() !== sc.map.join();
     if (moved) sc = { ...sc, map: r.map, width: r.map[0].length, height: r.map.length, labels: r.labels, objectives: r.objectives, oldMap: stamp(r.map.join()) };
-    if (r.fires !== 3 && isRandomBattle(r.battle)) sc = { ...sc, dryWoods: undefined, storm: undefined };
-    sc = { ...sc, fireRules: r.fires === 3 ? undefined : r.fires === 2 ? 2 : r.fires ? 1 : 0, turnLimit: r.turnLimit || Infinity, veterans: r.veterans, careers: r.careers };
+    const rules = Number(r.fires ?? 0);
+    if (rules < 4) sc = { ...sc, nights: undefined };
+    if (rules < 3 && isRandomBattle(r.battle)) sc = { ...sc, dryWoods: undefined, storm: undefined };
+    sc = { ...sc, fireRules: rules >= 3 ? undefined : (rules as 0 | 1 | 2), turnLimit: r.turnLimit || Infinity, veterans: r.veterans, careers: r.careers };
     let state: GameState;
     try {
       state = createGame(sc, r.seed, r.extra ?? []);

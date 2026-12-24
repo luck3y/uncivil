@@ -2,7 +2,7 @@
 
 import { BAYONET, VOLLEYS } from '../src/engine/ammo';
 import { ATTACK_BONUS, BONUS_EFFECT, BONUSES, DEFEND_BONUS, PROMOTION_BONUS } from '../src/engine/bonus';
-import { AID_LIMIT, AID_STRENGTH, BASE_DAMAGE, BLAST_DAMAGE, BLAST_EDGE_DAMAGE, BLAST_REACH, CAPTURE_POINTS, DAMAGE_SCALE, MINE_CHANCE, MINE_DAMAGE, MORTAR_RANGE, PLUNGING, SIMULTANEOUS_FIRE, TERRAIN, trapped, UNIT_STATS } from '../src/engine/data';
+import { AID_LIMIT, AID_STRENGTH, BASE_DAMAGE, BLAST_DAMAGE, BLAST_EDGE_DAMAGE, BLAST_REACH, CAPTURE_POINTS, DAMAGE_SCALE, MINE_CHANCE, MINE_DAMAGE, MORTAR_RANGE, NIGHT_CUT, PLUNGING, SIMULTANEOUS_FIRE, TERRAIN, trapped, UNIT_STATS } from '../src/engine/data';
 import { DIFFICULTIES, difficultyName, HITS } from '../src/engine/difficulty';
 import { CONTACT } from '../src/engine/march';
 import { PICKETS_SEE, RIDERS_SEE } from '../src/engine/plans';
@@ -11,6 +11,7 @@ import type { Scenario, Side, Terrain, UnitType } from '../src/engine/types';
 import { MAX_STARS, STAR_DAMAGE, VETERAN_BONUS, VETERAN_COVER, VETERAN_REPLY } from '../src/engine/veterans';
 import { LOSS_POINTS, MERIT_MAX, MIN_READY, PROMOTED_AT, WEAR, WIN_POINTS } from '../src/campaign';
 import { BATTLES } from '../src/scenario/index';
+import { turnsInWords } from '../src/scenario/nights';
 import { everyone } from '../src/scenario/people';
 
 const TYPES = Object.keys(UNIT_STATS) as UnitType[];
@@ -99,6 +100,7 @@ function conditions(): string {
   for (const b of BATTLES) {
     const says: string[] = [];
     if (b.dark) says.push(b.dark.dusk ? `Dusk until turn ${b.dark.until}: fire from more than 1 tile away does ${pct(b.dark.cut)} less` : `${b.dark.fog ? 'Fog' : 'Dark'} until turn ${b.dark.until}: fire from more than 1 tile away does ${pct(b.dark.cut)} less`);
+    if (b.nights) says.push(`Night on ${turnsInWords(b.nights)}: fire from more than 1 tile away does ${pct(NIGHT_CUT)} less`);
     if (b.storm) says.push(`Rain from turn ${b.storm.from}: return fire, and fire from more than 1 tile away, does ${pct(b.storm.cut)} less`);
     if (b.upstream) says.push(`Current: a step ${b.upstream} costs ships 1 more`);
     if (b.torpedoes) says.push(`The ${NAME[b.torpedoes]} laid the torpedoes`);

@@ -63,6 +63,7 @@ export const SPOTSYLVANIA: Scenario = {
   firstSide: 'union',
   turnLimit: 14,
   turnLimitWinner: 'confederate',
+  nights: [14],
   routThreshold: { union: 0.1, confederate: 0.1 },
   noRoutWhileWaiting: ['union'],
   objectives: [

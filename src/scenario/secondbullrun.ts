@@ -67,6 +67,7 @@ export const SECOND_BULL_RUN: Scenario = {
   firstSide: 'confederate',
   turnLimit: 15,
   turnLimitWinner: 'confederate',
+  nights: [2],
   routThreshold: { union: 0.15, confederate: 0.22 },
   noRoutWhileWaiting: ['union', 'confederate'],
   objectives: [

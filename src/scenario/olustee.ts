@@ -73,6 +73,7 @@ export const OLUSTEE: Scenario = {
   firstSide: 'union',
   turnLimit: 11,
   turnLimitWinner: 'confederate',
+  nights: [11],
   routThreshold: { union: 0.1, confederate: 0.1 },
   objectives: [],
   contest: { ...FIELD, name: 'The old field' },

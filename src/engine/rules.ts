@@ -6,7 +6,7 @@ import { ablazeAt, burnDown, catchFire, scorch, type Scorched } from './wildfire
 import { blazeTurn, blazing, hotShot, powderLeft, usesPowder } from './blaze';
 import { crabAlive, crabOn } from './crab';
 import { difficultyFactor } from './difficulty';
-import { BASE_DAMAGE, CAPTURE_POINTS, DAMAGE_SCALE, MAP_LEGEND, MORTAR_RANGE, MINE_CHANCE, MINE_DAMAGE, PLUNGING, SIMULTANEOUS_FIRE, TERRAIN, trapped, UNIT_STATS } from './data';
+import { BASE_DAMAGE, CAPTURE_POINTS, DAMAGE_SCALE, MAP_LEGEND, MORTAR_RANGE, MINE_CHANCE, MINE_DAMAGE, NIGHT_CUT, PLUNGING, SIMULTANEOUS_FIRE, TERRAIN, trapped, UNIT_STATS } from './data';
 import {
   otherSide,
   type ActionContext,
@@ -389,8 +389,18 @@ export function spotter(state: GameState, side: Side, at: Point): Unit | undefin
 export const isMortar = (state: GameState, u: { id: string }): boolean => !!state.scenario.mortars?.includes(u.id);
 const outOfItsLine = (state: GameState, u: Unit, target: Unit): boolean => isMortar(state, u) && isBoat(target) && !state.scenario.annihilation;
 
-/** Whether it is still too dark to aim well. */
-export const isDark = (state: GameState): boolean => !!state.scenario.dark && state.turn <= state.scenario.dark.until;
+/** Whether this turn is one of the battle's nights. */
+export const isNight = (state: GameState, turn = state.turn): boolean => !!state.scenario.nights?.includes(turn);
+
+/** Whether it is too dark to aim well. */
+export const isDark = (state: GameState): boolean => darkness(state) > 0;
+
+/** How much less fire from more than one tile away does in the dark or the fog, 0-1. */
+export function darkness(state: GameState): number {
+  const { dark } = state.scenario;
+  if (dark && state.turn <= dark.until) return dark.cut;
+  return isNight(state) ? NIGHT_CUT : 0;
+}
 
 /** Whether it is raining too hard to keep powder dry. */
 export const isStorm = (state: GameState): boolean => !!state.scenario.storm && state.turn >= state.scenario.storm.from;
@@ -481,7 +491,7 @@ export function computeDamage(
     (hasBonus(state, defender, 'defend') ? DEFEND_BONUS : 1) *
     (1 - armorOf(state, defender)) *
     ramFactor(state, attacker, defender) *
-    (isDark(state) && manhattan(attacker, defender) > 1 ? 1 - state.scenario.dark!.cut : 1) *
+    (manhattan(attacker, defender) > 1 ? 1 - darkness(state) : 1) *
     (isStorm(state) && (manhattan(attacker, defender) > 1 || attacker.side !== state.active) ? 1 - state.scenario.storm!.cut : 1) *
     (blindFire(state, attacker) && manhattan(attacker, defender) > attackRange(state, attacker, attacker, false).max ? 1 - blindFire(state, attacker)!.cut : 1) *
     (trapped(terrainAt(state, attacker.x, attacker.y)) ? 1 : 1 + trapped(ground)) *

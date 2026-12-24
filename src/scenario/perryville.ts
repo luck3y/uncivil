@@ -61,6 +61,7 @@ export const PERRYVILLE: Scenario = {
   firstSide: 'confederate',
   turnLimit: 14,
   turnLimitWinner: 'union',
+  nights: [13, 14],
   routThreshold: { union: 0.2, confederate: 0.2 },
   noRoutWhileWaiting: ['union'],
   objectives: [

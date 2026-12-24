@@ -323,3 +323,5 @@ export const DAMAGE_SCALE = 0.6;
  * makes frontal attacks costly and artillery preparation matter.
  */
 export const SIMULTANEOUS_FIRE = 1;
+/** How much less fire from more than one tile away does at night (Scenario.nights). */
+export const NIGHT_CUT = 0.4;
