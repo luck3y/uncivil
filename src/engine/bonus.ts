@@ -27,7 +27,7 @@ export const DEFEND_BONUS = 0.85;
 /** Generals' careers (a campaign rule): what the hits of a promoted commander's units are multiplied by. */
 export const PROMOTION_BONUS = 1.1;
 
-/** By character id, the same in every battle. Fourteen a side. */
+/** By character id, the same in every battle. Fifteen a side. */
 export const BONUSES: Record<string, Bonus> = {
   // Union
   hancock: { kind: 'defend', name: 'Hancock the Superb' },
@@ -44,6 +44,7 @@ export const BONUSES: Record<string, Bonus> = {
   sherman: { kind: 'march', name: 'Uncle Billy' },
   reynolds: { kind: 'march', name: 'Rode to the guns' },
   wilson: { kind: 'march', name: 'Wilson\'s raiders' },
+  hunt: { kind: 'guns', name: 'Master of the guns' },
   // Confederate
   jackson: { kind: 'march', name: 'Foot cavalry' },
   stuart: { kind: 'march', name: 'Jeb Stuart\'s ride' },

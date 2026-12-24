@@ -211,6 +211,7 @@ export const GETTYSBURG: Scenario = {
     { id: 'ejohnson', name: 'Edward "Allegheny" Johnson', title: 'Commanding Johnson\'s Division', side: 'confederate', units: ['c_nicholls', 'c_steuart', 'c_jones'] },
     { id: 'heth', name: 'Henry Heth', title: 'Commanding Heth\'s Division', side: 'confederate', units: ['c_archer', 'c_davis', 'c_pettigrew', 'c_brock'] },
     { id: 'berdan', name: 'Hiram Berdan', title: 'Col., Berdan\'s Sharpshooters', side: 'union', units: ['u_berdan'] },
+    { id: 'hunt', name: 'Henry J. Hunt', title: 'Brig. Gen., chief of artillery', side: 'union', units: ['u_mcgilvery', 'u_osborn'] },
     { id: 'kershaw', name: 'Joseph B. Kershaw', title: 'Brig. Gen., Kershaw\'s Brigade', side: 'confederate', units: ['c_kershaw'] },
     { id: 'cwilcox', name: 'Cadmus M. Wilcox', title: 'Brig. Gen., Wilcox\'s Brigade', side: 'confederate', units: ['c_wilcox'] },
     { id: 'narrator', name: 'July 1863', title: '', side: 'neutral' },

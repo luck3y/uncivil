@@ -235,6 +235,7 @@ Hot shot can set the barracks alight. Infantry and engineers of the fort can put
 | William T. Sherman | Union | Uncle Billy | +1 move | – |
 | John F. Reynolds | Union | Rode to the guns | +1 move | – |
 | James Wilson | Union | Wilson's raiders | +1 move | – |
+| Henry J. Hunt | Union | Master of the guns | +1 artillery range | – |
 | Thomas "Stonewall" Jackson | Confederate | Foot cavalry | +1 move | – |
 | J. E. B. Stuart | Confederate | Jeb Stuart's ride | +1 move | – |
 | Joseph Wheeler | Confederate | Fightin' Joe | +1 move | – |

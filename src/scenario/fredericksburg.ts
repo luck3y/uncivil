@@ -176,6 +176,7 @@ export const FREDERICKSBURG: Scenario = {
     { id: 'stuart', name: 'J. E. B. Stuart', title: 'Maj. Gen., cavalry', side: 'confederate', units: ['c_fitzlee', 'c_pelham'] },
     { id: 'willcox', name: 'Orlando B. Willcox', title: 'Commanding IX Corps', side: 'union', units: ['u_nagle', 'u_ferrero'] },
     { id: 'birney', name: 'David B. Birney', title: 'Commanding 1st Division, III Corps', side: 'union', units: ['u_robinson', 'u_ward', 'u_berry'] },
+    { id: 'hunt', name: 'Henry J. Hunt', title: 'Brig. Gen., chief of artillery', side: 'union', units: ['u_hunt'] },
     { id: 'kershaw', name: 'Joseph B. Kershaw', title: 'Brig. Gen., Kershaw\'s South Carolinians', side: 'confederate', units: ['c_kershaw'] },
     { id: 'cwilcox', name: 'Cadmus M. Wilcox', title: 'Brig. Gen., Wilcox\'s Alabamians', side: 'confederate', units: ['c_wilcox'] },
     { id: 'hmcguire', name: 'Hunter McGuire', title: "Surgeon, medical director of Jackson's corps", side: 'confederate', units: ['c_ambulance2'] },
