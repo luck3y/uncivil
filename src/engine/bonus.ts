@@ -114,7 +114,7 @@ function commanderByOrder(state: GameState, u: Unit): Character | null {
 }
 
 /** Whether a command's leader, as the order of battle spells it ("R. E. Lee"), is this character ("Robert E. Lee"). */
-function sameMan(leader: string, name: string): boolean {
+export function sameMan(leader: string, name: string): boolean {
   // "Van Cleve" and "Blair Jr." are one surname; nicknames in quotes are left out
   const words = (s: string) => s.replace(/"[^"]*"/g, ' ').replace(/,?\s+(Jr\.|Sr\.|II|III)$/, '').trim().split(/\s+/);
   const a = words(leader);

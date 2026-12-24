@@ -2,79 +2,9 @@
 
 import * as Phaser from 'phaser';
 import type { GameState, Point, Unit } from '../engine/types';
-import { chainOver, leaderOf, seatOf, type Command } from '../scenario/command';
+import { barWidth, marksFor } from './chainMarks';
 import { tileX, tileY } from './draw';
 import { lettering, MAP_X, MAP_Y, SIDE_COLORS, TILE } from './theme';
-
-interface Mark extends Point {
-  stars: number;
-  names: string[];
-  /** The selected unit or a commander over it, rather than one beside it. */
-  over: boolean;
-  onUnit: boolean;
-}
-
-interface Link {
-  a: Point;
-  b: Point;
-  over: boolean;
-}
-
-/**
- * Everyone to mark for `unit`, which stands at `at`: the commanders over it, the
- * other division commanders of its corps, and whoever is under a commander
- * riding with the unit itself.
- */
-function marksFor(state: GameState, unit: Unit, at: Point): { marks: Mark[]; links: Link[] } {
-  const marks: Mark[] = [];
-  const links: Link[] = [];
-  const add = (p: Point, stars: number, name: string | null, over: boolean, onUnit: boolean) => {
-    let m = marks.find((k) => k.x === p.x && k.y === p.y);
-    if (!m) marks.push((m = { x: p.x, y: p.y, stars, names: [], over, onUnit }));
-    m.stars = Math.max(m.stars, stars);
-    m.over ||= over;
-    m.onUnit ||= onUnit;
-    if (name && !m.names.includes(name)) m.names.push(name);
-  };
-  const seat = (c: Command): { p: Point; unit?: Unit } | null => {
-    const s = seatOf(state, c);
-    if (!s) return null;
-    if (!('id' in s)) return { p: s };
-    return { p: s.id === unit.id ? at : s, unit: s };
-  };
-  const chain = chainOver(state, unit.id);
-  const above = chain.map((c) => ({ c, s: seat(c) }));
-
-  // up the chain, skipping anyone who is not on the field
-  let last = at;
-  for (const { c, s } of [...above].reverse()) {
-    if (!s) continue;
-    links.push({ a: last, b: s.p, over: true });
-    last = s.p;
-    add(s.p, c.stars, leaderOf(state, c), true, !!s.unit);
-  }
-  for (const { c, s } of above) {
-    if (!s) continue;
-    const leads = s.unit?.id === unit.id;
-    if (c.stars < 4 || leads) {
-      for (const d of c.under) {
-        const other = chain.includes(d) ? null : seat(d);
-        if (!other) continue;
-        links.push({ a: s.p, b: other.p, over: false });
-        add(other.p, d.stars, leaderOf(state, d), false, !!other.unit);
-      }
-    }
-    if (leads) {
-      for (const u of state.units) {
-        if (u.id === unit.id || !c.units.includes(u.id)) continue;
-        links.push({ a: s.p, b: u, over: false });
-        add(u, 1, null, false, true);
-      }
-    }
-  }
-  if (chain.length) add(at, 1, null, true, true);
-  return { marks, links };
-}
 
 const middle = (p: Point) => ({ x: tileX(p.x) + TILE / 2, y: tileY(p.y) + TILE / 2 });
 
@@ -85,11 +15,18 @@ export function drawChain(scene: Phaser.Scene, state: GameState, unit: Unit, at:
   layer.add(g);
   const { marks, links } = marksFor(state, unit, at);
   const color = (over: boolean) => (over ? 0xffd84a : 0xffffff);
-  for (const { a, b, over } of [...links].sort((p, q) => Number(p.over) - Number(q.over))) {
+  for (const { a, b, over, broken } of [...links].sort((p, q) => Number(p.over) - Number(q.over))) {
     const p = middle(a);
     const q = middle(b);
-    g.lineStyle(over ? 6 : 4, 0x1a1a1a, over ? 0.75 : 0.5).lineBetween(p.x, p.y, q.x, q.y);
-    g.lineStyle(over ? 3 : 1.5, color(over), 0.95).lineBetween(p.x, p.y, q.x, q.y);
+    const long = Math.hypot(q.x - p.x, q.y - p.y);
+    // whole, or in dashes of 14 with gaps of 10
+    const dashes = broken ? Array.from({ length: Math.ceil(long / 24) }, (_, i) => [i * 24, Math.min(i * 24 + 14, long)]) : [[0, long]];
+    const line = (from: number, to: number) => g.lineBetween(p.x + ((q.x - p.x) * from) / long, p.y + ((q.y - p.y) * from) / long, p.x + ((q.x - p.x) * to) / long, p.y + ((q.y - p.y) * to) / long);
+    if (!long) continue;
+    g.lineStyle(over ? 6 : 4, 0x1a1a1a, over ? 0.75 : 0.5);
+    for (const [from, to] of dashes) line(broken ? Math.max(0, from - 1.5) : from, broken ? Math.min(long, to + 1.5) : to);
+    g.lineStyle(over ? 3 : 1.5, color(over), 0.95);
+    for (const [from, to] of dashes) line(from, to);
   }
 
   const right = MAP_X + state.scenario.width * TILE;
@@ -103,9 +40,20 @@ export function drawChain(scene: Phaser.Scene, state: GameState, unit: Unit, at:
       g.lineStyle(3, c, 1).strokeRoundedRect(x - 23, y - 23, 46, 46, 7);
     }
     // stars on a dark bar along the top of the unit
-    const w = m.stars * 12 + 6;
+    const w = barWidth(m.stars);
     const sy = Math.max(MAP_Y + 8, m.onUnit ? y - 23 : y);
     const bar = scene.add.graphics();
+    if (m.off) {
+      // not on the field: an arrowhead beside the stars, out over the edge of the map
+      const { x: ox, y: oy } = m.off;
+      const head = (from: number, len: number, half: number, fill: number) => {
+        const bx = x + ox * (w / 2 + from);
+        const by = sy + oy * (8 + from);
+        bar.fillStyle(fill, 1).fillTriangle(bx + ox * len, by + oy * len, bx + oy * half, by + ox * half, bx - oy * half, by - ox * half);
+      };
+      head(0, 13, 10, 0x1a1a1a);
+      head(1, 9, 6.5, c);
+    }
     bar.fillStyle(0x1a1a1a, 0.95).fillRoundedRect(x - w / 2, sy - 8, w, 16, 5);
     bar.lineStyle(1, c, 1).strokeRoundedRect(x - w / 2, sy - 8, w, 16, 5);
     layer.add(bar);

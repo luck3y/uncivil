@@ -2,6 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { createGame } from '../src/engine/rules';
 import { BATTLES } from '../src/scenario/index';
+import { COMMANDS } from '../src/scenario/command';
+import { marksFor } from '../src/ui/chainMarks';
 import { behindLines, headPlace, whereabouts, type Box } from '../src/ui/bubble';
 
 // a map of 22 by 15 tiles of 44, with the box along its top or its bottom
@@ -72,5 +74,41 @@ describe('a commander without a unit', () => {
       const there = whereabouts(s, c, new Map(), { x: 10, y: 7 }).spot!;
       expect(there.x < 0 || there.y < 0 || there.x >= b.width || there.y >= b.height, c.name).toBe(true);
     }
+  });
+});
+
+describe('the chain of command', () => {
+  it.each(BATTLES.map((b) => [b.title, b] as const))('never ends in an empty field in %s', (_, b) => {
+    // every change of command, too
+    for (const fired of [false, true]) {
+      const s = createGame(b, 1);
+      if (fired) {
+        const text = JSON.stringify(COMMANDS[b.id] ?? []);
+        for (const m of text.matchAll(/"(?:event|from)":"([^"]+)"/g)) s.firedEvents.add(m[1]);
+      }
+      for (const u of s.units) {
+        const { marks, links } = marksFor(s, u, u);
+        for (const m of marks) {
+          const on = s.units.some((v) => v.x === m.x && v.y === m.y);
+          expect(on || !!m.off, `${m.names.join()} over ${u.name}`).toBe(true);
+          expect(m.x >= 0 && m.y >= 0 && m.x <= b.width - 1 && m.y <= b.height - 1, `${m.names.join()} can be seen`).toBe(true);
+        }
+        // and every line goes from one mark to another
+        for (const l of links) for (const p of [l.a, l.b]) expect(marks.some((m) => m.x === p.x && m.y === p.y)).toBe(true);
+      }
+    }
+  });
+
+  it('goes to the edge behind the Union for Pope at Second Bull Run', () => {
+    const s = createGame(BATTLES.find((b) => b.id === 'second-bull-run-1862')!, 1);
+    const u = s.units.find((v) => v.side === 'union' && marksFor(s, v, v).marks.some((m) => m.names.includes('McDowell')))!;
+    const pope = marksFor(s, u, u).marks.find((m) => m.names.includes('Pope'))!;
+    expect(pope).toMatchObject({ stars: 4, over: true, onUnit: false });
+    expect(pope.off).toBeTruthy();
+    // a broken line goes to him, and whole ones between those on the field
+    const { marks, links } = marksFor(s, u, u);
+    const off = (p: { x: number; y: number }) => marks.some((m) => m.off && m.x === p.x && m.y === p.y);
+    expect(links.some((l) => l.broken) && links.some((l) => !l.broken)).toBe(true);
+    for (const l of links) expect(l.broken).toBe(off(l.a) || off(l.b));
   });
 });
