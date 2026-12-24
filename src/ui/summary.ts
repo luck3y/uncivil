@@ -11,7 +11,7 @@ const n = (x: number) => x.toLocaleString('en-US');
 const SIDES: Side[] = ['union', 'confederate'];
 
 /** Show the summary over everything until it is closed. */
-export function showSummary(scene: Phaser.Scene, state: GameState): Promise<void> {
+export function showSummary(scene: Phaser.Scene, state: GameState, button = true): Promise<void> {
   return new Promise((resolve) => {
     const sc = state.scenario;
     const real = REAL[sc.id];
@@ -99,6 +99,6 @@ export function showSummary(scene: Phaser.Scene, state: GameState): Promise<void
       resolve();
     };
     scene.input.keyboard?.on('keydown-ESC', close);
-    layer.add(makeButton(scene, GAME_W / 2 - 110, y + h - 62, 220, 46, 'Close', close, { fontSize: 18 }));
+    if (button) layer.add(makeButton(scene, GAME_W / 2 - 110, y + h - 62, 220, 46, 'Close', close, { fontSize: 18 }));
   });
 }

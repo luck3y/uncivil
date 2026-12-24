@@ -10,25 +10,26 @@ import { fieldMusic } from './fieldMusic';
 import { loudness } from '../ui/settings';
 import { loneBugle, parlor } from './parlor';
 import { Players } from './players';
+import type { Tape } from './tape';
 import { CAMPAIGN_TUNE, COSTLY_TUNE, DEFEAT_TUNE, MARCHES, MENU_TUNES, TITLE_TUNE, type TuneDef } from './tunes';
 
 /** 'crab' is the giant crab's boss music, looping without a gap while it lives. 'chosen' is a tune picked in the Gallery, and the rest after it. */
 type Playlist = GameList | 'chosen';
 /** 'defeat' and 'costly' follow the end of a battle. */
-type GameList = 'title' | 'campaign' | 'battle' | 'crab' | 'defeat' | 'costly';
-type Side = 'union' | 'confederate';
+export type GameList = 'title' | 'campaign' | 'battle' | 'crab' | 'defeat' | 'costly';
+export type Side = 'union' | 'confederate';
 
 /** Every tune in the game. */
 export const ALL_TUNES: TuneDef[] = [TITLE_TUNE, ...MENU_TUNES, CAMPAIGN_TUNE, ...MARCHES, DEFEAT_TUNE, COSTLY_TUNE, BREVET_TUNE, CRAB_TUNE];
 
-const perform = (def: TuneDef) => (def.style === 'patter' ? patter() : def.style === 'bugle' ? loneBugle(def) : def.style === 'parlor' ? parlor(def) : fieldMusic(def));
+export const perform = (def: TuneDef) => (def.style === 'patter' ? patter() : def.style === 'bugle' ? loneBugle(def) : def.style === 'parlor' ? parlor(def) : fieldMusic(def));
 
 /** Seconds a tune lasts as the game plays it. For the crab's, one time round. */
 export const tuneLength = (def: TuneDef) => (def === CRAB_TUNE ? crabPerformance() : perform(def)).length;
 
 const LOOKAHEAD = 0.6; // seconds of audio scheduled ahead
 const TICK_MS = 120;
-const GAP = 2.5; // seconds of quiet between tunes
+export const GAP = 2.5; // seconds of quiet between tunes
 /** How often the next battle tune is one of the leading side's, when a side is well ahead. */
 const LEADER_SONG = 0.75;
 const STORAGE_KEY = 'uncivil.music';
@@ -81,7 +82,7 @@ class MusicPlayer {
 
   /** On the menus, rather than in a battle or with the crab. True even while the music is muted. */
   get onMenus(): boolean {
-    return this.playlist === 'title' || this.playlist === 'campaign';
+    return !this.tape && this.playlist === 'title' || this.playlist === 'campaign';
   }
 
   /** The tune now playing, even while muted, and how far through it is, 0 to 1. */
@@ -111,17 +112,7 @@ class MusicPlayer {
       this.ctx = new AC();
       this.master = this.ctx.createGain();
       this.master.gain.value = this.level();
-      // gentle room: a short feedback delay
-      const delay = this.ctx.createDelay();
-      delay.delayTime.value = 0.13;
-      const fb = this.ctx.createGain();
-      fb.gain.value = 0.22;
-      const wet = this.ctx.createGain();
-      wet.gain.value = 0.25;
-      this.master.connect(this.ctx.destination);
-      this.master.connect(delay);
-      delay.connect(fb).connect(delay);
-      delay.connect(wet).connect(this.ctx.destination);
+      bandRoom(this.ctx, this.master, this.ctx.destination);
       this.band = new Band(this.ctx, this.master);
       this.sampledOut = this.ctx.createGain();
       this.sampledOut.gain.value = this.level() * this.sampledLevel();
@@ -161,9 +152,11 @@ class MusicPlayer {
   }
 
   private sampledLevel() {
-    const march = this.tune ? this.tune.def.style === 'fife' : this.playlist === 'battle';
-    return march ? FIELD_LEVEL : PARLOR_LEVEL;
+    return this.tune ? sampledLevel(this.tune.def) : this.playlist === 'battle' ? FIELD_LEVEL : PARLOR_LEVEL;
   }
+
+  /** While a replay is saved as a video, what a battle plays goes there, and the menu's music goes on. */
+  tape: Tape | null = null;
 
   /** Glide to the current volume setting. */
   applyVolume(glide = 0.03) {
@@ -184,19 +177,11 @@ class MusicPlayer {
    * and `ahead` says who is winning by enough to be heard in the songs, if anyone.
    */
   play(list: GameList, side: Side | null = null, ahead: (() => Side | null) | null = null) {
+    if (this.tape) return this.tape.play(list, side, ahead);
     this.ahead = ahead;
     if (this.playlist === list && (list !== 'battle' || this.side === side)) return;
     this.side = side;
-    const menus = () => shuffle([...MENU_TUNES]);
-    const orders: Record<GameList, () => TuneDef[]> = {
-      title: () => [TITLE_TUNE, ...menus()],
-      campaign: () => [CAMPAIGN_TUNE, ...menus()],
-      battle: () => marches(side),
-      crab: () => [CRAB_TUNE],
-      defeat: () => [DEFEAT_TUNE],
-      costly: () => [COSTLY_TUNE, CAMPAIGN_TUNE], // Taps once, and something quiet after it
-    };
-    this.start(list, orders[list]());
+    this.start(list, listOf(list, side));
   }
 
   /** Play the first of these from its beginning, then the others in turn, round and round. */
@@ -207,6 +192,7 @@ class MusicPlayer {
 
   /** Silence until something is played again. */
   stop() {
+    if (this.tape) return this.tape.stop();
     this.playlist = null;
     this.stopClock();
     this.tune = null;
@@ -243,19 +229,8 @@ class MusicPlayer {
     this.gapTimer = null;
   }
 
-  /**
-   * When a side is well ahead in a battle, bring one of its songs forward to be next, usually. Once all of its songs
-   * have been played, the others have their turn before they come round again.
-   */
-  private favorLeader() {
-    if (this.playlist !== 'battle' || !this.lastTune || Math.random() > LEADER_SONG) return;
-    const leader = this.ahead?.();
-    const i = leader ? this.order.findIndex((t, n) => n >= this.orderIndex && t.side === leader && t !== this.lastTune) : -1;
-    if (i > this.orderIndex) this.order.splice(this.orderIndex, 0, ...this.order.splice(i, 1));
-  }
-
   private nextTune() {
-    this.favorLeader();
+    if (this.playlist === 'battle' && this.lastTune) chooseNext(this.order, this.orderIndex, this.lastTune, this.ahead?.() ?? null);
     const def = this.order[this.orderIndex % this.order.length];
     this.lastTune = def;
     this.orderIndex++;
@@ -306,6 +281,51 @@ class MusicPlayer {
       }, GAP * 1000);
     }
   }
+}
+
+/** The room the synthesized band plays in: a short feedback delay. */
+export function bandRoom(ctx: BaseAudioContext, from: AudioNode, to: AudioNode) {
+  const delay = ctx.createDelay();
+  delay.delayTime.value = 0.13;
+  const fb = ctx.createGain();
+  fb.gain.value = 0.22;
+  const wet = ctx.createGain();
+  wet.gain.value = 0.25;
+  from.connect(to);
+  from.connect(delay);
+  delay.connect(fb).connect(delay);
+  delay.connect(wet).connect(to);
+}
+
+/** How loud the sampled players are, to match the synthesized band. */
+export const sampledLevel = (def: TuneDef): number => (def.style === 'fife' ? FIELD_LEVEL : PARLOR_LEVEL);
+
+/** The tunes of a list, in the order they are to be played. */
+export function listOf(list: GameList, side: Side | null): TuneDef[] {
+  switch (list) {
+    case 'title':
+      return [TITLE_TUNE, ...shuffle([...MENU_TUNES])];
+    case 'campaign':
+      return [CAMPAIGN_TUNE, ...shuffle([...MENU_TUNES])];
+    case 'battle':
+      return marches(side);
+    case 'crab':
+      return [CRAB_TUNE];
+    case 'defeat':
+      return [DEFEAT_TUNE];
+    case 'costly':
+      return [COSTLY_TUNE, CAMPAIGN_TUNE]; // Taps once, and something quiet after it
+  }
+}
+
+/**
+ * When a side is well ahead in a battle, bring one of its songs forward to be next, usually. Once all of its songs
+ * have been played, the others have their turn before they come round again.
+ */
+export function chooseNext(order: TuneDef[], next: number, last: TuneDef, leader: Side | null) {
+  if (!leader || Math.random() > LEADER_SONG) return;
+  const i = order.findIndex((t, n) => n >= next && t.side === leader && t !== last);
+  if (i > next) order.splice(next, 0, ...order.splice(i, 1));
 }
 
 /** The marches in a new order. The player's own side's songs come first, and the enemy's last. */

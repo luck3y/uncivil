@@ -16,11 +16,13 @@ export interface Outlook {
   value(): number;
   /** The battle may have changed: think again if it has. */
   look(): void;
+  /** For a video, which is not made in real time: once there is something to show for the battle as it is. */
+  settled(): Promise<void> | null;
   stop(): void;
 }
 
-/** `changed` is called when the chance is worked out better. */
-export function makeOutlook(state: () => GameState, changed: () => void): Outlook {
+/** `changed` is called when the chance is worked out better. `turns`: think only once a turn. */
+export function makeOutlook(state: () => GameState, changed: () => void, turns = false): Outlook {
   let worker: Worker | null = null;
   try {
     worker = new Worker(new URL('../engine/lookaheadWorker.ts', import.meta.url), { type: 'module' });
@@ -30,10 +32,16 @@ export function makeOutlook(state: () => GameState, changed: () => void): Outloo
   let chance: number | null = null;
   let seen = '';
   let id = 0;
+  let waiting: { promise: Promise<void>; go: () => void } | null = null;
+  const settle = () => {
+    waiting?.go();
+    waiting = null;
+  };
   let base = { id: 0, chance: 0.5, weight: 0 };
   const stop = () => {
     worker?.terminate();
     worker = null;
+    settle();
   };
   if (worker) {
     worker.onmessage = (e: MessageEvent<Answer>) => {
@@ -42,6 +50,7 @@ export function makeOutlook(state: () => GameState, changed: () => void): Outloo
       if (a.id !== base.id) base = chance === null ? { id: a.id, chance: (evaluate(state()) + 1) / 2, weight: BOARD } : { id: a.id, chance, weight: CARRY };
       chance = (a.wins + base.weight * base.chance) / (a.games + base.weight);
       changed();
+      if (a.id === id) settle();
     };
     worker.onerror = () => {
       stop();
@@ -54,11 +63,17 @@ export function makeOutlook(state: () => GameState, changed: () => void): Outloo
     look() {
       const s = state();
       if (!worker || s.result) return;
-      const now = `${s.turn}${s.active}${s.rngState}${s.units.map((u) => `${u.id},${u.x},${u.y},${u.hp},${u.acted ? 1 : 0}`).join()}${s.objectives.map((o) => `${o.owner}${o.capturePoints}`).join()}`;
+      const now = turns ? `${s.turn}${s.active}` : `${s.turn}${s.active}${s.rngState}${s.units.map((u) => `${u.id},${u.x},${u.y},${u.hp},${u.acted ? 1 : 0}`).join()}${s.objectives.map((o) => `${o.owner}${o.capturePoints}`).join()}`;
       if (now === seen) return;
       seen = now;
+      if (turns && !waiting) {
+        let go = () => {};
+        const promise = new Promise<void>((r) => (go = r));
+        waiting = { promise, go };
+      }
       worker.postMessage({ id: ++id, state: toPlayOn(s) } satisfies Ask);
     },
+    settled: () => waiting?.promise ?? null,
     stop,
   };
 }

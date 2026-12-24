@@ -6,6 +6,7 @@ import type * as Phaser from 'phaser';
 import { chooseCampaign } from '../campaign';
 import { putBattleAside } from '../profiles';
 import type { Replay } from '../replay';
+import type { Film } from '../ui/film';
 import type { BattleOptions, BattleScene } from './BattleScene';
 
 /** The battle waiting to be resumed, or null. */
@@ -23,13 +24,13 @@ export function startBattle(scene: Phaser.Scene, options: BattleOptions) {
   scene.scene.start('battle', options);
 }
 
-/** Watch a replay in place of this scene, and go to `from` when done. A battle that is waiting is put aside, to be resumed as before. */
-export function watchReplay(scene: Phaser.Scene, replay: Replay, from: BattleOptions['from']) {
+/** Watch a replay in place of this scene, and go to `from` when done. With a `film` it is made into a video. A battle that is waiting is put aside, to be resumed as before. */
+export function watchReplay(scene: Phaser.Scene, replay: Replay, from: BattleOptions['from'], film?: Film) {
   const waiting = waitingBattle(scene);
   const held = waiting?.snapshot;
   if (waiting) scene.scene.stop('battle');
   if (held) putBattleAside(held);
-  scene.scene.start('battle', { replay, from } satisfies BattleOptions);
+  scene.scene.start('battle', { replay, from, film } satisfies BattleOptions);
 }
 
 /** Go back to the waiting battle. */

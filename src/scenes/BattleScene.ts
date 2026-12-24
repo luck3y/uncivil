@@ -82,6 +82,7 @@ import { menLost, noLosses } from '../engine/casualties';
 import { showSummary } from '../ui/summary';
 import { isRandomBattle } from '../scenario/random';
 import { evaluate } from '../engine/eval';
+import type { Film } from '../ui/film';
 import { makeOutlook, type Outlook } from '../ui/outlook';
 import { floatBalloon, type Balloon } from '../ui/balloon';
 import { hasEffects, playEffect } from '../ui/effects';
@@ -129,6 +130,8 @@ export interface BattleOptions {
   /** Show this replay instead of fighting a battle, and go to `from` when done. */
   replay?: Replay;
   from?: { scene: string; data?: object; label: string };
+  /** The replay is being saved as a video. */
+  film?: Film;
 }
 
 /** A battle in progress, as kept in a save file. */
@@ -212,6 +215,8 @@ export class BattleScene extends Phaser.Scene {
   private speed = 1;
   /** Whether a replay has the dialog too. Off until the player turns it on, and then for the next one as well. */
   private replayTalk = false;
+  /** The video being made of the replay. */
+  private film: Film | null = null;
   private annihilation = false;
   private advanced: AdvancedRule[] = [];
   private state!: GameState;
@@ -370,6 +375,11 @@ export class BattleScene extends Phaser.Scene {
     this.stepText = null;
     this.stepOn = null;
     this.undoOn = null;
+    this.film = data.film ?? null;
+    if (this.film && data.replay) {
+      const rules = data.replay.advanced.filter((r) => r !== 'evalbar');
+      data = { ...data, replay: { ...data.replay, advanced: this.film.options.evalBar ? [...rules, 'evalbar'] : rules } };
+    }
     this.player = data.replay ? new Player(data.replay) : null;
     this.from = data.from ?? { scene: 'title', label: 'Main menu' };
     this.paused = false;
@@ -475,8 +485,10 @@ export class BattleScene extends Phaser.Scene {
   }
 
   create() {
+    if (this.film) this.startFilm(this.film);
     if (this.player) {
       const begun = this.player.begin();
+      if (!begun && this.film) this.film.over = true;
       if (!begun) return void this.scene.start(this.from.scene, this.from.data);
       this.state = begun;
       noteFact(`watched a replay of ${begun.scenario.title}`);
@@ -487,7 +499,8 @@ export class BattleScene extends Phaser.Scene {
       union: m === 'union' || m === 'hotseat' ? 'human' : 'ai',
       confederate: m === 'confederate' || m === 'hotseat' ? 'human' : 'ai',
     };
-    void loadPictures(this, scenario.id); // ready by the time the battle is over
+    const pictures = loadPictures(this, scenario.id); // ready by the time the battle is over
+    this.film?.wait(pictures);
 
     this.cameras.main.setBackgroundColor(0x1b1712);
     this.input.mouse?.disableContextMenu();
@@ -513,7 +526,8 @@ export class BattleScene extends Phaser.Scene {
     {
       // the player's side at the foot of the bar, as in chess; the Union's when both or neither are played
       const bottom: Side = this.playMode === 'confederate' ? 'confederate' : 'union';
-      this.outlook = hasRule(this.state, 'evalbar') ? makeOutlook(() => this.state, () => this.updateEvalBar?.()) : null;
+      this.outlook = hasRule(this.state, 'evalbar') ? makeOutlook(() => this.state, () => this.updateEvalBar?.(), !!this.film) : null;
+      if (this.film) this.film.hold = () => this.outlook?.settled() ?? null;
       this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.outlook?.stop());
       const usual = this.outlook ? makeEvalBar(this, () => this.state, this.outlook, MAP_X - 6, MAP_Y + 4, this.state.scenario.height * TILE - 8, bottom, 45) : null;
       // a giant crab has one of its own, rule or no rule: all of the top bar as far as the buttons
@@ -779,12 +793,20 @@ export class BattleScene extends Phaser.Scene {
     const sides: Side[] =
       this.playMode === 'union' ? ['union'] : this.playMode === 'confederate' ? ['confederate'] : ['union', 'confederate'];
     if (!this.testing && !this.player) for (const s of sides) await this.showBriefing(s);
+    if (this.film?.options.title) await this.filmTitle(this.film);
+    if (this.film) this.film.rolling = this.film.options.from <= 1;
     await this.playEvents(fireEvents(this.state, 'start'));
     await this.beginTurn(fireEvents(this.state, 'turnStart'));
   }
 
   private async beginTurn(events: ScenarioEvent[], arrived: Unit[] = []) {
     this.mode = 'busy';
+    if (this.film) {
+      const { from, to } = this.film.options;
+      if (this.state.turn > to) return void (this.film.over = true);
+      this.film.rolling = this.state.turn >= from;
+      this.updateEvalBar?.();
+    }
     this.refreshPanel();
     const human = this.controllers[this.state.active] === 'human';
     // in a balance test the computer's turns go as fast as they can, without a sound
@@ -1101,12 +1123,52 @@ export class BattleScene extends Phaser.Scene {
     if (replay) keepReplay(replay);
   }
 
+  /** The replay is being made into a video: nothing but the video's own settings counts, and nobody can touch it. */
+  private startFilm(film: Film) {
+    const before = { speed: this.speed, talk: this.replayTalk };
+    this.speed = film.options.speed;
+    this.replayTalk = film.options.dialog;
+    // the engine measures tweens by the real clock, but a video has its own
+    const tweens = this.tweens as unknown as { getDelta?: () => number };
+    tweens.getDelta = () => film.step;
+    this.input.enabled = false;
+    if (this.input.keyboard) this.input.keyboard.enabled = false;
+    film.progress = () => (this.player ? this.player.at / Math.max(1, this.player.replay.steps.length) : 0);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.speed = before.speed;
+      this.replayTalk = before.talk;
+      delete tweens.getDelta;
+      this.input.enabled = true;
+      if (this.input.keyboard) this.input.keyboard.enabled = true;
+      this.film = null;
+    });
+  }
+
+  /** The card a video opens with. */
+  private async filmTitle(film: Film) {
+    const { scenario } = this.state;
+    const { replay } = this.player!;
+    const x = film.middle;
+    const layer = this.add.container(0, 0).setDepth(200);
+    layer.add(this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.6).setOrigin(0));
+    const w = 700;
+    const h = 200;
+    const y = (GAME_H - h) / 2;
+    layer.add(dialogPanel(this, x - w / 2, y, w, h));
+    layer.add(plaque(this, x, y, scenario.title, 'brown', { size: 40, centred: true, max: w - 40 }));
+    const led = replay.mode === 'union' || replay.mode === 'confederate' ? `Fought as the ${SIDE_COLORS[replay.mode].name}` : replay.mode === 'hotseat' ? 'Fought by two players' : 'Fought by the computer';
+    const turns = film.options.from > 1 ? `\nFrom turn ${film.options.from}` : '';
+    layer.add(this.add.text(x, y + h / 2 + 12, `${scenario.date}\n${led}${turns}`, { ...lettering(26), color: INK, align: 'center', lineSpacing: 6 }).setOrigin(0.5));
+    await this.wait(3500);
+    layer.destroy(true);
+  }
+
   /** The moves of a replay, up to the end of the turn. */
   private async runReplay(player: Player) {
     this.mode = 'busy';
     this.refreshPanel();
     for (;;) {
-      if (this.ended()) return;
+      if (this.ended() || this.film?.over) return;
       if (this.paused) await new Promise<void>((go) => (this.goOn = go));
       const { next, action, at } = player;
       if (!next) return this.replayOver();
@@ -1151,6 +1213,7 @@ export class BattleScene extends Phaser.Scene {
     for (const b of this.replayButtons) b.destroy();
     const w = (PANEL_W - 28 - 16) / 3;
     const button = (i: number, label: string, go: () => void) => makeButton(this, PANEL_X + 14 + i * (w + 8), GAME_H - 70, w, 46, label, go, { fontSize: 16 });
+    if (this.film) return;
     this.replayButtons = [button(0, this.paused ? 'Play' : 'Pause', () => this.togglePause()), button(1, `${this.speed}x`, () => this.faster()), button(2, 'Leave', () => this.leaveReplay())];
   }
 
@@ -1166,14 +1229,27 @@ export class BattleScene extends Phaser.Scene {
     const layer = this.add.container(0, 0).setDepth(200);
     layer.add(this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive());
     const w = 640;
-    const h = 290;
-    const x = (GAME_W - w) / 2;
+    const h = this.film ? 170 : 290;
+    const middle = this.film?.middle ?? GAME_W / 2;
+    const x = middle - w / 2;
     const y = (GAME_H - h) / 2;
     layer.add(dialogPanel(this, x, y, w, h));
     const headline = res ? `${SIDE_COLORS[res.winner].name.toUpperCase()} VICTORY` : replay.crab ? 'CRAB VICTORY' : 'END OF THE REPLAY';
-    layer.add(plaque(this, GAME_W / 2, y, headline, res ? (res.winner === 'union' ? 'blue' : 'red') : 'brown', { size: 32, centred: true }));
+    layer.add(plaque(this, middle, y, headline, res ? (res.winner === 'union' ? 'blue' : 'red') : 'brown', { size: 32, centred: true }));
     const says = res ? `${SIDE_COLORS[res.winner].name} victory on turn ${replay.turn}. ${res.detail}` : replay.crab ? `The giant crab beat everybody on turn ${replay.turn}.` : `The battle was not over yet on turn ${replay.turn}.`;
-    layer.add(this.add.text(GAME_W / 2, y + 48, says, { ...lettering(20), color: INK, align: 'center', lineSpacing: 3 }).setOrigin(0.5, 0).setWordWrapWidth(w - 70));
+    layer.add(this.add.text(middle, y + 48, says, { ...lettering(20), color: INK, align: 'center', lineSpacing: 3 }).setOrigin(0.5, 0).setWordWrapWidth(w - 70));
+    if (this.film) {
+      const { film } = this;
+      await this.wait(5000);
+      if (film.options.summary) {
+        layer.destroy(true);
+        film.wide = true;
+        void showSummary(this, this.state, false);
+        await this.wait(9000);
+      }
+      film.over = true;
+      return;
+    }
     const half = (w - 60 - 12) / 2;
     layer.add(makeButton(this, x + 30, y + h - 128, half, 46, 'Watch again', () => this.scene.restart({ replay, from: this.from } satisfies BattleOptions)));
     layer.add(makeButton(this, x + 42 + half, y + h - 128, half, 46, 'Battle summary', () => void showSummary(this, this.state)));
@@ -1482,7 +1558,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Run animations and pauses many times faster, with no sound, or at normal speed. */
   private pace(fast: boolean) {
-    const k = fast ? 50 : this.player && this.mode !== 'over' ? this.speed : 1;
+    const k = fast || (this.film && !this.film.rolling) ? 50 : this.player && this.mode !== 'over' ? this.speed : 1;
     this.tweens.timeScale = k;
     this.time.timeScale = k;
     this.anims.globalTimeScale = k;
@@ -2574,7 +2650,7 @@ export class BattleScene extends Phaser.Scene {
   private async banner() {
     const s = this.state.active;
     const who = this.controllers[s] === 'human' ? (this.playMode === 'hotseat' ? `${SIDE_COLORS[s].name} player` : 'Your move') : 'Enemy move';
-    const label = `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}  ·  ${this.player ? 'Replay' : who}`;
+    const label = `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}${this.film ? '' : `  ·  ${this.player ? 'Replay' : who}`}`;
     const mapW = this.state.scenario.width * TILE;
     const cy = MAP_Y + (this.state.scenario.height * TILE) / 2;
     const strip = this.add.rectangle(MAP_X + mapW / 2, cy, mapW, 70, SIDE_COLORS[s].dark, 0.85).setDepth(80).setAlpha(0);
@@ -2604,18 +2680,18 @@ export class BattleScene extends Phaser.Scene {
 
   private refreshBack() {
     this.backBtn?.setVisible(touching() && this.canGoBack);
-    this.keysHint?.setVisible(!touching());
+    this.keysHint?.setVisible(!touching() || !!this.film);
   }
 
   private buildTopBar() {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
     this.tallyText = null;
-    const name = this.add.text(14, 11, this.testing ? `${this.state.scenario.title}  ·  ` : this.player ? `Replay  ·  ${this.state.scenario.title}  ·  ${this.state.scenario.date}` : `${this.state.scenario.title}  ·  ${this.state.scenario.date}${advancedRules(this.state) ? '  ·  Advanced rules' : ''}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
+    const name = this.add.text(14, 11, this.testing ? `${this.state.scenario.title}  ·  ` : this.player ? `${this.film ? '' : 'Replay  ·  '}${this.state.scenario.title}  ·  ${this.state.scenario.date}` : `${this.state.scenario.title}  ·  ${this.state.scenario.date}${advancedRules(this.state) ? '  ·  Advanced rules' : ''}`, { ...lettering(20, 'bold'), color: '#efe3c2' });
     const buttons = this.player ? 1 : 2; // beside Options
-    const right = GAME_W - 134 - buttons * (BTN_W + 8) - 12;
+    const right = this.film ? this.film.middle * 2 - 14 : GAME_W - 134 - buttons * (BTN_W + 8) - 12;
     const hint = this.add
-      .text(right, 14, this.player ? 'Space: pause or play' : 'Click unit: select  ·  Click enemy: its range  ·  Esc: back  ·  E: end turn  ·  U: undo', {
-        ...lettering(13),
+      .text(right, this.film ? 11 : 14, this.film ? (this.film.options.address ? 'uncivil.zaptillion.net' : '') : this.player ? 'Space: pause or play' : 'Click unit: select  ·  Click enemy: its range  ·  Esc: back  ·  E: end turn  ·  U: undo', {
+        ...lettering(this.film ? 20 : 13),
         color: '#cdbf98',
       })
       .setOrigin(1, 0);
@@ -2632,6 +2708,7 @@ export class BattleScene extends Phaser.Scene {
     this.keysHint = hint;
     this.backBtn = makeButton(this, right - 110, 3, 110, 38, 'Back', () => this.cancel(), { fontSize: 18 });
     this.refreshBack();
+    if (this.film) return;
     if (this.player) addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => `Dialog ${this.replayTalk ? 'on' : 'off'}`, () => this.toggleTalk());
     else {
       addToggle(this, GAME_W - 134 - 2 * (BTN_W + 8), 8, null, () => 'Main menu', () => this.askToLeave());
@@ -2670,7 +2747,7 @@ export class BattleScene extends Phaser.Scene {
       // the options can change the voices in the middle of a battle (update redraws the units for a new style)
       refresh: () => this.voiceLabel?.setText(inWords(this.voiceLabelText())),
       end: () => this.askToEnd(),
-    });
+    }, { button: !this.film });
     this.optionsOpen = controls;
     this.showOptions = (right, top) => controls.toggle(right, top);
   }
@@ -2841,7 +2918,7 @@ export class BattleScene extends Phaser.Scene {
     this.routText.setText(marks ? 'Below its black mark, an army loses.' : '');
 
     const lessons = this.state.scenario.tutorial?.steps.length;
-    const heading = lessons ? `Lessons: ${Math.min(this.step, lessons)} of ${lessons} done` : 'Objectives (point at one to find it)';
+    const heading = lessons ? `Lessons: ${Math.min(this.step, lessons)} of ${lessons} done` : this.film ? 'Objectives' : 'Objectives (point at one to find it)';
     const count = (sd: Side) => `★ ${SIDE_COLORS[sd].name} units left: ${this.state.units.filter((u) => u.side === sd).length}${pendingReinforcements(this.state, sd) ? ', more coming' : ''}`;
     const sc = this.state.scenario;
     if (sc.annihilation) this.objText.setText(`Annihilation: destroy every enemy unit\n${count('union')}\n${count('confederate')}`);
@@ -3009,7 +3086,7 @@ export class BattleScene extends Phaser.Scene {
       if (waiting) out.push(`The ${SIDE_COLORS[waiting.side].name} army can't cross the river until one of its gunboats is at ${waiting.ferry!.place}.`, '');
       const [u] = this.pointed;
       if (this.pointed.length === 1) out.push(u.name, `Strength ${displayHp(u)}/10  ·  ${this.hasActed(u) ? 'done for this turn' : u.march ? 'marching' : u.side === this.state.active ? 'can act' : 'waiting'}`);
-      else out.push('Hover over the map for terrain and unit details.');
+      else if (!this.film) out.push('Hover over the map for terrain and unit details.');
     }
     // smaller if need be, to stay clear of the log
     this.infoText.setText(inWords(out.join('\n'))).setY(top);
@@ -3330,7 +3407,7 @@ export class BattleScene extends Phaser.Scene {
    */
   private async playStory(lines: DialogLine[], always = false) {
     const crabby = lines.length > 0 && lines.every((l) => l.speaker === CRAB_SPEAKER || l.crab);
-    if ((this.skippingStory() && !always && !crabby) || this.testing || (this.player && !this.replayTalk)) return;
+    if ((this.skippingStory() && !always && !crabby) || this.testing || (this.player && !this.replayTalk) || (this.film && !this.film.rolling)) return;
     // a crab on its way or on the field: only the crabs talk, and the rest waits until they are dead
     if (this.crabsCalled || crabAlive(this.state)) {
       this.holdStory(lines);
@@ -3499,7 +3576,7 @@ export class BattleScene extends Phaser.Scene {
     this.dialogLayer.add(body);
     const aside = line.aside ? this.add.text(body.x, body.y + body.height + 1, line.aside, { ...lettering(14), color: '#6b5d42' }) : null;
     if (aside) this.dialogLayer.add(aside);
-    this.dialogLayer.add(this.add.text(x + w - 44, y + h - 20, this.player ? inWords('click to go on') : inWords('click or Space'), { ...lettering(14), color: '#6b5d42' }).setOrigin(1, 1));
+    if (!this.film) this.dialogLayer.add(this.add.text(x + w - 44, y + h - 20, this.player ? inWords('click to go on') : inWords('click or Space'), { ...lettering(14), color: '#6b5d42' }).setOrigin(1, 1));
     const arrow = this.add.graphics().fillStyle(0x2b2419, 1);
     for (let i = 0; i < 4; i++) arrow.fillRect(x + w - 38 + i * 2, y + h - 34 + i * 3, 16 - i * 4, 3);
     this.dialogLayer.add(arrow);
@@ -3524,7 +3601,8 @@ export class BattleScene extends Phaser.Scene {
       .text(x + 152, y + h - 20, inWords(this.voiceLabelText()), { ...lettering(14), color: '#6b5d42' })
       .setOrigin(0, 1)
       .setInteractive({ useHandCursor: true })
-      .on('pointerdown', () => this.toggleDialogVoice());
+      .on('pointerdown', () => this.toggleDialogVoice())
+      .setVisible(!this.film);
     this.dialogLayer.add(this.voiceLabel);
     const timer = this.add.graphics();
     this.dialogLayer.add(timer);
@@ -3632,7 +3710,7 @@ export class BattleScene extends Phaser.Scene {
       this.dialogQueue = [];
       return this.advanceDialog();
     }
-    const pace = this.player ? this.speed : 1;
+    const pace = this.player && !this.film ? this.speed : 1;
     if (this.typing) {
       this.typing.shown += (delta * pace * LETTERS_PER_SECOND) / 1000;
       if (this.typing.shown >= this.typing.full.length) this.finishTyping();
@@ -3653,7 +3731,7 @@ export class BattleScene extends Phaser.Scene {
     if (!this.lineTimer) return;
     const { g, x, y, w } = this.lineTimer;
     g.clear();
-    if (!this.autoAdvancing()) return;
+    if (!this.autoAdvancing() || this.film) return;
     const blocks = 40;
     const done = Math.round(blocks * Math.min(1, this.lineMs / this.lineLasts()));
     const size = (w - 2) / blocks;
@@ -4058,6 +4136,8 @@ export class BattleScene extends Phaser.Scene {
 
   /** How long auto dialog leaves the line up: as set in the options, or longer for a verse of the crab's ballad. */
   private lineLasts(): number {
+    // in a video nobody can stop to read the end of a long one
+    if (this.film) return Math.max(this.film.options.seconds * 1000, ((this.dialogLine?.text.length ?? 0) / LETTERS_PER_SECOND) * 1000 + 1500, verseMs(this.dialogLine?.text ?? ''));
     return Math.max(getDialogSeconds() * 1000, verseMs(this.dialogLine?.text ?? ''));
   }
 

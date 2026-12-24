@@ -19,8 +19,13 @@ export class Clips {
   /** The movement sound now playing. */
   private moving: GainNode | null = null;
 
-  constructor(private ctx: BaseAudioContext) {
-    for (const [path, url] of Object.entries(FILES)) void this.load(path.replace(/^.*\/|-\d+\.mp3$/g, ''), url);
+  /** When every clip has been fetched. */
+  readonly ready: Promise<unknown> = Promise.resolve();
+
+  /** `from` has the clips already, for another context. */
+  constructor(private ctx: BaseAudioContext, from?: Clips) {
+    if (from) this.takes = from.takes;
+    else this.ready = Promise.all(Object.entries(FILES).map(([path, url]) => this.load(path.replace(/^.*\/|-\d+\.mp3$/g, ''), url)));
   }
 
   private async load(name: string, url: string) {

@@ -5,10 +5,12 @@ import { difficultyName } from '../engine/difficulty';
 import { ADVANCED_RULES, LOOSE_RULES, strength, VIEW_RULES } from '../engine/rules';
 import type { GameState, Side } from '../engine/types';
 import { endOf, type Replay } from '../replay';
-import { dropReplay, keepReplay, KEPT, readReplay, replayFile, replays } from '../replays';
+import { dropReplay, fileName, keepReplay, KEPT, readReplay, replayFile, replays } from '../replays';
 import { download, pickFile } from '../saves';
 import { findBattle } from '../scenario/index';
 import { drawTerrain } from '../ui/draw';
+import { canFilm, Film, shoot } from '../ui/film';
+import { askFilm, filmProgress, megabytes } from '../ui/filmBox';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { phoneBar, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
@@ -52,11 +54,11 @@ export class ReplaysScene extends Phaser.Scene {
     super('replays');
   }
 
-  create(data?: { picked?: number }) {
+  create(data?: { picked?: number; says?: string }) {
     this.page = [];
     this.ends.clear();
     this.sure = false;
-    this.says = '';
+    this.says = data?.says ?? '';
     this.list = replays();
     this.picked = Phaser.Math.Clamp(data?.picked ?? 0, 0, Math.max(0, this.list.length - 1));
     if (!data?.picked) this.listRow = 0;
@@ -99,6 +101,42 @@ export class ReplaysScene extends Phaser.Scene {
     if (!r || !this.end(r)) return;
     music.unlock();
     watchReplay(this, r, { scene: 'replays', data: { picked: this.picked }, label: 'Back to the replays' });
+  }
+
+  /** Ask what a video of it is to show, make it, and hand it to the player. */
+  private async saveVideo() {
+    const r = this.list[this.picked];
+    if (!r || !this.end(r)) return;
+    const { game } = this;
+    const say = (says: string) => {
+      const here = game.scene.getScene('replays') as ReplaysScene;
+      if (!here.scene.isActive()) return void setTimeout(() => say(says), 200); // on its way back from the battle
+      here.says = says;
+      here.draw();
+    };
+    this.input.enabled = false;
+    const able = await canFilm();
+    const options = able && (await askFilm(r, titleOf(r)));
+    this.input.enabled = true;
+    if (!able) return say('This browser cannot make videos. Try a new version of Chrome or Edge.');
+    if (!options) return;
+    const film = new Film(options);
+    const box = filmProgress();
+    const from = { scene: 'replays', data: { picked: this.picked }, label: '' };
+    try {
+      const video = await shoot(game, film, () => watchReplay(this, r, from, film), () => {
+        for (const s of game.scene.getScenes(true)) if (s !== this) s.scene.start(from.scene, from.data);
+      }, box.tell, box.stopped);
+      box.close();
+      if (!video) return say('No video was saved.');
+      const name = `${fileName(r)}.mp4`;
+      download(name, video);
+      say(`Saved ${name}, ${megabytes(video.size)}.`);
+    } catch (e) {
+      console.error(e);
+      box.close();
+      say('The video could not be made.');
+    }
   }
 
   private async loadFile() {
@@ -253,16 +291,19 @@ export class ReplaysScene extends Phaser.Scene {
     if (!end) text('This version of the game cannot show it.', small, '#8f2a1c');
     note(by - 6);
 
-    const third = (w - 48 - 24) / 4;
+    // a phone is too slow at making videos, and shows the battle in another way
+    const third = phone ? (w - 48 - 24) / 4 : (w - 48 - 36) / 5;
     const font = phone ? 22 : 17;
+    const at = (n: number) => x + 24 + (phone ? n + 1 : n + 2) * third + (phone ? n : n + 1) * 12;
+    if (!phone) makeButton(this, at(0), by, third, bh, 'Save as video', () => void this.saveVideo(), { fontSize: font }).setEnabled(!!end);
     makeButton(this, x + 24, by, third * 2, bh, 'Watch it', () => this.watch(), { look: 'gold', fontSize: font + 3 }).setEnabled(!!end);
-    makeButton(this, x + 36 + third * 2, by, third, bh, 'Save to a file', () => {
+    makeButton(this, at(1), by, third, bh, 'Save to a file', () => {
       const { name, text: body } = replayFile(r);
       download(name, body);
       this.says = 'Saved.';
       this.time.delayedCall(0, () => this.draw());
     }, { fontSize: font });
-    makeButton(this, x + 48 + third * 3, by, third, bh, this.sure ? 'Really delete?' : 'Delete', () => {
+    makeButton(this, at(2), by, third, bh, this.sure ? 'Really delete?' : 'Delete', () => {
       if (this.sure) {
         dropReplay(r);
         this.list = replays();

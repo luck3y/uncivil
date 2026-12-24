@@ -102,8 +102,11 @@ export const wipeReplays = (id: string) => void write([], own(KEY, id));
 
 // --- files and codes ------------------------------------------------------------
 
+/** A name for a file about it, without what comes after the dot. */
+export const fileName = (r: Replay): string => `most-uncivil-replay-${r.battle.replace(/[^a-z0-9]+/gi, '-')}-${new Date(r.when).toISOString().slice(0, 10)}`;
+
 export const replayFile = (r: Replay): { name: string; text: string } => ({
-  name: `most-uncivil-replay-${r.battle.replace(/[^a-z0-9]+/gi, '-')}-${new Date(r.when).toISOString().slice(0, 10)}.json`,
+  name: `${fileName(r)}.json`,
   text: JSON.stringify({ game: GAME, replay: r }),
 });
 

@@ -9,6 +9,7 @@ import { Clips } from './clips';
 import { music } from './music';
 import { getDialogVoice, loudness } from '../ui/settings';
 import { say, stopSaying } from './speech';
+import type { Tape } from './tape';
 
 const STORAGE_KEY = 'uncivil.sfx';
 const VOLUME = 0.6;
@@ -637,7 +638,28 @@ export class SfxSynth {
   }
 }
 
+/** Where the sounds and the voices go: a gain each, and one limiter for both. */
+export function sfxOutput(ctx: BaseAudioContext, to: AudioNode, clips: Clips) {
+  // Volleys stack many shots: catch the peaks, but keep big units louder than small ones.
+  const limiter = ctx.createDynamicsCompressor();
+  limiter.threshold.value = -9;
+  limiter.knee.value = 6;
+  limiter.ratio.value = 12;
+  limiter.attack.value = 0.002;
+  limiter.release.value = 0.12;
+  limiter.connect(to);
+  const make = () => {
+    const gain = ctx.createGain();
+    gain.gain.value = VOLUME;
+    gain.connect(limiter);
+    return { synth: new SfxSynth(ctx, gain, clips), gain };
+  };
+  return { sfx: make(), speech: make() };
+}
+
 class SfxPlayer {
+  /** While a replay is saved as a video, its sounds go there and are not heard. */
+  tape: Tape | null = null;
   /** Effects and mumbling each have their own synth and gain, so their volumes are separate. */
   private buses: Record<'sfx' | 'speech', { synth: SfxSynth; gain: GainNode }> | null = null;
   private enabled = true;
@@ -683,6 +705,8 @@ class SfxPlayer {
   /** Voice a line of dialog as the player prefers, cutting off whoever was speaking. */
   speak(text: string, voice: Voice) {
     this.hush();
+    // the browser's own reading voices cannot be recorded, so in a video everybody mumbles
+    if (this.tape) return this.tape.sound((s, t) => s.talk(t, text, voice), 'speech', true);
     if (!this.enabled || this.quiet || !loudness('speech')) return;
     if (getDialogVoice() === 'speech' && say(text, voice, loudness('speech'))) return;
     this.play((s, t) => (this.voice = s.talk(t, text, voice)), 'speech');
@@ -702,6 +726,7 @@ class SfxPlayer {
   }
 
   hush() {
+    this.tape?.hush();
     for (const g of this.choir) g.gain.setTargetAtTime(0, g.context.currentTime, 0.015);
     this.choir = [];
     stopSaying();
@@ -711,25 +736,12 @@ class SfxPlayer {
 
   /** Play a sound now: `sfx.play((s, t) => s.explosion(t))`. Silent when off or before audio is unlocked. */
   play(fn: (synth: SfxSynth, at: number) => void, bus: 'sfx' | 'speech' = 'sfx') {
+    if (this.tape) return this.tape.sound(fn, bus);
     const ctx = music.context;
     // A suspended context would save sounds up and play them all at once later.
     if (!this.enabled || this.quiet || !ctx || ctx.state !== 'running') return;
     if (!this.buses) {
-      // Volleys stack many shots: catch the peaks, but keep big units louder than small ones.
-      const limiter = ctx.createDynamicsCompressor();
-      limiter.threshold.value = -9;
-      limiter.knee.value = 6;
-      limiter.ratio.value = 12;
-      limiter.attack.value = 0.002;
-      limiter.release.value = 0.12;
-      limiter.connect(ctx.destination);
-      const clips = new Clips(ctx);
-      const make = () => {
-        const gain = ctx.createGain();
-        gain.connect(limiter);
-        return { synth: new SfxSynth(ctx, gain, clips), gain };
-      };
-      this.buses = { sfx: make(), speech: make() };
+      this.buses = sfxOutput(ctx, ctx.destination, new Clips(ctx));
       this.applyVolume();
     }
     fn(this.buses[bus].synth, ctx.currentTime + 0.005);

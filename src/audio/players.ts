@@ -70,7 +70,10 @@ export class Players {
   constructor(
     private ctx: BaseAudioContext,
     private out: AudioNode,
+    /** Has the notes already, for another context. */
+    from?: Players,
   ) {
+    if (from) [this.notes, this.drums] = [from.notes, from.drums];
     // a small wooden room
     const n = Math.round(ctx.sampleRate * 1.1);
     const room = ctx.createConvolver();

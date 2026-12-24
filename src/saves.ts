@@ -48,8 +48,8 @@ export function downloadSave(scene: Phaser.Scene): string {
 }
 
 /** Hand the player a file. */
-export function download(name: string, text: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+export function download(name: string, what: string | Blob) {
+  const url = URL.createObjectURL(typeof what === 'string' ? new Blob([what], { type: 'application/json' }) : what);
   const a = document.createElement('a');
   a.href = url;
   a.download = name;
