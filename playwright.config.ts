@@ -10,7 +10,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   workers: 2, // each keeps several processors busy, drawing without a graphics card
   retries: process.env.CI ? 1 : 0, // one that then passes is listed as flaky
-  reporter: process.env.CI ? [['list'], ['github']] : 'list',
+  reporter: process.env.CI ? [['list'], ['github'], ['json', { outputFile: 'screen-results.json' }]] : 'list',
   outputDir: 'e2e-results',
   use: {
     baseURL: `http://localhost:${PORT}/`,

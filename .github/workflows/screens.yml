@@ -7,7 +7,7 @@ on:
     - cron: '37 7 * * *' # after the other nightly tests (tests.yml)
   push:
     branches: [main]
-    paths: ['e2e/**', 'playwright.config.ts', '.github/workflows/screens.yml']
+    paths: ['e2e/**', 'playwright.config.ts', 'scripts/test-report.ts', '.github/workflows/screens.yml']
   workflow_dispatch:
 
 permissions:
@@ -28,6 +28,19 @@ jobs:
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run build
       - run: npm run test:screens
+      # a table of them on the run's summary page, like that of the other tests (tests.yml), with times of its own to compare
+      - if: ${{ !cancelled() && hashFiles('screen-results.json') != '' }}
+        uses: actions/cache/restore@v6
+        with:
+          path: screen-times.json
+          key: screen-times-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: screen-times-
+      - if: ${{ !cancelled() && hashFiles('screen-results.json') != '' }}
+        run: npx tsx scripts/test-report.ts screen-results.json screen-times.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/cache/save@v6
+        with:
+          path: screen-times.json
+          key: screen-times-${{ github.run_id }}-${{ github.run_attempt }}
       # pictures of what was on the screen when a test failed
       - if: failure()
         uses: actions/upload-artifact@v7

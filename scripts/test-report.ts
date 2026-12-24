@@ -1,5 +1,5 @@
-// Writes the table of test results on a GitHub run's summary page (.github/workflows/tests.yml), with how much longer or
-// shorter each file and test took than usual.
+// Writes the table of test results on a GitHub run's summary page (.github/workflows/tests.yml and screens.yml), with how
+// much longer or shorter each file and test took than usual. Reads the results of Vitest, or of Playwright.
 //
 //   npx vitest run --reporter=json --outputFile.json=test-results.json
 //   npx tsx scripts/test-report.ts test-results.json test-times.json > report.md
@@ -18,8 +18,58 @@ export interface Results {
     message: string;
     startTime: number;
     endTime: number;
-    assertionResults: { ancestorTitles: string[]; title: string; status: string; duration?: number | null; failureMessages?: string[] | null }[];
+    assertionResults: { ancestorTitles: string[]; title: string; status: string; duration?: number | null; failureMessages?: string[] | null; note?: string }[];
   }[];
+}
+
+interface Suite {
+  title: string;
+  file: string;
+  suites?: Suite[];
+  specs: {
+    title: string;
+    tests: { status: string; results: { duration: number; error?: { message?: string; stack?: string } }[] }[];
+  }[];
+}
+
+/** The part of Playwright's JSON results used here. */
+export interface ScreenResults {
+  suites: Suite[];
+  errors?: { message?: string }[];
+}
+
+/** Playwright's results in the form of Vitest's. `lineAt` gives a line of a test file, to show where a test stopped. */
+export function fromPlaywright(r: ScreenResults, lineAt: (file: string, line: number) => string = () => ''): Results {
+  const plain = (s = '') => s.replace(/\x1b\[[0-9;]*m/g, '');
+  const files = r.suites.map((top) => {
+    const tests: Results['testResults'][number]['assertionResults'] = [];
+    const walk = (s: Suite, above: string[]) => {
+      for (const spec of s.specs) {
+        for (const t of spec.tests) {
+          const last = t.results.at(-1);
+          // the first line of why, and the step of the test that it stopped at; also for one that passed the second time
+          const errors = t.results.flatMap((x) => x.error ?? []).slice(0, 1).map((e) => {
+            // in the test itself, not in a helper that it called
+            const [, file, line] = /((?:[A-Z]:)?[^\s():]*\.spec\.ts):(\d+)/.exec(plain(e.stack)) ?? [];
+            const step = file && lineAt(file, Number(line)).trim();
+            return `${plain(e.message).split('\n')[0]}${file ? ` (${file.replace(/^.*[\\/]/, '')}, line ${line}${step ? `: ${step}` : ''})` : ''}`;
+          });
+          tests.push({
+            ancestorTitles: above, title: spec.title, duration: last?.duration ?? 0, failureMessages: errors,
+            status: t.status === 'unexpected' ? 'failed' : t.status === 'skipped' ? 'skipped' : 'passed',
+            ...(t.status === 'flaky' ? { note: 'passed only the second time' } : {}),
+          });
+        }
+      }
+      for (const inner of s.suites ?? []) walk(inner, [...above, inner.title]);
+    };
+    walk(top, []);
+    const time = tests.reduce((n, t) => n + (t.duration ?? 0), 0);
+    return { name: `e2e/${top.file}`, status: tests.some((t) => t.status === 'failed') ? 'failed' : 'passed', message: '', startTime: 0, endTime: time, assertionResults: tests };
+  });
+  // the game did not start, or a test file could not be read
+  for (const e of r.errors ?? []) files.push({ name: 'before the tests', status: 'failed', message: plain(e.message), startTime: 0, endTime: 0, assertionResults: [] });
+  return { success: files.every((f) => f.status === 'passed'), testResults: files };
 }
 
 /** The times of one run, in seconds, by file and by "file > test". */
@@ -60,7 +110,7 @@ export function change(now: number, was: number | undefined): string {
   return d > 0 ? `▲ +${seconds(d)}` : `▼ −${seconds(-d)}`;
 }
 
-export function report(results: Results, before: Times[]): string {
+export function report(results: Results, before: Times[], title = 'Test results'): string {
   const times = timesOf(results);
   const row = (key: string) => `${seconds(times[key])} | ${change(times[key], usual(key, before))}`;
   const files = [...results.testResults].sort((a, b) => fileOf(a.name).localeCompare(fileOf(b.name)));
@@ -75,7 +125,7 @@ export function report(results: Results, before: Times[]): string {
   const sum = (of: (f: string) => number) => known.reduce((n, f) => n + of(f), 0);
   const trend = change(sum((f) => times[f]), known.length ? sum((f) => usual(f, before)!) : undefined);
 
-  const out = ['# Test results', ''];
+  const out = [`# ${title}`, ''];
   out.push(`${failed || broken.length ? '❌' : '✅'} **${passed} passed, ${failed} failed, ${all.length - passed - failed} skipped**`
     + (broken.length ? `, and ${broken.length} ${broken.length === 1 ? 'file' : 'files'} could not run` : ''), '');
   out.push(before.length
@@ -95,7 +145,7 @@ export function report(results: Results, before: Times[]): string {
     if (f.assertionResults.length) out.push('| Test | Time | Change |', '|:--|--:|:--|');
     for (const t of f.assertionResults) {
       const mark = t.status === 'passed' ? '✅' : t.status === 'failed' ? '❌' : '⏭️ skipped:';
-      const why = t.status === 'failed' ? `<br><code>${text((t.failureMessages ?? []).join(' ').split('\n')[0]).slice(0, 500)}</code>` : '';
+      const why = t.status === 'failed' || t.note ? `${t.note ? `<br>⚠️ ${t.note}` : ''}<br><code>${text((t.failureMessages ?? []).join(' ').split('\n')[0]).slice(0, 500)}</code>` : '';
       out.push(`| ${mark} ${text(titleOf(t))}${why} | ${row(`${fileOf(f.name)} > ${titleOf(t)}`)} |`);
     }
     out.push('', '</details>', '');
@@ -115,8 +165,10 @@ function read(path: string): Times[] {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [resultsPath, timesPath] = process.argv.slice(2);
-  const results: Results = JSON.parse(readFileSync(resultsPath, 'utf8'));
+  const raw: Results | ScreenResults = JSON.parse(readFileSync(resultsPath, 'utf8'));
+  const screens = 'suites' in raw;
+  const results = screens ? fromPlaywright(raw, (file, line) => readFileSync(file, 'utf8').split('\n')[line - 1] ?? '') : raw;
   const before = read(timesPath);
-  console.log(report(results, before));
+  console.log(report(results, before, screens ? 'Tests of the screens, in a browser' : undefined));
   if (results.success) writeFileSync(timesPath, JSON.stringify([...before, timesOf(results)].slice(-RUNS)));
 }

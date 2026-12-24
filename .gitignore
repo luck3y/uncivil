@@ -5,6 +5,8 @@ dist-single/
 /e2e-results/
 /test-results.json
 /test-times.json
+/screen-results.json
+/screen-times.json
 .DS_Store
 .claude/launch.json
 # Local secrets written by `elevenlabs onboard`

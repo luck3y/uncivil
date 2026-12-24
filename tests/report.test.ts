@@ -1,6 +1,6 @@
 // The table of test results on GitHub (scripts/test-report.ts).
 import { describe, expect, it } from 'vitest';
-import { change, report, timesOf, usual, type Results } from '../scripts/test-report';
+import { change, fromPlaywright, report, timesOf, usual, type Results } from '../scripts/test-report';
 
 const run = (ms: number, status = 'passed'): Results => ({
   success: status === 'passed',
@@ -49,5 +49,32 @@ describe('the test report', () => {
     const text = report(r, []);
     expect(text).toContain('❌ **0 passed, 0 failed, 0 skipped**, and 1 file could not run');
     expect(text).toContain('Cannot find module');
+  });
+});
+
+describe('the report of the tests of the screens', () => {
+  const e = { message: '\u001b[31mError: "Continue" is on the screen\u001b[39m\n  more', stack: 'Error: no\n    at Game.press (C:\\x\\e2e\\game.ts:56:3)\n    at C:\\x\\e2e\\a.spec.ts:7:14' };
+  const test = (title: string, status: string, ...results: { duration: number; error?: typeof e }[]) => ({ title, tests: [{ status, results }] });
+  const made = fromPlaywright(
+    { suites: [{ title: 'a.spec.ts', file: 'a.spec.ts', specs: [test('one', 'expected', { duration: 2000 }), test('two', 'unexpected', { duration: 900, error: e })], suites: [{ title: 'on a phone', file: 'a.spec.ts', specs: [test('three', 'flaky', { duration: 9000, error: e }, { duration: 1500 })] }] }] },
+    () => "  await game.press('Continue');",
+  );
+
+  it('has the same table, with the group of a test and the time of its last try', () => {
+    const text = report(made, []);
+    expect(text).toContain('| ❌ e2e/a.spec.ts | 2 | 1 | 0 | 4.40 s |');
+    expect(text).toContain('| ✅ one | 2.00 s |');
+    expect(text).toContain('| ✅ on a phone &gt; three<br>⚠️ passed only the second time');
+    expect(made.success).toBe(false);
+  });
+
+  it('says why a test failed and at which step', () => {
+    expect(report(made, [])).toContain(`❌ two<br><code>Error: "Continue" is on the screen (a.spec.ts, line 7: await game.press('Continue');)</code>`);
+  });
+
+  it('counts a game that did not start as a failure', () => {
+    const r = fromPlaywright({ suites: [], errors: [{ message: 'Error: no server' }] });
+    expect(r.success).toBe(false);
+    expect(report(r, [])).toContain('no server');
   });
 });
