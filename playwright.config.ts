@@ -5,7 +5,7 @@ const PORT = 4179;
 
 export default defineConfig({
   testDir: 'e2e',
-  timeout: 45_000,
+  timeout: 120_000, // only for one that hangs: the longest takes half a minute here, and several times that on a slow computer
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   workers: 2, // each keeps several processors busy, drawing without a graphics card

@@ -9,7 +9,6 @@ test('a unit moves and attacks, and undo takes it all back', async ({ game }) =>
   await game.option('Skip dialog');
   await game.start(BATTLE, 'Command the Union');
   await game.press('To battle');
-  await game.hurry();
   await game.ready();
   const before = await game.battle((b) => JSON.stringify(b.snapshot!.state));
 
@@ -34,7 +33,6 @@ test("a double-click on a unit shows all of its kind on its side, the enemy's to
   await game.option('Skip dialog');
   await game.start(BATTLE, 'Command the Union');
   await game.press('To battle');
-  await game.hurry();
   await game.ready();
   // what flashes on the map, by id
   await game.battle((b) => {
@@ -64,7 +62,6 @@ test('a battle saves itself: it is taken up again after the page is closed, and 
   await game.option('Skip dialog');
   await game.start(BATTLE, 'Command the Union');
   await game.press('To battle');
-  await game.hurry();
   await game.ready();
   await game.page.keyboard.press('e');
   // it asks first, since units can still act
@@ -80,7 +77,6 @@ test('a battle saves itself: it is taken up again after the page is closed, and 
   await game.open();
   await game.press('Resume battle');
   await game.at('battle');
-  await game.hurry();
   await game.ready();
   expect(same(await now())).toEqual(same(before));
   // and right after an order

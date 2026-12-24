@@ -141,9 +141,10 @@ export class Game {
     return this.page.evaluate<T>(`(${read.toString()})(window.__game.scene.getScene('battle'))`);
   }
 
-  /** Until the player can give orders. */
-  ready() {
-    return expect.poll(() => this.battle((b) => b.mode), { message: 'the player can give orders', timeout: 30_000 }).toBe('idle');
+  /** Until the player can give orders. In a hurry, so that no test waits for a battle's opening at its full length. */
+  async ready() {
+    await this.hurry();
+    await expect.poll(() => this.battle((b) => b.mode), { message: 'the player can give orders', timeout: 30_000 }).toBe('idle');
   }
 
   async unit(id: string) {
