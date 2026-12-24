@@ -51,7 +51,8 @@ export function unitRow(state: GameState, unit: Unit): UnitRow {
   const fights = max >= min;
   const stats = UNIT_STATS[unit.type];
   const notes: string[] = [];
-  if (unit.acted) notes.push('Done this turn');
+  if (unit.guard) notes.push('On guard until it gets another order');
+  else if (unit.acted) notes.push('Done this turn');
   const stars = veteranStars(state, unit);
   if (stars) notes.push(`Veterans: ${STAR_GIVES.slice(0, stars).join(', ')}`);
   if (hasRule(state, 'reprisal') && standsFirm(state, unit)) notes.push('Stands firm: fires back at all');

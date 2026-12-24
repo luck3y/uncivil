@@ -75,6 +75,8 @@ export interface Unit {
   march?: Point;
   /** Places a marching unit goes by way of first, in order. It stops at one only to capture it. */
   via?: Point[];
+  /** On guard: it stays where it is, and is not among those still to act, until it is given another order. */
+  guard?: boolean;
   /** Its strength when the battle began for it: an ambulance can bring it back to this, and no further. Missing in old saves. */
   start?: number;
   /** It has attacked on this turn of its side's, so its wounded cannot be tended until the next. */

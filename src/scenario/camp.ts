@@ -322,7 +322,10 @@ export const CAMP: Scenario = {
       },
       {
         title: 'End the turn',
-        lines: [{ speaker: 'mcclellan', text: 'Well done. End the turn, and watch the Pennsylvanians march on by themselves.' }],
+        lines: [
+          { speaker: 'narrator', text: 'In a battle the orders also have Guard. The unit then stays where it is, turn after turn, and is not counted among those still to act, until you give it another order.' },
+          { speaker: 'mcclellan', text: 'Well done. End the turn, and watch the Pennsylvanians march on by themselves.' },
+        ],
         hint: 'Press End Turn. Press it again if the game warns that units can still act.',
         task: { endTurn: true },
       },

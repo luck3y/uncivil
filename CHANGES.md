@@ -4,6 +4,7 @@ The major changes to how the game plays, the latest first. The main menu shows t
 
 ## December 24, 2026
 
+- Guard, a new order: the unit stays where it is, turn after turn, and is not counted among those still to act until you give it another order
 - Veteran brigades: each star now gives something else. The first adds 5% to the damage the brigade deals, with the second it fires back 10% harder, and with the third it takes 5% less damage. Until now each one added 5% damage
 
 ## December 23, 2026

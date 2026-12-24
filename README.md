@@ -405,7 +405,7 @@ the network for the page first, so an installed game updates in the same way. Th
 
 ## How to play
 
-- Click one of your units to see where it can move (blue). Click a blue tile to move, then choose **Attack**, **Capture**, **Wait** or **Cancel** (engineers have **Lay bridge**, **Burn bridge** and **Dig in** too, then a brown box to click for where). Hover over the (i) beside a button to see what it does.
+- Click one of your units to see where it can move (blue). Click a blue tile to move, then choose **Attack**, **Capture**, **Wait**, **Guard** or **Cancel** (**Guard** keeps the unit there turn after turn, with a G on the map; it is not counted among the units still to act until you give it another order. Engineers have **Lay bridge**, **Burn bridge** and **Dig in** too, then a brown box to click for where). Hover over the (i) beside a button to see what it does.
 - A gold **star** over a unit's head means that the objective is about it: it has to get away, or to be kept safe. Point at a line of the objective in the side panel to make its units, or the way out, flash on the map. The flag beside a place shows who holds it now, and the last line counts the turns: to **hold out** if you win when they are over, or the **time to win** if you don't.
 - Each objective has a box around it in the color of the side that holds it, blue or red, and a **flagpole** beside it with that side's flag and a letter on top: a square U for Union, a round C for Confederate. The flag slides down as the place is taken, and back up if it is saved; when it falls, the new owner's flag goes up.
 - A small yellow **!** marks each of your units that hasn't acted yet this turn. Pointing at any unit boxes it in yellow.

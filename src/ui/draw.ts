@@ -133,7 +133,13 @@ export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true,
     g.fillStyle(0xffd23c, 1).fillPoints(starPoints(0, -19, 7), true);
     c.add(g);
   }
-  if (ready && !u.acted) {
+  if (u.guard) {
+    // a G in a box where the ! would be: on guard, and in no need of an order
+    const g = scene.add.graphics();
+    g.fillStyle(0x1a1a1a, 1).fillRoundedRect(-23, -24, 14, 16, 2);
+    g.fillStyle(0xfff8e0, 1).fillRect(-20, -22, 8, 2).fillRect(-20, -22, 2, 12).fillRect(-20, -12, 8, 2).fillRect(-14, -16, 2, 6).fillRect(-16, -16, 4, 2);
+    c.add(g);
+  } else if (ready && !u.acted) {
     // a chunky pixel !, yellow on a dark edge, so it reads at the map's size
     const g = scene.add.graphics();
     g.fillStyle(0x1a1a1a, 1).fillRoundedRect(-21, -24, 7, 17, 2);

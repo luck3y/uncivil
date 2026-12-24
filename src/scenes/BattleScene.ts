@@ -52,6 +52,7 @@ import {
   scattered,
   contestHolder,
   hasRule,
+  awaitsOrders,
   holdOut,
   strength,
   targetsFrom,
@@ -1114,9 +1115,7 @@ export class BattleScene extends Phaser.Scene {
   private unitsAbleToAct(): Unit[] {
     return this.state.units.filter(
       (u) =>
-        u.side === this.state.active &&
-        !u.acted &&
-        !u.march && // marches on by itself
+        awaitsOrders(this.state, u) &&
         (reachableTiles(this.state, u).size > 1 || targetsFrom(this.state, u, u).length > 0 || canCapture(this.state, u) || canHitCrab(this.state, u, u, attackRange(this.state, u, u), canFireFrom(u, u))),
     );
   }
@@ -1801,7 +1800,7 @@ export class BattleScene extends Phaser.Scene {
         const u = this.selected;
         const about = [this.aim ?? this.dest, u ?? this.steppedUnit()].filter((p) => !!p);
         const targets = this.mode === 'targeting' ? this.working?.tiles ?? this.targets : [];
-        const waiting = ['idle', 'selected'].includes(this.mode) ? this.state.units.filter((v) => v.side === this.state.active && !v.acted && !v.march) : [];
+        const waiting = ['idle', 'selected'].includes(this.mode) ? this.state.units.filter((v) => awaitsOrders(this.state, v)) : [];
         return { keep: this.mode === 'menu' ? [] : [...about, ...targets], point: [...waiting, ...(this.mode === 'selected' && u ? targetsFrom(this.state, u, u) : [])] };
       },
       note: () => {
@@ -2090,6 +2089,13 @@ export class BattleScene extends Phaser.Scene {
               help: 'Stay here without firing. The unit is done for this turn.',
             },
       );
+      if (!this.lesson && !this.pendingMarch) {
+        items.push({
+          label: 'Guard',
+          fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'wait', guard: true }),
+          help: 'Stay here, on this turn and those after it, until you give the unit another order. It is not counted among the units still to act, and has a G on the map. It fires back as always.',
+        });
+      }
     }
     // not in a lesson, nor where it stands, nor over again for the same place
     const by = this.pendingMarch ?? d;
@@ -2204,7 +2210,7 @@ export class BattleScene extends Phaser.Scene {
       this.drawOverlay();
       this.refreshPanel();
       // Auto end turn hint
-      if (!this.lesson && !this.state.units.some((u) => u.side === this.state.active && !u.acted)) {
+      if (!this.lesson && !this.state.units.some((u) => u.side === this.state.active && !u.acted && !u.guard)) {
         this.state.log.push('All units have acted. Press End Turn ({endTurn}).');
         this.refreshPanel();
       }
@@ -3124,7 +3130,7 @@ export class BattleScene extends Phaser.Scene {
     const humanTurn = this.controllers[s] === 'human' && (this.mode === 'idle' || this.mode === 'selected');
     this.endTurnBtn.setEnabled(humanTurn);
     const mine = this.state.units.filter((u) => u.side === this.rosterSide());
-    this.stepText?.setText(this.controllers[s] === 'human' ? `${mine.filter((u) => !u.acted).length} of ${mine.length}\nstill to act` : `${mine.length} units`);
+    this.stepText?.setText(this.controllers[s] === 'human' ? `${mine.filter((u) => !u.acted && !u.guard).length} of ${mine.length}\nstill to act` : `${mine.length} units`);
     this.repointObjective?.();
     this.refreshInfo();
   }
@@ -3246,7 +3252,7 @@ export class BattleScene extends Phaser.Scene {
       if (u && this.pointedWhat) {
         const ready = this.pointed.filter((v) => !this.hasActed(v)).length;
         out.push(this.pointedWhat, `${this.pointed.length} unit${this.pointed.length > 1 ? 's' : ''}${u.side === this.state.active ? `  ·  ${ready} can act` : ''}`);
-      } else if (this.pointed.length === 1) out.push(u.name, `Health ${displayHp(u)}/10  ·  ${this.hasActed(u) ? 'done for this turn' : u.march ? 'marching' : u.side === this.state.active ? 'can act' : 'waiting'}`);
+      } else if (this.pointed.length === 1) out.push(u.name, `Health ${displayHp(u)}/10  ·  ${u.guard ? 'on guard' : this.hasActed(u) ? 'done for this turn' : u.march ? 'marching' : u.side === this.state.active ? 'can act' : 'waiting'}`);
     }
     // smaller if need be, to stay clear of the log
     this.infoText.setText(inWords(out.join('\n'))).setY(top);
@@ -3495,7 +3501,7 @@ export class BattleScene extends Phaser.Scene {
     return this.controllers[active] !== 'human' && this.controllers[other] === 'human' ? other : active;
   }
 
-  private hasActed = (u: Unit) => u.acted && u.side === this.state.active;
+  private hasActed = (u: Unit) => (u.acted || !!u.guard) && u.side === this.state.active;
 
   /** With nothing else to tell: the key to the corps, and under it the units of an army or a corps by kind. Hidden again with y null. */
   private showRoster(y: number | null) {
@@ -3585,10 +3591,10 @@ export class BattleScene extends Phaser.Scene {
     return this.listening && !this.leaving && !this.lesson && ['idle', 'selected'].includes(this.mode);
   }
 
-  /** The arrows over End Turn: on to the next of the player's units, or back to the one before, in the order of the list. */
+  /** The arrows over End Turn: on to the next of the player's units, or back to the one before, in the order of the list. They pass over those on guard. */
   private stepUnits(by: 1 | -1) {
     if (!this.canStep()) return;
-    const mine = inOrder(this.state.units.filter((u) => u.side === this.state.active));
+    const mine = inOrder(this.state.units.filter((u) => u.side === this.state.active && (!u.guard || u === this.selected || u.id === this.stepped)));
     if (!mine.length) return;
     const at = mine.findIndex((u) => u.id === (this.selected?.id ?? this.stepped));
     this.stepTo(mine[at < 0 ? (by > 0 ? 0 : mine.length - 1) : (at + by + mine.length) % mine.length]);

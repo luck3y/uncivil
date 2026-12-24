@@ -268,3 +268,31 @@ test('the eval bar says why it stands where it does while it is pointed at', asy
   await game.pointAt(600, 700);
   await expect.poll(() => game.shows(/Union army: 100% left/)).toBe(false);
 });
+
+test('a unit on guard stays there and is not among those still to act, until it gets another order', async ({ game }) => {
+  await game.option('Skip dialog');
+  await game.start(BATTLE, 'Command the Union');
+  await game.press('To battle');
+  await game.ready();
+  const all = await game.battle((b) => b.state.units.filter((u) => u.side === 'union').length);
+  await game.sees(new RegExp(`^${all} of ${all} still to act`));
+  await game.clickTile(...KERBER.from);
+  await game.clickTile(...KERBER.from);
+  await game.press('Guard');
+  await game.ready();
+  await game.press('End Turn');
+  await game.press(/^End turn anyway/); // though others can still act
+  await expect.poll(() => game.battle((b) => `${b.state.turn} ${b.state.active}`), { timeout: 60_000 }).toBe('2 union');
+  await game.ready();
+  const [mine, on] = await game.battle((b) => {
+    const units = b.state.units.filter((u) => u.side === 'union');
+    return [units.length, units.filter((u) => (u as { guard?: boolean }).guard).length];
+  });
+  expect(on).toBe(1);
+  await game.sees(new RegExp(`^${mine - 1} of ${mine} still to act`));
+  await game.clickTile(...KERBER.from);
+  await game.clickTile(...KERBER.from);
+  await game.press('Wait');
+  await game.ready();
+  expect(await game.battle((b) => b.state.units.some((u) => (u as { guard?: boolean }).guard))).toBe(false);
+});

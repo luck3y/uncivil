@@ -12,6 +12,8 @@ export interface UnitAction {
   unitId: string;
   to: Point;
   then: 'attack' | 'capture' | 'wait' | 'work';
+  /** With 'wait': stay there on guard, on the turns after this one too. */
+  guard?: boolean;
   /** A unit's id, or crabTarget(id) for a giant crab. */
   targetId?: string;
   /** Capture, or sink the target, in one go, when replaying history. */
@@ -51,6 +53,7 @@ export function performAction(state: GameState, action: UnitAction): ActionOutco
   if (!unit || unit.acted || unit.side !== state.active || state.result) return { ok: false, events: [] };
 
   const events: ScenarioEvent[] = [];
+  delete unit.guard; // any order ends it
   const startedAt = { x: unit.x, y: unit.y };
   moveUnit(state, unit, action.to.x, action.to.y);
   scout(state); // from there it may see more of the enemy's plans
@@ -95,6 +98,7 @@ export function performAction(state: GameState, action: UnitAction): ActionOutco
     if (done && action.work === 'mine') ctx = { kind: 'mine', unit };
   } else {
     wait(state, unit);
+    if (action.guard) unit.guard = true;
   }
 
   if (!state.result) events.push(...fireEvents(state, 'afterAction', ctx));

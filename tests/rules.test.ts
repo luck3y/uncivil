@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { performAction } from '../src/engine/actions';
-import { backTo, momentOf } from '../src/engine/keep';
-import { attack, canCounter, capture, computeDamage, createGame, endTurn, forecast, moveUnit, reachableTiles, strength, targetsFrom } from '../src/engine/rules';
+import { backTo, momentOf, packState } from '../src/engine/keep';
+import { attack, awaitsOrders, canCounter, capture, computeDamage, createGame, endTurn, forecast, moveUnit, reachableTiles, strength, targetsFrom } from '../src/engine/rules';
 import { UNIT_STATS } from '../src/engine/data';
 import { nextAIAction } from '../src/engine/ai';
 import { BATTLES } from '../src/scenario/index';
@@ -307,6 +307,26 @@ describe('turns and winning', () => {
     const s = field(open(5), [u('a', 'union', 0, 0), u('b', 'confederate', 1, 0, 'infantry', 10), u('c', 'confederate', 4, 0, 'infantry', 10)], { routThreshold: { union: 0.3, confederate: 0.6 } });
     attack(s, the(s, 'a'), the(s, 'b'));
     expect(s.result).toMatchObject({ winner: 'union', reason: 'rout' });
+  });
+
+  it('keeps a unit on guard, in no need of orders, until it gets another', () => {
+    const s = field(open(5), [u('a', 'union', 0, 0), u('b', 'union', 0, 2), u('foe', 'confederate', 4, 2)]);
+    performAction(s, { unitId: 'a', to: { x: 1, y: 0 }, then: 'wait', guard: true });
+    for (let i = 0; i < 4; i++) endTurn(s);
+    expect(s.active).toBe('union');
+    expect([awaitsOrders(s, the(s, 'a')), awaitsOrders(s, the(s, 'b'))]).toEqual([false, true]);
+    expect(the(s, 'a')).toMatchObject({ x: 1, y: 0, acted: false, guard: true });
+    // it survives saving and Undo, and another order ends it
+    const before = momentOf(s);
+    performAction(s, { unitId: 'a', to: { x: 2, y: 0 }, then: 'wait' });
+    expect(the(s, 'a').guard).toBeUndefined();
+    backTo(s, before);
+    expect(the(s, 'a').guard).toBe(true);
+    expect(packState(s).units.find((v) => v.id === 'a')!.guard).toBe(true);
+    performAction(s, { unitId: 'a', to: { x: 2, y: 0 }, then: 'wait' });
+    endTurn(s);
+    endTurn(s);
+    expect(awaitsOrders(s, the(s, 'a'))).toBe(true);
   });
 
   it('brings reinforcements on their turn, beside their tile when somebody stands on it', () => {
