@@ -51,6 +51,10 @@ export function partOfDay(hour: number, month: number): string {
   return hour < 22 ? 'late evening' : 'night';
 }
 
+/** The times in a text on the clock of 24 hours: "5:30 PM" is 17:30, "8 AM" is 08:00. */
+export const to24 = (text: string): string =>
+  text.replace(/\b(\d{1,2})(?::(\d{2}))? (AM|PM)\b/g, (_, hour: string, minute = '00', half: string) => `${String((Number(hour) % 12) + (half === 'PM' ? 12 : 0)).padStart(2, '0')}:${minute}`);
+
 interface Entry {
   day?: string;
   hour?: number;

@@ -123,19 +123,21 @@ export function icon(scene: Phaser.Scene, name: keyof typeof ICONS, x: number, y
 const PLAQUES = { blue: SIDE_COLORS.union.main, red: SIDE_COLORS.confederate.main, gold: 0xffd84a, brown: 0x5a4a34 };
 export type PlaqueLook = keyof typeof PLAQUES;
 
-/** The name of whoever is speaking, or the heading of a box, on a plate fixed across the box's top edge. `x` is its left side, or its middle if `centred`. */
-export function plaque(scene: Phaser.Scene, x: number, edge: number, label: string, look: PlaqueLook, opts: { size?: number; centred?: boolean; max?: number } = {}): Phaser.GameObjects.Container & { right: number } {
+/** The name of whoever is speaking, or the heading of a box, on a plate fixed across the box's top edge. `x` is its left side, or its middle if `centred`. `under` is a second line, in small. */
+export function plaque(scene: Phaser.Scene, x: number, edge: number, label: string, look: PlaqueLook, opts: { size?: number; centred?: boolean; max?: number; under?: string } = {}): Phaser.GameObjects.Container & { right: number } {
   const size = opts.size ?? 20;
   const t = scene.add.text(0, 0, label, { ...lettering(size, 'bold'), color: look === 'gold' ? INK : '#fff8e0' }).setOrigin(0.5);
   if (opts.max) t.setScale(Math.min(1, (opts.max - 36) / t.width));
-  const w = Math.round(t.displayWidth) + 36;
-  const h = Math.round(size * 1.5) + 6;
+  const second = opts.under ? scene.add.text(0, 0, opts.under, { ...lettering(11), color: look === 'gold' ? INK : '#e0d3ae' }).setOrigin(0.5) : null;
+  const w = Math.round(Math.max(t.displayWidth, second?.width ?? 0)) + 36;
+  const h = Math.round(size * 1.5) + (second ? 13 : 6);
   const left = Math.round(opts.centred ? x - w / 2 : x);
   const top = Math.round(edge - h / 2);
-  t.setPosition(left + w / 2, top + h / 2);
+  t.setPosition(left + w / 2, top + h / 2 - (second ? 6 : 0));
+  second?.setPosition(left + w / 2, top + h - 12);
   const shadow = scene.add.rectangle(left + 4, top + 4, w, h, 0x000000, 0.35).setOrigin(0);
   const plate = stretched(scene, look, left, top, w, h) ?? scene.add.rectangle(left, top, w, h, PLAQUES[look]).setOrigin(0).setStrokeStyle(2, 0x2b2419);
-  return Object.assign(scene.add.container(0, 0, [shadow, plate, t]), { right: left + w });
+  return Object.assign(scene.add.container(0, 0, [shadow, plate, t, ...(second ? [second] : [])]), { right: left + w });
 }
 
 /** Colours a button can have, with the plain fill and the text that go with each. */

@@ -1,6 +1,7 @@
 // The main menu's Profile panel: who is playing, and their progress: save it to a file, load it back, or start afresh.
 
 import * as Phaser from 'phaser';
+import { getTimeFormat } from './settings';
 import { badName, currentProfile, MAX_PROFILES, NAME_MAX, nobodyHasPlayed, profiles, renameProfile } from '../profiles';
 import { applySave, deleteProfile, describe, downloadSave, newProfile, pickFile, playAs, readSave, resetGame } from '../saves';
 import { askName } from './nameBox';
@@ -149,7 +150,7 @@ export function openSaveMenu(scene: Phaser.Scene): Phaser.GameObjects.Container 
     if (got === null) return;
     const f = got ? readSave(got) : 'That file could not be read.';
     if (typeof f === 'string') return main(f);
-    const when = f.saved ? new Date(f.saved).toLocaleString() : 'an unknown date';
+    const when = f.saved ? new Date(f.saved).toLocaleString(undefined, { hourCycle: getTimeFormat() === '24' ? 'h23' : 'h12' }) : 'an unknown date';
     confirm('Load this save?', `Saved ${when}:\n${describe(scene, f)}\n\nIt replaces ${me ? `the campaigns, medals and any battle in progress of ${me.name}` : 'your campaigns, medals and any battle in progress'}.${f.battle ? ' Its battle starts straight away.' : ''}`, 'Load it', () => applySave(scene, f));
   };
 

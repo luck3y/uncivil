@@ -12,6 +12,7 @@ import { askFilm, filmProgress, megabytes } from '../ui/filmBox';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { addAudioControls } from '../ui/musicToggle';
 import { phoneBar, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
+import { inTime } from '../ui/settings';
 import { GAME_H, GAME_W, INK, INK_NUM, lettering, MAP_X, MAP_Y, SIDE_COLORS, TILE } from '../ui/theme';
 import { onTap } from '../ui/touch';
 import { makeButton, makeScrollbar, panel } from '../ui/widgets';
@@ -295,7 +296,7 @@ export class ReplaysScene extends Phaser.Scene {
     };
     const [large, plain, small] = phone ? [28, 21, 19] : [26, 17, 15];
     text(outcome(r), large, r.result ? SIDE_COLORS[r.result.winner].css : FAINT, 'bold', 4);
-    text(r.result ? `${SIDE_COLORS[r.result.winner].name} victory on turn ${r.turn}. ${r.result.detail}` : `It stopped on turn ${r.turn}.`, plain);
+    text(r.result ? `${SIDE_COLORS[r.result.winner].name} victory on turn ${r.turn}. ${inTime(r.result.detail)}` : `It stopped on turn ${r.turn}.`, plain);
     if (end) {
       const left = (s: Side) => `${SIDE_COLORS[s].name}: ${Math.round((100 * strength(end, s)) / Math.max(1, end.fielded[s]))}% still standing`;
       text(`${left('union')}\n${left('confederate')}`, plain);

@@ -2,6 +2,7 @@
 // change what a map shows are everybody's; the others belong to whoever is playing. The balance test is never remembered.
 
 import { canSpeak } from '../audio/speech';
+import { to24 } from '../engine/clock';
 import { DIFFICULTIES, USUAL_DIFFICULTY, setDifficulty as playAt, type Difficulty } from '../engine/difficulty';
 import { ADVANCED_RULES, LOOSE_RULES, ruleList, STANDARD_RULES, type AdvancedRule } from '../engine/rules';
 
@@ -214,6 +215,20 @@ export function setTurnSpeed(s: TurnSpeed) {
   keep('turnSpeed', s);
 }
 
+/** Whether times of day are told on the clock of 24 hours or of 12. */
+export type TimeFormat = '24' | '12';
+let timeFormat: TimeFormat = '24';
+
+export const getTimeFormat = (): TimeFormat => timeFormat;
+
+export function setTimeFormat(f: TimeFormat) {
+  timeFormat = f;
+  keep('timeFormat', f);
+}
+
+/** A text with its times of day as the player wants them. They are written with AM and PM in the battles. */
+export const inTime = (text: string): string => (timeFormat === '24' ? to24(text) : text);
+
 /** Whether cannon fire, explosions and crabs shake the screen (shake.ts). */
 let screenShake = true;
 
@@ -333,6 +348,7 @@ export function reloadOptions() {
   screenShake = flag('screenShake', true);
   dialogSeconds = typeof kept.dialogSeconds === 'number' ? halfSeconds(kept.dialogSeconds) : 4;
   turnSpeed = kept.turnSpeed === 'fast' || kept.turnSpeed === 'instant' ? kept.turnSpeed : 'normal';
+  timeFormat = kept.timeFormat === '12' ? '12' : '24';
   const rules = ADVANCED_RULES.map((r) => r.id).filter((r) => !LOOSE_RULES.includes(r) && flag(RULE + r, ON_AT_FIRST.includes(r)));
   advanced = ruleList([...rules, ...looseRules()]);
   for (const w of ruleWatchers) w();

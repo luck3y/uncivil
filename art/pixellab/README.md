@@ -52,8 +52,8 @@ Union figures face left in the game, Confederate ones right. The cut-out figures
 `src/assets/units`.
 
 `time-dial.png` is the time of day on the battle screen, made by luck3y with PixelLab, and `time-dial-small.png` the same
-thing for the top bar, made with `create_image_pro_flash` (88x48, seed 23). `build_time_dial.py` takes out the hand, the sun
-and the moon, so that the game can move them, and puts the hours of the clock in the ring.
+thing for the top bar, made with `create_image_pro_flash` (88x48, seed 23). `build_time_dial.py` gives it a sky for the day, for dawn and
+dusk, and for the night. The game draws the hand, the sun and the moon.
 
 `effects-sheet.png` has muskets, cannon, an explosion, dirt, dust, a splash and sabers in 64x64 cells. The game uses
 the whole sheet, from `src/assets/effects`.

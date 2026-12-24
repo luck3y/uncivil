@@ -112,7 +112,7 @@ import { hasChin, talkingAt } from '../ui/chins';
 import { cutOutMouth } from '../ui/cutoutMouth';
 import { CROP, makeNewspaper, makePortrait } from '../ui/portraits';
 import { shake } from '../ui/shake';
-import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getTurnSpeed, TURN_SPEEDS, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
+import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getTurnSpeed, inTime, TURN_SPEEDS, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { commandLine } from '../scenario/command';
 import { bonusFor, BONUS_EFFECT, commanderOf, PROMOTION_BONUS, standsFirm } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag, type CorpsEntry } from '../ui/corps';
@@ -138,7 +138,7 @@ import { makeHelp } from '../ui/help';
 import { dialogPanel, makeButton, makeScrollbar, panel, pointIn, type Button, type Scrollbar, plaque, stretched } from '../ui/widgets';
 import { inWords, isTap, onPoint, touching } from '../ui/touch';
 import { PhoneView } from '../ui/phoneView';
-import { controlsVersion, onAction, withKeys, type Place as PadPlace } from '../ui/controls';
+import { onAction, type Place as PadPlace } from '../ui/controls';
 import type { Grid } from '../ui/gamepad';
 
 type InputMode = 'idle' | 'selected' | 'menu' | 'targeting' | 'endWarning' | 'busy' | 'over';
@@ -241,6 +241,8 @@ const COSTLY = 0.2;
 /** Where the date and the hour are at the top, right of the time dial, and the room for them. */
 const DATE_X = 4 + TimeDial.WIDTH + 6;
 const DATE_W = 146;
+/** Where the weather is, right of the middle: clear of nearly every battle's name. */
+const WEATHER_X = 116;
 
 export class BattleScene extends Phaser.Scene {
   private playMode: PlayMode = 'union';
@@ -1397,7 +1399,7 @@ export class BattleScene extends Phaser.Scene {
     layer.add(dialogPanel(this, x, y, w, h));
     const headline = res ? `${SIDE_COLORS[res.winner].name.toUpperCase()} VICTORY` : replay.crab ? 'CRAB VICTORY' : 'END OF THE REPLAY';
     layer.add(plaque(this, middle, y, headline, res ? (res.winner === 'union' ? 'blue' : 'red') : 'brown', { size: 32, centred: true }));
-    const says = res ? `${SIDE_COLORS[res.winner].name} victory on turn ${replay.turn}. ${res.detail}` : replay.crab ? `The giant crab beat everybody on turn ${replay.turn}.` : `The battle was not over yet on turn ${replay.turn}.`;
+    const says = res ? `${SIDE_COLORS[res.winner].name} victory on turn ${replay.turn}. ${inTime(res.detail)}` : replay.crab ? `The giant crab beat everybody on turn ${replay.turn}.` : `The battle was not over yet on turn ${replay.turn}.`;
     layer.add(this.add.text(middle, y + 48, says, { ...lettering(20), color: INK, align: 'center', lineSpacing: 3 }).setOrigin(0.5, 0).setWordWrapWidth(w - 70));
     if (this.film) {
       const { film } = this;
@@ -1700,7 +1702,7 @@ export class BattleScene extends Phaser.Scene {
     const bottom = y + 36 + SCENE_H * 2 + 4;
     if (award) this.showAward(layer, award, res.winner, rx, y + 124, rw);
     layer.add(plaque(this, GAME_W / 2, y, headline, res.winner === 'union' ? 'blue' : 'red', { size: 36, centred: true }));
-    let sub = res.reason === 'lesson' ? res.detail : `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${res.detail}`;
+    let sub = res.reason === 'lesson' ? res.detail : `${SIDE_COLORS[res.winner].name} victory on turn ${this.state.turn}. ${inTime(res.detail)}`;
     if (crabbed) sub += `\n\nThe giant crab came up in this battle, so it does not count: ${lost ? 'no harm done.' : human.length === 1 ? 'you won, but there is no medal for it.' : 'nothing is won or lost by it.'}${this.campaign ? ' The campaign goes on as if it had not been fought, so you can fight it again.' : ''}`;
     layer.add(this.add.text(rx, y + 40, sub, { ...lettering(award ? 18 : 22), color: INK, lineSpacing: 3 }).setWordWrapWidth(rw));
     const again: BattleOptions = { battle: this.battleId, mode: this.playMode, campaign: this.campaign, plan: this.plan, annihilation: this.annihilation, advanced: this.advanced };
@@ -2732,7 +2734,7 @@ export class BattleScene extends Phaser.Scene {
     // the note, over the battle log
     const x = PANEL_X + 6;
     const w = PANEL_W - 12;
-    const said = this.add.text(x + 16, 0, end.note, { ...lettering(14), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 32);
+    const said = this.add.text(x + 16, 0, inTime(end.note), { ...lettering(14), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 32);
     const h = Math.max(said.height + (move.uncertain ? 66 : 52) + 8, 110);
     const y = GAME_H - 72 - (this.stepText ? STEPPER : 4) - h;
     this.historyBox = { x, y, w, h };
@@ -2740,7 +2742,7 @@ export class BattleScene extends Phaser.Scene {
     this.historyNote = note;
     layer.add(note);
     note.add(panel(this, x, y, w, h));
-    note.add(this.add.text(x + 16, y + 11, `What really happened · ${move.time}`, { ...lettering(13, 'bold'), color: '#8a5a00' }));
+    note.add(this.add.text(x + 16, y + 11, `What really happened · ${inTime(move.time)}`, { ...lettering(13, 'bold'), color: '#8a5a00' }));
     note.add(said.setY(y + 32));
     const hint = !move.path.length ? 'It was here at this point.' : short ? 'The dot is as far as it can get this turn.' : 'The gold line leads to where it went.';
     note.add(
@@ -2906,16 +2908,6 @@ export class BattleScene extends Phaser.Scene {
 
   /** On a touch screen, in place of Esc: there when there is something to go back from. */
   private backBtn: Button | null = null;
-  private keysHint: Phaser.GameObjects.Text | null = null;
-  private keysWords = '';
-  private keysNamed = 0;
-
-  /** The keys at the top of the screen, as the player set them, or the buttons of a controller. */
-  private nameKeys() {
-    this.keysNamed = controlsVersion();
-    if (!this.film) this.keysHint?.setText(withKeys(this.keysWords));
-  }
-
   // for a controller (ui/gamepad.ts)
   padPlace(): PadPlace {
     return this.player ? 'replay' : 'battle';
@@ -2933,7 +2925,8 @@ export class BattleScene extends Phaser.Scene {
 
   private refreshBack() {
     this.backBtn?.setVisible(touching() && this.canGoBack);
-    this.keysHint?.setVisible(!touching() || !!this.film);
+    // it lies over the weather
+    this.weatherTile?.setAlpha(this.backBtn?.visible ? 0 : 1);
   }
 
   private momentText: Phaser.GameObjects.Text | null = null;
@@ -2943,43 +2936,36 @@ export class BattleScene extends Phaser.Scene {
   private tellTime() {
     const now = timeOf(this.state);
     this.timeDial?.show(now);
-    const t = this.momentText?.setText(momentInWords(this.state).replace('  ·  ', '\n')).setX(now ? DATE_X : 14);
+    const t = this.momentText?.setText(inTime(momentInWords(this.state)).replace('  ·  ', '\n')).setX(now ? DATE_X : 14);
     t?.setScale(Math.min(1, (now ? DATE_W : DATE_X + DATE_W - 14) / t.width));
   }
 
   private buildTopBar() {
     this.add.rectangle(0, 0, GAME_W, 44, 0x2b2419).setOrigin(0);
     this.tallyText = null;
-    // from the left: the dial, the date over the hour, both kept current by refreshPanel, the weather, and the battle's name in the middle
-    this.timeDial = this.testing ? null : this.add.existing(new TimeDial(this, 4 + TimeDial.WIDTH / 2, -1).enlarge());
+    // from the left: the dial, the date over the hour, both kept current by refreshPanel, the battle's name in the middle, and the weather
+    this.timeDial = this.testing ? null : this.add.existing(new TimeDial(this, 4 + TimeDial.WIDTH / 2, -1));
+    if (this.timeDial) this.tipUnder(4, TimeDial.WIDTH, () => this.timeWords());
     this.momentText = this.testing ? null : this.add.text(DATE_X, 23, '', { ...lettering(16), color: '#cdbf98', lineSpacing: 1 }).setOrigin(0, 0.5);
     this.tellTime();
-    this.weatherTile = this.testing || !this.state.sky ? null : this.buildWeather(DATE_X + DATE_W + 8, 3);
     const under = this.testing || this.film ? '' : this.player ? 'Replay' : advancedRules(this.state) ? 'Advanced rules' : '';
-    const name = this.add.text(14, under ? 3 : 11, this.testing ? `${this.state.scenario.title}  ·  ` : this.state.scenario.title, { ...lettering(20, 'bold'), color: '#efe3c2' });
-    if (!this.testing) {
-      const middle = this.film?.middle ?? GAME_W / 2;
-      name.setX(Math.max(DATE_X + DATE_W + 8 + WeatherTile.width(false) + 10, middle - name.width / 2));
-      if (under) this.add.text(name.x + name.width / 2, 27, under, { ...lettering(12), color: '#cdbf98' }).setOrigin(0.5, 0);
-    }
+    const title = this.state.scenario.title;
+    const middle = this.film?.middle ?? GAME_W / 2;
+    let nameEnd: number;
+    if (this.testing) {
+      // in a balance test the count follows the battle's name
+      const name = this.add.text(14, 11, `${title}  ·  `, { ...lettering(20, 'bold'), color: '#efe3c2' });
+      nameEnd = name.x + name.width;
+      this.buildTally(nameEnd, name.y + 1);
+    } else nameEnd = plaque(this, middle, 21, title, 'brown', { size: under ? 17 : 19, centred: true, max: 2 * (middle - DATE_X - DATE_W - 10), under }).right;
     const right = this.film ? this.film.middle * 2 - 14 : GAME_W - 134 - (BTN_W + 8) - 12;
-    const hint = this.add
-      .text(right, this.film ? 11 : 14, this.film ? (this.film.options.address ? 'uncivil.zaptillion.net' : '') : withKeys(this.keysWords = this.player ? '{pause}: pause or play' : 'Click unit: select  ·  Click enemy: its range  ·  {back}: back  ·  {endTurn}: end turn  ·  {undo}: undo'), {
-        ...lettering(this.film ? 20 : 13),
-        color: '#cdbf98',
-      })
-      .setOrigin(1, 0);
-    // in a balance test the count follows the battle's name
-    if (this.testing) this.buildTally(name.x + name.width, name.y + 1);
-    const tally = this.tallyText as Phaser.GameObjects.Text | null;
-    const nameEnd = tally ? tally.x + tally.width : name.x + name.width;
-    // shrink the hint to stay clear of a long battle name, or leave it out
-    const room = right - (nameEnd + 20);
-    if (room < hint.width) {
-      if (room < hint.width * 0.7) hint.setText(withKeys(this.keysWords = '{back}: back  ·  {endTurn}: end turn  ·  {undo}: undo'));
-      hint.setScale(Math.min(1, room / hint.width));
+    // the weather is in the same place in every battle, but for one with a very long name
+    const weatherX = Math.max(middle + WEATHER_X, nameEnd + 12);
+    this.weatherTile = this.testing || !this.state.sky ? null : this.buildWeather(weatherX, 3);
+    if (this.film?.options.address) {
+      const address = this.add.text(right, 22, 'uncivil.zaptillion.net', { ...lettering(20), color: '#cdbf98' }).setOrigin(1, 0.5);
+      address.setScale(Math.min(1, (right - weatherX - (this.weatherTile ? this.weatherTile.width + 14 : 0)) / address.width));
     }
-    this.keysHint = hint;
     this.backBtn = makeButton(this, right - 110, 3, 110, 38, 'Back', () => this.cancel(), { fontSize: 18 });
     this.refreshBack();
     if (this.film) return;
@@ -2987,11 +2973,15 @@ export class BattleScene extends Phaser.Scene {
     else addToggle(this, GAME_W - 134 - (BTN_W + 8), 8, null, () => 'Main menu', () => this.askToLeave());
   }
 
-  /** The weather, in the top bar. Point at it for what it does to the battle. */
-  private buildWeather(x: number, y: number): WeatherTile {
-    const tile = this.add.existing(new WeatherTile(this, x, y));
-    tile.show(this.state);
-    const zone = this.add.zone(x, y, tile.width, tile.height).setOrigin(0).setInteractive();
+  /** What the dial says when it is pointed at. */
+  private timeWords(): string[] {
+    const now = timeOf(this.state);
+    return now ? [`${now.part[0].toUpperCase()}${now.part.slice(1)}${now.clock ? `  ·  about ${inTime(now.clock)}` : ''}`] : [];
+  }
+
+  /** Words on paper under a part of the top bar, from `x` on and `w` wide, while it is pointed at. */
+  private tipUnder(x: number, w: number, words: () => string[]) {
+    const zone = this.add.zone(x, 0, w, 44).setOrigin(0).setInteractive();
     let tip: Phaser.GameObjects.Container | null = null;
     const hide = () => {
       tip?.destroy();
@@ -2999,11 +2989,20 @@ export class BattleScene extends Phaser.Scene {
     };
     onPoint(zone, () => {
       hide();
-      const t = this.add.text(x + 8, 56, weatherWords(this.state).join('\n'), { ...lettering(14), color: INK, lineSpacing: 2 });
+      const lines = words();
+      if (!lines.length) return;
+      const t = this.add.text(x + 8, 56, lines.join('\n'), { ...lettering(14), color: INK, lineSpacing: 2 });
       const bg = this.add.rectangle(x, 48, t.width + 16, t.height + 16, PAPER_FILL).setOrigin(0).setStrokeStyle(1.5, 0x2b2419);
       tip = this.add.container(0, 0, [bg, t]).setDepth(210);
     }, hide);
     zone.once('destroy', hide);
+  }
+
+  /** The weather, in the top bar. Point at it for what it does to the battle. */
+  private buildWeather(x: number, y: number): WeatherTile {
+    const tile = this.add.existing(new WeatherTile(this, x, y));
+    tile.show(this.state);
+    this.tipUnder(x, tile.width, () => weatherWords(this.state));
     return tile;
   }
 
@@ -3029,7 +3028,7 @@ export class BattleScene extends Phaser.Scene {
       // the options can change the voices in the middle of a battle (update redraws the units for a new style)
       refresh: () => {
         this.voiceLabel?.setText(inWords(this.voiceLabelText()));
-        this.nameKeys();
+        this.tellTime();
       },
       end: () => this.askToEnd(),
       labels: () => labelKinds(this.ownSide, this.state),
@@ -4048,7 +4047,7 @@ export class BattleScene extends Phaser.Scene {
     const before = this.dialogLine;
     const next = this.dialogQueue.shift();
     // the tutorial's instructions, not what anyone in the battle says
-    const line = next && this.state.scenario.tutorial && next.speaker === 'narrator' ? { ...next, text: this.forPhone(inWords(next.text)) } : next;
+    const line = next && this.state.scenario.tutorial && next.speaker === 'narrator' ? { ...next, text: this.forPhone(inWords(next.text)) } : next && { ...next, text: inTime(next.text) };
     for (const t of this.linePulses) t.stop();
     this.linePulses = [];
     this.dialogLayer.removeAll(true);
@@ -4204,7 +4203,7 @@ export class BattleScene extends Phaser.Scene {
   /** A note's dialog box shows the unit, with its commander's portrait if there is one. */
   private noteHeading({ unit, move }: { unit: Unit; move: HistoricalMove }): Character {
     const own = this.state.scenario.characters.find((c) => c.units?.length === 1 && c.units[0] === unit.id);
-    const title = `${unit.leader}  ·  What really happened, ${move.time}${move.uncertain ? '  ·  Partly a guess: our sources say little' : ''}`;
+    const title = `${unit.leader}  ·  What really happened, ${inTime(move.time)}${move.uncertain ? '  ·  Partly a guess: our sources say little' : ''}`;
     return { id: own?.id ?? unit.id, name: unit.name, title, side: unit.side, units: [unit.id] };
   }
 
@@ -4279,7 +4278,6 @@ export class BattleScene extends Phaser.Scene {
       this.rebuildUnits();
       this.refreshInfo();
     }
-    if (this.keysNamed !== controlsVersion()) this.nameKeys();
     if (!this.dialogResolve || !this.lineTimer) return;
     const skipping = (this.telling && this.skippingStory()) || (this.note !== null && getSkipNotes()) || (!!this.player && !this.replayTalk);
     if (skipping && !this.optionsOpen()) {

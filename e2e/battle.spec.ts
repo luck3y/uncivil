@@ -398,16 +398,17 @@ test("a unit clicked while the computer plays stays in the side panel, wherever 
   if (await game.unit(other.id)) expect(await panel()).toEqual({ unit: other.id, told: true });
 });
 
-test('the dial of the time of day is shown large while the mouse is on it', async ({ game }) => {
+test('the dial says what time it is when it is pointed at, on the clock that the player chose', async ({ game }) => {
   await game.option('Skip dialog');
   await game.start(BATTLE, 'Command the Union');
   await game.press('To battle');
   await game.ready();
-  const small = await game.whereIs('Morning');
-  const large = /^Morning · about 11 AM$/;
-  expect(await game.shows(large)).toBe(false);
-  await game.pointAt(small.x, small.y);
-  await game.sees(large);
+  await game.sees(/^March 28, 1862 about 11:00$/);
+  expect(await game.shows(/Morning/)).toBe(false);
+  await game.pointAt(48, 20);
+  await game.sees(/^Morning · about 11:00$/);
   await game.pointAt(640, 400);
-  await expect.poll(() => game.shows(large), { message: 'the large dial is gone' }).toBe(false);
+  await expect.poll(() => game.shows(/Morning/), { message: 'the words are gone' }).toBe(false);
+  await game.option('12H');
+  await game.sees(/^March 28, 1862 about 11 AM$/);
 });

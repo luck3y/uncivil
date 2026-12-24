@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { momentInWords, timeOf, partOfDay, onDial } from '../src/engine/clock';
+import { momentInWords, timeOf, partOfDay, onDial, to24 } from '../src/engine/clock';
 import { createGame, isNight } from '../src/engine/rules';
 import { BATTLES, findBattle } from '../src/scenario/index';
 import { randomBattle, STARTS } from '../src/scenario/random';
@@ -86,4 +86,10 @@ it('the hand of the dial goes from six over twelve to six, by day and by night',
   // a long summer day, and a long winter night
   expect([5, 19.25].map((h) => onDial(h, false))).toEqual([0, 1]);
   expect([17, 7].map((h) => onDial(h, true))).toEqual([0, 1]);
+});
+
+it('tells the time on the clock of 24 hours', () => {
+  expect(['5:30 PM', '8 AM', '12:40 AM', '12:15 PM', 'July 1, 10:30 AM', 'Noon', 'From 4:40 AM to 6 PM'].map(to24)).toEqual(['17:30', '08:00', '00:40', '12:15', 'July 1, 10:30', 'Noon', 'From 04:40 to 18:00']);
+  // every time in the battles is written in a way that it knows
+  for (const b of BATTLES) for (const t of b.history?.times ?? []) expect(to24(t), b.title).not.toMatch(/[AP]\.?M\b/i);
 });

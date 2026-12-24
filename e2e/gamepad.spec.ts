@@ -53,9 +53,8 @@ test('a battle is played with a controller: orders, back, and the end of the tur
   await expect.poll(() => game.shows('Wait')).toBe(false);
   await press(game, 'B');
   await game.ready();
-  // the texts name its buttons
-  await game.sees(/Y: end turn/);
   await press(game, 'Y');
+  // the texts name its buttons
   await game.press('End turn anyway (Y)');
   await expect.poll(() => game.battle((b) => b.state.turn), { timeout: 30_000 }).toBe(2);
 });

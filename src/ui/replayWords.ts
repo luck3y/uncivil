@@ -5,11 +5,12 @@ import type { Replay } from '../replay';
 import { findBattle } from '../scenario/index';
 import { aboutBattle } from './battleSearch';
 import { search } from './search';
+import { getTimeFormat } from './settings';
 import { SIDE_COLORS } from './theme';
 
 export const titleOf = (r: Replay) => findBattle(r.battle)?.title ?? r.battle;
 
-export const whenOf = (r: Replay) => new Date(r.when).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+export const whenOf = (r: Replay) => new Date(r.when).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', hourCycle: getTimeFormat() === '24' ? 'h23' : 'h12' });
 
 /** How it came out, in two or three words: for the player if there was one. */
 export function outcome(r: Replay): string {

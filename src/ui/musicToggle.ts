@@ -17,9 +17,12 @@ import {
   getBalanceTest,
   getScreenShake,
   getTurnSpeed,
+  getTimeFormat,
   setScreenShake,
   setTurnSpeed,
+  setTimeFormat,
   type TurnSpeed,
+  type TimeFormat,
   setBalanceTest,
   getCrabby,
   canDespawn,
@@ -172,6 +175,8 @@ const REPO_URL = 'https://github.com/luck3y/uncivil';
 
 const TURN_CHOICES: [TurnSpeed, string][] = [['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']];
 
+const TIME_CHOICES: [TimeFormat, string][] = [['24', '24H'], ['12', '12H']];
+
 /** Whether dialog is typed out, and what that is called. */
 const DIALOG_STYLES: [boolean, string][] = [[true, 'Typewriter'], [false, 'Instant']];
 
@@ -193,6 +198,7 @@ const HELP: Record<string, string> = {
   Controls: 'Your own keys for everything that has one.',
   'Label colors': 'Your own colors for the labels that tell units apart: the letter of the side, and the flags of the corps, for your units and for the enemy.',
   'Computer turns': 'How fast the computer\'s units move and fight. Fast: three times as fast. Instant: at once and without a sound; the battle log tells what they did. What is said still waits for you, and the tutorial and replays are not changed.',
+  'Time format': 'How times of day are shown, everywhere in the game. 24H: 17:30. 12H: 5:30 PM.',
   'Screen shake': 'Cannon fire, explosions and giant crabs shake the screen. Turn it off if that bothers you.',
   Computer: 'How well the computer plays against you.',
   'Despawn crab': 'Sends one giant crab back into the ground each time it is pressed, the newest first, or calls off one that is on its way. A crab on the field goes on the crabs\' own turn, at the end of the side\'s turn, instead of acting. Once the last is gone the battle goes on where it stopped, though it still does not count.',
@@ -490,7 +496,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   const voices = canSpeak(); // without text-to-speech everyone mumbles, so there is nothing to choose
   const crabs = canDespawn(); // Despawn crab shows only while there is one
   const phone = hasTouch || phoneLayout(); // no use to a computer with a mouse
-  const order = ['music', 'sounds', 'speech', '-', 'dialog', 'history', 'colors', '-', 'style', 'shake', 'controls', ...(phone ? ['phone'] : []), 'computer', 'turns', 'rules', '-', 'crabby', ...(crabs ? ['despawn'] : [])];
+  const order = ['music', 'sounds', 'speech', '-', 'dialog', 'history', 'colors', '-', 'style', 'time', 'shake', 'controls', ...(phone ? ['phone'] : []), 'computer', 'turns', 'rules', '-', 'crabby', ...(crabs ? ['despawn'] : [])];
   const at: Record<string, number> = {};
   const lines: number[] = [];
   // rows close enough together that the whole panel, link and all, fits on the screen
@@ -648,6 +654,10 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
     addColorChoice(scene, sub, subX + sliderX, row(0) - 13, w - sliderX - 28, 26); // its list lies over the rest
   });
 
+  const retime = (f: TimeFormat) => {
+    setTimeFormat(f);
+    battle?.refresh();
+  };
   const chooseButton = (cy: number, fn: () => void) => makeButton(scene, x + sliderX, cy - 13, 80, 26, 'Choose', fn, { fontSize: 13 });
 
   const styleValue = valueText(at.style);
@@ -672,6 +682,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   pickRow(at.computer, 'Difficulty', DIFFICULTIES.map((d) => [d, difficultyName(d)] as [Difficulty, string]), getDifficulty, setDifficulty);
 
   pickRow(at.turns, 'Computer turns', TURN_CHOICES, getTurnSpeed, setTurnSpeed);
+  pickRow(at.time, 'Time format', TIME_CHOICES, getTimeFormat, retime);
 
   // the advanced rules: a list of them beside the panel, each with its own tick box
   const rulesValue = valueText(at.rules);
@@ -865,6 +876,10 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
       flip(row(3), 'Skip dialog', getSkipDialog, setSkipDialog);
       flip(row(4), 'Historical mode', getHistorical, setHistorical);
       flip(row(5), 'Skip historical notes', getSkipNotes, setSkipNotes);
+      words(row(6), 'Time format', TIME_CHOICES, getTimeFormat, (f) => {
+        setTimeFormat(f);
+        battle?.refresh();
+      }); // here for want of room on the page of the game
     },
     Game: () => {
       words(row(0), 'Difficulty', DIFFICULTIES.map((d) => [d, difficultyName(d)] as [Difficulty, string]), getDifficulty, setDifficulty);
@@ -929,7 +944,7 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
 
   const rowsOn: Record<PhonePage, () => number> = {
     Sound: () => (canSpeak() ? 4 : 3),
-    Dialog: () => 6,
+    Dialog: () => 7,
     Game: () => 7,
     Rules: () => (ruleCount() * ruleStep()) / ROW + (fixed ? 0.9 : 0.4),
     Extras: () => (battle ? 4 : 3),
