@@ -44,7 +44,11 @@ for (const id of ['fort-donelson-1862', 'fort-sumter-1861', 'mobile-bay-1864']) 
         s.refreshInfo();
         const end = s.infoText.y + s.infoText.height;
         return end > s.lossText.y + (s.lossText.visible ? 0 : 19); // the log is that much lower
-      }).map((u) => u.id);
+      }).map((u) => {
+        s.hover = { x: u.x, y: u.y };
+        s.refreshInfo();
+        return `${u.id} ends at ${Math.round(s.infoText.y + s.infoText.height)}: ${s.infoText.getWrappedText(s.infoText.text).join(' / ')}`;
+      });
     });
     expect(over).toEqual([]);
   });

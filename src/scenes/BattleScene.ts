@@ -3155,7 +3155,7 @@ export class BattleScene extends Phaser.Scene {
       const blind = blindFire(this.state, focus);
       if (blind) out.push(`Fires over the hill: -${Math.round(blind.cut * 100)}% damage beyond ${attackRange(this.state, focus, focus, false).max} tiles, and no firing back that far`);
       const hot = Math.round(fireChance(this.state, focus) * 100);
-      if (hot) out.push(`Hot shot: ${hot}% chance that a hit starts a fire`);
+      if (hot) out.push(`Hot shot: ${hot}% to start a fire`);
       if (usesPowder(this.state, focus) && !powderLeft(this.state)) out.push('No powder left: cannot fire');
       if (isRam(this.state, focus)) out.push(`Ram: x${RAM_BONUS} damage to a ship beside her`);
       if (this.state.scenario.rifles?.includes(focus.id)) out.push('Three rifles each: fires back at full strength');
@@ -3216,14 +3216,14 @@ export class BattleScene extends Phaser.Scene {
     // smaller if need be, to stay clear of the log
     this.infoText.setText(inWords(out.join('\n'))).setY(top);
     const room = MAP_Y + INFO_END - 8 - top;
-    for (const size of [17, 16, 15, 14, 13, 12]) if (this.infoText.setFontSize(size).height <= room) break;
+    for (const size of [17, 16, 15, 14, 13, 12]) if (this.infoText.setLineSpacing(size > 12 ? 3 : 0).setFontSize(size).height <= room) break;
     // a unit with very much to say gets the line of the casualties too
     const clear = this.infoText.y + this.infoText.height <= MAP_Y + INFO_END;
     this.lossLine.setVisible(clear);
     this.lossText.setVisible(clear);
     this.linkNames(out, links);
-    // always as low as under two lines, so that it stays put while the pointer wanders over the map
-    const list = !focus && !crab ? Math.max(top + 50, this.infoText.y + this.infoText.height + 12) : null;
+    // always as low as under two lines, so that it stays put while the pointer wanders over the map, or over the list itself: a list that moves is drawn anew, and forgets what is pointed at
+    const list = !focus && !crab ? Math.max(top + 62, this.infoText.y + this.infoText.height + 12) : null;
     this.showRoster(list);
     this.groundLine.setVisible(list !== null && !!h).setY((list ?? 0) - 8);
   }
