@@ -9,7 +9,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   workers: 2, // each keeps several processors busy, drawing without a graphics card
-  retries: process.env.CI ? 1 : 0, // one that then passes is listed as flaky
+  retries: 0, // one that fails now and then has to be seen, and mended
   reporter: process.env.CI ? [['list'], ['github'], ['json', { outputFile: 'screen-results.json' }]] : 'list',
   outputDir: 'e2e-results',
   use: {

@@ -4,6 +4,7 @@
 [![Nightly tests](https://github.com/luck3y/uncivil/actions/workflows/tests.yml/badge.svg?event=schedule)](https://github.com/luck3y/uncivil/actions/workflows/tests.yml)
 [![Screen tests](https://github.com/luck3y/uncivil/actions/workflows/screens.yml/badge.svg)](https://github.com/luck3y/uncivil/actions/workflows/screens.yml)
 [![Nightly screen tests](https://github.com/luck3y/uncivil/actions/workflows/nightly-screens.yml/badge.svg)](https://github.com/luck3y/uncivil/actions/workflows/nightly-screens.yml)
+[![Security](https://github.com/luck3y/uncivil/actions/workflows/security.yml/badge.svg)](https://github.com/luck3y/uncivil/actions/workflows/security.yml)
 [![GitHub Pages](https://img.shields.io/github/deployments/luck3y/uncivil/github-pages?label=GitHub%20Pages)](https://github.com/luck3y/uncivil/deployments)
 [![Game online](https://img.shields.io/website?url=https%3A%2F%2Funcivil.zaptillion.net&label=game&up_message=online&down_message=offline)](https://uncivil.zaptillion.net)
 [![Live version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Funcivil.zaptillion.net%2Fversion.json&query=%24.commit&label=live%20version)](https://uncivil.zaptillion.net)
