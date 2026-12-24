@@ -4,7 +4,7 @@ import { nextAIAction } from '../src/engine/ai';
 import { packState, unpackState } from '../src/engine/keep';
 import { attack, endTurn, reachableTiles } from '../src/engine/rules';
 import type { GameState, Scenario, UnitType } from '../src/engine/types';
-import { BURN_ROUNDS, canBurn, FIRE_CHANCE } from '../src/engine/wildfire';
+import { BURN_ROUNDS, burnDown, canBurn, FIRE_CHANCE, SPREAD_CHANCE } from '../src/engine/wildfire';
 import { field, the, u } from './field';
 
 /** Union guns two tiles from a Confederate on `ground`, with somebody else on each side. */
@@ -81,6 +81,20 @@ describe('a fire', () => {
   it('leaves burnt woods, and nothing of spiked logs', () => {
     const left = (ground: string) => { const s = alight(lines(ground)); for (let n = 0; n < 2 * BURN_ROUNDS; n++) endTurn(s); return s.terrain[0][2]; };
     expect([left('f'), left('o'), left('k')]).toEqual(['burnt', 'ruins', 'plain']);
+  });
+
+  it('spreads to one in four of the tiles next to it that can burn, and to no others', () => {
+    let [caught, objective] = [0, 0];
+    for (let i = 0; i < 2000; i++) {
+      const s = alight(field(['.f.', 'oth', '.k.'], [u('me', 'union', 0, 0), u('foe', 'confederate', 2, 0)], { objectives: [{ id: 'mill', name: 'The mill', x: 0, y: 1, owner: 'confederate', capturedBy: 'union' }] }), 'union', 1, 1);
+      s.rngState = 7919 * i + 1; // the same dice every time
+      const spread = burnDown(s);
+      if (spread.some((p) => p.x === 1 && p.y === 2)) caught++; // the logs
+      objective += spread.filter((p) => p.x !== 1 || p.y !== 2).length; // the woods are not dry, the hill is bare, the mill is the objective
+      expect(s.ablaze!.map((f) => f.turns)).toEqual(spread.length ? [BURN_ROUNDS - 1, BURN_ROUNDS] : [BURN_ROUNDS - 1]);
+    }
+    expect(Math.abs(caught / 2000 - SPREAD_CHANCE)).toBeLessThan(0.03);
+    expect(objective).toBe(0);
   });
 
   it('is still burning in a saved battle, and what burnt down stays so', () => {

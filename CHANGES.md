@@ -6,7 +6,7 @@ The major changes to how the game plays, the latest first. The main menu shows t
 
 - An army that is wiped out has lost, even with reinforcements still on the way
 - One last counterattack: when an objective falls, the battle is not over at once. The other side has its next turn to drive the enemy off and stand on the place itself, and if it does, the battle goes on
-- Fire: a hit by artillery, horse artillery or mortars can set houses and spiked logs on fire, and dry woods at Shiloh, Chancellorsville and the Wilderness. Nobody can go in, whoever stays is hurt, and after 3 rounds the cover is gone
+- Fire: a hit by artillery, horse artillery or mortars can set houses and spiked logs on fire, and dry woods at Shiloh, Chancellorsville and the Wilderness. It can spread to the tiles next to it. Nobody can go in, whoever stays is hurt, and after 3 rounds the cover is gone
 - Forrest and A. P. Hill now make their units faster (+1 move) instead of hitting harder, and Henry Hunt gives the Union's guns +1 range at Malvern Hill, Fredericksburg and Gettysburg
 - Spiked logs: engineers can set them on open ground, and clear them away. Men on foot push through slowly and are hit harder there, and horses, guns and wagons cannot cross
 - Dismounted cavalry is now a standard rule, on unless you turn it off: cavalry can get down and take objectives on foot

@@ -1195,6 +1195,7 @@ export class BattleScene extends Phaser.Scene {
     if (info.scorched?.length) await this.showBurns(info.scorched);
     this.repaintMap(); // what has burnt down
     this.rebuildUnits();
+    for (const p of info.spread ?? []) this.popText(centerX(p.x), centerY(p.y) - 10, 'Fire!', '#ff8c42');
     this.refreshPanel();
     if (this.state.result) return this.gameOver();
     await this.beginTurn(info.events, info.arrived);

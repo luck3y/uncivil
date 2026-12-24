@@ -800,6 +800,8 @@ export interface TurnStartInfo {
   events: ScenarioEvent[];
   /** Units of the side whose turn ended that a fire hurt. */
   scorched?: Scorched[];
+  /** Tiles that a fire has spread to. */
+  spread?: Point[];
 }
 
 /** End the active side's turn and start the next one. */
@@ -857,10 +859,10 @@ export function endTurn(state: GameState): TurnStartInfo {
     }
   }
   blazeTurn(state);
-  burnDown(state);
+  const spread = burnDown(state);
   checkVictory(state);
   const events = state.result ? [] : fireEvents(state, 'turnStart');
-  return { arrived, events, scorched };
+  return { arrived, events, scorched, spread };
 }
 
 // ---------------------------------------------------------------------------
