@@ -773,7 +773,7 @@ On the menus the two armies across the field fire now and then: a cannon or two,
 
 ## Tests
 
-`npm test` runs the tests in `tests/` with [Vitest](https://vitest.dev), without a browser. GitHub runs them on every push to `main` and every pull request, beside the build, and the site is only published when both pass (`.github/workflows/deploy.yml`). They also run every night (`.github/workflows/tests.yml`).
+`npm test` runs the tests in `tests/` with [Vitest](https://vitest.dev), without a browser. GitHub runs them on every push to `main` and every pull request, beside the build, and the site is only published when both pass (`.github/workflows/deploy.yml`). They also run every night (`.github/workflows/tests.yml`). Each run's summary page on GitHub has a table of every test.
 
 - `rules.test.ts`: moving, fighting, capturing, winning, engineers, ambulances and undo, on small maps made for each test (`field.ts`).
 - `progress.test.ts`: campaigns, medals, profiles and save files.

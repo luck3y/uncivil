@@ -22,5 +22,15 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --prefer-offline --no-audit --no-fund
-      # verbose lists every test by name; github-actions marks the failures and writes the summary
-      - run: npm test -- --reporter=verbose --reporter=github-actions
+      # verbose lists every test by name; github-actions marks the failures; junit is for the report
+      - run: npm test -- --reporter=verbose --reporter=github-actions --reporter=junit --outputFile.junit=test-results.xml
+      # A table of every test on the run's summary page, also when some have failed.
+      # Not one of GitHub's own actions, so it is pinned to a commit: v3.3.3
+      - if: ${{ !cancelled() && hashFiles('test-results.xml') != '' }}
+        uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13
+        with:
+          name: Test results
+          report-title: Test results
+          path: test-results.xml
+          reporter: jest-junit
+          fail-on-error: false # npm test has already done that
