@@ -65,6 +65,7 @@ import {
 import { otherSide, type Character, type DialogLine, type GameState, type Point, type ScenarioEvent, type Side, type TutorialStep, type Unit, type UnitType, type Work } from '../engine/types';
 import { music } from '../audio/music';
 import { remark } from '../scenario/remarks';
+import { breakingPoint } from '../engine/why';
 import { CRAB_BAR, makeCrabBar } from '../ui/crabBar';
 import { makeEvalBar } from '../ui/evalBar';
 import { enemyNear, marchLegs, marchStop, marchStops, routePath, stopsLeft, takesAt } from '../engine/march';
@@ -2890,6 +2891,7 @@ export class BattleScene extends Phaser.Scene {
     this.headerText = this.add.text(x + 16, MAP_Y + 14, '', { ...lettering(22, 'bold'), color: INK });
     this.turnText = this.add.text(x + 16, MAP_Y + 44, '', { ...lettering(14), color: INK });
     this.barsG = this.add.graphics();
+    this.buildBreakTips();
     this.barText = this.add.text(x + 16, MAP_Y + 75, '', { ...lettering(13), color: INK, lineSpacing: 15 });
     this.routText = this.add.text(x + 16, MAP_Y + 124, '', { ...lettering(12), color: '#6b5d42' });
     this.objText = this.add.text(x + 16, MAP_Y + 145, '', { ...lettering(13), color: INK, lineSpacing: 2.5 }).setWordWrapWidth(w - 32);
@@ -3022,6 +3024,29 @@ export class BattleScene extends Phaser.Scene {
     this.holdText = this.objRows.length ? this.add.text(x, y + (this.objRows.length + first) * OBJ_LINE, '', { ...lettering(13), color: INK }) : null;
   }
 
+  /** Pointing at an army's bar says when it breaks, and how much more it can lose before that. */
+  private tellBreak: (() => void) | null = null;
+  private buildBreakTips() {
+    this.tellBreak = null;
+    if (this.film || this.state.scenario.tutorial || this.state.scenario.annihilation) return;
+    const layer = this.add.container(0, 0).setDepth(60).setName('break tip');
+    const help = makeHelp(this, layer, 300);
+    help.raise();
+    let over: Side | null = null;
+    this.tellBreak = () => {
+      if (over) help.show(PANEL_X - 6, MAP_Y + 83 + (over === 'union' ? 0 : 30), 'left', breakingPoint(this.state, over), this.phone.active ? this.cameras.main.worldView : undefined);
+      else help.hide();
+    };
+    (['union', 'confederate'] as Side[]).forEach((side, i) => {
+      const zone = this.add.zone(PANEL_X + 14, MAP_Y + 69 + i * 30, PANEL_W - 28, 28).setOrigin(0).setInteractive({ cursor: 'help' }).setName(`breaks ${side}`);
+      const point = (on: boolean) => () => {
+        over = on ? side : null;
+        this.tellBreak?.();
+      };
+      onPoint(zone, point(true), point(false));
+    });
+  }
+
   private refreshPanel() {
     // the night over the map, under the units, thins out toward dawn, or thickens at dusk
     const dark = this.state.scenario.dark;
@@ -3064,6 +3089,7 @@ export class BattleScene extends Phaser.Scene {
       lines.push(`${SIDE_COLORS[side].name} ${Math.round(frac * 100)}%`);
     });
     this.barText.setText(lines.join('\n'));
+    this.tellBreak?.();
     this.routText.setText(marks ? 'Below its black mark, an army loses.' : '');
 
     const lessons = this.state.scenario.tutorial?.steps.length;

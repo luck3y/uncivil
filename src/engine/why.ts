@@ -3,7 +3,7 @@
 
 import { UNIT_STATS } from './data';
 import type { End } from './lookahead';
-import { comingArrivals, contestHolder, fights, manhattan, strength } from './rules';
+import { canRout, comingArrivals, contestHolder, fights, inLine, manhattan, strength } from './rules';
 import type { GameState, Side } from './types';
 
 const SIDES: Side[] = ['union', 'confederate'];
@@ -35,6 +35,19 @@ function pressed(state: GameState): string[] {
       return near(o.capturedBy, o, true) > near(o.owner, o, false) ? [`${o.name}: more ${ARMY[o.capturedBy]} than ${ARMY[o.owner]} troops are near it.`] : [];
     })
     .slice(0, 2);
+}
+
+/** When an army breaks, and how much more it can lose before that: in health, and in units as strong as its average one now. */
+export function breakingPoint(state: GameState, side: Side): string {
+  const below = state.scenario.routThreshold[side];
+  if (!below) return 'Will not break or rout';
+  const left = strength(state, side);
+  const lose = Math.max(0, left - below * state.fielded[side]);
+  const units = state.units.filter((u) => u.side === side && inLine(u, state.scenario)).length;
+  const health = Math.max(1, Math.ceil(lose / 10));
+  const average = Math.max(1, Math.round((lose * units) / Math.max(1, left)));
+  const waits = canRout(state, side) ? '' : '\nNot before all of its men are up';
+  return `Will break or rout below ${Math.round(below * 100)}%\nAbout ${health} more health, or ${average} average unit${average === 1 ? '' : 's'}${waits}`;
 }
 
 /** `ends`: of the battles played on, or null while there are none. */

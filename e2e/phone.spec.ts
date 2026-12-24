@@ -29,3 +29,33 @@ test('a battle is played on a phone: orders to a unit, and the end of the turn',
   await game.sees(/^Turn 2 of 13 · Union to move/);
   await game.sees(/you win in 12\/13 turns/);
 });
+
+test.describe('with a finger', () => {
+  test.use({ hasTouch: true });
+
+  test("tapping an army's bar says when it breaks, in the part of the map in view", async ({ game }) => {
+    await game.start(/Glorieta/, 'Command the Union');
+    await game.press('To battle');
+    await game.listen();
+    await game.press('Menu');
+    await game.press('Objectives');
+    const bar = () => game.page.evaluate(() => {
+      const b = window.__game!.scene.getScene('battle') as unknown as Phaser.Scene & { phone: { cards: { goals: { camera: Phaser.Cameras.Scene2D.Camera; up: number } } } };
+      const z = b.children.getByName('breaks confederate') as Phaser.GameObjects.Zone;
+      const { camera: c, up } = b.phone.cards.goals;
+      const r = b.game.canvas.getBoundingClientRect();
+      const k = r.width / b.scale.width;
+      return { up, x: r.x + (c.x + (z.x + z.width / 2 - c.worldView.x) * c.zoom) * k, y: r.y + (c.y + (z.y + z.height / 2 - c.worldView.y) * c.zoom) * k };
+    });
+    await expect.poll(async () => (await bar()).up).toBe(1); // the card has slid in
+    const at = await bar();
+    await game.page.touchscreen.tap(at.x, at.y);
+    await game.sees(/^Will break or rout below 20% /);
+    const inView = await game.battle((b) => {
+      const tip = (b.children.getByName('break tip') as Phaser.GameObjects.Container).getBounds();
+      const view = b.cameras.main.worldView;
+      return tip.width > 0 && tip.left >= view.left && tip.right <= view.right && tip.top >= view.top && tip.bottom <= view.bottom;
+    });
+    expect(inView).toBe(true);
+  });
+});

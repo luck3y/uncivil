@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { playOn, toPlayOn, unionShare, type End } from '../src/engine/lookahead';
 import { createGame } from '../src/engine/rules';
-import { why } from '../src/engine/why';
+import { breakingPoint, why } from '../src/engine/why';
 import { BATTLES, findBattle } from '../src/scenario/index';
 import { remark } from '../src/scenario/remarks';
 
@@ -30,6 +30,19 @@ describe('why the eval bar stands where it does', () => {
     expect(says).toMatch(/Confederate army: 50% left/);
     expect(says).toContain(`${o.name}: the Union has taken 50% of it.`);
     expect(says).toContain(`If nobody has won by the end of turn ${s.scenario.turnLimit}, the ${s.scenario.turnLimitWinner === 'union' ? 'Union does' : 'Confederates do'}.`);
+  });
+
+  it('tells how much more an army can lose before it breaks', () => {
+    const s = start(BULL_RUN);
+    s.scenario = { ...s.scenario, noRoutWhileWaiting: [], routThreshold: { union: 0.35, confederate: 0 } };
+    const men = s.units.filter((u) => u.side === 'union' && u.type === 'infantry').slice(0, 10);
+    s.units = men;
+    for (const u of men) u.hp = 80;
+    s.fielded.union = 1000;
+    expect(breakingPoint(s, 'union')).toBe('Will break or rout below 35%\nAbout 45 more health, or 6 average units');
+    expect(breakingPoint(s, 'confederate')).toBe('Will not break or rout');
+    s.scenario.noRoutWhileWaiting = ['union'];
+    expect(breakingPoint(s, 'union')).toContain('Not before all of its men are up');
   });
 
   it('has something sensible to say in every battle', () => {

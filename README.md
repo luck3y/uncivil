@@ -439,7 +439,7 @@ the network for the page first, so an installed game updates in the same way. Th
 - **Ironclads and gunboats** keep to deep water. Both move and fire at 1–3 tiles. Ironclads are slow and shrug off rifle fire; wooden gunboats are faster and far easier to hurt. Guns on land are their real danger. Foote's ironclads stand off the Cumberland at Fort Donelson, beaten back by the water batteries the day before (the river is now drawn as deep water), and the timberclads Tyler and Lexington come up the Tennessee at Shiloh at 4 PM on the first day.
 - **Ordnance wagons** bring ammunition, and are only in battles fought by the **Ammunition** rule (see Advanced rules). The computer keeps them behind the units that have fired the most.
 - Engineers, signal corps, ambulances, ordnance wagons and boats don't count toward an army's strength.
-- **Rout:** a side whose strength falls below its rout line (black mark on the strength bars) flees and loses.
+- **Rout:** a side whose strength falls below its rout line (black mark on the strength bars) flees and loses. Pointing at a side's bar (on a phone, tapping it under Objectives) says where that line is, and about how much more health, or how many average units, it can lose before then.
 
 ## Victory conditions
 

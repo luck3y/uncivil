@@ -163,3 +163,20 @@ test('the battle log can be scrolled back, and returns to the latest with the ne
   });
   await game.sees(/Message 42 of/);
 });
+
+test("pointing at an army's bar says when it breaks", async ({ game }) => {
+  await game.option('Skip dialog');
+  await game.page.evaluate(() => window.__game!.scene.getScene('title').scene.start('battle', { battle: 'antietam-1862', mode: 'union' }));
+  await game.press('To battle');
+  await game.ready();
+  const at = await game.battle((b) => (['union', 'confederate'] as const).map((side) => {
+    const z = b.children.getByName(`breaks ${side}`) as Phaser.GameObjects.Zone;
+    return { x: z.x + z.width / 2, y: z.y + z.height / 2 };
+  }));
+  await game.pointAt(at[0].x, at[0].y);
+  await game.sees(/^Will break or rout below 15% About \d+ more health, or \d+ average units/);
+  await game.pointAt(at[1].x, at[1].y);
+  await game.sees(/^Will break or rout below 12% /);
+  await game.pointAt(640, 300);
+  await expect.poll(() => game.shows(/^Will break or rout/)).toBe(false);
+});
