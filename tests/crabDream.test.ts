@@ -1,6 +1,6 @@
 // The crab that sways to Beautiful Dreamer on a main menu left alone.
 import { describe, expect, it } from 'vitest';
-import { APPROACH_MS, CANNON_END, dreamAt } from '../src/ui/crabDreamPath';
+import { APPROACH_MS, CANNON_END, crackling, dreamAt } from '../src/ui/crabDreamPath';
 
 const steps = Array.from({ length: 301 }, (_, i) => dreamAt((i / 300) * APPROACH_MS));
 
@@ -27,5 +27,16 @@ describe('the crab on the horizon', () => {
     const [a, b] = [dreamAt(APPROACH_MS + 1000), dreamAt(APPROACH_MS + 3000)];
     expect(a.tall).toBe(b.tall);
     expect(a.tilt).not.toBe(b.tilt);
+  });
+
+  it('crackles with lightning now and then, for a moment, as it leans over', () => {
+    const at = Array.from({ length: 6000 }, (_, i) => i * 10); // a minute, in hundredths of a second
+    const lit = at.filter(crackling);
+    expect(lit.length / at.length).toBeGreaterThan(0.03);
+    expect(lit.length / at.length).toBeLessThan(0.1);
+    for (const ms of lit) expect(dreamAt(ms).tilt).toBeGreaterThan(3);
+    // it never flashes quickly: twice in a row at the most
+    const flashes = at.filter((ms) => crackling(ms) && !crackling(ms - 10));
+    for (const ms of flashes) expect(flashes.filter((o) => o >= ms && o < ms + 1000).length).toBeLessThanOrEqual(2);
   });
 });

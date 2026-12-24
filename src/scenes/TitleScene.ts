@@ -112,7 +112,7 @@ export class TitleScene extends Phaser.Scene {
       crabCameo(this, backdropPlace(phone));
     });
     // left alone for a while, it plays Beautiful Dreamer, and far away something sways to it
-    dreamWhenIdle(this, backdropPlace(phone), 1, () => this.menu === 'main' && this.input.enabled && !this.asking && !cameoShown() && !this.options?.());
+    dreamWhenIdle(this, backdropPlace(phone), -1, () => this.menu === 'main' && this.input.enabled && !this.asking && !cameoShown() && !this.options?.());
     const stopUpdates = watchUpdates(() => this.menu === 'main' && this.showMenu('main'));
     const stopFullscreen = watchFullscreen(() => this.menu === 'main' && this.showMenu('main'));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

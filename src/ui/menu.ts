@@ -34,7 +34,7 @@ export function drawBrush(scene: Phaser.Scene, at: { left: number; top: number; 
     const image = ctx.getImageData(0, 0, w, h);
     for (let i = 0; i < w * h; i++) {
       const [r, g, b] = image.data.subarray(i * 4, i * 4 + 3);
-      const inBrush = i % w > w * 0.8 && Math.floor(i / w) > h * 0.65 && Math.floor(i / w) < h * 0.95; // below that is the small print
+      const inBrush = i % w > w * 0.8 && Math.floor(i / w) > h * 0.65;
       if (!inBrush || r + g + b > 110) image.data[i * 4 + 3] = 0;
     }
     ctx.putImageData(image, 0, 0);
@@ -48,7 +48,7 @@ export function drawBrush(scene: Phaser.Scene, at: { left: number; top: number; 
 export function drawBackdrop(scene: Phaser.Scene, phone?: { left: number; w: number } | null) {
   if (scene.textures.exists(BACKDROP)) {
     scene.textures.get(BACKDROP).setFilter(Phaser.Textures.FilterMode.NEAREST);
-    const image = scene.add.image(0, 0, BACKDROP).setOrigin(0);
+    const image = scene.add.image(0, 0, BACKDROP).setOrigin(0).setDepth(-2); // with room in front of it for a visitor (crabDream.ts)
     const at = backdropPlace(phone);
     image.setPosition(at.left, at.top).setDisplaySize(GAME_W * at.scale, GAME_H * at.scale);
     return;

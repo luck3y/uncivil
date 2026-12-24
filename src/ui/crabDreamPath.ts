@@ -19,3 +19,9 @@ export function dreamAt(ms: number): { x: number; feet: number; tall: number; ti
   const beat = Math.sin((2 * Math.PI * ms) / SWAY_MS);
   return { x: CANNON_END + 6 + 0.55 * tall + beat * tall * 0.07, feet: 344 + 0.95 * tall, tall, tilt: beat * 5 };
 }
+
+/** Whether lightning is crackling over it: for a moment, with a flicker, as it leans over in every second sway. */
+export function crackling(ms: number): boolean {
+  const t = (ms % (2 * SWAY_MS)) - 1.25 * SWAY_MS;
+  return (t >= 0 && t < 110) || (t >= 180 && t < 900);
+}

@@ -1,29 +1,45 @@
 // When nobody has touched the main menu for a while, the music goes over to Beautiful Dreamer, and far away on the horizon
 // the crab sways to it. The longer it is left alone, the nearer it comes. At the first touch it is gone.
 
-import type * as Phaser from 'phaser';
+import * as Phaser from 'phaser';
 import { music } from '../audio/music';
-import { CRAB_FRAME, CRAB_KEY, CRAB_POSE } from './crab';
-import { dreamAt, QUIET_MS } from './crabDreamPath';
+import { CRAB_FRAME, CRAB_KEY, CRAB_LASER_POSE, CRAB_POSE, CRAB_ZAP, ZAP } from './crab';
+import { crackling, dreamAt, QUIET_MS } from './crabDreamPath';
 import { drawBrush } from './menu';
+
+/** The scale of the lightning pose, as a share of that of the others: as wide as the crab is in those, so that it still fits beside the cannon. */
+const LIT_SCALE = 107 / 239;
+const BOLT_EVERY = 110;
 
 const TOUCHES = ['mousemove', 'mousedown', 'pointerdown', 'touchstart', 'keydown', 'wheel'] as const;
 
-/** Watch the main menu. `free` says whether nothing else is going on in it, and `depth` puts the crab behind the buttons. */
+/** Watch the main menu. `free` says whether nothing else is going on in it, and `depth` puts the crab between the picture and all the rest. */
 export function dreamWhenIdle(scene: Phaser.Scene, picture: { left: number; top: number; scale: number }, depth: number, free: () => boolean) {
   let still = 0;
   let crab: Phaser.GameObjects.Image | null = null;
   let brush: Phaser.GameObjects.Image | null = null;
+  let boltAt = 0;
   let seen: { x: number; y: number } | null = null;
 
   const wake = () => {
-    still = 0;
+    still = boltAt = 0;
     if (!crab) return;
     const gone = crab;
     crab = null;
     music.play('title');
     scene.tweens.add({ targets: gone, alpha: 0, duration: 250, onComplete: () => gone.destroy() });
     scene.time.delayedCall(250, () => crab || brush?.setVisible(false));
+  };
+  /** A bolt flickers somewhere over its shell. */
+  const bolt = (x: number, feet: number, tall: number) => {
+    const frame = Phaser.Utils.Array.GetRandom([ZAP.bolt, ZAP.lightning, ZAP.crackle, ZAP.spark]);
+    const s = scene.add
+      .image(x + (Math.random() - 0.5) * tall * 0.7, feet - tall * (0.2 + Math.random() * 0.55), CRAB_ZAP, frame)
+      .setScale((tall / 300) * (0.8 + Math.random() * 0.8))
+      .setRotation(Math.random() * Math.PI * 2)
+      .setDepth(depth)
+      .setBlendMode(Phaser.BlendModes.ADD);
+    scene.tweens.add({ targets: s, alpha: 0, duration: 260, onComplete: () => s.destroy() });
   };
   const touched = (e: Event) => {
     // browsers send a move for a mouse that lies still when the picture under it changes
@@ -46,9 +62,17 @@ export function dreamWhenIdle(scene: Phaser.Scene, picture: { left: number; top:
       music.play('idle');
     }
     const at = dreamAt(ms);
+    const [x, feet, tall] = [picture.left + at.x * picture.scale, picture.top + at.feet * picture.scale, at.tall * picture.scale];
+    const lit = crackling(ms) && scene.textures.exists(CRAB_LASER_POSE);
+    if (lit && still >= boltAt && scene.textures.exists(CRAB_ZAP)) {
+      bolt(x, feet, tall);
+      boltAt = still + BOLT_EVERY;
+    }
+    if (lit) crab.setTexture(CRAB_LASER_POSE);
+    else crab.setTexture(CRAB_KEY, CRAB_POSE.stand);
     crab
-      .setPosition(picture.left + at.x * picture.scale, picture.top + at.feet * picture.scale)
-      .setScale((at.tall * picture.scale) / CRAB_FRAME)
+      .setPosition(x, feet)
+      .setScale((tall / CRAB_FRAME) * (lit ? LIT_SCALE : 1))
       .setAngle(at.tilt)
       .setAlpha(Math.min(1, ms / 3000));
   };

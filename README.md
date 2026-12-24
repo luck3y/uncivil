@@ -340,7 +340,7 @@ crabs' strength, counted double, against both armies' (`crabShare` in `src/ui/ev
 The crab is too rude to be skipped: its lines, and the commanders' remarks about it, play even with
 Skip dialog on, and then the commanders often complain about its manners.
 Pressed on the title screen, the crab rises beside the cannon, or as often between the two armies in the distance (it is not small, it is just far away), to its boss music and growls a
-warning. Leave the main menu alone for two and a half minutes and it comes by itself, as a speck on the horizon, swaying to Beautiful Dreamer, and nearer all the time, until you touch something (`src/ui/crabDream.ts`). From then on, until the game is closed or reloaded, the main menu has a **Get Crabby** button of its own. About one crab in twenty
+warning. Leave the main menu alone for two and a half minutes and it comes by itself, as a speck on the horizon, swaying to Beautiful Dreamer, with a flicker of lightning now and then, and nearer all the time, until you touch something (`src/ui/crabDream.ts`). From then on, until the game is closed or reloaded, the main menu has a **Get Crabby** button of its own. About one crab in twenty
 (`BALLAD_ODDS` in `src/ui/crab.ts`), there or in a battle, recites the Ballad of the Crab instead, after a false start, one box at a time, gurgling every syllable of it. Balance tests never get one.
 
 ## Keys and controllers
