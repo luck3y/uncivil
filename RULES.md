@@ -21,7 +21,8 @@ Contents: [1. The basics](#1-the-basics) · [2. The turn](#2-the-turn) · [3. Th
 3. The acts are: attack, capture, an engineer's or an ambulance's work, wait, or guard.
 4. **Guard:** the unit stays where it is, on later turns too, until it gets another order. It fights back as usual, and is not counted among the units still to act.
 5. **March:** a unit sent somewhere too far for one turn goes on by itself at the end of each of its side's turns. It halts if an enemy that can fight comes within 3 tiles.
-6. The last order can be taken back. The dice stay the same.
+6. **Line of works:** engineers can be given a line to dig, or to set spiked logs along. At the end of each of their side's turns they do one turn's work, or move on if there is none left beside them. They stop if an enemy that can fight is next to them, and move no further with one within 3 tiles.
+7. The last order can be taken back. The dice stay the same.
 
 ## 3. The units
 

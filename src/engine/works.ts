@@ -84,12 +84,20 @@ export function workTiles(state: GameState, u: Unit, from: Point, kind: WorkKind
 /** Where engineers could set or clear logs, or dig. */
 function groundWork(state: GameState, u: Unit, from: Point, kind: WorkKind): Point[] {
   const around = neighbors(state, from.x, from.y);
-  if (kind === 'spike') return around.filter((p) => SPIKABLE.includes(terrainAt(state, p.x, p.y)) && !unitAt(state, p.x, p.y));
+  if (kind === 'spike') return around.filter((p) => worksHere(state, u, from, kind, p));
   if (kind === 'clear') return [from, ...around].filter((p) => terrainAt(state, p.x, p.y) === 'spikes' && (unitAt(state, p.x, p.y)?.side ?? u.side) === u.side);
-  return [from, ...around].filter((p) => {
-    const other = unitAt(state, p.x, p.y);
-    return DIGGABLE.includes(terrainAt(state, p.x, p.y)) && (!other || other.side === u.side);
-  });
+  return [from, ...around].filter((p) => worksHere(state, u, from, 'dig', p));
+}
+
+/** Whether the ground at `p` can be dug, or have logs set on it, whoever stands there. */
+export const couldWork = (state: GameState, kind: 'dig' | 'spike', p: Point): boolean => (kind === 'dig' ? DIGGABLE : SPIKABLE).includes(terrainAt(state, p.x, p.y));
+
+/** Whether engineers could dig or set logs at `p` now, were they at `from`: logs need the place free, and trenches need it free of the enemy. */
+export function worksHere(state: GameState, u: Unit, from: Point, kind: 'dig' | 'spike', p: Point): boolean {
+  if (!couldWork(state, kind, p) || ablazeAt(state, p)) return false;
+  const other = p.x === from.x && p.y === from.y ? u : unitAt(state, p.x, p.y);
+  if (other?.id === u.id && (p.x !== from.x || p.y !== from.y)) return true; // where they stand now, once they have left
+  return !other || (kind === 'dig' && other.side === u.side);
 }
 
 /** Whether a side's mine has yet to go off. */

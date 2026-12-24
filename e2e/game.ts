@@ -190,6 +190,24 @@ export class Game {
 
   /** Click a tile, wherever a phone's view of the map has it, once that view has stopped sliding. */
   async clickTile(x: number, y: number) {
+    const at = await this.whereTile(x, y);
+    await this.clickAt(at.x, at.y);
+  }
+
+  /** Press on the first of these tiles, slide over the others, and let go on the last. */
+  async dragTiles(tiles: readonly (readonly [number, number])[]) {
+    for (const [i, t] of tiles.entries()) {
+      const at = await this.whereTile(...t); // points at it
+      await this.pointAt(at.x, at.y);
+      if (!i) await this.page.mouse.down();
+      await this.frames(2);
+    }
+    await this.page.mouse.up();
+    await this.frames(2);
+  }
+
+  /** Where a tile is on the canvas, with the mouse on it. */
+  private async whereTile(x: number, y: number) {
     const place = () => this.page.evaluate(([wx, wy]) => {
       const cam = window.__game!.scene.getScene('battle').cameras.main;
       return { x: cam.x + (wx - cam.worldView.x) * cam.zoom, y: cam.y + (wy - cam.worldView.y) * cam.zoom };
@@ -201,7 +219,7 @@ export class Game {
       at = await place();
       return Math.hypot(at.x - before.x, at.y - before.y);
     }, { message: 'the view of the map is still', intervals: [0] }).toBeLessThan(0.5);
-    await this.clickAt(at.x, at.y);
+    return at;
   }
 
   /** From now on animations and pauses are 50 times faster, and the game thinks as often as it can instead of once a frame, and draws hardly anything. */

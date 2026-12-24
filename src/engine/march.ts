@@ -101,8 +101,9 @@ export function marchStop(state: GameState, unit: Unit, path: Point[], reach = r
   let used = 0;
   for (const [i, p] of path.entries()) {
     used += stepCost(state, unit.type, i ? path[i - 1] : unit, p); // a roundabout way can pass tiles in reach that are too far by it
-    if (used > moveOf(state, unit) || !reach.has(key(p.x, p.y))) break;
-    if (!canStop(state, unit, p)) continue;
+    if (used > moveOf(state, unit)) break;
+    if (!canStop(state, unit, p)) continue; // past a friend: his tile is not among those in reach
+    if (!reach.has(key(p.x, p.y))) break;
     stop = i;
     if (wary && enemyNear(state, unit, p)) break;
     if (stops.some((s) => same(s, p)) && takesAt(state, unit, p)) break;

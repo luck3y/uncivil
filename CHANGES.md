@@ -2,6 +2,10 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.5.7
+
+- Engineers can be given a line of trenches or spiked logs to build over several turns: choose Dig in or Set spiked logs, and drag over the map
+
 ## 0.5.6
 
 - Units caught in stumps and wire are hit 10% harder

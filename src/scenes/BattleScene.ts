@@ -77,6 +77,7 @@ import { drawSkulls } from '../ui/skulls';
 import { breakingPoint } from '../engine/why';
 import { CRAB_BAR, makeCrabBar } from '../ui/crabBar';
 import { makeEvalBar } from '../ui/evalBar';
+import { drawOn, lineDays, lineLeft, type LineKind, lineOrder, linePlaces, lineStep } from '../engine/line';
 import { enemyNear, marchLegs, marchStop, marchStops, routePath, stopsLeft, takesAt } from '../engine/march';
 import { sfx, type Voice } from '../audio/sfx';
 import { canSpeak, isSaying, onVoicesChanged } from '../audio/speech';
@@ -212,6 +213,8 @@ const AI_PAUSE = 260;
 /** How many times faster than life a replay can go. */
 const SPEEDS = [1, 2, 4, 10];
 
+const isTile = (a: Point, b: Point) => a.x === b.x && a.y === b.y;
+
 /** A box drawn in short dashes, for a march's later days. */
 function dottedBox(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, color: number, alpha: number) {
   const dash = 5;
@@ -295,7 +298,9 @@ export class BattleScene extends Phaser.Scene {
   private marchLabels!: Phaser.GameObjects.Container;
   private targets: Unit[] = [];
   /** Engineers choosing where to work: what they will do, and the tiles they can do it on. */
-  private working: { kind: WorkKind; tiles: Point[] } | null = null;
+  private working: { kind: WorkKind; tiles: Point[]; later?: boolean } | null = null;
+  /** The line of works being drawn with the mouse or a finger. */
+  private drawing: Point[] | null = null;
   /** The painted map, painted again when engineers change the ground. */
   private mapLayer!: Phaser.GameObjects.Container;
   private menu: Phaser.GameObjects.Container | null = null;
@@ -508,6 +513,7 @@ export class BattleScene extends Phaser.Scene {
     this.dest = null;
     this.targets = [];
     this.working = null;
+    this.drawing = null;
     this.menu = null;
     this.enemyPreview = null;
     this.hover = null;
@@ -654,6 +660,7 @@ export class BattleScene extends Phaser.Scene {
 
     this.input.on('pointerdown', (p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => this.onPress(p, over));
     this.input.on('pointerup', (p: Phaser.Input.Pointer) => this.onLift(p));
+    this.input.on('pointerupoutside', (p: Phaser.Input.Pointer) => this.onLift(p));
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => this.onPointerMove(p));
     onAction(this, 'back', () => this.cancel());
     onAction(this, 'endTurn', () => {
@@ -1846,7 +1853,75 @@ export class BattleScene extends Phaser.Scene {
 
   private onPointerMove(p: Phaser.Input.Pointer) {
     if (this.phone.active) return this.phone.move(p);
-    this.pointAt(this.tileFromPointer(p));
+    const t = this.tileFromPointer(p);
+    if (this.drawing && !p.isDown) this.dropLine(); // let go of where the game could not see it
+    if (t && p.isDown) {
+      if (this.drawing) this.drawLine(t);
+      else if (this.finger?.id === p.id && this.finger.tile && this.canDraw && !isTile(this.finger.tile, t)) this.drawLine(t, this.finger.tile);
+    }
+    this.pointAt(t);
+  }
+
+  /** The work the player can draw a line of now, by dragging over the map. */
+  private get canDraw(): LineKind | null {
+    const kind = this.mode === 'targeting' && !this.lesson && !this.dialogResolve ? this.working?.kind : undefined;
+    return kind === 'dig' || kind === 'spike' ? kind : null;
+  }
+
+  private drawLine(t: Point, from?: Point) {
+    const line = drawOn(this.drawing ?? (from ? [from] : []), t);
+    if (this.drawing && line.length === this.drawing.length) return;
+    this.drawing = line;
+    this.aim = null;
+    this.drawOverlay();
+    this.refreshInfo();
+  }
+
+  private dropLine() {
+    if (!this.drawing) return;
+    this.drawing = null;
+    this.drawOverlay();
+    this.refreshInfo();
+  }
+
+  /** The line is drawn: a single tile is a click like any other. */
+  private endLine(touch: boolean) {
+    const drawn = this.drawing;
+    const kind = this.canDraw;
+    this.drawing = null;
+    if (!drawn || !kind) return;
+    if (drawn.length === 1) return this.onTile(drawn[0], touch);
+    this.orderLine(kind, drawn);
+  }
+
+  /** Tell the selected engineers to work along these tiles, starting now. */
+  private orderLine(kind: LineKind, drawn: Point[]) {
+    const u = this.selected;
+    const d = this.dest;
+    if (!u || !d) return;
+    const line = lineOrder(this.state, kind, drawn);
+    const step = lineStep(this.state, { ...u, line }, true);
+    const moved = d.x !== u.x || d.y !== u.y;
+    if (!line || (!moved && step.do === 'halt')) {
+      const at = drawn.at(-1)!;
+      this.popText(centerX(at.x), centerY(at.y) - 10, line ? 'No way there' : kind === 'dig' ? 'Nowhere to dig here' : 'No room for logs here', '#ffd84a');
+      this.drawOverlay();
+      return this.refreshInfo();
+    }
+    // engineers who have moved this turn start on the next
+    if (moved || step.do === 'wait') return this.finishHumanAction({ unitId: u.id, to: d, then: 'wait' }, line);
+    if (step.do === 'work') return this.finishHumanAction({ unitId: u.id, to: d, then: 'work', work: kind, at: step.at }, line);
+    if (step.do === 'move') this.finishHumanAction({ unitId: u.id, to: step.to, then: 'wait' }, line, true);
+  }
+
+  /** Takes a line off the engineers' orders once there is nothing left of it to do. */
+  private closeLine(u: Unit | undefined) {
+    if (!u?.line || lineLeft(this.state, u.line).length) return;
+    if (u.line.tiles.length > 1) {
+      this.state.log.push(`${u.name} ${u.line.kind === 'dig' ? 'finishes its line of trenches' : 'finishes its line of spiked logs'}.`);
+      this.popText(centerX(u.x), centerY(u.y) - 26, 'Line done!', '#ffd84a');
+    }
+    u.line = undefined;
   }
 
   private pointAt(t: Point | null) {
@@ -1945,6 +2020,9 @@ export class BattleScene extends Phaser.Scene {
         this.pointAt(t);
         this.onTile(t, true);
       },
+      draws: () => !!this.canDraw,
+      draw: (t, from) => t && this.drawLine(t, this.drawing ? undefined : from ?? undefined),
+      drawn: (done) => (done ? this.endLine(true) : this.dropLine()),
       dismiss: () => {
         this.forgetStep();
         this.pointAt(null);
@@ -1962,8 +2040,11 @@ export class BattleScene extends Phaser.Scene {
     if (!p.wasTouch) {
       if (this.dialogResolve) return; // dialog has its own click zone
       if (p.rightButtonDown()) return this.held && this.watching ? this.letGo() : this.cancel();
-      return this.onTile(this.tileFromPointer(p));
+      const t = this.tileFromPointer(p);
+      if (t && this.canDraw) return this.drawLine(t); // the order is given when the button is let go
+      return this.onTile(t);
     }
+    if (this.drawing) this.dropLine();
     const second = this.input.manager.pointers.some((f) => f !== p && f.wasTouch && f.isDown);
     this.finger = null;
     if (second) return; // two fingers give no orders
@@ -1974,6 +2055,10 @@ export class BattleScene extends Phaser.Scene {
   private onLift(p: Phaser.Input.Pointer) {
     if (this.phone.active) return this.phone.lift(p);
     const f = this.finger;
+    if (this.drawing && (!p.wasTouch || f?.id === p.id)) {
+      this.finger = null;
+      return p.wasCanceled ? this.dropLine() : this.endLine(p.wasTouch);
+    }
     if (!f || f.id !== p.id) return;
     this.finger = null;
     if (!isTap(p)) return;
@@ -2078,6 +2163,7 @@ export class BattleScene extends Phaser.Scene {
           const task = this.unitTask;
           if (task?.at && (task.at.x !== at.x || task.at.y !== at.y)) return this.nudge(task.at);
           if (!this.confirmed(at, touch)) return;
+          if (this.working.later) return this.orderLine(this.working.kind as LineKind, [at]);
           return this.finishHumanAction({ unitId: this.selected.id, to: this.dest, then: 'work', work: this.working.kind, at });
         }
         const target = this.targets.find((u) => u.x === t.x && u.y === t.y);
@@ -2187,9 +2273,16 @@ export class BattleScene extends Phaser.Scene {
         items.push({
           label: WORK_LABEL[o.kind],
           // one place it can be done is done at once; more, and the player picks
-          fn: () => (o.tiles.length === 1 ? this.finishHumanAction({ unitId: u.id, to: d, then: 'work', work: o.kind, at: o.tiles[0] }) : this.startWorking(o.kind, o.tiles)),
+          fn: () => (o.tiles.length === 1 && (this.lesson || (o.kind !== 'dig' && o.kind !== 'spike')) ? this.finishHumanAction({ unitId: u.id, to: d, then: 'work', work: o.kind, at: o.tiles[0] }) : this.startWorking(o.kind, o.tiles)),
           help: WORK_HELP[o.kind],
         });
+      }
+    }
+    // engineers who have moved, or have nothing to work on beside them, can still be given a line to start on
+    if (!this.lesson && u.type === 'engineer' && !crabAlive(this.state)) {
+      for (const kind of ['dig', 'spike'] as const) {
+        if (items.some((it) => it.label === WORK_LABEL[kind])) continue;
+        items.push({ label: WORK_LABEL[kind], fn: () => this.startWorking(kind, moved ? linePlaces(this.state, u, d, kind) : [], true), help: `${WORK_HELP[kind]} From here it starts next turn.` });
       }
     }
     if (!task?.target && !task?.capture && !task?.work) {
@@ -2267,9 +2360,11 @@ export class BattleScene extends Phaser.Scene {
     this.menu = null;
   }
 
-  private startWorking(kind: WorkKind, tiles: Point[]) {
+  /** `later`: the unit has moved, so whatever it is told to do it starts on its next turn. */
+  private startWorking(kind: WorkKind, tiles: Point[], later = false) {
     this.closeMenu();
-    this.working = { kind, tiles };
+    this.working = { kind, tiles, later };
+    this.drawing = null;
     this.aim = null;
     this.mode = 'targeting';
     this.drawOverlay();
@@ -2287,7 +2382,8 @@ export class BattleScene extends Phaser.Scene {
     if (touching() && targets.length === 1) this.takeAim(targets[0]);
   }
 
-  private finishHumanAction(action: UnitAction) {
+  /** `line`: works to go on with by itself. `walk`: the unit is still to be shown walking there. */
+  private finishHumanAction(action: UnitAction, line?: Unit['line'], walk = false) {
     // new orders replace a march; marching on is only for a unit told to march that just waits
     const unit = getUnit(this.state, action.unitId);
     if (unit && !this.state.scenario.tutorial) {
@@ -2297,6 +2393,7 @@ export class BattleScene extends Phaser.Scene {
     const stops = far && [...this.via, far];
     const path = unit && stops && action.then === 'wait' ? routePath(this.state, unit, stops) : null;
     if (unit) this.setMarch(unit, path && stops ? stopsLeft(path, marchStop(this.state, unit, path, undefined, false, stops), stops) : []);
+    if (unit) unit.line = line;
     // with an objective to take where it stops, it takes it and then marches on
     if (unit && path && stops!.some((p) => p.x === action.to.x && p.y === action.to.y) && takesAt(this.state, unit, action.to)) {
       this.setMarch(unit, [action.to, ...marchStops(unit)]);
@@ -2319,8 +2416,9 @@ export class BattleScene extends Phaser.Scene {
     this.planArrows.clear();
     this.refreshBack();
     const lesson = !!this.lesson; // not a strike that killed the crab, which brings the lesson back where it was
-    void this.execute(action, false).then(async () => {
+    void this.execute(action, walk).then(async () => {
       if (this.state.result || this.ended()) return;
+      this.closeLine(getUnit(this.state, action.unitId));
       if (lesson && this.lesson) await this.nextLesson();
       if (this.state.result || this.ended()) return;
       this.mode = 'idle';
@@ -2339,6 +2437,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.leaving) return this.stay();
     if (this.dialogResolve) return;
     if (this.mode === 'endWarning') return this.closeEndWarning();
+    if (this.drawing) return this.dropLine();
     if (this.mode === 'targeting') {
       this.targets = [];
       this.working = null;
@@ -2387,6 +2486,7 @@ export class BattleScene extends Phaser.Scene {
     this.via = [];
     this.targets = [];
     this.working = null;
+    this.drawing = null;
     this.enemyPreview = null;
     if (this.mode !== 'busy' && this.mode !== 'over') this.mode = 'idle';
     this.drawOverlay();
@@ -2442,6 +2542,25 @@ export class BattleScene extends Phaser.Scene {
     const flags = (stops: Point[]) => {
       for (const p of stops) g.fillStyle(0xf0b92c, 1).fillCircle(centerX(p.x), tileY(p.y) + 8, 5).lineStyle(2, 0x1b1712, 1).strokeCircle(centerX(p.x), tileY(p.y) + 8, 5);
     };
+    // a line of works: each place with the turn it should be done on, crossed stakes for logs and a bank of earth for trenches
+    const works = (u: Unit, strong: boolean, first: number) => {
+      if (!u.line) return;
+      const turns = lineDays(this.state, u);
+      for (const p of lineLeft(this.state, u.line)) {
+        const [x, y] = [tileX(p.x), tileY(p.y)];
+        g.fillStyle(0xc89a4a, strong ? 0.45 : 0.25).fillRect(x + 4, y + 4, TILE - 8, TILE - 8);
+        dottedBox(g, x + 4, y + 4, TILE - 8, TILE - 8, strong ? 0xffffff : 0xfff2c0, strong ? 1 : 0.75);
+        g.lineStyle(3, 0x5b3d24, strong ? 1 : 0.8);
+        if (u.line.kind === 'spike') for (const o of [10, 22, 34]) g.lineBetween(x + o - 5, y + 40, x + o + 5, y + 30).lineBetween(x + o + 5, y + 40, x + o - 5, y + 30);
+        else g.lineBetween(x + 7, y + 38, x + 14, y + 33).lineBetween(x + 14, y + 33, x + 30, y + 33).lineBetween(x + 30, y + 33, x + 37, y + 38);
+        const day = turns.get(key(p.x, p.y));
+        if (day === undefined) continue;
+        this.marchLabels.add(this.add.text(centerX(p.x), centerY(p.y) - 5, `${first + day}`, { ...lettering(strong ? 16 : 14, 'bold'), color: '#fff8e0' }).setOrigin(0.5).setStroke('#1b1712', 4));
+      }
+    };
+    for (const u of this.state.units) if (u.side === this.state.active && u.line && (u !== this.selected || !this.drawing)) works(u, u === this.selected, this.state.turn + (u.acted ? 1 : 0));
+    const drawn = this.drawnLine();
+    if (drawn) works(drawn.unit, true, drawn.first);
     // standing orders, from where each marching unit stands now: its next day's march comes at the end of this
     // turn, or of the next if it has already moved this turn
     const standing = (u: Unit) => {
@@ -2463,6 +2582,38 @@ export class BattleScene extends Phaser.Scene {
     }
     // a unit already marching shows where it is going
     if (!this.via.length) standing(this.selected);
+  }
+
+  /** The engineers with the line that is being drawn as their orders, where they would start on it, and on which turn. */
+  private drawnLine(): { unit: Unit; first: number } | null {
+    const kind = this.canDraw;
+    const u = this.selected;
+    const d = this.dest;
+    if (!this.drawing || !kind || !u || !d) return null;
+    const moved = d.x !== u.x || d.y !== u.y;
+    return { unit: { ...u, x: d.x, y: d.y, line: lineOrder(this.state, kind, this.drawing) }, first: this.state.turn + (moved ? 1 : 0) };
+  }
+
+  /** At the end of the side's turn, engineers go on with the lines they were told to build. */
+  private async runLines() {
+    for (const u of this.state.units.filter((v) => v.side === this.state.active && v.line && !v.acted)) {
+      if (this.state.result) return;
+      const step = lineStep(this.state, u);
+      const here = { x: u.x, y: u.y };
+      if (step.do === 'wait') continue; // friends are in the way for now
+      if (step.do === 'work') await this.execute({ unitId: u.id, to: here, then: 'work', work: u.line!.kind, at: step.at }, true);
+      else if (step.do === 'move') await this.execute({ unitId: u.id, to: step.to, then: 'wait' }, true);
+      else if (step.do === 'halt') {
+        u.line = undefined;
+        this.state.log.push(`${u.name} stops work: ${step.why}.`);
+        this.popText(centerX(u.x), centerY(u.y) - 10, 'Halt!', '#ffd84a');
+        this.refreshPanel();
+        continue;
+      }
+      if (this.ended()) return;
+      this.closeLine(getUnit(this.state, u.id));
+      await this.wait(AI_PAUSE);
+    }
   }
 
   /** At the end of the side's turn, units under marching orders that weren't given others march on. */
@@ -2514,6 +2665,8 @@ export class BattleScene extends Phaser.Scene {
       if (u.march && enemyNear(this.state, u, u)) halt('the enemy is in sight');
       await this.wait(AI_PAUSE);
     }
+    await this.runLines();
+    if (this.ended()) return;
     this.drawOverlay();
   }
 
@@ -2705,7 +2858,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.mode === 'targeting') {
       for (const t of this.targets) danger(t.x, t.y);
       // where the engineers can work, boxed in the brown of fresh earth
-      for (const p of this.working?.tiles ?? []) {
+      for (const p of (!this.drawing && this.working?.tiles) || []) {
         g.fillStyle(0xc89a4a, 0.3).fillRect(tileX(p.x) + 1, tileY(p.y) + 1, TILE - 2, TILE - 2);
         g.lineStyle(3, 0x8a5a1e, 1).strokeRect(tileX(p.x) + 2, tileY(p.y) + 2, TILE - 4, TILE - 4);
       }
@@ -3360,7 +3513,10 @@ export class BattleScene extends Phaser.Scene {
     const h = kept ? { x: kept.x, y: kept.y } : this.held && this.crabFocus !== null ? null : this.hover;
     if (this.mode === 'targeting' && this.working) {
       out.push(WORK_LABEL[this.working.kind].toUpperCase());
-      out.push(this.working.kind === 'tend' ? 'Click a unit in a brown square to tend its wounded. It rests for the turn.' : 'Click a brown square to work there.');
+      const drawn = this.drawnLine();
+      const drag = this.canDraw ? `${this.working.tiles.length ? ' Or drag' : 'Drag'} over the map to draw a line: they build it turn by turn.` : '';
+      if (drawn) out.push(...this.lineInWords(drawn.unit, drawn.first));
+      else out.push(this.working.kind === 'tend' ? 'Click a unit in a brown square to tend its wounded. It rests for the turn.' : `${this.working.tiles.length ? 'Click a brown square to work there.' : ''}${drag}`);
       if (this.aim) out.push('Tap it again to do it.');
       out.push('');
     } else if (this.mode === 'targeting' && h && this.selected && this.dest) {
@@ -3451,6 +3607,7 @@ export class BattleScene extends Phaser.Scene {
       }
       const marching = this.marchLeft(focus);
       if (marching) out.push(marching);
+      if (!marching && focus.line && focus.side === this.state.active && !this.drawing) out.push(...this.lineInWords(focus, this.state.turn + (focus.acted ? 1 : 0)));
       if (ghost) out.push(`Not here yet: due ${this.dueIn(this.pinned!)}.`);
       else if (!commanderOf(this.state, focus) && !corpsOf(this.state).byUnit.has(focus.id)) out.push(UNIT_STATS[focus.type].description);
       if (firing) out.push('');
@@ -3581,6 +3738,18 @@ export class BattleScene extends Phaser.Scene {
       }
     }
     return u ? 47 : 0;
+  }
+
+  /** What is left of a unit's line of works, and when it should be done. */
+  private lineInWords(u: Unit, first: number): string[] {
+    const what = this.canDraw === 'spike' || u.line?.kind === 'spike' ? 'spiked logs' : 'trenches';
+    if (!u.line) return [`No place for ${what} here.`];
+    const places = lineLeft(this.state, u.line).length;
+    const days = [...lineDays(this.state, u).values()];
+    const last = first + Math.max(...days);
+    const { turnLimit } = this.state.scenario;
+    const end = days.length === places ? `all done on turn ${last}` : days.length ? `${days.length} done by turn ${last}, then the way is not clear` : 'the way is not clear';
+    return [`Line of ${what}: ${places} ${places === 1 ? 'place' : 'places'} left, ${end}.${days.length && last > turnLimit ? ` The battle ends on turn ${turnLimit}.` : ''}`];
   }
 
   /** How long a unit under marching orders still has to go, for the side that gave them. */

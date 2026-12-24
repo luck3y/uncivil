@@ -77,6 +77,11 @@ export interface PhoneHost {
   back(): void;
   hurry(): void;
   tap(tile: { x: number; y: number } | null): void;
+  /** Whether a finger that slides over the map draws a line on it, instead of moving the map. */
+  draws(): boolean;
+  draw(tile: { x: number; y: number } | null, from: { x: number; y: number } | null): void;
+  /** The finger has lifted, or a second one has come down and the line is dropped. */
+  drawn(done: boolean): void;
   dismiss(): void;
   options(right: number, top: number): void;
   leave(): void;
@@ -142,7 +147,7 @@ export class PhoneView {
   private playBar: PlayBar | null = null;
   private foot = 0;
   private menu: Phaser.GameObjects.Container | null = null;
-  private held: { id: number; x: number; y: number; cx: number; cy: number; moved: boolean } | null = null;
+  private held: { id: number; x: number; y: number; cx: number; cy: number; moved: boolean; line?: boolean } | null = null;
   private spread = 0;
   /** The note is in the right corner, unless the player has moved it to the left. */
   private noteLeft = false;
@@ -683,6 +688,7 @@ export class PhoneView {
       const [a, b] = down;
       const now = Phaser.Math.Distance.BetweenPoints(a, b);
       const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      if (this.held?.line) this.host.drawn(false);
       this.held = null;
       if (this.spread) this.zoomAt(mid.x, mid.y, now / this.spread);
       this.spread = now;
@@ -696,6 +702,10 @@ export class PhoneView {
     const h = this.held;
     if (!h || h.id !== p.id || !p.isDown) return;
     if (!h.moved && Math.hypot(p.x - h.x, p.y - h.y) < 18) return;
+    if (h.line || (!h.moved && this.host.draws())) {
+      h.moved = h.line = true;
+      return this.host.draw(this.tileAt(p.x, p.y), this.tileAt(h.x, h.y));
+    }
     if (!h.moved) Object.assign(h, { moved: true, x: p.x, y: p.y, cx: this.cx, cy: this.cy }); // so that it doesn't jump
     this.goal = this.seek = null;
     this.cx = h.cx - (p.x - h.x) / this.zoom;
@@ -713,6 +723,7 @@ export class PhoneView {
     const h = this.held;
     this.held = null;
     this.spread = 0;
+    if (h?.line && h.id === p.id) return this.host.drawn(!p.wasCanceled);
     if (!h || h.id !== p.id || h.moved || p.wasCanceled) return;
     this.showGoals = false;
     this.host.tap(this.tileAt(h.x, h.y));

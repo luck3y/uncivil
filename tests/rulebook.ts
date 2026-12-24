@@ -152,6 +152,7 @@ export const FACTS: string[] = [
   `An objective has ${CAPTURE_POINTS} capture points`,
   `with nobody on it, it gets back ${DRIFT}`,
   `halts if an enemy that can fight comes within ${CONTACT} tiles`,
+  `move no further with one within ${CONTACT} tiles`,
   `+${pct(ATTACK_BONUS - 1)} damage dealt, -${pct(1 - DEFEND_BONUS)} damage taken`,
   `gives back up to ${AID_STRENGTH / 10} health`,
   `its supplies can give back ${pct(AID_SHARE)} of the health its army has brought to the field so far`,

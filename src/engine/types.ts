@@ -78,6 +78,8 @@ export interface Unit {
   march?: Point;
   /** Places a marching unit goes by way of first, in order. It stops at one only to capture it. */
   via?: Point[];
+  /** A player's order to engineers: a line to dig or to set logs along by themselves, in the order it was drawn (line.ts). */
+  line?: { kind: 'dig' | 'spike'; tiles: Point[] };
   /** On guard: it stays where it is, and is not among those still to act, until it is given another order. */
   guard?: boolean;
   /** Its strength when the battle began for it: an ambulance can bring it back to this, and no further. Missing in old saves. */
