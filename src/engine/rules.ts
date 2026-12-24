@@ -393,6 +393,33 @@ export const isStorm = (state: GameState): boolean => !!state.scenario.storm && 
 /** What is said of guns that fire over a hill (Scenario.blindFire), if this unit is one of them. */
 export const blindFire = (state: GameState, u: { id: string }) => (state.scenario.blindFire?.units.includes(u.id) ? state.scenario.blindFire : undefined);
 
+/** What a shot cannot pass through on its way to something further off. */
+export const BLOCKS_FIRE: Terrain[] = ['woods', 'hill', 'house', 'town', 'fort'];
+
+/**
+ * Whether a shot from one tile can reach another: some shortest way of steps between them is free of cover. The two
+ * tiles themselves never block it, so a unit can fire from cover, and at one in cover. The walls of a fort do not
+ * block fire from inside it, or at it.
+ */
+export function clearShot(state: GameState, from: Point, to: Point): boolean {
+  const walls = terrainAt(state, from.x, from.y) === 'fort' || terrainAt(state, to.x, to.y) === 'fort';
+  const [dx, dy] = [Math.sign(to.x - from.x), Math.sign(to.y - from.y)];
+  const blocks = (x: number, y: number) => {
+    const t = terrainAt(state, x, y);
+    return BLOCKS_FIRE.includes(t) && !(walls && t === 'fort');
+  };
+  const pass = (x: number, y: number): boolean => {
+    const left = Math.abs(to.x - x) + Math.abs(to.y - y);
+    if (left <= 1) return true;
+    return (x !== to.x && !blocks(x + dx, y) && pass(x + dx, y)) || (y !== to.y && !blocks(x, y + dy) && pass(x, y + dy));
+  };
+  return pass(from.x, from.y);
+}
+
+/** Whether nothing stands in the way of this unit's fire. Mortars throw theirs over everything, and so do guns that fire over a hill (Scenario.blindFire). */
+export const canFireAt = (state: GameState, unit: Unit, from: Point, to: Point): boolean =>
+  unit.type === 'mortar' || isMortar(state, unit) || !!blindFire(state, unit) || clearShot(state, from, to);
+
 /** `blind`: also as far as it can fire without seeing its target. */
 export function attackRange(state: GameState, unit: Unit, from: Point, blind = true): { min: number; max: number } {
   const s = UNIT_STATS[unit.type];
@@ -421,7 +448,7 @@ export function targetsFrom(state: GameState, unit: Unit, from: Point): Unit[] {
   return state.units.filter((t) => {
     if (t.side === unit.side || outOfItsLine(state, unit, t)) return false;
     const d = manhattan(from, t);
-    return d >= min && d <= max;
+    return d >= min && d <= max && canFireAt(state, unit, from, t);
   });
 }
 
@@ -527,7 +554,7 @@ export function canCounter(state: GameState, _attacker: Unit, attackerPos: Point
   if (ds.indirect || defender.stunned || spent(state, defender) || outOfItsLine(state, defender, _attacker)) return false;
   const { min, max } = attackRange(state, defender, defender, false);
   const d = manhattan(attackerPos, defender);
-  return d >= min && d <= max;
+  return d >= min && d <= max && canFireAt(state, defender, defender, attackerPos);
 }
 
 /** Predict an attack as if the attacker stood at `from`. */

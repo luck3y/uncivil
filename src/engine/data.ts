@@ -59,7 +59,7 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     guns: true,
     canCapture: false,
     value: 12,
-    description: 'Fires at range 2-3 (2-4 from a hill or fort). Cannot move and fire in one turn. Helpless if caught at close range.',
+    description: 'Fires at range 2-3 (2-4 from a hill or fort), but not through cover. Cannot move and fire in one turn. Helpless if caught at close range.',
   },
   horse: {
     label: 'Horse Artillery',
@@ -92,7 +92,7 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     guns: false,
     canCapture: false,
     value: 9,
-    description: 'Picked riflemen who pick off gun crews from 2 tiles. Cannot move and fire in one turn and never fire back. An extra star of cover in woods, farms and towns.',
+    description: 'Picked riflemen who pick off gun crews from 2 tiles, if no cover is in between. Cannot move and fire in one turn and never fire back. An extra star of cover in woods, farms and towns.',
   },
   civilian: {
     label: 'Civilians',

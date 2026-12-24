@@ -9,6 +9,7 @@ import { crabAlive, crabDamage, crabDistance, crabsInReach, crabTiles, liveCrabs
 import { CAPTURE_POINTS, TERRAIN, UNIT_STATS } from './data';
 import {
   attackRange,
+  canFireAt,
   gainsHeight,
   isMortar,
   against,
@@ -492,7 +493,7 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
     const near: Point[] = [];
     for (let y = 0; y < state.scenario.height; y++)
       for (let x = 0; x < state.scenario.width; x++)
-        if (isFinite(TERRAIN[terrainAt(state, x, y)].cost[u.type]) && goals.some((g) => manhattan(g, { x, y }) <= stats.maxRange)) near.push({ x, y });
+        if (isFinite(TERRAIN[terrainAt(state, x, y)].cost[u.type]) && goals.some((g) => manhattan(g, { x, y }) <= stats.maxRange && canFireAt(state, u, { x, y }, g))) near.push({ x, y });
     if (near.length) goals = near;
   }
   if (u.type === 'signal') {
@@ -567,7 +568,7 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
       pos -= adjEnemies * 2.5;
       const inRange = enemies.some((e) => {
         const d = manhattan(e, tile);
-        return d >= stats.minRange && d <= Math.max(blindFire(state, u)?.range ?? 0, stats.maxRange + (gainsHeight(u.type) && isHigh(terrainAt(state, tile.x, tile.y)) ? 1 : 0));
+        return d >= stats.minRange && d <= Math.max(blindFire(state, u)?.range ?? 0, stats.maxRange + (gainsHeight(u.type) && isHigh(terrainAt(state, tile.x, tile.y)) ? 1 : 0)) && canFireAt(state, u, tile, e);
       });
       if (inRange) pos += 2;
       // two batteries side by side cannot hit each other, and would stand there for good

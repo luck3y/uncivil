@@ -429,6 +429,7 @@ the network for the page first, so an installed game updates in the same way. Th
 
 - **Health** runs 1–10. Damage depends on unit type, the attacker's health, and the defender's terrain (★ stars) multiplied by the defender's health. Weakened units hit softer and benefit less from cover.
 - **Return fire is simultaneous.** Defenders fire back with their health *before* the hit, so frontal attacks are costly.
+- **Line of fire:** from 2 or more tiles away, a unit can't fire through woods, hills, farmhouses, villages or fort walls. It can fire from them, and at a unit in them. Mortars fire over everything.
 - **Artillery** fires at range 2–3 (2–4 from a hill or fort), can't move and fire in the same turn, never takes return fire, and is helpless if enemy infantry or cavalry reach it.
 - **Cavalry** is fast and deadly against guns, but weak against infantry in cover.
 - **Infantry** is the arm that can **capture** objectives (and, with the **Dismounted cavalry** rule, cavalry on foot). Each turn on the tile removes its health from 20 capture points. If it leaves, the count doesn't start again: the enemy has to win the points back (see **Contested ground** under Advanced rules).

@@ -440,3 +440,54 @@ describe('dismounted cavalry', () => {
     expect(nextAIAction(s)).toMatchObject({ unitId: 'foot', then: 'work', work: 'mount' });
   });
 });
+
+describe('the line of fire', () => {
+  const hits = (map: string[], type: UnitType, at: [number, number], foe: [number, number], more: Partial<Scenario> = {}) => {
+    const s = field(map, [u('me', 'union', ...at, type), u('foe', 'confederate', ...foe)], more);
+    return targetsFrom(s, the(s, 'me'), the(s, 'me')).length > 0;
+  };
+
+  it.each([['woods', 'f'], ['a hill', 'h'], ['a farmhouse', 'o'], ['a village', 't'], ['a fort wall', 'W']])('is blocked by %s in between', (_name, c) => {
+    for (const type of ['artillery', 'horse', 'sharpshooter'] as const) {
+      expect(hits(['...'], type, [0, 0], [2, 0]), type).toBe(true);
+      expect(hits([`.${c}.`], type, [0, 0], [2, 0]), type).toBe(false);
+    }
+  });
+
+  it('is not blocked by the cover that either of them is in', () => {
+    for (const map of ['f..', '..f', 'h.h', 't.f', 'W.f']) expect(hits([map], 'horse', [0, 0], [2, 0]), map).toBe(true);
+  });
+
+  it('is not blocked for a mortar', () => {
+    expect(hits(['.fht.'], 'mortar', [0, 0], [4, 0])).toBe(true);
+  });
+
+  it('is not blocked by earthworks, a road or other units', () => {
+    const s = field(['.=.'], [u('me', 'union', 0, 0, 'horse'), u('friend', 'union', 1, 0), u('foe', 'confederate', 2, 0)]);
+    expect(targetsFrom(s, the(s, 'me'), the(s, 'me')).map((t) => t.id)).toEqual(['foe']);
+    s.terrain[0][1] = 'works';
+    expect(targetsFrom(s, the(s, 'me'), the(s, 'me')).map((t) => t.id)).toEqual(['foe']);
+  });
+
+  it('is clear around a corner if one of the shortest ways is', () => {
+    expect(hits(['.f', '..'], 'horse', [0, 0], [1, 1])).toBe(true);
+    expect(hits(['.f', 'f.'], 'horse', [0, 0], [1, 1])).toBe(false);
+  });
+
+  it('is not blocked by the walls of the fort that one of them is in', () => {
+    expect(hits(['WW.'], 'horse', [0, 0], [2, 0])).toBe(true);
+    expect(hits(['.WW'], 'horse', [0, 0], [2, 0])).toBe(true);
+  });
+
+  it('keeps a unit from firing back as well', () => {
+    const s = field(['.f.'], [u('me', 'union', 0, 0, 'horse'), u('foe', 'confederate', 2, 0, 'horse')]);
+    expect(canCounter(s, the(s, 'me'), the(s, 'me'), the(s, 'foe'))).toBe(false);
+    s.terrain[0][1] = 'plain';
+    expect(canCounter(s, the(s, 'me'), the(s, 'me'), the(s, 'foe'))).toBe(true);
+  });
+
+  it('does not matter to guns that fire over a hill', () => {
+    const over: Partial<Scenario> = { blindFire: { units: ['me'], range: 7, cut: 0.25 } };
+    expect(hits(['.hh..'], 'horse', [0, 0], [4, 0], over)).toBe(true);
+  });
+});

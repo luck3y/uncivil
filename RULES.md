@@ -90,12 +90,16 @@ A **chain of hulks** is a row of old ships, stripped and anchored across a river
 
 ### Attacking
 
-1. A unit may attack one enemy within its range. Trees, hills and other units do not block fire.
-2. The attacker hits first. Then the target fires back, if it can.
+1. A unit may attack one enemy within its range.
+2. **Line of fire:** a unit cannot fire through cover, but it can fire from cover, and at a unit in cover. Woods, hills, farmhouses, villages and fort walls block fire at anything 2 or more tiles away. The shot is clear if one of the shortest ways of steps to the target has none of them in between. Other units do not block it.
+   - Mortars, and mortar boats, fire over everything.
+   - The walls of a fort do not block fire from inside it, or at it.
+   - Guns that [can fire over a hill](#conditions-of-single-battles) do so.
+3. The attacker hits first. Then the target fires back, if it can.
 
 ### Firing back
 
-1. A unit fires back if it survived, the attacker is within its range, and it is one that fires back ([the units](#3-the-units)).
+1. A unit fires back if it survived, the attacker is within its range with a clear line of fire, and it is one that fires back ([the units](#3-the-units)).
 2. It fires back with 100% of the health it had before the hit: the two volleys count as fired together.
 3. It fires back only at the first enemy that attacks it in each side's turn (**One reprisal a turn**, a standard rule). Exempt, and firing back at everyone: ships, troops in a fort, earthworks or a sunken road, and units that stand firm ([commanders](#8-commanders)).
 4. A stunned unit does not fire back.

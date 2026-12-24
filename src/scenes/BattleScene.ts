@@ -13,6 +13,7 @@ import { historicalEnding, historicalMove, historicalTime, nextHistoricalAction,
 import { CRATER_TRAP, MINE_CHANCE, MINE_DAMAGE, TERRAIN, UNIT_STATS } from '../engine/data';
 import {
   attackRange,
+  canFireAt,
   isDark,
   isStorm,
   isBoat,
@@ -2582,7 +2583,7 @@ export class BattleScene extends Phaser.Scene {
         for (let y = 0; y < this.state.scenario.height; y++)
           for (let x = 0; x < this.state.scenario.width; x++) {
             const d = manhattan({ x, y }, u);
-            if (d >= r.min && d <= r.max) g.lineStyle(2.5, 0xb01c10, 0.9).strokeRect(tileX(x) + 3, tileY(y) + 3, TILE - 6, TILE - 6);
+            if (d >= r.min && d <= r.max && canFireAt(this.state, u, u, { x, y })) g.lineStyle(2.5, 0xb01c10, 0.9).strokeRect(tileX(x) + 3, tileY(y) + 3, TILE - 6, TILE - 6);
           }
       }
     }
@@ -3234,6 +3235,9 @@ export class BattleScene extends Phaser.Scene {
       if (volleys !== null && volleys < VOLLEYS[focus.type]! && besideOrdnance(this.state, focus.side, focus)) out.push('More ammunition next turn, from the wagons beside it');
       if (!firing && spent(this.state, focus)) out.push('Has fired back, and cannot again this turn');
       if (focus.stunned) out.push('Stunned by the mine: cannot fire back or act');
+      const gun = this.mode === 'selected' && !ghost && focus.side !== this.selected?.side ? this.selected : null;
+      const far = gun ? attackRange(this.state, gun, gun) : null;
+      if (gun && far && manhattan(gun, focus) >= far.min && manhattan(gun, focus) <= far.max && !canFireAt(this.state, gun, gun, focus)) out.push(`Cover in between: ${gun.name} cannot hit it from here`);
       const pit = terrainAt(this.state, focus.x, focus.y);
       if (PITS.includes(pit)) out.push(`Down in the ${pit}: +${Math.round((CRATER_TRAP - 1) * 100)}% damage taken`);
       const scouted = !ghost && !firing && !crabAlive(this.state) && focus.side !== this.state.active ? planOf(this.state, focus) : undefined;
