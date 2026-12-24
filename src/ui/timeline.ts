@@ -6,8 +6,8 @@ import { battlesOf, campaignOf, lockedBy, nextBattle, warSoFar } from '../campai
 import { battlesIn, plansFor, WAR, whenFought, type Plan } from '../scenario/campaigns';
 import type { Side } from '../engine/types';
 import { sfx } from '../audio/sfx';
-import { INK, INK_NUM, lettering } from './theme';
-import { onTap } from './touch';
+import { GAME_W, INK, INK_NUM, lettering, PAPER } from './theme';
+import { onTap, touching } from './touch';
 
 /** The months shown, from January 1861: until the middle of 1865. */
 const MONTHS = 54;
@@ -21,7 +21,8 @@ function mark(plan: Plan, side: Side): string {
   return nextBattle(c) ? `${mine.filter((b) => c.results[b.id]).length}/${mine.length}` : '★';
 }
 
-/** Draw the timeline of a side's campaigns in a box at x, y. The bar of `picked` is gold; a click on one picks it. `k` is how large the lettering is. */
+/** Draw the timeline of a side's campaigns in a box at x, y. The bar of `picked` is gold; a click on one picks it. Pointing at the mark of a battle
+ * names it (with a mouse only: the marks are too fine for a finger, whose tap opens the campaign). `k` is how large the lettering is. */
 export function drawTimeline(scene: Phaser.Scene, x: number, y: number, w: number, h: number, side: Side, picked: string, pick: (id: string) => void, k = 1): Phaser.GameObjects.Container {
   const box = scene.add.container(0, 0);
   const plans = plansFor(side);
@@ -34,6 +35,19 @@ export function drawTimeline(scene: Phaser.Scene, x: number, y: number, w: numbe
   const rowH = (h - head - foot) / rows.length;
   const g = scene.add.graphics();
   box.add(g);
+  const words = scene.add.text(10, 7, '', { ...lettering(15), color: INK, lineSpacing: 2 });
+  const paper = scene.add.rectangle(0, 0, 10, 10, PAPER).setOrigin(0).setStrokeStyle(2, INK_NUM);
+  const tip = scene.add.container(0, 0, [paper, words]).setVisible(false);
+  /** Name what is marked near the pointer, on the bar whose top is at `top`. */
+  const name = (marks: { at: number; says: string }[], px: number, top: number) => {
+    const near = marks.filter((m) => Math.abs(m.at - px) <= 5).sort((a, b) => a.at - b.at);
+    if (!near.length || touching()) return void tip.setVisible(false);
+    words.setText(near.map((m) => m.says).join('\n'));
+    paper.setSize(words.width + 20, words.height + 14);
+    // over the bar, or under it if there is no room
+    const over = top - paper.height - 12;
+    tip.setPosition(Phaser.Math.Clamp(px - paper.width / 2, 8, GAME_W - paper.width - 8), over < 8 ? top + 50 : over).setVisible(true);
+  };
   const text = (tx: number, ty: number, words: string, size: number, color = INK, style = '') => {
     const t = scene.add.text(tx, ty, words, { ...lettering(size * k, style), color });
     box.add(t);
@@ -66,8 +80,10 @@ export function drawTimeline(scene: Phaser.Scene, x: number, y: number, w: numbe
       box.add(bar);
       // a line at the foot of the bar for each battle fought, and a flag where the player is
       if (c) {
-        for (const b of battlesOf(c)) if (c.results[b.id]) box.add(scene.add.rectangle(when(b), cy + bh / 2, 3 * k, 8 * k, INK_NUM).setOrigin(0.5, 1));
         const next = nextBattle(c);
+        const marks = battlesOf(c).filter((b) => c.results[b.id] || b === next).map((b) => ({ at: when(b), says: `${b.title}, ${b.date}: ${b === next ? 'next' : c.results[b.id].winner === side ? 'won' : 'lost'}` }));
+        bar.on('pointermove', (p: Phaser.Input.Pointer) => name(marks, p.worldX, cy - bh / 2)).on('pointerout', () => tip.setVisible(false));
+        for (const b of battlesOf(c)) if (c.results[b.id]) box.add(scene.add.rectangle(when(b), cy + bh / 2, 3 * k, 8 * k, INK_NUM).setOrigin(0.5, 1).setName(`mark ${b.id}`));
         if (next) box.add(scene.add.triangle(when(next), cy - bh / 2 - 1, -6 * k, -9 * k, 6 * k, -9 * k, 0, 0, 0xf0b92c).setOrigin(0, 0).setStrokeStyle(2, INK_NUM));
       }
       const label = text(x0 + bw / 2, cy - (c ? 2 * k : 0), [plan.numeral, mark(plan, side)].filter(Boolean).join(' '), 14, locked ? '#5d5341' : INK, 'bold').setOrigin(0.5);
@@ -82,5 +98,6 @@ export function drawTimeline(scene: Phaser.Scene, x: number, y: number, w: numbe
   box.add(scene.add.rectangle(kx, ky, 3 * k, 10 * k, INK_NUM));
   kx = text(kx + 10 * k, ky, 'A battle fought', 13).setOrigin(0, 0.5).getBounds().right + 24 * k;
   text(kx, ky, '★ Finished', 13).setOrigin(0, 0.5);
+  box.add(tip); // over everything else
   return box;
 }

@@ -2,7 +2,7 @@
 
 const midiHz = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
 
-export type Instrument = 'fiddle' | 'flute' | 'fife' | 'bugle' | 'cello' | 'guitar';
+export type Instrument = 'fiddle' | 'flute' | 'fife' | 'bugle' | 'cello' | 'guitar' | 'banjo';
 export type Drum = 'snare' | 'bass';
 
 const DRUMS: Record<Drum, string[]> = { snare: ['snare-hit', 'snare-b', 'snare-c'], bass: ['bass-hit'] };
@@ -58,6 +58,12 @@ const NOTES: Record<Instrument, Sample[]> = {
     { file: 'guitar-G3', midi: 42.99, from: 0, to: 2 },
     { file: 'guitar-D3', midi: 50.01, from: 0, to: 2.4 },
     { file: 'guitar-B3', midi: 70.92, from: 0, to: 1.5 },
+  ],
+  banjo: [
+    { file: 'banjo-B3', midi: 58.99, from: 0, to: 1.9 },
+    { file: 'banjo-D4', midi: 61.9, from: 0, to: 1.9 },
+    { file: 'banjo-A4', midi: 63.98, from: 0.01, to: 1.9 },
+    { file: 'banjo-G4', midi: 66.95, from: 0, to: 1.9 },
   ],
 };
 
@@ -121,7 +127,7 @@ export class Players {
     const buffer = await this.fetch(s.file);
     const d = buffer.getChannelData(0);
     const a = Math.floor(s.from * buffer.sampleRate);
-    const b = Math.min(d.length, Math.floor((who === 'guitar' ? s.from + 0.5 : s.to) * buffer.sampleRate));
+    const b = Math.min(d.length, Math.floor((who === 'guitar' || who === 'banjo' ? s.from + 0.5 : s.to) * buffer.sampleRate));
     let sum = 0;
     for (let i = a; i < b; i++) sum += d[i] * d[i];
     this.notes.set(who, [...(this.notes.get(who) ?? []), { ...s, buffer, level: 0.2 / Math.sqrt(sum / (b - a)) }]);
@@ -166,8 +172,8 @@ export class Players {
   }
 
   /** A plucked string, left to ring. */
-  pluck(midi: number, at: number, dur: number, vol: number, pan = 0): void {
-    const s = this.nearest('guitar', midi);
+  pluck(midi: number, at: number, dur: number, vol: number, pan = 0, who: 'guitar' | 'banjo' = 'guitar'): void {
+    const s = this.nearest(who, midi);
     if (!s) return;
     const { src, g } = this.voice(s, midi, pan);
     const v = vol * s.level;

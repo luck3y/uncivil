@@ -14,14 +14,19 @@
 //  - The Mutopia Project's public domain edition of Foster's 1854 sheet music: Hard Times.
 //  - The scores in Wikipedia's articles on the songs: Dixie, Taps.
 //  - flutetunes.com: Lorena.
+//  - "The American Veteran Fifer", tunes given by fifers and drummers of the war, no. 50, from Drum Major
+//    John B. Mason, 154th Ohio: Old 1812. ABC by Chris Myers, kept at trillian.mit.edu/~jc/music/abc.
+//  - Chris Myers's Camp Fife and Drum collection, kept there too: St. Patrick's Day in the Morning, Kingdom Coming.
+//  - abcnotation.com's transcriptions of the songs: Shenandoah, Beautiful Dreamer.
+//  - musicanet.org, from A. E. Blackmar's print of 1866: Goober Peas.
 //
 // To add a tune: paste its ABC (single melody line), give it a tempo, done.
 
-/** Who plays it: fife and drums (fieldMusic.ts), the parlor band, one bugle (both in parlor.ts), or Chamberlain and his men (brevet.ts). */
-export type Style = 'fife' | 'parlor' | 'bugle' | 'patter';
+/** Who plays it: fife and drums (fieldMusic.ts), the parlor band, one bugle (both in parlor.ts), a string band (stringBand.ts), or Chamberlain and his men (brevet.ts). */
+export type Style = 'fife' | 'parlor' | 'bugle' | 'strings' | 'patter';
 
 /** When a tune is heard. */
-export type Where = 'menus' | 'campaign' | 'battle' | 'defeat' | 'costly';
+export type Where = 'menus' | 'idle' | 'campaign' | 'battle' | 'defeat' | 'costly';
 
 export interface TuneDef {
   id: string;
@@ -34,6 +39,12 @@ export interface TuneDef {
   where?: Where;
   /** Whose song it is: it comes first when the player leads that side. Left out, both sides played it. */
   side?: 'union' | 'confederate';
+  /** Campaigns and battles that open with it, by id. */
+  places?: string[];
+  /** Where the Gallery says it is heard, if `where` doesn't tell it all. */
+  heard?: string;
+  /** In the parlor, the fiddle has the tune from the beginning, and the flute only joins it. */
+  fiddle?: boolean;
   abc: string;
   /** Optional second fife part, same length as the melody. */
   harmony?: string;
@@ -104,6 +115,61 @@ c4c4 A6F2|F6E2 E6E2|G6G2 F4E4|A8 z8|
 E2E2E2E2 E4D2E2|F2F4F2 F8|E2E2F2F2 A6A2|B16|
 c2c2c2B2 A4F2F2|F6F2 A6A2|c6c2 c6B2|A16|
 E2E4E2 E8|F2F4F2 F8|E2E2E2E2 F4G4|A14||`,
+};
+
+/** The campaign maps go on with these, and those of the menus. */
+export const CAMPAIGN_TUNES: TuneDef[] = [
+  {
+    id: 'kingdom',
+    title: 'Kingdom Coming',
+    note: 'By Henry Clay Work, 1862. The slaves of a plantation celebrate: the master has run from the Union gunboats.',
+    bpm: 104,
+    style: 'strings',
+    where: 'campaign',
+    side: 'union',
+    abc: `M:2/4
+L:1/8
+K:D
+F/E/|DF FA|Af f/e/d/B/|Ad dF|E3 F/E/|DF FA|Af f/e/d/B/|Ad e>d|d3 A|
+B>B Bd|A>B A/G/F/G/|AF dF|E3 F/E/|DF FA|Af f/e/d/B/|Ad e>d|d3 A|
+B>c d>c|d3 B|A>B A>F|A3 A|DF/F/ FA/A/|Af f/e/d/B/|Ad e>d|d3 A|
+B>c d>c|d3 B|A>B A>F|A3 A|DF/F/ FA/A/|Af f/e/d/B/|Ad e>d|d3||`,
+  },
+];
+
+/** The campaigns in the Shenandoah Valley open with this one. */
+export const VALLEY_TUNE: TuneDef = {
+  id: 'shenandoah',
+  title: 'Shenandoah',
+  note: 'American river song, older than its first print of 1882. The river in it is the Missouri, but the name is the Valley\'s.',
+  bpm: 66,
+  style: 'parlor',
+  where: 'campaign',
+  places: ['valley', 'confederate-valley'],
+  heard: 'The Shenandoah Valley campaigns',
+  fiddle: true,
+  abc: `M:4/4
+L:1/8
+K:G
+D2|G2 G3ABc|e3d3 gf|e3d edBd-|d6 zd|e2e3B dB|A2G3 zGA|B3G Bed2-|d2GA B3G|A2G4
+D2|G2 G3ABc|e3d3 gf|e3d edBd-|d6 zd|e2e3B dB|A2G3 zGA|B3G Bed2-|d2GA B3G|A2G4||`,
+};
+
+/** When nobody has touched the main menu for a while, and the crab sways to it (ui/crabDream.ts). */
+export const IDLE_TUNE: TuneDef = {
+  id: 'dreamer',
+  title: 'Beautiful Dreamer',
+  note: 'By Stephen Foster, who died in January 1864, a few weeks before it was published.',
+  bpm: 76,
+  style: 'parlor',
+  where: 'idle',
+  heard: 'The main menu, when all is quiet',
+  abc: `M:9/8
+L:1/8
+K:Eb
+ede B3 G3|F=EF c6|Bdc cBA AGF|G9|ede B3 G3|F=EF c6|Bdc cBA AGF|E9|
+BAF D3 c3|cBG E6|ede c3 f2e|dec B6|ede B3 G3|F=EF c6|Bdc cBA AGF|G9|
+cde eBG AGF|E9||`,
 };
 
 /** After a battle lost. */
@@ -308,5 +374,48 @@ L:1/8
 K:G
 GB GB|GB c/B/A/G/|FA FA|FA B/A/G/F/|GB GB|GB d>B|c/B/A/G/ FA|G2 G z:|
 gf/e/ dc|Bc d2|gf/e/ dc|Bd/g/ A2|gf/e/ dc|Bc d2|c/B/A/G/ FA|G2 G z:|`,
+  },
+  {
+    id: 'patrick',
+    title: "St. Patrick's Day in the Morning",
+    note: 'Irish jig, in print since 1782. Here for the Irish Brigade, which charged the stone wall at Fredericksburg.',
+    bpm: 150,
+    style: 'fife',
+    places: ['fredericksburg-1862'],
+    heard: 'Battles, and Fredericksburg first',
+    abc: `M:6/8
+L:1/8
+K:G
+D|G>AG GBc|d>ed dBG|A>GA BGD|E>FE E2D|G>AG GBc|d>ed dBG|A>GA BGD|E2F G2D|
+G>AG GBc|d>ed dBG|A>GA BGD|E>FE E2D|G>AG GBc|d>ed dBG|A>GA BGD|E2F G2d|
+def g2e|f2d e2c|def g2e|f2d e3|def g2e|f2d e2c|def gag|fed e2f|
+G>AG GBc|d>ed dBG|A>GA BGD|E>FE E2D|G>AG GBc|d>ed dBG|A>GA BGD|E2F G2||`,
+  },
+  {
+    id: 'old1812',
+    title: 'Old 1812',
+    note: 'A quickstep for fifes and drums, written down from John B. Mason, drum major of the 154th Ohio.',
+    bpm: 104,
+    style: 'fife',
+    abc: `M:2/4
+L:1/8
+K:D
+|:DFAd|AFAd|DFAd|A/G/F/G/ E2|DFAd|AFAg|fdef|d2d2:|
+|:fd de/f/|gfed|cA/B/ A/B/c/d/|eA A2|fd de/f/|gfed|cA/B/ A/B/c/e/|dfd2:|`,
+  },
+  {
+    id: 'goober',
+    title: 'Goober Peas',
+    note: 'Printed in New Orleans in 1866, words by "A. Pindar", music by "P. Nutt". Goober peas are peanuts.',
+    bpm: 104,
+    style: 'fife',
+    side: 'confederate',
+    abc: `M:2/4
+L:1/16
+K:D
+F3EF3G|A4d4|B3^AB3d|A8|F3EF3G|A4A4|B3AG2F2|E8|
+F3EF3G|A2d6|d2c2B2c2|d8|f2e2d2c2|B2d6|Ad3 ce3|d8|
+F4A4|G4B4|E3FG2A2|F8|f3ed2c2|B2d6|A2d2 c2e2|d8|
+F4A4|G4B4|E3FG2A2|F8|f3ed2c2|B2d6|A2d2 c2e2|d8||`,
   },
 ];

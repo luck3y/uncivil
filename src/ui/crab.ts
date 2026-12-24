@@ -562,6 +562,7 @@ function farOff(): { x: number; feet: number; tall: number } {
  * and the title music returns.
  */
 let cameoUp = false;
+export const cameoShown = () => cameoUp;
 
 /** What is left for it to say outside battles: its warnings and battle lines, shuffled, none twice until all are said. */
 let unsaid: string[] = [];

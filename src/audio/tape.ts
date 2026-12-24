@@ -58,11 +58,11 @@ export class Tape {
     if (this.running) this.hushes.push(this.now);
   }
 
-  play(list: GameList, side: Side | null, ahead: (() => Side | null) | null) {
+  play(list: GameList, side: Side | null, ahead: (() => Side | null) | null, place: string | null = null) {
     this.ahead = ahead;
     if (this.list === list && (list !== 'battle' || this.side === side)) return;
     this.cut();
-    [this.list, this.side, this.order, this.index] = [list, side, listOf(list, side), 0];
+    [this.list, this.side, this.order, this.index] = [list, side, listOf(list, side, place), 0];
     this.nextAt = this.now + 0.3;
   }
 

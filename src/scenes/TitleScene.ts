@@ -13,7 +13,8 @@ import { lettering, GAME_H, GAME_W } from '../ui/theme';
 import { loadBalloon } from '../ui/balloon';
 import { loadEffects } from '../ui/effects';
 import { loadFlags } from '../ui/flags';
-import { crabCameo, CRAB_FACE, loadCrab } from '../ui/crab';
+import { cameoShown, crabCameo, CRAB_FACE, loadCrab } from '../ui/crab';
+import { dreamWhenIdle } from '../ui/crabDream';
 import { crabSeen, getCrabby, watchCrabby } from '../ui/settings';
 import { loadSoldiers } from '../ui/figures';
 import { loadPortraits } from '../ui/portraits';
@@ -110,6 +111,8 @@ export class TitleScene extends Phaser.Scene {
       if (this.menu === 'main') this.showMenu('main'); // from now on it has a button of its own
       crabCameo(this, backdropPlace(phone));
     });
+    // left alone for a while, it plays Beautiful Dreamer, and far away something sways to it
+    dreamWhenIdle(this, backdropPlace(phone), 1, () => this.menu === 'main' && this.input.enabled && !this.asking && !cameoShown() && !this.options?.());
     const stopUpdates = watchUpdates(() => this.menu === 'main' && this.showMenu('main'));
     const stopFullscreen = watchFullscreen(() => this.menu === 'main' && this.showMenu('main'));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

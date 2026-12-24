@@ -2740,7 +2740,7 @@ export class BattleScene extends Phaser.Scene {
     music.play(crabAlive(this.state) ? 'crab' : 'battle', human.length === 1 ? human[0] : null, () => {
       const e = this.outlook?.value() ?? evaluate(this.state); // -1 to 1, so 0.2 is a 60% chance of winning
       return this.state.result || Math.abs(e) < 0.2 ? null : e > 0 ? 'union' : 'confederate';
-    });
+    }, this.battleId);
   }
 
   private buildMusic() {

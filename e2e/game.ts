@@ -72,14 +72,19 @@ export class Game {
     await expect.poll(async () => !!(await this.find(text)), { message: `"${text}" is on the screen`, timeout: 15_000 }).toBe(true);
   }
 
-  /** Click a place on the canvas, in the game's own measure: 1280 by 720, or wider on a phone. */
-  async clickAt(x: number, y: number) {
+  /** Move the mouse to a place on the canvas, until the game has seen it. */
+  async pointAt(x: number, y: number) {
     const box = (await this.page.locator('#game canvas').boundingBox())!;
     const k = box.width / (await this.page.evaluate(() => window.__game!.scale.width));
     await this.page.mouse.move(box.x + x * k, box.y + y * k);
+    await this.frames(2);
+  }
+
+  /** Click a place on the canvas, in the game's own measure: 1280 by 720, or wider on a phone. */
+  async clickAt(x: number, y: number) {
+    await this.pointAt(x, y);
     // Phaser takes the mouse once a frame, and gives a press only to what it has already drawn. So wait for the game to
     // draw, however slow the computer, and never for a length of time
-    await this.frames(2);
     await this.page.mouse.down();
     await this.frames(2);
     await this.page.mouse.up();

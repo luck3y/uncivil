@@ -39,6 +39,28 @@ const theWar = async (game: Game) => {
 
 test('the whole war goes on from one campaign to the next', async ({ game }) => theWar(game));
 
+test('pointing at a mark on the timeline names the battle', async ({ game }) => {
+  await finished(game, { 'potomac-1': POTOMAC });
+  await game.press('Play game');
+  await game.press('Campaigns');
+  await game.press('Timeline');
+  await game.sees('A battle fought');
+  const at = await game.page.evaluate(() => {
+    const walk = (list: { name: string; x: number; y: number; list?: never[] }[]): { x: number; y: number } | null => {
+      for (const o of list) {
+        const hit = o.name === 'mark bull-run-1861' ? { x: o.x, y: o.y - 3 } : o.list && walk(o.list);
+        if (hit) return hit;
+      }
+      return null;
+    };
+    return walk(window.__game!.scene.getScene('campaigns').children.list as never);
+  });
+  await game.pointAt(at!.x, at!.y);
+  await game.sees(/Bull Run, July 21, 1861: won/);
+  await game.pointAt(at!.x, 20); // and away from it
+  await expect.poll(() => game.shows(/Bull Run, July 21, 1861: won/)).toBe(false);
+});
+
 test('a battle in progress is not given up without asking', async ({ game }) => {
   const asks = 'Give up your battle in progress?';
   await game.option('Skip dialog');

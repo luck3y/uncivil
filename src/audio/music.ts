@@ -10,19 +10,20 @@ import { fieldMusic } from './fieldMusic';
 import { loudness } from '../ui/settings';
 import { loneBugle, parlor } from './parlor';
 import { Players } from './players';
+import { stringBand } from './stringBand';
 import type { Tape } from './tape';
-import { CAMPAIGN_TUNE, COSTLY_TUNE, DEFEAT_TUNE, MARCHES, MENU_TUNES, TITLE_TUNE, type TuneDef } from './tunes';
+import { CAMPAIGN_TUNE, CAMPAIGN_TUNES, COSTLY_TUNE, DEFEAT_TUNE, IDLE_TUNE, MARCHES, MENU_TUNES, TITLE_TUNE, type TuneDef, VALLEY_TUNE } from './tunes';
 
 /** 'crab' is the giant crab's boss music, looping without a gap while it lives. 'chosen' is a tune picked in the Gallery, and the rest after it. */
 type Playlist = GameList | 'chosen';
-/** 'defeat' and 'costly' follow the end of a battle. */
-export type GameList = 'title' | 'campaign' | 'battle' | 'crab' | 'defeat' | 'costly';
+/** 'defeat' and 'costly' follow the end of a battle. 'idle' is for the main menu, when nobody has touched it for a while. */
+export type GameList = 'title' | 'idle' | 'campaign' | 'battle' | 'crab' | 'defeat' | 'costly';
 export type Side = 'union' | 'confederate';
 
 /** Every tune in the game. */
-export const ALL_TUNES: TuneDef[] = [TITLE_TUNE, ...MENU_TUNES, CAMPAIGN_TUNE, ...MARCHES, DEFEAT_TUNE, COSTLY_TUNE, BREVET_TUNE, CRAB_TUNE];
+export const ALL_TUNES: TuneDef[] = [TITLE_TUNE, ...MENU_TUNES, IDLE_TUNE, CAMPAIGN_TUNE, ...CAMPAIGN_TUNES, VALLEY_TUNE, ...MARCHES, DEFEAT_TUNE, COSTLY_TUNE, BREVET_TUNE, CRAB_TUNE];
 
-export const perform = (def: TuneDef) => (def.style === 'patter' ? patter() : def.style === 'bugle' ? loneBugle(def) : def.style === 'parlor' ? parlor(def) : fieldMusic(def));
+export const perform = (def: TuneDef) => (def.style === 'patter' ? patter() : def.style === 'bugle' ? loneBugle(def) : def.style === 'parlor' ? parlor(def) : def.style === 'strings' ? stringBand(def) : fieldMusic(def));
 
 /** Seconds a tune lasts as the game plays it. For the crab's, one time round. */
 export const tuneLength = (def: TuneDef) => (def === CRAB_TUNE ? crabPerformance() : perform(def)).length;
@@ -36,6 +37,7 @@ const STORAGE_KEY = 'uncivil.music';
 /** These bring the sampled players to the loudness of the synthesized band. */
 const PARLOR_LEVEL = 0.55;
 const FIELD_LEVEL = 0.88;
+const STRINGS_LEVEL = 0.42;
 /** Seconds to wait for the sampled notes before the synthesized band plays instead. */
 const PATIENCE = 4;
 
@@ -51,6 +53,7 @@ class MusicPlayer {
   private playlist: Playlist | null = null;
   private order: TuneDef[] = [];
   private side: Side | null = null;
+  private place: string | null = null;
   private ahead: (() => Side | null) | null = null;
   private lastTune: TuneDef | null = null;
   private orderIndex = 0;
@@ -82,7 +85,7 @@ class MusicPlayer {
 
   /** On the menus, rather than in a battle or with the crab. True even while the music is muted. */
   get onMenus(): boolean {
-    return !this.tape && this.playlist === 'title' || this.playlist === 'campaign';
+    return !this.tape && this.playlist === 'title' || this.playlist === 'idle' || this.playlist === 'campaign';
   }
 
   /** The tune now playing, even while muted, and how far through it is, 0 to 1. */
@@ -174,14 +177,16 @@ class MusicPlayer {
 
   /**
    * Switch playlists. Safe to call repeatedly with the same value. In a battle, `side` is the one the player leads,
-   * and `ahead` says who is winning by enough to be heard in the songs, if anyone.
+   * and `ahead` says who is winning by enough to be heard in the songs, if anyone. `place` is the campaign or the battle:
+   * one with a tune of its own opens with that.
    */
-  play(list: GameList, side: Side | null = null, ahead: (() => Side | null) | null = null) {
-    if (this.tape) return this.tape.play(list, side, ahead);
+  play(list: GameList, side: Side | null = null, ahead: (() => Side | null) | null = null, place: string | null = null) {
+    if (this.tape) return this.tape.play(list, side, ahead, place);
     this.ahead = ahead;
-    if (this.playlist === list && (list !== 'battle' || this.side === side)) return;
+    if (this.playlist === list && (list !== 'battle' || this.side === side) && (this.place === place || !tuneOf(place))) return;
     this.side = side;
-    this.start(list, listOf(list, side));
+    this.place = place;
+    this.start(list, listOf(list, side, place));
   }
 
   /** Play the first of these from its beginning, then the others in turn, round and round. */
@@ -298,15 +303,26 @@ export function bandRoom(ctx: BaseAudioContext, from: AudioNode, to: AudioNode) 
 }
 
 /** How loud the sampled players are, to match the synthesized band. */
-export const sampledLevel = (def: TuneDef): number => (def.style === 'fife' ? FIELD_LEVEL : PARLOR_LEVEL);
+export const sampledLevel = (def: TuneDef): number => (def.style === 'fife' ? FIELD_LEVEL : def.style === 'strings' ? STRINGS_LEVEL : PARLOR_LEVEL);
 
-/** The tunes of a list, in the order they are to be played. */
-export function listOf(list: GameList, side: Side | null): TuneDef[] {
+/** The tune that a campaign or a battle opens with, if it has one of its own. */
+export const tuneOf = (place: string | null): TuneDef | undefined => (place ? ALL_TUNES.find((t) => t.places?.includes(place)) : undefined);
+
+/** The tunes of a list, in the order they are to be played: the place's own first. */
+export function listOf(list: GameList, side: Side | null, place: string | null = null): TuneDef[] {
+  const own = list === 'campaign' || list === 'battle' ? tuneOf(place) : undefined;
+  const all = tunesOf(list, side);
+  return own ? [own, ...all.filter((t) => t !== own)] : all;
+}
+
+function tunesOf(list: GameList, side: Side | null): TuneDef[] {
   switch (list) {
     case 'title':
       return [TITLE_TUNE, ...shuffle([...MENU_TUNES])];
     case 'campaign':
-      return [CAMPAIGN_TUNE, ...shuffle([...MENU_TUNES])];
+      return [CAMPAIGN_TUNE, ...shuffle([...CAMPAIGN_TUNES, ...MENU_TUNES])];
+    case 'idle':
+      return [IDLE_TUNE];
     case 'battle':
       return marches(side);
     case 'crab':

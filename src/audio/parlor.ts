@@ -46,8 +46,8 @@ export function parlor(def: TuneDef): { cues: ParlorCue[]; length: number } {
     const swell = 0.8 + 0.2 * Math.sin((Math.PI * (n.t - m.pickup)) / (4 * bar)) ** 2;
     const beat = (n.t - m.pickup) % bar;
     const vol = swell * (beat < 0.01 ? 1.08 : 1);
-    const fiddle = n.t >= joins;
-    const flute = !fiddle || n.t >= middle;
+    const fiddle = def.fiddle || n.t >= joins;
+    const flute = !fiddle || n.t >= middle - m.pickup - 0.01;
     if (fiddle) cue(n.t, (p, at) => p.hold('fiddle', n.midi, at + loose(), d, 0.62 * vol, -0.2));
     if (flute) cue(n.t, (p, at) => p.hold('flute', n.midi + (fiddle && n.midi < 74 ? 12 : 0), at + loose(), d, (fiddle ? 0.13 : 0.5) * vol, 0.2));
   }

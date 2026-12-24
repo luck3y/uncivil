@@ -125,7 +125,7 @@ export class CampaignScene extends Phaser.Scene {
     const phone = (this.phone = phoneScreen(this, () => ({ pick: data?.pick, results: data?.results })));
     drawBackdrop(this, phone);
     if (!phone) drawHeading(this, 'Campaign');
-    music.play('campaign');
+    music.play('campaign', null, null, c.plan);
     // a campaign under way keeps the rules it began with
     const fixed = { rules: () => c.advanced, annihilation: () => c.annihilation, why: 'Locked: a campaign keeps its other rules.\nChanges count from the next battle.', open: { rules: [...OPEN_RULES], set: setCampaignRule } };
     const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Forward, march!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { fixed, button: !phone });
