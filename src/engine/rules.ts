@@ -1056,8 +1056,8 @@ export function checkVictory(state: GameState): void {
   }
   for (const side of ['union', 'confederate'] as Side[]) {
     const left = strength(state, side);
-    // wiped out: in annihilation mode that is the end, whoever was still on the way; otherwise it waits for them
-    if (left <= 0 && (sc.annihilation || !pendingReinforcements(state, side))) {
+    // wiped out: that is the end, whoever was still on the way, but not for a side that has yet to come at all
+    if (left <= 0 && (state.fielded[side] > 0 || !pendingReinforcements(state, side))) {
       state.result = {
         winner: otherSide(side),
         reason: 'annihilation',

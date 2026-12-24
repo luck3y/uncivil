@@ -237,6 +237,22 @@ describe('fighting', () => {
   });
 });
 
+describe('an army that is wiped out', () => {
+  const late = (side: 'union' | 'confederate'): Partial<Scenario> => ({ reinforcements: [{ turn: 9, side, units: [u('late', side, 4, 0)] }] });
+
+  it('has lost, whoever was still on the way', () => {
+    const s = field(open(5), [u('a', 'union', 0, 0), u('foe', 'confederate', 1, 0, 'infantry', 1)], { ...late('confederate'), noRoutWhileWaiting: ['confederate'] });
+    attack(s, the(s, 'a'), the(s, 'foe'));
+    expect(s.result).toMatchObject({ winner: 'union', reason: 'annihilation' });
+  });
+
+  it('is not one that has yet to come', () => {
+    const s = field(open(5), [u('a', 'union', 0, 0)], late('confederate'));
+    endTurn(s);
+    expect(s.result).toBeNull();
+  });
+});
+
 describe('the counterattack', () => {
   /** The Union has just taken the hill, on its own turn. */
   const fallen = (more: UnitSpec[] = [], extra: Partial<Scenario> = {}) => {
