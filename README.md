@@ -274,7 +274,7 @@ newspaper.
 
 ## Publishing
 
-Pushing to `main` on GitHub builds the game and deploys it to GitHub Pages
+Pushing to `main` on GitHub tests and builds the game and deploys it to GitHub Pages
 (`.github/workflows/deploy.yml`), unless only notes (`.md`) or `art/` changed. The build writes its commit into
 `version.json`: a game that finds a newer one there when it starts reloads itself, and one left open offers
 **Get the new version** on the main menu (`src/ui/update.ts`). The build also lists its files
@@ -759,7 +759,7 @@ On the menus the two armies across the field fire now and then: a cannon or two,
 
 ## Tests
 
-`npm test` runs the tests in `tests/` with [Vitest](https://vitest.dev), without a browser. They also run before every deploy, and one that fails stops it.
+`npm test` runs the tests in `tests/` with [Vitest](https://vitest.dev), without a browser. GitHub runs them on every push to `main` and every pull request, beside the build, and the site is only published when both pass (`.github/workflows/deploy.yml`).
 
 - `rules.test.ts`: moving, fighting, capturing, winning, engineers, ambulances and undo, on small maps made for each test (`field.ts`).
 - `progress.test.ts`: campaigns, medals, profiles and save files.

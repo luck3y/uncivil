@@ -1,30 +1,29 @@
-# Builds the game and publishes it to GitHub Pages on every push to main that can change the site.
+# Tests and builds the game, and publishes it to GitHub Pages, on every push to main that can change the site.
+# A pull request is tested and built, but not published.
 # One-time setup: in the repo on GitHub, Settings > Pages > Source: "GitHub Actions".
-name: Deploy to GitHub Pages
+name: Test and deploy
 
 on:
   push:
     branches: [main]
     # notes and picture sources are not part of the site, but the list of changes is
     paths: ['**', '!**.md', '!art/**', 'CHANGES.md']
+  pull_request:
+    paths: ['**', '!**.md', '!art/**', 'CHANGES.md']
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# a newer push takes the place of one still on its way; pull requests don't get in the way of the site
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
   cancel-in-progress: true
 
 jobs:
-  # One job, not a build and a deploy: waiting for a second machine takes longer than the build
-  deploy:
+  test:
+    name: Tests
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url || steps.again.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -32,12 +31,39 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --prefer-offline --no-audit --no-fund
-      # a test that fails stops the deploy: the site stays as it was
-      - run: npm test
+      # verbose lists every test by name; github-actions marks the failures and writes the summary
+      - run: npm test -- --reporter=verbose --reporter=github-actions
+
+  # Checks the types too, which the tests don't
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit --no-fund
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v5
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
+  # Only when both have passed: otherwise the site stays as it was
+  deploy:
+    name: Deploy
+    needs: [test, build]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.again.outputs.page_url }}
+    steps:
       - id: deployment
         continue-on-error: true
         uses: actions/deploy-pages@v5
