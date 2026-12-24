@@ -81,9 +81,10 @@ export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
     group: 'Special troops',
     also: 'At the Crater they have a mine under the enemy line, and can fire it once from its mouth.',
     tips: [
-      'If they have not moved, they can work: lay a bridge, burn one, or dig in.',
+      'If they have not moved, they can work: lay a bridge, burn one, dig in, or set spiked logs.',
       'A bridge goes on a creek or deep water beside them. Wide water takes one tile a turn.',
       'Earthworks give 3 stars of cover to whoever stands in them.',
+      'Spiked logs stop horses and guns, and slow men on foot. Engineers can clear them too.',
       'Their losses do not count toward breaking your army.',
     ],
   },

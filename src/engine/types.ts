@@ -32,6 +32,7 @@ export type Terrain =
   | 'works' // earthworks dug by engineers in the battle
   | 'crater' // what a mine leaves: a deep pit of loose clay
   | 'ditch' // a deep ditch in front of a fort: a trap for whoever is down in it
+  | 'spikes' // chevaux-de-frise: logs with sharpened stakes through them, set by engineers
   | 'wire' // telegraph wire strung between stumps, at the height of a knee
   | 'mud' // a plowed field after days of rain: slow going, and nowhere to hide
   | 'objective';

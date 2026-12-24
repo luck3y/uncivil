@@ -78,6 +78,7 @@ Volleys count only under the optional rule [Ammunition](#11-optional-rules). Dis
 | Earthworks | ★★★ | 1 | 2 | 2 | 2 | 1 | 2 | 1 | – | – |
 | Crater | -💀💀💀 | 3 | – | – | – | – | – | 3 | – | – |
 | Ditch | -💀💀💀 | 2 | – | – | – | – | – | 2 | – | – |
+| Spiked logs | -💀💀 | 2 | – | – | – | 2 | – | 1 | – | – |
 | Stumps and wire | – | 2 | 3 | – | – | 2 | – | 1 | – | – |
 | Deep mud | – | 2 | 3 | 3 | 3 | 2 | – | 2 | – | – |
 | Objective | ★★★ | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
@@ -173,6 +174,8 @@ Work takes a whole turn: only an engineer that has not moved can do it.
 
 - **Lay bridge** on a free creek or deep water tile next to them.
 - **Burn bridge** next to them, if nobody is on it.
+- **Set spiked logs** on a free tile of field or road next to them. Men on foot push through slowly and are hit harder there; horses, guns and wagons cannot cross.
+- **Clear logs**, on their own tile or one next to it, whoever set them. The ground is as it was before.
 - **Dig in**, on their own tile or one next to it: earthworks, in fields, woods or on a road.
 
 ### Signal corps

@@ -1,4 +1,4 @@
-// Engineers' work: laying bridges, burning them, and digging earthworks. And the ambulances', tending the wounded,
+// Engineers' work: laying bridges, burning them, digging earthworks, and setting and clearing spiked logs. And the ambulances', tending the wounded,
 // and the cavalry's, getting off their horses and on again. The engineers' is a turn's work for those who have not moved, on a tile next to them
 // (or, for earthworks, the tile they stand on). The changes are kept in
 // state.works, so a saved battle can put them back on the map.
@@ -10,14 +10,16 @@ import { AID_LIMIT, AID_STRENGTH, BLAST_DAMAGE, BLAST_EDGE_DAMAGE, BLAST_REACH, 
 import { checkVictory, fights, hasRule, inBounds, isBoat, key, manhattan, neighbors, terrainAt, unitAt } from './rules';
 import type { GameState, Point, Side, Terrain, Unit, Work } from './types';
 
-export type WorkKind = 'bridge' | 'burn' | 'dig' | 'mine' | 'tend' | 'douse' | 'dismount' | 'mount';
+export type WorkKind = 'bridge' | 'burn' | 'dig' | 'mine' | 'tend' | 'douse' | 'dismount' | 'mount' | 'spike' | 'clear';
 
 /** Water a bridge can be laid over. */
 const BRIDGEABLE: Terrain[] = ['river', 'water'];
 /** Open ground, trees or a road that earthworks can be dug across. */
 const DIGGABLE: Terrain[] = ['plain', 'woods', 'road'];
+/** Open ground that spiked logs can be set on. */
+const SPIKABLE: Terrain[] = ['plain', 'road'];
 
-export const WORK_LABEL: Record<WorkKind, string> = { bridge: 'Lay bridge', burn: 'Burn bridge', dig: 'Dig in', mine: 'Fire mine', tend: 'Tend wounded', douse: 'Put out fire', dismount: 'Dismount', mount: 'Mount up' };
+export const WORK_LABEL: Record<WorkKind, string> = { bridge: 'Lay bridge', burn: 'Burn bridge', dig: 'Dig in', mine: 'Fire mine', tend: 'Tend wounded', douse: 'Put out fire', dismount: 'Dismount', mount: 'Mount up', spike: 'Set spiked logs', clear: 'Clear logs' };
 
 export const WORK_HELP: Record<WorkKind, string> = {
   bridge: 'Lay a pontoon bridge on the creek or deep water next to the engineers. Anyone can cross it from next turn. Wide water takes a bridge a tile at a time.',
@@ -26,6 +28,8 @@ export const WORK_HELP: Record<WorkKind, string> = {
   mine: 'Light the fuse. The enemy on top of the mine is all but wiped out, those beside it are hurt, and all within 3 tiles are stunned: they cannot fire back, or do anything on their next turn. It leaves a deep crater, which is a bad place to stop.',
   tend: `Bring wounded men of a unit beside the ambulance back to the ranks: up to ${AID_STRENGTH / 10} health, never more than it started with. It must not have attacked this turn, and it rests until the next. An ambulance can do this ${AID_LIMIT} times in a battle.`,
   douse: 'Put out a fire in the barracks, here or next door. Infantry and engineers can do it after moving. If too much burns at once, the fire reaches the powder magazine.',
+  spike: 'Set logs with sharpened stakes on a free tile of field or road next door. Men on foot push through slowly and are hit 20% harder there, and horses, guns and wagons cannot cross: not the enemy\'s, and not yours.',
+  clear: 'Clear away spiked logs next door, or where the engineers stand, whoever set them. The ground is as it was before.',
   dismount: 'Get down and fight on foot from next turn: 3 tiles a turn, and able to take objectives, but with weaker hits than infantry. The unit is done for this turn.',
   mount: 'Back on the horses: from next turn the unit rides as cavalry again, and can no longer take objectives. It is done for this turn.',
 };
@@ -68,6 +72,8 @@ export function workTiles(state: GameState, u: Unit, from: Point, kind: WorkKind
   }
   if (kind === 'mine') return mineReady(state, u.side) && from.x === state.scenario.mine!.from.x && from.y === state.scenario.mine!.from.y ? [from] : [];
   if (kind === 'burn') return around.filter((p) => terrainAt(state, p.x, p.y) === 'bridge' && !unitAt(state, p.x, p.y));
+  if (kind === 'spike') return around.filter((p) => SPIKABLE.includes(terrainAt(state, p.x, p.y)) && !unitAt(state, p.x, p.y));
+  if (kind === 'clear') return [from, ...around].filter((p) => terrainAt(state, p.x, p.y) === 'spikes' && (unitAt(state, p.x, p.y)?.side ?? u.side) === u.side);
   return [from, ...around].filter((p) => {
     const other = unitAt(state, p.x, p.y);
     return DIGGABLE.includes(terrainAt(state, p.x, p.y)) && (!other || other.side === u.side);
@@ -104,7 +110,7 @@ function fireMine(state: GameState, u: Unit): Work {
 
 /** Every kind of work the unit could do from `from`, with its tiles. */
 export function workOptions(state: GameState, u: Unit, from: Point): { kind: WorkKind; tiles: Point[] }[] {
-  return (['douse', 'tend', 'mine', 'bridge', 'burn', 'dig', 'dismount', 'mount'] as WorkKind[]).map((kind) => ({ kind, tiles: workTiles(state, u, from, kind) })).filter((o) => o.tiles.length);
+  return (['douse', 'tend', 'mine', 'bridge', 'burn', 'dig', 'spike', 'clear', 'dismount', 'mount'] as WorkKind[]).map((kind) => ({ kind, tiles: workTiles(state, u, from, kind) })).filter((o) => o.tiles.length);
 }
 
 /** What a burned bridge leaves: deep water if it was laid on it or stands in it, else a creek. */
@@ -114,6 +120,9 @@ function underBridge(state: GameState, at: Point): Terrain {
   const wide = neighbors(state, at.x, at.y).filter((p) => terrainAt(state, p.x, p.y) === 'water').length;
   return wide ? 'water' : 'river';
 }
+
+/** What was there before the spiked logs: fields, if they were on the map from the start. */
+const underLogs = (state: GameState, at: Point): Terrain => state.works?.filter((w) => w.x === at.x && w.y === at.y && w.terrain === 'spikes').pop()?.was ?? 'plain';
 
 /** Change one tile. The terrain grid is replaced, not changed in place, so anything cached by it is worked out again. */
 export function setTerrain(state: GameState, at: Point, t: Terrain): void {
@@ -156,13 +165,13 @@ export function doWork(state: GameState, u: Unit, kind: WorkKind, at: Point): Wo
       ? { x: at.x, y: at.y, terrain: 'bridge', was, eastWest: at.y === u.y }
       : kind === 'burn'
         ? { x: at.x, y: at.y, terrain: underBridge(state, at), was }
-        : { x: at.x, y: at.y, terrain: 'works', was };
+        : { x: at.x, y: at.y, terrain: kind === 'spike' ? 'spikes' : kind === 'clear' ? underLogs(state, at) : 'works', was };
   setTerrain(state, at, work.terrain);
   (state.works ??= []).push(work);
   u.acted = true;
   u.moved = true;
   state.log.push(
-    kind === 'bridge' ? `${u.name} lays a bridge.` : kind === 'burn' ? `${u.name} burns the bridge!` : `${u.name} digs earthworks.`,
+    kind === 'bridge' ? `${u.name} lays a bridge.` : kind === 'burn' ? `${u.name} burns the bridge!` : kind === 'spike' ? `${u.name} sets spiked logs.` : kind === 'clear' ? `${u.name} clears the spiked logs.` : `${u.name} digs earthworks.`,
   );
   return work;
 }

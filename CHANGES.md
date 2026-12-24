@@ -4,6 +4,7 @@ The major changes to how the game plays, the latest first. The main menu shows t
 
 ## December 24, 2026
 
+- Spiked logs: engineers can set them on open ground, and clear them away. Men on foot push through slowly and are hit harder there, and horses, guns and wagons cannot cross
 - Dismounted cavalry is now a standard rule, on unless you turn it off: cavalry can get down and take objectives on foot
 - Line of fire: from 2 or more tiles away, units can no longer fire through woods, hills, farmhouses, villages or fort walls. They can still fire from cover, and at a unit in cover. Mortars fire over everything
 - Artillery can stun: a hit by artillery, horse artillery or mortars that takes 20% or more of a unit's health may leave it unable to fire back for the rest of the turn. The harder the hit, the likelier it is

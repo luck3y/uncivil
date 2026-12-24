@@ -446,6 +446,21 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         }
         break;
       }
+      case 'spikes': {
+        // two rows of logs, with stakes through them that stick out to both sides
+        for (const b of [5, 12]) {
+          px(x, y, 1, b - 0.5, 14, 2, '#5b3d24');
+          px(x, y, 1, b - 0.5, 14, 0.5, '#8a6238');
+          for (let i = 0; i < 5; i++) {
+            const a = 2 + i * 2.75;
+            for (const way of [-1, 1]) {
+              for (let k = 0; k < 6; k++) px(x, y, a + way * k * 0.35, b + (k + 1) * 0.5 * -1 - 0.5, 0.75, 0.75, k > 3 ? '#f0dcae' : '#b98a52');
+              for (let k = 0; k < 4; k++) px(x, y, a + way * k * 0.35, b + 1.5 + k * 0.5, 0.75, 0.75, '#6e4a2a');
+            }
+          }
+        }
+        break;
+      }
       case 'wire': {
         // stumps, and a strand of telegraph wire from each to the next, on into the tiles beside it
         const stumps = [[3, 4], [11, 3], [7, 10], [13, 12]];

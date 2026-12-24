@@ -340,10 +340,10 @@ export class UnitsScene extends Phaser.Scene {
       const name = put(cx, gy + 29, info.label.replace(' ', '\n'), 12, can ? INK : FAINT, 'bold').setOrigin(0.5, 0).setAlign('center');
       name.setScale(Math.min(1, (col - 3) / name.width));
       if (info.trap) {
-        const w = skullsWidth(info.trap, 1.5);
-        put(cx - w / 2, gy + 66, '-', 14, '#b01c10').setOrigin(1, 0);
-        c.add(drawSkulls(this, cx - w / 2 + 2, gy + 74, info.trap, 1.5));
-      } else put(cx, gy + 66, info.defense ? '★'.repeat(info.defense) : '–', 14, '#a0701a').setOrigin(0.5, 0);
+        const w = skullsWidth(info.trap, 1);
+        put(cx - w / 2 + 2, gy + 66, '-', 14, '#b01c10').setOrigin(1, 0);
+        c.add(drawSkulls(this, cx - w / 2 + 3, gy + 74, info.trap, 1));
+      } else put(cx, gy + 66, info.defense ? '★'.repeat(info.defense) : '–', info.defense > 2 ? 11 : 14, '#a0701a').setOrigin(0.5, 0);
       put(cx, gy + 88, can ? String(cost) : 'no', 15, can ? INK : FAINT, can ? 'bold' : '').setOrigin(0.5, 0);
     });
   }

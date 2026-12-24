@@ -347,6 +347,48 @@ describe('turns and winning', () => {
   });
 });
 
+describe('spiked logs', () => {
+  const crew = (more: UnitSpec[] = []) => field(['....', '.=f.', '....'], [u('eng', 'union', 1, 0, 'engineer'), u('foe', 'confederate', 3, 2), ...more]);
+  const set = (s: ReturnType<typeof field>, at = { x: 1, y: 1 }) => performAction(s, { unitId: 'eng', to: { x: 1, y: 0 }, then: 'work', work: 'spike', at });
+
+  it('are set by engineers on open ground beside them, and not under anybody', () => {
+    const tiles = (s: ReturnType<typeof field>) => workOptions(s, the(s, 'eng'), the(s, 'eng')).find((o) => o.kind === 'spike')?.tiles.map((p) => `${p.x},${p.y}`).sort();
+    expect(tiles(crew())).toEqual(['0,0', '1,1', '2,0']);
+    expect(tiles(crew([u('friend', 'union', 0, 0)]))).toEqual(['1,1', '2,0']);
+    const s = crew();
+    expect(set(s).work).toBeTruthy();
+    expect(s.terrain[1][1]).toBe('spikes');
+    expect(the(s, 'eng').acted).toBe(true);
+  });
+
+  it('stop horses, guns and wagons, and slow men on foot', () => {
+    const pass = (type: UnitType) => canReach(field(['.k..'], [u('me', 'union', 0, 0, type), u('foe', 'confederate', 3, 0)]), 'me', 1, 0);
+    expect((['infantry', 'dismounted', 'sharpshooter', 'engineer'] as const).map(pass)).toEqual([true, true, true, true]);
+    expect((['cavalry', 'artillery', 'horse', 'mortar', 'wagon', 'ambulance'] as const).map(pass)).toEqual([false, false, false, false, false, false]);
+    expect(canReach(field(['.kk.'], [u('me', 'union', 0, 0), u('foe', 'confederate', 3, 0)]), 'me', 2, 0)).toBe(false);
+  });
+
+  it('get whoever is among them hit 20% harder from outside', () => {
+    const hit = (map: string) => { const s = field([map], [u('me', 'union', 0, 0), u('foe', 'confederate', 1, 0)]); return computeDamage(s, the(s, 'me'), 100, the(s, 'foe'), 100, 5); };
+    expect(hit('.k')).toBe(Math.floor(hit('.=') * 1.2));
+    expect(hit('kk')).toBe(hit('.='));
+  });
+
+  it('are cleared by engineers, and the ground is as it was', () => {
+    const s = crew([u('friend', 'union', 0, 0)]); // engineers alone are not an army
+    set(s);
+    endTurn(s);
+    endTurn(s);
+    expect(performAction(s, { unitId: 'eng', to: { x: 1, y: 0 }, then: 'work', work: 'clear', at: { x: 1, y: 1 } }).work).toBeTruthy();
+    expect(s.terrain[1][1]).toBe('road');
+  });
+
+  it("are cleared by the computer's engineers when they attack", () => {
+    const s = field(['.k..........'], [{ ...u('eng', 'union', 0, 0, 'engineer'), order: { kind: 'attack' } }, u('foe', 'confederate', 11, 0)]);
+    expect(nextAIAction(s)).toMatchObject({ unitId: 'eng', work: 'clear', at: { x: 1, y: 0 } });
+  });
+});
+
 describe('engineers and ambulances', () => {
   it('lays a bridge that others can cross', () => {
     const s = field(['.~.'], [u('eng', 'union', 0, 0, 'engineer'), u('foe', 'confederate', 2, 0)]);

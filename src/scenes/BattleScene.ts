@@ -1545,7 +1545,7 @@ export class BattleScene extends Phaser.Scene {
     else playEffect(this, kind === 'bridge' ? 'splash' : 'dirt', cx, cy + 6, { scale: 1 });
     sfx.play((s, t) => s.capturing(t));
     this.repaintMap();
-    this.popText(cx, cy - 10, kind === 'bridge' ? 'Bridged!' : kind === 'burn' ? 'Burned!' : 'Dug in!', '#f2d98c');
+    this.popText(cx, cy - 10, kind === 'bridge' ? 'Bridged!' : kind === 'burn' ? 'Burned!' : kind === 'spike' ? 'Logs set!' : kind === 'clear' ? 'Cleared!' : 'Dug in!', '#f2d98c');
     await this.wait(500);
   }
 

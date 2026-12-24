@@ -279,10 +279,13 @@ function crossings(state: GameState, inf: Map<string, number>, side: Side): { at
  */
 function planEngineer(state: GameState, u: Unit, order: AIOrder): { action?: UnitAction; goto?: Point } {
   const here = { x: u.x, y: u.y };
-  const work = (kind: 'bridge' | 'burn' | 'dig', at: Point): UnitAction => ({ unitId: u.id, to: here, then: 'work', work: kind, at });
+  const work = (kind: 'bridge' | 'burn' | 'dig' | 'clear', at: Point): UnitAction => ({ unitId: u.id, to: here, then: 'work', work: kind, at });
   const enemies = enemiesOf(state, u.side).filter(fights);
   const near = enemies.reduce((m, e) => Math.min(m, manhattan(e, u)), 99);
   if (order.kind === 'attack') {
+    // logs in the way of the army's horses and guns
+    const logs = workTiles(state, u, here, 'clear')[0];
+    if (logs) return { action: work('clear', logs) };
     const inf = distanceField(state, 'infantry', goalsFor(state, { ...u, type: 'infantry' }, order));
     const spots = workTiles(state, u, here, 'bridge');
     const best = spots
