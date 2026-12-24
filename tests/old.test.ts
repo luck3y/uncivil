@@ -8,6 +8,7 @@ import { performAction } from '../src/engine/actions';
 import { nextAIAction } from '../src/engine/ai';
 import { unpackState } from '../src/engine/keep';
 import { endTurn } from '../src/engine/rules';
+import { aidFor } from '../src/engine/works';
 import { medalCount, replaceMedals, starsFor } from '../src/medals';
 import { endOf, Player, Recorder, type Replay } from '../src/replay';
 import { readReplay, replayCode } from '../src/replays';
@@ -104,7 +105,7 @@ describe('a replay from before the weather changed', () => {
   it('has none, and one of today has the same as the battle', () => {
     for (const id of ['atlanta-1864', randomBattleId(3)]) {
       const r = record(id);
-      expect(r.fires).toBe(7);
+      expect(r.fires).toBe(8);
       expect(new Player(r).begin()!.sky).toEqual(start(findBattle(id)!, 'standard', 1).sky);
       expect(new Player({ ...r, fires: 6 }).begin()!.sky).toBeUndefined();
     }
@@ -114,6 +115,20 @@ describe('a replay from before the weather changed', () => {
     const wet = Array.from({ length: 300 }, (_, i) => new Player({ ...record(randomBattleId(i + 1)), fires: 6 }).begin()!.scenario).filter((b) => b.storm);
     expect(wet.length).toBeGreaterThan(20);
     for (const b of wet) expect([b.storm, b.startFires, b.dryWoods, b.snow || false]).toEqual([{ from: 1, cut: 0.2 }, undefined, undefined, false]);
+  });
+});
+
+describe('a replay from before ambulances had supplies by the size of their army', () => {
+  it('has them give back 1 health at a time', () => {
+    const id = 'gettysburg-1863';
+    const r = new Recorder(start(findBattle(id)!, 'standard', 1), { battle: id, mode: 'watch', annihilation: false, advanced: [], build: 'test' }).finish(null, 1);
+    const gives = (fires: Replay['fires']) => {
+      const s = new Player({ ...r, fires }).begin()!;
+      const v = s.units.find((u) => u.type === 'infantry')!;
+      v.hp = v.start! - 30;
+      return aidFor(s, { ...v, type: 'ambulance' }, v);
+    };
+    expect([gives(7), gives(8)]).toEqual([10, 20]);
   });
 });
 

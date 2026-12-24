@@ -362,13 +362,16 @@ function signalPost(state: GameState, u: Unit): Point | null {
 /**
  * An ambulance keeps close behind the fighting: it tends the unit most in need that it can reach and that did not
  * attack this turn, weighed against the danger of going there. Otherwise it makes for wounded units, and with its
- * supplies used up it goes back to where it started.
+ * supplies used up it goes back to where it started. It never stops within the enemy's reach without two units
+ * of its own near it that are as close to them, or it is taken.
  */
 function planAmbulance(state: GameState, u: Unit): UnitAction {
   const enemies = enemiesOf(state, u.side).filter(fights);
   const closest = (p: Point) => enemies.reduce((m, e) => Math.min(m, manhattan(e, p)), 99);
-  const danger = (p: Point) => 1.6 * threatAt(state, u, p) * (1 - TERRAIN[terrainAt(state, p.x, p.y)].defense / 5) + (closest(p) <= 1 ? 6 : 0);
-  const hurt = aidLeft(u) ? state.units.filter((v) => v.side === u.side && fights(v) && !isBoat(v) && (v.start ?? 100) - v.hp >= 10) : [];
+  const friends = state.units.filter((v) => v.side === u.side && fights(v));
+  const exposed = (p: Point) => threatAt(state, u, p) > 0 && friends.filter((v) => manhattan(v, p) <= 2 && closest(v) <= closest(p)).length < 2;
+  const danger = (p: Point) => 1.6 * threatAt(state, u, p) * (1 - TERRAIN[terrainAt(state, p.x, p.y)].defense / 5) + (closest(p) <= 1 ? 6 : 0) + (exposed(p) ? 4 : 0);
+  const hurt = aidLeft(state, u) ? state.units.filter((v) => v.side === u.side && fights(v) && !isBoat(v) && (v.start ?? 100) - v.hp >= 10) : [];
   const field = distanceField(state, u.type, hurt.length ? hurt.map((v) => ({ x: v.x, y: v.y })) : [u.home]);
   let best: Candidate = { action: { unitId: u.id, to: { x: u.x, y: u.y }, then: 'wait' }, score: -Infinity };
   for (const node of reachableTiles(state, u).values()) {
@@ -378,7 +381,7 @@ function planAmbulance(state: GameState, u: Unit): UnitAction {
     for (const at of workTiles(state, u, to, 'tend')) {
       const v = state.units.find((w) => w.x === at.x && w.y === at.y)!;
       // a unit near breaking point gains the most from a few more men
-      const score = pos + (aidFor(v) / 10) * (4 + (100 - v.hp) / 50) * (UNIT_STATS[v.type].value / 10);
+      const score = pos + (aidFor(state, u, v) / 10) * (4 + (100 - v.hp) / 50) * (UNIT_STATS[v.type].value / 10);
       if (score > best.score) best = { action: { unitId: u.id, to, then: 'work', work: 'tend', at }, score };
     }
   }

@@ -4,6 +4,7 @@
 // The table is keyed by UnitType, so the build fails until a new kind has its notes, and with them its place in the
 // list. Keep the tips to what the rules really do (engine/data.ts, engine/rules.ts, engine/works.ts).
 
+import { AID_SHARE } from '../engine/data';
 import type { UnitType } from '../engine/types';
 
 /** The headings in the list, in order. */
@@ -103,7 +104,7 @@ export const UNIT_NOTES: Record<UnitType, UnitNotes> = {
       'Move beside a unit that has not attacked this turn, and choose Tend wounded.',
       'That unit rests for the turn. Pull it out of the line first.',
       'No unit gets back more than it started with.',
-      'Supplies last for 4 tendings a battle.',
+      `Supplies give back up to ${Math.round(AID_SHARE * 100)}% of the health your army has brought to the field.`,
       'They cannot fight, and do not count toward your strength.',
     ],
   },

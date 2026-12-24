@@ -147,7 +147,7 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     guns: false,
     canCapture: false,
     value: 4,
-    description: 'Stretcher-bearers and their wagons. They can move, then tend a unit beside them that has not attacked: it gets back 1 health. They cannot fight, and are easily taken.',
+    description: 'Stretcher-bearers and their wagons. They can move, then tend a unit beside them that has not attacked: it gets back up to 2 health. They cannot fight, and are easily taken.',
   },
   ordnance: {
     label: 'Ordnance Wagons',
@@ -184,9 +184,10 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
   },
 };
 
-/** Strength (0-100) an ambulance brings back to a unit each time it tends the wounded, and how many times it can. */
-export const AID_STRENGTH = 10;
-export const AID_LIMIT = 4;
+/** Strength (0-100) an ambulance brings back to a unit each time it tends the wounded, at most. */
+export const AID_STRENGTH = 20;
+/** An ambulance's supplies: what it can bring back in a battle, as a share of all the strength its side has brought to the field so far. */
+export const AID_SHARE = 0.15;
 
 /**
  * Base damage (% of a full-strength defender) a full-strength attacker deals

@@ -84,7 +84,7 @@ export interface Unit {
   start?: number;
   /** It has attacked on this turn of its side's, so its wounded cannot be tended until the next. */
   fired?: boolean;
-  /** An ambulance: how many times it has tended the wounded so far. */
+  /** An ambulance: the strength (0-100 for a whole unit) it has brought back to the wounded so far. */
   tended?: number;
   /** Under the Ammunition rule: the attacks it can still make. Missing when it has all it can carry (ammo.ts). */
   volleys?: number;
@@ -294,6 +294,8 @@ export interface Scenario {
   dryWoods?: boolean;
   /** For replays from before today's rules of fire. 0: nothing blocks a shot, and no guns stun or start fires. 1: only artillery starts fires, and they spread no faster in dry woods. 2: they burn in the rain too. 3: rain starts none, but puts none out. */
   fireRules?: 0 | 1 | 2 | 3;
+  /** A replay from before ambulances had supplies by the size of their army (0.5.2): 1 health each time they tend. */
+  oldAid?: boolean;
   /** Tiles that are on fire when the battle starts. */
   startFires?: Point[];
   /** Banks of the wide water that are cliffs and not beaches: the land tiles from (x0, y0) to (x1, y1). Only for looks. */

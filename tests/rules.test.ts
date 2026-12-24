@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { performAction } from '../src/engine/actions';
 import { backTo, momentOf, packState } from '../src/engine/keep';
-import { attack, awaitsOrders, canCounter, capture, computeDamage, createGame, endTurn, forecast, moveUnit, reachableTiles, strength, stunChance, targetsFrom } from '../src/engine/rules';
+import { attack, awaitsOrders, canCounter, capture, computeDamage, createGame, endTurn, forecast, moveUnit, reachableTiles, STANDARD_RULES, strength, stunChance, targetsFrom } from '../src/engine/rules';
 import { TERRAIN, trapped, UNIT_STATS } from '../src/engine/data';
 import { nextAIAction } from '../src/engine/ai';
 import { BATTLES } from '../src/scenario/index';
 import type { Scenario, Terrain, UnitSpec, UnitType } from '../src/engine/types';
 import { lineageOf } from '../src/engine/veterans';
 import { unitRow } from '../src/ui/unitRow';
-import { aidLeft, workOptions } from '../src/engine/works';
+import { aidFor, aidLeft, workOptions } from '../src/engine/works';
 import { field, the, u } from './field';
 
 const open = (w: number, h = 3) => Array.from({ length: h }, () => '.'.repeat(w));
@@ -47,11 +47,11 @@ describe('the rest of that table', () => {
   it('has the ammunition left, or no end of it, and the medical supplies of an ambulance', () => {
     const units = [u('a', 'union', 0, 0), u('b', 'union', 0, 1, 'ambulance'), u('c', 'union', 0, 2, 'signal'), u('foe', 'confederate', 8, 1)];
     const says = (s: ReturnType<typeof field>) => ['a', 'b', 'c'].map((id) => unitRow(s, the(s, id))).map((r) => [r.supply, r.medical]);
-    expect(says(field(open(9), units))).toEqual([['∞', false], ['4/4', true], ['–', false]]);
+    expect(says(field(open(9), units))).toEqual([['∞', false], ['2/2', true], ['–', false]]);
     const s = field(open(9), units, { advanced: ['ammo'] });
     the(s, 'a').volleys = 1;
-    the(s, 'b').tended = 3;
-    expect(says(s)).toEqual([['1/4', false], ['1/4', true], ['–', false]]);
+    the(s, 'b').tended = 10;
+    expect(says(s)).toEqual([['1/4', false], ['1/2', true], ['–', false]]);
   });
 
   it('has a star for each a brigade has earned, and nothing without', () => {
@@ -484,7 +484,36 @@ describe('engineers and ambulances', () => {
     const s = field(open(4), [u('amb', 'union', 0, 0, 'ambulance'), u('hurt', 'union', 1, 0, 'infantry', 80), u('foe', 'confederate', 3, 2)]);
     the(s, 'hurt').hp = 75;
     performAction(s, { unitId: 'amb', to: { x: 0, y: 0 }, then: 'work', work: 'tend', at: { x: 1, y: 0 } });
-    expect([the(s, 'hurt').hp, aidLeft(the(s, 'amb'))]).toEqual([80, 3]);
+    expect([the(s, 'hurt').hp, aidLeft(s, the(s, 'amb'))]).toEqual([80, 5]); // 15% of 80, in whole health, less the 5 given
+  });
+
+  it('has supplies by the size of the army, that grow with its reinforcements and run out', () => {
+    const s = field(open(4), [u('amb', 'union', 0, 0, 'ambulance'), u('hurt', 'union', 1, 0), u('foe', 'confederate', 3, 2)]);
+    const [amb, hurt] = [the(s, 'amb'), the(s, 'hurt')];
+    hurt.hp = 40;
+    s.fielded.union = 1000;
+    expect([aidLeft(s, amb), aidFor(s, amb, hurt)]).toEqual([150, 20]);
+    s.fielded.union += 1000;
+    expect(aidLeft(s, amb)).toBe(300);
+    amb.tended = 295;
+    expect(aidFor(s, amb, hurt)).toBe(5);
+    amb.tended = 300;
+    expect([aidFor(s, amb, hurt), workOptions(s, amb, amb).length]).toEqual([0, 0]);
+  });
+
+  it('is not driven by the computer to where the enemy takes it at once', () => {
+    // at Antietam it went in alone on the first turn, and was gone on the second in every game
+    const antietam = BATTLES.find((b) => b.id === 'antietam-1862')!;
+    const alive = [1, 2, 3, 4].filter((seed) => {
+      const s = createGame({ ...antietam, advanced: [...STANDARD_RULES] }, seed);
+      while (!s.result && s.turn < 4) {
+        const a = nextAIAction(s);
+        if (a) performAction(s, a);
+        else endTurn(s);
+      }
+      return s.units.some((v) => v.type === 'ambulance');
+    });
+    expect(alive.length).toBeGreaterThanOrEqual(3);
   });
 });
 

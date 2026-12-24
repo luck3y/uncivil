@@ -361,7 +361,7 @@ export const CAMP: Scenario = {
         title: 'Ambulances: tend the wounded',
         lines: [
           { speaker: 'hancock', text: 'The 5th Wisconsin has had a hard fight, and the umpires have ruled a good many of them out.' },
-          { speaker: 'narrator', text: 'An ambulance can move, then tend the wounded of a unit beside it, which gets back 1 health. It can do it 4 times in a battle, and no unit gets back more than it started with.' },
+          { speaker: 'narrator', text: 'An ambulance can move, then tend the wounded of a unit beside it, which gets back up to 2 health, never more than it started with. Its supplies run out in the end, but the bigger your army, the more it carries.' },
           { speaker: 'narrator', text: 'The unit must not have attacked this turn, and it rests until the next. Ambulances cannot fight, and are easily taken, so keep them behind the line.' },
         ],
         hint: 'Move the Ambulances to the gold tile, beside the 5th Wisconsin. Then choose Tend wounded.',

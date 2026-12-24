@@ -1,11 +1,11 @@
 // What a unit can do, as the row of the table in the side panel. Words only; src/ui/unitTable.ts draws it.
 
 import type { GameState, Unit, UnitType } from '../engine/types';
-import { AID_LIMIT, PLUNGING, UNIT_STATS } from '../engine/data';
+import { AID_STRENGTH, PLUNGING, UNIT_STATS } from '../engine/data';
 import { attackRange, displayHp, hasRule, isAground, SIGNAL_REACH, SPOTTED_BONUS } from '../engine/rules';
 import { VOLLEYS, volleysLeft } from '../engine/ammo';
 import { powderLeft, usesPowder } from '../engine/blaze';
-import { aidLeft } from '../engine/works';
+import { aidLeft, aidTotal } from '../engine/works';
 import { STAR_GIVES, veteranStars } from '../engine/veterans';
 import { moveOf, standsFirm } from '../engine/bonus';
 
@@ -34,13 +34,13 @@ const KIND: Partial<Record<UnitType, string>> = {
   sharpshooter: 'Never fires back. +1 ★ cover in woods, farms and towns',
   engineer: 'Bridges and earthworks',
   signal: `On a hill: guns +${pct(SPOTTED_BONUS - 1)} within ${SIGNAL_REACH} tiles`,
-  ambulance: 'Tends a unit beside it: +1 health',
+  ambulance: `Tends a unit beside it: up to +${AID_STRENGTH / 10} health`,
   ironclad: 'Deep water only',
   gunboat: 'Deep water only',
 };
 
 function supplyLeft(state: GameState, unit: Unit, fights: boolean): string {
-  if (unit.type === 'ambulance') return `${aidLeft(unit)}/${AID_LIMIT}`;
+  if (unit.type === 'ambulance') return `${Math.ceil(aidLeft(state, unit) / 10)}/${aidTotal(state, unit) / 10}`;
   if (usesPowder(state, unit)) return String(powderLeft(state));
   const volleys = volleysLeft(state, unit);
   return volleys !== null ? `${volleys}/${VOLLEYS[unit.type]}` : fights ? '∞' : '–';

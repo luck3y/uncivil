@@ -24,7 +24,7 @@ const COLUMNS: { of: Column; letter: string; means: string; w: number }[] = [
 ];
 /** The pictures after those of the headings. */
 const FRAME = { medical: 6, Y: 7, N: 8 };
-const MEDICAL = 'Medical supplies: how often it can still tend a unit beside it';
+const MEDICAL = 'Medical supplies: how much health it can still give back to units beside it. The more of your army is on the field, the more it carries';
 
 export function loadAttributes(scene: Phaser.Scene) {
   if (!scene.textures.exists(KEY)) scene.load.spritesheet(KEY, URL_, { frameWidth: ICON.w, frameHeight: ICON.h });

@@ -132,7 +132,7 @@ const DISMOUNT: Record<string, Partial<Record<Side, number>>> = {
 
 /**
  * The same for what came in on December 24, 2026 and is always on: the line of fire, stunning, fire, and the counterattack at
- * an objective, and for night in the longer battles. They come on top of all the others. Measured with the standard rules alone. Not for annihilation.
+ * an objective, for night in the longer battles, and for the ambulances' larger supplies (0.5.2). They come on top of all the others. Measured with the standard rules alone. Not for annihilation.
  */
 const ALWAYS: Record<string, number | [number, number]> = {
   // night: guns that fire from afar do less, on ships and in forts above all
@@ -148,17 +148,19 @@ const ALWAYS: Record<string, number | [number, number]> = {
   'gaines-mill-1862': 0.94,
   'malvern-hill-1862': 0.906,
   'second-bull-run-1862': 1.02,
-  'antietam-1862': 1.118,
+  'antietam-1862': 1.085,
   'iuka-1862': 1.03,
   'fredericksburg-1862': 0.985,
   'stones-river-1862': 0.985,
-  'chancellorsville-1863': 0.985,
+  'chancellorsville-1863': 0.95,
   'champion-hill-1863': 0.88,
   'vicksburg-1863': 1.03,
   'port-hudson-1863': 0.94,
   'brandy-station-1863': 1.017,
   'gettysburg-1863': 0.97,
   'chattanooga-1863': [0.94, 0.855],
+  'wilderness-1864': 0.98,
+  'spotsylvania-1864': 1.03,
   'resaca-1864': 1.093,
   'kennesaw-1864': 1.021,
   'third-winchester-1864': 0.968,

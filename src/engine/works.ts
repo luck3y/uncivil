@@ -7,7 +7,7 @@ import { blazing, fireNear } from './blaze';
 import { crabAlive } from './crab';
 import { ablazeAt } from './wildfire';
 import { recordLoss } from './casualties';
-import { AID_LIMIT, AID_STRENGTH, BLAST_DAMAGE, BLAST_EDGE_DAMAGE, BLAST_REACH, TERRAIN } from './data';
+import { AID_SHARE, AID_STRENGTH, BLAST_DAMAGE, BLAST_EDGE_DAMAGE, BLAST_REACH, TERRAIN } from './data';
 import { checkVictory, fights, hasRule, inBounds, isBoat, key, manhattan, neighbors, terrainAt, unitAt } from './rules';
 import type { GameState, Point, Side, Terrain, Unit, Work } from './types';
 
@@ -27,7 +27,7 @@ export const WORK_HELP: Record<WorkKind, string> = {
   burn: 'Burn the bridge next to the engineers, so no one can cross there. It cannot have anyone on it.',
   dig: 'Dig earthworks here or next door, in fields, woods or across a road: 3 stars of cover, like a sunken road. Friends can be standing there.',
   mine: 'Light the fuse. The enemy on top of the mine is all but wiped out, those beside it are hurt, and all within 3 tiles are stunned: they cannot fire back, or do anything on their next turn. It leaves a deep crater, which is a bad place to stop.',
-  tend: `Bring wounded men of a unit beside the ambulance back to the ranks: up to ${AID_STRENGTH / 10} health, never more than it started with. It must not have attacked this turn, and it rests until the next. An ambulance can do this ${AID_LIMIT} times in a battle.`,
+  tend: `Bring wounded men of a unit beside the ambulance back to the ranks: up to ${AID_STRENGTH / 10} health, never more than it started with. It must not have attacked this turn, and it rests until the next. An ambulance has supplies for ${Math.round(AID_SHARE * 100)}% of the health its army has brought to the field.`,
   douse: 'Put out a fire in the barracks, here or next door. Infantry and engineers can do it after moving. If too much burns at once, the fire reaches the powder magazine.',
   spike: 'Set logs with sharpened stakes on a free tile of field or road next door. Men on foot push through slowly and are hit 20% harder there, and horses, guns and wagons cannot cross: not the enemy\'s, and not yours.',
   clear: 'Clear away spiked logs next door, or where the engineers stand, whoever set them. The ground is as it was before.',
@@ -40,18 +40,22 @@ export function canWorkFrom(state: GameState, u: Unit, from: Point): boolean {
   return u.type === 'engineer' && !u.moved && !u.acted && from.x === u.x && from.y === u.y && !crabAlive(state);
 }
 
-/** How many more times an ambulance can tend the wounded. */
-export const aidLeft = (u: Unit): number => Math.max(0, AID_LIMIT - (u.tended ?? 0));
+/** Strength an ambulance could bring back in the whole battle: it grows as its side's reinforcements arrive. In whole health, as the player counts. */
+export const aidTotal = (state: GameState, u: Unit): number => Math.round((AID_SHARE * state.fielded[u.side]) / 10) * 10;
 
-/** Strength the wounded of this unit would bring back to it if they were tended now; 0 if it cannot be. */
-export const aidFor = (v: Unit): number => (fights(v) && !isBoat(v) && !v.fired && !v.stunned ? Math.max(0, Math.min(AID_STRENGTH, (v.start ?? 100) - v.hp)) : 0);
+/** Strength an ambulance still has supplies for. */
+export const aidLeft = (state: GameState, u: Unit): number => Math.max(0, aidTotal(state, u) - (u.tended ?? 0));
+
+/** Strength this unit would get back if the ambulance `u` tended it now; 0 if it cannot be tended. */
+export const aidFor = (state: GameState, u: Unit, v: Unit): number =>
+  fights(v) && !isBoat(v) && !v.fired && !v.stunned ? Math.max(0, Math.min(state.scenario.oldAid ? 10 : AID_STRENGTH, aidLeft(state, u), (v.start ?? 100) - v.hp)) : 0;
 
 /** The units an ambulance could tend from `from`: it can move first, unlike engineers. */
 function patients(state: GameState, u: Unit, from: Point): Point[] {
-  if (u.type !== 'ambulance' || u.acted || !aidLeft(u) || crabAlive(state)) return [];
+  if (u.type !== 'ambulance' || u.acted || !aidLeft(state, u) || crabAlive(state)) return [];
   return neighbors(state, from.x, from.y).filter((p) => {
     const v = unitAt(state, p.x, p.y);
-    return !!v && v.side === u.side && aidFor(v) > 0;
+    return !!v && v.side === u.side && aidFor(state, u, v) > 0;
   });
 }
 
@@ -139,12 +143,12 @@ export function setTerrain(state: GameState, at: Point, t: Terrain): void {
 
 /** An ambulance sees to a unit's wounded. The ground stays as it is, so this is not kept in state.works. */
 function tend(state: GameState, u: Unit, v: Unit, ground: Terrain): Work {
-  const healed = aidFor(v);
+  const healed = aidFor(state, u, v);
   v.hp += healed;
   // it rests for the turn, or a tended unit could go straight back into the fight
   v.acted = v.moved = true;
   u.acted = u.moved = true;
-  u.tended = (u.tended ?? 0) + 1;
+  u.tended = (u.tended ?? 0) + healed;
   state.log.push(`${u.name} tends ${v.name}: +${healed}`);
   return { x: v.x, y: v.y, terrain: ground, was: ground, healed };
 }
