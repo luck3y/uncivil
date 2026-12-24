@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { BATTLES } from '../src/scenario';
 import { createGame } from '../src/engine/rules';
+import { chainOver } from '../src/scenario/command';
 import { corpsColor, corpsOf } from '../src/ui/corps';
 import { chooseColor, chosenColor, GROUPS, inkOn, labelColor, labelVersion, lightness, readLabels, resetLabels, setOwnSide } from '../src/ui/labelColors';
 
@@ -74,5 +75,21 @@ describe('the colors of unit labels', () => {
     expect(mine[0].color).toBe(corpsColor('union', 0));
     setOwnSide('confederate');
     expect(mine[1].color).toBe(corpsColor('union', 1));
+  });
+});
+
+describe('the corps of a battle', () => {
+  it('include that of the unit a campaign brings', () => {
+    let brought = 0;
+    for (const b of BATTLES) for (const edge of Object.values(b.edge ?? {})) {
+      const state = createGame(b, 1, [edge.unit]);
+      const { byUnit, list } = corpsOf(state);
+      const command = chainOver(state, edge.unit.id).find((c) => c.stars < 4);
+      if (!command) continue;
+      brought++;
+      expect(byUnit.get(edge.unit.id)?.command, `${b.id} ${edge.unit.id}`).toBe(command);
+      expect(list.some((e) => e.command === command)).toBe(true);
+    }
+    expect(brought).toBeGreaterThan(0);
   });
 });

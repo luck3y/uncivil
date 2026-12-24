@@ -50,7 +50,9 @@ export function corpsOf(state: GameState) {
   if (found) return found;
   const byUnit = new Map<string, CorpsEntry>();
   const list: CorpsEntry[] = [];
-  const specs = [...state.scenario.units, ...state.scenario.reinforcements.flatMap((r) => r.units)];
+  // and last the units that a campaign can bring
+  const { units, reinforcements, edge } = state.scenario;
+  const specs = [...units, ...reinforcements.flatMap((r) => r.units), ...Object.values(edge ?? {}).map((e) => e.unit)];
   for (const u of specs) {
     const g = groupOf(state, u.id);
     if (!g) continue;
