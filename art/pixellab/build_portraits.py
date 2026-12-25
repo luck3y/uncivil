@@ -470,4 +470,9 @@ for i, spots in ((0, ((25, 0), (33, 0), (45, 24))), (1, ((35, 1), (18, 2), (43, 
         last.putpixel((i % 4 * CELL + x, i // 4 * CELL + y), (0, 0, 0, 0))
 for i in range(6):
     twentyninth.paste(last.crop((i % 4 * CELL, i // 4 * CELL, (i % 4 + 1) * CELL, (i // 4 + 1) * CELL)), ((i + 9) % 4 * CELL, (i + 9) // 4 * CELL))
+# Harman of Williamsport takes the last place
+harman = lift('29e', ((0, 64),), (0,), 64)
+for x, y in ((8, 30), (9, 30), (10, 9), (23, 0), (44, 27)):  # pale specks along the edges
+    harman.putpixel((x, y), (0, 0, 0, 0))
+twentyninth.paste(harman.crop((0, 0, CELL, CELL)), (3 * CELL, 3 * CELL))
 save(twentyninth, 29)

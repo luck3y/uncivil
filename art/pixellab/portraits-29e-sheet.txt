@@ -1,0 +1,7 @@
+Portraits 29e: John A. Harman (id: jaharman)
+============================================
+
+Made with PixelLab by Claude for luck3y, from the prompt in portraits-29e-prompts.md. One 64x64 picture.
+build_portraits.py puts it on the game's sheet 29, after Pennypacker.
+
+Harman's face follows the photograph of him on Wikimedia Commons, where he wears a civilian coat; the uniform and the colors are guesses.

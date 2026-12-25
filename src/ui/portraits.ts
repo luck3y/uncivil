@@ -234,8 +234,6 @@ const LOOKS: Record<string, Look> = {
   gspatton: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
   imboden: { face: 'oval', hair: DARK, style: 'wavy', beard: 'goatee', moustache: 'thick', brow: 'calm' },
   shipp: { face: 'oval', hair: BROWN, style: 'short', moustache: 'droop', brow: 'worried' },
-  // Williamsport
-  jaharman: { face: 'oval', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
   // Fort Sanders
   snbenjamin: { face: 'oval', hair: DARK, style: 'short', moustache: 'thick', brow: 'stern' },
   fwjudge: { face: 'oval', hair: BROWN, style: 'short', moustache: 'droop', hat: 'kepi', brow: 'calm' },
@@ -690,7 +688,6 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'hinks', 'shelby', 'marmaduke', 'blunt',
     ],
   },
-  // with room for 1 more
   {
     key: 'portraits-29',
     url: new URL('../assets/portraits/portraits-29.png', import.meta.url).href,
@@ -698,7 +695,7 @@ const SHEETS: { key: string; url: string; who: string[]; cell?: { w: number; h: 
       'hindman', 'herron', 'ahterry', 'wlamb',
       'nmcurtis', 'bharrison', 'darussell', 'jennison',
       'bierce', 'hawise', 'kautz', 'dearing',
-      'averell', 'fagan', 'gpennypacker',
+      'averell', 'fagan', 'gpennypacker', 'jaharman',
     ],
   },
   // these two are only in the gallery so far

@@ -2,11 +2,12 @@ Portraits 29: Prairie Grove, Fort Fisher, Resaca, Third Winchester and Westport
 ==============================================================================
 
 Made with PixelLab by Claude for luck3y, from the prompts in art/pixellab/portraits-29-prompts.md. All five follow photographs. Terry's shows him in dress uniform with epaulets.
-The prompts from Harrison on are in portraits-29b-prompts.md, Bierce's is in portraits-29c-prompts.md, and those from Wise on are in portraits-29d-prompts.md.
+The prompts from Harrison on are in portraits-29b-prompts.md, Bierce's is in portraits-29c-prompts.md, those from Wise on are in portraits-29d-prompts.md, and Harman's is in portraits-29e-prompts.md.
 Harrison, Russell and Jennison follow wartime photographs. Jennison's fur cap is from a photograph of him in frontier dress. The colors of Harrison's hair and eyes are from accounts.
 Bierce's face follows a photograph of him as a young man after the war, in a bow tie; the uniform is a guess at a staff lieutenant's.
 Wise, Kautz, Dearing, Averell and Fagan follow period photographs, and Pennypacker an engraving of him as a general, made younger. Wise's is the one in uniform, with a white beard and a shaven lip.
-The game's copy, on a transparent background, with room for 1 more.
+Harman's face follows the photograph of him on Wikimedia Commons, where he wears a civilian coat; the uniform and the colors are guesses.
+The game's copy, on a transparent background.
 Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
 
   1,1  Thomas C. Hindman, Confederate (id: hindman)
@@ -24,3 +25,4 @@ Column,row, counted from 1 at the top left. Each cell is 64x64 pixels.
   1,4  William W. Averell, Union (id: averell)
   2,4  James F. Fagan, Confederate (id: fagan)
   3,4  Galusha Pennypacker, Union (id: gpennypacker)
+  4,4  John A. Harman, Confederate (id: jaharman)
