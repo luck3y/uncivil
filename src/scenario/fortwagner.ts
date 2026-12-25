@@ -33,7 +33,7 @@ export const FORT_WAGNER: Scenario = {
   title: 'Fort Wagner',
   date: 'July 18, 1863',
   blurb:
-    'A fort made of sand guards the way to Charleston, at the end of a beach sixty yards wide. Six ironclads and forty guns have fired at it all day. ' +
+    'Battery Wagner, a Confederate fort made of sand, guards the way to Charleston, South Carolina, at the end of a beach sixty yards wide. Six Union ironclads and forty guns have fired at it all day. ' +
     'At dusk the infantry goes in, and the regiment in front is the 54th Massachusetts, one of the first Black regiments of the North. A great many people have said that it will not fight.',
   history: FORT_WAGNER_HISTORY,
   terrainNames: { water: 'Atlantic Ocean', river: 'Marsh', plain: 'Sand', hill: 'Sand hills', fort: 'Sand wall', ford: 'Moat', house: 'Bombproof' },
@@ -135,22 +135,22 @@ export const FORT_WAGNER: Scenario = {
 
   briefing: {
     union: [
-      'You command the attack on Battery Wagner. The guns and the ironclads have thrown nine thousand shells at it since morning, and General Gillmore is sure that hardly anybody is left inside.',
-      'There is one way in: up the beach, between the ocean and the marsh, where only three units can walk side by side. Then a moat, and then the wall.',
-      "The 54th Massachusetts leads, with the rest of Strong's brigade behind it. Putnam's brigade comes on turn 4.",
+      'You are Brig. Gen. Truman Seymour, and you command the attack on Battery Wagner, the fort at the left of the map. Our cannon and ironclads have thrown nine thousand shells at it since morning, and Brig. Gen. Quincy Gillmore, who commands here, is sure that hardly anybody is left inside.',
+      'There is one way in: up the beach, between the ocean and the marsh, where only three units can walk side by side. Then comes a ditch full of water, and then the wall of the fort.',
+      "Col. Robert Gould Shaw's 54th Massachusetts leads, with the rest of Brig. Gen. George Strong's brigade behind it. Col. Haldimand Putnam's brigade comes on turn 4.",
       'It is getting dark. Anything fired from more than one tile away does half the damage, and the ships and the siege guns can hardly see the fort.',
-      'The corner next to the sea looks empty. Nobody knows why. Get there before somebody in the fort notices it too.',
-      'VICTORY: Capture Battery Wagner with infantry (it takes two or more turns) by the end of turn 12. The garrison will not break: the fort has to be taken.',
-      'DEFEAT: The fort holds until dark, or your army falls below 15% strength after turn 4.',
+      'The corner of the fort next to the sea, at the top, looks empty. Nobody knows why. Get there before the Confederates notice it too.',
+      'VICTORY: If you capture Battery Wagner with infantry (it takes two or more turns) by the end of turn 12, then you have won. The garrison fights to the last man, so the fort has to be captured.',
+      'DEFEAT: If you fail to capture the fort by then, or if your army falls below 15% of its strength after turn 4, then you will lose.',
     ],
     confederate: [
-      'You command the garrison of Battery Wagner. Nine thousand shells have fallen on it since morning. It is made of sand, so they have mostly moved the sand about.',
-      'Now it is quiet, which means that they are coming. Your men are climbing out of the bombproof and digging out the guns.',
-      'The 31st North Carolina is not climbing out. The corner by the sea is theirs, and nobody is in it. Get somebody there.',
+      'You are Brig. Gen. William Taliaferro, and you defend Battery Wagner, the fort at the left of the map. Nine thousand Yankee shells have fallen on it since morning. It is made of sand, so they have mostly moved the sand about.',
+      'Now it is quiet, which means that the Yankees are coming. Your men are climbing out of the shelter under the fort, and digging out the cannon.',
+      'The 31st North Carolina is not climbing out. It should be holding the corner by the sea, at the top, and nobody is there. Send somebody.',
       'It is getting dark, and anything fired from more than one tile away does half the damage. Let them come close.',
-      'Nothing can come at you but straight up the beach. The guns will have never had such a target. General Hagood brings the 32nd Georgia from Charleston on turn 7.',
-      'VICTORY: Hold Battery Wagner until the end of turn 12, or break the Union army (reduce it below 15% strength after turn 4).',
-      'DEFEAT: Lose Battery Wagner. The garrison will fight to the last man for it.',
+      'The Yankees can only come straight up the beach, from the right. Your cannon have never had such a target. Brig. Gen. Johnson Hagood brings the 32nd Georgia from Charleston on turn 7.',
+      'VICTORY: If you still hold Battery Wagner at the end of turn 12, or if you reduce the Union army below 15% of its strength after turn 4, then you have won.',
+      'DEFEAT: If you lose Battery Wagner, then you will lose. Your garrison will fight to the last man for it.',
     ],
   },
 
@@ -160,7 +160,7 @@ export const FORT_WAGNER: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'A quarter to eight in the evening. The 54th Massachusetts has marched for two days without much sleep, and has had nothing to eat since morning. It is lying down on the beach in two lines, in front of everybody.', places: ['The beach'] },
+        { speaker: 'narrator', text: 'It is a quarter to eight in the evening, on Morris Island in South Carolina. The 54th Massachusetts, a regiment of Black soldiers, has marched for two days without much sleep, and has had nothing to eat since morning. It is lying down on the beach in two lines, in front of everybody.', places: ['The beach'] },
         { speaker: 'gcstrong', text: 'If this man should fall, who will lift the flag and carry it on?', to: 'rgshaw' },
         { speaker: 'rgshaw', text: 'I will.', to: 'gcstrong' },
         { speaker: 'rgshaw', text: 'I want you to prove yourselves. The eyes of thousands will look on what you do tonight.', to: 'lhdouglass', places: ['Battery Wagner'] },
@@ -171,9 +171,9 @@ export const FORT_WAGNER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 1,
       lines: [
-        { speaker: 'taliaferro', text: 'Everybody out! Man the walls! Where is the 31st?', to: 'gaillard', places: ['The sea bastion'] },
-        { speaker: 'gaillard', text: 'In the bombproof, General. They were all captured last year, and they say that they did not care for it.', to: 'taliaferro' },
-        { speaker: 'taliaferro', text: 'Well, this is the way to have it happen again!', to: 'gaillard' },
+        { speaker: 'taliaferro', text: 'The Yankees are coming! Everybody out of the shelter and onto the walls! Where is the 31st North Carolina, Colonel Gaillard?', to: 'gaillard', places: ['The sea bastion'] },
+        { speaker: 'gaillard', text: 'Still in the shelter, General Taliaferro. They were all captured last year, and they say that they did not care for it.', to: 'taliaferro' },
+        { speaker: 'taliaferro', text: 'Well, hiding down there is the way to have it happen again! Nobody is holding the corner by the sea!', to: 'gaillard' },
       ],
     },
     {
@@ -181,8 +181,8 @@ export const FORT_WAGNER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'gillmore', text: 'Nine thousand shells. I am an engineer, and I can tell you that nothing could live in there.', to: 'seymour', places: ['Battery Wagner'] },
-        { speaker: 'seymour', text: 'Then who is that shooting, sir?', to: 'gillmore' },
+        { speaker: 'gillmore', text: 'We have fired nine thousand shells at Battery Wagner, General Seymour. I am an engineer, and I can tell you that nothing could live in there.', to: 'seymour', places: ['Battery Wagner'] },
+        { speaker: 'seymour', text: 'Then who is shooting at my men from the wall, General Gillmore?', to: 'gillmore' },
       ],
     },
     {
@@ -190,10 +190,10 @@ export const FORT_WAGNER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3 && !!(at(s, 'u_54left') || at(s, 'u_54right')),
       lines: [
-        { speaker: 'lhdouglass', text: 'Thirteen dollars a month for a white private. Ten for us, less three for the clothes.', to: 'whcarney' },
-        { speaker: 'whcarney', text: 'And how much are we taking?', to: 'lhdouglass' },
-        { speaker: 'lhdouglass', text: 'Nothing, until it is thirteen. So tonight the government is getting us free.', to: 'whcarney' },
-        { speaker: 'narrator', text: 'The whole regiment refused its pay for eighteen months. In 1864 Congress gave in.' },
+        { speaker: 'lhdouglass', text: 'The army pays a white private thirteen dollars a month, Sergeant Carney. It offers us ten, less three for the clothes.', to: 'whcarney' },
+        { speaker: 'whcarney', text: 'And how much are we taking, Sergeant Douglass?', to: 'lhdouglass' },
+        { speaker: 'lhdouglass', text: 'Nothing, until it is thirteen. So tonight the 54th Massachusetts fights for free.', to: 'whcarney' },
+        { speaker: 'narrator', text: 'The whole 54th Massachusetts refused its pay for eighteen months. In 1864 Congress gave in.' },
       ],
     },
     {
@@ -201,8 +201,8 @@ export const FORT_WAGNER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'hsputnam', text: 'I said this morning that we would all go into that fort like a flock of sheep. I am still going.', to: 'seymour', places: ['The beach'] },
-        { speaker: 'seymour', text: "Strong's people are at the wall, Colonel. They need you now, and not after we have talked about it.", to: 'hsputnam' },
+        { speaker: 'hsputnam', text: 'I said this morning that we would all go into that fort like a flock of sheep, General Seymour. My brigade is going all the same.', to: 'seymour', places: ['The beach'] },
+        { speaker: 'seymour', text: "General Strong's brigade needs help up there, Colonel Putnam. It needs you now, and not after we have talked about it.", to: 'hsputnam' },
       ],
     },
     {
@@ -210,8 +210,8 @@ export const FORT_WAGNER: Scenario = {
       trigger: 'afterAction',
       when: (s) => onWall(s),
       lines: [
-        { speaker: 'gcstrong', text: 'They are on the wall! Look at the flag! Go in, Connecticut, go in beside them!' },
-        { speaker: 'taliaferro', text: 'I want volunteers to clear that corner. Any regiment. I will not be asking twice.', to: 'gaillard', places: ['The sea bastion'] },
+        { speaker: 'gcstrong', text: 'Our men are on the wall of the fort! Look at the flag! Go in beside them, everybody!' },
+        { speaker: 'taliaferro', text: 'The Yankees are on our wall, Colonel Gaillard. I want volunteers from any regiment to throw them off it. I will not be asking twice.', to: 'gaillard', places: ['The sea bastion'] },
       ],
     },
     {
@@ -219,8 +219,8 @@ export const FORT_WAGNER: Scenario = {
       trigger: 'afterAction',
       when: (s) => !at(s, 'u_54right'),
       lines: [
-        { speaker: 'lhdouglass', text: 'The Colonel is down. He was in front of all of us, on top of the wall. Not a man flinched.' },
-        { speaker: 'narrator', text: 'Robert Gould Shaw was 25. He was buried in one grave with his men, which was meant as an insult. His father wrote that he could not have wished for a better place, or for better company.' },
+        { speaker: 'lhdouglass', text: 'Colonel Shaw is down. He was in front of all of us. Not a man flinched.' },
+        { speaker: 'narrator', text: 'Colonel Robert Gould Shaw was 25 years old. In the real battle he was killed on top of the wall. The Confederates buried him in one grave with his men, which was meant as an insult. His father wrote that he could not have wished for a better place, or for better company.' },
       ],
     },
     {
@@ -229,7 +229,7 @@ export const FORT_WAGNER: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 6 && !!(at(s, 'u_54left') || at(s, 'u_54right')),
       lines: [
         { speaker: 'whcarney', text: 'Boys, I only did my duty. The old flag never touched the ground!', to: 'lhdouglass' },
-        { speaker: 'narrator', text: 'Sergeant Carney had been shot four times. He was born a slave in Virginia. He got the Medal of Honor for this, 37 years later.' },
+        { speaker: 'narrator', text: 'In the real battle Sergeant William Carney was shot four times, and brought the flag back. He was born a slave in Virginia. He got the Medal of Honor for this, 37 years later.' },
       ],
     },
     {
@@ -237,8 +237,8 @@ export const FORT_WAGNER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
-        { speaker: 'jhagood', text: 'Fresh Georgians, General, straight off the boat. Where do you want them?', to: 'taliaferro', places: ['To Charleston'] },
-        { speaker: 'taliaferro', text: 'An hour ago. After that, wherever you hear shouting.', to: 'jhagood' },
+        { speaker: 'jhagood', text: 'I bring you the 32nd Georgia from Charleston, General Taliaferro, straight off the boat. Where do you want it?', to: 'taliaferro', places: ['To Charleston'] },
+        { speaker: 'taliaferro', text: 'I wanted it here an hour ago, General Hagood. Now I want it wherever you hear shouting.', to: 'jhagood' },
       ],
     },
     {
@@ -246,8 +246,8 @@ export const FORT_WAGNER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 8,
       lines: [
-        { speaker: 'seymour', text: 'Where is Stevenson? There is a whole brigade back there that has not fired a shot!', to: 'gillmore' },
-        { speaker: 'gillmore', text: 'I am keeping it in case something goes wrong.', to: 'seymour' },
+        { speaker: 'seymour', text: 'Where is General Stevenson? He has a whole brigade back there that has not fired a shot!', to: 'gillmore' },
+        { speaker: 'gillmore', text: 'I am keeping that brigade in case something goes wrong, General Seymour.', to: 'seymour' },
       ],
     },
     {
@@ -255,7 +255,7 @@ export const FORT_WAGNER: Scenario = {
       trigger: 'afterAction',
       when: (s) => { const o = s.objectives[0]; return o.capturePoints < 20 && o.owner !== o.capturedBy; },
       lines: [
-        { speaker: 'gaillard', text: 'They are inside! They are on the parade ground, sir!', to: 'taliaferro', places: ['Battery Wagner'] },
+        { speaker: 'gaillard', text: 'The Yankees are inside Battery Wagner, General Taliaferro! They are capturing the fort!', to: 'taliaferro', places: ['Battery Wagner'] },
         { speaker: 'taliaferro', text: 'I can see that, Colonel. I am standing on it.', to: 'gaillard' },
       ],
     },
@@ -264,7 +264,7 @@ export const FORT_WAGNER: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'seymour', text: 'Every colonel I sent up that beach has been shot. I do not have any more colonels.', to: 'gillmore' },
+        { speaker: 'seymour', text: 'Half of the men I sent up that beach have been shot, General Gillmore, and nearly all of the colonels.', to: 'gillmore' },
       ],
     },
     {
@@ -272,18 +272,18 @@ export const FORT_WAGNER: Scenario = {
       trigger: 'afterAction',
       when: (s) => left(s, 'confederate') < 0.55,
       lines: [
-        { speaker: 'gaillard', text: 'We have lost the officers of two companies, sir, and the sand is getting into the rifles.', to: 'taliaferro' },
+        { speaker: 'gaillard', text: 'We have lost nearly half of the garrison, General Taliaferro, and the sand is getting into the rifles.', to: 'taliaferro' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: "Because Lee was beaten at Gettysburg, nobody in Washington is holding troops back any more, and General Stevenson is told not to hold any back either: the 24th Massachusetts goes in with Strong.",
+      text: "Because General Lee was beaten at Gettysburg, nobody in Washington is holding troops back any more, and General Stevenson is told not to hold any back either: the 24th Massachusetts goes in with General Strong.",
       unit: { id: 'u_24ma', side: 'union', type: 'infantry', name: '24th Massachusetts', leader: 'Col. Francis Osborn', x: 19, y: 5, hp: 64 },
     },
     confederate: {
-      text: "Because Lee won at Gettysburg, Charleston can spare its best for the islands: more of the 1st South Carolina Artillery is in the fort, and keeps rifles for when the guns are buried.",
+      text: "Because General Lee won at Gettysburg, Charleston can spare its best for the islands: more of the 1st South Carolina Artillery is in the fort, and keeps rifles for when the guns are buried.",
       unit: { id: 'c_1sc', side: 'confederate', type: 'infantry', name: '1st South Carolina Artillery (as infantry)', leader: 'Capt. Warren Adams', x: 7, y: 6, hp: 50, order: { kind: 'defend', x: 8, y: 6, radius: 0 } },
     },
   },
@@ -291,13 +291,13 @@ export const FORT_WAGNER: Scenario = {
   outro: {
     union: [
       { speaker: 'lhdouglass', text: 'I wish we had a hundred thousand colored troops. We would put an end to this war.', to: 'whcarney' },
-      { speaker: 'whcarney', text: 'Well, they can stop wondering about the first six hundred.', to: 'lhdouglass' },
-      { speaker: 'narrator', text: 'In the real battle the fort held, and the Union lost 1,500 men. But everybody had seen what the 54th did. By the end of the war about 180,000 Black men had joined the Union army, and Lincoln said that it could not have been won without them.' },
+      { speaker: 'whcarney', text: 'Well, Sergeant Douglass, people can stop wondering whether the first six hundred will fight.', to: 'lhdouglass' },
+      { speaker: 'narrator', text: 'In the real battle the fort held, and the Union lost 1,500 men. But everybody had seen what the 54th did. By the end of the war about 180,000 Black men had joined the Union army, and President Lincoln said that it could not have been won without them.' },
     ],
     confederate: [
-      { speaker: 'taliaferro', text: 'I have been in a good many battles, and I have not seen men come on like that. Any of them.', to: 'jhagood' },
-      { speaker: 'jhagood', text: 'There are eight hundred to bury in front of the wall, General.', to: 'taliaferro' },
-      { speaker: 'narrator', text: 'The fort held out for sixty days of shelling, and was then given up. Of the 600 men of the 54th Massachusetts, more than 270 were killed, wounded or missing. It never again had to prove that it would fight.' },
+      { speaker: 'taliaferro', text: 'I have been in a good many battles, General Hagood, and I have not seen men attack like those Yankees. Any of them.', to: 'jhagood' },
+      { speaker: 'jhagood', text: 'There are hundreds of them to bury in front of the fort, General Taliaferro.', to: 'taliaferro' },
+      { speaker: 'narrator', text: 'In the real battle Battery Wagner held out for sixty days of shelling, and was then given up. Of the 600 men of the 54th Massachusetts, more than 270 were killed, wounded or missing. It never again had to prove that it would fight.' },
     ],
   },
 };

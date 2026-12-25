@@ -36,8 +36,8 @@ export const PORT_HUDSON: Scenario = {
   title: 'Port Hudson',
   date: 'May 27, 1863',
   blurb:
-    'Vicksburg has a little brother. Port Hudson, a hundred miles down the Mississippi, holds the other end of the last piece of river that the South still owns. ' +
-    'General Banks has four men for every one inside, and has told his generals to attack as soon as each of them is ready. Among them are the first black regiments to go into a great battle for the Union.',
+    'Vicksburg has a little brother. The Confederate fortress of Port Hudson, a hundred miles down the Mississippi in Louisiana, holds the other end of the last piece of river that the South still owns. ' +
+    'The Union Maj. Gen. Nathaniel Banks has four men for every one inside, and has told his generals to attack as soon as each of them is ready. Among them are the first black regiments to go into a great battle for the Union.',
   history: PORT_HUDSON_HISTORY,
   terrainNames: { river: 'Little Sandy Creek', ford: 'Ford', fort: 'Breastworks', hill: 'Ridge', water: 'Mississippi River', bridge: 'Pontoon bridge', rail: 'Railroad' },
   width: 22,
@@ -74,7 +74,7 @@ export const PORT_HUDSON: Scenario = {
   turnLimit: 14,
   turnLimitWinner: 'confederate',
   nights: [14],
-  nightfall: 'The breastworks held. The assault is over, and the siege begins.',
+  nightfall: 'The walls of Port Hudson held. The assault is over, and the siege begins.',
   routThreshold: { union: 0.18, confederate: 0.2 },
   objectives: [
     { id: 'commissary', name: 'Commissary Hill', x: 9, y: 6, owner: 'confederate', capturedBy: 'union' },
@@ -168,22 +168,22 @@ export const PORT_HUDSON: Scenario = {
 
   briefing: {
     union: [
-      "You command Banks's army. Port Hudson is shut in on every side, and you have more men than it has cartridges, or so you are told.",
-      'Weitzel and Grover are in the north, in the ravines. Augur and Sherman are in the east, in front of an open field.',
-      'In history they attacked hours apart. The enemy had time to walk from one attack to the next.',
-      "Colonel Miles's men, in the southeast, have three loaded rifles each. They fire back at full strength, however hard you hit them. Shell them from afar first.",
-      "The mortar schooners reach 7 tiles, but cannot move. Farragut's ships can fire over the bluff.",
-      'VICTORY: Capture Commissary Hill or Port Hudson with infantry (it takes two or more turns), or break the garrison (reduce it below 20% strength).',
-      'DEFEAT: Fail to win within 14 turns, or fall below 18% strength.',
+      "You are Maj. Gen. Nathaniel Banks. Your army has Port Hudson shut in on every side, and you have more men than it has cartridges, or so you are told.",
+      'The divisions of Brig. Gen. Godfrey Weitzel and Brig. Gen. Cuvier Grover are at the top of the map, in the ravines. Maj. Gen. Christopher Augur\'s and Brig. Gen. Thomas Sherman\'s are on the right, in front of an open field.',
+      'In the real battle they attacked hours apart, and the Confederates had time to walk from one attack to the next. Attack with all of them at once.',
+      "Col. William Miles's Confederates, at the bottom right of the enemy line, have three loaded rifles each. They fire back at full strength, however hard you hit them. Shell them from afar first.",
+      "The mortar boats in the river can fire 7 tiles, but cannot move. Rear Adm. David Farragut's ships can fire over the river bank.",
+      'VICTORY: If you capture Commissary Hill or the town of Port Hudson with infantry (it takes two or more turns), or if you reduce the Confederate garrison below 20% of its strength, then you have won.',
+      'DEFEAT: If you fail to win within 14 turns, or if your army falls below 18% of its strength, then you will lose.',
     ],
     confederate: [
-      'You command the garrison of Port Hudson. There is a river behind you, and it is full of Yankees too.',
-      'The breastworks are strong in the east. In the north they were finished yesterday, mostly.',
+      'You are Maj. Gen. Franklin Gardner, and you defend Port Hudson. The Mississippi is behind you, on the left of the map, and it is full of Yankees too.',
+      'Your walls of earth are strong on the right side. At the top of the map they were finished yesterday, mostly.',
       'The enemy will not come everywhere at once. Move men from the quiet side to the loud one, and back.',
-      "Miles's three units on the southeast corner have three loaded rifles for every man, and fire back at full strength.",
-      "Logan's cavalry is outside the lines. It comes back on turn 8, behind the enemy.",
-      'VICTORY: Hold Commissary Hill and Port Hudson for 14 turns, or break the Union army (reduce it below 18% strength).',
-      'DEFEAT: Lose either of them, or fall below 20% strength.',
+      "Col. William Miles's three units, at the bottom right corner, have three loaded rifles for every man, and fire back at full strength.",
+      "Col. John Logan's cavalry is outside. It arrives on turn 8, behind the enemy.",
+      'VICTORY: If you still hold Commissary Hill and the town of Port Hudson after 14 turns, or if you reduce the Union army below 18% of its strength, then you have won.',
+      'DEFEAT: If you lose Commissary Hill or the town, or if your garrison falls below 20% of its strength, then you will lose.',
     ],
   },
 
@@ -193,10 +193,10 @@ export const PORT_HUDSON: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'banks', text: 'You will attack at the earliest hour practicable.' },
-        { speaker: 'weitzel', text: 'Now, then.' },
-        { speaker: 'twsherman', text: 'After lunch, then.' },
-        { speaker: 'gardner', text: 'I am a New Yorker, gentlemen. I am used to crowds. Keep behind the works, and let them come.', places: ['Port Hudson'] },
+        { speaker: 'banks', text: 'Each of you will attack Port Hudson at the earliest hour practicable, gentlemen.' },
+        { speaker: 'weitzel', text: 'That is now, then, General Banks. My division attacks from the north.' },
+        { speaker: 'twsherman', text: 'That is after lunch, then. My division attacks from the east.' },
+        { speaker: 'gardner', text: 'I am a New Yorker, gentlemen, and used to crowds. Stay behind the walls of Port Hudson, and let the Yankees come.', places: ['Port Hudson'] },
       ],
     },
     {
@@ -204,8 +204,8 @@ export const PORT_HUDSON: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'weitzel', text: 'The map said woods. It did not say that the woods were lying down, or that they were on the sides of a hole.', places: ['The bull pen'] },
-        { speaker: 'grover', text: 'I can hear you, but I cannot see you. I will come toward the noise.', to: 'weitzel' },
+        { speaker: 'weitzel', text: 'My map says that there are woods north of Port Hudson. It does not say that the trees have been cut down, or that they lie on the sides of a hole.', places: ['The bull pen'] },
+        { speaker: 'grover', text: 'I can hear your men in those ravines, General Weitzel, but I cannot see them. My division will come toward the noise.', to: 'weitzel' },
       ],
     },
     {
@@ -213,8 +213,8 @@ export const PORT_HUDSON: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3,
       lines: [
-        { speaker: 'igwsteedman', text: 'The Fifteenth Arkansas is holding the ridge by the grist mill. They have begun to call it Fort Desperate.', to: 'gardner', places: ['Fort Desperate'] },
-        { speaker: 'gardner', text: 'Then hold it. That mill is the only cook I have left.', to: 'igwsteedman' },
+        { speaker: 'igwsteedman', text: 'The 15th Arkansas is holding the ridge at the northern corner, General Gardner, by the mill that grinds our corn. They have begun to call it Fort Desperate.', to: 'gardner', places: ['Fort Desperate'] },
+        { speaker: 'gardner', text: 'Then hold it, Colonel Steedman. That mill is the only cook I have left.', to: 'igwsteedman' },
       ],
     },
     {
@@ -222,8 +222,8 @@ export const PORT_HUDSON: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4 && alive(s, 'u_guard1'),
       lines: [
-        { speaker: 'dwight', text: 'Send in the Native Guards, down the river road. It is the only thing we have not tried.', places: ['Telegraph Road'] },
-        { speaker: 'narrator', text: 'Captain Cailloux was born a slave in Louisiana. He became a cigar maker, a boxer, and a captain. Many in Washington have been asking whether black soldiers will fight.' },
+        { speaker: 'dwight', text: 'Send in the Louisiana Native Guards, the black regiments, down the Telegraph Road. It is the only thing we have not tried.', places: ['Telegraph Road'] },
+        { speaker: 'narrator', text: 'Captain André Cailloux of the Native Guards was born a slave in Louisiana. He became a cigar maker, a boxer, and a captain in the Union army. Many in Washington have been asking whether black soldiers will fight.' },
         { speaker: 'cailloux', text: 'Steady, men! Steady! En avant, mes enfants! Suivez-moi!' },
       ],
     },
@@ -232,7 +232,7 @@ export const PORT_HUDSON: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn >= 4 && !alive(s, 'u_guard1'),
       lines: [
-        { speaker: 'narrator', text: 'A bullet broke his arm, and he went on, calling to his men in English and in French, until a shell killed him. When New Orleans buried him, thousands stood along the streets.' },
+        { speaker: 'narrator', text: 'In the real battle a bullet broke Captain Cailloux\'s arm, and he went on, calling to his men in English and in French, until a shell killed him. When he was buried in New Orleans, thousands stood along the streets.' },
       ],
     },
     {
@@ -240,9 +240,9 @@ export const PORT_HUDSON: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
-        { speaker: 'banks', text: 'I have listened for your muskets all morning, General. I find you in your tent.', to: 'twsherman' },
-        { speaker: 'twsherman', text: 'I was asked for the earliest hour practicable, sir. It has been a very impracticable morning.', to: 'banks' },
-        { speaker: 'banks', text: 'Attack now, or I will find somebody who can.', to: 'twsherman', places: ["Slaughter's field"] },
+        { speaker: 'banks', text: 'I have listened all morning for your division to attack, General Sherman. I find you in your tent.', to: 'twsherman' },
+        { speaker: 'twsherman', text: 'You asked for the earliest hour practicable, General Banks. It has been a very impracticable morning.', to: 'banks' },
+        { speaker: 'banks', text: 'Attack over Slaughter\'s field now, General Sherman, or I will find somebody who will.', to: 'twsherman', places: ["Slaughter's field"] },
       ],
     },
     {
@@ -250,8 +250,8 @@ export const PORT_HUDSON: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 7 && alive(s, 'u_dow'),
       lines: [
-        { speaker: 'dow', text: 'I closed every saloon in the state of Maine. I believe that I can manage a ditch.' },
-        { speaker: 'augur', text: 'Volunteers with planks, poles and cotton bags to the front! You fill the ditch, and the rest of us run over you. That is the whole plan.' },
+        { speaker: 'dow', text: 'I closed every saloon in the state of Maine. I believe that my brigade can manage a ditch.' },
+        { speaker: 'augur', text: 'Volunteers with planks, poles and cotton bags to the front! You fill the ditch in front of the Confederate wall, and the rest of us run over it. That is the whole plan.' },
       ],
     },
     {
@@ -259,9 +259,9 @@ export const PORT_HUDSON: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
-        { speaker: 'wrmiles', text: 'Three rifles to a man, all loaded. The gentlemen in the hospital will not be needing them today.' },
-        { speaker: 'gardner', text: 'And what is that in the cannon?', to: 'wrmiles' },
-        { speaker: 'wrmiles', text: 'Broken chain, spikes, and about four feet of the Clinton railroad. It was not running anyway.', to: 'gardner' },
+        { speaker: 'wrmiles', text: 'My men on this side of Port Hudson have three rifles each, General Gardner, all loaded. The gentlemen in the hospital will not be needing theirs today.' },
+        { speaker: 'gardner', text: 'And what have you loaded the cannon with, Colonel Miles?', to: 'wrmiles' },
+        { speaker: 'wrmiles', text: 'Broken chain, spikes, and about four feet of the railroad to Clinton, General. It was not running anyway.', to: 'gardner' },
       ],
     },
     {
@@ -269,8 +269,8 @@ export const PORT_HUDSON: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 8,
       lines: [
-        { speaker: 'gardner', text: "That dust behind them is Logan's cavalry. He is outside, the lucky man." },
-        { speaker: 'grierson', text: 'A horse kicked me in the head when I was eight, and I have not trusted one since. Naturally they gave me seventeen hundred of them. Mount up!' },
+        { speaker: 'gardner', text: "That dust behind the Yankees is Colonel Logan's cavalry, come to help us. He is outside Port Hudson, the lucky man." },
+        { speaker: 'grierson', text: 'A horse kicked me in the head when I was eight, and I have not trusted one since. Naturally the army gave me seventeen hundred of them. Mount up, and stop that rebel cavalry!' },
       ],
     },
     {
@@ -278,8 +278,8 @@ export const PORT_HUDSON: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 10,
       lines: [
-        { speaker: 'beall', text: 'My Arkansas men have fought on the north side this morning and on the east side this afternoon. They ask if there is a west side.', to: 'gardner' },
-        { speaker: 'gardner', text: 'There is. It has Admiral Farragut in it.', to: 'beall' },
+        { speaker: 'beall', text: 'My Arkansas men fought on the north side of Port Hudson this morning, General Gardner, and on the east side this afternoon. They ask if there is a west side.', to: 'gardner' },
+        { speaker: 'gardner', text: 'There is, General Beall. It has Admiral Farragut\'s ships in it.', to: 'beall' },
       ],
     },
     {
@@ -287,8 +287,8 @@ export const PORT_HUDSON: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 13,
       lines: [
-        { speaker: 'narrator', text: 'Late in the afternoon a colonel from New York, lying in front of the works with what is left of his men, has somebody hold up a white flag, to bring in the wounded.' },
-        { speaker: 'banks', text: 'One more hour of daylight. One more push.' },
+        { speaker: 'narrator', text: 'Late in the afternoon a Union colonel from New York, lying in front of the Confederate wall with what is left of his men, has somebody hold up a white flag, to bring in the wounded.' },
+        { speaker: 'banks', text: 'We have one more hour of daylight. One more attack, along the whole line.' },
       ],
     },
     {
@@ -296,7 +296,7 @@ export const PORT_HUDSON: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 5 && left(s, 'union') < 0.55,
       lines: [
-        { speaker: 'grover', text: 'Five regiments, one after the other, up the same hill. I have run out of other ideas, and nearly out of regiments.', to: 'weitzel' },
+        { speaker: 'grover', text: 'I have sent my regiments up the same hill one after the other, General Weitzel. I have run out of other ideas, and nearly out of regiments.', to: 'weitzel' },
       ],
     },
     {
@@ -304,7 +304,7 @@ export const PORT_HUDSON: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.55,
       lines: [
-        { speaker: 'gardner', text: 'Clear the hospital. Anyone who can stand may lean on the breastworks.', to: 'beall' },
+        { speaker: 'gardner', text: 'We have lost half of the garrison, General Beall. Anyone in the hospital who can stand may come and lean on the wall.', to: 'beall' },
       ],
     },
   ],
@@ -312,25 +312,25 @@ export const PORT_HUDSON: Scenario = {
   // Ullmann's regiments were really there, but were not sent into the assault. Gregg's brigade had really left Port Hudson for Mississippi in May.
   edge: {
     union: {
-      text: "Because Vicksburg has fallen, nobody is coming to help Port Hudson, and Banks need not watch his back: Ullmann's new black regiments join the attack.",
+      text: "Because Vicksburg has fallen, nobody is coming to help Port Hudson, and General Banks need not watch his back: General Daniel Ullmann's new black regiments join the attack.",
       unit: { id: 'u_ullmann', side: 'union', type: 'infantry', name: "Ullmann's Corps d'Afrique", leader: 'Brig. Gen. Daniel Ullmann', x: 6, y: 0, hp: 65 },
     },
     confederate: {
-      text: "Because the line held at Vicksburg, Johnston can spare what Port Hudson once lent him: Gregg's brigade is in Port Hudson again.",
+      text: "Because the line held at Vicksburg, General Johnston can spare what Port Hudson once lent him: General John Gregg's brigade is in Port Hudson again.",
       unit: { id: 'c_jgregg', side: 'confederate', type: 'infantry', name: "Gregg's Brigade", leader: 'Brig. Gen. John Gregg', x: 11, y: 7, hp: 85, order: { kind: 'defend', x: 10, y: 6, radius: 2 } },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'banks', text: 'We are inside! Telegraph Washington. Telegraph the newspapers first.', places: ['Port Hudson'] },
-      { speaker: 'gardner', text: 'I asked for biscuits from Vicksburg, General. I see that they have sent you instead.', to: 'banks' },
-      { speaker: 'narrator', text: 'The next steamboat from St. Louis goes all the way to New Orleans. It had been two years. As for the Native Guards, an officer writes home that they "fought & acted superbly."' },
+      { speaker: 'banks', text: 'Port Hudson is ours! Telegraph Washington. Telegraph the newspapers first.', places: ['Port Hudson'] },
+      { speaker: 'gardner', text: 'I asked Vicksburg to send me biscuits, General Banks. I see that they have sent you instead.', to: 'banks' },
+      { speaker: 'narrator', text: 'In the real battle this attack failed, and Port Hudson held out until July. Then steamboats could go from St. Louis to New Orleans again, for the first time in two years. As for the Native Guards, an officer writes home that they "fought & acted superbly."' },
     ],
     confederate: [
-      { speaker: 'narrator', text: 'Banks sits down in front of Port Hudson for a siege. In June he asks for its surrender.' },
+      { speaker: 'narrator', text: 'As in the real battle, the Union attack has failed. General Banks begins a siege, and in June he asks General Gardner to surrender Port Hudson.' },
       { speaker: 'gardner', text: 'My duty requires me to defend this position, and therefore I decline to surrender.', to: 'banks' },
-      { speaker: 'narrator', text: 'They will hold out for 48 days, and eat the mules. As for the Native Guards, a white officer writes home that they "fought & acted superbly." The question is asked less often after that.' },
+      { speaker: 'narrator', text: 'The garrison held out for 48 days, and ate the mules. As for the Native Guards, a white officer wrote home that they "fought & acted superbly." After that, people asked less often whether black soldiers would fight.' },
     ],
   },
 };

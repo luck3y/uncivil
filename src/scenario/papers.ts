@@ -880,19 +880,19 @@ export const PAPERS: Record<string, BattlePapers> = {
     won: {
       union: {
         headline: 'PORT HUDSON IS OURS!',
-        deck: 'Banks goes over the breastworks. The Native Guards are in the front rank.',
-        text: "General Banks has taken Port Hudson in a day. He would like it known that General Grant, up at Vicksburg, has not yet taken anything of the kind, and that he is the senior of the two.\n\nThe black regiments of Louisiana attacked over the worst ground of all, and did not turn back. Several gentlemen who had said that they would not fight are now saying that they never said so.",
+        deck: 'General Banks goes over the walls. The Louisiana Native Guards are in the front rank.',
+        text: "General Nathaniel Banks has taken Port Hudson, Louisiana, in a day. He would like it known that General Grant, up at Vicksburg, has not yet taken anything of the kind, and that he is the senior of the two.\n\nThe Native Guards, the black regiments of Louisiana, attacked over the worst ground of all, and did not turn back. Several gentlemen who had said that they would not fight are now saying that they never said so.",
       },
       confederate: {
         headline: 'THE WORKS HOLD!',
-        deck: 'Banks attacks at breakfast, at noon and after lunch, and is sent away each time.',
-        text: "General Gardner has beaten thirty thousand men with seven thousand, by the simple method of fighting them one after another. The enemy was kind enough to make an appointment for each attack.\n\nColonel Miles's men had three rifles each, and his cannon were loaded with the Clinton railroad. Anyone hoping to travel to Clinton is advised to walk.",
+        deck: 'General Banks attacks at breakfast, at noon and after lunch, and is sent away each time.',
+        text: "At Port Hudson, Louisiana, General Franklin Gardner has beaten thirty thousand men with seven thousand, by the simple method of fighting them one after another. The enemy was kind enough to make an appointment for each attack.\n\nColonel William Miles's men had three rifles each, and his cannon were loaded with the Clinton railroad. Anyone hoping to travel to Clinton is advised to walk.",
       },
     },
     history: {
       headline: 'BANKS IS THROWN BACK',
-      deck: 'There was a day of separate attacks, and not one got over the breastworks.',
-      text: "Weitzel and Grover attacked in the north at dawn, the Louisiana Native Guards at ten, and Sherman and Augur in the east only in the afternoon. The garrison met them one at a time. Captain Andre Cailloux, one of the first black officers in the army, was killed leading his men.\n\nA second assault failed on June 14. The garrison held out for 48 days, and gave up on July 9, when it learned that Vicksburg had fallen. The whole Mississippi was then in Union hands.",
+      deck: 'There was a day of separate attacks on Port Hudson, and not one got over the walls.',
+      text: "On May 27, 1863, General Nathaniel Banks's Union army attacked Port Hudson, on the Mississippi in Louisiana. Two divisions attacked in the north at dawn, the black soldiers of the Louisiana Native Guards at ten, and two more divisions in the east only in the afternoon. The garrison met them one at a time. Captain Andre Cailloux, one of the first black officers in the army, was killed leading his men.\n\nA second assault failed on June 14. The garrison held out for 48 days, and gave up on July 9, when it learned that Vicksburg had fallen. The whole Mississippi was then in Union hands.",
       losses: 'Killed, wounded and missing on May 27: Union 1,995, Confederate about 235.',
     },
     pictures: {
@@ -1017,19 +1017,19 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'FORT WAGNER IS TAKEN!',
         deck: 'The Fifty-fourth Massachusetts was first on the wall.',
-        text: "The sand fort that nine thousand shells could not move was taken last night by men with bayonets. They came up a beach no wider than a street, in the dark, with the sea on one side and a swamp on the other.\n\nIn front was the Fifty-fourth Massachusetts, a regiment of Black soldiers, led by Colonel Robert Gould Shaw. This newspaper has printed several letters from gentlemen who doubted that such men would fight. The gentlemen are invited to go and look at the wall.",
+        text: "Fort Wagner, the sand fort near Charleston that nine thousand shells could not move, was taken last night by men with bayonets. They came up a beach no wider than a street, in the dark, with the sea on one side and a swamp on the other.\n\nIn front was the Fifty-fourth Massachusetts, a regiment of Black soldiers, led by Colonel Robert Gould Shaw. This newspaper has printed several letters from gentlemen who doubted that such men would fight. The gentlemen are invited to go and look at the wall.",
       },
       confederate: {
         headline: 'WAGNER HOLDS!',
         deck: 'Nine thousand shells, five thousand Yankees, one fort.',
-        text: "The enemy fired at Battery Wagner from sunrise to sunset yesterday, by land and sea, and moved a large quantity of sand from one place to another. General Taliaferro's garrison sat underneath it. Then the enemy came up the beach, and the garrison came out.\n\nThe attack was made with the greatest courage, and it failed. Charleston is safe tonight. We are told that the Yankees will now try digging.",
+        text: "The enemy fired at Battery Wagner, the fort that guards Charleston, from sunrise to sunset yesterday, by land and sea, and moved a large quantity of sand from one place to another. General William Taliaferro's garrison sat underneath it. Then the enemy came up the beach, and the garrison came out.\n\nThe attack was made with the greatest courage, and it failed. Charleston is safe tonight. We are told that the Yankees will now try digging.",
       },
     },
     history: {
       picture: 'union',
       headline: 'THE FORT HOLDS, AND NOBODY ASKS AGAIN IF THEY WILL FIGHT',
       deck: 'Colonel Shaw and a third of the Union attackers were lost at Battery Wagner.',
-      text: "At dusk on July 18, 1863, the 54th Massachusetts led two brigades up the beach at Battery Wagner. The men got onto the wall and fought there hand to hand. Colonel Shaw was killed on top of it, and Sergeant William Carney, shot four times, brought the flag back.\n\nOther regiments held one corner of the fort for more than an hour, but no help came. General Strong and Colonel Putnam were lost. The fort was given up in September, after sixty days of shelling. What the 54th had done went round the whole North, and by the end of the war about 180,000 Black men had joined the army.",
+      text: "At dusk on July 18, 1863, the 54th Massachusetts led two Union brigades up the beach at Battery Wagner, near Charleston, South Carolina. The men got onto the wall and fought there hand to hand. Colonel Robert Gould Shaw was killed on top of it, and Sergeant William Carney, shot four times, brought the flag back.\n\nOther regiments held one corner of the fort for more than an hour, but no help came. General George Strong and Colonel Haldimand Putnam were among the dead. The fort was given up in September, after sixty days of shelling. What the 54th had done went round the whole North, and by the end of the war about 180,000 Black men had joined the army.",
       losses: 'Killed, wounded and missing: Union about 1,515, Confederate 174.',
     },
     pictures: {
@@ -1045,19 +1045,19 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'BRAGG STOPPED IN GEORGIA!',
         deck: 'The Union army wins in the woods along Chickamauga Creek.',
-        text: "General Bragg turned on his pursuers in the Georgia woods, with Longstreet's men fresh off the trains from Virginia. It was not enough. The Union army has won the battle, and Chattanooga is safe behind it.\n\nSoldiers say that the trees were so thick that regiments fought for an hour without once seeing the enemy. The road to Atlanta looks shorter today.",
+        text: "General Bragg turned on his pursuers in the Georgia woods, with General Longstreet's men fresh off the trains from Virginia. It was not enough. General William Rosecrans's Union army has won the battle, and Chattanooga is safe behind it.\n\nSoldiers say that the trees were so thick that regiments fought for an hour without once seeing the enemy. The road to Atlanta looks shorter today.",
       },
       confederate: {
         headline: 'ROSECRANS OVERTHROWN!',
-        deck: 'Bragg and Longstreet win the greatest battle in the West.',
+        deck: 'General Bragg and General Longstreet win the greatest battle in the West.',
         text: "After a summer of retreats, the Confederate army in the West has turned around and won. The Union army has been beaten in the woods along Chickamauga Creek, and the roads to Chattanooga are full of its wagons.\n\nThe whole South is rejoicing. The only question in camp tonight is why General Bragg is not already on the road after them.",
       },
     },
     history: {
       picture: 'union',
       headline: 'THE ROCK OF CHICKAMAUGA',
-      deck: 'Thomas saved the Union army, but the battle was lost.',
-      text: "On the second day a mistaken order pulled a Union division out of the line, just as Longstreet attacked at that very spot. A third of the army fled, and Rosecrans with it.\n\nGeorge Thomas gathered what was left on Snodgrass Hill and held it all afternoon. He slipped away at dusk.\n\nBragg did not follow. He shut the beaten army up in Chattanooga instead, and tried to starve it out.",
+      deck: 'General Thomas saved the Union army, but the battle was lost.',
+      text: "On September 19 and 20, 1863, General Braxton Bragg's Confederates fought General William Rosecrans's Union army beside Chickamauga Creek, in Georgia. On the second day a mistaken order pulled a Union division out of the line, just as General James Longstreet attacked at that very spot. A third of the army fled, and Rosecrans with it.\n\nGeneral George Thomas gathered what was left on Snodgrass Hill and held it all afternoon. He slipped away at dusk.\n\nBragg did not follow. He shut the beaten army up in Chattanooga instead, and tried to starve it out.",
       losses: 'Killed, wounded and missing: Union about 16,000, Confederate about 18,500.',
     },
     pictures: {
@@ -1072,20 +1072,20 @@ export const PAPERS: Record<string, BattlePapers> = {
     won: {
       union: {
         headline: 'GRANT BREAKS THE SIEGE!',
-        deck: 'Bragg is beaten on the heights above Chattanooga.',
-        text: "Two months ago the army in Chattanooga was starving. Today it is the Confederates who are gone. General Grant has beaten Bragg on his own hills and opened the gateway to Georgia.\n\nThe soldiers who were chased off the field at Chickamauga feel that they have settled the score. They are already asking how far it is to Atlanta.",
+        deck: 'General Bragg is beaten on the hills above Chattanooga.',
+        text: "Two months ago the army in Chattanooga was starving. Today it is the Confederates who are gone. General Ulysses S. Grant has beaten General Braxton Bragg on his own hills and opened the gateway to Georgia.\n\nThe soldiers who were chased off the field at Chickamauga feel that they have settled the score. They are already asking how far it is to Atlanta.",
       },
       confederate: {
         headline: 'BRAGG HOLDS THE HEIGHTS!',
-        deck: "Grant's attack on Missionary Ridge is thrown back.",
+        deck: "General Grant's attack on Missionary Ridge is thrown back.",
         text: 'General Grant has met his first great defeat. Union troops attacked the hills around Chattanooga with everything they had, and the Confederates are still looking down on them.\n\nFor the hungry men and horses in the town it will be a long winter. For General Bragg, whose own officers wanted him gone, it is the sweetest of victories.',
       },
     },
     history: {
       picture: 'confederate',
       headline: 'UP MISSIONARY RIDGE!',
-      deck: "Without orders, Thomas's men stormed the hill and won the battle.",
-      text: "Hooker's men took Lookout Mountain in the fog on November 24. Next day Sherman attacked the north end of the ridge and got nowhere against Patrick Cleburne.\n\nThen Thomas's men were told to take the rifle pits at the foot of the ridge. They were under fire there, so they kept going, straight up. Bragg's line broke in about an hour.\n\nBragg resigned, and in spring the Union army set out for Atlanta.",
+      deck: "Without orders, General Thomas's men stormed the hill and won the battle.",
+      text: "On November 24, 1863, General Joseph Hooker's Union men took Lookout Mountain, above Chattanooga in Tennessee, in the fog. Next day General William T. Sherman attacked the north end of Missionary Ridge, and got nowhere against General Patrick Cleburne.\n\nThen General George Thomas's men were told to take the trenches at the foot of the ridge. They were under fire there, so they kept going, straight up. General Braxton Bragg's line broke in about an hour.\n\nBragg resigned, and in spring the Union army set out for Atlanta.",
       losses: 'Killed, wounded and missing: Union about 5,800, Confederate about 6,700.',
     },
     pictures: {

@@ -24,8 +24,8 @@ export const CHICKAMAUGA: Scenario = {
   title: 'Chickamauga',
   date: 'September 19-20, 1863',
   blurb:
-    'Rosecrans has taken Chattanooga almost without a fight. Now Bragg has turned on him in the dark Georgia woods, ' +
-    "with Longstreet's veterans coming by train from Virginia. One badly worded order will decide everything.",
+    'The Union Maj. Gen. William Rosecrans has taken Chattanooga, Tennessee, almost without a fight. Now the Confederate Gen. Braxton Bragg has turned on him in the dark Georgia woods, ' +
+    "with Lt. Gen. James Longstreet's veterans coming by train from Virginia. One badly worded order will decide everything.",
   history: CHICKAMAUGA_HISTORY,
   terrainNames: { river: 'Chickamauga Creek', lane: 'Log breastworks', objective: 'Snodgrass Hill' },
   width: 22,
@@ -208,20 +208,20 @@ export const CHICKAMAUGA: Scenario = {
 
   briefing: {
     union: [
-      "You command Rosecrans's army. The enemy is across the creek and wants to cut you off from Chattanooga.",
-      'More brigades come up the LaFayette Road on turns 2 to 6, but the enemy grows faster than you do.',
-      'Keep some men near Snodgrass Hill. If the line breaks, that is where you must make your stand.',
-      'VICTORY: Hold Snodgrass Hill for 17 turns, or break the Confederate army (reduce it below 10% strength).',
-      'DEFEAT: Lose Snodgrass Hill, or fall below 5% strength.',
-      "Granger's reserve marches to the sound of the guns from the north on turn 11.",
+      "You are Maj. Gen. William Rosecrans. The Confederates are crossing Chickamauga Creek, from the right of the map, and want to cut you off from Chattanooga, which is beyond the top.",
+      'More of your brigades arrive from the bottom on turns 2 to 6, but the enemy grows faster than you do.',
+      'Keep some men near Snodgrass Hill, at the top left. If your line breaks, that is where you must make your stand.',
+      'VICTORY: If you still hold Snodgrass Hill after 17 turns, or if you reduce the Confederate army below 10% of its strength, then you have won.',
+      'DEFEAT: If you lose Snodgrass Hill, or if your army falls below 5% of its strength, then you will lose.',
+      "Maj. Gen. Gordon Granger's reserve hears the guns and comes to help from the top of the map on turn 11.",
     ],
     confederate: [
-      "You command Bragg's army. For once in this war, you have more men than the enemy does.",
-      "Your brigades come over the creek a few at a time, from turn 2 to turn 9. Longstreet's are the last.",
-      'The log breastworks by the Kelly field are deadly. The Union center, by the Brotherton farm, has none.',
-      'VICTORY: Capture Snodgrass Hill with infantry (capturing takes two or more turns), or break the Union army (reduce it below 5% strength).',
-      'DEFEAT: Fail to win within 17 turns, or fall below 10% strength.',
-      "Beware of Wilder's brigade. Its men carry seven-shot Spencer rifles.",
+      "You are Gen. Braxton Bragg. For once in this war, you have more men than the enemy does.",
+      "Your brigades come over Chickamauga Creek a few at a time, from the right of the map, from turn 2 to turn 9. Lt. Gen. James Longstreet's are the last.",
+      'The Yankees\' log walls by the Kelly field, at the top, are deadly to attack. The middle of their line, by the Brotherton farm, has none.',
+      'VICTORY: If you capture Snodgrass Hill, at the top left, with infantry (it takes two or more turns), or if you reduce the Union army below 5% of its strength, then you have won.',
+      'DEFEAT: If you fail to win within 17 turns, or if your army falls below 10% of its strength, then you will lose.',
+      "Beware of Col. John Wilder's brigade, at the bottom. Its men carry seven-shot Spencer rifles.",
     ],
   },
 
@@ -231,10 +231,10 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'September 19, beside a creek called Chickamauga. The woods are so thick that neither general knows where the other one is.' },
-        { speaker: 'thomas', text: 'I am told there is one lonely rebel brigade on our side of the creek. Go and bring it in.', places: ["Reed's Bridge"] },
+        { speaker: 'narrator', text: 'It is the morning of September 19, 1863, beside Chickamauga Creek in Georgia. The woods are so thick that neither general knows where the other one is.' },
+        { speaker: 'thomas', text: 'I am told that there is one lonely Confederate brigade on our side of Chickamauga Creek, near Reed\'s Bridge. Go and capture it.', places: ["Reed's Bridge"] },
         { speaker: 'forrest', text: 'Yankees, and plenty of them! Get down off those horses, boys, and fight like infantry!', to: '' },
-        { speaker: 'bragg', text: 'In the north? They are supposed to be in the south!', to: '', places: ["Jay's Mill"] },
+        { speaker: 'bragg', text: 'There are Yankees up here by Jay\'s Mill? They are supposed to be miles to the south!', to: '', places: ["Jay's Mill"] },
       ],
     },
     {
@@ -242,8 +242,8 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3,
       lines: [
-        { speaker: 'polk', text: 'General Cheatham is going in. Give them what Cheatham says, boys!' },
-        { speaker: 'narrator', text: 'Polk is a bishop, and will not repeat the word. All day both sides throw in brigades one after another, wherever the noise is loudest.' },
+        { speaker: 'polk', text: 'General Cheatham\'s division is attacking. Give the Yankees what General Cheatham says, boys!' },
+        { speaker: 'narrator', text: 'General Polk is a bishop, and will not repeat the word. All day both sides send in brigades one after another, wherever the noise is loudest.' },
       ],
     },
     {
@@ -252,7 +252,7 @@ export const CHICKAMAUGA: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 4,
       lines: [
         { speaker: 'hood', text: 'My Texans have come hundreds of miles by rail for this. Forward!' },
-        { speaker: 'wilder', text: 'Let them get into the ditch, then give it to them. It almost seems a pity to kill men like this.', places: ['Viniard farm'] },
+        { speaker: 'wilder', text: 'Let the Texans get into the ditch by the Viniard farm, then fire. It almost seems a pity to kill men like this.', places: ['Viniard farm'] },
       ],
     },
     {
@@ -260,10 +260,10 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 8,
       lines: [
-        { speaker: 'narrator', text: 'The night was bitterly cold, and no fires were allowed. Until dawn axes rang out by the Kelly field, where the Union men were building log walls.' },
-        { speaker: 'rosecrans', text: 'General Thomas, what do you think we should do?' },
-        { speaker: 'thomas', text: 'I would strengthen the left.', places: ['Kelly field'] },
-        { speaker: 'garfield', text: 'That is all he has said since last night, sir. He keeps falling asleep in his chair.', to: 'rosecrans' },
+        { speaker: 'narrator', text: 'It is the morning of the second day. The night was bitterly cold, and no fires were allowed. Until dawn axes rang out by the Kelly field, where the Union men were building log walls.' },
+        { speaker: 'rosecrans', text: 'General Thomas, what should the army do today?' },
+        { speaker: 'thomas', text: 'I would send more men to the Kelly field, General Rosecrans, where I am.', places: ['Kelly field'] },
+        { speaker: 'garfield', text: 'That is all he has said since last night, General Rosecrans. He keeps falling asleep in his chair.', to: 'rosecrans' },
       ],
     },
     {
@@ -271,9 +271,9 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 8,
       lines: [
-        { speaker: 'bragg', text: 'I ordered the attack for daylight. It is half past nine! Where is General Polk?' },
-        { speaker: 'breckinridge', text: 'Nobody told me that I was to lead it. We are ready now.' },
-        { speaker: 'cleburne', text: 'Log walls, and guns behind them. Well, lads, there is nothing for it.', to: '', places: ['Kelly field'] },
+        { speaker: 'bragg', text: 'I ordered General Polk to attack at daylight. It is half past nine! Where is he?' },
+        { speaker: 'breckinridge', text: 'Nobody told me that my division was to lead the attack, General Bragg. We are ready now.' },
+        { speaker: 'cleburne', text: 'The Yankees have built log walls by the Kelly field, and there are cannon behind them. Well, lads, there is nothing for it.', to: '', places: ['Kelly field'] },
       ],
     },
     {
@@ -281,9 +281,9 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 10,
       lines: [
-        { speaker: 'rosecrans', text: 'A hole in the line, next to Reynolds? Then Wood must close up on Reynolds as fast as possible, and support him.', places: ['Brotherton farm'] },
-        { speaker: 'narrator', text: 'There is no hole. The men there are only hidden in the trees. Wood was shouted at this morning for being slow, and he obeys at once.' },
-        { speaker: 'woodt', text: 'I have it in writing, gentlemen, and I am glad of that. Move out.' },
+        { speaker: 'rosecrans', text: 'There is a gap in our line, next to General Reynolds? Then General Wood must take his division there as fast as possible, and support him.', places: ['Brotherton farm'] },
+        { speaker: 'narrator', text: 'There is no gap. The men there are only hidden in the trees. When General Wood leaves, there will be one. He was shouted at this morning for being slow, and he obeys at once.' },
+        { speaker: 'woodt', text: 'I have that order in writing, gentlemen, and I am glad of it. My division leaves its place in the line.' },
       ],
     },
     {
@@ -291,9 +291,9 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 10,
       lines: [
-        { speaker: 'longstreet', text: 'Brigade behind brigade, General Hood, like a fist. Go straight ahead.', places: ['Brotherton farm'] },
+        { speaker: 'longstreet', text: 'Put brigade behind brigade, General Hood, like a fist, and go straight ahead past the Brotherton farm.', places: ['Brotherton farm'] },
         { speaker: 'hood', text: 'There is hardly anybody in front of us! Go ahead, and keep ahead of everything!', places: ['Brotherton farm'] },
-        { speaker: 'narrator', text: 'Soon after, Hood is shot in the thigh. Gettysburg crippled his arm. Now he loses a leg.' },
+        { speaker: 'narrator', text: 'In the real battle General John Bell Hood was shot in the thigh soon after. Gettysburg had crippled his arm. Now he lost a leg.' },
       ],
     },
     {
@@ -302,8 +302,8 @@ export const CHICKAMAUGA: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 11,
       lines: [
         { speaker: 'rosecrans', text: 'If you care to live any longer, get away from here!' },
-        { speaker: 'narrator', text: 'A third of the army runs for the gaps, and its commander goes with it. He thinks that everything is lost.' },
-        { speaker: 'garfield', text: 'I can still hear guns, sir. That is Thomas. I am going to him.', to: 'rosecrans' },
+        { speaker: 'narrator', text: 'In the real battle a third of the Union army ran for Chattanooga, and General Rosecrans, who commanded it, went along. He thought that everything was lost.' },
+        { speaker: 'garfield', text: 'I can still hear cannon, General Rosecrans. That is General Thomas, still fighting. I am going to him.', to: 'rosecrans' },
       ],
     },
     {
@@ -311,10 +311,10 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 12,
       lines: (s) => [
-        { speaker: 'thomas', text: 'This hill must be held, and I trust you to do it.', places: ['Snodgrass Hill'] },
+        { speaker: 'thomas', text: 'This hill must be held, General Wood, and I trust you to do it.', places: ['Snodgrass Hill'] },
         { speaker: 'woodt', text: 'We will hold it or die here.', places: ['Snodgrass Hill'] },
         unit(s, 'u_whitaker')
-          ? { speaker: 'granger', text: 'I had no orders to come. I heard your guns, and I came.', to: 'thomas' }
+          ? { speaker: 'granger', text: 'I had no orders to come, General Thomas. I heard your guns, and I have brought you my reserve.', to: 'thomas' }
           : { speaker: 'garfield', text: 'General Thomas is standing like a rock.', to: '', places: ['Snodgrass Hill'], from: { x: 8, y: 4 } },
       ],
     },
@@ -323,9 +323,9 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 13,
       lines: [
-        { speaker: 'longstreet', text: 'Give me some fresh men from the right wing, and their whole army is ours.', places: ['Snodgrass Hill'] },
-        { speaker: 'bragg', text: 'There is not a man in the right wing who has any fight left in him.' },
-        { speaker: 'longstreet', text: 'Then I will do it with what I have.' },
+        { speaker: 'longstreet', text: 'Give me some fresh men from the other half of the army, General Bragg, and I shall capture Snodgrass Hill, and the Yankee army with it.', places: ['Snodgrass Hill'] },
+        { speaker: 'bragg', text: 'There is not a man in General Polk\'s half of the army who has any fight left in him, General Longstreet.' },
+        { speaker: 'longstreet', text: 'Then I will attack that hill with what I have.' },
       ],
     },
     {
@@ -333,8 +333,8 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
-        { speaker: 'thomas', text: 'Out of cartridges? Then use the bayonet.' },
-        { speaker: 'longstreet', text: 'We have the hill! Listen to that yell!', places: ['Snodgrass Hill'] },
+        { speaker: 'thomas', text: 'We have lost Snodgrass Hill, and we have no cartridges? Then take it back with the bayonet.' },
+        { speaker: 'longstreet', text: 'We have captured Snodgrass Hill! Listen to our men yell!', places: ['Snodgrass Hill'] },
       ],
     },
     {
@@ -343,7 +343,7 @@ export const CHICKAMAUGA: Scenario = {
       when: (s) => s.turn > 6 && left(s, 'confederate') < 0.5,
       lines: [
         { speaker: 'cleburne', text: 'My poor lads are lying in rows in front of those logs.', places: ['Kelly field'] },
-        { speaker: 'bragg', text: 'The attack will continue.' },
+        { speaker: 'bragg', text: 'The attack will continue, General Cleburne.' },
       ],
     },
     {
@@ -351,33 +351,34 @@ export const CHICKAMAUGA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'garfield', text: 'The men are taking cartridges from the dead.', from: { x: 8, y: 4 } },
-        { speaker: 'thomas', text: 'Keep the line closed up. Night will come.' },
+        { speaker: 'garfield', text: 'Our men are taking cartridges from the dead, General Thomas.', from: { x: 8, y: 4 } },
+        { speaker: 'thomas', text: 'Keep the men close together, General Garfield. Night will come.' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: "Your win at Fort Wagner has opened the way to Charleston, and nobody there needs more regiments. They go west instead: Sirwell's brigade starts the battle beside Thomas.",
+      text: "Your win at Fort Wagner has opened the way to Charleston, and nobody there needs more regiments. They go west instead: Colonel William Sirwell's brigade starts the battle beside General Thomas.",
       unit: { id: 'u_sirwell', side: 'union', type: 'infantry', name: '3rd Brigade (Sirwell)', leader: 'Col. William Sirwell', x: 10, y: 4, order: { kind: 'defend', x: 8, y: 4, radius: 2 } },
     },
     confederate: {
-      text: "Your win at Fort Wagner has made Charleston safe, and the troops that were promised to it go to Bragg: Jenkins's brigade, which came too late in history, is here from the start.",
+      text: "Your win at Fort Wagner has made Charleston safe, and the troops that were promised to it go to General Bragg: General Micah Jenkins's brigade, which came too late for the real battle, is here from the start.",
       unit: { id: 'c_jenkins', side: 'confederate', type: 'infantry', name: "Jenkins's Brigade", leader: 'Brig. Gen. Micah Jenkins', x: 18, y: 6, hp: 88 },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'garfield', text: 'The line held, General. They are calling you the Rock of Chickamauga.', from: { x: 8, y: 4 } },
-      { speaker: 'thomas', text: 'See that the men get water.' },
+      { speaker: 'garfield', text: 'Our line held, General Thomas. The men are calling you the Rock of Chickamauga.', from: { x: 8, y: 4 } },
+      { speaker: 'thomas', text: 'See that the men get water, General Garfield.' },
+      { speaker: 'narrator', text: 'In the real battle General Thomas held Snodgrass Hill until dusk, and saved the army. But it had to go back to Chattanooga, and the Confederates had won.' },
     ],
     confederate: [
-      { speaker: 'longstreet', text: 'They are running for Chattanooga. Follow them tonight, General, and we can take the whole army!' },
-      { speaker: 'bragg', text: 'The men are exhausted, and I have no wagons. We will see in the morning.' },
-      { speaker: 'forrest', text: 'What does he fight battles for?', to: '' },
-      { speaker: 'narrator', text: 'It was the greatest Confederate victory in the West. It cost over 18,000 men, against about 16,000 for the Union. Only Gettysburg was bloodier. And Bragg let the beaten army dig in at Chattanooga.' },
+      { speaker: 'longstreet', text: 'The Yankees are running for Chattanooga. Let us follow them tonight, General Bragg, and we can capture the whole army!' },
+      { speaker: 'bragg', text: 'The men are exhausted, General Longstreet, and I have no wagons. We will see in the morning.' },
+      { speaker: 'forrest', text: 'What does General Bragg fight battles for?', to: '' },
+      { speaker: 'narrator', text: 'It was the greatest Confederate victory in the West. It cost over 18,000 men, against about 16,000 for the Union. Only Gettysburg was bloodier. And General Bragg let the beaten Union army dig in at Chattanooga.' },
     ],
   },
 };

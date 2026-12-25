@@ -25,8 +25,8 @@ export const CHATTANOOGA: Scenario = {
   title: 'Chattanooga',
   date: 'November 23-25, 1863',
   blurb:
-    'For two months a Union army has been starving in Chattanooga, with Bragg looking down on it from the heights. ' +
-    'Now Grant is here, and Sherman, and Hooker. It is time to break out, straight up a mountain if need be.',
+    'For two months a Union army has been starving in Chattanooga, Tennessee, with Gen. Braxton Bragg\'s Confederates looking down on it from the hills. ' +
+    'Now Maj. Gen. Ulysses S. Grant is here, and has sent for Maj. Gen. William T. Sherman and Maj. Gen. Joseph Hooker. It is time to break out, straight up a mountain if need be.',
   history: CHATTANOOGA_HISTORY,
   terrainNames: { river: 'Creek', lane: 'Breastworks', objective: "Bragg's headquarters" },
   // the foot of Lookout Mountain, the bluff the town stands on, and the bank between them
@@ -173,18 +173,18 @@ export const CHATTANOOGA: Scenario = {
 
   briefing: {
     union: [
-      "You command Grant's army. This time you are the one who must attack.",
-      'Thomas has the center, facing the ridge. More of his men arrive on turn 2.',
-      'Sherman arrives in the north and Hooker in the southwest from turn 3. Use them to pull the enemy apart.',
-      "VICTORY: Hold both Bragg's headquarters and the Cravens house on Lookout Mountain, or break the Confederate army (reduce it below 15% strength).",
-      'DEFEAT: Fail to win within 14 turns, or fall below 30% strength.',
+      "You are Maj. Gen. Ulysses S. Grant. Your army comes out of Chattanooga, on the left of the map, and must attack the Confederates on the hills around it.",
+      'Maj. Gen. George Thomas is in the middle, facing Missionary Ridge, the long hill on the right. More of his men arrive on turn 2.',
+      'From turn 3, Maj. Gen. William T. Sherman arrives at the top, and Maj. Gen. Joseph Hooker at the bottom left, by Lookout Mountain. Attack in all three places, and the enemy cannot be strong in any.',
+      "VICTORY: If you capture and hold both Gen. Braxton Bragg's headquarters on Missionary Ridge and the Cravens house on Lookout Mountain, or if you reduce the Confederate army below 15% of its strength, then you have won.",
+      'DEFEAT: If you fail to win within 14 turns, or if your army falls below 30% of its strength, then you will lose.',
     ],
     confederate: [
-      "You command Bragg's army, on top of Missionary Ridge. The enemy has to come up to you.",
-      'Cleburne arrives in the north from turn 2. He must hold Tunnel Hill against Sherman.',
-      'Lookout Mountain is lightly held. The enemy needs the Cravens house there as well as the ridge, so make Hooker pay for it.',
-      "VICTORY: Keep either Bragg's headquarters or the Cravens house for 14 turns, or break the Union army (reduce it below 30% strength).",
-      'DEFEAT: Lose both and win neither back on your next turn, or fall below 15% strength.',
+      "You are Gen. Braxton Bragg. Most of your army is on top of Missionary Ridge, the long hill on the right of the map. The enemy has to come up to you.",
+      'Maj. Gen. Patrick Cleburne arrives at the top right on turn 2. He must hold Tunnel Hill, the upper end of the ridge, against Maj. Gen. William T. Sherman.',
+      'You have few men on Lookout Mountain, at the bottom left. The enemy must capture the Cravens house there as well as your headquarters on the ridge, so make Maj. Gen. Joseph Hooker pay for it.',
+      "VICTORY: If you still hold either your headquarters or the Cravens house after 14 turns, or if you reduce the Union army below 30% of its strength, then you have won.",
+      'DEFEAT: If you lose both of them and win neither back on your next turn, or if your army falls below 15% of its strength, then you will lose.',
       'Your line is long and thin, with few men to spare behind it.',
     ],
   },
@@ -195,10 +195,10 @@ export const CHATTANOOGA: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'November 23, outside Chattanooga. Bragg\'s men watch thousands of Union soldiers form up in perfect lines, and think it is a parade.' },
-        { speaker: 'grant', text: 'General Thomas, find out whether the enemy is still there.', from: { x: 6, y: 5 } },
-        { speaker: 'thomas', text: 'Take that little hill, Orchard Knob.', to: 'granger' },
-        { speaker: 'breckinridge', text: 'A fine review, gentlemen. Wait. They are not stopping!' },
+        { speaker: 'narrator', text: 'It is November 23, 1863, outside Chattanooga. General Bragg\'s Confederates watch thousands of Union soldiers form up in perfect lines, and think it is a parade.' },
+        { speaker: 'grant', text: 'General Thomas, find out whether the Confederates are still on Missionary Ridge.', from: { x: 6, y: 5 } },
+        { speaker: 'thomas', text: 'General Granger, capture that little hill in front of the ridge, Orchard Knob.', to: 'granger' },
+        { speaker: 'breckinridge', text: 'What a fine parade the Yankees are having, gentlemen. Wait. They are not stopping!' },
       ],
     },
     {
@@ -206,7 +206,7 @@ export const CHATTANOOGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'hooker', text: 'I was told only to make a show against the mountain. I mean to take it.' },
+        { speaker: 'hooker', text: 'General Grant told me only to worry the Confederates on Lookout Mountain. I mean to capture it.' },
         { speaker: 'narrator', text: 'Fog hides Lookout Mountain. Down in the valley men see only flashes above the mist. It will be called the Battle Above the Clouds.' },
       ],
     },
@@ -215,9 +215,9 @@ export const CHATTANOOGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
-        { speaker: 'sherman', text: 'We have the north end of the ridge, and hardly lost a man.', places: ['Billy Goat Hill'] },
-        { speaker: 'narrator', text: 'He does not. The map was wrong. There is a deep ravine in front of him, and Cleburne is on the other side of it.' },
-        { speaker: 'sherman', text: 'Then whose hill is that?', places: ['Tunnel Hill'] },
+        { speaker: 'sherman', text: 'My men have the north end of Missionary Ridge, and hardly lost a man.', places: ['Billy Goat Hill'] },
+        { speaker: 'narrator', text: 'He does not have it. His map was wrong. This is another hill. There is a deep ravine in front of him, and General Cleburne\'s Confederates are on the other side of it.' },
+        { speaker: 'sherman', text: 'Then whose hill is that over there?', places: ['Tunnel Hill'] },
       ],
     },
     {
@@ -226,9 +226,9 @@ export const CHATTANOOGA: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
         { speaker: 'narrator', text: 'In the night the moon goes dark in an eclipse. Soldiers on both sides call it a bad sign, each for the other army.' },
-        { speaker: 'hardee', text: 'Our line is too thin, General. We should fall back behind the creek while we can.', to: 'bragg' },
-        { speaker: 'breckinridge', text: 'If we cannot fight here, we cannot fight anywhere.' },
-        { speaker: 'bragg', text: 'We stay.' },
+        { speaker: 'hardee', text: 'Our line on Missionary Ridge is too thin, General Bragg. We should fall back to Georgia while we can.', to: 'bragg' },
+        { speaker: 'breckinridge', text: 'If we cannot fight on top of this ridge, General Hardee, we cannot fight anywhere.' },
+        { speaker: 'bragg', text: 'We stay on Missionary Ridge.' },
       ],
     },
     {
@@ -236,7 +236,7 @@ export const CHATTANOOGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 8,
       lines: [
-        { speaker: 'cleburne', text: "Four thousand of us, and Sherman's whole army. If you run out of cartridges, boys, roll rocks on them.", places: ['Tunnel Hill'] },
+        { speaker: 'cleburne', text: "There are four thousand of us on Tunnel Hill, and General Sherman's whole army is coming up it. If you run out of cartridges, boys, roll rocks on them.", places: ['Tunnel Hill'] },
       ],
     },
     {
@@ -244,9 +244,9 @@ export const CHATTANOOGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 11,
       lines: [
-        { speaker: 'grant', text: 'Sherman is having a hard time. We ought to go and help him.' },
-        { speaker: 'thomas', text: 'I would rather wait until Hooker is on their flank.' },
-        { speaker: 'grant', text: 'Order them to take the rifle pits at the foot of the ridge. Only the rifle pits.' },
+        { speaker: 'grant', text: 'General Sherman is having a hard time at the north end of the ridge, General Thomas. We ought to help him.' },
+        { speaker: 'thomas', text: 'I would rather wait until General Hooker comes at them from the south, General Grant.' },
+        { speaker: 'grant', text: 'Order your men to capture the trenches at the foot of Missionary Ridge. Only those trenches.' },
       ],
     },
     {
@@ -254,9 +254,9 @@ export const CHATTANOOGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 12,
       lines: [
-        { speaker: 'narrator', text: 'Six guns fire the signal. The men take the rifle pits, and find that they cannot stay there under fire from the crest. So they go up.' },
-        { speaker: 'grant', text: 'Thomas, who ordered those men up the ridge?' },
-        { speaker: 'thomas', text: 'I do not know. I did not.' },
+        { speaker: 'narrator', text: 'Six cannon fire the signal. In the real battle General Thomas\'s men captured the trenches, and could not stay there under fire from the top. So, without any order, they went up.' },
+        { speaker: 'grant', text: 'General Thomas, who ordered those men up the ridge?' },
+        { speaker: 'thomas', text: 'I do not know, General Grant. I did not.' },
         { speaker: 'granger', text: "When those fellows get started, all hell can't stop them.", to: 'grant' },
         { speaker: 'sheridan', text: "Here's to you, General Bragg! Forward! Remember Chickamauga!", to: 'bragg' },
       ],
@@ -266,8 +266,8 @@ export const CHATTANOOGA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 12,
       lines: [
-        { speaker: 'bragg', text: 'Here is your commander! Stand, men! Stand!' },
-        { speaker: 'narrator', text: 'Nobody listens to him. The guns on the crest cannot point down steeply enough to hit the men below.' },
+        { speaker: 'bragg', text: 'Here is your commander! Stand and fight, men! Stand!' },
+        { speaker: 'narrator', text: 'In the real battle nobody listened to him. The Confederate cannon on top of Missionary Ridge could not point down steeply enough to hit the men who were climbing it.' },
       ],
     },
     {
@@ -283,8 +283,8 @@ export const CHATTANOOGA: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture' && ctx.unit?.x === 16,
       lines: [
-        { speaker: 'sheridan', text: 'We are on top of the ridge! Turn those guns around!' },
-        { speaker: 'bragg', text: 'My horse. Quickly.' },
+        { speaker: 'sheridan', text: 'We have captured General Bragg\'s headquarters, on top of Missionary Ridge! Turn those cannon around!' },
+        { speaker: 'bragg', text: 'The Yankees are at my own front door. My horse. Quickly.' },
       ],
     },
     {
@@ -292,8 +292,8 @@ export const CHATTANOOGA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.55,
       lines: [
-        { speaker: 'sherman', text: 'They roll shells down the hill with lighted fuses. My men cannot get any farther.', places: ['Tunnel Hill'] },
-        { speaker: 'grant', text: 'Keep at it. He cannot be strong everywhere.' },
+        { speaker: 'sherman', text: 'The Confederates roll shells down Tunnel Hill at us with lighted fuses, General Grant. We have lost nearly half of the army.', places: ['Tunnel Hill'] },
+        { speaker: 'grant', text: 'Keep at it, General Sherman. General Bragg cannot be strong everywhere.' },
       ],
     },
     {
@@ -301,19 +301,19 @@ export const CHATTANOOGA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'hardee', text: 'There is nothing left behind our line, General. Nothing.', to: 'bragg' },
-        { speaker: 'cleburne', text: 'We will hold our end of it.' },
+        { speaker: 'hardee', text: 'There is nothing left behind our line, General Bragg. Nothing.', to: 'bragg' },
+        { speaker: 'cleburne', text: 'My division will hold its end of the line.' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: 'You beat Bragg at Chickamauga, so the army in Chattanooga is stronger: Hecker\'s brigade joins the attack from the start.',
+      text: 'You beat General Bragg at Chickamauga, so the army in Chattanooga is stronger: Colonel Friedrich Hecker\'s brigade joins the attack from the start.',
       unit: { id: 'u_hecker', side: 'union', type: 'infantry', name: "Schurz's Brigade (Hecker)", leader: 'Col. Friedrich Hecker', x: 8, y: 3, hp: 90, order: { kind: 'defend', x: 10, y: 7, radius: 2, untilTurn: 7 } },
     },
     confederate: {
-      text: 'After your win at Chickamauga, Bragg keeps more men here: Johnson\'s brigade does not leave for Knoxville with Longstreet.',
+      text: 'After your win at Chickamauga, General Bragg keeps more men here: General Bushrod Johnson\'s brigade does not leave for Knoxville with General Longstreet.',
       unit: { id: 'c_bjohnson', side: 'confederate', type: 'infantry', name: "Johnson's Tennesseans (Fulton)", leader: 'Col. John Fulton', x: 17, y: 8, hp: 100, order: { kind: 'defend', x: 17, y: 8, radius: 1 } },
     },
   },
@@ -321,12 +321,13 @@ export const CHATTANOOGA: Scenario = {
   outro: {
     union: [
       { speaker: 'sheridan', text: 'Over the top, and down the other side after them!', to: '', places: ['Missionary Ridge'] },
-      { speaker: 'grant', text: 'I never saw anything like it.', to: '' },
-      { speaker: 'narrator', text: 'In history the center of the ridge was stormed by soldiers who had only been told to take the bottom of it. Bragg resigned, Grant was soon given command of all the armies, and the road to Atlanta lay open.' },
+      { speaker: 'grant', text: 'I never saw anything like it. Chattanooga is free, and the way into Georgia is open.', to: '' },
+      { speaker: 'narrator', text: 'In the real battle Missionary Ridge was stormed by soldiers who had only been told to capture the bottom of it. General Bragg resigned, General Grant was soon given command of all the armies, and the road to Atlanta lay open.' },
     ],
     confederate: [
-      { speaker: 'bragg', text: 'They are going back down. They are going back to starve.' },
-      { speaker: 'cleburne', text: "They will try again, sir. That is Grant down there." },
+      { speaker: 'bragg', text: 'The Yankees have failed. They are going back into Chattanooga to starve.' },
+      { speaker: 'cleburne', text: "They will try again, General Bragg. That is General Grant down there." },
+      { speaker: 'narrator', text: 'In the real battle General Thomas\'s men went up Missionary Ridge without orders, and the Confederate army ran. General Bragg resigned a few days later.' },
     ],
   },
 };

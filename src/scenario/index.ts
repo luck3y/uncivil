@@ -260,9 +260,9 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [PORT_HUDSON.id]: {
     union:
-      "Grant has Pemberton shut up in Vicksburg. A hundred miles down the river, Nathaniel Banks has shut up Port Hudson, the only other fort that the South has left on the Mississippi. He outranks Grant, and would like to be done here in time to go and say so. Three of his regiments are black. Some of their captains are too, and he has been trying to get rid of them.",
+      "General Grant has the Confederates shut up in Vicksburg. A hundred miles down the river, General Nathaniel Banks has shut up Port Hudson, the only other fort that the South has left on the Mississippi. He outranks Grant, and would like to be done here in time to go and say so. Three of his regiments are black. Some of their captains are too, and he has been trying to get rid of them.",
     confederate:
-      "Vicksburg is surrounded, and now so is Port Hudson. Johnston has ordered the garrison to leave, and President Davis has ordered it to stay, and while the letters were on their way the road closed. Franklin Gardner has seven thousand men, a grist mill, a great many dried peas, and five days in which to finish his trenches.",
+      "Vicksburg is surrounded, and now so is Port Hudson. General Johnston has ordered the garrison to leave, and President Davis has ordered it to stay, and while the letters were on their way the road closed. General Franklin Gardner, who commands it, has seven thousand men, one mill to grind their corn, a great many dried peas, and five days in which to finish his trenches.",
   },
   [BRANDY_STATION.id]: {
     union:
@@ -284,21 +284,21 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [FORT_WAGNER.id]: {
     union:
-      "While the armies march home from Gettysburg, another one is sitting on a sandbank in South Carolina. Charleston, where the war began, can be taken if its forts can, and the first of them is Wagner, at the end of a beach. It was attacked a week ago, and that went badly. Colonel Robert Shaw has asked General Strong for a place in the next attack. His regiment is the 54th Massachusetts, and it has been used mostly to unload ships. He has been given the front.",
+      "While the armies march home from Gettysburg, another Union army is sitting on a sandbank in South Carolina. Charleston, where the war began, can be taken if its forts can, and the first of them is Wagner, at the end of a beach. It was attacked a week ago, and that went badly. Colonel Robert Gould Shaw has asked General George Strong for a place in the next attack. His regiment is the 54th Massachusetts, and it has been used mostly to unload ships. He has been given the front.",
     confederate:
-      "While Lee's army marches home from Gettysburg, Charleston is getting ready for visitors. The Yankees have landed on Morris Island and want Fort Sumter back. Between them and it stands Battery Wagner, which is a heap of sand with guns on it. It turns out that a heap of sand is an excellent thing to be inside. General Taliaferro commands it. All day the ironclads have been coming closer, and the infantry is forming on the beach.",
+      "While General Lee's army marches home from Gettysburg, Charleston is getting ready for visitors. The Yankees have landed on Morris Island and want Fort Sumter back. Between them and it stands Battery Wagner, which is a heap of sand with guns on it. It turns out that a heap of sand is an excellent thing to be inside. General William Taliaferro commands it. All day the ironclads have been coming closer, and the infantry is forming on the beach.",
   },
   [CHICKAMAUGA.id]: {
     union:
-      "Lee is back in Virginia, and Vicksburg has fallen to Grant. Now William Rosecrans has slipped Braxton Bragg's army out of Chattanooga, the railroad gateway to Georgia, with hardly a shot. He thinks that Bragg is running away. He has spread his own army over forty miles of mountains to catch him.",
+      "General Lee is back in Virginia, and Vicksburg has fallen to General Grant. Now General William Rosecrans has pushed General Braxton Bragg's Confederate army out of Chattanooga, Tennessee, the railroad gateway to Georgia, with hardly a shot. He thinks that Bragg is running away. He has spread his own army over forty miles of mountains to catch him.",
     confederate:
-      "Lee is back in Virginia, and Vicksburg is lost, and with it the whole Mississippi. Bragg has had to give up Chattanooga too. But he is not running. He is waiting in the Georgia woods with fresh troops from everywhere, and Longstreet is on his way from Virginia over sixteen different railroads.",
+      "General Lee is back in Virginia, and Vicksburg is lost, and with it the whole Mississippi. General Braxton Bragg has had to give up Chattanooga, Tennessee, too. But he is not running. He is waiting in the Georgia woods with fresh troops from everywhere, and General James Longstreet is on his way from Virginia over sixteen different railroads.",
   },
   [CHATTANOOGA.id]: {
     union:
-      "The army is shut up in Chattanooga. Horses die by the thousand, and soldiers steal the corn that is meant for them. Then Grant arrives, with Sherman's men from Vicksburg and Hooker's from Virginia, and opens a new supply line that the soldiers call the Cracker Line. Now he wants Bragg off those hills.",
+      "After Chickamauga the Union army is shut up in Chattanooga. Horses die by the thousand, and soldiers steal the corn that is meant for them. Then General Grant arrives, with General Sherman's men from Vicksburg and General Hooker's from Virginia, and opens a new supply line that the soldiers call the Cracker Line. Now he wants General Bragg off those hills.",
     confederate:
-      "From Missionary Ridge and Lookout Mountain you look down on a trapped and hungry Union army. But Bragg's generals have asked President Davis to remove him, and Davis has refused. Longstreet has been sent away to Knoxville with a quarter of the army. And now Grant is in Chattanooga.",
+      "From Missionary Ridge and Lookout Mountain you look down on a trapped and hungry Union army. But General Bragg's own generals have asked President Davis to remove him, and Davis has refused. General Longstreet has been sent away to Knoxville with a quarter of the army. And now General Grant is in Chattanooga.",
   },
   [FORT_SANDERS.id]: {
     union:
