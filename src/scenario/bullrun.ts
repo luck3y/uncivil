@@ -354,10 +354,12 @@ export const BULL_RUN: Scenario = {
         ctx?.kind === 'attack' && ctx.unit?.side === 'confederate' && ctx.unit.type === 'infantry' &&
         (ctx.target?.id === 'u_griffin' || ctx.target?.id === 'u_ricketts'),
       lines: [
-        { speaker: 'griffin', text: "A regiment's coming out of the woods on our right. Those are Confederates! Let me turn my cannon on them!" },
-        { speaker: 'barry', text: 'Hold your fire, Captain Griffin. Those men are our own infantry, sent to protect your cannon.' },
-        { speaker: 'narrator', text: "Captain Griffin was right, and Major Barry, the Union army's chief of artillery, was wrong. It was the 33rd Virginia, a Confederate regiment in blue coats. Uniforms in 1861 had not been standardized, and mistakes like this happened on both sides all day." },
-        { speaker: 'narrator', text: "The infantry that was really there to protect the cannon, the New York Fire Zouaves and Major Reynolds' battalion of Marines, ran at the first volley. The Marines rallied, and ran twice more." },
+        { speaker: 'griffin', text: 'Major Barry, a regiment in blue coats is coming out of the woods on our right. They are not our men, they are Confederates! Let me fire my cannon at them!' },
+        { speaker: 'barry', text: 'Hold your fire, Captain Griffin. They are wearing blue, so they are Union infantry, sent to protect your cannon.' },
+        { speaker: 'narrator', text: 'They were Confederates, the 33rd Virginia. Uniforms had not been standardized in 1861, and some Confederate regiments wore blue.' },
+        { speaker: 'narrator', text: "Because of Major Barry's order, nobody fired as the Virginians came up close. Then they shot down the gunners and more than fifty of the horses that pulled the cannon, and captured two of Captain Griffin's cannon." },
+        { speaker: 'narrator', text: 'The Union infantry that really had been sent to protect the cannon, the New York Fire Zouaves and a battalion of Marines, ran away. The Marines came back, and ran away twice more.' },
+        { speaker: 'narrator', text: "So Captain Griffin had been right, and Major Barry, the Union army's chief of artillery, had been wrong. But a captain who insulted a major could be court-martialed, and Captain Griffin had to choose his words with care." },
         // The 33rd Virginia mix-up, Barry's order, and the Marines breaking three times are real.
         // Griffin's "good afternoon" and Barry's reply are invented.
         { speaker: 'griffin', text: 'Major Barry.', to: 'barry' },
