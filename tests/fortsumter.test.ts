@@ -1,6 +1,6 @@
 // What is said at Fort Sumter has to be true of the battle that is being played.
 import { expect, it } from 'vitest';
-import { blazeTurn, fireChance } from '../src/engine/blaze';
+import { fireChance } from '../src/engine/blaze';
 import { attackRange, createGame, endTurn, fireEvents } from '../src/engine/rules';
 import { withClimate } from '../src/scenario/climate';
 import { FORT_SUMTER } from '../src/scenario/fortsumter';
@@ -52,9 +52,29 @@ it('nothing catches fire in the barracks while it rains, and fires there do not 
     expect(fireChance(s, moultrie) > 0, weather).toBe(dry);
     s.active = 'union';
     s.blaze = FORT_SUMTER.barracks!.tiles.slice(0, 3);
-    blazeTurn(s);
+    s.result = null;
+    endTurn(s);
     expect(s.blaze, weather).toHaveLength(dry ? 4 : 3);
   }
+});
+
+it('a fire in the barracks spreads only when the men have had their turn to put it out', () => {
+  const s = createGame(withClimate(FORT_SUMTER), 1);
+  s.turn = 2;
+  const tiles = FORT_SUMTER.barracks!.tiles;
+  const burn = (n: number, side: 'union' | 'confederate') => {
+    s.active = side;
+    s.sky!.weather = 'clear';
+    s.blaze = tiles.slice(0, n);
+    endTurn(s);
+    return s.blaze.length;
+  };
+  expect(burn(3, 'confederate')).toBe(3); // not before the fort's men can do something about it
+  expect(burn(2, 'union')).toBe(2);
+  expect(burn(3, 'union')).toBe(4);
+  expect(s.result).toBeNull();
+  expect(burn(4, 'union')).toBe(5);
+  expect(s.result?.winner).toBe('confederate');
 });
 
 it('the orders give the real ranges of the guns and mortars', () => {

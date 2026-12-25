@@ -389,6 +389,11 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   });
 
   // 6. Everything that stands on the ground
+  // Fort Sumter first, so that what engineers dig or set in its yard is seen
+  if (brick && fortSumter) {
+    const { w, h, above } = FORT_SIZE;
+    g.drawImage(brick, 0, 0, w, h, fortSumter.x * size, fortSumter.y * size - above * ZOOM, w * ZOOM, h * ZOOM);
+  }
   const woods = snow ? SNOW_WOODS : dryWoods ? DRY_WOODS : WOODS[season(state.scenario.date)];
   each((t, x, y) => {
     if ((t === 'ford' || t === 'bridge') && sea(x, y)) return;
@@ -466,8 +471,8 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         break;
       }
       case 'works': {
-        // earthworks dug in the battle: a breastwork joined to its neighbours, like a fort's
-        const same = (dx: number, dy: number) => at(x + dx, y + dy) === 'works' || at(x + dx, y + dy) === 'fort';
+        // earthworks dug in the battle: a breastwork joined to its neighbours, like a fort's, but not to brick walls
+        const same = (dx: number, dy: number) => at(x + dx, y + dy) === 'works' || (!brick && !coast && at(x + dx, y + dy) === 'fort');
         const beside = same(-1, 0) || same(1, 0);
         const above = same(0, -1) || same(0, 1);
         if (above) tile(set.trench, x, y, 1);
@@ -598,10 +603,6 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
     }
   });
   for (const s of state.scenario.scenery ?? []) tile(SCENERY[s.kind], s.x, s.y, 0, s.kind === 'lighthouse' ? 1.3 : 0.9);
-  if (brick && fortSumter) {
-    const { w, h, above } = FORT_SIZE;
-    g.drawImage(brick, 0, 0, w, h, fortSumter.x * size, fortSumter.y * size - above * ZOOM, w * ZOOM, h * ZOOM);
-  }
 }
 
 /**

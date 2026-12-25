@@ -5,7 +5,7 @@ import { noLosses, recordLoss } from './casualties';
 import { hazeNow, isBlinding, isHarsh, mire, openSky, turnWeather, wetPowder } from './weather';
 import { setTerrain } from './works';
 import { ablazeAt, BURN_ROUNDS, burnDown, catchFire, scorch, shutByFire, type Scorched } from './wildfire';
-import { blazeTurn, blazing, hotShot, powderLeft, usesPowder } from './blaze';
+import { blazeSpreads, blazeTurn, blazing, hotShot, powderLeft, usesPowder } from './blaze';
 import { crabAlive, crabOn } from './crab';
 import { difficultyFactor } from './difficulty';
 import { BASE_DAMAGE, CAPTURE_POINTS, DAMAGE_SCALE, MAP_LEGEND, MORTAR_RANGE, MINE_CHANCE, MINE_DAMAGE, NIGHT_CUT, PLUNGING, SIMULTANEOUS_FIRE, TERRAIN, trapped, UNIT_STATS } from './data';
@@ -856,8 +856,9 @@ function riverFalls(state: GameState, falls: NonNullable<Scenario['falls']>) {
 export function endTurn(state: GameState): TurnStartInfo {
   if (state.result) return { arrived: [], events: [] };
   const sc = state.scenario;
+  blazeSpreads(state);
   const scorched = scorch(state);
-  if (scorched.some((s) => s.destroyed)) {
+  if (blazing(state).length || scorched.some((s) => s.destroyed)) {
     checkVictory(state);
     if (state.result) return { arrived: [], events: [], scorched };
   }

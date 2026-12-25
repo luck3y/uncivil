@@ -92,3 +92,33 @@ test.describe('on a phone', () => {
     expect((await line(game, id))?.tiles).toHaveLength(3);
   });
 });
+
+test('earthworks dug in the yard of Fort Sumter are seen on the map', async ({ page, game }) => {
+  await game.start(/^Fort Sumter/, 'Command the Union');
+  await game.press('To battle');
+  await game.listen();
+  /** The newest drawing of the map, cut down to one tile. */
+  const picture = (x: number, y: number) =>
+    page.evaluate(([i, j]) => {
+      const { textures } = window.__game!;
+      const name = textures.getTextureKeys().filter((k) => k.startsWith('map-fort-sumter')).pop()!;
+      const map = textures.get(name).getSourceImage() as HTMLCanvasElement;
+      const size = map.width / 22;
+      const cut = document.createElement('canvas');
+      cut.width = cut.height = size;
+      cut.getContext('2d')!.drawImage(map, -i * size, -j * size);
+      return cut.toDataURL();
+    }, [x, y]);
+  const at = await game.battle((b) => {
+    const u = (b.state as unknown as Field).units.find((v) => v.side === 'union' && v.type === 'engineer')!;
+    return [u.x, u.y] as const;
+  });
+  const before = await picture(...at);
+  await game.clickTile(...at);
+  await game.clickTile(...at);
+  await game.press('Dig in');
+  await game.clickTile(...at);
+  await game.listen();
+  expect(await ground(game, [at])).toEqual([true]);
+  expect(await picture(...at)).not.toBe(before);
+});

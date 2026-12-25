@@ -310,6 +310,8 @@ export interface Scenario {
   skies?: Record<number, Weather>;
   /** A replay from before there were `skies`. */
   oldShower?: boolean;
+  /** A replay from when a fire in the barracks spread at the start of the fort's turn, in the rain too, and rain did not stop hot shot (before 0.6.22). */
+  oldBlaze?: boolean;
   /** Tiles that are on fire when the battle starts. */
   startFires?: Point[];
   /** Banks of the wide water that are cliffs and not beaches: the land tiles from (x0, y0) to (x1, y1). Only for looks. */

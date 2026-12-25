@@ -464,7 +464,7 @@ By campaign, in the order in which the battles are fought.
 
 - **Union** wins by holding out through turn 10, when Fox's boats can land after dark, or by breaking the batteries (below 30%).
 - **Confederates** win by setting 5 of the fort's 6 barracks tiles on fire, or by breaking the garrison (below 35%).
-- Fort Moultrie fires hot shot. The longer the bombardment lasts the more easily the barracks catch, and fires spread to the next building. Infantry and engineers beside a fire can **Put out fire**. Rain falls on turn 5.
+- Fort Moultrie fires hot shot. The longer the bombardment lasts the more easily the barracks catch, and if three or more are still burning when the Union turn ends, the next building catches fire. Infantry and engineers beside a fire can **Put out fire**. Rain falls on turn 5.
 - The fort has powder for 24 shots. When it is gone the guns are silent.
 - USS Pawnee and Harriet Lane arrive on turn 5. In the real battle they stayed outside the bar; here they may come in.
 - Nobody was killed in the real bombardment, so the health lost here counts guns out of action and tired crews, and the report lists no dead.

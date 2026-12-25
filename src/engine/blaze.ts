@@ -10,7 +10,7 @@ const same = (a: Point, b: Point) => a.x === b.x && a.y === b.y;
 const steps = (a: Point, b: Point) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 
 /** Too wet for the barracks to catch fire, or for a fire there to spread. */
-const soaked = (state: GameState): boolean => isDamp(state) && !state.scenario.oldShower;
+const soaked = (state: GameState): boolean => isDamp(state) && !state.scenario.oldBlaze;
 
 /** The barracks tiles that are on fire. */
 export const blazing = (state: GameState): Point[] => state.blaze ?? [];
@@ -42,14 +42,25 @@ export function hotShot(state: GameState, u: Unit, at: Point): Point | null {
   return lit;
 }
 
-/** As the fort's own turn begins: rain puts everything out, and a big fire spreads by itself. */
+/** A big fire grows by a tile. */
+function spread(state: GameState): void {
+  const b = state.scenario.barracks;
+  if (b && blazing(state).length >= b.spreads && !inHistory(state) && !soaked(state) && light(state, blazing(state)[0])) state.log.push('The fire is spreading.');
+}
+
+/** As the fort's own turn ends, when its men have had their chance to put fires out: what still burns can spread. */
+export function blazeSpreads(state: GameState): void {
+  if (state.active === state.scenario.barracks?.side && !state.scenario.oldBlaze) spread(state);
+}
+
+/** As the fort's own turn begins: rain puts everything out. */
 export function blazeTurn(state: GameState): void {
   const b = state.scenario.barracks;
   if (!b || state.active !== b.side) return;
   if (b.rain === state.turn && blazing(state).length) {
     state.blaze = [];
     state.log.push('A shower of rain puts out the fires.');
-  } else if (blazing(state).length >= b.spreads && !inHistory(state) && !soaked(state) && light(state, blazing(state)[0])) state.log.push('The fire is spreading.');
+  } else if (state.scenario.oldBlaze) spread(state);
 }
 
 /** The burning tiles a unit could put out from `from`: any of the fort's men on foot, on the tile or next to it. */

@@ -239,7 +239,7 @@ Engineers on the marked tile can set it off, once. Whoever stands on the mine lo
 
 ### Fires (Fort Sumter)
 
-Hot shot can set the barracks alight. Infantry and engineers of the fort can put out a fire on their tile or next to it, after moving. When enough burn at once, they spread by themselves. In the rain the barracks cannot catch fire, and fires there do not spread.
+Hot shot can set the barracks alight. Infantry and engineers of the fort can put out a fire on their tile or next to it, after moving. If three or more are still burning when the fort's own turn ends, one more tile of the barracks catches fire. In the rain the barracks cannot catch fire, and fires there do not spread.
 
 ## 8. Commanders
 
