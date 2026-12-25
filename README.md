@@ -507,12 +507,14 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 - **Confederates** win by capturing Henry Hill, by holding the Deep Cut through turn 15, or by breaking the Union army (below 15%).
 - Union reinforcements arrive on turns 4, 5, 8 and 9, Confederate reinforcements on turns 5, 6 and 8. Neither army can be broken before its last men are up.
 - Berdan's Sharpshooters arrive with Porter on turn 8. The Confederates have a signal station on Stony Ridge.
+- Both armies have ambulances.
 
 #### Chantilly
 
 - **Union** wins by holding the Ox Road (column 15, row 11) at the end of turn 11, if nobody holds it then, or by breaking the Confederate army (below 10%).
 - **Confederates** win by holding the Ox Road at the end of turn 11, or by breaking the Union army (below 10%).
 - A thunderstorm breaks on turn 4 (`storm`): from then on, fire from more than one tile away, and all fire back at an attacker, does 40% less damage.
+- Pelham's horse artillery comes with the Confederates on turn 3, and both armies have ambulances.
 
 ### Army of the Tennessee I
 
@@ -591,6 +593,7 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 - **Confederates** win by holding the hill at nightfall, or by breaking the Union corps (below 30%).
 - Gregg's wing arrives at Kelly's Ford on turn 3 and Duffié's division on turn 4; Munford's brigade comes for the Confederates on turn 5. The Confederate cavalry cannot be broken before then.
 - Stuart's signal station is on Fleetwood Hill, and helps his guns as long as it stands.
+- Both sides have ambulances.
 
 #### Gettysburg
 
@@ -752,6 +755,7 @@ Nobody won the real battle, so here either side can win by taking a place.
 - **Union** wins by capturing the courthouse in Petersburg, or by breaking the Confederate army (below 15%, once all of it has come).
 - **Confederates** win by holding the courthouse until midnight (the end of turn 12), or by breaking the Union army (below 25%).
 - The Union guns come on turn 4 and two of Hancock's brigades on turn 7. Hoke's three brigades come on turns 6, 7 and 8, the first of them on a train that is seen from turn 4 on.
+- Graham's battery is horse artillery, and both sides have ambulances.
 
 #### The Crater
 
@@ -760,12 +764,14 @@ Nobody won the real battle, so here either side can win by taking a place.
 - The 48th Pennsylvania can fire the mine (`mine` in the scenario) from its mouth, once: 90% damage to whoever is on top of it, 25% to anyone beside it, and enemies within 3 tiles are stunned: they cannot fire back or do anything on their next turn. It turns three tiles of trench into a crater, which only men on foot can enter, at a cost of 3 moves. It has no cover, and units in it take 30% more damage from anyone outside it.
 - Ferrero's two brigades of U.S. Colored Troops arrive on turn 3 and Turner's men on turn 5. Mahone's brigades come for the Confederates on turns 4, 5 and 7.
 - Confederate Coehorn mortars stand behind the place where the mine goes off.
+- Both sides have ambulances.
 
 #### Five Forks
 
 - **Union** wins by capturing Five Forks, or by breaking the Confederate force (below 5%).
 - **Confederates** win by holding Five Forks through turn 14, or by breaking the Union force (below 16%).
 - Union reinforcements arrive on turns 2, 5, 6 and 7. The Confederates get none. The Union force cannot be broken before the last of them arrive.
+- Both sides have ambulances.
 
 #### Sailor's Creek
 

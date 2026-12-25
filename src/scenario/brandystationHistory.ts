@@ -16,6 +16,8 @@ export const BRANDY_STATION_HISTORY: ScenarioHistory = {
     '11:30 AM', '12:30 PM', '1:30 PM', '2:30 PM', '3:30 PM', '4:30 PM', '5:30 PM',
   ],
   units: {
+    u_ambulance: { uncertain: true, track: [{ turn: 1, x: 9, y: 0, note: 'North of the ford, out of the way of the horses.' }] },
+    c_ambulance: { uncertain: true, track: [{ turn: 1, x: 9, y: 6, note: "Behind Fleetwood Hill, by Stuart's headquarters." }] },
     c_signal: { uncertain: true, track: [
       { turn: 1, x: 11, y: 6, note: 'At Stuart\'s headquarters. By noon it is the most wanted hill in Virginia.' },
     ] },

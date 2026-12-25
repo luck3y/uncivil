@@ -17,6 +17,8 @@ export const FIVE_FORKS_HISTORY: ScenarioHistory = {
     'April 1, noon', 'April 1, 2 PM', 'April 1, 4 PM', 'April 1, 4:15 PM', 'April 1, 5 PM', 'April 1, 6 PM', 'April 1, 7 PM',
   ],
   units: {
+    u_ambulance: { uncertain: true, track: [{ turn: 1, x: 12, y: 10, note: 'Near Gravelly Run Church, which is the hospital that night.' }] },
+    c_ambulance: { uncertain: true, track: [{ turn: 1, x: 7, y: 3, note: 'In the woods behind the line.' }] },
     // ---- Union: Devin and Crook ----
     u_stagg: { track: [
       { turn: 1, x: 8, y: 9, note: 'Watches the roads north of Dinwiddie.' },

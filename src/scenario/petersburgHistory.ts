@@ -12,6 +12,8 @@ const WAIT = 'Waits while General Smith looks at the line.';
 export const PETERSBURG_HISTORY: ScenarioHistory = {
   times: ['1 PM', '2 PM', '3 PM', '4 PM', '5 PM', '6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', 'midnight'],
   units: {
+    u_ambulance: { uncertain: true, track: [{ turn: 1, x: 21, y: 5, note: 'On the City Point road, behind the lines.' }] },
+    c_ambulance: { uncertain: true, track: [{ turn: 1, x: 4, y: 5, note: 'The city is full of hospitals, and those who can walk have been sent out to the trenches.' }] },
     u_follett: { uncertain: true, track: [
       { turn: 1, x: 20, y: 2, note: 'With Smith\'s corps.' },
       { turn: 5, x: 17, y: 3, note: 'Finds that its horses have been sent to water, and the attack waits an hour for them.' },

@@ -100,11 +100,14 @@ export const PETERSBURG: Scenario = {
     { id: 'c_34va', side: 'confederate', type: 'infantry', name: '34th Virginia', leader: 'Col. J. Thomas Goode', x: 14, y: 8, hp: 59, order: until(14, 8, 8) },
     { id: 'c_23sc', side: 'confederate', type: 'infantry', name: '23rd South Carolina', leader: 'Col. Henry Benbow', x: 13, y: 10, hp: 54, order: until(13, 10, 8) },
     { id: 'c_dearing', side: 'confederate', type: 'cavalry', name: "Dearing's Cavalry", leader: 'Brig. Gen. James Dearing', x: 13, y: 12, hp: 65, order: until(13, 12, 7) },
-    { id: 'c_graham', side: 'confederate', type: 'artillery', name: "Graham's Petersburg Battery", leader: 'Capt. Edward Graham', x: 12, y: 14, hp: 59, order: until(12, 14, 7) },
+    { id: 'c_graham', side: 'confederate', type: 'horse', name: "Graham's Petersburg Battery", leader: 'Capt. Edward Graham', x: 12, y: 14, hp: 59, order: until(12, 14, 7) },
 
     // ---- Confederate: everybody who could stand up, in the city ----
     { id: 'c_archer', side: 'confederate', type: 'infantry', name: "Archer's Militia", leader: 'Maj. Fletcher Archer', x: 4, y: 6, hp: 45, order: hold(3, 5, 1) },
     { id: 'c_hospital', side: 'confederate', type: 'infantry', name: 'Men from the Hospitals', leader: 'whoever was least ill', x: 3, y: 5, hp: 35, order: hold(3, 5, 1) },
+    // ---- both armies: the ambulances ----
+    { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Eighteenth Corps Ambulances', leader: 'Surgeons of the corps', x: 21, y: 5, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Hospitals of Petersburg', leader: 'Surg. John Claiborne', x: 4, y: 5, order: { kind: 'hold', radius: 2 } },
   ],
 
   reinforcements: [

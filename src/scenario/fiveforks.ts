@@ -95,6 +95,9 @@ export const FIVE_FORKS: Scenario = {
     { id: 'c_roberts', side: 'confederate', type: 'cavalry', name: "Roberts's Brigade", leader: 'Brig. Gen. William P. Roberts', x: 18, y: 4, hp: 70, order: { kind: 'defend', x: 17, y: 4, radius: 2 } },
     { id: 'c_mccausland', side: 'confederate', type: 'cavalry', name: "Rosser's Brigade (McCausland)", leader: 'Brig. Gen. John McCausland', x: 8, y: 1, hp: 80, order: { kind: 'defend', x: 9, y: 3, radius: 2, untilTurn: 14 } },
     { id: 'c_dearing', side: 'confederate', type: 'cavalry', name: "Rosser's Brigade (Dearing)", leader: 'Brig. Gen. James Dearing', x: 10, y: 1, hp: 80, order: { kind: 'defend', x: 11, y: 4, radius: 2, untilTurn: 14 } },
+    // ---- both armies: the ambulances ----
+    { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Fifth Corps Ambulances', leader: 'Surgeons of the corps', x: 12, y: 10, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: "Pickett's Surgeons", leader: 'Surgeons of the division', x: 7, y: 3, order: { kind: 'hold', radius: 2 } },
   ],
 
   reinforcements: [

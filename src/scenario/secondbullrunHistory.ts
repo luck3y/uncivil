@@ -18,6 +18,8 @@ export const SECOND_BULL_RUN_HISTORY: ScenarioHistory = {
     'Aug 29, 6:30 PM', 'Aug 30, 8 AM', 'Aug 30, noon', 'Aug 30, 3 PM', 'Aug 30, 4 PM', 'Aug 30, 5:30 PM', 'Aug 30, 7 PM',
   ],
   units: {
+    u_ambulance: { uncertain: true, track: [{ turn: 1, x: 16, y: 8, note: 'Behind Henry Hill. There are far too few wagons, and many of the wounded lie on the field for days.' }] },
+    c_ambulance: { uncertain: true, track: [{ turn: 1, x: 4, y: 5, note: 'In the woods behind the railroad bank.' }] },
     c_signal: { uncertain: true, track: [
       { turn: 1, x: 6, y: 1, note: 'Behind the railroad. From here the flags can talk with Longstreet.' },
     ] },

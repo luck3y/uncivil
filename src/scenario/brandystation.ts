@@ -93,6 +93,9 @@ export const BRANDY_STATION: Scenario = {
     { id: 'c_butler', side: 'confederate', type: 'cavalry', name: '2nd South Carolina and 4th Virginia', leader: 'Col. M. Calbraith Butler', x: 9, y: 12, hp: 55, order: { kind: 'defend', x: 9, y: 12, radius: 2 } },
     { id: 'c_carter', side: 'confederate', type: 'artillery', name: "Carter's Howitzer", leader: "Lt. John W. Carter, Chew's Battery", x: 11, y: 7, hp: 25, order: { kind: 'defend', x: 11, y: 7, radius: 0 } },
     { id: 'c_signal', side: 'confederate', type: 'signal', name: 'Signal Station, Fleetwood Hill', leader: 'Capt. Richard Frayser', x: 11, y: 6, hp: 40, order: { kind: 'hold', radius: 0 } },
+    // ---- both armies: the ambulances ----
+    { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Cavalry Corps Ambulances', leader: 'Surg. George Pancoast', x: 9, y: 0, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: "Stuart's Surgeons", leader: 'Surg. Talcott Eliason', x: 9, y: 6, order: { kind: 'hold', radius: 2 } },
   ],
 
   reinforcements: [

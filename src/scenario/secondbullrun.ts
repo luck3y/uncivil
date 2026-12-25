@@ -117,6 +117,9 @@ export const SECOND_BULL_RUN: Scenario = {
     { id: 'c_pelham', side: 'confederate', type: 'horse', name: "Pelham's Horse Artillery", leader: 'Capt. John Pelham', x: 3, y: 6, hp: 47, order: { kind: 'defend', x: 13, y: 0, radius: 2 } },
     { id: 'c_fitzlee', side: 'confederate', type: 'cavalry', name: "Fitzhugh Lee's Cavalry", leader: 'Brig. Gen. Fitzhugh Lee', x: 13, y: 0, hp: 65, order: { kind: 'defend', x: 14, y: 0, radius: 1 } },
     { id: 'c_signal', side: 'confederate', type: 'signal', name: 'Signal Station, Stony Ridge', leader: 'Capt. J. L. Bartlett', x: 6, y: 1, hp: 40, order: { kind: 'hold', radius: 0 } },
+    // ---- both armies: the ambulances ----
+    { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Army of Virginia Ambulances', leader: 'Surg. Thomas McParlin', x: 16, y: 8, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: "Jackson's Infirmary Corps", leader: 'Surg. Hunter McGuire', x: 4, y: 5, order: { kind: 'hold', radius: 2 } },
   ],
 
   reinforcements: [

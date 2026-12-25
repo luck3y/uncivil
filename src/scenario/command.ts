@@ -331,7 +331,7 @@ export const COMMANDS: Record<string, Command[]> = {
   ],
 
   'second-bull-run-1862': [
-    army('Army of Virginia', 'Pope', '', [
+    army('Army of Virginia', 'Pope', 'u_ambulance', [
       corps('I Corps', 'Sigel', 'u_milroy u_sigelguns', [
         div('1st Division', 'Schenck', 'u_stahel u_mclean'),
         div('2nd Division', 'von Steinwehr', 'u_koltes'),
@@ -357,7 +357,7 @@ export const COMMANDS: Record<string, Command[]> = {
       corps('Reserve Corps', 'Sturgis', 'u_piatt'),
     ], { at: { x: 14, y: 5 } }),
     army('Army of Northern Virginia', 'R. E. Lee', '', [
-      corps('Left Wing', 'Jackson', 'c_crutchfield c_signal', [
+      corps('Left Wing', 'Jackson', 'c_crutchfield c_signal c_ambulance', [
         div("Jackson's Division", 'Starke', 'c_baylor c_bjohnson c_ataliaferro c_starke'),
         div("Ewell's Division", 'Lawton', 'c_lawton c_trimble c_early c_forno'),
         div('Light Division', 'A. P. Hill', 'c_branch c_pender c_thomas c_gregg c_archer c_field'),
@@ -375,7 +375,7 @@ export const COMMANDS: Record<string, Command[]> = {
 
   'chantilly-1862': [
     army('Army of Virginia', 'Pope', '', [
-      corps('IX Corps', 'Reno', '', [
+      corps('IX Corps', 'Reno', 'u_ambulance', [
         div('1st Division', 'Stevens', 'u_79ny u_28ma u_50pa u_8mi u_100pa u_46ny u_benjamin'),
         div('2nd Division', 'Reno', 'u_21ma u_51ny u_51pa'),
       ]),
@@ -385,7 +385,7 @@ export const COMMANDS: Record<string, Command[]> = {
       ], { at: 'away' }),
     ], { at: 'away' }),
     army('Army of Northern Virginia', 'R. E. Lee', '', [
-      corps('Left Wing', 'Jackson', 'c_pelham c_fitzlee', [
+      corps('Left Wing', 'Jackson', 'c_pelham c_fitzlee c_ambulance', [
         div("Ewell's Division", 'Lawton', 'c_hays c_trimble c_lawton c_early'),
         div('Light Division', 'A. P. Hill', 'c_branch c_field c_gregg c_thomas c_pender c_archer'),
         div("Jackson's Division", 'Starke', 'c_starke c_grigsby'),
@@ -690,13 +690,13 @@ export const COMMANDS: Record<string, Command[]> = {
   ],
 
   'brandy-station-1863': [
-    army('Cavalry Corps', 'Pleasonton', '', [
+    army('Cavalry Corps', 'Pleasonton', 'u_ambulance', [
       corps('Right wing', 'Buford', 'u_davis u_devin u_whiting u_ames u_robertson'),
       corps('Left wing', 'D. McM. Gregg', 'u_wyndham u_kilpatrick u_martin u_russell', [
         div('2nd Cavalry Division', 'Duffié', 'u_cesnola u_igregg'),
       ]),
     ], { at: ['u_ames'] }),
-    army('Cavalry Division', 'Stuart', 'c_jones c_beckham c_whflee c_hampton c_robertson c_butler c_carter c_munford c_signal', [], { at: { x: 11, y: 7 } }),
+    army('Cavalry Division', 'Stuart', 'c_jones c_beckham c_whflee c_hampton c_robertson c_butler c_carter c_munford c_signal c_ambulance', [], { at: { x: 11, y: 7 } }),
   ],
 
   'gettysburg-1863': [
@@ -1072,7 +1072,7 @@ export const COMMANDS: Record<string, Command[]> = {
 
   'crater-1864': [
     army('Army of the Potomac', 'Meade', '', [
-      corps('IX Corps', 'Burnside', 'u_monroe u_abbot', [
+      corps('IX Corps', 'Burnside', 'u_monroe u_abbot u_ambulance', [
         div('1st Division', 'Ledlie', 'u_marshall u_bartlett'),
         div('2nd Division', 'Potter', 'u_48th u_griffin u_bliss'),
         div('3rd Division', 'Willcox', 'u_hartranft u_humphrey u_michigan'),
@@ -1082,13 +1082,13 @@ export const COMMANDS: Record<string, Command[]> = {
     corps('X and XVIII Corps', 'Ord', '', [div("Turner's Division", 'Turner', 'u_bell'), div("Ames's Division", 'Ames', 'u_ames')], { at: 'away' }),
     army('Petersburg Defenses', 'Lee', 'c_haskell c_lamkin', [
       div("Johnson's Division", 'B. Johnson', 'c_18sc c_22sc c_elliott c_ransom c_wise c_pegrambat c_wright c_davidson'),
-      div("Mahone's Division", 'Mahone', 'c_weisiger c_hall c_sanders c_harris'),
+      div("Mahone's Division", 'Mahone', 'c_ambulance c_weisiger c_hall c_sanders c_harris'),
     ], { at: { x: 5, y: 9 } }),
   ],
 
   'petersburg-1864': [
     army('Army of the James', 'Butler', '', [
-      corps('XVIII Corps', 'W. F. Smith', 'u_follett', [
+      corps('XVIII Corps', 'W. F. Smith', 'u_follett u_ambulance', [
         div('1st Division', 'W. Brooks', 'u_marston u_burnham u_henry'),
         div('2nd Division', 'Martindale', 'u_stannard u_stedman'),
         div('3rd Division', 'Edward W. Hinks', 'u_duncan u_holman u_james'),
@@ -1097,7 +1097,7 @@ export const COMMANDS: Record<string, Command[]> = {
       div('Cavalry Division', 'August Kautz', 'u_mix u_spear'),
     ], { at: 'away' }),
     corps('II Corps', 'Hancock', '', [div('3rd Division', 'D. Birney', 'u_egan u_mott')], { at: { x: 21, y: 8 } }),
-    army('Defenses of Petersburg', 'Beauregard', 'c_jgmartin', [
+    army('Defenses of Petersburg', 'Beauregard', 'c_jgmartin c_ambulance', [
       div("Wise's Brigade and others", 'Henry A. Wise', 'c_26va c_sturdivant c_64ga c_46va c_martin c_34va c_23sc c_archer c_hospital'),
       div("Dearing's Cavalry", 'James Dearing', 'c_dearing c_graham'),
       div("Hoke's Division", 'Hoke', 'c_hagood c_colquitt c_clingman'),
@@ -1417,7 +1417,7 @@ export const COMMANDS: Record<string, Command[]> = {
 
   'five-forks-1865': [
     army('Army of the Shenandoah', 'Sheridan', '', [
-      corps('V Corps', 'Warren', '', [
+      corps('V Corps', 'Warren', 'u_ambulance', [
         div('1st Division', 'Griffin', 'u_bartlett u_chamberlain u_gregory', { next: { event: 'warren_relieved', leader: 'Bartlett' } }),
         div('2nd Division', 'Ayres', 'u_winthrop u_gwyn u_bowerman'),
         div('3rd Division', 'Crawford', 'u_coulter u_kellogg u_baxter'),
@@ -1430,7 +1430,7 @@ export const COMMANDS: Record<string, Command[]> = {
       div('Cavalry Division, Army of the James', 'Mackenzie', 'u_mackenzie'),
     ], { at: ['u_gibbs', 'u_fitzhugh', 'u_stagg'] }),
     army('Army of Northern Virginia', 'R. E. Lee', '', [
-      corps("Pickett's Command", 'Pickett', 'c_corse c_steuart c_mayo c_hunton c_pegram', [div("B. Johnson's Division", 'B. Johnson', 'c_wallace c_ransom', { at: 'away' })]),
+      corps("Pickett's Command", 'Pickett', 'c_corse c_steuart c_mayo c_hunton c_pegram c_ambulance', [div("B. Johnson's Division", 'B. Johnson', 'c_wallace c_ransom', { at: 'away' })]),
       corps('Cavalry Corps', 'Fitz Lee', '', [
         div("Fitz Lee's Division", 'Munford', 'c_munford'),
         div("Rooney Lee's Division", 'Rooney Lee', 'c_barringer c_beale c_roberts c_mcgregor'),

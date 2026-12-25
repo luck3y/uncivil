@@ -99,6 +99,9 @@ export const CRATER: Scenario = {
     { id: 'c_davidson', side: 'confederate', type: 'artillery', name: "Davidson's Battery (Chamberlayne)", leader: 'Lt. John Chamberlayne', x: 9, y: 11, hp: 100, order: at(9, 11) },
     { id: 'c_haskell', side: 'confederate', type: 'artillery', name: "Haskell's Battalion", leader: 'Maj. John Haskell', x: 4, y: 6, hp: 100, order: at(4, 6, 1) },
     { id: 'c_lamkin', side: 'confederate', type: 'mortar', name: 'Coehorn Mortars (Lamkin)', leader: 'Capt. James Lamkin', x: 7, y: 8, hp: 50, order: { kind: 'defend', x: 7, y: 8, radius: 1 } },
+    // ---- both armies: the ambulances ----
+    { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ninth Corps Ambulances', leader: "Surg. Patrick O'Connell", x: 18, y: 8, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: "Mahone's Surgeons", leader: 'Surgeons of the division', x: 6, y: 7, order: { kind: 'hold', radius: 2 } },
   ],
 
   reinforcements: [

@@ -12,6 +12,8 @@ import type { ScenarioHistory } from '../engine/types';
 export const CHANTILLY_HISTORY: ScenarioHistory = {
   times: ['September 1, 4 PM', '4:20 PM', '4:40 PM', '5 PM', '5:20 PM', '5:40 PM', '6 PM', '6:20 PM', '6:40 PM', '7 PM', '9 PM'],
   units: {
+    u_ambulance: { uncertain: true, track: [{ turn: 1, x: 10, y: 11, note: 'In the rain behind the fence.' }] },
+    c_ambulance: { uncertain: true, track: [{ turn: 1, x: 10, y: 3, note: 'By the turnpike.' }] },
     u_79ny: { track: [
       { turn: 1, x: 10, y: 8, note: "Across the field, in the middle of Stevens's column." },
       { turn: 3, x: 10, y: 6, note: 'Over the fence and into the edge of the woods, behind the general and the flag.' },

@@ -96,6 +96,9 @@ export const CHANTILLY: Scenario = {
     { id: 'c_early', side: 'confederate', type: 'infantry', name: "Early's Virginians", leader: 'Brig. Gen. Jubal Early', x: 11, y: 4, hp: 84, order: road(2) },
     { id: 'c_branch', side: 'confederate', type: 'infantry', name: "Branch's North Carolinians", leader: 'Brig. Gen. Lawrence Branch', x: 5, y: 6, hp: 78, order: ATTACK },
     { id: 'c_field', side: 'confederate', type: 'infantry', name: "Field's Virginians (Brockenbrough)", leader: 'Col. John Brockenbrough', x: 7, y: 5, hp: 68, order: ATTACK },
+    // ---- both armies: the ambulances ----
+    { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ninth Corps Ambulances', leader: 'Surgeons of the corps', x: 10, y: 11, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: "Jackson's Infirmary Corps", leader: 'Surg. Hunter McGuire', x: 10, y: 3, order: { kind: 'hold', radius: 2 } },
   ],
 
   reinforcements: [
@@ -136,7 +139,7 @@ export const CHANTILLY: Scenario = {
       units: [
         { id: 'c_pender', side: 'confederate', type: 'infantry', name: "Pender's North Carolinians", leader: 'Brig. Gen. Dorsey Pender', x: 0, y: 1, hp: 78, order: road(2) },
         { id: 'c_archer', side: 'confederate', type: 'infantry', name: "Archer's Tennesseans", leader: 'Brig. Gen. James Archer', x: 1, y: 1, hp: 68, order: ATTACK },
-        { id: 'c_pelham', side: 'confederate', type: 'artillery', name: "Stuart's Horse Artillery (Pelham)", leader: 'Capt. John Pelham', x: 2, y: 1, hp: 63, order: at(14, 6, 2) },
+        { id: 'c_pelham', side: 'confederate', type: 'horse', name: "Stuart's Horse Artillery (Pelham)", leader: 'Capt. John Pelham', x: 2, y: 1, hp: 63, order: at(14, 6, 2) },
       ],
     },
     {
