@@ -259,7 +259,7 @@ export const FORT_SUMTER: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 9 && !!unit(s, 'u_hall'),
       lines: [
         { speaker: 'narrator', text: 'A shot cuts the flagstaff in two. Lieutenant Hall runs across the parade ground through the flames, and comes back with the flag.', places: ['Fort Sumter'] },
-        { speaker: 'njhall', text: 'I have it, sir.', to: 'anderson' },
+        { speaker: 'njhall', text: 'I have saved the flag, sir.', to: 'anderson' },
         { speaker: 'anderson', text: 'Well done, Mr. Hall. Where are your eyebrows?', to: 'njhall' },
       ],
     },
