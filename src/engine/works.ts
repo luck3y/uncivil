@@ -23,7 +23,7 @@ const SPIKABLE: Terrain[] = ['plain', 'road'];
 export const WORK_LABEL: Record<WorkKind, string> = { bridge: 'Lay bridge', burn: 'Burn bridge', dig: 'Dig in', mine: 'Fire mine', tend: 'Tend wounded', douse: 'Put out fire', dismount: 'Dismount', mount: 'Mount up', spike: 'Spiked Logs', clear: 'Clear logs' };
 
 export const WORK_HELP: Record<WorkKind, string> = {
-  bridge: 'Lay a pontoon bridge on the creek or deep water next to the engineers. Anyone can cross it from next turn. Wide water takes a bridge a tile at a time.',
+  bridge: 'Lay a pontoon bridge on the creek or deep water next to the engineers. Anyone can cross it from next turn. Wide water takes a bridge a tile at a time: drag over all of it, and they build it by themselves.',
   burn: 'Burn the bridge next to the engineers, so no one can cross there. It cannot have anyone on it.',
   dig: 'Dig earthworks here or next door, in fields, woods or across a road: 3 stars of cover, like a sunken road. Friends can be standing there.',
   mine: 'Light the fuse. The enemy on top of the mine is all but wiped out, those beside it are hurt, and all within 3 tiles are stunned: they cannot fire back, or do anything on their next turn. It leaves a deep crater, which is a bad place to stop.',
@@ -71,11 +71,7 @@ export function workTiles(state: GameState, u: Unit, from: Point, kind: WorkKind
   if (!canWorkFrom(state, u, from)) return [];
   if (kind !== 'mine' && kind !== 'bridge' && kind !== 'burn') return groundWork(state, u, from, kind).filter((p) => !ablazeAt(state, p));
   const around = neighbors(state, from.x, from.y);
-  if (kind === 'bridge') {
-    if (state.scenario.barracks) return []; // nobody bridges a harbor under fire
-    // from dry land or a bridge, out over the water
-    return around.filter((p) => BRIDGEABLE.includes(terrainAt(state, p.x, p.y)) && !unitAt(state, p.x, p.y));
-  }
+  if (kind === 'bridge') return around.filter((p) => worksHere(state, u, from, kind, p)); // from dry land or a bridge, out over the water
   if (kind === 'mine') return mineReady(state, u.side) && from.x === state.scenario.mine!.from.x && from.y === state.scenario.mine!.from.y ? [from] : [];
   if (kind === 'burn') return around.filter((p) => terrainAt(state, p.x, p.y) === 'bridge' && !unitAt(state, p.x, p.y));
   return [];
@@ -89,11 +85,15 @@ function groundWork(state: GameState, u: Unit, from: Point, kind: WorkKind): Poi
   return [from, ...around].filter((p) => worksHere(state, u, from, 'dig', p));
 }
 
-/** Whether the ground at `p` can be dug, or have logs set on it, whoever stands there. */
-export const couldWork = (state: GameState, kind: 'dig' | 'spike', p: Point): boolean => (kind === 'dig' ? DIGGABLE : SPIKABLE).includes(terrainAt(state, p.x, p.y));
+/** Work that can be ordered along a line (line.ts). */
+export type LineWork = 'dig' | 'spike' | 'bridge';
+const GROUND: Record<LineWork, Terrain[]> = { dig: DIGGABLE, spike: SPIKABLE, bridge: BRIDGEABLE };
 
-/** Whether engineers could dig or set logs at `p` now, were they at `from`: logs need the place free, and trenches need it free of the enemy. */
-export function worksHere(state: GameState, u: Unit, from: Point, kind: 'dig' | 'spike', p: Point): boolean {
+/** Whether `p` can be dug, have logs set on it or be bridged, whoever is there. Nobody bridges a harbor under fire. */
+export const couldWork = (state: GameState, kind: LineWork, p: Point): boolean => GROUND[kind].includes(terrainAt(state, p.x, p.y)) && !(kind === 'bridge' && state.scenario.barracks);
+
+/** Whether engineers could dig, set logs or lay a bridge at `p` now, were they at `from`: logs and bridges need the place free, and trenches need it free of the enemy. */
+export function worksHere(state: GameState, u: Unit, from: Point, kind: LineWork, p: Point): boolean {
   if (!couldWork(state, kind, p) || ablazeAt(state, p)) return false;
   const other = p.x === from.x && p.y === from.y ? u : unitAt(state, p.x, p.y);
   if (other?.id === u.id && (p.x !== from.x || p.y !== from.y)) return true; // where they stand now, once they have left

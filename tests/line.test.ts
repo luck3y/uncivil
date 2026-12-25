@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { performAction } from '../src/engine/actions';
 import { packState, unpackState } from '../src/engine/keep';
-import { drawOn, lineDays, lineLeft, lineOrder, lineStep } from '../src/engine/line';
+import { drawOn, lineDays, lineLeft, type LineKind, lineOrder, lineStep, waterNear } from '../src/engine/line';
 import { marchPath, marchStop } from '../src/engine/march';
 import { awaitsOrders, endTurn } from '../src/engine/rules';
 import type { GameState, Point, Unit } from '../src/engine/types';
@@ -11,7 +11,7 @@ const at = (p: Point) => `${p.x},${p.y}`;
 const row = (y: number, from: number, to: number): Point[] => Array.from({ length: to - from + 1 }, (_, i) => ({ x: from + i, y }));
 
 /** What the engineers do each turn until they stop, at most 30 turns. */
-function build(s: GameState, kind: 'dig' | 'spike', tiles: Point[]): string[] {
+function build(s: GameState, kind: LineKind, tiles: Point[]): string[] {
   the(s, 'eng').line = lineOrder(s, kind, tiles);
   const did: string[] = [];
   for (let i = 0; i < 30; i++) {
@@ -112,6 +112,40 @@ describe('a line of works', () => {
   it('ends where there is no way to it', () => {
     const s = camp([], ['............', '............', 'wwwwwwwwwwww', '............', '............', '............']);
     expect(build(s, 'dig', row(4, 3, 5))).toEqual(['halt']);
+  });
+
+  describe('that is a bridge', () => {
+    const river = ['....wwww....', '....wwww....', '....wwww....', '............', '............', '............'];
+    const from = (x: number, more: Parameters<typeof field>[1] = []) => field(river, [u('eng', 'union', x, 1, 'engineer'), u('home', 'union', 0, 5), far, ...more], { turnLimit: 99 });
+    // from bank to bank: the land at both ends is left out
+    const across = row(1, 3, 8);
+
+    it('is laid tile by tile from the bank, each a turn after stepping onto the last', () => {
+      const s = from(3);
+      s.units.find((v) => v.id === 'eng')!.line = lineOrder(s, 'bridge', across);
+      const days = lineDays(s, the(s, 'eng'));
+      expect(build(s, 'bridge', across)).toEqual(['bridge 4,1', 'go 4,1', 'bridge 5,1', 'go 5,1', 'bridge 6,1', 'go 6,1', 'bridge 7,1', 'done']);
+      expect([...days]).toEqual([['4,1', 0], ['5,1', 2], ['6,1', 4], ['7,1', 6]]);
+    });
+
+    it('can be drawn from the far bank, and ordered before they are at the water', () => {
+      const did = build(from(0), 'bridge', [...across].reverse());
+      expect(did[0]).toMatch(/^go/);
+      expect(did.at(-1)).toBe('done');
+    });
+
+    it('waits while a friend stands at its end, and goes on when he has left', () => {
+      const s = from(3, [u('friend', 'union', 4, 1)]);
+      s.terrain[1][4] = 'bridge';
+      expect(build(s, 'bridge', across).slice(0, 2)).toEqual(['wait', 'wait']);
+      s.units = s.units.filter((v) => v.id !== 'friend');
+      expect(build(s, 'bridge', across).at(-1)).toBe('done');
+    });
+
+    it('is offered only near water', () => {
+      expect(waterNear(from(0), { x: 0, y: 1 })).toBe(true);
+      expect(waterNear(camp(), { x: 0, y: 1 })).toBe(false);
+    });
   });
 
   it('is an order: the engineers are not among those still to act, and a saved battle keeps it', () => {

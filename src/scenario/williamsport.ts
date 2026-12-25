@@ -207,7 +207,7 @@ export const WILLIAMSPORT: Scenario = {
     ],
     confederate: [
       "FIRST: build the landing to the ferry. The ferry at Williamsport is the only way over the Potomac, and nobody can get on it until there is a bridge of two tiles out to it, where the map shows a dashed outline.",
-      "How: Harman's Boat Builders already stand on the bank there. Choose Lay bridge now. Next turn, step them onto it, and lay the second tile the turn after. Then get them out of the way.",
+      "How: Harman's Boat Builders already stand on the bank there. Click them twice, choose Lay bridge, and drag over both outlined tiles. They build it by themselves in three turns. Then get them out of the way.",
       'Then end the move of a unit with a star on the last tile of the landing, and choose Take ferry. It takes one unit, and is back three turns later. So choose who goes first.',
       'AT THE SAME TIME, have the Engineers of the Army build the bridge at Falling Waters, in the southwest, along the other dashed outline. It is five tiles long and takes nine turns, and then anybody can walk over it. The ferry alone is hardly enough: you will want both. On turn 12 men can wade at Williamsport too.',
       'Only the 12 units with a star count: the guns, the wagons of the wounded, and the divisions of Ewell and Longstreet. A. P. Hill and the cavalry are your rear guard.',

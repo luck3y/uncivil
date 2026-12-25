@@ -3,6 +3,25 @@ import { expect, test } from './game';
 
 const D = process.env.LOOK;
 
+test('a bridge dragged over the river is built turn by turn', async ({ game }) => {
+  const p = game.page;
+  await p.evaluate(() => window.__game!.scene.getScene('title').scene.start('battle', { battle: 'williamsport-1863', mode: 'confederate' }));
+  await game.press('To battle');
+  await game.listen();
+  const crew = await game.unit('c_engineers');
+  expect(crew).toMatchObject({ x: 6, y: 11 });
+  await game.clickTile(6, 11);
+  await game.clickTile(6, 11);
+  await game.press('Lay bridge');
+  await game.dragTiles([5, 4, 3, 2, 1].map((x) => [x, 11] as const));
+  await game.listen();
+  const laid = () => game.battle((b) => (b.state as unknown as { terrain: string[][] }).terrain[11].slice(1, 6));
+  expect(await laid()).toEqual(['water', 'water', 'water', 'water', 'bridge']);
+  expect(((await game.unit('c_engineers')) as unknown as { line: { kind: string; tiles: unknown[] } }).line).toMatchObject({ kind: 'bridge', tiles: { length: 5 } });
+  await game.clickTile(6, 11);
+  if (D) await p.screenshot({ path: `${D}/b1.png` });
+});
+
 test('the engineers build the landing, their buttons are all one size, and a wagon takes the ferry', async ({ game }) => {
   const p = game.page;
   await p.evaluate(() => window.__game!.scene.getScene('title').scene.start('battle', { battle: 'williamsport-1863', mode: 'confederate' }));

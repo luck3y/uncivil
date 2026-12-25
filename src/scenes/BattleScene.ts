@@ -82,7 +82,7 @@ import { drawSkulls } from '../ui/skulls';
 import { breakingPoint } from '../engine/why';
 import { CRAB_BAR, makeCrabBar } from '../ui/crabBar';
 import { makeEvalBar } from '../ui/evalBar';
-import { drawOn, lineDays, lineLeft, type LineKind, lineOrder, linePlaces, lineStep } from '../engine/line';
+import { drawOn, lineDays, lineLeft, type LineKind, lineOrder, linePlaces, lineStep, waterNear } from '../engine/line';
 import { enemyNear, marchLegs, marchStop, marchStops, routePath, stopsLeft, takesAt } from '../engine/march';
 import { sfx, type Voice } from '../audio/sfx';
 import { canSpeak, isSaying, onVoicesChanged } from '../audio/speech';
@@ -1900,7 +1900,7 @@ export class BattleScene extends Phaser.Scene {
   /** The work the player can draw a line of now, by dragging over the map. */
   private get canDraw(): LineKind | null {
     const kind = this.mode === 'targeting' && !this.lesson && !this.dialogResolve ? this.working?.kind : undefined;
-    return kind === 'dig' || kind === 'spike' ? kind : null;
+    return kind === 'dig' || kind === 'spike' || kind === 'bridge' ? kind : null;
   }
 
   private drawLine(t: Point, from?: Point) {
@@ -1939,7 +1939,7 @@ export class BattleScene extends Phaser.Scene {
     const moved = d.x !== u.x || d.y !== u.y;
     if (!line || (!moved && step.do === 'halt')) {
       const at = drawn.at(-1)!;
-      this.popText(centerX(at.x), centerY(at.y) - 10, line ? 'No way there' : kind === 'dig' ? 'Nowhere to dig here' : 'No room for logs here', '#ffd84a');
+      this.popText(centerX(at.x), centerY(at.y) - 10, line ? 'No way there' : { dig: 'Nowhere to dig here', spike: 'No room for logs here', bridge: 'No water to bridge here' }[kind], '#ffd84a');
       this.drawOverlay();
       return this.refreshInfo();
     }
@@ -1953,8 +1953,8 @@ export class BattleScene extends Phaser.Scene {
   private closeLine(u: Unit | undefined) {
     if (!u?.line || lineLeft(this.state, u.line).length) return;
     if (u.line.tiles.length > 1) {
-      this.state.log.push(`${u.name} ${u.line.kind === 'dig' ? 'finishes its line of trenches' : 'finishes its line of spiked logs'}.`);
-      this.popText(centerX(u.x), centerY(u.y) - 26, 'Line done!', '#ffd84a');
+      this.state.log.push(`${u.name} finishes its ${{ dig: 'line of trenches', spike: 'line of spiked logs', bridge: 'bridge' }[u.line.kind]}.`);
+      this.popText(centerX(u.x), centerY(u.y) - 26, u.line.kind === 'bridge' ? 'Bridge done!' : 'Line done!', '#ffd84a');
     }
     u.line = undefined;
   }
@@ -2308,15 +2308,15 @@ export class BattleScene extends Phaser.Scene {
         items.push({
           label: WORK_LABEL[o.kind],
           // one place it can be done is done at once; more, and the player picks
-          fn: () => (o.tiles.length === 1 && (this.lesson || (o.kind !== 'dig' && o.kind !== 'spike')) ? this.finishHumanAction({ unitId: u.id, to: d, then: 'work', work: o.kind, at: o.tiles[0] }) : this.startWorking(o.kind, o.tiles)),
+          fn: () => (o.tiles.length === 1 && (this.lesson || (o.kind !== 'dig' && o.kind !== 'spike' && o.kind !== 'bridge')) ? this.finishHumanAction({ unitId: u.id, to: d, then: 'work', work: o.kind, at: o.tiles[0] }) : this.startWorking(o.kind, o.tiles)),
           help: WORK_HELP[o.kind],
         });
       }
     }
     // engineers who have moved, or have nothing to work on beside them, can still be given a line to start on
     if (!this.lesson && u.type === 'engineer' && !crabAlive(this.state)) {
-      for (const kind of ['dig', 'spike'] as const) {
-        if (items.some((it) => it.label === WORK_LABEL[kind])) continue;
+      for (const kind of ['bridge', 'dig', 'spike'] as const) {
+        if (items.some((it) => it.label === WORK_LABEL[kind]) || (kind === 'bridge' && !waterNear(this.state, d))) continue;
         items.push({ label: WORK_LABEL[kind], fn: () => this.startWorking(kind, moved ? linePlaces(this.state, u, d, kind) : [], true), help: `${WORK_HELP[kind]} From here it starts next turn.` });
       }
     }
@@ -2586,7 +2586,7 @@ export class BattleScene extends Phaser.Scene {
     const flags = (stops: Point[]) => {
       for (const p of stops) g.fillStyle(0xf0b92c, 1).fillCircle(centerX(p.x), tileY(p.y) + 8, 5).lineStyle(2, 0x1b1712, 1).strokeCircle(centerX(p.x), tileY(p.y) + 8, 5);
     };
-    // a line of works: each place with the turn it should be done on, crossed stakes for logs and a bank of earth for trenches
+    // a line of works: each place with the turn it should be done on, crossed stakes for logs, a bank of earth for trenches and planks for a bridge
     const works = (u: Unit, strong: boolean, first: number) => {
       if (!u.line) return;
       const turns = lineDays(this.state, u);
@@ -2596,6 +2596,7 @@ export class BattleScene extends Phaser.Scene {
         dottedBox(g, x + 4, y + 4, TILE - 8, TILE - 8, strong ? 0xffffff : 0xfff2c0, strong ? 1 : 0.75);
         g.lineStyle(3, 0x5b3d24, strong ? 1 : 0.8);
         if (u.line.kind === 'spike') for (const o of [10, 22, 34]) g.lineBetween(x + o - 5, y + 40, x + o + 5, y + 30).lineBetween(x + o + 5, y + 40, x + o - 5, y + 30);
+        else if (u.line.kind === 'bridge') for (const o of [9, 16, 23, 30, 37]) g.lineBetween(x + o, y + 32, x + o, y + 40);
         else g.lineBetween(x + 7, y + 38, x + 14, y + 33).lineBetween(x + 14, y + 33, x + 30, y + 33).lineBetween(x + 30, y + 33, x + 37, y + 38);
         const day = turns.get(key(p.x, p.y));
         if (day === undefined) continue;
@@ -3559,7 +3560,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.mode === 'targeting' && this.working) {
       out.push(WORK_LABEL[this.working.kind].toUpperCase());
       const drawn = this.drawnLine();
-      const drag = this.canDraw ? `${this.working.tiles.length ? ' Or drag' : 'Drag'} over the map to draw a line: they build it turn by turn.` : '';
+      const drag = this.canDraw ? `${this.working.tiles.length ? ' Or drag' : 'Drag'} over the ${this.working.kind === 'bridge' ? 'water to draw a bridge' : 'map to draw a line'}: they build it turn by turn.` : '';
       if (drawn) out.push(...this.lineInWords(drawn.unit, drawn.first));
       else out.push(this.working.kind === 'tend' ? 'Click a unit in a brown square to tend its wounded. It rests for the turn.' : `${this.working.tiles.length ? 'Click a brown square to work there.' : ''}${drag}`);
       if (this.aim) out.push('Tap it again to do it.');
@@ -3787,14 +3788,14 @@ export class BattleScene extends Phaser.Scene {
 
   /** What is left of a unit's line of works, and when it should be done. */
   private lineInWords(u: Unit, first: number): string[] {
-    const what = this.canDraw === 'spike' || u.line?.kind === 'spike' ? 'spiked logs' : 'trenches';
-    if (!u.line) return [`No place for ${what} here.`];
+    const kind = u.line?.kind ?? this.canDraw ?? 'dig';
+    if (!u.line) return [`No place for ${{ dig: 'trenches', spike: 'spiked logs', bridge: 'a bridge' }[kind]} here.`];
     const places = lineLeft(this.state, u.line).length;
     const days = [...lineDays(this.state, u).values()];
     const last = first + Math.max(...days);
     const { turnLimit } = this.state.scenario;
     const end = days.length === places ? `all done on turn ${last}` : days.length ? `${days.length} done by turn ${last}, then the way is not clear` : 'the way is not clear';
-    return [`Line of ${what}: ${places} ${places === 1 ? 'place' : 'places'} left, ${end}.${days.length && last > turnLimit ? ` The battle ends on turn ${turnLimit}.` : ''}`];
+    return [`${{ dig: 'Line of trenches', spike: 'Line of spiked logs', bridge: 'Bridge' }[kind]}: ${places} ${places === 1 ? 'place' : 'places'} left, ${end}.${days.length && last > turnLimit ? ` The battle ends on turn ${turnLimit}.` : ''}`];
   }
 
   /** How long a unit under marching orders still has to go, for the side that gave them. */

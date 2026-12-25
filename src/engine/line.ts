@@ -1,4 +1,4 @@
-// A line of works: engineers told to dig trenches, or set spiked logs, along a line the player has drawn. They do a turn's
+// A line of works: engineers told to dig trenches, set spiked logs or lay a bridge along a line the player has drawn. They do a turn's
 // work at the end of each of their side's turns, and move along when nothing more can be reached from where they stand,
 // until the line is done, the way is blocked, the enemy comes near, or the player gives them other orders.
 
@@ -55,15 +55,22 @@ function moveAlong(state: GameState, u: Unit, kind: LineKind, left: Point[]): Li
   for (const p of open) {
     let best: { path: Point[]; score: number[] } | null = null;
     for (const q of [p, ...neighbors(state, p.x, p.y)]) {
-      if ((kind === 'spike' && same(p, q)) || unitAt(state, q.x, q.y)) continue;
+      if (kind !== 'dig' && same(p, q)) continue;
+      const other = unitAt(state, q.x, q.y);
+      if (other && (kind !== 'bridge' || other.side !== u.side)) continue;
       const path = marchPath(state, u, q);
       if (!path?.length) continue;
+      if (other) {
+        blocked = true;
+        continue;
+      }
       const works = open.filter((o) => manhattan(o, q) <= 1 && (kind === 'dig' || !same(o, q))).length;
       const inWay = kind === 'spike' && left.some((o) => same(o, q)) ? 1 : 0; // logs cannot go where they stand
       const foe = Math.min(...foes.map((e) => manhattan(e, q)), 99);
       const score = [turnsTo(state, u, path), inWay, -works, -foe, path.length];
       if (!best || less(score, best.score)) best = { path, score };
     }
+    if (!best && blocked && kind === 'bridge') break; // a friend is on the end of the bridge: they wait for him to leave it
     if (!best) continue;
     const to = best.path[marchStop(state, u, best.path, undefined, true)];
     if (to) return { do: 'move', to };
@@ -101,7 +108,7 @@ export function lineDays(state: GameState, unit: Unit): Map<string, number> {
     const step = lineStep(then, u, !day);
     if (step.do === 'move') Object.assign(u, { x: step.to.x, y: step.to.y });
     else if (step.do === 'work') {
-      setTerrain(then, step.at, u.line!.kind === 'dig' ? 'works' : 'spikes');
+      setTerrain(then, step.at, ({ dig: 'works', spike: 'spikes', bridge: 'bridge' } as const)[u.line!.kind]);
       days.set(key(step.at.x, step.at.y), day);
     } else break;
   }
@@ -116,3 +123,6 @@ export function lineOrder(state: GameState, kind: LineKind, drawn: Point[]): Uni
 
 /** Where the unit could work on its next turn if it ends this one at `from`. */
 export const linePlaces = (state: GameState, u: Unit, from: Point, kind: LineKind): Point[] => [from, ...neighbors(state, from.x, from.y)].filter((p) => worksHere(state, u, from, kind, p));
+
+/** Whether there is water to bridge within a turn or two of `at`, so that it is worth offering. */
+export const waterNear = (state: GameState, at: Point): boolean => state.terrain.some((r, y) => r.some((_, x) => manhattan(at, { x, y }) <= 5 && couldWork(state, 'bridge', { x, y })));
