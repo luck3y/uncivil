@@ -173,11 +173,21 @@ export const FORT_SUMTER: Scenario = {
       ],
     },
     {
+      // his real first shot was at the Iron Battery, and did bounce
       id: 'first_shot',
       trigger: 'afterAction',
-      when: (_s, c) => c?.kind === 'attack' && c.unit?.side === 'union',
+      when: (s, c) => c?.kind === 'attack' && c.unit?.side === 'union' && c.target?.id === 'c_iron' && !s.firedEvents.has('first_shot_elsewhere'),
       lines: [
-        { speaker: 'doubleday', text: 'That is the first shot for the Union. It bounced.', to: 'anderson' },
+        { speaker: 'doubleday', text: 'That is the first shot for the Union. It bounced off their Iron Battery.', to: 'anderson' },
+        { speaker: 'anderson', text: 'Then see to the second, Captain.', to: 'doubleday' },
+      ],
+    },
+    {
+      id: 'first_shot_elsewhere',
+      trigger: 'afterAction',
+      when: (s, c) => c?.kind === 'attack' && c.unit?.side === 'union' && c.target?.id !== 'c_iron' && !s.firedEvents.has('first_shot'),
+      lines: [
+        { speaker: 'doubleday', text: 'That is the first shot for the Union. It went where I pointed it.', to: 'anderson' },
         { speaker: 'anderson', text: 'Then see to the second, Captain.', to: 'doubleday' },
       ],
     },
