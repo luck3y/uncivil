@@ -40,7 +40,12 @@ const SOUNDS: Record<string, Sound> = {
   shell: { text: 'An artillery shell whistling overhead, falling in pitch, no explosion. No music.', dur: 1.5 },
   explosion: { text: `An artillery shell bursts on the ground, close, then dirt and splinters rain down. One explosion. ${FIELD}`, dur: 2.5, takes: 2 },
   thunder: { text: 'One clap of thunder, then a long roll fading away over the hills. No rain, no music.', dur: 5 },
-  newspaper: { text: 'A folded newspaper slapped down on a wooden table, one crisp slap with a rustle of paper.', dur: 1 },
+  newspaper: { text: 'A thick folded newspaper thrown down flat on a heavy wooden desk, one loud, solid slap, then a brief settling of paper. Close, dry room, no music, no voices.', dur: 1.2, takes: 2 },
+  // for each way that a newspaper comes in (src/ui/paperEntrances.ts)
+  'paper-spin': { text: 'A large sheet of newspaper whirling round and round through the air toward the listener, fast paper flutter and whoosh, growing louder and closer. No slap, no music, no voices.', dur: 1.5 },
+  'paper-press': { text: 'An old steam-driven newspaper printing press running at full speed, heavy iron clatter and quick rhythmic thumps, sheets of paper flying through it, then slowing down to a stop. Close, no music, no voices.', dur: 2 },
+  'paper-open': { text: 'A large broadsheet newspaper slowly unfolded and smoothed out by hand, soft crisp rustling, close and quiet. No music, no voices.', dur: 2 },
+  'paper-room': { text: 'An old newspaper printing press clattering steadily in the next room, muffled iron rhythm and paper being fed through, fading away at the end. No music, no voices.', dur: 3 },
   'turn-human': { text: `A very short bugle call: three quick rising notes, the last one held briefly and fading out to silence. ${BUGLE}`, dur: 2 },
   'turn-computer': { text: 'Two slow, low beats on a big military bass drum, outdoors, 1860s. No other instruments, no voices.', dur: 1.2 },
   capturing: { text: `A short snare drum roll that grows louder and ends on one sharp accent. ${DRUM}`, dur: 1 },

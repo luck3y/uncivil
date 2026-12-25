@@ -22,7 +22,7 @@ interface Stage {
 
 /** It spins closer. */
 function spin({ scene, paper, landed }: Stage) {
-  sfx.play((s, t) => s.newspaper(t, 1.1));
+  sfx.play((s, t) => s.newspaper(t, 1.1, 'spin'));
   paper.setScale(0.02);
   scene.tweens.add({ targets: paper, scale: 1, duration: 1100, ease: 'Sine.In' });
   scene.tweens.add({ targets: paper, angle: { from: -1440, to: 0 }, duration: 1100, ease: 'Sine.Out', onComplete: landed });
@@ -30,7 +30,7 @@ function spin({ scene, paper, landed }: Stage) {
 
 /** Copies rush up off the press, slower and slower, until one stops. */
 function press({ scene, layer, paper, copy, landed }: Stage) {
-  sfx.play((s, t) => s.newspaper(t, 1.2));
+  sfx.play((s, t) => s.newspaper(t, 1.2, 'press'));
   const y = paper.y;
   const others = [copy(), copy()];
   layer.add(others);
@@ -58,7 +58,7 @@ function press({ scene, layer, paper, copy, landed }: Stage) {
 
 /** The room is dark. The page comes slowly closer as the light goes up: evenly, since flashing hurts some people. */
 function dark({ scene, layer, paper, wide, landed }: Stage) {
-  sfx.play((s, t) => s.newspaper(t, 1.3));
+  sfx.play((s, t) => s.newspaper(t, 1.3, 'open'));
   const night = scene.add.rectangle(-wide, 0, GAME_W + 2 * wide, GAME_H, 0x000000).setOrigin(0);
   layer.add(night);
   paper.setScale(0.8);
@@ -77,7 +77,7 @@ function dark({ scene, layer, paper, wide, landed }: Stage) {
 
 /** The screen is black but for a circle, which looks around the page, finds the headline, and opens on everything. */
 function iris({ scene, layer, paper, h, headline, wide, landed }: Stage) {
-  sfx.play((s, t) => s.newspaper(t, 0.75));
+  sfx.play((s, t) => s.newspaper(t, 2.5, 'room'));
   const black = scene.add.graphics();
   layer.add(black);
   const top = paper.y - h / 2 + headline;
