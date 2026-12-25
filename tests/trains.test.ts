@@ -6,6 +6,14 @@ import { BATTLES, findBattle } from '../src/scenario/index';
 
 const bullRun = findBattle('bull-run-1861')!;
 
+describe('First Bull Run', () => {
+  it('names its two roads where they are on the map, for the dialog to point at', () => {
+    const ground = (name: string) => bullRun.labels.find((l) => l.text === name)!.area!.flatMap(([x0, y0, x1, y1]) => bullRun.map.slice(y0, y1 + 1).map((row) => row.slice(x0, x1 + 1))).join('');
+    expect(ground('Sudley Road')).toMatch(/^[=o]+$/); // the Stone House stands at the crossing
+    expect(ground('Warrenton Turnpike')).toMatch(/^[=oB]+$/);
+  });
+});
+
 describe('trains', () => {
   it('run on a railroad, and only leave the map or stop where there is one', () => {
     for (const b of BATTLES)

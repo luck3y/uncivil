@@ -60,6 +60,8 @@ export const BULL_RUN: Scenario = {
   labels: [
     { text: 'Sudley Ford', aka: ['Sudley'], x: 7, y: 1 },
     { text: 'Matthews Hill', x: 4.5, y: 2.5, area: [[4, 2, 5, 3, 'h']] },
+    { text: 'Sudley Road', x: 6, y: 3.6, area: [[6, 1, 6, 6]] },
+    { text: 'Warrenton Turnpike', aka: ['the turnpike'], x: 16, y: 5, area: [[0, 5, 21, 5]] },
     { text: 'Stone House', x: 6, y: 5 },
     { text: 'Stone Bridge', x: 11, y: 5 },
     { text: 'Henry House', aka: ['Henry plateau'], x: 7, y: 7, area: [[6, 7, 8, 8, 'h*']] },
@@ -262,9 +264,11 @@ export const BULL_RUN: Scenario = {
       when: () => true,
       lines: [
         { speaker: 'narrator', text: 'Dawn, Sunday, July 21, 1861. Spectators from Washington have driven out in carriages, with picnic baskets, to watch the Union army win. They expect it to be easy, and to be the only battle of the war.' },
-        { speaker: 'mcdowell', text: "Tyler will pretend to attack at the Stone Bridge. Meanwhile Hunter and Heintzelman march around the Confederates' left and cross at Sudley Ford. If we're quick, we beat Beauregard's army before Johnston's arrives to help it." },
-        { speaker: 'hunter', text: 'The march has taken longer than planned, General. The men are tired, but they are in high spirits.' },
-        { speaker: 'beauregard', text: 'I mean to cross the lower fords and strike the Union left, toward Centreville. Let the Yankees come to the Stone Bridge. Colonel Evans can hold it.', places: ["Mitchell's Ford", "Blackburn's Ford"] },
+        { speaker: 'mcdowell', text: "Brigadier General Tyler, who commands our First Division, will pretend to attack at the Stone Bridge with his men. Meanwhile Colonel Hunter's Second Division and Colonel Heintzelman's Third Division will march around the Confederates' left and cross at Sudley Ford." },
+        { speaker: 'mcdowell', text: 'General Beauregard commands the Confederate army here, along Bull Run. General Johnston has a second one, in the Shenandoah Valley. If we are quick, we can beat Beauregard before Johnston arrives to help him.' },
+        { speaker: 'hunter', text: 'We left our camps around Centreville at two in the morning, General, and it is more than ten miles by the back roads to Sudley Ford. Tyler\'s division was on the turnpike ahead of us, and we had to wait for it to clear the road.' },
+        { speaker: 'hunter', text: 'We meant to cross Bull Run at seven, and we are more than two hours late. The men are tired, but they are in high spirits.' },
+        { speaker: 'beauregard', text: 'I mean to cross Bull Run at the fords downstream and strike the left end of the Union army, toward its camps at Centreville. Let the Yankees come to the Stone Bridge. Colonel Evans has a small brigade there, and can hold it.', places: ["Mitchell's Ford", "Blackburn's Ford"] },
         { speaker: 'johnston', text: "Half my army is still on the trains from the Shenandoah Valley. I'd sooner not stake everything on the enemy doing what we expect." },
         { speaker: 'evans', text: "The Yankees are firing at the bridge, but it's half-hearted. They're not really trying to cross here, so they must be crossing somewhere else. I don't like it.", to: '', places: ['Stone Bridge'] },
       ],
@@ -274,9 +278,10 @@ export const BULL_RUN: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'move' && ctx.unit?.side === 'union' && westBank(ctx.unit) && ctx.unit.y <= 4,
       lines: [
+        { speaker: 'alexander', text: 'This is Captain Alexander, the signal officer, on Signal Hill. I can see the sun flash on a brass cannon near Sudley Ford. The Yankees have crossed Bull Run beyond the left end of our line.' },
         { speaker: 'alexander', text: 'Signal to Colonel Evans, by flag: "Look out for your left; your position is turned."' },
         { speaker: 'evans', text: 'The Yankees are coming around behind us. Leave four companies at the bridge. Everyone else, run to Matthews Hill! We hold them off there as long as we can.', places: ['Stone Bridge'] },
-        { speaker: 'burnside', text: "We're over Bull Run! Rhode Island, form line of battle. Skirmishers forward!" },
+        { speaker: 'burnside', text: "We're over Bull Run, and those are Confederates ahead of us! Rhode Island, form line of battle. Skirmishers forward!" },
       ],
     },
     {
@@ -288,7 +293,7 @@ export const BULL_RUN: Scenario = {
         side(s, 'union').length >= side(s, 'confederate').length
           ? { speaker: 'mcdowell', text: "Keep the column moving. Every hour we give the Confederates, more of Johnston's men come off the trains." }
           : { speaker: 'mcdowell', text: "Press the Confederates hard. The longer this takes, the more of Johnston's men will be here." },
-        { speaker: 'beauregard', text: "So the real Union attack is on our left, not at the Stone Bridge. Send Bee's and Bartow's brigades toward the firing. And tell Jackson to bring up his Virginians." },
+        { speaker: 'beauregard', text: "So the real Union attack is on our left, not at the Stone Bridge. Send General Bee's and Colonel Bartow's brigades toward the firing. They have come from the Valley with General Johnston. And tell General Jackson to bring up his brigade of Virginians from the reserve." },
       ],
     },
     {
@@ -297,7 +302,7 @@ export const BULL_RUN: Scenario = {
       when: (_s, ctx) => ctx?.kind === 'move' && ctx.unit?.side === 'union' && ctx.unit.y >= 4 && ctx.unit.y <= 6 && westBank(ctx.unit) && ctx.unit.x >= 8,
       lines: [
         { speaker: 'sherman', text: "We're across Bull Run. This morning I saw a rider cross the creek at a farm ford above the bridge, so I knew there was a way. Close up and follow me.", places: [{ x: 10, y: 4 }] },
-        { speaker: 'tyler', text: "Good. Get onto the Confederates' flank and join Hunter's division. Do not wait for orders." },
+        { speaker: 'tyler', text: "Good. Get onto the Confederates' flank and join Colonel Hunter's division, on our right. Do not wait for orders." },
         { speaker: 'evans', text: 'The Yankees have found a way over Bull Run near the bridge as well. We are being squeezed from two sides.', places: ['Stone Bridge'] },
       ],
     },
@@ -306,8 +311,8 @@ export const BULL_RUN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && !!unit(s, 'c_hampton') && s.turn === 2,
       lines: [
-        { speaker: 'hampton', text: 'My Legion has come off the train at Manassas. Six hundred South Carolinians, ready to march to the sound of the guns.' },
-        { speaker: 'beauregard', text: 'Take them up to Henry House Hill. We must hold the Warrenton Turnpike, the road below it.' },
+        { speaker: 'hampton', text: 'My Legion has come off the train from Richmond, General Beauregard. That is six hundred South Carolinians, ready to march to the sound of the guns.' },
+        { speaker: 'beauregard', text: 'Take them up to Henry House Hill. We must hold the Warrenton Turnpike, the road just north of it. It is the way the Union army wants to come.' },
       ],
     },
     {
@@ -350,8 +355,8 @@ export const BULL_RUN: Scenario = {
         (ctx.target?.id === 'u_griffin' || ctx.target?.id === 'u_ricketts'),
       lines: [
         { speaker: 'griffin', text: "A regiment's coming out of the woods on our right. Those are Confederates! Let me turn my cannon on them!" },
-        { speaker: 'barry', text: 'Hold your fire, Captain. Those men are our own infantry, sent to protect your cannon.' },
-        { speaker: 'narrator', text: 'Captain Griffin was right. It was the 33rd Virginia, a Confederate regiment in blue coats. Uniforms in 1861 had not been standardized, and mistakes like this happened on both sides all day.' },
+        { speaker: 'barry', text: 'Hold your fire, Captain Griffin. Those men are our own infantry, sent to protect your cannon.' },
+        { speaker: 'narrator', text: "Captain Griffin was right, and Major Barry, the Union army's chief of artillery, was wrong. It was the 33rd Virginia, a Confederate regiment in blue coats. Uniforms in 1861 had not been standardized, and mistakes like this happened on both sides all day." },
         { speaker: 'narrator', text: "The infantry that was really there to protect the cannon, the New York Fire Zouaves and Major Reynolds' battalion of Marines, ran at the first volley. The Marines rallied, and ran twice more." },
         // The 33rd Virginia mix-up, Barry's order, and the Marines breaking three times are real.
         // Griffin's "good afternoon" and Barry's reply are invented.
@@ -366,8 +371,8 @@ export const BULL_RUN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && !!unit(s, 'u_howard') && s.turn === 4,
       lines: [
-        { speaker: 'howard', text: 'My brigade has come up from the rear. The men ran much of the way in this heat. Where do you want us?' },
-        { speaker: 'mcdowell', text: 'Down the Sudley road, Colonel. Go wherever the line is thinnest.' },
+        { speaker: 'howard', text: 'My brigade marched last in the column that crossed at Sudley Ford, General McDowell. The men ran much of the way in this heat. Where do you want us?' },
+        { speaker: 'mcdowell', text: 'Down the Sudley Road, Colonel Howard. Go wherever the line is thinnest.' },
       ],
     },
     {
@@ -376,7 +381,7 @@ export const BULL_RUN: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
         { speaker: 'tyler', text: 'There is a train on the railroad, General, going to Manassas Junction. Its cars are full of Confederate soldiers.', places: ['Manassas Junction'] },
-        { speaker: 'mcdowell', text: "Those are more of Johnston's men. We must take Henry House Hill before they can march to it.", places: ['Henry House'] },
+        { speaker: 'mcdowell', text: "Those are more of General Johnston's men, from the Shenandoah Valley. We must take Henry House Hill before they can march to it.", places: ['Henry House'] },
       ],
     },
     {
@@ -384,8 +389,8 @@ export const BULL_RUN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && !!unit(s, 'c_smith'),
       lines: [
-        { speaker: 'johnston', text: 'The last of my army from the Shenandoah Valley is off the trains. General Smith, march to the left, toward the sound of the firing.' },
-        { speaker: 'kirbysmith', text: 'My men have been on the train all night, but they are ready.' },
+        { speaker: 'johnston', text: 'The last of my army from the Shenandoah Valley is off the trains. General Kirby Smith, march your brigade to the left, toward the sound of the firing.' },
+        { speaker: 'kirbysmith', text: 'An engine broke down on the way, and we have heard the cannon for miles. My men are ready, General Johnston.' },
       ],
     },
     {
@@ -393,8 +398,8 @@ export const BULL_RUN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && !!unit(s, 'c_early'),
       lines: [
-        { speaker: 'early', text: "The Sixth Brigade is here, General. We've marched all the way from the lower fords. Point us at the Union flank." },
-        { speaker: 'beauregard', text: 'Go past Chinn Ridge, Colonel. Get around the right end of the Union line and hit it hard.' },
+        { speaker: 'early', text: "My brigade is here, General Beauregard. We were guarding McLean's Ford, miles downstream on Bull Run, and have marched across the whole battlefield. Where do you want us?" },
+        { speaker: 'beauregard', text: 'Go past Chinn Ridge, west of Henry House Hill, Colonel Early. Get around the right end of the Union line and hit it hard.' },
         { speaker: 'mcdowell', text: "There is dust to the southwest, the kind that marching men raise. Are they ours or the enemy's? Find out, now!" },
       ],
     },
@@ -411,7 +416,7 @@ export const BULL_RUN: Scenario = {
                 { speaker: 'jackson', text: 'Drive the Yankees off Henry House Hill. Every man forward!', places: ['Henry House'] },
               ]
             : [
-                { speaker: 'mcdowell', text: "Our men are at Manassas Junction! Tear up the railroad, and no more of Johnston's men can come!" },
+                { speaker: 'mcdowell', text: "Our men are at Manassas Junction! Tear up the railroad here, and no more of Johnston's men can come!" },
                 { speaker: 'johnston', text: 'Union troops at Manassas Junction? Send everything we have back there, now!' },
               ];
         return lines;
@@ -422,7 +427,7 @@ export const BULL_RUN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn >= 9,
       lines: [
-        { speaker: 'beauregard', text: 'The Union army is worn out. Order our whole line forward!' },
+        { speaker: 'beauregard', text: 'The Union army is worn out. It has been marching and fighting since two in the morning. Order our whole line forward!' },
         { speaker: 'jackson', text: "Reserve your fire until they're within fifty yards. Then fire, and give them the bayonet. And when you charge, yell like furies!" },
         { speaker: 'sherman', text: 'The rebels are coming on along the whole line. Close up. Close up!' },
       ],
