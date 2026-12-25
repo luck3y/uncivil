@@ -277,7 +277,7 @@ export const FORT_SUMTER: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 9,
       lines: [
         { speaker: 'wigfall', text: 'I am going over to Fort Sumter to ask for their surrender.', places: ['Fort Sumter'] },
-        { speaker: 'beauregard', text: 'Who sent him?' },
+        { speaker: 'beauregard', text: 'Who gave Colonel Wigfall orders to do that?' },
         { speaker: 'narrator', text: 'Nobody had. The colonel took a small boat, with a white handkerchief tied to his sword, through the fire of his own side.' },
       ],
     },
