@@ -417,7 +417,7 @@ export const BULL_RUN: Scenario = {
         const lines: DialogLine[] =
           henry && henry.capturePoints < 20
             ? [
-                { speaker: 'heintzelman', text: "We're on Henry House Hill! Hold it, and we have won the battle!", places: ['Henry House'] },
+                { speaker: 'heintzelman', text: "General McDowell, my division is on Henry House Hill! If we can hold it against the Confederates, the Union has won the battle!", places: ['Henry House'] },
                 { speaker: 'jackson', text: 'Drive the Yankees off Henry House Hill. Every man forward!', places: ['Henry House'] },
               ]
             : [
