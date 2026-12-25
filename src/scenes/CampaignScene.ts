@@ -410,7 +410,7 @@ export class CampaignScene extends Phaser.Scene {
             }
           : undefined;
       const last = b.id === latest;
-      return { id: b.id, label: `${b.title}, ${b.date}\n${last ? 'Just fought. ' : ''}${status}`, last, state, theater: theaterOf(b), onClick };
+      return { id: b.id, label: `${b.title}, ${b.date}\n${last ? 'Just fought. ' : ''}${status}`, last, stars: starsIn(c, b.id) ?? 0, state, theater: theaterOf(b), onClick };
     });
     // the way from battle to battle in each theater, in the order they were fought
     const routes = (['East', 'West'] as const).map((t) => c.order.filter((id) => theaterOf(battlesOf(c).find((b) => b.id === id)!) === t));

@@ -132,6 +132,8 @@ export interface MapMarker {
   theater?: Theater;
   /** The battle fought last: it gets a ring, and is never put in a group. */
   last?: boolean;
+  /** The stars it was won with, of three, shown over it. */
+  stars?: number;
   onClick?: () => void;
 }
 
@@ -364,9 +366,12 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         }
       }
     }
+    // the stars go over a battle, or under it at the top of the map and beside the small one
+    const starsAt = (p: Phaser.Math.Vector2) => p.y + (p.y - R - 22 < top || covered(new Phaser.Math.Vector2(p.x + 21, p.y - R - 22), 2) ? 1 : -1) * (R + 14);
     // names of states, waters and towns, wherever no battle is in the way
     const taken: { x0: number; y0: number; x1: number; y1: number }[] = [
       ...spots.map((p) => ({ x0: p.x - R, y0: p.y - R, x1: p.x + R, y1: p.y + R })),
+      ...spots.filter((_, k) => sets[k].length === 1 && markers[sets[k][0]].stars).map((p) => ({ x0: p.x - 21, y0: starsAt(p) - 8, x1: p.x + 21, y1: starsAt(p) + 8 })),
       ...names.map((n) => n.getBounds()).map((b) => ({ x0: b.left - 12, y0: b.top, x1: b.right + 12, y1: b.bottom })),
       { x0: left, y0: top, x1: left + (area?.ids ? 190 : 224), y1: top + 14 + tall },
       { x0: left + MAP_W - (lens ? 70 : 60), y0: top + MAP_H - 2 * tall - 20, x1: left + MAP_W, y1: top + MAP_H },
@@ -510,6 +515,16 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         g = d;
       }
       layer.push(g);
+      if (m.stars) {
+        const row = scene.add.graphics().setName(`stars ${m.stars} ${m.id}`);
+        for (let i = 0; i < 3; i++) {
+          // one not earned is smaller as well as dark, so that color alone doesn't tell
+          const earned = i < m.stars;
+          const points = star(p.x + (i - 1) * 14, starsAt(p), earned ? 8 : 5, earned ? 3.6 : 2.2);
+          row.fillStyle(earned ? 0xf0b92c : 0x6f6a60, 1).fillPoints(points, true).lineStyle(1.5, 0x26211a, 1).strokePoints(points, true);
+        }
+        layer.push(row);
+      }
       hoverable(p, r, m.label, true, m.onClick, `marker ${m.id}`);
     });
   };

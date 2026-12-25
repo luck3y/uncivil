@@ -6,7 +6,7 @@ import type { Side } from '../engine/types';
 import { battlesIn, planOf, plansFor, spanOf, WAR, WAR_ORDER, type Plan } from '../scenario/campaigns';
 import { HANDOVERS } from '../scenario/openings';
 import { comingSoon } from '../scenario/openPlans';
-import { wonOrLost } from '../medals';
+import { starsIn, wonOrLost } from '../medals';
 import { unfinishedBattle } from '../saves';
 import { dropBattle } from './resume';
 import { playOpening } from '../ui/interlude';
@@ -219,8 +219,9 @@ export class CampaignsScene extends Phaser.Scene {
       const state: MarkerState = winner ?? (open.includes(b) ? 'open' : 'closed');
       if (state === 'closed' && !all && !(locked && b === mine[0])) return []; // a locked campaign shows where it begins
       // in the whole war each campaign has its own rules, which the stars depend on
-      const says = winner ? (c.side ? wonOrLost(parts.find((p) => p?.results[b.id]) ?? c, b.id) : `★ ${SIDE_COLORS[winner].name} victory`) : state === 'open' ? 'Can be fought next' : locked && b === mine[0] ? 'Begins here, once it is open' : 'To come';
-      return [{ id: b.id, label: `${b.title}, ${b.date}\n${says}`, state, theater: theaterOf(b), last: !!winner && (now ?? c).order.at(-1) === b.id }];
+      const own = parts.find((p) => p?.results[b.id]) ?? c;
+      const says = winner ? (c.side ? wonOrLost(own ?? c, b.id) : `★ ${SIDE_COLORS[winner].name} victory`) : state === 'open' ? 'Can be fought next' : locked && b === mine[0] ? 'Begins here, once it is open' : 'To come';
+      return [{ id: b.id, label: `${b.title}, ${b.date}\n${says}`, state, stars: own ? starsIn(own, b.id) ?? 0 : 0, theater: theaterOf(b), last: !!winner && (now ?? c).order.at(-1) === b.id }];
     });
     const routes = parts.flatMap((p) => (p ? (['East', 'West'] as const).map((t) => p.order.filter((id) => theaterOf(mine.find((b) => b.id === id)!) === t)) : []));
     drawWarMap(this, x, y, markers, routes, this.lens ?? undefined, { key: `${this.picked}:${c?.order.length ?? '-'}:list`, ids: planOf(this.picked).battles, map: planOf(this.picked).map });

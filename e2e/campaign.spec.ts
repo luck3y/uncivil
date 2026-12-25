@@ -44,6 +44,7 @@ test('a battle of a campaign is fought from its map, and the campaign goes on to
     const zone = window.__game!.scene.getScene('campaign').children.getByName('marker fort-sumter-1861') as Phaser.GameObjects.Zone;
     return { x: zone.x, y: zone.y };
   });
+  expect(await game.page.evaluate(() => window.__game!.scene.getScene('campaign').children.list.filter((o) => /^stars [123] fort-sumter-1861$/.test(o.name)).length)).toBe(1); // over it
   await game.clickAt(marker.x, marker.y);
   await game.sees(/Fort Sumter was a victory\. It went differently in the real war, where the Confederates won\./);
   await game.sees(/Conditions and Weather: Starts before dawn .* there may be heavy rain later in the battle/);
