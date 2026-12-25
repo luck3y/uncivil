@@ -34,12 +34,13 @@ export function conditions(plain: Scenario): string {
   if (sc.storm) out.push(`A thunderstorm breaks on turn ${sc.storm.from}.`);
   // weather that is sure to come (Scenario.skies) is hinted at, not given away
   const wet = Object.values(sc.skies ?? {}).some((w) => WEATHER[w].damp);
-  if (wet) out.push('There may be heavy rain later in the battle.');
   const hours = Array.from({ length: last }, (_, i) => Math.min(sc.snow ? 33 : 200, warmth(climate, hourOf(at(sc, i + 1)))));
   const [low, high] = [Math.round(Math.min(...hours)), Math.round(Math.max(...hours))];
-  const likely = outlookOf(plain).filter((w) => w.chance >= 0.02 && !((sc.storm || wet) && WEATHER[w.weather].damp));
+  const likely = outlookOf(plain).filter((w) => w.chance >= 0.02 && !(sc.storm && WEATHER[w.weather].damp));
   const month = MONTHS[climate.month];
-  out.push(`${sc.history ? `Usual for ${month}` : `The weather is that of ${month} around ${climate.city}`}: ${low === high ? `${low}` : `${low} to ${high}`}°F, ${list(likely.map((w) => `${WEATHER[w.weather].name.toLowerCase()} ${Math.round(w.chance * 100)}%`))}. It can change.`);
+  const degrees = `${low === high ? `${low}` : `${low} to ${high}`}°F`;
+  if (wet) out.push(`${degrees}, and there may be heavy rain later in the battle.`); // the month's odds would say otherwise
+  else out.push(`${sc.history ? `Usual for ${month}` : `The weather is that of ${month} around ${climate.city}`}: ${degrees}, ${list(likely.map((w) => `${WEATHER[w.weather].name.toLowerCase()} ${Math.round(w.chance * 100)}%`))}. It can change.`);
   if (sc.snow) out.push('Snow lies on the ground.');
   if (sc.dryWoods) out.push('The woods are dry, and can catch fire.');
   if (sc.startFires) out.push(`${sc.startFires.length > 1 ? 'Dry woods are' : 'Something is'} on fire already.`);
