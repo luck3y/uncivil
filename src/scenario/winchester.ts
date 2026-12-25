@@ -46,8 +46,8 @@ export const WINCHESTER: Scenario = {
   title: 'First Winchester',
   date: 'May 25, 1862',
   blurb:
-    'Stonewall Jackson has come round behind Nathaniel Banks, and Banks has run for Winchester with every wagon he owns. ' +
-    'It is Sunday, before breakfast, there is fog in the wheat, and one road north is still open. Six thousand men have to keep it open until the wagons are gone.',
+    'In the Shenandoah Valley of Virginia, Maj. Gen. Stonewall Jackson has come around behind Maj. Gen. Nathaniel Banks\'s Union army, and it has run for Winchester with every wagon it owns. ' +
+    'It is Sunday, before breakfast, there is fog in the wheat, and one road north is still open. Banks\'s 6,500 men have to keep it open until the wagons are gone.',
   history: WINCHESTER_HISTORY,
   terrainNames: { river: 'Abrams Creek', town: 'Winchester', house: 'Farm', hill: 'Hills', lane: 'Stone walls', ford: 'Shallow place', rail: 'Winchester & Potomac Railroad' },
   width: 22,
@@ -86,7 +86,7 @@ export const WINCHESTER: Scenario = {
   objectives: [],
   dark: { until: 3, cut: 0.4, fog: true },
   exit: { side: 'union', x: 0, rows: [0, 2], by: 'the west edge', need: 4, civilians: true, what: "Banks's wagons" },
-  nightfall: "Jackson's whole army has come up, and Banks's wagons are still in Winchester. The Confederates will be eating out of them for a month.",
+  nightfall: "General Jackson's whole army has come up, and General Banks's wagons are still in Winchester. The Confederates will be eating out of them for a month.",
 
   units: [
     // ---- Confederate: Jackson's division, on the Valley Pike ----
@@ -156,22 +156,22 @@ export const WINCHESTER: Scenario = {
 
   briefing: {
     union: [
-      "You command General Banks's army, which has been running since yesterday morning. Stonewall Jackson is south of the town with more than twice as many men. You cannot beat him. You can be slow to leave.",
-      'The wagons are being loaded at the depot, and come out on turns 4, 5 and 7, two at a time. They go through the town and out by the Martinsburg Pike, off the west edge of the map.',
-      "Gordon's brigade is on the right, behind the stone walls by Bower's Hill. Donnelly's is on the left, across the Front Royal Road. In between are the Valley Pike and not very much.",
-      'The hill is higher than you are. If the enemy goes around it, he comes out on the Martinsburg Pike, among the wagons. Any attack takes one, so keep the cavalry near the road.',
+      "You are Maj. Gen. Nathaniel Banks, and your army has been running since yesterday morning. Maj. Gen. Stonewall Jackson is at the bottom of the map with more than twice as many men. You cannot beat him. You can hold him off until your wagons are gone.",
+      'The wagons are being loaded at the depot in Winchester, at the top of the map, and come out on turns 4, 5 and 7, two at a time. Move them along the Martinsburg Pike and off the map at the left edge.',
+      "Col. George Gordon's brigade is on the left of the map, behind the stone walls by Bower's Hill. Colonel Donnelly's is on the right, across the Front Royal Road. In between are the Valley Pike and not very much.",
+      'If the Confederates go around Bower\'s Hill, they come out on the Martinsburg Pike, among the wagons. Any attack on a wagon captures it, so keep your cavalry near that road.',
       'There is fog until the end of turn 3. Nobody can shoot straight beyond the next tile.',
-      'VICTORY: Get four of the six wagons away by the Martinsburg Pike before the end of turn 10, or break the Confederate army (reduce it below 15% strength).',
-      'DEFEAT: Three of the wagons are caught, or too few are away by then, or your army falls below 12% strength.',
+      'VICTORY: If four of the six wagons leave by the Martinsburg Pike before the end of turn 10, or if you reduce the Confederate army below 15% of its strength, then you have won.',
+      'DEFEAT: If three of the wagons are captured, if too few are away by the end of turn 10, or if your army falls below 12% of its strength, then you will lose.',
     ],
     confederate: [
-      "You command Stonewall Jackson's army. It marched until one in the morning, slept for two hours, and is not in the mood for a long battle.",
-      "Banks is in Winchester with all the stores of the Shenandoah Valley, and he is loading them on wagons. They come out of the depot on turns 4, 5 and 7, and leave by the Martinsburg Pike, off the west edge of the map.",
-      'Winder is on the Valley Pike, and Ewell on the Front Royal Road. They have the front door and the side door.',
-      "Taylor's Louisianans are behind the hills on your left. Send them over the creek and around Bower's Hill, and they will come out on the Martinsburg Pike. Any attack takes a wagon.",
-      'There is fog until the end of turn 3. Ashby and most of your cavalry are somewhere behind you, with some wagons that they found yesterday. A little of the rest comes on turn 7.',
-      'VICTORY: Catch three of the six wagons, or keep them from getting away until the end of turn 10, or break the Union army (reduce it below 12% strength).',
-      'DEFEAT: Four of the wagons leave by the Martinsburg Pike, or your army falls below 15% strength.',
+      "You are Maj. Gen. Stonewall Jackson. Your army marched until one in the morning, slept for two hours, and is not in the mood for a long battle.",
+      "Maj. Gen. Nathaniel Banks's Union army is in Winchester, at the top of the map, and is loading all its supplies on wagons. They come out of the depot on turns 4, 5 and 7, and leave by the Martinsburg Pike, at the left edge.",
+      'Brig. Gen. Charles Winder attacks up the Valley Pike in the middle, and Maj. Gen. Richard Ewell up the Front Royal Road on the right. They have the front door and the side door.',
+      "Brig. Gen. Richard Taylor's Louisianans are at the bottom left. Send them over Abrams Creek and around Bower's Hill, and they will come out on the Martinsburg Pike. Any attack on a wagon captures it.",
+      'There is fog until the end of turn 3. Brig. Gen. Turner Ashby and most of your cavalry are somewhere behind you, with some wagons that they found yesterday. A little of the rest comes on turn 7.',
+      'VICTORY: If you capture three of the six wagons, if fewer than four are away by the end of turn 10, or if you reduce the Union army below 12% of its strength, then you have won.',
+      'DEFEAT: If four of the wagons leave by the Martinsburg Pike, or if your army falls below 15% of its strength, then you will lose.',
     ],
   },
 
@@ -181,12 +181,12 @@ export const WINCHESTER: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: "Four o'clock on Sunday morning. General Ewell has a piece of paper from General Jackson. There is a map on it, and under the map three words." },
+        { speaker: 'narrator', text: "It is four o'clock on Sunday morning, south of Winchester. General Ewell, who leads half of the Confederate army, has a piece of paper from General Jackson. There is a map on it, and under the map three words." },
         { speaker: 'ewell', text: '"Attack at daylight." I cannot see my own horse. How will I know when it is daylight?', places: ['Front Royal Road'] },
-        { speaker: 'jwlatimer', text: 'I could fire at the town, sir, and see whether anybody gets up.', to: 'ewell' },
+        { speaker: 'jwlatimer', text: 'I could fire a cannon at Winchester, General Ewell, and see whether the Yankees get up.', to: 'ewell' },
         { speaker: 'ewell', text: 'How old are you, Lieutenant?', to: 'jwlatimer' },
         { speaker: 'jwlatimer', text: 'Eighteen, sir.', to: 'ewell' },
-        { speaker: 'ewell', text: 'Then you will have the best eyes here. Go on.', to: 'jwlatimer' },
+        { speaker: 'ewell', text: 'Then you will have the best eyes here. Fire away, Lieutenant Latimer. We attack.', to: 'jwlatimer' },
       ],
     },
     {
@@ -194,11 +194,11 @@ export const WINCHESTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 1,
       lines: [
-        { speaker: 'ghgordon', text: "They are on Bower's Hill already, General. There was nobody up there but pickets.", to: 'banks', places: ["Bower's Hill"] },
-        { speaker: 'banks', text: 'Why was there nobody up there but pickets?', to: 'ghgordon' },
-        { speaker: 'ghgordon', text: 'You were having a bath, sir, and I did not like to ask.', to: 'banks' },
-        { speaker: 'banks', text: 'We must develop their strength, gentlemen, until the wagons are clear.', to: 'aswilliams', places: ['Martinsburg Pike'] },
-        { speaker: 'aswilliams', text: 'I believe that it is developed, General.', to: 'banks' },
+        { speaker: 'ghgordon', text: "The Confederates are coming to Bower's Hill, west of the Valley Pike, General Banks. We have nobody up there but a few sentries.", to: 'banks', places: ["Bower's Hill"] },
+        { speaker: 'banks', text: 'Why is there nobody on that hill but a few sentries, Colonel Gordon?', to: 'ghgordon' },
+        { speaker: 'ghgordon', text: 'I came last night to ask you for more, sir. You were having a bath.', to: 'banks' },
+        { speaker: 'banks', text: 'We must stay and find out how strong General Jackson is, gentlemen, until our wagons are away on the Martinsburg Pike.', to: 'aswilliams', places: ['Martinsburg Pike'] },
+        { speaker: 'aswilliams', text: 'I believe that we have found out, General Banks. He is very strong.', to: 'banks' },
       ],
     },
     {
@@ -206,8 +206,8 @@ export const WINCHESTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'banks', text: 'There go the first of them. Keep to the right, and do not stop for anybody who offers you a drink of water!', places: ['Depot', 'Martinsburg Pike'] },
-        { speaker: 'narrator', text: 'The people of Winchester have been looking forward to this morning for ten weeks. Some of them are at the windows, with pistols.', places: ['Winchester'] },
+        { speaker: 'banks', text: 'There go the first of our wagons. Drivers, take the Martinsburg Pike to the Potomac, and do not stop for anybody who offers you a drink of water!', places: ['Depot', 'Martinsburg Pike'] },
+        { speaker: 'narrator', text: 'The people of Winchester are for the South, and have lived under the Union army for ten weeks. Some of them are at their windows, with pistols.', places: ['Winchester'] },
       ],
     },
     {
@@ -215,11 +215,11 @@ export const WINCHESTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2 && LOUISIANA.some((id) => !!at(s, id)),
       lines: [
-        { speaker: 'cswinder', text: 'He ought to be attacked on his right flank, General.', to: 'jackson', places: ["Bower's Hill"] },
+        { speaker: 'cswinder', text: 'The Yankee line ends at Bower\'s Hill, General Jackson. We ought to attack it there, around the end.', to: 'jackson', places: ["Bower's Hill"] },
         { speaker: 'jackson', text: 'Very well. I will send you up Taylor.', to: 'cswinder' },
         { speaker: 'jackson', text: 'You must carry it.', to: 'rtaylor', places: ["Bower's Hill"] },
-        { speaker: 'rtaylor', text: 'By breakfast, sir. I am told that you have invited me to have it in Winchester.', to: 'jackson', places: ['Winchester'] },
-        { speaker: 'narrator', text: 'General Jackson considers this. He does not remember inviting anybody.' },
+        { speaker: 'rtaylor', text: 'My Louisianans will carry that hill by breakfast, General Jackson. I am told that you have invited me to have it in Winchester.', to: 'jackson', places: ['Winchester'] },
+        { speaker: 'narrator', text: 'General Jackson considers this. He does not remember inviting anybody to breakfast.' },
       ],
     },
     {
@@ -238,8 +238,8 @@ export const WINCHESTER: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 3 && !!(at(s, 'u_5ct') || at(s, 'u_28ny') || at(s, 'u_46pa')),
       lines: [
         { speaker: 'aswilliams', text: "Look at Donnelly's men, General. As cool and cheerful as if preparing for a review.", to: 'banks', places: ['Front Royal Road'] },
-        { speaker: 'banks', text: 'Then the fog is lifting?', to: 'aswilliams' },
-        { speaker: 'aswilliams', text: 'It is, sir. I have counted nine regiments behind it, and I would have liked the fog to stay.', to: 'banks' },
+        { speaker: 'banks', text: 'Then the fog is lifting, General Williams?', to: 'aswilliams' },
+        { speaker: 'aswilliams', text: 'It is, sir. I have counted nine Confederate regiments behind it, and I would have liked the fog to stay.', to: 'banks' },
       ],
     },
     {
@@ -247,10 +247,10 @@ export const WINCHESTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5 && !!at(s, 'c_tigers') && s.units.some((u) => u.type === 'wagon'),
       lines: [
-        { speaker: 'crwheat', text: 'Tigers! Those are wagons!', places: ['Martinsburg Pike'] },
-        { speaker: 'rtaylor', text: 'Major Wheat, your men were in the wagons yesterday, and it took me two hours to get them out.', to: 'crwheat' },
-        { speaker: 'crwheat', text: 'They went in to look for the enemy, General.', to: 'rtaylor' },
-        { speaker: 'rtaylor', text: 'They came out in his trousers.', to: 'crwheat' },
+        { speaker: 'crwheat', text: 'Louisiana Tigers! Those are Yankee wagons! Capture them!', places: ['Martinsburg Pike'] },
+        { speaker: 'rtaylor', text: 'Major Wheat, your men captured some wagons yesterday, and it took me two hours to get them out again.', to: 'crwheat' },
+        { speaker: 'crwheat', text: 'They went in to look for the enemy, General Taylor.', to: 'rtaylor' },
+        { speaker: 'rtaylor', text: 'They came out in his trousers, Major.', to: 'crwheat' },
       ],
     },
     {
@@ -258,8 +258,8 @@ export const WINCHESTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
-        { speaker: 'banks', text: 'Is that the last of it?', to: 'ghgordon', places: ['Depot'] },
-        { speaker: 'ghgordon', text: 'All that has wheels, sir. The rest is on fire, or it is about to be Confederate.', to: 'banks' },
+        { speaker: 'banks', text: 'Are those the last of our wagons, Colonel Gordon?', to: 'ghgordon', places: ['Depot'] },
+        { speaker: 'ghgordon', text: 'They are all that has wheels, General Banks. The other supplies are on fire, or are about to be Confederate.', to: 'banks' },
       ],
     },
     {
@@ -267,7 +267,7 @@ export const WINCHESTER: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.escaped.length === 1,
       lines: [
-        { speaker: 'banks', text: 'One is away! The Potomac is that way, thirty-five miles. You cannot miss it!', places: ['Martinsburg Pike'] },
+        { speaker: 'banks', text: 'The first wagon is away! The Potomac River and safety are thirty-five miles up that road, drivers. You cannot miss it!', places: ['Martinsburg Pike'] },
       ],
     },
     {
@@ -275,7 +275,7 @@ export const WINCHESTER: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.escaped.length === 3,
       lines: [
-        { speaker: 'aswilliams', text: 'Three. One more, and we may all go home.', to: 'banks', places: ['Martinsburg Pike'] },
+        { speaker: 'aswilliams', text: 'Three wagons are away, General Banks. One more, and the army may follow them.', to: 'banks', places: ['Martinsburg Pike'] },
       ],
     },
     {
@@ -283,8 +283,8 @@ export const WINCHESTER: Scenario = {
       trigger: 'afterAction',
       when: (s) => caught(s),
       lines: [
-        { speaker: 'cswinder', text: 'We have some of his wagons, General. There is a great deal of cheese.', to: 'jackson' },
-        { speaker: 'jackson', text: 'Is there any ammunition?', to: 'cswinder' },
+        { speaker: 'cswinder', text: 'We have captured some of General Banks\'s wagons, General Jackson. There is a great deal of cheese in them.', to: 'jackson' },
+        { speaker: 'jackson', text: 'Is there any ammunition, General Winder?', to: 'cswinder' },
         { speaker: 'cswinder', text: 'It is under the cheese.', to: 'jackson' },
       ],
     },
@@ -294,9 +294,9 @@ export const WINCHESTER: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
         { speaker: 'jackson', text: 'Never was there such a chance for cavalry. Oh that my cavalry was in place!', to: 'cswinder', places: ['Martinsburg Pike'] },
-        { speaker: 'cswinder', text: "Steuart is coming, sir. He would not take the order from my staff officer. He said that it had to come from General Ewell.", to: 'jackson' },
-        { speaker: 'jackson', text: 'And what did General Ewell say?', to: 'cswinder' },
-        { speaker: 'ewell', text: 'I cannot repeat it on a Sunday.', to: 'jackson' },
+        { speaker: 'cswinder', text: "General Steuart is coming with some cavalry, sir. He would not take your order at first. He said that it had to come from General Ewell.", to: 'jackson' },
+        { speaker: 'jackson', text: 'And what did you say to that, General Ewell?', to: 'cswinder' },
+        { speaker: 'ewell', text: 'I cannot repeat it on a Sunday, General Jackson.', to: 'jackson' },
       ],
     },
     {
@@ -304,7 +304,7 @@ export const WINCHESTER: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.units.some((u) => u.side === 'confederate' && u.x >= 10 && u.x <= 16 && u.y <= 3),
       lines: [
-        { speaker: 'narrator', text: 'The Louisianans are in the streets. A lady runs out to them. "Oh! You are too late, too late!" A tall soldier of the 8th kisses her. "Madame," he says, "je n\'arrive jamais trop tard." I never come too late.', places: ['Winchester'] },
+        { speaker: 'narrator', text: 'The first Confederates are in the streets of Winchester. A lady runs out to them. "Oh! You are too late, too late!" A tall soldier of the 8th kisses her. "Madame," he says, "je n\'arrive jamais trop tard." I never come too late.', places: ['Winchester'] },
       ],
     },
     {
@@ -312,9 +312,9 @@ export const WINCHESTER: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 2 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'ghgordon', text: 'My men are going through the town, General, and the ladies are shooting at them.', to: 'banks', places: ['Winchester'] },
-        { speaker: 'banks', text: 'Have they no respect for the uniform?', to: 'ghgordon' },
-        { speaker: 'ghgordon', text: 'I believe that it is what they aim at.', to: 'banks' },
+        { speaker: 'ghgordon', text: 'Some of my men are falling back through Winchester, General Banks, and the ladies are shooting at them from the windows.', to: 'banks', places: ['Winchester'] },
+        { speaker: 'banks', text: 'Have the ladies no respect for our uniform, Colonel Gordon?', to: 'ghgordon' },
+        { speaker: 'ghgordon', text: 'I believe that our uniform is what they aim at, sir.', to: 'banks' },
       ],
     },
     {
@@ -322,35 +322,35 @@ export const WINCHESTER: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 2 && left(s, 'confederate') < 0.6,
       lines: [
-        { speaker: 'ewell', text: 'Half of my men are asleep, sir. Some of them are asleep and advancing.', to: 'jackson' },
-        { speaker: 'jackson', text: 'Then do not wake them.', to: 'ewell' },
+        { speaker: 'ewell', text: 'My men have had two hours of sleep, General Jackson. Some of them are asleep now, and advancing.', to: 'jackson' },
+        { speaker: 'jackson', text: 'Then do not wake them, General Ewell.', to: 'ewell' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: 'Because the river fleet came through at Plum Point, there is somebody in Washington who is glad to answer a telegram: Collis and his Zouaves, who were cut off yesterday, are told the way round and are back in time.',
+      text: 'Because the river fleet came through at Plum Point, there is somebody in Washington who is glad to answer a telegram: Captain Charles Collis and his Zouaves, who were cut off yesterday, are told the way around the enemy and are back in time.',
       unit: { id: 'u_collis', side: 'union', type: 'infantry', name: "Collis's Zouaves d'Afrique", leader: 'Capt. Charles Collis', x: 6, y: 3, hp: 56, order: guard(4, 4, 2) },
     },
     confederate: {
-      text: 'Because the Yankee ironclads were beaten at Plum Point, there is good news to read to the troops, and Ashby has read it to his: some of the 7th Virginia Cavalry have come away from the captured wagons.',
+      text: 'Because the Yankee ironclads were beaten at Plum Point, there is good news to read to the troops, and General Ashby has read it to his: some of the 7th Virginia Cavalry have come away from the captured wagons.',
       unit: { id: 'c_ashby', side: 'confederate', type: 'cavalry', name: "Ashby's 7th Virginia Cavalry", leader: 'Brig. Gen. Turner Ashby', x: 2, y: 14, hp: 61, order: waits(2, 12, 4) },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'aswilliams', text: 'The wagons are away, sir. So is most of the army. I cannot say in which order.', to: 'banks', places: ['Martinsburg Pike'] },
-      { speaker: 'banks', text: 'I shall not call it a retreat, Williams.', to: 'aswilliams' },
-      { speaker: 'aswilliams', text: 'What shall you call it?', to: 'banks' },
-      { speaker: 'narrator', text: 'In the real battle the line broke by half past nine in the morning, and the army ran 35 miles to the Potomac in 14 hours. But of 500 wagons, Banks reported, only 55 were lost.' },
+      { speaker: 'aswilliams', text: 'Our wagons are away, General Banks. So is most of the army. I cannot say in which order.', to: 'banks', places: ['Martinsburg Pike'] },
+      { speaker: 'banks', text: 'I shall not call it a retreat in my report, General Williams.', to: 'aswilliams' },
+      { speaker: 'aswilliams', text: 'What will you call it, General Banks?', to: 'banks' },
+      { speaker: 'narrator', text: 'In the real battle the Union line broke by half past nine in the morning, and the army ran 35 miles to the Potomac in 14 hours. But of 500 wagons, Banks reported, only 55 were lost.' },
     ],
     confederate: [
       { speaker: 'jackson', text: 'Go back and tell the whole army to press forward to the Potomac!', to: 'cswinder' },
-      { speaker: 'cswinder', text: 'The whole army has sat down, sir.', to: 'jackson' },
-      { speaker: 'rtaylor', text: 'I believe that I was promised breakfast.', to: 'jackson', places: ['Winchester'] },
-      { speaker: 'narrator', text: 'Jackson lost 400 men, and Banks more than 2,000 in three days, most of them prisoners. Lincoln kept back the troops who were on their way to help McClellan take Richmond. Jackson\'s men took so much food that they called Banks their commissary.' },
+      { speaker: 'cswinder', text: 'The whole army has sat down, General Jackson. It has hardly slept in two days.', to: 'jackson' },
+      { speaker: 'rtaylor', text: 'I believe that I was promised breakfast in Winchester, General Jackson.', to: 'jackson', places: ['Winchester'] },
+      { speaker: 'narrator', text: 'In the real battle General Jackson lost 400 men, and General Banks more than 2,000 in three days, most of them prisoners. President Lincoln kept back the troops who were on their way to help McClellan take Richmond. Jackson\'s men took so much food that they called Banks their commissary.' },
     ],
   },
 };

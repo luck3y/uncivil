@@ -40,8 +40,8 @@ export const GLORIETA: Scenario = {
   title: 'Glorieta Pass',
   date: 'March 28, 1862',
   blurb:
-    'The Confederacy wants the gold of Colorado and the harbors of California, and has sent a brigade of Texans to get them. They have Santa Fe. ' +
-    'Now they are in the last pass before Fort Union, with everything they own in eighty wagons behind them. A regiment of miners has marched from Denver to stop them.',
+    'The Confederacy wants the gold of Colorado and the harbors of California, and has sent a brigade of Texans to get them. They have already taken Santa Fe, in New Mexico. ' +
+    'Now Lt. Col. William Scurry is leading them through Glorieta Pass, the last one before the Union army\'s Fort Union, with everything they own in eighty wagons behind them. A regiment of Colorado miners under Col. John Slough has marched from Denver to stop them.',
   history: GLORIETA_HISTORY,
   terrainNames: { road: 'Santa Fe Trail', river: 'Glorieta Creek', hill: 'Mesa', lane: 'Adobe walls', house: 'Ranch', woods: 'Piñon woods' },
   width: 22,
@@ -141,20 +141,20 @@ export const GLORIETA: Scenario = {
 
   briefing: {
     union: [
-      "You command the 1st Colorado, a regiment of miners that has marched 400 miles in two weeks, and what regular troops there are.",
-      "The Texans are coming up the Santa Fe Trail, and there are more of them than of you. Hold them at Pigeon's Ranch as long as you can, then on the road behind it. They must not reach Kozlowski's Ranch.",
-      "Major Chivington has taken 400 men over the mesa. On turn 5 they come out in the southwest, on top of the cliff over Johnson's Ranch.",
-      'All that the Texans own is there, in six parks of wagons, and hardly anybody is watching it. Burn four.',
-      "VICTORY: Burn four of the six wagon parks, or hold Kozlowski's Ranch until dark (the end of turn 13), or break the Confederate army (reduce it below 20% strength).",
-      "DEFEAT: Lose Kozlowski's Ranch, or fall below 20% strength after turn 5.",
+      "You are Col. John Slough, and you command the 1st Colorado, a regiment of miners that has marched 400 miles in two weeks, and what regular Union troops there are.",
+      "The Texans are coming up the Santa Fe Trail from the left, and there are more of them than of you. Hold them at Pigeon's Ranch, in the middle of the map, as long as you can, then on the road behind it. They must not reach Kozlowski's Ranch, at the right edge.",
+      "Maj. John Chivington has taken 400 men over Glorieta Mesa, the high ground along the bottom of the map. On turn 5 they come out in the bottom left, on top of the cliff over Johnson's Ranch.",
+      'All the food and ammunition that the Texans own is at Johnson\'s Ranch, in six groups of wagons, and hardly anybody is guarding it. Attack the wagons and burn four groups.',
+      "VICTORY: If you burn four of the six groups of wagons, if you still hold Kozlowski's Ranch when it gets dark (the end of turn 13), or if you reduce the Confederate army below 20% of its strength, then you have won.",
+      "DEFEAT: If you lose Kozlowski's Ranch, or if your force falls below 20% of its strength after turn 5, then the road to Fort Union is open and you will lose.",
     ],
     confederate: [
-      'You command the Texans. You have beaten the Yankees at Valverde, and taken Albuquerque and Santa Fe. One more fort, and the road to the gold fields is open.',
-      "The enemy is at Pigeon's Ranch, behind adobe walls. Go around both ends of the line, along the ridge in the north and the creek in the south.",
-      "Your wagons are at Johnson's Ranch behind you, with a few cooks, the sick, and one gun. They will be all right. Nobody could get down that cliff.",
-      'If somebody does, about turn 5, you may want to have left a few more men there. There is no other food for a hundred miles.',
-      "VICTORY: Capture Kozlowski's Ranch with infantry (it takes two or more turns) by the end of turn 13, or break the Union army (reduce it below 20% strength after turn 5).",
-      'DEFEAT: Lose four of the six wagon parks, or be stopped until dark, or fall below 20% strength.',
+      'You are Lt. Col. William Scurry, and you command the Texans. They have beaten the Yankees at Valverde, and taken Albuquerque and Santa Fe. Only Fort Union is left, and then the road to the gold fields of Colorado is open.',
+      "The enemy is at Pigeon's Ranch, in the middle of the map, behind walls of mud brick. Go around both ends of the enemy's line, along Sharpshooters Ridge above it and Glorieta Creek below it.",
+      "Your wagons are at Johnson's Ranch behind you, at the left edge of the map, with a few cooks, the sick, and one cannon to guard them. They will be all right. Nobody could get down the cliff above them.",
+      'If somebody does get down that cliff, about turn 5, you may want to have left a few more men there. There is no other food for a hundred miles.',
+      "VICTORY: If you capture Kozlowski's Ranch, at the right edge of the map, with infantry (it takes two or more turns) by the end of turn 13, or if you reduce the Union force below 20% of its strength after turn 5, then you have won.",
+      'DEFEAT: If you lose four of the six groups of wagons, if you fail to win before dark, or if your force falls below 20% of its strength, then you will have to walk back to Texas and you will lose.',
     ],
   },
 
@@ -164,10 +164,10 @@ export const GLORIETA: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Eleven in the morning, 7,500 feet up. The Coloradans have stopped at Pigeon\'s Ranch to fill their canteens. Some of them are not filling them with water.', places: ["Pigeon's Ranch"] },
-        { speaker: 'tappan', text: 'Colonel, our pickets are coming back, and they are running.', to: 'slough' },
-        { speaker: 'slough', text: 'The Texans are supposed to be in Apache Canyon, waiting to be attacked!', to: 'tappan', places: ['Apache Canyon'] },
-        { speaker: 'scurry', text: 'I grew tired of waiting. Dismount, boys, and form across the canyon!', to: 'slough' },
+        { speaker: 'narrator', text: 'It is eleven in the morning in Glorieta Pass, 7,500 feet up in the mountains of New Mexico. The Union men from Colorado have stopped at Pigeon\'s Ranch to fill their canteens. Some of them are not filling them with water.', places: ["Pigeon's Ranch"] },
+        { speaker: 'tappan', text: 'Colonel Slough, our sentries are coming back from the Santa Fe Trail, and they are running.', to: 'slough' },
+        { speaker: 'slough', text: 'The Texans are supposed to be five miles away, in Apache Canyon, waiting for us to attack them!', to: 'tappan', places: ['Apache Canyon'] },
+        { speaker: 'scurry', text: 'I waited for the Yankees in Apache Canyon all of yesterday, and grew tired of it. Form a line across the pass, Texans, and attack them at Pigeon\'s Ranch!', to: 'slough' },
       ],
     },
     {
@@ -175,8 +175,8 @@ export const GLORIETA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 1,
       lines: [
-        { speaker: 'valle', text: 'Gentlemen! This is a hotel! There is a wall there that I have only just finished.', to: '', places: ["Pigeon's Ranch"] },
-        { speaker: 'narrator', text: 'Alexander Valle is from St. Louis, and speaks English with a French accent. They call him Pigeon because of the way he dances.' },
+        { speaker: 'valle', text: 'Gentlemen! Pigeon\'s Ranch is a hotel! You are standing behind a wall that I have only just finished.', to: '', places: ["Pigeon's Ranch"] },
+        { speaker: 'narrator', text: 'Alexander Valle owns the ranch. He is from St. Louis, and speaks English with a French accent. They call him Pigeon because of the way he dances.' },
       ],
     },
     {
@@ -184,9 +184,9 @@ export const GLORIETA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2 && !!at(s, 'c_brigands'),
       lines: [
-        { speaker: 'pyron', text: 'Those are the Santa Fe Gamblers. They joined us when we took the town. They call themselves the Brigands.', to: 'raguet' },
-        { speaker: 'raguet', text: 'Can they shoot?', to: 'pyron' },
-        { speaker: 'pyron', text: 'I would not play cards with a man who found out.', to: 'raguet' },
+        { speaker: 'pyron', text: 'Those men over there are the Santa Fe Gamblers, Major Raguet. They joined us when we took Santa Fe. They call themselves the Brigands.', to: 'raguet' },
+        { speaker: 'raguet', text: 'Can gamblers shoot, Major Pyron?', to: 'pyron' },
+        { speaker: 'pyron', text: 'I am told that everybody who has played cards with them thinks so.', to: 'raguet' },
       ],
     },
     {
@@ -194,8 +194,8 @@ export const GLORIETA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'chivington', text: 'They offered to make me the chaplain. I told the governor that if I went, I wanted a fighting place and not a praying one.', to: 'mchaves', places: ['Glorieta Mesa'] },
-        { speaker: 'mchaves', text: 'Then keep your voice down, Major. It carries, up here.', to: 'chivington' },
+        { speaker: 'chivington', text: 'I am a minister, Colonel Chaves. When the war came, the governor of Colorado offered to make me the regiment\'s chaplain. I told him that I wanted a fighting place and not a praying one.', to: 'mchaves', places: ['Glorieta Mesa'] },
+        { speaker: 'mchaves', text: 'Then do not preach, Major Chivington. We are on Glorieta Mesa with 400 men to surprise the Texans\' wagons, and a voice carries far up here.', to: 'chivington' },
       ],
     },
     {
@@ -203,9 +203,9 @@ export const GLORIETA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'slough', text: 'Hold the walls, Tappan! I will be a little farther back, where I can see.', to: 'tappan' },
-        { speaker: 'tappan', text: 'He says that he has to watch the enemy and his own regiment. He thinks some of the men mean to shoot him.' },
-        { speaker: 'narrator', text: 'He really did think so. Several of them said later that they had thought about it too.' },
+        { speaker: 'slough', text: 'Hold the walls at Pigeon\'s Ranch, Colonel Tappan! I will be a little farther back, where I can see.', to: 'tappan' },
+        { speaker: 'tappan', text: 'Colonel Slough says that he has to watch the enemy and his own regiment. He thinks that some of our men mean to shoot him.' },
+        { speaker: 'narrator', text: 'Colonel Slough really did think so. He resigned a few weeks after the battle.' },
       ],
     },
     {
@@ -214,8 +214,8 @@ export const GLORIETA: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
         { speaker: 'mchaves', text: 'You are right on top of them, Major.', to: 'chivington', places: ["Johnson's Ranch"] },
-        { speaker: 'chivington', text: 'Eighty wagons, and they are playing games down there. How do we get down?', to: 'mchaves' },
-        { speaker: 'mchaves', text: 'A goat would go that way. A man goes the same way, but he complains.', to: 'chivington' },
+        { speaker: 'chivington', text: 'That is Johnson\'s Ranch down there, with all eighty of the Texans\' wagons, and the guards are playing games. How do we get down this cliff, Colonel Chaves?', to: 'mchaves' },
+        { speaker: 'mchaves', text: 'A goat would climb straight down. A man goes the same way, Major Chivington, but he complains.', to: 'chivington' },
       ],
     },
     {
@@ -223,9 +223,9 @@ export const GLORIETA: Scenario = {
       trigger: 'afterAction',
       when: (s) => burnt(s) >= 1,
       lines: [
-        { speaker: 'chivington', text: 'Turn them over and burn them! All of it! And keep away from the one with the powder!', to: '', places: ["Johnson's Ranch"] },
-        { speaker: 'scurry', text: 'What is that smoke behind us?' },
-        { speaker: 'raguet', text: 'It looks like breakfast, sir. All of them until June.', to: 'scurry' },
+        { speaker: 'chivington', text: 'Turn the Texans\' wagons over and burn them! All of them! And keep away from the ones with the gunpowder!', to: '', places: ["Johnson's Ranch"] },
+        { speaker: 'scurry', text: 'What is that smoke behind us, Major Raguet, back at Johnson\'s Ranch?' },
+        { speaker: 'raguet', text: 'Our wagons are burning, Colonel Scurry. It looks like breakfast, sir. All of our breakfasts until June.', to: 'scurry' },
       ],
     },
     {
@@ -233,8 +233,8 @@ export const GLORIETA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 4 && !!at(s, 'c_shropshire'),
       lines: [
-        { speaker: 'shropshire', text: 'I will take the men around the south side, over that hill with the guns on it. I am six feet five, so they can follow my hat.', to: 'scurry', places: ['Artillery Hill'] },
-        { speaker: 'narrator', text: 'In the real battle Major Shropshire was killed in front of his men on that slope. They found him in 1987, and knew him by how tall he was.' },
+        { speaker: 'shropshire', text: 'I will take my men around the lower end of the Yankee line, over Artillery Hill, Colonel Scurry. I am six feet five, so they can follow my hat.', to: 'scurry', places: ['Artillery Hill'] },
+        { speaker: 'narrator', text: 'In the real battle Major Shropshire was killed in front of his men on that hill. His grave was found in 1987, and he was recognized by how tall he was.' },
       ],
     },
     {
@@ -242,8 +242,8 @@ export const GLORIETA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.units.some((u) => u.side === 'confederate' && u.x >= 11 && u.x <= 14 && u.y >= 2 && u.y <= 4),
       lines: [
-        { speaker: 'pyron', text: 'We have the ridge! You can hit a gunner from up here with a rock.', to: 'raguet', places: ['Sharpshooters Ridge'] },
-        { speaker: 'tappan', text: 'They are above us. Get the batteries out, and somebody get the canteens.' },
+        { speaker: 'pyron', text: 'We are on Sharpshooters Ridge, Major Raguet! One could hit the Yankee gunners at Pigeon\'s Ranch from up here with a rock.', to: 'raguet', places: ['Sharpshooters Ridge'] },
+        { speaker: 'tappan', text: 'The Texans are on the ridge above us. Get our cannon back out of their reach, and somebody get the canteens.' },
       ],
     },
     {
@@ -252,7 +252,7 @@ export const GLORIETA: Scenario = {
       when: (s) => s.units.some((u) => u.side === 'confederate' && u.x >= 12 && u.x <= 14 && u.y === 7),
       lines: [
         { speaker: 'valle', text: 'The soldiers behind my wall have gone, and now there are other soldiers behind it. They drink the same whiskey.', to: '', places: ["Pigeon's Ranch"] },
-        { speaker: 'scurry', text: 'Send the bill to Richmond.', to: 'valle' },
+        { speaker: 'scurry', text: 'Send the bill to President Davis in Richmond, Mr. Valle.', to: 'valle' },
       ],
     },
     {
@@ -269,8 +269,8 @@ export const GLORIETA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 10,
       lines: [
-        { speaker: 'scurry', text: 'Where is Tom Green? He was to come up behind them with the 5th Texas.' },
-        { speaker: 'pyron', text: 'He has gone around the mountains, sir. They are large mountains.', to: 'scurry' },
+        { speaker: 'scurry', text: 'Where is Colonel Tom Green? He was to go around the mountains with the 5th Texas, and come up behind the Yankees.' },
+        { speaker: 'pyron', text: 'He is still going around them, Colonel Scurry. They are large mountains.', to: 'scurry' },
       ],
     },
     {
@@ -278,8 +278,8 @@ export const GLORIETA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.units.some((u) => u.side === 'confederate' && u.x >= 19),
       lines: [
-        { speaker: 'slough', text: 'My orders were to stay at Fort Union. If they get by us here, there will be no fort to go back to.', to: 'tappan', places: ["Kozlowski's Ranch"] },
-        { speaker: 'tappan', text: 'Then this would be a good place to disobey some more of them.', to: 'slough' },
+        { speaker: 'slough', text: 'The Texans are nearly at Kozlowski\'s Ranch. My orders were to stay and guard Fort Union, and I disobeyed them. If the Texans get past us here, there will be no fort to go back to.', to: 'tappan', places: ["Kozlowski's Ranch"] },
+        { speaker: 'tappan', text: 'Then let us at least win, Colonel Slough. Nobody will ask about your orders then.', to: 'slough' },
       ],
     },
     {
@@ -287,7 +287,7 @@ export const GLORIETA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && !!at(s, 'u_downing') && s.units.filter((u) => u.side === 'union' && u.x > 8).reduce((a, u) => a + u.hp, 0) < 320,
       lines: [
-        { speaker: 'tappan', text: 'We are miners. We can dig in, or we can stand up to them, but there are not enough of us to do both.', to: 'slough' },
+        { speaker: 'tappan', text: 'We have lost too many men, Colonel Slough. We are miners, and we can dig in or we can attack, but there are not enough of us left to do both.', to: 'slough' },
       ],
     },
     {
@@ -295,14 +295,14 @@ export const GLORIETA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'confederate') < 0.55,
       lines: [
-        { speaker: 'scurry', text: 'They told us these were store clerks from Denver. I have never seen clerks fight like this.', to: 'pyron' },
+        { speaker: 'scurry', text: 'They told us that these Yankees were store clerks from Denver, Major Pyron. I have never seen clerks fight like this.', to: 'pyron' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: "Because the Virginia was stopped at Hampton Roads, the War Department has time to read its mail from the West: Anthony's company comes down from Fort Union to join Slough.",
+      text: "Because the Virginia was stopped at Hampton Roads, the War Department has time to read its mail from the West: Captain Scott Anthony's company comes down from Fort Union to join Colonel Slough.",
       unit: { id: 'u_anthony', side: 'union', type: 'infantry', name: '1st Colorado, Company E', leader: 'Capt. Scott Anthony', x: 17, y: 7, hp: 65, order: { kind: 'defend', x: 16, y: 7, radius: 2, reserveFor: 'kozlowski' } },
     },
     confederate: {
@@ -313,14 +313,14 @@ export const GLORIETA: Scenario = {
 
   outro: {
     union: [
-      { speaker: 'scurry', text: 'We had them. We had the pass, and the field, and all of their dead to bury. And now we have no supper.' },
-      { speaker: 'chivington', text: 'There goes the conquest of California.', to: 'mchaves' },
-      { speaker: 'narrator', text: 'The Texans walked back to Santa Fe, where Louisa Canby, whose husband commanded the other army, showed them where the blankets were hidden. About a third of the brigade never saw Texas again.' },
+      { speaker: 'scurry', text: 'My Texans fought as well as any men could, and we cannot go on. We have the desert all around us, and nothing for supper.' },
+      { speaker: 'chivington', text: 'There goes the Confederate conquest of California, Colonel Chaves.', to: 'mchaves' },
+      { speaker: 'narrator', text: 'In the real battle, the Texans won the fight in the pass, but Major Chivington burned their wagons, and they had to walk home. In Santa Fe, Louisa Canby, whose husband commanded the Union army in New Mexico, showed them where the blankets were hidden, for their wounded. About a third of the brigade never saw Texas again.' },
     ],
     confederate: [
-      { speaker: 'scurry', text: 'Fort Union tomorrow, and Denver by the summer. Bring up the wagons.' },
-      { speaker: 'valle', text: 'Colonel, about the wall.', to: 'scurry' },
-      { speaker: 'narrator', text: 'In the real battle the Texans won the pass and lost their wagons. Without them they had to walk home. Nobody in gray ever came so far west with an army again.' },
+      { speaker: 'scurry', text: 'The way through Glorieta Pass is open. We shall be at Fort Union in two days, and in Denver by the summer. Bring up the wagons.' },
+      { speaker: 'valle', text: 'Colonel Scurry, about my wall.', to: 'scurry' },
+      { speaker: 'narrator', text: 'In the real battle the Texans won the pass and lost their wagons. Without them they had to walk home. No Confederate army ever came so far west again.' },
     ],
   },
 };

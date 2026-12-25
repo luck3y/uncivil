@@ -110,15 +110,15 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [HAMPTON_ROADS.id]: {
     union:
-      "Norfolk was given up in the first week of the war, and the navy yard burned, not very well. A frigate called the Merrimack sank to the bottom with her engines still in her. The Confederates have raised her and covered her with iron. The navy has an ironclad of its own, built in about a hundred days by a Swede whom the admirals did not like. It left New York on Thursday.",
+      "Norfolk, Virginia, was given up in the first week of the war, and its navy yard burned, not very well. A frigate called the Merrimack sank to the bottom with her engines still in her. The Confederates have raised her and covered her with iron. The navy has an ironclad of its own, built in about a hundred days by a Swede whom the admirals did not like. She is called the Monitor, and left New York on Thursday.",
     confederate:
-      "The Yankees burned the Norfolk navy yard when they left it, but not the hull of the Merrimack, which sank before it could finish burning. She is the Virginia now, with four inches of iron on her sides. Franklin Buchanan has her, and an untried crew, half of them soldiers. The blockade is anchored a few miles away, made of wood.",
+      "The Yankees burned the Norfolk navy yard when they left it, but not the hull of the Merrimack, which sank before it could finish burning. She is the Virginia now, with four inches of iron on her sides. Flag Officer Franklin Buchanan commands her, and an untried crew, half of them soldiers. The Union blockade is anchored a few miles away, made of wood.",
   },
   [GLORIETA.id]: {
     union:
-      "Two thousand miles west of the ironclads, there is another war. Henry Sibley, who invented the tent that half the Union army sleeps in, has marched up the Rio Grande with 2,500 Texans. He has won at Valverde and taken Santa Fe, and between him and the gold of Colorado there is only Fort Union. The regulars are busy. So Denver has sent its miners, led by a lawyer they do not like and a preacher who will not preach.",
+      "Two thousand miles west of the ironclads, there is another war. The Confederate General Henry Sibley, who invented the tent that half the Union army sleeps in, has marched up the Rio Grande with 2,500 Texans. He has won at Valverde and taken Santa Fe, and between him and the gold of Colorado there is only Fort Union. The regulars are busy. So Denver has sent its miners, led by a lawyer they do not like and a preacher who will not preach.",
     confederate:
-      "Two thousand miles west of the ironclads, there is another war. General Sibley has promised President Davis the gold of Colorado and the harbors of California, and that the army will live off the country on the way. The country turns out to be mostly rocks. But Santa Fe has been taken, and one more fort is left. The general is ill, as he often is by the afternoon, and Colonel Scurry is leading the column.",
+      "Two thousand miles west of the ironclads, there is another war. General Henry Sibley has promised President Davis the gold of Colorado and the harbors of California, and that the army will live off the country on the way. The country turns out to be mostly rocks. But Santa Fe has been taken, and one more fort is left. The general is ill, as he often is by the afternoon, and Colonel Scurry is leading the column.",
   },
   [ISLAND_10.id]: {
     union:
@@ -134,7 +134,7 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [NEW_ORLEANS.id]: {
     union:
-      "While Grant counts his dead at Shiloh, the navy has come in at the other end of the Mississippi. David Farragut is sixty, and was born in Tennessee, and there were those in Washington who wondered about him. His foster brother has brought twenty schooners with mortars on them. New Orleans lies 75 miles up the river, behind two forts, a chain, and whatever the Confederates can find that floats.",
+      "While General Grant counts his dead at Shiloh, the Union navy has come in at the other end of the Mississippi. Flag Officer David Farragut, who commands the fleet, is sixty, and was born in Tennessee, and there were those in Washington who wondered about him. His foster brother, Commander David Dixon Porter, has brought twenty schooners with mortars on them. New Orleans lies 75 miles up the river, behind two forts, a chain, and whatever the Confederates can find that floats.",
     confederate:
       "Richmond is sure that the danger to New Orleans will come down the river, from the north. So the guns, the men and the best of the boats have been sent up it. The enemy has come from the south. There are two old forts in his way, a chain that has broken once already, and three separate navies, no two of which are speaking.",
   },
@@ -188,9 +188,9 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [WINCHESTER.id]: {
     union:
-      "McClellan is close to Richmond, and wants more men. The men are in northern Virginia, because Stonewall Jackson is in the Shenandoah Valley, and nobody knows where. General Banks was sent to find him. On Friday Jackson found General Banks, by way of Front Royal, and since then the army has been going to Winchester as fast as five hundred wagons can go.",
+      "General McClellan is close to Richmond, and wants more men. The men are in northern Virginia, because Stonewall Jackson is in the Shenandoah Valley, and nobody knows where. General Banks was sent to find him. On Friday Jackson found General Banks. He took the town of Front Royal behind his back, and since then the Union army has been going to Winchester as fast as five hundred wagons can go.",
     confederate:
-      "McClellan is so near Richmond that his men can set their watches by its church bells, and a second army is ready to join him. So Lee has asked Stonewall Jackson to make as much noise as he can in the Shenandoah Valley. Jackson has marched up it, down it and out of it, and on Friday he came back in behind General Banks. There is a race to Winchester, and the Yankees have the wagons.",
+      "General McClellan is so near Richmond that his men can set their watches by its church bells, and a second army is ready to join him. So General Lee has asked General Stonewall Jackson to make as much noise as he can in the Shenandoah Valley. Jackson has marched up it, down it and out of it, and on Friday he came back in behind General Banks. There is a race to Winchester, and the Yankees have the wagons.",
   },
   [SEVEN_PINES.id]: {
     union:

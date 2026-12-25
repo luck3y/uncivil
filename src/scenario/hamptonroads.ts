@@ -34,8 +34,8 @@ export const HAMPTON_ROADS: Scenario = {
   title: 'Hampton Roads',
   date: 'March 8-9, 1862',
   blurb:
-    'The Union blockades Norfolk with the finest wooden warships in the world. Up the Elizabeth River, the Confederates have built an iron barn on the hull of a burned frigate, and nobody knows whether it floats. ' +
-    'It does. The Union has something iron of its own, but it is still at sea, and sinking.',
+    'The Union navy blockades Norfolk, Virginia, with the finest wooden warships in the world. Up the Elizabeth River, the Confederates have built an iron barn on the hull of a burned Union frigate and called it the Virginia, and nobody knows whether it floats. ' +
+    'It does. The Union has an ironclad of its own, the Monitor, but she is still at sea, and leaking.',
   history: HAMPTON_ROADS_HISTORY,
   coast: true,
   terrainNames: { water: 'Hampton Roads', fort: 'Battery', town: 'Hampton' },
@@ -132,20 +132,20 @@ export const HAMPTON_ROADS: Scenario = {
 
   briefing: {
     union: [
-      'You command the blockade in Hampton Roads: tall wooden ships, and batteries at Newport News.',
-      'The Cumberland and the Congress are sailing ships at anchor in a calm. The Minnesota has run aground. All three can fire, and none can move.',
-      'Something made of iron is coming out of the Elizabeth River. Most of what you fire will bounce off it.',
-      'Your own ironclad, the Monitor, is due from New York on turn 6. Two guns, and she has nearly sunk twice on the way.',
-      'VICTORY: Keep the USS Minnesota afloat through turn 12, or break the Confederate squadron (reduce it below 30% strength).',
-      'DEFEAT: Lose the Minnesota, or fall below 30% strength. Ships count toward your strength.',
+      'You command the Union blockade in Hampton Roads: tall wooden ships, and cannon on the shore at Newport News, in the top left of the map.',
+      'The Cumberland and the Congress, off Newport News, are sailing ships at anchor with no wind. The Minnesota has run aground. All three can fire, and none can move.',
+      'The Confederate ironclad Virginia is coming out of the Elizabeth River, at the bottom of the map. Most of what you fire will bounce off her.',
+      'Your own ironclad, the Monitor, arrives from New York on turn 6, from the right. She has only two guns, and has nearly sunk twice on the way. Put her between the Virginia and the Minnesota.',
+      'VICTORY: If the USS Minnesota is still afloat after turn 12, or if you reduce the Confederate squadron below 30% of its strength, then you have won.',
+      'DEFEAT: If you lose the Minnesota, or if your force falls below 30% of its strength, then the blockade is broken and you will lose. Ships count toward your strength.',
     ],
     confederate: [
-      'You command the Virginia, once the Union frigate Merrimack, and the gunboats that go with her. Today is her trial run. The men in her have never fired her guns.',
-      'The Cumberland and the Congress lie at anchor off Newport News, and cannot move. They are the easy ones.',
-      'The Minnesota is aground, and worth more than both. But you draw 22 feet, and the shallow water keeps you off: every hit on her does 20% less.',
-      "Tucker's three gunboats come down the James River on turn 3.",
-      'VICTORY: Destroy the USS Minnesota by the end of turn 12, or break the Union squadron (reduce it below 30% strength).',
-      'DEFEAT: The Minnesota still afloat after turn 12, or your force below 30% strength. Ships count toward your strength.',
+      'You are Flag Officer Franklin Buchanan. You command the ironclad Virginia, which was once the Union frigate Merrimack, and the gunboats that go with her. Today is her trial run. Her crew have never fired her guns.',
+      'The Union ships Cumberland and Congress lie at anchor off Newport News, in the top left of the map, and cannot move. They are the easy ones.',
+      'The Union frigate Minnesota has run aground, and is worth more than both. But the Virginia needs 22 feet of water, and cannot get close to her: every hit on the Minnesota does 20% less damage.',
+      "Commander John Tucker's three gunboats come down the James River on turn 3.",
+      'VICTORY: If you destroy the USS Minnesota by the end of turn 12, or reduce the Union force below 30% of its strength, then you have won.',
+      'DEFEAT: If the Minnesota is still afloat after turn 12, or if your force falls below 30% of its strength, then you will lose. Ships count toward your strength.',
     ],
   },
 
@@ -157,12 +157,12 @@ export const HAMPTON_ROADS: Scenario = {
       lines: [
         { speaker: 'narrator', text: "Hampton Roads, Virginia, Saturday, March 8, 1862, a little before one in the afternoon. It is washday, and the Union squadron's laundry is hanging in the rigging." },
         // the wash in the rigging is an old story of that day, not in the sources above; the words here are all made up
-        { speaker: 'gumorris', text: 'There is smoke on the Elizabeth River. A great deal of smoke, under what seems to be a roof.', places: ['Elizabeth River'] },
-        { speaker: 'jbsmith', text: 'A roof? What is under the roof?', to: 'gumorris' },
-        { speaker: 'gumorris', text: 'The Merrimack, I am afraid. We had better take in the washing.', to: 'jbsmith' },
+        { speaker: 'gumorris', text: 'There is smoke on the Elizabeth River, where the Confederates are. A great deal of smoke, coming out of what seems to be the roof of a barn.', places: ['Elizabeth River'] },
+        { speaker: 'jbsmith', text: 'A floating roof, Lieutenant Morris? What is under the roof?', to: 'gumorris' },
+        { speaker: 'gumorris', text: 'The Merrimack, I am afraid. The rebels have raised our old frigate and covered her with iron. We had better take in the washing.', to: 'jbsmith' },
         // she really went into battle on what was meant to be her trial run, with workmen barely off her
-        { speaker: 'cjones', text: 'The crew believe that this is a trial trip, sir.', to: 'buchanan' },
-        { speaker: 'buchanan', text: 'It is, Mr. Jones. We are going to try the Cumberland.', to: 'cjones', places: [{ x: 4, y: 5 }] },
+        { speaker: 'cjones', text: 'The crew believe that this is only the Virginia\'s trial trip, Flag Officer Buchanan.', to: 'buchanan' },
+        { speaker: 'buchanan', text: 'It is, Lieutenant Jones. We are going to try her on the Cumberland, the Yankee ship over there off Newport News.', to: 'cjones', places: [{ x: 4, y: 5 }] },
       ],
     },
     {
@@ -171,7 +171,7 @@ export const HAMPTON_ROADS: Scenario = {
       when: (s) => s.turn === 2 && s.active === 'confederate' && !!unit(s, 'c_virginia'),
       lines: [
         // five or six knots, and three quarters of an hour to turn in a circle: both are on record
-        { speaker: 'cjones', text: 'She makes five knots, sir, and takes three quarters of an hour to turn around.', to: 'buchanan' },
+        { speaker: 'cjones', text: 'The Virginia goes no faster than a man can walk quickly, sir, and takes three quarters of an hour to turn around.', to: 'buchanan' },
         { speaker: 'buchanan', text: 'Then we shall not turn around.', to: 'cjones' },
       ],
     },
@@ -180,8 +180,8 @@ export const HAMPTON_ROADS: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'attack' && ctx.unit?.side === 'union' && ctx.target?.id === 'c_virginia' && ctx.target.hp > 0,
       lines: [
-        { speaker: 'gumorris', text: 'We are hitting her. We are hitting her with everything we have. Is she aware of it?' },
-        { speaker: 'cjones', text: 'They have shot away our flagstaff, sir. And the smokestack looks like a cheese grater.', to: 'buchanan' },
+        { speaker: 'gumorris', text: 'We are hitting the Virginia with everything we have, and the cannonballs bounce off. Has she noticed that we are here?' },
+        { speaker: 'cjones', text: 'The Yankees have shot away our flagstaff, sir, and the smokestack looks like a cheese grater. But nothing has come through the iron.', to: 'buchanan' },
       ],
     },
     {
@@ -189,7 +189,7 @@ export const HAMPTON_ROADS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.turn === 3 && s.active === 'confederate',
       lines: [
-        { speaker: 'jrtucker', text: 'We came past the batteries at Newport News, sir. They seemed to be very busy with you.', to: 'buchanan', places: ['James River'] },
+        { speaker: 'jrtucker', text: 'My three gunboats have come down the James River and past the Yankee cannon at Newport News. They seemed to be very busy with you, Flag Officer Buchanan.', to: 'buchanan', places: ['James River'] },
       ],
     },
     {
@@ -199,7 +199,7 @@ export const HAMPTON_ROADS: Scenario = {
       lines: [
         { speaker: 'narrator', text: 'The Cumberland went down with her guns still firing and her flag still flying. In the real battle the Virginia rammed her, and left half of the iron ram in her side.' },
         // his report says that they "sank with the American flag flying at the peak"
-        { speaker: 'gumorris', text: 'We never struck. Put that down. The flag is still up there; it is only the ship that is lower.' },
+        { speaker: 'gumorris', text: 'The Cumberland never surrendered. Write that down. Her flag is still flying above the water. It is only the ship that is lower.' },
       ],
     },
     {
@@ -208,8 +208,8 @@ export const HAMPTON_ROADS: Scenario = {
       when: (s) => !unit(s, 'u_congress') && !s.result,
       lines: [
         // all on record: his brother McKean was aboard the Congress, and Buchanan was shot from the shore after she surrendered
-        { speaker: 'narrator', text: "The Congress is on fire. Lieutenant Smith is dead, and she has raised a white flag. Franklin Buchanan's own brother is one of her officers." },
-        { speaker: 'narrator', text: 'In Washington, Captain Joseph Smith heard that his son\'s ship had surrendered, and said: "Then Joe is dead."' },
+        { speaker: 'narrator', text: "The Union ship Congress is on fire, and has raised a white flag. Lieutenant Joseph Smith, who commanded her, is dead. Flag Officer Buchanan's own brother is one of her officers." },
+        { speaker: 'narrator', text: 'In Washington, the lieutenant\'s father, Captain Joseph Smith, heard that the Congress had surrendered, and said: "Then Joe is dead."' },
       ],
     },
     {
@@ -218,10 +218,10 @@ export const HAMPTON_ROADS: Scenario = {
       when: (s) => s.active === 'confederate' && !unit(s, 'u_congress') && !!unit(s, 'c_virginia') && s.turn <= 9,
       lines: [
         // he really was hit by a rifle ball from the shore while he stood on top of her; the words are made up
-        { speaker: 'cjones', text: 'Sir, you are standing on the roof of an ironclad with a rifle in your hands.', to: 'buchanan' },
-        { speaker: 'buchanan', text: 'They fired on a white flag, Mr. Jones, and I am firing back. Ah.', to: 'cjones' },
+        { speaker: 'cjones', text: 'Flag Officer Buchanan, you are standing on the roof of our ironclad with a rifle in your hands, and the Yankees on the shore are shooting at you.', to: 'buchanan' },
+        { speaker: 'buchanan', text: 'The Congress had raised a white flag, Lieutenant Jones, and they fired at the men I sent to her. I am firing back. Ah.', to: 'cjones' },
         { speaker: 'cjones', text: 'Ah, sir?', to: 'buchanan' },
-        { speaker: 'buchanan', text: 'You have the ship, Mr. Jones.', to: 'cjones' },
+        { speaker: 'buchanan', text: 'I have been hit in the leg. You command the Virginia now, Lieutenant Jones.', to: 'cjones' },
       ],
     },
     {
@@ -229,10 +229,10 @@ export const HAMPTON_ROADS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.turn === 6 && s.active === 'union',
       lines: [
-        { speaker: 'narrator', text: 'Night. By the light of burning ships, something very low and very odd comes in past Fort Monroe.', places: ['Fort Monroe'] },
-        { speaker: 'vanbrunt', text: 'You are the help from New York? Where is the rest of you?', to: 'worden' },
-        { speaker: 'worden', text: 'Under water, Captain. It is supposed to be. Most of the time.', to: 'vanbrunt' },
-        { speaker: 'sdgreene', text: 'We have two guns, sir, and they turn around.', to: 'vanbrunt' },
+        { speaker: 'narrator', text: 'It is night. Something very low and very odd comes in from the sea past Fort Monroe.', places: ['Fort Monroe'] },
+        { speaker: 'vanbrunt', text: 'Is the Monitor the help that New York has sent to the Minnesota? Where is the rest of your ship, Lieutenant Worden?', to: 'worden' },
+        { speaker: 'worden', text: 'The rest of the Monitor is under water, Captain Van Brunt. It is supposed to be. Most of the time.', to: 'vanbrunt' },
+        { speaker: 'sdgreene', text: 'We have only two guns, sir, but they are in an iron turret that turns around.', to: 'vanbrunt' },
       ],
     },
     {
@@ -244,7 +244,7 @@ export const HAMPTON_ROADS: Scenario = {
         { speaker: 'narrator', text: 'Sunday, March 9. Thousands of people have come down to the shore on both sides to watch.' },
         // "cheesebox on a raft" is what the newspapers called her; these words are made up
         { speaker: 'cjones', text: 'What is that beside the Minnesota? It looks like a cheesebox on a raft.' },
-        { speaker: 'jrtucker', text: 'Perhaps they are sending the Minnesota her lunch.', to: 'cjones' },
+        { speaker: 'jrtucker', text: 'Perhaps the Yankees are sending the Minnesota her lunch, Lieutenant Jones.', to: 'cjones' },
       ],
     },
     {
@@ -253,11 +253,11 @@ export const HAMPTON_ROADS: Scenario = {
       when: (_s, ctx) =>
         ctx?.kind === 'attack' && !!ctx.target && !!ctx.unit && [ctx.unit.id, ctx.target.id].includes('u_monitor') && [ctx.unit.id, ctx.target.id].includes('c_virginia') && ctx.target.hp > 0 && ctx.unit.hp > 0,
       lines: [
-        { speaker: 'narrator', text: 'For the first time in history, two ironclads are fighting each other. It is extremely loud, and not much is happening.' },
-        { speaker: 'sdgreene', text: 'The turret will not stop when I want it to, sir. I shall have to fire as she goes by.', to: 'worden' },
-        { speaker: 'cjones', text: 'Why have you stopped firing?' },
+        { speaker: 'narrator', text: 'For the first time in history, two ironclads are fighting each other: the Virginia and the Monitor. It is extremely loud, and not much is happening.' },
+        { speaker: 'sdgreene', text: 'The Monitor\'s turret will not stop turning when I want it to, Lieutenant Worden. I shall have to fire as the Virginia goes by.', to: 'worden' },
+        { speaker: 'cjones', text: 'Gunners of the Virginia, why have you stopped firing at the Monitor?' },
         // close to an old story of one of the Virginia's officers; not in the sources above
-        { speaker: 'cjones', text: 'Because, I am told, powder is precious, and snapping our fingers at her does about as much good.' },
+        { speaker: 'cjones', text: 'My gunners say that powder is precious, and that they could do the Monitor as much damage by snapping their fingers at her.' },
       ],
     },
     {
@@ -266,8 +266,8 @@ export const HAMPTON_ROADS: Scenario = {
       when: (s) => (unit(s, 'u_monitor')?.hp ?? 100) < 80 && !s.result,
       lines: [
         // a shell did burst on the slit of the pilothouse while he was looking out of it, and Greene took over
-        { speaker: 'narrator', text: 'A shell bursts against the slit of the pilothouse while Lieutenant Worden is looking out of it.' },
-        { speaker: 'worden', text: 'I cannot see. Take the ship, Greene. Save the Minnesota, if you can.', to: 'sdgreene' },
+        { speaker: 'narrator', text: 'A shell bursts against the pilothouse of the Monitor, just where Lieutenant Worden is looking out of a slit in the iron.' },
+        { speaker: 'worden', text: 'I cannot see. Take command of the Monitor, Lieutenant Greene. Save the Minnesota, if you can.', to: 'sdgreene' },
         { speaker: 'sdgreene', text: 'I am twenty-three, sir. Yes, sir.', to: 'worden' },
       ],
     },
@@ -276,7 +276,7 @@ export const HAMPTON_ROADS: Scenario = {
       trigger: 'afterAction',
       when: (s) => (unit(s, 'u_minnesota')?.hp ?? 100) < 50 && !s.result,
       lines: [
-        { speaker: 'vanbrunt', text: 'Every broadside we fire pushes us further up the mud. We shall be in Hampton by supper.', places: ['Hampton'] },
+        { speaker: 'vanbrunt', text: 'Every time the Minnesota fires all her guns at once, it pushes her further up the mud. We shall be in the village of Hampton by supper.', places: ['Hampton'] },
       ],
     },
   ],
@@ -284,25 +284,25 @@ export const HAMPTON_ROADS: Scenario = {
   // both are made up, though the Cambridge was with the squadron
   edge: {
     union: {
-      text: 'Because Curtis held on at Pea Ridge, Missouri is safe, and the Navy Department can spare a ship from the rivers and sounds: the Cambridge is in the roads, with steam up.',
+      text: 'Because General Curtis held on at Pea Ridge, Missouri is safe, and the Navy Department can spare a ship from the rivers and sounds: the steamer Cambridge is in Hampton Roads, ready to fight.',
       unit: { id: 'u_cambridge', side: 'union', type: 'gunboat', name: 'USS Cambridge', leader: 'Cmdr. William Parker', x: 19, y: 6, hp: 50, order: BY_THE_MINNESOTA },
     },
     confederate: {
-      text: "Because Van Dorn won at Pea Ridge, Washington is looking the other way, at Missouri, and Norfolk has finished one more gunboat in time to go out with the Virginia.",
+      text: "Because General Van Dorn won at Pea Ridge, Washington is looking the other way, at Missouri, and Norfolk has finished one more gunboat in time to go out with the Virginia.",
       unit: { id: 'c_norfolk', side: 'confederate', type: 'gunboat', name: 'Norfolk Gunboat', leader: 'The paint is still wet', x: 14, y: 14, hp: 45, order: SAILING_SHIPS_FIRST },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'cjones', text: 'The pilots say that the tide is going out, and that if we stay we shall be going nowhere until midnight.' },
+      { speaker: 'cjones', text: 'The pilots say that the tide is going out. If the Virginia stays here, she will run aground too. We are going back to Norfolk.' },
       // the first part is from his report, and is real
-      { speaker: 'vanbrunt', text: 'All on board felt we had a friend that would stand by us in our hour of trial. I take back what I said about the rest of her.', to: 'worden' },
-      { speaker: 'narrator', text: 'Both sides said that they had won. The two ironclads never fought each other again. The Virginia was blown up by her own crew in May, when Norfolk was lost, and the Monitor sank in a storm on the last night of the year. But every wooden navy in the world was out of date.' },
+      { speaker: 'vanbrunt', text: 'All on board felt we had a friend that would stand by us in our hour of trial. I take back what I said about the rest of the Monitor.', to: 'worden' },
+      { speaker: 'narrator', text: 'In the real battle the Monitor and the Virginia fought for three hours, and both sides said that they had won. The two ironclads never fought each other again. The Virginia was blown up by her own crew in May, when Norfolk was lost, and the Monitor sank in a storm on the last night of the year. But every wooden navy in the world was out of date.' },
     ],
     confederate: [
-      { speaker: 'cjones', text: 'The Minnesota is burning, sir. What shall I put in the log about the trial trip?', to: 'buchanan' },
-      { speaker: 'buchanan', text: 'Put: satisfactory.', to: 'cjones' },
+      { speaker: 'cjones', text: 'The Yankee squadron is beaten, sir. What shall I write in the log about the Virginia\'s trial trip?', to: 'buchanan' },
+      { speaker: 'buchanan', text: 'Write that it was satisfactory, Lieutenant Jones.', to: 'cjones' },
       { speaker: 'narrator', text: 'In the real battle the Monitor arrived in the night, and stood between the Virginia and the Minnesota until the tide went out. Washington had been so alarmed that there was talk of blocking the Potomac with sunken barges.' },
     ],
   },

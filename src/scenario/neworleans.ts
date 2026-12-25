@@ -31,8 +31,8 @@ export const NEW_ORLEANS: Scenario = {
   title: 'New Orleans',
   date: 'April 24, 1862',
   blurb:
-    'New Orleans is the largest city in the South, and two forts and a chain are what keep the Union navy out of it. Commander Porter has promised that his mortars would flatten the forts in two days. ' +
-    'This is the sixth. Flag Officer Farragut has decided to go past them instead, in the dark, and to discuss it afterward.',
+    'New Orleans is the largest city in the South, and two forts and a chain across the Mississippi River are what keep the Union navy out of it. Commander David Dixon Porter promised that his mortars would flatten the forts in two days. ' +
+    'This is the sixth. Flag Officer David Farragut, who commands the Union fleet, has decided to go past the forts instead, in the dark, and to discuss it afterward.',
   history: NEW_ORLEANS_HISTORY,
   terrainNames: { water: 'Mississippi River', fort: 'Fort wall', woods: 'Swamp' },
   width: 22,
@@ -134,24 +134,24 @@ export const NEW_ORLEANS: Scenario = {
 
   briefing: {
     union: [
-      "You command Flag Officer Farragut's fleet on the lower Mississippi: ships, gunboats, and Commander Porter's mortar schooners.",
-      'Two forts stand between you and New Orleans. You do not have to take them. You have to be on the other side of them.',
-      'The current is against you: each step west costs a ship 2 moves instead of 1. The enemy comes down with it.',
-      "The river is closed by a chain, held up by old hulks. There is a gap in it two tiles wide. A gunboat can also shove through the chain itself, but that takes nearly all of a turn.",
+      "You are Flag Officer David Farragut, and you command the Union fleet on the lower Mississippi: ships, gunboats, and Commander David Dixon Porter's mortar schooners.",
+      'Two forts stand between you and New Orleans: Fort Jackson on the lower bank of the map, and Fort St. Philip on the upper. You do not have to capture them. You have to get past them, to the left edge.',
+      'The current is against you: each step to the left costs a ship 2 moves instead of 1. The enemy\'s ships come down the river with it.',
+      "The river is closed by a chain, held up by old hulks. There is a gap in it two tiles wide, in the middle. A gunboat can also push through the chain itself, but that takes nearly all of a turn.",
       'It is dark until the end of turn 6. Until then, fire from more than one tile away does half the damage, theirs and yours. After that they can see you.',
-      'The mortar schooners are tied to the bank. They reach 3 to 7 tiles, but can only hit the land. Beyond the forts wait an ironclad ram, cottonclads, and a tug with a burning raft.',
-      'VICTORY: Get 7 of your 11 ships off the western edge of the map.',
-      'DEFEAT: Fewer than 7 past after 12 turns.',
+      'The mortar schooners are tied to the bank. They reach 3 to 7 tiles, but can only hit the land. Beyond the forts wait an ironclad ram, steamboats armored with cotton, and a tug with a burning raft.',
+      'VICTORY: If 7 of your 11 ships leave by the left edge of the map, then you have won.',
+      'DEFEAT: If fewer than 7 have got past after 12 turns, or too few are left afloat to do it, then you will lose.',
     ],
     confederate: [
-      'You command the forts below New Orleans, and you may ask favors of the ships.',
+      'You are Brig. Gen. Johnson K. Duncan. You command the two forts below New Orleans, and you may ask favors of the ships.',
       'Fort Jackson and Fort St. Philip cover the bend. A chain of hulks closes the river except for a gap two tiles wide, straight in front of your guns.',
-      'It is dark until the end of turn 6, and until then fire from more than one tile away does half the damage. Delay them until the sun is up.',
-      'The current is with you: it costs a ship 1 move to go down the river, and 2 to go up it.',
-      'The rams do double damage to a ship right beside them. The Manassas is iron, and the rest is cotton. The Mosher has no guns, but she has a raft, and the raft is on fire.',
+      'It is dark until the end of turn 6, and until then fire from more than one tile away does half the damage. Delay the Union fleet, which comes from the right, until the sun is up.',
+      'The current is with you: it costs a ship 1 move to go down the river, to the right, and 2 to go up it.',
+      'Your rams do double damage to a ship right beside them. The Manassas is covered in iron, and the others in cotton. The tug Mosher has no guns, but she has a raft, and the raft is on fire.',
       'The Louisiana is the strongest ship on the river. She was launched without working engines, and is tied to the bank.',
-      'VICTORY: Let fewer than 7 of the 11 ships off the western edge in 12 turns.',
-      'DEFEAT: Seven Union ships past the forts.',
+      'VICTORY: If fewer than 7 of the 11 Union ships leave by the left edge of the map in 12 turns, then you have won.',
+      'DEFEAT: If seven Union ships get past the forts, then New Orleans is lost and you will lose.',
     ],
   },
 
@@ -161,14 +161,14 @@ export const NEW_ORLEANS: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'The Mississippi below New Orleans, a little after three in the morning. The mortars have been firing for six days.' },
+        { speaker: 'narrator', text: 'The Mississippi below New Orleans, a little after three in the morning. Commander Porter\'s mortars have been firing at Fort Jackson and Fort St. Philip for six days.' },
         // he had promised it to the Navy Department; the words here are made up
-        { speaker: 'farragut', text: 'You told Washington that you would flatten both forts in forty-eight hours, Porter.', to: 'ddporter' },
-        { speaker: 'ddporter', text: 'I did not say which forty-eight.', to: 'farragut' },
-        { speaker: 'farragut', text: 'We go past them now, in the dark. Two columns, through the gap, and nobody stops to argue with a fort.', places: ['The gap'] },
+        { speaker: 'farragut', text: 'You told Washington that your mortars would flatten both forts in forty-eight hours, Commander Porter.', to: 'ddporter' },
+        { speaker: 'ddporter', text: 'I did not say which forty-eight hours, Flag Officer Farragut.', to: 'farragut' },
+        { speaker: 'farragut', text: 'Then we go past the forts now, in the dark. Every ship is to go through the gap in the chain and on up the river to New Orleans, and nobody stops to argue with a fort.', places: ['The gap'] },
         // from his telegram of the day before
         { speaker: 'jkduncan', text: 'God is certainly protecting us. We are still cheerful.' },
-        { speaker: 'jkduncan', text: 'The fort is on fire and under water. I would not have thought that it could be both.', places: ['Fort Jackson'] },
+        { speaker: 'jkduncan', text: 'Fort Jackson is on fire, and the river is running into it. I would not have thought that a fort could be both.', places: ['Fort Jackson'] },
       ],
     },
     {
@@ -176,9 +176,9 @@ export const NEW_ORLEANS: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'move' && ctx.unit?.side === 'union' && ctx.unit.x < 17 && ctx.unit.x > 0,
       lines: [
-        { speaker: 'tbailey', text: 'Through the chain! They have not seen us.', places: ['The chain'] },
-        { speaker: 'jkduncan', text: 'We have seen you! Every gun that bears, open fire!' },
-        { speaker: 'tbailey', text: 'I spoke too loudly.' },
+        { speaker: 'tbailey', text: 'We are past the chain! I do not think that the forts have seen us.', places: ['The chain'] },
+        { speaker: 'jkduncan', text: 'Yankee ships are past the chain! Every gun that can reach them, open fire!' },
+        { speaker: 'tbailey', text: 'I may have spoken too soon.' },
       ],
     },
     {
@@ -187,10 +187,10 @@ export const NEW_ORLEANS: Scenario = {
       when: (s) => s.turn === 2 && s.active === 'confederate',
       lines: [
         // there really were three fleets, and Stephenson did refuse to take the navy's orders
-        { speaker: 'jkduncan', text: 'Signal the ships to come down and help.' },
+        { speaker: 'jkduncan', text: 'Signal our ships to come down the river and help the forts.' },
         { speaker: 'huger', text: 'Which ships, General? The Confederate Navy, the Navy of Louisiana, or the River Defense Fleet?', to: 'jkduncan' },
         { speaker: 'jkduncan', text: 'All of them!', to: 'huger' },
-        { speaker: 'huger', text: 'The River Defense Fleet does not take orders, sir. It has it in writing.', to: 'jkduncan' },
+        { speaker: 'huger', text: 'The River Defense Fleet does not take orders from the army or the navy, General Duncan. It has that in writing.', to: 'jkduncan' },
       ],
     },
     {
@@ -199,7 +199,7 @@ export const NEW_ORLEANS: Scenario = {
       when: (s) => s.turn === 3 && s.active === 'union' && !!unit(s, 'u_varuna'),
       lines: [
         // they did burn it; the words are made up
-        { speaker: 'csboggs', text: 'More steam! What else have we got that burns?' },
+        { speaker: 'csboggs', text: 'The Varuna needs more steam! What else have we got on board that burns?' },
         { speaker: 'narrator', text: "The Varuna's crew fed barrels of pork into her furnaces. For a while she was the fastest ship on the river, and she smelled like breakfast." },
       ],
     },
@@ -208,10 +208,10 @@ export const NEW_ORLEANS: Scenario = {
       trigger: 'afterAction',
       when: (s, ctx) => ctx?.kind === 'attack' && ctx.unit?.id === 'c_manassas' && !s.result,
       lines: [
-        { speaker: 'warley', text: 'We have struck something large. Is it one of theirs?' },
+        { speaker: 'warley', text: 'The Manassas has rammed something large. Is it one of the Yankees?' },
         // the forts did fire on the Manassas, not knowing her from the Union ships
-        { speaker: 'jkduncan', text: 'Fire at the low black one as well!' },
-        { speaker: 'warley', text: 'The fort is firing on us. Somebody tell the fort.' },
+        { speaker: 'jkduncan', text: 'There is a low black ship out there. Fire at that one as well!' },
+        { speaker: 'warley', text: 'Our own forts are firing at the Manassas. Somebody tell the forts.' },
       ],
     },
     {
@@ -219,9 +219,9 @@ export const NEW_ORLEANS: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'attack' && ctx.unit?.id === 'c_mosher',
       lines: [
-        { speaker: 'narrator', text: 'A tug no bigger than a launch, without a single gun, came out of the smoke pushing a burning raft.' },
+        { speaker: 'narrator', text: 'The Confederate tug Mosher, which has not a single gun, comes out of the smoke, pushing a burning raft against a Union ship.' },
         // a shipmate remembered him saying something like it when the raft set the Hartford alight; these words are made up
-        { speaker: 'farragut', text: 'Put out the fire, boys, and then put out the tug.' },
+        { speaker: 'farragut', text: 'Put out the fire on the ship first, boys, and then sink that tug.' },
       ],
     },
     {
@@ -230,8 +230,8 @@ export const NEW_ORLEANS: Scenario = {
       when: (s) => s.turn === 3 && s.active === 'confederate' && !!unit(s, 'c_mcrae'),
       lines: [
         // she did look like one of the new Union gunboats, and the first ships let her be
-        { speaker: 'huger', text: 'They keep steaming past us without firing. They think that we are one of theirs.' },
-        { speaker: 'huger', text: 'Open fire, and let us clear that up.' },
+        { speaker: 'huger', text: 'The Yankee ships keep steaming past the McRae without firing. They think that we are one of theirs.' },
+        { speaker: 'huger', text: 'Open fire on them, and let us clear that up.' },
       ],
     },
     {
@@ -240,9 +240,9 @@ export const NEW_ORLEANS: Scenario = {
       when: (_s, ctx) => ctx?.kind === 'attack' && ctx.unit?.id === 'c_moore',
       lines: [
         // he really did fire through his own deck, twice, and used the hole; the words are made up
-        { speaker: 'kennon', text: 'We are too close. The bow gun will not point low enough. The bow is in the way.' },
+        { speaker: 'kennon', text: 'We are too close to the Yankee ship. Our front cannon will not point low enough to hit it. The bow of our own ship is in the way.' },
         { speaker: 'kennon', text: 'Then shoot through the bow.' },
-        { speaker: 'narrator', text: 'They did. The second shot went through the hole made by the first.' },
+        { speaker: 'narrator', text: 'In the real battle Lieutenant Kennon really did that. The second shot went through the hole made by the first.' },
       ],
     },
     {
@@ -250,7 +250,7 @@ export const NEW_ORLEANS: Scenario = {
       trigger: 'afterAction',
       when: (s) => !unit(s, 'u_varuna') && !s.escaped.includes('u_varuna') && !s.result,
       lines: [
-        { speaker: 'csboggs', text: 'She is going down. Run her into the bank, tie her to the trees, and keep firing until the guns are wet.' },
+        { speaker: 'csboggs', text: 'The Varuna is sinking. Run her into the river bank, tie her to the trees, and keep firing until the guns are under water.' },
         // as his biography has it: she was tied to the trees, and fought until the water was over the gun tracks
         { speaker: 'narrator', text: 'Eight men of the Varuna were given the Medal of Honor.' },
       ],
@@ -260,9 +260,9 @@ export const NEW_ORLEANS: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.escaped.length === 1 && !s.result,
       lines: [
-        { speaker: 'tbailey', text: 'One of us is past the forts. There is nothing up here but the moon and New Orleans.', places: ['To New Orleans'] },
-        { speaker: 'ddporter', text: 'You see? The mortars have worn them down.' },
-        { speaker: 'farragut', text: 'Keep firing, Porter. It gives them something to look at.', to: 'ddporter' },
+        { speaker: 'tbailey', text: 'The first of our ships is past the forts. There is nothing between us and New Orleans now but seventy-five miles of river.', places: ['To New Orleans'] },
+        { speaker: 'ddporter', text: 'You see, Flag Officer Farragut? My mortars have worn the forts down.' },
+        { speaker: 'farragut', text: 'Keep firing your mortars at the forts, Commander Porter. It gives them something to look at other than us.', to: 'ddporter' },
       ],
     },
     {
@@ -271,10 +271,10 @@ export const NEW_ORLEANS: Scenario = {
       when: (s) => s.turn === 7 && s.active === 'union',
       lines: [
         { speaker: 'narrator', text: 'The sky is getting light behind the fleet.' },
-        { speaker: 'jkduncan', text: 'There they are! Gunners, you have been asking for something to aim at.' },
+        { speaker: 'jkduncan', text: 'There are the Yankee ships! Gunners, you have been asking all night for something to aim at.' },
         // his last three gunboats did turn back, because of the dawn
-        { speaker: 'hhbell', text: 'It is getting very easy to see us, sir.', to: 'farragut' },
-        { speaker: 'farragut', text: 'Then do not be here, Captain.', to: 'hhbell' },
+        { speaker: 'hhbell', text: 'It is getting very easy for the forts to see us, Flag Officer Farragut.', to: 'farragut' },
+        { speaker: 'farragut', text: 'Then get past them, Captain Bell, and do not wait for anybody.', to: 'hhbell' },
       ],
     },
     {
@@ -282,8 +282,8 @@ export const NEW_ORLEANS: Scenario = {
       trigger: 'afterAction',
       when: (s) => !s.result && s.units.filter((u) => FLEET.includes(u.id)).length + s.escaped.length <= 8,
       lines: [
-        { speaker: 'alden', text: 'We are losing ships, sir. Do we turn back?' },
-        { speaker: 'farragut', text: 'The current would take us past the forts a second time. Go on.' },
+        { speaker: 'alden', text: 'We are losing too many ships, Flag Officer Farragut. Do we turn back?' },
+        { speaker: 'farragut', text: 'No, Captain Alden. If we turn around, we have to pass the same guns again. Go on up the river.' },
       ],
     },
   ],
@@ -291,25 +291,25 @@ export const NEW_ORLEANS: Scenario = {
   // the Colorado was too deep to get over the bar; the battery is made up
   edge: {
     union: {
-      text: 'Because Grant held at Shiloh, the enemy has sent its best boats up the river to face him: the Portsmouth can be spared from guarding the mortars.',
+      text: 'Because General Grant held at Shiloh, the enemy has sent its best boats up the river to face him: the sailing ship Portsmouth can be spared from guarding the mortars.',
       unit: { id: 'u_portsmouth', side: 'union', type: 'gunboat', name: 'USS Portsmouth', leader: 'Her captain', x: 21, y: 8, hp: 80, order: UPRIVER },
     },
     confederate: {
-      text: 'Because Grant was beaten at Shiloh, guns can be spared for the lower river: another battery stands on the bank above Fort Jackson.',
+      text: 'Because General Grant was beaten at Shiloh, guns can be spared for the lower river: another battery stands on the bank above Fort Jackson.',
       unit: { id: 'c_quarantine', side: 'confederate', type: 'artillery', name: 'Quarantine Battery', leader: 'Louisiana artillery', x: 6, y: 9, hp: 60, order: IN_THE_FORT },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'farragut', text: 'Signal the fleet: anchor, wash the decks, and count who is here.' },
-      { speaker: 'jkduncan', text: 'We have not lost the forts. They have simply been left behind.' },
-      { speaker: 'narrator', text: 'Farragut reached New Orleans the next day. The army had gone, and there was nobody to defend it. Three days after that, the men of Fort Jackson mutinied, and General Duncan had to give up both forts to Porter.' },
-      { speaker: 'ddporter', text: 'I would like it noted that they surrendered to the mortars.' },
+      { speaker: 'farragut', text: 'We are past the forts. Signal the fleet to anchor, wash the decks, and count who is here. Then we go on to New Orleans.' },
+      { speaker: 'jkduncan', text: 'We have not lost Fort Jackson or Fort St. Philip. They have simply been left behind.' },
+      { speaker: 'narrator', text: 'In the real battle, Farragut reached New Orleans the next day. The Confederate army had gone, and there was nobody to defend the city. A few days after that, the men of Fort Jackson mutinied, and General Duncan had to give up both forts to Commander Porter.' },
+      { speaker: 'ddporter', text: 'I would like it noted that the forts surrendered to my mortars.' },
     ],
     confederate: [
-      { speaker: 'jkduncan', text: 'They are drifting back down the river. Cease firing, and see if there is anything in this fort still dry.' },
-      { speaker: 'kennon', text: 'We need a new bow.', to: 'jkduncan' },
+      { speaker: 'jkduncan', text: 'The Yankee fleet has not got past us. Cease firing, and see if there is anything in Fort Jackson that is still dry.' },
+      { speaker: 'kennon', text: 'The navy did its part, General Duncan. The Governor Moore could use some repairs.', to: 'jkduncan' },
       { speaker: 'narrator', text: 'In the real battle fourteen of the seventeen ships got past the forts, and New Orleans fell without a fight.' },
     ],
   },

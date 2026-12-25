@@ -208,7 +208,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: {
         headline: 'THE TRAP IS BROKEN!',
         deck: "The army of Fort Donelson breaks through General Grant's lines and marches for Nashville.",
-        text: "General Grant had our men in a sack, and forgot to tie it. At dawn on Saturday they came out of the trenches with a yell that was heard in Dover. By the afternoon the road to Nashville was open.\n\nColonel Forrest has had his horse shot under him, and is looking for another one. General Grant was visiting a gunboat at the time. We hope that he had a pleasant breakfast.",
+        text: "General Grant had our army in a sack at Fort Donelson, Tennessee, and forgot to tie it. At dawn on Saturday General Gideon Pillow's men came out of the trenches with a yell that was heard in Dover, and General Simon Bolivar Buckner's came out after them. By the afternoon the road to Nashville was open.\n\nColonel Forrest has had his horse shot under him, and is looking for another one. General Grant was visiting a gunboat at the time. We hope that he had a pleasant breakfast.",
       },
     },
     history: {
@@ -257,18 +257,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'SAVED BY A CHEESEBOX!',
         deck: 'The rebel monster driven back to Norfolk. The Minnesota is safe.',
-        text: "The iron ship Virginia, late our own Merrimack, came out of Norfolk to destroy the blockade, and very nearly did it. Our shot went up in the air from her sides like peas from a drum.\n\nThen came the Monitor, which nobody had seen before and which several persons took for a raft with a water tank on it. She has two guns and no manners. The monster has gone home. The admirals who called her a folly have always believed in her.",
+        text: "The iron ship Virginia, late our own Merrimack, came out of Norfolk to destroy our blockade in Hampton Roads, and very nearly did it. Our shot went up in the air from her sides like peas from a drum.\n\nThen came the Monitor, an ironclad of our own, which nobody had seen before and which several persons took for a raft with a water tank on it. She has two guns and no manners. The monster has gone home. The admirals who called her a folly have always believed in her.",
       },
       confederate: {
         headline: 'THE BLOCKADE BROKEN!',
-        deck: "The Virginia sweeps the Roads. Lincoln's wooden walls are kindling.",
-        text: "On what her crew had been told was a trial trip, the Virginia has destroyed the enemy's squadron in Hampton Roads. Flag Officer Buchanan reports that she steers badly, leaks, and is otherwise perfect.\n\nThe Yankees had sent for an iron ship of their own, which looks like a hatbox and arrived too late to matter. There is said to be some anxiety in Washington, where the river is deep enough.",
+        deck: "The ironclad Virginia sweeps Hampton Roads. Mr. Lincoln's wooden ships are kindling.",
+        text: "On what her crew had been told was a trial trip, our ironclad Virginia has destroyed the enemy's squadron in Hampton Roads. Flag Officer Franklin Buchanan reports that she steers badly, leaks, and is otherwise perfect.\n\nThe Yankees had sent for an iron ship of their own, which looks like a hatbox and arrived too late to matter. There is said to be some anxiety in Washington, where the river is deep enough.",
       },
     },
     history: {
       headline: 'IRON AGAINST IRON',
       deck: 'There were two days, two ironclads, and no winner.',
-      text: "On March 8 the Virginia sank the Cumberland and burned the Congress, the worst day the United States Navy would have until 1941. The Minnesota, hard aground, was left for the morning.\n\nIn the morning the Monitor was there. The two ironclads fought for about three hours, often touching, and neither could sink the other. The Virginia went back to Norfolk with the tide. The blockade stayed, and both sides claimed the victory.",
+      text: "On March 8, 1862, the Confederate ironclad Virginia sank the wooden Union warship Cumberland and burned the Congress. It was the worst day the United States Navy would have until 1941. A third ship, the Minnesota, was hard aground, and was left for the morning.\n\nIn the morning the Union's own ironclad, the Monitor, was there. The two ironclads fought for about three hours, often touching, and neither could sink the other. The Virginia went back to Norfolk with the tide. The blockade stayed, and both sides claimed the victory.",
       losses: 'Union: 261 killed and 108 wounded. Confederate: 7 killed and 17 wounded.',
     },
     pictures: {
@@ -284,18 +284,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'TEXANS OUT OF SUPPER!',
         deck: 'A preacher climbs a mountain, and Denver is saved.',
-        text: "The army that was going to take Colorado, California and perhaps Mexico has been stopped by a regiment of miners, in a canyon beside a hotel. The Texans fought very well all day. In the meantime all that they had to eat, wear and shoot was in wagons ten miles behind them.\n\nMajor Chivington, who is a minister of the Gospel, came down a cliff on top of it. Our correspondent asked a captured Texan what he would do now. He said that he would walk to San Antonio, and that it was six hundred miles.",
+        text: "The Confederate army that was going to take Colorado, California and perhaps Mexico has been stopped by a regiment of Colorado miners at Glorieta Pass, in New Mexico, beside a hotel. The Texans fought very well all day. In the meantime all that they had to eat, wear and shoot was in wagons ten miles behind them.\n\nMajor John Chivington, who is a minister of the Gospel, went after those with 400 men and came down a cliff on top of them. Our correspondent asked a captured Texan what he would do now. He said that he would walk to San Antonio, and that it was six hundred miles.",
       },
       confederate: {
         headline: 'ON TO THE GOLD FIELDS!',
         deck: 'Colonel Scurry goes through Glorieta Pass, and has brought his own lunch.',
-        text: "The last pass before Fort Union is ours. The enemy, who had come four hundred miles from Denver for the purpose, was driven out of a hotel, off a ridge and down the road. The wagons are safe, thanks to whoever looked up at the right moment.\n\nGeneral Sibley, who has directed the campaign from a bed in Albuquerque, is said to be feeling better. He sees no reason why the army should not be in California by the fall. The mules were not asked.",
+        text: "Glorieta Pass, the last one before Fort Union, is ours. The enemy, who had come four hundred miles from Denver for the purpose, was driven out of a hotel, off a ridge and down the road. The wagons are safe, thanks to whoever looked up at the right moment.\n\nGeneral Henry Sibley, who has directed the campaign from a bed in Albuquerque, is said to be feeling better. He sees no reason why the army should not be in California by the fall. The mules were not asked.",
       },
     },
     history: {
       headline: 'TEXANS WIN THE PASS AND LOSE THE WAR IN THE WEST',
       deck: 'The Confederates won the field, and lost the eighty wagons that fed them.',
-      text: "On March 28, 1862, Scurry's Texans met Slough's Coloradans near Pigeon's Ranch, and in six hours pushed them out of it. By evening they held the field.\n\nBut Slough had sent Major Chivington over the mesa with some 400 men, guided by Manuel Chaves of the New Mexico Volunteers. They came down on Johnson's Ranch behind the Texans, burned eighty wagons and killed or drove off about five hundred horses and mules. Without food or ammunition the Confederates had to go back to Santa Fe, and then to Texas. They never tried it again.",
+      text: "On March 28, 1862, Colonel William Scurry's Texans met Colonel John Slough's men from Colorado near Pigeon's Ranch, in Glorieta Pass in New Mexico, and in six hours pushed them out of it. By evening they held the field.\n\nBut Colonel Slough had sent Major John Chivington over the mesa with some 400 men, guided by Manuel Chaves of the New Mexico Volunteers. They came down on Johnson's Ranch behind the Texans, burned eighty wagons and killed or drove off about five hundred horses and mules. Without food or ammunition the Confederates had to go back to Santa Fe, and then to Texas. They never tried it again.",
       losses: 'Killed, wounded and missing on March 28: Union 125, Confederate 123.',
     },
     pictures: {
@@ -364,8 +364,8 @@ export const PAPERS: Record<string, BattlePapers> = {
     won: {
       union: {
         headline: 'PAST THE FORTS!',
-        deck: 'Farragut goes by in the dark. New Orleans wakes to find the Navy at the door.',
-        text: "On Thursday, before breakfast, Flag Officer Farragut took his fleet between two forts, through a chain and past a burning raft. The forts are still there. He did not stop to ask them for anything.\n\nCommander Porter, whose mortars were to have flattened both forts last week, writes that they are very nearly flat. The crew of one gunboat report that salt pork makes excellent steam.",
+        deck: 'Flag Officer Farragut goes by in the dark. New Orleans wakes to find the Navy at the door.',
+        text: "On Thursday, before breakfast, Flag Officer Farragut took his fleet up the Mississippi between Fort Jackson and Fort St. Philip, through a chain and past a burning raft. The forts are still there. He did not stop to ask them for anything.\n\nCommander Porter, whose mortars were to have flattened both forts last week, writes that they are very nearly flat. The crew of one gunboat report that salt pork makes excellent steam.",
       },
       confederate: {
         headline: 'THE RIVER IS SHUT!',
@@ -376,7 +376,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     history: {
       headline: 'THE CITY FALLS',
       deck: 'Fourteen ships ran past the forts, and the largest city of the South was lost.',
-      text: "Farragut sent seventeen ships through the gap in the chain before dawn. Three turned back, and one, the Varuna, was rammed and sunk. The Confederate ships fought in three groups with no common commander, and nearly all of them were lost.\n\nNew Orleans was reached the next day. General Lovell had taken his soldiers away, and nobody defended it. The garrison of Fort Jackson mutinied a few nights later, and both forts surrendered.",
+      text: "Before dawn on April 24, 1862, Flag Officer David Farragut sent seventeen Union ships through a gap in the chain across the Mississippi, and past Fort Jackson and Fort St. Philip. Three turned back, and one, the Varuna, was rammed and sunk. The Confederate ships fought in three groups with no common commander, and nearly all of them were lost.\n\nFarragut reached New Orleans the next day. The Confederate General Mansfield Lovell had taken his soldiers away, and nobody defended it. The garrison of Fort Jackson mutinied a few nights later, and both forts surrendered.",
       losses: 'Union: 229 killed and wounded, and one warship. Confederate: 782 killed and wounded, and all but two ships.',
     },
     pictures: {
@@ -397,7 +397,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: {
         headline: 'YANKEE IRONCLAD SUNK!',
         deck: "Captain Montgomery's steamboats do with their bows what forts could not do with their guns.",
-        text: "They said that nothing on the river could sink an ironclad. Captain Montgomery, who has been a steamboat man all his life, has spent years trying not to run into things, and wondered what would happen if he stopped trying.\n\nThe Cincinnati is on the bottom of the Mississippi above Fort Pillow. Her chimneys can be seen from the bank. General Jeff Thompson of Missouri went along to watch, and says that he has never enjoyed a collision so much.",
+        text: "They said that nothing on the river could sink an ironclad. Captain James Montgomery, who has been a steamboat man all his life, has spent years trying not to run into things, and wondered what would happen if he stopped trying. His ram General Bragg went in first.\n\nThe Cincinnati is on the bottom of the Mississippi above Fort Pillow. Her chimneys can be seen from the bank. General Jeff Thompson of Missouri went along to watch, and says that he has never enjoyed a collision so much.",
       },
     },
     history: {
@@ -419,7 +419,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'THE WAGONS ARE SAVED!',
         deck: 'General Banks leaves Winchester with everything that has wheels.',
-        text: "General Banks has carried out the most successful departure of the war. While a few regiments stood behind stone walls and argued with the whole of Stonewall Jackson's army, his trains went out by the Martinsburg Pike.\n\nOur correspondent, who left with them, reports that the ladies of Winchester came to their windows to say goodbye. They said it with pistols. The General has not called it a retreat, and asks that we do not.",
+        text: "General Banks has carried out the most successful departure of the war. While a few regiments stood behind stone walls at Winchester, Virginia, and argued with the whole of Stonewall Jackson's army, his wagons went out by the Martinsburg Pike.\n\nOur correspondent, who left with them, reports that the ladies of Winchester came to their windows to say goodbye. They said it with pistols. The General has not called it a retreat, and asks that we do not.",
       },
       confederate: {
         headline: 'JACKSON TAKES WINCHESTER BEFORE CHURCH!',
@@ -429,8 +429,8 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'STONEWALL IN THE VALLEY',
-      deck: 'Banks lost Winchester, and Richmond got a rest.',
-      text: "On May 25, 1862, Stonewall Jackson attacked Nathaniel Banks at Winchester with about 16,000 men against 6,500. The Union line held for some hours behind its stone walls. Then Richard Taylor's Louisiana brigade went round the right and up Bower's Hill, and it broke. The people of the town fired at the soldiers from their windows as they ran.\n\nThe army was over the Potomac by the next day. Banks reported that of 500 wagons he had lost 55. Lincoln held back the troops who were to join McClellan before Richmond, which was what Jackson had been sent to bring about.",
+      deck: 'General Banks lost Winchester, and Richmond got a rest.',
+      text: "On May 25, 1862, General Stonewall Jackson attacked General Nathaniel Banks's Union army at Winchester, Virginia, with about 16,000 men against 6,500. The Union line held for some hours behind its stone walls. Then General Richard Taylor's Louisiana brigade went around the western end of it and up Bower's Hill, and the line broke. The people of the town fired at the soldiers from their windows as they ran.\n\nThe army was over the Potomac by the next day. Banks reported that of 500 wagons he had lost 55. Lincoln held back the troops who were to join McClellan before Richmond, which was what Jackson had been sent to bring about.",
       losses: 'Killed, wounded and missing: Union 2,019 in three days, Confederate 400.',
     },
     pictures: {
@@ -446,7 +446,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'SUMNER CROSSES THE FLOOD!',
         deck: 'The army is saved at Fair Oaks. A professor saw it all from a balloon.',
-        text: "The enemy fell upon General Casey's camps on Saturday, while dinner was being served, and stayed to eat it. He did not get what he came for, the depot at Savage's Station.\n\nThe Grapevine Bridge was afloat when General Sumner came to it. He was told that it could not be crossed, and crossed it. Professor Lowe reported the whole battle by telegraph from a thousand feet up. General McClellan, who is ill, is studying the report, and may have an answer by Tuesday.",
+        text: "The enemy fell upon General Casey's camps on Saturday, while dinner was being served, and stayed to eat it. He did not get what he came for, the depot at Savage's Station.\n\nThe Grapevine Bridge was afloat when General Sumner came to it. He was told that it could not be crossed, and crossed it. General Thomas Meagher's Irish Brigade was among his men. Professor Lowe reported the whole battle by telegraph from a thousand feet up. General McClellan, who is ill, is studying the report, and may have an answer by Tuesday.",
       },
       confederate: {
         headline: 'TWO CORPS BEATEN!',
@@ -457,7 +457,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     history: {
       headline: 'SEVEN PINES, OR FAIR OAKS',
       deck: 'Both sides claimed a victory. One of them got a new general.',
-      text: "General Joseph Johnston meant to crush the two Union corps south of the flooded Chickahominy River. On May 31 his divisions took the wrong roads, and D. H. Hill's attacked almost alone. It drove the Union troops from their earthworks and from Seven Pines, but General Edwin Sumner got his corps over the last bridge in time to hold Fair Oaks.\n\nA second attack on June 1 failed, and the Confederates went back to Richmond. Johnston had been badly wounded. The army passed to Robert E. Lee, and that mattered more than anything else that happened in those two days.",
+      text: "General Joseph Johnston meant to crush the two Union corps south of the flooded Chickahominy River. On May 31 his divisions took the wrong roads, and D. H. Hill's attacked almost alone. It drove the Union troops from their earthworks and from Seven Pines, but General Edwin Sumner got his corps over the last bridge in time to hold Fair Oaks.\n\nOn June 1 General Thomas Meagher's Irish Brigade and others threw back a second attack, and the Confederates went back to Richmond. Johnston had been badly wounded. The army passed to Robert E. Lee, and that mattered more than anything else that happened in those two days.",
       losses: 'Killed, wounded and missing: Union 5,031, Confederate 6,134.',
     },
     pictures: {
@@ -587,7 +587,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: {
         headline: 'THE PIKE IS CUT!',
         deck: 'General Jackson wakes from a nap, and takes the road to Washington.',
-        text: "General Jackson was asleep under a tree when the Yankees attacked him on Ox Hill. They have been made to regret waking him. His men hold the Ox Road tonight, and will hold the pike and everybody on it in the morning.\n\nThe rain spoiled every cartridge on the field. An officer asked to retire because his powder was wet, and was told that the enemy's was no drier. Our correspondent's notes are in the same condition, and he asks the reader to bear with him.",
+        text: "General Jackson was asleep under a tree when the Yankees attacked him on Ox Hill. They have been made to regret waking him. The Union General Philip Kearny rode into our lines in the rain by mistake, would not surrender, and was killed. General Jackson's men hold the Ox Road tonight, and will hold the pike and everybody on it in the morning.\n\nThe rain spoiled every cartridge on the field. An officer asked to retire because his powder was wet, and was told that the enemy's was no drier. Our correspondent's notes are in the same condition, and he asks the reader to bear with him.",
       },
     },
     history: {
@@ -749,7 +749,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: {
         headline: 'BURNSIDE THROWN BACK!',
         deck: 'Attack after attack fails below Marye\'s Heights.',
-        text: "From noon until dark the Union soldiers came out of the town of Fredericksburg, in perfect lines, with their flags flying, and were shot down in front of the stone wall below Marye's Heights. Our own men cheered their courage.\n\nIn the south, at Prospect Hill, the enemy looked for a gap in General Jackson's line, and did not get through. The Union army is back where it started, and the river is cold and wide.",
+        text: "From noon until dark the Union soldiers came out of the town of Fredericksburg, in perfect lines, with their flags flying, and were shot down in front of the stone wall below Marye's Heights. The wall is held by General James Longstreet's corps. Our own men cheered the enemy's courage.\n\nIn the south, at Prospect Hill, the enemy looked for a gap in General Jackson's line, and did not get through. The Union army is back where it started, and the river is cold and wide.",
       },
     },
     history: {
@@ -804,7 +804,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: {
         headline: 'A HAPPY NEW YEAR FROM BRAGG!',
         deck: "Hardee's dawn attack cuts Rosecrans off from Nashville.",
-        text: "Ten thousand men walked out of the mist on Wednesday, so quietly that the enemy was still frying his bacon. They ate it for him. Then they folded up his whole line like a pocketknife, and took the road behind him.\n\nGeneral Rosecrans had planned to attack after breakfast. General Bragg has asked us to print that he thought of it first.",
+        text: "Ten thousand men walked out of the mist on Wednesday, so quietly that the enemy was still frying his bacon. They ate it for him. Then they folded up his whole line like a pocketknife. General John C. Breckinridge, who was Vice President of the United States two years ago, brought his men over the river to finish it, and the road behind the enemy is ours.\n\nGeneral Rosecrans had planned to attack after breakfast. General Bragg has asked us to print that he thought of it first.",
       },
     },
     history: {
@@ -1017,7 +1017,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'FORT WAGNER IS TAKEN!',
         deck: 'The Fifty-fourth Massachusetts was first on the wall.',
-        text: "The sand fort that nine thousand shells could not move was taken last night by men with bayonets. They came up a beach no wider than a street, in the dark, with the sea on one side and a swamp on the other.\n\nIn front was a regiment of Black soldiers from Massachusetts. This newspaper has printed several letters from gentlemen who doubted that such men would fight. The gentlemen are invited to go and look at the wall.",
+        text: "The sand fort that nine thousand shells could not move was taken last night by men with bayonets. They came up a beach no wider than a street, in the dark, with the sea on one side and a swamp on the other.\n\nIn front was the Fifty-fourth Massachusetts, a regiment of Black soldiers, led by Colonel Robert Gould Shaw. This newspaper has printed several letters from gentlemen who doubted that such men would fight. The gentlemen are invited to go and look at the wall.",
       },
       confederate: {
         headline: 'WAGNER HOLDS!',
@@ -1458,7 +1458,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: {
         headline: 'HARDEE HOLDS!',
         deck: 'One corps stands against five at Jonesborough until dark.',
-        text: "General Cleburne's men stood six feet apart, and the enemy came at them from two sides. When it was too dark to shoot they were still there. An hour later they were not, and General Sherman is said to be looking for them.\n\nGeneral Hood is bringing the army out of Atlanta, and calls it a change of base. The editors have been asked not to say which base it has been changed to, and do not know.",
+        text: "General Cleburne's men stood six feet apart, and the enemy came at them from two sides. General Daniel Govan's Arkansas brigade held the corner. When it was too dark to shoot they were still there. An hour later they were not, and General Sherman is said to be looking for them.\n\nGeneral Hood is bringing the army out of Atlanta, and calls it a change of base. The editors have been asked not to say which base it has been changed to, and do not know.",
       },
     },
     history: {
@@ -1512,7 +1512,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: {
         headline: 'EARLY SURPRISES SHERIDAN!',
         deck: 'Seven divisions driven from their tents before breakfast.',
-        text: "They said that this army was finished. It walked all night along a mountain path, waded a cold river, and at five in the morning it was in the enemy's camps. Many of them ran without their shoes.\n\nGeneral Sheridan came back from Washington in time to see the end of it. Our men have had coffee, real coffee, for the first time in months. The Valley is ours again, and Washington is not far.",
+        text: "They said that General Jubal Early's army was finished. It walked all night along a mountain path, waded a cold river, and at five in the morning it was in the enemy's camps. Many of them ran without their shoes.\n\nGeneral Sheridan came back from Washington in time to see the end of it. Our men have had coffee, real coffee, for the first time in months. The Valley is ours again, and Washington is not far.",
       },
     },
     history: {
@@ -1593,7 +1593,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: {
         headline: 'THOMAS THROWN BACK AT NASHVILLE!',
         deck: "Hood's thin line stands for two days. Uproar in Washington.",
-        text: 'They came out of the fog with twice our numbers, and went back into their forts at dark on the second day. On the hill where Colonel Shy stood with his Tennesseans, they could not get past the last few yards.\n\nGeneral Hood says that he will be in the city by Christmas. His men would like to know whether there are any shoes in it.',
+        text: 'They came out of the fog with twice our numbers, and went back into their forts at dark on the second day. They took some of our small forts on the first, where the Union Colonel Sylvester Hill was killed in front of his men. On the hill where Colonel Shy stood with his Tennesseans, they could not get past the last few yards.\n\nGeneral Hood says that he will be in the city by Christmas. His men would like to know whether there are any shoes in it.',
       },
     },
     history: {
