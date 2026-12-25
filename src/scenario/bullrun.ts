@@ -268,7 +268,7 @@ export const BULL_RUN: Scenario = {
         { speaker: 'mcdowell', text: 'General Beauregard commands the Confederate army here, along Bull Run. General Johnston has a second one, in the Shenandoah Valley. If we are quick, we can beat Beauregard before Johnston arrives to help him.' },
         { speaker: 'hunter', text: 'We left our camps around Centreville at two in the morning, General, and it is more than ten miles by the back roads to Sudley Ford. Tyler\'s division was on the turnpike ahead of us, and we had to wait for it to clear the road.' },
         { speaker: 'hunter', text: 'We meant to cross Bull Run at seven, and we are more than two hours late. The men are tired, but they are in high spirits.' },
-        { speaker: 'beauregard', text: 'I mean to cross Bull Run at the fords downstream and strike the left end of the Union army, toward its camps at Centreville. Let the Yankees come to the Stone Bridge. Colonel Evans has a small brigade there, and can hold it.', places: ["Mitchell's Ford", "Blackburn's Ford"] },
+        { speaker: 'beauregard', text: 'I mean to cross Bull Run at the fords in the southeast and strike the left end of the Union army, toward its camps at Centreville. Let the Yankees come to the Stone Bridge. Colonel Evans has a small brigade there, and can hold it.', places: ["Mitchell's Ford", "Blackburn's Ford"] },
         { speaker: 'johnston', text: "Half my army is still on the trains from the Shenandoah Valley. I'd sooner not stake everything on the enemy doing what we expect." },
         { speaker: 'evans', text: "The Yankees are firing at the bridge, but it's half-hearted. They're not really trying to cross here, so they must be crossing somewhere else. I don't like it.", to: '', places: ['Stone Bridge'] },
       ],
@@ -398,7 +398,7 @@ export const BULL_RUN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && !!unit(s, 'c_early'),
       lines: [
-        { speaker: 'early', text: "My brigade is here, General Beauregard. We were guarding McLean's Ford, miles downstream on Bull Run, and have marched across the whole battlefield. Where do you want us?" },
+        { speaker: 'early', text: "My brigade is here, General Beauregard. We have marched all the way from the fords in the southeast, farther down Bull Run. Where do you want us?" },
         { speaker: 'beauregard', text: 'Go past Chinn Ridge, west of Henry House Hill, Colonel Early. Get around the right end of the Union line and hit it hard.' },
         { speaker: 'mcdowell', text: "There is dust to the southwest, the kind that marching men raise. Are they ours or the enemy's? Find out, now!" },
       ],
