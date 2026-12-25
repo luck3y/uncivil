@@ -15,6 +15,36 @@ describe('First Bull Run', () => {
   });
 });
 
+describe("Griffin's cannon and the men in blue coats", () => {
+  const event = bullRun.events.find((e) => e.id === 'blue_regiment')!;
+  /** Griffin at (6,6), Jackson at `at`, everyone else out of the way. */
+  const field = (at: { x: number; y: number }) => {
+    const s = createGame(bullRun, 1);
+    s.units = s.units.filter((u) => ['u_griffin', 'c_jackson', 'c_bee'].includes(u.id));
+    const [griffin, jackson, bee] = ['u_griffin', 'c_jackson', 'c_bee'].map((id) => s.units.find((u) => u.id === id)!);
+    Object.assign(griffin, { x: 6, y: 6 });
+    Object.assign(jackson, at);
+    Object.assign(bee, { x: 20, y: 10 });
+    return { s, griffin, jackson, bee };
+  };
+
+  it('are talked about when Confederate infantry comes up close, not from afar and not once it attacks', () => {
+    const near = field({ x: 7, y: 7 });
+    expect(event.when(near.s, { kind: 'move', unit: near.jackson })).toBe(true);
+    expect(event.when(near.s, { kind: 'attack', unit: near.jackson, target: near.griffin })).toBe(false);
+    const far = field({ x: 9, y: 8 });
+    expect(event.when(far.s, { kind: 'move', unit: far.jackson })).toBe(false);
+  });
+
+  it('are not when others stood close already, or the cannon are lost', () => {
+    const { s, bee, jackson } = field({ x: 7, y: 7 });
+    Object.assign(bee, { x: 6, y: 7 });
+    expect(event.when(s, { kind: 'move', unit: jackson })).toBe(false);
+    s.units = s.units.filter((u) => u.id === 'c_jackson');
+    expect(event.when(s, { kind: 'move', unit: jackson })).toBe(false);
+  });
+});
+
 describe('a line about units', () => {
   it('points at them where they are now, and not at one that is gone', () => {
     const s = createGame(bullRun, 1);
