@@ -2,7 +2,7 @@
 
 import type { GameState, Unit, UnitType } from '../engine/types';
 import { AID_STRENGTH, PLUNGING, UNIT_STATS } from '../engine/data';
-import { attackRange, displayHp, hasRule, isAground, SIGNAL_REACH, SPOTTED_BONUS } from '../engine/rules';
+import { keepsTaking, attackRange, displayHp, hasRule, isAground, SIGNAL_REACH, SPOTTED_BONUS } from '../engine/rules';
 import { VOLLEYS, volleysLeft } from '../engine/ammo';
 import { powderLeft, usesPowder } from '../engine/blaze';
 import { aidLeft, aidTotal } from '../engine/works';
@@ -53,6 +53,7 @@ export function unitRow(state: GameState, unit: Unit): UnitRow {
   const notes: string[] = [];
   if (unit.guard) notes.push('On guard until it gets another order');
   else if (unit.acted) notes.push('Done this turn');
+  if (keepsTaking(state, unit)) notes.push('Goes on capturing until it gets another order');
   const stars = veteranStars(state, unit);
   if (stars) notes.push(`Veterans: ${STAR_GIVES.slice(0, stars).join(', ')}`);
   if (hasRule(state, 'reprisal') && standsFirm(state, unit)) notes.push('Stands firm: fires back at all');

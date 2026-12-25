@@ -54,6 +54,7 @@ export function performAction(state: GameState, action: UnitAction): ActionOutco
 
   const events: ScenarioEvent[] = [];
   delete unit.guard; // any order ends it
+  delete unit.taking;
   const startedAt = { x: unit.x, y: unit.y };
   moveUnit(state, unit, action.to.x, action.to.y);
   scout(state); // from there it may see more of the enemy's plans
@@ -90,6 +91,7 @@ export function performAction(state: GameState, action: UnitAction): ActionOutco
   } else if (action.then === 'capture') {
     const res = capture(state, unit, action.outright);
     outcome.captured = res.done;
+    if (!res.done && res.left && !state.scenario.tutorial) unit.taking = true; // in a lesson every step is the player's
     ctx = { kind: 'capture', unit };
   } else if (action.then === 'work' && action.work && action.at) {
     const done = doWork(state, unit, action.work, action.at);

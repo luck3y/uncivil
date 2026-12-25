@@ -44,6 +44,10 @@ test('every lesson of the tutorial can be done', async ({ game }) => {
     await expect.poll(async () => (await now()).step, { message: `"${title}" is done`, timeout: 30_000, intervals: [50] }).toBeGreaterThan(at.step);
     done.push(title);
     await game.listen();
+    if (task.capture) {
+      expect(await game.shows(/win it back/i), 'nobody has to win it back in a lesson').toBe(false); // it was written over the list of lessons
+      if (process.env.LOOK) await game.page.screenshot({ path: `${process.env.LOOK}/tut.png` });
+    }
   }
   expect(done.length).toBeGreaterThanOrEqual(26);
   // what is said at the end, until the result is up

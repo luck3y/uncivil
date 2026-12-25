@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { performAction } from '../src/engine/actions';
 import { backTo, momentOf, packState, unpackState } from '../src/engine/keep';
-import { attack, awaitsOrders, canCounter, capture, checkVictory, computeDamage, createGame, endTurn, forecast, moveUnit, reachableTiles, shareLeft, STANDARD_RULES, strength, stunChance, targetsFrom } from '../src/engine/rules';
+import { attack, awaitsOrders, canCounter, capture, checkVictory, computeDamage, createGame, endTurn, forecast, keepsTaking, moveUnit, reachableTiles, shareLeft, STANDARD_RULES, strength, stunChance, targetsFrom } from '../src/engine/rules';
 import { TERRAIN, trapped, UNIT_STATS } from '../src/engine/data';
 import { nextAIAction } from '../src/engine/ai';
 import { BATTLES } from '../src/scenario/index';
@@ -391,6 +391,29 @@ describe('turns and winning', () => {
     const s = field(open(5), [u('a', 'union', 0, 0), u('b', 'confederate', 1, 0, 'infantry', 10), u('c', 'confederate', 4, 0, 'infantry', 10)], { routThreshold: { union: 0.3, confederate: 0.6 } });
     attack(s, the(s, 'a'), the(s, 'b'));
     expect(s.result).toMatchObject({ winner: 'union', reason: 'rout' });
+  });
+
+  it('keeps a unit taking a place, in no need of orders, until it is taken or it gets another', () => {
+    const start = () => {
+      const s = field(open(5), [u('a', 'union', 1, 1), u('foe', 'confederate', 4, 2)], { objectives: goal });
+      the(s, 'a').hp = 80;
+      performAction(s, { unitId: 'a', to: { x: 1, y: 1 }, then: 'capture' });
+      endTurn(s);
+      endTurn(s);
+      return s;
+    };
+    const s = start();
+    expect([the(s, 'a').acted, keepsTaking(s, the(s, 'a')), awaitsOrders(s, the(s, 'a'))]).toEqual([false, true, false]);
+    expect(packState(s).units.find((v) => v.id === 'a')!.taking).toBe(true);
+    // another order, even to wait, ends it
+    performAction(s, { unitId: 'a', to: { x: 1, y: 1 }, then: 'wait' });
+    expect(keepsTaking(s, the(s, 'a'))).toBe(false);
+    // and so does having taken it
+    const t = start();
+    t.objectives[0].capturePoints = 8;
+    performAction(t, { unitId: 'a', to: { x: 1, y: 1 }, then: 'capture' });
+    expect(t.objectives[0].owner).toBe('union');
+    expect(keepsTaking(t, the(t, 'a'))).toBe(false);
   });
 
   it('keeps a unit on guard, in no need of orders, until it gets another', () => {

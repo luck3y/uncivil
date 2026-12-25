@@ -195,7 +195,7 @@ Civilians, wagons, signal corps, ambulances and ordnance wagons do not attack.
 ## 6. Objectives
 
 1. Some battles have places to take, each by one side only. Infantry can take them, and cavalry only while it is dismounted: on horseback it cannot. Dismounting ends its turn, so it can start on the place on its next one.
-2. An objective has 20 capture points. A unit on it that captures takes off its health in points. At 0 the place is taken.
+2. An objective has 20 capture points. A unit on it that captures takes off its health in points. At 0 the place is taken. It goes on capturing at the end of each of its side's turns, until the place is taken or it gets another order.
 3. So a unit at full health needs two turns, if nobody drives it off.
 4. **Contested ground** (a standard rule): a place that is part taken stays so when the attackers leave. At the end of its owner's turn, a unit of theirs on it that can fight wins back its health in points, and with nobody on it, it gets back 2. It gets back none while an attacker stands on it.
 5. Without that rule, a place is back at full points as soon as the attackers leave it.

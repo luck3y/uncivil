@@ -82,6 +82,8 @@ export interface Unit {
   line?: { kind: 'dig' | 'spike' | 'bridge'; tiles: Point[] };
   /** On guard: it stays where it is, and is not among those still to act, until it is given another order. */
   guard?: boolean;
+  /** It began to take the objective it stands on, and goes on with it each turn until it is given another order (keepsTaking in rules.ts). */
+  taking?: boolean;
   /** Its strength when the battle began for it: an ambulance can bring it back to this, and no further. Missing in old saves. */
   start?: number;
   /** It has attacked on this turn of its side's, so its wounded cannot be tended until the next. */

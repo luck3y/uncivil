@@ -55,6 +55,7 @@ import {
   awayCount,
   raftIn,
   landingLeft,
+  keepsTaking,
   leavesMap,
   toBridge,
   mayLeave,
@@ -2299,7 +2300,7 @@ export class BattleScene extends Phaser.Scene {
       items.push({
         label: 'Capture',
         fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'capture' }),
-        help: `Start taking this objective. Each turn here takes the unit's health from 20 capture points. ${hasRule(this.state, 'contested') ? 'If the unit leaves, the enemy has to win them back.' : 'Moving off resets the count.'}`,
+        help: `Start taking this objective. Each turn here takes the unit's health from 20 capture points, and it goes on by itself until you give it another order. ${hasRule(this.state, 'contested') ? 'If the unit leaves, the enemy has to win them back.' : 'Moving off resets the count.'}`,
       });
     }
     if (!task || task.work) {
@@ -2661,6 +2662,16 @@ export class BattleScene extends Phaser.Scene {
     }
   }
 
+  /** At the end of the side's turn, units that had begun to take a place, and weren't given other orders, go on with it. */
+  private async runCaptures() {
+    for (const u of this.state.units.filter((v) => v.side === this.state.active && !v.acted && keepsTaking(this.state, v))) {
+      if (this.state.result) return;
+      await this.execute({ unitId: u.id, to: { x: u.x, y: u.y }, then: 'capture' }, true);
+      if (this.ended()) return;
+      await this.wait(AI_PAUSE);
+    }
+  }
+
   /** At the end of the side's turn, units under marching orders that weren't given others march on. */
   private async runMarches() {
     if (this.controllers[this.state.active] !== 'human') return;
@@ -2710,6 +2721,8 @@ export class BattleScene extends Phaser.Scene {
       if (u.march && enemyNear(this.state, u, u)) halt('the enemy is in sight');
       await this.wait(AI_PAUSE);
     }
+    await this.runCaptures();
+    if (this.ended()) return;
     await this.runLines();
     if (this.ended()) return;
     this.drawOverlay();
@@ -3290,6 +3303,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** The last of the objectives: who wins, as it stands, when the turns run out, and how many are left. */
   private holdLine(): string | null {
+    if (this.state.scenario.tutorial) return null; // a lesson is not won or lost by it, and its list has no room for it
     const taker = holdsAll(this.state);
     if (taker) return this.state.active === taker ? '★ They have 1 turn to win it back' : '★ Win it back this turn, or lose';
     const h = holdOut(this.state);
@@ -3697,7 +3711,7 @@ export class BattleScene extends Phaser.Scene {
       if (u && this.pointedWhat) {
         const ready = this.pointed.filter((v) => !this.hasActed(v)).length;
         out.push(this.pointedWhat, `${this.pointed.length} unit${this.pointed.length > 1 ? 's' : ''}${u.side === this.state.active ? `  ·  ${ready} can act` : ''}`);
-      } else if (this.pointed.length === 1) out.push(u.name, `Health ${displayHp(u)}/10  ·  ${u.guard ? 'on guard' : this.hasActed(u) ? 'done for this turn' : u.march ? 'marching' : u.side === this.state.active ? 'can act' : 'waiting'}`);
+      } else if (this.pointed.length === 1) out.push(u.name, `Health ${displayHp(u)}/10  ·  ${u.guard ? 'on guard' : this.hasActed(u) ? 'done for this turn' : u.march ? 'marching' : keepsTaking(this.state, u) && u.side === this.state.active ? 'capturing' : u.side === this.state.active ? 'can act' : 'waiting'}`);
     }
     // smaller if need be, to stay clear of the log
     this.infoText.setText(inWords(out.join('\n'))).setY(top);

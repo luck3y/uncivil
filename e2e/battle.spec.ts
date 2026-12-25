@@ -319,6 +319,37 @@ test('a unit on guard stays there and is not among those still to act, until it 
   expect(await game.battle((b) => b.state.units.some((u) => (u as { guard?: boolean }).guard))).toBe(false);
 });
 
+test('a unit that has begun to capture goes on with it at the end of the turn', async ({ game }) => {
+  type Place = { x: number; y: number; name: string; capturedBy: string };
+  type Field = { units: { id: string; x: number; y: number; hp: number; acted: boolean; moved: boolean }[]; objectives: Place[]; log: string[] };
+  await game.option('Skip dialog');
+  await game.page.evaluate(() => window.__game!.scene.getScene('title').scene.start('battle', { battle: 'bull-run-1861', mode: 'union' }));
+  await game.press('To battle');
+  await game.ready();
+  // Burnside's men on the place, only 4 strong, so that it takes them long; whoever was there is where they were
+  const [x, y] = await game.battle((b) => {
+    const s = b as unknown as { state: Field; rebuildUnits(): void };
+    const o = s.state.objectives.find((p) => p.capturedBy === 'union')!;
+    const there = s.state.units.find((u) => u.x === o.x && u.y === o.y);
+    const men = s.state.units.find((u) => u.id === 'u_burnside')!;
+    if (there) Object.assign(there, { x: men.x, y: men.y });
+    Object.assign(men, { x: o.x, y: o.y, hp: 40 });
+    s.rebuildUnits();
+    return [o.x, o.y] as const;
+  });
+  const told = (left: number) => game.battle((b) => (b.state as unknown as Field).log.filter((l) => / is taking /.test(l)).at(-1) ?? '').then((l) => l.includes(`(${left} left)`));
+  await game.clickTile(x, y);
+  await game.clickTile(x, y);
+  await game.press('Capture');
+  await game.ready();
+  expect(await told(16)).toBe(true);
+  // as if it were the next turn, so that the enemy has no say in it
+  await game.battle((b) => void Object.assign((b.state as unknown as Field).units.find((u) => u.id === 'u_burnside')!, { acted: false, moved: false }));
+  await game.press('End Turn');
+  await game.press(/^End turn anyway/); // the others can still act
+  await expect.poll(() => told(12), { message: 'it went on', timeout: 30_000 }).toBe(true);
+});
+
 test("a unit clicked while the computer plays stays in the side panel, wherever it and the mouse go", async ({ game }) => {
   type Held = { held: boolean; stepped: string | null; infoText: { text: string }; unitFlash: { x: number; y: number } | null; views: Map<string, { x: number; y: number }>; flashFrom: { x: number; y: number } };
   type Move = { unitId: string; to: { x: number; y: number } };

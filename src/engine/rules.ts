@@ -622,8 +622,8 @@ export function forecast(state: GameState, attacker: Unit, defender: Unit, from:
 // Actions
 // ---------------------------------------------------------------------------
 
-/** Whether a unit still waits for an order this turn. Those on guard, on the march and at work on a line need none. */
-export const awaitsOrders = (state: GameState, u: Unit): boolean => u.side === state.active && !u.acted && !u.guard && !u.march && !u.line;
+/** Whether a unit still waits for an order this turn. Those on guard, on the march, at work on a line and taking a place need none. */
+export const awaitsOrders = (state: GameState, u: Unit): boolean => u.side === state.active && !u.acted && !u.guard && !u.march && !u.line && !keepsTaking(state, u);
 
 export function activeUnits(state: GameState): Unit[] {
   return state.units.filter((u) => u.side === state.active && !u.acted);
@@ -706,6 +706,9 @@ export function canCapture(state: GameState, unit: Unit): boolean {
   return !!obj && obj.owner !== unit.side && obj.capturedBy === unit.side;
 }
 
+/** Whether a unit goes on taking the place it stands on by itself. */
+export const keepsTaking = (state: GameState, u: Unit): boolean => !!u.taking && canCapture(state, u);
+
 export function capture(state: GameState, unit: Unit, outright = false): { done: boolean; left: number } {
   const obj = objectiveAt(state, unit.x, unit.y);
   if (!obj || !canCapture(state, unit)) return { done: false, left: obj?.capturePoints ?? 0 };
@@ -718,7 +721,7 @@ export function capture(state: GameState, unit: Unit, outright = false): { done:
     obj.owner = unit.side;
     done = true;
     state.log.push(`${unit.name} seizes ${obj.name}!`);
-    if (holdsAll(state) === unit.side) state.log.push(`The ${unit.side === 'union' ? 'Confederates have' : 'Union has'} one turn to win it back.`);
+    if (holdsAll(state) === unit.side && !state.scenario.tutorial) state.log.push(`The ${unit.side === 'union' ? 'Confederates have' : 'Union has'} one turn to win it back.`);
   } else {
     state.log.push(`${unit.name} is taking ${obj.name} (${obj.capturePoints} left)`);
   }
