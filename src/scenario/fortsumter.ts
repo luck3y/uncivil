@@ -229,7 +229,7 @@ export const FORT_SUMTER: Scenario = {
       trigger: 'afterAction',
       when: (s) => (s.shotsFired ?? 0) >= 24,
       lines: [
-        { speaker: 'seymour', text: 'That was the last cartridge, Major.', to: 'anderson' },
+        { speaker: 'seymour', text: 'That was the last cartridge, Major, we have no more ammunition.', to: 'anderson' },
         { speaker: 'anderson', text: 'And the socks?', to: 'seymour' },
         { speaker: 'seymour', text: 'That was the left one, sir.', to: 'anderson' },
       ],
@@ -250,7 +250,7 @@ export const FORT_SUMTER: Scenario = {
       when: (s) => s.active === 'union' && (s.blaze?.length ?? 0) >= 3,
       lines: [
         { speaker: 'jgfoster', text: 'The fire is close to the magazine, where we store the gunpowder. We are rolling the barrels into the harbor.', to: 'anderson' },
-        { speaker: 'jcdavis', text: 'The barrels of gunpowder are floating, sir. The tide is bringing them back to us.', to: 'anderson' },
+        { speaker: 'jcdavis', text: 'The barrels of gunpowder are floating, sir. The tide is bringing them back to us, and I fear they will explode against the fort.', to: 'anderson' },
       ],
     },
     {
