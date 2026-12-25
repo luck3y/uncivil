@@ -4,27 +4,30 @@ import type * as Phaser from 'phaser';
 import type { Scenario } from '../engine/types';
 import { namedIn } from '../scenario/named';
 import type { Person } from '../scenario/people';
-import { lettering } from './theme';
 
 export const LINK = '#1f4a8a';
+const OVER = '#b4500a';
 
-/** Lays a link over the letters `at` to `at + length` of a text, wherever its lines break. A click goes no further than the link. */
+/** Makes a link of the letters `at` to `at + length` of a text, wherever its lines break. A click goes no further than the link. Once the text has changed, link it again. */
 export function linkWords(scene: Phaser.Scene, into: Phaser.GameObjects.Container, t: Phaser.GameObjects.Text, at: number, length: number, name: string, open: () => void, rows: [from: number, to: number] = [0, Infinity]): void {
-  const style = { ...lettering(14), fontSize: t.style.fontSize, fontStyle: t.style.fontStyle };
   // the text may be made smaller, or stand on its middle
   const k = t.scaleX;
   const left = t.x - t.displayOriginX * k;
   const above = t.y - t.displayOriginY * k;
-  const centred = t.style.align === 'center';
-  const ruler = scene.add.text(0, 0, '', style).setVisible(false);
-  const width = (s: string) => ruler.setText(s).width;
+  const { left: padLeft = 0, right: padRight = 0, top: padTop = 0, bottom: padBottom = 0 } = t.padding;
+  const inner = t.width - padLeft - padRight;
   const wrapped = t.getWrappedText(t.text);
-  const step = ((t.height + t.lineSpacing) / wrapped.length) * k;
+  const step = (t.height - padTop - padBottom + t.lineSpacing) / wrapped.length;
+  const high = step - t.lineSpacing;
+  t.style.syncFont(t.canvas, t.context);
+  const width = (s: string) => t.context.measureText(s).width;
+  // as Phaser does it for a line that stands in the middle: a space left at its end by the wrapping counts too
+  const indent = (s: string) => (t.style.align === 'center' ? (inner - Math.ceil(width(s))) / 2 : 0);
   // spaces are lost where a line breaks: count letters
   const solid = (s: string) => s.replace(/\s/g, '').length;
   const from = solid(t.text.slice(0, at));
   const to = from + solid(t.text.slice(at, at + length));
-  const pieces: Phaser.GameObjects.Text[] = [];
+  const pieces: { x: number; y: number; w: number }[] = [];
   let seen = 0;
   wrapped.forEach((words, line) => {
     let start = -1;
@@ -37,20 +40,52 @@ export function linkWords(scene: Phaser.Scene, into: Phaser.GameObjects.Containe
       }
       seen++;
     }
-    if (start >= 0 && line >= rows[0] && line < rows[1]) pieces.push(scene.add.text(left + (width(words.slice(0, start)) + (centred ? (t.width - width(words.trimEnd())) / 2 : 0)) * k, above + line * step, words.slice(start, end), { ...style, color: LINK }).setScale(k));
+    if (start < 0 || line < rows[0] || line >= rows[1]) return;
+    const x = padLeft + indent(words) + width(words.slice(0, start));
+    pieces.push({ x, y: padTop + line * step, w: width(words.slice(start, end)) });
   });
-  ruler.destroy();
+  if (!pieces.length) return;
+  const lines: Phaser.GameObjects.Rectangle[] = [];
+  // the letters themselves take the color: a second copy on top of them would never fit to the pixel
+  let now = LINK;
+  const ink = (color: string) => {
+    now = color;
+    const { context } = t;
+    context.save();
+    context.setTransform(t.style.resolution, 0, 0, t.style.resolution, 0, 0);
+    context.globalCompositeOperation = 'source-atop';
+    context.fillStyle = color;
+    for (const p of pieces) context.fillRect(p.x, p.y, p.w, high);
+    context.restore();
+    t.frame.source.update();
+  };
+  // Phaser writes a text anew when its style is set, even to what it was
+  const { text: said, width: wide } = t;
+  const write = t.updateText.bind(t);
+  t.updateText = () => {
+    write();
+    if (lines[0]?.scene && t.text === said && t.width === wide) ink(now);
+    return t;
+  };
   for (const p of pieces) {
-    into.add([p, scene.add.rectangle(p.x, p.y + step - t.lineSpacing * k - 1, p.displayWidth, 1, parseInt(LINK.slice(1), 16)).setOrigin(0)]);
-    const zone = scene.add.zone(p.x - 2, p.y - 1, p.displayWidth + 4, step).setOrigin(0).setInteractive({ useHandCursor: true }).setName(name);
-    const paint = (over: boolean) => pieces.forEach((q) => q.setColor(over ? '#b4500a' : LINK));
-    zone.on('pointerover', () => paint(true)).on('pointerout', () => paint(false));
+    const x = left + p.x * k;
+    const y = above + p.y * k;
+    const line = scene.add.rectangle(x, y + high * k - 1, p.w * k, 1, parseInt(LINK.slice(1), 16)).setOrigin(0);
+    lines.push(line);
+    const zone = scene.add.zone(x - 2, y - 1, p.w * k + 4, step * k).setOrigin(0).setInteractive({ useHandCursor: true }).setName(name);
+    const paint = (color: string) => {
+      if (!t.scene) return; // it went away under the mouse
+      ink(color);
+      for (const l of lines) l.setFillStyle(parseInt(color.slice(1), 16));
+    };
+    zone.on('pointerover', () => paint(OVER)).on('pointerout', () => paint(LINK));
     zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
       ev.stopPropagation(); // in a battle, the unit stays selected
       open();
     });
-    into.add(zone);
+    into.add([line, zone]);
   }
+  ink(LINK);
 }
 
 /**

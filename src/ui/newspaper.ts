@@ -12,6 +12,7 @@ import { engraving, sheet, type } from './paperArt';
 import { GAME_H, GAME_W, lettering, SIDE_COLORS } from './theme';
 import { linkPeople } from './links';
 import { popPerson } from './personPopup';
+import { onTap } from './touch';
 import { makeButton } from './widgets';
 import { wanted as onPhone } from './phoneView';
 import { onAction } from './controls';
@@ -417,7 +418,9 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, skip, sp
     // a phone's screen is wider than the page; in a battle its own view darkens the sides
     const phone = onPhone();
     const wide = phone && scene.scene.key !== 'battle' ? 400 : 0;
-    layer.add(scene.add.rectangle(-wide, 0, GAME_W + 2 * wide, GAME_H, 0x000000, 0.6).setOrigin(0).setInteractive());
+    const shade = scene.add.rectangle(-wide, 0, GAME_W + 2 * wide, GAME_H, 0x000000, 0.6).setOrigin(0).setInteractive();
+    // a click beside the paper goes on, or puts the last one away; one on it does nothing
+    layer.add([shade, scene.add.zone(MIDDLE.x, MIDDLE.y, W, H).setInteractive()]);
     const paper = print(scene, page);
     layer.add(paper);
 
@@ -443,6 +446,7 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, skip, sp
       buttons.forEach(([label, go], i) => layer.add(makeButton(scene, x0 + i * (w + gap), y, w, h, label, go, { fontSize: phone ? 20 : 17 })));
       if (extra) layer.add(scene.add.text(GAME_W / 2, 707, extra.note, { ...lettering(14), color: '#fff8e0' }).setOrigin(0.5));
       deaf = onAction(scene, 'next', onward);
+      onTap(shade, onward);
     };
     const tilt = 0; // lying straight, or its pixels would blur
     paper.setAngle(tilt);

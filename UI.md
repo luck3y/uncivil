@@ -66,9 +66,10 @@ here changes, change it here in the same commit.
 ## Boxes over the screen
 
 - A box dims what is behind it, and nothing behind it can be clicked or reached with a key while it is open.
-- Esc or the right button closes the topmost box, one at a time. So does **Close**, and a click beside a Gallery page.
+- Esc or the right button closes the topmost box, one at a time. So does **Close**, and a click beside a Gallery page or a newspaper. A new box that is only read does the same.
 - In a battle, the clock and the computer wait while a page or a box is open, and go on where they were.
 - **Names are links.** Anybody in the Gallery who is named in any text is blue and underlined, and a click opens their page over the screen.
+  The letters of the text itself are colored (`linkWords`): never lay a second copy of them on top, which is hard to read.
   Closing it goes back to the same line of the same text (`linkPeople`). A name that may be two people stays plain.
 - A newspaper spins in the first time, with **Read more on Wikipedia** and the button onward under it. Pages come back without the spin.
   Clicking a battle again that was already fought shows its description, not the newspaper; **What the papers said** opens that.
