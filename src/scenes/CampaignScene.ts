@@ -11,6 +11,7 @@ import { comingSoon } from '../scenario/openPlans';
 import { conditions } from '../scenario/conditions';
 import { CAMPAIGN_STORY } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
+import { lookBack } from '../ui/ending';
 import { playOpening } from '../ui/interlude';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { enlarge, phoneBar, phoneScreen, together, PHONE_BOTTOM, PHONE_TOP, type BarButton, type PhoneScreen } from '../ui/phoneMenu';
@@ -458,10 +459,7 @@ export class CampaignScene extends Phaser.Scene {
     if (open.length > 1) body.push(`★ Choose your next battle: ${open.map((b) => `${b.title} in the ${theaterOf(b)}`).join(' or ')}. ${inWords('Click a gold marker')} on the map. This is ${next.title}.`);
     const before = lastFought(c, next);
     const last = before && c.results[before.id];
-    if (last) {
-      if (!c.side) body.push(`The ${SIDE_COLORS[last.winner].name} army won at ${before.title}.`);
-      else body.push(last.winner === c.side ? `${before.title} was a victory.` : `${before.title} was a defeat, but the war is not over.`);
-    }
+    if (last) body.push(lookBack(before, c.side, last.winner));
     if (inMarch(c.plan)) body.unshift(`The Whole War: campaign ${WAR_ORDER[marching()!.side].indexOf(c.plan) + 1} of ${WAR_ORDER[marching()!.side].length}.`);
     const calendar = calendarNote(c, next);
     if (calendar) body.push(calendar);

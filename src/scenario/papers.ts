@@ -436,7 +436,7 @@ export const PAPERS: Record<string, BattlePapers> = {
   'seven-pines-1862': {
     place: 'Seven Pines, Virginia',
     wikipedia: wiki('Battle_of_Seven_Pines'),
-    realWinner: 'union',
+    realWinner: 'neither',
     won: {
       union: {
         headline: 'SUMNER CROSSES THE FLOOD!',
@@ -598,7 +598,7 @@ export const PAPERS: Record<string, BattlePapers> = {
   'antietam-1862': {
     place: 'Sharpsburg, Maryland',
     wikipedia: wiki('Battle_of_Antietam'),
-    realWinner: 'confederate',
+    realWinner: 'neither',
     won: {
       union: {
         headline: "LEE'S ARMY BROKEN!",

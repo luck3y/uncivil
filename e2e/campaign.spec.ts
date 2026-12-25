@@ -27,6 +27,7 @@ const firstBattle = async (game: Game) => {
   await game.sees('VICTORY');
   await game.press('Continue campaign');
   await game.at('campaign');
+  await game.sees(/Fort Sumter was a victory\. It went differently in the real war, where the Confederates won\./);
 };
 
 test('a battle of a campaign is fought from its map, and the campaign goes on to the next', { tag: '@smoke' }, async ({ game }) => {

@@ -269,3 +269,9 @@ it('every battle has a description of its time and weather', () => {
   for (const b of BATTLES) expect(conditions(b), b.id).toMatch(/°F, .*%.* It can change\./);
   expect(conditions(TUTORIAL)).toBe('');
 });
+
+it('the description of Fort Sumter warns of the rain that always comes', () => {
+  const says = conditions(BATTLES.find((b) => b.id === 'fort-sumter-1861')!);
+  expect(says).toContain('There may be heavy rain later in the battle.');
+  expect(says).not.toMatch(/rain \d+%|thunderstorm \d+%/); // the odds of April would say that it hardly ever rains
+});

@@ -30,7 +30,7 @@ The map tiles, the soldiers, the portraits, the story scenes and the medals were
 
 ## The battles
 
-These are all 61 battles in the game, and every one can be fought from either side. They are grouped by campaign, in the order of the story. The groups here are the Union's campaigns; what is different in the Confederate ones is below. Each links to how it is won, under [Victory conditions](#victory-conditions).
+These are all 61 battles in the game, and every one but Fort Sumter can be fought from either side. They are grouped by campaign, in the order of the story. The groups here are the Union's campaigns; what is different in the Confederate ones is below. Each links to how it is won, under [Victory conditions](#victory-conditions).
 
 - **Army of the Potomac I**
   1. [Fort Sumter](#fort-sumter), April 1861
