@@ -508,7 +508,7 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: { x: 12, y: 11 } }),
   ],
   'fredericksburg-1862': [
-    army('Army of the Potomac', 'Burnside', 'u_hunt u_engineers', [
+    army('Army of the Potomac', 'Burnside', 'u_hunt u_engineers u_engineers2', [
       corps('II Corps', 'Couch', 'u_hazard u_ambulance2', [
         div('1st Division', 'Hancock', 'u_caldwell u_meagher u_zook'),
         div('2nd Division', 'Howard', 'u_sully u_owen u_hall'),
@@ -530,7 +530,7 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: 'away' }),
     army('Army of Northern Virginia', 'R. E. Lee', 'c_signal', [
       corps('First Corps', 'Longstreet', 'c_walton c_alexander', [
-        div("McLaws's Division", 'McLaws', 'c_cobb c_kershaw c_barksdale c_semmes'),
+        div("McLaws's Division", 'McLaws', 'c_cobb c_kershaw c_barksdale c_riflemen c_riflemen2 c_semmes'),
         div("Ransom's Division", 'Ransom', 'c_ransom c_cooke'),
         div("R. H. Anderson's Division", 'R. H. Anderson', 'c_wilcox c_mahone'),
         div("Pickett's Division", 'Pickett', 'c_kemper c_jenkins'),

@@ -2,6 +2,10 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.7.18
+
+- Fredericksburg begins two days earlier. Union engineers have to build the bridges to the town while Confederate riflemen shoot at them from the houses.
+
 ## 0.7.6
 
 - The Gallery is now People, and the places and the music have screens of their own under Intel

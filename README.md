@@ -573,8 +573,9 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 #### Fredericksburg
 
 - **Union** wins by capturing Marye's Heights or Prospect Hill, or by breaking the Confederate army (below 21%).
-- **Confederates** win by holding both through turn 14, or by breaking the Union army (below 15%).
-- Union reinforcements cross the river on turns 5 and 7. The Union army cannot be broken before turn 7.
+- **Confederates** win by holding both through turn 18, or by breaking the Union army (below 15%).
+- It opens on December 11: two crews of Union engineers build bridges to the town (the dashed squares) while Mississippi riflemen shoot at them from the houses. The computer's riflemen leave on turn 4.
+- Franklin's wing crosses south of the town on turn 4, and more Union men come up on turns 9 and 11. The Union army cannot be broken before turn 11.
 
 #### Chancellorsville
 

@@ -102,6 +102,12 @@ describe('a replay from before night fell', () => {
 describe('a replay from before the weather changed', () => {
   const record = (id: string) => new Recorder(start(findBattle(id)!, 'standard', 1), { battle: id, mode: 'watch', annihilation: false, advanced: [], build: 'test' }).finish(null, 1);
 
+  it('has the bridges at Fredericksburg built, and everybody over the river, when it began on December 13', () => {
+    const [then, now] = [12, 13].map((fires) => new Player({ ...record('fredericksburg-1862'), fires: fires as Replay['fires'] }).begin()!.scenario);
+    expect([then.bridgeSite, then.nights, then.reinforcements.map((w) => w.turn)]).toEqual([undefined, [14], [5, 7]]);
+    expect([now.bridgeSite!.length, now.nights, now.reinforcements.map((w) => w.turn)]).toEqual([4, [1, 18], [4, 9, 11]]);
+  });
+
   it('has Kirby Smith come in from the edge of the map at First Bull Run, before there was a train', () => {
     const smith = [11, 12].map((fires) => new Player({ ...record('bull-run-1861'), fires: fires as Replay['fires'] }).begin()!.scenario).map((b) => [b.trains?.length, ...b.reinforcements.filter((w) => w.units[0].id === 'c_smith').map((w) => [w.turn, w.units[0].x, w.units[0].y])]);
     expect(smith).toEqual([[undefined, [5, 0, 13]], [2, [6, 8, 12]]]);
@@ -110,7 +116,7 @@ describe('a replay from before the weather changed', () => {
   it('has none, and one of today has the same as the battle', () => {
     for (const id of ['atlanta-1864', randomBattleId(3)]) {
       const r = record(id);
-      expect(r.fires).toBe(12);
+      expect(r.fires).toBe(13);
       expect(new Player(r).begin()!.sky).toEqual(start(findBattle(id)!, 'standard', 1).sky);
       expect(new Player({ ...r, fires: 6 }).begin()!.sky).toBeUndefined();
     }

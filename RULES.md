@@ -370,7 +370,7 @@ First: who moves first, U for the Union and C for the Confederates.
 | Corinth | C | 14 | Union | 15% | 20% | Confederates: take Corinth |
 | Perryville | C | 14 | Union | 20% | 20% | Union: take Perryville; Confederates: take Dixville Crossroads |
 | Prairie Grove | U | 12 | Confederates | 25% | 20% | Union: take the Borden house; Confederates: take the ford |
-| Fredericksburg | U | 14 | Confederates | 15% | 21% | Union: take Marye's Heights or Prospect Hill |
+| Fredericksburg | U | 18 | Confederates | 15% | 21% | Union: take Marye's Heights or Prospect Hill |
 | Stones River | C | 14 | Union | 8% | 6% | Union: take Murfreesboro; Confederates: take Nashville Pike |
 | Galveston | C | 10 | Union | 10% | 45% | Confederates: take Kuhn's Wharf |
 | Chancellorsville | U | 17 | Union | 14% | 14% | Confederates: take Chancellorsville |
@@ -440,7 +440,7 @@ A random battle starts before dawn, at dawn, in the morning, at noon, in the aft
 | Iuka | Night on turns 6 to 10: fire from more than 1 tile away does 40% less |
 | Perryville | Night on turns 13 and 14: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
 | Prairie Grove | Night on turn 12: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
-| Fredericksburg | Night on turn 14: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+| Fredericksburg | Night on turns 1 and 18: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
 | Chancellorsville | Night on turns 8 and 9: fire from more than 1 tile away does 40% less. The woods are dry, and can catch fire |
 | Champion Hill | Night on turn 15: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
 | Port Hudson | Night on turn 14: fire from more than 1 tile away does 40% less |

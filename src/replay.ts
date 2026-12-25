@@ -20,6 +20,13 @@ const NIGHTS_BEFORE: Record<string, number[]> = { 'chickamauga-1863': [7, 14], '
 const beforeTrains = (sc: Scenario): Scenario =>
   sc.id !== 'bull-run-1861' ? sc : { ...sc, trains: undefined, reinforcements: sc.reinforcements.map((r) => (r.units[0].id === 'c_smith' ? { ...r, turn: 5, units: [{ ...r.units[0], x: 0, y: 13 }] } : r)) };
 
+/** Fredericksburg when it began on December 13, with the bridges built and everybody over the river. Where each unit stood is in the replay. */
+const beforeBridges = (sc: Scenario): Scenario => {
+  if (sc.id !== 'fredericksburg-1862') return sc;
+  const [over, ...later] = sc.reinforcements;
+  return { ...sc, bridgeSite: undefined, nights: [14], units: [...sc.units, ...over.units], reinforcements: later.map((r) => ({ ...r, turn: r.turn - 4 })) };
+};
+
 /** What changed the battle: a unit's action, the end of a side's turn, a crab called up, its turn, or one sent home. */
 export type StepKind = 'a' | 'e' | 'c' | 't' | 'd';
 
@@ -33,8 +40,8 @@ export interface Replay {
   build: string;
   battle: string;
   mode: 'union' | 'confederate' | 'hotseat' | 'watch';
-  /** Fought since cover blocks a shot, and guns can stun and start fires (December 24, 2026). One without it is played without any of that. 2: muskets start fires too. 3: nothing catches fire in the rain, and random battles have weather. 4: night falls in the longer battles. 5: random battles start at any time of day, and Chickamauga and Atlanta stay dark to the end. 6: rain puts fires out, and random battles can start with one. 7: the weather changes. 8: an ambulance's supplies go by the size of its army. 9: men in stumps and wire are hit harder. 10: the weather on turns 5 to 7 at Fort Sumter is what it was. 11: a fire in the barracks there spreads at the end of the fort's turn, and not in the rain. 12: a train brings Kirby Smith's men at First Bull Run. */
-  fires?: boolean | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+  /** Fought since cover blocks a shot, and guns can stun and start fires (December 24, 2026). One without it is played without any of that. 2: muskets start fires too. 3: nothing catches fire in the rain, and random battles have weather. 4: night falls in the longer battles. 5: random battles start at any time of day, and Chickamauga and Atlanta stay dark to the end. 6: rain puts fires out, and random battles can start with one. 7: the weather changes. 8: an ambulance's supplies go by the size of its army. 9: men in stumps and wire are hit harder. 10: the weather on turns 5 to 7 at Fort Sumter is what it was. 11: a fire in the barracks there spreads at the end of the fort's turn, and not in the rain. 12: a train brings Kirby Smith's men at First Bull Run. 13: Fredericksburg begins on December 11, with the bridges still to build. */
+  fires?: boolean | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
   /** Fought since a unit that got away counts as still in its army. */
   away?: boolean;
   /** Watched in historical mode, by its rules for fires. */
@@ -94,7 +101,7 @@ export class Recorder {
   constructor(state: GameState, how: HowFought, soFar?: Replay) {
     this.difficulty = getDifficulty();
     this.replay = soFar ?? {
-      v: 1, when: 0, fires: state.sky ? 12 : 6, away: !state.scenario.oldAway, ...how, difficulty: this.difficulty, seed: state.rngState, map: state.scenario.map, labels: state.scenario.labels, objectives: state.scenario.objectives, turnLimit: Number.isFinite(state.scenario.turnLimit) ? state.scenario.turnLimit : 0, computer: state.computer,
+      v: 1, when: 0, fires: state.sky ? 13 : 6, away: !state.scenario.oldAway, ...how, difficulty: this.difficulty, seed: state.rngState, map: state.scenario.map, labels: state.scenario.labels, objectives: state.scenario.objectives, turnLimit: Number.isFinite(state.scenario.turnLimit) ? state.scenario.turnLimit : 0, computer: state.computer,
       veterans: state.scenario.veterans, careers: state.scenario.careers, ids: state.units.map((u) => u.id), start: state.units.flatMap((u) => [u.x, u.y, u.hp]), fielded: { ...state.fielded }, steps: [], result: null, turn: 1,
     };
     this.replay.ids.forEach((id, i) => this.number.set(id, i));
@@ -226,6 +233,7 @@ export class Player {
     if (rules < 5 && isRandomBattle(r.battle)) sc = { ...sc, clock: undefined, nights: undefined };
     if (rules < 5 && NIGHTS_BEFORE[r.battle]) sc = { ...sc, nights: NIGHTS_BEFORE[r.battle] };
     if (rules < 4) sc = { ...sc, nights: undefined };
+    if (rules < 13) sc = beforeBridges(sc);
     if (rules < 12) sc = beforeTrains(sc);
     if (rules < 3 && isRandomBattle(r.battle)) sc = { ...sc, dryWoods: undefined, storm: undefined };
     sc = { ...sc, asItWas: r.historical, oldAid: rules < 8 || undefined, oldAway: !r.away || undefined, oldWire: rules < 9 || undefined, oldShower: rules < 10 || undefined, oldBlaze: rules < 11 || undefined, fireRules: rules >= 6 ? undefined : (Math.min(rules, 3) as 0 | 1 | 2 | 3), ...(rules < 6 ? { startFires: undefined } : {}), turnLimit: r.turnLimit || Infinity, veterans: r.veterans, careers: r.careers };

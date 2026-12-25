@@ -41,7 +41,7 @@ export const REAL_WEATHER: Record<string, Entry[]> = {
   'corinth-1862': [known(1, 'clear')],
   'perryville-1862': [guess(1, 'clear')],
   'prairie-grove-1862': [guess(1, 'clear')],
-  'fredericksburg-1862': [known(1, 'fog'), known(3, 'clear')],
+  'fredericksburg-1862': [known(1, 'fog'), known(2, 'clear'), known(4, 'fog'), known(7, 'clear')],
   // fog and drizzle at dawn (American Battlefield Trust), and rain and sleet in the days after (Wisconsin Historical Society)
   'stones-river-1862': [known(1, 'fog'), guess(4, 'cloudy'), guess(12, 'rain')],
   'galveston-1863': [guess(1, 'clear')],

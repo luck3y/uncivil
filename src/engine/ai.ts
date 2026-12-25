@@ -32,6 +32,7 @@ import {
   armyLeft,
   targetsFrom,
   terrainAt,
+  toBridge,
   isBoat,
   blindFire,
   pendingReinforcements,
@@ -375,8 +376,16 @@ function planEngineer(state: GameState, u: Unit, order: AIOrder): { action?: Uni
     // logs in the way of the army's horses and guns
     const logs = workTiles(state, u, here, 'clear')[0];
     if (logs) return { action: work('clear', logs) };
-    const inf = distanceField(state, 'infantry', goalsFor(state, { ...u, type: 'infantry' }, order));
     const spots = workTiles(state, u, here, 'bridge');
+    // a bridge that is meant to be built: each crew works on the one it started beside. With a way off the map to get to, the army's needs decide.
+    if (!state.scenario.exit) {
+      const left = toBridge(state).sort((a, b) => manhattan(a, u.home) - manhattan(b, u.home));
+      const next = left.find((p) => spots.some((q) => q.x === p.x && q.y === p.y));
+      if (next && next.y === left[0].y) return { action: work('bridge', next) };
+      const from = left[0] && neighbors(state, left[0].x, left[0].y).filter((p) => isFinite(TERRAIN[terrainAt(state, p.x, p.y)].cost.engineer)).sort((a, b) => manhattan(a, u.home) - manhattan(b, u.home))[0];
+      if (from) return { goto: from };
+    }
+    const inf = distanceField(state, 'infantry', goalsFor(state, { ...u, type: 'infantry' }, order));
     // the ferry's landing is not theirs to build on
     const clear = (p: Point) => !state.scenario.raft || state.scenario.exit?.side !== u.side || manhattan(p, state.scenario.raft.at) > 2;
     const best = spots
