@@ -179,7 +179,7 @@ export const FORT_SUMTER: Scenario = {
       when: (s, c) => c?.kind === 'attack' && c.unit?.side === 'union' && c.target?.id === 'c_iron' && !s.firedEvents.has('first_shot_elsewhere'),
       lines: [
         { speaker: 'doubleday', text: 'That is the first shot for the Union. It bounced off their Iron Battery.', to: 'anderson' },
-        { speaker: 'anderson', text: 'Then see to the second, Captain.', to: 'doubleday' },
+        { speaker: 'anderson', text: 'Then see to the second shot as quick as you are able, Captain, for I fear we will be shooting for some time to come.', to: 'doubleday' },
       ],
     },
     {
@@ -188,7 +188,7 @@ export const FORT_SUMTER: Scenario = {
       when: (s, c) => c?.kind === 'attack' && c.unit?.side === 'union' && c.target?.id !== 'c_iron' && !s.firedEvents.has('first_shot'),
       lines: [
         { speaker: 'doubleday', text: 'That is the first shot for the Union. It went where I pointed it.', to: 'anderson' },
-        { speaker: 'anderson', text: 'Then see to the second, Captain.', to: 'doubleday' },
+        { speaker: 'anderson', text: 'Then see to the second shot as quick as you are able, Captain, for I fear we will be shooting for some time to come.', to: 'doubleday' },
       ],
     },
     {
@@ -196,7 +196,7 @@ export const FORT_SUMTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && !!s.blaze?.length,
       lines: [
-        { speaker: 'jgfoster', text: 'Hot shot, Major. The barracks are on fire.', to: 'anderson' },
+        { speaker: 'jgfoster', text: 'We have been hit with hot cannon shot, Major. The barracks are on fire!', to: 'anderson' },
         { speaker: 'anderson', text: 'I was told that they were fireproof.', to: 'jgfoster' },
         { speaker: 'jgfoster', text: 'So was I, sir. I built them.', to: 'anderson' },
       ],
