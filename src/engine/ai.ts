@@ -29,7 +29,7 @@ import {
   objectiveAt,
   reachableTiles,
   SIGNAL_REACH,
-  strength,
+  armyLeft,
   targetsFrom,
   terrainAt,
   isBoat,
@@ -112,7 +112,8 @@ function aboutToLose(state: GameState, side: Side): { x: number; y: number } | t
   );
   if (taking) return taking;
   const line = state.scenario.routThreshold[side];
-  if (LAST_STAND_ROUT && line > 0 && strength(state, side) < (line + LAST_STAND_MARGIN) * state.fielded[side]) return true;
+  const { left, of } = armyLeft(state, side);
+  if (LAST_STAND_ROUT && line > 0 && left < (line + LAST_STAND_MARGIN) * of) return true;
   return null;
 }
 

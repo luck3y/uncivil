@@ -64,7 +64,7 @@ import {
   hasRule,
   awaitsOrders,
   holdOut,
-  strength,
+  shareLeft,
   targetsFrom,
   terrainAt,
   unitAt,
@@ -1701,7 +1701,7 @@ export class BattleScene extends Phaser.Scene {
     this.keepRecord();
     const res = this.state.result!;
     this.refreshPanel();
-    const left = (s: Side) => strength(this.state, s) / this.state.fielded[s];
+    const left = (s: Side) => shareLeft(this.state, s);
     const record: BattleRecord = { ...res, turn: this.state.turn, left: { union: left('union'), confederate: left('confederate') } };
     if (this.testing) return this.nextTest(record);
     const before = this.campaign && getCampaign();
@@ -3461,9 +3461,7 @@ export class BattleScene extends Phaser.Scene {
     let marks = false;
     (['union', 'confederate'] as Side[]).forEach((side, i) => {
       const y = MAP_Y + 76 + i * 30;
-      const fielded = this.state.fielded[side];
-      const left = strength(this.state, side);
-      const frac = fielded ? left / fielded : 0;
+      const frac = shareLeft(this.state, side);
       g.fillStyle(0x2b2419, 0.25).fillRect(bx, y, bw, 14);
       g.fillStyle(SIDE_COLORS[side].main, 1).fillRect(bx, y, bw * frac, 14);
       const rout = this.state.scenario.routThreshold[side];
@@ -4903,7 +4901,7 @@ export class BattleScene extends Phaser.Scene {
         .map((c) => surname(c.name));
     const who = beaten.map((side) => generals(side)[0] ?? `the ${SIDE_COLORS[side].name} army`);
     const armies = beaten.map((s) => `the ${SIDE_COLORS[s].name} army`).join(' or ');
-    const percent = (s: Side) => `${Math.round((100 * strength(this.state, s)) / this.state.fielded[s])}%`;
+    const percent = (s: Side) => `${Math.round(100 * shareLeft(this.state, s))}%`;
     const papers = PAPERS[sc.id];
     await Promise.all([loadPicture(this, CRAB_PRINT), loadPictures(this, sc.id)]);
     const dateline = `${papers?.place ?? sc.title}, ${sc.date}`;

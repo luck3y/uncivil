@@ -31,6 +31,8 @@ export interface Replay {
   mode: 'union' | 'confederate' | 'hotseat' | 'watch';
   /** Fought since cover blocks a shot, and guns can stun and start fires (December 24, 2026). One without it is played without any of that. 2: muskets start fires too. 3: nothing catches fire in the rain, and random battles have weather. 4: night falls in the longer battles. 5: random battles start at any time of day, and Chickamauga and Atlanta stay dark to the end. 6: rain puts fires out, and random battles can start with one. 7: the weather changes. 8: an ambulance's supplies go by the size of its army. 9: men in stumps and wire are hit harder. */
   fires?: boolean | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+  /** Fought since a unit that got away counts as still in its army. */
+  away?: boolean;
   /** Watched in historical mode, by its rules for fires. */
   historical?: boolean;
   /** The name of the campaign it was part of. */
@@ -88,7 +90,7 @@ export class Recorder {
   constructor(state: GameState, how: HowFought, soFar?: Replay) {
     this.difficulty = getDifficulty();
     this.replay = soFar ?? {
-      v: 1, when: 0, fires: state.sky ? 9 : 6, ...how, difficulty: this.difficulty, seed: state.rngState, map: state.scenario.map, labels: state.scenario.labels, objectives: state.scenario.objectives, turnLimit: Number.isFinite(state.scenario.turnLimit) ? state.scenario.turnLimit : 0, computer: state.computer,
+      v: 1, when: 0, fires: state.sky ? 9 : 6, away: !state.scenario.oldAway, ...how, difficulty: this.difficulty, seed: state.rngState, map: state.scenario.map, labels: state.scenario.labels, objectives: state.scenario.objectives, turnLimit: Number.isFinite(state.scenario.turnLimit) ? state.scenario.turnLimit : 0, computer: state.computer,
       veterans: state.scenario.veterans, careers: state.scenario.careers, ids: state.units.map((u) => u.id), start: state.units.flatMap((u) => [u.x, u.y, u.hp]), fielded: { ...state.fielded }, steps: [], result: null, turn: 1,
     };
     this.replay.ids.forEach((id, i) => this.number.set(id, i));
@@ -221,7 +223,7 @@ export class Player {
     if (rules < 5 && NIGHTS_BEFORE[r.battle]) sc = { ...sc, nights: NIGHTS_BEFORE[r.battle] };
     if (rules < 4) sc = { ...sc, nights: undefined };
     if (rules < 3 && isRandomBattle(r.battle)) sc = { ...sc, dryWoods: undefined, storm: undefined };
-    sc = { ...sc, asItWas: r.historical, oldAid: rules < 8 || undefined, oldWire: rules < 9 || undefined, fireRules: rules >= 6 ? undefined : (Math.min(rules, 3) as 0 | 1 | 2 | 3), ...(rules < 6 ? { startFires: undefined } : {}), turnLimit: r.turnLimit || Infinity, veterans: r.veterans, careers: r.careers };
+    sc = { ...sc, asItWas: r.historical, oldAid: rules < 8 || undefined, oldAway: !r.away || undefined, oldWire: rules < 9 || undefined, fireRules: rules >= 6 ? undefined : (Math.min(rules, 3) as 0 | 1 | 2 | 3), ...(rules < 6 ? { startFires: undefined } : {}), turnLimit: r.turnLimit || Infinity, veterans: r.veterans, careers: r.careers };
     let state: GameState;
     try {
       state = createGame(sc, r.seed, r.extra ?? []);

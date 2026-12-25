@@ -300,6 +300,8 @@ export interface Scenario {
   fireRules?: 0 | 1 | 2 | 3;
   /** A replay from before ambulances had supplies by the size of their army (0.5.2): 1 health each time they tend. */
   oldAid?: boolean;
+  /** For replays from when a unit that got away no longer counted toward its army. */
+  oldAway?: boolean;
   /** A replay from before stumps and wire made men easier to hit (0.5.6). */
   oldWire?: boolean;
   /** Tiles that are on fire when the battle starts. */
@@ -518,6 +520,8 @@ export interface GameState {
   raftTrip?: { turn: number; took: number };
   /** Ids of units that have left the map by its way off (Scenario.exit). */
   escaped: string[];
+  /** The strength that got away with them, for each side: safe, so it counts as still in the army (shareLeft in rules.ts). */
+  away?: Partial<Record<Side, number>>;
   /** The side the computer plays against a human, for the difficulty setting; unset when there is no such side. */
   computer?: Side;
   /** The difficulty a replay was played at, in place of the one set now (replay.ts). */

@@ -3,7 +3,7 @@
 
 import { UNIT_STATS } from './data';
 import type { End } from './lookahead';
-import { hasFallen, canRout, comingArrivals, contestHolder, fights, inLine, manhattan, strength } from './rules';
+import { armyLeft, hasFallen, canRout, comingArrivals, contestHolder, fights, inLine, manhattan, shareLeft, strength } from './rules';
 import type { GameState, Side } from './types';
 
 const SIDES: Side[] = ['union', 'confederate'];
@@ -43,7 +43,8 @@ export function breakingPoint(state: GameState, side: Side): string {
   const below = state.scenario.routThreshold[side];
   if (!below) return 'Will not break or rout';
   const left = strength(state, side);
-  const lose = Math.max(0, left - below * state.fielded[side]);
+  const army = armyLeft(state, side);
+  const lose = Math.max(0, army.left - below * army.of);
   const units = state.units.filter((u) => u.side === side && inLine(u, state.scenario)).length;
   const health = Math.max(1, Math.ceil(lose / 10));
   const average = Math.max(1, Math.round((lose * units) / Math.max(1, left)));
@@ -57,7 +58,7 @@ export function why(state: GameState, ends: readonly End[] | null): string[] {
   const out = [`${ends?.length ? played([...ends]) : 'So far this goes only by what is on the field.'}\n`];
   out.push(
     SIDES.map((s) => {
-      const left = Math.round((100 * strength(state, s)) / Math.max(1, state.fielded[s]));
+      const left = Math.round(100 * shareLeft(state, s));
       return `${ARMY[s]} army: ${left}% left${sc.annihilation ? '' : `, breaks below ${Math.round(sc.routThreshold[s] * 100)}%`}.`;
     }).join('\n'),
   );

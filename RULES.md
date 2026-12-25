@@ -296,7 +296,7 @@ Hot shot can set the barracks alight. Infantry and engineers of the fort can put
 A battle ends at once when one of these is true:
 
 1. **The objectives are held:** a side holds every place it needs, and the other side did not win one back on its next turn ([the counterattack](#winning-by-objectives-and-the-counterattack)).
-2. **An army breaks:** the health it has left falls below its mark, as a share of all it has brought to the field so far. Reinforcements count from when they arrive. Engineers, signal corps and units that cannot fight do not count, nor do ships, except in a battle of ships.
+2. **An army breaks:** the health it has left falls below its mark, as a share of all it has brought to the field so far. Reinforcements count from when they arrive, and units that got off the map in time count as still there, with the health they left with. Engineers, signal corps and units that cannot fight do not count, nor do ships, except in a battle of ships.
 3. **An army is wiped out:** it has no infantry, cavalry, guns or sharpshooters left on the map. That is a loss even with reinforcements still on the way. The units that do not count toward breaking do not save it.
 4. **A special goal** is met or lost: units that get off the map, wagons, civilians or a flagship to be kept safe, or a fort to be kept from burning.
 5. **Time runs out:** after the last turn the side named in [the table](#14-the-battles) wins. Where a place is contested, it is whoever stands on it, or else whoever has more health within 2 tiles of it.
@@ -379,7 +379,7 @@ First: who moves first, U for the Union and C for the Confederates.
 | Port Hudson | U | 14 | Confederates | 18% | 20% | Union: take Commissary Hill or Port Hudson |
 | Brandy Station | U | 14 | whoever holds it | 30% | 20% | Both: hold Fleetwood Hill at the end |
 | Gettysburg | C | 17 | Union | 21% | 17% | Confederates: take Cemetery Hill |
-| Williamsport | C | 15 | Union | never | 10% | Confederates: get 4 of 12 units off the map (The guns and the main body) |
+| Williamsport | C | 15 | Union | never | 20% | Confederates: get 4 of 12 units off the map (The guns and the main body) |
 | Fort Wagner | U | 12 | Confederates | 15% | never | Union: take Battery Wagner |
 | Chickamauga | U | 17 | Union | 5% | 10% | Confederates: take Snodgrass Hill |
 | Chattanooga | U | 14 | Confederates | 30% | 15% | Union: hold Bragg's headquarters and Cravens house |
@@ -405,7 +405,7 @@ First: who moves first, U for the Union and C for the Confederates.
 | Second Fort Fisher | U | 12 | Confederates | 25% | 15% | Union: take the magazine |
 | Bentonville | U | 12 | whoever holds it | 10% | 10% | Both: hold the Morris farm at the end |
 | Five Forks | U | 14 | Confederates | 16% | 5% | Union: take Five Forks |
-| Sailor's Creek | C | 12 | Union | 10% | 10% | Confederates: get 8 units off the map (Lee's rear guard) |
+| Sailor's Creek | C | 12 | Union | 10% | 42% | Confederates: get 8 units off the map (Lee's rear guard) |
 | Appomattox Court House | C | 9 | Union | 12% | 10% | Confederates: take the crossroads |
 
 ### Conditions of single battles

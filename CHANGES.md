@@ -2,6 +2,10 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.5.16
+
+- A unit that gets off the map in time no longer brings its army closer to breaking: it counts as still there, with the health it left with. Lee's armies at Sailor's Creek and Williamsport now break sooner from what they really lose
+
 ## 0.5.14
 
 - Random battles are off for now. They are being reworked, and will be back soon

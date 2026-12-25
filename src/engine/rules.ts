@@ -938,6 +938,18 @@ export function strength(state: GameState, side: Side): number {
   return state.units.filter((u) => u.side === side && inLine(u, state.scenario)).reduce((s, u) => s + u.hp, 0);
 }
 
+/** What a side has left, those who got away included, and what that is a share of. */
+export function armyLeft(state: GameState, side: Side): { left: number; of: number } {
+  const away = state.away?.[side] ?? 0;
+  return { left: strength(state, side) + away, of: state.fielded[side] + away };
+}
+
+/** The share of its army that a side has left, 0-1. A unit getting away does not change it. */
+export function shareLeft(state: GameState, side: Side): number {
+  const { left, of } = armyLeft(state, side);
+  return of ? left / of : 0;
+}
+
 /** Whose the contested place is: whoever stands on it, or failing that has more strength within 2 tiles of it. */
 export function contestHolder(state: GameState): Side | null {
   const c = state.scenario.contest;
@@ -1008,8 +1020,11 @@ export function escape(state: GameState, u: Unit): void {
   if (onRaft(state, u)) state.raftTrip = { turn: state.turn, took: state.raftTrip?.turn === state.turn ? state.raftTrip.took + 1 : 1 };
   state.units = state.units.filter((v) => v !== u);
   state.escaped.push(u.id);
-  // what has got away no longer counts toward the army left on the field, for or against it
-  if (inLine(u, state.scenario)) state.fielded[u.side] = Math.max(0, state.fielded[u.side] - u.hp);
+  // no longer on the field, but not lost to the army either
+  if (inLine(u, state.scenario)) {
+    state.fielded[u.side] = Math.max(0, state.fielded[u.side] - u.hp);
+    if (!state.scenario.oldAway) state.away = { ...state.away, [u.side]: (state.away?.[u.side] ?? 0) + u.hp };
+  }
   state.log.push(state.scenario.exit?.did ? `${u.name} ${state.scenario.exit.did}.` : `${u.name} gets away.`);
   checkVictory(state);
 }
@@ -1141,7 +1156,8 @@ export function checkVictory(state: GameState): void {
       };
       return;
     }
-    if (canRout(state, side) && left < sc.routThreshold[side] * state.fielded[side]) {
+    const army = armyLeft(state, side);
+    if (canRout(state, side) && army.left < sc.routThreshold[side] * army.of) {
       state.result = {
         winner: otherSide(side),
         reason: 'rout',

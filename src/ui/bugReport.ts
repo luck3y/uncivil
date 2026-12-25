@@ -2,7 +2,7 @@
 // Reports go to a Google Form: the player writes what happened, and the game adds what it knows.
 
 import { campaigns } from '../campaign';
-import { strength } from '../engine/rules';
+import { shareLeft } from '../engine/rules';
 import type { GameState } from '../engine/types';
 import { medalFor } from '../medals';
 import { planOf } from '../scenario/campaigns';
@@ -87,7 +87,7 @@ function records(id: string): string[] {
 
 function details() {
   const s = lastBattle;
-  const left = (side: 'union' | 'confederate') => (s ? Math.round((100 * strength(s, side)) / Math.max(1, s.fielded[side])) : 0);
+  const left = (side: 'union' | 'confederate') => (s ? Math.round(100 * shareLeft(s, side)) : 0);
   const about = s
     ? [`Left: Union ${left('union')}%, Confederate ${left('confederate')}%`, `Crab: ${s.crabbed ? 'yes' : 'no'}`, ...records(s.scenario.id), `Also happened: ${facts.join('; ') || 'nothing'}`, `Battles before it: ${earlier.join('; ') || 'none'}`]
     : [];

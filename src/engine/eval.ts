@@ -4,7 +4,7 @@
 // at nightfall. The weights were fitted to computer-vs-computer battles by scripts/evalfit.ts.
 
 import { UNIT_STATS } from './data';
-import { awayCount, hasFallen, contestHolder, dueTurn, fights, inLine, manhattan, pendingReinforcements, scattered, strength } from './rules';
+import { armyLeft, awayCount, hasFallen, contestHolder, dueTurn, fights, inLine, manhattan, pendingReinforcements, scattered, strength } from './rules';
 import type { GameState, Side } from './types';
 
 const sign = (s: Side): number => (s === 'union' ? 1 : -1);
@@ -23,10 +23,11 @@ function coming(state: GameState, side: Side): number {
 /** How far a side is from breaking: 1 at full strength, 0 at its rout threshold. Men still to come count. */
 function margin(state: GameState, side: Side): number {
   const extra = coming(state, side);
-  const fielded = state.fielded[side] + extra;
+  const army = armyLeft(state, side);
+  const fielded = army.of + extra;
   if (fielded <= 0) return 0;
   const thr = state.scenario.annihilation ? 0 : state.scenario.routThreshold[side];
-  const left = (strength(state, side) + extra) / fielded;
+  const left = (army.left + extra) / fielded;
   return Math.max(0, Math.min(1, (left - thr) / (1 - thr)));
 }
 

@@ -117,8 +117,9 @@ it('a ferry takes one unit, not engineers, and has to come back; the computer bu
 });
 
 it('an army that leaves its trenches at once and runs for the ferry does not get away', () => {
-  const winners = [1200, 1201, 1202].map((seed) => run(seed).result?.winner);
-  expect(winners.filter((w) => w === 'union').length).toBeGreaterThanOrEqual(2);
+  // it loses about three in four, and fewer games than this can go the other way by luck
+  const winners = Array.from({ length: 9 }, (_, i) => run(1200 + i).result?.winner);
+  expect(winners.filter((w) => w === 'union').length).toBeGreaterThanOrEqual(6);
 }, 60000);
 
 it('outlines the landing and the bridge that are to be built, tile by tile until they are', () => {

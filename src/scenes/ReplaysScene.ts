@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
-import { ADVANCED_RULES, LOOSE_RULES, strength, VIEW_RULES } from '../engine/rules';
+import { ADVANCED_RULES, LOOSE_RULES, shareLeft, VIEW_RULES } from '../engine/rules';
 import type { GameState, Side } from '../engine/types';
 import { endOf, type Replay } from '../replay';
 import { dropReplay, fileName, keepReplay, KEPT, readReplay, replayFile, replays } from '../replays';
@@ -298,7 +298,7 @@ export class ReplaysScene extends Phaser.Scene {
     text(outcome(r), large, r.result ? SIDE_COLORS[r.result.winner].css : FAINT, 'bold', 4);
     text(r.result ? `${SIDE_COLORS[r.result.winner].name} victory on turn ${r.turn}. ${inTime(r.result.detail)}` : `It stopped on turn ${r.turn}.`, plain);
     if (end) {
-      const left = (s: Side) => `${SIDE_COLORS[s].name}: ${Math.round((100 * strength(end, s)) / Math.max(1, end.fielded[s]))}% still standing`;
+      const left = (s: Side) => `${SIDE_COLORS[s].name}: ${Math.round(100 * shareLeft(end, s))}% still standing`;
       text(`${left('union')}\n${left('confederate')}`, plain);
     }
     text(`${played(r)}.${r.campaign ? `\nCampaign: ${r.campaign}` : ''}`, plain);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { performAction } from '../src/engine/actions';
-import { backTo, momentOf, packState } from '../src/engine/keep';
-import { attack, awaitsOrders, canCounter, capture, computeDamage, createGame, endTurn, forecast, moveUnit, reachableTiles, STANDARD_RULES, strength, stunChance, targetsFrom } from '../src/engine/rules';
+import { backTo, momentOf, packState, unpackState } from '../src/engine/keep';
+import { attack, awaitsOrders, canCounter, capture, checkVictory, computeDamage, createGame, endTurn, forecast, moveUnit, reachableTiles, shareLeft, STANDARD_RULES, strength, stunChance, targetsFrom } from '../src/engine/rules';
 import { TERRAIN, trapped, UNIT_STATS } from '../src/engine/data';
 import { nextAIAction } from '../src/engine/ai';
 import { BATTLES } from '../src/scenario/index';
@@ -428,6 +428,41 @@ describe('turns and winning', () => {
     expect(s.result).toBeNull();
     performAction(s, { unitId: 'b', to: { x: 0, y: 1 }, then: 'wait' });
     expect(s.result).toMatchObject({ winner: 'union', reason: 'objective' });
+  });
+});
+
+describe('an army whose units get away', () => {
+  // two of five are gone already, and one more leaves with all its health
+  const start = (more: Parameters<typeof field>[2] = {}) => {
+    const s = field(open(5), [u('a', 'union', 1, 0), u('b', 'union', 1, 1), u('foe', 'confederate', 4, 2)], { exit: { side: 'union', x: 0, need: 4, what: 'The army' }, routThreshold: { union: 0.35, confederate: 0 }, ...more });
+    s.fielded.union = 500;
+    return s;
+  };
+  const leave = (s: ReturnType<typeof field>) => performAction(s, { unitId: 'a', to: { x: 0, y: 0 }, then: 'wait' });
+
+  it('is no closer to breaking for it, now or in a saved battle', () => {
+    const s = start();
+    expect(shareLeft(s, 'union')).toBeCloseTo(0.4);
+    expect(leave(s).escaped).toBe(true);
+    expect(s.result).toBeNull();
+    expect(shareLeft(s, 'union')).toBeCloseTo(0.4);
+    const again = start();
+    unpackState(again, packState(s));
+    expect(shareLeft(again, 'union')).toBeCloseTo(0.4);
+  });
+
+  it('still breaks from what is lost after that', () => {
+    const s = start();
+    leave(s);
+    the(s, 'b').hp = 70;
+    checkVictory(s);
+    expect(s.result).toMatchObject({ winner: 'confederate', reason: 'rout' });
+  });
+
+  it('broke in replays from before', () => {
+    const s = start({ oldAway: true });
+    leave(s);
+    expect(s.result).toMatchObject({ winner: 'confederate', reason: 'rout' });
   });
 });
 

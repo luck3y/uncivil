@@ -84,7 +84,7 @@ export const WILLIAMSPORT: Scenario = {
   turnLimitWinner: 'union',
   nights: [11, 12, 13],
   // Meade's army is too large to be broken here: it is the river that decides
-  routThreshold: { union: 0, confederate: 0.1 },
+  routThreshold: { union: 0, confederate: 0.2 },
   objectives: [],
   exit: { side: 'confederate', x: 0, by: 'the west edge', need: 4, units: STARS, what: 'The guns and the main body' },
   nightfall: "The sun is up on the 14th, and most of Lee's army is still on the wrong side of the Potomac. It has nowhere left to go.",
@@ -202,7 +202,7 @@ export const WILLIAMSPORT: Scenario = {
       'Only the 12 units with a star count for him: his guns, the wagons of the wounded, and the divisions of Ewell and Longstreet. A. P. Hill and the cavalry are there to buy them time.',
       'His trenches run along Salisbury Ridge, behind Marsh Run. There are gaps in them, and he has pioneers to fill them.',
       'You have six brigades of cavalry here from the start. The infantry comes up from the east on turns 2 to 5. Whoever gets to the ferry landing stops the ferry.',
-      'VICTORY: Destroy 9 of the 12 units with a star, or let fewer than 4 of them leave before turn 15 is over, or break the army (reduce it below 10% strength).',
+      'VICTORY: Destroy 9 of the 12 units with a star, or let fewer than 4 of them leave before turn 15 is over, or break the army (reduce it below 20% strength, counting those who got away).',
       'DEFEAT: Let 4 of them leave, or lose your whole army. It cannot be broken otherwise.',
     ],
     confederate: [
@@ -213,7 +213,7 @@ export const WILLIAMSPORT: Scenario = {
       'Only the 12 units with a star count: the guns, the wagons of the wounded, and the divisions of Ewell and Longstreet. A. P. Hill and the cavalry are your rear guard.',
       'Dig in on Salisbury Ridge, and hold it while the ferry works. With the pioneers, choose Dig in or Spiked Logs and drag along the ridge to have them do the whole line. An army that leaves the ridge at once is caught on the bank, waiting for its boat.',
       'VICTORY: Get 4 units with a star over the river within 15 turns. The Union army is too large to be broken: only destroying all of it would do.',
-      'DEFEAT: Lose 9 units with a star, have fewer than 4 over by the end of turn 15, or fall below 10% strength.',
+      'DEFEAT: Lose 9 units with a star, have fewer than 4 over by the end of turn 15, or fall below 20% strength, counting those who got away.',
     ],
   },
 
