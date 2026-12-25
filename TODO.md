@@ -50,16 +50,20 @@ Questions that came up during the work, with what was chosen meanwhile. Nothing 
   - The animated scenes that open each campaign are in `src/scenario/openings.ts`, and `src/ui/interlude.ts` plays them. A new campaign needs its own there, and so does one whose battles change. The front page after them is in `src/scenario/meanwhile.ts`.
 - [ ] **First Bull Run: it's all right to lose** (luck3y, December 2026). Tell the player so before the battle: the Union army really lost it, and the campaign goes on. Then work out better outcomes than won or lost, based on what happens in the fight. The idea for every battle is **better than history**, next.
 - [ ] *An idea, not decided (luck3y):* **better than history.** For battles an army really lost, a defeat could count as a success if it is not too bad a one: more of the army kept than the real general kept, or a longer stand. Each battle would need its own target. Play Army of the Potomac I first, to see whether its early defeats feel bad enough to need it.
-- [ ] **Branching battles:** winning some battles opens others, beyond the plain East/West choice of campaigns with battles in both.
 - [ ] **Losses carry over** often hits its 60% floor in computer-vs-computer campaigns (the battles are bloody). Tune `WEAR` and `MIN_READY` after some real play.
 - [ ] Balance the battles with the campaign rules on: veterans and promotions make the winning side stronger over time.
 
 ## The engine
-
-- [ ] **Take out what belongs to the Civil War**, so that the core can serve games in other settings with art and sound of their own. As a piece of work of its own right before the next setting starts, probably Rome: a second one shows best where the line goes. To separate: the scenarios and the history, the two sides (`union` and `confederate` are all through the code), the kinds of units, the art and the sound, the dialog, and the color filters, which are fitted to this game's colors.
 
 - [ ] **Which target a unit picks** (luck3y). Work out each kind of unit's priorities from the targets it has: guns on guns or on a full brigade, sharpshooters on crews and officers, who is about to break, who holds an objective. For now a unit on guard attacks whoever it hurts most (`guardTarget` in `rules.ts`), and the computer weighs its attacks by rules of its own (`ai.ts`). One set of priorities could serve both.
 
 ## Testing
 
 - [ ] **More tests of the screens** (`e2e/`, with Playwright): the options, one by one. The others open every screen, and play battles (with a mouse, a controller and on a phone), a campaign battle from the map and back, and the tutorial, and save a video.
+
+## Dropped for now
+
+luck3y's choice, December 2026. Not to be proposed again; luck3y brings them up if they are wanted.
+
+- **Branching battles:** winning some battles opens others.
+- **Taking the Civil War out of the engine**, so that the core can serve a game in another setting, such as Rome.
