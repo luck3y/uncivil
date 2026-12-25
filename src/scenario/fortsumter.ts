@@ -239,7 +239,7 @@ export const FORT_SUMTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn >= 7 && (s.blaze?.length ?? 0) >= 2,
       lines: [
-        { speaker: 'narrator', text: 'Smoke is pouring out of the fort, and still it fires. Every time it does, the Confederate gunners stand on their own parapets and cheer it.', places: ['Fort Sumter'] },
+        { speaker: 'narrator', text: 'Smoke is pouring out of the fort, and still they keep firing. Every time they do, the Confederate gunners stand on their own parapets and cheer them.', places: ['Fort Sumter'] },
         { speaker: 'rsripley', text: 'They are cheering the enemy, General.', to: 'beauregard' },
         { speaker: 'beauregard', text: 'So was I.', to: 'rsripley' },
       ],
@@ -276,7 +276,7 @@ export const FORT_SUMTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 9,
       lines: [
-        { speaker: 'wigfall', text: 'I am going over there to ask for their surrender.', places: ['Fort Sumter'] },
+        { speaker: 'wigfall', text: 'I am going over to Fort Sumter to ask for their surrender.', places: ['Fort Sumter'] },
         { speaker: 'beauregard', text: 'Who sent him?' },
         { speaker: 'narrator', text: 'Nobody had. The colonel took a small boat, with a white handkerchief tied to his sword, through the fire of his own side.' },
       ],
