@@ -472,7 +472,7 @@ A random battle starts before dawn, at dawn, in the morning, at noon, in the aft
 | Franklin | Night on turns 8 to 14: fire from more than 1 tile away does 40% less. The Confederates cannot break while reinforcements are still to come |
 | Second Fort Fisher | Night on turns 6 to 12: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
 | Bentonville | Night on turns 11 and 12: fire from more than 1 tile away does 40% less. Neither side can break while reinforcements are still to come |
-| Five Forks | Night on turn 5: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+| Five Forks | Night on turn 5: fire from more than 1 tile away does 40% less. Nobody commands the Confederates on turns 10 to 12: every unit of theirs goes 1 tile less, but at least 1, and George Pickett and Fitzhugh Lee give no advantage. The Union cannot break while reinforcements are still to come |
 | Sailor's Creek | Night on turn 12: fire from more than 1 tile away does 40% less. Neither side can break while reinforcements are still to come |
 | Appomattox Court House | Fog until turn 2: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
 

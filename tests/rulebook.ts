@@ -106,6 +106,10 @@ function conditions(): string {
     if (b.nights) says.push(`Night on ${turnsInWords(b.nights)}: fire from more than 1 tile away does ${pct(NIGHT_CUT)} less`);
     if (b.storm) says.push(`Rain from turn ${b.storm.from}: return fire, and fire from more than 1 tile away, does ${pct(b.storm.cut)} less`);
     if (b.rocks) says.push(`${b.rocks.units.length} ${b.units.find((u) => u.id === b.rocks!.units[0])!.side === 'union' ? 'Union' : 'Confederate'} units are out of cartridges on turns ${b.rocks.from} to ${b.rocks.until} and throw rocks: they fight only what is beside them, for ${pct(1 - BAYONET)} less`);
+    if (b.leaderless) {
+      const { side, people, from, until } = b.leaderless;
+      says.push(`Nobody commands the ${side === 'union' ? 'Union' : 'Confederates'} on ${turnsInWords(Array.from({ length: until - from + 1 }, (_, i) => from + i))}: every unit of theirs goes 1 tile less, but at least 1, and ${people.map((id) => b.characters.find((c) => c.id === id)!.name).join(' and ')} give no advantage`);
+    }
     if (b.allDig) says.push(`From turn ${b.allDig} infantry of both sides can dig earthworks where it stands, as engineers do`);
     if (b.hitched) says.push(`${b.hitched.units.map((id) => b.units.find((u) => u.id === id)!.name).join(' and ')} cannot fire on ${turnsInWords(Array.from({ length: b.hitched.until - b.hitched.from + 1 }, (_, i) => b.hitched!.from + i))}`);
     if (b.cannonade) says.push(`A great cannonade on ${turnsInWords(Array.from({ length: b.cannonade.until - b.cannonade.from + 1 }, (_, i) => b.cannonade!.from + i))}: ${b.cannonade.side === 'union' ? 'Union' : 'Confederate'} artillery and horse artillery reaches 1 tile farther, and every hit stuns`);

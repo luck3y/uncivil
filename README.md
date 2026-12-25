@@ -777,6 +777,7 @@ Nobody won the real battle, so here either side can win by taking a place.
 - **Union** wins by capturing Five Forks, or by breaking the Confederate force (below 5%).
 - **Confederates** win by holding Five Forks through turn 14, or by breaking the Union force (below 16%).
 - Union reinforcements arrive on turns 2, 5, 6 and 7. The Confederates get none. The Union force cannot be broken before the last of them arrive.
+- On turns 10 to 12 Pickett and Fitzhugh Lee are at the shad bake: every Confederate unit goes 1 tile less, and the two give no bonus (`leaderless` in the scenario).
 - Both sides have ambulances.
 
 #### Sailor's Creek

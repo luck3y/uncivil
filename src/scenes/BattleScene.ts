@@ -128,7 +128,7 @@ import { CROP, makeNewspaper, makePortrait } from '../ui/portraits';
 import { shake } from '../ui/shake';
 import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getTurnSpeed, inTime, TURN_SPEEDS, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
 import { commandLine } from '../scenario/command';
-import { bonusFor, BONUS_EFFECT, commanderOf, PROMOTION_BONUS, standsFirm, chargeOf } from '../engine/bonus';
+import { bonusFor, BONUS_EFFECT, commanderOf, PROMOTION_BONUS, standsFirm, chargeOf, isLeaderless } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag, type CorpsEntry } from '../ui/corps';
 import { labelVersion, setOwnSide } from '../ui/labelColors';
 import { labelKinds } from '../ui/labelKinds';
@@ -3709,6 +3709,7 @@ export class BattleScene extends Phaser.Scene {
       const volleys = volleysLeft(this.state, focus);
       const charge = chargeOf(this.state, focus);
       if (charge) out.push(`Bayonet charge to turn ${charge.until}: 1 tile farther, +${Math.round(charge.more * 100)}% damage to the next tile, and no counterattack from there`);
+      if (isLeaderless(this.state, focus.side)) out.push(`Nobody is in command, to turn ${this.state.scenario.leaderless!.until}: 1 tile less`);
       if (isHitched(this.state, focus)) out.push(`On the road, hitched to the horses: cannot fire before turn ${this.state.scenario.hitched!.until + 1}`);
       if (inCannonade(this.state, focus)) out.push(`The great cannonade, to turn ${this.state.scenario.cannonade!.until}: +1 range, and every hit stuns`);
       if (throwsRocks(this.state, focus)) out.push(`Out of cartridges, throws rocks to turn ${this.state.scenario.rocks!.until}: half damage, and only up close`);

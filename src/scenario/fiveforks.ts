@@ -69,6 +69,8 @@ export const FIVE_FORKS: Scenario = {
   nights: [5],
   noRoutWhileWaiting: ['union'],
   routThreshold: { union: 0.16, confederate: 0.05 },
+  // Real: Pickett and Fitzhugh Lee were at a shad bake behind Hatcher's Run when the attack came, had told nobody, and heard nothing.
+  leaderless: { side: 'confederate', people: ['pickett', 'fitzlee'], from: 10, until: 12 },
   objectives: [{ id: 'forks', name: 'Five Forks', x: 9, y: 4, owner: 'confederate', capturedBy: 'union' }],
 
   units: [
@@ -158,6 +160,7 @@ export const FIVE_FORKS: Scenario = {
       "You are Maj. Gen. Philip Sheridan. Your cavalry is around Dinwiddie Court House, at the bottom of the map. Take the crossroads at Five Forks, near the top, and General Lee loses his last railroad and must give up Richmond.",
       'On the first day you are outnumbered. Keep your horsemen alive until help comes.',
       'Maj. Gen. George Custer\'s horsemen arrive on turn 2. The infantry of Maj. Gen. Gouverneur Warren\'s Fifth Corps arrives in the east on turns 5 to 7.',
+      'On turns 10 to 12 the Confederate generals are away from their men, at a fish dinner. Their units are slow to move then, so have your infantry at the breastworks by turn 10.',
       'The weak spot in the Confederate log breastworks is the angle, where they bend back at their east end.',
       'VICTORY: If your infantry captures Five Forks (which takes two or more turns), or you break the Confederate force (reduce it below 5% strength), then you have won.',
       'DEFEAT: If you fail to win within 14 turns, or fall below 16% strength after turn 7, then you will lose.',
@@ -166,6 +169,7 @@ export const FIVE_FORKS: Scenario = {
       "You are Maj. Gen. George Pickett, with the last men General Lee can spare. If the crossroads at Five Forks falls, so does the railroad behind it, and then Richmond.",
       'You get no reinforcements. The Union general Philip Sheridan gets thirteen brigades, most of them on turns 5 to 7.',
       'On the first day you are the stronger side. Hit his cavalry then, at the bottom of the map, but be back behind your log breastworks at Five Forks when the Union infantry comes on turn 5.',
+      'On turns 10 to 12 you will be at a fish dinner behind the lines, and nobody commands in your place. Every unit goes 1 tile less then, so put each one where it has to fight before turn 10.',
       'VICTORY: If you hold Five Forks for 14 turns, or break the Union force (reduce it below 16% strength after turn 7), then you have won.',
       'DEFEAT: If you lose Five Forks, or fall below 5% strength, then the railroad is lost and you will lose.',
     ],
@@ -228,7 +232,7 @@ export const FIVE_FORKS: Scenario = {
       lines: [
         { speaker: 'fitzlee', text: "General Rosser has caught some shad, and he is baking them on the other side of Hatcher's Run. Are you coming, General Pickett?", aside: '(Shad are a kind of fish, a spring favorite in Virginia.)', from: { x: 11, y: 1 } },
         { speaker: 'pickett', text: 'It is quiet enough here. Why not?' },
-        { speaker: 'narrator', text: 'They tell nobody where they are going. For the next few hours, no one is in command at Five Forks.' },
+        { speaker: 'narrator', text: 'They tell nobody where they are going. For the next few hours, no one is in command at Five Forks.', aside: '(On turns 10 to 12 every Confederate unit goes 1 tile less, and General Pickett gives his men no advantage.)' },
       ],
     },
     {
@@ -238,6 +242,7 @@ export const FIVE_FORKS: Scenario = {
       lines: [
         { speaker: 'narrator', text: 'It is a quarter past four. In the real battle the Union map was wrong, and two of General Warren\'s three divisions marched straight past the end of the Confederate line.' },
         { speaker: 'warren', text: "General Crawford's division is too far to the right! I will fetch it back myself.", to: '' },
+        { speaker: 'sheridan', text: 'Nobody over there is giving any orders. This is the time to capture Five Forks!', to: 'warren', places: ['Five Forks'], aside: '(To the end of turn 12 every Confederate unit goes 1 tile less, and General Pickett gives his men no advantage.)' },
         { speaker: 'sheridan', text: 'Where is my battle flag? Come on, men! Go at them! Do not give them time to breathe!', to: '' },
       ],
     },

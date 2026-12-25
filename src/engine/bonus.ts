@@ -148,12 +148,19 @@ const commandsOf = (() => {
   };
 })();
 
+/** Whether nobody commands this side now, because the battle's story says so (Scenario.leaderless). */
+export function isLeaderless(state: GameState, side: Character['side']): boolean {
+  const l = state.scenario.leaderless;
+  return !!l && l.side === side && state.turn >= l.from && state.turn <= l.until;
+}
+
 /**
  * Whether a commander is on the field: in command of something there now, not yet to come, gone or replaced.
  * Someone the order of battle leaves out is there while one of their own units is.
  */
 function isPresent(state: GameState, ch: Character): boolean {
   const sc = state.scenario;
+  if (isLeaderless(state, ch.side) && sc.leaderless!.people.includes(ch.id)) return false;
   const theirs = commandsOf(state).filter(({ c, side }) => (!side || side === ch.side) && (sameMan(c.leader, ch.name) || successors(c).some((s) => sameMan(s.leader, ch.name))));
   const withTheirMen = () => !!ch.units?.some((id) => state.units.some((u) => u.id === id));
   if (!theirs.length) return withTheirMen();
@@ -210,4 +217,8 @@ export const chargeOf = (state: GameState, u: Pick<Unit, 'id' | 'side'>) =>
   u.side === state.active ? state.scenario.charges?.find((c) => state.turn >= c.from && state.turn <= c.until && c.units.includes(u.id)) : undefined;
 
 /** How far a unit can go in a turn, with what its commander adds: nowhere for a ship that is aground or at anchor. */
-export const moveOf = (state: GameState, u: Unit): number => state.scenario.aground?.includes(u.id) ? 0 : UNIT_STATS[u.type].move + (hasBonus(state, u, 'march') ? 1 : 0) + (chargeOf(state, u) ? 1 : 0);
+export function moveOf(state: GameState, u: Unit): number {
+  if (state.scenario.aground?.includes(u.id)) return 0;
+  const move = UNIT_STATS[u.type].move + (hasBonus(state, u, 'march') ? 1 : 0) + (chargeOf(state, u) ? 1 : 0);
+  return isLeaderless(state, u.side) && !state.scenario.asItWas ? Math.max(1, move - 1) : move;
+}
