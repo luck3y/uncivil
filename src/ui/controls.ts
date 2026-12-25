@@ -146,14 +146,18 @@ export type Heard = Pick<KeyboardEvent, 'preventDefault'> & { key?: string };
 const SET_OFF = 'action';
 
 /** Call `act` when the player does any of these actions in a scene, until the scene ends or the returned function is called. */
-export function onAction(scene: Phaser.Scene, ids: string | string[], act: (e: Heard) => void): () => void {
+let held = false;
+/** While something lies over the whole screen, only the actions that are its own (`always`) are heard. */
+export const holdActions = (on: boolean) => void (held = on);
+
+export function onAction(scene: Phaser.Scene, ids: string | string[], act: (e: Heard) => void, always = false): () => void {
   const keyboard = scene.input.keyboard;
   const list = [ids].flat();
   const pressed = (e: KeyboardEvent) => {
     const key = keyOf(e);
-    if (key && list.some((id) => keysOf(id).includes(key))) act(e);
+    if ((always || !held) && key && list.some((id) => keysOf(id).includes(key))) act(e);
   };
-  const setOff = (id: string) => list.includes(id) && act({ preventDefault: () => {} });
+  const setOff = (id: string) => (always || !held) && list.includes(id) && act({ preventDefault: () => {} });
   keyboard?.on('keydown', pressed).on(SET_OFF, setOff);
   return () => void keyboard?.off('keydown', pressed).off(SET_OFF, setOff);
 }

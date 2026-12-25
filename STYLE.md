@@ -38,6 +38,13 @@ Read this before writing or changing any order, narrator's line or dialog. The j
 - When a line is about units on the field, list them in its `units`: they are marked where they are at that moment.
 - If someone or something is not on the map, the line says where it is.
 
+## Names open the Gallery
+
+- **Wherever a text names somebody who is in the Gallery, the name is a link that opens their page over the screen:** orders,
+  dialog, narration, notes, newspapers, descriptions. A new place that shows text calls `linkPeople` (`src/ui/links.ts`).
+- The links find the names by themselves (`src/scenario/named.ts`). Write a rank or a first name where a family name could be
+  a word, a place or two people: "General Hill" is nobody for sure where both A. P. and D. H. Hill fight.
+
 ## What is said is true in the game
 
 - Ranges, turns, limits and unit names are the real ones, looked up in the code and not remembered. A unit is called what

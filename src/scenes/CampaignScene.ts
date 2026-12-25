@@ -22,6 +22,8 @@ import { awardCampaign, campaignMedal, MAX_STARS, starsIn, wonOrLost } from '../
 import { averageStars, makeCampaignMedal, makeStars, makeWarMedal } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
+import { linkPeople } from '../ui/links';
+import { popPerson, popupOpen } from '../ui/personPopup';
 import { makeButton, makeScrollbar, panel, plaque, type PlaqueLook } from '../ui/widgets';
 import { inWords, onTap } from '../ui/touch';
 import type { BattleOptions } from './BattleScene';
@@ -151,7 +153,7 @@ export class CampaignScene extends Phaser.Scene {
   }
 
   update() {
-    this.lens?.setVisible(!this.reading && !this.optionsOpen());
+    this.lens?.setVisible(!this.reading && !popupOpen() && !this.optionsOpen());
   }
 
   /** The scenes and the newspaper that opened the campaign, again. */
@@ -247,6 +249,7 @@ export class CampaignScene extends Phaser.Scene {
       says,
       makeButton(this, x + w - 246, below + 32, 226, 50, button, close, { look: 'gold', fontSize: 19 }),
     ]);
+    linkPeople(this, layer, says, null, (p) => popPerson(this, p));
     const deaf = onAction(this, 'next', close);
   }
 
@@ -485,17 +488,26 @@ export class CampaignScene extends Phaser.Scene {
     const story = this.text(SX + 26, TOP, body.join('\n\n'), 18).setWordWrapWidth(SW - 52);
     const ROOM = phone ? PHONE_BOTTOM - 116 - TOP - (past || (waiting?.campaign && waiting.id === next.id) ? 94 : 0) : past ? 372 : 430;
     for (const size of phone ? [21, 20] : [19, 18, 17, 16]) if (story.setFontSize(size).setLineSpacing(size > 17 ? 3 : 1).height <= ROOM) break;
+    const names = this.add.container(0, 0);
+    const link = (rows?: [number, number]) => {
+      names.removeAll(true);
+      linkPeople(this, names, story, shown, (p) => this.reading || popPerson(this, p), rows);
+    };
     // with more to say than fits at a readable size, it scrolls
-    if (story.height > ROOM) {
+    if (story.height <= ROOM) link();
+    else {
       story.setWordWrapWidth(SW - 52 - 40);
       // by whole lines, so that none is cut in half
       const total = story.getWrappedText().length;
       const line = (story.height + story.lineSpacing) / total;
       const visible = Math.floor(ROOM / line);
-      const show = (row: number) => story.setY(TOP - row * line).setCrop(0, row * line, story.width, visible * line);
+      const show = (row: number) => {
+        story.setY(TOP - row * line).setCrop(0, row * line, story.width, visible * line);
+        link([row, row + visible]);
+      };
       show(0);
       // the wheel is for whatever the pointer is over: the map zooms with it
-      makeScrollbar(this, SX + SW - 56, TOP, ROOM, { total, visible, onScroll: show, drag: SW - 60, paused: () => this.reading || this.input.activePointer.x + (phone?.left ?? 0) < SX });
+      makeScrollbar(this, SX + SW - 56, TOP, ROOM, { total, visible, onScroll: show, drag: SW - 60, paused: () => this.reading || popupOpen() || this.input.activePointer.x + (phone?.left ?? 0) < SX });
     }
 
     if (past) {

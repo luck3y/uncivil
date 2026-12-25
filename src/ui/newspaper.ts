@@ -5,10 +5,13 @@ import { sfx } from '../audio/sfx';
 import type { BattleRecord } from '../campaign';
 import type { Scenario, Side } from '../engine/types';
 import { battlesIn } from '../scenario/campaigns';
+import { findBattle } from '../scenario/index';
 import { MEANWHILE } from '../scenario/meanwhile';
 import { CAMPAIGN_OPENING, PAPERS, SUMTER_PRINT, type PaperPicture } from '../scenario/papers';
 import { engraving, sheet, type } from './paperArt';
 import { GAME_H, GAME_W, lettering, SIDE_COLORS } from './theme';
+import { linkPeople } from './links';
+import { popPerson } from './personPopup';
 import { makeButton } from './widgets';
 import { wanted as onPhone } from './phoneView';
 import { onAction } from './controls';
@@ -174,7 +177,7 @@ export async function loadPictures(scene: Phaser.Scene, battle: string) {
 async function openingPages(scene: Phaser.Scene, side: Side | null, last: string): Promise<FrontPage[]> {
   await loadPicture(scene, SUMTER_PRINT);
   const sides: Side[] = side ? [side] : ['union', 'confederate'];
-  return sides.map((s, i) => ({ ...CAMPAIGN_OPENING[s], banner: 'EXTRA', picture: SUMTER_PRINT, next: i < sides.length - 1 ? 'In the South' : last, back: 'In the North' }));
+  return sides.map((s, i) => ({ ...CAMPAIGN_OPENING[s], battle: findBattle('fort-sumter-1861'), banner: 'EXTRA', picture: SUMTER_PRINT, next: i < sides.length - 1 ? 'In the South' : last, back: 'In the North' }));
 }
 
 /** The page at the start of a campaign: the extra edition if it begins at Fort Sumter, otherwise what the other armies have been doing. Null if it has none. */
@@ -187,6 +190,8 @@ export async function campaignPages(scene: Phaser.Scene, plan: string, side: Sid
 }
 
 export interface FrontPage {
+  /** The battle it is about, which says who a family name stands for. */
+  battle?: Scenario;
   /** Replaces the usual "Late edition" with a black band across the page. */
   banner?: string;
   /** Place and date. */
@@ -226,7 +231,7 @@ export function frontPages(sc: Scenario, r: BattleRecord, last: string): FrontPa
   const asReal = winner === papers.realWinner && reason !== 'annihilation';
   const loser: Side = winner === 'union' ? 'confederate' : 'union';
   const real = papers.realWinner === 'neither' ? loser : papers.realWinner;
-  const common = { dateline: `${papers.place}, ${sc.date}`, wikipedia: papers.wikipedia };
+  const common = { battle: sc, dateline: `${papers.place}, ${sc.date}`, wikipedia: papers.wikipedia };
   const pages: FrontPage[] = [];
   const report = reason === 'lesson' ? undefined : papers.won?.[winner];
   if (report) {
@@ -314,6 +319,7 @@ function print(scene: Phaser.Scene, page: FrontPage): Phaser.GameObjects.Contain
   const gap = 26;
   const bottom = H / 2 - 24;
   const box = text(L + colW / 2, 0, page.box, 15, 'bold').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(colW - 28).setLineSpacing(0);
+  const captions: Phaser.GameObjects.Text[] = [];
   const boxH = Math.round(box.height) + 18;
   const boxY = bottom - boxH;
   box.setY(boxY + 9);
@@ -328,11 +334,13 @@ function print(scene: Phaser.Scene, page: FrontPage): Phaser.GameObjects.Contain
     c.add(img);
     frame(Math.round(img.x - img.displayWidth / 2) - 4, img.y - 4, img.displayWidth + 8, img.displayHeight + 8);
     caption.setY(img.y + img.displayHeight + 7);
+    captions.push(caption);
   }
   g.fillStyle(0x8b7d5a, 1);
   for (let d = y + 14; d < bottom; d += 8) g.fillRect(L + colW + gap / 2 - 1, d, 2, 4);
   const story = text(L + colW + gap, y + 12, page.text, 20).setWordWrapWidth(R - L - colW - gap).setLineSpacing(1);
   for (let size = 19; size >= 13 && story.y + story.height > bottom; size--) story.setFontSize(lettering(size).fontSize);
+  for (const t of [deck, story, box, ...captions]) linkPeople(scene, c, t, page.battle ?? null, (who) => popPerson(scene, who));
   return c;
 }
 

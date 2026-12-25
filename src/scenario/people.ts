@@ -535,7 +535,7 @@ export interface Person {
 }
 
 /** The family name, for sorting: "Van Cleve" for Horatio P. Van Cleve, "Blair" for Frank P. Blair Jr. */
-const surname = (name: string) => {
+export const surname = (name: string) => {
   const words = name.replace(/"[^"]*"/g, ' ').replace(/,?\s+(Jr\.|Sr\.|II|III)$/, '').trim().split(/\s+/);
   let i = words.length - 1;
   while (i > 1 && /^(van|von|de|du|den|der|la|le)$/i.test(words[i - 1])) i--;

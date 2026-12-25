@@ -137,7 +137,7 @@ import { WeatherTile } from '../ui/weatherTile';
 import { whereabouts } from '../ui/bubble';
 import { crabPerson, personCard } from '../ui/personCard';
 import { brevetSong } from '../ui/brevetSong';
-import { linkWords } from '../ui/links';
+import { linkPeople, linkWords } from '../ui/links';
 import { unitRow } from '../ui/unitRow';
 import { drawUnitTable } from '../ui/unitTable';
 import { everyone, personNamed, type Person } from '../scenario/people';
@@ -819,7 +819,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** Somebody's page from the Gallery, over the battle, which waits until it is closed. */
   private showPerson(p: Person) {
-    if (this.leaving || this.dialogResolve) return;
+    if (this.leaving) return;
     sfx.play((s, t) => s.beep(t));
     this.tweens.pauseAll();
     this.time.paused = true;
@@ -4408,6 +4408,8 @@ export class BattleScene extends Phaser.Scene {
     for (let i = 0; i < 4; i++) arrow.fillRect(x + w - 38 + i * 2, y + h - 34 + i * 3, 16 - i * 4, 3);
     this.dialogLayer.add(arrow);
     this.linePulses.push(this.tweens.add({ targets: arrow, alpha: { from: 1, to: 0 }, duration: 450, yoyo: true, repeat: -1, ease: (v: number) => (v < 0.5 ? 0 : 1) }));
+    // whoever is named and has a page in the Gallery
+    const link = () => this.film || linkPeople(this, this.dialogLayer, body, this.state.scenario, (p) => this.showPerson(p));
     if (getTypeDialog()) {
       // break the lines first, so that no word jumps to the next one half typed
       const full = body.getWrappedText(line.text).join('\n');
@@ -4421,9 +4423,10 @@ export class BattleScene extends Phaser.Scene {
         done: () => {
           aside?.setVisible(true);
           arrow.setVisible(true);
+          link();
         },
       };
-    }
+    } else link();
     this.voiceLabel = this.add
       .text(x + 152, y + h - 20, inWords(this.voiceLabelText()), { ...lettering(14), color: '#6b5d42' })
       .setOrigin(0, 1)
@@ -4599,14 +4602,23 @@ export class BattleScene extends Phaser.Scene {
       const room = vs ? h - 182 : h - 158; // down to the line above the button, or the button itself
       const orders = this.add.text(x + 34, top, text, { ...lettering(20), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 68);
       for (const size of [24, 23, 22, 21, 20, 19, 18]) if (orders.setFontSize(size).height <= room) break;
-      layer.add(orders);
-      if (orders.height > room) {
+      const names = this.add.container(0, 0);
+      const link = (rows?: [number, number]) => {
+        names.removeAll(true);
+        linkPeople(this, names, orders, this.state.scenario, (p) => this.showPerson(p), rows);
+      };
+      layer.add([orders, names]);
+      if (orders.height <= room) link();
+      else {
         // still too long: it scrolls, a line at a time
         orders.setFontSize(20).setWordWrapWidth(w - 112);
         const lines = orders.getWrappedText().length;
         const step = orders.height / lines;
         const visible = Math.floor(room / step);
-        const scrollTo = (row: number) => orders.setY(top - row * step).setCrop(0, row * step, orders.width, visible * step);
+        const scrollTo = (row: number) => {
+          orders.setY(top - row * step).setCrop(0, row * step, orders.width, visible * step);
+          link([row, row + visible]);
+        };
         scrollTo(0);
         layer.add(makeScrollbar(this, x + w - 62, top, room, { total: lines, visible, onScroll: scrollTo, drag: w - 80 }));
       }

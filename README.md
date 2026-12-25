@@ -1017,6 +1017,7 @@ src/
     campaigns.ts   The campaigns: their battles, order and endings
     openings.ts    The animated scenes that open each campaign
     mentions.ts    The names in those scenes that open a page of the Gallery
+    named.ts       The same for any text about a battle: whom a name in it stands for
     bullrun.ts, shiloh.ts, antietam.ts ...  Map, order of battle, reinforcements, objectives, dialog
     ...History.ts  Where each unit really went, for historical mode
     annihilation.ts  Turns any battle into a fight to the last unit

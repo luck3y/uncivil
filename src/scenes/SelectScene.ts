@@ -1,4 +1,6 @@
 import * as Phaser from 'phaser';
+import { linkPeople } from '../ui/links';
+import { popPerson, popupOpen } from '../ui/personPopup';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { UNIT_STATS } from '../engine/data';
@@ -497,14 +499,25 @@ export class SelectScene extends Phaser.Scene {
   /** What a battle was about and the conditions it is fought in, always in the same size of letters: a text too long for its room scrolls. */
   private describe(battle: Scenario, x: number, y: number, w: number, room: number, size: number): Phaser.GameObjects.GameObject[] {
     const text = this.add.text(x, y, [battle.blurb, conditions(battle)].join('\n\n'), { ...lettering(size), color: INK, lineSpacing: 3 }).setWordWrapWidth(w);
-    if (text.height <= room) return [text];
+    const names = this.add.container(0, 0);
+    const link = () => {
+      names.removeAll(true);
+      linkPeople(this, names, text, battle, (p) => this.asking || popPerson(this, p));
+    };
+    if (text.height <= room) {
+      link();
+      return [text, names];
+    }
     const barW = this.phone ? 36 : 22;
     text.setWordWrapWidth(w - barW - 10);
     const lines = text.getWrappedText();
     const visible = Math.floor(room / (text.height / lines.length));
-    const show = (top: number) => text.setText(lines.slice(top, top + visible));
+    const show = (top: number) => {
+      text.setText(lines.slice(top, top + visible));
+      link();
+    };
     show(0);
-    return [text, makeScrollbar(this, x + w - barW, y, room, { total: lines.length, visible, slim: !this.phone, drag: w - barW, paused: () => !this.overDetail(), onScroll: show })];
+    return [text, names, makeScrollbar(this, x + w - barW, y, room, { total: lines.length, visible, slim: !this.phone, drag: w - barW, paused: () => popupOpen() || !this.overDetail(), onScroll: show })];
   }
 
   /** Both armies side by side: their units by kind, and everyone in command, there or not. */
