@@ -32,6 +32,8 @@ export type Terrain =
   | 'works' // earthworks dug by engineers in the battle
   | 'crater' // what a mine leaves: a deep pit of loose clay
   | 'ditch' // a deep ditch in front of a fort: a trap for whoever is down in it
+  | 'corn' // corn higher than a man: cover until somebody is hit in it (trample in rules.ts)
+  | 'stubble' // what is left of it
   | 'burnt' // woods that have burnt down (engine/wildfire.ts)
   | 'ruins' // houses that have
   | 'spikes' // chevaux-de-frise: logs with sharpened stakes through them, set by engineers
@@ -500,6 +502,8 @@ export interface AttackResult {
   counter: number; // hp removed from attacker
   defenderDestroyed: boolean;
   attackerDestroyed: boolean;
+  /** Standing corn that the bullets have cut down. */
+  cut?: Point[];
   /** The guns stunned the defender. */
   stunned?: boolean;
 }

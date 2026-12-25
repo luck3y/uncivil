@@ -79,6 +79,8 @@ Volleys count only under the optional rule [Ammunition](#11-optional-rules). Ord
 | Earthworks | ★★★ | 1 | 2 | 2 | 2 | 1 | 2 | 1 | – | – |
 | Crater | -💀💀💀 | 3 | – | – | – | – | – | 3 | – | – |
 | Ditch | -💀💀💀 | 2 | – | – | – | – | – | 2 | – | – |
+| Standing corn | ★★ | 1 | 2 | 2 | 2 | 1 | 2 | 1 | – | – |
+| Trampled corn | – | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
 | Burnt woods | – | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
 | Ruins | – | 1 | 1 | 1 | 1 | 1 | 1 | 1 | – | – |
 | Spiked logs | -💀💀 | 2 | – | – | – | 2 | – | 1 | – | – |
@@ -89,6 +91,8 @@ Volleys count only under the optional rule [Ammunition](#11-optional-rules). Ord
 Each ★ is a star of cover ([damage](#damage)). Each 💀 after a minus is the opposite: a unit there is hit 10% harder. – under a unit means that it cannot go there. The letters are those of the [damage table](#damage-table).
 
 A **chain of hulks** is a row of old ships, stripped and anchored across a river to hold up a heavy chain that keeps ships out. A gunboat can shove through it, slowly. Only New Orleans has one.
+
+**Standing corn** is higher than a man. As soon as a unit in it loses any health to an attack, or to the fire that comes back when it attacks, the bullets have cut the corn on that tile down, and it is trampled corn for the rest of the battle. That hit itself still has the corn as cover. Only Antietam has any.
 
 ## 5. Combat
 
@@ -161,7 +165,7 @@ rounded down, where
 What else applies, multiplied together:
 
 - Mortars ignore 2 stars of cover.
-- Sharpshooters have 1 star more in woods, farmhouses and villages.
+- Sharpshooters have 1 star more in woods, standing corn, farmhouses and villages.
 - A unit in a crater or a ditch is hit 30% harder by anyone who is not in one too, among spiked logs 20%, and in stumps and wire 10%. A ditch is not a trench: it is dug in front of a fort, and whoever is in it is stuck below the people shooting. A trench is dug to fight from, and is called earthworks here, with 3 stars.
 - Guns hit a target 15% harder if it is within 4 tiles of a friendly [Signal Corps](#signal-corps) unit on a hill or in a fort, which watches the fall of their shot.
 - The commanders of both units (see 8), the veteran stars of both (see 12), and the difficulty (see 13).

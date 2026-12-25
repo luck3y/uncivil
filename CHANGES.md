@@ -2,6 +2,10 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.7.23
+
+- The Cornfield at Antietam is standing corn. It is good cover until somebody is hit in it, and then it is cut down for the rest of the battle.
+
 ## 0.7.22
 
 - At Gaines's Mill John Bell Hood's Texans charge with the bayonet on turns 10 to 12: they go farther, hit harder, and whoever they hit cannot fire back.

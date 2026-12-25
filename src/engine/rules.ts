@@ -568,7 +568,7 @@ export function flankFactor(state: GameState, attacker: Unit, defender: Unit): n
 /** Places that a unit is down inside of, and is shot into from above. */
 
 /** Sharpshooters are harder to hit among trees and buildings. */
-export const HIDING: Terrain[] = ['woods', 'house', 'town'];
+export const HIDING: Terrain[] = ['woods', 'corn', 'house', 'town'];
 export const hidesIn = (u: Unit, t: Terrain): boolean => u.type === 'sharpshooter' && HIDING.includes(t);
 
 /** Strength a defender fires back with, blending pre- and post-hit strength. */
@@ -675,6 +675,17 @@ export function strikeMine(state: GameState, unit: Unit, fate?: boolean): MineHi
   return { damage, sunk };
 }
 
+/** Bullets cut down the corn where somebody was hit. Returns where it fell. */
+function trample(state: GameState, hits: Point[]): Point[] {
+  const cut = hits.filter((p) => terrainAt(state, p.x, p.y) === 'corn');
+  for (const { x, y } of cut) {
+    setTerrain(state, { x, y }, 'stubble');
+    (state.works ??= []).push({ x, y, terrain: 'stubble', was: 'corn' });
+  }
+  if (cut.length) state.log.push('The corn is cut down as if with a knife.');
+  return cut;
+}
+
 export function attack(state: GameState, attacker: Unit, defender: Unit, outright = false): AttackResult {
   const luck = Math.floor(rand(state) * 10);
   const before = defender.hp;
@@ -712,6 +723,8 @@ export function attack(state: GameState, attacker: Unit, defender: Unit, outrigh
   attacker.acted = true;
   attacker.moved = true;
   attacker.fired = true;
+  const cut = trample(state, [...(damage ? [at] : []), ...(counter ? [{ x: attacker.x, y: attacker.y }] : [])]);
+  if (cut.length) result.cut = cut;
   result.lit = hotShot(state, attacker, at) ?? catchFire(state, attacker, at) ?? undefined;
   spendVolley(state, attacker); // the last one can start a fire too
   state.units = state.units.filter((u) => u.hp > 0);

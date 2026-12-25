@@ -1625,6 +1625,7 @@ export class BattleScene extends Phaser.Scene {
     if (outcome.crab && crabBefore) await this.animateCrabHit(attacker, crabBefore, outcome.crab, shooter.type);
     if (outcome.attack && targetPos) {
       await this.animateAttack(attacker, targetPos, outcome.attack.damage, outcome.attack.counter, shooter, defender);
+      if (outcome.attack.cut) this.repaintMap();
       if (outcome.attack.lit) {
         this.drawFires();
         this.popText(centerX(outcome.attack.lit.x), centerY(outcome.attack.lit.y) - 10, 'Fire!', '#ff8c42');

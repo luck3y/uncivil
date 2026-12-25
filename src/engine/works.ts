@@ -16,7 +16,7 @@ export type WorkKind = 'bridge' | 'burn' | 'dig' | 'mine' | 'tend' | 'douse' | '
 /** Water a bridge can be laid over. */
 const BRIDGEABLE: Terrain[] = ['river', 'water'];
 /** Open ground, trees or a road that earthworks can be dug across. */
-const DIGGABLE: Terrain[] = ['plain', 'woods', 'road'];
+const DIGGABLE: Terrain[] = ['plain', 'woods', 'corn', 'stubble', 'road'];
 /** Open ground that spiked logs can be set on. */
 const SPIKABLE: Terrain[] = ['plain', 'road'];
 
@@ -210,7 +210,8 @@ export function laidBridge(state: GameState, x: number, y: number): Work | undef
 }
 
 /** A short stamp of the changes so far, so a picture of the map can be redrawn when it changes. */
-export const worksStamp = (state: GameState): string => (state.works?.length ? `-w${state.works.length}` : '');
+export const worksStamp = (state: GameState): string =>
+  state.works?.length ? `-w${[...state.works.map((w) => `${w.x},${w.y},${w.terrain}`).join()].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7)}` : '';
 
 /** Keys of tiles changed in the battle. */
 export const workedTiles = (state: GameState): Set<string> => new Set((state.works ?? []).map((w) => key(w.x, w.y)));

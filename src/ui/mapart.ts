@@ -508,6 +508,28 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         }
         break;
       }
+      case 'corn':
+        // rows of stalks higher than a man, ripe at the top
+        for (let row = 0; row < 5; row++) {
+          for (let i = 0; i < 8; i++) {
+            const [a, b] = [i * 2 + (row % 2) + hash(x * 8 + i, y * 5 + row) * 0.7, row * 3.1 - 1.5 + hash(x * 8 + i, y * 5 + row, 1)];
+            px(x, y, a, b + 1, 0.75, 4, '#4f6128');
+            px(x, y, a - 0.6, b + 1.8, 0.75, 1.4, '#7d8f3a');
+            px(x, y, a + 0.6, b + 2.6, 0.75, 1.4, '#95a044');
+            px(x, y, a, b, 0.75, 1.2, hash(x * 8 + i, y * 5 + row, 2) < 0.4 ? '#f0d98a' : '#c9a94e');
+          }
+        }
+        break;
+      case 'stubble':
+        // what stands of the stalks, and what lies between them
+        for (let row = 0; row < 5; row++) {
+          for (let i = 0; i < 8; i++) {
+            const [a, b, lies] = [i * 2 + (row % 2) + hash(x * 8 + i, y * 5 + row) * 0.7, row * 3.1 + 1 + hash(x * 8 + i, y * 5 + row, 1), hash(x * 8 + i, y * 5 + row, 2)];
+            if (lies < 0.55) px(x, y, a, b, 0.6, 1.1, '#6d6a30');
+            else px(x, y, a - 0.8, b, 2.2, 0.6, lies < 0.8 ? '#b79c50' : '#8c8038');
+          }
+        }
+        break;
       case 'burnt':
         tile(BURNT_WOODS, x, y, 0, 1.12);
         break;

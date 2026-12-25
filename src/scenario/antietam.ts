@@ -11,7 +11,7 @@
 // several period accounts.
 //
 // Map legend:  .=fields  ==road  f=woods  h=hill  ~=Antietam Creek  w=Potomac
-//              F=ford  B=bridge  s=sunken road  o=farmhouse  t=village  *=Sharpsburg
+//              F=ford  B=bridge  s=sunken road  o=farmhouse  r=standing corn  t=village  *=Sharpsburg
 
 import type { GameState, Scenario, Side } from '../engine/types';
 import { ANTIETAM_HISTORY } from './antietamHistory';
@@ -35,8 +35,8 @@ export const ANTIETAM: Scenario = {
     'w..f...=....=....~.f..',
     'w......=ff..=f...~..f.',
     'w.f.hh.=o...=...f~....',
-    'w...h..=...f=====B===.',
-    'w....ff=...==ff..~.f..',
+    'w...h..=rrrf=====B===.',
+    'w....ff=rrr==ff..~.f..',
     'w...fff=.===f....~....',
     'w...ffft==o..f..F..h..',
     'w....f.=..h..o..F..f..',
@@ -191,6 +191,7 @@ export const ANTIETAM: Scenario = {
     union: [
       "You are Maj. Gen. George B. McClellan, and you command the Union army. General Robert E. Lee's Confederates wait around the village of Sharpsburg, behind a creek, the Antietam, and with a big river, the Potomac, at their back.",
       'You outnumber Lee, but your corps come up one after another. Maj. Gen. Joseph Hooker\'s First Corps starts at the top of the map, in the north. Maj. Gen. Joseph Mansfield\'s Twelfth Corps arrives behind it on turns 2 and 3, and Maj. Gen. Edwin Sumner\'s Second Corps comes over the creek from the right on turns 3 and 5.',
+      "The cornfield in the north, on General Hooker's way to the Dunker Church, stands higher than a man. It hides whoever is in it, but only until somebody is hit there. Then the bullets have cut it down.",
       "The sunken road in the middle of the map is a farm lane worn down below the fields, and a ready-made trench for Lee's men. Fire into it with your cannon, or go around the end of it.",
       'VICTORY: If your infantry captures Sharpsburg (which takes two or more turns), or you break the Confederate army (reduce it below 12% strength), then you have won.',
       'DEFEAT: If you fail to win within 16 turns, or fall below 15% strength, then Lee\'s army will get away and you will lose.',
@@ -199,6 +200,7 @@ export const ANTIETAM: Scenario = {
     confederate: [
       "You are General Robert E. Lee, and you command the Confederate army around the village of Sharpsburg. You are outnumbered, with the Potomac River at your back.",
       'The Union army will come from the north first, at the top of the map, then over the creek in the center, then in the south. Move your men to meet each blow.',
+      'The corn in the north stands higher than a man, and is good cover for your men, but only until somebody is hit in it. Then the bullets have cut it down.',
       'The West Woods and the sunken road, a farm lane worn down below the fields, are strong positions. Do not leave them without a reason.',
       'VICTORY: If you hold Sharpsburg for 16 turns, or break the Union army (reduce it below 15% strength), then you have won.',
       'DEFEAT: If you lose Sharpsburg, or fall below 12% strength, then your army is cut off from Virginia and you will lose.',
@@ -214,7 +216,7 @@ export const ANTIETAM: Scenario = {
       lines: [
         { speaker: 'narrator', text: 'It is dawn on Antietam Creek, near the village of Sharpsburg in Maryland, after a night of drizzle. Two armies lie so close together that the sentries can hear each other talk.' },
         { speaker: 'hooker', text: 'Do you see that little white building on the rise? It is the Dunker Church, a mile south of us, and that is where we are going. First Corps, forward!', places: ['Dunker Church'] },
-        { speaker: 'jackson', text: 'The Yankees will come at us from the north, through that cornfield. Let them get close.', to: '' },
+        { speaker: 'jackson', text: 'The Yankees will come at us from the north, through that cornfield. The corn hides them, so watch for their bayonets above it, and shoot it down.', to: '', places: ['Cornfield'] },
         { speaker: 'relee', text: 'We will make our stand here, around Sharpsburg. General A. P. Hill\'s division is still at Harpers Ferry, 17 miles away. We must hold until it comes.', to: '', places: ['Sharpsburg'] },
       ],
     },

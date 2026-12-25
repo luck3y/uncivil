@@ -572,6 +572,7 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 - **Union** wins by capturing Sharpsburg, or by breaking the Confederate army (below 12%).
 - **Confederates** win by holding Sharpsburg through turn 16, or by breaking the Union army (below 15%).
 - Union reinforcements arrive on turns 2, 3, 5 and 8; Confederate on turns 4, 6 and 10.
+- The Cornfield is standing corn, 2 stars of cover on each of its six tiles until somebody is hit there, and none after that.
 - The Union has a signal station on Elk Ridge, the U.S. Engineer Battalion by the Middle Bridge, who can lay another bridge over the creek, and the 2nd U.S. Sharpshooters at the Cornfield.
 
 #### Fredericksburg
@@ -1054,7 +1055,7 @@ Copy `src/scenario/bullrun.ts` and add it to `BATTLES` and `CAMPAIGN_STORY` in
 campaign. Put it in its campaigns in `src/scenario/campaigns.ts`, and in the same place in this file, under The battles and Victory conditions (`tests/readme.test.ts` checks that). `edge` is the unit a side gets for winning the battle before it. Maps are arrays of strings using this legend:
 `.` fields, `=` road, `#` railroad, `f` woods, `h` hill, `~` river, `F` ford,
 `B` bridge, `o` farmhouse, `t` village, `*` objective, `w` deep water,
-`s` sunken road, `W` fort wall, `d` ditch, `x` stumps and wire, `u` deep mud. Units get AI standing orders
+`s` sunken road, `W` fort wall, `d` ditch, `x` stumps and wire, `u` deep mud, `r` standing corn. Units get AI standing orders
 (`attack`, `hold`, `defend`, optionally expiring on a turn). Dialog events fire
 on game start, at the start of a turn, or after an action, when their condition
 is true. Each event fires once.

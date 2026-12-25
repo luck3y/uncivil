@@ -217,7 +217,7 @@ export const isHarsh = (state: GameState): boolean => !!state.sky && !!infoNow(s
 /** Whether signal stations can see nothing. */
 export const isBlinding = (state: GameState): boolean => !!state.sky && !!infoNow(state).blind;
 
-const OPEN: Terrain[] = ['plain', 'burnt', 'ruins'];
+const OPEN: Terrain[] = ['plain', 'stubble', 'burnt', 'ruins'];
 /** What torrential rain adds to a step onto this ground: one for open ground, none on roads. A battle watched as it was goes at the pace it did. */
 export const mire = (state: GameState, type: UnitType, ground: Terrain): number => (isHarsh(state) && !state.scenario.asItWas && OPEN.includes(ground) && !isBoat({ type }) ? 1 : 0);
 
