@@ -1,4 +1,4 @@
-// "The Brevet Major General": Joshua Chamberlain's patter song, sung on his page in the Gallery.
+// "The Brevet Major General": Joshua Chamberlain's patter song, sung on his page on the People screen.
 //
 // The tune is the Major-General's Song from Gilbert and Sullivan's "The Pirates of Penzance" (1879), long out of
 // copyright. The melody and bass are written out here from the vocal score, first verse only. The words are our own:

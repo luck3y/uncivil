@@ -8,7 +8,7 @@ const firstBattle = async (game: Game) => {
   await game.at('campaigns');
   await game.press(/^Army of the Potomac I\b/);
   await game.press('Lead the Union');
-  // a name in the opening scene opens that person's page from the Gallery
+  // a name in the opening scene opens that person's page from the People screen
   await game.press('Abraham Lincoln');
   await game.sees('Find out more on Wikipedia');
   await game.press('Close');

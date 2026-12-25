@@ -1,4 +1,4 @@
-// The page of a place in the Gallery: its picture, where it is, the battles it was in, and what happened there.
+// The page of a place: its picture, where it is, the battles it was in, and what happened there.
 
 import type * as Phaser from 'phaser';
 import type { Place } from '../scenario/places';

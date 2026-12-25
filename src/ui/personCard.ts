@@ -1,5 +1,5 @@
-// The page of somebody in the Gallery: their portrait, who they were, their battles, and something they said. The
-// Gallery opens it over its portraits, and a battle over the field.
+// The page of somebody on the People screen: their portrait, who they were, their battles, and something they said. The
+// People screen opens it over its portraits, and a battle over the field.
 
 import * as Phaser from 'phaser';
 import { BONUS_EFFECT, bonusOfCharacter } from '../engine/bonus';
@@ -99,7 +99,7 @@ export function personCard(scene: Phaser.Scene, p: Person, on: CardActions): Pha
     if (pick === lastBio) pick = (pick + 1) % CRAB_BIOS.length;
     lastBio = pick;
     about = [p.about[0], ...CRAB_BIOS[pick], Phaser.Utils.Array.GetRandom(CRAB_HEARTS), ...p.about.slice(1)];
-    // and something it once said, where the rest of the Gallery has a quote
+    // and something it once said, where the rest of the People screen has a quote
     if (story) story = { ...story, quote: Phaser.Utils.Array.GetRandom(CRAB_SAYINGS) };
   }
   const by = y + h - 72;

@@ -9,7 +9,7 @@ export interface Officer {
   name: string;
   /** The army, corps or division, or the office. */
   post: string;
-  /** Their entry in the Gallery, for a portrait; one without an id gets a figure in shadow. */
+  /** Their entry on the People screen, for a portrait; one without an id gets a figure in shadow. */
   person: Character;
   stars: Stars | 0;
   /** How far down the chain of command, 0 at the top. */
@@ -76,7 +76,7 @@ export function forcesOf(game: GameState, side: Side): Forces {
 
 let leading: Set<string> | null = null;
 
-/** Whether this person of the Gallery commands troops in any battle, even one where they never speak. */
+/** Whether this person of the People screen commands troops in any battle, even one where they never speak. */
 export function leadsInBattle(id: string): boolean {
   if (leading) return leading.has(id);
   leading = new Set();

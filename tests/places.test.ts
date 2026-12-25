@@ -1,4 +1,4 @@
-// The Places of the Gallery: what they say about the maps is so, and each has its picture.
+// The Places screen: what they say about the maps is so, and each has its picture.
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BATTLES, TUTORIAL } from '../src/scenario';

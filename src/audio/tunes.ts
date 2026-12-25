@@ -41,7 +41,7 @@ export interface TuneDef {
   side?: 'union' | 'confederate';
   /** Campaigns and battles that open with it, by id. */
   places?: string[];
-  /** Where the Gallery says it is heard, if `where` doesn't tell it all. */
+  /** Where the Music screen says it is heard, if `where` doesn't tell it all. */
   heard?: string;
   /** In the parlor, the fiddle has the tune from the beginning, and the flute only joins it. */
   fiddle?: boolean;

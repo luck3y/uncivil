@@ -1,4 +1,4 @@
-// A commander's portrait in the side panel is a button: it opens their page from the Gallery over the battle.
+// A commander's portrait in the side panel is a button: it opens their page from the People screen over the battle.
 
 import { expect, test, type Game } from './game';
 
@@ -30,7 +30,7 @@ test('the portrait of a unit\'s commander opens their page over the battle, and 
   await portrait(game);
   await game.sees('Samuel F. Tappan');
   await game.sees(/^In (one|\d+) battles?$/);
-  await game.at('battle'); // and not in the Gallery
+  await game.at('battle'); // and not on the People screen
   expect(await game.shows('Next')).toBe(false);
   expect(await game.battle((b) => (b as unknown as Panel).time.paused)).toBe(true);
   await game.press('Close');

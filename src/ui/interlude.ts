@@ -190,7 +190,7 @@ function makeWalker(scene: Phaser.Scene, who: Exclude<Extra, null>, i: number): 
   return { image, frames: 0, faces: side === 'union' ? -1 : 1, boat: type === 'ironclad' || type === 'gunboat', long: MAN, funnels: [] };
 }
 
-/** Underline the names of those who have a page in the Gallery, over the words they stand in. A click opens it. */
+/** Underline the names of those who have a page on the People screen, over the words they stand in. A click opens it. */
 function linkNames(scene: Phaser.Scene, words: Phaser.GameObjects.Text, people: Person[], open: (p: Person) => void): Phaser.GameObjects.Container {
   const links = scene.add.container(0, 0);
   const lines = words.getWrappedText();
@@ -228,7 +228,7 @@ export async function playOpening(scene: Phaser.Scene, plan: string, phone: Phon
     const layer = scene.add.container(0, 0).setDepth(6000);
     let update: (t: number, dt: number) => void = () => {};
     let time = 0;
-    // somebody's page from the Gallery, over the scene, which waits for it
+    // somebody's page from the People screen, over the scene, which waits for it
     let card: Phaser.GameObjects.Container | null = null;
     const closeCard = () => {
       card?.destroy();

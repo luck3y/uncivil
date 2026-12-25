@@ -1,4 +1,4 @@
-// Who the names in a battle's text stand for, for the links to their pages in the Gallery.
+// Who the names in a battle's text stand for, for the links to their pages on the People screen.
 import { describe, expect, it } from 'vitest';
 import { BATTLES, findBattle } from '../src/scenario/index';
 import { namedIn } from '../src/scenario/named';

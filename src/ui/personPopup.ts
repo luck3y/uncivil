@@ -1,4 +1,4 @@
-// The Gallery's page of a person or a place, over whatever is on the screen, opened by a click on the name or the picture.
+// The page of a person or a place, over whatever is on the screen, opened by a click on the name or the picture.
 
 import * as Phaser from 'phaser';
 import { music } from '../audio/music';

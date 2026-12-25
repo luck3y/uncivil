@@ -35,8 +35,8 @@ here changes, change it here in the same commit.
 
 - The main menu is a column under the sign. Pointing at a button makes it grow to the right, with a note beside it that says
   what it does. Every item needs such a note.
-- **Play game** and **Intel** open a second column with **Back** at the end. Intel is what there is to read: Units, Gallery,
-  Newspapers, Replays.
+- **Play game** and **Intel** open a second column with **Back** at the end. Intel is what there is to read: Units, People, Places,
+  Music, Newspapers, Replays.
 - On a menu screen, **Main menu** is at the bottom left, the sound and options buttons at the top right, and the name of the screen at the
   top in the middle.
 - Options are grouped in submenus and work at once, with no OK button. Each profile keeps its own. The advanced rules are there too.
@@ -67,9 +67,9 @@ here changes, change it here in the same commit.
 ## Boxes over the screen
 
 - A box dims what is behind it, and nothing behind it can be clicked or reached with a key while it is open.
-- Esc or the right button closes the topmost box, one at a time. So does **Close**, and a click beside a Gallery page or a newspaper. A new box that is only read does the same.
+- Esc or the right button closes the topmost box, one at a time. So does **Close**, and a click beside a page or a newspaper. A new box that is only read does the same.
 - In a battle, the clock and the computer wait while a page or a box is open, and go on where they were.
-- **Names are links.** Anybody in the Gallery who is named in any text is blue and underlined, and a click opens their page over the screen.
+- **Names are links.** Anybody on the People screen who is named in any text is blue and underlined, and a click opens their page over the screen.
   The letters of the text itself are colored (`linkWords`): never lay a second copy of them on top, which is hard to read.
   Closing it goes back to the same line of the same text (`linkPeople`). A name that may be two people stays plain.
 - A newspaper comes in the first time like in an old film, in one of four ways at random (`src/ui/paperEntrances.ts`), in a second or two, with **Read more on Wikipedia** and the button onward under it. Pages come back without it.
@@ -113,9 +113,9 @@ here changes, change it here in the same commit.
 
 ## Units and people
 
-- A new kind of unit goes on the Units screen and in the tutorial, and a new person in the Gallery, in the same commit.
+- A new kind of unit goes on the Units screen and in the tutorial, and a new person on the People screen, in the same commit.
 - Statistics are in a table with a picture for each heading. Damage is a table by enemy, green for what it is good at and red for what it is bad at.
-- A place named on a new map goes in the Gallery's Places, with a picture.
+- A place named on a new map goes in Places, with a picture.
 - Where a battle is chosen, a small picture of its place stands beside or in the corner of the text (`faceOf`, `placePicture`). A click on it, or on the battle's name, opens the place's page. The text runs around it (`flowAround`).
 - Newspapers has every front page, small, a battle to a row.
 

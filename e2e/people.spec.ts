@@ -1,11 +1,11 @@
-// Chamberlain sings on his page in the Gallery, and his chin drops on the syllables.
+// Chamberlain sings on his page under People, and his chin drops on the syllables.
 
 import { expect, test, type Game } from './game';
 
 async function song(game: Game) {
   await game.press('Intel');
-  await game.press('Gallery');
-  await game.at('gallery');
+  await game.press('People');
+  await game.at('people');
   await game.press(/^Union \(/);
   await game.page.mouse.move(640, 400);
   await expect.poll(async () => {
@@ -19,7 +19,7 @@ async function song(game: Game) {
   await game.sees(/very model of a brevet major general/);
   // every place his chin has been, counted from now on
   await game.page.evaluate(() => {
-    const scene = window.__game!.scene.getScene('gallery');
+    const scene = window.__game!.scene.getScene('people');
     const find = (list: Phaser.GameObjects.GameObject[]): Phaser.GameObjects.Image | undefined => {
       for (const o of list) {
         const hit = o.name === 'jaw' ? (o as Phaser.GameObjects.Image) : find((o as Phaser.GameObjects.Container).list ?? []);
@@ -42,8 +42,8 @@ test('Chamberlain sings, and his chin moves with the words', async ({ game }) =>
 
 async function finding(game: Game, phone: boolean) {
   await game.press('Intel');
-  await game.press('Gallery');
-  await game.at('gallery');
+  await game.press('People');
+  await game.at('people');
   await game.sees(/^All \(\d+\)$/); // the first tab, with everybody
   await game.glass();
   const box = game.page.getByRole('searchbox', { name: 'Search' });
@@ -55,12 +55,7 @@ async function finding(game: Game, phone: boolean) {
     // the same words on another tab
     await game.press(/^Union \(/);
     await game.sees('Nothing here for "bragg". There is 1 person under All.');
-    await game.press(/^Music \(/);
-    await box.fill('shenandoah');
-    await game.sees('Shenandoah');
-    await expect.poll(() => game.shows('Goober Peas')).toBe(false);
     await game.press(/^All \(/);
-    await box.fill('bragg');
   }
   // his page is over the box, and the arrows are the page's
   await game.press('Braxton Bragg');
@@ -72,9 +67,20 @@ async function finding(game: Game, phone: boolean) {
   await expect.poll(() => game.shows('Braxton Bragg')).toBe(false); // he is further down again
 }
 
-test('typing a name in the Gallery finds them on the tab that is open', async ({ game }) => finding(game, false));
+test('typing a name under People finds them on the tab that is open', async ({ game }) => finding(game, false));
 
 test.describe('on a phone, to search', () => {
   test.use({ phone: true, viewport: { width: 844, height: 390 } });
-  test('typing a name in the Gallery finds them', async ({ game }) => finding(game, true));
+  test('typing a name under People finds them', async ({ game }) => finding(game, true));
+});
+
+test('the music has a screen of its own, with a search', async ({ game }) => {
+  await game.press('Intel');
+  await game.press('Music');
+  await game.at('music');
+  await game.sees('Play');
+  await game.glass();
+  await game.page.getByRole('searchbox', { name: 'Search' }).pressSequentially('shenandoah');
+  await game.sees('Shenandoah');
+  await expect.poll(() => game.shows('Goober Peas')).toBe(false);
 });

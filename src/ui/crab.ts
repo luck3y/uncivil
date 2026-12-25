@@ -695,7 +695,7 @@ export const CRAB_DYING = [
   'You found it... my weak point... massive... damage...',
 ];
 
-/** The giant crab's life story for its Gallery page: a different one each time the page is opened. */
+/** The giant crab's life story for its own page: a different one each time the page is opened. */
 export const CRAB_BIOS: string[][] = [
   [
     'Born, by its own account, "in the year of the great tide, to a respectable family of the deep." No record of the family survives. The family, it is thought, did not survive the crab.',
@@ -731,7 +731,7 @@ export const CRAB_BIOS: string[][] = [
   ],
 ];
 
-/** The giant crab's love life, for its Gallery page: one picked at random. */
+/** The giant crab's love life, for its own page: one picked at random. */
 export const CRAB_HEARTS = [
   "Relationship status: it's complicated. Engaged since 2731 B.C. to a lighthouse, which has not been told.",
   'Relationship status: in a relationship for 4,553 years. She is a reef. They are taking things slowly.',
@@ -744,5 +744,5 @@ export const CRAB_HEARTS = [
   'Relationship status: seeing a lobster. Her parents disapprove. So does everyone who has met either of them.',
 ];
 
-/** Everything it has said, for the quote on its Gallery page. */
+/** Everything it has said, for the quote on its own page. */
 export const CRAB_SAYINGS = [...CRAB_RISING, ...CRAB_LINES, ...CRAB_WARNINGS, ...CRAB_TRIUMPH];

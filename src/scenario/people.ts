@@ -1,11 +1,11 @@
-// Everyone in the Gallery. Whoever leads or speaks in a battle is there by themself, with or without a portrait; LIVES
+// Everyone on the People screen. Whoever leads or speaks in a battle is there by themself, with or without a portrait; LIVES
 // adds their page on Wikipedia and the years of their life. People who are in no battle are in the lists further down.
 
 import type { Character, Scenario, Side } from '../engine/types';
 import { BATTLES, TUTORIAL } from './index';
 import { STORIES, type Story } from './stories';
 
-/** By character id. Anyone new in a battle needs an entry here to get a Wikipedia button in the gallery. */
+/** By character id. Anyone new in a battle needs an entry here to get a Wikipedia button on the People screen. */
 const LIVES: Record<string, [page: string, years: string]> = {
   ames: ['Adelbert_Ames', '1835–1933'],
   ayres: ['Romeyn_B._Ayres', '1825–1888'],
@@ -595,7 +595,7 @@ function oneName(a: ReturnType<typeof parts>, b: ReturnType<typeof parts>): bool
   return long.startsWith(short) && a.between.every((c, i) => !b.between[i] || b.between[i] === c);
 }
 
-/** Names that the rules below would not settle, or would settle wrongly, by battle or for all of them: the full name, or null for somebody who is not in the Gallery. */
+/** Names that the rules below would not settle, or would settle wrongly, by battle or for all of them: the full name, or null for somebody who is not on the People screen. */
 const MEANT: Record<string, string | null> = {
   'Rooney Lee': 'W. H. F. Lee',
   'Custis Lee': 'G. W. Custis Lee',
@@ -619,7 +619,7 @@ const MEANT: Record<string, string | null> = {
 let all: Person[] | null = null;
 
 /**
- * Whoever in the Gallery is meant by a name in a battle, as its units and its order of battle spell them, or null if
+ * Whoever on the People screen is meant by a name in a battle, as its units and its order of battle spell them, or null if
  * nobody surely is. A family name alone means somebody who speaks or leads a unit in that battle, or else the only one
  * of that name on that side.
  */

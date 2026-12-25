@@ -1,4 +1,4 @@
-// The pictures of the places in the Gallery. Each is fetched when it is first wanted.
+// The pictures of the places. Each is fetched when it is first wanted.
 
 import type * as Phaser from 'phaser';
 import type { Place } from '../scenario/places';

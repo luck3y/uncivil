@@ -198,7 +198,7 @@ export interface SavedBattle {
 const MOVE_MS = 90; // per tile
 /** Where the unit and terrain details end and the log begins, below the top of the map. */
 const INFO_END = 482;
-/** Somebody in the Gallery whose name is in the side panel: in which of its entries, and where in that. */
+/** Somebody on the People screen whose name is in the side panel: in which of its entries, and where in that. */
 interface NameLink {
   person: Person;
   entry: number;
@@ -820,7 +820,7 @@ export class BattleScene extends Phaser.Scene {
     this.playMusic();
   }
 
-  /** Somebody's page from the Gallery, over the battle, which waits until it is closed. */
+  /** Somebody's page from the People screen, over the battle, which waits until it is closed. */
   private showPerson(p: Person) {
     if (this.leaving) return;
     sfx.play((s, t) => s.beep(t));
@@ -3772,7 +3772,7 @@ export class BattleScene extends Phaser.Scene {
   private nameLinks: Phaser.GameObjects.Container | null = null;
   private linksKey = '';
 
-  /** Underline the commanders named in the panel who are in the Gallery: a click on one opens their page. */
+  /** Underline the commanders named in the panel who are on the People screen: a click on one opens their page. */
   private linkNames(out: string[], links: NameLink[]) {
     const t = this.infoText;
     const key = links.length ? `${links.map((l) => `${l.person.character.id}:${l.entry}:${l.at}`).join()}|${t.y}|${t.style.fontSize}|${t.text}` : '';
@@ -4426,7 +4426,7 @@ export class BattleScene extends Phaser.Scene {
     for (let i = 0; i < 4; i++) arrow.fillRect(x + w - 38 + i * 2, y + h - 34 + i * 3, 16 - i * 4, 3);
     this.dialogLayer.add(arrow);
     this.linePulses.push(this.tweens.add({ targets: arrow, alpha: { from: 1, to: 0 }, duration: 450, yoyo: true, repeat: -1, ease: (v: number) => (v < 0.5 ? 0 : 1) }));
-    // whoever is named and has a page in the Gallery
+    // whoever is named and has a page on the People screen
     const link = () => this.film || linkPeople(this, this.dialogLayer, body, this.state.scenario, (p) => this.showPerson(p));
     if (getTypeDialog()) {
       // break the lines first, so that no word jumps to the next one half typed

@@ -14,7 +14,7 @@ import { stringBand } from './stringBand';
 import type { Tape } from './tape';
 import { CAMPAIGN_TUNE, CAMPAIGN_TUNES, COSTLY_TUNE, DEFEAT_TUNE, IDLE_TUNE, MARCHES, MENU_TUNES, TITLE_TUNE, type TuneDef, VALLEY_TUNE } from './tunes';
 
-/** 'crab' is the giant crab's boss music, looping without a gap while it lives. 'chosen' is a tune picked in the Gallery, and the rest after it. */
+/** 'crab' is the giant crab's boss music, looping without a gap while it lives. 'chosen' is a tune picked on the People screen, and the rest after it. */
 type Playlist = GameList | 'chosen';
 /** 'defeat' and 'costly' follow the end of a battle. 'idle' is for the main menu, when nobody has touched it for a while. */
 export type GameList = 'title' | 'idle' | 'campaign' | 'battle' | 'crab' | 'defeat' | 'costly';

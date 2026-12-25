@@ -5,7 +5,9 @@ const SCREENS: [scene: string, way: string[], shows: string | RegExp][] = [
   ['select', ['Play game', 'Select battle'], /Fort Sumter/],
   ['campaigns', ['Play game', 'Campaigns'], /Army of the Potomac I\b/],
   ['units', ['Intel', 'Units'], 'Infantry'],
-  ['gallery', ['Intel', 'Gallery'], /^Union \(\d+\)$/],
+  ['people', ['Intel', 'People'], /^Union \(\d+\)$/],
+  ['places', ['Intel', 'Places'], 'Fort Sumter'],
+  ['music', ['Intel', 'Music'], 'Play'],
   ['replays', ['Intel', 'Replays'], 'No replays yet'],
   ['achievements', ['Achievements'], /0 of \d+ medals/],
 ];

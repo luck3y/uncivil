@@ -133,7 +133,7 @@ const crabbyWatchers = new Set<() => void>();
 let crabCalled = false;
 
 export function getCrabby() {
-  crabCalled = true; // the crab is in the Gallery until the game is closed or reloaded
+  crabCalled = true; // the crab is on the People screen until the game is closed or reloaded
   for (const f of crabbyWatchers) f();
 }
 

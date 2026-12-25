@@ -1,4 +1,4 @@
-// Joshua Chamberlain sings "The Brevet Major General" from his page in the Gallery: the words, with a cannonball
+// Joshua Chamberlain sings "The Brevet Major General" from his page on the People screen: the words, with a cannonball
 // bouncing from syllable to syllable, and his chin flapping along. The song itself is in audio/brevet.ts.
 
 import * as Phaser from 'phaser';

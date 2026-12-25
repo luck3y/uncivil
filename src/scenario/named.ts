@@ -1,4 +1,4 @@
-// Who in the Gallery is named in a text about a battle, so that a click on the name can open their page. A name that
+// Who on the People screen is named in a text about a battle, so that a click on the name can open their page. A name that
 // could be more than one person's, or a place's, is left alone.
 
 import type { Scenario } from '../engine/types';
@@ -41,7 +41,7 @@ function castOf(battle: Scenario): Cast {
   const known = casts.get(battle.id);
   if (known) return known;
   const here = new Map<string, Person>();
-  // a family name in this battle, and everyone it could be: by id, or by name if they are not in the Gallery
+  // a family name in this battle, and everyone it could be: by id, or by name if they are not on the People screen
   const family = new Map<string, Set<string>>();
   const claim = (last: string, who: string) => family.set(last, (family.get(last) ?? new Set()).add(who));
   const add = (p: Person) => {
@@ -115,7 +115,7 @@ export interface Named {
   to: number;
 }
 
-/** Everyone in the Gallery named in `text`, which is about `battle` if there is one, in order. */
+/** Everyone on the People screen named in `text`, which is about `battle` if there is one, in order. */
 export function namedIn(text: string, battle?: Scenario | null): Named[] {
   const found: Named[] = [];
   const free = (from: number, to: number) => !found.some((f) => f.from < to && f.to > from);

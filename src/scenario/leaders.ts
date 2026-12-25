@@ -1,4 +1,4 @@
-// Who the short names in command.ts are: "Hill" under Lee is one man and "D. H. Hill" another. Finds the person in the Gallery, for
+// Who the short names in command.ts are: "Hill" under Lee is one man and "D. H. Hill" another. Finds the person on the People screen, for
 // their full name and their portrait.
 
 import type { Character, Side } from '../engine/types';
@@ -6,7 +6,7 @@ import { BATTLES, TUTORIAL } from './index';
 import { everyone } from './people';
 
 /**
- * Names that say too little, by battle and name, by side and name, or by name alone. "@jackson" is someone in the Gallery; anything else
+ * Names that say too little, by battle and name, by side and name, or by name alone. "@jackson" is someone on the People screen; anything else
  * is the full name of somebody who is not there yet.
  */
 const WHO: Record<string, string> = {
@@ -170,7 +170,7 @@ function fits(short: string, full: string): boolean {
 
 let gallery: Character[] | null = null;
 
-/** The person who leads as `leader` in this battle, or null for somebody the Gallery does not have. */
+/** The person who leads as `leader` in this battle, or null for somebody the People screen does not have. */
 export function personOf(battle: string, side: Side, leader: string): Character | null {
   gallery ??= everyone().map((p) => p.character);
   const set = WHO[`${battle}:${leader}`] ?? WHO[`${side}:${leader}`] ?? WHO[leader];

@@ -1,6 +1,6 @@
-// Who is named in the scenes that open a campaign, so that a click on the name can open their page in the Gallery.
+// Who is named in the scenes that open a campaign, so that a click on the name can open their page on the People screen.
 
-/** What the narrator calls them, and their id in the Gallery. A bare Johnston or Smith could be several people, and isn't here. */
+/** What the narrator calls them, and their id on the People screen. A bare Johnston or Smith could be several people, and isn't here. */
 export const NAMES: Record<string, string> = {
   'Abraham Lincoln': 'lincoln',
   Lincoln: 'lincoln',

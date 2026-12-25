@@ -1,5 +1,5 @@
 /**
- * A quote or a short story for everyone in the gallery. The quotes of the
+ * A quote or a short story for everyone on the People screen. The quotes of the
  * commanders and politicians were checked against their Wikipedia articles,
  * and so were most of the stories; doubtful ones say so ("the story goes").
  * The ordinary people are invented, so theirs are about real people like

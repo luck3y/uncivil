@@ -1,4 +1,4 @@
-// The places of the Gallery: those named on the maps of the battles, with what they were and what happened there. A
+// The Places screen: the places named on the maps of the battles, with what they were and what happened there. A
 // sign to somewhere else ("to Nashville") and plain words ("The ford") have no page. The facts are from Wikipedia and the National
 // Park Service. Each has a picture of the same id in src/assets/places.
 

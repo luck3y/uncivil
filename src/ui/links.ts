@@ -89,7 +89,7 @@ export function linkWords(scene: Phaser.Scene, into: Phaser.GameObjects.Containe
 }
 
 /**
- * Links the names of those in the Gallery in a text about `battle` to their pages: for any text a player reads.
+ * Links the names of those on the People screen in a text about `battle` to their pages: for any text a player reads.
  * A text that scrolls shows only some of its lines, `rows`; call it again, with an empty `into`, when it has moved.
  */
 export function linkPeople(scene: Phaser.Scene, into: Phaser.GameObjects.Container, t: Phaser.GameObjects.Text, battle: Scenario | null, open: (p: Person) => void, rows?: [from: number, to: number]): void {

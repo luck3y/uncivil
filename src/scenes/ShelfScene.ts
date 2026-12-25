@@ -8,7 +8,7 @@ import { sfx } from '../audio/sfx';
 import { everyone, type Person, type Tab } from '../scenario/people';
 import { everyPlace, type Place } from '../scenario/places';
 import { drawBackdrop, drawHeading } from '../ui/menu';
-import { enlarge, phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
+import { enlarge, phoneScreen, PHONE_BOTTOM, PHONE_TOP, phoneBar, type PhoneScreen } from '../ui/phoneMenu';
 import { addAudioControls } from '../ui/musicToggle';
 import { isDrawn, makePortrait, portraitIds } from '../ui/portraits';
 import { loadCrab, CRAB_SPEAKER } from '../ui/crab';
@@ -49,19 +49,18 @@ function phoneLayout(phone: PhoneScreen): Layout {
 }
 const WHERE = { menus: 'Menus', idle: 'Main menu', campaign: 'Campaign map', battle: 'Battles', defeat: 'After a defeat', costly: 'After a costly battle' };
 
+/** What is on the screen: a tab of the people, or the places or the music, which have screens of their own without tabs. */
 type Shelf = Tab | 'all' | 'places' | 'music';
-const TABS: [Shelf, string][] = [
+const TABS: [Tab | 'all', string][] = [
   ['all', 'All'],
   ['union', 'Union'],
   ['confederate', 'Confederate'],
   ['politicians', 'Politicians'],
-  ['people', 'People'],
-  ['places', 'Places'],
-  ['music', 'Music'],
+  ['people', 'Others'],
 ];
 
-/** Everyone in the game and the places they fought at, with a closer look at each, and all the music to listen to. A portrait that is still drawn in code is marked, so it is plain which are left to make. */
-export class GalleryScene extends Phaser.Scene {
+/** Three screens of the Intel menu that are laid out alike: everyone in the game or the places they fought at, with a closer look at each, or all the music to listen to. A portrait that is still drawn in code is marked, so it is plain which are left to make. */
+class ShelfScene extends Phaser.Scene {
   private phone: PhoneScreen | null = null;
   private at: Layout = DESKTOP;
   private tab: Shelf = 'all';
@@ -86,8 +85,8 @@ export class GalleryScene extends Phaser.Scene {
   /** Chamberlain singing, over his page. */
   private song: Phaser.GameObjects.Container | null = null;
 
-  constructor() {
-    super('gallery');
+  constructor(private kind: 'people' | 'places' | 'music') {
+    super(kind);
   }
 
   preload() {
@@ -100,8 +99,8 @@ export class GalleryScene extends Phaser.Scene {
     this.song = null;
     this.progress = null;
     this.foot = null;
-    this.tab = 'all';
-    this.row = 0;
+    this.tab = this.kind === 'people' ? 'all' : this.kind;
+    this.row = this.tuneRow = 0;
     this.people = everyone();
     this.places = everyPlace();
     // a portrait nobody has written up in scenario/people.ts still shows, under its id
@@ -114,7 +113,7 @@ export class GalleryScene extends Phaser.Scene {
     const phone = (this.phone = phoneScreen(this));
     this.at = phone ? phoneLayout(phone) : DESKTOP;
     drawBackdrop(this, phone);
-    this.heading = phone ? null : drawHeading(this, 'Gallery');
+    this.heading = phone ? null : drawHeading(this, { people: 'People', places: 'Places', music: 'Music' }[this.kind]);
     music.play('title');
     const options = addAudioControls(this, GAME_W - 134, 14, 206, GAME_H - 52, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     const off = music.onChange(() => {
@@ -131,47 +130,23 @@ export class GalleryScene extends Phaser.Scene {
       heading: () => this.heading,
       changed: () => this.fromTheTop(),
     });
-    // the row of tabs, with the magnifying glass after them; on a phone between the way back and the options
-    const glass = phone ? 78 : 52;
-    const bar = phone ? { x: phone.left + 172, y: 7, w: phone.w - 172 - 180 - glass, h: 70 } : { x: 222, y: 18, w: 1138 - 222 - glass, h: 44 };
-    const labels = TABS.map(([tab, name]) => `${name} (${tab === 'music' ? this.allTunes().length : tab === 'places' ? this.places.length : tab === 'all' ? this.people.length : this.people.filter((p) => p.tab === tab).length})`);
-    // All in letters of one size, the largest that lets every label fit, and each tab as wide as its words need.
-    const ruler = this.add.text(0, 0, '').setVisible(false);
-    let size = phone ? 21 : 15;
-    let tabs: { label: string; x: number; w: number }[] = [];
-    for (; ; size--) {
-      const words = labels.map((l) => ruler.setStyle(lettering(size, 'bold')).setText(l).width);
-      const spare = (bar.w - words.reduce((a, b) => a + b, 0)) / TABS.length;
-      let x = bar.x;
-      tabs = labels.map((label, i) => {
-        const w = words[i] + spare - 8;
-        x += w + 8;
-        return { label, x: x - w - 8, w };
-      });
-      if (size <= 9 || tabs.every((t, i) => words[i] <= t.w - buttonEnds(t.w, bar.h))) break;
+    if (this.kind === 'people') this.drawTabs(phone, options);
+    else {
+      const back = () => this.scene.start('title');
+      if (phone) {
+        this.finderAt = { x: phone.left + 220, y: 13, w: phone.w - 220 - 10 - 232 - 78 - 2 * 12, h: 58 };
+        this.heading = phoneBar(this, phone, this.kind === 'places' ? 'Places' : 'Music', { label: 'Menu', w: 196, picture: 'back', go: back }, [
+          { label: '', w: 78, picture: 'magnifier', go: () => this.finder.toggle() },
+          { label: 'Options', w: 232, picture: 'gear', go: () => options.toggle(0, 0) },
+        ]);
+      } else {
+        this.finderAt = { x: 32, y: 18, w: 320, h: 44 };
+        this.finder.button(366, 18, 44, 44);
+        makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', back);
+      }
     }
-    ruler.destroy();
-    if (phone) {
-      panel(this, phone.left + 10, PHONE_TOP, phone.w - 20, PHONE_BOTTOM - PHONE_TOP);
-      makeButton(this, phone.left + 10, 7, 150, 70, 'Menu', () => this.scene.start('title'), { fontSize: 23 });
-      makeButton(this, phone.right - 170, 7, 160, 70, 'Options', () => options.toggle(0, 0), { fontSize: 23 });
-    } else panel(this, 30, 76, 1220, 568);
-
-    const marks = this.add.graphics().setDepth(1);
-    const choose = (i: number) => {
-      this.tab = TABS[i][0];
-      if (this.tab !== 'music') music.play('title'); // whatever was picked on the Music tab stops
-      marks.clear().lineStyle(4, 0xf0b92c, 1).strokeRect(tabs[i].x, bar.y, tabs[i].w, bar.h);
-      this.fromTheTop();
-    };
-    TABS.forEach(([tab], i) => {
-      makeButton(this, tabs[i].x, bar.y, tabs[i].w, bar.h, tabs[i].label, () => choose(i), { look: tab === 'union' ? 'blue' : tab === 'confederate' ? 'red' : 'cream', fontSize: size });
-    });
-    // in the place of the heading, or on a phone over the tabs
-    this.finderAt = phone ? { x: bar.x, y: bar.y + 6, w: bar.w - 10, h: bar.h - 12 } : { x: 32, y: bar.y, w: 176, h: bar.h };
-    const gx = bar.x + bar.w;
-    this.finder.button(gx, bar.y, glass - 8, bar.h, phone ? 2 : 1);
-    if (!phone) makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
+    if (phone) panel(this, phone.left + 10, PHONE_TOP, phone.w - 20, PHONE_BOTTOM - PHONE_TOP);
+    else panel(this, 30, 76, 1220, 568);
 
     const [sx, sy, sh, drag] = phone ? [phone.right - 58, PHONE_TOP + 12, PHONE_BOTTOM - PHONE_TOP - 24, phone.w - 80] : [1204, 92, 536, 1180];
     this.bar = makeScrollbar(this, sx, sy, sh, {
@@ -199,7 +174,54 @@ export class GalleryScene extends Phaser.Scene {
     onAction(this, 'up', () => step(-1, -1));
     onAction(this, 'down', () => step(1, 1));
     onAction(this, 'back', () => (this.song ? this.closeSong() : this.detail ? this.closeDetail() : this.finder.open ? this.finder.close() : this.scene.start('title')));
-    choose(0);
+    this.fromTheTop();
+  }
+
+  /** The groups of people, and the magnifying glass after them. */
+  private drawTabs(phone: PhoneScreen | null, options: ReturnType<typeof addAudioControls>) {
+    // the row of tabs, with the magnifying glass after them; on a phone between the way back and the options
+    const glass = phone ? 78 : 52;
+    const bar = phone ? { x: phone.left + 172, y: 7, w: phone.w - 172 - 180 - glass, h: 70 } : { x: 222, y: 18, w: 1138 - 222 - glass, h: 44 };
+    const labels = TABS.map(([tab, name]) => `${name} (${tab === 'all' ? this.people.length : this.people.filter((p) => p.tab === tab).length})`);
+    // All in letters of one size, the largest that lets every label fit, and each tab as wide as its words need.
+    const ruler = this.add.text(0, 0, '').setVisible(false);
+    let size = phone ? 21 : 15;
+    let tabs: { label: string; x: number; w: number }[] = [];
+    for (; ; size--) {
+      const words = labels.map((l) => ruler.setStyle(lettering(size, 'bold')).setText(l).width);
+      const spare = (bar.w - words.reduce((a, b) => a + b, 0)) / TABS.length;
+      let x = bar.x;
+      tabs = labels.map((label, i) => {
+        const w = words[i] + spare - 8;
+        x += w + 8;
+        return { label, x: x - w - 8, w };
+      });
+      if (size <= 9 || tabs.every((t, i) => words[i] <= t.w - buttonEnds(t.w, bar.h))) break;
+    }
+    ruler.destroy();
+    if (phone) {
+      makeButton(this, phone.left + 10, 7, 150, 70, 'Menu', () => this.scene.start('title'), { fontSize: 23 });
+      makeButton(this, phone.right - 170, 7, 160, 70, 'Options', () => options.toggle(0, 0), { fontSize: 23 });
+    }
+
+    const marks = this.add.graphics().setDepth(1);
+    const mark = (i: number) => {
+      this.tab = TABS[i][0];
+      marks.clear().lineStyle(4, 0xf0b92c, 1).strokeRect(tabs[i].x, bar.y, tabs[i].w, bar.h);
+    };
+    TABS.forEach(([tab], i) => {
+      makeButton(this, tabs[i].x, bar.y, tabs[i].w, bar.h, tabs[i].label, () => {
+        mark(i);
+        this.fromTheTop();
+      }, { look: tab === 'union' ? 'blue' : tab === 'confederate' ? 'red' : 'cream', fontSize: size });
+    });
+    // in the place of the heading, or on a phone over the tabs
+    this.finderAt = phone ? { x: bar.x, y: bar.y + 6, w: bar.w - 10, h: bar.h - 12 } : { x: 32, y: bar.y, w: 176, h: bar.h };
+    const gx = bar.x + bar.w;
+    this.finder.button(gx, bar.y, glass - 8, bar.h, phone ? 2 : 1);
+    if (!phone) makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
+
+    mark(0);
   }
 
   /** Show what is on this tab from its first row on. */
@@ -233,7 +255,7 @@ export class GalleryScene extends Phaser.Scene {
 
   /** In the place of a list with nothing in it. */
   private nothing(grid: Phaser.GameObjects.Container) {
-    const elsewhere = this.tab === 'all' || this.tab === 'places' ? 0 : this.on('all').length;
+    const elsewhere = this.kind !== 'people' || this.tab === 'all' ? 0 : this.on('all').length;
     const says = `Nothing here for "${this.finder.typed.trim()}".${elsewhere ? `\nThere ${elsewhere === 1 ? 'is 1 person' : `are ${elsewhere} people`} under All.` : ''}`;
     grid.add(this.add.text(GAME_W / 2, 320, says, { ...lettering(26, 'bold'), color: FAINT, align: 'center' }).setOrigin(0.5));
   }
@@ -398,5 +420,23 @@ export class GalleryScene extends Phaser.Scene {
       },
     });
     if (this.phone) enlarge(this.detail, 1.25, CARD_MIDDLE);
+  }
+}
+
+export class PeopleScene extends ShelfScene {
+  constructor() {
+    super('people');
+  }
+}
+
+export class PlacesScene extends ShelfScene {
+  constructor() {
+    super('places');
+  }
+}
+
+export class MusicScene extends ShelfScene {
+  constructor() {
+    super('music');
   }
 }

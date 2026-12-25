@@ -1,4 +1,4 @@
-// Whom the names in a battle mean, for the links from the side panel to the Gallery.
+// Whom the names in a battle mean, for the links from the side panel to the People screen.
 import { describe, expect, it } from 'vitest';
 import { commandLine } from '../src/scenario/command';
 import { personNamed } from '../src/scenario/people';
@@ -26,7 +26,7 @@ describe('names in the side panel', () => {
     ['antietam-1862', 'union', 'Greene'], // George S.
     ['appomattox-1865', 'union', 'William Birney'], // David B.
     ['bull-run-1861', 'union', 'Jackson'], // of the other side
-  ] as const)('%s: the %s "%s" is nobody in the Gallery', (battle, side, name) => expect(who(battle, side, name)).toBeNull());
+  ] as const)('%s: the %s "%s" is nobody on the People screen', (battle, side, name) => expect(who(battle, side, name)).toBeNull());
 
   it('are where the command line says they are', () => {
     for (const b of BATTLES) {

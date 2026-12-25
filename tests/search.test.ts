@@ -7,7 +7,7 @@ import { findBattles } from '../src/ui/battleSearch';
 const people = everyone();
 const find = (typed: string) => search(people, typed, (p) => p.character.name, (p) => [p.character.title, p.years, ...p.about].join(' ')).map((p) => p.character.name);
 
-describe('the search in the Gallery', () => {
+describe('the search on the People screen', () => {
   it('finds people by any part of their name, however it is typed', () => {
     expect(find('chamberlain')).toContain('Joshua L. Chamberlain');
     expect(find('CHAM josh')).toEqual(['Joshua L. Chamberlain']);
