@@ -72,6 +72,13 @@ export const GETTYSBURG: Scenario = {
   turnLimitWinner: 'union',
   noRoutWhileWaiting: ['union'],
   routThreshold: { union: 0.21, confederate: 0.17 },
+  // Real: the 20th Maine of Vincent's brigade on July 2, and Pickett's Charge on July 3, after two hours of cannon fire. Most of the real
+  // shells went over the heads of the infantry behind the wall. Here they do what General Lee had meant them to do.
+  charges: [
+    { from: 9, until: 10, units: ['u_vincent'], more: 0.25 },
+    { from: 13, until: 14, units: ['c_garnett', 'c_kemper', 'c_armistead'], more: 0.25 },
+  ],
+  cannonade: { side: 'confederate', from: 12, until: 13 },
   objectives: [{ id: 'cemetery-hill', name: 'Cemetery Hill', x: 12, y: 7, owner: 'union', capturedBy: 'confederate' }],
 
   units: [
@@ -224,6 +231,7 @@ export const GETTYSBURG: Scenario = {
       'Infantry arrives on turns 2 and 3, and most of the army on turn 7.',
       'VICTORY: If you hold Cemetery Hill for 17 turns, or break the Confederate army (reduce it below 17% strength), then you have won.',
       'DEFEAT: If you lose Cemetery Hill, or fall below 21% strength once the rest of the army has arrived on turn 7, then nothing stands between Lee and Washington and you will lose.',
+      'On turns 12 and 13 every Confederate cannon fires at once, and stuns whoever it hits. On turns 13 and 14 Pickett\'s men charge. Have a second line behind the first by then.',
       'The stone wall on Cemetery Ridge and the two hills called the Round Tops, at the bottom of the map, are strong positions. Put men in them early.',
     ],
     confederate: [
@@ -232,7 +240,7 @@ export const GETTYSBURG: Scenario = {
       "More of your men arrive on turns 2, 3 and 4, then Lt. Gen. James Longstreet's on turn 7 and Maj. Gen. George Pickett's on turn 11.",
       'VICTORY: If your infantry captures Cemetery Hill (which takes two or more turns), or you break the Union army (reduce it below 21% strength, from turn 7 on), then you have won.',
       'DEFEAT: If you fail to win within 17 turns, or fall below 17% strength, then you must go home to Virginia and you will lose.',
-      'Fire on the Union line with your cannon before you send men across open fields.',
+      "Bring your cannon close to Cemetery Ridge by turn 12. On turns 12 and 13 they all fire at once, reach farther, and stun everybody they hit. Pickett's three brigades charge on turns 13 and 14, and nobody beside them can fire back.",
     ],
   },
 
@@ -317,6 +325,15 @@ export const GETTYSBURG: Scenario = {
       ],
     },
     {
+      // the order is real, the words are adapted
+      id: 'maine_charge',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 9 && !!unit(s, 'u_vincent'),
+      lines: [
+        { speaker: 'chamberlain', text: 'My men of the 20th Maine have hardly a cartridge left. So we go down the hill at the rebels with the bayonet, the whole line, swinging round like a gate!', places: ['Little Round Top'], units: ['u_vincent'], aside: "(On turns 9 and 10 Vincent's brigade can go 1 tile farther, does 25% more damage to whoever is beside it, and gets no fire back.)" },
+      ],
+    },
+    {
       id: 'evening',
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 10,
@@ -333,6 +350,7 @@ export const GETTYSBURG: Scenario = {
       lines: [
         { speaker: 'relee', text: 'It is July 3. Yesterday we tried both ends of the Union line, General Longstreet. Today we attack the center, on Cemetery Ridge. It must be weak.', places: ['Little Round Top', "Culp's Hill", 'The Angle'] },
         { speaker: 'longstreet', text: 'No fifteen thousand men ever arrayed for battle can take that position, sir.', places: ['The Angle'] },
+        { speaker: 'narrator', text: 'Then some 150 Confederate cannon open fire at once. People say that they heard it in Pittsburgh, 150 miles away.', aside: '(On turns 12 and 13 the Confederate artillery reaches 1 tile farther, and stuns everybody it hits. Stunned men cannot fire back for the rest of the turn, so let the infantry attack them right after.)' },
         { speaker: 'pickett', text: 'General Longstreet, shall I advance?' },
         { speaker: 'narrator', text: 'General Longstreet cannot bring himself to say yes. He only nods. The attack is known today as Pickett\'s Charge.' },
       ],
@@ -342,7 +360,7 @@ export const GETTYSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 13 && !!unit(s, 'c_armistead'),
       lines: [
-        { speaker: 'armistead', text: 'Come on, boys! Give them the cold steel! Who will follow me?' },
+        { speaker: 'armistead', text: 'Come on, boys! Give them the cold steel! Who will follow me?', aside: "(On turns 13 and 14 Pickett's three brigades can go 1 tile farther, do 25% more damage to whoever is beside them, and get no fire back.)" },
         { speaker: 'narrator', text: 'General Armistead puts his hat on the point of his sword, so his men can see where he is.' },
         { speaker: 'hancock', text: 'There are times when a corps commander\'s life does not count. Hold that stone wall!', places: ['The Angle'] },
       ],

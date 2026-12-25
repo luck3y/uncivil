@@ -450,7 +450,7 @@ A random battle starts before dawn, at dawn, in the morning, at noon, in the aft
 | Champion Hill | Night on turn 15: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
 | Port Hudson | Night on turn 14: fire from more than 1 tile away does 40% less |
 | Brandy Station | The Confederates cannot break while reinforcements are still to come |
-| Gettysburg | The Union cannot break while reinforcements are still to come |
+| Gettysburg | A great cannonade on turns 12 and 13: Confederate artillery and horse artillery reaches 1 tile farther, and every hit stuns. A bayonet charge on turns 9 and 10, by 3rd Brigade (Vincent): 1 tile farther, 25% more damage to the next tile, and no return fire from there. A bayonet charge on turns 13 and 14, by Garnett's Brigade and Kemper's Brigade and Armistead's Brigade: 1 tile farther, 25% more damage to the next tile, and no return fire from there. The Union cannot break while reinforcements are still to come |
 | Williamsport | Night on turns 11 to 13: fire from more than 1 tile away does 40% less. A ferry takes 1 unit over, and is back 3 turns later. The river falls on turn 12: 6 tiles of it become a ford |
 | Fort Wagner | Dusk until turn 12: fire from more than 1 tile away does 50% less. The Union cannot break while reinforcements are still to come |
 | Chickamauga | Night on turns 7 and 14 to 17: fire from more than 1 tile away does 40% less |

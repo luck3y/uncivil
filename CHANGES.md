@@ -2,6 +2,10 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.7.24
+
+- At Gettysburg the 20th Maine charges down Little Round Top on turns 9 and 10. The Confederate cannon all open fire on turns 12 and 13 and stun whoever they hit, and Pickett's Charge follows on turns 13 and 14.
+
 ## 0.7.23
 
 - The Cornfield at Antietam is standing corn. It is good cover until somebody is hit in it, and then it is cut down for the rest of the battle.

@@ -603,6 +603,7 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 - **Confederates** win by capturing Cemetery Hill, or by breaking the Union army (below 21%).
 - **Union** wins by holding Cemetery Hill through turn 17, or by breaking the Confederate army (below 17%).
 - Union reinforcements arrive on turns 2, 3 and 7; Confederate on turns 2, 3, 4, 7 and 11. The Union army cannot be broken before turn 7.
+- Vincent's brigade, with the 20th Maine, charges with the bayonet on turns 9 and 10. On turns 12 and 13 the Confederate cannon reach 1 tile farther and stun whoever they hit (`cannonade` in the scenario), and Pickett's three brigades charge on turns 13 and 14.
 
 #### Williamsport
 

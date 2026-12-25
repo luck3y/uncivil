@@ -106,6 +106,7 @@ function conditions(): string {
     if (b.nights) says.push(`Night on ${turnsInWords(b.nights)}: fire from more than 1 tile away does ${pct(NIGHT_CUT)} less`);
     if (b.storm) says.push(`Rain from turn ${b.storm.from}: return fire, and fire from more than 1 tile away, does ${pct(b.storm.cut)} less`);
     if (b.rocks) says.push(`${b.rocks.units.length} ${b.units.find((u) => u.id === b.rocks!.units[0])!.side === 'union' ? 'Union' : 'Confederate'} units are out of cartridges on turns ${b.rocks.from} to ${b.rocks.until} and throw rocks: they fight only what is beside them, for ${pct(1 - BAYONET)} less`);
+    if (b.cannonade) says.push(`A great cannonade on ${turnsInWords(Array.from({ length: b.cannonade.until - b.cannonade.from + 1 }, (_, i) => b.cannonade!.from + i))}: ${b.cannonade.side === 'union' ? 'Union' : 'Confederate'} artillery and horse artillery reaches 1 tile farther, and every hit stuns`);
     for (const c of b.charges ?? []) says.push(`A bayonet charge on ${turnsInWords(Array.from({ length: c.until - c.from + 1 }, (_, i) => c.from + i))}, by ${c.units.map((id) => [...b.units, ...b.reinforcements.flatMap((r) => r.units)].find((u) => u.id === id)!.name).join(' and ')}: 1 tile farther, ${pct(c.more)} more damage to the next tile, and no return fire from there`);
     if (b.barracks?.rain) says.push(`The rain on turn ${b.barracks.rain} puts out the fires in the barracks`);
     if (b.skies) says.push(`The weather is settled: ${Object.entries(b.skies).map(([turn, w]) => `${WEATHER[w].name.toLowerCase()} on turn ${turn}`).join(', ')}`);

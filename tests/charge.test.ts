@@ -2,7 +2,7 @@
 import { expect, it } from 'vitest';
 import { moveOf } from '../src/engine/bonus';
 import { performAction } from '../src/engine/actions';
-import { endTurn, forecast } from '../src/engine/rules';
+import { attack, attackRange, endTurn, forecast, inCannonade } from '../src/engine/rules';
 import { BATTLES } from '../src/scenario/index';
 import { field, the, u } from './field';
 
@@ -35,4 +35,16 @@ it('in the battles, is made by units that are there by then', () => {
         expect(b.units.some((v) => v.id === id) || (late && late.turn <= c.from), `${b.title}: ${id}`).toBe(true);
         expect(c.until).toBeLessThanOrEqual(b.turnLimit);
       }
+});
+
+it('in a cannonade the guns reach farther and stun whoever they hit, on their own side and turn only', () => {
+  const s = field(['.......'], [u('guns', 'union', 0, 0, 'artillery'), u('foe', 'confederate', 3, 0), u('back', 'confederate', 6, 0, 'artillery')], { cannonade: { side: 'union', from: 1, until: 1 } });
+  const reach = () => attackRange(s, the(s, 'guns'), the(s, 'guns')).max;
+  const far = reach();
+  expect(inCannonade(s, the(s, 'back'))).toBe(false);
+  the(s, 'guns').hp = 15; // far too weak a hit to stun anybody otherwise
+  expect(attack(s, the(s, 'guns'), the(s, 'foe')).stunned).toBe(true);
+  s.turn = 2;
+  expect(reach()).toBe(far - 1);
+  expect(inCannonade(s, the(s, 'guns'))).toBe(false);
 });

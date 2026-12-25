@@ -466,6 +466,7 @@ export function attackRange(state: GameState, unit: Unit, from: Point, blind = t
   let max = s.maxRange;
   if (gainsHeight(unit.type) && isHigh(terrainAt(state, from.x, from.y))) max += 1;
   if (hasBonus(state, unit, 'guns')) max += 1;
+  if (inCannonade(state, unit)) max += 1;
   // out of ammunition: the bayonet, for those who have one
   if (isOut(state, { ...unit, x: from.x, y: from.y })) return { min: 1, max: s.guns ? 0 : 1 };
   if (blind) max = Math.max(max, blindFire(state, unit)?.range ?? 0);
@@ -591,6 +592,12 @@ export const dugIn = (state: GameState, u: Point): boolean => DUG_IN.includes(te
 /** One reprisal a turn (advanced rules): it has fired back already, and whoever attacks it now gets off free. */
 export const spent = (state: GameState, u: Unit): boolean => !!u.replied && hasRule(state, 'reprisal') && !dugIn(state, u) && !isBoat(u) && !standsFirm(state, u);
 
+/** Whether these guns are part of a great cannonade now (Scenario.cannonade). */
+export function inCannonade(state: GameState, u: Pick<Unit, 'side' | 'type'>): boolean {
+  const c = state.scenario.cannonade;
+  return !!c && c.side === u.side && state.active === u.side && state.turn >= c.from && state.turn <= c.until && (u.type === 'artillery' || u.type === 'horse');
+}
+
 /** The guns on land, whose hits can stun. */
 export const ARTILLERY: UnitType[] = ['artillery', 'horse', 'mortar'];
 
@@ -601,8 +608,9 @@ export const STUN_LEAST = 0.2;
  * The chance, 0-1, that a hit by artillery stuns whoever it hits: the share it takes of the health the unit had left, if that is STUN_LEAST or more.
  * Ships do not stun and are not stunned, and nor is a unit that never fires back anyway.
  */
-export function stunChance(attacker: Unit, defender: Unit, damage: number): number {
+export function stunChance(attacker: Unit, defender: Unit, damage: number, sure = false): number {
   if (!ARTILLERY.includes(attacker.type) || isBoat(defender) || UNIT_STATS[defender.type].indirect || defender.hp <= 0) return 0;
+  if (sure && damage > 0) return 1;
   const share = Math.min(1, damage / defender.hp);
   return share >= STUN_LEAST ? share : 0;
 }
@@ -692,7 +700,7 @@ export function attack(state: GameState, attacker: Unit, defender: Unit, outrigh
   const at = { x: defender.x, y: defender.y };
   if (usesPowder(state, attacker)) state.shotsFired = (state.shotsFired ?? 0) + 1;
   const damage = outright ? defender.hp : Math.min(defender.hp, computeDamage(state, attacker, attacker.hp, defender, defender.hp, luck));
-  const stun = state.scenario.fireRules === 0 ? 0 : stunChance(attacker, defender, damage);
+  const stun = state.scenario.fireRules === 0 ? 0 : stunChance(attacker, defender, damage, inCannonade(state, attacker));
   defender.hp -= damage;
   state.dealt[attacker.id] = (state.dealt[attacker.id] ?? 0) + damage;
   recordLoss(state, defender.side, defender.type, damage, defender.hp <= 0);
