@@ -39,6 +39,9 @@ export function popPlace(scene: Phaser.Scene, p: Place) {
   if (!card) pop(scene, (close) => placeCard(scene, p, { close }));
 }
 
+/** Show the page of whoever or whatever a link names. */
+export const popPage = (scene: Phaser.Scene, who: Person | Place) => ('character' in who ? popPerson(scene, who) : popPlace(scene, who));
+
 /** Show somebody's page. A battle that is going on has its own way to do this, which stops the clock too. */
 export function popPerson(scene: Phaser.Scene, p: Person) {
   if (card) return;

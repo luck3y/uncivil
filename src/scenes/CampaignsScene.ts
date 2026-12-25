@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
-import { linkPeople } from '../ui/links';
-import { popPerson } from '../ui/personPopup';
+import { linkNames } from '../ui/links';
+import { popPage } from '../ui/personPopup';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { campaignOf, chooseCampaign, getCampaign, lockedBy, LOSS_POINTS, marching, nextBattle, nextPlan, openBattles, openIn, planSide, restartWar, standing, startCampaign, takeUpWar, theaterOf, victories, warSoFar, warStep, WIN_POINTS, type Campaign } from '../campaign';
@@ -351,7 +351,7 @@ export class CampaignsScene extends Phaser.Scene {
     else drawTimeline(this, MAP.x, MAP.y, BOX.w - 34, MAP_H, this.side, this.picked, (id) => this.go(null, { plan: id }));
 
     const under = MAP.y + MAP_H + 9;
-    linkPeople(this, this.add.container(0, 0), this.text(MAP.x, under, plan.about, 16).setWordWrapWidth(BOX.w - 34), null, (p) => popPerson(this, p));
+    linkNames(this, this.add.container(0, 0), this.text(MAP.x, under, plan.about, 16).setWordWrapWidth(BOX.w - 34), null, (p) => popPage(this, p));
     const y = BOX.y + BOX.h - 60;
     const after = lockedBy(this.picked);
     const shut = comingSoon(this.picked) ? SOON : after && `Locked: this opens once you have finished ${planOf(after).name}.`;
@@ -502,7 +502,7 @@ export class CampaignsScene extends Phaser.Scene {
     const room = h - 36 - actions.length * 88;
     const t = this.text(sx + 24, PHONE_TOP + 20, words, 25).setWordWrapWidth(SW - 48);
     for (const size of [24, 23, 22, 21, 20, 19, 18]) if (t.height > room) t.setFontSize(lettering(size).fontSize);
-    linkPeople(this, this.add.container(0, 0), t, null, (p) => popPerson(this, p));
+    linkNames(this, this.add.container(0, 0), t, null, (p) => popPage(this, p));
     actions.forEach((a, i) => makeButton(this, sx + 20, PHONE_BOTTOM - 14 - (actions.length - i) * 88 + 8, SW - 40, 78, a.label, a.go, { look: a.look, fontSize: 25 }));
   }
 }

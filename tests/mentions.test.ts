@@ -1,6 +1,6 @@
 // The names in the scenes that open a campaign, which open pages of the People screen.
 import { describe, expect, it } from 'vitest';
-import { mentions, mentionsInLines, NAMES } from '../src/scenario/mentions';
+import { mentions, NAMES } from '../src/scenario/mentions';
 import { HANDOVERS, OPENINGS } from '../src/scenario/openings';
 import { everyone } from '../src/scenario/people';
 
@@ -32,15 +32,5 @@ describe('names in the opening scenes', () => {
   it('are whole words, and the longest name that fits', () => {
     const text = 'Albert Sidney Johnston and Robert E. Lee sleep. Lee\'s fleet, Leeds and Granted are nobody.';
     expect(mentions(text).map((m) => [m.id, text.slice(m.from, m.to)])).toEqual([['asjohnston', 'Albert Sidney Johnston'], ['relee', 'Robert E. Lee'], ['relee', 'Lee']]);
-  });
-
-  it('are found again in broken lines, in two parts when the line ends inside one', () => {
-    const lines = ['Sterling Price and Earl ', 'Van Dorn wait for Grant.'];
-    expect(mentionsInLines('Sterling Price and Earl Van Dorn wait for Grant.', lines).map((m) => [m.id, m.line, lines[m.line].slice(m.from, m.to)])).toEqual([
-      ['price', 0, 'Sterling Price'],
-      ['vandorn', 0, 'Earl'],
-      ['vandorn', 1, 'Van Dorn'],
-      ['grant', 1, 'Grant'],
-    ]);
   });
 });

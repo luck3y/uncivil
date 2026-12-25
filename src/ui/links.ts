@@ -2,8 +2,9 @@
 
 import type * as Phaser from 'phaser';
 import type { Scenario } from '../engine/types';
-import { namedIn } from '../scenario/named';
 import type { Person } from '../scenario/people';
+import { linksIn } from '../scenario/placeNames';
+import type { Place } from '../scenario/places';
 
 export const LINK = '#1f4a8a';
 const OVER = '#b4500a';
@@ -88,10 +89,13 @@ export function linkWords(scene: Phaser.Scene, into: Phaser.GameObjects.Containe
   ink(LINK);
 }
 
+/** What the link to a page is called, for the tests. */
+const idOf = (who: Person | Place) => ('character' in who ? who.character.id : who.id);
+
 /**
- * Links the names of those on the People screen in a text about `battle` to their pages: for any text a player reads.
+ * Links the people and the places named in a text about `battle` to their pages: for any text a player reads.
  * A text that scrolls shows only some of its lines, `rows`; call it again, with an empty `into`, when it has moved.
  */
-export function linkPeople(scene: Phaser.Scene, into: Phaser.GameObjects.Container, t: Phaser.GameObjects.Text, battle: Scenario | null, open: (p: Person) => void, rows?: [from: number, to: number]): void {
-  for (const { person, from, to } of namedIn(t.text, battle)) linkWords(scene, into, t, from, to - from, `link to ${person.character.id}`, () => open(person), rows);
+export function linkNames(scene: Phaser.Scene, into: Phaser.GameObjects.Container, t: Phaser.GameObjects.Text, battle: Scenario | null, open: (who: Person | Place) => void, rows?: [from: number, to: number]): void {
+  for (const { who, from, to } of linksIn(t.text, battle)) linkWords(scene, into, t, from, to - from, `link to ${idOf(who)}`, () => open(who), rows);
 }

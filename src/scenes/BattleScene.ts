@@ -139,8 +139,10 @@ import { beforeWeather } from '../scenario/random';
 import { WeatherTile } from '../ui/weatherTile';
 import { whereabouts } from '../ui/bubble';
 import { crabPerson, personCard } from '../ui/personCard';
+import { placeCard } from '../ui/placeCard';
+import type { Place as Somewhere } from '../scenario/places';
 import { brevetSong } from '../ui/brevetSong';
-import { linkPeople, linkWords } from '../ui/links';
+import { linkNames, linkWords } from '../ui/links';
 import { unitRow } from '../ui/unitRow';
 import { drawUnitTable } from '../ui/unitTable';
 import { everyone, personNamed, type Person } from '../scenario/people';
@@ -821,6 +823,15 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** Somebody's page from the People screen, over the battle, which waits until it is closed. */
+  private showPage(who: Person | Somewhere) {
+    if ('character' in who) return this.showPerson(who);
+    if (this.leaving) return;
+    sfx.play((s, t) => s.beep(t));
+    this.tweens.pauseAll();
+    this.time.paused = true;
+    this.leaving = placeCard(this, who, { close: () => this.stay() }).setDepth(245);
+  }
+
   private showPerson(p: Person) {
     if (this.leaving) return;
     sfx.play((s, t) => s.beep(t));
@@ -3745,7 +3756,7 @@ export class BattleScene extends Phaser.Scene {
     const clear = this.infoText.y + this.infoText.height <= MAP_Y + INFO_END;
     this.lossLine.setVisible(clear);
     this.lossText.setVisible(clear);
-    this.linkNames(out, links);
+    this.linkCommanders(out, links);
     this.showSkulls(skulls);
     // always as low as under two lines, so that it stays put while the pointer wanders over the map, or over the list itself: a list that moves is drawn anew, and forgets what is pointed at
     const list = !focus && !crab ? Math.max(top + 62, this.infoText.y + this.infoText.height + 12) : null;
@@ -3773,7 +3784,7 @@ export class BattleScene extends Phaser.Scene {
   private linksKey = '';
 
   /** Underline the commanders named in the panel who are on the People screen: a click on one opens their page. */
-  private linkNames(out: string[], links: NameLink[]) {
+  private linkCommanders(out: string[], links: NameLink[]) {
     const t = this.infoText;
     const key = links.length ? `${links.map((l) => `${l.person.character.id}:${l.entry}:${l.at}`).join()}|${t.y}|${t.style.fontSize}|${t.text}` : '';
     if (key === this.linksKey) return;
@@ -4427,7 +4438,7 @@ export class BattleScene extends Phaser.Scene {
     this.dialogLayer.add(arrow);
     this.linePulses.push(this.tweens.add({ targets: arrow, alpha: { from: 1, to: 0 }, duration: 450, yoyo: true, repeat: -1, ease: (v: number) => (v < 0.5 ? 0 : 1) }));
     // whoever is named and has a page on the People screen
-    const link = () => this.film || linkPeople(this, this.dialogLayer, body, this.state.scenario, (p) => this.showPerson(p));
+    const link = () => this.film || linkNames(this, this.dialogLayer, body, this.state.scenario, (p) => this.showPage(p));
     if (getTypeDialog()) {
       // break the lines first, so that no word jumps to the next one half typed
       const full = body.getWrappedText(line.text).join('\n');
@@ -4623,7 +4634,7 @@ export class BattleScene extends Phaser.Scene {
       const names = this.add.container(0, 0);
       const link = (rows?: [number, number]) => {
         names.removeAll(true);
-        linkPeople(this, names, orders, this.state.scenario, (p) => this.showPerson(p), rows);
+        linkNames(this, names, orders, this.state.scenario, (p) => this.showPage(p), rows);
       };
       layer.add([orders, names]);
       if (orders.height <= room) link();

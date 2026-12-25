@@ -24,10 +24,10 @@ import { awardCampaign, campaignMedal, MAX_STARS, starsIn, wonOrLost } from '../
 import { averageStars, makeCampaignMedal, makeStars, makeWarMedal } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
-import { linkPeople, linkWords } from '../ui/links';
+import { linkNames, linkWords } from '../ui/links';
 import { flowAround } from '../ui/flow';
 import { PICTURE, placePicture } from '../ui/placePictures';
-import { popPerson, popPlace, popupOpen } from '../ui/personPopup';
+import { popPage, popPlace, popupOpen } from '../ui/personPopup';
 import { makeButton, makeScrollbar, panel, plaque, type PlaqueLook } from '../ui/widgets';
 import { inWords, onTap } from '../ui/touch';
 import type { BattleOptions } from './BattleScene';
@@ -253,7 +253,7 @@ export class CampaignScene extends Phaser.Scene {
       says,
       makeButton(this, x + w - 246, below + 32, 226, 50, button, close, { look: 'gold', fontSize: 19 }),
     ]);
-    linkPeople(this, layer, says, null, (p) => popPerson(this, p));
+    linkNames(this, layer, says, null, (p) => popPage(this, p));
     const deaf = onAction(this, 'next', close);
   }
 
@@ -507,7 +507,7 @@ export class CampaignScene extends Phaser.Scene {
     const names = this.add.container(0, 0);
     const link = (rows?: [number, number]) => {
       names.removeAll(true);
-      linkPeople(this, names, story, shown, (p) => this.reading || popPerson(this, p), rows);
+      linkNames(this, names, story, shown, (p) => this.reading || popPage(this, p), rows);
     };
     // with more to say than fits at a readable size, it scrolls
     if (story.height <= ROOM) link();

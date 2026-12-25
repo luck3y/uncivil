@@ -3,15 +3,16 @@
 
 import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
-import { mentionsInLines } from '../scenario/mentions';
-import { everyone, type Person } from '../scenario/people';
+import type { Person } from '../scenario/people';
+import type { Place as Somewhere } from '../scenario/places';
 import { OPENINGS, type Column, type Extra, type Place, type Shot } from '../scenario/openings';
 import { hasEffects } from './effects';
+import { linkNames } from './links';
 import { CARD_MIDDLE, personCard } from './personCard';
 import { enlarge, type PhoneScreen } from './phoneMenu';
+import { placeCard } from './placeCard';
 import { SCENE_H, SCENE_W } from './storyScene';
-import { GAME_H, GAME_W, INK, INK_NUM, lettering, SIDE_COLORS } from './theme';
-import { onTap } from './touch';
+import { GAME_H, GAME_W, INK, INK_NUM, lettering } from './theme';
 import { makeButton, panel } from './widgets';
 import { onAction } from './controls';
 
@@ -190,30 +191,6 @@ function makeWalker(scene: Phaser.Scene, who: Exclude<Extra, null>, i: number): 
   return { image, frames: 0, faces: side === 'union' ? -1 : 1, boat: type === 'ironclad' || type === 'gunboat', long: MAN, funnels: [] };
 }
 
-/** Underline the names of those who have a page on the People screen, over the words they stand in. A click opens it. */
-function linkNames(scene: Phaser.Scene, words: Phaser.GameObjects.Text, people: Person[], open: (p: Person) => void): Phaser.GameObjects.Container {
-  const links = scene.add.container(0, 0);
-  const lines = words.getWrappedText();
-  const high = words.getTextMetrics().fontSize + words.lineSpacing;
-  const wide = (s: string) => words.context.measureText(s).width;
-  for (const { id, line, from, to } of mentionsInLines(words.text, lines)) {
-    const person = people.find((p) => p.character.id === id);
-    if (!person) continue;
-    const side = person.character.side;
-    const color = side === 'neutral' ? INK : SIDE_COLORS[side].css;
-    const x = words.x + wide(lines[line].slice(0, from));
-    const y = words.y + line * high;
-    const name = scene.add.text(x, y, lines[line].slice(from, to), { fontFamily: words.style.fontFamily, fontSize: words.style.fontSize, color });
-    const under = scene.add.rectangle(x, y + name.height - 1, name.width, 2, Phaser.Display.Color.HexStringToColor(color).color).setOrigin(0, 1);
-    // a little larger than the name, for a finger
-    const zone = scene.add.zone(x - 5, y - 3, name.width + 10, name.height + 6).setOrigin(0).setInteractive({ useHandCursor: true });
-    zone.on('pointerover', () => under.setScale(1, 2)).on('pointerout', () => under.setScale(1));
-    onTap(zone, () => open(person));
-    links.add([name, under, zone]);
-  }
-  return links;
-}
-
 /** Play the opening of a campaign, after the scene `before` it if there is one. Resolves when the player has seen it, or skipped it. */
 export async function playOpening(scene: Phaser.Scene, plan: string, phone: PhoneScreen | null, last = 'To the war', before?: Shot): Promise<void> {
   const shots = [...(before ? [before] : []), ...(OPENINGS[plan] ?? [])];
@@ -228,18 +205,17 @@ export async function playOpening(scene: Phaser.Scene, plan: string, phone: Phon
     const layer = scene.add.container(0, 0).setDepth(6000);
     let update: (t: number, dt: number) => void = () => {};
     let time = 0;
-    // somebody's page from the People screen, over the scene, which waits for it
+    // the page of a person or a place, over the scene, which waits for it
     let card: Phaser.GameObjects.Container | null = null;
     const closeCard = () => {
       card?.destroy();
       card = null;
     };
-    const people = everyone();
-    const openCard = (p: Person) => {
+    const openCard = (p: Person | Somewhere) => {
       if (card) return;
       sfx.play((s, t) => s.beep(t));
       // nobody named in these scenes sings
-      card = personCard(scene, p, { close: closeCard, sing: () => {} }).setDepth(6500);
+      card = ('character' in p ? personCard(scene, p, { close: closeCard, sing: () => {} }) : placeCard(scene, p, { close: closeCard })).setDepth(6500);
       if (phone) enlarge(card, 1.25, CARD_MIDDLE);
     };
     const tick = (_: number, dt: number) => card || update((time += dt / 1000), dt / 1000);
@@ -281,7 +257,8 @@ export async function playOpening(scene: Phaser.Scene, plan: string, phone: Phon
       words.setText(shots[shot].text).setAlpha(0);
       for (const size of sizes) if (words.setFontSize(size).height <= 90) break;
       links?.destroy();
-      layer.add((links = linkNames(scene, words, people, openCard).setAlpha(0)));
+      layer.add((links = scene.add.container(0, 0).setAlpha(0)));
+      linkNames(scene, links, words, null, openCard);
       scene.tweens.add({ targets: [words, links], alpha: 1, duration: 500 });
       buttons.removeAll(true);
       const end = shot === shots.length - 1;

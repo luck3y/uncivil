@@ -48,12 +48,14 @@ export class Game {
       const walk = (o: Phaser.GameObjects.GameObject, top = o) => {
         const t = o as Phaser.GameObjects.Text & { list?: Phaser.GameObjects.GameObject[] };
         if (!t.visible || t.alpha === 0) return;
-        if (t.type === 'Text' && t.text) {
+        // a link in a text has no words of its own, but a name: "link to lincoln"
+        const said = t.type === 'Text' ? t.text : t.name.startsWith('link to ') ? t.name : '';
+        if (said) {
           const b = t.getBounds();
           // a phone's screen is wider than the game's 1280, and has a camera each for the map, the bar, the dialog and the cards
           const { main, cameras } = t.scene.cameras;
           const cam = cameras.filter((c) => c.visible && !(top.cameraFilter & c.id) && c.worldView.contains(b.centerX, b.centerY)).at(-1) ?? main;
-          out.push({ text: t.text.replace(/\s+/g, ' '), x: cam.x + (b.centerX - cam.worldView.x) * cam.zoom, y: cam.y + (b.centerY - cam.worldView.y) * cam.zoom });
+          out.push({ text: said.replace(/\s+/g, ' '), x: cam.x + (b.centerX - cam.worldView.x) * cam.zoom, y: cam.y + (b.centerY - cam.worldView.y) * cam.zoom });
         }
         t.list?.forEach((c) => walk(c, top));
       };

@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
-import { linkPeople, linkWords } from '../ui/links';
+import { linkNames, linkWords } from '../ui/links';
 import { PICTURE, placePicture } from '../ui/placePictures';
-import { popPerson, popPlace, popupOpen } from '../ui/personPopup';
+import { popPage, popPlace, popupOpen } from '../ui/personPopup';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { UNIT_STATS } from '../engine/data';
@@ -518,7 +518,7 @@ export class SelectScene extends Phaser.Scene {
     const names = this.add.container(0, 0);
     const link = () => {
       names.removeAll(true);
-      linkPeople(this, names, text, battle, (p) => this.asking || popPerson(this, p));
+      linkNames(this, names, text, battle, (p) => this.asking || popPage(this, p));
     };
     if (text.height <= room) {
       link();

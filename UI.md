@@ -69,9 +69,9 @@ here changes, change it here in the same commit.
 - A box dims what is behind it, and nothing behind it can be clicked or reached with a key while it is open.
 - Esc or the right button closes the topmost box, one at a time. So does **Close**, and a click beside a page or a newspaper. A new box that is only read does the same.
 - In a battle, the clock and the computer wait while a page or a box is open, and go on where they were.
-- **Names are links.** Anybody on the People screen who is named in any text is blue and underlined, and a click opens their page over the screen.
+- **Names are links.** Anybody on the People screen and any place on the Places screen named in any text is blue and underlined, and a click opens the page over the screen.
   The letters of the text itself are colored (`linkWords`): never lay a second copy of them on top, which is hard to read.
-  Closing it goes back to the same line of the same text (`linkPeople`). A name that may be two people stays plain.
+  Closing it goes back to the same line of the same text (`linkNames`). A name that may be two people or two places stays plain. A place is a link only the first time a text names it, so that the text is not all links.
 - A newspaper comes in the first time like in an old film, in one of four ways at random (`src/ui/paperEntrances.ts`), in a second or two, with **Read more on Wikipedia** and the button onward under it. Pages come back without it.
 - Nothing flashes or flickers: some people cannot stand it, and some get ill from it. Light changes in one slow, even move.
   Clicking a battle again that was already fought shows its description, not the newspaper; **What the papers said** opens that.
@@ -138,5 +138,5 @@ here changes, change it here in the same commit.
 1. Paper panels, `drawBackdrop`, `drawHeading`, and `phoneBar` on a phone.
 2. Main menu button and Esc, the sound and options buttons, and an item with a note in the menu it belongs to.
 3. A scrollbar for whatever can grow, and the magnifying glass for a long list.
-4. `linkPeople` for text, letters or shapes beside colors, and notes for what isn't plain.
+4. `linkNames` for text, letters or shapes beside colors, and notes for what isn't plain.
 5. A line in README.md, and here if it does something new.

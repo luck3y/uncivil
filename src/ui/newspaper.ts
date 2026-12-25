@@ -10,8 +10,8 @@ import { REALLY, type FrontPage } from './frontPages';
 import { engraving, sheet, type } from './paperArt';
 import { GAME_H, GAME_W, lettering } from './theme';
 import { enter } from './paperEntrances';
-import { linkPeople } from './links';
-import { popPerson } from './personPopup';
+import { linkNames } from './links';
+import { popPage } from './personPopup';
 import { onTap } from './touch';
 import { makeButton } from './widgets';
 import { wanted as onPhone } from './phoneView';
@@ -270,7 +270,7 @@ function print(scene: Phaser.Scene, page: FrontPage, links = true): Phaser.GameO
   for (let d = y + 14; d < bottom; d += 8) g.fillRect(L + colW + gap / 2 - 1, d, 2, 4);
   const story = text(L + colW + gap, y + 12, page.text, 20).setWordWrapWidth(R - L - colW - gap).setLineSpacing(1);
   for (let size = 19; size >= 13 && story.y + story.height > bottom; size--) story.setFontSize(lettering(size).fontSize);
-  if (links) for (const t of [deck, story, box, ...captions]) linkPeople(scene, c, t, page.battle ?? null, (who) => popPerson(scene, who));
+  if (links) for (const t of [deck, story, box, ...captions]) linkNames(scene, c, t, page.battle ?? null, (who) => popPage(scene, who));
   return c;
 }
 

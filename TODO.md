@@ -27,7 +27,6 @@ Questions that came up during the work, with what was chosen meanwhile. Nothing 
 
 ## Content
 
-- [ ] **Place names in the text link to their page** (luck3y, when Places is complete). Go through all the text, and link the places it names to their page where that makes sense, as names of people are (`linkPeople`). A name that may be two places stays plain.
 - [ ] **Check every screen against [UI.md](UI.md)** (luck3y, when the place links are pushed), on a phone, a tablet and a computer, and change whatever doesn't follow it. If UI.md is what is wrong, tell luck3y.
 - [ ] **Newspapers the player has seen** (luck3y: much later on). Intel > Newspapers shows every front page for now. Later it is to show only those the player has actually read, and the others grayed out. Each profile then has to remember which were shown.
 - [ ] **Portraits, the rest:** about 80 division commanders on the armies tab still have only a shadow (the full names in `WHO` in `src/scenario/leaders.ts`). luck3y is content with that; anyone who gets a portrait also goes on the People screen, and their name in `WHO` becomes an `@` id.
