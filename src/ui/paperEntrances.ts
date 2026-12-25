@@ -56,22 +56,18 @@ function press({ scene, layer, paper, copy, landed }: Stage) {
   });
 }
 
-/** The room is dark. The page comes slowly closer, and the light flickers on. */
+/** The room is dark. The page comes slowly closer as the light goes up: evenly, since flashing hurts some people. */
 function dark({ scene, layer, paper, wide, landed }: Stage) {
   sfx.play((s, t) => s.newspaper(t, 1.3));
   const night = scene.add.rectangle(-wide, 0, GAME_W + 2 * wide, GAME_H, 0x000000).setOrigin(0);
   layer.add(night);
   paper.setScale(0.8);
   scene.tweens.add({ targets: paper, scale: 1, duration: 1300, ease: 'Sine.Out' });
-  // brighter in steps, with two dips: never the quick flashes that hurt some people
-  scene.tweens.addCounter({
-    from: 0,
-    to: 1,
+  scene.tweens.add({
+    targets: night,
+    alpha: 0,
     duration: 1300,
-    onUpdate: (tween) => {
-      const t = tween.getValue() ?? 0;
-      night.setAlpha(t < 0.2 ? 1 : t < 0.38 ? 0.72 : t < 0.48 ? 0.86 : t < 0.68 ? 0.45 : t < 0.76 ? 0.6 : 0.6 * (1 - (t - 0.76) / 0.24));
-    },
+    ease: 'Sine.InOut',
     onComplete: () => {
       night.destroy();
       landed();

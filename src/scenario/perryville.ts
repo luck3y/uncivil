@@ -23,8 +23,8 @@ export const PERRYVILLE: Scenario = {
   title: 'Perryville',
   date: 'October 8, 1862',
   blurb:
-    'Kentucky has had no rain for months. Two thirsty armies stumble into each other over a few green pools in a dry riverbed. Braxton Bragg thinks that he has met a small part of the Union army, and attacks it with everything he has. ' +
-    'It is the whole Union army. But most of it has not noticed that there is a battle.',
+    'Kentucky has had no rain for months. Two thirsty armies stumble into each other at Perryville, over a few green pools in a dry riverbed. The Confederate Gen. Braxton Bragg thinks that he has met a small part of the Union army, and attacks it with everything he has. ' +
+    'It is the whole Union army of Maj. Gen. Don Carlos Buell. But most of it has not noticed that there is a battle.',
   history: PERRYVILLE_HISTORY,
   terrainNames: { river: 'Chaplin River', ford: 'Dry riverbed', hill: 'Ridge', road: 'Road', bridge: 'Bridge' },
   width: 22,
@@ -145,20 +145,20 @@ export const PERRYVILLE: Scenario = {
 
   briefing: {
     union: [
-      "You command McCook's corps, and as much of the Union army as you can wake up.",
-      'Nearly the whole Confederate army is about to come over the dry river at you. Your left is on the Open Knob. Most of the men there have had a rifle for three weeks.',
-      'Do not let them reach Dixville Crossroads. Fall back from one ridge to the next if you have to.',
-      "Sheridan is on Peters Hill with orders not to start anything. On turns 8 and 10 help comes, when General Buell has finished his dinner.",
-      'VICTORY: Hold Dixville Crossroads for 14 turns, capture Perryville with infantry (it takes two or more turns), or break the Confederate army (reduce it below 20% strength).',
-      'DEFEAT: Lose Dixville Crossroads, or fall below 20% strength after turn 10.',
+      "You are Maj. Gen. Alexander McCook. You command one corps of Maj. Gen. Don Carlos Buell's Union army, and as many of the others as you can wake up.",
+      'Nearly the whole Confederate army is about to come over the dry Chaplin River at you, from the right. The upper end of your line is on the hill called Open Knob. Most of the men there have had a rifle for three weeks.',
+      'Do not let them reach Dixville Crossroads, on the left of the map. Fall back from one ridge to the next if you have to.',
+      "Brig. Gen. Philip Sheridan's division is on Peters Hill, below you, with orders not to start anything. On turns 8 and 10 more help comes, when General Buell has finished his dinner.",
+      'VICTORY: If you still hold Dixville Crossroads after 14 turns, if you capture Perryville with infantry (it takes two or more turns), or if you reduce the Confederate army below 20% of its strength, then you have won.',
+      'DEFEAT: If you lose Dixville Crossroads, or if your army falls below 20% of its strength after turn 10, then you will lose.',
     ],
     confederate: [
-      "You command Bragg's army. He believes that these are only a few Yankees.",
-      'Roll up their left. Cheatham goes first in the north, and then the rest of the line, one brigade after another.',
-      'Dixville Crossroads is the only way out for McCook. Take it, and his whole corps is cut off.',
-      'Be quick. There are some campfires in the southwest that nobody has counted.',
-      'VICTORY: Capture Dixville Crossroads with infantry (it takes two or more turns), or break the Union army (reduce it below 20% strength after turn 10).',
-      'DEFEAT: Lose Perryville, fail to win within 14 turns, or fall below 20% strength.',
+      "You are Gen. Braxton Bragg, and you command the Confederate army in Kentucky. You believe that these are only a few Yankees.",
+      'Attack the upper end of their line first, at the hill called Open Knob, with Maj. Gen. Benjamin Cheatham\'s division. Then the rest of your line attacks, one brigade after another.',
+      'Dixville Crossroads, on the left of the map, is the only way out for Maj. Gen. Alexander McCook\'s Union corps. Capture it, and his whole corps is cut off.',
+      'Be quick. There are some campfires at the bottom left that nobody has counted.',
+      'VICTORY: If you capture Dixville Crossroads with infantry (it takes two or more turns), or if you reduce the Union army below 20% of its strength after turn 10, then you have won.',
+      'DEFEAT: If you lose Perryville, if you fail to win within 14 turns, or if your army falls below 20% of its strength, then you will lose.',
     ],
   },
 
@@ -168,12 +168,12 @@ export const PERRYVILLE: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'In the dark this morning two regiments shot at each other over a pool of water. It was green, and there were dead mules in it. They all wanted a drink.' },
-        { speaker: 'bragg', text: 'I hear no guns, General. I ordered an attack at daylight.', to: 'polk' },
-        { speaker: 'polk', text: 'I held a council, sir, and we decided on the defensive-offensive.', to: 'bragg' },
-        { speaker: 'bragg', text: 'The what?', to: 'polk' },
-        { speaker: 'cheatham', text: 'We are ready, General. Give them hell, boys!' },
-        { speaker: 'polk', text: 'I am a bishop. Give them what General Cheatham says, boys!', to: 'cheatham' },
+        { speaker: 'narrator', text: 'It is early in the afternoon near Perryville, Kentucky. In the dark this morning two regiments shot at each other over a pool of water. It was green, and there were dead mules in it. They all wanted a drink.' },
+        { speaker: 'bragg', text: 'I hear no guns, General Polk. I ordered you to attack the Yankees at daylight.', to: 'polk' },
+        { speaker: 'polk', text: 'I asked the other generals, General Bragg, and we decided on the defensive-offensive.', to: 'bragg' },
+        { speaker: 'bragg', text: 'The what, General?', to: 'polk' },
+        { speaker: 'cheatham', text: 'My division is ready to attack, General Polk. Give the Yankees hell, boys!' },
+        { speaker: 'polk', text: 'I am a bishop, General Cheatham. Give them what General Cheatham says, boys!', to: 'cheatham' },
       ],
     },
     {
@@ -181,7 +181,7 @@ export const PERRYVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 1,
       lines: [
-        { speaker: 'mccook', text: 'Look at that dust. They are retreating. Form up, we shall go down to the river and get some water.', places: ['Chaplin River'] },
+        { speaker: 'mccook', text: 'Look at that dust over the Chaplin River. The Confederates are retreating. We shall go down to the river and get some water.', places: ['Chaplin River'] },
         { speaker: 'starkweather', text: 'The dust is coming this way, General.', to: 'mccook' },
       ],
     },
@@ -190,7 +190,7 @@ export const PERRYVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3 && !!unit(s, 'c_maney'),
       lines: [
-        { speaker: 'cheatham', text: 'There are eight guns on that knob, and Donelson has walked right in front of them. Maney, go through the woods and shut them up.', places: ['Open Knob'] },
+        { speaker: 'cheatham', text: 'The Yankees have eight cannon on Open Knob, and General Donelson\'s brigade has walked right in front of them. General Maney, take your brigade through the woods and capture those guns.', places: ['Open Knob'] },
       ],
     },
     {
@@ -199,8 +199,8 @@ export const PERRYVILLE: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
         { speaker: 'narrator', text: 'Two miles from the battle, the commander of the Union army is having dinner. The wind and the hills swallow the sound. He hears a few cannon.' },
-        { speaker: 'buell', text: 'Somebody is wasting powder. Tell Sheridan to stop it.' },
-        { speaker: 'sheridan', text: 'It is not me, General. Not yet.', to: 'buell', places: ['Peters Hill'] },
+        { speaker: 'buell', text: 'I hear cannon. Somebody is wasting powder. Tell General Sheridan to stop it.' },
+        { speaker: 'sheridan', text: 'It is not my division on Peters Hill, General Buell. Not yet.', to: 'buell', places: ['Peters Hill'] },
       ],
     },
     {
@@ -208,9 +208,9 @@ export const PERRYVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6 && !!unit(s, 'c_cleburne'),
       lines: [
-        { speaker: 'cleburne', text: 'Who is shooting at us from behind?' },
-        { speaker: 'narrator', text: "Cleburne's men are wearing new trousers, which they captured in August. The trousers are blue. Their own cannon have noticed." },
-        { speaker: 'cleburne', text: 'Wave something grey at them! And then up that hill!', places: ["Squire Bottom's farm"] },
+        { speaker: 'cleburne', text: 'Who is shooting at my brigade from behind?' },
+        { speaker: 'narrator', text: "General Cleburne's Confederates are wearing new trousers, which they captured from the Union army in August. The trousers are blue. Their own cannon have noticed." },
+        { speaker: 'cleburne', text: 'Wave something grey at our gunners! And then up the hill by Squire Bottom\'s farm!', places: ["Squire Bottom's farm"] },
       ],
     },
     {
@@ -218,9 +218,9 @@ export const PERRYVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 8,
       lines: [
-        { speaker: 'mccook', text: 'General, my corps has been fighting the whole rebel army for three hours. I need every man you have!', to: 'buell' },
-        { speaker: 'buell', text: 'What battle?', to: 'mccook' },
-        { speaker: 'buell', text: "Good Lord. Send him two brigades. And tell the others... no. First two brigades.", to: 'mccook' },
+        { speaker: 'mccook', text: 'General Buell, my corps has been fighting the whole Confederate army for three hours. I need every man you have!', to: 'buell' },
+        { speaker: 'buell', text: 'What battle, General McCook?', to: 'mccook' },
+        { speaker: 'buell', text: "Good Lord. Send General McCook two brigades. And tell the others... no. First two brigades.", to: 'mccook' },
       ],
     },
     {
@@ -228,7 +228,7 @@ export const PERRYVILLE: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && !!unit(s, 'u_starkweather') && unit(s, 'u_starkweather')!.hp <= 60,
       lines: [
-        { speaker: 'starkweather', text: 'Get the guns back to the next ridge! By hand, if the horses are dead. Nobody goes farther than that wall!' },
+        { speaker: 'starkweather', text: 'Get our cannon back to the next ridge! By hand, if the horses are dead. My brigade makes its stand there, and nobody goes any farther!' },
       ],
     },
     {
@@ -236,10 +236,10 @@ export const PERRYVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 12,
       lines: [
-        { speaker: 'polk', text: 'Colonel, why are you shooting at your friends? Who are you?' },
-        { speaker: 'narrator', text: '"I am the colonel of the 87th Indiana", says the colonel. "And who are you, sir?" It is almost dark, and the general wears a dark coat.' },
-        { speaker: 'polk', text: 'I will soon show you who I am! Cease firing at once!' },
-        { speaker: 'narrator', text: 'He shakes his fist in the colonel\'s face, and rides off slowly. He says later that he felt a little creeping in his back.' },
+        { speaker: 'polk', text: 'Colonel, why is your regiment shooting at our own men? Who are you?' },
+        { speaker: 'narrator', text: '"I am the colonel of the 87th Indiana", says the colonel. "And who are you, sir?" It is almost dark. General Polk has ridden up to a Union regiment by mistake.' },
+        { speaker: 'polk', text: 'I will soon show you who I am, sir! Cease firing at once!' },
+        { speaker: 'narrator', text: 'General Polk shakes his fist in the Union colonel\'s face, and rides off slowly. He said later that he felt a little creeping in his back.' },
       ],
     },
     {
@@ -247,7 +247,7 @@ export const PERRYVILLE: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'mccook', text: 'I have lost a third of my corps, and sixty thousand men are standing over there with their hands in their pockets.' },
+        { speaker: 'mccook', text: 'I have lost half of my men, and most of General Buell\'s army is standing over there with its hands in its pockets.' },
       ],
     },
     {
@@ -257,33 +257,35 @@ export const PERRYVILLE: Scenario = {
       lines: [
         // made up; anybody else on that side may say the like in another battle (remarks.ts)
         { speaker: 'cheatham', text: 'For a few Yankees, these are a great many Yankees.', to: 'bragg' },
-        { speaker: 'bragg', text: 'Somebody has given me wrong information. Somebody always does.' },
+        { speaker: 'bragg', text: 'Somebody has told me wrong about the Yankees, General Cheatham. Somebody always does.' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: "Because Corinth was held, Van Dorn is not coming to join Bragg, and that has put some life into the generals: one brigade of Gilbert's corps is already marching to McCook.",
+      text: "Because Corinth was held, General Van Dorn is not coming to join General Bragg, and that has put some life into the Union generals: one brigade of General Charles Gilbert's corps is already marching to General McCook.",
       unit: { id: 'u_fry', side: 'union', type: 'infantry', name: "Schoepf's 2nd Brigade (Fry)", leader: 'Brig. Gen. Speed Fry', x: 5, y: 8, hp: 50, order: { kind: 'defend', x: 6, y: 5, radius: 1 } },
     },
     confederate: {
-      text: "Because Corinth has been taken, the railroad runs again: Turner's Mississippi battery has fresh horses, and goes up the knob with Maney.",
+      text: "Because Corinth has been taken, the railroad runs again: Lieutenant William Turner's Mississippi battery has fresh horses, and goes up Open Knob with General Maney.",
       unit: { id: 'c_turner', side: 'confederate', type: 'artillery', name: "Turner's Battery", leader: 'Lt. William Turner', x: 17, y: 1, hp: 96 },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'buell', text: 'I am told that there was a battle here today.', to: 'mccook' },
-      { speaker: 'mccook', text: 'You are well informed, General.', to: 'buell' },
-      { speaker: 'sheridan', text: 'They are gone, sir. Kentucky is ours. Shall we go after them?', to: 'buell' },
-      { speaker: 'buell', text: 'Let us not be hasty.', to: 'sheridan' },
+      { speaker: 'buell', text: 'I am told that there was a battle here at Perryville today, General McCook.', to: 'mccook' },
+      { speaker: 'mccook', text: 'You are well informed, General Buell.', to: 'buell' },
+      { speaker: 'sheridan', text: 'The Confederates are leaving, General Buell. Kentucky is ours. Shall we go after them?', to: 'buell' },
+      { speaker: 'buell', text: 'Let us not be hasty, General Sheridan.', to: 'sheridan' },
+      { speaker: 'narrator', text: 'General Buell followed the Confederates so slowly that President Lincoln replaced him two weeks later.' },
     ],
     confederate: [
-      { speaker: 'bragg', text: 'A complete victory! And those are the campfires of... how many are there?', places: ['Dixville Crossroads'] },
-      { speaker: 'polk', text: 'We stopped counting at fifty thousand men, sir.', to: 'bragg' },
-      { speaker: 'cheatham', text: 'A whole corps of them is on our side of the crossroads. I would not give it back.', to: 'bragg' },
+      { speaker: 'bragg', text: 'A complete victory over the Yankees! And those campfires over there belong to... how many more of them are there, General Polk?', places: ['Dixville Crossroads'] },
+      { speaker: 'polk', text: 'We stopped counting at fifty thousand men, General Bragg.', to: 'bragg' },
+      { speaker: 'cheatham', text: 'But we have beaten General McCook\'s whole corps, General Bragg, and I would not give it back.', to: 'bragg' },
+      { speaker: 'narrator', text: 'In the real battle General McCook was driven back a mile, and held the crossroads. That night General Bragg found out how many Yankees there were, and marched all the way back to Tennessee.' },
     ],
   },
 };

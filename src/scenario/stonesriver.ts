@@ -22,8 +22,8 @@ export const STONES_RIVER: Scenario = {
   title: 'Stones River',
   date: 'Dec 31 - Jan 3, 1863',
   blurb:
-    "New Year's Eve in Tennessee. William Rosecrans has marched down from Nashville to fight Braxton Bragg, and has ordered an attack for after breakfast. Bragg has ordered one for before breakfast. " +
-    "At dawn ten thousand men come out of the cedars, where the Union right wing is still making coffee.",
+    "It is New Year's Eve at Murfreesboro, Tennessee. The Union Maj. Gen. William Rosecrans has marched down from Nashville to fight the Confederate Gen. Braxton Bragg, and has ordered an attack for after breakfast. Bragg has ordered one for before breakfast. " +
+    "At dawn ten thousand Confederates come out of the cedar woods, where the southern end of the Union army is still making coffee.",
   history: STONES_RIVER_HISTORY,
   terrainNames: { river: 'Stones River', ford: 'Ford', woods: 'Cedars', road: 'Road', bridge: 'Bridge' },
   width: 22,
@@ -143,20 +143,20 @@ export const STONES_RIVER: Scenario = {
 
   briefing: {
     union: [
-      "You command Rosecrans's army. Your attack was planned for seven o'clock. It is six.",
-      "McCook's wing, on your right, is about to be overrun. Do not try to save the ground. Save as many men as you can, and bring them back to the Nashville Pike.",
-      'Bring Crittenden and Thomas over from the left. Put your guns on the high ground by the pike, all of them together.',
-      'Hold the Round Forest, where Hazen is. It is the hinge of the whole line.',
-      'VICTORY: Hold the Nashville Pike for 14 turns, capture Murfreesboro with infantry (it takes two or more turns), or break the Confederate army (reduce it below 6% strength).',
-      'DEFEAT: Lose the Nashville Pike, or fall below 8% strength.',
+      "You are Maj. Gen. William Rosecrans. Your attack was planned for seven o'clock. It is six, and the Confederates are coming.",
+      "Maj. Gen. Alexander McCook's corps, at the bottom left of the map, is about to be overrun. Do not try to save the ground. Save as many men as you can, and bring them back to the Nashville Pike, at the top left.",
+      'Bring the corps of Maj. Gen. George Thomas and Maj. Gen. Thomas Crittenden over to the road from the middle and the right. Put your cannon beside the road, all of them together.',
+      'Hold the Round Forest, by the river, where Col. William Hazen\'s brigade is. The whole line hangs on it.',
+      'VICTORY: If you still hold the Nashville Pike after 14 turns, if you capture Murfreesboro with infantry (it takes two or more turns), or if you reduce the Confederate army below 6% of its strength, then you have won.',
+      'DEFEAT: If you lose the Nashville Pike, or if your army falls below 8% of its strength, then you will lose.',
     ],
     confederate: [
-      "You command Bragg's army, and you are up first.",
-      'Hardee is on the left with the best troops you have. Hit the Union right before it has had its coffee, and swing it back like the blade of a pocketknife.',
-      "The Nashville Pike is Rosecrans's only road home. Cut it, and you have the whole army.",
-      'Polk joins in a little later, in the center. Breckinridge is across the river, and will need some persuading.',
-      'VICTORY: Capture the Nashville Pike with infantry (it takes two or more turns), or break the Union army (reduce it below 8% strength).',
-      'DEFEAT: Lose Murfreesboro, fail to win within 14 turns, or fall below 6% strength.',
+      "You are Gen. Braxton Bragg, and your army is up before the enemy's.",
+      'Lt. Gen. William Hardee is at the bottom left of the map with the best troops you have. Hit that end of the Union line before it has had its coffee, and fold it back like the blade of a pocketknife.',
+      "The Nashville Pike, at the top left, is Maj. Gen. William Rosecrans's only road home. Capture it, and his whole army is cut off.",
+      'Lt. Gen. Leonidas Polk joins in a little later, in the middle. Maj. Gen. John C. Breckinridge is on the right, across Stones River, and will need some persuading.',
+      'VICTORY: If you capture the Nashville Pike with infantry (it takes two or more turns), or if you reduce the Union army below 8% of its strength, then you have won.',
+      'DEFEAT: If you lose Murfreesboro, if you fail to win within 14 turns, or if your army falls below 6% of its strength, then you will lose.',
     ],
   },
 
@@ -166,9 +166,9 @@ export const STONES_RIVER: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Last night the bands of both armies played against each other, Yankee Doodle against Dixie. Then one of them began Home, Sweet Home. The others joined in, and eighty thousand men sang it together in the dark.' },
-        { speaker: 'narrator', text: 'It is six in the morning now.' },
-        { speaker: 'hardee', text: 'No shouting. No shooting, before you can see what they are having for breakfast.' },
+        { speaker: 'narrator', text: 'Last night, near Murfreesboro in Tennessee, the bands of both armies played against each other, Yankee Doodle against Dixie. Then one of them began Home, Sweet Home. The others joined in, and eighty thousand men sang it together in the dark.' },
+        { speaker: 'narrator', text: 'It is six in the morning now. General Hardee\'s Confederates are walking quietly through the mist toward the Union camps.' },
+        { speaker: 'hardee', text: 'No shouting, boys, and no shooting, before you can see what the Yankees are having for breakfast.' },
       ],
     },
     {
@@ -176,8 +176,8 @@ export const STONES_RIVER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 1,
       lines: [
-        { speaker: 'mccook', text: 'It is nothing. I can hold them for three hours.', to: 'rosecrans', places: ['Franklin Road'] },
-        { speaker: 'rosecrans', text: 'Tell General McCook to contest every inch of ground. Van Cleve crosses the river in an hour, as planned.', to: 'mccook' },
+        { speaker: 'mccook', text: 'The Confederates are attacking my camps by the Franklin Road, General Rosecrans. It is nothing. I can hold them for three hours.', to: 'rosecrans', places: ['Franklin Road'] },
+        { speaker: 'rosecrans', text: 'Contest every inch of ground, General McCook. In an hour I shall attack them on the other side of the river, as planned.', to: 'mccook' },
       ],
     },
     {
@@ -185,8 +185,8 @@ export const STONES_RIVER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2 && !!unit(s, 'u_schaefer'),
       lines: [
-        { speaker: 'sheridan', text: 'I had my men up at four. I did not like the quiet. Let them come.' },
-        { speaker: 'rosecrans', text: 'Call everybody back from the river! Every man to the pike!', to: 'thomas', places: ['Nashville Pike'] },
+        { speaker: 'sheridan', text: 'I had my division up at four this morning, because I did not like the quiet. Let the Confederates come.' },
+        { speaker: 'rosecrans', text: 'There will be no attack over the river. Call everybody back, General Thomas! Every man to the Nashville Pike, or we have no road home!', to: 'thomas', places: ['Nashville Pike'] },
       ],
     },
     {
@@ -194,8 +194,8 @@ export const STONES_RIVER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 4,
       lines: [
-        { speaker: 'cheatham', text: 'Three times up to those rocks, and three times back. Whoever is in there got up early.', to: 'hardee', places: ['The Slaughter Pen'] },
-        { speaker: 'hardee', text: 'Then I will go around him.', to: 'cheatham' },
+        { speaker: 'cheatham', text: 'The Yankees hold the rocks and cedars in front of my division, General Hardee. Whoever commands in there got up early.', to: 'hardee', places: ['The Slaughter Pen'] },
+        { speaker: 'hardee', text: 'Then I will go around him, General Cheatham.', to: 'cheatham' },
       ],
     },
     {
@@ -203,7 +203,7 @@ export const STONES_RIVER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
-        { speaker: 'sheridan', text: 'Here we are, General. All that is left of us. I have lost all three of my brigade commanders, and we have no cartridges.', to: 'rosecrans' },
+        { speaker: 'sheridan', text: 'Here is what is left of my division, General Rosecrans. We have fought since dawn, and we have no cartridges, damn it.', to: 'rosecrans' },
         { speaker: 'rosecrans', text: 'Watch your language, General, if you feel like swearing. The first bullet may send you to eternity.', to: 'sheridan' },
         { speaker: 'sheridan', text: 'I must swear, sir. They would not think that I was in earnest.', to: 'rosecrans' },
       ],
@@ -213,10 +213,10 @@ export const STONES_RIVER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'bragg', text: 'Send me two brigades over the river!', to: 'breckinridge' },
-        { speaker: 'breckinridge', text: 'I cannot, sir. The enemy is in front of me in great strength.', to: 'bragg' },
-        { speaker: 'bragg', text: 'Then attack him!', to: 'breckinridge' },
-        { speaker: 'narrator', text: 'Breckinridge attacks. There is nobody there.' },
+        { speaker: 'bragg', text: 'General Breckinridge, bring two of your brigades over the river to me!', to: 'breckinridge' },
+        { speaker: 'breckinridge', text: 'I cannot, General Bragg. There are a great many Yankees in front of me on this side of the river.', to: 'bragg' },
+        { speaker: 'bragg', text: 'Then attack them, General Breckinridge!', to: 'breckinridge' },
+        { speaker: 'narrator', text: 'In the real battle General Breckinridge attacked. There was nobody there.' },
       ],
     },
     {
@@ -224,7 +224,7 @@ export const STONES_RIVER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 8 && !!unit(s, 'u_hazen'),
       lines: [
-        { speaker: 'hazen', text: 'We are still here. The noise is so loud that my men have picked cotton and put it in their ears.', to: 'rosecrans', places: ['Round Forest'] },
+        { speaker: 'hazen', text: 'My brigade still holds the Round Forest, General Rosecrans. The noise is so loud that my men have picked cotton and put it in their ears.', to: 'rosecrans', places: ['Round Forest'] },
       ],
     },
     {
@@ -232,10 +232,10 @@ export const STONES_RIVER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 9,
       lines: [
-        { speaker: 'narrator', text: 'Midnight. The generals meet in a log cabin by the pike, with rain coming through the roof. Thomas has fallen asleep in his chair.' },
-        { speaker: 'rosecrans', text: 'General Thomas, will you cover the retreat?', to: 'thomas' },
+        { speaker: 'narrator', text: 'It is midnight. The Union generals meet in a log cabin by the Nashville Pike, with rain coming through the roof. General Thomas has fallen asleep in his chair.' },
+        { speaker: 'rosecrans', text: 'General Thomas, if we go back to Nashville, will you cover the retreat?', to: 'thomas' },
         { speaker: 'thomas', text: 'This army does not retreat.', to: 'rosecrans' },
-        { speaker: 'narrator', text: 'He goes back to sleep.' },
+        { speaker: 'narrator', text: 'General Thomas goes back to sleep.' },
       ],
     },
     {
@@ -244,7 +244,7 @@ export const STONES_RIVER: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 10,
       lines: [
         { speaker: 'bragg', text: 'God has granted us a happy New Year. The enemy is falling back.' },
-        { speaker: 'cheatham', text: 'He does not seem to know it yet, General.', to: 'bragg' },
+        { speaker: 'cheatham', text: 'The enemy does not seem to know it yet, General Bragg.', to: 'bragg' },
       ],
     },
     {
@@ -252,8 +252,8 @@ export const STONES_RIVER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 12 && !!unit(s, 'c_hanson'),
       lines: [
-        { speaker: 'bragg', text: 'Take the hill above the ford, General Breckinridge.', to: 'breckinridge', places: ["McFadden's Ford"] },
-        { speaker: 'breckinridge', text: 'There are guns on the other side, sir. Wheel to wheel. This is murder.', to: 'bragg', places: ["McFadden's Ford"] },
+        { speaker: 'bragg', text: 'Capture the hill by McFadden\'s Ford, General Breckinridge.', to: 'breckinridge', places: ["McFadden's Ford"] },
+        { speaker: 'breckinridge', text: 'The Yankees have rows of cannon across the river from that hill, General Bragg. This is murder.', to: 'bragg', places: ["McFadden's Ford"] },
         { speaker: 'bragg', text: 'I have given the order, and I expect it to be obeyed.', to: 'breckinridge' },
       ],
     },
@@ -262,8 +262,8 @@ export const STONES_RIVER: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'rosecrans', text: 'Bragg is a good dog. But Hold Fast is a better one.' },
-        { speaker: 'thomas', text: 'I can think of no better place to die, General.', to: 'rosecrans' },
+        { speaker: 'rosecrans', text: 'We have lost half of the army. But Brag is a good dog, and Hold Fast is a better one.' },
+        { speaker: 'thomas', text: 'I can think of no better place to die, General Rosecrans.', to: 'rosecrans' },
       ],
     },
     {
@@ -271,33 +271,34 @@ export const STONES_RIVER: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'hardee', text: 'I have driven them for three miles, and now I have nobody left to drive them with.', to: 'bragg' },
-        { speaker: 'breckinridge', text: 'My poor Orphans. My poor Orphans.' },
+        { speaker: 'hardee', text: 'My men have fought since dawn, General Bragg, and half of them are gone. I have nobody left to attack with.', to: 'bragg' },
+        { speaker: 'breckinridge', text: 'My poor Kentuckians. My poor Orphan Brigade.' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: "Your win at Fredericksburg has given everybody new courage: Walker's brigade has marched through the night, and is already on the pike.",
+      text: "Your win at Fredericksburg has given everybody new courage: Colonel Moses Walker's brigade has marched through the night, and is already on the Nashville Pike.",
       unit: { id: 'u_walker', side: 'union', type: 'infantry', name: "Fry's 1st Brigade (Walker)", leader: 'Col. Moses Walker', x: 6, y: 1, hp: 57, order: { kind: 'defend', x: 8, y: 4, radius: 2 } },
     },
     confederate: {
-      text: "Your win at Fredericksburg means that nobody has to be sent to Virginia: Wood's brigade is back with Cleburne.",
+      text: "Your win at Fredericksburg means that nobody has to be sent to Virginia: General Sterling Wood's brigade is back with General Cleburne.",
       unit: { id: 'c_wood', side: 'confederate', type: 'infantry', name: "Cleburne's 4th Brigade (Wood)", leader: 'Brig. Gen. Sterling Wood', x: 7, y: 14, hp: 80 },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'rosecrans', text: 'They are gone. Murfreesboro is ours!', places: ['Murfreesboro'] },
-      { speaker: 'thomas', text: 'I said that it was a good place.', to: 'rosecrans' },
-      { speaker: 'narrator', text: 'Lincoln wrote to Rosecrans: you gave us a hard-earned victory, which, had there been a defeat instead, the nation could scarcely have lived over.' },
+      { speaker: 'rosecrans', text: 'The Confederates are beaten, General Thomas. Murfreesboro is ours!', places: ['Murfreesboro'] },
+      { speaker: 'thomas', text: 'I said that this army does not retreat, General Rosecrans.', to: 'rosecrans' },
+      { speaker: 'narrator', text: 'President Lincoln wrote to General Rosecrans: you gave us a hard-earned victory, which, had there been a defeat instead, the nation could scarcely have lived over.' },
     ],
     confederate: [
-      { speaker: 'hardee', text: 'The pike is cut, General. They have no road to Nashville, and no wagons.', to: 'bragg', places: ['Nashville Pike'] },
-      { speaker: 'bragg', text: 'For once I shall have something to write to Richmond, and it will even be true.', to: 'hardee' },
-      { speaker: 'cheatham', text: 'A happy New Year, sir!', to: 'bragg' },
+      { speaker: 'hardee', text: 'The Yankees are beaten, General Bragg. They will not see Nashville again.', to: 'bragg', places: ['Nashville Pike'] },
+      { speaker: 'bragg', text: 'For once I shall have a victory to report to Richmond, General Hardee, and it will even be true.', to: 'hardee' },
+      { speaker: 'cheatham', text: 'A happy New Year, General Bragg!', to: 'bragg' },
+      { speaker: 'narrator', text: 'In the real battle General Bragg really did write to Richmond that he had won. But the Union army stayed on the Nashville Pike, and three days later it was General Bragg who marched away.' },
     ],
   },
 };

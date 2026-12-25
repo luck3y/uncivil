@@ -689,19 +689,19 @@ export const PAPERS: Record<string, BattlePapers> = {
     won: {
       union: {
         headline: 'KENTUCKY STAYS IN THE UNION!',
-        deck: "McCook's corps holds the crossroads against Bragg's whole army.",
-        text: "Bragg came to Kentucky to bring it home with him. He is going home without it. On Wednesday afternoon he threw everything he had at General McCook, who was driven back a mile, and would not be driven any farther.\n\nGeneral Buell was having dinner at the time, and is said to be astonished. He has been told that he won.",
+        deck: "General McCook's corps holds the crossroads against General Bragg's whole army.",
+        text: "The Confederate General Braxton Bragg came to Kentucky to bring it home with him. He is going home without it. On Wednesday afternoon, at Perryville, he threw everything he had at General Alexander McCook, who was driven back a mile, and would not be driven any farther.\n\nGeneral Don Carlos Buell, who commands our army, was having dinner at the time, and is said to be astonished. He has been told that he won.",
       },
       confederate: {
         headline: 'BRAGG CRUSHES A WHOLE CORPS!',
-        deck: "Maney's Tennesseans storm the Open Knob and take the guns.",
-        text: "Up the knob, through the corn and over the next ridge went Cheatham's men, and they did not stop before they held the crossroads. General McCook's corps has no road left to run away on.\n\nGeneral Polk, who is also a bishop, took part in some of the language. The rest of the Union army stood two miles away and listened to the birds.",
+        deck: "General Cheatham's Tennesseans storm the Yankee hills at Perryville.",
+        text: "At Perryville, Kentucky, General Benjamin Cheatham's men went up the hills, through the corn and over the next ridge. General McCook's Yankee corps is broken, and General Bragg has the field.\n\nGeneral Leonidas Polk, who is also a bishop, took part in some of the language. The rest of the Union army stood two miles away and listened to the birds.",
       },
     },
     history: {
       headline: 'THE BATTLE NOBODY HEARD',
-      deck: 'Bragg won the afternoon, and lost Kentucky.',
-      text: "Sixteen thousand Confederates drove McCook's corps back a mile in five hours. Hills and wind swallowed the noise, and Buell did not know about it until four o'clock. Most of his 55,000 men never fired a shot.\n\nThat night Bragg found out how many they were, and marched away, all the way back to Tennessee. Kentucky stayed in the Union for good. Buell followed so slowly that Lincoln replaced him.",
+      deck: 'General Bragg won the afternoon, and lost Kentucky.',
+      text: "On October 8, 1862, sixteen thousand Confederates under General Braxton Bragg attacked General Alexander McCook's Union corps at Perryville, Kentucky, and drove it back a mile in five hours. Hills and wind swallowed the noise, and General Don Carlos Buell, who commanded the Union army, did not know about it until four o'clock. Most of his 55,000 men never fired a shot.\n\nThat night Bragg found out how many Yankees there were, and marched away, all the way back to Tennessee. Kentucky stayed in the Union for good. Buell followed so slowly that Lincoln replaced him.",
       losses: 'Killed, wounded and missing: Union about 4,300, Confederate about 3,400.',
     },
     pictures: {
@@ -798,19 +798,19 @@ export const PAPERS: Record<string, BattlePapers> = {
     won: {
       union: {
         headline: 'OLD ROSY HOLDS FAST!',
-        deck: "Bragg surprises our army at breakfast, and is sorry by supper.",
-        text: "On Wednesday morning General McCook's men lost their coffee, their camp and a good many cannon. By noon our army stood with its back to the only road home. There it stayed.\n\nColonel Hazen did not leave his little wood all day. General Thomas was asked to cover the retreat, said that there would not be one, and went back to sleep. We wish all of our readers a happy New Year.",
+        deck: "General Bragg surprises our army at breakfast, and is sorry by supper.",
+        text: "General William Rosecrans, whom his men call Old Rosy, has held his ground at Murfreesboro, Tennessee. On Wednesday morning General McCook's men lost their coffee, their camp and a good many cannon. By noon our army stood with its back to the only road home. There it stayed.\n\nColonel Hazen did not leave his little wood all day. General Thomas was asked to cover the retreat, said that there would not be one, and went back to sleep. We wish all of our readers a happy New Year.",
       },
       confederate: {
         headline: 'A HAPPY NEW YEAR FROM BRAGG!',
-        deck: "Hardee's dawn attack cuts Rosecrans off from Nashville.",
-        text: "Ten thousand men walked out of the mist on Wednesday, so quietly that the enemy was still frying his bacon. They ate it for him. Then they folded up his whole line like a pocketknife. General John C. Breckinridge, who was Vice President of the United States two years ago, brought his men over the river to finish it, and the road behind the enemy is ours.\n\nGeneral Rosecrans had planned to attack after breakfast. General Bragg has asked us to print that he thought of it first.",
+        deck: "General Hardee's attack at dawn breaks General Rosecrans's army.",
+        text: "At Murfreesboro, Tennessee, ten thousand of General William Hardee's men walked out of the mist on Wednesday, so quietly that the enemy was still frying his bacon. They ate it for him. Then they folded up his whole line like a pocketknife. General John C. Breckinridge, who was Vice President of the United States two years ago, brought his men over the river to finish it.\n\nGeneral Rosecrans had planned to attack after breakfast. General Bragg has asked us to print that he thought of it first.",
       },
     },
     history: {
       headline: 'THIS ARMY DOES NOT RETREAT',
-      deck: 'Bragg won the first day, and lost the battle.',
-      text: "At dawn on the last day of 1862 Hardee crushed the Union right and drove it back three miles. Sheridan's stand in the cedars won the time to build a new line along the pike. It held.\n\nTwo days later Breckinridge attacked a hill by the river, and 58 massed guns broke his division in less than an hour. Bragg retreated. Almost one man in three on the field had been lost.",
+      deck: 'General Bragg won the first day, and lost the battle.',
+      text: "At dawn on the last day of 1862, near Murfreesboro in Tennessee, General Braxton Bragg's Confederates crushed one end of General William Rosecrans's Union army and drove it back three miles. General Philip Sheridan's stand in the cedar woods won the time to build a new line along the road to Nashville. It held.\n\nTwo days later General John C. Breckinridge attacked a hill by the river, and 58 massed guns broke his division in less than an hour. Bragg retreated. Almost one man in three on the field had been lost.",
       losses: 'Killed, wounded and missing: Union about 13,900, Confederate about 11,700.',
     },
     pictures: {

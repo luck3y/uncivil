@@ -212,9 +212,9 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [PERRYVILLE.id]: {
     union:
-      "In the West, Braxton Bragg has marched an army into Kentucky, to bring the state into the Confederacy. Don Carlos Buell has followed him for five hundred miles, so slowly that Washington has already fired him once, and taken it back. There has been no rain since the summer. Both armies are looking for water.",
+      "In the West, the Confederate General Braxton Bragg has marched an army into Kentucky, to bring the state into the Confederacy. General Don Carlos Buell's Union army has followed him for five hundred miles, so slowly that Washington has already fired him once, and taken it back. There has been no rain since the summer. Both armies are looking for water.",
     confederate:
-      "In the West, Braxton Bragg has marched an army all the way into Kentucky. He has brought fifteen thousand extra rifles for the Kentuckians who would come running to join him. They have mostly come to look. Now Buell's army is close behind, and Bragg has spread his own men over half the state to look for it.",
+      "In the West, General Braxton Bragg has marched an army all the way into Kentucky. He has brought fifteen thousand extra rifles for the Kentuckians who would come running to join him. They have mostly come to look. Now General Buell's Union army is close behind, and Bragg has spread his own men over half the state to look for it.",
   },
   [PRAIRIE_GROVE.id]: {
     union:
@@ -230,9 +230,9 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [STONES_RIVER.id]: {
     union:
-      "Two weeks after Fredericksburg, Lincoln needs some good news before New Year's Day, when the slaves of the South are to be free. The only army that can still bring it is in Tennessee. It has a new general, William Rosecrans, whom the men call Old Rosy. He has marched out of Nashville in the rain, and has found Braxton Bragg at Murfreesboro.",
+      "Two weeks after Fredericksburg, Lincoln needs some good news before New Year's Day, when the slaves of the South are to be free. The only army that can still bring it is in Tennessee. It has a new commander, General William Rosecrans, whom the men call Old Rosy. He has marched out of Nashville in the rain, and has found General Braxton Bragg's Confederates at Murfreesboro.",
     confederate:
-      "Two weeks after Fredericksburg, the Confederacy is winning in the East. In Tennessee, Braxton Bragg's army has spent Christmas at Murfreesboro, with dances and a general's wedding. Now William Rosecrans is coming from Nashville with more men than you have. Bragg does not want to wait for him.",
+      "Two weeks after Fredericksburg, the Confederacy is winning in the East. In Tennessee, General Braxton Bragg's army has spent Christmas at Murfreesboro, with dances and a general's wedding. Now General William Rosecrans is coming from Nashville with more men than you have. Bragg does not want to wait for him.",
   },
   [GALVESTON.id]: {
     union:
