@@ -13,6 +13,7 @@ import {
   otherSide,
   type ActionContext,
   type AttackResult,
+  type DialogLine,
   type Edge,
   type Reinforcement,
   type GameEventTrigger,
@@ -1175,6 +1176,12 @@ export function checkVictory(state: GameState): void {
       return;
     }
   }
+}
+
+/** What is said at the end of a battle that `winner` has won. */
+export function endingOf(state: GameState, winner: Side): DialogLine[] {
+  const words = state.scenario.outro[winner];
+  return typeof words === 'function' ? words(state) : words;
 }
 
 /** Fire every not-yet-fired event for this trigger whose condition holds. */

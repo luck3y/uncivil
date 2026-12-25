@@ -19,10 +19,28 @@
 //
 // Map legend:  .=sand and fields  f=woods  t=Charleston  o=house  w=harbor  W=fort wall or battery
 
-import type { GameState, Scenario } from '../engine/types';
+import type { DialogLine, GameState, Scenario } from '../engine/types';
 import { FORT_SUMTER_HISTORY } from './fortsumterHistory';
 
 const unit = (s: GameState, id: string) => s.units.find((u) => u.id === id);
+
+/** Whether the bread got through: it came in Fox's ships, if they had come yet and were not both sunk. */
+function bread(s: GameState): DialogLine[] {
+  if (!s.firedEvents.has('ships'))
+    return [
+      { speaker: 'anderson', text: 'The flag is still up, gentlemen, and the Confederate guns are quiet. Is there any sign of the relief ships?', to: 'doubleday' },
+      { speaker: 'doubleday', text: 'Not yet, sir. There is still plenty of salt pork.', to: 'anderson' },
+    ];
+  if (!unit(s, 'u_pawnee') && !unit(s, 'u_lane'))
+    return [
+      { speaker: 'anderson', text: 'The flag is still up, Mr. Fox. We were hoping that you had brought bread.', to: 'gvfox' },
+      { speaker: 'gvfox', text: 'I did, Major. The sailors are safely ashore. The bread is at the bottom of the harbor, with both of my warships.', to: 'anderson' },
+    ];
+  return [
+    { speaker: 'anderson', text: 'The flag is still up, Mr. Fox. We should like some bread.', to: 'gvfox' },
+    { speaker: 'gvfox', text: 'I have brought it a long way, Major. I am afraid that it is no longer new.', to: 'anderson' },
+  ];
+}
 
 export const FORT_SUMTER: Scenario = {
   id: 'fort-sumter-1861',
@@ -141,22 +159,22 @@ export const FORT_SUMTER: Scenario = {
   briefing: {
     union: [
       'You are Major Robert Anderson. Fort Sumter was built for 650 men, and you have 85.',
-      'Your orders are to hold. Washington has said they are sending ships, but none are to be seen on the horizon.',
+      'Your orders are to hold. President Lincoln has promised to send ships with food and soldiers, but none are to be seen on the horizon yet.',
       "Your guns can hit targets up to 4 tiles away, and so can the enemy's artillery. The enemy's mortars can fire from up to 5 tiles away, so they can hit you from where you cannot hit them.",
       'Any enemy battery can set the barracks on fire with red-hot shot, and Fort Moultrie is the most dangerous. The more you damage a battery, the fewer fires it starts.',
       "Your two engineer units, Foster's Workmen and Lieutenant Hall's Fire Party, can put the fires out: move them next to one and choose Put out fire. Fires keep burning until you put them out. If three or more are still burning when you end your turn, one more part of the barracks catches fire. While it rains, nothing new catches fire.",
-      "You have powder for 24 shots. The men are already making more ammunition cartridges for the fort's cannons by sewing up socks, but once those 24 are fired your cannons cannot fire again.",
-      'VICTORY: Hold the fort until turn 10 is over.',
-      'DEFEAT: Five of the six barracks tiles on fire at once, or the gun crews below 35% strength.',
+      "You have powder for 24 shots. The men are already sewing more cartridges, the cloth bags that hold the powder for each shot, out of socks, but once those 24 are fired your cannons cannot fire again.",
+      'VICTORY: If you still hold the fort when turn 10 is over, you have won. You also win if you batter the Confederate batteries below 30% strength.',
+      'DEFEAT: If five of the six barracks tiles are on fire at once, or your gun crews fall below 35% strength, then you will have to give up the fort.',
     ],
     confederate: [
-      'You are General Beauregard. The best artilleryman you know is in that fort: he taught you.',
+      'You are General P. G. T. Beauregard. The best artilleryman you know, Major Robert Anderson, commands Fort Sumter. He taught you at West Point.',
       'President Davis wants the fort before the relief ships come in.',
       'Everything you have is around the harbor already. The mortars drop shells over the walls, where cover hardly counts.',
       'Any hit in the fort may start a fire in the barracks, and Fort Moultrie is the most likely to start one. The chance grows every turn until turn 8. Fires keep burning until they are put out, one at a time, so start several at once: if three or more still burn when the Union turn ends, one more part of the barracks catches fire. While it rains, nothing new catches fire.',
-      'Keep something in hand for the east. Two warships are expected on turn 5.',
-      'VICTORY: Set five of the six barracks tiles on fire at once, or batter the gun crews below 35% strength, by the end of turn 10.',
-      'DEFEAT: The fort holds out, or your batteries fall below 30% strength.',
+      'Two Union warships are expected from the east on turn 5. Keep some of your guns free to fire at them.',
+      'VICTORY: If you set five of the six barracks tiles on fire at once, or batter the gun crews below 35% strength, by the end of turn 10, then you have won the fort.',
+      'DEFEAT: If the fort holds out until turn 10 is over, or your batteries fall below 30% strength, then you will lose.',
     ],
   },
 
@@ -167,9 +185,9 @@ export const FORT_SUMTER: Scenario = {
       when: () => true,
       lines: [
         { speaker: 'narrator', text: 'Charleston Harbor, half past four in the morning, April 12, 1861. Half of the city is sitting on its rooftops. Some have brought breakfast.' },
-        { speaker: 'narrator', text: 'At Fort Johnson, Captain James offers a visitor from Virginia the honor of the first shot.', places: ['Fort Johnson'] },
+        { speaker: 'narrator', text: 'At Fort Johnson, Captain George James, who commands the Confederate mortars there, offers the honor of the first shot to a visitor from Virginia, Roger Pryor.', places: ['Fort Johnson'] },
         { speaker: 'pryor', text: 'I could not fire the first gun of the war.' },
-        { speaker: 'narrator', text: 'Mr. Pryor had made several speeches calling for a war. A lieutenant pulls the lanyard instead.' },
+        { speaker: 'narrator', text: 'Mr. Pryor had made several speeches calling for a war. A lieutenant fires the first shot instead.' },
         { speaker: 'beauregard', text: 'I command the Confederate guns here in Charleston. Major Anderson, over in that fort, taught me gunnery at West Point. We shall see how much of it I kept.', places: ['Charleston', 'Fort Sumter'] },
         { speaker: 'anderson', text: 'Nobody fires until it is light enough to aim, gentlemen. We shall have breakfast first.' },
         { speaker: 'doubleday', text: 'What is there for breakfast, sir?', to: 'anderson' },
@@ -182,7 +200,7 @@ export const FORT_SUMTER: Scenario = {
       trigger: 'afterAction',
       when: (s, c) => c?.kind === 'attack' && c.unit?.side === 'union' && c.target?.id === 'c_iron' && !s.firedEvents.has('first_shot_elsewhere'),
       lines: [
-        { speaker: 'doubleday', text: 'That is the first shot for the Union. It bounced off their Iron Battery.', to: 'anderson' },
+        { speaker: 'doubleday', text: 'That is the first shot for the Union. It bounced off the Iron Battery, the Confederate cannon on Cummings Point. They have covered it with railroad iron.', to: 'anderson', places: ['Cummings Point'] },
         { speaker: 'anderson', text: 'Then see to the second shot as quick as you are able, Captain, for I fear we will be shooting for some time to come.', to: 'doubleday' },
       ],
     },
@@ -200,7 +218,7 @@ export const FORT_SUMTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && !!s.blaze?.length,
       lines: [
-        { speaker: 'jgfoster', text: 'We have been hit with hot cannon shot, Major. The barracks are on fire!', to: 'anderson' },
+        { speaker: 'jgfoster', text: 'They are firing cannonballs heated red-hot in a furnace, Major, and one has hit us. The barracks are on fire!', to: 'anderson' },
         { speaker: 'anderson', text: 'I was told that they were fireproof.', to: 'jgfoster' },
         { speaker: 'jgfoster', text: 'So was I, sir. I built them.', to: 'anderson' },
       ],
@@ -210,7 +228,7 @@ export const FORT_SUMTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && (s.shotsFired ?? 0) >= 12,
       lines: [
-        { speaker: 'seymour', text: 'We are half through the cartridges, sir. The men are sewing more out of shirts and blankets.', to: 'anderson' },
+        { speaker: 'seymour', text: 'Every shot needs a cartridge, a cloth bag full of gunpowder, and we have used up half of them, sir. The men are sewing more bags out of shirts and blankets.', to: 'anderson' },
         { speaker: 'anderson', text: 'There are socks in my trunk. Use those.', to: 'seymour' },
         { speaker: 'narrator', text: 'This is true. Some of the first shots of the Civil War were fired out of Major Anderson\'s socks.' },
       ],
@@ -220,8 +238,8 @@ export const FORT_SUMTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'narrator', text: 'Early evening, and a shower of rain. Far out to the east there are masts.' },
-        { speaker: 'gvfox', text: 'I was promised four warships. I see two. The biggest was sent to Florida instead, and only now I find out.' },
+        { speaker: 'narrator', text: 'Early evening, and a shower of rain. Far out to the east, the masts of ships come into sight.' },
+        { speaker: 'gvfox', text: 'This is Gustavus Fox. My ships have brought food and soldiers for Fort Sumter. I was promised four warships to protect them. I see two. The biggest was sent to Florida instead, and only now I find out.' },
         { speaker: 'jcdavis', text: 'Those are the relief ships, sir. They seem to be stopping out there to watch.', to: 'anderson' },
         { speaker: 'narrator', text: 'In the real battle the ships kept their distance and never came in. These are yours to command, if you think that you know better.' },
       ],
@@ -242,7 +260,7 @@ export const FORT_SUMTER: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn >= 7 && (s.blaze?.length ?? 0) >= 2,
       lines: [
         { speaker: 'narrator', text: 'Smoke is pouring out of the fort, and still they keep firing. Every time they do, the Confederate gunners stand on their own parapets and cheer them.', places: ['Fort Sumter'] },
-        { speaker: 'rsripley', text: 'They are cheering the enemy, General.', to: 'beauregard' },
+        { speaker: 'rsripley', text: 'Colonel Ripley, at Fort Moultrie. Our own gunners are cheering the enemy, General.', to: 'beauregard' },
         { speaker: 'beauregard', text: 'So was I.', to: 'rsripley' },
       ],
     },
@@ -270,7 +288,7 @@ export const FORT_SUMTER: Scenario = {
       trigger: 'afterAction',
       when: (_s, c) => c?.kind === 'attack' && c.target?.type === 'gunboat',
       lines: [
-        { speaker: 'gvfox', text: 'They have found our range with their guns. I recommended coming in at night. It is in the plan. Has anybody read the plan?' },
+        { speaker: 'gvfox', text: 'The Confederate guns have hit one of my ships. I recommended coming in at night, when they could not see to aim. It is in the plan. Has anybody read the plan?' },
       ],
     },
     {
@@ -278,6 +296,7 @@ export const FORT_SUMTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 9,
       lines: [
+        { speaker: 'narrator', text: 'Louis Wigfall was a United States senator from Texas until last month. Now he is a colonel, and an aide to General Beauregard, on Morris Island.', places: ['Morris Island'] },
         { speaker: 'wigfall', text: 'I am going over to Fort Sumter to ask for their surrender.', places: ['Fort Sumter'] },
         { speaker: 'beauregard', text: 'Who gave Colonel Wigfall orders to do that?' },
         { speaker: 'narrator', text: 'Nobody had. The colonel took a small boat, with a white handkerchief tied to his sword, through the fire of his own side.' },
@@ -287,22 +306,21 @@ export const FORT_SUMTER: Scenario = {
       id: 'moultrie_hurt',
       trigger: 'afterAction',
       when: (s) => (unit(s, 'c_moultrie')?.hp ?? 0) < 75,
-      lines: [
-        { speaker: 'rsripley', text: 'Though they have shot down my flag and my chimneys, and most of my bedding is aflame, we are still fighting and unhurt.', to: 'beauregard', places: ['Fort Moultrie'] },
+      lines: (s) => [
+        { speaker: 'rsripley', text: `${s.firedEvents.has('cheering') ? '' : 'This is Colonel Ripley. I command Fort Moultrie. '}Though they have shot down my flag and my chimneys, and most of my bedding is aflame, we are still fighting and unhurt.`, to: 'beauregard', places: ['Fort Moultrie'] },
       ],
     },
   ],
 
   outro: {
-    union: [
-      { speaker: 'anderson', text: 'The flag is still up, Mr. Fox. We should like some bread.', to: 'gvfox' },
-      { speaker: 'gvfox', text: 'I have brought it a long way, Major. I am afraid that it is no longer new.', to: 'anderson' },
+    union: (s) => [
+      ...bread(s),
       { speaker: 'narrator', text: 'In the real battle no help came. After 34 hours the barracks had burned, four barrels of powder were left, and on the afternoon of April 13 Anderson agreed to leave.' },
     ],
     confederate: [
       { speaker: 'wigfall', text: 'You have defended your flag nobly, Sir. On what terms will you evacuate this fort?', to: 'anderson' },
       { speaker: 'anderson', text: 'With my flag, my men, and a salute of a hundred guns. And I should like to know who you are.', to: 'wigfall' },
-      { speaker: 'narrator', text: 'Nobody had been killed in 34 hours of fire. The next day a cartridge went off during the salute, and Private Daniel Hough was the first soldier to die in the war. Private Edward Galloway, who was badly wounded in the same explosion, died a few days later.' },
+      { speaker: 'narrator', text: 'In the real battle, nobody was killed in 34 hours of fire. The next day a cartridge went off during the salute, and Private Daniel Hough was the first soldier to die in the war. Private Edward Galloway, who was badly wounded in the same explosion, died a few days later.' },
       { speaker: 'narrator', text: 'Four years later to the day, Major Robert Anderson came back and raised the same flag over the ruins. By then he had commanded the Union forces in Kentucky, had retired in poor health, and was now a brevet major general.' },
     ],
   },

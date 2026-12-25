@@ -29,13 +29,35 @@ const near = (u: { x: number; y: number }, p: { x: number; y: number }, r: numbe
 const unit = (s: GameState, id: string) => s.units.find((u) => u.id === id);
 const side = (s: GameState, sd: 'union' | 'confederate') => s.units.filter((u) => u.side === sd);
 
+/** Tyler's First Division, which starts across from the Stone Bridge. */
+const TYLERS = ['u_sherman', 'u_keyes', 'u_schenck', 'u_carlisle', 'u_engineers', 'u_richardson'];
+/** Those of the Union who have crossed near Sudley Ford, and those of Tyler's division who have near the bridge. */
+const crossedNorth = (u: Unit) => u.side === 'union' && !TYLERS.includes(u.id) && westBank(u) && u.y >= 1 && u.y <= 4;
+const crossedAtBridge = (u: Unit) => TYLERS.includes(u.id) && westBank(u) && u.x >= 8 && u.y >= 4 && u.y <= 6;
+
+/** Who speaks for the Union infantry that is nearest to a place: its own commander if they are in the battle, or else the division's. */
+function officer(s: GameState, at: { x: number; y: number }, of: (u: Unit) => boolean = () => true): { id: string; command: 'brigade' | 'division' } {
+  const away = (u: Unit) => Math.abs(u.x - at.x) + Math.abs(u.y - at.y);
+  const [closest] = side(s, 'union').filter((u) => u.type === 'infantry' && of(u)).sort((a, b) => away(a) - away(b));
+  const [boss] = s.scenario.characters.filter((c) => c.side === 'union' && c.units?.includes(closest?.id)).sort((a, b) => a.units!.length - b.units!.length);
+  return boss ? { id: boss.id, command: boss.units!.length > 1 ? 'division' : 'brigade' } : { id: 'heintzelman', command: 'division' };
+}
+
+const SHERMAN_CROSSES: DialogLine[] = [
+  { speaker: 'sherman', text: "We're across Bull Run. This morning I saw a rider cross the creek at a farm ford above the bridge, so I knew there was a way. Close up and follow me.", places: [{ x: 10, y: 4 }] },
+  { speaker: 'tyler', text: "Good. Get onto the Confederates' flank and join Colonel Hunter's division, on our right. Do not wait for orders." },
+];
+const TYLER_CROSSES: DialogLine[] = [
+  { speaker: 'tyler', text: "Part of my division is across Bull Run, General McDowell. I am sending it against the Confederates' flank, to join Colonel Hunter's division on our right." },
+];
+
 export const BULL_RUN: Scenario = {
   id: 'bull-run-1861',
   title: 'First Bull Run',
   date: 'July 21, 1861',
   blurb:
     'Three months after Fort Sumter, General McDowell marches 35,000 untested volunteers against the Confederate army along Bull Run. ' +
-    'Instead of attacking head-on, he sends a column on a long flanking march to cross upstream at Sudley Ford and roll up the Confederate left.',
+    'Instead of attacking head-on, he sends a column on a long flanking march to cross upstream at Sudley Ford, and attack the left end of the Confederate line from the side.',
   history: BULL_RUN_HISTORY,
   terrainNames: { river: 'Bull Run (creek)' },
   width: 22,
@@ -228,20 +250,20 @@ export const BULL_RUN: Scenario = {
   briefing: {
     union:
       [
-        'You command the Union army under Brig. Gen. Irvin McDowell.',
-        "Most of your army, the divisions of Hunter and Heintzelman, start at the top of the map. Cross the creek, Bull Run, at Sudley Ford and drive south, into the enemy's flank.",
-        "Tyler's division faces the Stone Bridge. Keep the Confederates there busy, or fight your way across.",
-        'VICTORY: Seize Henry House Hill or Manassas Junction with infantry (capturing takes two or more turns), or break the Confederate army.',
+        'You are Brig. Gen. Irvin McDowell, and you command the Union army.',
+        "Most of your army, the Second Division under Col. David Hunter and the Third under Col. Samuel Heintzelman, start at the top of the map. Cross the creek, Bull Run, at Sudley Ford and drive south, into the enemy's flank.",
+        "The First Division, under Brig. Gen. Daniel Tyler, faces the Stone Bridge. Keep the Confederates there busy, or fight your way across.",
+        'VICTORY: If your infantry captures Henry House Hill or Manassas Junction (which takes two or more turns), or you break the Confederate army, then you have won.',
         'DEFEAT: If you fail to win within 14 turns, or lose 61% of your strength, then your army will flee the field and you will lose.',
         "Watch the railroad at the bottom of the map. Trains bring fresh Confederate brigades in from the left to Manassas Junction, on turns 2 and 6. One more brigade marches in from the bottom left on turn 7.",
       ],
     confederate:
       [
-        'You command the Confederate armies of Beauregard and Johnston.',
-        "The Union army is coming around your left, across Sudley Ford at the top of the map. Only Evans's brigade, near the Stone Bridge, is there to meet it.",
-        'The brigades of Bee, Bartow and Jackson wait in reserve. Others guard the fords further down Bull Run, far from the fight. Move them to the left of the map in time.',
-        'VICTORY: Hold Henry House Hill and Manassas Junction for 14 turns, or break the Union army (reduce it below 39% strength).',
-        'DEFEAT: Lose Henry House Hill or Manassas Junction, or fall below 20% strength.',
+        'You command two Confederate armies: that of Brig. Gen. P. G. T. Beauregard, along Bull Run, and that of Brig. Gen. Joseph E. Johnston, which is still arriving from the Shenandoah Valley.',
+        "The Union army is coming around the left end of your line, across Sudley Ford at the top of the map. Only Col. Nathan Evans's brigade, near the Stone Bridge, is there to meet it.",
+        'The brigades of Brig. Gen. Barnard Bee, Col. Francis Bartow and Brig. Gen. Thomas Jackson wait in reserve. Others guard the fords further down Bull Run, far from the fight. Move them to the left of the map in time.',
+        'VICTORY: If you hold Henry House Hill and Manassas Junction for 14 turns, or break the Union army (reduce it below 39% strength), then you have won.',
+        'DEFEAT: If you lose Henry House Hill or Manassas Junction, or fall below 20% strength, then your army will flee and you will lose.',
         'Reinforcements arrive by train at Manassas Junction on turns 2 and 6, and on foot from the bottom left on turn 7. A small garrison guards the junction itself.',
       ],
   },
@@ -276,12 +298,14 @@ export const BULL_RUN: Scenario = {
     {
       id: 'signal',
       trigger: 'afterAction',
-      when: (_s, ctx) => ctx?.kind === 'move' && ctx.unit?.side === 'union' && westBank(ctx.unit) && ctx.unit.y <= 4,
-      lines: [
+      when: (_s, ctx) => ctx?.kind === 'move' && !!ctx.unit && crossedNorth(ctx.unit),
+      lines: (s) => [
         { speaker: 'alexander', text: 'This is Captain Alexander, the signal officer, on Signal Hill. I can see the sun flash on a brass cannon near Sudley Ford. The Yankees have crossed Bull Run beyond the left end of our line.' },
         { speaker: 'alexander', text: 'Signal to Colonel Evans, by flag: "Look out for your left; your position is turned."' },
-        { speaker: 'evans', text: 'The Yankees are coming around behind us. Leave four companies at the bridge. Everyone else, run to Matthews Hill! We hold them off there as long as we can.', places: ['Stone Bridge'] },
-        { speaker: 'burnside', text: "We're over Bull Run, and those are Confederates ahead of us! Rhode Island, form line of battle. Skirmishers forward!" },
+        { speaker: 'evans', text: 'Run to Matthews Hill! The Yankees have crossed Bull Run and are coming around behind us, and we must stop them there for as long as we can. Leave a few men at the bridge, so that it looks guarded.', places: ['Matthews Hill', 'Stone Bridge'] },
+        s.units.some((u) => u.id === 'u_burnside' && crossedNorth(u))
+          ? { speaker: 'burnside', text: 'This is Colonel Burnside. My brigade, half of it from Rhode Island, is over Bull Run, and there are Confederates ahead of us! Form a line of battle!' }
+          : { speaker: officer(s, { x: 6, y: 2 }, crossedNorth).id, text: `My ${officer(s, { x: 6, y: 2 }, crossedNorth).command} is over Bull Run, and there are Confederates ahead of us! Form a line of battle!` },
       ],
     },
     {
@@ -291,7 +315,7 @@ export const BULL_RUN: Scenario = {
       lines: (s) => [
         { speaker: 'narrator', text: 'The first volleys crash across the fields. For most of the men on both sides, this is the first time they have been under fire.' },
         side(s, 'union').length >= side(s, 'confederate').length
-          ? { speaker: 'mcdowell', text: "Keep the column moving. Every hour we give the Confederates, more of Johnston's men come off the trains." }
+          ? { speaker: 'mcdowell', text: "Keep Colonel Hunter's and Colonel Heintzelman's divisions moving south. Every hour we give the Confederates, more of Johnston's men come off the trains." }
           : { speaker: 'mcdowell', text: "Press the Confederates hard. The longer this takes, the more of Johnston's men will be here." },
         { speaker: 'beauregard', text: "So the real Union attack is on our left, not at the Stone Bridge. Send General Bee's and Colonel Bartow's brigades toward the firing. They have come from the Valley with General Johnston. And tell General Jackson to bring up his brigade of Virginians from the reserve.", units: ['c_bee', 'c_bartow', 'c_jackson'] },
       ],
@@ -299,11 +323,12 @@ export const BULL_RUN: Scenario = {
     {
       id: 'bridge',
       trigger: 'afterAction',
-      when: (_s, ctx) => ctx?.kind === 'move' && ctx.unit?.side === 'union' && ctx.unit.y >= 4 && ctx.unit.y <= 6 && westBank(ctx.unit) && ctx.unit.x >= 8,
-      lines: [
-        { speaker: 'sherman', text: "We're across Bull Run. This morning I saw a rider cross the creek at a farm ford above the bridge, so I knew there was a way. Close up and follow me.", places: [{ x: 10, y: 4 }] },
-        { speaker: 'tyler', text: "Good. Get onto the Confederates' flank and join Colonel Hunter's division, on our right. Do not wait for orders." },
-        { speaker: 'evans', text: 'The Yankees have found a way over Bull Run near the bridge as well. We are being squeezed from two sides.', places: ['Stone Bridge'] },
+      when: (_s, ctx) => ctx?.kind === 'move' && !!ctx.unit && crossedAtBridge(ctx.unit),
+      lines: (s) => [
+        ...(s.units.some((u) => u.id === 'u_sherman' && crossedAtBridge(u)) ? SHERMAN_CROSSES : TYLER_CROSSES),
+        s.firedEvents.has('signal')
+          ? { speaker: 'evans', text: 'The Yankees have found a way over Bull Run near the bridge as well. We are being squeezed from two sides.', places: ['Stone Bridge'] }
+          : { speaker: 'evans', text: 'The Yankees have found a way over Bull Run near the bridge. They will come at us from the side.', places: ['Stone Bridge'] },
       ],
     },
     {
@@ -322,9 +347,9 @@ export const BULL_RUN: Scenario = {
         ctx?.kind === 'attack' &&
         (ctx.target?.id === 'c_bee' || ctx.target?.id === 'c_bartow' || ctx.target?.id === 'c_evans') &&
         !!ctx.attackResult && ctx.attackResult.damage >= 25 && !!unit(s, 'c_bee'),
-      lines: [
-        { speaker: 'bee', text: "We can't hold this ground much longer. Fall back across the turnpike! Form up again on Henry House Hill!" },
-        { speaker: 'burnside', text: "The rebels are giving way! Keep after them, boys. Don't give them time to form again!" },
+      lines: (s) => [
+        { speaker: 'bee', text: "General Bee here, with a brigade from the Shenandoah Valley. We can't hold this ground much longer. Fall back across the turnpike! Form up again on Henry House Hill!" },
+        { speaker: officer(s, unit(s, 'c_bee') ?? HENRY).id, text: "The rebels are giving way! Keep after them, boys. Don't give them time to form again!" },
       ],
     },
     {
@@ -338,13 +363,14 @@ export const BULL_RUN: Scenario = {
       lines: (s) =>
         unit(s, 'c_bee')
           ? [
+              ...(s.firedEvents.has('bee_rally') ? [] : [{ speaker: 'narrator', text: "General Barnard Bee, who has brought a brigade from the Shenandoah Valley, points at General Jackson's men." }]),
               { speaker: 'bee', text: 'There is Jackson standing like a stone wall! Rally behind the Virginians!' },
               { speaker: 'jackson', text: 'Steady, men. Hold your fire until the Yankees are close. Then give them the bayonet.' },
-              { speaker: 'heintzelman', text: "There's a fresh Confederate brigade on Henry House Hill, and it isn't moving. Bring up the cannon. We have to clear that hill.", places: ['Henry House'] },
+              { speaker: officer(s, HENRY).id, text: "There's a fresh Confederate brigade on Henry House Hill, and it isn't moving. Bring up the cannon. We have to capture that hill.", places: ['Henry House'] },
             ]
           : [
               { speaker: 'jackson', text: 'Steady, men. Hold your fire until the Yankees are close. Then give them the bayonet.' },
-              { speaker: 'heintzelman', text: "There's a fresh Confederate brigade on Henry House Hill, and it isn't moving. Bring up the cannon. We have to clear that hill.", places: ['Henry House'] },
+              { speaker: officer(s, HENRY).id, text: "There's a fresh Confederate brigade on Henry House Hill, and it isn't moving. Bring up the cannon. We have to capture that hill.", places: ['Henry House'] },
             ],
     },
     {
@@ -377,7 +403,7 @@ export const BULL_RUN: Scenario = {
       when: (s) => s.active === 'union' && !!unit(s, 'u_howard') && s.turn === 4,
       lines: [
         { speaker: 'howard', text: 'My brigade marched last in the column that crossed at Sudley Ford, General McDowell. The men ran much of the way in this heat. Where do you want us?' },
-        { speaker: 'mcdowell', text: 'Down the Sudley Road, Colonel Howard. Go wherever the line is thinnest.' },
+        { speaker: 'mcdowell', text: 'Down the Sudley Road to Henry House Hill, Colonel Howard. That is the ground we have to capture.', places: ['Sudley Road', 'Henry House'] },
       ],
     },
     {
@@ -417,7 +443,7 @@ export const BULL_RUN: Scenario = {
         const lines: DialogLine[] =
           henry && henry.capturePoints < 20
             ? [
-                { speaker: 'heintzelman', text: "General McDowell, my division is on Henry House Hill! If we can capture and hold it, the Union has won the battle!", places: ['Henry House'] },
+                { speaker: officer(s, HENRY).id, text: `General McDowell, my ${officer(s, HENRY).command} is on Henry House Hill! If we can capture and hold it, the Union has won the battle!`, places: ['Henry House'] },
                 { speaker: 'jackson', text: 'Drive the Yankees off Henry House Hill before they capture it. Every man forward!', places: ['Henry House'] },
               ]
             : [
@@ -478,7 +504,11 @@ export const BULL_RUN: Scenario = {
       { speaker: 'mcdowell', text: 'We have won the battle, and the Confederate army is falling back toward the Rappahannock River. Wire Washington. The road to Richmond is open.' },
       { speaker: 'johnston', text: 'My men came too late, and there were too few of them. Fall back, and save what we can.' },
     ],
-    confederate: [
+    confederate: (s) => s.result?.reason === 'turnLimit' ? [
+      { speaker: 'beauregard', text: 'The day is over, and we still hold Henry House Hill and Manassas Junction. The Yankees are going back across Bull Run.' },
+      { speaker: 'mcdowell', text: 'We could not capture Henry House Hill or Manassas Junction, and the men can do no more. March them back to the forts around Washington.' },
+      { speaker: 'narrator', text: 'The real battle ended worse for the Union. Its retreat became a rout, mixed up with the fleeing spectators. The Confederates were too disorganized to pursue, and both sides now knew the war would be long and bloody.' },
+    ] : [
       { speaker: 'beauregard', text: 'The Yankees are running! Their whole army is streaming back across Bull Run.' },
       { speaker: 'mcdowell', text: 'My army is gone. It was not beaten so much as dissolved. Get the men back to the forts around Washington.' },
       { speaker: 'narrator', text: 'This is how the real battle ended. The Union retreat became a rout, mixed up with the fleeing spectators. The Confederates were too disorganized to pursue, and both sides now knew the war would be long and bloody.' },

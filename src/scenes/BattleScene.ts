@@ -32,6 +32,7 @@ import {
   RAM_BONUS,
   displayHp,
   endTurn,
+  endingOf,
   fireEvents,
   advancedRules,
   objectiveAt,
@@ -1407,7 +1408,7 @@ export class BattleScene extends Phaser.Scene {
     this.refreshPanel();
     const { replay } = this.player;
     const res = replay.result;
-    if (res) await this.playStory(this.state.scenario.outro[res.winner]);
+    if (res) await this.playStory(endingOf(this.state, res.winner));
     const layer = this.add.container(0, 0).setDepth(200);
     layer.add(this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive());
     const w = 640;
@@ -1726,7 +1727,7 @@ export class BattleScene extends Phaser.Scene {
       music.stop();
       this.time.delayedCall(4500, () => music.play(costly ? 'costly' : 'defeat')); // once the bugles are done
     }
-    await this.playStory(this.state.scenario.outro[res.winner]);
+    await this.playStory(endingOf(this.state, res.winner));
     await showPapers(this, frontPages(this.state.scenario, record, 'Continue'), undefined, () => showSummary(this, this.state));
 
     let headline = `${SIDE_COLORS[res.winner].name.toUpperCase()} VICTORY`;

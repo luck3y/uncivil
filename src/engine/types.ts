@@ -366,7 +366,8 @@ export interface Scenario {
   characters: Character[];
   events: ScenarioEvent[];
   briefing: Record<Side, string[]>;
-  outro: Record<Side, DialogLine[]>; // keyed by winning side
+  /** By the side that won. A function where the words depend on how it was won. */
+  outro: Record<Side, DialogLine[] | ((state: GameState) => DialogLine[])>;
   /** This battle is watched in historical mode: fires go by `history.fires`, and hurt and stop nobody. */
   asItWas?: boolean;
   /** What really happened, for historical mode. */

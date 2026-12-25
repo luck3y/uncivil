@@ -86,7 +86,7 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [BULL_RUN.id]: {
     union:
-      'The guns at Charleston have settled one thing: it is war. Lincoln has called for 75,000 volunteers, and four more states have gone over to the other side. Newspapers shout "On to Richmond!" and ninety-day volunteers are about to go home. Ready or not, the army marches for Manassas Junction.',
+      'The guns at Charleston have settled one thing: it is war. Lincoln has called for 75,000 volunteers, and four more states have gone over to the other side. Newspapers shout "On to Richmond!", and the first volunteers, who signed up for only ninety days, are about to go home. Ready or not, the army marches for Manassas Junction.',
     confederate:
       'The guns at Charleston have settled one thing: it is war. Lincoln has called for 75,000 men, and Virginia has answered by joining the Confederacy. Now a Union army is marching on the railroad at Manassas Junction. Lose it, and the road to Richmond is open.',
   },

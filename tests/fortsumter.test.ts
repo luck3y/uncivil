@@ -1,7 +1,7 @@
 // What is said at Fort Sumter has to be true of the battle that is being played.
 import { expect, it } from 'vitest';
 import { fireChance } from '../src/engine/blaze';
-import { attackRange, createGame, endTurn, fireEvents } from '../src/engine/rules';
+import { attackRange, createGame, endingOf, endTurn, fireEvents } from '../src/engine/rules';
 import { battlesFor, PLANS, WAR } from '../src/scenario/campaigns';
 import { withClimate } from '../src/scenario/climate';
 import { FORT_SUMTER } from '../src/scenario/fortsumter';
@@ -19,9 +19,21 @@ it('is in no campaign of the Confederates, who cannot be led there', () => {
   expect([inWar('union'), inWar('confederate'), inWar(null)]).toEqual([true, false, true]);
 });
 
+it('has bread at the end only if one of the ships that bring it is afloat', () => {
+  const s = createGame(FORT_SUMTER, 1);
+  const bread = () => JSON.stringify(endingOf(s, 'union'));
+  expect(bread()).toContain('any sign of the relief ships');
+  while (s.turn < 5 || s.active !== 'union') endTurn(s);
+  expect(bread()).toContain('no longer new');
+  s.units = s.units.filter((u) => u.id !== 'u_lane');
+  expect(bread()).toContain('no longer new');
+  s.units = s.units.filter((u) => u.id !== 'u_pawnee');
+  expect(bread()).toContain('bottom of the harbor');
+});
+
 it('the first shot only bounces off the Iron Battery', () => {
   const [iron, after] = said('c_iron', 'c_moultrie');
-  expect(iron).toContain('It bounced off their Iron Battery');
+  expect(iron).toContain('It bounced off the Iron Battery');
   expect(after).not.toContain('first shot');
   const [other, then] = said('c_moultrie', 'c_iron');
   expect(other).toContain('first shot for the Union');

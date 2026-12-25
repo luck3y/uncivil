@@ -1,6 +1,6 @@
 // First Bull Run: the names and units its dialog points at, and the trains that bring reinforcements: where they are seen, turn by turn.
 import { describe, expect, it } from 'vitest';
-import { createGame, endTurn } from '../src/engine/rules';
+import { createGame, endingOf, endTurn, fireEvents } from '../src/engine/rules';
 import { unitsSpokenOf } from '../src/ui/spokenOf';
 import { trainAt } from '../src/engine/trains';
 import { BATTLES, findBattle } from '../src/scenario/index';
@@ -42,6 +42,44 @@ describe("Griffin's cannon and the men in blue coats", () => {
     expect(event.when(s, { kind: 'move', unit: jackson })).toBe(false);
     s.units = s.units.filter((u) => u.id === 'c_jackson');
     expect(event.when(s, { kind: 'move', unit: jackson })).toBe(false);
+  });
+});
+
+describe('who speaks', () => {
+  /** The battle with these units put somewhere, and what is said when the first of them acts. */
+  const said = (kind: 'move' | 'capture', ...put: [id: string, x: number, y: number][]) => {
+    const s = createGame(bullRun, 1);
+    for (const [id, x, y] of put) Object.assign(s.units.find((u) => u.id === id)!, { x, y });
+    const unit = s.units.find((u) => u.id === put[0][0])!;
+    if (kind === 'capture') s.objectives.find((o) => o.id === 'henry')!.capturePoints = 10;
+    const events = fireEvents(s, 'afterAction', { kind, unit });
+    return events.flatMap((e) => (typeof e.lines === 'function' ? e.lines(s) : e.lines)).map((l) => `${l.speaker}: ${l.text}`).join('\n');
+  };
+
+  it('is whoever has crossed Bull Run', () => {
+    expect(said('move', ['u_burnside', 6, 2])).toContain('burnside: This is Colonel Burnside');
+    expect(said('move', ['u_porter', 6, 2])).toContain('hunter: My division is over Bull Run');
+    const sherman = said('move', ['u_sherman', 9, 4]);
+    expect(sherman).toContain("sherman: We're across");
+    expect(sherman).not.toContain('Sudley Ford'); // the signal is for the others
+    const keyes = said('move', ['u_keyes', 9, 6]);
+    expect(keyes).toContain('tyler: Part of my division');
+    expect(keyes).not.toContain('sherman:');
+  });
+
+  it('is whoever has reached Henry House Hill', () => {
+    expect(said('capture', ['u_willcox', 7, 7])).toContain('heintzelman: General McDowell, my division is on');
+    expect(said('capture', ['u_burnside', 7, 7])).toContain('burnside: General McDowell, my brigade is on');
+  });
+
+  it('at the end tells of a rout only if there was one', () => {
+    const s = createGame(bullRun, 1);
+    const ending = (reason: 'turnLimit' | 'rout') => {
+      s.result = { winner: 'confederate', reason, detail: '' };
+      return JSON.stringify(endingOf(s, 'confederate'));
+    };
+    expect(ending('rout')).toContain('My army is gone');
+    expect(ending('turnLimit')).not.toContain('My army is gone');
   });
 });
 

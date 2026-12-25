@@ -122,13 +122,13 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: {
         headline: 'UNION ARMY ROUTED!',
         deck: 'Beauregard and Johnston throw back the march on Richmond.',
-        text: "General McDowell's advance on Richmond has ended at Bull Run. His army is on the road back to Washington, and the railroad at Manassas is safe.\n\nIn Richmond the church bells are ringing. In Washington they are counting the regiments as they come in, and nobody is talking about a ninety-day war any more.",
+        text: "General McDowell's advance on Richmond has ended at Bull Run. His army is on the road back to Washington, and the railroad at Manassas is safe.\n\nIn Richmond the church bells are ringing. In Washington they are counting the regiments as they come in, and nobody says any more that the war will be over in ninety days.",
       },
     },
     history: {
       headline: 'UNION ROUT AT BULL RUN',
       deck: 'A morning of success ended in a stampede back to Washington.',
-      text: "The Union attack went well until the afternoon. Then Thomas Jackson's Virginians held on Henry House Hill \"like a stone wall\", and fresh Confederate troops, some just off the train, struck the Union right.\n\nThe retreat became a stampede, tangled up with the carriages of people who had driven out from Washington to watch. The Confederates were too disorganized to follow far.\n\nBoth sides now knew that it would be a long war.",
+      text: "The Union attack went well until the afternoon. Then Thomas Jackson's Virginians held on Henry House Hill \"like a stone wall\", and fresh Confederate troops, some just off the train, struck the right end of the Union line.\n\nThe retreat became a stampede, tangled up with the carriages of people who had driven out from Washington to watch. The Confederates were too disorganized to follow far.\n\nBoth sides now knew that it would be a long war.",
       losses: 'Killed, wounded and missing: Union about 2,900, Confederate about 2,000.',
     },
     pictures: {
