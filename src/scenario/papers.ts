@@ -122,7 +122,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: {
         headline: 'UNION ARMY ROUTED!',
         deck: 'Beauregard and Johnston throw back the march on Richmond.',
-        text: "General McDowell's advance on Richmond has ended at Bull Run. His army is on the road back to Washington, and the railroad at Manassas is safe.\n\nIn Richmond the church bells are ringing. In Washington they are counting the regiments as they come in, and nobody says any more that the war will be over in ninety days.",
+        text: "General McDowell's advance on Richmond has ended at Bull Run. His army is on the road back to Washington, and the railroad at Manassas is safe.\n\nIn Richmond the church bells are ringing. In Washington they are counting the regiments as they come in, and nobody still says, or thinks, that the war will be over in ninety days.",
       },
     },
     history: {

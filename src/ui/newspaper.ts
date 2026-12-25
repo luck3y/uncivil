@@ -1,7 +1,6 @@
-// The newspaper that spins onto the screen after a battle.
+// The newspaper that comes onto the screen after a battle.
 
 import * as Phaser from 'phaser';
-import { sfx } from '../audio/sfx';
 import type { BattleRecord } from '../campaign';
 import type { Scenario, Side } from '../engine/types';
 import { battlesIn, planOf } from '../scenario/campaigns';
@@ -10,6 +9,7 @@ import { MEANWHILE } from '../scenario/meanwhile';
 import { CAMPAIGN_OPENING, PAPERS, SUMTER_PRINT, type PaperPicture } from '../scenario/papers';
 import { engraving, sheet, type } from './paperArt';
 import { GAME_H, GAME_W, lettering, SIDE_COLORS } from './theme';
+import { enter } from './paperEntrances';
 import { linkPeople } from './links';
 import { popPerson } from './personPopup';
 import { onTap } from './touch';
@@ -396,7 +396,7 @@ export async function showPapers(scene: Phaser.Scene, pages: FrontPage[], extra?
   while (i < pages.length) {
     const again = seen.has(i);
     const leave = (again || pages[i].next === REALLY) && i < pages.length - 1 ? pages[pages.length - 1].next : undefined;
-    const choice = await showPaper(scene, pages[i], { back: i > 0, leave, skip: again, spin: !again, extra, summary: !!summary });
+    const choice = await showPaper(scene, pages[i], { back: i > 0, leave, skip: again, fresh: !again, extra, summary: !!summary });
     if (choice === 'extra') return extra!.go();
     if (choice === 'summary') {
       await summary!();
@@ -412,7 +412,7 @@ export async function showPapers(scene: Phaser.Scene, pages: FrontPage[], extra?
 type PaperChoice = 'next' | 'back' | 'leave' | 'extra' | 'summary';
 
 /** Put one front page on the screen until a button is pressed. `leave` labels a button that skips the pages after it, as the space bar and Enter do with `skip`. */
-function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, skip, spin, extra, summary }: { back: boolean; leave?: string; skip: boolean; spin: boolean; extra?: PaperExtra; summary?: boolean }): Promise<PaperChoice> {
+function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, skip, fresh, extra, summary }: { back: boolean; leave?: string; skip: boolean; fresh: boolean; extra?: PaperExtra; summary?: boolean }): Promise<PaperChoice> {
   return new Promise((resolve) => {
     const layer = scene.add.container(0, 0).setDepth(200);
     // a phone's screen is wider than the page; in a battle its own view darkens the sides
@@ -448,12 +448,8 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, skip, sp
       deaf = onAction(scene, 'next', onward);
       onTap(shade, onward);
     };
-    const tilt = 0; // lying straight, or its pixels would blur
-    paper.setAngle(tilt);
-    if (!spin) return landed();
-    sfx.play((s, t) => s.newspaper(t, 1.1));
-    paper.setScale(0.02);
-    scene.tweens.add({ targets: paper, scale: 1, duration: 1100, ease: 'Sine.In' });
-    scene.tweens.add({ targets: paper, angle: { from: tilt - 1440, to: tilt }, duration: 1100, ease: 'Sine.Out', onComplete: landed });
+    // it always ends up lying straight, or its pixels would blur
+    if (fresh) enter({ scene, layer, paper, w: W, h: H, headline: 130, wide, copy: () => print(scene, page, false), landed });
+    else landed();
   });
 }
