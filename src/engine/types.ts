@@ -361,7 +361,9 @@ export interface Scenario {
    * A way off the map: `side` wins once `need` of its units have left by column `x`. With `civilians`, only
    * civilians and wagons count, and they lose once too few are left to make it.
    */
-  exit?: { side: Side; x: number; /** the only rows it covers, first and last, if not the whole edge */ rows?: [from: number, to: number]; /** what the way is called */ by?: string; need: number; civilians?: boolean; what: string; /** what to call it, if not that they "got away" */ did?: string };
+  exit?: { side: Side; x: number; /** the only rows it covers, first and last, if not the whole edge */ rows?: [from: number, to: number]; /** what the way is called */ by?: string; need: number; civilians?: boolean; /** the only units that count; the others can leave too, for nothing */ units?: string[]; what: string; /** what to call it, if not that they "got away" */ did?: string };
+  /** A ferry for the side that has to leave (`exit`): up to `carries` units a trip that end their move at `at` go over in one turn, and the ferry is back `every` turns later. Engineers stay behind to work it. */
+  raft?: { at: Point; carries: number; every: number };
   /** The river falls: at the start of turn `turn` these tiles of water become `to`, unless they were bridged before. The log says `text`. */
   falls?: { turn: number; tiles: Point[]; to: Terrain; text: string };
   /** The way the wide water comes from. Each step a ship takes toward it costs one move more. */
@@ -510,6 +512,8 @@ export interface GameState {
   dealt: Record<string, number>;
   /** The turn on which a boat opened the way for men waiting to be ferried (Reinforcement.ferry). */
   ferried?: number;
+  /** The ferry's last trip (Scenario.raft): its turn, and how many units it took. */
+  raftTrip?: { turn: number; took: number };
   /** Ids of units that have left the map by its way off (Scenario.exit). */
   escaped: string[];
   /** The side the computer plays against a human, for the difficulty setting; unset when there is no such side. */

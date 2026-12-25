@@ -2,6 +2,11 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.5.10
+
+- Williamsport is a new battle in all but name. The river is wider, and the only way over is a ferry that takes one unit and has to come back; engineers must build a landing out to it first
+- There, only 12 units with a star count, and 4 of them have to get over. The rest are the rear guard. The Union has more cavalry, cannot be broken, and attacks from the first turn
+
 ## 0.5.8
 
 - A new battle, Williamsport, after Gettysburg in both armies' campaigns: Lee is caught against the flooded Potomac, and his engineers have to bridge it before Meade breaks the line
@@ -9,7 +14,7 @@ The major changes to how the game plays, by version, the latest first. The main 
 
 ## 0.5.7
 
-- Engineers can be given a line of trenches or spiked logs to build over several turns: choose Dig in or Set spiked logs, and drag over the map
+- Engineers can be given a line of trenches or spiked logs to build over several turns: choose Dig in or Spiked Logs, and drag over the map
 
 ## 0.5.6
 

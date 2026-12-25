@@ -8,6 +8,9 @@
 // There was no great battle here. Meade wanted to attack on the 13th, and most of his generals did not; when he went forward on the 14th
 // the trenches were empty. The fight was with the rear guard, by the bridge. This battle is the one that Lincoln wanted.
 //
+// The small ferry at Williamsport was real, and for days the only way over; so were the ford that fell in time for Ewell, and the bridge,
+// finished on the 13th. That a landing had to be built out to the ferry is made up, and so is how much it carries.
+//
 // Real: the council of war of July 12, where only Wadsworth and Howard, of seven, were for an attack; Meade's "unless something intervenes
 // to prevent it", to Halleck; Lee's "They have but little courage!" on the 13th; Lincoln's "We had only to stretch forth our hands and they
 // were ours", as John Hay wrote it down; that Harman swore famously, and that Kilpatrick's men charged the rear guard and Pettigrew was
@@ -27,13 +30,14 @@ import { WILLIAMSPORT_HISTORY } from './williamsportHistory';
 const unit = (s: GameState, id: string) => s.units.find((u) => u.id === id);
 const left = (s: GameState, sd: Side) => s.units.filter((u) => u.side === sd).reduce((a, u) => a + u.hp, 0) / s.fielded[sd];
 /** Whether anybody can walk over the river at Falling Waters. */
-const bridged = (s: GameState) => [3, 4, 5].every((x) => s.terrain[11][x] === 'bridge');
+const bridged = (s: GameState) => [1, 2, 3, 4, 5].every((x) => s.terrain[11][x] === 'bridge');
 
 const GO: AIOrder = { kind: 'exit' };
 /** Holds a place in the line, and goes over the river from this turn on, if there is a way. */
 const line = (x: number, y: number, untilTurn: number, radius = 1): AIOrder => ({ kind: 'defend', x, y, radius, untilTurn, then: GO });
-/** Comes up to the creek, and attacks from this turn on. */
-const form = (x: number, y: number, untilTurn: number): AIOrder => ({ kind: 'defend', x, y, radius: 1, untilTurn });
+
+/** Who has to get over the river: the wounded, the guns, Ewell and Longstreet. Hill's men and the cavalry are the rear guard, as they really were. */
+const STARS = ['c_wounded', 'c_ewellguns', 'c_hillguns', 'c_firstguns', 'c_pickett', 'c_rodes', 'c_johnson', 'c_early', 'c_kershaw', 'c_wofford', 'c_law', 'c_benning'];
 
 export const WILLIAMSPORT: Scenario = {
   id: 'williamsport-1863',
@@ -43,31 +47,31 @@ export const WILLIAMSPORT: Scenario = {
     'Lee has lost at Gettysburg and wants to go home. The Potomac has come up ten feet to stop him, and somebody has broken his bridge. ' +
     'His army digs in with its back to the river, while a quartermaster builds boats out of warehouses and swears at them. General Meade is coming, carefully.',
   history: WILLIAMSPORT_HISTORY,
-  terrainNames: { water: 'Potomac River', river: 'Marsh Run', lane: 'Trenches', hill: 'Salisbury Ridge', town: 'Williamsport', ford: 'Williamsport ford' },
+  terrainNames: { water: 'Potomac River', river: 'Marsh Run', lane: 'Trenches', hill: 'Salisbury Ridge', town: 'Williamsport', ford: 'Williamsport ferry' },
   width: 22,
   height: 15,
   map: [
-    'f.www..f..=.h..f.~f..f',
-    '..wwww.f..=.h...f~..f.',
-    '.f.wwww...=.h...~..f..',
-    '====wwwt========B=====',
-    '.f.www.t.f=.hs.~..f..f',
-    'f.www..f..=.hs.~f...f.',
-    '..www....f=.h..~..f...',
-    '.f.www...=======B=====',
-    '..www..f.=..hs.f~..f..',
-    'f.www...==..hs..~...f.',
-    '..www..==f.h...f~..f..',
-    '===www===.f..hs..~f...',
-    '.f.www..f...h...~..f..',
-    'f..wwww....f..hs~.f...',
-    '.f..wwwwwwwwwwwwwf..f.',
+    'fwwwww.f..=.h..f.~f..f',
+    '.wwwww.f..=.h...f~..f.',
+    '.wwwwww...=.h...~..f..',
+    '=wwwwwwt========B=====',
+    '.wwwww.t.f=.hs.~..f..f',
+    'fwwwww.f..=.hs.~f...f.',
+    '.wwwww...f=.h..~..f...',
+    '.wwwww...=======B=====',
+    '.wwwww.f.=..hs.f~..f..',
+    'fwwwww..==..hs..~...f.',
+    '.wwwww.==f.h...f~..f..',
+    '=wwwww==..f..hs..~f...',
+    '.wwwww..f...h...~..f..',
+    'fwwwwww....f..hs~.f...',
+    '.wwwwwwwwwwwwwwwwf..f.',
   ],
   labels: [
     { text: 'Williamsport', aka: ['the town'], x: 7.2, y: 4.4, area: [[7, 3, 7, 4]] },
-    { text: 'Williamsport ford', aka: ['the ford'], x: 5, y: 2.6, area: [[4, 3, 6, 3]] },
-    { text: 'Falling Waters', aka: ['the bridge', 'the crossing'], x: 5, y: 12.4, area: [[2, 11, 6, 11]] },
-    { text: 'Virginia', x: 0.8, y: 7.6, area: [[0, 0, 1, 14]] },
+    { text: 'Williamsport ferry', aka: ['the ferry', 'the ford', 'the landing'], x: 5, y: 2.6, area: [[1, 3, 6, 3]] },
+    { text: 'Falling Waters', aka: ['the bridge', 'the crossing'], x: 5, y: 12.4, area: [[1, 11, 6, 11]] },
+    { text: 'Virginia', x: 0.5, y: 7.6, area: [[0, 0, 0, 14]] },
     { text: 'Salisbury Ridge', aka: ['the ridge'], x: 12.4, y: 13.6, area: [[12, 0, 14, 13, 'hs']] },
     { text: 'Hagerstown Road', x: 18.2, y: 3.6, area: [[8, 3, 21, 3]] },
     { text: 'Boonsboro Road', x: 18.6, y: 6.5, area: [[9, 7, 21, 7]] },
@@ -79,91 +83,94 @@ export const WILLIAMSPORT: Scenario = {
   turnLimit: 15,
   turnLimitWinner: 'union',
   nights: [11, 12, 13],
-  routThreshold: { union: 0.15, confederate: 0.1 },
-  noRoutWhileWaiting: ['union'],
+  // Meade's army is too large to be broken here: it is the river that decides
+  routThreshold: { union: 0, confederate: 0.1 },
   objectives: [],
-  exit: { side: 'confederate', x: 0, by: 'the west edge', need: 10, what: "Lee's army" },
+  exit: { side: 'confederate', x: 0, by: 'the west edge', need: 4, units: STARS, what: 'The guns and the main body' },
   nightfall: "The sun is up on the 14th, and most of Lee's army is still on the wrong side of the Potomac. It has nowhere left to go.",
-  falls: { turn: 10, tiles: [{ x: 4, y: 3 }, { x: 5, y: 3 }, { x: 6, y: 3 }], to: 'ford', text: 'The Potomac is falling: men can wade it at Williamsport.' },
+  raft: { at: { x: 5, y: 3 }, carries: 1, every: 3 },
+  falls: { turn: 12, tiles: [1, 2, 3, 4, 5, 6].map((x) => ({ x, y: 3 })), to: 'ford', text: 'The Potomac is falling: men can wade it at Williamsport.' },
 
   units: [
     // ---- Confederate: the bridge builders, and the pioneers in the line ----
-    { id: 'c_harman', side: 'confederate', type: 'engineer', name: "Harman's Boat Builders", leader: 'Maj. John A. Harman', x: 6, y: 11, hp: 60, order: GO },
-    { id: 'c_engineers', side: 'confederate', type: 'engineer', name: 'Engineers of the Army', leader: "Lee's engineer officers", x: 7, y: 11, hp: 60, order: GO },
+    { id: 'c_harman', side: 'confederate', type: 'engineer', name: "Harman's Boat Builders", leader: 'Maj. John A. Harman', x: 7, y: 2, hp: 60, order: GO },
+    { id: 'c_engineers', side: 'confederate', type: 'engineer', name: 'Engineers of the Army', leader: "Lee's engineer officers", x: 6, y: 11, hp: 60, order: GO },
     { id: 'c_pioneers3', side: 'confederate', type: 'engineer', name: 'Pioneers, Third Corps', leader: "Details from Hill's divisions", x: 12, y: 6, hp: 50, order: line(13, 6, 10, 2) },
     { id: 'c_pioneers1', side: 'confederate', type: 'engineer', name: 'Pioneers, First Corps', leader: "Details from Longstreet's divisions", x: 12, y: 10, hp: 50, order: line(13, 10, 9, 2) },
-    { id: 'c_wounded', side: 'confederate', type: 'ambulance', name: 'Wagons of the Wounded', leader: 'Surgeons of the army', x: 8, y: 10, hp: 60, order: line(9, 8, 8, 2) },
+    { id: 'c_wounded', side: 'confederate', type: 'ambulance', name: 'Wagons of the Wounded', leader: 'Surgeons of the army', x: 8, y: 10, hp: 60, order: line(9, 5, 3, 2) },
     // ---- Confederate: Ewell's corps, on the left ----
     { id: 'c_rodes', side: 'confederate', type: 'infantry', name: "Rodes's Division", leader: 'Maj. Gen. Robert Rodes', x: 12, y: 0, hp: 85, order: line(12, 0, 11) },
     { id: 'c_johnson', side: 'confederate', type: 'infantry', name: "Johnson's Division", leader: 'Maj. Gen. Edward Johnson', x: 13, y: 1, hp: 80, order: line(13, 1, 11) },
-    { id: 'c_early', side: 'confederate', type: 'infantry', name: "Early's Division", leader: 'Maj. Gen. Jubal Early', x: 13, y: 3, hp: 85, order: line(13, 3, 10) },
-    { id: 'c_ewellguns', side: 'confederate', type: 'artillery', name: "Ewell's Guns", leader: 'Col. J. Thompson Brown', x: 12, y: 2, hp: 80, order: line(12, 2, 10) },
+    { id: 'c_early', side: 'confederate', type: 'infantry', name: "Early's Division", leader: 'Maj. Gen. Jubal Early', x: 13, y: 3, hp: 85, order: line(13, 3, 11) },
+    { id: 'c_ewellguns', side: 'confederate', type: 'artillery', name: "Ewell's Guns", leader: 'Col. J. Thompson Brown', x: 12, y: 2, hp: 80, order: line(12, 2, 5) },
     // ---- Confederate: Hill's corps, in the center ----
-    { id: 'c_lane', side: 'confederate', type: 'infantry', name: "Pender's Division (Lane)", leader: 'Brig. Gen. James H. Lane', x: 13, y: 4, hp: 65, order: line(13, 4, 11) },
-    { id: 'c_pettigrew', side: 'confederate', type: 'infantry', name: "Heth's Division (Pettigrew)", leader: 'Brig. Gen. J. Johnston Pettigrew', x: 13, y: 5, hp: 65, order: line(13, 5, 11) },
-    { id: 'c_brockenbrough', side: 'confederate', type: 'infantry', name: "Heth's Division (Brockenbrough)", leader: 'Col. John M. Brockenbrough', x: 13, y: 6, hp: 55, order: line(13, 6, 10) },
-    { id: 'c_anderson', side: 'confederate', type: 'infantry', name: "Anderson's Division", leader: 'Maj. Gen. Richard H. Anderson', x: 13, y: 7, hp: 75, order: line(13, 7, 10) },
-    { id: 'c_hillguns', side: 'confederate', type: 'artillery', name: "Hill's Guns", leader: 'Col. R. Lindsay Walker', x: 12, y: 5, hp: 80, order: line(12, 5, 9) },
+    { id: 'c_lane', side: 'confederate', type: 'infantry', name: "Pender's Division (Lane)", leader: 'Brig. Gen. James H. Lane', x: 13, y: 4, hp: 65, order: line(13, 4, 13) },
+    { id: 'c_pettigrew', side: 'confederate', type: 'infantry', name: "Heth's Division (Pettigrew)", leader: 'Brig. Gen. J. Johnston Pettigrew', x: 13, y: 5, hp: 65, order: line(13, 5, 13) },
+    { id: 'c_brockenbrough', side: 'confederate', type: 'infantry', name: "Heth's Division (Brockenbrough)", leader: 'Col. John M. Brockenbrough', x: 13, y: 6, hp: 55, order: line(13, 6, 13) },
+    { id: 'c_anderson', side: 'confederate', type: 'infantry', name: "Anderson's Division", leader: 'Maj. Gen. Richard H. Anderson', x: 13, y: 7, hp: 75, order: line(13, 7, 13) },
+    { id: 'c_hillguns', side: 'confederate', type: 'artillery', name: "Hill's Guns", leader: 'Col. R. Lindsay Walker', x: 12, y: 5, hp: 80, order: line(12, 5, 7) },
     // ---- Confederate: Longstreet's corps, on the right ----
     { id: 'c_kershaw', side: 'confederate', type: 'infantry', name: "McLaws's Division (Kershaw)", leader: 'Brig. Gen. Joseph Kershaw', x: 13, y: 8, hp: 70, order: line(13, 8, 10) },
     { id: 'c_wofford', side: 'confederate', type: 'infantry', name: "McLaws's Division (Wofford)", leader: 'Brig. Gen. William T. Wofford', x: 13, y: 9, hp: 70, order: line(13, 9, 9) },
-    { id: 'c_law', side: 'confederate', type: 'infantry', name: "Hood's Division (Law)", leader: 'Brig. Gen. Evander Law', x: 13, y: 10, hp: 70, order: line(13, 10, 9) },
-    { id: 'c_benning', side: 'confederate', type: 'infantry', name: "Hood's Division (Benning)", leader: 'Brig. Gen. Henry Benning', x: 14, y: 11, hp: 65, order: line(14, 11, 9) },
-    { id: 'c_firstguns', side: 'confederate', type: 'artillery', name: "Longstreet's Guns (Alexander)", leader: 'Col. E. Porter Alexander', x: 12, y: 9, hp: 80, order: line(12, 9, 8) },
-    { id: 'c_pickett', side: 'confederate', type: 'infantry', name: "What Is Left of Pickett's Division", leader: 'Maj. Gen. George Pickett', x: 8, y: 9, hp: 40, order: line(8, 9, 7) },
+    { id: 'c_law', side: 'confederate', type: 'infantry', name: "Hood's Division (Law)", leader: 'Brig. Gen. Evander Law', x: 13, y: 10, hp: 70, order: line(13, 10, 8) },
+    { id: 'c_benning', side: 'confederate', type: 'infantry', name: "Hood's Division (Benning)", leader: 'Brig. Gen. Henry Benning', x: 14, y: 11, hp: 65, order: line(14, 11, 8) },
+    { id: 'c_firstguns', side: 'confederate', type: 'artillery', name: "Longstreet's Guns (Alexander)", leader: 'Col. E. Porter Alexander', x: 12, y: 9, hp: 80, order: line(12, 9, 6) },
+    { id: 'c_pickett', side: 'confederate', type: 'infantry', name: "What Is Left of Pickett's Division", leader: 'Maj. Gen. George Pickett', x: 8, y: 9, hp: 40, order: line(8, 9, 4) },
     // ---- Confederate: the cavalry ----
-    { id: 'c_fitzlee', side: 'confederate', type: 'cavalry', name: "Stuart's Cavalry (Fitzhugh Lee)", leader: 'Brig. Gen. Fitzhugh Lee', x: 13, y: 12, hp: 70, order: line(14, 13, 11) },
+    { id: 'c_fitzlee', side: 'confederate', type: 'cavalry', name: "Stuart's Cavalry (Fitzhugh Lee)", leader: 'Brig. Gen. Fitzhugh Lee', x: 13, y: 12, hp: 70, order: line(14, 13, 13) },
     { id: 'c_imboden', side: 'confederate', type: 'cavalry', name: "Imboden's Brigade", leader: 'Brig. Gen. John D. Imboden', x: 8, y: 3, hp: 60, order: line(9, 4, 11, 2) },
 
     // ---- Union: the cavalry, which has been here for a week ----
-    { id: 'u_custer', side: 'union', type: 'cavalry', name: "Kilpatrick's 2nd Brigade (Custer)", leader: 'Brig. Gen. George A. Custer', x: 19, y: 2, hp: 65, order: form(17, 2, 4) },
-    { id: 'u_richmond', side: 'union', type: 'cavalry', name: "Kilpatrick's 1st Brigade (Richmond)", leader: 'Col. Nathaniel Richmond', x: 20, y: 1, hp: 60, order: form(18, 1, 4) },
-    { id: 'u_gamble', side: 'union', type: 'cavalry', name: "Buford's 1st Brigade (Gamble)", leader: 'Col. William Gamble', x: 18, y: 11, hp: 60, order: form(17, 12, 4) },
-    { id: 'u_devin', side: 'union', type: 'cavalry', name: "Buford's 2nd Brigade (Devin)", leader: 'Col. Thomas Devin', x: 19, y: 12, hp: 60, order: form(17, 13, 4) },
-    { id: 'u_horse', side: 'union', type: 'horse', name: 'Horse Artillery', leader: 'Lt. Alexander Pennington', x: 20, y: 3, hp: 60, order: form(18, 3, 4) },
+    { id: 'u_custer', side: 'union', type: 'cavalry', name: "Kilpatrick's 2nd Brigade (Custer)", leader: 'Brig. Gen. George A. Custer', x: 19, y: 2, hp: 72 },
+    { id: 'u_richmond', side: 'union', type: 'cavalry', name: "Kilpatrick's 1st Brigade (Richmond)", leader: 'Col. Nathaniel Richmond', x: 20, y: 1, hp: 66 },
+    { id: 'u_gamble', side: 'union', type: 'cavalry', name: "Buford's 1st Brigade (Gamble)", leader: 'Col. William Gamble', x: 18, y: 11, hp: 66 },
+    { id: 'u_devin', side: 'union', type: 'cavalry', name: "Buford's 2nd Brigade (Devin)", leader: 'Col. Thomas Devin', x: 19, y: 12, hp: 66 },
+    { id: 'u_merritt', side: 'union', type: 'cavalry', name: "Buford's Reserve Brigade (Merritt)", leader: 'Brig. Gen. Wesley Merritt', x: 18, y: 8, hp: 70 },
+    { id: 'u_huey', side: 'union', type: 'cavalry', name: "Gregg's 2nd Brigade (Huey)", leader: 'Col. Pennock Huey', x: 18, y: 4, hp: 60 },
+    { id: 'u_horse', side: 'union', type: 'horse', name: 'Horse Artillery', leader: 'Lt. Alexander Pennington', x: 20, y: 3, hp: 66 },
     // ---- Union: Sedgwick's corps, at the head of the infantry ----
-    { id: 'u_wright', side: 'union', type: 'infantry', name: "Sedgwick's 1st Division (Wright)", leader: 'Brig. Gen. Horatio Wright', x: 19, y: 7, hp: 70, order: form(17, 7, 4) },
-    { id: 'u_howe', side: 'union', type: 'infantry', name: "Sedgwick's 2nd Division (Howe)", leader: 'Brig. Gen. Albion Howe', x: 20, y: 8, hp: 70, order: form(18, 8, 4) },
+    { id: 'u_wright', side: 'union', type: 'infantry', name: "Sedgwick's 1st Division (Wright)", leader: 'Brig. Gen. Horatio Wright', x: 19, y: 7, hp: 63 },
+    { id: 'u_howe', side: 'union', type: 'infantry', name: "Sedgwick's 2nd Division (Howe)", leader: 'Brig. Gen. Albion Howe', x: 20, y: 8, hp: 63 },
   ],
 
   reinforcements: [
     {
       turn: 2, side: 'union',
       units: [
-        { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Sedgwick's 3rd Division (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 21, y: 7, hp: 70, order: form(18, 6, 4) },
-        { id: 'u_griffin', side: 'union', type: 'infantry', name: "Sykes's 1st Division (Griffin)", leader: 'Brig. Gen. Charles Griffin', x: 21, y: 8, hp: 65, order: form(18, 9, 4) },
-        { id: 'u_ayres', side: 'union', type: 'infantry', name: "Sykes's 2nd Division (Ayres)", leader: 'Brig. Gen. Romeyn Ayres', x: 21, y: 9, hp: 55, order: form(18, 10, 4) },
-        { id: 'u_viguns', side: 'union', type: 'artillery', name: "Sedgwick's Guns", leader: 'Col. Charles Tompkins', x: 21, y: 6, hp: 65 },
+        { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Sedgwick's 3rd Division (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 21, y: 7, hp: 63 },
+        { id: 'u_griffin', side: 'union', type: 'infantry', name: "Sykes's 1st Division (Griffin)", leader: 'Brig. Gen. Charles Griffin', x: 21, y: 8, hp: 58 },
+        { id: 'u_ayres', side: 'union', type: 'infantry', name: "Sykes's 2nd Division (Ayres)", leader: 'Brig. Gen. Romeyn Ayres', x: 21, y: 9, hp: 50 },
+        { id: 'u_viguns', side: 'union', type: 'artillery', name: "Sedgwick's Guns", leader: 'Col. Charles Tompkins', x: 21, y: 6, hp: 58 },
       ],
     },
     {
       turn: 3, side: 'union',
       units: [
-        { id: 'u_cutler', side: 'union', type: 'infantry', name: "Newton's 1st Division (Wadsworth)", leader: 'Brig. Gen. James S. Wadsworth', x: 21, y: 3, hp: 50 },
-        { id: 'u_robinson', side: 'union', type: 'infantry', name: "Newton's 2nd Division (Robinson)", leader: 'Brig. Gen. John C. Robinson', x: 21, y: 2, hp: 50 },
-        { id: 'u_schurz', side: 'union', type: 'infantry', name: "Howard's 3rd Division (Schurz)", leader: 'Maj. Gen. Carl Schurz', x: 21, y: 4, hp: 50 },
-        { id: 'u_reserve', side: 'union', type: 'artillery', name: 'Artillery Reserve', leader: 'Brig. Gen. Robert O. Tyler', x: 21, y: 7, hp: 70 },
+        { id: 'u_cutler', side: 'union', type: 'infantry', name: "Newton's 1st Division (Wadsworth)", leader: 'Brig. Gen. James S. Wadsworth', x: 21, y: 3, hp: 45 },
+        { id: 'u_robinson', side: 'union', type: 'infantry', name: "Newton's 2nd Division (Robinson)", leader: 'Brig. Gen. John C. Robinson', x: 21, y: 2, hp: 45 },
+        { id: 'u_schurz', side: 'union', type: 'infantry', name: "Howard's 3rd Division (Schurz)", leader: 'Maj. Gen. Carl Schurz', x: 21, y: 4, hp: 45 },
+        { id: 'u_reserve', side: 'union', type: 'artillery', name: 'Artillery Reserve', leader: 'Brig. Gen. Robert O. Tyler', x: 21, y: 7, hp: 63 },
       ],
     },
     {
       turn: 4, side: 'union',
       units: [
-        { id: 'u_caldwell', side: 'union', type: 'infantry', name: "Second Corps, 1st Division (Caldwell)", leader: 'Brig. Gen. John C. Caldwell', x: 21, y: 9, hp: 55 },
-        { id: 'u_ahays', side: 'union', type: 'infantry', name: 'Second Corps, 3rd Division (Hays)', leader: 'Brig. Gen. Alexander Hays', x: 21, y: 10, hp: 55 },
-        { id: 'u_mendell', side: 'union', type: 'engineer', name: 'U.S. Engineer Battalion', leader: 'Capt. George Mendell', x: 21, y: 7, hp: 40 },
+        { id: 'u_caldwell', side: 'union', type: 'infantry', name: "Second Corps, 1st Division (Caldwell)", leader: 'Brig. Gen. John C. Caldwell', x: 21, y: 9, hp: 50 },
+        { id: 'u_ahays', side: 'union', type: 'infantry', name: 'Second Corps, 3rd Division (Hays)', leader: 'Brig. Gen. Alexander Hays', x: 21, y: 10, hp: 50 },
+        { id: 'u_mendell', side: 'union', type: 'engineer', name: 'U.S. Engineer Battalion', leader: 'Capt. George Mendell', x: 21, y: 7, hp: 36 },
       ],
     },
     {
       turn: 5, side: 'union',
       units: [
-        { id: 'u_birney', side: 'union', type: 'infantry', name: "French's 1st Division (Birney)", leader: 'Maj. Gen. David B. Birney', x: 21, y: 7, hp: 50 },
-        { id: 'u_geary', side: 'union', type: 'infantry', name: "Slocum's 2nd Division (Geary)", leader: 'Brig. Gen. John W. Geary', x: 21, y: 11, hp: 65 },
-        { id: 'u_williams', side: 'union', type: 'infantry', name: "Slocum's 1st Division (Williams)", leader: 'Brig. Gen. Alpheus Williams', x: 21, y: 12, hp: 65 },
+        { id: 'u_birney', side: 'union', type: 'infantry', name: "French's 1st Division (Birney)", leader: 'Maj. Gen. David B. Birney', x: 21, y: 7, hp: 45 },
+        { id: 'u_geary', side: 'union', type: 'infantry', name: "Slocum's 2nd Division (Geary)", leader: 'Brig. Gen. John W. Geary', x: 21, y: 11, hp: 58 },
+        { id: 'u_williams', side: 'union', type: 'infantry', name: "Slocum's 1st Division (Williams)", leader: 'Brig. Gen. Alpheus Williams', x: 21, y: 12, hp: 58 },
       ],
     },
     {
       turn: 8, side: 'union', eventId: 'militia',
-      units: [{ id: 'u_militia', side: 'union', type: 'infantry', name: "W. F. Smith's Militia", leader: 'Brig. Gen. William F. Smith', x: 21, y: 3, hp: 40 }],
+      units: [{ id: 'u_militia', side: 'union', type: 'infantry', name: "W. F. Smith's Militia", leader: 'Brig. Gen. William F. Smith', x: 21, y: 3, hp: 36 }],
     },
   ],
 
@@ -173,8 +180,8 @@ export const WILLIAMSPORT: Scenario = {
     { id: 'sedgwick', name: 'John Sedgwick', title: 'Maj. Gen., Sixth Corps', side: 'union', units: ['u_wright', 'u_howe', 'u_wheaton', 'u_viguns'] },
     { id: 'howard', name: 'Oliver O. Howard', title: 'Maj. Gen., Eleventh Corps', side: 'union', units: ['u_schurz'], at: { x: 21, y: 4 } },
     { id: 'wadsworth', name: 'James S. Wadsworth', title: 'Brig. Gen., for the First Corps', side: 'union', units: ['u_cutler', 'u_robinson'], at: { x: 21, y: 3 } },
-    { id: 'buford', name: 'John Buford', title: 'Brig. Gen., 1st Cavalry Division', side: 'union', units: ['u_gamble', 'u_devin'], at: { x: 19, y: 13 } },
-    { id: 'kilpatrick', name: 'Judson Kilpatrick', title: 'Brig. Gen., 3rd Cavalry Division', side: 'union', units: ['u_custer', 'u_richmond', 'u_horse'], at: { x: 20, y: 2 } },
+    { id: 'buford', name: 'John Buford', title: 'Brig. Gen., 1st Cavalry Division', side: 'union', units: ['u_gamble', 'u_devin', 'u_merritt'], at: { x: 19, y: 13 } },
+    { id: 'kilpatrick', name: 'Judson Kilpatrick', title: 'Brig. Gen., 3rd Cavalry Division', side: 'union', units: ['u_custer', 'u_richmond', 'u_huey', 'u_horse'], at: { x: 20, y: 2 } },
     { id: 'custer', name: 'George A. Custer', title: 'Brig. Gen., Michigan Brigade', side: 'union', units: ['u_custer'], at: { x: 19, y: 2 } },
     { id: 'relee', name: 'Robert E. Lee', title: 'Gen., Army of Northern Virginia', side: 'confederate', at: { x: 9, y: 8 } },
     { id: 'longstreet', name: 'James Longstreet', title: 'Lt. Gen., First Corps', side: 'confederate', units: ['c_kershaw', 'c_wofford', 'c_law', 'c_benning', 'c_firstguns', 'c_pioneers1', 'c_pickett'], at: { x: 10, y: 10 } },
@@ -189,21 +196,22 @@ export const WILLIAMSPORT: Scenario = {
   briefing: {
     union: [
       'You command the Army of the Potomac. Lee is in front of you with a flooded river behind him, and President Lincoln is reading your telegrams.',
-      'Lee is building a bridge at Falling Waters, in the southwest. It should be ready on turn 5 or 6, and after that his army will start to go. On turn 10 the river will have fallen, and men can wade it at Williamsport too.',
-      'His trenches run along Salisbury Ridge, behind Marsh Run. There are gaps in them, and he has pioneers to fill them. Every turn that you wait makes the line longer, and your army larger.',
-      'Your corps come up from the east on turns 2 to 5. The engineers on turn 4 can bridge Marsh Run and clear away logs.',
-      'The bridge is the way home for most of them. Whoever breaks through toward it in the south cuts off the rest.',
-      'VICTORY: Let fewer than 10 Confederate units leave by the west edge before turn 15 is over, or break their army (reduce it below 10% strength).',
-      'DEFEAT: Let 10 Confederate units leave, or fall below 15% strength once all of your corps are here.',
+      'The only way over is a small ferry at Williamsport. Once his engineers have built a landing out to it, on about turn 4, it takes one unit, and is back three turns later.',
+      'He is also building a bridge at Falling Waters, in the southwest, which takes nine turns or more. On turn 12 the river will have fallen, and men can wade it at Williamsport.',
+      'Only the 12 units with a star count for him: his guns, the wagons of the wounded, and the divisions of Ewell and Longstreet. A. P. Hill and the cavalry are there to buy them time.',
+      'His trenches run along Salisbury Ridge, behind Marsh Run. There are gaps in them, and he has pioneers to fill them.',
+      'You have six brigades of cavalry here from the start. The infantry comes up from the east on turns 2 to 5. Whoever gets to the ferry landing stops the ferry.',
+      'VICTORY: Destroy 9 of the 12 units with a star, or let fewer than 4 of them leave before turn 15 is over, or break the army (reduce it below 10% strength).',
+      'DEFEAT: Let 4 of them leave, or lose your whole army. It cannot be broken otherwise.',
     ],
     confederate: [
       "You command the Army of Northern Virginia, on the wrong side of the Potomac. The river is up, the bridge is gone, and Meade's whole army is a day's march behind you.",
-      'Build a bridge: the Potomac is three tiles wide nearly everywhere. Engineers lay one tile from the bank, step onto it in the next turn, and lay another after that, so a bridge takes them five turns. You have two crews by the river: they can build two bridges side by side, and the road will be half as crowded.',
-      'Dig in on Salisbury Ridge while you wait. With the pioneers, choose Dig in or Set spiked logs and drag along the ridge to have them do the whole line.',
-      'On turn 10 the river will have fallen enough to wade at Williamsport. Ewell can go that way.',
-      'Do not go all at once. Somebody has to hold the ridge until the rest are over, and guns are slow on the road.',
-      'VICTORY: Get 10 units off by the west edge, in Virginia, within 15 turns, or break the Union army (reduce it below 15% strength).',
-      'DEFEAT: Have fewer than 10 over by the end of turn 15, or fall below 10% strength.',
+      'The only way over is a small ferry at Williamsport. Build a landing two tiles out to it: engineers lay a tile from the bank, step onto it in the next turn, and lay the other. A unit that ends its move at the end of the landing goes over, and the ferry is back three turns later. So choose who goes first.',
+      'The other crew can build a bridge at Falling Waters, five tiles long, in nine turns. On turn 12 the river will have fallen enough to wade at Williamsport.',
+      'Only the 12 units with a star count: the guns, the wagons of the wounded, and the divisions of Ewell and Longstreet. A. P. Hill and the cavalry are your rear guard.',
+      'Dig in on Salisbury Ridge, and hold it while the ferry works. With the pioneers, choose Dig in or Spiked Logs and drag along the ridge to have them do the whole line. An army that leaves the ridge at once is caught on the bank, waiting for its boat.',
+      'VICTORY: Get 4 units with a star over the river within 15 turns. The Union army is too large to be broken: only destroying all of it would do.',
+      'DEFEAT: Lose 9 units with a star, have fewer than 4 over by the end of turn 15, or fall below 10% strength.',
     ],
   },
 
@@ -254,6 +262,16 @@ export const WILLIAMSPORT: Scenario = {
       ],
     },
     {
+      id: 'ferry',
+      trigger: 'afterAction',
+      when: (s) => s.terrain[3][5] === 'bridge' && s.turn < 12,
+      lines: [
+        { speaker: 'jaharman', text: 'The landing is done, General. The ferry holds one division, if nobody breathes.', to: 'relee', places: ['Williamsport ferry'] },
+        { speaker: 'relee', text: 'And how many divisions have we, Major?', to: 'jaharman' },
+        { speaker: 'jaharman', text: 'More than one, sir. I had some words with it about that.', to: 'relee' },
+      ],
+    },
+    {
       id: 'bridge_done',
       trigger: 'afterAction',
       when: (s) => bridged(s),
@@ -275,9 +293,9 @@ export const WILLIAMSPORT: Scenario = {
     {
       id: 'ford',
       trigger: 'turnStart',
-      when: (s) => s.active === 'confederate' && s.turn === 10,
+      when: (s) => s.active === 'confederate' && s.turn === 12,
       lines: [
-        { speaker: 'imboden', text: 'The river has dropped, General Ewell. It comes up to the armpits now.', to: 'ewell', places: ['Williamsport ford'] },
+        { speaker: 'imboden', text: 'The river has dropped, General Ewell. It comes up to the armpits now.', to: 'ewell', places: ['Williamsport ferry'] },
         { speaker: 'ewell', text: 'Whose?', to: 'imboden' },
         { speaker: 'imboden', text: 'We are sending the tall ones first, sir, to find out.', to: 'ewell' },
       ],
@@ -287,13 +305,13 @@ export const WILLIAMSPORT: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.escaped.length === 1 && !s.result,
       lines: [
-        { speaker: 'imboden', text: 'The first are in Virginia. Keep the road clear, and let the wagons with the wounded go before anything that can walk.', places: ['Virginia'] },
+        { speaker: 'imboden', text: 'The first are in Virginia. Keep the landing clear, and let the wagons with the wounded go before anything that can walk.', places: ['Virginia'] },
       ],
     },
     {
       id: 'kilpatrick',
       trigger: 'afterAction',
-      when: (s) => s.escaped.length === 6 && !s.result,
+      when: (s) => s.escaped.length === 3 && !s.result,
       lines: [
         { speaker: 'kilpatrick', text: 'They are getting away! Custer, charge something!', to: 'custer' },
         { speaker: 'custer', text: 'Anything in particular, sir?', to: 'kilpatrick' },
@@ -332,7 +350,7 @@ export const WILLIAMSPORT: Scenario = {
   edge: {
     union: {
       text: 'Because you won at Gettysburg, nobody at Harpers Ferry is held back: Elliott brings the garrison up behind French.',
-      unit: { id: 'u_elliott', side: 'union', type: 'infantry', name: "French's 3rd Division (Elliott)", leader: 'Brig. Gen. Washington Elliott', x: 21, y: 5, hp: 50 },
+      unit: { id: 'u_elliott', side: 'union', type: 'infantry', name: "French's 3rd Division (Elliott)", leader: 'Brig. Gen. Washington Elliott', x: 21, y: 5, hp: 45 },
     },
     confederate: {
       text: "Because you won at Gettysburg, the army comes back to the river in better order, and Corse's brigade is waiting at the crossing to help hold it.",

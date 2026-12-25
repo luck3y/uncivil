@@ -851,7 +851,7 @@ export const COMMANDS: Record<string, Command[]> = {
       corps('VI Corps', 'Sedgwick', 'u_viguns', [div('1st Division', 'Wright', 'u_wright'), div('2nd Division', 'Howe', 'u_howe'), div('3rd Division', 'Wheaton', 'u_wheaton')]),
       corps('XI Corps', 'Howard', '', [div('3rd Division', 'Schurz', 'u_schurz')]),
       corps('XII Corps', 'Slocum', '', [div('1st Division', 'A. S. Williams', 'u_williams'), div('2nd Division', 'Geary', 'u_geary')]),
-      corps('Cavalry Corps', 'Pleasonton', '', [div('1st Division', 'Buford', 'u_gamble u_devin'), div('3rd Division', 'Kilpatrick', 'u_custer u_richmond u_horse')], { at: 'away' }),
+      corps('Cavalry Corps', 'Pleasonton', '', [div('1st Division', 'Buford', 'u_gamble u_devin u_merritt'), div('3rd Division', 'Kilpatrick', 'u_custer u_richmond u_huey u_horse')], { at: 'away' }),
       div('Artillery Reserve', 'Tyler', 'u_reserve'),
       div('Militia', 'W. F. Smith', 'u_militia'),
     ], { at: { x: 21, y: 6 } }),

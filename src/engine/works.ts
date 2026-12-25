@@ -20,7 +20,7 @@ const DIGGABLE: Terrain[] = ['plain', 'woods', 'road'];
 /** Open ground that spiked logs can be set on. */
 const SPIKABLE: Terrain[] = ['plain', 'road'];
 
-export const WORK_LABEL: Record<WorkKind, string> = { bridge: 'Lay bridge', burn: 'Burn bridge', dig: 'Dig in', mine: 'Fire mine', tend: 'Tend wounded', douse: 'Put out fire', dismount: 'Dismount', mount: 'Mount up', spike: 'Set spiked logs', clear: 'Clear logs' };
+export const WORK_LABEL: Record<WorkKind, string> = { bridge: 'Lay bridge', burn: 'Burn bridge', dig: 'Dig in', mine: 'Fire mine', tend: 'Tend wounded', douse: 'Put out fire', dismount: 'Dismount', mount: 'Mount up', spike: 'Spiked Logs', clear: 'Clear logs' };
 
 export const WORK_HELP: Record<WorkKind, string> = {
   bridge: 'Lay a pontoon bridge on the creek or deep water next to the engineers. Anyone can cross it from next turn. Wide water takes a bridge a tile at a time.',

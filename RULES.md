@@ -53,7 +53,7 @@ Volleys count only under the optional rule [Ammunition](#11-optional-rules). Ord
 
 1. Entering a tile costs movement points by the [terrain](#terrain-table). A unit may go as far as its Move allows.
 2. A unit may pass through friends, but not stop on them. It may not pass through enemies.
-3. Units on land cross a creek or deep water only by a bridge or a ford. At Williamsport the river falls during the battle, and a part of it becomes a ford. Ships keep to deep water.
+3. Units on land cross a creek or deep water only by a bridge or a ford. At Williamsport the river falls during the battle, and a part of it becomes a ford. There is a ferry too, out in the river: a Confederate unit that ends its move at its landing goes over and off the map, and then the ferry is away until it has come back. It does not take engineers. Those have to build the landing first. Ships keep to deep water.
 4. Where there is a current, a step against it costs a ship 1 more.
 5. A ship that is aground or at anchor can fire, but not move.
 
@@ -215,7 +215,7 @@ Work takes a whole turn: only an engineer that has not moved can do it.
 
 - **Lay bridge** on a free creek or deep water tile next to them.
 - **Burn bridge** next to them, if nobody is on it.
-- **Set spiked logs** on a free tile of field or road next to them. Men on foot push through slowly and are hit harder there; horses, guns and wagons cannot cross.
+- **Spiked Logs** on a free tile of field or road next to them. Men on foot push through slowly and are hit harder there; horses, guns and wagons cannot cross.
 - **Clear logs**, on their own tile or one next to it, whoever set them. The ground is as it was before.
 - **Dig in**, on their own tile or one next to it: earthworks, in fields, woods or on a road.
 
@@ -379,7 +379,7 @@ First: who moves first, U for the Union and C for the Confederates.
 | Port Hudson | U | 14 | Confederates | 18% | 20% | Union: take Commissary Hill or Port Hudson |
 | Brandy Station | U | 14 | whoever holds it | 30% | 20% | Both: hold Fleetwood Hill at the end |
 | Gettysburg | C | 17 | Union | 21% | 17% | Confederates: take Cemetery Hill |
-| Williamsport | C | 15 | Union | 15% | 10% | Confederates: get 10 units off the map (Lee's army) |
+| Williamsport | C | 15 | Union | never | 10% | Confederates: get 4 of 12 units off the map (The guns and the main body) |
 | Fort Wagner | U | 12 | Confederates | 15% | never | Union: take Battery Wagner |
 | Chickamauga | U | 17 | Union | 5% | 10% | Confederates: take Snodgrass Hill |
 | Chattanooga | U | 14 | Confederates | 30% | 15% | Union: hold Bragg's headquarters and Cravens house |
@@ -446,7 +446,7 @@ A random battle starts before dawn, at dawn, in the morning, at noon, in the aft
 | Port Hudson | Night on turn 14: fire from more than 1 tile away does 40% less |
 | Brandy Station | The Confederates cannot break while reinforcements are still to come |
 | Gettysburg | The Union cannot break while reinforcements are still to come |
-| Williamsport | Night on turns 11 to 13: fire from more than 1 tile away does 40% less. The river falls on turn 10: 3 tiles of it become a ford. The Union cannot break while reinforcements are still to come |
+| Williamsport | Night on turns 11 to 13: fire from more than 1 tile away does 40% less. A ferry takes 1 unit over, and is back 3 turns later. The river falls on turn 12: 6 tiles of it become a ford |
 | Fort Wagner | Dusk until turn 12: fire from more than 1 tile away does 50% less. The Union cannot break while reinforcements are still to come |
 | Chickamauga | Night on turns 7 and 14 to 17: fire from more than 1 tile away does 40% less |
 | Chattanooga | Night on turn 14: fire from more than 1 tile away does 40% less. The Union has to hold all their places at once |

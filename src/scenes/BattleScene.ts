@@ -52,6 +52,9 @@ import {
   inCare,
   isKeyUnit,
   blindFire,
+  awayCount,
+  raftIn,
+  leavesMap,
   mayLeave,
   reachableTiles,
   scattered,
@@ -624,6 +627,8 @@ export class BattleScene extends Phaser.Scene {
     this.nightDepth = null;
     if (scenario.dark || scenario.storm || scenario.nights || scenario.climate) this.night = this.add.rectangle(MAP_X, MAP_Y, scenario.width * TILE, scenario.height * TILE, scenario.dark?.fog ? 0xb8c0c8 : 0x0a1030).setOrigin(0);
     this.drawWayOff();
+    this.raft = null; // of an earlier battle in this scene
+    this.drawRaft();
     this.drawLabels();
     this.showFlags = makeFlags(this);
     this.flagsShown.clear();
@@ -1539,6 +1544,24 @@ export class BattleScene extends Phaser.Scene {
     }
   }
 
+  /** The ferry, lying off the end of its landing, or gone while it is on the river. */
+  private raft: Phaser.GameObjects.Graphics | null = null;
+  private drawRaft() {
+    const raft = this.state.scenario.raft;
+    if (!raft) return;
+    const g = (this.raft ??= this.add.graphics()).clear();
+    if (!raftIn(this.state)) return;
+    const x = MAP_X + (raft.at.x - 1) * TILE;
+    const y = MAP_Y + raft.at.y * TILE;
+    const u = TILE / 16;
+    const box = (color: number, a: number, b: number, w: number, h: number) => g.fillStyle(color).fillRect(x + a * u, y + b * u, w * u, h * u);
+    box(0x2a1d14, 3, 4, 12, 8);
+    for (let i = 0; i < 5; i++) box(i % 2 ? 0x9a7046 : 0xb4824a, 4 + i * 2, 5, 2, 6);
+    box(0x7a5534, 4, 4.5, 10, 1);
+    box(0x7a5534, 4, 10.5, 10, 1);
+    box(0x2a1d14, 1, 7.5, 3, 1);
+  }
+
   /** Animate and apply one unit action. */
   private async execute(action: UnitAction, animateMove: boolean) {
     const unit = getUnit(this.state, action.unitId);
@@ -2293,13 +2316,19 @@ export class BattleScene extends Phaser.Scene {
               fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'wait' }),
               help: 'Go this far now, then march on by itself each time you end the turn, along the dotted boxes, until it gets there. If that is an objective, infantry starts to capture it. It halts if the enemy comes within 3 tiles. Giving it other orders stops the march.',
             }
+          : leavesMap(this.state, probe) && raftIn(this.state) && d.x === this.state.scenario.raft?.at.x
+          ? {
+              label: 'Take ferry',
+              fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'wait' }),
+              help: `Go over the river and off the map. The ferry is back ${this.state.scenario.raft.every} turns later.`,
+            }
           : {
               label: 'Wait',
               fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'wait' }),
               help: 'Stay here without firing. The unit is done for this turn.',
             },
       );
-      if (!this.lesson && !this.pendingMarch) {
+      if (!this.lesson && !this.pendingMarch && !leavesMap(this.state, probe)) {
         items.push({
           label: 'Guard',
           fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'wait', guard: true }),
@@ -2319,7 +2348,10 @@ export class BattleScene extends Phaser.Scene {
     }
     items.push({ label: 'Cancel', fn: () => this.cancel(), help: 'Take the move back. The unit returns to where it started and can move again.' });
 
-    const w = touching() ? 150 : 120;
+    // wide enough for the longest of them at the size of the others
+    const words = this.add.text(0, 0, items.map((it) => it.label).join('\n'), lettering(16, 'bold')).setVisible(false);
+    const w = Math.max(touching() ? 150 : 120, Math.ceil(words.width) + 40);
+    words.destroy();
     const h = touching() ? 48 : 36;
     let mx = centerX(d.x) + TILE / 2 + 6;
     const flipped = mx + w + 32 > MAP_X + this.state.scenario.width * TILE;
@@ -3377,6 +3409,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private refreshPanel() {
+    this.drawRaft();
     // the night over the map, under the units, thins out toward dawn, or thickens at dusk
     const { dark } = this.state.scenario;
     const { turn } = this.state;
@@ -3457,8 +3490,8 @@ export class BattleScene extends Phaser.Scene {
       const { need, what } = sc.exit;
       const edge = sc.exit.x === 0 ? 'west' : 'east';
       const flag = sc.flagship && getUnit(this.state, sc.flagship.unit);
-      if (sc.flagship) this.objText.setText(`Objective, before night after turn ${sc.turnLimit}\n★ Stars out by ${sc.exit.by ?? `the ${edge} edge`}: ${this.state.escaped.length} of ${need}\n★ ${sc.flagship.name}: ${flag ? `health ${displayHp(flag)}/10` : 'lost'}`);
-      else this.objText.setText(`Objective, ${sc.dark || sc.nights || sc.clock ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${this.state.escaped.length} of ${need} ${sc.exit.did ? 'past' : 'away'}\n★ Any with a star, by ${sc.exit.by ?? `the ${edge} edge`}`);
+      if (sc.flagship) this.objText.setText(`Objective, before night after turn ${sc.turnLimit}\n★ Stars out by ${sc.exit.by ?? `the ${edge} edge`}: ${awayCount(this.state)} of ${need}\n★ ${sc.flagship.name}: ${flag ? `health ${displayHp(flag)}/10` : 'lost'}`);
+      else this.objText.setText(`Objective, ${sc.dark || sc.nights || sc.clock ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${awayCount(this.state)} of ${need} ${sc.exit.did ? 'past' : 'away'}\n★ Any with a star, by ${sc.exit.by ?? `the ${edge} edge`}`);
     } else if (sc.flagship) {
       const { side, unit, name } = sc.flagship;
       const ship = getUnit(this.state, unit);

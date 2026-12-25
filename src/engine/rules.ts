@@ -954,16 +954,28 @@ function atNightfall(state: GameState): { winner: Side; detail: string } {
   return { winner, detail: holder ? `${c.name} is in ${holder === 'union' ? 'Union' : 'Confederate'} hands at ${when}.` : `Neither side holds ${c.name.replace(/^The /, 'the ')} at ${when}.` };
 }
 
+/** Whether the ferry is at its landing, and not on the way over or back. */
+export const raftIn = (state: GameState): boolean => {
+  const { raft } = state.scenario;
+  const last = state.raftTrip;
+  return !!raft && (!last || state.turn >= last.turn + raft.every || (state.turn === last.turn && last.took < raft.carries));
+};
+const onRaft = (state: GameState, u: Unit): boolean => {
+  const at = state.scenario.raft?.at;
+  return !!at && u.x === at.x && u.y === at.y && raftIn(state) && u.type !== 'engineer';
+};
+
 /** Whether a unit standing where it is leaves the map now. */
 export function leavesMap(state: GameState, u: Unit): boolean {
   const e = state.scenario.exit;
+  if (e && u.side === e.side && u.type !== 'ordnance' && onRaft(state, u)) return true;
   return !!e && u.side === e.side && u.x === e.x && (!e.rows || (u.y >= e.rows[0] && u.y <= e.rows[1])) && (!e.civilians || inCare(u)) && u.type !== 'ordnance';
 }
 
 /** Whether a unit counts toward getting away, wherever it stands. */
 export const mayLeave = (state: GameState, u: Unit): boolean => {
   const e = state.scenario.exit;
-  return !!e && u.side === e.side && (!e.civilians || inCare(u)) && u.type !== 'ordnance' && !state.scenario.aground?.includes(u.id);
+  return !!e && u.side === e.side && (!e.civilians || inCare(u)) && (!e.units || e.units.includes(u.id)) && u.type !== 'ordnance' && !state.scenario.aground?.includes(u.id);
 };
 
 /** Whether the objective is about this unit: it has to get away, or be kept safe. It gets a star on the map. */
@@ -972,8 +984,15 @@ export const isKeyUnit = (state: GameState, u: Unit): boolean => {
   return mayLeave(state, u) || (!annihilation && flagship?.unit === u.id) || (protect?.side === u.side && inCare(u));
 };
 
+/** How many have got away of those that count. */
+export const awayCount = (state: GameState): number => {
+  const only = state.scenario.exit?.units;
+  return only ? state.escaped.filter((id) => only.includes(id)).length : state.escaped.length;
+};
+
 /** Takes a unit off the map by the way off, counting it as got away. */
 export function escape(state: GameState, u: Unit): void {
+  if (onRaft(state, u)) state.raftTrip = { turn: state.turn, took: state.raftTrip?.turn === state.turn ? state.raftTrip.took + 1 : 1 };
   state.units = state.units.filter((v) => v !== u);
   state.escaped.push(u.id);
   // what has got away no longer counts toward the army left on the field, for or against it
@@ -1076,13 +1095,13 @@ export function checkVictory(state: GameState): void {
   if (crabAlive(state)) return; // the war waits while the giant crab lives
   if (sc.exit) {
     const { side, need } = sc.exit;
-    if (state.escaped.length >= need) {
+    if (awayCount(state) >= need) {
       state.result = { winner: side, reason: 'objective', detail: `${sc.exit.what} ${sc.exit.did ?? 'got away'}.` };
       return;
     }
-    // civilians: lost once too few are left to make it
-    if (sc.exit.civilians && state.escaped.length + state.units.filter((u) => u.side === side && inCare(u)).length < need && !pendingReinforcements(state, side)) {
-      state.result = { winner: otherSide(side), reason: 'objective', detail: `Too many of ${sc.exit.what.replace(/^The /, 'the ')} were scattered.` };
+    // civilians, or a few named units: lost once too few are left to make it
+    if ((sc.exit.civilians || sc.exit.units) && awayCount(state) + state.units.filter((u) => mayLeave(state, u)).length < need && !pendingReinforcements(state, side)) {
+      state.result = { winner: otherSide(side), reason: 'objective', detail: `Too many of ${sc.exit.what.replace(/^The /, 'the ')} were ${sc.exit.units ? 'lost' : 'scattered'}.` };
       return;
     }
   }

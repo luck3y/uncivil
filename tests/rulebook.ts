@@ -84,7 +84,7 @@ function goals(b: Scenario): string {
     const takes = b.objectives.filter((o) => o.capturedBy === side && o.owner !== side).map((o) => o.name);
     if (takes.length) out.push(`${NAME[side]}: ${b.needsAll?.includes(side) ? `hold ${takes.join(' and ')}` : `take ${takes.join(' or ')}`}`);
   }
-  if (b.exit) out.push(`${NAME[b.exit.side]}: get ${b.exit.need} units off the map (${b.exit.what})`);
+  if (b.exit) out.push(`${NAME[b.exit.side]}: get ${b.exit.need} ${b.exit.units ? `of ${b.exit.units.length} ` : ''}units off the map (${b.exit.what})`);
   if (b.protect) out.push(`${NAME[b.protect.side]}: lose fewer than ${b.protect.lose} ${b.protect.wagons ? 'wagons' : 'civilians'}`);
   if (b.flagship) out.push(`${NAME[b.flagship.side]}: keep ${b.flagship.name}`);
   if (b.barracks) out.push(`${NAME[b.barracks.side]}: keep fewer than ${b.barracks.lose} fires burning`);
@@ -106,6 +106,7 @@ function conditions(): string {
     if (b.nights) says.push(`Night on ${turnsInWords(b.nights)}: fire from more than 1 tile away does ${pct(NIGHT_CUT)} less`);
     if (b.storm) says.push(`Rain from turn ${b.storm.from}: return fire, and fire from more than 1 tile away, does ${pct(b.storm.cut)} less`);
     if (b.upstream) says.push(`Current: a step ${b.upstream} costs ships 1 more`);
+    if (b.raft) says.push(`A ferry takes ${b.raft.carries} unit${b.raft.carries > 1 ? 's' : ''} over, and is back ${b.raft.every} turns later`);
     if (b.falls) says.push(`The river falls on turn ${b.falls.turn}: ${b.falls.tiles.length} tiles of it become a ford`);
     if (b.torpedoes) says.push(`The ${NAME[b.torpedoes]} laid the torpedoes`);
     if (b.powder) says.push(`The guns of the ${NAME[b.powder.side]} have powder for ${b.powder.shots} shots between them`);

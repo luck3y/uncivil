@@ -7,17 +7,17 @@
 import type { ScenarioHistory } from '../engine/types';
 
 const T = (turn: number, x: number, y: number, note: string) => ({ turn, x, y, note });
-const lay = (turn: number, x: number, at: number, note: string) => ({ ...T(turn, x, 11, note), lays: { x: at, y: 11 } });
+const lay = (turn: number, x: number, at: number, note: string, y = 11) => ({ ...T(turn, x, y, note), lays: { x: at, y } });
 
 export const WILLIAMSPORT_HISTORY: ScenarioHistory = {
   times: ['July 12, noon', '4 PM', '7 PM', 'July 13, 5 AM', '7 AM', '9 AM', 'Noon', '2 PM', '4 PM', '6 PM', '9 PM', 'Midnight', 'July 14, 3 AM', '7 AM', '11 AM'],
   ending: { turn: 15, winner: 'confederate', detail: "About noon on July 14: the bridge is cut loose, and Lee's army is in Virginia." },
   units: {
-    c_harman: { uncertain: true, track: [lay(1, 6, 5, 'Boats out of torn-down warehouses, floated down from Williamsport.'), lay(3, 5, 4, 'Boat by boat over the river.'), lay(5, 4, 3, 'The last of them. The bridge is ready on the morning of the 13th.'), T(7, 1, 11, 'Keeps the bridge in order.')] },
-    c_engineers: { uncertain: true, track: [T(1, 7, 11, 'Lays the planks on the boats.'), T(8, 3, 11, 'Over the bridge.'), T(9, 0, 11, 'In Virginia.')] },
+    c_harman: { uncertain: true, track: [lay(1, 7, 6, 'A landing for the ferry.', 3), lay(3, 6, 5, 'Boats out of torn-down warehouses, floated down to Falling Waters.', 3), T(5, 7, 2, 'Keeps the ferry going.'), T(13, 0, 3, 'In Virginia.')] },
+    c_engineers: { uncertain: true, track: [lay(1, 6, 5, 'Lays a bridge on the boats.'), lay(2, 5, 4, 'Boat by boat over the river.'), lay(4, 4, 3, 'Half way.'), lay(6, 3, 2, 'The far bank is close.'), lay(8, 2, 1, 'The last of them. The bridge is ready on the 13th.'), T(10, 0, 11, 'In Virginia.')] },
     c_pioneers3: { uncertain: true, track: [T(1, 12, 6, 'Finishes the parapet, six feet wide on top.'), T(11, 6, 11, 'On the road to the bridge.'), T(13, 0, 11, 'In Virginia.')] },
     c_pioneers1: { uncertain: true, track: [T(1, 12, 10, 'Digs the line toward Downsville.'), T(10, 6, 11, 'On the road to the bridge.'), T(12, 0, 11, 'In Virginia.')] },
-    c_wounded: { uncertain: true, track: [T(1, 8, 10, 'Waits for the bridge. Some have been rowed over at Williamsport on the little ferry.'), T(6, 6, 11, 'The wagons go first.'), T(8, 0, 11, 'In Virginia.')] },
+    c_wounded: { uncertain: true, track: [T(1, 8, 10, 'Waits for the river.'), T(3, 7, 3, 'To the ferry.'), T(5, 5, 3, 'Some of the wounded are taken over at Williamsport on the little ferry.')] },
     c_rodes: { track: [T(1, 12, 0, "The left of Ewell's line, southwest of Hagerstown."), T(10, 9, 3, 'After dark, down the road to Williamsport.'), T(12, 3, 3, 'Wades the Potomac up to the armpits, cartridge boxes round their necks.'), T(13, 0, 3, 'In Virginia.')] },
     c_johnson: { track: [T(1, 13, 1, "In Ewell's line."), T(10, 8, 3, 'After dark, to the ford.'), T(12, 0, 3, 'In Virginia.')] },
     c_early: { track: [T(1, 13, 3, "In Ewell's line, across the Hagerstown Road."), T(10, 7, 3, 'After dark, to the ford.'), T(12, 0, 3, 'In Virginia.')] },
@@ -39,6 +39,8 @@ export const WILLIAMSPORT_HISTORY: ScenarioHistory = {
     u_richmond: { uncertain: true, track: [T(1, 18, 1, 'In front of Hagerstown.'), T(14, 9, 3, 'To Williamsport, which is empty.')] },
     u_gamble: { track: [T(1, 17, 12, 'Near Downsville.'), T(14, 11, 11, "Around the rear guard's flank, too late for the bridge.")] },
     u_devin: { track: [T(1, 17, 13, 'Near Downsville.'), T(14, 10, 11, 'Reaches the bank as the bridge swings away.')] },
+    u_merritt: { uncertain: true, track: [T(1, 17, 11, 'With Buford, near Downsville.'), T(14, 11, 12, 'Toward Falling Waters.')] },
+    u_huey: { uncertain: true, track: [T(1, 18, 5, 'With Kilpatrick, in front of Hagerstown.'), T(14, 11, 3, 'To Williamsport.')] },
     u_horse: { uncertain: true, track: [T(1, 18, 3, 'With Kilpatrick.'), T(14, 12, 9, 'Fires on the rear guard.')] },
     u_wright: { track: [T(1, 17, 7, 'Digs in, facing the ridge.'), T(14, 13, 6, 'Goes forward, and finds nobody.')] },
     u_howe: { uncertain: true, track: [T(1, 18, 8, 'Digs in, facing the ridge.'), T(14, 14, 8, 'Goes forward.')] },

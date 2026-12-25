@@ -4,14 +4,16 @@ import { performAction } from '../src/engine/actions';
 import { nextAIAction } from '../src/engine/ai';
 import { nextHistoricalAction } from '../src/engine/history';
 import { packState, unpackState } from '../src/engine/keep';
-import { createGame, endTurn, terrainAt } from '../src/engine/rules';
-import type { GameState, Scenario } from '../src/engine/types';
+import { awayCount, checkVictory, createGame, endTurn, escape, fireEvents, leavesMap, mayLeave, raftIn, STANDARD_RULES, terrainAt } from '../src/engine/rules';
+import type { AIOrder, GameState, Scenario } from '../src/engine/types';
+import { withClimate } from '../src/scenario/climate';
 import { BATTLES } from '../src/scenario/index';
+import { ruledVersion } from '../src/scenario/ruleBalance';
 import { field, the, u } from './field';
 
 const exit: Scenario['exit'] = { side: 'union', x: 0, need: 9, what: 'The army' };
-const computer = (s: GameState) => {
-  for (let a = nextAIAction(s), n = 0; a && !s.result && n < 50; a = s.result ? null : nextAIAction(s), n++) performAction(s, a);
+const computer = (s: GameState, most = 50) => {
+  for (let a = nextAIAction(s), n = 0; a && !s.result && n < most; a = s.result ? null : nextAIAction(s), n++) performAction(s, a);
 };
 /** The same side again, with nobody else on the field to wait for. */
 const round = (s: GameState) => {
@@ -49,11 +51,77 @@ it('the computer bridges a wide river for an army with no other way out, and the
   expect(s.escaped.sort()).toEqual(['eng', 'men', 'wagon']);
 });
 
+it('only the named units count for getting away, but the others get away too', () => {
+  const only = { ...exit, need: 2, units: ['a', 'b', 'c'] };
+  const s = field(['....', '....', '....', '....'], [u('guard', 'union', 0, 0), u('a', 'union', 0, 1), u('b', 'union', 0, 2), u('c', 'union', 1, 3), u('foe', 'confederate', 3, 0)], { exit: only });
+  expect(['guard', 'a'].map((id) => mayLeave(s, the(s, id)))).toEqual([false, true]);
+  escape(s, the(s, 'guard'));
+  escape(s, the(s, 'a'));
+  expect(s.escaped).toEqual(['guard', 'a']); // so that a campaign keeps the rear guard
+  expect([awayCount(s), s.result]).toEqual([1, null]);
+  const lost = structuredClone(s);
+  escape(s, the(s, 'b'));
+  expect(s.result?.winner).toBe('union');
+  // and it is over at once when too few of them are left
+  lost.units = lost.units.filter((v) => v.id !== 'b' && v.id !== 'c');
+  checkVictory(lost);
+  expect(lost.result?.winner).toBe('confederate');
+});
+
+/** Every Confederate goes to the ferry on turn 1. */
+const run = (seed: number) => {
+  // as it is really played: with the standard rules, the strengths for them, and the weather
+  const b = withClimate(ruledVersion({ ...BATTLES.find((x) => x.id === 'williamsport-1863')!, advanced: [...STANDARD_RULES] }));
+  const go: AIOrder = { kind: 'defend', x: 8, y: 5, radius: 3, untilTurn: 2, then: { kind: 'exit' } };
+  const units = b.units.map((v) => (v.side === 'union' || v.type === 'engineer' ? v : { ...v, order: go }));
+  const s = createGame({ ...b, units }, seed);
+  fireEvents(s, 'start');
+  for (let n = 0; !s.result && n < 40; n++) {
+    computer(s, 300);
+    if (!s.result) endTurn(s);
+  }
+  return s;
+};
+
+it('a ferry takes one unit, not engineers, and has to come back; the computer builds its landing and uses it', () => {
+  const start = () => field(['.wwwwwww..............', '.wwwwwww..............', '.wwwwwww..............'], [
+    { ...u('eng', 'union', 8, 0, 'engineer'), order: { kind: 'exit' } },
+    { ...u('a', 'union', 9, 1), order: { kind: 'exit' } },
+    { ...u('b', 'union', 9, 2), order: { kind: 'exit' } },
+    u('foe', 'confederate', 21, 0),
+  ], { exit: { ...exit, need: 2, units: ['a', 'b'] }, raft: { at: { x: 6, y: 1 }, carries: 1, every: 2 }, turnLimit: 40 });
+  const s = start();
+  const gone: number[] = [];
+  while (s.turn < 12 && !s.result) {
+    const before = s.escaped.length;
+    round(s);
+    if (s.escaped.length > before) gone.push(s.raftTrip!.turn);
+  }
+  expect(s.escaped).toEqual(['a', 'b']);
+  expect(gone[1] - gone[0]).toBeGreaterThanOrEqual(2);
+  // nobody else gets on while it is away, and it stays away in a save
+  expect(raftIn(s)).toBe(s.turn >= s.raftTrip!.turn + 2);
+  const again = start();
+  unpackState(again, JSON.parse(JSON.stringify(packState(s))));
+  expect(again.raftTrip).toEqual(s.raftTrip);
+  again.turn = s.raftTrip!.turn;
+  const at = (id: string) => ({ ...the(again, 'eng'), id, type: id === 'eng' ? ('engineer' as const) : ('infantry' as const), x: 6, y: 1 });
+  expect(leavesMap(again, at('c'))).toBe(false);
+  again.turn += 2;
+  expect([leavesMap(again, at('c')), leavesMap(again, at('eng'))]).toEqual([true, false]);
+});
+
+it('an army that leaves its trenches at once and runs for the ferry does not get away', () => {
+  const winners = [1200, 1201, 1202].map((seed) => run(seed).result?.winner);
+  expect(winners.filter((w) => w === 'union').length).toBeGreaterThanOrEqual(2);
+}, 60000);
+
 it('its engineers build the bridge when it is watched as it was', () => {
   const s = createGame({ ...BATTLES.find((b) => b.id === 'williamsport-1863')!, asItWas: true }, 1);
-  while (s.turn < 7) {
+  while (s.turn < 10) {
     for (let a = nextHistoricalAction(s), n = 0; a && n < 200; a = nextHistoricalAction(s), n++) performAction(s, a);
     endTurn(s);
   }
-  expect([3, 4, 5].map((x) => terrainAt(s, x, 11))).toEqual(['bridge', 'bridge', 'bridge']);
+  expect([1, 2, 3, 4, 5].map((x) => terrainAt(s, x, 11))).toEqual(Array(5).fill('bridge'));
+  expect(s.escaped).toContain('c_wounded'); // by the ferry
 });

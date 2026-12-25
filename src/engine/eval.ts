@@ -4,7 +4,7 @@
 // at nightfall. The weights were fitted to computer-vs-computer battles by scripts/evalfit.ts.
 
 import { UNIT_STATS } from './data';
-import { hasFallen, contestHolder, dueTurn, fights, inLine, manhattan, pendingReinforcements, scattered, strength } from './rules';
+import { awayCount, hasFallen, contestHolder, dueTurn, fights, inLine, manhattan, pendingReinforcements, scattered, strength } from './rules';
 import type { GameState, Side } from './types';
 
 const sign = (s: Side): number => (s === 'union' ? 1 : -1);
@@ -70,7 +70,7 @@ function nightfall(state: GameState): number {
 function special(state: GameState): number {
   const sc = state.scenario;
   let v = 0;
-  if (sc.exit) v += sign(sc.exit.side) * Math.min(1, state.escaped.length / sc.exit.need);
+  if (sc.exit) v += sign(sc.exit.side) * Math.min(1, awayCount(state) / sc.exit.need);
   if (sc.protect) v -= sign(sc.protect.side) * Math.min(1, scattered(state, sc.protect.side) / sc.protect.lose);
   if (sc.barracks && !sc.annihilation) v -= (sign(sc.barracks.side) * (state.blaze?.length ?? 0)) / sc.barracks.lose;
   if (sc.flagship && !sc.annihilation) {
