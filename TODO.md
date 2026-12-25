@@ -10,7 +10,6 @@ they come up.
 
 ## Turned off for now
 
-- [ ] **Run the unit tests again before a push,** and fix or add what the text pass and the Newspapers screen left behind. Skipped since 0.6.45 at luck3y's wish (December 2026), until the text of every battle is done. Remind luck3y then.
 - [ ] **Turn the screen smoke tests back on.** They are off on every push at luck3y's wish (December 2026), and the site no longer waits for them. The line to change is in `.github/workflows/deploy.yml`, and TESTING.md says they are off in two places. The nightly screen tests still run.
 
 ## Phones and tablets

@@ -388,7 +388,7 @@ First: who moves first, U for the Union and C for the Confederates.
 | The Wilderness | U | 16 | Union | 12% | 20% | Union: take Lee's headquarters; Confederates: take Brock Road crossroads |
 | Spotsylvania | U | 14 | Confederates | 10% | 10% | Union: take Spotsylvania Court House; Confederates: take Piney Branch Church |
 | New Market | C | 12 | Union | 18% | 22% | Confederates: take Bushong's Hill |
-| Resaca | U | 12 | Confederates | 25% | 30% | Union: take Corput's battery; Confederates: take the Union left |
+| Resaca | U | 12 | Confederates | 25% | 30% | Union: take Corput's battery; Confederates: take the hill by the railroad |
 | Cold Harbor | C | 15 | Confederates | 10% | 13% | Union: take New Cold Harbor; Confederates: take Old Cold Harbor |
 | Petersburg | U | 12 | Confederates | 25% | 15% | Union: take the courthouse |
 | Kennesaw Mountain | U | 13 | Confederates | 32% | 20% | Union: take Pigeon Hill or Cheatham Hill |
