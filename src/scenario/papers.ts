@@ -76,7 +76,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     realWinner: 'union',
     history: {
       headline: 'THE GRAND REVIEW!',
-      deck: "General McClellan shows the President his army at Bailey's Cross Roads.",
+      deck: "General McClellan showed the President his army at Bailey's Cross Roads.",
       text: "On November 20, 1861, about 65,000 men marched past General McClellan and President Lincoln at Bailey's Cross Roads, the largest review yet seen in America. Crowds came out from Washington to watch.\n\nThe mock battle you fought was invented for the lesson, but all autumn the army drilled like this, turning the volunteers beaten at Bull Run into soldiers.\n\nThat same week Julia Ward Howe watched a review near the city, and wrote the words of the Battle Hymn of the Republic.",
       losses: 'Nobody was hurt: the umpires only ruled men out of action.',
     },
@@ -100,7 +100,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'FORT SUMTER HAS FALLEN',
-      deck: 'Major Anderson gives up the fort after 34 hours. The President calls for 75,000 volunteers.',
+      deck: 'Major Anderson gave up the fort after 34 hours. The President called for 75,000 volunteers.',
       text: "At half past four in the morning on April 12, 1861, a shell from Fort Johnson burst over Fort Sumter. For 34 hours Major Robert Anderson and 85 soldiers answered with a handful of guns, until the barracks had burned and four barrels of powder were left. On the 13th he agreed to leave, and on the 14th he marched out with his flag flying.\n\nNobody had been killed. Then a cartridge went off during the salute, and Private Daniel Hough died, the first soldier of more than 600,000. Private Edward Galloway died of his wounds a few days later.\n\nOn April 15 Lincoln called for 75,000 volunteers, and four more states left the Union.",
       losses: 'Nobody was killed in the bombardment. Two Union soldiers died of the accident on April 14.',
     },
@@ -127,7 +127,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'UNION ROUT AT BULL RUN',
-      deck: 'A morning of success ends in a stampede back to Washington.',
+      deck: 'A morning of success ended in a stampede back to Washington.',
       text: "The Union attack went well until the afternoon. Then Thomas Jackson's Virginians held on Henry House Hill \"like a stone wall\", and fresh Confederate troops, some just off the train, struck the Union right.\n\nThe retreat became a stampede, tangled up with the carriages of people who had driven out from Washington to watch. The Confederates were too disorganized to follow far.\n\nBoth sides now knew that it would be a long war.",
       losses: 'Killed, wounded and missing: Union about 2,900, Confederate about 2,000.',
     },
@@ -154,7 +154,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'LYON IS DEAD',
-      deck: 'The first Union general killed in battle, and a hill given up.',
+      deck: 'The first Union general was killed in battle, and his army gave up the hill.',
       text: "Lyon surprised an army twice as large as his own. But Sigel took a Louisiana regiment in gray for friends from Iowa, and his column was destroyed. On Bloody Hill three attacks failed. Lyon was killed leading a counterattack. With hardly any cartridges left, Major Sturgis marched away.\n\nOne man in four of Lyon's army had fallen. The South held the corner of Missouri for a few months, but the state never left the Union.",
       losses: 'Killed, wounded and missing: Union about 1,320, Southern about 1,220.',
     },
@@ -235,7 +235,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'PEA RIDGE, OR ELKHORN TAVERN',
-      deck: 'The battle that kept Missouri in the Union.',
+      deck: 'It was the battle that kept Missouri in the Union.',
       text: "Van Dorn marched around Curtis by night and attacked from the north on March 7, in two halves with a mountain between them. Near Leetown, McCulloch and McIntosh were killed within minutes and Hébert was captured, and their division fell apart. At Elkhorn Tavern, Price drove Carr back until dark.\n\nVan Dorn's ammunition wagons had been sent the wrong way. On March 8 Sigel massed twenty-one guns, the whole Union line went forward, and the Confederates left by the Huntsville Road. They never seriously threatened Missouri again until 1864.",
       losses: 'Killed, wounded and missing: Union 1,384, Confederate about 2,000.',
     },
@@ -262,7 +262,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'IRON AGAINST IRON',
-      deck: 'Two days, two ironclads, and no winner.',
+      deck: 'There were two days, two ironclads, and no winner.',
       text: "On March 8 the Virginia sank the Cumberland and burned the Congress, the worst day the United States Navy would have until 1941. The Minnesota, hard aground, was left for the morning.\n\nIn the morning the Monitor was there. The two ironclads fought for about three hours, often touching, and neither could sink the other. The Virginia went back to Norfolk with the tide. The blockade stayed, and both sides claimed the victory.",
       losses: 'Union: 261 killed and 108 wounded. Confederate: 7 killed and 17 wounded.',
     },
@@ -289,7 +289,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'TEXANS WIN THE PASS AND LOSE THE WAR IN THE WEST',
-      deck: 'Eighty wagons burn while the battle is won.',
+      deck: 'The Confederates won the field, and lost the eighty wagons that fed them.',
       text: "On March 28, 1862, Scurry's Texans met Slough's Coloradans near Pigeon's Ranch, and in six hours pushed them out of it. By evening they held the field.\n\nBut Slough had sent Major Chivington over the mesa with some 400 men, guided by Manuel Chaves of the New Mexico Volunteers. They came down on Johnson's Ranch behind the Texans, burned eighty wagons and killed or drove off about five hundred horses and mules. Without food or ammunition the Confederates had to go back to Santa Fe, and then to Texas. They never tried it again.",
       losses: 'Killed, wounded and missing on March 28: Union 125, Confederate 123.',
     },
@@ -316,7 +316,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'POPE TAKES AN ARMY',
-      deck: 'One gunboat gets past the island, and the garrison is lost.',
+      deck: 'One gunboat got past the island, and the garrison was lost.',
       text: "New Madrid fell on March 14, but the island stopped the gunboats, and without them Pope's army could not cross. On the night of April 4, in a storm, Henry Walke ran the Carondelet past the batteries. The Pittsburg followed two nights later.\n\nOn April 7 the army crossed. Mackall's men tried to get away through Tiptonville, found Pope there first, and surrendered early on April 8. The same two days saw the battle of Shiloh, and few people noticed anything else.",
       losses: 'The whole campaign: Union 23 killed, 50 wounded and 5 missing. Confederate about 30 killed and wounded, and between 4,500 and 7,000 captured.',
     },
@@ -343,7 +343,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'GRANT STRIKES BACK',
-      deck: 'Nearly beaten on Sunday, Grant wins the field on Monday.',
+      deck: 'Nearly beaten on Sunday, Grant won the field on Monday.',
       text: "The Confederates did drive Grant's men back almost to the river on the first day. But stubborn stands like the one at the Hornet's Nest cost them hours, and their commander, Albert Sidney Johnston, was killed leading a charge.\n\nThat night Buell's army came across the river. In the morning Grant attacked, and by afternoon Beauregard was retreating to Corinth.\n\nMore Americans fell in those two days than in all the country's earlier wars together.",
       losses: 'Killed, wounded and missing: Union about 13,000, Confederate about 10,700.',
     },
@@ -397,7 +397,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'TWO IRONCLADS ON THE BOTTOM',
-      deck: 'A morning surprise at Plum Point Bend, and both sides call it a victory.',
+      deck: 'The Confederate rams surprised the Union gunboats and sank two, and both sides called it a victory.',
       text: "On May 10, 1862, eight Confederate rams came up the Mississippi from Fort Pillow and found the ironclad Cincinnati guarding a mortar boat, with hardly any steam. The General Bragg, the General Price and the General Sumter rammed her in turn. The Mound City came to help, and the General Van Dorn nearly tore off her bow.\n\nBoth ironclads sank in shallow water, and both were raised. It was one of the few battles of whole fleets in the war, and one of the few on the rivers that the Confederacy won. The Philadelphia Inquirer called it a \"Naval Triumph on the Mississippi\", for the other side.\n\nFort Pillow was given up on June 4. Two days later the same boats met again at Memphis.",
       losses: 'Union: about 4 killed and wounded, and two ironclads sunk. Confederate: about 12 killed and wounded.',
     },
@@ -424,7 +424,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'STONEWALL IN THE VALLEY',
-      deck: "Banks loses Winchester, and Richmond gets a rest.",
+      deck: 'Banks lost Winchester, and Richmond got a rest.',
       text: "On May 25, 1862, Stonewall Jackson attacked Nathaniel Banks at Winchester with about 16,000 men against 6,500. The Union line held for some hours behind its stone walls. Then Richard Taylor's Louisiana brigade went round the right and up Bower's Hill, and it broke. The people of the town fired at the soldiers from their windows as they ran.\n\nThe army was over the Potomac by the next day. Banks reported that of 500 wagons he had lost 55. Lincoln held back the troops who were to join McClellan before Richmond, which was what Jackson had been sent to bring about.",
       losses: 'Killed, wounded and missing: Union 2,019 in three days, Confederate 400.',
     },
@@ -451,7 +451,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'SEVEN PINES, OR FAIR OAKS',
-      deck: 'Both sides claim a victory. One of them gets a new general.',
+      deck: 'Both sides claimed a victory. One of them got a new general.',
       text: "Johnston meant to crush two Union corps south of the flooded Chickahominy. On May 31 his columns took the wrong roads, and D. H. Hill attacked almost alone. He drove Casey from his redoubt and Keyes from Seven Pines, but Sumner got over the last bridge in time to hold Fair Oaks.\n\nA second attack on June 1 failed, and the Confederates went back to Richmond. Johnston had been badly wounded. The army passed to Robert E. Lee, and that mattered more than anything else that happened in those two days.",
       losses: 'Killed, wounded and missing: Union 5,031, Confederate 6,134.',
     },
@@ -505,7 +505,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE HILL FALLS AT SUNSET',
-      deck: "Lee's first victory, and one of his most costly.",
+      deck: "It was Lee's first victory, and one of his most costly.",
       text: "For six hours Lee's brigades went into the swamp one after another and were shot down. Jackson lost his way and came late. About seven o'clock everybody attacked together, and Hood and Pickett broke the line.\n\nMcClellan still had many more men than Lee. But he was beaten in his own mind, and retreated to the James River. The war would last almost three more years.",
       losses: 'Killed, wounded and missing: Union about 6,800, Confederate about 8,000.',
     },
@@ -532,7 +532,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'IT WAS NOT WAR, IT WAS MURDER',
-      deck: 'Three waves of attacks fail against the Union guns, and McClellan retreats regardless.',
+      deck: 'Three waves of attacks failed against the Union guns, and McClellan retreated regardless.',
       text: "Lee hoped to break the Union line with cannon, but his batteries came up one at a time and were wrecked one at a time. His order told fifteen brigades to charge when they heard one of them yell. Hours later, some reports that the enemy was leaving, and a yell, set them going, a few at a time.\n\nNone reached the guns. Fitz John Porter wanted to march on Richmond. McClellan marched to the river, and the Seven Days were over. Lee had saved his capital, and lost some twenty thousand men doing it.",
       losses: 'Killed, wounded and missing: Union about 3,000, Confederate about 5,650.',
     },
@@ -559,7 +559,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: "LONGSTREET'S HAMMER",
-      deck: 'Pope attacks the wrong enemy and is struck from the side.',
+      deck: 'Pope attacked the wrong enemy, and was struck from the side.',
       text: "Pope was sure that Jackson wanted to escape, and attacked him piece by piece for two days. He did not believe the reports that Longstreet had come. On August 30, Porter's attack broke down at the Deep Cut, and then 25,000 Confederates struck the Union left, where hardly anybody was.\n\nA stand on Chinn Ridge and Henry Hill saved the army, which marched away over the Stone Bridge at night. Pope was sent to Minnesota. Four days later, Lee crossed into Maryland.",
       losses: 'Killed, wounded and missing: Union about 14,000, Confederate about 7,300.',
     },
@@ -586,7 +586,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'TWO GENERALS DEAD AT OX HILL',
-      deck: 'Jackson keeps the field. Pope keeps the road, and gets away.',
+      deck: 'Jackson kept the field. Pope kept the road, and got away.',
       text: "Two days after Second Bull Run, Jackson marched around Pope to cut off his retreat. Isaac Stevens attacked him with one small division, and was killed carrying a flag. A thunderstorm broke, and men fought with bayonets because nothing would fire. Philip Kearny came to help, rode into the enemy's line by mistake, and was shot.\n\nThe armies stopped in the dark, close enough to walk into each other's camps. Pope reached Washington and lost his command. Lee sent Kearny's body back, and marched for Maryland.",
       losses: 'Killed, wounded and missing: Union about 1,300, Confederate about 800.',
     },
@@ -640,7 +640,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'IUKA, AND NOBODY HEARD',
-      deck: 'Rosecrans keeps the field. Price keeps his army. Grant keeps quiet, for now.',
+      deck: 'Rosecrans kept the field. Price kept his army. Grant kept quiet, for a while.',
       text: "Grant sent Ord and Rosecrans to crush Price between them on September 19. Ord was to attack when he heard Rosecrans's guns. The wind carried the sound away from him, and Rosecrans fought alone until dark. An Ohio battery was taken after 46 of its 54 gunners had been hit.\n\nRosecrans had left the Fulton Road open, and Price went down it before morning with his army and wagons. Two weeks later he and Van Dorn attacked Rosecrans at Corinth. Grant and Rosecrans never trusted each other again.",
       losses: 'Killed, wounded and missing: Union 782, Confederate 594.',
     },
@@ -667,7 +667,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'TWO DAYS AT CORINTH',
-      deck: 'Van Dorn wins the first, and loses the battle.',
+      deck: 'Van Dorn won the first day, and lost the battle.',
       text: "On October 3, in great heat, the Confederates broke through a gap in the old trenches and drove Rosecrans back two miles. Night stopped them close to his batteries.\n\nOn October 4 the attack began hours late, because General Hébert was ill. Price's men took Battery Powell and lost it again, some of Maury's got into the town, and Colonel Rogers of the 2nd Texas died on the wall of Battery Robinett. By one o'clock it was over. Rosecrans began his pursuit the next morning, which Grant never forgave.",
       losses: 'Killed, wounded and missing: Union 2,520, Confederate 4,233.',
     },
@@ -721,7 +721,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE HILL THAT NOBODY WON',
-      deck: 'Two armies attack all day, and both hold their ground.',
+      deck: 'Two armies attacked all day, and both held their ground.',
       text: "On December 7, 1862, Hindman marched around Blunt's army to destroy Herron's, which was hurrying to help from Missouri. He got between them, lost his nerve, and waited on a ridge. Herron, with 3,500 men still on their feet, attacked it twice and was thrown back twice. Each time the Confederates came down after him, and his guns threw them back.\n\nIn the afternoon Blunt heard the firing and came across the fields. At dark nobody had moved. Hindman had no more ammunition, and went away in the night. Northwest Arkansas stayed with the Union, and his conscripts went home by the hundred.",
       losses: 'Killed, wounded and missing: Union 1,251, Confederate 1,317.',
     },
@@ -748,7 +748,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'BUTCHERY AT THE STONE WALL',
-      deck: 'One of the most one-sided battles of the war.',
+      deck: 'It was one of the most one-sided battles of the war.',
       text: "Meade's division broke into Jackson's line in the south, but nobody was sent to help it, and it was driven out again. In the north, seven divisions attacked the stone wall at Marye's Heights, one brigade after the other. No Union soldier reached it.\n\nThousands of wounded lay on the field through a freezing night. Burnside took his army back over the river two days later, and lost his command in January. \"If there is a worse place than hell, I am in it,\" said Lincoln.",
       losses: 'Killed, wounded and missing: Union about 12,700, Confederate about 5,400.',
     },
@@ -775,7 +775,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'CAPTURED BY COTTON',
-      deck: 'Galveston retaken, and a gunboat with it.',
+      deck: 'The Confederates retook Galveston, and a gunboat with it.',
       text: "The assault on Kuhn's Wharf failed, but out in the channel the Bayou City rammed and boarded the Harriet Lane. Her captain was killed, and a Confederate major found his own son dying on her deck. The Westfield was blown up, and her commander with her when the charge went off too soon.\n\nThe 42nd Massachusetts surrendered and the rest of the squadron sailed away. Galveston stayed Confederate until the end of the war.",
       losses: 'Union: about 420 captured, one gunboat taken and one blown up. Confederate: 26 killed and 117 wounded.',
     },
@@ -802,7 +802,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THIS ARMY DOES NOT RETREAT',
-      deck: 'Bragg wins the first day, and loses the battle.',
+      deck: 'Bragg won the first day, and lost the battle.',
       text: "At dawn on the last day of 1862 Hardee crushed the Union right and drove it back three miles. Sheridan's stand in the cedars won the time to build a new line along the pike. It held.\n\nTwo days later Breckinridge attacked a hill by the river, and 58 massed guns broke his division in less than an hour. Bragg retreated. Almost one man in three on the field had been lost.",
       losses: 'Killed, wounded and missing: Union about 13,900, Confederate about 11,700.',
     },
@@ -829,7 +829,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'HOOKER GOES HOME',
-      deck: 'Lee wins against the odds, but Stonewall Jackson is lost.',
+      deck: 'Lee won against the odds, but lost Stonewall Jackson.',
       text: "Jackson's flank attack on May 2 wrecked the Union Eleventh Corps. That night, riding in front of his lines in the dark, he was shot by his own men. He died eight days later.\n\nOn May 3 the Confederates took Chancellorsville. A shell had stunned Hooker, and he would not let the rest of his army fight. By May 6 it was all back across the river.\n\nLee soon marched north, toward Pennsylvania.",
       losses: 'Killed, wounded and missing: Union about 17,000, Confederate about 13,000.',
     },
@@ -856,7 +856,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'GRANT IS THROWN BACK',
-      deck: 'A great assault fails, and the siege of Vicksburg begins.',
+      deck: 'A great assault failed, and the siege of Vicksburg began.',
       text: "On May 22, 1863, after a night of shelling, three Union corps attacked the forts of Vicksburg at the same hour. Sherman was stopped at the Stockade Redan, and McPherson on the Jackson Road, where the ladders were too short. A few men of the 22nd Iowa got into the Railroad Redoubt.\n\nGeneral McClernand reported that he held two forts, and Grant sent everybody in again. It only added to the losses. He never forgave McClernand, and sent him home in June.\n\nThen the army began to dig. The town and its garrison held out until July 4.",
       losses: 'Killed, wounded and missing on May 22: Union 3,199, Confederate under 500.',
     },
@@ -883,7 +883,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'BANKS IS THROWN BACK',
-      deck: 'A day of separate attacks, and not one gets over the breastworks.',
+      deck: 'There was a day of separate attacks, and not one got over the breastworks.',
       text: "Weitzel and Grover attacked in the north at dawn, the Louisiana Native Guards at ten, and Sherman and Augur in the east only in the afternoon. The garrison met them one at a time. Captain Andre Cailloux, one of the first black officers in the army, was killed leading his men.\n\nA second assault failed on June 14. The garrison held out for 48 days, and gave up on July 9, when it learned that Vicksburg had fallen. The whole Mississippi was then in Union hands.",
       losses: 'Killed, wounded and missing on May 27: Union 1,995, Confederate about 235.',
     },
@@ -910,7 +910,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE HILL OF DEATH',
-      deck: 'Grant wins the battle that decides Vicksburg.',
+      deck: 'Grant won the battle that decided Vicksburg.',
       text: "Grant's men took the hill at about one o'clock. Bowen's division took it back, and nearly reached Grant himself, but nobody came to help. Loring's division, two miles away, stayed where it was until too late. Fresh Union troops won the hill for good.\n\nPemberton fell back on Vicksburg without Loring, who marched away to the south. The town surrendered after a siege of 47 days, on July 4, 1863, the day after Gettysburg.",
       losses: 'Killed, wounded and missing: Union about 2,450, Confederate about 3,850.',
     },
@@ -937,7 +937,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE GREAT CAVALRY BATTLE',
-      deck: 'Stuart holds the field, but the Union cavalry has come of age.',
+      deck: 'Stuart held the field, but the Union cavalry had come of age.',
       text: "Buford crossed Beverly's Ford in the fog at half past four. Gregg crossed Kelly's Ford two hours late, and found his way around to Fleetwood Hill, behind Stuart, about 11 o'clock. A single howitzer held him off until help came, and the hill changed hands again and again.\n\nNear sunset Pleasonton took his men back over the river. Stuart had kept the field, but as his adjutant wrote, the battle made the Federal cavalry.\n\nA week later Lee's army marched north, toward Pennsylvania.",
       losses: 'Killed, wounded and missing: Union about 900, Confederate about 520.',
     },
@@ -964,7 +964,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE HILLS HELD',
-      deck: "Pickett's Charge fails, and Lee retreats to Virginia.",
+      deck: "Pickett's Charge failed, and Lee retreated to Virginia.",
       text: "The Confederates won the first day and drove the Union army through the town. But it rallied on Cemetery Hill, and on July 2 it held both ends of its line, at Little Round Top and Culp's Hill.\n\nOn July 3 some 12,500 men crossed a mile of open fields against the center. Only a few reached the wall, and about half were lost.\n\nLee went home in the rain. The same week, Vicksburg surrendered to Grant.",
       losses: 'Killed, wounded and missing: Union about 23,000, Confederate 23,000 to 28,000.',
     },
@@ -991,7 +991,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE EMPTY TRENCHES',
-      deck: 'Lee slips over the Potomac in the night.',
+      deck: 'Lee slipped over the Potomac in the night.',
       text: "Rain had flooded the ford, and Union cavalry had wrecked the bridge. Lee dug in with the river behind him, and his engineers built a new bridge at Falling Waters.\n\nMeade wanted to attack on July 13. Most of his generals did not, and he waited a day. That night Lee crossed. On the 14th only the rear guard was left, and General Pettigrew was mortally wounded there.\n\n\"We had only to stretch forth our hands and they were ours,\" said Lincoln.",
       losses: 'Between 500 and 2,000 Confederates were captured on the last morning. The two sides never agreed.',
     },
@@ -1018,7 +1018,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE FORT HOLDS, AND NOBODY ASKS AGAIN IF THEY WILL FIGHT',
-      deck: 'Colonel Shaw and a third of the Union attackers are lost at Battery Wagner.',
+      deck: 'Colonel Shaw and a third of the Union attackers were lost at Battery Wagner.',
       text: "At dusk on July 18, 1863, the 54th Massachusetts led two brigades up the beach at Battery Wagner. The men got onto the wall and fought there hand to hand. Colonel Shaw was killed on top of it, and Sergeant William Carney, shot four times, brought the flag back.\n\nOther regiments held one corner of the fort for more than an hour, but no help came. General Strong and Colonel Putnam were lost. The fort was given up in September, after sixty days of shelling. What the 54th had done went round the whole North, and by the end of the war about 180,000 Black men had joined the army.",
       losses: 'Killed, wounded and missing: Union about 1,515, Confederate 174.',
     },
@@ -1045,7 +1045,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE ROCK OF CHICKAMAUGA',
-      deck: 'Thomas saves the army, but the battle is lost.',
+      deck: 'Thomas saved the Union army, but the battle was lost.',
       text: "On the second day a mistaken order pulled a Union division out of the line, just as Longstreet attacked at that very spot. A third of the army fled, and Rosecrans with it.\n\nGeorge Thomas gathered what was left on Snodgrass Hill and held it all afternoon. He slipped away at dusk.\n\nBragg did not follow. He shut the beaten army up in Chattanooga instead, and tried to starve it out.",
       losses: 'Killed, wounded and missing: Union about 16,000, Confederate about 18,500.',
     },
@@ -1072,7 +1072,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'UP MISSIONARY RIDGE!',
-      deck: "Without orders, Thomas's men storm the hill and win the battle.",
+      deck: "Without orders, Thomas's men stormed the hill and won the battle.",
       text: "Hooker's men took Lookout Mountain in the fog on November 24. Next day Sherman attacked the north end of the ridge and got nowhere against Patrick Cleburne.\n\nThen Thomas's men were told to take the rifle pits at the foot of the ridge. They were under fire there, so they kept going, straight up. Bragg's line broke in about an hour.\n\nBragg resigned, and in spring the Union army set out for Atlanta.",
       losses: 'Killed, wounded and missing: Union about 5,800, Confederate about 6,700.',
     },
@@ -1099,7 +1099,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'TWENTY MINUTES IN A FROZEN DITCH',
-      deck: 'Longstreet loses 813 men at Fort Sanders. The garrison loses 13.',
+      deck: 'Longstreet lost 813 men at Fort Sanders. The garrison lost 13.',
       text: "At dawn on November 29, 1863, about 3,000 Confederates rushed Fort Sanders, at Knoxville. Telegraph wire tripped them, and then they were at the bottom of a deep ditch with an icy wall in front of them, and nobody had brought ladders. Three flags reached the top. The men who carried them did not stay there.\n\nThe same morning Longstreet learned that Bragg had been beaten at Chattanooga. He left Knoxville five days later. East Tennessee, where most people had been for the Union all along, stayed in Union hands for the rest of the war.",
       losses: 'Killed, wounded and missing: Confederate 813, Union 13 in the fort.',
     },
@@ -1126,7 +1126,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'BEATEN AT OCEAN POND',
-      deck: 'Seymour loses a third of his army. Two colored regiments save the rest.',
+      deck: 'Seymour lost a third of his army. Two colored regiments saved the rest.',
       text: "Seymour marched inland without telling his commander, and met Colquitt's veterans in open pine woods on February 20. He sent his brigades in one at a time, and they were beaten one at a time.\n\nThe Fifty-fourth Massachusetts and the Thirty-fifth Colored Troops held on until dark while the others got away. Wounded colored soldiers left on the field were murdered. It was the largest battle in Florida, and one of the bloodiest of the war for its size. Florida kept sending beef, and Jacksonville stayed in Union hands.",
       losses: 'Killed, wounded and missing: Union 1,861, Confederate 946.',
     },
@@ -1153,7 +1153,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'NOBODY WINS IN THE WILDERNESS',
-      deck: 'Two days of slaughter, and then Grant marches south.',
+      deck: 'There were two days of slaughter, and then Grant marched south.',
       text: "On the second morning Hancock nearly broke Lee's army. Then Longstreet arrived and nearly broke Hancock's, until he was shot by his own men. At dusk both armies were about where they had started, and the woods were burning with the wounded in them.\n\nEvery Union army beaten in Virginia before had gone back across the river. Grant ordered a night march south, around Lee, toward Spotsylvania. The fighting hardly stopped again until the war was over.",
       losses: 'Killed, wounded and missing: Union about 17,700, Confederate about 11,000.',
     },
@@ -1180,7 +1180,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'TWENTY HOURS AT THE BLOODY ANGLE',
-      deck: 'Nobody wins, and Grant marches south again.',
+      deck: 'Nobody won, and Grant marched south again.',
       text: "At dawn on May 12 Hancock's corps came out of the fog and captured the tip of the Mule Shoe, with two generals and about three thousand men. Lee's reserves threw it back to the edge. There the two armies fought hand to hand in the rain until after midnight.\n\nLee fell back to a new line half a mile behind. Grant tried that one too, and then marched around it. He had told Washington that he would fight it out on this line if it took all summer. It took the spring of the next year as well.",
       losses: 'Killed, wounded and missing: Union about 18,400, Confederate about 12,700.',
     },
@@ -1207,7 +1207,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'BOYS OF FIFTEEN IN THE LINE',
-      deck: 'Sigel is beaten at New Market, and runs to Strasburg.',
+      deck: 'Sigel was beaten at New Market, and ran to Strasburg.',
       text: "On May 15, 1864, John Breckinridge attacked Franz Sigel in the Shenandoah Valley with about 4,100 men against about 6,300. A good many of Sigel's never got there. When the Confederate center broke, 257 cadets of the Virginia Military Institute filled the gap, and then charged with the rest. Ten of them died.\n\nSigel was replaced within a week by David Hunter. In June Hunter marched up the Valley to Lexington and burned the Institute down.",
       losses: 'Killed, wounded and missing: Union 841, Confederate about 520.',
     },
@@ -1234,7 +1234,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'TWO ATTACKS AND A FERRY',
-      deck: 'Both generals attack at Resaca. The river decides.',
+      deck: 'Both generals attacked at Resaca. The river decided it.',
       text: 'On May 15, 1864, Hooker attacked an angle in the Confederate line and overran a battery of four guns. Nobody could stay beside them. They stood between the armies until dark, when Union soldiers dug through the wall and pulled them out with ropes. At four o\'clock Hood attacked the other end of the line, and was thrown back.\n\nMeanwhile a Union division had crossed the river some miles below. Johnston could not leave it there, and withdrew in the night. The colonel in front at the battery, Benjamin Harrison, was elected President in 1888.',
       losses: 'Killed, wounded and missing, May 13 to 15: Union 2,747, Confederate 2,800. Other counts put the Union loss at 4,000.',
     },
@@ -1261,7 +1261,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'GRANT REGRETS IT',
-      deck: 'A hopeless attack costs thousands in less than an hour.',
+      deck: 'A hopeless attack cost Grant thousands of men in less than an hour.',
       text: "On June 1 Wright and Smith nearly broke the line at Cold Harbor. Then came a day of delay, and Lee's men used it to dig. At 4:30 on the morning of June 3 three corps attacked along the whole front, with no common plan and without having seen the trenches. Only Barlow's division got in, and it was thrown out again.\n\nThe wounded lay between the lines for four days, while the generals wrote letters about a truce. Grant said that he always regretted the last assault. Then he slipped away over the James River, toward Petersburg, and this time Lee did not see him go.",
       losses: 'Killed, wounded and missing, May 31 to June 12: Union about 12,700, Confederate about 5,300.',
     },
@@ -1288,7 +1288,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE NIGHT THE DOOR STOOD OPEN',
-      deck: 'Smith takes a mile of trenches, and stops.',
+      deck: 'Smith took a mile of trenches, and stopped.',
       text: "On June 15, 1864, Smith's corps came to Petersburg ahead of Lee's army. About 2,200 men held the trenches in front of him. He spent the afternoon studying them. At seven his skirmishers went over more than a mile of the line, almost without trouble, and Smith decided to wait for daylight. Hancock arrived, and left it to him.\n\nIn the night Beauregard brought up every man he had. Three days of attacks on new trenches failed. Colonel Chamberlain was shot through both hips, and Grant made him a general because he was sure to die. He lived until 1914. The siege lasted until April.",
       losses: 'Killed, wounded and missing, June 15 to 18: Union 11,386, Confederate about 4,000.',
     },
@@ -1315,7 +1315,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'SHERMAN IS STOPPED AT KENNESAW',
-      deck: 'He loses 3,000 men in a morning, and then goes around.',
+      deck: 'Sherman lost 3,000 men in a morning, and then went around.',
       text: "On June 27, 1864, Sherman sent two attacks against Johnston's trenches. Logan's men were stopped among the rocks of Pigeon Hill. Two miles south, the divisions of Newton and Davis reached the works at Cheatham Hill, and could not get over them. General Harker was killed, and Colonel Dan McCook, once Sherman's law partner, was shot on top of the wall and died three weeks later.\n\nThe same day Schofield got across a creek beyond the Confederate left, almost without a fight. On July 2 Sherman went around, and Johnston had to leave the mountain.",
       losses: 'Killed, wounded and missing: Union about 3,000, Confederate about 1,000.',
     },
@@ -1342,7 +1342,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE DEFEAT THAT SAVED WASHINGTON',
-      deck: 'Lew Wallace loses a battle, and Jubal Early loses a day.',
+      deck: 'Lew Wallace lost a battle, and Jubal Early lost a day.',
       text: "On July 9, 1864, Lew Wallace stood in Jubal Early's way on the Monocacy with about 6,800 men against 14,000 or more. The Vermonters, New Yorkers and Jerseymen of James Ricketts's division threw back the cavalry from behind a farm fence. Then John Gordon's infantry came over the ford and broke them.\n\nWhen Early reached the forts of Washington two days later, the Sixth Corps was just arriving. Frederick had borrowed the ransom from its banks, and finished paying them back in 1951.",
       losses: 'Killed, wounded and missing: Union 1,294, Confederate about 700 to 1,000.',
     },
@@ -1369,7 +1369,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'HOOD ATTACKS AND FAILS',
-      deck: 'Atlanta holds out for six more weeks, then falls.',
+      deck: 'Atlanta held out for six more weeks, then fell.',
       text: "Hardee's long night march brought him to the Union flank hours late, and by luck Dodge's corps had just stopped there for lunch. McPherson, riding over to close a gap, was shot by skirmishers. He was the only commander of a Union army to be killed in the war.\n\nCleburne's men fought for Bald Hill until dark. Cheatham broke through along the railroad, and Logan threw him out again.\n\nSherman took Atlanta on September 2. Two months later Lincoln was elected again.",
       losses: 'Killed, wounded and missing: Union about 3,700, Confederate about 5,500.',
     },
@@ -1396,7 +1396,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE SADDEST AFFAIR',
-      deck: 'A perfect mine, and nobody to lead the men through the gap.',
+      deck: 'The mine worked perfectly, and there was nobody to lead the men through the gap.',
       text: "The mine left a crater 170 feet long and 30 deep. The division trained to go around it had been held back the day before. The one that went instead had no ladders, few instructions and no general: Ledlie was in a shelter behind the line. Its men went down into the crater and stayed there.\n\nThe colored division was sent in when the chance was gone. Mahone's counterattacks closed the line. Many black soldiers were killed while surrendering or after. Grant called it the saddest affair he had witnessed in the war.",
       losses: 'Union: 504 killed, 1,881 wounded, 1,413 missing or captured. Confederate: 361 killed, 727 wounded, 403 missing or captured.',
     },
@@ -1423,7 +1423,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'MOBILE BAY IS CLOSED',
-      deck: 'One monitor lost, and one ironclad taken.',
+      deck: 'One Union monitor was lost, and one Confederate ironclad was taken.',
       text: "The monitor Tecumseh struck a torpedo and sank in moments with 94 men. When the Brooklyn stopped short of the minefield, Farragut took the Hartford around her and straight across it. Nothing went off.\n\nThe Tennessee then fought the whole fleet alone until she could neither steer nor fire. The forts gave up within three weeks. With Atlanta's fall in September, the news helped to elect Lincoln again.",
       losses: 'Union: 151 killed and 177 wounded. Confederate: 13 killed, 22 wounded and about 1,600 captured, most of them with the forts.',
     },
@@ -1450,7 +1450,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'ATLANTA IS OURS, AND FAIRLY WON',
-      deck: 'The last railroad is cut, and a corner is knocked off the last line.',
+      deck: 'The last railroad was cut, and a corner was knocked off the last line.',
       text: "Sherman marched six of his seven corps around Atlanta to cut the Macon railroad. On August 31, 1864, Hardee attacked them at Jonesborough and was thrown back. On September 1 Davis's corps broke into the bend in Hardee's line and took General Govan and 600 of his men. Cleburne closed the gap, and Hardee got away after dark.\n\nHood left Atlanta the same night, and blew up 28 cars of ammunition. The North had been tired of the war. Now it seemed to be winning, and in November it voted for Lincoln again.",
       losses: 'Killed, wounded and missing on September 1: Union 1,272, Confederate about 1,400.',
     },
@@ -1477,7 +1477,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE WHIRLING OF THE DAY',
-      deck: 'The morning is wasted, noon is nearly lost, and the evening is won.',
+      deck: 'The morning was wasted, noon was nearly lost, and the evening was won.',
       text: "On September 19, 1864, Sheridan meant to crush one Confederate division east of Winchester before the others came. His army got stuck in a ravine behind its own wagons, and Early had time to collect his. At noon Rodes and Gordon broke into the gap between two Union corps. Rodes was killed, and so was Russell, who closed the gap.\n\nIn the afternoon Crook turned the Confederate left through a swamp, and five brigades of cavalry came down the pike from the north. The last line went to pieces about five. Among the dead was Colonel George S. Patton, whose grandson of the same name commanded another army, eighty years later.",
       losses: 'Killed, wounded and missing: Union 5,018, Confederate about 4,000.',
     },
@@ -1504,7 +1504,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'DEFEAT AT TEN, VICTORY AT FIVE',
-      deck: 'The last great battle in the Shenandoah Valley.',
+      deck: "Beaten at breakfast, Sheridan's army came back and won the last great battle in the Shenandoah Valley.",
       text: "Early's surprise was complete, and his men took 1,300 prisoners and 24 guns. But the Sixth Corps made a stand by Middletown, and then the attack stopped. Many of Early's hungry men were eating in the captured camps. He and Gordon argued about that halt for the rest of their lives.\n\nSheridan galloped in at half past ten, put the army back in line, and attacked at four. Custer's cavalry got around the flank, and the Confederate army ran. Early's little army never fought a great battle again.",
       losses: 'Killed, wounded and missing: Union about 5,700, Confederate about 2,900.',
     },
@@ -1531,7 +1531,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE GETTYSBURG OF THE WEST',
-      deck: 'Price beats one army before lunch, and meets the other one.',
+      deck: 'Price beat one army before lunch, and met the other one.',
       text: "On October 23, 1864, Sterling Price sent Shelby and Fagan against Curtis at Westport, south of Kansas City, while Marmaduke held Pleasonton off at the Big Blue River. Shelby drove the Union cavalry back over Brush Creek twice, and ran out of ammunition. Then a gully took some Union guns around his flank, and about eleven o'clock Pleasonton got over the river.\n\nPrice was caught between them, set fire to the prairie, and went south behind the smoke. He was beaten again at Mine Creek two days later. It was the last big Confederate campaign west of the Mississippi.",
       losses: 'Killed, wounded and missing: usually given as 1,500 on each side. A newer count for this day is 361 Union and 510 Confederate.',
     },
@@ -1558,7 +1558,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'SIX GENERALS LOST IN ONE EVENING',
-      deck: 'Hood keeps the field, and loses his army.',
+      deck: 'Hood kept the field, and lost his army.',
       text: "On November 30 about 20,000 Confederates crossed two miles of open fields and broke into the Union line at the Carter House. Opdycke's brigade threw them out. They attacked again and again until nine o'clock.\n\nFourteen Confederate generals were killed, wounded or captured, and Patrick Cleburne was one of the dead. In the night Schofield crossed the river and marched to Nashville. Hood had the field, so he called it a victory, and followed him.",
       losses: 'Killed, wounded and missing: Union about 2,300, Confederate about 6,300.',
     },
@@ -1585,7 +1585,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'A WHOLE ARMY RUNS',
-      deck: 'After two days at Nashville, Hood has no army left to speak of.',
+      deck: 'After two days at Nashville, Hood had no army left to speak of.',
       text: "On December 15, 1864, Thomas pinned down Hood's right and crushed his left, where five small redoubts fell one after another. Hood went back two miles. On the next afternoon McArthur's division stormed Shy's Hill, and the whole Confederate line ran for the Franklin Pike.\n\nOn Peach Orchard Hill the 13th U.S. Colored Troops lost 220 men in one charge. Hood's army was chased out of Tennessee, and he soon gave up his command. There was no large battle in the West after this one.",
       losses: 'Killed, wounded and missing: Union about 3,100, Confederate about 6,000, most of them prisoners.',
     },
@@ -1612,7 +1612,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE LAST PORT',
-      deck: 'Soldiers, sailors and seven mounds of sand.',
+      deck: 'Soldiers and sailors took the fort, one mound of sand after another.',
       text: "On January 15, 1865, after two days of shelling by nearly sixty ships, two thousand sailors and marines ran at the seaward corner of Fort Fisher and were shot down. While the garrison cheered, three brigades of infantry got in at the other end, by the river, and fought their way along the wall, one mound of sand after another, until ten at night. All three brigade commanders were killed or badly wounded, and so were both of the Confederate ones.\n\nWilmington had been the last port open to the Confederacy. The next morning a magazine blew up and killed or hurt two hundred men of both sides. Somebody had gone into it with a torch.",
       losses: 'Killed, wounded and missing: Union about 1,350, with the fleet. Confederate about 500, and the garrison captured.',
     },
@@ -1639,7 +1639,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE LAST CHARGE OF THE ARMY OF TENNESSEE',
-      deck: "Johnston surprises half of Sherman's army, but cannot break it.",
+      deck: "Johnston surprised half of Sherman's army, but could not break it.",
       text: "On March 19, 1865, Slocum's wing of Sherman's army ran into Johnston's whole force across the Goldsboro Road. In the afternoon the Confederates charged out of the woods and drove Carlin's division back a mile. Morgan's division held on, nearly surrounded, and the Twentieth Corps stopped the attack at the Morris farm.\n\nSherman arrived with the rest of his army the next day. On the night of the 21st Johnston slipped away over Mill Creek, and on April 26 he surrendered.",
       losses: 'Killed, wounded and missing in three days: Union about 1,500, Confederate about 2,600.',
     },
@@ -1666,7 +1666,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE LAST CROSSROADS',
-      deck: 'Five Forks falls, and Lee surrenders eight days later.',
+      deck: 'Five Forks fell, and Lee surrendered eight days later.',
       text: "Late in the afternoon of April 1, the Union Fifth Corps struck the open end of the Confederate line while Sheridan's cavalry attacked it in front. It fell apart.\n\nGeneral Pickett was about two miles away, at a fish lunch, and did not know that the battle had begun.\n\nNext morning Grant broke the lines at Petersburg. Richmond fell the day after. Lee surrendered at Appomattox Court House on April 9.",
       losses: 'Killed, wounded and missing: Union about 830, Confederate about 3,000, most of them captured.',
     },
@@ -1693,7 +1693,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'MY GOD, HAS THE ARMY DISSOLVED?',
-      deck: 'Lee loses a quarter of his army in one afternoon.',
+      deck: 'Lee lost a quarter of his army in one afternoon.',
       text: "Lee's hungry army was strung out for miles behind its wagons. Union cavalry rode into a gap in the column and stopped Anderson. Then the Sixth Corps came up behind Ewell, and the two fought back to back until they were surrounded. A few miles north, the Second Corps caught Gordon at two broken bridges.\n\nEight generals were captured, Lee's eldest son among them. Three days later Lee surrendered at Appomattox Court House.",
       losses: 'Killed, wounded and missing: Union about 1,150, Confederate about 7,700, most of them captured.',
     },
@@ -1720,7 +1720,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     },
     history: {
       headline: 'THE END AT APPOMATTOX',
-      deck: 'A last attack, two corps in the woods, and a white dish towel.',
+      deck: "Lee's last attack ran into two corps in the woods, and ended with a white dish towel.",
       text: "On April 9, 1865, Gordon attacked the cavalry on the Lynchburg road at daybreak and drove it off a ridge. From the top his men saw two corps of Union infantry, which had marched thirty miles to get there. By eleven o'clock the white flags were out.\n\nLee and Grant met that afternoon in Wilmer McLean's parlor. About 28,000 men were paroled and sent home. The other Confederate armies gave up in the next weeks. Six days after the surrender Lincoln was dead, shot in a theater. In December slavery was abolished by the Thirteenth Amendment.",
       losses: 'Killed, wounded and missing: Union about 150, Confederate about 500. Some 28,000 surrendered.',
     },

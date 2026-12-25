@@ -36,6 +36,7 @@ rules come from that. `src/scenario/fortsumter.ts` is the example to follow.
 
 - **Real quotes stay word for word.** What they need explained goes into the line before or after them.
 - The comment at the top of a battle's file says which lines are real. Everything else is made up, and may be changed.
+- What really happened is told in the past tense ("gave up the fort"), in whole sentences that name who did it.
 - Facts in narration and orders are checked against a source, or left vague.
 - There are no jokes about the real dead.
 
