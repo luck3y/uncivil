@@ -6,6 +6,7 @@ import type { Character, DialogLine, GameState, MapLabel, Point, Scenario, Unit 
 import { tileX, tileY } from './draw';
 import { headPlace } from './bubble';
 import { makePortrait } from './portraits';
+import { unitsSpokenOf } from './spokenOf';
 import { lettering, GAME_H, MAP_X, MAP_Y, PANEL_X, SIDE_COLORS, TILE } from './theme';
 
 export interface Place extends Point {
@@ -34,7 +35,7 @@ export function placeOf(scenario: Scenario, l: MapLabel): Place {
   return tiles.length > 1 ? { ...middle, name, tiles } : { ...middle, name };
 }
 
-/** The places a line talks about: the ones written into it, and any map label it names. */
+/** The places a line talks about: the ones written into it, where the units it is about are, and any map label it names. */
 export function placesIn(state: GameState, line: DialogLine): Place[] {
   const { labels } = state.scenario;
   const found: Place[] = [];
@@ -48,6 +49,7 @@ export function placesIn(state: GameState, line: DialogLine): Place[] {
       if (l) add(placeOf(state.scenario, l));
     }
   }
+  unitsSpokenOf(state, line).forEach(add);
   // longest names first, so that "Chattanooga Creek" is not also "Chattanooga"
   let rest = line.text.replace(/Army of the \w+/g, '');
   const names = labels.flatMap((l) => [bare(l.text), ...(l.aka ?? [])].map((name) => ({ name, l }))).sort((a, b) => b.name.length - a.name.length);

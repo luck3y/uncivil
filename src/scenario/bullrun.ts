@@ -293,7 +293,7 @@ export const BULL_RUN: Scenario = {
         side(s, 'union').length >= side(s, 'confederate').length
           ? { speaker: 'mcdowell', text: "Keep the column moving. Every hour we give the Confederates, more of Johnston's men come off the trains." }
           : { speaker: 'mcdowell', text: "Press the Confederates hard. The longer this takes, the more of Johnston's men will be here." },
-        { speaker: 'beauregard', text: "So the real Union attack is on our left, not at the Stone Bridge. Send General Bee's and Colonel Bartow's brigades toward the firing. They have come from the Valley with General Johnston. And tell General Jackson to bring up his brigade of Virginians from the reserve." },
+        { speaker: 'beauregard', text: "So the real Union attack is on our left, not at the Stone Bridge. Send General Bee's and Colonel Bartow's brigades toward the firing. They have come from the Valley with General Johnston. And tell General Jackson to bring up his brigade of Virginians from the reserve.", units: ['c_bee', 'c_bartow', 'c_jackson'] },
       ],
     },
     {
