@@ -13,7 +13,7 @@ export const WILLIAMSPORT_HISTORY: ScenarioHistory = {
   times: ['July 12, noon', '4 PM', '7 PM', 'July 13, 5 AM', '7 AM', '9 AM', 'Noon', '2 PM', '4 PM', '6 PM', '9 PM', 'Midnight', 'July 14, 3 AM', '7 AM', '11 AM'],
   ending: { turn: 15, winner: 'confederate', detail: "About noon on July 14: the bridge is cut loose, and Lee's army is in Virginia." },
   units: {
-    c_harman: { uncertain: true, track: [lay(1, 7, 6, 'A landing for the ferry.', 3), lay(3, 6, 5, 'Boats out of torn-down warehouses, floated down to Falling Waters.', 3), T(5, 7, 2, 'Keeps the ferry going.'), T(13, 0, 3, 'In Virginia.')] },
+    c_harman: { uncertain: true, track: [lay(1, 7, 6, 'A landing for the ferry.', 3), lay(3, 6, 5, 'Boats out of torn-down warehouses, floated down to Falling Waters.', 3), T(5, 7, 4, 'Keeps the ferry going.'), T(13, 0, 3, 'In Virginia.')] },
     c_engineers: { uncertain: true, track: [lay(1, 6, 5, 'Lays a bridge on the boats.'), lay(2, 5, 4, 'Boat by boat over the river.'), lay(4, 4, 3, 'Half way.'), lay(6, 3, 2, 'The far bank is close.'), lay(8, 2, 1, 'The last of them. The bridge is ready on the 13th.'), T(10, 0, 11, 'In Virginia.')] },
     c_pioneers3: { uncertain: true, track: [T(1, 12, 6, 'Finishes the parapet, six feet wide on top.'), T(11, 6, 11, 'On the road to the bridge.'), T(13, 0, 11, 'In Virginia.')] },
     c_pioneers1: { uncertain: true, track: [T(1, 12, 10, 'Digs the line toward Downsville.'), T(10, 6, 11, 'On the road to the bridge.'), T(12, 0, 11, 'In Virginia.')] },

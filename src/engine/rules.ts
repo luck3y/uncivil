@@ -960,6 +960,14 @@ export const raftIn = (state: GameState): boolean => {
   const last = state.raftTrip;
   return !!raft && (!last || state.turn >= last.turn + raft.every || (state.turn === last.turn && last.took < raft.carries));
 };
+/** What is still to be bridged before anybody can get on the ferry: nothing once its own tile is, whichever way that was reached. */
+export const landingLeft = (state: GameState): Point[] => {
+  const wet = (p: Point) => !isFinite(TERRAIN[terrainAt(state, p.x, p.y)].cost.infantry);
+  const { raft } = state.scenario;
+  return raft && wet(raft.at) ? raft.landing.filter(wet) : [];
+};
+/** The water still to be bridged, for the ferry and at the place meant for a bridge: outlined on the map. */
+export const toBridge = (state: GameState): Point[] => [...landingLeft(state), ...(state.scenario.bridgeSite ?? []).filter((p) => !isFinite(TERRAIN[terrainAt(state, p.x, p.y)].cost.infantry))];
 const onRaft = (state: GameState, u: Unit): boolean => {
   const at = state.scenario.raft?.at;
   return !!at && u.x === at.x && u.y === at.y && raftIn(state) && u.type !== 'engineer';

@@ -174,7 +174,16 @@ function planLanding(state: GameState, u: Unit): { action?: UnitAction; goto?: P
   const crews = state.units.filter((v) => v.side === u.side && v.type === 'engineer').sort((a, b) => manhattan(a.home, raft.at) - manhattan(b.home, raft.at));
   if (crews[0] !== u) return null;
   const dry = (p: Point) => isFinite(TERRAIN[terrainAt(state, p.x, p.y)].cost.engineer);
-  if (dry(raft.at)) return { goto: u.home };
+  if (dry(raft.at)) {
+    // off the landing and the way onto it
+    let aside = u.home;
+    for (let y = 0; y < state.scenario.height; y++)
+      for (let x = 0; x < state.scenario.width; x++) {
+        const p = { x, y };
+        if (dry(p) && raft.landing.every((q) => manhattan(p, q) >= 2) && (aside === u.home || manhattan(p, u.home) < manhattan(aside, u.home))) aside = p;
+      }
+    return { goto: aside };
+  }
   // the tile nearest to the ferry that can be stood on, best straight in from it, and the next one out from there
   const far = (p: Point) => manhattan(p, raft.at) + (p.x === raft.at.x || p.y === raft.at.y ? 0 : 3);
   const reach = reachableTiles(state, u);

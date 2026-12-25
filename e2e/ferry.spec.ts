@@ -6,10 +6,13 @@ const D = process.env.LOOK;
 test('the engineers build the landing, their buttons are all one size, and a wagon takes the ferry', async ({ game }) => {
   const p = game.page;
   await p.evaluate(() => window.__game!.scene.getScene('title').scene.start('battle', { battle: 'williamsport-1863', mode: 'confederate' }));
+  await game.sees(/FIRST: build the landing to the ferry/);
+  if (D) await p.screenshot({ path: `${D}/g0.png` });
   await game.press('To battle');
   await game.listen();
-  await game.clickTile(7, 2);
-  await game.clickTile(7, 2);
+  await game.sees(/First bridge the way to the ferry/);
+  await game.clickTile(7, 3);
+  await game.clickTile(7, 3);
   await game.sees('Spiked Logs');
   const sizes = await p.evaluate(() => {
     type Thing = Phaser.GameObjects.Text & { list?: Thing[] };
@@ -30,6 +33,7 @@ test('the engineers build the landing, their buttons are all one size, and a wag
     b.rebuildUnits();
     b.refreshPanel();
   });
+  await game.sees(/Any with a star, by the ferry/);
   await game.clickTile(6, 3);
   await game.clickTile(5, 3);
   await game.sees('Take ferry');

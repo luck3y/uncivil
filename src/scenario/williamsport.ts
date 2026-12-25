@@ -69,7 +69,7 @@ export const WILLIAMSPORT: Scenario = {
   ],
   labels: [
     { text: 'Williamsport', aka: ['the town'], x: 7.2, y: 4.4, area: [[7, 3, 7, 4]] },
-    { text: 'Williamsport ferry', aka: ['the ferry', 'the ford', 'the landing'], x: 5, y: 2.6, area: [[1, 3, 6, 3]] },
+    { text: 'Williamsport ferry', aka: ['the ferry', 'the ford', 'the landing'], x: 5, y: 2.6, area: [[4, 3, 6, 3]] },
     { text: 'Falling Waters', aka: ['the bridge', 'the crossing'], x: 5, y: 12.4, area: [[1, 11, 6, 11]] },
     { text: 'Virginia', x: 0.5, y: 7.6, area: [[0, 0, 0, 14]] },
     { text: 'Salisbury Ridge', aka: ['the ridge'], x: 12.4, y: 13.6, area: [[12, 0, 14, 13, 'hs']] },
@@ -88,12 +88,13 @@ export const WILLIAMSPORT: Scenario = {
   objectives: [],
   exit: { side: 'confederate', x: 0, by: 'the west edge', need: 4, units: STARS, what: 'The guns and the main body' },
   nightfall: "The sun is up on the 14th, and most of Lee's army is still on the wrong side of the Potomac. It has nowhere left to go.",
-  raft: { at: { x: 5, y: 3 }, carries: 1, every: 3 },
+  bridgeSite: [5, 4, 3, 2, 1].map((x) => ({ x, y: 11 })),
+  raft: { at: { x: 5, y: 3 }, landing: [{ x: 6, y: 3 }, { x: 5, y: 3 }], carries: 1, every: 3 },
   falls: { turn: 12, tiles: [1, 2, 3, 4, 5, 6].map((x) => ({ x, y: 3 })), to: 'ford', text: 'The Potomac is falling: men can wade it at Williamsport.' },
 
   units: [
     // ---- Confederate: the bridge builders, and the pioneers in the line ----
-    { id: 'c_harman', side: 'confederate', type: 'engineer', name: "Harman's Boat Builders", leader: 'Maj. John A. Harman', x: 7, y: 2, hp: 60, order: GO },
+    { id: 'c_harman', side: 'confederate', type: 'engineer', name: "Harman's Boat Builders", leader: 'Maj. John A. Harman', x: 7, y: 3, hp: 60, order: GO },
     { id: 'c_engineers', side: 'confederate', type: 'engineer', name: 'Engineers of the Army', leader: "Lee's engineer officers", x: 6, y: 11, hp: 60, order: GO },
     { id: 'c_pioneers3', side: 'confederate', type: 'engineer', name: 'Pioneers, Third Corps', leader: "Details from Hill's divisions", x: 12, y: 6, hp: 50, order: line(13, 6, 10, 2) },
     { id: 'c_pioneers1', side: 'confederate', type: 'engineer', name: 'Pioneers, First Corps', leader: "Details from Longstreet's divisions", x: 12, y: 10, hp: 50, order: line(13, 10, 9, 2) },
@@ -205,9 +206,10 @@ export const WILLIAMSPORT: Scenario = {
       'DEFEAT: Let 4 of them leave, or lose your whole army. It cannot be broken otherwise.',
     ],
     confederate: [
-      "You command the Army of Northern Virginia, on the wrong side of the Potomac. The river is up, the bridge is gone, and Meade's whole army is a day's march behind you.",
-      'The only way over is a small ferry at Williamsport. Build a landing two tiles out to it: engineers lay a tile from the bank, step onto it in the next turn, and lay the other. A unit that ends its move at the end of the landing goes over, and the ferry is back three turns later. So choose who goes first.',
-      'The other crew can build a bridge at Falling Waters, five tiles long, in nine turns. On turn 12 the river will have fallen enough to wade at Williamsport.',
+      "FIRST: build the landing to the ferry. The ferry at Williamsport is the only way over the Potomac, and nobody can get on it until there is a bridge of two tiles out to it, where the map shows a dashed outline.",
+      "How: Harman's Boat Builders already stand on the bank there. Choose Lay bridge now. Next turn, step them onto it, and lay the second tile the turn after. Then get them out of the way.",
+      'Then end the move of a unit with a star on the last tile of the landing, and choose Take ferry. It takes one unit, and is back three turns later. So choose who goes first.',
+      'AT THE SAME TIME, have the Engineers of the Army build the bridge at Falling Waters, in the southwest, along the other dashed outline. It is five tiles long and takes nine turns, and then anybody can walk over it. The ferry alone is hardly enough: you will want both. On turn 12 men can wade at Williamsport too.',
       'Only the 12 units with a star count: the guns, the wagons of the wounded, and the divisions of Ewell and Longstreet. A. P. Hill and the cavalry are your rear guard.',
       'Dig in on Salisbury Ridge, and hold it while the ferry works. With the pioneers, choose Dig in or Spiked Logs and drag along the ridge to have them do the whole line. An army that leaves the ridge at once is caught on the bank, waiting for its boat.',
       'VICTORY: Get 4 units with a star over the river within 15 turns. The Union army is too large to be broken: only destroying all of it would do.',
@@ -224,6 +226,8 @@ export const WILLIAMSPORT: Scenario = {
         { speaker: 'narrator', text: "It has rained for most of the nine days since Gettysburg. Lee's army has reached the Potomac, and the Potomac has reached the tops of its banks. The old bridge at Falling Waters is in pieces: Union cavalry found it on the 4th, with hardly anybody guarding it.", places: ['Falling Waters'] },
         { speaker: 'relee', text: 'Major Harman, I am told there is not a boat between here and Harpers Ferry. How do you propose to build a bridge of them?', to: 'jaharman' },
         { speaker: 'jaharman', text: "There are warehouses in Williamsport, General. They do not know it yet, but they are boats.", to: 'relee', places: ['Williamsport'] },
+        { speaker: 'relee', text: 'And until there is a bridge?', to: 'jaharman' },
+        { speaker: 'jaharman', text: 'There is the ferry, General, but in this flood it cannot reach the bank. My men must build a landing out to it, here, before anybody gets on. I will start at once.', to: 'relee', places: ['Williamsport ferry'] },
         { speaker: 'meade', text: 'I have told Washington that we attack tomorrow, unless something intervenes to prevent it.', to: 'humphreys' },
         { speaker: 'humphreys', text: 'You have called a council of war, General.', to: 'meade' },
         { speaker: 'meade', text: 'Yes. That may be the something.', to: 'humphreys' },

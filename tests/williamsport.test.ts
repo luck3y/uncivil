@@ -4,7 +4,7 @@ import { performAction } from '../src/engine/actions';
 import { nextAIAction } from '../src/engine/ai';
 import { nextHistoricalAction } from '../src/engine/history';
 import { packState, unpackState } from '../src/engine/keep';
-import { awayCount, checkVictory, createGame, endTurn, escape, fireEvents, leavesMap, mayLeave, raftIn, STANDARD_RULES, terrainAt } from '../src/engine/rules';
+import { awayCount, checkVictory, createGame, endTurn, escape, fireEvents, landingLeft, leavesMap, mayLeave, raftIn, STANDARD_RULES, terrainAt, toBridge } from '../src/engine/rules';
 import type { AIOrder, GameState, Scenario } from '../src/engine/types';
 import { withClimate } from '../src/scenario/climate';
 import { BATTLES } from '../src/scenario/index';
@@ -89,8 +89,12 @@ it('a ferry takes one unit, not engineers, and has to come back; the computer bu
     { ...u('a', 'union', 9, 1), order: { kind: 'exit' } },
     { ...u('b', 'union', 9, 2), order: { kind: 'exit' } },
     u('foe', 'confederate', 21, 0),
-  ], { exit: { ...exit, need: 2, units: ['a', 'b'] }, raft: { at: { x: 6, y: 1 }, carries: 1, every: 2 }, turnLimit: 40 });
+  ], { exit: { ...exit, need: 2, units: ['a', 'b'] }, raft: { at: { x: 6, y: 1 }, landing: [{ x: 7, y: 1 }, { x: 6, y: 1 }], carries: 1, every: 2 }, turnLimit: 40 });
   const s = start();
+  expect(landingLeft(s)).toHaveLength(2);
+  const around = start();
+  around.terrain[1][6] = 'bridge'; // reached some other way
+  expect(landingLeft(around)).toEqual([]);
   const gone: number[] = [];
   while (s.turn < 12 && !s.result) {
     const before = s.escaped.length;
@@ -98,6 +102,7 @@ it('a ferry takes one unit, not engineers, and has to come back; the computer bu
     if (s.escaped.length > before) gone.push(s.raftTrip!.turn);
   }
   expect(s.escaped).toEqual(['a', 'b']);
+  expect(landingLeft(s)).toEqual([]);
   expect(gone[1] - gone[0]).toBeGreaterThanOrEqual(2);
   // nobody else gets on while it is away, and it stays away in a save
   expect(raftIn(s)).toBe(s.turn >= s.raftTrip!.turn + 2);
@@ -115,6 +120,14 @@ it('an army that leaves its trenches at once and runs for the ferry does not get
   const winners = [1200, 1201, 1202].map((seed) => run(seed).result?.winner);
   expect(winners.filter((w) => w === 'union').length).toBeGreaterThanOrEqual(2);
 }, 60000);
+
+it('outlines the landing and the bridge that are to be built, tile by tile until they are', () => {
+  const s = createGame(BATTLES.find((b) => b.id === 'williamsport-1863')!, 1);
+  expect(toBridge(s)).toHaveLength(7);
+  performAction(s, { unitId: 'c_harman', to: { x: 7, y: 3 }, then: 'work', work: 'bridge', at: { x: 6, y: 3 } });
+  performAction(s, { unitId: 'c_engineers', to: { x: 6, y: 11 }, then: 'work', work: 'bridge', at: { x: 5, y: 11 } });
+  expect(toBridge(s).map((p) => `${p.x},${p.y}`)).toEqual(['5,3', '4,11', '3,11', '2,11', '1,11']);
+});
 
 it('its engineers build the bridge when it is watched as it was', () => {
   const s = createGame({ ...BATTLES.find((b) => b.id === 'williamsport-1863')!, asItWas: true }, 1);

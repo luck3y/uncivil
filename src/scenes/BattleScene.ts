@@ -54,7 +54,9 @@ import {
   blindFire,
   awayCount,
   raftIn,
+  landingLeft,
   leavesMap,
+  toBridge,
   mayLeave,
   reachableTiles,
   scattered,
@@ -1547,10 +1549,20 @@ export class BattleScene extends Phaser.Scene {
   /** The ferry, lying off the end of its landing, or gone while it is on the river. */
   private raft: Phaser.GameObjects.Graphics | null = null;
   private drawRaft() {
-    const raft = this.state.scenario.raft;
-    if (!raft) return;
+    const { raft, bridgeSite } = this.state.scenario;
+    if (!raft && !bridgeSite) return;
     const g = (this.raft ??= this.add.graphics()).clear();
-    if (!raftIn(this.state)) return;
+    // where a landing or a bridge has still to be built, in dashes
+    g.lineStyle(3, 0xf2d98c, 1);
+    for (const p of toBridge(this.state)) {
+      const [x0, y0, size] = [MAP_X + p.x * TILE + 4, MAP_Y + p.y * TILE + 4, TILE - 8];
+      for (let d = 0; d < size; d += 10) {
+        const e = Math.min(size, d + 6);
+        g.lineBetween(x0 + d, y0, x0 + e, y0).lineBetween(x0 + d, y0 + size, x0 + e, y0 + size);
+        g.lineBetween(x0, y0 + d, x0, y0 + e).lineBetween(x0 + size, y0 + d, x0 + size, y0 + e);
+      }
+    }
+    if (!raft || !raftIn(this.state)) return;
     const x = MAP_X + (raft.at.x - 1) * TILE;
     const y = MAP_Y + raft.at.y * TILE;
     const u = TILE / 16;
@@ -3491,7 +3503,7 @@ export class BattleScene extends Phaser.Scene {
       const edge = sc.exit.x === 0 ? 'west' : 'east';
       const flag = sc.flagship && getUnit(this.state, sc.flagship.unit);
       if (sc.flagship) this.objText.setText(`Objective, before night after turn ${sc.turnLimit}\n★ Stars out by ${sc.exit.by ?? `the ${edge} edge`}: ${awayCount(this.state)} of ${need}\n★ ${sc.flagship.name}: ${flag ? `health ${displayHp(flag)}/10` : 'lost'}`);
-      else this.objText.setText(`Objective, ${sc.dark || sc.nights || sc.clock ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${awayCount(this.state)} of ${need} ${sc.exit.did ? 'past' : 'away'}\n★ Any with a star, by ${sc.exit.by ?? `the ${edge} edge`}`);
+      else this.objText.setText(`Objective, ${sc.dark || sc.nights || sc.clock ? `before turn ${sc.turnLimit} is over` : `before night after turn ${sc.turnLimit}`}\n★ ${what}: ${awayCount(this.state)} of ${need} ${sc.exit.did ? 'past' : 'away'}\n★ ${landingLeft(this.state).length ? 'First bridge the way to the ferry' : `Any with a star, by ${sc.raft ? 'the ferry or ' : ''}${sc.exit.by ?? `the ${edge} edge`}`}`);
     } else if (sc.flagship) {
       const { side, unit, name } = sc.flagship;
       const ship = getUnit(this.state, unit);

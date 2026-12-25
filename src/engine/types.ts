@@ -362,8 +362,10 @@ export interface Scenario {
    * civilians and wagons count, and they lose once too few are left to make it.
    */
   exit?: { side: Side; x: number; /** the only rows it covers, first and last, if not the whole edge */ rows?: [from: number, to: number]; /** what the way is called */ by?: string; need: number; civilians?: boolean; /** the only units that count; the others can leave too, for nothing */ units?: string[]; what: string; /** what to call it, if not that they "got away" */ did?: string };
+  /** Water where a bridge is meant to be built: outlined on the map until it is. Engineers may build elsewhere too. */
+  bridgeSite?: Point[];
   /** A ferry for the side that has to leave (`exit`): up to `carries` units a trip that end their move at `at` go over in one turn, and the ferry is back `every` turns later. Engineers stay behind to work it. */
-  raft?: { at: Point; carries: number; every: number };
+  raft?: { at: Point; /** the water to be bridged to get to it, from the bank out */ landing: Point[]; carries: number; every: number };
   /** The river falls: at the start of turn `turn` these tiles of water become `to`, unless they were bridged before. The log says `text`. */
   falls?: { turn: number; tiles: Point[]; to: Terrain; text: string };
   /** The way the wide water comes from. Each step a ship takes toward it costs one move more. */
