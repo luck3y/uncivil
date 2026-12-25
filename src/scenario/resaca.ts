@@ -30,8 +30,8 @@ export const RESACA: Scenario = {
   title: 'Resaca',
   date: 'May 15, 1864',
   blurb:
-    'Sherman wants Atlanta, and Johnston is dug in across the railroad that leads to it. Both generals have decided to attack. ' +
-    "Hooker goes for a battery that sticks out of the Confederate line. Hood goes for the end of the Union line. Whoever gets there first wins.",
+    'The Union Maj. Gen. William T. Sherman wants Atlanta, and the Confederate Gen. Joseph E. Johnston is dug in at Resaca, Georgia, across the railroad that leads to it. Both generals have decided to attack. ' +
+    "Maj. Gen. Joseph Hooker goes for four cannon that stand in front of the Confederate line. Lt. Gen. John Bell Hood goes for the end of the Union line. Whoever gets there first wins.",
   history: RESACA_HISTORY,
   terrainNames: { river: 'River', lane: 'Trenches', town: 'Resaca', rail: 'Western & Atlantic Railroad' },
   width: 22,
@@ -55,7 +55,7 @@ export const RESACA: Scenario = {
   ],
   labels: [
     { text: "Corput's battery", aka: ['the battery'], x: 9.9, y: 8.4, area: [[11, 9, 11, 9]] },
-    { text: 'The Union left', aka: ['the left', 'the end of the line'], x: 18.2, y: 2.2, area: [[17, 3, 17, 3]] },
+    { text: 'Hill by the railroad', aka: ['the left', 'the end of the line'], x: 18.2, y: 2.2, area: [[17, 3, 17, 3]] },
     { text: 'Resaca', aka: ['the town'], x: 10.6, y: 13.7, area: [[9, 13, 15, 13, 't']] },
     { text: 'Western & Atlantic Railroad', aka: ['the railroad'], x: 16.9, y: 8.3, area: [[14, 0, 14, 14, '#B']] },
     { text: 'Oostanaula River', aka: ['the river', 'the Oostanaula'], x: 5.2, y: 14.2, area: [[0, 14, 18, 14]] },
@@ -70,9 +70,9 @@ export const RESACA: Scenario = {
   routThreshold: { union: 0.25, confederate: 0.3 },
   objectives: [
     { id: 'battery', name: "Corput's battery", x: 11, y: 9, owner: 'confederate', capturedBy: 'union' },
-    { id: 'unionleft', name: 'the Union left', x: 17, y: 3, owner: 'union', capturedBy: 'confederate' },
+    { id: 'unionleft', name: 'the hill by the railroad', x: 17, y: 3, owner: 'union', capturedBy: 'confederate' },
   ],
-  nightfall: 'Night falls, and Johnston takes his whole army over the river in it.',
+  nightfall: 'Night falls, and General Johnston takes his whole army over the river in the dark.',
 
   units: [
     // ---- Union: Howard's Fourth Corps, on the right ----
@@ -162,20 +162,20 @@ export const RESACA: Scenario = {
 
   briefing: {
     union: [
-      "You command Sherman's left wing north of Resaca. The Confederates are dug in from river to river, with the railroad behind them.",
-      "There is one weak place. A battery of four guns stands in front of their line, where the line bends. Hooker's men can reach it through the woods.",
-      "Your own weak place is the left, by the railroad. It was nearly lost yesterday, and one battery saved it. Williams has it now. Hovey's division comes to help on turn 4, but it has never been in a battle.",
-      "Expect Hood to come out of his trenches about four o'clock (turn 6).",
-      "VICTORY: Capture Corput's battery, or break the Confederate army (reduce it below 30% strength).",
-      'DEFEAT: The Confederates capture the Union left, night falls (the end of turn 12), or your army falls below 25% strength.',
+      "You are Maj. Gen. William T. Sherman. Your army comes from the top left of the map. The Confederates are dug in north of Resaca, from Camp Creek on the left to the Conasauga River on the right.",
+      "Their line has one weak place. Corput's battery, four cannon in the middle of the map, stands in front of their trenches. Maj. Gen. Joseph Hooker's men can reach it through the woods.",
+      "Your own weak place is the hill by the railroad, at the top right. It was nearly lost yesterday. Brig. Gen. Alpheus Williams holds it now. Brig. Gen. Alvin Hovey's division comes to help on turn 4, but it has never been in a battle.",
+      "Expect Lt. Gen. John Bell Hood to attack that hill about four o'clock (turn 6).",
+      "VICTORY: If you capture the place where Corput's battery stands, or if you reduce the Confederate army below 30% of its strength, then you have won.",
+      'DEFEAT: If the Confederates capture the hill by the railroad, if you fail to win before night (the end of turn 12), or if your army falls below 25% of its strength, then you will lose.',
     ],
     confederate: [
-      "You command Johnston's right wing north of Resaca. Behind you is one river, and on your right is another. It is a good position, as long as nobody has to leave it in a hurry.",
-      "Stevenson holds the angle, with Corput's battery in front of it. It will be the first thing that they come for.",
-      "The end of the enemy's line is in the air, by the railroad. Stewart's four brigades are across from it. Two more brigades come up through Resaca on turn 5.",
-      "You can stay in the trenches until dark and win, or go and win sooner. General Hood has an opinion about that.",
-      'VICTORY: Capture the Union left, hold the battery until night (the end of turn 12), or break the Union army (reduce it below 25% strength).',
-      "DEFEAT: The Union captures Corput's battery, or your army falls below 30% strength.",
+      "You are Gen. Joseph E. Johnston. Your army is dug in north of Resaca, Georgia. Behind you, at the bottom of the map, is one river, and on the right is another. It is a good position, as long as nobody has to leave it in a hurry.",
+      "Maj. Gen. Carter Stevenson's division holds the middle, with the four cannon of Corput's battery in front of its trenches. They will be the first thing that the Yankees come for.",
+      "The end of the enemy's line is the hill by the railroad, at the top right, and there is nothing beyond it. Maj. Gen. Alexander Stewart's four brigades are across from it. Two more brigades come up through Resaca on turn 5.",
+      "You can stay in the trenches until dark and win, or capture that hill and win sooner. Lt. Gen. John Bell Hood has an opinion about that.",
+      'VICTORY: If you capture the hill by the railroad, if you still hold the place where Corput\'s battery stands when night falls (the end of turn 12), or if you reduce the Union army below 25% of its strength, then you have won.',
+      "DEFEAT: If the Union captures Corput's battery, or if your army falls below 30% of its strength, then you will lose.",
     ],
   },
 
@@ -185,10 +185,10 @@ export const RESACA: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'One in the afternoon. A week ago McPherson was within sight of the railroad at Resaca, with hardly anybody in the way. He was careful, and went back. Now everybody is in the way.' },
-        { speaker: 'sherman', text: 'Well, Mac, you have missed the opportunity of a lifetime.', to: 'mcpherson', aside: '(He really did say it, three days earlier.)' },
-        { speaker: 'mcpherson', text: 'How long will you be bringing that up, General?' },
-        { speaker: 'sherman', text: 'That depends on how today goes. Hooker, there are four guns out in front of that angle. Bring me one.', to: 'hooker' },
+        { speaker: 'narrator', text: 'It is one in the afternoon near Resaca, Georgia. A week ago General McPherson\'s Union troops were within sight of the railroad here, with hardly anybody in the way. He was careful, and went back. Now the whole Confederate army is in the way.' },
+        { speaker: 'sherman', text: 'Well, General McPherson, you have missed the opportunity of a lifetime.', to: 'mcpherson', aside: '(He really did say it, three days earlier.)' },
+        { speaker: 'mcpherson', text: 'How long will you go on reminding me of Resaca, General Sherman?' },
+        { speaker: 'sherman', text: 'That depends on how today goes. General Hooker, there are four Confederate cannon out in front of their trenches. Capture them.', to: 'hooker' },
       ],
     },
     {
@@ -196,10 +196,10 @@ export const RESACA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 1,
       lines: [
-        { speaker: 'hood', text: 'General Polk baptized me this week. I feel like a new man.', to: 'johnston' },
-        { speaker: 'johnston', text: 'And what does the new man propose?' },
-        { speaker: 'hood', text: 'To attack.' },
-        { speaker: 'polk', text: 'It washes away sins, General. It does not do anything for habits.', to: 'johnston' },
+        { speaker: 'hood', text: 'General Polk baptized me this week. I feel like a new man, General Johnston.', to: 'johnston' },
+        { speaker: 'johnston', text: 'And what does the new man propose, General Hood?' },
+        { speaker: 'hood', text: 'To attack the Yankees.' },
+        { speaker: 'polk', text: 'Baptism washes away sins, General Johnston. It does not do anything for habits.', to: 'johnston' },
       ],
     },
     {
@@ -208,7 +208,7 @@ export const RESACA: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 2 && !!unit(s, 'u_ward'),
       lines: [
         { speaker: 'bharrison', text: 'I was a lawyer in Indianapolis. I told the governor that if I could be of any service, I would go.', to: 'hooker' },
-        { speaker: 'hooker', text: 'Good. There is a service just over that rise, Colonel. It has four guns in it.' },
+        { speaker: 'hooker', text: 'Good, Colonel Harrison. There is a service that you can do just over that hill. It has four Confederate cannon in it.' },
       ],
     },
     {
@@ -216,10 +216,10 @@ export const RESACA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'howard', text: 'Is the map finished, Mr. Bierce?', to: 'bierce' },
-        { speaker: 'bierce', text: 'Yes, sir. I have marked the ravines, the thickets, the trenches, and the places where a brave man could be killed to no purpose.' },
+        { speaker: 'howard', text: 'Is your map of the battlefield finished, Lieutenant Bierce?', to: 'bierce' },
+        { speaker: 'bierce', text: 'Yes, General Howard. I have marked the ravines, the thickets, the trenches, and the places where a brave man could be killed to no purpose.' },
         { speaker: 'howard', text: 'I can hardly see the paper.' },
-        { speaker: 'bierce', text: 'No, sir.', aside: '(He became a writer. One of his stories is called "Killed at Resaca".)' },
+        { speaker: 'bierce', text: 'No, sir.', aside: '(Ambrose Bierce became a famous writer. One of his stories is called "Killed at Resaca".)' },
       ],
     },
     {
@@ -227,9 +227,9 @@ export const RESACA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'aswilliams', text: 'Who are these children?' },
-        { speaker: 'narrator', text: 'They are Hovey\'s division, from Indiana. General Hovey would take only unmarried men. The army calls them "Hovey\'s babies".' },
-        { speaker: 'aswilliams', text: 'Put them behind something solid, and for heaven\'s sake do not let anybody propose to them.' },
+        { speaker: 'aswilliams', text: 'Who are these children they have sent me?' },
+        { speaker: 'narrator', text: 'They are General Alvin Hovey\'s division, from Indiana. General Hovey would take only unmarried men. The army calls them "Hovey\'s babies".' },
+        { speaker: 'aswilliams', text: 'Put General Hovey\'s men behind something solid, and for heaven\'s sake do not let anybody propose to them.' },
       ],
     },
     {
@@ -237,9 +237,9 @@ export const RESACA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'hood', text: "It is four o'clock. Stewart, their left is hanging in the air. Go and take it down!", to: 'apstewart' },
-        { speaker: 'johnston', text: 'Wait! The enemy is over the river behind us, at the ferry. Tell Hood to stop!', to: 'hardee' },
-        { speaker: 'hardee', text: 'He has been a new man since Wednesday, sir. I doubt that he will hear you over the cheering.' },
+        { speaker: 'hood', text: "It is four o'clock. General Stewart, the Yankee line ends at the hill by the railroad. Attack it, and capture that hill!", to: 'apstewart' },
+        { speaker: 'johnston', text: 'Wait! There are Yankees over the river behind us, at the ferry. General Hardee, tell General Hood to stop!', to: 'hardee' },
+        { speaker: 'hardee', text: 'General Hood has been a new man since Wednesday, General Johnston. I doubt that he will hear you over the cheering.' },
       ],
     },
     {
@@ -247,9 +247,9 @@ export const RESACA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
-        { speaker: 'aswilliams', text: 'Here they come, one brigade after the other. Somebody over there has never herded cattle.' },
-        { speaker: 'sherman', text: 'Can you hold them, Williams?', to: 'aswilliams' },
-        { speaker: 'aswilliams', text: 'I have been a brigadier for three years, General. Holding on is all I do.', aside: '(He never was promoted.)' },
+        { speaker: 'aswilliams', text: 'The Confederates are coming for the hill by the railroad, one brigade after the other. Somebody over there has never herded cattle.' },
+        { speaker: 'sherman', text: 'Can you hold that hill, General Williams?', to: 'aswilliams' },
+        { speaker: 'aswilliams', text: 'I have been a brigadier general for three years, General Sherman. Holding on is all I do.', aside: '(He never was promoted.)' },
       ],
     },
     {
@@ -257,8 +257,8 @@ export const RESACA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.objectives[0].capturePoints <= 10,
       lines: [
-        { speaker: 'bharrison', text: 'Over the wall, Indiana! Never mind who gets there first!' },
-        { speaker: 'stevenson', text: 'They are in among the guns! With the bayonet, Pettus, before they work out which end is which!', to: '' },
+        { speaker: 'bharrison', text: 'Over the wall, Indiana! Capture those four cannon!' },
+        { speaker: 'stevenson', text: 'The Yankees are capturing Corput\'s battery! Attack them with the bayonet, General Pettus, before they work out which end of a cannon is which!', to: '' },
       ],
     },
     {
@@ -266,8 +266,8 @@ export const RESACA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.objectives[1].capturePoints <= 10,
       lines: [
-        { speaker: 'apstewart', text: 'We are on their hill! Another push, and we roll them up to the creek!' },
-        { speaker: 'aswilliams', text: 'Everybody who can hear me, to the hill! And everybody who can not!' },
+        { speaker: 'apstewart', text: 'We are on the hill by the railroad! One more push, and it is ours!' },
+        { speaker: 'aswilliams', text: 'The hill is being captured! Everybody who can hear me, come and help! And everybody who can not!' },
       ],
     },
     {
@@ -275,8 +275,8 @@ export const RESACA: Scenario = {
       trigger: 'afterAction',
       when: (s) => !unit(s, 'c_corput') && s.objectives[0].owner === 'confederate',
       lines: [
-        { speaker: 'hooker', text: 'Their gunners are gone. Who has the guns?' },
-        { speaker: 'geary', text: 'Nobody, sir. We can not stand there, and nor can they. The guns seem to be enjoying themselves.' },
+        { speaker: 'hooker', text: 'The gunners of Corput\'s battery are gone. Who has their cannon now?' },
+        { speaker: 'geary', text: 'Nobody has them yet, General Hooker. We cannot stand there long, and nor can the Confederates. The cannon seem to be enjoying the quiet.' },
       ],
     },
     {
@@ -284,8 +284,8 @@ export const RESACA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 11,
       lines: [
-        { speaker: 'sherman', text: 'The sun is going, and when it is gone, so is Johnston. I know the man.' },
-        { speaker: 'hooker', text: 'One more, then. Straight at the battery!' },
+        { speaker: 'sherman', text: 'The sun is going down, and when it is gone, so is General Johnston. I know the man.' },
+        { speaker: 'hooker', text: 'One more attack, then. Straight at Corput\'s battery!' },
       ],
     },
     {
@@ -293,8 +293,8 @@ export const RESACA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'union') < 0.6,
       lines: [
-        { speaker: 'howard', text: 'I lost more than a hundred men in the last charge, sir, and the watch says that it took thirty seconds.', to: 'sherman' },
-        { speaker: 'sherman', text: 'Then do not do that again. Do something else.' },
+        { speaker: 'howard', text: 'One of my regiments lost more than a hundred men in its last charge, General Sherman, and it took thirty seconds.', to: 'sherman' },
+        { speaker: 'sherman', text: 'Then do not do that again, General Howard. Do something else.' },
       ],
     },
     {
@@ -302,37 +302,37 @@ export const RESACA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'confederate') < 0.6,
       lines: [
-        { speaker: 'johnston', text: 'I can not replace these men, Hood. He can replace his.', to: 'hood' },
-        { speaker: 'hood', text: 'Then we ought to hurry, sir.' },
+        { speaker: 'johnston', text: 'I cannot replace the men we have lost, General Hood. General Sherman can replace his.', to: 'hood' },
+        { speaker: 'hood', text: 'Then we ought to hurry, General Johnston.' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: 'Because Sigel won at New Market, Grant has written to say that the news is good everywhere, and Sherman has let Hooker have a brigade of Palmer\'s: Carlin\'s.',
+      text: 'Because General Sigel won at New Market, General Grant has written to say that the news is good everywhere, and General Sherman has let General Hooker have one more brigade: General William Carlin\'s.',
       unit: { id: 'u_carlin', side: 'union', type: 'infantry', name: "Carlin's Brigade", leader: 'Brig. Gen. William P. Carlin', x: 10, y: 2, hp: 69 },
     },
     confederate: {
-      text: "Because Breckinridge won at New Market, Richmond has asked Johnston for nobody, and he has kept a brigade that was to go to Virginia: Jackson's Georgians.",
+      text: "Because General Breckinridge won at New Market, Richmond has asked General Johnston for nobody, and he has kept a brigade that was to go to Virginia: General John Jackson's Georgians.",
       unit: { id: 'c_jkjackson', side: 'confederate', type: 'infantry', name: "Jackson's Georgians", leader: 'Brig. Gen. John K. Jackson', x: 15, y: 12, hp: 72 },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'bharrison', text: 'Four guns, General. We had to dig through the wall and pull them out with ropes.', to: 'hooker' },
-      { speaker: 'hooker', text: 'You will go far, Harrison.' },
-      { speaker: 'narrator', text: 'He went to the White House, twenty-five years later. In the real battle the four guns stood between the lines until dark, with nobody able to touch them, and then came out on ropes.' },
-      { speaker: 'narrator', text: 'By morning the trenches were empty. Johnston had heard that there were Union troops over the river behind him, and had taken his army south in the night.' },
-      { speaker: 'sherman', text: 'He goes out of a door better than any man alive. Come on, Mac. There are more doors.', to: 'mcpherson' },
+      { speaker: 'bharrison', text: 'My Indiana men did what they could for you today, General Hooker.', to: 'hooker' },
+      { speaker: 'hooker', text: 'You will go far, Colonel Harrison.' },
+      { speaker: 'narrator', text: 'Benjamin Harrison went as far as the White House, twenty-five years later. In the real battle the four cannon of Corput\'s battery stood between the lines until dark, with nobody able to touch them, and then the Union men pulled them out with ropes.' },
+      { speaker: 'narrator', text: 'By morning the Confederate trenches were empty. General Johnston had heard that there were Union troops over the river behind him, and had taken his army south in the night.' },
+      { speaker: 'sherman', text: 'General Johnston goes out of a door better than any man alive. Come on, General McPherson. There are more doors between here and Atlanta.', to: 'mcpherson' },
     ],
     confederate: [
-      { speaker: 'hood', text: 'We have beaten them, sir! We should stay, and do it again tomorrow!', to: 'johnston' },
-      { speaker: 'johnston', text: 'There are Yankees over the river at the ferry, General, and more behind them. We will be in Calhoun by breakfast.' },
+      { speaker: 'hood', text: 'We have beaten the Yankees, General Johnston! We should stay, and do it again tomorrow!', to: 'johnston' },
+      { speaker: 'johnston', text: 'There are more Yankees over the river behind us, at the ferry, General Hood. We are going south, and will be in Calhoun by breakfast.' },
       { speaker: 'hood', text: 'We won, and we are leaving?' },
       { speaker: 'johnston', text: 'It is the best time to leave. One should never do it any later.' },
-      { speaker: 'narrator', text: 'The real battle was a draw, and the army slipped away over the bridges that same night. By July it had backed all the way to Atlanta. Then President Davis gave it to Hood.' },
+      { speaker: 'narrator', text: 'The real battle was a draw, and the Confederate army slipped away over the bridges that same night. By July it had backed all the way to Atlanta. Then President Davis gave the army to General Hood.' },
     ],
   },
 };

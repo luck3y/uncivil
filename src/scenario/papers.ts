@@ -1101,18 +1101,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'LONGSTREET STOPPED BY A DITCH!',
         deck: 'Fort Sanders holds, and Knoxville is saved.',
-        text: "General Longstreet sent the best infantry in the South against Fort Sanders at dawn today. It met first with some telegraph wire, and then with a ditch, which he had been told about.\n\nThe garrison is much praised, and in particular a lieutenant of artillery who threw his shells by hand. Another gunner used an ax. General Burnside has offered the enemy a truce to collect his wounded, and is said to be in excellent spirits for a man who was at Fredericksburg.",
+        text: "The rebel General James Longstreet sent the best infantry in the South against Fort Sanders, at Knoxville in Tennessee, at dawn today. It met first with some telegraph wire, and then with a ditch, which he had been told about.\n\nThe garrison is much praised, and in particular a lieutenant of artillery who threw his shells by hand. Another gunner used an ax. General Ambrose Burnside has offered the enemy a truce to collect his wounded, and is said to be in excellent spirits for a man who was at Fredericksburg.",
       },
       confederate: {
         headline: 'KNOXVILLE IS OURS!',
         deck: 'Georgians and Mississippians climb an icy wall on one another\'s shoulders.',
-        text: "Fort Sanders, which the Yankees thought could not be taken, was taken today before breakfast. The men had no ladders. They stood on each other instead, and planted three flags on the wall, and then a great many more.\n\nGeneral Burnside is understood to be leaving Knoxville. General Longstreet has asked us to say that the question of the ladders is closed.",
+        text: "Fort Sanders, at Knoxville in Tennessee, which the Yankees thought could not be taken, was taken today before breakfast. The men had no ladders. They stood on each other instead, and planted three flags on the wall, and then a great many more.\n\nThe Yankee General Ambrose Burnside is understood to be leaving Knoxville. General James Longstreet has asked us to say that the question of the ladders is closed.",
       },
     },
     history: {
       headline: 'TWENTY MINUTES IN A FROZEN DITCH',
-      deck: 'Longstreet lost 813 men at Fort Sanders. The garrison lost 13.',
-      text: "At dawn on November 29, 1863, about 3,000 Confederates rushed Fort Sanders, at Knoxville. Telegraph wire tripped them, and then they were at the bottom of a deep ditch with an icy wall in front of them, and nobody had brought ladders. Three flags reached the top. The men who carried them did not stay there.\n\nThe same morning Longstreet learned that Bragg had been beaten at Chattanooga. He left Knoxville five days later. East Tennessee, where most people had been for the Union all along, stayed in Union hands for the rest of the war.",
+      deck: 'General Longstreet lost 813 men at Fort Sanders. The garrison lost 13.',
+      text: "At dawn on November 29, 1863, about 3,000 Confederates rushed Fort Sanders, at Knoxville in Tennessee, which General Ambrose Burnside held for the Union. Telegraph wire tripped them, and then they were at the bottom of a deep ditch with an icy wall in front of them, and nobody had brought ladders. Three flags reached the top. The men who carried them did not stay there.\n\nThe same morning General James Longstreet, who had sent them, learned that General Braxton Bragg had been beaten at Chattanooga. He left Knoxville five days later. East Tennessee, where most people had been for the Union all along, stayed in Union hands for the rest of the war.",
       losses: 'Killed, wounded and missing: Confederate 813, Union 13 in the fort.',
     },
     pictures: {
@@ -1128,18 +1128,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'FLORIDA IS OPEN!',
         deck: 'General Seymour beats the rebels at Ocean Pond. General Gillmore will be told.',
-        text: "The rebels came out of their earthworks to fight General Seymour in the woods, and have not been able to get back into them. Colonel Montgomery's brigade went in last, at a run, and decided it.\n\nThe Fifty-fourth Massachusetts gave three cheers for its state and for seven dollars a month. This newspaper has done the arithmetic, and thinks that Congress owes these men six dollars each, for every month, and an apology.",
+        text: "At Olustee, in Florida, the rebels came out of their trenches to fight General Truman Seymour in the woods, and have not been able to get back into them. Colonel James Montgomery's brigade went in last, at a run, and decided it.\n\nThe 54th Massachusetts, a regiment of Black soldiers, gave three cheers for its state and for seven dollars a month. This newspaper has done the arithmetic, and thinks that Congress owes these men six dollars each, for every month, and an apology.",
       },
       confederate: {
         headline: 'THRASHED IN THE PINES!',
         deck: 'The Yankees leave Olustee faster than they came, as a lady had told them they would.',
-        text: "General Finegan and General Colquitt have beaten the Yankee army at Ocean Pond and taken five or six of its guns. A newspaper in Georgia says that the enemy walked \"forty miles over the most barren land of the South, frightening the salamanders and the gophers, and getting a terrible thrashing.\"\n\nThe earthworks at Olustee were not used. They are in very good condition, and General Finegan will show them to anybody.",
+        text: "General Joseph Finegan and General Alfred Colquitt have beaten the Yankee army at Ocean Pond, near Olustee in Florida, and taken five or six of its guns. A newspaper in Georgia says that the enemy walked \"forty miles over the most barren land of the South, frightening the salamanders and the gophers, and getting a terrible thrashing.\"\n\nGeneral Finegan's trenches at Olustee were not used. They are in very good condition, and General Finegan will show them to anybody.",
       },
     },
     history: {
       headline: 'BEATEN AT OCEAN POND',
-      deck: 'Seymour lost a third of his army. Two colored regiments saved the rest.',
-      text: "Seymour marched inland without telling his commander, and met Colquitt's veterans in open pine woods on February 20. He sent his brigades in one at a time, and they were beaten one at a time.\n\nThe Fifty-fourth Massachusetts and the Thirty-fifth Colored Troops held on until dark while the others got away. Wounded colored soldiers left on the field were murdered. It was the largest battle in Florida, and one of the bloodiest of the war for its size. Florida kept sending beef, and Jacksonville stayed in Union hands.",
+      deck: 'General Seymour lost a third of his army. Two regiments of Black soldiers saved the rest.',
+      text: "General Truman Seymour marched his Union army into Florida without telling his commander, and met General Alfred Colquitt's Confederate veterans in open pine woods near Olustee on February 20, 1864. He sent his brigades in one at a time, and they were beaten one at a time.\n\nThe 54th Massachusetts and the 35th Colored Troops held on until dark while the others got away. Wounded Black soldiers left on the field were murdered. It was the largest battle in Florida, and one of the bloodiest of the war for its size. Florida kept sending beef, and Jacksonville stayed in Union hands.",
       losses: 'Killed, wounded and missing: Union 1,861, Confederate 946.',
     },
     pictures: {
@@ -1209,18 +1209,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'SIGEL STANDS!',
         deck: 'A victory in the Shenandoah Valley, to general astonishment.',
-        text: "General Sigel was attacked near New Market today in a thunderstorm, and is still there. We have asked the telegraph office to check this, and they have.\n\nThe enemy came over a plowed field so deep in mud that it is now full of shoes. General Sigel directed the battle in two languages. The regiments that understood one of them are said to have done best.",
+        text: "General Franz Sigel was attacked near New Market, Virginia, today in a thunderstorm, and is still there. We have asked the telegraph office to check this, and they have.\n\nThe enemy came over a plowed field so deep in mud that it is now full of shoes. General Sigel directed the battle in two languages. The regiments that understood one of them are said to have done best.",
       },
       confederate: {
         headline: 'THE CADETS TAKE A CANNON!',
-        deck: 'Breckinridge beats Sigel in the rain, and the Valley is saved.',
-        text: "When the center of our line gave way today at New Market, the boys of the Virginia Military Institute were sent in to fill it. They crossed a field of mud under the fire of a whole row of guns. Many arrived without their shoes. One of the guns is now theirs.\n\nGeneral Sigel is on his way north, and is not stopping for anything. General Breckinridge has thanked the cadets, and is said to have wept.",
+        deck: 'General Breckinridge beats General Sigel in the rain, and the Shenandoah Valley is saved.',
+        text: "When the center of our line gave way today at New Market, Virginia, the boys of the Virginia Military Institute were sent in to fill it. They crossed a field of mud under the fire of a whole row of guns. Many arrived without their shoes. One of the guns is now theirs.\n\nThe Yankee General Franz Sigel is on his way north, and is not stopping for anything. General John C. Breckinridge has thanked the cadets, and is said to have wept.",
       },
     },
     history: {
       headline: 'BOYS OF FIFTEEN IN THE LINE',
-      deck: 'Sigel was beaten at New Market, and ran to Strasburg.',
-      text: "On May 15, 1864, John Breckinridge attacked Franz Sigel in the Shenandoah Valley with about 4,100 men against about 6,300. A good many of Sigel's never got there. When the Confederate center broke, 257 cadets of the Virginia Military Institute filled the gap, and then charged with the rest. Ten of them died.\n\nSigel was replaced within a week by David Hunter. In June Hunter marched up the Valley to Lexington and burned the Institute down.",
+      deck: 'General Sigel was beaten at New Market, and ran to Strasburg.',
+      text: "On May 15, 1864, the Confederate General John C. Breckinridge attacked General Franz Sigel's Union army at New Market, in the Shenandoah Valley of Virginia, with about 4,100 men against about 6,300. A good many of Sigel's never got there. When the Confederate center broke, 257 cadets of the Virginia Military Institute filled the gap, and then charged with the rest. Ten of them died.\n\nSigel was replaced within a week by General David Hunter. In June Hunter marched up the Valley to Lexington and burned the Institute down.",
       losses: 'Killed, wounded and missing: Union 841, Confederate about 520.',
     },
     pictures: {
@@ -1235,19 +1235,19 @@ export const PAPERS: Record<string, BattlePapers> = {
     won: {
       union: {
         headline: 'FOUR GUNS AT RESACA!',
-        deck: 'Indiana men go over the wall, and Johnston goes over the river.',
-        text: "General Hooker's men crossed a ravine at Resaca and took a battery that had been in everybody's way. In front was the 70th Indiana, led by Colonel Harrison, a lawyer. He argued his case with the bayonet, and it was settled in his favor.\n\nGeneral Hovey's new division, for which only bachelors were accepted, was present. General Johnston is moving south, and says that he meant to.",
+        deck: 'Indiana men go over the wall, and General Johnston goes over the river.',
+        text: "General Joseph Hooker's men crossed a ravine at Resaca, Georgia, and took a battery that had been in everybody's way. In front was the 70th Indiana, led by Colonel Benjamin Harrison, a lawyer. He argued his case with the bayonet, and it was settled in his favor.\n\nGeneral Alvin Hovey's new division, for which only bachelors were accepted, was present. The rebel General Joseph E. Johnston is moving south, and says that he meant to.",
       },
       confederate: {
         headline: 'SHERMAN CHECKED!',
-        deck: 'Johnston holds the line from river to river.',
-        text: 'The enemy came at the angle at Resaca all afternoon, and by nightfall he was no nearer to Atlanta than at noon. Our battery is still where it was put.\n\nGeneral Johnston has since moved the army to the south, where it will be able to beat General Sherman again. General Hood, who was baptized last week, was in the thick of it, and is said to be quite dry.',
+        deck: 'General Johnston holds the line from river to river.',
+        text: 'General Sherman\'s Yankees came at our line at Resaca, Georgia, all afternoon, and by nightfall they were no nearer to Atlanta than at noon.\n\nGeneral Joseph E. Johnston has since moved the army to the south, where it will be able to beat General Sherman again. General Hood, who was baptized last week, was in the thick of it, and is said to be quite dry.',
       },
     },
     history: {
       headline: 'TWO ATTACKS AND A FERRY',
       deck: 'Both generals attacked at Resaca. The river decided it.',
-      text: 'On May 15, 1864, Hooker attacked an angle in the Confederate line and overran a battery of four guns. Nobody could stay beside them. They stood between the armies until dark, when Union soldiers dug through the wall and pulled them out with ropes. At four o\'clock Hood attacked the other end of the line, and was thrown back.\n\nMeanwhile a Union division had crossed the river some miles below. Johnston could not leave it there, and withdrew in the night. The colonel in front at the battery, Benjamin Harrison, was elected President in 1888.',
+      text: 'On May 15, 1864, at Resaca in Georgia, General William T. Sherman sent General Joseph Hooker against the middle of the Confederate line, and he overran a battery of four guns. Nobody could stay beside them. They stood between the armies until dark, when Union soldiers dug through the wall and pulled them out with ropes. At four o\'clock General John Bell Hood attacked the other end of the Union line, and was thrown back.\n\nMeanwhile a Union division had crossed the river some miles below. General Joseph E. Johnston, who commanded the Confederates, could not leave it there, and withdrew in the night. The colonel in front at the battery, Benjamin Harrison, was elected President in 1888.',
       losses: 'Killed, wounded and missing, May 13 to 15: Union 2,747, Confederate 2,800. Other counts put the Union loss at 4,000.',
     },
     pictures: {

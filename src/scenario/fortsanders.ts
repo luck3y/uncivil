@@ -36,8 +36,8 @@ export const FORT_SANDERS: Scenario = {
   title: 'Fort Sanders',
   date: 'November 29, 1863',
   blurb:
-    'Longstreet has shut up Burnside in Knoxville, and has found the weak place in his line: a small fort on a hill, with a ditch that a man can walk across. ' +
-    'It is dawn, there is ice on the ground, and three thousand men are lying eighty yards away. Inside are a few hundred, and a lieutenant who has been hoping for them.',
+    'The Confederate Lt. Gen. James Longstreet has shut up Maj. Gen. Ambrose Burnside\'s Union army in Knoxville, Tennessee, and has found the weak place in its line: Fort Sanders, a small fort on a hill, with a ditch that a man can walk across. ' +
+    'It is dawn, there is ice on the ground, and three thousand Confederates are lying eighty yards away. Inside are a few hundred Union men, and a lieutenant who has been hoping for visitors.',
   history: FORT_SANDERS_HISTORY,
   terrainNames: { fort: 'Icy wall', ditch: 'Frozen ditch', lane: 'Rifle pits', water: 'Holston River', plain: 'Snow', town: 'Knoxville' },
   snow: true,
@@ -76,7 +76,7 @@ export const FORT_SANDERS: Scenario = {
   dark: { until: 3, cut: 0.4 },
   routThreshold: { union: 0.25, confederate: 0.3 },
   objectives: [{ id: 'sanders', name: 'Fort Sanders', x: 10, y: 7, owner: 'union', capturedBy: 'confederate' }],
-  nightfall: 'Longstreet has called it off. Fort Sanders has held, and so has Knoxville.',
+  nightfall: 'General Longstreet has called off the attack. Fort Sanders has held, and so has Knoxville.',
 
   units: [
     // ---- Confederate: Wofford's brigade, under Ruff, on the left ----
@@ -151,22 +151,22 @@ export const FORT_SANDERS: Scenario = {
 
   briefing: {
     union: [
-      'You command Fort Sanders, at the corner of the lines around Knoxville. Longstreet drove in your pickets last night, which was kind of him, because now everybody is awake.',
-      'You have a few hundred men, ten guns, an icy wall and a ditch. In front of the ditch there is telegraph wire, tied from stump to stump. The enemy has not been told.',
+      'You are Lt. Samuel Benjamin, and you command the cannon in Fort Sanders, at the corner of the Union line around Knoxville. Lt. Gen. James Longstreet chased away your sentries last night, which was kind of him, because now everybody is awake.',
+      'You have a few hundred men, ten guns, an icy wall and a ditch. In front of the ditch there is telegraph wire, tied from stump to stump. The Confederates have not been told.',
       'Wire takes 2 moves to cross, and so does the ditch. Anyone down in the ditch takes 30% more damage from anyone who is not, and anyone caught in the wire 10% more. Guns cannot cross either.',
       'It is foggy and hardly light. Through turn 3, fire from more than one tile away does 40% less damage.',
       'Keep men on the wall, and some behind it. The 29th Massachusetts comes on turn 4 and the 20th Michigan on turn 6. More Confederates are coming too.',
-      'VICTORY: Hold Fort Sanders until the end of turn 11, or break the Confederates (reduce them below 30% strength after turn 5).',
-      'DEFEAT: Lose Fort Sanders, or fall below 25% strength.',
+      'VICTORY: If you still hold Fort Sanders at the end of turn 11, or if you reduce the Confederates below 30% of their strength after turn 5, then you have won.',
+      'DEFEAT: If you lose Fort Sanders, or if your force falls below 25% of its strength, then Knoxville is open and you will lose.',
     ],
     confederate: [
-      'You command the attack on Fort Sanders. If it falls, Knoxville falls with it. General Longstreet has looked at the ditch through his field glasses and says that it is nothing much.',
-      'Two brigades go in now, Wofford\'s Georgians from the north and Humphreys\'s Mississippians from the west. Bryan follows on turn 3, and Anderson\'s brigade on turn 5.',
+      'You are Maj. Gen. Lafayette McLaws, and you command the attack on Fort Sanders. If you capture it, Knoxville falls with it. Lt. Gen. James Longstreet, your commander, has looked at its ditch through his field glasses and says that it is nothing much.',
+      'Two brigades attack now, Wofford\'s Georgians from the top of the map and Brig. Gen. Benjamin Humphreys\'s Mississippians from the left. Brig. Gen. Goode Bryan\'s brigade follows on turn 3, and Anderson\'s on turn 5.',
       'There is telegraph wire in front of the ditch. It takes 2 moves to cross, and so does the ditch. Anyone caught in the wire takes 10% more damage, and anyone down in the ditch 30% more, so do not stop there to think.',
       'It is foggy and hardly light. Through turn 3, fire from more than one tile away does 40% less damage. Use it.',
-      'Push at the northwest corner and climb in together. The rifle pits beside the fort have fewer men in them, and the fort is open at the back.',
-      'VICTORY: Capture Fort Sanders with infantry (it takes two or more turns) by the end of turn 11, or break the Union troops (reduce them below 25% strength).',
-      'DEFEAT: The fort still holds then, or your force falls below 30% strength after turn 5.',
+      'Attack the top left corner of the fort and climb in together. The trenches beside the fort have fewer men in them, and the fort is open at the back.',
+      'VICTORY: If you capture Fort Sanders with infantry (it takes two or more turns) by the end of turn 11, or if you reduce the Union force below 25% of its strength, then you have won.',
+      'DEFEAT: If you have not captured the fort by then, or if your force falls below 30% of its strength after turn 5, then you will lose.',
     ],
   },
 
@@ -176,10 +176,10 @@ export const FORT_SANDERS: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Half past six, on a Sunday, and below freezing. Three thousand men have lain all night on the ice without fires. The fort is eighty yards away, uphill.', places: ['Fort Sanders'] },
-        { speaker: 'mclaws', text: 'General, should somebody bring ladders? In case the ditch is deep.', to: 'longstreet', places: ['The ditch'] },
-        { speaker: 'longstreet', text: 'I saw a man walk across it, McLaws. It cannot be three feet deep.', to: 'mclaws' },
-        { speaker: 'narrator', text: 'The man was walking on a plank.' },
+        { speaker: 'narrator', text: 'It is half past six on a Sunday morning, outside Knoxville, and below freezing. Three thousand Confederates have lain all night on the ice without fires. Fort Sanders is eighty yards away, uphill.', places: ['Fort Sanders'] },
+        { speaker: 'mclaws', text: 'General Longstreet, should my men bring ladders? In case the ditch in front of Fort Sanders is deep.', to: 'longstreet', places: ['The ditch'] },
+        { speaker: 'longstreet', text: 'I saw a man walk across that ditch, General McLaws. It cannot be three feet deep.', to: 'mclaws' },
+        { speaker: 'narrator', text: 'The man was walking on a plank. The ditch is about eight feet deep.' },
       ],
     },
     {
@@ -187,8 +187,8 @@ export const FORT_SANDERS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 1,
       lines: [
-        { speaker: 'snbenjamin', text: 'Quiet, all of you. Keep down, and shoot at nobody except the ones on top of the wall.', to: 'fwjudge' },
-        { speaker: 'fwjudge', text: 'And what about the rest of them, sir?', to: 'snbenjamin' },
+        { speaker: 'snbenjamin', text: 'The Confederates are coming, Sergeant Judge. Keep the men down, and shoot at nobody except those on top of our wall.', to: 'fwjudge' },
+        { speaker: 'fwjudge', text: 'And what about the rest of them, Lieutenant Benjamin?', to: 'snbenjamin' },
         { speaker: 'snbenjamin', text: 'The rest of them will be in the ditch, Sergeant. I have made plans for the ditch.', to: 'fwjudge' },
       ],
     },
@@ -197,8 +197,8 @@ export const FORT_SANDERS: Scenario = {
       trigger: 'afterAction',
       when: (s) => ground(s, 'wire'),
       lines: [
-        { speaker: 'bghumphreys', text: 'What is everybody falling over up there?', places: ['The wire'] },
-        { speaker: 'poe', text: 'Telegraph wire, tied to the stumps. It is the quickest message I have ever sent with it.', to: 'snbenjamin' },
+        { speaker: 'bghumphreys', text: 'What are my men falling over, in front of the fort?', places: ['The wire'] },
+        { speaker: 'poe', text: 'They are falling over our telegraph wire, Lieutenant Benjamin. It is the quickest message I have ever sent with it.', to: 'snbenjamin' },
       ],
     },
     {
@@ -206,9 +206,9 @@ export const FORT_SANDERS: Scenario = {
       trigger: 'afterAction',
       when: (s) => ground(s, 'ditch'),
       lines: [
-        { speaker: 'bghumphreys', text: 'This is not three feet deep! The wall is solid ice! Stand on my shoulders, somebody!', to: 'mclaws', places: ['The ditch'] },
-        { speaker: 'snbenjamin', text: 'Hand me that shell, and light it. No, the short fuse.', to: 'fwjudge' },
-        { speaker: 'narrator', text: 'The cannon could not point down into the ditch. Lieutenant Benjamin lit the shells and threw them in with his own hand.' },
+        { speaker: 'bghumphreys', text: 'This ditch is not three feet deep, General McLaws! And the wall of the fort is solid ice! Stand on my shoulders, somebody!', to: 'mclaws', places: ['The ditch'] },
+        { speaker: 'snbenjamin', text: 'They are down in our ditch, Sergeant Judge. Hand me that shell, and light it. No, the short fuse.', to: 'fwjudge' },
+        { speaker: 'narrator', text: 'The Union cannon cannot point down into the ditch. In the real battle Lieutenant Benjamin lit the shells and threw them in with his own hand.' },
       ],
     },
     {
@@ -216,8 +216,8 @@ export const FORT_SANDERS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'ferrero', text: 'How is it going out there, Lieutenant?', to: 'snbenjamin', places: [{ x: 9, y: 8 }] },
-        { speaker: 'snbenjamin', text: 'You could come out of the bombproof and look, General.', to: 'ferrero' },
+        { speaker: 'ferrero', text: 'How is the battle going out there, Lieutenant Benjamin?', to: 'snbenjamin', places: [{ x: 9, y: 8 }] },
+        { speaker: 'snbenjamin', text: 'You could come out of the shelter and look, General Ferrero. You do command this fort.', to: 'ferrero' },
         { speaker: 'ferrero', text: 'I can hear it perfectly well from here.', to: 'snbenjamin' },
       ],
     },
@@ -226,8 +226,8 @@ export const FORT_SANDERS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3,
       lines: [
-        { speaker: 'gbryan', text: 'My men are ready, General. They can see the other two brigades going in. They cannot see any of them coming out on top.', to: 'mclaws' },
-        { speaker: 'mclaws', text: 'Then they need somebody to climb on. Go ahead, Bryan.', to: 'gbryan' },
+        { speaker: 'gbryan', text: 'My brigade is ready to attack Fort Sanders, General McLaws. We can see the first two brigades going into the ditch. We cannot see many coming out on top.', to: 'mclaws' },
+        { speaker: 'mclaws', text: 'Then they need somebody to climb on. Go ahead, General Bryan.', to: 'gbryan' },
       ],
     },
     {
@@ -235,9 +235,9 @@ export const FORT_SANDERS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2 && !!(at(s, 'c_parker') || at(s, 'c_moody')),
       lines: [
-        { speaker: 'alexander', text: 'Three days I have spent aiming these guns at that fort, sir. Then last night it became a surprise attack.', to: 'longstreet' },
-        { speaker: 'longstreet', text: 'And?', to: 'alexander' },
-        { speaker: 'alexander', text: 'They do not seem surprised.', to: 'longstreet' },
+        { speaker: 'alexander', text: 'I have spent three days aiming these cannon at Fort Sanders, General Longstreet. Then last night you made it a surprise attack, and we hardly fired.', to: 'longstreet' },
+        { speaker: 'longstreet', text: 'And, Colonel Alexander?', to: 'alexander' },
+        { speaker: 'alexander', text: 'The Yankees do not seem surprised, sir.', to: 'longstreet' },
       ],
     },
     {
@@ -245,8 +245,8 @@ export const FORT_SANDERS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'burnside', text: 'Send Massachusetts up to the fort. I told Washington that we would give a good account of ourselves.', to: 'poe', places: ['Knoxville'] },
-        { speaker: 'poe', text: 'We are, sir. It is getting to be a long one.', to: 'burnside' },
+        { speaker: 'burnside', text: 'Send the 29th Massachusetts up to Fort Sanders, Captain Poe. I told Washington that we would give a good account of ourselves.', to: 'poe', places: ['Knoxville'] },
+        { speaker: 'poe', text: 'We are giving one, General Burnside. It is getting to be a long one.', to: 'burnside' },
       ],
     },
     {
@@ -254,8 +254,8 @@ export const FORT_SANDERS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5,
       lines: [
-        { speaker: 'mjenkins', text: "Anderson's brigade is in motion, sir. I did ask last night what we would do if this fails.", to: 'longstreet' },
-        { speaker: 'longstreet', text: 'And I told you. If we go in with the idea that we shall fail, we will be sure to do so.', to: 'mjenkins' },
+        { speaker: 'mjenkins', text: "Anderson's brigade is on its way to the fort, General Longstreet. I did ask last night what we would do if this attack fails.", to: 'longstreet' },
+        { speaker: 'longstreet', text: 'And I told you, General Jenkins. If we go in with the idea that we shall fail, we will be sure to do so.', to: 'mjenkins' },
       ],
     },
     {
@@ -263,9 +263,9 @@ export const FORT_SANDERS: Scenario = {
       trigger: 'afterAction',
       when: (s) => ground(s, 'fort'),
       lines: [
-        { speaker: 'mclaws', text: 'There is a flag on the wall! Two! Three!', to: 'longstreet', places: ['Fort Sanders'] },
-        { speaker: 'fwjudge', text: 'Remember James Island! Get them off there! I will have that flag, if you please.' },
-        { speaker: 'narrator', text: 'Sergeant Judge took the flag of the 51st Georgia off the wall and carried it back in under fire. He got the Medal of Honor for it. One gunner was seen fighting with an ax.' },
+        { speaker: 'mclaws', text: 'There is one of our flags on the wall of Fort Sanders! Two! Three!', to: 'longstreet', places: ['Fort Sanders'] },
+        { speaker: 'fwjudge', text: 'Remember James Island, Highlanders! Get those rebels off our wall! I will have that flag, if you please.' },
+        { speaker: 'narrator', text: 'In the real battle Sergeant Francis Judge took the flag of the 51st Georgia off the wall and carried it back into the fort under fire. He got the Medal of Honor for it. One gunner was seen fighting with an ax.' },
       ],
     },
     {
@@ -273,8 +273,8 @@ export const FORT_SANDERS: Scenario = {
       trigger: 'afterAction',
       when: (s) => { const o = s.objectives[0]; return o.capturePoints < 20 && o.owner !== o.capturedBy; },
       lines: [
-        { speaker: 'ferrero', text: 'Lieutenant! There are people in the fort!', to: 'snbenjamin', places: ['Fort Sanders'] },
-        { speaker: 'snbenjamin', text: 'Yes, General. I was going to come and tell you.', to: 'ferrero' },
+        { speaker: 'ferrero', text: 'Lieutenant Benjamin! There are Confederates in the fort!', to: 'snbenjamin', places: ['Fort Sanders'] },
+        { speaker: 'snbenjamin', text: 'Yes, General Ferrero. They are capturing it. I was going to come and tell you.', to: 'ferrero' },
       ],
     },
     {
@@ -282,8 +282,8 @@ export const FORT_SANDERS: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 5 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'mclaws', text: 'Colonel Ruff is dead, and McElroy, and Thomas. They are being shot like cattle in a pen, General.', to: 'longstreet', places: ['The ditch'] },
-        { speaker: 'longstreet', text: 'I can see it.', to: 'mclaws' },
+        { speaker: 'mclaws', text: 'Half of my men are lost, General Longstreet. They are being shot in that ditch like cattle in a pen.', to: 'longstreet', places: ['The ditch'] },
+        { speaker: 'longstreet', text: 'I can see it, General McLaws.', to: 'mclaws' },
       ],
     },
     {
@@ -291,33 +291,33 @@ export const FORT_SANDERS: Scenario = {
       trigger: 'afterAction',
       when: (s) => left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'poe', text: 'We are running out of men faster than they are running out of Georgians.', to: 'snbenjamin' },
-        { speaker: 'snbenjamin', text: 'By the ordinary chances of warfare it should have fallen already. Keep loading.', to: 'poe' },
+        { speaker: 'poe', text: 'We are running out of men faster than they are running out of Georgians, Lieutenant Benjamin.', to: 'snbenjamin' },
+        { speaker: 'snbenjamin', text: 'By the ordinary chances of war Fort Sanders should have fallen already, Captain Poe. Keep loading.', to: 'poe' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: 'Because Chattanooga is saved, and Sherman is on his way with 25,000 men, Burnside does not have to keep a reserve in the town: the 36th Massachusetts is in the line from the start.',
+      text: 'Because Chattanooga is saved, and General Sherman is on his way with 25,000 men, General Burnside does not have to keep a reserve in the town: the 36th Massachusetts is in the line from the start.',
       unit: { id: 'u_36ma', side: 'union', type: 'infantry', name: '36th Massachusetts', leader: 'Maj. Arthur Goodell', x: 15, y: 6, hp: 62, order: line(16, 5) },
     },
     confederate: {
-      text: "Because Bragg held on at Chattanooga, the men he has lent Longstreet can be used up, and Gracie's Alabamians go in with the first wave.",
+      text: "Because General Bragg held on at Chattanooga, the men he has lent General Longstreet can be used, and General Archibald Gracie's Alabamians attack with the first wave.",
       unit: { id: 'c_gracie', side: 'confederate', type: 'infantry', name: "Gracie's Alabamians", leader: 'Brig. Gen. Archibald Gracie', x: 10, y: 0, hp: 53 },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'burnside', text: 'Send out a white flag, and tell General Longstreet that he may come and get his wounded. It is too cold to leave a man out there.', to: 'poe', places: ['The ditch'] },
-      { speaker: 'snbenjamin', text: 'The fort was very weak, sir. I would sooner not have it known.', to: 'burnside' },
-      { speaker: 'narrator', text: 'In the real battle it took twenty minutes. The Confederates lost 813 men, and the garrison 13. Half an hour later Longstreet heard that Bragg had been beaten at Chattanooga four days before, and there was no longer any reason to be in Knoxville.' },
+      { speaker: 'burnside', text: 'Send out a white flag, Captain Poe, and tell General Longstreet that he may come and get his wounded. It is too cold to leave a man out there.', to: 'poe', places: ['The ditch'] },
+      { speaker: 'snbenjamin', text: 'Fort Sanders was very weak, General Burnside. I would sooner not have it known.', to: 'burnside' },
+      { speaker: 'narrator', text: 'The real battle took twenty minutes. The Confederates lost 813 men, and the garrison 13. Half an hour later General Longstreet heard that General Bragg had been beaten at Chattanooga four days before, and there was no longer any reason to be in Knoxville.' },
     ],
     confederate: [
-      { speaker: 'longstreet', text: 'There, McLaws. Three feet deep.', to: 'mclaws' },
-      { speaker: 'mclaws', text: 'It is now, General. It is full.', to: 'longstreet' },
-      { speaker: 'narrator', text: 'In the real battle nobody took the fort. Longstreet had McLaws court-martialed for it, and one of the charges was that he had not brought ladders. The verdict was thrown out.' },
+      { speaker: 'longstreet', text: 'There, General McLaws. I said that the ditch was three feet deep.', to: 'mclaws' },
+      { speaker: 'mclaws', text: 'It is now, General Longstreet. It is full.', to: 'longstreet' },
+      { speaker: 'narrator', text: 'In the real battle the attack failed. General Longstreet had General McLaws put on trial for it, and one of the charges was that he had not brought ladders. The verdict was thrown out.' },
     ],
   },
 };

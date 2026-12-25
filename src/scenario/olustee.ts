@@ -39,8 +39,8 @@ export const OLUSTEE: Scenario = {
   title: 'Olustee',
   date: 'February 20, 1864',
   blurb:
-    'A Union army has landed at Jacksonville to bring Florida back into the Union, and it has orders not to go too far inland. General Seymour is forty miles inland. ' +
-    'General Finegan is waiting behind his earthworks at Olustee. They meet in the pine woods in between, where neither of them wants to be.',
+    'A Union army has landed at Jacksonville to bring Florida back into the Union, and it has orders not to go too far inland. Brig. Gen. Truman Seymour, who commands it, is forty miles inland. ' +
+    'The Confederate Brig. Gen. Joseph Finegan is waiting behind his walls of earth at Olustee. They meet in the pine woods in between, where neither of them wants to be.',
   history: OLUSTEE_HISTORY,
   terrainNames: { water: 'Ocean Pond', woods: 'Bay (swamp)', plain: 'Pine barren', house: 'Farm' },
   width: 22,
@@ -163,20 +163,20 @@ export const OLUSTEE: Scenario = {
 
   briefing: {
     union: [
-      'You command the expedition of General Seymour: three brigades of infantry, some horsemen, and more guns than you will know what to do with in a wood.',
-      'You were told to stay near Jacksonville. You have decided that Florida would like to see more of you. There is nothing ahead but militia, and you have met those.',
-      "Your army is strung out along the road. Hawley's brigade and the cavalry are here. Barton's New Yorkers come on turn 2, and Montgomery's brigade, with the 54th Massachusetts, on turn 5.",
+      'You are Brig. Gen. Truman Seymour. You have three brigades of infantry, some horsemen, and more guns than you will know what to do with in a wood.',
+      'You were told to stay near Jacksonville. You have decided that Florida would like to see more of you. You are sure that there is nothing ahead but part-time soldiers of the Florida militia.',
+      "Your army is strung out along the road from the right edge of the map. Col. Joseph Hawley's brigade and the cavalry are here. Col. William Barton's New Yorkers come on turn 2, and Col. James Montgomery's brigade, with the 54th Massachusetts, on turn 5.",
       "The 8th U.S. Colored Troops left their training camp a month ago. Some of them have hardly fired their rifles. Don't let them stand alone.",
-      'VICTORY: Hold the old field at dark (the end of turn 11), or break the Confederate army (reduce it below 10% strength).',
-      'DEFEAT: The Confederates hold the old field at dark, or nobody does, or your army falls below 10% strength.',
+      'VICTORY: If you hold the old field, in the middle of the map, when it gets dark (the end of turn 11), or if you reduce the Confederate army below 10% of its strength, then you have won.',
+      'DEFEAT: If the Confederates hold the old field at dark, or nobody does, or if your army falls below 10% of its strength, then you will lose.',
     ],
     confederate: [
-      'You command the army of General Finegan. You have dug a fine line of earthworks at Olustee, between a swamp and a pond, and sent a few men out to bring the Yankees to it.',
-      'The Yankees have stopped to fight the few men. General Colquitt has gone out with his Georgians to help them, and says that he likes it there, and would you send more?',
-      'These are not militia. Colquitt has fought in Virginia, under Stonewall Jackson. More regiments come up from the station on turns 2, 3, 5 and 6.',
+      'You are Brig. Gen. Joseph Finegan. You have dug a fine line of trenches at Olustee, beyond the bottom left of the map, between a swamp and a pond, and sent a few men out to bring the Yankees to it.',
+      'The Yankees have stopped to fight the few men. Brig. Gen. Alfred Colquitt has gone out with his Georgians to help them, and says that he likes it there, and would you send more?',
+      'General Colquitt\'s men are no part-time soldiers. He has fought in Virginia, under Stonewall Jackson. More regiments come from the railroad station on turns 2, 3, 5 and 6.',
       'Strike quickly. The enemy is coming up one brigade at a time, and has more guns than you do.',
-      'VICTORY: Hold the old field at dark (the end of turn 11), or keep it from the Union until then, or break the Union army (reduce it below 10% strength).',
-      'DEFEAT: The Union holds the old field at dark, or your army falls below 10% strength.',
+      'VICTORY: If the Union does not hold the old field, in the middle of the map, when it gets dark (the end of turn 11), or if you reduce the Union army below 10% of its strength, then you have won.',
+      'DEFEAT: If the Union holds the old field at dark, or if your army falls below 10% of its strength, then you will lose.',
     ],
   },
 
@@ -186,11 +186,11 @@ export const OLUSTEE: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'At Sanderson, where the general and his staff stopped for lunch, a woman looked them over. "You will come back faster than you go," she said. They thought that was very funny.', places: ['To Sanderson'] },
-        { speaker: 'jrhawley', text: 'Does General Gillmore know that we are here, sir?', to: 'seymour' },
-        { speaker: 'seymour', text: 'I have written to him.', to: 'jrhawley' },
-        { speaker: 'jrhawley', text: 'What did he answer?', to: 'seymour' },
-        { speaker: 'seymour', text: 'I expect that we shall find out when we get back.', to: 'jrhawley' },
+        { speaker: 'narrator', text: 'It is a February afternoon in the pine woods of northern Florida. At Sanderson, where General Seymour and his officers stopped for lunch, a woman looked them over. "You will come back faster than you go," she said. They thought that was very funny.', places: ['To Sanderson'] },
+        { speaker: 'jrhawley', text: 'Does General Gillmore, who told us to stay near Jacksonville, know that we are here, General Seymour?', to: 'seymour' },
+        { speaker: 'seymour', text: 'I have written to him, Colonel Hawley.', to: 'jrhawley' },
+        { speaker: 'jrhawley', text: 'What did General Gillmore answer?', to: 'seymour' },
+        { speaker: 'seymour', text: 'I expect that we shall find out when we get back to Jacksonville.', to: 'jrhawley' },
       ],
     },
     {
@@ -198,8 +198,8 @@ export const OLUSTEE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 1,
       lines: [
-        { speaker: 'finegan', text: 'You are only to annoy them, General. Then you run away, and they follow you here to my earthworks. They are beautiful earthworks.', to: 'colquitt', places: ['To Olustee Station'] },
-        { speaker: 'colquitt', text: 'I have annoyed them, sir. They will not follow. They have formed a line.', to: 'finegan' },
+        { speaker: 'finegan', text: 'You are only to annoy the Yankees, General Colquitt. Then you run away, and they follow you here to my trenches at Olustee. They are beautiful trenches.', to: 'colquitt', places: ['To Olustee Station'] },
+        { speaker: 'colquitt', text: 'I have annoyed the Yankees, General Finegan. They will not follow. They have formed a line.', to: 'finegan' },
         { speaker: 'finegan', text: 'Then run away harder!', to: 'colquitt' },
         { speaker: 'colquitt', text: 'My Georgians have walked most of the way from Charleston, General, and they are tired of it. I shall need more men.', to: 'finegan' },
       ],
@@ -209,8 +209,8 @@ export const OLUSTEE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2 && !!unit(s, 'u_7nh'),
       lines: [
-        { speaker: 'jrhawley', text: 'Seventh New Hampshire! By company, into line! No, not that. As you were! The other one!' },
-        { speaker: 'narrator', text: 'Some of the companies obey the first order, some the second, and some go back for a better look. Colonel Hawley used to edit a newspaper, where a correction could be printed the next day.' },
+        { speaker: 'jrhawley', text: '7th New Hampshire! By company, into line! No, not that. As you were! The other one!' },
+        { speaker: 'narrator', text: 'Some of the men obey the first order, some the second, and some go back for a better look. Colonel Hawley used to edit a newspaper, where a correction could be printed the next day.' },
       ],
     },
     {
@@ -218,8 +218,8 @@ export const OLUSTEE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3 && !!unit(s, 'u_8usct'),
       lines: [
-        { speaker: 'fribley', text: 'Steady, men. A little at a time. Fall back slowly, and fire as you go.' },
-        { speaker: 'narrator', text: 'Colonel Fribley is killed soon after he gives that order. His men have been soldiers for a few months and have never seen a battle. They hold their ground in the open, and lose more than three hundred.' },
+        { speaker: 'fribley', text: 'Steady, 8th Colored Troops. Fall back a little at a time, and fire as you go.' },
+        { speaker: 'narrator', text: 'In the real battle Colonel Charles Fribley was killed soon after he gave that order. His men had been soldiers for a few months and had never seen a battle. They held their ground in the open, and lost more than three hundred.' },
       ],
     },
     {
@@ -227,8 +227,8 @@ export const OLUSTEE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3,
       lines: [
-        { speaker: 'colquitt', text: 'We are driving them, sir. Send me the rest of the Thirty-second, and the Regulars, and the Chatham Artillery.', to: 'finegan' },
-        { speaker: 'finegan', text: 'And who will be in my earthworks?', to: 'colquitt' },
+        { speaker: 'colquitt', text: 'My men are holding the Yankees at the old field, General Finegan. Send me the rest of the 32nd Georgia, and the 1st Georgia, and every cannon you have.', to: 'finegan' },
+        { speaker: 'finegan', text: 'And who will be in my trenches at Olustee, General Colquitt?', to: 'colquitt' },
         { speaker: 'colquitt', text: 'You will, sir.', to: 'finegan' },
       ],
     },
@@ -238,8 +238,8 @@ export const OLUSTEE: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
         { speaker: 'seymour', text: 'Colonel Barton, there is some Florida militia in front of us. Clear it away.', to: 'wbarton' },
-        { speaker: 'wbarton', text: 'Militia, sir? They came through the smoke in step.', to: 'seymour' },
-        { speaker: 'seymour', text: 'Well-drilled militia, then.', to: 'wbarton' },
+        { speaker: 'wbarton', text: 'Militia, General Seymour? They came through the smoke in step.', to: 'seymour' },
+        { speaker: 'seymour', text: 'Well-drilled militia, then, Colonel Barton.', to: 'wbarton' },
       ],
     },
     {
@@ -247,10 +247,10 @@ export const OLUSTEE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5,
       lines: [
-        { speaker: 'gpharrison', text: 'We are nearly out of cartridges, General. The men are going through the pockets of the dead.', to: 'colquitt' },
-        { speaker: 'colquitt', text: 'Then stand where you are, Colonel, and look as though you had some.', to: 'gpharrison' },
+        { speaker: 'gpharrison', text: 'My men are nearly out of cartridges, General Colquitt. They are going through the pockets of the dead.', to: 'colquitt' },
+        { speaker: 'colquitt', text: 'Then stand where you are, Colonel Harrison, and look as though you had some.', to: 'gpharrison' },
         { speaker: 'gpharrison', text: 'For how long?', to: 'colquitt' },
-        { speaker: 'colquitt', text: 'There is one locomotive, and it is on its way. General Finegan used to build railroads, so I would not count the minutes.', to: 'gpharrison', places: ['Florida, Atlantic & Gulf Central R.R.'] },
+        { speaker: 'colquitt', text: 'There is one locomotive, and it is on its way with more. General Finegan used to build railroads, so I would not count the minutes.', to: 'gpharrison', places: ['Florida, Atlantic & Gulf Central R.R.'] },
       ],
     },
     {
@@ -258,10 +258,10 @@ export const OLUSTEE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5 && !!unit(s, 'u_54ma'),
       lines: [
-        { speaker: 'jmontgomery', text: 'Colonel Hallowell, I did not wait for orders. Take your men in on the left, by the railroad.', to: 'hallowell', places: ['Florida, Atlantic & Gulf Central R.R.'] },
-        { speaker: 'hallowell', text: 'Knapsacks off, Fifty-fourth! At the double-quick!' },
+        { speaker: 'jmontgomery', text: 'Colonel Hallowell, I did not wait for orders. Take your 54th Massachusetts into the battle by the railroad.', to: 'hallowell', places: ['Florida, Atlantic & Gulf Central R.R.'] },
+        { speaker: 'hallowell', text: 'Drop your knapsacks, 54th! We are going in at a run!' },
         { speaker: 'swails', text: 'Three cheers for Massachusetts and seven dollars a month!' },
-        { speaker: 'narrator', text: 'A white private is paid thirteen dollars. The Fifty-fourth was offered ten, less three for its clothes. It has sent the money back every time, and has been fighting for nothing since July.' },
+        { speaker: 'narrator', text: 'A white private is paid thirteen dollars. The Black soldiers of the 54th Massachusetts were offered ten, less three for their clothes. They have sent the money back every time, and have been fighting for nothing since July.' },
       ],
     },
     {
@@ -269,10 +269,10 @@ export const OLUSTEE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
-        { speaker: 'finegan', text: 'I have brought the last battalion, and the cartridges. Is there anything else you want from the station, General? The stove?', to: 'colquitt' },
-        { speaker: 'colquitt', text: 'You might have brought the rum, sir.', to: 'finegan' },
-        { speaker: 'finegan', text: 'I have written to the Governor about that vile article. I asked him to have it all destroyed.', to: 'colquitt' },
-        { speaker: 'colquitt', text: 'I am a preacher, General, and even I think that could have waited until after today.', to: 'finegan' },
+        { speaker: 'finegan', text: 'I have brought the last of my men, and the cartridges. Is there anything else you want from Olustee Station, General Colquitt? The stove?', to: 'colquitt' },
+        { speaker: 'colquitt', text: 'You might have brought the rum, General Finegan.', to: 'finegan' },
+        { speaker: 'finegan', text: 'I have written to the Governor of Florida about that vile article. I asked him to have it all destroyed.', to: 'colquitt' },
+        { speaker: 'colquitt', text: 'I am a preacher, General Finegan, and even I think that could have waited until after today.', to: 'finegan' },
       ],
     },
     {
@@ -280,9 +280,9 @@ export const OLUSTEE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 8 && !!unit(s, 'u_54ma'),
       lines: [
-        { speaker: 'hallowell', text: 'You have been hit in the head, Sergeant Major.', to: 'swails' },
-        { speaker: 'swails', text: 'Yes, sir. I am still using it.', to: 'hallowell' },
-        { speaker: 'narrator', text: 'His colonel asks for him to be made a lieutenant. The War Department takes ten months to agree, because of his "African descent". He goes to Washington himself to ask what is keeping them.' },
+        { speaker: 'hallowell', text: 'You have been hit in the head, Sergeant Major Swails.', to: 'swails' },
+        { speaker: 'swails', text: 'Yes, Colonel Hallowell. I am still using it.', to: 'hallowell' },
+        { speaker: 'narrator', text: 'In the real battle Stephen Swails was shot in the head, and went on fighting. His colonel asked for him to be made a lieutenant. The War Department took ten months to agree, because of his "African descent".' },
       ],
     },
     {
@@ -290,8 +290,8 @@ export const OLUSTEE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 10,
       lines: [
-        { speaker: 'wbarton', text: 'It will be dark in half an hour, General. Which way is Jacksonville?', to: 'seymour' },
-        { speaker: 'seymour', text: 'Behind us, Colonel. Everything is.', to: 'wbarton' },
+        { speaker: 'wbarton', text: 'It will be dark in half an hour, General Seymour. Which way is Jacksonville?', to: 'seymour' },
+        { speaker: 'seymour', text: 'Jacksonville is behind us, Colonel Barton. Everything is.', to: 'wbarton' },
       ],
     },
     {
@@ -300,7 +300,7 @@ export const OLUSTEE: Scenario = {
       when: (s) => s.turn > 3 && left(s, 'union') < 0.5,
       lines: [
         { speaker: 'seymour', text: 'Who told me that there was only militia in Florida?' },
-        { speaker: 'jrhawley', text: 'You did, sir. At lunch.', to: 'seymour' },
+        { speaker: 'jrhawley', text: 'You did, General Seymour. At lunch.', to: 'seymour' },
       ],
     },
     {
@@ -308,35 +308,35 @@ export const OLUSTEE: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'finegan', text: 'I would like it written down that I wanted to do this in the earthworks.', to: 'colquitt', places: ['To Olustee Station'] },
+        { speaker: 'finegan', text: 'I would like it written down that I wanted to fight this battle in my trenches at Olustee.', to: 'colquitt', places: ['To Olustee Station'] },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: "Because Knoxville was held, nobody else needs the guns, and the 3rd Rhode Island Artillery has come along on Seymour's walk.",
+      text: "Because Knoxville was held, nobody else needs the guns, and the 3rd Rhode Island Artillery has come along on General Seymour's walk.",
       unit: { id: 'u_metcalf', side: 'union', type: 'artillery', name: '3rd Rhode Island Artillery', leader: 'Lt. Henry Metcalf', x: 17, y: 6, hp: 60, order: near(13, 6, 1) },
     },
     confederate: {
-      text: "Because Longstreet took Knoxville, Georgia can spare more men for Florida, and Guerard's battery has come down with the Georgians.",
+      text: "Because General Longstreet took Knoxville, Georgia can spare more men for Florida, and Captain John Guerard's battery has come down with the Georgians.",
       unit: { id: 'c_guerard', side: 'confederate', type: 'artillery', name: "Guerard's Battery", leader: 'Capt. John Guerard', x: 3, y: 9, hp: 60, order: near(7, 8, 1) },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'seymour', text: 'The road to Tallahassee is open, gentlemen.' },
-      { speaker: 'jrhawley', text: 'Shall I write to General Gillmore, sir, or would you like to surprise him?', to: 'seymour' },
-      { speaker: 'swails', text: 'There is a lady in Sanderson who will want to know that we are late.', to: 'hallowell', places: ['To Sanderson'] },
-      { speaker: 'narrator', text: 'In the real battle the Union army was beaten, and lost about a third of its men. The Fifty-fourth Massachusetts and the Thirty-fifth Colored Troops held the road at dusk while the others got away. Tallahassee was not taken until the war was over.' },
+      { speaker: 'seymour', text: 'The way to Tallahassee, the capital of Florida, is open, gentlemen.' },
+      { speaker: 'jrhawley', text: 'Shall I write to General Gillmore, General Seymour, or would you like to surprise him?', to: 'seymour' },
+      { speaker: 'swails', text: 'There is a lady in Sanderson who said that we would come back faster than we went, Colonel Hallowell. She will have to wait.', to: 'hallowell', places: ['To Sanderson'] },
+      { speaker: 'narrator', text: 'In the real battle the Union army was beaten, and lost about a third of its men. The 54th Massachusetts and the 35th Colored Troops held the road at dusk while the others got away. Tallahassee was not taken until the war was over.' },
     ],
     confederate: [
-      { speaker: 'colquitt', text: 'They are going back to Jacksonville, sir. Shall we go after them?', to: 'finegan' },
-      { speaker: 'finegan', text: 'In the dark? They have those two regiments across the road, and I have only just got used to winning.', to: 'colquitt' },
-      { speaker: 'narrator', text: 'Many of the wounded had to be left on the field. That night Confederate soldiers went over it and murdered colored men who lay there. Some of them wrote home about it.' },
-      { speaker: 'narrator', text: 'Two days later the engine of a hospital train broke down, with the enemy behind it. The Fifty-fourth Massachusetts marched back, tied ropes to it, and pulled the train to safety by hand. Horses helped with the last of it. It was ten miles.' },
-      { speaker: 'narrator', text: 'That summer Lincoln was urged to give such soldiers back to their masters, "the black warriors of Port Hudson and Olustee". He said that he should be damned in time and eternity for doing so.' },
+      { speaker: 'colquitt', text: 'The Yankees are going back to Jacksonville, General Finegan. Shall we go after them?', to: 'finegan' },
+      { speaker: 'finegan', text: 'In the dark, General Colquitt? I have only just got used to winning.', to: 'colquitt' },
+      { speaker: 'narrator', text: 'In the real battle many of the Union wounded had to be left on the field. That night Confederate soldiers went over it and murdered colored men who lay there. Some of them wrote home about it.' },
+      { speaker: 'narrator', text: 'Two days later the engine of a hospital train broke down, with the enemy behind it. The 54th Massachusetts marched back, tied ropes to it, and pulled the train to safety by hand. Horses helped with the last of it. It was ten miles.' },
+      { speaker: 'narrator', text: 'That summer President Lincoln was urged to give such soldiers back to their masters, "the black warriors of Port Hudson and Olustee". He said that he should be damned in time and eternity for doing so.' },
     ],
   },
 };

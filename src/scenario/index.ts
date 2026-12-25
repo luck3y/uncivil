@@ -302,15 +302,15 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [FORT_SANDERS.id]: {
     union:
-      "Bragg is beaten at Chattanooga, but a hundred miles up the railroad nobody has heard. Ambrose Burnside, whom the newspapers have not forgiven for Fredericksburg, took Knoxville without a fight in September, and the people cheered him in the streets. Now Longstreet has shut him up in it. There is bread made of anything that can be ground. In the corner fort a lieutenant of artillery is winding telegraph wire around tree stumps, and will not say why.",
+      "General Bragg's Confederates are beaten at Chattanooga, but a hundred miles up the railroad nobody has heard. General Ambrose Burnside, whom the newspapers have not forgiven for Fredericksburg, took Knoxville, Tennessee, without a fight in September, and the people cheered him in the streets. Now General James Longstreet has shut him up in it. There is bread made of anything that can be ground. In Fort Sanders, at the corner of his line, a lieutenant of artillery is winding telegraph wire around tree stumps, and will not say why.",
     confederate:
-      "Longstreet wanted a command of his own, a long way from Braxton Bragg, and he has one. It has no tents, few shoes, and not much to eat. Burnside is in Knoxville behind his earthworks, and every day they get higher. There is bad news from Chattanooga, too, though nobody can say how bad. One fort looks weak. It has been going to be attacked for nine days. Tomorrow at dawn, then, before anybody can think of another reason to wait.",
+      "General James Longstreet wanted a command of his own, a long way from General Braxton Bragg, and he has one. It has no tents, few shoes, and not much to eat. General Ambrose Burnside's Union army is in Knoxville, Tennessee, behind walls of earth, and every day they get higher. There is bad news from Chattanooga, too, though nobody can say how bad. One of its forts, Fort Sanders, looks weak. It has been going to be attacked for nine days. Tomorrow at dawn, then, before anybody can think of another reason to wait.",
   },
   [OLUSTEE.id]: {
     union:
-      "Nothing much happens in Virginia in February. But there is an election this year, and President Lincoln has noticed that Florida could vote in it, if there were a loyal government there. Ships have put an army ashore at Jacksonville. It is to take in cattle, cotton, volunteers and anybody who is sorry, and to keep near the coast. General Seymour has been thinking about that last part.",
+      "Nothing much happens in Virginia in February. But there is an election this year, and President Lincoln has noticed that Florida could vote in it, if there were a loyal government there. Ships have put an army ashore at Jacksonville. It is to take in cattle, cotton, volunteers and anybody who is sorry, and to keep near the coast. General Truman Seymour, who commands it, has been thinking about that last part.",
     confederate:
-      "The armies in Virginia and Georgia are in winter quarters, eating what beef there is, and most of the beef comes from Florida. Now a Yankee army has landed at Jacksonville. Florida has almost nobody to stop it, apart from General Finegan, who used to build railroads. Charleston has sent him Alfred Colquitt and a brigade of Georgians. The last part of the way there is no railroad. He had not got to it.",
+      "The armies in Virginia and Georgia are in winter quarters, eating what beef there is, and most of the beef comes from Florida. Now a Yankee army has landed at Jacksonville. Florida has almost nobody to stop it, apart from General Joseph Finegan, who used to build railroads. Charleston has sent him General Alfred Colquitt and a brigade of Georgians. The last part of the way there is no railroad. He had not got to it.",
   },
   [WILDERNESS.id]: {
     union:
@@ -326,15 +326,15 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [NEW_MARKET.id]: {
     union:
-      "Grant wants everybody to move at once this spring, so that Lee cannot send help from one place to another. In the Shenandoah Valley that means Franz Sigel. The Germans of the North would fight for nobody else, and in an election year Lincoln has not forgotten it. Sigel has the wagons and most of the men somewhere behind him, it has not stopped raining, and a former vice president of the United States is waiting up the road.",
+      "General Grant wants every Union army to move at once this spring, so that General Lee cannot send help from one place to another. In the Shenandoah Valley of Virginia that means General Franz Sigel. The Germans of the North would fight for nobody else, and in an election year President Lincoln has not forgotten it. Sigel has the wagons and most of the men somewhere behind him, it has not stopped raining, and a former vice president of the United States is waiting up the road.",
     confederate:
-      "Everything that Lee's army eats this summer is growing in the Shenandoah Valley, and there is hardly anybody there to guard it. John Breckinridge, who was vice president in Washington four years ago, has scraped together four thousand men. When that was not enough he wrote to the Virginia Military Institute, and asked for its students. They came at once. It rained on them for four days, and the soldiers along the road sang them lullabies.",
+      "Everything that General Lee's army eats this summer is growing in the Shenandoah Valley of Virginia, and there is hardly anybody there to guard it. General John C. Breckinridge, who was vice president in Washington four years ago, has scraped together four thousand men. When that was not enough he wrote to the Virginia Military Institute, and asked for its students. They came at once. It rained on them for four days, and the soldiers along the road sang them lullabies.",
   },
   [RESACA.id]: {
     union:
-      "Grant and Sherman have agreed to go forward on the same day, so that nobody on the other side can lend anybody anything. Grant has the Wilderness. Sherman has mountains, one railroad, and Joseph E. Johnston, who has never yet been where Sherman wanted him. A week ago the road to Resaca lay open. Today it does not.",
+      "General Grant and General Sherman have agreed to go forward on the same day, so that nobody on the other side can lend anybody anything. Grant has the Wilderness, in Virginia. Sherman, in Georgia, has mountains, one railroad, and the Confederate General Joseph E. Johnston, who has never yet been where Sherman wanted him. A week ago the road to Resaca, on that railroad, lay open. Today it does not.",
     confederate:
-      "Johnston held the mountains in front of Dalton, and hoped that Sherman would try to climb them. Sherman walked around. There was a gap in the hills that nobody was guarding, and nobody has admitted whose job it was. The army has reached Resaca just in time to stand between Sherman and the railroad.",
+      "General Joseph E. Johnston held the mountains of northern Georgia, and hoped that General Sherman would try to climb them. Sherman walked around. There was a gap in the hills that nobody was guarding, and nobody has admitted whose job it was. The army has reached Resaca just in time to stand between Sherman and the railroad to Atlanta.",
   },
   [COLD_HARBOR.id]: {
     union:
