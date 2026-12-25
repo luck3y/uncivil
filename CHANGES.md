@@ -2,6 +2,10 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.7.26
+
+- At Cold Harbor the infantry of both sides can dig itself in from turn 6 on, without engineers.
+
 ## 0.7.25
 
 - At Spotsylvania Emory Upton's brigade charges the Mule Shoe on turns 5 and 6, and Hancock's men on turns 7 and 8. Lee's cannon there cannot fire on turns 5 to 7, and on turns 8 and 9 John Gordon's men charge back.

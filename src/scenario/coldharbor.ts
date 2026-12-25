@@ -64,6 +64,8 @@ export const COLD_HARBOR: Scenario = {
   nights: [5, 15],
   routThreshold: { union: 0.1, confederate: 0.13 },
   noRoutWhileWaiting: ['union'],
+  // Real: Lee's men dug a maze of trenches on June 2, and Grant's dug in where they lay on June 3, with cups and bayonets.
+  allDig: 6,
   objectives: [
     { id: 'new', name: 'New Cold Harbor', x: 6, y: 7, owner: 'confederate', capturedBy: 'union' },
     { id: 'old', name: 'Old Cold Harbor', x: 18, y: 7, owner: 'union', capturedBy: 'confederate' },
@@ -172,6 +174,7 @@ export const COLD_HARBOR: Scenario = {
       "You are Lt. Gen. Ulysses S. Grant. Richmond is ten miles away, off the left edge of the map, and only General Robert E. Lee's trench is in between.",
       "Take New Cold Harbor, the crossroads behind his trench. Maj. Gen. William Smith's corps arrives from the north on turn 3, and Maj. Gen. Winfield Hancock's from the south on turn 6.",
       'There is a gap in the Confederate line by the swampy ravine, in the middle of the map. Nobody over there has noticed it yet.',
+      'From turn 6 on your infantry can dig itself in without engineers, wherever it stands. So can the Confederates, so do not give them much time.',
       'Do not attack everywhere at once. Grant really did that on June 3, and lost thousands of men in one morning.',
       'VICTORY: If your infantry captures New Cold Harbor (which takes two or more turns), or you break the Confederate army (reduce it below 13% strength), then you have won.',
       'DEFEAT: If you lose Old Cold Harbor, the crossroads behind you, or fail to win within 15 turns, or fall below 10% strength after turn 6, then you will lose.',
@@ -180,6 +183,7 @@ export const COLD_HARBOR: Scenario = {
       "You are General Robert E. Lee. You cannot go back any farther. Behind you, off the left edge of the map, is Richmond.",
       'At dawn there is only Union cavalry at the Old Cold Harbor crossroads, on the right of the map, but it has rifles that fire many shots before they must be loaded again. Attack it, or stay in your trench.',
       "Watch the road in the middle, and the gap by the swampy ravine. Brig. Gen. Eppa Hunton's brigade is your only reserve.",
+      'From turn 6 on your infantry can dig itself in without engineers, wherever it stands. Dig a second line behind the first, and close the gap. The Union infantry can dig too.',
       "Maj. Gen. John Breckinridge's division comes up in the south, by Turkey Hill, on turn 6, at the same time as a whole Union corps under Maj. Gen. Winfield Hancock.",
       'VICTORY: If you hold New Cold Harbor for 15 turns, or your infantry captures Old Cold Harbor (which takes two or more turns), or you break the Union army (reduce it below 10% strength after turn 6), then you have won.',
       'DEFEAT: If you lose New Cold Harbor, or fall below 13% strength, then the road to Richmond is open and you will lose.',
@@ -221,7 +225,7 @@ export const COLD_HARBOR: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'relee', text: 'The Yankees will attack again, and we have a day to get ready. Dig trenches behind the trenches, and place every cannon so that it can fire across the front of the next one.', to: 'hoke' },
+        { speaker: 'relee', text: 'The Yankees will attack again, and we have a day to get ready. Dig trenches behind the trenches, and place every cannon so that it can fire across the front of the next one.', to: 'hoke', aside: '(From now on the infantry can dig in too, on both sides: 3 stars of cover where it stands. It must not have moved, and it takes the whole turn.)' },
         { speaker: 'breckinridge', text: 'My division is coming up at the south end of the line, General Lee, by Turkey Hill.', to: 'relee', places: ['Turkey Hill'] },
       ],
     },
@@ -230,7 +234,7 @@ export const COLD_HARBOR: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
-        { speaker: 'hancock', text: 'My corps marched all night, General Meade, and the guide took it down a road too narrow for the cannon. My men are asleep on their feet. Give them until tomorrow.', to: 'meade' },
+        { speaker: 'hancock', text: 'My corps marched all night, General Meade, and the guide took it down a road too narrow for the cannon. My men are asleep on their feet. Give them until tomorrow, and let them dig in.', to: 'meade', aside: '(The infantry can dig in now, on both sides: 3 stars of cover where it stands. It must not have moved, and it takes the whole turn.)' },
         { speaker: 'wfsmith', text: 'General Meade, I have the order to attack along the whole line at dawn. Where? With whom? Has anybody looked at those trenches? This is simply an order to slaughter my best men.', to: 'meade' },
         { speaker: 'meade', text: 'It will be at half past four, General Smith.', to: 'wfsmith' },
       ],

@@ -406,6 +406,8 @@ export interface Scenario {
   nights?: number[];
   /** Bayonet charges: on their own turns `from` to `until` these units go 1 tile farther, and whoever they attack from the next tile takes `more` (0-1) more damage and cannot fire back (bonus.ts). */
   charges?: { from: number; until: number; units: string[]; more: number }[];
+  /** From this turn on the infantry of both sides can dig itself in where it stands, as engineers do (works.ts). */
+  allDig?: number;
   /** Guns that are hitched up and on the road on turns `from` to `until`, and cannot fire (rules.ts). */
   hitched?: { units: string[]; from: number; until: number };
   /** A great cannonade: on its own turns `from` to `until` the field and horse artillery of `side` shoots 1 tile farther, and always stuns whoever it hits (rules.ts). */

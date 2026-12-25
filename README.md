@@ -753,6 +753,7 @@ Nobody won the real battle, so here either side can win by taking a place.
 
 - **Union** wins by capturing New Cold Harbor, or by breaking the Confederate army (below 13%).
 - **Confederates** win by holding New Cold Harbor through turn 15, by capturing Old Cold Harbor, or by breaking the Union army (below 10%, after turn 6).
+- From turn 6 on, infantry of both sides can dig earthworks where it stands (`allDig` in the scenario).
 - Coehorn mortars come up with Hancock.
 
 #### Petersburg

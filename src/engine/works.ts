@@ -63,11 +63,16 @@ function patients(state: GameState, u: Unit, from: Point): Point[] {
 const canChange = (state: GameState, u: Unit, at: Point, from: 'cavalry' | 'dismounted'): boolean =>
   u.type === from && !u.acted && hasRule(state, 'dismount') && !crabAlive(state) && (['cavalry', 'dismounted'] as const).every((t) => isFinite(TERRAIN[terrainAt(state, at.x, at.y)].cost[t]));
 
+/** Whether this is infantry that can dig itself in without engineers (Scenario.allDig): it has to stay where it is, like them. */
+const digsItself = (state: GameState, u: Unit, from: Point): boolean =>
+  u.type === 'infantry' && state.turn >= (state.scenario.allDig ?? Infinity) && !u.moved && !u.acted && from.x === u.x && from.y === u.y && !crabAlive(state);
+
 /** The tiles this unit could do this kind of work on from `from`. */
 export function workTiles(state: GameState, u: Unit, from: Point, kind: WorkKind): Point[] {
   if (kind === 'tend') return patients(state, u, from);
   if (kind === 'dismount' || kind === 'mount') return canChange(state, u, from, kind === 'mount' ? 'dismounted' : 'cavalry') ? [from] : [];
   if (kind === 'douse') return crabAlive(state) ? [] : fireNear(state, u, from);
+  if (kind === 'dig' && digsItself(state, u, from)) return worksHere(state, u, from, 'dig', from) ? [{ x: from.x, y: from.y }] : [];
   if (!canWorkFrom(state, u, from)) return [];
   if (kind !== 'mine' && kind !== 'bridge' && kind !== 'burn') return groundWork(state, u, from, kind).filter((p) => !ablazeAt(state, p));
   const around = neighbors(state, from.x, from.y);

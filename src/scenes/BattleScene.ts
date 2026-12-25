@@ -1923,7 +1923,7 @@ export class BattleScene extends Phaser.Scene {
   /** The work the player can draw a line of now, by dragging over the map. */
   private get canDraw(): LineKind | null {
     const kind = this.mode === 'targeting' && !this.lesson && !this.dialogResolve ? this.working?.kind : undefined;
-    return kind === 'dig' || kind === 'spike' || kind === 'bridge' ? kind : null;
+    return this.selected?.type === 'engineer' && (kind === 'dig' || kind === 'spike' || kind === 'bridge') ? kind : null;
   }
 
   private drawLine(t: Point, from?: Point) {
@@ -2333,8 +2333,8 @@ export class BattleScene extends Phaser.Scene {
         items.push({
           label: WORK_LABEL[o.kind],
           // one place it can be done is done at once; more, and the player picks
-          fn: () => (o.tiles.length === 1 && (this.lesson || (o.kind !== 'dig' && o.kind !== 'spike' && o.kind !== 'bridge')) ? this.finishHumanAction({ unitId: u.id, to: d, then: 'work', work: o.kind, at: o.tiles[0] }) : this.startWorking(o.kind, o.tiles)),
-          help: WORK_HELP[o.kind],
+          fn: () => (o.tiles.length === 1 && (this.lesson || u.type !== 'engineer' || (o.kind !== 'dig' && o.kind !== 'spike' && o.kind !== 'bridge')) ? this.finishHumanAction({ unitId: u.id, to: d, then: 'work', work: o.kind, at: o.tiles[0] }) : this.startWorking(o.kind, o.tiles)),
+          help: o.kind === 'dig' && u.type !== 'engineer' ? 'Dig earthworks where the unit stands: 3 stars of cover. It takes the whole turn.' : WORK_HELP[o.kind],
         });
       }
     }

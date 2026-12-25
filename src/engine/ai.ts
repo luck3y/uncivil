@@ -826,6 +826,10 @@ function opener(state: GameState, plan: UnitAction, mine: Unit[]): UnitAction | 
 }
 
 /** Pick the next unit to act (or null when the side is done). */
+/** Infantry that can dig, and means to stay and shoot at nobody, digs in when the enemy is near. */
+const digsNow = (state: GameState, u: Unit, plan: UnitAction, enemy: number): boolean =>
+  u.type === 'infantry' && plan.then === 'wait' && plan.to.x === u.x && plan.to.y === u.y && enemy <= 7 && workTiles(state, u, u, 'dig').length > 0;
+
 export function nextAIAction(state: GameState): UnitAction | null {
   const mine = state.units.filter((u) => u.side === state.active && !u.acted);
   if (!mine.length) return null;
@@ -847,6 +851,7 @@ export function nextAIAction(state: GameState): UnitAction | null {
     return nearestEnemy(a) - nearestEnemy(b);
   });
   const plan = planUnit(state, mine[0]);
+  if (!crabs && digsNow(state, mine[0], plan, nearestEnemy(mine[0]))) return { unitId: mine[0].id, to: { ...plan.to }, then: 'work', work: 'dig', at: { ...plan.to } };
   return (!crabs && hasRule(state, 'reprisal') && opener(state, plan, mine)) || plan;
 }
 
