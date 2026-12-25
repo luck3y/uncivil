@@ -105,6 +105,8 @@ function conditions(): string {
     if (b.dark) says.push(b.dark.dusk ? `Dusk until turn ${b.dark.until}: fire from more than 1 tile away does ${pct(b.dark.cut)} less` : `${b.dark.fog ? 'Fog' : 'Dark'} until turn ${b.dark.until}: fire from more than 1 tile away does ${pct(b.dark.cut)} less`);
     if (b.nights) says.push(`Night on ${turnsInWords(b.nights)}: fire from more than 1 tile away does ${pct(NIGHT_CUT)} less`);
     if (b.storm) says.push(`Rain from turn ${b.storm.from}: return fire, and fire from more than 1 tile away, does ${pct(b.storm.cut)} less`);
+    if (b.barracks?.rain) says.push(`The rain on turn ${b.barracks.rain} puts out the fires in the barracks`);
+    if (b.skies) says.push(`The weather is settled: ${Object.entries(b.skies).map(([turn, w]) => `${WEATHER[w].name.toLowerCase()} on turn ${turn}`).join(', ')}`);
     if (b.upstream) says.push(`Current: a step ${b.upstream} costs ships 1 more`);
     if (b.raft) says.push(`A ferry takes ${b.raft.carries} unit${b.raft.carries > 1 ? 's' : ''} over, and is back ${b.raft.every} turns later`);
     if (b.falls) says.push(`The river falls on turn ${b.falls.turn}: ${b.falls.tiles.length} tiles of it become a ford`);

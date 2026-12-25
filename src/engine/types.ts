@@ -306,6 +306,10 @@ export interface Scenario {
   oldAway?: boolean;
   /** A replay from before stumps and wire made men easier to hit (0.5.6). */
   oldWire?: boolean;
+  /** What the weather is on some turns whatever the dice say, because the battle's story tells of it. The dice go on from the last. */
+  skies?: Record<number, Weather>;
+  /** A replay from before there were `skies`. */
+  oldShower?: boolean;
   /** Tiles that are on fire when the battle starts. */
   startFires?: Point[];
   /** Banks of the wide water that are cliffs and not beaches: the land tiles from (x0, y0) to (x1, y1). Only for looks. */

@@ -124,11 +124,11 @@ const WIND: Record<Weather, [number, number]> = { clear: [2, 9], cloudy: [4, 12]
 /** Out of the southwest, where the weather of these states mostly comes from. */
 const PREVAILING = 5;
 
-/** What the battle's own script says of the weather on this turn, whatever the dice say: a storm or a fog that belongs to it. */
+/** What the battle's own script says of the weather on this turn, whatever the dice say: a storm, a fog or a shower that belongs to it. */
 export function scripted(sc: Scenario, turn: number): Weather | null {
   if (sc.storm && turn >= sc.storm.from) return 'storm';
   if (sc.dark?.fog && turn <= sc.dark.until) return 'fog';
-  return null;
+  return (!sc.oldShower && sc.skies?.[turn]) || null;
 }
 
 /** What the weather really was on this turn: the last that is known of it, or clear if nothing is. */

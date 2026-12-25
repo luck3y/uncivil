@@ -69,6 +69,8 @@ export const FORT_SUMTER: Scenario = {
   turnLimit: 10,
   turnLimitWinner: 'union',
   nights: [6],
+  // the shower that the fort saw the ships in, the stormy night after it, and the next morning
+  skies: { 5: 'rain', 6: 'storm', 7: 'clear' },
   nightfall: "Dark at last. Fox's boats come in under it with food, powder and 200 men. Fort Sumter holds.",
   routThreshold: { union: 0.35, confederate: 0.3 },
   broken: { union: 'The guns of Fort Sumter are silent. Major Anderson lowers his flag.', confederate: "Beauregard's batteries are too badly damaged to go on." },
@@ -216,10 +218,10 @@ export const FORT_SUMTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'narrator', text: 'Early evening, and a shower of rain. Beyond the bar there are masts.' },
-        { speaker: 'gvfox', text: 'I was promised four warships. I have two. The biggest was sent to Florida, and nobody has told me.' },
-        { speaker: 'jcdavis', text: 'The relief is here, sir. It seems to be watching.', to: 'anderson' },
-        { speaker: 'narrator', text: 'In the real battle the ships never crossed the bar. These are yours to command, if you think that you know better.' },
+        { speaker: 'narrator', text: 'Early evening, and a shower of rain. Far out to the east there are masts.' },
+        { speaker: 'gvfox', text: 'I was promised four warships. I see two. The biggest was sent to Florida instead, and only now I find out.' },
+        { speaker: 'jcdavis', text: 'Those are the relief ships, sir. They seem to be stopping out there to watch.', to: 'anderson' },
+        { speaker: 'narrator', text: 'In the real battle the ships kept their distance and never came in. These are yours to command, if you think that you know better.' },
       ],
     },
     {

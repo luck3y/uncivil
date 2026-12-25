@@ -136,7 +136,7 @@ const DISMOUNT: Record<string, Partial<Record<Side, number>>> = {
  */
 const ALWAYS: Record<string, number | [number, number]> = {
   // night: guns that fire from afar do less, on ships and in forts above all
-  'fort-sumter-1861': 0.965,
+  'fort-sumter-1861': 0.95, // with the rain and the storm of turns 5 and 6
   'hampton-roads-1862': 0.97,
   'island-10-1862': 1.02,
   'wilsons-creek-1861': 1.105,
