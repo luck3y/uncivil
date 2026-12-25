@@ -31,8 +31,8 @@ export const BRANDY_STATION: Scenario = {
   title: 'Brandy Station',
   date: 'June 9, 1863',
   blurb:
-    "Jeb Stuart's horsemen have ridden rings around the Union cavalry for two years. At dawn, in the fog, Alfred Pleasonton " +
-    'crosses the Rappahannock to catch them in their camps. The prize is Fleetwood Hill.',
+    "General Jeb Stuart's Confederate horsemen have ridden rings around the Union cavalry for two years. At dawn, in the fog, the Union general Alfred Pleasonton " +
+    'crosses the Rappahannock River to catch them in their camps. The prize is Fleetwood Hill, where Stuart has his headquarters.',
   history: BRANDY_STATION_HISTORY,
   terrainNames: { river: 'Rappahannock River', lane: 'Stone wall', town: 'Brandy Station' },
   width: 22,
@@ -137,18 +137,18 @@ export const BRANDY_STATION: Scenario = {
 
   briefing: {
     union: [
-      "You command Pleasonton's Cavalry Corps, with two brigades of infantry. General Hooker wants Jeb Stuart's Confederate cavalry scattered and destroyed.",
-      "Buford's wing crosses Beverly's Ford at the top of the map. Gregg's wing arrives at Kelly's Ford, in the southeast, on turn 3, two hours late, and Duffié's division on turn 4.",
-      'The two wings should meet on Fleetwood Hill, behind the Confederate camps. Stuart has made it his headquarters.',
-      'VICTORY: Hold Fleetwood Hill at night after turn 14 (stand on it, or have more health within 2 tiles of it), or break the Confederate cavalry (reduce it below 20% strength).',
-      'DEFEAT: The Confederates hold the hill at nightfall, or your corps falls below 30% strength.',
+      "You are Brig. Gen. Alfred Pleasonton. You command the cavalry of the Union army, and two brigades of infantry. Maj. Gen. Joseph Hooker, who commands the whole army, wants Maj. Gen. Jeb Stuart's Confederate cavalry scattered and destroyed.",
+      "Brig. Gen. John Buford's half of your force crosses the Rappahannock River at Beverly's Ford, at the top of the map. Brig. Gen. David Gregg's half arrives at Kelly's Ford, in the southeast, on turn 3, two hours late, and Colonel Alfred Duffié's division follows it on turn 4.",
+      'The two halves should meet on Fleetwood Hill, in the middle of the map, behind the Confederate camps. Stuart has made it his headquarters.',
+      'VICTORY: If you hold Fleetwood Hill at nightfall, after turn 14 (stand on it, or have more health within 2 tiles of it), or break the Confederate cavalry (reduce it below 20% strength), then you have won.',
+      'DEFEAT: If the Confederates hold Fleetwood Hill at nightfall, or you fall below 30% strength, then your corps must go back over the river and you will lose.',
     ],
     confederate: [
-      "You command Stuart's cavalry, camped around Brandy Station after yesterday's grand review. At dawn, Yankees come out of the fog at Beverly's Ford.",
-      "A second Union column is crossing Kelly's Ford, in the southeast. Only Robertson's brigade watches that way, and Fleetwood Hill behind you has a single howitzer on it.",
-      "Fitz Lee's brigade, under Munford, arrives from the west on turn 5.",
-      'VICTORY: Hold Fleetwood Hill at night after turn 14 (stand on it, or have more health within 2 tiles of it), or break the Union corps (reduce it below 30% strength).',
-      'DEFEAT: The Union holds the hill at nightfall, or your cavalry falls below 20% strength.',
+      "You are Maj. Gen. Jeb Stuart. Your cavalry is camped around Brandy Station, after parading for General Lee yesterday. At dawn, Yankees come out of the fog at Beverly's Ford, at the top of the map.",
+      "A second Union column is crossing Kelly's Ford, in the southeast. Only Brig. Gen. Beverly Robertson's brigade watches that way, and Fleetwood Hill behind you has a single howitzer, a short cannon, on it.",
+      "Brig. Gen. Fitzhugh Lee's brigade, led today by Colonel Thomas Munford, arrives from the west on turn 5.",
+      'VICTORY: If you hold Fleetwood Hill at nightfall, after turn 14 (stand on it, or have more health within 2 tiles of it), or break the Union corps (reduce it below 30% strength), then you have won.',
+      'DEFEAT: If the Union holds Fleetwood Hill at nightfall, or you fall below 20% strength, then you will lose.',
     ],
   },
 
@@ -158,9 +158,9 @@ export const BRANDY_STATION: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: "Half past four in the morning, June 9. Fog lies on the Rappahannock. Yesterday Stuart's whole cavalry paraded for General Lee." },
-        { speaker: 'buford', text: 'Colonel Davis, take your brigade over the river first. Quietly.', to: '', places: ["Beverly's Ford"] },
-        { speaker: 'pleasonton', text: "General Hooker wants the rebel cavalry broken up before Lee can send it on a raid. And we will find out what Lee's army is doing behind it." },
+        { speaker: 'narrator', text: "It is half past four in the morning, and fog lies on the Rappahannock River. Yesterday General Stuart's whole cavalry paraded here for General Lee. They do not expect visitors." },
+        { speaker: 'buford', text: 'Colonel Davis, take your brigade over the river first, at Beverly\'s Ford. Quietly.', to: '', places: ["Beverly's Ford"] },
+        { speaker: 'pleasonton', text: "General Hooker wants the rebel cavalry broken up before Lee can send it on a raid. And we will find out what Lee's army is doing behind it. Fleetwood Hill is where we meet." },
         { speaker: 'wejones', text: "Our sentries are firing at Beverly's Ford! The Yankees are over the river! Saddle up, never mind your boots!", places: ["Beverly's Ford"] },
       ],
     },
@@ -169,8 +169,8 @@ export const BRANDY_STATION: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'narrator', text: 'At a bend in the road, Colonel Davis leads a charge and is shot dead. His men keep coming.', places: ["Beverly's Ford"] },
-        { speaker: 'buford', text: 'Get General Ames and his infantry over the ford, and the cannon behind them.' },
+        { speaker: 'narrator', text: 'In the real battle, Colonel Benjamin Davis led a charge at a bend in the road from Beverly\'s Ford, and was shot dead. His men kept coming.', places: ["Beverly's Ford"] },
+        { speaker: 'buford', text: 'Get General Ames and his infantry over Beverly\'s Ford, and the cannon behind them.' },
       ],
     },
     {
@@ -178,8 +178,8 @@ export const BRANDY_STATION: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3,
       lines: [
-        { speaker: 'stuart', text: 'Line up our cannon by St. James Church. General Hampton, bring your brigade up on the right of them. Rooney Lee, hold Yew Ridge.', places: ['St. James Church', 'Yew Ridge'] },
-        { speaker: 'hampton', text: 'We are on the way, General.' },
+        { speaker: 'stuart', text: 'Line up our cannon by St. James Church. General Hampton, bring your brigade up on the right of them. General Rooney Lee, hold Yew Ridge.', places: ['St. James Church', 'Yew Ridge'] },
+        { speaker: 'hampton', text: 'We are on the way, General Stuart.' },
       ],
     },
     {
@@ -187,7 +187,7 @@ export const BRANDY_STATION: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4 && !!unit(s, 'u_whiting'),
       lines: [
-        { speaker: 'narrator', text: 'The 6th Pennsylvania, of the Reserve Brigade, charges the Confederate guns at St. James Church. It loses more men than any other regiment in the battle.', places: ['St. James Church'] },
+        { speaker: 'narrator', text: 'In the real battle, the 6th Pennsylvania Cavalry charged straight at the Confederate cannon at St. James Church. It lost more men than any other Union regiment that day.', places: ['St. James Church'] },
         { speaker: 'wejones', text: 'A brilliant charge. I never saw Yankees ride like that.', to: '' },
       ],
     },
@@ -196,8 +196,8 @@ export const BRANDY_STATION: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn >= 5 && near(s, 'union', 11, 8, 4),
       lines: [
-        { speaker: 'hbmcclellan', text: 'General, the Yankees are behind us, at Brandy Station! There is nothing on Fleetwood Hill but one howitzer, a single short cannon!', to: 'stuart', places: ['Fleetwood Hill'] },
-        { speaker: 'stuart', text: 'Nonsense, Major. Ride and see.', to: 'hbmcclellan' },
+        { speaker: 'hbmcclellan', text: 'General Stuart, the Yankees are behind us, near Brandy Station! All that I was left with on Fleetwood Hill is one howitzer, a single short cannon!', to: 'stuart', places: ['Fleetwood Hill'] },
+        { speaker: 'stuart', text: 'Nonsense, Major McClellan. Ride and see.', to: 'hbmcclellan' },
         { speaker: 'hbmcclellan', text: 'Lieutenant Carter, fire whatever shells you have left. Slowly, so that the Yankees think we have more.', to: '' },
       ],
     },
@@ -205,15 +205,15 @@ export const BRANDY_STATION: Scenario = {
       id: 'munford',
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && !!unit(s, 'c_munford') && s.turn === 5,
-      lines: [{ speaker: 'narrator', text: "Fitz Lee is sick in bed with rheumatism, so Colonel Munford brings his brigade. He has taken his time about it." }],
+      lines: [{ speaker: 'narrator', text: "General Fitzhugh Lee is sick in bed with rheumatism, so Colonel Thomas Munford brings his brigade, from the west. He has taken his time about it." }],
     },
     {
       id: 'gregg_over',
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'dmgregg', text: "Two hours lost gathering the brigades at Kelly's Ford, and Duffié has lost his way with a whole division. We go without him.", places: ["Kelly's Ford"] },
-        { speaker: 'pleasonton', text: 'Make for Fleetwood Hill. That is where you meet General Buford, and we catch Stuart between us.', to: 'dmgregg', places: ['Fleetwood Hill'] },
+        { speaker: 'dmgregg', text: "We lost two hours gathering the brigades here at Kelly's Ford, General Pleasonton, and Colonel Duffié has lost his way with a whole division. We go without him.", places: ["Kelly's Ford"] },
+        { speaker: 'pleasonton', text: 'Make for Fleetwood Hill. General Buford is coming to it from the north, and we catch Stuart between us.', to: 'dmgregg', places: ['Fleetwood Hill'] },
       ],
     },
     {
@@ -221,8 +221,8 @@ export const BRANDY_STATION: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
-        { speaker: 'duffie', text: 'My orders say Stevensburg. To Stevensburg we go.', places: ['Stevensburg'] },
-        { speaker: 'dmgregg', text: 'The colonel has gone to Stevensburg, and the fight is at Brandy Station. Kilpatrick, Wyndham, bring your brigades to Fleetwood Hill, at the trot!', places: ['Brandy Station'] },
+        { speaker: 'duffie', text: 'My orders say Stevensburg, south of Brandy Station. To Stevensburg we go.', places: ['Stevensburg'] },
+        { speaker: 'dmgregg', text: 'Colonel Duffié is talking of Stevensburg, and the fight is at Brandy Station. Colonel Kilpatrick, Colonel Wyndham, bring your brigades to Fleetwood Hill, at the trot!', places: ['Brandy Station'] },
       ],
     },
     {
@@ -232,7 +232,7 @@ export const BRANDY_STATION: Scenario = {
       lines: [
         { speaker: 'narrator', text: 'Charge meets countercharge on the slopes of Fleetwood Hill, in a cloud of dust so thick that men cannot tell friend from foe.', places: ['Fleetwood Hill'] },
         { speaker: 'kilpatrick', text: 'Draw sabers! Forward!', to: '' },
-        { speaker: 'hampton', text: 'Clear the Yankees off that hill!', to: '' },
+        { speaker: 'hampton', text: 'Clear the Yankees off Fleetwood Hill!', to: '' },
       ],
     },
     {
@@ -240,7 +240,7 @@ export const BRANDY_STATION: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn >= 6 && !!unit(s, 'c_whflee') && unit(s, 'c_whflee')!.hp < 50,
       lines: [
-        { speaker: 'narrator', text: "Rooney Lee, General Lee's son, is badly wounded in the thigh. Two weeks later Union raiders capture him at a friend's house, where he lies recovering." },
+        { speaker: 'narrator', text: "General Rooney Lee, a son of General Robert E. Lee, is badly wounded in the thigh. In the real war, Union raiders captured him two weeks later at the house where he lay recovering." },
       ],
     },
     {
@@ -248,8 +248,8 @@ export const BRANDY_STATION: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.55,
       lines: [
-        { speaker: 'pleasonton', text: "We have found out what we came for: Lee's infantry is close by, near Culpeper. Another hour of this and we lose our whole corps." },
-        { speaker: 'buford', text: 'Then let us make that hour count, General.' },
+        { speaker: 'pleasonton', text: "We have found out what we came for: Lee's infantry is close by, near Culpeper. Another hour of this, General Buford, and we lose our whole corps." },
+        { speaker: 'buford', text: 'Then let us make that hour count, General Pleasonton.' },
       ],
     },
     {
@@ -262,11 +262,11 @@ export const BRANDY_STATION: Scenario = {
 
   edge: {
     union: {
-      text: "Because Port Hudson has fallen, the whole Mississippi is open, and Washington feels safe enough to lend horses: a brigade of Stahel's cavalry, left behind in history, rides with Gregg.",
+      text: "Because Port Hudson has fallen, the whole Mississippi is open, and Washington feels safe enough to lend horses: a brigade of General Julius Stahel's cavalry, which was left behind in the real war, rides with General Gregg.",
       unit: { id: 'u_stahel', side: 'union', type: 'cavalry', name: "Stahel's Brigade", leader: 'Col. Othniel De Forest', x: 21, y: 12, hp: 73, order: { kind: 'defend', x: 12, y: 8, radius: 2 } },
     },
     confederate: {
-      text: "Because Port Hudson still holds, nobody asks Lee for men, and he can call in more horsemen: Jenkins's brigade, still in the Shenandoah Valley in history, reaches Culpeper in time.",
+      text: "Because Port Hudson still holds, nobody asks General Lee for men, and he can call in more horsemen: General Albert Jenkins's brigade, which was still in the Shenandoah Valley in the real war, gets here in time.",
       unit: { id: 'c_jenkins', side: 'confederate', type: 'cavalry', name: "Jenkins's Brigade", leader: 'Brig. Gen. Albert G. Jenkins', x: 0, y: 9, hp: 75, order: { kind: 'defend', x: 10, y: 9, radius: 3 } },
     },
   },
@@ -274,13 +274,13 @@ export const BRANDY_STATION: Scenario = {
   outro: {
     union: [
       { speaker: 'pleasonton', text: "Fleetwood Hill is ours, and Stuart's cavalry is scattered over half of Culpeper County." },
-      { speaker: 'buford', text: "For two years Stuart's men laughed at us. Not after today." },
-      { speaker: 'narrator', text: "In the real battle the Union cavalry fell back over the river near sunset. But as Stuart's adjutant wrote, the day made the Federal cavalry: from then on it fought Stuart's men as equals." },
+      { speaker: 'buford', text: "For two years Stuart's men have laughed at us. Not after today." },
+      { speaker: 'narrator', text: "In the real battle the Confederates kept Fleetwood Hill, and the Union cavalry went back over the river near sunset. But as Major Henry McClellan of Stuart's staff wrote, the day made the Federal cavalry: from then on it fought Stuart's men as equals." },
     ],
     confederate: [
       { speaker: 'stuart', text: 'The field is ours, gentlemen, and so is Fleetwood Hill.' },
-      { speaker: 'hampton', text: 'It is. But the Yankees nearly had us, General, and the newspapers will say so.' },
-      { speaker: 'narrator', text: "Southern papers called Stuart's command \"puffed up cavalry\". A week later Lee's army marched north, toward Pennsylvania." },
+      { speaker: 'hampton', text: 'It is. But the Yankees surprised us in our beds, General Stuart, and the newspapers will say so.' },
+      { speaker: 'narrator', text: "That is how the real battle ended too. Southern papers called General Stuart's men \"puffed up cavalry\". A week later Lee's army marched north, toward Pennsylvania." },
     ],
   },
 };

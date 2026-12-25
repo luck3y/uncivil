@@ -26,8 +26,8 @@ export const FREDERICKSBURG: Scenario = {
   title: 'Fredericksburg',
   date: 'December 13, 1862',
   blurb:
-    "Ambrose Burnside never wanted to command the Union army, and now he must win before winter. He has thrown bridges over the Rappahannock, " +
-    'and 120,000 men stand in the fog below Lee\'s hills. In front of them is an open field, and at the end of it a stone wall.',
+    "General Ambrose Burnside never wanted to command the Union army, and now he must win before winter. He has thrown bridges over the Rappahannock River, " +
+    'and 120,000 men stand in the fog below the hills that General Lee holds. In front of them is an open field, and at the end of it a stone wall.',
   history: FREDERICKSBURG_HISTORY,
   terrainNames: { river: 'River, stream or canal', lane: 'Stone wall', town: 'Fredericksburg', bridge: 'Bridge' },
   width: 22,
@@ -186,20 +186,20 @@ export const FREDERICKSBURG: Scenario = {
 
   briefing: {
     union: [
-      "You command Burnside's army. The bridges over the Rappahannock River are built, and you have far more men than Lee.",
-      "There are two ways through Lee's line: Marye's Heights behind its stone wall, and Prospect Hill in the woods.",
+      "You are Maj. Gen. Ambrose Burnside, and you command the Union army. Your bridges over the Rappahannock River are built, and you have far more men than General Robert E. Lee, who holds the hills on the left of the map.",
+      "There are two ways through Lee's line: Marye's Heights in the north, behind the town and a stone wall, and Prospect Hill in the south, in the woods.",
       'Keep the Confederates on both hills busy, so that neither can help the other, and choose one hill to take.',
-      "There is a gap in Jackson's line, in the swampy woods beside Prospect Hill, by the railroad.",
-      "VICTORY: Capture Marye's Heights or Prospect Hill with infantry (it takes two or more turns), or break the Confederate army (reduce it below 21% strength).",
-      'DEFEAT: Fail to win within 14 turns, or fall below 15% strength after turn 7.',
+      "Lieutenant General Stonewall Jackson's corps holds Prospect Hill. There is a gap in his line, in the swampy woods beside Prospect Hill, by the railroad.",
+      "VICTORY: If your infantry captures Marye's Heights or Prospect Hill (which takes two or more turns), or you break the Confederate army (reduce it below 21% strength), then you have won.",
+      'DEFEAT: If you fail to win within 14 turns, or fall below 15% strength after turn 7, then your army must go back over the river and you will lose.',
     ],
     confederate: [
-      "You command Lee's army, on the best ground that it ever held.",
-      'Longstreet has the stone wall in the north. Jackson has the woods in the south, where there is more cover for the enemy too.',
-      'You have few reserves. Pickett and Hood in the center can help either side, but not both.',
+      "You are General Robert E. Lee, and your army is on the best ground that it ever held. The Union army is coming out of the town of Fredericksburg, and over the fields south of it.",
+      'Lt. Gen. James Longstreet holds the stone wall and Marye\'s Heights in the north. Lt. Gen. Stonewall Jackson holds Prospect Hill and its woods in the south, where there is more cover for the enemy too.',
+      'You have few reserves. The brigades of Maj. Gen. George Pickett and Maj. Gen. John Bell Hood, in the center, can help either hill, but not both.',
       'Union reinforcements cross the river on turns 5 and 7.',
-      "VICTORY: Hold both Marye's Heights and Prospect Hill for 14 turns, or break the Union army (reduce it below 15% strength after turn 7).",
-      "DEFEAT: Lose Marye's Heights or Prospect Hill, or fall below 21% strength.",
+      "VICTORY: If you hold both Marye's Heights and Prospect Hill for 14 turns, or break the Union army (reduce it below 15% strength after turn 7), then you have won.",
+      "DEFEAT: If you lose Marye's Heights or Prospect Hill, or fall below 21% strength, then your line is broken and you will lose.",
     ],
   },
 
@@ -209,10 +209,10 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'For two days the Union engineers have built bridges under fire, and the town of Fredericksburg has been shelled and looted. Now fog lies over the river, and nobody can see anything.' },
-        { speaker: 'burnside', text: 'General Franklin will send a division at least against the rebels at Prospect Hill, and keep it well supported.', to: 'franklin' },
-        { speaker: 'franklin', text: 'One division? I have sixty thousand men here. Does General Burnside want an attack or not?', to: 'meade' },
-        { speaker: 'longstreet', text: "Colonel, there is an idle cannon over there. Could you not use it to cover the field in front of Marye's Heights?", to: 'alexander' },
+        { speaker: 'narrator', text: 'For two days the Union engineers have built bridges over the Rappahannock River under fire, and the town of Fredericksburg has been shelled and looted. Now fog lies over the river, and nobody can see anything.' },
+        { speaker: 'burnside', text: 'General Franklin, you have the south end of our line. Send a division at least against the rebels at Prospect Hill, and keep it well supported.', to: 'franklin' },
+        { speaker: 'franklin', text: 'One division, General Meade? I have sixty thousand men here. Does General Burnside want an attack or not?', to: 'meade' },
+        { speaker: 'longstreet', text: "Colonel Alexander, there is an idle cannon over there. Could you not use it to cover the field in front of Marye's Heights?", to: 'alexander' },
         { speaker: 'alexander', text: 'General, we comb that field already. When we open fire, a chicken could not live on it.', places: ['Stone wall'] },
       ],
     },
@@ -221,7 +221,7 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2 && !!unit(s, 'c_pelham'),
       lines: [
-        { speaker: 'stuart', text: 'Major Pelham has gone out in front of our line with two cannon, and the whole left wing of the Union army has stopped for him. Tell him that he can come back.' },
+        { speaker: 'stuart', text: 'Major John Pelham of my cavalry has gone out in front of our line with two cannon, by the Richmond Road, to hold up the whole left wing of the Union army. Tell him that he can come back.' },
         { speaker: 'narrator', text: '"Tell the General that I can hold my ground," said Major Pelham. He was twenty-four.' },
         { speaker: 'relee', text: 'It is glorious to see such courage in one so young.' },
       ],
@@ -231,8 +231,8 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'burnside', text: "The fog is lifting. General Sumner's men are to take Marye's Heights, behind the town." },
-        { speaker: 'couch', text: 'Across the canal on three little bridges, then uphill over open ground. French, you go first. Hancock is right behind you.' },
+        { speaker: 'burnside', text: "The fog is lifting. General Couch, your corps is in the town. Take Marye's Heights, the hill behind it." },
+        { speaker: 'couch', text: 'Out of the town, across the canal on three little bridges, and then uphill over open ground to the stone wall. General French\'s division goes first, and General Hancock\'s right behind it.' },
       ],
     },
     {
@@ -240,7 +240,7 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4 && !!unit(s, 'u_meagher'),
       lines: [
-        { speaker: 'meagher', text: 'Our green flags are in tatters, boys, so put a sprig of boxwood in your caps. Let them see who is coming!' },
+        { speaker: 'meagher', text: 'Irish Brigade! Our green flags are in tatters, boys, so put a sprig of boxwood in your caps. Let them see who is coming!' },
         { speaker: 'narrator', text: 'Behind the stone wall stood Confederates from Georgia, and many of those were Irish too. They are said to have groaned: "Oh God, it is Meagher\'s fellows."' },
       ],
     },
@@ -249,9 +249,10 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5 && !!(unit(s, 'u_sinclair') || unit(s, 'u_magilton') || unit(s, 'u_cfjackson')),
       lines: [
-        { speaker: 'meade', text: 'The rebels left those swampy woods empty, because they thought nobody could get through the mud. My Pennsylvanians can.' },
-        { speaker: 'meade', text: "We are through Jackson's line! But where is our support? Did my own generals think that one division could beat Lee's whole army?", to: 'franklin' },
-        { speaker: 'jackson', text: 'Let the Yankees come closer. Then give them the bayonet.' },
+        { speaker: 'meade', text: 'The rebels have left a gap at those swampy woods beside Prospect Hill, because they thought nobody could get through the mud. My Pennsylvanians can.' },
+        { speaker: 'meade', text: "But I have one division, General Franklin, and behind that gap is Stonewall Jackson's whole corps. Who is coming to support me?", to: 'franklin' },
+        { speaker: 'jackson', text: 'Let the Yankees come closer to Prospect Hill. Then give them the bayonet.' },
+        { speaker: 'narrator', text: 'In the real battle nobody came. General Meade\'s division broke through the line alone, and was driven out again. "Did they think my division could whip Lee\'s whole army?" he asked afterward.' },
       ],
     },
     {
@@ -259,8 +260,8 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'relee', text: 'General, the enemy is massing again in front of the stone wall. I am afraid that they will break your line.', to: 'longstreet' },
-        { speaker: 'longstreet', text: 'Put every man they have on that field, General, and give me enough ammunition, and I will stop them all. But look to your right, where Jackson is.' },
+        { speaker: 'relee', text: 'General Longstreet, the enemy is massing again in front of your stone wall. I am afraid that they will break your line.', to: 'longstreet' },
+        { speaker: 'longstreet', text: 'Put every man they have on that field, General, and give me enough ammunition, and I will stop them all. But look to the south, to Prospect Hill, where General Jackson is.' },
       ],
     },
     {
@@ -269,9 +270,9 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 8 && !!unit(s, 'c_ambulance2'),
       lines: [
-        { speaker: 'hmcguire', text: 'General, some of the Union surgeons may fall into our hands today. I should like to send them home again, as we did at Winchester in the spring.', to: 'jackson' },
+        { speaker: 'hmcguire', text: 'General Jackson, some of the Union surgeons may fall into our hands today. I should like to send them home again, as we did at Winchester in the spring.', to: 'jackson' },
         { speaker: 'jackson', text: 'A surgeon makes war on nobody. Send them back.', to: 'hmcguire' },
-        { speaker: 'narrator', text: "McGuire had Jackson free seven captured Union surgeons in May 1862. By June both armies were letting each other's surgeons go." },
+        { speaker: 'narrator', text: "In May 1862, at Winchester in Virginia, Dr. McGuire had General Jackson free seven captured Union surgeons. By June both armies were letting each other's surgeons go." },
       ],
     },
     {
@@ -279,8 +280,8 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
-        { speaker: 'couch', text: 'I have been up in the church tower. The whole field is covered with our men, and they are falling like leaves.' },
-        { speaker: 'narrator', text: 'Each Union brigade went up to the stone wall behind the last. The wounded held on to the legs of those who passed, and begged them not to go on.' },
+        { speaker: 'couch', text: 'I have been up in the tower of the courthouse, and I can see the whole field below the stone wall. Nobody can cross it standing up.' },
+        { speaker: 'narrator', text: 'In the real battle each Union brigade went up to the stone wall behind the last. The wounded held on to the legs of those who passed, and begged them not to go on.' },
       ],
     },
     {
@@ -296,8 +297,8 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 9,
       lines: [
-        { speaker: 'hooker', text: 'I have looked at that stone wall myself, sir, and I beg you to stop this.', to: 'burnside' },
-        { speaker: 'burnside', text: "Marye's Heights must be carried this evening." },
+        { speaker: 'hooker', text: 'I have looked at that stone wall below Marye\'s Heights myself, General Burnside, and I beg you to stop this.', to: 'burnside' },
+        { speaker: 'burnside', text: "Marye's Heights must be captured this evening." },
         { speaker: 'hooker', text: 'Then take off your knapsacks, men, and do not stop to fire. I shall lose as many as my orders require.', to: '' },
       ],
     },
@@ -314,8 +315,10 @@ export const FREDERICKSBURG: Scenario = {
       id: 'hill_taken',
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
-      lines: [
-        { speaker: 'couch', text: 'Our flag is on the top of the hill! Lee has nothing left between here and Richmond!' },
+      lines: (s) => [
+        s.objectives.some((o) => o.id === 'prospect' && o.owner === 'union')
+          ? { speaker: 'meade', text: 'We have captured Prospect Hill! Lee has nothing left between here and Richmond!' }
+          : { speaker: 'couch', text: "We have captured Marye's Heights! Lee has nothing left between here and Richmond!" },
         { speaker: 'relee', text: 'It is all my fault. Get the wagons on the road.', to: '' },
       ],
     },
@@ -324,7 +327,7 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 2 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'franklin', text: 'All of my men on the left are in action. I cannot attack again.' },
+        { speaker: 'franklin', text: 'All of my men at the south end of the line are in action, General Burnside. I cannot attack again.' },
         { speaker: 'burnside', text: 'Oh, those men! Those men over there! I think of them all the time.' },
       ],
     },
@@ -333,19 +336,19 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 2 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'jackson', text: 'My line is thin, but it is still there.' },
-        { speaker: 'relee', text: 'It only has to hold until dark, General.' },
+        { speaker: 'jackson', text: 'My line at Prospect Hill is thin, but it is still there.' },
+        { speaker: 'relee', text: 'It only has to hold until dark, General Jackson.' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: "Your win at Prairie Grove has kept Missouri safe, and nobody has to be sent west: Hawkins's brigade, with its New York Zouaves, is in the town too.",
+      text: "Your win at Prairie Grove has kept Missouri safe, and nobody has to be sent west: Colonel Rush Hawkins's brigade, with its New York Zouaves in their red and blue, is in the town of Fredericksburg too.",
       unit: { id: 'u_hawkins', side: 'union', type: 'infantry', name: "Getty's 1st Brigade (Hawkins)", leader: 'Col. Rush Hawkins', x: 13, y: 7, hp: 85, order: { kind: 'defend', x: 13, y: 7, radius: 2, untilTurn: 4 } },
     },
     confederate: {
-      text: "Your win at Prairie Grove has opened the road to Missouri, and Washington is looking the wrong way: Anderson's Georgians stand ready in the center.",
+      text: "Your win at Prairie Grove has opened the road to Missouri, and the government in Washington is looking the wrong way: General George T. Anderson's Georgians stand ready in the center.",
       unit: { id: 'c_gtanderson', side: 'confederate', type: 'infantry', name: "Anderson's Georgians", leader: 'Brig. Gen. George T. Anderson', x: 5, y: 9, hp: 85, order: { kind: 'defend', x: 6, y: 9, radius: 2 } },
     },
   },
@@ -354,11 +357,11 @@ export const FREDERICKSBURG: Scenario = {
     union: [
       { speaker: 'burnside', text: "We are through Lee's line! And I told the president that I was not fit for this command." },
       { speaker: 'hooker', text: 'I was going to tell him the same about you, sir.', to: 'burnside' },
-      { speaker: 'narrator', text: 'The road to Richmond is open, and it is not yet Christmas.' },
+      { speaker: 'narrator', text: 'The road to Richmond is open, and it is not yet Christmas. In the real battle no Union soldier even reached the stone wall. General Burnside went back over the river two days later, and lost his command in January.' },
     ],
     confederate: [
-      { speaker: 'longstreet', text: 'The Yankees never came closer than forty yards to our stone wall.' },
-      { speaker: 'narrator', text: 'The night was freezing, and thousands lay on the field. In the morning a young sergeant from South Carolina, Richard Kirkland, climbed over the stone wall with all the canteens that he could carry, and gave water to his enemies. Nobody fired.' },
+      { speaker: 'longstreet', text: 'The Yankees came at us all day, General Lee, and both of the hills are still ours.' },
+      { speaker: 'narrator', text: 'In the real battle too, both hills held, and no Union soldier reached the stone wall. The night after was freezing, and thousands lay on the field. In the morning a young sergeant from South Carolina, Richard Kirkland, climbed over the stone wall with all the canteens that he could carry, and gave water to his enemies. Nobody fired.' },
     ],
   },
 };

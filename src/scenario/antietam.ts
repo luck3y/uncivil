@@ -25,7 +25,7 @@ export const ANTIETAM: Scenario = {
   title: 'Antietam',
   date: 'September 17, 1862',
   blurb:
-    'Lee has carried the war into Maryland, and McClellan has caught him at Sharpsburg with the Potomac at his back. The Union army is far larger, ' +
+    'General Robert E. Lee has carried the war into Maryland, a Union state. The Union general George B. McClellan has caught him at the village of Sharpsburg, with the Potomac River at his back. The Union army is far larger, ' +
     'but it attacks one piece at a time. It becomes the bloodiest single day of the war.',
   history: ANTIETAM_HISTORY,
   terrainNames: { river: 'Antietam Creek', water: 'Potomac River', lane: 'Sunken road (Bloody Lane)', town: 'Village', objective: 'Sharpsburg' },
@@ -189,20 +189,20 @@ export const ANTIETAM: Scenario = {
 
   briefing: {
     union: [
-      "You command McClellan's army. Lee's army waits behind a creek, the Antietam, with a big river, the Potomac, at its back.",
-      'You outnumber Lee, but your corps come up one after another. The Twelfth Corps arrives on turns 2 and 3, the Second on turns 3 and 5.',
-      "The sunken road in the middle is a ready-made trench for Lee's men. Fire into it with your cannon, or go around the end of it.",
-      'VICTORY: Capture Sharpsburg with infantry (capturing takes two or more turns), or break the Confederate army (reduce it below 12% strength).',
-      'DEFEAT: Fail to win within 16 turns, or fall below 15% strength.',
-      "In the south, General Burnside's men can cross the creek at Burnside's Bridge or at Snavely's Ford. Hurry: a Confederate division under A. P. Hill is marching here from Harpers Ferry, and arrives on turn 10.",
+      "You are Maj. Gen. George B. McClellan, and you command the Union army. General Robert E. Lee's Confederates wait around the village of Sharpsburg, behind a creek, the Antietam, and with a big river, the Potomac, at their back.",
+      'You outnumber Lee, but your corps come up one after another. Maj. Gen. Joseph Hooker\'s First Corps starts at the top of the map, in the north. Maj. Gen. Joseph Mansfield\'s Twelfth Corps arrives behind it on turns 2 and 3, and Maj. Gen. Edwin Sumner\'s Second Corps comes over the creek from the right on turns 3 and 5.',
+      "The sunken road in the middle of the map is a farm lane worn down below the fields, and a ready-made trench for Lee's men. Fire into it with your cannon, or go around the end of it.",
+      'VICTORY: If your infantry captures Sharpsburg (which takes two or more turns), or you break the Confederate army (reduce it below 12% strength), then you have won.',
+      'DEFEAT: If you fail to win within 16 turns, or fall below 15% strength, then Lee\'s army will get away and you will lose.',
+      "In the south, at the bottom of the map, Maj. Gen. Ambrose Burnside's men can cross the creek at the bridge that is now called Burnside's Bridge, or below it at Snavely's Ford. Hurry: a Confederate division under Maj. Gen. A. P. Hill is marching here from Harpers Ferry, 17 miles away, and arrives on turn 10.",
     ],
     confederate: [
-      "You command Lee's army. You are outnumbered, with the Potomac River at your back.",
-      'The enemy will come from the north first, then the center, then the south. Move your men to meet each blow.',
-      'The West Woods and the sunken road are strong positions. Do not leave them without a reason.',
-      'VICTORY: Hold Sharpsburg for 16 turns, or break the Union army (reduce it below 15% strength).',
-      'DEFEAT: Lose Sharpsburg, or fall below 12% strength.',
-      "McLaws's men arrive on turn 4, R. H. Anderson's on turn 6, and A. P. Hill's division from Harpers Ferry on turn 10.",
+      "You are General Robert E. Lee, and you command the Confederate army around the village of Sharpsburg. You are outnumbered, with the Potomac River at your back.",
+      'The Union army will come from the north first, at the top of the map, then over the creek in the center, then in the south. Move your men to meet each blow.',
+      'The West Woods and the sunken road, a farm lane worn down below the fields, are strong positions. Do not leave them without a reason.',
+      'VICTORY: If you hold Sharpsburg for 16 turns, or break the Union army (reduce it below 15% strength), then you have won.',
+      'DEFEAT: If you lose Sharpsburg, or fall below 12% strength, then your army is cut off from Virginia and you will lose.',
+      "Maj. Gen. Lafayette McLaws's men arrive on turn 4, Maj. Gen. Richard Anderson's on turn 6, and Maj. Gen. A. P. Hill's division, from Harpers Ferry, on turn 10.",
     ],
   },
 
@@ -212,10 +212,10 @@ export const ANTIETAM: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Dawn on Antietam Creek, after a night of drizzle. Two armies lie so close together that the sentries can hear each other talk.' },
-        { speaker: 'hooker', text: 'Do you see that little white building on the rise? It is the Dunker Church, and that is where we are going. First Corps, forward!', places: ['Dunker Church'] },
-        { speaker: 'jackson', text: 'The Yankees will come at us through that cornfield. Let them get close.', to: '' },
-        { speaker: 'relee', text: 'We will make our stand on these hills. General Hill is still at Harpers Ferry. We must hold until his division comes.', to: '', places: ['Sharpsburg'] },
+        { speaker: 'narrator', text: 'It is dawn on Antietam Creek, near the village of Sharpsburg in Maryland, after a night of drizzle. Two armies lie so close together that the sentries can hear each other talk.' },
+        { speaker: 'hooker', text: 'Do you see that little white building on the rise? It is the Dunker Church, a mile south of us, and that is where we are going. First Corps, forward!', places: ['Dunker Church'] },
+        { speaker: 'jackson', text: 'The Yankees will come at us from the north, through that cornfield. Let them get close.', to: '' },
+        { speaker: 'relee', text: 'We will make our stand here, around Sharpsburg. General A. P. Hill\'s division is still at Harpers Ferry, 17 miles away. We must hold until it comes.', to: '', places: ['Sharpsburg'] },
       ],
     },
     {
@@ -223,8 +223,8 @@ export const ANTIETAM: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2 && !!(unit(s, 'c_wofford') || unit(s, 'c_law')),
       lines: [
-        { speaker: 'narrator', text: "Miller's cornfield is being cut down by bullets as neatly as with a knife. It will change hands again and again before the morning is over." },
-        { speaker: 'jackson', text: 'General Hood, my line at the cornfield is breaking. I need your division.' },
+        { speaker: 'narrator', text: "In the real battle, bullets cut down farmer Miller's cornfield as neatly as with a knife, and it changed hands again and again before the morning was over." },
+        { speaker: 'jackson', text: 'General Hood, the Yankees are pressing hard on my line at the cornfield. Bring up your division from the West Woods.' },
         { speaker: 'hood', text: 'The men were just cooking their first hot meal in three days. They are in the mood to take it out on the Yankees.' },
       ],
     },
@@ -234,10 +234,10 @@ export const ANTIETAM: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4 && !!unit(s, 'u_ambulance1'),
       lines: [
-        { speaker: 'letterman', text: 'The ambulances answer to the surgeons now, not the quartermasters. They will carry wounded men, and nothing else.', to: 'mcclellan' },
+        { speaker: 'letterman', text: 'The ambulances take their orders from the surgeons now, General McClellan, not from the supply officers. They will carry wounded men, and nothing else.', to: 'mcclellan' },
         { speaker: 'mcclellan', text: 'What were the ambulances carrying before?', to: 'letterman' },
         { speaker: 'letterman', text: "Officers' baggage, sir. The baggage made a full recovery." },
-        { speaker: 'narrator', text: "It is the first great battle for the ambulance corps of Dr. Letterman, the army's chief surgeon. After Second Bull Run some of the wounded lay on the field for a week." },
+        { speaker: 'narrator', text: "It is the first great battle for the ambulance corps of Dr. Jonathan Letterman, the army's chief surgeon. After Second Bull Run, less than three weeks ago, some of the wounded had lain on the field for a week." },
       ],
     },
     {
@@ -245,8 +245,8 @@ export const ANTIETAM: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'mansfield', text: 'My Twelfth Corps is coming up on your left, General Hooker. Half of them have never been under fire.', to: 'hooker' },
-        { speaker: 'narrator', text: 'Minutes later Mansfield is shot in the chest. He dies the next morning. Hooker is hit in the foot and carried off the field.' },
+        { speaker: 'mansfield', text: 'My Twelfth Corps is coming up behind the left end of your line, General Hooker. Half of my men have never been under fire.', to: 'hooker' },
+        { speaker: 'narrator', text: 'In the real battle General Mansfield was shot in the chest minutes later, and died the next morning. General Hooker was hit in the foot and carried off the field.' },
       ],
     },
     {
@@ -263,9 +263,9 @@ export const ANTIETAM: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'sumner', text: "My Second Corps is over the creek. I will lead Sedgwick's division into the West Woods myself. The rest can follow.", places: ['Upper Bridge', 'West Woods'] },
-        { speaker: 'mcclellan', text: 'Good, good. But I must keep a reserve. Lee surely has a hundred thousand men behind those hills.' },
-        { speaker: 'narrator', text: 'Lee had fewer than half that. McClellan kept a large part of his army out of the fight all day.' },
+        { speaker: 'sumner', text: "My Second Corps is crossing the creek, General McClellan. I will lead General Sedgwick's division into the West Woods myself. The rest can follow.", places: ['Upper Bridge', 'West Woods'] },
+        { speaker: 'mcclellan', text: 'Good, good. But I must keep the rest of the army back as a reserve. Lee surely has a hundred thousand men behind those hills.' },
+        { speaker: 'narrator', text: 'Lee had fewer than half that many. In the real battle General McClellan kept a large part of his army out of the fight all day.' },
       ],
     },
     {
@@ -277,17 +277,17 @@ export const ANTIETAM: Scenario = {
         unit(s, 'u_meagher')
           ? { speaker: 'meagher', text: 'Raise the colors, boys, and follow me!' }
           : { speaker: 'sumner', text: 'Keep at the rebels! They cannot stay in that sunken road forever!', places: ['Bloody Lane'] },
-        { speaker: 'narrator', text: 'By one in the afternoon the dead lie so thick in the sunken road that soldiers will call it Bloody Lane.' },
+        { speaker: 'narrator', text: 'In the real battle, by one in the afternoon the dead lay so thick in the sunken road that it has been called Bloody Lane ever since.' },
       ],
     },
     {
       id: 'burnside_bridge',
       trigger: 'turnStart',
-      when: (s) => s.active === 'union' && s.turn === 7,
+      when: (s) => s.active === 'union' && s.turn === 7 && !!unit(s, 'c_toombs'),
       lines: [
-        { speaker: 'mcclellan', text: 'Tell General Burnside he must take the bridge in front of him, whatever it costs, and take it now.', places: ["Burnside's Bridge"] },
+        { speaker: 'mcclellan', text: 'Tell General Burnside, in the south, that he must take the bridge in front of him, whatever it costs, and take it now.', places: ["Burnside's Bridge"] },
         { speaker: 'burnside', text: 'McClellan seems to think I am not trying my best to carry this bridge.', places: ["Burnside's Bridge"] },
-        { speaker: 'toombs', text: "There's only a few hundred of us Georgians up here on the bluff. But the bridge is so narrow that the Yankees have to come at us four men wide.", places: ["Burnside's Bridge"] },
+        { speaker: 'toombs', text: "There's only a few hundred of us Georgians up here, on the bluff above the bridge. But the bridge is so narrow that the Yankees have to come at us four men wide.", places: ["Burnside's Bridge"] },
       ],
     },
     {
@@ -295,9 +295,9 @@ export const ANTIETAM: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && !!unit(s, 'c_gregg'),
       lines: [
-        { speaker: 'relee', text: 'Those troops on the Harpers Ferry road, what flag do they carry?', places: ["to Boteler's Ford"] },
-        { speaker: 'aphill', text: "Virginia's, sir. It is my Light Division. Seventeen miles since this morning, and a good many have dropped by the road. Where do you want the rest?" },
-        { speaker: 'longstreet', text: 'On the right, General Hill, and quickly. There is hardly anything left there to stop Burnside.' },
+        { speaker: 'relee', text: 'Those troops coming up the road from Boteler\'s Ford, on the Potomac, what flag do they carry?', places: ["to Boteler's Ford"] },
+        { speaker: 'aphill', text: "Virginia's, sir. It is my Light Division, from Harpers Ferry. Seventeen miles since this morning, and a good many have dropped by the road. Where do you want the rest?" },
+        { speaker: 'longstreet', text: 'On the right end of our line, General Hill, south of Sharpsburg, and quickly. I have hardly anybody there to stop General Burnside\'s corps.' },
       ],
     },
     {
@@ -305,8 +305,8 @@ export const ANTIETAM: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
-        { speaker: 'burnside', text: 'Our flags are in the streets of Sharpsburg! Keep going, and we cut Lee off from the Potomac!', places: ['Sharpsburg'] },
-        { speaker: 'relee', text: 'Every man to Sharpsburg. If we lose the town, we lose the army with it.', places: ['Sharpsburg'] },
+        { speaker: 'burnside', text: 'We have captured Sharpsburg! Lee is cut off from the Potomac!', places: ['Sharpsburg'] },
+        { speaker: 'relee', text: 'Then we have lost the only road back to Virginia, and the army with it.', places: ['Sharpsburg'] },
       ],
     },
     {
@@ -314,8 +314,8 @@ export const ANTIETAM: Scenario = {
       trigger: 'afterAction',
       when: (s) => left(s, 'confederate') < 0.45,
       lines: [
-        { speaker: 'longstreet', text: 'My staff officers are firing the cannon themselves. I have never seen a line so thin.' },
-        { speaker: 'relee', text: 'The line must hold until dark, General.' },
+        { speaker: 'longstreet', text: 'My own staff officers are firing the cannon, General Lee. I have never seen a line so thin.' },
+        { speaker: 'relee', text: 'The line must hold until dark, General Longstreet.' },
       ],
     },
     {
@@ -331,11 +331,11 @@ export const ANTIETAM: Scenario = {
 
   edge: {
     union: {
-      text: "Your win at Chantilly kept the road to Washington open, and fresh recruits came down it: Phelps's brigade joins Hooker's attack.",
+      text: "Your win at Chantilly kept the road to Washington open, and fresh recruits came down it: Colonel Walter Phelps's brigade joins General Hooker's attack in the north.",
       unit: { id: 'u_phelps', side: 'union', type: 'infantry', name: '1st Brigade (Phelps)', leader: 'Col. Walter Phelps', x: 9, y: 0, hp: 96 },
     },
     confederate: {
-      text: "Your win at Chantilly cost Pope his wagons, and Lee's men have had something to eat. More of them have kept up: Garnett's brigade stands with Longstreet south of town.",
+      text: "Your win at Chantilly cost the Union general Pope his wagons, and your men have had something to eat. More of them have kept up: General Richard Garnett's brigade stands with General Longstreet, south of Sharpsburg.",
       unit: { id: 'c_garnett', side: 'confederate', type: 'infantry', name: "Garnett's Brigade", leader: 'Brig. Gen. Richard Garnett', x: 10, y: 11, hp: 78, order: { kind: 'hold', radius: 2 } },
     },
   },
@@ -343,12 +343,13 @@ export const ANTIETAM: Scenario = {
   outro: {
     union: [
       { speaker: 'mcclellan', text: "Sharpsburg is ours, and Lee's army is broken against the Potomac. We have saved Maryland." },
+      { speaker: 'narrator', text: 'In the real battle the Union army never got into Sharpsburg. General McClellan let Lee go back to Virginia the next night, and seven weeks later President Lincoln took the army away from him.' },
       { speaker: 'relee', text: "Get what you can across the Potomac, at Boteler's Ford. I will stay until the last wagon is over." },
     ],
     confederate: [
       { speaker: 'relee', text: 'We have held. The men have done all that men can do.' },
       { speaker: 'mcclellan', text: 'I think it best not to renew the attack tomorrow. The army needs rest.' },
-      { speaker: 'narrator', text: 'This is how the real day ended: Lee still held Sharpsburg. About 23,000 men were killed, wounded or missing, the bloodiest single day of the war. Lee then went back to Virginia, so the North could call it a victory.' },
+      { speaker: 'narrator', text: 'This is how the real day ended too: Lee still held Sharpsburg. About 23,000 men were killed, wounded or missing, the bloodiest single day of the war. A day later Lee went back to Virginia, so the North could call it a victory.' },
       { speaker: 'narrator', text: 'Five days after the battle, Lincoln announced that from January 1, 1863, enslaved people in the rebelling states would be free. The war was no longer only about the Union.' },
     ],
   },

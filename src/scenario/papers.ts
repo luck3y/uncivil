@@ -603,18 +603,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: "LEE'S ARMY BROKEN!",
         deck: 'McClellan wins a crushing victory at Sharpsburg.',
-        text: "General McClellan has caught Lee with his back to the Potomac and beaten him. What is left of the Confederate army is making for the fords, and the invasion of Maryland is finished.\n\nPeople in Washington say that this could end the war by Christmas. The President, they say, has an important paper waiting in his desk drawer.",
+        text: "General McClellan has caught General Lee at Sharpsburg, with his back to the Potomac River, and beaten him. What is left of the Confederate army is making for the fords, and the invasion of Maryland is finished.\n\nPeople in Washington say that this could end the war by Christmas. The President, they say, has an important paper waiting in his desk drawer.",
       },
       confederate: {
         headline: 'LEE STANDS FAST!',
         deck: "McClellan's great attacks fail to break the line at Sharpsburg.",
-        text: "General McClellan threw his army at Lee all day, through the cornfields, along a sunken farm lane and across the creek. The Confederate army still stands.\n\nNobody here is cheering. Every barn and church for miles around is a hospital, and farmers say that they can walk across their fields without touching the ground.",
+        text: "General McClellan threw his army at General Lee's all day, through the cornfields, along a sunken farm lane and across the creek. The Confederate army still stands.\n\nNobody here is cheering. Every barn and church for miles around is a hospital, and farmers say that they can walk across their fields without touching the ground.",
       },
     },
     history: {
       headline: 'THE BLOODIEST DAY',
       deck: 'Lee held the town till dark, then went home to Virginia.',
-      text: "McClellan attacked one piece of the line at a time and kept thousands of men in reserve. Late in the day, when Burnside was almost in Sharpsburg, A. P. Hill's division arrived from Harpers Ferry and threw him back.\n\nNeither side really won the field, but Lee's invasion was over. No other single day of the war was as bloody.\n\nFive days later Lincoln announced the Emancipation Proclamation.",
+      text: "General McClellan attacked one piece of General Lee's line at a time and kept thousands of men in reserve. Late in the day, when General Burnside's men were almost in Sharpsburg, General A. P. Hill's Confederate division arrived from Harpers Ferry and threw them back.\n\nNeither side really won the field, but Lee's invasion was over. No other single day of the war was as bloody.\n\nFive days later President Lincoln announced that the slaves of the rebelling states would be free from New Year's Day.",
       losses: 'Killed, wounded and missing: Union about 12,400, Confederate about 10,300.',
     },
     pictures: {
@@ -738,18 +738,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: "LEE'S HILLS ARE TAKEN!",
         deck: 'Burnside breaks through at Fredericksburg.',
-        text: "Few of the men who looked up at those hills this morning expected to stand on them tonight. General Burnside sent brigade after brigade over open fields, under more guns than anybody could count, and one of them at last got to the top.\n\nGeneral Lee's line is cut in two, and his army is on the road to Richmond. The president, who has had little good news this year, read the telegram three times.",
+        text: "Few of the men who looked up at those hills this morning expected to stand on them tonight. General Burnside sent brigade after brigade over open fields, against the hills behind the town of Fredericksburg, under more guns than anybody could count, and one of them at last got to the top.\n\nGeneral Lee's line is cut in two, and his army is on the road to Richmond. The president, who has had little good news this year, read the telegram three times.",
       },
       confederate: {
         headline: 'BURNSIDE THROWN BACK!',
-        deck: 'Fourteen attacks, and not one reaches the stone wall.',
-        text: "From noon until dark they came out of the town, in perfect lines, with their flags flying, and were shot down in front of the stone wall below Marye's Heights. Our own men cheered their courage.\n\nIn the south the enemy found a gap in General Jackson's line, and for half an hour things looked bad. Then Early's men came through the woods. The Union army is back where it started, and the river is cold and wide.",
+        deck: 'Attack after attack fails below Marye\'s Heights.',
+        text: "From noon until dark the Union soldiers came out of the town of Fredericksburg, in perfect lines, with their flags flying, and were shot down in front of the stone wall below Marye's Heights. Our own men cheered their courage.\n\nIn the south, at Prospect Hill, the enemy looked for a gap in General Jackson's line, and did not get through. The Union army is back where it started, and the river is cold and wide.",
       },
     },
     history: {
       headline: 'BUTCHERY AT THE STONE WALL',
       deck: 'It was one of the most one-sided battles of the war.',
-      text: "Meade's division broke into Jackson's line in the south, but nobody was sent to help it, and it was driven out again. In the north, seven divisions attacked the stone wall at Marye's Heights, one brigade after the other. No Union soldier reached it.\n\nThousands of wounded lay on the field through a freezing night. Burnside took his army back over the river two days later, and lost his command in January. \"If there is a worse place than hell, I am in it,\" said Lincoln.",
+      text: "General Meade's Union division broke into General Jackson's line in the south, at Prospect Hill, but nobody was sent to help it, and it was driven out again. In the north, seven divisions attacked the stone wall at Marye's Heights, one brigade after the other. No Union soldier reached it.\n\nThousands of wounded lay on the field through a freezing night. General Burnside took his army back over the Rappahannock River two days later, and lost his command in January. \"If there is a worse place than hell, I am in it,\" said President Lincoln.",
       losses: 'Killed, wounded and missing: Union about 12,700, Confederate about 5,400.',
     },
     pictures: {
@@ -819,18 +819,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'HOOKER BEATS LEE!',
         deck: "Jackson's surprise march comes to nothing in the Wilderness.",
-        text: "General Hooker said that he would beat Lee, and this time a Union general has kept his word. Stonewall Jackson's men came howling out of the woods against the Union right, but the army held together.\n\nIn the North, where bad news has come down every road from Virginia, people read this report twice before they believe it.",
+        text: "General Hooker said that he would beat Lee, and this time a Union general has kept his word. Stonewall Jackson's men came howling out of the woods against the right end of the Union line, but the army held together, and still has the crossroads of Chancellorsville, in Virginia.\n\nIn the North, where bad news has come down every road from Virginia, people read this report twice before they believe it.",
       },
       confederate: {
         headline: "LEE'S BOLDEST VICTORY!",
         deck: 'Outnumbered two to one, he splits his army and wins.',
-        text: 'With half as many men as Hooker, General Lee divided his army and sent Stonewall Jackson around through the woods. The blow fell on the Union right at suppertime.\n\nNow Chancellorsville is lost to the Union, and its army has been beaten once more on the road to Richmond. "What will the country say?" the President is heard to ask.',
+        text: 'With half as many men as the Union general Hooker, General Lee divided his army and sent Stonewall Jackson around through the woods. The blow fell on the end of the Union line at suppertime.\n\nNow the crossroads of Chancellorsville is lost to the Union, and its army has been beaten once more on the road to Richmond. "What will the country say?" the President is heard to ask.',
       },
     },
     history: {
       headline: 'HOOKER GOES HOME',
       deck: 'Lee won against the odds, but lost Stonewall Jackson.',
-      text: "Jackson's flank attack on May 2 wrecked the Union Eleventh Corps. That night, riding in front of his lines in the dark, he was shot by his own men. He died eight days later.\n\nOn May 3 the Confederates took Chancellorsville. A shell had stunned Hooker, and he would not let the rest of his army fight. By May 6 it was all back across the river.\n\nLee soon marched north, toward Pennsylvania.",
+      text: "On May 2 General Jackson marched around the Union army and attacked it from the side, and wrecked its Eleventh Corps. That night, riding in front of his lines in the dark, he was shot by his own men. He died eight days later.\n\nOn May 3 the Confederates took Chancellorsville. A shell had stunned General Hooker, and he would not let the rest of his army fight. By May 6 it was all back across the Rappahannock River.\n\nLee soon marched north, toward Pennsylvania.",
       losses: 'Killed, wounded and missing: Union about 17,000, Confederate about 13,000.',
     },
     pictures: {
@@ -927,7 +927,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'STUART ROUTED!',
         deck: 'Pleasonton\'s horsemen take Fleetwood Hill and scatter the rebel cavalry.',
-        text: "For two years the Confederate cavalry has ridden where it pleased. Today, at Brandy Station on the Rappahannock, it was caught in its camps at dawn and driven from the field.\n\nOfficers who saw it say there has never been such a cavalry fight on this continent. General Lee will have to march north, if he marches at all, without his eyes and ears.",
+        text: "For two years the Confederate cavalry has ridden where it pleased. Today, at Brandy Station on the Rappahannock, it was caught in its camps at dawn and driven from the field.\n\nOfficers who saw it say there has never been such a cavalry fight on this continent. It was General Pleasonton's cavalry that did it, with General Jeb Stuart's running before it. General Lee will have to march north, if he marches at all, without his eyes and ears.",
       },
       confederate: {
         headline: 'THE YANKEES DRIVEN BACK',
@@ -938,7 +938,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     history: {
       headline: 'THE GREAT CAVALRY BATTLE',
       deck: 'Stuart held the field, but the Union cavalry had come of age.',
-      text: "Buford crossed Beverly's Ford in the fog at half past four. Gregg crossed Kelly's Ford two hours late, and found his way around to Fleetwood Hill, behind Stuart, about 11 o'clock. A single howitzer held him off until help came, and the hill changed hands again and again.\n\nNear sunset Pleasonton took his men back over the river. Stuart had kept the field, but as his adjutant wrote, the battle made the Federal cavalry.\n\nA week later Lee's army marched north, toward Pennsylvania.",
+      text: "General Buford's Union horsemen crossed the Rappahannock at Beverly's Ford in the fog, at half past four. General Gregg's crossed at Kelly's Ford two hours late, and found their way around to Fleetwood Hill, behind General Stuart, about 11 o'clock. A single howitzer, a short cannon, held them off until help came, and the hill changed hands again and again.\n\nNear sunset General Pleasonton took his men back over the river. Stuart had kept the field, but as one of his own officers wrote, the battle made the Federal cavalry.\n\nA week later Lee's army marched north, toward Pennsylvania.",
       losses: 'Killed, wounded and missing: Union about 900, Confederate about 520.',
     },
     pictures: {
@@ -954,18 +954,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'LEE BEATEN AT GETTYSBURG!',
         deck: 'Meade wins the greatest battle of the war.',
-        text: "The invasion of the North is over. General Meade, in command for only a few days, has met Lee's army among the hills of a small Pennsylvania town and beaten it.\n\nBells are ringing from Boston to St. Louis. At Gettysburg itself there is not a house without wounded men in it, and the townspeople have run out of bandages.",
+        text: "The invasion of the North is over. General Meade, in command for only a few days, has met General Lee's army among the hills of a small Pennsylvania town and beaten it.\n\nBells are ringing from Boston to St. Louis. At Gettysburg itself there is not a house without wounded men in it, and the townspeople have run out of bandages.",
       },
       confederate: {
         headline: 'LEE WINS AT GETTYSBURG!',
         deck: 'The Union army gives way, and the North is in alarm.',
-        text: "General Lee has won the battle that he came North to find. The Union army has been beaten at Gettysburg, and Meade is trying to get between the Confederates and Washington.\n\nIn Philadelphia shopkeepers are digging trenches. In Baltimore the streets are barricaded. And in London and Paris there will be new talk of recognizing the South.",
+        text: "General Lee has won the battle that he came North to find. The Union army has been beaten at Gettysburg, and General Meade is trying to get between the Confederates and Washington.\n\nIn Philadelphia shopkeepers are digging trenches. In Baltimore the streets are barricaded. And in London and Paris there will be new talk of recognizing the South.",
       },
     },
     history: {
       headline: 'THE HILLS HELD',
       deck: "Pickett's Charge failed, and Lee retreated to Virginia.",
-      text: "The Confederates won the first day and drove the Union army through the town. But it rallied on Cemetery Hill, and on July 2 it held both ends of its line, at Little Round Top and Culp's Hill.\n\nOn July 3 some 12,500 men crossed a mile of open fields against the center. Only a few reached the wall, and about half were lost.\n\nLee went home in the rain. The same week, Vicksburg surrendered to Grant.",
+      text: "The Confederates won the first day and drove the Union army through the town. But it rallied on Cemetery Hill, and on July 2 it held both ends of its line, at Little Round Top and Culp's Hill.\n\nOn July 3 some 12,500 Confederates crossed a mile of open fields against the center, on Cemetery Ridge. It is called Pickett's Charge, after one of their generals. Only a few reached the wall, and about half were lost.\n\nGeneral Lee went home in the rain. The same week, the city of Vicksburg in the West surrendered to General Grant.",
       losses: 'Killed, wounded and missing: Union about 23,000, Confederate 23,000 to 28,000.',
     },
     pictures: {
@@ -981,7 +981,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'LEE CAUGHT AT THE RIVER!',
         deck: 'Meade attacks, and the Potomac does the rest.',
-        text: "General Meade has gone up the ridge at Williamsport, through the trenches and down the other side, and most of Lee's army was there. It had nowhere else to be. The river behind it is as high as a house.\n\nThe President is said to have read the telegram standing on a chair, to be nearer to the map. He does not need a chair.",
+        text: "General Meade has gone up the ridge at Williamsport, through the trenches and down the other side, and most of General Lee's army was there. It had nowhere else to be. The Potomac River behind it is as high as a house.\n\nThe President is said to have read the telegram standing on a chair, to be nearer to the map. He does not need a chair.",
       },
       confederate: {
         headline: 'OVER THE POTOMAC!',
@@ -992,7 +992,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     history: {
       headline: 'THE EMPTY TRENCHES',
       deck: 'Lee slipped over the Potomac in the night.',
-      text: "Rain had flooded the ford, and Union cavalry had wrecked the bridge. Lee dug in with the river behind him, and his engineers built a new bridge at Falling Waters.\n\nMeade wanted to attack on July 13. Most of his generals did not, and he waited a day. That night Lee crossed. On the 14th only the rear guard was left, and General Pettigrew was mortally wounded there.\n\n\"We had only to stretch forth our hands and they were ours,\" said Lincoln.",
+      text: "Rain had flooded the ford over the Potomac at Williamsport, and Union cavalry had wrecked the bridge. General Lee dug in with the river behind him, and his engineers built a new bridge at Falling Waters.\n\nGeneral Meade wanted to attack on July 13. Most of his generals did not, and he waited a day. That night Lee crossed. On the 14th only the rear guard was left, and General Pettigrew was mortally wounded there.\n\n\"We had only to stretch forth our hands and they were ours,\" said President Lincoln.",
       losses: 'Between 500 and 2,000 Confederates were captured on the last morning. The two sides never agreed.',
     },
     pictures: {

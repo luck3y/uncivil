@@ -302,7 +302,7 @@ export function archive(): ArchiveRow[] {
     for (const winner of ['union', 'confederate'] as const) {
       const report = PAPERS[b.id].won?.[winner];
       // as a battle that ended so, of which nothing else is known
-      if (report) papers.push({ caption: `If the ${SIDE_COLORS[winner].name} wins`, page: { ...frontPages(b, { winner }, close)[0], next: close } });
+      if (report) papers.push({ caption: winner === 'union' ? 'If the Union wins' : 'If the Confederates win', page: { ...frontPages(b, { winner }, close)[0], next: close } });
     }
     const { headline, deck, text, losses } = PAPERS[b.id].history;
     const real = PAPERS[b.id].realWinner;

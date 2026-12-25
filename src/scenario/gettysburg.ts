@@ -26,7 +26,7 @@ export const GETTYSBURG: Scenario = {
   title: 'Gettysburg',
   date: 'July 1-3, 1863',
   blurb:
-    'Lee has marched into Pennsylvania, and the two armies run into each other at a small town where ten roads meet. ' +
+    'General Robert E. Lee has marched his Confederate army into Pennsylvania, and it runs into the Union army at Gettysburg, a small town where ten roads meet. ' +
     'It grows into the largest battle ever fought in North America, and it all turns on who holds the high ground.',
   history: GETTYSBURG_HISTORY,
   terrainNames: { rail: 'Unfinished railroad', lane: 'Stone wall', town: 'Gettysburg', objective: 'Cemetery Hill' },
@@ -219,19 +219,19 @@ export const GETTYSBURG: Scenario = {
 
   briefing: {
     union: [
-      "You command the Union army. At first that is only Buford's cavalry, standing in front of a whole Confederate corps.",
-      'Slow the Confederates down on the ridges to the west, then fall back through the town of Gettysburg to Cemetery Hill and the ridge behind it. That high ground is the real prize.',
+      "You are Maj. Gen. George G. Meade, and you have commanded the Union army for three days. At first all you have here is the cavalry of Brig. Gen. John Buford, on the ridges west of Gettysburg, in front of a whole Confederate corps.",
+      'Slow the Confederates down on the ridges to the west, on the left of the map, then fall back through the town of Gettysburg to Cemetery Hill and Cemetery Ridge, south of it. That high ground is the real prize.',
       'Infantry arrives on turns 2 and 3, and most of the army on turn 7.',
-      'VICTORY: Hold Cemetery Hill for 17 turns, or break the Confederate army (reduce it below 17% strength).',
-      'DEFEAT: Lose Cemetery Hill, or fall below 21% strength once the rest of the army has arrived on turn 7.',
-      'The stone wall on Cemetery Ridge and the two hills called the Round Tops are strong positions. Put men in them early.',
+      'VICTORY: If you hold Cemetery Hill for 17 turns, or break the Confederate army (reduce it below 17% strength), then you have won.',
+      'DEFEAT: If you lose Cemetery Hill, or fall below 21% strength once the rest of the army has arrived on turn 7, then nothing stands between Lee and Washington and you will lose.',
+      'The stone wall on Cemetery Ridge and the two hills called the Round Tops, at the bottom of the map, are strong positions. Put men in them early.',
     ],
     confederate: [
-      "You command Lee's army, deep in Pennsylvania. Your men are coming in from the west and the north.",
-      'The enemy is weakest on the first day. What you do not take early, you will have to take from behind stone walls.',
-      "More of your men arrive on turns 2, 3 and 4, then Longstreet's on turn 7 and Pickett's on turn 11.",
-      'VICTORY: Capture Cemetery Hill with infantry (capturing takes two or more turns), or break the Union army (reduce it below 21% strength, from turn 7 on).',
-      'DEFEAT: Fail to win within 17 turns, or fall below 17% strength.',
+      "You are General Robert E. Lee, deep in Pennsylvania. Your army is coming in to the town of Gettysburg from the west and the north, the left and the top of the map.",
+      'The enemy is weakest on the first day. Your goal is Cemetery Hill, just south of the town. What you do not take early, you will have to take from behind stone walls.',
+      "More of your men arrive on turns 2, 3 and 4, then Lt. Gen. James Longstreet's on turn 7 and Maj. Gen. George Pickett's on turn 11.",
+      'VICTORY: If your infantry captures Cemetery Hill (which takes two or more turns), or you break the Union army (reduce it below 21% strength, from turn 7 on), then you have won.',
+      'DEFEAT: If you fail to win within 17 turns, or fall below 17% strength, then you must go home to Virginia and you will lose.',
       'Fire on the Union line with your cannon before you send men across open fields.',
     ],
   },
@@ -242,10 +242,10 @@ export const GETTYSBURG: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'July 1. A hot, misty morning in Pennsylvania farm country. A long column of Confederates is marching down the Chambersburg Pike.' },
-        { speaker: 'buford', text: 'The rebels will come booming along, three lines deep. My cavalry has to hold these ridges until our infantry gets here.', places: ["McPherson's Ridge", 'Seminary Ridge'] },
-        { speaker: 'aphill', text: 'It can only be a few local militia in front of us, not the Union army. Push them out of the way.', to: '' },
-        { speaker: 'relee', text: 'Do not bring on a general battle until the army is together.', from: { x: -5, y: 4 } },
+        { speaker: 'narrator', text: 'It is July 1, a hot, misty morning in Pennsylvania farm country. A long column of Confederates is marching down the Chambersburg Pike, from the west, toward the town of Gettysburg.' },
+        { speaker: 'buford', text: 'The rebels will come booming along, three lines deep. My cavalry has to hold these ridges west of the town until our infantry gets here.', places: ["McPherson's Ridge", 'Seminary Ridge'] },
+        { speaker: 'aphill', text: 'Those can only be a few local militia in front of Gettysburg, not the Union army. Push them out of the way.', to: '' },
+        { speaker: 'relee', text: 'General Hill, do not bring on a big battle until our whole army is here.', from: { x: -5, y: 4 } },
       ],
     },
     {
@@ -256,7 +256,7 @@ export const GETTYSBURG: Scenario = {
         { speaker: 'reynolds', text: "What's the matter, John?" },
         { speaker: 'buford', text: "The devil's to pay!" },
         { speaker: 'reynolds', text: 'Forward, men! Forward, for God\'s sake, and drive those fellows out of the woods!', to: '', places: ["McPherson's Ridge"] },
-        { speaker: 'narrator', text: 'A moment later Reynolds falls from his horse, shot dead. Many had thought him the best general in the army.' },
+        { speaker: 'narrator', text: 'In the real battle General Reynolds was shot dead from his horse a moment later. Many had thought him the best general in the army.' },
       ],
     },
     {
@@ -264,8 +264,8 @@ export const GETTYSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 4,
       lines: [
-        { speaker: 'ewell', text: 'We have come down right on the Union flank. General Rodes, hit them from Oak Hill! General Early, attack from the north!', to: '', places: ["Barlow's Knoll"] },
-        { speaker: 'relee', text: 'I had not meant to fight here today. But the chance is too good. Send everyone in.' },
+        { speaker: 'ewell', text: 'We have come in from the north, right on the end of the Union line. General Rodes, hit them from Oak Hill! General Early, attack from the north!', to: '', places: ["Barlow's Knoll"] },
+        { speaker: 'relee', text: 'I had not meant to fight here today. But the chance is too good, General Ewell. Send everyone in.' },
       ],
     },
     {
@@ -273,8 +273,8 @@ export const GETTYSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
-        { speaker: 'howard', text: 'Back through Gettysburg! Gather at the cemetery gate, on the hill behind the town!', to: '', places: ['Gettysburg', 'Cemetery Hill'] },
-        { speaker: 'hancock', text: 'I think this the strongest position by nature that I ever saw. I choose it as the battlefield.', places: ['Cemetery Hill'], from: { x: 13, y: 7 } },
+        { speaker: 'howard', text: 'We cannot hold the town. When you have to go back, go through Gettysburg and gather at the cemetery gate, on the hill south of it!', to: '', places: ['Gettysburg', 'Cemetery Hill'] },
+        { speaker: 'hancock', text: 'General Howard, I think this hill the strongest position by nature that I ever saw. I choose it as the battlefield.', places: ['Cemetery Hill'], from: { x: 13, y: 7 } },
       ],
     },
     {
@@ -282,9 +282,9 @@ export const GETTYSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
-        { speaker: 'narrator', text: 'July 2. All night the roads were full of marching men. Both armies are nearly complete.' },
-        { speaker: 'longstreet', text: 'Let us go around the Union army, General, and make them attack us.', places: ['Big Round Top'] },
-        { speaker: 'relee', text: 'The enemy is there, and I am going to attack him there.', places: ['Cemetery Ridge'] },
+        { speaker: 'narrator', text: 'It is July 2. All night the roads were full of marching men. Both armies are nearly complete.' },
+        { speaker: 'longstreet', text: 'Let us go around the south end of the Union army, General Lee, and make them attack us.', places: ['Big Round Top'] },
+        { speaker: 'relee', text: 'The enemy is there, on Cemetery Ridge, and I am going to attack him there.', places: ['Cemetery Ridge'] },
       ],
     },
     {
@@ -292,8 +292,8 @@ export const GETTYSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
-        { speaker: 'sickles', text: 'That peach orchard is higher than my line. I am moving up to it.' },
-        { speaker: 'meade', text: 'General, this is neutral ground. Our guns command it, and so do theirs. You cannot hold it.', places: ['Peach Orchard'] },
+        { speaker: 'sickles', text: 'That peach orchard in front of me is higher than my line on Cemetery Ridge, General Meade. I want to move my corps up to it.' },
+        { speaker: 'meade', text: 'General Sickles, this is neutral ground. Our guns command it, and so do theirs. You cannot hold it.', places: ['Peach Orchard'] },
       ],
     },
     {
@@ -301,8 +301,8 @@ export const GETTYSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 8 && !!unit(s, 'c_law'),
       lines: [
-        { speaker: 'hood', text: 'There are no Yankees behind Big Round Top. Let me go around that hill! Straight ahead there is nothing but rocks.', places: ['Big Round Top'] },
-        { speaker: 'longstreet', text: "General Lee's orders are to attack up the Emmitsburg Road.", places: ['Peach Orchard'] },
+        { speaker: 'hood', text: 'There are no Yankees behind Big Round Top. Let me go around that hill! Straight ahead, at Devil\'s Den and Little Round Top, there is nothing but rocks.', places: ['Big Round Top'] },
+        { speaker: 'longstreet', text: "No, General Hood. General Lee's orders are to attack straight ahead, up the Emmitsburg Road.", places: ['Peach Orchard'] },
         { speaker: 'hood', text: 'Then I go in under protest. Fix bayonets, my brave Texans!' },
       ],
     },
@@ -311,7 +311,7 @@ export const GETTYSBURG: Scenario = {
       trigger: 'afterAction',
       when: (s, ctx) => ctx?.kind === 'attack' && ctx.unit?.side === 'confederate' && ctx.target?.id === 'u_vincent' && s.turn >= 8,
       lines: [
-        { speaker: 'chamberlain', text: 'We are the very end of the Union line. If we run, the rebels can attack the whole army from behind. How many cartridges have we left?', places: ['Little Round Top'] },
+        { speaker: 'chamberlain', text: 'We are the very end of the Union line, here at the Round Tops. If we run, the rebels can attack the whole army from behind. How many cartridges have we left?', places: ['Little Round Top'] },
         { speaker: 'narrator', text: 'Almost none.' },
         { speaker: 'chamberlain', text: 'Then... bayonet!' },
       ],
@@ -321,8 +321,8 @@ export const GETTYSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 10,
       lines: [
-        { speaker: 'hancock', text: 'There is a hole in my line a quarter of a mile wide. What regiment is this?', places: ['Cemetery Ridge'] },
-        { speaker: 'narrator', text: '"First Minnesota," says the colonel. Hancock points at the enemy flags and tells him to take them. Of 262 men, 215 are hit.' },
+        { speaker: 'hancock', text: 'There is a hole in my line on Cemetery Ridge, a quarter of a mile wide. What regiment is this?', places: ['Cemetery Ridge'] },
+        { speaker: 'narrator', text: '"First Minnesota," said its colonel. In the real battle General Hancock pointed at the enemy flags and told him to take them. Of 262 men, 215 were hit.' },
         { speaker: 'meade', text: 'Those men bought us five minutes, and five minutes was enough to close the hole.' },
       ],
     },
@@ -331,10 +331,10 @@ export const GETTYSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 12,
       lines: [
-        { speaker: 'relee', text: 'Yesterday we tried both ends of the Union line, General. Today we attack the center, on Cemetery Ridge. It must be weak.', places: ['Little Round Top', "Culp's Hill", 'The Angle'] },
+        { speaker: 'relee', text: 'It is July 3. Yesterday we tried both ends of the Union line, General Longstreet. Today we attack the center, on Cemetery Ridge. It must be weak.', places: ['Little Round Top', "Culp's Hill", 'The Angle'] },
         { speaker: 'longstreet', text: 'No fifteen thousand men ever arrayed for battle can take that position, sir.', places: ['The Angle'] },
-        { speaker: 'pickett', text: 'General, shall I advance?' },
-        { speaker: 'narrator', text: 'Longstreet cannot bring himself to say yes. He only nods.' },
+        { speaker: 'pickett', text: 'General Longstreet, shall I advance?' },
+        { speaker: 'narrator', text: 'General Longstreet cannot bring himself to say yes. He only nods. The attack is known today as Pickett\'s Charge.' },
       ],
     },
     {
@@ -344,7 +344,7 @@ export const GETTYSBURG: Scenario = {
       lines: [
         { speaker: 'armistead', text: 'Come on, boys! Give them the cold steel! Who will follow me?' },
         { speaker: 'narrator', text: 'General Armistead puts his hat on the point of his sword, so his men can see where he is.' },
-        { speaker: 'hancock', text: 'There are times when a corps commander\'s life does not count. Hold that wall!', places: ['The Angle'] },
+        { speaker: 'hancock', text: 'There are times when a corps commander\'s life does not count. Hold that stone wall!', places: ['The Angle'] },
       ],
     },
     {
@@ -352,8 +352,8 @@ export const GETTYSBURG: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
-        { speaker: 'howard', text: 'The rebels are in among our cannon! Hit them with ramrods, with stones, with anything!', places: ['Cemetery Hill'] },
-        { speaker: 'ewell', text: 'We are on Cemetery Hill! Send me everything you have!', places: ['Cemetery Hill'] },
+        { speaker: 'howard', text: 'The rebels are capturing Cemetery Hill! They are in among our cannon! Hit them with ramrods, with stones, with anything!', places: ['Cemetery Hill'] },
+        { speaker: 'ewell', text: 'Cemetery Hill is ours! Send me everything you have, and we will keep it!', places: ['Cemetery Hill'] },
       ],
     },
     {
@@ -370,19 +370,19 @@ export const GETTYSBURG: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn >= 7 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'meade', text: 'Can the army stay where it is?' },
-        { speaker: 'hancock', text: 'Stay and fight it out, sir. We have done enough retreating.' },
+        { speaker: 'meade', text: 'Can the army stay where it is, General Hancock?' },
+        { speaker: 'hancock', text: 'Stay and fight it out, General Meade. We have done enough retreating.' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: "News of your cavalry's win at Brandy Station puts fresh heart in the Eleventh Corps: Krzyzanowski's brigade has hurried ahead to Cemetery Hill.",
+      text: "News of your cavalry's win at Brandy Station puts fresh heart in the Eleventh Corps: Colonel Wladimir Krzyzanowski's brigade has hurried ahead to Cemetery Hill.",
       unit: { id: 'u_krzy', side: 'union', type: 'infantry', name: '2nd Brigade (Krzyzanowski)', leader: 'Col. Wladimir Krzyzanowski', x: 12, y: 6, hp: 80, order: { kind: 'defend', x: 11, y: 6, radius: 2 } },
     },
     confederate: {
-      text: "Your win at Brandy Station means Richmond can spare men for Lee: Corse's Virginians, left behind in history, march with Hill.",
+      text: "Your win at Brandy Station means that the government in Richmond can spare you more men: General Montgomery Corse's Virginians, who were left behind in the real war, march with General Hill.",
       unit: { id: 'c_corse', side: 'confederate', type: 'infantry', name: "Corse's Virginians", leader: 'Brig. Gen. Montgomery Corse', x: 0, y: 5, hp: 95 },
     },
   },
@@ -391,12 +391,13 @@ export const GETTYSBURG: Scenario = {
     union: [
       { speaker: 'relee', text: 'It is all my fault. It is I who have lost this fight, and you must help me out of it as best you can.' },
       { speaker: 'pickett', text: 'General Lee, I have no division now.' },
-      { speaker: 'narrator', text: 'In three days about 50,000 men were killed, wounded, captured or missing. Lee retreated in the rain on July 4. The same day, far to the west, Vicksburg surrendered to Grant.' },
-      { speaker: 'narrator', text: 'In November Lincoln came to open the soldiers\' cemetery on the hill. He spoke for two minutes, and promised that government of the people, by the people, for the people, shall not perish from the earth.' },
+      { speaker: 'narrator', text: 'In the real battle too, Cemetery Hill held. In three days about 50,000 men were killed, wounded, captured or missing. General Lee retreated in the rain on July 4. The same day, far to the west, the city of Vicksburg surrendered to General Grant.' },
+      { speaker: 'narrator', text: 'In November President Lincoln came to open the soldiers\' cemetery on the hill. He spoke for two minutes, and promised that government of the people, by the people, for the people, shall not perish from the earth.' },
     ],
     confederate: [
       { speaker: 'ewell', text: 'Cemetery Hill is ours, and the Union line is coming apart like wet paper!' },
       { speaker: 'meade', text: 'Fall back south to Pipe Creek, and save the cannon. We must stay between Lee and Washington.' },
+      { speaker: 'narrator', text: 'In the real battle the Union army kept Cemetery Hill for all three days. Lee went back to Virginia, and never came north with his whole army again.' },
     ],
   },
 };

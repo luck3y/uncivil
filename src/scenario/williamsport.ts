@@ -44,8 +44,8 @@ export const WILLIAMSPORT: Scenario = {
   title: 'Williamsport',
   date: 'July 12-14, 1863',
   blurb:
-    'Lee has lost at Gettysburg and wants to go home. The Potomac has come up ten feet to stop him, and somebody has broken his bridge. ' +
-    'His army digs in with its back to the river, while a quartermaster builds boats out of warehouses and swears at them. General Meade is coming, carefully.',
+    'General Robert E. Lee has lost at Gettysburg and wants to go home to Virginia. The Potomac River has come up ten feet to stop him, and Union cavalry has broken his bridge. ' +
+    'His army digs in with its back to the river, while a quartermaster builds boats out of warehouses and swears at them. The Union general George Meade is coming, carefully.',
   history: WILLIAMSPORT_HISTORY,
   terrainNames: { water: 'Potomac River', river: 'Marsh Run', lane: 'Trenches', hill: 'Salisbury Ridge', town: 'Williamsport', ford: 'Williamsport ferry' },
   width: 22,
@@ -196,24 +196,24 @@ export const WILLIAMSPORT: Scenario = {
 
   briefing: {
     union: [
-      'You command the Army of the Potomac. Lee is in front of you with a flooded river behind him, and President Lincoln is reading your telegrams.',
-      'The only way over is a small ferry at Williamsport. Once his engineers have built a landing out to it, on about turn 4, it takes one unit, and is back three turns later.',
+      'You are Maj. Gen. George G. Meade, and you command the Union army. General Robert E. Lee\'s Confederates are in front of you, with the flooded Potomac River behind them, and President Lincoln is reading your telegrams.',
+      'Lee\'s only way over the river is a small ferry at Williamsport, at the top left of the map. Once his engineers have built a landing out to it, on about turn 4, it takes one unit, and is back three turns later.',
       'He is also building a bridge at Falling Waters, in the southwest, which takes nine turns or more. On turn 12 the river will have fallen, and men can wade it at Williamsport.',
-      'Only the 12 units with a star count for him: his guns, the wagons of the wounded, and the divisions of Ewell and Longstreet. A. P. Hill and the cavalry are there to buy them time.',
+      'Only the 12 units with a star count for him: his guns, the wagons of the wounded, and the divisions of Lt. Gen. Richard Ewell and Lt. Gen. James Longstreet. Lt. Gen. A. P. Hill\'s corps and the cavalry are there to buy them time.',
       'His trenches run along Salisbury Ridge, behind Marsh Run. There are gaps in them, and he has pioneers to fill them.',
       'You have six brigades of cavalry here from the start. The infantry comes up from the east on turns 2 to 5. Whoever gets to the ferry landing stops the ferry.',
-      'VICTORY: Destroy 9 of the 12 units with a star, or let fewer than 4 of them leave before turn 15 is over, or break the army (reduce it below 20% strength, counting those who got away).',
-      'DEFEAT: Let 4 of them leave, or lose your whole army. It cannot be broken otherwise.',
+      'VICTORY: If you destroy 9 of the 12 units with a star, or fewer than 4 of them have left by the end of turn 15, or you break the Confederate army (reduce it below 20% strength, counting those who got away), then you have won.',
+      'DEFEAT: If 4 units with a star get away over the river, or you lose your whole army, then you will lose. Your army is too large to be broken otherwise.',
     ],
     confederate: [
-      "FIRST: build the landing to the ferry. The ferry at Williamsport is the only way over the Potomac, and nobody can get on it until there is a bridge of two tiles out to it, where the map shows a dashed outline.",
+      "You are General Robert E. Lee, and your army has its back to the flooded Potomac River. FIRST: build the landing to the ferry. The ferry at Williamsport is the only way over the Potomac, and nobody can get on it until there is a bridge of two tiles out to it, where the map shows a dashed outline.",
       "How: Harman's Boat Builders already stand on the bank there. Click them twice, choose Lay bridge, and drag over both outlined tiles. They build it by themselves in three turns. Then get them out of the way.",
       'Then end the move of a unit with a star on the last tile of the landing, and choose Take ferry. It takes one unit, and is back three turns later. So choose who goes first.',
       'AT THE SAME TIME, have the Engineers of the Army build the bridge at Falling Waters, in the southwest, along the other dashed outline. It is five tiles long and takes nine turns, and then anybody can walk over it. The ferry alone is hardly enough: you will want both. On turn 12 men can wade at Williamsport too.',
-      'Only the 12 units with a star count: the guns, the wagons of the wounded, and the divisions of Ewell and Longstreet. A. P. Hill and the cavalry are your rear guard.',
-      'Dig in on Salisbury Ridge, and hold it while the ferry works. With the pioneers, choose Dig in or Spiked Logs and drag along the ridge to have them do the whole line. An army that leaves the ridge at once is caught on the bank, waiting for its boat.',
-      'VICTORY: Get 4 units with a star over the river within 15 turns. The Union army is too large to be broken: only destroying all of it would do.',
-      'DEFEAT: Lose 9 units with a star, have fewer than 4 over by the end of turn 15, or fall below 20% strength, counting those who got away.',
+      'Only the 12 units with a star count: the guns, the wagons of the wounded, and the divisions of Lt. Gen. Richard Ewell and Lt. Gen. James Longstreet. Lt. Gen. A. P. Hill\'s corps and the cavalry are your rear guard.',
+      'Dig in on Salisbury Ridge, which runs down the middle of the map, and hold it while the ferry works. With the pioneers, choose Dig in or Spiked Logs and drag along the ridge to have them do the whole line. An army that leaves the ridge at once is caught on the bank, waiting for its boat.',
+      'VICTORY: If you get 4 units with a star over the river within 15 turns, then you have won. The Union army is too large to be broken: only destroying all of it would do.',
+      'DEFEAT: If you lose 9 units with a star, or have fewer than 4 of them over the river by the end of turn 15, or fall below 20% strength, counting those who got away, then your army is trapped and you will lose.',
     ],
   },
 
@@ -223,12 +223,12 @@ export const WILLIAMSPORT: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: "It has rained for most of the nine days since Gettysburg. Lee's army has reached the Potomac, and the Potomac has reached the tops of its banks. The old bridge at Falling Waters is in pieces: Union cavalry found it on the 4th, with hardly anybody guarding it.", places: ['Falling Waters'] },
+        { speaker: 'narrator', text: "It has rained for most of the nine days since Gettysburg. General Lee's army has reached the Potomac River, the way home to Virginia, and the Potomac has reached the tops of its banks. The old bridge at Falling Waters is in pieces: Union cavalry found it on the 4th, with hardly anybody guarding it.", places: ['Falling Waters'] },
         { speaker: 'relee', text: 'Major Harman, I am told there is not a boat between here and Harpers Ferry. How do you propose to build a bridge of them?', to: 'jaharman' },
         { speaker: 'jaharman', text: "There are warehouses in Williamsport, General. They do not know it yet, but they are boats.", to: 'relee', places: ['Williamsport'] },
         { speaker: 'relee', text: 'And until there is a bridge?', to: 'jaharman' },
         { speaker: 'jaharman', text: 'There is the ferry, General, but in this flood it cannot reach the bank. My men must build a landing out to it, here, before anybody gets on. I will start at once.', to: 'relee', places: ['Williamsport ferry'] },
-        { speaker: 'meade', text: 'I have told Washington that we attack tomorrow, unless something intervenes to prevent it.', to: 'humphreys' },
+        { speaker: 'meade', text: 'I have told Washington that we attack Lee tomorrow, unless something intervenes to prevent it.', to: 'humphreys' },
         { speaker: 'humphreys', text: 'You have called a council of war, General.', to: 'meade' },
         { speaker: 'meade', text: 'Yes. That may be the something.', to: 'humphreys' },
       ],
@@ -238,9 +238,9 @@ export const WILLIAMSPORT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2 && !!unit(s, 'c_harman'),
       lines: [
-        { speaker: 'narrator', text: 'Major Harman addresses the first boat. His remarks were heard by two regiments and a chaplain, and none of the three would repeat them.', places: ['Falling Waters'] },
+        { speaker: 'narrator', text: 'Major Harman addresses the first of his boats. His remarks were heard by two regiments and a chaplain, and none of the three would repeat them.', places: ['Falling Waters'] },
         { speaker: 'longstreet', text: 'Is Major Harman always like that?', to: 'ewell' },
-        { speaker: 'ewell', text: 'Only when he is working. General Jackson prayed for him daily, and the Major swore daily. We called it a tie.', to: 'longstreet' },
+        { speaker: 'ewell', text: 'Only when he is working. General Stonewall Jackson prayed for him daily, and the Major swore daily. We called it a tie.', to: 'longstreet' },
       ],
     },
     {
@@ -248,12 +248,12 @@ export const WILLIAMSPORT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'meade', text: 'Gentlemen, shall we attack? Those in favor?', to: 'sedgwick' },
+        { speaker: 'meade', text: 'Gentlemen, shall we attack Lee\'s trenches on Salisbury Ridge? Those in favor?', to: 'sedgwick' },
         { speaker: 'howard', text: 'In favor.', to: 'meade' },
         { speaker: 'wadsworth', text: 'In favor!', to: 'meade' },
         { speaker: 'sedgwick', text: 'I should like to know first what is behind Salisbury Ridge.', to: 'meade', places: ['Salisbury Ridge'] },
         { speaker: 'wadsworth', text: "Lee's army, sir. It is why we came.", to: 'sedgwick' },
-        { speaker: 'narrator', text: 'Seven generals were asked, and only these two were for it. In the real war Meade gave way to the other five.' },
+        { speaker: 'narrator', text: 'Seven generals were asked, and only these two were for it. In the real war General Meade gave way to the other five.' },
       ],
     },
     {
@@ -261,7 +261,7 @@ export const WILLIAMSPORT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
-        { speaker: 'aphill', text: 'The Yankees are digging trenches of their own, General, in front of ours. They may take days to attack us.', to: 'relee' },
+        { speaker: 'aphill', text: 'The Yankees are digging trenches of their own, General Lee, in front of ours. They may take days to attack us.', to: 'relee' },
         { speaker: 'relee', text: 'That is too long for me. I cannot wait for that. They have but little courage!', to: 'aphill' },
       ],
     },
@@ -270,7 +270,7 @@ export const WILLIAMSPORT: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.terrain[3][5] === 'bridge' && s.turn < 12,
       lines: [
-        { speaker: 'jaharman', text: 'The landing is done, General. The ferry holds one division, if nobody breathes.', to: 'relee', places: ['Williamsport ferry'] },
+        { speaker: 'jaharman', text: 'The landing at Williamsport is done, General Lee. The ferry holds one division, if nobody breathes.', to: 'relee', places: ['Williamsport ferry'] },
         { speaker: 'relee', text: 'And how many divisions have we, Major?', to: 'jaharman' },
         { speaker: 'jaharman', text: 'More than one, sir. I had some words with the ferry about that.', to: 'relee' },
       ],
@@ -280,7 +280,7 @@ export const WILLIAMSPORT: Scenario = {
       trigger: 'afterAction',
       when: (s) => bridged(s),
       lines: [
-        { speaker: 'jaharman', text: 'There is your bridge, General. It is crooked, it leaks, and the third boat still says FLOUR.', to: 'relee', places: ['Falling Waters'] },
+        { speaker: 'jaharman', text: 'There is your bridge at Falling Waters, General Lee. It is crooked, it leaks, and the third boat still says FLOUR.', to: 'relee', places: ['Falling Waters'] },
         { speaker: 'relee', text: 'It is a good bridge, Major.', to: 'jaharman' },
         { speaker: 'longstreet', text: 'Major Harman has gone quite red. I believe nobody has ever been polite to him before.', to: 'relee' },
       ],
@@ -299,7 +299,7 @@ export const WILLIAMSPORT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 12,
       lines: [
-        { speaker: 'imboden', text: 'The river has dropped, General Ewell. It comes up to the armpits now.', to: 'ewell', places: ['Williamsport ferry'] },
+        { speaker: 'imboden', text: 'The river has dropped at Williamsport, General Ewell. Men can wade it. It comes up to the armpits now.', to: 'ewell', places: ['Williamsport ferry'] },
         { speaker: 'ewell', text: 'Whose?', to: 'imboden' },
         { speaker: 'imboden', text: 'We are sending the tall ones first, sir, to find out.', to: 'ewell' },
       ],
@@ -327,7 +327,7 @@ export const WILLIAMSPORT: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 6 && !unit(s, 'c_pettigrew') && !s.escaped.includes('c_pettigrew'),
       lines: [
-        { speaker: 'narrator', text: 'General Pettigrew led a division up Cemetery Ridge eleven days ago, and came back with a crushed hand. Now he is shot from close by, with the river in sight. He would not be left behind, and was carried over the bridge on a litter. He died three days later.' },
+        { speaker: 'narrator', text: 'General Johnston Pettigrew led a division up Cemetery Ridge at Gettysburg eleven days ago, and came back with a crushed hand. Now he is shot from close by, with the river in sight. In the real battle he would not be left behind, and was carried over the bridge on a litter. He died three days later.' },
       ],
     },
     {
@@ -344,7 +344,7 @@ export const WILLIAMSPORT: Scenario = {
       trigger: 'afterAction',
       when: (s) => left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'relee', text: 'If the river will not let us go, General, we must stand here, and it will be decided here.', to: 'longstreet' },
+        { speaker: 'relee', text: 'If the river will not let us go, General Longstreet, we must stand here, and it will be decided here.', to: 'longstreet' },
         { speaker: 'longstreet', text: 'I have been hoping for a year that somebody would attack us in a good position. I had not meant it to be so wet.', to: 'relee' },
       ],
     },
@@ -353,11 +353,11 @@ export const WILLIAMSPORT: Scenario = {
   // Neither was here: French kept Elliott's men back with the wagons, and Corse's brigade of Pickett's division was still in Virginia.
   edge: {
     union: {
-      text: 'Because you won at Gettysburg, nobody at Harpers Ferry is held back: Elliott brings the garrison up behind French.',
+      text: 'Because you won at Gettysburg, no troops are held back at Harpers Ferry: General Washington Elliott brings its garrison up behind General William French\'s corps.',
       unit: { id: 'u_elliott', side: 'union', type: 'infantry', name: "French's 3rd Division (Elliott)", leader: 'Brig. Gen. Washington Elliott', x: 21, y: 5, hp: 45 },
     },
     confederate: {
-      text: "Because you won at Gettysburg, the army comes back to the river in better order, and Corse's brigade is waiting at the crossing to help hold it.",
+      text: "Because you won at Gettysburg, the army comes back to the river in better order, and General Montgomery Corse's brigade is waiting at the crossing to help hold it.",
       unit: { id: 'c_corse', side: 'confederate', type: 'infantry', name: "Pickett's Division (Corse)", leader: 'Brig. Gen. Montgomery Corse', x: 9, y: 11, hp: 65, order: line(10, 11, 10, 2) },
     },
   },
@@ -366,12 +366,12 @@ export const WILLIAMSPORT: Scenario = {
     union: [
       { speaker: 'humphreys', text: "The crossing is ours, General, with most of Lee's army on this side of it.", to: 'meade', places: ['Falling Waters'] },
       { speaker: 'meade', text: 'Telegraph to Washington. Say that nothing intervened.', to: 'humphreys' },
-      { speaker: 'narrator', text: 'In the White House a tall man has been looking at a map for ten days. He reads the telegram twice, and puts away a letter to General Meade that he had begun to write.' },
+      { speaker: 'narrator', text: 'In the real war the Confederates got away. Here, in the White House, a tall man has been looking at a map for ten days. He reads the telegram twice, and puts away a letter to General Meade that he had begun to write.' },
     ],
     confederate: [
       { speaker: 'jaharman', text: 'That is the last of our men over. Cut the ropes, and let the warehouses float down to Washington.', places: ['Falling Waters'] },
       { speaker: 'meade', text: "Lee's trenches are very well made. There is nobody in them.", to: 'humphreys', places: ['Salisbury Ridge'] },
-      { speaker: 'narrator', text: '"We had only to stretch forth our hands and they were ours," Lincoln said to his secretary. He wrote Meade a long letter about it, and then never sent it. The war went on for another twenty-one months.' },
+      { speaker: 'narrator', text: 'This is how it really ended. "We had only to stretch forth our hands and they were ours," President Lincoln said to his secretary. He wrote General Meade a long letter about it, and then never sent it. The war went on for another twenty-one months.' },
     ],
   },
 };

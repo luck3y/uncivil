@@ -176,9 +176,9 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [ANTIETAM.id]: {
     union:
-      "McClellan has taken over what is left of Pope's army, and the soldiers cheered when he came back. Two weeks after Bull Run, Lee has crossed the Potomac into Maryland. But a lost copy of his orders has been found wrapped around three cigars, and for once the Union knows where he is.",
+      "General McClellan has taken over what is left of General Pope's army, and the soldiers cheered when he came back. Two weeks after Second Bull Run, General Lee has crossed the Potomac into Maryland. But a lost copy of his orders has been found wrapped around three cigars, and for once the Union knows where he is.",
     confederate:
-      'Lee has not stopped to rest. Two weeks after Bull Run, he has taken the war into Maryland. A victory on Northern soil might bring Britain and France to your side. But the army is tired, hungry and scattered, and McClellan is moving faster than he should.',
+      'General Lee has not stopped to rest. Two weeks after Second Bull Run, he has taken the war into Maryland. A victory on Northern soil might bring Britain and France to your side. But the army is tired, hungry and scattered, and the Union general McClellan is moving faster than he usually does.',
   },
   [PEA_RIDGE.id]: {
     union:
@@ -224,9 +224,9 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [FREDERICKSBURG.id]: {
     union:
-      "Back in the East, Lincoln has used the victory at Antietam to promise freedom to the slaves of the rebel states, from New Year's Day. He has also lost patience with McClellan, and given the army to Ambrose Burnside, who told him twice that he was not the man for it. Burnside marched quickly to the Rappahannock. Then he waited seventeen days for his bridges, and Lee used every one of them.",
+      "Back in the East, Lincoln has used the victory at Antietam to promise freedom to the slaves of the rebel states, from New Year's Day. He has also lost patience with General McClellan, and given the army to General Ambrose Burnside, who told him twice that he was not the man for it. Burnside marched quickly to the Rappahannock River, halfway to Richmond. Then he waited seventeen days for the boats to make his bridges with, and General Lee used every one of those days.",
     confederate:
-      "Lee's army has rested since Antietam, and it is bigger than it ever was. Lincoln has promised to free the slaves on New Year's Day, and has sent a new general to win him a battle first. Burnside is coming straight at you over the Rappahannock, and Lee can hardly believe his luck: he has had weeks to choose the hills on which to wait.",
+      "General Lee's army has rested since Antietam, and it is bigger than it ever was. President Lincoln has promised to free the slaves on New Year's Day, and has sent a new general, Ambrose Burnside, to win him a battle first. Burnside is coming straight at you over the Rappahannock River, at the town of Fredericksburg, and Lee can hardly believe his luck: he has had weeks to choose the hills on which to wait.",
   },
   [STONES_RIVER.id]: {
     union:
@@ -242,9 +242,9 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [CHANCELLORSVILLE.id]: {
     union:
-      "The winter was cruel. Thousands fell in front of a stone wall at Fredericksburg, and the army has yet another commander. But Joe Hooker has fed it, rested it and filled its ranks again. Now he has marched around Lee and crossed the Rappahannock behind him. Emancipation is the law, and the army needs a victory to make it real.",
+      "The winter was cruel. Thousands fell in front of a stone wall at Fredericksburg, and the army has yet another commander. But General Joseph Hooker has fed it, rested it and filled its ranks again. Now he has marched around General Lee's army and crossed the Rappahannock River behind it, to a crossroads in the woods called Chancellorsville. Emancipation is the law, and the army needs a victory to make it real.",
     confederate:
-      "At Fredericksburg in December, wave after wave of Union soldiers broke against your guns. Now spring has come, and Hooker has crossed the Rappahannock with twice your numbers while Longstreet is away looking for food. Lee does not mean to retreat. He has sent for Stonewall Jackson.",
+      "At Fredericksburg in December, wave after wave of Union soldiers broke against your guns. Now spring has come, and the new Union general, Joseph Hooker, has crossed the Rappahannock River behind you with twice your numbers, while General Longstreet is away looking for food. Lee does not mean to retreat. He has sent for Stonewall Jackson.",
   },
   [CHAMPION_HILL.id]: {
     union:
@@ -266,21 +266,21 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [BRANDY_STATION.id]: {
     union:
-      "In the East, Lee has beaten Hooker at Chancellorsville, and his army is gathering around Culpeper. Its cavalry, under Jeb Stuart, has paraded for Lee himself. For two years Stuart's horsemen have ridden rings around yours. Hooker thinks Stuart is about to raid north, and sends Alfred Pleasonton across the Rappahannock with every horseman he has, and two brigades of infantry, to break him up.",
+      "In the East, General Lee has beaten General Hooker at Chancellorsville, and his army is gathering around Culpeper. Its cavalry, under General Jeb Stuart, has paraded for Lee himself. For two years Stuart's horsemen have ridden rings around yours. Hooker thinks Stuart is about to raid north, and sends General Alfred Pleasonton across the Rappahannock River with every horseman he has, and two brigades of infantry, to break him up.",
     confederate:
-      "In the East, after Chancellorsville, Lee is quietly moving his army toward the Shenandoah Valley and the North. Jeb Stuart's cavalry, camped around Brandy Station to screen the march, has just held a grand review, with a mock charge for the ladies and a parade for General Lee. Tomorrow it rides north. Nobody expects the Yankees to cross the river at dawn.",
+      "In the East, after Chancellorsville, General Lee is quietly moving his army toward the Shenandoah Valley and the North. General Jeb Stuart's cavalry, camped around Brandy Station to screen the march, has just held a grand review, with a mock charge for the ladies and a parade for General Lee. Tomorrow it rides north. Nobody expects the Yankees to cross the Rappahannock River at dawn.",
   },
   [GETTYSBURG.id]: {
     union:
-      "In the East, Lee is loose in Pennsylvania. His army is strung out for miles, living off Northern farms, and the whole North is frightened. Three days before the battle, Lincoln gives the army to George Meade, who is woken in his tent and thinks he is being arrested. Nobody plans to fight at Gettysburg.",
+      "In the East, General Lee's Confederate army is loose in Pennsylvania. It is strung out for miles, living off Northern farms, and the whole North is frightened. Three days before the battle, President Lincoln gives the Union army to General George Meade, who is woken in his tent and thinks he is being arrested. Nobody plans to fight at Gettysburg.",
     confederate:
-      "In the East, Stonewall Jackson is dead, but the army has never felt stronger. Lee has led it across the Potomac into Pennsylvania, to feed it on Northern corn and to win the battle that ends the war. His cavalry is missing, though, and he does not know how close the enemy is. Somebody has heard there are shoes in Gettysburg.",
+      "In the East, Stonewall Jackson is dead, but the army has never felt stronger. General Lee has led it across the Potomac River into Pennsylvania, to feed it on Northern corn and to win the battle that ends the war. His cavalry is missing, though, and he does not know how close the enemy is. Somebody has heard there are shoes in Gettysburg.",
   },
   [WILLIAMSPORT.id]: {
     union:
-      "In the East, Lee has been beaten at Gettysburg and is going home, with a train of wounded men seventeen miles long. But it has rained ever since, and the Potomac has come up in front of him, and Union cavalry has wrecked his only bridge. Lincoln has looked at the map and seen the end of the war on it. He would like General Meade to look at it too.",
+      "In the East, General Lee has been beaten at Gettysburg and is going home, with a train of wounded men seventeen miles long. But it has rained ever since, and the Potomac River has come up in front of him, and Union cavalry has wrecked his only bridge. President Lincoln has looked at the map and seen the end of the war on it. He would like General Meade to look at it too.",
     confederate:
-      "In the East, the army has lost at Gettysburg, and is going home with a train of wounded men seventeen miles long. It has reached the Potomac, and cannot get over it. The ford is under ten feet of brown water, and the bridge has been wrecked. Behind it are Meade and the whole Union army. Lee has chosen a ridge to dig in on, and asked for a new bridge.",
+      "In the East, the army has lost at Gettysburg, and is going home with a train of wounded men seventeen miles long. It has reached the Potomac River, on the border of Virginia, and cannot get over it. The ford is under ten feet of brown water, and the bridge has been wrecked. Behind it are General Meade and the whole Union army. General Lee has chosen a ridge to dig in on, and asked for a new bridge.",
   },
   [FORT_WAGNER.id]: {
     union:
