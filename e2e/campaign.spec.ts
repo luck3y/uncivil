@@ -28,6 +28,7 @@ const firstBattle = async (game: Game) => {
   await game.press('Continue campaign');
   await game.at('campaign');
   await game.sees(/Fort Sumter was a victory\. It went differently in the real war, where the Confederates won\./);
+  await game.sees(/First Bull Run: From morning to late afternoon\. Usual for July/);
 };
 
 test('a battle of a campaign is fought from its map, and the campaign goes on to the next', { tag: '@smoke' }, async ({ game }) => {
@@ -38,6 +39,19 @@ test('a battle of a campaign is fought from its map, and the campaign goes on to
     return Object.entries(c.results).map(([id, r]) => `${id} ${r.winner}`);
   });
   expect(await kept()).toEqual(['fort-sumter-1861 union']);
+  // a click on the finished battle tells of that one, and the way on leads back
+  const marker = await game.page.evaluate(() => {
+    const zone = window.__game!.scene.getScene('campaign').children.getByName('marker fort-sumter-1861') as Phaser.GameObjects.Zone;
+    return { x: zone.x, y: zone.y };
+  });
+  await game.clickAt(marker.x, marker.y);
+  await game.sees(/Fort Sumter: Starts before dawn .* there may be heavy rain later in the battle/);
+  for (const way of ['What the papers said', 'Fight it again']) await game.sees(way);
+  expect(await game.shows('March to battle')).toBe(false);
+  await game.press('What the papers said');
+  await game.press('Back to the campaign');
+  await game.press('Next: First Bull Run');
+  await game.sees('March to battle');
   // it goes on from the main menu, with the next battle
   await game.open();
   expect(await game.shows('Resume battle')).toBe(false);

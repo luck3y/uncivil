@@ -428,8 +428,8 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         lines.fillStyle(ROUTE, 1).fillPoints(tip3, true);
       }
     }
-    const hoverable = (p: Phaser.Math.Vector2, r: number, label: string, twice: boolean, onClick?: () => void) => {
-      const zone = scene.add.zone(p.x, p.y, 2 * r + (lens ? 12 : 2), 2 * r + (lens ? 12 : 2)).setInteractive({ useHandCursor: !!onClick });
+    const hoverable = (p: Phaser.Math.Vector2, r: number, label: string, twice: boolean, onClick?: () => void, name = '') => {
+      const zone = scene.add.zone(p.x, p.y, 2 * r + (lens ? 12 : 2), 2 * r + (lens ? 12 : 2)).setInteractive({ useHandCursor: !!onClick }).setName(name);
       layer.push(zone);
       const tell = () => {
         tipText.setText(inWords(label));
@@ -510,7 +510,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         g = d;
       }
       layer.push(g);
-      hoverable(p, r, m.label, true, m.onClick);
+      hoverable(p, r, m.label, true, m.onClick, `marker ${m.id}`);
     });
   };
 

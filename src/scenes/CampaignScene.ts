@@ -329,17 +329,23 @@ export class CampaignScene extends Phaser.Scene {
     return [glow, zone];
   }
 
+  /** What fighting a finished battle again does to the campaign. */
+  private againNote = (c: Campaign, b: Scenario): string =>
+    `The new result will replace this one in your campaign once the battle is over.${campaignRule(c, 'veterans') || campaignRule(c, 'generals') ? (c.order.at(-1) === b.id ? ' So will what it did to your brigades and generals.' : ' Your brigades and generals stay as they are.') : ''}`;
+
+  private fightAgain(c: Campaign, b: Scenario, asking: (open: boolean) => void) {
+    const data: BattleOptions = { battle: b.id, mode: c.side ?? 'watch', campaign: true, plan: c.plan, annihilation: c.annihilation, advanced: c.advanced };
+    startOrAsk(this, data, this.phone, asking);
+  }
+
   private async readPaper(c: Campaign, b: Scenario) {
     let asking = false;
     this.reading = true;
     await loadPictures(this, b.id);
     const extra = {
       label: c.side ? 'Fight it again' : 'Watch it again',
-      note: `The new result will replace this one in your campaign once the battle is over.${campaignRule(c, 'veterans') || campaignRule(c, 'generals') ? (c.order.at(-1) === b.id ? ' So will what it did to your brigades and generals.' : ' Your brigades and generals stay as they are.') : ''}`,
-      go: () => {
-        const data: BattleOptions = { battle: b.id, mode: c.side ?? 'watch', campaign: true, plan: c.plan, annihilation: c.annihilation, advanced: c.advanced };
-        startOrAsk(this, data, this.phone, (open) => (this.reading = asking = open));
-      },
+      note: this.againNote(c, b),
+      go: () => this.fightAgain(c, b, (open) => (this.reading = asking = open)),
     };
     if (!this.scene.isActive()) return;
     await showPapers(this, frontPages(b, c.results[b.id], 'Back to the campaign'), extra);
@@ -364,6 +370,9 @@ export class CampaignScene extends Phaser.Scene {
     const waiting = held?.campaign && held.plan === c.plan ? held : undefined;
     // the one chosen, else one half fought, else the earliest
     const next = open.find((b) => b.id === pick) ?? open.find((b) => waiting?.campaign && b.id === waiting.id) ?? open[0];
+    // a finished battle that was clicked on the map is described instead, until the next one is asked for
+    const past = battlesOf(c).find((b) => b.id === pick && c.results[b.id]);
+    const shown = past ?? next;
 
     // the war so far, on the map
     const phone = this.phone;
@@ -386,20 +395,14 @@ export class CampaignScene extends Phaser.Scene {
       const state: MarkerState = winner ?? (b === next ? 'next' : open.includes(b) ? 'open' : 'closed');
       const note = winner ? historyNote(b.id, winner) : '';
       const status = winner
-        ? `${c.side ? (winner === c.side ? '★ Won' : '✕ Lost') : `★ ${SIDE_COLORS[winner].name} victory`}${note ? ` ${note}` : ''}\nClick to read the newspaper`
+        ? `${c.side ? (winner === c.side ? '★ Won' : '✕ Lost') : `★ ${SIDE_COLORS[winner].name} victory`}${note ? ` ${note}` : ''}${b === shown ? '' : '\nClick to read about it'}`
         : b === next
-          ? 'Next'
+          ? past ? 'Next: click to go back to it' : 'Next'
           : open.includes(b)
             ? 'Open: click to choose it'
             : 'To come';
-      const onClick = winner
-        ? () => {
-            if (this.reading) return;
-            music.unlock();
-            sfx.play((s, t) => s.beep(t));
-            void this.readPaper(c, b);
-          }
-        : open.includes(b) && b !== next
+      const onClick =
+        (winner || open.includes(b)) && b !== shown
           ? () => {
               if (this.reading) return;
               sfx.play((s, t) => s.beep(t));
@@ -437,7 +440,7 @@ export class CampaignScene extends Phaser.Scene {
       this.add.circle(kx, ky, 9, 0xfff8e0, 0.55).setStrokeStyle(2, LAST);
       this.text(kx + 14, ky, 'Just fought', keySize).setOrigin(0, 0.5);
     }
-    const hint = `Scroll or use + and − to zoom, and drag to move the map.${battlesOf(c).some((b) => c.results[b.id]) ? ' Click a finished battle to read its newspaper or fight it again. The lines follow the war from battle to battle.' : ''}`;
+    const hint = `Scroll or use + and − to zoom, and drag to move the map.${battlesOf(c).some((b) => c.results[b.id]) ? ' Click a finished battle to read about it or fight it again. The lines follow the war from battle to battle.' : ''}`;
     if (!phone) this.text(mapBox.x + mapBox.w / 2, mapBox.y + mapBox.h + 26, inWords(hint), 15, '#fff8e0', 'italic').setOrigin(0.5).setAlign('center').setWordWrapWidth(mapBox.w - 20).setStroke('#1b1712', 4);
 
     const SX = phone ? phone.right - side - 10 : mapBox.x + mapBox.w + 16;
@@ -446,15 +449,15 @@ export class CampaignScene extends Phaser.Scene {
     if (phone) {
       this.topBar(phone, campaignName(c), [{ label: 'Results', w: 180, go: () => this.reading || this.scene.restart({ pick, results: true }) }, { label: 'Start over', w: 190, go: () => this.askStartOver() }]);
       panel(this, SX, PHONE_TOP, SW, PHONE_BOTTOM - PHONE_TOP);
-      const name = this.text(SX + 24, PHONE_TOP + 18, next.title, 28, INK, 'bold');
+      const name = this.text(SX + 24, PHONE_TOP + 18, shown.title, 28, INK, 'bold');
       name.setScale(Math.min(1, (SW - 48) / name.width));
     } else {
       this.tabs(false, pick);
       panel(this, SX, 70, SW, 560);
-      plaque(this, SX + SW / 2, 82, `${campaignName(c)}: ${next.title}`, plateOf(c.side), { size: 20, centred: true });
+      plaque(this, SX + SW / 2, 82, `${campaignName(c)}: ${shown.title}`, plateOf(c.side), { size: 20, centred: true });
     }
 
-    const body: string[] = [];
+    let body: string[] = [];
     if (held && !waiting) body.push(`✕ Your battle in progress, ${held.title}, will be given up if you march to this one. Continue it from the main menu first.`);
     if (open.length > 1) body.push(`★ Choose your next battle: ${open.map((b) => `${b.title} in the ${theaterOf(b)}`).join(' or ')}. ${inWords('Click a gold marker')} on the map. This is ${next.title}.`);
     const before = lastFought(c, next);
@@ -463,7 +466,7 @@ export class CampaignScene extends Phaser.Scene {
     if (inMarch(c.plan)) body.unshift(`The Whole War: campaign ${WAR_ORDER[marching()!.side].indexOf(c.plan) + 1} of ${WAR_ORDER[marching()!.side].length}.`);
     const calendar = calendarNote(c, next);
     if (calendar) body.push(calendar);
-    body.push(c.side ? CAMPAIGN_STORY[next.id][c.side] : next.blurb, conditions(next));
+    body.push(c.side ? CAMPAIGN_STORY[next.id][c.side] : next.blurb, `${next.title}: ${conditions(next)}`); // named, since the page begins with the battle before
     const edge = campaignEdge(c, next);
     if (edge) body.push(c.side ? `★ ${edge.text}` : `★ ${edge.unit.name} joins the ${SIDE_COLORS[edge.side].name} army, as a reward for that win.`);
     const veterans = veteranNote(c, next);
@@ -479,8 +482,9 @@ export class CampaignScene extends Phaser.Scene {
       const { points } = standing(c);
       body.push(`Campaign points: Union ${points.union}, Confederate ${points.confederate}`);
     }
+    if (past) body = [lookBack(past, c.side, c.results[past.id].winner), c.side ? CAMPAIGN_STORY[past.id][c.side] : past.blurb, `${past.title}: ${conditions(past)}`, `${c.side ? 'You can fight it again.' : 'You can watch it again.'} ${this.againNote(c, past)}`];
     const story = this.text(SX + 26, TOP, body.join('\n\n'), 18).setWordWrapWidth(SW - 52);
-    const ROOM = phone ? PHONE_BOTTOM - 116 - TOP - (waiting?.campaign && waiting.id === next.id ? 94 : 0) : 430;
+    const ROOM = phone ? PHONE_BOTTOM - 116 - TOP - (past || (waiting?.campaign && waiting.id === next.id) ? 94 : 0) : past ? 372 : 430;
     for (const size of phone ? [21, 20] : [19, 18, 17, 16]) if (story.setFontSize(size).setLineSpacing(size > 17 ? 3 : 1).height <= ROOM) break;
     // with more to say than fits at a readable size, it scrolls
     if (story.height > ROOM) {
@@ -495,6 +499,32 @@ export class CampaignScene extends Phaser.Scene {
       makeScrollbar(this, SX + SW - 56, TOP, ROOM, { total, visible, onScroll: show, drag: SW - 60, paused: () => this.reading || this.input.activePointer.x + (phone?.left ?? 0) < SX });
     }
 
+    if (past) {
+      const quiet = (go: () => void) => () => {
+        if (this.reading) return;
+        music.unlock();
+        go();
+      };
+      const papers = quiet(() => void this.readPaper(c, past));
+      const again = quiet(() => this.fightAgain(c, past, (asking) => (this.reading = asking)));
+      const onward = quiet(() => this.scene.restart({ pick: next.id }));
+      const x = SX + 20;
+      const w = SW - 40;
+      const half = (w - 12) / 2;
+      const fight = c.side ? 'Fight it again' : 'Watch it again';
+      if (phone) {
+        // the names are too long for a finger's letters side by side
+        makeButton(this, x, PHONE_BOTTOM - 196, w, 84, 'What the papers said', papers, { fontSize: 24 });
+        makeButton(this, x, PHONE_BOTTOM - 102, half, 84, fight, again, { fontSize: 21 });
+        makeButton(this, x + half + 12, PHONE_BOTTOM - 102, half, 84, 'Next battle', onward, { fontSize: 21, look: 'gold' });
+        return;
+      }
+      makeButton(this, x, 504, half, 50, 'What the papers said', papers, { fontSize: 18 });
+      makeButton(this, x + half + 12, 504, half, 50, fight, again, { fontSize: 18 });
+      makeButton(this, x, 564, w, 52, `Next: ${next.title}`, onward, { fontSize: 21, look: 'gold' });
+      this.startOverButton(GAME_W - 270, 240);
+      return;
+    }
     const half = waiting?.campaign && waiting.id === next.id;
     const march = () => {
       music.unlock();
