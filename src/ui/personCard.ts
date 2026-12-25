@@ -10,7 +10,8 @@ import { CRAB_BIOS, CRAB_FACE, CRAB_HEARTS, CRAB_SAYINGS, CRAB_SPEAKER } from '.
 import { openPage } from './newspaper';
 import { isDrawn, makePortrait } from './portraits';
 import { GAME_H, GAME_W, INK, lettering, SIDE_COLORS } from './theme';
-import { makeButton, makeScrollbar, panel } from './widgets';
+import { clipped, endOf } from './clipped';
+import { makeButton, panel } from './widgets';
 
 const FAINT = '#6b5d42';
 /** The middle of the card, from the top of the screen. */
@@ -113,33 +114,16 @@ export function personCard(scene: Phaser.Scene, p: Person, on: CardActions): Pha
     if (bonus) ty += wrap(text(ty, `★ Battle bonus: ${bonus.name}, ${BONUS_EFFECT[bonus.kind]}${bonus.kind === 'guns' ? '' : ' for the units they lead'}, while on the field${bonus.firm ? '. Stands firm: with the rule One reprisal a turn, they still fire back at every attacker' : ''}`, 16, '#8a5a00', 'bold')).height + 8;
     for (const s of about) ty += wrap(text(ty, s, 16, INK)).height + 6;
     if (story) items.push(...addStory(scene, story, x + 34, Math.max(y + 312, ty), w - 68 - narrow, bottom));
-    const end = Math.max(...items.map((o) => (o as Phaser.GameObjects.Text).y + (o as Phaser.GameObjects.Text).height));
-    return { items, end };
+    return items;
   };
   let body = lay(0);
-  if (body.end > bottom) {
-    body.items.forEach((o) => o.destroy());
+  if (endOf(body) > bottom) {
+    body.forEach((o) => o.destroy());
     body = lay(44);
   }
-  layer.add(body.items);
-  const start = body.items.map((o) => (o as Phaser.GameObjects.Text).y);
-  const STEP = 40;
-  const scrollTo = (row: number) =>
-    body.items.forEach((o, i) => {
-      const at = start[i] - row * STEP;
-      if (o instanceof Phaser.GameObjects.Text) {
-        o.setY(at);
-        const from = Math.max(0, top - at);
-        const to = Math.min(o.height, bottom - at);
-        o.setVisible(to > from);
-        if (to > from) o.setCrop(0, from, o.width, to - from);
-      } else (o as Phaser.GameObjects.Rectangle).setY(at).setVisible(at >= top && at <= bottom);
-    });
-  if (body.end > bottom) {
-    const visible = Math.floor((bottom - top) / STEP);
-    scrollTo(0);
-    layer.add(makeScrollbar(scene, x + w - 62, top, bottom - top, { total: visible + Math.ceil((body.end - bottom) / STEP), visible, onScroll: scrollTo, drag: w - 80 }));
-  }
+  layer.add(body);
+  const bar = clipped(scene, body, top, bottom, x + w - 62, w - 80);
+  if (bar) layer.add(bar);
 
   const { turn } = on;
   layer.add([

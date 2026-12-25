@@ -25,6 +25,7 @@ here changes, change it here in the same commit.
 
 - Labels are short, everyday and in sentence case: "Spiked Logs", not "Set spiked logs"; "Health", not "HP". An option's
   name doesn't repeat where it is: in Options it is "Dialog", not "Dialog options".
+- The tabs and buttons of one row all have letters of the same size. If one label doesn't fit, all of them get smaller, or that button gets wider.
 - A button says what happens: "Put out fire", "What the papers said", "Back to the campaign".
 - Times go by the 24-hour clock, or the 12-hour one if the player chose it in Options. Everything that shows a time uses the same choice. Only spoken
   lines write it out.
@@ -114,6 +115,7 @@ here changes, change it here in the same commit.
 
 - A new kind of unit goes on the Units screen and in the tutorial, and a new person in the Gallery, in the same commit.
 - Statistics are in a table with a picture for each heading. Damage is a table by enemy, green for what it is good at and red for what it is bad at.
+- A place named on a new map goes in the Gallery's Places, with a picture.
 - Newspapers has every front page, small, a battle to a row.
 
 ## Replays

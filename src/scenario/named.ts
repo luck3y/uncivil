@@ -100,7 +100,7 @@ function alone(text: string, name: string, from: number): boolean {
   const after = text.slice(from + name.length);
   if (PLACE.test(after) || /^,\s+(?:Mississippi|Tennessee|Virginia|Georgia)/.test(after)) return false;
   if (RANK.test(before)) return true;
-  const start = !before || /[.!?:"â€œâ€¢â˜…]$/.test(before);
+  const start = !before || /[.!?:"“•★]$/.test(before);
   if (WORDS.has(name)) return !start && /(?:^|[\s"(])[a-z']+,?$/.test(before);
   if (start) return true;
   const word = /(\S+)$/.exec(before)![1];

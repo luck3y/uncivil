@@ -23,10 +23,12 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 Questions that came up during the work, with what was chosen meanwhile. Nothing waits for them.
 
 - [ ] **The crab's newspaper** is not on the Newspapers screen, so as not to give the joke away. Should it be there for a player who has met the crab?
+- [ ] **Which places get a page:** every name on the maps except signs ("to Nashville") and plain words ("The ford"). Roads have one if something happened on them. Is that too many?
+- [ ] **All in the Gallery** still means all people. Should it have the places too?
 
 ## Content
 
-- [ ] **Places in the Gallery** (luck3y, after the text pass). A **Places** section with every named place of the battles, shown like the people: a pixel art picture of each from PixelLab, and a page of its own, written from free public sources such as Wikipedia and the National Park Service. Count the places first, and tell luck3y the likely cost of the art.
+- [ ] **Places in the Gallery** (luck3y). The tab, the pages and the pictures of the camp and Potomac I are in. Next Potomac II and III, then the other campaigns: write them in `src/scenario/places.ts`, make a picture each, and add the campaign to `DONE` in `tests/places.test.ts`, which then checks that no name on its maps was left out. About 470 of the 545 names on the maps are real places. A picture costs about $0.006, so under $3 for all.
 - [ ] **Place names in the text link to their page** (luck3y, when Places is complete). Go through all the text, and link the places it names to their page in the Gallery where that makes sense, as names of people are (`linkPeople`). A name that may be two places stays plain.
 - [ ] **Check every screen against [UI.md](UI.md)** (luck3y, when the place links are pushed), on a phone, a tablet and a computer, and change whatever doesn't follow it. If UI.md is what is wrong, tell luck3y.
 - [ ] **Newspapers the player has seen** (luck3y: much later on). Intel > Newspapers shows every front page for now. Later it is to show only those the player has actually read, and the others grayed out. Each profile then has to remember which were shown.

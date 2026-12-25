@@ -26,7 +26,7 @@ screen, or watch the computer play itself.
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
 period accounts. The music is played on sampled instruments. The sounds of battle are recorded clips made with [ElevenLabs](https://elevenlabs.io), and the other sounds are synthesized. Officers without a PixelLab portrait get one drawn in code, and so does everything else if its picture fails to load. The newspapers use period pictures from Wikimedia Commons. The **Gallery** shows everyone with a portrait, with a quote or a short story; most come from Wikipedia, and doubtful ones say so.
 
-The map tiles, the soldiers, the portraits, the story scenes and the medals were generated with [PixelLab](https://www.pixellab.ai/). Details: [tiles](src/assets/tiles/CREDITS.md), [soldiers](src/assets/units/CREDITS.md), [portraits](src/assets/portraits/CREDITS.md), [battle effects](src/assets/effects/CREDITS.md), [flags](src/assets/flags/CREDITS.md), [story scenes](src/assets/scenes/CREDITS.md), [medals](src/assets/medals/CREDITS.md), [campaign map](src/assets/campaign/CREDITS.md). The pixel lettering is the free font VT323; see [fonts](src/assets/fonts/CREDITS.md).
+The map tiles, the soldiers, the portraits, the story scenes and the medals were generated with [PixelLab](https://www.pixellab.ai/). Details: [tiles](src/assets/tiles/CREDITS.md), [soldiers](src/assets/units/CREDITS.md), [portraits](src/assets/portraits/CREDITS.md), [places](src/assets/places/CREDITS.md), [battle effects](src/assets/effects/CREDITS.md), [flags](src/assets/flags/CREDITS.md), [story scenes](src/assets/scenes/CREDITS.md), [medals](src/assets/medals/CREDITS.md), [campaign map](src/assets/campaign/CREDITS.md). The pixel lettering is the free font VT323; see [fonts](src/assets/fonts/CREDITS.md).
 
 ## The battles
 
@@ -940,7 +940,7 @@ The string band (`src/audio/stringBand.ts`) is a guitar, a banjo and a fiddle, w
 | After a defeat | Hard Times Come Again No More | Stephen Foster, 1854 |
 | After a costly battle | Taps | Daniel Butterfield's arrangement, 1862; when both armies are below 20% of their strength |
 
-The Gallery opens on **All**, with a tab for each group after it. The magnifying glass after **Music** opens a box to search the tab you are on: people by name or, if nobody is called that, by what is said about them, such as a battle they were in; tunes by title or note (`src/ui/search.ts`).
+The Gallery opens on **All**, with a tab for each group after it. **Places** has the places named on the battle maps, each with a picture, where it is and what happened there (`src/scenario/places.ts`); the first Potomac campaign's are in, and the others follow. The magnifying glass after **Music** opens a box to search the tab you are on: people by name or, if nobody is called that, by what is said about them, such as a battle they were in; places by name or what is told of them; tunes by title or note (`src/ui/search.ts`).
 The same glass is on **Select battle**, **Achievements** and **Replays** (`src/ui/finder.ts`). It finds battles by name or, if none is called that, by state, date, commander or kind of unit; replays also by outcome, side and the day they were played.
 
 The Gallery's **Music** tab lists every tune with a button to play it. Joshua Chamberlain sings The Brevet Major General on his own page there, with his chin cut out of the portrait to flap along (`src/ui/cutoutMouth.ts`). The crab's joins them once Get crabby has been pressed.
@@ -1029,6 +1029,7 @@ src/
     papers.ts      The Camp Courier's reports
     meanwhile.ts   its front pages between campaigns, about the other armies
     people.ts, stories.ts  Everyone in the gallery, with their quotes and stories
+    places.ts      The gallery's places, with what happened there
   audio/           Synthesized music (ABC reader, tune list, arranger, band, player) and sound effects
   scenes/          Phaser scenes: title, battle selection, campaign selection, campaign, battle, units, achievements and gallery
   ui/              Drawing (map tiles, counters, figures, portraits, the campaign maps and timeline), theme, buttons, settings

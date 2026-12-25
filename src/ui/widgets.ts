@@ -41,6 +41,9 @@ function hasWood(scene: Phaser.Scene): boolean {
 /** How much a plank is enlarged. A narrow one has no room for words between iron ends of twice their size, and a low one squashes their nails. Zero: too small for any. */
 const plankScale = (w: number, h: number) => (w >= 130 && h >= 56 ? 2 : w >= 34 && h >= 22 ? 1 : 0);
 
+/** What the wood at both ends of a button takes from the room for its words. Words that are longer are made smaller. */
+export const buttonEnds = (w: number, h: number) => (plankScale(w, h) === 2 ? 68 : w < 60 ? 10 : 34);
+
 /** A plank with its middle stretched to fit, and its top left corner at the start. Null without the art, or when it would be too small. */
 export function plank(scene: Phaser.Scene, look: 'cream' | 'gold' | 'blue' | 'red' | 'pointed', w: number, h: number): Phaser.GameObjects.NineSlice | null {
   const { end, edge } = PLANK;
@@ -194,7 +197,7 @@ export function makeButton(
   if (wood && look !== 'gold') t.setStroke('#24170d', large ? 5 : 4);
   const tall = h >= 60; // room for a picture at twice its size
   const pic = opts.icon ?? (opts.picture ? picture(scene, opts.picture, 0, 0, tall ? 2 : 1) : null);
-  const pad = large ? (pic ? 62 : 68) : wood ? (w < 60 ? 10 : 34) : 18;
+  const pad = large && pic ? 62 : wood ? buttonEnds(w, h) : 18;
   if (pic && opts.under) {
     pic.setPosition(w / 2, h / 2 - 16);
     t.setY(h - 25).setScale(Math.min(1, (w - 60) / t.width));
