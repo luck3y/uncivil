@@ -1,5 +1,6 @@
 // How often the Union wins each battle when the computer plays both sides, many battles at a time, with a report on the way.
-//   npm run balance                       -> 200 games of every battle
+//   npm run balance                       -> 200 games of every battle in a campaign on offer (src/scenario/openPlans.ts)
+//   npm run balance -- 200 all            -> of every battle in the game
 //   npm run balance -- 60 shiloh,corinth  -> 60 games of these, by the start of their ids
 //   --jobs=3      processes at a time, at low priority
 //   --every=120   seconds between two reports of how far it has got
@@ -14,7 +15,9 @@ import { performAction } from '../src/engine/actions';
 import { nextAIAction } from '../src/engine/ai';
 import { createGame, endTurn, fireEvents, STANDARD_RULES } from '../src/engine/rules';
 import { withClimate } from '../src/scenario/climate';
+import { battlesIn } from '../src/scenario/campaigns';
 import { BATTLES } from '../src/scenario/index';
+import { OFFERED } from '../src/scenario/openPlans';
 import { ruledVersion } from '../src/scenario/ruleBalance';
 
 const CHUNK = 20;
@@ -45,10 +48,10 @@ function lead() {
   const plain = args.filter((a) => !a.startsWith('--'));
   const option = (name: string, or: number) => Number(args.find((a) => a.startsWith(`--${name}=`))?.split('=')[1] ?? or);
   const games = Number(plain[0] ?? 200);
-  const names = plain[1]?.split(',');
-  const wrong = names?.find((n) => !BATTLES.some((b) => b.id.startsWith(n)));
+  const names = (plain[1] ?? OFFERED.only?.flatMap((p) => battlesIn(p).map((b) => b.id)).join(',') ?? 'all').replace(/^all$/, '').split(',');
+  const wrong = names.find((n) => !BATTLES.some((b) => b.id.startsWith(n)));
   if (wrong !== undefined) throw new Error(`No battle called ${wrong}. Try: ${BATTLES.map((b) => b.id).join(', ')}`);
-  const list = BATTLES.filter((b) => !names || names.some((n) => b.id.startsWith(n)));
+  const list = BATTLES.filter((b) => names.some((n) => b.id.startsWith(n)));
   const seed = option('seed', 1000);
   const jobs: Job[] = list.flatMap((b) => Array.from({ length: Math.ceil(games / CHUNK) }, (_, i) => ({ battle: b.id, from: seed + i * CHUNK, games: Math.min(CHUNK, games - i * CHUNK) })));
   const total = list.length * games;

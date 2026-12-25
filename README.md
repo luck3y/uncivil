@@ -143,7 +143,7 @@ Other commands:
 ## Ways to play
 
 The main menu is a column of buttons in two groups. First **Continue** (when a campaign is in progress), **Play game** (then called **Custom battle**) and **Options**.
-Then **Profile**, **Intel**, **Achievements**, **Full screen**, **Install**, **Report a bug**, **Get Crabby** (once the crab has been called) and, in the installed game, **Quit**. **Resume battle** is above them all when a battle was left unfinished.
+Then **Profile**, **Intel**, **Achievements**, **Full screen**, **Install**, **Report a bug**, **Feedback** (it goes to the same Google Form, marked `[FEEDBACK]`), **Get Crabby** (once the crab has been called) and, in the installed game, **Quit**. **Resume battle** is above them all when a battle was left unfinished.
 It opens a second column with **Tutorial**, **Campaigns** and **Select battle**, and **Intel** one with **Units**, **Gallery** and **Replays**;
 **Back** or Esc returns. Point at a button to see what it does: it grows longer, and a note appears beside it.
 

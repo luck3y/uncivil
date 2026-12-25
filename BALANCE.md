@@ -69,7 +69,8 @@ npm run balance -- 200 shiloh,corinth
 This prints each battle's Union percentage as it is done, marks those outside 30 to 70%, and says every
 two minutes how many games are left and about how long they will take. Without names it plays every
 battle. `--jobs=3` sets how many processors it uses, at low priority, and `--seed=5000` gives it other luck.
-GitHub plays all of them every night (`.github/workflows/nightly-balance.yml`), and turns red when one is not fair.
+For now only battles in the Army of the Potomac's campaigns are tested for balance (luck3y, December 2026): skip the others until their campaigns open again.
+GitHub plays those every night (`.github/workflows/nightly-balance.yml`), and turns red when one is not fair.
 
 ### Balance test mode
 

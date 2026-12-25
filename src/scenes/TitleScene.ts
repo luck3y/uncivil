@@ -31,7 +31,7 @@ import { phoneScreen, type PhoneScreen } from '../ui/phoneMenu';
 import { loadInterface, makeButton, type Picture } from '../ui/widgets';
 import { fullscreenButton, installButton, installed, pressFullscreen, pressInstall, watchFullscreen } from '../ui/fullscreen';
 import { getNewVersion, updateReady, watchUpdates } from '../ui/update';
-import { openBugReport, VERSION_LABEL } from '../ui/bugReport';
+import { openBugReport, openFeedback, VERSION_LABEL } from '../ui/bugReport';
 import { openChanges } from '../ui/changes';
 import { tellRuleNews } from '../ui/ruleNews';
 import { inWords, onTap } from '../ui/touch';
@@ -326,6 +326,15 @@ export class TitleScene extends Phaser.Scene {
             openBugReport(() => this.pauseInput(false));
           },
         },
+        {
+          label: 'Feedback',
+          picture: 'quill',
+          hint: 'What do you like, what is missing, what would you change? Tell the author.',
+          go: () => {
+            this.pauseInput(true);
+            openFeedback(() => this.pauseInput(false));
+          },
+        },
         // once the crab has been called in this session
         ...(crabSeen() ? [{ label: 'Get Crabby', crab: true as const, hint: 'You know what this does. You did it once already.', go: () => getCrabby() }] : []),
         // a web page cannot close its own tab
@@ -359,16 +368,17 @@ export class TitleScene extends Phaser.Scene {
     // short, and the one pointed at grows to the right, with what it does beside it
     const w = items.some((item) => item.label.length > 14) ? 244 : 204;
     const stretch = 60;
-    const h = 34;
-    const gap = 5;
     const x = 74; // the left edge of the buttons, under the middle of the sign's left post
     const y0 = 236;
+    // closer together when there are very many
+    const pitch = Math.min(39, (GAME_H - 38 - y0 - 12) / items.length);
+    const h = Math.round(pitch) - 5;
     // the space between the two groups, less of it when there is a lot on the menu
-    const space = Math.min(60, GAME_H - 38 - y0 - items.length * (h + gap));
+    const space = Math.min(60, GAME_H - 38 - y0 - items.length * pitch);
     let down = 0;
     items.forEach((item, i) => {
       if (item.apart) down = space;
-      const y = y0 + i * (h + gap) + down;
+      const y = y0 + i * pitch + down;
       const onStretch = (out: boolean) => (out ? help.show(x + w + stretch + 14, y + h / 2, 'right', item.hint) : help.hide());
       layer.add(makeButton(this, x, y, w, h, item.label, item.go, { fontSize: 17, look: item.look, picture: item.picture, icon: this.crabIcon(item, 28), stretch, onStretch }));
     });

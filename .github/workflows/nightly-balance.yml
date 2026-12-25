@@ -1,4 +1,4 @@
-# Balance: 200 games of every battle, the computer against itself, every night. The luck is the same every night, so this
+# Balance: 200 games of every battle in a campaign on offer (src/scenario/openPlans.ts), the computer against itself, every night. The luck is the same every night, so this
 # only turns red when a change to the game has made a battle unfair. The run's page has a table of all the battles.
 name: Nightly balance
 
@@ -11,7 +11,7 @@ on:
         description: Games of each battle
         default: '200'
       battles:
-        description: Battles by the start of their ids, with commas between them (empty for all)
+        description: Battles by the start of their ids, with commas between them (empty for those in the campaigns on offer, all for every one)
         default: ''
 
 permissions:

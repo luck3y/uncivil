@@ -1,5 +1,5 @@
-// The "Report a bug" box. It is plain HTML laid over the game, so typing works as in any web page.
-// Reports go to a Google Form: the player writes what happened, and the game adds what it knows.
+// The "Report a bug" and "Feedback" boxes. They are plain HTML laid over the game, so typing works as in any web page.
+// Both go to one Google Form: the player writes what happened, and the game adds what it knows. Feedback is marked as such.
 
 import { campaigns } from '../campaign';
 import { shareLeft } from '../engine/rules';
@@ -121,6 +121,8 @@ const CSS = `
 #bug-report textarea, #bug-report input { width: 100%; box-sizing: border-box; font: 19px VT323, Georgia, serif;
   background: #fbf5e4; color: #2b2419; border: 2px solid #8a6a45; padding: 6px 8px; }
 #bug-report textarea { height: 86px; resize: vertical; }
+#bug-report textarea.tall { height: 170px; }
+@media (max-height: 500px) { #bug-report textarea.tall { height: 64px; } }
 #bug-report details { margin: 10px 0 0; font-size: 17px; }
 #bug-report pre { white-space: pre-wrap; word-break: break-word; max-height: 120px; overflow: auto; background: #e5d7b2;
   padding: 6px 8px; margin: 4px 0 0; font: 15px/1.15 VT323, monospace; }
@@ -135,23 +137,29 @@ const CSS = `
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
-/** Open the box. `onClose` runs when it is shut, to give the game back its input. */
+/** What a box says, and what it sends. */
+interface Box {
+  /** The box without its note and buttons. */
+  html: string;
+  send: string;
+  /** The field that must be filled in, and what is said when it is not. */
+  must: string;
+  empty: string;
+  thanks: string;
+  /** The answers to the form's questions. `whole`: with what is too long for a link. */
+  fields: (value: (id: string) => string, whole: boolean) => Partial<Record<keyof typeof ENTRY, string>>;
+  /** Something still being made ready, to wait for before sending. */
+  ready?: Promise<void> | null;
+}
+
+/** Open the box to report a bug. `onClose` runs when it is shut, to give the game back its input. */
 export function openBugReport(onClose: () => void): void {
-  if (document.getElementById('bug-report')) return;
-  if (!document.getElementById('bug-report-css')) {
-    const style = document.createElement('style');
-    style.id = 'bug-report-css';
-    style.textContent = CSS;
-    document.head.append(style);
-  }
   const d = details();
   // the whole battle, to be played again by whoever reads the report; too long for the link
   let replay = '';
   const packed = replayOf ? replayCode(replayOf()).then((code) => void (replay = code && code.length < 30000 ? code : '')) : null;
-  const root = document.createElement('div');
-  root.id = 'bug-report';
-  root.innerHTML = `
-    <form>
+  const root = openBox(onClose, {
+    html: `
       <h2>Report a bug</h2>
       <p>Tell us what went wrong. The game adds its version, the battle and turn, your browser and its recent moves, so you don't have to.</p>
       <label for="bug-what">What happened?</label>
@@ -162,10 +170,57 @@ export function openBugReport(onClose: () => void): void {
       <input id="bug-email" type="email" maxlength="200" autocomplete="email">
       <details><summary>What the game will add</summary><pre>${esc(
         `Version: ${d.version}\nBattle: ${d.battle}\nTurn: ${d.turn || '-'}\nBrowser: ${d.browser}\n${d.log}`,
-      )}</pre></details>
+      )}</pre></details>`,
+    send: 'Send report',
+    must: 'bug-what',
+    empty: 'Please say what happened.',
+    thanks: 'Your report has been sent. It helps make the game better.',
+    fields: (value, whole) => ({ ...d, what: value('bug-what'), expected: value('bug-expected'), email: value('bug-email'), log: whole && replay ? `${d.log}\n\nReplay: ${replay}` : d.log }),
+    ready: packed,
+  });
+  void packed?.then(() => {
+    const pre = root?.querySelector('pre');
+    if (replay && pre) pre.textContent += `\nA replay of the battle (${Math.ceil(replay.length / 1024)} KB)`;
+  });
+}
+
+/** What stands in front of feedback in the form, and in its Battle field, to tell it from a bug. */
+export const FEEDBACK_MARK = '[FEEDBACK]';
+
+/** Open the box for feedback, which goes to the same form. It adds only the version. */
+export function openFeedback(onClose: () => void): void {
+  openBox(onClose, {
+    html: `
+      <h2>Feedback</h2>
+      <p>What do you like, what is missing, what would you change? The game adds its version, and nothing else.</p>
+      <label for="feedback-email">Your email, if you'd like a reply (optional)</label>
+      <input id="feedback-email" type="email" maxlength="200" autocomplete="email">
+      <label for="feedback-text">Your feedback</label>
+      <textarea id="feedback-text" class="tall" required maxlength="4000"></textarea>`,
+    send: 'Send feedback',
+    must: 'feedback-text',
+    empty: 'Please write something first.',
+    thanks: 'Your feedback has been sent.',
+    fields: (value) => ({ what: `${FEEDBACK_MARK} ${value('feedback-text')}`, expected: '(feedback, not a bug)', email: value('feedback-email'), version: BUILD, battle: FEEDBACK_MARK }),
+  });
+}
+
+/** Lay a box over the game, and send what is written in it to the form. */
+function openBox(onClose: () => void, box: Box): HTMLElement | null {
+  if (document.getElementById('bug-report')) return null;
+  if (!document.getElementById('bug-report-css')) {
+    const style = document.createElement('style');
+    style.id = 'bug-report-css';
+    style.textContent = CSS;
+    document.head.append(style);
+  }
+  const root = document.createElement('div');
+  root.id = 'bug-report';
+  root.innerHTML = `
+    <form>${box.html}
       <div class="note" aria-live="polite"></div>
       <div class="buttons">
-        <button type="submit" class="send">Send report</button>
+        <button type="submit" class="send">${box.send}</button>
         <button type="button" class="close">Close</button>
         <a class="form-link" href="#" target="_blank" rel="noopener">Open the form instead</a>
       </div>
@@ -173,28 +228,15 @@ export function openBugReport(onClose: () => void): void {
   document.body.append(root);
 
   const form = root.querySelector('form')!;
-  const what = root.querySelector<HTMLTextAreaElement>('#bug-what')!;
-  const expected = root.querySelector<HTMLTextAreaElement>('#bug-expected')!;
-  const email = root.querySelector<HTMLInputElement>('#bug-email')!;
+  const value = (id: string) => root.querySelector<HTMLInputElement | HTMLTextAreaElement>(`#${id}`)!.value.trim();
+  const must = root.querySelector<HTMLTextAreaElement>(`#${box.must}`)!;
   const note = root.querySelector<HTMLElement>('.note')!;
   const send = root.querySelector<HTMLButtonElement>('.send')!;
   const link = root.querySelector<HTMLAnchorElement>('.form-link')!;
 
-  void packed?.then(() => {
-    const pre = root.querySelector('pre');
-    if (replay && pre) pre.textContent += `\nA replay of the battle (${Math.ceil(replay.length / 1024)} KB)`;
-  });
-
   const fields = (whole = false) => {
     const p = new URLSearchParams();
-    p.set(ENTRY.what, what.value.trim());
-    p.set(ENTRY.expected, expected.value.trim());
-    p.set(ENTRY.email, email.value.trim());
-    p.set(ENTRY.version, d.version);
-    p.set(ENTRY.battle, d.battle);
-    p.set(ENTRY.turn, d.turn);
-    p.set(ENTRY.browser, d.browser);
-    p.set(ENTRY.log, whole && replay ? `${d.log}\n\nReplay: ${replay}` : d.log);
+    for (const [name, says] of Object.entries(box.fields(value, whole))) p.set(ENTRY[name as keyof typeof ENTRY], says);
     return p;
   };
   // the same report as a filled-in form, for when sending from here does not work
@@ -220,18 +262,18 @@ export function openBugReport(onClose: () => void): void {
   });
 
   const submit = async () => {
-    if (!what.value.trim()) {
-      note.textContent = 'Please say what happened.';
-      what.focus();
+    if (!must.value.trim()) {
+      note.textContent = box.empty;
+      must.focus();
       return;
     }
     send.disabled = true;
     note.textContent = 'Sending…';
     try {
-      await packed;
+      await box.ready;
       // Google Forms takes a plain form post; the answer cannot be read from here, so a network failure is all we can catch
       await fetch(`${FORM}/formResponse`, { method: 'POST', mode: 'no-cors', body: fields(true) });
-      form.innerHTML = `<h2>Thank you</h2><p>Your report has been sent. It helps make the game better.</p>
+      form.innerHTML = `<h2>Thank you</h2><p>${box.thanks}</p>
         <div class="buttons"><button type="button" class="close">Close</button></div>`;
       const btn = form.querySelector<HTMLButtonElement>('.close')!;
       btn.addEventListener('click', close);
@@ -245,5 +287,6 @@ export function openBugReport(onClose: () => void): void {
     e.preventDefault();
     void submit();
   });
-  what.focus();
+  must.focus();
+  return root;
 }
