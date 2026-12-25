@@ -37,8 +37,8 @@ export const VICKSBURG: Scenario = {
   title: 'Vicksburg',
   date: 'May 22, 1863',
   blurb:
-    'Grant has chased the Confederates into Vicksburg, and thinks that one good push will end it. He tried on Tuesday, and it did not. ' +
-    'Today he will try everywhere at once, with ladders. General McClernand is sure that his part will go well, and has begun to write about it.',
+    'The Union Maj. Gen. Ulysses S. Grant has chased the Confederates into Vicksburg, their fortress on the Mississippi, and thinks that one good push will end it. He tried on Tuesday, and it did not. ' +
+    'Today he will try everywhere at once, with ladders. Maj. Gen. John McClernand, who leads one of his corps, is sure that his part will go well, and has begun to write about it.',
   history: VICKSBURG_HISTORY,
   terrainNames: { river: 'Mint Spring Bayou', ford: 'Ford', fort: 'Earthworks', hill: 'Ridge', woods: 'Ravines', water: 'Mississippi River', rail: 'Southern Railroad' },
   width: 22,
@@ -74,7 +74,7 @@ export const VICKSBURG: Scenario = {
   firstSide: 'union',
   turnLimit: 13,
   turnLimitWinner: 'confederate',
-  nightfall: 'The line held. Grant sends for shovels, and the siege begins.',
+  nightfall: 'The Confederate line held. General Grant sends for shovels, and the siege begins.',
   routThreshold: { union: 0.28, confederate: 0.2 },
   objectives: [
     { id: 'town', name: 'Vicksburg', x: 4, y: 7, owner: 'confederate', capturedBy: 'union' },
@@ -158,22 +158,22 @@ export const VICKSBURG: Scenario = {
 
   briefing: {
     union: [
-      'You command Grant\'s army, and the whole line goes forward at ten. Everybody has set his watch by yours.',
-      'Break the line in one place, and get men through it to Vicksburg or to the depot behind the Railroad Redoubt.',
-      'Men behind earthworks lose far less than men in front of them. Shell a work first, and then attack it from two or three sides at once.',
-      'Sherman is on the Graveyard Road, McPherson on the Jackson Road and McClernand on the railroad. In history Steele and Quinby came in late. You may do better.',
-      'The mortar boats reach 7 tiles inland, but cannot move.',
-      'VICTORY: Capture Vicksburg or the depot with infantry (it takes two or more turns), or break the garrison (reduce it below 20% strength).',
-      'DEFEAT: Fail to win within 13 turns, or fall below 28% strength.',
+      'You are Maj. Gen. Ulysses S. Grant, and your whole army attacks Vicksburg at ten o\'clock, from the right of the map. Everybody has set his watch by yours.',
+      'Break the Confederate line in one place, and get men through it to the town of Vicksburg, on the left, or to the railroad depot, at the bottom left.',
+      'Men behind earthworks lose far less than men in front of them. Shell a fort first, and then attack it from two or three sides at once.',
+      'Maj. Gen. William T. Sherman\'s corps attacks down the Graveyard Road at the top, Maj. Gen. James McPherson\'s along the Jackson Road in the middle, and Maj. Gen. John McClernand\'s along the railroad at the bottom.',
+      'The mortar boats in the river can fire 7 tiles inland, but cannot move.',
+      'VICTORY: If you capture Vicksburg or the depot with infantry (it takes two or more turns), or if you reduce the Confederate army below 20% of its strength, then you have won.',
+      'DEFEAT: If you fail to win within 13 turns, or if your army falls below 28% of its strength, then you will lose.',
     ],
     confederate: [
-      'You command the garrison of Vicksburg. The army ran on Sunday. It is not going to run today, because there is nowhere left.',
-      'The works are good. General Smith has had a year to build them. Stay in them.',
-      "Bowen's two brigades and Waul's Texans are your reserve. Send them to the place that is about to break, and then to the next one.",
-      'The enemy will come everywhere at once. The Railroad Redoubt, on your right, is the weakest corner.',
-      'If a work is lost, take it back at once, before anybody comes up behind the men in it.',
-      'VICTORY: Hold Vicksburg and the depot for 13 turns, or break the Union army (reduce it below 28% strength).',
-      'DEFEAT: Lose either of them, or fall below 20% strength.',
+      'You are Lt. Gen. John Pemberton, and you defend Vicksburg. Your army ran from the Yankees on Sunday. It is not going to run today, because there is nowhere left to go.',
+      'Your forts and trenches are good. Maj. Gen. Martin Luther Smith has had a year to build them. Stay in them.',
+      "Brig. Gen. John Bowen's two brigades and Col. Thomas Waul's Texans are your reserve, behind the line. Send them to the place that is about to break, and then to the next one.",
+      'The enemy will come everywhere at once. The Railroad Redoubt, a fort at the bottom right of your line, is the weakest corner.',
+      'If a fort is lost, take it back at once, before more Yankees follow the first ones into it.',
+      'VICTORY: If you still hold Vicksburg and the depot after 13 turns, or if you reduce the Union army below 28% of its strength, then you have won.',
+      'DEFEAT: If you lose Vicksburg or the depot, or if your army falls below 20% of its strength, then you will lose.',
     ],
   },
 
@@ -183,10 +183,10 @@ export const VICKSBURG: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Yesterday a soldier looked up as Grant rode by, and said, "Hardtack." Soon the whole line was shouting "Hardtack! Hardtack!" at the commanding general. They got some, with coffee and beans.' },
-        { speaker: 'grant', text: 'Ten o\'clock, gentlemen. All together, and no waiting for one another.' },
-        { speaker: 'mcclernand', text: 'My corps will be in the town by eleven, General. I have drafted the announcement.', to: 'grant', places: ['Vicksburg'] },
-        { speaker: 'martinsmith', text: 'I was born in New York, and I built every yard of this line. I should like to see them get over it.', to: 'pemberton' },
+        { speaker: 'narrator', text: 'It is morning, east of Vicksburg. Yesterday a Union soldier looked up as General Grant rode by, and said, "Hardtack." Soon the whole line was shouting "Hardtack! Hardtack!" at the commanding general. They got their bread, with coffee and beans.' },
+        { speaker: 'grant', text: 'We attack the forts at ten o\'clock, gentlemen. All of you at once, and no waiting for one another.' },
+        { speaker: 'mcclernand', text: 'My corps will be in Vicksburg by eleven, General Grant. I have written the announcement already.', to: 'grant', places: ['Vicksburg'] },
+        { speaker: 'martinsmith', text: 'I was born in New York, General Pemberton, and I built every yard of these forts. I should like to see the Yankees get over them.', to: 'pemberton' },
       ],
     },
     {
@@ -194,8 +194,8 @@ export const VICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 1 && !!at(s, 'u_hope'),
       lines: [
-        { speaker: 'narrator', text: 'Down the Graveyard Road come 150 volunteers with planks and ladders. Married men, it is said, were not accepted.', places: ['Graveyard Road'] },
-        { speaker: 'jhforney', text: 'They are carrying a bridge.' },
+        { speaker: 'narrator', text: 'Down the Graveyard Road come 150 Union volunteers with planks and ladders, to make a way over the ditch of the fort called Stockade Redan. Married men, it is said, were not accepted.', places: ['Graveyard Road'] },
+        { speaker: 'jhforney', text: 'The Yankees are carrying a bridge.' },
       ],
     },
     {
@@ -203,9 +203,9 @@ export const VICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2 && !!at(s, 'u_jdstevenson'),
       lines: [
-        { speaker: 'logan', text: 'We are in the ditch, and the ladders do not reach the top.', to: 'mcpherson', places: ['Great Redoubt'] },
-        { speaker: 'mcpherson', text: 'Who measured them?', to: 'logan' },
-        { speaker: 'logan', text: 'Somebody who was not going.', to: 'mcpherson' },
+        { speaker: 'logan', text: 'My men are in the ditch of the Great Redoubt, General McPherson, and the ladders do not reach the top.', to: 'mcpherson', places: ['Great Redoubt'] },
+        { speaker: 'mcpherson', text: 'Who measured the ladders, General Logan?', to: 'logan' },
+        { speaker: 'logan', text: 'Somebody who was not coming along, sir.', to: 'mcpherson' },
       ],
     },
     {
@@ -213,9 +213,9 @@ export const VICKSBURG: Scenario = {
       trigger: 'afterAction',
       when: (s) => { const u = at(s, 'u_lawler'); return !!u && u.x <= 15 && u.y >= 10 && u.y <= 13; },
       lines: [
-        { speaker: 'jegriffith', text: 'No ladders at all. All right. You stand on him, and I will stand on you.', places: ['Railroad Redoubt'] },
-        { speaker: 'sdlee', text: 'There are Iowans in my redoubt. Colonel Waul!', to: 'waul' },
-        { speaker: 'waul', text: 'I see them, General. Texas will ask them to leave.', to: 'sdlee' },
+        { speaker: 'jegriffith', text: 'We have no ladders for this wall at all, Iowa. All right. You stand on him, and I will stand on you.', places: ['Railroad Redoubt'] },
+        { speaker: 'sdlee', text: 'There are Iowans climbing into the Railroad Redoubt. Colonel Waul, bring your Texans!', to: 'waul' },
+        { speaker: 'waul', text: 'I see them, General Lee. Texas will ask them to leave.', to: 'sdlee' },
       ],
     },
     {
@@ -223,10 +223,10 @@ export const VICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'mcclernand', text: 'We have two of their forts. "The Stars and Stripes are flying over them." One more push along the whole line!', to: 'grant' },
-        { speaker: 'grant', text: 'I have a good view of those forts from here. I count one flag, and it is moving about.', to: 'sherman' },
-        { speaker: 'sherman', text: 'He has put it in writing. We cannot very well ignore it.', to: 'grant' },
-        { speaker: 'grant', text: 'No. I expect that he has already sent the newspapers a copy. Go in again. McPherson, lend him Quinby.' },
+        { speaker: 'mcclernand', text: 'General Grant, my corps holds part of two of their forts. "The Stars and Stripes are flying over them." One more push along the whole line!', to: 'grant' },
+        { speaker: 'grant', text: 'I have a good view of those forts from here, General Sherman, and I do not see that he holds them.', to: 'sherman' },
+        { speaker: 'sherman', text: 'General McClernand has put it in writing. We cannot very well ignore it.', to: 'grant' },
+        { speaker: 'grant', text: 'No. I expect that he has already sent the newspapers a copy. Attack again, all of you, and General McPherson will lend him General Quinby\'s division.' },
       ],
     },
     {
@@ -234,9 +234,9 @@ export const VICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'narrator', text: "Quinby's division has stood in a hollow for hours, while its generals discuss whether to attack." },
-        { speaker: 'pemberton', text: 'What are those people doing?', to: 'jhforney' },
-        { speaker: 'jhforney', text: 'Voting, by the look of it.', to: 'pemberton' },
+        { speaker: 'narrator', text: "In the real battle General Quinby's Union division stood in a hollow for hours, while its officers discussed whether to attack." },
+        { speaker: 'pemberton', text: 'What are those Yankees in the hollow doing, General Forney?', to: 'jhforney' },
+        { speaker: 'jhforney', text: 'They are voting, by the look of it, General Pemberton.', to: 'pemberton' },
       ],
     },
     {
@@ -244,8 +244,8 @@ export const VICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 7 && (!!at(s, 'u_woods') || !!at(s, 'u_thayer')),
       lines: [
-        { speaker: 'steele', text: 'I am in position, General. It is a mile, and it took all morning. The ravines here have ravines in them.', to: 'sherman' },
-        { speaker: 'sherman', text: 'Then go up the last one, and mind the Louisianans at the top.', to: 'steele' },
+        { speaker: 'steele', text: 'My division has got to its place at last, General Sherman. It was a mile, and it took all morning. The ravines here have ravines in them.', to: 'sherman' },
+        { speaker: 'sherman', text: 'Then attack up the last one, General Steele, and mind the Louisianans at the top.', to: 'steele' },
       ],
     },
     {
@@ -261,8 +261,8 @@ export const VICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 8,
       lines: [
-        { speaker: 'ddporter', text: 'We have thrown shells into that town all night and all day. The people have started digging caves.', places: ['Vicksburg'] },
-        { speaker: 'pemberton', text: 'My landlady has taken one with two rooms and a shelf.' },
+        { speaker: 'ddporter', text: 'My mortar boats have thrown shells into Vicksburg all night and all day. The people have started digging caves.', places: ['Vicksburg'] },
+        { speaker: 'pemberton', text: 'My landlady has moved into a cave with two rooms and a shelf.' },
       ],
     },
     {
@@ -270,8 +270,8 @@ export const VICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 9,
       lines: [
-        { speaker: 'pemberton', text: 'An hour more. What have we got left to eat?', to: 'martinsmith' },
-        { speaker: 'martinsmith', text: 'Six weeks of peas. I advise you not to ask what is in the bread.', to: 'pemberton' },
+        { speaker: 'pemberton', text: 'We need only hold out until dark, General Smith. What have we got left to eat in Vicksburg?', to: 'martinsmith' },
+        { speaker: 'martinsmith', text: 'Six weeks of peas, General Pemberton. I advise you not to ask what is in the bread.', to: 'pemberton' },
       ],
     },
     {
@@ -279,7 +279,7 @@ export const VICKSBURG: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.6,
       lines: [
-        { speaker: 'mcpherson', text: 'They cannot get in, and they cannot get back. They are lying against the wall, throwing back the grenades.', to: 'grant' },
+        { speaker: 'mcpherson', text: 'My men cannot get into the forts, General Grant, and they cannot get back. They are lying against the walls, throwing back the grenades.', to: 'grant' },
       ],
     },
     {
@@ -287,7 +287,7 @@ export const VICKSBURG: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.55,
       lines: [
-        { speaker: 'pemberton', text: 'I was born in Philadelphia. They already say in Richmond that I mean to sell this place. Hold it!', to: 'jhforney' },
+        { speaker: 'pemberton', text: 'I was born in Philadelphia. They already say in Richmond that I mean to sell Vicksburg to the Yankees. Hold the line, General Forney!', to: 'jhforney' },
       ],
     },
   ],
@@ -295,26 +295,26 @@ export const VICKSBURG: Scenario = {
   // McGinnis's brigade was near by, in reserve. Featherston's was outside, with Loring, who had marched away from Champion Hill.
   edge: {
     union: {
-      text: "Because Grant won at Champion Hill, Hovey's men have had time to catch their breath: McGinnis's brigade joins the attack on the right.",
+      text: "Because General Grant won at Champion Hill, General Hovey's men have had time to catch their breath: General George McGinnis's brigade joins the attack.",
       unit: { id: 'u_mcginnis', side: 'union', type: 'infantry', name: "Hovey's 1st Brigade (McGinnis)", leader: 'Brig. Gen. George McGinnis', x: 19, y: 11, hp: 69 },
     },
     confederate: {
-      text: "Because you won at Champion Hill, Loring's division was not lost on the way back: Featherston's Mississippians are inside the works.",
+      text: "Because you won at Champion Hill, General Loring's division was not lost on the way back: General Winfield Featherston's Mississippians are inside the forts.",
       unit: { id: 'c_featherston', side: 'confederate', type: 'infantry', name: "Featherston's Mississippians", leader: 'Brig. Gen. Winfield Featherston', x: 9, y: 11, hp: 80, order: hold(10, 10, 2) },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'grant', text: 'We are in. Is the river open, Admiral?', to: 'ddporter' },
-      { speaker: 'ddporter', text: 'From Minnesota to the sea, General, but for one small fort that Banks is supposed to be seeing to.', to: 'grant' },
-      { speaker: 'mcclernand', text: 'I should like it noted that my corps was first.' },
-      { speaker: 'narrator', text: 'In the real war it took 42 days more, and Grant sent McClernand home for noting it. Vicksburg gave up on the Fourth of July.' },
+      { speaker: 'grant', text: 'The Confederate line is broken, and Vicksburg is ours. Is the Mississippi open now, Admiral Porter?', to: 'ddporter' },
+      { speaker: 'ddporter', text: 'From Minnesota to the sea, General, but for Port Hudson, which General Banks is supposed to be seeing to.', to: 'grant' },
+      { speaker: 'mcclernand', text: 'I should like it noted that my corps was first into Vicksburg.' },
+      { speaker: 'narrator', text: 'In the real battle this attack failed, and it took 42 days more. General Grant sent General McClernand home for boasting in the newspapers. Vicksburg surrendered on the Fourth of July.' },
     ],
     confederate: [
-      { speaker: 'waul', text: 'The redoubt is ours again. They left their flag, and a good many of their friends.', to: 'pemberton', places: ['Railroad Redoubt'] },
-      { speaker: 'grant', text: 'We will not do that again. Send for shovels. We will out-camp them.', to: 'sherman' },
-      { speaker: 'narrator', text: 'More than three thousand Union men had fallen, and fewer than five hundred Confederates. Then the digging began. The town lived in caves and ate mules until the Fourth of July.' },
+      { speaker: 'waul', text: 'The Yankees are going back, General Pemberton. They left their ladders, and a good many of their friends.', to: 'pemberton', places: ['Railroad Redoubt'] },
+      { speaker: 'grant', text: 'We will not attack those forts again, General Sherman. Send for shovels. We will stay here until they are hungry.', to: 'sherman' },
+      { speaker: 'narrator', text: 'In the real battle more than three thousand Union men were lost, and fewer than five hundred Confederates. Then the digging began. The people of Vicksburg lived in caves and ate mules until the Fourth of July.' },
     ],
   },
 };

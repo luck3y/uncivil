@@ -218,9 +218,9 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [PRAIRIE_GROVE.id]: {
     union:
-      "While everybody has been looking at Kentucky, there is a war on in the mountains between Missouri and Arkansas, with a few thousand men on each side, and nothing to eat. James Blunt, a doctor from Kansas, has gone too far into Arkansas. The rest of his army is a hundred and ten miles behind him. He has sent for it, and it is coming on foot.",
+      "While everybody has been looking at Kentucky, there is a war on in the mountains between Missouri and Arkansas, with a few thousand men on each side, and nothing to eat. General James Blunt, a doctor from Kansas, has led his half of the Union army too far into Arkansas. The other half, under General Francis Herron, is a hundred and ten miles behind him. He has sent for it, and it is coming on foot.",
     confederate:
-      "Thomas Hindman was sent to Arkansas in the spring to defend it with an army that did not exist. He made one, by conscription and by shouting, until the leading citizens begged Richmond to take him away. He has been told to send his men to Vicksburg. He has answered that he has something to do first.",
+      "General Thomas Hindman was sent to Arkansas in the spring to defend it with an army that did not exist. He made one, by conscription and by shouting, until the leading citizens begged Richmond to take him away. He has been told to send his men to Vicksburg. He has answered that he has something to do first.",
   },
   [FREDERICKSBURG.id]: {
     union:
@@ -236,9 +236,9 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [GALVESTON.id]: {
     union:
-      "The navy took Galveston in October without firing a shot, and has kept it since with six gunboats in the harbor and, since Christmas Eve, three companies of the 42nd Massachusetts camped on a wharf. Texas has a new general, John Magruder, who likes a show. He has been seen looking at the railroad bridge.",
+      "The navy took Galveston in October without firing a shot, and has kept it since with six gunboats in the harbor and, since Christmas Eve, three companies of the 42nd Massachusetts camped on a wharf. The Confederates in Texas have a new commander, General John Magruder, who likes a show. He has been seen looking at the railroad bridge.",
     confederate:
-      "Texas's chief port has been in Yankee hands since October, and Texas has a new general who will not stand for it. John Magruder means to take Galveston back on New Year's Day, with his army over the railroad bridge in the dark and two steamboats armored with cotton bales coming down the bay.",
+      "Texas's chief port has been in Yankee hands since October, and Texas has a new general who will not stand for it. General John Magruder means to take Galveston back on New Year's Day, with his army over the railroad bridge in the dark and two steamboats armored with cotton bales coming down the bay.",
   },
   [CHANCELLORSVILLE.id]: {
     union:
@@ -248,15 +248,15 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [CHAMPION_HILL.id]: {
     union:
-      "In the West, Ulysses Grant has tried all winter to reach Vicksburg, the fortress that closes the Mississippi. Canals, swamps and back rivers have all failed. Now he has run his boats past the guns at night, crossed the river below the town, and marched inland with no supply line at all. He has won four battles in two weeks, and taken Jackson.",
+      "In the West, General Ulysses S. Grant has tried all winter to reach Vicksburg, the Confederate fortress that closes the Mississippi. Canals, swamps and back rivers have all failed. Now he has run his boats past the guns at night, crossed the river below the town, and marched inland with no supply line at all. He has won four battles in two weeks, and taken Jackson, the capital of Mississippi.",
     confederate:
-      "In the West, Vicksburg still closes the Mississippi, but Grant is behind it, with an army that lives on Mississippi chickens. John Pemberton has two sets of orders. President Davis says that he must hold Vicksburg at any price. General Johnston says that he must come out and fight. He has tried to do a little of both.",
+      "In the West, Vicksburg still closes the Mississippi, but General Grant is behind it, with a Union army that lives on Mississippi chickens. General John Pemberton, who defends it, has two sets of orders. President Davis says that he must hold Vicksburg at any price. General Johnston says that he must come out and fight. He has tried to do a little of both.",
   },
   [VICKSBURG.id]: {
     union:
-      "Pemberton's army has run into Vicksburg and shut the door. Grant's men have marched two hundred miles and won five battles in three weeks, and do not see why they should stop now. They attacked on May 19, before everybody had even arrived, and it cost them nearly a thousand men. Grant has given them three days, some coffee, and a great many ladders.",
+      "General Pemberton's Confederate army has run into Vicksburg and shut the door. General Grant's men have marched two hundred miles and won five battles in three weeks, and do not see why they should stop now. They attacked on May 19, before everybody had even arrived, and it cost them nearly a thousand men. Grant has given them three days, some coffee, and a great many ladders.",
     confederate:
-      "What is left of Pemberton's army has come back to Vicksburg, tired and ashamed, with the townspeople watching from their porches. Two of his divisions had stayed behind, though, and were not in the battle. The works are the best in the West. On May 19 the Yankees tried them, and lost more than ten men for every one of ours. It has done the army a great deal of good.",
+      "What is left of General Pemberton's army has come back to Vicksburg, tired and ashamed, with the townspeople watching from their porches. Two of his divisions had stayed behind, though, and were not in the battle. The forts are the best in the West. On May 19 the Yankees tried them, and lost more than ten men for every one of ours. It has done the army a great deal of good.",
   },
   [PORT_HUDSON.id]: {
     union:

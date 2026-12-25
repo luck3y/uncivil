@@ -717,18 +717,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'HERRON MARCHES, BLUNT ARRIVES!',
         deck: 'Two halves of an army meet on a hill in Arkansas.',
-        text: "General Herron's men walked a hundred and ten miles in three days and took a hill at the end of it. General Blunt came by the wrong road, and it was the right one. The two generals have congratulated each other, and each has told this newspaper privately that he won it.\n\nMissouri is safe. The men are asleep, and the War Department asks its readers to walk quietly.",
+        text: "General Francis Herron's men walked a hundred and ten miles in three days, and won a battle at Prairie Grove, Arkansas, at the end of it. General James Blunt came by the wrong road, and it was the right one. The two generals have congratulated each other, and each has told this newspaper privately that he won it.\n\nMissouri is safe. The men are asleep, and the War Department asks its readers to walk quietly.",
       },
       confederate: {
         headline: 'HINDMAN HOLDS THE HILL!',
         deck: 'The enemy was divided, and has been subtracted.',
-        text: "General Hindman slipped away from one Yankee army in the night, leaving it a fine view of his campfires, and met another in the morning. It had come a long way, and it was sent back again.\n\nThe General says that everything went according to his plan. His officers agree, and are asking to see it.",
+        text: "At Prairie Grove, Arkansas, General Thomas Hindman slipped away from one Yankee army in the night, leaving it a fine view of his campfires, and met another in the morning. It had come a long way, and it was sent back again.\n\nThe General says that everything went according to his plan. His officers agree, and are asking to see it.",
       },
     },
     history: {
       headline: 'THE HILL THAT NOBODY WON',
       deck: 'Two armies attacked all day, and both held their ground.',
-      text: "On December 7, 1862, Hindman marched around Blunt's army to destroy Herron's, which was hurrying to help from Missouri. He got between them, lost his nerve, and waited on a ridge. Herron, with 3,500 men still on their feet, attacked it twice and was thrown back twice. Each time the Confederates came down after him, and his guns threw them back.\n\nIn the afternoon Blunt heard the firing and came across the fields. At dark nobody had moved. Hindman had no more ammunition, and went away in the night. Northwest Arkansas stayed with the Union, and his conscripts went home by the hundred.",
+      text: "On December 7, 1862, in northwest Arkansas, General Thomas Hindman's Confederates marched around General James Blunt's half of a Union army to destroy General Francis Herron's, which was hurrying to help from Missouri. Hindman got between them, lost his nerve, and waited on a ridge. Herron, with 3,500 men still on their feet, attacked it twice and was thrown back twice. Each time the Confederates came down after him, and his guns threw them back.\n\nIn the afternoon Blunt heard the firing and came across the fields. At dark nobody had moved. Hindman had no more ammunition, and went away in the night. Northwest Arkansas stayed with the Union, and his conscripts went home by the hundred.",
       losses: 'Killed, wounded and missing: Union 1,251, Confederate 1,317.',
     },
     pictures: {
@@ -772,18 +772,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'GALVESTON HELD!',
         deck: 'Rebels with ladders beaten off a wharf at dawn.',
-        text: "General Magruder brought his army over the railroad bridge in the night and fell on Galveston at four in the morning, with guns in the streets and two steamboats armored in cotton bales. The gunboats answered, and the three companies of the 42nd Massachusetts held their wharf.\n\nThe rebels' scaling ladders, we are told, were too short. Cotton, it turns out, is a poor sort of armor when there is a gunboat on the other side of it.",
+        text: "The rebel General John Magruder brought his army over the railroad bridge in the night and fell on Galveston, Texas, at four in the morning, with guns in the streets and two steamboats armored in cotton bales. The gunboats answered, and the three companies of the 42nd Massachusetts held their wharf.\n\nThe rebels' scaling ladders, we are told, were too short. Cotton, it turns out, is a poor sort of armor when there is a gunboat on the other side of it.",
       },
       confederate: {
         headline: 'GALVESTON IS OURS!',
         deck: 'A Yankee gunboat taken by Texans on a cotton steamer.',
-        text: "Happy New Year! General Magruder has given Texas her port back. His guns opened on the Yankee fleet at four in the morning, and Leon Smith's cottonclads came down the bay and boarded the gunboat Harriet Lane. The Yankee commodore blew up his own flagship rather than give her up.\n\nThe blockade is broken. Captain Smith, who was never commissioned by anybody, is the toast of Houston.",
+        text: "Happy New Year! General John Magruder has given Texas her port back. His guns opened on the Yankee fleet at four in the morning, and Captain Leon Smith's steamboats, armored with cotton bales, came down the bay and boarded the gunboat Harriet Lane. The Yankee commodore blew up his own flagship rather than give her up.\n\nThe blockade is broken. Captain Smith, who was never commissioned by anybody, is the toast of Houston.",
       },
     },
     history: {
       headline: 'CAPTURED BY COTTON',
       deck: 'The Confederates retook Galveston, and a gunboat with it.',
-      text: "The assault on Kuhn's Wharf failed, but out in the channel the Bayou City rammed and boarded the Harriet Lane. Her captain was killed, and a Confederate major found his own son dying on her deck. The Westfield was blown up, and her commander with her when the charge went off too soon.\n\nThe 42nd Massachusetts surrendered and the rest of the squadron sailed away. Galveston stayed Confederate until the end of the war.",
+      text: "On New Year's Day 1863, General John Magruder attacked the Union gunboats and soldiers at Galveston, Texas. The assault on Kuhn's Wharf failed, but in the harbor the steamboat Bayou City rammed and boarded the Harriet Lane. Her captain was killed, and a Confederate major found his own son dying on her deck. The gunboat Westfield was blown up, and her commander with her when the charge went off too soon.\n\nThe 42nd Massachusetts surrendered and the rest of the squadron sailed away. Galveston stayed Confederate until the end of the war.",
       losses: 'Union: about 420 captured, one gunboat taken and one blown up. Confederate: 26 killed and 117 wounded.',
     },
     pictures: {
@@ -852,20 +852,20 @@ export const PAPERS: Record<string, BattlePapers> = {
     won: {
       union: {
         headline: 'VICKSBURG IS TAKEN!',
-        deck: "Grant's men go over the wall. The Mississippi is open.",
-        text: "The Gibraltar of the West has fallen, in one day and with ladders. General Grant's whole army went forward at ten o'clock, by one watch, and before night there were blue coats in the streets.\n\nGeneral McClernand has kindly sent this newspaper his own account of the victory, which arrived a little before the victory did. General Grant sent four lines, and asked for more ladders, longer.",
+        deck: "General Grant's men go over the wall. The Mississippi is open.",
+        text: "Vicksburg, Mississippi, the Gibraltar of the West, has fallen, in one day and with ladders. General Grant's whole army went forward at ten o'clock, by one watch, and before night there were blue coats in the streets.\n\nGeneral John McClernand has kindly sent this newspaper his own account of the victory, which arrived a little before the victory did. General Grant sent four lines, and asked for more ladders, longer.",
       },
       confederate: {
         headline: 'VICKSBURG STANDS!',
-        deck: 'Grant attacks along three miles, and gets a dozen men inside.',
-        text: "They came down every road with ladders and planks, and by evening the ditches were full of ladders. General Smith built these works, and is said to have watched with the interest of a man whose roof is being tested by hail.\n\nA handful of Iowans climbed into one redoubt, and Colonel Waul's Texans saw them out. The town asks its friends outside to send General Johnston, or failing him, bacon.",
+        deck: 'General Grant attacks along three miles, and goes home with his ladders.',
+        text: "General Grant's Yankees came down every road to Vicksburg with ladders and planks, and by evening the ditches were full of ladders. General Martin Luther Smith built our forts, and is said to have watched with the interest of a man whose roof is being tested by hail.\n\nWherever the line was in danger, Colonel Thomas Waul's Texans were sent to it. The town asks its friends outside to send General Johnston, or failing him, bacon.",
       },
     },
     history: {
       picture: 'union',
       headline: 'GRANT IS THROWN BACK',
       deck: 'A great assault failed, and the siege of Vicksburg began.',
-      text: "On May 22, 1863, after a night of shelling, three Union corps attacked the forts of Vicksburg at the same hour. Sherman was stopped at the Stockade Redan, and McPherson on the Jackson Road, where the ladders were too short. A few men of the 22nd Iowa got into the Railroad Redoubt.\n\nGeneral McClernand reported that he held two forts, and Grant sent everybody in again. It only added to the losses. He never forgave McClernand, and sent him home in June.\n\nThen the army began to dig. The town and its garrison held out until July 4.",
+      text: "On May 22, 1863, after a night of shelling, General Ulysses S. Grant's three Union corps attacked the forts of Vicksburg, Mississippi, at the same hour. General William T. Sherman was stopped at the Stockade Redan, and General James McPherson on the Jackson Road, where the ladders were too short. A few men of the 22nd Iowa got into the Railroad Redoubt.\n\nGeneral John McClernand reported that he held two forts, and Grant sent everybody in again. It only added to the losses. He never forgave McClernand, and sent him home in June.\n\nThen the army began to dig. The town and its garrison held out until July 4.",
       losses: 'Killed, wounded and missing on May 22: Union 3,199, Confederate under 500.',
     },
     pictures: {
@@ -907,19 +907,19 @@ export const PAPERS: Record<string, BattlePapers> = {
     won: {
       union: {
         headline: 'GRANT AT THE GATES!',
-        deck: 'Pemberton is beaten at Champion Hill. Vicksburg is next.',
-        text: "For three weeks nobody in Washington knew where General Grant was. Now we know. He has been winning battles. Today he took the great hill on the farm of the Champion family, lost it, and took it again.\n\nThe divisions of Hovey and Logan did most of the work. General McClernand reports that he would have done it too, if he had been asked more clearly.",
+        deck: 'General Pemberton is beaten at Champion Hill. Vicksburg is next.',
+        text: "For three weeks nobody in Washington knew where General Grant was. Now we know. He has been winning battles in Mississippi, behind the rebel fortress of Vicksburg. Today he beat General Pemberton's army at the great hill on the farm of the Champion family.\n\nThe divisions of General Alvin Hovey and General John Logan did most of the work. General John McClernand reports that he would have done it too, if he had been asked more clearly.",
       },
       confederate: {
         headline: 'GRANT IS STOPPED!',
         deck: 'The road to Vicksburg is closed.',
-        text: "General Grant has marched a long way from his boats, with no bread and no wagons, and today he has found out why other generals do not do this. General Pemberton's men have thrown him off Champion Hill and kept the bridge behind them.\n\nBowen's Missourians charged right up to General Grant's own wagons. The Mississippi is still ours, and he has a long walk back to it.",
+        text: "General Grant has marched a long way from his boats, with no bread and no wagons, and today he has found out why other generals do not do this. General John Pemberton's men have stopped him at Champion Hill and kept the bridge behind them.\n\nGeneral John Bowen's Missourians were in the thick of it. The Mississippi is still ours, and he has a long walk back to it.",
       },
     },
     history: {
       headline: 'THE HILL OF DEATH',
-      deck: 'Grant won the battle that decided Vicksburg.',
-      text: "Grant's men took the hill at about one o'clock. Bowen's division took it back, and nearly reached Grant himself, but nobody came to help. Loring's division, two miles away, stayed where it was until too late. Fresh Union troops won the hill for good.\n\nPemberton fell back on Vicksburg without Loring, who marched away to the south. The town surrendered after a siege of 47 days, on July 4, 1863, the day after Gettysburg.",
+      deck: 'General Grant won the battle that decided Vicksburg.',
+      text: "On May 16, 1863, General Ulysses S. Grant's men met General John Pemberton's Confederates east of Vicksburg, Mississippi, and took Champion Hill at about one o'clock. General John Bowen's division took it back, and nearly reached Grant himself, but nobody came to help. General William Loring's division, two miles away, stayed where it was until too late. Fresh Union troops won the hill for good.\n\nPemberton fell back on Vicksburg without Loring, who marched away to the south. The town surrendered after a siege of 47 days, on July 4, 1863, the day after Gettysburg.",
       losses: 'Killed, wounded and missing: Union about 2,450, Confederate about 3,850.',
     },
     pictures: {

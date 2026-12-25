@@ -25,8 +25,8 @@ export const CHAMPION_HILL: Scenario = {
   title: 'Champion Hill',
   date: 'May 16, 1863',
   blurb:
-    'Ulysses Grant has crossed the Mississippi, cut himself loose from his supplies and marched inland behind Vicksburg. John Pemberton has come out ' +
-    'of the fortress to look for him, and is looking the wrong way. Between them stands a bald hill on the farm of a family called Champion.',
+    'The Union Maj. Gen. Ulysses S. Grant has crossed the Mississippi, cut himself loose from his supplies and marched inland behind the Confederate fortress of Vicksburg. Lt. Gen. John Pemberton has come out ' +
+    'of Vicksburg to look for him, and is looking the wrong way. Between them stands a bald hill on the farm of a family called Champion.',
   history: CHAMPION_HILL_HISTORY,
   terrainNames: { river: "Baker's Creek", hill: 'Champion Hill', road: 'Road' },
   width: 22,
@@ -145,20 +145,20 @@ export const CHAMPION_HILL: Scenario = {
 
   briefing: {
     union: [
-      'You command Grant\'s army, on three roads. Pemberton is between you and Vicksburg.',
-      'Hovey and Logan come from the north, against the hill. Crocker follows on turn 5.',
-      'McClernand has four divisions on the other two roads, and orders to be careful. He can do more than he did.',
-      "The bridge over Baker's Creek is Pemberton's way home. Take it, and his army is cut off.",
-      "VICTORY: Capture the road at Baker's Creek bridge with infantry (it takes two or more turns), or break the Confederate army (reduce it below 5% strength).",
-      'DEFEAT: Fail to win within 15 turns, or fall below 20% strength after turn 6.',
+      'You are Maj. Gen. Ulysses S. Grant. Your army comes on three roads, from the top and the right of the map. Lt. Gen. John Pemberton\'s Confederates are between you and Vicksburg.',
+      'Brig. Gen. Alvin Hovey\'s and Maj. Gen. John Logan\'s divisions come down the Jackson Road, at the top, against Champion Hill. Crocker\'s division follows them on turn 5.',
+      'Maj. Gen. John McClernand has four divisions on the other two roads, the Middle Road and the Raymond Road, on the right. In the real battle he was told to be careful, and hardly fought.',
+      "The bridge over Baker's Creek, at the left edge of the map, is General Pemberton's way back to Vicksburg. Capture it, and his army is cut off.",
+      "VICTORY: If you capture Baker's Creek bridge with infantry (it takes two or more turns), or if you reduce the Confederate army below 5% of its strength, then you have won.",
+      'DEFEAT: If you fail to win within 15 turns, or if your army falls below 20% of its strength after turn 6, then you will lose.',
     ],
     confederate: [
-      "You command Pemberton's army. It is marching in the wrong direction, and Grant is on your flank.",
-      'The hill covers the crossroads, and the crossroads cover the bridge.',
-      "Bowen's two brigades are the best that you have. Use them to strike back when the hill is lost.",
-      'Loring stands in the south with a third of your men. You decide when he has to come.',
-      "VICTORY: Hold Baker's Creek bridge for 15 turns, or break the Union army (reduce it below 20% strength after turn 6).",
-      "DEFEAT: Lose the road at Baker's Creek bridge, or fall below 5% strength.",
+      "You are Lt. Gen. John Pemberton. Your Confederate army is marching in the wrong direction, and Maj. Gen. Ulysses S. Grant's Union army is coming at it from the top and the right of the map.",
+      'Champion Hill protects the crossroads below it, and whoever has the crossroads can reach Baker\'s Creek bridge, at the left edge of the map. That bridge is your way home to Vicksburg.',
+      "Brig. Gen. John Bowen's two brigades, in the middle, are the best that you have. Use them to strike back if the hill is lost.",
+      'Maj. Gen. William Loring stands at the bottom of the map with a third of your men. You decide when he has to come and help.',
+      "VICTORY: If you still hold Baker's Creek bridge after 15 turns, or if you reduce the Union army below 20% of its strength after turn 6, then you have won.",
+      "DEFEAT: If you lose Baker's Creek bridge, or if your army falls below 5% of its strength, then you will lose.",
     ],
   },
 
@@ -168,10 +168,10 @@ export const CHAMPION_HILL: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Two men who work on the railroad have come to Grant before dawn. They have ridden through the whole Confederate army, and they have counted it.' },
-        { speaker: 'grant', text: 'Twenty-five thousand, and coming this way. Then we will meet them sooner than I thought.', to: 'hovey' },
-        { speaker: 'pemberton', text: 'General Johnston orders me to turn around and join him in the north. We march back the way we came.', to: 'stevenson' },
-        { speaker: 'stevenson', text: 'Sir, then the wagons are in front, and there are Yankees on that hill road.', places: ['Jackson Road'] },
+        { speaker: 'narrator', text: 'It is morning, twenty miles east of Vicksburg. Two men who work on the railroad came to General Grant before dawn. They have ridden through the whole Confederate army, and they have counted it.' },
+        { speaker: 'grant', text: 'General Pemberton has twenty-five thousand men, General Hovey, and is coming this way. Then we will meet him sooner than I thought.', to: 'hovey' },
+        { speaker: 'pemberton', text: 'General Johnston orders me to turn the army around and join him in the north, General Stevenson. We march back the way we came.', to: 'stevenson' },
+        { speaker: 'stevenson', text: 'Then our wagons are in front, General Pemberton, and there are Yankees on the Jackson Road, by Champion Hill.', places: ['Jackson Road'] },
       ],
     },
     {
@@ -179,8 +179,8 @@ export const CHAMPION_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'mcclernand', text: 'I have met the enemy on the Middle Road. Shall I hold him, or bring on an engagement?', to: 'grant' },
-        { speaker: 'grant', text: 'Attack, if there is a chance to do it well! Tell him again. And then again.', to: '' },
+        { speaker: 'mcclernand', text: 'I have met the enemy on the Middle Road, General Grant. Shall I only hold him there, or attack?', to: 'grant' },
+        { speaker: 'grant', text: 'Attack, General McClernand, if there is a chance to do it well! Somebody tell him that again. And then again.', to: '' },
       ],
     },
     {
@@ -188,9 +188,9 @@ export const CHAMPION_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'hovey', text: 'Bayonets, men! The guns on that hill are ours if we run fast enough.' },
-        { speaker: 'logan', text: 'Their left is hanging in the air, General. There is nobody between me and the creek!', to: 'grant' },
-        { speaker: 'grant', text: 'Then go on until you find somebody.' },
+        { speaker: 'hovey', text: 'Bayonets, men! We can capture the cannon on Champion Hill if we run fast enough.' },
+        { speaker: 'logan', text: 'My division has come around the end of the Confederate line, General Grant. There is hardly anybody between me and Baker\'s Creek!', to: 'grant' },
+        { speaker: 'grant', text: 'Then go on until you find somebody, General Logan.' },
       ],
     },
     {
@@ -198,9 +198,9 @@ export const CHAMPION_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'pemberton', text: "Stevenson's men are running off that hill. Loring must come at once, and Bowen too." },
-        { speaker: 'loring', text: 'I have a whole corps in front of me. I cannot leave.', to: 'pemberton' },
-        { speaker: 'bowen', text: 'My men are ready, sir. Show them where.', to: 'pemberton' },
+        { speaker: 'pemberton', text: "General Stevenson's men are in trouble on Champion Hill. General Loring must come and help him at once, and General Bowen too." },
+        { speaker: 'loring', text: 'I have a whole Yankee corps in front of me here in the south, General Pemberton. I cannot leave.', to: 'pemberton' },
+        { speaker: 'bowen', text: 'My division is ready, General Pemberton. Show us where to attack.', to: 'pemberton' },
       ],
     },
     {
@@ -208,8 +208,8 @@ export const CHAMPION_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 8 && !!(unit(s, 'c_cockrell') || unit(s, 'c_green')),
       lines: [
-        { speaker: 'narrator', text: "Ladies at a house by the road sing for the Missourians as they go in. Colonel Cockrell rides in front, with the reins and a large magnolia flower in one hand, and his sword in the other." },
-        { speaker: 'bowen', text: 'Over the crossroads, up the hill and down the other side! Do not stop for the guns.' },
+        { speaker: 'narrator', text: "Ladies at a house by the road sing for General Bowen's Missourians as they go to attack. Colonel Cockrell rides in front, with the reins and a large magnolia flower in one hand, and his sword in the other." },
+        { speaker: 'bowen', text: 'Go past the crossroads, up Champion Hill and down the other side! Do not stop to look at captured cannon.' },
       ],
     },
     {
@@ -217,9 +217,9 @@ export const CHAMPION_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 9,
       lines: [
-        { speaker: 'hovey', text: 'I have lost a man in three. I cannot hold that hill of death alone.', to: 'grant' },
-        { speaker: 'grant', text: "Hovey's men are good men. If they are falling back, it is because they must. McPherson, send Boomer in, at the run.", to: 'mcpherson' },
-        { speaker: 'mcpherson', text: 'Every gun I have is in line here. Let them come down to us.' },
+        { speaker: 'hovey', text: 'I have lost a man in three, General Grant. My division cannot take that hill of death alone.', to: 'grant' },
+        { speaker: 'grant', text: "General Hovey's men are good men, and they need help. General McPherson, send Colonel Boomer's brigade to Champion Hill, at the run.", to: 'mcpherson' },
+        { speaker: 'mcpherson', text: 'Every cannon I have is in line below the hill, General Grant. Let the Confederates come down to us.' },
       ],
     },
     {
@@ -227,9 +227,9 @@ export const CHAMPION_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 10,
       lines: [
-        { speaker: 'loring', text: 'Very well, I am coming. Is there a way around by the west?', to: 'pemberton' },
-        { speaker: 'pemberton', text: 'It is too late to save the hill. Save the army. Tilghman, keep the Raymond Road open until everybody is over the ford.', to: 'tilghman', places: ['Ford'] },
-        { speaker: 'tilghman', text: 'It will be open as long as I am alive.' },
+        { speaker: 'loring', text: 'Very well, General Pemberton, my division is coming to Champion Hill. Which road is the shortest?', to: 'pemberton' },
+        { speaker: 'pemberton', text: 'It is late, General Loring. Now we must save the army. General Tilghman, keep the Raymond Road open, so that everybody can get back over the ford in Baker\'s Creek.', to: 'tilghman', places: ['Ford'] },
+        { speaker: 'tilghman', text: 'The road will be open as long as I am alive, General Pemberton.' },
       ],
     },
     {
@@ -238,7 +238,7 @@ export const CHAMPION_HILL: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 11,
       lines: [
         { speaker: 'mcclernand', text: 'The enemy in front of me is weakening. I shall now advance, and I trust that the newspapers will notice it.' },
-        { speaker: 'grant', text: 'Go to the bridge, and do not let him burn it.', to: 'mcclernand' },
+        { speaker: 'grant', text: 'Go to Baker\'s Creek bridge, General McClernand, and capture it before the enemy can burn it.', to: 'mcclernand' },
       ],
     },
     {
@@ -246,8 +246,8 @@ export const CHAMPION_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 13 && !!unit(s, 'c_tilghman'),
       lines: [
-        { speaker: 'tilghman', text: 'They shoot too high. I will show you how to aim this gun.', to: '' },
-        { speaker: 'narrator', text: 'A shell killed General Tilghman beside the cannon a moment later. His son, who was on his staff, was with him. The road stayed open until dark.' },
+        { speaker: 'tilghman', text: 'You are aiming this cannon too high, boys. I will show you how to do it.', to: '' },
+        { speaker: 'narrator', text: 'In the real battle a shell killed General Lloyd Tilghman beside that cannon a moment later. His son was there. The Raymond Road stayed open until dark.' },
       ],
     },
     {
@@ -255,7 +255,7 @@ export const CHAMPION_HILL: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
-        { speaker: 'mcpherson', text: 'The bridge is ours, General. Whatever is on this side of the creek stays here.', to: 'grant' },
+        { speaker: 'mcpherson', text: 'We have captured Baker\'s Creek bridge, General Grant. The Confederates on this side of the creek cannot get back to Vicksburg.', to: 'grant' },
         { speaker: 'pemberton', text: 'Thirty years ago today I began my career as a soldier. Today it has ended, in disaster.', to: '' },
       ],
     },
@@ -264,8 +264,8 @@ export const CHAMPION_HILL: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.55,
       lines: [
-        { speaker: 'logan', text: 'We have had harder days than this. I cannot remember when.' },
-        { speaker: 'grant', text: 'Sherman is on his way from Jackson. Keep at it.' },
+        { speaker: 'logan', text: 'We have lost nearly half of the army. We must have had harder days than this, but I cannot remember when.' },
+        { speaker: 'grant', text: 'General Sherman is on his way from Jackson with more men, General Logan. Keep at it.' },
       ],
     },
     {
@@ -273,33 +273,34 @@ export const CHAMPION_HILL: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'stevenson', text: 'Half of my division is gone, and most of my guns. There is not a horse left to pull them.' },
-        { speaker: 'pemberton', text: 'Then pull them by hand!' },
+        { speaker: 'stevenson', text: 'Half of my men are gone, General Pemberton, and there is hardly a horse left to pull the cannon.' },
+        { speaker: 'pemberton', text: 'Then pull the cannon by hand, General Stevenson!' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: "Because you won at Chancellorsville, nobody in the East asks for more men: Ransom's brigade has caught up with Grant already, near the Raymond Road.",
+      text: "Because you won at Chancellorsville, nobody in the East asks for more men: General Thomas Ransom's brigade has caught up with General Grant already, near the Raymond Road.",
       unit: { id: 'u_ransom', side: 'union', type: 'infantry', name: "McArthur's 2nd Brigade (Ransom)", leader: 'Brig. Gen. Thomas Ransom', x: 20, y: 10, hp: 80, order: { kind: 'defend', x: 17, y: 10, radius: 1, untilTurn: 9 } },
     },
     confederate: {
-      text: "Because you won at Chancellorsville, Richmond can look west: Pemberton dares to take Waul's Texans out of the forts of Vicksburg.",
+      text: "Because you won at Chancellorsville, Richmond can look west: General Pemberton dares to take Colonel Thomas Waul's Texans out of the forts of Vicksburg.",
       unit: { id: 'c_waul', side: 'confederate', type: 'infantry', name: "Waul's Texas Legion", leader: 'Col. Thomas Waul', x: 6, y: 5, hp: 86, order: { kind: 'defend', x: 8, y: 4, radius: 1 } },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'grant', text: 'We are between him and Johnston now. Next stop, Vicksburg.' },
-      { speaker: 'hovey', text: 'We took eleven guns on that hill, General. I have never paid so much for anything.', to: 'grant' },
-      { speaker: 'narrator', text: 'Vicksburg surrendered seven weeks later, on the Fourth of July. The town did not celebrate that day again for a very long time.' },
+      { speaker: 'grant', text: 'General Pemberton is beaten, General Hovey. Next stop, Vicksburg.' },
+      { speaker: 'hovey', text: 'My division paid for Champion Hill with a man in three, General Grant. I have never paid so much for anything.', to: 'grant' },
+      { speaker: 'narrator', text: 'The real battle was won by the Union too, and Vicksburg surrendered seven weeks later, on the Fourth of July. The town did not celebrate that day again for a very long time.' },
     ],
     confederate: [
       { speaker: 'pemberton', text: 'The road to Vicksburg is open, and the army is together.' },
-      { speaker: 'bowen', text: 'And Grant has no supplies, and a long way back to the river. Let us go after him!' },
-      { speaker: 'loring', text: 'I said all along that we should wait for the right moment.', to: 'pemberton' },
+      { speaker: 'bowen', text: 'And General Grant has no supplies, and a long way back to the river. Let us go after him, General Pemberton!' },
+      { speaker: 'loring', text: 'I said all along that we should wait for the right moment, General Pemberton.', to: 'pemberton' },
+      { speaker: 'narrator', text: 'In the real battle General Loring came too late, Champion Hill was lost for good, and General Pemberton fell back into Vicksburg, where his army surrendered seven weeks later.' },
     ],
   },
 };

@@ -34,8 +34,8 @@ export const GALVESTON: Scenario = {
   title: 'Galveston',
   date: 'January 1, 1863',
   blurb:
-    "The Union navy took Texas's chief port without a shot, and has kept it since with six gunboats and three companies of infantry on a wharf. " +
-    'On New Year\'s Eve, General John Magruder brings his army over the railroad bridge in the dark, and sends two steamboats armored with cotton bales down the bay.',
+    "The Union navy took Galveston, the chief port of Texas, without a shot, and has kept it since with six gunboats and three companies of infantry on a wharf. " +
+    'On New Year\'s Eve the Confederate Maj. Gen. John Magruder brings his army over the railroad bridge in the dark, and sends two steamboats armored with cotton bales down the bay.',
   history: GALVESTON_HISTORY,
   coast: true,
   aground: ['u_westfield'],
@@ -114,21 +114,21 @@ export const GALVESTON: Scenario = {
 
   briefing: {
     union: [
-      "You command the Union squadron in Galveston harbor, and three companies of the 42nd Massachusetts on Kuhn's Wharf. The rest of the regiment has not come.",
-      "In the night, General Magruder has brought his army over the railroad trestle into the town. His guns are on the Strand.",
-      'The 42nd have torn up the planks of the wharf behind them. Anyone coming for them must cross the gap under the guns of your boats.',
+      "You are Cmdr. William Renshaw. You command the Union gunboats in Galveston harbor, along the top of the map, and three companies of the 42nd Massachusetts on Kuhn's Wharf. The rest of the regiment has not come.",
+      "In the night, Maj. Gen. John Magruder has brought his Confederate army over the railroad bridge into the town. His cannon stand in the streets by the harbor.",
+      'The 42nd have torn up the planks of the wharf behind them. Any Confederates who attack them must cross the gap under the guns of your boats.',
       'Two river steamers armored with cotton bales are coming down the bay, full of Texas riflemen. Keep them away from your ships.',
       'The Westfield has run aground on Pelican Spit. She can fire, but she cannot move.',
-      "VICTORY: Hold Kuhn's Wharf for 10 turns, or break the Confederate army (reduce it below 45% strength). Your boats don't count toward your army's strength.",
-      "DEFEAT: Lose Kuhn's Wharf, or lose the 42nd Massachusetts.",
+      "VICTORY: If you still hold Kuhn's Wharf after 10 turns, or if you reduce the Confederate army below 45% of its strength, then you have won. Boats don't count toward an army's strength.",
+      "DEFEAT: If you lose Kuhn's Wharf, or if the 42nd Massachusetts is destroyed, then Galveston is lost and you will lose.",
     ],
     confederate: [
-      'You command General Magruder\'s attack on Galveston, which the Yankee navy took in October.',
-      'Your army crossed the railroad trestle in the dark. At four in the morning your guns open on the fleet.',
-      "Take Kuhn's Wharf. The Yankees have pulled up its planks, so your men will need the scaling ladders.",
-      "Leon Smith's cottonclads come down the bay with Texans aboard as riflemen. Their armor is cotton, and their guns are few: get them in close.",
-      "VICTORY: Capture Kuhn's Wharf with infantry (it takes two or more turns), or destroy the 42nd Massachusetts.",
-      'DEFEAT: Fail to win within 10 turns, or fall below 45% strength. Your boats don\'t count toward your army\'s strength.',
+      'You are Maj. Gen. John Magruder, and you are attacking Galveston, which the Yankee navy took in October.',
+      'Your army crossed the railroad bridge in the dark, and is in the town. At four in the morning your cannon open fire on the Yankee gunboats in the harbor, at the top of the map.',
+      "Capture Kuhn's Wharf from the 42nd Massachusetts. The Yankees have pulled up its planks, so your men will have to wade, with ladders.",
+      "Leon Smith's steamboats come down the bay with Texan riflemen aboard. Their armor is cotton bales, and their guns are few: get them in close.",
+      "VICTORY: If you capture Kuhn's Wharf with infantry (it takes two or more turns), or if you destroy the 42nd Massachusetts, then you have won.",
+      'DEFEAT: If you fail to win within 10 turns, or if your army falls below 45% of its strength, then you will lose. Your boats don\'t count toward your army\'s strength.',
     ],
   },
 
@@ -138,9 +138,9 @@ export const GALVESTON: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: "Galveston, Texas, four o'clock on New Year's morning, 1863. The moon has set." },
-        { speaker: 'burrell', text: 'There are lights moving in the town, Commander. A great many of them.', to: 'renshaw', places: ['Galveston'] },
-        { speaker: 'renshaw', text: "It is New Year's Eve, Colonel. Very likely they are celebrating.", to: 'burrell' },
+        { speaker: 'narrator', text: "It is four o'clock on New Year's morning, 1863, at Galveston, Texas. The moon has set." },
+        { speaker: 'burrell', text: 'There are lights moving in the streets of Galveston, Commander Renshaw. A great many of them.', to: 'renshaw', places: ['Galveston'] },
+        { speaker: 'renshaw', text: "It is New Year's Eve, Colonel Burrell. Very likely the Texans are celebrating.", to: 'burrell' },
         // the story goes that Magruder pulled the first lanyard himself
         { speaker: 'magruder', text: 'Now, boys, I have done all I can. Let us wish the Yankee navy a happy New Year.' },
       ],
@@ -150,10 +150,10 @@ export const GALVESTON: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2 && !!unit(s, 'c_bayoucity'),
       lines: [
-        { speaker: 'narrator', text: "Leon Smith was a steamboat captain, never commissioned in either service. Magruder had given him a week to turn two river packets into warships." },
+        { speaker: 'narrator', text: "Leon Smith is a steamboat captain, and has never been an officer in the army or the navy. General Magruder gave him a week to turn two river packets into warships." },
         { speaker: 'leonsmith', text: 'Keep your heads behind the cotton, boys. It is the only armor in the bay, and it is very flammable.' },
         // Leon Smith said much this when asked what chance the cottonclads had against the gunboats
-        { speaker: 'leonsmith', text: 'Our only chance is to get alongside before they hit us.' },
+        { speaker: 'leonsmith', text: 'Our only chance is to get right beside the Yankee gunboats before they hit us.' },
       ],
     },
     {
@@ -162,9 +162,9 @@ export const GALVESTON: Scenario = {
       when: (_s, ctx) => ctx?.kind === 'attack' && ctx.unit?.side === 'confederate' && ctx.unit.type === 'infantry' && ctx.target?.id === 'u_42mass',
       lines: [
         // the story goes that the ladders were too short; the dialog is made up
-        { speaker: 'narrator', text: 'The assault column waded into the bay with its scaling ladders. The ladders were too short to reach the wharf.' },
+        { speaker: 'narrator', text: 'The Confederates wade into the bay toward Kuhn\'s Wharf, with ladders to climb it. The ladders are too short.' },
         { speaker: 'magruder', text: 'Who measured these ladders?' },
-        { speaker: 'albertlea', text: 'The engineers, General. In daylight. The tide has come in since.', to: 'magruder' },
+        { speaker: 'albertlea', text: 'The engineers did, General Magruder. In daylight. The tide has come in since.', to: 'magruder' },
       ],
     },
     {
@@ -173,8 +173,8 @@ export const GALVESTON: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 4 && !!unit(s, 'c_bayoucity'),
       lines: [
         // the story goes that the Bayou City's one big gun burst and killed the officer firing it
-        { speaker: 'narrator', text: "The Bayou City's one big gun, a rifled 32-pounder, burst and killed the officer who fired it." },
-        { speaker: 'leonsmith', text: 'Then we have no gun at all. Very well. Ram her!' },
+        { speaker: 'narrator', text: "The one big cannon on the steamboat Bayou City bursts, and kills the officer who fired it." },
+        { speaker: 'leonsmith', text: 'Then the Bayou City has no gun at all. Very well. We shall ram the Yankees!' },
       ],
     },
     {
@@ -182,8 +182,8 @@ export const GALVESTON: Scenario = {
       trigger: 'afterAction',
       when: (s) => !unit(s, 'u_harrietlane') && !s.result,
       lines: [
-        { speaker: 'narrator', text: "The Harriet Lane was rammed and boarded. Commander Wainwright was killed on her deck, and her first officer, Edward Lea, was mortally wounded." },
-        { speaker: 'narrator', text: "Major Albert Lea, an engineer on Magruder's staff, came aboard and found his son dying." },
+        { speaker: 'narrator', text: "The Union gunboat Harriet Lane is lost. In the real battle the Bayou City rammed her, and Texans jumped aboard. Commander Jonathan Wainwright was killed on her deck, and her first officer, Edward Lea, was dying." },
+        { speaker: 'narrator', text: "Major Albert Lea, an engineer on General Magruder's staff, came aboard and found that Edward was his son." },
         { speaker: 'albertlea', text: 'Edward. It is your father.', to: 'edwardlea' },
       ],
     },
@@ -192,8 +192,8 @@ export const GALVESTON: Scenario = {
       trigger: 'afterAction',
       when: (s) => !unit(s, 'u_westfield') && !s.result,
       lines: [
-        { speaker: 'narrator', text: 'Commander Renshaw would not let the rebels have the Westfield. He set a charge in her and made for the boats.' },
-        { speaker: 'narrator', text: 'It went off too soon, and killed him with his ship.' },
+        { speaker: 'narrator', text: 'The Westfield is lost. In the real battle Commander Renshaw would not let the rebels have her. He set gunpowder in her and made for the boats.' },
+        { speaker: 'narrator', text: 'The powder went off too soon, and killed him with his ship.' },
       ],
     },
     {
@@ -201,8 +201,8 @@ export const GALVESTON: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && (unit(s, 'u_42mass')?.hp ?? 0) < 25,
       lines: [
-        { speaker: 'burrell', text: 'The tide is coming in, the navy is busy, and the rebels have found longer ladders.' },
-        { speaker: 'burrell', text: 'Gentlemen, I believe that is the war, for us.' },
+        { speaker: 'burrell', text: 'The navy is busy, there are hardly any of us left on Kuhn\'s Wharf, and the rebels have found longer ladders.' },
+        { speaker: 'burrell', text: 'Men of the 42nd Massachusetts, I believe that is the war, for us.' },
       ],
     },
     {
@@ -210,7 +210,7 @@ export const GALVESTON: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && s.units.filter((u) => u.side === 'confederate' && u.type !== 'gunboat').reduce((a, u) => a + u.hp, 0) / s.fielded.confederate < 0.55,
       lines: [
-        { speaker: 'magruder', text: 'Bring up every gun in Texas. And somebody find me a longer ladder.' },
+        { speaker: 'magruder', text: 'We are losing too many men. Bring up every gun in Texas. And somebody find me a longer ladder.' },
       ],
     },
   ],
@@ -218,25 +218,25 @@ export const GALVESTON: Scenario = {
   // the Sachem really was in the harbor. Debray's Texans were Magruder's men, but the sources checked don't place them in the attack
   edge: {
     union: {
-      text: 'Your win at Stones River has the navy yards working double shifts: the Sachem is repaired in time, and joins the squadron in the harbor.',
+      text: 'Your win at Stones River has the navy yards working double shifts: the gunboat Sachem is repaired in time, and joins the others in the harbor.',
       unit: { id: 'u_sachem', side: 'union', type: 'gunboat', name: 'USS Sachem', leader: 'Her captain', x: 11, y: 0, hp: 50 },
     },
     confederate: {
-      text: "Your win at Stones River means that no more Texans have to go east: Debray's cavalry has come over the trestle with the guns.",
+      text: "Your win at Stones River means that no more Texans have to go east: Colonel Xavier Debray's cavalry has come over the railroad bridge with the guns.",
       unit: { id: 'c_debray', side: 'confederate', type: 'cavalry', name: "Debray's Texas Cavalry", leader: 'Col. Xavier Debray', x: 4, y: 7, hp: 60 },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'renshaw', text: 'The wharf holds, and the rebels are going back over the trestle. Signal New Orleans: Galveston is still ours.' },
-      { speaker: 'burrell', text: 'And would somebody fetch the planks? We should like to go ashore now.' },
+      { speaker: 'renshaw', text: 'Kuhn\'s Wharf is still ours, and the rebels are going back over the railroad bridge. Send word to New Orleans: Galveston is held.' },
+      { speaker: 'burrell', text: 'Would somebody put the planks back on the wharf? The 42nd Massachusetts would like to go ashore now.' },
       { speaker: 'narrator', text: 'In the real battle the 42nd Massachusetts surrendered, the Harriet Lane was taken, and the rest of the squadron sailed away under a flag of truce.' },
     ],
     confederate: [
-      { speaker: 'magruder', text: 'Galveston is ours again, with a Yankee gunboat and four hundred prisoners. A happy New Year, gentlemen.' },
-      { speaker: 'leonsmith', text: 'Next time, General, give me a gun that does not burst.', to: 'magruder' },
-      { speaker: 'narrator', text: 'The blockade of Galveston was lifted for four days. The town stayed in Confederate hands for the rest of the war: at the end, it was the only major port the South still held.' },
+      { speaker: 'magruder', text: 'Galveston is ours again. A happy New Year, gentlemen.' },
+      { speaker: 'leonsmith', text: 'Next time, General Magruder, give my steamboats better armor than cotton.', to: 'magruder' },
+      { speaker: 'narrator', text: 'In the real battle, too, General Magruder won Galveston back. The blockade was lifted for four days. The town stayed in Confederate hands for the rest of the war: at the end, it was the only major port the South still held.' },
     ],
   },
 };
