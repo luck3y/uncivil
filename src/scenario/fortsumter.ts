@@ -6,7 +6,7 @@
 // shifts of both companies, taking turns at six guns.
 //
 // Real, or told by those who were there: "I shall await the first shot, and if you do not batter us to pieces, we shall be starved out in a
-// few days"; Pryor's "I could not fire the first gun of the war"; Doubleday's shot at the Iron Battery, which bounced off; breakfast before
+// few days"; Captain James's offer of the first shot to Pryor, and his "I could not fire the first gun of the war"; Doubleday's shot at the Iron Battery, which bounced off; breakfast before
 // firing back; cartridge bags sewn out of the major's socks; the rain that put the fires out; barrels of powder thrown in the harbor, which
 // floated back; the Confederates cheering the fort whenever it fired again; Hall's running through the fire for the flag, which cost him his eyebrows for good; Wigfall rowing over without telling anyone, with a handkerchief
 // on his sword, and his "You have defended your flag nobly, Sir"; that Anderson had taught Beauregard artillery; and the ships outside
@@ -163,8 +163,9 @@ export const FORT_SUMTER: Scenario = {
       when: () => true,
       lines: [
         { speaker: 'narrator', text: 'Charleston Harbor, half past four in the morning, April 12, 1861. Half of the city is sitting on its rooftops. Some have brought breakfast.' },
-        { speaker: 'pryor', text: 'I could not fire the first gun of the war.', places: ['Fort Johnson'] },
-        { speaker: 'narrator', text: 'Mr. Pryor of Virginia had made several speeches asking for one. A lieutenant pulls the lanyard instead.' },
+        { speaker: 'narrator', text: 'At Fort Johnson, Captain James offers a visitor from Virginia the honor of the first shot.', places: ['Fort Johnson'] },
+        { speaker: 'pryor', text: 'I could not fire the first gun of the war.' },
+        { speaker: 'narrator', text: 'Mr. Pryor had made several speeches asking for one. A lieutenant pulls the lanyard instead.' },
         { speaker: 'beauregard', text: 'Major Anderson taught me gunnery at West Point. We shall see how much of it I kept.', places: ['Fort Sumter'] },
         { speaker: 'anderson', text: 'Nobody fires until it is light enough to aim, gentlemen. We shall have breakfast first.' },
         { speaker: 'doubleday', text: 'What is there, sir?', to: 'anderson' },
