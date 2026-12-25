@@ -249,8 +249,8 @@ export const FORT_SUMTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && (s.blaze?.length ?? 0) >= 3,
       lines: [
-        { speaker: 'jgfoster', text: 'The fire is close to the magazine. We are rolling the powder into the harbor.', to: 'anderson' },
-        { speaker: 'jcdavis', text: 'It is floating, sir. The tide is bringing it back.', to: 'anderson' },
+        { speaker: 'jgfoster', text: 'The fire is close to the magazine, where we store the gunpowder. We are rolling the barrels into the harbor.', to: 'anderson' },
+        { speaker: 'jcdavis', text: 'The barrels of gunpowder are floating, sir. The tide is bringing them back to us.', to: 'anderson' },
       ],
     },
     {
@@ -268,7 +268,7 @@ export const FORT_SUMTER: Scenario = {
       trigger: 'afterAction',
       when: (_s, c) => c?.kind === 'attack' && c.target?.type === 'gunboat',
       lines: [
-        { speaker: 'gvfox', text: 'They have found our range. I recommended coming in at night. It is in the plan. Has anybody read the plan?' },
+        { speaker: 'gvfox', text: 'They have found our range with their guns. I recommended coming in at night. It is in the plan. Has anybody read the plan?' },
       ],
     },
     {
