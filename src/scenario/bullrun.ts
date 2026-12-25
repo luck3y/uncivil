@@ -418,11 +418,11 @@ export const BULL_RUN: Scenario = {
           henry && henry.capturePoints < 20
             ? [
                 { speaker: 'heintzelman', text: "General McDowell, my division is on Henry House Hill! If we can capture and hold it, the Union has won the battle!", places: ['Henry House'] },
-                { speaker: 'jackson', text: 'Drive the Yankees off Henry House Hill and retake it. Every man forward!', places: ['Henry House'] },
+                { speaker: 'jackson', text: 'Drive the Yankees off Henry House Hill before they capture it. Every man forward!', places: ['Henry House'] },
               ]
             : [
                 { speaker: 'mcdowell', text: "Our men are at Manassas Junction! Capture and hold it, and we have won the battle! Then tear up the railroad, so that no more of Johnston's men can come!" },
-                { speaker: 'johnston', text: 'Union troops at Manassas Junction? Send everything we have back there, now, and retake it!' },
+                { speaker: 'johnston', text: 'Union troops at Manassas Junction? Send everything we have back there, now, before they capture it!' },
               ];
         return lines;
       },
