@@ -11,7 +11,7 @@ import { WEATHER } from '../src/engine/weather';
 import { BURN_ROUNDS, burnDown, canBurn, FIRE_CHANCE, chanceOfFire, RAIN_OUT, shutByFire } from '../src/engine/wildfire';
 import { BATTLES, findBattle } from '../src/scenario/index';
 import { ABLAZE_CHANCE, DRY_ABLAZE_CHANCE, randomBattle } from '../src/scenario/random';
-import { FLAME_FRAMES, FLAME_ROWS, flameSize, flamesOn } from '../src/ui/flames';
+import { FLAME_FRAMES, FLAME_IN_FRONT, FLAME_ROWS, flameSize, flamesOn } from '../src/ui/flames';
 import { field, the, u } from './field';
 
 /** Union guns two tiles from a Confederate on `ground`, with somebody else on each side. */
@@ -270,6 +270,15 @@ describe('how a fire looks', () => {
     expect(middle).toBeLessThan(fresh);
     expect(last).toBeLessThan(middle);
     expect(last).toBeGreaterThan(0.5);
+  });
+
+  it('burns across the whole tile in front of a unit, and stays below its head', () => {
+    const f = FLAME_IN_FRONT;
+    expect(f.kind).toBe('wide');
+    expect(f.size).toBeGreaterThanOrEqual(1);
+    const flames = 18 / 64; // how high the tallest of the wide flames reaches in fires.png, measured there
+    const top = f.y + f.size / 2 - flames * f.size * (f.tall ?? 1);
+    expect(top).toBeGreaterThan(0); // the upper half of the tile is left clear
   });
 
   it('has a picture for every frame', () => {

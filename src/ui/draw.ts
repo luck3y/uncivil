@@ -295,6 +295,17 @@ function drawCounter(g: Phaser.GameObjects.Graphics, u: Unit) {
   }
 }
 
+const FRONT = 'front';
+const IN_FRONT = 'in front';
+/** Put something in front of the figure of a unit, but behind its letter and its health. */
+export function putInFront(unit: Phaser.GameObjects.Container, thing: Phaser.GameObjects.Sprite) {
+  unit.addAt(thing.setName(IN_FRONT), unit.getData(FRONT) ?? unit.length);
+}
+/** Take away again what was put there. */
+export function clearFront(unit: Phaser.GameObjects.Container) {
+  for (const thing of unit.getAll('name', IN_FRONT)) thing.destroy();
+}
+
 function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phaser.GameObjects.Container {
   const c = scene.add.container(centerX(u.x), centerY(u.y));
   // the PixelLab counter; the drawn one below stands in if it did not load
@@ -303,6 +314,7 @@ function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean):
   if (art) c.add(art);
   else drawCounter(g, u);
   c.add(g);
+  c.setData(FRONT, c.length);
   addSideTag(scene, c, u.side);
   const hp = displayHp(u);
   if (hp < 10) {
@@ -320,6 +332,7 @@ function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean):
 function makeModernUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phaser.GameObjects.Container {
   const c = scene.add.container(centerX(u.x), centerY(u.y));
   c.add(makeUnitFigure(scene, u.type, u.side, u.id));
+  c.setData(FRONT, c.length);
   addSideTag(scene, c, u.side);
   const hp = displayHp(u);
   if (hp < 10) {

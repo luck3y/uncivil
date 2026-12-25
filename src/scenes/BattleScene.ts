@@ -112,13 +112,13 @@ import { makeOutlook, type Outlook } from '../ui/outlook';
 import { Trains } from '../ui/train';
 import { floatBalloon, type Balloon } from '../ui/balloon';
 import { flameSprite, hasEffects, playEffect } from '../ui/effects';
-import { flameSize, flamesOn } from '../ui/flames';
+import { FLAME_IN_FRONT, flameSize, flamesOn } from '../ui/flames';
 import { makeFlags, makeSideFlag, type ShownFlag } from '../ui/flags';
 import { makeMedal, makeStar } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { addAudioControls, addToggle, BTN_W } from '../ui/musicToggle';
 import { getTally, recordTest, resetTally, tallyDetail, tallyLine } from '../ui/balanceTest';
-import { centerX, centerY, drawTerrain, drawUnitBoxes, makeArrivalArrow, makeGhostUnit, makeUnitCounter, makeUnitIcon, tileX, tileY } from '../ui/draw';
+import { centerX, centerY, clearFront, drawTerrain, drawUnitBoxes, makeArrivalArrow, makeGhostUnit, makeUnitCounter, makeUnitIcon, putInFront, tileX, tileY } from '../ui/draw';
 import { frontPages, REALLY, type FrontPage } from '../ui/frontPages';
 import { loadPicture, loadPictures, showPapers } from '../ui/newspaper';
 import { CRAB_PRINT, PAPERS, realPicture } from '../scenario/papers';
@@ -3043,6 +3043,7 @@ export class BattleScene extends Phaser.Scene {
       sfx.play((s, t) => s.move(t, unit.type, path.length * tile, path.length, splashes, brief));
     }
     v.setDepth(10);
+    clearFront(v); // the fire stays where it is
     for (const p of path) {
       if (unit) this.kickUp(unit.type, p, v.x, v.y);
       await this.tween({ targets: v, x: centerX(p.x), y: centerY(p.y), duration: MOVE_MS, ease: 'Linear' });
@@ -5186,6 +5187,7 @@ export class BattleScene extends Phaser.Scene {
     this.fireLayer?.destroy();
     this.fireTop?.destroy();
     this.fireLayer = this.fireTop = undefined;
+    for (const v of this.views.values()) clearFront(v);
     const breath = this.state.fires ?? []; // the crab's
     const real = [...blazing(this.state).map((b) => ({ x: b.x, y: b.y, turns: 3, on: 'house' as Terrain })), ...(this.state.ablaze ?? []).map((b) => ({ x: b.x, y: b.y, turns: b.turns, on: terrainAt(this.state, b.x, b.y) }))];
     // from the far side to the near one, so that the flames of one tile stand in front of those behind
@@ -5206,6 +5208,11 @@ export class BattleScene extends Phaser.Scene {
     };
     const art = crabAnims(this);
     for (const t of fires) {
+      // a unit hides what burns behind it, so there is a fire in front of it too
+      const on = unitAt(this.state, t.x, t.y);
+      const view = on && this.views.get(on.id);
+      const near = view && flameSprite(this, FLAME_IN_FRONT, 0, 0);
+      if (near) putInFront(view, near);
       ground.add(this.add.rectangle(centerX(t.x), centerY(t.y), TILE, TILE, 0xd9480f, 0.12 + 0.05 * t.turns));
       if (t.on && hasEffects(this)) {
         for (const f of flamesOn(t.on)) {

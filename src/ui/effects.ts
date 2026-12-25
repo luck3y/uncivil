@@ -41,7 +41,7 @@ export function flameSprite(scene: Phaser.Scene, f: Flame, x: number, y: number,
   const full = (f.size * TILE) / CELL;
   // the foot of the flames stays where it is
   const foot = y + f.y * TILE + (full * CELL) / 2;
-  return scene.add.sprite(x + f.x * TILE, foot, FIRES).setOrigin(0.5, 1).setScale(full * share).play({ key: name(f.kind), startFrame: Math.floor(Math.random() * FLAME_FRAMES) });
+  return scene.add.sprite(x + f.x * TILE, foot, FIRES).setOrigin(0.5, 1).setScale(full * share, full * share * (f.tall ?? 1)).play({ key: name(f.kind), startFrame: Math.floor(Math.random() * FLAME_FRAMES) });
 }
 
 export const hasEffects = (scene: Phaser.Scene): boolean => scene.textures.exists(SHEET);
