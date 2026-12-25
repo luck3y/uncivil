@@ -160,7 +160,7 @@ const MAX_ZOOM = 6;
 const ROUTE = 0x5a2f1c;
 /** The ring round the battle fought last. */
 export const LAST = 0x26211a;
-const R = 17; // a marker's size, the same at every zoom
+const MARKER = 17; // a marker's size, the same at every zoom
 /** This many battles or more, each this near the next on the screen, share one marker until the map is zoomed in. */
 const CROWD = 4;
 const CROWD_GAP = 24;
@@ -203,6 +203,7 @@ const CAPITALS: { name: string; at: LatLon; side: 'union' | 'confederate'; about
 export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: MapMarker[], routes: string[][] = [], lens?: Phaser.Cameras.Scene2D.Camera, area?: { key: string; ids: string[] | null; map: RegionId }): Phaser.GameObjects.GameObject[] {
   /** Where a pointer is on the map, which a phone looks at through a camera of its own. */
   const spotted = (p: Phaser.Input.Pointer): { x: number; y: number } => (lens ? lens.getWorldPoint(p.x, p.y) : p);
+  const R = lens ? 24 : MARKER; // a phone's screen is small
   const left = x;
   const top = y;
   if (area && area.key !== viewOf) region = area.map;
@@ -514,6 +515,8 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         scene.tweens.add({ targets: ring, scale: 1.4, alpha: 0, duration: 2200, repeat: -1 });
         layer.push(ring);
       }
+      // gold swords are lost on brown mountains without something dark behind them
+      if (m.state === 'next' || m.state === 'open') layer.push(scene.add.circle(p.x, p.y, r + 3, 0x26211a, 0.85).setStrokeStyle(2, 0xf0b92c, 1));
       if (m.last) layer.push(scene.add.circle(p.x, p.y, r + 6, 0xfff8e0, 0.7).setStrokeStyle(2, LAST, 1));
       let g: Phaser.GameObjects.GameObject;
       if (scene.textures.exists(MARKERS_KEY)) {
