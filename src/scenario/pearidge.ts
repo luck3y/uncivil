@@ -41,8 +41,8 @@ export const PEA_RIDGE: Scenario = {
   title: 'Pea Ridge',
   date: 'March 7-8, 1862',
   blurb:
-    'Samuel Curtis has chased the Confederates out of Missouri, and is dug in on a bluff in Arkansas, facing south. Earl Van Dorn marches around him in the snow by night, with 16,000 men and three days of food, and attacks from the north. ' +
-    'Everything depends on a tavern with a pair of antlers on the roof.',
+    'Brig. Gen. Samuel Curtis has chased the Confederates out of Missouri, and his Union army is dug in on a bluff in Arkansas, facing south. Maj. Gen. Earl Van Dorn marches around it in the snow by night, with 16,000 Confederates and three days of food, and attacks from the north. ' +
+    'Everything depends on Elkhorn Tavern, which has a pair of antlers on the roof and stands on the only good road to Missouri.',
   history: PEA_RIDGE_HISTORY,
   terrainNames: { river: 'Little Sugar Creek', hill: 'Big Mountain', fort: 'Earthworks', house: 'House', town: 'Leetown' },
   width: 22,
@@ -176,24 +176,24 @@ export const PEA_RIDGE: Scenario = {
 
   briefing: {
     union: [
-      'You command the army of General Curtis in Arkansas: 10,500 men, more than half of them from Germany, and all of them a long way from their supplies.',
-      'You have built a fine line of works above Little Sugar Creek, facing south. The enemy has gone around it in the night, and is behind you.',
-      "Price is coming down the Telegraph Road to Elkhorn Tavern. Carr's division is on its way there, and is outnumbered by a good deal.",
-      "McCulloch is on the Ford Road in the west, near Leetown. Osterhaus and Davis can stop him, if they are quick. When he is beaten, bring everybody to the tavern.",
-      'VICTORY: Hold Elkhorn Tavern after turn 12 (stand on it, or have more health within 2 tiles of it), or break the Confederate army (reduce it below 10% strength).',
-      'DEFEAT: The Confederates hold the tavern at the end, or your army falls below 10% strength.',
+      'You are Brig. Gen. Samuel Curtis, and you command the Union army in Arkansas: 10,500 men, more than half of them from Germany, and all of them a long way from their supplies.',
+      'You have built a fine line of trenches at the bottom of the map, facing south. The Confederates have gone around it in the night, and are behind you, at the top.',
+      "Maj. Gen. Sterling Price is coming down from the top right to Elkhorn Tavern. Col. Eugene Carr's division is on its way there, and is badly outnumbered.",
+      "Brig. Gen. Ben McCulloch is on the Ford Road, on the left of the map, near Leetown. The divisions of Colonels Peter Osterhaus and Jefferson C. Davis can stop him, if they are quick. When he is beaten, bring everybody to the tavern.",
+      'VICTORY: If you hold Elkhorn Tavern after turn 12 (stand on it, or have more health within 2 tiles of it), or if you reduce the Confederate army below 10% of its strength, then you have won.',
+      'DEFEAT: If the Confederates hold the tavern at the end, or if your army falls below 10% of its strength, then you will lose.',
     ],
     confederate: [
-      'You command the army of General Van Dorn, who is in an ambulance with a fever: 16,000 men, who have marched for three days in the snow on very little food.',
-      "You are behind the Yankees, across their only road home. Price's Missourians are in the north, in Cross Timber Hollow. Take Elkhorn Tavern with them, and keep it.",
-      "McCulloch's Texans, Arkansans and Louisianans, and Pike's Cherokee regiments, are on the other side of Big Mountain. They are to come along the Ford Road and meet you at the tavern.",
+      'You are Maj. Gen. Earl Van Dorn, and you command the Confederate army from an ambulance, with a fever. You have 16,000 men, who have marched for three days in the snow on very little food.',
+      "You are behind the Yankees, across their only good road home. Maj. Gen. Sterling Price's Missourians are in Cross Timber Hollow, in the top right. Take Elkhorn Tavern with them, and keep it.",
+      "Brig. Gen. Ben McCulloch's men from Texas, Arkansas and Louisiana, and Brig. Gen. Albert Pike's Cherokee regiments, are on the left of the map, on the other side of Big Mountain. They are to come along the Ford Road and meet you at the tavern.",
       'Do it today, if you can. By tomorrow the whole Union army will be at the tavern, with all of its guns.',
-      'VICTORY: Hold Elkhorn Tavern after turn 12 (stand on it, or have more health within 2 tiles of it), or break the Union army (reduce it below 10% strength).',
-      'DEFEAT: The Union holds the tavern at the end, or your army falls below 10% strength.',
+      'VICTORY: If you hold Elkhorn Tavern after turn 12 (stand on it, or have more health within 2 tiles of it), or if you reduce the Union army below 10% of its strength, then you have won.',
+      'DEFEAT: If the Union holds the tavern at the end, or if your army falls below 10% of its strength, then you will lose.',
     ],
   },
 
-  nightfall: 'By noon on the second day it is settled who will be sleeping at the tavern.',
+  nightfall: 'By noon on the second day it is settled who will be sleeping at Elkhorn Tavern.',
 
   events: [
     {
@@ -201,10 +201,10 @@ export const PEA_RIDGE: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Snow on the ground, and felled trees across the road. It has taken the Confederates all night to go eight miles, and half of them are still on the wrong side of the mountain.', places: ['Big Mountain'] },
+        { speaker: 'narrator', text: 'There is snow on the ground, and Union soldiers have cut down trees across the road. It has taken the Confederates all night to march eight miles around the Union army, and half of them are still on the wrong side of Big Mountain.', places: ['Big Mountain'] },
         { speaker: 'vandorn', text: 'We are behind them, General Price! The whole of the Yankee army is facing the other way.', to: 'price' },
-        { speaker: 'price', text: 'So are we, sir. Our wagons are behind them too.', to: 'vandorn' },
-        { speaker: 'vandorn', text: 'Tell McCulloch not to follow us. He can take the short road, and meet us at the tavern.', to: 'price', places: ['Elkhorn Tavern', 'Ford Road'] },
+        { speaker: 'price', text: 'And our food and ammunition wagons are on the other side of them, General Van Dorn.', to: 'vandorn' },
+        { speaker: 'vandorn', text: 'Tell General McCulloch not to follow us around the mountain. His division can take the short way, along the Ford Road, and meet us at Elkhorn Tavern.', to: 'price', places: ['Elkhorn Tavern', 'Ford Road'] },
       ],
     },
     {
@@ -212,10 +212,10 @@ export const PEA_RIDGE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 1,
       lines: [
-        { speaker: 'dodge', text: 'I had trees cut down across the Detour last night, sir. There was a noise of wagons on it.', to: 'curtis', places: ['Bentonville Detour'] },
-        { speaker: 'curtis', text: 'Then the front is now the rear, and the rear is the front. Turn everybody around, gentlemen.' },
-        { speaker: 'asboth', text: 'And our beautiful trenches?', to: 'curtis' },
-        { speaker: 'curtis', text: 'They will be very useful if he goes around us again.', to: 'asboth' },
+        { speaker: 'dodge', text: 'I had trees cut down across the Bentonville Detour last night, General Curtis. That road goes around us to the north, and I heard an army on it.', to: 'curtis', places: ['Bentonville Detour'] },
+        { speaker: 'curtis', text: 'Then the Confederates are behind us, gentlemen. The front is now the rear, and the rear is the front. Turn everybody around.' },
+        { speaker: 'asboth', text: 'And our beautiful trenches above the creek, General Curtis?', to: 'curtis' },
+        { speaker: 'curtis', text: 'They will be very useful, General Asboth, if General Van Dorn goes around us again.', to: 'asboth' },
       ],
     },
     {
@@ -223,9 +223,9 @@ export const PEA_RIDGE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2 && !!unit(s, 'u_greusel'),
       lines: [
-        { speaker: 'osterhaus', text: 'I was sent to see if there is anybody on the Ford Road. There is. It is an army, and it is all going by in a row.', places: ['Ford Road'] },
-        { speaker: 'sigel', text: 'How many are you?', to: 'osterhaus' },
-        { speaker: 'osterhaus', text: 'Not enough. I am going to attack them, before they notice that.', to: 'sigel' },
+        { speaker: 'osterhaus', text: 'You sent me north of Leetown, General Sigel, to see if there is anybody on the Ford Road. There is. It is half of the Confederate army, and it is going by in one long row.', places: ['Ford Road'] },
+        { speaker: 'sigel', text: 'How many men have you with you, Colonel Osterhaus?', to: 'osterhaus' },
+        { speaker: 'osterhaus', text: 'Not enough, General. I am going to attack them before they notice that.', to: 'sigel' },
       ],
     },
     {
@@ -233,10 +233,10 @@ export const PEA_RIDGE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2 && !!unit(s, 'c_greer'),
       lines: [
-        { speaker: 'mcintosh', text: 'There are three guns down there shooting at us, General. I have three thousand horsemen, and nothing to do.', to: 'mcculloch' },
-        { speaker: 'mcculloch', text: 'Go and get them, then.', to: 'mcintosh' },
-        { speaker: 'hebert', text: 'Should you not have a uniform on, sir? The men might lose sight of you.', to: 'mcculloch' },
-        { speaker: 'mcculloch', text: 'It is black velvet, Colonel. They have never lost sight of it yet.', to: 'hebert' },
+        { speaker: 'mcintosh', text: 'There are three Union cannon near Leetown shooting at us, General McCulloch. I have three thousand horsemen, and nothing to do.', to: 'mcculloch' },
+        { speaker: 'mcculloch', text: 'Then go and capture those cannon, General McIntosh.', to: 'mcintosh' },
+        { speaker: 'hebert', text: 'Should you not be wearing a uniform, General McCulloch? The men might lose sight of you.', to: 'mcculloch' },
+        { speaker: 'mcculloch', text: 'My suit is black velvet, Colonel Hébert. The men have never lost sight of it yet.', to: 'hebert' },
       ],
     },
     {
@@ -244,10 +244,10 @@ export const PEA_RIDGE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4 && (!!unit(s, 'u_dodge') || !!unit(s, 'u_vandever')),
       lines: [
-        { speaker: 'eacarr', text: 'I have been hit three times, and they are coming up both sides of me. I must have reinforcements.', to: 'curtis', places: ['Williams Hollow'] },
+        { speaker: 'eacarr', text: 'General Curtis, I have been hit three times, and General Price\'s Confederates are coming around both ends of my line at Elkhorn Tavern. I must have reinforcements.', to: 'curtis', places: ['Williams Hollow'] },
         { speaker: 'curtis', text: 'Persevere.', to: 'eacarr' },
-        { speaker: 'eacarr', text: 'Is that all?', to: 'curtis' },
-        { speaker: 'curtis', text: 'I have also sent you my bodyguard, and a small cannon.', to: 'eacarr' },
+        { speaker: 'eacarr', text: 'Is that all that you are sending me, General Curtis?', to: 'curtis' },
+        { speaker: 'curtis', text: 'I have also sent you my own bodyguard, Colonel Carr, and a small cannon.', to: 'eacarr' },
       ],
     },
     {
@@ -255,10 +255,10 @@ export const PEA_RIDGE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5,
       lines: [
-        { speaker: 'narrator', text: 'Ben McCulloch rides ahead through a strip of trees to see what is on the other side. It is a company of the 36th Illinois. Minutes later General McIntosh leads a charge through the same trees, and is killed too.' },
-        { speaker: 'apike', text: 'Why has everybody stopped? Who is in command here?', to: 'hebert' },
-        { speaker: 'narrator', text: 'Colonel Hébert is. He is in the woods with half of his men, and nobody has told him.' },
-        { speaker: 'watie', text: 'Then we wait, or we go. Somebody should say which.', to: 'apike' },
+        { speaker: 'narrator', text: 'General Ben McCulloch rides ahead through a strip of trees to see what is on the other side. It is a company of the 36th Illinois, and he is killed. Minutes later General McIntosh leads a charge through the same trees, and is killed too.' },
+        { speaker: 'apike', text: 'General McCulloch and General McIntosh are both dead, Colonel Watie! Who is in command of this division now?', to: 'watie' },
+        { speaker: 'narrator', text: 'Colonel Hébert is. But he is somewhere in the woods with half of his men, and the message does not reach him.' },
+        { speaker: 'watie', text: 'My Cherokees can stay here, General Pike, or attack. Somebody should tell us which.', to: 'apike' },
       ],
     },
     {
@@ -266,10 +266,10 @@ export const PEA_RIDGE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 4 && !!unit(s, 'c_little'),
       lines: [
-        { speaker: 'price', text: 'I am hit in the arm. It is nothing, I have another.' },
-        { speaker: 'hlittle', text: 'We have been shooting at that hill for two hours, sir. May I go up it now?', to: 'price', places: ['Elkhorn Tavern'] },
-        { speaker: 'price', text: 'General Van Dorn is still getting everybody into line.', to: 'hlittle' },
-        { speaker: 'hlittle', text: 'I thought so. My brigade has started already.', to: 'price' },
+        { speaker: 'price', text: 'I have been hit in the arm. It is nothing, gentlemen, I have another.' },
+        { speaker: 'hlittle', text: 'We have been firing at the Yankees around Elkhorn Tavern for two hours, General Price. May my brigade attack them now?', to: 'price', places: ['Elkhorn Tavern'] },
+        { speaker: 'price', text: 'General Van Dorn is still getting everybody into line, Colonel Little.', to: 'hlittle' },
+        { speaker: 'hlittle', text: 'I thought so, General. My brigade has started already.', to: 'price' },
       ],
     },
     {
@@ -277,9 +277,9 @@ export const PEA_RIDGE: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.units.some((u) => u.side === 'confederate' && u.x === TAVERN.x && u.y === TAVERN.y),
       lines: [
-        { speaker: 'hlittle', text: 'The tavern is ours! There is a family in the cellar.', places: ['Elkhorn Tavern'] },
-        { speaker: 'price', text: 'Tell them that the shooting is nearly over.', to: 'hlittle' },
-        { speaker: 'narrator', text: 'The Cox family stays in the cellar for two days.' },
+        { speaker: 'hlittle', text: 'We have Elkhorn Tavern, General Price! There is a family hiding in the cellar.', places: ['Elkhorn Tavern'] },
+        { speaker: 'price', text: 'Tell the family that the shooting is nearly over, Colonel Little.', to: 'hlittle' },
+        { speaker: 'narrator', text: 'In the real battle, the Cox family stayed in that cellar for two days.' },
       ],
     },
     {
@@ -287,9 +287,9 @@ export const PEA_RIDGE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
-        { speaker: 'narrator', text: 'It gets dark, and very cold. Nobody lights a fire, because the enemy is three hundred yards away.' },
-        { speaker: 'asboth', text: 'We are cut off, General. I must advise you to break out tonight, while we can.', to: 'curtis' },
-        { speaker: 'curtis', text: 'I have looked at the map too. He is as cut off as we are, and he has less to eat.', to: 'asboth' },
+        { speaker: 'narrator', text: 'It gets dark, and very cold. Hardly anybody dares to light a fire, because the enemy is only a few hundred yards away.' },
+        { speaker: 'asboth', text: 'The Confederates are across our road home, General Curtis. I must advise you to break out tonight, while we can.', to: 'curtis' },
+        { speaker: 'curtis', text: 'I have looked at the map too, General Asboth. We are between General Van Dorn and his own supplies, and he has less to eat than we have. We stay.', to: 'asboth' },
       ],
     },
     {
@@ -297,9 +297,9 @@ export const PEA_RIDGE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 8,
       lines: [
-        { speaker: 'price', text: 'The guns have a few rounds each, sir. Where is the ammunition train?', to: 'vandorn' },
-        { speaker: 'vandorn', text: 'I sent for it. It cannot be more than an hour away.', to: 'price' },
-        { speaker: 'hlittle', text: 'It is six hours away, General. Somebody ordered it back to Camp Stephens, to be safe.', to: 'vandorn' },
+        { speaker: 'price', text: 'Our cannon have only a few rounds left, General Van Dorn. Where are the ammunition wagons?', to: 'vandorn' },
+        { speaker: 'vandorn', text: 'I sent for the wagons, General Price. They cannot be more than an hour away.', to: 'price' },
+        { speaker: 'hlittle', text: 'They are six hours away, General Van Dorn. Somebody ordered them back to Camp Stephens, to be safe.', to: 'vandorn' },
       ],
     },
     {
@@ -307,9 +307,9 @@ export const PEA_RIDGE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 8 && s.units.some((u) => u.side === 'union' && (u.type === 'artillery' || u.type === 'horse')),
       lines: [
-        { speaker: 'osterhaus', text: 'There is a little hill in the prairie over there, sir. One could put twenty guns on it.', to: 'sigel' },
-        { speaker: 'sigel', text: 'One could. I will aim them myself!', to: 'osterhaus' },
-        { speaker: 'narrator', text: 'Franz Sigel has had many bad days in this war, and there are more to come. This is the good one.' },
+        { speaker: 'osterhaus', text: 'There is a low hill in the fields south of Elkhorn Tavern, General Sigel. One could put twenty cannon on it.', to: 'sigel' },
+        { speaker: 'sigel', text: 'Then we shall, Colonel Osterhaus. I will aim them myself!', to: 'osterhaus' },
+        { speaker: 'narrator', text: 'General Franz Sigel lost his whole force at Wilson\'s Creek last summer, and there are more bad days to come. In the real battle, this was the good one.' },
       ],
     },
     {
@@ -317,8 +317,8 @@ export const PEA_RIDGE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 10,
       lines: [
-        { speaker: 'jcdavis', text: 'You can see the whole army from here, end to end, with the flags out. I never saw that before.' },
-        { speaker: 'curtis', text: 'So can they. Forward, all of you!', places: ['Elkhorn Tavern'] },
+        { speaker: 'jcdavis', text: 'One can see our whole army from here, General Curtis, from one end to the other, with the flags out. I never saw that before.' },
+        { speaker: 'curtis', text: 'The Confederates can see it too, Colonel Davis. Everybody forward, to Elkhorn Tavern!', places: ['Elkhorn Tavern'] },
       ],
     },
     {
@@ -326,8 +326,8 @@ export const PEA_RIDGE: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'union') < 0.55,
       lines: [
-        { speaker: 'dodge', text: 'I have had three horses shot, and I am sitting on the fourth, and he does not like it.' },
-        { speaker: 'curtis', text: 'Missouri is two hundred miles long, gentlemen, and there is nobody in it but us. Hold on.' },
+        { speaker: 'dodge', text: 'I have had three horses shot under me, General Curtis. I am sitting on the fourth, and he does not like it.' },
+        { speaker: 'curtis', text: 'If we lose here, gentlemen, there is no other army between the Confederates and St. Louis. Hold on.' },
       ],
     },
     {
@@ -335,19 +335,19 @@ export const PEA_RIDGE: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'price', text: 'My boys have had nothing to eat since yesterday, and nothing to shoot since this morning.', to: 'vandorn' },
-        { speaker: 'vandorn', text: 'There must be another road out of here.', to: 'price', places: ['Huntsville Road'] },
+        { speaker: 'price', text: 'My Missourians have had nothing to eat since yesterday, General Van Dorn, and they have hardly any cartridges left.', to: 'vandorn' },
+        { speaker: 'vandorn', text: 'There must be another road out of here, General Price. Find out where the Huntsville Road goes.', to: 'price', places: ['Huntsville Road'] },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: 'Because Fort Donelson was taken, the Confederates in the West have other things to think about, and the patrol that Sigel sent off to the west is back in time: Conrad and his Missourians are at Leetown.',
+      text: 'Because Fort Donelson was taken, the Confederates in the West have other things to think about, and the patrol that General Sigel sent off to the west is back in time: Major Joseph Conrad and his Missourians are at Leetown.',
       unit: { id: 'u_conrad', side: 'union', type: 'infantry', name: "Sigel's Detachment (Conrad)", leader: 'Maj. Joseph Conrad', x: 5, y: 10, hp: 50, order: { kind: 'defend', x: 6, y: 9, radius: 2, untilTurn: 7 } },
     },
     confederate: {
-      text: 'Because Fort Donelson held, more of the Indian Territory has made up its mind: Cooper and the Choctaw and Chickasaw regiment have caught up with Pike.',
+      text: 'Because Fort Donelson held, more of the Indian Territory has made up its mind: Colonel Douglas Cooper and the Choctaw and Chickasaw regiment have caught up with General Pike.',
       unit: { id: 'c_cooper', side: 'confederate', type: 'cavalry', name: '1st Choctaw and Chickasaw Mounted Rifles (Cooper)', leader: 'Col. Douglas Cooper', x: 1, y: 4, hp: 60, order: { kind: 'attack' } },
     },
   },
@@ -355,15 +355,16 @@ export const PEA_RIDGE: Scenario = {
   outro: {
     union: [
       { speaker: 'sigel', text: 'I am going forward, not backward!' },
-      { speaker: 'curtis', text: 'So I hear. He is going forward to Missouri. The enemy went the other way.' },
+      { speaker: 'curtis', text: 'General Sigel is indeed going forward, to Missouri. The enemy retreated the other way.' },
       { speaker: 'vandorn', text: 'I was not defeated, but only failed in my intentions.', to: 'price' },
       { speaker: 'price', text: 'The men have a saying about that, sir. "Nobody was whipped at Pea Ridge but Van Dorn."', to: 'vandorn' },
       { speaker: 'curtis', text: 'The scene is silent and sad. The vulture and the wolf now have the dominion, and the dead friends and foes sleep in the same lonely graves.' },
     ],
     confederate: [
       { speaker: 'price', text: 'That is the road to Missouri, boys! We are going home.', places: ['Telegraph Road'] },
-      { speaker: 'vandorn', text: 'To St. Louis, General! And then Illinois!', to: 'price' },
-      { speaker: 'hlittle', text: 'To breakfast first, sir. Has anybody found the wagons?', to: 'vandorn' },
+      { speaker: 'vandorn', text: 'We march to St. Louis, General Price! And then to Illinois!', to: 'price' },
+      { speaker: 'hlittle', text: 'May we have breakfast first, General Van Dorn? Has anybody found the wagons?', to: 'vandorn' },
+      { speaker: 'narrator', text: 'In the real battle, Van Dorn\'s army ran out of ammunition on the second day. General Curtis attacked with everything he had, and the Confederates never got to St. Louis.' },
     ],
   },
 };

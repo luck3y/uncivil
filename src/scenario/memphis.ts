@@ -29,8 +29,8 @@ export const MEMPHIS: Scenario = {
   title: 'Memphis',
   date: 'June 6, 1862',
   blurb:
-    'The army has gone, and all that stands between the Union and Memphis is eight steamboats stuffed with cotton, whose captains have agreed not to take orders from anybody. ' +
-    'Down the river come five ironclads, and with them a bridge builder who thinks that guns on a warship are a waste of space. Half the city has come down to the bluff to watch.',
+    'The Confederate army has left Memphis, Tennessee. All that stands between the city and the Union navy is eight steamboats with cotton bales for armor, whose captains have agreed not to take orders from anybody. ' +
+    'Down the Mississippi River come five Union ironclads, and with them Colonel Charles Ellet, a bridge builder who thinks that guns on a warship are a waste of space. Half the city has come down to the bluff to watch.',
   history: MEMPHIS_HISTORY,
   coast: true,
   terrainNames: { water: 'Mississippi River', hill: 'The bluff', town: 'Town' },
@@ -122,20 +122,20 @@ export const MEMPHIS: Scenario = {
 
   briefing: {
     union: [
-      'You command five ironclads, and two rams that do not think you command them.',
-      "Charles Ellet's rams have no guns: they can only attack a ship right beside them. But a ram that attacks a ship beside her hits her twice as hard.",
-      "The rebels' cottonclads can ram as well, and they have a gun or two each. They sank two ironclads that way last month.",
-      'Two more rams misread the signals. They arrive on turn 6.',
-      'VICTORY: Break the River Defense Fleet (reduce it below 30% strength) before turn 12 is over.',
-      'DEFEAT: The rebel fleet still in being after turn 12, or your own below 35% strength.',
+      'You are Flag Officer Charles Davis, and you command five Union ironclads, and two rams that do not think you command them.',
+      "Col. Charles Ellet's rams, the Queen of the West and the Monarch, have no guns: they can only attack a ship right beside them. But a ram that attacks a ship beside her hits her twice as hard.",
+      "The rebels' cottonclads, coming from the bottom of the map, can ram as well, and they have a gun or two each. They sank two of your ironclads that way last month.",
+      'Two more of Ellet\'s rams misread the signals. They arrive on turn 6.',
+      'VICTORY: If you reduce the Confederate River Defense Fleet below 30% of its strength before turn 12 is over, then you have won.',
+      'DEFEAT: If the Confederate fleet is still fighting after turn 12, or if yours falls below 35% of its strength, then you will lose.',
     ],
     confederate: [
-      'You command eight steamboats with railroad iron and cotton in their sides. Their captains are riverboat men, chosen by yourself. None of them has been trained for war, and all of them have opinions.',
-      'There is not enough coal in Memphis to get away. Men are looking for some. Hold the river until they find it.',
+      'You are Capt. James Montgomery, and you command the River Defense Fleet: eight steamboats with railroad iron and cotton in their sides. Their captains are riverboat men, chosen by yourself. None of them has been trained for war, and all of them have opinions.',
+      'There is not enough coal in Memphis to get away. Men are looking for some. Hold the Mississippi in front of the city until they find it.',
       'Your boats can ram: an attack on a ship right beside them does double damage. Your guns are light, and the ironclads hardly notice them. Get close.',
-      "The two rams in front have no guns, and do the same to you. Sink them early.",
-      'VICTORY: Keep your fleet together through turn 12, or break the Union squadron (reduce it below 35% strength).',
-      'DEFEAT: Your fleet falls below 30% strength.',
+      "The two Union rams in front, the Queen of the West and the Monarch, have no guns, and do the same to you. Sink them early.",
+      'VICTORY: If your fleet is still fighting after turn 12, or if you reduce the Union fleet below 35% of its strength, then you have won.',
+      'DEFEAT: If your fleet falls below 30% of its strength, then Memphis falls with it and you will lose.',
     ],
   },
 
@@ -147,12 +147,12 @@ export const MEMPHIS: Scenario = {
       lines: [
         { speaker: 'narrator', text: 'The Mississippi above Memphis, Friday, June 6, 1862, sunrise. Thousands of people have come down to the bluff to see the battle. Some have brought breakfast.', places: ['Memphis'] },
         // the council of war and the shortage of coal are real; the words are made up
-        { speaker: 'jemontgomery', text: 'Gentlemen, we have coal enough to fight, or coal enough to leave some of you behind. I put it to a vote.', places: ['the river'] },
-        { speaker: 'mjthompson', text: 'You put it to a vote? Who is in command of these boats?', to: 'jemontgomery' },
-        { speaker: 'jemontgomery', text: 'I am, General, until we cast off. After that it is every captain for himself. It was in the contract.', to: 'mjthompson' },
-        { speaker: 'chdavis', text: 'Colonel Ellet, I shall drop down upon them slowly, in line, and engage at long range.', to: 'ellet', places: ["Paddy's Hen and Chickens"] },
+        { speaker: 'jemontgomery', text: 'Captains, there is not enough coal in Memphis for all of us to get away to Vicksburg. We can fight the Yankees here, or burn some of our own boats and leave. I put it to a vote.', places: ['the river'] },
+        { speaker: 'mjthompson', text: 'You put it to a vote, Captain Montgomery? Who is in command of these boats?', to: 'jemontgomery' },
+        { speaker: 'jemontgomery', text: 'I am, General Thompson, until we leave the landing. After that it is every captain for himself. They would not sign up otherwise. They have voted to fight.', to: 'mjthompson' },
+        { speaker: 'chdavis', text: 'Colonel Ellet, my ironclads will go down the river upon the rebels slowly, side by side, and fire at them from far away.', to: 'ellet', places: ["Paddy's Hen and Chickens"] },
         // he had written a pamphlet on it in 1855; the navy was not interested
-        { speaker: 'ellet', text: 'You do that, Commodore. I have been waiting seven years to run into somebody.', to: 'chdavis' },
+        { speaker: 'ellet', text: 'You do that, Commodore Davis. I have told the navy for seven years that a fast ship needs no guns, only a strong bow. My rams are going to run into somebody.', to: 'chdavis' },
       ],
     },
     {
@@ -161,10 +161,10 @@ export const MEMPHIS: Scenario = {
       when: (s) => s.turn === 2 && s.active === 'union' && !!unit(s, 'u_queen') && !!unit(s, 'u_monarch'),
       lines: [
         // he waved his hat to his brother, by the usual account; the words are made up
-        { speaker: 'ellet', text: 'It is a gun that I hear! Round out and follow me, Alfred! Now is our chance!', to: 'awellet' },
-        { speaker: 'awellet', text: 'Did you tell the Commodore?', to: 'ellet' },
-        { speaker: 'ellet', text: 'He will notice.', to: 'awellet' },
-        { speaker: 'chdavis', text: 'Who are those people, and why are they in front of my guns?' },
+        { speaker: 'ellet', text: 'The rebels have opened fire! Follow the Queen of the West with your Monarch, Alfred! Now is our chance to ram them!', to: 'awellet' },
+        { speaker: 'awellet', text: 'Did you tell Commodore Davis that we are going, Charles?', to: 'ellet' },
+        { speaker: 'ellet', text: 'We take our orders from the Secretary of War, Alfred, not from him. He will notice.', to: 'awellet' },
+        { speaker: 'chdavis', text: 'Are those Colonel Ellet\'s rams? Why are they in front of my guns?' },
       ],
     },
     {
@@ -172,9 +172,9 @@ export const MEMPHIS: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'attack' && ctx.unit?.side === 'union' && ['u_queen', 'u_monarch'].includes(ctx.unit.id) && ctx.unit.hp > 0,
       lines: [
-        { speaker: 'narrator', text: 'The crash is heard on the bluff, above the guns. Tables go over, and so do the smokestacks.' },
+        { speaker: 'narrator', text: 'A Union ram runs into a Confederate steamboat at full speed. The crash is heard on the bluff in Memphis, above the guns. On board, tables and chairs go flying.' },
         // before the war he built what was then the longest bridge in the world, at Wheeling
-        { speaker: 'ellet', text: 'As an engineer, I am very pleased. As a passenger, somewhat less.' },
+        { speaker: 'ellet', text: 'As the engineer who designed these rams, I am very pleased. As a passenger, somewhat less.' },
       ],
     },
     {
@@ -182,9 +182,9 @@ export const MEMPHIS: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'attack' && ctx.unit?.side === 'confederate' && ctx.target?.type === 'ironclad' && Math.abs(ctx.unit.x - ctx.target.x) + Math.abs(ctx.unit.y - ctx.target.y) === 1 && ctx.target.hp > 0,
       lines: [
-        { speaker: 'walke', text: 'They did this to us at Plum Point. We have hung logs along the waterline since.' },
-        { speaker: 'chdavis', text: 'And do they help?', to: 'walke' },
-        { speaker: 'walke', text: 'They float very well, sir. We may be glad of them.', to: 'chdavis' },
+        { speaker: 'walke', text: 'The rebels rammed two of our ironclads at Plum Point Bend last month, Flag Officer Davis. We have hung logs along our sides since, to stop them.' },
+        { speaker: 'chdavis', text: 'And do the logs help, Captain Walke?', to: 'walke' },
+        { speaker: 'walke', text: 'They float very well, sir. If we sink, we may be glad of them.', to: 'chdavis' },
       ],
     },
     {
@@ -193,9 +193,9 @@ export const MEMPHIS: Scenario = {
       when: (s) => s.turn === 3 && s.active === 'confederate' && !!unit(s, 'c_rebel'),
       lines: [
         // true: the captains would not learn the guns, and the army's gunners took no orders from them
-        { speaker: 'jemontgomery', text: 'Why has that gun stopped?' },
+        { speaker: 'jemontgomery', text: 'Why has that gun on our boat stopped firing, General Thompson?' },
         { speaker: 'mjthompson', text: 'The gunners are army men, Captain. They do not take orders from a steamboat pilot.', to: 'jemontgomery' },
-        { speaker: 'jemontgomery', text: 'And the pilots do not touch the guns. I knew that somebody would have to talk to somebody.', to: 'mjthompson' },
+        { speaker: 'jemontgomery', text: 'And my pilots refuse to learn how to fire it. I knew that one day the two would have to talk to each other.', to: 'mjthompson' },
       ],
     },
     {
@@ -203,7 +203,7 @@ export const MEMPHIS: Scenario = {
       trigger: 'afterAction',
       when: (s) => !unit(s, 'c_lovell') && !s.result,
       lines: [
-        { speaker: 'narrator', text: 'The Colonel Lovell is gone in minutes. In the real battle the Queen of the West almost cut her in two, and 68 of the 86 men in her were lost.' },
+        { speaker: 'narrator', text: 'The Confederate ram Colonel Lovell is gone in minutes. In the real battle the Queen of the West almost cut her in two, and 68 of the 86 men in her were lost.' },
       ],
     },
     {
@@ -212,10 +212,10 @@ export const MEMPHIS: Scenario = {
       when: (s) => (unit(s, 'u_queen')?.hp ?? 0) < 40 && !s.result,
       lines: [
         // shot in the knee with a pistol: the only man hurt on the Union side
-        { speaker: 'narrator', text: 'Colonel Ellet has gone out on deck to see what he has hit. Somebody shoots him in the knee with a pistol.' },
-        { speaker: 'ellet', text: 'I am all right, Alfred. Is the other boat worse?', to: 'awellet' },
-        { speaker: 'awellet', text: 'The other boat is sinking, Charles.', to: 'ellet' },
-        { speaker: 'ellet', text: 'Then the principle is sound.', to: 'awellet' },
+        { speaker: 'narrator', text: 'Colonel Charles Ellet has gone out on the deck of the Queen of the West to see what he has hit. Somebody on a Confederate boat shoots him in the knee with a pistol.' },
+        { speaker: 'ellet', text: 'I am all right, Alfred. Is the boat that we rammed worse off than ours?', to: 'awellet' },
+        { speaker: 'awellet', text: 'I believe that it is, Charles.', to: 'ellet' },
+        { speaker: 'ellet', text: 'Then I was right about rams.', to: 'awellet' },
       ],
     },
     {
@@ -223,8 +223,8 @@ export const MEMPHIS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.turn === 6 && s.active === 'union',
       lines: [
-        { speaker: 'awellet', text: 'Here come the Lancaster and the Switzerland. They read the signal as "stay where you are."' },
-        { speaker: 'chdavis', text: 'I should very much like to have that signal, Colonel. It would have saved me a great deal of worry.', to: 'awellet' },
+        { speaker: 'awellet', text: 'Here come our other two rams, the Lancaster and the Switzerland. They misread our signal to attack, and thought that it meant "stay where you are."' },
+        { speaker: 'chdavis', text: 'I should very much like to have a signal that makes your rams stay where they are, Colonel Ellet. It would have saved me a great deal of worry.', to: 'awellet' },
       ],
     },
     {
@@ -232,8 +232,8 @@ export const MEMPHIS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.turn === 9 && s.active === 'confederate',
       lines: [
-        { speaker: 'jemontgomery', text: 'Is there any news of the coal?' },
-        { speaker: 'mjthompson', text: 'They have found some. It is being weighed. The merchant wishes to know who is paying.', to: 'jemontgomery', places: ['Memphis'] },
+        { speaker: 'jemontgomery', text: 'General Thompson, is there any news from Memphis of the coal we need to get away?' },
+        { speaker: 'mjthompson', text: 'They have found some coal, Captain Montgomery. It is being weighed. The merchant wishes to know who is paying.', to: 'jemontgomery', places: ['Memphis'] },
       ],
     },
     {
@@ -241,7 +241,7 @@ export const MEMPHIS: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.units.filter((u) => u.side === 'confederate').length <= 4 && !s.result,
       lines: [
-        { speaker: 'narrator', text: 'On the bluff nobody is cheering any more. Some of the ladies are crying, and a man is folding up his chair.', places: ['The bluff'] },
+        { speaker: 'narrator', text: 'Half of the Confederate boats are gone. On the bluff in Memphis nobody is cheering any more. Some of the ladies are crying, and a man is folding up his chair.', places: ['The bluff'] },
       ],
     },
   ],
@@ -249,11 +249,11 @@ export const MEMPHIS: Scenario = {
   // both are made up, though the boats and their fates are not: the Pittsburgh was with the flotilla, and six more cottonclads were at New Orleans
   edge: {
     union: {
-      text: 'Because Sumner crossed the river at Seven Pines, nobody in the Navy cares to be told that a river is impossible: the ironclad Pittsburgh has come down to join the line.',
+      text: 'Because General Sumner crossed a flooded river at Seven Pines, nobody in the Navy cares to be told that a river is impossible: the ironclad Pittsburgh has come down to join the line.',
       unit: { id: 'u_pittsburgh', side: 'union', type: 'ironclad', name: 'USS Pittsburgh', leader: 'Lt. Egbert Thompson', x: 11, y: 4, hp: 40, order: DOWNSTREAM },
     },
     confederate: {
-      text: 'Because McClellan was thrown back at Seven Pines, Richmond can spare a few guns and carpenters for the West: there is one more cottonclad.',
+      text: 'Because General McClellan was thrown back at Seven Pines, Richmond can spare a few guns and carpenters for the West: there is one more cottonclad.',
       unit: { id: 'c_newboat', side: 'confederate', type: 'gunboat', name: 'Memphis Cottonclad', leader: 'Still looking for a captain', x: 13, y: 10, hp: 55, order: BEFORE_THE_CITY },
     },
   },
@@ -261,15 +261,15 @@ export const MEMPHIS: Scenario = {
   outro: {
     union: [
       // told of him for a long time, but not in the sources above
-      { speaker: 'mjthompson', text: 'They are gone, and I am going.' },
-      { speaker: 'chdavis', text: 'Colonel, I did not ask for you, I did not signal you, and I have no idea what you will do next. Well done.', to: 'ellet' },
-      { speaker: 'narrator', text: "Seven of the eight cottonclads were sunk or taken, in less than two hours. Ellet's son, a medical student of nineteen, rowed ashore with three men and put the flag up over the post office. Charles Ellet died of his wound two weeks later. The Mississippi was open as far as Vicksburg." },
+      { speaker: 'mjthompson', text: 'The boats are gone, and so is Memphis. I am going too. Bring me my horse.' },
+      { speaker: 'chdavis', text: 'Colonel Ellet, I did not ask for your rams, I gave you no orders, and I have no idea what you will do next. Well done.', to: 'ellet' },
+      { speaker: 'narrator', text: "In the real battle, seven of the eight cottonclads were sunk or captured in less than two hours. Colonel Ellet's son, a medical student of nineteen, rowed ashore with three men and put the flag up over the post office. Charles Ellet died of his wound two weeks later. The Mississippi was open as far as Vicksburg." },
     ],
     confederate: [
-      { speaker: 'jemontgomery', text: 'We have coal, General. We can go to Vicksburg.', to: 'mjthompson' },
-      { speaker: 'mjthompson', text: 'You have just beaten the United States Navy, Captain. Why would you go to Vicksburg?', to: 'jemontgomery' },
+      { speaker: 'jemontgomery', text: 'We have found coal, General Thompson. Now we can go down the river to Vicksburg.', to: 'mjthompson' },
+      { speaker: 'mjthompson', text: 'You have just held off the United States Navy, Captain Montgomery. Why would you go to Vicksburg now?', to: 'jemontgomery' },
       { speaker: 'jemontgomery', text: 'The captains voted.', to: 'mjthompson' },
-      { speaker: 'narrator', text: 'In the real battle only the General Earl Van Dorn got away. Memphis surrendered before noon, and the crowd on the bluff walked home.' },
+      { speaker: 'narrator', text: 'In the real battle, seven of the eight boats were sunk or captured, and only the General Earl Van Dorn got away. Memphis surrendered before noon, and the crowd on the bluff walked home.' },
     ],
   },
 };

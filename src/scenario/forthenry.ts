@@ -42,8 +42,8 @@ export const FORT_HENRY: Scenario = {
   title: 'Fort Henry',
   date: 'February 6, 1862',
   blurb:
-    'Somebody built Fort Henry on the lowest ground for miles, and now the Tennessee River has come in to look at it. Four new ironclads are steaming up to the guns that are still dry. ' +
-    'General Tilghman cannot save the fort. He means to save the garrison, if his gunners can hold out while it wades to the road.',
+    'Somebody built Fort Henry on the lowest ground for miles, and now the Tennessee River has come in to look at it. Four new Union ironclads are steaming up to the guns that are still dry, and Brig. Gen. Ulysses S. Grant\'s army is coming by land. ' +
+    'Brig. Gen. Lloyd Tilghman, who commands the Confederate fort, cannot save it. He means to save its garrison, if his gunners can hold out while the regiments wade to the road.',
   history: FORT_HENRY_HISTORY,
   terrainNames: { water: 'Tennessee River', river: 'Flood water', fort: 'Fort Henry', house: 'Barracks', hill: 'Fort Heiman' },
   width: 22,
@@ -154,22 +154,22 @@ export const FORT_HENRY: Scenario = {
 
   briefing: {
     union: [
-      "You command Foote's gunboats and Grant's army. The gunboats are early. The army is in the mud.",
-      "Put the four ironclads in front and close in on the fort. Keep Phelps's wooden timberclads behind them.",
-      'The garrison is leaving for Fort Donelson by the two roads in the east. If enough of it gets there, you will meet it again next week.',
-      "Dickey's cavalry can be on the Dover Road first. McClernand follows on turns 2 and 3, over one bridge and one ford.",
-      "On the west bank, C. F. Smith's guns can fire into the fort from the hills of Fort Heiman.",
-      "VICTORY: Destroy Fort Henry's Guns (Taylor), or break the garrison (reduce it below 10% strength).",
-      'DEFEAT: Let 6 units of the garrison leave by the east edge, fail to win within 12 turns, or fall below 15% strength after turn 3.',
+      "You are Brig. Gen. Ulysses S. Grant, and you command the army and Flag Officer Andrew Foote's gunboats. The gunboats are early. The army is in the mud.",
+      "Fort Henry is on the river bank, left of the middle of the map. Close in on it from the top with the four ironclads, and keep Lt. S. Ledyard Phelps's three wooden timberclads behind them.",
+      'The garrison is leaving for Fort Donelson, twelve miles away, by the two roads to the right edge of the map. If enough of it gets there, you will meet it again next week.',
+      "Colonel Dickey's cavalry can block the Dover Road, the upper of the two. The rest of Brig. Gen. John McClernand's division follows from the top on turns 2 and 3, over one bridge and one ford in Panther Creek.",
+      "On the left bank of the map, Brig. Gen. Charles F. Smith's guns can fire into the fort from the hills of Fort Heiman.",
+      "VICTORY: If you destroy Fort Henry's Guns (Taylor), or reduce the garrison below 10% of its strength, then you have won.",
+      'DEFEAT: If 6 units of the garrison leave by the right edge of the map, if you fail to win within 12 turns, or if your force falls below 15% of its strength after turn 3, then you will lose.',
     ],
     confederate: [
-      'You command Fort Henry, or the part of it that is above the water.',
-      'You cannot keep it. Send the garrison to Fort Donelson, and let the gunners hold the river while it goes.',
-      'The regiments leave by the east edge, on either road. Both roads are cut by flood water, with one ford on each. The rest is mud.',
-      "Yankee cavalry is coming down from the north. Gantt's men can hold the bridge over Panther Creek for a while.",
-      "Fire at one ironclad at a time, when it comes close. The Essex has the thinnest sides.",
-      'VICTORY: Get 6 units out by the east edge, hold the fort for 12 turns, or break the Union force (reduce it below 15% strength after turn 3).',
-      "DEFEAT: Lose Fort Henry's Guns (Taylor), or fall below 10% strength.",
+      'You are Brig. Gen. Lloyd Tilghman, and you command Fort Henry, or the part of it that is above the water.',
+      'You cannot keep the fort. Send the garrison under Col. Adolphus Heiman to Fort Donelson, twelve miles east, and let your gunners hold off the Union gunboats while it goes.',
+      'The regiments leave by the right edge of the map, on the Dover Road or the Ridge Road below it. Flood water cuts both roads, with one ford on each. The rest is mud.',
+      "Union cavalry is coming down from the top of the map to cut the roads. Gantt's cavalry can hold the bridge over Panther Creek for a while.",
+      "Fire at one ironclad at a time, when it comes close. The Essex has the thinnest iron.",
+      'VICTORY: If 6 of your units leave by the right edge, if your guns hold out for 12 turns, or if you reduce the Union force below 15% of its strength after turn 3, then you have won.',
+      "DEFEAT: If you lose Fort Henry's Guns (Taylor), or if the garrison falls below 10% of its strength, then the fort will surrender and you will lose.",
     ],
   },
 
@@ -179,10 +179,10 @@ export const FORT_HENRY: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Yesterday the generals came aboard the Cincinnati to look at a torpedo fished out of the river. A mechanic unscrewed it, and it hissed. Everybody ran for one ladder. General Grant and Flag Officer Foote reached the top together.' },
+        { speaker: 'narrator', text: 'Yesterday the Union generals came aboard the gunboat Cincinnati to look at a Confederate torpedo, a floating mine fished out of the river. A mechanic unscrewed it, and it hissed. Everybody ran for one ladder. General Grant and Flag Officer Foote reached the top together.' },
         { speaker: 'grant', text: 'Commodore, why this haste?', to: 'foote' },
         { speaker: 'foote', text: 'That the army may not get ahead of the navy, General.', to: 'grant' },
-        { speaker: 'tilghman', text: 'Two feet of water on the parade ground, and it is still coming in. Colonel Heiman, take the men to Donelson. I will stay with the guns.', to: 'heiman', places: ['Fort Henry', 'to Fort Donelson'] },
+        { speaker: 'tilghman', text: 'There are two feet of river water inside Fort Henry, and it is still rising. Colonel Heiman, take the regiments to Fort Donelson, twelve miles east. I will stay here with one company of gunners and hold off the Union gunboats.', to: 'heiman', places: ['Fort Henry', 'to Fort Donelson'] },
       ],
     },
     {
@@ -190,8 +190,8 @@ export const FORT_HENRY: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 1,
       lines: [
-        { speaker: 'heiman', text: 'In Nashville I am an architect. I have built churches, a hospital and a bridge. Every one of them, General, I put beside the river. Not in it.', to: 'tilghman' },
-        { speaker: 'tilghman', text: 'The gentleman who chose the place assured us that it had a fine view.', to: 'heiman' },
+        { speaker: 'heiman', text: 'At home in Nashville I am an architect, General Tilghman. I have built churches, a hospital and a bridge. I put every one of them beside the river or over it. Whoever built Fort Henry put it in the river.', to: 'tilghman' },
+        { speaker: 'tilghman', text: 'The gentleman who chose this place assured us that it had a fine view of the river, Colonel Heiman. He was right.', to: 'heiman' },
       ],
     },
     {
@@ -199,8 +199,8 @@ export const FORT_HENRY: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'foote', text: 'Slowly, and aim. A shell costs the government eight dollars. I will not have the river bank improved at that price.' },
-        { speaker: 'slphelps', text: 'My ships are made of oak, sir. We shall admire you from here.', to: 'foote' },
+        { speaker: 'foote', text: 'Fire slowly, gunners, and aim at the Confederate cannon in Fort Henry. A shell costs the government eight dollars, and I will not have the river bank improved at that price.' },
+        { speaker: 'slphelps', text: 'My three timberclads have only oak planks for armor, Flag Officer Foote. We shall admire your ironclads from behind them.', to: 'foote' },
       ],
     },
     {
@@ -208,8 +208,8 @@ export const FORT_HENRY: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'mcclernand', text: 'General, my division is making splendid progress. It has gone down nearly two feet.', to: 'grant' },
-        { speaker: 'grant', text: 'Try forward.', to: 'mcclernand', places: ['Dover Road'] },
+        { speaker: 'mcclernand', text: 'General Grant, my division is making splendid progress through the mud. It has gone down nearly two feet.', to: 'grant' },
+        { speaker: 'grant', text: 'Try going forward, General McClernand. The garrison is leaving on the Dover Road, and I want your men across it.', to: 'mcclernand', places: ['Dover Road'] },
       ],
     },
     {
@@ -217,7 +217,7 @@ export const FORT_HENRY: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'cfsmith', text: 'Fort Heiman looks straight down into the other one. I can see what they had for breakfast. It is floating.', places: ['Fort Heiman'] },
+        { speaker: 'cfsmith', text: 'The Confederates have left Fort Heiman, on the hills across the river from Fort Henry. From up there one can see straight into Fort Henry. I can see what the garrison had for breakfast. It is floating.', places: ['Fort Heiman'] },
       ],
     },
     {
@@ -225,8 +225,8 @@ export const FORT_HENRY: Scenario = {
       trigger: 'afterAction',
       when: (s) => (unit(s, 'u_essex')?.hp ?? 100) < 68,
       lines: [
-        { speaker: 'narrator', text: 'A shot goes through the Essex and into her boiler. Steam fills the ship from end to end. Many of her men are scalded, and some jump into the river.' },
-        { speaker: 'wdporter', text: 'I cannot see. Tell me where the bank is, and I will tell you where to steer.' },
+        { speaker: 'narrator', text: 'A shot from Fort Henry goes through the side of the ironclad Essex and into her boiler. Steam fills the ship from end to end. Many of her men are scalded, and some jump into the river.' },
+        { speaker: 'wdporter', text: 'The steam has blinded me. Tell me where the river bank is, and I will tell you where to steer the Essex.' },
       ],
     },
     {
@@ -234,8 +234,8 @@ export const FORT_HENRY: Scenario = {
       trigger: 'afterAction',
       when: (s) => !unit(s, 'c_columbiad'),
       lines: [
-        { speaker: 'tilghman', text: 'The rifle has burst, and the big columbiad has been spiked by its own priming wire. What does that leave us?' },
-        { speaker: 'narrator', text: 'It leaves a few old guns, a general with his coat off who is loading one of them, and the river.', places: ['Fort Henry'] },
+        { speaker: 'tilghman', text: 'Our best rifled cannon has burst, and the columbiad, our biggest gun, is jammed by its own priming wire. What does that leave us to fire at the ironclads?' },
+        { speaker: 'narrator', text: 'It leaves Fort Henry with a few old guns, a general with his coat off who is loading one of them, and the river.', places: ['Fort Henry'] },
       ],
     },
     {
@@ -243,7 +243,7 @@ export const FORT_HENRY: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.escaped.length === 1 && !s.result,
       lines: [
-        { speaker: 'heiman', text: 'The first are away. Do not run! It is twelve miles. Nobody runs for twelve miles.', places: ['to Fort Donelson'] },
+        { speaker: 'heiman', text: 'The first of our men are away to Fort Donelson. Do not run, men! It is twelve miles. Nobody runs for twelve miles.', places: ['to Fort Donelson'] },
       ],
     },
     {
@@ -251,8 +251,8 @@ export const FORT_HENRY: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5 && !!unit(s, 'c_taylor'),
       lines: [
-        { speaker: 'heiman', text: 'They will give you a hard time for this, General. Come with us.', to: 'tilghman' },
-        { speaker: 'tilghman', text: 'I promised you an hour. I should like to see what is in it.', to: 'heiman' },
+        { speaker: 'heiman', text: 'If you stay in Fort Henry, General Tilghman, the Yankees will take you prisoner. Come with us to Fort Donelson.', to: 'tilghman' },
+        { speaker: 'tilghman', text: 'I promised you an hour to get the regiments away, Colonel Heiman, and my gunners cannot give it to you alone. I am staying with them.', to: 'heiman' },
       ],
     },
     {
@@ -260,7 +260,7 @@ export const FORT_HENRY: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.escaped.length === 4 && !s.result,
       lines: [
-        { speaker: 'grant', text: 'Those are regiments, on that road. I would rather not have to meet them again.', to: 'mcclernand', places: ['Dover Road'] },
+        { speaker: 'grant', text: 'Four units of the garrison have got away to Fort Donelson, General McClernand. We shall have to fight them again there. Do not let any more go.', to: 'mcclernand', places: ['Dover Road'] },
       ],
     },
     {
@@ -268,7 +268,7 @@ export const FORT_HENRY: Scenario = {
       trigger: 'afterAction',
       when: (s) => (unit(s, 'c_taylor')?.hp ?? 100) < 45,
       lines: [
-        { speaker: 'tilghman', text: 'It is a wretched military position. I shall say so in my report. I shall have plenty of time to write it.' },
+        { speaker: 'tilghman', text: 'Fort Henry is in a wretched military position. I shall say so in my report. I expect to be a prisoner, and to have plenty of time to write it.' },
       ],
     },
     {
@@ -276,8 +276,8 @@ export const FORT_HENRY: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'union') < 0.6,
       lines: [
-        { speaker: 'walke', text: 'We have been hit so often that the men have stopped counting, sir, and started guessing.', to: 'foote' },
-        { speaker: 'foote', text: 'Closer. They will find it harder to miss, and so shall we.', to: 'walke' },
+        { speaker: 'walke', text: 'The Carondelet and the other gunboats have been hit so often that the men have stopped counting, Flag Officer Foote, and started guessing.', to: 'foote' },
+        { speaker: 'foote', text: 'Steam closer to Fort Henry, Commander Walke. Their gunners will find it harder to miss, and so shall ours.', to: 'walke' },
       ],
     },
   ],
@@ -285,27 +285,27 @@ export const FORT_HENRY: Scenario = {
   // Neither was really here: Birge's sharpshooters joined at Fort Donelson, and the 30th Tennessee stayed there.
   edge: {
     union: {
-      text: "Your win in Missouri has set regiments free there: Birge's sharpshooters, in gray squirrel-tail hats, come up the river with Smith.",
+      text: "Your win in Missouri has set regiments free there: Colonel John Birge's sharpshooters, in gray squirrel-tail hats, come up the river with General Charles F. Smith.",
       unit: { id: 'u_birge', side: 'union', type: 'sharpshooter', name: "Birge's Sharpshooters", leader: 'Col. John Birge', x: 13, y: 1, hp: 60 },
     },
     confederate: {
-      text: "Your win in Missouri keeps Halleck looking the other way, and Fort Donelson can lend you a regiment to hold the roads.",
+      text: "Your win in Missouri keeps General Halleck, who commands the Union armies in the West, looking the other way. Fort Donelson can lend you a regiment to hold the roads.",
       unit: { id: 'c_head', side: 'confederate', type: 'infantry', name: '30th Tennessee (Head)', leader: 'Col. John Head', x: 14, y: 8, hp: 70, order: { kind: 'defend', x: 14, y: 8, radius: 2 } },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'narrator', text: 'The boat sent to take the surrender does not stop at the landing. It rows in through the front gate.', places: ['Fort Henry'] },
+      { speaker: 'narrator', text: 'The Union boat sent to take the surrender of Fort Henry does not stop at the landing. The water is so high that it rows in through the front gate.', places: ['Fort Henry'] },
       { speaker: 'tilghman', text: 'I ask for terms, Flag Officer.', to: 'foote' },
       { speaker: 'foote', text: 'Your surrender will be unconditional.', to: 'tilghman' },
       { speaker: 'grant', text: 'Telegraph to General Halleck: Fort Henry is ours. I shall take and destroy Fort Donelson on the 8th.' },
-      { speaker: 'narrator', text: 'It will take him until the 16th. Phelps takes his timberclads up the river as far as Alabama, where nobody had expected to see the United States Navy.' },
+      { speaker: 'narrator', text: 'In the real battle, most of the garrison had got away, and Fort Donelson took Grant until the 16th. Lieutenant Phelps took his timberclads up the Tennessee River as far as Alabama, where nobody had expected to see the United States Navy.' },
     ],
     confederate: [
-      { speaker: 'heiman', text: 'The road is a river too, but it is going our way. Close up! To Donelson!', places: ['to Fort Donelson'] },
-      { speaker: 'tilghman', text: 'Now, gentlemen, the river may have it.', places: ['Fort Henry'] },
-      { speaker: 'narrator', text: 'Before night the Tennessee is in the powder magazine. Any fleet that wants Fort Henry can have it, and will need a diver.' },
+      { speaker: 'heiman', text: 'The road is a river too, but this one is going our way. Close up, men, and march for Fort Donelson!', places: ['to Fort Donelson'] },
+      { speaker: 'tilghman', text: 'The regiments have had their time, gunners. Now the river may have Fort Henry.', places: ['Fort Henry'] },
+      { speaker: 'narrator', text: 'Before night the Tennessee River is in the room where the gunpowder is kept. In the real battle, General Tilghman bought his men an hour and a quarter, and then surrendered with fewer than a hundred. Ten days later most of those who got away were captured at Fort Donelson.' },
     ],
   },
 };

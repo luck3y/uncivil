@@ -6,7 +6,7 @@ import type { Scenario, Side } from '../engine/types';
 import { battlesIn, planOf } from '../scenario/campaigns';
 import { BATTLES, findBattle } from '../scenario/index';
 import { MEANWHILE } from '../scenario/meanwhile';
-import { CAMPAIGN_OPENING, PAPERS, SUMTER_PRINT, type PaperPicture } from '../scenario/papers';
+import { CAMPAIGN_OPENING, PAPERS, realPicture, SUMTER_PRINT, type PaperPicture } from '../scenario/papers';
 import { engraving, sheet, type } from './paperArt';
 import { GAME_H, GAME_W, lettering, SIDE_COLORS } from './theme';
 import { enter } from './paperEntrances';
@@ -231,7 +231,7 @@ export function frontPages(sc: Scenario, r: BattleRecord, last: string): FrontPa
   const { winner, reason, turn, left } = r;
   const asReal = winner === papers.realWinner && reason !== 'annihilation';
   const loser: Side = winner === 'union' ? 'confederate' : 'union';
-  const real = papers.realWinner === 'neither' ? loser : papers.realWinner;
+  const real = papers.history.picture ?? (papers.realWinner === 'neither' ? loser : papers.realWinner);
   const common = { battle: sc, dateline: `${papers.place}, ${sc.date}`, wikipedia: papers.wikipedia };
   const pages: FrontPage[] = [];
   const report = reason === 'lesson' ? undefined : papers.won?.[winner];
@@ -306,10 +306,9 @@ export function archive(): ArchiveRow[] {
       if (report) papers.push({ caption: winner === 'union' ? 'If the Union wins' : 'If the Confederates win', page: { ...frontPages(b, { winner }, close)[0], next: close } });
     }
     const { headline, deck, text, losses } = PAPERS[b.id].history;
-    const real = PAPERS[b.id].realWinner;
     papers.push({
       caption: 'What really happened',
-      page: { battle: b, dateline: `${PAPERS[b.id].place}, ${b.date}`, wikipedia: PAPERS[b.id].wikipedia, banner: 'WHAT REALLY HAPPENED', headline, deck, text, box: losses, picture: PAPERS[b.id].pictures[real === 'neither' ? 'union' : real], next: close },
+      page: { battle: b, dateline: `${PAPERS[b.id].place}, ${b.date}`, wikipedia: PAPERS[b.id].wikipedia, banner: 'WHAT REALLY HAPPENED', headline, deck, text, box: losses, picture: realPicture(PAPERS[b.id]), next: close },
     });
     return { title: b.title, date: b.date, battle: b.id, papers };
   });

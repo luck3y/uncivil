@@ -21,8 +21,8 @@ export const WILSONS_CREEK: Scenario = {
   title: "Wilson's Creek",
   date: 'August 10, 1861',
   blurb:
-    'Missouri has not left the Union, but it is fighting its own war. Nathaniel Lyon is outnumbered two to one, far from help, and his men are about to go home. ' +
-    'So he attacks. He marches all night to surprise the Southern camps from the north, and sends Franz Sigel around to hit them from the south.',
+    'Missouri has not left the Union, but it is fighting its own war. Brig. Gen. Nathaniel Lyon\'s Union army is outnumbered two to one, far from help, and many of his men are about to go home. ' +
+    'So he attacks. He marches all night to surprise the Southern camps on Wilson\'s Creek from the north, and sends Colonel Franz Sigel around to hit them from the south.',
   history: WILSONS_CREEK_HISTORY,
   terrainNames: { river: "Wilson's Creek", hill: 'Hill', road: 'Wire Road' },
   width: 22,
@@ -122,18 +122,18 @@ export const WILSONS_CREEK: Scenario = {
 
   briefing: {
     union: [
-      "You command Lyon's little army. The enemy has twice as many men, and they are just making breakfast.",
-      "Take Bloody Hill at once, and hold it. Your artillery on top is better than theirs.",
-      "Sigel attacks from the south with 1,200 men. He is alone there. Do not let him sit still for too long.",
-      "VICTORY: Capture Price's headquarters with infantry (it takes two or more turns), hold Bloody Hill for 14 turns, or break the Confederate army (reduce it below 15% strength).",
-      'DEFEAT: Lose Bloody Hill to enemy infantry, or fall below 15% strength.',
+      "You are Brig. Gen. Nathaniel Lyon, and you command a little Union army. The enemy, camped along Wilson's Creek, has twice as many men, and they are just making breakfast.",
+      "Move onto Bloody Hill, in the top left, at once, and hold it. Put your cannon on top: they are better than the enemy's.",
+      "Colonel Franz Sigel attacks from the bottom of the map with 1,200 men. He is alone there, behind the whole enemy army. Do not let him sit still for too long.",
+      "VICTORY: If you capture Price's headquarters, in the middle of the map, with infantry (it takes two or more turns), if you still hold Bloody Hill after 14 turns, or if you reduce the Confederate army below 15% of its strength, then you have won.",
+      'DEFEAT: If enemy infantry captures Bloody Hill, or if your army falls below 15% of its strength, then you will lose.',
     ],
     confederate: [
-      "You command McCulloch's army: Missourians with shotguns, Arkansas state troops, and a few Confederate regiments.",
-      'You have been surprised. Stop Lyon in the north first, then turn on Sigel and throw him out.',
-      'Then send everybody up Bloody Hill. Pearce will let his men go from turn 7.',
-      'VICTORY: Capture Bloody Hill with infantry (it takes two or more turns), or break the Union army (reduce it below 15% strength).',
-      "DEFEAT: Lose Price's headquarters, fail to win within 14 turns, or fall below 15% strength.",
+      "You are Brig. Gen. Ben McCulloch, and you command three armies in one: Maj. Gen. Sterling Price's Missourians with their shotguns, Brig. Gen. Bart Pearce's Arkansas state troops, and a few Confederate regiments of your own.",
+      'You have been surprised from two sides. Stop Brig. Gen. Nathaniel Lyon on Bloody Hill, in the top left, first. Then turn on Colonel Franz Sigel\'s smaller force at the bottom of the map and throw it out.',
+      'Then send everybody up Bloody Hill. General Pearce will let his men go from turn 7.',
+      'VICTORY: If you capture Bloody Hill with infantry (it takes two or more turns), or if you reduce the Union army below 15% of its strength, then you have won.',
+      "DEFEAT: If you lose Price's headquarters, if you fail to win within 14 turns, or if your army falls below 15% of its strength, then you will lose.",
     ],
   },
 
@@ -143,10 +143,10 @@ export const WILSONS_CREEK: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'The Southern army was going to attack last night, but it rained, and half of the men carry their powder in their pockets. The guards were called in, and nobody sent them out again.' },
+        { speaker: 'narrator', text: 'The Southern army on Wilson\'s Creek was going to march last night and attack the Union army in Springfield. But it rained, and half of the men carry their gunpowder in their pockets. The sentries were called in for the march, and nobody sent them out again.' },
         { speaker: 'lyon', text: 'Men, we are going to have a fight. Do not get scared. It is no part of a soldier\'s duty to get scared.' },
-        { speaker: 'mcculloch', text: 'Yankees in the north? That is only another of General Rains\'s scares.', to: 'price' },
-        { speaker: 'price', text: 'Then look up at the hill, General!', to: 'mcculloch', places: ['Bloody Hill'] },
+        { speaker: 'mcculloch', text: 'Yankees north of our camps, General Price? That is only another of General Rains\'s false alarms. He has them daily.', to: 'price' },
+        { speaker: 'price', text: 'Then look up at Bloody Hill, General McCulloch! Those are Union flags.', to: 'mcculloch', places: ['Bloody Hill'] },
       ],
     },
     {
@@ -154,8 +154,8 @@ export const WILSONS_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3 && !!unit(s, 'u_totten') && !!unit(s, 'c_woodruff'),
       lines: [
-        { speaker: 'totten', text: "That is Woodruff's battery across the creek. I taught him everything he knows. I should have taught him less." },
-        { speaker: 'sigel', text: 'I hear the guns of General Lyon. Fire into their camp!', places: ["Sharp's farm"] },
+        { speaker: 'totten', text: "The Confederate cannon across the creek are Captain Woodruff's, from Little Rock. I was stationed there before the war, and taught him everything he knows about cannon. I should have taught him less." },
+        { speaker: 'sigel', text: 'I hear General Lyon\'s cannon in the north, so he has begun. Now we attack from the south. Fire into the enemy camp!', places: ["Sharp's farm"] },
       ],
     },
     {
@@ -163,8 +163,8 @@ export const WILSONS_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 4,
       lines: [
-        { speaker: 'price', text: 'Never mind the uniforms. Anybody who has a gun, follow me up that hill! Get close. Shotguns are no good from far away.' },
-        { speaker: 'weightman', text: 'Walk, boys, until you can see their buttons.' },
+        { speaker: 'price', text: 'Never mind that you have no uniforms, Missourians. Anybody who has a gun, follow me up Bloody Hill! Get close to the Yankees before you fire. Shotguns are no good from far away.' },
+        { speaker: 'weightman', text: 'Do not run and do not fire, boys. Walk up Bloody Hill until you can see the buttons on the Yankees\' coats.' },
       ],
     },
     {
@@ -172,8 +172,8 @@ export const WILSONS_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 8 && !!(unit(s, 'u_3mo') || unit(s, 'u_5mo')),
       lines: [
-        { speaker: 'sigel', text: 'Hold your fire! Those men in gray are our friends from Iowa.' },
-        { speaker: 'narrator', text: 'They were the Third Louisiana. In the first summer of the war both sides wore gray, and blue, and whatever their mothers had sewn.' },
+        { speaker: 'sigel', text: 'Hold your fire! Those men in gray coming toward us are our friends of the First Iowa.' },
+        { speaker: 'narrator', text: 'In the real battle, they were the Third Louisiana, and Colonel Sigel\'s force was destroyed. In the first summer of the war both sides wore gray, and blue, and whatever their mothers had sewn.' },
       ],
     },
     {
@@ -181,9 +181,9 @@ export const WILSONS_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 8 && !!unit(s, 'c_hebert'),
       lines: [
-        { speaker: 'mcculloch', text: 'Come on, Louisiana! We have them now. I want those guns.' },
-        { speaker: 'pearce', text: 'My regiments have not fired a shot yet. Tell me where you need them.', to: 'mcculloch' },
-        { speaker: 'mcculloch', text: 'With Price. Up there, where the smoke is.', to: 'pearce', places: ['Bloody Hill'] },
+        { speaker: 'mcculloch', text: 'Come on, Louisiana! Attack Colonel Sigel\'s Yankees in the south. I want his cannon.' },
+        { speaker: 'pearce', text: 'My Arkansas regiments have hardly fired a shot yet, General McCulloch. Tell me where you need them.', to: 'mcculloch' },
+        { speaker: 'mcculloch', text: 'Take them to General Price, up on Bloody Hill, where the smoke is. We must capture it.', to: 'pearce', places: ['Bloody Hill'] },
       ],
     },
     {
@@ -191,10 +191,10 @@ export const WILSONS_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 10 && !!unit(s, 'u_2ks'),
       lines: [
-        { speaker: 'lyon', text: 'I am afraid that the day is lost, Major.', to: 'sturgis' },
-        { speaker: 'sturgis', text: 'No, sir. Let us try it once more.', to: 'lyon' },
+        { speaker: 'lyon', text: 'We have lost so many men on Bloody Hill. I am afraid that the day is lost, Major Sturgis.', to: 'sturgis' },
+        { speaker: 'sturgis', text: 'No, General Lyon. Let us attack once more.', to: 'lyon' },
         { speaker: 'lyon', text: 'Come on, my brave boys! I will lead you. Forward!' },
-        { speaker: 'narrator', text: 'A bullet hit him in the chest. Nathaniel Lyon was the first Union general to die in a battle of this war.' },
+        { speaker: 'narrator', text: 'General Lyon leads the Second Kansas forward, and a bullet hits him in the chest. He is the first Union general to die in a battle of this war.' },
       ],
     },
     {
@@ -202,9 +202,9 @@ export const WILSONS_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 11,
       lines: [
-        { speaker: 'narrator', text: 'Price has been shot in the side. He is a very large man, and he does not stop.' },
-        { speaker: 'price', text: 'That bullet was not so clever after all. If I were as thin as you, General, it would have missed me entirely.', to: 'mcculloch' },
-        { speaker: 'mcculloch', text: 'Everybody together this time. One line, one rush.' },
+        { speaker: 'narrator', text: 'General Sterling Price has been shot in the side. He is a very large man, and he does not stop.' },
+        { speaker: 'price', text: 'If I were as thin as you, General McCulloch, that bullet would have missed me entirely.', to: 'mcculloch' },
+        { speaker: 'mcculloch', text: 'Until now we have attacked Bloody Hill one regiment after another. This time everybody goes up together, in one line, and we capture it.' },
       ],
     },
     {
@@ -212,23 +212,23 @@ export const WILSONS_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 12,
       lines: [
-        { speaker: 'sturgis', text: 'No word from Sigel, no water since last night, and ten cartridges to a man. How long can you keep firing, Totten?', to: 'totten' },
-        { speaker: 'totten', text: 'As long as they keep coming so close, sir. I cannot miss.', to: 'sturgis' },
+        { speaker: 'sturgis', text: 'There is no word from Colonel Sigel in the south, we have had no water since last night, and each man has ten cartridges left. How long can your cannon keep firing, Captain Totten?', to: 'totten' },
+        { speaker: 'totten', text: 'As long as the enemy keeps coming so close, Major Sturgis. I cannot miss.', to: 'sturgis' },
       ],
     },
     {
       id: 'taken',
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
-      lines: [{ speaker: 'narrator', text: 'The firing stops, and then the whole field is quiet. For a while nobody can quite believe it.' }],
+      lines: [{ speaker: 'narrator', text: 'The firing dies down where the enemy has broken in. For a while nobody on either side can quite believe it.' }],
     },
     {
       id: 'union_wavering',
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'sturgis', text: 'One man in four is down. Whole companies are led by sergeants.' },
-        { speaker: 'totten', text: 'The guns are still here, Major.', to: 'sturgis' },
+        { speaker: 'sturgis', text: 'A great many of our officers are down, Captain Totten. Whole companies are led by sergeants.' },
+        { speaker: 'totten', text: 'Then let the sergeants hold on, Major Sturgis. I shall go on firing as long as I have a cannon.', to: 'sturgis' },
       ],
     },
     {
@@ -236,33 +236,34 @@ export const WILSONS_CREEK: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'mcculloch', text: 'I told you that your Missourians would not stand, General.', to: 'price' },
-        { speaker: 'price', text: 'They are standing, sir. Come closer and look.', to: 'mcculloch' },
+        { speaker: 'mcculloch', text: 'I told you that your Missouri farm boys would not stand and fight, General Price.', to: 'price' },
+        { speaker: 'price', text: 'They are standing and fighting, General McCulloch. Come closer and look.', to: 'mcculloch' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: 'Because you won at Bull Run, Washington can spare a thought for Missouri: the Home Guards of Springfield march with Lyon.',
+      text: 'Because you won at Bull Run, Washington can spare a thought for Missouri: the Home Guards of Springfield march with General Lyon.',
       unit: { id: 'u_wright', side: 'union', type: 'infantry', name: 'Home Guards (Wright)', leader: 'Capt. Clark Wright', x: 11, y: 0, hp: 60, order: { kind: 'defend', x: 10, y: 4, radius: 2 } },
     },
     confederate: {
-      text: "Because you won at Bull Run, captured muskets go west: some of Price's unarmed men have something to shoot with.",
+      text: "Because you won at Bull Run, captured muskets go west: some of General Price's unarmed men have something to shoot with.",
       unit: { id: 'c_wingo', side: 'confederate', type: 'infantry', name: 'Armed Recruits (Wingo)', leader: 'Col. Edmund Wingo', x: 6, y: 9, hp: 60 },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'lyon', text: 'They will not be in a hurry to follow us now. Missouri stays in the Union.' },
-      { speaker: 'sigel', text: 'My plan was excellent, General.', to: 'lyon' },
-      { speaker: 'narrator', text: 'In the real battle Lyon was killed, and his army went back to Springfield, and then a hundred miles farther. But Missouri did stay in the Union.' },
+      // Lyon may have fallen
+      { speaker: 'sturgis', text: 'The Southern army is beaten, and will not be in a hurry to come to Springfield now. Missouri stays in the Union.' },
+      { speaker: 'sigel', text: 'My plan to attack from two sides was excellent.' },
+      { speaker: 'narrator', text: 'In the real battle General Lyon was killed on Bloody Hill, and his army went back to Springfield, and then a hundred miles farther. But Missouri did stay in the Union.' },
     ],
     confederate: [
-      { speaker: 'price', text: 'The hill is ours. Now for Springfield, and then the whole of Missouri!', places: ['Springfield'] },
-      { speaker: 'mcculloch', text: 'With what powder? Half of my men have none. And half of yours have no shoes.', to: 'price' },
-      { speaker: 'narrator', text: "The two generals never did agree. Price marched north alone. Lyon's body was left behind twice in the retreat, and was sent home to Connecticut weeks later, past huge crowds." },
+      { speaker: 'price', text: 'The Yankee army is beaten, General McCulloch. Now we march to Springfield, and then we free the whole of Missouri!', places: ['Springfield'] },
+      { speaker: 'mcculloch', text: 'With what gunpowder, General Price? Half of my men have none left. And half of yours have no shoes.', to: 'price' },
+      { speaker: 'narrator', text: "The two generals never did agree, and Price marched north alone. In the real battle General Lyon was killed leading a counterattack. His body was left behind twice in the retreat, and was sent home to Connecticut weeks later, past huge crowds." },
     ],
   },
 };

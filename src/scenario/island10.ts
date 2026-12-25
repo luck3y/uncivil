@@ -48,8 +48,8 @@ export const ISLAND_10: Scenario = {
   title: 'Island No. 10',
   date: 'April 4-8, 1862',
   blurb:
-    'The tenth island below the mouth of the Ohio is a sandbar with nineteen cannon on it, at the bottom of a bend that every boat must take slowly. ' +
-    'General Pope has an army on one side of the river and wants to be on the other. The navy has the boats, and the island is in between.',
+    'Island No. 10 is the tenth island in the Mississippi below the mouth of the Ohio River: a sandbar with nineteen Confederate cannon on it, at the bottom of a bend that every boat must take slowly. ' +
+    'Maj. Gen. John Pope has a Union army on one side of the river and wants to be on the other. The navy has the gunboats to protect his crossing, and the island is in between.',
   history: ISLAND_10_HISTORY,
   terrainNames: { water: 'High water', river: "Bissell's canal", woods: 'Swamp', fort: 'River battery' },
   width: 22,
@@ -187,22 +187,22 @@ export const ISLAND_10: Scenario = {
 
   briefing: {
     union: [
-      "You command two services that are not speaking: Foote's gunboats above the island, and Pope's army on the Missouri bank, below it.",
-      "The army cannot cross the river without a gunboat to cover it. Get any one boat to Watson's Landing, on the left of the map.",
+      "You command two services that are not speaking: Flag Officer Andrew Foote's gunboats, on the right of the map above Island No. 10, and Maj. Gen. John Pope's army on the left, on the Missouri bank below it.",
+      "The army cannot cross the Mississippi River without a gunboat to protect it. Get any one boat past the island and around the bend to Watson's Landing, on the left of the map.",
       "Once it is there at the start of your turn, Pope's men board, and land in three waves: the first a turn later. The sooner the boat is there, the longer they have to reach Tiptonville.",
       'It is dark until the end of turn 5. Until then, fire from more than one tile away does 40% less damage. Keep to the far side of the river from the batteries, and do not stop to argue with them.',
-      "The Carondelet and the Pittsburg have coal barges and hay bales tied to their sides, and take 20% less damage. Hollins's wooden gunboats are waiting below.",
-      'VICTORY: Capture Tiptonville with infantry (it takes two or more turns). The garrison has nowhere to run, and will not break.',
-      'DEFEAT: Fail to win within 20 turns, or fall below 15% strength once your whole army is across.',
+      "The Carondelet and the Pittsburg have coal barges and hay bales tied to their sides, and take 20% less damage. Flag Officer George Hollins's wooden Confederate gunboats are waiting below the island.",
+      'VICTORY: If you capture Tiptonville, at the bottom left, with infantry (it takes two or more turns), then you have won. The garrison has nowhere to run, and will not break.',
+      'DEFEAT: If you fail to win within 20 turns, or if your force falls below 15% of its strength once your whole army is across, then you will lose.',
     ],
     confederate: [
-      'You command Madrid Bend. You have held the job for a few days, and it came with the previous owner\'s mistakes.',
-      "The Union army cannot cross while the river below the island is yours. It comes over once a Union gunboat is at Watson's Landing, on the left of the map.",
-      'Sink the boats as they pass the batteries. It is dark until the end of turn 5, and until then fire from more than one tile away does 40% less damage.',
-      "Hollins's gunboats are wood, and the enemy's are iron. The floating battery is moored below the island.",
-      'If the enemy does get across, there is one road out, and Tiptonville is on it. Behind you is a lake with trees in it.',
-      'VICTORY: Hold Tiptonville for 20 turns, or break the Union army once all of it is across (reduce it below 15% strength).',
-      'DEFEAT: Lose Tiptonville. There is nowhere to run, so your men will not break.',
+      'You are Brig. Gen. William Mackall, and you command Island No. 10 and the land in the bend of the river behind it. You have held the job for a few days, and it came with the previous owner\'s mistakes.',
+      "The Union army is on the far bank, at the left edge of the map. It cannot cross while the river below the island is yours. It comes over once a Union gunboat is at Watson's Landing, on the left of the map.",
+      'Sink the Union gunboats as they pass your batteries. It is dark until the end of turn 5, and until then fire from more than one tile away does 40% less damage.',
+      "Flag Officer George Hollins's gunboats are wood, and most of the enemy's are covered in iron. The floating battery is moored below the island.",
+      'If the Union army does get across, there is one road out, and Tiptonville, at the bottom left, is on it. Guard it with infantry. Behind you is Reelfoot Lake, which has trees in it and no bridge.',
+      'VICTORY: If you still hold Tiptonville after 20 turns, or if you reduce the Union army below 15% of its strength once all of it is across, then you have won.',
+      'DEFEAT: If the Union army captures Tiptonville, then you are cut off and you will lose. There is nowhere to run, so your men will not break.',
     ],
   },
 
@@ -212,12 +212,12 @@ export const ISLAND_10: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'pope', text: 'I have twenty thousand men, and no way over the river. Send me one gunboat, Commodore. I am not particular which.', to: 'foote' },
+        { speaker: 'pope', text: 'I have twenty thousand men on the Missouri bank, and the Confederates are on the other side of the Mississippi. I cannot cross under their guns. Send me one gunboat past Island No. 10, Commodore Foote. I am not particular which.', to: 'foote' },
         // Halleck's words, as Wikipedia's article on the battle gives them
-        { speaker: 'foote', text: 'General Halleck writes: "Give him all the assistance in your power." It is not in my power to make a boat invisible.' },
-        { speaker: 'walke', text: 'It is a black night, sir, and there is a storm coming. I would like to try.', to: 'foote' },
-        { speaker: 'foote', text: 'Then tie a coal barge to her side, and some hay on top. If you cannot be a warship, Mr. Walke, be a farm.', to: 'walke' },
-        { speaker: 'mackall', text: 'Nineteen guns on the island, and more along the shore. Nothing can pass here by daylight.', places: ['Island No. 10'] },
+        { speaker: 'foote', text: 'General Halleck, who commands us both, writes about you: "Give him all the assistance in your power." It is not in my power, General Pope, to make a gunboat invisible.' },
+        { speaker: 'walke', text: 'It is a black night, Flag Officer Foote, and there is a storm coming. I would like to try to take the Carondelet past the island.', to: 'foote' },
+        { speaker: 'foote', text: 'Then tie a coal barge and bales of hay to her sides, to stop the cannonballs. If you cannot look like a warship, Commander Walke, look like a farm.', to: 'walke' },
+        { speaker: 'mackall', text: 'We have nineteen cannon on Island No. 10, and more along our shore. No Yankee gunboat can pass here by daylight.', places: ['Island No. 10'] },
       ],
     },
     {
@@ -225,9 +225,9 @@ export const ISLAND_10: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'jwbissell', text: "The canal is finished, General. Twelve miles, and half of it through a forest. We had to saw the trees off under the water.", to: 'pope', places: ["Bissell's canal"] },
-        { speaker: 'pope', text: 'Splendid! So the gunboats can go around the island.', to: 'jwbissell' },
-        { speaker: 'jwbissell', text: 'The steamboats can. The gunboats would need another two feet of water. I looked everywhere for it.', to: 'pope' },
+        { speaker: 'jwbissell', text: "My engineers have finished the canal around Island No. 10, General Pope. It is twelve miles long, and half of it goes through a flooded forest. We had to saw the trees off under the water.", to: 'pope', places: ["Bissell's canal"] },
+        { speaker: 'pope', text: 'Splendid, Colonel Bissell! So the gunboats can go around the island.', to: 'jwbissell' },
+        { speaker: 'jwbissell', text: 'The steamboats that will carry your army can, General. The gunboats would need another two feet of water. I looked everywhere for it.', to: 'pope' },
       ],
     },
     {
@@ -235,9 +235,9 @@ export const ISLAND_10: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'move' && ctx.unit?.id === 'u_carondelet' && ctx.unit.y >= 6 && ctx.unit.x > 9,
       lines: [
-        { speaker: 'walke', text: 'Steam out through the wheelhouse, so that nobody hears us. Not a light, not a sound.' },
-        { speaker: 'narrator', text: 'The chimneys, dry without their steam, catch fire. A flame five feet high stands over the Carondelet.' },
-        { speaker: 'walke', text: 'Well. Faster, then.' },
+        { speaker: 'walke', text: 'Let the steam out at the paddle wheel and not up the chimneys, so that the batteries do not hear the Carondelet. I want not a light and not a sound.' },
+        { speaker: 'narrator', text: 'The steam used to keep the soot in the chimneys wet. Now it is dry, and catches fire. A flame five feet high stands over the Carondelet.' },
+        { speaker: 'walke', text: 'Well. They have seen us now. Full speed!' },
       ],
     },
     {
@@ -245,8 +245,8 @@ export const ISLAND_10: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3 && alive(s, 'c_mcrae'),
       lines: [
-        { speaker: 'hollins', text: 'I have been at sea since 1814. I did not expect to end up in Missouri.' },
-        { speaker: 'huger', text: 'Two rivermen have now told me that this is the good part of the river, sir.', to: 'hollins' },
+        { speaker: 'hollins', text: 'I have been a naval officer since 1814, Lieutenant Huger. I did not expect to end up in Missouri.' },
+        { speaker: 'huger', text: 'Two river pilots have now told me that this is the good part of the river, Flag Officer Hollins.', to: 'hollins' },
       ],
     },
     {
@@ -254,9 +254,9 @@ export const ISLAND_10: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.ferried !== undefined,
       lines: [
-        { speaker: 'walke', text: "Carondelet to General Pope. We are at Watson's Landing, and would be glad of some company.", to: 'pope', places: ["Watson's Landing"] },
-        { speaker: 'pope', text: 'A gunboat! Everybody aboard the transports! Paine first, then Stanley and Hamilton!' },
-        { speaker: 'mackall', text: 'They are past the island? Then the island is not in anybody\'s way. Watch the road.', to: 'lmwalker', places: ['Tiptonville'] },
+        { speaker: 'walke', text: "General Pope, there is a Union gunboat at Watson's Landing now, and it would be glad of some company.", to: 'pope', places: ["Watson's Landing"] },
+        { speaker: 'pope', text: 'A gunboat! Everybody aboard the steamboats, and across the river! General Paine\'s division goes first, then General Stanley\'s and General Hamilton\'s!' },
+        { speaker: 'mackall', text: 'A Yankee gunboat is past the island, General Walker, and now their army can cross behind us. Tiptonville is on our only road out. Hold it!', to: 'lmwalker', places: ['Tiptonville'] },
       ],
     },
     {
@@ -264,8 +264,8 @@ export const ISLAND_10: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && alive(s, 'u_morgan'),
       lines: [
-        { speaker: 'eapaine', text: 'Tennessee, boys! Down the road to Tiptonville, and do not stop for souvenirs.', places: ['Tiptonville'] },
-        { speaker: 'gantt', text: 'There are more of them than there are of us, General, and they are nearer to the way out.', to: 'mackall' },
+        { speaker: 'eapaine', text: 'We are over the river and in Tennessee, boys! Go down the road and capture Tiptonville, and do not stop for souvenirs.', places: ['Tiptonville'] },
+        { speaker: 'gantt', text: 'The Yankees who have landed will soon outnumber us, General Mackall, and they are close to Tiptonville and our only way out.', to: 'mackall' },
       ],
     },
     {
@@ -273,8 +273,8 @@ export const ISLAND_10: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && alive(s, 'u_worthington'),
       lines: [
-        { speaker: 'schamilton', text: 'My grandfather was killed after crossing a river in a small boat. I mean to improve on that.' },
-        { speaker: 'stanley', text: 'Then stay behind my brigades, Hamilton, and do not shoot in the air.', to: 'schamilton' },
+        { speaker: 'schamilton', text: 'My grandfather was Alexander Hamilton. He crossed the Hudson River in a small boat to fight a duel with Aaron Burr, shot into the air, and was killed. I mean to improve on that.' },
+        { speaker: 'stanley', text: 'Then stay close to my division, General Hamilton, and do not shoot into the air.', to: 'schamilton' },
       ],
     },
     {
@@ -282,8 +282,8 @@ export const ISLAND_10: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2 && alive(s, 'c_jackson'),
       lines: [
-        { speaker: 'narrator', text: "Captain Andrew Jackson Jr. commands one of the batteries. The old president raised him as a son, and once threatened to hang anybody who tried to leave the Union." },
-        { speaker: 'igwsteedman', text: 'We do not bring it up.' },
+        { speaker: 'narrator', text: "Captain Andrew Jackson Jr. commands one of the Confederate batteries. President Andrew Jackson raised him as a son, and once threatened to hang anybody who tried to leave the Union." },
+        { speaker: 'igwsteedman', text: 'We do not bring that up with Captain Jackson.' },
       ],
     },
     {
@@ -291,8 +291,8 @@ export const ISLAND_10: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 12 && s.ferried === undefined,
       lines: [
-        { speaker: 'pope', text: 'It is broad daylight, and I can still see no gunboat. I can see the whole river, and there is no gunboat on it.', to: 'foote' },
-        { speaker: 'foote', text: 'You are welcome to swim, General.', to: 'pope' },
+        { speaker: 'pope', text: 'It is broad daylight, Commodore Foote, and I can see the whole river at Watson\'s Landing. There is still no gunboat on it.', to: 'foote' },
+        { speaker: 'foote', text: 'You are welcome to swim across, General Pope.', to: 'pope' },
       ],
     },
     {
@@ -300,34 +300,34 @@ export const ISLAND_10: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.ferried !== undefined && left(s, 'confederate') < 0.6,
       lines: [
-        { speaker: 'lmwalker', text: 'Some of the men are wading into the lake, sir. They say that there is a Confederacy on the other side.', to: 'mackall', places: ['Reelfoot Lake'] },
-        { speaker: 'mackall', text: 'How deep is it?', to: 'lmwalker' },
-        { speaker: 'lmwalker', text: 'They have not come back to say.', to: 'mackall' },
+        { speaker: 'lmwalker', text: 'Some of our men are trying to get away by wading into Reelfoot Lake, General Mackall. They say that there is still a Confederacy on the other side.', to: 'mackall', places: ['Reelfoot Lake'] },
+        { speaker: 'mackall', text: 'How deep is the lake, General Walker?', to: 'lmwalker' },
+        { speaker: 'lmwalker', text: 'The men have not come back to say, General Mackall.', to: 'mackall' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: "Because the Texans were stopped at Glorieta Pass, nobody has to send troops to Colorado, and the crews and the money go to the rivers: the Cincinnati is repaired in time, and joins Foote's flotilla.",
+      text: "Because the Texans were stopped at Glorieta Pass, nobody has to send troops to Colorado, and the crews and the money go to the rivers: the ironclad Cincinnati is repaired in time, and joins Flag Officer Foote's flotilla.",
       unit: { id: 'u_cincinnati', side: 'union', type: 'ironclad', name: 'USS Cincinnati', leader: 'Cmdr. Roger Stembel', x: 17, y: 0, hp: 80, order: above(17, 5) },
     },
     confederate: {
-      text: 'Because the way to the gold fields is open, nobody dares to call the river squadron away from the Mississippi: the Livingston stays below the island with the others.',
+      text: 'Because the way to the gold fields of Colorado is open, nobody dares to call the river squadron away from the Mississippi: the Livingston stays below the island with the others.',
       unit: { id: 'c_livingston', side: 'confederate', type: 'gunboat', name: 'CSS Livingston', leader: 'Cmdr. R. F. Pinkney', x: 2, y: 14, hp: 54, order: post(2, 10, 2) },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'mackall', text: 'There is an army in front of me, a gunboat beside me, and a lake behind me. I believe that is everything. General, I surrender.', to: 'pope' },
-      { speaker: 'pope', text: 'I have taken an army, and have hardly lost a man. I wonder that nobody has thought of doing it this way in Virginia.' },
-      { speaker: 'narrator', text: 'On the same two days, at a church called Shiloh, more than twenty-three thousand men are lost. Hardly anybody has room in the newspaper for Island No. 10.' },
+      { speaker: 'mackall', text: 'There is an army in front of me, the river beside me, and a lake behind me, and you have captured Tiptonville. I believe that is everything. General Pope, I surrender.', to: 'pope' },
+      { speaker: 'pope', text: 'I have captured a whole army by going around behind it. I wonder that nobody has thought of doing it this way in Virginia.' },
+      { speaker: 'narrator', text: 'On the same two days in April, at a church in Tennessee called Shiloh, more than twenty-three thousand men were killed, wounded or missing. Hardly any newspaper had room for Island No. 10.' },
     ],
     confederate: [
-      { speaker: 'foote', text: 'I did say so, General. I have it in writing.', to: 'pope' },
-      { speaker: 'mackall', text: 'Tell General Beauregard that the river is still shut. Ask him also for something to eat.' },
-      { speaker: 'narrator', text: 'The road to Tiptonville is still open, and the Mississippi is still closed. The mortars go back to throwing shells at a sandbar.' },
+      { speaker: 'foote', text: 'I did say that Island No. 10 was too strong for my gunboats, General Pope. I have it in writing.', to: 'pope' },
+      { speaker: 'mackall', text: 'Tell General Beauregard in Corinth that we have shut the Mississippi River to the Yankees. Ask him also for something to eat.' },
+      { speaker: 'narrator', text: 'Tiptonville is still Confederate, and the Mississippi is still closed. In the real battle, two gunboats got past the island, General Pope crossed the river, and Mackall surrendered his whole garrison on April 8.' },
     ],
   },
 };

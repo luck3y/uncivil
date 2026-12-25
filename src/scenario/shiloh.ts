@@ -25,7 +25,7 @@ export const SHILOH: Scenario = {
   date: 'April 6-7, 1862',
   dryWoods: true, // the woods really caught fire here, among the wounded
   blurb:
-    "Grant's army is camped at Pittsburg Landing in Tennessee, waiting for Buell to join it. At dawn on a Sunday, Albert Sidney Johnston's " +
+    "Maj. Gen. Ulysses S. Grant's Union army is camped at Pittsburg Landing in Tennessee, waiting for Maj. Gen. Don Carlos Buell's army to join it. At dawn on a Sunday, General Albert Sidney Johnston's " +
     'Confederates come out of the woods in a surprise attack. They have one day to drive Grant into the river before fresh Union troops arrive.',
   history: SHILOH_HISTORY,
   terrainNames: { river: 'Creek', water: 'Tennessee River', town: 'Shiloh Church', objective: 'Pittsburg Landing' },
@@ -169,20 +169,20 @@ export const SHILOH: Scenario = {
 
   briefing: {
     union: [
-      "You command Grant's army, camped between two creeks with its back to the Tennessee River.",
-      'You are outnumbered in front and your camps are scattered. Trade ground for time.',
-      "The sunken road in the middle of the map is the strongest position on the field. Get Prentiss's and Wallace's men into it.",
-      'VICTORY: Hold Pittsburg Landing for 14 turns, or break the Confederate army (reduce it below 28% strength).',
-      'DEFEAT: Lose Pittsburg Landing, or fall below 15% strength.',
-      "The first of Buell's men arrive on turn 10, and six more brigades under Buell and Lew Wallace on turn 11. Then it is your turn to attack.",
+      "You are Maj. Gen. Ulysses S. Grant, and you command the Union army. It is camped between two creeks, with its back to the Tennessee River on the right of the map.",
+      'The Confederates attack from the bottom of the map. They outnumber the men you have there, and your camps are scattered. Fall back slowly toward Pittsburg Landing, in the top right, and make them pay for every tile.',
+      "The sunken road at the Hornet's Nest, in the middle of the map, is the strongest position on the field. Get the men of Brig. Gens. Benjamin Prentiss and W. H. L. Wallace into it.",
+      'VICTORY: If you still hold Pittsburg Landing after 14 turns, or if you reduce the Confederate army below 28% of its strength, then you have won.',
+      'DEFEAT: If you lose Pittsburg Landing, or if your army falls below 15% of its strength, then it will be driven into the river and you will lose.',
+      "The first of Maj. Gen. Don Carlos Buell's men arrive on turn 10, and six more brigades under Buell and Maj. Gen. Lew Wallace on turn 11. Then it is your turn to attack.",
     ],
     confederate: [
-      "You command Albert Sidney Johnston's army. The enemy is camped ahead and does not expect you.",
-      'Strike hard and keep moving. Every hour you spend on one position is an hour for the rest of them to form up.',
-      'The sunken road is a natural trench. Use your guns on it, or go around.',
-      'VICTORY: Seize Pittsburg Landing with infantry (capturing takes two or more turns), or break the Union army (reduce it below 15% strength).',
-      'DEFEAT: Fail to win within 14 turns, or fall below 28% strength.',
-      "Polk's and Breckinridge's men come up on turns 2 and 3. Fresh Union troops reach the field on turns 10 and 11.",
+      "You are General Albert Sidney Johnston, and you command the Confederate army at the bottom of the map. Maj. Gen. Ulysses S. Grant's Union army is camped above you and does not expect you.",
+      'Strike hard and keep moving. Every hour you spend on one position is an hour for the rest of Grant\'s men to form up.',
+      'The sunken road at the Hornet\'s Nest, in the middle of the map, is a natural trench. Use your cannon on it, or go around it.',
+      'VICTORY: If you capture Pittsburg Landing, in the top right, with infantry (it takes two or more turns), or if you reduce the Union army below 15% of its strength, then you have won.',
+      'DEFEAT: If you fail to win within 14 turns, or if your army falls below 28% of its strength, then you will have to retreat and you will lose.',
+      "The men of Maj. Gen. Leonidas Polk and Brig. Gen. John C. Breckinridge come up behind you on turns 2 and 3. Fresh Union troops reach the field on turns 10 and 11.",
     ],
   },
 
@@ -193,7 +193,7 @@ export const SHILOH: Scenario = {
       when: () => true,
       lines: [
         { speaker: 'narrator', text: 'Sunday, April 6, 1862. Before dawn, a Union patrol walks into Confederate pickets in a farm field south of Shiloh Church. The firing spreads.' },
-        { speaker: 'beauregard', text: 'We are a day late, General, and the men have made noise enough to wake the dead. They must know we are here. We should go back to Corinth.' },
+        { speaker: 'beauregard', text: 'We planned to attack yesterday, General Johnston, and our men have made noise enough to wake the dead. The Yankees must know that we are here. We should march back to Corinth, in Mississippi.' },
         { speaker: 'asjohnston', text: "We'll attack. I mean to turn their left, cut them off from the river, and drive them into the creeks.", places: ['Snake Creek', 'Owl Creek'] },
         { speaker: 'peabody', text: "That's no picket fight. Sound the long roll! Get the men out of their tents and into line!", to: '' },
         { speaker: 'sherman', text: "I've said for days there was nothing out there but cavalry. I was wrong. Form on the church!", to: '', places: ['Shiloh Church'] },
@@ -204,9 +204,9 @@ export const SHILOH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'grant', text: 'I heard the guns at breakfast, nine miles down the river. What have we got left to fight with?' },
-        { speaker: 'whlwallace', text: 'My division is coming up, sir. There is an old sunken road in the woods. It makes a fair trench.', places: ["Hornet's Nest"] },
-        { speaker: 'grant', text: 'Then hold it. Lew Wallace is at Crump\'s Landing and Buell is on the way. We only have to last the day.' },
+        { speaker: 'grant', text: 'I heard the guns at breakfast, at my headquarters nine miles down the river, and came by steamboat. What have we got left to fight with?' },
+        { speaker: 'whlwallace', text: 'My division is coming up from its camps by the landing, General Grant. There is an old sunken road in the woods. It makes a fair trench.', places: ["Hornet's Nest"] },
+        { speaker: 'grant', text: 'Then hold that road, General. Lew Wallace\'s division is five miles away at Crump\'s Landing, and General Buell\'s army is on its way to join us. We only have to last the day.' },
       ],
     },
     {
@@ -214,8 +214,8 @@ export const SHILOH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2,
       lines: [
-        { speaker: 'polk', text: 'First Corps is coming up behind you. The roads are narrow and the brigades are tangled, but we are here.' },
-        { speaker: 'hardee', text: 'Put them in wherever the line is thin. There is no time to sort them out.' },
+        { speaker: 'polk', text: 'My First Corps is coming up behind you, General Hardee. The roads are narrow and the brigades are tangled, but we are here.' },
+        { speaker: 'hardee', text: 'Put your brigades in wherever my line is thin, General Polk. There is no time to sort them out.' },
       ],
     },
     {
@@ -223,8 +223,8 @@ export const SHILOH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3,
       lines: [
-        { speaker: 'breckinridge', text: 'The Reserve is up. Kentuckians, Missourians, Tennesseans, Mississippians. Where do you want us?' },
-        { speaker: 'asjohnston', text: 'On the right, toward the river. That is where we win this.', places: ['Peach Orchard'] },
+        { speaker: 'breckinridge', text: 'The Reserve Corps is up, General Johnston: men from Kentucky, Missouri, Tennessee and Mississippi. Where do you want us?' },
+        { speaker: 'asjohnston', text: 'Attack through the Peach Orchard, General Breckinridge, and then up along the river to Pittsburg Landing. That is where we win this battle.', places: ['Peach Orchard'] },
       ],
     },
     {
@@ -235,8 +235,8 @@ export const SHILOH: Scenario = {
         { speaker: 'narrator', text: 'The musket balls come through the thickets so fast that the men say it sounds like a nest of hornets. The name will stick.' },
         unit(s, 'u_peabody') || unit(s, 'u_miller')
           ? { speaker: 'prentiss', text: "General Grant says to hold this road at all hazards. So that's what we'll do.", places: ["Hornet's Nest"] }
-          : { speaker: 'whlwallace', text: "They have to cross that open field to get to us. Let them come.", places: ["Hornet's Nest"] },
-        { speaker: 'bragg', text: 'Send the brigades in again. They will break.' },
+          : { speaker: 'whlwallace', text: "The Confederates have to cross an open field to get to this road. Let them come.", places: ["Hornet's Nest"] },
+        { speaker: 'bragg', text: 'Attack the sunken road again. The Yankees in it will break.' },
       ],
     },
     {
@@ -246,7 +246,7 @@ export const SHILOH: Scenario = {
       lines: [
         { speaker: 'asjohnston', text: "I'll lead this one myself. Men, they are stubborn. We must use the bayonet!" },
         { speaker: 'narrator', text: 'About 2:30 PM, near the Peach Orchard, General Johnston is hit behind the knee. He has sent his surgeon away to help wounded men. He bleeds to death within minutes.' },
-        { speaker: 'beauregard', text: 'The command is mine, then. Keep his death from the men, and press the attack.' },
+        { speaker: 'beauregard', text: 'Then I command this army now. Do not tell the men that General Johnston is dead. Keep attacking, and capture Pittsburg Landing.' },
       ],
     },
     {
@@ -254,8 +254,8 @@ export const SHILOH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 9 && side(s, 'confederate').some((u) => u.type === 'artillery' || u.type === 'horse'),
       lines: [
-        { speaker: 'ruggles', text: "Infantry alone won't shift them. Bring me every gun you can find. Fifty, if there are fifty.", places: ["Hornet's Nest"] },
-        { speaker: 'webster', text: 'General Grant, the siege guns are in line above the landing. If they get this far, they get all of it at once.', to: 'grant' },
+        { speaker: 'ruggles', text: "Infantry alone won't drive the Yankees out of the Hornet's Nest. Bring me every cannon you can find, and fire them all at it. Fifty, if there are fifty.", places: ["Hornet's Nest"] },
+        { speaker: 'webster', text: 'General Grant, I have put our big siege guns in line above Pittsburg Landing. If the Confederates get this far, they get all of it at once.', to: 'grant' },
       ],
     },
     {
@@ -263,8 +263,8 @@ export const SHILOH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && !!unit(s, 'u_ammen'),
       lines: [
-        { speaker: 'buell', text: 'Nelson\'s men are coming off the boats, through a crowd of runaways under the bluff. Your army looks beaten, General Grant.', places: ['Pittsburg Landing'] },
-        { speaker: 'grant', text: 'It has been a hard day. Put them on the left, by the ravine. We attack in the morning.', places: ['Dill Branch'] },
+        { speaker: 'buell', text: 'Nelson\'s men are coming off the boats, through a crowd of runaways under the bluff. My army has come in time, but yours looks beaten, General Grant.', places: ['Pittsburg Landing'] },
+        { speaker: 'grant', text: 'It has been a hard day, General Buell. Put General Nelson\'s men behind the Dill Branch, below the landing. We attack in the morning.', places: ['Dill Branch'] },
       ],
     },
     {
@@ -272,9 +272,9 @@ export const SHILOH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 11 && !!unit(s, 'c_forrest'),
       lines: [
-        { speaker: 'forrest', text: "My scouts watched the landing all night. They're ferrying over thousands of fresh men. Hit them now, or get off this field." },
-        { speaker: 'hardee', text: 'Take it to General Beauregard, Colonel.' },
-        { speaker: 'narrator', text: 'In the dark and the rain, Forrest never found Beauregard. His warning went no further.' },
+        { speaker: 'forrest', text: "General Hardee, my scouts watched Pittsburg Landing all night. The Yankees are ferrying over thousands of fresh men. We must attack them now, or get off this field." },
+        { speaker: 'hardee', text: 'Only General Beauregard can order that, Colonel Forrest. Go and tell him.' },
+        { speaker: 'narrator', text: 'In the real battle, Colonel Forrest looked for General Beauregard in the dark and the rain and never found him. His warning went no further.' },
       ],
     },
     {
@@ -283,7 +283,7 @@ export const SHILOH: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 11,
       lines: [
         { speaker: 'narrator', text: 'Monday, April 7. It has rained all night on the living and the wounded. In the gray light, the Union line starts forward.' },
-        { speaker: 'lewwallace', text: 'Third Division, on the right. We took the wrong road yesterday. Today we make up for it.' },
+        { speaker: 'lewwallace', text: 'The Third Division is here from Crump\'s Landing, General Grant. We took the wrong road yesterday, and missed the whole day\'s fighting. Today we make up for it.' },
         { speaker: 'grant', text: 'Whichever side attacks first today will win it. Go and take back our camps.' },
       ],
     },
@@ -292,8 +292,8 @@ export const SHILOH: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
-        { speaker: 'bragg', text: "We're on the bluff! One more push and they go into the river!", places: ['Pittsburg Landing'] },
-        { speaker: 'grant', text: 'Every man who can stand, to the landing. Now!' },
+        { speaker: 'bragg', text: "We are capturing Pittsburg Landing! Hold it one more turn, and Grant's army has nowhere to go but the river!", places: ['Pittsburg Landing'] },
+        { speaker: 'grant', text: 'Every man who can stand, to Pittsburg Landing! Drive them off it, now!' },
       ],
     },
     {
@@ -302,7 +302,7 @@ export const SHILOH: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 13,
       lines: [
         { speaker: 'beauregard', text: 'We are like a lump of sugar soaked with water: still whole, but ready to fall apart. How long can we go on?' },
-        { speaker: 'bragg', text: 'Not long, General. The men have fought for two days on almost nothing.' },
+        { speaker: 'bragg', text: 'Not long, General Beauregard. The men have fought for two days on almost nothing to eat.' },
       ],
     },
     {
@@ -310,8 +310,8 @@ export const SHILOH: Scenario = {
       trigger: 'afterAction',
       when: (s) => left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'hurlbut', text: 'Half my division is gone, and there are thousands hiding under the bluff who will not come out.', places: ['Pittsburg Landing'] },
-        { speaker: 'grant', text: "Then we fight with the half that's here." },
+        { speaker: 'hurlbut', text: 'Half my division is gone, General Grant, and there are thousands of our men hiding under the river bank who will not come out and fight.', places: ['Pittsburg Landing'] },
+        { speaker: 'grant', text: "Then we fight with the half that is here, General Hurlbut." },
       ],
     },
     {
@@ -319,19 +319,19 @@ export const SHILOH: Scenario = {
       trigger: 'afterAction',
       when: (s) => left(s, 'confederate') < 0.45,
       lines: [
-        { speaker: 'breckinridge', text: 'My brigades are down to the size of regiments. We can cover a retreat, but not much more.' },
-        { speaker: 'beauregard', text: 'Hold the line a little longer. The army must come off in good order.' },
+        { speaker: 'breckinridge', text: 'My brigades are down to the size of regiments, General Beauregard. We can cover a retreat to Corinth, but not much more.' },
+        { speaker: 'beauregard', text: 'Hold the line a little longer, General Breckinridge. The army must come off in good order, if it has to.' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: "Because Island No. 10 has fallen, nobody has to watch the Mississippi, and Halleck sends Grant every regiment he can find: Veatch's brigade joins Hurlbut near the landing.",
+      text: "Because Island No. 10 has fallen, nobody has to watch the Mississippi, and General Halleck sends General Grant every regiment he can find: Colonel James Veatch's brigade joins General Hurlbut near Pittsburg Landing.",
       unit: { id: 'u_veatch', side: 'union', type: 'infantry', name: '2nd Brigade (Veatch)', leader: 'Col. James Veatch', x: 12, y: 5, order: { kind: 'defend', x: 8, y: 6, radius: 2, untilTurn: 11 } },
     },
     confederate: {
-      text: "Because Island No. 10 still holds, the guns and rifles meant for the river can go to Corinth: Bushrod Johnson's brigade is armed in time to march with the first wave.",
+      text: "Because Island No. 10 still holds, the guns and rifles meant for the river can go to Corinth: General Bushrod Johnson's brigade is armed in time to march with the first wave.",
       unit: { id: 'c_bjohnson', side: 'confederate', type: 'infantry', name: '1st Brigade (B. Johnson)', leader: 'Brig. Gen. Bushrod Johnson', x: 4, y: 12, hp: 83 },
     },
   },
@@ -339,12 +339,13 @@ export const SHILOH: Scenario = {
   outro: {
     union: [
       { speaker: 'grant', text: 'The field is ours, and so are our camps. But I have given up any idea of saving the Union except by complete conquest.' },
-      { speaker: 'beauregard', text: 'Back to Corinth. Breckinridge will hold the road behind us.' },
+      { speaker: 'beauregard', text: 'The army goes back to Corinth. General Breckinridge will hold the road behind us.' },
       { speaker: 'narrator', text: 'This is how the real battle ended. Nearly 24,000 men were killed, wounded or missing in two days, making it the bloodiest battle America had seen. Nobody expected a short war any longer.' },
     ],
     confederate: [
-      { speaker: 'beauregard', text: "The landing is ours, and Grant's army with it. Tennessee is open again." },
-      { speaker: 'grant', text: 'Get whatever boats you can across the river. Buell will have to finish this.' },
+      { speaker: 'beauregard', text: "General Grant's army is beaten, and it has its back to the river. Tennessee is open to us again." },
+      { speaker: 'grant', text: 'Get as many men as the boats will hold across the river. General Buell will have to finish this.' },
+      { speaker: 'narrator', text: 'In the real battle, General Grant held Pittsburg Landing on the first day. General Buell\'s army crossed the river that night, and on the second day the two of them drove the Confederates back to Corinth.' },
     ],
   },
 };

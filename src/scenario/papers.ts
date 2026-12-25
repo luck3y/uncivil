@@ -24,10 +24,14 @@ export interface BattlePapers {
   realWinner: Side | 'neither';
   /** By winning side. The tutorial has no battle to report, only the history. */
   won?: Record<Side, PaperStory>;
-  history: PaperStory & { losses: string };
-  /** Printed with the report of that side's win. The history uses the real winner's, or the other side's if nobody won. */
+  /** `picture`: whose picture fits this headline, if not the winner's. */
+  history: PaperStory & { losses: string; picture?: Side };
+  /** Printed with the report of that side's win. For the history, see `realPicture`. */
   pictures: Partial<Record<Side, PaperPicture>>;
 }
+
+/** The picture for what really happened: the one that fits the headline, or else the winner's, or the Union's if nobody won. */
+export const realPicture = ({ history, realWinner, pictures }: BattlePapers): PaperPicture | undefined => pictures[history.picture ?? (realWinner === 'neither' ? 'union' : realWinner)];
 
 const wiki = (page: string) => `https://en.wikipedia.org/wiki/${page}`;
 
@@ -144,18 +148,19 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'LYON ROARS!',
         deck: 'Five thousand men beat twelve thousand before breakfast.',
-        text: "General Lyon was told to go back, and he went forward. He marched all night and fell upon the enemy's camps at dawn from two sides. The rebels were frying their bacon. Our men ate it.\n\nThe enemy charged the hill above the creek again and again. Captain Totten's guns met them every time. Missouri belongs to the Union, and it is going to stay there.",
+        text: "General Nathaniel Lyon was told that he might have to retreat from Springfield, and he went forward. He marched all night and fell upon the enemy's camps at dawn from two sides. The rebels were frying their bacon. Our men ate it.\n\nThe enemy charged the hill above the creek again and again. Captain Totten's guns met them every time. Missouri belongs to the Union, and it is going to stay there.",
       },
       confederate: {
         headline: 'VICTORY AT OAK HILLS!',
-        deck: "Lyon's army is beaten, and Missouri is awake.",
-        text: "They came at dawn like thieves, from two sides at once. Their Colonel Sigel came in at the back door, and went out again faster than he came. Our Louisiana men have his cannon.\n\nThen the farm boys of Missouri went up the hill, with shotguns and hunting rifles, and some with nothing but rocks. At half past eleven there was nobody left on it but us.",
+        deck: "General Lyon's army is beaten, and Missouri is awake.",
+        text: "General Lyon's Yankees came to our camps on Wilson's Creek at dawn like thieves, from two sides at once. Their Colonel Franz Sigel came in at the back door, and went out again faster than he came. Our Louisiana men have his cannon.\n\nThen General Sterling Price, who was Governor of Missouri before he was a soldier, led his farm boys up the hill with shotguns and hunting rifles, and some with nothing but rocks. A bullet hit him in the side, and he went on. By noon the Yankees were on the road to Springfield.",
       },
     },
     history: {
+      picture: 'union',
       headline: 'LYON IS DEAD',
       deck: 'The first Union general was killed in battle, and his army gave up the hill.',
-      text: "Lyon surprised an army twice as large as his own. But Sigel took a Louisiana regiment in gray for friends from Iowa, and his column was destroyed. On Bloody Hill three attacks failed. Lyon was killed leading a counterattack. With hardly any cartridges left, Major Sturgis marched away.\n\nOne man in four of Lyon's army had fallen. The South held the corner of Missouri for a few months, but the state never left the Union.",
+      text: "At dawn on August 10, 1861, General Nathaniel Lyon surprised a Southern army twice as large as his own at Wilson's Creek, Missouri. But Colonel Franz Sigel, who attacked from the south, took a Louisiana regiment in gray for friends from Iowa, and his force was destroyed. On Bloody Hill three Southern attacks failed. Lyon was killed leading a counterattack. With hardly any cartridges left, Major Sturgis marched away.\n\nOne man in four of Lyon's army had fallen. The South held the corner of Missouri for a few months, but the state never left the Union.",
       losses: 'Killed, wounded and missing: Union about 1,320, Southern about 1,220.',
     },
     pictures: {
@@ -171,18 +176,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'THE NAVY TAKES A FORT!',
         deck: 'Four ironclads silence Fort Henry before the army can find it. The Tennessee River is open.',
-        text: "Flag Officer Foote steamed up to the guns of Fort Henry and kept on steaming until they stopped. General Tilghman has surrendered, with his coat off. The officer sent to receive him was rowed in through the front gate.\n\nGeneral Grant's army came up soon after, brown to the waist, and is said to have been very civil about it. There is another fort twelve miles off. The army has asked if it may have that one.",
+        text: "Flag Officer Foote steamed up the Tennessee River to the guns of Fort Henry and kept on steaming until they stopped. The Confederate commander, General Tilghman, has surrendered, with his coat off. The river is so high that the officer sent to receive him was rowed in through the front gate.\n\nGeneral Grant's army came up soon after, brown to the waist, and is said to have been very civil about it. There is another Confederate fort, Donelson, twelve miles off. The army has asked if it may have that one.",
       },
       confederate: {
         headline: 'THE GARRISON IS SAFE!',
         deck: 'General Tilghman and a handful of gunners hold off a fleet, and the regiments are away.',
-        text: "Fort Henry was built where the Tennessee River likes to go in the spring, and this week it went there. General Tilghman kept an iron fleet busy with a few old guns while Colonel Heiman led the regiments out through the water.\n\nThey are on their way to Fort Donelson, which stands on a hill. The men left their blankets and their cooking pots behind. They ask readers who have either to send them there.",
+        text: "Fort Henry was built where the Tennessee River likes to go in the spring, and this week it went there. General Tilghman kept the Union ironclads busy with a few old guns while Colonel Heiman led the regiments out through the water.\n\nThey are on their way to Fort Donelson, which stands on a hill. The men left their blankets and their cooking pots behind. They ask readers who have either to send them there.",
       },
     },
     history: {
       headline: 'FORT HENRY SURRENDERS TO THE NAVY',
       deck: 'It took an hour and a quarter, and the river had already begun the work.',
-      text: "On February 6, 1862, Andrew Foote's four ironclads closed in on Fort Henry, with three wooden gunboats behind them. Most of the fort stood in water. General Lloyd Tilghman had sent nearly all of his men to Fort Donelson, and stayed with a company of gunners to give them time.\n\nA shot burst a boiler of the Essex and scalded dozens of men, her captain among them. But in the fort the best guns were soon out of action, and Tilghman lowered the flag himself. Grant's infantry, stuck in the mud, missed the battle.\n\nThe Tennessee was open as far as Alabama, and three gunboats went there at once. Ten days later Fort Donelson fell too, and most of the men who had got away from Fort Henry were taken there.",
+      text: "On February 6, 1862, Andrew Foote's four ironclads closed in on Fort Henry, with three wooden gunboats behind them. Most of the fort stood in water. General Lloyd Tilghman had sent nearly all of his men to Fort Donelson, and stayed with a company of gunners to give them time.\n\nA shot burst a boiler of the Essex and scalded dozens of men, her captain among them. But in the fort the best guns were soon out of action, and Tilghman lowered the flag himself. Grant's infantry, stuck in the mud, missed the battle.\n\nThe Tennessee was open as far as Alabama, and three gunboats went there at once. Ten days later Fort Donelson, on the Cumberland River, fell too, and most of the men who had got away from Fort Henry were taken there.",
       losses: 'Killed, wounded and missing: Union about 40, Confederate 79. Counts differ.',
     },
     pictures: {
@@ -198,18 +203,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'UNCONDITIONAL SURRENDER!',
         deck: 'General Grant bags a whole rebel army.',
-        text: "Ring the bells! Fort Donelson is ours, with all of its cannon and thousands of prisoners. The enemy came out of his trenches to run away to Nashville. General Grant noticed it, and went in by the other door.\n\nOld General Smith rode up the hill in front of his boys with his hat on his sword. A good many readers have sent General Grant cigars. He used to smoke a pipe.",
+        text: "Ring the bells! Fort Donelson, in Tennessee, is ours, with all of its cannon and thousands of prisoners. The Confederates came out of their trenches to get away to Nashville. General Grant noticed it, and went in by the other door.\n\nOld General Charles F. Smith rode up the hill in front of his boys with his hat on his sword. A good many readers have sent General Grant cigars. He used to smoke a pipe.",
       },
       confederate: {
         headline: 'THE TRAP IS BROKEN!',
-        deck: "The army of Fort Donelson marches out over Grant's right.",
+        deck: "The army of Fort Donelson breaks through General Grant's lines and marches for Nashville.",
         text: "General Grant had our men in a sack, and forgot to tie it. At dawn on Saturday they came out of the trenches with a yell that was heard in Dover. By the afternoon the road to Nashville was open.\n\nColonel Forrest has had his horse shot under him, and is looking for another one. General Grant was visiting a gunboat at the time. We hope that he had a pleasant breakfast.",
       },
     },
     history: {
       headline: 'THE DOOR STOOD OPEN',
       deck: 'The breakout worked, and then everybody went back inside.',
-      text: "By noon Pillow and Buckner had opened the road to Nashville. Then Pillow ordered the men back to their trenches. Grant saw that the enemy must be weak elsewhere, and sent C. F. Smith to take the trenches on the other side.\n\nThat night Generals Floyd and Pillow fled, and left Buckner to surrender to his old friend Grant. Forrest rode out through an icy creek. Nashville fell nine days later.",
+      text: "At dawn on February 15, 1862, the Confederates in Fort Donelson attacked the Union army around them. By noon Generals Pillow and Buckner had opened the road to Nashville. Then Pillow ordered the men back to their trenches. General Grant saw that the enemy must be weak elsewhere, and sent General Charles F. Smith to take the trenches at the other end.\n\nThat night Generals Floyd and Pillow fled, and left Buckner to surrender to his old friend Grant. Forrest rode out through an icy creek. Nashville fell nine days later.",
       losses: 'Killed, wounded and missing: Union about 2,700, Confederate about 13,850, most of them prisoners.',
     },
     pictures: {
@@ -225,7 +230,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'MISSOURI IS SAVED!',
         deck: 'Our army attacked from behind, and turns around. General Sigel aims the guns himself.',
-        text: "General Curtis had prepared a splendid line of trenches in Arkansas, facing south. The enemy came from the north. The General turned his army about and fought two days with his back to his own front door.\n\nThe rebels lost two generals within the hour, and nobody told the rest of their men who was in command. Elkhorn Tavern is ours again. The antlers are still on the roof. The family has come up from the cellar, and would like to know who is going to pay for the fence.",
+        text: "General Samuel Curtis had prepared a splendid line of trenches in Arkansas, facing south. The enemy came from the north. The General turned his army about and fought two days with his back to his own front door.\n\nThe rebels lost two generals within the hour, and nobody told the rest of their men who was in command. Elkhorn Tavern is ours again. The antlers are still on the roof. The family has come up from the cellar, and would like to know who is going to pay for the fence.",
       },
       confederate: {
         headline: 'VAN DORN BEHIND THEM!',
@@ -236,7 +241,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     history: {
       headline: 'PEA RIDGE, OR ELKHORN TAVERN',
       deck: 'It was the battle that kept Missouri in the Union.',
-      text: "Van Dorn marched around Curtis by night and attacked from the north on March 7, in two halves with a mountain between them. Near Leetown, McCulloch and McIntosh were killed within minutes and Hébert was captured, and their division fell apart. At Elkhorn Tavern, Price drove Carr back until dark.\n\nVan Dorn's ammunition wagons had been sent the wrong way. On March 8 Sigel massed twenty-one guns, the whole Union line went forward, and the Confederates left by the Huntsville Road. They never seriously threatened Missouri again until 1864.",
+      text: "General Earl Van Dorn marched around General Samuel Curtis's Union army by night and attacked it from the north on March 7, 1862, in two halves with a mountain between them. Near Leetown, Generals McCulloch and McIntosh were killed within minutes and Colonel Hébert was captured, and their division fell apart. At Elkhorn Tavern, General Price drove Colonel Carr back until dark.\n\nVan Dorn's ammunition wagons had been sent the wrong way. On March 8 General Sigel massed twenty-one cannon, the whole Union line went forward, and the Confederates left by the Huntsville Road. They never seriously threatened Missouri again until 1864.",
       losses: 'Killed, wounded and missing: Union 1,384, Confederate about 2,000.',
     },
     pictures: {
@@ -306,18 +311,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'ISLAND No. 10 IS TAKEN!',
         deck: 'A gunboat dressed as a haystack slips past in a thunderstorm. An army surrenders.',
-        text: "The Carondelet has passed the strongest battery on the Mississippi in the middle of the night, with a coal barge on one side, hay on the other, and both of her chimneys on fire. Commander Walke had hoped not to be noticed.\n\nGeneral Pope then crossed the river behind the enemy, who had one road and found him on it. The General has sent this newspaper a full account of his victory, and another one in case the first is lost.",
+        text: "The gunboat Carondelet has passed Island No. 10, the strongest Confederate battery on the Mississippi River, in the middle of the night, with a coal barge on one side, hay on the other, and both of her chimneys on fire. Commander Walke had hoped not to be noticed.\n\nGeneral John Pope's army then crossed the river behind the enemy, who had one road to get away on and found General Pope on it. The General has sent this newspaper a full account of his victory, and another one in case the first is lost.",
       },
       confederate: {
         headline: 'THE RIVER IS STILL SHUT!',
-        deck: 'Gunboats and mortars go home. Pope is left standing on the wrong bank.',
+        deck: 'The Union gunboats and mortars go home. General Pope is left standing on the wrong bank.',
         text: "The Yankees have thrown shells at Island No. 10 for three weeks, and have damaged it, but not so that anybody could tell. It is a sandbar. General Mackall reports that it is as good as new.\n\nThe enemy also dug a canal twelve miles long through a forest to get around us. It is a very fine canal. It has turned out too shallow for his gunboats, and we thank him for improving Missouri.",
       },
     },
     history: {
       headline: 'POPE TAKES AN ARMY',
       deck: 'One gunboat got past the island, and the garrison was lost.',
-      text: "New Madrid fell on March 14, but the island stopped the gunboats, and without them Pope's army could not cross. On the night of April 4, in a storm, Henry Walke ran the Carondelet past the batteries. The Pittsburg followed two nights later.\n\nOn April 7 the army crossed. Mackall's men tried to get away through Tiptonville, found Pope there first, and surrendered early on April 8. The same two days saw the battle of Shiloh, and few people noticed anything else.",
+      text: "General John Pope took New Madrid, Missouri, on March 14, 1862, but Island No. 10 stopped the Union gunboats, and without them his army could not cross the Mississippi River. On the night of April 4, in a storm, Commander Henry Walke ran the gunboat Carondelet past the batteries. The Pittsburg followed two nights later.\n\nOn April 7 the army crossed. General William Mackall's Confederates tried to get away through Tiptonville, found Pope there first, and surrendered early on April 8. The same two days saw the battle of Shiloh, and few people noticed anything else.",
       losses: 'The whole campaign: Union 23 killed, 50 wounded and 5 missing. Confederate about 30 killed and wounded, and between 4,500 and 7,000 captured.',
     },
     pictures: {
@@ -333,7 +338,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'GRANT HOLDS AT SHILOH!',
         deck: 'A surprise attack on the Tennessee River is beaten off.',
-        text: "The Confederates came out of the woods at breakfast time and fell on General Grant's camps. The fighting was as hard as any on this continent, but Pittsburg Landing is in Union hands and the attackers are going back to Corinth.\n\nThe joy is mixed with horror. The lists of dead are so long that the telegraph cannot keep up with them.",
+        text: "The Confederates came out of the woods at breakfast time and fell on General Grant's camps. The fighting was as hard as any on this continent, but Pittsburg Landing is in Union hands and the attackers are going back to Corinth, Mississippi.\n\nThe joy is mixed with horror. The lists of dead are so long that the telegraph cannot keep up with them.",
       },
       confederate: {
         headline: 'GRANT CRUSHED AT SHILOH!',
@@ -344,7 +349,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     history: {
       headline: 'GRANT STRIKES BACK',
       deck: 'Nearly beaten on Sunday, Grant won the field on Monday.',
-      text: "The Confederates did drive Grant's men back almost to the river on the first day. But stubborn stands like the one at the Hornet's Nest cost them hours, and their commander, Albert Sidney Johnston, was killed leading a charge.\n\nThat night Buell's army came across the river. In the morning Grant attacked, and by afternoon Beauregard was retreating to Corinth.\n\nMore Americans fell in those two days than in all the country's earlier wars together.",
+      text: "At dawn on April 6, 1862, the Confederates surprised General Grant's army in its camps, and by evening they had driven it back almost to the Tennessee River. But stubborn stands like the one in the sunken road at the Hornet's Nest cost them hours, and their commander, General Albert Sidney Johnston, was killed leading a charge.\n\nThat night General Don Carlos Buell's Union army came across the river. In the morning Grant attacked, and by afternoon General Beauregard, who had taken Johnston's place, was retreating to Corinth, Mississippi.\n\nMore Americans fell in those two days than in all the country's earlier wars together.",
       losses: 'Killed, wounded and missing: Union about 13,000, Confederate about 10,700.',
     },
     pictures: {
@@ -387,12 +392,12 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'REBEL RAMS DRIVEN OFF!',
         deck: 'Eight steamboats attack one ironclad before breakfast. She is still there.',
-        text: "The Cincinnati was attacked on Saturday morning by the entire rebel river fleet, which had been told that she was alone. She was, for about twenty minutes. Then the rest of the flotilla came down the river, one at a time and each in a worse temper than the last.\n\nCommander Stembel's ship has several new windows. Captain Davis has been in command since Friday. He says that he expects the rest of the week to be quieter.",
+        text: "The Union ironclad Cincinnati was attacked on Saturday morning, on the Mississippi River above Fort Pillow, by the entire rebel river fleet, which had been told that she was alone. She was, for about twenty minutes. Then the rest of the flotilla came down the river, one at a time and each in a worse temper than the last.\n\nCommander Stembel's ship has several new windows. Captain Charles Davis has been in command of the flotilla since Friday. He says that he expects the rest of the week to be quieter.",
       },
       confederate: {
         headline: 'YANKEE IRONCLAD SUNK!',
-        deck: "Montgomery's steamboats do with their bows what forts could not do with their guns.",
-        text: "They said that nothing on the river could sink an ironclad. Captain Montgomery, who has been a steamboat man all his life, has spent years trying not to run into things, and wondered what would happen if he stopped trying.\n\nThe Cincinnati is on the bottom. Her chimneys can be seen from the bank. General Thompson went along to watch, and says that he has never enjoyed a collision so much.",
+        deck: "Captain Montgomery's steamboats do with their bows what forts could not do with their guns.",
+        text: "They said that nothing on the river could sink an ironclad. Captain Montgomery, who has been a steamboat man all his life, has spent years trying not to run into things, and wondered what would happen if he stopped trying.\n\nThe Cincinnati is on the bottom of the Mississippi above Fort Pillow. Her chimneys can be seen from the bank. General Jeff Thompson of Missouri went along to watch, and says that he has never enjoyed a collision so much.",
       },
     },
     history: {
@@ -468,18 +473,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'MEMPHIS IS OURS!',
         deck: 'The rebel fleet wiped out before breakfast. The citizens had good seats.',
-        text: "The Mississippi is open to Vicksburg. At sunrise on Friday the enemy's cottonclads came out in front of the city, and by half past seven there was hardly one of them left.\n\nMuch of this was done by Colonel Ellet, a builder of bridges, whose vessels carry no guns and simply run into people. The Navy wishes it to be known that it was also there.",
+        text: "The Mississippi is open to Vicksburg. At sunrise on Friday the enemy's cottonclads came out in front of the city, and by half past seven there was hardly one of them left.\n\nMuch of this was done by Colonel Charles Ellet, a builder of bridges, whose vessels carry no guns and simply run into people. The Navy wishes it to be known that it was also there.",
       },
       confederate: {
         headline: 'COTTON CONQUERS IRON!',
         deck: 'The River Defense Fleet beats five ironclads and saves Memphis.',
-        text: "Captain Montgomery and his steamboat men have beaten the Yankee fleet in full view of the city. Ladies on the bluff waved handkerchiefs. Several of the enemy's boats are now part of the river.\n\nThe captains attribute their success to not having taken orders from anyone. The generals have asked that this not be printed. Persons with coal to sell should apply at the landing, soon.",
+        text: "Captain James Montgomery and his steamboat men have beaten the Yankee fleet in full view of Memphis. Ladies on the bluff waved handkerchiefs. Several of the enemy's boats are now part of the river.\n\nThe captains attribute their success to not having taken orders from anyone. The generals have asked that this not be printed. Persons with coal to sell should apply at the landing, soon.",
       },
     },
     history: {
       headline: 'SEVEN BOATS OUT OF EIGHT',
       deck: 'In less than two hours the Confederacy lost its river fleet.',
-      text: "With no coal to escape, eight cottonclads met five ironclads and Ellet's rams in front of Memphis. The Queen of the West sank the Colonel Lovell, and was rammed herself. In the confusion two Confederate boats seem to have hit each other. Only the General Earl Van Dorn got away.\n\nThe city surrendered before noon. Neither fleet had one commander: the rams took no orders from the navy, and the cottonclads took none from anyone.",
+      text: "On June 6, 1862, with no coal to escape, eight Confederate cottonclads (steamboats with cotton bales for armor) met five Union ironclads and Colonel Charles Ellet's unarmed rams in front of Memphis. The Queen of the West sank the Colonel Lovell, and was rammed herself. In the confusion two Confederate boats seem to have hit each other. Only the General Earl Van Dorn got away.\n\nThe city surrendered before noon. Neither fleet had one commander: the rams took no orders from the navy, and the cottonclads took none from anyone.",
       losses: 'Union: 1 mortally wounded. Confederate: about 100 killed or wounded and 150 captured.',
     },
     pictures: {
@@ -531,6 +536,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       },
     },
     history: {
+      picture: 'confederate',
       headline: 'IT WAS NOT WAR, IT WAS MURDER',
       deck: 'Three waves of attacks failed against the Union guns, and McClellan retreated regardless.',
       text: "General Lee hoped to break the Union line with cannon, but his batteries came up one at a time and were wrecked one at a time. His order told fifteen brigades to charge when they heard one of them yell. Hours later, some reports that the enemy was leaving, and a yell, set them going, a few at a time.\n\nNone reached the guns. General Fitz John Porter wanted to march on Richmond. General McClellan marched to the river, and the Seven Days were over. Lee had saved his capital, and lost some twenty thousand men doing it.",
@@ -747,6 +753,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       },
     },
     history: {
+      picture: 'union',
       headline: 'BUTCHERY AT THE STONE WALL',
       deck: 'It was one of the most one-sided battles of the war.',
       text: "General Meade's Union division broke into General Jackson's line in the south, at Prospect Hill, but nobody was sent to help it, and it was driven out again. In the north, seven divisions attacked the stone wall at Marye's Heights, one brigade after the other. No Union soldier reached it.\n\nThousands of wounded lay on the field through a freezing night. General Burnside took his army back over the Rappahannock River two days later, and lost his command in January. \"If there is a worse place than hell, I am in it,\" said President Lincoln.",
@@ -855,6 +862,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       },
     },
     history: {
+      picture: 'union',
       headline: 'GRANT IS THROWN BACK',
       deck: 'A great assault failed, and the siege of Vicksburg began.',
       text: "On May 22, 1863, after a night of shelling, three Union corps attacked the forts of Vicksburg at the same hour. Sherman was stopped at the Stockade Redan, and McPherson on the Jackson Road, where the ladders were too short. A few men of the 22nd Iowa got into the Railroad Redoubt.\n\nGeneral McClernand reported that he held two forts, and Grant sent everybody in again. It only added to the losses. He never forgave McClernand, and sent him home in June.\n\nThen the army began to dig. The town and its garrison held out until July 4.",
@@ -936,6 +944,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       },
     },
     history: {
+      picture: 'union',
       headline: 'THE GREAT CAVALRY BATTLE',
       deck: 'Stuart held the field, but the Union cavalry had come of age.',
       text: "General Buford's Union horsemen crossed the Rappahannock at Beverly's Ford in the fog, at half past four. General Gregg's crossed at Kelly's Ford two hours late, and found their way around to Fleetwood Hill, behind General Stuart, about 11 o'clock. A single howitzer, a short cannon, held them off until help came, and the hill changed hands again and again.\n\nNear sunset General Pleasonton took his men back over the river. Stuart had kept the field, but as one of his own officers wrote, the battle made the Federal cavalry.\n\nA week later Lee's army marched north, toward Pennsylvania.",
@@ -1017,6 +1026,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       },
     },
     history: {
+      picture: 'union',
       headline: 'THE FORT HOLDS, AND NOBODY ASKS AGAIN IF THEY WILL FIGHT',
       deck: 'Colonel Shaw and a third of the Union attackers were lost at Battery Wagner.',
       text: "At dusk on July 18, 1863, the 54th Massachusetts led two brigades up the beach at Battery Wagner. The men got onto the wall and fought there hand to hand. Colonel Shaw was killed on top of it, and Sergeant William Carney, shot four times, brought the flag back.\n\nOther regiments held one corner of the fort for more than an hour, but no help came. General Strong and Colonel Putnam were lost. The fort was given up in September, after sixty days of shelling. What the 54th had done went round the whole North, and by the end of the war about 180,000 Black men had joined the army.",
@@ -1044,6 +1054,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       },
     },
     history: {
+      picture: 'union',
       headline: 'THE ROCK OF CHICKAMAUGA',
       deck: 'Thomas saved the Union army, but the battle was lost.',
       text: "On the second day a mistaken order pulled a Union division out of the line, just as Longstreet attacked at that very spot. A third of the army fled, and Rosecrans with it.\n\nGeorge Thomas gathered what was left on Snodgrass Hill and held it all afternoon. He slipped away at dusk.\n\nBragg did not follow. He shut the beaten army up in Chattanooga instead, and tried to starve it out.",
@@ -1071,6 +1082,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       },
     },
     history: {
+      picture: 'confederate',
       headline: 'UP MISSIONARY RIDGE!',
       deck: "Without orders, Thomas's men stormed the hill and won the battle.",
       text: "Hooker's men took Lookout Mountain in the fog on November 24. Next day Sherman attacked the north end of the ridge and got nowhere against Patrick Cleburne.\n\nThen Thomas's men were told to take the rifle pits at the foot of the ridge. They were under fire there, so they kept going, straight up. Bragg's line broke in about an hour.\n\nBragg resigned, and in spring the Union army set out for Atlanta.",
@@ -1260,6 +1272,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       },
     },
     history: {
+      picture: 'union',
       headline: 'GRANT REGRETS IT',
       deck: 'A hopeless attack cost Grant thousands of men in less than an hour.',
       text: "On June 1 the Union corps of General Wright and General Smith nearly broke the line at Cold Harbor. Then came a day of delay, and General Lee's men used it to dig. At 4:30 on the morning of June 3 three corps attacked along the whole front, with no common plan and without having seen the trenches. Only General Barlow's division got in, and it was thrown out again.\n\nThe wounded lay between the lines for four days, while the generals wrote letters about a truce. General Grant said that he always regretted this attack. Then he slipped away over the James River, toward Petersburg, and this time Lee did not see him go.",
@@ -1638,6 +1651,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       },
     },
     history: {
+      picture: 'confederate',
       headline: 'THE LAST CHARGE OF THE ARMY OF TENNESSEE',
       deck: "Johnston surprised half of Sherman's army, but could not break it.",
       text: "On March 19, 1865, Slocum's wing of Sherman's army ran into Johnston's whole force across the Goldsboro Road. In the afternoon the Confederates charged out of the woods and drove Carlin's division back a mile. Morgan's division held on, nearly surrounded, and the Twentieth Corps stopped the attack at the Morris farm.\n\nSherman arrived with the rest of his army the next day. On the night of the 21st Johnston slipped away over Mill Creek, and on April 26 he surrendered.",

@@ -22,8 +22,8 @@ export const FORT_DONELSON: Scenario = {
   title: 'Fort Donelson',
   date: 'February 15-16, 1862',
   blurb:
-    "It is freezing, and Ulysses Grant has shut up a whole Confederate army between his lines and the Cumberland River. Four Confederate generals have agreed on only one thing: to break out " +
-    'at dawn and march to Nashville. Grant has gone to see the navy, and has left nobody in charge.',
+    "It is freezing, and Brig. Gen. Ulysses S. Grant has shut up a whole Confederate army in Fort Donelson, between his lines and the Cumberland River. The four Confederate generals have agreed on only one thing: to break out " +
+    'at dawn and march to Nashville. Grant has gone to see the navy, and has left nobody in charge of the Union army.',
   history: FORT_DONELSON_HISTORY,
   snow: true,
   // the fort's bluff over the Cumberland
@@ -135,20 +135,20 @@ export const FORT_DONELSON: Scenario = {
 
   briefing: {
     union: [
-      'You command the army that Grant has left without a commander.',
-      "Almost the whole Confederate army is about to come out of the trenches against McClernand's division on your right.",
-      'Keep them away from the Forge Road, the way to Nashville. Bring Lew Wallace over from the center.',
-      'They have taken the men out of their trenches on your left to do this. C. F. Smith is standing in front of them.',
-      'VICTORY: Capture Fort Donelson with infantry (it takes two or more turns), hold the Forge Road for 14 turns, or break the Confederate army (reduce it below 15% strength).',
-      'DEFEAT: Lose the Forge Road, or fall below 15% strength after turn 9.',
+      'You command the Union army. Brig. Gen. Ulysses S. Grant has gone to visit the navy, and will be back on turn 9.',
+      "Almost the whole Confederate army is about to come out of the trenches against Brig. Gen. John McClernand's division, on the right half of the map.",
+      'Keep the Confederates away from the Forge Road, their way to Nashville, in the bottom right. Bring Brig. Gen. Lew Wallace\'s division over from the center to help.',
+      'To do this, they have taken most of the men out of Buckner\'s trenches, on the left of the map. Brig. Gen. Charles F. Smith\'s division stands in front of those, and can go through them to Fort Donelson.',
+      'VICTORY: If you capture Fort Donelson with infantry (it takes two or more turns), if you still hold the Forge Road after 14 turns, or if you reduce the Confederate army below 15% of its strength, then you have won.',
+      'DEFEAT: If the Confederates capture the Forge Road, or if your army falls below 15% of its strength after turn 9, then you will lose.',
     ],
     confederate: [
-      "You command the army in Fort Donelson, if the other three generals let you.",
-      "Break out on the left. McClernand's men have been in the snow for two nights without a fire.",
-      'Forrest can ride around their flank. Buckner joins in on turn 4.',
-      'You have left hardly anybody in the trenches on the right. Be quick!',
-      'VICTORY: Capture the Forge Road with infantry (it takes two or more turns), or break the Union army (reduce it below 15% strength after turn 9).',
-      'DEFEAT: Lose Fort Donelson, fail to win within 14 turns, or fall below 15% strength.',
+      "You are Brig. Gen. John B. Floyd, and you command the army in Fort Donelson, if the other three generals let you.",
+      "Break out to the bottom right of the map and capture the Forge Road, the way to Nashville. Brig. Gen. John McClernand's Union division is in the way. Its men have been in the snow for two nights without a fire.",
+      'Lt. Col. Nathan Bedford Forrest\'s cavalry can ride around the end of McClernand\'s line. Brig. Gen. Simon Buckner\'s men join the attack on turn 4.',
+      'You have left hardly anybody in Buckner\'s trenches, on the left of the map, and a whole Union division is in front of them. Be quick!',
+      'VICTORY: If you capture the Forge Road with infantry (it takes two or more turns), or reduce the Union army below 15% of its strength after turn 9, then you have won.',
+      'DEFEAT: If you lose Fort Donelson, if you fail to win within 14 turns, or if your army falls below 15% of its strength, then you will have to surrender and you will lose.',
     ],
   },
 
@@ -158,10 +158,10 @@ export const FORT_DONELSON: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Three inches of snow fell in the night. The men could light no fires. Some of them threw away their overcoats on the march here, when the sun was shining.' },
-        { speaker: 'pillow', text: 'We go out at dawn, gentlemen. I shall roll them up like a carpet.', to: 'buckner' },
-        { speaker: 'buckner', text: 'And then we march to Nashville. That is the plan, General. You do remember the plan?', to: 'pillow', places: ['to Nashville'] },
-        { speaker: 'floyd', text: 'I leave it all to the two of you.' },
+        { speaker: 'narrator', text: 'Three inches of snow fell in the night, and the Union army around Fort Donelson could light no fires so close to the enemy. Some of its men threw away their overcoats on the march here, when the sun was shining.' },
+        { speaker: 'pillow', text: 'We go out of our trenches at dawn, gentlemen. My division shall roll up General McClernand\'s Yankees like a carpet.', to: 'buckner' },
+        { speaker: 'buckner', text: 'And when we have captured the Forge Road, we march to Nashville. That is the plan, General Pillow. You do remember the plan?', to: 'pillow', places: ['to Nashville'] },
+        { speaker: 'floyd', text: 'I may be in command here, General Pillow and General Buckner, but I leave it all to the two of you.' },
       ],
     },
     {
@@ -169,8 +169,8 @@ export const FORT_DONELSON: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'mcclernand', text: 'The whole rebel army is on top of me. Send me help at once!', to: 'lewwallace' },
-        { speaker: 'lewwallace', text: 'I have orders from General Grant to stay where I am. And General Grant is on a boat.', to: 'mcclernand' },
+        { speaker: 'mcclernand', text: 'The whole rebel army is on top of my division, General Wallace. Send me help at once!', to: 'lewwallace' },
+        { speaker: 'lewwallace', text: 'General Grant ordered me to stay here in the center and not to attack, General McClernand. Only he can change that. And General Grant is on a boat.', to: 'mcclernand' },
       ],
     },
     {
@@ -179,7 +179,7 @@ export const FORT_DONELSON: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
         { speaker: 'narrator', text: 'An officer rides up to Wallace in tears. "Our right flank is turned! The whole army is in danger!"' },
-        { speaker: 'lewwallace', text: 'Then orders can wait. Cruft, take your brigade to the right. I will bring the others.' },
+        { speaker: 'lewwallace', text: 'Then General Grant\'s orders can wait. Colonel Cruft, take your brigade to help General McClernand hold the Forge Road. I will bring the others.' },
       ],
     },
     {
@@ -187,9 +187,9 @@ export const FORT_DONELSON: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5 && !!unit(s, 'c_forrest'),
       lines: [
-        { speaker: 'forrest', text: 'They are running, General. Let me go in with everything we have, right now!', to: 'pillow' },
-        { speaker: 'pillow', text: 'Where is Buckner? Why does he not attack?' },
-        { speaker: 'buckner', text: 'I am attacking, sir. These boys have not eaten since yesterday.', to: 'pillow' },
+        { speaker: 'forrest', text: 'General Pillow, the Yankees are wavering. Let us go in with everything we have, right now, and capture the Forge Road!', to: 'pillow' },
+        { speaker: 'pillow', text: 'Where are General Buckner\'s men? Why does he not attack?' },
+        { speaker: 'buckner', text: 'I am attacking, General Pillow. My men were up all night, and they have not eaten since yesterday.', to: 'pillow' },
       ],
     },
     {
@@ -204,7 +204,7 @@ export const FORT_DONELSON: Scenario = {
         { speaker: 'grant', text: "To steam past a schoolhouse and holler 'School butter!'", to: 'lewwallace' },
         { speaker: 'mcclernand', text: 'This army wants a head.', to: 'lewwallace' },
         { speaker: 'grant', text: 'It seems so. Gentlemen, the position on the right must be retaken.', to: 'mcclernand' },
-        { speaker: 'grant', text: 'Their knapsacks are full of food. They are not trying to beat us. They are trying to get away. Whoever attacks first now will win.' },
+        { speaker: 'grant', text: 'The Confederate prisoners have knapsacks full of food. Their army is not trying to beat us. It is trying to get away to Nashville. Whoever attacks first now will win.' },
       ],
     },
     {
@@ -222,8 +222,8 @@ export const FORT_DONELSON: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 10,
       lines: [
-        { speaker: 'pillow', text: 'A glorious morning! Now everybody back into the trenches, to fetch their things.' },
-        { speaker: 'buckner', text: 'Back? General, the road is open!', to: 'pillow', places: ['Forge Road'] },
+        { speaker: 'pillow', text: 'It has been a glorious morning! Now I want everybody to go back into our trenches, and fetch their things for the march.' },
+        { speaker: 'buckner', text: 'Back into the trenches, General Pillow? We came out to capture the Forge Road and march to Nashville!', to: 'pillow', places: ['Forge Road'] },
         { speaker: 'floyd', text: 'In the name of God, General Pillow, what have we been fighting all day for?', to: 'pillow' },
       ],
     },
@@ -232,9 +232,9 @@ export const FORT_DONELSON: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 13,
       lines: [
-        { speaker: 'floyd', text: 'I cannot surrender. They would hang me. General Pillow, I turn the command over to you.', to: 'pillow' },
-        { speaker: 'pillow', text: 'I pass it to General Buckner.', to: 'buckner' },
-        { speaker: 'buckner', text: 'Then bring me pen and paper. And a bugler.' },
+        { speaker: 'floyd', text: 'If we lose, I cannot be the one to surrender. I was the United States Secretary of War, and they say that I sent its guns to the South. They would hang me. General Pillow, I turn the command over to you.', to: 'pillow' },
+        { speaker: 'pillow', text: 'Nor will I ever surrender. I pass the command to General Buckner.', to: 'buckner' },
+        { speaker: 'buckner', text: 'Then bring me pen and paper, to ask General Grant for his terms. And a bugler, to announce it.' },
         { speaker: 'forrest', text: 'I did not come here to surrender my command.' },
       ],
     },
@@ -252,8 +252,8 @@ export const FORT_DONELSON: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'mcclernand', text: 'My men have empty cartridge boxes, and nobody can tell them where the full ones are.' },
-        { speaker: 'lewwallace', text: 'Behind me. Let them come through.', to: 'mcclernand' },
+        { speaker: 'mcclernand', text: 'My men have run out of cartridges, General Wallace, and nobody can tell them where to find more.' },
+        { speaker: 'lewwallace', text: 'Our ammunition is behind my division, General McClernand. Let your men come through my line and fill their boxes.', to: 'mcclernand' },
       ],
     },
     {
@@ -261,19 +261,19 @@ export const FORT_DONELSON: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'buckner', text: 'If Smith attacks once more, I can hold him for half an hour. Not longer.', to: 'floyd' },
-        { speaker: 'floyd', text: 'Is there a boat?' },
+        { speaker: 'buckner', text: 'If General Smith\'s Yankees attack my trenches once more, General Floyd, I can hold them for half an hour. Not longer.', to: 'floyd' },
+        { speaker: 'floyd', text: 'Is there a steamboat at Dover, General Buckner? I ask for no particular reason.' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: 'Fort Henry fell so fast that the boats could go back for more men: a reserve brigade from Cairo is already here, and goes to help McClernand.',
+      text: 'Fort Henry fell so fast that the boats could go back for more men: a reserve brigade from Cairo, Illinois, is already here, and goes to help General McClernand.',
       unit: { id: 'u_paine', side: 'union', type: 'infantry', name: 'Reserve Brigade (Paine)', leader: 'Brig. Gen. Eleazer Paine', x: 2, y: 10, hp: 40, order: { kind: 'defend', x: 11, y: 11, radius: 2 } },
     },
     confederate: {
-      text: "The stand at Fort Henry gave Johnston time to send more men: Clark's Mississippians come down the river to Dover before the ring closes.",
+      text: "The stand at Fort Henry gave General Albert Sidney Johnston, who commands the Confederate West, time to send more men: Clark's Mississippians come down the river to Dover before the Union army closes its ring.",
       unit: { id: 'c_clark', side: 'confederate', type: 'infantry', name: "Clark's Mississippians", leader: 'Brig. Gen. Charles Clark', x: 14, y: 5, hp: 78 },
     },
   },
@@ -282,12 +282,12 @@ export const FORT_DONELSON: Scenario = {
     union: [
       { speaker: 'buckner', text: 'If I had been in command, General, you would not have got up to the fort so easily.', to: 'grant' },
       { speaker: 'grant', text: 'If you had been in command, I would not have tried it that way.', to: 'buckner' },
-      { speaker: 'narrator', text: 'More than twelve thousand men surrendered. Northern newspapers had wondered what the U. S. in Grant\'s name stood for. Now they knew: Unconditional Surrender.' },
+      { speaker: 'narrator', text: 'In the real battle, more than twelve thousand men surrendered. Northern newspapers had wondered what the U. S. in Grant\'s name stood for. Now they knew: Unconditional Surrender.' },
     ],
     confederate: [
-      { speaker: 'forrest', text: 'The road is clear for twenty miles. Not a blue coat on it.' },
-      { speaker: 'buckner', text: 'Then do not stop to admire it. To Nashville!', places: ['to Nashville'] },
-      { speaker: 'pillow', text: 'I told you that my plan was excellent.', to: 'buckner' },
+      { speaker: 'forrest', text: 'I have ridden down the Forge Road, General Buckner. There is not a blue coat between here and Nashville.' },
+      { speaker: 'buckner', text: 'Then let nobody stop to admire it. The army marches to Nashville!', places: ['to Nashville'] },
+      { speaker: 'pillow', text: 'I told you that my plan was excellent, General Buckner.', to: 'buckner' },
     ],
   },
 };

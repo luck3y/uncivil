@@ -94,17 +94,17 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
     union:
       "The war has gone west. In Missouri, General Nathaniel Lyon has chased the governor out of his own capital, and followed the Southern army to the far corner of the state. Now it has turned around, with friends from Arkansas, Louisiana and Texas. Lyon asks for help, and gets none. He does not want to retreat without a fight.",
     confederate:
-      "The war has gone west. Missouri's governor wants to join the Confederacy, and a Union army has chased him out of his capital. Sterling Price has gathered farm boys with squirrel guns. Ben McCulloch has brought real regiments from Arkansas, Louisiana and Texas. He does not think much of the farm boys.",
+      "The war has gone west. Missouri's governor wants to join the Confederacy, and a Union army has chased him out of his capital. General Sterling Price, who used to be governor himself, has gathered farm boys with squirrel guns. General Ben McCulloch has brought real regiments from Arkansas, Louisiana and Texas. He does not think much of the farm boys.",
   },
   [FORT_HENRY.id]: {
     union:
       "Winter. Two rivers lead into the heart of Tennessee, and the South has built a fort on each of them. A general hardly anybody has heard of, Ulysses Grant, has asked twice if he may take one. The answer was yes, in the end. The navy has seven gunboats for him, four of them covered in iron and never tried.",
     confederate:
-      "Winter. Two rivers lead into the heart of Tennessee, and there is a fort on each of them. Fort Donelson stands on a hill. Fort Henry was put on a river bank that floods every year, and it is February. General Tilghman has written about it to everybody he can think of. Now there is smoke on the river.",
+      "Winter. Two rivers lead into the heart of Tennessee, and there is a fort on each of them. Fort Donelson stands on a hill. Fort Henry was put on a river bank that floods every year, and it is February. General Lloyd Tilghman, who commands it, has written about that to everybody he can think of. Now there is smoke on the river: the Union gunboats are coming.",
   },
   [FORT_DONELSON.id]: {
     union:
-      "Fort Henry has fallen, with the river already flowing in through its gates. The navy did it, and did not mind saying so. Now Ulysses Grant has marched his army twelve miles to the other fort. It is much stronger, and it has an army in it.",
+      "Fort Henry has fallen, with the river already flowing in through its gates. The navy did it, and did not mind saying so. Now General Ulysses Grant has marched his army twelve miles to the other fort, Donelson, on the Cumberland River. It is much stronger, and it has an army in it.",
     confederate:
       "Fort Henry is under water, with a Union flag over it, and the men who marched out of it are here. A general called Grant, whom nobody knows, has come after them. Fort Donelson is all that is left to protect Nashville. The garrison has just beaten off the Union gunboats, and the men are cheering. Their four generals are not. They have counted the campfires around them.",
   },
@@ -122,15 +122,15 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [ISLAND_10.id]: {
     union:
-      "Fort Donelson has cost the South its big fort at Columbus, and the next lock on the Mississippi is a sandbar called Island No. 10. John Pope has marched an army through the mud of Missouri to get behind it, and has arrived on the wrong side of the river. Andrew Foote has six ironclads on the right side of the river, and will not bring them past the guns. The two of them write to each other daily.",
+      "Fort Donelson has cost the South its big fort at Columbus, and the next lock on the Mississippi is a sandbar called Island No. 10. General John Pope has marched an army through the mud of Missouri to get behind it, and has arrived on the wrong side of the river. Andrew Foote has six ironclads on the right side of the river, and will not bring them past the guns. The two of them write to each other daily.",
     confederate:
       "Columbus has been given up, and its guns have gone down the river to Island No. 10. New Madrid was lost in a single day and a rainstorm, and the general who lost it has been promoted and sent away. William Mackall has his job now, with a few thousand men, a lake behind them, and one road out. It is a very strong position, as long as nobody gets around it.",
   },
   [SHILOH.id]: {
     union:
-      "In the West, Grant has pushed up the river, deep into Tennessee. His army is camped at Pittsburg Landing, waiting for Buell. Nobody expects to be attacked.",
+      "In the West, General Grant has pushed up the Tennessee River, deep into the state. His army is camped at Pittsburg Landing, waiting for General Don Carlos Buell's army to join it. Nobody there expects to be attacked.",
     confederate:
-      'The war in the West is going badly. Nashville is lost, the first Southern capital to fall. Johnston has gathered every man he can at Corinth, to destroy Grant before Buell can reach him.',
+      'The war in the West is going badly. Nashville is lost, the first Southern capital to fall. General Albert Sidney Johnston has gathered every man he can at Corinth, Mississippi, to destroy General Grant\'s army at Pittsburg Landing before General Buell\'s can reach it.',
   },
   [NEW_ORLEANS.id]: {
     union:
@@ -140,13 +140,13 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [PLUM_POINT.id]: {
     union:
-      "The Mississippi is being opened from both ends. Island No. 10 is taken, and the gunboats have come down to the next fort on the list, which is Fort Pillow. Andrew Foote's wound has not healed, and he has gone home on crutches. Captain Charles Davis, an astronomer, has the flotilla now. Each day he sends a mortar boat down to the bend, with an ironclad to mind it.",
+      "The Mississippi is being opened from both ends. Island No. 10 is taken, and the Union gunboats have come down to the next fort on the list, which is Fort Pillow, in Tennessee. Flag Officer Andrew Foote's wound has not healed, and he has gone home on crutches. Captain Charles Davis, an astronomer, has the flotilla now. Each day he sends a mortar boat down to the bend, with an ironclad to mind it.",
     confederate:
       "The Yankees have come down the Mississippi as far as Fort Pillow, and throw shells into it every day from behind the bend. Their ironclads cannot be sunk by guns. Some steamboat captains have offered to try something else. The government has given them a million dollars, fourteen old boats, and no naval officers, which was their one condition.",
   },
   [MEMPHIS.id]: {
     union:
-      "The rebels have given up Corinth, and with it the railroad, and with that Fort Pillow. The navy is going down the Mississippi to see what is left. A bridge builder named Ellet has come along with some steamboats he has filled with timber. He reports to the Secretary of War, who told the admirals about it afterward. The next city on the river is Memphis.",
+      "The rebels have given up Corinth, in Mississippi, and with it their main railroad, and then Fort Pillow too. The navy is going down the Mississippi to see what is left. A bridge builder, Colonel Charles Ellet, has come along with some steamboats he has filled with timber. He reports to the Secretary of War, who told the admirals about it afterward. The next city on the river is Memphis.",
     confederate:
       "Corinth is lost, and the army has gone from Memphis with everything it could carry. The city has eight river steamers left, armored with railroad iron and cotton. A month ago they sank two Union ironclads at Plum Point by running into them. Now they are out of coal, the enemy is an hour up the river, and it is too late to leave.",
   },
@@ -182,9 +182,9 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [PEA_RIDGE.id]: {
     union:
-      "While Grant was busy at Fort Donelson, Samuel Curtis marched four small divisions down through Missouri, and Sterling Price walked away in front of him, all the way into Arkansas. Now Curtis is two hundred miles from his railroad, and has stopped on a bluff to see what happens. More than half of his men were born in Germany. They wanted Franz Sigel for a commander, and so did Franz Sigel.",
+      "While General Grant was busy at Fort Donelson, General Samuel Curtis marched four small Union divisions down through Missouri, and General Sterling Price's Confederates walked away in front of him, all the way into Arkansas. Now Curtis is two hundred miles from his railroad, and has stopped on a bluff to see what happens. More than half of his men were born in Germany. They wanted General Franz Sigel for a commander, and so did General Franz Sigel.",
     confederate:
-      "Sterling Price and Ben McCulloch have won battles together, and cannot stand each other. President Davis has found an answer: he has put Earl Van Dorn above both. Van Dorn came down with a fever on the way, after swimming a river. He has an ambulance to ride in, 16,000 men, and a plan that ends in St. Louis. It begins with a march by night, around a mountain, in the snow.",
+      "Generals Sterling Price and Ben McCulloch have won battles together, and cannot stand each other. President Davis has found an answer: he has put General Earl Van Dorn above both. Van Dorn came down with a fever on the way, after swimming a river. He has an ambulance to ride in, 16,000 men, and a plan that ends in St. Louis. It begins with a march by night, around a mountain, in the snow.",
   },
   [WINCHESTER.id]: {
     union:

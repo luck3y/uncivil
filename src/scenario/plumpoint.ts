@@ -33,8 +33,8 @@ export const PLUM_POINT: Scenario = {
   title: 'Plum Point Bend',
   date: 'May 10, 1862',
   blurb:
-    'Every morning one Union ironclad takes one mortar boat down the river to annoy Fort Pillow. The fort has got used to it, and so has the ironclad. ' +
-    'This morning the Cincinnati is scrubbing her decks, with her fires low and her friends out of sight upstream, and there is a good deal of smoke coming around the bend.',
+    'Every morning one Union ironclad takes one mortar boat down the Mississippi River to throw shells into Fort Pillow, in Tennessee. The Confederates in the fort have got used to it, and so has the ironclad. ' +
+    'This morning it is the Cincinnati. Her men are scrubbing the decks, her fires are low, and the other ironclads are out of sight upstream. And there is a good deal of smoke coming around the bend: eight Confederate rams, steamboats built to sink ships by running into them.',
   history: PLUM_POINT_HISTORY,
   coast: true,
   terrainNames: { water: 'Mississippi River', hill: 'Chickasaw Bluff', fort: 'River battery', town: 'Landing' },
@@ -127,22 +127,22 @@ export const PLUM_POINT: Scenario = {
 
   briefing: {
     union: [
-      "You command seven ironclads. One of them is in the wrong place, and it is not her fault.",
-      'The Cincinnati is alone at Craighead Point. Eight rams are coming for her. A ram that attacks a ship right beside her hits twice as hard.',
-      'She is slow, and slower still against the current, which runs to the east. Back her toward her friends, or against a bank where fewer rams can reach her.',
+      "You are Capt. Charles Davis, and since yesterday you command seven Union ironclads. One of them is in the wrong place, and it is not her fault.",
+      'The Cincinnati is alone at Craighead Point, in the middle of the map. Eight Confederate rams are coming for her from the right. A ram that attacks a ship right beside her hits twice as hard.',
+      'The Cincinnati is slow, and slower still against the current, which runs to the right. Move her left toward the other ironclads, or against a bank where fewer rams can reach her.',
       'The Mound City and the Carondelet have steam up. The Benton comes on turn 2, the Pittsburgh on turn 3, and the last two on turn 5.',
-      'Stay out of reach of the batteries of Fort Pillow.',
-      'VICTORY: Keep the Cincinnati afloat for 10 turns, or break the River Defense Fleet (reduce it below 30% strength).',
-      'DEFEAT: Lose the Cincinnati, or fall below 35% strength after turn 5.',
+      'Stay out of reach of the cannon of Fort Pillow, at the right edge of the map.',
+      'VICTORY: If the Cincinnati is still afloat after 10 turns, or if you reduce the Confederate River Defense Fleet below 30% of its strength, then you have won.',
+      'DEFEAT: If the Cincinnati is sunk, or if your flotilla falls below 35% of its strength after turn 5, then you will lose.',
     ],
     confederate: [
-      'You command eight river steamers with railroad iron on their bows, and captains who take suggestions.',
-      'One Yankee ironclad is alone at Craighead Point, with no steam. Sink her before the others come down.',
+      'You are Capt. James Montgomery, and you command the River Defense Fleet: eight river steamers with railroad iron on their bows, and captains who take suggestions, but not orders.',
+      'One Yankee ironclad, the Cincinnati, is alone at Craighead Point, in the middle of the map, with hardly any steam. Sink her before the others come down the river to help.',
       'An attack on a ship right beside yours is a ram, and does double damage. Your guns are light. Do not stop to use them.',
-      'The current runs to the east, against you. The Bragg and the Price are in front. Send them in first.',
-      'Six more ironclads are a few miles up the river, and are waking up one at a time. Do not stay for all of them.',
-      'VICTORY: Sink the Cincinnati, or break the Union flotilla (reduce it below 35% strength after turn 5).',
-      'DEFEAT: The Cincinnati still afloat after 10 turns, or your fleet below 30% strength.',
+      'The current runs to the right, against you. The Bragg and the Price are in front. Send them in first.',
+      'Six more Union ironclads are a few miles up the river, to the left, and are getting up steam one at a time. Do not stay for all of them.',
+      'VICTORY: If you sink the Cincinnati, or reduce the Union flotilla below 35% of its strength after turn 5, then you have won.',
+      'DEFEAT: If the Cincinnati is still afloat after 10 turns, or if your fleet falls below 30% of its strength, then you will lose.',
     ],
   },
 
@@ -152,10 +152,10 @@ export const PLUM_POINT: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Saturday morning, half past six. Mortar Boat No. 16 has thrown its first shells over the point. On the Cincinnati the men are on their knees, scrubbing the deck with stones.', places: ['Craighead Point'] },
-        { speaker: 'stembel', text: 'We are to have the cleanest ship on the river by eight. What is that smoke?', places: ['Plum Point Bend'] },
-        { speaker: 'mjthompson', text: 'They have not seen us. Why are you writing, Captain?', to: 'jemontgomery' },
-        { speaker: 'jemontgomery', text: 'Orders, one copy for each boat. I gave my captains signal flags. One of them asked me what country it was.', to: 'mjthompson' },
+        { speaker: 'narrator', text: 'Saturday morning, half past six. The Union Mortar Boat No. 16 has thrown its first shells over Craighead Point into Fort Pillow. The ironclad Cincinnati is there to protect it. Her men are on their knees, scrubbing the deck with stones.', places: ['Craighead Point'] },
+        { speaker: 'stembel', text: 'The Cincinnati is to be the cleanest ship on the Mississippi by eight. What is that smoke coming around the bend?', places: ['Plum Point Bend'] },
+        { speaker: 'mjthompson', text: 'The Yankee ironclad has not seen our rams yet. What are you writing, Captain Montgomery?', to: 'jemontgomery' },
+        { speaker: 'jemontgomery', text: 'I am writing out our orders, General Thompson, one copy for each boat. I gave my captains signal flags. One of them asked me what country it was.', to: 'mjthompson' },
       ],
     },
     {
@@ -163,9 +163,9 @@ export const PLUM_POINT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 1,
       lines: [
-        { speaker: 'stembel', text: 'Steam! What have we got that burns?' },
-        { speaker: 'narrator', text: 'The engineers are throwing oil on the fires, and anything else that is not nailed down.' },
-        { speaker: 'chdavis', text: 'I took command yesterday. I had hoped to unpack.' },
+        { speaker: 'stembel', text: 'Eight rebel rams! We need steam to move the Cincinnati. What have we got that burns?' },
+        { speaker: 'narrator', text: 'The engineers of the Cincinnati are throwing oil on the fires, and anything else that is not nailed down.' },
+        { speaker: 'chdavis', text: 'I took command of this flotilla only yesterday. I had hoped to unpack. Every ironclad is to go and help the Cincinnati as soon as she has steam.' },
       ],
     },
     {
@@ -173,9 +173,9 @@ export const PLUM_POINT: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'attack' && ctx.unit?.side === 'confederate' && ctx.target?.id === 'u_cincinnati' && ctx.target.hp > 0 && Math.abs(ctx.unit.x - ctx.target.x) + Math.abs(ctx.unit.y - ctx.target.y) === 1,
       lines: [
-        { speaker: 'narrator', text: 'The ram goes in, and sticks. For a moment the two ships are fastened together, and the crews look at each other through the gunports.' },
-        { speaker: 'mjthompson', text: 'Will you surrender, sir?', to: 'stembel' },
-        { speaker: 'stembel', text: 'We will not. And you are standing on my clean deck.', to: 'mjthompson' },
+        { speaker: 'narrator', text: 'The Confederate ram runs into the side of the Cincinnati, and sticks. For a moment the two ships are fastened together, and the crews look at each other through the gunports.' },
+        { speaker: 'mjthompson', text: 'Will you surrender your ship, Commander?', to: 'stembel' },
+        { speaker: 'stembel', text: 'The Cincinnati does not surrender, General. And your men are standing on my clean deck.', to: 'mjthompson' },
       ],
     },
     {
@@ -183,8 +183,8 @@ export const PLUM_POINT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2 && !!unit(s, 'u_moundcity') && !!unit(s, 'u_carondelet'),
       lines: [
-        { speaker: 'kilty', text: 'Did the flagship make a signal?', to: 'walke' },
-        { speaker: 'walke', text: 'There is fog on the flagship. There is none on the Cincinnati. I am going to her.', to: 'kilty' },
+        { speaker: 'kilty', text: 'Did Captain Davis on the flagship signal us to go, Captain Walke?', to: 'walke' },
+        { speaker: 'walke', text: 'I cannot see any signal through the haze, Commander Kilty. But I can see the Cincinnati, and she needs help. The Carondelet is going to her.', to: 'kilty' },
       ],
     },
     {
@@ -192,9 +192,9 @@ export const PLUM_POINT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3 && !!unit(s, 'u_mortar16'),
       lines: [
-        { speaker: 'jemontgomery', text: 'That mortar boat is still firing.' },
-        { speaker: 'mjthompson', text: 'At the fort, or at us?', to: 'jemontgomery', places: ['Fort Pillow'] },
-        { speaker: 'jemontgomery', text: 'Straight up, by the look of it. I should not like to be under it when he finds out.', to: 'mjthompson' },
+        { speaker: 'jemontgomery', text: 'That Yankee mortar boat is still firing, General Thompson.' },
+        { speaker: 'mjthompson', text: 'Is it firing at Fort Pillow, Captain Montgomery, or at us?', to: 'jemontgomery', places: ['Fort Pillow'] },
+        { speaker: 'jemontgomery', text: 'It is firing straight up, by the look of it, in the hope that something comes down on us. I should not like to be the man who tests that.', to: 'mjthompson' },
       ],
     },
     {
@@ -202,7 +202,7 @@ export const PLUM_POINT: Scenario = {
       trigger: 'afterAction',
       when: (s) => (unit(s, 'u_moundcity')?.hp ?? 100) < 40,
       lines: [
-        { speaker: 'kilty', text: 'My bow has come off, or near enough. Put her on the bank while she still floats!' },
+        { speaker: 'kilty', text: 'The front of the Mound City has nearly been torn off! Steer her to the bank while she still floats!' },
       ],
     },
     {
@@ -210,8 +210,8 @@ export const PLUM_POINT: Scenario = {
       trigger: 'afterAction',
       when: (s) => (unit(s, 'u_cincinnati')?.hp ?? 100) < 45,
       lines: [
-        { speaker: 'stembel', text: 'There are three feet of water below. The deck, I am glad to say, has never been cleaner.' },
-        { speaker: 'chdavis', text: 'Take her into the shallows, Commander! They draw more water than you do.', to: 'stembel' },
+        { speaker: 'stembel', text: 'There are three feet of water inside the Cincinnati. The deck, I am glad to say, has never been cleaner.' },
+        { speaker: 'chdavis', text: 'Take the Cincinnati into shallow water by the bank, Commander Stembel! Fewer rams can get at her there.', to: 'stembel' },
       ],
     },
     {
@@ -219,7 +219,7 @@ export const PLUM_POINT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'chdavis', text: 'The St. Louis and the Cairo have steam. That is everybody. From now on it is their surprise.' },
+        { speaker: 'chdavis', text: 'The St. Louis and the Cairo have steam and are coming down the river. Now all seven of our ironclads are here. From now on it is the rebels who are surprised.' },
       ],
     },
     {
@@ -227,9 +227,9 @@ export const PLUM_POINT: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.units.filter((u) => RAMS.includes(u.id)).length <= 5 && !s.result,
       lines: [
-        { speaker: 'jemontgomery', text: 'That will do. Signal the fleet to withdraw.' },
-        { speaker: 'mjthompson', text: 'With the flags?', to: 'jemontgomery' },
-        { speaker: 'jemontgomery', text: 'Send a boy in a rowboat.', to: 'mjthompson' },
+        { speaker: 'jemontgomery', text: 'We have lost too many rams, General Thompson. If this goes on, we must signal the fleet to withdraw to Fort Pillow.' },
+        { speaker: 'mjthompson', text: 'With the signal flags, Captain Montgomery?', to: 'jemontgomery' },
+        { speaker: 'jemontgomery', text: 'No. With a boy in a rowboat.', to: 'mjthompson' },
       ],
     },
   ],
@@ -237,26 +237,26 @@ export const PLUM_POINT: Scenario = {
   // Both are made up: the Louisville was up the river, and the Defiance was at New Orleans, where her crew gave her up in April.
   edge: {
     union: {
-      text: 'Because New Orleans has fallen, the river above needs less watching: the ironclad Louisville comes down to join the flotilla early.',
+      text: 'Because New Orleans has fallen, the Mississippi needs less watching elsewhere: the ironclad Louisville comes down to join Captain Davis\'s flotilla early.',
       unit: { id: 'u_louisville', side: 'union', type: 'ironclad', name: 'USS Louisville', leader: 'Cmdr. Benjamin Dove', x: 5, y: 1, hp: 45, order: ATTACK },
     },
     confederate: {
-      text: 'Because New Orleans held, the rest of the River Defense Fleet is free to come north: the Defiance is with Montgomery.',
+      text: 'Because New Orleans held, the rest of the River Defense Fleet is free to come north: the ram Defiance is with Captain Montgomery.',
       unit: { id: 'c_defiance', side: 'confederate', type: 'gunboat', name: 'Defiance', leader: 'Capt. Joseph McCoy', x: 16, y: 10, hp: 60, order: ATTACK },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'chdavis', text: 'Is she sinking, Commander?', to: 'stembel' },
-      { speaker: 'stembel', text: 'Not enough to mention, sir.', to: 'chdavis' },
-      { speaker: 'chdavis', text: 'Then hang logs on every one of them, down to the waterline. And nobody is to scrub anything without steam up.' },
-      { speaker: 'narrator', text: 'In the real battle the Cincinnati and the Mound City both went to the bottom. A newspaper in Philadelphia called it a naval triumph all the same.' },
+      { speaker: 'chdavis', text: 'Is the Cincinnati sinking, Commander Stembel?', to: 'stembel' },
+      { speaker: 'stembel', text: 'Not enough to mention, Captain Davis.', to: 'chdavis' },
+      { speaker: 'chdavis', text: 'Then hang logs along the sides of every ironclad, down to the waterline, to keep the rams off. And nobody is to scrub anything without steam up.' },
+      { speaker: 'narrator', text: 'In the real battle the Cincinnati and the Mound City both went to the bottom, in water so shallow that both could be raised. A newspaper in Philadelphia called it a naval triumph for the Union all the same.' },
     ],
     confederate: [
-      { speaker: 'mjthompson', text: 'She is down! Three rams, and an ironclad on the bottom!', to: 'jemontgomery' },
-      { speaker: 'jemontgomery', text: 'Eleven feet of water. Her chimneys are still showing, and there are men sitting on the roof.', to: 'mjthompson' },
-      { speaker: 'narrator', text: 'The Yankees will pump her out and mend her. A newspaper in Philadelphia calls it a naval triumph for the Union. Four weeks later the same boats meet again, at Memphis.' },
+      { speaker: 'mjthompson', text: 'We have beaten the Yankee ironclads, Captain Montgomery, with steamboats!', to: 'jemontgomery' },
+      { speaker: 'jemontgomery', text: 'So we have, General Thompson. But the river is shallow here, and the Yankees will come back for whatever we sank. Its chimneys are still showing.', to: 'mjthompson' },
+      { speaker: 'narrator', text: 'In the real battle, the rams sank the Cincinnati and the Mound City. The Union raised and mended both, and a newspaper in Philadelphia called the battle a naval triumph. Four weeks later the two fleets met again, at Memphis.' },
     ],
   },
 };

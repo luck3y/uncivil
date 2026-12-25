@@ -117,7 +117,7 @@ import { addAudioControls, addToggle, BTN_W } from '../ui/musicToggle';
 import { getTally, recordTest, resetTally, tallyDetail, tallyLine } from '../ui/balanceTest';
 import { centerX, centerY, drawTerrain, drawUnitBoxes, makeArrivalArrow, makeGhostUnit, makeUnitCounter, makeUnitIcon, tileX, tileY } from '../ui/draw';
 import { frontPages, loadPicture, loadPictures, REALLY, showPapers, type FrontPage } from '../ui/newspaper';
-import { CRAB_PRINT, PAPERS } from '../scenario/papers';
+import { CRAB_PRINT, PAPERS, realPicture } from '../scenario/papers';
 import { hasChin, talkingAt } from '../ui/chins';
 import { cutOutMouth } from '../ui/cutoutMouth';
 import { CROP, makeNewspaper, makePortrait } from '../ui/portraits';
@@ -4964,7 +4964,7 @@ export class BattleScene extends Phaser.Scene {
         deck: pick(CRAB_CLAIM_DECKS),
         text: [crabClaimStory(place), crabWitnesses(quoted)].join('\n\n'),
         box: 'GIANT CRABS CONFIRMED\nBy officers: one or more  ·  By science: none',
-        picture: papers.pictures[papers.realWinner === 'neither' ? 'union' : papers.realWinner],
+        picture: realPicture(papers),
         wikipedia,
         next: 'Continue',
       });
