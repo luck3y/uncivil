@@ -26,6 +26,7 @@
 // Map legend:  .=fields  ==road  f=woods  h=Fort Heiman's hills  ~=flood water  F=ford  B=bridge  w=the Tennessee
 //              W=Fort Henry and its trenches  o=barracks
 
+import { tents } from './scenery';
 import type { AIOrder, GameState, Scenario, Side } from '../engine/types';
 import { FORT_HENRY_HISTORY } from './forthenryHistory';
 
@@ -74,6 +75,8 @@ export const FORT_HENRY: Scenario = {
     { text: 'Ridge Road', x: 15.5, y: 11.4, area: [[14, 12, 18, 12], [18, 13, 21, 13]] },
     { text: 'to Fort Donelson', aka: ['Fort Donelson', 'Donelson'], x: 19.6, y: 9.8, area: [[21, 9, 21, 9]] },
   ],
+  // the camps outside the fort; just where each tent stood is a guess
+  scenery: tents([7, 7], [11, 10], [9, 12]),
   firstSide: 'union',
   turnLimit: 12,
   turnLimitWinner: 'confederate',

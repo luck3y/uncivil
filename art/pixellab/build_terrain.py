@@ -296,6 +296,9 @@ TILES += [dry(TILES[28], OAK), dry(TILES[29], MIXED), dry(TILES[30], PINE)]
 # What is left of the barn
 TILES += [Image.open(HERE / 'burnt-barn.png').convert('RGBA')]
 
+# A camp: two tents and a cooking pot, made four times as large and shrunk
+TILES += [Image.open(HERE / 'tents.png').convert('RGBA')]
+
 if __name__ == '__main__':
     rows = -(-len(TILES) // 8)
     sheet = Image.new('RGBA', (8 * S, rows * S))

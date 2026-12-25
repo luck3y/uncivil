@@ -15,6 +15,7 @@
 // Map legend:  .=fields  ==road  #=railroad  f=woods  ~=Chickahominy and White Oak Swamp  B=bridge
 //              W=earthworks  o=house  t=station  *=Savage's Station
 
+import { tents } from './scenery';
 import type { AIOrder, DialogLine, GameState, Scenario, Side } from '../engine/types';
 import { SEVEN_PINES_HISTORY } from './sevenpinesHistory';
 
@@ -74,6 +75,8 @@ export const SEVEN_PINES: Scenario = {
     { text: 'Charles City Road', x: 2.6, y: 12.6, area: [[0, 13, 4, 14, '=']] },
     { text: 'Richmond & York River R.R.', aka: ['the railroad'], x: 4, y: 5.7, area: [[0, 6, 19, 6, '#']] },
   ],
+  // Casey's camps, behind his redoubt; just where each tent stood is a guess
+  scenery: tents([8, 8], [8, 9], [10, 9], [8, 11], [7, 12]),
   firstSide: 'confederate',
   turnLimit: 13,
   turnLimitWinner: 'union',

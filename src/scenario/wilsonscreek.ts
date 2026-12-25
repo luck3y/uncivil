@@ -9,6 +9,7 @@
 // Map legend:  .=fields  ==Wire Road  f=woods  h=hill  ~=creek  F=ford
 //              o=house  *=Bloody Hill and Price's headquarters
 
+import { tents } from './scenery';
 import type { GameState, Scenario, Side } from '../engine/types';
 import { WILSONS_CREEK_HISTORY } from './wilsonscreekHistory';
 
@@ -54,6 +55,8 @@ export const WILSONS_CREEK: Scenario = {
     { text: 'to Springfield', aka: ['Springfield'], x: 20, y: 0.6, area: [[21, 1, 21, 1]] },
     { text: 'Wire Road', x: 5, y: 13, area: [[0, 0, 21, 14, '='], [13, 8, 13, 8]] },
   ],
+  // the Southern camps along the creek, at breakfast; just where each tent stood is a guess
+  scenery: tents([12, 7], [9, 7], [7, 8], [15, 6], [16, 5], [14, 9]),
   firstSide: 'union',
   turnLimit: 14,
   turnLimitWinner: 'union',

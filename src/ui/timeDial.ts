@@ -1,5 +1,6 @@
 import { GameObjects, Math as PhaserMath, type Scene } from 'phaser';
 import { onDial, type Moment } from '../engine/clock';
+import { drawMoon } from './moon';
 
 // made by art/pixellab/build_time_dial.py
 const URL_ = new URL('../assets/effects/time-dial.png', import.meta.url).href;
@@ -37,15 +38,15 @@ export class TimeDial extends GameObjects.Container {
   show(m: Moment | null) {
     this.setVisible(!!m);
     if (!m) return;
-    const key = `${m.part} ${m.moon} ${m.sky} ${m.hour}`;
+    const key = `${m.part} ${m.moon} ${m.sky} ${m.hour} ${m.phase}`;
     if (key === this.shown) return;
     this.shown = key;
     this.face.setFrame(skyOf(m));
     const g = this.art.clear();
     const orb = at(m.sky, ORBIT);
     if (m.moon) {
-      g.fillStyle(0xf2f4fb, 1).fillCircle(orb.x, orb.y, 5.5);
-      g.fillStyle(0x081636, 1).fillCircle(orb.x + 2.5, orb.y - 1.5, 4.5);
+      // in its real phase, and not at all when it had not risen or had set
+      if (m.up) drawMoon(g, orb.x, orb.y, 5.5, m.phase ?? 0.5, 0xf2f4fb, 0x2a3a63);
     } else {
       g.fillStyle(0xe8a040, 1).fillCircle(orb.x, orb.y, 6.5);
       g.fillStyle(0xffe27a, 1).fillCircle(orb.x, orb.y, 5);

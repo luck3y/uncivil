@@ -12,6 +12,7 @@
 // Map legend:  .=fields  ==road  f=woods  h=hill  ~=creek  w=Tennessee River
 //              F=ford  B=bridge  s=sunken road  o=farmhouse  t=church  *=landing
 
+import { tents } from './scenery';
 import type { GameState, Scenario, Side } from '../engine/types';
 import { SHILOH_HISTORY } from './shilohHistory';
 
@@ -64,6 +65,8 @@ export const SHILOH: Scenario = {
     { text: "to Crump's Landing", x: 11, y: 0.3, area: [[11, 0, 11, 0]] },
     { text: 'Tennessee River', x: 20, y: 7, area: [[18, 0, 21, 14, 'w']] },
   ],
+  // the camps of Grant's army, from the church to the landing; just where each tent stood is a guess
+  scenery: tents([3, 6], [4, 9], [7, 9], [7, 6], [8, 10], [11, 10], [11, 9], [15, 5], [13, 4], [12, 2], [10, 3], [15, 2]),
   firstSide: 'confederate',
   turnLimit: 14,
   turnLimitWinner: 'union',

@@ -2,6 +2,8 @@
 // screen. Where there is none it is worked out: an hour a turn after the last one known, and in a random battle it goes
 // by the hour that the battle starts at.
 
+import { BATTLE_PLACES } from '../scenario/where';
+import { moonAt } from './moon';
 import { isNight } from './rules';
 import type { GameState } from './types';
 
@@ -23,9 +25,12 @@ export interface Moment {
   part: string;
   /** "5:30 PM", if the real battle's clock says so. */
   clock?: string;
-  /** Whether the moon is out instead of the sun, and how far either has come across the sky (0-1). */
+  /** Whether it is night, and how far the sun, or the moon at night, has come across the sky (0-1). */
   moon: boolean;
   sky: number;
+  /** At night, the moon as it really was: how far through its month (0 new, 0.5 full), and whether it is over the horizon. */
+  phase?: number;
+  up?: boolean;
   /** The hour of the day, 0-24, if it is known. */
   hour?: number;
 }
@@ -94,6 +99,14 @@ export function onDial(hour: number, night: boolean): number {
   return Math.max(0, Math.min(1, since / 12));
 }
 
+/** The date so many days on: "April 12, 1861" and 1 is "April 13, 1861". A date that isn't one day stays as it is. */
+function later(date: string, days: number): string {
+  const [, name, day, year] = /^([A-Z][a-z]+) (\d+), (\d{4})$/.exec(date) ?? [];
+  if (!days || !name) return date;
+  const on = new Date(Date.UTC(Number(year), MONTHS.indexOf(name), Number(day) + days));
+  return `${MONTHS[on.getUTCMonth()]} ${on.getUTCDate()}, ${on.getUTCFullYear()}`;
+}
+
 /** The date and the time of day of this turn, or null when nobody can say. */
 export function timeOf(state: GameState): Moment | null {
   const { scenario } = state;
@@ -109,14 +122,19 @@ export function timeOf(state: GameState): Moment | null {
     const part = say(hour);
     const moon = DARK.includes(part);
     const { rise, set } = daylight(month);
-    const sky = moon ? ((hour < rise ? hour + 24 : hour) - set) / (24 - set + rise) : (hour - rise) / (set - rise);
-    return { date: on, part, clock, moon, sky: Math.max(0, Math.min(1, sky)), hour };
+    if (moon) {
+      const [, name, day] = /^([A-Z][a-z]+) (\d+)/.exec(on) ?? [];
+      const at = moonAt(Number(/\d{4}/.exec(on)?.[0]), name ? MONTHS.findIndex((m) => m.startsWith(name.slice(0, 3))) : month, Number(day ?? 15), hour, BATTLE_PLACES[scenario.id]);
+      return { date: on, part, clock, moon, hour, ...at };
+    }
+    return { date: on, part, clock, moon, sky: Math.max(0, Math.min(1, (hour - rise) / (set - rise))), hour };
   };
   if (!history) {
     if (scenario.clock) {
-      const hour = (scenario.clock.from + scenario.clock.each * (state.turn - 1)) % 24;
+      const hours = scenario.clock.from + scenario.clock.each * (state.turn - 1);
+      const hour = hours % 24;
       // a battle without a last turn goes on for longer than anybody planned its nights
-      return darkAt(hour, month) && !isNight(state) ? null : moment(date, hour);
+      return darkAt(hour, month) && !isNight(state) ? null : moment(later(date, Math.floor(hours / 24)), hour);
     }
     if (!isFinite(turnLimit) || state.turn > turnLimit) return null;
     return moment(date, 8 + ((SUNSET[month] - 8) * (state.turn - 1)) / Math.max(1, turnLimit - 1));
@@ -124,16 +142,20 @@ export function timeOf(state: GameState): Moment | null {
   const first = /^([A-Z][a-z]+ \d+)-\d/.exec(date)?.[1]; // the first day of several, until the clock names another
   let day = first;
   let last: Entry = {};
+  let nights = 0; // since the last day named: past midnight it is the next day, whether the clock says so or not
+  const year = Number(/\d{4}/.exec(date)?.[0]);
   let known = 0; // the turn of the last entry
   history.times.slice(0, state.turn).forEach((text, i) => {
     if (!text) return;
-    last = readEntry(text, month);
+    const now = readEntry(text, month);
+    if (now.day && now.day !== day) nights = 0;
+    if ((!now.day || now.day === day) && now.hour !== undefined && last.hour !== undefined && now.hour < last.hour) nights++;
+    last = now;
     day = last.day ?? day;
     known = i + 1;
   });
-  const year = Number(/\d{4}/.exec(date)?.[0]);
   const before = day?.startsWith('December') && / Jan/.test(date) ? 1 : 0; // a battle over New Year has the later year in its date
-  const on = day && year ? `${day}, ${year - before}` : date;
+  const on = later(day && year ? `${day}, ${year - before}` : date, nights);
   const past = state.turn - known;
   if (!known || past > GUESS) return null;
   if (last.hour === undefined) return past ? null : { date: on, part: 'day', moon: false, sky: 0.5 };

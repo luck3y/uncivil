@@ -2,6 +2,7 @@
 
 import * as Phaser from 'phaser';
 import type { Side } from '../engine/types';
+import { BATTLE_PLACES } from '../scenario/where';
 import { lettering, INK } from './theme';
 import { makeButton } from './widgets';
 import { COUNTRY, REGIONS, type RegionId } from './regions';
@@ -10,72 +11,6 @@ import { inWords, onPoint, onTap, touching } from './touch';
 export type Theater = 'East' | 'West';
 
 type LatLon = [number, number];
-
-/** Where each battle was fought, latitude and longitude. */
-export const BATTLE_PLACES: Record<string, LatLon> = {
-  'fort-sumter-1861': [32.75, -79.87],
-  'bull-run-1861': [38.81, -77.52],
-  'wilsons-creek-1861': [37.11, -93.42],
-  'fort-henry-1862': [36.5, -88.06],
-  'fort-donelson-1862': [36.49, -87.86],
-  'pea-ridge-1862': [36.45, -94.03],
-  'hampton-roads-1862': [36.98, -76.32],
-  'glorieta-1862': [35.57, -105.76],
-  'island-10-1862': [36.46, -89.47],
-  'shiloh-1862': [35.14, -88.34],
-  'new-orleans-1862': [29.36, -89.46],
-  'plum-point-1862': [35.67, -89.87],
-  'winchester-1862': [39.24, -78.12],
-  'seven-pines-1862': [37.52, -77.3],
-  'memphis-1862': [35.17, -90.07],
-  'gaines-mill-1862': [37.57, -77.28],
-  'malvern-hill-1862': [37.41, -77.25],
-  'second-bull-run-1862': [38.83, -77.56],
-  'chantilly-1862': [38.86, -77.37],
-  'antietam-1862': [39.47, -77.74],
-  'iuka-1862': [34.8, -88.2],
-  'corinth-1862': [34.93, -88.52],
-  'perryville-1862': [37.67, -84.97],
-  'prairie-grove-1862': [35.98, -94.31],
-  'fredericksburg-1862': [38.3, -77.47],
-  'stones-river-1862': [35.88, -86.43],
-  'galveston-1863': [29.3, -94.79],
-  'chancellorsville-1863': [38.31, -77.64],
-  'champion-hill-1863': [32.31, -90.51],
-  'vicksburg-1863': [32.35, -90.88],
-  'port-hudson-1863': [30.69, -91.28],
-  'brandy-station-1863': [38.52, -77.89],
-  'gettysburg-1863': [39.82, -77.23],
-  'williamsport-1863': [39.6, -77.82],
-  'fort-wagner-1863': [32.45, -80.15], // really at 32.73, -79.87: moved down the coast to keep off Fort Sumter's marker
-  'chickamauga-1863': [34.94, -85.26],
-  'chattanooga-1863': [35.03, -85.29],
-  'fort-sanders-1863': [35.97, -83.94],
-  'olustee-1864': [30.21, -82.39],
-  'wilderness-1864': [38.32, -77.75],
-  'spotsylvania-1864': [38.2, -77.6],
-  'new-market-1864': [38.66, -78.67],
-  'resaca-1864': [34.58, -84.94],
-  'cold-harbor-1864': [37.59, -77.29],
-  'petersburg-1864': [37.24, -77.36],
-  'kennesaw-1864': [33.98, -84.58],
-  'monocacy-1864': [39.37, -77.39],
-  'atlanta-1864': [33.75, -84.39],
-  'crater-1864': [37.22, -77.38],
-  'mobile-bay-1864': [30.24, -88.03],
-  'jonesborough-1864': [33.52, -84.35],
-  'third-winchester-1864': [39.19, -78.12],
-  'cedar-creek-1864': [39.02, -78.29],
-  'westport-1864': [39.04, -94.59],
-  'franklin-1864': [35.92, -86.87],
-  'nashville-1864': [36.16, -86.78],
-  'fort-fisher-1865': [33.97, -77.92],
-  'bentonville-1865': [35.3, -78.32],
-  'five-forks-1865': [37.14, -77.62],
-  'sailors-creek-1865': [37.31, -78.23],
-  'appomattox-1865': [37.38, -78.8],
-};
-
 /** The size of a map on the screen. The pictures are half as large, 344x192. */
 export const MAP_W = 688;
 export const MAP_H = 384;

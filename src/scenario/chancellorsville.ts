@@ -14,6 +14,7 @@
 //
 // Map legend:  .=fields  ==road  f=woods  h=hill  o=farmhouse  t=church  *=Chancellorsville
 
+import { tents } from './scenery';
 import type { GameState, Scenario, Side } from '../engine/types';
 import { CHANCELLORSVILLE_HISTORY } from './chancellorsvilleHistory';
 
@@ -66,6 +67,8 @@ export const CHANCELLORSVILLE: Scenario = {
     { text: 'Orange Turnpike', x: 9, y: 6, area: [[0, 6, 21, 6]] },
     { text: 'to Fredericksburg', x: 20, y: 6, area: [[21, 6, 21, 6]] },
   ],
+  // the camps of Howard's corps, whose men were cooking supper when Jackson came out of the woods; just where each tent stood is a guess
+  scenery: tents([3, 5], [5, 5], [6, 5], [2, 7], [4, 7], [5, 7]),
   firstSide: 'union',
   turnLimit: 17,
   turnLimitWinner: 'union',

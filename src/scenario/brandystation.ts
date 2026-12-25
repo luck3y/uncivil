@@ -16,6 +16,7 @@
 // Map legend:  .=fields  ==road  #=railroad  f=woods  h=hill  ~=river  F=ford  B=bridge
 //              s=stone wall  o=church or farmhouse  t=Brandy Station, Stevensburg
 
+import { tents } from './scenery';
 import type { GameState, Scenario, Side } from '../engine/types';
 import { BRANDY_STATION_HISTORY } from './brandystationHistory';
 
@@ -67,6 +68,8 @@ export const BRANDY_STATION: Scenario = {
     { text: 'Orange and Alexandria Railroad', aka: ['the railroad'], x: 4, y: 10, area: [[0, 10, 10, 10, '#'], [12, 9, 21, 9, '#B']] },
     { text: 'To Culpeper', x: 1, y: 11.4 },
   ],
+  // Stuart's cavalry was in camp around the station; just where each tent stood is a guess
+  scenery: tents([11, 3], [10, 5], [9, 8], [11, 9], [17, 11]),
   firstSide: 'union',
   turnLimit: 14,
   turnLimitWinner: 'confederate',

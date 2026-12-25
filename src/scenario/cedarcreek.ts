@@ -14,6 +14,7 @@
 // Map legend:  .=fields  ==Valley Pike  f=woods  h=hill  ~=creek or river  F=ford
 //              B=bridge  s=earthworks  o=house  t=Middletown  *=Sheridan's line
 
+import { tents } from './scenery';
 import type { GameState, Scenario, Side } from '../engine/types';
 import { CEDAR_CREEK_HISTORY } from './cedarcreekHistory';
 
@@ -63,6 +64,8 @@ export const CEDAR_CREEK: Scenario = {
     { text: 'Shenandoah River', aka: ['the river'], x: 18, y: 14, area: [[7, 14, 21, 14]] },
     { text: 'to Strasburg', x: 1.2, y: 14, area: [[0, 14, 0, 14]] },
   ],
+  // the camps of the Union army, asleep when the attack began; just where each tent stood is a guess
+  scenery: tents([11, 11], [11, 10], [11, 9], [8, 9], [8, 8], [9, 7], [7, 7], [9, 5], [9, 3]),
   firstSide: 'confederate',
   turnLimit: 16,
   turnLimitWinner: 'union',

@@ -62,7 +62,7 @@ const TRESTLE = 81;
 const CLIFFS = { rock: 84, clay: 88, boulders: 92, snow: 96 };
 /** How far the foot of a cliff stands out into the water, in pixels of a tile. */
 const CLIFF_FOOT = 7;
-const SCENERY = { lighthouse: 82, cotton: 83 };
+const SCENERY = { lighthouse: 82, cotton: 83, tents: 150 };
 /** The row of the beach tiles that lies on the shoreline: below it they turn to grass. */
 const BEACH_LAND = 21;
 /** How far the shallows reach from the shoreline, in pixels of a tile. */

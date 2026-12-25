@@ -1,3 +1,4 @@
+import { drawMoon } from './moon';
 import { GameObjects, Math as PhaserMath, type Scene } from 'phaser';
 import type { GameState, Weather } from '../engine/types';
 import { temperature, WEATHER, weatherNow, windFrom } from '../engine/weather';
@@ -31,11 +32,12 @@ export class WeatherTile extends GameObjects.Container {
     this.setVisible(!!sky);
     if (!sky) return;
     const now = weatherNow(state);
-    const night = !!timeOf(state)?.moon;
+    const time = timeOf(state);
+    const night = !!time?.moon;
     const warm = temperature(state);
     // in historical mode what was not written down is an estimate, and says so
     const about = state.scenario.asItWas && sky.temp === undefined ? '~' : '';
-    const key = [now, night, warm, sky.wind, sky.mph, about].join();
+    const key = [now, night, time?.phase, warm, sky.wind, sky.mph, about].join();
     if (key === this.shown) return;
     this.shown = key;
     const wind = sky.mph ? `${windFrom(sky)} ${sky.mph}` : 'Calm';
@@ -45,17 +47,16 @@ export class WeatherTile extends GameObjects.Container {
     for (const t of [this.top, this.foot]) t.setScale(Math.min(1, room / Math.max(1, t.width)));
     const g = this.art.clear();
     g.fillStyle(0x3a3022, 1).fillRoundedRect(0, 0, this.width, H, 5).lineStyle(1.5, 0x8b7d5a, 1).strokeRoundedRect(0, 0, this.width, H, 5);
-    drawWeather(g, now, 21, H / 2, night);
+    drawWeather(g, now, 21, H / 2, night, time?.phase);
     drawVane(g, 59, H / 2, sky.wind, sky.mph);
   }
 }
 
 /** A small picture of the weather, about 30 wide, that needs no color to be told from the others. */
-function drawWeather(g: GameObjects.Graphics, weather: Weather, x: number, y: number, night: boolean) {
+function drawWeather(g: GameObjects.Graphics, weather: Weather, x: number, y: number, night: boolean, phase = 0.5) {
   const orb = (ox: number, oy: number, r: number) => {
     if (night) {
-      g.fillStyle(MOON, 1).fillCircle(ox, oy, r + 1);
-      g.fillStyle(0x3a3022, 1).fillCircle(ox + r * 0.55, oy - r * 0.3, r);
+      drawMoon(g, ox, oy, r + 1, phase, MOON, 0x5a5142);
       return;
     }
     g.lineStyle(1.5, SUN, 1);

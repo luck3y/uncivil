@@ -334,7 +334,7 @@ export interface Scenario {
   /** Banks of the wide water that are cliffs and not beaches: the land tiles from (x0, y0) to (x1, y1). Only for looks. */
   cliffs?: { kind: 'rock' | 'clay' | 'boulders' | 'snow'; area: [x0: number, y0: number, x1: number, y1: number] }[];
   /** Things to look at that change nothing in the battle. */
-  scenery?: { kind: 'lighthouse' | 'cotton'; x: number; y: number }[];
+  scenery?: { kind: 'lighthouse' | 'cotton' | 'tents'; x: number; y: number }[];
   /** Named places drawn as labels on the map, at (x, y). */
   labels: MapLabel[];
   units: UnitSpec[];

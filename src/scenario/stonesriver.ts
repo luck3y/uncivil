@@ -10,6 +10,7 @@
 // Map legend:  .=fields  ==road  f=cedar woods  h=hill  ~=river  F=ford  B=bridge
 //              o=house  *=Nashville Pike and Murfreesboro
 
+import { tents } from './scenery';
 import type { GameState, Scenario, Side } from '../engine/types';
 import { STONES_RIVER_HISTORY } from './stonesriverHistory';
 
@@ -55,6 +56,8 @@ export const STONES_RIVER: Scenario = {
     { text: "McFadden's Ford", aka: ['the ford'], x: 16, y: 3 },
     { text: 'Stones River', aka: ['the river'], x: 17, y: 6, area: [[15, 0, 17, 14, '~FB']] },
   ],
+  // the camps of McCook's corps, which the attack overran; just where each tent stood is a guess
+  scenery: tents([3, 11], [4, 10], [6, 10], [8, 11], [9, 10]),
   firstSide: 'confederate',
   turnLimit: 14,
   turnLimitWinner: 'union',

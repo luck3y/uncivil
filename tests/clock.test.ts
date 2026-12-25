@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { momentInWords, timeOf, partOfDay, onDial, to24, clockAt } from '../src/engine/clock';
+import { moonAt } from '../src/engine/moon';
+import { BATTLE_PLACES } from '../src/scenario/where';
 import { createGame, isNight } from '../src/engine/rules';
 import { BATTLES, findBattle } from '../src/scenario/index';
 import { randomBattle, STARTS } from '../src/scenario/random';
@@ -105,4 +107,38 @@ it('tells the time on the clock of 24 hours', () => {
   expect(['5:30 PM', '8 AM', '12:40 AM', '12:15 PM', 'July 1, 10:30 AM', 'Noon', 'From 4:40 AM to 6 PM'].map(to24)).toEqual(['17:30', '08:00', '00:40', '12:15', 'July 1, 10:30', 'Noon', 'From 04:40 to 18:00']);
   // every time in the battles is written in a way that it knows
   for (const b of BATTLES) for (const t of b.history?.times ?? []) expect(to24(t), b.title).not.toMatch(/[AP]\.?M\b/i);
+});
+
+describe('the moon', () => {
+  const near = (a: number, b: number) => Math.abs(((a - b + 1.5) % 1) - 0.5);
+
+  it('is as it was on days that are known', () => {
+    // by the almanac: full at Chancellorsville and Gettysburg, and in the eclipse over Chattanooga, new in the Wilderness and in the eclipse of April 8, 2024
+    const known: [number, number, number, number, number][] = [[1863, 4, 2, 21, 0.5], [1863, 6, 1, 21, 0.5], [1863, 10, 24, 22, 0.5], [1864, 4, 5, 20, 0], [2024, 3, 8, 13, 0], [2000, 0, 14, 8.4, 0.25]];
+    for (const [y, m, d, h, phase] of known) expect(near(moonAt(y, m, d, h).phase, phase), `${y}-${m + 1}-${d}`).toBeLessThan(0.04);
+  });
+
+  it('is over the horizon when it should be: full all night, new never, half and growing before midnight', () => {
+    expect([21, 0, 3].map((h) => moonAt(1863, 4, h < 12 ? 3 : 2, h).up)).toEqual([true, true, true]);
+    expect(moonAt(1864, 4, 5, 22).up).toBe(false);
+    expect([20, 3].map((h) => moonAt(1862, 3, h < 12 ? 8 : 7, h).up)).toEqual([true, false]);
+  });
+
+  it('shines on Jackson at Chancellorsville, and is not over the Wilderness', () => {
+    const jackson = timeOf(at('chancellorsville-1863', 9))!;
+    expect(jackson.up).toBe(true);
+    expect(near(jackson.phase!, 0.5)).toBeLessThan(0.03);
+    expect(timeOf(at('wilderness-1864', 7))!.up).toBe(false);
+  });
+
+  it('has a place on the earth for every battle', () => {
+    expect(BATTLES.filter((b) => !BATTLE_PLACES[b.id]).map((b) => b.id)).toEqual([]);
+  });
+
+  it('is of the next day after midnight', () => {
+    const day = (id: string, turn: number) => timeOf(at(id, turn))!.date;
+    expect([day('fort-sumter-1861', 5), day('fort-sumter-1861', 6), day('fort-sumter-1861', 7)]).toEqual(['April 12, 1861', 'April 13, 1861', 'April 13, 1861']);
+    expect(day('williamsport-1863', 12)).toBe('July 14, 1863');
+    expect([day('iuka-1862', 8), day('iuka-1862', 9)]).toEqual(['September 20, 1862', 'September 20, 1862']);
+  });
 });
