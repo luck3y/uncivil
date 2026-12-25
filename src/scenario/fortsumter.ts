@@ -144,7 +144,7 @@ export const FORT_SUMTER: Scenario = {
       "Your guns can hit targets up to 4 tiles away, and so can the enemy's artillery. The enemy's mortars can fire from up to 5 tiles away, so they can hit you from where you cannot hit them.",
       'Any enemy battery can set the barracks on fire with red-hot shot, and Fort Moultrie is the most dangerous. The more you damage a battery, the fewer fires it starts.',
       "Your two engineer units, Foster's Workmen and Lieutenant Hall's Fire Party, can put the fires out: move them next to one and choose Put out fire. Fires keep burning until you put them out, and once three are burning they spread by themselves.",
-      'There is powder for 24 shots, and every shot that your guns fire uses one. After the last one they cannot fire at all, so make them count.',
+      "You have powder for 24 shots. The men are already making more ammunition cartridges for the fort's cannons by sewing up socks, but once those 24 are fired your cannons cannot fire again.",
       'VICTORY: Hold the fort until turn 10 is over.',
       'DEFEAT: Five of the six barracks tiles on fire at once, or the gun crews below 35% strength.',
     ],
