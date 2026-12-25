@@ -223,7 +223,7 @@ export const BULL_RUN: Scenario = {
         "Most of your army, the divisions of Hunter and Heintzelman, start at the top of the map. Cross the creek, Bull Run, at Sudley Ford and drive south, into the enemy's flank.",
         "Tyler's division faces the Stone Bridge. Keep the Confederates there busy, or fight your way across.",
         'VICTORY: Seize Henry House Hill or Manassas Junction with infantry (capturing takes two or more turns), or break the Confederate army.',
-        'DEFEAT: Fail to win within 14 turns, or lose 61% of your strength and the army will flee the field.',
+        'DEFEAT: If you fail to win within 14 turns, or lose 61% of your strength, then your army will flee the field and you will lose.',
         "Watch the bottom left of the map. General Johnston's Confederate brigades are coming by train, and march in from there.",
       ],
     confederate:
