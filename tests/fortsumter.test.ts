@@ -1,6 +1,6 @@
 // What is said at Fort Sumter has to be true of the battle that is being played.
 import { expect, it } from 'vitest';
-import { createGame, endTurn, fireEvents } from '../src/engine/rules';
+import { attackRange, createGame, endTurn, fireEvents } from '../src/engine/rules';
 import { withClimate } from '../src/scenario/climate';
 import { FORT_SUMTER } from '../src/scenario/fortsumter';
 
@@ -40,4 +40,11 @@ it.each([false, true])('it rains when the ships are seen in a shower, and the fi
     }
     expect(sky).toEqual(['storm', 'clear']);
   }
+});
+
+it('the orders give the real ranges of the guns and mortars', () => {
+  const s = createGame(FORT_SUMTER);
+  const reach = (side: string, type: string) => [...new Set(s.units.filter((u) => u.side === side && u.type === type).map((u) => attackRange(s, u, u).max))];
+  expect([reach('union', 'artillery'), reach('confederate', 'artillery'), reach('confederate', 'mortar')]).toEqual([[4], [4], [5]]);
+  expect(FORT_SUMTER.briefing.union.join(' ')).toMatch(/up to 4 tiles away, and so can the enemy's artillery.*mortars can fire from up to 5 tiles away/);
 });

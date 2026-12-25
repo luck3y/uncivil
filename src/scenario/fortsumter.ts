@@ -141,7 +141,7 @@ export const FORT_SUMTER: Scenario = {
     union: [
       'You are Major Robert Anderson. Fort Sumter was built for 650 men, and you have 85.',
       'Your orders are to hold. Washington has said they are sending ships, but none are to be seen on the horizon.',
-      'Your guns reach 4 tiles from the walls. The mortars reach further than that, so some batteries can hit you and you cannot hit them.',
+      "Your guns can hit targets up to 4 tiles away, and so can the enemy's artillery. The enemy's mortars can fire from up to 5 tiles away, so they can hit you from where you cannot hit them.",
       'Red-hot shot will set the barracks on fire. Your workmen and the fire party can put the fires out: move them next to one and choose Put out fire. The furnaces get hotter every turn until turn 8, and three fires spread by themselves.',
       'Powder for 24 shots. After that the men will have to sew.',
       'VICTORY: Hold the fort until turn 10 is over.',
