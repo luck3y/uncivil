@@ -200,15 +200,15 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [IUKA.id]: {
     union:
-      "While Lee was in Maryland and Bragg on his way to Kentucky, Sterling Price walked into a railroad town in Mississippi, and a colonel from Wisconsin walked out of it and forgot to burn the stores. Price is there now, eating them. General Rosecrans has lived in Iuka and knows all the roads, and has thought of a trap with two jaws. It will need good timing, or good hearing.",
+      "While General Lee was in Maryland and General Bragg on his way to Kentucky, the Confederate General Sterling Price marched into Iuka, a railroad town in Mississippi. A Union colonel marched out of it, and forgot to burn the stores. General Price is there now, eating them. General William Rosecrans has lived in Iuka and knows all the roads, and has thought of a trap with two jaws. It will need good timing, or good hearing.",
     confederate:
-      "Lee is back in Virginia, and Bragg is marching to Kentucky. He wants Sterling Price to come along, and Earl Van Dorn wants Price to come the other way and attack Corinth with him. Price has stopped to think about it at Iuka, in the largest grocery store that his army has ever seen. Two Union columns are looking for him. Only one of them is going to find him.",
+      "General Lee is back in Virginia, and General Bragg is marching to Kentucky. Bragg wants General Sterling Price to come along, and General Earl Van Dorn wants him to come the other way and attack Corinth. Price has stopped to think about it at Iuka, Mississippi, in the largest grocery store that his army has ever seen. Two Union columns are looking for him. Only one of them is going to find him.",
   },
   [CORINTH.id]: {
     union:
-      "While Lee and McClellan fought at Antietam, the war in Mississippi has been about railroads. Two of them cross at Corinth, and the army has been guarding the spot since May. Two weeks ago William Rosecrans beat Sterling Price at Iuka. Grant was a few miles away with half of the army, and did not hear a thing. Now Price has found Earl Van Dorn, and they are coming together. Nobody is sure where to, except that it is probably Corinth.",
+      "While General Lee and General McClellan fought at Antietam, the war in Mississippi has been about railroads. Two of them cross at Corinth, and the Union army has been guarding the spot since May. Two weeks ago General William Rosecrans fought General Sterling Price at Iuka. General Grant was a few miles away with half of the army, and did not hear a thing. Now Price has found General Earl Van Dorn, and they are coming together. Nobody is sure where to, except that it is probably Corinth.",
     confederate:
-      "Bragg is marching through Kentucky, Lee has been in Maryland, and Earl Van Dorn would like to be somewhere too. He has joined Sterling Price's Missourians to his own men, and means to take back Corinth, where the two railroads cross. Then he will march to the Ohio River. General Lovell has some doubts about the first part. The trenches around the town are excellent. Our own army dug them.",
+      "General Bragg is marching through Kentucky, General Lee has been in Maryland, and General Earl Van Dorn would like to be somewhere too. He has joined General Sterling Price's Missourians to his own men, and means to take back Corinth, where the two railroads cross. Then he will march to the Ohio River. General Lovell has some doubts about the first part. The trenches around the town are excellent. Our own army dug them.",
   },
   [PERRYVILLE.id]: {
     union:

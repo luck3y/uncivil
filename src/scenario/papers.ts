@@ -636,18 +636,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'PRICE CAUGHT AT IUKA!',
         deck: 'General Rosecrans closes the last road. The stores are recovered, less some cheese.',
-        text: "Sterling Price went to bed on Thursday with a full larder and an open road behind him. General Rosecrans has relieved him of both. The rebel wagons were taken on the Fulton Road in the dark, with the mules still attached.\n\nThe 11th Ohio Battery stood until there was hardly anyone left to stand. General Grant was four miles away, and wishes to know why nobody told him. He was told that it was very loud.",
+        text: "The rebel General Sterling Price went to bed at Iuka, Mississippi, on Thursday with a full larder and an open road behind him. General William Rosecrans has relieved him of both. The rebel wagons were taken on the Fulton Road in the dark, with the mules still attached.\n\nThe 11th Ohio Battery stood until there was hardly anyone left to stand. General Grant was four miles away, and wishes to know why nobody told him. He was told that it was very loud.",
       },
       confederate: {
         headline: 'OFF WITH THE BACON!',
         deck: 'General Price leaves Iuka as he found it, but empty.',
-        text: "Two Yankee armies came to Iuka to catch General Price. He fought one of them until dark, took its guns, and was gone by breakfast with his whole train. The other one did not notice.\n\nThere is mourning in the army for General Henry Little, who was killed at General Price's side. There are also bacon, coffee, flour and canned lobster, by courtesy of the United States, which our correspondent can recommend.",
+        text: "Two Yankee armies came to Iuka, Mississippi, to catch General Sterling Price. He fought one of them until dark, and was gone by breakfast with all of his wagons. The other one did not notice.\n\nThere is mourning in the army for General Henry Little, who was killed at General Price's side. There are also bacon, coffee, flour and canned lobster, by courtesy of the United States, which our correspondent can recommend.",
       },
     },
     history: {
       headline: 'IUKA, AND NOBODY HEARD',
-      deck: 'Rosecrans kept the field. Price kept his army. Grant kept quiet, for a while.',
-      text: "Grant sent Ord and Rosecrans to crush Price between them on September 19. Ord was to attack when he heard Rosecrans's guns. The wind carried the sound away from him, and Rosecrans fought alone until dark. An Ohio battery was taken after 46 of its 54 gunners had been hit.\n\nRosecrans had left the Fulton Road open, and Price went down it before morning with his army and wagons. Two weeks later he and Van Dorn attacked Rosecrans at Corinth. Grant and Rosecrans never trusted each other again.",
+      deck: 'General Rosecrans kept the field. General Price kept his army. General Grant kept quiet, for a while.',
+      text: "On September 19, 1862, General Ulysses S. Grant sent General Edward Ord and General William Rosecrans to crush General Sterling Price's Confederates between them at Iuka, Mississippi. Ord was to attack when he heard Rosecrans's guns. The wind carried the sound away from him, and Rosecrans fought alone until dark. An Ohio battery was taken after 46 of its 54 gunners had been hit.\n\nRosecrans had left the Fulton Road open, and Price went down it before morning with his army and wagons. Two weeks later he and General Earl Van Dorn attacked Rosecrans at Corinth. Grant and Rosecrans never trusted each other again.",
       losses: 'Killed, wounded and missing: Union 782, Confederate 594.',
     },
     pictures: {
@@ -662,19 +662,19 @@ export const PAPERS: Record<string, BattlePapers> = {
     won: {
       union: {
         headline: 'CORINTH IS HELD!',
-        deck: 'Van Dorn breaks his army on Battery Robinett. The eagle is unhurt.',
-        text: "The rebels came down the Chewalla Road on Friday and took back their own old trenches, which they had been so good as to leave us. On Saturday they came for the town. A few of them got into it, and were shown out.\n\nThe 8th Wisconsin's eagle was in the hottest of it, and screamed throughout. A bullet cut his cord and another took some feathers. He was offered a rabbit, and is said to be satisfied with General Rosecrans.",
+        deck: 'General Van Dorn breaks his army on Battery Robinett. The eagle is unhurt.',
+        text: "General Earl Van Dorn's rebels came for Corinth, Mississippi, on Friday, and took back their own old trenches, which they had been so good as to leave us. On Saturday they came for the town and the forts around it, of which Battery Robinett had the worst of it. The town is still ours.\n\nThe 8th Wisconsin's eagle was in the hottest of it, and screamed throughout. A bullet cut his cord and another took some feathers. He was offered a rabbit, and is said to be satisfied with General Rosecrans.",
       },
       confederate: {
         headline: 'CORINTH IS OURS AGAIN!',
-        deck: 'Price and Van Dorn storm the batteries. Both railroads are taken.',
-        text: "General Van Dorn has done in two days what General Halleck needed a month for in the spring, although it must be said that General Halleck was attacking an army that had already left.\n\nThe Missourians were first over the works. The road to Tennessee is open, and General Grant will have to find another place to keep his trains. General Lovell's division has also been in the neighborhood.",
+        deck: 'General Price and General Van Dorn storm the Yankee forts. Both railroads are taken.',
+        text: "General Earl Van Dorn has taken Corinth, Mississippi. He has done in two days what General Halleck needed a month for in the spring, although it must be said that General Halleck was attacking an army that had already left.\n\nGeneral Sterling Price's Missourians were first over the walls. The road to Tennessee is open, and General Grant will have to find another place to keep his trains. General Lovell's division has also been in the neighborhood.",
       },
     },
     history: {
       headline: 'TWO DAYS AT CORINTH',
-      deck: 'Van Dorn won the first day, and lost the battle.',
-      text: "On October 3, in great heat, the Confederates broke through a gap in the old trenches and drove Rosecrans back two miles. Night stopped them close to his batteries.\n\nOn October 4 the attack began hours late, because General Hébert was ill. Price's men took Battery Powell and lost it again, some of Maury's got into the town, and Colonel Rogers of the 2nd Texas died on the wall of Battery Robinett. By one o'clock it was over. Rosecrans began his pursuit the next morning, which Grant never forgave.",
+      deck: 'General Van Dorn won the first day, and lost the battle.',
+      text: "On October 3, 1862, in great heat, General Earl Van Dorn's Confederates attacked General William Rosecrans at Corinth, Mississippi. They broke through a gap in the old trenches and drove him back two miles. Night stopped them close to the forts by the town.\n\nOn October 4 the attack began hours late, because General Louis Hébert was ill. General Sterling Price's men took Battery Powell and lost it again, some of General Dabney Maury's got into the town, and Colonel William Rogers of the 2nd Texas died on the wall of Battery Robinett. By one o'clock it was over. Rosecrans began his pursuit only the next morning, which General Grant never forgave.",
       losses: 'Killed, wounded and missing: Union 2,520, Confederate 4,233.',
     },
     pictures: {

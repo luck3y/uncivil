@@ -430,7 +430,7 @@ the network for the page first, so an installed game updates in the same way. Th
 - **Point at an objective** in the side panel to make it flash on the map.
 - **Arrows at the map's edge** show where reinforcements are due within five turns. The number is the turns left, and the shape, color and letter show the side (square U for Union, round C for Confederate). Gold means next turn. Point at an arrow to see ghosts of the units that are coming, on the tiles where they are due. Click it to keep them there, then click a ghost to examine it like any other unit.
 
-- **The Camp Courier** comes in after each battle, spinning, off the press, onto a pile, out of the dark or through an iris, to report how yours ended. If the real battle went the other way, or you destroyed a whole army, a second edition tells what really happened. Both link to the battle's Wikipedia page. The reports are in `src/scenario/papers.ts`, and the wartime pictures are listed with their sources in `src/assets/papers/CREDITS.md`.
+- **The Camp Courier** comes in after each battle, spinning, off the press, out of the dark or through an iris, to report how yours ended. If the real battle went the other way, or you destroyed a whole army, a second edition tells what really happened. Both link to the battle's Wikipedia page. The reports are in `src/scenario/papers.ts`, and the wartime pictures are listed with their sources in `src/assets/papers/CREDITS.md`.
 
 ### Rules in brief
 

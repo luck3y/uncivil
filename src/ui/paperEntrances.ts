@@ -2,7 +2,6 @@
 
 import type * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
-import { sheet } from './paperArt';
 import { GAME_H, GAME_W } from './theme';
 
 interface Stage {
@@ -57,28 +56,6 @@ function press({ scene, layer, paper, copy, landed }: Stage) {
   });
 }
 
-/** Old papers are thrown on the table, and then this one on top of them. */
-function pile({ scene, layer, paper, w, h, landed }: Stage) {
-  sfx.play((s, t) => s.newspaper(t, 0.95));
-  const { x, y } = paper;
-  const drop = (what: Phaser.GameObjects.Components.Transform & Phaser.GameObjects.Components.Visible, delay: number, done?: () => void) => {
-    const { scaleX, scaleY } = what; // a sheet is stretched to its size
-    what.setVisible(false).setScale(scaleX * 1.7, scaleY * 1.7);
-    scene.tweens.add({ targets: what, scaleX, scaleY, delay, duration: 200, ease: 'Quad.In', onStart: () => what.setVisible(true), onComplete: done });
-  };
-  const under = layer.getIndex(paper);
-  [
-    { dx: -46, dy: -8, angle: -5, tint: 0xa8997a },
-    { dx: 44, dy: 6, angle: 4, tint: 0xb8a987 },
-    { dx: -14, dy: 10, angle: -2, tint: 0xc4b592 },
-  ].forEach(({ dx, dy, angle, tint }, i) => {
-    const old = sheet(scene, w, h).setPosition(x + dx, y + dy).setAngle(angle).setTint(tint);
-    layer.addAt(old, under + i);
-    drop(old, i * 220);
-  });
-  drop(paper, 750, landed);
-}
-
 /** The room is dark. The page comes slowly closer, and the light flickers on. */
 function dark({ scene, layer, paper, wide, landed }: Stage) {
   sfx.play((s, t) => s.newspaper(t, 1.3));
@@ -102,36 +79,47 @@ function dark({ scene, layer, paper, wide, landed }: Stage) {
   });
 }
 
-/** The screen is black but for a circle on the headline, which waits a moment and then opens on everything. */
+/** The screen is black but for a circle, which looks around the page, finds the headline, and opens on everything. */
 function iris({ scene, layer, paper, h, headline, wide, landed }: Stage) {
   sfx.play((s, t) => s.newspaper(t, 0.75));
   const black = scene.add.graphics();
   layer.add(black);
-  const x = paper.x;
-  const y = paper.y - h / 2 + headline;
+  const top = paper.y - h / 2 + headline;
   const ROW = 4; // drawn in rows, so that its edge has pixels like everything else
   const left = -wide;
   const right = GAME_W + wide;
-  const open = (r: number) => {
+  const hole = { x: paper.x, y: top, r: 0 };
+  const draw = () => {
     black.clear().fillStyle(0x000000, 1);
     for (let row = 0; row < GAME_H; row += ROW) {
-      const up = row + ROW / 2 - y;
-      const half = Math.round(Math.sqrt(Math.max(0, r * r - up * up)) / ROW) * ROW;
-      if (x - half > left) black.fillRect(left, row, x - half - left, ROW);
-      if (x + half < right) black.fillRect(x + half, row, right - x - half, ROW);
+      const up = row + ROW / 2 - hole.y;
+      const half = Math.round(Math.sqrt(Math.max(0, hole.r * hole.r - up * up)) / ROW) * ROW;
+      const from = Math.round((hole.x - half) / ROW) * ROW;
+      const to = Math.round((hole.x + half) / ROW) * ROW;
+      if (from > left) black.fillRect(left, row, from - left, ROW);
+      if (to < right) black.fillRect(to, row, right - to, ROW);
     }
   };
-  open(0);
-  const wider = (from: number, to: number, delay: number, duration: number, ease: string, onComplete?: () => void) =>
-    scene.tweens.addCounter({ from, to, delay, duration, ease, onUpdate: (tween) => open(tween.getValue() ?? to), onComplete });
-  const whole = Math.hypot(right - x, GAME_H - y) + ROW;
-  wider(0, 120, 0, 380, 'Sine.Out', () => wider(120, whole, 320, 600, 'Sine.In', () => {
-    black.destroy();
-    landed();
-  }));
+  draw();
+  const whole = Math.hypot(right - paper.x, GAME_H - top) + ROW;
+  scene.tweens.chain({
+    targets: hole,
+    tweens: [
+      { r: 110, duration: 320, ease: 'Sine.Out' },
+      { x: paper.x - 150, y: top + 30, duration: 330, ease: 'Sine.InOut' },
+      { x: paper.x + 150, y: top + 90, duration: 480, ease: 'Sine.InOut' },
+      { x: paper.x + 20, y: top + 190, duration: 380, ease: 'Sine.InOut' },
+      { x: paper.x, y: top, duration: 380, ease: 'Sine.InOut' },
+      { r: whole, delay: 120, duration: 550, ease: 'Sine.In' },
+    ].map((step) => ({ ...step, onUpdate: draw })),
+    onComplete: () => {
+      black.destroy();
+      landed();
+    },
+  });
 }
 
-const ENTRANCES = [spin, press, pile, dark, iris];
+const ENTRANCES = [spin, press, dark, iris];
 let last = -1;
 
 /** Bring a page in, in one of the ways picked at random, but never the same one twice running. */

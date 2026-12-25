@@ -36,7 +36,7 @@ export const IUKA: Scenario = {
   title: 'Iuka',
   date: 'September 19, 1862',
   blurb:
-    'Sterling Price has walked into the depot at Iuka and found it full of food. Grant sends two armies to catch him there: Rosecrans from the south, and Ord from the north, who is to attack as soon as he hears the guns. ' +
+    'The Confederate Maj. Gen. Sterling Price has marched into the railroad town of Iuka, Mississippi, and found the Union depot there full of food. Maj. Gen. Ulysses S. Grant sends two forces to catch him: Maj. Gen. William Rosecrans from the south, and Maj. Gen. Edward Ord from the north, who is to attack as soon as he hears the guns. ' +
     'The wind is blowing the wrong way. Price wants to be gone by morning, with his wagons, and one road is open.',
   history: IUKA_HISTORY,
   terrainNames: { river: 'West Indian Creek', town: 'Iuka', house: 'Farm', hill: 'Hills' },
@@ -76,7 +76,7 @@ export const IUKA: Scenario = {
   routThreshold: { union: 0.1, confederate: 0.1 },
   objectives: [],
   exit: { side: 'confederate', x: 21, rows: [11, 13], by: 'the Fulton Road', need: 4, civilians: true, what: "Price's wagons" },
-  nightfall: "It is broad daylight, and Price's wagons are still in Iuka. Ord has heard about the battle at last, and is coming down the railroad.",
+  nightfall: "It is broad daylight, and General Price's wagons are still in Iuka. General Ord has heard about the battle at last, and is coming down the railroad.",
 
   units: [
     // ---- Union: Hamilton's division, first up the road ----
@@ -164,20 +164,20 @@ export const IUKA: Scenario = {
 
   briefing: {
     union: [
-      "You command the army of General Rosecrans, who thought of the plan. General Ord attacks Iuka from the northwest as soon as he hears your guns, and you cut off the enemy's retreat.",
-      "You are late, and on one muddy road, a regiment at a time. Sanborn's brigade is at the crossroads. Sullivan, Mower and Fuller are coming up behind.",
-      "Price has a great many wagons in Iuka, most of them yours until last Saturday. From turn 5 they come out of the town and make for the Fulton Road, and the east edge of the map.",
-      'Nobody is guarding that road. The Mill Road goes most of the way there. You might think about it.',
-      'VICTORY: Catch three of the six wagons, or keep them from getting away until morning (the end of turn 11), or break the Confederate army (reduce it below 10% strength).',
-      'DEFEAT: Four of the wagons leave by the Fulton Road, or your army falls below 10% strength.',
+      "You are Maj. Gen. William Rosecrans, and the plan was yours. Maj. Gen. Edward Ord is to attack Iuka from the northwest as soon as he hears your guns, while you cut off the Confederate retreat from the south.",
+      "You are late, and coming up the Jacinto Road from the bottom left, a regiment at a time. Col. John Sanborn's brigade is at the crossroads in the middle of the map. The brigades of Sullivan, Mower and Fuller arrive behind it.",
+      "Maj. Gen. Sterling Price has a great many wagons in Iuka, at the top right, full of Union supplies. From turn 5 they come out of the town and make for the Fulton Road, which leaves by the right edge of the map.",
+      'Nobody is guarding the Fulton Road. The Mill Road, along the bottom, goes most of the way there. Any attack on a wagon captures it.',
+      'VICTORY: If you capture three of the six wagons, if fewer than four are away by morning (the end of turn 11), or if you reduce the Confederate army below 10% of its strength, then you have won.',
+      'DEFEAT: If four of the wagons leave by the Fulton Road, or if your army falls below 10% of its strength, then you will lose.',
     ],
     confederate: [
-      'You command the army of General Price, who has had a very good week. The Yankees left Iuka in a hurry, and left the depot behind: bacon, coffee, cheese, and a quantity of brandy.',
-      'You were going to leave in the morning. But there is an army on the Jacinto Road, a mile and a half from the town, and another one in the north that has not said a word all day.',
-      "Send Hébert down to the crossroads to stop them, with Martin's brigade behind. The Ohio battery there is alone on its hill.",
-      'The wagons are being loaded, and leave from turn 5 to turn 7. They go over the eastern bridge, down the Fulton Road and off the east edge of the map. Any attack takes a wagon, so keep the road clear.',
-      'VICTORY: Get four of the six wagons away by the Fulton Road before the end of turn 11, or break the Union army (reduce it below 10% strength).',
-      'DEFEAT: Three of the wagons are caught, or they are still here in the morning, or your army falls below 10% strength.',
+      'You are Maj. Gen. Sterling Price, and you have had a very good week. The Yankees left Iuka in a hurry, and left their depot behind: bacon, coffee, cheese, and a quantity of brandy.',
+      'You were going to leave in the morning. But there is a Union army on the Jacinto Road, a mile and a half southwest of the town, and another one to the north that has not fired a shot all day.',
+      "Send Brig. Gen. Louis Hébert's brigade down to the crossroads, in the middle of the map, to stop them, with Martin's brigade behind. The Ohio battery there is almost alone on its hill.",
+      'The wagons are being loaded, and leave from turn 5 to turn 7. Move them over the bridge on the right, down the Fulton Road and off the right edge of the map. Any attack on a wagon captures it, so keep the road clear.',
+      'VICTORY: If four of the six wagons leave by the Fulton Road before the end of turn 11, or if you reduce the Union army below 10% of its strength, then you have won.',
+      'DEFEAT: If three of the wagons are captured, if fewer than four are away by morning, or if your army falls below 10% of its strength, then you will lose.',
     ],
   },
 
@@ -187,10 +187,10 @@ export const IUKA: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'grant', text: 'You will attack from the north, General Ord, when you hear the guns of General Rosecrans in the south.', to: 'ord' },
-        { speaker: 'ord', text: 'And if I do not hear them, sir?', to: 'grant' },
-        { speaker: 'grant', text: 'It is a battle. Everybody will hear it.', to: 'ord' },
-        { speaker: 'narrator', text: 'It is half past four in the afternoon. A fresh wind is blowing from the north.' },
+        { speaker: 'grant', text: 'You will attack Iuka from the north, General Ord, when you hear the guns of General Rosecrans in the south.', to: 'ord' },
+        { speaker: 'ord', text: 'And if I do not hear his guns, General Grant?', to: 'grant' },
+        { speaker: 'grant', text: 'It is a battle, General. Everybody will hear it.', to: 'ord' },
+        { speaker: 'narrator', text: 'It is half past four in the afternoon. A fresh wind is blowing from the north, and carries every sound away from General Ord.' },
       ],
     },
     {
@@ -198,10 +198,10 @@ export const IUKA: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'cshamilton', text: 'My skirmishers have found the enemy, General. All of them, I think.', to: 'rosecrans', places: ['Crossroads'] },
-        { speaker: 'rosecrans', text: 'Put your guns on that hill, and hold on. Stanley is right behind you.', to: 'cshamilton' },
-        { speaker: 'cshamilton', text: 'How far right behind me?', to: 'rosecrans' },
-        { speaker: 'rosecrans', text: 'He took a wrong turn.', to: 'cshamilton' },
+        { speaker: 'cshamilton', text: 'My men have found the Confederates near the crossroads, General Rosecrans. All of them, I think.', to: 'rosecrans', places: ['Crossroads'] },
+        { speaker: 'rosecrans', text: 'Put your cannon on the hill by the crossroads, General Hamilton, and hold on. General Stanley\'s division is right behind you.', to: 'cshamilton' },
+        { speaker: 'cshamilton', text: 'How far behind me is right behind me?', to: 'rosecrans' },
+        { speaker: 'rosecrans', text: 'I do not know. He took a wrong turn.', to: 'cshamilton' },
       ],
     },
     {
@@ -209,10 +209,10 @@ export const IUKA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 1,
       lines: [
-        { speaker: 'ord', text: "General Lee's army has been destroyed at Antietam. To avoid useless bloodshed, I ask you to lay down your arms.", to: 'price' },
+        { speaker: 'ord', text: "General Price, General Lee's army has been destroyed at Antietam. To avoid useless bloodshed, I ask you to lay down your arms.", to: 'price' },
         { speaker: 'price', text: 'If that were so, sir, it would only move my men to greater exertions. They will lay down their arms when the independence of the Confederate States is recognized.', to: 'ord' },
-        { speaker: 'hlittle', text: 'Is it true, about Lee?', to: 'price' },
-        { speaker: 'price', text: 'If he had been destroyed, they would not have to write and tell me. Go and see who is on the Jacinto Road.', to: 'hlittle', places: ['Jacinto Road'] },
+        { speaker: 'hlittle', text: 'Is it true, what the Yankees write about General Lee?', to: 'price' },
+        { speaker: 'price', text: 'If General Lee had been destroyed, General Little, they would not have to write and tell me. Go and see who is coming up the Jacinto Road.', to: 'hlittle', places: ['Jacinto Road'] },
       ],
     },
     {
@@ -220,10 +220,10 @@ export const IUKA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3 && !!unit(s, 'u_11ohio'),
       lines: [
-        { speaker: 'sears', text: 'They have come at us twice, and I have no horses left. We shall have to stay.', to: 'sanborn' },
+        { speaker: 'sears', text: 'The Confederates have attacked my battery twice, Colonel Sanborn, and the horses that pull the guns are dead. We shall have to stay.', to: 'sanborn' },
         { speaker: 'sanborn', text: 'Is this your first battle, Lieutenant?', to: 'sears' },
         { speaker: 'sears', text: 'It is the first one that has come this close, sir.', to: 'sanborn' },
-        { speaker: 'narrator', text: 'By dark 46 of its 54 gunners will have been hit. Lieutenant Sears gets the Medal of Honor, thirty years later.' },
+        { speaker: 'narrator', text: 'In the real battle, 46 of the battery\'s 54 gunners were killed or wounded before dark. Lieutenant Cyrus Sears was given the Medal of Honor for it, thirty years later.' },
       ],
     },
     {
@@ -231,10 +231,10 @@ export const IUKA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'grant', text: 'Have you heard anything?', to: 'ord' },
-        { speaker: 'ord', text: 'A woodpecker.', to: 'grant' },
-        { speaker: 'grant', text: 'Rosecrans must be late.', to: 'ord' },
-        { speaker: 'narrator', text: 'Four miles away, eight thousand men are shooting at one another as fast as they can load.' },
+        { speaker: 'grant', text: 'Have you heard any guns from the south, General Ord?', to: 'ord' },
+        { speaker: 'ord', text: 'I have heard a woodpecker, General Grant.', to: 'grant' },
+        { speaker: 'grant', text: 'Then General Rosecrans must be late.', to: 'ord' },
+        { speaker: 'narrator', text: 'Four miles away, thousands of men are shooting at one another as fast as they can load.' },
       ],
     },
     {
@@ -242,10 +242,10 @@ export const IUKA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 4,
       lines: [
-        { speaker: 'narrator', text: 'Price and Little are sitting on their horses behind the line, talking about the next attack. A bullet goes under the arm of the one, and kills the other.' },
+        { speaker: 'narrator', text: 'General Price and General Little are sitting on their horses behind the Confederate line, talking about the next attack. A bullet goes under General Price\'s arm, and kills General Little.' },
         { speaker: 'price', text: 'Little! My Little!' },
-        { speaker: 'hebert', text: 'The guns are ours, General, and the hill. What are his orders?', to: 'price' },
-        { speaker: 'price', text: 'There are no more orders from him. You have the division.', to: 'hebert' },
+        { speaker: 'hebert', text: 'General Price, General Little commanded this division. What were his orders for the attack?', to: 'price' },
+        { speaker: 'price', text: 'There are no more orders from him, General Hébert. You command his division now.', to: 'hebert' },
       ],
     },
     {
@@ -253,9 +253,9 @@ export const IUKA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5,
       lines: [
-        { speaker: 'price', text: 'Get the wagons on the road. I am not leaving that cheese for General Grant.', places: ['Fulton Road', 'Iuka'] },
-        { speaker: 'hebert', text: 'They will hear us going, sir.', to: 'price' },
-        { speaker: 'price', text: 'Nobody up there has heard anything all day.', to: 'hebert' },
+        { speaker: 'price', text: 'Get our wagons out of Iuka and onto the Fulton Road. I am not leaving that cheese for General Grant.', places: ['Fulton Road', 'Iuka'] },
+        { speaker: 'hebert', text: 'The Yankees will hear our wagons leaving, General Price.', to: 'price' },
+        { speaker: 'price', text: 'The Yankees north of the town have not heard anything all day.', to: 'hebert' },
       ],
     },
     {
@@ -263,10 +263,10 @@ export const IUKA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5 && !!unit(s, 'u_11mo'),
       lines: [
-        { speaker: 'mower', text: 'Is somebody on the Fulton Road, sir?', to: 'stanley', places: ['Fulton Road'] },
-        { speaker: 'stanley', text: 'That was in the plan. Then we made a better plan, with only one road in it.', to: 'mower' },
-        { speaker: 'mower', text: 'So that they can leave.', to: 'stanley' },
-        { speaker: 'stanley', text: 'When you put it like that, Colonel, I believe you had better go and look.', to: 'mower' },
+        { speaker: 'mower', text: 'Is somebody guarding the Fulton Road, General Stanley? It is the only way out of Iuka.', to: 'stanley', places: ['Fulton Road'] },
+        { speaker: 'stanley', text: 'No, Colonel Mower. General Rosecrans was going to send men there, and then he put us all on the Jacinto Road.', to: 'mower' },
+        { speaker: 'mower', text: 'So the Confederates can leave whenever they like.', to: 'stanley' },
+        { speaker: 'stanley', text: 'When you put it like that, Colonel, I believe that you had better go to the Fulton Road and stop them.', to: 'mower' },
       ],
     },
     {
@@ -274,8 +274,8 @@ export const IUKA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6 && !!unit(s, 'c_legion'),
       lines: [
-        { speaker: 'whitfield', text: 'We have been in among those guns three times. We have them, but the horses are all dead, and we cannot move them an inch.', to: 'price' },
-        { speaker: 'price', text: 'I have never seen that surpassed, Colonel. Leave them. They are too heavy, and we have cheese.', to: 'whitfield' },
+        { speaker: 'whitfield', text: 'My Texans have attacked that Ohio battery three times, General Price. The horses are all dead, and we could not drag the guns away if we had them.', to: 'price' },
+        { speaker: 'price', text: 'I have never seen that surpassed, Colonel Whitfield. Leave the guns. They are heavy, and we have cheese.', to: 'whitfield' },
       ],
     },
     {
@@ -283,9 +283,9 @@ export const IUKA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 8,
       lines: [
-        { speaker: 'cshamilton', text: 'There is a great noise of wheels over there in the dark, General.', to: 'rosecrans' },
-        { speaker: 'rosecrans', text: 'He is bringing up his artillery. We shall fight in the morning.', to: 'cshamilton' },
-        { speaker: 'cshamilton', text: 'It seems to be going away, sir.', to: 'rosecrans' },
+        { speaker: 'cshamilton', text: 'There is a great noise of wheels in the dark over by Iuka, General Rosecrans.', to: 'rosecrans' },
+        { speaker: 'rosecrans', text: 'General Price must be bringing up his cannon. We shall fight him in the morning.', to: 'cshamilton' },
+        { speaker: 'cshamilton', text: 'The noise seems to be going away, sir.', to: 'rosecrans' },
       ],
     },
     {
@@ -293,7 +293,7 @@ export const IUKA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.escaped.length === 1,
       lines: [
-        { speaker: 'price', text: 'There goes the first of them! Keep closed up, boys, and nobody touch the brandy.', places: ['Fulton Road'] },
+        { speaker: 'price', text: 'There goes the first of our wagons! Keep close together, drivers, and nobody touch the brandy.', places: ['Fulton Road'] },
       ],
     },
     {
@@ -301,7 +301,7 @@ export const IUKA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'rosecrans', text: 'Where in the name of God is Grant?' },
+        { speaker: 'rosecrans', text: 'We are losing too many men. Where in the name of God are General Grant and General Ord?' },
       ],
     },
     {
@@ -309,35 +309,36 @@ export const IUKA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'hebert', text: 'We cannot stop them much longer, General.', to: 'price' },
-        { speaker: 'price', text: 'You only have to stop them until the mules are over the bridge.', to: 'hebert' },
+        { speaker: 'hebert', text: 'We cannot stop the Yankees much longer, General Price.', to: 'price' },
+        { speaker: 'price', text: 'You only have to stop them until our wagons are over the bridge, General Hébert.', to: 'hebert' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: 'Because Antietam was won, Ord has ridden right up to Iuka to tell Price about it, and he is close enough to hear the guns. One of his regiments is coming.',
+      text: 'Because Antietam was won, General Ord has ridden right up to Iuka to tell General Price about it, and he is close enough to hear the guns. One of his regiments is coming.',
       unit: { id: 'u_ord', side: 'union', type: 'infantry', name: "Ord's Advance Guard", leader: 'They heard it', x: 6, y: 1, hp: 60, order: { kind: 'attack' } },
     },
     confederate: {
-      text: 'Because Lee stood his ground at Antietam, nobody in Iuka believes a word of what Ord writes, and more men have come in: Wirt Adams and his Mississippi cavalry are on the Fulton Road.',
+      text: 'Because General Lee stood his ground at Antietam, nobody in Iuka believes a word of what General Ord writes, and more men have come in: Colonel Wirt Adams and his Mississippi cavalry are on the Fulton Road.',
       unit: { id: 'c_wirtadams', side: 'confederate', type: 'cavalry', name: "Adams's Mississippi Cavalry", leader: 'Col. Wirt Adams', x: 19, y: 10, hp: 60, order: screen(19, 10) },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'grant', text: 'I am told there was a battle.', to: 'rosecrans' },
-      { speaker: 'rosecrans', text: 'There was, sir. You could have come.', to: 'grant' },
-      { speaker: 'ord', text: 'What is in all the wagons?' },
-      { speaker: 'rosecrans', text: 'Our cheese.', to: 'ord' },
+      { speaker: 'grant', text: 'I am told that there was a battle at Iuka, General Rosecrans.', to: 'rosecrans' },
+      { speaker: 'rosecrans', text: 'There was, General Grant. You and General Ord could have come.', to: 'grant' },
+      { speaker: 'ord', text: 'What is in all those wagons you captured?' },
+      { speaker: 'rosecrans', text: 'Our own cheese, General Ord.', to: 'ord' },
+      { speaker: 'narrator', text: 'In the real battle nobody guarded the Fulton Road, and General Price got away before morning with his army and all of his wagons.' },
     ],
     confederate: [
-      { speaker: 'stanley', text: 'The town is empty, General. They went by the Fulton Road.', to: 'rosecrans', places: ['Iuka', 'Fulton Road'] },
-      { speaker: 'grant', text: 'I thought that you were on the Fulton Road.', to: 'rosecrans' },
-      { speaker: 'rosecrans', text: 'I thought that you were attacking from the north.', to: 'grant' },
-      { speaker: 'narrator', text: 'Grant wrote in his memoirs that he was disappointed at the result, but had so high an opinion of General Rosecrans that he found no fault at the time. He found some later.' },
+      { speaker: 'stanley', text: 'Iuka is empty, General Rosecrans. The Confederates left by the Fulton Road.', to: 'rosecrans', places: ['Iuka', 'Fulton Road'] },
+      { speaker: 'grant', text: 'I thought that you were guarding the Fulton Road, General Rosecrans.', to: 'rosecrans' },
+      { speaker: 'rosecrans', text: 'I thought that you were attacking from the north, General Grant.', to: 'grant' },
+      { speaker: 'narrator', text: 'It ended like this in the real battle too. General Grant wrote in his memoirs that he was disappointed, but had so high an opinion of General Rosecrans that he found no fault at the time. He found some later.' },
     ],
   },
 };
