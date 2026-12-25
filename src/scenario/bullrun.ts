@@ -261,7 +261,7 @@ export const BULL_RUN: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Dawn, Sunday, July 21, 1861. Spectators from Washington have driven out in carriages to watch what many expect to be the only battle of the war.' },
+        { speaker: 'narrator', text: 'Dawn, Sunday, July 21, 1861. Spectators from Washington have driven out in carriages, with picnic baskets, to watch the Union army win. They expect it to be easy, and to be the only battle of the war.' },
         { speaker: 'mcdowell', text: "Tyler will pretend to attack at the Stone Bridge. Meanwhile Hunter and Heintzelman march around the Confederates' left and cross at Sudley Ford. If we're quick, we beat Beauregard's army before Johnston's arrives to help it." },
         { speaker: 'hunter', text: 'The march has taken longer than planned, General. The men are tired, but they are in high spirits.' },
         { speaker: 'beauregard', text: 'I mean to cross the lower fords and strike the Union left, toward Centreville. Let the Yankees come to the Stone Bridge. Colonel Evans can hold it.', places: ["Mitchell's Ford", "Blackburn's Ford"] },
