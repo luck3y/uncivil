@@ -510,6 +510,9 @@ export const STORIES: Record<string, Story> = {
   naglee: {
     note: 'He is remembered in California as the father of its brandy. He was hit four times at Seven Pines, and wrote so many letters about his part in it that he had few friends left. A lady he had not married published his love letters as a book. A part of San Jose is named for him.',
   },
+  jaharman: {
+    note: "He had been a newspaper editor, a Texas Ranger and a butcher before he became Stonewall Jackson's quartermaster, and he bought him his horse, Little Sorrel. He was famous for two things: his wagons arrived, and his swearing. Jackson disapproved of the second and could not do without the first.",
+  },
   pettigrew: {
     note: 'He was so clever that President Polk made him a professor, and he wrote a book about Spain. At Seven Pines he was shot twice, bayoneted, left for dead and captured. A year later he led a division in Pickett\'s Charge, was hit again, and was mortally wounded on the way home.',
   },

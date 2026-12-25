@@ -973,6 +973,34 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: { file: 'gettysburg-confederate', caption: "Newspaper artist Alfred Waud draws the battlefield, July 1863. Photograph by Timothy O'Sullivan." },
     },
   },
+  'williamsport-1863': {
+    place: 'Williamsport, Maryland',
+    wikipedia: wiki('Retreat_from_Gettysburg'),
+    realWinner: 'confederate',
+    won: {
+      union: {
+        headline: 'LEE CAUGHT AT THE RIVER!',
+        deck: 'Meade attacks, and the Potomac does the rest.',
+        text: "General Meade has gone up the ridge at Williamsport, through the trenches and down the other side, and most of Lee's army was there. It had nowhere else to be. The river behind it is as high as a house.\n\nThe President is said to have read the telegram standing on a chair, to be nearer to the map. He does not need a chair.",
+      },
+      confederate: {
+        headline: 'OVER THE POTOMAC!',
+        deck: 'The army is home, on a bridge made of warehouses.',
+        text: "General Lee has brought his army back to Virginia over a river in flood, with the whole of the enemy looking on. The bridge was built out of what could be found in Williamsport. The merchants of that town are advised not to look for their warehouses.\n\nMajor Harman, who built it, was asked by this newspaper for a few words. We have the few words, and cannot print them.",
+      },
+    },
+    history: {
+      headline: 'THE EMPTY TRENCHES',
+      deck: 'Lee slips over the Potomac in the night.',
+      text: "Rain had flooded the ford, and Union cavalry had wrecked the bridge. Lee dug in with the river behind him, and his engineers built a new bridge at Falling Waters.\n\nMeade wanted to attack on July 13. Most of his generals did not, and he waited a day. That night Lee crossed. On the 14th only the rear guard was left, and General Pettigrew was mortally wounded there.\n\n\"We had only to stretch forth our hands and they were ours,\" said Lincoln.",
+      losses: 'Between 500 and 2,000 Confederates were captured on the last morning. The two sides never agreed.',
+    },
+    // both pictures are used for another battle too
+    pictures: {
+      union: { file: 'brandystation-union', caption: 'Union cavalry charges, in another battle that summer. Drawing by Edwin Forbes.' },
+      confederate: { file: 'fredericksburg-confederate', caption: 'General James Longstreet, who held the right of the line. Photograph, 1862.' },
+    },
+  },
   'fort-wagner-1863': {
     place: 'Morris Island, South Carolina',
     wikipedia: wiki('Second_Battle_of_Fort_Wagner'),

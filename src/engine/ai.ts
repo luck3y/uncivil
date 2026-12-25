@@ -134,7 +134,9 @@ function effectiveOrder(state: GameState, u: Unit): AIOrder {
         return { kind: 'defend', x: obj.x, y: obj.y, radius: 1 };
       }
     }
-    if (o.untilTurn !== undefined && state.turn >= o.untilTurn) return (o.kind === 'defend' && o.then) || { kind: 'attack' };
+    const then = o.kind === 'defend' ? o.then : undefined;
+    // nobody leaves the line for a way out that is not there yet
+    if (o.untilTurn !== undefined && state.turn >= o.untilTurn && !(then?.kind === 'exit' && !wayOut(state, u))) return then ?? { kind: 'attack' };
     if (o.hunt) {
       const prey = state.units.filter((e) => o.hunt!.includes(e.id));
       if (prey.length) {
@@ -145,6 +147,14 @@ function effectiveOrder(state: GameState, u: Unit): AIOrder {
     if (o.untilGone && !state.units.some((x) => o.untilGone!.includes(x.id))) return { kind: 'attack' };
   }
   return o;
+}
+
+const waysOut = new WeakMap<GameState['terrain'], Map<string, number>>();
+/** Whether men on foot can walk from here to the way off the map, as the ground is now. */
+function wayOut(state: GameState, from: Point): boolean {
+  let field = waysOut.get(state.terrain);
+  if (!field) waysOut.set(state.terrain, (field = distanceField(state, 'infantry', goalsFor(state, state.units[0], { kind: 'exit' }))));
+  return field.has(key(from.x, from.y));
 }
 
 function enemiesOf(state: GameState, side: Side): Unit[] {
@@ -233,15 +243,17 @@ const DIRS: Point[] = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, 
 const isWater = (t: Terrain) => t === 'river' || t === 'water';
 /** How many tiles of movement a crossing must save the army before engineers bother bridging it. */
 const BRIDGE_WORTH = 4;
+/** How far away the way off the map counts as, where nobody can get to it yet. */
+const CUT_OFF = 60;
 /** The widest water engineers will start across. */
 const WIDEST = 4;
 
 /**
  * What a bridge from bank tile `b` out over the water in direction `d` saves the infantry on their way to the goal,
- * in tiles of movement, by the far bank it reaches; 0 if none.
+ * in tiles of movement, by the far bank it reaches; 0 if none. `cutOff`: how far it counts as where there is no way there at all.
  */
-function crossingGain(state: GameState, inf: Map<string, number>, b: Point, d: Point): number {
-  const from = inf.get(key(b.x, b.y));
+function crossingGain(state: GameState, inf: Map<string, number>, b: Point, d: Point, cutOff?: number): number {
+  const from = inf.get(key(b.x, b.y)) ?? cutOff;
   if (from === undefined) return 0;
   for (let k = 1; k <= WIDEST + 1; k++) {
     const x = b.x + d.x * k;
@@ -264,12 +276,12 @@ function wanted(state: GameState, inf: Map<string, number>, side: Side, b: Point
 }
 
 /** Banks (or bridges part way over) worth bridging from, by what each saves. */
-function crossings(state: GameState, inf: Map<string, number>, side: Side): { at: Point; gain: number }[] {
+function crossings(state: GameState, inf: Map<string, number>, side: Side, cutOff?: number): { at: Point; gain: number }[] {
   const out: { at: Point; gain: number }[] = [];
   for (let y = 0; y < state.scenario.height; y++)
     for (let x = 0; x < state.scenario.width; x++) {
       if (!isFinite(TERRAIN[terrainAt(state, x, y)].cost.infantry) || !wanted(state, inf, side, { x, y })) continue;
-      const gain = Math.max(...DIRS.map((d) => crossingGain(state, inf, { x, y }, d)));
+      const gain = Math.max(...DIRS.map((d) => crossingGain(state, inf, { x, y }, d, cutOff)));
       if (gain >= BRIDGE_WORTH) out.push({ at: { x, y }, gain });
     }
   return out;
@@ -316,17 +328,19 @@ function planEngineer(state: GameState, u: Unit, order: AIOrder): { action?: Uni
   const work = (kind: 'bridge' | 'burn' | 'dig' | 'clear' | 'spike', at: Point): UnitAction => ({ unitId: u.id, to: here, then: 'work', work: kind, at });
   const enemies = enemiesOf(state, u.side).filter(fights);
   const near = enemies.reduce((m, e) => Math.min(m, manhattan(e, u)), 99);
-  if (order.kind === 'attack') {
+  if (order.kind === 'attack' || (order.kind === 'exit' && !wayOut(state, here))) {
+    // an army with no way out at all wants one more than anything
+    const cutOff = order.kind === 'exit' ? CUT_OFF : undefined;
     // logs in the way of the army's horses and guns
     const logs = workTiles(state, u, here, 'clear')[0];
     if (logs) return { action: work('clear', logs) };
     const inf = distanceField(state, 'infantry', goalsFor(state, { ...u, type: 'infantry' }, order));
     const spots = workTiles(state, u, here, 'bridge');
     const best = spots
-      .map((p) => ({ p, gain: crossingGain(state, inf, here, { x: p.x - u.x, y: p.y - u.y }) }))
+      .map((p) => ({ p, gain: crossingGain(state, inf, here, { x: p.x - u.x, y: p.y - u.y }, cutOff) }))
       .sort((a, b) => b.gain - a.gain)[0];
     if (best && best.gain >= BRIDGE_WORTH && wanted(state, inf, u.side, here)) return { action: work('bridge', best.p) };
-    const site = crossings(state, inf, u.side)
+    const site = crossings(state, inf, u.side, cutOff)
       .filter((c) => !enemies.some((e) => manhattan(e, c.at) <= 1))
       .sort((a, b) => b.gain - manhattan(u, b.at) * 0.5 - (a.gain - manhattan(u, a.at) * 0.5))[0];
     // nothing to bridge: keep behind the army, not at its head
@@ -521,7 +535,8 @@ function changeHorses(state: GameState, u: Unit): UnitAction | null {
 /** The best action, or the best that carries out `plan`: null if none does any more. */
 function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan): UnitAction | null {
   if (crabAlive(state)) return planVsCrab(state, u);
-  if (u.type === 'ambulance') return planAmbulance(state, u);
+  const leaving = u.order.kind === 'exit' || (u.order.kind === 'defend' && effectiveOrder(state, u).kind === 'exit');
+  if (u.type === 'ambulance' && !(leaving && wayOut(state, u))) return planAmbulance(state, u);
   if (u.type === 'ordnance') return planOrdnance(state, u);
   const flames = fightFire(state, u);
   if (flames) return flames;

@@ -158,6 +158,7 @@ const ALWAYS: Record<string, number | [number, number]> = {
   'port-hudson-1863': 0.94,
   'brandy-station-1863': 1.017,
   'gettysburg-1863': 0.97,
+  'williamsport-1863': 1.06,
   'chattanooga-1863': [0.94, 0.855],
   'wilderness-1864': 0.98,
   'spotsylvania-1864': 1.03,

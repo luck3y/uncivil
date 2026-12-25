@@ -63,12 +63,13 @@ import { STONES_RIVER } from './stonesriver';
 import { SPOTSYLVANIA } from './spotsylvania';
 import { VICKSBURG } from './vicksburg';
 import { WILDERNESS } from './wilderness';
+import { WILLIAMSPORT } from './williamsport';
 import { isRandomBattle, randomBattleById } from './random';
 
 export type PlayMode = 'union' | 'confederate' | 'hotseat' | 'watch';
 
 export const TUTORIAL: Scenario = CAMP;
-export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, PRAIRIE_GROVE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, RESACA, COLD_HARBOR, PETERSBURG, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, JONESBOROUGH, THIRD_WINCHESTER, CEDAR_CREEK, WESTPORT, FRANKLIN, NASHVILLE, FORT_FISHER, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
+export const BATTLES: Scenario[] = [FORT_SUMTER, BULL_RUN, WILSONS_CREEK, FORT_HENRY, FORT_DONELSON, PEA_RIDGE, HAMPTON_ROADS, GLORIETA, ISLAND_10, SHILOH, NEW_ORLEANS, PLUM_POINT, WINCHESTER, SEVEN_PINES, MEMPHIS, GAINES_MILL, MALVERN_HILL, SECOND_BULL_RUN, CHANTILLY, ANTIETAM, IUKA, CORINTH, PERRYVILLE, PRAIRIE_GROVE, FREDERICKSBURG, STONES_RIVER, GALVESTON, CHANCELLORSVILLE, CHAMPION_HILL, VICKSBURG, PORT_HUDSON, BRANDY_STATION, GETTYSBURG, WILLIAMSPORT, FORT_WAGNER, CHICKAMAUGA, CHATTANOOGA, FORT_SANDERS, OLUSTEE, WILDERNESS, SPOTSYLVANIA, NEW_MARKET, RESACA, COLD_HARBOR, PETERSBURG, KENNESAW, MONOCACY, ATLANTA, CRATER, MOBILE_BAY, JONESBOROUGH, THIRD_WINCHESTER, CEDAR_CREEK, WESTPORT, FRANKLIN, NASHVILLE, FORT_FISHER, BENTONVILLE, FIVE_FORKS, SAILORS_CREEK, APPOMATTOX];
 
 /** A battle by its id, a random one included, or undefined. */
 export const findBattle = (id: string): Scenario | undefined => (isRandomBattle(id) ? randomBattleById(id) : [TUTORIAL, ...BATTLES].find((b) => b.id === id));
@@ -274,6 +275,12 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
       "In the East, Lee is loose in Pennsylvania. His army is strung out for miles, living off Northern farms, and the whole North is frightened. Three days before the battle, Lincoln gives the army to George Meade, who is woken in his tent and thinks he is being arrested. Nobody plans to fight at Gettysburg.",
     confederate:
       "In the East, Stonewall Jackson is dead, but the army has never felt stronger. Lee has led it across the Potomac into Pennsylvania, to feed it on Northern corn and to win the battle that ends the war. His cavalry is missing, though, and he does not know how close the enemy is. Somebody has heard there are shoes in Gettysburg.",
+  },
+  [WILLIAMSPORT.id]: {
+    union:
+      "In the East, Lee has been beaten at Gettysburg and is going home, with a train of wounded men seventeen miles long. But it has rained ever since, and the Potomac has come up in front of him, and Union cavalry has wrecked his only bridge. Lincoln has looked at the map and seen the end of the war on it. He would like General Meade to look at it too.",
+    confederate:
+      "In the East, the army has lost at Gettysburg, and is going home with a train of wounded men seventeen miles long. It has reached the Potomac, and cannot get over it. The ford is under ten feet of brown water, and the bridge has been wrecked. Behind it are Meade and the whole Union army. Lee has chosen a ridge to dig in on, and asked for a new bridge.",
   },
   [FORT_WAGNER.id]: {
     union:

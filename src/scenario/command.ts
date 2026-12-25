@@ -842,6 +842,35 @@ export const COMMANDS: Record<string, Command[]> = {
     ], { at: ['c_cobb'] }),
   ],
 
+  'williamsport-1863': [
+    army('Army of the Potomac', 'Meade', 'u_mendell', [
+      corps('I Corps', 'Newton', '', [div('1st Division', 'Wadsworth', 'u_cutler'), div('2nd Division', 'J. C. Robinson', 'u_robinson')]),
+      corps('II Corps', 'William Hays', '', [div('1st Division', 'Caldwell', 'u_caldwell'), div('3rd Division', 'Alexander Hays', 'u_ahays')]),
+      corps('III Corps', 'William H. French', '', [div('1st Division', 'Birney', 'u_birney')]),
+      corps('V Corps', 'Sykes', '', [div('1st Division', 'Griffin', 'u_griffin'), div('2nd Division', 'Ayres', 'u_ayres')]),
+      corps('VI Corps', 'Sedgwick', 'u_viguns', [div('1st Division', 'Wright', 'u_wright'), div('2nd Division', 'Howe', 'u_howe'), div('3rd Division', 'Wheaton', 'u_wheaton')]),
+      corps('XI Corps', 'Howard', '', [div('3rd Division', 'Schurz', 'u_schurz')]),
+      corps('XII Corps', 'Slocum', '', [div('1st Division', 'A. S. Williams', 'u_williams'), div('2nd Division', 'Geary', 'u_geary')]),
+      corps('Cavalry Corps', 'Pleasonton', '', [div('1st Division', 'Buford', 'u_gamble u_devin'), div('3rd Division', 'Kilpatrick', 'u_custer u_richmond u_horse')], { at: 'away' }),
+      div('Artillery Reserve', 'Tyler', 'u_reserve'),
+      div('Militia', 'W. F. Smith', 'u_militia'),
+    ], { at: { x: 21, y: 6 } }),
+    army('Army of Northern Virginia', 'R. E. Lee', 'c_engineers', [
+      corps('First Corps', 'Longstreet', 'c_firstguns c_pioneers1', [
+        div("McLaws's Division", 'McLaws', 'c_kershaw c_wofford'),
+        div("Hood's Division", 'Law', 'c_law c_benning'),
+        div("Pickett's Division", 'Pickett', 'c_pickett c_corse'),
+      ], { at: { x: 10, y: 10 } }),
+      corps('Second Corps', 'Ewell', 'c_ewellguns c_harman', [div("Rodes's Division", 'Rodes', 'c_rodes'), div("Johnson's Division", 'Edward Johnson', 'c_johnson'), div("Early's Division", 'Early', 'c_early')], { at: { x: 9, y: 2 } }),
+      corps('Third Corps', 'A. P. Hill', 'c_hillguns c_pioneers3', [
+        div("Heth's Division", 'Heth', 'c_pettigrew c_brockenbrough'),
+        div("Pender's Division", 'James H. Lane', 'c_lane'),
+        div("Anderson's Division", 'R. H. Anderson', 'c_anderson'),
+      ], { at: { x: 10, y: 6 } }),
+      div('Cavalry', 'Stuart', 'c_fitzlee c_imboden c_wounded'),
+    ], { at: { x: 9, y: 8 } }),
+  ],
+
   'fort-sanders-1863': [
     army('Army of the Ohio', 'Burnside', 'u_poe', [
       corps('IX Corps', 'Robert B. Potter', '', [

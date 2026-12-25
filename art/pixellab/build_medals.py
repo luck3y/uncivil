@@ -623,6 +623,22 @@ EXTRA = [
         '...#o#......###.....',
         '....................',
     ]),
+    # Williamsport: a pontoon bridge on its boats, on river blue and butternut
+    (('#2f5f86', '#f0ede2', '#8a6a3c'), [
+        '....................',
+        '.....#........#.....',
+        '....#o#......#o#....',
+        '....#o#......#o#....',
+        '####################',
+        '#oooooooooooooooooo#',
+        '####################',
+        '.#cccc#.#cccc#.#ccc#',
+        '.#gccg#.#gccg#.#gcc#',
+        '..####...####...###.',
+        'WwwWWwwWWwwWWwwWWwwW',
+        '..WWwwWWwwWWwwWWww..',
+        '....WWwwWWwwWWww....',
+    ]),
 ]
 
 

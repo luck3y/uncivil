@@ -215,6 +215,11 @@ export const REAL: Record<string, RealBattle> = {
     losses: { union: { total: 23055, killed: 3155, wounded: 14531, missing: 5369 }, confederate: { total: 23231, killed: 4708, wounded: 12693, missing: 5830 } },
     note: 'Figures from Busey and Martin. Some estimates of Confederate losses run as high as 28,000. From the battle\'s Wikipedia article.',
   },
+  'williamsport-1863': {
+    strength: { union: side('about 80,000', 80000), confederate: side('about 50,000', 50000) },
+    losses: { union: { total: 'over 1,000 in the whole retreat' }, confederate: { total: 'over 5,000 in the whole retreat' } },
+    note: 'The great battle was never fought. These are the losses of the ten days from Gettysburg to the river. The two sides never agreed how many were taken prisoner on the last morning: between 500 and 2,000. From the Wikipedia article.',
+  },
   'fort-wagner-1863': {
     strength: { union: side('about 5,000', 5000), confederate: side('about 1,800', 1800) },
     losses: { union: { total: 'about 1,515' }, confederate: { total: '174' } },

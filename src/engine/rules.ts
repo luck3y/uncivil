@@ -3,6 +3,7 @@ import { ATTACK_BONUS, careerFactor, DEFEND_BONUS, hasBonus, moveOf, standsFirm 
 import { veteranFactor } from './veterans';
 import { noLosses, recordLoss } from './casualties';
 import { hazeNow, isBlinding, isHarsh, mire, openSky, turnWeather, wetPowder } from './weather';
+import { setTerrain } from './works';
 import { ablazeAt, BURN_ROUNDS, burnDown, catchFire, scorch, shutByFire, type Scorched } from './wildfire';
 import { blazeTurn, blazing, hotShot, powderLeft, usesPowder } from './blaze';
 import { crabAlive, crabOn } from './crab';
@@ -823,8 +824,19 @@ export interface TurnStartInfo {
   scorched?: Scorched[];
   /** Tiles that a fire has spread to. */
   spread?: Point[];
-  /** What is said of the weather, if it has changed. */
+  /** What is said of the weather, if it has changed, or of a river that has fallen. */
   weather?: string;
+}
+
+/** The river is low enough to wade in places. What engineers have bridged stays as it is. */
+function riverFalls(state: GameState, falls: NonNullable<Scenario['falls']>) {
+  for (const p of falls.tiles) {
+    const was = terrainAt(state, p.x, p.y);
+    if (was !== 'water' && was !== 'river') continue;
+    setTerrain(state, p, falls.to);
+    (state.works ??= []).push({ x: p.x, y: p.y, terrain: falls.to, was });
+  }
+  state.log.push(falls.text);
 }
 
 /** End the active side's turn and start the next one. */
@@ -856,6 +868,10 @@ export function endTurn(state: GameState): TurnStartInfo {
     }
     state.turn += 1;
     weather = turnWeather(state);
+    if (sc.falls?.turn === state.turn) {
+      riverFalls(state, sc.falls);
+      weather = sc.falls.text;
+    }
   }
   state.active = next;
   for (const u of state.units) {

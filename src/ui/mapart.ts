@@ -3,6 +3,7 @@
 // diagonal creeks. Beaches and cliffs are bent out of straight strips.
 
 import * as Phaser from 'phaser';
+import { MAP_LEGEND } from '../engine/data';
 import { terrainAt } from '../engine/rules';
 import type { GameState, Scenario, Terrain } from '../engine/types';
 import { laidBridge, worksStamp } from '../engine/works';
@@ -205,6 +206,8 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
     const t = at(x, y);
     return t === 'water' || t === 'bridge' || t === 'ford' || (t === 'objective' && SIDES.filter(([dx, dy]) => isWet(at(x + dx, y + dy))).length >= 3);
   };
+  /** A crossing made in the battle over a wide river: a bridge of boats, or shallows where the water has fallen. */
+  const overWide = (x: number, y: number) => inside(x, y) && !coast && (at(x, y) === 'bridge' || at(x, y) === 'ford') && MAP_LEGEND[state.scenario.map[y][x]] === 'water';
   const brick = fortSumter && scene.textures.exists(FORT) ? (scene.textures.get(FORT).getSourceImage() as HTMLImageElement) : null;
   const inFort = (x: number, y: number) => !!fortSumter && x >= fortSumter.x && x < fortSumter.x + 5 && y >= fortSumter.y && y < fortSumter.y + 4;
 
@@ -237,13 +240,13 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
 
   // 2. Wide water, with a sandy shore
   each((t, x, y) => {
-    if (t !== 'water' && !(brick && inFort(x, y)) && !sea(x, y)) return;
+    if (t !== 'water' && !(brick && inFort(x, y)) && !sea(x, y) && !overWide(x, y)) return;
     if (sheet) return tile(pick(SEA, x, y), x, y);
     px(x, y, 0, 0, T, T, WATER);
     for (let i = 0; i < 4; i++) px(x, y, Math.floor(hash(x, y, i + 20) * 12), 2 + i * 4, 2 + Math.floor(hash(x, y, i + 30) * 3), 1, i % 2 ? WATER_LIGHT : WATER_DARK);
   });
   const wideWater = state.terrain.some((row) => row.includes('water'));
-  if (wideWater && sheet) beaches(g, sheet, width, height, (x, y) => inside(x, y) && !(coast ? sea(x, y) : isWet(at(x, y))), (x, y) => (coast ? sea(x, y) : at(x, y) === 'water'), !coast, state.scenario.cliffs);
+  if (wideWater && sheet) beaches(g, sheet, width, height, (x, y) => inside(x, y) && !(coast ? sea(x, y) : isWet(at(x, y))), (x, y) => (coast ? sea(x, y) : at(x, y) === 'water' || overWide(x, y)), !coast, state.scenario.cliffs);
   each((t, x, y) => {
     if (t !== 'water' || sheet) return;
     const dry = (dx: number, dy: number) => at(x + dx, y + dy) !== null && !isWet(at(x + dx, y + dy)) && at(x + dx, y + dy) !== 'fort';
@@ -306,11 +309,11 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
   const slanting = (x: number, y: number) => DIAGONALS.filter(([dx, dy]) => isWet(at(x + dx, y + dy)) && !isWet(at(x + dx, y)) && !isWet(at(x, y + dy)));
   const creekSides = (x: number, y: number) => openSides(x, y, (nx, ny) => isWet(at(nx, ny)));
   each((t, x, y) => {
-    if (isWet(t) && t !== 'water' && !sea(x, y) && !slanting(x, y).length) path(CREEK, creekSides(x, y), x, y);
+    if (isWet(t) && t !== 'water' && !sea(x, y) && !overWide(x, y) && !slanting(x, y).length) path(CREEK, creekSides(x, y), x, y);
   });
   for (const [color, slantWidth, straightWidth] of RIBBON) {
     each((t, x, y) => {
-      if (!isWet(t) || t === 'water' || sea(x, y)) return;
+      if (!isWet(t) || t === 'water' || sea(x, y) || overWide(x, y)) return;
       const slants = slanting(x, y);
       if (!slants.length) return;
       const open = creekSides(x, y);
@@ -331,7 +334,7 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
     });
   }
   each((t, x, y) => {
-    if (isWet(t) && t !== 'water' && !sea(x, y) && slanting(x, y).length) for (const [a, b] of [[7, 5], [8, 8], [7, 11]]) px(x, y, a, b, 1, 0.5, WATER_LIGHT);
+    if (isWet(t) && t !== 'water' && !sea(x, y) && !overWide(x, y) && slanting(x, y).length) for (const [a, b] of [[7, 5], [8, 8], [7, 11]]) px(x, y, a, b, 1, 0.5, WATER_LIGHT);
   });
 
   // 4. Railroads, which cross the roads
@@ -397,6 +400,15 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         tile(pick(set.hills, x, y), x, y, 0, 1.3);
         break;
       case 'ford': {
+        if (overWide(x, y)) {
+          // a band of pale shallows over the river, with sand showing through it
+          const eastWest = [at(x - 1, y), at(x + 1, y)].some((n) => n === 'ford' || isRoad(n));
+          const band = (along: number, across: number, w: number, h: number, color: string) => (eastWest ? px(x, y, along, across, w, h, color) : px(x, y, across, along, h, w, color));
+          band(0, 3, 16, 10, '#5b93ad');
+          band(0, 4.5, 16, 7, '#7faeb0');
+          for (let i = 0; i < 6; i++) band(Math.floor(hash(x, y, i + 90) * 12), 5 + Math.floor(hash(x, y, i + 95) * 5), 2 + Math.floor(hash(x, y, i + 98) * 3), 1, i % 2 ? '#b9b48c' : '#d5e4df');
+          break;
+        }
         const northSouth = isWet(at(x, y - 1)) || isWet(at(x, y + 1));
         // a sandy shallow from bank to bank, with stepping stones over it
         const bar = (along: number, across: number, w: number, h: number, color: string) =>
@@ -414,6 +426,19 @@ function paint(g: CanvasRenderingContext2D, scene: Phaser.Scene, state: GameStat
         // a bridge the engineers laid runs the way they faced; the map's own run with their road
         const laid = laidBridge(state, x, y);
         const eastWest = laid ? !!laid.eastWest : isRoad(at(x - 1, y)) || isRoad(at(x + 1, y));
+        if (overWide(x, y)) {
+          // planks from tile to tile, on two boats that point up and down the river
+          const plank = (along: number, across: number, w: number, h: number, color: string) => (eastWest ? px(x, y, along, across, w, h, color) : px(x, y, across, along, h, w, color));
+          for (const a of [2, 10]) {
+            plank(a, 2, 4, 12, '#2a1d14');
+            plank(a + 0.5, 1.5, 3, 13, '#2a1d14');
+            plank(a + 0.5, 2.5, 3, 11, '#7a5534');
+            plank(a + 1, 3, 2, 10, '#4a3220');
+          }
+          plank(0, 4.5, 16, 7, '#2a1d14');
+          for (let a = 0; a < 16; a += 2) plank(a, 5, 1.5, 6, a % 4 ? '#9a7046' : '#b4824a');
+          break;
+        }
         tile(kind, x, y, eastWest ? 0 : 1, kind === BRIDGE.stone ? 1.15 : 1);
         if (isRail(x, y)) rail(x, y);
         break;

@@ -2,6 +2,11 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.5.8
+
+- A new battle, Williamsport, after Gettysburg in both armies' campaigns: Lee is caught against the flooded Potomac, and his engineers have to bridge it before Meade breaks the line
+- The computer's engineers can bridge a river to get their army away, and its ambulances leave with it
+
 ## 0.5.7
 
 - Engineers can be given a line of trenches or spiked logs to build over several turns: choose Dig in or Set spiked logs, and drag over the map

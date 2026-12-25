@@ -234,6 +234,8 @@ const LOOKS: Record<string, Look> = {
   gspatton: { face: 'oval', hair: BROWN, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
   imboden: { face: 'oval', hair: DARK, style: 'wavy', beard: 'goatee', moustache: 'thick', brow: 'calm' },
   shipp: { face: 'oval', hair: BROWN, style: 'short', moustache: 'droop', brow: 'worried' },
+  // Williamsport
+  jaharman: { face: 'oval', hair: DARK, style: 'wavy', beard: 'full', moustache: 'thick', brow: 'stern' },
   // Fort Sanders
   snbenjamin: { face: 'oval', hair: DARK, style: 'short', moustache: 'thick', brow: 'stern' },
   fwjudge: { face: 'oval', hair: BROWN, style: 'short', moustache: 'droop', hat: 'kepi', brow: 'calm' },
@@ -786,6 +788,7 @@ const FRONT_PAGES: Record<string, (keyof typeof PAPER)[]> = {
   'port-hudson-1863': ['fort', 'charge', 'gun'],
   'brandy-station-1863': ['cavalry', 'horsemen', 'charge'],
   'gettysburg-1863': ['cavalry', 'gun', 'charge'],
+  'williamsport-1863': ['camp', 'general', 'horsemen'],
   'fort-wagner-1863': ['fort', 'charge', 'flag'],
   'chickamauga-1863': ['train', 'skirmish', 'infantry'],
   'chattanooga-1863': ['general', 'train', 'charge'],

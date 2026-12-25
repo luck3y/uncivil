@@ -36,6 +36,8 @@ export function nextHistoricalAction(state: GameState): UnitAction | null {
   for (const u of activeUnits(state)) {
     const [bridge] = historicalStep(state, u)?.burns ? workTiles(state, u, u, 'burn') : [];
     if (bridge) return { unitId: u.id, to: { x: u.x, y: u.y }, then: 'work', work: 'burn', at: bridge };
+    const lays = historicalStep(state, u)?.lays;
+    if (lays && workTiles(state, u, u, 'bridge').some((p) => p.x === lays.x && p.y === lays.y)) return { unitId: u.id, to: { x: u.x, y: u.y }, then: 'work', work: 'bridge', at: lays };
   }
   const takes = (u: Unit) => historicalStep(state, u)?.takes === true;
   let best: { unit: Unit; to: Point; left: number } | null = null;

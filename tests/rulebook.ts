@@ -106,6 +106,7 @@ function conditions(): string {
     if (b.nights) says.push(`Night on ${turnsInWords(b.nights)}: fire from more than 1 tile away does ${pct(NIGHT_CUT)} less`);
     if (b.storm) says.push(`Rain from turn ${b.storm.from}: return fire, and fire from more than 1 tile away, does ${pct(b.storm.cut)} less`);
     if (b.upstream) says.push(`Current: a step ${b.upstream} costs ships 1 more`);
+    if (b.falls) says.push(`The river falls on turn ${b.falls.turn}: ${b.falls.tiles.length} tiles of it become a ford`);
     if (b.torpedoes) says.push(`The ${NAME[b.torpedoes]} laid the torpedoes`);
     if (b.powder) says.push(`The guns of the ${NAME[b.powder.side]} have powder for ${b.powder.shots} shots between them`);
     if (b.blindFire) says.push(`${b.blindFire.units.length} ships can fire over the hill, ${b.blindFire.range} tiles far, for ${pct(b.blindFire.cut)} less`);

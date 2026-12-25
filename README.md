@@ -20,7 +20,7 @@
 [![The main menu: a cannon looks out over a field, where two armies face each other in the smoke](docs/main-menu.png)](https://uncivil.zaptillion.net)
 
 A turn-based tactics game of the American Civil War. Learn the basics at a **camp of instruction**, then
-fight the war's battles, 60 of them from Fort Sumter to Appomattox, one at a time or as a campaign. Play either side against the computer, play two players on one
+fight the war's battles, 61 of them from Fort Sumter to Appomattox, one at a time or as a campaign. Play either side against the computer, play two players on one
 screen, or watch the computer play itself.
 
 Leaders and units are historical. Dialog is dramatized, with a few lines taken from
@@ -30,7 +30,7 @@ The map tiles, the soldiers, the portraits, the story scenes and the medals were
 
 ## The battles
 
-These are all 60 battles in the game, and every one can be fought from either side. They are grouped by campaign, in the order of the story. The groups here are the Union's campaigns; what is different in the Confederate ones is below. Each links to how it is won, under [Victory conditions](#victory-conditions).
+These are all 61 battles in the game, and every one can be fought from either side. They are grouped by campaign, in the order of the story. The groups here are the Union's campaigns; what is different in the Confederate ones is below. Each links to how it is won, under [Victory conditions](#victory-conditions).
 
 - **Army of the Potomac I**
   1. [Fort Sumter](#fort-sumter), April 1861
@@ -53,6 +53,7 @@ These are all 60 battles in the game, and every one can be fought from either si
   3. [Chancellorsville](#chancellorsville), May 1863
   4. [Brandy Station](#brandy-station), June 1863
   5. [Gettysburg](#gettysburg), July 1863
+  6. [Williamsport](#williamsport), July 1863
 - **Army of the Tennessee II**
   1. [Iuka](#iuka), September 1862
   2. [Corinth](#corinth), October 1862
@@ -581,6 +582,13 @@ By campaign, in the order in which the battles are fought.
 - **Union** wins by holding Cemetery Hill through turn 17, or by breaking the Confederate army (below 17%).
 - Union reinforcements arrive on turns 2, 3 and 7; Confederate on turns 2, 3, 4, 7 and 11. The Union army cannot be broken before turn 7.
 
+#### Williamsport
+
+- **Confederates** win by moving ten units off the west edge of the map, over the flooded Potomac, before turn 15 is over, or by breaking the Union army (below 15%).
+- **Union** wins by keeping them from it, or by breaking the Confederate army (below 10%).
+- There is no bridge. Two crews of engineers by the river can each lay one in five turns, and two more units of pioneers can fill the gaps in the trenches. On turn 10 the river has fallen (`falls` in the scenario turns water into a ford), and men can wade it at Williamsport.
+- The Union corps arrive on turns 2 to 5, and some militia on turn 8. The Union army cannot be broken before then. The computer's Confederates hold the ridge until there is a way over, and then leave it a few at a time.
+
 ### Army of the Tennessee II
 
 #### Iuka
@@ -1005,7 +1013,7 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 `routThreshold`, `turnLimit`, reinforcement timing, and unit strengths.
 
 Computer-vs-computer results (200 games each, `npm run balance`, with the standard rules), as the share of games the Union wins:
-Fort Sumter 55%, Bull Run 40%, Wilson's Creek 58%, Fort Henry 31%, Fort Donelson 62%, Pea Ridge 68%, Hampton Roads 59%, Glorieta Pass 60%, Island No. 10 58%, Shiloh 47%, New Orleans 69%, Plum Point Bend 30%, First Winchester 46%, Seven Pines 62%, Memphis 50%, Gaines's Mill 58%, Malvern Hill 35%, Second Bull Run 56%, Chantilly 56%, Antietam 59%, Iuka 52%, Corinth 36%, Perryville 50%, Prairie Grove 44%, Fredericksburg 65%, Stones River 48%, Galveston 37%, Chancellorsville 56%, Champion Hill 52%, Vicksburg 65%, Port Hudson 42%, Brandy Station 66%, Gettysburg 54%, Fort Wagner 49%, Chickamauga 64%, Chattanooga 49%, Fort Sanders 49%, Olustee 40%, the Wilderness 61%, Spotsylvania 47%, New Market 44%, Resaca 63%, Cold Harbor 59%, Petersburg 51%, Kennesaw Mountain 39%, Monocacy 64%, Atlanta 44%, the Crater 59%, Mobile Bay 49%, Jonesborough 58%, Third Winchester 64%, Cedar Creek 64%, Westport 54%, Franklin 64%, Nashville 45%, Second Fort Fisher 51%, Bentonville 61%, Five Forks 45%, Sailor's Creek 68% and Appomattox Court House 43%.
+Fort Sumter 55%, Bull Run 40%, Wilson's Creek 58%, Fort Henry 31%, Fort Donelson 62%, Pea Ridge 68%, Hampton Roads 59%, Glorieta Pass 60%, Island No. 10 58%, Shiloh 47%, New Orleans 69%, Plum Point Bend 30%, First Winchester 46%, Seven Pines 62%, Memphis 50%, Gaines's Mill 58%, Malvern Hill 35%, Second Bull Run 56%, Chantilly 56%, Antietam 59%, Iuka 52%, Corinth 36%, Perryville 50%, Prairie Grove 44%, Fredericksburg 65%, Stones River 48%, Galveston 37%, Chancellorsville 56%, Champion Hill 52%, Vicksburg 65%, Port Hudson 42%, Brandy Station 66%, Gettysburg 54%, Williamsport 65%, Fort Wagner 49%, Chickamauga 64%, Chattanooga 49%, Fort Sanders 49%, Olustee 40%, the Wilderness 61%, Spotsylvania 47%, New Market 44%, Resaca 63%, Cold Harbor 59%, Petersburg 51%, Kennesaw Mountain 39%, Monocacy 64%, Atlanta 44%, the Crater 59%, Mobile Bay 49%, Jonesborough 58%, Third Winchester 64%, Cedar Creek 64%, Westport 54%, Franklin 64%, Nashville 45%, Second Fort Fisher 51%, Bentonville 61%, Five Forks 45%, Sailor's Creek 68% and Appomattox Court House 43%.
 Every battle should stay between 30% and 70%, so that neither side can be sure of winning.
 Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side

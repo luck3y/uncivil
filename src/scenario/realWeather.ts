@@ -53,6 +53,8 @@ export const REAL_WEATHER: Record<string, Entry[]> = {
   // Professor Jacobs of Pennsylvania College went on with his readings through the battle: 76 degrees, clouds and a light
   // breeze on July 1, 81 on July 2, and 87 before Pickett's Charge
   'gettysburg-1863': [known(1, 'cloudy', { mph: 5 }), known(4, 'cloudy', { temp: 76, mph: 5 }), guess(5, 'cloudy'), known(7, 'cloudy', { temp: 81 }), guess(9, 'clear'), guess(11, 'cloudy'), guess(12, 'clear'), known(13, 'clear', { temp: 87 })],
+  // ten days of rain, and rain again on the night of the crossing; the hours in between are not recorded
+  'williamsport-1863': [guess(1, 'cloudy'), guess(3, 'rain'), guess(5, 'cloudy'), guess(11, 'rain'), guess(14, 'cloudy')],
   'fort-wagner-1863': [guess(1, 'cloudy')],
   'chickamauga-1863': [guess(1, 'clear'), guess(8, 'fog'), guess(9, 'clear')],
   // the "Battle Above the Clouds", in the fog on Lookout Mountain (National Park Service)

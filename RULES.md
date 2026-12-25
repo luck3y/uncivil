@@ -53,7 +53,7 @@ Volleys count only under the optional rule [Ammunition](#11-optional-rules). Ord
 
 1. Entering a tile costs movement points by the [terrain](#terrain-table). A unit may go as far as its Move allows.
 2. A unit may pass through friends, but not stop on them. It may not pass through enemies.
-3. Units on land cross a creek or deep water only by a bridge or a ford. Ships keep to deep water.
+3. Units on land cross a creek or deep water only by a bridge or a ford. At Williamsport the river falls during the battle, and a part of it becomes a ford. Ships keep to deep water.
 4. Where there is a current, a step against it costs a ship 1 more.
 5. A ship that is aground or at anchor can fire, but not move.
 
@@ -379,6 +379,7 @@ First: who moves first, U for the Union and C for the Confederates.
 | Port Hudson | U | 14 | Confederates | 18% | 20% | Union: take Commissary Hill or Port Hudson |
 | Brandy Station | U | 14 | whoever holds it | 30% | 20% | Both: hold Fleetwood Hill at the end |
 | Gettysburg | C | 17 | Union | 21% | 17% | Confederates: take Cemetery Hill |
+| Williamsport | C | 15 | Union | 15% | 10% | Confederates: get 10 units off the map (Lee's army) |
 | Fort Wagner | U | 12 | Confederates | 15% | never | Union: take Battery Wagner |
 | Chickamauga | U | 17 | Union | 5% | 10% | Confederates: take Snodgrass Hill |
 | Chattanooga | U | 14 | Confederates | 30% | 15% | Union: hold Bragg's headquarters and Cravens house |
@@ -445,6 +446,7 @@ A random battle starts before dawn, at dawn, in the morning, at noon, in the aft
 | Port Hudson | Night on turn 14: fire from more than 1 tile away does 40% less |
 | Brandy Station | The Confederates cannot break while reinforcements are still to come |
 | Gettysburg | The Union cannot break while reinforcements are still to come |
+| Williamsport | Night on turns 11 to 13: fire from more than 1 tile away does 40% less. The river falls on turn 10: 3 tiles of it become a ford. The Union cannot break while reinforcements are still to come |
 | Fort Wagner | Dusk until turn 12: fire from more than 1 tile away does 50% less. The Union cannot break while reinforcements are still to come |
 | Chickamauga | Night on turns 7 and 14 to 17: fire from more than 1 tile away does 40% less |
 | Chattanooga | Night on turn 14: fire from more than 1 tile away does 40% less. The Union has to hold all their places at once |
@@ -508,6 +510,7 @@ How likely each kind of weather is on an average turn, from the days of rain and
 | Port Hudson | New Orleans | 60% | 31% | 2% | 4% | 3% | 1% | 0% |
 | Brandy Station | Washington | 57% | 32% | 2% | 4% | 4% | 1% | 0% |
 | Gettysburg | Harrisburg | 60% | 28% | 1% | 3% | 7% | 1% | 0% |
+| Williamsport | Washington | 55% | 33% | 2% | 4% | 5% | 1% | 0% |
 | Fort Wagner | Charleston | 57% | 29% | 2% | 6% | 5% | 1% | 0% |
 | Chickamauga | Chattanooga | 56% | 36% | 1% | 4% | 2% | 1% | 0% |
 | Chattanooga | Chattanooga | 45% | 43% | 3% | 7% | 1% | 1% | 0% |

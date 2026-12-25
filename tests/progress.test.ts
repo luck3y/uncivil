@@ -129,10 +129,10 @@ describe('the whole war, one campaign after another', () => {
         awardCampaign(campaignOf(id)!);
       });
       expect(warStep(side)).toBeNull();
-      expect(standing(warSoFar(side)!)).toMatchObject({ winner: side, points: { [side]: 180 } });
+      expect(standing(warSoFar(side)!)).toMatchObject({ winner: side, points: { [side]: 183 } });
       expect(finishedAs(WAR, side)).toBe(true);
       expect(campaignMedal(WAR, side).stars).toBe(3);
-      expect(honorFor(side)).toEqual({ union: side === 'union' ? 180 : 60, confederate: side === 'union' ? 60 : 180 });
+      expect(honorFor(side)).toEqual({ union: side === 'union' ? 183 : 61, confederate: side === 'union' ? 61 : 183 });
     }
   });
 

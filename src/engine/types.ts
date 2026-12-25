@@ -227,6 +227,8 @@ export interface HistoricalStep {
   blows?: boolean;
   /** The engineers burn the bridge beside them here, once nobody is on it. */
   burns?: boolean;
+  /** The engineers lay a bridge on this tile beside them. */
+  lays?: Point;
 }
 
 /** The kinds of weather (engine/weather.ts). A downpour is torrential rain. */
@@ -360,6 +362,8 @@ export interface Scenario {
    * civilians and wagons count, and they lose once too few are left to make it.
    */
   exit?: { side: Side; x: number; /** the only rows it covers, first and last, if not the whole edge */ rows?: [from: number, to: number]; /** what the way is called */ by?: string; need: number; civilians?: boolean; what: string; /** what to call it, if not that they "got away" */ did?: string };
+  /** The river falls: at the start of turn `turn` these tiles of water become `to`, unless they were bridged before. The log says `text`. */
+  falls?: { turn: number; tiles: Point[]; to: Terrain; text: string };
   /** The way the wide water comes from. Each step a ship takes toward it costs one move more. */
   upstream?: 'west' | 'east';
   /** The battle starts before dawn (or at dusk): through turn `until`, fire from more than one tile away does `cut` (0-1) less damage. */

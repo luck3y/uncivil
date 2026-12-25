@@ -258,6 +258,8 @@ const LIVES: Record<string, [page: string, years: string]> = {
   mcintosh: ['James_M._McIntosh', '1828–1862'],
   apike: ['Albert_Pike', '1809–1891'],
   watie: ['Stand_Watie', '1806–1871'],
+  // Williamsport
+  jaharman: ['John_A._Harman', '1824–1874'],
   // Seven Pines
   lowe: ['Thaddeus_S._C._Lowe', '1832–1913'],
   keyes: ['Erasmus_D._Keyes', '1810–1895'],
