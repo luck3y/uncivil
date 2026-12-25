@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
 import { lettering, INK, PAPER, PAPER_DARK, SIDE_COLORS } from './theme';
-import { TAP_SLOP } from './touch';
+import { onTap, TAP_SLOP } from './touch';
 
 const SHEET = 'interface';
 const SHEET_URL = new URL('../assets/menu/interface.png', import.meta.url).href;
@@ -127,7 +127,7 @@ const PLAQUES = { blue: SIDE_COLORS.union.main, red: SIDE_COLORS.confederate.mai
 export type PlaqueLook = keyof typeof PLAQUES;
 
 /** The name of whoever is speaking, or the heading of a box, on a plate fixed across the box's top edge. `x` is its left side, or its middle if `centred`. `under` is a second line, in small. */
-export function plaque(scene: Phaser.Scene, x: number, edge: number, label: string, look: PlaqueLook, opts: { size?: number; centred?: boolean; max?: number; under?: string } = {}): Phaser.GameObjects.Container & { right: number } {
+export function plaque(scene: Phaser.Scene, x: number, edge: number, label: string, look: PlaqueLook, opts: { size?: number; centred?: boolean; max?: number; under?: string; /** these words, at its end, are underlined, and a click on the plaque does this */ open?: { words: string; go: () => void } } = {}): Phaser.GameObjects.Container & { right: number } {
   const size = opts.size ?? 20;
   const t = scene.add.text(0, 0, label, { ...lettering(size, 'bold'), color: look === 'gold' ? INK : '#fff8e0' }).setOrigin(0.5);
   if (opts.max) t.setScale(Math.min(1, (opts.max - 36) / t.width));
@@ -140,7 +140,24 @@ export function plaque(scene: Phaser.Scene, x: number, edge: number, label: stri
   second?.setPosition(left + w / 2, top + h - 12);
   const shadow = scene.add.rectangle(left + 4, top + 4, w, h, 0x000000, 0.35).setOrigin(0);
   const plate = stretched(scene, look, left, top, w, h) ?? scene.add.rectangle(left, top, w, h, PLAQUES[look]).setOrigin(0).setStrokeStyle(2, 0x2b2419);
-  return Object.assign(scene.add.container(0, 0, [shadow, plate, t, ...(second ? [second] : [])]), { right: left + w });
+  const parts: Phaser.GameObjects.GameObject[] = [shadow, plate, t, ...(second ? [second] : [])];
+  if (opts.open) {
+    const { words, go } = opts.open;
+    const end = t.x + t.displayWidth / 2;
+    const before = scene.add.text(0, 0, label.slice(0, -words.length), t.style.toJSON());
+    const from = t.x - t.displayWidth / 2 + before.width * t.scaleX;
+    before.destroy();
+    const line = scene.add.rectangle(from, t.y + t.displayHeight / 2 - 2, end - from, 1, 0xfff8e0).setOrigin(0);
+    const paint = (on: boolean) => {
+      t.setColor(on ? '#ffe27a' : '#fff8e0');
+      line.setFillStyle(on ? 0xffe27a : 0xfff8e0);
+    };
+    const zone = scene.add.zone(left, top, w, h).setOrigin(0).setInteractive({ useHandCursor: true }).setName(`link to ${words}`);
+    zone.on('pointerover', () => paint(true)).on('pointerout', () => paint(false));
+    onTap(zone, go);
+    parts.push(line, zone);
+  }
+  return Object.assign(scene.add.container(0, 0, parts), { right: left + w });
 }
 
 /** Colours a button can have, with the plain fill and the text that go with each. */

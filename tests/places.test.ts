@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BATTLES, TUTORIAL } from '../src/scenario';
 import { planOf } from '../src/scenario/campaigns';
-import { everyPlace } from '../src/scenario/places';
+import { everyPlace, faceOf } from '../src/scenario/places';
 
 const places = everyPlace();
 const battles = [TUTORIAL, ...BATTLES];
@@ -36,6 +36,10 @@ describe('Places', () => {
   it.each(DONE)('leave out no name on the map of %s', (id) => {
     const known = new Set(places.flatMap((p) => p.battles.filter((b) => b.id === id).flatMap((b) => b.labels)));
     expect(battles.find((b) => b.id === id)!.labels.map((l) => l.text).filter((l) => !known.has(l) && !PLAIN.test(l))).toEqual([]);
+  });
+
+  it.each(DONE.slice(1))('have one that stands for %s, and is on its map', (id) => {
+    expect(faceOf(id!)?.battles.map((b) => b.id)).toContain(id);
   });
 
   it('each have a picture of the right size, and there are no pictures of anything else', () => {

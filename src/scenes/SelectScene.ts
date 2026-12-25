@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
-import { linkPeople } from '../ui/links';
-import { popPerson, popupOpen } from '../ui/personPopup';
+import { linkPeople, linkWords } from '../ui/links';
+import { PICTURE, placePicture } from '../ui/placePictures';
+import { popPerson, popPlace, popupOpen } from '../ui/personPopup';
 import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import { UNIT_STATS } from '../engine/data';
@@ -10,6 +11,7 @@ import { forcesOf, type Officer } from '../scenario/forces';
 import { BATTLES, findBattle, type PlayMode } from '../scenario/index';
 import { isRandomBattle, newRandomSeed, OFFERS_RANDOM, randomBattleById, randomBattleId, readRandomId, type Custom } from '../scenario/random';
 import { conditions } from '../scenario/conditions';
+import { faceOf } from '../scenario/places';
 import { whereFought } from '../scenario/states';
 import { drawTerrain, makeUnitIcon } from '../ui/draw';
 import { drawBackdrop, drawHeading } from '../ui/menu';
@@ -236,7 +238,9 @@ export class SelectScene extends Phaser.Scene {
     const game = createGame(battle);
     this.phonePage(() => {
       const other = this.tab === 'map' ? 'armies' : 'map';
-      phoneBar(this, phone, battle.title, { label: 'Battles', w: 232, picture: 'back', go: () => this.time.delayedCall(0, () => this.showPhoneList(phone)) }, [
+      const face = faceOf(battle.id);
+      const open = () => this.asking || (face && popPlace(this, face));
+      const name = phoneBar(this, phone, battle.title, { label: 'Battles', w: 232, picture: 'back', go: () => this.time.delayedCall(0, () => this.showPhoneList(phone)) }, [
         {
           label: other === 'map' ? 'The map' : 'The armies',
           w: 220,
@@ -248,6 +252,7 @@ export class SelectScene extends Phaser.Scene {
         },
         { label: 'Options', w: 232, picture: 'gear', go: () => this.phoneOptions() },
       ]);
+      if (face) onTap(name.setInteractive(), open);
       const x = phone.left + 10;
       const w = phone.w - 20;
       const by = PHONE_BOTTOM - 70;
@@ -266,8 +271,10 @@ export class SelectScene extends Phaser.Scene {
         const tw = x + w - 24 - tx;
         const where = whereFought(battle.id);
         const facts = [battle.date, random ? (Object.keys(this.custom).length ? 'A custom battle' : 'A random battle') : `Battle ${this.picked + 1} of ${BATTLES.length}`, ...(where ? [where.place] : [])];
-        const head = this.add.text(tx, my, facts.join('\n'), { ...lettering(20), color: '#6b5d42', lineSpacing: 3 }).setWordWrapWidth(tw);
-        const top = my + head.height + 16;
+        const head = this.add.text(tx, my, facts.join('\n'), { ...lettering(20), color: '#6b5d42', lineSpacing: 3 }).setWordWrapWidth(face ? tw - PICTURE.w * 0.75 - 20 : tw);
+        const ph = PICTURE.h * 0.75;
+        if (face) placePicture(this, face, tx + tw - (PICTURE.w * 0.75) / 2 - 3, my + ph / 2 + 3, 0.75, open);
+        const top = my + Math.max(head.height, face ? ph + 8 : 0) + 16;
         const room = PHONE_TOP + h - 16 - top - (random ? 88 : 0);
         this.describe(battle, tx, top, tw, room, 24);
         if (random) {
@@ -465,11 +472,20 @@ export class SelectScene extends Phaser.Scene {
     const longest = this.add.text(0, 0, '', lettering(28, 'bold'));
     const widths = [title.width, ...BATTLES.map((b) => longest.setText(b.title).width)];
     longest.destroy();
-    layer.add(title.setScale(Math.min(1, tw / Math.max(...widths))));
+    const face = faceOf(battle.id);
+    const [pw, ph] = [PICTURE.w / 2, PICTURE.h / 2];
+    const beside = tw - pw - 18; // room for the picture in the corner, also where there is none: the names stay one size
+    layer.add(title.setScale(Math.min(1, beside / Math.max(...widths))));
+    if (face) {
+      const open = () => this.asking || popPlace(this, face);
+      layer.add(placePicture(this, face, DETAIL.right - pw / 2 - 3, y + ph / 2 + 3, 0.5, open));
+      linkWords(this, layer, title, 0, battle.title.length, `link to ${face.id}`, open);
+    }
     const where = whereFought(battle.id);
     const facts = [random ? `${battle.date}  ·  a ${Object.keys(this.custom).length ? 'custom' : 'random'} battle` : `${battle.date}  ·  battle ${this.picked + 1} of ${BATTLES.length}`, ...(where ? [where.place] : [])];
-    layer.add(this.add.text(tx, y + 32, facts.join('\n'), { ...lettering(15), color: '#6b5d42', lineSpacing: 2 }));
-    const top = y + (where ? 80 : 60);
+    const below = this.add.text(tx, y + 32, facts.join('\n'), { ...lettering(15), color: '#6b5d42', lineSpacing: 2 }).setWordWrapWidth(face ? beside : tw);
+    layer.add(below);
+    const top = Math.max(below.y + below.height, face ? y + ph + 6 : 0) + 10;
     layer.add(this.describe(battle, tx, top, tw, DETAIL.bottom - top - (random ? 60 : 0), 16));
     if (random) layer.add(this.makers(tx, DETAIL.bottom - 48, tw, 44, 16, () => this.showDetail()));
   }

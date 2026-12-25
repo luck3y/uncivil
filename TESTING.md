@@ -45,6 +45,7 @@ In `tests/`, with [Vitest](https://vitest.dev), without a browser.
 - `scenarios.test.ts`: every battle starts each unit on ground it can stand on, on a tile of its own, under every mix of rules.
 - `battles-1` to `battles-6`: the computer fights every battle against itself, with the usual rules, with every rule, and as annihilation. Each order is checked, and then the replay of the battle, and the battle taken up from a save made in the middle, must end the same way (`playOut.ts`).
 - `colors.test.ts`: whether each color filter for colorblind players sets the game's colors further apart for those it is for.
+- `flow.test.ts`: the text around a picture leaves it room and loses no word.
 - `places.test.ts`: every place in the Gallery is on the maps it says, with a picture, and no name on a finished campaign's maps is left out.
 - `newspapers.test.ts`: every front page is on the Newspapers screen, with the right picture for what really happened.
 - `labels.test.ts`: the player's own colors for the labels on units.

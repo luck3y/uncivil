@@ -11,6 +11,7 @@ import { comingSoon } from '../scenario/openPlans';
 import { conditions } from '../scenario/conditions';
 import { CAMPAIGN_STORY } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
+import { faceOf } from '../scenario/places';
 import { lookBack } from '../ui/ending';
 import { playOpening } from '../ui/interlude';
 import { drawBackdrop, drawHeading } from '../ui/menu';
@@ -23,8 +24,10 @@ import { awardCampaign, campaignMedal, MAX_STARS, starsIn, wonOrLost } from '../
 import { averageStars, makeCampaignMedal, makeStars, makeWarMedal } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
-import { linkPeople } from '../ui/links';
-import { popPerson, popupOpen } from '../ui/personPopup';
+import { linkPeople, linkWords } from '../ui/links';
+import { flowAround } from '../ui/flow';
+import { PICTURE, placePicture } from '../ui/placePictures';
+import { popPerson, popPlace, popupOpen } from '../ui/personPopup';
 import { makeButton, makeScrollbar, panel, plaque, type PlaqueLook } from '../ui/widgets';
 import { inWords, onTap } from '../ui/touch';
 import type { BattleOptions } from './BattleScene';
@@ -450,15 +453,20 @@ export class CampaignScene extends Phaser.Scene {
     const SX = phone ? phone.right - side - 10 : mapBox.x + mapBox.w + 16;
     const SW = phone ? side : GAME_W - SX - 30;
     const TOP = phone ? PHONE_TOP + 62 : 118;
+    const face = faceOf(shown.id);
+    const visit = () => {
+      if (face && !this.reading) popPlace(this, face);
+    };
     if (phone) {
       this.topBar(phone, campaignName(c), [{ label: 'Results', w: 180, go: () => this.reading || this.scene.restart({ pick, results: true }) }, { label: 'Start over', w: 190, go: () => this.askStartOver() }]);
       panel(this, SX, PHONE_TOP, SW, PHONE_BOTTOM - PHONE_TOP);
       const name = this.text(SX + 24, PHONE_TOP + 18, shown.title, 28, INK, 'bold');
       name.setScale(Math.min(1, (SW - 48) / name.width));
+      if (face) linkWords(this, this.add.container(0, 0), name, 0, shown.title.length, `link to ${face.id}`, visit);
     } else {
       this.tabs(false, pick);
       panel(this, SX, 70, SW, 560);
-      plaque(this, SX + SW / 2, 82, `${campaignName(c)}: ${shown.title}`, plateOf(c.side), { size: 20, centred: true });
+      plaque(this, SX + SW / 2, 82, `${campaignName(c)}: ${shown.title}`, plateOf(c.side), { size: 20, centred: true, open: face && { words: shown.title, go: visit } });
     }
 
     let body: string[] = [];
@@ -486,7 +494,14 @@ export class CampaignScene extends Phaser.Scene {
       body.push(`Campaign points: Union ${points.union}, Confederate ${points.confederate}`);
     }
     if (past) body = [lookBack(past, c.side, c.results[past.id].winner), c.side ? CAMPAIGN_STORY[past.id][c.side] : past.blurb, `Conditions and Weather: ${conditions(past)}`, `${c.side ? 'You can fight it again.' : 'You can watch it again.'} ${this.againNote(c, past)}`];
-    const story = this.text(SX + 26, TOP, body.join('\n\n'), 18).setWordWrapWidth(SW - 52);
+    const story = this.text(SX + 26, TOP, body.join('\n\n'), 18);
+    // the picture of the place in the corner, and the text around it
+    const k = phone ? 0.9 : 0.75;
+    const [pw, ph] = [PICTURE.w * k, PICTURE.h * k];
+    const wrap = (w: number) => (face ? flowAround(story, w, { w: pw + 20, h: ph + 8 }) : story.setWordWrapWidth(w));
+    wrap(SW - 52);
+    const pictureY = TOP + 3 + ph / 2;
+    const picture = face && placePicture(this, face, SX + 26 + 3 + pw / 2, pictureY, k, visit);
     const ROOM = phone ? PHONE_BOTTOM - 116 - TOP - (past || (waiting?.campaign && waiting.id === next.id) ? 94 : 0) : past ? 372 : 430;
     for (const size of phone ? [21, 20] : [19, 18, 17, 16]) if (story.setFontSize(size).setLineSpacing(size > 17 ? 3 : 1).height <= ROOM) break;
     const names = this.add.container(0, 0);
@@ -497,12 +512,13 @@ export class CampaignScene extends Phaser.Scene {
     // with more to say than fits at a readable size, it scrolls
     if (story.height <= ROOM) link();
     else {
-      story.setWordWrapWidth(SW - 52 - 40);
+      wrap(SW - 52 - 40);
       // by whole lines, so that none is cut in half
       const total = story.getWrappedText().length;
       const line = (story.height + story.lineSpacing) / total;
       const visible = Math.floor(ROOM / line);
       const show = (row: number) => {
+        picture?.setY(pictureY - row * line).cut(row * line);
         story.setY(TOP - row * line).setCrop(0, row * line, story.width, visible * line);
         link([row, row + visible]);
       };

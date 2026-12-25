@@ -182,6 +182,23 @@ const PLACES: Entry[] = [
   { id: 'downsville', name: 'Downsville', where: 'Maryland', page: 'Downsville,_Maryland', on: ['williamsport-1863'], about: 'A village near the Potomac, where the right end of General Lee\'s line was in July 1863. It covered the road to the bridge at Falling Waters. On the morning of July 14 the Union troops went forward here, and found the trenches empty.' },
 ];
 
+/** The place whose picture stands for a battle, where a battle is chosen. */
+const FACE: Record<string, string> = {
+  'fort-sumter-1861': 'fort-sumter',
+  'bull-run-1861': 'henry-hill',
+  'seven-pines-1862': 'seven-pines',
+  'gaines-mill-1862': 'gaines-mill',
+  'malvern-hill-1862': 'malvern-hill',
+  'second-bull-run-1862': 'unfinished-railroad',
+  'chantilly-1862': 'ox-hill',
+  'antietam-1862': 'burnsides-bridge',
+  'fredericksburg-1862': 'fredericksburg',
+  'chancellorsville-1863': 'chancellorsville',
+  'brandy-station-1863': 'brandy-station',
+  'gettysburg-1863': 'gettysburg',
+  'williamsport-1863': 'williamsport',
+};
+
 export interface Place {
   id: string;
   name: string;
@@ -210,3 +227,6 @@ export function everyPlace(): Place[] {
     return { id: e.id, name: e.name, where: e.where, about: e.about, own: !!e.page, wikipedia: e.page ? `https://en.wikipedia.org/wiki/${e.page}` : PAPERS[battles[0].id].wikipedia, battles };
   }).sort((a, b) => a.name.localeCompare(b.name)));
 }
+
+/** The place that stands for a battle. None yet, if its places are still to be written. */
+export const faceOf = (battle: string): Place | undefined => everyPlace().find((p) => p.id === FACE[battle]);
