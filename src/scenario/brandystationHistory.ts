@@ -16,6 +16,9 @@ export const BRANDY_STATION_HISTORY: ScenarioHistory = {
     '11:30 AM', '12:30 PM', '1:30 PM', '2:30 PM', '3:30 PM', '4:30 PM', '5:30 PM',
   ],
   units: {
+    c_signal: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 6, note: 'At Stuart\'s headquarters. By noon it is the most wanted hill in Virginia.' },
+    ] },
     // ---- Union: Buford's wing ----
     u_davis: { track: [
       { turn: 1, x: 12, y: 2, note: 'Crosses Beverly\'s Ford in the fog and surprises the Confederate pickets.' },

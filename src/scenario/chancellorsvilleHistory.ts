@@ -27,6 +27,24 @@ export const CHANCELLORSVILLE_HISTORY: ScenarioHistory = {
     { turn: 13, x: 15, y: 6 },
   ],
   units: {
+    u_martin: { track: [
+      { turn: 1, x: 10, y: 8, note: 'With the cavalry at Hazel Grove.' },
+      { turn: 7, x: 11, y: 9, note: 'Fires canister into the dark, at whatever is coming out of the woods.' },
+      { turn: 10, x: 13, y: 3, note: 'With the cavalry, behind the new line.' },
+    ] },
+    u_engineers: { track: [
+      { turn: 1, x: 14, y: 1, note: 'Keeps the road to the bridges at U.S. Ford open.' },
+      { turn: 9, x: 14, y: 2, note: 'Lays out a new line at the Bullock house during the night, and the army falls back to it.' },
+    ] },
+    u_berdan: { track: [
+      { turn: 1, x: 8, y: 11, note: 'Goes south to Catharine Furnace, and takes most of the 23rd Georgia prisoner.' },
+      { turn: 7, x: 11, y: 9, note: 'Back at Hazel Grove in the dark, with the enemy behind.' },
+      { turn: 10, x: 13, y: 6, note: 'In the woods west of Fairview.' },
+    ] },
+    c_blackford: { track: [
+      { turn: 5, x: 2, y: 4, note: 'Goes in front of Rodes\'s line, and is on the Union pickets with the deer and the rabbits.' },
+      { turn: 7, x: 8, y: 5, note: 'Lost in the woods, with everybody else.' },
+    ] },
     // ---- Union: Eleventh Corps ----
     u_vongilsa: { track: [
       { turn: 1, x: 2, y: 5, note: 'The very end of the Union line. Only two of its regiments face west.' },

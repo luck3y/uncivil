@@ -12,6 +12,17 @@ import type { ScenarioHistory } from '../engine/types';
 export const MALVERN_HILL_HISTORY: ScenarioHistory = {
   times: ['July 1, 1 PM', '2:30 PM', '3:30 PM', '4 PM', '5:30 PM', '6 PM', '6:30 PM', '7 PM', '7:30 PM', '8 PM', '8:30 PM', '9 PM'],
   units: {
+    c_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 7, y: 1, note: 'Behind Magruder\'s men.' },
+      { turn: 8, x: 7, y: 3, note: 'Will be at it all night, and all the next day.' },
+    ] },
+    u_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 9, y: 11, note: 'At the Malvern house.' },
+      { turn: 11, x: 11, y: 12, note: 'Starts for Harrison\'s Landing in the rain.' },
+    ] },
+    u_signal: { track: [
+      { turn: 1, x: 9, y: 9, note: 'Signals the gunboats by flag where their shells are falling. Some of them have been falling on friends.' },
+    ] },
     u_warren: { track: [
       { turn: 1, x: 3, y: 9, note: 'In the low ground on the far left, watching the river road.' },
     ] },

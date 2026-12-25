@@ -22,6 +22,7 @@ handicap of their own on top of all the others (`ALWAYS`). It was measured with 
 the other mixes of rules, Ammunition and annihilation have not been measured since.
 Night (0.3.6) tipped Fort Sumter, Hampton Roads and Island No. 10 by 20 to 40 points with a single turn or a few of them, because
 they are fought by guns at a distance, which darkness weakens. A change to fire at a distance needs a check of the ships and forts first.
+An ambulance for one side only is worth 30 to 40 points to it, more for an army that stands and holds (Bull Run and Gaines's Mill, 0.6.0): give both sides one where history allows, and measure. Engineers, a signal station or one battery of horse artillery hardly move a battle.
 The ambulances' supplies (`AID_SHARE`) are larger than the computer can use up: 10%, 15% and 20% gave the same results. What counts for the
 balance is how much it gives back at a time (`AID_STRENGTH`).
 After changing a battle, measure it with those rules too: `--advanced=contested,zoc`, then

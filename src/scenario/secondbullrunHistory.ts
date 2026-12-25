@@ -18,6 +18,15 @@ export const SECOND_BULL_RUN_HISTORY: ScenarioHistory = {
     'Aug 29, 6:30 PM', 'Aug 30, 8 AM', 'Aug 30, noon', 'Aug 30, 3 PM', 'Aug 30, 4 PM', 'Aug 30, 5:30 PM', 'Aug 30, 7 PM',
   ],
   units: {
+    c_signal: { uncertain: true, track: [
+      { turn: 1, x: 6, y: 1, note: 'Behind the railroad. From here the flags can talk with Longstreet.' },
+    ] },
+    u_berdan: { track: [
+      { turn: 8, x: 14, y: 13, note: 'Comes up with Porter\'s corps.' },
+      { turn: 10, x: 9, y: 8, note: 'Skirmishes in front of Groveton.' },
+      { turn: 11, x: 7, y: 7, note: 'Goes ahead of the attack on the Deep Cut, and holds the dry creek under the railroad.' },
+      { turn: 13, x: 16, y: 9, note: 'Falls back to Henry Hill.' },
+    ] },
     // ---- Union: King's division ----
     u_gibbon: { track: [
       { turn: 1, x: 4, y: 9, note: 'Turns off the road to chase away a few guns, and meets the Stonewall Brigade. The Second Wisconsin loses 276 of its 430 men.' },

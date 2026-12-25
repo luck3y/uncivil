@@ -18,6 +18,17 @@ export const ANTIETAM_HISTORY: ScenarioHistory = {
     { turn: 2, x: 10, y: 6 },
   ],
   units: {
+    u_2uss: { track: [
+      { turn: 1, x: 8, y: 2, note: 'With Phelps\'s brigade, into the Cornfield beside the Iron Brigade.' },
+      { turn: 4, x: 8, y: 0, note: 'Pulls back to the North Woods.' },
+    ] },
+    u_engineers: { uncertain: true, track: [
+      { turn: 1, x: 17, y: 10, note: 'Spent yesterday cutting down the banks at the fords, so that guns can cross.' },
+      { turn: 9, x: 16, y: 10, note: 'By the Middle Bridge.' },
+    ] },
+    u_signal: { track: [
+      { turn: 1, x: 18, y: 8, note: 'A log tower on the ridge east of the creek. Reports every move the Confederates make, and in the afternoon tells Burnside: look out well on your left.' },
+    ] },
     // ---- Union: First Corps ----
     u_gibbon: { track: [
       { turn: 1, x: 7, y: 2, note: "Marches down the Hagerstown Pike, past Miller's farm, toward the Cornfield." },

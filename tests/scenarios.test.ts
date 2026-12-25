@@ -3,6 +3,7 @@ import { TERRAIN } from '../src/engine/data';
 import { attackRange, canFireAt, createGame, getUnit, manhattan, parseMap, type AdvancedRule } from '../src/engine/rules';
 import type { Scenario } from '../src/engine/types';
 import { annihilationVersion } from '../src/scenario/annihilation';
+import { COMMANDS, everyUnit } from '../src/scenario/command';
 import { BATTLES, TUTORIAL } from '../src/scenario/index';
 import { ruledVersion } from '../src/scenario/ruleBalance';
 
@@ -43,6 +44,12 @@ describe.each([TUTORIAL, ...BATTLES].map((sc) => [sc.id, sc] as const))('%s', (_
     const named = [...sc.characters.flatMap((c) => c.units ?? []), ...Object.keys(sc.history?.units ?? {}), ...Object.keys(sc.cutOff ?? {}), ...(sc.flagship ? [sc.flagship.unit] : [])];
     expect(named.filter((id) => !units.includes(id))).toEqual([]);
     for (const o of sc.objectives) expect(sc.map[o.y]?.[o.x], o.name).toBeDefined();
+  });
+
+  it('has a commander for every unit', () => {
+    const units = [...sc.units, ...sc.reinforcements.flatMap((r) => r.units)].map((u) => u.id);
+    const led = COMMANDS[sc.id].flatMap(everyUnit);
+    expect(units.filter((id) => !led.includes(id)), 'under nobody').toEqual([]);
   });
 });
 

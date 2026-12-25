@@ -94,6 +94,9 @@ export const SEVEN_PINES: Scenario = {
     { id: 'c_rains', side: 'confederate', type: 'infantry', name: "D. H. Hill's 2nd Brigade (Rains)", leader: 'Brig. Gen. Gabriel Rains', x: 4, y: 12, hp: 90, order: DARK },
     { id: 'c_carter', side: 'confederate', type: 'artillery', name: "D. H. Hill's Guns (Carter)", leader: 'Capt. Thomas Carter', x: 4, y: 10, order: DARK },
     { id: 'c_bondurant', side: 'confederate', type: 'artillery', name: "D. H. Hill's Guns (Bondurant)", leader: 'Capt. James Bondurant', x: 3, y: 10, hp: 80, order: DARK },
+    { id: 'u_engineers', side: 'union', type: 'engineer', name: 'Working Party', leader: 'Lt. Miles McAlester', x: 12, y: 11, hp: 60, order: { kind: 'defend', x: 12, y: 10, radius: 2 } },
+    { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ambulances', leader: 'Surg. Charles S. Tripler', x: 18, y: 5, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Richmond Ambulance Committee', leader: 'Volunteers from the city', x: 1, y: 9, order: { kind: 'hold', radius: 2 } },
   ],
 
   reinforcements: [

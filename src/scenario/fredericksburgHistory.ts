@@ -17,6 +17,12 @@ export const FREDERICKSBURG_HISTORY: ScenarioHistory = {
     'Dec 13, 2 PM', 'Dec 13, 2:30 PM', 'Dec 13, 3 PM', 'Dec 13, 3:30 PM', 'Dec 13, 4 PM', 'Dec 13, 5 PM', 'Dec 13, 6 PM',
   ],
   units: {
+    u_engineers: { track: [
+      { turn: 1, x: 16, y: 7, note: 'Laid the bridges two days ago under fire from the houses, until infantry rowed over and cleared the town.' },
+    ] },
+    c_signal: { uncertain: true, track: [
+      { turn: 1, x: 5, y: 6, note: 'Beside Lee, who can see the whole field from here.' },
+    ] },
     // ---- Union: French's division ----
     u_kimball: { track: [
       { turn: 1, x: 13, y: 3, note: 'Waits in the streets, in a fog full of shells.' },

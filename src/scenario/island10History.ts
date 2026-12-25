@@ -20,6 +20,10 @@ export const ISLAND_10_HISTORY: ScenarioHistory = {
   ],
   ending: { turn: 18, winner: 'union', detail: 'Mackall surrenders at Tiptonville, and the island to Foote.' },
   units: {
+    u_bissell: { uncertain: true, track: [
+      { turn: 6, x: 4, y: 8, note: 'Sawed a canal through a flooded forest, twelve miles long, so that the transports could get here without passing the island.' },
+      { turn: 11, x: 5, y: 10, note: 'Behind the infantry, on the road to Tiptonville.' },
+    ] },
     // ---- Union: the flotilla ----
     u_carondelet: { track: [
       { turn: 1, x: 13, y: 6, note: 'Goes down in a thunderstorm, with a coal barge lashed to her side. Her chimneys catch fire, and every battery opens. Hardly a shot touches her.' },

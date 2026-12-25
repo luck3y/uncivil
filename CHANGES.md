@@ -2,6 +2,13 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.6.0
+
+- More units in the first campaign of both eastern armies, for more ways to fight: engineers at Bull Run, Seven Pines and Gaines's Mill, signal stations at Bull Run, Malvern Hill and Second Bull Run, horse artillery at Gaines's Mill, Berdan's Sharpshooters at Second Bull Run, and ambulances in four of the battles
+- In the west: engineers at Fort Henry, Fort Donelson and Island No. 10, Birge's Western Sharpshooters at Fort Donelson and Shiloh, and ambulances at Shiloh
+- After Antietam: engineers, a signal station and the 2nd U.S. Sharpshooters there, engineers and horse artillery at Chancellorsville, and Stuart's signal station at Brandy Station
+- Every unit now has its commander in the side panel. Some, such as ambulances and sharpshooters, had none
+
 ## 0.5.17
 
 - A unit that has begun to capture a place goes on with it each turn by itself, until it is taken or you give the unit another order

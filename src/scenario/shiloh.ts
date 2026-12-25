@@ -106,6 +106,8 @@ export const SHILOH: Scenario = {
     { id: 'c_swett', side: 'confederate', type: 'artillery', name: "Swett's Battery", leader: 'Capt. Charles Swett', x: 8, y: 13, hp: 83 },
     { id: 'c_robertson', side: 'confederate', type: 'artillery', name: "Robertson's Battery", leader: 'Capt. Felix Robertson', x: 12, y: 13, hp: 83 },
     { id: 'c_forrest', side: 'confederate', type: 'cavalry', name: "Forrest's Cavalry", leader: 'Col. Nathan Bedford Forrest', x: 16, y: 13, hp: 74, order: { kind: 'defend', x: 15, y: 11, radius: 3, untilTurn: 4 } },
+    { id: 'u_birge', side: 'union', type: 'sharpshooter', name: 'Birge\'s Western Sharpshooters', leader: 'Lt. Col. Benjamin Compton', x: 13, y: 4, hp: 60 },
+    { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Army Medical Corps', leader: 'Surg. David Yandell', x: 9, y: 14, order: { kind: 'hold', radius: 2 } },
   ],
 
   reinforcements: [
@@ -139,6 +141,7 @@ export const SHILOH: Scenario = {
         { id: 'u_thayer', side: 'union', type: 'infantry', name: '2nd Brigade (Thayer)', leader: 'Col. John Thayer', x: 11, y: 0 },
       ],
     },
+    { turn: 10, side: 'union', units: [{ id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Field Hospital', leader: 'Surg. Bernard Irwin', x: 16, y: 3, order: { kind: 'hold', radius: 2 } }] },
   ],
 
   characters: [

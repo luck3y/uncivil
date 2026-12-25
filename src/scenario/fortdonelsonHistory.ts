@@ -17,6 +17,17 @@ export const FORT_DONELSON_HISTORY: ScenarioHistory = {
     'February 15, 12:30 PM', 'February 15, 1:30 PM', 'February 15, 2 PM', 'February 15, 3 PM', 'February 15, 4 PM', 'February 15, 5:30 PM', 'February 16, morning',
   ],
   units: {
+    u_walke: { uncertain: true, track: [
+      { turn: 1, x: 14, y: 0, note: 'What is left of the flotilla after yesterday, when the fort beat it off and wounded Foote.' },
+      { turn: 9, x: 11, y: 0, note: 'Throws a few shells at long range, because Grant has asked the navy to be seen.' },
+    ] },
+    c_engineers: { uncertain: true, track: [
+      { turn: 1, x: 6, y: 3, note: 'Gilmer laid out the trenches around the fort in a few days. They are not finished.' },
+    ] },
+    u_birge: { uncertain: true, track: [
+      { turn: 1, x: 3, y: 7, note: 'Squirrel tails in their hats, and hunting rifles. They keep the gunners\' heads down along Buckner\'s line.' },
+      { turn: 10, x: 4, y: 6, note: 'Covers Smith\'s attack on the trenches.' },
+    ] },
     // ---- Union: McClernand ----
     u_mcarthur: { track: [
       { turn: 1, x: 17, y: 9, note: 'Sent here in the dark, and nobody has told him where he is.' },

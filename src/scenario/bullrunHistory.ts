@@ -15,6 +15,24 @@ import type { ScenarioHistory } from '../engine/types';
 export const BULL_RUN_HISTORY: ScenarioHistory = {
   times: ['9:00 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '12 noon', '1:00 PM', '2:00 PM', '2:30 PM', '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM', '5:00 PM'],
   units: {
+    c_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 9, y: 11, note: 'Waits near the junction, with too few wagons.' },
+      { turn: 5, x: 8, y: 10, note: 'Behind Henry Hill, among Bee\'s and Bartow\'s wounded.' },
+    ] },
+    c_signal: { track: [
+      { turn: 1, x: 12, y: 10, note: 'On Signal Hill, with a glass on the Stone Bridge. Sees the sun flash on a brass gun eight miles off, at Sudley Ford.' },
+      { turn: 6, x: 12, y: 11, note: 'Watches the dust in the west, and reports it to the generals.' },
+    ] },
+    u_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 1, note: 'Follows the flanking column.' },
+      { turn: 3, x: 7, y: 1, note: 'Sets up in Sudley Church, near the ford.' },
+      { turn: 13, x: 9, y: 1, note: 'Many of the wounded are left at the church, and some of the surgeons stay with them.' },
+    ] },
+    u_engineers: { uncertain: true, track: [
+      { turn: 1, x: 14, y: 6, note: 'Waits behind the Stone Bridge with men who have axes and a ready-made bridge on wagons.' },
+      { turn: 8, x: 12, y: 5, note: 'Clears the felled trees around the Stone Bridge. It was not mined, after all.' },
+      { turn: 13, x: 14, y: 5, note: 'Falls back toward Centreville. Nobody has asked for the spare bridge.' },
+    ] },
     // ---- Union: the flanking column ----
     u_burnside: { track: [
       { turn: 1, x: 7, y: 1, note: 'Leads the flanking column across Sudley Ford, hours behind schedule after a slow night march.' },

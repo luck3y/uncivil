@@ -17,6 +17,10 @@ export const CHICKAMAUGA_HISTORY: ScenarioHistory = {
     'Sept 20, 9:30 AM', 'Sept 20, 10:30 AM', 'Sept 20, 11:15 AM', 'Sept 20, 12:30 PM', 'Sept 20, 2 PM', 'Sept 20, 4:30 PM', 'Sept 20, 7 PM',
   ],
   units: {
+    c_morton: { uncertain: true, track: [
+      { turn: 1, x: 17, y: 3, note: 'With Forrest, on the right.' },
+      { turn: 9, x: 15, y: 3, note: 'Fires beside the infantry. D. H. Hill asks whose foot soldiers these are, and hears that it is Forrest\'s cavalry.' },
+    ] },
     // ---- Union: Brannan and Baird ----
     u_croxton: { track: [
       { turn: 1, x: 16, y: 4, note: "Sent to catch a single brigade, it runs into Forrest near Jay's Mill. The battle has begun by accident." },

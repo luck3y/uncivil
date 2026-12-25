@@ -23,6 +23,24 @@ export const SHILOH_HISTORY: ScenarioHistory = {
     { turn: 9, x: 12, y: 6, guess: true },
   ],
   units: {
+    u_gwin: { track: [
+      { turn: 9, x: 20, y: 6, note: 'Fire up Dill Branch into the last Confederate attack.' },
+      { turn: 10, x: 20, y: 8, note: 'Throw a shell into the Confederate camps every fifteen minutes, all night, so that nobody sleeps.' },
+    ] },
+    c_ambulance: { track: [
+      { turn: 1, x: 9, y: 14, note: 'Rides with General Johnston, whose surgeon he is.' },
+      { turn: 7, x: 8, y: 10, note: 'Johnston leaves him with a crowd of wounded, many of them Union soldiers: "These men were our enemies a moment ago. They are our prisoners now. Take care of them." An hour later Johnston bleeds to death.' },
+      { turn: 12, x: 7, y: 12, note: 'Falls back with the army.' },
+    ] },
+    u_ambulance: { track: [
+      { turn: 10, x: 16, y: 3, note: 'Comes over the river with Nelson\'s division.' },
+      { turn: 11, x: 14, y: 4, note: 'Puts all of the wounded in the tents of a captured camp, in rows. It is the first tent hospital on a battlefield, and there will be one at every battle after it.' },
+    ] },
+    u_birge: { uncertain: true, track: [
+      { turn: 1, x: 13, y: 4, note: 'In camp behind the lines, listed as the 14th Missouri. Nobody else in the army calls them that.' },
+      { turn: 4, x: 10, y: 3, note: 'Guards the bridge over Snake Creek, by which Lew Wallace is expected at any moment.' },
+      { turn: 12, x: 8, y: 5, note: 'Goes forward with the army.' },
+    ] },
     // ---- Union: Sherman's division ----
     u_mcdowell: { uncertain: true, track: [
       { turn: 1, x: 3, y: 6, note: "Camped on Sherman's far right, guarding the bridge over Owl Creek." },

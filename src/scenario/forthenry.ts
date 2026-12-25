@@ -120,6 +120,7 @@ export const FORT_HENRY: Scenario = {
     { id: 'c_browder', side: 'confederate', type: 'infantry', name: '51st Tennessee (Browder)', leader: 'Col. Bartholomew Browder', x: 8, y: 11, hp: 65, order: GO },
     { id: 'c_garvin', side: 'confederate', type: 'infantry', name: '3rd Alabama Battalion (Garvin)', leader: 'Maj. John Garvin', x: 8, y: 10, hp: 65, order: GO },
     { id: 'c_crain', side: 'confederate', type: 'artillery', name: "Crain's Battery", leader: 'Capt. Robert Crain', x: 9, y: 9, hp: 60, order: GO },
+    { id: 'u_engineers', side: 'union', type: 'engineer', name: 'Grant\'s Engineers', leader: 'Lt. Col. James B. McPherson', x: 13, y: 2, hp: 50 },
   ],
 
   reinforcements: [

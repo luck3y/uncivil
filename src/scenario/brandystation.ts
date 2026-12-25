@@ -78,11 +78,11 @@ export const BRANDY_STATION: Scenario = {
 
   units: [
     // ---- Union: Buford's wing, at Beverly's Ford ----
-    { id: 'u_davis', side: 'union', type: 'cavalry', name: '1st Brigade (Davis)', leader: 'Col. Benjamin F. Davis', x: 12, y: 0, hp: 75, order: { kind: 'defend', x: 11, y: 7, radius: 1 } },
-    { id: 'u_devin', side: 'union', type: 'cavalry', name: '2nd Brigade (Devin)', leader: 'Col. Thomas Devin', x: 11, y: 0, hp: 75, order: { kind: 'defend', x: 11, y: 6, radius: 1 } },
-    { id: 'u_whiting', side: 'union', type: 'cavalry', name: 'Reserve Brigade (Whiting)', leader: 'Maj. Charles J. Whiting', x: 13, y: 0, hp: 80, order: { kind: 'defend', x: 12, y: 5, radius: 2, untilTurn: 5 } },
-    { id: 'u_ames', side: 'union', type: 'infantry', name: "Ames's Brigade", leader: 'Brig. Gen. Adelbert Ames', x: 10, y: 0, hp: 80, order: { kind: 'defend', x: 12, y: 2, radius: 1, untilTurn: 10 } },
-    { id: 'u_robertson', side: 'union', type: 'horse', name: 'Horse Artillery, right wing', leader: 'Capt. James M. Robertson', x: 14, y: 0, hp: 80, order: { kind: 'defend', x: 12, y: 2, radius: 2, untilTurn: 6 } },
+    { id: 'u_davis', side: 'union', type: 'cavalry', name: '1st Brigade (Davis)', leader: 'Col. Benjamin F. Davis', x: 12, y: 0, hp: 78, order: { kind: 'defend', x: 11, y: 7, radius: 1 } },
+    { id: 'u_devin', side: 'union', type: 'cavalry', name: '2nd Brigade (Devin)', leader: 'Col. Thomas Devin', x: 11, y: 0, hp: 78, order: { kind: 'defend', x: 11, y: 6, radius: 1 } },
+    { id: 'u_whiting', side: 'union', type: 'cavalry', name: 'Reserve Brigade (Whiting)', leader: 'Maj. Charles J. Whiting', x: 13, y: 0, hp: 83, order: { kind: 'defend', x: 12, y: 5, radius: 2, untilTurn: 5 } },
+    { id: 'u_ames', side: 'union', type: 'infantry', name: "Ames's Brigade", leader: 'Brig. Gen. Adelbert Ames', x: 10, y: 0, hp: 83, order: { kind: 'defend', x: 12, y: 2, radius: 1, untilTurn: 10 } },
+    { id: 'u_robertson', side: 'union', type: 'horse', name: 'Horse Artillery, right wing', leader: 'Capt. James M. Robertson', x: 14, y: 0, hp: 83, order: { kind: 'defend', x: 12, y: 2, radius: 2, untilTurn: 6 } },
 
     // ---- Confederate: Stuart's cavalry in its camps ----
     { id: 'c_jones', side: 'confederate', type: 'cavalry', name: "Jones's Brigade", leader: 'Brig. Gen. William E. Jones', x: 12, y: 3, hp: 100, order: { kind: 'attack' } },
@@ -92,6 +92,7 @@ export const BRANDY_STATION: Scenario = {
     { id: 'c_robertson', side: 'confederate', type: 'cavalry', name: "Robertson's Brigade", leader: 'Brig. Gen. Beverly H. Robertson', x: 16, y: 11, hp: 90, order: { kind: 'defend', x: 17, y: 12, radius: 2 } },
     { id: 'c_butler', side: 'confederate', type: 'cavalry', name: '2nd South Carolina and 4th Virginia', leader: 'Col. M. Calbraith Butler', x: 9, y: 12, hp: 55, order: { kind: 'defend', x: 9, y: 12, radius: 2 } },
     { id: 'c_carter', side: 'confederate', type: 'artillery', name: "Carter's Howitzer", leader: "Lt. John W. Carter, Chew's Battery", x: 11, y: 7, hp: 25, order: { kind: 'defend', x: 11, y: 7, radius: 0 } },
+    { id: 'c_signal', side: 'confederate', type: 'signal', name: 'Signal Station, Fleetwood Hill', leader: 'Capt. Richard Frayser', x: 11, y: 6, hp: 40, order: { kind: 'hold', radius: 0 } },
   ],
 
   reinforcements: [
@@ -99,18 +100,18 @@ export const BRANDY_STATION: Scenario = {
       // Gregg's wing: gathering its scattered units at Kelly's Ford cost two hours
       turn: 3, side: 'union', from: 'east',
       units: [
-        { id: 'u_wyndham', side: 'union', type: 'cavalry', name: "Gregg's 1st Brigade (Wyndham)", leader: 'Col. Sir Percy Wyndham', x: 21, y: 11, hp: 70, order: { kind: 'defend', x: 11, y: 8, radius: 1 } },
-        { id: 'u_kilpatrick', side: 'union', type: 'cavalry', name: "Gregg's 2nd Brigade (Kilpatrick)", leader: 'Col. Judson Kilpatrick', x: 20, y: 11, hp: 70, order: { kind: 'defend', x: 12, y: 8, radius: 1 } },
-        { id: 'u_martin', side: 'union', type: 'horse', name: '6th New York Battery', leader: 'Capt. Joseph W. Martin', x: 20, y: 10, hp: 60, order: { kind: 'defend', x: 12, y: 9, radius: 2 } },
-        { id: 'u_russell', side: 'union', type: 'infantry', name: "Russell's Brigade", leader: 'Brig. Gen. David A. Russell', x: 21, y: 14, hp: 70, order: { kind: 'defend', x: 17, y: 12, radius: 2, untilTurn: 8 } },
+        { id: 'u_wyndham', side: 'union', type: 'cavalry', name: "Gregg's 1st Brigade (Wyndham)", leader: 'Col. Sir Percy Wyndham', x: 21, y: 11, hp: 73, order: { kind: 'defend', x: 11, y: 8, radius: 1 } },
+        { id: 'u_kilpatrick', side: 'union', type: 'cavalry', name: "Gregg's 2nd Brigade (Kilpatrick)", leader: 'Col. Judson Kilpatrick', x: 20, y: 11, hp: 73, order: { kind: 'defend', x: 12, y: 8, radius: 1 } },
+        { id: 'u_martin', side: 'union', type: 'horse', name: '6th New York Battery', leader: 'Capt. Joseph W. Martin', x: 20, y: 10, hp: 62, order: { kind: 'defend', x: 12, y: 9, radius: 2 } },
+        { id: 'u_russell', side: 'union', type: 'infantry', name: "Russell's Brigade", leader: 'Brig. Gen. David A. Russell', x: 21, y: 14, hp: 73, order: { kind: 'defend', x: 17, y: 12, radius: 2, untilTurn: 8 } },
       ],
     },
     {
       // Duffié's division lost its way to the ford
       turn: 4, side: 'union', from: 'east',
       units: [
-        { id: 'u_cesnola', side: 'union', type: 'cavalry', name: "Duffié's 1st Brigade (di Cesnola)", leader: 'Col. Luigi P. di Cesnola', x: 20, y: 13, hp: 55, order: { kind: 'defend', x: 8, y: 12, radius: 2, untilTurn: 9 } },
-        { id: 'u_igregg', side: 'union', type: 'cavalry', name: "Duffié's 2nd Brigade (J. I. Gregg)", leader: 'Col. J. Irvin Gregg', x: 21, y: 13, hp: 55, order: { kind: 'defend', x: 9, y: 12, radius: 2, untilTurn: 9 } },
+        { id: 'u_cesnola', side: 'union', type: 'cavalry', name: "Duffié's 1st Brigade (di Cesnola)", leader: 'Col. Luigi P. di Cesnola', x: 20, y: 13, hp: 57, order: { kind: 'defend', x: 8, y: 12, radius: 2, untilTurn: 9 } },
+        { id: 'u_igregg', side: 'union', type: 'cavalry', name: "Duffié's 2nd Brigade (J. I. Gregg)", leader: 'Col. J. Irvin Gregg', x: 21, y: 13, hp: 57, order: { kind: 'defend', x: 9, y: 12, radius: 2, untilTurn: 9 } },
       ],
     },
     {
@@ -262,7 +263,7 @@ export const BRANDY_STATION: Scenario = {
   edge: {
     union: {
       text: "Because Port Hudson has fallen, the whole Mississippi is open, and Washington feels safe enough to lend horses: a brigade of Stahel's cavalry, left behind in history, rides with Gregg.",
-      unit: { id: 'u_stahel', side: 'union', type: 'cavalry', name: "Stahel's Brigade", leader: 'Col. Othniel De Forest', x: 21, y: 12, hp: 70, order: { kind: 'defend', x: 12, y: 8, radius: 2 } },
+      unit: { id: 'u_stahel', side: 'union', type: 'cavalry', name: "Stahel's Brigade", leader: 'Col. Othniel De Forest', x: 21, y: 12, hp: 73, order: { kind: 'defend', x: 12, y: 8, radius: 2 } },
     },
     confederate: {
       text: "Because Port Hudson still holds, nobody asks Lee for men, and he can call in more horsemen: Jenkins's brigade, still in the Shenandoah Valley in history, reaches Culpeper in time.",

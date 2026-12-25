@@ -107,6 +107,8 @@ export const FORT_DONELSON: Scenario = {
     { id: 'c_head', side: 'confederate', type: 'infantry', name: '30th Tennessee (Head)', leader: 'Col. John Head', x: 5, y: 5, hp: 63, order: { kind: 'hold', radius: 0 } },
     { id: 'c_porter', side: 'confederate', type: 'artillery', name: "Porter's Battery", leader: 'Capt. Thomas Porter', x: 7, y: 6, hp: 78, order: { kind: 'hold', radius: 1 } },
     { id: 'c_bailey', side: 'confederate', type: 'infantry', name: 'Fort Garrison (Bailey)', leader: 'Col. James Bailey', x: 7, y: 3, hp: 63, order: { kind: 'defend', x: 7, y: 4, radius: 2 } },
+    { id: 'u_birge', side: 'union', type: 'sharpshooter', name: 'Birge\'s Western Sharpshooters', leader: 'Col. John Birge', x: 3, y: 7, hp: 60, order: { kind: 'attack' } },
+    { id: 'c_engineers', side: 'confederate', type: 'engineer', name: 'Engineer Detachment', leader: 'Maj. Jeremy Gilmer', x: 6, y: 3, hp: 50, order: { kind: 'defend', x: 6, y: 4, radius: 2 } },
   ],
 
   reinforcements: [

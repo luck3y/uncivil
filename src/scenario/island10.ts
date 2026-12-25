@@ -164,6 +164,7 @@ export const ISLAND_10: Scenario = {
         { id: 'u_michigan', side: 'union', type: 'cavalry', name: 'Michigan Cavalry (Granger)', leader: 'Brig. Gen. Gordon Granger', x: 5, y: 6, hp: 75 },
       ],
     },
+    { turn: 6, side: 'union', units: [{ id: 'u_bissell', side: 'union', type: 'engineer', name: 'Engineer Regiment of the West', leader: 'Col. Josiah Bissell', x: 4, y: 8, hp: 60 }] },
   ],
 
   characters: [

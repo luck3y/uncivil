@@ -18,6 +18,30 @@ export const GAINES_MILL_HISTORY: ScenarioHistory = {
     'June 27, 4:30 PM', 'June 27, 5 PM', 'June 27, 5:30 PM', 'June 27, 6 PM', 'June 27, 6:30 PM', 'June 27, 7 PM', 'June 27, sunset',
   ],
   units: {
+    u_berdan: { uncertain: true, track: [
+      { turn: 1, x: 9, y: 7, note: 'Skirmishers along the swamp.' },
+      { turn: 12, x: 12, y: 10, note: 'Back over the hill with Morell.' },
+    ] },
+    c_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 3, y: 7, note: 'Waits by the road at Gaines\'s Mill.' },
+      { turn: 9, x: 5, y: 6, note: 'Works through the night.' },
+    ] },
+    c_pelham: { uncertain: true, track: [
+      { turn: 1, x: 17, y: 1, note: 'Rides with Stuart on the left.' },
+      { turn: 8, x: 18, y: 3, note: 'Fights whole Union batteries with two guns, then with one.' },
+    ] },
+    u_tidball: { uncertain: true, track: [
+      { turn: 1, x: 19, y: 6, note: 'Guards the right of the regulars, toward Old Cold Harbor.' },
+      { turn: 13, x: 15, y: 10, note: 'Falls back with the regulars.' },
+    ] },
+    u_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 15, y: 11, note: 'In the farmhouses behind the hill.' },
+      { turn: 13, x: 13, y: 12, note: 'Takes those who can be moved over the bridges.' },
+    ] },
+    u_engineers: { uncertain: true, track: [
+      { turn: 1, x: 13, y: 12, note: 'Keeps the bridges over the Chickahominy, which it built.' },
+      { turn: 14, x: 13, y: 12, note: 'Will take up the bridges when the last of the corps is over, before morning.' },
+    ] },
     // ---- Union: Morell ----
     u_butterfield: { track: [
       { turn: 1, x: 10, y: 9, note: 'Down by the creek, behind logs and knapsacks.' },

@@ -75,36 +75,36 @@ export const CHANCELLORSVILLE: Scenario = {
 
   units: [
     // ---- Union: Howard's Eleventh Corps, the right flank ----
-    { id: 'u_vongilsa', side: 'union', type: 'infantry', name: '1st Brigade (von Gilsa)', leader: 'Col. Leopold von Gilsa', x: 2, y: 5, hp: 67, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
-    { id: 'u_mclean', side: 'union', type: 'infantry', name: '2nd Brigade (McLean)', leader: 'Brig. Gen. Nathaniel McLean', x: 3, y: 6, hp: 76, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
-    { id: 'u_schimmel', side: 'union', type: 'infantry', name: '1st Brigade (Schimmelfennig)', leader: 'Brig. Gen. A. Schimmelfennig', x: 5, y: 4, hp: 76, order: { kind: 'hold', radius: 1 } },
-    { id: 'u_krzy', side: 'union', type: 'infantry', name: '2nd Brigade (Krzyzanowski)', leader: 'Col. Wladimir Krzyzanowski', x: 6, y: 4, hp: 76, order: { kind: 'hold', radius: 1 } },
-    { id: 'u_buschbeck', side: 'union', type: 'infantry', name: '1st Brigade (Buschbeck)', leader: 'Col. Adolphus Buschbeck', x: 6, y: 7, hp: 76, order: { kind: 'hold', radius: 2 } },
-    { id: 'u_barlow', side: 'union', type: 'infantry', name: '2nd Brigade (Barlow)', leader: 'Brig. Gen. Francis Barlow', x: 7, y: 7, hp: 95, order: { kind: 'defend', x: 9, y: 10, radius: 2, untilTurn: 7 } },
-    { id: 'u_dilger', side: 'union', type: 'artillery', name: "Dilger's Ohio Battery", leader: 'Capt. Hubert Dilger', x: 5, y: 6, hp: 95, order: { kind: 'hold', radius: 2 } },
+    { id: 'u_vongilsa', side: 'union', type: 'infantry', name: '1st Brigade (von Gilsa)', leader: 'Col. Leopold von Gilsa', x: 2, y: 5, hp: 66, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
+    { id: 'u_mclean', side: 'union', type: 'infantry', name: '2nd Brigade (McLean)', leader: 'Brig. Gen. Nathaniel McLean', x: 3, y: 6, hp: 74, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
+    { id: 'u_schimmel', side: 'union', type: 'infantry', name: '1st Brigade (Schimmelfennig)', leader: 'Brig. Gen. A. Schimmelfennig', x: 5, y: 4, hp: 74, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_krzy', side: 'union', type: 'infantry', name: '2nd Brigade (Krzyzanowski)', leader: 'Col. Wladimir Krzyzanowski', x: 6, y: 4, hp: 74, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_buschbeck', side: 'union', type: 'infantry', name: '1st Brigade (Buschbeck)', leader: 'Col. Adolphus Buschbeck', x: 6, y: 7, hp: 74, order: { kind: 'hold', radius: 2 } },
+    { id: 'u_barlow', side: 'union', type: 'infantry', name: '2nd Brigade (Barlow)', leader: 'Brig. Gen. Francis Barlow', x: 7, y: 7, hp: 93, order: { kind: 'defend', x: 9, y: 10, radius: 2, untilTurn: 7 } },
+    { id: 'u_dilger', side: 'union', type: 'artillery', name: "Dilger's Ohio Battery", leader: 'Capt. Hubert Dilger', x: 5, y: 6, hp: 93, order: { kind: 'hold', radius: 2 } },
     // ---- Union: Sickles's Third Corps ----
-    { id: 'u_ward', side: 'union', type: 'infantry', name: '2nd Brigade (Ward)', leader: 'Brig. Gen. J. H. Hobart Ward', x: 10, y: 9, hp: 95, order: { kind: 'defend', x: 10, y: 10, radius: 2 } },
-    { id: 'u_hayman', side: 'union', type: 'infantry', name: '3rd Brigade (Hayman)', leader: 'Col. Samuel Hayman', x: 9, y: 9, hp: 95, order: { kind: 'defend', x: 10, y: 9, radius: 2 } },
-    { id: 'u_graham', side: 'union', type: 'infantry', name: '1st Brigade (Graham)', leader: 'Brig. Gen. Charles Graham', x: 12, y: 9, hp: 95, order: { kind: 'defend', x: 12, y: 9, radius: 2 } },
-    { id: 'u_franklin', side: 'union', type: 'infantry', name: '1st Brigade (Franklin)', leader: 'Col. Emlen Franklin', x: 13, y: 6, hp: 76, order: { kind: 'defend', x: 12, y: 8, radius: 2 } },
-    { id: 'u_carr', side: 'union', type: 'infantry', name: '1st Brigade (Carr)', leader: 'Brig. Gen. Joseph Carr', x: 14, y: 3, hp: 95, order: { kind: 'defend', x: 12, y: 5, radius: 2 } },
-    { id: 'u_mott', side: 'union', type: 'infantry', name: '3rd Brigade (Mott)', leader: 'Brig. Gen. Gershom Mott', x: 14, y: 4, hp: 95, order: { kind: 'defend', x: 13, y: 6, radius: 2 } },
-    { id: 'u_randolph', side: 'union', type: 'artillery', name: 'Hazel Grove Guns', leader: 'Capt. George Randolph', x: 11, y: 10, hp: 95, order: { kind: 'hold', radius: 1 } },
-    { id: 'u_berdan', side: 'union', type: 'sharpshooter', name: "Berdan's Sharpshooters", leader: 'Col. Hiram Berdan', x: 8, y: 11, hp: 60, order: { kind: 'defend', x: 9, y: 11, radius: 2 } },
-    { id: 'u_huey', side: 'union', type: 'cavalry', name: '8th Pa. Cavalry', leader: 'Maj. Pennock Huey', x: 11, y: 8, hp: 48, order: { kind: 'hold', radius: 3 } },
+    { id: 'u_ward', side: 'union', type: 'infantry', name: '2nd Brigade (Ward)', leader: 'Brig. Gen. J. H. Hobart Ward', x: 10, y: 9, hp: 93, order: { kind: 'defend', x: 10, y: 10, radius: 2 } },
+    { id: 'u_hayman', side: 'union', type: 'infantry', name: '3rd Brigade (Hayman)', leader: 'Col. Samuel Hayman', x: 9, y: 9, hp: 93, order: { kind: 'defend', x: 10, y: 9, radius: 2 } },
+    { id: 'u_graham', side: 'union', type: 'infantry', name: '1st Brigade (Graham)', leader: 'Brig. Gen. Charles Graham', x: 12, y: 9, hp: 93, order: { kind: 'defend', x: 12, y: 9, radius: 2 } },
+    { id: 'u_franklin', side: 'union', type: 'infantry', name: '1st Brigade (Franklin)', leader: 'Col. Emlen Franklin', x: 13, y: 6, hp: 74, order: { kind: 'defend', x: 12, y: 8, radius: 2 } },
+    { id: 'u_carr', side: 'union', type: 'infantry', name: '1st Brigade (Carr)', leader: 'Brig. Gen. Joseph Carr', x: 14, y: 3, hp: 93, order: { kind: 'defend', x: 12, y: 5, radius: 2 } },
+    { id: 'u_mott', side: 'union', type: 'infantry', name: '3rd Brigade (Mott)', leader: 'Brig. Gen. Gershom Mott', x: 14, y: 4, hp: 93, order: { kind: 'defend', x: 13, y: 6, radius: 2 } },
+    { id: 'u_randolph', side: 'union', type: 'artillery', name: 'Hazel Grove Guns', leader: 'Capt. George Randolph', x: 11, y: 10, hp: 93, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_berdan', side: 'union', type: 'sharpshooter', name: "Berdan's Sharpshooters", leader: 'Col. Hiram Berdan', x: 8, y: 11, hp: 59, order: { kind: 'defend', x: 9, y: 11, radius: 2 } },
+    { id: 'u_huey', side: 'union', type: 'cavalry', name: '8th Pa. Cavalry', leader: 'Maj. Pennock Huey', x: 11, y: 8, hp: 47, order: { kind: 'hold', radius: 3 } },
     // ---- Union: Slocum's Twelfth Corps ----
-    { id: 'u_knipe', side: 'union', type: 'infantry', name: '1st Brigade (Knipe)', leader: 'Brig. Gen. Joseph Knipe', x: 13, y: 8, hp: 76, order: { kind: 'defend', x: 12, y: 8, radius: 2 } },
-    { id: 'u_ruger', side: 'union', type: 'infantry', name: '3rd Brigade (Ruger)', leader: 'Brig. Gen. Thomas Ruger', x: 14, y: 8, hp: 95, order: { kind: 'defend', x: 13, y: 7, radius: 2 } },
-    { id: 'u_candy', side: 'union', type: 'infantry', name: '1st Brigade (Candy)', leader: 'Col. Charles Candy', x: 15, y: 8, hp: 95, order: { kind: 'hold', radius: 1 } },
-    { id: 'u_greene', side: 'union', type: 'infantry', name: '3rd Brigade (Greene)', leader: 'Brig. Gen. George Greene', x: 14, y: 9, hp: 95, order: { kind: 'hold', radius: 1 } },
-    { id: 'u_best', side: 'union', type: 'artillery', name: 'Fairview Guns (Best)', leader: 'Capt. Clermont Best', x: 12, y: 7, hp: 95, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_knipe', side: 'union', type: 'infantry', name: '1st Brigade (Knipe)', leader: 'Brig. Gen. Joseph Knipe', x: 13, y: 8, hp: 74, order: { kind: 'defend', x: 12, y: 8, radius: 2 } },
+    { id: 'u_ruger', side: 'union', type: 'infantry', name: '3rd Brigade (Ruger)', leader: 'Brig. Gen. Thomas Ruger', x: 14, y: 8, hp: 93, order: { kind: 'defend', x: 13, y: 7, radius: 2 } },
+    { id: 'u_candy', side: 'union', type: 'infantry', name: '1st Brigade (Candy)', leader: 'Col. Charles Candy', x: 15, y: 8, hp: 93, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_greene', side: 'union', type: 'infantry', name: '3rd Brigade (Greene)', leader: 'Brig. Gen. George Greene', x: 14, y: 9, hp: 93, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_best', side: 'union', type: 'artillery', name: 'Fairview Guns (Best)', leader: 'Capt. Clermont Best', x: 12, y: 7, hp: 93, order: { kind: 'hold', radius: 1 } },
     // ---- Union: Couch's Second Corps, facing east ----
-    { id: 'u_zook', side: 'union', type: 'infantry', name: '3rd Brigade (Zook)', leader: 'Brig. Gen. Samuel Zook', x: 17, y: 6, hp: 95, order: { kind: 'hold', radius: 1 } },
-    { id: 'u_caldwell', side: 'union', type: 'infantry', name: '1st Brigade (Caldwell)', leader: 'Brig. Gen. John Caldwell', x: 17, y: 5, hp: 95, order: { kind: 'hold', radius: 1 } },
-    { id: 'u_carroll', side: 'union', type: 'infantry', name: '1st Brigade (Carroll)', leader: 'Col. Samuel Carroll', x: 16, y: 4, hp: 95, order: { kind: 'defend', x: 14, y: 5, radius: 2 } },
+    { id: 'u_zook', side: 'union', type: 'infantry', name: '3rd Brigade (Zook)', leader: 'Brig. Gen. Samuel Zook', x: 17, y: 6, hp: 93, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_caldwell', side: 'union', type: 'infantry', name: '1st Brigade (Caldwell)', leader: 'Brig. Gen. John Caldwell', x: 17, y: 5, hp: 93, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_carroll', side: 'union', type: 'infantry', name: '1st Brigade (Carroll)', leader: 'Col. Samuel Carroll', x: 16, y: 4, hp: 93, order: { kind: 'defend', x: 14, y: 5, radius: 2 } },
     // ---- Union: Meade's Fifth Corps ----
-    { id: 'u_ayres', side: 'union', type: 'infantry', name: '1st Brigade (Ayres)', leader: 'Brig. Gen. Romeyn Ayres', x: 18, y: 3, hp: 95, order: { kind: 'defend', x: 14, y: 3, radius: 2 } },
-    { id: 'u_mcquade', side: 'union', type: 'infantry', name: '2nd Brigade (McQuade)', leader: 'Col. James McQuade', x: 19, y: 2, hp: 95, order: { kind: 'defend', x: 13, y: 3, radius: 2 } },
+    { id: 'u_ayres', side: 'union', type: 'infantry', name: '1st Brigade (Ayres)', leader: 'Brig. Gen. Romeyn Ayres', x: 18, y: 3, hp: 93, order: { kind: 'defend', x: 14, y: 3, radius: 2 } },
+    { id: 'u_mcquade', side: 'union', type: 'infantry', name: '2nd Brigade (McQuade)', leader: 'Col. James McQuade', x: 19, y: 2, hp: 93, order: { kind: 'defend', x: 13, y: 3, radius: 2 } },
     { id: 'u_ambulance', side: 'union', type: 'ambulance', name: "Ambulance Corps", leader: 'Under Surg. Jonathan Letterman', x: 14, y: 2, order: { kind: 'hold', radius: 2 } },
 
     // ---- Confederate: the men left with Lee ----
@@ -118,6 +118,8 @@ export const CHANCELLORSVILLE: Scenario = {
     // ---- Confederate: the tail of Jackson's column ----
     { id: 'c_ga23', side: 'confederate', type: 'infantry', name: '23rd Georgia', leader: 'Col. Emory Best', x: 9, y: 12, hp: 40, order: { kind: 'hold', radius: 1 } },
     { id: 'c_archer', side: 'confederate', type: 'infantry', name: "Archer's Brigade", leader: 'Brig. Gen. James Archer', x: 10, y: 14, order: { kind: 'defend', x: 9, y: 13, radius: 2, untilTurn: 8 } },
+    { id: 'u_engineers', side: 'union', type: 'engineer', name: 'Warren\'s Engineers', leader: 'Brig. Gen. Gouverneur K. Warren', x: 14, y: 1, hp: 60, order: { kind: 'defend', x: 14, y: 3, radius: 2 } },
+    { id: 'u_martin', side: 'union', type: 'horse', name: '6th New York Battery (Martin)', leader: 'Capt. Joseph Martin', x: 10, y: 8, hp: 54, order: { kind: 'defend', x: 11, y: 9, radius: 2 } },
   ],
 
   reinforcements: [
@@ -157,8 +159,8 @@ export const CHANCELLORSVILLE: Scenario = {
     {
       turn: 9, side: 'union',
       units: [
-        { id: 'u_meredith', side: 'union', type: 'infantry', name: 'Iron Brigade (Meredith)', leader: 'Brig. Gen. Solomon Meredith', x: 15, y: 0, hp: 95, order: { kind: 'defend', x: 12, y: 3, radius: 2 } },
-        { id: 'u_root', side: 'union', type: 'infantry', name: '1st Brigade (Root)', leader: 'Col. Adrian Root', x: 16, y: 0, hp: 95, order: { kind: 'defend', x: 13, y: 4, radius: 2 } },
+        { id: 'u_meredith', side: 'union', type: 'infantry', name: 'Iron Brigade (Meredith)', leader: 'Brig. Gen. Solomon Meredith', x: 15, y: 0, hp: 93, order: { kind: 'defend', x: 12, y: 3, radius: 2 } },
+        { id: 'u_root', side: 'union', type: 'infantry', name: '1st Brigade (Root)', leader: 'Col. Adrian Root', x: 16, y: 0, hp: 93, order: { kind: 'defend', x: 13, y: 4, radius: 2 } },
       ],
     },
   ],
@@ -341,7 +343,7 @@ export const CHANCELLORSVILLE: Scenario = {
   edge: {
     union: {
       text: "Your win at Galveston brought in new volunteers: the Irish Brigade is back at full strength beside Couch's men.",
-      unit: { id: 'u_meagher', side: 'union', type: 'infantry', name: 'Irish Brigade (Meagher)', leader: 'Brig. Gen. Thomas Meagher', x: 16, y: 6, hp: 95, order: { kind: 'hold', radius: 1 } },
+      unit: { id: 'u_meagher', side: 'union', type: 'infantry', name: 'Irish Brigade (Meagher)', leader: 'Brig. Gen. Thomas Meagher', x: 16, y: 6, hp: 93, order: { kind: 'hold', radius: 1 } },
     },
     confederate: {
       text: "Your win at Galveston means that nobody has to be sent to the coast, and Longstreet can spare a brigade: Law's Alabamians are with Lee.",

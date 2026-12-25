@@ -16,6 +16,19 @@ export const SEVEN_PINES_HISTORY: ScenarioHistory = {
     'June 1, 6:30 AM', 'June 1, 8 AM', 'June 1, 9 AM', 'June 1, 10 AM', 'June 1, 11:30 AM',
   ],
   units: {
+    c_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 1, y: 9, note: 'Citizens of Richmond too old or too useful for the army, with ambulances of their own.' },
+      { turn: 5, x: 4, y: 10, note: 'On the Williamsburg Road, which is more water than road.' },
+    ] },
+    u_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 18, y: 5, note: 'By Savage\'s Station, where trains take the wounded away.' },
+      { turn: 7, x: 13, y: 4, note: 'Near Fair Oaks, among Sedgwick\'s wounded.' },
+      { turn: 9, x: 18, y: 5, note: 'Loads the trains again.' },
+    ] },
+    u_engineers: { uncertain: true, track: [
+      { turn: 1, x: 12, y: 11, note: 'The works at Seven Pines were laid out by engineers and are not finished. The men who dig them are at the front.' },
+      { turn: 4, x: 17, y: 10, note: 'Back at the third line, where the digging goes on.' },
+    ] },
     // ---- Union: Casey ----
     u_palmer: { track: [
       { turn: 1, x: 7, y: 11, note: 'On the left of the half-finished works.' },

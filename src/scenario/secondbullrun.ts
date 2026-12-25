@@ -116,6 +116,7 @@ export const SECOND_BULL_RUN: Scenario = {
     { id: 'c_crutchfield', side: 'confederate', type: 'artillery', name: "Jackson's Guns (Crutchfield)", leader: 'Col. Stapleton Crutchfield', x: 5, y: 4, hp: 92, order: { kind: 'defend', x: 6, y: 5, radius: 1 } },
     { id: 'c_pelham', side: 'confederate', type: 'horse', name: "Pelham's Horse Artillery", leader: 'Capt. John Pelham', x: 3, y: 6, hp: 47, order: { kind: 'defend', x: 13, y: 0, radius: 2 } },
     { id: 'c_fitzlee', side: 'confederate', type: 'cavalry', name: "Fitzhugh Lee's Cavalry", leader: 'Brig. Gen. Fitzhugh Lee', x: 13, y: 0, hp: 65, order: { kind: 'defend', x: 14, y: 0, radius: 1 } },
+    { id: 'c_signal', side: 'confederate', type: 'signal', name: 'Signal Station, Stony Ridge', leader: 'Capt. J. L. Bartlett', x: 6, y: 1, hp: 40, order: { kind: 'hold', radius: 0 } },
   ],
 
   reinforcements: [
@@ -185,6 +186,7 @@ export const SECOND_BULL_RUN: Scenario = {
         { id: 'u_stiles', side: 'union', type: 'infantry', name: "Ricketts's 3rd Brigade (Stiles)", leader: 'Col. John Stiles', x: 19, y: 7, order: { kind: 'defend', x: 16, y: 10, radius: 2 } },
       ],
     },
+    { turn: 8, side: 'union', units: [{ id: 'u_berdan', side: 'union', type: 'sharpshooter', name: '1st U.S. Sharpshooters', leader: 'Col. Hiram Berdan', x: 14, y: 13, hp: 60 }] },
   ],
 
   characters: [

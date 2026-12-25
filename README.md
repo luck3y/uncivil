@@ -475,30 +475,35 @@ By campaign, in the order in which the battles are fought.
 - **Union** wins by capturing Henry House Hill or Manassas Junction, or by breaking the Confederate army (below 20%).
 - **Confederates** win by holding both objectives through turn 14, or by breaking the Union army (below 39%).
 - Confederate reinforcements arrive on turns 2, 5 and 7; one Union brigade arrives on turn 4.
+- Tyler's engineers wait at the Stone Bridge, and can lay a bridge anywhere else on Bull Run. Alexander's signal station helps the Confederate guns, and both armies have ambulances.
 
 #### Seven Pines
 
 - **Confederates** win by capturing Savage's Station, or by breaking the Union army (below 25%).
 - **Union** wins by holding Savage's Station through turn 13, or by breaking the Confederate army (below 25%).
 - Turns 1 to 8 are May 31, and 9 to 13 June 1. Both armies arrive in pieces: Kearny on turn 2, Whiting on turn 4, Sumner over the Grapevine Bridge from turn 5, and Huger on turn 7.
+- A Union working party can go on digging at Seven Pines. Both armies have ambulances, the Confederates' from the Richmond Ambulance Committee.
 
 #### Gaines's Mill
 
 - **Confederates** win by capturing Turkey Hill, or by breaking the Union army (below 13%).
 - **Union** wins by holding Turkey Hill through turn 14, by capturing Gaines's Mill, or by breaking the Confederate army (below 15%).
 - Reinforcements arrive for the Union on turns 5 and 12, and for the Confederates on turns 5 and 8. The Confederate army cannot be broken before then.
+- Union engineers wait by the bridge, who can dig on Turkey Hill. Each side has a battery of horse artillery, Tidball's and Pelham's, and ambulances.
 
 #### Malvern Hill
 
 - **Union** wins by holding the crest (column 12, row 9, where the Quaker Road crosses it) at the end of turn 12, if nobody holds it then, or by breaking the Confederate army (below 10%).
 - **Confederates** win by holding the crest at the end of turn 12, or by breaking the Union army (below 10%).
 - The gunboats on the James fire over the hill (`blindFire`), up to 7 tiles. Beyond their usual 3 they do a quarter less damage, and don't fire back.
+- A signal station on the hill helps the Union guns and the gunboats. Both armies have ambulances.
 
 #### Second Bull Run
 
 - **Union** wins by capturing the Deep Cut, or by breaking the Confederate army (below 22%).
 - **Confederates** win by capturing Henry Hill, by holding the Deep Cut through turn 15, or by breaking the Union army (below 15%).
 - Union reinforcements arrive on turns 4, 5, 8 and 9, Confederate reinforcements on turns 5, 6 and 8. Neither army can be broken before its last men are up.
+- Berdan's Sharpshooters arrive with Porter on turn 8. The Confederates have a signal station on Stony Ridge.
 
 #### Chantilly
 
@@ -516,12 +521,14 @@ By campaign, in the order in which the battles are fought.
 - Taylor's guns take 70% less damage behind thick earth walls.
 - Between two computer players it is a close race: nearly every game is decided on turn 8.
 - In the real battle the garrison got away and the fort still fell. Here whichever happens first decides it.
+- Grant's engineers, under James B. McPherson, can bridge the flood water that the two roads cross.
 
 #### Fort Donelson
 
 - **Confederates** win by capturing the Forge Road, or by breaking the Union army (below 15%).
 - **Union** wins by capturing Fort Donelson, by holding the Forge Road through turn 14, or by breaking the Confederate army (below 15%).
 - A Union brigade arrives on turn 9. The Union army cannot be broken before then.
+- Birge's Western Sharpshooters are with C. F. Smith on the Union left. Confederate engineers can go on digging around the fort.
 
 #### Island No. 10
 
@@ -530,12 +537,14 @@ By campaign, in the order in which the battles are fought.
 - Pope's army is on the wrong side of the river (`ferry`): it lands in three waves, one, two and three turns after a Union boat reaches Watson's Landing, below the island. The gunboats have to run past the batteries first.
 - It is dark through turn 5 (`dark`): until then, fire from more than one tile away does 40% less damage.
 - In annihilation mode the army crosses at once, and units that nobody on foot could reach (`cutOff`) start on the main bank.
+- The engineers who cut the canal for the transports land with the second wave, and can bridge the flooded ground.
 
 #### Shiloh
 
 - **Confederates** win by capturing Pittsburg Landing, or by breaking the Union army (below 15%).
 - **Union** wins by holding the landing through turn 14, or by breaking the Confederate army (below 28%).
 - Confederate reinforcements arrive on turns 2 and 3; one Union brigade arrives on turn 10 and six more on turn 11.
+- Birge's sharpshooters are in the Union camps. The Confederates have an ambulance from the start, the Union one on turn 10, with Nelson.
 
 #### Plum Point Bend
 
@@ -556,6 +565,7 @@ By campaign, in the order in which the battles are fought.
 - **Union** wins by capturing Sharpsburg, or by breaking the Confederate army (below 12%).
 - **Confederates** win by holding Sharpsburg through turn 16, or by breaking the Union army (below 15%).
 - Union reinforcements arrive on turns 2, 3, 5 and 8; Confederate on turns 4, 6 and 10.
+- The Union has a signal station on Elk Ridge, the U.S. Engineer Battalion by the Middle Bridge, who can lay another bridge over the creek, and the 2nd U.S. Sharpshooters at the Cornfield.
 
 #### Fredericksburg
 
@@ -568,6 +578,7 @@ By campaign, in the order in which the battles are fought.
 - **Confederates** win by capturing Chancellorsville, or by breaking the Union army (below 14%).
 - **Union** wins by holding Chancellorsville through turn 17, or by breaking the Confederate army (below 14%).
 - Jackson's corps arrives in the west on turns 5, 6 and 7. More Confederates come on turns 9 and 10, and two Union brigades on turn 9.
+- Warren's engineers can dig a new line behind the crossroads, and Martin's horse artillery is with the cavalry at Hazel Grove.
 
 #### Brandy Station
 
@@ -575,6 +586,7 @@ By campaign, in the order in which the battles are fought.
 - **Union** wins by holding Fleetwood Hill at nightfall after turn 14, or by breaking the Confederate cavalry (below 20%).
 - **Confederates** win by holding the hill at nightfall, or by breaking the Union corps (below 30%).
 - Gregg's wing arrives at Kelly's Ford on turn 3 and Duffié's division on turn 4; Munford's brigade comes for the Confederates on turn 5. The Confederate cavalry cannot be broken before then.
+- Stuart's signal station is on Fleetwood Hill, and helps his guns as long as it stands.
 
 #### Gettysburg
 
@@ -1013,7 +1025,7 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 `routThreshold`, `turnLimit`, reinforcement timing, and unit strengths.
 
 Computer-vs-computer results (200 games each, `npm run balance`, with the standard rules), as the share of games the Union wins:
-Fort Sumter 55%, Bull Run 40%, Wilson's Creek 58%, Fort Henry 31%, Fort Donelson 62%, Pea Ridge 68%, Hampton Roads 59%, Glorieta Pass 60%, Island No. 10 58%, Shiloh 47%, New Orleans 69%, Plum Point Bend 30%, First Winchester 46%, Seven Pines 62%, Memphis 50%, Gaines's Mill 58%, Malvern Hill 35%, Second Bull Run 56%, Chantilly 56%, Antietam 59%, Iuka 52%, Corinth 36%, Perryville 50%, Prairie Grove 44%, Fredericksburg 65%, Stones River 48%, Galveston 37%, Chancellorsville 56%, Champion Hill 52%, Vicksburg 65%, Port Hudson 42%, Brandy Station 66%, Gettysburg 54%, Williamsport 64%, Fort Wagner 49%, Chickamauga 64%, Chattanooga 49%, Fort Sanders 49%, Olustee 40%, the Wilderness 61%, Spotsylvania 47%, New Market 44%, Resaca 63%, Cold Harbor 59%, Petersburg 51%, Kennesaw Mountain 39%, Monocacy 64%, Atlanta 44%, the Crater 59%, Mobile Bay 49%, Jonesborough 58%, Third Winchester 64%, Cedar Creek 64%, Westport 54%, Franklin 64%, Nashville 45%, Second Fort Fisher 51%, Bentonville 61%, Five Forks 45%, Sailor's Creek 67% and Appomattox Court House 43%.
+Fort Sumter 55%, Bull Run 50%, Wilson's Creek 58%, Fort Henry 32%, Fort Donelson 67%, Pea Ridge 68%, Hampton Roads 59%, Glorieta Pass 60%, Island No. 10 55%, Shiloh 40%, New Orleans 69%, Plum Point Bend 30%, First Winchester 46%, Seven Pines 45%, Memphis 50%, Gaines's Mill 65%, Malvern Hill 43%, Second Bull Run 58%, Chantilly 56%, Antietam 60%, Iuka 52%, Corinth 36%, Perryville 50%, Prairie Grove 44%, Fredericksburg 65%, Stones River 48%, Galveston 37%, Chancellorsville 60%, Champion Hill 52%, Vicksburg 65%, Port Hudson 42%, Brandy Station 55%, Gettysburg 54%, Williamsport 64%, Fort Wagner 49%, Chickamauga 64%, Chattanooga 49%, Fort Sanders 49%, Olustee 40%, the Wilderness 61%, Spotsylvania 47%, New Market 44%, Resaca 63%, Cold Harbor 59%, Petersburg 51%, Kennesaw Mountain 39%, Monocacy 64%, Atlanta 44%, the Crater 59%, Mobile Bay 49%, Jonesborough 58%, Third Winchester 64%, Cedar Creek 64%, Westport 54%, Franklin 64%, Nashville 45%, Second Fort Fisher 51%, Bentonville 61%, Five Forks 45%, Sailor's Creek 67% and Appomattox Court House 43%.
 Every battle should stay between 30% and 70%, so that neither side can be sure of winning.
 Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side

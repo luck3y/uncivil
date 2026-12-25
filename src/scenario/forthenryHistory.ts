@@ -13,6 +13,11 @@ export const FORT_HENRY_HISTORY: ScenarioHistory = {
   times: ['11:30 AM', 'Noon', '12:30 PM', '12:40 PM', '12:50 PM', '1 PM', '1:15 PM', '1:30 PM', '1:50 PM', '2:30 PM', '3 PM', '3:30 PM'],
   ending: { turn: 9, winner: 'union', detail: 'About 2 PM: with four guns left, General Tilghman lowers the flag of Fort Henry.' },
   units: {
+    u_engineers: { uncertain: true, track: [
+      { turn: 1, x: 13, y: 2, note: 'Looks for a road through the mud for McClernand\'s men.' },
+      { turn: 6, x: 13, y: 4, note: 'At Panther Creek, which is over its banks.' },
+      { turn: 11, x: 10, y: 6, note: 'Reaches the fort, which has surrendered to the navy.' },
+    ] },
     u_cincinnati: { track: [T(1, 5, 3, 'Leads the ironclads up the river, side by side.'), T(3, 5, 5, 'Opens fire at 1,700 yards. The others wait for her first shot.'), T(6, 5, 7, 'Closes in. She is hit 31 times.')] },
     u_essex: { track: [T(1, 4, 3, 'On the right of the line.'), T(3, 4, 6, 'Fires on the fort.'), T(6, 4, 7, 'A shot bursts her boiler, and steam scalds dozens of men. Porter is among them.'), T(7, 5, 2, 'Drifts back down the river, out of the fight.')] },
     u_carondelet: { track: [T(1, 6, 3, 'In the line of ironclads.'), T(3, 6, 5, 'Fires on the fort.'), T(6, 6, 6, 'Closes in, stuck side by side with the St. Louis. Hit six times.')] },

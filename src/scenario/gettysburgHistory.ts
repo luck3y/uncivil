@@ -18,6 +18,20 @@ export const GETTYSBURG_HISTORY: ScenarioHistory = {
     'July 3, 5 AM', 'July 3, 11 AM', 'July 3, 3 PM', 'July 3, 4 PM',
   ],
   units: {
+    u_signal: { track: [
+      { turn: 7, x: 12, y: 12, note: 'On Little Round Top. Their flags are the reason that Longstreet marches the long way round, to stay out of sight.' },
+      { turn: 9, x: 12, y: 12, note: 'Goes on waving after the shooting starts, so that the enemy thinks the hill is held. Warren has asked for it.' },
+    ] },
+    u_berdan: { track: [
+      { turn: 7, x: 8, y: 10, note: 'Goes into the woods on Seminary Ridge at noon, and finds a whole brigade in them.' },
+      { turn: 8, x: 10, y: 11, note: 'Spread out in front of Sickles\'s line.' },
+      { turn: 11, x: 13, y: 10, note: 'In reserve on the ridge.' },
+    ] },
+    c_dd_sharpshooters: { uncertain: true, track: [
+      { turn: 7, x: 6, y: 12, note: 'Behind the Alabamians and Texans.' },
+      { turn: 9, x: 10, y: 12, note: 'In the rocks of the Devil\'s Den, with Little Round Top in front.' },
+      { turn: 14, x: 8, y: 13, note: 'Leaves the rocks after dark.' },
+    ] },
     // ---- Union: Buford ----
     u_gamble: { track: [
       { turn: 1, x: 5, y: 4, note: 'Dismounted troopers with breech-loading carbines slow down a whole division.' },
