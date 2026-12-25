@@ -41,6 +41,7 @@ import {
 import { besideOrdnance, volleysLeft, VOLLEYS } from './ammo';
 import { planOf, scout, tellsPlans } from './plans';
 import type { AIOrder, GameState, Point, Side, Terrain, Unit, UnitPlan, UnitType } from './types';
+import { attackWorth, chasing, decides, exposure, isSharp, MATE, outlook, relief, strikes, together, whim } from './targets';
 import { ablazeAt } from './wildfire';
 import { aidFor, aidLeft, mineReady, workTiles } from './works';
 
@@ -585,6 +586,10 @@ function changeHorses(state: GameState, u: Unit): UnitAction | null {
   return null;
 }
 
+/** How much a unit minds what the enemy could do to it next turn, on its way to take an objective and holding a post. */
+const MINDS_TAKING = 0.4;
+const MINDS_HOLDING = 0.5;
+
 /** The best action, or the best that carries out `plan`: null if none does any more. */
 function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan): UnitAction | null {
   if (crabAlive(state)) return planVsCrab(state, u);
@@ -652,6 +657,14 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
     : undefined;
   const holding = inTrench && anchor !== null && manhattan(u, anchor) <= radius && !objectiveTaken && !rally;
 
+  const view = outlook(state, u);
+  // On Normal and Hard it minds what the enemy could do to it next turn, unless the battle is about to be lost anyway.
+  const sharp = isSharp(state);
+  const lateIn = state.scenario.turnLimitWinner !== u.side && state.scenario.turnLimit - state.turn < 3 && !last;
+  // What wins the battle comes before a good trade: whoever has a place to take or a post to keep minds the danger less.
+  const wanted = order.kind === 'attack' ? state.objectives.filter((o) => o.capturedBy === u.side && o.owner !== u.side) : [];
+  const minds = !sharp || overdue ? 0 : chasing(state, u.side) && !anchor ? 0 : lateIn ? 0.3 : wanted.length ? MINDS_TAKING : anchor ? MINDS_HOLDING : 0.7;
+  const deciding = state.objectives.filter((o) => decides(state, o));
   for (const node of reach.values()) {
     const tile = { x: node.x, y: node.y };
     if (keepOff && tile.x === keepOff.x && tile.y === keepOff.y) continue;
@@ -689,6 +702,8 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
       if (inRange) pos += 2;
       // two batteries side by side cannot hit each other, and would stand there for good
       if (overdue && enemies.some((e) => manhattan(e, tile) < stats.minRange)) pos -= 20;
+    } else if (sharp && u.type !== 'engineer' && u.type !== 'signal' && fights(u)) {
+      if (!deciding.some((o) => o.x === tile.x && o.y === tile.y)) pos -= minds * exposure(view, tile);
     } else {
       // civilians keep well away from danger
       // civilians, and engineers, who are too few to fight a line of battle
@@ -698,11 +713,11 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
     // Defenders: sit on threatened objectives so they cannot be captured.
     const obj = objectiveAt(state, tile.x, tile.y);
     if (obj && obj.capturedBy !== u.side && hasFallen(state, obj) && fights(u)) pos += 60; // the last chance to win it back
-    else if (obj && obj.capturedBy === u.side && hasFallen(state, obj) && !stats.guns) pos += 14; // taken, and to be kept
+    else if (obj && obj.capturedBy === u.side && hasFallen(state, obj) && !stats.guns) pos += deciding.includes(obj) ? 40 : 14; // taken, and to be kept
     else if (obj && obj.owner === u.side && obj.capturedBy !== u.side && !stats.guns) {
       // or to win back what has been taken of them, under Contested ground
       const threat = obj.capturePoints < CAPTURE_POINTS || enemies.some((e) => manhattan(e, obj) <= 8);
-      if (threat) pos += 14;
+      if (threat) pos += deciding.includes(obj) ? 40 : 14;
     }
 
     // Capturing
@@ -720,19 +735,17 @@ function bestAction(state: GameState, u: Unit, keepOff?: Point, plan?: UnitPlan)
     let bestTarget: Unit | null = null;
     for (const t of targets) {
       if (plan?.kind === 'attack' && t.id !== plan.targetId) continue;
-      const f = forecast(state, u, t, tile);
-      const avg = (f.minDamage + f.maxDamage) / 2;
-      const tv = UNIT_STATS[t.type].value;
-      let s = (avg / 100) * tv * 1.6 - (f.counterMax / 100) * stats.value * (overdue ? 0 : 1.1);
-      if (avg >= t.hp) s += tv * 0.8;
-      // Prefer finishing off weakened units and hitting guns.
-      if (UNIT_STATS[t.type].guns) s += 1.5;
+      const on = objectiveAt(state, t.x, t.y);
+      const { worth, damage } = attackWorth(view, t, tile, overdue || (!!on && deciding.includes(on)));
+      let s = worth;
+      if (sharp) s += together(view, t, damage) + whim(state, u, t) + (stats.maxRange > 1 ? 0 : minds * relief(view, t, tile, damage));
       // civilians the other side must protect are what this battle is about
       if (!fights(t) && (state.scenario.protect?.side === t.side || (state.scenario.exit?.civilians && state.scenario.exit.side === t.side))) s += 12;
       // and so is anyone trying to get away
       if (state.scenario.exit && !state.scenario.exit.civilians && state.scenario.exit.side === t.side && (!state.scenario.exit.units || state.scenario.exit.units.includes(t.id))) s += 4;
       // Anyone capturing one of our objectives must be driven off.
-      const tObj = objectiveAt(state, t.x, t.y);
+      if (on && deciding.includes(on)) s += MATE;
+      const tObj = on;
       if (tObj && tObj.capturedBy === t.side) s += hasFallen(state, tObj) ? 40 : tObj.owner === u.side ? 12 : 0;
       // and in some battles, anyone holding one of theirs, if this unit is attacking
       if (state.scenario.assault && tObj && !anchor && tObj.capturedBy === u.side && tObj.owner !== u.side) s += state.scenario.assault;
@@ -825,11 +838,26 @@ function opener(state: GameState, plan: UnitAction, mine: Unit[]): UnitAction | 
   return best.plan;
 }
 
-/** Pick the next unit to act (or null when the side is done). */
+/** A blow that is sure to destroy its target is best struck by the least of those who would strike it: the others are free for somebody else. */
+function finisher(state: GameState, plan: UnitAction, mine: Unit[]): UnitAction | null {
+  if (plan.then !== 'attack') return null;
+  const target = state.units.find((e) => e.id === plan.targetId);
+  const first = mine.find((v) => v.id === plan.unitId)!;
+  const kills = (a: UnitAction, u: Unit) => forecast(state, u, target!, a.to).minDamage >= target!.hp;
+  if (!target || !kills(plan, first)) return null;
+  const worth = (u: Unit) => UNIT_STATS[u.type].value * u.hp;
+  for (const u of mine.filter((v) => worth(v) < worth(first) && fights(v) && strikes(state, v).has(key(target.x, target.y))).sort((a, b) => worth(a) - worth(b))) {
+    const other = planUnit(state, u);
+    if (other.then === 'attack' && other.targetId === target.id && kills(other, u)) return other;
+  }
+  return null;
+}
+
 /** Infantry that can dig, and means to stay and shoot at nobody, digs in when the enemy is near. */
 const digsNow = (state: GameState, u: Unit, plan: UnitAction, enemy: number): boolean =>
   u.type === 'infantry' && plan.then === 'wait' && plan.to.x === u.x && plan.to.y === u.y && enemy <= 7 && workTiles(state, u, u, 'dig').length > 0;
 
+/** Pick the next unit to act (or null when the side is done). */
 export function nextAIAction(state: GameState): UnitAction | null {
   const mine = state.units.filter((u) => u.side === state.active && !u.acted);
   if (!mine.length) return null;
@@ -852,7 +880,8 @@ export function nextAIAction(state: GameState): UnitAction | null {
   });
   const plan = planUnit(state, mine[0]);
   if (!crabs && digsNow(state, mine[0], plan, nearestEnemy(mine[0]))) return { unitId: mine[0].id, to: { ...plan.to }, then: 'work', work: 'dig', at: { ...plan.to } };
-  return (!crabs && hasRule(state, 'reprisal') && opener(state, plan, mine)) || plan;
+  if (crabs) return plan;
+  return (isSharp(state) && finisher(state, plan, mine)) || (hasRule(state, 'reprisal') && opener(state, plan, mine)) || plan;
 }
 
 /**

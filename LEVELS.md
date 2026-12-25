@@ -23,10 +23,13 @@ balanced is in [BALANCE.md](BALANCE.md).
 - The percentages count for every hit: attacks, firing back, and the attack forecast, so what the
   forecast says is always true.
 
+## How the computer thinks
+
+[TACTICS.md](TACTICS.md) says how it chooses. On Normal and Hard its units also attack together, and it looks at what could be done to them next
+turn. Easy leaves that out. Easy once made the computer pick weaker moves by guesswork, but in some battles that made it play better.
+
 ## The same at every level
 
-- **How the computer thinks.** It picks its moves in the same way. Easy once made it pick weaker ones
-  by guesswork, but in some battles that made it play better.
 - The armies, their strength, reinforcements, and the turn limit.
 - Movement, range, terrain, and the rules, standard and advanced.
 - What it takes to win, and the goals for stars and medals. A medal won on Easy is the same medal.
@@ -66,7 +69,7 @@ To be settled with luck3y. A first proposal:
 ## Other things a level could change
 
 Ideas, none of them built or decided: the strength an army starts with, how soon reinforcements come,
-the turn limit, a computer that looks further ahead on Hard, or stars that ask for more.
+the turn limit, or stars that ask for more.
 
 ## Notes from play
 

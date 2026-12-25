@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { performAction } from '../src/engine/actions';
 import { backTo, momentOf, packState, unpackState } from '../src/engine/keep';
-import { attack, awaitsOrders, canCounter, capture, checkVictory, computeDamage, createGame, endTurn, forecast, guardTarget, keepsTaking, moveUnit, reachableTiles, shareLeft, STANDARD_RULES, strength, stunChance, targetsFrom } from '../src/engine/rules';
+import { attack, awaitsOrders, canCounter, capture, checkVictory, computeDamage, createGame, endTurn, forecast, keepsTaking, moveUnit, reachableTiles, shareLeft, STANDARD_RULES, strength, stunChance, targetsFrom } from '../src/engine/rules';
 import { TERRAIN, trapped, UNIT_STATS } from '../src/engine/data';
 import { nextAIAction } from '../src/engine/ai';
+import { guardTarget } from '../src/engine/targets';
 import { BATTLES } from '../src/scenario/index';
 import type { Scenario, Terrain, UnitSpec, UnitType } from '../src/engine/types';
 import { lineageOf } from '../src/engine/veterans';

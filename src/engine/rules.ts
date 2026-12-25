@@ -313,6 +313,11 @@ export const GAME_NEWS: readonly { id: string; name: string; text: string }[] = 
     name: 'Only the Army of the Potomac for now',
     text: 'Its three campaigns can be played. The others, the Confederate ones and the whole war are coming soon. A campaign you have begun in one of them is kept. Every battle can still be fought by itself.',
   },
+  {
+    id: 'targets-2026-12-25',
+    name: 'The computer has learned to aim',
+    text: 'It chooses its targets better at every level. On Normal and Hard its units also attack together, and it is not so easily baited.',
+  },
 ];
 
 /** Rules that may be changed between the battles of a campaign. */
@@ -643,14 +648,6 @@ export function forecast(state: GameState, attacker: Unit, defender: Unit, from:
     counterMax = computeDamage(state, defender, returnFireHp(state, defender, defender.hp, left), moved, attacker.hp, 9);
   }
   return { minDamage, maxDamage, counterMax, canCounter: counterOk };
-}
-
-/** Whom a unit on guard attacks at the end of its side's turn, from where it stands: whoever in range it hurts most, and of those the one that answers least. Null with nobody in range. */
-export function guardTarget(state: GameState, u: Unit): Unit | null {
-  if (!u.guard || u.acted) return null;
-  const rated = targetsFrom(state, u, u).map((t) => ({ t, ...forecast(state, u, t, u) }));
-  rated.sort((a, b) => b.minDamage + b.maxDamage - a.minDamage - a.maxDamage || a.counterMax - b.counterMax);
-  return rated[0]?.t ?? null;
 }
 
 // ---------------------------------------------------------------------------

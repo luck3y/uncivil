@@ -2,6 +2,12 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.8.0
+
+- The computer chooses its targets better: it weighs the damage, how dangerous the enemy is, whether its guns can stun him first, and the return fire. Your units on guard choose in the same way.
+- On Normal and Hard its units also attack together, and it thinks of what you could do to them next, so it takes less bait.
+- It spends whatever it takes to capture or to save a place that decides the battle, and minds its losses more as its army comes close to breaking.
+
 ## 0.7.27
 
 - At Five Forks the Confederate generals are at a fish dinner on turns 10 to 12, and nobody is in command: their units go 1 tile less.

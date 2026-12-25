@@ -566,6 +566,8 @@ export interface GameState {
   away?: Partial<Record<Side, number>>;
   /** The side the computer plays against a human, for the difficulty setting; unset when there is no such side. */
   computer?: Side;
+  /** Only being played on to see how it may end (lookahead.ts): the computer thinks faster and less. */
+  quick?: boolean;
   /** The difficulty a replay was played at, in place of the one set now (replay.ts). */
   difficulty?: 'easy' | 'normal' | 'hard';
   /** Under Scouts' report: what `side` settled on, during the other side's turn, for its own next one. */

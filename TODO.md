@@ -27,6 +27,7 @@ Questions that came up during the work, with what was chosen meanwhile. Nothing 
 
 ## Content
 
+- [ ] **Tents** where a battle speaks of a camp: Cedar Creek and Shiloh, once Chancellorsville has them.
 - [ ] **Newspapers the player has seen** (luck3y: much later on). Intel > Newspapers shows every front page for now. Later it is to show only those the player has actually read, and the others grayed out. Each profile then has to remember which were shown.
 - [ ] **Portraits, the rest:** about 80 division commanders on the armies tab still have only a shadow (the full names in `WHO` in `src/scenario/leaders.ts`). luck3y is content with that; anyone who gets a portrait also goes on the People screen, and their name in `WHO` becomes an `@` id.
 - [x] **New battles.** luck3y's final list is done, and Williamsport came after it: 61 battles (sieges don't suit the game). Should there ever be another, a new battle also needs a `CAMPAIGN_STORY` entry, an `edge` reward, a theater (`WEST` in `src/campaign.ts`), a medal column (`build_medals.py`, `COLUMNS` in `src/ui/medal.ts`), star goals (`GOALS` in `src/medals.ts`), a place on the campaign map (`BATTLE_PLACES` in `src/ui/warMap.ts`) and portraits for any new commanders (those who already have one are in `WAITING` in `src/scenario/people.ts`).
@@ -35,6 +36,10 @@ Questions that came up during the work, with what was chosen meanwhile. Nothing 
 
 ## Balance
 
+- [ ] **The Potomac battles since 0.8.0**, to settle with luck3y once they have played against the new Normal. The computer chooses its targets anew
+  (TACTICS.md), and the battles were balanced for the old one. With it on both sides of Army of the Potomac I the Union wins: First Bull Run 7% (41%
+  before), Seven Pines 80% (50%), Gaines' Mill 67% (52%), Malvern Hill 82% (46%), Second Bull Run 14% (33%), Chantilly 84% (77%). Against the old
+  computer it does worse as the Confederates at Seven Pines, Gaines' Mill and Five Forks.
 - [ ] **The default difficulty.** The computer plays on Easy unless told otherwise, only because the game was still being balanced (December 2026). All balance numbers are measured on Normal, so on Easy the player wins big: luck3y's Gaines' Mill cost the Confederates 86% of their strength. luck3y said not yet to Normal as the default (December 2026). What the levels change, and how to balance them, is in LEVELS.md. Decide again after a few battles played on Normal: is it fair, and not too hard for somebody new?
 - [ ] **Repeating carbines** for Union cavalry from about 1864 (Spencers), set for each unit in the battle's data: on foot, under Dismounted cavalry, they would hit about as hard as infantry or a little harder. Mounted, a small bonus at most: they were fired from the saddle, but not well. Confederates mostly had no cartridges for captured ones. Talk it through with luck3y first, above all whether they should run out sooner under Ammunition as the price. Needs a balance check of the late battles, Third Winchester and Five Forks first.
 - [ ] **The units added in 0.6.0 and 0.6.1** (engineers, signal stations, mortars, ambulances and others in 36 battles) were measured with the standard rules only. Annihilation, other mixes of rules and the medal goals are still those from before.
@@ -52,10 +57,6 @@ Questions that came up during the work, with what was chosen meanwhile. Nothing 
 - [ ] *An idea, not decided (luck3y):* **better than history.** For battles an army really lost, a defeat could count as a success if it is not too bad a one: more of the army kept than the real general kept, or a longer stand. Each battle would need its own target. Play Army of the Potomac I first, to see whether its early defeats feel bad enough to need it.
 - [ ] **Losses carry over** often hits its 60% floor in computer-vs-computer campaigns (the battles are bloody). Tune `WEAR` and `MIN_READY` after some real play.
 - [ ] Balance the battles with the campaign rules on: veterans and promotions make the winning side stronger over time.
-
-## The engine
-
-- [ ] **Which target a unit picks** (luck3y). Work out each kind of unit's priorities from the targets it has: guns on guns or on a full brigade, sharpshooters on crews and officers, who is about to break, who holds an objective. For now a unit on guard attacks whoever it hurts most (`guardTarget` in `rules.ts`), and the computer weighs its attacks by rules of its own (`ai.ts`). One set of priorities could serve both.
 
 ## Testing
 

@@ -1,5 +1,5 @@
 // How hard the computer plays. Normal is the game as it always was; the others change how hard the
-// two sides' units hit. The computer chooses its moves the same way at every level. Only a battle against a human uses it: when the
+// two sides' units hit. On Normal and Hard it also plans its attacks together and looks a turn ahead (isSharp in targets.ts). Only a battle against a human uses it: when the
 // computer plays both sides, or two people play, nothing changes.
 
 import type { GameState, Side } from './types';

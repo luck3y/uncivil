@@ -284,8 +284,8 @@ in the side panel, with a glowing box that goes along with it on the map, until 
 
 **Screen shake** (on by default) lets cannon fire, explosions and giant crabs shake the screen.
 
-**Difficulty** sets how hard the computer plays: **Easy** (default while the game is still being balanced), **Normal** or **Hard**. On Hard its
-units hit 3% harder. That sounds small, but it adds up over a battle: a side played as well as the
+**Difficulty** sets how hard the computer plays: **Easy** (default while the game is still being balanced), **Normal** or **Hard**. On Normal and
+Hard its units also attack together, and it thinks of what you could do next (`src/engine/targets.ts`). On Hard its units hit 3% harder. That sounds small, but it adds up over a battle: a side played as well as the
 computer plays wins about 30% of the time against it. On Easy the computer's units hit 5% softer and
 yours hit it 2% harder, and that same side wins about 80% of the time. It only matters in a battle against the computer, not with two players or when you
 watch. The code is in `src/engine/difficulty.ts`. [LEVELS.md](LEVELS.md) lists what each level changes, and how to balance them.
@@ -998,6 +998,7 @@ Read these before working on the game:
 - [TODO.md](TODO.md): what is planned, and what was decided against.
 - [RULES.md](RULES.md): the rules of play, as for a tabletop game, and the place to change them. A test compares its tables and numbers with the code.
 - [CHANGES.md](CHANGES.md): the major changes to how the game plays. The main menu shows it.
+- [TACTICS.md](TACTICS.md): how the computer chooses its moves and its targets.
 - [LEVELS.md](LEVELS.md): what Easy, Normal and Hard change, and how to balance them.
 - [UI.md](UI.md): how the interface looks and behaves, for new screens, boxes and lists to match.
 - [STYLE.md](STYLE.md): how orders, narration and dialog are written, so that somebody who has never heard of the battle can follow them.
@@ -1013,7 +1014,7 @@ src/
     data.ts        Unit stats, damage table, terrain, global balance knobs
     rules.ts       Movement, combat, capture, turns, victory, scripted events, advanced rules
     actions.ts     One entry point to apply a unit action (UI, AI and sim share it)
-    ai.ts          Computer opponent
+    ai.ts, targets.ts  Computer opponent, and whom it attacks
     ammo.ts        The Ammunition rule, and where the ordnance wagons stand
     plans.ts       Scouts' report: which of the computer's plans the player sees
     march.ts       Marching orders over several turns
