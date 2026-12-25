@@ -1,5 +1,5 @@
 import { BAYONET, isOut, resupply, spendVolley, withOrdnance } from './ammo';
-import { ATTACK_BONUS, careerFactor, DEFEND_BONUS, hasBonus, moveOf, standsFirm } from './bonus';
+import { ATTACK_BONUS, careerFactor, chargeOf, DEFEND_BONUS, hasBonus, moveOf, standsFirm } from './bonus';
 import { veteranFactor } from './veterans';
 import { noLosses, recordLoss } from './casualties';
 import { hazeNow, isBlinding, isHarsh, mire, openSky, turnWeather, wetPowder } from './weather';
@@ -526,6 +526,7 @@ export function computeDamage(
     flankFactor(state, attacker, defender) *
     veteranFactor(state, attacker, defender) *
     (isOut(state, attacker) ? BAYONET : 1) *
+    (manhattan(attacker, defender) === 1 ? 1 + (chargeOf(state, attacker)?.more ?? 0) : 1) *
     careerFactor(state, attacker) *
     (UNIT_STATS[attacker.type].guns && spotter(state, attacker.side, defender) ? SPOTTED_BONUS : 1);
   const raw = (base + luck) * DAMAGE_SCALE * lead * (aHp / 10) * ((100 - stars * dHp) / 100);
@@ -607,6 +608,7 @@ export function stunChance(attacker: Unit, defender: Unit, damage: number): numb
 }
 
 export function canCounter(state: GameState, _attacker: Unit, attackerPos: Point, defender: Unit): boolean {
+  if (chargeOf(state, _attacker) && manhattan(attackerPos, defender) === 1) return false;
   const ds = UNIT_STATS[defender.type];
   if (ds.indirect || defender.stunned || defender.shaken || spent(state, defender) || outOfItsLine(state, defender, _attacker)) return false;
   const { min, max } = attackRange(state, defender, defender, false);

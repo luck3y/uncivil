@@ -62,6 +62,8 @@ export const GAINES_MILL: Scenario = {
   turnLimitWinner: 'union',
   routThreshold: { union: 0.13, confederate: 0.15 },
   noRoutWhileWaiting: ['confederate'],
+  // Real: Hood's and Law's men went over the swamp and up the hill without stopping to shoot, and broke the line.
+  charges: [{ from: 10, until: 12, units: ['c_hood', 'c_law'], more: 0.25 }],
   objectives: [
     { id: 'turkey', name: 'Turkey Hill', x: 13, y: 7, owner: 'union', capturedBy: 'confederate' },
     { id: 'mill', name: "Gaines's Mill", x: 0, y: 6, owner: 'confederate', capturedBy: 'union' },
@@ -172,6 +174,7 @@ export const GAINES_MILL: Scenario = {
       "Hold Turkey Hill. Boatswain's Swamp is in front of you, and anybody who wades through it makes an easy target.",
       'The Confederates will not all attack at the same time. Move your reserves to where they are needed.',
       "Brig. Gen. Henry Slocum's division comes over Alexander's Bridge on turn 5, and two more brigades on turn 12. General McClellan has sixty thousand other men south of the river. He will not send them.",
+      'Keep men behind your line for the evening. From turn 10 two fresh Confederate brigades will charge with the bayonet, and those they hit cannot fire back. Shoot them down before they get close.',
       'VICTORY: If you hold Turkey Hill for 14 turns, until it is dark, or break the Confederate army (reduce it below 15% strength after turn 8), then you have won.',
       "If you are feeling bold, you can also win by capturing Gaines's Mill, at the left edge of the map, with infantry.",
       'DEFEAT: If you lose Turkey Hill, or fall below 13% strength, then your corps will be driven into the river and you will lose.',
@@ -180,6 +183,7 @@ export const GAINES_MILL: Scenario = {
       "You are General Robert E. Lee. This is your first great battle with this army, and Richmond is close enough to hear it.",
       'Take Turkey Hill, on the far side of the swamp. Maj. Gen. A. P. Hill\'s division is close to it already. Those of Maj. Gen. James Longstreet, in the bottom left, and Maj. Gen. D. H. Hill, at the top, wait until your whole army is in line.',
       "Maj. Gen. Stonewall Jackson was supposed to be here this morning. The first of his divisions, Ewell's, comes in at the top of the map on turn 5, and the rest of his men on turn 8.",
+      "Bring John Bell Hood's Texans and Evander Law's brigade, who come with Jackson, up to the swamp by turn 10. For three turns they charge without stopping to shoot, and nobody can fire back at them.",
       'One brigade at a time will not do it. Hit the whole Union line at once, and then push where it bends.',
       'VICTORY: If your infantry captures Turkey Hill (which takes two or more turns), or you break the Union army (reduce it below 13% strength), then you have won.',
       "DEFEAT: If you lose Gaines's Mill, fail to win within 14 turns, or fall below 15% strength after turn 8, then you will lose.",
@@ -255,7 +259,7 @@ export const GAINES_MILL: Scenario = {
         { speaker: 'relee', text: 'This must be done, General. Can you break his line?', to: 'hood', places: ['Turkey Hill'] },
         { speaker: 'hood', text: 'I will try.', to: 'relee' },
         { speaker: 'relee', text: 'May God be with you.', to: 'hood' },
-        { speaker: 'hood', text: 'Texans, we are going straight through the Union line on that hill. Nobody fires before I say so. If we stop to shoot, we will never get there.' },
+        { speaker: 'hood', text: 'Texans, we are going straight through the Union line on that hill. Nobody fires before I say so. If we stop to shoot, we will never get there.', units: ['c_hood', 'c_law'], aside: "(On turns 10 to 12 Hood's and Law's brigades can go 1 tile farther, do 25% more damage to whoever is beside them, and get no fire back.)" },
       ],
     },
     {

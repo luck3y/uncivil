@@ -166,6 +166,7 @@ What else applies, multiplied together:
 - Guns hit a target 15% harder if it is within 4 tiles of a friendly [Signal Corps](#signal-corps) unit on a hill or in a fort, which watches the fall of their shot.
 - The commanders of both units (see 8), the veteran stars of both (see 12), and the difficulty (see 13).
 - Flanking, and lack of ammunition, under those optional rules (see 11). Jackson's men at the Deep Cut run out of cartridges at Second Bull Run without that rule too.
+- A bayonet charge, in [some battles](#conditions-of-single-battles).
 - The [weather](#weather).
 - Darkness, night, the storms that belong to a battle, and a ship's extra armor, in [some battles](#conditions-of-single-battles).
 
@@ -433,7 +434,7 @@ A random battle starts before dawn, at dawn, in the morning, at noon, in the aft
 | First Winchester | Fog until turn 3: fire from more than 1 tile away does 40% less |
 | Seven Pines | Night on turn 8: fire from more than 1 tile away does 40% less |
 | Memphis | A battle of ships: ships count toward when a side breaks |
-| Gaines's Mill | The Confederates cannot break while reinforcements are still to come |
+| Gaines's Mill | A bayonet charge on turns 10 to 12, by Whiting's Texas Brigade (Hood) and Whiting's 3rd Brigade (Law): 1 tile farther, 25% more damage to the next tile, and no return fire from there. The Confederates cannot break while reinforcements are still to come |
 | Malvern Hill | Night on turns 10 to 12: fire from more than 1 tile away does 40% less. 2 ships can fire over the hill, 7 tiles far, for 25% less. Neither side can break while reinforcements are still to come |
 | Second Bull Run | Night on turn 2: fire from more than 1 tile away does 40% less. 4 Confederate units are out of cartridges on turns 11 to 12 and throw rocks: they fight only what is beside them, for 50% less. Neither side can break while reinforcements are still to come |
 | Chantilly | Night on turn 11: fire from more than 1 tile away does 40% less. Rain from turn 4: return fire, and fire from more than 1 tile away, does 40% less |

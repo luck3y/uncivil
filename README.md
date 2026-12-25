@@ -492,6 +492,7 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 - **Confederates** win by capturing Turkey Hill, or by breaking the Union army (below 13%).
 - **Union** wins by holding Turkey Hill through turn 14, by capturing Gaines's Mill, or by breaking the Confederate army (below 15%).
 - Reinforcements arrive for the Union on turns 5 and 12, and for the Confederates on turns 5 and 8. The Confederate army cannot be broken before then.
+- On turns 10 to 12 Hood's and Law's brigades charge with the bayonet (`charges` in the scenario): 1 tile farther, 25% more damage to the next tile, and no return fire from there.
 - Union engineers wait by the bridge, who can dig on Turkey Hill. Each side has a battery of horse artillery, Tidball's and Pelham's, and ambulances.
 
 #### Malvern Hill

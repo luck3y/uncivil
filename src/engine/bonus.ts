@@ -205,5 +205,9 @@ export function careerFactor(state: GameState, u: Unit): number {
   return c && state.scenario.careers[c.id] === 'promoted' && commanderPresent(state, c) ? PROMOTION_BONUS : 1;
 }
 
+/** The bayonet charge that this unit is making this turn, because the battle's story says so (Scenario.charges). */
+export const chargeOf = (state: GameState, u: Pick<Unit, 'id' | 'side'>) =>
+  u.side === state.active ? state.scenario.charges?.find((c) => state.turn >= c.from && state.turn <= c.until && c.units.includes(u.id)) : undefined;
+
 /** How far a unit can go in a turn, with what its commander adds: nowhere for a ship that is aground or at anchor. */
-export const moveOf = (state: GameState, u: Unit): number => state.scenario.aground?.includes(u.id) ? 0 : UNIT_STATS[u.type].move + (hasBonus(state, u, 'march') ? 1 : 0);
+export const moveOf = (state: GameState, u: Unit): number => state.scenario.aground?.includes(u.id) ? 0 : UNIT_STATS[u.type].move + (hasBonus(state, u, 'march') ? 1 : 0) + (chargeOf(state, u) ? 1 : 0);
