@@ -170,15 +170,15 @@ export const SPOTSYLVANIA: Scenario = {
   briefing: {
     union: [
       "You command Grant's armies. Lee was faster, and now his trench stands between you and Richmond.",
-      "Warren's men are worn out from the Wilderness. Burnside comes down the Fredericksburg Road on turn 2, and Hancock from the north on turn 4.",
-      'The tip of the Mule Shoe can be attacked from three sides. One brigade alone will get in. Only many will stay in.',
+      "Warren's men are worn out from the Wilderness. Burnside's corps comes down the Fredericksburg Road on turn 2, and Hancock's from the north on turn 4.",
+      "The Mule Shoe is the bulge in the middle of Lee's trench, and its tip can be attacked from three sides. One brigade alone may get in. It takes many to stay in.",
       'VICTORY: Capture Spotsylvania Court House with infantry (it takes two or more turns), or break the Confederate army (reduce it below 10% strength).',
       'DEFEAT: Lose Piney Branch Church, fail to win within 14 turns, or fall below 10% strength after turn 4.',
     ],
     confederate: [
-      "You command Lee's army. Hold the trench from Laurel Hill around the Mule Shoe.",
-      'Keep Gordon in reserve inside the Mule Shoe, and send him to wherever the line breaks. Two more brigades come up the road from the south on turn 5.',
-      "Do not forget your right. There is hardly anybody on the Fredericksburg Road.",
+      "You command Lee's army. Hold the trench from Laurel Hill around the Mule Shoe, the bulge in the middle.",
+      "Keep Gordon's brigades in reserve inside the Mule Shoe, and send him to wherever the line breaks. Two more brigades come up the road from the south on turn 5.",
+      "Do not forget your right. Burnside's Union corps comes down the Fredericksburg Road on turn 2, and hardly anybody is there to stop it.",
       "VICTORY: Hold Spotsylvania Court House for 14 turns, capture Piney Branch Church with infantry (it takes two or more turns), or break the Union army (reduce it below 10% strength after turn 4).",
       'DEFEAT: Lose Spotsylvania Court House, or fall below 10% strength.',
     ],
@@ -191,8 +191,8 @@ export const SPOTSYLVANIA: Scenario = {
       when: () => true,
       lines: [
         { speaker: 'narrator', text: 'Both armies have marched all night through burning woods. The first Confederates ran the last few hundred yards, and reached the fence rails a minute before the Union men did.' },
-        { speaker: 'warren', text: 'It is only cavalry, boys! Never mind the cannon! Come on, if you want your breakfast!', places: ['Laurel Hill'] },
-        { speaker: 'rhanderson', text: 'It was only cavalry until a minute ago. Dig!', places: ['Laurel Hill'] },
+        { speaker: 'warren', text: 'There is only rebel cavalry in front of us, boys! Never mind the cannon! Come on, if you want your breakfast!', places: ['Laurel Hill'] },
+        { speaker: 'rhanderson', text: 'There was only cavalry here until a minute ago. Now there is my infantry. Dig, men!', places: ['Laurel Hill'] },
       ],
     },
     {
@@ -210,8 +210,8 @@ export const SPOTSYLVANIA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5 && !!unit(s, 'u_upton'),
       lines: [
-        { speaker: 'upton', text: 'Four lines, one behind the other. Load, but put no caps on your guns. Nobody stops to shoot, and nobody stops to help a friend. Run!', places: ['The Mule Shoe'] },
-        { speaker: 'grant', text: 'If twelve regiments can break in, then tomorrow I will try it with a corps.', to: 'meade' },
+        { speaker: 'upton', text: 'We attack the trench in four lines, one behind the other. Load your muskets, but leave off the caps, so that they cannot fire yet. Nobody stops to shoot, and nobody stops to help a friend. Run!', places: ['The Mule Shoe'] },
+        { speaker: 'grant', text: 'If Upton can break into that trench with twelve regiments, then I will try it with a whole corps.', to: 'meade' },
       ],
     },
     {
@@ -219,8 +219,8 @@ export const SPOTSYLVANIA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5,
       lines: [
-        { speaker: 'relee', text: 'I think that they are leaving. General Ewell, take the cannon out of the Mule Shoe tonight, so that we can follow them.', to: 'ewell', places: ['The Mule Shoe'] },
-        { speaker: 'ewell', text: 'All of them, sir? It is raining, and my men hear something moving over there.', to: 'relee' },
+        { speaker: 'relee', text: 'I think that the Yankees are leaving. General Ewell, take the cannon out of the Mule Shoe tonight, so that we can follow them.', to: 'ewell', places: ['The Mule Shoe'] },
+        { speaker: 'ewell', text: 'All of them, sir? It is raining, and my men hear something moving in front of us.', to: 'relee' },
         { speaker: 'narrator', text: 'What they hear is twenty thousand men, finding their places in the dark.' },
       ],
     },
@@ -230,7 +230,7 @@ export const SPOTSYLVANIA: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
         { speaker: 'grant', text: 'Tell Washington that I propose to fight it out on this line, if it takes all summer.' },
-        { speaker: 'meade', text: 'Hancock goes in at half past four, as soon as a man can see his hand.', to: 'grant', places: ['The Bloody Angle'] },
+        { speaker: 'meade', text: "General Hancock's corps attacks the Mule Shoe at half past four, as soon as a man can see his hand.", to: 'grant', places: ['The Bloody Angle'] },
       ],
     },
     {
@@ -258,8 +258,8 @@ export const SPOTSYLVANIA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 11,
       lines: [
-        { speaker: 'narrator', text: 'It has rained all day. At the angle the two armies stand on both sides of the same pile of logs, and shoot between them. An oak tree as thick as a man falls over. Nothing but bullets has cut it down.', places: ['The Bloody Angle'] },
-        { speaker: 'relee', text: 'We need a new line behind this one. Can they hold until midnight?', to: 'ewell' },
+        { speaker: 'narrator', text: 'It has rained all day. At the bend in the trench that will be called the Bloody Angle, the two armies stand on both sides of the same pile of logs, and shoot between them. An oak tree as thick as a man falls over. Nothing but bullets has cut it down.', places: ['The Bloody Angle'] },
+        { speaker: 'relee', text: 'We need a new line behind this one. Can your men hold this one until midnight?', to: 'ewell' },
         { speaker: 'ewell', text: 'They have held since five this morning, sir. I have stopped asking how.', to: 'relee' },
       ],
     },
@@ -277,7 +277,7 @@ export const SPOTSYLVANIA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'relee', text: 'He can fill his ranks again, and I cannot. We must not let it become a question of numbers.', to: 'ewell' },
+        { speaker: 'relee', text: 'General Grant can fill his ranks again, and I cannot. We must not let it become a question of numbers.', to: 'ewell' },
       ],
     },
   ],

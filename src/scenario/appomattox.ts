@@ -153,7 +153,7 @@ export const APPOMATTOX: Scenario = {
   briefing: {
     union: [
       "You command everyone who has got in front of Lee. This morning that is Crook's cavalry and Mackenzie's, and they are outnumbered. By nine o'clock it will be two corps of infantry.",
-      'The crossroads on the Lynchburg road is the way out. Smith is in front of it on the ridge, with two guns. He cannot hold there for long, and does not have to.',
+      "The crossroads on the Lynchburg road is the way out. Smith's cavalry brigade is in front of it on the ridge, with two cannon. He cannot hold there for long, and does not have to.",
       "Ord's infantry has marched all night, and comes up the road from the station from turn 3 on. Custer comes by the LeGrand Road on turn 5, and Griffin's Fifth Corps from the south on turn 6.",
       'There is fog until the end of turn 2. Until then, fire from a distance does much less damage.',
       'VICTORY: Hold the crossroads until the white flags come out (the end of turn 9), or break the Confederate army (reduce it below 10% strength).',
@@ -190,9 +190,9 @@ export const APPOMATTOX: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 1,
       lines: [
         { speaker: 'crook', text: 'Can Smith hold that ridge?', to: 'sheridan' },
-        { speaker: 'sheridan', text: 'No. But he can be a nuisance on it until Ord gets here.' },
+        { speaker: 'sheridan', text: "No. But he can be a nuisance on it until General Ord's infantry gets here." },
         { speaker: 'crook', text: 'And when is that?' },
-        { speaker: 'sheridan', text: 'They have marched thirty miles since yesterday, and I told them that there was only a little farther to go. I have told them that since midnight.' },
+        { speaker: 'sheridan', text: "Ord's men have marched thirty miles since yesterday, and I told them that there was only a little farther to go. I have told them that since midnight." },
       ],
     },
     {
@@ -213,10 +213,10 @@ export const APPOMATTOX: Scenario = {
       lines: (s) =>
         s.units.some((u) => u.side === 'confederate' && u.x <= 11)
           ? [
-              { speaker: 'bgrimes', text: 'We are on the ridge! Send to General Gordon: the road will be open for the wagons.', to: '' },
+              { speaker: 'bgrimes', text: 'We are on the ridge! Send to General Gordon: the road to Lynchburg will be open for the wagons.', to: '' },
               { speaker: 'fitzlee', text: 'The fog is lifting, General. There is something in those woods.' },
               { speaker: 'bgrimes', text: 'More cavalry?' },
-              { speaker: 'fitzlee', text: 'It is walking.' },
+              { speaker: 'fitzlee', text: 'Cavalry rides, General. This is walking.' },
             ]
           : [
               { speaker: 'fitzlee', text: 'The fog is lifting, General. There is something in the woods beyond the ridge.' },
@@ -229,7 +229,7 @@ export const APPOMATTOX: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
         { speaker: 'ord', text: 'The Army of the James is here, General Sheridan. Some of it is even awake.' },
-        { speaker: 'sheridan', text: 'Wake the rest! They are coming over that ridge, and there is nothing between them and Lynchburg but horses!' },
+        { speaker: 'sheridan', text: 'Wake the rest! The rebels are coming over that ridge, and there is nothing between them and Lynchburg but my cavalry!' },
       ],
     },
     {
@@ -238,7 +238,7 @@ export const APPOMATTOX: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 4 && !!unit(s, 'u_doubleday'),
       lines: [
         { speaker: 'narrator', text: 'Two brigades of United States Colored Troops come out of the woods into the line. Many of their men were once slaves in this state and in the next ones.' },
-        { speaker: 'ord', text: 'Across the road, if you please, and close it.' },
+        { speaker: 'ord', text: 'Form across the Lynchburg Road, if you please, and close it.' },
       ],
     },
     {
@@ -267,7 +267,7 @@ export const APPOMATTOX: Scenario = {
       lines: [
         { speaker: 'relee', text: 'Colonel Venable asks how you are getting on, General Gordon.' },
         { speaker: 'gordon', text: "Tell General Lee I have fought my corps to a frazzle, and I fear I can do nothing unless I am heavily supported by Longstreet's corps." },
-        { speaker: 'longstreet', text: 'There are two Yankee corps in front of me. I can send him my regards.', to: 'relee' },
+        { speaker: 'longstreet', text: 'There are two Yankee corps in front of me. I can send General Gordon my regards, and nothing else.', to: 'relee' },
       ],
     },
     {
@@ -275,7 +275,7 @@ export const APPOMATTOX: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
-        { speaker: 'griffin', text: 'The Fifth Corps, General. We are told that somebody here is trying to leave.' },
+        { speaker: 'griffin', text: 'The Fifth Corps is here, General. We are told that somebody here is trying to leave.' },
         { speaker: 'chamberlain', text: 'My men had an hour of sleep, sir. They would not have missed this for two.' },
       ],
     },
@@ -295,7 +295,7 @@ export const APPOMATTOX: Scenario = {
       when: (s) => s.objectives[0].capturePoints <= 10,
       lines: [
         { speaker: 'bgrimes', text: 'We are in the crossroads! One more push, and bring up the wagons!', to: '' },
-        { speaker: 'sheridan', text: 'Get them out of there! I do not care whose infantry it is!' },
+        { speaker: 'sheridan', text: 'Get the rebels out of there! I do not care whose infantry it is!' },
       ],
     },
     {
@@ -303,7 +303,7 @@ export const APPOMATTOX: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn < 6 && !unit(s, 'u_smithc'),
       lines: [
-        { speaker: 'crook', text: 'Smith is off the ridge.' },
+        { speaker: 'crook', text: "The rebels have driven Smith's brigade off the ridge." },
         { speaker: 'rmackenzie', text: 'Then it is our turn to be a nuisance. Dismount!', to: '' },
       ],
     },
@@ -321,8 +321,8 @@ export const APPOMATTOX: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 2 && left(s, 'union') < 0.6,
       lines: [
-        { speaker: 'ord', text: 'They have had nothing to eat for two days. How do they do it?' },
-        { speaker: 'sheridan', text: 'I burned the trains last night, General. I expect that they are angry.' },
+        { speaker: 'ord', text: 'The rebels have had nothing to eat for two days. How do they do it?' },
+        { speaker: 'sheridan', text: 'I took the trains with their food last night, General. I expect that they are angry.' },
       ],
     },
   ],

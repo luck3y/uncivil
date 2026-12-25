@@ -239,8 +239,8 @@ export const WILLIAMSPORT: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 2 && !!unit(s, 'c_harman'),
       lines: [
         { speaker: 'narrator', text: 'Major Harman addresses the first boat. His remarks were heard by two regiments and a chaplain, and none of the three would repeat them.', places: ['Falling Waters'] },
-        { speaker: 'longstreet', text: 'Is he always like that?', to: 'ewell' },
-        { speaker: 'ewell', text: 'Only when he is working. General Jackson prayed for him daily. We thought it was a tie.', to: 'longstreet' },
+        { speaker: 'longstreet', text: 'Is Major Harman always like that?', to: 'ewell' },
+        { speaker: 'ewell', text: 'Only when he is working. General Jackson prayed for him daily, and the Major swore daily. We called it a tie.', to: 'longstreet' },
       ],
     },
     {
@@ -251,7 +251,7 @@ export const WILLIAMSPORT: Scenario = {
         { speaker: 'meade', text: 'Gentlemen, shall we attack? Those in favor?', to: 'sedgwick' },
         { speaker: 'howard', text: 'In favor.', to: 'meade' },
         { speaker: 'wadsworth', text: 'In favor!', to: 'meade' },
-        { speaker: 'sedgwick', text: 'I should like to know first what is behind that ridge.', to: 'meade', places: ['Salisbury Ridge'] },
+        { speaker: 'sedgwick', text: 'I should like to know first what is behind Salisbury Ridge.', to: 'meade', places: ['Salisbury Ridge'] },
         { speaker: 'wadsworth', text: "Lee's army, sir. It is why we came.", to: 'sedgwick' },
         { speaker: 'narrator', text: 'Seven generals were asked, and only these two were for it. In the real war Meade gave way to the other five.' },
       ],
@@ -261,7 +261,7 @@ export const WILLIAMSPORT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
-        { speaker: 'aphill', text: 'They are digging trenches of their own, General, in front of ours.', to: 'relee' },
+        { speaker: 'aphill', text: 'The Yankees are digging trenches of their own, General, in front of ours. They may take days to attack us.', to: 'relee' },
         { speaker: 'relee', text: 'That is too long for me. I cannot wait for that. They have but little courage!', to: 'aphill' },
       ],
     },
@@ -272,7 +272,7 @@ export const WILLIAMSPORT: Scenario = {
       lines: [
         { speaker: 'jaharman', text: 'The landing is done, General. The ferry holds one division, if nobody breathes.', to: 'relee', places: ['Williamsport ferry'] },
         { speaker: 'relee', text: 'And how many divisions have we, Major?', to: 'jaharman' },
-        { speaker: 'jaharman', text: 'More than one, sir. I had some words with it about that.', to: 'relee' },
+        { speaker: 'jaharman', text: 'More than one, sir. I had some words with the ferry about that.', to: 'relee' },
       ],
     },
     {
@@ -282,7 +282,7 @@ export const WILLIAMSPORT: Scenario = {
       lines: [
         { speaker: 'jaharman', text: 'There is your bridge, General. It is crooked, it leaks, and the third boat still says FLOUR.', to: 'relee', places: ['Falling Waters'] },
         { speaker: 'relee', text: 'It is a good bridge, Major.', to: 'jaharman' },
-        { speaker: 'longstreet', text: 'He has gone quite red. I believe nobody has ever been polite to him before.', to: 'relee' },
+        { speaker: 'longstreet', text: 'Major Harman has gone quite red. I believe nobody has ever been polite to him before.', to: 'relee' },
       ],
     },
     {
@@ -309,7 +309,7 @@ export const WILLIAMSPORT: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.escaped.length === 1 && !s.result,
       lines: [
-        { speaker: 'imboden', text: 'The first are in Virginia. Keep the landing clear, and let the wagons with the wounded go before anything that can walk.', places: ['Virginia'] },
+        { speaker: 'imboden', text: 'The first of our men are over the river, in Virginia. Keep the landing clear, and let the wagons with the wounded go before anything that can walk.', places: ['Virginia'] },
       ],
     },
     {
@@ -317,7 +317,7 @@ export const WILLIAMSPORT: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.escaped.length === 3 && !s.result,
       lines: [
-        { speaker: 'kilpatrick', text: 'They are getting away! Custer, charge something!', to: 'custer' },
+        { speaker: 'kilpatrick', text: 'The rebels are getting away over the river! Custer, charge something!', to: 'custer' },
         { speaker: 'custer', text: 'Anything in particular, sir?', to: 'kilpatrick' },
         { speaker: 'kilpatrick', text: 'Whatever is nearest. We shall find out what it was in the report.', to: 'custer' },
       ],
@@ -335,7 +335,7 @@ export const WILLIAMSPORT: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.6,
       lines: [
-        { speaker: 'sedgwick', text: 'We have found out what is behind that ridge, General.', to: 'meade', places: ['Salisbury Ridge'] },
+        { speaker: 'sedgwick', text: 'We have found out what is behind Salisbury Ridge, General.', to: 'meade', places: ['Salisbury Ridge'] },
         { speaker: 'meade', text: 'Somebody is going to tell me that I should have waited. It will be one of the people who told me that I should not.', to: 'sedgwick' },
       ],
     },
@@ -364,13 +364,13 @@ export const WILLIAMSPORT: Scenario = {
 
   outro: {
     union: [
-      { speaker: 'humphreys', text: "The bridge is ours, General, with most of Lee's army on this side of it.", to: 'meade', places: ['Falling Waters'] },
+      { speaker: 'humphreys', text: "The crossing is ours, General, with most of Lee's army on this side of it.", to: 'meade', places: ['Falling Waters'] },
       { speaker: 'meade', text: 'Telegraph to Washington. Say that nothing intervened.', to: 'humphreys' },
       { speaker: 'narrator', text: 'In the White House a tall man has been looking at a map for ten days. He reads the telegram twice, and puts away a letter to General Meade that he had begun to write.' },
     ],
     confederate: [
-      { speaker: 'jaharman', text: 'That is the last of them. Cut the ropes, and let the warehouses go to Washington.', places: ['Falling Waters'] },
-      { speaker: 'meade', text: 'The trenches are very well made. There is nobody in them.', to: 'humphreys', places: ['Salisbury Ridge'] },
+      { speaker: 'jaharman', text: 'That is the last of our men over. Cut the ropes, and let the warehouses float down to Washington.', places: ['Falling Waters'] },
+      { speaker: 'meade', text: "Lee's trenches are very well made. There is nobody in them.", to: 'humphreys', places: ['Salisbury Ridge'] },
       { speaker: 'narrator', text: '"We had only to stretch forth our hands and they were ours," Lincoln said to his secretary. He wrote Meade a long letter about it, and then never sent it. The war went on for another twenty-one months.' },
     ],
   },

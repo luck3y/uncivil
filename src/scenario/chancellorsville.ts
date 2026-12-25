@@ -191,19 +191,19 @@ export const CHANCELLORSVILLE: Scenario = {
   briefing: {
     union: [
       "You command Hooker's army. It is twice the size of Lee's, and it holds the crossroads in the middle of the Wilderness.",
-      "Scouts see a long enemy column marching past your front. Is Lee retreating, or is Jackson going around you?",
-      'Your right flank, the Eleventh Corps, ends in the open woods with nothing beside it.',
+      'Scouts see a long Confederate column marching past the front of your army. Lee may be retreating, or Stonewall Jackson may be going around you, to attack from the left of the map.',
+      'Your line ends on the left of the map with the Eleventh Corps under Howard, in open woods with nothing to protect it. Get help there before turn 5.',
       'VICTORY: Hold Chancellorsville for 17 turns, or break the Confederate army (reduce it below 14% strength).',
       'DEFEAT: Lose Chancellorsville, or fall below 14% strength.',
       'Reynolds brings two brigades from U.S. Ford on turn 9.',
     ],
     confederate: [
-      "You command Lee's army. You are badly outnumbered, so you have done what no book allows and split your men.",
-      "Jackson's corps is on its way around the Union right. It comes in from the west on turns 5, 6 and 7.",
-      'Until then, keep your thin line in the east and south busy, and do not get it destroyed.',
+      "You command Lee's army. You are badly outnumbered, so you have done what no book allows and split your army in two.",
+      "Stonewall Jackson's corps is on its way around the end of the Union line. It comes in from the left edge of the map on turns 5, 6 and 7.",
+      "Until then, use the few men you have in the east and south to keep Hooker's army looking their way, and do not get them destroyed.",
       'VICTORY: Capture Chancellorsville with infantry (capturing takes two or more turns), or break the Union army (reduce it below 14% strength).',
       'DEFEAT: Fail to win within 17 turns, or fall below 14% strength.',
-      'Guns on the bare hill at Hazel Grove can reach almost everything. Take it if you can.',
+      'Cannon on the bare hill at Hazel Grove reach one tile further than on flat ground, and stand close to everything. Take it if you can.',
     ],
   },
 
@@ -213,7 +213,7 @@ export const CHANCELLORSVILLE: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Last night two men sat on cracker boxes by a small fire in the pines. At dawn, 28,000 soldiers filed off down a narrow road.' },
+        { speaker: 'narrator', text: "Last night Robert E. Lee and Stonewall Jackson sat on cracker boxes by a small fire in the pines, and planned a march around the Union army. At dawn, Jackson's 28,000 soldiers filed off down a narrow road." },
         { speaker: 'relee', text: 'What do you propose to make this movement with, General?' },
         { speaker: 'jackson', text: 'With my whole corps.' },
         { speaker: 'relee', text: 'And what will you leave me? ... Well. Go on.' },
@@ -225,10 +225,10 @@ export const CHANCELLORSVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'sickles', text: 'There are wagons and guns going past the old furnace, miles of them. They are heading south. I say Lee is running!' },
-        { speaker: 'hooker', text: 'General Howard, look to your right. He may be trying to get around you.', to: 'howard', places: ['Wilderness Church'] },
+        { speaker: 'sickles', text: 'There are rebel wagons and cannon going past the old furnace, miles of them. They are heading south. I say Lee is running away!' },
+        { speaker: 'hooker', text: 'General Howard, look to your right, in the west. Lee may be trying to get around you.', to: 'howard', places: ['Wilderness Church'] },
         { speaker: 'howard', text: 'I am taking measures to resist an attack from the west.', places: ['Wilderness Church'] },
-        { speaker: 'narrator', text: 'The measures were two guns and about a thousand men facing the right way.' },
+        { speaker: 'narrator', text: "General Howard's measures were two cannon and about a thousand men facing west. The rest of his corps faced south." },
       ],
     },
     {
@@ -236,7 +236,7 @@ export const CHANCELLORSVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'schurz', text: 'My pickets keep seeing rebels in the woods to the west. If they come from there, we are facing the wrong way.', places: ['Wilderness Church'] },
+        { speaker: 'schurz', text: 'My pickets keep seeing rebels in the woods to the west. If they attack from there, we are facing the wrong way.', places: ['Wilderness Church'] },
         { speaker: 'howard', text: 'Nobody could bring a line of battle through that thicket.' },
       ],
     },
@@ -245,7 +245,7 @@ export const CHANCELLORSVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5,
       lines: [
-        { speaker: 'narrator', text: 'Twelve miles of dust and hot sun later, two long lines of gray form in the trees, west of everything Hooker owns.' },
+        { speaker: 'narrator', text: "Twelve miles of dust and hot sun later, Jackson's men form two long gray lines in the trees, beyond the end of the Union army." },
         { speaker: 'jackson', text: 'Are you ready, General Rodes?' },
         { speaker: 'rodes', text: 'Yes, sir.' },
         { speaker: 'jackson', text: 'You can go forward, then.' },
@@ -266,9 +266,9 @@ export const CHANCELLORSVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 9,
       lines: [
-        { speaker: 'narrator', text: 'A bright moon. Jackson rides ahead of his lines to find a way to cut Hooker off from the river. In the dark, his own men take his party for Union cavalry.' },
-        { speaker: 'narrator', text: 'He is hit three times, and his left arm has to be taken off. A. P. Hill is wounded too. Command of the corps passes to the cavalryman, Stuart.' },
-        { speaker: 'stuart', text: 'I have never led infantry in my life. Very well. Every gun we have goes to Hazel Grove, and we attack at first light.' },
+        { speaker: 'narrator', text: 'A bright moon. Jackson rides ahead of his lines to find a way to cut Hooker off from the river. In the dark, his own men take him and his officers for Union cavalry, and fire.' },
+        { speaker: 'narrator', text: 'General Jackson is hit three times, and his left arm has to be taken off. A. P. Hill, the next in command, is wounded too. The corps passes to Jeb Stuart, who has only ever led cavalry.' },
+        { speaker: 'stuart', text: 'I have never led infantry in my life. Very well. Every cannon we have goes to the hill at Hazel Grove, and we attack at first light.' },
       ],
     },
     {
@@ -276,9 +276,9 @@ export const CHANCELLORSVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 10,
       lines: [
-        { speaker: 'sickles', text: 'You want me to give up Hazel Grove? Sir, put rebel guns up there and they will tear us apart!' },
-        { speaker: 'hooker', text: 'Pull back. I want the lines shorter.' },
-        { speaker: 'meade', text: 'My corps has hardly fired a shot. Nor has Reynolds. Let us go in on their flank!' },
+        { speaker: 'sickles', text: 'You want me to give up Hazel Grove? Sir, if the rebels put their cannon on that hill, they will tear us apart!' },
+        { speaker: 'hooker', text: 'Pull back from Hazel Grove. I want our line shorter.' },
+        { speaker: 'meade', text: "My corps has hardly fired a shot. Nor has General Reynolds's. Let us attack the rebels from the side!" },
         { speaker: 'hooker', text: 'No. Hold where you are.' },
       ],
     },
@@ -288,7 +288,7 @@ export const CHANCELLORSVILLE: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 12,
       lines: [
         { speaker: 'narrator', text: 'A shell splits the porch pillar that Hooker is leaning on and knocks him senseless. For a while, nobody is really commanding the Union army.' },
-        { speaker: 'couch', text: 'He gives me command, and then orders me to retreat with it. Keep those guns firing!' },
+        { speaker: 'couch', text: 'General Hooker gives me command of the army, and then orders me to retreat with it. Keep those cannon firing!' },
       ],
     },
     {
@@ -296,8 +296,8 @@ export const CHANCELLORSVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 13,
       lines: [
-        { speaker: 'mclaws', text: 'News from Fredericksburg, sir. Sedgwick has taken the heights and is coming up the road behind us.' },
-        { speaker: 'relee', text: 'Then we must finish here, General, and go and see to him.' },
+        { speaker: 'mclaws', text: 'News from Fredericksburg, sir. The Union General Sedgwick has taken the hills there, and is coming up the road behind us with a whole corps.' },
+        { speaker: 'relee', text: 'Then we must finish here, General, and then go and see to General Sedgwick.' },
       ],
     },
     {
@@ -305,8 +305,8 @@ export const CHANCELLORSVILLE: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.units.some((u) => u.side === 'confederate' && (u.type === 'artillery' || u.type === 'horse') && s.terrain[u.y][u.x] === 'hill' && u.y >= 7 && u.x >= 10 && u.x <= 12),
       lines: [
-        { speaker: 'stuart', text: 'Look at that view! Load and fire as fast as you can, boys!', places: ['Hazel Grove'] },
-        { speaker: 'sickles', text: 'What did I tell him? What did I tell him?', places: ['Hazel Grove'] },
+        { speaker: 'stuart', text: 'Hazel Grove is ours, and from up here we can see the whole Union army! Load and fire as fast as you can, boys!', places: ['Hazel Grove'] },
+        { speaker: 'sickles', text: 'The rebels have their cannon on Hazel Grove. What did I tell General Hooker? What did I tell him?', places: ['Hazel Grove'] },
       ],
     },
     {
@@ -314,7 +314,7 @@ export const CHANCELLORSVILLE: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
-        { speaker: 'couch', text: 'They are in the yard of the Chancellor house! Get the wounded out, it is on fire!' },
+        { speaker: 'couch', text: 'The rebels are in the yard of the Chancellor house! Get our wounded out, the house is on fire!' },
         { speaker: 'relee', text: 'Forward, men. Our two wings are one army again.' },
       ],
     },
@@ -333,9 +333,9 @@ export const CHANCELLORSVILLE: Scenario = {
       when: (s) => left(s, 'union') < 0.55,
       lines: (s) => [
         unit(s, 'u_zook')
-          ? { speaker: 'couch', text: 'Hancock is fighting back to back, one line facing east and one facing west.' }
-          : { speaker: 'couch', text: 'We are being squeezed from three sides.' },
-        { speaker: 'hooker', text: 'Is the road to the ford still open?', places: ['to U.S. Ford'] },
+          ? { speaker: 'couch', text: "General Hancock's men are fighting back to back, one line facing east and one facing west." }
+          : { speaker: 'couch', text: 'The rebels are squeezing us from three sides.' },
+        { speaker: 'hooker', text: 'Is our road home, to U.S. Ford, still open?', places: ['to U.S. Ford'] },
       ],
     },
   ],
@@ -353,7 +353,7 @@ export const CHANCELLORSVILLE: Scenario = {
 
   outro: {
     union: [
-      { speaker: 'hooker', text: 'We still hold the crossroads, and Lee has nothing left to throw at us.' },
+      { speaker: 'hooker', text: 'We still hold the crossroads, and Lee has no fresh men left to throw at us.' },
       { speaker: 'meade', text: 'Then let us go forward, sir, while we can.' },
     ],
     confederate: [

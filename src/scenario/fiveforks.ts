@@ -152,17 +152,17 @@ export const FIVE_FORKS: Scenario = {
 
   briefing: {
     union: [
-      "You command Sheridan's cavalry around Dinwiddie Court House. Take Five Forks, and Lee must give up Richmond.",
+      "You command Sheridan's cavalry around Dinwiddie Court House. Take the crossroads at Five Forks, and Lee loses his last railroad and must give up Richmond.",
       'On the first day you are outnumbered. Keep your horsemen alive until help comes.',
       'Custer arrives on turn 2. The infantry of the Fifth Corps arrives in the east on turns 5 to 7.',
-      'The weak spot is the east end of the works, the angle.',
+      'The weak spot in the Confederate log breastworks is the angle, where they bend back at their east end.',
       'VICTORY: Capture Five Forks with infantry (capturing takes two or more turns), or break the Confederate force (reduce it below 5% strength).',
       'DEFEAT: Fail to win within 14 turns, or fall below 16% strength after turn 7.',
     ],
     confederate: [
       "You command Pickett's force, the last men Lee can spare. If Five Forks falls, so does the railroad, and then Richmond.",
       'You get no reinforcements. The enemy gets thirteen brigades, most of them on turns 5 to 7.',
-      'On the first day you are the stronger side. Hit the cavalry then, but be back in your works in time.',
+      'On the first day you are the stronger side. Hit the cavalry then, but be back behind your log breastworks at Five Forks when the Union infantry comes on turn 5.',
       'VICTORY: Hold Five Forks for 14 turns, or break the Union force (reduce it below 16% strength after turn 7).',
       'DEFEAT: Lose Five Forks, or fall below 5% strength.',
     ],
@@ -176,7 +176,7 @@ export const FIVE_FORKS: Scenario = {
       lines: [
         { speaker: 'narrator', text: 'March 31, south of Petersburg. It has rained for two days, and the roads have turned into soup.' },
         { speaker: 'sheridan', text: 'I am ready to strike out tomorrow and go to smashing things!' },
-        { speaker: 'relee', text: 'General Pickett, this is every man I can spare. Keep those people away from the railroad.' },
+        { speaker: 'relee', text: 'General Pickett, this is every man I can spare. Keep the Yankees away from the South Side Railroad. It is the last one that feeds my army.' },
         { speaker: 'pickett', text: 'Then we will not wait for them, General. We will go and meet them.' },
       ],
     },
@@ -186,7 +186,7 @@ export const FIVE_FORKS: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
         { speaker: 'custer', text: 'Strike up the band! Let them hear who is coming!', to: '' },
-        { speaker: 'sheridan', text: 'Dismount, and pile up the fence rails. We hold Dinwiddie. Nobody is going any farther back than this.' },
+        { speaker: 'sheridan', text: 'Get off your horses, and pile up the fence rails for cover. We hold Dinwiddie. Nobody is going any farther back than this.' },
       ],
     },
     {
@@ -204,7 +204,7 @@ export const FIVE_FORKS: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
         { speaker: 'relee', text: 'Hold Five Forks at all hazards.' },
-        { speaker: 'pickett', text: 'I would rather be behind the creek. But very well. Dig in here.', places: ["Hatcher's Run"] },
+        { speaker: 'pickett', text: "I would rather be behind the creek, Hatcher's Run. But very well. Dig in here.", places: ["Hatcher's Run"] },
       ],
     },
     {
@@ -212,7 +212,7 @@ export const FIVE_FORKS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
-        { speaker: 'sheridan', text: 'Where is Warren?' },
+        { speaker: 'sheridan', text: 'Where is General Warren? His Fifth Corps should be here!' },
         { speaker: 'chamberlain', text: 'At the rear of the column, sir, I believe.' },
         { speaker: 'sheridan', text: 'That is where I should expect him to be!' },
         { speaker: 'warren', text: 'A bridge was out, and my men have marched all night. I will attack when all of them are in line.', to: 'sheridan' },
@@ -223,7 +223,7 @@ export const FIVE_FORKS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 9,
       lines: [
-        { speaker: 'fitzlee', text: "Rosser has caught some shad, and he is baking them on the other side of Hatcher's Run. Are you coming, General?", aside: '(Shad are a kind of fish, a spring favorite in Virginia.)', from: { x: 11, y: 1 } },
+        { speaker: 'fitzlee', text: "General Rosser has caught some shad, and he is baking them on the other side of Hatcher's Run. Are you coming, General?", aside: '(Shad are a kind of fish, a spring favorite in Virginia.)', from: { x: 11, y: 1 } },
         { speaker: 'pickett', text: 'It is quiet enough here. Why not?' },
         { speaker: 'narrator', text: 'They tell nobody where they are going. For the next few hours, no one is in command at Five Forks.' },
       ],
@@ -234,7 +234,7 @@ export const FIVE_FORKS: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 11,
       lines: [
         { speaker: 'narrator', text: 'Quarter past four. The map is wrong, and two of the three Union divisions march straight past the end of the Confederate line.' },
-        { speaker: 'warren', text: 'Crawford is too far to the right! I will fetch him back myself.', to: '' },
+        { speaker: 'warren', text: "General Crawford's division is too far to the right! I will fetch it back myself.", to: '' },
         { speaker: 'sheridan', text: 'Where is my battle flag? Come on, men! Go at them! Do not give them time to breathe!', to: '' },
       ],
     },
@@ -255,7 +255,7 @@ export const FIVE_FORKS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 14,
       lines: [
-        { speaker: 'sheridan', text: 'Tell General Warren that he is relieved. Griffin has the corps.' },
+        { speaker: 'sheridan', text: 'Tell General Warren that he is relieved. General Griffin commands the Fifth Corps now.' },
         { speaker: 'warren', text: 'Will you not reconsider, General?' },
         { speaker: 'sheridan', text: 'Reconsider? I do not reconsider my decisions. Obey the order!' },
         { speaker: 'narrator', text: 'Warren spent the rest of his life asking for a court to clear his name. It did, three months after he had died.' },
@@ -266,7 +266,7 @@ export const FIVE_FORKS: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
-        { speaker: 'custer', text: 'We have the crossroads, and all of their guns!' },
+        { speaker: 'custer', text: "We have the crossroads, and all of the rebels' cannon!" },
         { speaker: 'pickett', text: 'Where are my men? Where is my line?', from: { x: 13, y: 1 } },
       ],
     },
@@ -275,7 +275,7 @@ export const FIVE_FORKS: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'union') < 0.6,
       lines: [
-        { speaker: 'custer', text: 'They are not giving up this road, sir!', places: ['White Oak Road'] },
+        { speaker: 'custer', text: 'The rebels are not giving up this road, sir!', places: ['White Oak Road'] },
         { speaker: 'sheridan', text: 'Then we take it from them. I want this fight over before the sun goes down.' },
       ],
     },
@@ -284,8 +284,8 @@ export const FIVE_FORKS: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'fitzlee', text: 'They are coming over the works in two places at once.', places: ['The angle', 'Five Forks'] },
-        { speaker: 'pickett', text: "Hold the road to the ford, or we are all going to a Northern prison.", places: ["Hatcher's Run"] },
+        { speaker: 'fitzlee', text: 'The Yankees are coming over our breastworks in two places at once.', places: ['The angle', 'Five Forks'] },
+        { speaker: 'pickett', text: "Hold the road to the ford over Hatcher's Run, or we are all going to a Northern prison.", places: ["Hatcher's Run"] },
       ],
     },
   ],
@@ -308,7 +308,7 @@ export const FIVE_FORKS: Scenario = {
       { speaker: 'narrator', text: 'The next morning the lines at Petersburg broke. Richmond fell the day after. Lee took his army west, with nothing to eat, and Sheridan went after it.' },
     ],
     confederate: [
-      { speaker: 'pickett', text: 'They are falling back. The railroad is still ours.' },
+      { speaker: 'pickett', text: 'The Yankees are falling back. The railroad is still ours.' },
       { speaker: 'relee', text: 'Thank you, General. But tell me, how many men have you left?' },
     ],
   },

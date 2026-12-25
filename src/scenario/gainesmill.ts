@@ -168,19 +168,19 @@ export const GAINES_MILL: Scenario = {
 
   briefing: {
     union: [
-      'You command the V Corps, alone on the wrong side of the river.',
+      'You command the V Corps, the only Union troops north of the Chickahominy River. The rest of the army is on the other side.',
       "Hold Turkey Hill. Boatswain's Swamp is in front of you, and anybody who wades through it makes an easy target.",
-      'They will not all come at the same time. Move your reserves to where they are needed.',
-      'Slocum comes over the bridge on turn 5, and two more brigades on turn 12. McClellan has sixty thousand other men. He will not send them.',
+      'The Confederates will not all attack at the same time. Move your reserves to where they are needed.',
+      "Slocum's division comes over Alexander's Bridge on turn 5, and two more brigades on turn 12. General McClellan has sixty thousand other men south of the river. He will not send them.",
       'VICTORY: Hold Turkey Hill for 14 turns, until it is dark, or break the Confederate army (reduce it below 15% strength after turn 8).',
       "Capturing Gaines's Mill with infantry would also win, if you are feeling bold.",
       'DEFEAT: Lose Turkey Hill, or fall below 13% strength.',
     ],
     confederate: [
       "You command Lee's army. This is its first great battle under him, and Richmond is listening.",
-      'Take Turkey Hill, on the far side of the swamp. A. P. Hill is here already. Longstreet and D. H. Hill wait until you are all in line.',
-      'Jackson was supposed to be here this morning. Ewell comes on turn 5, the rest of them on turn 8.',
-      'One brigade at a time will not do it. Hit the whole line at once, and then push where it bends.',
+      'Take Turkey Hill, on the far side of the swamp. A. P. Hill is here already. Longstreet and D. H. Hill wait until your whole army is in line.',
+      "Jackson was supposed to be here this morning. Ewell's division comes on turn 5, the rest of Jackson's men on turn 8.",
+      'One brigade at a time will not do it. Hit the whole Union line at once, and then push where it bends.',
       'VICTORY: Capture Turkey Hill with infantry (it takes two or more turns), or break the Union army (reduce it below 13% strength).',
       "DEFEAT: Lose Gaines's Mill, fail to win within 14 turns, or fall below 15% strength after turn 8.",
     ],
@@ -192,10 +192,10 @@ export const GAINES_MILL: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'The hottest part of a hot day. South of the river a Union observer sits in the basket of a balloon, and counts the dust clouds coming this way.' },
+        { speaker: 'narrator', text: "The hottest part of a hot day. South of the river a Union observer sits in the basket of a balloon, and counts the dust clouds of Lee's marching army." },
         { speaker: 'relee', text: 'General Hill, those people are falling back to the river. Follow them up.', to: 'aphill' },
-        { speaker: 'aphill', text: 'My division will catch them before they can burn the bridges, sir.', to: 'relee', places: ["Alexander's Bridge"] },
-        { speaker: 'porter', text: 'Here they come. They think that we are running away. Let them get well down into the swamp.', to: 'butterfield', places: ["Boatswain's Swamp"] },
+        { speaker: 'aphill', text: 'My division will catch the Yankees before they can burn the bridges, sir.', to: 'relee', places: ["Alexander's Bridge"] },
+        { speaker: 'porter', text: "Here come the rebels. They think that we are running away. Let them get well down into Boatswain's Swamp.", to: 'butterfield', places: ["Boatswain's Swamp"] },
       ],
     },
     {
@@ -204,8 +204,8 @@ export const GAINES_MILL: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
         { speaker: 'mcclellan', text: 'General Porter, I am delighted. If the enemy are retiring and you are a chasseur, pitch in.', to: 'porter' },
-        { speaker: 'porter', text: 'They are not retiring, sir. They are coming up the hill. Could you send me some axes?', to: 'mcclellan' },
-        { speaker: 'narrator', text: 'A chasseur is a light infantryman, or a hunter. The axes were sent. They had no handles.' },
+        { speaker: 'porter', text: 'The rebels are not retiring, sir. They are coming up the hill. Could you send me some axes, to cut trees for a barricade?', to: 'mcclellan' },
+        { speaker: 'narrator', text: 'General McClellan meant that Porter should chase the enemy: a chasseur is a light infantryman, or a hunter. The axes were sent. They had no handles.' },
       ],
     },
     {
@@ -215,7 +215,7 @@ export const GAINES_MILL: Scenario = {
       lines: [
         { speaker: 'aphill', text: 'I have two thousand men down in that swamp, General, and nobody is on my left.', to: 'relee', places: ["Boatswain's Swamp"] },
         { speaker: 'relee', text: 'Where is General Jackson?' },
-        { speaker: 'dhhill', text: 'On the wrong road, sir. The guide asked him where he wanted to go, and for once he said it.' },
+        { speaker: 'dhhill', text: 'On the wrong road, sir. He never tells anybody where he is going, and this time he did not tell his guide either.' },
       ],
     },
     {
@@ -223,7 +223,7 @@ export const GAINES_MILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'porter', text: "Slocum's division is on the bridge. One brigade to each place where there is a hole.", places: ["Alexander's Bridge"] },
+        { speaker: 'porter', text: "Slocum's division is coming over the bridge. Send one of its brigades to each place where there is a hole in our line.", places: ["Alexander's Bridge"] },
         { speaker: 'butterfield', text: 'That is three brigades, sir. I can show you more holes than that.', to: 'porter' },
       ],
     },
@@ -232,7 +232,7 @@ export const GAINES_MILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'longstreet', text: 'I am in the very place from which the enemy would like me to attack him. Pickett, go and make some noise.', to: 'relee' },
+        { speaker: 'longstreet', text: 'I am in the very place from which the enemy would like me to attack him. General Pickett, go forward and make some noise, so that the Yankees look at you instead.', to: 'relee' },
       ],
     },
     {
@@ -254,7 +254,7 @@ export const GAINES_MILL: Scenario = {
         { speaker: 'relee', text: 'This must be done, General. Can you break his line?', to: 'hood', places: ['Turkey Hill'] },
         { speaker: 'hood', text: 'I will try.', to: 'relee' },
         { speaker: 'relee', text: 'May God be with you.', to: 'hood' },
-        { speaker: 'hood', text: 'Nobody fires before I say so. If we stop to shoot, we stay there.' },
+        { speaker: 'hood', text: 'Texans, we are going straight through the Union line on that hill. Nobody fires before I say so. If we stop to shoot, we will never get there.' },
       ],
     },
     {
@@ -262,8 +262,8 @@ export const GAINES_MILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 12,
       lines: [
-        { speaker: 'porter', text: 'I need help, General. Everything I have is in the line.', to: 'mcclellan' },
-        { speaker: 'mcclellan', text: 'General Magruder is making a great deal of noise in front of me. I can spare you two brigades.', to: 'porter' },
+        { speaker: 'porter', text: 'I need help, General. Every man I have is fighting already.', to: 'mcclellan' },
+        { speaker: 'mcclellan', text: 'The rebel General Magruder is making a great deal of noise on my side of the river. I can spare you two brigades.', to: 'porter' },
         { speaker: 'meagher', text: 'Two will do. Take off your coats, boys!' },
       ],
     },
@@ -280,7 +280,7 @@ export const GAINES_MILL: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'porter', text: 'Hold them until dark. After that we go over the bridge, and we burn it behind us.', places: ["Alexander's Bridge"] },
+        { speaker: 'porter', text: "Hold the rebels off until dark. After that we cross the river by Alexander's Bridge, and burn it behind us.", places: ["Alexander's Bridge"] },
       ],
     },
     {
@@ -289,7 +289,7 @@ export const GAINES_MILL: Scenario = {
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
       lines: [
         { speaker: 'longstreet', text: 'We are spending brigades like small change, General.', to: 'relee' },
-        { speaker: 'relee', text: 'If we stop now, they will be in Richmond by the end of the week.', to: 'longstreet' },
+        { speaker: 'relee', text: 'If we stop now, the Union army will be in Richmond by the end of the week.', to: 'longstreet' },
       ],
     },
   ],
@@ -307,8 +307,8 @@ export const GAINES_MILL: Scenario = {
 
   outro: {
     union: [
-      { speaker: 'porter', text: 'We held them, sir. With the rest of the army we could be in Richmond tomorrow.', to: 'mcclellan', places: ['Turkey Hill'] },
-      { speaker: 'mcclellan', text: 'Splendid, splendid. How many of them were there? Two hundred thousand?', to: 'porter' },
+      { speaker: 'porter', text: 'We held the hill, sir. With the rest of the army we could be in Richmond tomorrow.', to: 'mcclellan', places: ['Turkey Hill'] },
+      { speaker: 'mcclellan', text: 'Splendid, splendid. How many rebels were there? Two hundred thousand?', to: 'porter' },
       { speaker: 'porter', text: 'There are a good many fewer now.', to: 'mcclellan' },
     ],
     confederate: [

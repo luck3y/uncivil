@@ -173,14 +173,14 @@ export const CHANTILLY: Scenario = {
   briefing: {
     union: [
       'You command what there is between Stonewall Jackson and the Warrenton Pike: the division of General Stevens, which has six small regiments and one battery.',
-      "The whole of Pope's army is on that road behind you, with its wagons. If Jackson gets there, it will not reach Washington.",
-      'Do not wait for him to find out how few you are. Reno sends three more regiments on turn 2. Kearny is coming too, with Birney on turn 4 and the rest on turn 7.',
+      "The whole of Pope's army is on the Warrenton Pike behind you, with its wagons. If Jackson gets there, that army will not reach Washington.",
+      'Do not wait for Jackson to find out how few you are. Reno sends three more regiments on turn 2. Kearny is coming too, with Birney on turn 4 and the rest on turn 7.',
       'There is a thunderstorm coming, on turn 4. After that the powder is wet: guns do little at a distance, and men who are attacked can hardly fire back. Use the bayonet, and strike first.',
       'VICTORY: Hold the Ox Road at dark (the end of turn 11), or keep it from the Confederates until then, or break their army (reduce it below 10% strength).',
       'DEFEAT: The Confederates hold the Ox Road at dark, or your army falls below 10% strength.',
     ],
     confederate: [
-      'You command the wing of General Jackson. It has marched for two days in the rain on green corn and not much of it, and has gone around Pope without his noticing. He is noticing now.',
+      "You command the wing of General Jackson. Your men have marched for two days with little to eat but green corn, and have gone around Pope's Union army without his noticing. He is noticing now.",
       "Hold the Ox Road tonight, and you will be on the Warrenton Pike in the morning, with Pope's army cut in two. There is not much in the way: a cornfield, a farm, and a small number of people who are about to attack you.",
       "Lawton's division is in the woods on the left and Hill's on the right. More of Hill's brigades come on turns 2 and 3, your own old division on turn 5, and the first of Longstreet's on turn 8.",
       'A thunderstorm breaks on turn 4. After that the powder is wet: guns do little at a distance, and men who are attacked can hardly fire back. Use the bayonet, and strike first.',
@@ -195,10 +195,10 @@ export const CHANTILLY: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'pope', text: 'My headquarters are in the saddle, General Stevens, and the saddle is going to Washington. Go and see who that is on Ox Hill.', to: 'isstevens', places: ['Ox Hill'] },
-        { speaker: 'isstevens', text: 'It is Jackson, sir. It is always Jackson.', to: 'pope' },
-        { speaker: 'hstevens', text: 'They have three men to our one, Father. Shall we wait for General Kearny?', to: 'isstevens' },
-        { speaker: 'isstevens', text: 'If we wait they will count us. If we attack they will suppose that we have a reason.', to: 'hstevens' },
+        { speaker: 'pope', text: 'My headquarters are in the saddle, General Stevens, and the saddle is going to Washington. Go and see whose troops those are on Ox Hill.', to: 'isstevens', places: ['Ox Hill'] },
+        { speaker: 'isstevens', text: 'It is Stonewall Jackson, sir. It is always Jackson.', to: 'pope' },
+        { speaker: 'hstevens', text: 'The rebels have three men to our one, Father. Shall we wait for General Kearny?', to: 'isstevens' },
+        { speaker: 'isstevens', text: 'If we wait, the rebels will count us. If we attack, they will suppose that we have a reason.', to: 'hstevens' },
       ],
     },
     {
@@ -207,8 +207,8 @@ export const CHANTILLY: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 1,
       lines: [
         { speaker: 'lawton', text: 'Where is General Jackson?', to: 'aphill' },
-        { speaker: 'aphill', text: 'Under that tree, with his hat over his face. He has been awake for most of August.', to: 'lawton' },
-        { speaker: 'lawton', text: 'We are being attacked. Will you wake him?', to: 'aphill' },
+        { speaker: 'aphill', text: 'Asleep under that tree, with his hat over his face. He has been awake for most of August.', to: 'lawton' },
+        { speaker: 'lawton', text: 'The Yankees are attacking us. Will you wake him?', to: 'aphill' },
         { speaker: 'aphill', text: 'He is looking for a reason to put me under arrest. You wake him.', to: 'lawton' },
       ],
     },
@@ -217,7 +217,7 @@ export const CHANTILLY: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'narrator', text: 'Five men have been shot carrying the flag of the 79th New York. A sixth is down with it in the corn when General Stevens comes up and takes hold of the staff. "For God\'s sake, General," says the man, "don\'t take the colors!"', places: ['The cornfield'] },
+        { speaker: 'narrator', text: 'Five men have been shot carrying the flag of the 79th New York. A sixth is lying wounded with it in the cornfield when General Stevens comes up and takes hold of the staff. "For God\'s sake, General," says the man, "don\'t take the colors!"', places: ['The cornfield'] },
         { speaker: 'hstevens', text: 'Father! I am hit!', to: 'isstevens' },
         { speaker: 'isstevens', text: "I can't attend to you now, Hazard. Corporal Thompson, see to my boy." },
         { speaker: 'isstevens', text: 'Highlanders! Follow your General!' },
@@ -228,8 +228,8 @@ export const CHANTILLY: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'narrator', text: 'General Stevens is dead, shot through the head at the edge of the woods, with the flag around him. At that moment the storm breaks. Nobody can hear the guns any more, or see them.', places: ['Ox Hill'] },
-        { speaker: 'narrator', text: 'Hazard Stevens will live. He gets the Medal of Honor for something else, and is one of the first two men to be sure of having stood on the top of Mount Rainier.' },
+        { speaker: 'narrator', text: 'General Stevens is dead, shot through the head at the edge of the woods, with the flag around him. At that moment the thunderstorm breaks. Nobody can hear the cannon any more, or see them.', places: ['Ox Hill'] },
+        { speaker: 'narrator', text: 'His son Hazard will live. He gets the Medal of Honor for something else, and is one of the first two men to be sure of having stood on the top of Mount Rainier.' },
       ],
     },
     {
@@ -239,7 +239,7 @@ export const CHANTILLY: Scenario = {
       lines: [
         { speaker: 'lobranch', text: 'My compliments to General Jackson, and my ammunition is wet. I ask leave to take my men out of the line.' },
         { speaker: 'jackson', text: "My compliments to General Branch. The enemy's ammunition is just as wet as his.", to: 'lobranch' },
-        { speaker: 'aphill', text: 'He is awake, then.' },
+        { speaker: 'aphill', text: 'General Jackson is awake, then.' },
       ],
     },
     {
@@ -247,7 +247,7 @@ export const CHANTILLY: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'birney', text: 'There is a gap on our right, General. I do not know who is in that corn.', to: 'kearny', places: ['The cornfield'] },
+        { speaker: 'birney', text: 'There is a gap in our line on the right, General, and I do not know whose men are in that cornfield.', to: 'kearny', places: ['The cornfield'] },
         { speaker: 'kearny', text: 'I shall go and ask them.', to: 'birney' },
         { speaker: 'birney', text: 'I think that they are Rebels, sir.', to: 'kearny' },
         { speaker: 'kearny', text: 'The Rebel bullet that can kill me has not yet been molded.', to: 'birney' },
@@ -259,8 +259,8 @@ export const CHANTILLY: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
         { speaker: 'narrator', text: 'A horseman with one arm rides out of the rain into a Georgia regiment, and asks whose troops they are. Then he sees, and turns his horse, and lies down along its neck. Half a dozen muskets are dry enough.' },
-        { speaker: 'aphill', text: "You've killed Phil Kearny! He deserved a better fate than to die in the mud." },
-        { speaker: 'narrator', text: 'The next day General Lee sends him back through the lines, under a white flag.' },
+        { speaker: 'aphill', text: "You've killed Phil Kearny, of the Union army! He deserved a better fate than to die in the mud." },
+        { speaker: 'narrator', text: "The next day General Lee sends General Kearny's body back to the Union army, under a white flag." },
       ],
     },
     {
@@ -269,8 +269,8 @@ export const CHANTILLY: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
         { speaker: 'poe', text: 'Where do you want my brigade, and where is General Kearny?', to: 'birney' },
-        { speaker: 'birney', text: 'He rode over there, and only the horse can say. I have the division, Colonel. Go in on the right.', to: 'poe' },
-        { speaker: 'poe', text: 'Which way is the right? I can see my own hat, and nothing after it.', to: 'birney' },
+        { speaker: 'birney', text: 'He rode into that cornfield, and has not come back. I command his division now, Colonel. Go in on the right.', to: 'poe' },
+        { speaker: 'poe', text: 'Which way is the right, in this rain? I can see my own hat, and nothing after it.', to: 'birney' },
       ],
     },
     {
@@ -288,7 +288,7 @@ export const CHANTILLY: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 9,
       lines: [
-        { speaker: 'pope', text: 'Is that thunder, or is it Jackson?', places: ['Warrenton Pike'] },
+        { speaker: 'pope', text: "Is that thunder, or is it Stonewall Jackson's cannon?", places: ['Warrenton Pike'] },
         { speaker: 'reno', text: 'Yes, General.', to: 'pope' },
       ],
     },
@@ -297,7 +297,7 @@ export const CHANTILLY: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'reno', text: 'Get back to the railroad, and hold them there! There are ten miles of wagons behind us!', places: ['Unfinished railroad'] },
+        { speaker: 'reno', text: 'Get back to the unfinished railroad, and hold the rebels there! There are ten miles of our wagons on the road behind us!', places: ['Unfinished railroad'] },
       ],
     },
     {
@@ -306,7 +306,7 @@ export const CHANTILLY: Scenario = {
       when: (s) => s.turn > 3 && left(s, 'confederate') < 0.5,
       lines: [
         { speaker: 'lawton', text: 'The men are done, General. Some of them are asleep in the line, standing up.', to: 'jackson' },
-        { speaker: 'jackson', text: 'Then they are resting. Press on.', to: 'lawton' },
+        { speaker: 'jackson', text: 'Then they are rested. Press on.', to: 'lawton' },
       ],
     },
   ],
@@ -324,16 +324,16 @@ export const CHANTILLY: Scenario = {
 
   outro: {
     union: [
-      { speaker: 'birney', text: 'They are not coming any farther. I do not think that they can see any farther.' },
+      { speaker: 'birney', text: 'The rebels are not coming any farther. I do not think that they can see any farther.' },
       { speaker: 'pope', text: 'I shall telegraph to Washington that we have repulsed the enemy.' },
-      { speaker: 'reno', text: 'What did it cost, sir? I would put that in.', to: 'pope' },
-      { speaker: 'narrator', text: "Two generals had been killed within an hour or so. It was said afterwards that Lincoln had been thinking of giving Pope's army to one of them, Isaac Stevens. The next day he gave it to McClellan." },
+      { speaker: 'reno', text: 'We have lost two generals, sir, Stevens and Kearny. I would put that in.', to: 'pope' },
+      { speaker: 'narrator', text: "Both generals had been killed within an hour or so. It was said afterwards that Lincoln had been thinking of giving Pope's army to one of them, Isaac Stevens. The next day he gave it to McClellan." },
     ],
     confederate: [
-      { speaker: 'aphill', text: 'We have the pike, General, and a great many wagons.', to: 'jackson', places: ['Warrenton Pike'] },
+      { speaker: 'aphill', text: "We have the Warrenton Pike, General, and a great many of the Union army's wagons.", to: 'jackson', places: ['Warrenton Pike'] },
       { speaker: 'jackson', text: 'Is there any dry powder in them?', to: 'aphill' },
       { speaker: 'early', text: 'Is there any breakfast in them?' },
-      { speaker: 'narrator', text: 'In the real battle Jackson never got to the pike. Pope reached Washington, and lost his army to McClellan. Three days later Lee crossed the Potomac into Maryland.' },
+      { speaker: 'narrator', text: 'In the real battle Jackson never got to the Warrenton Pike. Pope reached Washington, and lost his army to McClellan. Three days later Lee crossed the Potomac into Maryland.' },
     ],
   },
 };

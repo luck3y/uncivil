@@ -193,18 +193,18 @@ export const SEVEN_PINES: Scenario = {
 
   briefing: {
     union: [
-      'General McClellan is in bed with malaria, on the far side of the river. You command the Union troops on the south side.',
+      'General McClellan is in bed with malaria, on the far side of the Chickahominy River. You command the Union troops on the south side.',
       "Casey's division is in front, in earthworks that are half finished. It is the smallest and greenest in the army. It cannot stay there for long, but every hour helps.",
-      "Kearny's division is coming up the Williamsburg Road behind you. Sumner's corps is north of the river, with one bridge left, and the bridge is moving.",
-      'You can give up the redoubt, and Seven Pines too. You cannot give up the depot at Savage\'s Station: there is no other way out.',
+      "Kearny's division is coming up the Williamsburg Road behind you. Sumner's corps is still north of the river. It has one bridge left, the Grapevine Bridge, and the flood is pulling that one apart.",
+      "You can give up Casey's earthworks, and Seven Pines too. You cannot give up the supply depot at Savage's Station: your army has no other way out.",
       "VICTORY: Hold Savage's Station for 13 turns, or break the Confederate army (reduce it below 25% strength).",
       "DEFEAT: Lose Savage's Station, or fall below 25% strength.",
     ],
     confederate: [
       'You command the army of General Joseph Johnston, before Richmond.',
-      'Two Union corps are on this side of the Chickahominy, and last night the river rose. Destroy them before the others can cross.',
+      'Two Union corps are on this side of the Chickahominy River, and last night it flooded. Destroy them before the rest of the Union army can cross.',
       "D. H. Hill goes down the Williamsburg Road first. Whiting's division follows the Nine Mile Road to Fair Oaks. Longstreet and Huger should be here already, and nobody can say where they are.",
-      "Go quickly. Kearny is close behind Seven Pines, and Sumner is just over the river. The attack stops when it gets dark, and by morning there will be many more of them.",
+      'Go quickly. Kearny is close behind Seven Pines, and Sumner is just over the river. Night falls on turn 8, and by morning there will be many more Union troops.',
       "VICTORY: Capture Savage's Station with infantry (it takes two or more turns), or break the Union army (reduce it below 25% strength).",
       'DEFEAT: Fail to win within 13 turns, or fall below 25% strength.',
     ],
@@ -216,9 +216,9 @@ export const SEVEN_PINES: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'It rained all night, as hard as anybody can remember. The attack was to begin at eight in the morning. It is now one in the afternoon.' },
-        { speaker: 'dhhill', text: "I was to wait for Huger, and Huger was to wait for orders. Has anybody seen Longstreet? He has fourteen thousand men with him. They can't be hard to find." },
-        { speaker: 'gordon', text: 'He is behind us, sir. He was meant to be on the other road, but he is behind us.', to: 'dhhill', places: ['Nine Mile Road'] },
+        { speaker: 'narrator', text: 'It rained all night, as hard as anybody can remember. The Confederate attack was to begin at eight in the morning. It is now one in the afternoon.' },
+        { speaker: 'dhhill', text: "I was to wait for General Huger's division, and General Huger was waiting for orders. And has anybody seen General Longstreet? He has fourteen thousand men with him. They can't be hard to find." },
+        { speaker: 'gordon', text: 'General Longstreet is behind us, sir. He was meant to be on the Nine Mile Road, but he is behind us.', to: 'dhhill', places: ['Nine Mile Road'] },
         { speaker: 'dhhill', text: 'Then we will start without everybody. Fire the signal guns!', places: ["Casey's Redoubt"] },
       ],
     },
@@ -227,9 +227,9 @@ export const SEVEN_PINES: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 1,
       lines: [
-        { speaker: 'casey', text: 'They are coming out of the woods in three lines. I shall need help, General, and I should like it soon.', to: 'keyes' },
+        { speaker: 'casey', text: 'The rebels are coming out of the woods in three lines. I shall need help, General, and I should like it soon.', to: 'keyes' },
         { speaker: 'keyes', text: 'I shall write to General Heintzelman about it.', to: 'casey' },
-        { speaker: 'naglee', text: 'Casey wrote the book on infantry tactics, boys. Now we will find out if the rebels have read it.' },
+        { speaker: 'naglee', text: "General Casey wrote the army's own book on how infantry should fight, boys. Now we will find out if the rebels have read it." },
       ],
     },
     {
@@ -238,11 +238,11 @@ export const SEVEN_PINES: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
         { speaker: 'narrator', balloon: 'telescope', text: "Professor Lowe of the Balloon Corps goes up to have a look, with a telegraph wire down to the ground. From a thousand feet he can see the whole battle." },
-        { speaker: 'lowe', balloon: 'notebook', text: 'The big balloon needed another hour of gas, and we did not have an hour. So I filled it from the small one, through a camp kettle with no bottom.', to: '' },
+        { speaker: 'lowe', balloon: 'notebook', text: 'My big balloon needed another hour to fill with gas, and we did not have an hour. So I let the gas over from the small balloon, through a cooking kettle with the bottom cut out.', to: '' },
         { speaker: 'lowe', balloon: 'pointing', text: 'To General McClellan: the enemy is attacking in large force on the Williamsburg Road. I can see all of it.', to: 'mcclellan', places: ['Williamsburg Road'] },
-        { speaker: 'mcclellan', balloon: 'telescope', text: 'How large? Mr. Pinkerton says two hundred thousand.', to: 'lowe' },
-        { speaker: 'lowe', balloon: 'notebook', text: 'I counted them, sir. It is a good deal fewer.', to: 'mcclellan' },
-        { speaker: 'mcclellan', balloon: 'telescope', text: 'Then he is not high enough.' },
+        { speaker: 'mcclellan', balloon: 'telescope', text: 'How large a force? Mr. Pinkerton, my detective, says that the rebels have two hundred thousand men.', to: 'lowe' },
+        { speaker: 'lowe', balloon: 'notebook', text: 'I counted them from the balloon, sir. There are a good deal fewer.', to: 'mcclellan' },
+        { speaker: 'mcclellan', balloon: 'telescope', text: 'Then the balloon is not high enough.' },
       ],
     },
     {
@@ -250,8 +250,8 @@ export const SEVEN_PINES: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.units.some((u) => u.side === 'confederate' && u.x === 7 && u.y >= 8 && u.y <= 11),
       lines: [
-        { speaker: 'dhhill', text: 'The redoubt is ours! Turn those guns around, and send them back their own shells.', places: ["Casey's Redoubt"] },
-        { speaker: 'casey', text: 'My division lost a third of its men there, and nobody came.' },
+        { speaker: 'dhhill', text: "Casey's fort is ours! Turn the captured cannon around, and send the Yankees back their own shells.", places: ["Casey's Redoubt"] },
+        { speaker: 'casey', text: 'My division lost a third of its men in that fort, and nobody came to help.' },
       ],
     },
     {
@@ -260,7 +260,7 @@ export const SEVEN_PINES: Scenario = {
       when: (s) => s.turn > 1 && !!unit(s, 'c_rodes') && unit(s, 'c_rodes')!.hp < 60,
       lines: [
         { speaker: 'narrator', text: 'Colonel Gordon is the last officer of the 6th Alabama still on a horse. His brother, who is nineteen, is lying by the road, shot through the chest. There is no time to stop.' },
-        { speaker: 'gordon', text: 'General Rodes is hit. I have the brigade. Keep going, Alabama, and hold up the heads of the wounded, or they will drown!' },
+        { speaker: 'gordon', text: 'General Rodes is wounded, and I command his brigade now. Keep going, Alabama, and hold up the heads of the wounded, or they will drown in this swamp!' },
       ],
     },
     {
@@ -279,9 +279,9 @@ export const SEVEN_PINES: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 4,
       lines: [
-        { speaker: 'johnston', text: 'Four o\'clock, and not a sound from the south. Is there no battle?' },
-        { speaker: 'whiting', text: 'There is a note from Longstreet, sir. He says that it has been going on since one, and would we care to join it?', to: 'johnston' },
-        { speaker: 'johnston', text: 'Down the Nine Mile Road, all of you! Never mind the guns, they will stick in the mud.', to: 'whiting', places: ['Fair Oaks Station'] },
+        { speaker: 'johnston', text: "Four o'clock, and not a sound of firing from Seven Pines. Has our attack not begun?" },
+        { speaker: 'whiting', text: "There is a note from General Longstreet, sir. He says that the battle has been going on since one o'clock, and would we care to join it?", to: 'johnston' },
+        { speaker: 'johnston', text: 'Down the Nine Mile Road, all of you! Leave the cannon behind, they will stick in the mud.', to: 'whiting', places: ['Fair Oaks Station'] },
         { speaker: 'narrator', text: 'The wind and the wet woods had swallowed the noise. The general was less than three miles away, and never heard his own battle.' },
       ],
     },
@@ -290,10 +290,10 @@ export const SEVEN_PINES: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'narrator', text: 'The river is over its banks. The logs of the Grapevine Bridge are floating, and only the ropes hold them. An engineer tells General Sumner that it is impossible to cross.' },
+        { speaker: 'narrator', text: 'The Chickahominy River is over its banks. The logs of the Grapevine Bridge are floating, and only the ropes hold them. An engineer tells General Sumner that it is impossible to cross.' },
         { speaker: 'sumner', text: 'Impossible? Sir, I tell you I can cross. I am ordered!', places: ['Grapevine Bridge'] },
         { speaker: 'narrator', text: "Sedgwick's division marches on to the bridge. Its weight presses the logs down on to the stumps below, and holds them there." },
-        { speaker: 'sumner', text: 'There! It only needed some infantry on it.' },
+        { speaker: 'sumner', text: 'There! The bridge only needed some infantry on it.' },
       ],
     },
     {
@@ -301,9 +301,9 @@ export const SEVEN_PINES: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6 && !!unit(s, 'c_jenkins'),
       lines: [
-        { speaker: 'dhhill', text: 'Colonel Jenkins, take your South Carolinians around their right, and see how far you get.', to: 'mjenkins' },
+        { speaker: 'dhhill', text: 'Colonel Jenkins, take your South Carolinians around the right end of the Union line, and see how far you get.', to: 'mjenkins' },
         { speaker: 'mjenkins', text: 'How far would you like, sir?', to: 'dhhill' },
-        { speaker: 'dhhill', text: 'I had thought of Williamsburg.', to: 'mjenkins' },
+        { speaker: 'dhhill', text: 'I had thought of Williamsburg. It is only forty miles.', to: 'mjenkins' },
       ],
     },
     {
@@ -313,7 +313,7 @@ export const SEVEN_PINES: Scenario = {
       lines: [
         { speaker: 'hatton', text: 'I have been a general for eight days, Tennessee. Let us see if it suits me. Forward!', places: ['Fair Oaks Station'] },
         { speaker: 'pettigrew', text: 'I told President Davis that I had no military training. He said that it did not matter.', to: 'hatton' },
-        { speaker: 'whiting', text: 'Where did all of these Yankees come from? They are supposed to be across the river!' },
+        { speaker: 'whiting', text: 'Where did all of these Yankees come from? They are supposed to be on the other side of the river!' },
       ],
     },
     {
@@ -322,9 +322,9 @@ export const SEVEN_PINES: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 8,
       lines: [
         { speaker: 'johnston', text: 'Colonel, there is no use of dodging. When you hear them, they have passed.' },
-        { speaker: 'narrator', text: 'A moment later General Johnston is hit by a bullet in the shoulder and a piece of shell in the chest, and falls from his horse. They carry him to Richmond in the dark.' },
+        { speaker: 'narrator', text: 'General Johnston was talking about bullets. A moment later one hits him in the shoulder, and a piece of shell in the chest, and he falls from his horse. They carry him to Richmond in the dark.' },
         { speaker: 'whiting', text: 'You command the army now, General Smith. What are your orders?', to: 'gwsmith' },
-        { speaker: 'gwsmith', text: 'I should like to know what the plan was. Then I should like to lie down.', to: 'whiting' },
+        { speaker: 'gwsmith', text: "I should like to know what General Johnston's plan was. Then I should like to lie down.", to: 'whiting' },
       ],
     },
     {
@@ -336,7 +336,7 @@ export const SEVEN_PINES: Scenario = {
         { speaker: 'bhuger', text: 'Your men were using my road, sir. We waited for them to go by. May I ask which of us is the senior officer?', to: 'longstreet' },
         { speaker: 'longstreet', text: 'I am.', to: 'bhuger' },
         { speaker: 'bhuger', text: 'Then I must take your word for it.', to: 'longstreet' },
-        { speaker: 'narrator', text: 'He should not have. Huger was the senior by some way.' },
+        { speaker: 'narrator', text: 'He should not have. Of the two, General Huger was the senior.' },
       ],
     },
     {
@@ -361,8 +361,8 @@ export const SEVEN_PINES: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'keyes', text: 'If this line goes, then there is nothing behind us but a river.', places: ['Chickahominy River'] },
-        { speaker: 'couch', text: 'There is a swamp as well, sir, if you would like a choice.', to: 'keyes', places: ['White Oak Swamp'] },
+        { speaker: 'keyes', text: 'If this line goes, then there is nothing behind us but the Chickahominy River, in flood.', places: ['Chickahominy River'] },
+        { speaker: 'couch', text: 'There is White Oak Swamp as well, sir, if you would like a choice.', to: 'keyes', places: ['White Oak Swamp'] },
       ],
     },
     {
@@ -372,7 +372,7 @@ export const SEVEN_PINES: Scenario = {
       lines: [
         { speaker: 'dhhill', text: 'I have had four brigades fighting all afternoon. We brought thirteen. Where are the other nine?' },
         { speaker: 'longstreet', text: 'Huger is late.', to: 'dhhill' },
-        { speaker: 'dhhill', text: 'Only three of them are his!', to: 'longstreet' },
+        { speaker: 'dhhill', text: 'Only three of the nine are his!', to: 'longstreet' },
       ],
     },
   ],
@@ -392,9 +392,9 @@ export const SEVEN_PINES: Scenario = {
 
   outro: {
     union: [
-      { speaker: 'sumner', text: 'They have gone back to where they started, and so have we. I call that a victory.' },
-      { speaker: 'kearny', text: 'I hear they took the right arm, Howard. I lost my left. We can buy our gloves together.', to: 'howard' },
-      { speaker: 'howard', text: 'That is the first use I have found for it, General.', to: 'kearny' },
+      { speaker: 'sumner', text: 'The rebels have gone back to where they started, and so have we. I call that a victory.' },
+      { speaker: 'kearny', text: 'I hear that the surgeons took off your right arm, Howard. I lost my left one in Mexico. We can buy our gloves together.', to: 'howard' },
+      { speaker: 'howard', text: 'That is the first good I have heard of it, General.', to: 'kearny' },
       { speaker: 'mcclellan', text: 'I am tired of the sickening sight of the battlefield. Victory has no charms for me when purchased at such cost.' },
       { speaker: 'narrator', text: 'In Richmond, Johnston has to be replaced. The president gives the army to his adviser, a quiet man who has not won a battle yet. His name is Robert E. Lee.' },
     ],

@@ -1,5 +1,6 @@
 // What is said at Fort Sumter has to be true of the battle that is being played.
 import { expect, it } from 'vitest';
+import { blazeTurn, fireChance } from '../src/engine/blaze';
 import { attackRange, createGame, endTurn, fireEvents } from '../src/engine/rules';
 import { withClimate } from '../src/scenario/climate';
 import { FORT_SUMTER } from '../src/scenario/fortsumter';
@@ -39,6 +40,20 @@ it.each([false, true])('it rains when the ships are seen in a shower, and the fi
       if (s.turn > turn) sky.push(s.sky!.weather);
     }
     expect(sky).toEqual(['storm', 'clear']);
+  }
+});
+
+it('nothing catches fire in the barracks while it rains, and fires there do not spread', () => {
+  const s = createGame(withClimate(FORT_SUMTER), 1);
+  s.turn = 8;
+  const moultrie = s.units.find((u) => u.id === 'c_moultrie')!;
+  for (const [weather, dry] of [['clear', true], ['cloudy', true], ['rain', false], ['storm', false], ['downpour', false]] as const) {
+    s.sky!.weather = weather;
+    expect(fireChance(s, moultrie) > 0, weather).toBe(dry);
+    s.active = 'union';
+    s.blaze = FORT_SUMTER.barracks!.tiles.slice(0, 3);
+    blazeTurn(s);
+    expect(s.blaze, weather).toHaveLength(dry ? 4 : 3);
   }
 });
 

@@ -189,15 +189,15 @@ export const ANTIETAM: Scenario = {
 
   briefing: {
     union: [
-      "You command McClellan's army. Lee waits with a creek before him and a river behind.",
-      'You outnumber him, but your corps come up one after another. The Twelfth Corps arrives on turns 2 and 3, the Second on turns 3 and 5.',
-      "The sunken road is a ready-made trench. Use your guns, or go around the end.",
+      "You command McClellan's army. Lee's army waits behind a creek, the Antietam, with a big river, the Potomac, at its back.",
+      'You outnumber Lee, but your corps come up one after another. The Twelfth Corps arrives on turns 2 and 3, the Second on turns 3 and 5.',
+      "The sunken road in the middle is a ready-made trench for Lee's men. Fire into it with your cannon, or go around the end of it.",
       'VICTORY: Capture Sharpsburg with infantry (capturing takes two or more turns), or break the Confederate army (reduce it below 12% strength).',
       'DEFEAT: Fail to win within 16 turns, or fall below 15% strength.',
-      "Burnside can cross at the lower bridge or at Snavely's Ford. Hurry: A. P. Hill is marching from Harpers Ferry.",
+      "In the south, General Burnside's men can cross the creek at Burnside's Bridge or at Snavely's Ford. Hurry: a Confederate division under A. P. Hill is marching here from Harpers Ferry, and arrives on turn 10.",
     ],
     confederate: [
-      "You command Lee's army. You are outnumbered, with a river at your back.",
+      "You command Lee's army. You are outnumbered, with the Potomac River at your back.",
       'The enemy will come from the north first, then the center, then the south. Move your men to meet each blow.',
       'The West Woods and the sunken road are strong positions. Do not leave them without a reason.',
       'VICTORY: Hold Sharpsburg for 16 turns, or break the Union army (reduce it below 15% strength).',
@@ -212,10 +212,10 @@ export const ANTIETAM: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Dawn on the Antietam, after a night of drizzle. Two armies lie so close together that the pickets can hear each other talk.' },
-        { speaker: 'hooker', text: 'You see that little white church on the rise? That is where we are going. First Corps, forward!', places: ['Dunker Church'] },
-        { speaker: 'jackson', text: 'They will come through the corn. Let them get close.', to: '' },
-        { speaker: 'relee', text: 'We will make our stand on these hills. General Hill is still at Harpers Ferry. We must hold until he comes.', to: '', places: ['Sharpsburg'] },
+        { speaker: 'narrator', text: 'Dawn on Antietam Creek, after a night of drizzle. Two armies lie so close together that the sentries can hear each other talk.' },
+        { speaker: 'hooker', text: 'Do you see that little white building on the rise? It is the Dunker Church, and that is where we are going. First Corps, forward!', places: ['Dunker Church'] },
+        { speaker: 'jackson', text: 'The Yankees will come at us through that cornfield. Let them get close.', to: '' },
+        { speaker: 'relee', text: 'We will make our stand on these hills. General Hill is still at Harpers Ferry. We must hold until his division comes.', to: '', places: ['Sharpsburg'] },
       ],
     },
     {
@@ -224,8 +224,8 @@ export const ANTIETAM: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 2 && !!(unit(s, 'c_wofford') || unit(s, 'c_law')),
       lines: [
         { speaker: 'narrator', text: "Miller's cornfield is being cut down by bullets as neatly as with a knife. It will change hands again and again before the morning is over." },
-        { speaker: 'jackson', text: 'General Hood, I need your division.' },
-        { speaker: 'hood', text: 'The men were just cooking their first hot meal in three days. They are in the mood to take it out on somebody.' },
+        { speaker: 'jackson', text: 'General Hood, my line at the cornfield is breaking. I need your division.' },
+        { speaker: 'hood', text: 'The men were just cooking their first hot meal in three days. They are in the mood to take it out on the Yankees.' },
       ],
     },
     {
@@ -235,9 +235,9 @@ export const ANTIETAM: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 4 && !!unit(s, 'u_ambulance1'),
       lines: [
         { speaker: 'letterman', text: 'The ambulances answer to the surgeons now, not the quartermasters. They will carry wounded men, and nothing else.', to: 'mcclellan' },
-        { speaker: 'mcclellan', text: 'What were they carrying before?', to: 'letterman' },
-        { speaker: 'letterman', text: "Officers' baggage, sir. It made a full recovery." },
-        { speaker: 'narrator', text: 'It is the first battle for his ambulance corps. After Second Bull Run some of the wounded lay on the field for a week.' },
+        { speaker: 'mcclellan', text: 'What were the ambulances carrying before?', to: 'letterman' },
+        { speaker: 'letterman', text: "Officers' baggage, sir. The baggage made a full recovery." },
+        { speaker: 'narrator', text: "It is the first great battle for the ambulance corps of Dr. Letterman, the army's chief surgeon. After Second Bull Run some of the wounded lay on the field for a week." },
       ],
     },
     {
@@ -245,7 +245,7 @@ export const ANTIETAM: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'mansfield', text: 'Twelfth Corps, coming up on your left, General Hooker. Half of them have never been under fire.', to: 'hooker' },
+        { speaker: 'mansfield', text: 'My Twelfth Corps is coming up on your left, General Hooker. Half of them have never been under fire.', to: 'hooker' },
         { speaker: 'narrator', text: 'Minutes later Mansfield is shot in the chest. He dies the next morning. Hooker is hit in the foot and carried off the field.' },
       ],
     },
@@ -263,9 +263,9 @@ export const ANTIETAM: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'sumner', text: 'Second Corps is over the creek. I will lead Sedgwick through the woods myself. The rest can follow.', places: ['Upper Bridge', 'West Woods'] },
+        { speaker: 'sumner', text: "My Second Corps is over the creek. I will lead Sedgwick's division into the West Woods myself. The rest can follow.", places: ['Upper Bridge', 'West Woods'] },
         { speaker: 'mcclellan', text: 'Good, good. But I must keep a reserve. Lee surely has a hundred thousand men behind those hills.' },
-        { speaker: 'narrator', text: 'He had fewer than half that. McClellan kept a large part of his army out of the fight all day.' },
+        { speaker: 'narrator', text: 'Lee had fewer than half that. McClellan kept a large part of his army out of the fight all day.' },
       ],
     },
     {
@@ -273,10 +273,10 @@ export const ANTIETAM: Scenario = {
       trigger: 'afterAction',
       when: (s, ctx) => ctx?.kind === 'attack' && ctx.unit?.side === 'union' && !!ctx.target && s.terrain[ctx.target.y][ctx.target.x] === 'lane',
       lines: (s) => [
-        { speaker: 'dhhill', text: 'Lie low in the road. Wait until you can see the buttons on their coats.', places: ['Bloody Lane'] },
+        { speaker: 'dhhill', text: "Lie low in the sunken road, men. Wait until you can see the buttons on the Yankees' coats.", places: ['Bloody Lane'] },
         unit(s, 'u_meagher')
           ? { speaker: 'meagher', text: 'Raise the colors, boys, and follow me!' }
-          : { speaker: 'sumner', text: 'Keep at them! They cannot stay in that ditch forever!', places: ['Bloody Lane'] },
+          : { speaker: 'sumner', text: 'Keep at the rebels! They cannot stay in that sunken road forever!', places: ['Bloody Lane'] },
         { speaker: 'narrator', text: 'By one in the afternoon the dead lie so thick in the sunken road that soldiers will call it Bloody Lane.' },
       ],
     },
@@ -285,9 +285,9 @@ export const ANTIETAM: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
-        { speaker: 'mcclellan', text: 'Tell General Burnside he must take that bridge, whatever it costs, and take it now.', places: ["Burnside's Bridge"] },
+        { speaker: 'mcclellan', text: 'Tell General Burnside he must take the bridge in front of him, whatever it costs, and take it now.', places: ["Burnside's Bridge"] },
         { speaker: 'burnside', text: 'McClellan seems to think I am not trying my best to carry this bridge.', places: ["Burnside's Bridge"] },
-        { speaker: 'toombs', text: "There's only a few hundred of us up here on the bluff. But they have to come at us four men wide.", places: ["Burnside's Bridge"] },
+        { speaker: 'toombs', text: "There's only a few hundred of us Georgians up here on the bluff. But the bridge is so narrow that the Yankees have to come at us four men wide.", places: ["Burnside's Bridge"] },
       ],
     },
     {
@@ -296,8 +296,8 @@ export const ANTIETAM: Scenario = {
       when: (s) => s.active === 'confederate' && !!unit(s, 'c_gregg'),
       lines: [
         { speaker: 'relee', text: 'Those troops on the Harpers Ferry road, what flag do they carry?', places: ["to Boteler's Ford"] },
-        { speaker: 'aphill', text: 'Light Division, sir. Seventeen miles since this morning, and a good many have dropped by the road. Where do you want the rest?' },
-        { speaker: 'longstreet', text: 'On the right, and quickly. There is hardly anything left there to stop them.' },
+        { speaker: 'aphill', text: "Virginia's, sir. It is my Light Division. Seventeen miles since this morning, and a good many have dropped by the road. Where do you want the rest?" },
+        { speaker: 'longstreet', text: 'On the right, General Hill, and quickly. There is hardly anything left there to stop Burnside.' },
       ],
     },
     {
@@ -305,8 +305,8 @@ export const ANTIETAM: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
-        { speaker: 'burnside', text: 'Our flags are in the streets! Keep going and we cut them off from the river!', places: ['Sharpsburg'] },
-        { speaker: 'relee', text: 'Every man to the town. If it goes, the army goes with it.', places: ['Sharpsburg'] },
+        { speaker: 'burnside', text: 'Our flags are in the streets of Sharpsburg! Keep going, and we cut Lee off from the Potomac!', places: ['Sharpsburg'] },
+        { speaker: 'relee', text: 'Every man to Sharpsburg. If we lose the town, we lose the army with it.', places: ['Sharpsburg'] },
       ],
     },
     {
@@ -314,8 +314,8 @@ export const ANTIETAM: Scenario = {
       trigger: 'afterAction',
       when: (s) => left(s, 'confederate') < 0.45,
       lines: [
-        { speaker: 'longstreet', text: 'My staff are working the guns themselves. I have never seen a line so thin.' },
-        { speaker: 'relee', text: 'It must hold until dark, General.' },
+        { speaker: 'longstreet', text: 'My staff officers are firing the cannon themselves. I have never seen a line so thin.' },
+        { speaker: 'relee', text: 'The line must hold until dark, General.' },
       ],
     },
     {
@@ -342,8 +342,8 @@ export const ANTIETAM: Scenario = {
 
   outro: {
     union: [
-      { speaker: 'mcclellan', text: "Sharpsburg is ours, and Lee's army is broken against the river. We have saved Maryland." },
-      { speaker: 'relee', text: "Get what you can across Boteler's Ford. I will stay until the last wagon is over." },
+      { speaker: 'mcclellan', text: "Sharpsburg is ours, and Lee's army is broken against the Potomac. We have saved Maryland." },
+      { speaker: 'relee', text: "Get what you can across the Potomac, at Boteler's Ford. I will stay until the last wagon is over." },
     ],
     confederate: [
       { speaker: 'relee', text: 'We have held. The men have done all that men can do.' },

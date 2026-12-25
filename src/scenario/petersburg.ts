@@ -166,7 +166,7 @@ export const PETERSBURG: Scenario = {
       'You command the men that Grant has sent ahead to take Petersburg. Lee does not know where you are. For one afternoon, neither does anybody else who matters.',
       'The trenches in front of you are deep, with cannon in them, and hardly any infantry. They were made for ten times as many men.',
       "Go through the line, over Harrison's Creek, and into the city. Kautz's cavalry can go around by the south.",
-      "Your guns come up on turn 4, when their horses have finished drinking. Two brigades of Hancock's corps come on turn 7.",
+      "Your cannon come up on turn 4, when their horses have finished drinking. Two brigades of Hancock's corps come on turn 7.",
       "Hoke's division is marching to Petersburg from the north. It gets there from turn 6 on. Be there first.",
       'VICTORY: Capture the courthouse, or break the Confederate army (reduce it below 15% strength, once all of it has come).',
       'DEFEAT: Midnight comes (the end of turn 12), or your army falls below 25% strength.',
@@ -188,7 +188,7 @@ export const PETERSBURG: Scenario = {
       when: () => true,
       lines: [
         { speaker: 'narrator', text: 'One in the afternoon. A hundred thousand men have vanished from in front of Lee, and he is still looking for them near Richmond. The first sixteen thousand are here, in front of Petersburg.' },
-        { speaker: 'hinks', text: 'My men took a gun this morning, General, and they would like some more. The trenches ahead look empty to me.', to: 'wfsmith' },
+        { speaker: 'hinks', text: 'My men took a rebel cannon this morning, General, and they would like some more. The trenches ahead look empty to me.', to: 'wfsmith' },
         { speaker: 'wfsmith', text: 'They looked empty at Cold Harbor too. I shall have a look first.' },
         { speaker: 'hinks', text: 'How long a look, sir?' },
         { speaker: 'wfsmith', text: 'A thorough one.', aside: '(In the real battle it took until seven in the evening.)' },
@@ -202,7 +202,7 @@ export const PETERSBURG: Scenario = {
         { speaker: 'hawise', text: 'My men are standing ten feet apart, General. They have to shout to borrow tobacco.', to: 'beauregard' },
         { speaker: 'beauregard', text: 'Then let them shout, Governor! It will sound like more of them!' },
         { speaker: 'hawise', text: 'What does General Lee say?' },
-        { speaker: 'beauregard', text: 'He says that Grant is not here. I have been attacked by nobody since breakfast.' },
+        { speaker: 'beauregard', text: "General Lee says that Grant's army is not here. So I have been attacked by nobody since breakfast." },
       ],
     },
     {
@@ -211,7 +211,7 @@ export const PETERSBURG: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
         { speaker: 'wfsmith', text: 'Bring up the artillery.' },
-        { speaker: 'narrator', text: 'The chief of artillery reports that the guns can not move. He has sent the horses to water.' },
+        { speaker: 'narrator', text: 'The chief of artillery reports that the cannon can not move. He has sent the horses that pull them away to drink.' },
         { speaker: 'wfsmith', text: 'Which horses?' },
         { speaker: 'narrator', text: 'The horses.', aside: '(This is real. All of them, at once.)' },
       ],
@@ -221,7 +221,7 @@ export const PETERSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'wfsmith', text: 'The guns at last! How are the horses?' },
+        { speaker: 'wfsmith', text: 'The cannon at last! How are the horses?' },
         { speaker: 'hinks', text: 'Refreshed, sir. It is more than I can say for the plan.' },
       ],
     },
@@ -230,7 +230,7 @@ export const PETERSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3 && (!!unit(s, 'u_mix') || !!unit(s, 'u_spear')),
       lines: [
-        { speaker: 'kautz', text: 'I am at the railroad on the left. I listen for your attack, and I hear nothing.', to: 'wfsmith' },
+        { speaker: 'kautz', text: 'My cavalry is at the railroad on the left, General. I listen for your attack, and I hear nothing.', to: 'wfsmith' },
         { speaker: 'wfsmith', text: 'I am being thorough.' },
         { speaker: 'kautz', text: 'It is very quiet, being thorough.' },
       ],
@@ -241,7 +241,7 @@ export const PETERSBURG: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 4 && !!unit(s, 'c_dearing'),
       lines: [
         { speaker: 'dearing', text: 'There is a whole division of cavalry in front of me, and I have six hundred men.', to: 'beauregard' },
-        { speaker: 'beauregard', text: 'Do they know that?' },
+        { speaker: 'beauregard', text: 'Do the Yankees know that?' },
         { speaker: 'dearing', text: 'I have not told them.' },
       ],
     },
@@ -250,7 +250,7 @@ export const PETERSBURG: Scenario = {
       trigger: 'afterAction',
       when: (s) => !unit(s, 'c_sturdivant'),
       lines: [
-        { speaker: 'hinks', text: 'The line is open, sir! The road runs straight into the city!', to: 'wfsmith' },
+        { speaker: 'hinks', text: 'The rebel line is open, sir! The road runs straight into the city!', to: 'wfsmith' },
         { speaker: 'wfsmith', text: 'That is what worries me. In this war, nothing runs straight into anything.' },
       ],
     },
@@ -259,8 +259,8 @@ export const PETERSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'hoke', text: "Hagood is over the bridge, General. Colquitt is an hour behind him, and Clingman an hour behind Colquitt.", to: 'beauregard' },
-        { speaker: 'beauregard', text: 'I have also taken every man out of the lines at Bermuda Hundred.' },
+        { speaker: 'hoke', text: "My division is coming, General. Hagood's brigade is over the bridge into the city, Colquitt's is an hour behind it, and Clingman's an hour behind that.", to: 'beauregard' },
+        { speaker: 'beauregard', text: "I have also taken every man out of the trenches at Bermuda Hundred, where they were holding back General Butler's Union army." },
         { speaker: 'hoke', text: 'Then who is stopping Butler, sir?' },
         { speaker: 'beauregard', text: 'Butler. He has never let me down yet.', aside: '(He did not this time, either.)' },
       ],
@@ -289,8 +289,8 @@ export const PETERSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 11,
       lines: [
-        { speaker: 'beauregard', text: 'Eleven o\'clock! One more hour, and General Lee may be ready to believe me!' },
-        { speaker: 'hoke', text: 'He has sent an answer, sir. He asks whether you are sure.' },
+        { speaker: 'beauregard', text: "Eleven o'clock! One more hour, and General Lee may be ready to believe me that Grant's army is here!" },
+        { speaker: 'hoke', text: 'General Lee has sent an answer, sir. He asks whether you are sure.' },
       ],
     },
     {
@@ -323,7 +323,7 @@ export const PETERSBURG: Scenario = {
       { speaker: 'hancock', text: 'And here we are with the clock still striking. Somebody tell Grant that he can have his supper in town.' },
     ],
     confederate: [
-      { speaker: 'hawise', text: 'They have stopped. Why have they stopped?' },
+      { speaker: 'hawise', text: 'The Yankees have stopped. Why have they stopped?' },
       { speaker: 'beauregard', text: 'Do not ask, Governor. It is bad manners to question a gift.' },
       { speaker: 'narrator', text: 'Beauregard wrote later that Petersburg had been clearly at the mercy of the enemy. In the next three days the Union army lost eleven thousand men in front of new trenches. Then it began to dig, and it dug until April.' },
       { speaker: 'hoke', text: 'A message from General Lee, sir. He is coming.' },

@@ -2,11 +2,15 @@
 // runs low (Scenario.barracks and Scenario.powder). Fort Sumter is the first battle to use them.
 
 import { rand } from './rules';
+import { isDamp } from './weather';
 import { inHistory } from './wildfire';
 import type { GameState, Point, Unit } from './types';
 
 const same = (a: Point, b: Point) => a.x === b.x && a.y === b.y;
 const steps = (a: Point, b: Point) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+
+/** Too wet for the barracks to catch fire, or for a fire there to spread. */
+const soaked = (state: GameState): boolean => isDamp(state) && !state.scenario.oldShower;
 
 /** The barracks tiles that are on fire. */
 export const blazing = (state: GameState): Point[] => state.blaze ?? [];
@@ -23,7 +27,7 @@ function light(state: GameState, at: Point): Point | null {
 /** The chance that a hit by this unit on someone in the fort starts a fire. A battery that is shot up starts fewer. */
 export function fireChance(state: GameState, u: Unit): number {
   const b = state.scenario.barracks;
-  return b && !inHistory(state) ? ((b.hotShot[u.id] ?? 0) * Math.min(1, state.turn / b.heat) * u.hp) / 100 : 0;
+  return b && !inHistory(state) && !soaked(state) ? ((b.hotShot[u.id] ?? 0) * Math.min(1, state.turn / b.heat) * u.hp) / 100 : 0;
 }
 
 /** After `u` has fired on a unit that stood at `at`: the tile its shot set on fire, if it did. */
@@ -45,7 +49,7 @@ export function blazeTurn(state: GameState): void {
   if (b.rain === state.turn && blazing(state).length) {
     state.blaze = [];
     state.log.push('A shower of rain puts out the fires.');
-  } else if (blazing(state).length >= b.spreads && !inHistory(state) && light(state, blazing(state)[0])) state.log.push('The fire is spreading.');
+  } else if (blazing(state).length >= b.spreads && !inHistory(state) && !soaked(state) && light(state, blazing(state)[0])) state.log.push('The fire is spreading.');
 }
 
 /** The burning tiles a unit could put out from `from`: any of the fort's men on foot, on the tile or next to it. */

@@ -23,7 +23,9 @@ import { ruledVersion } from '../src/scenario/ruleBalance';
 const CHUNK = 20;
 /** Fair is a battle that the Union wins this often, in percent. */
 const FAIR = [30, 70];
-const fair = (pct: number) => pct >= FAIR[0] && pct <= FAIR[1];
+/** Meant to be easy for the Union: the first battle of its campaign, with rain that keeps the fort from burning (luck3y). */
+const EASY = ['fort-sumter-1861'];
+const fair = (pct: number, battle: string) => pct >= FAIR[0] && (pct <= FAIR[1] || EASY.includes(battle));
 interface Job { battle: string; from: number; games: number }
 interface Done { battle: string; games: number; union: number }
 
@@ -76,7 +78,7 @@ function lead() {
       if (at.games === games) {
         battles++;
         const pct = (100 * at.union) / games;
-        console.log(`${m.battle} ${pct.toFixed(1)}${fair(pct) ? '' : '  <- not fair'}`);
+        console.log(`${m.battle} ${pct.toFixed(1)}${fair(pct, m.battle) ? '' : '  <- not fair'}`);
       }
       give();
     });
@@ -89,15 +91,15 @@ function lead() {
       clearInterval(timer);
       report();
       if (args.includes('--check')) {
-        const rows = list.map((b) => ({ name: b.title, pct: (100 * so.get(b.id)!.union) / Math.max(1, so.get(b.id)!.games) }));
-        const off = rows.filter((r) => !fair(r.pct));
+        const rows = list.map((b) => ({ id: b.id, name: b.title, pct: (100 * so.get(b.id)!.union) / Math.max(1, so.get(b.id)!.games) }));
+        const off = rows.filter((r) => !fair(r.pct, r.id));
         console.log(off.length ? `-- not fair: ${off.map((r) => `${r.name} ${r.pct.toFixed(1)}`).join(', ')}` : '-- every battle is fair');
         // a note on the run as well, which can be read without signing in, unlike the log and the table
         if (process.env.GITHUB_ACTIONS && off.length) console.log(`::error title=Not fair::${off.map((r) => `${r.name}: the Union wins ${r.pct.toFixed(1)}%25`).join('%0A')}`);
         if (process.env.GITHUB_ACTIONS && failed) console.log('::error title=Games are missing::A process stopped before its games were done.');
         if (process.env.GITHUB_STEP_SUMMARY) {
           const head = `${off.length ? `❌ ${off.length} of ${rows.length} battles are not fair` : `✅ All ${rows.length} battles are fair`}: the Union should win ${FAIR[0]} to ${FAIR[1]}% of ${games} games, the computer against itself on Normal with the standard rules.`;
-          appendFileSync(process.env.GITHUB_STEP_SUMMARY, `# Balance\n\n${head}\n\n| | Battle | Union wins |\n|---|---|---:|\n${rows.map((r) => `| ${fair(r.pct) ? '✅' : '❌'} | ${r.name} | ${r.pct.toFixed(1)}% |`).join('\n')}\n`);
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, `# Balance\n\n${head}\n\n| | Battle | Union wins |\n|---|---|---:|\n${rows.map((r) => `| ${fair(r.pct, r.id) ? '✅' : '❌'} | ${r.name} | ${r.pct.toFixed(1)}% |`).join('\n')}\n`);
         }
         if (off.length) process.exitCode = 1;
       }

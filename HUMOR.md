@@ -14,6 +14,8 @@ Notes on the game's comic voice, for anyone writing lines, headlines or stories 
 - Specific beats generic. A real name, place, regiment or quote ("Hancock", "Burnside's Bridge", "the 20th
   Maine") lands better than a stock soldier or "the enemy".
 
+Every line, jokes included, has to make sense to somebody who has never heard of the battle: see [STYLE.md](STYLE.md).
+
 ## The giant crab (Get crabby)
 
 - **Everyone takes the crab completely seriously.** Generals react as officers would to any new enemy:

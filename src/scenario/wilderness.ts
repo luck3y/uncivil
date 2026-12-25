@@ -226,16 +226,16 @@ export const WILDERNESS: Scenario = {
 
   briefing: {
     union: [
-      "You command Grant's army on its way to Richmond. Hold the Brock Road crossroads, and the road stays open.",
-      "Getty must reach the crossroads before Hill's men do. Only a few hundred troopers stand in their way.",
-      'Hancock comes up from the south on turns 4 to 6, and Burnside on turns 8 and 9. Longstreet comes to help Lee on turns 8 and 9.',
+      "You command Grant's army on its way to Richmond. Hold the Brock Road crossroads, and your road south stays open.",
+      "Getty's division must reach the crossroads before the Confederates under A. P. Hill do. Only a few hundred of your cavalry stand in Hill's way.",
+      "Hancock's corps comes up from the south on turns 4 to 6, and Burnside's on turns 8 and 9. Longstreet's corps comes to help Lee on turns 8 and 9.",
       "VICTORY: Capture Lee's headquarters at the Tapp farm with infantry (it takes two or more turns), hold the crossroads for 16 turns, or break the Confederate army (reduce it below 20% strength once all of it is here).",
       'DEFEAT: Lose the crossroads, or fall below 12% strength once your whole army is here.',
     ],
     confederate: [
-      'You command the army of Robert E. Lee. In these woods, the enemy cannot use his numbers or his guns.',
-      "Two of your three corps are here. Send Hill down the Plank Road to the crossroads, before Hancock's men can fill the woods around it.",
-      'Longstreet arrives on turns 8 and 9. An unfinished railroad leads around the enemy\'s flank in the south.',
+      'You command the army of Robert E. Lee. In these woods, the enemy cannot use his numbers or his cannon.',
+      "Two of your three corps are here. Send Hill's down the Plank Road to the crossroads, before Hancock's men can fill the woods around it.",
+      "Longstreet's corps arrives on turns 8 and 9. In the south, an unfinished railroad leads around the end of the Union line.",
       'VICTORY: Capture the Brock Road crossroads with infantry (it takes two or more turns), or break the Union army (reduce it below 12% strength once all of it is here).',
       'DEFEAT: Lose your headquarters at the Tapp farm, fail to win within 16 turns, or fall below 20% strength once your whole army is here.',
     ],
@@ -247,10 +247,10 @@ export const WILDERNESS: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'A year ago, Hooker was beaten in this forest. The soldiers find skulls among the leaves, and they know where they are.' },
-        { speaker: 'warren', text: 'Confederate infantry on the turnpike, sir. I cannot see how many. I cannot see anything.', to: 'meade' },
+        { speaker: 'narrator', text: 'A year ago, at Chancellorsville, the Union army was beaten in this forest. The soldiers find skulls among the leaves, and they know where they are.' },
+        { speaker: 'warren', text: 'Confederate infantry on the turnpike, sir. I cannot see how many, in these woods. I cannot see anything.', to: 'meade' },
         { speaker: 'grant', text: 'If there is a chance to pitch into a part of Lee\'s army, do it. Do not stop to line everybody up.', to: 'meade' },
-        { speaker: 'relee', text: 'He has stopped in the Wilderness. That is more than I had hoped for.', to: 'ewell' },
+        { speaker: 'relee', text: 'General Grant has stopped in the Wilderness, where his cannon are of no use to him. That is more than I had hoped for.', to: 'ewell' },
       ],
     },
     {
@@ -258,8 +258,8 @@ export const WILDERNESS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'meade', text: 'Hill is on the Plank Road. If he takes the crossroads, Hancock is cut off. Getty, go and hold it!', places: ['Orange Plank Road', 'Brock Road crossroads'] },
-        { speaker: 'getty', text: 'My staff and I will stand in the road until the men come up.' },
+        { speaker: 'meade', text: "The rebel General Hill is coming down the Plank Road. If he takes the crossroads, General Hancock's corps is cut off from us. General Getty, go and hold it!", places: ['Orange Plank Road', 'Brock Road crossroads'] },
+        { speaker: 'getty', text: 'My staff and I will stand in the road until my men come up.' },
       ],
     },
     {
@@ -277,7 +277,7 @@ export const WILDERNESS: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
         { speaker: 'narrator', text: 'The dry grass in Saunders Field catches fire from the muskets. The wounded of both sides lie in it, and men of both sides try to drag them out.' },
-        { speaker: 'warren', text: 'Sixth Corps was supposed to be on my right. There was nobody on my right!' },
+        { speaker: 'warren', text: "General Sedgwick's Sixth Corps was supposed to be on my right. There was nobody on my right!" },
         { speaker: 'sedgwick', text: 'We are coming as fast as the road lets us.' },
       ],
     },
@@ -287,7 +287,7 @@ export const WILDERNESS: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
         { speaker: 'hancock', text: 'Report to General Meade that it is very hard to bring troops up in here. I will attack with what I have.', to: 'getty' },
-        { speaker: 'getty', text: 'Then mind the saplings. The bullets are cutting them off at the height of a belt.' },
+        { speaker: 'getty', text: "Then tell your men to keep low. The bullets are cutting off the young trees at the height of a man's belt." },
       ],
     },
     {
@@ -295,8 +295,8 @@ export const WILDERNESS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
-        { speaker: 'aphill', text: 'My lines are like a worm fence, at every angle. May I straighten them out tonight?' },
-        { speaker: 'relee', text: 'Let the men rest. Longstreet will be here before daylight.' },
+        { speaker: 'aphill', text: 'My lines zigzag through these woods like a rail fence. May I straighten them out tonight, before the Yankees attack again?' },
+        { speaker: 'relee', text: "Let the men rest. General Longstreet's corps will be here before daylight, to take their place." },
         { speaker: 'narrator', text: 'Longstreet is ten miles away.' },
       ],
     },
@@ -307,7 +307,7 @@ export const WILDERNESS: Scenario = {
       lines: [
         { speaker: 'narrator', text: 'May 6, five in the morning. The whole Union line goes forward at once.' },
         { speaker: 'hancock', text: 'Tell General Meade we are driving them most beautifully!', to: '' },
-        { speaker: 'grant', text: 'And where is Burnside?' },
+        { speaker: 'grant', text: 'And where is General Burnside? He was to attack at the same time.' },
       ],
     },
     {
@@ -331,7 +331,7 @@ export const WILDERNESS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 11,
       lines: [
-        { speaker: 'longstreet', text: 'The railroad bed runs right past the end of their line, and nobody is watching it. Take four brigades and roll them up.' },
+        { speaker: 'longstreet', text: 'The unfinished railroad runs right past the end of the Union line, and nobody is watching it. Take four brigades along the railroad bed, and hit the Yankees from the side.' },
       ],
     },
     {
@@ -339,7 +339,7 @@ export const WILDERNESS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 12,
       lines: (s) => [
-        ...(unit(s, 'u_cutler') || unit(s, 'u_stone') || unit(s, 'u_rice') ? [{ speaker: 'wadsworth', text: 'Form here, men! Face about!', to: '' }] : []),
+        ...(unit(s, 'u_cutler') || unit(s, 'u_stone') || unit(s, 'u_rice') ? [{ speaker: 'wadsworth', text: 'The rebels are behind us! Form here, men! Face about!', to: '' }] : []),
         { speaker: 'hancock', text: 'You rolled me up like a wet blanket, Longstreet. Back to the Brock Road, everybody!', to: 'longstreet' },
       ],
     },
@@ -357,7 +357,7 @@ export const WILDERNESS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 12 && !!unit(s, 'c_gordon'),
       lines: [
-        { speaker: 'gordon', text: 'I have looked for myself. The end of their line is just hanging there in the woods. Let me attack it!' },
+        { speaker: 'gordon', text: 'I have looked for myself. The end of the Union line is just hanging there in the woods, with nobody to guard it. Let me attack it!' },
         { speaker: 'ewell', text: 'General Early thinks that it is a trap. But all right. Try it.' },
       ],
     },
@@ -375,7 +375,7 @@ export const WILDERNESS: Scenario = {
       trigger: 'afterAction',
       when: (s, ctx) => ctx?.kind === 'capture' && s.objectives[0].owner === 'confederate',
       lines: [
-        { speaker: 'aphill', text: 'We have the crossroads!' },
+        { speaker: 'aphill', text: 'We have the Brock Road crossroads!' },
         { speaker: 'hancock', text: 'My corps is cut off from the rest of the army.', to: 'meade' },
       ],
     },
@@ -385,7 +385,7 @@ export const WILDERNESS: Scenario = {
       when: (s, ctx) => ctx?.kind === 'capture' && s.objectives[1].owner === 'union',
       lines: [
         { speaker: 'hancock', text: "The flag is up over Lee's headquarters!" },
-        { speaker: 'relee', text: 'Gentlemen, we must go. At once.', from: { x: 8, y: 11 } },
+        { speaker: 'relee', text: 'The Yankees are in my headquarters. Gentlemen, we must go. At once.', from: { x: 8, y: 11 } },
       ],
     },
     {
@@ -394,7 +394,7 @@ export const WILDERNESS: Scenario = {
       when: (s) => s.turn > 4 && left(s, 'union') < 0.6,
       lines: [
         { speaker: 'meade', text: 'Sir, we have never lost so many men in so short a time.' },
-        { speaker: 'grant', text: 'I know it. Neither has he.' },
+        { speaker: 'grant', text: 'I know it. Neither has General Lee.' },
       ],
     },
     {
@@ -403,7 +403,7 @@ export const WILDERNESS: Scenario = {
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
       lines: [
         { speaker: 'ewell', text: 'The brigades are down to the size of regiments.' },
-        { speaker: 'relee', text: 'That man will fight us every day and every hour until the end of this war.' },
+        { speaker: 'relee', text: 'That man Grant will fight us every day and every hour until the end of this war.' },
       ],
     },
   ],
@@ -426,8 +426,8 @@ export const WILDERNESS: Scenario = {
       { speaker: 'narrator', text: 'At the crossroads the column turns right, toward Richmond. The tired soldiers see it, and they begin to cheer.' },
     ],
     confederate: [
-      { speaker: 'aphill', text: 'They are beaten, sir. Any other general would be back over the river by morning.' },
-      { speaker: 'relee', text: 'Any other general. I do not think that this one will go back.' },
+      { speaker: 'aphill', text: 'The Yankees are beaten, sir. Any other general would be back over the river by morning.' },
+      { speaker: 'relee', text: 'Any other general would. I do not think that General Grant will go back.' },
     ],
   },
 };

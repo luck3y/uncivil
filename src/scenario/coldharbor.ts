@@ -170,17 +170,17 @@ export const COLD_HARBOR: Scenario = {
   briefing: {
     union: [
       "You command Grant's army. Richmond is ten miles away, and only Lee's trench is in between.",
-      'Take New Cold Harbor. Smith arrives from the north on turn 3, and Hancock from the south on turn 6.',
-      'There is a gap in the line by the swampy ravine. Nobody on the other side has noticed it yet.',
-      'Do not attack everywhere at once. That has been tried.',
+      "Take New Cold Harbor. Smith's corps arrives from the north on turn 3, and Hancock's from the south on turn 6.",
+      'There is a gap in the Confederate line by the swampy ravine. Nobody over there has noticed it yet.',
+      'Do not attack everywhere at once. Grant really did that on June 3, and lost thousands of men in one morning.',
       'VICTORY: Capture New Cold Harbor with infantry (it takes two or more turns), or break the Confederate army (reduce it below 13% strength).',
       'DEFEAT: Lose Old Cold Harbor, fail to win within 15 turns, or fall below 10% strength after turn 6.',
     ],
     confederate: [
       "You command Lee's army. You cannot go back any farther. Behind you is Richmond.",
-      'At dawn there is only cavalry at the crossroads, but it has repeating rifles. Try it, or stay in the trench.',
-      'Watch the road in the middle, and the gap by the swampy ravine. Hunton is your only reserve.',
-      'Breckinridge comes up on the right on turn 6, at the same time as Hancock.',
+      'At dawn there is only Union cavalry at the Old Cold Harbor crossroads, but it has rifles that fire many shots before they must be loaded again. Attack it, or stay in your trench.',
+      "Watch the road in the middle, and the gap by the swampy ravine. Hunton's brigade is your only reserve.",
+      "Breckinridge's division comes up on your right on turn 6, at the same time as a whole Union corps under Hancock.",
       'VICTORY: Hold New Cold Harbor for 15 turns, capture Old Cold Harbor with infantry (it takes two or more turns), or break the Union army (reduce it below 10% strength after turn 6).',
       'DEFEAT: Lose New Cold Harbor, or fall below 13% strength.',
     ],
@@ -193,8 +193,8 @@ export const COLD_HARBOR: Scenario = {
       when: () => true,
       lines: [
         { speaker: 'narrator', text: 'Cold Harbor is a tavern at a crossroads. There is no harbor for miles, and it serves no hot meals, which is how it got the name. In the fields the men find bones from the battle of two years ago.' },
-        { speaker: 'sheridan', text: 'Hold this crossroads at all hazards, they say. With cavalry, against infantry! Very well. Show them what a repeating rifle is for.', places: ['Old Cold Harbor'] },
-        { speaker: 'rhanderson', text: 'Keitt, take your brigade and brush those horsemen away from the crossroads.', places: ['Old Cold Harbor'] },
+        { speaker: 'sheridan', text: 'My orders are to hold this crossroads at all hazards. With cavalry, against infantry! Very well. Show them what a repeating rifle is for.', places: ['Old Cold Harbor'] },
+        { speaker: 'rhanderson', text: 'Colonel Keitt, take your brigade and brush those horsemen away from the crossroads.', places: ['Old Cold Harbor'] },
       ],
     },
     {
@@ -202,7 +202,7 @@ export const COLD_HARBOR: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2,
       lines: [
-        { speaker: 'rhanderson', text: 'Keitt rode in front on a gray horse, like a knight in a book. It was his first battle in command. Where was Hoke?' },
+        { speaker: 'rhanderson', text: 'Colonel Keitt rode in front on a gray horse, like a knight in a book. It was his first battle in command. Where was your division, General Hoke?' },
         { speaker: 'hoke', text: 'Waiting for your attack to begin, General. Was that it?', to: 'rhanderson' },
       ],
     },
@@ -213,7 +213,7 @@ export const COLD_HARBOR: Scenario = {
       lines: [
         { speaker: 'wright', text: 'My men have marched all night in the dust, and General Smith was sent to the wrong place first. But it is evening, and we are both here now.' },
         { speaker: 'upton', text: 'Lie down! Lie down and return their fire! ... This is not an attack, sir. This is standing in front of a furnace.', to: 'wright', places: ["Hoke's line"] },
-        { speaker: 'wright', text: 'Truex has found a hole in their line, down in the ravine. Follow him!', places: ['The ravine'] },
+        { speaker: 'wright', text: 'Colonel Truex has found a hole in the rebel line, down in the ravine. Follow him!', places: ['The ravine'] },
       ],
     },
     {
@@ -221,8 +221,8 @@ export const COLD_HARBOR: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'relee', text: 'They will come again, and we have a day. Use it. Dig lines behind lines, and let every gun look down the side of another one.', to: 'hoke' },
-        { speaker: 'breckinridge', text: 'My men are coming up on the right, sir. There was somebody on that hill, but he has left.', to: 'relee', places: ['Turkey Hill'] },
+        { speaker: 'relee', text: 'The Yankees will attack again, and we have a day to get ready. Dig trenches behind the trenches, and place every cannon so that it can fire across the front of the next one.', to: 'hoke' },
+        { speaker: 'breckinridge', text: 'My men are coming up on the right, sir. There were Yankees on Turkey Hill, but they have left.', to: 'relee', places: ['Turkey Hill'] },
       ],
     },
     {
@@ -230,8 +230,8 @@ export const COLD_HARBOR: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
-        { speaker: 'hancock', text: 'My corps marched all night, and the guide took it down a road too narrow for the guns. They are asleep on their feet. Give them until tomorrow.', to: 'meade' },
-        { speaker: 'wfsmith', text: 'I have the order to attack along the whole line at dawn. Where? With whom? Has anybody looked at that line? This is simply an order to slaughter my best men.', to: 'meade' },
+        { speaker: 'hancock', text: 'My corps marched all night, and the guide took it down a road too narrow for the cannon. My men are asleep on their feet. Give them until tomorrow.', to: 'meade' },
+        { speaker: 'wfsmith', text: 'I have the order to attack along the whole line at dawn. Where? With whom? Has anybody looked at those trenches? This is simply an order to slaughter my best men.', to: 'meade' },
         { speaker: 'meade', text: 'It will be at half past four.', to: 'wfsmith' },
       ],
     },
@@ -241,7 +241,7 @@ export const COLD_HARBOR: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 8,
       lines: [
         { speaker: 'narrator', text: "An officer of Grant's sees men sewing in the rain. He thinks that they are mending their coats. They are writing their names on bits of paper, and pinning them on their backs, so that somebody at home will know." },
-        { speaker: 'grant', text: 'It is time.' },
+        { speaker: 'grant', text: 'It is time to attack.' },
       ],
     },
     {
@@ -249,7 +249,7 @@ export const COLD_HARBOR: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 10,
       lines: [
-        { speaker: 'breckinridge', text: 'They are in my trench! Finegan, take your Floridians, and throw them out!', places: ['Turkey Hill'] },
+        { speaker: 'breckinridge', text: 'The Yankees are in my trench! General Finegan, take your Floridians, and throw them out!', places: ['Turkey Hill'] },
         { speaker: 'hoke', text: 'General Lee asks how it stands here? Tell him that the ground in front is blue, and that I have not lost a man.' },
       ],
     },
@@ -278,7 +278,7 @@ export const COLD_HARBOR: Scenario = {
       when: (s) => s.turn > 7 && left(s, 'union') < 0.45,
       lines: [
         { speaker: 'meade', text: 'The corps commanders do not expect any success from another assault.', to: 'grant' },
-        { speaker: 'grant', text: 'I thought that his army was whipped already. I told Washington so.', to: 'meade' },
+        { speaker: 'grant', text: "I thought that Lee's army was whipped already. I told Washington so.", to: 'meade' },
       ],
     },
     {
@@ -310,7 +310,7 @@ export const COLD_HARBOR: Scenario = {
     confederate: [
       { speaker: 'grant', text: 'I regret this assault more than any one that I have ever ordered.', to: 'meade' },
       { speaker: 'narrator', text: 'For four days the two commanders wrote polite letters about a truce, and between the lines the wounded waited. When the stretchers came at last, they found two men alive.' },
-      { speaker: 'relee', text: 'We must destroy this army of his before he gets to the James River. If he gets there, it will become a siege, and then it will be a mere question of time.', to: 'rhanderson' },
+      { speaker: 'relee', text: "We must destroy this army of Grant's before he gets to the James River. If he gets there, it will become a siege of Richmond and Petersburg, and then it will be a mere question of time.", to: 'rhanderson' },
     ],
   },
 };

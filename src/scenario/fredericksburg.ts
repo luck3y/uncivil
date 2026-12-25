@@ -186,10 +186,10 @@ export const FREDERICKSBURG: Scenario = {
 
   briefing: {
     union: [
-      "You command Burnside's army. The bridges are built, and you have far more men than Lee.",
-      "There are two ways through: Marye's Heights behind its stone wall, and Prospect Hill in the woods.",
-      'Keep both busy, so that neither can help the other, and choose one to break.',
-      "There is a gap in Jackson's line, in the swampy woods by the railroad.",
+      "You command Burnside's army. The bridges over the Rappahannock River are built, and you have far more men than Lee.",
+      "There are two ways through Lee's line: Marye's Heights behind its stone wall, and Prospect Hill in the woods.",
+      'Keep the Confederates on both hills busy, so that neither can help the other, and choose one hill to take.',
+      "There is a gap in Jackson's line, in the swampy woods beside Prospect Hill, by the railroad.",
       "VICTORY: Capture Marye's Heights or Prospect Hill with infantry (it takes two or more turns), or break the Confederate army (reduce it below 21% strength).",
       'DEFEAT: Fail to win within 14 turns, or fall below 15% strength after turn 7.',
     ],
@@ -209,10 +209,10 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'For two days the engineers have built bridges under fire, and the town has been shelled and looted. Now fog lies over the river, and nobody can see anything.' },
-        { speaker: 'burnside', text: 'Franklin will send a division at least against their right, and keep it well supported.', to: 'franklin' },
-        { speaker: 'franklin', text: 'One division? I have sixty thousand men here. Does he want an attack or not?', to: 'meade' },
-        { speaker: 'longstreet', text: 'Colonel, there is an idle gun over there. Could you not use it to cover the field?', to: 'alexander' },
+        { speaker: 'narrator', text: 'For two days the Union engineers have built bridges under fire, and the town of Fredericksburg has been shelled and looted. Now fog lies over the river, and nobody can see anything.' },
+        { speaker: 'burnside', text: 'General Franklin will send a division at least against the rebels at Prospect Hill, and keep it well supported.', to: 'franklin' },
+        { speaker: 'franklin', text: 'One division? I have sixty thousand men here. Does General Burnside want an attack or not?', to: 'meade' },
+        { speaker: 'longstreet', text: "Colonel, there is an idle cannon over there. Could you not use it to cover the field in front of Marye's Heights?", to: 'alexander' },
         { speaker: 'alexander', text: 'General, we comb that field already. When we open fire, a chicken could not live on it.', places: ['Stone wall'] },
       ],
     },
@@ -221,7 +221,7 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2 && !!unit(s, 'c_pelham'),
       lines: [
-        { speaker: 'stuart', text: 'Pelham has gone out there with two guns, and the whole Union left has stopped for him. Tell him that he can come back.' },
+        { speaker: 'stuart', text: 'Major Pelham has gone out in front of our line with two cannon, and the whole left wing of the Union army has stopped for him. Tell him that he can come back.' },
         { speaker: 'narrator', text: '"Tell the General that I can hold my ground," said Major Pelham. He was twenty-four.' },
         { speaker: 'relee', text: 'It is glorious to see such courage in one so young.' },
       ],
@@ -231,7 +231,7 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'burnside', text: "The fog is lifting. Sumner's men are to take the heights behind the town." },
+        { speaker: 'burnside', text: "The fog is lifting. General Sumner's men are to take Marye's Heights, behind the town." },
         { speaker: 'couch', text: 'Across the canal on three little bridges, then uphill over open ground. French, you go first. Hancock is right behind you.' },
       ],
     },
@@ -241,7 +241,7 @@ export const FREDERICKSBURG: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 4 && !!unit(s, 'u_meagher'),
       lines: [
         { speaker: 'meagher', text: 'Our green flags are in tatters, boys, so put a sprig of boxwood in your caps. Let them see who is coming!' },
-        { speaker: 'narrator', text: "Behind the wall stood Georgians, and many of those were Irish too. They are said to have groaned: \"Oh God, it is Meagher's fellows.\"" },
+        { speaker: 'narrator', text: 'Behind the stone wall stood Confederates from Georgia, and many of those were Irish too. They are said to have groaned: "Oh God, it is Meagher\'s fellows."' },
       ],
     },
     {
@@ -249,9 +249,9 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5 && !!(unit(s, 'u_sinclair') || unit(s, 'u_magilton') || unit(s, 'u_cfjackson')),
       lines: [
-        { speaker: 'meade', text: 'They left those woods empty, because they thought nobody could get through the mud. My Pennsylvanians can.' },
-        { speaker: 'meade', text: 'But where is our support? Did they think that one division could beat Lee\'s whole army?', to: 'franklin' },
-        { speaker: 'jackson', text: 'Let them come closer. Then give them the bayonet.' },
+        { speaker: 'meade', text: 'The rebels left those swampy woods empty, because they thought nobody could get through the mud. My Pennsylvanians can.' },
+        { speaker: 'meade', text: "We are through Jackson's line! But where is our support? Did my own generals think that one division could beat Lee's whole army?", to: 'franklin' },
+        { speaker: 'jackson', text: 'Let the Yankees come closer. Then give them the bayonet.' },
       ],
     },
     {
@@ -259,8 +259,8 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'relee', text: 'General, they are massing again. I am afraid that they will break your line.', to: 'longstreet' },
-        { speaker: 'longstreet', text: 'Put every man they have on that field, General, and give me enough ammunition, and I will stop them all. But look to your right.' },
+        { speaker: 'relee', text: 'General, the enemy is massing again in front of the stone wall. I am afraid that they will break your line.', to: 'longstreet' },
+        { speaker: 'longstreet', text: 'Put every man they have on that field, General, and give me enough ammunition, and I will stop them all. But look to your right, where Jackson is.' },
       ],
     },
     {
@@ -269,7 +269,7 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 8 && !!unit(s, 'c_ambulance2'),
       lines: [
-        { speaker: 'hmcguire', text: 'General, some of their surgeons may fall into our hands today. I should like to send them home again, as we did at Winchester.', to: 'jackson' },
+        { speaker: 'hmcguire', text: 'General, some of the Union surgeons may fall into our hands today. I should like to send them home again, as we did at Winchester in the spring.', to: 'jackson' },
         { speaker: 'jackson', text: 'A surgeon makes war on nobody. Send them back.', to: 'hmcguire' },
         { speaker: 'narrator', text: "McGuire had Jackson free seven captured Union surgeons in May 1862. By June both armies were letting each other's surgeons go." },
       ],
@@ -280,7 +280,7 @@ export const FREDERICKSBURG: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
         { speaker: 'couch', text: 'I have been up in the church tower. The whole field is covered with our men, and they are falling like leaves.' },
-        { speaker: 'narrator', text: 'Each brigade went in behind the last. The wounded held on to the legs of those who passed, and begged them not to go on.' },
+        { speaker: 'narrator', text: 'Each Union brigade went up to the stone wall behind the last. The wounded held on to the legs of those who passed, and begged them not to go on.' },
       ],
     },
     {
@@ -296,8 +296,8 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 9,
       lines: [
-        { speaker: 'hooker', text: 'I have looked at that wall myself, sir, and I beg you to stop this.', to: 'burnside' },
-        { speaker: 'burnside', text: 'That height must be carried this evening.' },
+        { speaker: 'hooker', text: 'I have looked at that stone wall myself, sir, and I beg you to stop this.', to: 'burnside' },
+        { speaker: 'burnside', text: "Marye's Heights must be carried this evening." },
         { speaker: 'hooker', text: 'Then take off your knapsacks, men, and do not stop to fire. I shall lose as many as my orders require.', to: '' },
       ],
     },
@@ -306,7 +306,7 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 13,
       lines: [
-        { speaker: 'burnside', text: 'Tomorrow I will lead my old corps against that wall myself.' },
+        { speaker: 'burnside', text: 'Tomorrow I will lead my old corps, the Ninth, against that stone wall myself.' },
         { speaker: 'couch', text: 'Nobody here will let you, sir.', to: 'burnside' },
       ],
     },
@@ -315,7 +315,7 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
-        { speaker: 'couch', text: 'Our flag is on the top! Lee has nothing left between here and Richmond!' },
+        { speaker: 'couch', text: 'Our flag is on the top of the hill! Lee has nothing left between here and Richmond!' },
         { speaker: 'relee', text: 'It is all my fault. Get the wagons on the road.', to: '' },
       ],
     },
@@ -324,7 +324,7 @@ export const FREDERICKSBURG: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 2 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'franklin', text: 'All of my men are in action. I cannot attack again.' },
+        { speaker: 'franklin', text: 'All of my men on the left are in action. I cannot attack again.' },
         { speaker: 'burnside', text: 'Oh, those men! Those men over there! I think of them all the time.' },
       ],
     },
@@ -334,7 +334,7 @@ export const FREDERICKSBURG: Scenario = {
       when: (s) => s.turn > 2 && left(s, 'confederate') < 0.5,
       lines: [
         { speaker: 'jackson', text: 'My line is thin, but it is still there.' },
-        { speaker: 'relee', text: 'It only has to be there until dark.' },
+        { speaker: 'relee', text: 'It only has to hold until dark, General.' },
       ],
     },
   ],
@@ -352,13 +352,13 @@ export const FREDERICKSBURG: Scenario = {
 
   outro: {
     union: [
-      { speaker: 'burnside', text: 'We are through! I told the president that I was not fit for this command.' },
-      { speaker: 'hooker', text: 'I was going to tell him the same.', to: 'burnside' },
+      { speaker: 'burnside', text: "We are through Lee's line! And I told the president that I was not fit for this command." },
+      { speaker: 'hooker', text: 'I was going to tell him the same about you, sir.', to: 'burnside' },
       { speaker: 'narrator', text: 'The road to Richmond is open, and it is not yet Christmas.' },
     ],
     confederate: [
-      { speaker: 'longstreet', text: 'They never came closer than forty yards to that wall.' },
-      { speaker: 'narrator', text: 'The night was freezing, and thousands lay on the field. In the morning a young sergeant from South Carolina, Richard Kirkland, climbed over the wall with all the canteens that he could carry, and gave water to his enemies. Nobody fired.' },
+      { speaker: 'longstreet', text: 'The Yankees never came closer than forty yards to our stone wall.' },
+      { speaker: 'narrator', text: 'The night was freezing, and thousands lay on the field. In the morning a young sergeant from South Carolina, Richard Kirkland, climbed over the stone wall with all the canteens that he could carry, and gave water to his enemies. Nobody fired.' },
     ],
   },
 };

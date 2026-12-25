@@ -189,7 +189,7 @@ export const MALVERN_HILL: Scenario = {
   briefing: {
     union: [
       'You command the rear guard of the Army of the Potomac, on the best hill in Virginia.',
-      'Hold the crest, where the Quaker Road crosses it. The guns do the work here. Keep infantry in front of them, and do not be drawn down into the fields.',
+      'Hold the crest, where the Quaker Road crosses it. Your cannon do the work here. Keep infantry in front of them, and do not be drawn down into the fields.',
       'The rebels will come a few brigades at a time. Use the time between to pull your worst-hurt brigades back.',
       'The gunboats on the James fire over the hill, up to 7 tiles, as far as the fields in front of the crest. Beyond 3 tiles they cannot see what they hit, and do a quarter less damage. Move them along the river to where the attack comes.',
       'The Galena comes back up the river on turn 4, with General McClellan. Caldwell comes on turn 7, and Meagher and Sickles on turn 9.',
@@ -199,8 +199,8 @@ export const MALVERN_HILL: Scenario = {
     confederate: [
       'You command Lee\'s army. The enemy has one more hill to stand on, and then the river.',
       'Take the crest, where the Quaker Road crosses it, and be standing on it at nightfall.',
-      'It really went wrong because everybody attacked alone. You need not wait for a yell, and you need not go before you are ready either. Mass in the woods and go together.',
-      'Mahone and Cobb come on turn 4, the rest of Magruder on turns 6 and 8, and Jackson on turn 9. They have all been looking for the Quaker Road. There are two.',
+      "In the real battle Lee's brigades charged up the hill one at a time, each when it heard another one yell, and were shot down one at a time. You need not do that. Gather them in the woods first, and go together.",
+      "Mahone and Cobb come on turn 4, the rest of Magruder's men on turns 6 and 8, and Jackson's on turn 9. They have all been looking for the Quaker Road, and there are two roads of that name.",
       'VICTORY: Hold the crest at nightfall, after turn 12, or break the Union army (reduce it below 10% strength).',
       'DEFEAT: Anything else.',
     ],
@@ -212,10 +212,10 @@ export const MALVERN_HILL: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'The seventh day of the Seven Days. A long bare slope, half a mile of it, and at the top of it a line of cannon, wheel to wheel.', places: ['Malvern Hill'] },
+        { speaker: 'narrator', text: 'The last of the battles that are called the Seven Days. A long bare slope, half a mile of it, and at the top of it a line of Union cannon, wheel to wheel.', places: ['Malvern Hill'] },
         { speaker: 'dhhill', text: 'If General McClellan is there in strength, we had better let him alone.', to: 'relee' },
         { speaker: 'longstreet', text: "Don't get so scared, now that we've got him whipped.", to: 'dhhill' },
-        { speaker: 'hunt', text: 'I have a hundred guns on this hill, General, and a hundred more behind it. I should like somebody to use them on.', to: 'porter', places: ['Malvern Hill'] },
+        { speaker: 'hunt', text: 'I have a hundred guns on this hill, General, and a hundred more behind it. I should like somebody to fire them at.', to: 'porter', places: ['Malvern Hill'] },
       ],
     },
     {
@@ -226,7 +226,7 @@ export const MALVERN_HILL: Scenario = {
         { speaker: 'chilton', text: '"Batteries have been established to rake the enemy\'s line. If it is broken, as is probable, Armistead, who can witness the effect of the fire, has been ordered to charge with a yell. Do the same."', to: 'dhhill' },
         { speaker: 'dhhill', text: 'Fifteen brigades are to attack because they hear one of them shouting? In a battle?', to: 'chilton' },
         { speaker: 'chilton', text: 'It is a very loud brigade, sir.', to: 'dhhill' },
-        { speaker: 'narrator', text: 'He forgot to write down the time.' },
+        { speaker: 'narrator', text: "Colonel Chilton wrote out General Lee's order. He forgot to write the time on it." },
       ],
     },
     {
@@ -234,7 +234,7 @@ export const MALVERN_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'ames', text: 'They bring out one battery at a time, Colonel. We break it, and then they bring out another.', to: 'hunt' },
+        { speaker: 'ames', text: 'The rebels bring out one battery of cannon at a time, Colonel. We smash it, and then they bring out another.', to: 'hunt' },
         { speaker: 'hunt', text: 'Then I see no reason to discourage them.', to: 'ames' },
         { speaker: 'narrator', text: 'Behind the guns, in the loudest place in North America, Lieutenant Haydon of Michigan has gone to sleep.' },
       ],
@@ -244,7 +244,7 @@ export const MALVERN_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3 && !!unit(s, 'c_armistead'),
       lines: [
-        { speaker: 'armistead', text: 'Their skirmishers are too close to our guns. Three regiments, push them back!' },
+        { speaker: 'armistead', text: 'The Union skirmishers are too close to our cannon. Three regiments, push them back!' },
         { speaker: 'armistead', text: 'That went well. Now we are in a ditch halfway up the hill, and I would welcome suggestions.', places: ['Malvern Hill'] },
       ],
     },
@@ -254,8 +254,8 @@ export const MALVERN_HILL: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 4,
       lines: [
         { speaker: 'magruder', text: 'I marched down the Quaker Road, sir, exactly as ordered. My guides have known it since they were boys.', to: 'relee' },
-        { speaker: 'longstreet', text: 'It is the wrong Quaker Road. There are two. I had to ride after him.', to: 'relee' },
-        { speaker: 'magruder', text: 'Where is General Huger? I am to form on his right.' },
+        { speaker: 'longstreet', text: 'It is the wrong Quaker Road. There are two roads of that name. I had to ride after him.', to: 'relee' },
+        { speaker: 'magruder', text: 'Where is General Huger? My men are to line up on the right of his.' },
         { speaker: 'bhuger', text: 'I could not tell you where my brigades are. Somebody else has been giving them orders.', to: 'magruder' },
       ],
     },
@@ -264,7 +264,7 @@ export const MALVERN_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'mcclellan', text: 'I have been down the river to choose our next camp, Porter. It is charming. How is the battle?', to: 'porter', places: ['James River'] },
+        { speaker: 'mcclellan', text: 'I have been down the James River on the gunboat Galena, to choose our next camp, Porter. It is charming. How is the battle?', to: 'porter', places: ['James River'] },
         { speaker: 'porter', text: 'It has begun, sir. Will you come up and command it?', to: 'mcclellan' },
         { speaker: 'mcclellan', text: 'You are doing splendidly. The navy will help.', to: 'porter' },
       ],
@@ -274,8 +274,8 @@ export const MALVERN_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5,
       lines: [
-        { speaker: 'magruder', text: 'An order to advance at once. And here is another one, from Colonel Chilton. That is twice!' },
-        { speaker: 'narrator', text: "The second order was the first one. It was three hours old, and the guns it depended on were wrecks. There was no time on it, so he could not know." },
+        { speaker: 'magruder', text: "An order from General Lee to advance at once. And here is another one, in Colonel Chilton's writing. That is twice!" },
+        { speaker: 'narrator', text: 'The second one was the old order to attack at the yell. It was three hours old, and the Confederate cannon that were to go first had been smashed since. There was no time on it, so General Magruder could not know.' },
         { speaker: 'magruder', text: 'Forward, everybody! Whoever you are!' },
       ],
     },
@@ -284,9 +284,9 @@ export const MALVERN_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'hunt', text: 'The navy has the range, sir.', to: 'porter' },
+        { speaker: 'hunt', text: "The navy's gunboats have found the range, sir.", to: 'porter' },
         { speaker: 'porter', text: 'The range of what?', to: 'hunt' },
-        { speaker: 'hunt', text: 'Us. I am having somebody wave a flag at them.', to: 'porter' },
+        { speaker: 'hunt', text: 'Of us. I am having somebody wave a flag at them, to make them stop.', to: 'porter' },
       ],
     },
     {
@@ -294,7 +294,7 @@ export const MALVERN_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'gordon', text: 'The men are building huts for the night, General. Nobody has yelled.', to: 'dhhill' },
+        { speaker: 'gordon', text: "The men are building huts for the night, General. Nobody has heard General Armistead's men yell.", to: 'dhhill' },
         { speaker: 'dhhill', text: 'Listen. That is a yell. That must be the general advance. Bring up your brigades as soon as possible and join in it!', to: 'gordon' },
       ],
     },
@@ -303,7 +303,7 @@ export const MALVERN_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
-        { speaker: 'couch', text: 'Lie down behind the guns, and let them do the talking. When they stop to load, stand up.', to: 'butterfield' },
+        { speaker: 'couch', text: 'Lie down behind the cannon, and let them do the talking. When the gunners stop to load, stand up and fire.', to: 'butterfield' },
         { speaker: 'butterfield', text: 'I shall write the men a bugle call for it.', to: 'couch' },
       ],
     },
@@ -312,7 +312,7 @@ export const MALVERN_HILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 8,
       lines: [
-        { speaker: 'magruder', text: 'I have asked General Ransom for help three times. He is very sorry. He takes orders only from you.', to: 'bhuger' },
+        { speaker: 'magruder', text: 'I have asked General Ransom for help three times. He is very sorry. He belongs to your division, and says that he takes orders only from you.', to: 'bhuger' },
         { speaker: 'bhuger', text: 'Quite right too. ...Oh, very well. He may go.', to: 'magruder' },
       ],
     },
@@ -349,7 +349,7 @@ export const MALVERN_HILL: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 5 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'hunt', text: 'We are down to canister, sir, and they are still coming.', to: 'porter' },
+        { speaker: 'hunt', text: 'We have nothing left to fire but canister, which is only good up close, sir. And the rebels are still coming.', to: 'porter' },
         { speaker: 'porter', text: 'Hold until dark. It cannot be long now.', to: 'hunt' },
       ],
     },
@@ -375,7 +375,7 @@ export const MALVERN_HILL: Scenario = {
       { speaker: 'narrator', text: 'The army left the hill that night. At sunrise the slope was covered with men, and many of them were still alive, and moving. The battle had cost more than eight thousand men, and nearly two thirds of them were Lee\'s.' },
     ],
     confederate: [
-      { speaker: 'relee', text: 'The hill is ours, and the river is behind them.', to: 'longstreet', places: ['Malvern Hill', 'James River'] },
+      { speaker: 'relee', text: 'The hill is ours, and the Union army has nothing behind it but the James River.', to: 'longstreet', places: ['Malvern Hill', 'James River'] },
       { speaker: 'dhhill', text: 'It took everything we had, sir. I counted them going up. I do not care to count them now.', to: 'relee' },
       { speaker: 'chilton', text: 'I believe the order was quite clear, taken as a whole.', to: 'dhhill' },
     ],
