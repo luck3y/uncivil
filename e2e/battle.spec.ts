@@ -443,7 +443,10 @@ test('a random battle can be set up, fought, and made again on another map with 
   await game.press('Play game');
   await game.press('Select battle');
   await game.at('select');
-  await game.press('Random battle');
+  await game.sees('Main menu');
+  expect(await game.shows('Random battle')).toBe(false); // not offered for now (OFFERS_RANDOM), but one that was saved still opens
+  await game.page.evaluate(() => window.__game!.scene.getScene('select').scene.start('select', { battle: 'random-1' }));
+  await game.sees('Make another');
   await game.press('Custom');
   const box = game.page.getByRole('dialog', { name: 'Custom battle' });
   const pick = (name: string, value: string) => box.getByLabel(name, { exact: true }).selectOption({ label: value });

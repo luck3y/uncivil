@@ -6,7 +6,7 @@ import { createGame } from '../engine/rules';
 import type { GameState, Scenario, Side, Unit, UnitType } from '../engine/types';
 import { forcesOf, type Officer } from '../scenario/forces';
 import { BATTLES, type PlayMode } from '../scenario/index';
-import { isRandomBattle, newRandomSeed, randomBattleById, randomBattleId, readRandomId, type Custom } from '../scenario/random';
+import { isRandomBattle, newRandomSeed, OFFERS_RANDOM, randomBattleById, randomBattleId, readRandomId, type Custom } from '../scenario/random';
 import { conditions } from '../scenario/conditions';
 import { whereFought } from '../scenario/states';
 import { drawTerrain, makeUnitIcon } from '../ui/draw';
@@ -31,7 +31,7 @@ const ROW_X = LIST.x + 16;
 const ROW_Y = LIST.y + 16;
 const ROW_W = LIST.w - 74; // leaves room for the scrollbar
 const ROW_H = 39;
-const ROWS = 12;
+const ROWS = OFFERS_RANDOM ? 12 : 13; // one more where the button would be
 /** How far a finger or the mouse moves before it is dragging the list, and not picking a battle. */
 const DRAG = 10;
 
@@ -142,7 +142,7 @@ export class SelectScene extends Phaser.Scene {
     this.finderAt = { x: 32, y: 18, w: 290, h: 44 };
     this.finder.button(LIST.x + LIST.w - 44, 18, 44, 44);
     const under = ROW_Y + ROWS * ROW_H + 12;
-    makeButton(this, ROW_X, under, LIST.w - 32, 44, 'Random battle', () => this.pick(BATTLES.length), { look: 'blue' });
+    if (OFFERS_RANDOM) makeButton(this, ROW_X, under, LIST.w - 32, 44, 'Random battle', () => this.pick(BATTLES.length), { look: 'blue' });
     this.randomMark = this.add.rectangle(ROW_X, under, LIST.w - 32, 44).setOrigin(0).setStrokeStyle(4, 0xf0b92c);
     makeButton(this, LIST.x, GAME_H - 64, 160, 46, 'Main menu', () => this.scene.start('title'));
     onAction(this, 'back', () => this.asking || (this.finder.open ? this.finder.close() : this.scene.start('title')));
@@ -168,11 +168,11 @@ export class SelectScene extends Phaser.Scene {
     this.phonePage(() => {
       this.heading = phoneBar(this, phone, 'Select battle', { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [
         { label: '', w: 78, picture: 'magnifier', go: () => this.finder.toggle() },
-        { label: 'Random battle', w: 250, look: 'blue', go: () => this.pickPhone(BATTLES.length, phone) },
+        ...(OFFERS_RANDOM ? [{ label: 'Random battle', w: 250, look: 'blue' as const, go: () => this.pickPhone(BATTLES.length, phone) }] : []),
         { label: 'Options', w: 232, picture: 'gear', go: () => this.phoneOptions() },
       ]);
       // over the name of the page
-      this.finderAt = { x: phone.left + 220, y: 13, w: phone.w - 220 - 10 - 232 - 250 - 78 - 3 * 12, h: 58 };
+      this.finderAt = { x: phone.left + 220, y: 13, w: phone.w - 220 - 10 - 232 - (OFFERS_RANDOM ? 250 + 12 : 0) - 78 - 2 * 12, h: 58 };
       const x = phone.left + 10;
       const w = phone.w - 20;
       const h = PHONE_BOTTOM - PHONE_TOP;
@@ -409,7 +409,7 @@ export class SelectScene extends Phaser.Scene {
   /** Show a battle on the right, and bring it into view on the left. The number after the last is the random one. */
   private pick(i: number) {
     this.picked = i;
-    this.randomMark.setVisible(i >= BATTLES.length);
+    this.randomMark.setVisible(OFFERS_RANDOM && i >= BATTLES.length);
     const at = this.list.indexOf(i);
     if (at >= 0 && at < this.top) this.bar.scrollTo(at);
     else if (at >= this.top + ROWS) this.bar.scrollTo(at - ROWS + 1);
