@@ -27,6 +27,7 @@ interface Sound {
 const SOUNDS: Record<string, Sound> = {
   gallop: { text: 'A troop of horses at full gallop on turf, low rumbling thunder of hooves, deep and muffled. Dry close-up recording, no echo, no reverb, no room sound, no music, no voices.', dur: 4, loop: true },
   steamer: { text: 'A small steam paddle gunboat under way, slow engine beat, paddlewheel churning water, close. No music, no voices, no horn.', dur: 4, loop: true },
+  train: { text: 'An 1860s wood-burning steam locomotive: one short whistle, then slow heavy chuffing as it rolls along, fading out. No music, no voices.', dur: 4 },
   splash: { text: 'Soldiers stepping into a shallow creek, one short splash of water. No voices.', dur: 1 },
   volley: { text: `A large regiment fires one ragged volley of black powder muskets, dozens of shots within a second, echo rolling off the hills. ${FIELD}`, dur: 2.5, takes: 2 },
   skirmish: { text: `A handful of black powder muskets fire a few scattered shots within a second, short echo. ${FIELD}`, dur: 2, takes: 2 },

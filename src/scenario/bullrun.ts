@@ -183,13 +183,20 @@ export const BULL_RUN: Scenario = {
       units: [{ id: 'u_marines', side: 'union', type: 'infantry', name: 'Marine Battalion (Reynolds)', leader: 'Maj. John G. Reynolds', x: 7, y: 1, hp: 24 }],
     },
     {
-      turn: 5, side: 'confederate',
-      units: [{ id: 'c_smith', side: 'confederate', type: 'infantry', name: '4th Brigade (Kirby Smith)', leader: 'Brig. Gen. E. Kirby Smith', x: 0, y: 13 }],
+      // off the train at Manassas Junction: closer to the fight than the edge of the map, so a turn later than when they came from there
+      turn: 6, side: 'confederate',
+      units: [{ id: 'c_smith', side: 'confederate', type: 'infantry', name: '4th Brigade (Kirby Smith)', leader: 'Brig. Gen. E. Kirby Smith', x: 8, y: 12 }],
     },
     {
       turn: 7, side: 'confederate',
       units: [{ id: 'c_early', side: 'confederate', type: 'infantry', name: '6th Brigade (Early)', leader: 'Col. Jubal Early', x: 0, y: 12 }],
     },
+  ],
+
+  // Hampton's train and Kirby Smith's: each stops short of the junction on the turn its men get off, and backs out again
+  trains: [
+    { side: 'confederate', y: 13, stops: [{ turn: 0, x: 3 }, { turn: 1, x: 6 }, { turn: 2, x: 9 }, { turn: 3, x: null }] },
+    { side: 'confederate', y: 13, stops: [{ turn: 4, x: 2 }, { turn: 5, x: 5 }, { turn: 6, x: 9 }, { turn: 7, x: null }] },
   ],
 
   characters: [
@@ -224,7 +231,7 @@ export const BULL_RUN: Scenario = {
         "Tyler's division faces the Stone Bridge. Keep the Confederates there busy, or fight your way across.",
         'VICTORY: Seize Henry House Hill or Manassas Junction with infantry (capturing takes two or more turns), or break the Confederate army.',
         'DEFEAT: If you fail to win within 14 turns, or lose 61% of your strength, then your army will flee the field and you will lose.',
-        "Watch the bottom left of the map. General Johnston's Confederate brigades are coming by train, and march in from there.",
+        "Watch the railroad at the bottom of the map. Trains bring fresh Confederate brigades in from the left to Manassas Junction, on turns 2 and 6. One more brigade marches in from the bottom left on turn 7.",
       ],
     confederate:
       [
@@ -233,7 +240,7 @@ export const BULL_RUN: Scenario = {
         'The brigades of Bee, Bartow and Jackson wait in reserve. Others guard the fords further down Bull Run, far from the fight. Move them to the left of the map in time.',
         'VICTORY: Hold Henry House Hill and Manassas Junction for 14 turns, or break the Union army (reduce it below 39% strength).',
         'DEFEAT: Lose Henry House Hill or Manassas Junction, or fall below 20% strength.',
-        'Reinforcements arrive by rail at Manassas Junction and from the west on turns 2, 5 and 7. A small garrison guards the junction itself.',
+        'Reinforcements arrive by train at Manassas Junction on turns 2 and 6, and on foot from the bottom left on turn 7. A small garrison guards the junction itself.',
       ],
   },
 
@@ -364,13 +371,21 @@ export const BULL_RUN: Scenario = {
       ],
     },
     {
+      id: 'train',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 5,
+      lines: [
+        { speaker: 'tyler', text: 'There is a train on the railroad, General, going to Manassas Junction. Its cars are full of Confederate soldiers.', places: ['Manassas Junction'] },
+        { speaker: 'mcdowell', text: "Those are more of Johnston's men. We must take Henry House Hill before they can march to it.", places: ['Henry House'] },
+      ],
+    },
+    {
       id: 'kirby_smith',
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && !!unit(s, 'c_smith'),
       lines: [
         { speaker: 'johnston', text: 'The last of my army from the Shenandoah Valley is off the trains. General Smith, march to the left, toward the sound of the firing.' },
         { speaker: 'kirbysmith', text: 'My men have been on the train all night, but they are ready.' },
-        { speaker: 'mcdowell', text: "There is dust to the southwest, the kind that marching men raise. Are they ours or the enemy's? Find out, now!" },
       ],
     },
     {
@@ -380,6 +395,7 @@ export const BULL_RUN: Scenario = {
       lines: [
         { speaker: 'early', text: "The Sixth Brigade is here, General. We've marched all the way from the lower fords. Point us at the Union flank." },
         { speaker: 'beauregard', text: 'Go past Chinn Ridge, Colonel. Get around the right end of the Union line and hit it hard.' },
+        { speaker: 'mcdowell', text: "There is dust to the southwest, the kind that marching men raise. Are they ours or the enemy's? Find out, now!" },
       ],
     },
     {

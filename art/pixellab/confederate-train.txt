@@ -1,0 +1,5 @@
+Confederate troop train
+=======================
+
+A locomotive, its tender and one and a half boxcars with Confederate soldiers, facing right. Made with PixelLab's
+create_image_pro_flash (176x44, seed 11). build_train.py makes the train in the game from it. No season.

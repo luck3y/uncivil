@@ -296,6 +296,12 @@ export class SfxSynth {
     this.bugle(at, [[67, 0.13], [67, 0.13], [72, 0.26], [67, 0.13], [72, 0.13], [76, 0.45]]);
   }
 
+  /** A train rolls along the railroad: its whistle, then its engine. */
+  train(at: number) {
+    if (this.clip('train', at, 0.4)) return;
+    for (let i = 0; i < 7; i++) this.noise(at + i * 0.32, 0.2, 0.25, { type: 'bandpass', freq: 480, q: 1, attack: 0.03 });
+  }
+
   /** A short bugle call for a player's turn; plain drum taps for the computer's. */
   turn(at: number, human: boolean) {
     if (this.clip(human ? 'turn-human' : 'turn-computer', at, human ? 0.3 : 0.5)) return;

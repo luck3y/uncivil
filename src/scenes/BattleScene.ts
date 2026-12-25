@@ -105,6 +105,7 @@ import { isRandomBattle } from '../scenario/random';
 import { evaluate } from '../engine/eval';
 import type { Film } from '../ui/film';
 import { makeOutlook, type Outlook } from '../ui/outlook';
+import { Trains } from '../ui/train';
 import { floatBalloon, type Balloon } from '../ui/balloon';
 import { flameSprite, hasEffects, playEffect } from '../ui/effects';
 import { flameSize, flamesOn } from '../ui/flames';
@@ -636,6 +637,7 @@ export class BattleScene extends Phaser.Scene {
     this.showFlags = makeFlags(this);
     this.flagsShown.clear();
     this.flagTween = null;
+    this.trains = new Trains(this, this.add.container(0, 0));
     this.overlay = this.add.graphics();
     this.marchLabels = this.add.container(0, 0);
     this.unitLayer = this.add.container(0, 0);
@@ -2006,6 +2008,8 @@ export class BattleScene extends Phaser.Scene {
   private dialogHidden = new Set<Phaser.GameObjects.GameObject>();
   /** Professor Lowe's, while it is over the map. */
   private balloon: Balloon | null = null;
+  /** Those that bring reinforcements. */
+  private trains!: Trains;
 
   private makePhoneView(): PhoneView {
     const waiting = () => !!this.lesson && !this.dialogResolve && this.mode === 'idle' && !this.unitTask && !this.lookTask;
@@ -2755,6 +2759,8 @@ export class BattleScene extends Phaser.Scene {
       this.lastSeen.set(u.id, { x: u.x, y: u.y });
     }
     this.drawArrivals();
+    const still = this.testing || this.instant();
+    if (this.trains.update(this.state, still) && !this.player) sfx.play((s, t) => s.train(t));
     this.drawCrabs();
     this.drawFires();
     this.raiseFlags();

@@ -21,6 +21,7 @@ import { cameoShown, crabCameo, CRAB_FACE, loadCrab } from '../ui/crab';
 import { dreamWhenIdle } from '../ui/crabDream';
 import { crabSeen, getCrabby, watchCrabby } from '../ui/settings';
 import { loadSoldiers } from '../ui/figures';
+import { loadTrains } from '../ui/train';
 import { loadPortraits } from '../ui/portraits';
 import { loadCrabBar } from '../ui/crabBar';
 import { loadMedals } from '../ui/medal';
@@ -70,6 +71,7 @@ export class TitleScene extends Phaser.Scene {
   preload() {
     loadMapTiles(this);
     loadSoldiers(this);
+    loadTrains(this);
     loadEffects(this);
     loadFlags(this);
     loadSilhouettes(this);

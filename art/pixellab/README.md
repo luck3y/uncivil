@@ -55,6 +55,9 @@ Union figures face left in the game, Confederate ones right. The cut-out figures
 thing for the top bar, made with `create_image_pro_flash` (88x48, seed 23). `build_time_dial.py` gives it a sky for the day, for dawn and
 dusk, and for the night. The game draws the hand, the sun and the moon.
 
+`confederate-train.png` is the train at First Bull Run, made by Claude with `create_image_pro_flash`. `build_train.py` gives it a second
+whole car in the place of half a one.
+
 `effects-sheet.png` has muskets, cannon, an explosion, dirt, dust, a splash and sabers in 64x64 cells. The game uses
 the whole sheet, from `src/assets/effects`.
 

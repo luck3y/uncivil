@@ -102,10 +102,15 @@ describe('a replay from before night fell', () => {
 describe('a replay from before the weather changed', () => {
   const record = (id: string) => new Recorder(start(findBattle(id)!, 'standard', 1), { battle: id, mode: 'watch', annihilation: false, advanced: [], build: 'test' }).finish(null, 1);
 
+  it('has Kirby Smith come in from the edge of the map at First Bull Run, before there was a train', () => {
+    const smith = [11, 12].map((fires) => new Player({ ...record('bull-run-1861'), fires: fires as Replay['fires'] }).begin()!.scenario).map((b) => [b.trains?.length, ...b.reinforcements.filter((w) => w.units[0].id === 'c_smith').map((w) => [w.turn, w.units[0].x, w.units[0].y])]);
+    expect(smith).toEqual([[undefined, [5, 0, 13]], [2, [6, 8, 12]]]);
+  });
+
   it('has none, and one of today has the same as the battle', () => {
     for (const id of ['atlanta-1864', randomBattleId(3)]) {
       const r = record(id);
-      expect(r.fires).toBe(11);
+      expect(r.fires).toBe(12);
       expect(new Player(r).begin()!.sky).toEqual(start(findBattle(id)!, 'standard', 1).sky);
       expect(new Player({ ...r, fires: 6 }).begin()!.sky).toBeUndefined();
     }

@@ -277,8 +277,8 @@ export const BULL_RUN_HISTORY: ScenarioHistory = {
 
     // ---- Confederate: the late arrivals ----
     c_smith: { track: [
-      { turn: 5, x: 0, y: 13, note: "Still on the railroad. Smith is leading Elzey's brigade, since his own isn't organized yet." },
-      { turn: 10, x: 2, y: 12, note: 'Off the train and marching fast, about six miles, toward the firing.' },
+      { turn: 6, x: 8, y: 12, note: "Off the train at Manassas Junction. Smith is leading Elzey's brigade, since his own isn't organized yet." },
+      { turn: 10, x: 2, y: 12, note: 'Marching fast, about six miles, toward the firing.' },
       { turn: 11, x: 2, y: 10, note: 'Nears the open Union flank. Smith is shot from his horse and Elzey takes over.' },
       { turn: 12, x: 2, y: 9, note: "Elzey strikes Howard's brigade on Chinn Ridge." },
       { turn: 13, x: 3, y: 8, note: 'Sweeps over the ridge as the Union right dissolves.' },
