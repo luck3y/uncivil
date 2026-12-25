@@ -113,3 +113,17 @@ test.describe('on a phone', () => {
   test('every screen opens and goes back to the menu', async ({ game }) => everyScreen(game));
   test('a color filter is chosen from its list', async ({ game }) => colorFilter(game, true));
 });
+
+test('Fort Sumter can only be led as the Union, or watched', async ({ game }) => {
+  await game.press('Play game');
+  await game.press('Select battle');
+  await game.at('select');
+  await game.press(/First Bull Run/);
+  for (const way of ['Command the Union', 'Command the Confederacy', 'Two players (same screen)', 'Watch the computer play']) await game.sees(way);
+  await game.press(/^1\. Fort Sumter/);
+  await expect.poll(() => game.shows('Command the Confederacy')).toBe(false);
+  expect(await game.shows('Two players (same screen)')).toBe(false);
+  await game.sees('Watch the computer play');
+  await game.press('Command the Union');
+  await game.at('battle');
+});

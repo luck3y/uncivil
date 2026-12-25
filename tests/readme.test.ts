@@ -35,7 +35,7 @@ it('says what is different in the Confederate campaigns, and is right about it',
   expect(of('confederate-tennessee-1')).toEqual(['Fort Donelson', 'Shiloh', 'Perryville', 'Stones River']);
   expect([of('confederate-tennessee-2')[0], of('confederate-tennessee-2').at(-1)]).toEqual(['Chickamauga', 'Atlanta']);
   expect([of('confederate-tennessee-3')[0], of('confederate-tennessee-3').at(-1)]).toEqual(['Jonesborough', 'Bentonville']);
-  expect(of('confederate-coast')).toEqual(['Fort Sumter', ...without('navy', 'New Orleans')]);
+  expect(of('confederate-coast')).toEqual(without('navy', 'New Orleans'));
   expect(of('confederate-valley')).toEqual(of('valley'));
   expect(of('confederate-far-west')).toEqual(of('far-west'));
   expect(PLANS.filter((p) => p.side === 'confederate')).toHaveLength(11);

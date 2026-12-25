@@ -265,10 +265,10 @@ export const PLANS: Plan[] = [
     army: 'The coast',
     numeral: '',
     side: 'confederate',
-    battles: ['fort-sumter-1861', 'hampton-roads-1862', 'galveston-1863', 'fort-wagner-1863', 'olustee-1864', 'mobile-bay-1864', 'fort-fisher-1865'],
+    battles: ['hampton-roads-1862', 'galveston-1863', 'fort-wagner-1863', 'olustee-1864', 'mobile-bay-1864', 'fort-fisher-1865'],
     map: 'coast',
     aside: true,
-    about: 'The first shot of the war is fired across Charleston harbor. After that the whole Union navy comes, and there are three thousand miles of coast to hold, with sand, torpedoes, and a few ironclads that hardly steer.',
+    about: 'The whole Union navy is coming, and there are three thousand miles of coast to hold, with sand, torpedoes, and a few ironclads that hardly steer.',
     ending: 'In the real war Fort Fisher fell in January 1865, and with it the last port that fed the army of Lee. Galveston held out until June. The Union general who landed there announced, on June 19, that all slaves were free.',
   },
   {
@@ -292,7 +292,7 @@ export const PLANS: Plan[] = [
     battles: null,
     map: 'war',
     aside: true,
-    about: "All of one side's campaigns in turn, from Fort Sumter to Appomattox. They are the same campaigns as in the list, so one that you have finished counts here, and starting one over takes it back out.",
+    about: "All of one side's campaigns in turn, from 1861 to Appomattox. They are the same campaigns as in the list, so one that you have finished counts here, and starting one over takes it back out.",
     ending: SURRENDER,
     surrender: true,
   },
@@ -300,17 +300,20 @@ export const PLANS: Plan[] = [
 
 /**
  * The whole war as each side fights it: its armies' campaigns one after another, by the date of their first battles, except
- * that the one that ends at Appomattox comes last. Between them they have every battle once.
+ * that the one that ends at Appomattox comes last. Between them they have every battle once, but Fort Sumter only for the Union (Scenario.onlySide).
  */
 export const WAR_ORDER: Record<Side, string[]> = {
   union: ['potomac-1', 'far-west', 'tennessee-1', 'navy', 'valley', 'potomac-2', 'tennessee-2', 'cumberland', 'sherman', 'potomac-3'],
-  confederate: ['confederate-coast', 'virginia-1', 'confederate-far-west', 'mississippi-1', 'confederate-tennessee-1', 'confederate-valley', 'virginia-2', 'mississippi-2', 'confederate-tennessee-2', 'confederate-tennessee-3', 'virginia-3'],
+  confederate: ['virginia-1', 'confederate-far-west', 'mississippi-1', 'confederate-tennessee-1', 'confederate-coast', 'confederate-valley', 'virginia-2', 'mississippi-2', 'confederate-tennessee-2', 'confederate-tennessee-3', 'virginia-3'],
 };
 
 export const planOf = (id: string): Plan => PLANS.find((p) => p.id === id) ?? PLANS[PLANS.length - 1];
 
 /** The campaigns that a side can lead: its armies', and the whole war. */
 export const plansFor = (side: Side): Plan[] => PLANS.filter((p) => !p.side || p.side === side);
+
+/** The battles of a campaign that a side can lead: without Fort Sumter for the Confederates. All of them when nobody leads. */
+export const battlesFor = (id: string, side: Side | null | undefined): Scenario[] => battlesIn(id).filter((b) => !b.onlySide || !side || b.onlySide === side);
 
 /** The battles of a campaign by date, without any that are not in the game yet. */
 export const battlesIn = (id: string): Scenario[] => {

@@ -3,7 +3,7 @@
 import { own } from './profiles';
 import type { BattleRecord } from './campaign';
 import { campaignOf, campaigns, finishedAs, nextBattle, standing, type Campaign } from './campaign';
-import { battlesIn, PLANS } from './scenario/campaigns';
+import { battlesFor, PLANS } from './scenario/campaigns';
 import type { Side } from './engine/types';
 import { BATTLES, TUTORIAL } from './scenario/index';
 
@@ -272,7 +272,7 @@ export const starsFor = (battle: string, side?: Side): number => Math.max(0, ...
  * a star. It gets better as the battles' medals do. No stars until the campaign is finished.
  */
 export function campaignMedal(plan: string, side: Side): { stars: number; average: number; finished: boolean } {
-  const battles = battlesIn(plan);
+  const battles = battlesFor(plan, side);
   const sum = battles.reduce((n, b) => n + starsFor(b.id, side), 0);
   const finished = finishedAs(plan, side);
   return { stars: finished && sum ? Math.max(1, Math.floor(sum / battles.length)) : 0, average: sum / battles.length, finished };

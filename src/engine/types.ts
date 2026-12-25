@@ -288,6 +288,8 @@ export interface Scenario {
   map: string[];
   /** In a replay from before the map was changed: a name for the map as it was (replay.ts). */
   oldMap?: string;
+  /** The only side a player can lead: the other is the computer's, and two players cannot share the battle. */
+  onlySide?: Side;
   /** The top left tile of Fort Sumter, which has a picture of its own, 5 by 4 tiles. */
   fortSumter?: Point;
   /** The wide water is the sea: sandy beaches and surf, wharves and trestles over the water, and brick forts. */

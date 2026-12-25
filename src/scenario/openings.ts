@@ -141,8 +141,8 @@ export const OPENINGS: Record<string, Shot[]> = {
     { place: 'road', text: 'He has a few thousand men, and is to keep as many Yankees busy as he can, so that they do not go to Richmond.', columns: [foot('confederate', 1, 11)], with: ['rain'] },
   ],
   'confederate-coast': [
-    { place: 'harbor', text: 'Charleston, April 1861. People are on their rooftops, to see the guns fire at Fort Sumter. General Beauregard learned gunnery from the man who commands it.', columns: [], with: ['night'] },
-    { place: 'harbor', text: 'Beyond Charleston lie some 3,500 miles of coast. The Union has a navy to close them, and is buying anything that floats.', columns: [boats('union', -1, 'gunboat', 'gunboat', 'gunboat')] },
+    { place: 'harbor', text: 'Norfolk, March 1862. The war began in a harbor, at Fort Sumter, a year ago. Now a ship covered in iron is about to leave another one, and nobody knows whether she can steer.', columns: [boats('confederate', 1, 'ironclad')], with: ['night'] },
+    { place: 'harbor', text: 'From Virginia to Texas there are some 3,500 miles of coast. The Union has a navy to close them, and is buying anything that floats.', columns: [boats('union', -1, 'gunboat', 'gunboat', 'gunboat')] },
     { place: 'harbor', text: 'The Confederacy has hardly a ship. It will have to do with sand, with torpedoes, and with iron taken from its own railroads.', columns: [boats('confederate', 1, 'ironclad')], with: ['rain'] },
   ],
   'confederate-far-west': [
@@ -175,11 +175,11 @@ export const HANDOVERS: Record<string, Shot> = {
   'potomac-3': { place: 'camp', text: 'One army is left, and one story. Go back to the spring of 1864 once more. This is how it ends.', columns: [foot('union', -1, 11)], with: ['night'] },
 
   // ---- the Confederacy ----
-  'virginia-1': { place: 'road', text: 'Charleston will be watching the sea for four years. Go back to the first summer of the war, when most of the army still thinks that it will be over by the fall.', columns: [foot('confederate', 1, 10)] },
   'confederate-far-west': { place: 'prairie', text: 'News from Virginia takes a while to reach Missouri. It is August 1861 there. Sterling Price has an army, if not a gun for every man in it.', columns: [foot('confederate', -1, 7)] },
   'mississippi-1': { place: 'river', text: 'East of Missouri runs the biggest river of them all. It is February 1862, and the Yankees have noticed the river too.', columns: [boats('confederate', 1, 'gunboat')], with: ['rain'] },
   'confederate-tennessee-1': { place: 'winter', text: 'The river has its defenders, and the land beside it has an army of its own. It is still February 1862, and that army is on its way to Fort Donelson.', columns: [foot('confederate', 1, 9)], with: ['snow'] },
-  'confederate-valley': { place: 'valley', text: 'Far from Tennessee, in the spring of 1862, a strict professor is marching his men up and down a valley in Virginia. He has not told them why.', columns: [foot('confederate', -1, 9)] },
+  'confederate-coast': { place: 'harbor', text: 'All the rivers run down to the sea, and so does the story. It is March 1862, and at Norfolk they have put an iron roof on a burnt ship.', columns: [boats('confederate', 1, 'ironclad')] },
+  'confederate-valley': { place: 'valley', text: 'Leave the sea, and go back to the spring of 1862. A strict professor is marching his men up and down a valley in Virginia. He has not told them why.', columns: [foot('confederate', -1, 9)] },
   'virginia-2': { place: 'road', text: 'Back over the Blue Ridge, and back to September 1862. Lee has an army of his own now, and would like to see what Maryland is like.', columns: [foot('confederate', 1, 8, ['confederate-artillery', null])] },
   'mississippi-2': { place: 'bluff', text: 'Lee went north, and came home again, twice. On the Mississippi it is still September 1862, and Vicksburg still looks down on the river.', columns: [boats('union', -1, 'ironclad')], with: ['guns'] },
   'confederate-tennessee-2': { place: 'mountains', text: 'The war leaves the river and climbs into the mountains. It is September 1863, and Braxton Bragg would like his generals to like him. They do not.', columns: [horse('confederate', 1, 4)] },

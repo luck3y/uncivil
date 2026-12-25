@@ -5,7 +5,7 @@ import { UNIT_STATS } from '../engine/data';
 import { createGame } from '../engine/rules';
 import type { GameState, Scenario, Side, Unit, UnitType } from '../engine/types';
 import { forcesOf, type Officer } from '../scenario/forces';
-import { BATTLES, type PlayMode } from '../scenario/index';
+import { BATTLES, findBattle, type PlayMode } from '../scenario/index';
 import { isRandomBattle, newRandomSeed, OFFERS_RANDOM, randomBattleById, randomBattleId, readRandomId, type Custom } from '../scenario/random';
 import { conditions } from '../scenario/conditions';
 import { whereFought } from '../scenario/states';
@@ -39,6 +39,8 @@ const DRAG = 10;
 const DETAIL = { x: 424, y: 144, right: 1226, bottom: 462 };
 const TABS = { map: 'The map', armies: 'Armies and commanders' } as const;
 /** The chain of command: where its rows start, how high they are, and how many fit. */
+/** The buttons that begin a battle as one side. */
+const COMMAND = { union: { label: 'Command the Union', look: 'blue' }, confederate: { label: 'Command the Confederacy', look: 'red' } } as const;
 const CHAIN = { y: 246, row: 36, rows: 6 };
 const PRESENCE: Record<Officer['presence'], string> = { present: '#2f6b2a', coming: '#8a5a12', offsite: '#8a8069' };
 
@@ -280,8 +282,13 @@ export class SelectScene extends Phaser.Scene {
       const small = Math.round(w * 0.2);
       const large = (w - 2 * small - 3 * gap) / 2;
       const start = this.starter(battle.id);
-      makeButton(this, x, by, large, 70, 'Command the Union', () => start('union'), { look: 'blue', fontSize: 25 });
-      makeButton(this, x + large + gap, by, large, 70, 'Command the Confederacy', () => start('confederate'), { look: 'red', fontSize: 25 });
+      if (battle.onlySide) {
+        makeButton(this, x, by, w - small - gap, 70, COMMAND[battle.onlySide].label, () => start(battle.onlySide!), { look: COMMAND[battle.onlySide].look, fontSize: 25 });
+        makeButton(this, x + w - small, by, small, 70, 'Watch', () => start('watch'), { fontSize: 23 });
+        return;
+      }
+      makeButton(this, x, by, large, 70, COMMAND.union.label, () => start('union'), { look: 'blue', fontSize: 25 });
+      makeButton(this, x + large + gap, by, large, 70, COMMAND.confederate.label, () => start('confederate'), { look: 'red', fontSize: 25 });
       makeButton(this, x + 2 * (large + gap), by, small, 70, 'Two players', () => start('hotseat'), { fontSize: 23 });
       makeButton(this, x + 2 * (large + gap) + small + gap, by, small, 70, 'Watch', () => start('watch'), { fontSize: 23 });
     });
@@ -576,8 +583,14 @@ export class SelectScene extends Phaser.Scene {
     const start = this.starter(id);
     const bw = 393;
     const right = x + bw + 16;
-    layer.add(makeButton(this, x, 484, bw, 64, 'Command the Union', () => start('union'), { look: 'blue', fontSize: 20 }));
-    layer.add(makeButton(this, right, 484, bw, 64, 'Command the Confederacy', () => start('confederate'), { look: 'red', fontSize: 20 }));
+    const only = findBattle(id)?.onlySide;
+    if (only) {
+      layer.add(makeButton(this, x, 484, 2 * bw + 16, 64, COMMAND[only].label, () => start(only), { look: COMMAND[only].look, fontSize: 20 }));
+      layer.add(makeButton(this, x, 562, 2 * bw + 16, 52, 'Watch the computer play', () => start('watch')));
+      return;
+    }
+    layer.add(makeButton(this, x, 484, bw, 64, COMMAND.union.label, () => start('union'), { look: 'blue', fontSize: 20 }));
+    layer.add(makeButton(this, right, 484, bw, 64, COMMAND.confederate.label, () => start('confederate'), { look: 'red', fontSize: 20 }));
     layer.add(makeButton(this, x, 562, bw, 52, 'Two players (same screen)', () => start('hotseat')));
     layer.add(makeButton(this, right, 562, bw, 52, 'Watch the computer play', () => start('watch')));
   }

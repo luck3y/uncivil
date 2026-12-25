@@ -52,6 +52,7 @@ export const FORT_SUMTER: Scenario = {
     '.f..wwwwf..f..fwwwwwww',
     'f..fwwww..f..f..wwwwww',
   ],
+  onlySide: 'union',
   fortSumter: { x: 9, y: 5 },
   coast: true,
   labels: [

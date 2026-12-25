@@ -126,14 +126,14 @@ describe('battle medals', () => {
 describe('the whole war, one campaign after another', () => {
   const SIDES = ['union', 'confederate'] as const;
 
-  it("has each of a side's campaigns once, every battle once, and goes forward in time from opening to opening", () => {
+  it("has each of a side's campaigns once, every battle that side can lead once, and goes forward in time from opening to opening", () => {
     for (const side of SIDES) {
       const order = WAR_ORDER[side];
       expect([...order].sort()).toEqual(PLANS.filter((p) => p.side === side).map((p) => p.id).sort());
-      expect(order.flatMap((id) => battlesIn(id).map((b) => b.id)).sort()).toEqual(BATTLES.map((b) => b.id).sort());
+      expect(order.flatMap((id) => battlesIn(id).map((b) => b.id)).sort()).toEqual(BATTLES.filter((b) => side === 'union' || b.id !== 'fort-sumter-1861').map((b) => b.id).sort());
       const starts = order.slice(0, -1).map((id) => whenFought(battlesIn(id)[0]));
       expect(starts).toEqual([...starts].sort((a, b) => a - b));
-      expect(battlesIn(order[0])[0].id).toBe('fort-sumter-1861');
+      expect(battlesIn(order[0])[0].id).toBe(side === 'union' ? 'fort-sumter-1861' : 'bull-run-1861');
       expect(PLANS.find((p) => p.id === order.at(-1))?.surrender).toBe(true);
       // an opening for each, and a scene that leads to all but the first
       for (const id of order) expect(OPENINGS[id]?.length, id).toBeGreaterThan(0);
@@ -154,10 +154,10 @@ describe('the whole war, one campaign after another', () => {
         awardCampaign(campaignOf(id)!);
       });
       expect(warStep(side)).toBeNull();
-      expect(standing(warSoFar(side)!)).toMatchObject({ winner: side, points: { [side]: 183 } });
+      expect(standing(warSoFar(side)!)).toMatchObject({ winner: side, points: { [side]: side === 'union' ? 183 : 180 } });
       expect(finishedAs(WAR, side)).toBe(true);
       expect(campaignMedal(WAR, side).stars).toBe(3);
-      expect(honorFor(side)).toEqual({ union: side === 'union' ? 183 : 61, confederate: side === 'union' ? 61 : 183 });
+      expect(honorFor(side)).toEqual(side === 'union' ? { union: 183, confederate: 61 } : { union: 60, confederate: 180 });
     }
   });
 

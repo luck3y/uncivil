@@ -119,6 +119,16 @@ export const MEANWHILE: Record<string, MeanwhilePaper> = {
     picture: { file: 'bullrun-union', caption: "The 69th New York at Bull Run, as Harper's Weekly saw it. They have not been back." },
     wikipedia: wiki('Quaker_gun'),
   },
+  'confederate-coast': {
+    banner: 'MEANWHILE, IN TENNESSEE',
+    dateline: 'Norfolk, Virginia, March 5, 1862',
+    headline: 'FORT DONELSON IS GONE',
+    deck: 'Two generals got away before the surrender. The third had to sign it.',
+    text: "The Yankees have both of the forts that guarded the rivers of Tennessee. At Fort Donelson General Floyd gave the command to General Pillow, who gave it to General Buckner, and the first two left in the night. General Buckner asked for terms, and was told that there were none but unconditional and immediate surrender. Colonel Forrest did not care for that, and led his cavalry out through the icy water.\n\nIn Richmond Mr. Davis took his oath as President on Washington's birthday, for a term of six years. It rained on him the whole time.\n\nOn our own coast the enemy has Port Royal in South Carolina and Roanoke Island in North Carolina, and would like the rest. In this harbor there is some hammering at the navy yard, of which this paper knows nothing.",
+    box: 'WHO SURRENDERED FORT DONELSON\nGeneral Floyd: no\nGeneral Pillow: no\nGeneral Buckner: yes',
+    picture: { file: 'fortdonelson-confederate', caption: 'General Simon Bolivar Buckner, who stayed. Wartime photograph.' },
+    wikipedia: wiki('Battle_of_Fort_Donelson'),
+  },
   'mississippi-1': {
     banner: 'MEANWHILE, AT NORFOLK',
     dateline: 'Memphis, Tennessee, February 1, 1862',

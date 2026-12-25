@@ -6,7 +6,7 @@ import { dueTurn, fights, GAME_NEWS, RULE_NEWS, ruleList, type AdvancedRule } fr
 import type { Career, GameState, Scenario, Side, Unit, UnitSpec, WinReason } from './engine/types';
 import { lineageOf, MAX_STARS, STAR_DAMAGE } from './engine/veterans';
 import { BATTLES } from './scenario/index';
-import { battlesIn, planOf, PLANS, WAR, WAR_ORDER, whenFought } from './scenario/campaigns';
+import { battlesFor, planOf, PLANS, WAR, WAR_ORDER, whenFought } from './scenario/campaigns';
 import { comingSoon } from './scenario/openPlans';
 import { getAdvanced, getHistorical } from './ui/settings';
 
@@ -209,7 +209,7 @@ export function restartWar(side: Side) {
 }
 
 /** The battles of a campaign, by date. */
-export const battlesOf = (c: Campaign): Scenario[] => battlesIn(c.plan);
+export const battlesOf = (c: Campaign): Scenario[] => battlesFor(c.plan, c.side);
 
 /** The campaigns as they are saved, for a save file. */
 export const savedCampaign = (): unknown => (Object.keys(all).length || done.length ? JSON.parse(JSON.stringify(saving())) : null);
@@ -497,11 +497,11 @@ export const theaterOf = (b: Scenario): Theater => (WEST.has(b.id) ? 'West' : 'E
  * The battles that may be fought next, in date order: the next in each theater, for a campaign that has battles in both.
  * Empty when every battle has been fought.
  */
-export const openBattles = (c: Campaign): Scenario[] => openIn(c.plan, c.results);
+export const openBattles = (c: Campaign): Scenario[] => openIn(c.plan, c.results, c.side);
 
 /** The same for any campaign, begun or not. An army's campaign that begins at Fort Sumter always begins there: it is the first shot of the war. */
-export function openIn(plan: string, results: Campaign['results']): Scenario[] {
-  const left = battlesIn(plan).filter((b) => !results[b.id]);
+export function openIn(plan: string, results: Campaign['results'], side?: Side | null): Scenario[] {
+  const left = battlesFor(plan, side).filter((b) => !results[b.id]);
   if (left[0]?.id === 'fort-sumter-1861') return left.slice(0, 1);
   const open = (['East', 'West'] as Theater[]).map((t) => left.find((b) => theaterOf(b) === t)).filter((b): b is Scenario => !!b);
   return open.sort((a, b) => BATTLES.indexOf(a) - BATTLES.indexOf(b));

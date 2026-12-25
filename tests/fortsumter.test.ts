@@ -2,6 +2,7 @@
 import { expect, it } from 'vitest';
 import { fireChance } from '../src/engine/blaze';
 import { attackRange, createGame, endTurn, fireEvents } from '../src/engine/rules';
+import { battlesFor, PLANS, WAR } from '../src/scenario/campaigns';
 import { withClimate } from '../src/scenario/climate';
 import { FORT_SUMTER } from '../src/scenario/fortsumter';
 
@@ -10,6 +11,13 @@ const said = (...targets: string[]) => {
   const unit = (id: string) => s.units.find((u) => u.id === id)!;
   return targets.map((id) => JSON.stringify(fireEvents(s, 'afterAction', { kind: 'attack', unit: unit('u_doubleday'), target: unit(id) })));
 };
+
+it('is in no campaign of the Confederates, who cannot be led there', () => {
+  expect(FORT_SUMTER.onlySide).toBe('union');
+  expect(PLANS.filter((p) => p.battles?.includes(FORT_SUMTER.id)).map((p) => p.side)).toEqual(['union']);
+  const inWar = (side: 'union' | 'confederate' | null) => battlesFor(WAR, side).some((b) => b === FORT_SUMTER);
+  expect([inWar('union'), inWar('confederate'), inWar(null)]).toEqual([true, false, true]);
+});
 
 it('the first shot only bounces off the Iron Battery', () => {
   const [iron, after] = said('c_iron', 'c_moultrie');

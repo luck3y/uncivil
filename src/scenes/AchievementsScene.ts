@@ -3,7 +3,7 @@ import { music } from '../audio/music';
 import { sfx } from '../audio/sfx';
 import type { Side } from '../engine/types';
 import { ANNIHILATION_GOALS, campaignMedal, goalsFor, honorFor, MAX_STARS, medalFor, MEDAL_BATTLES, starsFor } from '../medals';
-import { battlesIn, PLANS, plansFor, WAR, type Plan } from '../scenario/campaigns';
+import { battlesFor, battlesIn, PLANS, plansFor, WAR, type Plan } from '../scenario/campaigns';
 import { TUTORIAL } from '../scenario/index';
 import { averageStars, makeCampaignMedal, makeMedal, makeMedalBox, makeSideMark, makeStars, makeWarMedal } from '../ui/medal';
 import { drawBackdrop, drawHeading } from '../ui/menu';
@@ -36,8 +36,11 @@ interface Whole {
 const SIDES: Side[] = ['union', 'confederate'];
 const only = (whose: Whose): Side | undefined => (whose === 'all' ? undefined : whose);
 
+/** Whether a medal can be won there by that side. */
+const winnable = (b: Battle, whose: Whose) => !b.onlySide || whose === 'all' || whose === b.onlySide;
+
 /** The battles whose medals are shown for a campaign. The tutorial's is with the whole war. */
-const medalsIn = (plan: string): Battle[] => (plan === WAR ? MEDAL_BATTLES : battlesIn(plan));
+const medalsIn = (plan: string, whose: Whose): Battle[] => (plan === WAR ? MEDAL_BATTLES : battlesIn(plan)).filter((b) => winnable(b, whose));
 
 /** The campaigns of a side, or of both, with the whole war first. */
 const listFor = (whose: Whose): Plan[] => (whose === 'all' ? [...PLANS] : plansFor(whose)).sort((a, b) => Number(b.id === WAR) - Number(a.id === WAR));
@@ -132,7 +135,7 @@ export class AchievementsScene extends Phaser.Scene {
     for (const o of this.page) o.destroy();
     const before = new Set(this.children.list);
     const plan = listFor(this.side).find((p) => p.id === this.picked)!;
-    const all: (Whole | Battle)[] = [...wholes(plan, this.side), ...medalsIn(this.picked)];
+    const all: (Whole | Battle)[] = [...wholes(plan, this.side), ...medalsIn(this.picked, this.side)];
     this.cells = search(all, this.finder.typed, (c) => ('plan' in c ? c.plan.name : c.title), (c) => ('plan' in c ? 'Campaign medal' : aboutBattle(c)));
     const { phone } = this;
     if (phone) {
@@ -212,7 +215,7 @@ export class AchievementsScene extends Phaser.Scene {
     const line = (at: number, text: string, size: number, style = '') => this.add.text(x + 10, y + h * at, text, { ...lettering(size, style), color: style ? INK : FAINT }).setOrigin(0, 0.5);
     // both sides have a Far West
     const whose = this.side === 'all' && plan.side ? (plan.side === 'union' ? 'U · ' : 'C · ') : '';
-    const lines = [line(0.3, whose + plan.name, phone ? 23 : 16, 'bold'), line(0.72, tally(medalsIn(plan.id), this.side), phone ? 22 : 15)];
+    const lines = [line(0.3, whose + plan.name, phone ? 23 : 16, 'bold'), line(0.72, tally(medalsIn(plan.id, this.side), this.side), phone ? 22 : 15)];
     for (const l of lines) l.setScale(Math.min(1, (w - 16) / l.width));
     return [box, ...lines];
   }
@@ -224,7 +227,7 @@ export class AchievementsScene extends Phaser.Scene {
     if (!phone) {
       const plan = listFor(this.side).find((p) => p.id === this.picked)!;
       this.add.text(x + 20, y + 28, plan.name, { ...lettering(24, 'bold'), color: INK }).setOrigin(0, 0.5);
-      this.add.text(x + w - 20, y + 28, tally(medalsIn(this.picked), this.side), { ...lettering(18), color: FAINT }).setOrigin(1, 0.5);
+      this.add.text(x + w - 20, y + 28, tally(medalsIn(this.picked, this.side), this.side), { ...lettering(18), color: FAINT }).setOrigin(1, 0.5);
     }
     const room = w - 74;
     const cols = Math.floor(room / (phone ? 250 : 200));
@@ -325,7 +328,7 @@ export class AchievementsScene extends Phaser.Scene {
     text(y + 66, whole ? 'Campaign medal' : c.date, 17, FAINT);
     const medal = whole ? null : medalFor(c.id);
     if (whole) {
-      const battles = battlesIn(c.plan.id);
+      const battles = battlesFor(c.plan.id, c.side);
       const won = battles.filter((b) => starsFor(b.id, c.side)).length;
       layer.add(plaque(this, tx, y + 122, SIDE_COLORS[c.side].name, c.side === 'union' ? 'blue' : 'red', { size: 16 }));
       text(y + 152, state!.finished ? 'You have fought this campaign to its end.' : 'Fight this campaign to its end to earn its medal.', 19, INK);
@@ -334,7 +337,7 @@ export class AchievementsScene extends Phaser.Scene {
     } else if (lesson) {
       text(y + 112, medal ? 'You finished the tutorial at the camp of instruction.' : 'Finish the tutorial to win this medal.', 18, INK);
     } else {
-      (['union', 'confederate'] as Side[]).forEach((side, k) => {
+      SIDES.filter((side) => winnable(c, side)).forEach((side, k) => {
         const ty = y + 108 + k * 100;
         const win = medal?.[side];
         const goals = goalsFor(c.id, side)!;
