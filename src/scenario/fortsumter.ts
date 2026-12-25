@@ -140,7 +140,7 @@ export const FORT_SUMTER: Scenario = {
   briefing: {
     union: [
       'You are Major Robert Anderson. Fort Sumter was built for 650 men, and you have 85.',
-      'Your orders are to hold. Washington is sending ships, and has not said when.',
+      'Your orders are to hold. Washington has said they are sending ships, but none are to be seen on the horizon.',
       'Your guns reach 4 tiles from the walls. The mortars reach further than that, so some batteries can hit you and you cannot hit them.',
       'Red-hot shot will set the barracks on fire. Your workmen and the fire party can put the fires out: move them next to one and choose Put out fire. The furnaces get hotter every turn until turn 8, and three fires spread by themselves.',
       'Powder for 24 shots. After that the men will have to sew.',
@@ -295,13 +295,13 @@ export const FORT_SUMTER: Scenario = {
     union: [
       { speaker: 'anderson', text: 'The flag is still up, Mr. Fox. We should like some bread.', to: 'gvfox' },
       { speaker: 'gvfox', text: 'I have brought it a long way, Major. I am afraid that it is no longer new.', to: 'anderson' },
-      { speaker: 'narrator', text: 'In the real battle no help came in. After 34 hours the barracks had burned, four barrels of powder were left, and on the afternoon of April 13 Anderson agreed to leave.' },
+      { speaker: 'narrator', text: 'In the real battle no help came. After 34 hours the barracks had burned, four barrels of powder were left, and on the afternoon of April 13 Anderson agreed to leave.' },
     ],
     confederate: [
       { speaker: 'wigfall', text: 'You have defended your flag nobly, Sir. On what terms will you evacuate this fort?', to: 'anderson' },
       { speaker: 'anderson', text: 'With my flag, my men, and a salute of a hundred guns. And I should like to know who you are.', to: 'wigfall' },
-      { speaker: 'narrator', text: 'Nobody had been killed in 34 hours of fire. The next day a cartridge went off during the salute, and Private Daniel Hough was the first soldier to die in the war. Private Edward Galloway died of his wounds a few days later.' },
-      { speaker: 'narrator', text: 'Four years later to the day, Anderson came back and raised the same flag over the ruins.' },
+      { speaker: 'narrator', text: 'Nobody had been killed in 34 hours of fire. The next day a cartridge went off during the salute, and Private Daniel Hough was the first soldier to die in the war. Private Edward Galloway, who was badly wounded in the same explosion, died a few days later.' },
+      { speaker: 'narrator', text: 'Four years later to the day, Major Robert Anderson came back and raised the same flag over the ruins. By then he had commanded the Union forces in Kentucky, had retired in poor health, and was now a brevet major general.' },
     ],
   },
 };
