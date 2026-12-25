@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TERRAIN } from '../src/engine/data';
-import { attackRange, canFireAt, createGame, getUnit, manhattan, parseMap, type AdvancedRule } from '../src/engine/rules';
+import { attackRange, canFireAt, createGame, endTurn, getUnit, manhattan, parseMap, type AdvancedRule } from '../src/engine/rules';
 import type { Scenario } from '../src/engine/types';
 import { annihilationVersion } from '../src/scenario/annihilation';
 import { COMMANDS, everyUnit } from '../src/scenario/command';
@@ -33,6 +33,19 @@ describe.each([TUTORIAL, ...BATTLES].map((sc) => [sc.id, sc] as const))('%s', (_
       for (const u of [...v.units, ...v.reinforcements.flatMap((r) => r.units)]) if (!((u.hp ?? 100) > 0 && (u.hp ?? 100) <= 100)) wrong.add(`${name}: ${u.id} at strength ${u.hp}`);
     }
     expect([...wrong]).toEqual([]);
+  });
+
+  it('never puts two units on one tile, with a bonus from the campaign or with those that arrive', () => {
+    const shared = new Set<string>();
+    for (const [name, v] of versions(sc).slice(0, 2)) {
+      const s = createGame(v, 1, sc.edge ? [sc.edge.union.unit, sc.edge.confederate.unit] : []);
+      for (let i = 0; i < 60 && !s.result; i++) {
+        for (const at of twice(s.units.map((u) => `${u.x},${u.y}`))) shared.add(`${name}, turn ${s.turn}: ${at}`);
+        for (const u of s.units) if (!isFinite(TERRAIN[s.terrain[u.y][u.x]].cost[u.type])) shared.add(`${name}: ${u.id} cannot stand at ${u.x},${u.y}`);
+        endTurn(s);
+      }
+    }
+    expect([...shared]).toEqual([]);
   });
 
   it('names units, people and objectives that are there', () => {

@@ -72,18 +72,15 @@ function makeUnit(spec: UnitSpec): Unit {
 export function createGame(plain: Scenario, seed = Date.now(), extra: UnitSpec[] = []): GameState {
   const terrain = parseMap(plain);
   const scenario = withOrdnance(plain, terrain);
-  const units = [...scenario.units, ...extra].map(makeUnit);
-  const fielded: Record<Side, number> = { union: 0, confederate: 0 };
-  for (const u of units) if (inLine(u, scenario)) fielded[u.side] += u.hp;
   const state: GameState = {
     scenario,
     terrain,
-    units,
+    units: [],
     objectives: scenario.objectives.map((o) => ({ ...o, capturePoints: CAPTURE_POINTS })),
     ...(scenario.startFires ? { ablaze: scenario.startFires.map((p) => ({ ...p, turns: BURN_ROUNDS, side: scenario.firstSide })) } : {}),
     turn: 1,
     active: scenario.firstSide,
-    fielded,
+    fielded: { union: 0, confederate: 0 },
     firedEvents: new Set(),
     escaped: [],
     losses: noLosses(),
@@ -93,6 +90,13 @@ export function createGame(plain: Scenario, seed = Date.now(), extra: UnitSpec[]
     nextUnitSerial: 1,
     log: [],
   };
+  for (const spec of [...scenario.units, ...extra]) {
+    // a campaign's bonus unit may have been given a place that somebody already has
+    const spot = unitAt(state, spec.x, spec.y) && freeTileNear(state, spec.x, spec.y, spec.type);
+    const u = makeUnit({ ...spec, ...spot });
+    state.units.push(u);
+    if (inLine(u, scenario)) state.fielded[u.side] += u.hp;
+  }
   const sky = openSky(state);
   if (sky) state.sky = sky;
   return state;
@@ -806,7 +810,7 @@ function resetAbandonedCaptures(state: GameState): void {
 
 /** Nearest free, passable tile to (x,y) for an arriving unit. */
 function freeTileNear(state: GameState, x: number, y: number, type: Unit['type']): Point | null {
-  for (let r = 0; r < 6; r++) {
+  for (let r = 0; r < state.scenario.width + state.scenario.height; r++) {
     for (let dy = -r; dy <= r; dy++) {
       for (let dx = -r; dx <= r; dx++) {
         if (Math.abs(dx) + Math.abs(dy) !== r) continue;

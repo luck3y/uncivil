@@ -287,7 +287,7 @@ Hot shot can set the barracks alight. Infantry and engineers of the fort can put
 ## 9. Reinforcements
 
 1. They arrive at the start of their side's turn, on the turn the battle sets, and may act at once.
-2. If their tile is taken, they arrive on the nearest free one within 5 tiles that they can stand on.
+2. Two units never share a tile. If the tile of one that arrives is taken, it comes in on the nearest free one that it can stand on. The same goes for a bonus unit that a campaign adds at the start.
 3. Arrows at the edge of the map announce them up to 5 turns ahead.
 4. At Island No. 10 they wait until a gunboat is there to cover the crossing.
 
