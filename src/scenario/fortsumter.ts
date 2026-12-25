@@ -284,7 +284,7 @@ export const FORT_SUMTER: Scenario = {
       trigger: 'afterAction',
       when: (s) => (unit(s, 'c_moultrie')?.hp ?? 0) < 75,
       lines: [
-        { speaker: 'rsripley', text: 'They have shot down my flag, my chimneys and most of my bedding. The gunners are well.', to: 'beauregard', places: ['Fort Moultrie'] },
+        { speaker: 'rsripley', text: 'Though they have shot down my flag and my chimneys, and most of my bedding is aflame, we are still fighting and unhurt.', to: 'beauregard', places: ['Fort Moultrie'] },
       ],
     },
   ],
