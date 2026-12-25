@@ -220,7 +220,7 @@ export const BULL_RUN: Scenario = {
     union:
       [
         'You command the Union army under Brig. Gen. Irvin McDowell.',
-        "Most of your army, the divisions of Hunter and Heintzelman, starts at the top of the map. Cross the creek, Bull Run, at Sudley Ford and drive south, into the enemy's flank.",
+        "Most of your army, the divisions of Hunter and Heintzelman, start at the top of the map. Cross the creek, Bull Run, at Sudley Ford and drive south, into the enemy's flank.",
         "Tyler's division faces the Stone Bridge. Keep the Confederates there busy, or fight your way across.",
         'VICTORY: Seize Henry House Hill or Manassas Junction with infantry (capturing takes two or more turns), or break the Confederate army.',
         'DEFEAT: Fail to win within 14 turns, or lose 61% of your strength and the army will flee the field.',
