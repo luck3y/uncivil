@@ -25,7 +25,7 @@ export const SPOTSYLVANIA: Scenario = {
   title: 'Spotsylvania',
   date: 'May 8-12, 1864',
   blurb:
-    "Grant has not gone home after the Wilderness. He has marched south all night, to get between Lee and Richmond at a crossroads called Spotsylvania Court House. Lee's men got there first, by a few minutes, and have begun to dig. " +
+    "General Grant has not gone home after the Wilderness. He has marched south all night, to get between General Lee's Confederate army and Richmond at a crossroads called Spotsylvania Court House. Lee's men got there first, by a few minutes, and have begun to dig. " +
     'Their trench has one weak spot: a great bulge in the middle, shaped like the shoe of a mule.',
   history: SPOTSYLVANIA_HISTORY,
   terrainNames: { river: 'River', ford: 'Ford', fort: 'Trench', road: 'Road', bridge: 'Bridge' },
@@ -169,18 +169,18 @@ export const SPOTSYLVANIA: Scenario = {
 
   briefing: {
     union: [
-      "You command Grant's armies. Lee was faster, and now his trench stands between you and Richmond.",
-      "Warren's men are worn out from the Wilderness. Burnside's corps comes down the Fredericksburg Road on turn 2, and Hancock's from the north on turn 4.",
+      "You are Lt. Gen. Ulysses S. Grant. General Robert E. Lee was faster than you, and now his trench stands between you and the crossroads at Spotsylvania Court House, on the way to Richmond.",
+      "Maj. Gen. Gouverneur Warren's men, on the left of the map, are worn out from the Wilderness. Maj. Gen. Ambrose Burnside's corps comes down the Fredericksburg Road, on the right, on turn 2, and Maj. Gen. Winfield Hancock's from the north on turn 4.",
       "The Mule Shoe is the bulge in the middle of Lee's trench, and its tip can be attacked from three sides. One brigade alone may get in. It takes many to stay in.",
-      'VICTORY: Capture Spotsylvania Court House with infantry (it takes two or more turns), or break the Confederate army (reduce it below 10% strength).',
-      'DEFEAT: Lose Piney Branch Church, fail to win within 14 turns, or fall below 10% strength after turn 4.',
+      'VICTORY: If your infantry captures Spotsylvania Court House (which takes two or more turns), or you break the Confederate army (reduce it below 10% strength), then you have won.',
+      'DEFEAT: If you lose Piney Branch Church, behind you at the top left of the map, or fail to win within 14 turns, or fall below 10% strength after turn 4, then you will lose.',
     ],
     confederate: [
-      "You command Lee's army. Hold the trench from Laurel Hill around the Mule Shoe, the bulge in the middle.",
-      "Keep Gordon's brigades in reserve inside the Mule Shoe, and send him to wherever the line breaks. Two more brigades come up the road from the south on turn 5.",
-      "Do not forget your right. Burnside's Union corps comes down the Fredericksburg Road on turn 2, and hardly anybody is there to stop it.",
-      "VICTORY: Hold Spotsylvania Court House for 14 turns, capture Piney Branch Church with infantry (it takes two or more turns), or break the Union army (reduce it below 10% strength after turn 4).",
-      'DEFEAT: Lose Spotsylvania Court House, or fall below 10% strength.',
+      "You are General Robert E. Lee. Your army got to Spotsylvania Court House first. Hold the trench in front of it, from Laurel Hill on the left of the map around the Mule Shoe, the bulge in the middle.",
+      "Keep Brig. Gen. John Gordon's brigades in reserve inside the Mule Shoe, and send them to wherever the line breaks. Two more brigades come up the road from the south on turn 5.",
+      "Do not forget the right side of the map. Maj. Gen. Ambrose Burnside's Union corps comes down the Fredericksburg Road on turn 2, and hardly anybody is there to stop it.",
+      "VICTORY: If you hold Spotsylvania Court House for 14 turns, or your infantry captures Piney Branch Church (which takes two or more turns), or you break the Union army (reduce it below 10% strength after turn 4), then you have won.",
+      'DEFEAT: If you lose Spotsylvania Court House, or fall below 10% strength, then Grant is between you and Richmond and you will lose.',
     ],
   },
 
@@ -190,8 +190,8 @@ export const SPOTSYLVANIA: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Both armies have marched all night through burning woods. The first Confederates ran the last few hundred yards, and reached the fence rails a minute before the Union men did.' },
-        { speaker: 'warren', text: 'There is only rebel cavalry in front of us, boys! Never mind the cannon! Come on, if you want your breakfast!', places: ['Laurel Hill'] },
+        { speaker: 'narrator', text: 'Both armies have marched all night through burning woods, toward the crossroads at Spotsylvania Court House. The first Confederates ran the last few hundred yards, and reached Laurel Hill a minute before the Union men did.' },
+        { speaker: 'warren', text: 'There is only rebel cavalry in front of us on Laurel Hill, boys! Never mind the cannon! Come on, if you want your breakfast!', places: ['Laurel Hill'] },
         { speaker: 'rhanderson', text: 'There was only cavalry here until a minute ago. Now there is my infantry. Dig, men!', places: ['Laurel Hill'] },
       ],
     },
@@ -201,7 +201,7 @@ export const SPOTSYLVANIA: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
         { speaker: 'sedgwick', text: 'What, men dodging like this for single bullets? What will you do when they open fire along the whole line? They could not hit an elephant at this distance.' },
-        { speaker: 'narrator', text: 'A shrill whistle, and then a dull sound. The kindest general in the army, whom his men call Uncle John, is dead. Horatio Wright takes over the corps.' },
+        { speaker: 'narrator', text: 'A shrill whistle, and then a dull sound. General John Sedgwick, the kindest general in the army, whom his men call Uncle John, is dead. General Horatio Wright takes over his corps.' },
         { speaker: 'grant', text: 'Is he really dead? ... His loss is greater than the loss of a whole division.', to: 'meade' },
       ],
     },
@@ -210,8 +210,8 @@ export const SPOTSYLVANIA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5 && !!unit(s, 'u_upton'),
       lines: [
-        { speaker: 'upton', text: 'We attack the trench in four lines, one behind the other. Load your muskets, but leave off the caps, so that they cannot fire yet. Nobody stops to shoot, and nobody stops to help a friend. Run!', places: ['The Mule Shoe'] },
-        { speaker: 'grant', text: 'If Upton can break into that trench with twelve regiments, then I will try it with a whole corps.', to: 'meade' },
+        { speaker: 'upton', text: 'We attack the Mule Shoe, the bulge in the rebel trench, in four lines, one behind the other. Load your muskets, but leave off the caps, so that they cannot fire yet. Nobody stops to shoot, and nobody stops to help a friend. Run!', places: ['The Mule Shoe'] },
+        { speaker: 'grant', text: 'If Colonel Upton can break into that trench with twelve regiments, then I will try it with a whole corps.', to: 'meade' },
       ],
     },
     {
@@ -229,7 +229,7 @@ export const SPOTSYLVANIA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
-        { speaker: 'grant', text: 'Tell Washington that I propose to fight it out on this line, if it takes all summer.' },
+        { speaker: 'grant', text: 'Tell the government in Washington that I propose to fight it out on this line, if it takes all summer.' },
         { speaker: 'meade', text: "General Hancock's corps attacks the Mule Shoe at half past four, as soon as a man can see his hand.", to: 'grant', places: ['The Bloody Angle'] },
       ],
     },
@@ -238,8 +238,8 @@ export const SPOTSYLVANIA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 8,
       lines: [
-        { speaker: 'hancock', text: 'I have a Confederate general here, sir, and he happens to be an old friend. General Steuart, how are you? Here is my hand.' },
-        { speaker: 'narrator', text: '"Under the circumstances, sir," says Steuart, "I decline to take your hand."' },
+        { speaker: 'hancock', text: 'We have captured a Confederate general in the Mule Shoe, and he happens to be an old friend of mine. General Steuart, how are you? Here is my hand.' },
+        { speaker: 'narrator', text: '"Under the circumstances, sir," said General George Steuart, "I decline to take your hand."' },
         { speaker: 'hancock', text: 'Under any other circumstances, sir, I should not have offered it.' },
       ],
     },
@@ -248,7 +248,7 @@ export const SPOTSYLVANIA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
-        { speaker: 'gordon', text: 'General Lee, you shall not lead my men in a charge. No man can do that, sir. Is it necessary, boys?', to: 'relee' },
+        { speaker: 'gordon', text: 'General Lee, you shall not lead my men into the Mule Shoe yourself. No man can do that, sir. Is it necessary, boys?', to: 'relee' },
         { speaker: 'narrator', text: '"No, no! Lee to the rear!" A sergeant takes his horse by the bridle, and leads him back.' },
         { speaker: 'gordon', text: 'Forward! Guide right!' },
       ],
@@ -258,9 +258,9 @@ export const SPOTSYLVANIA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 11,
       lines: [
-        { speaker: 'narrator', text: 'It has rained all day. At the bend in the trench that will be called the Bloody Angle, the two armies stand on both sides of the same pile of logs, and shoot between them. An oak tree as thick as a man falls over. Nothing but bullets has cut it down.', places: ['The Bloody Angle'] },
-        { speaker: 'relee', text: 'We need a new line behind this one. Can your men hold this one until midnight?', to: 'ewell' },
-        { speaker: 'ewell', text: 'They have held since five this morning, sir. I have stopped asking how.', to: 'relee' },
+        { speaker: 'narrator', text: 'In the real battle it rained all day. At the bend in the trench that has been called the Bloody Angle ever since, the two armies stood on both sides of the same pile of logs, and shot between them. An oak tree as thick as a man fell over. Nothing but bullets had cut it down.', places: ['The Bloody Angle'] },
+        { speaker: 'relee', text: 'We need a new trench behind the Mule Shoe, General Ewell. Can your men hold this one until midnight?', to: 'ewell' },
+        { speaker: 'ewell', text: 'They have held since five this morning, General Lee. I have stopped asking how.', to: 'relee' },
       ],
     },
     {
@@ -268,7 +268,7 @@ export const SPOTSYLVANIA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 5 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'meade', text: 'We are knocking our heads against a wall, General.', to: 'grant' },
+        { speaker: 'meade', text: 'We are knocking our heads against a wall, General Grant.', to: 'grant' },
         { speaker: 'grant', text: 'The wall is getting thinner too.', to: 'meade' },
       ],
     },
@@ -284,25 +284,26 @@ export const SPOTSYLVANIA: Scenario = {
 
   edge: {
     union: {
-      text: "Because you won in the Wilderness, the army is less tired than Lee's: Wheaton's Pennsylvanians march with the VI Corps.",
+      text: "Because you won in the Wilderness, the army is less tired than Lee's: General Frank Wheaton's Pennsylvanians march with the Sixth Corps.",
       unit: { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Getty's 1st Brigade (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 7, y: 3, hp: 82 },
     },
     confederate: {
-      text: "Because you stopped Grant in the Wilderness, Lee has an hour more to dig: Wofford's Georgians are in the trench too.",
+      text: "Because you stopped General Grant in the Wilderness, you have an hour more to dig: General William Wofford's Georgians are in the trench too.",
       unit: { id: 'c_wofford', side: 'confederate', type: 'infantry', name: "Kershaw's Georgians (Wofford)", leader: 'Brig. Gen. William Wofford', x: 8, y: 8, hp: 78, order: { kind: 'defend', x: 8, y: 8, radius: 1 } },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'grant', text: 'The road to Richmond is open. Feed the men, and then move on.', to: 'meade', places: ['Spotsylvania Court House'] },
+      { speaker: 'grant', text: 'We have Spotsylvania Court House, General Meade, and the road to Richmond is open. Feed the men, and then move on.', to: 'meade', places: ['Spotsylvania Court House'] },
       { speaker: 'upton', text: 'We lost our best men in front of that trench, sir. I hope that somebody will think before the next one.', to: 'grant' },
       { speaker: 'grant', text: 'So do I, General Upton. You are a general now.', to: 'upton' },
+      { speaker: 'narrator', text: 'In the real battle the Union army never got to the court house. After two weeks General Grant marched around it, to the south, and General Lee went along in front of him.' },
     ],
     confederate: [
-      { speaker: 'relee', text: 'The line has held. Who is missing?', to: 'ewell' },
-      { speaker: 'ewell', text: 'General Johnson, General Steuart and three thousand men, sir. It is quicker to count who is not.', to: 'relee' },
-      { speaker: 'narrator', text: 'Grant had lost eighteen thousand men here. A week later he marched on again. He went around Lee, to the south, toward Richmond.' },
+      { speaker: 'relee', text: 'The line has held, General Ewell. Who is missing?', to: 'ewell' },
+      { speaker: 'ewell', text: 'Three thousand men, sir, and some generals. It is quicker to count who is not.', to: 'relee' },
+      { speaker: 'narrator', text: 'In the real battle too, General Lee held the crossroads. General Grant lost eighteen thousand men here. A week later he marched on again, around Lee, to the south, toward Richmond.' },
     ],
   },
 };

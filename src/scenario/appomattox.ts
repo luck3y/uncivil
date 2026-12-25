@@ -30,8 +30,8 @@ export const APPOMATTOX: Scenario = {
   title: 'Appomattox Court House',
   date: 'April 9, 1865',
   blurb:
-    "Lee's army has marched for a week, and the trains with its food were taken last night. There is one road left, to Lynchburg, and Sheridan's cavalry is sitting on it. " +
-    'Gordon has until the fog lifts to find out whether there is anybody behind the cavalry.',
+    "General Lee's army has marched west through Virginia for a week, and the trains with its food were taken last night. There is one road left, to Lynchburg, and General Sheridan's Union cavalry is sitting on it. " +
+    'The Confederate general John Gordon has until the fog lifts to find out whether there is anybody behind the cavalry.',
   history: APPOMATTOX_HISTORY,
   terrainNames: { river: 'Appomattox River', house: 'McLean house', town: 'Appomattox Court House' },
   width: 22,
@@ -152,20 +152,20 @@ export const APPOMATTOX: Scenario = {
 
   briefing: {
     union: [
-      "You command everyone who has got in front of Lee. This morning that is Crook's cavalry and Mackenzie's, and they are outnumbered. By nine o'clock it will be two corps of infantry.",
-      "The crossroads on the Lynchburg road is the way out. Smith's cavalry brigade is in front of it on the ridge, with two cannon. He cannot hold there for long, and does not have to.",
-      "Ord's infantry has marched all night, and comes up the road from the station from turn 3 on. Custer comes by the LeGrand Road on turn 5, and Griffin's Fifth Corps from the south on turn 6.",
+      "You are Maj. Gen. Philip Sheridan, and you command everyone who has got in front of General Lee's army. This morning that is the cavalry of Maj. Gen. George Crook and Brig. Gen. Ranald Mackenzie, and they are outnumbered. By nine o'clock it will be two corps of infantry.",
+      "The crossroads on the Lynchburg Road, on the left of the map, is the Confederates' way out. Colonel Charles Smith's cavalry brigade is in front of it on the ridge, with two cannon. He cannot hold there for long, and does not have to.",
+      "Maj. Gen. Edward Ord's infantry has marched all night, and comes up the road from Appomattox Station, at the bottom of the map, from turn 3 on. Maj. Gen. George Custer comes by the LeGrand Road on turn 5, and Maj. Gen. Charles Griffin's Fifth Corps from the south on turn 6.",
       'There is fog until the end of turn 2. Until then, fire from a distance does much less damage.',
-      'VICTORY: Hold the crossroads until the white flags come out (the end of turn 9), or break the Confederate army (reduce it below 10% strength).',
-      'DEFEAT: The Confederates capture the crossroads, or your army falls below 12% strength.',
+      'VICTORY: If you hold the crossroads until the white flags come out (the end of turn 9), or break the Confederate army (reduce it below 10% strength), then you have won.',
+      'DEFEAT: If the Confederates capture the crossroads, or you fall below 12% strength, then the war goes on and you will lose.',
     ],
     confederate: [
-      "You command the last attack of the Army of Northern Virginia: Gordon's infantry, a few guns, and Fitz Lee's cavalry on the right. Longstreet is holding the other side of the village, and cannot help you.",
-      'You must open the road to Lynchburg. That means the crossroads, on the far side of the ridge. The enemy there is cavalry, and you have more men than he has.',
+      "You are Maj. Gen. John Gordon, and you command the last attack of General Lee's army: your own infantry, a few guns, and Maj. Gen. Fitzhugh Lee's cavalry on the right. Lt. Gen. James Longstreet is holding the other side of the village, and cannot help you.",
+      'You must open the road to Lynchburg. That means the crossroads on the left of the map, on the far side of the ridge. The enemy there is cavalry, and you have more men than he has.',
       'It is not certain that there is only cavalry. Expect infantry from turn 3 on, more of it every turn, and do not stop to count it.',
       'There is fog until the end of turn 2. Until then, fire from a distance does much less damage, so go in close.',
-      'VICTORY: Capture the crossroads, or break the Union army (reduce it below 12% strength).',
-      'DEFEAT: The crossroads is still closed at the end of turn 9, or your army falls below 10% strength.',
+      'VICTORY: If you capture the crossroads, or break the Union army (reduce it below 12% strength), then you have won.',
+      'DEFEAT: If the crossroads is still closed at the end of turn 9, or you fall below 10% strength, then there is nothing left but to surrender and you will lose.',
     ],
   },
 
@@ -175,11 +175,11 @@ export const APPOMATTOX: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Palm Sunday, April 9, 1865. There is fog in the fields around a village of some twenty buildings. Three generals are standing in it before daylight, discussing whose turn it is.' },
-        { speaker: 'gordon', text: 'Those are cavalry in front of us, so General Lee should attack them.', to: 'fitzlee' },
-        { speaker: 'fitzlee', text: 'I believe that they are infantry, so General Gordon should.' },
+        { speaker: 'narrator', text: 'It is Palm Sunday, April 9, 1865. There is fog in the fields around Appomattox Court House, a village of some twenty buildings. Three Confederate generals are standing in it before daylight, discussing whose turn it is.' },
+        { speaker: 'gordon', text: 'Those are cavalry in front of us, so General Fitzhugh Lee should attack them with his cavalry.', to: 'fitzlee' },
+        { speaker: 'fitzlee', text: 'I believe that they are infantry, so General Gordon should, with his infantry.' },
         { speaker: 'bgrimes', text: "It is some one's duty to attack, and that immediately! I will undertake it.", aside: '(He wrote it down himself, some years later.)' },
-        { speaker: 'gordon', text: 'Well, drive them off.' },
+        { speaker: 'gordon', text: 'Well, General Grimes, drive them off.' },
         { speaker: 'bgrimes', text: 'I cannot do it with my division alone.' },
         { speaker: 'gordon', text: 'Then take the rest of the corps. There is not much of it.' },
       ],
@@ -189,10 +189,10 @@ export const APPOMATTOX: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 1,
       lines: [
-        { speaker: 'crook', text: 'Can Smith hold that ridge?', to: 'sheridan' },
+        { speaker: 'crook', text: 'Can Colonel Smith hold that ridge in front of the crossroads, General Sheridan?', to: 'sheridan' },
         { speaker: 'sheridan', text: "No. But he can be a nuisance on it until General Ord's infantry gets here." },
         { speaker: 'crook', text: 'And when is that?' },
-        { speaker: 'sheridan', text: "Ord's men have marched thirty miles since yesterday, and I told them that there was only a little farther to go. I have told them that since midnight." },
+        { speaker: 'sheridan', text: "General Ord's men have marched thirty miles since yesterday, and I told them that there was only a little farther to go. I have told them that since midnight." },
       ],
     },
     {
@@ -200,9 +200,9 @@ export const APPOMATTOX: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'eparker', text: 'How is your head this morning, General?', to: 'grant' },
+        { speaker: 'eparker', text: 'How is your head this morning, General Grant?', to: 'grant' },
         { speaker: 'grant', text: 'The same as last night. I had my feet in hot water and mustard, and mustard plasters on my wrists. I smell like a ham.' },
-        { speaker: 'eparker', text: 'Perhaps there will be a letter from General Lee.' },
+        { speaker: 'eparker', text: 'Perhaps there will be a letter from General Lee, about surrendering.' },
         { speaker: 'grant', text: 'There was one last night. That is how I got the headache.' },
       ],
     },
@@ -214,12 +214,12 @@ export const APPOMATTOX: Scenario = {
         s.units.some((u) => u.side === 'confederate' && u.x <= 11)
           ? [
               { speaker: 'bgrimes', text: 'We are on the ridge! Send to General Gordon: the road to Lynchburg will be open for the wagons.', to: '' },
-              { speaker: 'fitzlee', text: 'The fog is lifting, General. There is something in those woods.' },
+              { speaker: 'fitzlee', text: 'The fog is lifting, General Grimes. There is something in those woods.' },
               { speaker: 'bgrimes', text: 'More cavalry?' },
-              { speaker: 'fitzlee', text: 'Cavalry rides, General. This is walking.' },
+              { speaker: 'fitzlee', text: 'Cavalry rides, General Grimes. This is walking.' },
             ]
           : [
-              { speaker: 'fitzlee', text: 'The fog is lifting, General. There is something in the woods beyond the ridge.' },
+              { speaker: 'fitzlee', text: 'The fog is lifting, General Grimes. There is something in the woods beyond the ridge.' },
               { speaker: 'bgrimes', text: 'Then let us get to the ridge, and ask it what it is.' },
             ],
     },
@@ -228,7 +228,7 @@ export const APPOMATTOX: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'ord', text: 'The Army of the James is here, General Sheridan. Some of it is even awake.' },
+        { speaker: 'ord', text: 'My infantry is here, General Sheridan, the Army of the James. Some of it is even awake.' },
         { speaker: 'sheridan', text: 'Wake the rest! The rebels are coming over that ridge, and there is nothing between them and Lynchburg but my cavalry!' },
       ],
     },
@@ -246,7 +246,7 @@ export const APPOMATTOX: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 4,
       lines: [
-        { speaker: 'wmclean', text: 'I had a farm at Bull Run, you know. In 1861 General Beauregard was in the house, and a shell came down the chimney and into his dinner. So I moved here, where nothing happens.', to: 'gordon' },
+        { speaker: 'wmclean', text: 'My name is Wilmer McLean. I had a farm at Bull Run, you know. In 1861 General Beauregard was in the house, and a shell came down the chimney and into his dinner. So I moved here, to Appomattox Court House, where nothing happens.', to: 'gordon' },
         { speaker: 'gordon', text: 'And what do you think of it now, sir?' },
         { speaker: 'wmclean', text: 'I think that the next general is not getting past the hall.', aside: '(The next two sat in his parlor. The shell is real, and so are both houses.)' },
       ],
@@ -256,7 +256,7 @@ export const APPOMATTOX: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'custer', text: 'The LeGrand Road, and the whole flank of the rebel army at the end of it! Sound the charge!', to: '' },
+        { speaker: 'custer', text: 'This is the LeGrand Road, and the end of the rebel line is open at the top of it! Sound the charge!', to: '' },
         { speaker: 'ord', text: 'General Custer has come to finish the war. Somebody tell him that we have started.' },
       ],
     },
@@ -267,7 +267,7 @@ export const APPOMATTOX: Scenario = {
       lines: [
         { speaker: 'relee', text: 'Colonel Venable asks how you are getting on, General Gordon.' },
         { speaker: 'gordon', text: "Tell General Lee I have fought my corps to a frazzle, and I fear I can do nothing unless I am heavily supported by Longstreet's corps." },
-        { speaker: 'longstreet', text: 'There are two Yankee corps in front of me. I can send General Gordon my regards, and nothing else.', to: 'relee' },
+        { speaker: 'longstreet', text: 'There are two Yankee corps in front of me, General Lee, on the other side of the village. I can send General Gordon my regards, and nothing else.', to: 'relee' },
       ],
     },
     {
@@ -275,7 +275,7 @@ export const APPOMATTOX: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
-        { speaker: 'griffin', text: 'The Fifth Corps is here, General. We are told that somebody here is trying to leave.' },
+        { speaker: 'griffin', text: 'The Fifth Corps is here, General Sheridan. We are told that somebody here is trying to leave.' },
         { speaker: 'chamberlain', text: 'My men had an hour of sleep, sir. They would not have missed this for two.' },
       ],
     },
@@ -285,7 +285,7 @@ export const APPOMATTOX: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 8,
       lines: [
         { speaker: 'relee', text: 'Then there is nothing left for me to do but to go and see General Grant, and I would rather die a thousand deaths.' },
-        { speaker: 'longstreet', text: 'I know him, General. He will give you what you would give him.' },
+        { speaker: 'longstreet', text: 'I know General Grant well, sir. He will give you what you would give him.' },
         { speaker: 'bgrimes', text: 'We are not finished here yet!', to: 'gordon' },
       ],
     },
@@ -294,8 +294,8 @@ export const APPOMATTOX: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.objectives[0].capturePoints <= 10,
       lines: [
-        { speaker: 'bgrimes', text: 'We are in the crossroads! One more push, and bring up the wagons!', to: '' },
-        { speaker: 'sheridan', text: 'Get the rebels out of there! I do not care whose infantry it is!' },
+        { speaker: 'bgrimes', text: 'We are capturing the crossroads! Hold on to it, and bring up the wagons!', to: '' },
+        { speaker: 'sheridan', text: 'Get the rebels out of that crossroads! I do not care whose infantry it is!' },
       ],
     },
     {
@@ -303,7 +303,7 @@ export const APPOMATTOX: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn < 6 && !unit(s, 'u_smithc'),
       lines: [
-        { speaker: 'crook', text: "The rebels have driven Smith's brigade off the ridge." },
+        { speaker: 'crook', text: "The rebels have driven Colonel Smith's brigade off the ridge." },
         { speaker: 'rmackenzie', text: 'Then it is our turn to be a nuisance. Dismount!', to: '' },
       ],
     },
@@ -329,11 +329,11 @@ export const APPOMATTOX: Scenario = {
 
   edge: {
     union: {
-      text: "Because you stopped half of Lee's army at Sailor's Creek, Devin did not have to watch the fords: the Michigan Brigade is by the crossroads.",
+      text: "Because you stopped half of General Lee's army at Sailor's Creek, General Devin did not have to watch the fords: his Michigan Brigade is by the crossroads.",
       unit: { id: 'u_stagg', side: 'union', type: 'cavalry', name: 'Michigan Brigade (Stagg)', leader: 'Col. Peter Stagg', x: 8, y: 9, hp: 80, order: at(7, 8, 2) },
     },
     confederate: {
-      text: "Because the rear guard got away at Sailor's Creek, Longstreet has a brigade to spare: Pickett's last Virginians are with Gordon.",
+      text: "Because the rear guard got away at Sailor's Creek, General Longstreet has a brigade to spare: General Pickett's last Virginians are with you.",
       unit: { id: 'c_pickett', side: 'confederate', type: 'infantry', name: "Pickett's Virginians", leader: 'Maj. Gen. George Pickett', x: 15, y: 9, hp: 60 },
     },
   },
@@ -342,7 +342,7 @@ export const APPOMATTOX: Scenario = {
     union: [
       { speaker: 'custer', text: 'In the name of General Sheridan, I demand the unconditional surrender of this army!', to: 'longstreet' },
       { speaker: 'longstreet', text: 'I am not in command of it. General Lee has gone to meet General Grant, and it is for them to determine the future of the armies.' },
-      { speaker: 'narrator', text: "They met that afternoon in Wilmer McLean's parlor. Lee's men could go home, and keep their horses for the spring plowing. Grant sent them food, and wrote it all down in a book." },
+      { speaker: 'narrator', text: "This is how it really ended. General Lee and General Grant met that afternoon in Wilmer McLean's parlor. Lee's men could go home, and keep their horses for the spring plowing. Grant sent them food, and wrote it all down in a book." },
       { speaker: 'relee', text: 'It is good to have one real American here.', to: 'eparker' },
       { speaker: 'eparker', text: 'Sir, we are all Americans.', aside: '(Colonel Parker was a Seneca. By the law of the time, he was not a citizen.)' },
       { speaker: 'wmclean', text: 'The war began in my front yard, and it has ended in my front parlor. Has anybody seen my chairs?', aside: '(The officers took them as souvenirs. Most paid.)' },
@@ -350,9 +350,9 @@ export const APPOMATTOX: Scenario = {
       { speaker: 'narrator', text: 'Other armies held out for some weeks. More than 600,000 soldiers were dead. Four million people who had been slaves were free.' },
     ],
     confederate: [
-      { speaker: 'bgrimes', text: 'The Lynchburg road is open, sir!', to: 'gordon' },
+      { speaker: 'bgrimes', text: 'We have captured the crossroads, General Gordon! The Lynchburg Road is open!', to: 'gordon' },
       { speaker: 'gordon', text: 'Then get the wagons on it, and do not let anybody look back.' },
-      { speaker: 'narrator', text: 'In the real battle it was open for about an hour. Then the infantry came, and Lee sent out the white flags. One of Grimes\'s soldiers shook his hand and said that they would go home, "make three more crops, and try them again."' },
+      { speaker: 'narrator', text: 'In the real battle the road was open for about an hour. Then the Union infantry came, and General Lee sent out the white flags. One of Grimes\'s soldiers shook his hand and said that they would go home, "make three more crops, and try them again."' },
       { speaker: 'narrator', text: 'Nobody tried them again. More than 600,000 soldiers were dead. Four million people who had been slaves were free.' },
     ],
   },

@@ -19,10 +19,17 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 
 - [ ] **Held upright**, if it is wanted.
 
+## To decide with luck3y
+
+Questions that came up during the work, with what was chosen meanwhile. Nothing waits for them.
+
+- [ ] **The crab's newspaper** is not on the Newspapers screen, so as not to give the joke away. Should it be there for a player who has met the crab?
+
 ## Content
 
 - [ ] **Places in the Gallery** (luck3y, after the text pass). A **Places** section with every named place of the battles, shown like the people: a pixel art picture of each from PixelLab, and a page of its own, written from free public sources such as Wikipedia and the National Park Service. Count the places first, and tell luck3y the likely cost of the art.
 - [ ] **Place names in the text link to their page** (luck3y, when Places is complete). Go through all the text, and link the places it names to their page in the Gallery where that makes sense, as names of people are (`linkPeople`). A name that may be two places stays plain.
+- [ ] **Check every screen against [UI.md](UI.md)** (luck3y, when the place links are pushed), on a phone, a tablet and a computer, and change whatever doesn't follow it. If UI.md is what is wrong, tell luck3y.
 - [ ] **Newspapers the player has seen** (luck3y: much later on). Intel > Newspapers shows every front page for now. Later it is to show only those the player has actually read, and the others grayed out. Each profile then has to remember which were shown.
 - [ ] **Portraits, the rest:** about 80 division commanders on the armies tab still have only a shadow (the full names in `WHO` in `src/scenario/leaders.ts`). luck3y is content with that; anyone who gets a portrait also goes in the Gallery, and their name in `WHO` becomes an `@` id.
 - [x] **New battles.** luck3y's final list is done, and Williamsport came after it: 61 battles (sieges don't suit the game). Should there ever be another, a new battle also needs a `CAMPAIGN_STORY` entry, an `edge` reward, a theater (`WEST` in `src/campaign.ts`), a medal column (`build_medals.py`, `COLUMNS` in `src/ui/medal.ts`), star goals (`GOALS` in `src/medals.ts`), a place on the campaign map (`BATTLE_PLACES` in `src/ui/warMap.ts`) and portraits for any new commanders (those who already have one are in `WAITING` in `src/scenario/people.ts`).

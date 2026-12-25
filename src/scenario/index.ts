@@ -314,15 +314,15 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [WILDERNESS.id]: {
     union:
-      "Grant has been put in command of all the armies of the Union, the first man since George Washington to hold his rank for good. He leaves the western armies to Sherman and travels east himself, to live in a tent beside Meade. On May 4 he crosses the Rapidan. His order is short: wherever Lee goes, there you will go also. But first he has to get through the Wilderness.",
+      "General Ulysses S. Grant has been put in command of all the armies of the Union, the first man since George Washington to hold his rank for good. He leaves the western armies to General Sherman and travels east himself, to live in a tent beside General Meade. On May 4 he crosses the Rapidan River into Virginia. His order to Meade is short: wherever Lee goes, there you will go also. But first he has to get through the Wilderness.",
     confederate:
-      "The winter was long and hungry. Now a new man has come from the West, and he has nearly twice your numbers. \"That man will fight us every day and every hour,\" says Longstreet, who was at Grant's wedding. Lee lets him cross the Rapidan. He wants to catch him in the Wilderness, where Hooker was beaten a year ago, and where big armies get lost.",
+      "The winter was long and hungry. Now a new Union general has come from the West, Ulysses S. Grant, and he has nearly twice your numbers. \"That man will fight us every day and every hour,\" says General Longstreet, who was at his wedding. General Lee lets him cross the Rapidan River. He wants to catch him in the Wilderness, where General Hooker was beaten a year ago, and where big armies get lost.",
   },
   [SPOTSYLVANIA.id]: {
     union:
-      "Two days in the Wilderness have cost you more than seventeen thousand men. Every general before Grant turned back after such a fight. At the crossroads in the dark the column turns south, and the tired men begin to cheer. If they can reach Spotsylvania Court House first, they will stand between Lee and Richmond.",
+      "Two days in the Wilderness have cost you more than seventeen thousand men. Every general before Grant turned back after such a fight. At the Brock Road crossroads, in the dark, the column turns south, and the tired men begin to cheer. If they can reach Spotsylvania Court House first, they will stand between Lee and Richmond.",
     confederate:
-      "The woods are still burning, and Grant is gone from your front. Others would think that he is going home. Lee does not. \"He will be at Spotsylvania,\" he says, and sends Longstreet's corps there under Richard Anderson, because Longstreet has been shot. They cannot find a place to rest that is not on fire, so they march all night.",
+      "The woods are still burning, and General Grant's army is gone from in front of you. Others would think that he is going home. General Lee does not. \"He will be at Spotsylvania,\" he says, and sends General Longstreet's corps there. General Richard Anderson leads it, because Longstreet has been shot. They cannot find a place to rest that is not on fire, so they march all night.",
   },
   [NEW_MARKET.id]: {
     union:
@@ -338,15 +338,15 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [COLD_HARBOR.id]: {
     union:
-      "From Spotsylvania to the North Anna, and from there to the Pamunkey: every time that Grant goes around Lee, Lee is there before him. Now there is no room left. Ten miles ahead are the church towers of Richmond, and behind Lee is a river. The Republicans meet in a few days to nominate Lincoln again. One more push, and it could all be over.",
+      "From Spotsylvania to the North Anna River, and from there to the Pamunkey: every time that General Grant goes around General Lee, Lee is there before him. Now there is no room left. Ten miles ahead are the church towers of Richmond, and behind Lee is a river. The Republicans meet in a few days to nominate President Lincoln again. One more push, and it could all be over.",
     confederate:
-      "Grant has lost forty thousand men in a month, and he keeps coming. You have always been in front of him, at Spotsylvania and on the North Anna, but each time a little closer to Richmond. Now you can go back no farther. Hoke's men have come up from Petersburg, and Breckinridge's from New Market in the Shenandoah Valley. There is nobody else to send for.",
+      "General Grant has lost forty thousand men in a month, and he keeps coming. You have always been in front of him, at Spotsylvania and on the North Anna River, but each time a little closer to Richmond. Now you can go back no farther. General Hoke's men have come up from Petersburg, and General Breckinridge's from New Market in the Shenandoah Valley. There is nobody else to send for.",
   },
   [PETERSBURG.id]: {
     union:
-      "Cold Harbor was a mistake, and Grant has said so. He has not stopped, all the same. One night the trenches in front of Lee were empty, and engineers laid a bridge nearly half a mile long across the James. On the other side is Petersburg, where the railroads to Richmond meet. For the first time since the Wilderness, Lee is not there first.",
+      "Cold Harbor was a mistake, and General Grant has said so. He has not stopped, all the same. One night the trenches in front of General Lee were empty, and engineers laid a bridge nearly half a mile long across the James River. On the other side is Petersburg, where the railroads to Richmond meet. For the first time since the Wilderness, Lee is not there first.",
     confederate:
-      "Lee stopped Grant at Cold Harbor, and then he lost him. For days nobody could say where a hundred thousand men had gone. Beauregard could: they were coming to Petersburg. He has told Richmond so by every wire. Richmond has asked him whether he has any men to spare.",
+      "General Lee stopped General Grant at Cold Harbor, and then he lost him. For days nobody could say where a hundred thousand men had gone. General Beauregard could: they were coming to Petersburg. He has told the government in Richmond so by every wire. It has asked him whether he has any men to spare.",
   },
   [KENNESAW.id]: {
     union:
@@ -368,9 +368,9 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [CRATER.id]: {
     union:
-      "Grant has put his army across the James and in front of Petersburg, where the railroads to Richmond meet. He was a day too late to walk in. Since then both armies have dug, and nothing has moved for six weeks. Burnside's corps has a regiment of coal miners from Pennsylvania, and they have asked whether they might dig a little farther.",
+      "General Grant has put his army across the James River and in front of the city of Petersburg, where the railroads to Richmond meet. He was a day too late to walk in. Since then both armies have dug, and nothing has moved for six weeks. General Burnside's corps has a regiment of coal miners from Pennsylvania, and they have asked whether they might dig a little farther.",
     confederate:
-      "Lee has got to Petersburg in time, just. Whoever holds it holds the railroads, and whoever holds the railroads feeds Richmond. The lines are so close in front of Blandford Church that the pickets can hear each other cough. Lately the men in Pegram's Salient say that they can hear something else, and that it comes from underneath.",
+      "General Lee has got to the city of Petersburg in time, just. Whoever holds it holds the railroads, and whoever holds the railroads feeds Richmond. The lines are so close in front of Blandford Church that the pickets can hear each other cough. Lately the men in Pegram's Salient, a fort that sticks out of the line, say that they can hear something else, and that it comes from underneath.",
   },
   [MOBILE_BAY.id]: {
     union:
@@ -428,20 +428,20 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [FIVE_FORKS.id]: {
     union:
-      "Grant has fought Lee all the way to Petersburg, and lost more men than Lee had. Sherman has marched to the sea and halfway back, Lincoln has been elected again, and slavery is being voted out of the Constitution. Lee is pinned in his trenches at Petersburg, starving, with one railroad left. Sheridan is sent to take it.",
+      "General Grant has fought General Lee all the way to Petersburg, and lost more men than Lee had. General Sherman has marched to the sea and halfway back, President Lincoln has been elected again, and slavery is being voted out of the Constitution. Lee is pinned in his trenches at Petersburg, starving, with one railroad left. General Sheridan is sent to take it.",
     confederate:
-      "The Valley is gone, and Atlanta, and Savannah, and Charleston. For nine months Lee has held Petersburg with fewer men every week, barefoot and living on a handful of corn. One railroad is still open. Lose the crossroads at Five Forks, and it is cut, and Richmond is lost with it.",
+      "The Shenandoah Valley is gone, and Atlanta, and Savannah, and Charleston. For nine months General Lee has held Petersburg with fewer men every week, barefoot and living on a handful of corn. One railroad is still open. Lose the crossroads at Five Forks, and it is cut, and Richmond is lost with it.",
   },
   [SAILORS_CREEK.id]: {
     union:
-      "Richmond has fallen at last. Black cavalrymen were among the first to ride in, and Lincoln has walked through its streets, holding his son by the hand. But Lee has slipped away to the west with what is left of his army, and if he reaches Johnston in North Carolina the war goes on. Grant does not mean to follow him. He means to get in front of him, and has sent Sheridan to do it.",
+      "Richmond has fallen at last. Black cavalrymen were among the first to ride in, and President Lincoln has walked through its streets, holding his son by the hand. But General Lee has slipped away to the west with what is left of his army, and if he reaches General Johnston's in North Carolina the war goes on. General Grant does not mean to follow him. He means to get in front of him, and has sent General Sheridan to do it.",
     confederate:
-      "The government left Richmond by the last train, and the army left on foot. For four days Lee's men have marched west with almost nothing to eat. The rations that were to wait for them at Amelia Court House were not there. The next ones are at Farmville, one more night's march away, and the road is full of wagons. Somewhere to the left, all the time, there are horsemen.",
+      "The government left Richmond by the last train, and the army left on foot. For four days General Lee's men have marched west with almost nothing to eat. The rations that were to wait for them at Amelia Court House were not there. The next ones are at Farmville, one more night's march away, and the road is full of wagons. Somewhere to the left, all the time, there are horsemen.",
   },
   [APPOMATTOX.id]: {
     union:
-      "Lee has lost a quarter of his army at Sailor's Creek, and the rest is still marching. Grant has written to him to suggest that it might stop. Lee has asked, politely, what the terms would be if it did. Last night Custer got to the station first and took the trains with Lee's dinner. There is one road left, and tonight nobody in the Union army is allowed to sleep until somebody is standing on it.",
+      "General Lee has lost a quarter of his army at Sailor's Creek, and the rest is still marching west. General Grant has written to him to suggest that it might stop. Lee has asked, politely, what the terms would be if it did. Last night General Custer got to Appomattox Station first and took the trains with Lee's dinner. There is one road left, and tonight nobody in the Union army is allowed to sleep until somebody is standing on it.",
     confederate:
-      "It is a week since Richmond. The army has left behind its guns, its wagons and a man at every fence corner, and last night the enemy burned the trains with the food. Lee sat on a blanket by the fire with Gordon, Longstreet and his nephew Fitz. They decided to try once more. If there is only cavalry on the road to Lynchburg, they will go through it. If there is infantry, there is only one thing left to do.",
+      "It is a week since Richmond fell. The army has left behind its guns, its wagons and a man at every fence corner, and last night the enemy burned the trains with the food. General Lee sat on a blanket by the fire with General Gordon, General Longstreet and his nephew, General Fitzhugh Lee. They decided to try once more. If there is only cavalry on the road to Lynchburg, they will go through it. If there is infantry, there is only one thing left to do.",
   },
 };

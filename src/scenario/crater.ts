@@ -32,7 +32,7 @@ export const CRATER: Scenario = {
   title: 'The Crater',
   date: 'July 30, 1864',
   blurb:
-    'The armies have been looking at each other over the same trenches at Petersburg for six weeks. A regiment of Pennsylvania coal miners has had an idea, and four tons of powder are now under a Confederate fort. ' +
+    'The Union and Confederate armies have been looking at each other over the same trenches at Petersburg, Virginia, for six weeks. A regiment of Pennsylvania coal miners has had an idea, and four tons of powder are now under a Confederate fort. ' +
     'It is the best chance of the summer to end the war. All that is needed is for the generals not to spoil it.',
   history: CRATER_HISTORY,
   terrainNames: { fort: 'Trench', hill: 'Cemetery Hill', objective: 'Blandford Church', rail: 'Railroad', town: 'Petersburg' },
@@ -147,21 +147,21 @@ export const CRATER: Scenario = {
 
   briefing: {
     union: [
-      "You command the IX Corps. Your miners have dug a tunnel under Pegram's Salient, a fort that sticks out of the Confederate line, and filled the end of it with 8,000 pounds of gunpowder.",
-      'To fire the mine, select the 48th Pennsylvania at its mouth and choose Fire mine. It destroys nearly everything on top of it, and stuns the enemy within 3 tiles: they cannot fire back, or act on their next turn.',
+      "You are Maj. Gen. Ambrose Burnside, and you command the Union Ninth Corps, on the right of the map. Your miners have dug a tunnel under Pegram's Salient, a fort that sticks out of the Confederate line, and filled the end of it with 8,000 pounds of gunpowder.",
+      'To fire the mine, select the 48th Pennsylvania at the mouth of the tunnel and choose Fire mine. It destroys nearly everything on top of it, and stuns the enemy within 3 tiles: they cannot fire back, or act on their next turn.',
       'You choose when. If the 48th leaves the mouth of the mine, or is lost, there will be no explosion.',
       'Go around the crater, not into it. It takes a whole turn to climb down, there is no cover, and anyone at the edge hits you 30% harder.',
-      "Ferrero's division of U.S. Colored Troops, the freshest in the army, arrives on turn 3.",
-      'VICTORY: Seize Blandford Church on Cemetery Hill with infantry (capturing takes two or more turns), or break the enemy (reduce it below 20% strength).',
-      'DEFEAT: Fail to win within 12 turns, or fall below 28% strength.',
+      "Brig. Gen. Edward Ferrero's division of U.S. Colored Troops, the freshest in the army, arrives on turn 3.",
+      'VICTORY: If your infantry captures Blandford Church, on Cemetery Hill at the left of the map (which takes two or more turns), or you break the Confederate army (reduce it below 20% strength), then you have won.',
+      'DEFEAT: If you fail to win within 12 turns, or fall below 28% strength, then the chance is gone and you will lose.',
     ],
     confederate: [
-      "You command the line in front of Petersburg. For weeks the men in Pegram's Salient, the fort that sticks out of your line, have heard digging under their feet. You dug tunnels of your own to find it, and found nothing.",
+      "You are General Robert E. Lee, and your trenches are all that stands in front of the city of Petersburg. For weeks the men in Pegram's Salient, the fort that sticks out of your line, have heard digging under their feet. You dug tunnels of your own to find it, and found nothing.",
       'If the ground blows up, close the gap with whatever is left. The men near it will be stunned for a turn.',
-      "Mahone's brigades come from the west on turns 4, 5 and 7.",
+      "Brig. Gen. William Mahone's brigades come from the west on turns 4, 5 and 7.",
       'A crater is a trap for whoever is in it. From its edge you hit them 30% harder.',
-      'VICTORY: Hold Blandford Church through turn 12, or break the IX Corps (reduce it below 28% strength).',
-      'DEFEAT: The church is captured, or your army falls below 20% strength.',
+      'VICTORY: If you hold Blandford Church, on Cemetery Hill, through turn 12, or break the Union Ninth Corps (reduce it below 28% strength), then you have won.',
+      'DEFEAT: If Blandford Church is captured, or you fall below 20% strength, then Petersburg is lost and you will lose.',
     ],
   },
 
@@ -171,15 +171,15 @@ export const CRATER: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Petersburg, Virginia, Saturday, July 30, 1864, before dawn. Union miners have dug a tunnel under a Confederate fort, and packed it with gunpowder. They lit the fuse at a quarter past three. It is now half past four, and nothing has happened.', places: ['The mine'] },
+        { speaker: 'narrator', text: 'Petersburg, Virginia, Saturday, July 30, 1864, before dawn. Union miners have dug a tunnel under Pegram\'s Salient, a Confederate fort, and packed it with gunpowder. They lit the fuse at a quarter past three. It is now half past four, and nothing has happened.', places: ['The mine'] },
         // the draw is real, and so is Meade's order; the words are made up
-        { speaker: 'burnside', text: 'I had one division, the colored troops, trained for this attack for two weeks. Yesterday General Meade told me to use another.', to: 'meade' },
-        { speaker: 'meade', text: 'If the attack fails, the whole country will say that we threw the colored troops away. Which of the others did you choose?', to: 'burnside' },
+        { speaker: 'burnside', text: 'I had one division, the colored troops, trained for this attack for two weeks. Yesterday you told me to use another, General Meade.', to: 'meade' },
+        { speaker: 'meade', text: 'If the attack fails, the whole country will say that we threw the colored troops away. Which of your other divisions did you choose, General Burnside?', to: 'burnside' },
         { speaker: 'burnside', text: "I had their generals draw lots, sir. It is General Ledlie's.", to: 'meade' },
-        { speaker: 'ledlie', text: 'I shall direct the attack from this shelter. It has a surgeon in it, and he has rum.', from: { x: 16, y: 8 } },
+        { speaker: 'ledlie', text: 'I shall direct my division\'s attack from this shelter, behind our trench. It has a surgeon in it, and he has rum.', from: { x: 16, y: 8 } },
         // Reese and Lt. Jacob Douty went in and found the fuse burned out at a splice; the words are made up
-        { speaker: 'pleasants', text: 'The fuse has gone out where two pieces of it were tied together. We asked for a better one. Somebody has to go into the tunnel and light it again.', places: ['The mine'] },
-        { speaker: 'reese', text: "I'll go, sir. If it is only slow, you will know before I do.", to: 'pleasants' },
+        { speaker: 'pleasants', text: 'The fuse of the mine has gone out where two pieces of it were tied together. We asked for a better one. Somebody has to go into the tunnel and light it again.', places: ['The mine'] },
+        { speaker: 'reese', text: "I'll go, Colonel Pleasants. If it is only slow, you will know before I do.", to: 'pleasants' },
       ],
     },
     {
@@ -192,7 +192,7 @@ export const CRATER: Scenario = {
         { speaker: 'pleasants', text: 'The chief engineer of this army said that our mine was all clap-trap and nonsense.' },
         { speaker: 'reese', text: 'Shall we go and show him the hole, sir?', to: 'pleasants' },
         // he was asleep in a shelter close by, and went to find what was left of his brigade
-        { speaker: 'selliott', text: 'Where is the Eighteenth South Carolina? Where is the fort that it was in?' },
+        { speaker: 'selliott', text: 'Where is my Eighteenth South Carolina regiment? Where is the fort that it was in?' },
         { speaker: 'potter', text: 'Go around the crater! Around it! Do not go down in there!' },
       ],
     },
@@ -203,7 +203,7 @@ export const CRATER: Scenario = {
       lines: [
         // true: nobody had brought the ladders or cleared the obstructions, and they lost ten minutes
         { speaker: 'narrator', text: 'Nobody has thought of ladders. The men stick bayonets in the wall of their own trench and climb out over them.' },
-        { speaker: 'burnside', text: 'Has General Ledlie gone forward with his men?' },
+        { speaker: 'burnside', text: 'Has General Ledlie gone forward to the crater with his men?' },
         { speaker: 'ledlie', text: 'In spirit.', to: 'burnside', from: { x: 16, y: 8 } },
       ],
     },
@@ -222,12 +222,12 @@ export const CRATER: Scenario = {
       when: (s) => s.turn === 3 && s.active === 'union',
       lines: [
         // the rehearsals and the song are in Thomas's article: they sang it every night until the battle, and not after
-        { speaker: 'hgthomas', text: 'Every man here knows what to do: around the crater, right and left, and then for Cemetery Hill. They have practiced it for two weeks. They sang about it at night.', places: ['Cemetery Hill'] },
+        { speaker: 'hgthomas', text: 'The colored troops are here. Every man knows what to do: around the crater, right and left, and then for Cemetery Hill. They have practiced it for two weeks. They sang about it at night.', places: ['Cemetery Hill'] },
         { speaker: 'dorsey', text: 'We were told that we would go first, Colonel.', to: 'hgthomas' },
         { speaker: 'hgthomas', text: 'You should have.', to: 'dorsey' },
         { speaker: 'dorsey', text: 'Then we will go now. Where do you want the colors?', to: 'hgthomas' },
         // he and Ledlie did spend most of the battle in the shelter
-        { speaker: 'ferrero', text: 'Take them forward, Colonel. I shall be along directly.', to: 'hgthomas', from: { x: 16, y: 8 } },
+        { speaker: 'ferrero', text: 'Take them forward, Colonel Thomas. I shall be along directly.', to: 'hgthomas', from: { x: 16, y: 8 } },
       ],
     },
     {
@@ -235,9 +235,9 @@ export const CRATER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.turn === 4 && s.active === 'confederate',
       lines: [
-        { speaker: 'relee', text: 'General Mahone, I need two of your brigades. Can they leave the line without being seen?', to: 'mahone' },
+        { speaker: 'relee', text: 'General Mahone, I need your brigades to close the gap. Can they leave their part of the trenches without being seen?', to: 'mahone' },
         // true: they slipped away a few at a time, as if going back for water
-        { speaker: 'mahone', text: 'They have gone already, sir, a few at a time, with their canteens, as if to fetch water. I am bringing them myself.', to: 'relee' },
+        { speaker: 'mahone', text: 'They have gone already, General Lee, a few at a time, with their canteens, as if to fetch water. I am bringing them myself.', to: 'relee' },
       ],
     },
     {
@@ -245,7 +245,7 @@ export const CRATER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.turn === 5 && s.active === 'union' && !s.objectives.some((o) => o.owner === 'union'),
       lines: [
-        { speaker: 'burnside', text: 'We are doing all we can to carry the crest, General. It is hard work.', to: 'meade', places: ['Cemetery Hill'] },
+        { speaker: 'burnside', text: 'We are doing all we can to capture the top of Cemetery Hill, General Meade. It is hard work.', to: 'meade', places: ['Cemetery Hill'] },
         // real: from their telegrams at half past seven that morning (Official Records, vol. 40, part 1)
         { speaker: 'meade', text: 'What do you mean by hard work to take the crest?', to: 'burnside' },
         { speaker: 'burnside', text: 'That remark was unofficerlike and ungentlemanly.', to: 'meade' },
@@ -258,7 +258,7 @@ export const CRATER: Scenario = {
       when: (_s, ctx) => ctx?.kind === 'attack' && ctx.unit?.id === 'u_sigfried' && ctx.unit.hp > 0,
       lines: [
         // he got the Medal of Honor for it
-        { speaker: 'narrator', text: 'Decatur Dorsey, who was a slave in Maryland four months ago, runs ahead of the 39th and plants its flag on the enemy trench. When the line falls back he brings it off, and calls the men together around it.' },
+        { speaker: 'narrator', text: 'Decatur Dorsey, who was a slave in Maryland four months ago, runs ahead of the 39th U.S. Colored Troops and plants its flag on the enemy trench. When the line falls back he brings it off, and calls the men together around it.' },
         { speaker: 'dorsey', text: 'Here! On the colors! We are going back!' },
       ],
     },
@@ -268,8 +268,8 @@ export const CRATER: Scenario = {
       when: (_s, ctx) => ctx?.kind === 'attack' && ctx.unit?.id === 'c_weisiger',
       lines: [
         // he was a Petersburg businessman, and so were many of the 12th Virginia
-        { speaker: 'weisiger', text: 'Half of the Twelfth Virginia can see their own houses from here. They will not need a speech.', places: ['Petersburg'] },
-        { speaker: 'mahone', text: 'Good. Hold your fire until you are at the edge of the crater.', to: 'weisiger' },
+        { speaker: 'weisiger', text: 'Half of my Twelfth Virginia can see their own houses in Petersburg from here, General Mahone. They will not need a speech.', places: ['Petersburg'] },
+        { speaker: 'mahone', text: 'Good, Colonel Weisiger. Hold your fire until you are at the edge of the crater.', to: 'weisiger' },
       ],
     },
     {
@@ -277,7 +277,7 @@ export const CRATER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.turn === 9 && s.active === 'union' && blown(s),
       lines: [
-        { speaker: 'narrator', text: 'Half past ten. There is no shade and no water, and it is as hot as an oven. The order to withdraw was sent an hour ago. Burnside is still arguing with it.' },
+        { speaker: 'narrator', text: 'It is half past ten. There is no shade and no water, and it is as hot as an oven. In the real battle the order to withdraw had been sent an hour ago, and General Burnside was still arguing with it.' },
       ],
     },
     {
@@ -285,7 +285,7 @@ export const CRATER: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.units.some((u) => u.side === 'union' && u.type === 'infantry' && Math.abs(u.x - 2) + Math.abs(u.y - 4) <= 3) && !s.result,
       lines: [
-        { speaker: 'relee', text: 'The Yankees are on Cemetery Hill. There is nothing behind us but the city of Petersburg.', places: ['Cemetery Hill', 'Petersburg'] },
+        { speaker: 'relee', text: 'The Yankees are at Cemetery Hill, General Johnson. There is nothing behind us but the city of Petersburg.', places: ['Cemetery Hill', 'Petersburg'] },
         { speaker: 'bjohnson', text: 'I will find somebody to stop them, sir.', to: 'relee' },
       ],
     },
@@ -294,11 +294,11 @@ export const CRATER: Scenario = {
   // both are made up, though the brigades were near: Ord's XVIII Corps lent a division, and Harris's Mississippians stayed in Mahone's old line
   edge: {
     union: {
-      text: "Your win at Atlanta has put everyone in a better temper. General Ord lends you a brigade of his XVIII Corps without being asked twice.",
+      text: "Your win at Atlanta has put everyone in a better temper. General Edward Ord lends you a brigade of his Eighteenth Corps without being asked twice.",
       unit: { id: 'u_ames', side: 'union', type: 'infantry', name: "Ames's Division, XVIII Corps", leader: 'Brig. Gen. Adelbert Ames', x: 15, y: 5, hp: 57 },
     },
     confederate: {
-      text: "Your win at Atlanta has given everyone heart, and Mahone can spare one more brigade: Harris's Mississippians are already behind the line.",
+      text: "Your win at Atlanta has given everyone heart, and General Mahone can spare one more brigade: General Nathaniel Harris's Mississippians are already behind the line.",
       unit: { id: 'c_harris', side: 'confederate', type: 'infantry', name: "Mahone's Mississippians (Harris)", leader: 'Brig. Gen. Nathaniel Harris', x: 5, y: 8, hp: 55, order: at(6, 7, 2) },
     },
   },
@@ -306,15 +306,15 @@ export const CRATER: Scenario = {
   outro: {
     union: [
       { speaker: 'dorsey', text: 'You can see all of Petersburg from here, Colonel.', to: 'hgthomas', places: ['Petersburg'] },
-      { speaker: 'burnside', text: 'General Meade, I have the honor to report that I am on the crest of Cemetery Hill.', to: 'meade' },
+      { speaker: 'burnside', text: 'General Meade, I have the honor to report that we have won, and that I am on the top of Cemetery Hill.', to: 'meade' },
       { speaker: 'ledlie', text: 'We did it!', from: { x: 16, y: 8 } },
-      { speaker: 'narrator', text: 'In the real battle nobody reached the hill. The siege went on for eight more months. Grant called it the saddest affair he had witnessed in the war, and said that he never expected to have such an opportunity again.' },
+      { speaker: 'narrator', text: 'In the real battle no Union soldier reached Cemetery Hill. The siege went on for eight more months. General Grant called it the saddest affair he had witnessed in the war, and said that he never expected to have such an opportunity again.' },
     ],
     confederate: [
-      { speaker: 'mahone', text: 'The line is closed, General.', to: 'relee' },
+      { speaker: 'mahone', text: 'The gap in our line is closed, General Lee.', to: 'relee' },
       { speaker: 'relee', text: 'Then we are where we were yesterday.', to: 'mahone' },
-      { speaker: 'narrator', text: 'The Union lost 3,798 men and the Confederates 1,491. Many of the colored troops were killed after they had given themselves up. Before the battle they had sung every night in camp. Colonel Thomas remembered that afterward they did not sing that song again.' },
-      { speaker: 'narrator', text: 'Burnside lost his command. Ledlie was put out of the army. Decatur Dorsey was given the Medal of Honor.' },
+      { speaker: 'narrator', text: 'The real battle ended like this too. The Union lost 3,798 men and the Confederates 1,491. Many of the colored troops were killed after they had given themselves up. Before the battle they had sung every night in camp. Colonel Thomas remembered that afterward they did not sing that song again.' },
+      { speaker: 'narrator', text: 'General Burnside lost his command. General Ledlie was put out of the army. Decatur Dorsey was given the Medal of Honor.' },
     ],
   },
 };

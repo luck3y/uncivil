@@ -28,7 +28,7 @@ export const WILDERNESS: Scenario = {
   date: 'May 5-6, 1864',
   dryWoods: true, // the woods really caught fire here, among the wounded
   blurb:
-    'Grant meets Lee for the first time, in a forest so thick that regiments fire at sounds. Each side can win it: the Union by ' +
+    'General Ulysses S. Grant meets General Robert E. Lee for the first time, in a forest in Virginia so thick that regiments fire at sounds. Each side can win it: the Union by ' +
     "taking Lee's headquarters, the Confederates by taking the crossroads on the Brock Road. In the real battle, nobody did.",
   history: WILDERNESS_HISTORY,
   terrainNames: { river: 'Wilderness Run', lane: 'Earthworks', rail: 'Unfinished railroad' },
@@ -226,18 +226,18 @@ export const WILDERNESS: Scenario = {
 
   briefing: {
     union: [
-      "You command Grant's army on its way to Richmond. Hold the Brock Road crossroads, and your road south stays open.",
-      "Getty's division must reach the crossroads before the Confederates under A. P. Hill do. Only a few hundred of your cavalry stand in Hill's way.",
-      "Hancock's corps comes up from the south on turns 4 to 6, and Burnside's on turns 8 and 9. Longstreet's corps comes to help Lee on turns 8 and 9.",
-      "VICTORY: Capture Lee's headquarters at the Tapp farm with infantry (it takes two or more turns), hold the crossroads for 16 turns, or break the Confederate army (reduce it below 20% strength once all of it is here).",
-      'DEFEAT: Lose the crossroads, or fall below 12% strength once your whole army is here.',
+      "You are Lt. Gen. Ulysses S. Grant, on your way to Richmond with the Union army. Hold the Brock Road crossroads, on the right of the map, and your road south stays open.",
+      "Brig. Gen. George Getty's division must reach the crossroads before the Confederates of Lt. Gen. A. P. Hill do. They are coming down the Orange Plank Road, and only a few hundred of your cavalry stand in their way.",
+      "Maj. Gen. Winfield Hancock's corps comes up from the south on turns 4 to 6, and Maj. Gen. Ambrose Burnside's on turns 8 and 9. On the same turns Lt. Gen. James Longstreet's Confederate corps comes to help General Lee.",
+      "VICTORY: If your infantry captures Lee's headquarters at the Tapp farm (which takes two or more turns), or you hold the crossroads for 16 turns, or break the Confederate army (reduce it below 20% strength once all of it is here), then you have won.",
+      'DEFEAT: If you lose the crossroads, or fall below 12% strength once your whole army is here, then the road south is shut and you will lose.',
     ],
     confederate: [
-      'You command the army of Robert E. Lee. In these woods, the enemy cannot use his numbers or his cannon.',
-      "Two of your three corps are here. Send Hill's down the Plank Road to the crossroads, before Hancock's men can fill the woods around it.",
-      "Longstreet's corps arrives on turns 8 and 9. In the south, an unfinished railroad leads around the end of the Union line.",
-      'VICTORY: Capture the Brock Road crossroads with infantry (it takes two or more turns), or break the Union army (reduce it below 12% strength once all of it is here).',
-      'DEFEAT: Lose your headquarters at the Tapp farm, fail to win within 16 turns, or fall below 20% strength once your whole army is here.',
+      'You are General Robert E. Lee, with your headquarters at the Tapp farm. The Union army of Lt. Gen. Ulysses S. Grant is marching south through the woods in front of you, where it cannot use its numbers or its cannon.',
+      "Two of your three corps are here. Send Lt. Gen. A. P. Hill's down the Orange Plank Road to the Brock Road crossroads, on the right of the map, before Maj. Gen. Winfield Hancock's Union corps can fill the woods around it.",
+      "Lt. Gen. James Longstreet's corps arrives on turns 8 and 9. In the south, an unfinished railroad leads around the end of the Union line.",
+      'VICTORY: If your infantry captures the Brock Road crossroads (which takes two or more turns), or you break the Union army (reduce it below 12% strength once all of it is here), then you have won.',
+      'DEFEAT: If you lose your headquarters at the Tapp farm, fail to win within 16 turns, or fall below 20% strength once your whole army is here, then you will lose.',
     ],
   },
 
@@ -248,8 +248,8 @@ export const WILDERNESS: Scenario = {
       when: () => true,
       lines: [
         { speaker: 'narrator', text: 'A year ago, at Chancellorsville, the Union army was beaten in this forest. The soldiers find skulls among the leaves, and they know where they are.' },
-        { speaker: 'warren', text: 'Confederate infantry on the turnpike, sir. I cannot see how many, in these woods. I cannot see anything.', to: 'meade' },
-        { speaker: 'grant', text: 'If there is a chance to pitch into a part of Lee\'s army, do it. Do not stop to line everybody up.', to: 'meade' },
+        { speaker: 'warren', text: 'Confederate infantry on the Orange Turnpike, General Meade, coming from the west. I cannot see how many, in these woods. I cannot see anything.', to: 'meade' },
+        { speaker: 'grant', text: 'General Meade, if there is a chance to pitch into a part of Lee\'s army, do it. Do not stop to line everybody up.', to: 'meade' },
         { speaker: 'relee', text: 'General Grant has stopped in the Wilderness, where his cannon are of no use to him. That is more than I had hoped for.', to: 'ewell' },
       ],
     },
@@ -259,7 +259,7 @@ export const WILDERNESS: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
         { speaker: 'meade', text: "The rebel General Hill is coming down the Plank Road. If he takes the crossroads, General Hancock's corps is cut off from us. General Getty, go and hold it!", places: ['Orange Plank Road', 'Brock Road crossroads'] },
-        { speaker: 'getty', text: 'My staff and I will stand in the road until my men come up.' },
+        { speaker: 'getty', text: 'My staff and I will stand in the crossroads ourselves until my men come up, General Meade.' },
       ],
     },
     {
@@ -267,7 +267,7 @@ export const WILDERNESS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3,
       lines: [
-        { speaker: 'narrator', text: 'Lee, Hill and Stuart sit down to talk at the Tapp farm. A line of Union skirmishers walks out of the trees. Everybody is equally surprised.' },
+        { speaker: 'narrator', text: 'General Lee, General A. P. Hill and General Jeb Stuart sit down to talk at the Tapp farm. A line of Union skirmishers walks out of the trees. Everybody is equally surprised.' },
         { speaker: 'aphill', text: 'General Lee, I believe we should move.' },
       ],
     },
@@ -276,9 +276,9 @@ export const WILDERNESS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'narrator', text: 'The dry grass in Saunders Field catches fire from the muskets. The wounded of both sides lie in it, and men of both sides try to drag them out.' },
-        { speaker: 'warren', text: "General Sedgwick's Sixth Corps was supposed to be on my right. There was nobody on my right!" },
-        { speaker: 'sedgwick', text: 'We are coming as fast as the road lets us.' },
+        { speaker: 'narrator', text: 'In the real battle, the dry grass in Saunders Field caught fire from the muskets. The wounded of both sides lay in it, and men of both sides tried to drag them out.' },
+        { speaker: 'warren', text: "General Sedgwick, your Sixth Corps was supposed to be north of mine, at the right end of my line. There was nobody there!" },
+        { speaker: 'sedgwick', text: 'We are coming as fast as the road lets us, General Warren.' },
       ],
     },
     {
@@ -286,7 +286,7 @@ export const WILDERNESS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
-        { speaker: 'hancock', text: 'Report to General Meade that it is very hard to bring troops up in here. I will attack with what I have.', to: 'getty' },
+        { speaker: 'hancock', text: 'Report to General Meade that it is very hard to bring troops up through these woods. General Getty, I will help you attack with what I have.', to: 'getty' },
         { speaker: 'getty', text: "Then tell your men to keep low. The bullets are cutting off the young trees at the height of a man's belt." },
       ],
     },
@@ -295,9 +295,9 @@ export const WILDERNESS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
-        { speaker: 'aphill', text: 'My lines zigzag through these woods like a rail fence. May I straighten them out tonight, before the Yankees attack again?' },
+        { speaker: 'aphill', text: 'General Lee, my lines zigzag through these woods like a rail fence. May I straighten them out tonight, before the Yankees attack again?' },
         { speaker: 'relee', text: "Let the men rest. General Longstreet's corps will be here before daylight, to take their place." },
-        { speaker: 'narrator', text: 'Longstreet is ten miles away.' },
+        { speaker: 'narrator', text: 'General Longstreet is ten miles away.' },
       ],
     },
     {
@@ -305,8 +305,8 @@ export const WILDERNESS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 8,
       lines: [
-        { speaker: 'narrator', text: 'May 6, five in the morning. The whole Union line goes forward at once.' },
-        { speaker: 'hancock', text: 'Tell General Meade we are driving them most beautifully!', to: '' },
+        { speaker: 'narrator', text: 'It is May 6, five in the morning. General Grant has ordered the whole Union line to go forward at once.' },
+        { speaker: 'hancock', text: 'Tell General Meade we are driving the rebels most beautifully!', to: '' },
         { speaker: 'grant', text: 'And where is General Burnside? He was to attack at the same time.' },
       ],
     },
@@ -317,13 +317,13 @@ export const WILDERNESS: Scenario = {
       lines: (s) => [
         ...(unit(s, 'c_gregg')
           ? [
-              { speaker: 'relee', text: 'What brigade is this?', to: 'c_gregg' },
+              { speaker: 'relee', text: 'What brigade is this, here at the Tapp farm?', to: 'c_gregg' },
               { speaker: 'narrator', text: '"The Texas Brigade!"' },
               { speaker: 'relee', text: 'Texans always move them! Come, I will lead you myself.', to: 'c_gregg' },
               { speaker: 'narrator', text: '"Lee to the rear!" they shout, and somebody takes hold of his horse. They will not go forward until he goes back.' },
             ]
           : []),
-        { speaker: 'longstreet', text: 'General, if you leave my men to me, I will have your line back in an hour.', to: 'relee' },
+        { speaker: 'longstreet', text: 'General Lee, if you leave my men to me, I will have your line back in an hour.', to: 'relee' },
       ],
     },
     {
@@ -331,7 +331,7 @@ export const WILDERNESS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 11,
       lines: [
-        { speaker: 'longstreet', text: 'The unfinished railroad runs right past the end of the Union line, and nobody is watching it. Take four brigades along the railroad bed, and hit the Yankees from the side.' },
+        { speaker: 'longstreet', text: 'The unfinished railroad at the bottom of the map runs right past the end of the Union line, and nobody is watching it. Take four brigades along the railroad bed, and hit the Yankees from the side.' },
       ],
     },
     {
@@ -340,7 +340,7 @@ export const WILDERNESS: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 12,
       lines: (s) => [
         ...(unit(s, 'u_cutler') || unit(s, 'u_stone') || unit(s, 'u_rice') ? [{ speaker: 'wadsworth', text: 'The rebels are behind us! Form here, men! Face about!', to: '' }] : []),
-        { speaker: 'hancock', text: 'You rolled me up like a wet blanket, Longstreet. Back to the Brock Road, everybody!', to: 'longstreet' },
+        { speaker: 'hancock', text: 'General Longstreet is rolling up the end of my line like a wet blanket. Back to the Brock Road, everybody!', to: '' },
       ],
     },
     {
@@ -348,8 +348,8 @@ export const WILDERNESS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 13,
       lines: [
-        { speaker: 'narrator', text: 'Riding ahead through the smoke, Longstreet is shot in the neck by his own side. Jackson was shot the same way, a few miles from here, almost exactly a year ago.' },
-        { speaker: 'longstreet', text: 'Tell General Field to take command... and press the enemy.', to: '' },
+        { speaker: 'narrator', text: 'In the real battle General Longstreet, riding ahead through the smoke, was shot in the neck by his own side. Stonewall Jackson had been shot the same way, a few miles from here, almost exactly a year ago.' },
+        { speaker: 'longstreet', text: 'Tell General Field to take command of my corps... and press the enemy.', to: '' },
       ],
     },
     {
@@ -357,8 +357,8 @@ export const WILDERNESS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 12 && !!unit(s, 'c_gordon'),
       lines: [
-        { speaker: 'gordon', text: 'I have looked for myself. The end of the Union line is just hanging there in the woods, with nobody to guard it. Let me attack it!' },
-        { speaker: 'ewell', text: 'General Early thinks that it is a trap. But all right. Try it.' },
+        { speaker: 'gordon', text: 'I have looked for myself. General Ewell, the north end of the Union line is just hanging there in the woods, with nobody to guard it. Let me attack it!' },
+        { speaker: 'ewell', text: 'General Early thinks that it is a trap, General Gordon. But all right. Try it.' },
       ],
     },
     {
@@ -366,7 +366,7 @@ export const WILDERNESS: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 14,
       lines: [
-        { speaker: 'narrator', text: 'An officer rides up to Grant in a panic. He knows Lee, he says. Lee will cut the army off from the river.' },
+        { speaker: 'narrator', text: 'An officer rides up to General Grant in a panic. He knows General Lee, he says. Lee will cut the army off from the Rapidan River, behind it.' },
         { speaker: 'grant', text: 'I am heartily tired of hearing what Lee is going to do. Some of you think he is going to turn a double somersault and land in our rear. Go back, and think about what we are going to do.', to: '' },
       ],
     },
@@ -376,7 +376,7 @@ export const WILDERNESS: Scenario = {
       when: (s, ctx) => ctx?.kind === 'capture' && s.objectives[0].owner === 'confederate',
       lines: [
         { speaker: 'aphill', text: 'We have the Brock Road crossroads!' },
-        { speaker: 'hancock', text: 'My corps is cut off from the rest of the army.', to: 'meade' },
+        { speaker: 'hancock', text: 'The rebels have the crossroads, General Meade, and my corps is cut off from the rest of the army.', to: 'meade' },
       ],
     },
     {
@@ -384,8 +384,8 @@ export const WILDERNESS: Scenario = {
       trigger: 'afterAction',
       when: (s, ctx) => ctx?.kind === 'capture' && s.objectives[1].owner === 'union',
       lines: [
-        { speaker: 'hancock', text: "The flag is up over Lee's headquarters!" },
-        { speaker: 'relee', text: 'The Yankees are in my headquarters. Gentlemen, we must go. At once.', from: { x: 8, y: 11 } },
+        { speaker: 'hancock', text: "We have captured the Tapp farm! The flag is up over Lee's headquarters!" },
+        { speaker: 'relee', text: 'The Yankees have captured my headquarters. Gentlemen, we must go. At once.', from: { x: 8, y: 11 } },
       ],
     },
     {
@@ -393,7 +393,7 @@ export const WILDERNESS: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.6,
       lines: [
-        { speaker: 'meade', text: 'Sir, we have never lost so many men in so short a time.' },
+        { speaker: 'meade', text: 'General Grant, we have never lost so many men in so short a time.' },
         { speaker: 'grant', text: 'I know it. Neither has General Lee.' },
       ],
     },
@@ -402,7 +402,7 @@ export const WILDERNESS: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'ewell', text: 'The brigades are down to the size of regiments.' },
+        { speaker: 'ewell', text: 'General Lee, my brigades are down to the size of regiments.' },
         { speaker: 'relee', text: 'That man Grant will fight us every day and every hour until the end of this war.' },
       ],
     },
@@ -410,24 +410,25 @@ export const WILDERNESS: Scenario = {
 
   edge: {
     union: {
-      text: "Because the road to Tallahassee is open, the whole country is behind Grant when he comes east, and volunteers are coming in: the Irish Brigade marches with Hancock, its ranks full again.",
+      text: "Because you won at Olustee in Florida, the whole country is behind General Grant when he comes east, and volunteers are coming in: the Irish Brigade marches with General Hancock, its ranks full again.",
       unit: { id: 'u_smyth', side: 'union', type: 'infantry', name: 'Irish Brigade (Smyth)', leader: 'Col. Thomas Smyth', x: 15, y: 10, hp: 80, order: { kind: 'defend', x: 15, y: 10, radius: 1, untilTurn: 8 } },
     },
     confederate: {
-      text: "Because the Yankees were beaten at Olustee, nobody is needed in Florida, and there are men to spare: Johnston's brigade need not guard the railroad, and joins Ewell early.",
+      text: "Because the Yankees were beaten at Olustee, nobody is needed in Florida, and there are men to spare: General Robert Johnston's brigade need not guard the railroad, and joins General Ewell early.",
       unit: { id: 'c_rjohnston', side: 'confederate', type: 'infantry', name: "Johnston's North Carolinians", leader: 'Brig. Gen. Robert D. Johnston', x: 5, y: 10, hp: 80 },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'meade', text: 'After such a fight, the army will expect to go back across the river. It always has.' },
+      { speaker: 'meade', text: 'After such a fight, General Grant, the army will expect to go back north across the Rapidan River. It always has.' },
       { speaker: 'grant', text: 'Then it will be surprised. We go south.' },
-      { speaker: 'narrator', text: 'At the crossroads the column turns right, toward Richmond. The tired soldiers see it, and they begin to cheer.' },
+      { speaker: 'narrator', text: 'In the real battle nobody won, but it ended the same way. At the Brock Road crossroads the column turned south, toward Richmond. The tired soldiers saw it, and they began to cheer.' },
     ],
     confederate: [
-      { speaker: 'aphill', text: 'The Yankees are beaten, sir. Any other general would be back over the river by morning.' },
+      { speaker: 'aphill', text: 'The Yankees are beaten, General Lee. Any other general would be back over the river by morning.' },
       { speaker: 'relee', text: 'Any other general would. I do not think that General Grant will go back.' },
+      { speaker: 'narrator', text: 'In the real battle neither side won, and both crossroads and headquarters stayed where they were. General Lee was right about General Grant: he marched on, south, the next night.' },
     ],
   },
 };

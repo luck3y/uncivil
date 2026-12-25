@@ -32,8 +32,8 @@ export const PETERSBURG: Scenario = {
   title: 'Petersburg',
   date: 'June 15, 1864',
   blurb:
-    'Grant has slipped away from Lee and crossed the James. In front of him is Petersburg, where the railroads to Richmond meet, and in its ten miles of trenches is almost nobody. ' +
-    'Smith has until midnight to walk in. Beauregard has until midnight to find somebody to stop him.',
+    'General Grant has slipped away from General Lee and crossed the James River. In front of him is the city of Petersburg, where the railroads to Richmond meet, and in its ten miles of trenches is almost nobody. ' +
+    'The Union general William Smith has until midnight to walk in. General Beauregard has until midnight to find somebody to stop him.',
   history: PETERSBURG_HISTORY,
   terrainNames: { river: "Harrison's Creek", water: 'Appomattox River', fort: 'Dimmock Line', town: 'Petersburg', objective: 'The courthouse', rail: 'Railroad', house: 'House' },
   width: 22,
@@ -163,21 +163,21 @@ export const PETERSBURG: Scenario = {
 
   briefing: {
     union: [
-      'You command the men that Grant has sent ahead to take Petersburg. Lee does not know where you are. For one afternoon, neither does anybody else who matters.',
-      'The trenches in front of you are deep, with cannon in them, and hardly any infantry. They were made for ten times as many men.',
-      "Go through the line, over Harrison's Creek, and into the city. Kautz's cavalry can go around by the south.",
-      "Your cannon come up on turn 4, when their horses have finished drinking. Two brigades of Hancock's corps come on turn 7.",
-      "Hoke's division is marching to Petersburg from the north. It gets there from turn 6 on. Be there first.",
-      'VICTORY: Capture the courthouse, or break the Confederate army (reduce it below 15% strength, once all of it has come).',
-      'DEFEAT: Midnight comes (the end of turn 12), or your army falls below 25% strength.',
+      'You are Maj. Gen. William Smith, whom everybody calls Baldy. General Grant has sent you ahead to take the city of Petersburg, on the left of the map. General Lee does not know where you are. For one afternoon, neither does anybody else who matters.',
+      'The trenches in front of you, called the Dimmock Line, are deep, with cannon in them, and hardly any infantry. They were made for ten times as many men.',
+      "Go through the line, over Harrison's Creek, and into the city. Brig. Gen. August Kautz's cavalry can go around by the south.",
+      "Your cannon come up on turn 4, when their horses have finished drinking. Two brigades of Maj. Gen. Winfield Hancock's corps come on turn 7.",
+      "The Confederate division of Maj. Gen. Robert Hoke is marching to Petersburg from the north. It gets there from turn 6 on. Be there first.",
+      'VICTORY: If you capture the courthouse in Petersburg, or break the Confederate army (reduce it below 15% strength, once all of it has come), then you have won.',
+      'DEFEAT: If you have not won by midnight (the end of turn 12), or you fall below 25% strength, then the city is safe and you will lose.',
     ],
     confederate: [
-      'You command the defense of Petersburg, with about one man for every ten feet of it.',
-      "Wise's men are in the line. Behind them, in the city, are the militia, who are too old or too young, and some men from the hospitals, who are too ill.",
+      'You are General P. G. T. Beauregard, and you command the defense of Petersburg, on the left of the map, with about one man for every ten feet of trench.',
+      "Brig. Gen. Henry Wise's men are in the trenches, called the Dimmock Line. Behind them, in the city, are the militia, who are too old or too young, and some men from the hospitals, who are too ill.",
       "You can not hold the trenches all day. Make every hour cost something. Harrison's Creek is the next place to stand, and after that there is only the city.",
-      "Hoke's division is coming, one brigade at a time, on turns 6, 7 and 8.",
-      'VICTORY: Hold the courthouse until midnight (the end of turn 12), or break the Union army (reduce it below 25% strength).',
-      'DEFEAT: The Union captures the courthouse, or your army falls below 15% strength once all of it has come.',
+      "Maj. Gen. Robert Hoke's division is coming from the north, one brigade at a time, on turns 6, 7 and 8.",
+      'VICTORY: If you hold the courthouse in Petersburg until midnight (the end of turn 12), or break the Union army (reduce it below 25% strength), then you have won.',
+      'DEFEAT: If the Union captures the courthouse, or you fall below 15% strength once all of your men have come, then the city is lost and you will lose.',
     ],
   },
 
@@ -187,8 +187,8 @@ export const PETERSBURG: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'One in the afternoon. A hundred thousand men have vanished from in front of Lee, and he is still looking for them near Richmond. The first sixteen thousand are here, in front of Petersburg.' },
-        { speaker: 'hinks', text: 'My men took a rebel cannon this morning, General, and they would like some more. The trenches ahead look empty to me.', to: 'wfsmith' },
+        { speaker: 'narrator', text: 'It is one in the afternoon. A hundred thousand Union soldiers have vanished from in front of General Lee, and he is still looking for them near Richmond, twenty miles north of here. The first sixteen thousand are here, in front of Petersburg.' },
+        { speaker: 'hinks', text: 'My division took a rebel cannon this morning, General Smith, and they would like some more. The trenches in front of Petersburg look empty to me.', to: 'wfsmith' },
         { speaker: 'wfsmith', text: 'They looked empty at Cold Harbor too. I shall have a look first.' },
         { speaker: 'hinks', text: 'How long a look, sir?' },
         { speaker: 'wfsmith', text: 'A thorough one.', aside: '(In the real battle it took until seven in the evening.)' },
@@ -199,8 +199,8 @@ export const PETERSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 1,
       lines: [
-        { speaker: 'hawise', text: 'My men are standing ten feet apart, General. They have to shout to borrow tobacco.', to: 'beauregard' },
-        { speaker: 'beauregard', text: 'Then let them shout, Governor! It will sound like more of them!' },
+        { speaker: 'hawise', text: 'My men in the trenches are standing ten feet apart, General Beauregard. They have to shout to borrow tobacco.', to: 'beauregard' },
+        { speaker: 'beauregard', text: 'Then let them shout, Governor Wise! It will sound like more of them!' },
         { speaker: 'hawise', text: 'What does General Lee say?' },
         { speaker: 'beauregard', text: "General Lee says that Grant's army is not here. So I have been attacked by nobody since breakfast." },
       ],
@@ -250,7 +250,7 @@ export const PETERSBURG: Scenario = {
       trigger: 'afterAction',
       when: (s) => !unit(s, 'c_sturdivant'),
       lines: [
-        { speaker: 'hinks', text: 'The rebel line is open, sir! The road runs straight into the city!', to: 'wfsmith' },
+        { speaker: 'hinks', text: 'The rebels have lost a battery, General Smith, and their line is open! The road runs straight into the city!', to: 'wfsmith' },
         { speaker: 'wfsmith', text: 'That is what worries me. In this war, nothing runs straight into anything.' },
       ],
     },
@@ -259,8 +259,8 @@ export const PETERSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'hoke', text: "My division is coming, General. Hagood's brigade is over the bridge into the city, Colquitt's is an hour behind it, and Clingman's an hour behind that.", to: 'beauregard' },
-        { speaker: 'beauregard', text: "I have also taken every man out of the trenches at Bermuda Hundred, where they were holding back General Butler's Union army." },
+        { speaker: 'hoke', text: "My division is coming, General Beauregard. General Hagood's brigade is over the bridge into the city, General Colquitt's is an hour behind it, and General Clingman's an hour behind that.", to: 'beauregard' },
+        { speaker: 'beauregard', text: "I have also taken every man out of the trenches at Bermuda Hundred, north of here, where they were holding back General Butler's Union army." },
         { speaker: 'hoke', text: 'Then who is stopping Butler, sir?' },
         { speaker: 'beauregard', text: 'Butler. He has never let me down yet.', aside: '(He did not this time, either.)' },
       ],
@@ -271,7 +271,7 @@ export const PETERSBURG: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 7,
       lines: [
         { speaker: 'hancock', text: 'I have been marching all day in search of rations that were not there, on a map that was wrong. Now I hear that there is a battle. Nobody mentioned one.' },
-        { speaker: 'wfsmith', text: 'You outrank me. What shall we do?', to: 'hancock' },
+        { speaker: 'wfsmith', text: 'You outrank me, General Hancock. What shall we do?', to: 'hancock' },
         { speaker: 'hancock', text: 'In the real battle I said "whatever you think best", and I have been sorry for it ever since. Go on, man!' },
       ],
     },
@@ -280,7 +280,7 @@ export const PETERSBURG: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.objectives[0].capturePoints <= 10,
       lines: [
-        { speaker: 'hinks', text: 'We are at the courthouse! I can read the clock!' },
+        { speaker: 'hinks', text: 'We are capturing the courthouse! I can read the clock!' },
         { speaker: 'hawise', text: 'Then read it aloud, sir! Every man here wants to know how long there is till midnight!' },
       ],
     },
@@ -306,11 +306,11 @@ export const PETERSBURG: Scenario = {
 
   edge: {
     union: {
-      text: "Because you broke through at Cold Harbor, the men have not learned to be afraid of trenches, and one more brigade is ready to go at once: Ames's.",
+      text: "Because you broke through at Cold Harbor, the men have not learned to be afraid of trenches, and one more brigade is ready to go at once: General Adelbert Ames's.",
       unit: { id: 'u_curtis', side: 'union', type: 'infantry', name: "Ames's Brigade (Curtis)", leader: 'Col. N. Martin Curtis', x: 21, y: 5, hp: 66 },
     },
     confederate: {
-      text: "Because Lee held at Cold Harbor and did not need everyone, one of Beauregard's brigades never went to him, and is in Petersburg already: Martin's.",
+      text: "Because General Lee held at Cold Harbor and did not need everyone, one of your brigades never went to him, and is in Petersburg already: General James Martin's.",
       unit: { id: 'c_jgmartin', side: 'confederate', type: 'infantry', name: "Martin's North Carolinians", leader: 'Brig. Gen. James G. Martin', x: 5, y: 5, hp: 62, order: hold(6, 6, 2) },
     },
   },
@@ -319,13 +319,13 @@ export const PETERSBURG: Scenario = {
     union: [
       { speaker: 'hinks', text: 'There is nobody on the road, sir. There is nobody anywhere. We have it.' },
       { speaker: 'wfsmith', text: 'I should like that in writing.' },
-      { speaker: 'narrator', text: 'In the real battle Smith took more than a mile of the line that evening, and stopped to wait for morning. By morning the road was full. It took the army nine and a half months to get from the line to the courthouse.' },
-      { speaker: 'hancock', text: 'And here we are with the clock still striking. Somebody tell Grant that he can have his supper in town.' },
+      { speaker: 'narrator', text: 'In the real battle General Smith took more than a mile of the trenches that evening, and stopped to wait for morning. By morning the road was full. It took the Union army nine and a half months to get from the trenches to the courthouse.' },
+      { speaker: 'hancock', text: 'And here we are with the clock still striking. Somebody tell General Grant that he can have his supper in town.' },
     ],
     confederate: [
       { speaker: 'hawise', text: 'The Yankees have stopped. Why have they stopped?' },
       { speaker: 'beauregard', text: 'Do not ask, Governor. It is bad manners to question a gift.' },
-      { speaker: 'narrator', text: 'Beauregard wrote later that Petersburg had been clearly at the mercy of the enemy. In the next three days the Union army lost eleven thousand men in front of new trenches. Then it began to dig, and it dug until April.' },
+      { speaker: 'narrator', text: 'In the real battle too, the Union army stopped in front of the city. General Beauregard wrote later that Petersburg had been clearly at the mercy of the enemy. In the next three days the Union army lost eleven thousand men in front of new trenches. Then it began to dig, and it dug until April.' },
       { speaker: 'hoke', text: 'A message from General Lee, sir. He is coming.' },
       { speaker: 'beauregard', text: 'Tell him that he is just in time to be shown around.' },
     ],

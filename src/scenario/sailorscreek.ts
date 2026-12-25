@@ -31,8 +31,8 @@ export const SAILORS_CREEK: Scenario = {
   title: "Sailor's Creek",
   date: 'April 6, 1865',
   blurb:
-    "Richmond has fallen. What is left of Lee's army is marching west, day and night, toward a train with food on it. In the mud by Sailor's Creek the column has come apart in the middle, " +
-    'and Sheridan has ridden into the gap. Behind it, two more Union corps are coming down the road.',
+    "Richmond has fallen. What is left of General Lee's army is marching west through Virginia, day and night, toward a train with food on it. In the mud by Sailor's Creek the column has come apart in the middle, " +
+    'and the Union general Philip Sheridan has ridden into the gap. Behind it, two more Union corps are coming down the road.',
   history: SAILORS_CREEK_HISTORY,
   terrainNames: { river: "Sailor's Creek", house: 'Hillsman house' },
   width: 22,
@@ -180,20 +180,20 @@ export const SAILORS_CREEK: Scenario = {
 
   briefing: {
     union: [
-      "Lee's army is marching west, and a gap has opened in the middle of it. You command everyone who can reach that gap: Sheridan's cavalry now, and two corps of infantry before evening.",
-      "Crook's horsemen are on Pride's Church Road. Custer comes up by Marshall's Crossroads on turn 2, and Devin's men on turn 3. They have to hold the road until the infantry comes.",
+      "You are Maj. Gen. Philip Sheridan. General Lee's army is marching west, to the left edge of the map, and a gap has opened in the middle of it. You command everyone who can reach that gap: your cavalry now, and two corps of infantry before evening.",
+      "Maj. Gen. George Crook's horsemen are on Pride's Church Road, at the bottom of the map. Maj. Gen. George Custer comes up by Marshall's Crossroads on turn 2, and Brig. Gen. Thomas Devin's men on turn 3. They have to hold the crossroads until the infantry comes.",
       'The Sixth Corps comes down the road from Deatonville, and the Second Corps north of it, on turns 5 and 6.',
-      "The Confederates can leave anywhere on the west edge of the map. Most will try Marshall's Crossroads, but Gordon's men may take the double bridges in the north.",
-      "VICTORY: Let no more than seven Confederate units leave by the west edge until dark (the end of turn 12), or break Lee's rear guard (reduce it below 42% strength, counting those who got away).",
-      'DEFEAT: Eight of them get away, or your army falls below 10% strength.',
+      "The Confederates can leave anywhere on the west edge of the map. Most will try Marshall's Crossroads, but Maj. Gen. John Gordon's men may take the double bridges in the north.",
+      "VICTORY: If no more than seven Confederate units have left by the west edge when it is dark (the end of turn 12), or you break Lee's rear guard (reduce it below 42% strength, counting those who got away), then you have won.",
+      'DEFEAT: If eight of them get away, or you fall below 10% strength, then you will lose.',
     ],
     confederate: [
-      "You command the back half of Lee's army: Anderson, then Ewell, then Gordon. Lee is waiting for you at Rice's Station, off the west edge of the map, with the other half.",
+      "You are Lt. Gen. Richard Ewell, in the back half of General Lee's army: Lt. Gen. Richard Anderson's corps goes first, then yours, then Maj. Gen. John Gordon's. General Lee is waiting for you at Rice's Station, off the west edge of the map, with the other half.",
       'The enemy has cavalry in front of you. Before evening he will have two corps of infantry behind you as well. Do not wait for them.',
-      "There are two ways out: by the ford and Marshall's Crossroads, or by the Jamestown Road and the double bridges. Gordon arrives behind the rest on turns 3 and 4.",
+      "There are two ways out: by the ford and Marshall's Crossroads, at the bottom of the map, or by the Jamestown Road and the double bridges, at the top. Gordon arrives behind the rest on turns 3 and 4.",
       'Your brigades are the size of regiments. Go through the enemy where you can, and around him where you cannot.',
-      'VICTORY: Move any eight of your units, all marked with a star, off the west edge of the map before dark (the end of turn 12), or break the Union force (reduce it below 10% strength).',
-      'DEFEAT: It is dark and fewer than eight have got away, or your force falls below 42% strength, counting those who got away.',
+      'VICTORY: If any eight of your units, all marked with a star, leave by the west edge of the map before dark (the end of turn 12), or you break the Union force (reduce it below 10% strength), then you have won.',
+      'DEFEAT: If it is dark and fewer than eight have got away, or you fall below 42% strength, counting those who got away, then you will lose.',
     ],
   },
 
@@ -203,8 +203,8 @@ export const SAILORS_CREEK: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: "April 6, 1865. It rains on Lee's army, which has been marching for four days and three nights. There were supposed to be rations at Amelia Court House. There was a train full of ammunition." },
-        { speaker: 'rhanderson', text: 'There was another of our divisions in front of us this morning. Where is it now?' },
+        { speaker: 'narrator', text: "April 6, 1865. It rains on General Lee's army, which has been marching west from Richmond for four days and three nights. There was supposed to be a train full of food at Amelia Court House. There was a train full of ammunition." },
+        { speaker: 'rhanderson', text: 'General Pickett, there was another of our divisions in front of us this morning. Where is it now?' },
         { speaker: 'pickett', text: 'Still marching, I think. We stopped for the wagons, and nobody told them.' },
         { speaker: 'crook', text: "General Sheridan, there is a hole in the middle of Lee's column, and it is getting bigger." },
         { speaker: 'sheridan', text: 'Then put somebody in it!' },
@@ -226,7 +226,7 @@ export const SAILORS_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3,
       lines: [
-        { speaker: 'custislee', text: 'Commodore, your battalion is to close up on the left of the road.' },
+        { speaker: 'custislee', text: 'Commodore Tucker, your battalion is to close up on the left of the road.' },
         { speaker: 'jrtucker', text: 'Aye, aye. Helm a-starboard, men! Follow the soldier in front, and keep in his wake!', to: '' },
         { speaker: 'custislee', text: 'Is that a drill command?', to: 'ewell' },
         { speaker: 'ewell', text: "The Commodore's men are sailors. They had ships at Richmond until Sunday. Then I believe we set fire to the ships. Let him steer how he likes." },
@@ -237,7 +237,7 @@ export const SAILORS_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 4,
       lines: [
-        { speaker: 'gordon', text: 'Why have the wagons turned off to the right?' },
+        { speaker: 'gordon', text: 'General Ewell, why have the wagons turned off to the right?' },
         { speaker: 'ewell', text: 'I sent them around by the double bridges, to have them out of the way.', to: 'gordon' },
         { speaker: 'gordon', text: 'My orders are to follow the wagons.' },
         { speaker: 'ewell', text: 'Ah. Then who is guarding the road behind me?' },
@@ -248,9 +248,9 @@ export const SAILORS_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'wright', text: 'The Sixth Corps is up, General Sheridan. Where do you want it?' },
+        { speaker: 'wright', text: 'My Sixth Corps of infantry is up, General Sheridan. Where do you want it?' },
         { speaker: 'sheridan', text: 'Right on top of the rebels!' },
-        { speaker: 'humphreys', text: 'The Second Corps has been chasing Gordon since breakfast. I have told the men what I think of the roads, and some of them have written it down.', aside: "(Charles Dana of the War Department once praised the general's \"distinguished and brilliant profanity.\")" },
+        { speaker: 'humphreys', text: 'My Second Corps has been chasing General Gordon\'s rebels since breakfast. I have told the men what I think of the roads, and some of them have written it down.', aside: "(Charles Dana of the War Department once praised the general's \"distinguished and brilliant profanity.\")" },
       ],
     },
     {
@@ -258,11 +258,11 @@ export const SAILORS_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'rhanderson', text: 'There are two ways, Ewell. We charge the cavalry together, or we slip away through the woods to Farmville.' },
+        { speaker: 'rhanderson', text: 'There are two ways, General Ewell. We charge the Yankee cavalry together, or we slip away through the woods to Farmville.' },
         { speaker: 'ewell', text: 'You were at West Point after me, so you may choose.' },
         { speaker: 'rhanderson', text: 'Then I would say the woods, and...' },
         { speaker: 'kershaw', text: 'General Ewell! There is a Yankee corps behind us, and it is unpacking its cannon!' },
-        { speaker: 'ewell', text: 'Then you take the front, Anderson, and I will take the back.' },
+        { speaker: 'ewell', text: 'Then you take the front, General Anderson, and I will take the back.' },
       ],
     },
     {
@@ -272,7 +272,7 @@ export const SAILORS_CREEK: Scenario = {
       lines: (s) =>
         unit(s, 'u_capehart')
           ? [
-              { speaker: 'narrator', text: "Capehart's brigade goes over the breastworks. Lieutenant Custer rides at a color bearer, is shot through the face, and takes the flag." },
+              { speaker: 'narrator', text: "In the real battle Colonel Henry Capehart's brigade went over the Confederate breastworks. Lieutenant Tom Custer, the general's brother, rides at a color bearer, is shot through the face, and takes the flag." },
               { speaker: 'tomcuster', text: "Armstrong, the damned rebels shot me, but I've got my flag!" },
               { speaker: 'custer', text: 'Go to the surgeon, Tom.' },
               { speaker: 'tomcuster', text: 'In a minute. There is another flag over there.' },
@@ -288,9 +288,9 @@ export const SAILORS_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 10,
       lines: [
-        { speaker: 'narrator', text: 'On a hill to the west, Lee has ridden back to see what is keeping half of his army.' },
+        { speaker: 'narrator', text: 'On a hill to the west, near Rice\'s Station, General Lee has ridden back to see what is keeping half of his army.' },
         { speaker: 'relee', text: 'My God, has the army dissolved?' },
-        { speaker: 'mahone', text: 'No, General, here are troops ready to do their duty.' },
+        { speaker: 'mahone', text: 'No, General Lee, here are troops ready to do their duty.' },
         { speaker: 'relee', text: 'Yes, there are still some true men left. Will you please keep those people back?' },
       ],
     },
@@ -319,7 +319,7 @@ export const SAILORS_CREEK: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.escaped.length >= 1,
       lines: [
-        { speaker: 'mahone', text: 'The first of them are through! This way, boys. Keep to the road.', to: '' },
+        { speaker: 'mahone', text: 'The first of our men are through, General Lee! This way to Rice\'s Station, boys. Keep to the road.', to: '' },
         { speaker: 'relee', text: 'Where are the others?', to: 'mahone' },
       ],
     },
@@ -328,7 +328,7 @@ export const SAILORS_CREEK: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.escaped.length >= 4,
       lines: [
-        { speaker: 'sheridan', text: 'The rebels are getting out! Custer, Crook, get across that road and stay there!' },
+        { speaker: 'sheridan', text: 'The rebels are getting away to the west! General Custer, General Crook, get across that road and stay there!' },
         { speaker: 'crook', text: 'Which road, sir?' },
         { speaker: 'sheridan', text: 'All of them!' },
       ],
@@ -338,8 +338,8 @@ export const SAILORS_CREEK: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.55,
       lines: [
-        { speaker: 'custislee', text: 'The Yankees are around both ends of us, sir.' },
-        { speaker: 'ewell', text: 'I have already lost a leg in this war, General Lee, and I am about to lose a corps. Tell the men that they have done all that anybody could ask.' },
+        { speaker: 'custislee', text: 'The Yankees are around both ends of us, General Ewell.' },
+        { speaker: 'ewell', text: 'I have already lost a leg in this war, General Lee, and I am about to lose a corps. Tell your men that they have done all that anybody could ask.' },
       ],
     },
     {
@@ -355,24 +355,24 @@ export const SAILORS_CREEK: Scenario = {
 
   edge: {
     union: {
-      text: 'Your win at Five Forks has cut the last railroad, and nobody has to guard the road behind you: Gibbs and his regulars are up with Crook.',
+      text: 'Your win at Five Forks has cut the last railroad, and nobody has to guard the road behind you: General Alfred Gibbs and his regulars are up with General Crook.',
       unit: { id: 'u_gibbs', side: 'union', type: 'cavalry', name: 'Reserve Brigade (Gibbs)', leader: 'Brig. Gen. Alfred Gibbs', x: 15, y: 14, hp: 80, order: at(9, 12, 2, 5) },
     },
     confederate: {
-      text: "Your win at Five Forks kept a railroad open for a few more days, and some of the men have eaten: Terry's Virginians are still with Pickett.",
+      text: "Your win at Five Forks kept a railroad open for a few more days, and some of the men have eaten: General William Terry's Virginians are still with General Pickett.",
       unit: { id: 'c_terry', side: 'confederate', type: 'infantry', name: "Terry's Virginians", leader: 'Maj. William Bentley', x: 15, y: 7, hp: 60, order: GO },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'sheridan', text: 'Six generals, with Ewell among them! Tell Grant this: "If the thing is pressed, I think that Lee will surrender."' },
+      { speaker: 'sheridan', text: 'We have caught half of Lee\'s army, generals and all! Tell General Grant this: "If the thing is pressed, I think that Lee will surrender."' },
       { speaker: 'lincoln', text: 'Let the thing be pressed.', to: 'grant' },
-      { speaker: 'narrator', text: 'It was pressed for three more days, along forty miles of bad road, as far as a village called Appomattox Court House.' },
+      { speaker: 'narrator', text: 'That is how it really went, and in the real battle eight Confederate generals were captured. It was pressed for three more days, along forty miles of bad road, as far as a village called Appomattox Court House.' },
     ],
     confederate: [
-      { speaker: 'gordon', text: 'We are through, sir, and most of the men with us.' },
-      { speaker: 'relee', text: 'Then let them eat something, General, and sleep an hour. We must be over the Appomattox River before it is light.' },
+      { speaker: 'gordon', text: 'We are through, General Lee, and a good many of the men with us.' },
+      { speaker: 'relee', text: 'Then let them eat something, General Gordon, and sleep an hour. We must be over the Appomattox River before it is light.' },
       { speaker: 'narrator', text: 'In the real battle about 7,700 men were lost here, most of them taken prisoner. What was left marched on to the west, toward Appomattox Station and a train with food on it.' },
     ],
   },

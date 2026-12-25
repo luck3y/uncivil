@@ -1143,18 +1143,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'GRANT BEATS LEE IN THE WOODS!',
         deck: 'For once, the army is not turning back.',
-        text: "General Grant met General Lee for the first time, in a forest where a man could not see the man he was shooting at. When it was over, Lee's army was the one that had to give way.\n\nSoldiers say that the hardest thing was not the musketry but the fires. They also say that at the crossroads the column turned south, and that tired men threw their hats in the air.",
+        text: "General Grant met General Lee for the first time, in a forest where a man could not see the man he was shooting at. When it was over, it was the Confederate army that had to give way.\n\nSoldiers say that the hardest thing was not the musketry but the fires. They also say that at the crossroads the column turned south, and that tired men threw their hats in the air.",
       },
       confederate: {
         headline: 'GRANT STOPPED AT THE BROCK ROAD!',
         deck: 'Lee beats the new man from the West in his first battle.',
-        text: "Everybody said that General Grant had never met Bobby Lee. Now he has. Lee caught his great army in the Wilderness, where its numbers and its cannon were no use, and shut the road to Richmond in its face.\n\nEvery Union general before this one went home after such a battle. People here wonder whether he knows that he is supposed to.",
+        text: "Everybody said that General Grant had never met Bobby Lee. Now he has. General Lee caught his great army in the Virginia forest called the Wilderness, where its numbers and its cannon were no use, and shut the road to Richmond in its face.\n\nEvery Union general before this one went home after such a battle. People here wonder whether he knows that he is supposed to.",
       },
     },
     history: {
       headline: 'NOBODY WINS IN THE WILDERNESS',
       deck: 'There were two days of slaughter, and then Grant marched south.',
-      text: "On the second morning Hancock nearly broke Lee's army. Then Longstreet arrived and nearly broke Hancock's, until he was shot by his own men. At dusk both armies were about where they had started, and the woods were burning with the wounded in them.\n\nEvery Union army beaten in Virginia before had gone back across the river. Grant ordered a night march south, around Lee, toward Spotsylvania. The fighting hardly stopped again until the war was over.",
+      text: "On the second morning General Hancock's corps nearly broke General Lee's army. Then General Longstreet arrived with his corps and nearly broke Hancock's, until he was shot by his own men. At dusk both armies were about where they had started, and the woods were burning with the wounded in them.\n\nEvery Union army beaten in Virginia before had gone back across the river. General Grant ordered a night march south, around Lee's army, toward Spotsylvania Court House. The fighting hardly stopped again until the war was over.",
       losses: 'Killed, wounded and missing: Union about 17,700, Confederate about 11,000.',
     },
     pictures: {
@@ -1175,13 +1175,13 @@ export const PAPERS: Record<string, BattlePapers> = {
       confederate: {
         headline: 'THE MULE SHOE KICKS!',
         deck: 'Grant runs against our trenches for five days, and they are still ours.',
-        text: "He came with a brigade, then with a corps, and then with everybody. General Lee's men stayed where they were, in mud up to their knees, and sent them back.\n\nGeneral Lee wished to lead the charge himself. His men would not move until he had promised to go to the rear. It is the only order that this army has ever refused him.",
+        text: "General Grant came at our trenches in front of Spotsylvania Court House with a brigade, then with a corps, and then with everybody. General Lee's men stayed where they were, in mud up to their knees, and sent them back.\n\nGeneral Lee wished to lead the charge himself. His men would not move until he had promised to go to the rear. It is the only order that this army has ever refused him.",
       },
     },
     history: {
       headline: 'TWENTY HOURS AT THE BLOODY ANGLE',
       deck: 'Nobody won, and Grant marched south again.',
-      text: "At dawn on May 12 Hancock's corps came out of the fog and captured the tip of the Mule Shoe, with two generals and about three thousand men. Lee's reserves threw it back to the edge. There the two armies fought hand to hand in the rain until after midnight.\n\nLee fell back to a new line half a mile behind. Grant tried that one too, and then marched around it. He had told Washington that he would fight it out on this line if it took all summer. It took the spring of the next year as well.",
+      text: "At dawn on May 12 General Hancock's Union corps came out of the fog and captured the tip of the Mule Shoe, a bulge in the Confederate trench, with two generals and about three thousand men. General Lee's reserves threw it back to the edge. There the two armies fought hand to hand in the rain until after midnight.\n\nLee fell back to a new line half a mile behind. General Grant tried that one too, and then marched around it. He had told Washington that he would fight it out on this line if it took all summer. It took the spring of the next year as well.",
       losses: 'Killed, wounded and missing: Union about 18,400, Confederate about 12,700.',
     },
     pictures: {
@@ -1251,7 +1251,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'THROUGH AT COLD HARBOR!',
         deck: "Lee's last line before Richmond is broken. The city can hear it.",
-        text: "There was a hole in the enemy's trench, down in a swamp where nobody had looked, and our men went through it. The crossroads at New Cold Harbor is ours, and the road to Richmond is full of wagons going the other way.\n\nWe are asked by many readers about the name. There is no harbor there, and the weather is very hot. The army says that the tavern is poor as well.",
+        text: "General Grant's army has broken the enemy's last trench, ten miles from Richmond. There was a hole in it, down in a swamp where nobody had looked, and our men went through it. The crossroads at New Cold Harbor is ours, and the road to Richmond is full of wagons going the other way.\n\nWe are asked by many readers about the name. There is no harbor there, and the weather is very hot. The army says that the tavern is poor as well.",
       },
       confederate: {
         headline: 'GRANT THROWN BACK AT COLD HARBOR!',
@@ -1262,7 +1262,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     history: {
       headline: 'GRANT REGRETS IT',
       deck: 'A hopeless attack cost Grant thousands of men in less than an hour.',
-      text: "On June 1 Wright and Smith nearly broke the line at Cold Harbor. Then came a day of delay, and Lee's men used it to dig. At 4:30 on the morning of June 3 three corps attacked along the whole front, with no common plan and without having seen the trenches. Only Barlow's division got in, and it was thrown out again.\n\nThe wounded lay between the lines for four days, while the generals wrote letters about a truce. Grant said that he always regretted the last assault. Then he slipped away over the James River, toward Petersburg, and this time Lee did not see him go.",
+      text: "On June 1 the Union corps of General Wright and General Smith nearly broke the line at Cold Harbor. Then came a day of delay, and General Lee's men used it to dig. At 4:30 on the morning of June 3 three corps attacked along the whole front, with no common plan and without having seen the trenches. Only General Barlow's division got in, and it was thrown out again.\n\nThe wounded lay between the lines for four days, while the generals wrote letters about a truce. General Grant said that he always regretted this attack. Then he slipped away over the James River, toward Petersburg, and this time Lee did not see him go.",
       losses: 'Killed, wounded and missing, May 31 to June 12: Union about 12,700, Confederate about 5,300.',
     },
     pictures: {
@@ -1289,7 +1289,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     history: {
       headline: 'THE NIGHT THE DOOR STOOD OPEN',
       deck: 'Smith took a mile of trenches, and stopped.',
-      text: "On June 15, 1864, Smith's corps came to Petersburg ahead of Lee's army. About 2,200 men held the trenches in front of him. He spent the afternoon studying them. At seven his skirmishers went over more than a mile of the line, almost without trouble, and Smith decided to wait for daylight. Hancock arrived, and left it to him.\n\nIn the night Beauregard brought up every man he had. Three days of attacks on new trenches failed. Colonel Chamberlain was shot through both hips, and Grant made him a general because he was sure to die. He lived until 1914. The siege lasted until April.",
+      text: "On June 15, 1864, General Smith's Union corps came to Petersburg ahead of General Lee's army. About 2,200 men held the trenches in front of him. He spent the afternoon studying them. At seven his skirmishers went over more than a mile of the line, almost without trouble, and Smith decided to wait for daylight. General Hancock arrived with more men, and left it to him.\n\nIn the night General Beauregard brought up every man he had. Three days of attacks on new trenches failed. Colonel Joshua Chamberlain of Maine was shot through both hips, and General Grant made him a general because he was sure to die. He lived until 1914. The siege lasted until April.",
       losses: 'Killed, wounded and missing, June 15 to 18: Union 11,386, Confederate about 4,000.',
     },
     pictures: {
@@ -1386,7 +1386,7 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'PETERSBURG UNDERMINED!',
         deck: "Pennsylvania miners open the enemy's line. The IX Corps is on Cemetery Hill.",
-        text: "Before dawn on Saturday four tons of powder went off under a rebel fort, and by the afternoon the flag was over Blandford Church. The colored division went around the crater and up the hill as it had practiced.\n\nThe chief engineer of the army, who had called the mine clap-trap and nonsense, says that he always believed in it. General Ledlie reports that he saw everything. It is not clear from where.",
+        text: "Before dawn on Saturday four tons of powder went off under a rebel fort in front of the city of Petersburg, and by the afternoon the flag was over Blandford Church. The colored division went around the crater and up the hill as it had practiced.\n\nThe chief engineer of the army, who had called the mine clap-trap and nonsense, says that he always believed in it. General Ledlie reports that he saw everything. It is not clear from where.",
       },
       confederate: {
         headline: 'THE LINE IS CLOSED!',
@@ -1397,7 +1397,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     history: {
       headline: 'THE SADDEST AFFAIR',
       deck: 'The mine worked perfectly, and there was nobody to lead the men through the gap.',
-      text: "The mine left a crater 170 feet long and 30 deep. The division trained to go around it had been held back the day before. The one that went instead had no ladders, few instructions and no general: Ledlie was in a shelter behind the line. Its men went down into the crater and stayed there.\n\nThe colored division was sent in when the chance was gone. Mahone's counterattacks closed the line. Many black soldiers were killed while surrendering or after. Grant called it the saddest affair he had witnessed in the war.",
+      text: "The mine left a crater 170 feet long and 30 deep. The division trained to go around it had been held back the day before. The one that went instead had no ladders, few instructions and no general: General James Ledlie was in a shelter behind the line. Its men went down into the crater and stayed there.\n\nThe colored division was sent in when the chance was gone. General Mahone's Confederates closed the line again. Many black soldiers were killed while surrendering or after. General Grant called it the saddest affair he had witnessed in the war.",
       losses: 'Union: 504 killed, 1,881 wounded, 1,413 missing or captured. Confederate: 361 killed, 727 wounded, 403 missing or captured.',
     },
     pictures: {
@@ -1656,18 +1656,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'SHERIDAN WINS FIVE FORKS!',
         deck: "Lee's last railroad is within reach.",
-        text: "General Sheridan has beaten Pickett's force at a lonely crossroads called Five Forks. The South Side Railroad, the last one that feeds Lee's army in Petersburg, is just up the road.\n\nThis paper does not like to make promises. But the guns at Petersburg have been firing all night, and old soldiers say that they can smell the end.",
+        text: "General Sheridan has beaten General Pickett's force at a lonely crossroads in Virginia called Five Forks. The South Side Railroad, the last one that feeds General Lee's army in Petersburg, is just up the road.\n\nThis paper does not like to make promises. But the guns at Petersburg have been firing all night, and old soldiers say that they can smell the end.",
       },
       confederate: {
         headline: 'PICKETT HOLDS FIVE FORKS!',
         deck: 'The railroad is saved, and Petersburg can fight on.',
-        text: "General Sheridan came for Lee's last railroad and did not get it. Pickett's tired and hungry men have beaten him, and supply trains are still running into Petersburg.\n\nIt is a victory, and the South has not had many lately. But the army is smaller every morning, and there is corn for only a few more days.",
+        text: "The Union general Sheridan came for General Lee's last railroad, by way of the crossroads at Five Forks, and did not get it. General Pickett's tired and hungry men have beaten him, and supply trains are still running into Petersburg.\n\nIt is a victory, and the South has not had many lately. But the army is smaller every morning, and there is corn for only a few more days.",
       },
     },
     history: {
       headline: 'THE LAST CROSSROADS',
       deck: 'Five Forks fell, and Lee surrendered eight days later.',
-      text: "Late in the afternoon of April 1, the Union Fifth Corps struck the open end of the Confederate line while Sheridan's cavalry attacked it in front. It fell apart.\n\nGeneral Pickett was about two miles away, at a fish lunch, and did not know that the battle had begun.\n\nNext morning Grant broke the lines at Petersburg. Richmond fell the day after. Lee surrendered at Appomattox Court House on April 9.",
+      text: "Late in the afternoon of April 1, the Union Fifth Corps struck the open end of the Confederate line while Sheridan's cavalry attacked it in front. It fell apart.\n\nGeneral Pickett was about two miles away, at a fish lunch, and did not know that the battle had begun.\n\nNext morning General Grant broke the lines at Petersburg. Richmond fell the day after. General Lee surrendered at Appomattox Court House on April 9.",
       losses: 'Killed, wounded and missing: Union about 830, Confederate about 3,000, most of them captured.',
     },
     pictures: {
@@ -1683,18 +1683,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'EWELL TAKEN, WITH HIS WHOLE CORPS!',
         deck: 'Sheridan gets in front of Lee, and half an army walks into him.',
-        text: "Three battles were fought at once yesterday along a small creek in Virginia, and General Sheridan won them all. So many generals have been captured that they had to share a campfire.\n\nAmong the prisoners is a battalion of the Confederate navy, which was found in the woods, some distance from the sea. It fought better than anybody, and gave up last. General Sheridan thinks that if the thing is pressed, Lee will surrender. The President says to press it.",
+        text: "Three battles were fought at once yesterday along Sailor's Creek, a small stream in Virginia, and General Sheridan won them all. So many generals have been captured that they had to share a campfire.\n\nAmong the prisoners is a battalion of the Confederate navy, which was found in the woods, some distance from the sea. It fought better than anybody, and gave up last. General Sheridan thinks that if the thing is pressed, Lee will surrender. The President says to press it.",
       },
       confederate: {
         headline: 'THE REAR GUARD IS THROUGH!',
         deck: "Anderson, Ewell and Gordon break out of Sheridan's trap.",
-        text: "They were given up for lost at noon. By dark they were coming up the road to Rice's Station by companies, muddy to the armpits, and asking what was for supper.\n\nGeneral Lee met them himself. Behind them they have left some cannon and a great many wagons, which nobody will miss, as there was nothing in them. There is said to be bread at Farmville. The army marches again tonight.",
+        text: "The back half of General Lee's army was given up for lost at noon. By dark they were coming up the road to Rice's Station by companies, muddy to the armpits, and asking what was for supper.\n\nGeneral Lee met them himself. Behind them they have left some cannon and a great many wagons, which nobody will miss, as there was nothing in them. There is said to be bread at Farmville. The army marches again tonight.",
       },
     },
     history: {
       headline: 'MY GOD, HAS THE ARMY DISSOLVED?',
       deck: 'Lee lost a quarter of his army in one afternoon.',
-      text: "Lee's hungry army was strung out for miles behind its wagons. Union cavalry rode into a gap in the column and stopped Anderson. Then the Sixth Corps came up behind Ewell, and the two fought back to back until they were surrounded. A few miles north, the Second Corps caught Gordon at two broken bridges.\n\nEight generals were captured, Lee's eldest son among them. Three days later Lee surrendered at Appomattox Court House.",
+      text: "General Lee's hungry army was strung out for miles behind its wagons. Union cavalry rode into a gap in the column and stopped General Anderson's corps. Then the Union Sixth Corps came up behind General Ewell's, and the two fought back to back until they were surrounded. A few miles north, the Union Second Corps caught General Gordon's men at two broken bridges.\n\nEight generals were captured, Lee's eldest son among them. Three days later Lee surrendered at Appomattox Court House.",
       losses: 'Killed, wounded and missing: Union about 1,150, Confederate about 7,700, most of them captured.',
     },
     pictures: {
@@ -1721,7 +1721,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     history: {
       headline: 'THE END AT APPOMATTOX',
       deck: "Lee's last attack ran into two corps in the woods, and ended with a white dish towel.",
-      text: "On April 9, 1865, Gordon attacked the cavalry on the Lynchburg road at daybreak and drove it off a ridge. From the top his men saw two corps of Union infantry, which had marched thirty miles to get there. By eleven o'clock the white flags were out.\n\nLee and Grant met that afternoon in Wilmer McLean's parlor. About 28,000 men were paroled and sent home. The other Confederate armies gave up in the next weeks. Six days after the surrender Lincoln was dead, shot in a theater. In December slavery was abolished by the Thirteenth Amendment.",
+      text: "On April 9, 1865, General Gordon attacked the Union cavalry on the road to Lynchburg at daybreak and drove it off a ridge. From the top his men saw two corps of Union infantry, which had marched thirty miles to get there. By eleven o'clock the white flags were out.\n\nGeneral Lee and General Grant met that afternoon in Wilmer McLean's parlor. About 28,000 men were paroled and sent home. The other Confederate armies gave up in the next weeks. Six days after the surrender President Lincoln was dead, shot in a theater. In December slavery was abolished by the Thirteenth Amendment.",
       losses: 'Killed, wounded and missing: Union about 150, Confederate about 500. Some 28,000 surrendered.',
     },
     pictures: {
