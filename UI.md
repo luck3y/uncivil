@@ -1,0 +1,137 @@
+# How the interface looks and behaves
+
+Read this before adding or changing a screen, a box, a list or a button, so that new ones match the old. It says how things
+are now, and what luck3y has asked for along the way. What the text itself says is in [STYLE.md](STYLE.md). When something
+here changes, change it here in the same commit.
+
+## The look
+
+- **Old paper on wood.** Panels are cream paper with a dark edge (`panel`), headings sit on wooden signs or plaques, and the menus
+  have the painted field behind them (`drawBackdrop`). The colors are in `src/ui/theme.ts`.
+- **One pixel lettering** everywhere, through `lettering(size)`. Only newspaper headlines have a face of their own.
+- The screen is 1280 by 720 in the game's own measure, whatever the window. The map is on the left, with the side panel to
+  its right.
+- **Button colors mean something:** gold is the one most players want next, or the tab that is open; cream is an ordinary one; blue
+  and red belong to the Union and the Confederacy, and blue also to a second kind of action, such as loading a file. At most one gold button on a
+  screen, besides tabs.
+- **Never by color alone.** Some players are colorblind. Sides are also a square with a U and a circle with a C, a
+  condition also has a mark or a word, and yes and no are a check mark and an X.
+- Pictures are pixel art, drawn sharp and not smoothed. A paper or picture lies straight, because a tilt blurs its pixels.
+- Icons are big enough to recognize. If it takes knowing what it is to see it, it is too small.
+- Keep it uncluttered. What can be said when the player points at something isn't also printed beside it: the dial's phase of the day and the
+  attribute headings are examples.
+
+## Words on the screen
+
+- Labels are short, everyday and in sentence case: "Spiked Logs", not "Set spiked logs"; "Health", not "HP". An option's
+  name doesn't repeat where it is: in Options it is "Dialog", not "Dialog options".
+- A button says what happens: "Put out fire", "What the papers said", "Back to the campaign".
+- Times go by the 24-hour clock, or the 12-hour one if the player chose it in Options. Everything that shows a time uses the same choice. Only spoken
+  lines write it out.
+- Something that is not ready is shown in gray with the reason ("Coming soon"), and can't be started.
+
+## Buttons and menus
+
+- The main menu is a column under the sign. Pointing at a button makes it grow to the right, with a note beside it that says
+  what it does. Every item needs such a note.
+- **Play game** and **Intel** open a second column with **Back** at the end. Intel is what there is to read: Units, Gallery,
+  Newspapers, Replays.
+- On a menu screen, **Main menu** is at the bottom left, the sound and options buttons at the top right, and the name of the screen at the
+  top in the middle.
+- Options are grouped in submenus and work at once, with no OK button. Each profile keeps its own. The advanced rules are there too.
+- Anything that can't be undone asks first, or needs a second click.
+- Screens come back as they were left: the tab, the place in the list, and what was picked.
+
+## Lists, scrolling and searching
+
+- **Text or a list that doesn't fit scrolls.** It is never cut off, and never shrunk until it is hard to read: a little smaller first, then a scrollbar
+  (`makeScrollbar`).
+- A scrollbar shows only when there is something to scroll. The wheel, its arrows, its block and, on a touch screen, a slide of the finger all
+  move it, a line or a row at a time.
+- It doesn't move while something lies over it (`paused`).
+- The up and down keys move through a list, and the chosen row stays in sight.
+- **The magnifying glass** opens a search box in place of the heading. The list narrows with each letter. It looks at names
+  first, then at what is said about them. Esc closes it and brings everything back. It comes after the other tabs or buttons (`Finder`).
+- Nothing found is said in words, not shown as an empty box.
+- Tables may color what is good green and what is bad red, with a number or a mark that says the same.
+
+## Notes when you point at something
+
+- Whatever may need explaining has a note when it is pointed at: the headings of the unit table, the dial, the weather, the wind, the eval
+  bar, marks and percentages. It says what the thing is, then what it does in the game.
+- In the side panel the explanation is above the table it explains.
+- Pointing at a place, an objective, a corps or a unit in the panel makes it flash on the map.
+- A note is a help and never the only way to learn something that is needed to play: a phone has nothing to point with.
+
+## Boxes over the screen
+
+- A box dims what is behind it, and nothing behind it can be clicked or reached with a key while it is open.
+- Esc or the right button closes the topmost box, one at a time. So does **Close**, and a click beside a Gallery page.
+- In a battle, the clock and the computer wait while a page or a box is open, and go on where they were.
+- **Names are links.** Anybody in the Gallery who is named in any text is blue and underlined, and a click opens their page over the screen.
+  Closing it goes back to the same line of the same text (`linkPeople`). A name that may be two people stays plain.
+- A newspaper spins in the first time, with **Read more on Wikipedia** and the button onward under it. Pages come back without the spin.
+  Clicking a battle again that was already fought shows its description, not the newspaper; **What the papers said** opens that.
+- News of a changed rule is shown once, in the Changes box, only for something a player would notice.
+
+## Campaigns
+
+- The map shows the battles fought and those that can be fought next. A battle that was fought has the stars it earned over it, and says the real
+  number when it is pointed at.
+- The description pane has the story, then **Conditions and Weather**, which must match what the battle does.
+- A battle that ended otherwise than the real one says so afterwards, and what really happened. It is not repeated in the description of the next one.
+- Only what is open can be chosen. What is still to come is in gray.
+
+## In a battle
+
+- **The top bar** has the time dial and then the time and date in words on the left, the battle's name on a plate in the middle, and the weather
+  tile with its vane to the right of it. The arrow points the way the wind blows. The hand of the dial goes with the sun.
+- **The side panel** has, from the top, whose turn it is, the turns, the objectives, then the unit that was picked or the list of units.
+  A small picture says what kind of unit it is.
+- The objective says who has to do what and by when. Turns left are **hold out** if time is on the player's side and
+  **time to win** if not. Units and places it is about have a gold star or a dotted outline on the map.
+- **What a click will do is shown before it is done:** blue tiles to move to, boxes for a longer march with the turn it arrives, red for
+  attacks, and a forecast with the damage both ways and the chance of fire.
+- Skulls on a tile mean that whoever stands there takes more damage, stars that they take less.
+- A unit that is capturing keeps at it next turn unless it gets new orders. An order for several tiles, such as digging, can be dragged with the mouse.
+- Any unit can be looked at while the computer plays.
+- **Undo** takes back the last order. End Turn warns of units that could still act.
+- The battle is saved after every order and every turn. There is no Save button.
+- Whatever a rule does is seen on the map, too: earthworks appear when a unit digs in, and a burnt house is a burnt house.
+
+## Dialog
+
+- The speaker has a portrait, a name and a rank. Their units are outlined in gold and the listener's in white. A speaker without units on the map gets a
+  small portrait at the edge, with an arrow toward where they are.
+- Places, roads and units that a line names are marked on the map while it is up.
+- Lines wait for a click, unless Auto dialog is on. A first click finishes the typing, the second goes on. **Skip dialog** leaves conversations out, but not
+  orders, reinforcements or how the battle ended.
+- The orders before a battle have the goal, then VICTORY and DEFEAT as whole sentences, and scroll if they are long.
+
+## Units and people
+
+- A new kind of unit goes on the Units screen and in the tutorial, and a new person in the Gallery, in the same commit.
+- Statistics are in a table with a picture for each heading. Damage is a table by enemy, green for what it is good at and red for what it is bad at.
+- Newspapers has every front page, small, a battle to a row.
+
+## Replays
+
+- A bar along the foot of the map shows how far it has come, with a mark for each turn. Point, click or drag to go anywhere. Pause, speed and dialog are beside it.
+- Units can be clicked and looked at, as in a battle.
+
+## Keys, controllers and phones
+
+- Screens listen for actions, not keys (`onAction`), so that every key can be changed and a controller works. Text that names a key uses the
+  one the player has set.
+- **Esc goes back a step** everywhere. Space or Enter goes on.
+- A phone held sideways has layouts of its own (`phoneScreen`): a bar on top with Menu, the search and Options, and everything to tap is
+  about as large as a fingertip. The desktop doesn't change for it. A new screen needs both.
+- With a finger, a tap acts when it lifts, so that a slide can scroll instead (`onTap`).
+
+## When you add a screen
+
+1. Paper panels, `drawBackdrop`, `drawHeading`, and `phoneBar` on a phone.
+2. Main menu button and Esc, the sound and options buttons, and an item with a note in the menu it belongs to.
+3. A scrollbar for whatever can grow, and the magnifying glass for a long list.
+4. `linkPeople` for text, letters or shapes beside colors, and notes for what isn't plain.
+5. A line in README.md, and here if it does something new.

@@ -13,5 +13,6 @@ And when it concerns them:
 - [RULES.md](RULES.md): the rules of play, as for a tabletop game. luck3y changes rules there, and the code follows: when it was edited, or its test fails, do what its last section says. Changing a rule in the code changes it there, in the same commit.
 - [CHANGES.md](CHANGES.md): add major gameplay changes, at the top, under the version that brings them. No jokes, no small fixes.
 - [LEVELS.md](LEVELS.md): before touching the balance or the difficulty.
+- [UI.md](UI.md): before adding or changing a screen, a box, a list or a button.
 - [STYLE.md](STYLE.md): before writing or changing orders, narration or dialog.
 - [HUMOR.md](HUMOR.md): the same, for the jokes.

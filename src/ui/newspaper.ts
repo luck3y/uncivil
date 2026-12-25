@@ -4,8 +4,8 @@ import * as Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
 import type { BattleRecord } from '../campaign';
 import type { Scenario, Side } from '../engine/types';
-import { battlesIn } from '../scenario/campaigns';
-import { findBattle } from '../scenario/index';
+import { battlesIn, planOf } from '../scenario/campaigns';
+import { BATTLES, findBattle } from '../scenario/index';
 import { MEANWHILE } from '../scenario/meanwhile';
 import { CAMPAIGN_OPENING, PAPERS, SUMTER_PRINT, type PaperPicture } from '../scenario/papers';
 import { engraving, sheet, type } from './paperArt';
@@ -275,7 +275,50 @@ export function openPage(url: string) {
   window.addEventListener('pointerup', () => window.open(url, '_blank', 'noopener'), { once: true });
 }
 
-function print(scene: Phaser.Scene, page: FrontPage): Phaser.GameObjects.Container {
+/** A front page small, `k` times its size, with nothing in it to click. */
+export const miniature = (scene: Phaser.Scene, page: FrontPage, k: number) => print(scene, page, false).setScale(k);
+
+/** Papers that belong together: those of a battle, or some of the news from elsewhere. */
+export interface ArchiveRow {
+  title: string;
+  date: string;
+  battle?: string;
+  papers: { caption: string; page: FrontPage }[];
+}
+
+/** Every newspaper in the game, in the order of the war. The one about the crab is not told of. */
+export function archive(): ArchiveRow[] {
+  const close = 'Back to the newspapers';
+  const before: ArchiveRow = {
+    title: 'Before the war',
+    date: 'April 11, 1861',
+    papers: (['union', 'confederate'] as const).map((s) => ({
+      caption: s === 'union' ? 'In the North' : 'In the South',
+      page: { ...CAMPAIGN_OPENING[s], battle: findBattle('fort-sumter-1861'), banner: 'EXTRA', picture: SUMTER_PRINT, next: close },
+    })),
+  };
+  const battles = BATTLES.filter((b) => PAPERS[b.id]).map((b): ArchiveRow => {
+    const papers: ArchiveRow['papers'] = [];
+    for (const winner of ['union', 'confederate'] as const) {
+      const report = PAPERS[b.id].won?.[winner];
+      // as a battle that ended so, of which nothing else is known
+      if (report) papers.push({ caption: `If the ${SIDE_COLORS[winner].name} wins`, page: { ...frontPages(b, { winner }, close)[0], next: close } });
+    }
+    const { headline, deck, text, losses } = PAPERS[b.id].history;
+    const real = PAPERS[b.id].realWinner;
+    papers.push({
+      caption: 'What really happened',
+      page: { battle: b, dateline: `${PAPERS[b.id].place}, ${b.date}`, wikipedia: PAPERS[b.id].wikipedia, banner: 'WHAT REALLY HAPPENED', headline, deck, text, box: losses, picture: PAPERS[b.id].pictures[real === 'neither' ? 'union' : real], next: close },
+    });
+    return { title: b.title, date: b.date, battle: b.id, papers };
+  });
+  const news = Object.entries(MEANWHILE).map(([plan, page]) => ({ caption: planOf(plan).name, page: { ...page, next: close } }));
+  const elsewhere: ArchiveRow[] = [];
+  for (let i = 0; i < news.length; i += 3) elsewhere.push({ title: 'News from elsewhere', date: 'At the start of a campaign', papers: news.slice(i, i + 3) });
+  return [before, ...battles, ...elsewhere];
+}
+
+function print(scene: Phaser.Scene, page: FrontPage, links = true): Phaser.GameObjects.Container {
   const c = scene.add.container(MIDDLE.x, MIDDLE.y);
   const L = -W / 2 + PAD;
   const R = W / 2 - PAD;
@@ -340,7 +383,7 @@ function print(scene: Phaser.Scene, page: FrontPage): Phaser.GameObjects.Contain
   for (let d = y + 14; d < bottom; d += 8) g.fillRect(L + colW + gap / 2 - 1, d, 2, 4);
   const story = text(L + colW + gap, y + 12, page.text, 20).setWordWrapWidth(R - L - colW - gap).setLineSpacing(1);
   for (let size = 19; size >= 13 && story.y + story.height > bottom; size--) story.setFontSize(lettering(size).fontSize);
-  for (const t of [deck, story, box, ...captions]) linkPeople(scene, c, t, page.battle ?? null, (who) => popPerson(scene, who));
+  if (links) for (const t of [deck, story, box, ...captions]) linkPeople(scene, c, t, page.battle ?? null, (who) => popPerson(scene, who));
   return c;
 }
 

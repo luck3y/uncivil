@@ -10,6 +10,7 @@ they come up.
 
 ## Turned off for now
 
+- [ ] **Run the unit tests again before a push,** and fix or add what the text pass and the Newspapers screen left behind. Skipped since 0.6.45 at luck3y's wish (December 2026), until the text of every battle is done. Remind luck3y then.
 - [ ] **Turn the screen smoke tests back on.** They are off on every push at luck3y's wish (December 2026), and the site no longer waits for them. The line to change is in `.github/workflows/deploy.yml`, and TESTING.md says they are off in two places. The nightly screen tests still run.
 
 ## Phones and tablets
@@ -20,6 +21,7 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 
 ## Content
 
+- [ ] **Newspapers the player has seen** (luck3y: much later on). Intel > Newspapers shows every front page for now. Later it is to show only those the player has actually read, and the others grayed out. Each profile then has to remember which were shown.
 - [ ] **Portraits, the rest:** about 80 division commanders on the armies tab still have only a shadow (the full names in `WHO` in `src/scenario/leaders.ts`). luck3y is content with that; anyone who gets a portrait also goes in the Gallery, and their name in `WHO` becomes an `@` id.
 - [x] **New battles.** luck3y's final list is done, and Williamsport came after it: 61 battles (sieges don't suit the game). Should there ever be another, a new battle also needs a `CAMPAIGN_STORY` entry, an `edge` reward, a theater (`WEST` in `src/campaign.ts`), a medal column (`build_medals.py`, `COLUMNS` in `src/ui/medal.ts`), star goals (`GOALS` in `src/medals.ts`), a place on the campaign map (`BATTLE_PLACES` in `src/ui/warMap.ts`) and portraits for any new commanders (those who already have one are in `WAITING` in `src/scenario/people.ts`).
 - [ ] **More battles with boats:** Galveston has the cottonclads, Mobile Bay the Tennessee, and Hampton Roads the Monitor and the Virginia, and Memphis the rams. New Orleans has the run past the forts, and Island No. 10 an army that waits for a boat. Fort Henry has a fort that must be silenced before its garrison gets away, and Plum Point Bend an ironclad that must be kept afloat until help comes. Vicksburg has mortar boats behind an assault on land. A scenario can use `naval`, `upstream`, `dark`, `mortars`, the `chain` terrain, `flagship`, `torpedoes`, `armor`, `aground`, `rams`, `unarmed` and `ferry`. Williamsport has a river that falls (`falls`) and an army that has to bridge it.
