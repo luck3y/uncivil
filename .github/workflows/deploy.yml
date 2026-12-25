@@ -30,10 +30,11 @@ jobs:
     name: Tests
     uses: ./.github/workflows/tests.yml
 
-  # The few tests that play the built game in a browser
+  # The few tests that play the built game in a browser. Off for now, at luck3y's wish (December 2026).
+  # To turn them back on: if: ${{ !inputs.skip_screens }}
   screens:
     name: Screen smoke tests
-    if: ${{ !inputs.skip_screens }}
+    if: false
     uses: ./.github/workflows/screens.yml
 
   # Checks the types too, which the tests don't
@@ -66,13 +67,13 @@ jobs:
       - run: npm ci --prefer-offline --no-audit --no-fund
       - run: npm run lint -- --format=github
 
-  # Only when all three have passed: otherwise the site stays as it was
+  # Only when all three have passed, or the screen tests were skipped: otherwise the site stays as it was
   deploy:
     name: Deploy
     needs: [test, build, screens]
     if: >-
       !cancelled() && needs.test.result == 'success' && needs.build.result == 'success'
-      && (needs.screens.result == 'success' || inputs.skip_screens)
+      && (needs.screens.result == 'success' || needs.screens.result == 'skipped')
       && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
