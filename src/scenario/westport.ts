@@ -31,8 +31,8 @@ export const WESTPORT: Scenario = {
   title: 'Westport',
   date: 'October 23, 1864',
   blurb:
-    'Sterling Price has ridden across Missouri with the last Confederate army in the West, five hundred wagons and five thousand cows. ' +
-    'One Union army is in front of him and another is behind. He will have to beat the first before breakfast is over, and the second before it notices.',
+    'The Confederate Maj. Gen. Sterling Price has ridden across Missouri with the last Confederate army in the West, five hundred wagons and five thousand cows. ' +
+    'At Westport, near Kansas City, one Union army is in front of him and another is behind. He will have to beat the first before breakfast is over, and the second before it notices.',
   history: WESTPORT_HISTORY,
   terrainNames: { plain: 'Prairie', river: 'Creek', town: 'Westport', lane: 'Stone wall', house: 'Farm' },
   width: 22,
@@ -68,7 +68,7 @@ export const WESTPORT: Scenario = {
   firstSide: 'union',
   turnLimit: 11,
   turnLimitWinner: 'confederate',
-  nightfall: 'The last wagon rolls south past the crossroads, and Price goes after it.',
+  nightfall: 'The last Confederate wagon rolls south past the crossroads, and General Price goes after it.',
   routThreshold: { union: 0.2, confederate: 0.15 },
   objectives: [
     { id: 'crossroads', name: 'the crossroads', x: 9, y: 12, owner: 'confederate', capturedBy: 'union' },
@@ -156,22 +156,22 @@ export const WESTPORT: Scenario = {
 
   briefing: {
     union: [
-      "You command everybody, which nobody did on the day. Curtis has Blunt's cavalry on Brush Creek, and a town full of Kansas farmers who were told to bring a gun and be home by the election.",
-      "Price's wagons are going south past the crossroads. Take it, and he has nothing to eat and nothing to sell.",
-      "Pleasonton's cavalry comes to Byram's Ford, behind Price, from turn 2. Blair's brigade comes to Westport on turn 3.",
-      'McNeil comes by the southern ford on turn 5. It is the shortest way to the wagons.',
-      'Shelby will come straight at you first. Do not let him into Westport.',
-      'VICTORY: Capture the crossroads, or break the Confederate army (reduce it below 15% strength).',
-      'DEFEAT: The Confederates capture Westport, the wagons get away (the end of turn 11), or your army falls below 20% strength once all of it has come.',
+      "You are Maj. Gen. Samuel Curtis, and here you command everybody, which nobody did on the day. At the top of the map you have Maj. Gen. James Blunt's cavalry on Brush Creek, and Westport full of Kansas farmers who were told to bring a gun and be home by the election.",
+      "Maj. Gen. Sterling Price's wagons are going south past the crossroads, at the bottom of the map. Capture it, and he has nothing to eat and nothing to sell.",
+      "Maj. Gen. Alfred Pleasonton's cavalry comes to Byram's Ford, on the right, from turn 2. Blair's brigade comes to Westport on turn 3.",
+      'Brig. Gen. John McNeil comes by the ford at the bottom right on turn 5. It is the shortest way to the wagons.',
+      'Brig. Gen. Joseph Shelby\'s cavalry will come straight at you first. Do not let it into Westport.',
+      'VICTORY: If you capture the crossroads, or if you reduce the Confederate army below 15% of its strength, then you have won.',
+      'DEFEAT: If the Confederates capture Westport, if the wagons get away (the end of turn 11), or if your army falls below 20% of its strength once all of it has come, then you will lose.',
     ],
     confederate: [
-      'You command the Army of Missouri: 8,500 horsemen, not all of them armed, and more cattle than anyone has counted.',
-      'There is one army in front of you, at Westport, and another behind you, at the Big Blue. Beat the first one before the second one is over the river.',
-      "Shelby and Fagan face Westport. Marmaduke holds Byram's Ford, and Cabell the southern ford.",
-      'The wagons need until the end of turn 11 to get past the crossroads. You may take Westport, or you may simply last.',
-      'Pleasonton comes to the ford from turn 2, and to the southern one on turn 5.',
-      'VICTORY: Capture Westport, hold the crossroads until the wagons are gone (the end of turn 11), or break the Union army (reduce it below 20% strength, once all of it has come).',
-      'DEFEAT: The Union captures the crossroads, or your army falls below 15% strength.',
+      'You are Maj. Gen. Sterling Price, and you command the Confederate Army of Missouri: 8,500 horsemen, not all of them armed, and more cattle than anyone has counted.',
+      'There is one Union army in front of you, at Westport, at the top of the map, and another is coming behind you, over the Big Blue River, on the right. Beat the first one before the second one is over the river.',
+      "Brig. Gen. Joseph Shelby and Maj. Gen. James Fagan face Westport. Maj. Gen. John Marmaduke holds Byram's Ford, on the right, and Cabell's brigade the ford at the bottom right.",
+      'Your wagons need until the end of turn 11 to get past the crossroads, at the bottom. You may capture Westport, or you may simply last.',
+      'Maj. Gen. Alfred Pleasonton\'s Union cavalry comes to Byram\'s Ford from turn 2, and to the ford at the bottom right on turn 5.',
+      'VICTORY: If you capture Westport, if you still hold the crossroads when the wagons are gone (the end of turn 11), or if you reduce the Union army below 20% of its strength once all of it has come, then you have won.',
+      'DEFEAT: If the Union captures the crossroads, or if your army falls below 15% of its strength, then you will lose.',
     ],
   },
 
@@ -181,11 +181,11 @@ export const WESTPORT: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Sunday morning, with ice on the creek. The governor of Kansas has thought for a month that there was no invasion, only a trick to keep his voters away from home. This morning he can see it from the roof of the hotel.' },
-        { speaker: 'curtis', text: 'Is the militia ready, General?', to: 'blunt' },
-        { speaker: 'blunt', text: 'Yes, sir. I had to arrest their general first. He would not take orders.' },
+        { speaker: 'narrator', text: 'It is Sunday morning at Westport, Missouri, with ice on Brush Creek. The governor of Kansas has thought for a month that there was no Confederate invasion, only a trick to keep his voters away from home. This morning he can see it from the roof of the hotel.' },
+        { speaker: 'curtis', text: 'Are the Kansas farmers ready to fight, General Blunt?', to: 'blunt' },
+        { speaker: 'blunt', text: 'Yes, General Curtis. I had to arrest their general first. He would not take orders.' },
         { speaker: 'curtis', text: 'And whose orders are they taking now?' },
-        { speaker: 'blunt', text: 'His. You let him out again.' },
+        { speaker: 'blunt', text: 'They are taking his. You let him out again.' },
       ],
     },
     {
@@ -193,10 +193,10 @@ export const WESTPORT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 1,
       lines: [
-        { speaker: 'price', text: 'There is an army in front of us, and another behind us. What would you do, General?', to: 'shelby' },
+        { speaker: 'price', text: 'There is a Yankee army in front of us at Westport, and another behind us at the river. What would you do, General Shelby?', to: 'shelby' },
         { speaker: 'shelby', text: 'Whip the one in front, turn around, and whip the other one.' },
-        { speaker: 'price', text: 'And the cattle?' },
-        { speaker: 'shelby', text: 'I had not planned to whip the cattle, sir.' },
+        { speaker: 'price', text: 'And our five thousand cattle?' },
+        { speaker: 'shelby', text: 'I had not planned to whip the cattle, General Price.' },
       ],
     },
     {
@@ -204,9 +204,9 @@ export const WESTPORT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3 && !!unit(s, 'u_dodge'),
       lines: [
-        { speaker: 'curtis', text: 'There is a farmer here who knows a gully that comes out behind Shelby. Why are you helping us, sir? For the Union?' },
-        { speaker: 'narrator', text: 'Mr. George Thoman explains that it is for a horse. They took his horse.', aside: '(He is real, and so was the horse.)' },
-        { speaker: 'curtis', text: 'Then forward, for the horse!' },
+        { speaker: 'curtis', text: 'There is a farmer here who knows a gully that leads around General Shelby\'s men. Why are you helping us, sir? For the Union?' },
+        { speaker: 'narrator', text: 'Mr. George Thoman explains that it is for a horse. The Confederates took his horse.', aside: '(He is real, and so was the horse.)' },
+        { speaker: 'curtis', text: 'Then attack, for the horse!' },
       ],
     },
     {
@@ -214,8 +214,8 @@ export const WESTPORT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'pleasonton', text: 'Who commands here, and why is he not in the river?' },
-        { speaker: 'narrator', text: 'It was General Brown. Pleasonton arrested him on the spot, and his colonel, Philips, led the brigade into the river instead.' },
+        { speaker: 'pleasonton', text: 'Who commands here at Byram\'s Ford, and why is he not in the river?' },
+        { speaker: 'narrator', text: 'It is General Egbert Brown. General Pleasonton arrests him on the spot, and Colonel John Philips leads the brigade instead.' },
         { speaker: 'pleasonton', text: 'Does anybody else wish to be arrested? No? Then you will find that the water is lovely.' },
       ],
     },
@@ -224,8 +224,8 @@ export const WESTPORT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2 && !!unit(s, 'c_clark'),
       lines: [
-        { speaker: 'marmaduke', text: 'Pleasonton is at the ford, with three times my number. I shall demand satisfaction.' },
-        { speaker: 'fagan', text: 'Please do not. The last general that you got satisfaction from was one of ours.', aside: '(General Walker, in September 1863.)' },
+        { speaker: 'marmaduke', text: 'General Pleasonton\'s Yankees are at Byram\'s Ford, with three times my number. I shall challenge him to a duel.' },
+        { speaker: 'fagan', text: 'Please do not, General Marmaduke. The last general that you shot in a duel was one of ours.', aside: '(General Lucius Walker, in September 1863. This is real.)' },
       ],
     },
     {
@@ -233,10 +233,10 @@ export const WESTPORT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4 && !!unit(s, 'u_jennison'),
       lines: [
-        { speaker: 'blunt', text: 'Colonel, whose horses are those?', to: 'jennison' },
-        { speaker: 'jennison', text: 'The Union\'s, sir. They have just enlisted.' },
-        { speaker: 'blunt', text: 'And the piano?' },
-        { speaker: 'jennison', text: 'It had Southern sympathies.', aside: '(He was thrown out of the army for it in 1865. The piano is a guess.)' },
+        { speaker: 'blunt', text: 'Colonel Jennison, whose horses are those?', to: 'jennison' },
+        { speaker: 'jennison', text: 'They are the Union\'s, General Blunt. They have just enlisted.' },
+        { speaker: 'blunt', text: 'And whose is the piano?' },
+        { speaker: 'jennison', text: 'It had Southern sympathies.', aside: '(Colonel Charles Jennison was thrown out of the army for stealing in 1865. The piano is a guess.)' },
       ],
     },
     {
@@ -245,8 +245,8 @@ export const WESTPORT: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
         { speaker: 'curtis', text: 'I have a scout here who has come through the enemy lines, with hair down to his shoulders. He says that his name is Wild Bill.' },
-        { speaker: 'pleasonton', text: 'I have a private called Buffalo Bill.' },
-        { speaker: 'curtis', text: 'Have we nobody called William?', aside: '(Hickok and Cody. Both were really with this army.)' },
+        { speaker: 'pleasonton', text: 'I have a private called Buffalo Bill, General Curtis.' },
+        { speaker: 'curtis', text: 'Have we nobody called William?', aside: '(Wild Bill Hickok and Buffalo Bill Cody. Both were really with this army.)' },
       ],
     },
     {
@@ -254,9 +254,9 @@ export const WESTPORT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'fagan', text: "McGhee has charged a battery, straight up Wornall's Lane, and a Kansas captain has charged McGhee!" },
-        { speaker: 'shelby', text: 'Who won?' },
-        { speaker: 'fagan', text: 'They shot each other, General. Both are doing well.' },
+        { speaker: 'fagan', text: "Our Colonel McGhee has charged some Yankee cannon, straight up Wornall's Lane, and a Kansas captain has charged Colonel McGhee!" },
+        { speaker: 'shelby', text: 'Who won, General Fagan?' },
+        { speaker: 'fagan', text: 'They shot each other, General Shelby. Both are doing well.' },
       ],
     },
     {
@@ -264,9 +264,9 @@ export const WESTPORT: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 9,
       lines: [
-        { speaker: 'shelby', text: 'Set fire to the grass! Let them come through that!' },
-        { speaker: 'price', text: 'Which way is the wind, Shelby?' },
-        { speaker: 'shelby', text: 'We shall know in a minute, sir.' },
+        { speaker: 'shelby', text: 'Set fire to the prairie grass! Let the Yankees come through that!' },
+        { speaker: 'price', text: 'Which way is the wind blowing, General Shelby?' },
+        { speaker: 'shelby', text: 'We shall know in a minute, General Price.' },
       ],
     },
     {
@@ -274,8 +274,8 @@ export const WESTPORT: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.objectives[1].capturePoints <= 10,
       lines: [
-        { speaker: 'curtis', text: 'They are in the streets! Where is the militia?' },
-        { speaker: 'blunt', text: 'Voting with its feet, General!' },
+        { speaker: 'curtis', text: 'The Confederates are capturing Westport! Where are the Kansas farmers?' },
+        { speaker: 'blunt', text: 'They are voting with their feet, General Curtis!' },
       ],
     },
     {
@@ -283,8 +283,8 @@ export const WESTPORT: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.objectives[0].capturePoints <= 10,
       lines: [
-        { speaker: 'price', text: 'They are among the wagons! Shelby! Shelby!' },
-        { speaker: 'shelby', text: 'Coming, General! Keep behind a cow!' },
+        { speaker: 'price', text: 'The Yankees are capturing the crossroads! They are among the wagons! Shelby! Shelby!' },
+        { speaker: 'shelby', text: 'I am coming, General Price! Keep behind a cow!' },
       ],
     },
     {
@@ -292,19 +292,19 @@ export const WESTPORT: Scenario = {
       trigger: 'afterAction',
       when: (s) => left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'price', text: 'Can you hold them, Shelby, until the train is away?' },
-        { speaker: 'shelby', text: 'I can hold one of them, General. You have brought me two.' },
+        { speaker: 'price', text: 'Can you hold the Yankees, General Shelby, until the wagons are away?' },
+        { speaker: 'shelby', text: 'I can hold one of their armies, General Price. You have brought me two.' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: "Because Sheridan won at Cedar Creek, the governor believes in winning again, and has let more of his militia over the state line: Fishback's Kansans are behind Brush Creek.",
+      text: "Because General Sheridan won at Cedar Creek, the governor of Kansas believes in winning again, and has let more of his farmers over the state line: General William Fishback's Kansans are behind Brush Creek.",
       unit: { id: 'u_fishback', side: 'union', type: 'infantry', name: "Fishback's Kansas Militia", leader: 'Brig. Gen. William Fishback', x: 7, y: 2, hp: 60 },
     },
     confederate: {
-      text: "Because Early won at Cedar Creek, recruits have been coming in all along the road, and some have brought guns: Hunter's Missourians are with Shelby.",
+      text: "Because General Early won at Cedar Creek, new men have been coming in all along the road, and some have brought guns: Colonel DeWitt Hunter's Missourians are with General Shelby.",
       unit: { id: 'c_dhunter', side: 'confederate', type: 'cavalry', name: "Hunter's Missourians", leader: 'Col. DeWitt Hunter', x: 6, y: 8, hp: 60 },
     },
   },
@@ -312,15 +312,15 @@ export const WESTPORT: Scenario = {
   outro: {
     union: [
       { speaker: 'curtis', text: 'I shall write to General Halleck that the victory was most decisive.' },
-      { speaker: 'pleasonton', text: 'Will you mention who came over the river?' },
+      { speaker: 'pleasonton', text: 'Will you mention whose cavalry came over the Big Blue River, General Curtis?' },
       { speaker: 'curtis', text: 'I shall mention the river.' },
-      { speaker: 'narrator', text: 'People have called it the Gettysburg of the West. Price got away with his wagons, was beaten again two days later at Mine Creek, and came home to Arkansas with less than half of his army. There were no more campaigns in Missouri. Mr. Thoman did not get a new horse from anybody that we know of.' },
+      { speaker: 'narrator', text: 'It ended like this in the real battle too, and people have called it the Gettysburg of the West. General Price got away with his wagons, was beaten again two days later at Mine Creek, and came back to Arkansas with less than half of his army. There were no more campaigns in Missouri. Mr. Thoman did not get a new horse from anybody that we know of.' },
     ],
     confederate: [
-      { speaker: 'shelby', text: 'We have whipped the one in front, General.' },
-      { speaker: 'price', text: 'And the one behind?' },
+      { speaker: 'shelby', text: 'We have whipped the Yankee army in front of us, General Price.' },
+      { speaker: 'price', text: 'And the one behind us, General Shelby?' },
       { speaker: 'shelby', text: 'It has stopped to look at the cows.' },
-      { speaker: 'narrator', text: 'In the real battle Shelby nearly got into Westport, ran out of ammunition, and was caught between the two armies. He never surrendered. In 1865 he rode to Mexico with his men, and offered them to the emperor.' },
+      { speaker: 'narrator', text: 'In the real battle the Union won. General Shelby nearly got into Westport, ran out of ammunition, and was caught between the two armies. He never surrendered. In 1865 he rode to Mexico with his men, and offered them to the emperor there.' },
     ],
   },
 };

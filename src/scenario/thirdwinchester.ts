@@ -30,8 +30,8 @@ export const THIRD_WINCHESTER: Scenario = {
   title: 'Third Winchester',
   date: 'September 19, 1864',
   blurb:
-    'Nobody has ever beaten the Confederates in the Shenandoah Valley for long. Phil Sheridan has forty thousand men, and has sent them all through one narrow ravine to do it. ' +
-    'Jubal Early has fifteen thousand, and a few hours before the rest come out at the other end.',
+    'Nobody has ever beaten the Confederates in the Shenandoah Valley for long. The Union Maj. Gen. Philip Sheridan has forty thousand men, and has sent them all through one narrow ravine to do it, at Winchester, Virginia. ' +
+    'The Confederate Lt. Gen. Jubal Early has fifteen thousand, and a few hours before all of the enemy is out of the ravine.',
   history: THIRD_WINCHESTER_HISTORY,
   terrainNames: { river: 'Creek', fort: 'Old fort', lane: 'Stone wall', town: 'Winchester', mud: 'Swamp', objective: 'The redoubt', house: 'Farm', rail: 'Railroad' },
   width: 22,
@@ -69,7 +69,7 @@ export const THIRD_WINCHESTER: Scenario = {
   firstSide: 'union',
   turnLimit: 11,
   turnLimitWinner: 'confederate',
-  nightfall: 'It is dark, and Early is still in Winchester.',
+  nightfall: 'It is dark, and General Early is still in Winchester.',
   noRoutWhileWaiting: ['union', 'confederate'],
   routThreshold: { union: 0.2, confederate: 0.15 },
   objectives: [{ id: 'redoubt', name: 'the redoubt', x: 5, y: 8, owner: 'confederate', capturedBy: 'union' }],
@@ -188,21 +188,21 @@ export const THIRD_WINCHESTER: Scenario = {
 
   briefing: {
     union: [
-      'You command the Army of the Shenandoah. It should have been in front of Winchester at dawn. The whole of it came through Berryville Canyon, with its wagons, and it is nearly noon.',
-      'Wright is on the pike and Emory in the woods to the right of him. The pike bends away to the left. If Wright follows it, a gap opens between them, and somebody will come through it.',
-      "Russell's two brigades are behind the center. Keep them for that.",
-      "Crook comes on turn 4, on both sides of Red Bud Run. The run can be crossed at the fords, and at its head there is a swamp.",
-      'Four brigades of cavalry come down the Martinsburg Pike from the north on turn 6, behind everybody.',
-      'VICTORY: Capture the redoubt in front of Winchester, or break the Confederate army (reduce it below 15% strength, once all of it has come).',
-      'DEFEAT: Night falls (the end of turn 11), or your army falls below 20% strength once all of it has come.',
+      'You are Maj. Gen. Philip Sheridan, and you command the Union Army of the Shenandoah. It should have been in front of Winchester, at the left of the map, at dawn. The whole of it came through one ravine, with its wagons, and it is nearly noon.',
+      'Maj. Gen. Horatio Wright\'s corps is on the Berryville Pike, in the middle, and Maj. Gen. William Emory\'s corps is in the First Woods, above him. If they move apart, a gap opens between them, and the Confederates will come through it.',
+      "Brig. Gen. David Russell's two brigades are behind the middle. Keep them to close that gap.",
+      "Brig. Gen. George Crook's men come on turn 4, on both sides of Red Bud Run, the stream at the top. It can be crossed at the fords, and at its left end there is a swamp.",
+      'Four brigades of cavalry come down the Martinsburg Pike on turn 6, at the top left, near Winchester.',
+      'VICTORY: If you capture the redoubt, the small fort in front of Winchester, or if you reduce the Confederate army below 15% of its strength once all of it has come, then you have won.',
+      'DEFEAT: If you fail to win before night (the end of turn 11), or if your army falls below 20% of its strength once all of it has come, then you will lose.',
     ],
     confederate: [
-      'You command the Army of the Valley, or as much of it as is here. Yesterday it was spread over twenty miles, and Sheridan knew it. You have marched all night to put that right.',
-      "Ramseur has held the pike by himself since dawn. Gordon is in the woods to his left. Rodes has just come up, behind the place where the two enemy corps are drifting apart.",
-      "Breckinridge's men come in from the north on turn 4. Something will be coming after them.",
-      "The enemy has more than twice your numbers. Hit him now, while a third of him is still in the ravine. Then stand behind the stone walls.",
-      'VICTORY: Hold the redoubt until night (the end of turn 11), or break the Union army (reduce it below 20% strength, once all of it has come).',
-      'DEFEAT: The Union captures the redoubt, or your army falls below 15% strength once all of it has come.',
+      'You are Lt. Gen. Jubal Early, and you command the Confederate Army of the Valley, or as much of it as is at Winchester. Yesterday it was spread over twenty miles, and Maj. Gen. Philip Sheridan knew it. You have marched all night to put that right.',
+      "Maj. Gen. Stephen Ramseur has held the Berryville Pike, in the middle of the map, by himself since dawn. Maj. Gen. John B. Gordon is in the Second Woods, above him. Maj. Gen. Robert Rodes has just come up, across from the place where two enemy corps are drifting apart.",
+      "Maj. Gen. John C. Breckinridge's men come from the top left on turn 4. Something will be coming after them.",
+      "The enemy has more than twice your numbers. Hit him now, while a third of him is still in the ravine. Then stand behind the stone walls in front of Winchester.",
+      'VICTORY: If you still hold the redoubt, the small fort in front of Winchester, when night falls (the end of turn 11), or if you reduce the Union army below 20% of its strength once all of it has come, then you have won.',
+      'DEFEAT: If the Union captures the redoubt, or if your army falls below 15% of its strength once all of it has come, then you will lose.',
     ],
   },
 
@@ -212,10 +212,10 @@ export const THIRD_WINCHESTER: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Twenty minutes to twelve. Sheridan planned to beat one Confederate division at breakfast, before the others could come. Then his army met its own wagons in a ravine.' },
-        { speaker: 'sheridan', text: 'Who let the baggage go first?', to: 'wright' },
-        { speaker: 'wright', text: 'It was my baggage, General.' },
-        { speaker: 'sheridan', text: 'I know that it was your baggage! I have been reading your name on it since six o\'clock! Forward!' },
+        { speaker: 'narrator', text: 'It is twenty minutes to twelve, outside Winchester, Virginia. General Sheridan planned to beat one Confederate division at breakfast, before the others could come. Then his army got stuck behind its own wagons in a ravine.' },
+        { speaker: 'sheridan', text: 'Who let the baggage wagons go first, General Wright?', to: 'wright' },
+        { speaker: 'wright', text: 'They were my corps\'s wagons, General Sheridan.' },
+        { speaker: 'sheridan', text: 'I know that they were yours! I have been reading your name on them since six o\'clock! Now attack, straight along the Berryville Pike!' },
       ],
     },
     {
@@ -223,9 +223,9 @@ export const THIRD_WINCHESTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 1,
       lines: [
-        { speaker: 'early', text: 'They have given us the whole morning. I call that handsome.' },
-        { speaker: 'rodes', text: 'There is a gap opening between their two corps, sir. One could drive a wagon through it.' },
-        { speaker: 'early', text: 'They have tried wagons. Drive a division through it.', to: 'rodes' },
+        { speaker: 'early', text: 'The Yankees have given us the whole morning to bring up our army. I call that handsome.' },
+        { speaker: 'rodes', text: 'There is a gap opening between their two corps, General Early, north of the Berryville Pike. One could drive a wagon through it.' },
+        { speaker: 'early', text: 'They have tried wagons. Attack through that gap with your division, General Rodes.', to: 'rodes' },
       ],
     },
     {
@@ -233,10 +233,10 @@ export const THIRD_WINCHESTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2 && !!unit(s, 'c_braxton'),
       lines: [
-        { speaker: 'emory', text: 'We have pushed them out of the woods! There is nothing in front of us but haystacks!' },
-        { speaker: 'sheridan', text: 'How many haystacks?' },
-        { speaker: 'emory', text: 'Seven. Very evenly spaced.' },
-        { speaker: 'gordon', text: 'Good morning, gentlemen.', aside: '(There were seven guns in them. This is real.)' },
+        { speaker: 'emory', text: 'We are driving the Confederates back, General Sheridan! There is nothing in front of my corps but haystacks!' },
+        { speaker: 'sheridan', text: 'How many haystacks, General Emory?' },
+        { speaker: 'emory', text: 'There are seven. They are very evenly spaced.' },
+        { speaker: 'gordon', text: 'Good morning, gentlemen.', aside: '(There were seven Confederate cannon in them. This is real.)' },
       ],
     },
     {
@@ -244,9 +244,9 @@ export const THIRD_WINCHESTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3 && (!!unit(s, 'u_edwards') || !!unit(s, 'u_upton')),
       lines: [
-        { speaker: 'wright', text: 'They are through between us and Emory! Two thousand men are going to the rear, and I believe some of them are officers!' },
-        { speaker: 'darussell', text: 'Then I had better go to the front, and make room.' },
-        { speaker: 'narrator', text: 'In the real battle Russell was shot in the chest here, told nobody, and went on until a shell killed him. His division closed the gap.' },
+        { speaker: 'wright', text: 'The Confederates are attacking between my corps and General Emory\'s! Two thousand of our men are running to the rear, and I believe some of them are officers!' },
+        { speaker: 'darussell', text: 'Then I had better take my division to the front, General Wright, and make room for them.' },
+        { speaker: 'narrator', text: 'In the real battle General David Russell was shot in the chest here, told nobody, and went on until a shell killed him. His division closed the gap.' },
       ],
     },
     {
@@ -254,9 +254,9 @@ export const THIRD_WINCHESTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'crook', text: 'You said to stay in reserve, Phil. I have stayed, and I did not care for it.', to: 'sheridan' },
-        { speaker: 'sheridan', text: 'You never did as you were told at West Point either.' },
-        { speaker: 'crook', text: 'We shared a room. One of us had to tidy up. I am going around by the creek.' },
+        { speaker: 'crook', text: 'You told my corps to wait at the back, Phil. I have waited, and I did not care for it.', to: 'sheridan' },
+        { speaker: 'sheridan', text: 'You never did as you were told at West Point either, George.' },
+        { speaker: 'crook', text: 'We shared a room. One of us had to tidy up. I am going around the end of their line, by Red Bud Run.' },
       ],
     },
     {
@@ -264,10 +264,10 @@ export const THIRD_WINCHESTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5 && !!unit(s, 'u_hayes'),
       lines: [
-        { speaker: 'hayes', text: 'The map says that this is a creek, General.', to: 'crook' },
-        { speaker: 'crook', text: 'What do you say that it is, Colonel?' },
+        { speaker: 'hayes', text: 'The map says that Red Bud Run is a creek, General Crook.', to: 'crook' },
+        { speaker: 'crook', text: 'What do you say that it is, Colonel Hayes?' },
         { speaker: 'hayes', text: 'I should not like to commit myself. My horse has gone in up to the saddle, and I am going to walk.' },
-        { speaker: 'narrator', text: 'Hayes became President in 1877. Young Captain McKinley of the same staff became President in 1897. The water was not good, but it was very well attended.' },
+        { speaker: 'narrator', text: 'Colonel Rutherford B. Hayes became President in 1877. Captain William McKinley, who was here too, became President in 1897. The water was not good, but it was very well attended.' },
       ],
     },
     {
@@ -275,9 +275,9 @@ export const THIRD_WINCHESTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 4,
       lines: [
-        { speaker: 'breckinridge', text: 'I have brought you two brigades, General, and I am sorry to say that I have been followed.', to: 'early' },
-        { speaker: 'early', text: 'By what?' },
-        { speaker: 'gspatton', text: 'By cavalry, sir. All of it.' },
+        { speaker: 'breckinridge', text: 'I have brought you two brigades, General Early, and I am sorry to say that I have been followed.', to: 'early' },
+        { speaker: 'early', text: 'Followed by what, General Breckinridge?' },
+        { speaker: 'gspatton', text: 'By the Yankee cavalry, sir. All of it.' },
       ],
     },
     {
@@ -285,10 +285,10 @@ export const THIRD_WINCHESTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
-        { speaker: 'custer', text: 'Is the band ready?' },
-        { speaker: 'averell', text: 'You are taking a band into a charge?' },
+        { speaker: 'custer', text: 'We are about to charge the Confederates, General Averell. Is my band ready?' },
+        { speaker: 'averell', text: 'You are taking a band into a charge, General Custer?' },
         { speaker: 'custer', text: 'It would be a poor sort of charge without one!' },
-        { speaker: 'averell', text: 'What they need in this valley is a decent road. Somebody ought to look into it.', aside: '(He did. After the war he made a fortune in asphalt.)' },
+        { speaker: 'averell', text: 'What they need in this valley is a decent road. Somebody ought to look into it.', aside: '(He did. After the war General William Averell made a fortune in asphalt.)' },
       ],
     },
     {
@@ -296,9 +296,9 @@ export const THIRD_WINCHESTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'fitzlee', text: 'There are four brigades of them coming down the pike, General, at a walk, with music.' },
-        { speaker: 'early', text: 'And where is our cavalry?' },
-        { speaker: 'fitzlee', text: 'You are looking at him, sir.' },
+        { speaker: 'fitzlee', text: 'There are four brigades of Yankee cavalry coming down the Martinsburg Pike, General Early, at a walk, with music.' },
+        { speaker: 'early', text: 'And where is our cavalry, General Lee?' },
+        { speaker: 'fitzlee', text: 'You are looking at most of it, sir.' },
       ],
     },
     {
@@ -306,8 +306,8 @@ export const THIRD_WINCHESTER: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.objectives[0].capturePoints <= 10,
       lines: [
-        { speaker: 'sheridan', text: 'They are going! Come on, boys, over the wall, every man that can still climb!' },
-        { speaker: 'early', text: 'Nobody is going anywhere! Sit down behind that wall and be unpleasant!' },
+        { speaker: 'sheridan', text: 'We are capturing the redoubt! Come on, boys, over the wall, every man that can still climb!' },
+        { speaker: 'early', text: 'The Yankees are capturing the redoubt! Nobody is to leave! Sit down behind that wall and be unpleasant!' },
       ],
     },
     {
@@ -315,7 +315,7 @@ export const THIRD_WINCHESTER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 11,
       lines: [
-        { speaker: 'sheridan', text: 'There is half an hour of daylight, and that is all I ever asked for!' },
+        { speaker: 'sheridan', text: 'There is half an hour of daylight left to capture that redoubt, and that is all I ever asked for!' },
         { speaker: 'crook', text: 'You asked for a whole day of it, Phil.' },
       ],
     },
@@ -324,36 +324,36 @@ export const THIRD_WINCHESTER: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'gordon', text: 'My wife is in the street in Winchester, General, telling my own men that they ought to be ashamed.' },
+        { speaker: 'gordon', text: 'My wife is in the street in Winchester, General Early, telling my own men that they ought to be ashamed of running.' },
         { speaker: 'early', text: 'Is it working?' },
-        { speaker: 'gordon', text: 'Better than I was, sir.' },
+        { speaker: 'gordon', text: 'It is working better than anything I said to them, sir.' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: "Because Sherman broke Hardee at Jonesborough, Atlanta has fallen, the North has taken heart, and the ravine has been cleared in time for one more brigade: Shunk's.",
+      text: "Because General Sherman beat General Hardee at Jonesborough, Atlanta has fallen, the North has taken heart, and the ravine to Winchester has been cleared in time for one more brigade: Shunk's.",
       unit: { id: 'u_shunk', side: 'union', type: 'infantry', name: "Grover's 4th Brigade (Shunk)", leader: 'Col. David Shunk', x: 17, y: 7, hp: 65 },
     },
     confederate: {
-      text: "Because Hardee held at Jonesborough, Lee is less pressed, and has not called all of Kershaw's men back: Conner's South Carolinians are still with Early.",
+      text: "Because General Hardee held at Jonesborough, General Lee needs fewer men in Virginia's trenches, and has not called everybody back from the Valley: General James Conner's South Carolinians are still with General Early.",
       unit: { id: 'c_conner', side: 'confederate', type: 'infantry', name: "Kershaw's South Carolinians (Conner)", leader: 'Brig. Gen. James Conner', x: 7, y: 8, hp: 66, order: hold(6, 8, 1) },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'sheridan', text: 'Send this to General Grant: we have beaten them, and we are after them tomorrow.' },
-      { speaker: 'crook', text: 'Will you say who went around by the creek?' },
-      { speaker: 'sheridan', text: 'I shall say that it was done.', aside: '(Crook minded about this for the rest of his life.)' },
-      { speaker: 'narrator', text: 'Winchester had changed hands dozens of times. It never changed hands again. Three days later Sheridan beat Early again. A month later Early came back, at Cedar Creek.' },
+      { speaker: 'sheridan', text: 'Send this to General Grant: we have beaten General Early at Winchester, and we are after him tomorrow.' },
+      { speaker: 'crook', text: 'Will you tell General Grant who went around the end of their line, Phil?' },
+      { speaker: 'sheridan', text: 'I shall say that it was done.', aside: '(General George Crook minded about this for the rest of his life.)' },
+      { speaker: 'narrator', text: 'It ended like this in the real battle too. Winchester had changed hands dozens of times. It never changed hands again. Three days later General Sheridan beat General Early again. A month later Early came back, at Cedar Creek.' },
     ],
     confederate: [
-      { speaker: 'early', text: 'Forty thousand men, and they have got as far as a barn.' },
-      { speaker: 'breckinridge', text: 'It was the horsemen that I did not like, General.' },
-      { speaker: 'early', text: 'I have never liked horsemen. Theirs have too many guns, and ours have too few horses.' },
-      { speaker: 'narrator', text: 'In the real battle the horsemen were enough. Early always said that he had deserved to win it, and would have, except for the cavalry.' },
+      { speaker: 'early', text: 'The Yankees had forty thousand men, and they have not got into Winchester.' },
+      { speaker: 'breckinridge', text: 'It was their cavalry that I did not like, General Early.' },
+      { speaker: 'early', text: 'I have never liked cavalry. Theirs have too many guns, and ours have too few horses.' },
+      { speaker: 'narrator', text: 'In the real battle the Union captured Winchester, and its cavalry decided it. General Early always said that he had deserved to win, and would have, except for the cavalry.' },
     ],
   },
 };

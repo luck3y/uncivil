@@ -1452,19 +1452,19 @@ export const PAPERS: Record<string, BattlePapers> = {
     won: {
       union: {
         headline: 'ATLANTA IS OURS!',
-        deck: "Hardee's line is broken at Jonesborough, and Hood blows up his own trains.",
-        text: "General Davis's corps went over the enemy's works at Jonesborough and came back with a general, eight guns and most of a brigade. That night Hood left Atlanta by the only road we had not found yet. General Slocum walked in the next day.\n\nThe railroad to Macon has been taken up for miles, heated, and tied around trees. General Sherman reports that it can be put back by anybody who is good at knots.",
+        deck: "General Hardee's line is broken at Jonesborough, and General Hood blows up his own trains.",
+        text: "General William T. Sherman's army broke the rebel line at Jonesborough, south of Atlanta, where General William Hardee was guarding the last railroad into the city. That night General John Bell Hood left Atlanta by the only road we had not found yet. Our men walked in the next day.\n\nThe railroad to Macon has been taken up for miles, heated, and tied around trees. General Sherman reports that it can be put back by anybody who is good at knots.",
       },
       confederate: {
         headline: 'HARDEE HOLDS!',
         deck: 'One corps stands against five at Jonesborough until dark.',
-        text: "General Cleburne's men stood six feet apart, and the enemy came at them from two sides. General Daniel Govan's Arkansas brigade held the corner. When it was too dark to shoot they were still there. An hour later they were not, and General Sherman is said to be looking for them.\n\nGeneral Hood is bringing the army out of Atlanta, and calls it a change of base. The editors have been asked not to say which base it has been changed to, and do not know.",
+        text: "General Patrick Cleburne's men stood six feet apart at Jonesborough, in Georgia, and the enemy came at them from two sides. General Daniel Govan's Arkansas brigade held the corner. When it was too dark to shoot they were still there. An hour later they were not, and the Yankee General Sherman is said to be looking for them.\n\nGeneral John Bell Hood is bringing the army out of Atlanta, and calls it a change of base. The editors have been asked not to say which base it has been changed to, and do not know.",
       },
     },
     history: {
       headline: 'ATLANTA IS OURS, AND FAIRLY WON',
       deck: 'The last railroad was cut, and a corner was knocked off the last line.',
-      text: "Sherman marched six of his seven corps around Atlanta to cut the Macon railroad. On August 31, 1864, Hardee attacked them at Jonesborough and was thrown back. On September 1 Davis's corps broke into the bend in Hardee's line and took General Govan and 600 of his men. Cleburne closed the gap, and Hardee got away after dark.\n\nHood left Atlanta the same night, and blew up 28 cars of ammunition. The North had been tired of the war. Now it seemed to be winning, and in November it voted for Lincoln again.",
+      text: "General William T. Sherman marched six of his seven corps around Atlanta to cut the railroad to Macon. On August 31, 1864, the Confederate General William Hardee attacked them at Jonesborough and was thrown back. On September 1 the corps of the Union General Jefferson C. Davis broke into the bend in Hardee's line and captured General Daniel Govan and 600 of his men. General Patrick Cleburne closed the gap, and Hardee got away after dark.\n\nGeneral John Bell Hood left Atlanta the same night, and blew up 28 cars of ammunition. The North had been tired of the war. Now it seemed to be winning, and in November it voted for President Lincoln again.",
       losses: 'Killed, wounded and missing on September 1: Union 1,272, Confederate about 1,400.',
     },
     pictures: {
@@ -1480,18 +1480,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'WINCHESTER TAKEN! EARLY RUNS!',
         deck: 'Infantry in front, cavalry behind, and a brass band.',
-        text: 'General Sheridan has done in one afternoon what other generals have not managed in three years. General Crook went around by a swamp, led by Colonel Hayes of Ohio, who is running for Congress and has refused to come home to ask for votes. Then the cavalry came down the pike, and General Custer brought his band.\n\nThe town has now changed hands so often that the ladies keep two sets of bunting.',
+        text: 'General Philip Sheridan has beaten the rebel General Jubal Early at Winchester, Virginia, and has done in one afternoon what other generals have not managed in three years. General George Crook sent his men around by a swamp, among them Colonel Rutherford B. Hayes of Ohio, who is running for Congress and has refused to come home to ask for votes. Then the cavalry came down the road, and General George Custer brought his band.\n\nThe town has now changed hands so often that the ladies keep two sets of bunting.',
       },
       confederate: {
         headline: 'THE VALLEY HOLDS!',
-        deck: 'Sheridan spends the morning in a ditch with his wagons.',
-        text: "General Sheridan sent forty thousand men through a ravine that would have suited four. While he was untying the knot, General Early brought up his whole army, put seven guns in haystacks, and waited.\n\nGeneral Rodes went through the gap in the enemy's line like a wagon through a gate. The enemy has a great deal of cavalry, and by evening he had a great deal less of everything else.",
+        deck: 'General Sheridan spends the morning in a ditch with his wagons.',
+        text: "The Yankee General Philip Sheridan sent forty thousand men to Winchester, Virginia, through a ravine that would have suited four. While he was untying the knot, General Jubal Early brought up his whole army, put seven guns in haystacks, and waited.\n\nGeneral Robert Rodes's men went at a gap in the enemy's line like a wagon at a gate. The enemy has a great deal of cavalry, and by evening he had a good deal less of everything else.",
       },
     },
     history: {
       headline: 'THE WHIRLING OF THE DAY',
       deck: 'The morning was wasted, noon was nearly lost, and the evening was won.',
-      text: "On September 19, 1864, Sheridan meant to crush one Confederate division east of Winchester before the others came. His army got stuck in a ravine behind its own wagons, and Early had time to collect his. At noon Rodes and Gordon broke into the gap between two Union corps. Rodes was killed, and so was Russell, who closed the gap.\n\nIn the afternoon Crook turned the Confederate left through a swamp, and five brigades of cavalry came down the pike from the north. The last line went to pieces about five. Among the dead was Colonel George S. Patton, whose grandson of the same name commanded another army, eighty years later.",
+      text: "On September 19, 1864, General Philip Sheridan meant to crush one Confederate division east of Winchester before the others came. His army got stuck in a ravine behind its own wagons, and General Jubal Early had time to collect his. At noon General Robert Rodes and General John B. Gordon broke into the gap between two Union corps. Rodes was killed, and so was the Union General David Russell, who closed the gap.\n\nIn the afternoon General George Crook went around the end of the Confederate line through a swamp, and five brigades of cavalry came down the road from the north. The last line went to pieces about five. Among the dead was Colonel George S. Patton, whose grandson of the same name commanded another army, eighty years later.",
       losses: 'Killed, wounded and missing: Union 5,018, Confederate about 4,000.',
     },
     pictures: {
@@ -1507,18 +1507,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: "SHERIDAN'S RIDE!",
         deck: 'An army beaten at breakfast wins by supper.',
-        text: "At dawn the enemy came out of the fog and chased our men from their beds. By ten o'clock two corps had been driven from the field, and the road to Winchester was full of men who said that all was lost.\n\nThen General Sheridan came up that road, on a black horse white with foam. They turned around and followed him. Tonight the army is back in its old camps, and General Early's army is nowhere to be found.",
+        text: "At Cedar Creek, in the Shenandoah Valley of Virginia, the rebels came out of the fog at dawn and chased our men from their beds. By ten o'clock two corps had been driven from the field, and the road to Winchester was full of men who said that all was lost.\n\nThen General Philip Sheridan came down that road, on a black horse white with foam. They turned around and followed him. Tonight the rebel General Jubal Early is beaten.",
       },
       confederate: {
         headline: 'EARLY SURPRISES SHERIDAN!',
         deck: 'Seven divisions driven from their tents before breakfast.',
-        text: "They said that General Jubal Early's army was finished. It walked all night along a mountain path, waded a cold river, and at five in the morning it was in the enemy's camps. Many of them ran without their shoes.\n\nGeneral Sheridan came back from Washington in time to see the end of it. Our men have had coffee, real coffee, for the first time in months. The Valley is ours again, and Washington is not far.",
+        text: "They said that General Jubal Early's army was finished. It walked all night along a mountain path, waded a cold river, and at five in the morning it was in the Yankee camps at Cedar Creek, in the Shenandoah Valley of Virginia. Many of the Yankees ran without their shoes.\n\nTheir General Philip Sheridan came back from Washington in time to see the end of it. Our men have had coffee, real coffee, for the first time in months. The Valley is ours again, and Washington is not far.",
       },
     },
     history: {
       headline: 'DEFEAT AT TEN, VICTORY AT FIVE',
       deck: "Beaten at breakfast, Sheridan's army came back and won the last great battle in the Shenandoah Valley.",
-      text: "Early's surprise was complete, and his men took 1,300 prisoners and 24 guns. But the Sixth Corps made a stand by Middletown, and then the attack stopped. Many of Early's hungry men were eating in the captured camps. He and Gordon argued about that halt for the rest of their lives.\n\nSheridan galloped in at half past ten, put the army back in line, and attacked at four. Custer's cavalry got around the flank, and the Confederate army ran. Early's little army never fought a great battle again.",
+      text: "At dawn on October 19, 1864, the Confederate General Jubal Early attacked the camps of the Union army at Cedar Creek, in the Shenandoah Valley of Virginia. The surprise was complete, and his men took 1,300 prisoners and 24 guns. But the Sixth Corps made a stand by Middletown, and then the attack stopped. Many of Early's hungry men were eating in the captured camps. He and General John B. Gordon argued about that halt for the rest of their lives.\n\nThe Union commander, General Philip Sheridan, galloped in at half past ten, put the army back in line, and attacked at four. General George Custer's cavalry got around the end of the line, and the Confederate army ran. Early's little army never fought a great battle again.",
       losses: 'Killed, wounded and missing: Union about 5,700, Confederate about 2,900.',
     },
     pictures: {
@@ -1534,18 +1534,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'PRICE IS WHIPPED! KANSAS IS SAVED!',
         deck: 'The governor concedes that there was an invasion.',
-        text: "General Curtis held the enemy in front, General Pleasonton hit him from behind, and a farmer who had lost his horse showed the artillery the way. General Price has been turned out of Missouri with all his cattle.\n\nThe militia has asked to go home and vote. It is understood that the men of General Blunt's division have already brought home a number of horses, which followed them.",
+        text: "At Westport, Missouri, General Samuel Curtis held the rebels in front, General Alfred Pleasonton hit them from behind, and a farmer who had lost his horse showed our cannon the way. The rebel General Sterling Price is beaten.\n\nThe militia has asked to go home and vote. It is understood that the men of General James Blunt's division have already brought home a number of horses, which followed them.",
       },
       confederate: {
         headline: 'OLD PAP PRICE CANNOT BE CAUGHT!',
         deck: 'Two armies close upon him, and find each other.',
-        text: "General Shelby went through the enemy at Brush Creek like a hot spoon through butter, while General Marmaduke held the river behind him. Between them there were five hundred wagons, five thousand cattle, and General Price, who was calm.\n\nThe wagons are safe. What is in them is nobody's business, and used to be Missouri's.",
+        text: "General Joseph Shelby went at the Yankees at Westport, Missouri, like a hot spoon at butter, while General John Marmaduke guarded the river behind him. Between them there were five hundred wagons, five thousand cattle, and General Sterling Price, who was calm.\n\nThe wagons are safe. What is in them is nobody's business, and used to be Missouri's.",
       },
     },
     history: {
       headline: 'THE GETTYSBURG OF THE WEST',
-      deck: 'Price beat one army before lunch, and met the other one.',
-      text: "On October 23, 1864, Sterling Price sent Shelby and Fagan against Curtis at Westport, south of Kansas City, while Marmaduke held Pleasonton off at the Big Blue River. Shelby drove the Union cavalry back over Brush Creek twice, and ran out of ammunition. Then a gully took some Union guns around his flank, and about eleven o'clock Pleasonton got over the river.\n\nPrice was caught between them, set fire to the prairie, and went south behind the smoke. He was beaten again at Mine Creek two days later. It was the last big Confederate campaign west of the Mississippi.",
+      deck: 'General Price fought one army before lunch, and met the other one.',
+      text: "On October 23, 1864, the Confederate General Sterling Price sent General Joseph Shelby and General James Fagan against General Samuel Curtis at Westport, Missouri, south of Kansas City, while General John Marmaduke held off General Alfred Pleasonton's Union cavalry at the Big Blue River. Shelby drove the Union cavalry back over Brush Creek twice, and ran out of ammunition. Then a farmer showed some Union cannon a gully that led around him, and about eleven o'clock Pleasonton got over the river.\n\nPrice was caught between them, set fire to the prairie, and went south behind the smoke. He was beaten again at Mine Creek two days later. It was the last big Confederate campaign west of the Mississippi.",
       losses: 'Killed, wounded and missing: usually given as 1,500 on each side. A newer count for this day is 361 Union and 510 Confederate.',
     },
     pictures: {

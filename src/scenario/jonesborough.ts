@@ -32,8 +32,8 @@ export const JONESBOROUGH: Scenario = {
   title: 'Jonesborough',
   date: 'September 1, 1864',
   blurb:
-    "Sherman has taken his whole army around Atlanta to cut the last railroad into it. Hardee is in the way with one corps, strung out so thin that the men can hardly touch hands. " +
-    'If he holds until dark, the army in Atlanta gets away. At one corner of his line, the enemy can come from two sides.',
+    "The Union Maj. Gen. William T. Sherman has taken his army around Atlanta to cut the last railroad into it. The Confederate Lt. Gen. William Hardee is in the way at Jonesborough with one corps, strung out so thin that the men can hardly touch hands. " +
+    'If he holds until dark, the Confederate army in Atlanta gets away. At one corner of his line, the enemy can come from two sides.',
   history: JONESBOROUGH_HISTORY,
   terrainNames: { river: 'Flint River', mud: 'Swamp', wire: 'Sharpened stakes', lane: 'Trenches', town: 'Jonesborough', rail: 'Macon & Western Railroad' },
   width: 22,
@@ -70,7 +70,7 @@ export const JONESBOROUGH: Scenario = {
   noRoutWhileWaiting: ['union'],
   routThreshold: { union: 0.35, confederate: 0.25 },
   objectives: [{ id: 'angle', name: 'the angle', x: 11, y: 8, owner: 'confederate', capturedBy: 'union' }],
-  nightfall: 'It is too dark to see the sights of a rifle, and Hardee still has the railroad.',
+  nightfall: 'It is too dark to see the sights of a rifle, and General Hardee still holds his line.',
 
   units: [
     // ---- Union: the Fourteenth Corps. Carlin on the left, Morgan on the right, and Baird behind them ----
@@ -155,20 +155,20 @@ export const JONESBOROUGH: Scenario = {
 
   briefing: {
     union: [
-      "You command Sherman's army before Jonesborough. The railroad to Atlanta is cut already. What is left to do is to catch the men who were guarding it.",
-      "Hardee's line faces west, and bends back to the east at the angle. Davis's Fourteenth Corps is in front of the bend, and can come at it from two sides at once.",
-      "Logan holds the works that he held yesterday. Baird's other brigades come up behind Davis on turn 3. Stanley's Fourth Corps is on its way down the railroad, and should be here on turns 5 and 6. It has been told to hurry.",
-      'The enemy is in trenches everywhere but at the angle, where the guns have spoiled them. Use yours first.',
-      'VICTORY: Capture the angle, or break the Confederate army (reduce it below 25% strength).',
-      'DEFEAT: It gets dark (the end of turn 10), or your army falls below 35% strength.',
+      "You are Maj. Gen. William T. Sherman, and your army stands before Jonesborough, Georgia. The railroad to Atlanta is cut already. What is left to do is to catch the men who were guarding it.",
+      "Lt. Gen. William Hardee's line faces you, down the middle of the map, and turns a corner at the angle. Brig. Gen. Jefferson C. Davis's corps is in front of that corner, and can come at it from two sides at once.",
+      "Maj. Gen. John Logan holds the trenches at the bottom left. Brig. Gen. Absalom Baird's other brigades come up behind Davis on turn 3. Maj. Gen. David Stanley's corps is on its way down the railroad, from the top of the map, and should be here on turns 5 and 6. It has been told to hurry.",
+      'The enemy is in trenches everywhere but at the angle, where your cannon have spoiled them. Fire your cannon first, and then attack.',
+      'VICTORY: If you capture the angle, or if you reduce the Confederate army below 25% of its strength, then you have won.',
+      'DEFEAT: If you fail to win before it gets dark (the end of turn 10), or if your army falls below 35% of its strength, then you will lose.',
     ],
     confederate: [
-      'You command one corps at Jonesborough. Yesterday there were two, and they were not enough. In front of you are five, though not all of them know the way.',
-      'Hood is leaving Atlanta tonight. If you break, Sherman will be on the road before he is.',
-      "Govan holds the angle with his Arkansans and two batteries, and the Orphan Brigade is beside him. Vaughan's brigade is your reserve: keep it close.",
-      "Stanley will come down the railroad from turn 5 on. You have three Tennessee brigades to put in his way, east of the tracks.",
-      'VICTORY: Hold the angle until dark (the end of turn 10), or break the Union army (reduce it below 35% strength).',
-      'DEFEAT: The Union captures the angle, or your army falls below 25% strength.',
+      'You are Lt. Gen. William Hardee, and you command one corps at Jonesborough, Georgia. Yesterday there were two, and they were not enough. In front of you are five Union corps, though not all of them know the way.',
+      'Gen. John Bell Hood is leaving Atlanta with the rest of the army tonight. If your line breaks, Maj. Gen. William T. Sherman will be on his road before he is.',
+      "Brig. Gen. Daniel Govan holds the angle, in the middle of the map, with his Arkansans and two batteries, and the Orphan Brigade of Kentucky is beside him. Vaughan's brigade is your reserve: keep it close.",
+      "Another Union corps will come down the railroad, from the top of the map, from turn 5 on. You have three Tennessee brigades to put in its way, to the right of the tracks.",
+      'VICTORY: If you still hold the angle when it gets dark (the end of turn 10), or if you reduce the Union army below 35% of its strength, then you have won.',
+      'DEFEAT: If the Union captures the angle, or if your army falls below 25% of its strength, then you will lose.',
     ],
   },
 
@@ -178,11 +178,11 @@ export const JONESBOROUGH: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Four in the afternoon, south of Atlanta. Behind the Union lines, thousands of men are heating rails over fires and tying them around trees. It is the best day that they have had in weeks.' },
+        { speaker: 'narrator', text: 'It is four in the afternoon at Jonesborough, south of Atlanta. Behind the Union lines, thousands of men are heating rails over fires and tying them around trees. It is the best day that they have had in weeks.' },
         { speaker: 'thomas', text: 'What are you doing, my man?', to: '', aside: '(To a soldier roasting corn.)' },
         { speaker: 'narrator', text: '"Why, General, I am laying in a supply of provisions."' },
         { speaker: 'thomas', text: "That is right, my man, but don't waste your provisions.", aside: '("There goes the old man," said the soldier, "economizing as usual.")' },
-        { speaker: 'sherman', text: 'Davis, there is a corner in that line. I should like it knocked off before supper.', to: 'jcdavis' },
+        { speaker: 'sherman', text: 'General Davis, there is a corner in the Confederate line, called the angle. I should like you to capture it before supper.', to: 'jcdavis' },
       ],
     },
     {
@@ -190,9 +190,9 @@ export const JONESBOROUGH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 1,
       lines: [
-        { speaker: 'hood', text: 'I ordered you to go at the enemy with bayonets fixed.', to: 'hardee' },
-        { speaker: 'hardee', text: 'We did, General. That was yesterday. Then you sent for half of my army, and today the enemy is going at me.' },
-        { speaker: 'cleburne', text: 'My men are standing six feet apart, sir. They can pass a canteen along, if everybody leans.', to: 'hardee' },
+        { speaker: 'hood', text: 'General Hardee, I ordered you to go at the enemy with bayonets fixed.', to: 'hardee' },
+        { speaker: 'hardee', text: 'We did, General Hood. That was yesterday. Then you sent for half of my army, and today the enemy is going at me.' },
+        { speaker: 'cleburne', text: 'My men are standing six feet apart, General Hardee. They can pass a canteen along, if everybody leans.', to: 'hardee' },
       ],
     },
     {
@@ -200,9 +200,9 @@ export const JONESBOROUGH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2,
       lines: [
-        { speaker: 'dgovan', text: 'We have a prisoner, General. He says that he was sent here by Jeff Davis.', to: 'cleburne' },
-        { speaker: 'cleburne', text: 'So was I.' },
-        { speaker: 'dgovan', text: 'I told him that. He says it is a different one, and that his is winning.' },
+        { speaker: 'dgovan', text: 'We have a Yankee prisoner, General Cleburne. He says that he was sent here by Jeff Davis.', to: 'cleburne' },
+        { speaker: 'cleburne', text: 'So was I. He is our President.' },
+        { speaker: 'dgovan', text: 'I told him that. He says that his is a Union general who is also called Jefferson Davis, and that his is winning.' },
       ],
     },
     {
@@ -210,10 +210,10 @@ export const JONESBOROUGH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'jcdavis', text: 'Carlin is held up in the brush. Send Este straight at the corner.', to: 'baird' },
-        { speaker: 'baird', text: 'General Sherman has been saying that my division lacks an offensive spirit.', to: 'gpeste' },
-        { speaker: 'gpeste', text: 'Did he say it to you, sir?' },
-        { speaker: 'baird', text: 'He said it to everybody else. I am coming with you, and I am bringing the horse.' },
+        { speaker: 'jcdavis', text: 'The first attack is stuck in the bushes, General Baird. Send Colonel Este\'s brigade straight at the angle.', to: 'baird' },
+        { speaker: 'baird', text: 'General Sherman has been saying that my division does not like to attack, Colonel Este.', to: 'gpeste' },
+        { speaker: 'gpeste', text: 'Did he say it to you, General Baird?' },
+        { speaker: 'baird', text: 'He said it to everybody else. I am coming with you to the angle, and I am bringing the horse.' },
       ],
     },
     {
@@ -221,8 +221,8 @@ export const JONESBOROUGH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3 && !!unit(s, 'c_lewis'),
       lines: [
-        { speaker: 'jhlewis', text: 'Kentucky is behind their lines, and has been for three years. My boys have to go through that army to get home.', to: 'hardee' },
-        { speaker: 'hardee', text: 'I would be content if they stayed where they are, General.' },
+        { speaker: 'jhlewis', text: 'Kentucky is behind the Yankee lines, General Hardee, and has been for three years. My boys have to go through that army to get home.', to: 'hardee' },
+        { speaker: 'hardee', text: 'I would be content if they stayed in their trenches today, General Lewis.' },
       ],
     },
     {
@@ -230,7 +230,7 @@ export const JONESBOROUGH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'sherman', text: 'Where is Stanley? If he comes down on the left we have the whole lot. Captain Audenried, go and hurry him.', to: '' },
+        { speaker: 'sherman', text: 'Where is General Stanley? If his corps comes down the railroad, we can catch all of the Confederates. Captain Audenried, go and hurry him.', to: '' },
       ],
     },
     {
@@ -239,7 +239,7 @@ export const JONESBOROUGH: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
         { speaker: 'sherman', text: 'Colonel Poe, go and hurry General Stanley. And find Captain Audenried.', to: '' },
-        { speaker: 'howard', text: 'What is keeping him?' },
+        { speaker: 'howard', text: 'What is keeping General Stanley?' },
         { speaker: 'sherman', text: 'He was told to tear up the railroad on the way, and he is a thorough man.' },
       ],
     },
@@ -248,9 +248,9 @@ export const JONESBOROUGH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'sherman', text: 'George, would you go and fetch Stanley?', to: 'thomas' },
-        { speaker: 'howard', text: 'General Sherman. General Thomas is galloping.' },
-        { speaker: 'sherman', text: 'So he is. Make a note of the time. Nobody will believe us.', aside: '(In his memoirs he said that it was the only time in the whole campaign.)' },
+        { speaker: 'sherman', text: 'General Thomas, would you go and fetch General Stanley yourself?', to: 'thomas' },
+        { speaker: 'howard', text: 'General Sherman, look. General Thomas is galloping.' },
+        { speaker: 'sherman', text: 'So he is. Make a note of the time. Nobody will believe us.', aside: '(In his memoirs General Sherman said that it was the only time in the whole campaign.)' },
       ],
     },
     {
@@ -258,8 +258,8 @@ export const JONESBOROUGH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
-        { speaker: 'stanley', text: 'The Fourth Corps, sir. There is hardly a yard of that railroad left.' },
-        { speaker: 'sherman', text: 'Splendid. There is hardly an hour of daylight left, either. Get around their right!' },
+        { speaker: 'stanley', text: 'My corps is here, General Sherman. There is hardly a yard of that railroad left behind us.' },
+        { speaker: 'sherman', text: 'Splendid. There is hardly an hour of daylight left, either. Get around the end of their line, east of the railroad!' },
       ],
     },
     {
@@ -267,9 +267,9 @@ export const JONESBOROUGH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5,
       lines: [
-        { speaker: 'hardee', text: 'Dust, east of the railroad. That is another corps. I had been wondering where they kept it.' },
-        { speaker: 'cleburne', text: 'How many is that, sir?' },
-        { speaker: 'hardee', text: 'I stopped counting at the third. Get the Tennesseans over there.' },
+        { speaker: 'hardee', text: 'There is dust up the railroad, to the north. That is another Yankee corps. I had been wondering where they kept it.' },
+        { speaker: 'cleburne', text: 'How many corps is that, General Hardee?' },
+        { speaker: 'hardee', text: 'I stopped counting at the third. Send the Tennessee brigades to stop it, General Cleburne.' },
       ],
     },
     {
@@ -277,8 +277,8 @@ export const JONESBOROUGH: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.objectives[0].capturePoints <= 10,
       lines: [
-        { speaker: 'baird', text: 'We are over the works! Bring everybody up!', to: 'gpeste' },
-        { speaker: 'cleburne', text: "Turn the Texans around! Vaughan's men, with me, into the gap!", to: '' },
+        { speaker: 'baird', text: 'We are over the wall, and capturing the angle! Bring everybody up, Colonel Este!', to: 'gpeste' },
+        { speaker: 'cleburne', text: "The Yankees are capturing the angle! Turn the Texans around! Vaughan's men, come with me and throw them out!", to: '' },
       ],
     },
     {
@@ -286,8 +286,8 @@ export const JONESBOROUGH: Scenario = {
       trigger: 'afterAction',
       when: (s) => !unit(s, 'c_govan'),
       lines: [
-        { speaker: 'gpeste', text: 'We have got Govan, sir, and most of his brigade, and the guns.', to: 'baird' },
-        { speaker: 'dgovan', text: 'You came over the wall from three sides, sir. I was only expecting two.', to: 'gpeste', aside: '(He was exchanged within a month, for the Union general George Stoneman.)' },
+        { speaker: 'gpeste', text: 'We have captured General Govan, General Baird, and most of his brigade.', to: 'baird' },
+        { speaker: 'dgovan', text: 'You came at us from three sides, Colonel Este. I was only expecting two.', to: 'gpeste', aside: '(In the real battle General Govan was captured here. He was exchanged within a month, for the Union general George Stoneman.)' },
       ],
     },
     {
@@ -295,24 +295,24 @@ export const JONESBOROUGH: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 9,
       lines: [
-        { speaker: 'hardee', text: 'What time is it?' },
-        { speaker: 'cleburne', text: 'Five minutes later than the last time that you asked, sir.' },
-        { speaker: 'hardee', text: 'Then the sun is not doing its duty. Hold on, boys. It has to go down eventually.' },
+        { speaker: 'hardee', text: 'What time is it, General Cleburne?' },
+        { speaker: 'cleburne', text: 'It is five minutes later than the last time that you asked, General Hardee.' },
+        { speaker: 'hardee', text: 'Then the sun is not doing its duty. Hold the angle until dark, boys. The sun has to go down eventually.' },
       ],
     },
     {
       id: 'dusk_union',
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 10,
-      lines: [{ speaker: 'sherman', text: 'Twenty minutes of light! If he gets away in the dark I shall have to march after him, and I have walked far enough this summer!' }],
+      lines: [{ speaker: 'sherman', text: 'There are twenty minutes of daylight left to capture that angle! If General Hardee gets away in the dark I shall have to march after him, and I have walked far enough this summer!' }],
     },
     {
       id: 'union_wavering',
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'union') < 0.6,
       lines: [
-        { speaker: 'howard', text: 'They are paying dearly for a railroad that is already cut.' },
-        { speaker: 'sherman', text: 'It is not the railroad that I want, Howard. It is the gentlemen sitting on it.' },
+        { speaker: 'howard', text: 'Our men are paying dearly for a railroad that is already cut, General Sherman.' },
+        { speaker: 'sherman', text: 'It is not the railroad that I want, General Howard. It is the gentlemen sitting on it.' },
       ],
     },
     {
@@ -320,7 +320,7 @@ export const JONESBOROUGH: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'cleburne', text: 'The line is getting short of men, General.' },
+        { speaker: 'cleburne', text: 'Our line is getting short of men, General Hardee.' },
         { speaker: 'hardee', text: 'Then make it look long, as we have done since May.' },
       ],
     },
@@ -328,29 +328,29 @@ export const JONESBOROUGH: Scenario = {
 
   edge: {
     union: {
-      text: 'Because Farragut won at Mobile Bay, no men from the coast can come to Hood, and nobody troubles your wagons: Carlin has his first brigade back from guarding them.',
+      text: 'Because Admiral Farragut won at Mobile Bay, no men from the coast can come to General Hood, and nobody troubles your wagons: General William Carlin has a brigade back from guarding them.',
       unit: { id: 'u_mtaylor', side: 'union', type: 'infantry', name: "Carlin's 1st Brigade (Taylor)", leader: 'Col. Marion Taylor', x: 12, y: 0, hp: 78 },
     },
     confederate: {
-      text: "Because Farragut was turned back at Mobile Bay, men can be spared from the coast to hold Atlanta's trenches, and Hood lets Hardee keep one of Lee's brigades: Pettus's Alabamians.",
+      text: "Because Admiral Farragut was turned back at Mobile Bay, men can be spared from the coast to hold Atlanta's trenches, and General Hood lets General Hardee keep one more brigade: General Edmund Pettus's Alabamians.",
       unit: { id: 'c_pettus', side: 'confederate', type: 'infantry', name: "Pettus's Alabamians", leader: 'Brig. Gen. Edmund Pettus', x: 13, y: 9, hp: 70, order: { kind: 'defend', x: 13, y: 9, radius: 1, reserveFor: 'angle' } },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'jcdavis', text: 'The corner is off, General. So is the general who was in it.', to: 'sherman' },
-      { speaker: 'narrator', text: 'Hardee closed the gap, and slipped away after dark. Sherman could not sleep. About midnight there were explosions, twenty miles to the north. He woke a farmer, and asked what he thought they were.' },
+      { speaker: 'jcdavis', text: 'The Confederate line is broken, General Sherman, corner and all.', to: 'sherman' },
+      { speaker: 'narrator', text: 'It ended like this in the real battle too. General Hardee slipped away after dark. General Sherman could not sleep. About midnight there were explosions, twenty miles to the north. He woke a farmer, and asked what he thought they were.' },
       { speaker: 'narrator', text: 'The farmer had lived there a long time. He said that it sounded just like a battle.' },
-      { speaker: 'narrator', text: 'It was Hood, blowing up his ammunition trains, 28 cars of them. In the morning Union troops walked into Atlanta.' },
-      { speaker: 'thomas', text: 'Let me see that note again.', to: 'sherman', aside: '(He snapped his fingers, whistled, and almost danced.)' },
-      { speaker: 'sherman', text: 'Atlanta is ours, and fairly won. That is a gallop and a dance in two days, George. You want to be careful.' },
+      { speaker: 'narrator', text: 'It was General Hood, blowing up his ammunition trains in Atlanta, 28 cars of them. In the morning Union troops walked into the city.' },
+      { speaker: 'thomas', text: 'Let me see that note from Atlanta again, General Sherman.', to: 'sherman', aside: '(When he read it, General Thomas snapped his fingers, whistled, and almost danced.)' },
+      { speaker: 'sherman', text: 'Atlanta is ours, and fairly won. That is a gallop and a dance in two days, General Thomas. You want to be careful.' },
     ],
     confederate: [
       { speaker: 'hardee', text: 'It is dark. I have never been so fond of it.' },
-      { speaker: 'cleburne', text: 'They will be back in the morning, sir.' },
-      { speaker: 'hardee', text: 'We will not be here in the morning. Quietly, now. Tell the men to carry their canteens in their hands.' },
-      { speaker: 'narrator', text: 'In the real battle the angle fell about five o\'clock, and Cleburne closed the gap behind it. Hardee did get away in the dark, and so did Hood, but Atlanta was lost. Lincoln, who had expected to be voted out in November, was not.' },
+      { speaker: 'cleburne', text: 'The Yankees will be back in the morning, General Hardee.' },
+      { speaker: 'hardee', text: 'We will not be here in the morning. We are leaving, quietly. Tell the men to carry their canteens in their hands.' },
+      { speaker: 'narrator', text: 'In the real battle the Union captured the angle about five o\'clock, and General Cleburne closed the gap behind it. General Hardee did get away in the dark, and so did General Hood, but Atlanta was lost. President Lincoln, who had expected to be voted out in November, was not.' },
     ],
   },
 };

@@ -26,8 +26,8 @@ export const CEDAR_CREEK: Scenario = {
   title: 'Cedar Creek',
   date: 'October 19, 1864',
   blurb:
-    "In the Shenandoah Valley, a Union army is asleep in its tents, and its commander is away. Jubal Early's men have crept along " +
-    'a mountain in single file to reach it. The morning will be theirs. But Philip Sheridan is only twelve miles away, and he has a fast horse.',
+    "At Cedar Creek, in the Shenandoah Valley of Virginia, a Union army is asleep in its tents, and its commander is away. The Confederate Lt. Gen. Jubal Early's men have crept along " +
+    'a mountain in single file to reach it. The morning will be theirs. But the Union commander, Maj. Gen. Philip Sheridan, is only twelve miles away, and he has a fast horse.',
   history: CEDAR_CREEK_HISTORY,
   terrainNames: { river: 'Creek and river', lane: 'Earthworks', road: 'Valley Pike', town: 'Middletown' },
   width: 22,
@@ -161,19 +161,19 @@ export const CEDAR_CREEK: Scenario = {
 
   briefing: {
     union: [
-      "Sheridan's army is camped around Belle Grove, and he is on his way back from Washington. It is five in the morning, and foggy.",
-      "Crook's camps in the south are about to be overrun. Do not try to save them. Win time.",
-      "The Sixth Corps is your best. The hill by Middletown's cemetery is a good place to stand.",
-      'Sheridan arrives on turn 8 with men who had run away. Then it is your turn to attack.',
-      "VICTORY: Hold Sheridan's line on the Pike for 16 turns, or break the Confederate army (reduce it below 12% strength).",
-      "DEFEAT: Lose Sheridan's line, or fall below 21% strength.",
+      "You command the Union Army of the Shenandoah, camped around Belle Grove, in the middle of the map. Maj. Gen. Philip Sheridan is on his way back from Washington, and until he comes Maj. Gen. Horatio Wright is in charge. It is five in the morning, and foggy.",
+      "The camps at the bottom of the map are about to be overrun. Do not try to save them. Win time.",
+      "The Sixth Corps is your best. Cemetery Hill, beside Middletown, is a good place to stand.",
+      'Sheridan arrives on turn 8, at the top of the map, with men who had run away. Then it is your turn to attack.',
+      "VICTORY: If you still hold Sheridan's line, on the Valley Pike at the top of the map, after 16 turns, or if you reduce the Confederate army below 12% of its strength, then you have won.",
+      "DEFEAT: If you lose Sheridan's line, or if your army falls below 21% of its strength, then you will lose.",
     ],
     confederate: [
-      "You command Jubal Early's army: half the size of Sheridan's, hungry, and where nobody expects it.",
-      "Gordon and Kershaw stand right beside the sleeping camps. Hit hard, and do not stop.",
-      "Get through Middletown and up the Pike before Sheridan comes back on turn 8. After that, time is against you.",
-      "VICTORY: Capture Sheridan's line on the Pike with infantry (it takes two or more turns), or break the Union army (reduce it below 21% strength).",
-      'DEFEAT: Fail to win within 16 turns, or fall below 12% strength.',
+      "You are Lt. Gen. Jubal Early. Your army is half the size of Maj. Gen. Philip Sheridan's, hungry, and where nobody expects it.",
+      "Maj. Gen. John B. Gordon's and Maj. Gen. Joseph Kershaw's men, at the bottom of the map, stand right beside the sleeping Union camps. Hit hard, and do not stop.",
+      "Get through Middletown and up the Valley Pike, to the top of the map, before Sheridan comes back on turn 8. After that, time is against you.",
+      "VICTORY: If you capture Sheridan's line, on the Valley Pike at the top of the map, with infantry (it takes two or more turns), or if you reduce the Union army below 21% of its strength, then you have won.",
+      'DEFEAT: If you fail to win within 16 turns, or if your army falls below 12% of its strength, then you will lose.',
     ],
   },
 
@@ -183,10 +183,10 @@ export const CEDAR_CREEK: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'All night, three divisions have walked along the foot of the mountain in single file. Canteens were left behind, as they rattle. The river was cold and waist-deep.' },
-        { speaker: 'ramseur', text: 'I heard last night that I am a father. The message did not say whether it is a girl or a boy.' },
-        { speaker: 'gordon', text: 'Then let us finish early, so that you can go home and find out. Forward!' },
-        { speaker: 'hayes', text: 'What is that noise? Get the men out of their tents!', to: '' },
+        { speaker: 'narrator', text: 'It is five in the morning in the Shenandoah Valley. All night, three Confederate divisions have walked along the foot of a mountain in single file, to reach the Union camps. Canteens were left behind, as they rattle. The river was cold and waist-deep.' },
+        { speaker: 'ramseur', text: 'General Gordon, I heard last night that I am a father. The message did not say whether it is a girl or a boy.' },
+        { speaker: 'gordon', text: 'Then let us win early, General Ramseur, so that you can go home and find out. Attack the camps!' },
+        { speaker: 'hayes', text: 'What is that noise? The Confederates are in our camp! Get the men out of their tents!', to: '' },
       ],
     },
     {
@@ -194,9 +194,9 @@ export const CEDAR_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'emory', text: "Half of Crook's men are running through my camp, and I cannot see a thing in this fog." },
-        { speaker: 'wright', text: 'Somebody has to hold them while we turn the line around. Send whoever is still in order.' },
-        { speaker: 'emory', text: 'Then I am sending them to their deaths. Thomas, take your brigade across the Pike.' },
+        { speaker: 'emory', text: "Half of General Crook's men are running through my camp, General Wright, and I cannot see a thing in this fog." },
+        { speaker: 'wright', text: 'Somebody has to hold the Confederates while we turn the army around, General Emory. Send whoever is ready.' },
+        { speaker: 'emory', text: 'Then I am sending them to their deaths. Colonel Thomas, take your brigade across the Valley Pike, and hold them as long as you can.' },
       ],
     },
     {
@@ -204,8 +204,8 @@ export const CEDAR_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'narrator', text: "In Winchester, an officer wakes Sheridan: there are guns in the south. It will be Grover, making a patrol, he says. He cannot go back to sleep." },
-        { speaker: 'sheridan', text: 'It is getting louder too fast. They are coming toward us. Saddle Rienzi.', to: '' },
+        { speaker: 'narrator', text: "In Winchester, twelve miles to the north, an officer wakes General Sheridan: he can hear cannon in the south. Sheridan says that it will be one of his own patrols. He cannot go back to sleep." },
+        { speaker: 'sheridan', text: 'The cannon are getting louder too fast. My army is falling back toward us. Saddle my horse.', to: '' },
       ],
     },
     {
@@ -213,10 +213,10 @@ export const CEDAR_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5,
       lines: [
-        { speaker: 'early', text: 'Well, Gordon, this is glory enough for one day!' },
-        { speaker: 'gordon', text: 'It is very well so far, General. But there is one more blow to strike, and then nothing will be left of them.' },
-        { speaker: 'early', text: 'No use in that. They will all go directly.' },
-        { speaker: 'gordon', text: 'That is the Sixth Corps, sir. It will not go unless we drive it.', places: ['Cemetery Hill'] },
+        { speaker: 'early', text: 'Well, General Gordon, this is glory enough for one day!' },
+        { speaker: 'gordon', text: 'It is very well so far, General Early. But there is one more blow to strike, and then nothing will be left of the Yankee army.' },
+        { speaker: 'early', text: 'There is no use in that. The Yankees will all leave soon.' },
+        { speaker: 'gordon', text: 'That is their Sixth Corps, by Cemetery Hill, sir. It will not leave unless we drive it.', places: ['Cemetery Hill'] },
       ],
     },
     {
@@ -224,8 +224,8 @@ export const CEDAR_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 6 && !!(unit(s, 'u_warner') || unit(s, 'u_lagrant') || unit(s, 'u_bidwell')),
       lines: [
-        { speaker: 'getty', text: 'Lie down behind the stones, and wait until they are thirty yards away.', to: '' },
-        { speaker: 'wright', text: 'You are the only division south of the town that is still in line.' },
+        { speaker: 'getty', text: 'Lie down, men, and wait until the Confederates are thirty yards away.', to: '' },
+        { speaker: 'wright', text: 'General Getty, yours is the only division near Middletown that has not been driven back.' },
       ],
     },
     {
@@ -233,9 +233,9 @@ export const CEDAR_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 8,
       lines: [
-        { speaker: 'narrator', text: 'Along the Pike, men sit and boil their coffee. They look up. A small man on a huge black horse comes by at a gallop, waving his hat.' },
+        { speaker: 'narrator', text: 'Along the Valley Pike, Union men who have run away sit and boil their coffee. They look up. A small man on a huge black horse comes by at a gallop, waving his hat.' },
         { speaker: 'sheridan', text: 'Turn back! Face the other way, boys! We will be back in our camps tonight!', to: '' },
-        { speaker: 'narrator', text: 'They cheer him. "Do not cheer me!" he shouts. "Fight!" And they kick over the coffee pots and follow him.' },
+        { speaker: 'narrator', text: 'They cheer General Sheridan. "Do not cheer me!" he shouts. "Fight!" And they kick over the coffee pots and follow him.' },
       ],
     },
     {
@@ -243,9 +243,9 @@ export const CEDAR_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 8,
       lines: [
-        { speaker: 'early', text: 'Where are my men? Half of every company is missing.', to: 'gordon' },
-        { speaker: 'gordon', text: 'In the enemy camps. They have not had a real breakfast since August.' },
-        { speaker: 'narrator', text: 'Gordon blamed the halt, and Early blamed the plundering. They were still writing angry letters about it thirty years later.' },
+        { speaker: 'early', text: 'Where are my men, General Gordon? Half of them are missing.', to: 'gordon' },
+        { speaker: 'gordon', text: 'They are in the Yankee camps, General Early. They have not had a real breakfast since August.' },
+        { speaker: 'narrator', text: 'In the real battle the Confederate attack stopped here. General Gordon said that General Early had stopped it, and Early said that the men had stopped to plunder. They were still writing angry letters about it thirty years later.' },
       ],
     },
     {
@@ -253,8 +253,8 @@ export const CEDAR_CREEK: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 11,
       lines: [
-        { speaker: 'sheridan', text: 'Longstreet is not coming. It was a trick. The whole line will go forward now.', from: { x: 15, y: 1 }, to: 'custer' },
-        { speaker: 'custer', text: 'Let me ride around their left, sir, and get to the bridge before they do!', to: 'sheridan' },
+        { speaker: 'sheridan', text: 'The whole army will attack now, General Custer. We are going back to our camps.', from: { x: 15, y: 1 }, to: 'custer' },
+        { speaker: 'custer', text: 'Let me ride around the end of their line, General Sheridan, and get to the Cedar Creek bridge before they do!', to: 'sheridan' },
       ],
     },
     {
@@ -263,7 +263,7 @@ export const CEDAR_CREEK: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 13 && !!(unit(s, 'c_battle') || unit(s, 'c_grimes') || unit(s, 'c_cook') || unit(s, 'c_cox')),
       lines: [
         { speaker: 'ramseur', text: 'We can hold this wall until dark. Who will stay with me?', to: '' },
-        { speaker: 'narrator', text: 'Ramseur has a flower on his coat for the baby. He is shot through both lungs. That night, at Belle Grove, his old West Point friends from the Union army sit with him. It was a girl.' },
+        { speaker: 'narrator', text: 'General Stephen Ramseur has a flower on his coat for the baby. In the real battle he was shot through both lungs here. He died the next morning at Belle Grove, with his old West Point friends from the Union army beside him. The baby was a girl.' },
       ],
     },
     {
@@ -271,7 +271,7 @@ export const CEDAR_CREEK: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
-        { speaker: 'gordon', text: 'We have the Pike. There is nothing between us and Winchester!' },
+        { speaker: 'gordon', text: 'We have captured the Valley Pike. There is nothing between us and Winchester!' },
         { speaker: 'wright', text: 'Then the army is finished, and so is the campaign.', to: '' },
       ],
     },
@@ -280,8 +280,8 @@ export const CEDAR_CREEK: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 2 && left(s, 'union') < 0.6,
       lines: [
-        { speaker: 'emory', text: 'My men are covering the retreat now. That is all that they can do.' },
-        { speaker: 'wright', text: 'It is all that I ask. Sheridan will be here.' },
+        { speaker: 'emory', text: 'My men can hold the Confederates up for a while, General Wright. That is all that they can do.' },
+        { speaker: 'wright', text: 'It is all that I ask, General Emory.' },
       ],
     },
     {
@@ -289,7 +289,7 @@ export const CEDAR_CREEK: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'gordon', text: 'There is a gap in my line, and the cavalry is around our left.' },
+        { speaker: 'gordon', text: 'There is a gap in my line, General Early, and the Yankees are coming around the end of it.' },
         { speaker: 'early', text: 'Then close it! If we run now, we will not stop before Richmond.' },
       ],
     },
@@ -297,24 +297,25 @@ export const CEDAR_CREEK: Scenario = {
 
   edge: {
     union: {
-      text: "Because Sheridan won at Winchester, Grant sends him all that he asks for: Edwards's brigade is in camp with the Sixth Corps.",
+      text: "Because General Sheridan won at Winchester, General Grant sends him all that he asks for: Colonel Oliver Edwards's brigade is in camp with the Sixth Corps.",
       unit: { id: 'u_edwards', side: 'union', type: 'infantry', name: "Wheaton's 3rd Brigade (Edwards)", leader: 'Col. Oliver Edwards', x: 10, y: 4, hp: 79, order: { kind: 'defend', x: 11, y: 4, radius: 1, untilTurn: 10 } },
     },
     confederate: {
-      text: "Because Early held at Winchester, Lee dares to send him some more men: Echols's brigade marches with Wharton.",
+      text: "Because General Early held at Winchester, General Lee dares to send him some more men: General John Echols's brigade marches with General Wharton.",
       unit: { id: 'c_read', side: 'confederate', type: 'infantry', name: "Echols's Virginians (Read)", leader: 'Capt. Edmund Read', x: 2, y: 12, hp: 80, order: { kind: 'attack', halt: { from: 6 } } },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'custer', text: 'Every gun back, and all of theirs! It is the best day of my life.' },
-      { speaker: 'sheridan', text: 'I told them that they would sleep in their own camps tonight.' },
-      { speaker: 'narrator', text: 'Three weeks later, Lincoln won the election. There was a poem about the ride, and Sheridan gave his horse a new name: Winchester.' },
+      { speaker: 'custer', text: 'General Early is beaten! It is the best day of my life, General Sheridan.' },
+      { speaker: 'sheridan', text: 'I told the men that they would sleep in their own camps tonight, General Custer.' },
+      { speaker: 'narrator', text: 'It ended like this in the real battle too. Three weeks later, President Lincoln won the election. There was a poem about the ride from Winchester, and General Sheridan gave his horse a new name: Winchester.' },
     ],
     confederate: [
-      { speaker: 'gordon', text: 'They had twice our numbers, and we have chased them out of the Valley!' },
-      { speaker: 'early', text: 'A month ago they chased us. Now get those men out of the sutlers\' wagons.' },
+      { speaker: 'gordon', text: 'The Yankees had twice our numbers, General Early, and we have beaten them!' },
+      { speaker: 'early', text: 'A month ago they beat us. Now get my men out of the Yankee food wagons.' },
+      { speaker: 'narrator', text: 'In the real battle General Sheridan came back, attacked in the afternoon, and drove General Early\'s army out of the camps again. It never fought a great battle after that.' },
     ],
   },
 };
