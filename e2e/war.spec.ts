@@ -1,5 +1,6 @@
 // The whole war, made of one side's campaigns, and the question before a battle in progress is given up.
 import { expect, test, type Game } from './game';
+import { comingSoon } from '../src/scenario/openPlans';
 
 /** Put campaigns in the player's save, each with all of its battles won, and open the game again. */
 async function finished(game: Game, campaigns: Record<string, string[]>) {
@@ -14,6 +15,7 @@ async function finished(game: Game, campaigns: Record<string, string[]>) {
 const POTOMAC = ['fort-sumter-1861', 'bull-run-1861', 'seven-pines-1862', 'gaines-mill-1862', 'malvern-hill-1862', 'second-bull-run-1862', 'chantilly-1862'];
 
 const theWar = async (game: Game) => {
+  test.skip(comingSoon('war'), 'the whole war is not offered for now');
   await finished(game, { 'potomac-1': POTOMAC });
   await game.press('Play game');
   await game.press('Campaigns');
@@ -38,6 +40,44 @@ const theWar = async (game: Game) => {
 };
 
 test('the whole war goes on from one campaign to the next', async ({ game }) => theWar(game));
+
+const soon = async (game: Game, phone: boolean) => {
+  await game.press('Play game');
+  await game.press('Campaigns');
+  await game.at('campaigns');
+  for (const [side, name] of [['Union', /^Sherman and Thomas/], ['Union', /^The Whole War/], ['Confederate', /^Army of Northern Virginia I\b/]] as const) {
+    await game.press(side);
+    await game.press(name);
+    await game.sees(/Coming soon: this campaign can't be played yet/);
+    for (const label of ['Lead the Union', 'Lead the Confederacy', 'Watch the computer']) expect(await game.shows(label)).toBe(false);
+    if (phone) await game.press('Campaigns');
+  }
+  await game.press('Union');
+  await game.press(/^Army of the Potomac I\b/);
+  await game.sees('Lead the Union');
+};
+
+test('a campaign that is coming soon can be looked at, but not begun', async ({ game }) => soon(game, false));
+
+test('a campaign begun before it was closed is not offered on the main menu', async ({ game }) => {
+  await finished(game, { 'far-west': ['wilsons-creek-1861'] });
+  await game.sees('Play game');
+  expect(await game.shows('Continue')).toBe(false);
+});
+
+test('the Battles tab lists every battle of a campaign, also of one that is coming soon', async ({ game }) => {
+  await finished(game, { 'potomac-1': POTOMAC });
+  await game.press('Play game');
+  await game.press('Campaigns');
+  await game.press(/^Army of the Potomac I\b/);
+  await game.press('Battles');
+  await game.sees('Seven Pines');
+  await game.sees('★ Won');
+  await game.press(/^Sherman and Thomas/);
+  await game.sees('Kennesaw Mountain');
+  await game.press(/^The Whole War/);
+  await game.sees('Appomattox Court House');
+});
 
 test('pointing at a mark on the timeline names the battle', async ({ game }) => {
   await finished(game, { 'potomac-1': POTOMAC });
@@ -102,4 +142,5 @@ test('a battle in progress is not given up without asking', async ({ game }) => 
 test.describe('on a phone', () => {
   test.use({ phone: true, viewport: { width: 844, height: 390 } });
   test('the whole war goes on from one campaign to the next', async ({ game }) => theWar(game));
+  test('a campaign that is coming soon can be looked at, but not begun', async ({ game }) => soon(game, true));
 });

@@ -4,6 +4,7 @@
 import * as Phaser from 'phaser';
 import { battlesOf, campaignOf, lockedBy, nextBattle, warSoFar } from '../campaign';
 import { battlesIn, plansFor, WAR, whenFought, type Plan } from '../scenario/campaigns';
+import { comingSoon } from '../scenario/openPlans';
 import type { Side } from '../engine/types';
 import { sfx } from '../audio/sfx';
 import { GAME_W, INK, INK_NUM, lettering, PAPER } from './theme';
@@ -15,6 +16,7 @@ const YEARS = [1861, 1862, 1863, 1864, 1865];
 
 /** What a bar says of its campaign besides its number: finished, how far it has got, or locked. */
 function mark(plan: Plan, side: Side): string {
+  if (comingSoon(plan.id)) return 'soon';
   const c = plan.id === WAR ? warSoFar(side) : campaignOf(plan.id);
   if (!c) return lockedBy(plan.id) ? 'locked' : '';
   const mine = battlesOf(c);
@@ -70,7 +72,7 @@ export function drawTimeline(scene: Phaser.Scene, x: number, y: number, w: numbe
       const x0 = when(all[0]) - 3;
       const bw = Math.max(when(all[all.length - 1]) + 3 - x0, 30 * k);
       const bh = Math.min(rowH - 8, 30 * k);
-      const locked = !!lockedBy(plan.id);
+      const locked = comingSoon(plan.id) || !!lockedBy(plan.id);
       const c = plan.id === WAR ? warSoFar(side) : campaignOf(plan.id);
       const bar = scene.add.rectangle(x0, cy - bh / 2, bw, bh, plan.id === picked ? 0xffd84a : locked ? 0xbdb39a : plan.aside ? 0xd9c593 : 0x9fb3d1).setOrigin(0).setStrokeStyle(plan.id === picked ? 3 : 2, INK_NUM, locked ? 0.4 : 1).setInteractive({ useHandCursor: true });
       onTap(bar, () => {

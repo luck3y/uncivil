@@ -5,6 +5,7 @@ import { campaignOf, chooseCampaign, getCampaign, lockedBy, LOSS_POINTS, marchin
 import type { Side } from '../engine/types';
 import { battlesIn, planOf, plansFor, spanOf, WAR, WAR_ORDER, type Plan } from '../scenario/campaigns';
 import { HANDOVERS } from '../scenario/openings';
+import { comingSoon } from '../scenario/openPlans';
 import { unfinishedBattle } from '../saves';
 import { dropBattle } from './resume';
 import { playOpening } from '../ui/interlude';
@@ -21,20 +22,28 @@ import { makeButton, panel } from '../ui/widgets';
 import { onAction, type Heard } from '../ui/controls';
 
 const GREY = '#6b5d42';
+/** In place of the buttons, for a campaign that is not offered for now. */
+const SOON = "Coming soon: this campaign can't be played yet.";
+/** Whether a campaign can't be begun: not offered for now, or waiting for an earlier one. */
+const closed = (plan: string): boolean => comingSoon(plan) || !!lockedBy(plan);
 const LIST = { x: 30, y: 80, w: 324, h: 560 };
 const BOX = { x: 366, y: 80, w: 884, h: 560 };
 /** The map, and beside it the facts. */
 const MAP = { x: BOX.x + 16, y: BOX.y + 50 };
 const SIDE_X = MAP.x + MAP_W + 14;
 /** `order` is for the whole war only: its campaigns one after another. */
-const TABS = { order: 'In order', map: 'The map', timeline: 'Timeline' } as const;
+const TABS = { order: 'In order', map: 'The map', timeline: 'Timeline', battles: 'Battles' } as const;
 type Tab = keyof typeof TABS;
+
+/** A side's campaigns as the list has them: the ones on offer first. */
+const listed = (side: Side): Plan[] => plansFor(side).sort((a, b) => Number(comingSoon(a.id)) - Number(comingSoon(b.id)));
 
 /** A campaign as it stands. The whole war is made up of `side`'s campaigns. */
 const progressOf = (plan: string, side: Side): Campaign | null => (plan === WAR ? warSoFar(side) : campaignOf(plan));
 
 /** How far a campaign has got, in a few words. */
 function stateOf(plan: Plan, side: Side): string {
+  if (comingSoon(plan.id)) return 'Coming soon';
   if (plan.id === WAR && warSoFar(side)) {
     const step = warStep(side);
     if (step) return `Campaign ${step.at} of ${WAR_ORDER[side].length}`;
@@ -84,7 +93,7 @@ export class CampaignsScene extends Phaser.Scene {
     this.tab = data?.tab ?? 'map';
     const now = getCampaign();
     this.side = data?.side ?? (data?.plan ? planOf(data.plan).side : null) ?? planSide(now);
-    this.picked = data?.plan ?? (now && nextBattle(now) ? now.plan : (marching()?.side === this.side ? WAR : (nextPlan(this.side) ?? WAR)));
+    this.picked = data?.plan ?? (now && nextBattle(now) && !comingSoon(now.plan) ? now.plan : (marching()?.side === this.side ? WAR : (nextPlan(this.side) ?? WAR)));
     if (this.picked === WAR && !data?.tab) this.tab = 'order';
     const phone = (this.phone = phoneScreen(this, () => ({ plan: this.picked, side: this.side, opened: this.opened, tab: this.tab })));
     drawBackdrop(this, phone);
@@ -107,7 +116,7 @@ export class CampaignsScene extends Phaser.Scene {
     });
     const step = (by: number) => (ev: Heard) => {
       ev.preventDefault(); // or the page scrolls as well
-      const plans = plansFor(this.side);
+      const plans = listed(this.side);
       const i = Phaser.Math.Clamp(plans.findIndex((p) => p.id === this.picked) + by, 0, plans.length - 1);
       if (!phone && !this.started && plans[i].id !== this.picked) this.go(phone, { plan: plans[i].id });
     };
@@ -140,7 +149,7 @@ export class CampaignsScene extends Phaser.Scene {
     if (side === this.side) return;
     const now = getCampaign();
     this.side = side;
-    this.go(phone, { plan: now && nextBattle(now) && planSide(now) === side ? now.plan : (nextPlan(side) ?? WAR) });
+    this.go(phone, { plan: now && nextBattle(now) && !comingSoon(now.plan) && planSide(now) === side ? now.plan : (nextPlan(side) ?? WAR) });
   }
 
   /** The two tabs over the list. The one shown has a gold frame. */
@@ -173,8 +182,9 @@ export class CampaignsScene extends Phaser.Scene {
   /** One campaign in the list: its name, when it was, and how far it has got. */
   private row(plan: Plan, x: number, y: number, w: number, h: number, size: number, pick: () => void) {
     const picked = plan.id === this.picked;
-    const locked = !!lockedBy(plan.id);
-    const fill = (over: boolean) => box.setFillStyle(picked ? 0xffd84a : over ? 0xfff6d8 : 0xe0d1a8, picked || over ? 1 : 0.55);
+    const locked = closed(plan.id);
+    const plain = comingSoon(plan.id) ? 0xbdb39a : 0xe0d1a8;
+    const fill = (over: boolean) => box.setFillStyle(picked ? 0xffd84a : over ? 0xfff6d8 : plain, picked || over ? 1 : 0.55);
     const box = this.add.rectangle(x, y, w, h).setOrigin(0).setInteractive({ useHandCursor: true });
     fill(false);
     if (picked) box.setStrokeStyle(2, INK_NUM);
@@ -198,7 +208,7 @@ export class CampaignsScene extends Phaser.Scene {
     const c = progressOf(this.picked, this.side);
     const step = this.picked === WAR ? warStep(this.side)?.plan : this.picked;
     const now = step ? campaignOf(step) : null;
-    const locked = !!lockedBy(this.picked);
+    const locked = closed(this.picked);
     const all = getAdvanced().includes('allbattles');
     const mine = battlesIn(this.picked);
     const open = locked || !step ? [] : now ? openBattles(now) : openIn(step, {});
@@ -231,6 +241,7 @@ export class CampaignsScene extends Phaser.Scene {
 
   /** What can be done with the campaign: carry on, or begin it as one side, or watch. */
   private actions(): { label: string; look?: 'gold' | 'blue' | 'red'; go: () => void }[] {
+    if (comingSoon(this.picked)) return [];
     if (this.picked === WAR) return this.warActions();
     if (lockedBy(this.picked)) return [];
     const c = campaignOf(this.picked);
@@ -315,28 +326,31 @@ export class CampaignsScene extends Phaser.Scene {
 
   private drawDesktop() {
     panel(this, LIST.x, LIST.y, LIST.w, LIST.h);
-    const plans = plansFor(this.side);
+    const plans = listed(this.side);
     const top = LIST.y + 54;
     const rowH = Math.min(48, (LIST.h - 68) / plans.length);
     this.sideTabs(null, LIST.x + 17, LIST.y + 15, LIST.w - 34, 30);
     plans.forEach((p, i) => this.row(p, LIST.x + 14, top + i * rowH, LIST.w - 28, rowH - 4, 16, () => this.go(null, { plan: p.id })));
 
     panel(this, BOX.x, BOX.y, BOX.w, BOX.h);
-    (Object.keys(TABS) as Tab[]).filter((tab) => tab !== 'order' || this.picked === WAR).forEach((tab, n) => makeButton(this, MAP.x + n * 166, BOX.y + 11, 156, 32, TABS[tab], () => this.go(null, { tab }), { look: tab === this.tab ? 'gold' : 'cream', fontSize: 15 }));
+    (Object.keys(TABS) as Tab[]).filter((tab) => tab !== 'order' || this.picked === WAR).forEach((tab, n) => makeButton(this, MAP.x + n * 130, BOX.y + 11, 122, 32, TABS[tab], () => this.go(null, { tab }), { look: tab === this.tab ? 'gold' : 'cream', fontSize: 15 }));
     const plan = planOf(this.picked);
     const right = BOX.x + BOX.w - 18;
-    this.text(right, BOX.y + 27, plan.name, 24, INK, 'bold').setOrigin(1, 0.5);
+    const name = this.text(right, BOX.y + 27, plan.name, 24, INK, 'bold').setOrigin(1, 0.5);
+    name.setScale(Math.min(1, (BOX.w - 34 - (this.picked === WAR ? 4 : 3) * 130 - 8) / name.width));
     if (this.tab === 'map') {
       this.drawMap(MAP.x, MAP.y);
       this.text(SIDE_X, MAP.y, this.facts().join('\n\n'), 16).setWordWrapWidth(right - SIDE_X);
     } else if (this.tab === 'order') this.drawOrder(MAP.x, MAP.y, BOX.w - 34, MAP_H, 16, (id) => this.go(null, { plan: id }));
+    else if (this.tab === 'battles') this.drawBattles(MAP.x, MAP.y, BOX.w - 34, MAP_H, 18);
     else drawTimeline(this, MAP.x, MAP.y, BOX.w - 34, MAP_H, this.side, this.picked, (id) => this.go(null, { plan: id }));
 
     const under = MAP.y + MAP_H + 9;
     this.text(MAP.x, under, plan.about, 16).setWordWrapWidth(BOX.w - 34);
     const y = BOX.y + BOX.h - 60;
     const after = lockedBy(this.picked);
-    if (after) this.text(BOX.x + BOX.w / 2, y + 22, `Locked: this opens once you have finished ${planOf(after).name}.`, 18, GREY, 'bold').setOrigin(0.5);
+    const shut = comingSoon(this.picked) ? SOON : after && `Locked: this opens once you have finished ${planOf(after).name}.`;
+    if (shut) this.text(BOX.x + BOX.w / 2, y + 22, shut, 18, GREY, 'bold').setOrigin(0.5);
     const actions = this.actions();
     const gap = 12;
     const w = Math.min(320, (BOX.w - 34 - gap * (actions.length - 1)) / Math.max(1, actions.length));
@@ -361,7 +375,7 @@ export class CampaignsScene extends Phaser.Scene {
       const plan = planOf(id);
       const c = campaignOf(id);
       const mine = battlesIn(id);
-      const here = step?.plan === id;
+      const here = step?.plan === id && !comingSoon(WAR);
       const over = !!c && !nextBattle(c);
       const cy = y + head + (i + 0.5) * rowH;
       const box = this.add.rectangle(x, y + head + i * rowH, w, rowH - 3, here ? 0xffd84a : 0xe0d1a8, here ? 1 : 0.55).setOrigin(0).setInteractive({ useHandCursor: true });
@@ -380,12 +394,51 @@ export class CampaignsScene extends Phaser.Scene {
         const score = `${end.points[this.side]} to ${end.points[this.side === 'union' ? 'confederate' : 'union']}`;
         says = !end.winner ? `Draw, ${score}` : `${end.winner === this.side ? '★ Won' : '✕ Lost'}, ${score}`;
       }
-      const faint = here || c ? INK : GREY;
+      if (comingSoon(id)) says = 'Coming soon';
+      const faint = !comingSoon(id) && (here || c) ? INK : GREY;
       cell(0.012, `${i + 1}`, 0.03, faint, 'bold');
       cell(0.05, plan.name, 0.34, faint, 'bold');
       cell(0.41, spanOf(id), 0.24, faint);
       cell(0.67, `${mine.filter((b) => c?.results[b.id]).length}/${mine.length}`, 0.07, faint);
       cell(0.76, says, 0.23, faint, 'bold');
+    });
+  }
+
+  /** Every battle of the campaign, by date, with how it ended or whether it can be fought next. The whole war's take three columns. */
+  private drawBattles(x: number, y: number, w: number, h: number, size: number) {
+    const mine = battlesIn(this.picked);
+    const c = progressOf(this.picked, this.side);
+    const step = this.picked === WAR ? warStep(this.side)?.plan : this.picked;
+    const now = step ? campaignOf(step) : null;
+    const open = !step || closed(this.picked) ? [] : now ? openBattles(now) : openIn(step, {});
+    const cols = mine.length > 20 ? 3 : 1;
+    const rows = Math.ceil(mine.length / cols);
+    const colW = w / cols;
+    const rowH = Math.min(size * 2.4, h / rows);
+    const small = Math.min(size, rowH * 0.62);
+    mine.forEach((b, i) => {
+      const left = x + Math.floor(i / rows) * colW;
+      const top = y + (i % rows) * rowH;
+      const winner = c?.results[b.id]?.winner;
+      const next = open.includes(b);
+      this.add.rectangle(left, top, colW - (cols > 1 ? 6 : 0), rowH - 2, next ? 0xffd84a : 0xe0d1a8, next ? 1 : 0.55).setOrigin(0);
+      const color = closed(this.picked) ? GREY : INK;
+      const cell = (at: number, words: string, room: number, style = '') => {
+        const t = this.text(left + at * colW, top + rowH / 2 - 1, words, small, color, style).setOrigin(0, 0.5);
+        t.setScale(Math.min(1, (room * colW) / Math.max(1, t.width)));
+      };
+      const mark = !winner ? (next ? '▶' : '') : winner === (c.side ?? 'union') ? '★' : '✕';
+      if (cols > 1) {
+        cell(0.02, `${i + 1}`, 0.08);
+        cell(0.11, b.title, 0.76, 'bold');
+        cell(0.89, mark, 0.07, 'bold');
+        return;
+      }
+      const says = winner ? (c.side ? (winner === c.side ? '★ Won' : '✕ Lost') : `★ ${SIDE_COLORS[winner].name} victory`) : next ? '▶ Can be fought next' : '';
+      cell(0.015, `${i + 1}`, 0.04, 'bold');
+      cell(0.06, b.title, 0.36, 'bold');
+      cell(0.44, b.date, 0.29);
+      cell(0.75, says, 0.23, 'bold');
     });
   }
 
@@ -400,7 +453,7 @@ export class CampaignsScene extends Phaser.Scene {
     const h = PHONE_BOTTOM - PHONE_TOP;
     panel(this, x, PHONE_TOP, w, h);
     // down the left column, then the right
-    const plans = plansFor(this.side);
+    const plans = listed(this.side);
     const rows = Math.ceil(plans.length / 2);
     const tabs = 80;
     const rowH = Math.min(96, (h - 28 - tabs) / rows);
@@ -418,7 +471,7 @@ export class CampaignsScene extends Phaser.Scene {
 
   private drawPhoneCampaign(phone: PhoneScreen) {
     const plan = planOf(this.picked);
-    this.bar(phone, plan.name, { label: this.tab !== 'timeline' ? 'Campaigns' : 'Timeline', go: () => this.go(phone, { opened: false }) });
+    this.bar(phone, plan.name, { label: this.tab !== 'timeline' ? 'Campaigns' : 'Timeline', go: () => this.go(phone, { opened: false }) }, this.tab === 'battles' ? { label: this.picked === WAR ? TABS.order : TABS.map, go: () => this.go(phone, { tab: 'map' }) } : { label: TABS.battles, go: () => this.go(phone, { tab: 'battles' }) });
     const SW = 460;
     const FAR = 3000; // the map is drawn off the screen, and looked at through a camera that enlarges it
     const x = phone.left + 10;
@@ -428,7 +481,8 @@ export class CampaignsScene extends Phaser.Scene {
     panel(this, x, PHONE_TOP, w, h);
     const mw = Math.round(MAP_W * zoom);
     const mh = Math.round(MAP_H * zoom);
-    if (this.picked === WAR) this.drawOrder(x + 16, PHONE_TOP + 14, w - 32, h - 24, 24, (id) => this.go(phone, { plan: id }));
+    if (this.tab === 'battles') this.drawBattles(x + 16, PHONE_TOP + 14, w - 32, h - 28, 27);
+    else if (this.picked === WAR) this.drawOrder(x + 16, PHONE_TOP + 14, w - 32, h - 24, 24, (id) => this.go(phone, { plan: id }));
     else {
       this.lens = this.cameras.add(x - phone.left + (w - mw) / 2, PHONE_TOP + (h - mh) / 2, mw, mh).setZoom(zoom).centerOn(MAP_W / 2, FAR + MAP_H / 2);
       this.drawMap(0, FAR);
@@ -439,7 +493,7 @@ export class CampaignsScene extends Phaser.Scene {
     const actions = this.actions();
     const after = lockedBy(this.picked);
     const [span, count, ...rest] = this.facts();
-    const words = [`${span}, ${count}`, plan.about, ...rest, ...(after ? [`Locked: this opens once you have finished ${planOf(after).name}.`] : [])].join('\n\n');
+    const words = [`${span}, ${count}`, plan.about, ...rest, ...(comingSoon(this.picked) ? [SOON] : after ? [`Locked: this opens once you have finished ${planOf(after).name}.`] : [])].join('\n\n');
     const room = h - 36 - actions.length * 88;
     const t = this.text(sx + 24, PHONE_TOP + 20, words, 25).setWordWrapWidth(SW - 48);
     for (const size of [24, 23, 22, 21, 20, 19, 18]) if (t.height > room) t.setFontSize(lettering(size).fontSize);

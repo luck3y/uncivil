@@ -30,6 +30,8 @@ Desktop stays as it is. Touch controls (`src/ui/touch.ts`) and the phone layouts
 
 ## Campaign
 
+- [ ] **Make the campaigns more fun** (luck3y, December 2026): first the Army of the Potomac's three. What works there goes to the others when they open again.
+- [ ] **Open the other campaigns again.** Only the Army of the Potomac's can be played since 0.6.2, luck3y's choice. `OFFERED` in `src/scenario/openPlans.ts` says which; `only: null` opens them all, and the skipped browser tests of the whole war run again.
 - [ ] **Campaigns by army** (luck3y's choice, December 2026). The Union armies have theirs, ten campaigns, and Lee's army and the Army of Tennessee three each, the defenders of the Mississippi two, and the Valley, the coast and the Far West one each, in `src/scenario/campaigns.ts`, each with its own save, map and ending, and a timeline. To add a battle that is still to build, make sure its id is the one in the list there: `resaca-1864`, `jonesborough-1864`, `petersburg-1864`, `third-winchester-1864`, `fort-fisher-1865`, `prairie-grove-1862`, `westport-1864`. Still to do:
   - Play them, and settle the lists with luck3y. Army of the Potomac III, Grant and Lee, is the last and perhaps the hardest, but not marked so yet (luck3y).
   - **The whole war** leads through one side's campaigns in turn (`WAR_ORDER`). Veterans and generals' careers begin afresh with each campaign; carrying them from one to the next of the same army is an idea, not decided.

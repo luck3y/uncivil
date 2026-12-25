@@ -7,6 +7,7 @@ import { lineageName, STAR_GIVES } from '../engine/veterans';
 import { changesGame, OPEN_RULES } from '../engine/rules';
 import type { Scenario, Side, WinReason } from '../engine/types';
 import { planOf, WAR, WAR_ORDER } from '../scenario/campaigns';
+import { comingSoon } from '../scenario/openPlans';
 import { conditions } from '../scenario/conditions';
 import { CAMPAIGN_STORY } from '../scenario/index';
 import { PAPERS } from '../scenario/papers';
@@ -121,6 +122,8 @@ export class CampaignScene extends Phaser.Scene {
   create(data?: { ending?: boolean; pick?: string; results?: boolean }) {
     const c = getCampaign();
     if (!c) return void this.scene.start('campaigns');
+    // one begun before it was taken off the menu waits in the save
+    if (comingSoon(c.plan)) return void this.scene.start('campaigns', { plan: c.plan });
     this.reading = false;
     this.lens = null;
     const phone = (this.phone = phoneScreen(this, () => ({ pick: data?.pick, results: data?.results })));

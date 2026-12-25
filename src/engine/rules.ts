@@ -262,7 +262,7 @@ export const ADVANCED_RULES = [
     id: 'unlocked',
     name: 'Unlock all campaigns',
     campaign: true,
-    help: "Every campaign can be begun at once, without finishing the army's earlier ones first. Off, an army's next campaign opens when the one before it is finished. A campaign already begun stays open either way. It can be changed at any time.",
+    help: "Every campaign on offer can be begun at once, without finishing the army's earlier ones first. Off, an army's next campaign opens when the one before it is finished. A campaign already begun stays open either way. It can be changed at any time.",
   },
 ] as const;
 
@@ -302,6 +302,11 @@ export const GAME_NEWS: readonly { id: string; name: string; text: string }[] = 
     id: 'random-off-2026-12-24',
     name: 'Random battles are off for now',
     text: 'They are being reworked, and will be back soon. A random battle that you have saved can still be played.',
+  },
+  {
+    id: 'potomac-only-2026-12-25',
+    name: 'Only the Army of the Potomac for now',
+    text: 'Its three campaigns can be played. The others, the Confederate ones and the whole war are coming soon. A campaign you have begun in one of them is kept. Every battle can still be fought by itself.',
   },
 ];
 

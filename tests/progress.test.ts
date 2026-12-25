@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { answerRuleNews, campaignOf, finishedAs, getCampaign, inMarch, lockedBy, marching, nextBattle, openBattles, readCampaigns, recordBattle, replaceCampaign, restartWar, ruleNews, savedCampaign, standing, startCampaign, takeUpWar, warSoFar, warStep, type BattleRecord } from '../src/campaign';
+import { nextPlan, answerRuleNews, campaignOf, finishedAs, getCampaign, inMarch, lockedBy, marching, nextBattle, openBattles, readCampaigns, recordBattle, replaceCampaign, restartWar, ruleNews, savedCampaign, standing, startCampaign, takeUpWar, warSoFar, warStep, type BattleRecord } from '../src/campaign';
 import { packState } from '../src/engine/keep';
 import { createGame, STANDARD_RULES } from '../src/engine/rules';
 import type { Side } from '../src/engine/types';
@@ -8,6 +8,7 @@ import { addProfile, badName, currentProfile, putBattleAside, removeProfile, set
 import { reloadCampaign } from '../src/campaign';
 import { reloadMedals } from '../src/medals';
 import { battlesIn, PLANS, plansFor, WAR, WAR_ORDER, whenFought } from '../src/scenario/campaigns';
+import { comingSoon, OFFERED } from '../src/scenario/openPlans';
 import { HANDOVERS, OPENINGS } from '../src/scenario/openings';
 import { BATTLES } from '../src/scenario/index';
 import { ADVANCED_RULES } from '../src/engine/rules';
@@ -27,11 +28,35 @@ function fight(plan: string, side: Side, left: (i: number) => number | null = ()
   });
 }
 
+const offered = OFFERED.only;
+
 beforeEach(() => {
+  OFFERED.only = null; // the campaigns are tested with all of them open
   setProfile(null);
   replaceCampaign(null);
   replaceMedals(null);
   localStorage.clear();
+});
+
+describe('the campaigns on offer', () => {
+  it("are the Army of the Potomac's, and the rest are coming soon", () => {
+    OFFERED.only = offered;
+    expect(PLANS.filter((p) => !comingSoon(p.id)).map((p) => p.id)).toEqual(['potomac-1', 'potomac-2', 'potomac-3']);
+  });
+
+  it('follow one another, and nothing leads to one that is coming soon', () => {
+    takeUpWar('union', true);
+    OFFERED.only = offered;
+    expect([marching(), inMarch('potomac-1'), nextPlan('confederate')]).toEqual([null, false, null]);
+    for (const id of ['potomac-1', 'potomac-2', 'potomac-3']) {
+      expect(nextPlan('union')).toBe(id);
+      fight(id, 'union');
+    }
+    expect(nextPlan('union')).toBeNull();
+    // the war that was being fought is still in the save
+    OFFERED.only = null;
+    expect(marching()).toEqual({ side: 'union', lead: true });
+  });
 });
 
 describe('campaign medals', () => {
