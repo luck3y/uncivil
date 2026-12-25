@@ -298,6 +298,11 @@ export const GAME_NEWS: readonly { id: string; name: string; text: string }[] = 
     name: 'The computer has been set to Easy',
     text: 'It is currently being set to Easy as the game is still being balanced. You can choose Normal or Hard under Difficulty in the Options if you wish to make the game more difficult.',
   },
+  {
+    id: 'random-off-2026-12-24',
+    name: 'Random battles are off for now',
+    text: 'They are being reworked, and will be back soon. A random battle that you have saved can still be played.',
+  },
 ];
 
 /** Rules that may be changed between the battles of a campaign. */
