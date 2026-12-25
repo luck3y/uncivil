@@ -14,7 +14,7 @@ import { PLANS } from '../src/scenario/campaigns';
 const WRITTEN = ALL_TUNES.filter((t) => t.abc && t.style !== 'patter' && t.id !== 'crab');
 
 describe('the tunes', () => {
-  test('each has a name of its own and something to say on the People screen', () => {
+  test('each has a name of its own and something to say on the Music screen', () => {
     expect(new Set(ALL_TUNES.map((t) => t.id)).size).toBe(ALL_TUNES.length);
     for (const t of ALL_TUNES) expect(t.title && t.note, t.id).toBeTruthy();
   });

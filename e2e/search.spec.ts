@@ -1,4 +1,4 @@
-// The magnifying glass on the screens with long lists: battles, medals and replays. The People screen's is in gallery.spec.ts.
+// The magnifying glass on the screens with long lists: battles, medals and replays. The People screen's is in people.spec.ts.
 
 import { expect, test, type Game } from './game';
 

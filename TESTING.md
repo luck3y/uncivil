@@ -55,7 +55,7 @@ In `tests/`, with [Vitest](https://vitest.dev), without a browser.
 - `bubble.test.ts`: where a speaker's portrait stands on the map.
 - `report.test.ts`: the table of test results on GitHub.
 - `holdOut.test.ts`: who wins when the turns run out, and how many are left.
-- `people.test.ts`: whom a commander's name in the side panel means, for its link to the People screen.
+- `people.test.ts`: whom a commander's name in the side panel means, for the link to their page.
 - `realBattle.test.ts`: the real battle's strength lost and sources in the battle summary.
 - `old.test.ts`: a save and a replay from an older version still work. When a format changes, add a new file to `tests/old`, and leave the old ones as they are.
 
