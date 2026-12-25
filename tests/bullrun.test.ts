@@ -106,7 +106,7 @@ describe('trains', () => {
   it('run on a railroad, and only leave the map or stop where there is one', () => {
     for (const b of BATTLES)
       for (const t of b.trains ?? [])
-        for (const { x } of t.stops) if (x !== null) expect(b.map[t.y].slice(0, x + 1), b.title).toMatch(/^#+$/);
+        for (const { x } of t.stops) if (x !== null) expect(b.map[t.y].slice(0, x + 1), b.title).toMatch(/^[#*]+$/);
   });
 
   it("are seen two turns before Kirby Smith's men get off at Manassas Junction, and then leave", () => {
@@ -121,8 +121,8 @@ describe('trains', () => {
       endTurn(s);
     }
     expect(seen).toMatchObject({
-      'union 1': [3, null], 'union 2': [6, null], 'confederate 2': [9, null], 'union 3': [9, null], 'confederate 3': [null, null],
-      'union 4': [null, null], 'union 5': [null, 2], 'union 6': [null, 5], 'confederate 6': [null, 9], 'union 7': [null, 9], 'confederate 7': [null, null],
+      'union 1': [6, null], 'confederate 1': [13, null], 'confederate 2': [13, null], 'union 3': [13, null], 'confederate 3': [null, null],
+      'union 4': [null, null], 'union 5': [null, 6], 'confederate 5': [null, 13], 'confederate 6': [null, 13], 'union 7': [null, 13], 'confederate 7': [null, null],
     });
   });
 });

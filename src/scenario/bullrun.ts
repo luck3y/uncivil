@@ -217,10 +217,10 @@ export const BULL_RUN: Scenario = {
     },
   ],
 
-  // Hampton's train and Kirby Smith's: each stops short of the junction on the turn its men get off, and backs out again
+  // Hampton's train and Kirby Smith's: each has its cars in the station the turn before its men get off, and backs out the turn after
   trains: [
-    { side: 'confederate', y: 13, stops: [{ turn: 0, x: 3 }, { turn: 1, x: 6 }, { turn: 2, x: 9 }, { turn: 3, x: null }] },
-    { side: 'confederate', y: 13, stops: [{ turn: 4, x: 2 }, { turn: 5, x: 5 }, { turn: 6, x: 9 }, { turn: 7, x: null }] },
+    { side: 'confederate', y: 13, stops: [{ turn: 0, x: 6 }, { turn: 1, x: 13 }, { turn: 3, x: null }] },
+    { side: 'confederate', y: 13, stops: [{ turn: 4, x: 6 }, { turn: 5, x: 13 }, { turn: 7, x: null }] },
   ],
 
   characters: [
