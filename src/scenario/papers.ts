@@ -995,10 +995,9 @@ export const PAPERS: Record<string, BattlePapers> = {
       text: "Rain had flooded the ford, and Union cavalry had wrecked the bridge. Lee dug in with the river behind him, and his engineers built a new bridge at Falling Waters.\n\nMeade wanted to attack on July 13. Most of his generals did not, and he waited a day. That night Lee crossed. On the 14th only the rear guard was left, and General Pettigrew was mortally wounded there.\n\n\"We had only to stretch forth our hands and they were ours,\" said Lincoln.",
       losses: 'Between 500 and 2,000 Confederates were captured on the last morning. The two sides never agreed.',
     },
-    // both pictures are used for another battle too
     pictures: {
-      union: { file: 'brandystation-union', caption: 'Union cavalry charges, in another battle that summer. Drawing by Edwin Forbes.' },
-      confederate: { file: 'fredericksburg-confederate', caption: 'General James Longstreet, who held the right of the line. Photograph, 1862.' },
+      union: { file: 'williamsport-union', caption: "Meade's army crosses Antietam Creek after Lee, July 12, 1863. From a sketch by Edwin Forbes." },
+      confederate: { file: 'williamsport-confederate', caption: 'The Potomac near Williamsport, on the morning that Lee crossed. Drawn there by Edwin Forbes.' },
     },
   },
   'fort-wagner-1863': {

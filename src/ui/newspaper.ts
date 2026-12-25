@@ -15,6 +15,8 @@ import { onAction } from './controls';
 
 // spelled out one by one so that the build finds and bundles each file
 const FILES: Record<string, string> = {
+  'williamsport-confederate': new URL('../assets/papers/williamsport-confederate.jpg', import.meta.url).href,
+  'williamsport-union': new URL('../assets/papers/williamsport-union.jpg', import.meta.url).href,
   'bentonville-confederate': new URL('../assets/papers/bentonville-confederate.jpg', import.meta.url).href,
   'bentonville-union': new URL('../assets/papers/bentonville-union.jpg', import.meta.url).href,
   'sailorscreek-confederate': new URL('../assets/papers/sailorscreek-confederate.jpg', import.meta.url).href,
