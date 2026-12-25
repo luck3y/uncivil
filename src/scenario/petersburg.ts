@@ -41,7 +41,7 @@ export const PETERSBURG: Scenario = {
   map: [
     'wwwwwwwwwwwwwwwwwwwwww',
     'wwwwww..~.....W......f',
-    'f..#####B######W######',
+    '########B######W######',
     'tt.=..f..~f....W.f....',
     'ttt=..h..F....W..f....',
     'tt*=....~..o..W.....f.',
@@ -56,11 +56,12 @@ export const PETERSBURG: Scenario = {
     '.f...#######W#########',
   ],
   labels: [
-    { text: 'Petersburg', aka: ['the city', 'the courthouse'], x: 1.4, y: 2.5, area: [[0, 3, 2, 7, 't*']] },
+    { text: 'Petersburg', aka: ['the city', 'the courthouse'], x: 0.8, y: 7.7, area: [[0, 3, 2, 7, 't*']] },
     { text: 'Appomattox River', aka: ['the river'], x: 11.5, y: 0.3, area: [[0, 0, 21, 1, 'w']] },
     { text: "Harrison's Creek", aka: ['the creek'], x: 7.4, y: 6.7, area: [[6, 1, 9, 11, '~BF']] },
     { text: 'Battery 5', x: 16.6, y: 3.6, area: [[15, 2, 15, 3]] },
     { text: 'The Dimmock Line', aka: ['the line', 'the trenches'], x: 13.6, y: 8.5, area: [[12, 1, 15, 14, 'W']] },
+    { text: 'Railroad from Richmond', x: 2, y: 1.6, area: [[0, 2, 3, 2, '#']] },
     { text: 'City Point Railroad', x: 19, y: 1.6, area: [[9, 2, 21, 2]] },
     { text: 'Jordan Point Road', x: 18.5, y: 5.6, area: [[9, 6, 21, 6]] },
     { text: 'Norfolk Railroad', x: 17, y: 13.6, area: [[5, 14, 21, 14]] },
@@ -126,7 +127,7 @@ export const PETERSBURG: Scenario = {
     {
       turn: 6,
       side: 'confederate',
-      from: 'north',
+      from: 'west', // by train
       units: [
         { id: 'c_hagood', side: 'confederate', type: 'infantry', name: "Hagood's South Carolinians", leader: 'Brig. Gen. Johnson Hagood', x: 3, y: 3, hp: 86 },
       ],
@@ -149,6 +150,9 @@ export const PETERSBURG: Scenario = {
     },
   ],
 
+  // Hagood's men got there partly by train. The real railroad crosses the river a little west of the map.
+  trains: [{ side: 'confederate', y: 2, stops: [{ turn: 4, x: 1 }, { turn: 5, x: 6 }, { turn: 7, x: null }] }],
+
   characters: [
     { id: 'wfsmith', name: 'William F. Smith', title: 'Maj. Gen., Eighteenth Corps', side: 'union', units: ['u_marston', 'u_burnham', 'u_henry', 'u_stannard', 'u_stedman', 'u_follett'], at: { x: 21, y: 3 } },
     { id: 'hinks', name: 'Edward W. Hinks', title: 'Brig. Gen., U.S. Colored Troops', side: 'union', units: ['u_duncan', 'u_holman', 'u_james'] },
@@ -167,7 +171,7 @@ export const PETERSBURG: Scenario = {
       'The trenches in front of you, called the Dimmock Line, are deep, with cannon in them, and hardly any infantry. They were made for ten times as many men.',
       "Go through the line, over Harrison's Creek, and into the city. Brig. Gen. August Kautz's cavalry can go around by the south.",
       "Your cannon come up on turn 4, when their horses have finished drinking. Two brigades of Maj. Gen. Winfield Hancock's corps come on turn 7.",
-      "The Confederate division of Maj. Gen. Robert Hoke is marching to Petersburg from the north. It gets there from turn 6 on. Be there first.",
+      "The Confederate division of Maj. Gen. Robert Hoke is on its way to Petersburg from the north. Its first brigade comes by train, and gets off in the city on turn 6. Two more march in on turns 7 and 8. Be there first.",
       'VICTORY: If you capture the courthouse in Petersburg, or break the Confederate army (reduce it below 15% strength, once all of it has come), then you have won.',
       'DEFEAT: If you have not won by midnight (the end of turn 12), or you fall below 25% strength, then the city is safe and you will lose.',
     ],
@@ -175,7 +179,7 @@ export const PETERSBURG: Scenario = {
       'You are General P. G. T. Beauregard, and you command the defense of Petersburg, on the left of the map, with about one man for every ten feet of trench.',
       "Brig. Gen. Henry Wise's men are in the trenches, called the Dimmock Line. Behind them, in the city, are the militia, who are too old or too young, and some men from the hospitals, who are too ill.",
       "You can not hold the trenches all day. Make every hour cost something. Harrison's Creek is the next place to stand, and after that there is only the city.",
-      "Maj. Gen. Robert Hoke's division is coming from the north, one brigade at a time, on turns 6, 7 and 8.",
+      "Maj. Gen. Robert Hoke's division is coming from the north, one brigade at a time: by train on turn 6, and on foot on turns 7 and 8.",
       'VICTORY: If you hold the courthouse in Petersburg until midnight (the end of turn 12), or break the Union army (reduce it below 25% strength), then you have won.',
       'DEFEAT: If the Union captures the courthouse, or you fall below 15% strength once all of your men have come, then the city is lost and you will lose.',
     ],
@@ -236,6 +240,16 @@ export const PETERSBURG: Scenario = {
       ],
     },
     {
+      id: 'train',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 5,
+      lines: [
+        { speaker: 'hinks', text: 'There is smoke over Petersburg, General Smith. A train is coming in on the railroad from Richmond, and its cars are full of rebel soldiers.', to: 'wfsmith', places: ['Railroad from Richmond'] },
+        { speaker: 'wfsmith', text: 'How many soldiers?', to: 'hinks' },
+        { speaker: 'hinks', text: 'More than are in the trenches, sir. We must take the courthouse before they can form a line in front of it.', to: 'wfsmith', places: ['Petersburg'] },
+      ],
+    },
+    {
       id: 'dearing',
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 4 && !!unit(s, 'c_dearing'),
@@ -259,7 +273,7 @@ export const PETERSBURG: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'hoke', text: "My division is coming, General Beauregard. General Hagood's brigade is over the bridge into the city, General Colquitt's is an hour behind it, and General Clingman's an hour behind that.", to: 'beauregard' },
+        { speaker: 'hoke', text: "My division is coming, General Beauregard. General Hagood's brigade is getting off the train in Petersburg. General Colquitt's is an hour behind it, on foot, and General Clingman's an hour behind that.", to: 'beauregard' },
         { speaker: 'beauregard', text: "I have also taken every man out of the trenches at Bermuda Hundred, north of here, where they were holding back General Butler's Union army." },
         { speaker: 'hoke', text: 'Then who is stopping Butler, sir?' },
         { speaker: 'beauregard', text: 'Butler. He has never let me down yet.', aside: '(He did not this time, either.)' },

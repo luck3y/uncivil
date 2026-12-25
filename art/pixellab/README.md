@@ -56,7 +56,8 @@ thing for the top bar, made with `create_image_pro_flash` (88x48, seed 23). `bui
 dusk, and for the night. The game draws the hand, the sun and the moon.
 
 `confederate-train.png` is the train at First Bull Run, made by Claude with `create_image_pro_flash`. `build_train.py` gives it a second
-whole car in the place of half a one.
+whole car in the place of half a one. `union-train.png`, the hospital train at Seven Pines, is the same picture changed with
+`edit_image_pixen` (seed 5).
 
 `effects-sheet.png` has muskets, cannon, an explosion, dirt, dust, a splash and sabers in 64x64 cells. The game uses
 the whole sheet, from `src/assets/effects`.

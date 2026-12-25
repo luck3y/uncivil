@@ -1,0 +1,6 @@
+Union hospital train
+====================
+
+One picture, facing left: two boxcars with a wounded man on straw and a nurse in each door, a tender, and a black
+locomotive with a dark blue cab. Cut from art/pixellab/union-train.png. Turned around there, not in the game:
+Phaser misplaces a flipped picture that is cropped. It comes from the east for the wounded at Seven Pines. No season.

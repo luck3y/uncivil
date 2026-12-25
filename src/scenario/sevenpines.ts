@@ -172,6 +172,11 @@ export const SEVEN_PINES: Scenario = {
     },
   ],
 
+  // the hospital train, from White House Landing in the east: once in the afternoon, and again in the morning
+  trains: [
+    { side: 'union', y: 6, west: true, stops: [{ turn: 4, x: 17 }, { turn: 7, x: null }, { turn: 9, x: 17 }, { turn: 12, x: null }] },
+  ],
+
   characters: [
     { id: 'mcclellan', name: 'George B. McClellan', title: 'Maj. Gen., Army of the Potomac', side: 'union', at: { x: 21, y: -1 } },
     { id: 'lowe', name: 'Thaddeus S. C. Lowe', title: 'Professor, Union Army Balloon Corps', side: 'union', at: { x: 12, y: 0 } },
@@ -289,6 +294,16 @@ export const SEVEN_PINES: Scenario = {
         { speaker: 'whiting', text: "There is a note from General Longstreet, sir. He says that the battle has been going on since one o'clock, and would we care to join it?", to: 'johnston' },
         { speaker: 'johnston', text: 'General Whiting, take your division down the Nine Mile Road to Fair Oaks Station, and attack! Leave the cannon behind, they will stick in the mud.', to: 'whiting', places: ['Fair Oaks Station'] },
         { speaker: 'narrator', text: 'The wind and the wet woods had swallowed the noise. General Johnston was less than three miles away, and never heard his own battle.' },
+      ],
+    },
+    {
+      // trains really took the wounded from Savage's Station to the hospital ships
+      id: 'hospital_train',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 4,
+      lines: [
+        { speaker: 'narrator', text: "A train has come to Savage's Station from White House Landing, the Union supply base about fifteen miles east of here. It brought hard biscuit and cartridges. It will go back with wounded men, to the hospital ships on the river there.", places: ["Savage's Station"] },
+        { speaker: 'heintzelman', text: "Keep the rebels away from Savage's Station. As long as we hold it, the army gets its food, and the wounded get to a bed.", places: ["Savage's Station"] },
       ],
     },
     {

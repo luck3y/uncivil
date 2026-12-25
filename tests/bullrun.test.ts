@@ -103,10 +103,32 @@ describe('a line about units', () => {
 });
 
 describe('trains', () => {
+  const seen = (id: string) => {
+    const s = createGame(findBattle(id)!, 1);
+    const at: Record<string, number | null> = {};
+    while (s.turn < 13 && !s.result) {
+      at[`${s.active} ${s.turn}`] = trainAt(s, s.scenario.trains![0]);
+      endTurn(s);
+    }
+    return at;
+  };
+
+  it("bring Hagood's men into Petersburg, two turns after the train is first seen", () => {
+    expect(seen('petersburg-1864')).toMatchObject({ 'confederate 3': null, 'union 5': 1, 'confederate 5': 6, 'confederate 6': 6, 'confederate 7': null });
+  });
+
+  it("take the wounded from Savage's Station at Seven Pines, in the afternoon and in the morning", () => {
+    expect(seen('seven-pines-1862')).toMatchObject({ 'confederate 4': null, 'union 4': 17, 'union 6': 17, 'union 7': null, 'union 9': 17, 'union 12': null });
+  });
+
   it('run on a railroad, and only leave the map or stop where there is one', () => {
     for (const b of BATTLES)
       for (const t of b.trains ?? [])
-        for (const { x } of t.stops) if (x !== null) expect(b.map[t.y].slice(0, x + 1), b.title).toMatch(/^[#*]+$/);
+        for (const { x } of t.stops) if (x !== null) expect(t.west ? b.map[t.y].slice(x) : b.map[t.y].slice(0, x + 1), b.title).toMatch(/^[#*]+$/);
+  });
+
+  it('come from the way their picture faces', () => {
+    for (const b of BATTLES) for (const t of b.trains ?? []) expect(!!t.west, b.title).toBe(t.side === 'union');
   });
 
   it("are seen two turns before Kirby Smith's men get off at Manassas Junction, and then leave", () => {

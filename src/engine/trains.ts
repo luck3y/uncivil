@@ -1,5 +1,5 @@
-// Trains that are seen on a battle's railroad. They bring reinforcements, but only to look at: the men appear by the
-// ordinary rules, and nobody can stop a train or be run over by one.
+// Trains that are seen on a battle's railroad. They bring reinforcements or take the wounded away, but only to look at: the
+// men appear by the ordinary rules, nobody is healed, and nobody can stop a train or be run over by one.
 
 import type { GameState, Train } from './types';
 

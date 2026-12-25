@@ -220,7 +220,7 @@ export class Player {
     if (!r.annihilation) sc = ruledVersion(sc);
     // a picture of the ground as it was then must not be taken for the one of today
     const moved = r.map.join() !== sc.map.join();
-    if (moved) sc = { ...sc, map: r.map, width: r.map[0].length, height: r.map.length, labels: r.labels, objectives: r.objectives, oldMap: stamp(r.map.join()) };
+    if (moved) sc = { ...sc, map: r.map, width: r.map[0].length, height: r.map.length, labels: r.labels, objectives: r.objectives, trains: undefined, oldMap: stamp(r.map.join()) };
     const rules = Number(r.fires ?? 0);
     sc = rules < 7 ? beforeWeather(sc) : withClimate(sc);
     if (rules < 5 && isRandomBattle(r.battle)) sc = { ...sc, clock: undefined, nights: undefined };

@@ -133,11 +133,13 @@ export interface Reinforcement {
   eventId?: string;
 }
 
-/** A train on the battle's railroad, bringing reinforcements: only to look at (engine/trains.ts). It faces east. */
+/** A train on the battle's railroad, with reinforcements or for the wounded: only to look at (engine/trains.ts). */
 export interface Train {
   side: Side;
   /** The row of the railroad. */
   y: number;
+  /** It comes in from the right edge of the map and faces west, as the Union's picture does and the Confederates' does not. */
+  west?: true;
   /** The column of the locomotive from the start of its side's turn `turn` on; null is off the map. Turn 0 is before the first. */
   stops: { turn: number; x: number | null }[];
 }

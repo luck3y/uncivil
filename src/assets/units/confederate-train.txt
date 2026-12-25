@@ -3,4 +3,4 @@ Confederate troop train
 
 One picture, facing right: two boxcars with Confederate soldiers on the roofs and in the doors, a tender with firewood,
 and a red and black locomotive. Cut by art/pixellab/build_train.py from art/pixellab/confederate-train.png. It brings
-the reinforcements at First Bull Run. No season.
+the reinforcements at First Bull Run, and at Petersburg. No season.
