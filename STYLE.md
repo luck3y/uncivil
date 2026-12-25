@@ -30,6 +30,8 @@ rules come from that. `src/scenario/fortsumter.ts` is the example to follow.
   the game calls it, with its commander if that helps to find it.
 - If the narrator says that it rains, it rains on the map. If a line tells of something that depends on what the player did,
   such as what a shot hit, it is only said when that happened.
+- **What an officer tells his men to do is something the player can do,** and it comes first: "Capture and hold it". Flavor
+  that the game has no order for, such as tearing up a railroad, may follow it, but never stands alone.
 - Orders say what to do about a danger, not only that there is one.
 
 ## Real and made up

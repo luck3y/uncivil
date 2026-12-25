@@ -421,7 +421,7 @@ export const BULL_RUN: Scenario = {
                 { speaker: 'jackson', text: 'Drive the Yankees off Henry House Hill and retake it. Every man forward!', places: ['Henry House'] },
               ]
             : [
-                { speaker: 'mcdowell', text: "Our men are at Manassas Junction! Capture and hold it, and tear up the railroad, so that no more of Johnston's men can come!" },
+                { speaker: 'mcdowell', text: "Our men are at Manassas Junction! Capture and hold it, and we have won the battle! Then tear up the railroad, so that no more of Johnston's men can come!" },
                 { speaker: 'johnston', text: 'Union troops at Manassas Junction? Send everything we have back there, now, and retake it!' },
               ];
         return lines;
@@ -443,8 +443,8 @@ export const BULL_RUN: Scenario = {
       when: (s) => s.active === 'union' && s.turn >= 12,
       lines: [
         { speaker: 'narrator', text: 'Late afternoon. The heat is fierce, canteens are empty, and both armies are close to exhaustion.' },
-        { speaker: 'mcdowell', text: 'One more push. If we cannot take Henry House Hill before dark, we have lost.', places: ['Henry House'] },
-        { speaker: 'beauregard', text: 'Hold until sundown, and the field is ours.' },
+        { speaker: 'mcdowell', text: 'One more push. If we cannot capture Henry House Hill or Manassas Junction before dark, we have lost.', places: ['Henry House'] },
+        { speaker: 'beauregard', text: 'Hold Henry House Hill and Manassas Junction until sundown, and we have won.' },
       ],
     },
     {
@@ -456,7 +456,7 @@ export const BULL_RUN: Scenario = {
       },
       lines: [
         { speaker: 'heintzelman', text: "Our men are leaving the line a hundred at a time. They haven't panicked yet, they're just worn out. We can't take much more." },
-        { speaker: 'mcdowell', text: "Form a rear guard. If the army falls apart now, our men won't stop running until they reach the Potomac River." },
+        { speaker: 'mcdowell', text: "Pull back the brigades that are hurt the worst, and keep the rest together. If the army falls apart now, our men won't stop running until they reach the Potomac River." },
       ],
     },
     {
@@ -475,7 +475,7 @@ export const BULL_RUN: Scenario = {
 
   outro: {
     union: [
-      { speaker: 'mcdowell', text: 'Henry House Hill is ours, and the Confederate army is falling back toward the Rappahannock. Wire Washington. The road to Richmond is open.', places: ['Henry House'] },
+      { speaker: 'mcdowell', text: 'We have won the battle, and the Confederate army is falling back toward the Rappahannock River. Wire Washington. The road to Richmond is open.' },
       { speaker: 'johnston', text: 'My men came too late, and there were too few of them. Fall back, and save what we can.' },
     ],
     confederate: [
