@@ -350,21 +350,21 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [KENNESAW.id]: {
     union:
-      "While Grant fights Lee in Virginia, Sherman goes for Atlanta. Since the first week of May he has walked around Joe Johnston again and again, and has come seventy miles. Now it has rained for most of June, the wagons are stuck, and there is a mountain on top of the railroad with Johnston on top of the mountain. Everybody is waiting for Sherman to go around it.",
+      "While General Grant fights General Lee in Virginia, General Sherman goes for Atlanta. Since the first week of May he has walked around General Joseph E. Johnston's Confederates again and again, and has come seventy miles. Now it has rained for most of June, the wagons are stuck, and Kennesaw Mountain is in the way, with Johnston on top of it. Everybody is waiting for Sherman to go around it.",
     confederate:
-      "Joe Johnston has gone back seventy miles since May, one trench at a time, and has hardly lost a man he did not have to. General Polk, the bishop, was killed by a shell two weeks ago. Now the army is on Kennesaw Mountain, from which you can see the enemy's whole camp, and on a clear day the steeples of Atlanta behind you. The men would like to be attacked, for once.",
+      "General Joseph E. Johnston has gone back seventy miles since May, one trench at a time, and has hardly lost a man he did not have to. General Polk, the bishop, was killed by a shell two weeks ago. Now the army is on Kennesaw Mountain, in Georgia, from which you can see the enemy's whole camp, and on a clear day the steeples of Atlanta behind you. The men would like to be attacked, for once.",
   },
   [MONOCACY.id]: {
     union:
-      "Grant has taken nearly every soldier out of the forts of Washington and sent them to Petersburg. Now Jubal Early has come down the Shenandoah Valley and over the Potomac, and there is nobody at home. The president of a railroad was the first to notice. The second was Lew Wallace, who has had an office in Baltimore since Shiloh, where he took the wrong road and has been blamed for it ever since. This time he knows exactly which road to be on.",
+      "General Grant has taken nearly every soldier out of the forts of Washington and sent them to Petersburg, in Virginia. Now the Confederate General Jubal Early has come down the Shenandoah Valley and over the Potomac, and there is nobody at home. The president of a railroad was the first to notice. The second was General Lew Wallace, who has had an office in Baltimore since Shiloh, where he took the wrong road and has been blamed for it ever since. This time he knows exactly which road to be on.",
     confederate:
-      "Lee cannot get rid of Grant at Petersburg, so he has sent Jubal Early to frighten Lincoln instead. Early has chased one Union army into the mountains, has come down the whole Shenandoah Valley, and is in Maryland with the best of Stonewall Jackson's old men. Many of them have no shoes, and all of them are hot. But Washington is two days away, and its forts are nearly empty.",
+      "General Lee cannot get rid of General Grant at Petersburg, so he has sent General Jubal Early to frighten President Lincoln instead. Early has chased one Union army into the mountains, has come down the whole Shenandoah Valley, and is in Maryland with the best of Stonewall Jackson's old men. Many of them have no shoes, and all of them are hot. But Washington is two days away, and its forts are nearly empty.",
   },
   [ATLANTA.id]: {
     union:
-      "From Chattanooga Sherman has pushed Joe Johnston back a hundred miles, around one mountain after another. He is over the last river, and now the church towers of the city are in sight. But it is an election year, the North is sick of war, and Lincoln expects to lose. He needs this city before November.",
+      "From Chattanooga, in Tennessee, General Sherman has pushed General Joseph E. Johnston's Confederates back a hundred miles, around one mountain after another. He is over the last river, and now the church towers of Atlanta, Georgia, are in sight. But it is an election year, the North is sick of war, and President Lincoln expects to lose. He needs this city before November.",
     confederate:
-      "Johnston has fallen back for a hundred miles, from the mountains to the edge of Atlanta. President Davis has had enough of it. He gives the army to John Bell Hood, who lost the use of an arm at Gettysburg and a leg at Chickamauga, and who has never liked to wait. Hold Atlanta until November, and Lincoln may lose the election, and the North its will to fight.",
+      "General Joseph E. Johnston has fallen back for a hundred miles, from the mountains to the edge of Atlanta, Georgia. President Davis has had enough of it. He gives the army to General John Bell Hood, who lost the use of an arm at Gettysburg and a leg at Chickamauga, and who has never liked to wait. Hold Atlanta until November, and Lincoln may lose the election, and the North its will to fight.",
   },
   [CRATER.id]: {
     union:
@@ -374,9 +374,9 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [MOBILE_BAY.id]: {
     union:
-      "Sherman is at the edge of Atlanta, Grant is stuck in front of Petersburg, and the newspapers have run out of patience with both. On the Gulf, blockade runners still slip in and out of Mobile under the guns of two forts. David Farragut has wanted to stop that for two years. He has his monitors at last, and he is not waiting for anybody else.",
+      "General Sherman is at the edge of Atlanta, General Grant is stuck in front of Petersburg, in Virginia, and the newspapers have run out of patience with both. On the Gulf of Mexico, ships that run the Union blockade still slip in and out of Mobile, Alabama, under the guns of two forts. Admiral David Farragut has wanted to stop that for two years. He has his monitors at last, and he is not waiting for anybody else.",
     confederate:
-      "Atlanta is under siege, and Lee is pinned at Petersburg. Mobile is still open, and through it come rifles, medicine and boots. Two forts guard the bay, with torpedoes across the entrance, and an old admiral who once commanded the Virginia at Hampton Roads. Franklin Buchanan has a new ironclad, three small gunboats, and no intention of staying in harbor.",
+      "Atlanta is under siege, and General Lee is stuck at Petersburg. Mobile, Alabama, is still open, and through it come rifles, medicine and boots. Two forts guard the bay, with torpedoes, as mines are called, across the entrance, and an old admiral who once commanded the Virginia at Hampton Roads. Admiral Franklin Buchanan has a new ironclad, the Tennessee, three small gunboats, and no intention of staying in harbor.",
   },
   [JONESBOROUGH.id]: {
     union:

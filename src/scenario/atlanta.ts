@@ -23,8 +23,8 @@ export const ATLANTA: Scenario = {
   title: 'Atlanta',
   date: 'July 22, 1864',
   blurb:
-    'Sherman is at the gates of Atlanta. John Bell Hood, five days in command, marches a whole corps through the night to fall on ' +
-    "the open end of the Union line. The battle turns on a bare hill from which Sherman's guns can reach the city.",
+    'The Union Maj. Gen. William T. Sherman is at the gates of Atlanta. The Confederate Gen. John Bell Hood, five days in command, marches a whole corps through the night to attack ' +
+    "the open end of the Union line. The battle turns on Bald Hill, from which Sherman's cannon can reach the city.",
   history: ATLANTA_HISTORY,
   terrainNames: { river: 'Sugar Creek', lane: 'Trenches', fort: "Atlanta's forts", town: 'Town' },
   width: 22,
@@ -166,18 +166,18 @@ export const ATLANTA: Scenario = {
 
   briefing: {
     union: [
-      "You command Sherman's favorite army, the Army of the Tennessee. Your trenches face the city in the west.",
-      'Hardee is about to come out of the woods behind you, in the south and southeast, on turns 2 to 4.',
-      'Cheatham will attack from the city around turn 7. Do not strip that side bare to save the other one.',
-      'VICTORY: Hold Bald Hill for 16 turns, or break the Confederate army (reduce it below 12% strength after turn 4).',
-      'DEFEAT: Lose Bald Hill, or fall below 26% strength.',
+      "You are Maj. Gen. William T. Sherman, and this is your favorite army, the Army of the Tennessee. Its trenches face the city of Atlanta, on the left of the map.",
+      'The Confederate Lt. Gen. William Hardee is about to come out of the woods behind you, from the bottom and the bottom right, on turns 2 to 4.',
+      'Maj. Gen. Benjamin Cheatham will attack from the city around turn 7. Do not take everybody away from that side to save the other one.',
+      'VICTORY: If you still hold Bald Hill, in the middle of the map, after 16 turns, or if you reduce the Confederate army below 12% of its strength after turn 4, then you have won.',
+      'DEFEAT: If you lose Bald Hill, or if your army falls below 26% of its strength, then you will lose.',
     ],
     confederate: [
-      'You command the Army of Tennessee. Johnston has been sent home for retreating. You have been given the army to fight.',
-      'Hardee has marched all night around the Union left. His men arrive in the south on turns 2 to 4, behind the enemy.',
-      "Cheatham's corps waits in the city's trenches. Wheeler's cavalry can go for the wagon trains at Decatur.",
-      'VICTORY: Capture Bald Hill with infantry (it takes two or more turns), or break the Union army (reduce it below 26% strength).',
-      'DEFEAT: Fail to win within 16 turns, or fall below 12% strength after turn 4.',
+      'You are Gen. John Bell Hood, and you command the Confederate Army of Tennessee. Gen. Joseph E. Johnston has been sent home for retreating. You have been given his army to fight with.',
+      'Lt. Gen. William Hardee has marched all night around the end of the Union line. His men arrive at the bottom of the map on turns 2 to 4, behind the enemy.',
+      "Maj. Gen. Benjamin Cheatham's corps waits in the city's trenches, on the left. Maj. Gen. Joseph Wheeler's cavalry can go for the Union wagons at Decatur, at the top right.",
+      'VICTORY: If you capture Bald Hill, in the middle of the map, with infantry (it takes two or more turns), or if you reduce the Union army below 26% of its strength, then you have won.',
+      'DEFEAT: If you fail to win within 16 turns, or if your army falls below 12% of its strength after turn 4, then you will lose.',
     ],
   },
 
@@ -187,10 +187,10 @@ export const ATLANTA: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: "The trenches in front of the city are empty this morning. In the Union camps they say that Hood has given up Atlanta." },
-        { speaker: 'sherman', text: 'He is gone, or going. Send Dodge up to tear out the railroad, all the way back to Decatur.' },
-        { speaker: 'mcpherson', text: 'I was at West Point with Hood. He does not give up. Let me keep Dodge behind my left for a few hours.' },
-        { speaker: 'hood', text: "Hardee has been marching since midnight. At daylight he will be in their rear." },
+        { speaker: 'narrator', text: "The Confederate trenches outside Atlanta are empty this morning. In the Union camps they say that General Hood has given up the city." },
+        { speaker: 'sherman', text: 'General Hood is gone, or going. General McPherson, send General Dodge\'s corps to tear up the railroad, all the way back to Decatur.' },
+        { speaker: 'mcpherson', text: 'I was at West Point with John Hood, General Sherman. He does not give up. Let me keep General Dodge behind the end of our line, south of Bald Hill, for a few hours.' },
+        { speaker: 'hood', text: "General Hardee's corps has been marching around the Yankees since midnight. At daylight he will be behind them." },
       ],
     },
     {
@@ -198,8 +198,8 @@ export const ATLANTA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2,
       lines: [
-        { speaker: 'hardee', text: 'It is noon already. The men are worn out, and this is a swamp with a mill pond in it.' },
-        { speaker: 'hood', text: 'What can Hardee be doing?', to: '' },
+        { speaker: 'hardee', text: 'It is noon already, and we should have attacked at dawn. My men are worn out, and this is a swamp with a mill pond in it.' },
+        { speaker: 'hood', text: 'What can General Hardee be doing? He should be behind the Yankees by now!', to: '' },
       ],
     },
     {
@@ -207,8 +207,8 @@ export const ATLANTA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'dodge', text: 'They are coming out of the trees behind us! Face about, and fire as they cross the field.', to: '' },
-        { speaker: 'mcpherson', text: 'If you had not stopped here for lunch, General, there would be nobody in this spot at all.' },
+        { speaker: 'dodge', text: 'The Confederates are coming out of the trees behind us! Turn around, men, and fire as they cross the field.', to: '' },
+        { speaker: 'mcpherson', text: 'If your corps had not stopped here for lunch, General Dodge, there would be nobody in this spot at all.' },
       ],
     },
     {
@@ -216,9 +216,9 @@ export const ATLANTA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'mcpherson', text: 'There is a gap between Dodge and Blair. I will ride over and see to it.', to: '', from: { x: 11, y: 8 } },
-        { speaker: 'narrator', text: 'He rides straight into a line of skirmishers. They call on him to surrender. He lifts his hat to them as if they were ladies, turns his horse, and is shot.' },
-        { speaker: 'sherman', text: 'McPherson dead? Can it be? Tell Logan that he has the army. Tell him to fight them.', to: '' },
+        { speaker: 'mcpherson', text: 'There is a gap in our line between General Dodge\'s corps and Bald Hill. I will ride over and see to it.', to: '', from: { x: 11, y: 8 } },
+        { speaker: 'narrator', text: 'General McPherson rides straight into a line of Confederates. They call on him to surrender. He lifts his hat to them as if they were ladies, turns his horse, and is shot.' },
+        { speaker: 'sherman', text: 'General McPherson dead? Can it be? Tell General Logan that he commands the Army of the Tennessee now. Tell him to fight them.', to: '' },
       ],
     },
     {
@@ -227,7 +227,7 @@ export const ATLANTA: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
         { speaker: 'logan', text: 'Will you hold this line with me? McPherson and revenge, boys! McPherson and revenge!', to: 'u_force' },
-        { speaker: 'leggett', text: 'They are behind us now. Over to the other side of the trench, men, and shoot that way.', to: '' },
+        { speaker: 'leggett', text: 'The Confederates are behind us now. Over to the other side of the trench, men, and shoot that way.', to: '' },
       ],
     },
     {
@@ -235,8 +235,8 @@ export const ATLANTA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
-        { speaker: 'hood', text: 'Hardee has them by the tail. Now, General Cheatham, take them by the throat!' },
-        { speaker: 'cheatham', text: 'Give them hell, boys! Along the railroad, where the cut goes through their line!', to: '' },
+        { speaker: 'hood', text: 'General Hardee has the Yankees by the tail. Now, General Cheatham, attack from the city, and take them by the throat!' },
+        { speaker: 'cheatham', text: 'Give them hell, boys! Attack along the railroad, where it goes through their line!', to: '' },
       ],
     },
     {
@@ -244,8 +244,8 @@ export const ATLANTA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 8 && !!unit(s, 'u_force'),
       lines: [
-        { speaker: 'narrator', text: 'On Bald Hill, General Force calls for a flag. A young officer thinks that he wants to surrender, and looks for something white.' },
-        { speaker: 'leggett', text: 'He wants the Stars and Stripes, man! He wants to put it up!', to: '' },
+        { speaker: 'narrator', text: 'On Bald Hill, the Union General Manning Force calls for a flag. A young officer thinks that he wants to surrender, and looks for something white.' },
+        { speaker: 'leggett', text: 'General Force wants the Stars and Stripes, man! He wants to put it up!', to: '' },
       ],
     },
     {
@@ -253,8 +253,8 @@ export const ATLANTA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 10,
       lines: [
-        { speaker: 'sherman', text: 'They are through at the brick house. Put every gun that I have up here in one line, and fire into their flank.', to: '' },
-        { speaker: 'logan', text: 'Give me back one of your brigades, Dodge. I am going to get my battery back.' },
+        { speaker: 'sherman', text: 'The Confederates are at the brick house, by the railroad. Put every cannon that I have here in one line, and fire into their side.', to: '' },
+        { speaker: 'logan', text: 'Lend me one of your brigades, General Dodge. I am going to throw them out of there.' },
       ],
     },
     {
@@ -262,8 +262,8 @@ export const ATLANTA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 10,
       lines: [
-        { speaker: 'wheeler', text: 'I nearly had their wagons! Three times Hardee has called me back.', to: '' },
-        { speaker: 'hardee', text: 'I need every man against that hill, and I need him now.' },
+        { speaker: 'wheeler', text: 'My cavalry nearly had the Yankee wagons at Decatur! Three times General Hardee has called me back.', to: '' },
+        { speaker: 'hardee', text: 'I need every man against Bald Hill, General Wheeler, and I need him now.' },
       ],
     },
     {
@@ -271,8 +271,8 @@ export const ATLANTA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 13,
       lines: [
-        { speaker: 'cleburne', text: 'They are on one side of the bank and we are on the other. Men are pulling each other over it by the collar.', places: ['Bald Hill'] },
-        { speaker: 'hardee', text: 'Once more, then. While there is light.' },
+        { speaker: 'cleburne', text: 'At Bald Hill the Yankees are on one side of the trench wall and we are on the other, General Hardee. Men are pulling each other over it by the collar.', places: ['Bald Hill'] },
+        { speaker: 'hardee', text: 'Then attack the hill once more, General Cleburne. While there is light.' },
       ],
     },
     {
@@ -280,8 +280,8 @@ export const ATLANTA: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
-        { speaker: 'cleburne', text: 'The hill is ours! Turn those guns around!' },
-        { speaker: 'sherman', text: 'So Hood can fight. I was told that he could.', to: '' },
+        { speaker: 'cleburne', text: 'Bald Hill is ours! The Yankees will not fire on Atlanta from here!' },
+        { speaker: 'sherman', text: 'So General Hood can fight. I was told that he could.', to: '' },
       ],
     },
     {
@@ -289,7 +289,7 @@ export const ATLANTA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'union') < 0.6,
       lines: [
-        { speaker: 'dodge', text: 'Shall I ask Thomas and Schofield for help, sir?' },
+        { speaker: 'dodge', text: 'Shall I ask General Thomas and General Schofield to send their armies to help us, General Sherman?' },
         { speaker: 'sherman', text: 'No. If I do, the Army of the Tennessee will be jealous. Let them fight it out.' },
       ],
     },
@@ -298,32 +298,33 @@ export const ATLANTA: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.5,
       lines: [
-        { speaker: 'hardee', text: 'Walker is dead, and I have lost half of my officers.' },
-        { speaker: 'hood', text: 'Then let the rest of them lead. Atlanta is worth it.' },
+        { speaker: 'hardee', text: 'General Walker is dead, General Hood, and I have lost half of my officers.' },
+        { speaker: 'hood', text: 'Then let the other half lead, General Hardee. Atlanta is worth it.' },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: "Because Early was stopped at the Monocacy, nobody is asking Sherman for troops to save Washington: Barter's brigade joins the line by the railroad.",
+      text: "Because General Early was stopped at the Monocacy River, nobody is asking General Sherman for troops to save Washington: Colonel Richard Barter's brigade joins the line by the railroad.",
       unit: { id: 'u_barter', side: 'union', type: 'infantry', name: "Barter's Indiana Brigade", leader: 'Col. Richard Barter', x: 11, y: 4, hp: 80, order: { kind: 'defend', x: 10, y: 5, radius: 2 } },
     },
     confederate: {
-      text: "Because Early has frightened Washington, new Union regiments are being sent there and not to Sherman, and a brigade can be spared from watching the river: Palmer's Tennesseans join Cheatham.",
+      text: "Because General Early has frightened Washington, new Union regiments are being sent there and not to General Sherman, and a brigade can be spared from watching the river: Colonel Joseph Palmer's Tennesseans join General Cheatham.",
       unit: { id: 'c_palmer', side: 'confederate', type: 'infantry', name: "Brown's Tennesseans (Palmer)", leader: 'Col. Joseph Palmer', x: 4, y: 7, hp: 76, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'logan', text: 'The hill is ours, General, and so is the battery.' },
-      { speaker: 'sherman', text: 'And McPherson is dead. I had hoped that he would finish this war if Grant and I were gone.' },
-      { speaker: 'narrator', text: 'Six weeks later Sherman cut the last railroad, and Hood had to leave. "Atlanta is ours, and fairly won," Sherman wired. In November, Lincoln was elected again.' },
+      { speaker: 'logan', text: 'We have held Bald Hill, General Sherman.' },
+      { speaker: 'sherman', text: 'And General McPherson is dead. I had hoped that he would finish this war if Grant and I were gone.' },
+      { speaker: 'narrator', text: 'It ended like this in the real battle too. Six weeks later General Sherman cut the last railroad into Atlanta, and General Hood had to leave. "Atlanta is ours, and fairly won," Sherman wired. In November, President Lincoln was elected again.' },
     ],
     confederate: [
-      { speaker: 'hood', text: 'Now they know what kind of a general is in Atlanta.' },
-      { speaker: 'hardee', text: 'The army has paid for the lesson, sir. We cannot give many more of them.' },
+      { speaker: 'hood', text: 'Now the Yankees know what kind of a general is in Atlanta.' },
+      { speaker: 'hardee', text: 'The army has paid for the lesson, General Hood. We cannot give the Yankees many more of them.' },
+      { speaker: 'narrator', text: 'In the real battle the attack failed, and cost General Hood about 5,500 men. Six weeks later he had to leave Atlanta, and in November President Lincoln was elected again.' },
     ],
   },
 };

@@ -1317,19 +1317,19 @@ export const PAPERS: Record<string, BattlePapers> = {
     won: {
       union: {
         headline: 'OVER THE MOUNTAIN!',
-        deck: "Sherman goes straight at Johnston's line, and through it.",
-        text: "For seven weeks General Sherman has gone around General Johnston, like a man looking for the door of a barn. On Monday he tried the wall. Two hundred guns fired at the mountain for an hour, and then the columns went up through the brambles with their mouths shut, as ordered.\n\nBy evening there was a hole in the line, and the road to Marietta was open. Our correspondent asked General Thomas whether it would be done this way from now on. He said, slowly, that he hoped not.",
+        deck: "General Sherman goes straight at General Johnston's line, and through it.",
+        text: "For seven weeks General William T. Sherman has gone around the rebel General Joseph E. Johnston, in Georgia, like a man looking for the door of a barn. On Monday he tried the wall. Two hundred guns fired at Kennesaw Mountain for an hour, and then the columns went up through the brambles with their mouths shut, as ordered.\n\nBy evening there was a hole in the line, and the road to Marietta was open. Our correspondent asked General George Thomas whether it would be done this way from now on. He said, slowly, that he hoped not.",
       },
       confederate: {
         headline: 'THE MOUNTAIN STANDS!',
-        deck: 'Sherman tries the front door at last, and finds it shut.',
-        text: "They came on in columns, straight at the works, as our men had stopped daring to hope. At the bend in Cheatham's line, which the soldiers call the Dead Angle, it was done with bayonets, rocks and fists. The enemy is said to have lost three men for each one of ours.\n\nWhen the woods caught fire, a colonel from Arkansas stopped the battle in front of his regiment until the Yankee wounded had been carried out. Then it went on.",
+        deck: 'General Sherman tries the front door at last, and finds it shut.',
+        text: "General Sherman's Yankees came straight at our trenches by Kennesaw Mountain, Georgia, as our men had stopped daring to hope. At the bend in General Benjamin Cheatham's line, which the soldiers call the Dead Angle, it was done with bayonets, rocks and fists. The enemy is said to have lost three men for each one of ours.\n\nWhen the woods caught fire, a colonel from Arkansas stopped the battle in front of his regiment until the Yankee wounded had been carried out. Then it went on.",
       },
     },
     history: {
       headline: 'SHERMAN IS STOPPED AT KENNESAW',
-      deck: 'Sherman lost 3,000 men in a morning, and then went around.',
-      text: "On June 27, 1864, Sherman sent two attacks against Johnston's trenches. Logan's men were stopped among the rocks of Pigeon Hill. Two miles south, the divisions of Newton and Davis reached the works at Cheatham Hill, and could not get over them. General Harker was killed, and Colonel Dan McCook, once Sherman's law partner, was shot on top of the wall and died three weeks later.\n\nThe same day Schofield got across a creek beyond the Confederate left, almost without a fight. On July 2 Sherman went around, and Johnston had to leave the mountain.",
+      deck: 'General Sherman lost 3,000 men in a morning, and then went around.',
+      text: "On June 27, 1864, General William T. Sherman sent two attacks against General Joseph E. Johnston's trenches at Kennesaw Mountain, Georgia. General John Logan's men were stopped among the rocks of Pigeon Hill. Two miles south, two divisions reached the trenches at Cheatham Hill, and could not get over them. General Charles Harker was killed, and Colonel Dan McCook, once Sherman's law partner, was shot on top of the wall and died three weeks later.\n\nThe same day General John Schofield got across a creek beyond the southern end of the Confederate line, almost without a fight. On July 2 Sherman went around, and Johnston had to leave the mountain.",
       losses: 'Killed, wounded and missing: Union about 3,000, Confederate about 1,000.',
     },
     pictures: {
@@ -1345,18 +1345,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'EARLY IS LATE!',
         deck: 'General Wallace closes the Washington road for a day, and the day is enough.',
-        text: "General Early meant to be well on his way to Washington tonight. He is still at Frederick, on the wrong side of a small river, looking at General Wallace.\n\nNobody in the capital knew that General Wallace was there, and it is not certain that he was allowed to be. The Sixth Corps is coming up the Potomac by steamer. The clerks of the Treasury, who had been given rifles, have been asked to give them back.",
+        text: "The rebel General Jubal Early meant to be well on his way to Washington tonight. He is still at Frederick, in Maryland, on the wrong side of a small river, looking at General Lew Wallace.\n\nNobody in the capital knew that General Wallace was there, and it is not certain that he was allowed to be. The Sixth Corps is coming up the Potomac by steamer. The clerks of the Treasury, who had been given rifles, have been asked to give them back.",
       },
       confederate: {
         headline: 'THE ROAD TO WASHINGTON IS OPEN!',
-        deck: 'Early drives the enemy from the Monocacy.',
-        text: "General Gordon's men went over one fence after another today, under a fire that the oldest of them will remember, and drove the enemy off the Washington road. General Wallace is on his way to Baltimore.\n\nThe town of Frederick has paid two hundred thousand dollars so as not to be burned, and has asked for a receipt. The army will march for the capital in the morning. It had hoped to march there this morning.",
+        deck: 'General Early drives the enemy from the Monocacy River.',
+        text: "General John B. Gordon's men crossed the Monocacy River in Maryland and went over one fence after another today, under a fire that the oldest of them will remember, and drove the enemy off the Washington road. The Yankee General Lew Wallace is on his way to Baltimore.\n\nThe town of Frederick has paid two hundred thousand dollars so as not to be burned, and has asked for a receipt. The army will march for the capital in the morning. It had hoped to march there this morning.",
       },
     },
     history: {
       headline: 'THE DEFEAT THAT SAVED WASHINGTON',
-      deck: 'Lew Wallace lost a battle, and Jubal Early lost a day.',
-      text: "On July 9, 1864, Lew Wallace stood in Jubal Early's way on the Monocacy with about 6,800 men against 14,000 or more. The Vermonters, New Yorkers and Jerseymen of James Ricketts's division threw back the cavalry from behind a farm fence. Then John Gordon's infantry came over the ford and broke them.\n\nWhen Early reached the forts of Washington two days later, the Sixth Corps was just arriving. Frederick had borrowed the ransom from its banks, and finished paying them back in 1951.",
+      deck: 'General Wallace lost a battle, and General Early lost a day.',
+      text: "On July 9, 1864, General Lew Wallace stood in the way of General Jubal Early's Confederate army on the Monocacy River in Maryland with about 6,800 men against 14,000 or more. The Vermonters, New Yorkers and Jerseymen of General James Ricketts's division threw back the cavalry from behind a farm fence. Then General John B. Gordon's infantry came over a ford and broke them.\n\nWhen Early reached the forts of Washington two days later, the Sixth Corps was just arriving. Frederick had borrowed the ransom from its banks, and finished paying them back in 1951.",
       losses: 'Killed, wounded and missing: Union 1,294, Confederate about 700 to 1,000.',
     },
     pictures: {
@@ -1372,18 +1372,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'HOOD BEATEN AT ATLANTA!',
         deck: 'The Army of the Tennessee holds its hill, but loses its general.',
-        text: "General Hood came out of Atlanta with everything he had, and fell on General Sherman's army from two sides. By dark he had nothing to show for it. The men who fought on Bald Hill say that they jumped from one side of their trench to the other as the enemy came from the front and then from behind.\n\nGeneral McPherson is dead. Soldiers who never saw Sherman cry before saw it today.",
+        text: "The rebel General John Bell Hood came out of Atlanta with everything he had, and attacked General William T. Sherman's army from two sides. By dark he had nothing to show for it. The men who fought on Bald Hill say that they jumped from one side of their trench to the other as the enemy came from the front and then from behind.\n\nGeneral James McPherson is dead. Soldiers who never saw General Sherman cry before saw it today.",
       },
       confederate: {
         headline: 'SHERMAN THROWN BACK!',
-        deck: "Hood's night march saves the city.",
-        text: "General Hood said that he would fight for Atlanta, and he has. His men marched all night, came out of the woods behind Sherman's army and rolled up its flank. The hill from which Union guns were shelling our streets is in our hands.\n\nFamilies are coming up out of their cellars. In the North they vote in November, and a good many people there are tired of this war.",
+        deck: "General Hood's night march saves the city.",
+        text: "General John Bell Hood said that he would fight for Atlanta, and he has. His men marched all night, came out of the woods behind General Sherman's army and beat it.\n\nFamilies are coming up out of their cellars. In the North they vote in November, and a good many people there are tired of this war.",
       },
     },
     history: {
       headline: 'HOOD ATTACKS AND FAILS',
       deck: 'Atlanta held out for six more weeks, then fell.',
-      text: "Hardee's long night march brought him to the Union flank hours late, and by luck Dodge's corps had just stopped there for lunch. McPherson, riding over to close a gap, was shot by skirmishers. He was the only commander of a Union army to be killed in the war.\n\nCleburne's men fought for Bald Hill until dark. Cheatham broke through along the railroad, and Logan threw him out again.\n\nSherman took Atlanta on September 2. Two months later Lincoln was elected again.",
+      text: "On July 22, 1864, the Confederate General John Bell Hood sent General William Hardee's corps around the end of the Union line outside Atlanta. The long night march brought Hardee there hours late, and by luck General Grenville Dodge's corps had just stopped there for lunch. General James McPherson, riding over to close a gap, was shot by Confederates who had come through it. He was the only commander of a Union army to be killed in the war.\n\nGeneral Patrick Cleburne's men fought for Bald Hill until dark. General Benjamin Cheatham broke through along the railroad, and General John Logan threw him out again.\n\nGeneral William T. Sherman took Atlanta on September 2. Two months later President Lincoln was elected again.",
       losses: 'Killed, wounded and missing: Union about 3,700, Confederate about 5,500.',
     },
     pictures: {
@@ -1426,18 +1426,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'FARRAGUT IN MOBILE BAY!',
         deck: 'Forts passed, torpedoes ignored, the ram Tennessee taken.',
-        text: "Admiral Farragut has taken his fleet past the guns of Fort Morgan, over a field of torpedoes and into Mobile Bay. The rebel ram Tennessee came out to fight all of his ships at once, and got her wish.\n\nThe Admiral, who is sixty-three, spent the battle tied to the rigging of his flagship. The last port on the eastern Gulf is shut. What he said about the torpedoes cannot be printed in a family newspaper.",
+        text: "Admiral David Farragut has taken his fleet past the guns of Fort Morgan, over a field of torpedoes and into Mobile Bay, in Alabama. The rebel ram Tennessee came out to fight all of his ships at once, and got her wish.\n\nThe Admiral, who is sixty-three, spent the battle tied to the rigging of his flagship. The last port on the eastern Gulf is shut. What he said about the torpedoes cannot be printed in a family newspaper.",
       },
       confederate: {
         headline: 'THE BAY HOLDS!',
-        deck: "The Tennessee and the forts turn back Lincoln's fleet.",
-        text: "Admiral Buchanan's ironclad still flies her flag in Mobile Bay this morning, and the Yankee fleet is back in the Gulf counting its ships. General Page's gunners at Fort Morgan fired until they could not see their own muzzles.\n\nThe torpedoes, about which there had been some unkind remarks, have been thanked by name. Blockade runners may call as usual. The lighthouse is damaged, and mariners are asked to use their judgment.",
+        deck: "The Tennessee and the forts turn back President Lincoln's fleet.",
+        text: "Admiral Franklin Buchanan's ironclad, the Tennessee, still flies her flag in Mobile Bay, and the Yankee fleet is back in the Gulf counting its ships. General Richard Page's gunners at Fort Morgan fired until they could not see their own muzzles.\n\nThe torpedoes, about which there had been some unkind remarks, have been thanked by name. Blockade runners may call as usual. The lighthouse is damaged, and mariners are asked to use their judgment.",
       },
     },
     history: {
       headline: 'MOBILE BAY IS CLOSED',
       deck: 'One Union monitor was lost, and one Confederate ironclad was taken.',
-      text: "The monitor Tecumseh struck a torpedo and sank in moments with 94 men. When the Brooklyn stopped short of the minefield, Farragut took the Hartford around her and straight across it. Nothing went off.\n\nThe Tennessee then fought the whole fleet alone until she could neither steer nor fire. The forts gave up within three weeks. With Atlanta's fall in September, the news helped to elect Lincoln again.",
+      text: "On August 5, 1864, Admiral David Farragut's fleet attacked the entrance of Mobile Bay, in Alabama. The Union monitor Tecumseh struck a torpedo, as mines were called, and sank in moments with 94 men. When the next ship stopped short of the minefield, Farragut took his flagship, the Hartford, around her and straight across it. Nothing went off.\n\nThe Confederate ironclad Tennessee, under Admiral Franklin Buchanan, then fought the whole fleet alone until she could neither steer nor fire. The forts gave up within three weeks. With Atlanta's fall in September, the news helped to elect President Lincoln again.",
       losses: 'Union: 151 killed and 177 wounded. Confederate: 13 killed, 22 wounded and about 1,600 captured, most of them with the forts.',
     },
     pictures: {

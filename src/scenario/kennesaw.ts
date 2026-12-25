@@ -32,8 +32,8 @@ export const KENNESAW: Scenario = {
   title: 'Kennesaw Mountain',
   date: 'June 27, 1864',
   blurb:
-    "For seven weeks Sherman has walked around Joe Johnston's army, and Johnston has walked back. Now the roads are mud, there is a mountain " +
-    'in the way with guns on top, and Sherman is out of patience. Everyone expects him to go around. This once, he will go straight at it.',
+    "For seven weeks the Union Maj. Gen. William T. Sherman has walked around Gen. Joseph E. Johnston's Confederate army on the way to Atlanta, and Johnston has walked back. Now the roads are mud, there is a mountain " +
+    'in the way with cannon on top, and Sherman is out of patience. Everyone expects him to go around. This once, he will go straight at it.',
   history: KENNESAW_HISTORY,
   terrainNames: { river: "John Ward Creek", lane: 'Trenches', hill: 'Mountain', town: 'Marietta', rail: 'Western & Atlantic Railroad' },
   width: 22,
@@ -154,20 +154,20 @@ export const KENNESAW: Scenario = {
 
   briefing: {
     union: [
-      "You command Sherman's armies. Johnston's line runs from the top of the mountain down to a bend in the works, two miles south.",
-      'One hole is enough. Take Pigeon Hill, and the mountain is cut off. Take Cheatham Hill, and the road to Marietta is open.',
-      "Logan attacks in the north. In the south, Newton's and Davis's divisions go in as columns. Blair's two brigades keep the men on the mountain busy.",
+      "You are Maj. Gen. William T. Sherman. Gen. Joseph E. Johnston's Confederate line runs down the middle of the map, from Kennesaw Mountain at the top to Cheatham Hill at the bottom.",
+      'It is enough to break through in one place. Capture Pigeon Hill, and the mountain is cut off. Capture Cheatham Hill, and the road to Marietta is open.',
+      "Maj. Gen. John Logan's corps attacks Pigeon Hill. Maj. Gen. George Thomas sends two divisions against the line around Cheatham Hill. Two more brigades, at the top, keep the men on the mountain busy.",
       'Shell a trench before you charge it, and go at it from two or three sides. Two more brigades come on turn 4, and two on turn 5.',
-      'VICTORY: Capture Pigeon Hill or Cheatham Hill with infantry (it takes two or more turns), or break the Confederate army (reduce it below 20% strength).',
-      'DEFEAT: Fail to win within 13 turns, or fall below 32% strength after turn 4.',
+      'VICTORY: If you capture Pigeon Hill or Cheatham Hill with infantry (it takes two or more turns), or if you reduce the Confederate army below 20% of its strength, then you have won.',
+      'DEFEAT: If you fail to win within 13 turns, or if your army falls below 32% of its strength after turn 4, then you will lose.',
     ],
     confederate: [
-      'You command the Army of Tennessee. Your men have dug a new line every few nights since May, and have become very good at it.',
-      'Sherman has always gone around you. This morning two hundred guns are firing at your front, so he may have changed his mind.',
-      "The angle at Cheatham Hill sticks out, and the works there were laid out in the dark. Phelan's guns are behind it, and the enemy hasn't noticed them.",
-      "Stay in the trenches. Stevens and Featherston are near Pigeon Hill if French needs help, and Strahl's Tennesseans are near the angle.",
-      'VICTORY: Hold Pigeon Hill and Cheatham Hill for 13 turns, or break the Union army (reduce it below 32% strength after turn 4).',
-      'DEFEAT: Lose either hill, or fall below 20% strength.',
+      'You are Gen. Joseph E. Johnston, and you command the Confederate Army of Tennessee. Your men have dug a new line every few nights since May, and have become very good at it.',
+      'Maj. Gen. William T. Sherman has always gone around you. This morning two hundred of his cannon are firing at your trenches from the left of the map, so he may have changed his mind.',
+      "Your line bends at Cheatham Hill, at the bottom, where the trenches were laid out in the dark. Phelan's cannon are hidden behind them, and the enemy hasn't noticed.",
+      "Stay in the trenches. The brigades of Stevens and Featherston can help Maj. Gen. Samuel French at Pigeon Hill, and Strahl's Tennesseans can help at Cheatham Hill.",
+      'VICTORY: If you still hold Pigeon Hill and Cheatham Hill after 13 turns, or if you reduce the Union army below 32% of its strength after turn 4, then you have won.',
+      'DEFEAT: If you lose either hill, or if your army falls below 20% of its strength, then you will lose.',
     ],
   },
 
@@ -177,10 +177,10 @@ export const KENNESAW: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'It has rained for most of June. This morning it is clear, and already very hot. At eight o\'clock two hundred guns begin to fire at a mountain.', places: ['Kennesaw Mountain'] },
-        { speaker: 'sherman', text: 'They all think that I can only go around. So does Johnston. That is why it will work.', to: 'thomas' },
-        { speaker: 'thomas', text: 'There may be another reason why nobody expects it, General.', to: 'sherman' },
-        { speaker: 'johnston', text: 'He is going to come at us in front. I had given up hoping.', to: 'loring' },
+        { speaker: 'narrator', text: 'It has rained for most of June in Georgia. This morning it is clear, and already very hot. At eight o\'clock two hundred Union cannon begin to fire at Kennesaw Mountain.', places: ['Kennesaw Mountain'] },
+        { speaker: 'sherman', text: 'Everybody thinks that I can only go around the enemy, General Thomas. So does General Johnston. That is why an attack straight ahead will work.', to: 'thomas' },
+        { speaker: 'thomas', text: 'There may be another reason why nobody expects it, General Sherman.', to: 'sherman' },
+        { speaker: 'johnston', text: 'General Sherman is going to attack our trenches from the front, General Loring. I had given up hoping.', to: 'loring' },
       ],
     },
     {
@@ -188,9 +188,9 @@ export const KENNESAW: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 1 && !!at(s, 'u_mccook'),
       lines: [
-        { speaker: 'narrator', text: 'Before the charge, Colonel McCook recites poetry to his brigade. It is the one about Horatius, who held a bridge.' },
+        { speaker: 'narrator', text: 'Before the charge on Cheatham Hill, the Union Colonel Dan McCook recites a poem to his brigade. It is the one about Horatius, who held a bridge in ancient Rome.' },
         { speaker: 'danmccook', text: '"And how can man die better than facing fearful odds, for the ashes of his fathers, and the temples of his gods?"', to: '' },
-        { speaker: 'sherman', text: 'We had a law office together in Kansas. He read the juries poems there too. We did not win often.' },
+        { speaker: 'sherman', text: 'Colonel McCook and I had a law office together in Kansas. He read poems to the juries there too. We did not win often.' },
       ],
     },
     {
@@ -198,8 +198,8 @@ export const KENNESAW: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2 && !!at(s, 'u_lightburn'),
       lines: [
-        { speaker: 'logan', text: 'Lightburn is up to his knees in a swamp, and the other two have come to a cliff. Has anybody been here before?', places: ['Pigeon Hill'] },
-        { speaker: 'cockrell', text: 'We have, sir. We carried the rocks up.' },
+        { speaker: 'logan', text: 'One of my brigades is up to its knees in a swamp, and the other two have come to the cliffs of Pigeon Hill. Has anybody been here before?', places: ['Pigeon Hill'] },
+        { speaker: 'cockrell', text: 'We Missourians have, Yankee. We carried the rocks up.' },
       ],
     },
     {
@@ -207,8 +207,8 @@ export const KENNESAW: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2 && !!at(s, 'c_guibor'),
       lines: [
-        { speaker: 'sgfrench', text: 'My men pulled these guns up here by hand, at night. You can see all of both armies. It is better than a theater.', places: ['Little Kennesaw'] },
-        { speaker: 'loring', text: 'Then throw something at the actors.', to: 'sgfrench' },
+        { speaker: 'sgfrench', text: 'My men pulled these cannon up Little Kennesaw by hand, at night, General Loring. From here you can see all of both armies. It is better than a theater.', places: ['Little Kennesaw'] },
+        { speaker: 'loring', text: 'Then throw something at the actors, General French.', to: 'sgfrench' },
       ],
     },
     {
@@ -216,8 +216,8 @@ export const KENNESAW: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3 && !!at(s, 'c_angleguns'),
       lines: [
-        { speaker: 'cheatham', text: 'The guns at the angle have not fired a shot in days, and the Yankees think that there are none. Take the brush away now, boys.', places: ['Cheatham Hill'] },
-        { speaker: 'watkins', text: 'I had picked this spot because it was quiet.', to: 'maney' },
+        { speaker: 'cheatham', text: 'Our cannon on Cheatham Hill have not fired a shot in days, and the Yankees think that there are none. Take away the branches that hide them, boys.', places: ['Cheatham Hill'] },
+        { speaker: 'watkins', text: 'I picked this spot because it was quiet, General Maney.', to: 'maney' },
       ],
     },
     {
@@ -225,9 +225,9 @@ export const KENNESAW: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4 && !!at(s, 'u_harker'),
       lines: [
-        { speaker: 'harker', text: 'Once more, men, and I will ride in front.', to: '' },
-        { speaker: 'thomas', text: 'He is the only man on a horse on the whole field. Somebody tell him to get down.' },
-        { speaker: 'narrator', text: 'General Harker is 26 years old. In the real battle he was shot from his horse a few yards from the trench, and died that day.' },
+        { speaker: 'harker', text: 'My brigade attacks once more, men, and I will ride in front.', to: '' },
+        { speaker: 'thomas', text: 'General Harker is the only man on a horse on the whole field. Somebody tell him to get down.' },
+        { speaker: 'narrator', text: 'General Charles Harker is 26 years old. In the real battle he was shot from his horse a few yards from the Confederate trench, and died that day.' },
       ],
     },
     {
@@ -236,7 +236,7 @@ export const KENNESAW: Scenario = {
       when: (s) => { const u = at(s, 'u_mccook'); return !!u && Math.abs(u.x - 11) + Math.abs(u.y - 11) <= 1; },
       lines: [
         { speaker: 'danmccook', text: 'Surrender, you traitors!', to: '' },
-        { speaker: 'maney', text: 'That is no way to talk to a jury, Colonel.', to: 'danmccook' },
+        { speaker: 'maney', text: 'That is no way to talk to a jury, Colonel McCook.', to: 'danmccook' },
       ],
     },
     {
@@ -244,9 +244,9 @@ export const KENNESAW: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6 && !!at(s, 'c_govan'),
       lines: [
-        { speaker: 'narrator', text: 'In front of the 1st Arkansas the dry leaves have caught fire, and there are wounded men lying in them. Colonel Martin ties a handkerchief to a ramrod and stands up on the wall.' },
+        { speaker: 'narrator', text: 'This really happened. In front of the 1st Arkansas the dry leaves caught fire, and wounded Union men were lying in them. The Confederate Colonel William Martin tied a handkerchief to a stick and stood up on the wall.' },
         { speaker: 'whmartin', text: 'Come and remove your wounded; they are burning to death. We won\'t fire a gun until you get them away. Be quick!', to: '' },
-        { speaker: 'narrator', text: 'Some of his own men climb over to help. When it is done, a Union major gives him a pair of pistols, and everybody goes back to the war.' },
+        { speaker: 'narrator', text: 'Some of his own men climbed over the wall to help. When it was done, a Union major gave Colonel Martin a pair of pistols, and everybody went back to the war.' },
       ],
     },
     {
@@ -254,8 +254,8 @@ export const KENNESAW: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn >= 5 && ((at(s, 'u_gsmith')?.hp ?? 0) < 45 || (at(s, 'u_walcutt')?.hp ?? 0) < 45),
       lines: [
-        { speaker: 'logan', text: 'My men are being killed there for nothing. They are behind trees and rocks, and can go neither up nor down.', to: 'mcpherson' },
-        { speaker: 'mcpherson', text: 'Hold what you have. Sherman will not want to hear it, so I will tell him slowly.', to: 'logan' },
+        { speaker: 'logan', text: 'My men are being killed below Pigeon Hill for nothing, General McPherson. They are behind trees and rocks, and can go neither up nor down.', to: 'mcpherson' },
+        { speaker: 'mcpherson', text: 'Hold what you have, General Logan. General Sherman will not want to hear it, so I will tell him slowly.', to: 'logan' },
       ],
     },
     {
@@ -264,7 +264,7 @@ export const KENNESAW: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
         { speaker: 'watkins', text: 'My gun is so hot that the powder flashes before I can ram it down. I have been using the other fellow\'s, and he has been using mine.' },
-        { speaker: 'cheatham', text: 'Then throw rocks. General Cleburne has a hill of them.', to: 'watkins' },
+        { speaker: 'cheatham', text: 'Then throw rocks, Private Watkins. We have a whole hill of them.', to: 'watkins' },
       ],
     },
     {
@@ -272,7 +272,7 @@ export const KENNESAW: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 8,
       lines: [
-        { speaker: 'sherman', text: 'Do you think that you can carry any part of the line today?', to: 'thomas' },
+        { speaker: 'sherman', text: 'General Thomas, do you think that you can still capture any part of their line today?', to: 'thomas' },
         { speaker: 'thomas', text: 'One or two more such assaults would use up this army.', to: 'sherman' },
         { speaker: 'sherman', text: 'Our loss is small, compared to some of those East.', to: 'thomas' },
         { speaker: 'thomas', text: 'I had not understood that it was a contest.', to: 'sherman' },
@@ -283,8 +283,8 @@ export const KENNESAW: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 8,
       lines: [
-        { speaker: 'johnston', text: 'Schofield has two brigades over Olley\'s Creek, miles to the south, with hardly a shot fired. That worries me more than all of this.' },
-        { speaker: 'cleburne', text: 'Then we shall have won, General, and have to leave.', to: 'johnston' },
+        { speaker: 'johnston', text: 'The Yankee General Schofield has crossed a creek miles to the south of us, with hardly a shot fired, General Cleburne. He can get behind us. That worries me more than all of this.' },
+        { speaker: 'cleburne', text: 'Then we may win here, General Johnston, and have to leave all the same.', to: 'johnston' },
         { speaker: 'johnston', text: 'It is how I generally do it.', to: 'cleburne' },
       ],
     },
@@ -293,8 +293,8 @@ export const KENNESAW: Scenario = {
       trigger: 'afterAction',
       when: (_s, ctx) => ctx?.kind === 'capture',
       lines: [
-        { speaker: 'sherman', text: 'We are in their works! Now cheer, so that the reserves know it!', to: '' },
-        { speaker: 'johnston', text: 'Put everyone who can walk into that hole.', to: '' },
+        { speaker: 'sherman', text: 'We have captured one of their hills! Now cheer, so that everybody behind you knows it!', to: '' },
+        { speaker: 'johnston', text: 'The Yankees have broken through! Send everyone who can walk to take that hill back.', to: '' },
       ],
     },
     {
@@ -302,7 +302,7 @@ export const KENNESAW: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'union') < 0.6,
       lines: [
-        { speaker: 'thomas', text: 'They will not come back, sir, and they cannot go on. They are digging in where they lie, with their tin plates.', to: 'sherman' },
+        { speaker: 'thomas', text: 'My men will not come back, General Sherman, and they cannot go on. They are digging holes where they lie, with their tin plates.', to: 'sherman' },
       ],
     },
     {
@@ -310,8 +310,8 @@ export const KENNESAW: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.55,
       lines: [
-        { speaker: 'sgfrench', text: 'I am running out of Missourians, General.', to: 'loring' },
-        { speaker: 'loring', text: 'We all are. They are a long way from Missouri.', to: 'sgfrench' },
+        { speaker: 'sgfrench', text: 'I am running out of Missourians, General Loring.', to: 'loring' },
+        { speaker: 'loring', text: 'We are all running out of men, General French. It is a long way to Missouri.', to: 'sgfrench' },
       ],
     },
   ],
@@ -319,25 +319,25 @@ export const KENNESAW: Scenario = {
   // Whitaker's old brigade was in reserve behind Kimball. Granbury's Texans were in Cleburne's line, farther along than the map goes.
   edge: {
     union: {
-      text: "Because Smith took Petersburg, Lee cannot spare a man for Georgia, and Sherman need not hold back: Taylor's brigade joins the attack in the center.",
+      text: "Because General Smith took Petersburg, General Lee cannot spare a man for Georgia, and General Sherman need not hold back: Taylor's brigade joins the attack in the center.",
       unit: { id: 'u_jetaylor', side: 'union', type: 'infantry', name: "Whitaker's Brigade (Taylor)", leader: 'Col. Jacob Taylor', x: 5, y: 9, hp: 60, order: until(6, 9, 3) },
     },
     confederate: {
-      text: "Because Beauregard held Petersburg, nobody is worried about Virginia, and Johnston can keep every man he has: Granbury's Texans stand behind the center.",
+      text: "Because General Beauregard held Petersburg, nobody is worried about Virginia, and General Johnston can keep every man he has: General Hiram Granbury's Texans stand behind the middle of the line.",
       unit: { id: 'c_granbury', side: 'confederate', type: 'infantry', name: "Granbury's Texans", leader: 'Brig. Gen. Hiram Granbury', x: 13, y: 9, hp: 65, order: { kind: 'defend', x: 13, y: 9, radius: 1, reserveFor: 'cheathamhill' } },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'thomas', text: 'There is a hole in the line, General, and my men are in Marietta.' },
-      { speaker: 'sherman', text: 'So it could be done. Write that down, Thomas. And then write down what it cost, and do not let me try it again.' },
-      { speaker: 'narrator', text: 'In the real battle nobody got over the wall and stayed there. Sherman lost about 3,000 men in a morning, among them Harker and his old law partner. Five days later he went around.' },
+      { speaker: 'thomas', text: 'The Confederate line is broken, General Sherman, and the road to Marietta is open.' },
+      { speaker: 'sherman', text: 'So it could be done. Write that down, General Thomas. And then write down what it cost, and do not let me try it again.' },
+      { speaker: 'narrator', text: 'In the real battle nobody got over the Confederate wall and stayed there. General Sherman lost about 3,000 men in a morning, among them General Harker and Colonel McCook, his old law partner. Five days later he went around the mountain.' },
     ],
     confederate: [
       { speaker: 'watkins', text: 'I am as sick as a horse, and my arm is blue to the shoulder. But we did not budge.' },
       { speaker: 'johnston', text: 'It was the best day of the whole campaign. Tell the men to be ready to march.' },
-      { speaker: 'narrator', text: 'On July 2 Sherman started around the flank again, and Johnston had to leave the mountain. Two weeks later President Davis took his army away from him and gave it to John Bell Hood.' },
+      { speaker: 'narrator', text: 'It ended like this in the real battle too. On July 2 General Sherman went around the mountain, and General Johnston had to leave it. Two weeks later President Davis took his army away from him and gave it to John Bell Hood.' },
     ],
   },
 };
