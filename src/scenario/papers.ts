@@ -441,18 +441,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'SUMNER CROSSES THE FLOOD!',
         deck: 'The army is saved at Fair Oaks. A professor saw it all from a balloon.',
-        text: "The enemy fell upon General Casey's camps on Saturday, while dinner was being served, and stayed to eat it. He got no farther than the third line.\n\nThe Grapevine Bridge was afloat when General Sumner came to it. He was told that it could not be crossed, and crossed it. Professor Lowe reported the whole battle by telegraph from a thousand feet up. General McClellan, who is ill, is studying the report, and may have an answer by Tuesday.",
+        text: "The enemy fell upon General Casey's camps on Saturday, while dinner was being served, and stayed to eat it. He did not get what he came for, the depot at Savage's Station.\n\nThe Grapevine Bridge was afloat when General Sumner came to it. He was told that it could not be crossed, and crossed it. Professor Lowe reported the whole battle by telegraph from a thousand feet up. General McClellan, who is ill, is studying the report, and may have an answer by Tuesday.",
       },
       confederate: {
-        headline: 'TWO CORPS TAKEN!',
-        deck: "Savage's Station falls. The church bells of Richmond are rung on purpose.",
-        text: "General Johnston has caught half of McClellan's army on the wrong side of a river, with a swamp behind it. The depot at Savage's Station is ours, and there is coffee in Richmond for the first time since Christmas.\n\nThe attack began five hours late and by the wrong roads, and we are told that this confused the enemy completely. General Huger wishes it to be known that he was never told what time it was to start.",
+        headline: 'TWO CORPS BEATEN!',
+        deck: 'The Yankees are driven to the river. The church bells of Richmond are rung on purpose.',
+        text: "General Johnston has caught half of McClellan's army on the wrong side of a river, with a swamp behind it, and has broken it. The Yankees left their dinners on the fire, and there is coffee in Richmond for the first time since Christmas.\n\nThe attack began five hours late and by the wrong roads, and we are told that this confused the enemy completely. General Huger, whose division came last, wishes it to be known that he was never told what time it was to start.",
       },
     },
     history: {
       headline: 'SEVEN PINES, OR FAIR OAKS',
       deck: 'Both sides claimed a victory. One of them got a new general.',
-      text: "Johnston meant to crush two Union corps south of the flooded Chickahominy. On May 31 his columns took the wrong roads, and D. H. Hill attacked almost alone. He drove Casey from his redoubt and Keyes from Seven Pines, but Sumner got over the last bridge in time to hold Fair Oaks.\n\nA second attack on June 1 failed, and the Confederates went back to Richmond. Johnston had been badly wounded. The army passed to Robert E. Lee, and that mattered more than anything else that happened in those two days.",
+      text: "General Joseph Johnston meant to crush the two Union corps south of the flooded Chickahominy River. On May 31 his divisions took the wrong roads, and D. H. Hill's attacked almost alone. It drove the Union troops from their earthworks and from Seven Pines, but General Edwin Sumner got his corps over the last bridge in time to hold Fair Oaks.\n\nA second attack on June 1 failed, and the Confederates went back to Richmond. Johnston had been badly wounded. The army passed to Robert E. Lee, and that mattered more than anything else that happened in those two days.",
       losses: 'Killed, wounded and missing: Union 5,031, Confederate 6,134.',
     },
     pictures: {
@@ -495,18 +495,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'PORTER STANDS LIKE A WALL!',
         deck: 'One corps holds off the whole rebel army until dark.',
-        text: "All day long they came down into Boatswain's Swamp, and at night most of them were still there. General Porter held his hill against Lee, Longstreet, two Hills and Stonewall Jackson, who was late.\n\nGeneral McClellan had sixty thousand men on the other side of the river. He sent his warmest congratulations, and some axes without handles.",
+        text: "All day long they came down into Boatswain's Swamp, and at night most of them were still there. General Porter held his hill against General Lee, General Longstreet, two generals called Hill, and Stonewall Jackson, who was late.\n\nGeneral McClellan had sixty thousand men on the other side of the river. He sent his warmest congratulations, and some axes without handles.",
       },
       confederate: {
         headline: 'RICHMOND IS SAVED!',
         deck: 'The Texans go through three Union lines in one charge.',
-        text: "Nobody in this city will say Granny Lee again. At sunset he sent the whole army across the swamp at once. Hood's Texans walked down the hill without firing a shot, and then they ran up the other side.\n\nWindows rattled in Richmond until nine o'clock. Crowds stood on the roofs to look at the flashes. The young Napoleon is now looking for his boats.",
+        text: "This city used to call General Lee \"Granny\", because he was so careful. Nobody will say it again. At sunset he sent the whole army across the swamp at once. Hood's Texans walked down the hill without firing a shot, and then they ran up the other side.\n\nWindows rattled in Richmond until nine o'clock. Crowds stood on the roofs to look at the flashes. General McClellan, whom his friends call the Young Napoleon, is looking for his boats.",
       },
     },
     history: {
       headline: 'THE HILL FALLS AT SUNSET',
       deck: "It was Lee's first victory, and one of his most costly.",
-      text: "For six hours Lee's brigades went into the swamp one after another and were shot down. Jackson lost his way and came late. About seven o'clock everybody attacked together, and Hood and Pickett broke the line.\n\nMcClellan still had many more men than Lee. But he was beaten in his own mind, and retreated to the James River. The war would last almost three more years.",
+      text: "For six hours Lee's brigades went into the swamp one after another and were shot down. General Jackson lost his way and came late. About seven o'clock everybody attacked together, and the brigades of John Bell Hood and George Pickett broke the Union line.\n\nGeneral McClellan still had many more men than Lee. But he was beaten in his own mind, and retreated to the James River. The war would last almost three more years.",
       losses: 'Killed, wounded and missing: Union about 6,800, Confederate about 8,000.',
     },
     pictures: {
@@ -533,7 +533,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     history: {
       headline: 'IT WAS NOT WAR, IT WAS MURDER',
       deck: 'Three waves of attacks failed against the Union guns, and McClellan retreated regardless.',
-      text: "Lee hoped to break the Union line with cannon, but his batteries came up one at a time and were wrecked one at a time. His order told fifteen brigades to charge when they heard one of them yell. Hours later, some reports that the enemy was leaving, and a yell, set them going, a few at a time.\n\nNone reached the guns. Fitz John Porter wanted to march on Richmond. McClellan marched to the river, and the Seven Days were over. Lee had saved his capital, and lost some twenty thousand men doing it.",
+      text: "General Lee hoped to break the Union line with cannon, but his batteries came up one at a time and were wrecked one at a time. His order told fifteen brigades to charge when they heard one of them yell. Hours later, some reports that the enemy was leaving, and a yell, set them going, a few at a time.\n\nNone reached the guns. General Fitz John Porter wanted to march on Richmond. General McClellan marched to the river, and the Seven Days were over. Lee had saved his capital, and lost some twenty thousand men doing it.",
       losses: 'Killed, wounded and missing: Union about 3,000, Confederate about 5,650.',
     },
     pictures: {
@@ -549,18 +549,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'POPE CATCHES JACKSON!',
         deck: 'The Second Bull Run makes good the first.',
-        text: "For three days Stonewall Jackson lay behind the bank of an old railroad and could not be moved. Now he has been. Our men went up that bank with the bayonet, again and again, and at last stayed on top of it.\n\nGeneral Longstreet came to help him and found that there was nobody left to help. General Pope was laughed at when he said that he only saw the backs of his enemies. He is seeing them today.",
+        text: "For three days Stonewall Jackson lay behind the bank of an old railroad and could not be moved. Now he has been. Our men went up that bank with the bayonet, again and again, and at last stayed on top of it.\n\nGeneral Longstreet came to help General Jackson, and found that there was nobody left to help. General Pope was laughed at when he said that he only saw the backs of his enemies. He is seeing them today.",
       },
       confederate: {
         headline: 'LEE CRUSHES POPE!',
         deck: 'Another victory on the old field at Manassas.',
-        text: "The Yankees ought to stay away from Bull Run. For two days General Jackson held a railroad bank against their whole army, at the end with stones. Then General Longstreet's twenty-five thousand men rolled over their left like a wave.\n\nIn June the enemy was in front of Richmond. Tonight he is running for the forts of Washington, and General Pope is looking for somebody to blame.",
+        text: "The Yankees ought to stay away from Bull Run. For two days General Jackson held a railroad bank against their whole army, at the end with stones. Then General Longstreet's twenty-five thousand men rolled over the left end of their line like a wave.\n\nIn June the enemy was in front of Richmond. Tonight he is running for the forts of Washington, and General Pope is looking for somebody to blame.",
       },
     },
     history: {
       headline: "LONGSTREET'S HAMMER",
       deck: 'Pope attacked the wrong enemy, and was struck from the side.',
-      text: "Pope was sure that Jackson wanted to escape, and attacked him piece by piece for two days. He did not believe the reports that Longstreet had come. On August 30, Porter's attack broke down at the Deep Cut, and then 25,000 Confederates struck the Union left, where hardly anybody was.\n\nA stand on Chinn Ridge and Henry Hill saved the army, which marched away over the Stone Bridge at night. Pope was sent to Minnesota. Four days later, Lee crossed into Maryland.",
+      text: "General Pope was sure that Stonewall Jackson wanted to escape, and attacked him piece by piece for two days. He did not believe the reports that General Longstreet had come to help. On August 30, Fitz John Porter's attack broke down at the Deep Cut, and then Longstreet's 25,000 men struck the left end of the Union line, where hardly anybody was.\n\nA stand on Chinn Ridge and Henry Hill saved the army, which marched away over the Stone Bridge at night. Pope lost his command, and was sent to Minnesota. Four days later, Lee crossed into Maryland.",
       losses: 'Killed, wounded and missing: Union about 14,000, Confederate about 7,300.',
     },
     pictures: {
@@ -587,7 +587,7 @@ export const PAPERS: Record<string, BattlePapers> = {
     history: {
       headline: 'TWO GENERALS DEAD AT OX HILL',
       deck: 'Jackson kept the field. Pope kept the road, and got away.',
-      text: "Two days after Second Bull Run, Jackson marched around Pope to cut off his retreat. Isaac Stevens attacked him with one small division, and was killed carrying a flag. A thunderstorm broke, and men fought with bayonets because nothing would fire. Philip Kearny came to help, rode into the enemy's line by mistake, and was shot.\n\nThe armies stopped in the dark, close enough to walk into each other's camps. Pope reached Washington and lost his command. Lee sent Kearny's body back, and marched for Maryland.",
+      text: "Two days after Second Bull Run, Stonewall Jackson marched around General Pope's army to cut off its retreat. General Isaac Stevens attacked him with one small division, and was killed carrying a flag. A thunderstorm broke, and men fought with bayonets because wet cartridges would not fire. General Philip Kearny came to help, rode into the enemy's line by mistake, and was shot.\n\nThe armies stopped in the dark, close enough to walk into each other's camps. Pope reached Washington and lost his command. Lee sent Kearny's body back, and marched for Maryland.",
       losses: 'Killed, wounded and missing: Union about 1,300, Confederate about 800.',
     },
     pictures: {

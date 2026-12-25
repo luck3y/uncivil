@@ -37,8 +37,8 @@ export const CHANTILLY: Scenario = {
   title: 'Chantilly',
   date: 'September 1, 1862',
   blurb:
-    "Pope has lost at Bull Run, and his army is going home along the Warrenton Pike. Stonewall Jackson has marched around it to close the road. " +
-    'The only troops in the way are a few regiments under Isaac Stevens, and he does not mean to wait for more. There is a very large black cloud over Ox Hill.',
+    "General Pope's Union army has lost the second battle of Bull Run, and is going home to Washington along the Warrenton Pike. The Confederate general Stonewall Jackson has marched around it to close the road. " +
+    'The only troops in the way are a few regiments under General Isaac Stevens, and he does not mean to wait for more. There is a very large black cloud over Ox Hill.',
   history: CHANTILLY_HISTORY,
   terrainNames: { lane: 'Unfinished railroad', house: 'Farm' },
   width: 22,
@@ -172,20 +172,20 @@ export const CHANTILLY: Scenario = {
 
   briefing: {
     union: [
-      'You command what there is between Stonewall Jackson and the Warrenton Pike: the division of General Stevens, which has six small regiments and one battery.',
+      'You are Brig. Gen. Isaac Stevens. You command what there is between Stonewall Jackson and the Warrenton Pike, the road at the bottom of the map: your own division, which has six small regiments and one battery.',
       "The whole of Pope's army is on the Warrenton Pike behind you, with its wagons. If Jackson gets there, that army will not reach Washington.",
-      'Do not wait for Jackson to find out how few you are. Reno sends three more regiments on turn 2. Kearny is coming too, with Birney on turn 4 and the rest on turn 7.',
+      'Do not wait for Jackson to find out how few you are. Maj. Gen. Jesse Reno sends three more regiments on turn 2. Maj. Gen. Philip Kearny is coming too, with one brigade on turn 4 and the rest of his division on turn 7.',
       'There is a thunderstorm coming, on turn 4. After that the powder is wet: guns do little at a distance, and men who are attacked can hardly fire back. Use the bayonet, and strike first.',
-      'VICTORY: Hold the Ox Road at dark (the end of turn 11), or keep it from the Confederates until then, or break their army (reduce it below 10% strength).',
-      'DEFEAT: The Confederates hold the Ox Road at dark, or your army falls below 10% strength.',
+      'VICTORY: If the Confederates do not hold the Ox Road at dark (the end of turn 11), or you break their army (reduce it below 10% strength), then you have won.',
+      'DEFEAT: If the Confederates hold the Ox Road at dark, or you fall below 10% strength, then Pope\'s army is cut off and you will lose.',
     ],
     confederate: [
-      "You command the wing of General Jackson. Your men have marched for two days with little to eat but green corn, and have gone around Pope's Union army without his noticing. He is noticing now.",
+      "You are Maj. Gen. Stonewall Jackson, and you command half of General Lee's army. Your men have marched for two days with little to eat but green corn, and have gone around General Pope's Union army without his noticing. He is noticing now.",
       "Hold the Ox Road tonight, and you will be on the Warrenton Pike in the morning, with Pope's army cut in two. There is not much in the way: a cornfield, a farm, and a small number of people who are about to attack you.",
-      "Lawton's division is in the woods on the left and Hill's on the right. More of Hill's brigades come on turns 2 and 3, your own old division on turn 5, and the first of Longstreet's on turn 8.",
+      "Brig. Gen. Alexander Lawton's division is in the woods on the left, as your men see it, and Maj. Gen. A. P. Hill's on the right. More of Hill's brigades come on turns 2 and 3, your own old division on turn 5, and the first of Longstreet's on turn 8.",
       'A thunderstorm breaks on turn 4. After that the powder is wet: guns do little at a distance, and men who are attacked can hardly fire back. Use the bayonet, and strike first.',
-      'VICTORY: Hold the Ox Road, by the farm fields, at dark (the end of turn 11), or break the Union army (reduce it below 10% strength).',
-      'DEFEAT: The Union holds the Ox Road at dark, or nobody does, or your army falls below 10% strength.',
+      'VICTORY: If you hold the Ox Road, by the farm fields, at dark (the end of turn 11), or break the Union army (reduce it below 10% strength), then you have won.',
+      'DEFEAT: If the Union holds the Ox Road at dark, or nobody does, or you fall below 10% strength, then the Union army will get away and you will lose.',
     ],
   },
 
@@ -195,9 +195,9 @@ export const CHANTILLY: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'pope', text: 'My headquarters are in the saddle, General Stevens, and the saddle is going to Washington. Go and see whose troops those are on Ox Hill.', to: 'isstevens', places: ['Ox Hill'] },
+        { speaker: 'pope', text: 'My headquarters are in the saddle, General Stevens, and the saddle is going to Washington. Take your division and see whose troops those are on Ox Hill.', to: 'isstevens', places: ['Ox Hill'] },
         { speaker: 'isstevens', text: 'It is Stonewall Jackson, sir. It is always Jackson.', to: 'pope' },
-        { speaker: 'hstevens', text: 'The rebels have three men to our one, Father. Shall we wait for General Kearny?', to: 'isstevens' },
+        { speaker: 'hstevens', text: 'The rebels have three men to our one, Father. Shall we wait for General Kearny to bring his division?', to: 'isstevens' },
         { speaker: 'isstevens', text: 'If we wait, the rebels will count us. If we attack, they will suppose that we have a reason.', to: 'hstevens' },
       ],
     },
@@ -209,7 +209,7 @@ export const CHANTILLY: Scenario = {
         { speaker: 'lawton', text: 'Where is General Jackson?', to: 'aphill' },
         { speaker: 'aphill', text: 'Asleep under that tree, with his hat over his face. He has been awake for most of August.', to: 'lawton' },
         { speaker: 'lawton', text: 'The Yankees are attacking us. Will you wake him?', to: 'aphill' },
-        { speaker: 'aphill', text: 'He is looking for a reason to put me under arrest. You wake him.', to: 'lawton' },
+        { speaker: 'aphill', text: 'General Jackson is looking for a reason to put me under arrest. You wake him.', to: 'lawton' },
       ],
     },
     {
@@ -228,7 +228,7 @@ export const CHANTILLY: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'narrator', text: 'General Stevens is dead, shot through the head at the edge of the woods, with the flag around him. At that moment the thunderstorm breaks. Nobody can hear the cannon any more, or see them.', places: ['Ox Hill'] },
+        { speaker: 'narrator', text: 'General Isaac Stevens is dead, shot through the head at the edge of the woods, with the flag around him. At that moment the thunderstorm breaks. Nobody can hear the cannon any more, or see them.', places: ['Ox Hill'] },
         { speaker: 'narrator', text: 'His son Hazard will live. He gets the Medal of Honor for something else, and is one of the first two men to be sure of having stood on the top of Mount Rainier.' },
       ],
     },
@@ -247,7 +247,7 @@ export const CHANTILLY: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'birney', text: 'There is a gap in our line on the right, General, and I do not know whose men are in that cornfield.', to: 'kearny', places: ['The cornfield'] },
+        { speaker: 'birney', text: 'There is a gap at the right end of our line, General Kearny, and I do not know whose men are in that cornfield.', to: 'kearny', places: ['The cornfield'] },
         { speaker: 'kearny', text: 'I shall go and ask them.', to: 'birney' },
         { speaker: 'birney', text: 'I think that they are Rebels, sir.', to: 'kearny' },
         { speaker: 'kearny', text: 'The Rebel bullet that can kill me has not yet been molded.', to: 'birney' },
@@ -258,7 +258,7 @@ export const CHANTILLY: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'narrator', text: 'A horseman with one arm rides out of the rain into a Georgia regiment, and asks whose troops they are. Then he sees, and turns his horse, and lies down along its neck. Half a dozen muskets are dry enough.' },
+        { speaker: 'narrator', text: 'General Philip Kearny, who lost an arm in Mexico, rides out of the rain into a Confederate regiment from Georgia, and asks whose troops they are. Then he sees, and turns his horse, and lies down along its neck. Half a dozen muskets are dry enough.' },
         { speaker: 'aphill', text: "You've killed Phil Kearny, of the Union army! He deserved a better fate than to die in the mud." },
         { speaker: 'narrator', text: "The next day General Lee sends General Kearny's body back to the Union army, under a white flag." },
       ],
@@ -313,11 +313,11 @@ export const CHANTILLY: Scenario = {
 
   edge: {
     union: {
-      text: "Because Second Bull Run was won, Pope is in no hurry, and Hooker has a brigade to lend: Grover's men are already on the Ox Road.",
+      text: "Because Second Bull Run was won, General Pope is in no hurry, and General Hooker has a brigade to lend: General Grover's men are already on the Ox Road.",
       unit: { id: 'u_grover', side: 'union', type: 'infantry', name: "Grover's Brigade", leader: 'Brig. Gen. Cuvier Grover', x: 13, y: 12, hp: 70, order: at(13, 11, 2) },
     },
     confederate: {
-      text: "Because Second Bull Run was won, Stuart's horsemen have the run of the country, and Fitz Lee's brigade has come around the Union right.",
+      text: "Because Second Bull Run was won, General Stuart's horsemen have the run of the country, and General Fitzhugh Lee's cavalry has come around the right end of the Union line.",
       unit: { id: 'c_fitzlee', side: 'confederate', type: 'cavalry', name: "Fitz Lee's Cavalry", leader: 'Brig. Gen. Fitzhugh Lee', x: 18, y: 4, hp: 56, order: ATTACK },
     },
   },
@@ -327,13 +327,13 @@ export const CHANTILLY: Scenario = {
       { speaker: 'birney', text: 'The rebels are not coming any farther. I do not think that they can see any farther.' },
       { speaker: 'pope', text: 'I shall telegraph to Washington that we have repulsed the enemy.' },
       { speaker: 'reno', text: 'We have lost two generals, sir, Stevens and Kearny. I would put that in.', to: 'pope' },
-      { speaker: 'narrator', text: "Both generals had been killed within an hour or so. It was said afterwards that Lincoln had been thinking of giving Pope's army to one of them, Isaac Stevens. The next day he gave it to McClellan." },
+      { speaker: 'narrator', text: "Both generals had been killed within an hour or so. It was said afterwards that Lincoln had been thinking of giving General Pope's army to one of them, Isaac Stevens. The next day he gave it to General McClellan." },
     ],
     confederate: [
-      { speaker: 'aphill', text: "We have the Warrenton Pike, General, and a great many of the Union army's wagons.", to: 'jackson', places: ['Warrenton Pike'] },
+      { speaker: 'aphill', text: "The Ox Road is ours, General. By morning we will have the Warrenton Pike as well, and a great many of the Union army's wagons.", to: 'jackson', places: ['Warrenton Pike'] },
       { speaker: 'jackson', text: 'Is there any dry powder in them?', to: 'aphill' },
       { speaker: 'early', text: 'Is there any breakfast in them?' },
-      { speaker: 'narrator', text: 'In the real battle Jackson never got to the Warrenton Pike. Pope reached Washington, and lost his army to McClellan. Three days later Lee crossed the Potomac into Maryland.' },
+      { speaker: 'narrator', text: 'In the real battle General Jackson never got to the Warrenton Pike. General Pope reached Washington, and lost his army to General McClellan. Three days later General Lee crossed the Potomac into Maryland.' },
     ],
   },
 };

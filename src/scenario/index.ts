@@ -152,27 +152,27 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [GAINES_MILL.id]: {
     union:
-      "In the East, George McClellan has brought a hundred thousand men up the Peninsula by ship, and has crept to within six miles of Richmond. Yesterday the rebels attacked his right, north of the Chickahominy, and were thrown back. McClellan believes that they have twice as many men as he has. He has told Fitz John Porter to hold on for one more day, while he moves his supplies.",
+      "In the East, George McClellan has brought a hundred thousand men up the Peninsula by ship, and has crept to within six miles of Richmond. Yesterday the rebels attacked the right end of his line, north of the Chickahominy River, and were thrown back. McClellan believes that they have twice as many men as he has. He has told Fitz John Porter to hold on for one more day, while he moves his supplies.",
     confederate:
-      "In the East, George McClellan's huge army is six miles from Richmond. Joe Johnston is wounded, and Robert E. Lee has taken his place. The newspapers call him Granny Lee, because he is so careful. He has just left twenty-five thousand men in front of McClellan, sent all the others across the Chickahominy, and called Stonewall Jackson down from the Valley to help.",
+      "In the East, George McClellan's huge army is six miles from Richmond. General Joseph Johnston is wounded, and Robert E. Lee has taken his place. The newspapers call him Granny Lee, because he is so careful. He has just left twenty-five thousand men in front of McClellan, sent all the others across the Chickahominy, and called Stonewall Jackson down from the Valley to help.",
   },
   [MALVERN_HILL.id]: {
     union:
-      "McClellan has decided that he is not retreating. He is changing his base. For four days the army has changed its base down one narrow road through the swamps, with the enemy behind it, and it has left its hospitals and a mountain of burning supplies on the way. Now it can see the masts of its ships. Between it and Lee there is one last hill, and Colonel Hunt has been putting cannon on it since yesterday.",
+      "General McClellan has decided that he is not retreating. He is changing his base. For four days the army has changed its base down one narrow road through the swamps, with the enemy behind it, and it has left its hospitals and a mountain of burning supplies on the way. Now it can see the masts of its ships. Between it and General Lee there is one last hill, and Colonel Henry Hunt, who commands the artillery, has been putting cannon on it since yesterday.",
     confederate:
-      "Lee has driven McClellan from the gates of Richmond, and has tried to trap him every day for a week. Every day something has gone wrong: a road, a map, a general. Yesterday at Glendale the trap was nearly shut. This morning somebody told him that McClellan would probably get away. Yes, said Lee, he will get away, because I cannot have my orders carried out. He is about to give some more.",
+      "General Lee has driven General McClellan from the gates of Richmond, and has tried to trap him every day for a week. Every day something has gone wrong: a road, a map, a general. Yesterday at Glendale the trap was nearly shut. This morning somebody told him that McClellan would probably get away. Yes, said Lee, he will get away, because I cannot have my orders carried out. He is about to give some more.",
   },
   [SECOND_BULL_RUN.id]: {
     union:
-      "McClellan's great march on Richmond is over, and his army is going home by ship. Lincoln has found another general in the West: John Pope, who says that he has only ever seen the backs of his enemies. Now he is looking for one. Stonewall Jackson has marched fifty miles around his army in two days, eaten or burned all of its supplies at Manassas, and disappeared.",
+      "General McClellan's great march on Richmond is over, and his army is going home by ship. Lincoln has found another general in the West: John Pope, who says that he has only ever seen the backs of his enemies. Now he is looking for one. Stonewall Jackson has marched fifty miles around his army in two days, eaten or burned all of its supplies at Manassas, and disappeared.",
     confederate:
-      "Richmond is safe, and nobody says Granny Lee any more. But a second army is coming from the north, under John Pope, whom Lee calls a man who must be suppressed. He has cut his own army in two to do it. Jackson is behind Pope already, and Longstreet is a day's march away.",
+      "Richmond is safe, and nobody calls General Lee \"Granny\" any more. But a second army is coming from the north, under John Pope, whom Lee calls a man who must be suppressed. He has cut his own army in two to do it. Stonewall Jackson is behind Pope already, and James Longstreet is a day's march away.",
   },
   [CHANTILLY.id]: {
     union:
-      "The army has fought at Bull Run a second time, and everybody agrees that twice is enough. It is going back to Washington by the Warrenton Pike, in the rain, a wagon at a time. General Pope believes that Lee is behind him. Lee is. Stonewall Jackson is not. Two cavalrymen have just come in, very wet, to say that there are a great many people on the Little River Turnpike.",
+      "The army has fought at Bull Run a second time, and everybody agrees that twice is enough. It is going back to Washington by the Warrenton Pike, in the rain, a wagon at a time. General Pope believes that General Lee is behind him. Lee is. Stonewall Jackson is not. Two cavalrymen have just come in, very wet, to say that there are a great many people on the Little River Turnpike.",
     confederate:
-      "Pope is beaten, and his army is at Centreville, behind good earthworks. Lee has no wish to knock at the front door. He has sent Stonewall Jackson around by the Little River Turnpike to shut the back one. Jackson's men have marched and fought for a month. It is raining, there is nothing to eat, and for once the foot cavalry is slow.",
+      "General Pope is beaten, and his army is at Centreville, behind good earthworks. General Lee has no wish to knock at the front door. He has sent Stonewall Jackson around by the Little River Turnpike to shut the back one. Jackson's men have marched and fought for a month. It is raining, there is nothing to eat, and for once the foot cavalry is slow.",
   },
   [ANTIETAM.id]: {
     union:
@@ -194,7 +194,7 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [SEVEN_PINES.id]: {
     union:
-      "McClellan has taken two months to come up the Peninsula from the sea, and now his men can hear the church bells of Richmond. His army stands on both sides of the Chickahominy, which the maps call a small river. It has rained for most of May. South of the river, at a crossroads with seven large pine trees, General Casey's new regiments are digging as fast as they can. General McClellan is in bed with a fever, and expects nothing until Tuesday.",
+      "General McClellan has taken two months to come up the Peninsula, the land between the York and James rivers, from the sea, and now his men can hear the church bells of Richmond. His army stands on both sides of the Chickahominy, which the maps call a small river. It has rained for most of May. South of the river, at a crossroads with seven large pine trees, General Casey's new regiments are digging as fast as they can. General McClellan is in bed with a fever, and expects nothing until Tuesday.",
     confederate:
       "General Johnston has backed all the way up the Peninsula, and President Davis would like to know when he means to stop. The answer is Saturday. Two Union corps are alone on the south side of the Chickahominy, and three of our columns are to fall on them at once, by three roads. The orders were given in a long talk on Friday, while a storm was going on. Everybody has gone off quite sure of what he is to do.",
   },

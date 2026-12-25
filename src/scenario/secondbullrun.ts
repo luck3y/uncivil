@@ -25,8 +25,8 @@ export const SECOND_BULL_RUN: Scenario = {
   title: 'Second Bull Run',
   date: 'August 28-30, 1862',
   blurb:
-    'Stonewall Jackson has marched around the Union army, burned its supplies and vanished. John Pope has found him again, close to the old ' +
-    'battlefield of Bull Run, and is sure that he has him in a trap. But Longstreet is on the way, with the other half of Lee\'s army.',
+    'The Confederate general Stonewall Jackson has marched around the Union army, burned its supplies and vanished. General John Pope, who commands the Union army, has found him again, close to the old ' +
+    'battlefield of Bull Run, and is sure that he has him in a trap. But General Longstreet is on the way, with the other half of General Lee\'s army.',
   history: SECOND_BULL_RUN_HISTORY,
   terrainNames: { river: 'Bull Run', lane: 'Unfinished railroad', road: 'Road', bridge: 'Stone Bridge' },
   width: 22,
@@ -211,19 +211,19 @@ export const SECOND_BULL_RUN: Scenario = {
 
   briefing: {
     union: [
-      "You command John Pope's army. Stonewall Jackson is in front of you with half as many men. They use the bed of an unfinished railroad as a trench.",
-      'Your division under King is marching past him on the Warrenton Turnpike. It is about to be surprised.',
-      'Kearny, Hooker and Reno arrive on turns 4 and 5, Porter and Ricketts on turns 8 and 9.',
-      "Longstreet comes in from the left edge of the map on turn 5, with the other half of Lee's army. Guard the bottom left!",
-      'VICTORY: Capture the Deep Cut with infantry (it takes two or more turns), or break the Confederate army (reduce it below 22% strength after turn 8).',
-      'DEFEAT: Lose Henry Hill, fail to win within 15 turns, or fall below 15% strength after turn 9.',
+      "You are Maj. Gen. John Pope. The Confederate general Stonewall Jackson is in front of you with half as many men. They use the bed of an unfinished railroad as a trench.",
+      'One of your divisions, Brig. Gen. Rufus King\'s, is marching past him on the Warrenton Turnpike, in the bottom left. It is about to be surprised.',
+      'More of your army arrives as you fight: the divisions of Kearny, Hooker and Reno over the Stone Bridge on turns 4 and 5, Porter\'s Fifth Corps from the south on turn 8, and Ricketts\'s division on turn 9.',
+      "Maj. Gen. James Longstreet comes in from the left edge of the map on turn 5, with the other half of Lee's army. Guard the bottom left!",
+      'VICTORY: If your infantry captures the Deep Cut (which takes two or more turns), or you break the Confederate army (reduce it below 22% strength after turn 8), then you have won.',
+      'DEFEAT: If you lose Henry Hill, fail to win within 15 turns, or fall below 15% strength after turn 9, then your army must retreat to Washington and you will lose.',
     ],
     confederate: [
-      "You command half of Lee's army under Jackson, and from turn 5 the other half under Longstreet.",
-      'Hold the unfinished railroad. The Union army under Pope will attack it again and again, most of all at the Deep Cut on your right.',
-      "When Pope has used up his men there, send Longstreet along the turnpike to Henry Hill, and cut off the Union army's road home.",
-      'VICTORY: Capture Henry Hill with infantry (it takes two or more turns), hold the Deep Cut for 15 turns, or break the Union army (reduce it below 15% strength after turn 9).',
-      'DEFEAT: Lose the Deep Cut, or fall below 22% strength after turn 8.',
+      "You command General Robert E. Lee's army: one half under Maj. Gen. Stonewall Jackson, and from turn 5 the other half, under Maj. Gen. James Longstreet, which comes in from the left.",
+      'Hold the unfinished railroad. The Union army, under Maj. Gen. John Pope, will attack it again and again, most of all at the Deep Cut on your right.',
+      "When General Pope has used up his men there, send Longstreet's divisions along the turnpike to Henry Hill, and cut off the Union army's road home.",
+      'VICTORY: If your infantry captures Henry Hill (which takes two or more turns), or you hold the Deep Cut for 15 turns, or break the Union army (reduce it below 15% strength after turn 9), then you have won.',
+      'DEFEAT: If you lose the Deep Cut, or fall below 22% strength after turn 8, then you will lose.',
     ],
   },
 
@@ -233,9 +233,9 @@ export const SECOND_BULL_RUN: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'It is evening. A Union division marches down the turnpike, singing. On Stony Ridge a man in a dusty coat rides up and down and watches it. He is Stonewall Jackson, and his whole army is hidden behind him.' },
+        { speaker: 'narrator', text: 'It is evening. A Union division marches along the Warrenton Turnpike, singing. On Stony Ridge a man in a dusty coat rides up and down and watches it. He is Stonewall Jackson, and his whole army is hidden behind him.' },
         { speaker: 'jackson', text: 'Bring out your men, gentlemen.', to: 'aphill' },
-        { speaker: 'gibbon', text: 'It is only some rebel cavalry on that ridge, with a cannon or two. The Second Wisconsin will go up there quietly and take them.', places: ["Brawner's farm"] },
+        { speaker: 'gibbon', text: 'General Gibbon here. It is only some rebel cavalry by that farm, with a cannon or two. The Second Wisconsin, of my brigade, will go up there quietly and take them.', places: ["Brawner's farm"] },
       ],
     },
     {
@@ -244,7 +244,7 @@ export const SECOND_BULL_RUN: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
         { speaker: 'gibbon', text: "That is no cavalry. That is all of Stonewall Jackson's army!" },
-        { speaker: 'narrator', text: 'For two hours the two lines stood eighty yards apart in an open field and shot at each other until it was dark. One man in three was hit. Nobody gave way.' },
+        { speaker: 'narrator', text: 'In the real battle the two lines stood eighty yards apart in an open field for two hours, and shot at each other until it was dark. One man in three was hit. Nobody gave way.' },
       ],
     },
     {
@@ -252,8 +252,8 @@ export const SECOND_BULL_RUN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'pope', text: 'Jackson is trying to get away, and we have him in a bag! Attack him at once.', to: 'sigel' },
-        { speaker: 'sigel', text: 'Jackson does not look to me like a man who is running away, General. But my Germans will go in.' },
+        { speaker: 'pope', text: 'Stonewall Jackson is trying to get away, General Sigel, and we have him in a bag! Take your corps and attack him at once.', to: 'sigel' },
+        { speaker: 'sigel', text: 'Jackson does not look to me like a man who is running away, General. But my corps is half German, and it will do as it is told.' },
       ],
     },
     {
@@ -261,8 +261,8 @@ export const SECOND_BULL_RUN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5,
       lines: [
-        { speaker: 'relee', text: 'General Longstreet, you are very welcome. Can you attack now?', to: 'longstreet' },
-        { speaker: 'longstreet', text: "I do not like it yet, sir. There are men on our right whom I cannot count. Let Pope's army come farther in between us first." },
+        { speaker: 'relee', text: 'General Longstreet, you are very welcome. Can your half of the army attack now?', to: 'longstreet' },
+        { speaker: 'longstreet', text: "I do not like it yet, sir. There are Union troops on our right whom I cannot count. Let Pope's army come farther in between us first." },
         { speaker: 'jackson', text: 'My men have been fighting since yesterday. I hope that Longstreet does not need too long.', to: 'aphill' },
       ],
     },
@@ -274,7 +274,7 @@ export const SECOND_BULL_RUN: Scenario = {
         { speaker: 'mcdowell', text: 'General Buford counted seventeen rebel regiments coming through Gainesville this morning. That must be Longstreet, on our left.', to: 'pope', places: ['to Gainesville'] },
         // made up, after Cheatham's at Perryville, which is made up too
         { speaker: 'sigel', text: 'You said that there were only a few rebels here, General. For a few rebels, that is a lot of rebels.', to: 'pope' },
-        { speaker: 'pope', text: "Longstreet's men have only come to help Jackson retreat. Grover, Reno, Kearny: go in, and finish him!" },
+        { speaker: 'pope', text: "Longstreet's men have only come to help Jackson retreat. General Grover, General Reno, General Kearny: attack the unfinished railroad, and finish him!" },
       ],
     },
     {
@@ -282,7 +282,7 @@ export const SECOND_BULL_RUN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 7 && !!unit(s, 'c_gregg'),
       lines: [
-        { speaker: 'aphill', text: 'Gregg, can your brigade hold out? The Yankees are attacking for the sixth time.', to: 'gregg' },
+        { speaker: 'aphill', text: 'General Gregg, can your brigade hold out at this end of our line? The Yankees are attacking for the sixth time.', to: 'gregg' },
         { speaker: 'gregg', text: 'My ammunition is gone, but I can hold with the bayonet. Let us die here, my men. Let us die here.' },
       ],
     },
@@ -299,8 +299,8 @@ export const SECOND_BULL_RUN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 9,
       lines: [
-        { speaker: 'pope', text: 'The rebels in front of us pulled back in the night. Their whole army is in retreat! Porter, chase them down the turnpike.', to: 'porter' },
-        { speaker: 'porter', text: 'General, Longstreet is out there on our left with his whole corps.' },
+        { speaker: 'pope', text: 'The rebels in front of us pulled back in the night. Their whole army is in retreat! General Porter, chase them down the turnpike.', to: 'porter' },
+        { speaker: 'porter', text: 'General Pope, Longstreet is out there on our left with his whole corps.' },
         { speaker: 'pope', text: 'You are mistaken, Longstreet is not there. Attack!' },
       ],
     },
@@ -318,9 +318,11 @@ export const SECOND_BULL_RUN: Scenario = {
       id: 'longstreet_attacks',
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 12,
-      lines: [
+      lines: (s) => [
         { speaker: 'mcdowell', text: 'Longstreet is attacking on our left, with more rebels than I have ever seen! Everybody to Chinn Ridge!' },
-        { speaker: 'porter', text: 'I had two regiments of New York Zouaves on that side, in red and blue. Ten minutes later they were gone.' },
+        unit(s, 'u_warren')
+          ? { speaker: 'porter', text: 'I have only one small brigade of New York Zouaves on that side, in red and blue. The whole Texas Brigade is coming straight at them!' }
+          : { speaker: 'porter', text: 'I had two regiments of New York Zouaves on that side, in red and blue. They are gone.' },
         { speaker: 'pope', text: 'Hold Henry Hill. If we lose the hill, we lose the Stone Bridge behind it, and then the army.', places: ['Henry Hill', 'Stone Bridge'] },
       ],
     },
@@ -329,16 +331,18 @@ export const SECOND_BULL_RUN: Scenario = {
       trigger: 'afterAction',
       when: (s, ctx) => ctx?.kind === 'capture' && s.active === 'union',
       lines: [
-        { speaker: 'pope', text: 'The Deep Cut is ours! I told you that we had Jackson in a bag!' },
-        { speaker: 'jackson', text: 'We have lost the Deep Cut. Back over the ridge, and find General Longstreet.', to: 'aphill', places: ['Stony Ridge'] },
+        { speaker: 'pope', text: 'Our men are in the Deep Cut! If they capture and hold it, we have won. I told you that we had Jackson in a bag!' },
+        { speaker: 'jackson', text: 'The Yankees are in the Deep Cut. General Hill, drive them out before they capture it!', to: 'aphill', places: ['Deep Cut'] },
       ],
     },
     {
       id: 'henry_taken',
       trigger: 'afterAction',
       when: (s, ctx) => ctx?.kind === 'capture' && s.active === 'confederate',
-      lines: [
-        { speaker: 'hood', text: 'My Texans are on Henry Hill, where Jackson stood like a stone wall last summer!' },
+      lines: (s) => [
+        s.units.some((u) => (u.id === 'c_wofford' || u.id === 'c_law') && u.x === 17 && u.y === 9)
+          ? { speaker: 'hood', text: 'My men are on Henry Hill, where Jackson stood like a stone wall last summer! If we capture and hold it, we have won!' }
+          : { speaker: 'longstreet', text: 'Our men are on Henry Hill, where Jackson stood like a stone wall last summer! If they capture and hold it, we have won!' },
         { speaker: 'mcdowell', text: 'The same hill as last summer, and the same road home. I commanded our army then, and I have seen all of this before.', to: '' },
       ],
     },
@@ -363,11 +367,11 @@ export const SECOND_BULL_RUN: Scenario = {
 
   edge: {
     union: {
-      text: "Your win at Malvern Hill has brought McClellan's men home sooner: Piatt's brigade comes out from Washington and guards Henry Hill.",
+      text: "Your win at Malvern Hill has brought General McClellan's men home sooner: General Piatt's brigade comes out from Washington and guards Henry Hill.",
       unit: { id: 'u_piatt', side: 'union', type: 'infantry', name: "Piatt's Brigade", leader: 'Brig. Gen. Abram Piatt', x: 18, y: 10, hp: 80, order: { kind: 'defend', x: 17, y: 10, radius: 2 } },
     },
     confederate: {
-      text: "Your win at Malvern Hill lets Lee call in more men from the coast: Drayton's brigade is there already, and marches with Jackson.",
+      text: "Your win at Malvern Hill lets General Lee call in more men from the coast: General Drayton's brigade is there already, and marches with General Jackson.",
       unit: { id: 'c_drayton', side: 'confederate', type: 'infantry', name: "Drayton's Brigade", leader: 'Brig. Gen. Thomas Drayton', x: 3, y: 5, hp: 80, order: { kind: 'defend', x: 5, y: 6, radius: 2 } },
     },
   },
@@ -376,11 +380,12 @@ export const SECOND_BULL_RUN: Scenario = {
     union: [
       { speaker: 'pope', text: 'Headquarters in the saddle, gentlemen! We have beaten Lee. What will General McClellan say now?' },
       { speaker: 'mcdowell', text: 'That he sent you the men who did it, sir.' },
+      { speaker: 'narrator', text: "In the real battle General Pope never believed that Longstreet had come, until 25,000 Confederates struck the left end of his line. His army went back to Washington, and he lost his command." },
     ],
     confederate: [
       { speaker: 'relee', text: 'The army has won a great victory, General. Washington is thirty miles away.', to: 'longstreet' },
       { speaker: 'longstreet', text: 'Washington has too many forts, sir. But Maryland has corn in its fields and shoes in its shops.' },
-      { speaker: 'narrator', text: "Pope's army went home over the Stone Bridge in the rain, just as the Union army had after the first Battle of Bull Run. But this time it marched, and nobody ran." },
+      { speaker: 'narrator', text: "After the real battle, General Pope's army went home over the Stone Bridge in the rain, just as the Union army had after the first Battle of Bull Run. But this time it marched, and nobody ran." },
     ],
   },
 };

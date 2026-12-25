@@ -24,8 +24,8 @@ export const GAINES_MILL: Scenario = {
   title: "Gaines's Mill",
   date: 'June 27, 1862',
   blurb:
-    "McClellan's army is so close to Richmond that it can hear the church bells. Robert E. Lee has had his new command for less than a month. He has left a handful of men in front of the city, " +
-    "and has thrown everything else at the one Union corps north of the river. Fitz John Porter waits for him on a hill behind a swamp.",
+    "General McClellan's Union army is so close to Richmond, the Confederate capital, that it can hear the church bells. General Robert E. Lee has commanded the army that defends the city for less than a month. He has left a handful of men in front of the city, " +
+    "and has thrown everything else at the one Union corps north of the river. That corps is Brig. Gen. Fitz John Porter's, which waits for him on a hill behind a swamp.",
   history: GAINES_MILL_HISTORY,
   terrainNames: { river: 'Chickahominy River', ford: "Boatswain's Swamp", road: 'Road', bridge: "Alexander's Bridge" },
   width: 22,
@@ -168,21 +168,21 @@ export const GAINES_MILL: Scenario = {
 
   briefing: {
     union: [
-      'You command the V Corps, the only Union troops north of the Chickahominy River. The rest of the army is on the other side.',
+      'You are Brig. Gen. Fitz John Porter. You command the Fifth Corps, the only Union troops north of the Chickahominy River. The rest of the army is on the other side.',
       "Hold Turkey Hill. Boatswain's Swamp is in front of you, and anybody who wades through it makes an easy target.",
       'The Confederates will not all attack at the same time. Move your reserves to where they are needed.',
-      "Slocum's division comes over Alexander's Bridge on turn 5, and two more brigades on turn 12. General McClellan has sixty thousand other men south of the river. He will not send them.",
-      'VICTORY: Hold Turkey Hill for 14 turns, until it is dark, or break the Confederate army (reduce it below 15% strength after turn 8).',
-      "Capturing Gaines's Mill with infantry would also win, if you are feeling bold.",
-      'DEFEAT: Lose Turkey Hill, or fall below 13% strength.',
+      "Brig. Gen. Henry Slocum's division comes over Alexander's Bridge on turn 5, and two more brigades on turn 12. General McClellan has sixty thousand other men south of the river. He will not send them.",
+      'VICTORY: If you hold Turkey Hill for 14 turns, until it is dark, or break the Confederate army (reduce it below 15% strength after turn 8), then you have won.',
+      "If you are feeling bold, you can also win by capturing Gaines's Mill, at the left edge of the map, with infantry.",
+      'DEFEAT: If you lose Turkey Hill, or fall below 13% strength, then your corps will be driven into the river and you will lose.',
     ],
     confederate: [
-      "You command Lee's army. This is its first great battle under him, and Richmond is listening.",
-      'Take Turkey Hill, on the far side of the swamp. A. P. Hill is here already. Longstreet and D. H. Hill wait until your whole army is in line.',
-      "Jackson was supposed to be here this morning. Ewell's division comes on turn 5, the rest of Jackson's men on turn 8.",
+      "You are General Robert E. Lee. This is your first great battle with this army, and Richmond is close enough to hear it.",
+      'Take Turkey Hill, on the far side of the swamp. Maj. Gen. A. P. Hill\'s division is close to it already. Those of Maj. Gen. James Longstreet, in the bottom left, and Maj. Gen. D. H. Hill, at the top, wait until your whole army is in line.',
+      "Maj. Gen. Stonewall Jackson was supposed to be here this morning. The first of his divisions, Ewell's, comes in at the top of the map on turn 5, and the rest of his men on turn 8.",
       'One brigade at a time will not do it. Hit the whole Union line at once, and then push where it bends.',
-      'VICTORY: Capture Turkey Hill with infantry (it takes two or more turns), or break the Union army (reduce it below 13% strength).',
-      "DEFEAT: Lose Gaines's Mill, fail to win within 14 turns, or fall below 15% strength after turn 8.",
+      'VICTORY: If your infantry captures Turkey Hill (which takes two or more turns), or you break the Union army (reduce it below 13% strength), then you have won.',
+      "DEFEAT: If you lose Gaines's Mill, fail to win within 14 turns, or fall below 15% strength after turn 8, then you will lose.",
     ],
   },
 
@@ -193,8 +193,8 @@ export const GAINES_MILL: Scenario = {
       when: () => true,
       lines: [
         { speaker: 'narrator', text: "The hottest part of a hot day. South of the river a Union observer sits in the basket of a balloon, and counts the dust clouds of Lee's marching army." },
-        { speaker: 'relee', text: 'General Hill, those people are falling back to the river. Follow them up.', to: 'aphill' },
-        { speaker: 'aphill', text: 'My division will catch the Yankees before they can burn the bridges, sir.', to: 'relee', places: ["Alexander's Bridge"] },
+        { speaker: 'relee', text: 'General Hill, those people, the Union Fifth Corps, are falling back to the Chickahominy River. Take your division and follow them up.', to: 'aphill' },
+        { speaker: 'aphill', text: 'My division will catch them before they can cross and burn the bridges, sir.', to: 'relee', places: ["Alexander's Bridge"] },
         { speaker: 'porter', text: "Here come the rebels. They think that we are running away. Let them get well down into Boatswain's Swamp.", to: 'butterfield', places: ["Boatswain's Swamp"] },
       ],
     },
@@ -213,9 +213,9 @@ export const GAINES_MILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 4,
       lines: [
-        { speaker: 'aphill', text: 'I have two thousand men down in that swamp, General, and nobody is on my left.', to: 'relee', places: ["Boatswain's Swamp"] },
+        { speaker: 'aphill', text: "My division has been attacking alone, General Lee. Hundreds of my men are lying in Boatswain's Swamp, and there is nobody on my left to help them.", to: 'relee', places: ["Boatswain's Swamp"] },
         { speaker: 'relee', text: 'Where is General Jackson?' },
-        { speaker: 'dhhill', text: 'On the wrong road, sir. He never tells anybody where he is going, and this time he did not tell his guide either.' },
+        { speaker: 'dhhill', text: 'On the wrong road, sir. General Jackson never tells anybody where he is going, and this time he did not tell his guide either.' },
       ],
     },
     {
@@ -223,7 +223,7 @@ export const GAINES_MILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'porter', text: "Slocum's division is coming over the bridge. Send one of its brigades to each place where there is a hole in our line.", places: ["Alexander's Bridge"] },
+        { speaker: 'porter', text: "General Slocum's division is coming over the bridge to help us. Send one of its brigades to each place where there is a hole in our line.", places: ["Alexander's Bridge"] },
         { speaker: 'butterfield', text: 'That is three brigades, sir. I can show you more holes than that.', to: 'porter' },
       ],
     },
@@ -240,6 +240,7 @@ export const GAINES_MILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 8,
       lines: [
+        { speaker: 'narrator', text: 'General Stonewall Jackson, whose men have come all the way from the Shenandoah Valley, rides up at last. He is several hours late.' },
         { speaker: 'relee', text: 'Ah, General. I am very glad to see you. I had hoped to be with you before.', to: 'jackson' },
         { speaker: 'jackson', text: '...' },
         { speaker: 'relee', text: 'That fire is very heavy. Do you think your men can stand it?', to: 'jackson' },
@@ -262,8 +263,8 @@ export const GAINES_MILL: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 12,
       lines: [
-        { speaker: 'porter', text: 'I need help, General. Every man I have is fighting already.', to: 'mcclellan' },
-        { speaker: 'mcclellan', text: 'The rebel General Magruder is making a great deal of noise on my side of the river. I can spare you two brigades.', to: 'porter' },
+        { speaker: 'porter', text: 'I need help, General McClellan. Every man I have is fighting already.', to: 'mcclellan' },
+        { speaker: 'mcclellan', text: 'General Magruder, with the few rebels who stayed in front of Richmond, is making a great deal of noise on my side of the river. I can spare you two brigades.', to: 'porter' },
         { speaker: 'meagher', text: 'Two will do. Take off your coats, boys!' },
       ],
     },
@@ -272,6 +273,7 @@ export const GAINES_MILL: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && !!unit(s, 'u_butterfield') && unit(s, 'u_butterfield')!.hp <= 50,
       lines: [
+        { speaker: 'narrator', text: "One of General Butterfield's regiments has fired its last cartridge. The general gets off his horse, and walks up to the man who carries its flag." },
         { speaker: 'butterfield', text: 'Give me that flag! Your ammunition is never so short that you have no bayonet. Stand here with me!' },
       ],
     },
@@ -296,11 +298,11 @@ export const GAINES_MILL: Scenario = {
 
   edge: {
     union: {
-      text: "Your win at Memphis makes even McClellan a little bolder: Caldwell's brigade is already with Porter.",
+      text: "Your win at Memphis makes even General McClellan a little bolder: General Caldwell's brigade is already across the river with General Porter.",
       unit: { id: 'u_caldwell', side: 'union', type: 'infantry', name: "Richardson's 1st Brigade (Caldwell)", leader: 'Brig. Gen. John Caldwell', x: 15, y: 10, hp: 40, order: { kind: 'defend', x: 14, y: 9, radius: 2 } },
     },
     confederate: {
-      text: "Your win at Memphis lets the coast spare some men: Ripley's brigade is fit for a second day of fighting, and marches with A. P. Hill.",
+      text: "Your win at Memphis lets the coast spare some men: General Ripley's brigade is fit for a second day of fighting, and marches with A. P. Hill.",
       unit: { id: 'c_ripley', side: 'confederate', type: 'infantry', name: "D. H. Hill's 5th Brigade (Ripley)", leader: 'Brig. Gen. Roswell Ripley', x: 9, y: 1, hp: 59 },
     },
   },
@@ -310,11 +312,12 @@ export const GAINES_MILL: Scenario = {
       { speaker: 'porter', text: 'We held the hill, sir. With the rest of the army we could be in Richmond tomorrow.', to: 'mcclellan', places: ['Turkey Hill'] },
       { speaker: 'mcclellan', text: 'Splendid, splendid. How many rebels were there? Two hundred thousand?', to: 'porter' },
       { speaker: 'porter', text: 'There are a good many fewer now.', to: 'mcclellan' },
+      { speaker: 'narrator', text: 'In the real battle, the Confederates broke through at sunset and took Turkey Hill. What was left of the Fifth Corps crossed the river in the night.' },
     ],
     confederate: [
       { speaker: 'jackson', text: 'The men who carried this position were soldiers indeed.', to: 'hood', places: ['Turkey Hill'] },
       { speaker: 'hood', text: 'There are not so many of them left to thank, sir.', to: 'jackson' },
-      { speaker: 'narrator', text: 'That night McClellan gave up Richmond, and began to march away. "If I save this army now," he wired to Washington, "I owe no thanks to you."' },
+      { speaker: 'narrator', text: 'After the real battle, General McClellan gave up Richmond that same night, and began to march away. "If I save this army now," he wired to Washington, "I owe no thanks to you."' },
     ],
   },
 };
