@@ -8,9 +8,9 @@ import { everyPlace } from '../src/scenario/places';
 const places = everyPlace();
 const battles = [TUTORIAL, ...BATTLES];
 /** Battles whose places are all written up. Add a campaign here when its places are in. */
-const DONE = [TUTORIAL.id, ...['potomac-1'].flatMap((plan) => planOf(plan).battles)];
+const DONE = [TUTORIAL.id, ...['potomac-1', 'potomac-2'].flatMap((plan) => planOf(plan).battles)];
 /** Names on the maps that need no page: signs to somewhere else, and plain words. */
-const PLAIN = /^to |^(Third line|Reviewing ground|Leesburg Pike|Columbia Pike)$/i;
+const PLAIN = /^to |^(Third line|Reviewing ground|Leesburg Pike|Columbia Pike|Virginia)$/i;
 
 describe('Places', () => {
   it('have an id of their own, a place in the world and something to tell', () => {
