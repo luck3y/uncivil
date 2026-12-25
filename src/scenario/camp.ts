@@ -76,7 +76,7 @@ export const CAMP: Scenario = {
     { text: 'Potomac River', aka: ['the Potomac', 'the river'], x: 20.5, y: 10.6, area: [[20, 0, 21, 14, 'w']] },
   ],
   firstSide: 'union',
-  advanced: ['contested'], // the lesson on capturing says what the usual rules are
+  advanced: ['contested', 'dismount'], // the lessons say what the usual rules are
   turnLimit: 8,
   turnLimitWinner: 'union',
   routThreshold: { union: 0, confederate: 0 },
@@ -343,7 +343,7 @@ export const CAMP: Scenario = {
       },
       {
         title: 'Cavalry: cross and charge',
-        lines: [{ speaker: 'narrator', text: 'Cavalry moves farthest of all, but woods slow it down. It is deadly against guns and other horsemen, and suffers charging infantry in cover. In a battle it can also dismount, and take objectives on foot.' }],
+        lines: [{ speaker: 'narrator', text: 'Cavalry moves farthest of all, but woods slow it down. It is deadly against guns and other horsemen, and suffers charging infantry in cover.' }],
         hint: 'Move the 5th U.S. Cavalry across the ford to the gold tile, choose Attack, then click the Raiders.',
         task: { unit: CAVALRY, to: { x: 4, y: 12 }, target: RAIDERS },
       },
@@ -380,7 +380,7 @@ export const CAMP: Scenario = {
         title: 'Infantry: start a capture',
         lines: [
           { speaker: 'mcclellan', text: 'The crossroads is empty. Take it!' },
-          { speaker: 'narrator', text: 'In most battles you win by taking marked places. Only infantry can. Move onto one and choose Capture: each turn takes away points by its health, from 20. Move off, and the enemy begins to win them back.' },
+          { speaker: 'narrator', text: 'In most battles you win by taking marked places. Only infantry can, and cavalry on foot. Move onto one and choose Capture: each turn takes away points by its health, from 20. Move off, and the enemy begins to win them back.' },
         ],
         hint: "Move the 6th Maine onto Bailey's Cross Roads (gold outline), then choose Capture.",
         task: { unit: MAINE, to: CROSSROADS, capture: true },
@@ -392,6 +392,16 @@ export const CAMP: Scenario = {
         task: { endTurn: true },
       },
       // turn 4
+      {
+        title: 'Cavalry: dismount',
+        lines: [
+          { speaker: 'mcclellan', text: 'The cavalry has had its charge. Now let us see it fight on foot.' },
+          { speaker: 'narrator', text: 'Cavalry can ride somewhere and then dismount. That ends its turn. From the next one it fights on foot: it moves 3 tiles and hits less hard than infantry, since one man in four holds the horses, but it can take objectives.' },
+          { speaker: 'narrator', text: 'Mount up puts it back in the saddle, and takes a turn too. On horseback it cannot take a place, so dismount one turn before you need to.' },
+        ],
+        hint: 'Move the 5th U.S. Cavalry back over the ford to the gold tile. Then choose Dismount.',
+        task: { unit: CAVALRY, to: { x: 7, y: 12 }, work: 'dismount', at: { x: 7, y: 12 } },
+      },
       {
         title: 'Infantry: finish the capture',
         lines: [
