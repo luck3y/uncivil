@@ -104,6 +104,7 @@ export const CHATTANOOGA: Scenario = {
     { id: 'c_stovall', side: 'confederate', type: 'infantry', name: "Stovall's Georgians", leader: 'Brig. Gen. Marcellus Stovall', x: 16, y: 10, hp: 100, order: { kind: 'defend', x: 16, y: 10, radius: 1 } },
     { id: 'c_gibson', side: 'confederate', type: 'infantry', name: "Gibson's Louisianans", leader: 'Col. Randall Gibson', x: 16, y: 11, hp: 100, order: { kind: 'defend', x: 16, y: 11, radius: 2 } },
     { id: 'c_cobb', side: 'confederate', type: 'artillery', name: "Cobb's Guns", leader: 'Capt. Robert Cobb', x: 17, y: 7, order: { kind: 'defend', x: 17, y: 7, radius: 0 } },
+    { id: 'c_signal', side: 'confederate', type: 'signal', name: 'Signal Station, Lookout Mountain', leader: 'Signal officers of the army', x: 3, y: 13, hp: 40, order: { kind: 'hold', radius: 0 } },
   ],
 
   reinforcements: [
@@ -150,6 +151,7 @@ export const CHATTANOOGA: Scenario = {
     { turn: 6, side: 'confederate', units: [{ id: 'c_maney', side: 'confederate', type: 'infantry', name: "Maney's Tennesseans", leader: 'Brig. Gen. George Maney', x: 18, y: 4, hp: 100, order: { kind: 'defend', x: 16, y: 3, radius: 1 } }] },
     { turn: 7, side: 'confederate', units: [{ id: 'c_holtzclaw', side: 'confederate', type: 'infantry', name: "Clayton's Brigade (Holtzclaw)", leader: 'Col. James Holtzclaw', x: 16, y: 12, hp: 100, order: { kind: 'defend', x: 16, y: 13, radius: 1 } }] },
     { turn: 8, side: 'confederate', units: [{ id: 'c_cumming', side: 'confederate', type: 'infantry', name: "Cumming's Georgians", leader: 'Brig. Gen. Alfred Cumming', x: 18, y: 6, hp: 100, order: { kind: 'defend', x: 17, y: 4, radius: 2 } }] },
+    { turn: 6, side: 'union', units: [{ id: 'u_pioneers', side: 'union', type: 'engineer', name: 'Hooker\'s Pioneers', leader: 'Details from three divisions', x: 4, y: 9, hp: 50 }] },
   ],
 
   characters: [

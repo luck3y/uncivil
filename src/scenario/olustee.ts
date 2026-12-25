@@ -96,6 +96,7 @@ export const OLUSTEE: Scenario = {
     { id: 'c_gamble', side: 'confederate', type: 'artillery', name: "Gamble's Battery (Leon Light)", leader: 'Capt. Robert Gamble', x: 4, y: 9, hp: 60, order: near(7, 9, 1) },
     { id: 'c_4gacav', side: 'confederate', type: 'cavalry', name: '4th Georgia Cavalry', leader: 'Col. Duncan Clinch', x: 5, y: 3, hp: 50, order: near(7, 3, 2) },
     { id: 'c_2flcav', side: 'confederate', type: 'cavalry', name: '2nd Florida Cavalry', leader: 'Lt. Col. Abner McCormick', x: 9, y: 12, hp: 50, order: near(10, 11, 2) },
+    { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Infirmary Corps', leader: 'Surgeons of the district', x: 2, y: 12, order: { kind: 'hold', radius: 2 } },
   ],
 
   reinforcements: [
@@ -143,6 +144,7 @@ export const OLUSTEE: Scenario = {
         { id: 'c_bonaud', side: 'confederate', type: 'infantry', name: "Bonaud's Battalion", leader: 'Maj. Augustus Bonaud', x: 0, y: 9, hp: 75, order: field(2) },
       ],
     },
+    { turn: 2, side: 'union', units: [{ id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ambulances', leader: 'Surg. Adolph Majer', x: 20, y: 4, order: { kind: 'hold', radius: 2 } }] },
   ],
 
   characters: [

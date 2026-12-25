@@ -9,6 +9,35 @@ import type { ScenarioHistory } from '../engine/types';
 export const THIRD_WINCHESTER_HISTORY: ScenarioHistory = {
   times: ['11:40 AM', '12:10 PM', '12:45 PM', '1:15 PM', '2 PM', '2:45 PM', '3:15 PM', '4 PM', '4:30 PM', '5 PM', '6 PM'],
   units: {
+    u_dupont: { uncertain: true, track: [
+      { turn: 5, x: 19, y: 3, note: 'With Crook\'s corps.' },
+      { turn: 7, x: 14, y: 3, note: 'Eighteen guns beside Red Bud Run, firing over the water.' },
+    ] },
+    u_tompkins: { uncertain: true, track: [
+      { turn: 1, x: 16, y: 9, note: 'Follows the infantry up the Berryville Pike.' },
+    ] },
+    c_pegram: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 8, note: 'Across the Berryville Pike.' },
+    ] },
+    c_nelson: { uncertain: true, track: [
+      { turn: 1, x: 9, y: 9, note: 'Six guns on the hill behind Ramseur.' },
+    ] },
+    c_braxton: { uncertain: true, track: [
+      { turn: 1, x: 10, y: 6, note: 'Seven guns with no infantry around them stop a whole Union division with canister.' },
+    ] },
+    c_cook: { uncertain: true, track: [
+      { turn: 1, x: 9, y: 7, note: 'With Rodes\'s counterattack.' },
+    ] },
+    c_breathed: { uncertain: true, track: [
+      { turn: 1, x: 12, y: 2, note: 'North of Red Bud Run, firing into the side of the Union attack.' },
+    ] },
+    c_bjohnson: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 13, note: 'Holds the Senseny Road side against Wilson.' },
+    ] },
+    u_horse: { uncertain: true, track: [
+      { turn: 8, x: 6, y: 1, note: 'Down the Martinsburg Pike with Merritt.' },
+      { turn: 10, x: 5, y: 4, note: 'Unlimbers in front of Fort Collier.' },
+    ] },
     u_wheaton: { track: [{ turn: 1, x: 13, y: 11, note: 'Forward on the left of the pike, under fire from two sides.' }, { turn: 3, x: 15, y: 10, note: 'Back with the rest.' }, { turn: 8, x: 9, y: 10, note: 'Forward again.' }, { turn: 10, x: 6, y: 10, note: 'Toward the town.' }], uncertain: true },
     u_warner: { track: [{ turn: 1, x: 13, y: 10, note: 'Forward on the left of the pike.' }, { turn: 3, x: 15, y: 9, note: 'Back with the rest.' }, { turn: 8, x: 9, y: 9, note: 'Forward again.' }, { turn: 10, x: 7, y: 9, note: 'Up to the redoubt.' }], uncertain: true },
     u_emerson: { track: [{ turn: 1, x: 12, y: 9, note: 'Follows the pike, which bends to the left. The gap opens on the right.' }, { turn: 3, x: 16, y: 9, note: 'Breaks, and rallies behind the line.' }, { turn: 9, x: 9, y: 8, note: 'Forward again.' }], uncertain: true },

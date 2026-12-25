@@ -18,6 +18,21 @@ export const COLD_HARBOR_HISTORY: ScenarioHistory = {
     'June 3, 4:30 AM', 'June 3, 4:40 AM', 'June 3, 4:50 AM', 'June 3, 5:15 AM', 'June 3, 7 AM', 'June 3, 12:30 PM', 'June 3, 5 PM', 'June 3, night',
   ],
   units: {
+    c_sharpshooters: { uncertain: true, track: [
+      { turn: 1, x: 7, y: 5, note: 'In the trees behind Kershaw\'s line.' },
+    ] },
+    u_sharpshooters: { uncertain: true, track: [
+      { turn: 6, x: 20, y: 12, note: 'With Hancock\'s corps.' },
+      { turn: 8, x: 17, y: 10, note: 'In rifle pits, in front of the works.' },
+    ] },
+    c_engineers: { uncertain: true, track: [
+      { turn: 3, x: 3, y: 7, note: 'Comes up from the bridges.' },
+      { turn: 6, x: 8, y: 8, note: 'Lays out the line at the ravine, with a bend in it, so that anybody who comes up will be under fire from three sides.' },
+    ] },
+    u_coehorns: { uncertain: true, track: [
+      { turn: 6, x: 19, y: 12, note: 'With Hancock\'s corps.' },
+      { turn: 9, x: 14, y: 9, note: 'Dug in close behind the front line, lobbing shells into the Confederate trenches.' },
+    ] },
     // ---- Union: cavalry ----
     u_merritt: { track: [
       { turn: 1, x: 16, y: 7, note: "Behind fence rails, with seven-shot Spencer carbines. Keitt's attack lasts a few minutes." },

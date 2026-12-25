@@ -14,6 +14,10 @@ export const PORT_HUDSON_HISTORY: ScenarioHistory = {
   times: ['6 AM', '7 AM', '8 AM', '10 AM', '11 AM', 'noon', '1 PM', '2 PM', '2:30 PM', '3 PM', '3:30 PM', '4 PM', '5 PM', 'Night'],
   ending: { turn: 14, winner: 'confederate', detail: 'The breastworks held. The assault is over, and the siege begins.' },
   units: {
+    u_engineers: { uncertain: true, track: [
+      { turn: 1, x: 7, y: 1, note: 'Black soldiers from Louisiana. They laid the bridge over the creek for the Native Guards during the night.' },
+      { turn: 5, x: 5, y: 1, note: 'At the bridge.' },
+    ] },
     // ---- Union, north ----
     u_thomas: { track: [
       { turn: 1, x: 8, y: 3, note: 'Goes in first, down into the ravine of Little Sandy Creek.' },

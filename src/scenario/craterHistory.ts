@@ -11,6 +11,10 @@ import type { ScenarioHistory } from '../engine/types';
 export const CRATER_HISTORY: ScenarioHistory = {
   times: ['4:44 AM', '5:15 AM', '6 AM', '6:45 AM', '7:30 AM', '8 AM', '8:45 AM', '9:30 AM', '10:30 AM', '11:30 AM', '12:30 PM', '1:15 PM'],
   units: {
+    c_lamkin: { uncertain: true, track: [
+      { turn: 1, x: 7, y: 8, note: 'In the covered way behind Elliott\'s brigade.' },
+      { turn: 4, x: 8, y: 8, note: 'Two of them are carried to within twenty yards of the crater, and cannot miss.' },
+    ] },
     // ---- Union ----
     u_48th: { track: [
       { turn: 1, x: 14, y: 7, note: 'The fuse went out. Lt. Douty and Sgt. Reese crawled in and lit it again, and at 4:44 the mine went off.', blows: true },

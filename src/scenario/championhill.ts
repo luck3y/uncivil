@@ -106,6 +106,7 @@ export const CHAMPION_HILL: Scenario = {
     { id: 'c_tilghman', side: 'confederate', type: 'infantry', name: "Tilghman's Mississippians", leader: 'Brig. Gen. Lloyd Tilghman', x: 12, y: 13, hp: 86, order: { kind: 'defend', x: 12, y: 12, radius: 1 } },
     { id: 'c_cowan', side: 'confederate', type: 'artillery', name: "Loring's Guns (Cowan)", leader: 'Capt. James Cowan', x: 10, y: 13, hp: 86, order: { kind: 'hold', radius: 0 } },
     { id: 'c_wadams', side: 'confederate', type: 'cavalry', name: "Wirt Adams's Cavalry", leader: 'Col. Wirt Adams', x: 14, y: 12, hp: 52, order: { kind: 'defend', x: 12, y: 10, radius: 3 } },
+    { id: 'c_engineers', side: 'confederate', type: 'engineer', name: 'Lockett\'s Bridge Builders', leader: 'Maj. Samuel Lockett', x: 6, y: 13, hp: 55, order: { kind: 'hold', radius: 0 } },
   ],
 
   reinforcements: [

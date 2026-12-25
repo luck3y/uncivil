@@ -9,6 +9,55 @@ import type { ScenarioHistory } from '../engine/types';
 export const RESACA_HISTORY: ScenarioHistory = {
   times: ['1 PM', '1:30 PM', '2 PM', '2:30 PM', '3 PM', '4 PM', '4:30 PM', '5 PM', '5:30 PM', '6 PM', '7 PM', '8 PM'],
   units: {
+    u_bridges: { uncertain: true, track: [
+      { turn: 1, x: 6, y: 4, note: 'Shells Hindman\'s trenches from the west.' },
+    ] },
+    u_simonson: { uncertain: true, track: [
+      { turn: 1, x: 17, y: 2, note: 'Stops Stewart\'s attack with canister. The gunner who is said to have killed General Polk is in this battery.' },
+    ] },
+    c_deas: { uncertain: true, track: [
+      { turn: 1, x: 5, y: 10, note: 'In the trenches facing Wood.' },
+    ] },
+    c_manigault: { uncertain: true, track: [
+      { turn: 1, x: 6, y: 10, note: 'In the trenches facing west.' },
+    ] },
+    c_tucker: { uncertain: true, track: [
+      { turn: 1, x: 7, y: 10, note: 'In the trenches. Tucker was badly wounded here.' },
+    ] },
+    c_walthall: { uncertain: true, track: [
+      { turn: 1, x: 8, y: 10, note: 'Holds the bend in the line, under fire from two sides.' },
+    ] },
+    c_corput: { uncertain: true, track: [
+      { turn: 1, x: 12, y: 9, note: 'Four guns in a pit in front of the line. Nobody can hold them, and nobody can fetch them.' },
+    ] },
+    c_awreynolds: { uncertain: true, track: [
+      { turn: 1, x: 12, y: 10, note: 'Behind the battery.' },
+    ] },
+    c_cumming: { uncertain: true, track: [
+      { turn: 1, x: 10, y: 10, note: 'Behind the battery.' },
+    ] },
+    c_pettus: { uncertain: true, track: [
+      { turn: 1, x: 12, y: 11, note: 'In Stevenson\'s second line.' },
+    ] },
+    c_eldridge: { uncertain: true, track: [
+      { turn: 1, x: 16, y: 11, note: 'Behind Stewart\'s division.' },
+    ] },
+    c_lepolk: { uncertain: true, track: [
+      { turn: 1, x: 4, y: 11, note: 'On the left of the bend, toward Camp Creek.' },
+    ] },
+    c_lowrey: { uncertain: true, track: [
+      { turn: 1, x: 4, y: 12, note: 'On Cleburne\'s left.' },
+    ] },
+    c_featherston: { uncertain: true, track: [
+      { turn: 1, x: 15, y: 13, note: 'In reserve near the railroad.' },
+    ] },
+    c_engineers: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 12, note: 'Lays a spare bridge over the Oostanaula, out of reach of the Union guns.' },
+      { turn: 11, x: 12, y: 13, note: 'The whole army crosses in the dark, and he takes up the bridge behind it.' },
+    ] },
+    u_pontoniers: { uncertain: true, track: [
+      { turn: 1, x: 8, y: 5, note: 'With canvas boats on wagons, for the rivers between here and Atlanta. There are five.' },
+    ] },
     u_willich: { track: [
       { turn: 1, x: 5, y: 8, note: 'Forward at one o\'clock, into rifles and cannon, and back again. Willich is badly wounded.' },
       { turn: 3, x: 5, y: 6, note: 'Under cover, exchanging shots.' },

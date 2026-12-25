@@ -85,33 +85,33 @@ export const VICKSBURG: Scenario = {
 
   units: [
     // ---- Union, north: Sherman's Fifteenth Corps ----
-    { id: 'u_thayer', side: 'union', type: 'infantry', name: "Steele's 3rd Brigade (Thayer)", leader: 'Brig. Gen. John M. Thayer', x: 7, y: 0, hp: 81, order: until(7, 0, 7) },
-    { id: 'u_woods', side: 'union', type: 'infantry', name: "Steele's 2nd Brigade (Woods)", leader: 'Col. Charles R. Woods', x: 10, y: 0, hp: 81, order: until(10, 0, 7) },
+    { id: 'u_thayer', side: 'union', type: 'infantry', name: "Steele's 3rd Brigade (Thayer)", leader: 'Brig. Gen. John M. Thayer', x: 7, y: 0, hp: 79, order: until(7, 0, 7) },
+    { id: 'u_woods', side: 'union', type: 'infantry', name: "Steele's 2nd Brigade (Woods)", leader: 'Col. Charles R. Woods', x: 10, y: 0, hp: 79, order: until(10, 0, 7) },
     { id: 'u_hope', side: 'union', type: 'engineer', name: 'The Forlorn Hope', leader: '150 volunteers with ladders', x: 16, y: 3, hp: 45 },
-    { id: 'u_ewing', side: 'union', type: 'infantry', name: "Blair's 3rd Brigade (Ewing)", leader: 'Brig. Gen. Hugh Ewing', x: 16, y: 2, hp: 78 },
-    { id: 'u_gasmith', side: 'union', type: 'infantry', name: "Blair's 1st Brigade (Giles Smith)", leader: 'Col. Giles A. Smith', x: 17, y: 4, hp: 78 },
-    { id: 'u_tksmith', side: 'union', type: 'infantry', name: "Blair's 2nd Brigade (Kilby Smith)", leader: 'Col. Thomas Kilby Smith', x: 17, y: 5, hp: 81 },
-    { id: 'u_mower', side: 'union', type: 'infantry', name: "Tuttle's 2nd Brigade (Mower)", leader: 'Brig. Gen. Joseph Mower', x: 16, y: 0, hp: 81, order: until(16, 1, 4) },
-    { id: 'u_xvguns', side: 'union', type: 'artillery', name: "Sherman's Guns", leader: 'Fifteenth Corps artillery', x: 15, y: 2, hp: 81 },
+    { id: 'u_ewing', side: 'union', type: 'infantry', name: "Blair's 3rd Brigade (Ewing)", leader: 'Brig. Gen. Hugh Ewing', x: 16, y: 2, hp: 76 },
+    { id: 'u_gasmith', side: 'union', type: 'infantry', name: "Blair's 1st Brigade (Giles Smith)", leader: 'Col. Giles A. Smith', x: 17, y: 4, hp: 76 },
+    { id: 'u_tksmith', side: 'union', type: 'infantry', name: "Blair's 2nd Brigade (Kilby Smith)", leader: 'Col. Thomas Kilby Smith', x: 17, y: 5, hp: 79 },
+    { id: 'u_mower', side: 'union', type: 'infantry', name: "Tuttle's 2nd Brigade (Mower)", leader: 'Brig. Gen. Joseph Mower', x: 16, y: 0, hp: 79, order: until(16, 1, 4) },
+    { id: 'u_xvguns', side: 'union', type: 'artillery', name: "Sherman's Guns", leader: 'Fifteenth Corps artillery', x: 15, y: 2, hp: 79 },
     // ---- Union, center: McPherson's Seventeenth Corps ----
-    { id: 'u_ransom', side: 'union', type: 'infantry', name: "McArthur's 2nd Brigade (Ransom)", leader: 'Brig. Gen. Thomas Ransom', x: 17, y: 6, hp: 81 },
-    { id: 'u_jesmith', side: 'union', type: 'infantry', name: "Logan's 1st Brigade (J. E. Smith)", leader: 'Brig. Gen. John E. Smith', x: 16, y: 7, hp: 81 },
-    { id: 'u_jdstevenson', side: 'union', type: 'infantry', name: "Logan's 3rd Brigade (Stevenson)", leader: 'Brig. Gen. John D. Stevenson', x: 16, y: 8, hp: 81 },
-    { id: 'u_leggett', side: 'union', type: 'infantry', name: "Logan's 2nd Brigade (Leggett)", leader: 'Brig. Gen. Mortimer Leggett', x: 18, y: 7, hp: 81, order: until(17, 7, 4) },
-    { id: 'u_degolyer', side: 'union', type: 'artillery', name: "Logan's Guns (De Golyer)", leader: 'Capt. Samuel De Golyer', x: 17, y: 7, hp: 81 },
-    { id: 'u_sanborn', side: 'union', type: 'infantry', name: "Quinby's 1st Brigade (Sanborn)", leader: 'Col. John Sanborn', x: 18, y: 9, hp: 81, order: until(18, 9, 6) },
-    { id: 'u_boomer', side: 'union', type: 'infantry', name: "Quinby's 3rd Brigade (Boomer)", leader: 'Col. George Boomer', x: 19, y: 8, hp: 81, order: until(19, 8, 6) },
+    { id: 'u_ransom', side: 'union', type: 'infantry', name: "McArthur's 2nd Brigade (Ransom)", leader: 'Brig. Gen. Thomas Ransom', x: 17, y: 6, hp: 79 },
+    { id: 'u_jesmith', side: 'union', type: 'infantry', name: "Logan's 1st Brigade (J. E. Smith)", leader: 'Brig. Gen. John E. Smith', x: 16, y: 7, hp: 79 },
+    { id: 'u_jdstevenson', side: 'union', type: 'infantry', name: "Logan's 3rd Brigade (Stevenson)", leader: 'Brig. Gen. John D. Stevenson', x: 16, y: 8, hp: 79 },
+    { id: 'u_leggett', side: 'union', type: 'infantry', name: "Logan's 2nd Brigade (Leggett)", leader: 'Brig. Gen. Mortimer Leggett', x: 18, y: 7, hp: 79, order: until(17, 7, 4) },
+    { id: 'u_degolyer', side: 'union', type: 'artillery', name: "Logan's Guns (De Golyer)", leader: 'Capt. Samuel De Golyer', x: 17, y: 7, hp: 79 },
+    { id: 'u_sanborn', side: 'union', type: 'infantry', name: "Quinby's 1st Brigade (Sanborn)", leader: 'Col. John Sanborn', x: 18, y: 9, hp: 79, order: until(18, 9, 6) },
+    { id: 'u_boomer', side: 'union', type: 'infantry', name: "Quinby's 3rd Brigade (Boomer)", leader: 'Col. George Boomer', x: 19, y: 8, hp: 79, order: until(19, 8, 6) },
     // ---- Union, south: McClernand's Thirteenth Corps ----
-    { id: 'u_burbridge', side: 'union', type: 'infantry', name: "A. J. Smith's 1st Brigade (Burbridge)", leader: 'Brig. Gen. Stephen Burbridge', x: 17, y: 9, hp: 81 },
-    { id: 'u_benton', side: 'union', type: 'infantry', name: "Carr's 1st Brigade (Benton)", leader: 'Brig. Gen. William Benton', x: 17, y: 10, hp: 81 },
-    { id: 'u_lawler', side: 'union', type: 'infantry', name: "Carr's 2nd Brigade (Lawler)", leader: 'Brig. Gen. Michael Lawler', x: 17, y: 11, hp: 78 },
-    { id: 'u_landram', side: 'union', type: 'infantry', name: "A. J. Smith's 2nd Brigade (Landram)", leader: 'Col. William Landram', x: 18, y: 12, hp: 81 },
-    { id: 'u_keigwin', side: 'union', type: 'infantry', name: "Osterhaus's 1st Brigade (Keigwin)", leader: 'Col. James Keigwin', x: 17, y: 13, hp: 81 },
-    { id: 'u_lindsey', side: 'union', type: 'infantry', name: "Osterhaus's 2nd Brigade (Lindsey)", leader: 'Col. Daniel Lindsey', x: 18, y: 13, hp: 81 },
-    { id: 'u_xiiiguns', side: 'union', type: 'artillery', name: "McClernand's Guns", leader: 'Thirteenth Corps artillery', x: 18, y: 11, hp: 81 },
+    { id: 'u_burbridge', side: 'union', type: 'infantry', name: "A. J. Smith's 1st Brigade (Burbridge)", leader: 'Brig. Gen. Stephen Burbridge', x: 17, y: 9, hp: 79 },
+    { id: 'u_benton', side: 'union', type: 'infantry', name: "Carr's 1st Brigade (Benton)", leader: 'Brig. Gen. William Benton', x: 17, y: 10, hp: 79 },
+    { id: 'u_lawler', side: 'union', type: 'infantry', name: "Carr's 2nd Brigade (Lawler)", leader: 'Brig. Gen. Michael Lawler', x: 17, y: 11, hp: 76 },
+    { id: 'u_landram', side: 'union', type: 'infantry', name: "A. J. Smith's 2nd Brigade (Landram)", leader: 'Col. William Landram', x: 18, y: 12, hp: 79 },
+    { id: 'u_keigwin', side: 'union', type: 'infantry', name: "Osterhaus's 1st Brigade (Keigwin)", leader: 'Col. James Keigwin', x: 17, y: 13, hp: 79 },
+    { id: 'u_lindsey', side: 'union', type: 'infantry', name: "Osterhaus's 2nd Brigade (Lindsey)", leader: 'Col. Daniel Lindsey', x: 18, y: 13, hp: 79 },
+    { id: 'u_xiiiguns', side: 'union', type: 'artillery', name: "McClernand's Guns", leader: 'Thirteenth Corps artillery', x: 18, y: 11, hp: 79 },
     // ---- Union: Porter's fleet ----
-    { id: 'u_fleet', side: 'union', type: 'ironclad', name: "Porter's Ironclads", leader: 'Rear Adm. David D. Porter', x: 1, y: 14, hp: 70, order: hold(1, 13, 1) },
-    { id: 'u_mortars', side: 'union', type: 'gunboat', name: 'Mortar Boats', leader: 'Mississippi Squadron', x: 0, y: 3, hp: 55 },
+    { id: 'u_fleet', side: 'union', type: 'ironclad', name: "Porter's Ironclads", leader: 'Rear Adm. David D. Porter', x: 1, y: 14, hp: 68, order: hold(1, 13, 1) },
+    { id: 'u_mortars', side: 'union', type: 'gunboat', name: 'Mortar Boats', leader: 'Mississippi Squadron', x: 0, y: 3, hp: 53 },
 
     // ---- Confederate, north: M. L. Smith ----
     { id: 'c_vaughn', side: 'confederate', type: 'infantry', name: "Vaughn's Tennesseans", leader: 'Brig. Gen. John C. Vaughn', x: 4, y: 3, hp: 80, order: hold(5, 3, 1) },
@@ -134,6 +134,7 @@ export const VICKSBURG: Scenario = {
     { id: 'c_green', side: 'confederate', type: 'infantry', name: "Green's Brigade", leader: 'Brig. Gen. Martin Green', x: 10, y: 8, hp: 90, order: hold(12, 9, 2) },
     // ---- Confederate: the river batteries ----
     { id: 'c_river', side: 'confederate', type: 'artillery', name: 'River Batteries (Higgins)', leader: 'Col. Edward Higgins', x: 3, y: 9, hp: 85, order: hold(3, 9) },
+    { id: 'c_engineers', side: 'confederate', type: 'engineer', name: 'Lockett\'s Working Parties', leader: 'Maj. Samuel Lockett', x: 12, y: 5, hp: 55, order: { kind: 'defend', x: 12, y: 7, radius: 3 } },
   ],
 
   reinforcements: [],
@@ -295,7 +296,7 @@ export const VICKSBURG: Scenario = {
   edge: {
     union: {
       text: "Because Grant won at Champion Hill, Hovey's men have had time to catch their breath: McGinnis's brigade joins the attack on the right.",
-      unit: { id: 'u_mcginnis', side: 'union', type: 'infantry', name: "Hovey's 1st Brigade (McGinnis)", leader: 'Brig. Gen. George McGinnis', x: 19, y: 11, hp: 71 },
+      unit: { id: 'u_mcginnis', side: 'union', type: 'infantry', name: "Hovey's 1st Brigade (McGinnis)", leader: 'Brig. Gen. George McGinnis', x: 19, y: 11, hp: 69 },
     },
     confederate: {
       text: "Because you won at Champion Hill, Loring's division was not lost on the way back: Featherston's Mississippians are inside the works.",

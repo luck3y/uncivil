@@ -9,6 +9,25 @@ import type { ScenarioHistory } from '../engine/types';
 export const WESTPORT_HISTORY: ScenarioHistory = {
   times: ['Daybreak', '8 AM', '9 AM', '10 AM', '10:45 AM', '11:30 AM', 'Noon', '12:45 PM', '1:30 PM', '2:15 PM', '3 PM'],
   units: {
+    u_thurber: { uncertain: true, track: [
+      { turn: 2, x: 20, y: 7, note: 'With Pleasonton.' },
+      { turn: 5, x: 18, y: 8, note: 'Over Byram\'s Ford.' },
+    ] },
+    u_dietzler: { uncertain: true, track: [
+      { turn: 1, x: 9, y: 1, note: 'Militia, in ordinary clothes with red leaves in their hats.' },
+    ] },
+    u_grant: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 2, note: 'Topeka militia. They were cut up at the Big Blue yesterday.' },
+    ] },
+    c_mccray: { uncertain: true, track: [
+      { turn: 1, x: 10, y: 9, note: 'Behind Fagan.' },
+    ] },
+    c_pratt: { uncertain: true, track: [
+      { turn: 1, x: 15, y: 8, note: 'With Marmaduke, above Byram\'s Ford.' },
+    ] },
+    c_collins: { uncertain: true, track: [
+      { turn: 1, x: 8, y: 7, note: 'With Shelby. One of its guns bursts, and it goes on with one Parrott.' },
+    ] },
     u_jennison: { track: [{ turn: 1, x: 7, y: 5, note: 'Over the icy creek and up the ridge.' }, { turn: 2, x: 8, y: 2, note: "Thrown back by Shelby, nearly to the streets of Westport." }, { turn: 5, x: 8, y: 6, note: 'Over the creek again, and up the ridge.' }, { turn: 8, x: 9, y: 10, note: "Down Wornall's Lane after them." }] },
     u_moonlight: { track: [{ turn: 1, x: 3, y: 5, note: 'Along the Kansas line.' }, { turn: 2, x: 2, y: 2, note: 'Hit hard, and back to a bluff in Kansas.' }, { turn: 5, x: 4, y: 7, note: 'Forward again on the right.' }, { turn: 9, x: 4, y: 12, note: 'Follows Price down the state line.' }] },
     u_ford: { track: [{ turn: 1, x: 11, y: 5, note: 'Over the creek, east of the lane.' }, { turn: 2, x: 11, y: 2, note: 'Thrown back over it.' }, { turn: 5, x: 11, y: 6, note: 'Up the ridge again.' }, { turn: 8, x: 10, y: 9, note: "Past Wornall's house." }] },

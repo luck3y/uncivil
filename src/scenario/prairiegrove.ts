@@ -77,15 +77,15 @@ export const PRAIRIE_GROVE: Scenario = {
 
   units: [
     // ---- Union: Herron's division, which has walked here from Missouri ----
-    { id: 'u_orme', side: 'union', type: 'infantry', name: "Orme's Brigade", leader: 'Col. William Orme', x: 16, y: 6, hp: 79 },
-    { id: 'u_bertram', side: 'union', type: 'infantry', name: "Bertram's Brigade", leader: 'Lt. Col. Henry Bertram', x: 14, y: 5, hp: 79 },
-    { id: 'u_murphy', side: 'union', type: 'artillery', name: "Murphy's Missouri Battery", leader: 'Capt. David Murphy', x: 16, y: 5, hp: 89 },
-    { id: 'u_foust', side: 'union', type: 'artillery', name: "Foust's Missouri Battery", leader: 'Capt. Nicholas Foust', x: 14, y: 4, hp: 87 },
+    { id: 'u_orme', side: 'union', type: 'infantry', name: "Orme's Brigade", leader: 'Col. William Orme', x: 16, y: 6, hp: 81 },
+    { id: 'u_bertram', side: 'union', type: 'infantry', name: "Bertram's Brigade", leader: 'Lt. Col. Henry Bertram', x: 14, y: 5, hp: 81 },
+    { id: 'u_murphy', side: 'union', type: 'artillery', name: "Murphy's Missouri Battery", leader: 'Capt. David Murphy', x: 16, y: 5, hp: 91 },
+    { id: 'u_foust', side: 'union', type: 'artillery', name: "Foust's Missouri Battery", leader: 'Capt. Nicholas Foust', x: 14, y: 4, hp: 89 },
 
     // ---- Union: Huston's division, behind it ----
-    { id: 'u_jgclark', side: 'union', type: 'infantry', name: "Clark's Brigade (26th Indiana)", leader: 'Col. John G. Clark', x: 18, y: 5, hp: 75 },
-    { id: 'u_dye', side: 'union', type: 'infantry', name: "Dye's Brigade (37th Illinois)", leader: 'Col. William Dye', x: 18, y: 4, hp: 77 },
-    { id: 'u_mlharrison', side: 'union', type: 'cavalry', name: 'Loyal Arkansas Cavalry (Harrison)', leader: 'Col. M. La Rue Harrison', x: 18, y: 7, hp: 51 },
+    { id: 'u_jgclark', side: 'union', type: 'infantry', name: "Clark's Brigade (26th Indiana)", leader: 'Col. John G. Clark', x: 18, y: 5, hp: 76 },
+    { id: 'u_dye', side: 'union', type: 'infantry', name: "Dye's Brigade (37th Illinois)", leader: 'Col. William Dye', x: 18, y: 4, hp: 79 },
+    { id: 'u_mlharrison', side: 'union', type: 'cavalry', name: 'Loyal Arkansas Cavalry (Harrison)', leader: 'Col. M. La Rue Harrison', x: 18, y: 7, hp: 52 },
 
     // ---- Confederate: Shoup's division, on the ridge by the Borden house ----
     { id: 'c_fagan', side: 'confederate', type: 'infantry', name: "Fagan's Arkansans", leader: 'Brig. Gen. James Fagan', x: 12, y: 8, hp: 83, order: until(12, 8, 4, 1) },
@@ -103,6 +103,8 @@ export const PRAIRIE_GROVE: Scenario = {
     { id: 'c_shaver', side: 'confederate', type: 'infantry', name: "Shaver's Arkansans", leader: 'Col. Robert Shaver', x: 6, y: 10, hp: 77, order: until(6, 10, 6, 1) },
     { id: 'c_tilden', side: 'confederate', type: 'artillery', name: "Tilden's Missouri Battery", leader: 'Capt. Charles Tilden', x: 7, y: 10, hp: 73, order: hold(7, 10, 1) },
     { id: 'c_roane', side: 'confederate', type: 'infantry', name: "Roane's Texans, dismounted", leader: 'Brig. Gen. John Roane', x: 8, y: 12, hp: 65, order: until(8, 12, 6, 1) },
+    { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ambulances of the Third Division', leader: 'Surgeons of the division', x: 18, y: 6, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Field Hospital at the Church', leader: 'Surgeons of the corps', x: 9, y: 12, order: { kind: 'hold', radius: 2 } },
   ],
 
   reinforcements: [
@@ -110,24 +112,24 @@ export const PRAIRIE_GROVE: Scenario = {
       turn: 5,
       side: 'union',
       units: [
-        { id: 'u_wickersham', side: 'union', type: 'cavalry', name: "Wickersham's Cavalry", leader: 'Col. Dudley Wickersham', x: 0, y: 3, hp: 83 },
+        { id: 'u_wickersham', side: 'union', type: 'cavalry', name: "Wickersham's Cavalry", leader: 'Col. Dudley Wickersham', x: 0, y: 3, hp: 85 },
       ],
     },
     {
       turn: 6,
       side: 'union',
       units: [
-        { id: 'u_weer', side: 'union', type: 'infantry', name: "Weer's Kansans", leader: 'Col. William Weer', x: 0, y: 3, hp: 85 },
-        { id: 'u_cloud', side: 'union', type: 'infantry', name: "Cloud's Kansans", leader: 'Col. William Cloud', x: 0, y: 4, hp: 85 },
-        { id: 'u_wattles', side: 'union', type: 'infantry', name: '1st Indian Home Guard (Wattles)', leader: 'Lt. Col. Stephen Wattles', x: 0, y: 5, hp: 73 },
-        { id: 'u_rabb', side: 'union', type: 'artillery', name: "Rabb's 2nd Indiana Battery", leader: 'Capt. John Rabb', x: 0, y: 2, hp: 89 },
+        { id: 'u_weer', side: 'union', type: 'infantry', name: "Weer's Kansans", leader: 'Col. William Weer', x: 0, y: 3, hp: 87 },
+        { id: 'u_cloud', side: 'union', type: 'infantry', name: "Cloud's Kansans", leader: 'Col. William Cloud', x: 0, y: 4, hp: 87 },
+        { id: 'u_wattles', side: 'union', type: 'infantry', name: '1st Indian Home Guard (Wattles)', leader: 'Lt. Col. Stephen Wattles', x: 0, y: 5, hp: 74 },
+        { id: 'u_rabb', side: 'union', type: 'artillery', name: "Rabb's 2nd Indiana Battery", leader: 'Capt. John Rabb', x: 0, y: 2, hp: 91 },
       ],
     },
     {
       turn: 7,
       side: 'union',
       units: [
-        { id: 'u_tenney', side: 'union', type: 'artillery', name: "Tenney's Kansas Battery", leader: 'Lt. Marcus Tenney', x: 0, y: 3, hp: 87 },
+        { id: 'u_tenney', side: 'union', type: 'artillery', name: "Tenney's Kansas Battery", leader: 'Lt. Marcus Tenney', x: 0, y: 3, hp: 89 },
       ],
     },
   ],
@@ -289,7 +291,7 @@ export const PRAIRIE_GROVE: Scenario = {
   edge: {
     union: {
       text: "Because Perryville was won and Kentucky is safe, Curtis can spare more men from Missouri: the 94th Illinois is up with Herron.",
-      unit: { id: 'u_mcnulta', side: 'union', type: 'infantry', name: "94th Illinois (McNulta)", leader: 'Lt. Col. John McNulta', x: 17, y: 4, hp: 60 },
+      unit: { id: 'u_mcnulta', side: 'union', type: 'infantry', name: "94th Illinois (McNulta)", leader: 'Lt. Col. John McNulta', x: 17, y: 4, hp: 61 },
     },
     confederate: {
       text: "Because Perryville was won, the Union is looking the other way, and nobody missed the men at Reed's Mountain: Monroe's Arkansas cavalry has come back to the ridge.",

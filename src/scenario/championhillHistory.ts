@@ -17,6 +17,10 @@ export const CHAMPION_HILL_HISTORY: ScenarioHistory = {
     'May 16, 2 PM', 'May 16, 2:30 PM', 'May 16, 3 PM', 'May 16, 3:30 PM', 'May 16, 4:30 PM', 'May 16, 5:30 PM', 'May 16, 7 PM', 'May 16, 8 PM',
   ],
   units: {
+    c_engineers: { track: [
+      { turn: 1, x: 6, y: 13, note: 'The Raymond Road bridge washed away on Thursday. Lockett has just built it again.' },
+      { turn: 11, x: 3, y: 11, note: 'Keeps the crossing open for the retreat.' },
+    ] },
     // ---- Union: Hovey ----
     u_mcginnis: { track: [
       { turn: 1, x: 13, y: 3, note: 'Marches past the Champion house. Mrs. Champion and her children go down to the cellar.' },

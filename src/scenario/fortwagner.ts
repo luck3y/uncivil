@@ -99,6 +99,8 @@ export const FORT_WAGNER: Scenario = {
     { id: 'c_southface', side: 'confederate', type: 'artillery', name: 'Guns of the Land Face', leader: 'Capt. William Buckner', x: 8, y: 8, hp: 86, order: guard(8, 8) },
     { id: 'c_seaface', side: 'confederate', type: 'artillery', name: 'Guns of the Sea Face', leader: 'Lt. Col. J. C. Simkins', x: 6, y: 4, hp: 58, order: guard(6, 4) },
     { id: 'c_creekguns', side: 'confederate', type: 'artillery', name: "Two Guns by Vincent's Creek", leader: 'Capt. W. L. DePass', x: 8, y: 10, hp: 63, order: guard(8, 10) },
+    { id: 'u_mortars', side: 'union', type: 'mortar', name: 'Siege Mortars', leader: '3rd Rhode Island Heavy Artillery', x: 17, y: 8, hp: 45, order: { kind: 'defend', x: 15, y: 7, radius: 2 } },
+    { id: 'u_engineers', side: 'union', type: 'engineer', name: '1st New York Engineers', leader: 'Col. Edward Serrell', x: 17, y: 5, hp: 50 },
   ],
 
   reinforcements: [

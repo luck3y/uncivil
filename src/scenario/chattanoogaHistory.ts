@@ -17,6 +17,15 @@ export const CHATTANOOGA_HISTORY: ScenarioHistory = {
     'Nov 25, 10 AM', 'Nov 25, noon', 'Nov 25, 1:30 PM', 'Nov 25, 3 PM', 'Nov 25, 3:45 PM', 'Nov 25, 5 PM', 'Nov 25, 6 PM',
   ],
   units: {
+    u_pioneers: { uncertain: true, track: [
+      { turn: 6, x: 4, y: 10, note: 'Down from Lookout Mountain.' },
+      { turn: 8, x: 6, y: 12, note: 'The bridge over Chattanooga Creek is burned, and it takes them more than three hours to build another.' },
+      { turn: 11, x: 11, y: 14, note: 'At Rossville Gap.' },
+    ] },
+    c_signal: { uncertain: true, track: [
+      { turn: 1, x: 3, y: 13, note: 'For two months it has read every Union flag in the valley. Today there is a cloud around the mountain, and it can read nothing.' },
+      { turn: 7, x: 16, y: 13, note: 'Comes down in the night with the rest.' },
+    ] },
     // ---- Union: Wood's and Sheridan's divisions ----
     u_hazen: { track: [
       { turn: 1, x: 9, y: 6, note: 'Drums beat and flags fly as if on parade. Then the line starts to run.' },

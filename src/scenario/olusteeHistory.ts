@@ -12,6 +12,13 @@ import type { ScenarioHistory } from '../engine/types';
 export const OLUSTEE_HISTORY: ScenarioHistory = {
   times: ['February 20, 1:30 PM', '2:30 PM', '3 PM', '3:30 PM', '4 PM', '4:30 PM', '5 PM', '5:20 PM', '5:40 PM', '6 PM', '6:30 PM'],
   units: {
+    c_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 2, y: 12, note: 'At Olustee Station, where the trains can take the wounded to Lake City.' },
+    ] },
+    u_ambulance: { track: [
+      { turn: 2, x: 20, y: 4, note: 'On the Lake City Road.' },
+      { turn: 9, x: 20, y: 3, note: 'Majer sends the wounded Black soldiers off first, because he knows what will happen to them if they are caught.' },
+    ] },
     u_7ct: { track: [
       { turn: 1, x: 8, y: 8, note: 'In front as skirmishers, with seven-shot Spencer carbines.' },
       { turn: 2, x: 7, y: 8, note: "Finds Colquitt's line, and stops." },

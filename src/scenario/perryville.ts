@@ -107,6 +107,7 @@ export const PERRYVILLE: Scenario = {
     // ---- Confederate: in front of the town ----
     { id: 'c_powel', side: 'confederate', type: 'infantry', name: "Anderson's 3rd Brigade (Powel)", leader: 'Col. Samuel Powel', x: 15, y: 12, hp: 96, order: { kind: 'defend', x: 15, y: 11, radius: 1, untilTurn: 6 } },
     { id: 'c_wheeler', side: 'confederate', type: 'cavalry', name: "Wheeler's Cavalry", leader: 'Col. Joseph Wheeler', x: 16, y: 13, hp: 96, order: { kind: 'defend', x: 17, y: 12, radius: 1 } },
+    { id: 'u_signal', side: 'union', type: 'signal', name: 'Signal Station', leader: 'Capt. Jesse Merrill', x: 11, y: 8, hp: 40, order: { kind: 'hold', radius: 0 } },
   ],
 
   reinforcements: [

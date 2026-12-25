@@ -111,6 +111,7 @@ export const NEW_MARKET: Scenario = {
     { id: 'u_ewing', side: 'union', type: 'artillery', name: "Ewing's Battery, West Virginia Artillery", leader: 'Capt. Chatham Ewing', x: 13, y: 4, hp: 55, order: line(13, 3) },
     // ---- Union: Stahel's cavalry, by the pike ----
     { id: 'u_tibbits', side: 'union', type: 'cavalry', name: "Tibbits's New York Cavalry", leader: 'Col. William Tibbits', x: 14, y: 2, hp: 64, order: line(14, 3, 2) },
+    { id: 'u_signal', side: 'union', type: 'signal', name: 'Signal Station, Bushong\'s Hill', leader: 'Signal officers of the department', x: 4, y: 4, hp: 40, order: { kind: 'hold', radius: 0 } },
   ],
 
   reinforcements: [

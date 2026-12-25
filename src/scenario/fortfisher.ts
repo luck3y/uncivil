@@ -99,19 +99,21 @@ export const FORT_FISHER: Scenario = {
     { id: 'u_47ny', side: 'union', type: 'infantry', name: '47th and 48th New York', leader: 'Capt. Joseph McDonald', x: 1, y: 9, hp: 62 },
 
     // ---- Confederate: the garrison on the land face ----
-    { id: 'c_36nc', side: 'confederate', type: 'infantry', name: "36th North Carolina, Lamb's Own", leader: 'Maj. James M. Stevenson', x: 10, y: 6, hp: 94, order: hold(10, 6, 1) },
-    { id: 'c_40nc', side: 'confederate', type: 'infantry', name: '40th North Carolina', leader: 'Capt. George Buchan', x: 10, y: 9, hp: 89, order: hold(9, 9, 1) },
-    { id: 'c_1ncbn', side: 'confederate', type: 'infantry', name: '1st North Carolina Heavy Artillery, with Muskets', leader: 'Capt. John Dickson', x: 10, y: 8, hp: 81, order: hold(9, 8, 1) },
-    { id: 'c_13nc', side: 'confederate', type: 'artillery', name: 'Guns by the River Gate', leader: 'Capt. Zachariah Adams', x: 9, y: 10, hp: 81, order: hold(9, 10) },
-    { id: 'c_landguns', side: 'confederate', type: 'artillery', name: 'Guns of the Land Face', leader: 'Capt. Kinchen Braddy', x: 9, y: 7, hp: 92, order: hold(9, 7) },
-    { id: 'c_bastion', side: 'confederate', type: 'artillery', name: 'Guns of the Northeast Bastion', leader: 'Lt. William Mayo', x: 9, y: 4, hp: 92, order: hold(9, 4) },
-    { id: 'c_10nc', side: 'confederate', type: 'infantry', name: '10th North Carolina, by the Bastion', leader: 'Maj. James Reilly', x: 9, y: 5, hp: 87, order: hold(9, 5, 1) },
+    { id: 'c_36nc', side: 'confederate', type: 'infantry', name: "36th North Carolina, Lamb's Own", leader: 'Maj. James M. Stevenson', x: 10, y: 6, hp: 97, order: hold(10, 6, 1) },
+    { id: 'c_40nc', side: 'confederate', type: 'infantry', name: '40th North Carolina', leader: 'Capt. George Buchan', x: 10, y: 9, hp: 92, order: hold(9, 9, 1) },
+    { id: 'c_1ncbn', side: 'confederate', type: 'infantry', name: '1st North Carolina Heavy Artillery, with Muskets', leader: 'Capt. John Dickson', x: 10, y: 8, hp: 83, order: hold(9, 8, 1) },
+    { id: 'c_13nc', side: 'confederate', type: 'artillery', name: 'Guns by the River Gate', leader: 'Capt. Zachariah Adams', x: 9, y: 10, hp: 83, order: hold(9, 10) },
+    { id: 'c_landguns', side: 'confederate', type: 'artillery', name: 'Guns of the Land Face', leader: 'Capt. Kinchen Braddy', x: 9, y: 7, hp: 95, order: hold(9, 7) },
+    { id: 'c_bastion', side: 'confederate', type: 'artillery', name: 'Guns of the Northeast Bastion', leader: 'Lt. William Mayo', x: 9, y: 4, hp: 95, order: hold(9, 4) },
+    { id: 'c_10nc', side: 'confederate', type: 'infantry', name: '10th North Carolina, by the Bastion', leader: 'Maj. James Reilly', x: 9, y: 5, hp: 90, order: hold(9, 5, 1) },
 
     // ---- Confederate: the sea face, and the tip ----
-    { id: 'c_seaguns', side: 'confederate', type: 'artillery', name: 'Guns of the Sea Face', leader: 'Capt. William Swain', x: 13, y: 4, hp: 81, order: hold(13, 4) },
-    { id: 'c_mound', side: 'confederate', type: 'artillery', name: 'The Mound Battery', leader: 'Capt. Daniel Munn', x: 17, y: 4, hp: 78, order: hold(17, 4) },
-    { id: 'c_buchanan', side: 'confederate', type: 'artillery', name: 'Battery Buchanan, Confederate Navy', leader: 'Capt. Robert Chapman', x: 20, y: 9, hp: 78, order: hold(20, 9) },
-    { id: 'c_cmarines', side: 'confederate', type: 'infantry', name: 'Confederate Marines and Sailors', leader: 'Capt. Alfred Van Benthuysen', x: 14, y: 8, hp: 68, order: hold(15, 8, 1) },
+    { id: 'c_seaguns', side: 'confederate', type: 'artillery', name: 'Guns of the Sea Face', leader: 'Capt. William Swain', x: 13, y: 4, hp: 83, order: hold(13, 4) },
+    { id: 'c_mound', side: 'confederate', type: 'artillery', name: 'The Mound Battery', leader: 'Capt. Daniel Munn', x: 17, y: 4, hp: 80, order: hold(17, 4) },
+    { id: 'c_buchanan', side: 'confederate', type: 'artillery', name: 'Battery Buchanan, Confederate Navy', leader: 'Capt. Robert Chapman', x: 20, y: 9, hp: 80, order: hold(20, 9) },
+    { id: 'c_cmarines', side: 'confederate', type: 'infantry', name: 'Confederate Marines and Sailors', leader: 'Capt. Alfred Van Benthuysen', x: 14, y: 8, hp: 70, order: hold(15, 8, 1) },
+    { id: 'u_engineers', side: 'union', type: 'engineer', name: 'Curtis\'s Axmen', leader: 'Volunteers with axes', x: 6, y: 9, hp: 45 },
+    { id: 'u_60sharps', side: 'union', type: 'sharpshooter', name: 'Curtis\'s Sharpshooters', leader: 'With Spencer repeaters', x: 7, y: 8, hp: 45 },
   ],
 
   reinforcements: [
@@ -119,7 +121,7 @@ export const FORT_FISHER: Scenario = {
       turn: 2,
       side: 'confederate',
       units: [
-        { id: 'c_21sc', side: 'confederate', type: 'infantry', name: '21st South Carolina', leader: 'Col. Robert Graham', x: 21, y: 8, hp: 83, order: { kind: 'defend', x: 12, y: 8, radius: 2 } },
+        { id: 'c_21sc', side: 'confederate', type: 'infantry', name: '21st South Carolina', leader: 'Col. Robert Graham', x: 21, y: 8, hp: 85, order: { kind: 'defend', x: 12, y: 8, radius: 2 } },
       ],
     },
     {
@@ -294,7 +296,7 @@ export const FORT_FISHER: Scenario = {
     },
     confederate: {
       text: 'Because Hood won at Nashville, even General Bragg feels hopeful, and has let another regiment go: the 25th South Carolina is already in the fort.',
-      unit: { id: 'c_25sc', side: 'confederate', type: 'infantry', name: '25th South Carolina', leader: 'Capt. James Carson', x: 12, y: 9, hp: 64, order: hold(11, 9, 2) },
+      unit: { id: 'c_25sc', side: 'confederate', type: 'infantry', name: '25th South Carolina', leader: 'Capt. James Carson', x: 12, y: 9, hp: 66, order: hold(11, 9, 2) },
     },
   },
 

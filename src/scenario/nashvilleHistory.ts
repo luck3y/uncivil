@@ -18,6 +18,15 @@ export const NASHVILLE_HISTORY: ScenarioHistory = {
     'Dec 16, 6 AM', '8 AM', 'Noon', '3 PM', '3:15 PM', '3:45 PM', '4:15 PM',
   ],
   units: {
+    u_horse: { uncertain: true, track: [
+      { turn: 1, x: 1, y: 3, note: 'Rides with Wilson\'s cavalry around the Confederate left.' },
+      { turn: 4, x: 2, y: 7, note: 'Turns on the redoubts.' },
+      { turn: 9, x: 5, y: 12, note: 'South of Shy\'s Hill, firing into the backs of its defenders.' },
+    ] },
+    c_engineers: { uncertain: true, track: [
+      { turn: 1, x: 5, y: 9, note: 'Foster laid out five little forts on Hood\'s left. The ground is frozen, and two of them are not finished.' },
+      { turn: 5, x: 7, y: 10, note: 'Back to the new line in the hills.' },
+    ] },
     // ---- Union: Steedman ----
     u_morgan: { track: [
       { turn: 1, x: 18, y: 4, note: 'Out of the works in the fog. Few of these men have been in a battle before.' },

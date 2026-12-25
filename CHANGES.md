@@ -2,6 +2,12 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.6.1
+
+- More units in 24 battles from Corinth on: engineers in fourteen, such as Vicksburg, Stones River, Atlanta and Franklin, signal stations at Perryville, Chattanooga, Kennesaw Mountain, New Market and Cedar Creek, and ambulances at Stones River, Olustee and Prairie Grove
+- Mortars at Spotsylvania, Cold Harbor, the Crater and Fort Wagner. They shoot over cover, so trenches protect less there
+- Sharpshooters at Kennesaw Mountain, in the Wilderness and at Second Fort Fisher, and horse artillery at Third Winchester and Bentonville
+
 ## 0.6.0
 
 - More units in the first campaign of both eastern armies, for more ways to fight: engineers at Bull Run, Seven Pines and Gaines's Mill, signal stations at Bull Run, Malvern Hill and Second Bull Run, horse artillery at Gaines's Mill, Berdan's Sharpshooters at Second Bull Run, and ambulances in four of the battles

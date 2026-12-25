@@ -102,6 +102,7 @@ export const BENTONVILLE: Scenario = {
     { id: 'c_clayton', side: 'confederate', type: 'infantry', name: "Clayton's Division", leader: 'Maj. Gen. Henry Clayton', x: 10, y: 4, hp: 72, order: hidden(10, 6) },
     { id: 'c_smith', side: 'confederate', type: 'infantry', name: "Cleburne's old Division (Smith)", leader: 'Brig. Gen. James A. Smith', x: 9, y: 4, hp: 72, order: hidden(9, 6) },
     { id: 'c_kenan', side: 'confederate', type: 'infantry', name: "Bate's Division (Kenan)", leader: 'Col. Daniel Kenan', x: 10, y: 5, hp: 60, order: hidden(9, 6) },
+    { id: 'c_earle', side: 'confederate', type: 'horse', name: 'Hampton\'s Horse Artillery', leader: 'Capt. William Earle', x: 14, y: 7, hp: 50, order: { kind: 'defend', x: 14, y: 7, radius: 1 } },
   ],
 
   reinforcements: [

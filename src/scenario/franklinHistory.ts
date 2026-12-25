@@ -19,6 +19,15 @@ export const FRANKLIN_HISTORY: ScenarioHistory = {
     '5:30 PM', '6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11:30 PM',
   ],
   units: {
+    c_morton: { uncertain: true, track: [
+      { turn: 1, x: 19, y: 13, note: 'With Forrest, on the right.' },
+      { turn: 3, x: 18, y: 11, note: 'Fires on Fort Granger over the river.' },
+    ] },
+    u_engineers: { track: [
+      { turn: 1, x: 12, y: 3, note: 'No pontoons have come, so they lay planks on the railroad bridge, and mend the wagon bridge that was burned.' },
+      { turn: 3, x: 12, y: 2, note: 'The wagons begin to cross.' },
+      { turn: 13, x: 14, y: 1, note: 'Fires both bridges behind the army.' },
+    ] },
     // ---- Union: Wagner ----
     u_lane: { track: [
       { turn: 1, x: 9, y: 9, note: 'Left in front to watch the enemy. The orders to come in are late, and not clear.' },

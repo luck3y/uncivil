@@ -13,6 +13,10 @@ export const NEW_MARKET_HISTORY: ScenarioHistory = {
   ],
   ending: { turn: 11, winner: 'confederate', detail: "Sigel's line has gone back to Rude's Hill, and leaves five guns on the field." },
   units: {
+    u_signal: { uncertain: true, track: [
+      { turn: 1, x: 4, y: 4, note: 'Sends General Sigel news that he does not believe.' },
+      { turn: 9, x: 9, y: 1, note: 'Gone with the rest.' },
+    ] },
     // ---- Confederate: Wharton's brigade ----
     c_51va: { track: [
       { turn: 1, x: 5, y: 12, note: "Down the front of Shirley's Hill at a run, before the Union guns can find the range." },

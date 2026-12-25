@@ -9,6 +9,28 @@ import type { ScenarioHistory } from '../engine/types';
 export const PRAIRIE_GROVE_HISTORY: ScenarioHistory = {
   times: ['Noon', '1 PM', '1:30 PM', '2 PM', '2:30 PM', '2:50 PM', '3:15 PM', '3:45 PM', '4:15 PM', '4:45 PM', '5:15 PM', 'Dark'],
   units: {
+    c_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 9, y: 12, note: 'In the church. By night every house for miles is full.' },
+    ] },
+    u_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 18, y: 6, note: 'Herron has marched 110 miles in three days, and has left half his men along the road.' },
+    ] },
+    u_mlharrison: { uncertain: true, track: [
+      { turn: 1, x: 18, y: 7, note: 'Arkansans who are for the Union. At dawn Marmaduke chased them for miles.' },
+      { turn: 5, x: 20, y: 6, note: 'Behind the river.' },
+    ] },
+    c_blocher: { uncertain: true, track: [
+      { turn: 1, x: 13, y: 8, note: 'By the Borden house. The Union infantry takes its guns, and loses them again.' },
+    ] },
+    c_west: { uncertain: true, track: [
+      { turn: 1, x: 10, y: 9, note: 'Behind the ridge.' },
+    ] },
+    c_bledsoe: { uncertain: true, track: [
+      { turn: 1, x: 15, y: 9, note: 'With Marmaduke.' },
+    ] },
+    c_tilden: { uncertain: true, track: [
+      { turn: 1, x: 7, y: 10, note: 'On Frost\'s side of the hill.' },
+    ] },
     u_orme: { track: [{ turn: 1, x: 16, y: 6, note: 'In the corn below the ridge, while the guns fire for an hour.' }, { turn: 3, x: 14, y: 8, note: 'The 19th Iowa goes up through the orchard behind Bertram, and loses half its men.' }, { turn: 4, x: 16, y: 6, note: 'Back to the guns.' }] },
     u_bertram: { track: [{ turn: 1, x: 14, y: 6, note: 'Below the Borden house.' }, { turn: 3, x: 13, y: 8, note: "The 20th Wisconsin takes Blocher's battery, and cannot keep it. Bertram is wounded." }, { turn: 4, x: 14, y: 5, note: 'Back to the guns.' }] },
     u_jgclark: { track: [{ turn: 1, x: 17, y: 5, note: 'Comes up behind Herron.' }, { turn: 5, x: 12, y: 8, note: 'The 26th Indiana tries the same hill, with the same result.' }, { turn: 6, x: 13, y: 6, note: 'Back again.' }] },

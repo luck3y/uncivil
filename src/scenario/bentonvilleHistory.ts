@@ -12,6 +12,10 @@ import type { ScenarioHistory } from '../engine/types';
 export const BENTONVILLE_HISTORY: ScenarioHistory = {
   times: ['March 19, 10 AM', 'Noon', '3 PM', '3:30 PM', '4 PM', '4:30 PM', '5 PM', '5:30 PM', '6 PM', '6:30 PM', '7 PM', '8 PM'],
   units: {
+    c_earle: { track: [
+      { turn: 1, x: 14, y: 7, note: 'Holds the gap in the middle of the line with two batteries and no infantry, until Hardee comes.' },
+      { turn: 5, x: 14, y: 5, note: 'Goes forward with the attack.' },
+    ] },
     u_hobart: { track: [
       { turn: 1, x: 10, y: 8, note: 'Toward the Cole plantation, against what is thought to be cavalry.' },
       { turn: 4, x: 6, y: 8, note: 'Broken by the charge out of the woods, and back about a mile.' },

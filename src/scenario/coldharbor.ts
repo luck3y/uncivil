@@ -142,6 +142,7 @@ export const COLD_HARBOR: Scenario = {
         { id: 'c_king', side: 'confederate', type: 'artillery', name: "Breckinridge's Guns (King)", leader: 'Lt. Col. J. Floyd King', x: 7, y: 14, order: { kind: 'defend', x: 10, y: 12, radius: 1 } },
       ],
     },
+    { turn: 6, side: 'union', units: [{ id: 'u_coehorns', side: 'union', type: 'mortar', name: 'Coehorn Mortars', leader: '15th New York Heavy Artillery', x: 19, y: 13, hp: 50 }] },
   ],
 
   characters: [

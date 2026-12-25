@@ -136,6 +136,7 @@ export const PORT_HUDSON: Scenario = {
     // ---- Confederate: the river batteries ----
     { id: 'c_demoralizer', side: 'confederate', type: 'artillery', name: 'Battery 4 (the Demoralizer)', leader: 'Lt. Col. Paul de Gournay', x: 4, y: 6, hp: 95, order: hold(4, 6) },
     { id: 'c_river', side: 'confederate', type: 'artillery', name: 'River Batteries (Merchant)', leader: 'Maj. Anderson Merchant', x: 4, y: 9, hp: 85, order: hold(4, 9) },
+    { id: 'u_engineers', side: 'union', type: 'engineer', name: '1st Louisiana Engineers', leader: 'Col. Justin Hodge', x: 7, y: 1, hp: 55 },
   ],
 
   reinforcements: [

@@ -17,6 +17,10 @@ export const ATLANTA_HISTORY: ScenarioHistory = {
     'July 22, 3:30 PM', 'July 22, 4 PM', 'July 22, 4:30 PM', 'July 22, 5 PM', 'July 22, 5:30 PM', 'July 22, 6:30 PM', 'July 22, 8 PM',
   ],
   units: {
+    u_engineers: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 8, note: 'Turning the Confederate trenches on Bald Hill round to face Atlanta.' },
+      { turn: 4, x: 9, y: 7, note: 'By afternoon the men on the hill are fighting from one side of the trench, and then from the other.' },
+    ] },
     // ---- Union: Logan's Fifteenth Corps ----
     u_msmith: { uncertain: true, track: [
       { turn: 1, x: 8, y: 1, note: 'The north end of the corps, in trenches facing the city.' },

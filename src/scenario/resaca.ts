@@ -118,6 +118,8 @@ export const RESACA: Scenario = {
     // ---- Confederate: Hardee's corps, facing Camp Creek ----
     { id: 'c_lepolk', side: 'confederate', type: 'infantry', name: "Polk's Brigade", leader: 'Brig. Gen. Lucius Polk', x: 4, y: 11, hp: 75, order: hold(4, 11) },
     { id: 'c_lowrey', side: 'confederate', type: 'infantry', name: "Lowrey's Brigade", leader: 'Brig. Gen. Mark P. Lowrey', x: 4, y: 12, hp: 77, order: hold(4, 12, 1) },
+    { id: 'u_pontoniers', side: 'union', type: 'engineer', name: '58th Indiana, Pontoniers', leader: 'Col. George P. Buell', x: 8, y: 5, hp: 55 },
+    { id: 'c_engineers', side: 'confederate', type: 'engineer', name: 'Engineer Troops', leader: 'Lt. Col. Stephen Presstman', x: 11, y: 12, hp: 55, order: { kind: 'defend', x: 11, y: 10, radius: 2 } },
   ],
 
   reinforcements: [

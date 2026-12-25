@@ -19,6 +19,12 @@ export const KENNESAW_HISTORY: ScenarioHistory = {
     { turn: 6, x: 9, y: 10 },
   ],
   units: {
+    u_66il: { uncertain: true, track: [
+      { turn: 1, x: 9, y: 3, note: 'Skirmishes at the foot of the mountain. A Henry costs three months of a private\'s pay.' },
+    ] },
+    c_signal: { uncertain: true, track: [
+      { turn: 1, x: 12, y: 1, note: 'On the summit, with a view of the whole Union army. The Union signal officers have broken its code, and read along.' },
+    ] },
     // ---- Union: McPherson ----
     u_force: { uncertain: true, track: [
       { turn: 1, x: 8, y: 1, note: "Blair's corps shows itself in front of the mountain, to keep the men on top from going anywhere else." },

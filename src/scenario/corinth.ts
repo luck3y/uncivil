@@ -76,15 +76,15 @@ export const CORINTH: Scenario = {
 
   units: [
     // ---- Union: McKean's division, on the left ----
-    { id: 'u_oliver', side: 'union', type: 'infantry', name: "McKean's 2nd Brigade (Oliver)", leader: 'Col. John Oliver', x: 4, y: 6, hp: 80, order: { kind: 'hold', radius: 1 } },
-    { id: 'u_mcarthur', side: 'union', type: 'infantry', name: "McKean's 1st Brigade (McArthur)", leader: 'Brig. Gen. John McArthur', x: 5, y: 6, hp: 90, order: { kind: 'defend', x: 8, y: 8, radius: 1 } },
+    { id: 'u_oliver', side: 'union', type: 'infantry', name: "McKean's 2nd Brigade (Oliver)", leader: 'Col. John Oliver', x: 4, y: 6, hp: 83, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_mcarthur', side: 'union', type: 'infantry', name: "McKean's 1st Brigade (McArthur)", leader: 'Brig. Gen. John McArthur', x: 5, y: 6, hp: 94, order: { kind: 'defend', x: 8, y: 8, radius: 1 } },
     { id: 'u_crocker', side: 'union', type: 'infantry', name: "McKean's Iowa Brigade (Crocker)", leader: 'Col. Marcellus Crocker', x: 8, y: 10, order: { kind: 'defend', x: 9, y: 9, radius: 1 } },
     { id: 'u_hickenlooper', side: 'union', type: 'artillery', name: "McKean's Guns (Hickenlooper)", leader: 'Capt. Andrew Hickenlooper', x: 6, y: 7, order: { kind: 'defend', x: 8, y: 11, radius: 1 } },
     // ---- Union: Davies's division, in the center ----
-    { id: 'u_baldwin', side: 'union', type: 'infantry', name: "Davies's 3rd Brigade (Baldwin)", leader: 'Col. Silas Baldwin', x: 7, y: 2, hp: 75, order: { kind: 'defend', x: 11, y: 6, radius: 1 } },
-    { id: 'u_hackleman', side: 'union', type: 'infantry', name: "Davies's 1st Brigade (Hackleman)", leader: 'Brig. Gen. Pleasant Hackleman', x: 8, y: 3, hp: 85, order: { kind: 'hold', radius: 1 } },
-    { id: 'u_oglesby', side: 'union', type: 'infantry', name: "Davies's 2nd Brigade (Oglesby)", leader: 'Brig. Gen. Richard Oglesby', x: 10, y: 1, hp: 85, order: { kind: 'defend', x: 14, y: 6, radius: 1 } },
-    { id: 'u_burke', side: 'union', type: 'sharpshooter', name: 'Western Sharpshooters (Burke)', leader: 'Col. Patrick Burke', x: 6, y: 4, hp: 60, order: { kind: 'defend', x: 12, y: 7, radius: 1 } },
+    { id: 'u_baldwin', side: 'union', type: 'infantry', name: "Davies's 3rd Brigade (Baldwin)", leader: 'Col. Silas Baldwin', x: 7, y: 2, hp: 78, order: { kind: 'defend', x: 11, y: 6, radius: 1 } },
+    { id: 'u_hackleman', side: 'union', type: 'infantry', name: "Davies's 1st Brigade (Hackleman)", leader: 'Brig. Gen. Pleasant Hackleman', x: 8, y: 3, hp: 88, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_oglesby', side: 'union', type: 'infantry', name: "Davies's 2nd Brigade (Oglesby)", leader: 'Brig. Gen. Richard Oglesby', x: 10, y: 1, hp: 88, order: { kind: 'defend', x: 14, y: 6, radius: 1 } },
+    { id: 'u_burke', side: 'union', type: 'sharpshooter', name: 'Western Sharpshooters (Burke)', leader: 'Col. Patrick Burke', x: 6, y: 4, hp: 62, order: { kind: 'defend', x: 12, y: 7, radius: 1 } },
     { id: 'u_richardson', side: 'union', type: 'artillery', name: "Davies's Guns (Richardson)", leader: 'Capt. Henry Richardson', x: 9, y: 4, order: { kind: 'defend', x: 14, y: 6, radius: 0 } },
     // ---- Union: Hamilton's division, on the right ----
     { id: 'u_nbbuford', side: 'union', type: 'infantry', name: "Hamilton's 1st Brigade (N. B. Buford)", leader: 'Brig. Gen. Napoleon B. Buford', x: 16, y: 1, order: { kind: 'defend', x: 16, y: 5, radius: 2, untilTurn: 9 } },
@@ -96,8 +96,8 @@ export const CORINTH: Scenario = {
     { id: 'u_fuller', side: 'union', type: 'infantry', name: "Stanley's Ohio Brigade (Fuller)", leader: 'Col. John Fuller', x: 12, y: 12, order: { kind: 'defend', x: 11, y: 7, radius: 1 } },
     { id: 'u_mower', side: 'union', type: 'infantry', name: "Stanley's 2nd Brigade (Mower)", leader: 'Col. Joseph Mower', x: 12, y: 13, order: { kind: 'defend', x: 11, y: 8, radius: 2, reserveFor: 'corinth' } },
     // ---- Union: cavalry ----
-    { id: 'u_hatch', side: 'union', type: 'cavalry', name: "Mizner's 1st Brigade (Hatch)", leader: 'Col. Edward Hatch', x: 19, y: 3, hp: 60, order: { kind: 'defend', x: 17, y: 7, radius: 2 } },
-    { id: 'u_lee', side: 'union', type: 'cavalry', name: "Mizner's 2nd Brigade (Lee)", leader: 'Col. Albert Lee', x: 5, y: 10, hp: 60, order: { kind: 'defend', x: 7, y: 12, radius: 2 } },
+    { id: 'u_hatch', side: 'union', type: 'cavalry', name: "Mizner's 1st Brigade (Hatch)", leader: 'Col. Edward Hatch', x: 19, y: 3, hp: 62, order: { kind: 'defend', x: 17, y: 7, radius: 2 } },
+    { id: 'u_lee', side: 'union', type: 'cavalry', name: "Mizner's 2nd Brigade (Lee)", leader: 'Col. Albert Lee', x: 5, y: 10, hp: 62, order: { kind: 'defend', x: 7, y: 12, radius: 2 } },
 
     // ---- Confederate: Hebert's division of Price's corps, on the left ----
     { id: 'c_gates', side: 'confederate', type: 'infantry', name: "Hebert's 1st Brigade (Gates)", leader: 'Col. Elijah Gates', x: 5, y: 0, hp: 94, order: NIGHT },
@@ -120,6 +120,7 @@ export const CORINTH: Scenario = {
     // ---- Confederate: cavalry ----
     { id: 'c_armstrong', side: 'confederate', type: 'cavalry', name: "Armstrong's Cavalry", leader: 'Brig. Gen. Frank Armstrong', x: 7, y: 0, hp: 71, order: NIGHT },
     { id: 'c_wjackson', side: 'confederate', type: 'cavalry', name: "Jackson's Cavalry", leader: 'Col. William H. Jackson', x: 0, y: 8, hp: 66, order: LOVELL },
+    { id: 'u_engineers', side: 'union', type: 'engineer', name: 'Prime\'s Working Parties', leader: 'Capt. Frederick Prime', x: 12, y: 6, hp: 55, order: { kind: 'defend', x: 12, y: 7, radius: 2 } },
   ],
 
   reinforcements: [],
@@ -318,7 +319,7 @@ export const CORINTH: Scenario = {
   edge: {
     union: {
       text: "Because Price's wagons were caught at Iuka, Grant is pleased with Rosecrans for the last time, and leaves him more men: Du Bois's brigade is in the town, behind Battery Powell.",
-      unit: { id: 'u_dubois', side: 'union', type: 'infantry', name: "Davies's Detachment (Du Bois)", leader: 'Col. John Du Bois', x: 14, y: 8, hp: 60, order: { kind: 'defend', x: 14, y: 7, radius: 1 } },
+      unit: { id: 'u_dubois', side: 'union', type: 'infantry', name: "Davies's Detachment (Du Bois)", leader: 'Col. John Du Bois', x: 14, y: 8, hp: 62, order: { kind: 'defend', x: 14, y: 7, radius: 1 } },
     },
     confederate: {
       text: "Because Price's wagons got away from Iuka, everybody has had breakfast, and nobody has fallen out on the march: Dupiere's Louisiana Zouaves march at the head of Lovell's division.",

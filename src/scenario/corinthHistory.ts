@@ -17,6 +17,10 @@ export const CORINTH_HISTORY: ScenarioHistory = {
     'October 4, 7 AM', 'October 4, 9 AM', 'October 4, 10 AM', 'October 4, 11 AM', 'October 4, noon', 'October 4, 1 PM', 'October 4, 4 PM',
   ],
   units: {
+    u_engineers: { uncertain: true, track: [
+      { turn: 1, x: 12, y: 6, note: 'Prime laid out the batteries around the town. Much of the digging was done by men who had been slaves a month ago, and who are paid for it now.' },
+      { turn: 8, x: 13, y: 9, note: 'Behind the batteries.' },
+    ] },
     // ---- Union: McKean ----
     u_oliver: { track: [
       { turn: 1, x: 4, y: 6, note: 'In the old trenches on the left. Lovell comes at him first.' },

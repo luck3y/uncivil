@@ -17,6 +17,17 @@ export const STONES_RIVER_HISTORY: ScenarioHistory = {
     'December 31, 3 PM', 'December 31, 4 PM', 'January 1', 'January 2, noon', 'January 2, 4 PM', 'January 2, 4:45 PM', 'January 3',
   ],
   units: {
+    c_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 7, y: 14, note: 'Behind the left. Every house in Murfreesboro is going to be a hospital.' },
+      { turn: 6, x: 8, y: 12, note: 'Among Polk\'s wounded.' },
+    ] },
+    u_ambulance: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 3, note: 'Near the turnpike, where the hospital tents go up.' },
+    ] },
+    u_pioneers: { uncertain: true, track: [
+      { turn: 1, x: 14, y: 2, note: 'Gets the ford ready for Van Cleve\'s men, who cross at dawn and are called back an hour later.' },
+      { turn: 5, x: 9, y: 3, note: 'With the rest of the brigade on the turnpike.' },
+    ] },
     // ---- Union: McCook ----
     u_willich: { track: [
       { turn: 1, x: 5, y: 10, note: 'Surprised at breakfast. General Willich rides into the Confederates, and takes them for his own men.' },

@@ -13,6 +13,12 @@ export const FORT_WAGNER_HISTORY: ScenarioHistory = {
   ],
   ending: { turn: 11, winner: 'confederate', detail: 'The last men in the bastion have been killed or captured. Battery Wagner has held.' },
   units: {
+    u_engineers: { uncertain: true, track: [
+      { turn: 1, x: 17, y: 5, note: 'With axes, to cut the way through the ditch. After tonight they will dig their way to the fort instead, and it takes them seven weeks.' },
+    ] },
+    u_mortars: { uncertain: true, track: [
+      { turn: 1, x: 17, y: 8, note: 'Ten-inch mortars. They have fired all day, and nearly everybody in the fort is alive under the sand.' },
+    ] },
     // ---- Union: Strong ----
     u_54right: { track: [
       { turn: 1, x: 11, y: 6, note: 'At the double, up the beach. At 150 yards every gun in the fort opens.' },

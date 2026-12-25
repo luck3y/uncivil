@@ -117,6 +117,9 @@ export const STONES_RIVER: Scenario = {
     { id: 'c_palmer', side: 'confederate', type: 'infantry', name: "Breckinridge's 2nd Brigade (Palmer)", leader: 'Col. Joseph Palmer', x: 19, y: 6, order: { kind: 'hold', radius: 1, untilTurn: 7 } },
     { id: 'c_adams', side: 'confederate', type: 'infantry', name: "Breckinridge's 1st Brigade (Adams)", leader: 'Brig. Gen. Daniel Adams', x: 19, y: 8, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
     { id: 'c_cobb', side: 'confederate', type: 'artillery', name: "Breckinridge's Guns (Cobb)", leader: 'Capt. Robert Cobb', x: 18, y: 6, order: { kind: 'hold', radius: 1, untilTurn: 8 } },
+    { id: 'u_pioneers', side: 'union', type: 'engineer', name: 'Bridge Party, Pioneer Brigade', leader: 'Details from forty regiments', x: 14, y: 2, hp: 55, order: { kind: 'defend', x: 15, y: 3, radius: 2 } },
+    { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ambulances', leader: 'Surg. Eben Swift', x: 11, y: 3, order: { kind: 'hold', radius: 2 } },
+    { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Infirmary Corps', leader: 'Surgeons of the army', x: 7, y: 14, order: { kind: 'hold', radius: 2 } },
   ],
 
   reinforcements: [],

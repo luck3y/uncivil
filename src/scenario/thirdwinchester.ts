@@ -76,24 +76,24 @@ export const THIRD_WINCHESTER: Scenario = {
 
   units: [
     // ---- Union: Wright's Sixth Corps, across the Berryville Pike ----
-    { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Getty's 1st Brigade (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 16, y: 11, hp: 70 },
-    { id: 'u_warner', side: 'union', type: 'infantry', name: "Getty's Vermonters (Warner)", leader: 'Col. James Warner', x: 16, y: 10, hp: 72 },
-    { id: 'u_emerson', side: 'union', type: 'infantry', name: "Ricketts's 1st Brigade (Emerson)", leader: 'Col. William Emerson', x: 16, y: 9, hp: 68 },
-    { id: 'u_keifer', side: 'union', type: 'infantry', name: "Ricketts's 2nd Brigade (Keifer)", leader: 'Col. J. Warren Keifer', x: 16, y: 8, hp: 68 },
-    { id: 'u_tompkins', side: 'union', type: 'artillery', name: 'Sixth Corps Guns (Tompkins)', leader: 'Col. Charles Tompkins', x: 17, y: 9, hp: 72 },
-    { id: 'u_edwards', side: 'union', type: 'infantry', name: "Russell's 3rd Brigade (Edwards)", leader: 'Col. Oliver Edwards', x: 19, y: 9, hp: 76, order: until(19, 9, 3) },
-    { id: 'u_upton', side: 'union', type: 'infantry', name: "Russell's 2nd Brigade (Upton)", leader: 'Brig. Gen. Emory Upton', x: 19, y: 8, hp: 76, order: until(19, 8, 3) },
+    { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Getty's 1st Brigade (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 16, y: 11, hp: 69 },
+    { id: 'u_warner', side: 'union', type: 'infantry', name: "Getty's Vermonters (Warner)", leader: 'Col. James Warner', x: 16, y: 10, hp: 71 },
+    { id: 'u_emerson', side: 'union', type: 'infantry', name: "Ricketts's 1st Brigade (Emerson)", leader: 'Col. William Emerson', x: 16, y: 9, hp: 67 },
+    { id: 'u_keifer', side: 'union', type: 'infantry', name: "Ricketts's 2nd Brigade (Keifer)", leader: 'Col. J. Warren Keifer', x: 16, y: 8, hp: 67 },
+    { id: 'u_tompkins', side: 'union', type: 'artillery', name: 'Sixth Corps Guns (Tompkins)', leader: 'Col. Charles Tompkins', x: 17, y: 9, hp: 71 },
+    { id: 'u_edwards', side: 'union', type: 'infantry', name: "Russell's 3rd Brigade (Edwards)", leader: 'Col. Oliver Edwards', x: 19, y: 9, hp: 74, order: until(19, 9, 3) },
+    { id: 'u_upton', side: 'union', type: 'infantry', name: "Russell's 2nd Brigade (Upton)", leader: 'Brig. Gen. Emory Upton', x: 19, y: 8, hp: 74, order: until(19, 8, 3) },
 
     // ---- Union: Emory's Nineteenth Corps, in the First Woods ----
-    { id: 'u_sharpe', side: 'union', type: 'infantry', name: "Grover's 3rd Brigade (Sharpe)", leader: 'Col. Jacob Sharpe', x: 16, y: 7, hp: 63 },
-    { id: 'u_birge', side: 'union', type: 'infantry', name: "Grover's 1st Brigade (Birge)", leader: 'Brig. Gen. Henry Birge', x: 16, y: 6, hp: 65 },
-    { id: 'u_molineux', side: 'union', type: 'infantry', name: "Grover's 2nd Brigade (Molineux)", leader: 'Col. Edward Molineux', x: 16, y: 5, hp: 65 },
-    { id: 'u_beal', side: 'union', type: 'infantry', name: "Dwight's 1st Brigade (Beal)", leader: 'Col. George Beal', x: 18, y: 6, hp: 63 },
-    { id: 'u_mcmillan', side: 'union', type: 'infantry', name: "Dwight's 2nd Brigade (McMillan)", leader: 'Brig. Gen. James McMillan', x: 18, y: 5, hp: 63 },
+    { id: 'u_sharpe', side: 'union', type: 'infantry', name: "Grover's 3rd Brigade (Sharpe)", leader: 'Col. Jacob Sharpe', x: 16, y: 7, hp: 62 },
+    { id: 'u_birge', side: 'union', type: 'infantry', name: "Grover's 1st Brigade (Birge)", leader: 'Brig. Gen. Henry Birge', x: 16, y: 6, hp: 64 },
+    { id: 'u_molineux', side: 'union', type: 'infantry', name: "Grover's 2nd Brigade (Molineux)", leader: 'Col. Edward Molineux', x: 16, y: 5, hp: 64 },
+    { id: 'u_beal', side: 'union', type: 'infantry', name: "Dwight's 1st Brigade (Beal)", leader: 'Col. George Beal', x: 18, y: 6, hp: 62 },
+    { id: 'u_mcmillan', side: 'union', type: 'infantry', name: "Dwight's 2nd Brigade (McMillan)", leader: 'Brig. Gen. James McMillan', x: 18, y: 5, hp: 62 },
 
     // ---- Union: Wilson's cavalry, on the Senseny Road ----
-    { id: 'u_mcintosh', side: 'union', type: 'cavalry', name: "Wilson's 1st Brigade (McIntosh)", leader: 'Brig. Gen. John McIntosh', x: 17, y: 13, hp: 67 },
-    { id: 'u_chapman', side: 'union', type: 'cavalry', name: "Wilson's 2nd Brigade (Chapman)", leader: 'Brig. Gen. George Chapman', x: 18, y: 14, hp: 65 },
+    { id: 'u_mcintosh', side: 'union', type: 'cavalry', name: "Wilson's 1st Brigade (McIntosh)", leader: 'Brig. Gen. John McIntosh', x: 17, y: 13, hp: 66 },
+    { id: 'u_chapman', side: 'union', type: 'cavalry', name: "Wilson's 2nd Brigade (Chapman)", leader: 'Brig. Gen. George Chapman', x: 18, y: 14, hp: 64 },
 
     // ---- Confederate: Ramseur's division, which has held the pike alone since dawn ----
     { id: 'c_rdjohnston', side: 'confederate', type: 'infantry', name: "Johnston's North Carolinians", leader: 'Brig. Gen. Robert Johnston', x: 11, y: 9, hp: 73, order: until(11, 9, 8, 1) },
@@ -123,17 +123,17 @@ export const THIRD_WINCHESTER: Scenario = {
       turn: 4,
       side: 'union',
       units: [
-        { id: 'u_wells', side: 'union', type: 'infantry', name: "Thoburn's 1st Brigade (Wells)", leader: 'Col. George Wells', x: 21, y: 6, hp: 70 },
-        { id: 'u_tharris', side: 'union', type: 'infantry', name: "Thoburn's 3rd Brigade (Harris)", leader: 'Col. Thomas Harris', x: 21, y: 7, hp: 68 },
+        { id: 'u_wells', side: 'union', type: 'infantry', name: "Thoburn's 1st Brigade (Wells)", leader: 'Col. George Wells', x: 21, y: 6, hp: 69 },
+        { id: 'u_tharris', side: 'union', type: 'infantry', name: "Thoburn's 3rd Brigade (Harris)", leader: 'Col. Thomas Harris', x: 21, y: 7, hp: 67 },
       ],
     },
     {
       turn: 4,
       side: 'union',
       units: [
-        { id: 'u_hayes', side: 'union', type: 'infantry', name: "Duval's 1st Brigade (Hayes)", leader: 'Col. Rutherford B. Hayes', x: 21, y: 2, hp: 72 },
-        { id: 'u_ddjohnson', side: 'union', type: 'infantry', name: "Duval's 2nd Brigade (Johnson)", leader: 'Col. Daniel Johnson', x: 21, y: 3, hp: 70 },
-        { id: 'u_dupont', side: 'union', type: 'artillery', name: "du Pont's Guns", leader: 'Capt. Henry A. du Pont', x: 20, y: 2, hp: 72 },
+        { id: 'u_hayes', side: 'union', type: 'infantry', name: "Duval's 1st Brigade (Hayes)", leader: 'Col. Rutherford B. Hayes', x: 21, y: 2, hp: 71 },
+        { id: 'u_ddjohnson', side: 'union', type: 'infantry', name: "Duval's 2nd Brigade (Johnson)", leader: 'Col. Daniel Johnson', x: 21, y: 3, hp: 69 },
+        { id: 'u_dupont', side: 'union', type: 'artillery', name: "du Pont's Guns", leader: 'Capt. Henry A. du Pont', x: 20, y: 2, hp: 71 },
       ],
     },
     {
@@ -141,10 +141,10 @@ export const THIRD_WINCHESTER: Scenario = {
       side: 'union',
       from: 'north',
       units: [
-        { id: 'u_custer', side: 'union', type: 'cavalry', name: "Merritt's 1st Brigade (Custer)", leader: 'Brig. Gen. George A. Custer', x: 5, y: 0, hp: 74 },
-        { id: 'u_devin', side: 'union', type: 'cavalry', name: "Merritt's 2nd Brigade (Devin)", leader: 'Brig. Gen. Thomas Devin', x: 7, y: 0, hp: 72 },
-        { id: 'u_lowell', side: 'union', type: 'cavalry', name: "Merritt's Reserve Brigade (Lowell)", leader: 'Col. Charles Russell Lowell', x: 8, y: 0, hp: 70 },
-        { id: 'u_schoonmaker', side: 'union', type: 'cavalry', name: "Averell's 1st Brigade (Schoonmaker)", leader: 'Col. James Schoonmaker', x: 3, y: 0, hp: 68 },
+        { id: 'u_custer', side: 'union', type: 'cavalry', name: "Merritt's 1st Brigade (Custer)", leader: 'Brig. Gen. George A. Custer', x: 5, y: 0, hp: 73 },
+        { id: 'u_devin', side: 'union', type: 'cavalry', name: "Merritt's 2nd Brigade (Devin)", leader: 'Brig. Gen. Thomas Devin', x: 7, y: 0, hp: 71 },
+        { id: 'u_lowell', side: 'union', type: 'cavalry', name: "Merritt's Reserve Brigade (Lowell)", leader: 'Col. Charles Russell Lowell', x: 8, y: 0, hp: 69 },
+        { id: 'u_schoonmaker', side: 'union', type: 'cavalry', name: "Averell's 1st Brigade (Schoonmaker)", leader: 'Col. James Schoonmaker', x: 3, y: 0, hp: 67 },
       ],
     },
     {
@@ -164,6 +164,7 @@ export const THIRD_WINCHESTER: Scenario = {
         { id: 'c_payne', side: 'confederate', type: 'cavalry', name: "Payne's Virginians", leader: 'Col. William Payne', x: 4, y: 0, hp: 67 },
       ],
     },
+    { turn: 8, side: 'union', units: [{ id: 'u_horse', side: 'union', type: 'horse', name: 'Cavalry Corps Horse Artillery', leader: 'Horse batteries of Merritt\'s division', x: 6, y: 0, hp: 59 }] },
   ],
 
   characters: [
@@ -333,7 +334,7 @@ export const THIRD_WINCHESTER: Scenario = {
   edge: {
     union: {
       text: "Because Sherman broke Hardee at Jonesborough, Atlanta has fallen, the North has taken heart, and the ravine has been cleared in time for one more brigade: Shunk's.",
-      unit: { id: 'u_shunk', side: 'union', type: 'infantry', name: "Grover's 4th Brigade (Shunk)", leader: 'Col. David Shunk', x: 17, y: 7, hp: 66 },
+      unit: { id: 'u_shunk', side: 'union', type: 'infantry', name: "Grover's 4th Brigade (Shunk)", leader: 'Col. David Shunk', x: 17, y: 7, hp: 65 },
     },
     confederate: {
       text: "Because Hardee held at Jonesborough, Lee is less pressed, and has not called all of Kershaw's men back: Conner's South Carolinians are still with Early.",

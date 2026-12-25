@@ -12,6 +12,29 @@ const WAIT = 'Waits while General Smith looks at the line.';
 export const PETERSBURG_HISTORY: ScenarioHistory = {
   times: ['1 PM', '2 PM', '3 PM', '4 PM', '5 PM', '6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', 'midnight'],
   units: {
+    u_follett: { uncertain: true, track: [
+      { turn: 1, x: 20, y: 2, note: 'With Smith\'s corps.' },
+      { turn: 5, x: 17, y: 3, note: 'Finds that its horses have been sent to water, and the attack waits an hour for them.' },
+    ] },
+    u_james: { uncertain: true, track: [
+      { turn: 1, x: 20, y: 6, note: 'With Hinks\'s division.' },
+      { turn: 6, x: 17, y: 6, note: 'In front of the batteries.' },
+    ] },
+    c_sturdivant: { uncertain: true, track: [
+      { turn: 1, x: 15, y: 3, note: 'In Battery 5, the strongest work on the line, with nothing but artillerymen and a few infantry.' },
+    ] },
+    c_martin: { uncertain: true, track: [
+      { turn: 1, x: 14, y: 7, note: 'In the line of redans.' },
+    ] },
+    c_graham: { uncertain: true, track: [
+      { turn: 1, x: 12, y: 14, note: 'In reserve by the Norfolk Railroad. The gunners are at home here.' },
+    ] },
+    c_archer: { uncertain: true, track: [
+      { turn: 1, x: 4, y: 6, note: 'Old men and boys. On June 9 they held off cavalry on the other side of town.' },
+    ] },
+    c_hospital: { uncertain: true, track: [
+      { turn: 1, x: 3, y: 5, note: 'Every man in the hospitals who can stand.' },
+    ] },
     u_marston: { track: [{ turn: 1, x: 18, y: 1, note: WAIT }, { turn: 7, x: 15, y: 1, note: 'Goes forward as a thin line of skirmishers.' }], uncertain: true },
     u_burnham: { track: [
       { turn: 1, x: 18, y: 3, note: WAIT },

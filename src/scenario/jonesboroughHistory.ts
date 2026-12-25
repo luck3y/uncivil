@@ -10,6 +10,36 @@ import type { ScenarioHistory } from '../engine/types';
 export const JONESBOROUGH_HISTORY: ScenarioHistory = {
   times: ['4 PM', '4:15 PM', '4:30 PM', '4:45 PM', '5 PM', '5:20 PM', '5:40 PM', '6 PM', '6:20 PM', '6:40 PM'],
   units: {
+    u_prescott: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 2, note: 'Fires into the angle from the north.' },
+    ] },
+    u_barnett: { uncertain: true, track: [
+      { turn: 1, x: 6, y: 7, note: 'Fires into the angle from the west.' },
+    ] },
+    u_degress: { uncertain: true, track: [
+      { turn: 1, x: 6, y: 11, note: 'With Hazen, on the ridge that Lee attacked yesterday.' },
+    ] },
+    c_lowrey: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 10, note: 'On Granbury\'s left.' },
+    ] },
+    c_mercer: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 11, note: 'On the left of Cleburne\'s division.' },
+    ] },
+    c_gist: { uncertain: true, track: [
+      { turn: 1, x: 16, y: 7, note: 'Across the railroad, cutting down small trees to hide behind.' },
+    ] },
+    c_tbsmith: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 12, note: 'In the trenches facing west.' },
+    ] },
+    c_hrjackson: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 13, note: 'In the trenches facing west.' },
+    ] },
+    c_finley: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 14, note: 'At the southern end of the line. Finley was wounded yesterday.' },
+    ] },
+    c_hoxton: { uncertain: true, track: [
+      { turn: 1, x: 12, y: 12, note: 'Behind the line that faces west.' },
+    ] },
     u_edie: { track: [
       { turn: 1, x: 11, y: 4, note: 'Forward through thick brush, which breaks up the lines.' },
       { turn: 3, x: 11, y: 7, note: 'The Regulars reach the works at the angle, and are thrown back.' },

@@ -13,6 +13,9 @@ export const VICKSBURG_HISTORY: ScenarioHistory = {
   times: ['10 AM', '10:30 AM', '11 AM', '11:30 AM', 'Noon', '1 PM', '2 PM', '2:30 PM', '3 PM', '4 PM', '5 PM', '6 PM', '7 PM'],
   ending: { turn: 13, winner: 'confederate', detail: 'Every assault has failed. Grant settles down to a siege.' },
   units: {
+    c_engineers: { track: [
+      { turn: 1, x: 12, y: 5, note: 'Lockett laid out the nine forts and all the trenches between them. He has seven months of work behind him, and five hundred shovels.' },
+    ] },
     u_hope: { track: [T(1, 14, 4, 'Leads the way down the Graveyard Road with ladders and planks. Most are shot down.'), T(4, 15, 5, 'The survivors lie in front of the redan until dark.')] },
     u_ewing: { track: [T(1, 15, 4, 'Follows the volunteers down the road, and is stopped by rifle fire.'), T(5, 16, 5, 'Under cover, within sight of the redan.')] },
     u_gasmith: { track: [T(1, 15, 5, 'Reaches a ridge a hundred yards from the works.'), T(7, 14, 5, 'Attacks again at 2:15, and is thrown back at once.'), T(9, 16, 5, 'Back behind the ridge.')] },

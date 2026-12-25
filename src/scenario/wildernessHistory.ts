@@ -28,6 +28,18 @@ export const WILDERNESS_HISTORY: ScenarioHistory = {
     { turn: 13, x: 15, y: 11 },
   ],
   units: {
+    c_blackford: { uncertain: true, track: [
+      { turn: 1, x: 6, y: 4, note: 'In front of Rodes\'s division.' },
+      { turn: 5, x: 8, y: 4, note: 'Along the edge of Saunders Field, which is on fire.' },
+    ] },
+    u_sharpshooters: { uncertain: true, track: [
+      { turn: 4, x: 16, y: 11, note: 'Up the Brock Road with Hays.' },
+      { turn: 6, x: 13, y: 11, note: 'Skirmishing along the Plank Road, where nobody can see fifty yards.' },
+    ] },
+    u_engineers: { uncertain: true, track: [
+      { turn: 1, x: 17, y: 2, note: 'Bridge builders from the Rapidan crossings.' },
+      { turn: 5, x: 16, y: 9, note: 'Log works go up along the Brock Road. They will catch fire tomorrow.' },
+    ] },
     // ---- Union: Warren's Fifth Corps ----
     u_ayres: { track: [
       { turn: 1, x: 10, y: 3, note: "Finds Ewell's corps digging in on the far side of Saunders Field." },

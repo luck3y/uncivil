@@ -71,36 +71,36 @@ export const CEDAR_CREEK: Scenario = {
 
   units: [
     // ---- Union: Crook's men, asleep in their camps ----
-    { id: 'u_wildes', side: 'union', type: 'infantry', name: "Thoburn's 1st Brigade (Wildes)", leader: 'Lt. Col. Thomas Wildes', x: 9, y: 12, hp: 70, order: { kind: 'defend', x: 12, y: 4, radius: 1, untilTurn: 10 } },
-    { id: 'u_harris', side: 'union', type: 'infantry', name: "Thoburn's 3rd Brigade (Harris)", leader: 'Col. Thomas Harris', x: 10, y: 11, hp: 59, order: { kind: 'defend', x: 13, y: 3, radius: 1, untilTurn: 10 } },
-    { id: 'u_devol', side: 'union', type: 'infantry', name: "Hayes's 1st Brigade (Devol)", leader: 'Col. Hiram Devol', x: 12, y: 10, hp: 70, order: { kind: 'defend', x: 13, y: 4, radius: 1, untilTurn: 10 } },
-    { id: 'u_coates', side: 'union', type: 'infantry', name: "Hayes's 2nd Brigade (Coates)", leader: 'Lt. Col. Benjamin Coates', x: 11, y: 10, hp: 59, order: { kind: 'defend', x: 12, y: 3, radius: 1, untilTurn: 10 } },
-    { id: 'u_kitching', side: 'union', type: 'infantry', name: "Kitching's Division", leader: 'Col. J. Howard Kitching', x: 13, y: 8, hp: 59, order: { kind: 'defend', x: 14, y: 5, radius: 1, untilTurn: 10 } },
-    { id: 'u_dupont', side: 'union', type: 'artillery', name: "Crook's Guns (du Pont)", leader: 'Capt. Henry du Pont', x: 9, y: 11, hp: 89, order: { kind: 'defend', x: 10, y: 9, radius: 2 } },
+    { id: 'u_wildes', side: 'union', type: 'infantry', name: "Thoburn's 1st Brigade (Wildes)", leader: 'Lt. Col. Thomas Wildes', x: 9, y: 12, hp: 69, order: { kind: 'defend', x: 12, y: 4, radius: 1, untilTurn: 10 } },
+    { id: 'u_harris', side: 'union', type: 'infantry', name: "Thoburn's 3rd Brigade (Harris)", leader: 'Col. Thomas Harris', x: 10, y: 11, hp: 58, order: { kind: 'defend', x: 13, y: 3, radius: 1, untilTurn: 10 } },
+    { id: 'u_devol', side: 'union', type: 'infantry', name: "Hayes's 1st Brigade (Devol)", leader: 'Col. Hiram Devol', x: 12, y: 10, hp: 69, order: { kind: 'defend', x: 13, y: 4, radius: 1, untilTurn: 10 } },
+    { id: 'u_coates', side: 'union', type: 'infantry', name: "Hayes's 2nd Brigade (Coates)", leader: 'Lt. Col. Benjamin Coates', x: 11, y: 10, hp: 58, order: { kind: 'defend', x: 12, y: 3, radius: 1, untilTurn: 10 } },
+    { id: 'u_kitching', side: 'union', type: 'infantry', name: "Kitching's Division", leader: 'Col. J. Howard Kitching', x: 13, y: 8, hp: 58, order: { kind: 'defend', x: 14, y: 5, radius: 1, untilTurn: 10 } },
+    { id: 'u_dupont', side: 'union', type: 'artillery', name: "Crook's Guns (du Pont)", leader: 'Capt. Henry du Pont', x: 9, y: 11, hp: 88, order: { kind: 'defend', x: 10, y: 9, radius: 2 } },
     // ---- Union: Emory's Nineteenth Corps ----
-    { id: 'u_davis', side: 'union', type: 'infantry', name: "McMillan's 1st Brigade (Davis)", leader: 'Col. Edwin Davis', x: 7, y: 9, hp: 99, order: { kind: 'defend', x: 8, y: 6, radius: 1, untilTurn: 10 } },
-    { id: 'u_thomas', side: 'union', type: 'infantry', name: 'Vermonters and others (Thomas)', leader: 'Col. Stephen Thomas', x: 8, y: 9, hp: 99, order: { kind: 'defend', x: 9, y: 6, radius: 1, untilTurn: 10 } },
-    { id: 'u_birge', side: 'union', type: 'infantry', name: "Grover's 1st Brigade (Birge)", leader: 'Brig. Gen. Henry Birge', x: 7, y: 10, hp: 99, order: { kind: 'defend', x: 8, y: 5, radius: 1, untilTurn: 10 } },
-    { id: 'u_molineux', side: 'union', type: 'infantry', name: "Grover's 2nd Brigade (Molineux)", leader: 'Col. Edward Molineux', x: 7, y: 11, hp: 99, order: { kind: 'defend', x: 9, y: 5, radius: 1, untilTurn: 10 } },
-    { id: 'u_macauley', side: 'union', type: 'infantry', name: "Grover's 3rd Brigade (Macauley)", leader: 'Col. Daniel Macauley', x: 8, y: 8, hp: 99, order: { kind: 'defend', x: 10, y: 5, radius: 1, untilTurn: 10 } },
-    { id: 'u_shunk', side: 'union', type: 'infantry', name: "Grover's 4th Brigade (Shunk)", leader: 'Col. David Shunk', x: 9, y: 8, hp: 99, order: { kind: 'defend', x: 11, y: 4, radius: 1, untilTurn: 10 } },
-    { id: 'u_bradbury', side: 'union', type: 'artillery', name: 'Nineteenth Corps Guns', leader: 'Maj. Albert Bradbury', x: 8, y: 10, hp: 99, order: { kind: 'defend', x: 9, y: 7, radius: 2 } },
+    { id: 'u_davis', side: 'union', type: 'infantry', name: "McMillan's 1st Brigade (Davis)", leader: 'Col. Edwin Davis', x: 7, y: 9, hp: 98, order: { kind: 'defend', x: 8, y: 6, radius: 1, untilTurn: 10 } },
+    { id: 'u_thomas', side: 'union', type: 'infantry', name: 'Vermonters and others (Thomas)', leader: 'Col. Stephen Thomas', x: 8, y: 9, hp: 98, order: { kind: 'defend', x: 9, y: 6, radius: 1, untilTurn: 10 } },
+    { id: 'u_birge', side: 'union', type: 'infantry', name: "Grover's 1st Brigade (Birge)", leader: 'Brig. Gen. Henry Birge', x: 7, y: 10, hp: 98, order: { kind: 'defend', x: 8, y: 5, radius: 1, untilTurn: 10 } },
+    { id: 'u_molineux', side: 'union', type: 'infantry', name: "Grover's 2nd Brigade (Molineux)", leader: 'Col. Edward Molineux', x: 7, y: 11, hp: 98, order: { kind: 'defend', x: 9, y: 5, radius: 1, untilTurn: 10 } },
+    { id: 'u_macauley', side: 'union', type: 'infantry', name: "Grover's 3rd Brigade (Macauley)", leader: 'Col. Daniel Macauley', x: 8, y: 8, hp: 98, order: { kind: 'defend', x: 10, y: 5, radius: 1, untilTurn: 10 } },
+    { id: 'u_shunk', side: 'union', type: 'infantry', name: "Grover's 4th Brigade (Shunk)", leader: 'Col. David Shunk', x: 9, y: 8, hp: 98, order: { kind: 'defend', x: 11, y: 4, radius: 1, untilTurn: 10 } },
+    { id: 'u_bradbury', side: 'union', type: 'artillery', name: 'Nineteenth Corps Guns', leader: 'Maj. Albert Bradbury', x: 8, y: 10, hp: 98, order: { kind: 'defend', x: 9, y: 7, radius: 2 } },
     // ---- Union: the Sixth Corps ----
-    { id: 'u_ball', side: 'union', type: 'infantry', name: "Keifer's 2nd Brigade (Ball)", leader: 'Col. William Ball', x: 7, y: 7, hp: 99, order: { kind: 'defend', x: 9, y: 3, radius: 2, untilTurn: 10 } },
-    { id: 'u_emerson', side: 'union', type: 'infantry', name: "Keifer's 1st Brigade (Emerson)", leader: 'Col. William Emerson', x: 7, y: 6, hp: 99, order: { kind: 'defend', x: 13, y: 3, radius: 1, untilTurn: 10 } },
-    { id: 'u_penrose', side: 'union', type: 'infantry', name: 'New Jersey Brigade (Penrose)', leader: 'Col. William Penrose', x: 9, y: 6, hp: 99, order: { kind: 'defend', x: 10, y: 4, radius: 2, untilTurn: 10 } },
-    { id: 'u_hamblin', side: 'union', type: 'infantry', name: "Wheaton's 2nd Brigade (Hamblin)", leader: 'Col. Joseph Hamblin', x: 9, y: 5, hp: 99, order: { kind: 'defend', x: 14, y: 4, radius: 1, untilTurn: 10 } },
-    { id: 'u_warner', side: 'union', type: 'infantry', name: "Getty's 1st Brigade (Warner)", leader: 'Col. James Warner', x: 11, y: 5, hp: 99, order: { kind: 'defend', x: 12, y: 4, radius: 1, untilTurn: 10 } },
-    { id: 'u_lagrant', side: 'union', type: 'infantry', name: 'Vermont Brigade', leader: 'Brig. Gen. Lewis Grant', x: 11, y: 4, hp: 99, order: { kind: 'defend', x: 11, y: 5, radius: 1, untilTurn: 10 } },
-    { id: 'u_bidwell', side: 'union', type: 'infantry', name: "Getty's 3rd Brigade (Bidwell)", leader: 'Brig. Gen. Daniel Bidwell', x: 12, y: 5, hp: 99, order: { kind: 'defend', x: 15, y: 3, radius: 1, untilTurn: 10 } },
-    { id: 'u_tompkins', side: 'union', type: 'artillery', name: 'Sixth Corps Guns', leader: 'Col. Charles Tompkins', x: 10, y: 5, hp: 99, order: { kind: 'defend', x: 14, y: 1, radius: 1, untilTurn: 10 } },
+    { id: 'u_ball', side: 'union', type: 'infantry', name: "Keifer's 2nd Brigade (Ball)", leader: 'Col. William Ball', x: 7, y: 7, hp: 98, order: { kind: 'defend', x: 9, y: 3, radius: 2, untilTurn: 10 } },
+    { id: 'u_emerson', side: 'union', type: 'infantry', name: "Keifer's 1st Brigade (Emerson)", leader: 'Col. William Emerson', x: 7, y: 6, hp: 98, order: { kind: 'defend', x: 13, y: 3, radius: 1, untilTurn: 10 } },
+    { id: 'u_penrose', side: 'union', type: 'infantry', name: 'New Jersey Brigade (Penrose)', leader: 'Col. William Penrose', x: 9, y: 6, hp: 98, order: { kind: 'defend', x: 10, y: 4, radius: 2, untilTurn: 10 } },
+    { id: 'u_hamblin', side: 'union', type: 'infantry', name: "Wheaton's 2nd Brigade (Hamblin)", leader: 'Col. Joseph Hamblin', x: 9, y: 5, hp: 98, order: { kind: 'defend', x: 14, y: 4, radius: 1, untilTurn: 10 } },
+    { id: 'u_warner', side: 'union', type: 'infantry', name: "Getty's 1st Brigade (Warner)", leader: 'Col. James Warner', x: 11, y: 5, hp: 98, order: { kind: 'defend', x: 12, y: 4, radius: 1, untilTurn: 10 } },
+    { id: 'u_lagrant', side: 'union', type: 'infantry', name: 'Vermont Brigade', leader: 'Brig. Gen. Lewis Grant', x: 11, y: 4, hp: 98, order: { kind: 'defend', x: 11, y: 5, radius: 1, untilTurn: 10 } },
+    { id: 'u_bidwell', side: 'union', type: 'infantry', name: "Getty's 3rd Brigade (Bidwell)", leader: 'Brig. Gen. Daniel Bidwell', x: 12, y: 5, hp: 98, order: { kind: 'defend', x: 15, y: 3, radius: 1, untilTurn: 10 } },
+    { id: 'u_tompkins', side: 'union', type: 'artillery', name: 'Sixth Corps Guns', leader: 'Col. Charles Tompkins', x: 10, y: 5, hp: 98, order: { kind: 'defend', x: 14, y: 1, radius: 1, untilTurn: 10 } },
     // ---- Union: Torbert's cavalry ----
-    { id: 'u_kidd', side: 'union', type: 'cavalry', name: 'Michigan Brigade (Kidd)', leader: 'Col. James Kidd', x: 8, y: 3, hp: 79, order: { kind: 'defend', x: 15, y: 2, radius: 0, untilTurn: 10 } },
-    { id: 'u_devin', side: 'union', type: 'cavalry', name: "Merritt's 2nd Brigade (Devin)", leader: 'Col. Thomas Devin', x: 9, y: 3, hp: 79, order: { kind: 'defend', x: 16, y: 3, radius: 1, untilTurn: 10 } },
-    { id: 'u_lowell', side: 'union', type: 'cavalry', name: 'Reserve Brigade (Lowell)', leader: 'Col. Charles Russell Lowell', x: 10, y: 3, hp: 79, order: { kind: 'defend', x: 14, y: 3, radius: 1, untilTurn: 10 } },
-    { id: 'u_pennington', side: 'union', type: 'cavalry', name: "Custer's 1st Brigade (Pennington)", leader: 'Col. Alexander Pennington', x: 6, y: 3, hp: 79, order: { kind: 'defend', x: 7, y: 3, radius: 2, untilTurn: 10 } },
-    { id: 'u_wells', side: 'union', type: 'cavalry', name: "Custer's 2nd Brigade (Wells)", leader: 'Col. William Wells', x: 6, y: 2, hp: 79, order: { kind: 'defend', x: 8, y: 2, radius: 2, untilTurn: 10 } },
-    { id: 'u_horse', side: 'union', type: 'horse', name: 'Cavalry Corps Horse Artillery', leader: 'Horse batteries of the Cavalry Corps', x: 7, y: 2, hp: 79, order: { kind: 'defend', x: 8, y: 2, radius: 2, untilTurn: 10 } },
+    { id: 'u_kidd', side: 'union', type: 'cavalry', name: 'Michigan Brigade (Kidd)', leader: 'Col. James Kidd', x: 8, y: 3, hp: 78, order: { kind: 'defend', x: 15, y: 2, radius: 0, untilTurn: 10 } },
+    { id: 'u_devin', side: 'union', type: 'cavalry', name: "Merritt's 2nd Brigade (Devin)", leader: 'Col. Thomas Devin', x: 9, y: 3, hp: 78, order: { kind: 'defend', x: 16, y: 3, radius: 1, untilTurn: 10 } },
+    { id: 'u_lowell', side: 'union', type: 'cavalry', name: 'Reserve Brigade (Lowell)', leader: 'Col. Charles Russell Lowell', x: 10, y: 3, hp: 78, order: { kind: 'defend', x: 14, y: 3, radius: 1, untilTurn: 10 } },
+    { id: 'u_pennington', side: 'union', type: 'cavalry', name: "Custer's 1st Brigade (Pennington)", leader: 'Col. Alexander Pennington', x: 6, y: 3, hp: 78, order: { kind: 'defend', x: 7, y: 3, radius: 2, untilTurn: 10 } },
+    { id: 'u_wells', side: 'union', type: 'cavalry', name: "Custer's 2nd Brigade (Wells)", leader: 'Col. William Wells', x: 6, y: 2, hp: 78, order: { kind: 'defend', x: 8, y: 2, radius: 2, untilTurn: 10 } },
+    { id: 'u_horse', side: 'union', type: 'horse', name: 'Cavalry Corps Horse Artillery', leader: 'Horse batteries of the Cavalry Corps', x: 7, y: 2, hp: 78, order: { kind: 'defend', x: 8, y: 2, radius: 2, untilTurn: 10 } },
 
     // ---- Confederate: Gordon's column, on the Union side of the river already ----
     { id: 'c_evans', side: 'confederate', type: 'infantry', name: "Evans's Georgians", leader: 'Brig. Gen. Clement Evans', x: 13, y: 12, order: { kind: 'attack', halt: { from: 6 } } },
@@ -127,15 +127,16 @@ export const CEDAR_CREEK: Scenario = {
     { id: 'c_wickham', side: 'confederate', type: 'cavalry', name: "Wickham's Virginia Cavalry", leader: 'Brig. Gen. Thomas Rosser', x: 2, y: 4, hp: 80, order: { kind: 'defend', x: 3, y: 5, radius: 3 } },
     { id: 'c_funsten', side: 'confederate', type: 'cavalry', name: 'Laurel Brigade (Funsten)', leader: 'Col. Oliver Funsten', x: 2, y: 5, hp: 80, order: { kind: 'defend', x: 3, y: 5, radius: 3 } },
     { id: 'c_thomson', side: 'confederate', type: 'horse', name: "Rosser's Horse Artillery", leader: 'Maj. James W. Thomson', x: 1, y: 4, hp: 80, order: { kind: 'defend', x: 3, y: 5, radius: 3 } },
+    { id: 'c_signal', side: 'confederate', type: 'signal', name: 'Hotchkiss\'s Signal Party', leader: 'Capt. Jedediah Hotchkiss', x: 5, y: 12, hp: 40 },
   ],
 
   reinforcements: [
     {
       turn: 8, side: 'union',
       units: [
-        { id: 'u_currie', side: 'union', type: 'infantry', name: "McMillan's 3rd Brigade (Currie)", leader: 'Col. Leonard Currie', x: 16, y: 0, hp: 89, order: { kind: 'defend', x: 15, y: 2, radius: 0, untilTurn: 11 } },
-        { id: 'u_rallied', side: 'union', type: 'infantry', name: 'Stragglers Who Turned Back', leader: 'Brig. Gen. George Crook', x: 15, y: 0, hp: 79, order: { kind: 'defend', x: 14, y: 2, radius: 1, untilTurn: 11 } },
-        { id: 'u_spera', side: 'union', type: 'cavalry', name: "Sheridan's Escort (Spera)", leader: 'Maj. Weidner Spera', x: 17, y: 0, hp: 70, order: { kind: 'defend', x: 16, y: 2, radius: 1, untilTurn: 11 } },
+        { id: 'u_currie', side: 'union', type: 'infantry', name: "McMillan's 3rd Brigade (Currie)", leader: 'Col. Leonard Currie', x: 16, y: 0, hp: 88, order: { kind: 'defend', x: 15, y: 2, radius: 0, untilTurn: 11 } },
+        { id: 'u_rallied', side: 'union', type: 'infantry', name: 'Stragglers Who Turned Back', leader: 'Brig. Gen. George Crook', x: 15, y: 0, hp: 78, order: { kind: 'defend', x: 14, y: 2, radius: 1, untilTurn: 11 } },
+        { id: 'u_spera', side: 'union', type: 'cavalry', name: "Sheridan's Escort (Spera)", leader: 'Maj. Weidner Spera', x: 17, y: 0, hp: 69, order: { kind: 'defend', x: 16, y: 2, radius: 1, untilTurn: 11 } },
       ],
     },
   ],
@@ -297,7 +298,7 @@ export const CEDAR_CREEK: Scenario = {
   edge: {
     union: {
       text: "Because Sheridan won at Winchester, Grant sends him all that he asks for: Edwards's brigade is in camp with the Sixth Corps.",
-      unit: { id: 'u_edwards', side: 'union', type: 'infantry', name: "Wheaton's 3rd Brigade (Edwards)", leader: 'Col. Oliver Edwards', x: 10, y: 4, hp: 80, order: { kind: 'defend', x: 11, y: 4, radius: 1, untilTurn: 10 } },
+      unit: { id: 'u_edwards', side: 'union', type: 'infantry', name: "Wheaton's 3rd Brigade (Edwards)", leader: 'Col. Oliver Edwards', x: 10, y: 4, hp: 79, order: { kind: 'defend', x: 11, y: 4, radius: 1, untilTurn: 10 } },
     },
     confederate: {
       text: "Because Early held at Winchester, Lee dares to send him some more men: Echols's brigade marches with Wharton.",

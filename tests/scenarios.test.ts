@@ -51,6 +51,11 @@ describe.each([TUTORIAL, ...BATTLES].map((sc) => [sc.id, sc] as const))('%s', (_
     const led = COMMANDS[sc.id].flatMap(everyUnit);
     expect(units.filter((id) => !led.includes(id)), 'under nobody').toEqual([]);
   });
+
+  it.runIf(sc.history)('knows where every unit went that day', () => {
+    const units = [...sc.units, ...sc.reinforcements.flatMap((r) => r.units)].map((u) => u.id);
+    expect(units.filter((id) => !sc.history!.units[id]), 'no historical track').toEqual([]);
+  });
 });
 
 it('a single unit can start weaker in one mix of rules, and only there', () => {

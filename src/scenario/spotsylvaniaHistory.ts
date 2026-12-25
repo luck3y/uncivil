@@ -18,6 +18,17 @@ export const SPOTSYLVANIA_HISTORY: ScenarioHistory = {
     'May 12, 5 AM', 'May 12, 6:30 AM', 'May 12, 8:30 AM', 'May 12, 10 AM', 'May 12, 2 PM', 'May 12, 6 PM', 'May 12, midnight',
   ],
   units: {
+    c_sharpshooters: { uncertain: true, track: [
+      { turn: 1, x: 3, y: 9, note: 'On Laurel Hill. On May 9 one of them kills General Sedgwick, at half a mile or more.' },
+    ] },
+    c_engineers: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 6, note: 'Lays out the lines. The bulge in the middle worries everybody, and is too good a hill to leave to the enemy.' },
+      { turn: 7, x: 11, y: 9, note: 'Digs a new line across the bottom of the Mule Shoe, all night, while the fight goes on.' },
+    ] },
+    u_coehorns: { uncertain: true, track: [
+      { turn: 4, x: 3, y: 1, note: 'Mortars small enough for four men to carry. It is the first time that this army takes them into a battle in the field.' },
+      { turn: 7, x: 8, y: 1, note: 'Drops shells over the works at the Bloody Angle, on men who thought that they were safe.' },
+    ] },
     // ---- Union: Warren ----
     u_ayres: { track: [
       { turn: 1, x: 4, y: 7, note: 'Tired men against a rail fence. They get within fifty yards of it.' },

@@ -111,6 +111,8 @@ export const WILDERNESS: Scenario = {
     { id: 'c_hwalker', side: 'confederate', type: 'infantry', name: "Walker's and Archer's Brigades", leader: 'Brig. Gen. Henry Walker', x: 3, y: 11 },
     { id: 'c_poague', side: 'confederate', type: 'artillery', name: "Poague's Guns", leader: 'Lt. Col. William Poague', x: 2, y: 10, order: { kind: 'defend', x: 10, y: 10, radius: 1 } },
     { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: "Infirmary Corps", leader: 'Surg. LaFayette Guild', x: 2, y: 11, order: { kind: 'hold', radius: 2 } },
+    { id: 'u_engineers', side: 'union', type: 'engineer', name: '50th New York Engineers', leader: 'Lt. Col. Ira Spaulding', x: 16, y: 8, hp: 55, order: { kind: 'defend', x: 16, y: 10, radius: 2 } },
+    { id: 'c_blackford', side: 'confederate', type: 'sharpshooter', name: 'Rodes\'s Sharpshooters (Blackford)', leader: 'Maj. Eugene Blackford', x: 4, y: 6, hp: 60 },
   ],
 
   reinforcements: [
@@ -190,6 +192,7 @@ export const WILDERNESS: Scenario = {
         { id: 'c_perrin', side: 'confederate', type: 'infantry', name: "Perrin's Alabamians", leader: 'Brig. Gen. Abner Perrin', x: 1, y: 12 },
       ],
     },
+    { turn: 4, side: 'union', units: [{ id: 'u_sharpshooters', side: 'union', type: 'sharpshooter', name: '2nd U.S. Sharpshooters', leader: 'With Hays\'s brigade', x: 16, y: 14, hp: 55 }] },
   ],
 
   characters: [

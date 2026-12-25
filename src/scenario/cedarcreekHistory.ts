@@ -17,6 +17,15 @@ export const CEDAR_CREEK_HISTORY: ScenarioHistory = {
     'Oct 19, 10:30 AM', 'Oct 19, 11:30 AM', 'Oct 19, 1 PM', 'Oct 19, 4 PM', 'Oct 19, 4:30 PM', 'Oct 19, 5 PM', 'Oct 19, 5:30 PM',
   ],
   units: {
+    u_horse: { uncertain: true, track: [
+      { turn: 1, x: 7, y: 2, note: 'With the cavalry, on the right.' },
+    ] },
+    c_thomson: { uncertain: true, track: [
+      { turn: 1, x: 1, y: 4, note: 'With Rosser, at Cupp\'s Ford.' },
+    ] },
+    c_signal: { uncertain: true, track: [
+      { turn: 1, x: 5, y: 12, note: 'Two days ago Hotchkiss sat on Massanutten Mountain and drew a map of every Union camp. This attack is his map.' },
+    ] },
     // ---- Union: Crook's men ----
     u_wildes: { track: [
       { turn: 1, x: 9, y: 11, note: 'Two of its three regiments keep together, and fall back fighting.' },

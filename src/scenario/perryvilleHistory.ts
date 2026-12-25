@@ -21,6 +21,9 @@ export const PERRYVILLE_HISTORY: ScenarioHistory = {
     { turn: 5, x: 13, y: 5 },
   ],
   units: {
+    u_signal: { uncertain: true, track: [
+      { turn: 1, x: 11, y: 8, note: 'Can see McCook\'s corps fighting for its life. General Buell, two and a half miles away, hears nothing of it until four o\'clock.' },
+    ] },
     // ---- Union: McCook ----
     u_terrill: { track: [
       { turn: 1, x: 13, y: 3, note: 'New regiments, sent to guard the guns on the knob.' },
