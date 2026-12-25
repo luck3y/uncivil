@@ -17,7 +17,7 @@ export const STORIES: Record<string, Story> = {
     note: 'He first came to America to fight in the Mexican War, was turned down, and went home again with a wife from Alabama. After the Civil War he made maps and wrote geography books for schools.',
   },
   whfrench: {
-    note: "Before the war he was Stonewall Jackson's commanding officer in Florida. They got on so badly that each filed charges against the other. His daughter Anna married John Clem, the famous drummer boy.",
+    note: "Before the war he was General Stonewall Jackson's commanding officer in Florida. They got on so badly that each filed charges against the other. His daughter Anna married John Clem, the famous drummer boy.",
   },
   rwjohnson: {
     note: "In August 1862 he was sent to drive John Hunt Morgan's raiders out of Tennessee. Morgan captured him instead. In 1881 he ran for governor of Minnesota, and lost.",
@@ -57,7 +57,7 @@ export const STORIES: Record<string, Story> = {
     note: 'His first wife was the daughter of Samuel Cooper, the highest-ranking general in the Confederate army. In 1897 he was made a major general, and retired a month later because he had turned 64.',
   },
   aswilliams: {
-    note: "He had been a judge, a banker, a newspaper owner and the postmaster of Detroit. Men of his division found Lee's lost orders, wrapped around some cigars, before Antietam. He led his division from March 1862 to the end of the war, was given a corps to look after three times, and never once to keep.",
+    note: "He had been a judge, a banker, a newspaper owner and the postmaster of Detroit. Men of his division found General Lee's lost orders, wrapped around some cigars, before Antietam. He led his division from March 1862 to the end of the war, was given a corps to look after three times, and never once to keep.",
   },
   drjones: {
     note: "His wife's brother, a Union colonel, was killed at Antietam in the attack on Jones's own part of the line. Jones already had a weak heart, and died four months later.",
@@ -90,7 +90,7 @@ export const STORIES: Record<string, Story> = {
     note: "He won the Medal of Honor at Bull Run, for staying with his guns after he was shot in the thigh. He was later governor of Mississippi. The last full general of the war left alive, he spent his winters in Florida playing golf with John D. Rockefeller, and died in 1933 at 97.",
   },
   banks: {
-    note: "He began by changing bobbins in a cotton mill, and it took two months and 133 ballots to elect him Speaker of the House. Jackson captured so much food from him in 1862 that the Confederates called him Commissary Banks.",
+    note: "He began by changing bobbins in a cotton mill, and it took two months and 133 ballots to elect him Speaker of the House. General Jackson captured so much food from him in 1862 that the Confederates called him Commissary Banks.",
   },
   burrell: {
     note: "He held the wharf at Galveston with three companies, behind a gap where he had taken up the planks. When he surrendered, General Scurry would not take his sword: “Keep your sword, colonel; a man who's done what you have deserves to wear it.” He was a prisoner until July 1864.",
@@ -100,7 +100,7 @@ export const STORIES: Record<string, Story> = {
     note: "The pilot of the Tecumseh. He and Captain Craven reached the ladder together as she sank. “After you, pilot,” said Craven, and Collins got out. He said that the ship seemed to drop from under him as he reached the top.",
   },
   duffie: {
-    note: "A Frenchman who said that he was a count's son from the famous academy of Saint-Cyr. In truth he had deserted from the French army, which gave him ten years in his absence. Mosby's men caught him in 1864, and Sheridan wrote that “he was captured by his own stupidity.”",
+    note: "A Frenchman who said that he was a count's son from the famous academy of Saint-Cyr. In truth he had deserted from the French army, which gave him ten years in his absence. Mosby's men caught him in 1864, and General Sheridan wrote that “he was captured by his own stupidity.”",
   },
   ericsson: {
     note: "He built a locomotive that lost to Stephenson's Rocket, and the navy blamed him for years for a gun that burst and was not his. Then he gave them the Monitor in about 100 days. When he died the navy took him home to Sweden in a warship.",
@@ -115,17 +115,17 @@ export const STORIES: Record<string, Story> = {
     note: "He had been General Scott's military secretary, and led a corps on the Peninsula. After the war he went to San Francisco and did much better: he ran a Mexican gold mine, and was vice president of the state's society of wine growers.",
   },
   kilpatrick: {
-    note: "His own men called him Kill-Cavalry. “I know that Kilpatrick is a hell of a damned fool,” said Sherman, “but I want just that sort of man to command my cavalry on this expedition.” Hampton once caught him in bed, and he got away in his underclothes. He also wrote plays.",
+    note: "His own men called him Kill-Cavalry. “I know that Kilpatrick is a hell of a damned fool,” said General Sherman, “but I want just that sort of man to command my cavalry on this expedition.” Hampton once caught him in bed, and he got away in his underclothes. He also wrote plays.",
   },
   edwardlea: {
     quote: "My father is here.",
     note: "The story goes that these were his last words. He was mortally wounded aboard the Harriet Lane at Galveston. His father, Major Albert Lea of the Confederate army, had watched the fight from the shore, and reached him in time to hold him as he died.",
   },
   ord: {
-    note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that Lee had sat at, for $40.",
+    note: "He drew the first map of Los Angeles, in 1849, and took $3,000 for it rather than building lots downtown. At Appomattox he bought the table that General Lee had sat at, for $40.",
   },
   baird: {
-    note: "He taught mathematics at West Point before the war. One of his students was James McNeill Whistler, who did better as a painter. Sherman complained that his division did not like to attack. At Jonesborough he rode in with the first line, to make certain that nobody could say so again. In 1896 he was given the Medal of Honor for it.",
+    note: "He taught mathematics at West Point before the war. One of his students was James McNeill Whistler, who did better as a painter. General Sherman complained that his division did not like to attack. At Jonesborough he rode in with the first line, to make certain that nobody could say so again. In 1896 he was given the Medal of Honor for it.",
   },
   bharrison: {
     note: "A lawyer from Indianapolis whose grandfather had been President for a month. He told the governor that if he could be of any service, he would go, and led the 70th Indiana over the wall at Resaca. In 1889 he became President himself, and the first to have electric light in the White House.",
@@ -137,19 +137,19 @@ export const STORIES: Record<string, Story> = {
     note: 'A printer from Maine whose name was Hincks. The army left out the c in 1861, and he let it, for ten years. He led a division of United States Colored Troops at Petersburg. They took their first gun there in the morning, and more in the evening, and might have gone on into the city if anyone had said so.',
   },
   hawise: {
-    note: "Governor of Virginia when John Brown was hanged. He had no training as a soldier, a very loud voice, and strong opinions. His son Obadiah was killed under him at Roanoke Island. He held Petersburg at 57 with boys and old men, and was with Lee to the end. He never asked for a pardon, and became a strong supporter of President Grant.",
+    note: "Governor of Virginia when John Brown was hanged. He had no training as a soldier, a very loud voice, and strong opinions. His son Obadiah was killed under him at Roanoke Island. He held Petersburg at 57 with boys and old men, and was with General Lee to the end. He never asked for a pardon, and became a strong supporter of President Grant.",
   },
   kautz: {
     note: 'Born in Baden, in Germany, and raised in Ohio. He fought in Mexico as a private, and went to West Point afterward. He wrote the handbooks from which the army\'s clerks, sergeants and officers learned what they were supposed to be doing. One of his brothers became an admiral.',
   },
   dearing: {
-    note: 'He left West Point in 1861 to join the Confederates, and was an artilleryman, then a cavalryman, and called a general at 24, though the Confederate Senate never confirmed it. He was shot in a pistol fight at close range at High Bridge, three days before Lee surrendered. A classmate from the other side came to the hospital and paroled him, and he died there.',
+    note: 'He left West Point in 1861 to join the Confederates, and was an artilleryman, then a cavalryman, and called a general at 24, though the Confederate Senate never confirmed it. He was shot in a pistol fight at close range at High Bridge, three days before General Lee surrendered. A classmate from the other side came to the hospital and paroled him, and he died there.',
   },
   darussell: {
-    note: 'A regular officer from New York, and one of the best division commanders in the army, which is why few people have heard of him. At Winchester the center broke, and he led his men into the gap. He was shot in the chest, did not mention it, and was killed by a shell a little later. Sheridan had served under him as a young officer.',
+    note: 'A regular officer from New York, and one of the best division commanders in the army, which is why few people have heard of him. At Winchester the center broke, and he led his men into the gap. He was shot in the chest, did not mention it, and was killed by a shell a little later. General Sheridan had served under him as a young officer.',
   },
   averell: {
-    note: 'He led good cavalry raids, but slowly enough to be sent home twice, once by Hooker and once by Sheridan. Then he became rich. He invented a better way to lay asphalt pavement, made steel and insulated cable, and had his revenge on the generals by building roads that they could have used.',
+    note: 'He led good cavalry raids, but slowly enough to be sent home twice, once by Hooker and once by General Sheridan. Then he became rich. He invented a better way to lay asphalt pavement, made steel and insulated cable, and had his revenge on the generals by building roads that they could have used.',
   },
   shelby: {
     note: 'A rope maker from Missouri, one of the richest men in the state, and one of the best cavalry generals on either side, which Pleasonton said, who had fought him. He never surrendered. In 1865 he took his men to Mexico and offered them to Emperor Maximilian, who gave them land instead, and lost his empire two years later. In 1893 he became a United States marshal, and gave a Black man a post in his office. When the neighbors objected, he defended it.',
@@ -177,7 +177,7 @@ export const STORIES: Record<string, Story> = {
   },
   nmcurtis: {
     quote: "Dig, Johnnies, for I'm coming for you!",
-    note: 'Six feet seven. Lincoln asked him: "Mr. Curtis, how do you know when your feet are cold?" He was first through the palisade at Fort Fisher, was hit four times, lost an eye, and got the Medal of Honor. In the hospital he met Colonel Lamb, whose fort it had been, and they were friends from then on. He was later in Congress.',
+    note: 'Six feet seven. President Lincoln asked him: "Mr. Curtis, how do you know when your feet are cold?" He was first through the palisade at Fort Fisher, was hit four times, lost an eye, and got the Medal of Honor. In the hospital he met Colonel Lamb, whose fort it had been, and they were friends from then on. He was later in Congress.',
   },
   gpennypacker: {
     note: 'He joined at sixteen, and was a colonel at twenty or so. Terry called him the real hero of Fort Fisher. He was told that he would die of his wound, and spent ten months in the hospital deciding not to. No younger man has ever been a general in the United States Army, if the date on his papers is right, about which there is some doubt. He died of the wound in the end, in 1916.',
@@ -186,52 +186,52 @@ export const STORIES: Record<string, Story> = {
     note: 'A newspaper editor from Norfolk who read about the siege of Sevastopol and spent two and a half years building the same thing out of sand. He was on crutches for seven years after it fell. Later he was mayor of Norfolk, as his father and grandfather had been, and a good friend of General Curtis, who had come over his wall.',
   },
   dgovan: {
-    note: "He dug for gold in California in 1849, and was a deputy sheriff in Sacramento before he grew cotton in Arkansas. He led his brigade under Cleburne to the end. At Jonesborough he was captured with most of it, and was exchanged within weeks for George Stoneman, a Union general who had been captured in a raid that was meant to free prisoners. He had fourteen children.",
+    note: "He dug for gold in California in 1849, and was a deputy sheriff in Sacramento before he grew cotton in Arkansas. He led his brigade under General Cleburne to the end. At Jonesborough he was captured with most of it, and was exchanged within weeks for George Stoneman, a Union general who had been captured in a raid that was meant to free prisoners. He had fourteen children.",
   },
   jhlewis: {
-    note: "A lawyer from Glasgow, Kentucky, who led the Orphan Brigade in its last years. Kentucky stayed in the Union, so its Confederates could not go home while the war lasted. After Jonesborough the brigade was given horses, and fought Sherman on his way to the sea. Lewis went to Congress later, and was chief justice of Kentucky's highest court.",
+    note: "A lawyer from Glasgow, Kentucky, who led the Orphan Brigade in its last years. Kentucky stayed in the Union, so its Confederates could not go home while the war lasted. After Jonesborough the brigade was given horses, and fought General Sherman on his way to the sea. Lewis went to Congress later, and was chief justice of Kentucky's highest court.",
   },
   gpeste: {
     note: "A lawyer from Toledo, Ohio, who shared an office with Morrison Waite, later Chief Justice of the United States. His name is spelled Este or Estey, depending on who is asked. His brigade was the first over the works at Jonesborough. He was wounded in the leg there, and lost about 330 of his 1,139 men in under an hour.",
   },
   bgrimes: {
-    note: "A North Carolina planter who began the war as a major and ended it as the last major general made in Lee's army. A horse fell on him at Seven Pines, and another kicked him out of the Maryland campaign. He led the army's last attack, and was so angry about the surrender that Gordon had to talk him out of riding away. In 1880 a hired assassin shot him, to keep him from giving evidence at a trial.",
+    note: "A North Carolina planter who began the war as a major and ended it as the last major general made in General Lee's army. A horse fell on him at Seven Pines, and another kicked him out of the Maryland campaign. He led the army's last attack, and was so angry about the surrender that Gordon had to talk him out of riding away. In 1880 a hired assassin shot him, to keep him from giving evidence at a trial.",
   },
   rmackenzie: {
-    note: "First in his class at West Point in 1862, and a general two years later. Grant called him the most promising young officer in the army. He was wounded again and again, and lost two fingers at Petersburg, which gave him the name of Bad Hand. After the war he led campaigns against the Comanche and the Cheyenne. He fell ill in his mind, and died at 48.",
+    note: "First in his class at West Point in 1862, and a general two years later. General Grant called him the most promising young officer in the army. He was wounded again and again, and lost two fingers at Petersburg, which gave him the name of Bad Hand. After the war he led campaigns against the Comanche and the Cheyenne. He fell ill in his mind, and died at 48.",
   },
   eparker: {
-    note: "A chief of the Tonawanda Seneca, an engineer, and Grant's friend and secretary. He had studied law, but New York would not let him be a lawyer, because an Indian was not a citizen. At Appomattox he wrote out the terms of the surrender in his good hand. President Grant made him the first Native American to be Commissioner of Indian Affairs. New York admitted him to the bar in 2025.",
+    note: "A chief of the Tonawanda Seneca, an engineer, and General Grant's friend and secretary. He had studied law, but New York would not let him be a lawyer, because an Indian was not a citizen. At Appomattox he wrote out the terms of the surrender in his good hand. President Grant made him the first Native American to be Commissioner of Indian Affairs. New York admitted him to the bar in 2025.",
   },
   wmclean: {
-    note: "A sugar broker. The first big battle of the war was fought on his farm at Bull Run, and a shell landed in General Beauregard's dinner. He moved his family 120 miles away, to a village where nothing happened, and Lee surrendered in his parlor. The officers paid him for the tables, whether he wanted to sell or not. He lost the house two years later, and went to work for the tax office.",
+    note: "A sugar broker. The first big battle of the war was fought on his farm at Bull Run, and a shell landed in General Beauregard's dinner. He moved his family 120 miles away, to a village where nothing happened, and General Lee surrendered in his parlor. The officers paid him for the tables, whether he wanted to sell or not. He lost the house two years later, and went to work for the tax office.",
   },
   rtaylor: {
-    note: "The only son of President Zachary Taylor, and once the brother-in-law of Jefferson Davis. He read military history at Yale when he should have been reading something else. Jackson used his Louisianans whenever a hill had to be taken in a hurry, and he was made the youngest major general in the Confederacy. His memoirs are among the best of the war, and he moved to Winchester afterwards.",
+    note: "The only son of President Zachary Taylor, and once the brother-in-law of Jefferson Davis. He read military history at Yale when he should have been reading something else. General Jackson used his Louisianans whenever a hill had to be taken in a hurry, and he was made the youngest major general in the Confederacy. His memoirs are among the best of the war, and he moved to Winchester afterwards.",
   },
   cswinder: {
-    note: "As a young officer he was promoted for his courage aboard a ship in a hurricane. He got the Stonewall Brigade after Jackson had arrested its last general, and was so strict that people said his own men would shoot him in the next battle. In the next battle, at Cedar Mountain, a Union shell killed him. He had left his sickbed against his doctor's orders.",
+    note: "As a young officer he was promoted for his courage aboard a ship in a hurricane. He got the Stonewall Brigade after General Jackson had arrested its last general, and was so strict that people said his own men would shoot him in the next battle. In the next battle, at Cedar Mountain, a Union shell killed him. He had left his sickbed against his doctor's orders.",
   },
   crwheat: {
     note: "A clergyman's son, six feet four, who had fought in Mexico, in Cuba and with Garibaldi. He raised the Louisiana Tigers on the wharves of New Orleans, and was one of the few people they obeyed. Shot through both lungs at Bull Run, he was told that nobody had ever survived it. \"Well then,\" he said, \"I will put my case on record.\" He was killed at Gaines's Mill, a month after Winchester.",
   },
   jwlatimer: {
-    note: "He learned gunnery from Stonewall Jackson at the Virginia Military Institute, and left in his second year to use it. He was 18 at Winchester. General Ewell called him his \"Young Napoleon\", and everybody else called him the Boy Major. At Gettysburg he went back to a bad hill to stay with his last four guns, and he died of the wound four weeks later, before he was 20.",
+    note: "He learned gunnery from General Stonewall Jackson at the Virginia Military Institute, and left in his second year to use it. He was 18 at Winchester. General Ewell called him his \"Young Napoleon\", and everybody else called him the Boy Major. At Gettysburg he went back to a bad hill to stay with his last four guns, and he died of the wound four weeks later, before he was 20.",
   },
   ghgordon: {
-    note: "A Boston lawyer from West Point's class of 1846, the same class as Stonewall Jackson. He raised the 2nd Massachusetts, and led the brigade that Jackson broke at Winchester. After the war he went back to the law, helped to found a society for military history, and wrote four books about it.",
+    note: "A Boston lawyer from West Point's class of 1846, the same class as General Stonewall Jackson. He raised the 2nd Massachusetts, and led the brigade that Jackson broke at Winchester. After the war he went back to the law, helped to found a society for military history, and wrote four books about it.",
   },
   etyler: {
-    note: "He sold furs in western Virginia before the war. Stonewall Jackson beat him at Port Republic, and he was wounded in front of the stone wall at Fredericksburg. At the Monocacy he held the stone bridge with men who had joined up for a hundred days. He married in Baltimore, stayed, and became its postmaster.",
+    note: "He sold furs in western Virginia before the war. General Stonewall Jackson beat him at Port Republic, and he was wounded in front of the stone wall at Fredericksburg. At the Monocacy he held the stone bridge with men who had joined up for a hundred days. He married in Baltimore, stayed, and became its postmaster.",
   },
   sewardjr: {
-    note: "He was the youngest son of the Secretary of State, and a banker. At the Monocacy his horse was shot and fell on him, and broke his leg. The next April a man with a knife nearly killed his father in bed, on the night that Lincoln was shot. He went home to the bank, and lived to be 80.",
+    note: "He was the youngest son of the Secretary of State, and a banker. At the Monocacy his horse was shot and fell on him, and broke his leg. The next April a man with a knife nearly killed his father in bed, on the night that President Lincoln was shot. He went home to the bank, and lived to be 80.",
   },
   gedavis: {
     note: "He was a clerk in a shop, and a lieutenant of 24. With a handful of men he kept a division away from two bridges for most of a day, and brought the rest home over the ties of the railroad bridge. Later his winter cabin fell in on him and ended his war. He got the Medal of Honor 28 years after the battle.",
   },
   mccausland: {
-    note: "He taught mathematics beside Stonewall Jackson at the Virginia Military Institute. Three weeks after the Monocacy he burned the town of Chambersburg, on Early's orders, when it did not pay. He would not surrender at Fort Donelson or at Appomattox, went to Mexico, and came home to farm in West Virginia for sixty years. He was one of the last Confederate generals alive.",
+    note: "He taught mathematics beside General Stonewall Jackson at the Virginia Military Institute. Three weeks after the Monocacy he burned the town of Chambersburg, on General Early's orders, when it did not pay. He would not surrender at Fort Donelson or at Appomattox, went to Mexico, and came home to farm in West Virginia for sixty years. He was one of the last Confederate generals alive.",
   },
   clevans: {
     note: "He was a judge at 21 and a state senator at 25. He was wounded five times in the war, once at the Monocacy, and decided to become a minister if he lived. He did both, and his church in Atlanta had a thousand members. He also edited a history of the Confederate army in twelve volumes.",
@@ -252,7 +252,7 @@ export const STORIES: Record<string, Story> = {
     note: "He was wounded at Scary Creek, wounded at Giles Court House, and killed at Winchester four months after New Market. His son, who was called George William, took the name George Smith Patton in his honor, and gave it to his own son, who had the tanks.",
   },
   imboden: {
-    note: "He fired one of his own cannon at Bull Run and was deaf in the left ear for life. After Gettysburg it was he who brought Lee's wagons full of wounded men home through the rain. He was married five times, and founded a town in Virginia called Damascus.",
+    note: "He fired one of his own cannon at Bull Run and was deaf in the left ear for life. After Gettysburg it was he who brought General Lee's wagons full of wounded men home through the rain. He was married five times, and founded a town in Virginia called Damascus.",
   },
   shipp: {
     quote: 'It seemed impossible that any living creature could escape.',
@@ -266,10 +266,10 @@ export const STORIES: Record<string, Story> = {
     note: "Born in England, and first sergeant of Company K in a regiment of New York Scots. He took the flag of the 51st Georgia from the man who had carried it up the wall of Fort Sanders, went back inside with it under fire, and got the Medal of Honor in 1870.",
   },
   bghumphreys: {
-    note: "He was at West Point with Robert E. Lee until Christmas 1826, when the cadets smuggled in whiskey for their eggnog and it ended in a riot. He was expelled. Lee was not there. Humphreys was elected governor of Mississippi in 1865, before anybody had pardoned him, and stayed until the army put him out in 1868.",
+    note: "He was at West Point with General Robert E. Lee until Christmas 1826, when the cadets smuggled in whiskey for their eggnog and it ended in a riot. He was expelled. Lee was not there. Humphreys was elected governor of Mississippi in 1865, before anybody had pardoned him, and stayed until the army put him out in 1868.",
   },
   gbryan: {
-    note: "He finished West Point, served ten months and went home to be a planter. At Gettysburg he was sure that his men could have taken the hill in front of them if Longstreet had not called them back, and he stayed sure of it until he died.",
+    note: "He finished West Point, served ten months and went home to be a planter. At Gettysburg he was sure that his men could have taken the hill in front of them if General Longstreet had not called them back, and he stayed sure of it until he died.",
   },
   gillmore: {
     note: 'An engineer who knocked down the stone walls of Fort Pulaski from a mile away, and showed that forts of brick and stone were finished. Then he met one made of sand. After the war he wrote books about cement.',
@@ -329,10 +329,10 @@ export const STORIES: Record<string, Story> = {
     note: "He worked in a shop in New Jersey until the congressman who owned it sent him to West Point. His brigade held on at Chickamauga when much of the army had gone. He was 26 when he was killed at Kennesaw Mountain.",
   },
   danmccook: {
-    note: 'One of the Fighting McCooks: so many of them were in the Union army that they need a list. He practiced law in Kansas with William T. Sherman, who chose him to lead the attack at Kennesaw Mountain. He was made a general while he was dying.',
+    note: 'One of the Fighting McCooks: so many of them were in the Union army that they need a list. He practiced law in Kansas with General William T. Sherman, who chose him to lead the attack at Kennesaw Mountain. He was made a general while he was dying.',
   },
   sgfrench: {
-    note: 'Born in New Jersey, he went to West Point with Grant, married in Mississippi, and fought for it. His guns on Little Kennesaw could fire at nearly all of the Union army. He was past 80 when his memoirs came out, and was still angry with several people.',
+    note: 'Born in New Jersey, he went to West Point with General Grant, married in Mississippi, and fought for it. His guns on Little Kennesaw could fire at nearly all of the Union army. He was past 80 when his memoirs came out, and was still angry with several people.',
   },
   cockrell: {
     note: "A Missouri lawyer whose brigade was thought to be one of the best on either side. It fought at Champion Hill, Vicksburg and Kennesaw, and was nearly destroyed at Franklin. He was a senator for thirty years afterwards.",
@@ -347,7 +347,7 @@ export const STORIES: Record<string, Story> = {
     note: "A private in the 1st Tennessee from the first year of the war to the last. Of the 120 men who joined his company, he wrote, seven were left at the end. His book about it, Company Aytch, is one of the best that any soldier wrote, and one of the funniest.",
   },
   steele: {
-    note: "Grant's classmate at West Point. At Vicksburg it took him most of a day to get his men a mile through the ravines. That autumn he took Little Rock, the capital of Arkansas, with very little fighting.",
+    note: "General Grant's classmate at West Point. At Vicksburg it took him most of a day to get his men a mile through the ravines. That autumn he took Little Rock, the capital of Arkansas, with very little fighting.",
   },
   jegriffith: {
     note: 'A sergeant of the 22nd Iowa. With no ladders, he and some fifteen men lifted one another over the wall of the Railroad Redoubt. Only he and one other came out again, and they brought prisoners.',
@@ -383,10 +383,10 @@ export const STORIES: Record<string, Story> = {
     note: "When the flag was shot down at Fort Sumter, he ran through the flames to save it, and burned off his eyebrows for good. At Gettysburg his brigade helped to stop Pickett's Charge. Jefferson Davis had appointed him to West Point.",
   },
   gvfox: {
-    note: 'His parents named him after a king of Sweden, though none of them was Swedish. He was making woolen goods when he volunteered to save Fort Sumter. Lincoln then made him Assistant Secretary of the Navy. In 1866 he crossed the Atlantic in a monitor, the first anyone had taken over, to congratulate the Tsar on not being killed.',
+    note: 'His parents named him after a king of Sweden, though none of them was Swedish. He was making woolen goods when he volunteered to save Fort Sumter. President Lincoln then made him Assistant Secretary of the Navy. In 1866 he crossed the Atlantic in a monitor, the first anyone had taken over, to congratulate the Tsar on not being killed.',
   },
   rsripley: {
-    note: 'A Confederate general from Ohio. He was in the same class at West Point as Ulysses S. Grant, and wrote a history of the Mexican War in two volumes. He had once served at Fort Moultrie for the other side.',
+    note: 'A Confederate general from Ohio. He was in the same class at West Point as General Ulysses S. Grant, and wrote a history of the Mexican War in two volumes. He had once served at Fort Moultrie for the other side.',
   },
   pryor: {
     quote: 'I could not fire the first gun of the war.',
@@ -399,16 +399,16 @@ export const STORIES: Record<string, Story> = {
     note: "At Bentonville he told his men \"No use, boys,\" and was nearly captured himself. He stayed in the army for 28 more years, and died on a train in Montana.",
   },
   jdmorgan: {
-    note: "Before the war he was a sailor on a ship whose crew mutinied and set fire to it, and he spent two weeks in a lifeboat. At Bentonville he was attacked from three sides, behind log works that he had built without being asked. He was 54, one of the oldest division commanders in Sherman's army.",
+    note: "Before the war he was a sailor on a ship whose crew mutinied and set fire to it, and he spent two weeks in a lifeboat. At Bentonville he was attacked from three sides, behind log works that he had built without being asked. He was 54, one of the oldest division commanders in General Sherman's army.",
   },
   taliaferro: {
-    note: "He complained about Stonewall Jackson to his friends in politics, and Jackson protested when he was promoted. Then Jackson kept giving him a division to lead. In July 1863 he held Fort Wagner against the 54th Massachusetts. The name is said \"Tolliver.\"",
+    note: "He complained about General Stonewall Jackson to his friends in politics, and Jackson protested when he was promoted. Then Jackson kept giving him a division to lead. In July 1863 he held Fort Wagner against the 54th Massachusetts. The name is said \"Tolliver.\"",
   },
   tomcuster: {
     note: "He was the first soldier to receive the Medal of Honor twice, for flags he took on April 3 and April 6, 1865. After the second he had a bullet hole in his face, and his brother had to arrest him to get him to a surgeon. Both brothers were killed at the Little Bighorn.",
   },
   custislee: {
-    note: "Robert E. Lee's eldest son was first in his class at West Point, and spent most of the war at a desk in Richmond because Jefferson Davis would not let him go. A private from Massachusetts captured him at Sailor's Creek. In 1882 he won Arlington back from the government in the Supreme Court, and sold it to them the next year.",
+    note: "General Robert E. Lee's eldest son was first in his class at West Point, and spent most of the war at a desk in Richmond because President Jefferson Davis would not let him go. A private from Massachusetts captured him at Sailor's Creek. In 1882 he won Arlington back from the government in the Supreme Court, and sold it to them the next year.",
   },
   humphreys: {
     note: "He was one of the country's great engineers, and wrote the book on the Mississippi River. His men called him Old Goggle Eyes, for his spectacles. The War Department's man at headquarters admired his \"distinguished and brilliant profanity.\"",
@@ -420,7 +420,7 @@ export const STORIES: Record<string, Story> = {
     note: 'He helped to write the book on field artillery that the whole Union army used, and hated to see a shell wasted. At Gettysburg he made his guns stop firing before the great charge, to save ammunition and to make the Confederates think that they were wrecked.',
   },
   chilton: {
-    note: "In Mexico he carried a wounded colonel out of the fire at Buena Vista. The colonel was Jefferson Davis. As Lee's chief of staff he signed the order for Malvern Hill, and in September the one that was found by the enemy wrapped around three cigars.",
+    note: "In Mexico he carried a wounded colonel out of the fire at Buena Vista. The colonel was Jefferson Davis. As General Lee's chief of staff he signed the order for Malvern Hill, and in September the one that was found by the enemy wrapped around three cigars.",
   },
   trimble: {
     note: 'He was sixty at Malvern Hill, and had built railroads for thirty years. In 1861 he burned the railroad bridges around Baltimore to keep the Union army out of it. A bullet broke his leg at Second Bull Run, and another hit the same leg at Gettysburg. It had to come off, and he complained that if they had done it the first time, the second bullet would have missed.',
@@ -432,7 +432,7 @@ export const STORIES: Record<string, Story> = {
     note: 'In 1870 he and a friend made the first recorded climb of Mount Rainier. They spent the night in an ice cave at the top, kept warm by steam from the volcano. He climbed it again when he was 63.',
   },
   poe: {
-    note: "Congress would not make him a general, so he went back to being an engineer. He dug in at Knoxville, and strung telegraph wire between the tree stumps in front of Fort Sanders. Then he was Sherman's, and oversaw the burning of Atlanta. Afterwards he built lighthouses on the Great Lakes, and the great lock at Sault Ste. Marie that has his name.",
+    note: "Congress would not make him a general, so he went back to being an engineer. He dug in at Knoxville, and strung telegraph wire between the tree stumps in front of Fort Sanders. Then he was General Sherman's, and oversaw the burning of Atlanta. Afterwards he built lighthouses on the Great Lakes, and the great lock at Sault Ste. Marie that has his name.",
   },
   lawton: {
     note: 'A lawyer with a West Point education. After Antietam, where he was badly wounded, he had to find shoes for the whole Confederate army. There were not enough, and it was not for want of trying. Later he was president of the American Bar Association.',
@@ -462,7 +462,7 @@ export const STORIES: Record<string, Story> = {
     note: 'He came to Florida from Ireland, built a railroad and a house with forty rooms, and once bought five miles of lakeshore at an auction for $25. In 1863 he asked the governor to destroy all the smuggled rum in the state, because it cost 17 cents a gallon in Cuba and $25 in Florida.',
   },
   colquitt: {
-    note: 'A lawyer, a preacher and a congressman. At Chancellorsville he stopped to look for Yankees who were not there, and held up part of Stonewall Jackson\'s march. Lee let somebody else have him. Olustee mended his name, and Georgia made him governor, and then a senator.',
+    note: 'A lawyer, a preacher and a congressman. At Chancellorsville he stopped to look for Yankees who were not there, and held up part of General Stonewall Jackson\'s march. General Lee let somebody else have him. Olustee mended his name, and Georgia made him governor, and then a senator.',
   },
   gpharrison: {
     note: 'He was 22 and commanded a brigade. At Olustee his horse was shot under him. Later he ran a prison camp, and prisoners thanked him for treating them decently, which did not happen often on either side.',
@@ -490,7 +490,7 @@ export const STORIES: Record<string, Story> = {
     note: 'He was hit in the ankle, the neck and the arm at Elkhorn Tavern, and would not leave. Thirty-two years later he was given the Medal of Honor for it. He spent the rest of his life in the cavalry on the plains, where he was called the Black-Bearded Cossack.',
   },
   hlittle: {
-    note: 'He was a colonel at Pea Ridge, and by the end of it was running most of the army. Price relied on him for everything. Six months later, at Iuka, he was sitting on his horse beside Price when he was shot in the head and killed.',
+    note: 'He was a colonel at Pea Ridge, and by the end of it was running most of the army. General Price relied on him for everything. Six months later, at Iuka, he was sitting on his horse beside Price when he was shot in the head and killed.',
   },
   mcintosh: {
     note: 'He was last in his class at West Point, and the bravest man in any charge. His younger brother John fought for the Union, and became a general too. James was killed at Pea Ridge minutes after he took command.',
@@ -499,34 +499,34 @@ export const STORIES: Record<string, Story> = {
     note: 'He was a poet, lawyer, newspaperman and trapper, with hair to his shoulders, and he wrote a set of words for "Dixie" that nobody sings. He had won the Creek and Choctaw nations money from the government in court, and signed their treaties with the Confederacy. The Freemasons put up a statue of him in Washington.',
   },
   watie: {
-    note: 'His Cherokee name, Degataga, means "standing firm". He was one of the few who signed away the old Cherokee country in Georgia, and the only one of the leaders to survive what came of it. He was the last Confederate general to give up, on June 23, 1865, ten weeks after Lee.',
+    note: 'His Cherokee name, Degataga, means "standing firm". He was one of the few who signed away the old Cherokee country in Georgia, and the only one of the leaders to survive what came of it. He was the last Confederate general to give up, on June 23, 1865, ten weeks after General Lee.',
   },
   lowe: {
-    note: 'A showman and scientist from New Hampshire who meant to fly a balloon to Europe. He showed Lincoln how to telegraph from the sky, and was made Chief Aeronaut. The army never decided how to pay him, and he left in 1863. Later he made ice, made gas, and built a railway up a mountain in California, which bears his name.',
+    note: 'A showman and scientist from New Hampshire who meant to fly a balloon to Europe. He showed President Lincoln how to telegraph from the sky, and was made Chief Aeronaut. The army never decided how to pay him, and he left in 1863. Later he made ice, made gas, and built a railway up a mountain in California, which bears his name.',
   },
   casey: {
-    note: "His division was the smallest and newest in the army, stood in front of everybody else, and was blamed for being overrun. At the next review his men turned their backs on McClellan. That summer the army published his book on infantry tactics, which both sides used.",
+    note: "His division was the smallest and newest in the army, stood in front of everybody else, and was blamed for being overrun. At the next review his men turned their backs on General McClellan. That summer the army published his book on infantry tactics, which both sides used.",
   },
   naglee: {
     note: 'He is remembered in California as the father of its brandy. He was hit four times at Seven Pines, and wrote so many letters about his part in it that he had few friends left. A lady he had not married published his love letters as a book. A part of San Jose is named for him.',
   },
   jaharman: {
-    note: "He had been a newspaper editor, a Texas Ranger and a butcher before he became Stonewall Jackson's quartermaster, and he bought him his horse, Little Sorrel. He was famous for two things: his wagons arrived, and his swearing. Jackson disapproved of the second and could not do without the first.",
+    note: "He had been a newspaper editor, a Texas Ranger and a butcher before he became General Stonewall Jackson's quartermaster, and he bought him his horse, Little Sorrel. He was famous for two things: his wagons arrived, and his swearing. Jackson disapproved of the second and could not do without the first.",
   },
   pettigrew: {
     note: 'He was so clever that President Polk made him a professor, and he wrote a book about Spain. At Seven Pines he was shot twice, bayoneted, left for dead and captured. A year later he led a division in Pickett\'s Charge, was hit again, and was mortally wounded on the way home.',
   },
   hatton: {
-    note: 'A lawyer and congressman from Tennessee, who was against secession until Lincoln called for troops. He was a general for eight days. His statue stands in the square in Lebanon, Tennessee.',
+    note: 'A lawyer and congressman from Tennessee, who was against secession until President Lincoln called for troops. He was a general for eight days. His statue stands in the square in Lebanon, Tennessee.',
   },
   mjenkins: {
-    note: "He was first in his class at the Citadel, started a school at nineteen, and was a general at twenty-six. In the Wilderness he was riding beside Longstreet when their own men shot both of them. Longstreet lived. Jenkins's son charged at San Juan Hill with the Rough Riders.",
+    note: "He was first in his class at the Citadel, started a school at nineteen, and was a general at twenty-six. In the Wilderness he was riding beside General Longstreet when their own men shot both of them. Longstreet lived. Jenkins's son charged at San Juan Hill with the Rough Riders.",
   },
   bhuger: {
-    note: 'Longstreet blocked his road at Seven Pines, and then reported that Huger had been late. Huger asked for an inquiry, and then for a court-martial, and never got either. E. P. Alexander later called him the scapegoat of the occasion.',
+    note: 'General Longstreet blocked his road at Seven Pines, and then reported that Huger had been late. Huger asked for an inquiry, and then for a court-martial, and never got either. E. P. Alexander later called him the scapegoat of the occasion.',
   },
   cshamilton: {
-    note: "McClellan sent him away from Virginia and told Lincoln that nothing could hurt the army more than to have him back. In the West he tried to get the jobs of two other generals, and offered to resign when he was found out. Grant accepted gladly. After the war he made paper.",
+    note: "General McClellan sent him away from Virginia and told President Lincoln that nothing could hurt the army more than to have him back. In the West he tried to get the jobs of two other generals, and offered to resign when he was found out. General Grant accepted gladly. After the war he made paper.",
   },
   tadavies: {
     note: "In 1863 he had the fort at Island No. 10 destroyed for no reason that anybody could see: the orders had to be repeated before they were obeyed. Afterward he got rich in real estate, and wrote books against geology and one called How to Make Money, and How to Keep It.",
@@ -539,13 +539,13 @@ export const STORIES: Record<string, Story> = {
     quote: 'I am dying, but I die for my country.',
   },
   oglesby: {
-    note: 'His men called him "Uncle Dick". He was shot through the lungs at Corinth, and was then governor of Illinois three times, once for ten days. He was in the room when Lincoln died.',
+    note: 'His men called him "Uncle Dick". He was shot through the lungs at Corinth, and was then governor of Illinois three times, once for ten days. He was in the room when President Lincoln died.',
   },
   jwfuller: {
     note: "Born in England, a minister's son, and a publisher before the war. He once caught Forrest between two forces, and Forrest charged both of them and got away. Later he sold boots and shoes in Toledo.",
   },
   mower: {
-    note: 'He joined up as a private in the Mexican War, and ended this one as a major general. His men called him "Fighting Joe", and Sherman called him the boldest young officer he had. At Corinth he was shot in the neck, captured and rescued, all in one day.',
+    note: 'He joined up as a private in the Mexican War, and ended this one as a major general. His men called him "Fighting Joe", and General Sherman called him the boldest young officer he had. At Corinth he was shot in the neck, captured and rescued, all in one day.',
   },
   oldabe: {
     note: "A real bald eagle. Chief Sky, an Ojibwe, caught him as a chick, and sold him for a bushel of corn. The 8th Wisconsin carried him into battle on a perch, where he spread his wings and screamed. The Confederates called him the Yankee Buzzard, and never caught him. He gave the alarm for a fire in the state capitol in 1881, and died of the smoke. He is still on the shoulder of the 101st Airborne Division.",
@@ -570,16 +570,16 @@ export const STORIES: Record<string, Story> = {
     note: "He was blamed for losing New Orleans, and was cleared by a court of inquiry that he had to ask for himself. After the war a flood took his rice crop. He went back to New York, and helped to clear the rocks out of the East River, working for a former Union general.",
   },
   jwbissell: {
-    note: "A banker and builder who raised his own regiment of engineers. At New Madrid they cut a canal through a drowned forest. His officers called him a tyrant, Grant suspected him of talking to the newspapers, and he resigned in 1863 rather than be put on trial.",
+    note: "A banker and builder who raised his own regiment of engineers. At New Madrid they cut a canal through a drowned forest. His officers called him a tyrant, General Grant suspected him of talking to the newspapers, and he resigned in 1863 rather than be put on trial.",
   },
   eapaine: {
-    note: "A lawyer from Illinois, and a friend of Lincoln's. He wrote a drill book for the militia in 1843. He was harsh with civilians in Tennessee and Kentucky, and had suspected spies shot in the town square of Gallatin. He was removed in 1864.",
+    note: "A lawyer from Illinois, and a friend of President Lincoln's. He wrote a drill book for the militia in 1843. He was harsh with civilians in Tennessee and Kentucky, and had suspected spies shot in the town square of Gallatin. He was removed in 1864.",
   },
   schamilton: {
     note: "A grandson of Alexander Hamilton, and a brother-in-law of General Halleck. In Mexico a lance went right through his chest, and he lived. He wrote a history of the American flag, and joined up in 1861 as a private.",
   },
   mackall: {
-    note: "He was sent to Island No. 10 after it had already gone wrong, and surrendered it about three weeks later. Then he was chief of staff to Bragg, whom he had known at West Point, and to Joseph Johnston. When Hood took over from Johnston, he declined to stay.",
+    note: "He was sent to Island No. 10 after it had already gone wrong, and surrendered it about three weeks later. Then he was chief of staff to General Bragg, whom he had known at West Point, and to General Joseph Johnston. When General Hood took over from Johnston, he declined to stay.",
   },
   hollins: {
     note: "He joined the navy in 1814, was captured by the British, and fought the Barbary pirates under Decatur. In the 1850s he shelled a whole town in Nicaragua flat, and nobody was hurt. After the war he was the crier of the city court in Baltimore.",
@@ -600,10 +600,10 @@ export const STORIES: Record<string, Story> = {
     note: "A Maine man whose older brother became governor of Oregon. His commission was dated the day after Fort Sumter fell, which made him senior to nearly everybody. He sent his regiments against Fort Desperate two and three at a time.",
   },
   augur: {
-    note: "He was in Grant's class at West Point. On the night that Lincoln was shot he went out into the street to call for anybody who could write shorthand, and he sent out the cavalry that caught Booth.",
+    note: "He was in General Grant's class at West Point. On the night that President Lincoln was shot he went out into the street to call for anybody who could write shorthand, and he sent out the cavalry that caught Booth.",
   },
   twsherman: {
-    note: "Not a relative of the other Sherman, whatever people tell you. As a boy he walked from Newport, Rhode Island, to Washington to ask for a place at West Point. He lost a leg at Port Hudson, and his hometown paper printed a long obituary. He lived for 16 more years.",
+    note: "Not a relative of the other General Sherman, whatever people tell you. As a boy he walked from Newport, Rhode Island, to Washington to ask for a place at West Point. He lost a leg at Port Hudson, and his hometown paper printed a long obituary. He lived for 16 more years.",
   },
   dow: {
     note: "The Napoleon of Temperance. As mayor of Portland he had the sale of alcohol banned in all of Maine, in 1851. Wounded at Port Hudson, he was captured while he was getting better. In 1880 he ran for president for the Prohibition Party. He lived to 93, sober.",
@@ -633,7 +633,7 @@ export const STORIES: Record<string, Story> = {
     note: "He commanded the Manassas, a tugboat rebuilt as an iron turtle with one gun. The forts fired on her along with the enemy. He rammed two ships, and ran her ashore when he was caught between two more.",
   },
   huger: {
-    note: "The first Union ships steamed past the McRae because she looked like one of theirs. He opened fire and corrected them. He died of his wounds the next day. George Meade, who later won at Gettysburg, was his brother-in-law.",
+    note: "The first Union ships steamed past the McRae because she looked like one of theirs. He opened fire and corrected them. He died of his wounds the next day. General George Meade, who later won at Gettysburg, was his brother-in-law.",
   },
   kennon: {
     quote: "The flames that lit our decks stood faithful sentinels over their halyards until they, like the ship, were entirely consumed.",
@@ -647,7 +647,7 @@ export const STORIES: Record<string, Story> = {
   },
   weitzel: {
     quote: "Its organization was an experiment which has proven a perfect success.",
-    note: "Said of his XXV Corps, which was made up of black regiments. He had not wanted to command them. They were among the first into Richmond, and put out its fires. When he asked Lincoln how to treat the people there, the answer was: “I'd let 'em up easy.”",
+    note: "Said of his XXV Corps, which was made up of black regiments. He had not wanted to command them. They were among the first into Richmond, and put out its fires. When he asked President Lincoln how to treat the people there, the answer was: “I'd let 'em up easy.”",
   },
   jkduncan: {
     note: "A Pennsylvanian who held the forts below New Orleans through days of mortar fire. Farragut ran past him in the night, and then his own men mutinied and gave up the fort. He died of a fever before the year was out.",
@@ -659,16 +659,16 @@ export const STORIES: Record<string, Story> = {
     note: "Known as Grumble Jones. His young wife was swept out of his arms in a shipwreck in 1852. He quarreled with everyone, and Stuart called him the most difficult man in the army, but few were better at outpost duty. He was killed at Piedmont in 1864.",
   },
   whflee: {
-    note: "Robert E. Lee's second son, called Rooney. He stood six foot three, and rowed for Harvard. He was wounded at Brandy Station, and captured while he was getting better. His wife died while he was a prisoner.",
+    note: "General Robert E. Lee's second son, called Rooney. He stood six foot three, and rowed for Harvard. He was wounded at Brandy Station, and captured while he was getting better. His wife died while he was a prisoner.",
   },
   hbmcclellan: {
     note: "A cousin of the Union's General McClellan, with four brothers in the Union army. At Brandy Station Stuart left him on Fleetwood Hill with a few couriers, and he held off a brigade with one gun and some bad shells. He was a schoolteacher in Kentucky for 35 years afterward.",
   },
   gwsmith: {
-    note: "He had been New York City's street commissioner. At Seven Pines he took over the army when Johnston was shot, and by the next day Davis had given it to Robert E. Lee. A day later Smith went on sick leave.",
+    note: "He had been New York City's street commissioner. At Seven Pines he took over the army when General Johnston was shot, and by the next day Davis had given it to General Robert E. Lee. A day later Smith went on sick leave.",
   },
   vandorn: {
-    note: "His raid on Holly Springs burned Grant's supplies and drove him back from Vicksburg. A few months later a doctor walked into his headquarters and shot him, for carrying on with the doctor's wife. The doctor was never tried.",
+    note: "His raid on Holly Springs burned General Grant's supplies and drove him back from Vicksburg. A few months later a doctor walked into his headquarters and shot him, for carrying on with the doctor's wife. The doctor was never tried.",
   },
   albertlea: {
     note: "An army engineer who explored the Iowa country before the war; the town of Albert Lea, Minnesota, is named for him. At Galveston he went aboard the captured Harriet Lane and found his son, one of her officers, dying.",
@@ -751,7 +751,7 @@ export const STORIES: Record<string, Story> = {
   gumorris: {
     // the end of his report on the battle, March 9, 1862
     quote: 'All did their duty, and we sank with the American flag flying at the peak.',
-    note: "He was only minding the ship. The Cumberland's captain was away at a court of inquiry when the Virginia came out, so the first lieutenant had to fight her, and he kept firing until she sank. Lincoln asked Congress to thank him by name. His father was first lieutenant of the Constitution when she beat the Guerriere.",
+    note: "He was only minding the ship. The Cumberland's captain was away at a court of inquiry when the Virginia came out, so the first lieutenant had to fight her, and he kept firing until she sank. President Lincoln asked Congress to thank him by name. His father was first lieutenant of the Constitution when she beat the Guerriere.",
   },
   jbsmith: {
     note: "He was killed in command of the Congress at Hampton Roads. When his father, a captain in the navy, heard that the ship had surrendered, he said: \u201cThen Joe is dead.\u201d",
@@ -778,7 +778,7 @@ export const STORIES: Record<string, Story> = {
     note: 'In 1865 Confederate partisans slipped into Cumberland, Maryland, at night and carried him off from his hotel. After the war he fought, and later spoke up for, the Apache.',
   },
   cwilcox: {
-    note: 'He wrote a book on rifles and rifle practice before the war, and was a groomsman at Ulysses S. Grant\'s wedding.',
+    note: 'He wrote a book on rifles and rifle practice before the war, and was a groomsman at General Ulysses S. Grant\'s wedding.',
   },
   drayton: {
     note: "Born in South Carolina, he stayed with the Union. At Port Royal in 1861 he fired on forts commanded by his own brother, Thomas.",
@@ -790,7 +790,7 @@ export const STORIES: Record<string, Story> = {
     note: "He went to sea as a midshipman at nine. At Mobile Bay he was 63, and climbed the rigging to see over the smoke, where the crew tied him so that he would not fall. Whether he really damned the torpedoes in those words is doubtful; they were not printed until years later.",
   },
   field: {
-    note: 'He led Hood\'s old division to the end of the war. Afterward he served in the army of the Khedive of Egypt.',
+    note: 'He led General Hood\'s old division to the end of the war. Afterward he served in the army of the Khedive of Egypt.',
   },
   geary: {
     note: 'A giant of a man. Before the war he was the first mayor of San Francisco and governor of Kansas Territory; after it, governor of Pennsylvania.',
@@ -814,7 +814,7 @@ export const STORIES: Record<string, Story> = {
     note: "A steamboat captain who was never commissioned by either navy. Magruder gave him a week to make warships out of two river packets and some cotton bales. He died in Alaska in 1869.",
   },
   magruder: {
-    note: "Called Prince John for his manners and his uniforms. In 1862 he held off McClellan at Yorktown for a month by marching the same few men past the Union lines again and again, until they looked like an army.",
+    note: "Called Prince John for his manners and his uniforms. In 1862 he held off General McClellan at Yorktown for a month by marching the same few men past the Union lines again and again, until they looked like an army.",
   },
   merritt: {
     note: 'Just before Gettysburg he was made a general straight from captain, on the same day as Custer. In 1898 he led the first American army to the Philippines.',
@@ -826,7 +826,7 @@ export const STORIES: Record<string, Story> = {
     note: 'He is called the father of battlefield medicine. His ambulance corps, first-aid stations, sorting of the wounded and field hospitals were first tried at Antietam, and Congress gave them to every Union army in 1864. The hospital camp at Gettysburg was named for him.',
   },
   hmcguire: {
-    note: "Stonewall Jackson's surgeon at 26. He took off Jackson's arm after Chancellorsville, and wrote down his last words. In 1862 he had seven captured Union surgeons set free, and soon both armies did the same. After the war he was president of the American Medical Association.",
+    note: "General Stonewall Jackson's surgeon at 26. He took off Jackson's arm after Chancellorsville, and wrote down his last words. In 1862 he had seven captured Union surgeons set free, and soon both armies did the same. After the war he was president of the American Medical Association.",
   },
   myer: {
     note: 'An army surgeon who wrote his medical thesis on a sign language for the deaf, and turned it into wigwag, the flag code both armies used. He founded the Signal Corps, and after the war the first national weather service.',
@@ -865,7 +865,7 @@ export const STORIES: Record<string, Story> = {
     note: 'A Boston officer who rose from major to general. He was killed by a sharpshooter at Spotsylvania, aged 28.',
   },
   torbert: {
-    note: 'He commanded Sheridan\'s cavalry in the Shenandoah. He drowned when his ship sank off Florida in 1880.',
+    note: 'He commanded General Sheridan\'s cavalry in the Shenandoah. He drowned when his ship sank off Florida in 1880.',
   },
   vancleve: {
     note: 'One of the oldest Union generals in the field. He was wounded on the first day at Stones River and kept command.',
@@ -889,7 +889,7 @@ export const STORIES: Record<string, Story> = {
     note: 'He once taught artillery at West Point. One of his students was Beauregard, who later fired on him at Fort Sumter. In 1865 he went back to raise the same flag he had lowered there.',
   },
   aphill: {
-    note: 'He had a gift for quarrels. Longstreet put him under arrest, and then so did Jackson. One officer still called him "the most lovable of all Lee\'s generals".',
+    note: 'He had a gift for quarrels. General Longstreet put him under arrest, and then so did General Jackson. One officer still called him "the most lovable of all General Lee\'s generals".',
   },
   apstewart: {
     note: 'He taught mathematics before the war. In his eighties he was baptized after a talk by Charles Taze Russell, the founder of the Watch Tower movement.',
@@ -903,7 +903,7 @@ export const STORIES: Record<string, Story> = {
     note: 'Said before the attack at Shiloh. In Texas, the general whose job he was given challenged him to a duel and shot him through the hip.',
   },
   barry: {
-    note: 'At Bull Run his guns were overrun after he mistook advancing Confederates for his own side\'s men. It did not end his career: he later ran the artillery of McClellan\'s and Sherman\'s armies.',
+    note: 'At Bull Run his guns were overrun after he mistook advancing Confederates for his own side\'s men. It did not end his career: he later ran the artillery of General McClellan\'s and General Sherman\'s armies.',
   },
   beauregard: {
     note: 'After the war he invented a cable-powered street railway, promoted the Louisiana Lottery, and spoke up for the right of Black men to vote.',
@@ -917,13 +917,13 @@ export const STORIES: Record<string, Story> = {
   },
   bragg: {
     quote: 'My God, Mr. Bragg, you have quarreled with every officer in the army, and now you are quarreling with yourself!',
-    note: 'Grant\'s story, which he admitted might not be true: as captain, Bragg asked for supplies, and as quartermaster, he turned himself down.',
+    note: 'General Grant\'s story, which he admitted might not be true: as captain, General Bragg asked for supplies, and as quartermaster, he turned himself down.',
   },
   breckinridge: {
     note: 'He was the youngest vice president in American history, at 36. One historian noted that he could drink great amounts of whiskey without getting drunk.',
   },
   buckner: {
-    note: 'He surrendered Fort Donelson to Grant, an old friend. Twenty-five years later he was elected governor of Kentucky, in the middle of the Hatfield and McCoy feud.',
+    note: 'He surrendered Fort Donelson to General Grant, an old friend. Twenty-five years later he was elected governor of Kentucky, in the middle of the Hatfield and McCoy feud.',
   },
   buell: {
     note: 'Nicknamed "the McClellan of the West" for his caution. After Perryville he explained why he could not chase the enemy, and lost his command that same month.',
@@ -940,7 +940,7 @@ export const STORIES: Record<string, Story> = {
   },
   cfsmith: {
     quote: 'No terms to the damn rebels.',
-    note: 'His advice at Fort Donelson. Grant put it more politely, as "unconditional and immediate surrender", and became famous for it.',
+    note: 'His advice at Fort Donelson. General Grant put it more politely, as "unconditional and immediate surrender", and became famous for it.',
   },
   chamberlain: {
     note: 'A professor of languages. When his college did not want him to go to war, he was given leave, supposedly to study in Europe, and joined the army instead.',
@@ -965,7 +965,7 @@ export const STORIES: Record<string, Story> = {
     note: 'Before the war he wrote an algebra textbook full of digs at the North. One problem begins with two Indiana volunteers running away from a battle at different speeds.',
   },
   dodge: {
-    note: 'Lincoln called him to Washington in 1863. He expected to be in trouble for recruiting Black soldiers. Lincoln wanted to talk about railroads, and Dodge later built the Union Pacific.',
+    note: 'President Lincoln called him to Washington in 1863. He expected to be in trouble for recruiting Black soldiers. Lincoln wanted to talk about railroads, and Dodge later built the Union Pacific.',
   },
   doubleday: {
     note: 'Famous for inventing baseball, which he did not do. A committee gave him the credit years after he died. He did get a patent on San Francisco\'s cable cars.',
@@ -1000,7 +1000,7 @@ export const STORIES: Record<string, Story> = {
     note: 'As a boy he drove the mules that pulled a canal boat. As a congressman he published his own proof of the Pythagorean theorem. Then he became president.',
   },
   getty: {
-    note: 'His class at West Point included Sherman and George Thomas, who became Union generals like him, and Ewell, who became a Confederate one.',
+    note: 'His class at West Point included General Sherman and General George Thomas, who became Union generals like him, and Ewell, who became a Confederate one.',
   },
   gibbon: {
     quote: 'General Gibbon, and I\'m still looking for the bastards who dressed my horse in white leggings!',
@@ -1020,7 +1020,7 @@ export const STORIES: Record<string, Story> = {
   },
   griffin: {
     quote: 'His name is Griffin and it\'s just his manner of speaking.',
-    note: 'Meade, calming Grant, who had just heard Griffin storm in shouting at headquarters and wanted him arrested.',
+    note: 'General Meade, calming General Grant, who had just heard Griffin storm in shouting at headquarters and wanted him arrested.',
   },
   hampton: {
     note: 'He hunted black bears alone in the woods, with a pack of hounds and a knife. He was one of the richest slaveholders in the South.',
@@ -1047,7 +1047,7 @@ export const STORIES: Record<string, Story> = {
   },
   hood: {
     quote: 'I suppose, General, they would have driven them into the river, and tried to swim out and capture the gunboats.',
-    note: 'Johnston had ordered a gentle push. He asked Hood what his Texans would have done with an order to charge.',
+    note: 'General Johnston had ordered a gentle push. He asked General Hood what his Texans would have done with an order to charge.',
   },
   hooker: {
     quote: 'People will think I am a highwayman or a bandit.',
@@ -1060,10 +1060,10 @@ export const STORIES: Record<string, Story> = {
     note: 'Known as "the Christian general". He lost his right arm in 1862. Kearny, who had lost his left, is said to have joked that they could now buy their gloves together.',
   },
   hunter: {
-    note: 'In 1862 he freed the slaves in three states on his own authority. Lincoln took the order back. Jefferson Davis ordered that Hunter be executed if he was ever caught.',
+    note: 'In 1862 he freed the slaves in three states on his own authority. President Lincoln took the order back. Jefferson Davis ordered that Hunter be executed if he was ever caught.',
   },
   hurlbut: {
-    note: 'Born in Charleston, he was sent back there by Lincoln in March 1861 to find out how loyal South Carolina still was. "There is positively nothing to appeal to," he reported.',
+    note: 'Born in Charleston, he was sent back there by President Lincoln in March 1861 to find out how loyal South Carolina still was. "There is positively nothing to appeal to," he reported.',
   },
   jackson: {
     quote: 'Let us cross over the river, and rest under the shade of the trees.',
@@ -1095,7 +1095,7 @@ export const STORIES: Record<string, Story> = {
   },
   longstreet: {
     quote: 'Why do men fight who were born to be brothers?',
-    note: 'Said of his old friend Grant, who met him after the surrender at Appomattox with a cigar and an invitation to play cards.',
+    note: 'Said of his old friend General Grant, who met him after the surrender at Appomattox with a cigar and an invitation to play cards.',
   },
   loring: {
     quote: 'Give them blizzards, boys!',
@@ -1113,7 +1113,7 @@ export const STORIES: Record<string, Story> = {
   },
   mcclellan: {
     quote: 'Here is a paper with which, if I cannot whip Bobby Lee, I will be willing to go home.',
-    note: 'Union soldiers had found a copy of Lee\'s plans. He still waited about 18 hours to move.',
+    note: 'Union soldiers had found a copy of General Lee\'s plans. He still waited about 18 hours to move.',
   },
   mcclernand: {
     quote: 'By God, sir, we are both relieved!',
@@ -1129,10 +1129,10 @@ export const STORIES: Record<string, Story> = {
     note: 'After the war he turned a neglected corner of San Francisco\'s army post, the Presidio, into a park with views of the Golden Gate.',
   },
   mclaws: {
-    note: 'Longstreet, his friend and classmate, had him court-martialed after a failed attack. The verdict was overturned. McLaws never fully forgave him.',
+    note: 'General Longstreet, his friend and classmate, had him court-martialed after a failed attack. The verdict was overturned. McLaws never fully forgave him.',
   },
   mcpherson: {
-    note: 'He asked for leave to marry his fiancée, Emily Hoffman. Sherman needed him and said no. He was killed at Atlanta, fighting the army of his old classmate Hood.',
+    note: 'He asked for leave to marry his fiancée, Emily Hoffman. General Sherman needed him and said no. He was killed at Atlanta, fighting the army of his old classmate General Hood.',
   },
   meade: {
     quote: 'More likely to destroy one\'s reputation than to add to it.',
@@ -1152,17 +1152,17 @@ export const STORIES: Record<string, Story> = {
     note: 'He spoke out against leaving the Union. Arkansas left anyway, and made him a general.',
   },
   pegram: {
-    note: 'So nearsighted that he wore gold-rimmed glasses into battle. Asked to promote him, Lee said he was too young, but that a man of 25 "is as good as he ever will be".',
+    note: 'So nearsighted that he wore gold-rimmed glasses into battle. Asked to promote him, General Lee said he was too young, but that a man of 25 "is as good as he ever will be".',
   },
   pemberton: {
     note: 'A Pennsylvanian who fought for the South. Two of his younger brothers fought for the North.',
   },
   pickett: {
     quote: 'General Lee, I have no division.',
-    note: 'His answer, it is said, when Lee told him to rally his men after the charge. He was also known for his long, perfumed curls.',
+    note: 'His answer, it is said, when General Lee told him to rally his men after the charge. He was also known for his long, perfumed curls.',
   },
   pillow: {
-    note: 'In Mexico his men dug a defensive ditch and piled the earth on the wrong side. When Buckner said Grant would have loved to catch him, Grant replied that Pillow did more good commanding Confederates.',
+    note: 'In Mexico his men dug a defensive ditch and piled the earth on the wrong side. When Buckner said General Grant would have loved to catch him, Grant replied that Pillow did more good commanding Confederates.',
   },
   polk: {
     quote: 'No, Sir, I am buckling the sword over the gown.',
@@ -1195,7 +1195,7 @@ export const STORIES: Record<string, Story> = {
     note: 'Nicknamed "Fighting Dick". After the war he tried growing cotton, went bankrupt, worked for a railroad, and ended as a state inspector of phosphate.',
   },
   rodes: {
-    note: 'He left his teaching job in Virginia when the professorship he wanted went to someone else. That was Stonewall Jackson, who later became his commander.',
+    note: 'He left his teaching job in Virginia when the professorship he wanted went to someone else. That was General Stonewall Jackson, who later became his commander.',
   },
   rosecrans: {
     note: 'An inventor: he patented a kerosene lamp and a better way to make soap. One of his experimental "safety" lamps blew up and burned him badly.',
@@ -1204,7 +1204,7 @@ export const STORIES: Record<string, Story> = {
     note: 'At Shiloh he lined up more than 50 cannons against the Hornet\'s Nest. It may have been the most guns anyone had ever gathered in North America.',
   },
   schofield: {
-    note: 'Expelled from West Point for letting his class make rude jokes, he got himself taken back. One officer who voted to keep him out was George Thomas, later his commander.',
+    note: 'Expelled from West Point for letting his class make rude jokes, he got himself taken back. One officer who voted to keep him out was General George Thomas, later his commander.',
   },
   schurz: {
     quote: 'My country, right or wrong; if right, to be kept right; and if wrong, to be set right.',
@@ -1241,7 +1241,7 @@ export const STORIES: Record<string, Story> = {
     note: 'A Milwaukee lawyer, born in Cooperstown, New York. He later sat on the court-martial of the army\'s own surgeon general.',
   },
   steedman: {
-    note: 'A printer by trade. At Nashville, Thomas could not think why Schofield was sending Grant telegrams against him. Steedman asked him who would get his job.',
+    note: 'A printer by trade. At Nashville, General Thomas could not think why Schofield was sending General Grant telegrams against him. Steedman asked him who would get his job.',
   },
   stevenson: {
     note: 'He fought in the Mexican War, two Seminole wars and the Utah War, all before this one started.',
@@ -1280,10 +1280,10 @@ export const STORIES: Record<string, Story> = {
     note: 'One of the richest landowners in New York, with no military training at all. He volunteered at 53 because he thought it was his duty.',
   },
   warren: {
-    note: 'Sheridan removed him in the hour of victory at Five Forks. He spent years asking for an inquiry. It cleared him, but he had died a few months before.',
+    note: 'General Sheridan removed him in the hour of victory at Five Forks. He spent years asking for an inquiry. It cleared him, but he had died a few months before.',
   },
   webster: {
-    note: 'An engineer, he was chief of staff to both Grant and Sherman. At Shiloh he gathered the cannons that held the last line at the river.',
+    note: 'An engineer, he was chief of staff to both General Grant and General Sherman. At Shiloh he gathered the cannons that held the last line at the river.',
   },
   weightman: {
     note: 'He was thrown out of West Point for planning a duel. Years later in Santa Fe, a famous explorer drew a pistol on him in a quarrel, and Weightman killed him with a knife.',
@@ -1308,7 +1308,7 @@ export const STORIES: Record<string, Story> = {
     note: 'At Chickamauga he obeyed an order he knew was odd, and moved his men out of the line just as the enemy attacked. The gap lost the battle.',
   },
   wright: {
-    note: 'He politely invited Lincoln to watch the fighting at Fort Stevens, and was horrified when he said yes. Lincoln came under fire. Wright later helped finish the Washington Monument.',
+    note: 'He politely invited President Lincoln to watch the fighting at Fort Stevens, and was horrified when he said yes. Lincoln came under fire. Wright later helped finish the Washington Monument.',
   },
   lincoln: {
     note: 'The only president with a patent, for lifting boats over shallow water. He grew his beard because an 11-year-old girl, Grace Bedell, wrote to say it would suit him.',
@@ -1323,14 +1323,14 @@ export const STORIES: Record<string, Story> = {
     note: 'He was in charge of the new paper money, and put his own face on the one dollar bill. He wanted to be president.',
   },
   welles: {
-    note: 'A newspaperman with a huge beard and little experience of ships. Lincoln called him "Neptune". He built one of the largest navies in the world, and kept a sharp-tongued diary.',
+    note: 'A newspaperman with a huge beard and little experience of ships. President Lincoln called him "Neptune". He built one of the largest navies in the world, and kept a sharp-tongued diary.',
   },
   ajohnson: {
     note: 'He never went to school. He was bound to a tailor as a boy, and learned by listening to people who came to the shop to read to the workers.',
   },
   stevens: {
     quote: 'I believe I told you he would not steal a red-hot stove. I will now take that back.',
-    note: 'Lincoln had asked if Simon Cameron was a thief. "I don\'t think he would steal a red-hot stove," he had said. Cameron wanted an apology.',
+    note: 'President Lincoln had asked if Simon Cameron was a thief. "I don\'t think he would steal a red-hot stove," he had said. Cameron wanted an apology.',
   },
   douglass: {
     quote: 'I would unite with anybody to do right and with nobody to do wrong.',
@@ -1402,7 +1402,7 @@ export const STORIES: Record<string, Story> = {
     note: 'General Sherman on reporters, or so the story goes. He once had one court-martialed.',
   },
   farmer: {
-    note: 'Wilmer McLean\'s farm was in the first battle of Bull Run, so he moved somewhere quieter: Appomattox Court House. Lee surrendered to Grant in his parlor.',
+    note: 'Wilmer McLean\'s farm was in the first battle of Bull Run, so he moved somewhere quieter: Appomattox Court House. General Lee surrendered to General Grant in his parlor.',
   },
   freedwoman: {
     note: 'Susie King Taylor learned to read in secret schools while enslaved. At 14 she was teaching others in a Union camp, and she later wrote a book about her war.',

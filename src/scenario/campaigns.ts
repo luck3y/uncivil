@@ -32,7 +32,7 @@ export interface Plan {
 export const WAR = 'war';
 
 const SURRENDER =
-  'However your campaign went, this is how the real one ended. Lee surrendered his army to Grant, who let the men go home. The other Confederate armies soon gave up too. The Union was saved, and slavery was abolished.';
+  'However your campaign went, this is how the real one ended. General Lee surrendered his army to General Grant, who let the men go home. The other Confederate armies soon gave up too. The Union was saved, and slavery was abolished.';
 
 export const PLANS: Plan[] = [
   {
@@ -44,7 +44,7 @@ export const PLANS: Plan[] = [
     battles: ['fort-sumter-1861', 'bull-run-1861', 'seven-pines-1862', 'gaines-mill-1862', 'malvern-hill-1862', 'second-bull-run-1862', 'chantilly-1862'],
     map: 'virginia',
     about: 'It begins at Fort Sumter, and is to be over in ninety days. The army goes on to Richmond, gets close enough to hear the church bells, and comes back.',
-    ending: 'In the real war the army was back in Washington, about where it had started a year before. Lee was on his way into Maryland. In the West, meanwhile, a general called Grant had done rather better.',
+    ending: 'In the real war the army was back in Washington, about where it had started a year before. General Lee was on his way into Maryland. In the West, meanwhile, a general called Grant had done rather better.',
   },
   {
     id: 'tennessee-1',
@@ -54,7 +54,7 @@ export const PLANS: Plan[] = [
     side: 'union',
     battles: ['fort-henry-1862', 'fort-donelson-1862', 'island-10-1862', 'shiloh-1862', 'plum-point-1862', 'memphis-1862'],
     map: 'rivers',
-    about: 'In the West the roads are rivers. Ulysses Grant, whom hardly anybody has heard of, goes up the Tennessee, while the gunboats fight their way down the Mississippi.',
+    about: 'In the West the roads are rivers. General Ulysses Grant, whom hardly anybody has heard of, goes up the Tennessee, while the gunboats fight their way down the Mississippi.',
     ending: 'In the real war most of Tennessee was in Union hands by the summer of 1862, and the Mississippi was open as far as Memphis. One fortress still held the river: Vicksburg.',
   },
   {
@@ -66,8 +66,8 @@ export const PLANS: Plan[] = [
     battles: ['antietam-1862', 'fredericksburg-1862', 'chancellorsville-1863', 'brandy-station-1863', 'gettysburg-1863', 'williamsport-1863'],
     map: 'maryland',
     after: 'potomac-1',
-    about: 'Lee comes north, twice. In between, the army goes south, twice. It gets through four commanders in ten months, and the last of them has three days to learn the job before Gettysburg, and ten more to catch Lee at the river.',
-    ending: 'In the real war Lee got back over the river to Virginia, and never came north with his whole army again. The next day, a thousand miles away, Vicksburg surrendered to Grant.',
+    about: 'General Lee comes north, twice. In between, the army goes south, twice. It gets through four commanders in ten months, and the last of them has three days to learn the job before Gettysburg, and ten more to catch Lee at the river.',
+    ending: 'In the real war General Lee got back over the river to Virginia, and never came north with his whole army again. The next day, a thousand miles away, Vicksburg surrendered to General Grant.',
   },
   {
     id: 'tennessee-2',
@@ -78,7 +78,7 @@ export const PLANS: Plan[] = [
     battles: ['iuka-1862', 'corinth-1862', 'champion-hill-1863', 'vicksburg-1863', 'port-hudson-1863'],
     map: 'vicksburg',
     after: 'tennessee-1',
-    about: 'Two railroad towns in Mississippi have to be held before anybody can think of Vicksburg. Then Grant thinks of nothing else.',
+    about: 'Two railroad towns in Mississippi have to be held before anybody can think of Vicksburg. Then General Grant thinks of nothing else.',
     ending: 'In the real war Vicksburg fell on July 4, 1863, the day after Gettysburg, and Port Hudson five days later. The whole Mississippi was open, and the Confederacy was cut in two.',
   },
   {
@@ -89,8 +89,8 @@ export const PLANS: Plan[] = [
     side: 'union',
     battles: ['perryville-1862', 'stones-river-1862', 'chickamauga-1863', 'chattanooga-1863', 'fort-sanders-1863'],
     map: 'tennessee',
-    about: 'The army in the middle fights its way from Kentucky to the gate of Georgia. At Chickamauga it nearly loses everything, but George Thomas will not leave his hill.',
-    ending: 'In the real war the men climbed Missionary Ridge without waiting to be asked, and Chattanooga was safe. Behind it lay the railroad to Atlanta, and Grant was called east to command all the armies.',
+    about: 'The army in the middle fights its way from Kentucky to the gate of Georgia. At Chickamauga it nearly loses everything, but General George Thomas will not leave his hill.',
+    ending: 'In the real war the men climbed Missionary Ridge without waiting to be asked, and Chattanooga was safe. Behind it lay the railroad to Atlanta, and General Grant was called east to command all the armies.',
   },
   {
     id: 'sherman',
@@ -101,8 +101,8 @@ export const PLANS: Plan[] = [
     battles: ['resaca-1864', 'kennesaw-1864', 'atlanta-1864', 'jonesborough-1864', 'franklin-1864', 'nashville-1864', 'bentonville-1865'],
     map: 'south',
     after: 'cumberland',
-    about: 'The armies of the West are one now, under William Sherman, and Atlanta is the prize. Then he goes one way, to the sea, and George Thomas goes the other, to deal with the army left behind.',
-    ending: 'In the real war Atlanta fell, Thomas destroyed the Confederate army before Nashville, and Sherman came up through the Carolinas. Johnston surrendered to him in April 1865, two weeks after Lee.',
+    about: 'The armies of the West are one now, under General William Sherman, and Atlanta is the prize. Then he goes one way, to the sea, and General George Thomas goes the other, to deal with the army left behind.',
+    ending: 'In the real war Atlanta fell, General Thomas destroyed the Confederate army before Nashville, and General Sherman came up through the Carolinas. General Johnston surrendered to him in April 1865, two weeks after General Lee.',
   },
   {
     id: 'potomac-3',
@@ -113,7 +113,7 @@ export const PLANS: Plan[] = [
     battles: ['wilderness-1864', 'spotsylvania-1864', 'cold-harbor-1864', 'petersburg-1864', 'crater-1864', 'five-forks-1865', 'sailors-creek-1865', 'appomattox-1865'],
     map: 'richmond',
     after: 'potomac-2',
-    about: 'Grant has come east, and faces Lee at last. Every general before him went home after a battle like the Wilderness. He goes on, for eleven months, to a crossroads called Appomattox Court House.',
+    about: 'General Grant has come east, and faces General Lee at last. Every general before him went home after a battle like the Wilderness. He goes on, for eleven months, to a crossroads called Appomattox Court House.',
     ending: SURRENDER,
     surrender: true,
   },
@@ -126,8 +126,8 @@ export const PLANS: Plan[] = [
     battles: ['winchester-1862', 'new-market-1864', 'monocacy-1864', 'third-winchester-1864', 'cedar-creek-1864'],
     map: 'valley',
     aside: true,
-    about: 'The Valley feeds the Confederacy, and points at Washington. Union generals go into it one after another, and come out again quickly, until Philip Sheridan stays.',
-    ending: 'In the real war Sheridan won at Cedar Creek an army that had been lost by breakfast. The Valley was burned, and could feed nobody that winter.',
+    about: 'The Valley feeds the Confederacy, and points at Washington. Union generals go into it one after another, and come out again quickly, until General Philip Sheridan stays.',
+    ending: 'In the real war General Sheridan won at Cedar Creek an army that had been lost by breakfast. The Valley was burned, and could feed nobody that winter.',
   },
   {
     id: 'navy',
@@ -161,8 +161,8 @@ export const PLANS: Plan[] = [
     side: 'confederate',
     battles: ['bull-run-1861', 'seven-pines-1862', 'gaines-mill-1862', 'malvern-hill-1862', 'second-bull-run-1862', 'chantilly-1862'],
     map: 'virginia',
-    about: 'The army that guards Richmond begins without its famous name or its famous general. Then Joseph Johnston is wounded at Seven Pines, and the man sent to replace him is Robert E. Lee.',
-    ending: 'In the real war Lee had moved the fighting in three months from the edge of Richmond to the edge of Washington. It cost him men he could not replace. A few days later he crossed the Potomac into Maryland.',
+    about: 'The army that guards Richmond begins without its famous name or its famous general. Then General Joseph Johnston is wounded at Seven Pines, and the man sent to replace him is General Robert E. Lee.',
+    ending: 'In the real war General Lee had moved the fighting in three months from the edge of Richmond to the edge of Washington. It cost him men he could not replace. A few days later he crossed the Potomac into Maryland.',
   },
   {
     id: 'confederate-tennessee-1',
@@ -172,8 +172,8 @@ export const PLANS: Plan[] = [
     side: 'confederate',
     battles: ['fort-donelson-1862', 'shiloh-1862', 'perryville-1862', 'stones-river-1862'],
     map: 'tennessee',
-    about: 'Albert Sidney Johnston has a few forts and too few men to hold a line of hundreds of miles. He falls at Shiloh, and the army goes to Braxton Bragg, who can win a day but not keep it.',
-    ending: 'In the real war Bragg went into Kentucky and came out again, then left the field at Stones River after telling Richmond he had won. His own generals told him that they had lost faith in him, and he stayed.',
+    about: 'General Albert Sidney Johnston has a few forts and too few men to hold a line of hundreds of miles. He falls at Shiloh, and the army goes to General Braxton Bragg, who can win a day but not keep it.',
+    ending: 'In the real war General Bragg went into Kentucky and came out again, then left the field at Stones River after telling Richmond he had won. His own generals told him that they had lost faith in him, and he stayed.',
   },
   {
     id: 'mississippi-1',
@@ -195,8 +195,8 @@ export const PLANS: Plan[] = [
     battles: ['antietam-1862', 'fredericksburg-1862', 'chancellorsville-1863', 'brandy-station-1863', 'gettysburg-1863', 'williamsport-1863'],
     map: 'maryland',
     after: 'virginia-1',
-    about: 'Lee goes north, twice, looking for the one victory that would end the war. Between the two he wins his most famous battle, at Chancellorsville, and loses Stonewall Jackson there.',
-    ending: 'In the real war a wagon train of wounded men, miles long, went back to Virginia, over the river and through the rain. Lee offered to resign, and Jefferson Davis would not hear of it. The army never went north in full strength again.',
+    about: 'General Lee goes north, twice, looking for the one victory that would end the war. Between the two he wins his most famous battle, at Chancellorsville, and loses General Stonewall Jackson there.',
+    ending: 'In the real war a wagon train of wounded men, miles long, went back to Virginia, over the river and through the rain. General Lee offered to resign, and President Jefferson Davis would not hear of it. The army never went north in full strength again.',
   },
   {
     id: 'mississippi-2',
@@ -207,8 +207,8 @@ export const PLANS: Plan[] = [
     battles: ['iuka-1862', 'corinth-1862', 'champion-hill-1863', 'vicksburg-1863', 'port-hudson-1863'],
     map: 'vicksburg',
     after: 'mississippi-1',
-    about: 'Sterling Price and Earl Van Dorn try to win back the railroads at Corinth. Then the river is left to John Pemberton, a Pennsylvanian, who has orders to hold Vicksburg, orders to leave it, and Grant.',
-    ending: 'In the real war Pemberton surrendered Vicksburg on July 4, 1863, after 47 days of siege. Port Hudson held out for 48, until there was no longer any reason to. The Confederacy was cut in two.',
+    about: 'General Sterling Price and General Earl Van Dorn try to win back the railroads at Corinth. Then the river is left to General John Pemberton, a Pennsylvanian, who has orders to hold Vicksburg, orders to leave it, and General Grant.',
+    ending: 'In the real war General Pemberton surrendered Vicksburg on July 4, 1863, after 47 days of siege. Port Hudson held out for 48, until there was no longer any reason to. The Confederacy was cut in two.',
   },
   {
     id: 'confederate-tennessee-2',
@@ -219,8 +219,8 @@ export const PLANS: Plan[] = [
     battles: ['chickamauga-1863', 'chattanooga-1863', 'fort-sanders-1863', 'resaca-1864', 'kennesaw-1864', 'atlanta-1864'],
     map: 'georgia',
     after: 'confederate-tennessee-1',
-    about: 'With Longstreet and his men on loan from Lee, the army wins its great victory at Chickamauga. Then it must keep what it has won, first under Bragg, then under Joseph Johnston, then under John Bell Hood.',
-    ending: 'In the real war Johnston fell back to the edge of Atlanta, and was replaced by Hood, who would rather attack. Hood attacked, again and again. The city held out until the first days of September 1864.',
+    about: 'With General Longstreet and his men on loan from General Lee, the army wins its great victory at Chickamauga. Then it must keep what it has won, first under General Bragg, then under General Joseph Johnston, then under General John Bell Hood.',
+    ending: 'In the real war General Johnston fell back to the edge of Atlanta, and was replaced by General Hood, who would rather attack. Hood attacked, again and again. The city held out until the first days of September 1864.',
   },
   {
     id: 'confederate-tennessee-3',
@@ -231,8 +231,8 @@ export const PLANS: Plan[] = [
     battles: ['jonesborough-1864', 'franklin-1864', 'nashville-1864', 'bentonville-1865'],
     map: 'south',
     after: 'confederate-tennessee-2',
-    about: 'Hood turns his back on Sherman and marches for Nashville. Patrick Cleburne and his division go with him, and so does winter.',
-    ending: 'In the real war six Confederate generals died of one afternoon at Franklin, Cleburne among them, and Nashville finished what was left. Johnston led the last of the army at Bentonville, and surrendered on April 26, 1865.',
+    about: 'General Hood turns his back on General Sherman and marches for Nashville. General Patrick Cleburne and his division go with him, and so does winter.',
+    ending: 'In the real war six Confederate generals died of one afternoon at Franklin, General Cleburne among them, and Nashville finished what was left. General Johnston led the last of the army at Bentonville, and surrendered on April 26, 1865.',
   },
   {
     id: 'virginia-3',
@@ -243,7 +243,7 @@ export const PLANS: Plan[] = [
     battles: ['wilderness-1864', 'spotsylvania-1864', 'cold-harbor-1864', 'petersburg-1864', 'crater-1864', 'five-forks-1865', 'sailors-creek-1865', 'appomattox-1865'],
     map: 'richmond',
     after: 'virginia-2',
-    about: 'Grant has twice the men, and does not go home when he is beaten. Lee can only make every mile cost too much, with fewer men and less bread each month, until the road runs out.',
+    about: 'General Grant has twice the men, and does not go home when he is beaten. General Lee can only make every mile cost too much, with fewer men and less bread each month, until the road runs out.',
     ending: SURRENDER,
     surrender: true,
   },
@@ -256,8 +256,8 @@ export const PLANS: Plan[] = [
     battles: ['winchester-1862', 'new-market-1864', 'monocacy-1864', 'third-winchester-1864', 'cedar-creek-1864'],
     map: 'valley',
     aside: true,
-    about: 'Stonewall Jackson shows how much trouble a small army can make here. Two years later Jubal Early tries it again, and gets as far as the edge of Washington. Then Washington sends Philip Sheridan.',
-    ending: 'In the real war Early surprised Sheridan at Cedar Creek, won until noon, and lost everything by dark. Most of the men went back to Lee, and the last of the Valley army was broken up at Waynesboro in March 1865.',
+    about: 'General Stonewall Jackson shows how much trouble a small army can make here. Two years later General Jubal Early tries it again, and gets as far as the edge of Washington. Then Washington sends General Philip Sheridan.',
+    ending: 'In the real war General Early surprised General Sheridan at Cedar Creek, won until noon, and lost everything by dark. Most of the men went back to General Lee, and the last of the Valley army was broken up at Waynesboro in March 1865.',
   },
   {
     id: 'confederate-coast',
@@ -269,7 +269,7 @@ export const PLANS: Plan[] = [
     map: 'coast',
     aside: true,
     about: 'The whole Union navy is coming, and there are three thousand miles of coast to hold, with sand, torpedoes, and a few ironclads that hardly steer.',
-    ending: 'In the real war Fort Fisher fell in January 1865, and with it the last port that fed the army of Lee. Galveston held out until June. The Union general who landed there announced, on June 19, that all slaves were free.',
+    ending: 'In the real war Fort Fisher fell in January 1865, and with it the last port that fed the army of General Lee. Galveston held out until June. The Union general who landed there announced, on June 19, that all slaves were free.',
   },
   {
     id: 'confederate-far-west',
@@ -280,8 +280,8 @@ export const PLANS: Plan[] = [
     battles: ['wilsons-creek-1861', 'pea-ridge-1862', 'glorieta-1862', 'prairie-grove-1862', 'westport-1864'],
     map: 'far-west',
     aside: true,
-    about: 'Sterling Price wants Missouri back, and somebody in Texas wants New Mexico, Colorado, and the gold of California. Richmond sends its best wishes.',
-    ending: 'In the real war Price never got Missouri back. Jo Shelby rode to Mexico rather than surrender, and Stand Watie, a Cherokee chief, was the last Confederate general to give up his men, on June 23, 1865.',
+    about: 'General Sterling Price wants Missouri back, and somebody in Texas wants New Mexico, Colorado, and the gold of California. Richmond sends its best wishes.',
+    ending: 'In the real war General Price never got Missouri back. General Jo Shelby rode to Mexico rather than surrender, and Stand Watie, a Cherokee chief, was the last Confederate general to give up his men, on June 23, 1865.',
   },
   {
     id: WAR,
