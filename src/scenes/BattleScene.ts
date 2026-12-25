@@ -132,6 +132,7 @@ import { labelVersion, setOwnSide } from '../ui/labelColors';
 import { labelKinds } from '../ui/labelKinds';
 import { drawChain } from '../ui/chain';
 import { drawPlans } from '../ui/plans';
+import { breathe } from '../ui/breathe';
 import { drawMarkers, drawPlaces, drawUnitOutlines, listenerOf, placesIn, type Marker, type Place } from '../ui/whereabouts';
 import { hazeNow, isHarsh, mire, weatherNow, weatherWords, wetPowder } from '../engine/weather';
 import { withClimate } from '../scenario/climate';
@@ -1066,7 +1067,7 @@ export class BattleScene extends Phaser.Scene {
       panel(this, x, y, PANEL_W - 12, h, 1, true).setDepth(30);
       this.hintText = this.add.text(x + 14, y + 12, '', { ...lettering(16), color: INK, lineSpacing: 3 }).setWordWrapWidth(PANEL_W - 40).setDepth(31);
       this.lessonG = this.add.graphics().setDepth(20);
-      this.tweens.add({ targets: this.lessonG, alpha: 0.35, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+      breathe(this, this.lessonG);
     }
     return this.hintText;
   }
@@ -1223,7 +1224,7 @@ export class BattleScene extends Phaser.Scene {
       g.lineStyle(6, 0x2b2419, 0.9).strokeRoundedRect(x, y, TILE, TILE, 6);
       g.lineStyle(3, 0xffd84a, 1).strokeRoundedRect(x, y, TILE, TILE, 6);
     }
-    this.tweens.add({ targets: g, alpha: 0.35, duration: 450, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+    breathe(this, g);
 
     // Over the lower side panel, so it never hides a highlighted unit.
     const x = PANEL_X;
@@ -1538,11 +1539,11 @@ export class BattleScene extends Phaser.Scene {
     this.fogBank = this.add.rectangle(MAP_X, MAP_Y, width * TILE, height * TILE, 0xb8c0c8).setOrigin(0).setAlpha(0);
   }
 
-  /** One soft flash over the map, and the thunder after it. */
+  /** The sky grows a little lighter and dark again, slowly, since real lightning would hurt some people's eyes. The thunder comes after it. */
   private lightning() {
     const { width, height } = this.state.scenario;
     const flash = this.add.rectangle(MAP_X, MAP_Y, width * TILE, height * TILE, 0xe8f0ff).setOrigin(0).setDepth(5).setAlpha(0);
-    this.tweens.add({ targets: flash, alpha: { from: 0, to: 0.32 }, duration: 140, yoyo: true, hold: 60, onComplete: () => flash.destroy() });
+    this.tweens.add({ targets: flash, alpha: { from: 0, to: 0.16 }, duration: 700, yoyo: true, ease: 'Sine.InOut', onComplete: () => flash.destroy() });
     sfx.play((s, t) => s.thunder(t + 0.5));
   }
 
@@ -3394,7 +3395,7 @@ export class BattleScene extends Phaser.Scene {
       hide();
       shown = line;
       this.objFlash = this.objectiveLine(line)?.setDepth(60) ?? null;
-      if (this.objFlash) this.tweens.add({ targets: this.objFlash, alpha: { from: 1, to: 0.15 }, duration: 320, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+      if (this.objFlash) breathe(this, this.objFlash);
     };
     t.setInteractive().on('pointermove', point);
     onPoint(t, point, () => {
@@ -3429,7 +3430,7 @@ export class BattleScene extends Phaser.Scene {
         row.setColor('#b4500a');
         this.objFlash = drawPlaces(this, [{ x: o.x, y: o.y, name: o.name }]).setDepth(60);
         this.phone.revealTiles([o], 2);
-        this.tweens.add({ targets: this.objFlash, alpha: { from: 1, to: 0.15 }, duration: 320, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+        breathe(this, this.objFlash);
       }, hide);
       return row;
     });
@@ -4080,7 +4081,7 @@ export class BattleScene extends Phaser.Scene {
     if (!units.length) return;
     this.unitFlash = drawUnitBoxes(this, units).setDepth(60);
     this.flashFrom = { x: centerX(units[0].x), y: centerY(units[0].y) };
-    this.tweens.add({ targets: this.unitFlash, alpha: { from: 1, to: 0.15 }, duration: 320, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+    breathe(this, this.unitFlash);
   }
 
   /** The unit the arrows or the list last went to, until the player does something else. */
@@ -4436,7 +4437,7 @@ export class BattleScene extends Phaser.Scene {
     const arrow = this.add.graphics().fillStyle(0x2b2419, 1);
     for (let i = 0; i < 4; i++) arrow.fillRect(x + w - 38 + i * 2, y + h - 34 + i * 3, 16 - i * 4, 3);
     this.dialogLayer.add(arrow);
-    this.linePulses.push(this.tweens.add({ targets: arrow, alpha: { from: 1, to: 0 }, duration: 450, yoyo: true, repeat: -1, ease: (v: number) => (v < 0.5 ? 0 : 1) }));
+    this.linePulses.push(breathe(this, arrow));
     // whoever is named and has a page on the People screen
     const link = () => this.film || linkNames(this, this.dialogLayer, body, this.state.scenario, (p) => this.showPage(p));
     if (getTypeDialog()) {
@@ -4488,15 +4489,15 @@ export class BattleScene extends Phaser.Scene {
     if (places.length) {
       const rings = drawPlaces(this, places);
       this.dialogLayer.add(rings);
-      // a few quick flashes, then it stays lit
-      this.linePulses.push(this.tweens.add({ targets: rings, alpha: { from: 1, to: 0.1 }, duration: 260, yoyo: true, repeat: 4, ease: 'Sine.InOut' }));
+      // twice, then it stays lit
+      this.linePulses.push(breathe(this, rings, 2));
     }
     if (speaker.length || listener.length) {
       const g = this.add.graphics();
       drawUnitOutlines(g, listener, false);
       drawUnitOutlines(g, speaker, true);
       this.dialogLayer.add(g);
-      this.linePulses.push(this.tweens.add({ targets: g, alpha: 0.25, duration: 750, yoyo: true, repeat: -1, ease: 'Sine.InOut' }));
+      this.linePulses.push(breathe(this, g));
     }
     this.dialogLayer.add(drawMarkers(this, this.state, markers, box));
   }
@@ -4657,7 +4658,7 @@ export class BattleScene extends Phaser.Scene {
         makeButton(this, GAME_W / 2 - 100, y + h - 96, 200, 48, this.playMode === 'watch' ? 'Continue' : tutorial ? 'Begin' : 'To battle', () => {
           layer.destroy();
           resolve();
-        }, { fontSize: 20 }),
+        }, { fontSize: 20, look: 'gold' }),
       );
     });
   }
@@ -5131,7 +5132,7 @@ export class BattleScene extends Phaser.Scene {
     sfx.play((so, t) => so.explosion(t));
     sfx.play((so, t) => so.explosion(t + 0.08));
     this.shake(500, 0.014);
-    const flash = this.add.rectangle(ex, ey, TILE * 3, TILE * 3, 0xffe9a0, 0.7).setDepth(58);
+    const flash = this.add.rectangle(ex, ey, TILE * 3, TILE * 3, 0xffe9a0, 0.35).setDepth(58);
     void this.tween({ targets: flash, alpha: 0, duration: 450 }).then(() => flash.destroy());
     for (let dy = -1; dy <= 1; dy++) {
       for (let dx = -1; dx <= 1; dx++) {

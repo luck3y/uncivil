@@ -87,10 +87,9 @@ export class UnitsScene extends Phaser.Scene {
       phoneBar(this, phone, 'Units', { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [{ label: 'Options', w: 232, picture: 'gear', go: () => options.toggle(0, 0) }]);
     } else panel(this, PAGE.x, TOP, PAGE.w, HEIGHT);
     // it shows only once the list is too long for its panel
-    this.bar = makeScrollbar(this, LIST.x + LIST.w - (phone ? 50 : 32), LIST.y + 14, LIST.h - 28, {
+    this.bar = makeScrollbar(this, LIST.x + LIST.w - (phone ? 50 : 42), LIST.y + 14, LIST.h - 28, {
       total: ROWS.length,
       visible: LIST.visible,
-      slim: !phone,
       drag: LIST.w,
       onScroll: (row) => {
         this.top = row;
@@ -337,8 +336,10 @@ export class UnitsScene extends Phaser.Scene {
       const info = TERRAIN[t];
       const cost = info.cost[type];
       const can = Number.isFinite(cost);
-      const name = put(cx, gy + 29, info.label.replace(' ', '\n'), 12, can ? INK : FAINT, 'bold').setOrigin(0.5, 0).setAlign('center');
-      name.setScale(Math.min(1, (col - 3) / name.width));
+      // all as high as each other: every second name stands lower, so that each has twice the room
+      const name = put(cx, gy + (i % 2 ? 46 : 28), info.label, 11, can ? INK : FAINT, 'bold').setOrigin(0.5, 0);
+      name.setScale(Math.min(1, (2 * col - 5) / name.width), 1);
+      if (i % 2 === 0) c.add(this.add.rectangle(cx, gy + 44, 1, 20, RULE, 0.5).setOrigin(0.5, 0));
       if (info.trap) {
         const w = skullsWidth(info.trap, 1);
         put(cx - w / 2 + 2, gy + 66, '-', 14, '#b01c10').setOrigin(1, 0);

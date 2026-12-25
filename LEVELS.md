@@ -1,7 +1,8 @@
 # Difficulty levels
 
 What Easy, Normal and Hard change, and how to balance them. The numbers live in `HITS` in
-`src/engine/difficulty.ts`; change them there and here together. How the battles themselves are
+`src/engine/difficulty.ts`; change them there and here together, and
+in the note of Difficulty in Options (`HELP` in `src/ui/musicToggle.ts`). How the battles themselves are
 balanced is in [BALANCE.md](BALANCE.md).
 
 ## The levels now

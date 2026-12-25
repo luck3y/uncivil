@@ -13,7 +13,7 @@ here changes, change it here in the same commit.
   its right.
 - **Button colors mean something:** gold is the one most players want next, or the tab that is open; cream is an ordinary one; blue
   and red belong to the Union and the Confederacy, and blue also to a second kind of action, such as loading a file. At most one gold button on a
-  screen, besides tabs.
+  screen, besides tabs. Red is also for what can't be undone, such as deleting a profile.
 - **Never by color alone.** Some players are colorblind. Sides are also a square with a U and a circle with a C, a
   condition also has a mark or a word, and yes and no are a check mark and an X.
 - Pictures are pixel art, drawn sharp and not smoothed. A paper or picture lies straight, because a tilt blurs its pixels.
@@ -37,16 +37,16 @@ here changes, change it here in the same commit.
   what it does. Every item needs such a note.
 - **Play game** and **Intel** open a second column with **Back** at the end. Intel is what there is to read: Units, People, Places,
   Music, Newspapers, Replays.
-- On a menu screen, **Main menu** is at the bottom left, the sound and options buttons at the top right, and the name of the screen at the
-  top in the middle.
-- Options are grouped in submenus and work at once, with no OK button. Each profile keeps its own. The advanced rules are there too.
+- On a menu screen, **Main menu** is at the bottom left, **Options** at the top right, and the name of the screen at the top left, with its tabs and
+  the magnifying glass after it.
+- Options are grouped in submenus and work at once, with no OK button. Each profile keeps its own, but for the sound, the colors and the keys, which all share. The advanced rules are there too.
 - Anything that can't be undone asks first, or needs a second click.
 - Screens come back as they were left: the tab, the place in the list, and what was picked.
 
 ## Lists, scrolling and searching
 
 - **Text or a list that doesn't fit scrolls.** It is never cut off, and never shrunk until it is hard to read: a little smaller first, then a scrollbar
-  (`makeScrollbar`).
+  (`makeScrollbar`). A long list has the wooden scrollbar with brass ends; `slim` is only for a few lines inside a panel.
 - A scrollbar shows only when there is something to scroll. The wheel, its arrows, its block and, on a touch screen, a slide of the finger all
   move it, a line or a row at a time.
 - It doesn't move while something lies over it (`paused`).
@@ -61,7 +61,7 @@ here changes, change it here in the same commit.
 - Whatever may need explaining has a note when it is pointed at: the headings of the unit table, the dial, the weather, the wind, the eval
   bar, marks and percentages. It says what the thing is, then what it does in the game.
 - In the side panel the explanation is above the table it explains.
-- Pointing at a place, an objective, a corps or a unit in the panel makes it flash on the map.
+- Pointing at a place, an objective, a corps or a unit in the panel makes it glow on the map, dimmer and brighter again in two seconds (`breathe`).
 - A note is a help and never the only way to learn something that is needed to play: a phone has nothing to point with.
 
 ## Boxes over the screen
@@ -73,14 +73,15 @@ here changes, change it here in the same commit.
   The letters of the text itself are colored (`linkWords`): never lay a second copy of them on top, which is hard to read.
   Closing it goes back to the same line of the same text (`linkNames`). A name that may be two people or two places stays plain. A place is a link only the first time a text names it, so that the text is not all links.
 - A newspaper comes in the first time like in an old film, in one of four ways at random (`src/ui/paperEntrances.ts`), in a second or two, with **Read more on Wikipedia** and the button onward under it. Pages come back without it.
-- Nothing flashes or flickers: some people cannot stand it, and some get ill from it. Light changes in one slow, even move.
-  Clicking a battle again that was already fought shows its description, not the newspaper; **What the papers said** opens that.
+- Nothing flashes or flickers: some people cannot stand it, and some get ill from it. Light changes slowly and evenly, and lightning
+  is only a sky that grows lighter. What should catch the eye uses `breathe` (`src/ui/breathe.ts`), which never goes fully dark.
+- Clicking a battle again that was already fought shows its description, not the newspaper; **What the papers said** opens that.
 - News of a changed rule is shown once, in the Changes box, only for something a player would notice.
 
 ## Campaigns
 
 - The map shows the battles fought and those that can be fought next. A battle that was fought has the stars it earned over it, and says the real
-  number when it is pointed at.
+  number when it is pointed at. Who won it is a letter in a square or a circle as well as a color.
 - The description pane has the story, then **Conditions and Weather**, which must match what the battle does.
 - A battle that ended otherwise than the real one says so afterwards, and what really happened. It is not repeated in the description of the next one.
 - Only what is open can be chosen. What is still to come is in gray.
@@ -136,7 +137,7 @@ here changes, change it here in the same commit.
 ## When you add a screen
 
 1. Paper panels, `drawBackdrop`, `drawHeading`, and `phoneBar` on a phone.
-2. Main menu button and Esc, the sound and options buttons, and an item with a note in the menu it belongs to.
+2. Main menu button and Esc, the Options button, and an item with a note in the menu it belongs to.
 3. A scrollbar for whatever can grow, and the magnifying glass for a long list.
 4. `linkNames` for text, letters or shapes beside colors, and notes for what isn't plain.
 5. A line in README.md, and here if it does something new.

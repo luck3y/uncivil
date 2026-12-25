@@ -53,7 +53,7 @@ export interface TuneDef {
 export const TITLE_TUNE: TuneDef = {
   id: 'minstrel',
   title: 'The Minstrel Boy',
-  note: 'Irish air, c.1813. A favourite of the Irish Brigade and played on both sides.',
+  note: 'Irish air, c.1813. A favorite of the Irish Brigade and played on both sides.',
   bpm: 76,
   style: 'parlor',
   where: 'menus',
@@ -222,7 +222,7 @@ d2d2 d3c B4 G4|B2B2 B3A G8|F4 F3E D2F2 B3d|c8 B4||`,
   {
     id: 'bonnieblue',
     title: 'The Bonnie Blue Flag',
-    note: 'Words by Harry McCarthy, 1861, to "The Irish Jaunting Car". A Confederate favourite.',
+    note: 'Words by Harry McCarthy, 1861, to "The Irish Jaunting Car". A Confederate favorite.',
     bpm: 138,
     style: 'fife',
     side: 'confederate',
@@ -341,7 +341,7 @@ F3 F2E|D2F F2G|A6|F2z F3|G3 G3|F3 E3|F6|F2z z2|]`,
   {
     id: 'garryowen',
     title: 'Garryowen',
-    note: 'Irish quickstep, a marching favourite of Irish regiments in the war.',
+    note: 'Irish quickstep, a marching favorite of Irish regiments in the war.',
     bpm: 116,
     style: 'fife',
     abc: `M:6/8

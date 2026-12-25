@@ -21,6 +21,10 @@ describe('places named in a text', () => {
     expect(ids('Because you won at Chancellorsville, march to Vicksburg.')).toEqual([['Chancellorsville', 'chancellorsville'], ['Vicksburg', 'vicksburg']]);
   });
 
+  it('are found at the start of a sentence, after a name', () => {
+    expect(ids('It is far from Abraham Lincoln. Fort Sumter has not left.')).toEqual([['Fort Sumter', 'fort-sumter']]);
+  });
+
   it.each([
     ['The Army of the Potomac is beaten.', 'antietam-1862'],
     ['The First Battle of Bull Run is over.', 'bull-run-1861'],

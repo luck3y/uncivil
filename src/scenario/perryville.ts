@@ -210,7 +210,7 @@ export const PERRYVILLE: Scenario = {
       lines: [
         { speaker: 'cleburne', text: 'Who is shooting at my brigade from behind?' },
         { speaker: 'narrator', text: "General Cleburne's Confederates are wearing new trousers, which they captured from the Union army in August. The trousers are blue. Their own cannon have noticed." },
-        { speaker: 'cleburne', text: 'Wave something grey at our gunners! And then up the hill by Squire Bottom\'s farm!', places: ["Squire Bottom's farm"] },
+        { speaker: 'cleburne', text: 'Wave something gray at our gunners! And then up the hill by Squire Bottom\'s farm!', places: ["Squire Bottom's farm"] },
       ],
     },
     {

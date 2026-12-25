@@ -1,6 +1,7 @@
 // The campaign's map of the war: the eastern United States in 1861-65, with a marker for every battle.
 
 import * as Phaser from 'phaser';
+import type { Side } from '../engine/types';
 import { lettering, INK } from './theme';
 import { makeButton } from './widgets';
 import { COUNTRY, REGIONS, type RegionId } from './regions';
@@ -120,6 +121,16 @@ const FRAME: Record<MarkerState, number> = { next: 0, open: 0, closed: 1, union:
 
 const SEA = 0x5b8b9d;
 const EDGE = 0x3a2a1c;
+
+/** Who won, by more than a color: a square with a U, or a circle with a C. */
+export function sideBadge(scene: Phaser.Scene, x: number, y: number, side: Side, size = 15): Phaser.GameObjects.Container {
+  const g = scene.add.graphics().fillStyle(FILL[side], 1).lineStyle(1.5, 0xfff8e0, 1);
+  const h = size / 2;
+  if (side === 'union') g.fillRect(-h, -h, size, size).strokeRect(-h, -h, size, size);
+  else g.fillCircle(0, 0, h + 0.5).strokeCircle(0, 0, h + 0.5);
+  const letter = scene.add.text(0, 0, side === 'union' ? 'U' : 'C', { ...lettering(Math.max(10, size - 3), 'bold'), color: '#fff8e0' }).setOrigin(0.5);
+  return scene.add.container(x, y, [g, letter]);
+}
 
 export type MarkerState = 'next' | 'open' | 'closed' | 'union' | 'confederate';
 
@@ -500,7 +511,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
       const r = m.state === 'next' ? R + 2 : R;
       if (m.state === 'next') {
         const ring = scene.add.circle(p.x, p.y, r + 3).setStrokeStyle(3, 0xf0b92c, 1);
-        scene.tweens.add({ targets: ring, scale: 1.4, alpha: 0, duration: 1100, repeat: -1 });
+        scene.tweens.add({ targets: ring, scale: 1.4, alpha: 0, duration: 2200, repeat: -1 });
         layer.push(ring);
       }
       if (m.last) layer.push(scene.add.circle(p.x, p.y, r + 6, 0xfff8e0, 0.7).setStrokeStyle(2, LAST, 1));
@@ -515,6 +526,7 @@ export function drawWarMap(scene: Phaser.Scene, x: number, y: number, markers: M
         g = d;
       }
       layer.push(g);
+      if (m.state === 'union' || m.state === 'confederate') layer.push(sideBadge(scene, p.x + r, p.y + r - 3, m.state));
       if (m.stars) {
         const row = scene.add.graphics().setName(`stars ${m.stars} ${m.id}`);
         for (let i = 0; i < 3; i++) {

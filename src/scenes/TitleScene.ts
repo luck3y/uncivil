@@ -203,14 +203,19 @@ export class TitleScene extends Phaser.Scene {
   /** The same for a phone, leaving most of the picture to be seen: what plays the game in the middle, and the rest in a row of small signs along the bottom. */
   private showPhoneMenu(layer: Phaser.GameObjects.Container, items: Item[], phone: PhoneScreen) {
     if (this.menu !== 'main') {
-      const w = 400;
-      const x = phone.left + 150;
+      // what doesn't fit in one column, above Back, stands in two
+      const two = items.length > 4;
+      const rows = two ? Math.ceil((items.length - 1) / 2) : items.length - 1;
+      const margin = two ? 40 : 150;
+      const w = two ? 290 : 400;
+      const col = (phone.w - margin * 2) / (two ? 2 : 1);
       items.forEach((item, i) => {
-        const y = 290 + i * 98;
         const back = i === items.length - 1;
-        layer.add(makeButton(this, x, y, back ? 220 : w, back ? 70 : 82, item.label, item.go, { fontSize: 27, look: i ? undefined : 'gold', picture: item.picture }));
+        const x = phone.left + margin + (back ? 0 : Math.floor(i / rows) * col);
+        const y = 290 + (back ? rows : i % rows) * 98;
+        layer.add(makeButton(this, x, y, back ? 220 : w, back ? 70 : 82, item.label, item.go, { fontSize: 27, look: i || two ? undefined : 'gold', picture: item.picture }));
         if (back) return;
-        layer.add(this.add.text(x + w + 26, y + 41, inWords(item.hint), { ...lettering(21), color: '#fff8e0', lineSpacing: 2 }).setOrigin(0, 0.5).setWordWrapWidth(phone.right - x - w - 60).setStroke('#1b1712', 6));
+        layer.add(this.add.text(x + w + 20, y + 41, inWords(item.hint), { ...lettering(two ? 19 : 21), color: '#fff8e0', lineSpacing: 2 }).setOrigin(0, 0.5).setWordWrapWidth(col - w - 40).setStroke('#1b1712', 6));
       });
       return;
     }

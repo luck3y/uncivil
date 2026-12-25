@@ -17,7 +17,7 @@ import { playOpening } from '../ui/interlude';
 import { drawBackdrop, drawHeading } from '../ui/menu';
 import { enlarge, phoneBar, phoneScreen, together, PHONE_BOTTOM, PHONE_TOP, type BarButton, type PhoneScreen } from '../ui/phoneMenu';
 import { addAudioControls } from '../ui/musicToggle';
-import { drawWarMap, loadMaps, LAST, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, MARKERS_URL, type MapMarker, type MarkerState } from '../ui/warMap';
+import { drawWarMap, loadMaps, LAST, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, sideBadge, MARKERS_URL, type MapMarker, type MarkerState } from '../ui/warMap';
 import { frontPages } from '../ui/frontPages';
 import { campaignPages, loadPictures, showPapers } from '../ui/newspaper';
 import { awardCampaign, campaignMedal, MAX_STARS, starsIn, wonOrLost } from '../medals';
@@ -441,7 +441,8 @@ export class CampaignScene extends Phaser.Scene {
     for (const [frame, color, text] of [[0, 0xf0b92c, 'Can be fought next'], [1, 0xa8a297, 'To come'], [2, 0x2f4e8c, 'Union won'], [3, 0x9a2f22, 'Confederates won']] as [number, number, string][]) {
       if (sabers) this.add.image(kx, ky, MARKERS_KEY, frame).setScale(24 / MARKER_FRAME);
       else this.add.circle(kx, ky, 8, color).setStrokeStyle(2, 0x26211a);
-      kx = this.text(kx + 14, ky, text, keySize).setOrigin(0, 0.5).getBounds().right + 28;
+      if (frame > 1) sideBadge(this, kx + 9, ky + 7, frame === 2 ? 'union' : 'confederate', 12);
+      kx = this.text(kx + 14 + (frame > 1 ? 5 : 0), ky, text, keySize).setOrigin(0, 0.5).getBounds().right + 28;
     }
     if (latest) {
       this.add.circle(kx, ky, 9, 0xfff8e0, 0.55).setStrokeStyle(2, LAST);
@@ -583,7 +584,7 @@ export class CampaignScene extends Phaser.Scene {
       52,
       half ? 'Start it again' : c.side ? 'March to battle' : 'Watch the battle',
       march,
-      { fontSize: 21 },
+      { fontSize: 21, look: half ? undefined : 'gold' },
     );
     this.startOverButton(GAME_W - 270, 240);
   }

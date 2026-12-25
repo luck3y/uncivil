@@ -345,7 +345,7 @@ function makeStage(scene: Phaser.Scene, shot: Shot, x: number, y: number): { sta
     const sparks = scene.add.graphics();
     stage.add([glow, sparks]);
     parts.push((t) => {
-      glow.setAlpha(0.5 + 0.3 * Math.sin(t * 7) + 0.2 * Math.sin(t * 11.3));
+      glow.setAlpha(0.7 + 0.3 * Math.sin(t * 1.2)); // slowly: it covers the whole picture
       sparks.clear();
       for (let i = 0; i < 40; i++) {
         const life = (t * (0.12 + (i % 5) * 0.03) + i * 0.137) % 1;

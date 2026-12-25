@@ -61,7 +61,7 @@ function alone(text: string, from: number, to: number): boolean {
   const before = text.slice(0, from).trimEnd().replace(/\s+the$/i, '');
   if (/\b(?:Army|Armies|Battles?|Department|District|Siege|Campaign) of$/i.test(before)) return false;
   const word = /(\S+)$/.exec(before)?.[1];
-  if (!word || !/^[A-Z][\w.']*$/.test(word)) return true;
+  if (!word || !/^[A-Z][\w.']*$/.test(word) || /[a-z]{4,}\.$/.test(word)) return true; // "Lincoln. Fort Sumter" begins a sentence, "Gen. Fort" does not
   if (/^(?:First|Second|Third|New|Old|North|South|East|West|USS|CSS|I|Mr\.|Mrs\.)$/.test(word)) return word === 'I';
   // a capital before it is part of a name, unless it is only the first word of a sentence
   const earlier = before.slice(0, -word.length).trimEnd();

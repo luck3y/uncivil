@@ -6,6 +6,8 @@ import type { Person } from '../scenario/people';
 import { linksIn } from '../scenario/placeNames';
 import type { Place } from '../scenario/places';
 
+import { onTap } from './touch';
+
 export const LINK = '#1f4a8a';
 const OVER = '#b4500a';
 
@@ -80,10 +82,9 @@ export function linkWords(scene: Phaser.Scene, into: Phaser.GameObjects.Containe
       for (const l of lines) l.setFillStyle(parseInt(color.slice(1), 16));
     };
     zone.on('pointerover', () => paint(OVER)).on('pointerout', () => paint(LINK));
-    zone.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
-      ev.stopPropagation(); // in a battle, the unit stays selected
-      open();
-    });
+    // in a battle, the unit stays selected; elsewhere a finger that starts here can still slide a long text
+    zone.on('pointerdown', (p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => (p.wasTouch && scene.scene.key !== 'battle') || ev.stopPropagation());
+    onTap(zone, open);
     into.add([line, zone]);
   }
   ink(LINK);

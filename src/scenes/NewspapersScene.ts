@@ -92,11 +92,10 @@ export class NewspapersScene extends Phaser.Scene {
     this.bar?.destroy();
     const { x, y, w, h } = this.box;
     this.top = Phaser.Math.Clamp(top, 0, Math.max(0, this.rows.length - VISIBLE));
-    const width = this.phone ? 50 : 32;
+    const width = this.phone ? 50 : 42;
     this.bar = makeScrollbar(this, x + w - width, y + 14, h - 28, {
       total: this.rows.length,
       visible: VISIBLE,
-      slim: !this.phone,
       drag: w,
       paused: () => this.reading || popupOpen(),
       onScroll: (row) => {

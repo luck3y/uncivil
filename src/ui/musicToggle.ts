@@ -197,6 +197,7 @@ const HELP: Record<string, string> = {
   'Color filter': 'For colorblind players: changes the colors of the whole game so that they are easier to tell apart, the two sides above all. Try them out with the list open. If a filter is too much, lower its strength. Videos of replays are made without it.',
   Controls: 'Your own keys for everything that has one.',
   'Label colors': 'Your own colors for the labels that tell units apart: the letter of the side, and the flags of the corps, for your units and for the enemy.',
+  Difficulty: 'How hard the units hit. Easy: the computer\'s do 5% less damage and yours 2% more. Normal: all do the same. Hard: the computer\'s do 3% more. It thinks just as well at every level. It counts from the next hit, and not in the tutorial, with two players or when the computer plays itself.',
   'Computer turns': 'How fast the computer\'s units move and fight. Fast: three times as fast. Instant: at once and without a sound; the battle log tells what they did. What is said still waits for you, and the tutorial and replays are not changed.',
   'Time format': 'How times of day are shown, everywhere in the game. 24H: 17:30. 12H: 5:30 PM.',
   'Screen shake': 'Cannon fire, explosions and giant crabs shake the screen. Turn it off if that bothers you.',

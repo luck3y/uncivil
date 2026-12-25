@@ -329,7 +329,7 @@ function showPaper(scene: Phaser.Scene, page: FrontPage, { back, leave, skip, fr
       const h = phone ? 62 : 46;
       const y = phone ? (extra ? 632 : 648) : extra ? 648 : 655;
       const x0 = (GAME_W + gap - buttons.length * (w + gap)) / 2;
-      buttons.forEach(([label, go], i) => layer.add(makeButton(scene, x0 + i * (w + gap), y, w, h, label, go, { fontSize: phone ? 20 : 17 })));
+      buttons.forEach(([label, go], i) => layer.add(makeButton(scene, x0 + i * (w + gap), y, w, h, label, go, { fontSize: phone ? 20 : 17, look: label === (leave ?? page.next) ? 'gold' : undefined })));
       if (extra) layer.add(scene.add.text(GAME_W / 2, 707, extra.note, { ...lettering(14), color: '#fff8e0' }).setOrigin(0.5));
       deaf = onAction(scene, 'next', onward);
       onTap(shade, onward);

@@ -11,6 +11,7 @@ import { forcesOf, type Officer } from '../scenario/forces';
 import { BATTLES, findBattle, type PlayMode } from '../scenario/index';
 import { isRandomBattle, newRandomSeed, OFFERS_RANDOM, randomBattleById, randomBattleId, readRandomId, type Custom } from '../scenario/random';
 import { conditions } from '../scenario/conditions';
+import { everyone } from '../scenario/people';
 import { faceOf } from '../scenario/places';
 import { whereFought } from '../scenario/states';
 import { drawTerrain, makeUnitIcon } from '../ui/draw';
@@ -270,7 +271,7 @@ export class SelectScene extends Phaser.Scene {
         const tx = mx + battle.width * TILE * k + 26;
         const tw = x + w - 24 - tx;
         const where = whereFought(battle.id);
-        const facts = [battle.date, random ? (Object.keys(this.custom).length ? 'A custom battle' : 'A random battle') : `Battle ${this.picked + 1} of ${BATTLES.length}`, ...(where ? [where.place] : [])];
+        const facts = [battle.date, ...(random ? [Object.keys(this.custom).length ? 'A custom battle' : 'A random battle'] : []), ...(where ? [where.place] : [])];
         const head = this.add.text(tx, my, facts.join('\n'), { ...lettering(20), color: '#6b5d42', lineSpacing: 3 }).setWordWrapWidth(face ? tw - PICTURE.w * 0.75 - 20 : tw);
         const ph = PICTURE.h * 0.75;
         if (face) placePicture(this, face, tx + tw - (PICTURE.w * 0.75) / 2 - 3, my + ph / 2 + 3, 0.75, open);
@@ -482,7 +483,7 @@ export class SelectScene extends Phaser.Scene {
       linkWords(this, layer, title, 0, battle.title.length, `link to ${face.id}`, open);
     }
     const where = whereFought(battle.id);
-    const facts = [random ? `${battle.date}  ·  a ${Object.keys(this.custom).length ? 'custom' : 'random'} battle` : `${battle.date}  ·  battle ${this.picked + 1} of ${BATTLES.length}`, ...(where ? [where.place] : [])];
+    const facts = [random ? `${battle.date}  ·  a ${Object.keys(this.custom).length ? 'custom' : 'random'} battle` : battle.date, ...(where ? [where.place] : [])];
     const below = this.add.text(tx, y + 32, facts.join('\n'), { ...lettering(15), color: '#6b5d42', lineSpacing: 2 }).setWordWrapWidth(face ? beside : tw);
     layer.add(below);
     const top = Math.max(below.y + below.height, face ? y + ph + 6 : 0) + 10;
@@ -579,12 +580,14 @@ export class SelectScene extends Phaser.Scene {
           const start = from + 32;
           const room = left + w - there.width - 8 - start;
           const name = this.add.text(start, at - 8, o.name, { ...lettering(14, 'bold'), color: faint ? '#8a8069' : INK }).setOrigin(0, 0.5);
-          name.setScale(Math.min(1, room / name.width), 1);
+          name.setScale(Math.min(1, room / name.width));
           const stars = this.add.text(start, at + 9, '★'.repeat(o.stars), { ...lettering(10), color: '#b07d12' }).setOrigin(0, 0.5);
           const skip = o.stars ? stars.width + 5 : 0;
           const post = this.add.text(start + skip, at + 8, o.post, { ...lettering(12), color: faint ? '#8a8069' : '#6b5d42' }).setOrigin(0, 0.5);
           post.setScale(Math.min(1, (room - skip) / post.width), 1);
           rows.add([name, stars, post, there]);
+          const who = everyone().find((p) => p.character.id === o.person.id);
+          if (who) linkWords(this, rows, name, 0, o.name.length, `link to ${o.person.id}`, () => this.asking || popPage(this, who));
         });
       });
     };
