@@ -1561,18 +1561,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'HOOD RUINED AT FRANKLIN!',
         deck: 'He charges our trenches at sunset, and charges them again in the dark.',
-        text: "Hood's whole army came over the hill with flags and bands, and went straight at the Carter House. Two of our brigades had been forgotten out in front. For ten minutes the battle was lost. Then Colonel Opdycke's men put down their coffee.\n\nAfter that the enemy lay in the ditch for five hours, and our men shot over the top. A soldier says that he saw a field one could have crossed without touching the grass.",
+        text: "At Franklin, Tennessee, the rebel General John Bell Hood's whole army came over the hill with flags and bands, and went straight at the Carter House, in the middle of General John Schofield's line. Two of our brigades had been forgotten out in front. For ten minutes the battle was lost. Then Colonel Emerson Opdycke's men put down their coffee.\n\nAfter that the enemy lay in the ditch for five hours, and our men shot over the top. A soldier says that he saw a field one could have crossed without touching the grass.",
       },
       confederate: {
         headline: 'THROUGH THE GAP AT FRANKLIN!',
-        deck: "Hood's charge breaks the Union line. The road to Nashville is open.",
-        text: "They ran for their trench, and our men ran with them, and nobody inside dared to shoot. The Carter House was ours before the sun was down, and so were the bridges behind it.\n\nThe family came up out of the cellar unhurt, all of them. Captain Tod Carter, who had not been home for three years, was the first through his father's gate.",
+        deck: "General Hood's charge breaks the Union line. The road to Nashville is open.",
+        text: "At Franklin, Tennessee, two Yankee brigades stood out in front of their trench. They ran for it, and General John Bell Hood's men ran with them, and nobody inside dared to shoot. The Yankees are beaten.\n\nThe Carter family, whose house was in the middle of it all, came up out of the cellar unhurt, all of them. Captain Tod Carter, who had not been home for three years, was the first through his father's gate.",
       },
     },
     history: {
       headline: 'SIX GENERALS LOST IN ONE EVENING',
-      deck: 'Hood kept the field, and lost his army.',
-      text: "On November 30 about 20,000 Confederates crossed two miles of open fields and broke into the Union line at the Carter House. Opdycke's brigade threw them out. They attacked again and again until nine o'clock.\n\nFourteen Confederate generals were killed, wounded or captured, and Patrick Cleburne was one of the dead. In the night Schofield crossed the river and marched to Nashville. Hood had the field, so he called it a victory, and followed him.",
+      deck: 'General Hood kept the field, and lost his army.',
+      text: "On November 30, 1864, about 20,000 men of General John Bell Hood's Confederate army crossed two miles of open fields at Franklin, Tennessee, and broke into the Union line at the Carter House. Colonel Emerson Opdycke's brigade threw them out. They attacked again and again until nine o'clock.\n\nFourteen Confederate generals were killed, wounded or captured, and General Patrick Cleburne was one of the dead. In the night the Union General John Schofield crossed the river and marched to Nashville. Hood had the field, so he called it a victory, and followed him.",
       losses: 'Killed, wounded and missing: Union about 2,300, Confederate about 6,300.',
     },
     pictures: {
@@ -1587,19 +1587,19 @@ export const PAPERS: Record<string, BattlePapers> = {
     won: {
       union: {
         headline: "HOOD'S ARMY SWEPT AWAY!",
-        deck: "Thomas takes his time, and then Shy's Hill, and then everything.",
-        text: "He was told to hurry, and did not. When the ice was gone he rolled up the enemy's left, fort by fort, and followed it to the next line of hills. General McArthur gave notice that he would attack in five minutes unless he was forbidden to. Nobody forbade it.\n\nOur men were on top before the enemy saw them. General Logan, who was on his way to take over the army, has been told that he may go home again.",
+        deck: "General Thomas takes his time, and then beats General Hood.",
+        text: "At Nashville, Tennessee, General George Thomas was told to hurry, and did not. When the ice was gone he went around the end of General John Bell Hood's line, and beat him. General John McArthur gave notice that he would attack in five minutes unless he was forbidden to. Nobody forbade it.\n\nGeneral John Logan, who was on his way to take over the army, has been told that he may go home again.",
       },
       confederate: {
         headline: 'THOMAS THROWN BACK AT NASHVILLE!',
-        deck: "Hood's thin line stands for two days. Uproar in Washington.",
-        text: 'They came out of the fog with twice our numbers, and went back into their forts at dark on the second day. They took some of our small forts on the first, where the Union Colonel Sylvester Hill was killed in front of his men. On the hill where Colonel Shy stood with his Tennesseans, they could not get past the last few yards.\n\nGeneral Hood says that he will be in the city by Christmas. His men would like to know whether there are any shoes in it.',
+        deck: "General Hood's thin line stands for two days. Uproar in Washington.",
+        text: 'General George Thomas\'s Yankees came out of Nashville in the fog with twice our numbers, and have gone back into their forts. They fought hard for our small ones, where the Union Colonel Sylvester Hill was killed in front of his men. Colonel William Shy and his Tennesseans stood on their hill to the end.\n\nGeneral John Bell Hood says that he will be in the city by Christmas. His men would like to know whether there are any shoes in it.',
       },
     },
     history: {
       headline: 'A WHOLE ARMY RUNS',
-      deck: 'After two days at Nashville, Hood had no army left to speak of.',
-      text: "On December 15, 1864, Thomas pinned down Hood's right and crushed his left, where five small redoubts fell one after another. Hood went back two miles. On the next afternoon McArthur's division stormed Shy's Hill, and the whole Confederate line ran for the Franklin Pike.\n\nOn Peach Orchard Hill the 13th U.S. Colored Troops lost 220 men in one charge. Hood's army was chased out of Tennessee, and he soon gave up his command. There was no large battle in the West after this one.",
+      deck: 'After two days at Nashville, General Hood had no army left to speak of.',
+      text: "On December 15, 1864, General George Thomas came out of Nashville, Tennessee, kept one end of General John Bell Hood's line busy, and crushed the other, where five small forts fell one after another. Hood went back two miles. On the next afternoon General John McArthur's division stormed Shy's Hill, and the whole Confederate line ran for the Franklin Pike.\n\nOn Peach Orchard Hill the 13th U.S. Colored Troops lost 220 men in one charge. Hood's army was chased out of Tennessee, and he soon gave up his command. There was no large battle in the West after this one.",
       losses: 'Killed, wounded and missing: Union about 3,100, Confederate about 6,000, most of them prisoners.',
     },
     pictures: {
@@ -1615,18 +1615,18 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'FORT FISHER IS OURS!',
         deck: 'The last door of the South is shut, from the inside.',
-        text: "General Terry and Admiral Porter have taken Fort Fisher in seven hours. General Butler had lately explained to a committee of Congress that it could not be done, with charts.\n\nThe men fought from mound to mound along the wall until ten at night. General Curtis threw away the shovels. No more ships will come to Wilmington, and General Lee's army will have to do without bacon from Nassau.",
+        text: "General Alfred Terry and Admiral David Porter have captured Fort Fisher, on the coast of North Carolina. General Benjamin Butler had lately explained to a committee of Congress that it could not be done, with charts.\n\nThe men fought from mound to mound along a wall of sand. When General Martin Curtis was sent shovels to dig in with, he threw them at the enemy. No more ships will come to Wilmington, and General Lee's army will have to do without bacon from Nassau.",
       },
       confederate: {
         headline: 'FORT FISHER HOLDS AGAIN!',
         deck: 'Sixty ships have thrown all that they had at a sandbank.',
-        text: "Colonel Lamb's garrison has beaten the navy on the beach and the army on the wall. The fort has been hit by more iron than any place on earth, and it is thought that it may now be mined.\n\nGeneral Bragg has telegraphed that he never doubted it, and that he had not been told that there was a battle.",
+        text: "Colonel William Lamb's garrison of Fort Fisher, on the coast of North Carolina, has beaten the Yankee navy and the Yankee army. The fort has been hit by more iron than any place on earth, and it is thought that it may now be mined.\n\nGeneral Braxton Bragg, who was up the beach with six thousand men, has telegraphed that he never doubted it, and that he had not been told that there was a battle.",
       },
     },
     history: {
       headline: 'THE LAST PORT',
       deck: 'Soldiers and sailors took the fort, one mound of sand after another.',
-      text: "On January 15, 1865, after two days of shelling by nearly sixty ships, two thousand sailors and marines ran at the seaward corner of Fort Fisher and were shot down. While the garrison cheered, three brigades of infantry got in at the other end, by the river, and fought their way along the wall, one mound of sand after another, until ten at night. All three brigade commanders were killed or badly wounded, and so were both of the Confederate ones.\n\nWilmington had been the last port open to the Confederacy. The next morning a magazine blew up and killed or hurt two hundred men of both sides. Somebody had gone into it with a torch.",
+      text: "On January 15, 1865, after two days of shelling by nearly sixty ships, two thousand sailors and marines ran at the corner of Fort Fisher, North Carolina, that was nearest to the sea, and were shot down. While the garrison cheered, three brigades of General Alfred Terry's infantry got in at the other end, by the river, and fought their way along the wall, one mound of sand after another, until ten at night. All three brigade commanders were killed or badly wounded, and so were both of the Confederate ones.\n\nWilmington had been the last port open to the Confederacy. The next morning a store of gunpowder blew up and killed or hurt two hundred men of both sides. Somebody had gone into it with a torch.",
       losses: 'Killed, wounded and missing: Union about 1,350, with the fleet. Confederate about 500, and the garrison captured.',
     },
     pictures: {
@@ -1642,19 +1642,19 @@ export const PAPERS: Record<string, BattlePapers> = {
       union: {
         headline: 'JOHNSTON FAILS TO CRUSH SLOCUM!',
         deck: 'A hidden army comes out of the woods, and has to go back in.',
-        text: "General Sherman was told that the enemy was in front of him, and said that it was only cavalry. It was General Johnston, with everybody he could find. For a few hours on Sunday afternoon half of our army was in great danger from the other half's opinion.\n\nGeneral Morgan's division fought from both sides of its own breastworks. General Slocum has sent several messages. The first of them says that no help is needed, and he would like it back.",
+        text: "Near Bentonville, North Carolina, General William T. Sherman was told that the enemy was in front of him, and said that it was only cavalry. It was the rebel General Joseph E. Johnston, with everybody he could find. For a few hours on Sunday afternoon half of our army was in great danger from the other half's opinion.\n\nGeneral James Morgan's division fought from both sides of its own log wall. General Henry Slocum, who commanded that half, sent several messages. The first of them says that no help is needed, and he would like it back.",
       },
       confederate: {
         headline: "HALF OF SHERMAN'S ARMY BEATEN!",
-        deck: 'Johnston strikes from the pines and takes the Goldsboro Road.',
-        text: "They said that nobody was left in North Carolina to fight. On Sunday the pine woods by the Goldsboro Road were full of them. Two Yankee corps were caught one behind the other, and were driven past their own hospital and their general's lunch.\n\nThere were so many Confederate generals on the field that privates were seen saluting trees, to be safe. The other half of Sherman's army is expected tomorrow. General Johnston expects it too.",
+        deck: 'General Johnston strikes from the pines and beats General Slocum.',
+        text: "They said that nobody was left in North Carolina to fight. On Sunday the pine woods near Bentonville were full of them, under General Joseph E. Johnston. Two Yankee corps under General Henry Slocum were caught one behind the other, and were beaten.\n\nThere were so many Confederate generals on the field that privates were seen saluting trees, to be safe. The other half of Sherman's army is expected tomorrow. General Johnston expects it too.",
       },
     },
     history: {
       picture: 'confederate',
       headline: 'THE LAST CHARGE OF THE ARMY OF TENNESSEE',
-      deck: "Johnston surprised half of Sherman's army, but could not break it.",
-      text: "On March 19, 1865, Slocum's wing of Sherman's army ran into Johnston's whole force across the Goldsboro Road. In the afternoon the Confederates charged out of the woods and drove Carlin's division back a mile. Morgan's division held on, nearly surrounded, and the Twentieth Corps stopped the attack at the Morris farm.\n\nSherman arrived with the rest of his army the next day. On the night of the 21st Johnston slipped away over Mill Creek, and on April 26 he surrendered.",
+      deck: "General Johnston surprised half of General Sherman's army, but could not break it.",
+      text: "On March 19, 1865, near Bentonville, North Carolina, General Henry Slocum's half of General William T. Sherman's army ran into General Joseph E. Johnston's whole Confederate force. In the afternoon the Confederates charged out of the woods and drove General William Carlin's division back a mile. General James Morgan's division held on, nearly surrounded, and the Twentieth Corps stopped the attack at the Morris farm.\n\nSherman arrived with the rest of his army the next day. On the night of the 21st Johnston slipped away over Mill Creek, and on April 26 he surrendered.",
       losses: 'Killed, wounded and missing in three days: Union about 1,500, Confederate about 2,600.',
     },
     pictures: {

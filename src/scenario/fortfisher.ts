@@ -33,7 +33,7 @@ export const FORT_FISHER: Scenario = {
   title: 'Second Fort Fisher',
   date: 'January 15, 1865',
   blurb:
-    'The last port of the Confederacy is Wilmington, and the way to it goes past a mile of sand with forty-seven guns in it. Ben Butler tried to blow it down at Christmas, with a ship full of powder. ' +
+    'The last port of the Confederacy is Wilmington, North Carolina, and the way to it goes past Fort Fisher, a mile of sand with forty-seven cannon in it. The Union Maj. Gen. Benjamin Butler tried to blow it down at Christmas, with a ship full of gunpowder. ' +
     'Now sixty warships and nine thousand soldiers have come back without him.',
   history: FORT_FISHER_HISTORY,
   terrainNames: { water: 'Deep water', river: 'Marsh', plain: 'Sand', hill: 'Sand hills', fort: 'Sand mound', wire: 'Palisade', house: 'Bombproof', road: 'River road' },
@@ -158,21 +158,21 @@ export const FORT_FISHER: Scenario = {
 
   briefing: {
     union: [
-      "You command the second attack on Fort Fisher. The first was General Butler's, and we do not speak of it.",
-      "The fort is made of sand, and swallows shells. But Porter's ships have knocked over most of its guns, and they will go on firing right over your heads. Bring them in close.",
-      "The sailors and marines attack by the sea, at the bastion. Curtis and Pennypacker attack by the river, at the gate. Whoever gets less attention gets in.",
-      "Bell's brigade comes on turn 3, and Abbott's on turn 6.",
+      "You are Brig. Gen. Alfred Terry, and you command the second attack on Fort Fisher. The first was Maj. Gen. Benjamin Butler's, and we do not speak of it.",
+      "The fort is made of sand, and swallows shells. But Rear Admiral David Porter's ships, at the top of the map, have knocked over most of its cannon, and they will go on firing right over your heads. Bring them in close.",
+      "The fort is on the right. Sailors and marines attack it by the sea, at the Northeast bastion. The brigades of Bvt. Brig. Gen. N. Martin Curtis and Col. Galusha Pennypacker attack it by the river, at the River gate. Whoever gets less attention gets in.",
+      "Col. Louis Bell's brigade comes on turn 3, and Col. Joseph Abbott's on turn 6.",
       'Once you are on the wall, go along it, one mound after another. It is slow. The night is long.',
-      'VICTORY: Capture the magazine by the end of turn 12, or break the garrison (reduce it below 15% strength, once all of it has come).',
-      'DEFEAT: Ten at night comes (the end of turn 12), or your army falls below 25% strength once all of it has come.',
+      'VICTORY: If you capture the magazine, the powder store inside the fort, by the end of turn 12, or if you reduce the garrison below 15% of its strength once all of it has come, then you have won.',
+      'DEFEAT: If you have not won by ten at night (the end of turn 12), or if your army falls below 25% of its strength once all of it has come, then you will lose.',
     ],
     confederate: [
-      'You command Fort Fisher, the largest fort in the Confederacy, with 1,900 men in it. As long as it stands, ships come in to Wilmington, and General Lee has breakfast.',
-      'There are sixty ships in front of you, and a great many soldiers to your left. There are also six thousand men of your own up the beach. General Bragg is looking after them.',
-      "One regiment from General Hagood's brigade gets in by boat on turn 2. Do not expect any more.",
-      'The attack by the sea will be loud. Watch the river gate.',
-      'VICTORY: Hold the magazine until ten at night (the end of turn 12), or break the Union army (reduce it below 25% strength, once all of it has come).',
-      'DEFEAT: The Union captures the magazine, or your garrison falls below 15% strength.',
+      'You are Col. William Lamb, and you command Fort Fisher, the largest fort in the Confederacy, with 1,900 men in it. As long as it stands, ships come in to Wilmington, North Carolina, and General Lee has breakfast.',
+      'There are sixty Union ships off the shore, at the top of the map, and a great many soldiers on the left. There are also six thousand Confederates up the beach. Gen. Braxton Bragg is looking after them.',
+      "One regiment from Brig. Gen. Johnson Hagood's brigade gets in by boat on turn 2. Do not expect any more.",
+      'The attack by the sea, at the Northeast bastion, will be loud. Watch the River gate, at the other end of the wall.',
+      'VICTORY: If you still hold the magazine, the powder store inside the fort, at ten at night (the end of turn 12), or if you reduce the Union army below 25% of its strength once all of it has come, then you have won.',
+      'DEFEAT: If the Union captures the magazine, or if your garrison falls below 15% of its strength, then you will lose.',
     ],
   },
 
@@ -182,11 +182,11 @@ export const FORT_FISHER: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Sunday, three in the afternoon. The fleet stops firing at the wall, and blows every steam whistle that it has. That is the signal.' },
-        { speaker: 'ahterry', text: 'Admiral, everything has gone exactly as we arranged. I find it unsettling.', to: 'ddporter' },
-        { speaker: 'ddporter', text: 'An army and a navy that do what they told each other! We must never let it get about.' },
-        { speaker: 'ahterry', text: 'And your sailors are to storm a fort with cutlasses?' },
-        { speaker: 'ddporter', text: 'They have orders to board it, General.', aside: '("Board the fort on the run in a seamanlike way." These really were his orders.)' },
+        { speaker: 'narrator', text: 'It is three o\'clock on a Sunday afternoon, on the coast of North Carolina. The Union fleet stops firing at the wall of Fort Fisher, and blows every steam whistle that it has. That is the signal to attack.' },
+        { speaker: 'ahterry', text: 'Admiral Porter, everything has gone exactly as we arranged. I find it unsettling.', to: 'ddporter' },
+        { speaker: 'ddporter', text: 'An army and a navy that do what they told each other, General Terry! We must never let it get about.' },
+        { speaker: 'ahterry', text: 'And your sailors are to attack Fort Fisher with swords?' },
+        { speaker: 'ddporter', text: 'They have orders to board it, like a ship.', aside: '("Board the fort on the run in a seamanlike way." These really were the admiral\'s orders.)' },
       ],
     },
     {
@@ -195,8 +195,8 @@ export const FORT_FISHER: Scenario = {
       when: (s) => s.active === 'confederate' && s.turn === 1,
       lines: [
         { speaker: 'whiting', text: 'Lamb, my boy, I have come to share your fate. You and your garrison are to be sacrificed.', aside: '(He really said it. It was meant kindly.)' },
-        { speaker: 'wlamb', text: 'Has General Bragg sent anything, sir?' },
-        { speaker: 'whiting', text: 'His regards.' },
+        { speaker: 'wlamb', text: 'Has General Bragg sent us any men, General Whiting?' },
+        { speaker: 'whiting', text: 'He has sent his regards.' },
       ],
     },
     {
@@ -204,9 +204,9 @@ export const FORT_FISHER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'ames', text: 'Get down, Curtis! They can see you from the river to the sea!', to: 'nmcurtis' },
-        { speaker: 'nmcurtis', text: 'I am down, sir. This is down.' },
-        { speaker: 'narrator', text: 'He was six feet seven. President Lincoln had once asked him how he knew when his feet were cold.' },
+        { speaker: 'ames', text: 'Get down, General Curtis! The Confederates can see you from the river to the sea!', to: 'nmcurtis' },
+        { speaker: 'nmcurtis', text: 'I am down, General Ames. This is down.' },
+        { speaker: 'narrator', text: 'General Martin Curtis was six feet seven. President Lincoln had once asked him how he knew when his feet were cold.' },
       ],
     },
     {
@@ -214,9 +214,9 @@ export const FORT_FISHER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2,
       lines: [
-        { speaker: 'whiting', text: 'They are coming at the bastion! Two thousand of them! Everybody to the sea wall!' },
-        { speaker: 'wlamb', text: 'They have pistols and swords, sir.' },
-        { speaker: 'whiting', text: 'Then who are those people by the river, with the rifles?' },
+        { speaker: 'whiting', text: 'The Yankees are coming at the Northeast bastion! Two thousand of them! Everybody to the end by the sea!' },
+        { speaker: 'wlamb', text: 'Those are sailors with pistols and swords, General Whiting.' },
+        { speaker: 'whiting', text: 'Then who are those people at the other end, by the River gate, with the rifles?' },
       ],
     },
     {
@@ -233,9 +233,9 @@ export const FORT_FISHER: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn >= 4 && onWall(s) && (!!at(s, 'u_117ny') || !!at(s, 'u_142ny') || !!at(s, 'u_112ny')),
       lines: [
-        { speaker: 'ames', text: 'We are on the wall, and it is getting dark. I have sent for shovels. The men may dig in here until morning.' },
+        { speaker: 'ames', text: 'We are on the wall of Fort Fisher, General Curtis, and it is getting dark. I have sent for shovels. The men may dig in here until morning.' },
         { speaker: 'nmcurtis', text: 'Shovels?' },
-        { speaker: 'narrator', text: 'Curtis took the shovels and threw them over the mound, at the enemy.' },
+        { speaker: 'narrator', text: 'General Curtis takes the shovels and throws them over the mound, at the Confederates.' },
         { speaker: 'nmcurtis', text: "Dig, Johnnies, for I'm coming for you!", aside: '(Every word of this is real, except "Shovels?")' },
       ],
     },
@@ -244,10 +244,10 @@ export const FORT_FISHER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5 && (!!at(s, 'u_97pa') || !!at(s, 'u_203pa')),
       lines: [
-        { speaker: 'ahterry', text: 'If you take that mound, Colonel, I shall see that President Lincoln makes you a general.', to: 'gpennypacker' },
-        { speaker: 'gpennypacker', text: 'That is good of you, sir. I should have liked to vote for him.' },
+        { speaker: 'ahterry', text: 'If you capture the next mound of the wall, Colonel Pennypacker, I shall see that President Lincoln makes you a general.', to: 'gpennypacker' },
+        { speaker: 'gpennypacker', text: 'That is good of you, General Terry. I should have liked to vote for him.' },
         { speaker: 'ahterry', text: 'And why did you not?' },
-        { speaker: 'gpennypacker', text: 'I am twenty.' },
+        { speaker: 'gpennypacker', text: 'I am twenty, sir. One has to be twenty-one.' },
       ],
     },
     {
@@ -255,10 +255,10 @@ export const FORT_FISHER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
-        { speaker: 'whiting', text: 'To General Bragg: they are inside the fort. We are fighting them with sponge staves. For God\'s sake, send help!' },
+        { speaker: 'whiting', text: 'Another telegram to General Bragg: the Yankees are at our walls. We are fighting them with anything that we can lift. For God\'s sake, send help!' },
         { speaker: 'bragg', text: 'I have sent you General Colquitt.' },
-        { speaker: 'whiting', text: 'With how many men?' },
-        { speaker: 'bragg', text: 'With a very good reputation.', aside: '(Colquitt came by rowboat, looked at it, and went back.)' },
+        { speaker: 'whiting', text: 'With how many men, General Bragg?' },
+        { speaker: 'bragg', text: 'With a very good reputation.', aside: '(General Alfred Colquitt came by rowboat, looked at the battle, and went back.)' },
       ],
     },
     {
@@ -266,8 +266,8 @@ export const FORT_FISHER: Scenario = {
       trigger: 'afterAction',
       when: (s) => left(s, 'confederate') < 0.45,
       lines: [
-        { speaker: 'wlamb', text: 'Go to the hospital, and ask who can stand. I want one more charge.' },
-        { speaker: 'narrator', text: 'In the real battle they came: the sick and the wounded, in a line. Lamb raised his sword to lead them, and was shot in the hip.' },
+        { speaker: 'wlamb', text: 'Go to our hospital in the fort, and ask who can still stand. I want one more charge.' },
+        { speaker: 'narrator', text: 'In the real battle they came: the sick and the wounded, in a line. Colonel Lamb raised his sword to lead them, and was shot in the hip.' },
       ],
     },
     {
@@ -275,8 +275,8 @@ export const FORT_FISHER: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.objectives[0].capturePoints <= 10,
       lines: [
-        { speaker: 'nmcurtis', text: 'One more mound! There is only one more!' },
-        { speaker: 'gpennypacker', text: 'You said that at the last six, sir!' },
+        { speaker: 'nmcurtis', text: 'We are capturing the magazine! There is only one more mound to cross!' },
+        { speaker: 'gpennypacker', text: 'You said that at the last six, General Curtis!' },
       ],
     },
     {
@@ -284,33 +284,33 @@ export const FORT_FISHER: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 12,
       lines: [
-        { speaker: 'ahterry', text: "Tell General Ames to finish it tonight. I am not going to be the second general who went home from here." },
+        { speaker: 'ahterry', text: "Tell General Ames to capture that magazine tonight. General Butler went home from Fort Fisher, and I am not going to be the second." },
       ],
     },
   ],
 
   edge: {
     union: {
-      text: 'Because Hood was beaten at Nashville, Grant can spare a few more men for the boats: the 16th New York Heavy Artillery is ashore with Curtis, without its guns.',
+      text: 'Because General Hood was beaten at Nashville, General Grant can spare a few more men for the boats: the 16th New York Heavy Artillery is ashore with General Curtis, without its cannon.',
       unit: { id: 'u_16nyha', side: 'union', type: 'infantry', name: '16th New York Heavy Artillery', leader: 'Maj. Frederick Prince', x: 3, y: 9, hp: 62 },
     },
     confederate: {
-      text: 'Because Hood won at Nashville, even General Bragg feels hopeful, and has let another regiment go: the 25th South Carolina is already in the fort.',
+      text: 'Because General Hood won at Nashville, even General Bragg feels hopeful, and has let another regiment go: the 25th South Carolina is already in the fort.',
       unit: { id: 'c_25sc', side: 'confederate', type: 'infantry', name: '25th South Carolina', leader: 'Capt. James Carson', x: 12, y: 9, hp: 66, order: hold(11, 9, 2) },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'ahterry', text: 'Please send word to the admiral that we have it.' },
-      { speaker: 'narrator', text: 'He knew. Every ship in the fleet was sending up rockets. The last port of the South was closed.' },
-      { speaker: 'narrator', text: 'Curtis had been hit four times, and had lost an eye. Lamb lay in the next hospital, on crutches for seven years to come. They became friends for life. Pennypacker was told that he was dying, was made a general to comfort him, and lived until 1916.' },
+      { speaker: 'ahterry', text: 'Please send word to Admiral Porter that Fort Fisher is ours.' },
+      { speaker: 'narrator', text: 'It ended like this in the real battle too. Every ship in the fleet sent up rockets. The last port of the South was closed.' },
+      { speaker: 'narrator', text: 'General Curtis had been hit four times, and had lost an eye. Colonel Lamb, who had commanded the fort, was wounded too, and walked on crutches for seven years. They became friends for life. Colonel Pennypacker was told that he was dying, was made a general to comfort him, and lived until 1916.' },
     ],
     confederate: [
-      { speaker: 'wlamb', text: 'The fort is still ours, sir.' },
+      { speaker: 'wlamb', text: 'Fort Fisher is still ours, General Whiting.' },
       { speaker: 'whiting', text: 'Then telegraph to General Bragg that we have been sacrificed, and that it did not take.' },
-      { speaker: 'bragg', text: 'I said that you were mistaken.' },
-      { speaker: 'narrator', text: 'In the real battle the fort fell at ten that night, and Bragg telegraphed to Lee that he was mortified. Whiting, who had been shot in the last charge, died a prisoner in March.' },
+      { speaker: 'bragg', text: 'I said that you were mistaken, General Whiting.' },
+      { speaker: 'narrator', text: 'In the real battle the Union captured the fort at ten that night, and General Bragg telegraphed to General Lee that he was mortified. General Whiting, who had been shot in the last charge, died a prisoner in March.' },
     ],
   },
 };

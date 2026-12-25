@@ -25,8 +25,8 @@ export const FRANKLIN: Scenario = {
   title: 'Franklin',
   date: 'November 30, 1864',
   blurb:
-    'Sherman has gone to the sea, and Hood has gone the other way, into Tennessee. Last night a Union army slipped past his sleeping camps. ' +
-    'Now it stands with its back to a river, and Hood sends his whole line across two miles of open fields at sunset. It was larger than the charge at Gettysburg, and it cost him six generals.',
+    'The Union Maj. Gen. William T. Sherman has marched to the sea, and the Confederate Gen. John Bell Hood has gone the other way, into Tennessee. Last night a Union army slipped past his sleeping camps. ' +
+    'Now it stands at Franklin with its back to a river, and Hood sends his whole line across two miles of open fields at sunset. It was larger than the charge at Gettysburg, and it cost him six generals.',
   history: FRANKLIN_HISTORY,
   terrainNames: { river: 'Harpeth River', ford: 'Hughes Ford', fort: 'Trench', hill: 'Hill', road: 'Pike', bridge: 'Bridge', rail: 'Nashville and Decatur Railroad', house: 'Farm', town: 'Franklin', woods: 'Trees' },
   width: 22,
@@ -155,20 +155,20 @@ export const FRANKLIN: Scenario = {
 
   briefing: {
     union: [
-      'You command the army at Franklin. The river is behind you, and the wagons are still crossing it.',
-      'Hold the Carter House until midnight. The trench is strong, but there is a gap where the pike goes through.',
-      'Two of Wagner\'s brigades were left out in front by mistake. Bring them in on your first turn, or lose them.',
-      'Opdycke stands behind the gap. Keep him there. Fort Granger shoots across the river.',
-      'VICTORY: Hold the Carter House for 14 turns, capture Winstead Hill with infantry, or break the Confederate army (reduce it below 10% strength after turn 8).',
-      'DEFEAT: Lose the Carter House, or fall below 10% strength.',
+      'You are Maj. Gen. John Schofield, and you command the Union army at Franklin, Tennessee. The Harpeth River is behind you, at the top of the map, and the wagons are still crossing it.',
+      'Hold the Carter House, in the middle of your line, until midnight. The trench is strong, but there is a gap beside the house where the Columbia Pike goes through.',
+      'Two of Brig. Gen. George Wagner\'s brigades were left out in front by mistake. Bring them in on your first turn, or lose them.',
+      'Col. Emerson Opdycke\'s brigade stands behind the gap. Keep it there. Fort Granger, at the top right, shoots across the river.',
+      'VICTORY: If you still hold the Carter House after 14 turns, if you capture Winstead Hill, at the bottom of the map, with infantry, or if you reduce the Confederate army below 10% of its strength after turn 8, then you have won.',
+      'DEFEAT: If you lose the Carter House, or if your army falls below 10% of its strength, then you will lose.',
     ],
     confederate: [
-      "You command Hood's army. The enemy's trench is two miles away, over open fields.",
-      'Take the Carter House. The gap in the trench is right beside it.',
-      'Two brigades stand out in front. Break them, and follow them in so closely that nobody dares to shoot.',
-      'On the right the river squeezes you together, and Fort Granger shoots into your side. Johnson arrives on turn 8.',
-      'VICTORY: Capture the Carter House with infantry (it takes two or more turns), or break the Union army (reduce it below 10% strength).',
-      'DEFEAT: Lose Winstead Hill, fail to win within 14 turns, or fall below 10% strength after turn 8.',
+      "You are Gen. John Bell Hood. Your army stands at the bottom of the map, and the Union trench in front of Franklin, Tennessee, is two miles away, over open fields.",
+      'Capture the Carter House, in the middle of that trench. There is a gap right beside it.',
+      'Two Union brigades stand out in front of the trench. Break them, and follow them in so closely that nobody dares to shoot.',
+      'On the right the river squeezes you together, and Fort Granger shoots into your side. Maj. Gen. Edward Johnson\'s division arrives on turn 8.',
+      'VICTORY: If you capture the Carter House with infantry (it takes two or more turns), or if you reduce the Union army below 10% of its strength, then you have won.',
+      'DEFEAT: If you lose Winstead Hill, at the bottom of the map, if you fail to win within 14 turns, or if your army falls below 10% of its strength after turn 8, then you will lose.',
     ],
   },
 
@@ -178,11 +178,11 @@ export const FRANKLIN: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: "Last night a Union army marched past Hood's camps in the dark, so close that its men lit their pipes at the enemy's fires. Nobody stopped them. This morning Hood was as wrathy as a rattlesnake." },
-        { speaker: 'hood', text: 'We will make the fight! They have had a few hours to dig here. At Nashville they have been digging for three years.', to: 'cheatham' },
+        { speaker: 'narrator', text: "Last night General Schofield's Union army marched past General Hood's camps in Tennessee in the dark, so close that its men lit their pipes at the enemy's fires. Nobody stopped them. This morning Hood was as wrathy as a rattlesnake." },
+        { speaker: 'hood', text: 'We will make the fight! The Yankees have had a few hours to dig here. At Nashville they have been digging for three years.', to: 'cheatham' },
         { speaker: 'cheatham', text: "I don't like the looks of this fight, General. They have a good position, and it is well fortified.", to: 'hood', places: ['Carter House'] },
         { speaker: 'forrest', text: 'Give me one strong division of infantry with my cavalry, and within two hours I will flank them out of those works.', to: 'hood', places: ['Hughes Ford'] },
-        { speaker: 'hood', text: 'No. Go over them.', to: 'forrest' },
+        { speaker: 'hood', text: 'No, General Forrest. We will go straight over them.', to: 'forrest' },
       ],
     },
     {
@@ -190,8 +190,8 @@ export const FRANKLIN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 1,
       lines: [
-        { speaker: 'opdycke', text: 'General Wagner wanted my brigade to stop out there too, in the open. I told him that troops in front of the works only get in the way of those behind, and I marched on. We are cooking our dinner.', places: ['Columbia Pike'] },
-        { speaker: 'cox', text: 'Then who are those two brigades in front? They will hide the enemy from every gun that I have!', places: ['Columbia Pike'] },
+        { speaker: 'opdycke', text: 'General Wagner wanted my brigade to stop out there in the open too, General Cox. I told him that troops in front of our trench only get in the way of those behind it, and I marched on. We are cooking our dinner behind the Carter House.', places: ['Columbia Pike'] },
+        { speaker: 'cox', text: 'Then whose are the two brigades still out in front? They will hide the enemy from every cannon that I have!', places: ['Columbia Pike'] },
       ],
     },
     {
@@ -199,7 +199,7 @@ export const FRANKLIN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 2,
       lines: [
-        { speaker: 'narrator', text: 'Twenty thousand men step off together. The bands play. Rabbits and quail run ahead of them through the grass.' },
+        { speaker: 'narrator', text: 'Twenty thousand Confederates step off together, over two miles of open fields. The bands play. Rabbits and quail run ahead of them through the grass.' },
         { speaker: 'cleburne', text: 'Well, Govan, if we are to die, let us die like men.' },
       ],
     },
@@ -208,8 +208,8 @@ export const FRANKLIN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 4,
       lines: [
-        { speaker: 'narrator', text: 'A cry goes along the whole line: "Go into the works with them!"' },
-        { speaker: 'apstewart', text: 'The river is pushing my divisions into one another, and there is a hedge in front that a rabbit could not get through. And those guns across the river can see down the whole line.', places: ['Fort Granger'] },
+        { speaker: 'narrator', text: 'The Union brigades in front of the trench are meant to run for it, and the Confederates mean to run with them. A cry goes along the whole Confederate line: "Go into the works with them!"' },
+        { speaker: 'apstewart', text: 'The river is pushing my divisions into one another, and there is a hedge in front that a rabbit could not get through. And those cannon in Fort Granger, across the river, can see down our whole line.', places: ['Fort Granger'] },
       ],
     },
     {
@@ -217,8 +217,8 @@ export const FRANKLIN: Scenario = {
       trigger: 'afterAction',
       when: (s) => near(s, 'confederate', 10, 6, 1),
       lines: [
-        { speaker: 'opdycke', text: 'Leave the coffee! First Brigade, forward to the works!', places: ['Carter House'] },
-        { speaker: 'stanley', text: 'I had an order for him, but he was already doing it. So I rode along.' },
+        { speaker: 'opdycke', text: 'The Confederates are at the Carter House! Leave the coffee, men, and drive them out!', places: ['Carter House'] },
+        { speaker: 'stanley', text: 'I had that order ready for Colonel Opdycke, but he was already doing it. So I rode along.' },
       ],
     },
     {
@@ -226,7 +226,7 @@ export const FRANKLIN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
-        { speaker: 'narrator', text: 'The Carter family is in the cellar, more than twenty people. One of the sons, Captain Tod Carter, is outside. He has not been home for three years, and he is coming now, with the other army.', places: ['Carter House'] },
+        { speaker: 'narrator', text: 'The Carter family is in the cellar of the Carter House, more than twenty people. One of the sons, Captain Tod Carter, is a Confederate. He has not been home for three years, and he is coming now, with General Hood\'s army.', places: ['Carter House'] },
       ],
     },
     {
@@ -234,8 +234,8 @@ export const FRANKLIN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 6,
       lines: [
-        { speaker: 'cheatham', text: 'Two horses have been shot under Cleburne. He was last seen on foot, near the cotton gin, waving his cap.', places: ['Cotton gin'] },
-        { speaker: 'apstewart', text: 'John Adams rode his horse right onto the top of their trench. The enemy shouted to each other not to shoot him. Somebody did.' },
+        { speaker: 'cheatham', text: 'Two horses have been shot under General Cleburne. He was last seen on foot, near the cotton gin, waving his cap.', places: ['Cotton gin'] },
+        { speaker: 'apstewart', text: 'General John Adams rode his horse right onto the top of the Yankee trench. The Yankees shouted to each other not to shoot him. Somebody did.' },
       ],
     },
     {
@@ -243,7 +243,7 @@ export const FRANKLIN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'wilson', text: 'Forrest is over the river, with half his men. He was not given the other half, or any infantry. Put him back!', places: ['Hughes Ford'] },
+        { speaker: 'wilson', text: 'The Confederate cavalry of General Forrest wants to cross the river at Hughes Ford, and get behind our army. Stop it!', places: ['Hughes Ford'] },
       ],
     },
     {
@@ -251,8 +251,8 @@ export const FRANKLIN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 9,
       lines: [
-        { speaker: 'hood', text: 'One more division has come up. Send it in, by torchlight if you must. The line will break.', to: 'cheatham' },
-        { speaker: 'cheatham', text: 'I have no staff officer left who can show it the way. Tell them not to shoot at the ditch. It is full of our own men.', to: 'hood' },
+        { speaker: 'hood', text: 'General Johnson\'s division has come up, General Cheatham. Send it against the Carter House, by torchlight if you must. The Yankee line will break.', to: 'cheatham' },
+        { speaker: 'cheatham', text: 'I have no officer left who can show it the way, General Hood. Tell the men not to shoot at the ditch in front of the trench. It is full of our own people.', to: 'hood' },
       ],
     },
     {
@@ -260,8 +260,8 @@ export const FRANKLIN: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 13,
       lines: [
-        { speaker: 'cox', text: 'Let us stay, sir. He has broken his army on this ditch. In the morning we can finish it.', to: 'schofield' },
-        { speaker: 'schofield', text: 'General Thomas wants us at Nashville. We cross the river at eleven. Put blankets on the planks of the bridge.', to: 'cox', places: ['to Nashville'] },
+        { speaker: 'cox', text: 'Let us stay, General Schofield. General Hood is breaking his army on this trench. In the morning we can finish it.', to: 'schofield' },
+        { speaker: 'schofield', text: 'General Thomas wants us at Nashville. We cross the river tonight, General Cox. Put blankets on the planks of the bridge.', to: 'cox', places: ['to Nashville'] },
       ],
     },
     {
@@ -269,7 +269,7 @@ export const FRANKLIN: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'union') < 0.45,
       lines: [
-        { speaker: 'schofield', text: 'If they get to the bridge before us, there is no army left between them and Nashville.', to: 'cox', places: ['to Nashville'] },
+        { speaker: 'schofield', text: 'If the Confederates get to the bridges before us, General Cox, there is no army left between them and Nashville.', to: 'cox', places: ['to Nashville'] },
       ],
     },
     {
@@ -284,24 +284,25 @@ export const FRANKLIN: Scenario = {
 
   edge: {
     union: {
-      text: "Because Price was beaten at Westport, A. J. Smith's men are on their way from Missouri, and there are more hands for everything: Post's brigade does not have to guard the bridges, and waits in the town.",
+      text: "Because General Price was beaten at Westport, General A. J. Smith's men are on their way from Missouri, and there are more hands for everything: Colonel Philip Post's brigade does not have to guard the bridges, and waits in the town.",
       unit: { id: 'u_post', side: 'union', type: 'infantry', name: "Wood's 2nd Brigade (Post)", leader: 'Col. Philip S. Post', x: 9, y: 5, hp: 60, order: { kind: 'defend', x: 9, y: 6, radius: 1 } },
     },
     confederate: {
-      text: "Because Price won at Westport, A. J. Smith's men are still in Missouri looking for him, and Hood's wagons need no guard: J. A. Smith's Georgians are back with Cleburne.",
+      text: "Because General Price won at Westport, the Union General A. J. Smith's men are still in Missouri looking for him, and General Hood's wagons need no guard: General James A. Smith's Georgians are back with General Cleburne.",
       unit: { id: 'c_jasmith', side: 'confederate', type: 'infantry', name: "Cleburne's Georgians (J. Smith)", leader: 'Brig. Gen. James A. Smith', x: 10, y: 12, hp: 72 },
     },
   },
 
   outro: {
     union: [
-      { speaker: 'opdycke', text: 'My pistol is broken. I must have hit somebody with it.' },
-      { speaker: 'narrator', text: 'In the morning Franklin was quiet, and every house was a hospital. Four dead generals lay side by side on the porch at Carnton. The Carters had found their son in the night, with a lantern, a few hundred yards from the door.', places: ['Carnton', 'Carter House'] },
-      { speaker: 'hood', text: 'We hold the field. On to Nashville.', to: 'cheatham' },
+      { speaker: 'opdycke', text: 'The Carter House is still ours. My pistol is broken. I must have hit somebody with it.' },
+      { speaker: 'narrator', text: 'In the real battle General Hood\'s attack failed, and cost him more than six thousand men. In the morning Franklin was quiet, and every house was a hospital. Four dead generals lay side by side on the porch at Carnton. The Carters had found their son in the night, with a lantern, a few hundred yards from the door.', places: ['Carnton', 'Carter House'] },
+      { speaker: 'hood', text: 'The Yankees have left Franklin in the night. We will follow them to Nashville.', to: 'cheatham' },
     ],
     confederate: [
-      { speaker: 'hood', text: 'You see, gentlemen? The army can still charge. How far is it to Nashville?', to: 'cheatham' },
-      { speaker: 'cheatham', text: 'Eighteen miles, sir. I would like to count who is left first.', to: 'hood' },
+      { speaker: 'hood', text: 'You see, General Cheatham? My army can still charge. How far is it to Nashville?', to: 'cheatham' },
+      { speaker: 'cheatham', text: 'It is eighteen miles, General Hood. First I would like to count who is left.', to: 'hood' },
+      { speaker: 'narrator', text: 'In the real battle the attack failed. The Union army held the Carter House, and marched to Nashville in the night. General Hood lost more than six thousand men, and six of his generals were killed or dying.' },
     ],
   },
 };

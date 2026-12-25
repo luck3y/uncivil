@@ -404,27 +404,27 @@ export const CAMPAIGN_STORY: Record<string, Record<Side, string>> = {
   },
   [FRANKLIN.id]: {
     union:
-      "Lincoln has been elected again, and Sherman has burned Atlanta behind him and marched off to the sea. Hood did not follow him. He has gone north into Tennessee with forty thousand men, to take Nashville back. Only Schofield's small army is in his way, and last night it barely slipped past him at Spring Hill. Now it has come to a river, and the bridges are not ready.",
+      "President Lincoln has been elected again, and General Sherman has burned Atlanta behind him and marched off to the sea. The Confederate General John Bell Hood did not follow him. He has gone north into Tennessee with forty thousand men, to take Nashville back. Only General John Schofield's small army is in his way, and last night it barely slipped past him at Spring Hill. Now it has come to a river at Franklin, and the bridges are not ready.",
     confederate:
-      "Atlanta is gone, and Sherman has marched off to the sea. Hood has gone the other way, with forty thousand ragged men, home into Tennessee. If he can take Nashville, he can go on to the Ohio, or over the mountains to Lee. Last night the enemy was in a trap at Spring Hill, and somebody left it open. Hood does not mean to let that happen twice.",
+      "Atlanta is gone, and General Sherman has marched off to the sea. General John Bell Hood has gone the other way, with forty thousand ragged men, home into Tennessee. If he can take Nashville, he can go on to the Ohio River, or over the mountains to General Lee. Last night the enemy was in a trap at Spring Hill, and somebody left it open. Now it is at Franklin, with a river behind it, and Hood does not mean to let that happen twice.",
   },
   [NASHVILLE.id]: {
     union:
-      "Hood has followed Schofield to the edge of Nashville and dug in on the hills, within sight of the State Capitol. George Thomas has the larger army, and will not move until his cavalry has horses and the roads have no ice. Lincoln is worried, Grant is furious, and a new general is already on his way. Then the weather changes.",
+      "The Confederate General John Bell Hood has followed General Schofield to the edge of Nashville, the capital of Tennessee, and dug in on the hills. General George Thomas, inside the city, has the larger army, and will not move until his cavalry has horses and the roads have no ice. President Lincoln is worried, General Grant is furious, and a new general is already on his way. Then the weather changes.",
     confederate:
-      "What is left of Hood's army sits on the frozen hills in front of Nashville. It cannot storm the city, and it cannot go home without a victory. So it waits for Thomas to attack, as the enemy waited at Franklin. Half of the generals are gone, many of the men have no shoes, and Forrest has been sent away to Murfreesboro.",
+      "What is left of General John Bell Hood's army sits on the frozen hills in front of Nashville, the capital of Tennessee. It cannot storm the city, and it cannot go home without a victory. So it waits for General George Thomas to attack, as the enemy waited at Franklin. Half of the generals are gone, many of the men have no shoes, and General Forrest has been sent away with most of the cavalry.",
   },
   [FORT_FISHER.id]: {
     union:
-      "Lee's army at Petersburg lives on what comes through one harbor. Blockade runners, painted gray, go into Wilmington at night with bacon, boots and rifles, under the guns of Fort Fisher. Ben Butler was sent to take it at Christmas. He blew up a ship full of powder beside it, which woke the garrison, looked at the walls, and went home. Grant has asked Lincoln for a new general.",
+      "General Lee's army at Petersburg, in Virginia, lives on what comes through one harbor. Ships that run the Union blockade, painted gray, go into Wilmington, North Carolina, at night with bacon, boots and rifles, under the guns of Fort Fisher. General Benjamin Butler was sent to capture the fort at Christmas. He blew up a ship full of powder beside it, which woke the garrison, looked at the walls, and went home. General Grant has asked President Lincoln for a new general.",
     confederate:
-      "There is one port left. Everything that Lee's men eat, wear and shoot comes in past the guns of Fort Fisher, which Colonel Lamb has been piling up for two and a half years, and which is made almost entirely of beach. At Christmas it saw off Ben Butler and the largest fleet of the war. Now the fleet is back, and Butler, unfortunately, is not.",
+      "There is one port left: Wilmington, North Carolina. Everything that General Lee's men eat, wear and shoot comes in past the guns of Fort Fisher, which Colonel William Lamb has been piling up for two and a half years, and which is made almost entirely of beach. At Christmas it saw off General Benjamin Butler and the largest fleet of the war. Now the fleet is back, and General Butler, unfortunately, is not.",
   },
   [BENTONVILLE.id]: {
     union:
-      "Three months have passed. Sherman gave Lincoln the city of Savannah for Christmas, and then turned north, through swamps that were thought to be impassable. South Carolina has burned behind him. He is in North Carolina now, a few days' march from fresh shoes, a railroad and the mail. Nobody has seriously tried to stop him since Atlanta, and he has begun to think that nobody will.",
+      "Three months have passed. General Sherman gave President Lincoln the city of Savannah for Christmas, and then turned north, through swamps that were thought to be impassable. South Carolina has burned behind him. He is in North Carolina now, a few days' march from fresh shoes, a railroad and the mail. Nobody has seriously tried to stop him since Atlanta, and he has begun to think that nobody will.",
     confederate:
-      "Three months have passed. Hood has resigned, and Lee has sent for Joe Johnston again. His orders are to concentrate all available forces and drive back Sherman. The forces are the wreck of Hood's army, the garrisons of Charleston and Savannah, one division of Lee's, and some boys of seventeen. But Sherman's two columns have drifted a day apart, and Wade Hampton has found a place to hide an army.",
+      "Three months have passed. General Hood has resigned, and General Lee has sent for General Joseph E. Johnston again. His orders are to concentrate all available forces and drive back General Sherman, who is marching through North Carolina. The forces are the wreck of Hood's army, the garrisons of Charleston and Savannah, one division of Lee's, and some boys of seventeen. But Sherman's two columns have drifted a day apart, and General Wade Hampton has found a place, near Bentonville, to hide an army.",
   },
   [FIVE_FORKS.id]: {
     union:

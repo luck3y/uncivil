@@ -26,7 +26,7 @@ export const NASHVILLE: Scenario = {
   title: 'Nashville',
   date: 'December 15-16, 1864',
   blurb:
-    'Hood has followed the Union army to Nashville with what is left of his own. He is too weak to attack and too proud to leave. Inside the forts George Thomas gets ready, slowly, ' +
+    'The Confederate Gen. John Bell Hood has followed the Union army to Nashville, Tennessee, with what is left of his own. He is too weak to attack and too proud to leave. Inside the forts the Union Maj. Gen. George Thomas gets ready, slowly, ' +
     'while Washington sends him angry telegrams, and then a man to replace him. On December 15 the ice is gone, the fog lifts, and Thomas comes out.',
   history: NASHVILLE_HISTORY,
   terrainNames: { river: 'Cumberland River', fort: 'Trench', hill: 'Hill', road: 'Pike', rail: 'Nashville and Chattanooga Railroad', town: 'Nashville', woods: 'Trees' },
@@ -152,20 +152,20 @@ export const NASHVILLE: Scenario = {
 
   briefing: {
     union: [
-      'You command the army at Nashville. It is larger than the enemy\'s, and it is rested. Hood is in front of you, on the hills.',
-      "Take Shy's Hill. It holds up the left end of his second line.",
-      'His left is weak: five small redoubts, and few men between them. Wheel around it with Smith and the cavalry.',
-      'Keep his right busy with Steedman, so that nobody leaves it.',
-      "VICTORY: Capture Shy's Hill with infantry within 14 turns, or break the Confederate army (reduce it below 20% strength).",
-      'DEFEAT: Lose Fort Negley, fail to win within 14 turns, or fall below 10% strength.',
+      'You are Maj. Gen. George Thomas, and you command the Union army at Nashville. It is larger than the enemy\'s, and it is rested. Gen. John Bell Hood is in front of you, on the hills.',
+      "Capture Shy's Hill, at the bottom of the map. It holds up one end of his second line.",
+      'Hood\'s line is weak at the left of the map: small forts, called redoubts, and few men between them. Go around it with Maj. Gen. A. J. Smith\'s men and the cavalry.',
+      'Attack at the right of the map with Maj. Gen. James Steedman\'s men, so that nobody there can go and help.',
+      "VICTORY: If you capture Shy's Hill with infantry within 14 turns, or if you reduce the Confederate army below 20% of its strength, then you have won.",
+      'DEFEAT: If you lose Fort Negley, at the top of the map, if you fail to win within 14 turns, or if your army falls below 10% of its strength, then you will lose.',
     ],
     confederate: [
-      "You command Hood's army. It is small, cold and tired, and Forrest is away at Murfreesboro with most of the cavalry.",
-      "Hold Shy's Hill for two days. The first line and the redoubts only have to win you time.",
-      'The blow will fall on your left. Bring brigades over from the right before it is too late.',
+      "You are Gen. John Bell Hood. Your army in front of Nashville is small, cold and tired, and Maj. Gen. Nathan Bedford Forrest is away with most of the cavalry.",
+      "Hold Shy's Hill, at the bottom of the map, for two days. The first line and the redoubts, the small forts on the left, only have to win you time.",
+      'The main attack will come at the left of the map. Bring brigades over from the right before it is too late.',
       'Fall back from one line to the next while you still can.',
-      "VICTORY: Hold Shy's Hill for 14 turns, capture Fort Negley with infantry, or break the Union army (reduce it below 10% strength).",
-      "DEFEAT: Lose Shy's Hill, or fall below 20% strength.",
+      "VICTORY: If you still hold Shy's Hill after 14 turns, if you capture Fort Negley, at the top of the map, with infantry, or if you reduce the Union army below 10% of its strength, then you have won.",
+      "DEFEAT: If you lose Shy's Hill, or if your army falls below 20% of its strength, then you will lose.",
     ],
   },
 
@@ -175,10 +175,10 @@ export const NASHVILLE: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'For days ice has covered everything, and horses fall down in the street. From Washington come telegrams: attack at once. General Logan is on his way, with an order in his pocket to take over the army.' },
-        { speaker: 'thomas', text: 'Wilson, they treat me like a schoolboy. If they will only let me alone until the ice is gone, I will show them what we can do.', to: 'wilson' },
-        { speaker: 'wilson', text: 'It is gone this morning, sir. There is only the fog, and every man of mine who has no horse will go on foot.', to: 'thomas' },
-        { speaker: 'thomas', text: 'Then Steedman will knock on his right door, and the rest of us will come in by the left one.', places: ['Lunette', 'the redoubts'] },
+        { speaker: 'narrator', text: 'For days ice has covered everything in Nashville, and horses have fallen down in the street. From Washington telegrams come for General Thomas: attack at once. General Logan is on his way, with an order in his pocket to take over the army.' },
+        { speaker: 'thomas', text: 'General Wilson, they treat me like a schoolboy. If they will only let me alone until the ice is gone, I will show them what we can do.', to: 'wilson' },
+        { speaker: 'wilson', text: 'The ice is gone this morning, General Thomas. There is only the fog, and every man of mine who has no horse will go on foot.', to: 'thomas' },
+        { speaker: 'thomas', text: 'Then General Steedman will attack one end of General Hood\'s line, by the Lunette, to keep him busy, and the rest of us will go around the other end, by the redoubts.', places: ['Lunette', 'the redoubts'] },
       ],
     },
     {
@@ -186,8 +186,8 @@ export const NASHVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 1,
       lines: [
-        { speaker: 'hood', text: 'Let him come out and break his army on our trenches. Then we walk into the city behind him.', to: 'apstewart', places: ['the city'] },
-        { speaker: 'apstewart', text: 'My trenches end at the Hillsboro Pike, General. After that there are five little forts, and they are not finished.', to: 'hood', places: ['the redoubts', 'Hillsboro Pike'] },
+        { speaker: 'hood', text: 'Let General Thomas come out and break his army on our trenches. Then we walk into the city behind him.', to: 'apstewart', places: ['the city'] },
+        { speaker: 'apstewart', text: 'My trenches end at the Hillsboro Pike, General Hood. After that there are five little forts, and they are not finished.', to: 'hood', places: ['the redoubts', 'Hillsboro Pike'] },
       ],
     },
     {
@@ -195,8 +195,8 @@ export const NASHVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'steedman', text: 'Most of my Colored Troops have only been allowed to guard railroads. They have been asking for something better to do. Forward!', places: ['Lunette'] },
-        { speaker: 'cheatham', text: 'Hold your fire until they are past the lunette. Then let the Texans have them from the side.', places: ['Lunette'] },
+        { speaker: 'steedman', text: 'Most of my Colored Troops have only been allowed to guard railroads. They have been asking for something better to do. Attack the Lunette!', places: ['Lunette'] },
+        { speaker: 'cheatham', text: 'Hold your fire until the Yankees are past the Lunette. Then let our Texans shoot at them from the side.', places: ['Lunette'] },
       ],
     },
     {
@@ -204,8 +204,8 @@ export const NASHVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 4,
       lines: [
-        { speaker: 'ajsmith', text: 'One little fort with four guns has held up a whole corps for hours. Whoever he is, I would like to shake his hand. Now take it.', to: 'mcarthur', places: ['Redoubt 4'] },
-        { speaker: 'wilson', text: 'My troopers are off their horses, and running up the hill with their sabers between their legs. They want to be there before your infantry.', to: 'ajsmith', places: ['Redoubt 5'] },
+        { speaker: 'ajsmith', text: 'One little fort with four cannon, Redoubt 4, has held up my whole corps. Whoever commands it, I would like to shake his hand. Now attack it, General McArthur.', to: 'mcarthur', places: ['Redoubt 4'] },
+        { speaker: 'wilson', text: 'My troopers are off their horses, and running up the hill with their sabers between their legs. They want to be at the redoubts before your infantry, General Smith.', to: 'ajsmith', places: ['Redoubt 5'] },
       ],
     },
     {
@@ -213,8 +213,8 @@ export const NASHVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5,
       lines: [
-        { speaker: 'apstewart', text: 'They are coming at me from the front, from the side, and soon from behind. I need men from the right, and I needed them an hour ago!', to: 'sdlee', places: ['Redoubt 1'] },
-        { speaker: 'sdlee', text: 'Johnson is on his way. Hold until dark. It gets dark early in December.', to: 'apstewart' },
+        { speaker: 'apstewart', text: 'The Yankees are coming at me from the front, from the side, and soon from behind, General Lee. I need some of your men, and I needed them an hour ago!', to: 'sdlee', places: ['Redoubt 1'] },
+        { speaker: 'sdlee', text: 'General Johnson\'s division is on its way to you, General Stewart. Hold until dark. It gets dark early in December.', to: 'apstewart' },
       ],
     },
     {
@@ -222,9 +222,9 @@ export const NASHVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
-        { speaker: 'narrator', text: 'Night. Grant had already left his own army to come and take over here himself. In Washington he hears the news, and goes no farther.' },
-        { speaker: 'hood', text: 'We go back two miles, and stand there. A shorter line is a stronger line.', to: 'cheatham', places: ["Compton's Hill", 'Peach Orchard Hill'] },
-        { speaker: 'cheatham', text: 'My men have to dig in the dark, on a hill that they have never seen. They put the trench on the very top. From there nobody can see who is coming up.', to: 'hood', places: ["Compton's Hill"] },
+        { speaker: 'narrator', text: 'It is night. General Grant had already left his own army to come to Nashville and take over himself. In Washington he hears that General Thomas has attacked, and goes no farther.' },
+        { speaker: 'hood', text: 'We will go back to our second line, General Cheatham, on the hills to the south, and stand there. A shorter line is a stronger line.', to: 'cheatham', places: ["Compton's Hill", 'Peach Orchard Hill'] },
+        { speaker: 'cheatham', text: 'My men have had to dig in the dark, General Hood, on a hill that they have never seen. They have put the trench on the very top. From there nobody can see who is coming up.', to: 'hood', places: ["Compton's Hill"] },
       ],
     },
     {
@@ -232,8 +232,8 @@ export const NASHVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 11,
       lines: [
-        { speaker: 'steedman', text: 'The Thirteenth Colored Troops go in last, and go the farthest. Whenever their flag falls, somebody picks it up.', places: ['Peach Orchard Hill'] },
-        { speaker: 'sdlee', text: 'I have seen many charges. Our own officers will write in their reports how brave that one was.', places: ['Peach Orchard Hill'] },
+        { speaker: 'steedman', text: 'At Peach Orchard Hill the 13th Colored Troops go in last, and go the farthest. Whenever their flag falls, somebody picks it up.', places: ['Peach Orchard Hill'] },
+        { speaker: 'sdlee', text: 'I have seen many charges. Our own officers will write in their reports how brave the Black soldiers were at Peach Orchard Hill.', places: ['Peach Orchard Hill'] },
       ],
     },
     {
@@ -241,9 +241,9 @@ export const NASHVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 13,
       lines: [
-        { speaker: 'schofield', text: 'That hill is strong, and it will cost us dearly. I would like another division before I try it.', to: 'thomas', places: ["Shy's Hill"] },
+        { speaker: 'schofield', text: 'Shy\'s Hill is strong, General Thomas, and it will cost us dearly. I would like another division before I attack it.', to: 'thomas', places: ["Shy's Hill"] },
         { speaker: 'thomas', text: 'The battle must be fought, even if men are killed.', to: 'schofield' },
-        { speaker: 'mcarthur', text: 'It will be dark in an hour. Tell General Smith that I attack that hill in five minutes, unless somebody orders me not to.', to: 'ajsmith', places: ["Shy's Hill"] },
+        { speaker: 'mcarthur', text: 'It will be dark in an hour. General Smith, I attack Shy\'s Hill in five minutes, unless somebody orders me not to.', to: 'ajsmith', places: ["Shy's Hill"] },
       ],
     },
     {
@@ -251,7 +251,7 @@ export const NASHVILLE: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 7 && near(s, 'union', 8, 11, 1),
       lines: [
-        { speaker: 'cheatham', text: 'Colonel Shy is still on the hill with the Twentieth Tennessee. He does not mean to leave it.', places: ["Shy's Hill"] },
+        { speaker: 'cheatham', text: 'Colonel William Shy is on that hill with the 20th Tennessee. He does not mean to leave it.', places: ["Shy's Hill"] },
       ],
     },
     {
@@ -259,7 +259,7 @@ export const NASHVILLE: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'union') < 0.5,
       lines: [
-        { speaker: 'thomas', text: 'General Logan is in Louisville by now. He will want to know how this is going.', to: 'schofield' },
+        { speaker: 'thomas', text: 'General Logan, who is to have my job, is in Louisville by now, General Schofield. He will want to know how this is going.', to: 'schofield' },
       ],
     },
     {
@@ -274,11 +274,11 @@ export const NASHVILLE: Scenario = {
 
   edge: {
     union: {
-      text: "Because the trench at Franklin held, Schofield lost few men on the way to Nashville: Casement's brigade is fit to fight, and stands in reserve.",
+      text: "Because the trench at Franklin held, General Schofield lost few men on the way to Nashville: Colonel John Casement's brigade is fit to fight, and stands in reserve.",
       unit: { id: 'u_casement', side: 'union', type: 'infantry', name: "Cox's 2nd Brigade (Casement)", leader: 'Col. John Casement', x: 10, y: 1, hp: 70 },
     },
     confederate: {
-      text: "Because Hood broke through at Franklin, he does not have to guard his way home: the Missouri brigade is back from the Duck River.",
+      text: "Because General Hood broke through at Franklin, he does not have to guard his way home: the Missouri brigade is back from the Duck River.",
       unit: { id: 'c_flournoy', side: 'confederate', type: 'infantry', name: "French's Missourians (Flournoy)", leader: 'Col. Peter Flournoy', x: 9, y: 10, hp: 60, order: { kind: 'defend', x: 8, y: 11, radius: 2 } },
     },
   },
@@ -286,12 +286,13 @@ export const NASHVILLE: Scenario = {
   outro: {
     union: [
       { speaker: 'thomas', text: "Dang it to hell, Wilson, didn't I tell you we could lick 'em? Didn't I tell you, if they would only let us alone?", to: 'wilson' },
-      { speaker: 'narrator', text: "People said that Thomas never swore. On the Franklin Pike Hood's men were soon singing new words to an old song: the gallant Hood of Texas played hell in Tennessee.", places: ['Franklin Pike'] },
-      { speaker: 'steedman', text: 'Go and look at the slope of that hill. Black men and white men lie there side by side. I wonder what my old friends in politics would say if they could see it.', places: ['Peach Orchard Hill'] },
+      { speaker: 'narrator', text: "It ended like this in the real battle too. People said that General Thomas never swore. General Hood's men were soon singing new words to an old song: the gallant Hood of Texas played hell in Tennessee.", places: ['Franklin Pike'] },
+      { speaker: 'steedman', text: 'Go and look at the slope of Peach Orchard Hill. Black men and white men lie there side by side. I wonder what my old friends in politics would say if they could see it.', places: ['Peach Orchard Hill'] },
     ],
     confederate: [
-      { speaker: 'hood', text: 'They have gone back behind their forts. Now, gentlemen, how do we get in?', to: 'cheatham', places: ['Fort Negley'] },
-      { speaker: 'cheatham', text: 'I would be glad of some shoes first, General.', to: 'hood' },
+      { speaker: 'hood', text: 'The Yankees have gone back behind their forts. Now, General Cheatham, how do we get into Nashville?', to: 'cheatham', places: ['Fort Negley'] },
+      { speaker: 'cheatham', text: 'I would be glad of some shoes first, General Hood.', to: 'hood' },
+      { speaker: 'narrator', text: 'In the real battle the Union captured the hill on the second day, and General Hood\'s whole army ran. It was chased out of Tennessee, and he soon gave up his command.' },
     ],
   },
 };

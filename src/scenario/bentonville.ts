@@ -34,8 +34,8 @@ export const BENTONVILLE: Scenario = {
   title: 'Bentonville',
   date: 'March 19, 1865',
   blurb:
-    'Sherman is marching through North Carolina in two columns, a day apart, and does not think anybody is left to stop him. Joe Johnston has scraped together the last army in the Carolinas, ' +
-    'and hidden it in the woods beside the Goldsboro Road. Half of Sherman is walking into it.',
+    'The Union Maj. Gen. William T. Sherman is marching through North Carolina in two columns, a day apart, and does not think anybody is left to stop him. The Confederate Gen. Joseph E. Johnston has scraped together the last army in the Carolinas, ' +
+    'and hidden it in the woods beside the Goldsboro Road, near Bentonville. Half of Sherman\'s army is walking into it.',
   history: BENTONVILLE_HISTORY,
   terrainNames: { river: 'the ravine', water: 'Mill Creek', house: 'the farmhouse', town: 'Bentonville' },
   width: 22,
@@ -170,20 +170,20 @@ export const BENTONVILLE: Scenario = {
 
   briefing: {
     union: [
-      "You command Slocum's wing of Sherman's army, on the road to Goldsboro. Sherman says there is only some cavalry in front of you. Sherman is a day's march away.",
-      "Carlin's division is on the road, by the Cole plantation. Morgan's is on his right, and Morgan has built log breastworks without being asked. The woods to the north are very quiet.",
+      "You are Maj. Gen. Henry Slocum. You command half of Maj. Gen. William T. Sherman's army, on the road to Goldsboro, North Carolina. Sherman says there is only some cavalry in front of you. He is a day's march away, with the other half.",
+      "Brig. Gen. William Carlin's division is on the road, by the Cole plantation, in the middle of the map. Brig. Gen. James Morgan's is below it, and has built walls of logs without being asked. The woods at the top are very quiet.",
       'The Twentieth Corps is behind you on the road. It arrives on turns 3, 5 and 7, at the west edge of the map.',
-      "Make your stand at the Morris farm. There is a ravine in front of it, which is easy to cross only on the road and just beside it.",
-      'VICTORY: Hold the Morris farm when it gets dark (the end of turn 12), or break the Confederate army (reduce it below 10% strength).',
-      'DEFEAT: The Confederates hold the farm at dark, or your army falls below 10% strength.',
+      "Make your stand at the Morris farm, on the left. There is a ravine in front of it, which is easy to cross only on the road and just beside it.",
+      'VICTORY: If you hold the Morris farm when it gets dark (the end of turn 12), or if you reduce the Confederate army below 10% of its strength, then you have won.',
+      'DEFEAT: If the Confederates hold the farm at dark, or if your army falls below 10% of its strength, then you will lose.',
     ],
     confederate: [
-      "You command what is left of four armies. It comes to about 20,000 men, and there will not be any more. Half of Sherman's army is on the road in front of you, and the other half is a day away.",
-      'Hoke is across the road. The Army of Tennessee is in the woods to the north, on the flank of the enemy, and has not been seen.',
-      "Hardee's two divisions were given a bad map, and are late. They arrive in the north, on the road from the bridge, on turns 3 and 4. The enemy's Twentieth Corps arrives in the west on turns 3, 5 and 7.",
-      'Come out of the woods and roll them up. Then keep going, over the ravine, before the rest of them are up.',
-      'VICTORY: Hold the Morris farm when it gets dark (the end of turn 12), or break the Union force (reduce it below 10% strength).',
-      'DEFEAT: The Union holds the farm at dark, or your army falls below 10% strength.',
+      "You are Gen. Joseph E. Johnston, and you command what is left of four Confederate armies. It comes to about 20,000 men, and there will not be any more. Half of Maj. Gen. William T. Sherman's army is on the Goldsboro Road in front of you, and the other half is a day away.",
+      'Maj. Gen. Robert Hoke\'s division blocks the road. The Army of Tennessee is in the woods at the top of the map, beside the enemy, and has not been seen.',
+      "Lt. Gen. William Hardee's two divisions were given a bad map, and are late. They arrive from Mill Creek Bridge, at the top, on turns 3 and 4. Another Union corps arrives at the left edge on turns 3, 5 and 7.",
+      'Come out of the woods and attack them from the side. Then keep going, over the ravine, to the Morris farm on the left, before the rest of them arrive.',
+      'VICTORY: If you hold the Morris farm when it gets dark (the end of turn 12), or if you reduce the Union force below 10% of its strength, then you have won.',
+      'DEFEAT: If the Union holds the farm at dark, or if your army falls below 10% of its strength, then you will lose.',
     ],
   },
 
@@ -193,11 +193,11 @@ export const BENTONVILLE: Scenario = {
       trigger: 'start',
       when: () => true,
       lines: [
-        { speaker: 'narrator', text: 'Sunday, March 19, 1865. The peach trees are in bloom. The foragers went out before dawn to find breakfast, and found somebody else getting up.' },
-        { speaker: 'jcdavis', text: 'I think there is more than cavalry in front of us this morning, General.' },
-        { speaker: 'sherman', text: "No, Jeff, there is nothing there but Dibrell's cavalry. Brush them out of the way.", to: 'jcdavis', aside: '(He really said it. Then he rode off to join the other column.)' },
-        { speaker: 'carlin', text: 'I offered a farmer named Cox a guard for his house. He said, "Oh, that won\'t save us!"' },
-        { speaker: 'jcdavis', text: 'What did he mean by that?' },
+        { speaker: 'narrator', text: 'It is Sunday, March 19, 1865, near Bentonville, North Carolina. The peach trees are in bloom. Some Union men went out before dawn to find breakfast, and found somebody else getting up.' },
+        { speaker: 'jcdavis', text: 'I think there is more than cavalry in front of us this morning, General Sherman.' },
+        { speaker: 'sherman', text: "No, Jeff, there is nothing there but Dibrell's cavalry. Brush them out of the way.", to: 'jcdavis', aside: '(He really said it to General Jefferson Davis. Then he rode off to join the other half of his army.)' },
+        { speaker: 'carlin', text: 'General Davis, I offered a farmer named Cox a guard for his house. He said, "Oh, that won\'t save us!"' },
+        { speaker: 'jcdavis', text: 'What did he mean by that, General Carlin?' },
         { speaker: 'carlin', text: 'I did not like to ask.' },
       ],
     },
@@ -206,10 +206,10 @@ export const BENTONVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 1,
       lines: [
-        { speaker: 'johnston', text: 'Where is General Hardee?' },
-        { speaker: 'hampton', text: 'On the road, sir. The map says that it is twelve miles. The road does not agree.' },
+        { speaker: 'johnston', text: 'Where is General Hardee, with his two divisions?' },
+        { speaker: 'hampton', text: 'He is still on the road, General Johnston. The map says that it is twelve miles. The road does not agree.' },
         { speaker: 'johnston', text: 'And how many generals have we got here already?' },
-        { speaker: 'apstewart', text: 'Two full generals, sir, and so many others that some of the brigades have been doing without colonels to make room.' },
+        { speaker: 'apstewart', text: 'There are two full generals, sir, and so many others that some of the brigades have been doing without colonels to make room.' },
       ],
     },
     {
@@ -217,10 +217,10 @@ export const BENTONVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 2,
       lines: [
-        { speaker: 'slocum', text: 'Take a message to General Sherman. We are meeting a little cavalry, and I shall not need any help.' },
-        { speaker: 'carlin', text: 'The foragers say that these ones do not drive worth a damn, sir.' },
-        { speaker: 'jdmorgan', text: 'My boys are cutting logs.' },
-        { speaker: 'slocum', text: 'Who told them to?', to: 'jdmorgan' },
+        { speaker: 'slocum', text: 'Take a message to General Sherman. We are meeting a little Confederate cavalry, and I shall not need any help.' },
+        { speaker: 'carlin', text: 'My men say that this cavalry does not drive worth a damn, General Slocum.' },
+        { speaker: 'jdmorgan', text: 'My boys are cutting logs, and building a wall of them.' },
+        { speaker: 'slocum', text: 'Who told them to, General Morgan?', to: 'jdmorgan' },
         { speaker: 'jdmorgan', text: 'Nobody. That is why it is getting done.' },
       ],
     },
@@ -229,9 +229,9 @@ export const BENTONVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 3,
       lines: [
-        { speaker: 'jcdavis', text: 'We have a prisoner who wants to see you. He says that Joe Johnston is here in person, with his whole army, to crush one corps of Sherman\'s army.' },
+        { speaker: 'jcdavis', text: 'We have a prisoner who wants to see you, General Slocum. He says that General Joe Johnston is here in person, with his whole army, to crush one corps of Sherman\'s army.' },
         { speaker: 'slocum', text: 'Prisoners say all kinds of things.' },
-        { speaker: 'jcdavis', text: 'One of your own staff knows him, sir. They are from the same town in New York.', aside: '(True. He was a Union soldier who had joined the Confederates to get out of a prison camp.)' },
+        { speaker: 'jcdavis', text: 'One of your own officers knows him, General Slocum. They are from the same town in New York.', aside: '(This is true. He was a Union soldier who had joined the Confederates to get out of a prison camp.)' },
         { speaker: 'slocum', text: 'Oh. Then I had better send General Sherman another message.' },
       ],
     },
@@ -240,10 +240,10 @@ export const BENTONVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 3,
       lines: [
-        { speaker: 'taliaferro', text: 'General Hardee is up, sir, and I am with him!' },
-        { speaker: 'johnston', text: 'Then the line will advance.' },
-        { speaker: 'bate', text: 'Cleburne\'s men are ready. There are not many of them.' },
-        { speaker: 'narrator', text: 'They come out of the pines in two long lines, as if on parade, with the flags very close together. Some of the regiments are no larger than a company.' },
+        { speaker: 'taliaferro', text: 'General Hardee is here at last, General Johnston, and my division is with him!' },
+        { speaker: 'johnston', text: 'Then come out of the woods, and attack!' },
+        { speaker: 'bate', text: 'General Cleburne\'s old division is ready, sir. There are not many of them.' },
+        { speaker: 'narrator', text: 'The Confederates come out of the pines in two long lines, as if on parade, with the flags very close together. Some of the regiments are no larger than a company.' },
       ],
     },
     {
@@ -252,8 +252,8 @@ export const BENTONVILLE: Scenario = {
       when: (s) => s.turn >= 3 && ['u_hobart', 'u_buell', 'u_miles'].filter((id) => (unit(s, id)?.hp ?? 0) < 45).length >= 2,
       lines: [
         { speaker: 'carlin', text: 'No use, boys. Fall back!', to: '' },
-        { speaker: 'slocum', text: 'Where is Carlin going?' },
-        { speaker: 'jcdavis', text: 'About a mile, sir, by the look of it.' },
+        { speaker: 'slocum', text: 'Where is General Carlin\'s division going?' },
+        { speaker: 'jcdavis', text: 'It is going about a mile, General Slocum, by the look of it.' },
       ],
     },
     {
@@ -261,9 +261,9 @@ export const BENTONVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5,
       lines: [
-        { speaker: 'aswilliams', text: 'Twentieth Corps coming up! Where do you want us, General?' },
-        { speaker: 'slocum', text: 'At the Morris farm, behind the ravine, and quickly. The hospital is packing.' },
-        { speaker: 'kilpatrick', text: 'The cavalry is here too! And dressed!', aside: '(Nine days before, Hampton had surprised his camp at dawn, and he had left it in his underwear.)' },
+        { speaker: 'aswilliams', text: 'The Twentieth Corps is coming up! Where do you want us, General Slocum?' },
+        { speaker: 'slocum', text: 'At the Morris farm, behind the ravine, General Williams, and quickly. The hospital there is packing.' },
+        { speaker: 'kilpatrick', text: 'My cavalry is here too! And dressed!', aside: '(Nine days before, the Confederate General Hampton had surprised General Judson Kilpatrick\'s camp at dawn, and Kilpatrick had left it in his underwear.)' },
       ],
     },
     {
@@ -271,9 +271,9 @@ export const BENTONVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5,
       lines: [
-        { speaker: 'bragg', text: 'I was hard pressed this morning, and asked for more men.' },
-        { speaker: 'hoke', text: 'We had just beaten them back, sir.' },
-        { speaker: 'bragg', text: 'Yes. I was hard pressed until then.' },
+        { speaker: 'bragg', text: 'The Yankees attacked us hard this morning, General Hoke, and I asked for more men.' },
+        { speaker: 'hoke', text: 'We had just beaten them back, General Bragg.' },
+        { speaker: 'bragg', text: 'Yes. It was hard until then.' },
         { speaker: 'mclaws', text: 'So that is why I have been marching through a swamp for two hours.', to: 'hoke' },
       ],
     },
@@ -282,10 +282,10 @@ export const BENTONVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn >= 6 && !!(unit(s, 'u_mitchell') || unit(s, 'u_vandever')),
       lines: [
-        { speaker: 'jcdavis', text: 'Morgan! There are rebels behind you!' },
+        { speaker: 'jcdavis', text: 'General Morgan! There are rebels behind you!' },
         { speaker: 'jdmorgan', text: 'I know it. There are rebels in front of me too. We take turns.' },
-        { speaker: 'jcdavis', text: 'How do you mean?' },
-        { speaker: 'jdmorgan', text: 'When they come from behind, we climb over the logs and fight them from the other side.', aside: "(They really did. Before the war he had been a sailor, lived through a mutiny, and spent two weeks in a lifeboat. This did not worry him much.)" },
+        { speaker: 'jcdavis', text: 'How do you mean, take turns?' },
+        { speaker: 'jdmorgan', text: 'When they come from behind, we climb over the logs and fight them from the other side.', aside: "(They really did. Before the war General James Morgan had been a sailor, lived through a mutiny, and spent two weeks in a lifeboat. This did not worry him much.)" },
       ],
     },
     {
@@ -293,8 +293,8 @@ export const BENTONVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 7,
       lines: [
-        { speaker: 'dhhill', text: 'We are in behind them. If anybody would come and help, we could take the lot.' },
-        { speaker: 'apstewart', text: 'I have sent to everybody.' },
+        { speaker: 'dhhill', text: 'If anybody would come and help my corps, General Stewart, we could get behind the Yankees and capture the lot.' },
+        { speaker: 'apstewart', text: 'I have asked everybody, General Hill.' },
         { speaker: 'dhhill', text: 'Then they are all on their way to help somebody else.' },
       ],
     },
@@ -304,7 +304,7 @@ export const BENTONVILLE: Scenario = {
       when: (s) => s.units.some((u) => u.side === 'confederate' && u.x === 5 && u.y === 8),
       lines: [
         { speaker: 'hardee', text: 'We have the Morris farm! Hold it until dark!' },
-        { speaker: 'slocum', text: 'That was my headquarters. My lunch is in there.' },
+        { speaker: 'slocum', text: 'The Morris farm is my headquarters. My lunch is in there.' },
       ],
     },
     {
@@ -312,8 +312,8 @@ export const BENTONVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 8,
       lines: [
-        { speaker: 'aswilliams', text: 'All of my Third Division is up now. They have marched since before daylight, and they would like to know who is responsible.' },
-        { speaker: 'slocum', text: 'Straight ahead, and to the left. And to the right.' },
+        { speaker: 'aswilliams', text: 'The last of my men are here now, General Slocum. They have marched since before daylight, and they would like to know who is responsible.' },
+        { speaker: 'slocum', text: 'General Johnston is, General Williams. He is straight ahead. And to the left. And to the right.' },
       ],
     },
     {
@@ -321,9 +321,9 @@ export const BENTONVILLE: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 10,
       lines: [
-        { speaker: 'johnston', text: 'How long until dark?' },
-        { speaker: 'hardee', text: 'An hour, sir. The smoke is so thick under the pines that some of them think it is dark already.' },
-        { speaker: 'johnston', text: 'Then once more. By tomorrow Sherman will be here with the rest of them.' },
+        { speaker: 'johnston', text: 'How long is it until dark, General Hardee?' },
+        { speaker: 'hardee', text: 'It is an hour, General Johnston. The smoke is so thick under the pines that some of them think it is dark already.' },
+        { speaker: 'johnston', text: 'Then attack once more, toward the Morris farm. By tomorrow General Sherman will be here with the rest of his army.' },
       ],
     },
     {
@@ -331,8 +331,8 @@ export const BENTONVILLE: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 4 && left(s, 'confederate') < 0.6,
       lines: [
-        { speaker: 'bate', text: 'I have two divisions, General, and together they would make a fair brigade.' },
-        { speaker: 'johnston', text: 'They have done more than I had any right to ask of them.' },
+        { speaker: 'bate', text: 'I have two divisions, General Johnston, and together they would make a fair brigade.' },
+        { speaker: 'johnston', text: 'Your men have done more than I had any right to ask of them.' },
       ],
     },
     {
@@ -340,7 +340,7 @@ export const BENTONVILLE: Scenario = {
       trigger: 'afterAction',
       when: (s) => s.turn > 3 && left(s, 'union') < 0.6,
       lines: [
-        { speaker: 'slocum', text: 'Did my message get to Sherman?' },
+        { speaker: 'slocum', text: 'Did my message get to General Sherman?' },
         { speaker: 'jcdavis', text: 'Which one? The one that says you need no help, or one of the others?' },
       ],
     },
@@ -348,11 +348,11 @@ export const BENTONVILLE: Scenario = {
 
   edge: {
     union: {
-      text: "Because Fort Fisher fell, Terry is marching up from the coast to meet Sherman, who needs fewer men to guard his wagons: Hunter's brigade of Baird's division is up with Davis.",
+      text: "Because the Union captured Fort Fisher, General Terry is marching up from the coast to meet General Sherman, who needs fewer men to guard his wagons: Colonel Morton Hunter's brigade is up with General Davis.",
       unit: { id: 'u_hunter', side: 'union', type: 'infantry', name: "Baird's 1st Brigade (Hunter)", leader: 'Col. Morton Hunter', x: 6, y: 9, hp: 80, order: at(6, 8, 2, 6) },
     },
     confederate: {
-      text: "Because Fort Fisher held, Wilmington is open, and there is bread for the trains that bring Hood's old army east: Brown's old division is in the woods with Bate.",
+      text: "Because Fort Fisher held, the port of Wilmington is open, and there is bread for the trains that bring General Hood's old army east: General John C. Brown's old division is in the woods with General Bate.",
       unit: { id: 'c_field', side: 'confederate', type: 'infantry', name: "Brown's Division (Field)", leader: 'Col. Hume Field', x: 11, y: 5, hp: 72, order: hidden(10, 6) },
     },
   },
@@ -360,16 +360,16 @@ export const BENTONVILLE: Scenario = {
   outro: {
     union: [
       { speaker: 'slocum', text: 'Tell General Sherman that it was a little more than cavalry.' },
-      { speaker: 'sherman', text: 'So I hear. I am bringing the rest of the army.' },
-      { speaker: 'narrator', text: 'Two days later a general named Mower asked for leave to make "a little reconnaissance," and nearly took the only bridge behind Johnston\'s army.' },
-      { speaker: 'sherman', text: 'Mower! Come back here!', to: 'mower' },
-      { speaker: 'mower', text: 'I was still reconnoitering, sir.', to: 'sherman' },
-      { speaker: 'narrator', text: 'Sherman later admitted that he should have let him go on. Johnston got away over the bridge that night. Five weeks later he surrendered, and the two of them were friends for the rest of their lives.' },
+      { speaker: 'sherman', text: 'So I hear, General Slocum. I am bringing the rest of the army.' },
+      { speaker: 'narrator', text: 'In the real battle the Union held on too. Two days later General Joseph Mower asked for leave to make "a little reconnaissance," and nearly captured the only bridge behind General Johnston\'s army.' },
+      { speaker: 'sherman', text: 'General Mower! Come back here!', to: 'mower' },
+      { speaker: 'mower', text: 'I was still reconnoitering, General Sherman.', to: 'sherman' },
+      { speaker: 'narrator', text: 'General Sherman later admitted that he should have let him go on. General Johnston got away over the bridge that night. Five weeks later he surrendered to Sherman, and the two of them were friends for the rest of their lives.' },
     ],
     confederate: [
-      { speaker: 'hardee', text: 'The road is ours, sir, and the farm.' },
-      { speaker: 'johnston', text: 'It is one half of Sherman. Tomorrow we shall meet the other.' },
-      { speaker: 'narrator', text: 'In the real battle Slocum held on until dark, and Sherman came up with the rest of his army the next day. It was the last great battle that the Army of Tennessee fought.' },
+      { speaker: 'hardee', text: 'The Yankees are beaten, General Johnston.' },
+      { speaker: 'johnston', text: 'That was one half of General Sherman\'s army. Tomorrow we shall meet the other.' },
+      { speaker: 'narrator', text: 'In the real battle General Slocum held on until dark, and General Sherman came up with the rest of his army the next day. It was the last great battle that the Army of Tennessee fought.' },
     ],
   },
 };
