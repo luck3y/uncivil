@@ -51,7 +51,7 @@ export function unitRow(state: GameState, unit: Unit): UnitRow {
   const fights = max >= min;
   const stats = UNIT_STATS[unit.type];
   const notes: string[] = [];
-  if (unit.guard) notes.push('On guard until it gets another order');
+  if (unit.guard) notes.push('On guard until it gets another order: attacks an enemy in range at the end of your turn');
   else if (unit.acted) notes.push('Done this turn');
   if (keepsTaking(state, unit)) notes.push('Goes on capturing until it gets another order');
   const stars = veteranStars(state, unit);

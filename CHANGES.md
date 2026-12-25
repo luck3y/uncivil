@@ -2,6 +2,10 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.7.5
+
+- A unit on guard attacks an enemy in range at the end of each of your turns, by itself, and stays on guard
+
 ## 0.6.2
 
 - Only the three campaigns of the Army of the Potomac can be played for now. The others, the Confederate ones and the whole war are coming soon. Every battle can still be fought by itself, from either side

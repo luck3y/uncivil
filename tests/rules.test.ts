@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { performAction } from '../src/engine/actions';
 import { backTo, momentOf, packState, unpackState } from '../src/engine/keep';
-import { attack, awaitsOrders, canCounter, capture, checkVictory, computeDamage, createGame, endTurn, forecast, keepsTaking, moveUnit, reachableTiles, shareLeft, STANDARD_RULES, strength, stunChance, targetsFrom } from '../src/engine/rules';
+import { attack, awaitsOrders, canCounter, capture, checkVictory, computeDamage, createGame, endTurn, forecast, guardTarget, keepsTaking, moveUnit, reachableTiles, shareLeft, STANDARD_RULES, strength, stunChance, targetsFrom } from '../src/engine/rules';
 import { TERRAIN, trapped, UNIT_STATS } from '../src/engine/data';
 import { nextAIAction } from '../src/engine/ai';
 import { BATTLES } from '../src/scenario/index';
@@ -414,6 +414,23 @@ describe('turns and winning', () => {
     performAction(t, { unitId: 'a', to: { x: 1, y: 1 }, then: 'capture' });
     expect(t.objectives[0].owner).toBe('union');
     expect(keepsTaking(t, the(t, 'a'))).toBe(false);
+  });
+
+  it('has a unit on guard attack whoever in range it hurts most, and stay on guard', () => {
+    const s = field(open(6), [u('a', 'union', 1, 1), u('strong', 'confederate', 2, 1), u('weak', 'confederate', 1, 2), u('far', 'confederate', 5, 1), u('b', 'union', 5, 0)]);
+    the(s, 'weak').hp = 20;
+    expect(guardTarget(s, the(s, 'a'))).toBeNull(); // not on guard
+    the(s, 'a').guard = true;
+    const target = guardTarget(s, the(s, 'a'))!;
+    const hurt = (id: string) => forecast(s, the(s, 'a'), the(s, id), { x: 1, y: 1 }).maxDamage;
+    expect(hurt(target.id)).toBe(Math.max(hurt('strong'), hurt('weak')));
+    performAction(s, { unitId: 'a', to: { x: 1, y: 1 }, then: 'attack', targetId: target.id, guard: true });
+    expect(the(s, 'a')).toMatchObject({ x: 1, y: 1, acted: true, guard: true });
+    expect(guardTarget(s, the(s, 'a'))).toBeNull(); // once a turn
+    // with nobody in range it stays quiet
+    the(s, 'b').guard = true;
+    the(s, 'far').x = 3;
+    expect(guardTarget(s, the(s, 'b'))).toBeNull();
   });
 
   it('keeps a unit on guard, in no need of orders, until it gets another', () => {

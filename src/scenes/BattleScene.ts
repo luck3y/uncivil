@@ -56,6 +56,7 @@ import {
   awayCount,
   raftIn,
   landingLeft,
+  guardTarget,
   keepsTaking,
   leavesMap,
   toBridge,
@@ -2351,7 +2352,7 @@ export class BattleScene extends Phaser.Scene {
         items.push({
           label: 'Guard',
           fn: () => this.finishHumanAction({ unitId: u.id, to: d, then: 'wait', guard: true }),
-          help: 'Stay here, on this turn and those after it, until you give the unit another order. It is not counted among the units still to act, and has a G on the map. It fires back as always.',
+          help: 'Stay here, on this turn and those after it, until you give the unit another order. Each time you end the turn, it attacks an enemy in range, if there is one. It is not counted among the units still to act, and has a G on the map.',
         });
       }
     }
@@ -2678,9 +2679,24 @@ export class BattleScene extends Phaser.Scene {
     }
   }
 
+  /** At the end of the side's turn, units on guard attack whoever is in range, and stay on guard. */
+  private async runGuards() {
+    for (const u of this.state.units.filter((v) => v.side === this.state.active && v.guard)) {
+      if (this.state.result) return;
+      // somebody may have fallen, or the guard itself, since the first one fired
+      const target = getUnit(this.state, u.id) && guardTarget(this.state, u);
+      if (!target) continue;
+      await this.execute({ unitId: u.id, to: { x: u.x, y: u.y }, then: 'attack', targetId: target.id, guard: true }, true);
+      if (this.ended()) return;
+      await this.wait(AI_PAUSE);
+    }
+  }
+
   /** At the end of the side's turn, units under marching orders that weren't given others march on. */
   private async runMarches() {
     if (this.controllers[this.state.active] !== 'human') return;
+    await this.runGuards();
+    if (this.ended()) return;
     for (const u of this.state.units.filter((v) => v.side === this.state.active && v.march && !v.acted)) {
       if (this.state.result) return;
       const goal = u.march!;

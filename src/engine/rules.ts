@@ -628,6 +628,14 @@ export function forecast(state: GameState, attacker: Unit, defender: Unit, from:
   return { minDamage, maxDamage, counterMax, canCounter: counterOk };
 }
 
+/** Whom a unit on guard attacks at the end of its side's turn, from where it stands: whoever in range it hurts most, and of those the one that answers least. Null with nobody in range. */
+export function guardTarget(state: GameState, u: Unit): Unit | null {
+  if (!u.guard || u.acted) return null;
+  const rated = targetsFrom(state, u, u).map((t) => ({ t, ...forecast(state, u, t, u) }));
+  rated.sort((a, b) => b.minDamage + b.maxDamage - a.minDamage - a.maxDamage || a.counterMax - b.counterMax);
+  return rated[0]?.t ?? null;
+}
+
 // ---------------------------------------------------------------------------
 // Actions
 // ---------------------------------------------------------------------------

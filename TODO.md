@@ -62,6 +62,8 @@ Questions that came up during the work, with what was chosen meanwhile. Nothing 
 
 - [ ] **Take out what belongs to the Civil War**, so that the core can serve games in other settings with art and sound of their own. As a piece of work of its own right before the next setting starts, probably Rome: a second one shows best where the line goes. To separate: the scenarios and the history, the two sides (`union` and `confederate` are all through the code), the kinds of units, the art and the sound, the dialog, and the color filters, which are fitted to this game's colors.
 
+- [ ] **Which target a unit picks** (luck3y). Work out each kind of unit's priorities from the targets it has: guns on guns or on a full brigade, sharpshooters on crews and officers, who is about to break, who holds an objective. For now a unit on guard attacks whoever it hurts most (`guardTarget` in `rules.ts`), and the computer weighs its attacks by rules of its own (`ai.ts`). One set of priorities could serve both.
+
 ## Testing
 
 - [ ] **More tests of the screens** (`e2e/`, with Playwright): the options, one by one. The others open every screen, and play battles (with a mouse, a controller and on a phone), a campaign battle from the map and back, and the tutorial, and save a video.

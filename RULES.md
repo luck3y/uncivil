@@ -19,7 +19,7 @@ Contents: [1. The basics](#1-the-basics) · [2. The turn](#2-the-turn) · [3. Th
 1. A battle lasts a set number of turns ([the battles](#14-the-battles)). In each, the side that goes first moves all of its units, then the other side.
 2. On its side's turn each unit may do one thing, in any order: move and then act, or act where it stands. Then it is done until the next turn.
 3. The acts are: attack, capture, an engineer's or an ambulance's work, wait, or guard.
-4. **Guard:** the unit stays where it is, on later turns too, until it gets another order. It fights back as usual, and is not counted among the units still to act.
+4. **Guard:** the unit stays where it is, on later turns too, until it gets another order. At the end of each of its side's later turns it attacks an enemy in range, if there is one: the one it would hurt most. It does not move for that, fights back as usual, and is not counted among the units still to act.
 5. **March:** a unit sent somewhere too far for one turn goes on by itself at the end of each of its side's turns. It halts if an enemy that can fight comes within 3 tiles.
 6. **Line of works:** engineers can be given a line to dig, to set spiked logs along, or to bridge. At the end of each of their side's turns they do one turn's work, or move on if there is none left beside them. They stop if an enemy that can fight is next to them, and move no further with one within 3 tiles.
 7. The last order can be taken back. The dice stay the same.

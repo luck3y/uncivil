@@ -12,7 +12,7 @@ export interface UnitAction {
   unitId: string;
   to: Point;
   then: 'attack' | 'capture' | 'wait' | 'work';
-  /** With 'wait': stay there on guard, on the turns after this one too. */
+  /** With 'wait': stay there on guard, on the turns after this one too. With 'attack': still on guard after it. */
   guard?: boolean;
   /** A unit's id, or crabTarget(id) for a giant crab. */
   targetId?: string;
@@ -100,8 +100,8 @@ export function performAction(state: GameState, action: UnitAction): ActionOutco
     if (done && action.work === 'mine') ctx = { kind: 'mine', unit };
   } else {
     wait(state, unit);
-    if (action.guard) unit.guard = true;
   }
+  if (action.guard) unit.guard = true;
 
   if (!state.result) events.push(...fireEvents(state, 'afterAction', ctx));
   const still = getUnit(state, unit.id);
