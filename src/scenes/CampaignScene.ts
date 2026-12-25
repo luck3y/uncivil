@@ -18,7 +18,7 @@ import { enlarge, phoneBar, phoneScreen, together, PHONE_BOTTOM, PHONE_TOP, type
 import { addAudioControls } from '../ui/musicToggle';
 import { drawWarMap, loadMaps, LAST, MAP_H, MAP_W, MARKER_FRAME, MARKERS_KEY, MARKERS_URL, type MapMarker, type MarkerState } from '../ui/warMap';
 import { campaignPages, frontPages, loadPictures, showPapers } from '../ui/newspaper';
-import { awardCampaign, campaignMedal, MAX_STARS, starsIn } from '../medals';
+import { awardCampaign, campaignMedal, MAX_STARS, starsIn, wonOrLost } from '../medals';
 import { averageStars, makeCampaignMedal, makeStars, makeWarMedal } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { lettering, GAME_H, GAME_W, INK, SIDE_COLORS } from '../ui/theme';
@@ -395,7 +395,7 @@ export class CampaignScene extends Phaser.Scene {
       const state: MarkerState = winner ?? (b === next ? 'next' : open.includes(b) ? 'open' : 'closed');
       const note = winner ? historyNote(b.id, winner) : '';
       const status = winner
-        ? `${c.side ? (winner === c.side ? '★ Won' : '✕ Lost') : `★ ${SIDE_COLORS[winner].name} victory`}${note ? ` ${note}` : ''}${b === shown ? '' : '\nClick to read about it'}`
+        ? `${c.side ? wonOrLost(c, b.id) : `★ ${SIDE_COLORS[winner].name} victory`}${note ? ` ${note}` : ''}${b === shown ? '' : '\nClick to read about it'}`
         : b === next
           ? past ? 'Next: click to go back to it' : 'Next'
           : open.includes(b)
@@ -462,13 +462,12 @@ export class CampaignScene extends Phaser.Scene {
     if (open.length > 1) body.push(`★ Choose your next battle: ${open.map((b) => `${b.title} in the ${theaterOf(b)}`).join(' or ')}. ${inWords('Click a gold marker')} on the map. This is ${next.title}.`);
     const before = lastFought(c, next);
     const last = before && c.results[before.id];
-    if (last) body.push(lookBack(before, c.side, last.winner));
     if (inMarch(c.plan)) body.unshift(`The Whole War: campaign ${WAR_ORDER[marching()!.side].indexOf(c.plan) + 1} of ${WAR_ORDER[marching()!.side].length}.`);
     const calendar = calendarNote(c, next);
     if (calendar) body.push(calendar);
-    body.push(c.side ? CAMPAIGN_STORY[next.id][c.side] : next.blurb, `${next.title}: ${conditions(next)}`); // named, since the page begins with the battle before
+    body.push(c.side ? CAMPAIGN_STORY[next.id][c.side] : next.blurb, `Conditions and Weather: ${conditions(next)}`); // how the battle before went is told on its own page
     const edge = campaignEdge(c, next);
-    if (edge) body.push(c.side ? `★ ${edge.text}` : `★ ${edge.unit.name} joins the ${SIDE_COLORS[edge.side].name} army, as a reward for that win.`);
+    if (edge) body.push(c.side ? `★ ${edge.text}` : `★ ${edge.unit.name} joins the ${SIDE_COLORS[edge.side].name} army, as a reward for winning the battle before.`);
     const veterans = veteranNote(c, next);
     if (veterans) body.push(veterans);
     const careers = careerNote(c, next);
@@ -482,7 +481,7 @@ export class CampaignScene extends Phaser.Scene {
       const { points } = standing(c);
       body.push(`Campaign points: Union ${points.union}, Confederate ${points.confederate}`);
     }
-    if (past) body = [lookBack(past, c.side, c.results[past.id].winner), c.side ? CAMPAIGN_STORY[past.id][c.side] : past.blurb, `${past.title}: ${conditions(past)}`, `${c.side ? 'You can fight it again.' : 'You can watch it again.'} ${this.againNote(c, past)}`];
+    if (past) body = [lookBack(past, c.side, c.results[past.id].winner), c.side ? CAMPAIGN_STORY[past.id][c.side] : past.blurb, `Conditions and Weather: ${conditions(past)}`, `${c.side ? 'You can fight it again.' : 'You can watch it again.'} ${this.againNote(c, past)}`];
     const story = this.text(SX + 26, TOP, body.join('\n\n'), 18).setWordWrapWidth(SW - 52);
     const ROOM = phone ? PHONE_BOTTOM - 116 - TOP - (past || (waiting?.campaign && waiting.id === next.id) ? 94 : 0) : past ? 372 : 430;
     for (const size of phone ? [21, 20] : [19, 18, 17, 16]) if (story.setFontSize(size).setLineSpacing(size > 17 ? 3 : 1).height <= ROOM) break;

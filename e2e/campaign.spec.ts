@@ -27,8 +27,8 @@ const firstBattle = async (game: Game) => {
   await game.sees('VICTORY');
   await game.press('Continue campaign');
   await game.at('campaign');
-  await game.sees(/Fort Sumter was a victory\. It went differently in the real war, where the Confederates won\./);
-  await game.sees(/First Bull Run: From morning to late afternoon\. Usual for July/);
+  await game.sees(/Conditions and Weather: From morning to late afternoon\. Usual for July/);
+  expect(await game.shows(/Fort Sumter was a victory/)).toBe(false); // that is on its own page
 };
 
 test('a battle of a campaign is fought from its map, and the campaign goes on to the next', { tag: '@smoke' }, async ({ game }) => {
@@ -45,7 +45,9 @@ test('a battle of a campaign is fought from its map, and the campaign goes on to
     return { x: zone.x, y: zone.y };
   });
   await game.clickAt(marker.x, marker.y);
-  await game.sees(/Fort Sumter: Starts before dawn .* there may be heavy rain later in the battle/);
+  await game.sees(/Fort Sumter was a victory\. It went differently in the real war, where the Confederates won\./);
+  await game.sees(/Conditions and Weather: Starts before dawn .* there may be heavy rain later in the battle/);
+  await game.sees(/[★☆]{3} Won, [123] of 3 stars/); // on the label under the mouse
   for (const way of ['What the papers said', 'Fight it again']) await game.sees(way);
   expect(await game.shows('March to battle')).toBe(false);
   await game.press('What the papers said');

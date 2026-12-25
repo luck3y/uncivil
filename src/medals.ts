@@ -114,6 +114,12 @@ export const starsIn = (c: Campaign, battle: string): number | null => {
   return r.winner === c.side ? score(battle, c.side, r, c.annihilation).stars : 0;
 };
 
+/** How a battle that the player led a side in came out, for its label on the map: "★★☆ Won, 2 of 3 stars". */
+export function wonOrLost(c: Campaign, battle: string): string {
+  const stars = starsIn(c, battle);
+  return stars ? `${'★'.repeat(stars)}${'☆'.repeat(MAX_STARS - stars)} Won, ${stars} of ${MAX_STARS} stars` : '✕ Lost';
+}
+
 const KEY = 'uncivil.medals';
 const SIDES: Side[] = ['union', 'confederate'];
 const medals: Record<string, Medal> = {};

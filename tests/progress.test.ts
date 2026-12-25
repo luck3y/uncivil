@@ -3,7 +3,7 @@ import { nextPlan, answerRuleNews, campaignOf, finishedAs, getCampaign, inMarch,
 import { packState } from '../src/engine/keep';
 import { createGame, STANDARD_RULES } from '../src/engine/rules';
 import type { Side } from '../src/engine/types';
-import { awardCampaign, awardMedal, campaignMedal, goalsFor, honorFor, medalCount, medalFor, medalsSavedElsewhere, replaceMedals, savedMedals, starsFor } from '../src/medals';
+import { awardCampaign, awardMedal, campaignMedal, goalsFor, honorFor, medalCount, medalFor, medalsSavedElsewhere, replaceMedals, savedMedals, starsFor, wonOrLost } from '../src/medals';
 import { addProfile, badName, currentProfile, putBattleAside, removeProfile, setProfile } from '../src/profiles';
 import { reloadCampaign } from '../src/campaign';
 import { reloadMedals } from '../src/medals';
@@ -290,6 +290,17 @@ describe('saved progress', () => {
     expect(ruleNews()?.rules).toEqual(['dismount']); // Contested ground was turned off, or never wanted
     answerRuleNews(true);
     expect(getCampaign()!.advanced).toEqual(['reprisal', 'dismount']);
+  });
+
+  it('says on the map how many stars a battle was won with', () => {
+    const said = (winner: Side, left: number) => {
+      const r = { ...won(winner), left: { union: left, confederate: left } };
+      replaceCampaign({ current: 'potomac-1', all: { 'potomac-1': { side: 'union', results: { 'bull-run-1861': r }, annihilation: false, advanced: [] } } });
+      return wonOrLost(getCampaign()!, 'bull-run-1861');
+    };
+    const [two, three] = goalsFor('bull-run-1861', 'union')!;
+    expect([(two - 1) / 100, two / 100, three / 100].map((left) => said('union', left))).toEqual(['★☆☆ Won, 1 of 3 stars', '★★☆ Won, 2 of 3 stars', '★★★ Won, 3 of 3 stars']);
+    expect(said('confederate', 1)).toBe('✕ Lost');
   });
 
   it('takes up what another tab has saved', () => {

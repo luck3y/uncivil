@@ -6,6 +6,7 @@ import type { Side } from '../engine/types';
 import { battlesIn, planOf, plansFor, spanOf, WAR, WAR_ORDER, type Plan } from '../scenario/campaigns';
 import { HANDOVERS } from '../scenario/openings';
 import { comingSoon } from '../scenario/openPlans';
+import { wonOrLost } from '../medals';
 import { unfinishedBattle } from '../saves';
 import { dropBattle } from './resume';
 import { playOpening } from '../ui/interlude';
@@ -212,14 +213,15 @@ export class CampaignsScene extends Phaser.Scene {
     const all = getAdvanced().includes('allbattles');
     const mine = battlesIn(this.picked);
     const open = locked || !step ? [] : now ? openBattles(now) : openIn(step, {});
+    const parts = this.picked === WAR ? WAR_ORDER[this.side].map(campaignOf) : [c];
     const markers: MapMarker[] = mine.flatMap((b) => {
       const winner = c?.results[b.id]?.winner;
       const state: MarkerState = winner ?? (open.includes(b) ? 'open' : 'closed');
       if (state === 'closed' && !all && !(locked && b === mine[0])) return []; // a locked campaign shows where it begins
-      const says = winner ? (c.side ? (winner === c.side ? '★ Won' : '✕ Lost') : `★ ${SIDE_COLORS[winner].name} victory`) : state === 'open' ? 'Can be fought next' : locked && b === mine[0] ? 'Begins here, once it is open' : 'To come';
+      // in the whole war each campaign has its own rules, which the stars depend on
+      const says = winner ? (c.side ? wonOrLost(parts.find((p) => p?.results[b.id]) ?? c, b.id) : `★ ${SIDE_COLORS[winner].name} victory`) : state === 'open' ? 'Can be fought next' : locked && b === mine[0] ? 'Begins here, once it is open' : 'To come';
       return [{ id: b.id, label: `${b.title}, ${b.date}\n${says}`, state, theater: theaterOf(b), last: !!winner && (now ?? c).order.at(-1) === b.id }];
     });
-    const parts = this.picked === WAR ? WAR_ORDER[this.side].map(campaignOf) : [c];
     const routes = parts.flatMap((p) => (p ? (['East', 'West'] as const).map((t) => p.order.filter((id) => theaterOf(mine.find((b) => b.id === id)!) === t)) : []));
     drawWarMap(this, x, y, markers, routes, this.lens ?? undefined, { key: `${this.picked}:${c?.order.length ?? '-'}:list`, ids: planOf(this.picked).battles, map: planOf(this.picked).map });
   }
