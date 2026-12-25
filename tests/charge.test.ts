@@ -2,7 +2,7 @@
 import { expect, it } from 'vitest';
 import { moveOf } from '../src/engine/bonus';
 import { performAction } from '../src/engine/actions';
-import { attack, attackRange, endTurn, forecast, inCannonade } from '../src/engine/rules';
+import { attack, attackRange, endTurn, forecast, inCannonade, targetsFrom } from '../src/engine/rules';
 import { BATTLES } from '../src/scenario/index';
 import { field, the, u } from './field';
 
@@ -47,4 +47,12 @@ it('in a cannonade the guns reach farther and stun whoever they hit, on their ow
   s.turn = 2;
   expect(reach()).toBe(far - 1);
   expect(inCannonade(s, the(s, 'guns'))).toBe(false);
+});
+
+it('guns on the road cannot fire until they are there', () => {
+  const s = field(['.......'], [u('guns', 'union', 0, 0, 'artillery'), u('foe', 'confederate', 3, 0)], { hitched: { units: ['guns'], from: 1, until: 2 } });
+  const targets = () => targetsFrom(s, the(s, 'guns'), the(s, 'guns')).length;
+  expect(targets()).toBe(0);
+  s.turn = 3;
+  expect(targets()).toBe(1);
 });

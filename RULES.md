@@ -458,7 +458,7 @@ A random battle starts before dawn, at dawn, in the morning, at noon, in the aft
 | Fort Sanders | Dark until turn 3: fire from more than 1 tile away does 40% less. The Confederates cannot break while reinforcements are still to come |
 | Olustee | Night on turn 11: fire from more than 1 tile away does 40% less |
 | The Wilderness | Night on turn 7: fire from more than 1 tile away does 40% less. The woods are dry, and can catch fire. Neither side can break while reinforcements are still to come |
-| Spotsylvania | Night on turn 14: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |
+| Spotsylvania | Night on turn 14: fire from more than 1 tile away does 40% less. Second Corps Guns (Page) cannot fire on turns 5 to 7. A bayonet charge on turns 5 and 6, by Wright's 2nd Brigade (Upton): 1 tile farther, 25% more damage to the next tile, and no return fire from there. A bayonet charge on turns 7 and 8, by Barlow's 1st Brigade (Miles) and Barlow's 4th Brigade (Brooke): 1 tile farther, 25% more damage to the next tile, and no return fire from there. A bayonet charge on turns 8 and 9, by Gordon's Georgians (Evans) and Gordon's Virginians (Hoffman): 1 tile farther, 25% more damage to the next tile, and no return fire from there. The Union cannot break while reinforcements are still to come |
 | New Market | Rain from turn 5: return fire, and fire from more than 1 tile away, does 20% less. The Union cannot break while reinforcements are still to come |
 | Resaca | Night on turn 12: fire from more than 1 tile away does 40% less |
 | Cold Harbor | Night on turns 5 and 15: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |

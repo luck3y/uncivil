@@ -746,6 +746,7 @@ Nobody won the real battle, so here either side can win by taking a place.
 
 - **Union** wins by capturing Spotsylvania Court House, or by breaking the Confederate army (below 10%).
 - **Confederates** win by holding Spotsylvania Court House through turn 14, by capturing Piney Branch Church, or by breaking the Union army (below 10%, after turn 4).
+- Bayonet charges: Upton's brigade on turns 5 and 6, Miles's and Brooke's on 7 and 8, and Gordon's Georgians and Virginians on 8 and 9. The Confederate guns in the Mule Shoe cannot fire on turns 5 to 7 (`hitched` in the scenario), because Lee sent them away for a night.
 - Coehorn mortars come up with Hancock, and Confederate engineers can dig a second line behind the Mule Shoe.
 
 #### Cold Harbor

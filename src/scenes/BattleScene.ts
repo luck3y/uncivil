@@ -43,6 +43,7 @@ import {
   flankers,
   spent,
   inCannonade,
+  isHitched,
   stunChance,
   forecast,
   getUnit,
@@ -3708,6 +3709,7 @@ export class BattleScene extends Phaser.Scene {
       const volleys = volleysLeft(this.state, focus);
       const charge = chargeOf(this.state, focus);
       if (charge) out.push(`Bayonet charge to turn ${charge.until}: 1 tile farther, +${Math.round(charge.more * 100)}% damage to the next tile, and no counterattack from there`);
+      if (isHitched(this.state, focus)) out.push(`On the road, hitched to the horses: cannot fire before turn ${this.state.scenario.hitched!.until + 1}`);
       if (inCannonade(this.state, focus)) out.push(`The great cannonade, to turn ${this.state.scenario.cannonade!.until}: +1 range, and every hit stuns`);
       if (throwsRocks(this.state, focus)) out.push(`Out of cartridges, throws rocks to turn ${this.state.scenario.rocks!.until}: half damage, and only up close`);
       else if (volleys === 0) out.push(`Out of ammunition: ${UNIT_STATS[focus.type].guns ? 'cannot fight' : 'half damage, and only up close'}`);

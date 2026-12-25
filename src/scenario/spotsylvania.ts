@@ -66,6 +66,14 @@ export const SPOTSYLVANIA: Scenario = {
   nights: [14],
   routThreshold: { union: 0.1, confederate: 0.1 },
   noRoutWhileWaiting: ['union'],
+  // Real: Upton's men on May 10 and Barlow's on May 12 ran at the trench with nothing to fire, Gordon's threw them out of the Mule Shoe again,
+  // and Lee had sent the guns at its tip away for the night. They came back just in time to be captured.
+  charges: [
+    { from: 5, until: 6, units: ['u_upton'], more: 0.25 },
+    { from: 7, until: 8, units: ['u_miles', 'u_brooke'], more: 0.25 },
+    { from: 8, until: 9, units: ['c_evans', 'c_hoffman'], more: 0.25 },
+  ],
+  hitched: { units: ['c_page'], from: 5, until: 7 },
   objectives: [
     { id: 'courthouse', name: 'Spotsylvania Court House', x: 14, y: 12, owner: 'confederate', capturedBy: 'union' },
     { id: 'church', name: 'Piney Branch Church', x: 1, y: 1, owner: 'union', capturedBy: 'confederate' },
@@ -172,12 +180,14 @@ export const SPOTSYLVANIA: Scenario = {
       "You are Lt. Gen. Ulysses S. Grant. General Robert E. Lee was faster than you, and now his trench stands between you and the crossroads at Spotsylvania Court House, on the way to Richmond.",
       "Maj. Gen. Gouverneur Warren's men, on the left of the map, are worn out from the Wilderness. Maj. Gen. Ambrose Burnside's corps comes down the Fredericksburg Road, on the right, on turn 2, and Maj. Gen. Winfield Hancock's from the north on turn 4.",
       "The Mule Shoe is the bulge in the middle of Lee's trench, and its tip can be attacked from three sides. One brigade alone may get in. It takes many to stay in.",
+      "Col. Emory Upton's brigade charges on turns 5 and 6, without stopping to shoot, and two of General Hancock's do on turns 7 and 8. Lee's cannon in the Mule Shoe cannot fire on turns 5 to 7, because he is sending them away.",
       'VICTORY: If your infantry captures Spotsylvania Court House (which takes two or more turns), or you break the Confederate army (reduce it below 10% strength), then you have won.',
       'DEFEAT: If you lose Piney Branch Church, behind you at the top left of the map, or fail to win within 14 turns, or fall below 10% strength after turn 4, then you will lose.',
     ],
     confederate: [
       "You are General Robert E. Lee. Your army got to Spotsylvania Court House first. Hold the trench in front of it, from Laurel Hill on the left of the map around the Mule Shoe, the bulge in the middle.",
       "Keep Brig. Gen. John Gordon's brigades in reserve inside the Mule Shoe, and send them to wherever the line breaks. Two more brigades come up the road from the south on turn 5.",
+      "The cannon in the Mule Shoe cannot fire on turns 5 to 7, while they are on the road. Have Gordon's men close behind the trench then: on turns 8 and 9 two of his brigades charge with the bayonet.",
       "Do not forget the right side of the map. Maj. Gen. Ambrose Burnside's Union corps comes down the Fredericksburg Road on turn 2, and hardly anybody is there to stop it.",
       "VICTORY: If you hold Spotsylvania Court House for 14 turns, or your infantry captures Piney Branch Church (which takes two or more turns), or you break the Union army (reduce it below 10% strength after turn 4), then you have won.",
       'DEFEAT: If you lose Spotsylvania Court House, or fall below 10% strength, then Grant is between you and Richmond and you will lose.',
@@ -210,7 +220,7 @@ export const SPOTSYLVANIA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'union' && s.turn === 5 && !!unit(s, 'u_upton'),
       lines: [
-        { speaker: 'upton', text: 'We attack the Mule Shoe, the bulge in the rebel trench, in four lines, one behind the other. Load your muskets, but leave off the caps, so that they cannot fire yet. Nobody stops to shoot, and nobody stops to help a friend. Run!', places: ['The Mule Shoe'] },
+        { speaker: 'upton', text: 'We attack the Mule Shoe, the bulge in the rebel trench, in four lines, one behind the other. Load your muskets, but leave off the caps, so that they cannot fire yet. Nobody stops to shoot, and nobody stops to help a friend. Run!', places: ['The Mule Shoe'], units: ['u_upton'], aside: "(On turns 5 and 6 Upton's brigade can go 1 tile farther, does 25% more damage to whoever is beside it, and gets no fire back.)" },
         { speaker: 'grant', text: 'If Colonel Upton can break into that trench with twelve regiments, then I will try it with a whole corps.', to: 'meade' },
       ],
     },
@@ -219,7 +229,7 @@ export const SPOTSYLVANIA: Scenario = {
       trigger: 'turnStart',
       when: (s) => s.active === 'confederate' && s.turn === 5,
       lines: [
-        { speaker: 'relee', text: 'I think that the Yankees are leaving. General Ewell, take the cannon out of the Mule Shoe tonight, so that we can follow them.', to: 'ewell', places: ['The Mule Shoe'] },
+        { speaker: 'relee', text: 'I think that the Yankees are leaving. General Ewell, take the cannon out of the Mule Shoe tonight, so that we can follow them.', to: 'ewell', places: ['The Mule Shoe'], units: ['c_page'], aside: "(On turns 5 to 7 Page's guns are hitched to their horses, and cannot fire.)" },
         { speaker: 'ewell', text: 'All of them, sir? It is raining, and my men hear something moving in front of us.', to: 'relee' },
         { speaker: 'narrator', text: 'What they hear is twenty thousand men, finding their places in the dark.' },
       ],
@@ -230,7 +240,8 @@ export const SPOTSYLVANIA: Scenario = {
       when: (s) => s.active === 'union' && s.turn === 6,
       lines: [
         { speaker: 'grant', text: 'Tell the government in Washington that I propose to fight it out on this line, if it takes all summer.' },
-        { speaker: 'meade', text: "General Hancock's corps attacks the Mule Shoe at half past four, as soon as a man can see his hand.", to: 'grant', places: ['The Bloody Angle'] },
+        // that they heard the guns leave is made up
+        { speaker: 'meade', text: "General Hancock's corps attacks the Mule Shoe at half past four, as soon as a man can see his hand. Our pickets have heard wheels in there all night. We think that the rebels are taking their cannon away.", to: 'grant', places: ['The Bloody Angle'], aside: "(On turns 7 and 8 Miles's and Brooke's brigades charge with the bayonet. The cannon in the Mule Shoe cannot fire before turn 8.)" },
       ],
     },
     {
@@ -246,11 +257,11 @@ export const SPOTSYLVANIA: Scenario = {
     {
       id: 'lee_rear',
       trigger: 'turnStart',
-      when: (s) => s.active === 'confederate' && s.turn === 7,
+      when: (s) => s.active === 'confederate' && s.turn === 8 && !!(unit(s, 'c_evans') || unit(s, 'c_hoffman')),
       lines: [
         { speaker: 'gordon', text: 'General Lee, you shall not lead my men into the Mule Shoe yourself. No man can do that, sir. Is it necessary, boys?', to: 'relee' },
         { speaker: 'narrator', text: '"No, no! Lee to the rear!" A sergeant takes his horse by the bridle, and leads him back.' },
-        { speaker: 'gordon', text: 'Forward! Guide right!' },
+        { speaker: 'gordon', text: 'Forward! Guide right! Throw them out of the Mule Shoe with the bayonet!', places: ['The Mule Shoe'], units: ['c_evans', 'c_hoffman'], aside: "(On turns 8 and 9 Evans's and Hoffman's brigades can go 1 tile farther, do 25% more damage to whoever is beside them, and get no fire back.)" },
       ],
     },
     {

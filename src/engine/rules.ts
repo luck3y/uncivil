@@ -460,6 +460,7 @@ export const canFireAt = (state: GameState, unit: Unit, from: Point, to: Point):
 export function attackRange(state: GameState, unit: Unit, from: Point, blind = true): { min: number; max: number } {
   const s = UNIT_STATS[unit.type];
   if (state.scenario.unarmed?.includes(unit.id)) return { min: 1, max: 1 };
+  if (isHitched(state, unit)) return { min: 1, max: 0 };
   // in torrential rain nobody sees as far
   const less = isHarsh(state) ? 1 : 0;
   if (isMortar(state, unit)) return { ...MORTAR_RANGE, max: MORTAR_RANGE.max - less };
@@ -591,6 +592,12 @@ export const dugIn = (state: GameState, u: Point): boolean => DUG_IN.includes(te
 
 /** One reprisal a turn (advanced rules): it has fired back already, and whoever attacks it now gets off free. */
 export const spent = (state: GameState, u: Unit): boolean => !!u.replied && hasRule(state, 'reprisal') && !dugIn(state, u) && !isBoat(u) && !standsFirm(state, u);
+
+/** Whether these guns are on the road behind their horses this turn, and cannot fire (Scenario.hitched). */
+export function isHitched(state: GameState, u: Pick<Unit, 'id'>): boolean {
+  const { hitched } = state.scenario;
+  return !!hitched && state.turn >= hitched.from && state.turn <= hitched.until && hitched.units.includes(u.id);
+}
 
 /** Whether these guns are part of a great cannonade now (Scenario.cannonade). */
 export function inCannonade(state: GameState, u: Pick<Unit, 'side' | 'type'>): boolean {
