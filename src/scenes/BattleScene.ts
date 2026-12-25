@@ -7,7 +7,7 @@ import { WORK_HELP, WORK_LABEL, workOptions, type WorkKind } from '../engine/wor
 import { mapTexture } from '../ui/mapart';
 import { MAX_CRABS, canHitCrab, crabAlive, crabAt, crabById, crabDistance, crabMiddle, crabsInReach, crabTiles, crabTurn, inSmash, liveCrabs, spawnCrab, CRAB_HIT, CRAB_HIT_LUCK, CRAB_HP, CRAB_MISSILE, CRAB_MOVE, CRAB_SIZE, CRAB_SMASH, CRAB_SMASH_LUCK, FIRE_DAMAGE, LASER_DAMAGE, type Burn, type Crab, type CrabHit, type CrabTurn } from '../engine/crab';
 import { crabAnims, COMMANDER_BACK_TO_WAR, COMMANDER_CRAB_GONE, COMMANDER_RUDE_CRAB, crabClaimHeadline, crabClaimStory, crabWitnesses, CRAB_CLAIM_DECKS, crabHeadline, crabStory, CRAB_DECKS, crabLook, pick, COMMANDER_CRAB_LINES, CRAB_ZAP, ZAP, CRAB_CHARGING, CRAB_FIRING, CRAB_FX, CRAB_LASER_POSE, LASER_POSE_SCALE, CRAB_DYING, CRAB_TRIUMPH, CRAB_VOICE, crabVoice, CRAB_FACE, CRAB_FRAME, CRAB_KEY, CRAB_LINES, CRAB_POSE, CRAB_SPEAKER, risingSpeech, verseMs } from '../ui/crab';
-import { besideOrdnance, isOut, volleysLeft, VOLLEYS } from '../engine/ammo';
+import { besideOrdnance, isOut, throwsRocks, volleysLeft, VOLLEYS } from '../engine/ammo';
 import { nextAIAction, settlePlans } from '../engine/ai';
 import { planHolds, planOf } from '../engine/plans';
 import { historicalEnding, historicalMove, historicalTime, nextHistoricalAction, type HistoricalMove } from '../engine/history';
@@ -250,6 +250,8 @@ const SHELL_MS = 380; // artillery shell flight
 interface Shooter {
   type: UnitType;
   power: number; // 0-1
+  /** It has only rocks to throw (throwsRocks). */
+  rocks?: boolean;
 }
 
 /** With both armies below this share of their strength, it was a costly battle: about one in five, played by the computer. */
@@ -1606,8 +1608,8 @@ export class BattleScene extends Phaser.Scene {
     const target = action.targetId ? getUnit(this.state, action.targetId) : undefined;
     const targetPos = target ? { x: target.x, y: target.y } : null;
     // strengths before the exchange: both sides fire at full voice
-    const shooter = { type: unit.type, power: unit.hp / 100 };
-    const defender = target ? { type: target.type, power: target.hp / 100 } : shooter;
+    const shooter: Shooter = { type: unit.type, power: unit.hp / 100, rocks: throwsRocks(this.state, unit) };
+    const defender = target ? { type: target.type, power: target.hp / 100, rocks: throwsRocks(this.state, target) } : shooter;
     const struck = crabIdOf(action.targetId);
     const crabBefore = struck !== null ? crabById(this.state, struck) ?? null : null;
     const outcome = this.doStep('a', () => performAction(this.state, action), action);
@@ -3052,10 +3054,11 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** The flash and smoke of one side's fire, and where it strikes. */
-  private showFire(type: UnitType, from: Point, to: Point) {
+  private showFire({ type, rocks }: Shooter, from: Point, to: Point) {
     const [ax, ay, bx, by] = [centerX(from.x), centerY(from.y), centerX(to.x), centerY(to.y)];
     const angle = Math.atan2(by - ay, bx - ax);
     const ahead = (d: number): [number, number] => [ax + Math.cos(angle) * d, ay + Math.sin(angle) * d];
+    if (rocks) return this.throwRocks(ax, ay, bx, by);
     if (type === 'cavalry') return playEffect(this, 'sabers', (ax + bx) / 2, (ay + by) / 2, { grow: 1.25 });
     const guns = UNIT_STATS[type].guns;
     playEffect(this, guns ? 'cannon' : 'volley', ...ahead(guns ? 38 : 30), { angle, scale: type === 'artillery' || type === 'mortar' ? 1 : type === 'sharpshooter' ? 0.55 : 0.85 });
@@ -3064,12 +3067,29 @@ export class BattleScene extends Phaser.Scene {
     this.time.delayedCall(90, () => playEffect(this, wet ? 'splash' : 'dirt', bx, by + 8, { scale: 0.9 }));
   }
 
+  /** Rocks from one unit at the next, each with a throw of its own. */
+  private throwRocks(ax: number, ay: number, bx: number, by: number) {
+    for (let i = 0; i < 7; i++) {
+      const [sx, sy, ex, ey] = [ax + Phaser.Math.Between(-12, 12), ay + Phaser.Math.Between(-10, 10), bx + Phaser.Math.Between(-14, 14), by + Phaser.Math.Between(-6, 14)];
+      const high = Phaser.Math.Between(16, 34);
+      const rock = this.add.rectangle(sx, sy, 6, 5, i % 2 ? 0x8d8578 : 0x6d655a).setStrokeStyle(1, 0x26211a).setDepth(41);
+      this.tweens.add({
+        targets: rock,
+        angle: 360,
+        delay: i * 45,
+        duration: 280,
+        onUpdate: (tw: Phaser.Tweens.Tween) => rock.setPosition(sx + (ex - sx) * tw.progress, sy + (ey - sy) * tw.progress - Math.sin(tw.progress * Math.PI) * high),
+        onComplete: () => rock.destroy(),
+      });
+    }
+  }
+
   private async animateAttack(from: Point, to: Point, damage: number, counter: number, attacker: Shooter, defender: Shooter) {
     // a shell from field guns; sharpshooters' bullets fly straight like a volley
     const indirect = UNIT_STATS[attacker.type].indirect && UNIT_STATS[attacker.type].guns;
     const g = this.add.graphics().setDepth(40);
     const art = hasEffects(this);
-    this.showFire(attacker.type, from, to);
+    this.showFire(attacker, from, to);
     if (indirect) {
       // shell arc: a mortar's goes up much higher, and takes longer over it
       const lobbed = attacker.type === 'mortar';
@@ -3093,7 +3113,7 @@ export class BattleScene extends Phaser.Scene {
       sfx.play((s, t) => s.explosion(t));
       playEffect(this, 'explosion', ex, ey);
     } else {
-      sfx.play((s, t) => s.strike(t, attacker.type, attacker.power));
+      sfx.play((s, t) => (attacker.rocks ? s.rocks(t) : s.strike(t, attacker.type, attacker.power)));
       if (!art) g.lineStyle(3, 0xfff1b0, 0.9).lineBetween(centerX(from.x), centerY(from.y), centerX(to.x), centerY(to.y));
       await this.wait(120);
     }
@@ -3106,9 +3126,9 @@ export class BattleScene extends Phaser.Scene {
     this.shake(120, 0.003);
     await this.wait(300);
     if (counter > 0) {
-      sfx.play((s, t) => s.strike(t, defender.type, defender.power));
+      sfx.play((s, t) => (defender.rocks ? s.rocks(t) : s.strike(t, defender.type, defender.power)));
       g.clear();
-      this.showFire(defender.type, to, from);
+      this.showFire(defender, to, from);
       if (!art) g.lineStyle(3, 0xfff1b0, 0.9).lineBetween(centerX(to.x), centerY(to.y), centerX(from.x), centerY(from.y));
       this.popText(centerX(from.x), centerY(from.y) - 12, `-${counter}%`, '#ff6b5a');
       await this.wait(300);
@@ -3622,7 +3642,7 @@ export class BattleScene extends Phaser.Scene {
         out.push(this.selected.name);
         out.push(`  vs ${target.name}`);
         out.push(`Damage: ${f.minDamage}–${f.maxDamage}% (target has ${target.hp}%)`);
-        if (isOut(this.state, { ...this.selected, ...this.dest })) out.push('Bayonets only: half damage');
+        if (isOut(this.state, { ...this.selected, ...this.dest })) out.push(`${throwsRocks(this.state, this.selected) ? 'Rocks' : 'Bayonets'} only: half damage`);
         const flank = Math.min(FLANK_MAX, flankers(this.state, this.selected, target).length);
         if (flank && FLANK_BONUS) out.push(`Flanked by ${flank} unit${flank > 1 ? 's' : ''}: +${Math.round(flank * FLANK_BONUS * 100)}%`);
         out.push(f.canCounter ? `Counterattack: up to ${f.counterMax}%${hasRule(this.state, 'reprisal') && standsFirm(this.state, target) ? ' (stands firm)' : ''}` : target.stunned || target.shaken ? 'No counterattack: it is stunned' : spent(this.state, target) ? 'No counterattack: it has fired back already' : 'No counterattack');
@@ -3684,7 +3704,8 @@ export class BattleScene extends Phaser.Scene {
       else if (hazeNow(this.state)) out.push(`Hard to see: -${Math.round(hazeNow(this.state) * 100)}% damage beyond the next tile`);
       if (isHarsh(this.state)) out.push('Torrential rain: shoots 1 tile less far, and fields cost 1 more');
       const volleys = volleysLeft(this.state, focus);
-      if (volleys === 0) out.push(`Out of ammunition: ${UNIT_STATS[focus.type].guns ? 'cannot fight' : 'half damage, and only up close'}`);
+      if (throwsRocks(this.state, focus)) out.push(`Out of cartridges, throws rocks to turn ${this.state.scenario.rocks!.until}: half damage, and only up close`);
+      else if (volleys === 0) out.push(`Out of ammunition: ${UNIT_STATS[focus.type].guns ? 'cannot fight' : 'half damage, and only up close'}`);
       if (volleys !== null && volleys < VOLLEYS[focus.type]! && besideOrdnance(this.state, focus.side, focus)) out.push('More ammunition next turn, from the wagons beside it');
       if (!firing && spent(this.state, focus)) out.push('Has fired back, and cannot again this turn');
       if (focus.stunned) out.push('Stunned by the mine: cannot fire back or act');
@@ -4790,7 +4811,7 @@ export class BattleScene extends Phaser.Scene {
   /** A unit's strike at a crab, and the crab snapping back. */
   private async animateCrabHit(from: Point, c: Crab, hit: CrabHit, type: UnitType) {
     const spot = crabTiles(c).reduce((a, b) => (manhattan(b, from) < manhattan(a, from) ? b : a));
-    this.showFire(type, from, spot);
+    this.showFire({ type, power: 1 }, from, spot);
     sfx.play((so, t) => (UNIT_STATS[type].guns ? so.cannon(t, 0.2) : so.strike(t, type, 1)));
     await this.wait(150);
     this.crabPose(c, CRAB_POSE.hurt, 350);

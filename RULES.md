@@ -165,7 +165,7 @@ What else applies, multiplied together:
 - A unit in a crater or a ditch is hit 30% harder by anyone who is not in one too, among spiked logs 20%, and in stumps and wire 10%. A ditch is not a trench: it is dug in front of a fort, and whoever is in it is stuck below the people shooting. A trench is dug to fight from, and is called earthworks here, with 3 stars.
 - Guns hit a target 15% harder if it is within 4 tiles of a friendly [Signal Corps](#signal-corps) unit on a hill or in a fort, which watches the fall of their shot.
 - The commanders of both units (see 8), the veteran stars of both (see 12), and the difficulty (see 13).
-- Flanking, and lack of ammunition, under those optional rules (see 11).
+- Flanking, and lack of ammunition, under those optional rules (see 11). Jackson's men at the Deep Cut run out of cartridges at Second Bull Run without that rule too.
 - The [weather](#weather).
 - Darkness, night, the storms that belong to a battle, and a ship's extra armor, in [some battles](#conditions-of-single-battles).
 
@@ -435,7 +435,7 @@ A random battle starts before dawn, at dawn, in the morning, at noon, in the aft
 | Memphis | A battle of ships: ships count toward when a side breaks |
 | Gaines's Mill | The Confederates cannot break while reinforcements are still to come |
 | Malvern Hill | Night on turns 10 to 12: fire from more than 1 tile away does 40% less. 2 ships can fire over the hill, 7 tiles far, for 25% less. Neither side can break while reinforcements are still to come |
-| Second Bull Run | Night on turn 2: fire from more than 1 tile away does 40% less. Neither side can break while reinforcements are still to come |
+| Second Bull Run | Night on turn 2: fire from more than 1 tile away does 40% less. 4 Confederate units are out of cartridges on turns 11 to 12 and throw rocks: they fight only what is beside them, for 50% less. Neither side can break while reinforcements are still to come |
 | Chantilly | Night on turn 11: fire from more than 1 tile away does 40% less. Rain from turn 4: return fire, and fire from more than 1 tile away, does 40% less |
 | Iuka | Night on turns 6 to 10: fire from more than 1 tile away does 40% less |
 | Perryville | Night on turns 13 and 14: fire from more than 1 tile away does 40% less. The Union cannot break while reinforcements are still to come |

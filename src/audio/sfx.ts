@@ -186,6 +186,15 @@ export class SfxSynth {
     }
   }
 
+  /** A few rocks, one after the other, against wood and dirt. */
+  rocks(at: number) {
+    for (let i = 0; i < 5; i++) {
+      const t = at + 0.2 + i * rand(0.05, 0.1);
+      this.tone(t, 0.07, 0.35, 'triangle', rand(150, 260), 70);
+      this.noise(t, 0.04, 0.3, { type: 'lowpass', freq: rand(700, 1300), endFreq: 200 });
+    }
+  }
+
   /** A ragged volley of `shots` muskets spread over `spread` seconds. */
   private musketry(at: number, shots: number, spread: number, vol: number) {
     for (let i = 0; i < shots; i++) {

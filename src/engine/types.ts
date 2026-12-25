@@ -402,6 +402,8 @@ export interface Scenario {
   dark?: { until: number; cut: number; /** it is evening, and gets darker instead of lighter */ dusk?: boolean; /** it is fog, over the map in gray */ fog?: boolean };
   /** The other turns, by number, that are fought at night, by the clock and the sunset of that day: like `dark`, with NIGHT_CUT. */
   nights?: number[];
+  /** These units have shot away their last cartridge, and throw rocks on the turns `from` to `until`, whatever the Ammunition rule says: they fight only what is beside them, at half strength (ammo.ts). */
+  rocks?: { from: number; until: number; units: string[] };
   /** The hour (0-24) that a battle without a real clock starts at, and how many hours each turn takes. Without it, it goes from eight in the morning to sunset. */
   clock?: { from: number; each: number };
   /**

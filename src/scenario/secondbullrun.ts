@@ -68,6 +68,8 @@ export const SECOND_BULL_RUN: Scenario = {
   turnLimit: 15,
   turnLimitWinner: 'confederate',
   nights: [2],
+  // Real: Starke's and Johnson's men ran out at the Deep Cut on August 30, and threw rocks. Which others did is not sure.
+  rocks: { from: 11, until: 12, units: ['c_starke', 'c_bjohnson', 'c_ataliaferro', 'c_baylor'] },
   routThreshold: { union: 0.15, confederate: 0.22 },
   noRoutWhileWaiting: ['union', 'confederate'],
   objectives: [
@@ -216,6 +218,7 @@ export const SECOND_BULL_RUN: Scenario = {
     union: [
       "You are Maj. Gen. John Pope. The Confederate general Stonewall Jackson is in front of you with half as many men. They use the bed of an unfinished railroad as a trench.",
       'One of your divisions, Brig. Gen. Rufus King\'s, is marching past him on the Warrenton Turnpike, in the bottom left. It is about to be surprised.',
+      'Jackson has marched far from his wagons, and he is short of cartridges. Late in the battle, on turn 11, the four brigades at the Deep Cut run out. Have your men beside it by then.',
       'More of your army arrives as you fight: the divisions of Kearny, Hooker and Reno over the Stone Bridge on turns 4 and 5, Porter\'s Fifth Corps from the south on turn 8, and Ricketts\'s division on turn 9.',
       "Maj. Gen. James Longstreet comes in from the left edge of the map on turn 5, with the other half of Lee's army. Guard the bottom left!",
       'VICTORY: If your infantry captures the Deep Cut (which takes two or more turns), or you break the Confederate army (reduce it below 22% strength after turn 8), then you have won.',
@@ -224,6 +227,7 @@ export const SECOND_BULL_RUN: Scenario = {
     confederate: [
       "You command General Robert E. Lee's army: one half under Maj. Gen. Stonewall Jackson, and from turn 5 the other half, under Maj. Gen. James Longstreet, which comes in from the left.",
       'Hold the unfinished railroad. The Union army, under Maj. Gen. John Pope, will attack it again and again, most of all at the Deep Cut on your right.',
+      "Jackson's four brigades at the Deep Cut run out of cartridges on turns 11 and 12, and can only throw rocks. Have fresh men behind them by then, and cannon that can reach the ground in front.",
       "When General Pope has used up his men there, send Longstreet's divisions along the turnpike to Henry Hill, and cut off the Union army's road home.",
       'VICTORY: If your infantry captures Henry Hill (which takes two or more turns), or you hold the Deep Cut for 15 turns, or break the Union army (reduce it below 15% strength after turn 9), then you have won.',
       'DEFEAT: If you lose the Deep Cut, or fall below 22% strength after turn 8, then you will lose.',
@@ -315,6 +319,16 @@ export const SECOND_BULL_RUN: Scenario = {
         { speaker: 'jackson', text: 'Our men have no cartridges left at the Deep Cut? Then what is the Second Brigade firing?', to: 'aphill', places: ['Deep Cut'] },
         { speaker: 'narrator', text: 'Rocks. The bed of the unfinished railroad was full of them. Some of the Union men from New York caught them, and threw them back.' },
         { speaker: 'longstreet', text: "Now is the time. My cannon will break Porter's attack, and then all five of my divisions go forward.", to: 'relee' },
+      ],
+    },
+    {
+      // made up, but the rocks and the men who threw them back are real
+      id: 'rocks_union',
+      trigger: 'turnStart',
+      when: (s) => s.active === 'union' && s.turn === 11 && s.objectives.some((o) => o.id === 'deepcut' && o.owner !== 'union') && !!(unit(s, 'c_starke') || unit(s, 'c_bjohnson')),
+      lines: (s) => [
+        { speaker: 'porter', text: 'The rebels at the Deep Cut have stopped shooting, General Pope. They are throwing rocks at us!', to: 'pope', places: ['Deep Cut'], units: ['c_starke', 'c_bjohnson', 'c_ataliaferro', 'c_baylor'].filter((id) => unit(s, id)) },
+        { speaker: 'pope', text: 'Then they have no cartridges. Capture the Deep Cut now, before somebody brings them a wagon!', to: 'porter' },
       ],
     },
     {

@@ -3,7 +3,7 @@
 import type { GameState, Unit, UnitType } from '../engine/types';
 import { AID_STRENGTH, PLUNGING, UNIT_STATS } from '../engine/data';
 import { keepsTaking, attackRange, displayHp, hasRule, isAground, SIGNAL_REACH, SPOTTED_BONUS } from '../engine/rules';
-import { VOLLEYS, volleysLeft } from '../engine/ammo';
+import { throwsRocks, VOLLEYS, volleysLeft } from '../engine/ammo';
 import { powderLeft, usesPowder } from '../engine/blaze';
 import { aidLeft, aidTotal } from '../engine/works';
 import { STAR_GIVES, veteranStars } from '../engine/veterans';
@@ -42,6 +42,7 @@ const KIND: Partial<Record<UnitType, string>> = {
 function supplyLeft(state: GameState, unit: Unit, fights: boolean): string {
   if (unit.type === 'ambulance') return `${Math.ceil(aidLeft(state, unit) / 10)}/${aidTotal(state, unit) / 10}`;
   if (usesPowder(state, unit)) return String(powderLeft(state));
+  if (throwsRocks(state, unit)) return 'Rocks';
   const volleys = volleysLeft(state, unit);
   return volleys !== null ? `${volleys}/${VOLLEYS[unit.type]}` : fights ? '∞' : '–';
 }

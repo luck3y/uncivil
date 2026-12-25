@@ -506,6 +506,7 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 - **Union** wins by capturing the Deep Cut, or by breaking the Confederate army (below 22%).
 - **Confederates** win by capturing Henry Hill, by holding the Deep Cut through turn 15, or by breaking the Union army (below 15%).
 - Union reinforcements arrive on turns 4, 5, 8 and 9, Confederate reinforcements on turns 5, 6 and 8. Neither army can be broken before its last men are up.
+- On turns 11 and 12 the four brigades of Jackson's own division, at the Deep Cut, are out of cartridges and throw rocks, at half strength (`rocks` in the scenario). That is the Union's best chance there, until Longstreet attacks.
 - Berdan's Sharpshooters arrive with Porter on turn 8. The Confederates have a signal station on Stony Ridge.
 - Both armies have ambulances.
 

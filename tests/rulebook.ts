@@ -105,6 +105,7 @@ function conditions(): string {
     if (b.dark) says.push(b.dark.dusk ? `Dusk until turn ${b.dark.until}: fire from more than 1 tile away does ${pct(b.dark.cut)} less` : `${b.dark.fog ? 'Fog' : 'Dark'} until turn ${b.dark.until}: fire from more than 1 tile away does ${pct(b.dark.cut)} less`);
     if (b.nights) says.push(`Night on ${turnsInWords(b.nights)}: fire from more than 1 tile away does ${pct(NIGHT_CUT)} less`);
     if (b.storm) says.push(`Rain from turn ${b.storm.from}: return fire, and fire from more than 1 tile away, does ${pct(b.storm.cut)} less`);
+    if (b.rocks) says.push(`${b.rocks.units.length} ${b.units.find((u) => u.id === b.rocks!.units[0])!.side === 'union' ? 'Union' : 'Confederate'} units are out of cartridges on turns ${b.rocks.from} to ${b.rocks.until} and throw rocks: they fight only what is beside them, for ${pct(1 - BAYONET)} less`);
     if (b.barracks?.rain) says.push(`The rain on turn ${b.barracks.rain} puts out the fires in the barracks`);
     if (b.skies) says.push(`The weather is settled: ${Object.entries(b.skies).map(([turn, w]) => `${WEATHER[w].name.toLowerCase()} on turn ${turn}`).join(', ')}`);
     if (b.upstream) says.push(`Current: a step ${b.upstream} costs ships 1 more`);

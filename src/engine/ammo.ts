@@ -23,7 +23,13 @@ export function volleysLeft(state: GameState, u: Unit): number | null {
   return u.volleys ?? full;
 }
 
-export const isOut = (state: GameState, u: Unit): boolean => volleysLeft(state, u) === 0;
+/** Whether this unit has nothing left to fight with but rocks this turn, because the battle's story says so. */
+export function throwsRocks(state: GameState, u: Pick<Unit, 'id'>): boolean {
+  const { rocks } = state.scenario;
+  return !!rocks && state.turn >= rocks.from && state.turn <= rocks.until && rocks.units.includes(u.id);
+}
+
+export const isOut = (state: GameState, u: Unit): boolean => throwsRocks(state, u) || volleysLeft(state, u) === 0;
 
 /** An attack uses up a volley. */
 export function spendVolley(state: GameState, u: Unit): void {
