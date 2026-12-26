@@ -438,6 +438,7 @@ export const CAMP: Scenario = {
       { speaker: 'narrator', text: "On November 20, 1861, McClellan reviewed about 65,000 men here, the largest review America had seen. That same week Julia Ward Howe watched a review near Washington, and wrote the words of the Battle Hymn of the Republic." },
       { speaker: 'mcclellan', text: 'The army is ready to learn the rest in battle.' },
       { speaker: 'narrator', text: 'You have the basics. From the main menu, a Campaign leads one side through the whole war, battle by battle. Select battle lets you fight any battle from either side, against the computer or a friend on the same screen, or watch the computer play.' },
+      { speaker: 'narrator', text: 'A battle has two shortcuts. With a unit chosen, click an enemy within its reach, and it goes to the best place to strike from and takes aim. The field glasses show all the ground that the enemy can strike on its next turn.' },
       { speaker: 'narrator', text: 'One rule of real battles was left out here. A unit fires back only at the first enemy that attacks it each turn, unless it is a ship or dug in, so choose with care who goes first.' },
       { speaker: 'narrator', text: 'Options holds the advanced rules, where you can turn that one off, and others such as zones of control, flanking, Annihilation (a fight to the finish) and the campaign rules. Historical mode shows where each unit really went. Start with Fort Sumter.' },
     ],

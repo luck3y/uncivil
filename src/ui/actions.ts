@@ -13,7 +13,7 @@ export const ACTIONS: readonly (Action & { group: string })[] = [
   { group: 'Battle', id: 'endTurn', name: 'End the turn', keys: ['E'], button: 'Pad Y', places: ['battle'] },
   { group: 'Battle', id: 'undo', name: 'Undo', keys: ['U'], button: 'Pad X', places: ['battle'] },
   { group: 'Battle', id: 'previousUnit', name: 'Previous unit', keys: ['ArrowLeft'], button: 'Pad LB', places: ['battle'] },
-  { group: 'Battle', id: 'nextUnit', name: 'Next unit', keys: ['ArrowRight'], button: 'Pad RB', places: ['battle'] },
+  { group: 'Battle', id: 'nextUnit', name: 'Next unit', keys: ['ArrowRight', 'Tab'], button: 'Pad RB', places: ['battle'] },
   { group: 'Battle', id: 'threats', name: 'What the enemy can reach', keys: ['T'], button: 'Pad LS', places: ['battle'] },
   { group: 'Battle', id: 'voices', name: 'Change the voices', keys: ['V'], places: ['battle', 'replay'] },
   { group: 'Replay', id: 'pause', name: 'Pause or play', keys: ['Space'], button: 'Pad Menu', places: ['replay'] },

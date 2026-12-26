@@ -157,6 +157,7 @@ import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_CO
 import { makeHelp } from '../ui/help';
 import { dialogPanel, makeButton, makeScrollbar, panel, picture, pointIn, type Button, type Picture, type Scrollbar, plaque, stretched } from '../ui/widgets';
 import { inWords, isTap, onPoint, touching } from '../ui/touch';
+import { muster, toll, type Muster } from '../engine/toll';
 import { strikes, threats } from '../engine/approach';
 import { ROOM } from '../ui/phoneMenu';
 import { PhoneView, type Deed } from '../ui/phoneView';
@@ -500,6 +501,8 @@ export class BattleScene extends Phaser.Scene {
     this.stepBtns = [];
     this.threatMark = null;
     this.threatsOn = false;
+    this.mustered = null;
+    this.tollMarks = null;
     this.threatened = null;
     this.blowTip = null;
     this.stepText = null;
@@ -709,7 +712,12 @@ export class BattleScene extends Phaser.Scene {
     });
     onAction(this, 'undo', () => this.askToUndo());
     onAction(this, 'previousUnit', () => this.optionsOpen() || (this.playBar ? this.playBar.turn(-1) : this.stepUnits(-1)));
-    onAction(this, 'nextUnit', () => this.optionsOpen() || (this.playBar ? this.playBar.turn(1) : this.stepUnits(1)));
+    onAction(this, 'nextUnit', (e) => {
+      e.preventDefault(); // Tab would leave the game
+      if (this.optionsOpen()) return;
+      if (this.playBar) this.playBar.turn(1);
+      else this.stepUnits(1);
+    });
     onAction(this, 'threats', () => this.toggleThreats());
     // the numbers in the menu beside a unit
     this.input.keyboard?.on('keydown', (e: KeyboardEvent) => {
@@ -1053,8 +1061,39 @@ export class BattleScene extends Phaser.Scene {
       this.mode = 'idle';
       this.refreshPanel();
       this.drawOverlay();
+      this.showToll();
       this.keep();
     }
+  }
+
+  /** The player's army as it was when the computer's turn began, and the marks of what that cost it, until a unit is sent somewhere. */
+  private mustered: Muster | null = null;
+  private tollMarks: Phaser.GameObjects.Container | null = null;
+
+  private showToll() {
+    this.clearToll();
+    const marks = this.mustered ? toll(this.mustered, this.state) : [];
+    this.mustered = null;
+    if (!marks.length) return;
+    this.tollMarks = this.add.container(0, 0).setDepth(31);
+    for (const { x, y, lost } of marks) {
+      const [cx, cy] = [centerX(x), tileY(y) - 1];
+      const words = this.add.text(cx, cy, lost === null ? 'Lost' : `−${lost}`, { ...lettering(15, 'bold'), color: '#fff8e0' }).setOrigin(0.5);
+      const w = words.width + 12;
+      const g = this.add.graphics();
+      if (lost === null) {
+        const [my, r] = [centerY(y), 13];
+        for (const [t, color] of [[8, 0x1b1712], [4, 0xe0432e]]) g.lineStyle(t, color, 1).lineBetween(cx - r, my - r, cx + r, my + r).lineBetween(cx + r, my - r, cx - r, my + r);
+      }
+      g.fillStyle(0x1b1712, 1).fillRoundedRect(cx - w / 2 - 2, cy - 11, w + 4, 22, 5);
+      g.fillStyle(0xb01c10, 1).fillRoundedRect(cx - w / 2, cy - 9, w, 18, 4);
+      this.tollMarks.add([g, words]);
+    }
+  }
+
+  private clearToll() {
+    this.tollMarks?.destroy();
+    this.tollMarks = null;
   }
 
   // --- tutorial ---
@@ -1299,6 +1338,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private async advanceTurn() {
+    this.clearToll();
     if (!this.held) this.forgetStep();
     this.mode = 'busy';
     this.undoPoint = null;
@@ -1317,6 +1357,8 @@ export class BattleScene extends Phaser.Scene {
     if (crabAlive(this.state)) await this.crabActs();
     this.player?.passCrabs(this.state);
     if (this.crabTriumphs()) return this.crabVictory();
+    const { active } = this.state;
+    if (!this.lesson && !this.player && this.controllers[active] === 'human' && this.controllers[otherSide(active)] === 'ai') this.mustered = muster(this.state, active);
     const info = this.doStep('e', () => endTurn(this.state));
     if (info.scorched?.length) await this.showBurns(info.scorched);
     this.skyNews = info.weather ?? '';
@@ -2352,6 +2394,7 @@ export class BattleScene extends Phaser.Scene {
   private async chooseDestination(t: Point, strike?: Unit) {
     if (!this.selected) return;
     this.mode = 'busy';
+    this.clearToll();
     this.showChain(); // hidden on the march
     const path = pathFromReach(this.state, this.selected, this.reach!, t.x, t.y);
     await this.animatePath(this.selected.id, path);
@@ -2588,6 +2631,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** `line`: works to go on with by itself. `walk`: the unit is still to be shown walking there. */
   private finishHumanAction(action: UnitAction, line?: Unit['line'], walk = false) {
+    this.clearToll();
     // new orders replace a march; marching on is only for a unit told to march that just waits
     const unit = getUnit(this.state, action.unitId);
     if (unit && !this.state.scenario.tutorial) {
@@ -3812,7 +3856,7 @@ export class BattleScene extends Phaser.Scene {
         const f = forecast(this.state, this.selected, target, this.dest);
         firing = true;
         // elsewhere the card beside the enemy says it is a forecast
-        if (this.phone.active || this.lesson) out.push('ATTACK FORECAST', this.selected.name, `  vs ${target.name}`);
+        if (this.lesson) out.push('ATTACK FORECAST', this.selected.name, `  vs ${target.name}`);
         else out.push(`${this.selected.name} attacks`);
         out.push(`Damage: ${f.minDamage}–${f.maxDamage}% (target has ${target.hp}%)`);
         if (isOut(this.state, { ...this.selected, ...this.dest })) out.push(`${throwsRocks(this.state, this.selected) ? 'Rocks' : 'Bayonets'} only: half damage`);
@@ -3824,7 +3868,7 @@ export class BattleScene extends Phaser.Scene {
         if (most && !target.shaken && !target.stunned) out.push(`Chance to stun: ${least}–${most}%`);
         const fire = chanceOfFire(this.state, probe, target);
         if (fire) out.push(`Chance to start a fire: ${Math.round(fire * 100)}%`);
-        if (this.phone.active) out.push('');
+        if (this.lesson) out.push('');
       }
     }
     // with the pointer off the map, the unit that was clicked, whoever's it is, so that its commander can be clicked too
@@ -3904,7 +3948,7 @@ export class BattleScene extends Phaser.Scene {
       if (!marching && focus.line && focus.side === this.state.active && !this.drawing) out.push(...this.lineInWords(focus, this.state.turn + (focus.acted ? 1 : 0)));
       if (ghost) out.push(`Not here yet: due ${this.dueIn(this.pinned!)}.`);
       else if (!commanderOf(this.state, focus) && !corpsOf(this.state).byUnit.has(focus.id)) out.push(UNIT_STATS[focus.type].description);
-      if (firing) out.push('');
+      if (firing && this.lesson) out.push('');
     }
     const coming = this.hoveredArrival();
     if (coming && !ghost) {
