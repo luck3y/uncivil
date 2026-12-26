@@ -238,7 +238,7 @@ export class CampaignsScene extends Phaser.Scene {
     if (!c) return [...out, `A win is worth ${WIN_POINTS} points and a loss ${LOSS_POINTS}`];
     const { points } = standing(c);
     const fought = mine.filter((b) => c.results[b.id]).length;
-    out.push(!fought ? 'None fought yet' : `${fought} fought${c.side ? `: ${victories(c, c.side)} won, ${fought - victories(c, c.side)} lost` : ''}`);
+    out.push(!fought ? 'None fought yet' : `${fought} fought${c.side ? `: ${victories(c, c.side)} won,\u00a0${fought - victories(c, c.side)}\u00a0lost` : ''}`);
     if (fought) out.push(`Points: Union ${points.union}, Confederate ${points.confederate}`);
     const next = nextBattle(c);
     if (this.picked !== WAR && next && openBattles(c).length === 1) out.push(`Next: ${next.title}`);
@@ -463,8 +463,10 @@ export class CampaignsScene extends Phaser.Scene {
     const rows = Math.ceil(plans.length / 2);
     const tabs = 80;
     const rowH = Math.min(96, (h - 28 - tabs) / rows);
-    this.sideTabs(phone, x + 16, PHONE_TOP + 16, w - 42, 66);
     const cell = (w - 32) / 2;
+    // both over the left column: one over each, they would look like the headings of the two
+    this.sideTabs(phone, x + 16, PHONE_TOP + 16, cell - 10, 66);
+    this.text(x + 16 + cell + 10, PHONE_TOP + 49, `${SIDE_COLORS[this.side].name} campaigns: ${plans.length}`, 26, SIDE_COLORS[this.side].css, 'bold').setOrigin(0, 0.5);
     plans.forEach((p, i) => this.row(p, x + 16 + Math.floor(i / rows) * cell, PHONE_TOP + 14 + tabs + (i % rows) * rowH, cell - 10, rowH - 9, 26, () => this.go(phone, { plan: p.id, opened: true })));
   }
 

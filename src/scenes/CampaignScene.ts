@@ -520,7 +520,7 @@ export class CampaignScene extends Phaser.Scene {
       if (face) linkWords(this, this.add.container(0, 0), name, 0, shown.title.length, `link to ${face.id}`, visit);
     } else {
       this.tabs(false, pick);
-      panel(this, SX, 70, SW, 560);
+      panel(this, SX, 70, SW, GAME_H - 74 - 70); // down to where the one on the left ends
       plaque(this, SX + SW / 2, 82, `${campaignName(c)}: ${shown.title}`, plateOf(c.side), { size: 20, centred: true, open: face && { words: shown.title, go: visit } });
     }
 
@@ -700,12 +700,13 @@ export class CampaignScene extends Phaser.Scene {
     row(184, ['Battle', 'Winner', 'How', 'Turn', 'Union', 'Conf.', 'Union', 'Conf.'], head, GREY, 'bold');
     if (c.side) this.text(starX, 184, 'Stars', head, GREY, 'bold').setOrigin(0.5);
     const rule = this.add.graphics().lineStyle(1.5, 0x8a97bd, 1);
-    const right = x + w - 56; // the scrollbar is beyond
     const percent = (v?: number) => (v === undefined ? '–' : v > 0 && v < 0.01 ? '<1%' : `${Math.round(v * 100)}%`);
-    // fewer rows, and higher, for a finger
-    const shown = this.phone ? 6 : 12;
+    // a row for each battle of the campaign, as far as there is room; fewer, and higher, for a finger
+    const shown = Phaser.Math.Clamp(mine.length, 6, this.phone ? 6 : 12);
+    const right = battles.length > shown ? x + w - 56 : x + w - 24; // the scrollbar is beyond
     const rowH = (12 * 29) / shown;
-    const size = this.phone ? 22 : 16;
+    const roomy = rowH > 40; // what happened in history goes on a line of its own
+    const size = this.phone ? 22 : roomy ? 18 : 16;
     let list: Phaser.GameObjects.Container | null = null;
     const holder = this.add.container(0, 0);
     const addRow = (b: Scenario, i: number) => {
@@ -720,9 +721,9 @@ export class CampaignScene extends Phaser.Scene {
       list!.add(cells);
       const stars = starsIn(c, b.id);
       if (stars !== null) list!.add(makeStars(this, stars, starX, y, 1.5));
-      if (note && this.phone) {
+      if (note && roomy) {
         cells[1].setY(y - 11);
-        list!.add(this.text(cols[1], y + 15, note, 16, GREY).setOrigin(0, 0.5));
+        list!.add(this.text(cols[1], y + 13, note, this.phone ? 16 : 13, GREY).setOrigin(0, 0.5));
       } else if (note) list!.add(this.text(cols[1] + cells[1].width + 6, y, note, 12, GREY, 'italic').setOrigin(0, 0.5));
       list!.add(this.linkToPaper(c, b, x + 22, y - rowH / 2, right - x - 22, rowH));
     };
@@ -751,7 +752,7 @@ export class CampaignScene extends Phaser.Scene {
     if (c.side && soFar && battles.length) notes.push(`You lead the ${SIDE_COLORS[c.side].name} side, and have won ${victories(c, c.side)} of ${battles.length} so far, with ${to} still to come.`);
     else if (c.side && !soFar) notes.push(`You led the ${SIDE_COLORS[c.side].name} side and won ${victories(c, c.side)} of ${mine.length} battles.`);
     if (!soFar && planOf(c.plan).surrender) notes.push('However these battles went, the real war ended with the Union restored and slavery abolished.');
-    this.text(GAME_W / 2, y + 18, notes.join(' '), this.phone ? 19 : 14, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
+    this.text(GAME_W / 2, y + 18, this.phone ? notes.join(' ') : [notes.slice(0, 2).join(' '), notes.slice(2).join(' ')].join('\n'), this.phone ? 19 : 14, GREY, 'italic').setOrigin(0.5, 0).setAlign('center').setWordWrapWidth(w - 80);
     if (this.phone || soFar) return; // they are in its top bar
     const after = goesOnWith(c);
     if (inMarch(c.plan) || (after && after !== c.plan && !lockedBy(after))) makeButton(this, GAME_W / 2 - 230, GAME_H - 64, 360, 46, after ? `Next: ${planOf(after).name}` : 'The whole war', () => this.reading || this.goOn(c), { fontSize: 18, look: 'gold' });
