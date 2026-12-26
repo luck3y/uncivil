@@ -5,7 +5,7 @@ import { Recorder, type HowFought } from '../src/replay';
 import { findBattle } from '../src/scenario/index';
 
 vi.mock('phaser', () => ({}));
-const { findReplays, foughtUnder } = await import('../src/ui/replayWords');
+const { findReplays, foughtUnder, outcome } = await import('../src/ui/replayWords');
 
 const battle = findBattle('antietam-1862')!;
 const replay = (how: Partial<HowFought>) => new Recorder(createGame(battle, 5), { battle: battle.id, mode: 'union', annihilation: false, advanced: [...STANDARD_RULES], build: 'test', ...how }).replay;
@@ -23,4 +23,13 @@ it('names the campaign, the bonus unit and the advanced rules', () => {
 
 it('tells which standard rules were off, and that a campaign gave no unit', () => {
   expect(foughtUnder(replay({ campaign: 'C', advanced: ['contested', 'dismount'] }))).toEqual(['Campaign: C', 'No bonus unit', 'Advanced rules: none', 'Standard rules not in use: One reprisal a turn']);
+});
+
+it('says how it came out for the player, or who won if there was none, or two', () => {
+  const won = (mode: HowFought['mode'], winner: 'union' | 'confederate') => outcome(Object.assign(replay({ mode }), { result: { winner, reason: 'time', detail: '' } }));
+  expect(won('union', 'union')).toBe('Victory');
+  expect(won('union', 'confederate')).toBe('Defeat');
+  expect(won('hotseat', 'confederate')).toBe('The Confederates won');
+  expect(won('watch', 'union')).toBe('The Union won');
+  expect(outcome(replay({}))).toBe('Not finished');
 });

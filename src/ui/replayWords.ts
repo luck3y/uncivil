@@ -13,11 +13,11 @@ export const titleOf = (r: Replay) => findBattle(r.battle)?.title ?? r.battle;
 
 export const whenOf = (r: Replay) => new Date(r.when).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', hourCycle: getTimeFormat() === '24' ? 'h23' : 'h12' });
 
-/** How it came out, in two or three words: for the player if there was one. */
+/** How it came out, in a few words: for the player if there was one. */
 export function outcome(r: Replay): string {
   if (!r.result) return r.crab ? 'The crab won' : 'Not finished';
   if (r.mode === 'union' || r.mode === 'confederate') return r.result.winner === r.mode ? 'Victory' : 'Defeat';
-  return `${SIDE_COLORS[r.result.winner].name} won`;
+  return r.result.winner === 'union' ? 'The Union won' : 'The Confederates won';
 }
 
 export const played = (r: Replay): string =>

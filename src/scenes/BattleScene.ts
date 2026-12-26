@@ -2289,7 +2289,7 @@ export class BattleScene extends Phaser.Scene {
         const s = over?.winner ?? this.state.active;
         const wagons = this.state.scenario.protect && this.objText.text.split('\n')[1];
         const goal = over ? over.detail : this.objRows.length && !liveCrabs(this.state).length ? [...(wagons ? [wagons] : []), ...this.objRows.map((r, i) => heldBy(r.text.replace(FLAG_GAP, ' '), this.state.objectives[i].owner, getSideLetters())), ...(this.holdText?.text ? [this.holdText.text] : [])].join('   ') : this.objText.text.split('\n★').slice(this.objText.text.includes('\n★') ? 1 : 0).map((t, i, all) => (all.length > 1 || i ? `★${t}` : t)).join('   ');
-        return { title: `${this.turnLabel()}  ·  ${SIDE_COLORS[s].name}${over ? ' victory' : mine() ? ' to move' : ' is moving'}`, color: s === 'union' ? '#a9c8ff' : '#ffb3a6', goal, time: timeOf(this.state), state: this.state };
+        return { title: `${this.turnLabel()}  ·  ${over ? `${SIDE_COLORS[s].name} victory` : mine() ? `${SIDE_COLORS[s].name} to move` : s === 'union' ? 'The Union is moving' : 'The Confederates are moving'}`, color: s === 'union' ? '#a9c8ff' : '#ffb3a6', goal, time: timeOf(this.state), state: this.state };
       },
       canEndTurn: () => this.canEndTurn(),
       canGoBack: () => this.canGoBack,
