@@ -1,4 +1,4 @@
-// What the Units screen says about each kind of unit, beyond the numbers it works out from the rules.
+// What the Unit types screen says about each kind of unit, beyond the numbers it works out from the rules.
 //
 // Every kind of unit belongs here, the ones that cannot fight included: civilians, wagons, and whatever comes next.
 // The table is keyed by UnitType, so the build fails until a new kind has its notes, and with them its place in the
@@ -14,7 +14,7 @@ export interface UnitNotes {
   group: (typeof UNIT_GROUPS)[number];
   /** How to use it, or how to keep it alive: two to four short lines. */
   tips: string[];
-  /** A sentence more for its description, on the Units screen only. The two together have room for three lines. */
+  /** A sentence more for its description, on the Unit types screen only. The two together have room for three lines. */
   also?: string;
 }
 

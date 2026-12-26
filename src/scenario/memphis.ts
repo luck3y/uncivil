@@ -73,16 +73,16 @@ export const MEMPHIS: Scenario = {
   turnLimit: 12,
   turnLimitWinner: 'confederate',
   nightfall: 'Coal has been found in Memphis. The River Defense Fleet has steam up, and is on its way to Vicksburg.',
-  routThreshold: { union: 0.35, confederate: 0.3 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [],
 
   units: [
     // ---- Union: the navy's ironclads, and Ellet's rams, which belong to the War Department ----
-    { id: 'u_benton', side: 'union', type: 'ironclad', name: 'USS Benton', leader: 'Lt. Cmdr. S. Ledyard Phelps', x: 10, y: 3, hp: 77, order: DOWNSTREAM },
-    { id: 'u_louisville', side: 'union', type: 'ironclad', name: 'USS Louisville', leader: 'Cmdr. Benjamin Dove', x: 12, y: 3, hp: 67, order: DOWNSTREAM },
-    { id: 'u_carondelet', side: 'union', type: 'ironclad', name: 'USS Carondelet', leader: 'Capt. Henry Walke', x: 8, y: 3, hp: 67, order: DOWNSTREAM },
-    { id: 'u_cairo', side: 'union', type: 'ironclad', name: 'USS Cairo', leader: 'Lt. Nathaniel Bryant', x: 14, y: 3, hp: 67, order: DOWNSTREAM },
-    { id: 'u_stlouis', side: 'union', type: 'ironclad', name: 'USS St. Louis', leader: 'Lt. Wilson McGunnegle', x: 6, y: 3, hp: 67, order: DOWNSTREAM },
+    { id: 'u_benton', side: 'union', type: 'ironclad', name: 'USS Benton', leader: 'Lt. Cmdr. S. Ledyard Phelps', x: 10, y: 3, hp: 75, order: DOWNSTREAM },
+    { id: 'u_louisville', side: 'union', type: 'ironclad', name: 'USS Louisville', leader: 'Cmdr. Benjamin Dove', x: 12, y: 3, hp: 65, order: DOWNSTREAM },
+    { id: 'u_carondelet', side: 'union', type: 'ironclad', name: 'USS Carondelet', leader: 'Capt. Henry Walke', x: 8, y: 3, hp: 65, order: DOWNSTREAM },
+    { id: 'u_cairo', side: 'union', type: 'ironclad', name: 'USS Cairo', leader: 'Lt. Nathaniel Bryant', x: 14, y: 3, hp: 65, order: DOWNSTREAM },
+    { id: 'u_stlouis', side: 'union', type: 'ironclad', name: 'USS St. Louis', leader: 'Lt. Wilson McGunnegle', x: 6, y: 3, hp: 65, order: DOWNSTREAM },
     { id: 'u_queen', side: 'union', type: 'gunboat', name: 'Ram Queen of the West', leader: 'Col. Charles Ellet Jr.', x: 13, y: 1, hp: 80, order: DOWNSTREAM },
     { id: 'u_monarch', side: 'union', type: 'gunboat', name: 'Ram Monarch', leader: 'Lt. Col. Alfred Ellet', x: 15, y: 1, hp: 80, order: DOWNSTREAM },
 
@@ -126,16 +126,16 @@ export const MEMPHIS: Scenario = {
       "Col. Charles Ellet's rams, the Queen of the West and the Monarch, have no guns: they can only attack a ship right beside them. But a ram that attacks a ship beside her hits her twice as hard.",
       "The rebels' cottonclads, coming from the bottom of the map, can ram as well, and they have a gun or two each. They sank two of your ironclads that way last month.",
       'Two more of Ellet\'s rams misread the signals. They arrive on turn 6.',
-      'VICTORY: If you reduce the Confederate River Defense Fleet below 30% of its strength before turn 12 is over, then you have won.',
-      'DEFEAT: If the Confederate fleet is still fighting after turn 12, or if yours falls below 35% of its strength, then you will lose.',
+      'VICTORY: If you reduce the Confederate River Defense Fleet below 20% of its strength before turn 12 is over, then you have won.',
+      'DEFEAT: If the Confederate fleet is still fighting after turn 12, or if yours falls below 20% of its strength, then you will lose.',
     ],
     confederate: [
       'You are Capt. James Montgomery, and you command the River Defense Fleet: eight steamboats with railroad iron and cotton in their sides. Their captains are riverboat men, chosen by yourself. None of them has been trained for war, and all of them have opinions.',
       'There is not enough coal in Memphis to get away. Men are looking for some. Hold the Mississippi in front of the city until they find it.',
       'Your boats can ram: an attack on a ship right beside them does double damage. Your guns are light, and the ironclads hardly notice them. Get close.',
       "The two Union rams in front, the Queen of the West and the Monarch, have no guns, and do the same to you. Sink them early.",
-      'VICTORY: If your fleet is still fighting after turn 12, or if you reduce the Union fleet below 35% of its strength, then you have won.',
-      'DEFEAT: If your fleet falls below 30% of its strength, then Memphis falls with it and you will lose.',
+      'VICTORY: If your fleet is still fighting after turn 12, or if you reduce the Union fleet below 20% of its strength, then you have won.',
+      'DEFEAT: If your fleet falls below 20% of its strength, then Memphis falls with it and you will lose.',
     ],
   },
 

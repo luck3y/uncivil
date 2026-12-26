@@ -84,28 +84,28 @@ export const GLORIETA: Scenario = {
 
   units: [
     // ---- Union: Slough and Tappan, on the trail ----
-    { id: 'u_kerber', side: 'union', type: 'infantry', name: '1st Colorado, Company I', leader: 'Lt. Charles Kerber', x: 12, y: 6, hp: 80, order: until(12, 5, 9) },
-    { id: 'u_downing', side: 'union', type: 'infantry', name: '1st Colorado, Company D', leader: 'Capt. Jacob Downing', x: 12, y: 7, hp: 80, order: until(12, 7, 9) },
-    { id: 'u_robbins', side: 'union', type: 'infantry', name: '1st Colorado, Company K', leader: 'Capt. Samuel Robbins', x: 13, y: 7, hp: 75, order: until(13, 7, 9) },
-    { id: 'u_wilder', side: 'union', type: 'infantry', name: '1st Colorado, Company G', leader: 'Capt. William Wilder', x: 14, y: 6, hp: 80, order: { kind: 'defend', x: 13, y: 4, radius: 1, reserveFor: 'kozlowski' } },
-    { id: 'u_sopris', side: 'union', type: 'infantry', name: '1st Colorado, Company C', leader: 'Capt. Richard Sopris', x: 16, y: 7, hp: 80, order: { kind: 'defend', x: 13, y: 9, radius: 1, reserveFor: 'kozlowski' } },
-    { id: 'u_ritter', side: 'union', type: 'artillery', name: "Ritter's Battery", leader: 'Capt. John Ritter', x: 14, y: 7, hp: 75, order: guard(14, 7) },
-    { id: 'u_claflin', side: 'union', type: 'artillery', name: "Claflin's Mountain Howitzers", leader: 'Lt. Ira Claflin', x: 15, y: 7, hp: 70, order: guard(14, 6) },
-    { id: 'u_howland', side: 'union', type: 'cavalry', name: 'U.S. Regular Cavalry', leader: 'Capt. George Howland', x: 18, y: 7, hp: 70, order: { kind: 'defend', x: 17, y: 7, radius: 2, reserveFor: 'kozlowski' } },
+    { id: 'u_kerber', side: 'union', type: 'infantry', name: '1st Colorado, Company I', leader: 'Lt. Charles Kerber', x: 12, y: 6, order: until(12, 5, 9) },
+    { id: 'u_downing', side: 'union', type: 'infantry', name: '1st Colorado, Company D', leader: 'Capt. Jacob Downing', x: 12, y: 7, order: until(12, 7, 9) },
+    { id: 'u_robbins', side: 'union', type: 'infantry', name: '1st Colorado, Company K', leader: 'Capt. Samuel Robbins', x: 13, y: 7, order: until(13, 7, 9) },
+    { id: 'u_wilder', side: 'union', type: 'infantry', name: '1st Colorado, Company G', leader: 'Capt. William Wilder', x: 14, y: 6, order: { kind: 'defend', x: 13, y: 4, radius: 1, reserveFor: 'kozlowski' } },
+    { id: 'u_sopris', side: 'union', type: 'infantry', name: '1st Colorado, Company C', leader: 'Capt. Richard Sopris', x: 16, y: 7, order: { kind: 'defend', x: 13, y: 9, radius: 1, reserveFor: 'kozlowski' } },
+    { id: 'u_ritter', side: 'union', type: 'artillery', name: "Ritter's Battery", leader: 'Capt. John Ritter', x: 14, y: 7, order: guard(14, 7) },
+    { id: 'u_claflin', side: 'union', type: 'artillery', name: "Claflin's Mountain Howitzers", leader: 'Lt. Ira Claflin', x: 15, y: 7, order: guard(14, 6) },
+    { id: 'u_howland', side: 'union', type: 'cavalry', name: 'U.S. Regular Cavalry', leader: 'Capt. George Howland', x: 18, y: 7, order: { kind: 'defend', x: 17, y: 7, radius: 2, reserveFor: 'kozlowski' } },
 
     // ---- Confederate: Scurry, coming up the trail ----
-    { id: 'c_pyron', side: 'confederate', type: 'infantry', name: '2nd Texas Mounted Rifles (on foot)', leader: 'Maj. Charles Pyron', x: 8, y: 6, hp: 78 },
-    { id: 'c_raguet', side: 'confederate', type: 'infantry', name: '4th Texas, Left', leader: 'Maj. Henry Raguet', x: 8, y: 5, hp: 82 },
-    { id: 'c_scurry', side: 'confederate', type: 'infantry', name: '4th Texas, Center', leader: 'Lt. Col. William Scurry', x: 9, y: 7, hp: 87 },
-    { id: 'c_buckholts', side: 'confederate', type: 'infantry', name: '4th Texas, Reserve', leader: 'Capt. Charles Buckholts', x: 7, y: 7, hp: 78 },
-    { id: 'c_shropshire', side: 'confederate', type: 'infantry', name: '5th Texas', leader: 'Maj. John Shropshire', x: 8, y: 8, hp: 82 },
-    { id: 'c_shannon', side: 'confederate', type: 'infantry', name: '5th Texas, Company C', leader: 'Capt. Denman Shannon', x: 7, y: 9, hp: 73 },
-    { id: 'c_jordan', side: 'confederate', type: 'infantry', name: '7th Texas', leader: 'Maj. Powhatan Jordan', x: 6, y: 7, hp: 82 },
-    { id: 'c_brigands', side: 'confederate', type: 'sharpshooter', name: 'Company of Santa Fe Gamblers', leader: 'Capt. John Phillips', x: 9, y: 5, hp: 63 },
-    { id: 'c_bradford', side: 'confederate', type: 'artillery', name: "Bradford's Guns", leader: 'Lt. James Bradford', x: 8, y: 7, hp: 73 },
+    { id: 'c_pyron', side: 'confederate', type: 'infantry', name: '2nd Texas Mounted Rifles (on foot)', leader: 'Maj. Charles Pyron', x: 8, y: 6 },
+    { id: 'c_raguet', side: 'confederate', type: 'infantry', name: '4th Texas, Left', leader: 'Maj. Henry Raguet', x: 8, y: 5 },
+    { id: 'c_scurry', side: 'confederate', type: 'infantry', name: '4th Texas, Center', leader: 'Lt. Col. William Scurry', x: 9, y: 7 },
+    { id: 'c_buckholts', side: 'confederate', type: 'infantry', name: '4th Texas, Reserve', leader: 'Capt. Charles Buckholts', x: 7, y: 7 },
+    { id: 'c_shropshire', side: 'confederate', type: 'infantry', name: '5th Texas', leader: 'Maj. John Shropshire', x: 8, y: 8 },
+    { id: 'c_shannon', side: 'confederate', type: 'infantry', name: '5th Texas, Company C', leader: 'Capt. Denman Shannon', x: 7, y: 9 },
+    { id: 'c_jordan', side: 'confederate', type: 'infantry', name: '7th Texas', leader: 'Maj. Powhatan Jordan', x: 6, y: 7 },
+    { id: 'c_brigands', side: 'confederate', type: 'sharpshooter', name: 'Company of Santa Fe Gamblers', leader: 'Capt. John Phillips', x: 9, y: 5, hp: 65 },
+    { id: 'c_bradford', side: 'confederate', type: 'artillery', name: "Bradford's Guns", leader: 'Lt. James Bradford', x: 8, y: 7 },
     // ---- Confederate: at Johnson's Ranch ----
-    { id: 'c_guard', side: 'confederate', type: 'infantry', name: 'Wagon Guard (cooks and the sick)', leader: 'Whoever is awake', x: 3, y: 9, hp: 49, order: guard(3, 9) },
-    { id: 'c_gun', side: 'confederate', type: 'artillery', name: 'The gun left behind', leader: 'Pvt. Timothy Nettles', x: 3, y: 7, hp: 39, order: guard(3, 7, 0) },
+    { id: 'c_guard', side: 'confederate', type: 'infantry', name: 'Wagon Guard (cooks and the sick)', leader: 'Whoever is awake', x: 3, y: 9, hp: 55, under: 'cooks and the sick', order: guard(3, 9) },
+    { id: 'c_gun', side: 'confederate', type: 'artillery', name: 'The gun left behind', leader: 'Pvt. Timothy Nettles', x: 3, y: 7, hp: 45, under: 'a single gun', order: guard(3, 7, 0) },
     wagon(1, 'Ammunition Wagons', 'Powder, and nobody smoking', 1, 7),
     wagon(2, 'Food Wagons', 'All the food there is', 0, 8),
     wagon(3, 'Blanket Wagons', "General Sibley's blankets", 2, 8),
@@ -118,9 +118,9 @@ export const GLORIETA: Scenario = {
     {
       turn: 5, side: 'union',
       units: [
-        { id: 'u_lewis', side: 'union', type: 'infantry', name: '5th U.S. Infantry', leader: 'Capt. William Lewis', x: 3, y: 14, hp: 80, order: BURN },
-        { id: 'u_wynkoop', side: 'union', type: 'infantry', name: '1st Colorado, Company A', leader: 'Capt. Edward Wynkoop', x: 4, y: 14, hp: 80, order: BURN },
-        { id: 'u_ford', side: 'union', type: 'infantry', name: "Ford's Coloradans", leader: 'Capt. James Ford', x: 2, y: 14, hp: 75, order: BURN },
+        { id: 'u_lewis', side: 'union', type: 'infantry', name: '5th U.S. Infantry', leader: 'Capt. William Lewis', x: 3, y: 14, order: BURN },
+        { id: 'u_wynkoop', side: 'union', type: 'infantry', name: '1st Colorado, Company A', leader: 'Capt. Edward Wynkoop', x: 4, y: 14, order: BURN },
+        { id: 'u_ford', side: 'union', type: 'infantry', name: "Ford's Coloradans", leader: 'Capt. James Ford', x: 2, y: 14, order: BURN },
         { id: 'u_chaves', side: 'union', type: 'sharpshooter', name: 'New Mexico Volunteers', leader: 'Lt. Col. Manuel Chaves', x: 5, y: 14, hp: 60, order: BURN },
       ],
     },
@@ -303,11 +303,11 @@ export const GLORIETA: Scenario = {
   edge: {
     union: {
       text: "Because the Virginia was stopped at Hampton Roads, the War Department has time to read its mail from the West: Captain Scott Anthony's company comes down from Fort Union to join Colonel Slough.",
-      unit: { id: 'u_anthony', side: 'union', type: 'infantry', name: '1st Colorado, Company E', leader: 'Capt. Scott Anthony', x: 17, y: 7, hp: 65, order: { kind: 'defend', x: 16, y: 7, radius: 2, reserveFor: 'kozlowski' } },
+      unit: { id: 'u_anthony', side: 'union', type: 'infantry', name: '1st Colorado, Company E', leader: 'Capt. Scott Anthony', x: 17, y: 7, order: { kind: 'defend', x: 16, y: 7, radius: 2, reserveFor: 'kozlowski' } },
     },
     confederate: {
       text: "Because the Virginia broke the blockade at Hampton Roads, everybody in Texas has heard that the war is nearly won: Adair's company has come to be in at the end.",
-      unit: { id: 'c_adair', side: 'confederate', type: 'infantry', name: '7th Texas, Company H', leader: 'Capt. Isaac Adair', x: 6, y: 8, hp: 65 },
+      unit: { id: 'c_adair', side: 'confederate', type: 'infantry', name: '7th Texas, Company H', leader: 'Capt. Isaac Adair', x: 6, y: 8 },
     },
   },
 

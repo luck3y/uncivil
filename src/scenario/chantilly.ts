@@ -73,7 +73,7 @@ export const CHANTILLY: Scenario = {
   turnLimit: 11,
   turnLimitWinner: 'union',
   nights: [11],
-  routThreshold: { union: 0.1, confederate: 0.1 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [],
   contest: { ...OX_ROAD, name: 'The Ox Road' },
   storm: { from: 4, cut: 0.4 },
@@ -81,21 +81,21 @@ export const CHANTILLY: Scenario = {
 
   units: [
     // ---- Union: Stevens's division, up from the pike ----
-    { id: 'u_79ny', side: 'union', type: 'infantry', name: '79th New York (Highlanders)', leader: 'Lt. Col. David Morrison', x: 9, y: 9, hp: 67, order: at(10, 7, 2, 7) },
-    { id: 'u_28ma', side: 'union', type: 'infantry', name: '28th Massachusetts', leader: 'Capt. Andrew Caraher', x: 10, y: 9, hp: 72, order: at(9, 8, 2, 7) },
-    { id: 'u_50pa', side: 'union', type: 'infantry', name: '50th Pennsylvania', leader: 'Maj. Edward Overton', x: 12, y: 9, hp: 67, order: at(12, 8, 2, 8) },
-    { id: 'u_8mi', side: 'union', type: 'infantry', name: '8th Michigan', leader: 'Lt. Col. Frank Graves', x: 11, y: 10, hp: 58, order: at(12, 9, 2, 8) },
-    { id: 'u_100pa', side: 'union', type: 'infantry', name: '100th Pennsylvania (Roundheads)', leader: 'Capt. James Cornelius', x: 9, y: 10, hp: 63, order: at(8, 9, 2, 8) },
-    { id: 'u_46ny', side: 'union', type: 'infantry', name: '46th New York', leader: 'Maj. Julius Parcus', x: 12, y: 11, hp: 54, order: road(2) },
-    { id: 'u_benjamin', side: 'union', type: 'artillery', name: "Benjamin's Battery", leader: 'Lt. Samuel Benjamin', x: 13, y: 10, hp: 72, order: at(12, 10, 1) },
+    { id: 'u_79ny', side: 'union', type: 'infantry', name: '79th New York (Highlanders)', leader: 'Lt. Col. David Morrison', x: 9, y: 9, order: at(10, 7, 2, 7) },
+    { id: 'u_28ma', side: 'union', type: 'infantry', name: '28th Massachusetts', leader: 'Capt. Andrew Caraher', x: 10, y: 9, order: at(9, 8, 2, 7) },
+    { id: 'u_50pa', side: 'union', type: 'infantry', name: '50th Pennsylvania', leader: 'Maj. Edward Overton', x: 12, y: 9, order: at(12, 8, 2, 8) },
+    { id: 'u_8mi', side: 'union', type: 'infantry', name: '8th Michigan', leader: 'Lt. Col. Frank Graves', x: 11, y: 10, order: at(12, 9, 2, 8) },
+    { id: 'u_100pa', side: 'union', type: 'infantry', name: '100th Pennsylvania (Roundheads)', leader: 'Capt. James Cornelius', x: 9, y: 10, order: at(8, 9, 2, 8) },
+    { id: 'u_46ny', side: 'union', type: 'infantry', name: '46th New York', leader: 'Maj. Julius Parcus', x: 12, y: 11, order: road(2) },
+    { id: 'u_benjamin', side: 'union', type: 'artillery', name: "Benjamin's Battery", leader: 'Lt. Samuel Benjamin', x: 13, y: 10, order: at(12, 10, 1) },
 
     // ---- Confederate: Ewell's old division, under Lawton, and the first of A. P. Hill's ----
-    { id: 'c_hays', side: 'confederate', type: 'infantry', name: "Hays's Louisianans (Strong)", leader: 'Col. Henry Strong', x: 10, y: 5, hp: 68, order: ATTACK },
-    { id: 'c_trimble', side: 'confederate', type: 'infantry', name: "Trimble's Brigade (Brown)", leader: 'Capt. William Brown', x: 12, y: 5, hp: 68, order: road(3) },
-    { id: 'c_lawton', side: 'confederate', type: 'infantry', name: "Lawton's Georgians (Douglass)", leader: 'Col. Marcellus Douglass', x: 13, y: 4, hp: 78, order: road(2) },
-    { id: 'c_early', side: 'confederate', type: 'infantry', name: "Early's Virginians", leader: 'Brig. Gen. Jubal Early', x: 11, y: 4, hp: 84, order: road(2) },
-    { id: 'c_branch', side: 'confederate', type: 'infantry', name: "Branch's North Carolinians", leader: 'Brig. Gen. Lawrence Branch', x: 5, y: 6, hp: 78, order: ATTACK },
-    { id: 'c_field', side: 'confederate', type: 'infantry', name: "Field's Virginians (Brockenbrough)", leader: 'Col. John Brockenbrough', x: 7, y: 5, hp: 68, order: ATTACK },
+    { id: 'c_hays', side: 'confederate', type: 'infantry', name: "Hays's Louisianans (Strong)", leader: 'Col. Henry Strong', x: 10, y: 5, order: ATTACK },
+    { id: 'c_trimble', side: 'confederate', type: 'infantry', name: "Trimble's Brigade (Brown)", leader: 'Capt. William Brown', x: 12, y: 5, order: road(3) },
+    { id: 'c_lawton', side: 'confederate', type: 'infantry', name: "Lawton's Georgians (Douglass)", leader: 'Col. Marcellus Douglass', x: 13, y: 4, order: road(2) },
+    { id: 'c_early', side: 'confederate', type: 'infantry', name: "Early's Virginians", leader: 'Brig. Gen. Jubal Early', x: 11, y: 4, order: road(2) },
+    { id: 'c_branch', side: 'confederate', type: 'infantry', name: "Branch's North Carolinians", leader: 'Brig. Gen. Lawrence Branch', x: 5, y: 6, order: ATTACK },
+    { id: 'c_field', side: 'confederate', type: 'infantry', name: "Field's Virginians (Brockenbrough)", leader: 'Col. John Brockenbrough', x: 7, y: 5, order: ATTACK },
     // ---- both armies: the ambulances ----
     { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ninth Corps Ambulances', leader: 'Surgeons of the corps', x: 10, y: 11, order: { kind: 'hold', radius: 2 } },
     { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: "Jackson's Infirmary Corps", leader: 'Surg. Hunter McGuire', x: 10, y: 3, order: { kind: 'hold', radius: 2 } },
@@ -105,54 +105,54 @@ export const CHANTILLY: Scenario = {
     {
       turn: 2, side: 'union',
       units: [
-        { id: 'u_21ma', side: 'union', type: 'infantry', name: '21st Massachusetts', leader: 'Col. William Clark', x: 14, y: 14, hp: 67, order: road(2) },
-        { id: 'u_51ny', side: 'union', type: 'infantry', name: '51st New York', leader: 'Lt. Col. Robert Potter', x: 13, y: 14, hp: 72, order: at(12, 12, 2) },
-        { id: 'u_51pa', side: 'union', type: 'infantry', name: '51st Pennsylvania', leader: 'Col. John Hartranft', x: 15, y: 14, hp: 72, order: road(1) },
+        { id: 'u_21ma', side: 'union', type: 'infantry', name: '21st Massachusetts', leader: 'Col. William Clark', x: 14, y: 14, order: road(2) },
+        { id: 'u_51ny', side: 'union', type: 'infantry', name: '51st New York', leader: 'Lt. Col. Robert Potter', x: 13, y: 14, order: at(12, 12, 2) },
+        { id: 'u_51pa', side: 'union', type: 'infantry', name: '51st Pennsylvania', leader: 'Col. John Hartranft', x: 15, y: 14, order: road(1) },
       ],
     },
     {
       turn: 4, side: 'union',
       units: [
-        { id: 'u_1ny', side: 'union', type: 'infantry', name: '1st New York', leader: 'Capt. Joseph Yeamans', x: 11, y: 14, hp: 63, order: at(9, 9, 3) },
-        { id: 'u_38ny', side: 'union', type: 'infantry', name: '38th and 101st New York', leader: 'Col. J. H. Hobart Ward', x: 10, y: 14, hp: 72, order: at(8, 9, 3) },
-        { id: 'u_40ny', side: 'union', type: 'infantry', name: '40th New York', leader: 'Col. Thomas Egan', x: 9, y: 14, hp: 67, order: at(7, 10, 3) },
-        { id: 'u_4me', side: 'union', type: 'infantry', name: '3rd and 4th Maine', leader: 'Col. Elijah Walker', x: 12, y: 14, hp: 72, order: at(10, 10, 3) },
-        { id: 'u_randolph', side: 'union', type: 'artillery', name: "Randolph's Battery", leader: 'Capt. George Randolph', x: 14, y: 14, hp: 67, order: at(10, 11, 1) },
+        { id: 'u_1ny', side: 'union', type: 'infantry', name: '1st New York', leader: 'Capt. Joseph Yeamans', x: 11, y: 14, order: at(9, 9, 3) },
+        { id: 'u_38ny', side: 'union', type: 'infantry', name: '38th and 101st New York', leader: 'Col. J. H. Hobart Ward', x: 10, y: 14, order: at(8, 9, 3) },
+        { id: 'u_40ny', side: 'union', type: 'infantry', name: '40th New York', leader: 'Col. Thomas Egan', x: 9, y: 14, order: at(7, 10, 3) },
+        { id: 'u_4me', side: 'union', type: 'infantry', name: '3rd and 4th Maine', leader: 'Col. Elijah Walker', x: 12, y: 14, order: at(10, 10, 3) },
+        { id: 'u_randolph', side: 'union', type: 'artillery', name: "Randolph's Battery", leader: 'Capt. George Randolph', x: 14, y: 14, order: at(10, 11, 1) },
       ],
     },
     {
       turn: 7, side: 'union',
       units: [
-        { id: 'u_robinson', side: 'union', type: 'infantry', name: "Robinson's Brigade", leader: 'Brig. Gen. John Robinson', x: 10, y: 14, hp: 72, order: at(9, 11, 3) },
-        { id: 'u_poe', side: 'union', type: 'infantry', name: "Poe's Brigade", leader: 'Col. Orlando Poe', x: 12, y: 14, hp: 72, order: road(2) },
+        { id: 'u_robinson', side: 'union', type: 'infantry', name: "Robinson's Brigade", leader: 'Brig. Gen. John Robinson', x: 10, y: 14, order: at(9, 11, 3) },
+        { id: 'u_poe', side: 'union', type: 'infantry', name: "Poe's Brigade", leader: 'Col. Orlando Poe', x: 12, y: 14, order: road(2) },
       ],
     },
     {
       turn: 2, side: 'confederate',
       units: [
-        { id: 'c_gregg', side: 'confederate', type: 'infantry', name: "Gregg's South Carolinians", leader: 'Brig. Gen. Maxcy Gregg', x: 0, y: 1, hp: 68, order: ATTACK },
-        { id: 'c_thomas', side: 'confederate', type: 'infantry', name: "Thomas's Georgians", leader: 'Col. Edward Thomas', x: 1, y: 1, hp: 78, order: ATTACK },
+        { id: 'c_gregg', side: 'confederate', type: 'infantry', name: "Gregg's South Carolinians", leader: 'Brig. Gen. Maxcy Gregg', x: 0, y: 1, order: ATTACK },
+        { id: 'c_thomas', side: 'confederate', type: 'infantry', name: "Thomas's Georgians", leader: 'Col. Edward Thomas', x: 1, y: 1, order: ATTACK },
       ],
     },
     {
       turn: 3, side: 'confederate',
       units: [
-        { id: 'c_pender', side: 'confederate', type: 'infantry', name: "Pender's North Carolinians", leader: 'Brig. Gen. Dorsey Pender', x: 0, y: 1, hp: 78, order: road(2) },
-        { id: 'c_archer', side: 'confederate', type: 'infantry', name: "Archer's Tennesseans", leader: 'Brig. Gen. James Archer', x: 1, y: 1, hp: 68, order: ATTACK },
-        { id: 'c_pelham', side: 'confederate', type: 'horse', name: "Stuart's Horse Artillery (Pelham)", leader: 'Capt. John Pelham', x: 2, y: 1, hp: 63, order: at(14, 6, 2) },
+        { id: 'c_pender', side: 'confederate', type: 'infantry', name: "Pender's North Carolinians", leader: 'Brig. Gen. Dorsey Pender', x: 0, y: 1, order: road(2) },
+        { id: 'c_archer', side: 'confederate', type: 'infantry', name: "Archer's Tennesseans", leader: 'Brig. Gen. James Archer', x: 1, y: 1, order: ATTACK },
+        { id: 'c_pelham', side: 'confederate', type: 'horse', name: "Stuart's Horse Artillery (Pelham)", leader: 'Capt. John Pelham', x: 2, y: 1, hp: 65, order: at(14, 6, 2) },
       ],
     },
     {
       turn: 5, side: 'confederate',
       units: [
-        { id: 'c_starke', side: 'confederate', type: 'infantry', name: "Jackson's Old Division (Starke)", leader: 'Brig. Gen. William Starke', x: 0, y: 1, hp: 94, order: road(2) },
-        { id: 'c_grigsby', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Grigsby)', leader: 'Col. Andrew Grigsby', x: 1, y: 1, hp: 63, order: road(3) },
+        { id: 'c_starke', side: 'confederate', type: 'infantry', name: "Jackson's Old Division (Starke)", leader: 'Brig. Gen. William Starke', x: 0, y: 1, order: road(2) },
+        { id: 'c_grigsby', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Grigsby)', leader: 'Col. Andrew Grigsby', x: 1, y: 1, hp: 80, under: 'badly hurt at Second Bull Run, days ago', order: road(3) },
       ],
     },
     {
       turn: 8, side: 'confederate',
       units: [
-        { id: 'c_gtanderson', side: 'confederate', type: 'infantry', name: "Longstreet's Advance (Anderson)", leader: 'Col. George T. Anderson', x: 0, y: 1, hp: 88, order: road(2) },
+        { id: 'c_gtanderson', side: 'confederate', type: 'infantry', name: "Longstreet's Advance (Anderson)", leader: 'Col. George T. Anderson', x: 0, y: 1, order: road(2) },
       ],
     },
   ],
@@ -179,16 +179,16 @@ export const CHANTILLY: Scenario = {
       "The whole of Pope's army is on the Warrenton Pike behind you, with its wagons. If Jackson gets there, that army will not reach Washington.",
       'Do not wait for Jackson to find out how few you are. Maj. Gen. Jesse Reno sends three more regiments on turn 2. Maj. Gen. Philip Kearny is coming too, with one brigade on turn 4 and the rest of his division on turn 7.',
       'There is a thunderstorm coming, on turn 4. After that the powder is wet: guns do little at a distance, and men who are attacked can hardly fire back. Use the bayonet, and strike first.',
-      'VICTORY: If the Confederates do not hold the Ox Road at dark (the end of turn 11), or you break their army (reduce it below 10% strength), then you have won.',
-      'DEFEAT: If the Confederates hold the Ox Road at dark, or you fall below 10% strength, then Pope\'s army is cut off and you will lose.',
+      'VICTORY: If the Confederates do not hold the Ox Road at dark (the end of turn 11), or you break their army (reduce it below 20% strength), then you have won.',
+      'DEFEAT: If the Confederates hold the Ox Road at dark, or you fall below 20% strength, then Pope\'s army is cut off and you will lose.',
     ],
     confederate: [
       "You are Maj. Gen. Stonewall Jackson, and you command half of General Lee's army. Your men have marched for two days with little to eat but green corn, and have gone around General Pope's Union army without his noticing. He is noticing now.",
       "Hold the Ox Road tonight, and you will be on the Warrenton Pike in the morning, with Pope's army cut in two. There is not much in the way: a cornfield, a farm, and a small number of people who are about to attack you.",
       "Brig. Gen. Alexander Lawton's division is in the woods on the left, as your men see it, and Maj. Gen. A. P. Hill's on the right. More of Hill's brigades come on turns 2 and 3, your own old division on turn 5, and the first of Longstreet's on turn 8.",
       'A thunderstorm breaks on turn 4. After that the powder is wet: guns do little at a distance, and men who are attacked can hardly fire back. Use the bayonet, and strike first.',
-      'VICTORY: If you hold the Ox Road, by the farm fields, at dark (the end of turn 11), or break the Union army (reduce it below 10% strength), then you have won.',
-      'DEFEAT: If the Union holds the Ox Road at dark, or nobody does, or you fall below 10% strength, then the Union army will get away and you will lose.',
+      'VICTORY: If you hold the Ox Road, by the farm fields, at dark (the end of turn 11), or break the Union army (reduce it below 20% strength), then you have won.',
+      'DEFEAT: If the Union holds the Ox Road at dark, or nobody does, or you fall below 20% strength, then the Union army will get away and you will lose.',
     ],
   },
 
@@ -317,11 +317,11 @@ export const CHANTILLY: Scenario = {
   edge: {
     union: {
       text: "Because Second Bull Run was won, General Pope is in no hurry, and General Hooker has a brigade to lend: General Grover's men are already on the Ox Road.",
-      unit: { id: 'u_grover', side: 'union', type: 'infantry', name: "Grover's Brigade", leader: 'Brig. Gen. Cuvier Grover', x: 13, y: 12, hp: 70, order: at(13, 11, 2) },
+      unit: { id: 'u_grover', side: 'union', type: 'infantry', name: "Grover's Brigade", leader: 'Brig. Gen. Cuvier Grover', x: 13, y: 12, hp: 70, under: 'badly hurt at Second Bull Run, days ago', order: at(13, 11, 2) },
     },
     confederate: {
       text: "Because Second Bull Run was won, General Stuart's horsemen have the run of the country, and General Fitzhugh Lee's cavalry has come around the right end of the Union line.",
-      unit: { id: 'c_fitzlee', side: 'confederate', type: 'cavalry', name: "Fitz Lee's Cavalry", leader: 'Brig. Gen. Fitzhugh Lee', x: 18, y: 4, hp: 56, order: ATTACK },
+      unit: { id: 'c_fitzlee', side: 'confederate', type: 'cavalry', name: "Fitz Lee's Cavalry", leader: 'Brig. Gen. Fitzhugh Lee', x: 18, y: 4, order: ATTACK },
     },
   },
 

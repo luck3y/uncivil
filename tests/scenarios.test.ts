@@ -1,18 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { TERRAIN } from '../src/engine/data';
-import { attackRange, canFireAt, createGame, endTurn, getUnit, manhattan, parseMap, type AdvancedRule } from '../src/engine/rules';
+import { ADVANCED_RULES, attackRange, canFireAt, createGame, endTurn, getUnit, manhattan, parseMap, STANDARD_RULES } from '../src/engine/rules';
 import type { Scenario } from '../src/engine/types';
 import { annihilationVersion } from '../src/scenario/annihilation';
 import { COMMANDS, everyUnit } from '../src/scenario/command';
 import { BATTLES, TUTORIAL } from '../src/scenario/index';
-import { ruledVersion } from '../src/scenario/ruleBalance';
 
-/** The battle under every mix of the rules that change its armies, and until one army is destroyed. */
+/** The battle by the standard rules, by all of them, and until one army is destroyed. */
 function versions(sc: Scenario): [string, Scenario][] {
-  const rules: AdvancedRule[] = ['zoc', 'flanking', 'reprisal', 'ammo'];
-  const mixes = Array.from({ length: 16 }, (_, i) => rules.filter((_, k) => (i >> k) & 1));
-  const usual = mixes.map((advanced): [string, Scenario] => [advanced.join('+') || 'no rules', ruledVersion({ ...sc, advanced })]);
-  return sc.tutorial ? usual : [...usual, ['annihilation', annihilationVersion(sc)], ['annihilation+reprisal', annihilationVersion(sc, true)]];
+  const usual: [string, Scenario][] = [['standard', { ...sc, advanced: [...STANDARD_RULES] }], ['every rule', { ...sc, advanced: ADVANCED_RULES.map((r) => r.id) }]];
+  return sc.tutorial ? usual : [...usual, ['annihilation', annihilationVersion(sc)]];
 }
 
 const twice = (list: string[]) => list.filter((v, i) => list.indexOf(v) !== i);
@@ -71,16 +68,12 @@ describe.each([TUTORIAL, ...BATTLES].map((sc) => [sc.id, sc] as const))('%s', (_
   });
 });
 
-it('a single unit can start weaker in one mix of rules, and only there', () => {
-  const perryville = BATTLES.find((b) => b.id === 'perryville-1862')!;
-  const wharton = (advanced: AdvancedRule[]) => {
-    const { units } = ruledVersion({ ...perryville, advanced });
-    const hp = (id: string) => units.find((u) => u.id === id)!.hp!;
-    // the cavalry on the other flank starts at the same strength, and shows what the whole side's handicap is
-    return hp('c_wharton') / hp('c_wheeler');
-  };
-  expect(wharton(['contested', 'flanking', 'reprisal'])).toBeCloseTo(0.725, 1);
-  for (const rules of [['contested'], ['contested', 'reprisal'], ['contested', 'flanking'], ['contested', 'zoc', 'flanking', 'reprisal']] as AdvancedRule[][]) expect(wharton(rules)).toBe(1);
+it('starts the armies as the battle says, whatever the rules', () => {
+  // there is no hidden correction of anybody's strength: it all has to be in the battle's own file
+  for (const sc of BATTLES) {
+    const asWritten = Object.fromEntries(sc.units.map((u) => [u.id, u.hp ?? 100]));
+    for (const [name, v] of versions(sc)) expect(Object.fromEntries(createGame(v, 1).units.filter((u) => u.id in asWritten).map((u) => [u.id, u.hp])), `${sc.title}, ${name}`).toEqual(asWritten);
+  }
 });
 
 describe('the lessons of the tutorial', () => {

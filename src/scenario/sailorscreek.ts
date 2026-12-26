@@ -69,12 +69,13 @@ export const SAILORS_CREEK: Scenario = {
   turnLimit: 12,
   turnLimitWinner: 'union',
   nights: [12],
-  routThreshold: { union: 0.1, confederate: 0.42 }, // those who get away count as kept
+  routThreshold: { union: 0.2, confederate: 0.2 }, // those who get away count as kept
   noRoutWhileWaiting: ['union', 'confederate'],
   objectives: [],
   exit: { side: 'confederate', x: 0, by: 'the west edge', need: 8, what: "Lee's rear guard" },
   nightfall: "It is dark, and too few of them have come out of the valley of Sailor's Creek. Lee has lost a quarter of his army in one afternoon.",
 
+  under: { confederate: 'worn out and starving on the retreat' },
   units: [
     // ---- Confederate: Anderson's two divisions, at the head of the column ----
     { id: 'c_huger', side: 'confederate', type: 'artillery', name: "Huger's Guns", leader: 'Lt. Col. Frank Huger', x: 11, y: 9, hp: 60, order: GO },
@@ -91,9 +92,9 @@ export const SAILORS_CREEK: Scenario = {
     { id: 'c_dubose', side: 'confederate', type: 'infantry', name: "DuBose's Georgians", leader: 'Brig. Gen. Dudley DuBose', x: 19, y: 5, hp: 60, order: at(8, 9, 2, 6) },
 
     // ---- Union: Crook's cavalry, coming up from the south ----
-    { id: 'u_smithc', side: 'union', type: 'cavalry', name: "Crook's 3rd Brigade (Smith)", leader: 'Col. Charles H. Smith', x: 14, y: 13, hp: 80, order: at(11, 12, 2, 3) },
-    { id: 'u_gregg', side: 'union', type: 'cavalry', name: "Crook's 2nd Brigade (Gregg)", leader: 'Col. J. Irvin Gregg', x: 16, y: 12, hp: 80 },
-    { id: 'u_davies', side: 'union', type: 'cavalry', name: "Crook's 1st Brigade (Davies)", leader: 'Brig. Gen. Henry Davies', x: 18, y: 12, hp: 80 },
+    { id: 'u_smithc', side: 'union', type: 'cavalry', name: "Crook's 3rd Brigade (Smith)", leader: 'Col. Charles H. Smith', x: 14, y: 13, order: at(11, 12, 2, 3) },
+    { id: 'u_gregg', side: 'union', type: 'cavalry', name: "Crook's 2nd Brigade (Gregg)", leader: 'Col. J. Irvin Gregg', x: 16, y: 12 },
+    { id: 'u_davies', side: 'union', type: 'cavalry', name: "Crook's 1st Brigade (Davies)", leader: 'Brig. Gen. Henry Davies', x: 18, y: 12 },
   ],
 
   reinforcements: [
@@ -108,9 +109,9 @@ export const SAILORS_CREEK: Scenario = {
     {
       turn: 2, side: 'union',
       units: [
-        { id: 'u_pennington', side: 'union', type: 'cavalry', name: "Custer's 1st Brigade (Pennington)", leader: 'Col. Alexander Pennington', x: 9, y: 14, hp: 80, order: at(7, 12, 1, 6) },
-        { id: 'u_wells', side: 'union', type: 'cavalry', name: "Custer's 2nd Brigade (Wells)", leader: 'Col. William Wells', x: 8, y: 14, hp: 80, order: at(6, 12, 1, 6) },
-        { id: 'u_capehart', side: 'union', type: 'cavalry', name: "Custer's 3rd Brigade (Capehart)", leader: 'Col. Henry Capehart', x: 7, y: 14, hp: 80, order: at(5, 12, 1, 6) },
+        { id: 'u_pennington', side: 'union', type: 'cavalry', name: "Custer's 1st Brigade (Pennington)", leader: 'Col. Alexander Pennington', x: 9, y: 14, order: at(7, 12, 1, 6) },
+        { id: 'u_wells', side: 'union', type: 'cavalry', name: "Custer's 2nd Brigade (Wells)", leader: 'Col. William Wells', x: 8, y: 14, order: at(6, 12, 1, 6) },
+        { id: 'u_capehart', side: 'union', type: 'cavalry', name: "Custer's 3rd Brigade (Capehart)", leader: 'Col. Henry Capehart', x: 7, y: 14, order: at(5, 12, 1, 6) },
       ],
     },
     {
@@ -123,8 +124,8 @@ export const SAILORS_CREEK: Scenario = {
     {
       turn: 3, side: 'union',
       units: [
-        { id: 'u_stagg', side: 'union', type: 'cavalry', name: 'Michigan Brigade (Stagg)', leader: 'Col. Peter Stagg', x: 10, y: 14, hp: 80 },
-        { id: 'u_fitzhugh', side: 'union', type: 'cavalry', name: "Devin's 2nd Brigade (Fitzhugh)", leader: 'Col. Charles Fitzhugh', x: 11, y: 14, hp: 80 },
+        { id: 'u_stagg', side: 'union', type: 'cavalry', name: 'Michigan Brigade (Stagg)', leader: 'Col. Peter Stagg', x: 10, y: 14 },
+        { id: 'u_fitzhugh', side: 'union', type: 'cavalry', name: "Devin's 2nd Brigade (Fitzhugh)", leader: 'Col. Charles Fitzhugh', x: 11, y: 14 },
         { id: 'u_miller', side: 'union', type: 'horse', name: 'Horse Artillery', leader: 'Lt. Marcus Miller', x: 12, y: 14, hp: 80 },
       ],
     },
@@ -138,20 +139,20 @@ export const SAILORS_CREEK: Scenario = {
     {
       turn: 5, side: 'union',
       units: [
-        { id: 'u_keifer', side: 'union', type: 'infantry', name: "Seymour's 2nd Brigade (Keifer)", leader: 'Col. J. Warren Keifer', x: 21, y: 5, hp: 80 },
-        { id: 'u_truex', side: 'union', type: 'infantry', name: "Seymour's 1st Brigade (Truex)", leader: 'Col. William Truex', x: 21, y: 6, hp: 80 },
-        { id: 'u_nugent', side: 'union', type: 'infantry', name: "Miles's Irish Brigade (Nugent)", leader: 'Col. Robert Nugent', x: 20, y: 0, hp: 80 },
-        { id: 'u_scott', side: 'union', type: 'infantry', name: "Miles's 1st Brigade (Scott)", leader: 'Col. George Scott', x: 21, y: 1, hp: 80 },
+        { id: 'u_keifer', side: 'union', type: 'infantry', name: "Seymour's 2nd Brigade (Keifer)", leader: 'Col. J. Warren Keifer', x: 21, y: 5 },
+        { id: 'u_truex', side: 'union', type: 'infantry', name: "Seymour's 1st Brigade (Truex)", leader: 'Col. William Truex', x: 21, y: 6 },
+        { id: 'u_nugent', side: 'union', type: 'infantry', name: "Miles's Irish Brigade (Nugent)", leader: 'Col. Robert Nugent', x: 20, y: 0 },
+        { id: 'u_scott', side: 'union', type: 'infantry', name: "Miles's 1st Brigade (Scott)", leader: 'Col. George Scott', x: 21, y: 1 },
       ],
     },
     {
       turn: 6, side: 'union',
       units: [
-        { id: 'u_edwards', side: 'union', type: 'infantry', name: "Wheaton's 3rd Brigade (Edwards)", leader: 'Col. Oliver Edwards', x: 21, y: 5, hp: 80 },
-        { id: 'u_hamblin', side: 'union', type: 'infantry', name: "Wheaton's 2nd Brigade (Hamblin)", leader: 'Col. Joseph Hamblin', x: 21, y: 7, hp: 80 },
-        { id: 'u_cowan', side: 'union', type: 'artillery', name: "Sixth Corps Guns (Cowan)", leader: 'Maj. Andrew Cowan', x: 20, y: 5, hp: 90 },
-        { id: 'u_shepherd', side: 'union', type: 'infantry', name: "De Trobriand's Brigade (Shepherd)", leader: 'Col. Russell Shepherd', x: 19, y: 0, hp: 80 },
-        { id: 'u_mcallister', side: 'union', type: 'infantry', name: "De Trobriand's 3rd Brigade (McAllister)", leader: 'Col. Robert McAllister', x: 21, y: 2, hp: 80 },
+        { id: 'u_edwards', side: 'union', type: 'infantry', name: "Wheaton's 3rd Brigade (Edwards)", leader: 'Col. Oliver Edwards', x: 21, y: 5 },
+        { id: 'u_hamblin', side: 'union', type: 'infantry', name: "Wheaton's 2nd Brigade (Hamblin)", leader: 'Col. Joseph Hamblin', x: 21, y: 7 },
+        { id: 'u_cowan', side: 'union', type: 'artillery', name: "Sixth Corps Guns (Cowan)", leader: 'Maj. Andrew Cowan', x: 20, y: 5 },
+        { id: 'u_shepherd', side: 'union', type: 'infantry', name: "De Trobriand's Brigade (Shepherd)", leader: 'Col. Russell Shepherd', x: 19, y: 0 },
+        { id: 'u_mcallister', side: 'union', type: 'infantry', name: "De Trobriand's 3rd Brigade (McAllister)", leader: 'Col. Robert McAllister', x: 21, y: 2 },
       ],
     },
   ],
@@ -184,16 +185,16 @@ export const SAILORS_CREEK: Scenario = {
       "Maj. Gen. George Crook's horsemen are on Pride's Church Road, at the bottom of the map. Maj. Gen. George Custer comes up by Marshall's Crossroads on turn 2, and Brig. Gen. Thomas Devin's men on turn 3. They have to hold the crossroads until the infantry comes.",
       'The Sixth Corps comes down the road from Deatonville, and the Second Corps north of it, on turns 5 and 6.',
       "The Confederates can leave anywhere on the west edge of the map. Most will try Marshall's Crossroads, but Maj. Gen. John Gordon's men may take the double bridges in the north.",
-      "VICTORY: If no more than seven Confederate units have left by the west edge when it is dark (the end of turn 12), or you break Lee's rear guard (reduce it below 42% strength, counting those who got away), then you have won.",
-      'DEFEAT: If eight of them get away, or you fall below 10% strength, then you will lose.',
+      "VICTORY: If no more than seven Confederate units have left by the west edge when it is dark (the end of turn 12), or you break Lee's rear guard (reduce it below 20% strength, counting those who got away), then you have won.",
+      'DEFEAT: If eight of them get away, or you fall below 20% strength, then you will lose.',
     ],
     confederate: [
       "You are Lt. Gen. Richard Ewell, in the back half of General Lee's army: Lt. Gen. Richard Anderson's corps goes first, then yours, then Maj. Gen. John Gordon's. General Lee is waiting for you at Rice's Station, off the west edge of the map, with the other half.",
       'The enemy has cavalry in front of you. Before evening he will have two corps of infantry behind you as well. Do not wait for them.',
       "There are two ways out: by the ford and Marshall's Crossroads, at the bottom of the map, or by the Jamestown Road and the double bridges, at the top. Gordon arrives behind the rest on turns 3 and 4.",
       'Your brigades are the size of regiments. Go through the enemy where you can, and around him where you cannot.',
-      'VICTORY: If any eight of your units, all marked with a star, leave by the west edge of the map before dark (the end of turn 12), or you break the Union force (reduce it below 10% strength), then you have won.',
-      'DEFEAT: If it is dark and fewer than eight have got away, or you fall below 42% strength, counting those who got away, then you will lose.',
+      'VICTORY: If any eight of your units, all marked with a star, leave by the west edge of the map before dark (the end of turn 12), or you break the Union force (reduce it below 20% strength), then you have won.',
+      'DEFEAT: If it is dark and fewer than eight have got away, or you fall below 20% strength, counting those who got away, then you will lose.',
     ],
   },
 
@@ -356,7 +357,7 @@ export const SAILORS_CREEK: Scenario = {
   edge: {
     union: {
       text: 'Your win at Five Forks has cut the last railroad, and nobody has to guard the road behind you: General Alfred Gibbs and his regulars are up with General Crook.',
-      unit: { id: 'u_gibbs', side: 'union', type: 'cavalry', name: 'Reserve Brigade (Gibbs)', leader: 'Brig. Gen. Alfred Gibbs', x: 15, y: 14, hp: 80, order: at(9, 12, 2, 5) },
+      unit: { id: 'u_gibbs', side: 'union', type: 'cavalry', name: 'Reserve Brigade (Gibbs)', leader: 'Brig. Gen. Alfred Gibbs', x: 15, y: 14, order: at(9, 12, 2, 5) },
     },
     confederate: {
       text: "Your win at Five Forks kept a railroad open for a few more days, and some of the men have eaten: General William Terry's Virginians are still with General Pickett.",

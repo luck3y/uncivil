@@ -62,7 +62,7 @@ export const COLD_HARBOR: Scenario = {
   turnLimit: 15,
   turnLimitWinner: 'confederate',
   nights: [5, 15],
-  routThreshold: { union: 0.1, confederate: 0.13 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   noRoutWhileWaiting: ['union'],
   // Real: Lee's men dug a maze of trenches on June 2, and Grant's dug in where they lay on June 3, with cups and bayonets.
   allDig: 6,
@@ -73,15 +73,15 @@ export const COLD_HARBOR: Scenario = {
 
   units: [
     // ---- Union: cavalry at the crossroads ----
-    { id: 'u_merritt', side: 'union', type: 'cavalry', name: "Torbert's Reserve Brigade (Merritt)", leader: 'Brig. Gen. Wesley Merritt', x: 17, y: 7, hp: 86 },
-    { id: 'u_custer', side: 'union', type: 'cavalry', name: "Torbert's Michigan Brigade (Custer)", leader: 'Brig. Gen. George Custer', x: 17, y: 8, hp: 86 },
+    { id: 'u_merritt', side: 'union', type: 'cavalry', name: "Torbert's Reserve Brigade (Merritt)", leader: 'Brig. Gen. Wesley Merritt', x: 17, y: 7 },
+    { id: 'u_custer', side: 'union', type: 'cavalry', name: "Torbert's Michigan Brigade (Custer)", leader: 'Brig. Gen. George Custer', x: 17, y: 8 },
     // ---- Union: Wright's VI Corps, marching in ----
-    { id: 'u_upton', side: 'union', type: 'infantry', name: "Russell's 2nd Brigade (Upton)", leader: 'Brig. Gen. Emory Upton', x: 19, y: 6, hp: 86 },
-    { id: 'u_truex', side: 'union', type: 'infantry', name: "Ricketts's 1st Brigade (Truex)", leader: 'Col. William Truex', x: 20, y: 6, hp: 86 },
-    { id: 'u_bfsmith', side: 'union', type: 'infantry', name: "Ricketts's 2nd Brigade (B. Smith)", leader: 'Col. Benjamin Smith', x: 20, y: 7, hp: 86 },
-    { id: 'u_penrose', side: 'union', type: 'infantry', name: "Russell's 1st Brigade (Penrose)", leader: 'Col. William Penrose', x: 19, y: 8, hp: 86 },
-    { id: 'u_lagrant', side: 'union', type: 'infantry', name: "Neill's Vermont Brigade (L. Grant)", leader: 'Brig. Gen. Lewis Grant', x: 20, y: 9, hp: 86 },
-    { id: 'u_tompkins', side: 'union', type: 'artillery', name: 'VI Corps Guns (Tompkins)', leader: 'Col. Charles Tompkins', x: 21, y: 7, hp: 86 },
+    { id: 'u_upton', side: 'union', type: 'infantry', name: "Russell's 2nd Brigade (Upton)", leader: 'Brig. Gen. Emory Upton', x: 19, y: 6 },
+    { id: 'u_truex', side: 'union', type: 'infantry', name: "Ricketts's 1st Brigade (Truex)", leader: 'Col. William Truex', x: 20, y: 6 },
+    { id: 'u_bfsmith', side: 'union', type: 'infantry', name: "Ricketts's 2nd Brigade (B. Smith)", leader: 'Col. Benjamin Smith', x: 20, y: 7 },
+    { id: 'u_penrose', side: 'union', type: 'infantry', name: "Russell's 1st Brigade (Penrose)", leader: 'Col. William Penrose', x: 19, y: 8 },
+    { id: 'u_lagrant', side: 'union', type: 'infantry', name: "Neill's Vermont Brigade (L. Grant)", leader: 'Brig. Gen. Lewis Grant', x: 20, y: 9 },
+    { id: 'u_tompkins', side: 'union', type: 'artillery', name: 'VI Corps Guns (Tompkins)', leader: 'Col. Charles Tompkins', x: 21, y: 7 },
 
     // ---- Confederate: Anderson's First Corps ----
     { id: 'c_keitt', side: 'confederate', type: 'infantry', name: "Kershaw's Brigade (Keitt)", leader: 'Col. Lawrence Keitt', x: 12, y: 7 },
@@ -106,25 +106,25 @@ export const COLD_HARBOR: Scenario = {
     {
       turn: 3, side: 'union',
       units: [
-        { id: 'u_burnham', side: 'union', type: 'infantry', name: "Brooks's 2nd Brigade (Burnham)", leader: 'Brig. Gen. Hiram Burnham', x: 21, y: 4, hp: 86 },
-        { id: 'u_henry', side: 'union', type: 'infantry', name: "Brooks's 3rd Brigade (Henry)", leader: 'Col. Guy Henry', x: 21, y: 5, hp: 86 },
-        { id: 'u_stannard', side: 'union', type: 'infantry', name: "Martindale's 1st Brigade (Stannard)", leader: 'Brig. Gen. George Stannard', x: 21, y: 3, hp: 86 },
-        { id: 'u_stedman', side: 'union', type: 'infantry', name: "Martindale's 2nd Brigade (Stedman)", leader: 'Col. Griffin Stedman', x: 21, y: 2, hp: 86 },
-        { id: 'u_drake', side: 'union', type: 'infantry', name: "Devens's 2nd Brigade (Drake)", leader: 'Col. Jeremiah Drake', x: 21, y: 6, hp: 86 },
-        { id: 'u_elder', side: 'union', type: 'artillery', name: 'XVIII Corps Guns (Elder)', leader: 'Capt. Samuel Elder', x: 21, y: 1, hp: 86 },
+        { id: 'u_burnham', side: 'union', type: 'infantry', name: "Brooks's 2nd Brigade (Burnham)", leader: 'Brig. Gen. Hiram Burnham', x: 21, y: 4 },
+        { id: 'u_henry', side: 'union', type: 'infantry', name: "Brooks's 3rd Brigade (Henry)", leader: 'Col. Guy Henry', x: 21, y: 5 },
+        { id: 'u_stannard', side: 'union', type: 'infantry', name: "Martindale's 1st Brigade (Stannard)", leader: 'Brig. Gen. George Stannard', x: 21, y: 3 },
+        { id: 'u_stedman', side: 'union', type: 'infantry', name: "Martindale's 2nd Brigade (Stedman)", leader: 'Col. Griffin Stedman', x: 21, y: 2 },
+        { id: 'u_drake', side: 'union', type: 'infantry', name: "Devens's 2nd Brigade (Drake)", leader: 'Col. Jeremiah Drake', x: 21, y: 6 },
+        { id: 'u_elder', side: 'union', type: 'artillery', name: 'XVIII Corps Guns (Elder)', leader: 'Capt. Samuel Elder', x: 21, y: 1 },
       ],
     },
     {
       turn: 6, side: 'union',
       units: [
-        { id: 'u_miles', side: 'union', type: 'infantry', name: "Barlow's 1st Brigade (Miles)", leader: 'Brig. Gen. Nelson Miles', x: 21, y: 12, hp: 86 },
-        { id: 'u_brooke', side: 'union', type: 'infantry', name: "Barlow's 4th Brigade (Brooke)", leader: 'Brig. Gen. John Brooke', x: 21, y: 13, hp: 86 },
-        { id: 'u_byrnes', side: 'union', type: 'infantry', name: "Barlow's Irish Brigade (Byrnes)", leader: 'Col. Richard Byrnes', x: 21, y: 14, hp: 86 },
-        { id: 'u_mckeen', side: 'union', type: 'infantry', name: "Gibbon's 1st Brigade (McKeen)", leader: 'Col. Boyd McKeen', x: 21, y: 11, hp: 86 },
-        { id: 'u_tyler', side: 'union', type: 'infantry', name: "Gibbon's 4th Brigade (Tyler)", leader: 'Brig. Gen. Robert Tyler', x: 21, y: 10, hp: 86 },
-        { id: 'u_smyth', side: 'union', type: 'infantry', name: "Gibbon's 3rd Brigade (Smyth)", leader: 'Col. Thomas Smyth', x: 21, y: 9, hp: 86 },
-        { id: 'u_tidball', side: 'union', type: 'artillery', name: 'II Corps Guns (Tidball)', leader: 'Col. John Tidball', x: 20, y: 14, hp: 86 },
-        { id: 'u_sharpshooters', side: 'union', type: 'sharpshooter', name: '1st U.S. Sharpshooters', leader: "Birney's division, II Corps", x: 20, y: 12, hp: 58 },
+        { id: 'u_miles', side: 'union', type: 'infantry', name: "Barlow's 1st Brigade (Miles)", leader: 'Brig. Gen. Nelson Miles', x: 21, y: 12 },
+        { id: 'u_brooke', side: 'union', type: 'infantry', name: "Barlow's 4th Brigade (Brooke)", leader: 'Brig. Gen. John Brooke', x: 21, y: 13 },
+        { id: 'u_byrnes', side: 'union', type: 'infantry', name: "Barlow's Irish Brigade (Byrnes)", leader: 'Col. Richard Byrnes', x: 21, y: 14 },
+        { id: 'u_mckeen', side: 'union', type: 'infantry', name: "Gibbon's 1st Brigade (McKeen)", leader: 'Col. Boyd McKeen', x: 21, y: 11 },
+        { id: 'u_tyler', side: 'union', type: 'infantry', name: "Gibbon's 4th Brigade (Tyler)", leader: 'Brig. Gen. Robert Tyler', x: 21, y: 10 },
+        { id: 'u_smyth', side: 'union', type: 'infantry', name: "Gibbon's 3rd Brigade (Smyth)", leader: 'Col. Thomas Smyth', x: 21, y: 9 },
+        { id: 'u_tidball', side: 'union', type: 'artillery', name: 'II Corps Guns (Tidball)', leader: 'Col. John Tidball', x: 20, y: 14 },
+        { id: 'u_sharpshooters', side: 'union', type: 'sharpshooter', name: '1st U.S. Sharpshooters', leader: "Birney's division, II Corps", x: 20, y: 12, hp: 60 },
       ],
     },
     {
@@ -176,8 +176,8 @@ export const COLD_HARBOR: Scenario = {
       'There is a gap in the Confederate line by the swampy ravine, in the middle of the map. Nobody over there has noticed it yet.',
       'From turn 6 on your infantry can dig itself in without engineers, wherever it stands. So can the Confederates, so do not give them much time.',
       'Do not attack everywhere at once. Grant really did that on June 3, and lost thousands of men in one morning.',
-      'VICTORY: If your infantry captures New Cold Harbor (which takes two or more turns), or you break the Confederate army (reduce it below 13% strength), then you have won.',
-      'DEFEAT: If you lose Old Cold Harbor, the crossroads behind you, or fail to win within 15 turns, or fall below 10% strength after turn 6, then you will lose.',
+      'VICTORY: If your infantry captures New Cold Harbor (which takes two or more turns), or you break the Confederate army (reduce it below 20% strength), then you have won.',
+      'DEFEAT: If you lose Old Cold Harbor, the crossroads behind you, or fail to win within 15 turns, or fall below 20% strength after turn 6, then you will lose.',
     ],
     confederate: [
       "You are General Robert E. Lee. You cannot go back any farther. Behind you, off the left edge of the map, is Richmond.",
@@ -185,8 +185,8 @@ export const COLD_HARBOR: Scenario = {
       "Watch the road in the middle, and the gap by the swampy ravine. Brig. Gen. Eppa Hunton's brigade is your only reserve.",
       'From turn 6 on your infantry can dig itself in without engineers, wherever it stands. Dig a second line behind the first, and close the gap. The Union infantry can dig too.',
       "Maj. Gen. John Breckinridge's division comes up in the south, by Turkey Hill, on turn 6, at the same time as a whole Union corps under Maj. Gen. Winfield Hancock.",
-      'VICTORY: If you hold New Cold Harbor for 15 turns, or your infantry captures Old Cold Harbor (which takes two or more turns), or you break the Union army (reduce it below 10% strength after turn 6), then you have won.',
-      'DEFEAT: If you lose New Cold Harbor, or fall below 13% strength, then the road to Richmond is open and you will lose.',
+      'VICTORY: If you hold New Cold Harbor for 15 turns, or your infantry captures Old Cold Harbor (which takes two or more turns), or you break the Union army (reduce it below 20% strength after turn 6), then you have won.',
+      'DEFEAT: If you lose New Cold Harbor, or fall below 20% strength, then the road to Richmond is open and you will lose.',
     ],
   },
 
@@ -298,11 +298,11 @@ export const COLD_HARBOR: Scenario = {
   edge: {
     union: {
       text: "Because General Sherman broke the Confederate line at Resaca, the government in Richmond has had to send men to Georgia, and you can thin your lines elsewhere: General Frank Wheaton's Pennsylvanians join General Wright's corps.",
-      unit: { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Neill's 1st Brigade (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 21, y: 8, hp: 77 },
+      unit: { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Neill's 1st Brigade (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 21, y: 8 },
     },
     confederate: {
       text: "Because General Johnston held at Resaca, Georgia needs no help from Virginia, and you have men to spare for the gap in the line: General John Gregg's Texans stand behind it.",
-      unit: { id: 'c_gregg', side: 'confederate', type: 'infantry', name: "Field's Texas Brigade (Gregg)", leader: 'Brig. Gen. John Gregg', x: 8, y: 6, hp: 50, order: { kind: 'defend', x: 8, y: 6, radius: 1 } },
+      unit: { id: 'c_gregg', side: 'confederate', type: 'infantry', name: "Field's Texas Brigade (Gregg)", leader: 'Brig. Gen. John Gregg', x: 8, y: 6, hp: 50, under: 'only a few hundred men are left', order: { kind: 'defend', x: 8, y: 6, radius: 1 } },
     },
   },
 

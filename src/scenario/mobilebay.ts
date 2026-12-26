@@ -77,7 +77,7 @@ export const MOBILE_BAY: Scenario = {
   turnLimit: 12,
   turnLimitWinner: 'confederate',
   nightfall: "The Tennessee still flies her flag, and Admiral Farragut's coal and shells are running out.",
-  routThreshold: { union: 0.25, confederate: 0 },
+  routThreshold: { union: 0.2, confederate: 0 },
   objectives: [],
 
   units: [
@@ -85,7 +85,7 @@ export const MOBILE_BAY: Scenario = {
     // the computer sends the Tecumseh where Craven took her, across the torpedoes
     { id: 'u_tecumseh', side: 'union', type: 'ironclad', name: 'USS Tecumseh', leader: 'Cmdr. Tunis Craven', x: 13, y: 12, order: { kind: 'defend', x: 11, y: 9, radius: 0, untilTurn: 4 } },
     { id: 'u_manhattan', side: 'union', type: 'ironclad', name: 'USS Manhattan', leader: 'Her captain', x: 14, y: 13, order: PAST_THE_FORTS },
-    { id: 'u_chickasaw', side: 'union', type: 'ironclad', name: 'USS Winnebago and Chickasaw', leader: 'River monitors', x: 14, y: 14, hp: 80, order: PAST_THE_FORTS },
+    { id: 'u_chickasaw', side: 'union', type: 'ironclad', name: 'USS Winnebago and Chickasaw', leader: 'River monitors', x: 14, y: 14, hp: 80, under: 'light monitors, built for rivers', order: PAST_THE_FORTS },
     // ---- Union: the wooden ships, lashed in pairs ----
     { id: 'u_brooklyn', side: 'union', type: 'gunboat', name: 'USS Brooklyn, with Octorara', leader: 'Capt. James Alden', x: 12, y: 12, order: PAST_THE_FORTS },
     { id: 'u_hartford', side: 'union', type: 'gunboat', name: 'USS Hartford, with Metacomet', leader: 'Capt. Percival Drayton', x: 12, y: 13, order: PAST_THE_FORTS },
@@ -93,15 +93,15 @@ export const MOBILE_BAY: Scenario = {
     { id: 'u_lackawanna', side: 'union', type: 'gunboat', name: 'USS Lackawanna, with Seminole', leader: 'Her captain', x: 11, y: 13, hp: 90, order: PAST_THE_FORTS },
     { id: 'u_monongahela', side: 'union', type: 'gunboat', name: 'USS Monongahela, with Kennebec', leader: 'Her captain', x: 11, y: 14, hp: 90, order: PAST_THE_FORTS },
     // ---- Union: Granger's men, ashore on Dauphin Island ----
-    { id: 'u_granger1', side: 'union', type: 'infantry', name: "Granger's Infantry", leader: 'Maj. Gen. Gordon Granger', x: 0, y: 10, hp: 60 },
-    { id: 'u_granger2', side: 'union', type: 'artillery', name: "Granger's Battery", leader: 'Dragged through the sand', x: 0, y: 8, hp: 50 },
+    { id: 'u_granger1', side: 'union', type: 'infantry', name: "Granger's Infantry", leader: 'Maj. Gen. Gordon Granger', x: 0, y: 10 },
+    { id: 'u_granger2', side: 'union', type: 'artillery', name: "Granger's Battery", leader: 'Dragged through the sand', x: 0, y: 8 },
 
     // ---- Confederate: the forts ----
-    { id: 'c_morgan1', side: 'confederate', type: 'artillery', name: 'Fort Morgan, Channel Guns', leader: 'Brig. Gen. Richard Page', x: 15, y: 9, hp: 60, order: { kind: 'hold', radius: 0 } },
-    { id: 'c_morgan2', side: 'confederate', type: 'artillery', name: 'Fort Morgan, Water Battery', leader: 'Heavy artillery', x: 15, y: 10, hp: 60, order: { kind: 'hold', radius: 0 } },
-    { id: 'c_morgan3', side: 'confederate', type: 'artillery', name: 'Fort Morgan, Bay Guns', leader: 'Heavy artillery', x: 15, y: 8, hp: 60, order: { kind: 'hold', radius: 0 } },
-    { id: 'c_gaines1', side: 'confederate', type: 'artillery', name: 'Fort Gaines Guns', leader: 'Col. Charles Anderson', x: 5, y: 9, hp: 60, order: { kind: 'hold', radius: 0 } },
-    { id: 'c_gaines2', side: 'confederate', type: 'infantry', name: 'Fort Gaines Garrison', leader: 'Col. Charles Anderson', x: 5, y: 8, hp: 50, order: { kind: 'hold', radius: 0 } },
+    { id: 'c_morgan1', side: 'confederate', type: 'artillery', name: 'Fort Morgan, Channel Guns', leader: 'Brig. Gen. Richard Page', x: 15, y: 9, hp: 60, under: 'only some of the guns of the fort', order: { kind: 'hold', radius: 0 } },
+    { id: 'c_morgan2', side: 'confederate', type: 'artillery', name: 'Fort Morgan, Water Battery', leader: 'Heavy artillery', x: 15, y: 10, hp: 60, under: 'only some of the guns of the fort', order: { kind: 'hold', radius: 0 } },
+    { id: 'c_morgan3', side: 'confederate', type: 'artillery', name: 'Fort Morgan, Bay Guns', leader: 'Heavy artillery', x: 15, y: 8, hp: 60, under: 'only some of the guns of the fort', order: { kind: 'hold', radius: 0 } },
+    { id: 'c_gaines1', side: 'confederate', type: 'artillery', name: 'Fort Gaines Guns', leader: 'Col. Charles Anderson', x: 5, y: 9, hp: 60, under: 'only a few guns can reach the ships', order: { kind: 'hold', radius: 0 } },
+    { id: 'c_gaines2', side: 'confederate', type: 'infantry', name: 'Fort Gaines Garrison', leader: 'Col. Charles Anderson', x: 5, y: 8, hp: 50, under: 'a small garrison', order: { kind: 'hold', radius: 0 } },
     // ---- Confederate: the squadron ----
     { id: 'c_tennessee', side: 'confederate', type: 'ironclad', name: 'CSS Tennessee', leader: 'Cmdr. James Johnston', x: 12, y: 3, order: { kind: 'defend', x: 12, y: 3, radius: 1, untilTurn: 4 } },
     { id: 'c_selma', side: 'confederate', type: 'gunboat', name: 'CSS Selma', leader: 'Her captain', x: 10, y: 4, hp: 70, order: { kind: 'defend', x: 10, y: 4, radius: 1, untilTurn: 4 } },
@@ -133,14 +133,14 @@ export const MOBILE_BAY: Scenario = {
       'Behind the forts, in the bay, is the CSS Tennessee, the strongest ironclad that the South has built. Your monitors can hurt her. Your wooden ships had better be many, and close.',
       "Maj. Gen. Gordon Granger's soldiers are ashore on Dauphin Island, on the left, to keep Fort Gaines busy.",
       'VICTORY: If you sink the CSS Tennessee, or shoot at her until she surrenders, then you have won. Her armor takes 55% off the damage of every hit.',
-      'DEFEAT: If the Tennessee is still afloat after 12 turns, or if your force falls below 25% of its strength, then you will lose. In this battle, ships count toward your strength.',
+      'DEFEAT: If the Tennessee is still afloat after 12 turns, or if your force falls below 20% of its strength, then you will lose. In this battle, ships count toward your strength.',
     ],
     confederate: [
       "You are Admiral Franklin Buchanan, and you command the ships and the forts at the mouth of Mobile Bay, Alabama.",
       'The Union fleet comes from the bottom of the map. Fort Morgan, on the right, covers the open channel. Everything to the left of the channel is sown with torpedoes (mines). Your own pilots know the way through them.',
       'A Union ship that stops among them has 1 chance in 5 of striking one. Your cannon only have to make the channel look worse.',
       'You have three wooden gunboats and one ship that matters, the ironclad CSS Tennessee. She has five inches of iron and more on her sides, and engines out of a river steamer. She is strong, but slow, and there is only one of her.',
-      'VICTORY: If the CSS Tennessee is still afloat at the end of turn 12, or if you reduce the Union force below 25% of its strength, then you have won.',
+      'VICTORY: If the CSS Tennessee is still afloat at the end of turn 12, or if you reduce the Union force below 20% of its strength, then you have won.',
       'DEFEAT: If the CSS Tennessee is sunk or surrenders, then you will lose. In this battle, ships count toward the strength of both sides.',
     ],
   },
@@ -265,7 +265,7 @@ export const MOBILE_BAY: Scenario = {
     },
     confederate: {
       text: "Because the Confederate line held at Petersburg, guns can be spared for the coast: another battery stands on the sand beside Fort Morgan.",
-      unit: { id: 'c_sand', side: 'confederate', type: 'artillery', name: 'Mobile Point Battery', leader: 'Alabama gunners', x: 16, y: 7, hp: 60, order: { kind: 'hold', radius: 0 } },
+      unit: { id: 'c_sand', side: 'confederate', type: 'artillery', name: 'Mobile Point Battery', leader: 'Alabama gunners', x: 16, y: 7, hp: 60, under: 'a small battery', order: { kind: 'hold', radius: 0 } },
     },
   },
 

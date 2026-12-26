@@ -125,6 +125,9 @@ test('a battle between two computers ends, and its replay can be watched', async
   await expect.poll(() => game.battle((b) => !!b.state.result && b.mode), { message: 'the battle is over', timeout: 120_000 }).toBe('over');
   // the newspaper, and then the way back to where the battle was chosen
   await game.press('Battle summary');
+  await game.press('Units');
+  await game.sees(/^Confederate: \d+ units, (\d+|none) eliminated$/);
+  await game.press('Battle');
   await game.sees('This Battle');
   await game.sees(/^(Union|Confederate) victory on turn \d+: (objective captured|objective achieved|army broken|army destroyed|time ran out)\. /);
   await game.sees('Real Battle');

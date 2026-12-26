@@ -11,7 +11,7 @@ import { bonusOf, datesFor, isDamp, isRandomBattle, MISSIONS, type Mission, MONT
 
 export { isRandomBattle, randomBattleId, readRandomId, STARTS, type Custom } from './custom';
 
-/** Whether Select battle offers random battles. Off for now (December 2026), at luck3y's wish. Those that were saved or recorded still open. */
+/** Whether Select battle offers random battles. Off for now (December 2026). Those that were saved or recorded still open. */
 export const OFFERS_RANDOM = false as boolean;
 
 /** A fresh number for a new random battle. */

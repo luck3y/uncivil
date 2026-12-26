@@ -5,7 +5,7 @@ How the computer decides what a unit does: where it goes, whom it attacks, and w
 
 ## What it is for
 
-- It should be fun to play against. It is meant to stop doing foolish things, not to punish every mistake (luck3y: "we're not trying to build
+- It should be fun to play against. It is meant to stop doing foolish things, not to punish every mistake ("we're not trying to build
   stockfish here that will crush any human").
 - How hard it is belongs in [LEVELS.md](LEVELS.md): don't make the computer worse here to make a battle easier.
 
@@ -13,7 +13,7 @@ How the computer decides what a unit does: where it goes, whom it attacks, and w
 
 - **The objective comes first.** What wins the battle counts for more than a good trade.
 - **Checkmate** (`decides`): when a place has been taken, or one more turn could take it, and that would win the battle, nothing costs too much to
-  take it or to save it. luck3y: "objective maps are like chess, if you can mate the king it doesn't matter what it costs you".
+  take it or to save it: "objective maps are like chess, if you can mate the king it doesn't matter what it costs you".
 - **Nobody waits while the enemy gets away** (`chasing`): the side that has to stop him goes after him, whatever could be done to it next turn.
 - **The plan of the battle**, who attacks, who holds and where, comes from the orders written into each battle (`order` on its units).
 

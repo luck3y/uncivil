@@ -3,8 +3,8 @@
 Read this before writing or changing any order, narrator's line or dialog. The jokes have a guide of their own,
 [HUMOR.md](HUMOR.md). Both apply to every line.
 
-**The reader has never heard of the battle.** luck3y went through Fort Sumter and First Bull Run line by line in December
-2026, and these rules come from that. `src/scenario/fortsumter.ts` and `src/scenario/bullrun.ts` are the examples to follow.
+**The reader has never heard of the battle.** These rules come from going through Fort Sumter and First Bull Run line by line in
+December 2026. `src/scenario/fortsumter.ts` and `src/scenario/bullrun.ts` are the examples to follow.
 
 ## Say what you mean
 

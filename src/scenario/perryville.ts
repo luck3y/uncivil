@@ -85,28 +85,28 @@ export const PERRYVILLE: Scenario = {
     { id: 'u_greusel', side: 'union', type: 'infantry', name: "Sheridan's 37th Brigade (Greusel)", leader: 'Col. Nicholas Greusel', x: 10, y: 10, order: { kind: 'defend', x: 10, y: 10, radius: 1 } },
     { id: 'u_laiboldt', side: 'union', type: 'infantry', name: "Sheridan's 35th Brigade (Laiboldt)", leader: 'Lt. Col. Bernard Laiboldt', x: 10, y: 11, order: { kind: 'defend', x: 10, y: 11, radius: 1, untilTurn: 10 } },
     { id: 'u_hescock', side: 'union', type: 'artillery', name: "Sheridan's Guns (Hescock)", leader: 'Capt. Henry Hescock', x: 10, y: 9, order: { kind: 'defend', x: 10, y: 9, radius: 1 } },
-    { id: 'u_gay', side: 'union', type: 'cavalry', name: "Gay's Cavalry", leader: 'Capt. Ebenezer Gay', x: 8, y: 13, hp: 70, order: { kind: 'hold', radius: 1, untilTurn: 9 } },
+    { id: 'u_gay', side: 'union', type: 'cavalry', name: "Gay's Cavalry", leader: 'Capt. Ebenezer Gay', x: 8, y: 13, order: { kind: 'hold', radius: 1, untilTurn: 9 } },
 
     // ---- Confederate: Cheatham's division, across the river in the north ----
-    { id: 'c_donelson', side: 'confederate', type: 'infantry', name: "Cheatham's 1st Brigade (Donelson)", leader: 'Brig. Gen. Daniel Donelson', x: 17, y: 3, hp: 96 },
-    { id: 'c_maney', side: 'confederate', type: 'infantry', name: "Cheatham's 3rd Brigade (Maney)", leader: 'Brig. Gen. George Maney', x: 17, y: 2, hp: 96 },
-    { id: 'c_stewart', side: 'confederate', type: 'infantry', name: "Cheatham's 2nd Brigade (Stewart)", leader: 'Brig. Gen. Alexander P. Stewart', x: 18, y: 2, hp: 96 },
-    { id: 'c_wharton', side: 'confederate', type: 'cavalry', name: "Wharton's Cavalry", leader: 'Col. John Wharton', x: 17, y: 0, hp: 96 },
-    { id: 'c_carnes', side: 'confederate', type: 'artillery', name: "Cheatham's Guns (Carnes)", leader: 'Capt. William Carnes', x: 18, y: 3, hp: 96 },
+    { id: 'c_donelson', side: 'confederate', type: 'infantry', name: "Cheatham's 1st Brigade (Donelson)", leader: 'Brig. Gen. Daniel Donelson', x: 17, y: 3 },
+    { id: 'c_maney', side: 'confederate', type: 'infantry', name: "Cheatham's 3rd Brigade (Maney)", leader: 'Brig. Gen. George Maney', x: 17, y: 2 },
+    { id: 'c_stewart', side: 'confederate', type: 'infantry', name: "Cheatham's 2nd Brigade (Stewart)", leader: 'Brig. Gen. Alexander P. Stewart', x: 18, y: 2 },
+    { id: 'c_wharton', side: 'confederate', type: 'cavalry', name: "Wharton's Cavalry", leader: 'Col. John Wharton', x: 17, y: 0 },
+    { id: 'c_carnes', side: 'confederate', type: 'artillery', name: "Cheatham's Guns (Carnes)", leader: 'Capt. William Carnes', x: 18, y: 3 },
     // ---- Confederate: the center ----
-    { id: 'c_jones', side: 'confederate', type: 'infantry', name: "Anderson's 4th Brigade (Jones)", leader: 'Col. Thomas Jones', x: 18, y: 5, hp: 96, order: { kind: 'hold', radius: 1, untilTurn: 2 } },
-    { id: 'c_brown', side: 'confederate', type: 'infantry', name: "Anderson's 1st Brigade (Brown)", leader: 'Brig. Gen. John C. Brown', x: 19, y: 5, hp: 96, order: { kind: 'hold', radius: 1, untilTurn: 3 } },
-    { id: 'c_wood', side: 'confederate', type: 'infantry', name: "Buckner's 4th Brigade (Wood)", leader: 'Brig. Gen. Sterling Wood', x: 18, y: 6, hp: 96, order: { kind: 'hold', radius: 1, untilTurn: 4 } },
-    { id: 'c_lumsden', side: 'confederate', type: 'artillery', name: "Lumsden's Battery", leader: 'Capt. Charles Lumsden', x: 18, y: 4, hp: 96, order: { kind: 'hold', radius: 1, untilTurn: 2 } },
+    { id: 'c_jones', side: 'confederate', type: 'infantry', name: "Anderson's 4th Brigade (Jones)", leader: 'Col. Thomas Jones', x: 18, y: 5, order: { kind: 'hold', radius: 1, untilTurn: 2 } },
+    { id: 'c_brown', side: 'confederate', type: 'infantry', name: "Anderson's 1st Brigade (Brown)", leader: 'Brig. Gen. John C. Brown', x: 19, y: 5, order: { kind: 'hold', radius: 1, untilTurn: 3 } },
+    { id: 'c_wood', side: 'confederate', type: 'infantry', name: "Buckner's 4th Brigade (Wood)", leader: 'Brig. Gen. Sterling Wood', x: 18, y: 6, order: { kind: 'hold', radius: 1, untilTurn: 4 } },
+    { id: 'c_lumsden', side: 'confederate', type: 'artillery', name: "Lumsden's Battery", leader: 'Capt. Charles Lumsden', x: 18, y: 4, order: { kind: 'hold', radius: 1, untilTurn: 2 } },
     // ---- Confederate: Buckner and Anderson, opposite Squire Bottom's farm ----
-    { id: 'c_johnson', side: 'confederate', type: 'infantry', name: "Buckner's 3rd Brigade (Johnson)", leader: 'Brig. Gen. Bushrod Johnson', x: 18, y: 8, hp: 96, order: { kind: 'hold', radius: 1, untilTurn: 2 } },
-    { id: 'c_cleburne', side: 'confederate', type: 'infantry', name: "Buckner's 2nd Brigade (Cleburne)", leader: 'Brig. Gen. Patrick Cleburne', x: 18, y: 9, hp: 96, order: { kind: 'hold', radius: 1, untilTurn: 3 } },
-    { id: 'c_adams', side: 'confederate', type: 'infantry', name: "Anderson's 2nd Brigade (Adams)", leader: 'Brig. Gen. Daniel Adams', x: 16, y: 9, hp: 96, order: { kind: 'hold', radius: 1, untilTurn: 2 } },
-    { id: 'c_slocomb', side: 'confederate', type: 'artillery', name: 'Washington Artillery (Slocomb)', leader: 'Capt. Cuthbert Slocomb', x: 16, y: 10, hp: 96, order: { kind: 'hold', radius: 1, untilTurn: 2 } },
-    { id: 'c_liddell', side: 'confederate', type: 'infantry', name: "Buckner's 1st Brigade (Liddell)", leader: 'Brig. Gen. St. John Liddell', x: 19, y: 8, hp: 96, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
+    { id: 'c_johnson', side: 'confederate', type: 'infantry', name: "Buckner's 3rd Brigade (Johnson)", leader: 'Brig. Gen. Bushrod Johnson', x: 18, y: 8, order: { kind: 'hold', radius: 1, untilTurn: 2 } },
+    { id: 'c_cleburne', side: 'confederate', type: 'infantry', name: "Buckner's 2nd Brigade (Cleburne)", leader: 'Brig. Gen. Patrick Cleburne', x: 18, y: 9, order: { kind: 'hold', radius: 1, untilTurn: 3 } },
+    { id: 'c_adams', side: 'confederate', type: 'infantry', name: "Anderson's 2nd Brigade (Adams)", leader: 'Brig. Gen. Daniel Adams', x: 16, y: 9, order: { kind: 'hold', radius: 1, untilTurn: 2 } },
+    { id: 'c_slocomb', side: 'confederate', type: 'artillery', name: 'Washington Artillery (Slocomb)', leader: 'Capt. Cuthbert Slocomb', x: 16, y: 10, order: { kind: 'hold', radius: 1, untilTurn: 2 } },
+    { id: 'c_liddell', side: 'confederate', type: 'infantry', name: "Buckner's 1st Brigade (Liddell)", leader: 'Brig. Gen. St. John Liddell', x: 19, y: 8, order: { kind: 'hold', radius: 1, untilTurn: 6 } },
     // ---- Confederate: in front of the town ----
-    { id: 'c_powel', side: 'confederate', type: 'infantry', name: "Anderson's 3rd Brigade (Powel)", leader: 'Col. Samuel Powel', x: 15, y: 12, hp: 96, order: { kind: 'defend', x: 15, y: 11, radius: 1, untilTurn: 6 } },
-    { id: 'c_wheeler', side: 'confederate', type: 'cavalry', name: "Wheeler's Cavalry", leader: 'Col. Joseph Wheeler', x: 16, y: 13, hp: 96, order: { kind: 'defend', x: 17, y: 12, radius: 1 } },
+    { id: 'c_powel', side: 'confederate', type: 'infantry', name: "Anderson's 3rd Brigade (Powel)", leader: 'Col. Samuel Powel', x: 15, y: 12, order: { kind: 'defend', x: 15, y: 11, radius: 1, untilTurn: 6 } },
+    { id: 'c_wheeler', side: 'confederate', type: 'cavalry', name: "Wheeler's Cavalry", leader: 'Col. Joseph Wheeler', x: 16, y: 13, order: { kind: 'defend', x: 17, y: 12, radius: 1 } },
     { id: 'u_signal', side: 'union', type: 'signal', name: 'Signal Station', leader: 'Capt. Jesse Merrill', x: 11, y: 8, hp: 40, order: { kind: 'hold', radius: 0 } },
   ],
 
@@ -265,11 +265,11 @@ export const PERRYVILLE: Scenario = {
   edge: {
     union: {
       text: "Because Corinth was held, General Van Dorn is not coming to join General Bragg, and that has put some life into the Union generals: one brigade of General Charles Gilbert's corps is already marching to General McCook.",
-      unit: { id: 'u_fry', side: 'union', type: 'infantry', name: "Schoepf's 2nd Brigade (Fry)", leader: 'Brig. Gen. Speed Fry', x: 5, y: 8, hp: 50, order: { kind: 'defend', x: 6, y: 5, radius: 1 } },
+      unit: { id: 'u_fry', side: 'union', type: 'infantry', name: "Schoepf's 2nd Brigade (Fry)", leader: 'Brig. Gen. Speed Fry', x: 5, y: 8, order: { kind: 'defend', x: 6, y: 5, radius: 1 } },
     },
     confederate: {
       text: "Because Corinth has been taken, the railroad runs again: Lieutenant William Turner's Mississippi battery has fresh horses, and goes up Open Knob with General Maney.",
-      unit: { id: 'c_turner', side: 'confederate', type: 'artillery', name: "Turner's Battery", leader: 'Lt. William Turner', x: 17, y: 1, hp: 96 },
+      unit: { id: 'c_turner', side: 'confederate', type: 'artillery', name: "Turner's Battery", leader: 'Lt. William Turner', x: 17, y: 1 },
     },
   },
 

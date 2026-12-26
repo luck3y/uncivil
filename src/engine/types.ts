@@ -10,7 +10,7 @@ export type Side = 'union' | 'confederate';
 
 export const otherSide = (s: Side): Side => (s === 'union' ? 'confederate' : 'union');
 
-/** Every kind of unit. A new one also goes on the Units screen, with its notes in ui/unitNotes.ts, even if it cannot fight. */
+/** Every kind of unit. A new one also goes on the Unit types screen, with its notes in ui/unitNotes.ts, even if it cannot fight. */
 export type UnitType = 'infantry' | 'cavalry' | 'dismounted' | 'artillery' | 'horse' | 'sharpshooter' | 'civilian' | 'wagon' | 'engineer' | 'signal' | 'ambulance' | 'ordnance' | 'ironclad' | 'gunboat' | 'mortar';
 
 export type Terrain =
@@ -88,6 +88,8 @@ export interface Unit {
   taking?: boolean;
   /** Its strength when the battle began for it: an ambulance can bring it back to this, and no further. Missing in old saves. */
   start?: number;
+  /** Why that was below full strength. */
+  under?: string;
   /** It has attacked on this turn of its side's, so its wounded cannot be tended until the next. */
   fired?: boolean;
   /** An ambulance: the strength (0-100 for a whole unit) it has brought back to the wounded so far. */
@@ -158,6 +160,8 @@ export interface UnitSpec {
   x: number;
   y: number;
   hp?: number;
+  /** Why it starts below full strength, for its card: "only half a brigade". Kinds that are small by nature have theirs in src/ui/unitRow.ts. */
+  under?: string;
   order?: AIOrder;
 }
 
@@ -337,6 +341,8 @@ export interface Scenario {
   scenery?: { kind: 'lighthouse' | 'cotton' | 'tents'; x: number; y: number }[];
   /** Named places drawn as labels on the map, at (x, y). */
   labels: MapLabel[];
+  /** Why a whole army starts below full strength, for the cards of units with no reason of their own. */
+  under?: Partial<Record<Side, string>>;
   units: UnitSpec[];
   reinforcements: Reinforcement[];
   /** Trains that some of them come on. */

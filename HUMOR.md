@@ -64,7 +64,7 @@ until it runs into something absurd.
   facts are true, the obituaries included, so the jokes need only point at them, and the one thing he did that
   isn't funny, the salute at Appomattox, is told straight. The men then rhyme "inaccurate" with "inaccuraccurate",
   because the tune needs two more syllables and nobody has any.
-  His chin drops out from under his moustache on every syllable, cut out in one stiff piece (luck3y's idea, in the manner of
+  His chin drops out from under his moustache on every syllable, cut out in one stiff piece (in the manner of
   Terry Gilliam's cut-out films). *How it works:* the worse it fits, the better, and the rest of his face takes no notice.
   The other generals do it too, beards and all, but only while a giant crab is on the field. In every other battle they keep
   their dignity: a joke everybody makes all the time is a rule.

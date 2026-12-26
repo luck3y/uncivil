@@ -71,20 +71,20 @@ export const CORINTH: Scenario = {
   firstSide: 'confederate',
   turnLimit: 14,
   turnLimitWinner: 'union',
-  routThreshold: { union: 0.15, confederate: 0.2 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [{ id: 'corinth', name: 'Corinth', x: 13, y: 10, owner: 'union', capturedBy: 'confederate' }],
 
   units: [
     // ---- Union: McKean's division, on the left ----
-    { id: 'u_oliver', side: 'union', type: 'infantry', name: "McKean's 2nd Brigade (Oliver)", leader: 'Col. John Oliver', x: 4, y: 6, hp: 83, order: { kind: 'hold', radius: 1 } },
-    { id: 'u_mcarthur', side: 'union', type: 'infantry', name: "McKean's 1st Brigade (McArthur)", leader: 'Brig. Gen. John McArthur', x: 5, y: 6, hp: 94, order: { kind: 'defend', x: 8, y: 8, radius: 1 } },
+    { id: 'u_oliver', side: 'union', type: 'infantry', name: "McKean's 2nd Brigade (Oliver)", leader: 'Col. John Oliver', x: 4, y: 6, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_mcarthur', side: 'union', type: 'infantry', name: "McKean's 1st Brigade (McArthur)", leader: 'Brig. Gen. John McArthur', x: 5, y: 6, order: { kind: 'defend', x: 8, y: 8, radius: 1 } },
     { id: 'u_crocker', side: 'union', type: 'infantry', name: "McKean's Iowa Brigade (Crocker)", leader: 'Col. Marcellus Crocker', x: 8, y: 10, order: { kind: 'defend', x: 9, y: 9, radius: 1 } },
     { id: 'u_hickenlooper', side: 'union', type: 'artillery', name: "McKean's Guns (Hickenlooper)", leader: 'Capt. Andrew Hickenlooper', x: 6, y: 7, order: { kind: 'defend', x: 8, y: 11, radius: 1 } },
     // ---- Union: Davies's division, in the center ----
-    { id: 'u_baldwin', side: 'union', type: 'infantry', name: "Davies's 3rd Brigade (Baldwin)", leader: 'Col. Silas Baldwin', x: 7, y: 2, hp: 78, order: { kind: 'defend', x: 11, y: 6, radius: 1 } },
-    { id: 'u_hackleman', side: 'union', type: 'infantry', name: "Davies's 1st Brigade (Hackleman)", leader: 'Brig. Gen. Pleasant Hackleman', x: 8, y: 3, hp: 88, order: { kind: 'hold', radius: 1 } },
-    { id: 'u_oglesby', side: 'union', type: 'infantry', name: "Davies's 2nd Brigade (Oglesby)", leader: 'Brig. Gen. Richard Oglesby', x: 10, y: 1, hp: 88, order: { kind: 'defend', x: 14, y: 6, radius: 1 } },
-    { id: 'u_burke', side: 'union', type: 'sharpshooter', name: 'Western Sharpshooters (Burke)', leader: 'Col. Patrick Burke', x: 6, y: 4, hp: 62, order: { kind: 'defend', x: 12, y: 7, radius: 1 } },
+    { id: 'u_baldwin', side: 'union', type: 'infantry', name: "Davies's 3rd Brigade (Baldwin)", leader: 'Col. Silas Baldwin', x: 7, y: 2, order: { kind: 'defend', x: 11, y: 6, radius: 1 } },
+    { id: 'u_hackleman', side: 'union', type: 'infantry', name: "Davies's 1st Brigade (Hackleman)", leader: 'Brig. Gen. Pleasant Hackleman', x: 8, y: 3, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_oglesby', side: 'union', type: 'infantry', name: "Davies's 2nd Brigade (Oglesby)", leader: 'Brig. Gen. Richard Oglesby', x: 10, y: 1, order: { kind: 'defend', x: 14, y: 6, radius: 1 } },
+    { id: 'u_burke', side: 'union', type: 'sharpshooter', name: 'Western Sharpshooters (Burke)', leader: 'Col. Patrick Burke', x: 6, y: 4, hp: 60, order: { kind: 'defend', x: 12, y: 7, radius: 1 } },
     { id: 'u_richardson', side: 'union', type: 'artillery', name: "Davies's Guns (Richardson)", leader: 'Capt. Henry Richardson', x: 9, y: 4, order: { kind: 'defend', x: 14, y: 6, radius: 0 } },
     // ---- Union: Hamilton's division, on the right ----
     { id: 'u_nbbuford', side: 'union', type: 'infantry', name: "Hamilton's 1st Brigade (N. B. Buford)", leader: 'Brig. Gen. Napoleon B. Buford', x: 16, y: 1, order: { kind: 'defend', x: 16, y: 5, radius: 2, untilTurn: 9 } },
@@ -96,30 +96,30 @@ export const CORINTH: Scenario = {
     { id: 'u_fuller', side: 'union', type: 'infantry', name: "Stanley's Ohio Brigade (Fuller)", leader: 'Col. John Fuller', x: 12, y: 12, order: { kind: 'defend', x: 11, y: 7, radius: 1 } },
     { id: 'u_mower', side: 'union', type: 'infantry', name: "Stanley's 2nd Brigade (Mower)", leader: 'Col. Joseph Mower', x: 12, y: 13, order: { kind: 'defend', x: 11, y: 8, radius: 2, reserveFor: 'corinth' } },
     // ---- Union: cavalry ----
-    { id: 'u_hatch', side: 'union', type: 'cavalry', name: "Mizner's 1st Brigade (Hatch)", leader: 'Col. Edward Hatch', x: 19, y: 3, hp: 62, order: { kind: 'defend', x: 17, y: 7, radius: 2 } },
-    { id: 'u_lee', side: 'union', type: 'cavalry', name: "Mizner's 2nd Brigade (Lee)", leader: 'Col. Albert Lee', x: 5, y: 10, hp: 62, order: { kind: 'defend', x: 7, y: 12, radius: 2 } },
+    { id: 'u_hatch', side: 'union', type: 'cavalry', name: "Mizner's 1st Brigade (Hatch)", leader: 'Col. Edward Hatch', x: 19, y: 3, order: { kind: 'defend', x: 17, y: 7, radius: 2 } },
+    { id: 'u_lee', side: 'union', type: 'cavalry', name: "Mizner's 2nd Brigade (Lee)", leader: 'Col. Albert Lee', x: 5, y: 10, order: { kind: 'defend', x: 7, y: 12, radius: 2 } },
 
     // ---- Confederate: Hebert's division of Price's corps, on the left ----
-    { id: 'c_gates', side: 'confederate', type: 'infantry', name: "Hebert's 1st Brigade (Gates)", leader: 'Col. Elijah Gates', x: 5, y: 0, hp: 94, order: NIGHT },
-    { id: 'c_colbert', side: 'confederate', type: 'infantry', name: "Hebert's 2nd Brigade (Colbert)", leader: 'Col. W. Bruce Colbert', x: 3, y: 0, hp: 94, order: NIGHT },
-    { id: 'c_green', side: 'confederate', type: 'infantry', name: "Hebert's 3rd Brigade (Green)", leader: 'Brig. Gen. Martin Green', x: 4, y: 1, hp: 94, order: NIGHT },
-    { id: 'c_martin', side: 'confederate', type: 'infantry', name: "Hebert's 4th Brigade (Martin)", leader: 'Col. John D. Martin', x: 4, y: 0, hp: 94, order: NIGHT },
-    { id: 'c_landis', side: 'confederate', type: 'artillery', name: "Price's Missouri Guns (Landis)", leader: 'Capt. John Landis', x: 3, y: 1, hp: 94, order: NIGHT },
+    { id: 'c_gates', side: 'confederate', type: 'infantry', name: "Hebert's 1st Brigade (Gates)", leader: 'Col. Elijah Gates', x: 5, y: 0, order: NIGHT },
+    { id: 'c_colbert', side: 'confederate', type: 'infantry', name: "Hebert's 2nd Brigade (Colbert)", leader: 'Col. W. Bruce Colbert', x: 3, y: 0, order: NIGHT },
+    { id: 'c_green', side: 'confederate', type: 'infantry', name: "Hebert's 3rd Brigade (Green)", leader: 'Brig. Gen. Martin Green', x: 4, y: 1, order: NIGHT },
+    { id: 'c_martin', side: 'confederate', type: 'infantry', name: "Hebert's 4th Brigade (Martin)", leader: 'Col. John D. Martin', x: 4, y: 0, order: NIGHT },
+    { id: 'c_landis', side: 'confederate', type: 'artillery', name: "Price's Missouri Guns (Landis)", leader: 'Capt. John Landis', x: 3, y: 1, order: NIGHT },
     // ---- Confederate: Maury's division of Price's corps, in the center ----
-    { id: 'c_moore', side: 'confederate', type: 'infantry', name: "Maury's Brigade (Moore)", leader: 'Brig. Gen. John C. Moore', x: 4, y: 3, hp: 94, order: NIGHT },
-    { id: 'c_phifer', side: 'confederate', type: 'infantry', name: "Maury's Brigade (Phifer)", leader: 'Brig. Gen. Charles Phifer', x: 3, y: 2, hp: 94, order: NIGHT },
-    { id: 'c_cabell', side: 'confederate', type: 'infantry', name: "Maury's Arkansas Brigade (Cabell)", leader: 'Brig. Gen. William Cabell', x: 2, y: 2, hp: 94, order: NIGHT },
-    { id: 'c_stirman', side: 'confederate', type: 'sharpshooter', name: "Stirman's Arkansas Sharpshooters", leader: 'Col. Erasmus Stirman', x: 3, y: 3, hp: 66, order: NIGHT },
-    { id: 'c_bledsoe', side: 'confederate', type: 'artillery', name: "Maury's Guns (Bledsoe)", leader: 'Capt. Hiram Bledsoe', x: 2, y: 1, hp: 94, order: NIGHT },
-    { id: 'c_hoxton', side: 'confederate', type: 'artillery', name: 'Reserve Artillery (Tobin)', leader: 'Lt. Thomas Tobin', x: 1, y: 1, hp: 75, order: NIGHT },
+    { id: 'c_moore', side: 'confederate', type: 'infantry', name: "Maury's Brigade (Moore)", leader: 'Brig. Gen. John C. Moore', x: 4, y: 3, order: NIGHT },
+    { id: 'c_phifer', side: 'confederate', type: 'infantry', name: "Maury's Brigade (Phifer)", leader: 'Brig. Gen. Charles Phifer', x: 3, y: 2, order: NIGHT },
+    { id: 'c_cabell', side: 'confederate', type: 'infantry', name: "Maury's Arkansas Brigade (Cabell)", leader: 'Brig. Gen. William Cabell', x: 2, y: 2, order: NIGHT },
+    { id: 'c_stirman', side: 'confederate', type: 'sharpshooter', name: "Stirman's Arkansas Sharpshooters", leader: 'Col. Erasmus Stirman', x: 3, y: 3, hp: 65, order: NIGHT },
+    { id: 'c_bledsoe', side: 'confederate', type: 'artillery', name: "Maury's Guns (Bledsoe)", leader: 'Capt. Hiram Bledsoe', x: 2, y: 1, order: NIGHT },
+    { id: 'c_hoxton', side: 'confederate', type: 'artillery', name: 'Reserve Artillery (Tobin)', leader: 'Lt. Thomas Tobin', x: 1, y: 1, order: NIGHT },
     // ---- Confederate: Lovell's division, on the right ----
-    { id: 'c_rust', side: 'confederate', type: 'infantry', name: "Lovell's 1st Brigade (Rust)", leader: 'Brig. Gen. Albert Rust', x: 1, y: 5, hp: 94, order: LOVELL },
-    { id: 'c_villepigue', side: 'confederate', type: 'infantry', name: "Lovell's 2nd Brigade (Villepigue)", leader: 'Brig. Gen. John Villepigue', x: 1, y: 6, hp: 94, order: LOVELL },
-    { id: 'c_bowen', side: 'confederate', type: 'infantry', name: "Lovell's 3rd Brigade (Bowen)", leader: 'Brig. Gen. John Bowen', x: 1, y: 7, hp: 94, order: LOVELL },
-    { id: 'c_watson', side: 'confederate', type: 'artillery', name: "Lovell's Guns (Watson's Battery)", leader: 'Capt. Allen Bursley', x: 0, y: 5, hp: 94, order: LOVELL },
+    { id: 'c_rust', side: 'confederate', type: 'infantry', name: "Lovell's 1st Brigade (Rust)", leader: 'Brig. Gen. Albert Rust', x: 1, y: 5, order: LOVELL },
+    { id: 'c_villepigue', side: 'confederate', type: 'infantry', name: "Lovell's 2nd Brigade (Villepigue)", leader: 'Brig. Gen. John Villepigue', x: 1, y: 6, order: LOVELL },
+    { id: 'c_bowen', side: 'confederate', type: 'infantry', name: "Lovell's 3rd Brigade (Bowen)", leader: 'Brig. Gen. John Bowen', x: 1, y: 7, order: LOVELL },
+    { id: 'c_watson', side: 'confederate', type: 'artillery', name: "Lovell's Guns (Watson's Battery)", leader: 'Capt. Allen Bursley', x: 0, y: 5, order: LOVELL },
     // ---- Confederate: cavalry ----
-    { id: 'c_armstrong', side: 'confederate', type: 'cavalry', name: "Armstrong's Cavalry", leader: 'Brig. Gen. Frank Armstrong', x: 7, y: 0, hp: 71, order: NIGHT },
-    { id: 'c_wjackson', side: 'confederate', type: 'cavalry', name: "Jackson's Cavalry", leader: 'Col. William H. Jackson', x: 0, y: 8, hp: 66, order: LOVELL },
+    { id: 'c_armstrong', side: 'confederate', type: 'cavalry', name: "Armstrong's Cavalry", leader: 'Brig. Gen. Frank Armstrong', x: 7, y: 0, order: NIGHT },
+    { id: 'c_wjackson', side: 'confederate', type: 'cavalry', name: "Jackson's Cavalry", leader: 'Col. William H. Jackson', x: 0, y: 8, order: LOVELL },
     { id: 'u_engineers', side: 'union', type: 'engineer', name: 'Prime\'s Working Parties', leader: 'Capt. Frederick Prime', x: 12, y: 6, hp: 55, order: { kind: 'defend', x: 12, y: 7, radius: 2 } },
   ],
 
@@ -155,14 +155,14 @@ export const CORINTH: Scenario = {
       'The line you must hold is close to the town: the small forts called Battery Robinett, Battery Williams and Battery Powell, with trenches between. The big guns are already in them.',
       "Brig. Gen. David Stanley's division is waiting below the town. One of his regiments has brought an eagle.",
       'VICTORY: If you still hold Corinth after 14 turns, or if you reduce the Confederate army below 20% of its strength, then you have won.',
-      'DEFEAT: If you lose the railroad crossing in Corinth, or if your army falls below 15% of its strength, then you will lose.',
+      'DEFEAT: If you lose the railroad crossing in Corinth, or if your army falls below 20% of its strength, then you will lose.',
     ],
     confederate: [
       'You are Maj. Gen. Earl Van Dorn, and you command the Confederate army of 22,000 men that has come to take Corinth.',
       'You are coming down the Chewalla Road from the top left, which nobody expected. Maj. Gen. Mansfield Lovell\'s division is at the left of the map, below the railroad. Maj. Gen. Sterling Price has the other two, along the top.',
       'The old trenches at the top of the map are easy to cross, because there are more trenches than Yankees. Your own army dug them.',
       'Be quick. The more Yankees get back to the forts by the town, the harder it will be to take.',
-      'VICTORY: If you capture the railroad crossing in Corinth with infantry (it takes two or more turns), or if you reduce the Union army below 15% of its strength, then you have won.',
+      'VICTORY: If you capture the railroad crossing in Corinth with infantry (it takes two or more turns), or if you reduce the Union army below 20% of its strength, then you have won.',
       'DEFEAT: If you fail to win within 14 turns, or if your army falls below 20% of its strength, then you will lose.',
     ],
   },
@@ -319,11 +319,11 @@ export const CORINTH: Scenario = {
   edge: {
     union: {
       text: "Because General Price's wagons were caught at Iuka, General Grant is pleased with General Rosecrans for the last time, and leaves him more men: Colonel John Du Bois's brigade is in the town, behind Battery Powell.",
-      unit: { id: 'u_dubois', side: 'union', type: 'infantry', name: "Davies's Detachment (Du Bois)", leader: 'Col. John Du Bois', x: 14, y: 8, hp: 62, order: { kind: 'defend', x: 14, y: 7, radius: 1 } },
+      unit: { id: 'u_dubois', side: 'union', type: 'infantry', name: "Davies's Detachment (Du Bois)", leader: 'Col. John Du Bois', x: 14, y: 8, hp: 60, under: 'only a detachment', order: { kind: 'defend', x: 14, y: 7, radius: 1 } },
     },
     confederate: {
       text: "Because General Price's wagons got away from Iuka, everybody has had breakfast, and nobody has fallen out on the march: Major St. L. Dupiere's Louisiana Zouaves march at the head of General Lovell's division.",
-      unit: { id: 'c_dupiere', side: 'confederate', type: 'infantry', name: 'Louisiana Zouave Battalion (Dupiere)', leader: 'Maj. St. Leon Dupiere', x: 2, y: 6, hp: 60 },
+      unit: { id: 'c_dupiere', side: 'confederate', type: 'infantry', name: 'Louisiana Zouave Battalion (Dupiere)', leader: 'Maj. St. Leon Dupiere', x: 2, y: 6, hp: 60, under: 'a single battalion' },
     },
   },
 

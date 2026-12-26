@@ -75,25 +75,25 @@ export const GALVESTON: Scenario = {
   turnLimit: 10,
   turnLimitWinner: 'union',
   // the boats don't count toward an army's strength, so the Union's is the 42nd Massachusetts
-  routThreshold: { union: 0.1, confederate: 0.45 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [{ id: 'wharf', name: "Kuhn's Wharf", x: 12, y: 1, owner: 'union', capturedBy: 'confederate' }],
 
   units: [
     // ---- Union: the squadron, and three companies on the wharf ----
-    { id: 'u_42mass', side: 'union', type: 'infantry', name: '42nd Massachusetts (3 companies)', leader: 'Col. Isaac Burrell', x: 12, y: 1, hp: 82, order: { kind: 'hold', radius: 0 } },
-    { id: 'u_harrietlane', side: 'union', type: 'gunboat', name: 'USS Harriet Lane', leader: 'Cmdr. Jonathan Wainwright', x: 10, y: 2, hp: 77 },
-    { id: 'u_owasco', side: 'union', type: 'gunboat', name: 'USS Owasco', leader: 'Her captain', x: 14, y: 2, hp: 67 },
+    { id: 'u_42mass', side: 'union', type: 'infantry', name: '42nd Massachusetts (3 companies)', leader: 'Col. Isaac Burrell', x: 12, y: 1, order: { kind: 'hold', radius: 0 } },
+    { id: 'u_harrietlane', side: 'union', type: 'gunboat', name: 'USS Harriet Lane', leader: 'Cmdr. Jonathan Wainwright', x: 10, y: 2, hp: 75 },
+    { id: 'u_owasco', side: 'union', type: 'gunboat', name: 'USS Owasco', leader: 'Her captain', x: 14, y: 2, hp: 65 },
     // one ship by the wharf, or the computer's battle turns on its first few moves
-    { id: 'u_clifton', side: 'union', type: 'gunboat', name: 'USS Clifton', leader: 'Her captain', x: 7, y: 0, hp: 75, order: { kind: 'defend', x: 12, y: 1, radius: 3 } },
+    { id: 'u_clifton', side: 'union', type: 'gunboat', name: 'USS Clifton', leader: 'Her captain', x: 7, y: 0, hp: 65, order: { kind: 'defend', x: 12, y: 1, radius: 3 } },
     // aground on Pelican Spit: she can fire, but she cannot move
-    { id: 'u_westfield', side: 'union', type: 'gunboat', name: 'USS Westfield', leader: 'Cmdr. William Renshaw', x: 16, y: 1, hp: 72, order: { kind: 'hold', radius: 0 } },
+    { id: 'u_westfield', side: 'union', type: 'gunboat', name: 'USS Westfield', leader: 'Cmdr. William Renshaw', x: 16, y: 1, hp: 70, order: { kind: 'hold', radius: 0 } },
 
     // ---- Confederate: Magruder's army, in the town since the night ----
-    { id: 'c_cook', side: 'confederate', type: 'infantry', name: 'Wharf Assault Column', leader: 'With the scaling ladders', x: 11, y: 5, hp: 75 },
-    { id: 'c_texans1', side: 'confederate', type: 'infantry', name: 'Texas Infantry', leader: 'Over the trestle in the night', x: 8, y: 6, hp: 85 },
-    { id: 'c_texans2', side: 'confederate', type: 'infantry', name: 'Texas Infantry (reserve)', leader: 'Over the trestle in the night', x: 5, y: 8, hp: 75 },
-    { id: 'c_strand', side: 'confederate', type: 'artillery', name: 'Guns on the Strand', leader: 'Texas gunners', x: 9, y: 5, hp: 80 },
-    { id: 'c_wharves', side: 'confederate', type: 'artillery', name: 'Guns at the Wharves', leader: 'Texas gunners', x: 15, y: 5, hp: 80 },
+    { id: 'c_cook', side: 'confederate', type: 'infantry', name: 'Wharf Assault Column', leader: 'With the scaling ladders', x: 11, y: 5 },
+    { id: 'c_texans1', side: 'confederate', type: 'infantry', name: 'Texas Infantry', leader: 'Over the trestle in the night', x: 8, y: 6 },
+    { id: 'c_texans2', side: 'confederate', type: 'infantry', name: 'Texas Infantry (reserve)', leader: 'Over the trestle in the night', x: 5, y: 8 },
+    { id: 'c_strand', side: 'confederate', type: 'artillery', name: 'Guns on the Strand', leader: 'Texas gunners', x: 9, y: 5 },
+    { id: 'c_wharves', side: 'confederate', type: 'artillery', name: 'Guns at the Wharves', leader: 'Texas gunners', x: 15, y: 5 },
     // ---- Confederate: the cottonclads, coming down the bay ----
     { id: 'c_bayoucity', side: 'confederate', type: 'gunboat', name: 'Cottonclad Bayou City', leader: 'Capt. Henry Lubbock', x: 0, y: 1, hp: 70 },
     { id: 'c_neptune', side: 'confederate', type: 'gunboat', name: 'Cottonclad Neptune', leader: 'Capt. Levi Harby', x: 0, y: 3, hp: 55 },
@@ -119,7 +119,7 @@ export const GALVESTON: Scenario = {
       'The 42nd have torn up the planks of the wharf behind them. Any Confederates who attack them must cross the gap under the guns of your boats.',
       'Two river steamers armored with cotton bales are coming down the bay, full of Texas riflemen. Keep them away from your ships.',
       'The Westfield has run aground on Pelican Spit. She can fire, but she cannot move.',
-      "VICTORY: If you still hold Kuhn's Wharf after 10 turns, or if you reduce the Confederate army below 45% of its strength, then you have won. Boats don't count toward an army's strength.",
+      "VICTORY: If you still hold Kuhn's Wharf after 10 turns, or if you reduce the Confederate army below 20% of its strength, then you have won. Boats don't count toward an army's strength.",
       "DEFEAT: If you lose Kuhn's Wharf, or if the 42nd Massachusetts is destroyed, then Galveston is lost and you will lose.",
     ],
     confederate: [
@@ -128,7 +128,7 @@ export const GALVESTON: Scenario = {
       "Capture Kuhn's Wharf from the 42nd Massachusetts. The Yankees have pulled up its planks, so your men will have to wade, with ladders.",
       "Leon Smith's steamboats come down the bay with Texan riflemen aboard. Their armor is cotton bales, and their guns are few: get them in close.",
       "VICTORY: If you capture Kuhn's Wharf with infantry (it takes two or more turns), or if you destroy the 42nd Massachusetts, then you have won.",
-      'DEFEAT: If you fail to win within 10 turns, or if your army falls below 45% of its strength, then you will lose. Your boats don\'t count toward your army\'s strength.',
+      'DEFEAT: If you fail to win within 10 turns, or if your army falls below 20% of its strength, then you will lose. Your boats don\'t count toward your army\'s strength.',
     ],
   },
 
@@ -223,7 +223,7 @@ export const GALVESTON: Scenario = {
     },
     confederate: {
       text: "Your win at Stones River means that no more Texans have to go east: Colonel Xavier Debray's cavalry has come over the railroad bridge with the guns.",
-      unit: { id: 'c_debray', side: 'confederate', type: 'cavalry', name: "Debray's Texas Cavalry", leader: 'Col. Xavier Debray', x: 4, y: 7, hp: 60 },
+      unit: { id: 'c_debray', side: 'confederate', type: 'cavalry', name: "Debray's Texas Cavalry", leader: 'Col. Xavier Debray', x: 4, y: 7 },
     },
   },
 

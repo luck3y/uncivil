@@ -39,6 +39,26 @@ const KIND: Partial<Record<UnitType, string>> = {
   gunboat: 'Deep water only',
 };
 
+/** Why a unit of a kind that is small or weak by nature starts below full strength, when it has no reason of its own. */
+const SMALL: Partial<Record<UnitType, string>> = {
+  engineer: 'a small party of engineers',
+  signal: 'only a few signalmen',
+  sharpshooter: 'a small unit',
+  horse: 'only a few light guns',
+  mortar: 'only a few mortars',
+  wagon: 'only a few wagons',
+  ambulance: 'only a few wagons',
+  gunboat: 'a ship without iron armor',
+  ironclad: 'iron armor on only part of the ship',
+};
+
+/** Why it did not start at full strength, or null if it did (or so nearly that its health reads 10). */
+export function whyUnder(state: GameState, unit: Pick<Unit, 'start' | 'under' | 'type' | 'side'>): string | null {
+  const start = displayHp({ hp: unit.start ?? 100 });
+  if (start >= 10) return null;
+  return `${state.turn > 1 ? 'Started' : 'Starts'} at ${start}/10: ${unit.under ?? SMALL[unit.type] ?? state.scenario.under?.[unit.side] ?? 'some of its men are missing'}`;
+}
+
 function supplyLeft(state: GameState, unit: Unit, fights: boolean): string {
   if (unit.type === 'ambulance') return `${Math.ceil(aidLeft(state, unit) / 10)}/${aidTotal(state, unit) / 10}`;
   if (usesPowder(state, unit)) return String(powderLeft(state));
@@ -52,6 +72,8 @@ export function unitRow(state: GameState, unit: Unit): UnitRow {
   const fights = max >= min;
   const stats = UNIT_STATS[unit.type];
   const notes: string[] = [];
+  const under = whyUnder(state, unit);
+  if (under) notes.push(under);
   if (unit.guard) notes.push('On guard until it gets another order: attacks an enemy in range at the end of your turn');
   else if (unit.acted) notes.push('Done this turn');
   if (keepsTaking(state, unit)) notes.push('Goes on capturing until it gets another order');

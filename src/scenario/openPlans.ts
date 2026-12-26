@@ -1,4 +1,4 @@
-// Which campaigns are offered for now (luck3y's choice, December 2026). The others are listed in gray as coming soon. `only: null` offers them all.
+// Which campaigns are offered for now (December 2026). The others are listed in gray as coming soon. `only: null` offers them all.
 // It imports nothing, so that the browser tests can ask it too.
 
 export const OFFERED: { only: readonly string[] | null } = { only: ['potomac-1', 'potomac-2', 'potomac-3'] };

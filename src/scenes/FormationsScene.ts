@@ -1,0 +1,398 @@
+import * as Phaser from 'phaser';
+import { music } from '../audio/music';
+import { sfx } from '../audio/sfx';
+import { UNIT_STATS } from '../engine/data';
+import { lineageOf } from '../engine/veterans';
+import type { Scenario, Side, Unit } from '../engine/types';
+import { factsOf } from '../scenario/formationFacts';
+import { menOf, menSaid } from '../scenario/men';
+import { below, leadersOf, LEVELS, ofLevel, strengthOf, type Formation, type Level } from '../scenario/orderOfBattle';
+import { personNamed } from '../scenario/people';
+import { onAction, type Heard } from '../ui/controls';
+import { makeUnitIcon } from '../ui/draw';
+import { Finder } from '../ui/finder';
+import { linkNames, linkWords } from '../ui/links';
+import { drawBackdrop } from '../ui/menu';
+import { addAudioControls } from '../ui/musicToggle';
+import { popPage, popPerson, popupOpen } from '../ui/personPopup';
+import { phoneScreen, PHONE_BOTTOM, PHONE_TOP, type PhoneScreen } from '../ui/phoneMenu';
+import { makePortrait } from '../ui/portraits';
+import { badgeSaid, loadStandards, makeStandard, STANDARD } from '../ui/standards';
+import { GAME_H, GAME_W, INK, lettering, SIDE_COLORS } from '../ui/theme';
+import { onTap } from '../ui/touch';
+import { sideBadge } from '../ui/warMap';
+import { makeButton, makeScrollbar, panel, pointIn, type Scrollbar } from '../ui/widgets';
+
+const FAINT = '#6b5d42';
+const HEAD = '#8f2a1c';
+const SIDES: [Side | null, string][] = [[null, 'All'], ['union', 'Union'], ['confederate', 'Confederate']];
+
+/** A line of the details: its words, how they look, and whom they may name. */
+interface Line {
+  text: string;
+  head?: boolean;
+  /** The battle that settles which Hill or Johnston is meant; null for any. */
+  battle?: Scenario | null;
+  side?: Side;
+  leader?: string;
+}
+
+/** Every army, corps, division, brigade and unit in the game. A choice opens what it was made up of in a list beside it, down to the single unit, with details about the last one chosen on the right. */
+export class FormationsScene extends Phaser.Scene {
+  private phone: PhoneScreen | null = null;
+  /** These are kept while the game is open, so the screen comes back where it was left. */
+  private level: Level = 'Corps';
+  private side: Side | null = null;
+  /** What is chosen in each list, from the left. */
+  private path: Formation[] = [];
+  /** The first row on the screen of each list. */
+  private tops: number[] = [];
+  private finder!: Finder;
+  private tabs!: Phaser.GameObjects.Container;
+  private shown: Phaser.GameObjects.Container | null = null;
+  private menu: Phaser.GameObjects.Container | null = null;
+  private bars: Scrollbar[] = [];
+  private box = { x: 30, y: 76, w: 1220, h: 568 };
+
+  constructor() {
+    super('formations');
+  }
+
+  preload() {
+    loadStandards(this);
+  }
+
+  create() {
+    this.shown = this.menu = null;
+    this.bars = [];
+    const phone = (this.phone = phoneScreen(this));
+    this.box = phone ? { x: phone.left + 10, y: PHONE_TOP, w: phone.w - 20, h: PHONE_BOTTOM - PHONE_TOP } : { x: 30, y: 76, w: 1220, h: 568 };
+    drawBackdrop(this, phone);
+    music.play('title');
+    const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Form line of battle!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.hush());
+    const home = () => this.scene.start('title');
+    if (phone) {
+      makeButton(this, phone.left + 10, 7, 150, 70, 'Menu', home, { fontSize: 23 });
+      makeButton(this, phone.right - 170, 7, 160, 70, 'Options', () => options.toggle(0, 0), { fontSize: 23 });
+    } else makeButton(this, 30, GAME_H - 64, 160, 46, 'Main menu', home);
+    this.tabs = this.add.container(0, 0);
+    const bar = this.topBar();
+    this.finder = new Finder(this, {
+      at: () => ({ x: bar.x, y: bar.y, w: bar.w, h: bar.h }),
+      hidden: () => !!this.menu || popupOpen() || (!!phone && options()),
+      heading: () => this.tabs,
+      changed: () => this.fromTheTop(),
+    });
+    this.finder.button(bar.x + bar.w + 8, bar.y, phone ? 70 : 44, bar.h);
+    this.drawTop();
+    onAction(this, 'back', () => {
+      if (this.menu) this.closeMenu();
+      else if (this.finder.open) this.finder.close();
+      else if (this.path.length) this.goUp();
+      else home();
+    });
+    const step = (by: number) => (ev: Heard) => {
+      ev.preventDefault(); // or the page scrolls as well
+      this.step(by);
+    };
+    onAction(this, 'up', step(-1));
+    onAction(this, 'down', step(1));
+    onAction(this, 'left', () => this.path.length > 1 && this.goUp());
+    onAction(this, 'right', () => {
+      const last = this.path.at(-1);
+      const list = last ? below(last) : this.first();
+      if (list.length) this.choose(this.path.length, list[0]);
+    });
+    this.draw();
+  }
+
+  /** Where the tabs for the sides go, after the select box. */
+  private topBar() {
+    const p = this.phone;
+    return p ? { x: p.left + 172 + 290, y: 7, w: p.w - 172 - 290 - 180 - 86, h: 70 } : { x: 290, y: 18, w: 760, h: 44 };
+  }
+
+  private drawTop() {
+    this.tabs.removeAll(true);
+    const p = this.phone;
+    const size = p ? 21 : 17;
+    const [sx, sw] = p ? [p.left + 172, 280] : [30, 250];
+    this.tabs.add(makeButton(this, sx, this.topBar().y, sw, this.topBar().h, `${this.level}  ▼`, () => (this.menu ? this.closeMenu() : this.openMenu(sx, sw)), { fontSize: size }));
+    const bar = this.topBar();
+    const w = bar.w / SIDES.length;
+    SIDES.forEach(([side, name], i) => {
+      const on = side === this.side;
+      const n = ofLevel(this.level, side).length;
+      this.tabs.add(makeButton(this, bar.x + i * w, bar.y, w - 8, bar.h, `${name} (${n})`, () => {
+        this.side = side;
+        this.fromTheTop();
+        this.later(() => this.drawTop());
+      }, { look: on ? 'gold' : 'cream', fontSize: size }));
+      // and a line under the one that is open, for those who can't tell the colors apart
+      if (on) this.tabs.add(this.add.rectangle(bar.x + i * w + 8, bar.y + bar.h + 1, w - 24, 4, 0xf0b92c).setOrigin(0));
+    });
+  }
+
+  /** Not until the click that asked for it is over. */
+  private later(what: () => void) {
+    this.time.delayedCall(0, what);
+  }
+
+  private openMenu(x: number, w: number) {
+    const rowH = this.phone ? 62 : 38;
+    const y = this.topBar().y + this.topBar().h + 4;
+    const c = (this.menu = this.add.container(0, 0).setDepth(50));
+    const shade = this.add.rectangle(0, 0, GAME_W * 2, GAME_H * 2, 0x000000, 0.001).setInteractive();
+    shade.on('pointerup', () => this.closeMenu());
+    c.add([shade, panel(this, x, y, w, LEVELS.length * rowH + 20)]);
+    LEVELS.forEach((level, i) => {
+      const on = level === this.level;
+      const back = this.add.rectangle(x + 10, y + 10 + i * rowH, w - 20, rowH - 2, 0xf0b92c, 1).setOrigin(0).setAlpha(on ? 0.75 : 0.001).setInteractive({ useHandCursor: true });
+      back.on('pointerover', () => on || back.setAlpha(0.3)).on('pointerout', () => on || back.setAlpha(0.001));
+      onTap(back, () => {
+        sfx.play((s, t) => s.beep(t));
+        this.level = level;
+        this.closeMenu();
+        this.fromTheTop();
+        this.later(() => this.drawTop());
+      });
+      c.add([back, this.add.text(x + 24, y + 9 + (i + 0.5) * rowH, level, { ...lettering(this.phone ? 24 : 18, on ? 'bold' : ''), color: INK }).setOrigin(0, 0.5)]);
+    });
+  }
+
+  private closeMenu() {
+    const c = this.menu;
+    this.later(() => {
+      c?.destroy();
+      if (this.menu === c) this.menu = null;
+    });
+  }
+
+  /** The first list: all of the level, or those that the search finds. */
+  private first(): Formation[] {
+    const typed = this.finder.typed.trim().toLowerCase();
+    const list = ofLevel(this.level, this.side);
+    return typed ? list.filter((f) => [f.full, f.army, ...f.outings.flatMap((o) => [o.leader, o.battle.title])].some((s) => s.toLowerCase().includes(typed))) : list;
+  }
+
+  private fromTheTop() {
+    this.path = [];
+    this.tops = [];
+    this.draw();
+  }
+
+  private choose(list: number, f: Formation) {
+    sfx.play((s, t) => s.beep(t));
+    this.path = [...this.path.slice(0, list), f];
+    this.tops = this.tops.slice(0, list + 1);
+    this.draw();
+  }
+
+  private goUp() {
+    this.path = this.path.slice(0, -1);
+    this.tops = this.tops.slice(0, this.path.length + 1);
+    this.draw();
+  }
+
+  /** The next one in the list where the last choice was made. */
+  private step(by: number) {
+    if (this.menu || popupOpen()) return;
+    const n = Math.max(0, this.path.length - 1);
+    const list = n ? below(this.path[n - 1]) : this.first();
+    if (!list.length) return;
+    const at = this.path[n] ? list.indexOf(this.path[n]) + by : 0;
+    const next = Phaser.Math.Clamp(at, 0, list.length - 1);
+    const visible = this.visible();
+    const top = this.tops[n] ?? 0;
+    this.tops[n] = next < top ? next : next >= top + visible ? next - visible + 1 : top;
+    this.choose(n, list[next]);
+  }
+
+  private rowH = () => (this.phone ? 64 : 43);
+  private visible = () => Math.floor((this.box.h - 28 - 26) / this.rowH());
+
+  private draw() {
+    this.shown?.destroy();
+    this.bars = [];
+    const c = (this.shown = this.add.container(0, 0));
+    // a list for each step, and the one below the last choice if there is anything in it
+    const lists = [this.first(), ...this.path.map(below)].filter((l, i) => !i || l.length);
+    // a phone has room for two
+    const from = this.phone ? Math.max(0, lists.length - 2) : 0;
+    const n = lists.length - from;
+    const { x, y, w, h } = this.box;
+    const gap = 8;
+    const least = this.phone ? 440 : 380;
+    const each = Math.min(this.phone ? 380 : 300, Math.floor((w - least) / n) - gap);
+    for (let i = from; i < lists.length; i++) this.drawList(c, i, lists[i], x + (i - from) * (each + gap), each);
+    const left = x + n * (each + gap);
+    c.add(panel(this, left, y, x + w - left, h));
+    this.drawDetails(c, left, x + w - left);
+  }
+
+  private words(c: Phaser.GameObjects.Container, x: number, y: number, s: string, size: number, color: string, most: number, style = '') {
+    const t = this.add.text(x, y, s, { ...lettering(size, style), color }).setOrigin(0, 0.5);
+    c.add(t.setScale(Math.min(1, most / Math.max(1, t.width))));
+    return t;
+  }
+
+  private over(c: Phaser.GameObjects.Container, x: number, w: number) {
+    const p = pointIn(c, this.input.activePointer).x;
+    return p >= x && p < x + w;
+  }
+
+  private drawList(c: Phaser.GameObjects.Container, n: number, list: Formation[], x: number, w: number) {
+    const { y, h } = this.box;
+    const big = !!this.phone;
+    const rowH = this.rowH();
+    const visible = this.visible();
+    c.add(panel(this, x, y, w, h));
+    const parent = n ? this.path[n - 1] : null;
+    this.words(c, x + 16, y + 23, parent ? `In ${parent.name}` : `${this.level} (${list.length})`, big ? 19 : 15, HEAD, w - 32, 'bold');
+    if (!list.length) this.words(c, x + 16, y + 60, 'Nothing fits that.', big ? 20 : 16, FAINT, w - 32);
+    const width = list.length > visible ? (big ? 52 : 40) : 0;
+    const rows = this.add.container(0, 0);
+    c.add(rows);
+    const show = (top: number) => {
+      this.tops[n] = top;
+      rows.removeAll(true);
+      list.slice(top, top + visible).forEach((f, i) => {
+        const ry = y + 40 + i * rowH;
+        const on = this.path[n] === f;
+        const rw = w - 24 - width;
+        const back = this.add.rectangle(x + 12, ry, rw, rowH - 3, 0xf0b92c, 1).setOrigin(0).setAlpha(on ? 0.75 : 0.001).setInteractive({ useHandCursor: true }).setName(`row ${f.full}`);
+        back.on('pointerover', () => on || back.setAlpha(0.25)).on('pointerout', () => on || back.setAlpha(0.001));
+        onTap(back, () => this.choose(n, f));
+        rows.add(back);
+        const mid = ry + rowH / 2 - 1;
+        const pic = big ? 40 : 28;
+        rows.add(f.unit ? makeUnitIcon(this, f.unit as Unit, x + 18 + pic / 2, mid, pic) : sideBadge(this, x + 18 + pic / 2, mid, f.side, big ? 28 : 20));
+        const tx = x + 26 + pic;
+        const deeper = below(f).length > 0;
+        const most = x + 12 + rw - tx - (deeper ? 20 : 6);
+        this.words(rows, tx, mid - (big ? 12 : 8), n ? f.name : f.full, big ? 21 : 15, INK, most, 'bold');
+        const leaders = leadersOf(f);
+        // three armies had a I Corps
+        const twin = !n && f.army !== f.name && list.some((o) => o !== f && o.full === f.full);
+        this.words(rows, tx, mid + (big ? 13 : 9), twin ? `${f.army} · ${leaders[0].name}` : leaders.length > 1 ? `${leaders[0].name} and ${leaders.length - 1} more` : leaders[0].name, big ? 17 : 12, FAINT, most);
+        if (deeper) rows.add(this.add.text(x + 8 + rw, mid, '›', { ...lettering(big ? 28 : 20, 'bold'), color: FAINT }).setOrigin(1, 0.5));
+      });
+    };
+    const bar = makeScrollbar(this, x + w - (big ? 48 : 42), y + 38, h - 52, { total: list.length, visible, drag: w, onScroll: show, paused: () => !!this.menu || popupOpen() || !this.over(c, x, w) });
+    c.add(bar);
+    this.bars.push(bar);
+    const top = Phaser.Math.Clamp(this.tops[n] ?? 0, 0, Math.max(0, list.length - visible));
+    bar.scrollTo(top);
+    show(top);
+  }
+
+  /** Everything there is to say about it, a paragraph each. */
+  private lines(f: Formation): Line[] {
+    const out: Line[] = [];
+    const facts = factsOf(f);
+    const badge = facts.some((t) => t.includes('badge')) ? null : badgeSaid(f);
+    if (facts.length || badge) out.push({ text: 'History', head: true }, ...facts.map((text) => ({ text })));
+    if (badge) out.push({ text: badge });
+    const { unit } = f;
+    if (unit) {
+      const s = UNIT_STATS[unit.type];
+      const range = s.maxRange > 1 ? `${s.minRange}-${s.maxRange}` : `${s.maxRange}`;
+      out.push({ text: 'In the game', head: true }, { text: `${s.label}: moves ${s.move}, range ${s.maxRange ? range : 'none'}. ${s.description}` });
+      if (lineageOf(unit) && f.outings.length > 1) out.push({ text: 'It fights in more than one battle, so it can earn veteran stars in a campaign.' });
+    } else {
+      const most = [...f.outings].sort((a, b) => b.units.length - a.units.length)[0];
+      const parts = LEVELS.flatMap((level) => {
+        const n = below(f).filter((b) => b.level === level).length;
+        const name = level === 'Fleets and ships' ? 'ships' : level.toLowerCase();
+        return n ? [`${n} ${n > 1 ? name : name.replace(/ies$/, n === 1 && name !== 'others' ? 'y' : 'ies').replace(/(?<!p)s$/, '')}`] : [];
+      });
+      out.push({ text: 'In the game', head: true });
+      if (parts.length) out.push({ text: `Directly under it, over all its battles: ${parts.join(', ')}.` });
+      out.push({ text: `Largest at ${most.battle.title}: ${most.units.length} unit${most.units.length === 1 ? '' : 's'}.`, battle: most.battle });
+      const men = strengthOf(f);
+      if (men) out.push({ text: `About ${(Math.round(men.men / 100) * 100 || men.men).toLocaleString('en-US')} men at ${men.battle.title}${men.known < men.of ? `, counting the ${men.known} of its ${men.of} fighting units there whose numbers are known` : ''}.`, battle: men.battle });
+    }
+    const leaders = leadersOf(f);
+    out.push({ text: leaders.length > 1 ? 'Commanders' : 'Commander', head: true }, ...leaders.map(({ name, battle }) => ({ text: `${personNamed(battle, f.side, name)?.character.name ?? name}, from ${battle.title}`, leader: name, battle, side: f.side })));
+    out.push({ text: f.outings.length > 1 ? `${f.outings.length} battles` : 'Battle', head: true });
+    for (const { battle, units } of f.outings) {
+      const u = units[0];
+      const more = !unit ? `${units.length} unit${units.length === 1 ? '' : 's'}` : [menOf(battle.id, u) ? menSaid(battle.id, u).slice(1, -1) : 'number of men unknown', (u.hp ?? 100) < 100 ? `starts at ${Math.max(1, Math.round((u.hp ?? 100) / 10))}/10${u.under ? `: ${u.under}` : ''}` : ''].filter(Boolean).join(', ');
+      out.push({ text: `${battle.title}, ${battle.date}: ${more}`, battle });
+    }
+    return out;
+  }
+
+  private drawDetails(c: Phaser.GameObjects.Container, x: number, w: number) {
+    const { y, h } = this.box;
+    const big = !!this.phone;
+    const f = this.path.at(-1);
+    const left = x + 20;
+    if (!f) {
+      const hint = this.add.text(x + w / 2, y + h / 2, 'Choose one on the left to see what it was made up of, and to read about it here.', { ...lettering(big ? 24 : 18), color: FAINT, align: 'center' }).setOrigin(0.5).setWordWrapWidth(w - 80);
+      c.add(hint);
+      return;
+    }
+    let top = y + 18;
+    // a phone shows only the last lists, so it needs a way to the others
+    if (big && this.path.length > 1) {
+      c.add(makeButton(this, x + w - 130, top, 110, 56, 'Back', () => this.later(() => this.goUp()), { fontSize: 21 }));
+    }
+    const flag = makeStandard(this, f, left - 4, top, 1);
+    if (flag) c.add(flag);
+    const tx = left + (flag ? STANDARD.w + 12 : 0);
+    const most = x + w - 20 - tx - (big && this.path.length > 1 ? 120 : 0);
+    const title = this.add.text(tx, top, f.full, { ...lettering(big ? 26 : 20, 'bold'), color: SIDE_COLORS[f.side].css }).setWordWrapWidth(most);
+    for (const size of [18, 16, 14, 12]) if (title.height > 56) title.setFontSize(lettering(size).fontSize);
+    c.add(title);
+    const kind = f.unit ? UNIT_STATS[f.unit.type].label : f.level === 'Corps' ? 'Corps' : f.level === 'Armies' ? 'Army' : f.level === 'Fleets and ships' ? 'Fleet' : f.level.slice(0, -1);
+    this.words(c, tx, top + title.height + 12, `${SIDE_COLORS[f.side].name} · ${kind}${f.army && f.army !== f.name ? ` · ${f.army}` : ''}`, big ? 18 : 13, FAINT, most);
+    // its commander's face, or the first of them
+    const first = leadersOf(f)[0];
+    const who = personNamed(first.battle, f.side, first.name);
+    if (who) {
+      const size = 44;
+      const py = top + title.height + 24 + size / 2;
+      const face = makePortrait(this, who.character, tx + size / 2, py, size);
+      c.add(face);
+      const name = this.words(c, tx + size + 8, py, who.character.name, big ? 20 : 15, INK, most - size - 8, 'bold');
+      linkWords(this, c, name, 0, who.character.name.length, `link to ${who.character.id}`, () => popPerson(this, who));
+    }
+    top += Math.max(STANDARD.h, title.height + 24 + (who ? 46 : 0)) + 10;
+    c.add(this.add.rectangle(left, top - 4, w - 40, 1, 0x8b7d5a).setOrigin(0));
+
+    // the rest in lines of one height, so that it can scroll
+    const size = big ? 20 : 15;
+    const lineH = big ? 26 : 20;
+    const visible = Math.floor((y + h - 14 - top) / lineH);
+    const ruler = this.add.text(0, 0, '', lettering(size)).setVisible(false);
+    const width = w - 40 - (big ? 52 : 44);
+    const rows: { text: string; line: Line; start: boolean }[] = [];
+    this.lines(f).forEach((line, i) => {
+      if (line.head && i) rows.push({ text: '', line, start: false });
+      ruler.setStyle(lettering(size, line.head ? 'bold' : '')).setWordWrapWidth(width - (line.head ? 0 : 14));
+      ruler.getWrappedText(line.text).forEach((text, k) => rows.push({ text: text.trim(), line, start: !k }));
+    });
+    ruler.destroy();
+    const body = this.add.container(0, 0);
+    c.add(body);
+    const show = (from: number) => {
+      body.removeAll(true);
+      rows.slice(from, from + visible).forEach(({ text, line, start }, i) => {
+        if (!text) return;
+        const ry = top + 4 + i * lineH;
+        if (!line.head && start) body.add(this.add.text(left, ry, '•', { ...lettering(size), color: FAINT }));
+        const t = this.add.text(left + (line.head ? 0 : 14), ry, text, { ...lettering(size, line.head ? 'bold' : ''), color: line.head ? HEAD : INK });
+        body.add(t);
+        if (line.head) return;
+        const leader = line.leader && start ? personNamed(line.battle!, line.side!, line.leader) : null;
+        if (leader && text.startsWith(leader.character.name)) linkWords(this, body, t, 0, leader.character.name.length, `link to ${leader.character.id}`, () => popPerson(this, leader));
+        else if (!line.leader) linkNames(this, body, t, line.battle ?? null, (p) => popPage(this, p));
+      });
+    };
+    show(0);
+    const bar = makeScrollbar(this, x + w - (big ? 50 : 42), top + 2, visible * lineH, { total: rows.length, visible, drag: w, onScroll: show, paused: () => !!this.menu || popupOpen() || !this.over(c, x, w) });
+    c.add(bar);
+  }
+}

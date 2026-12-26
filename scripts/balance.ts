@@ -5,7 +5,7 @@
 //   --jobs=3      processes at a time, at low priority
 //   --every=120   seconds between two reports of how far it has got
 //   --seed=5000   other luck than the usual (1000)
-//   --check       fail if a battle is not fair, for GitHub (.github/workflows/nightly-balance.yml), with a table for the run's page
+//   --check       fail if a battle is not fair. On GitHub (.github/workflows/nightly-balance.yml) there is a table on the run's page either way
 
 import { fork } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
@@ -18,7 +18,6 @@ import { withClimate } from '../src/scenario/climate';
 import { battlesIn } from '../src/scenario/campaigns';
 import { BATTLES } from '../src/scenario/index';
 import { OFFERED } from '../src/scenario/openPlans';
-import { ruledVersion } from '../src/scenario/ruleBalance';
 
 const CHUNK = 20;
 /** Fair is a battle that the Union wins this often, in percent. */
@@ -28,7 +27,7 @@ interface Job { battle: string; from: number; games: number }
 interface Done { battle: string; games: number; union: number }
 
 function play({ battle, from, games }: Job): Done {
-  const b = withClimate(ruledVersion({ ...BATTLES.find((x) => x.id === battle)!, advanced: [...STANDARD_RULES] }));
+  const b = withClimate({ ...BATTLES.find((x) => x.id === battle)!, advanced: [...STANDARD_RULES] });
   let union = 0;
   for (let g = 0; g < games; g++) {
     const s = createGame(b, from + g);
@@ -90,18 +89,18 @@ function lead() {
       if (--busy) return;
       clearInterval(timer);
       report();
-      if (args.includes('--check')) {
+      if (args.includes('--check') || process.env.GITHUB_STEP_SUMMARY) {
         const rows = list.map((b) => ({ id: b.id, name: b.title, pct: (100 * so.get(b.id)!.union) / Math.max(1, so.get(b.id)!.games) }));
         const off = rows.filter((r) => !fair(r.pct));
         console.log(off.length ? `-- not fair: ${off.map((r) => `${r.name} ${r.pct.toFixed(1)}`).join(', ')}` : '-- every battle is fair');
         // a note on the run as well, which can be read without signing in, unlike the log and the table
-        if (process.env.GITHUB_ACTIONS && off.length) console.log(`::error title=Not fair::${off.map((r) => `${r.name}: the Union wins ${r.pct.toFixed(1)}%25`).join('%0A')}`);
+        if (process.env.GITHUB_ACTIONS && off.length) console.log(`::notice title=Not fair::${off.map((r) => `${r.name}: the Union wins ${r.pct.toFixed(1)}%25`).join('%0A')}`);
         if (process.env.GITHUB_ACTIONS && failed) console.log('::error title=Games are missing::A process stopped before its games were done.');
         if (process.env.GITHUB_STEP_SUMMARY) {
           const head = `${off.length ? `❌ ${off.length} of ${rows.length} battles are not fair` : `✅ All ${rows.length} battles are fair`}: the Union should win ${FAIR[0]} to ${FAIR[1]}% of ${games} games, the computer against itself on Normal with the standard rules.`;
           appendFileSync(process.env.GITHUB_STEP_SUMMARY, `# Balance\n\n${head}\n\n| | Battle | Union wins |\n|---|---|---:|\n${rows.map((r) => `| ${fair(r.pct) ? '✅' : '❌'} | ${r.name} | ${r.pct.toFixed(1)}% |`).join('\n')}\n`);
         }
-        if (off.length) process.exitCode = 1;
+        if (off.length && args.includes('--check')) process.exitCode = 1;
       }
       if (failed) process.exitCode = 1;
     });

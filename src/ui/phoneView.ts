@@ -28,7 +28,7 @@ const OVERLAY = 80;
 const isTopBar = (depth: number) => depth === 95 || (depth >= 110 && depth <= 112);
 const MAX_ZOOM = 3;
 /** Small boxes over the whole screen that have room to be larger, by their depth: the orders, this view's menu, somebody's page from the People screen and the song over it, the question before leaving. */
-const ENLARGED: Record<number, number> = { 150: 1.3, 240: 1.25, 245: 1.25, 246: 1.19, 250: 1.8 };
+const ENLARGED: Record<number, number> = { 150: 1.15, 240: 1.25, 245: 1.25, 246: 1.19, 250: 1.8 };
 const NONE = 0;
 const ALL = ~0;
 

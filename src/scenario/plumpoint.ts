@@ -77,16 +77,16 @@ export const PLUM_POINT: Scenario = {
   turnLimitWinner: 'union',
   nightfall: 'The Cincinnati is still afloat, and the whole flotilla has steam up. The rams go back around the bend.',
   noRoutWhileWaiting: ['union'],
-  routThreshold: { union: 0.35, confederate: 0.3 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [],
 
   units: [
     // ---- Union: on duty at the point ----
-    { id: 'u_cincinnati', side: 'union', type: 'ironclad', name: 'USS Cincinnati', leader: 'Cmdr. Roger Stembel', x: 10, y: 5, hp: 100, order: { kind: 'defend', x: 8, y: 4, radius: 1 } },
-    { id: 'u_mortar16', side: 'union', type: 'gunboat', name: 'Mortar Boat No. 16', leader: 'Second Master Thomas Gregory', x: 9, y: 6, hp: 43 },
+    { id: 'u_cincinnati', side: 'union', type: 'ironclad', name: 'USS Cincinnati', leader: 'Cmdr. Roger Stembel', x: 10, y: 5, order: { kind: 'defend', x: 8, y: 4, radius: 1 } },
+    { id: 'u_mortar16', side: 'union', type: 'gunboat', name: 'Mortar Boat No. 16', leader: 'Second Master Thomas Gregory', x: 9, y: 6, hp: 45 },
     // ---- Union: the first two with steam up ----
-    { id: 'u_moundcity', side: 'union', type: 'ironclad', name: 'USS Mound City', leader: 'Cmdr. Augustus Kilty', x: 4, y: 2, hp: 74, order: ATTACK },
-    { id: 'u_carondelet', side: 'union', type: 'ironclad', name: 'USS Carondelet', leader: 'Capt. Henry Walke', x: 3, y: 1, hp: 74, order: ATTACK },
+    { id: 'u_moundcity', side: 'union', type: 'ironclad', name: 'USS Mound City', leader: 'Cmdr. Augustus Kilty', x: 4, y: 2, hp: 75, order: ATTACK },
+    { id: 'u_carondelet', side: 'union', type: 'ironclad', name: 'USS Carondelet', leader: 'Capt. Henry Walke', x: 3, y: 1, hp: 75, order: ATTACK },
 
     // ---- Confederate: the River Defense Fleet, in line ahead ----
     { id: 'c_bragg', side: 'confederate', type: 'gunboat', name: 'General Bragg', leader: 'Capt. William Leonard', x: 17, y: 8, hp: 95, order: ATTACK },
@@ -98,19 +98,19 @@ export const PLUM_POINT: Scenario = {
     { id: 'c_beauregard', side: 'confederate', type: 'gunboat', name: 'General Beauregard', leader: 'Capt. James Hurt', x: 16, y: 13, hp: 90, order: ATTACK },
     { id: 'c_rebel', side: 'confederate', type: 'gunboat', name: 'Little Rebel', leader: 'Capt. James Montgomery', x: 17, y: 14, hp: 70, order: ATTACK },
     // ---- Confederate: Fort Pillow ----
-    { id: 'c_upper', side: 'confederate', type: 'artillery', name: 'Fort Pillow, Upper Battery', leader: 'Garrison of Fort Pillow', x: 20, y: 10, hp: 80, order: HOLD },
-    { id: 'c_lower', side: 'confederate', type: 'artillery', name: 'Fort Pillow, Lower Battery', leader: 'Garrison of Fort Pillow', x: 20, y: 12, hp: 80, order: HOLD },
+    { id: 'c_upper', side: 'confederate', type: 'artillery', name: 'Fort Pillow, Upper Battery', leader: 'Garrison of Fort Pillow', x: 20, y: 10, order: HOLD },
+    { id: 'c_lower', side: 'confederate', type: 'artillery', name: 'Fort Pillow, Lower Battery', leader: 'Garrison of Fort Pillow', x: 20, y: 12, order: HOLD },
   ],
 
   // each came as soon as she had steam
   reinforcements: [
-    { turn: 2, side: 'union', from: 'north', units: [{ id: 'u_benton', side: 'union', type: 'ironclad', name: 'USS Benton', leader: 'Lt. Cmdr. S. Ledyard Phelps', x: 5, y: 0, hp: 84, order: ATTACK }] },
-    { turn: 3, side: 'union', from: 'north', units: [{ id: 'u_pittsburgh', side: 'union', type: 'ironclad', name: 'USS Pittsburgh', leader: 'Lt. Egbert Thompson', x: 4, y: 0, hp: 64, order: ATTACK }] },
+    { turn: 2, side: 'union', from: 'north', units: [{ id: 'u_benton', side: 'union', type: 'ironclad', name: 'USS Benton', leader: 'Lt. Cmdr. S. Ledyard Phelps', x: 5, y: 0, hp: 85, order: ATTACK }] },
+    { turn: 3, side: 'union', from: 'north', units: [{ id: 'u_pittsburgh', side: 'union', type: 'ironclad', name: 'USS Pittsburgh', leader: 'Lt. Egbert Thompson', x: 4, y: 0, hp: 65, order: ATTACK }] },
     {
       turn: 5, side: 'union', from: 'north',
       units: [
-        { id: 'u_stlouis', side: 'union', type: 'ironclad', name: 'USS St. Louis', leader: 'Lt. Henry Erben', x: 6, y: 0, hp: 64, order: ATTACK },
-        { id: 'u_cairo', side: 'union', type: 'ironclad', name: 'USS Cairo', leader: 'Lt. Nathaniel Bryant', x: 3, y: 0, hp: 64, order: ATTACK },
+        { id: 'u_stlouis', side: 'union', type: 'ironclad', name: 'USS St. Louis', leader: 'Lt. Henry Erben', x: 6, y: 0, hp: 65, order: ATTACK },
+        { id: 'u_cairo', side: 'union', type: 'ironclad', name: 'USS Cairo', leader: 'Lt. Nathaniel Bryant', x: 3, y: 0, hp: 65, order: ATTACK },
       ],
     },
   ],
@@ -132,8 +132,8 @@ export const PLUM_POINT: Scenario = {
       'The Cincinnati is slow, and slower still against the current, which runs to the right. Move her left toward the other ironclads, or against a bank where fewer rams can reach her.',
       'The Mound City and the Carondelet have steam up. The Benton comes on turn 2, the Pittsburgh on turn 3, and the last two on turn 5.',
       'Stay out of reach of the cannon of Fort Pillow, at the right edge of the map.',
-      'VICTORY: If the Cincinnati is still afloat after 10 turns, or if you reduce the Confederate River Defense Fleet below 30% of its strength, then you have won.',
-      'DEFEAT: If the Cincinnati is sunk, or if your flotilla falls below 35% of its strength after turn 5, then you will lose.',
+      'VICTORY: If the Cincinnati is still afloat after 10 turns, or if you reduce the Confederate River Defense Fleet below 20% of its strength, then you have won.',
+      'DEFEAT: If the Cincinnati is sunk, or if your flotilla falls below 20% of its strength after turn 5, then you will lose.',
     ],
     confederate: [
       'You are Capt. James Montgomery, and you command the River Defense Fleet: eight river steamers with railroad iron on their bows, and captains who take suggestions, but not orders.',
@@ -141,8 +141,8 @@ export const PLUM_POINT: Scenario = {
       'An attack on a ship right beside yours is a ram, and does double damage. Your guns are light. Do not stop to use them.',
       'The current runs to the right, against you. The Bragg and the Price are in front. Send them in first.',
       'Six more Union ironclads are a few miles up the river, to the left, and are getting up steam one at a time. Do not stay for all of them.',
-      'VICTORY: If you sink the Cincinnati, or reduce the Union flotilla below 35% of its strength after turn 5, then you have won.',
-      'DEFEAT: If the Cincinnati is still afloat after 10 turns, or if your fleet falls below 30% of its strength, then you will lose.',
+      'VICTORY: If you sink the Cincinnati, or reduce the Union flotilla below 20% of its strength after turn 5, then you have won.',
+      'DEFEAT: If the Cincinnati is still afloat after 10 turns, or if your fleet falls below 20% of its strength, then you will lose.',
     ],
   },
 

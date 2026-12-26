@@ -75,7 +75,7 @@ export const PORT_HUDSON: Scenario = {
   turnLimitWinner: 'confederate',
   nights: [14],
   nightfall: 'The walls of Port Hudson held. The assault is over, and the siege begins.',
-  routThreshold: { union: 0.18, confederate: 0.2 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [
     { id: 'commissary', name: 'Commissary Hill', x: 9, y: 6, owner: 'confederate', capturedBy: 'union' },
     { id: 'town', name: 'Port Hudson', x: 5, y: 8, owner: 'confederate', capturedBy: 'union' },
@@ -87,55 +87,55 @@ export const PORT_HUDSON: Scenario = {
 
   units: [
     // ---- Union, north: Weitzel's wing ----
-    { id: 'u_thomas', side: 'union', type: 'infantry', name: "Weitzel's Brigade (Thomas)", leader: 'Col. Stephen Thomas', x: 9, y: 2, hp: 81 },
-    { id: 'u_vanzandt', side: 'union', type: 'infantry', name: "Dwight's Brigade (Van Zandt)", leader: 'Col. Jacob Van Zandt', x: 10, y: 1, hp: 81 },
-    { id: 'u_fearing', side: 'union', type: 'infantry', name: "Paine's 2nd Brigade (Fearing)", leader: 'Col. Hawkes Fearing', x: 7, y: 2, hp: 81 },
-    { id: 'u_gooding', side: 'union', type: 'infantry', name: "Paine's 3rd Brigade (Gooding)", leader: 'Col. Oliver Gooding', x: 8, y: 1, hp: 72 },
-    { id: 'u_duryea', side: 'union', type: 'artillery', name: "Weitzel's Guns (Duryea)", leader: 'Capt. Richard Duryea', x: 8, y: 2, hp: 81 },
+    { id: 'u_thomas', side: 'union', type: 'infantry', name: "Weitzel's Brigade (Thomas)", leader: 'Col. Stephen Thomas', x: 9, y: 2 },
+    { id: 'u_vanzandt', side: 'union', type: 'infantry', name: "Dwight's Brigade (Van Zandt)", leader: 'Col. Jacob Van Zandt', x: 10, y: 1 },
+    { id: 'u_fearing', side: 'union', type: 'infantry', name: "Paine's 2nd Brigade (Fearing)", leader: 'Col. Hawkes Fearing', x: 7, y: 2 },
+    { id: 'u_gooding', side: 'union', type: 'infantry', name: "Paine's 3rd Brigade (Gooding)", leader: 'Col. Oliver Gooding', x: 8, y: 1 },
+    { id: 'u_duryea', side: 'union', type: 'artillery', name: "Weitzel's Guns (Duryea)", leader: 'Capt. Richard Duryea', x: 8, y: 2 },
     // ---- Union: the Louisiana Native Guards ----
-    { id: 'u_guard1', side: 'union', type: 'infantry', name: '1st Louisiana Native Guards', leader: 'Lt. Col. Chauncey Bassett', x: 5, y: 1, hp: 63, order: until(5, 1, 3) },
-    { id: 'u_guard3', side: 'union', type: 'infantry', name: '3rd Louisiana Native Guards', leader: 'Col. John Nelson', x: 5, y: 0, hp: 63, order: until(5, 0, 3) },
+    { id: 'u_guard1', side: 'union', type: 'infantry', name: '1st Louisiana Native Guards', leader: 'Lt. Col. Chauncey Bassett', x: 5, y: 1, hp: 80, under: 'a single regiment', order: until(5, 1, 3) },
+    { id: 'u_guard3', side: 'union', type: 'infantry', name: '3rd Louisiana Native Guards', leader: 'Col. John Nelson', x: 5, y: 0, hp: 80, under: 'a single regiment', order: until(5, 0, 3) },
     // ---- Union, northeast: Grover ----
-    { id: 'u_birge', side: 'union', type: 'infantry', name: "Grover's 3rd Brigade (Birge)", leader: 'Col. Henry Birge', x: 13, y: 2, hp: 81 },
-    { id: 'u_kimball', side: 'union', type: 'infantry', name: "Grover's 2nd Brigade (Kimball)", leader: 'Col. William Kimball', x: 15, y: 2, hp: 81 },
-    { id: 'u_closson', side: 'union', type: 'artillery', name: "Grover's Guns (Closson)", leader: 'Capt. Henry Closson', x: 14, y: 2, hp: 81 },
+    { id: 'u_birge', side: 'union', type: 'infantry', name: "Grover's 3rd Brigade (Birge)", leader: 'Col. Henry Birge', x: 13, y: 2 },
+    { id: 'u_kimball', side: 'union', type: 'infantry', name: "Grover's 2nd Brigade (Kimball)", leader: 'Col. William Kimball', x: 15, y: 2 },
+    { id: 'u_closson', side: 'union', type: 'artillery', name: "Grover's Guns (Closson)", leader: 'Capt. Henry Closson', x: 14, y: 2 },
     // ---- Union, east: Augur ----
-    { id: 'u_chapin', side: 'union', type: 'infantry', name: "Augur's 1st Brigade (Chapin)", leader: 'Col. Edward Chapin', x: 18, y: 7, hp: 81, order: until(18, 7, 6) },
-    { id: 'u_dudley', side: 'union', type: 'infantry', name: "Augur's 3rd Brigade (Dudley)", leader: 'Col. Nathan Dudley', x: 18, y: 6, hp: 81, order: until(18, 6, 6) },
-    { id: 'u_bainbridge', side: 'union', type: 'artillery', name: "Augur's Guns (Bainbridge)", leader: 'Capt. Edmund Bainbridge', x: 17, y: 7, hp: 81, order: until(17, 7, 6) },
-    { id: 'u_obrien', side: 'union', type: 'engineer', name: 'Storming Party (O\'Brien)', leader: 'Lt. Col. James O\'Brien', x: 19, y: 7, hp: 48, order: until(19, 7, 6) },
+    { id: 'u_chapin', side: 'union', type: 'infantry', name: "Augur's 1st Brigade (Chapin)", leader: 'Col. Edward Chapin', x: 18, y: 7, order: until(18, 7, 6) },
+    { id: 'u_dudley', side: 'union', type: 'infantry', name: "Augur's 3rd Brigade (Dudley)", leader: 'Col. Nathan Dudley', x: 18, y: 6, order: until(18, 6, 6) },
+    { id: 'u_bainbridge', side: 'union', type: 'artillery', name: "Augur's Guns (Bainbridge)", leader: 'Capt. Edmund Bainbridge', x: 17, y: 7, order: until(17, 7, 6) },
+    { id: 'u_obrien', side: 'union', type: 'engineer', name: 'Storming Party (O\'Brien)', leader: 'Lt. Col. James O\'Brien', x: 19, y: 7, hp: 50, order: until(19, 7, 6) },
     // ---- Union, southeast: T. W. Sherman ----
-    { id: 'u_dow', side: 'union', type: 'infantry', name: "Sherman's 1st Brigade (Dow)", leader: 'Brig. Gen. Neal Dow', x: 18, y: 10, hp: 81, order: until(18, 10, 6) },
-    { id: 'u_nickerson', side: 'union', type: 'infantry', name: "Sherman's 3rd Brigade (Nickerson)", leader: 'Brig. Gen. Frank Nickerson', x: 18, y: 11, hp: 81, order: until(18, 11, 6) },
-    { id: 'u_barnes', side: 'union', type: 'artillery', name: "Sherman's Guns (Barnes)", leader: 'Capt. James Barnes', x: 17, y: 10, hp: 81, order: until(17, 10, 6) },
-    { id: 'u_keith', side: 'union', type: 'artillery', name: '1st Indiana Heavy Artillery (Keith)', leader: 'Col. John Keith', x: 16, y: 12, hp: 81, order: until(16, 12, 14) },
-    { id: 'u_grierson', side: 'union', type: 'cavalry', name: "Grierson's Cavalry", leader: 'Col. Benjamin Grierson', x: 20, y: 5, hp: 63, order: { kind: 'defend', x: 19, y: 6, radius: 2 } },
+    { id: 'u_dow', side: 'union', type: 'infantry', name: "Sherman's 1st Brigade (Dow)", leader: 'Brig. Gen. Neal Dow', x: 18, y: 10, order: until(18, 10, 6) },
+    { id: 'u_nickerson', side: 'union', type: 'infantry', name: "Sherman's 3rd Brigade (Nickerson)", leader: 'Brig. Gen. Frank Nickerson', x: 18, y: 11, order: until(18, 11, 6) },
+    { id: 'u_barnes', side: 'union', type: 'artillery', name: "Sherman's Guns (Barnes)", leader: 'Capt. James Barnes', x: 17, y: 10, order: until(17, 10, 6) },
+    { id: 'u_keith', side: 'union', type: 'artillery', name: '1st Indiana Heavy Artillery (Keith)', leader: 'Col. John Keith', x: 16, y: 12, order: until(16, 12, 14) },
+    { id: 'u_grierson', side: 'union', type: 'cavalry', name: "Grierson's Cavalry", leader: 'Col. Benjamin Grierson', x: 20, y: 5, order: { kind: 'defend', x: 19, y: 6, radius: 2 } },
     // ---- Union: the fleet, above and below the town ----
     { id: 'u_hartford', side: 'union', type: 'gunboat', name: 'USS Hartford', leader: 'Rear Adm. David Farragut', x: 1, y: 0, hp: 65, order: hold(1, 2, 2) },
     { id: 'u_richmond', side: 'union', type: 'gunboat', name: 'USS Richmond', leader: 'Capt. James Alden', x: 3, y: 13, hp: 65, order: hold(2, 12, 2) },
     { id: 'u_mortars', side: 'union', type: 'gunboat', name: 'Mortar Schooners', leader: 'Lower fleet', x: 5, y: 14, hp: 55 },
 
     // ---- Confederate, left wing: Steedman ----
-    { id: 'c_shelby', side: 'confederate', type: 'infantry', name: '39th Mississippi (Shelby)', leader: 'Col. William Shelby', x: 5, y: 5, hp: 85, order: hold(5, 5) },
-    { id: 'c_wingfield', side: 'confederate', type: 'infantry', name: '9th Louisiana Rangers (Wingfield)', leader: 'Lt. Col. James Wingfield', x: 6, y: 5, hp: 65, order: hold(6, 5, 1) },
-    { id: 'c_locke', side: 'confederate', type: 'infantry', name: '1st Alabama (Locke)', leader: 'Lt. Col. Michael Locke', x: 8, y: 5, hp: 95, order: hold(8, 5, 1) },
-    { id: 'c_lyles', side: 'confederate', type: 'infantry', name: 'Arkansas Regiments (Lyles)', leader: 'Col. Oliver Lyles', x: 10, y: 5, hp: 95, order: hold(10, 5) },
-    { id: 'c_johnson', side: 'confederate', type: 'infantry', name: '15th Arkansas (Johnson)', leader: 'Col. Benjamin Johnson', x: 12, y: 5, hp: 95, order: hold(12, 5) },
-    { id: 'c_vaughan', side: 'confederate', type: 'infantry', name: '10th Arkansas (Vaughan)', leader: 'Lt. Col. E. L. Vaughan', x: 5, y: 8, hp: 85, order: hold(5, 8, 1) },
-    { id: 'c_herod', side: 'confederate', type: 'artillery', name: 'Commissary Hill Battery (Herod)', leader: 'Capt. Andrew Herod', x: 8, y: 6, hp: 95, order: hold(8, 6) },
+    { id: 'c_shelby', side: 'confederate', type: 'infantry', name: '39th Mississippi (Shelby)', leader: 'Col. William Shelby', x: 5, y: 5, order: hold(5, 5) },
+    { id: 'c_wingfield', side: 'confederate', type: 'infantry', name: '9th Louisiana Rangers (Wingfield)', leader: 'Lt. Col. James Wingfield', x: 6, y: 5, hp: 70, under: 'a single regiment', order: hold(6, 5, 1) },
+    { id: 'c_locke', side: 'confederate', type: 'infantry', name: '1st Alabama (Locke)', leader: 'Lt. Col. Michael Locke', x: 8, y: 5, order: hold(8, 5, 1) },
+    { id: 'c_lyles', side: 'confederate', type: 'infantry', name: 'Arkansas Regiments (Lyles)', leader: 'Col. Oliver Lyles', x: 10, y: 5, order: hold(10, 5) },
+    { id: 'c_johnson', side: 'confederate', type: 'infantry', name: '15th Arkansas (Johnson)', leader: 'Col. Benjamin Johnson', x: 12, y: 5, order: hold(12, 5) },
+    { id: 'c_vaughan', side: 'confederate', type: 'infantry', name: '10th Arkansas (Vaughan)', leader: 'Lt. Col. E. L. Vaughan', x: 5, y: 8, order: hold(5, 8, 1) },
+    { id: 'c_herod', side: 'confederate', type: 'artillery', name: 'Commissary Hill Battery (Herod)', leader: 'Capt. Andrew Herod', x: 8, y: 6, order: hold(8, 6) },
     // ---- Confederate, center: Beall ----
-    { id: 'c_provence', side: 'confederate', type: 'infantry', name: '16th Arkansas (Provence)', leader: 'Col. David Provence', x: 14, y: 6, hp: 95, order: hold(14, 6, 1) },
-    { id: 'c_edwards', side: 'confederate', type: 'infantry', name: '49th Alabama (Edwards)', leader: 'Col. Jeptha Edwards', x: 14, y: 7, hp: 95, order: hold(14, 7) },
-    { id: 'c_reid', side: 'confederate', type: 'infantry', name: '12th Arkansas (Reid)', leader: 'Col. Thomas Reid', x: 14, y: 8, hp: 85, order: hold(14, 8, 1) },
-    { id: 'c_abbay', side: 'confederate', type: 'artillery', name: '1st Mississippi Light Artillery (Abbay)', leader: 'Capt. George Abbay', x: 13, y: 7, hp: 95, order: hold(13, 7) },
+    { id: 'c_provence', side: 'confederate', type: 'infantry', name: '16th Arkansas (Provence)', leader: 'Col. David Provence', x: 14, y: 6, order: hold(14, 6, 1) },
+    { id: 'c_edwards', side: 'confederate', type: 'infantry', name: '49th Alabama (Edwards)', leader: 'Col. Jeptha Edwards', x: 14, y: 7, order: hold(14, 7) },
+    { id: 'c_reid', side: 'confederate', type: 'infantry', name: '12th Arkansas (Reid)', leader: 'Col. Thomas Reid', x: 14, y: 8, order: hold(14, 8, 1) },
+    { id: 'c_abbay', side: 'confederate', type: 'artillery', name: '1st Mississippi Light Artillery (Abbay)', leader: 'Capt. George Abbay', x: 13, y: 7, order: hold(13, 7) },
     // ---- Confederate, right wing: Miles ----
-    { id: 'c_whiteside', side: 'confederate', type: 'infantry', name: "Maxey's Battalion (Whiteside)", leader: 'Col. S. A. Whiteside', x: 14, y: 9, hp: 85, order: hold(14, 9) },
-    { id: 'c_brand', side: 'confederate', type: 'infantry', name: "Miles's Louisiana Legion (Brand)", leader: 'Lt. Col. Frederick Brand', x: 14, y: 10, hp: 85, order: hold(14, 10) },
-    { id: 'c_chinn', side: 'confederate', type: 'infantry', name: '9th Louisiana Battalion (Chinn)', leader: 'Capt. Bolling Chinn', x: 14, y: 11, hp: 75, order: hold(14, 11) },
-    { id: 'c_boone', side: 'confederate', type: 'artillery', name: "Boone's Battery (scrap iron)", leader: 'Capt. Richard Boone', x: 13, y: 9, hp: 95, order: hold(13, 9) },
+    { id: 'c_whiteside', side: 'confederate', type: 'infantry', name: "Maxey's Battalion (Whiteside)", leader: 'Col. S. A. Whiteside', x: 14, y: 9, order: hold(14, 9) },
+    { id: 'c_brand', side: 'confederate', type: 'infantry', name: "Miles's Louisiana Legion (Brand)", leader: 'Lt. Col. Frederick Brand', x: 14, y: 10, order: hold(14, 10) },
+    { id: 'c_chinn', side: 'confederate', type: 'infantry', name: '9th Louisiana Battalion (Chinn)', leader: 'Capt. Bolling Chinn', x: 14, y: 11, hp: 80, under: 'a single battalion', order: hold(14, 11) },
+    { id: 'c_boone', side: 'confederate', type: 'artillery', name: "Boone's Battery (scrap iron)", leader: 'Capt. Richard Boone', x: 13, y: 9, order: hold(13, 9) },
     // ---- Confederate: the river batteries ----
-    { id: 'c_demoralizer', side: 'confederate', type: 'artillery', name: 'Battery 4 (the Demoralizer)', leader: 'Lt. Col. Paul de Gournay', x: 4, y: 6, hp: 95, order: hold(4, 6) },
-    { id: 'c_river', side: 'confederate', type: 'artillery', name: 'River Batteries (Merchant)', leader: 'Maj. Anderson Merchant', x: 4, y: 9, hp: 85, order: hold(4, 9) },
+    { id: 'c_demoralizer', side: 'confederate', type: 'artillery', name: 'Battery 4 (the Demoralizer)', leader: 'Lt. Col. Paul de Gournay', x: 4, y: 6, order: hold(4, 6) },
+    { id: 'c_river', side: 'confederate', type: 'artillery', name: 'River Batteries (Merchant)', leader: 'Maj. Anderson Merchant', x: 4, y: 9, order: hold(4, 9) },
     { id: 'u_engineers', side: 'union', type: 'engineer', name: '1st Louisiana Engineers', leader: 'Col. Justin Hodge', x: 7, y: 1, hp: 55 },
   ],
 
@@ -143,7 +143,7 @@ export const PORT_HUDSON: Scenario = {
     {
       turn: 8, side: 'confederate',
       units: [
-        { id: 'c_logan', side: 'confederate', type: 'cavalry', name: "Logan's Cavalry", leader: 'Col. John Logan', x: 21, y: 2, hp: 85, order: { kind: 'defend', x: 17, y: 4, radius: 2 } },
+        { id: 'c_logan', side: 'confederate', type: 'cavalry', name: "Logan's Cavalry", leader: 'Col. John Logan', x: 21, y: 2, order: { kind: 'defend', x: 17, y: 4, radius: 2 } },
       ],
     },
   ],
@@ -174,7 +174,7 @@ export const PORT_HUDSON: Scenario = {
       "Col. William Miles's Confederates, at the bottom right of the enemy line, have three loaded rifles each. They fire back at full strength, however hard you hit them. Shell them from afar first.",
       "The mortar boats in the river can fire 7 tiles, but cannot move. Rear Adm. David Farragut's ships can fire over the river bank.",
       'VICTORY: If you capture Commissary Hill or the town of Port Hudson with infantry (it takes two or more turns), or if you reduce the Confederate garrison below 20% of its strength, then you have won.',
-      'DEFEAT: If you fail to win within 14 turns, or if your army falls below 18% of its strength, then you will lose.',
+      'DEFEAT: If you fail to win within 14 turns, or if your army falls below 20% of its strength, then you will lose.',
     ],
     confederate: [
       'You are Maj. Gen. Franklin Gardner, and you defend Port Hudson. The Mississippi is behind you, on the left of the map, and it is full of Yankees too.',
@@ -182,7 +182,7 @@ export const PORT_HUDSON: Scenario = {
       'The enemy will not come everywhere at once. Move men from the quiet side to the loud one, and back.',
       "Col. William Miles's three units, at the bottom right corner, have three loaded rifles for every man, and fire back at full strength.",
       "Col. John Logan's cavalry is outside. It arrives on turn 8, behind the enemy.",
-      'VICTORY: If you still hold Commissary Hill and the town of Port Hudson after 14 turns, or if you reduce the Union army below 18% of its strength, then you have won.',
+      'VICTORY: If you still hold Commissary Hill and the town of Port Hudson after 14 turns, or if you reduce the Union army below 20% of its strength, then you have won.',
       'DEFEAT: If you lose Commissary Hill or the town, or if your garrison falls below 20% of its strength, then you will lose.',
     ],
   },
@@ -313,11 +313,11 @@ export const PORT_HUDSON: Scenario = {
   edge: {
     union: {
       text: "Because Vicksburg has fallen, nobody is coming to help Port Hudson, and General Banks need not watch his back: General Daniel Ullmann's new black regiments join the attack.",
-      unit: { id: 'u_ullmann', side: 'union', type: 'infantry', name: "Ullmann's Corps d'Afrique", leader: 'Brig. Gen. Daniel Ullmann', x: 6, y: 0, hp: 65 },
+      unit: { id: 'u_ullmann', side: 'union', type: 'infantry', name: "Ullmann's Corps d'Afrique", leader: 'Brig. Gen. Daniel Ullmann', x: 6, y: 0, hp: 80, under: 'new recruits' },
     },
     confederate: {
       text: "Because the line held at Vicksburg, General Johnston can spare what Port Hudson once lent him: General John Gregg's brigade is in Port Hudson again.",
-      unit: { id: 'c_jgregg', side: 'confederate', type: 'infantry', name: "Gregg's Brigade", leader: 'Brig. Gen. John Gregg', x: 11, y: 7, hp: 85, order: { kind: 'defend', x: 10, y: 6, radius: 2 } },
+      unit: { id: 'c_jgregg', side: 'confederate', type: 'infantry', name: "Gregg's Brigade", leader: 'Brig. Gen. John Gregg', x: 11, y: 7, order: { kind: 'defend', x: 10, y: 6, radius: 2 } },
     },
   },
 

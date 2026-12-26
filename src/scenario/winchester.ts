@@ -82,7 +82,7 @@ export const WINCHESTER: Scenario = {
   firstSide: 'confederate',
   turnLimit: 10,
   turnLimitWinner: 'confederate',
-  routThreshold: { union: 0.12, confederate: 0.15 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [],
   dark: { until: 3, cut: 0.4, fog: true },
   exit: { side: 'union', x: 0, rows: [0, 2], by: 'the west edge', need: 4, civilians: true, what: "Banks's wagons" },
@@ -90,43 +90,43 @@ export const WINCHESTER: Scenario = {
 
   units: [
     // ---- Confederate: Jackson's division, on the Valley Pike ----
-    { id: 'c_5va', side: 'confederate', type: 'infantry', name: '2nd and 5th Virginia', leader: 'Col. William Baylor', x: 8, y: 12, hp: 82 },
-    { id: 'c_27va', side: 'confederate', type: 'infantry', name: '4th, 27th and 33rd Virginia', leader: 'Col. John Neff', x: 10, y: 12, hp: 84 },
-    { id: 'c_campbell', side: 'confederate', type: 'infantry', name: "Campbell's Virginians", leader: 'Col. John Campbell', x: 11, y: 13, hp: 76, order: waits(10, 11, 3) },
-    { id: 'c_fulkerson', side: 'confederate', type: 'infantry', name: "Fulkerson's Virginians", leader: 'Col. Samuel Fulkerson', x: 7, y: 13, hp: 78, order: waits(6, 11, 3) },
-    { id: 'c_elzey', side: 'confederate', type: 'infantry', name: "Elzey's Brigade", leader: 'Brig. Gen. Arnold Elzey', x: 9, y: 14, hp: 86, order: waits(9, 12, 5) },
+    { id: 'c_5va', side: 'confederate', type: 'infantry', name: '2nd and 5th Virginia', leader: 'Col. William Baylor', x: 8, y: 12 },
+    { id: 'c_27va', side: 'confederate', type: 'infantry', name: '4th, 27th and 33rd Virginia', leader: 'Col. John Neff', x: 10, y: 12 },
+    { id: 'c_campbell', side: 'confederate', type: 'infantry', name: "Campbell's Virginians", leader: 'Col. John Campbell', x: 11, y: 13, order: waits(10, 11, 3) },
+    { id: 'c_fulkerson', side: 'confederate', type: 'infantry', name: "Fulkerson's Virginians", leader: 'Col. Samuel Fulkerson', x: 7, y: 13, order: waits(6, 11, 3) },
+    { id: 'c_elzey', side: 'confederate', type: 'infantry', name: "Elzey's Brigade", leader: 'Brig. Gen. Arnold Elzey', x: 9, y: 14, order: waits(9, 12, 5) },
     // ---- Confederate: Taylor's Louisianans, behind the hill ----
-    { id: 'c_8la', side: 'confederate', type: 'infantry', name: '8th and 9th Louisiana', leader: 'Col. Henry Kelly', x: 5, y: 13, hp: 90, order: waits(4, 11, 2, PIKE) },
-    { id: 'c_6la', side: 'confederate', type: 'infantry', name: '6th and 7th Louisiana', leader: 'Col. Isaac Seymour', x: 6, y: 14, hp: 90, order: waits(5, 11, 2, PIKE) },
-    { id: 'c_tigers', side: 'confederate', type: 'infantry', name: "Wheat's Louisiana Tigers", leader: 'Maj. Roberdeau Wheat', x: 4, y: 14, hp: 61, order: waits(3, 11, 2, PIKE) },
-    { id: 'c_scott', side: 'confederate', type: 'infantry', name: "Scott's Virginians", leader: 'Col. William Scott', x: 3, y: 13, hp: 71, order: waits(3, 12, 4) },
+    { id: 'c_8la', side: 'confederate', type: 'infantry', name: '8th and 9th Louisiana', leader: 'Col. Henry Kelly', x: 5, y: 13, order: waits(4, 11, 2, PIKE) },
+    { id: 'c_6la', side: 'confederate', type: 'infantry', name: '6th and 7th Louisiana', leader: 'Col. Isaac Seymour', x: 6, y: 14, order: waits(5, 11, 2, PIKE) },
+    { id: 'c_tigers', side: 'confederate', type: 'infantry', name: "Wheat's Louisiana Tigers", leader: 'Maj. Roberdeau Wheat', x: 4, y: 14, hp: 70, under: 'a single battalion', order: waits(3, 11, 2, PIKE) },
+    { id: 'c_scott', side: 'confederate', type: 'infantry', name: "Scott's Virginians", leader: 'Col. William Scott', x: 3, y: 13, order: waits(3, 12, 4) },
     // ---- Confederate: Ewell, on the Front Royal Road ----
-    { id: 'c_21nc', side: 'confederate', type: 'infantry', name: '21st North Carolina', leader: 'Col. William Kirkland', x: 18, y: 11, hp: 76 },
-    { id: 'c_21ga', side: 'confederate', type: 'infantry', name: '21st Georgia', leader: 'Col. John Mercer', x: 17, y: 13, hp: 74 },
-    { id: 'c_15al', side: 'confederate', type: 'infantry', name: '15th Alabama and 16th Mississippi', leader: 'Col. James Cantey', x: 19, y: 13, hp: 84, order: waits(19, 11, 3) },
-    { id: 'c_1md', side: 'confederate', type: 'infantry', name: '1st Maryland (C.S.)', leader: 'Col. Bradley Johnson', x: 15, y: 13, hp: 63 },
+    { id: 'c_21nc', side: 'confederate', type: 'infantry', name: '21st North Carolina', leader: 'Col. William Kirkland', x: 18, y: 11 },
+    { id: 'c_21ga', side: 'confederate', type: 'infantry', name: '21st Georgia', leader: 'Col. John Mercer', x: 17, y: 13 },
+    { id: 'c_15al', side: 'confederate', type: 'infantry', name: '15th Alabama and 16th Mississippi', leader: 'Col. James Cantey', x: 19, y: 13, order: waits(19, 11, 3) },
+    { id: 'c_1md', side: 'confederate', type: 'infantry', name: '1st Maryland (C.S.)', leader: 'Col. Bradley Johnson', x: 15, y: 13 },
     // ---- Confederate: guns ----
-    { id: 'c_poague', side: 'confederate', type: 'artillery', name: 'Rockbridge Artillery', leader: 'Capt. William Poague', x: 8, y: 11, hp: 76 },
-    { id: 'c_carpenter', side: 'confederate', type: 'artillery', name: "Carpenter's and Cutshaw's Batteries", leader: 'Capt. Joseph Carpenter', x: 10, y: 13, hp: 74 },
-    { id: 'c_courtney', side: 'confederate', type: 'artillery', name: "Courtney's Battery", leader: 'Lt. Joseph Latimer', x: 17, y: 11, hp: 74 },
+    { id: 'c_poague', side: 'confederate', type: 'artillery', name: 'Rockbridge Artillery', leader: 'Capt. William Poague', x: 8, y: 11 },
+    { id: 'c_carpenter', side: 'confederate', type: 'artillery', name: "Carpenter's and Cutshaw's Batteries", leader: 'Capt. Joseph Carpenter', x: 10, y: 13 },
+    { id: 'c_courtney', side: 'confederate', type: 'artillery', name: "Courtney's Battery", leader: 'Lt. Joseph Latimer', x: 17, y: 11 },
 
     // ---- Union: Gordon's brigade, by Bower's Hill ----
-    { id: 'u_2ma', side: 'union', type: 'infantry', name: '2nd Massachusetts', leader: 'Lt. Col. George Andrews', x: 6, y: 6, hp: 76, order: guard(6, 6) },
-    { id: 'u_3wi', side: 'union', type: 'infantry', name: '3rd Wisconsin', leader: 'Col. Thomas Ruger', x: 8, y: 6, hp: 74, order: guard(8, 6) },
-    { id: 'u_27in', side: 'union', type: 'infantry', name: '27th Indiana', leader: 'Col. Silas Colgrove', x: 7, y: 5, hp: 72, order: guard(5, 5) },
-    { id: 'u_29pa', side: 'union', type: 'infantry', name: '29th Pennsylvania', leader: 'Col. John Murphy', x: 9, y: 5, hp: 68, order: guard(4, 5) },
+    { id: 'u_2ma', side: 'union', type: 'infantry', name: '2nd Massachusetts', leader: 'Lt. Col. George Andrews', x: 6, y: 6, order: guard(6, 6) },
+    { id: 'u_3wi', side: 'union', type: 'infantry', name: '3rd Wisconsin', leader: 'Col. Thomas Ruger', x: 8, y: 6, order: guard(8, 6) },
+    { id: 'u_27in', side: 'union', type: 'infantry', name: '27th Indiana', leader: 'Col. Silas Colgrove', x: 7, y: 5, order: guard(5, 5) },
+    { id: 'u_29pa', side: 'union', type: 'infantry', name: '29th Pennsylvania', leader: 'Col. John Murphy', x: 9, y: 5, order: guard(4, 5) },
     // ---- Union: Donnelly's brigade, by the Front Royal Road ----
-    { id: 'u_5ct', side: 'union', type: 'infantry', name: '5th Connecticut', leader: 'Lt. Col. George Chapman', x: 15, y: 7, hp: 70, order: guard(15, 7) },
-    { id: 'u_28ny', side: 'union', type: 'infantry', name: '28th New York', leader: 'Lt. Col. Edwin Brown', x: 14, y: 7, hp: 68, order: guard(14, 7) },
-    { id: 'u_46pa', side: 'union', type: 'infantry', name: '46th Pennsylvania', leader: 'Col. Joseph Knipe', x: 16, y: 8, hp: 70, order: guard(16, 7) },
+    { id: 'u_5ct', side: 'union', type: 'infantry', name: '5th Connecticut', leader: 'Lt. Col. George Chapman', x: 15, y: 7, order: guard(15, 7) },
+    { id: 'u_28ny', side: 'union', type: 'infantry', name: '28th New York', leader: 'Lt. Col. Edwin Brown', x: 14, y: 7, order: guard(14, 7) },
+    { id: 'u_46pa', side: 'union', type: 'infantry', name: '46th Pennsylvania', leader: 'Col. Joseph Knipe', x: 16, y: 8, order: guard(16, 7) },
     // ---- Union: whoever else was in the town ----
-    { id: 'u_10me', side: 'union', type: 'infantry', name: '10th Maine', leader: 'Col. George Beal', x: 11, y: 5, hp: 68, order: guard(10, 6) },
-    { id: 'u_8ny', side: 'union', type: 'sharpshooter', name: '8th New York Cavalry, on foot', leader: 'Lt. Col. Charles Babbitt', x: 12, y: 4, hp: 48, order: guard(11, 4) },
+    { id: 'u_10me', side: 'union', type: 'infantry', name: '10th Maine', leader: 'Col. George Beal', x: 11, y: 5, order: guard(10, 6) },
+    { id: 'u_8ny', side: 'union', type: 'sharpshooter', name: '8th New York Cavalry, on foot', leader: 'Lt. Col. Charles Babbitt', x: 12, y: 4, hp: 50, order: guard(11, 4) },
     // ---- Union: Hatch's horsemen and the guns ----
-    { id: 'u_1vt', side: 'union', type: 'cavalry', name: '1st Vermont and 1st Maryland Cavalry', leader: 'Col. Charles Tompkins', x: 4, y: 3, hp: 62, order: guard(3, 4, 2) },
-    { id: 'u_5ny', side: 'union', type: 'cavalry', name: '5th New York and 1st Michigan Cavalry', leader: 'Col. Othniel De Forest', x: 9, y: 3, hp: 62, order: guard(6, 3, 2) },
-    { id: 'u_peabody', side: 'union', type: 'artillery', name: 'Battery M, 1st New York', leader: 'Lt. James Peabody', x: 8, y: 5, hp: 70, order: guard(8, 5) },
-    { id: 'u_crosby', side: 'union', type: 'artillery', name: 'Battery F, 4th U.S. Artillery', leader: 'Lt. Franklin Crosby', x: 13, y: 5, hp: 70, order: guard(13, 5) },
+    { id: 'u_1vt', side: 'union', type: 'cavalry', name: '1st Vermont and 1st Maryland Cavalry', leader: 'Col. Charles Tompkins', x: 4, y: 3, order: guard(3, 4, 2) },
+    { id: 'u_5ny', side: 'union', type: 'cavalry', name: '5th New York and 1st Michigan Cavalry', leader: 'Col. Othniel De Forest', x: 9, y: 3, order: guard(6, 3, 2) },
+    { id: 'u_peabody', side: 'union', type: 'artillery', name: 'Battery M, 1st New York', leader: 'Lt. James Peabody', x: 8, y: 5, order: guard(8, 5) },
+    { id: 'u_crosby', side: 'union', type: 'artillery', name: 'Battery F, 4th U.S. Artillery', leader: 'Lt. Franklin Crosby', x: 13, y: 5, order: guard(13, 5) },
   ],
 
   reinforcements: [
@@ -136,7 +136,7 @@ export const WINCHESTER: Scenario = {
     {
       turn: 7, side: 'confederate',
       units: [
-        { id: 'c_steuart', side: 'confederate', type: 'cavalry', name: '2nd and 6th Virginia Cavalry', leader: 'Brig. Gen. George Steuart', x: 21, y: 7, hp: 69 },
+        { id: 'c_steuart', side: 'confederate', type: 'cavalry', name: '2nd and 6th Virginia Cavalry', leader: 'Brig. Gen. George Steuart', x: 21, y: 7 },
       ],
     },
   ],
@@ -161,8 +161,8 @@ export const WINCHESTER: Scenario = {
       "Col. George Gordon's brigade is on the left of the map, behind the stone walls by Bower's Hill. Colonel Donnelly's is on the right, across the Front Royal Road. In between are the Valley Pike and not very much.",
       'If the Confederates go around Bower\'s Hill, they come out on the Martinsburg Pike, among the wagons. Any attack on a wagon captures it, so keep your cavalry near that road.',
       'There is fog until the end of turn 3. Nobody can shoot straight beyond the next tile.',
-      'VICTORY: If four of the six wagons leave by the Martinsburg Pike before the end of turn 10, or if you reduce the Confederate army below 15% of its strength, then you have won.',
-      'DEFEAT: If three of the wagons are captured, if too few are away by the end of turn 10, or if your army falls below 12% of its strength, then you will lose.',
+      'VICTORY: If four of the six wagons leave by the Martinsburg Pike before the end of turn 10, or if you reduce the Confederate army below 20% of its strength, then you have won.',
+      'DEFEAT: If three of the wagons are captured, if too few are away by the end of turn 10, or if your army falls below 20% of its strength, then you will lose.',
     ],
     confederate: [
       "You are Maj. Gen. Stonewall Jackson. Your army marched until one in the morning, slept for two hours, and is not in the mood for a long battle.",
@@ -170,8 +170,8 @@ export const WINCHESTER: Scenario = {
       'Brig. Gen. Charles Winder attacks up the Valley Pike in the middle, and Maj. Gen. Richard Ewell up the Front Royal Road on the right. They have the front door and the side door.',
       "Brig. Gen. Richard Taylor's Louisianans are at the bottom left. Send them over Abrams Creek and around Bower's Hill, and they will come out on the Martinsburg Pike. Any attack on a wagon captures it.",
       'There is fog until the end of turn 3. Brig. Gen. Turner Ashby and most of your cavalry are somewhere behind you, with some wagons that they found yesterday. A little of the rest comes on turn 7.',
-      'VICTORY: If you capture three of the six wagons, if fewer than four are away by the end of turn 10, or if you reduce the Union army below 12% of its strength, then you have won.',
-      'DEFEAT: If four of the wagons leave by the Martinsburg Pike, or if your army falls below 15% of its strength, then you will lose.',
+      'VICTORY: If you capture three of the six wagons, if fewer than four are away by the end of turn 10, or if you reduce the Union army below 20% of its strength, then you have won.',
+      'DEFEAT: If four of the wagons leave by the Martinsburg Pike, or if your army falls below 20% of its strength, then you will lose.',
     ],
   },
 
@@ -331,11 +331,11 @@ export const WINCHESTER: Scenario = {
   edge: {
     union: {
       text: 'Because the river fleet came through at Plum Point, there is somebody in Washington who is glad to answer a telegram: Captain Charles Collis and his Zouaves, who were cut off yesterday, are told the way around the enemy and are back in time.',
-      unit: { id: 'u_collis', side: 'union', type: 'infantry', name: "Collis's Zouaves d'Afrique", leader: 'Capt. Charles Collis', x: 6, y: 3, hp: 56, order: guard(4, 4, 2) },
+      unit: { id: 'u_collis', side: 'union', type: 'infantry', name: "Collis's Zouaves d'Afrique", leader: 'Capt. Charles Collis', x: 6, y: 3, hp: 55, under: 'a single company', order: guard(4, 4, 2) },
     },
     confederate: {
       text: 'Because the Yankee ironclads were beaten at Plum Point, there is good news to read to the troops, and General Ashby has read it to his: some of the 7th Virginia Cavalry have come away from the captured wagons.',
-      unit: { id: 'c_ashby', side: 'confederate', type: 'cavalry', name: "Ashby's 7th Virginia Cavalry", leader: 'Brig. Gen. Turner Ashby', x: 2, y: 14, hp: 61, order: waits(2, 12, 4) },
+      unit: { id: 'c_ashby', side: 'confederate', type: 'cavalry', name: "Ashby's 7th Virginia Cavalry", leader: 'Brig. Gen. Turner Ashby', x: 2, y: 14, order: waits(2, 12, 4) },
     },
   },
 

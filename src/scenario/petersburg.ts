@@ -72,39 +72,39 @@ export const PETERSBURG: Scenario = {
   nights: [8, 9, 10, 11, 12],
   nightfall: "Midnight. The road into Petersburg is full of Hoke's division.",
   noRoutWhileWaiting: ['confederate'],
-  routThreshold: { union: 0.25, confederate: 0.15 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [{ id: 'courthouse', name: 'the courthouse', x: 2, y: 5, owner: 'confederate', capturedBy: 'union' }],
 
   units: [
     // ---- Union: Smith's Eighteenth Corps, in front of the line ----
-    { id: 'u_marston', side: 'union', type: 'infantry', name: "Brooks's 1st Brigade (Marston)", leader: 'Brig. Gen. Gilman Marston', x: 19, y: 1, hp: 70 },
-    { id: 'u_burnham', side: 'union', type: 'infantry', name: "Brooks's 2nd Brigade (Burnham)", leader: 'Brig. Gen. Hiram Burnham', x: 19, y: 3, hp: 72 },
-    { id: 'u_henry', side: 'union', type: 'infantry', name: "Brooks's 3rd Brigade (Henry)", leader: 'Col. Guy Henry', x: 20, y: 4, hp: 70 },
-    { id: 'u_stannard', side: 'union', type: 'infantry', name: "Martindale's 1st Brigade (Stannard)", leader: 'Brig. Gen. George Stannard', x: 20, y: 2, hp: 68 },
-    { id: 'u_stedman', side: 'union', type: 'infantry', name: "Martindale's 2nd Brigade (Stedman)", leader: 'Col. Griffin Stedman', x: 21, y: 4, hp: 68 },
+    { id: 'u_marston', side: 'union', type: 'infantry', name: "Brooks's 1st Brigade (Marston)", leader: 'Brig. Gen. Gilman Marston', x: 19, y: 1 },
+    { id: 'u_burnham', side: 'union', type: 'infantry', name: "Brooks's 2nd Brigade (Burnham)", leader: 'Brig. Gen. Hiram Burnham', x: 19, y: 3 },
+    { id: 'u_henry', side: 'union', type: 'infantry', name: "Brooks's 3rd Brigade (Henry)", leader: 'Col. Guy Henry', x: 20, y: 4 },
+    { id: 'u_stannard', side: 'union', type: 'infantry', name: "Martindale's 1st Brigade (Stannard)", leader: 'Brig. Gen. George Stannard', x: 20, y: 2 },
+    { id: 'u_stedman', side: 'union', type: 'infantry', name: "Martindale's 2nd Brigade (Stedman)", leader: 'Col. Griffin Stedman', x: 21, y: 4 },
 
     // ---- Union: Hinks's division, United States Colored Troops ----
-    { id: 'u_duncan', side: 'union', type: 'infantry', name: "Hinks's 2nd Brigade, U.S.C.T. (Duncan)", leader: 'Col. Samuel Duncan', x: 20, y: 6, hp: 77 },
-    { id: 'u_holman', side: 'union', type: 'infantry', name: "Hinks's 1st Brigade, U.S.C.T. (Holman)", leader: 'Col. John Holman', x: 20, y: 8, hp: 72 },
+    { id: 'u_duncan', side: 'union', type: 'infantry', name: "Hinks's 2nd Brigade, U.S.C.T. (Duncan)", leader: 'Col. Samuel Duncan', x: 20, y: 6 },
+    { id: 'u_holman', side: 'union', type: 'infantry', name: "Hinks's 1st Brigade, U.S.C.T. (Holman)", leader: 'Col. John Holman', x: 20, y: 8 },
 
     // ---- Union: Kautz's cavalry, far off on the left ----
-    { id: 'u_mix', side: 'union', type: 'cavalry', name: "Kautz's 1st Brigade (Mix)", leader: 'Col. Simon Mix', x: 20, y: 13, hp: 61 },
-    { id: 'u_spear', side: 'union', type: 'cavalry', name: "Kautz's 2nd Brigade (Spear)", leader: 'Col. Samuel Spear', x: 20, y: 14, hp: 61 },
+    { id: 'u_mix', side: 'union', type: 'cavalry', name: "Kautz's 1st Brigade (Mix)", leader: 'Col. Simon Mix', x: 20, y: 13 },
+    { id: 'u_spear', side: 'union', type: 'cavalry', name: "Kautz's 2nd Brigade (Spear)", leader: 'Col. Samuel Spear', x: 20, y: 14 },
 
     // ---- Confederate: Wise's brigade and whatever else there was, along miles of trench ----
-    { id: 'c_26va', side: 'confederate', type: 'infantry', name: '26th Virginia', leader: 'Capt. N. B. Street', x: 14, y: 1, hp: 56, order: until(14, 1, 8) },
-    { id: 'c_sturdivant', side: 'confederate', type: 'artillery', name: 'Battery 5 (Sturdivant)', leader: 'Capt. Nathaniel Sturdivant', x: 15, y: 3, hp: 65, order: hold(15, 3) },
-    { id: 'c_64ga', side: 'confederate', type: 'infantry', name: '64th Georgia', leader: 'Col. John W. Evans', x: 14, y: 4, hp: 56, order: until(14, 4, 8) },
-    { id: 'c_46va', side: 'confederate', type: 'infantry', name: '46th Virginia', leader: 'Col. Randolph Harrison', x: 14, y: 6, hp: 59, order: until(14, 6, 8) },
-    { id: 'c_martin', side: 'confederate', type: 'artillery', name: "Martin's Battery", leader: 'Capt. S. Taylor Martin', x: 14, y: 7, hp: 59, order: until(14, 7, 8) },
-    { id: 'c_34va', side: 'confederate', type: 'infantry', name: '34th Virginia', leader: 'Col. J. Thomas Goode', x: 14, y: 8, hp: 59, order: until(14, 8, 8) },
-    { id: 'c_23sc', side: 'confederate', type: 'infantry', name: '23rd South Carolina', leader: 'Col. Henry Benbow', x: 13, y: 10, hp: 54, order: until(13, 10, 8) },
-    { id: 'c_dearing', side: 'confederate', type: 'cavalry', name: "Dearing's Cavalry", leader: 'Brig. Gen. James Dearing', x: 13, y: 12, hp: 65, order: until(13, 12, 7) },
-    { id: 'c_graham', side: 'confederate', type: 'horse', name: "Graham's Petersburg Battery", leader: 'Capt. Edward Graham', x: 12, y: 14, hp: 59, order: until(12, 14, 7) },
+    { id: 'c_26va', side: 'confederate', type: 'infantry', name: '26th Virginia', leader: 'Capt. N. B. Street', x: 14, y: 1, hp: 65, under: 'a single regiment', order: until(14, 1, 8) },
+    { id: 'c_sturdivant', side: 'confederate', type: 'artillery', name: 'Battery 5 (Sturdivant)', leader: 'Capt. Nathaniel Sturdivant', x: 15, y: 3, order: hold(15, 3) },
+    { id: 'c_64ga', side: 'confederate', type: 'infantry', name: '64th Georgia', leader: 'Col. John W. Evans', x: 14, y: 4, hp: 65, under: 'a single regiment', order: until(14, 4, 8) },
+    { id: 'c_46va', side: 'confederate', type: 'infantry', name: '46th Virginia', leader: 'Col. Randolph Harrison', x: 14, y: 6, hp: 70, under: 'a single regiment', order: until(14, 6, 8) },
+    { id: 'c_martin', side: 'confederate', type: 'artillery', name: "Martin's Battery", leader: 'Capt. S. Taylor Martin', x: 14, y: 7, order: until(14, 7, 8) },
+    { id: 'c_34va', side: 'confederate', type: 'infantry', name: '34th Virginia', leader: 'Col. J. Thomas Goode', x: 14, y: 8, hp: 70, under: 'a single regiment', order: until(14, 8, 8) },
+    { id: 'c_23sc', side: 'confederate', type: 'infantry', name: '23rd South Carolina', leader: 'Col. Henry Benbow', x: 13, y: 10, hp: 65, under: 'a single regiment', order: until(13, 10, 8) },
+    { id: 'c_dearing', side: 'confederate', type: 'cavalry', name: "Dearing's Cavalry", leader: 'Brig. Gen. James Dearing', x: 13, y: 12, order: until(13, 12, 7) },
+    { id: 'c_graham', side: 'confederate', type: 'horse', name: "Graham's Petersburg Battery", leader: 'Capt. Edward Graham', x: 12, y: 14, hp: 60, order: until(12, 14, 7) },
 
     // ---- Confederate: everybody who could stand up, in the city ----
-    { id: 'c_archer', side: 'confederate', type: 'infantry', name: "Archer's Militia", leader: 'Maj. Fletcher Archer', x: 4, y: 6, hp: 45, order: hold(3, 5, 1) },
-    { id: 'c_hospital', side: 'confederate', type: 'infantry', name: 'Men from the Hospitals', leader: 'whoever was least ill', x: 3, y: 5, hp: 35, order: hold(3, 5, 1) },
+    { id: 'c_archer', side: 'confederate', type: 'infantry', name: "Archer's Militia", leader: 'Maj. Fletcher Archer', x: 4, y: 6, hp: 50, under: 'old men and boys', order: hold(3, 5, 1) },
+    { id: 'c_hospital', side: 'confederate', type: 'infantry', name: 'Men from the Hospitals', leader: 'whoever was least ill', x: 3, y: 5, hp: 40, under: 'sick and wounded men out of the hospitals', order: hold(3, 5, 1) },
     // ---- both armies: the ambulances ----
     { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Eighteenth Corps Ambulances', leader: 'Surgeons of the corps', x: 21, y: 5, order: { kind: 'hold', radius: 2 } },
     { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Hospitals of Petersburg', leader: 'Surg. John Claiborne', x: 4, y: 5, order: { kind: 'hold', radius: 2 } },
@@ -115,16 +115,16 @@ export const PETERSBURG: Scenario = {
       turn: 4,
       side: 'union',
       units: [
-        { id: 'u_follett', side: 'union', type: 'artillery', name: 'Eighteenth Corps Guns', leader: 'Capt. Frederick Follett', x: 21, y: 2, hp: 66 },
-        { id: 'u_james', side: 'union', type: 'artillery', name: "Hinks's Guns", leader: 'Capt. James Angel', x: 21, y: 6, hp: 66 },
+        { id: 'u_follett', side: 'union', type: 'artillery', name: 'Eighteenth Corps Guns', leader: 'Capt. Frederick Follett', x: 21, y: 2 },
+        { id: 'u_james', side: 'union', type: 'artillery', name: "Hinks's Guns", leader: 'Capt. James Angel', x: 21, y: 6 },
       ],
     },
     {
       turn: 7,
       side: 'union',
       units: [
-        { id: 'u_egan', side: 'union', type: 'infantry', name: "Birney's 1st Brigade (Egan)", leader: 'Col. Thomas Egan', x: 21, y: 6, hp: 77 },
-        { id: 'u_mott', side: 'union', type: 'infantry', name: "Birney's 3rd Brigade (Mott)", leader: 'Brig. Gen. Gershom Mott', x: 21, y: 10, hp: 77 },
+        { id: 'u_egan', side: 'union', type: 'infantry', name: "Birney's 1st Brigade (Egan)", leader: 'Col. Thomas Egan', x: 21, y: 6 },
+        { id: 'u_mott', side: 'union', type: 'infantry', name: "Birney's 3rd Brigade (Mott)", leader: 'Brig. Gen. Gershom Mott', x: 21, y: 10 },
       ],
     },
     {
@@ -132,7 +132,7 @@ export const PETERSBURG: Scenario = {
       side: 'confederate',
       from: 'west', // by train
       units: [
-        { id: 'c_hagood', side: 'confederate', type: 'infantry', name: "Hagood's South Carolinians", leader: 'Brig. Gen. Johnson Hagood', x: 3, y: 3, hp: 86 },
+        { id: 'c_hagood', side: 'confederate', type: 'infantry', name: "Hagood's South Carolinians", leader: 'Brig. Gen. Johnson Hagood', x: 3, y: 3 },
       ],
     },
     {
@@ -140,7 +140,7 @@ export const PETERSBURG: Scenario = {
       side: 'confederate',
       from: 'north',
       units: [
-        { id: 'c_colquitt', side: 'confederate', type: 'infantry', name: "Colquitt's Georgians", leader: 'Brig. Gen. Alfred Colquitt', x: 3, y: 3, hp: 86 },
+        { id: 'c_colquitt', side: 'confederate', type: 'infantry', name: "Colquitt's Georgians", leader: 'Brig. Gen. Alfred Colquitt', x: 3, y: 3 },
       ],
     },
     {
@@ -148,7 +148,7 @@ export const PETERSBURG: Scenario = {
       side: 'confederate',
       from: 'north',
       units: [
-        { id: 'c_clingman', side: 'confederate', type: 'infantry', name: "Clingman's North Carolinians", leader: 'Brig. Gen. Thomas Clingman', x: 3, y: 3, hp: 82 },
+        { id: 'c_clingman', side: 'confederate', type: 'infantry', name: "Clingman's North Carolinians", leader: 'Brig. Gen. Thomas Clingman', x: 3, y: 3 },
       ],
     },
   ],
@@ -175,16 +175,16 @@ export const PETERSBURG: Scenario = {
       "Go through the line, over Harrison's Creek, and into the city. Brig. Gen. August Kautz's cavalry can go around by the south.",
       "Your cannon come up on turn 4, when their horses have finished drinking. Two brigades of Maj. Gen. Winfield Hancock's corps come on turn 7.",
       "The Confederate division of Maj. Gen. Robert Hoke is on its way to Petersburg from the north. Its first brigade comes by train, and gets off in the city on turn 6. Two more march in on turns 7 and 8. Be there first.",
-      'VICTORY: If you capture the courthouse in Petersburg, or break the Confederate army (reduce it below 15% strength, once all of it has come), then you have won.',
-      'DEFEAT: If you have not won by midnight (the end of turn 12), or you fall below 25% strength, then the city is safe and you will lose.',
+      'VICTORY: If you capture the courthouse in Petersburg, or break the Confederate army (reduce it below 20% strength, once all of it has come), then you have won.',
+      'DEFEAT: If you have not won by midnight (the end of turn 12), or you fall below 20% strength, then the city is safe and you will lose.',
     ],
     confederate: [
       'You are General P. G. T. Beauregard, and you command the defense of Petersburg, on the left of the map, with about one man for every ten feet of trench.',
       "Brig. Gen. Henry Wise's men are in the trenches, called the Dimmock Line. Behind them, in the city, are the militia, who are too old or too young, and some men from the hospitals, who are too ill.",
       "You can not hold the trenches all day. Make every hour cost something. Harrison's Creek is the next place to stand, and after that there is only the city.",
       "Maj. Gen. Robert Hoke's division is coming from the north, one brigade at a time: by train on turn 6, and on foot on turns 7 and 8.",
-      'VICTORY: If you hold the courthouse in Petersburg until midnight (the end of turn 12), or break the Union army (reduce it below 25% strength), then you have won.',
-      'DEFEAT: If the Union captures the courthouse, or you fall below 15% strength once all of your men have come, then the city is lost and you will lose.',
+      'VICTORY: If you hold the courthouse in Petersburg until midnight (the end of turn 12), or break the Union army (reduce it below 20% strength), then you have won.',
+      'DEFEAT: If the Union captures the courthouse, or you fall below 20% strength once all of your men have come, then the city is lost and you will lose.',
     ],
   },
 
@@ -324,11 +324,11 @@ export const PETERSBURG: Scenario = {
   edge: {
     union: {
       text: "Because you broke through at Cold Harbor, the men have not learned to be afraid of trenches, and one more brigade is ready to go at once: General Adelbert Ames's.",
-      unit: { id: 'u_curtis', side: 'union', type: 'infantry', name: "Ames's Brigade (Curtis)", leader: 'Col. N. Martin Curtis', x: 21, y: 5, hp: 66 },
+      unit: { id: 'u_curtis', side: 'union', type: 'infantry', name: "Ames's Brigade (Curtis)", leader: 'Col. N. Martin Curtis', x: 21, y: 5 },
     },
     confederate: {
       text: "Because General Lee held at Cold Harbor and did not need everyone, one of your brigades never went to him, and is in Petersburg already: General James Martin's.",
-      unit: { id: 'c_jgmartin', side: 'confederate', type: 'infantry', name: "Martin's North Carolinians", leader: 'Brig. Gen. James G. Martin', x: 5, y: 5, hp: 62, order: hold(6, 6, 2) },
+      unit: { id: 'c_jgmartin', side: 'confederate', type: 'infantry', name: "Martin's North Carolinians", leader: 'Brig. Gen. James G. Martin', x: 5, y: 5, order: hold(6, 6, 2) },
     },
   },
 

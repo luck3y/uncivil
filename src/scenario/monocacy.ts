@@ -76,48 +76,48 @@ export const MONOCACY: Scenario = {
   firstSide: 'confederate',
   turnLimit: 12,
   turnLimitWinner: 'union',
-  routThreshold: { union: 0.12, confederate: 0.22 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [{ id: 'pike', name: 'the Washington road', x: 11, y: 12, owner: 'union', capturedBy: 'confederate' }],
   nightfall: 'It is getting dark, and General Early is still on the wrong side of General Wallace. Somewhere behind him the ships with the VI Corps are on their way to Washington.',
 
   units: [
     // ---- Confederate: Ramseur, on the Georgetown Pike ----
-    { id: 'c_rjohnston', side: 'confederate', type: 'infantry', name: "Johnston's North Carolinians", leader: 'Brig. Gen. Robert Johnston', x: 9, y: 3, hp: 67 },
-    { id: 'c_lilley', side: 'confederate', type: 'infantry', name: "Lilley's Virginians", leader: 'Brig. Gen. Robert Lilley', x: 7, y: 4, hp: 67 },
-    { id: 'c_lewis', side: 'confederate', type: 'infantry', name: "Lewis's North Carolinians", leader: 'Brig. Gen. William Lewis', x: 6, y: 3, hp: 67, order: waits(8, 6, 4) },
+    { id: 'c_rjohnston', side: 'confederate', type: 'infantry', name: "Johnston's North Carolinians", leader: 'Brig. Gen. Robert Johnston', x: 9, y: 3 },
+    { id: 'c_lilley', side: 'confederate', type: 'infantry', name: "Lilley's Virginians", leader: 'Brig. Gen. Robert Lilley', x: 7, y: 4 },
+    { id: 'c_lewis', side: 'confederate', type: 'infantry', name: "Lewis's North Carolinians", leader: 'Brig. Gen. William Lewis', x: 6, y: 3, order: waits(8, 6, 4) },
     // ---- Confederate: Rodes, on the Baltimore Pike ----
-    { id: 'c_cook', side: 'confederate', type: 'infantry', name: "Cook's Georgians", leader: 'Brig. Gen. Philip Cook', x: 10, y: 1, hp: 63, order: waits(13, 1, 6) },
-    { id: 'c_cox', side: 'confederate', type: 'infantry', name: "Cox's North Carolinians", leader: 'Brig. Gen. William Cox', x: 8, y: 1, hp: 63, order: waits(12, 2, 6) },
+    { id: 'c_cook', side: 'confederate', type: 'infantry', name: "Cook's Georgians", leader: 'Brig. Gen. Philip Cook', x: 10, y: 1, order: waits(13, 1, 6) },
+    { id: 'c_cox', side: 'confederate', type: 'infantry', name: "Cox's North Carolinians", leader: 'Brig. Gen. William Cox', x: 8, y: 1, order: waits(12, 2, 6) },
     // ---- Confederate: McCausland's horsemen, looking for a ford ----
-    { id: 'c_14cav', side: 'confederate', type: 'cavalry', name: '14th and 16th Virginia Cavalry', leader: 'Col. James Cochran', x: 3, y: 6, hp: 61 },
-    { id: 'c_17cav', side: 'confederate', type: 'cavalry', name: '17th and 22nd Virginia Cavalry', leader: 'Lt. Col. William Tavenner', x: 2, y: 5, hp: 61 },
+    { id: 'c_14cav', side: 'confederate', type: 'cavalry', name: '14th and 16th Virginia Cavalry', leader: 'Col. James Cochran', x: 3, y: 6 },
+    { id: 'c_17cav', side: 'confederate', type: 'cavalry', name: '17th and 22nd Virginia Cavalry', leader: 'Lt. Col. William Tavenner', x: 2, y: 5 },
     // ---- Confederate: Gordon's division ----
-    { id: 'c_evans', side: 'confederate', type: 'infantry', name: "Evans's Georgians", leader: 'Brig. Gen. Clement Evans', x: 4, y: 4, hp: 80, order: waits(4, 8, 3) },
-    { id: 'c_york', side: 'confederate', type: 'infantry', name: "York's Louisianans", leader: 'Brig. Gen. Zebulon York', x: 5, y: 3, hp: 73, order: waits(5, 8, 3) },
-    { id: 'c_terry', side: 'confederate', type: 'infantry', name: "Terry's Virginians", leader: 'Brig. Gen. William Terry', x: 4, y: 3, hp: 74, order: waits(4, 7, 4) },
+    { id: 'c_evans', side: 'confederate', type: 'infantry', name: "Evans's Georgians", leader: 'Brig. Gen. Clement Evans', x: 4, y: 4, order: waits(4, 8, 3) },
+    { id: 'c_york', side: 'confederate', type: 'infantry', name: "York's Louisianans", leader: 'Brig. Gen. Zebulon York', x: 5, y: 3, order: waits(5, 8, 3) },
+    { id: 'c_terry', side: 'confederate', type: 'infantry', name: "Terry's Virginians", leader: 'Brig. Gen. William Terry', x: 4, y: 3, order: waits(4, 7, 4) },
     // ---- Confederate: guns ----
-    { id: 'c_nelson', side: 'confederate', type: 'artillery', name: "Nelson's Battalion", leader: 'Lt. Col. William Nelson', x: 8, y: 3, hp: 71, order: guard(9, 6) },
-    { id: 'c_mclaughlin', side: 'confederate', type: 'artillery', name: "McLaughlin's Battalion", leader: 'Maj. William McLaughlin', x: 5, y: 5, hp: 71 },
+    { id: 'c_nelson', side: 'confederate', type: 'artillery', name: "Nelson's Battalion", leader: 'Lt. Col. William Nelson', x: 8, y: 3, order: guard(9, 6) },
+    { id: 'c_mclaughlin', side: 'confederate', type: 'artillery', name: "McLaughlin's Battalion", leader: 'Maj. William McLaughlin', x: 5, y: 5 },
 
     // ---- Union: Ricketts's division, VI Corps ----
-    { id: 'u_10vt', side: 'union', type: 'infantry', name: '10th Vermont', leader: 'Col. William W. Henry', x: 10, y: 10, hp: 70, order: line(7, 13) },
-    { id: 'u_14nj', side: 'union', type: 'infantry', name: '14th New Jersey', leader: 'Lt. Col. Caldwell Hall', x: 10, y: 11, hp: 64, order: line(7, 11) },
-    { id: 'u_87pa', side: 'union', type: 'infantry', name: '87th Pennsylvania', leader: 'Lt. Col. James Stahle', x: 10, y: 12, hp: 62, order: line(7, 12) },
-    { id: 'u_151ny', side: 'union', type: 'infantry', name: '106th and 151st New York', leader: 'Col. William Emerson', x: 12, y: 10, hp: 70, order: line(7, 10) },
-    { id: 'u_9nyha', side: 'union', type: 'infantry', name: '9th New York Heavy Artillery', leader: 'Col. William Seward Jr.', x: 12, y: 9, hp: 78, order: line(9, 9) },
-    { id: 'u_110oh', side: 'union', type: 'infantry', name: '110th, 122nd and 126th Ohio', leader: 'Lt. Col. Otho Binkley', x: 10, y: 8, hp: 74, order: line(10, 8) },
-    { id: 'u_138pa', side: 'union', type: 'infantry', name: '138th Pennsylvania', leader: 'Maj. Lewis May', x: 12, y: 8, hp: 58, order: line(12, 8) },
+    { id: 'u_10vt', side: 'union', type: 'infantry', name: '10th Vermont', leader: 'Col. William W. Henry', x: 10, y: 10, order: line(7, 13) },
+    { id: 'u_14nj', side: 'union', type: 'infantry', name: '14th New Jersey', leader: 'Lt. Col. Caldwell Hall', x: 10, y: 11, order: line(7, 11) },
+    { id: 'u_87pa', side: 'union', type: 'infantry', name: '87th Pennsylvania', leader: 'Lt. Col. James Stahle', x: 10, y: 12, order: line(7, 12) },
+    { id: 'u_151ny', side: 'union', type: 'infantry', name: '106th and 151st New York', leader: 'Col. William Emerson', x: 12, y: 10, order: line(7, 10) },
+    { id: 'u_9nyha', side: 'union', type: 'infantry', name: '9th New York Heavy Artillery', leader: 'Col. William Seward Jr.', x: 12, y: 9, order: line(9, 9) },
+    { id: 'u_110oh', side: 'union', type: 'infantry', name: '110th, 122nd and 126th Ohio', leader: 'Lt. Col. Otho Binkley', x: 10, y: 8, order: line(10, 8) },
+    { id: 'u_138pa', side: 'union', type: 'infantry', name: '138th Pennsylvania', leader: 'Maj. Lewis May', x: 12, y: 8, order: line(12, 8) },
     // ---- Union: the men left over the river ----
-    { id: 'u_davis', side: 'union', type: 'sharpshooter', name: "Davis's Skirmishers, 10th Vermont and 1st Maryland", leader: 'Lt. George Davis', x: 12, y: 4, hp: 66, order: guard(12, 4, 0) },
-    { id: 'u_bridge', side: 'union', type: 'engineer', name: 'Bridge Party, 9th New York', leader: 'Volunteers, with bundles of wheat', x: 11, y: 8, hp: 34, order: { kind: 'hold', radius: 0 } },
+    { id: 'u_davis', side: 'union', type: 'sharpshooter', name: "Davis's Skirmishers, 10th Vermont and 1st Maryland", leader: 'Lt. George Davis', x: 12, y: 4, hp: 65, order: guard(12, 4, 0) },
+    { id: 'u_bridge', side: 'union', type: 'engineer', name: 'Bridge Party, 9th New York', leader: 'Volunteers, with bundles of wheat', x: 11, y: 8, hp: 35, order: { kind: 'hold', radius: 0 } },
     // ---- Union: Tyler's brigade, up the river ----
-    { id: 'u_149oh', side: 'union', type: 'infantry', name: '144th and 149th Ohio, Hundred Days Men', leader: 'Col. Allison Brown', x: 16, y: 2, hp: 72, order: guard(16, 2) },
-    { id: 'u_11md', side: 'union', type: 'infantry', name: '11th Maryland, Hundred Days Men', leader: 'Col. William Landstreet', x: 16, y: 3, hp: 56, order: guard(16, 1) },
-    { id: 'u_3md', side: 'union', type: 'infantry', name: '1st and 3rd Maryland, Potomac Home Brigade', leader: 'Col. Charles Gilpin', x: 15, y: 6, hp: 64, order: guard(15, 5) },
+    { id: 'u_149oh', side: 'union', type: 'infantry', name: '144th and 149th Ohio, Hundred Days Men', leader: 'Col. Allison Brown', x: 16, y: 2, order: guard(16, 2) },
+    { id: 'u_11md', side: 'union', type: 'infantry', name: '11th Maryland, Hundred Days Men', leader: 'Col. William Landstreet', x: 16, y: 3, hp: 70, under: 'hundred days men, who have never fought', order: guard(16, 1) },
+    { id: 'u_3md', side: 'union', type: 'infantry', name: '1st and 3rd Maryland, Potomac Home Brigade', leader: 'Col. Charles Gilpin', x: 15, y: 6, order: guard(15, 5) },
     // ---- Union: guns and horsemen ----
-    { id: 'u_alexander', side: 'union', type: 'artillery', name: "Alexander's Baltimore Battery", leader: 'Capt. Frederick Alexander', x: 12, y: 11, hp: 72, order: line(10, 11) },
-    { id: 'u_howitzer', side: 'union', type: 'artillery', name: 'The Blockhouse Howitzer', leader: 'Capt. William Wiegel', x: 14, y: 7, hp: 40, order: guard(14, 7, 0) },
-    { id: 'u_8il', side: 'union', type: 'cavalry', name: '8th Illinois Cavalry', leader: 'Lt. Col. David Clendenin', x: 8, y: 14, hp: 56, order: line(8, 14, 2) },
+    { id: 'u_alexander', side: 'union', type: 'artillery', name: "Alexander's Baltimore Battery", leader: 'Capt. Frederick Alexander', x: 12, y: 11, order: line(10, 11) },
+    { id: 'u_howitzer', side: 'union', type: 'artillery', name: 'The Blockhouse Howitzer', leader: 'Capt. William Wiegel', x: 14, y: 7, hp: 50, under: 'a single gun', order: guard(14, 7, 0) },
+    { id: 'u_8il', side: 'union', type: 'cavalry', name: '8th Illinois Cavalry', leader: 'Lt. Col. David Clendenin', x: 8, y: 14, order: line(8, 14, 2) },
   ],
 
   reinforcements: [],
@@ -143,8 +143,8 @@ export const MONOCACY: Scenario = {
       "Brig. Gen. Erastus Tyler's men hold the stone bridge at the top right. They signed up for a hundred days, and have used about sixty of them. The veterans of the VI Corps are behind the river and at the Thomas farm.",
       'Your bridge party can burn the covered bridge, in the middle. Lt. George Davis and his men are still on the far side of it. If it burns, their only way back is over the railroad bridge.',
       'The fence of the Thomas farm, at the bottom, is the best cover against anybody who crosses the ford. Get there before the enemy\'s cavalry does.',
-      'VICTORY: If you still hold the Washington road, at the bottom of the map, at the end of turn 12, or if you reduce the Confederates below 22% of their strength, then you have won.',
-      'DEFEAT: If you lose the Washington road, or if your force falls below 12% of its strength, then you will lose.',
+      'VICTORY: If you still hold the Washington road, at the bottom of the map, at the end of turn 12, or if you reduce the Confederates below 20% of their strength, then you have won.',
+      'DEFEAT: If you lose the Washington road, or if your force falls below 20% of its strength, then you will lose.',
     ],
     confederate: [
       "You are Lt. Gen. Jubal Early, and your army is forty miles from Washington. The city has long lines of forts and hardly anybody in them. That will not last.",
@@ -152,8 +152,8 @@ export const MONOCACY: Scenario = {
       "Maj. Gen. Stephen Ramseur's division is in front of the covered bridge, in the middle, if it is still there when he arrives. Rodes's division is by the stone bridge, at the top right.",
       "Brig. Gen. John McCausland's cavalry is looking for a ford at the left edge. Maj. Gen. John B. Gordon's division can follow him over it. That is the way around.",
       'It is a hot day, and nobody knows whether the men over there are part-time militia or the veterans of the VI Corps. Militia would not wait so quietly behind a fence.',
-      'VICTORY: If you capture the Washington road with infantry (it takes two or more turns) by the end of turn 12, or if you reduce the Union force below 12% of its strength, then you have won.',
-      'DEFEAT: If you have not captured the road by then, or if your army falls below 22% of its strength, then you will lose.',
+      'VICTORY: If you capture the Washington road with infantry (it takes two or more turns) by the end of turn 12, or if you reduce the Union force below 20% of its strength, then you have won.',
+      'DEFEAT: If you have not captured the road by then, or if your army falls below 20% of its strength, then you will lose.',
     ],
   },
 
@@ -313,11 +313,11 @@ export const MONOCACY: Scenario = {
   edge: {
     union: {
       text: 'Because General Sherman broke through at Kennesaw Mountain, General Grant believes that he can spare a few more men: the last of the VI Corps trains arrives in time, and the 67th Pennsylvania is on it.',
-      unit: { id: 'u_67pa', side: 'union', type: 'infantry', name: '67th Pennsylvania', leader: 'Col. John Staunton', x: 13, y: 10, hp: 58, order: line(10, 12) },
+      unit: { id: 'u_67pa', side: 'union', type: 'infantry', name: '67th Pennsylvania', leader: 'Col. John Staunton', x: 13, y: 10, order: line(10, 12) },
     },
     confederate: {
       text: "Because General Sherman was thrown back at Kennesaw Mountain, nobody has hurried north to look for General Early, and he can leave the road behind him to itself: General Gabriel Wharton's Virginians are up with the rest.",
-      unit: { id: 'c_wharton', side: 'confederate', type: 'infantry', name: "Wharton's Virginians", leader: 'Brig. Gen. Gabriel Wharton', x: 5, y: 2, hp: 58 },
+      unit: { id: 'c_wharton', side: 'confederate', type: 'infantry', name: "Wharton's Virginians", leader: 'Brig. Gen. Gabriel Wharton', x: 5, y: 2 },
     },
   },
 

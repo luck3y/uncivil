@@ -110,6 +110,8 @@ A. P. Hill, Breckinridge, Cleburne, Gordon; Pickett, Ewell, Buckner, Forrest.
 
 `interface-sheet.png` has four panels, eight buttons, two checkboxes, a knob and a star. `interface-2-sheet.png` is a second set in the same style: the game uses its walnut dialog frame, its flat label plate and its two checkboxes.
 
+`menu-tab.png` is the tab on top of a box with pages: `build_tabs.py` makes the open and the closed one from it.
+
 `menu-plank.png` is the wooden button of the phone menus: `build_buttons.py` outlines it and paints it gold, blue and red. `menu-icons-1-sheet.png` and `menu-icons-2-sheet.png` have the icons on those buttons, which `build_menu_icons.py` cuts out.
 
 `title-lettering.png` has the game's name four times: cream, gold, worn cream, and blue and red. It was the title until `title-sign.png`, a wooden sign with props, took its place: `build_title.py` brands the name into the sign. The title now is `title-sign-2.jpg`, a sign luck3y made with the name already on it: `build_title2.py` cuts it out of its dark background. Both scripts write `src/assets/menu/title.png`, so run only the second.
@@ -209,3 +211,6 @@ newspaper reporter, farmer, freedwoman, freedman.
 
 `build_terrain.py` cuts the map tiles in `src/assets/tiles/terrain.png` out of the ground, water, terrain, works and snow sheets and mends
 their edges. It needs Python with Pillow.
+
+`standard-*.png` are the flags of the Units screen. `build_standards.py` puts them side by side in `src/assets/flags/standards.png`; the prompts are in
+`standards.txt`.

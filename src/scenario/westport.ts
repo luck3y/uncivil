@@ -69,7 +69,7 @@ export const WESTPORT: Scenario = {
   turnLimit: 11,
   turnLimitWinner: 'confederate',
   nightfall: 'The last Confederate wagon rolls south past the crossroads, and General Price goes after it.',
-  routThreshold: { union: 0.2, confederate: 0.15 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [
     { id: 'crossroads', name: 'the crossroads', x: 9, y: 12, owner: 'confederate', capturedBy: 'union' },
     { id: 'westport', name: 'Westport', x: 9, y: 1, owner: 'union', capturedBy: 'confederate' },
@@ -77,35 +77,35 @@ export const WESTPORT: Scenario = {
 
   units: [
     // ---- Union: Blunt's division, south of Brush Creek ----
-    { id: 'u_jennison', side: 'union', type: 'cavalry', name: "Jennison's Brigade", leader: 'Col. Charles Jennison', x: 7, y: 4, hp: 78, order: until(6, 2, 3, 1) },
-    { id: 'u_moonlight', side: 'union', type: 'cavalry', name: "Moonlight's Brigade", leader: 'Col. Thomas Moonlight', x: 3, y: 5, hp: 76, order: until(3, 4, 4, 1) },
-    { id: 'u_ford', side: 'union', type: 'cavalry', name: "Ford's Coloradans", leader: 'Col. James Ford', x: 11, y: 4, hp: 78, order: until(11, 2, 3, 1) },
-    { id: 'u_mclain', side: 'union', type: 'horse', name: "McLain's Colorado Battery", leader: 'Capt. William McLain', x: 9, y: 4, hp: 76, order: until(9, 2, 3) },
-    { id: 'u_dodge', side: 'union', type: 'artillery', name: '9th Wisconsin Battery (Dodge)', leader: 'Capt. James Dodge', x: 6, y: 2, hp: 76, order: until(6, 2, 4) },
+    { id: 'u_jennison', side: 'union', type: 'cavalry', name: "Jennison's Brigade", leader: 'Col. Charles Jennison', x: 7, y: 4, order: until(6, 2, 3, 1) },
+    { id: 'u_moonlight', side: 'union', type: 'cavalry', name: "Moonlight's Brigade", leader: 'Col. Thomas Moonlight', x: 3, y: 5, order: until(3, 4, 4, 1) },
+    { id: 'u_ford', side: 'union', type: 'cavalry', name: "Ford's Coloradans", leader: 'Col. James Ford', x: 11, y: 4, order: until(11, 2, 3, 1) },
+    { id: 'u_mclain', side: 'union', type: 'horse', name: "McLain's Colorado Battery", leader: 'Capt. William McLain', x: 9, y: 4, hp: 75, order: until(9, 2, 3) },
+    { id: 'u_dodge', side: 'union', type: 'artillery', name: '9th Wisconsin Battery (Dodge)', leader: 'Capt. James Dodge', x: 6, y: 2, order: until(6, 2, 4) },
 
     // ---- Union: the Kansas militia, in and around Westport ----
-    { id: 'u_dietzler', side: 'union', type: 'infantry', name: "Dietzler's Kansas Militia", leader: 'Maj. Gen. George Dietzler', x: 9, y: 1, hp: 61, order: hold(9, 1) },
-    { id: 'u_grant', side: 'union', type: 'infantry', name: "Grant's Topeka Militia", leader: 'Col. Melvin Grant', x: 11, y: 2, hp: 57, order: until(11, 2, 4) },
+    { id: 'u_dietzler', side: 'union', type: 'infantry', name: "Dietzler's Kansas Militia", leader: 'Maj. Gen. George Dietzler', x: 9, y: 1, hp: 75, under: 'militia, not trained soldiers', order: hold(9, 1) },
+    { id: 'u_grant', side: 'union', type: 'infantry', name: "Grant's Topeka Militia", leader: 'Col. Melvin Grant', x: 11, y: 2, hp: 70, under: 'militia, not trained soldiers', order: until(11, 2, 4) },
 
     // ---- Confederate: Shelby's division, before Westport ----
-    { id: 'c_thompson', side: 'confederate', type: 'cavalry', name: 'The Iron Brigade (Thompson)', leader: 'Brig. Gen. M. Jeff Thompson', x: 9, y: 6, hp: 92 },
-    { id: 'c_jackman', side: 'confederate', type: 'cavalry', name: "Jackman's Missourians", leader: 'Col. Sidney Jackman', x: 7, y: 6, hp: 82 },
-    { id: 'c_slayback', side: 'confederate', type: 'cavalry', name: "Slayback's Missourians", leader: 'Lt. Col. Alonzo Slayback', x: 5, y: 7, hp: 67 },
+    { id: 'c_thompson', side: 'confederate', type: 'cavalry', name: 'The Iron Brigade (Thompson)', leader: 'Brig. Gen. M. Jeff Thompson', x: 9, y: 6 },
+    { id: 'c_jackman', side: 'confederate', type: 'cavalry', name: "Jackman's Missourians", leader: 'Col. Sidney Jackman', x: 7, y: 6 },
+    { id: 'c_slayback', side: 'confederate', type: 'cavalry', name: "Slayback's Missourians", leader: 'Lt. Col. Alonzo Slayback', x: 5, y: 7 },
     { id: 'c_collins', side: 'confederate', type: 'horse', name: "Collins's Battery", leader: 'Capt. Richard Collins', x: 8, y: 7, hp: 80 },
 
     // ---- Confederate: Fagan's division, on Shelby's right ----
-    { id: 'c_slemons', side: 'confederate', type: 'cavalry', name: "Slemons's Arkansans", leader: 'Col. William Slemons', x: 11, y: 6, hp: 75, order: until(11, 8, 7, 2) },
-    { id: 'c_dobbin', side: 'confederate', type: 'cavalry', name: "Dobbin's Arkansans", leader: 'Col. Archibald Dobbin', x: 12, y: 7, hp: 73, order: until(13, 8, 7, 2) },
-    { id: 'c_mccray', side: 'confederate', type: 'cavalry', name: "McCray's Arkansans", leader: 'Col. Thomas McCray', x: 10, y: 9, hp: 67, order: until(10, 9, 8, 2) },
+    { id: 'c_slemons', side: 'confederate', type: 'cavalry', name: "Slemons's Arkansans", leader: 'Col. William Slemons', x: 11, y: 6, order: until(11, 8, 7, 2) },
+    { id: 'c_dobbin', side: 'confederate', type: 'cavalry', name: "Dobbin's Arkansans", leader: 'Col. Archibald Dobbin', x: 12, y: 7, order: until(13, 8, 7, 2) },
+    { id: 'c_mccray', side: 'confederate', type: 'cavalry', name: "McCray's Arkansans", leader: 'Col. Thomas McCray', x: 10, y: 9, order: until(10, 9, 8, 2) },
 
     // ---- Confederate: Marmaduke's division, at Byram's Ford ----
-    { id: 'c_clark', side: 'confederate', type: 'infantry', name: "Clark's Missourians, dismounted", leader: 'Brig. Gen. John B. Clark Jr.', x: 15, y: 7, hp: 80, order: hold(15, 7, 1) },
-    { id: 'c_freeman', side: 'confederate', type: 'infantry', name: "Freeman's Missourians, dismounted", leader: 'Col. Thomas Freeman', x: 15, y: 6, hp: 65, order: hold(15, 6, 1) },
-    { id: 'c_pratt', side: 'confederate', type: 'artillery', name: "Pratt's Battery", leader: 'Maj. Joseph Pratt', x: 14, y: 8, hp: 80, order: hold(14, 8, 1) },
+    { id: 'c_clark', side: 'confederate', type: 'infantry', name: "Clark's Missourians, dismounted", leader: 'Brig. Gen. John B. Clark Jr.', x: 15, y: 7, order: hold(15, 7, 1) },
+    { id: 'c_freeman', side: 'confederate', type: 'infantry', name: "Freeman's Missourians, dismounted", leader: 'Col. Thomas Freeman', x: 15, y: 6, order: hold(15, 6, 1) },
+    { id: 'c_pratt', side: 'confederate', type: 'artillery', name: "Pratt's Battery", leader: 'Maj. Joseph Pratt', x: 14, y: 8, order: hold(14, 8, 1) },
 
     // ---- Confederate: with the wagons ----
-    { id: 'c_cabell', side: 'confederate', type: 'cavalry', name: "Cabell's Arkansans", leader: 'Brig. Gen. William L. Cabell', x: 15, y: 12, hp: 75, order: hold(15, 12, 1) },
-    { id: 'c_tyler', side: 'confederate', type: 'infantry', name: "Tyler's Recruits, mostly unarmed", leader: 'Col. Charles Tyler', x: 9, y: 12, hp: 49, order: hold(9, 12) },
+    { id: 'c_cabell', side: 'confederate', type: 'cavalry', name: "Cabell's Arkansans", leader: 'Brig. Gen. William L. Cabell', x: 15, y: 12, order: hold(15, 12, 1) },
+    { id: 'c_tyler', side: 'confederate', type: 'infantry', name: "Tyler's Recruits, mostly unarmed", leader: 'Col. Charles Tyler', x: 9, y: 12, hp: 55, under: 'recruits, and most have no weapons', order: hold(9, 12) },
   ],
 
   reinforcements: [
@@ -113,9 +113,9 @@ export const WESTPORT: Scenario = {
       turn: 2,
       side: 'union',
       units: [
-        { id: 'u_phillips', side: 'union', type: 'cavalry', name: "Pleasonton's 1st Brigade (Philips)", leader: 'Col. John F. Philips', x: 21, y: 7, hp: 76 },
-        { id: 'u_winslow', side: 'union', type: 'cavalry', name: "Pleasonton's 4th Brigade (Winslow)", leader: 'Col. Edward Winslow', x: 21, y: 6, hp: 80 },
-        { id: 'u_thurber', side: 'union', type: 'horse', name: "Thurber's Missouri Guns", leader: 'Capt. Charles Thurber', x: 21, y: 8, hp: 74 },
+        { id: 'u_phillips', side: 'union', type: 'cavalry', name: "Pleasonton's 1st Brigade (Philips)", leader: 'Col. John F. Philips', x: 21, y: 7 },
+        { id: 'u_winslow', side: 'union', type: 'cavalry', name: "Pleasonton's 4th Brigade (Winslow)", leader: 'Col. Edward Winslow', x: 21, y: 6 },
+        { id: 'u_thurber', side: 'union', type: 'horse', name: "Thurber's Missouri Guns", leader: 'Capt. Charles Thurber', x: 21, y: 8, hp: 75 },
       ],
     },
     {
@@ -123,21 +123,21 @@ export const WESTPORT: Scenario = {
       side: 'union',
       from: 'north',
       units: [
-        { id: 'u_blair', side: 'union', type: 'infantry', name: "Blair's Brigade", leader: 'Col. Charles Blair', x: 9, y: 0, hp: 74 },
+        { id: 'u_blair', side: 'union', type: 'infantry', name: "Blair's Brigade", leader: 'Col. Charles Blair', x: 9, y: 0 },
       ],
     },
     {
       turn: 4,
       side: 'union',
       units: [
-        { id: 'u_sanborn', side: 'union', type: 'cavalry', name: "Pleasonton's 3rd Brigade (Sanborn)", leader: 'Brig. Gen. John Sanborn', x: 21, y: 7, hp: 74 },
+        { id: 'u_sanborn', side: 'union', type: 'cavalry', name: "Pleasonton's 3rd Brigade (Sanborn)", leader: 'Brig. Gen. John Sanborn', x: 21, y: 7 },
       ],
     },
     {
       turn: 5,
       side: 'union',
       units: [
-        { id: 'u_mcneil', side: 'union', type: 'cavalry', name: "Pleasonton's 2nd Brigade (McNeil)", leader: 'Brig. Gen. John McNeil', x: 21, y: 12, hp: 74 },
+        { id: 'u_mcneil', side: 'union', type: 'cavalry', name: "Pleasonton's 2nd Brigade (McNeil)", leader: 'Brig. Gen. John McNeil', x: 21, y: 12 },
       ],
     },
   ],
@@ -161,7 +161,7 @@ export const WESTPORT: Scenario = {
       "Maj. Gen. Alfred Pleasonton's cavalry comes to Byram's Ford, on the right, from turn 2. Blair's brigade comes to Westport on turn 3.",
       'Brig. Gen. John McNeil comes by the ford at the bottom right on turn 5. It is the shortest way to the wagons.',
       'Brig. Gen. Joseph Shelby\'s cavalry will come straight at you first. Do not let it into Westport.',
-      'VICTORY: If you capture the crossroads, or if you reduce the Confederate army below 15% of its strength, then you have won.',
+      'VICTORY: If you capture the crossroads, or if you reduce the Confederate army below 20% of its strength, then you have won.',
       'DEFEAT: If the Confederates capture Westport, if the wagons get away (the end of turn 11), or if your army falls below 20% of its strength once all of it has come, then you will lose.',
     ],
     confederate: [
@@ -171,7 +171,7 @@ export const WESTPORT: Scenario = {
       'Your wagons need until the end of turn 11 to get past the crossroads, at the bottom. You may capture Westport, or you may simply last.',
       'Maj. Gen. Alfred Pleasonton\'s Union cavalry comes to Byram\'s Ford from turn 2, and to the ford at the bottom right on turn 5.',
       'VICTORY: If you capture Westport, if you still hold the crossroads when the wagons are gone (the end of turn 11), or if you reduce the Union army below 20% of its strength once all of it has come, then you have won.',
-      'DEFEAT: If the Union captures the crossroads, or if your army falls below 15% of its strength, then you will lose.',
+      'DEFEAT: If the Union captures the crossroads, or if your army falls below 20% of its strength, then you will lose.',
     ],
   },
 
@@ -301,11 +301,11 @@ export const WESTPORT: Scenario = {
   edge: {
     union: {
       text: "Because General Sheridan won at Cedar Creek, the governor of Kansas believes in winning again, and has let more of his farmers over the state line: General William Fishback's Kansans are behind Brush Creek.",
-      unit: { id: 'u_fishback', side: 'union', type: 'infantry', name: "Fishback's Kansas Militia", leader: 'Brig. Gen. William Fishback', x: 7, y: 2, hp: 60 },
+      unit: { id: 'u_fishback', side: 'union', type: 'infantry', name: "Fishback's Kansas Militia", leader: 'Brig. Gen. William Fishback', x: 7, y: 2, hp: 70, under: 'militia, not trained soldiers' },
     },
     confederate: {
       text: "Because General Early won at Cedar Creek, new men have been coming in all along the road, and some have brought guns: Colonel DeWitt Hunter's Missourians are with General Shelby.",
-      unit: { id: 'c_dhunter', side: 'confederate', type: 'cavalry', name: "Hunter's Missourians", leader: 'Col. DeWitt Hunter', x: 6, y: 8, hp: 60 },
+      unit: { id: 'c_dhunter', side: 'confederate', type: 'cavalry', name: "Hunter's Missourians", leader: 'Col. DeWitt Hunter', x: 6, y: 8 },
     },
   },
 

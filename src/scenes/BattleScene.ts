@@ -100,7 +100,6 @@ import { watchReplay } from './resume';
 import { veteranStars } from '../engine/veterans';
 import { awardMedal, goalsFor, MAX_STARS, type Award } from '../medals';
 import { annihilationVersion } from '../scenario/annihilation';
-import { ruledVersion } from '../scenario/ruleBalance';
 import { BATTLES, battleById, type PlayMode } from '../scenario/index';
 import { COMMIT, noteBattle, noteFact, noteReplay } from '../ui/bugReport';
 import { menLost } from '../engine/casualties';
@@ -148,6 +147,8 @@ import { brevetSong } from '../ui/brevetSong';
 import { linkNames, linkWords } from '../ui/links';
 import { unitRow } from '../ui/unitRow';
 import { drawUnitTable } from '../ui/unitTable';
+import { drawUnits } from '../ui/unitsPage';
+import { makeTabs } from '../ui/tabs';
 import { everyone, personNamed, type Person } from '../scenario/people';
 import { inOrder, makeRoster } from '../ui/roster';
 import { lettering, GAME_H, GAME_W, INK, MAP_X, MAP_Y, PANEL_W, PANEL_X, SIDE_COLORS, TILE } from '../ui/theme';
@@ -568,7 +569,7 @@ export class BattleScene extends Phaser.Scene {
   /** The battle to fight, by the rules it is fought by. */
   private makeBattle(): GameState {
     let scenario = battleById(this.battleId);
-    if (this.annihilation && !scenario.tutorial) scenario = annihilationVersion(scenario, this.advanced.includes('reprisal'));
+    if (this.annihilation && !scenario.tutorial) scenario = annihilationVersion(scenario);
     else if (this.playMode === 'watch' && getHistorical() && scenario.history) {
       // a replay stops where the history does; the extra turns are for players
       scenario = { ...scenario, turnLimit: Math.min(scenario.turnLimit, scenario.history.times.length) };
@@ -581,7 +582,6 @@ export class BattleScene extends Phaser.Scene {
     // and a replay goes without those that would keep units from going where they really went, or change what it cost them
     const rules = this.advanced.filter((r) => (campaign || !CAMPAIGN_RULES.includes(r)) && !(replay && (r === 'zoc' || r === 'reprisal')));
     if (rules.length && !scenario.tutorial) scenario = { ...scenario, advanced: rules };
-    if (!scenario.tutorial && !this.annihilation) scenario = ruledVersion(scenario);
     if (campaign && !scenario.tutorial) scenario = wornScenario(campaign, scenario);
     const veterans = campaign && !scenario.tutorial ? veteransIn(campaign, scenario) : {};
     if (Object.keys(veterans).length) scenario = { ...scenario, veterans };
@@ -1731,7 +1731,7 @@ export class BattleScene extends Phaser.Scene {
     const unfinished = before && !!nextBattle(before);
     // a battle the giant crab came up in counts for nothing: no medal for a win, and nothing lost by a defeat
     const crabbed = !!this.state.crabbed;
-    if (this.campaign && !crabbed) recordBattle(this.battleId, record, this.state);
+    const veterans = this.campaign && !crabbed ? recordBattle(this.battleId, record, this.state) : [];
     const human = (Object.keys(this.controllers) as Side[]).filter((s) => this.controllers[s] === 'human');
     const lost = human.length === 1 && human[0] !== res.winner;
     // a medal is for beating the computer, not for two players or for watching
@@ -1747,7 +1747,7 @@ export class BattleScene extends Phaser.Scene {
       this.time.delayedCall(4500, () => music.play(costly ? 'costly' : 'defeat')); // once the bugles are done
     }
     await this.playStory(endingOf(this.state, res.winner));
-    await showPapers(this, frontPages(this.state.scenario, record, 'Continue'), undefined, () => showSummary(this, this.state));
+    await showPapers(this, frontPages(this.state.scenario, record, 'Continue'), undefined, () => showSummary(this, this.state, true, veterans));
 
     let headline = `${SIDE_COLORS[res.winner].name.toUpperCase()} VICTORY`;
     if (human.length === 1) headline = lost ? 'DEFEAT' : 'VICTORY';
@@ -1782,7 +1782,7 @@ export class BattleScene extends Phaser.Scene {
     const replay = this.recorder?.replay;
     const leave = () => this.scene.start(next, { ending: finale });
     button(0, bottom - 102, half, this.campaign ? 'Fight it again' : 'Play again', () => this.scene.restart(again));
-    button(1, bottom - 102, half, 'Battle summary', () => void showSummary(this, this.state));
+    button(1, bottom - 102, half, 'Battle summary', () => void showSummary(this, this.state, true, veterans));
     // the tutorial has no replay
     if (replay) button(0, bottom - 48, half, 'Watch replay', () => watchReplay(this, replay, { scene: next, data: { ending: finale }, label }));
     button(replay ? 1 : 0, bottom - 48, replay ? half : rw, label, leave);
@@ -4648,41 +4648,50 @@ export class BattleScene extends Phaser.Scene {
       const layer = this.add.container(0, 0).setDepth(150);
       layer.add(this.add.rectangle(0, 0, GAME_W, GAME_H, 0x000000, 0.55).setOrigin(0).setInteractive());
       const tutorial = !!this.state.scenario.tutorial;
-      const w = 760;
-      const h = 500;
+      const w = tutorial ? 760 : 1000;
+      const h = tutorial ? 500 : 580;
       const x = (GAME_W - w) / 2;
-      const y = (GAME_H - h) / 2;
+      const y = (GAME_H - h) / 2 + (tutorial ? 0 : 20); // the tabs stand on top of it
       layer.add(dialogPanel(this, x, y, w, h));
       const heading = tutorial ? `Tutorial: ${this.state.scenario.title}` : `Orders: ${SIDE_COLORS[side].name} Army`;
       layer.add(plaque(this, GAME_W / 2, y, heading, side === 'union' ? 'blue' : 'red', { size: 28, centred: true }));
-      const text = withNights(this.state.scenario, side).map((l) => `•  ${this.forPhone(l)}`).join('\n\n');
-      const other = otherSide(side);
-      const vs = this.controllers[other] === 'ai' && !tutorial ? 'The computer commands the ' + SIDE_COLORS[other].name + ' army.' : '';
-      const top = y + 50;
-      const room = vs ? h - 182 : h - 158; // down to the line above the button, or the button itself
-      const orders = this.add.text(x + 34, top, text, { ...lettering(20), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 68);
-      for (const size of [24, 23, 22, 21, 20, 19, 18]) if (orders.setFontSize(size).height <= room) break;
-      const names = this.add.container(0, 0);
-      const link = (rows?: [number, number]) => {
-        names.removeAll(true);
-        linkNames(this, names, orders, this.state.scenario, (p) => this.showPage(p), rows);
-      };
-      layer.add([orders, names]);
-      if (orders.height <= room) link();
-      else {
-        // still too long: it scrolls, a line at a time
-        orders.setFontSize(20).setWordWrapWidth(w - 112);
-        const lines = orders.getWrappedText().length;
-        const step = orders.height / lines;
-        const visible = Math.floor(room / step);
-        const scrollTo = (row: number) => {
-          orders.setY(top - row * step).setCrop(0, row * step, orders.width, visible * step);
-          link([row, row + visible]);
+      const orderPage = (page: Phaser.GameObjects.Container) => {
+        const text = withNights(this.state.scenario, side).map((l) => `•  ${this.forPhone(l)}`).join('\n\n');
+        const other = otherSide(side);
+        const vs = this.controllers[other] === 'ai' && !tutorial ? 'The computer commands the ' + SIDE_COLORS[other].name + ' army.' : '';
+        const top = y + 50;
+        const room = vs ? h - 182 : h - 158; // down to the line above the button, or the button itself
+        const orders = this.add.text(x + 34, top, text, { ...lettering(20), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 68);
+        for (const size of [24, 23, 22, 21, 20, 19, 18]) if (orders.setFontSize(size).height <= room) break;
+        const names = this.add.container(0, 0);
+        const link = (rows?: [number, number]) => {
+          names.removeAll(true);
+          linkNames(this, names, orders, this.state.scenario, (p) => this.showPage(p), rows);
         };
-        scrollTo(0);
-        layer.add(makeScrollbar(this, x + w - 62, top, room, { total: lines, visible, onScroll: scrollTo, drag: w - 80 }));
+        page.add([orders, names]);
+        if (orders.height <= room) link();
+        else {
+          // still too long: it scrolls, a line at a time
+          orders.setFontSize(20).setWordWrapWidth(w - 112);
+          const lines = orders.getWrappedText().length;
+          const step = orders.height / lines;
+          const visible = Math.floor(room / step);
+          const scrollTo = (row: number) => {
+            orders.setY(top - row * step).setCrop(0, row * step, orders.width, visible * step);
+            link([row, row + visible]);
+          };
+          scrollTo(0);
+          page.add(makeScrollbar(this, x + w - 62, top, room, { total: lines, visible, onScroll: scrollTo, drag: w - 80 }));
+        }
+        page.add(this.add.text(x + 34, y + h - 122, vs, { ...lettering(14), color: '#6b5d42' }));
+      };
+      if (tutorial) orderPage(layer);
+      else {
+        makeTabs(this, layer, x + 24, y, [
+          { label: 'Battle', picture: 'sabers', page: orderPage },
+          { label: 'Units', picture: 'kepi', page: (page) => drawUnits(this, page, this.state, x + 34, y + 44, w - 68, h - 150, (p) => this.showPage(p), () => !!this.leaving) },
+        ]);
       }
-      layer.add(this.add.text(x + 34, y + h - 122, vs, { ...lettering(14), color: '#6b5d42' }));
       layer.add(
         // clear of the frame below it
         makeButton(this, GAME_W / 2 - 100, y + h - 96, 200, 48, this.playMode === 'watch' ? 'Continue' : tutorial ? 'Begin' : 'To battle', () => {

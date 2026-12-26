@@ -81,28 +81,28 @@ export const SEVEN_PINES: Scenario = {
   turnLimit: 13,
   turnLimitWinner: 'union',
   nights: [8],
-  routThreshold: { union: 0.25, confederate: 0.25 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [{ id: 'savage', name: "Savage's Station", x: 20, y: 6, owner: 'union', capturedBy: 'confederate' }],
 
   units: [
     // ---- Union: Casey's division, IV Corps, in front ----
-    { id: 'u_palmer', side: 'union', type: 'infantry', name: "Casey's 3rd Brigade (Palmer)", leader: 'Brig. Gen. Innis Palmer', x: 7, y: 11, hp: 60, order: { kind: 'hold', radius: 1 } },
-    { id: 'u_wessells', side: 'union', type: 'infantry', name: "Casey's 2nd Brigade (Wessells)", leader: 'Brig. Gen. Henry Wessells', x: 7, y: 9, hp: 60, order: { kind: 'hold', radius: 1 } },
-    { id: 'u_naglee', side: 'union', type: 'infantry', name: "Casey's 1st Brigade (Naglee)", leader: 'Brig. Gen. Henry Naglee', x: 7, y: 8, hp: 70, order: { kind: 'hold', radius: 2 } },
-    { id: 'u_bailey', side: 'union', type: 'artillery', name: "Casey's Guns (Bailey)", leader: 'Col. Guilford Bailey', x: 8, y: 10, hp: 80, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_palmer', side: 'union', type: 'infantry', name: "Casey's 3rd Brigade (Palmer)", leader: 'Brig. Gen. Innis Palmer', x: 7, y: 11, hp: 60, under: 'new to the war, and many are sick', order: { kind: 'hold', radius: 1 } },
+    { id: 'u_wessells', side: 'union', type: 'infantry', name: "Casey's 2nd Brigade (Wessells)", leader: 'Brig. Gen. Henry Wessells', x: 7, y: 9, hp: 60, under: 'new to the war, and many are sick', order: { kind: 'hold', radius: 1 } },
+    { id: 'u_naglee', side: 'union', type: 'infantry', name: "Casey's 1st Brigade (Naglee)", leader: 'Brig. Gen. Henry Naglee', x: 7, y: 8, hp: 70, under: 'new to the war, and many are sick', order: { kind: 'hold', radius: 2 } },
+    { id: 'u_bailey', side: 'union', type: 'artillery', name: "Casey's Guns (Bailey)", leader: 'Col. Guilford Bailey', x: 8, y: 10, order: { kind: 'hold', radius: 1 } },
     // ---- Union: Couch's division, IV Corps, at the crossroads and the station ----
-    { id: 'u_peck', side: 'union', type: 'infantry', name: "Couch's 1st Brigade (Peck)", leader: 'Brig. Gen. John Peck', x: 11, y: 11, hp: 85, order: { kind: 'defend', x: 11, y: 11, radius: 1 } },
-    { id: 'u_devens', side: 'union', type: 'infantry', name: "Couch's 3rd Brigade (Devens)", leader: 'Brig. Gen. Charles Devens', x: 11, y: 9, hp: 80, order: { kind: 'defend', x: 11, y: 9, radius: 1 } },
-    { id: 'u_abercrombie', side: 'union', type: 'infantry', name: "Couch's 2nd Brigade (Abercrombie)", leader: 'Brig. Gen. John Abercrombie', x: 11, y: 5, hp: 90, order: { kind: 'defend', x: 11, y: 5, radius: 1 } },
-    { id: 'u_west', side: 'union', type: 'artillery', name: "Couch's Guns (West)", leader: 'Maj. Robert West', x: 12, y: 10, hp: 80, order: { kind: 'defend', x: 13, y: 10, radius: 1 } },
+    { id: 'u_peck', side: 'union', type: 'infantry', name: "Couch's 1st Brigade (Peck)", leader: 'Brig. Gen. John Peck', x: 11, y: 11, order: { kind: 'defend', x: 11, y: 11, radius: 1 } },
+    { id: 'u_devens', side: 'union', type: 'infantry', name: "Couch's 3rd Brigade (Devens)", leader: 'Brig. Gen. Charles Devens', x: 11, y: 9, order: { kind: 'defend', x: 11, y: 9, radius: 1 } },
+    { id: 'u_abercrombie', side: 'union', type: 'infantry', name: "Couch's 2nd Brigade (Abercrombie)", leader: 'Brig. Gen. John Abercrombie', x: 11, y: 5, order: { kind: 'defend', x: 11, y: 5, radius: 1 } },
+    { id: 'u_west', side: 'union', type: 'artillery', name: "Couch's Guns (West)", leader: 'Maj. Robert West', x: 12, y: 10, order: { kind: 'defend', x: 13, y: 10, radius: 1 } },
 
     // ---- Confederate: D. H. Hill's division, on the Williamsburg Road ----
     { id: 'c_garland', side: 'confederate', type: 'infantry', name: "D. H. Hill's 3rd Brigade (Garland)", leader: 'Brig. Gen. Samuel Garland', x: 4, y: 9, order: DARK },
     { id: 'c_gbanderson', side: 'confederate', type: 'infantry', name: "Featherston's Brigade (G. B. Anderson)", leader: 'Col. George B. Anderson', x: 4, y: 8, order: DARK },
     { id: 'c_rodes', side: 'confederate', type: 'infantry', name: "D. H. Hill's 1st Brigade (Rodes)", leader: 'Brig. Gen. Robert Rodes', x: 4, y: 11, order: DARK },
-    { id: 'c_rains', side: 'confederate', type: 'infantry', name: "D. H. Hill's 2nd Brigade (Rains)", leader: 'Brig. Gen. Gabriel Rains', x: 4, y: 12, hp: 90, order: DARK },
+    { id: 'c_rains', side: 'confederate', type: 'infantry', name: "D. H. Hill's 2nd Brigade (Rains)", leader: 'Brig. Gen. Gabriel Rains', x: 4, y: 12, order: DARK },
     { id: 'c_carter', side: 'confederate', type: 'artillery', name: "D. H. Hill's Guns (Carter)", leader: 'Capt. Thomas Carter', x: 4, y: 10, order: DARK },
-    { id: 'c_bondurant', side: 'confederate', type: 'artillery', name: "D. H. Hill's Guns (Bondurant)", leader: 'Capt. James Bondurant', x: 3, y: 10, hp: 80, order: DARK },
+    { id: 'c_bondurant', side: 'confederate', type: 'artillery', name: "D. H. Hill's Guns (Bondurant)", leader: 'Capt. James Bondurant', x: 3, y: 10, order: DARK },
     { id: 'u_engineers', side: 'union', type: 'engineer', name: 'Working Party', leader: 'Lt. Miles McAlester', x: 12, y: 11, hp: 60, order: { kind: 'defend', x: 12, y: 10, radius: 2 } },
     { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ambulances', leader: 'Surg. Charles S. Tripler', x: 18, y: 5, order: { kind: 'hold', radius: 2 } },
     { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Richmond Ambulance Committee', leader: 'Volunteers from the city', x: 1, y: 9, order: { kind: 'hold', radius: 2 } },
@@ -112,7 +112,7 @@ export const SEVEN_PINES: Scenario = {
     {
       turn: 2, side: 'union',
       units: [
-        { id: 'u_berry', side: 'union', type: 'infantry', name: "Kearny's 3rd Brigade (Berry)", leader: 'Brig. Gen. Hiram Berry', x: 21, y: 10, hp: 90, order: { kind: 'defend', x: 12, y: 12, radius: 2 } },
+        { id: 'u_berry', side: 'union', type: 'infantry', name: "Kearny's 3rd Brigade (Berry)", leader: 'Brig. Gen. Hiram Berry', x: 21, y: 10, order: { kind: 'defend', x: 12, y: 12, radius: 2 } },
         { id: 'u_jameson', side: 'union', type: 'infantry', name: "Kearny's 1st Brigade (Jameson)", leader: 'Brig. Gen. Charles Jameson', x: 21, y: 9, order: { kind: 'defend', x: 12, y: 9, radius: 2 } },
         { id: 'u_thompson', side: 'union', type: 'artillery', name: "Kearny's Guns (Thompson)", leader: 'Capt. James Thompson', x: 21, y: 11, order: { kind: 'defend', x: 17, y: 10, radius: 1 } },
       ],
@@ -153,8 +153,8 @@ export const SEVEN_PINES: Scenario = {
       units: [
         { id: 'c_pickett', side: 'confederate', type: 'infantry', name: "Pickett's Brigade", leader: 'Brig. Gen. George Pickett', x: 0, y: 10, order: DARK },
         { id: 'c_wilcox', side: 'confederate', type: 'infantry', name: "Wilcox's Brigade", leader: 'Brig. Gen. Cadmus Wilcox', x: 0, y: 11, order: DARK },
-        { id: 'c_mahone', side: 'confederate', type: 'infantry', name: "Huger's 1st Brigade (Mahone)", leader: 'Brig. Gen. William Mahone', x: 1, y: 10, hp: 80, order: DARK },
-        { id: 'c_armistead', side: 'confederate', type: 'infantry', name: "Huger's 3rd Brigade (Armistead)", leader: 'Brig. Gen. Lewis Armistead', x: 0, y: 9, hp: 80, order: DARK },
+        { id: 'c_mahone', side: 'confederate', type: 'infantry', name: "Huger's 1st Brigade (Mahone)", leader: 'Brig. Gen. William Mahone', x: 1, y: 10, order: DARK },
+        { id: 'c_armistead', side: 'confederate', type: 'infantry', name: "Huger's 3rd Brigade (Armistead)", leader: 'Brig. Gen. Lewis Armistead', x: 0, y: 9, order: DARK },
       ],
     },
     {
@@ -168,9 +168,9 @@ export const SEVEN_PINES: Scenario = {
     {
       turn: 8, side: 'union',
       units: [
-        { id: 'u_birney', side: 'union', type: 'infantry', name: "Kearny's 2nd Brigade (Birney)", leader: 'Brig. Gen. David Birney', x: 21, y: 7, hp: 90, order: { kind: 'defend', x: 17, y: 7, radius: 2, reserveFor: 'savage' } },
-        { id: 'u_sickles', side: 'union', type: 'infantry', name: 'Excelsior Brigade (Sickles)', leader: 'Brig. Gen. Daniel Sickles', x: 21, y: 10, hp: 75, order: { kind: 'defend', x: 17, y: 9, radius: 2, untilTurn: 9 } },
-        { id: 'u_starr', side: 'union', type: 'infantry', name: 'New Jersey Brigade (Starr)', leader: 'Col. Samuel Starr', x: 21, y: 11, hp: 70, order: { kind: 'defend', x: 17, y: 11, radius: 2, untilTurn: 9 } },
+        { id: 'u_birney', side: 'union', type: 'infantry', name: "Kearny's 2nd Brigade (Birney)", leader: 'Brig. Gen. David Birney', x: 21, y: 7, order: { kind: 'defend', x: 17, y: 7, radius: 2, reserveFor: 'savage' } },
+        { id: 'u_sickles', side: 'union', type: 'infantry', name: 'Excelsior Brigade (Sickles)', leader: 'Brig. Gen. Daniel Sickles', x: 21, y: 10, hp: 75, under: 'badly hurt at Williamsburg, weeks ago', order: { kind: 'defend', x: 17, y: 9, radius: 2, untilTurn: 9 } },
+        { id: 'u_starr', side: 'union', type: 'infantry', name: 'New Jersey Brigade (Starr)', leader: 'Col. Samuel Starr', x: 21, y: 11, hp: 70, under: 'badly hurt at Williamsburg, weeks ago', order: { kind: 'defend', x: 17, y: 11, radius: 2, untilTurn: 9 } },
       ],
     },
   ],
@@ -211,16 +211,16 @@ export const SEVEN_PINES: Scenario = {
       "Brig. Gen. Silas Casey's division is in front, at the left of the map, in earthworks that are half finished. It is the smallest and least experienced in the army. It cannot stay there for long, but every hour helps.",
       "Brig. Gen. Philip Kearny's division comes up the Williamsburg Road behind you on turn 2. Brig. Gen. Edwin Sumner's Second Corps is still north of the river. It has one bridge left, the Grapevine Bridge, and the flood is pulling that one apart.",
       "You can give up Casey's earthworks, and Seven Pines too. You cannot give up the supply depot at Savage's Station: your army has no other way out.",
-      "VICTORY: If you hold Savage's Station for 13 turns, or break the Confederate army (reduce it below 25% strength), then you have won.",
-      "DEFEAT: If you lose Savage's Station, or fall below 25% strength, then your army is trapped and you will lose.",
+      "VICTORY: If you hold Savage's Station for 13 turns, or break the Confederate army (reduce it below 20% strength), then you have won.",
+      "DEFEAT: If you lose Savage's Station, or fall below 20% strength, then your army is trapped and you will lose.",
     ],
     confederate: [
       'You are General Joseph Johnston, and your army defends Richmond.',
       'Two Union corps are on this side of the Chickahominy River, and last night it flooded. Destroy them before the rest of the Union army can cross.',
       "Maj. Gen. D. H. Hill's division goes down the Williamsburg Road first. Brig. Gen. W. H. C. Whiting's division comes on turn 4, down the Nine Mile Road to Fair Oaks. Maj. Gen. James Longstreet and Maj. Gen. Benjamin Huger should be here already, and nobody can say where they are.",
       'Go quickly. General Kearny\'s Union division is close behind Seven Pines, and General Sumner\'s corps is just over the river. Night falls on turn 8, and by morning there will be many more Union troops.',
-      "VICTORY: If your infantry captures Savage's Station (which takes two or more turns), or you break the Union army (reduce it below 25% strength), then you have won.",
-      'DEFEAT: If you fail to win within 13 turns, or fall below 25% strength, then your army will go back to Richmond and you will lose.',
+      "VICTORY: If your infantry captures Savage's Station (which takes two or more turns), or you break the Union army (reduce it below 20% strength), then you have won.",
+      'DEFEAT: If you fail to win within 13 turns, or fall below 20% strength, then your army will go back to Richmond and you will lose.',
     ],
   },
 
@@ -405,11 +405,11 @@ export const SEVEN_PINES: Scenario = {
   edge: {
     union: {
       text: "Because General Banks saved his wagons at Winchester, Washington is not afraid of Stonewall Jackson, and stops writing to General McClellan about him: General Grover's brigade has left the bridges over White Oak Swamp, and is close behind Seven Pines.",
-      unit: { id: 'u_grover', side: 'union', type: 'infantry', name: "Hooker's 1st Brigade (Grover)", leader: 'Brig. Gen. Cuvier Grover', x: 18, y: 11, hp: 70, order: { kind: 'defend', x: 17, y: 10, radius: 1 } },
+      unit: { id: 'u_grover', side: 'union', type: 'infantry', name: "Hooker's 1st Brigade (Grover)", leader: 'Brig. Gen. Cuvier Grover', x: 18, y: 11, hp: 70, under: 'badly hurt at Williamsburg, weeks ago', order: { kind: 'defend', x: 17, y: 10, radius: 1 } },
     },
     confederate: {
       text: "Because General Jackson has chased General Banks over the Potomac River, no second Yankee army is coming to Richmond, and nobody is kept back to look out for one: Blanchard's brigade is not left in reserve, but marches with D. H. Hill.",
-      unit: { id: 'c_blanchard', side: 'confederate', type: 'infantry', name: "Huger's 2nd Brigade (Blanchard)", leader: 'Brig. Gen. Albert Blanchard', x: 2, y: 9, hp: 70, order: DARK },
+      unit: { id: 'c_blanchard', side: 'confederate', type: 'infantry', name: "Huger's 2nd Brigade (Blanchard)", leader: 'Brig. Gen. Albert Blanchard', x: 2, y: 9, order: DARK },
     },
   },
 

@@ -79,12 +79,12 @@ export class UnitsScene extends Phaser.Scene {
     const h = PHONE_BOTTOM - PHONE_TOP;
     const LIST = (this.at = phone ? { x: phone.left + 10, y: PHONE_TOP, w: 380, h, row: (h - 28) / 9, visible: 9 } : DESKTOP_LIST);
     drawBackdrop(this, phone);
-    if (!phone) drawHeading(this, 'Units');
+    if (!phone) drawHeading(this, 'Unit types');
     music.play('title');
     const options = addAudioControls(this, GAME_W - 134, 14, GAME_W - 150, 18, () => sfx.speak('Fix bayonets!', { pitch: 120, size: 1, speed: 1.1, rough: 0.3, seed: 0 }), undefined, { button: !phone });
     panel(this, LIST.x, LIST.y, LIST.w, LIST.h);
     if (phone) {
-      phoneBar(this, phone, 'Units', { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [{ label: 'Options', w: 232, picture: 'gear', go: () => options.toggle(0, 0) }]);
+      phoneBar(this, phone, 'Unit types', { label: 'Menu', w: 196, picture: 'back', go: () => this.scene.start('title') }, [{ label: 'Options', w: 232, picture: 'gear', go: () => options.toggle(0, 0) }]);
     } else panel(this, PAGE.x, TOP, PAGE.w, HEIGHT);
     // it shows only once the list is too long for its panel
     this.bar = makeScrollbar(this, LIST.x + LIST.w - (phone ? 50 : 42), LIST.y + 14, LIST.h - 28, {

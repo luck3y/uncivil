@@ -74,28 +74,28 @@ export const OLUSTEE: Scenario = {
   turnLimit: 11,
   turnLimitWinner: 'confederate',
   nights: [11],
-  routThreshold: { union: 0.1, confederate: 0.1 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [],
   contest: { ...FIELD, name: 'The old field' },
   nightfall: 'It is too dark to see down a rifle. Whoever has the old field has the battle.',
 
   units: [
     // ---- Union: Henry's mounted brigade and the 7th Connecticut, in front, then the rest of Hawley's brigade ----
-    { id: 'u_7ct', side: 'union', type: 'infantry', name: '7th Connecticut', leader: 'Capt. Benjamin Skinner', x: 11, y: 8, hp: 70, order: near(9, 7, 2, 4) },
-    { id: 'u_40ma', side: 'union', type: 'cavalry', name: '40th Massachusetts Mounted Infantry', leader: 'Col. Guy Henry', x: 12, y: 10, hp: 60, order: near(10, 9, 3) },
-    { id: 'u_elder', side: 'union', type: 'artillery', name: "Elder's Horse Battery", leader: 'Capt. Samuel Elder', x: 13, y: 7, hp: 65, order: near(12, 7, 1) },
-    { id: 'u_7nh', side: 'union', type: 'infantry', name: '7th New Hampshire', leader: 'Col. Joseph Abbott', x: 15, y: 4, hp: 80, order: field(3) },
-    { id: 'u_8usct', side: 'union', type: 'infantry', name: '8th U.S. Colored Troops', leader: 'Col. Charles Fribley', x: 15, y: 8, hp: 90, order: near(10, 8, 2) },
-    { id: 'u_hamilton', side: 'union', type: 'artillery', name: "Hamilton's Battery", leader: 'Capt. John Hamilton', x: 16, y: 5, hp: 75, order: near(12, 6, 1) },
+    { id: 'u_7ct', side: 'union', type: 'infantry', name: '7th Connecticut', leader: 'Capt. Benjamin Skinner', x: 11, y: 8, order: near(9, 7, 2, 4) },
+    { id: 'u_40ma', side: 'union', type: 'cavalry', name: '40th Massachusetts Mounted Infantry', leader: 'Col. Guy Henry', x: 12, y: 10, order: near(10, 9, 3) },
+    { id: 'u_elder', side: 'union', type: 'artillery', name: "Elder's Horse Battery", leader: 'Capt. Samuel Elder', x: 13, y: 7, order: near(12, 7, 1) },
+    { id: 'u_7nh', side: 'union', type: 'infantry', name: '7th New Hampshire', leader: 'Col. Joseph Abbott', x: 15, y: 4, order: field(3) },
+    { id: 'u_8usct', side: 'union', type: 'infantry', name: '8th U.S. Colored Troops', leader: 'Col. Charles Fribley', x: 15, y: 8, order: near(10, 8, 2) },
+    { id: 'u_hamilton', side: 'union', type: 'artillery', name: "Hamilton's Battery", leader: 'Capt. John Hamilton', x: 16, y: 5, order: near(12, 6, 1) },
 
     // ---- Confederate: Smith's cavalry, and the first regiments that Colquitt brought up ----
-    { id: 'c_64ga', side: 'confederate', type: 'infantry', name: '64th Georgia', leader: 'Col. John Evans', x: 5, y: 8, hp: 90, order: { kind: 'attack' } },
-    { id: 'c_19ga', side: 'confederate', type: 'infantry', name: '19th Georgia', leader: 'Col. James Neal', x: 7, y: 11, hp: 80, order: { kind: 'attack' } },
-    { id: 'c_28ga', side: 'confederate', type: 'infantry', name: '28th Georgia', leader: 'Capt. William Crawford', x: 5, y: 9, hp: 75, order: { kind: 'attack' } },
-    { id: 'c_6ga', side: 'confederate', type: 'infantry', name: '6th Georgia', leader: 'Lt. Col. John Lofton', x: 5, y: 6, hp: 75, order: field(3) },
-    { id: 'c_gamble', side: 'confederate', type: 'artillery', name: "Gamble's Battery (Leon Light)", leader: 'Capt. Robert Gamble', x: 4, y: 9, hp: 60, order: near(7, 9, 1) },
-    { id: 'c_4gacav', side: 'confederate', type: 'cavalry', name: '4th Georgia Cavalry', leader: 'Col. Duncan Clinch', x: 5, y: 3, hp: 50, order: near(7, 3, 2) },
-    { id: 'c_2flcav', side: 'confederate', type: 'cavalry', name: '2nd Florida Cavalry', leader: 'Lt. Col. Abner McCormick', x: 9, y: 12, hp: 50, order: near(10, 11, 2) },
+    { id: 'c_64ga', side: 'confederate', type: 'infantry', name: '64th Georgia', leader: 'Col. John Evans', x: 5, y: 8, order: { kind: 'attack' } },
+    { id: 'c_19ga', side: 'confederate', type: 'infantry', name: '19th Georgia', leader: 'Col. James Neal', x: 7, y: 11, order: { kind: 'attack' } },
+    { id: 'c_28ga', side: 'confederate', type: 'infantry', name: '28th Georgia', leader: 'Capt. William Crawford', x: 5, y: 9, order: { kind: 'attack' } },
+    { id: 'c_6ga', side: 'confederate', type: 'infantry', name: '6th Georgia', leader: 'Lt. Col. John Lofton', x: 5, y: 6, order: field(3) },
+    { id: 'c_gamble', side: 'confederate', type: 'artillery', name: "Gamble's Battery (Leon Light)", leader: 'Capt. Robert Gamble', x: 4, y: 9, order: near(7, 9, 1) },
+    { id: 'c_4gacav', side: 'confederate', type: 'cavalry', name: '4th Georgia Cavalry', leader: 'Col. Duncan Clinch', x: 5, y: 3, order: near(7, 3, 2) },
+    { id: 'c_2flcav', side: 'confederate', type: 'cavalry', name: '2nd Florida Cavalry', leader: 'Lt. Col. Abner McCormick', x: 9, y: 12, order: near(10, 11, 2) },
     { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Infirmary Corps', leader: 'Surgeons of the district', x: 2, y: 12, order: { kind: 'hold', radius: 2 } },
   ],
 
@@ -103,45 +103,45 @@ export const OLUSTEE: Scenario = {
     {
       turn: 2, side: 'union',
       units: [
-        { id: 'u_47ny', side: 'union', type: 'infantry', name: '47th New York', leader: 'Col. Henry Moore', x: 21, y: 5, hp: 90, order: near(11, 8, 3) },
-        { id: 'u_48ny', side: 'union', type: 'infantry', name: '48th New York', leader: 'Maj. William Coan', x: 20, y: 5, hp: 85, order: field(2) },
-        { id: 'u_115ny', side: 'union', type: 'infantry', name: '115th New York', leader: 'Col. Simeon Sammons', x: 21, y: 4, hp: 90, order: near(9, 4, 3) },
-        { id: 'u_langdon', side: 'union', type: 'artillery', name: "Langdon's Battery", leader: 'Capt. Loomis Langdon', x: 21, y: 6, hp: 70, order: near(12, 5, 1) },
+        { id: 'u_47ny', side: 'union', type: 'infantry', name: '47th New York', leader: 'Col. Henry Moore', x: 21, y: 5, order: near(11, 8, 3) },
+        { id: 'u_48ny', side: 'union', type: 'infantry', name: '48th New York', leader: 'Maj. William Coan', x: 20, y: 5, order: field(2) },
+        { id: 'u_115ny', side: 'union', type: 'infantry', name: '115th New York', leader: 'Col. Simeon Sammons', x: 21, y: 4, order: near(9, 4, 3) },
+        { id: 'u_langdon', side: 'union', type: 'artillery', name: "Langdon's Battery", leader: 'Capt. Loomis Langdon', x: 21, y: 6, order: near(12, 5, 1) },
       ],
     },
     {
       turn: 5, side: 'union',
       units: [
-        { id: 'u_54ma', side: 'union', type: 'infantry', name: '54th Massachusetts', leader: 'Col. Edward Hallowell', x: 21, y: 8, hp: 95, order: near(11, 9, 3) },
-        { id: 'u_35usct', side: 'union', type: 'infantry', name: '35th U.S. Colored Troops', leader: 'Lt. Col. William Reed', x: 21, y: 5, hp: 95, order: field(2) },
+        { id: 'u_54ma', side: 'union', type: 'infantry', name: '54th Massachusetts', leader: 'Col. Edward Hallowell', x: 21, y: 8, order: near(11, 9, 3) },
+        { id: 'u_35usct', side: 'union', type: 'infantry', name: '35th U.S. Colored Troops', leader: 'Lt. Col. William Reed', x: 21, y: 5, order: field(2) },
       ],
     },
     {
       turn: 2, side: 'confederate',
       units: [
-        { id: 'c_23ga', side: 'confederate', type: 'infantry', name: '23rd Georgia', leader: 'Lt. Col. James Huggins', x: 0, y: 9, hp: 75, order: { kind: 'attack' } },
-        { id: 'c_6fl', side: 'confederate', type: 'infantry', name: '6th Florida Battalion', leader: 'Maj. Pickens Bird', x: 0, y: 12, hp: 80, order: { kind: 'attack' } },
+        { id: 'c_23ga', side: 'confederate', type: 'infantry', name: '23rd Georgia', leader: 'Lt. Col. James Huggins', x: 0, y: 9, order: { kind: 'attack' } },
+        { id: 'c_6fl', side: 'confederate', type: 'infantry', name: '6th Florida Battalion', leader: 'Maj. Pickens Bird', x: 0, y: 12, order: { kind: 'attack' } },
       ],
     },
     {
       turn: 3, side: 'confederate',
       units: [
-        { id: 'c_32ga', side: 'confederate', type: 'infantry', name: '32nd Georgia', leader: 'Maj. Washington Holland', x: 0, y: 9, hp: 95, order: field(2) },
-        { id: 'c_1ga', side: 'confederate', type: 'infantry', name: '1st Georgia Regulars', leader: 'Capt. Henry Cannon', x: 1, y: 9, hp: 65, order: { kind: 'attack' } },
-        { id: 'c_chatham', side: 'confederate', type: 'artillery', name: 'Chatham Artillery', leader: 'Capt. John Wheaton', x: 0, y: 12, hp: 75, order: near(8, 8, 1) },
+        { id: 'c_32ga', side: 'confederate', type: 'infantry', name: '32nd Georgia', leader: 'Maj. Washington Holland', x: 0, y: 9, order: field(2) },
+        { id: 'c_1ga', side: 'confederate', type: 'infantry', name: '1st Georgia Regulars', leader: 'Capt. Henry Cannon', x: 1, y: 9, order: { kind: 'attack' } },
+        { id: 'c_chatham', side: 'confederate', type: 'artillery', name: 'Chatham Artillery', leader: 'Capt. John Wheaton', x: 0, y: 12, order: near(8, 8, 1) },
       ],
     },
     {
       turn: 5, side: 'confederate',
       units: [
-        { id: 'c_27ga', side: 'confederate', type: 'infantry', name: '27th Georgia', leader: 'Col. Charles Zachry', x: 0, y: 9, hp: 90, order: { kind: 'attack' } },
+        { id: 'c_27ga', side: 'confederate', type: 'infantry', name: '27th Georgia', leader: 'Col. Charles Zachry', x: 0, y: 9, order: { kind: 'attack' } },
       ],
     },
     {
       turn: 6, side: 'confederate',
       units: [
-        { id: 'c_1fl', side: 'confederate', type: 'infantry', name: '1st Florida Battalion', leader: 'Lt. Col. Charles Hopkins', x: 0, y: 12, hp: 60, order: { kind: 'attack' } },
-        { id: 'c_bonaud', side: 'confederate', type: 'infantry', name: "Bonaud's Battalion", leader: 'Maj. Augustus Bonaud', x: 0, y: 9, hp: 75, order: field(2) },
+        { id: 'c_1fl', side: 'confederate', type: 'infantry', name: '1st Florida Battalion', leader: 'Lt. Col. Charles Hopkins', x: 0, y: 12, hp: 65, under: 'a single battalion', order: { kind: 'attack' } },
+        { id: 'c_bonaud', side: 'confederate', type: 'infantry', name: "Bonaud's Battalion", leader: 'Maj. Augustus Bonaud', x: 0, y: 9, hp: 80, under: 'a single battalion', order: field(2) },
       ],
     },
     { turn: 2, side: 'union', units: [{ id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ambulances', leader: 'Surg. Adolph Majer', x: 20, y: 4, order: { kind: 'hold', radius: 2 } }] },
@@ -167,16 +167,16 @@ export const OLUSTEE: Scenario = {
       'You were told to stay near Jacksonville. You have decided that Florida would like to see more of you. You are sure that there is nothing ahead but part-time soldiers of the Florida militia.',
       "Your army is strung out along the road from the right edge of the map. Col. Joseph Hawley's brigade and the cavalry are here. Col. William Barton's New Yorkers come on turn 2, and Col. James Montgomery's brigade, with the 54th Massachusetts, on turn 5.",
       "The 8th U.S. Colored Troops left their training camp a month ago. Some of them have hardly fired their rifles. Don't let them stand alone.",
-      'VICTORY: If you hold the old field, in the middle of the map, when it gets dark (the end of turn 11), or if you reduce the Confederate army below 10% of its strength, then you have won.',
-      'DEFEAT: If the Confederates hold the old field at dark, or nobody does, or if your army falls below 10% of its strength, then you will lose.',
+      'VICTORY: If you hold the old field, in the middle of the map, when it gets dark (the end of turn 11), or if you reduce the Confederate army below 20% of its strength, then you have won.',
+      'DEFEAT: If the Confederates hold the old field at dark, or nobody does, or if your army falls below 20% of its strength, then you will lose.',
     ],
     confederate: [
       'You are Brig. Gen. Joseph Finegan. You have dug a fine line of trenches at Olustee, beyond the bottom left of the map, between a swamp and a pond, and sent a few men out to bring the Yankees to it.',
       'The Yankees have stopped to fight the few men. Brig. Gen. Alfred Colquitt has gone out with his Georgians to help them, and says that he likes it there, and would you send more?',
       'General Colquitt\'s men are no part-time soldiers. He has fought in Virginia, under Stonewall Jackson. More regiments come from the railroad station on turns 2, 3, 5 and 6.',
       'Strike quickly. The enemy is coming up one brigade at a time, and has more guns than you do.',
-      'VICTORY: If the Union does not hold the old field, in the middle of the map, when it gets dark (the end of turn 11), or if you reduce the Union army below 10% of its strength, then you have won.',
-      'DEFEAT: If the Union holds the old field at dark, or if your army falls below 10% of its strength, then you will lose.',
+      'VICTORY: If the Union does not hold the old field, in the middle of the map, when it gets dark (the end of turn 11), or if you reduce the Union army below 20% of its strength, then you have won.',
+      'DEFEAT: If the Union holds the old field at dark, or if your army falls below 20% of its strength, then you will lose.',
     ],
   },
 
@@ -316,11 +316,11 @@ export const OLUSTEE: Scenario = {
   edge: {
     union: {
       text: "Because Knoxville was held, nobody else needs the guns, and the 3rd Rhode Island Artillery has come along on General Seymour's walk.",
-      unit: { id: 'u_metcalf', side: 'union', type: 'artillery', name: '3rd Rhode Island Artillery', leader: 'Lt. Henry Metcalf', x: 17, y: 6, hp: 60, order: near(13, 6, 1) },
+      unit: { id: 'u_metcalf', side: 'union', type: 'artillery', name: '3rd Rhode Island Artillery', leader: 'Lt. Henry Metcalf', x: 17, y: 6, order: near(13, 6, 1) },
     },
     confederate: {
       text: "Because General Longstreet took Knoxville, Georgia can spare more men for Florida, and Captain John Guerard's battery has come down with the Georgians.",
-      unit: { id: 'c_guerard', side: 'confederate', type: 'artillery', name: "Guerard's Battery", leader: 'Capt. John Guerard', x: 3, y: 9, hp: 60, order: near(7, 8, 1) },
+      unit: { id: 'c_guerard', side: 'confederate', type: 'artillery', name: "Guerard's Battery", leader: 'Capt. John Guerard', x: 3, y: 9, order: near(7, 8, 1) },
     },
   },
 

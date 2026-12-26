@@ -83,15 +83,15 @@ export const NEW_ORLEANS: Scenario = {
   units: [
     // ---- Union: the first division, Bailey's ----
     { id: 'u_cayuga', side: 'union', type: 'gunboat', name: 'USS Cayuga', leader: 'Capt. Theodorus Bailey', x: 18, y: 8, hp: 70, order: UPRIVER },
-    { id: 'u_pensacola', side: 'union', type: 'gunboat', name: 'USS Pensacola', leader: 'Her captain', x: 18, y: 7, hp: 100, order: UPRIVER },
-    { id: 'u_mississippi', side: 'union', type: 'gunboat', name: 'USS Mississippi', leader: 'Her captain', x: 19, y: 7, hp: 100, order: UPRIVER },
+    { id: 'u_pensacola', side: 'union', type: 'gunboat', name: 'USS Pensacola', leader: 'Her captain', x: 18, y: 7, order: UPRIVER },
+    { id: 'u_mississippi', side: 'union', type: 'gunboat', name: 'USS Mississippi', leader: 'Her captain', x: 19, y: 7, order: UPRIVER },
     { id: 'u_oneida', side: 'union', type: 'gunboat', name: 'USS Oneida', leader: 'Her captain', x: 19, y: 8, hp: 80, order: UPRIVER },
     { id: 'u_varuna', side: 'union', type: 'gunboat', name: 'USS Varuna', leader: 'Cmdr. Charles Boggs', x: 20, y: 7, hp: 75, order: UPRIVER },
     { id: 'u_kineo', side: 'union', type: 'gunboat', name: 'USS Kineo, Katahdin and Wissahickon', leader: 'Gunboats', x: 20, y: 8, hp: 80, order: UPRIVER },
     // ---- Union: the big ships ----
-    { id: 'u_hartford', side: 'union', type: 'gunboat', name: 'USS Hartford', leader: 'Flag Officer David Farragut', x: 18, y: 9, hp: 100, order: UPRIVER },
-    { id: 'u_brooklyn', side: 'union', type: 'gunboat', name: 'USS Brooklyn', leader: 'Her captain', x: 19, y: 9, hp: 100, order: UPRIVER },
-    { id: 'u_richmond', side: 'union', type: 'gunboat', name: 'USS Richmond', leader: 'Capt. James Alden', x: 20, y: 9, hp: 100, order: UPRIVER },
+    { id: 'u_hartford', side: 'union', type: 'gunboat', name: 'USS Hartford', leader: 'Flag Officer David Farragut', x: 18, y: 9, order: UPRIVER },
+    { id: 'u_brooklyn', side: 'union', type: 'gunboat', name: 'USS Brooklyn', leader: 'Her captain', x: 19, y: 9, order: UPRIVER },
+    { id: 'u_richmond', side: 'union', type: 'gunboat', name: 'USS Richmond', leader: 'Capt. James Alden', x: 20, y: 9, order: UPRIVER },
     // ---- Union: the last division, Bell's ----
     { id: 'u_sciota', side: 'union', type: 'gunboat', name: 'USS Sciota and Iroquois', leader: 'Capt. Henry Bell', x: 21, y: 9, hp: 80, order: UPRIVER },
     { id: 'u_itasca', side: 'union', type: 'gunboat', name: 'USS Itasca, Pinola and Winona', leader: 'Gunboats', x: 21, y: 10, hp: 60, order: UPRIVER },
@@ -100,14 +100,14 @@ export const NEW_ORLEANS: Scenario = {
     { id: 'u_mortar2', side: 'union', type: 'gunboat', name: 'Mortar Schooners, 2nd Division', leader: 'Cmdr. David Dixon Porter', x: 18, y: 12, hp: 70 },
 
     // ---- Confederate: the forts ----
-    { id: 'c_jackson1', side: 'confederate', type: 'artillery', name: 'Fort Jackson, Barbette Guns', leader: 'Brig. Gen. Johnson Duncan', x: 13, y: 10, hp: 87, order: IN_THE_FORT },
-    { id: 'c_jackson2', side: 'confederate', type: 'artillery', name: 'Fort Jackson, Water Battery', leader: 'Louisiana artillery', x: 14, y: 11, hp: 60, order: IN_THE_FORT },
-    { id: 'c_jackson3', side: 'confederate', type: 'artillery', name: 'Fort Jackson, Casemate Guns', leader: 'Louisiana artillery', x: 11, y: 10, hp: 60, order: IN_THE_FORT },
-    { id: 'c_philip1', side: 'confederate', type: 'artillery', name: 'Fort St. Philip, Lower Battery', leader: 'Louisiana artillery', x: 13, y: 4, hp: 80, order: IN_THE_FORT },
-    { id: 'c_philip2', side: 'confederate', type: 'artillery', name: 'Fort St. Philip, Upper Battery', leader: 'Louisiana artillery', x: 10, y: 4, hp: 70, order: IN_THE_FORT },
+    { id: 'c_jackson1', side: 'confederate', type: 'artillery', name: 'Fort Jackson, Barbette Guns', leader: 'Brig. Gen. Johnson Duncan', x: 13, y: 10, hp: 85, under: 'flooded, and shelled for days by the mortars', order: IN_THE_FORT },
+    { id: 'c_jackson2', side: 'confederate', type: 'artillery', name: 'Fort Jackson, Water Battery', leader: 'Louisiana artillery', x: 14, y: 11, hp: 60, under: 'flooded, and shelled for days by the mortars', order: IN_THE_FORT },
+    { id: 'c_jackson3', side: 'confederate', type: 'artillery', name: 'Fort Jackson, Casemate Guns', leader: 'Louisiana artillery', x: 11, y: 10, hp: 60, under: 'flooded, and shelled for days by the mortars', order: IN_THE_FORT },
+    { id: 'c_philip1', side: 'confederate', type: 'artillery', name: 'Fort St. Philip, Lower Battery', leader: 'Louisiana artillery', x: 13, y: 4, hp: 80, under: 'many of its guns are old', order: IN_THE_FORT },
+    { id: 'c_philip2', side: 'confederate', type: 'artillery', name: 'Fort St. Philip, Upper Battery', leader: 'Louisiana artillery', x: 10, y: 4, hp: 70, under: 'many of its guns are old', order: IN_THE_FORT },
     // ---- Confederate: the navy ----
-    { id: 'c_louisiana', side: 'confederate', type: 'ironclad', name: 'CSS Louisiana', leader: 'Cmdr. Charles McIntosh', x: 9, y: 4, hp: 60 },
-    { id: 'c_manassas', side: 'confederate', type: 'ironclad', name: 'CSS Manassas', leader: 'Lt. Alexander Warley', x: 9, y: 6, hp: 70, order: { kind: 'attack' } },
+    { id: 'c_louisiana', side: 'confederate', type: 'ironclad', name: 'CSS Louisiana', leader: 'Cmdr. Charles McIntosh', x: 9, y: 4, hp: 60, under: "her engines don't work" },
+    { id: 'c_manassas', side: 'confederate', type: 'ironclad', name: 'CSS Manassas', leader: 'Lt. Alexander Warley', x: 9, y: 6, hp: 70, under: 'one gun, and thin iron', order: { kind: 'attack' } },
     { id: 'c_mcrae', side: 'confederate', type: 'gunboat', name: 'CSS McRae', leader: 'Lt. Thomas Huger', x: 7, y: 5, hp: 60, order: { kind: 'attack' } },
     { id: 'c_mosher', side: 'confederate', type: 'gunboat', name: 'Tug Mosher and Fire Raft', leader: 'Her captain', x: 12, y: 6, hp: 70, order: { kind: 'attack' } },
     // ---- Confederate: the state of Louisiana's navy, and the River Defense Fleet, which is nobody's ----
@@ -296,7 +296,7 @@ export const NEW_ORLEANS: Scenario = {
     },
     confederate: {
       text: 'Because General Grant was beaten at Shiloh, guns can be spared for the lower river: another battery stands on the bank above Fort Jackson.',
-      unit: { id: 'c_quarantine', side: 'confederate', type: 'artillery', name: 'Quarantine Battery', leader: 'Louisiana artillery', x: 6, y: 9, hp: 60, order: IN_THE_FORT },
+      unit: { id: 'c_quarantine', side: 'confederate', type: 'artillery', name: 'Quarantine Battery', leader: 'Louisiana artillery', x: 6, y: 9, hp: 60, under: 'a small battery', order: IN_THE_FORT },
     },
   },
 

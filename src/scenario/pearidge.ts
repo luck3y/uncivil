@@ -82,42 +82,42 @@ export const PEA_RIDGE: Scenario = {
   turnLimit: 12,
   turnLimitWinner: 'union',
   nights: [7],
-  routThreshold: { union: 0.1, confederate: 0.1 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [],
   contest: { ...TAVERN, name: 'Elkhorn Tavern' },
 
   units: [
     // ---- Union: Carr's Fourth Division ----
-    { id: 'u_weston', side: 'union', type: 'infantry', name: '24th Missouri (Weston)', leader: 'Maj. Eli Weston', x: 16, y: 5, hp: 60, order: tavern(1) },
+    { id: 'u_weston', side: 'union', type: 'infantry', name: '24th Missouri (Weston)', leader: 'Maj. Eli Weston', x: 16, y: 5, hp: 60, under: 'a single regiment or less', order: tavern(1) },
     { id: 'u_dodge', side: 'union', type: 'infantry', name: "Carr's 1st Brigade (Dodge)", leader: 'Col. Grenville Dodge', x: 14, y: 8, order: { kind: 'defend', x: 17, y: 6, radius: 2 } },
     { id: 'u_vandever', side: 'union', type: 'infantry', name: "Carr's 2nd Brigade (Vandever)", leader: 'Col. William Vandever', x: 12, y: 10, order: { kind: 'defend', x: 15, y: 5, radius: 2 } },
-    { id: 'u_jones', side: 'union', type: 'artillery', name: '1st Iowa Battery (Jones)', leader: 'Capt. Junius Jones', x: 15, y: 6, hp: 90, order: tavern(1) },
-    { id: 'u_mcconnell', side: 'union', type: 'cavalry', name: '3rd Illinois Cavalry (McConnell)', leader: 'Maj. John McConnell', x: 14, y: 7, hp: 65, order: tavern(3) },
+    { id: 'u_jones', side: 'union', type: 'artillery', name: '1st Iowa Battery (Jones)', leader: 'Capt. Junius Jones', x: 15, y: 6, order: tavern(1) },
+    { id: 'u_mcconnell', side: 'union', type: 'cavalry', name: '3rd Illinois Cavalry (McConnell)', leader: 'Maj. John McConnell', x: 14, y: 7, hp: 65, under: 'a single regiment or less', order: tavern(3) },
     // ---- Union: Osterhaus's First Division ----
-    { id: 'u_bussey', side: 'union', type: 'cavalry', name: '3rd Iowa Cavalry (Bussey)', leader: 'Col. Cyrus Bussey', x: 4, y: 7, hp: 70, order: { kind: 'hold', radius: 3 } },
-    { id: 'u_greusel', side: 'union', type: 'infantry', name: "Osterhaus's 2nd Brigade (Greusel)", leader: 'Col. Nicholas Greusel', x: 4, y: 9, hp: 95, order: firstDay(5, 8) },
-    { id: 'u_coler', side: 'union', type: 'infantry', name: "Osterhaus's 1st Brigade (Coler)", leader: 'Col. William Coler', x: 6, y: 11, hp: 90, order: firstDay(7, 9) },
-    { id: 'u_welfley', side: 'union', type: 'artillery', name: "Osterhaus's Guns (Welfley)", leader: 'Capt. Martin Welfley', x: 4, y: 10, hp: 95, order: firstDay(4, 9) },
+    { id: 'u_bussey', side: 'union', type: 'cavalry', name: '3rd Iowa Cavalry (Bussey)', leader: 'Col. Cyrus Bussey', x: 4, y: 7, hp: 70, under: 'a single regiment or less', order: { kind: 'hold', radius: 3 } },
+    { id: 'u_greusel', side: 'union', type: 'infantry', name: "Osterhaus's 2nd Brigade (Greusel)", leader: 'Col. Nicholas Greusel', x: 4, y: 9, order: firstDay(5, 8) },
+    { id: 'u_coler', side: 'union', type: 'infantry', name: "Osterhaus's 1st Brigade (Coler)", leader: 'Col. William Coler', x: 6, y: 11, order: firstDay(7, 9) },
+    { id: 'u_welfley', side: 'union', type: 'artillery', name: "Osterhaus's Guns (Welfley)", leader: 'Capt. Martin Welfley', x: 4, y: 10, order: firstDay(4, 9) },
     // ---- Union: Davis's Third Division ----
-    { id: 'u_white', side: 'union', type: 'infantry', name: "Davis's 2nd Brigade (White)", leader: 'Col. Julius White', x: 9, y: 12, hp: 95, order: firstDay(8, 8) },
+    { id: 'u_white', side: 'union', type: 'infantry', name: "Davis's 2nd Brigade (White)", leader: 'Col. Julius White', x: 9, y: 12, order: firstDay(8, 8) },
     { id: 'u_pattison', side: 'union', type: 'infantry', name: "Davis's 1st Brigade (Pattison)", leader: 'Col. Thomas Pattison', x: 10, y: 11, order: firstDay(10, 8) },
-    { id: 'u_davidson', side: 'union', type: 'artillery', name: "Davis's Guns (Davidson)", leader: 'Capt. Peter Davidson', x: 8, y: 12, hp: 95, order: firstDay(9, 9) },
+    { id: 'u_davidson', side: 'union', type: 'artillery', name: "Davis's Guns (Davidson)", leader: 'Capt. Peter Davidson', x: 8, y: 12, order: firstDay(9, 9) },
     // ---- Union: Asboth's Second Division ----
-    { id: 'u_schaefer', side: 'union', type: 'infantry', name: "Asboth's 1st Brigade (Schaefer)", leader: 'Col. Frederick Schaefer', x: 5, y: 12, hp: 90, order: tavern(2) },
+    { id: 'u_schaefer', side: 'union', type: 'infantry', name: "Asboth's 1st Brigade (Schaefer)", leader: 'Col. Frederick Schaefer', x: 5, y: 12, order: tavern(2) },
     { id: 'u_elbert', side: 'union', type: 'horse', name: 'Missouri Flying Battery (Elbert)', leader: 'Capt. Gustavus Elbert', x: 6, y: 12, hp: 80, order: tavern(2) },
-    { id: 'u_nemett', side: 'union', type: 'cavalry', name: '5th Missouri Cavalry (Nemett)', leader: 'Col. Joseph Nemett', x: 3, y: 12, hp: 65, order: { kind: 'defend', x: 12, y: 9, radius: 2, untilTurn: 7 } },
+    { id: 'u_nemett', side: 'union', type: 'cavalry', name: '5th Missouri Cavalry (Nemett)', leader: 'Col. Joseph Nemett', x: 3, y: 12, hp: 65, under: 'a single regiment or less', order: { kind: 'defend', x: 12, y: 9, radius: 2, untilTurn: 7 } },
 
     // ---- Confederate: Price's division, from the north ----
-    { id: 'c_little', side: 'confederate', type: 'infantry', name: '1st Missouri Brigade (Little)', leader: 'Col. Henry Little', x: 16, y: 1, hp: 90, order: tavern(2) },
-    { id: 'c_slack', side: 'confederate', type: 'infantry', name: '2nd Missouri Brigade (Slack)', leader: 'Brig. Gen. William Slack', x: 15, y: 1, hp: 75, order: tavern(2) },
-    { id: 'c_clark', side: 'confederate', type: 'infantry', name: "State Guard, 3rd Division (Clark)", leader: 'Col. John B. Clark Jr.', x: 17, y: 1, hp: 70, order: tavern(2) },
-    { id: 'c_wade', side: 'confederate', type: 'artillery', name: "Price's Guns (Wade)", leader: 'Capt. William Wade', x: 16, y: 0, hp: 75, order: tavern(2) },
-    { id: 'c_gates', side: 'confederate', type: 'cavalry', name: '1st Missouri Cavalry (Gates)', leader: 'Col. Elijah Gates', x: 18, y: 2, hp: 65, order: { kind: 'defend', x: 18, y: 7, radius: 3 } },
+    { id: 'c_little', side: 'confederate', type: 'infantry', name: '1st Missouri Brigade (Little)', leader: 'Col. Henry Little', x: 16, y: 1, order: tavern(2) },
+    { id: 'c_slack', side: 'confederate', type: 'infantry', name: '2nd Missouri Brigade (Slack)', leader: 'Brig. Gen. William Slack', x: 15, y: 1, order: tavern(2) },
+    { id: 'c_clark', side: 'confederate', type: 'infantry', name: "State Guard, 3rd Division (Clark)", leader: 'Col. John B. Clark Jr.', x: 17, y: 1, hp: 80, under: 'a division of a few hundred men', order: tavern(2) },
+    { id: 'c_wade', side: 'confederate', type: 'artillery', name: "Price's Guns (Wade)", leader: 'Capt. William Wade', x: 16, y: 0, order: tavern(2) },
+    { id: 'c_gates', side: 'confederate', type: 'cavalry', name: '1st Missouri Cavalry (Gates)', leader: 'Col. Elijah Gates', x: 18, y: 2, hp: 70, under: 'a single regiment or less', order: { kind: 'defend', x: 18, y: 7, radius: 3 } },
     // ---- Confederate: McCulloch's division, from the west ----
-    { id: 'c_hebert', side: 'confederate', type: 'infantry', name: "Hébert's Left (3rd Louisiana)", leader: 'Col. Louis Hébert', x: 2, y: 5, hp: 90, order: { kind: 'attack' } },
-    { id: 'c_greer', side: 'confederate', type: 'cavalry', name: "McIntosh's Texans (Greer)", leader: 'Col. Elkanah Greer', x: 3, y: 4, hp: 75, order: ADRIFT },
-    { id: 'c_stone', side: 'confederate', type: 'cavalry', name: "McIntosh's Texans (Stone)", leader: 'Col. B. Warren Stone', x: 2, y: 4, hp: 70, order: ADRIFT },
-    { id: 'c_watie', side: 'confederate', type: 'cavalry', name: '2nd Cherokee Mounted Rifles (Watie)', leader: 'Col. Stand Watie', x: 0, y: 6, hp: 65, order: ADRIFT },
+    { id: 'c_hebert', side: 'confederate', type: 'infantry', name: "Hébert's Left (3rd Louisiana)", leader: 'Col. Louis Hébert', x: 2, y: 5, order: { kind: 'attack' } },
+    { id: 'c_greer', side: 'confederate', type: 'cavalry', name: "McIntosh's Texans (Greer)", leader: 'Col. Elkanah Greer', x: 3, y: 4, order: ADRIFT },
+    { id: 'c_stone', side: 'confederate', type: 'cavalry', name: "McIntosh's Texans (Stone)", leader: 'Col. B. Warren Stone', x: 2, y: 4, hp: 80, under: 'a single regiment or less', order: ADRIFT },
+    { id: 'c_watie', side: 'confederate', type: 'cavalry', name: '2nd Cherokee Mounted Rifles (Watie)', leader: 'Col. Stand Watie', x: 0, y: 6, hp: 70, under: 'a single regiment or less', order: ADRIFT },
   ],
 
   reinforcements: [
@@ -125,32 +125,32 @@ export const PEA_RIDGE: Scenario = {
       turn: 2,
       side: 'confederate',
       units: [
-        { id: 'c_saunders', side: 'confederate', type: 'infantry', name: 'State Guard, 5th Division (Saunders)', leader: 'Col. James Saunders', x: 18, y: 0, hp: 65, order: { kind: 'defend', x: 18, y: 6, radius: 2 } },
-        { id: 'c_guibor', side: 'confederate', type: 'artillery', name: 'State Guard Guns (Guibor)', leader: 'Capt. Henry Guibor', x: 16, y: 0, hp: 75, order: tavern(2) },
+        { id: 'c_saunders', side: 'confederate', type: 'infantry', name: 'State Guard, 5th Division (Saunders)', leader: 'Col. James Saunders', x: 18, y: 0, hp: 70, under: 'a division of a few hundred men', order: { kind: 'defend', x: 18, y: 6, radius: 2 } },
+        { id: 'c_guibor', side: 'confederate', type: 'artillery', name: 'State Guard Guns (Guibor)', leader: 'Capt. Henry Guibor', x: 16, y: 0, order: tavern(2) },
       ],
     },
     {
       turn: 2,
       side: 'confederate',
       units: [
-        { id: 'c_mcnair', side: 'confederate', type: 'infantry', name: "Hébert's Right (McNair)", leader: 'Col. Evander McNair', x: 0, y: 5, hp: 85, order: { kind: 'attack', halt: { from: 5, until: 9 } } },
-        { id: 'c_good', side: 'confederate', type: 'artillery', name: "McCulloch's Guns (Good)", leader: 'Capt. John Good', x: 0, y: 6, hp: 80, order: { kind: 'attack', halt: { from: 5, until: 9 } } },
+        { id: 'c_mcnair', side: 'confederate', type: 'infantry', name: "Hébert's Right (McNair)", leader: 'Col. Evander McNair', x: 0, y: 5, order: { kind: 'attack', halt: { from: 5, until: 9 } } },
+        { id: 'c_good', side: 'confederate', type: 'artillery', name: "McCulloch's Guns (Good)", leader: 'Capt. John Good', x: 0, y: 6, order: { kind: 'attack', halt: { from: 5, until: 9 } } },
       ],
     },
     {
       turn: 3,
       side: 'confederate',
       units: [
-        { id: 'c_greene', side: 'confederate', type: 'infantry', name: '3rd Missouri Brigade (Greene)', leader: 'Col. Colton Greene', x: 15, y: 0, hp: 60, order: tavern(3) },
-        { id: 'c_rains', side: 'confederate', type: 'infantry', name: 'State Guard, 8th Division (Rains)', leader: 'Brig. Gen. James Rains', x: 14, y: 0, hp: 65, order: { kind: 'defend', x: 15, y: 5, radius: 2 } },
+        { id: 'c_greene', side: 'confederate', type: 'infantry', name: '3rd Missouri Brigade (Greene)', leader: 'Col. Colton Greene', x: 15, y: 0, order: tavern(3) },
+        { id: 'c_rains', side: 'confederate', type: 'infantry', name: 'State Guard, 8th Division (Rains)', leader: 'Brig. Gen. James Rains', x: 14, y: 0, hp: 70, under: 'a division of a few hundred men', order: { kind: 'defend', x: 15, y: 5, radius: 2 } },
       ],
     },
     {
       turn: 3,
       side: 'confederate',
       units: [
-        { id: 'c_drew', side: 'confederate', type: 'cavalry', name: '1st Cherokee Mounted Rifles (Drew)', leader: 'Col. John Drew', x: 0, y: 4, hp: 55, order: ADRIFT },
-        { id: 'c_embry', side: 'confederate', type: 'infantry', name: '2nd Arkansas Mounted Rifles (Embry)', leader: 'Col. Benjamin Embry', x: 0, y: 5, hp: 65, order: { kind: 'attack' } },
+        { id: 'c_drew', side: 'confederate', type: 'cavalry', name: '1st Cherokee Mounted Rifles (Drew)', leader: 'Col. John Drew', x: 0, y: 4, hp: 60, under: 'a single regiment or less', order: ADRIFT },
+        { id: 'c_embry', side: 'confederate', type: 'infantry', name: '2nd Arkansas Mounted Rifles (Embry)', leader: 'Col. Benjamin Embry', x: 0, y: 5, hp: 70, under: 'a single regiment or less', order: { kind: 'attack' } },
       ],
     },
   ],
@@ -180,16 +180,16 @@ export const PEA_RIDGE: Scenario = {
       'You have built a fine line of trenches at the bottom of the map, facing south. The Confederates have gone around it in the night, and are behind you, at the top.',
       "Maj. Gen. Sterling Price is coming down from the top right to Elkhorn Tavern. Col. Eugene Carr's division is on its way there, and is badly outnumbered.",
       "Brig. Gen. Ben McCulloch is on the Ford Road, on the left of the map, near Leetown. The divisions of Colonels Peter Osterhaus and Jefferson C. Davis can stop him, if they are quick. When he is beaten, bring everybody to the tavern.",
-      'VICTORY: If you hold Elkhorn Tavern after turn 12 (stand on it, or have more health within 2 tiles of it), or if you reduce the Confederate army below 10% of its strength, then you have won.',
-      'DEFEAT: If the Confederates hold the tavern at the end, or if your army falls below 10% of its strength, then you will lose.',
+      'VICTORY: If you hold Elkhorn Tavern after turn 12 (stand on it, or have more health within 2 tiles of it), or if you reduce the Confederate army below 20% of its strength, then you have won.',
+      'DEFEAT: If the Confederates hold the tavern at the end, or if your army falls below 20% of its strength, then you will lose.',
     ],
     confederate: [
       'You are Maj. Gen. Earl Van Dorn, and you command the Confederate army from an ambulance, with a fever. You have 16,000 men, who have marched for three days in the snow on very little food.',
       "You are behind the Yankees, across their only good road home. Maj. Gen. Sterling Price's Missourians are in Cross Timber Hollow, in the top right. Take Elkhorn Tavern with them, and keep it.",
       "Brig. Gen. Ben McCulloch's men from Texas, Arkansas and Louisiana, and Brig. Gen. Albert Pike's Cherokee regiments, are on the left of the map, on the other side of Big Mountain. They are to come along the Ford Road and meet you at the tavern.",
       'Do it today, if you can. By tomorrow the whole Union army will be at the tavern, with all of its guns.',
-      'VICTORY: If you hold Elkhorn Tavern after turn 12 (stand on it, or have more health within 2 tiles of it), or if you reduce the Union army below 10% of its strength, then you have won.',
-      'DEFEAT: If the Union holds the tavern at the end, or if your army falls below 10% of its strength, then you will lose.',
+      'VICTORY: If you hold Elkhorn Tavern after turn 12 (stand on it, or have more health within 2 tiles of it), or if you reduce the Union army below 20% of its strength, then you have won.',
+      'DEFEAT: If the Union holds the tavern at the end, or if your army falls below 20% of its strength, then you will lose.',
     ],
   },
 
@@ -344,11 +344,11 @@ export const PEA_RIDGE: Scenario = {
   edge: {
     union: {
       text: 'Because Fort Donelson was taken, the Confederates in the West have other things to think about, and the patrol that General Sigel sent off to the west is back in time: Major Joseph Conrad and his Missourians are at Leetown.',
-      unit: { id: 'u_conrad', side: 'union', type: 'infantry', name: "Sigel's Detachment (Conrad)", leader: 'Maj. Joseph Conrad', x: 5, y: 10, hp: 50, order: { kind: 'defend', x: 6, y: 9, radius: 2, untilTurn: 7 } },
+      unit: { id: 'u_conrad', side: 'union', type: 'infantry', name: "Sigel's Detachment (Conrad)", leader: 'Maj. Joseph Conrad', x: 5, y: 10, hp: 50, under: 'only a detachment', order: { kind: 'defend', x: 6, y: 9, radius: 2, untilTurn: 7 } },
     },
     confederate: {
       text: 'Because Fort Donelson held, more of the Indian Territory has made up its mind: Colonel Douglas Cooper and the Choctaw and Chickasaw regiment have caught up with General Pike.',
-      unit: { id: 'c_cooper', side: 'confederate', type: 'cavalry', name: '1st Choctaw and Chickasaw Mounted Rifles (Cooper)', leader: 'Col. Douglas Cooper', x: 1, y: 4, hp: 60, order: { kind: 'attack' } },
+      unit: { id: 'c_cooper', side: 'confederate', type: 'cavalry', name: '1st Choctaw and Chickasaw Mounted Rifles (Cooper)', leader: 'Col. Douglas Cooper', x: 1, y: 4, hp: 60, under: 'a single regiment or less', order: { kind: 'attack' } },
     },
   },
 

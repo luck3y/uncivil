@@ -117,16 +117,16 @@ export const FORT_SUMTER: Scenario = {
     // inside the fort
     { id: 'u_doubleday', side: 'union', type: 'artillery', name: 'First Shift', leader: 'Capt. Abner Doubleday', x: 10, y: 8 },
     { id: 'u_seymour', side: 'union', type: 'artillery', name: 'Second Shift', leader: 'Capt. Truman Seymour', x: 13, y: 6 },
-    { id: 'u_davis', side: 'union', type: 'artillery', name: 'Third Shift', leader: '1st Lt. Jefferson C. Davis', x: 12, y: 5, hp: 80 },
-    { id: 'u_foster', side: 'union', type: 'engineer', name: "Foster's Workmen", leader: 'Capt. John G. Foster', x: 10, y: 7, hp: 80 },
+    { id: 'u_davis', side: 'union', type: 'artillery', name: 'Third Shift', leader: '1st Lt. Jefferson C. Davis', x: 12, y: 5, hp: 80, under: 'only a few dozen men for the guns' },
+    { id: 'u_foster', side: 'union', type: 'engineer', name: "Foster's Workmen", leader: 'Capt. John G. Foster', x: 10, y: 7, hp: 80, under: 'workmen, not soldiers' },
     { id: 'u_hall', side: 'union', type: 'engineer', name: 'Fire Party', leader: '2nd Lt. Norman J. Hall', x: 12, y: 7, hp: 60 },
     // around it
     { id: 'c_johnson', side: 'confederate', type: 'mortar', name: 'Fort Johnson', leader: 'Capt. George S. James', x: 4, y: 8, hp: 80 },
     { id: 'c_moultrie', side: 'confederate', type: 'artillery', name: 'Fort Moultrie', leader: 'Lt. Col. Roswell S. Ripley', x: 15, y: 3 },
     { id: 'c_mortars', side: 'confederate', type: 'mortar', name: "Sullivan's Island Mortars", leader: 'Capt. James H. Hallonquist', x: 17, y: 3, hp: 80 },
-    { id: 'c_floating', side: 'confederate', type: 'ironclad', name: 'Floating Battery', leader: 'Capt. John R. Hamilton', x: 14, y: 3, hp: 60 },
+    { id: 'c_floating', side: 'confederate', type: 'ironclad', name: 'Floating Battery', leader: 'Capt. John R. Hamilton', x: 14, y: 3, hp: 60, under: 'a raft with a few guns' },
     { id: 'c_pleasant', side: 'confederate', type: 'mortar', name: 'Mount Pleasant Battery', leader: 'Capt. Robert Martin', x: 11, y: 1, hp: 50 },
-    { id: 'c_iron', side: 'confederate', type: 'artillery', name: 'Iron Battery', leader: 'Maj. Peter F. Stevens', x: 10, y: 12, hp: 90 },
+    { id: 'c_iron', side: 'confederate', type: 'artillery', name: 'Iron Battery', leader: 'Maj. Peter F. Stevens', x: 10, y: 12, hp: 90, under: 'only three guns' },
     { id: 'c_trapier', side: 'confederate', type: 'mortar', name: 'Trapier Battery', leader: 'Capt. J. Gadsden King', x: 12, y: 12, hp: 80 },
   ],
   reinforcements: [

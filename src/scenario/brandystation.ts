@@ -74,27 +74,27 @@ export const BRANDY_STATION: Scenario = {
   turnLimit: 14,
   turnLimitWinner: 'confederate',
   noRoutWhileWaiting: ['confederate'],
-  routThreshold: { union: 0.3, confederate: 0.2 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [],
   contest: { x: FLEETWOOD.x, y: FLEETWOOD.y, name: 'Fleetwood Hill' },
   nightfall: 'Night falls with Fleetwood Hill in Confederate hands.',
 
   units: [
     // ---- Union: Buford's wing, at Beverly's Ford ----
-    { id: 'u_davis', side: 'union', type: 'cavalry', name: '1st Brigade (Davis)', leader: 'Col. Benjamin F. Davis', x: 12, y: 0, hp: 78, order: { kind: 'defend', x: 11, y: 7, radius: 1 } },
-    { id: 'u_devin', side: 'union', type: 'cavalry', name: '2nd Brigade (Devin)', leader: 'Col. Thomas Devin', x: 11, y: 0, hp: 78, order: { kind: 'defend', x: 11, y: 6, radius: 1 } },
-    { id: 'u_whiting', side: 'union', type: 'cavalry', name: 'Reserve Brigade (Whiting)', leader: 'Maj. Charles J. Whiting', x: 13, y: 0, hp: 83, order: { kind: 'defend', x: 12, y: 5, radius: 2, untilTurn: 5 } },
-    { id: 'u_ames', side: 'union', type: 'infantry', name: "Ames's Brigade", leader: 'Brig. Gen. Adelbert Ames', x: 10, y: 0, hp: 83, order: { kind: 'defend', x: 12, y: 2, radius: 1, untilTurn: 10 } },
-    { id: 'u_robertson', side: 'union', type: 'horse', name: 'Horse Artillery, right wing', leader: 'Capt. James M. Robertson', x: 14, y: 0, hp: 83, order: { kind: 'defend', x: 12, y: 2, radius: 2, untilTurn: 6 } },
+    { id: 'u_davis', side: 'union', type: 'cavalry', name: '1st Brigade (Davis)', leader: 'Col. Benjamin F. Davis', x: 12, y: 0, order: { kind: 'defend', x: 11, y: 7, radius: 1 } },
+    { id: 'u_devin', side: 'union', type: 'cavalry', name: '2nd Brigade (Devin)', leader: 'Col. Thomas Devin', x: 11, y: 0, order: { kind: 'defend', x: 11, y: 6, radius: 1 } },
+    { id: 'u_whiting', side: 'union', type: 'cavalry', name: 'Reserve Brigade (Whiting)', leader: 'Maj. Charles J. Whiting', x: 13, y: 0, order: { kind: 'defend', x: 12, y: 5, radius: 2, untilTurn: 5 } },
+    { id: 'u_ames', side: 'union', type: 'infantry', name: "Ames's Brigade", leader: 'Brig. Gen. Adelbert Ames', x: 10, y: 0, order: { kind: 'defend', x: 12, y: 2, radius: 1, untilTurn: 10 } },
+    { id: 'u_robertson', side: 'union', type: 'horse', name: 'Horse Artillery, right wing', leader: 'Capt. James M. Robertson', x: 14, y: 0, hp: 80, order: { kind: 'defend', x: 12, y: 2, radius: 2, untilTurn: 6 } },
 
     // ---- Confederate: Stuart's cavalry in its camps ----
-    { id: 'c_jones', side: 'confederate', type: 'cavalry', name: "Jones's Brigade", leader: 'Brig. Gen. William E. Jones', x: 12, y: 3, hp: 100, order: { kind: 'attack' } },
-    { id: 'c_beckham', side: 'confederate', type: 'horse', name: 'Stuart Horse Artillery', leader: 'Maj. Robert F. Beckham', x: 13, y: 4, hp: 100, order: { kind: 'defend', x: 12, y: 5, radius: 2 } },
-    { id: 'c_whflee', side: 'confederate', type: 'cavalry', name: "W. H. F. Lee's Brigade", leader: 'Brig. Gen. W. H. F. "Rooney" Lee', x: 9, y: 4, hp: 100, order: { kind: 'defend', x: 9, y: 4, radius: 2 } },
-    { id: 'c_hampton', side: 'confederate', type: 'cavalry', name: "Hampton's Brigade", leader: 'Brig. Gen. Wade Hampton', x: 10, y: 9, hp: 100, order: { kind: 'attack' } },
-    { id: 'c_robertson', side: 'confederate', type: 'cavalry', name: "Robertson's Brigade", leader: 'Brig. Gen. Beverly H. Robertson', x: 16, y: 11, hp: 90, order: { kind: 'defend', x: 17, y: 12, radius: 2 } },
-    { id: 'c_butler', side: 'confederate', type: 'cavalry', name: '2nd South Carolina and 4th Virginia', leader: 'Col. M. Calbraith Butler', x: 9, y: 12, hp: 55, order: { kind: 'defend', x: 9, y: 12, radius: 2 } },
-    { id: 'c_carter', side: 'confederate', type: 'artillery', name: "Carter's Howitzer", leader: "Lt. John W. Carter, Chew's Battery", x: 11, y: 7, hp: 25, order: { kind: 'defend', x: 11, y: 7, radius: 0 } },
+    { id: 'c_jones', side: 'confederate', type: 'cavalry', name: "Jones's Brigade", leader: 'Brig. Gen. William E. Jones', x: 12, y: 3, order: { kind: 'attack' } },
+    { id: 'c_beckham', side: 'confederate', type: 'horse', name: 'Stuart Horse Artillery', leader: 'Maj. Robert F. Beckham', x: 13, y: 4, order: { kind: 'defend', x: 12, y: 5, radius: 2 } },
+    { id: 'c_whflee', side: 'confederate', type: 'cavalry', name: "W. H. F. Lee's Brigade", leader: 'Brig. Gen. W. H. F. "Rooney" Lee', x: 9, y: 4, order: { kind: 'defend', x: 9, y: 4, radius: 2 } },
+    { id: 'c_hampton', side: 'confederate', type: 'cavalry', name: "Hampton's Brigade", leader: 'Brig. Gen. Wade Hampton', x: 10, y: 9, order: { kind: 'attack' } },
+    { id: 'c_robertson', side: 'confederate', type: 'cavalry', name: "Robertson's Brigade", leader: 'Brig. Gen. Beverly H. Robertson', x: 16, y: 11, order: { kind: 'defend', x: 17, y: 12, radius: 2 } },
+    { id: 'c_butler', side: 'confederate', type: 'cavalry', name: '2nd South Carolina and 4th Virginia', leader: 'Col. M. Calbraith Butler', x: 9, y: 12, hp: 55, under: 'only two regiments', order: { kind: 'defend', x: 9, y: 12, radius: 2 } },
+    { id: 'c_carter', side: 'confederate', type: 'artillery', name: "Carter's Howitzer", leader: "Lt. John W. Carter, Chew's Battery", x: 11, y: 7, hp: 25, under: 'a single gun', order: { kind: 'defend', x: 11, y: 7, radius: 0 } },
     { id: 'c_signal', side: 'confederate', type: 'signal', name: 'Signal Station, Fleetwood Hill', leader: 'Capt. Richard Frayser', x: 11, y: 6, hp: 40, order: { kind: 'hold', radius: 0 } },
     // ---- both armies: the ambulances ----
     { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Cavalry Corps Ambulances', leader: 'Surg. George Pancoast', x: 9, y: 0, order: { kind: 'hold', radius: 2 } },
@@ -106,23 +106,23 @@ export const BRANDY_STATION: Scenario = {
       // Gregg's wing: gathering its scattered units at Kelly's Ford cost two hours
       turn: 3, side: 'union', from: 'east',
       units: [
-        { id: 'u_wyndham', side: 'union', type: 'cavalry', name: "Gregg's 1st Brigade (Wyndham)", leader: 'Col. Sir Percy Wyndham', x: 21, y: 11, hp: 73, order: { kind: 'defend', x: 11, y: 8, radius: 1 } },
-        { id: 'u_kilpatrick', side: 'union', type: 'cavalry', name: "Gregg's 2nd Brigade (Kilpatrick)", leader: 'Col. Judson Kilpatrick', x: 20, y: 11, hp: 73, order: { kind: 'defend', x: 12, y: 8, radius: 1 } },
-        { id: 'u_martin', side: 'union', type: 'horse', name: '6th New York Battery', leader: 'Capt. Joseph W. Martin', x: 20, y: 10, hp: 62, order: { kind: 'defend', x: 12, y: 9, radius: 2 } },
-        { id: 'u_russell', side: 'union', type: 'infantry', name: "Russell's Brigade", leader: 'Brig. Gen. David A. Russell', x: 21, y: 14, hp: 73, order: { kind: 'defend', x: 17, y: 12, radius: 2, untilTurn: 8 } },
+        { id: 'u_wyndham', side: 'union', type: 'cavalry', name: "Gregg's 1st Brigade (Wyndham)", leader: 'Col. Sir Percy Wyndham', x: 21, y: 11, order: { kind: 'defend', x: 11, y: 8, radius: 1 } },
+        { id: 'u_kilpatrick', side: 'union', type: 'cavalry', name: "Gregg's 2nd Brigade (Kilpatrick)", leader: 'Col. Judson Kilpatrick', x: 20, y: 11, order: { kind: 'defend', x: 12, y: 8, radius: 1 } },
+        { id: 'u_martin', side: 'union', type: 'horse', name: '6th New York Battery', leader: 'Capt. Joseph W. Martin', x: 20, y: 10, hp: 60, order: { kind: 'defend', x: 12, y: 9, radius: 2 } },
+        { id: 'u_russell', side: 'union', type: 'infantry', name: "Russell's Brigade", leader: 'Brig. Gen. David A. Russell', x: 21, y: 14, order: { kind: 'defend', x: 17, y: 12, radius: 2, untilTurn: 8 } },
       ],
     },
     {
       // Duffié's division lost its way to the ford
       turn: 4, side: 'union', from: 'east',
       units: [
-        { id: 'u_cesnola', side: 'union', type: 'cavalry', name: "Duffié's 1st Brigade (di Cesnola)", leader: 'Col. Luigi P. di Cesnola', x: 20, y: 13, hp: 57, order: { kind: 'defend', x: 8, y: 12, radius: 2, untilTurn: 9 } },
-        { id: 'u_igregg', side: 'union', type: 'cavalry', name: "Duffié's 2nd Brigade (J. I. Gregg)", leader: 'Col. J. Irvin Gregg', x: 21, y: 13, hp: 57, order: { kind: 'defend', x: 9, y: 12, radius: 2, untilTurn: 9 } },
+        { id: 'u_cesnola', side: 'union', type: 'cavalry', name: "Duffié's 1st Brigade (di Cesnola)", leader: 'Col. Luigi P. di Cesnola', x: 20, y: 13, order: { kind: 'defend', x: 8, y: 12, radius: 2, untilTurn: 9 } },
+        { id: 'u_igregg', side: 'union', type: 'cavalry', name: "Duffié's 2nd Brigade (J. I. Gregg)", leader: 'Col. J. Irvin Gregg', x: 21, y: 13, order: { kind: 'defend', x: 9, y: 12, radius: 2, untilTurn: 9 } },
       ],
     },
     {
       turn: 5, side: 'confederate', from: 'west',
-      units: [{ id: 'c_munford', side: 'confederate', type: 'cavalry', name: "Fitz Lee's Brigade (Munford)", leader: 'Col. Thomas T. Munford', x: 0, y: 4, hp: 100, order: { kind: 'attack' } }],
+      units: [{ id: 'c_munford', side: 'confederate', type: 'cavalry', name: "Fitz Lee's Brigade (Munford)", leader: 'Col. Thomas T. Munford', x: 0, y: 4, order: { kind: 'attack' } }],
     },
   ],
 
@@ -147,13 +147,13 @@ export const BRANDY_STATION: Scenario = {
       "Brig. Gen. John Buford's half of your force crosses the Rappahannock River at Beverly's Ford, at the top of the map. Brig. Gen. David Gregg's half arrives at Kelly's Ford, in the southeast, on turn 3, two hours late, and Colonel Alfred Duffié's division follows it on turn 4.",
       'The two halves should meet on Fleetwood Hill, in the middle of the map, behind the Confederate camps. Stuart has made it his headquarters.',
       'VICTORY: If you hold Fleetwood Hill at nightfall, after turn 14 (stand on it, or have more health within 2 tiles of it), or break the Confederate cavalry (reduce it below 20% strength), then you have won.',
-      'DEFEAT: If the Confederates hold Fleetwood Hill at nightfall, or you fall below 30% strength, then your corps must go back over the river and you will lose.',
+      'DEFEAT: If the Confederates hold Fleetwood Hill at nightfall, or you fall below 20% strength, then your corps must go back over the river and you will lose.',
     ],
     confederate: [
       "You are Maj. Gen. Jeb Stuart. Your cavalry is camped around Brandy Station, after parading for General Lee yesterday. At dawn, Yankees come out of the fog at Beverly's Ford, at the top of the map.",
       "A second Union column is crossing Kelly's Ford, in the southeast. Only Brig. Gen. Beverly Robertson's brigade watches that way, and Fleetwood Hill behind you has a single howitzer, a short cannon, on it.",
       "Brig. Gen. Fitzhugh Lee's brigade, led today by Colonel Thomas Munford, arrives from the west on turn 5.",
-      'VICTORY: If you hold Fleetwood Hill at nightfall, after turn 14 (stand on it, or have more health within 2 tiles of it), or break the Union corps (reduce it below 30% strength), then you have won.',
+      'VICTORY: If you hold Fleetwood Hill at nightfall, after turn 14 (stand on it, or have more health within 2 tiles of it), or break the Union corps (reduce it below 20% strength), then you have won.',
       'DEFEAT: If the Union holds Fleetwood Hill at nightfall, or you fall below 20% strength, then you will lose.',
     ],
   },
@@ -269,11 +269,11 @@ export const BRANDY_STATION: Scenario = {
   edge: {
     union: {
       text: "Because Port Hudson has fallen, the whole Mississippi is open, and Washington feels safe enough to lend horses: a brigade of General Julius Stahel's cavalry, which was left behind in the real war, rides with General Gregg.",
-      unit: { id: 'u_stahel', side: 'union', type: 'cavalry', name: "Stahel's Brigade", leader: 'Col. Othniel De Forest', x: 21, y: 12, hp: 73, order: { kind: 'defend', x: 12, y: 8, radius: 2 } },
+      unit: { id: 'u_stahel', side: 'union', type: 'cavalry', name: "Stahel's Brigade", leader: 'Col. Othniel De Forest', x: 21, y: 12, order: { kind: 'defend', x: 12, y: 8, radius: 2 } },
     },
     confederate: {
       text: "Because Port Hudson still holds, nobody asks General Lee for men, and he can call in more horsemen: General Albert Jenkins's brigade, which was still in the Shenandoah Valley in the real war, gets here in time.",
-      unit: { id: 'c_jenkins', side: 'confederate', type: 'cavalry', name: "Jenkins's Brigade", leader: 'Brig. Gen. Albert G. Jenkins', x: 0, y: 9, hp: 75, order: { kind: 'defend', x: 10, y: 9, radius: 3 } },
+      unit: { id: 'c_jenkins', side: 'confederate', type: 'cavalry', name: "Jenkins's Brigade", leader: 'Brig. Gen. Albert G. Jenkins', x: 0, y: 9, order: { kind: 'defend', x: 10, y: 9, radius: 3 } },
     },
   },
 

@@ -96,46 +96,46 @@ export const ISLAND_10: Scenario = {
   assault: 8,
   nightfall: 'The road to Tiptonville is still open, and the island is still in the way.',
   noRoutWhileWaiting: ['union'],
-  routThreshold: { union: 0.15, confederate: 0 },
+  routThreshold: { union: 0.2, confederate: 0 },
   objectives: [{ id: 'tiptonville', name: 'Tiptonville', x: 5, y: 13, owner: 'confederate', capturedBy: 'union' }],
 
   units: [
     // ---- Union: Foote's flotilla, above the island ----
     { id: 'u_carondelet', side: 'union', type: 'ironclad', name: 'USS Carondelet', leader: 'Cmdr. Henry Walke', x: 17, y: 4, hp: 90, order: post(3, 7, 1) },
     { id: 'u_pittsburg', side: 'union', type: 'ironclad', name: 'USS Pittsburg', leader: 'Lt. Egbert Thompson', x: 17, y: 2, hp: 85, order: post(3, 6, 1) },
-    { id: 'u_benton', side: 'union', type: 'ironclad', name: 'USS Benton', leader: 'Flag Officer Andrew Foote', x: 17, y: 1, hp: 100, order: above(17, 3) },
+    { id: 'u_benton', side: 'union', type: 'ironclad', name: 'USS Benton', leader: 'Flag Officer Andrew Foote', x: 17, y: 1, order: above(17, 3) },
     { id: 'u_moundcity', side: 'union', type: 'ironclad', name: 'USS Mound City', leader: 'Cmdr. Augustus Kilty', x: 16, y: 1, hp: 70, order: above(16, 2) },
     { id: 'u_stlouis', side: 'union', type: 'ironclad', name: 'USS St. Louis', leader: 'Lt. Leonard Paulding', x: 18, y: 1, hp: 70, order: above(18, 2) },
     { id: 'u_mortars', side: 'union', type: 'gunboat', name: 'Mortar Rafts', leader: 'Capt. Henry Maynadier', x: 16, y: 3, hp: 60 },
     // ---- Union: a landing party of the Flotilla Brigade ----
-    { id: 'u_roberts', side: 'union', type: 'infantry', name: '42nd Illinois (Roberts)', leader: 'Col. George Roberts', x: 20, y: 2, hp: 50, order: { kind: 'attack' } },
+    { id: 'u_roberts', side: 'union', type: 'infantry', name: '42nd Illinois (Roberts)', leader: 'Col. George Roberts', x: 20, y: 2, hp: 50, under: 'a small raiding party', order: { kind: 'attack' } },
     // ---- Union: the guns on the Missouri bank ----
-    { id: 'u_mower', side: 'union', type: 'artillery', name: 'Siege Train (Mower)', leader: 'Capt. Joseph Mower', x: 0, y: 8, hp: 80, order: { kind: 'hold', radius: 0 } },
-    { id: 'u_powell', side: 'union', type: 'artillery', name: "Plummer's Guns (Powell)", leader: 'Capt. Albert Powell', x: 0, y: 10, hp: 80, order: { kind: 'hold', radius: 0 } },
-    { id: 'u_bryner', side: 'union', type: 'infantry', name: "Plummer's 1st Brigade (Bryner)", leader: 'Col. John Bryner', x: 0, y: 7, hp: 70, order: { kind: 'hold', radius: 0 } },
+    { id: 'u_mower', side: 'union', type: 'artillery', name: 'Siege Train (Mower)', leader: 'Capt. Joseph Mower', x: 0, y: 8, order: { kind: 'hold', radius: 0 } },
+    { id: 'u_powell', side: 'union', type: 'artillery', name: "Plummer's Guns (Powell)", leader: 'Capt. Albert Powell', x: 0, y: 10, order: { kind: 'hold', radius: 0 } },
+    { id: 'u_bryner', side: 'union', type: 'infantry', name: "Plummer's 1st Brigade (Bryner)", leader: 'Col. John Bryner', x: 0, y: 7, order: { kind: 'hold', radius: 0 } },
 
     // ---- Confederate: the batteries ----
-    { id: 'c_rucker', side: 'confederate', type: 'artillery', name: 'The Redan (Rucker)', leader: 'Capt. Edmund Rucker', x: 19, y: 6, hp: 45, order: { kind: 'hold', radius: 0 } },
-    { id: 'c_jackson', side: 'confederate', type: 'artillery', name: 'Battery No. 2 (Jackson)', leader: 'Capt. Andrew Jackson Jr.', x: 19, y: 7, hp: 72, order: { kind: 'hold', radius: 0 } },
-    { id: 'c_humes', side: 'confederate', type: 'artillery', name: 'Island Batteries (Humes)', leader: 'Capt. William Humes', x: 15, y: 8, hp: 81, order: { kind: 'hold', radius: 0 } },
-    { id: 'c_hoadley', side: 'confederate', type: 'artillery', name: 'Island Batteries (Hoadley)', leader: 'Capt. Frederick Hoadley', x: 16, y: 8, hp: 72, order: { kind: 'hold', radius: 0 } },
-    { id: 'c_upton', side: 'confederate', type: 'artillery', name: 'Shore Battery (Upton)', leader: 'Tennessee artillery', x: 14, y: 10, hp: 72, order: { kind: 'hold', radius: 0 } },
-    { id: 'c_floating', side: 'confederate', type: 'gunboat', name: 'Floating Battery New Orleans', leader: 'Lt. Samuel Averett', x: 13, y: 8, hp: 63 },
+    { id: 'c_rucker', side: 'confederate', type: 'artillery', name: 'The Redan (Rucker)', leader: 'Capt. Edmund Rucker', x: 19, y: 6, hp: 55, under: 'half under water', order: { kind: 'hold', radius: 0 } },
+    { id: 'c_jackson', side: 'confederate', type: 'artillery', name: 'Battery No. 2 (Jackson)', leader: 'Capt. Andrew Jackson Jr.', x: 19, y: 7, order: { kind: 'hold', radius: 0 } },
+    { id: 'c_humes', side: 'confederate', type: 'artillery', name: 'Island Batteries (Humes)', leader: 'Capt. William Humes', x: 15, y: 8, order: { kind: 'hold', radius: 0 } },
+    { id: 'c_hoadley', side: 'confederate', type: 'artillery', name: 'Island Batteries (Hoadley)', leader: 'Capt. Frederick Hoadley', x: 16, y: 8, order: { kind: 'hold', radius: 0 } },
+    { id: 'c_upton', side: 'confederate', type: 'artillery', name: 'Shore Battery (Upton)', leader: 'Tennessee artillery', x: 14, y: 10, order: { kind: 'hold', radius: 0 } },
+    { id: 'c_floating', side: 'confederate', type: 'gunboat', name: 'Floating Battery New Orleans', leader: 'Lt. Samuel Averett', x: 13, y: 8, hp: 70, under: 'a floating dock with guns on it' },
     // ---- Confederate: Hollins's gunboats, below ----
-    { id: 'c_mcrae', side: 'confederate', type: 'gunboat', name: 'CSS McRae', leader: 'Lt. Thomas Huger', x: 2, y: 10, hp: 72, order: BLOCK },
-    { id: 'c_polk', side: 'confederate', type: 'gunboat', name: 'CSS General Polk', leader: 'Lt. Cmdr. J. H. Carter', x: 3, y: 9, hp: 63, order: BLOCK },
+    { id: 'c_mcrae', side: 'confederate', type: 'gunboat', name: 'CSS McRae', leader: 'Lt. Thomas Huger', x: 2, y: 10, hp: 80, order: BLOCK },
+    { id: 'c_polk', side: 'confederate', type: 'gunboat', name: 'CSS General Polk', leader: 'Lt. Cmdr. J. H. Carter', x: 3, y: 9, hp: 70, order: BLOCK },
     // ---- Confederate: Walker's brigade ----
-    { id: 'c_steedman', side: 'confederate', type: 'infantry', name: '1st Alabama (Steedman)', leader: 'Col. Isaiah Steedman', x: 17, y: 10, hp: 81, order: guard(17, 10) },
-    { id: 'c_clark', side: 'confederate', type: 'infantry', name: '46th Tennessee (Clark)', leader: 'Col. John Clark', x: 19, y: 10, hp: 68, order: guard(19, 10) },
-    { id: 'c_baker', side: 'confederate', type: 'infantry', name: '1st Ala., Tenn. & Miss. (Baker)', leader: 'Col. Alpheus Baker', x: 12, y: 10, hp: 76, order: guard(12, 11) },
-    { id: 'c_henderson', side: 'confederate', type: 'infantry', name: '40th Tennessee (Henderson)', leader: 'Lt. Col. C. C. Henderson', x: 5, y: 9, hp: 72, order: post(5, 8, 1) },
+    { id: 'c_steedman', side: 'confederate', type: 'infantry', name: '1st Alabama (Steedman)', leader: 'Col. Isaiah Steedman', x: 17, y: 10, order: guard(17, 10) },
+    { id: 'c_clark', side: 'confederate', type: 'infantry', name: '46th Tennessee (Clark)', leader: 'Col. John Clark', x: 19, y: 10, order: guard(19, 10) },
+    { id: 'c_baker', side: 'confederate', type: 'infantry', name: '1st Ala., Tenn. & Miss. (Baker)', leader: 'Col. Alpheus Baker', x: 12, y: 10, order: guard(12, 11) },
+    { id: 'c_henderson', side: 'confederate', type: 'infantry', name: '40th Tennessee (Henderson)', leader: 'Lt. Col. C. C. Henderson', x: 5, y: 9, order: post(5, 8, 1) },
     // ---- Confederate: Gantt's brigade ----
-    { id: 'c_smith', side: 'confederate', type: 'infantry', name: '11th Arkansas (Smith)', leader: 'Col. Jabez Smith', x: 9, y: 11, hp: 76, order: guard(9, 11) },
-    { id: 'c_cook', side: 'confederate', type: 'infantry', name: '12th Arkansas (Cook)', leader: 'Lt. Col. W. D. S. Cook', x: 7, y: 11, hp: 76, order: guard(7, 11) },
-    { id: 'c_brown', side: 'confederate', type: 'infantry', name: '55th Tennessee (Brown)', leader: 'Col. Alexander Brown', x: 5, y: 13, hp: 72, order: post(5, 13) },
-    { id: 'c_stewart', side: 'confederate', type: 'artillery', name: "Stewart's Battery", leader: 'Capt. J. W. Stewart', x: 6, y: 12, hp: 72, order: post(6, 12, 1) },
+    { id: 'c_smith', side: 'confederate', type: 'infantry', name: '11th Arkansas (Smith)', leader: 'Col. Jabez Smith', x: 9, y: 11, order: guard(9, 11) },
+    { id: 'c_cook', side: 'confederate', type: 'infantry', name: '12th Arkansas (Cook)', leader: 'Lt. Col. W. D. S. Cook', x: 7, y: 11, order: guard(7, 11) },
+    { id: 'c_brown', side: 'confederate', type: 'infantry', name: '55th Tennessee (Brown)', leader: 'Col. Alexander Brown', x: 5, y: 13, order: post(5, 13) },
+    { id: 'c_stewart', side: 'confederate', type: 'artillery', name: "Stewart's Battery", leader: 'Capt. J. W. Stewart', x: 6, y: 12, order: post(6, 12, 1) },
     // ---- Confederate: cavalry on the road ----
-    { id: 'c_hudson', side: 'confederate', type: 'cavalry', name: "Hudson's Mississippi Squadron", leader: 'Captain Hudson', x: 6, y: 10, hp: 45, order: { kind: 'defend', x: 6, y: 9, radius: 3 } },
+    { id: 'c_hudson', side: 'confederate', type: 'cavalry', name: "Hudson's Mississippi Squadron", leader: 'Captain Hudson', x: 6, y: 10, hp: 55, under: 'a single squadron', order: { kind: 'defend', x: 6, y: 9, radius: 3 } },
   ],
 
   // Pope's army crosses once a gunboat is at the landing. In history Paine's division was first over.
@@ -143,25 +143,25 @@ export const ISLAND_10: Scenario = {
     {
       turn: 5, side: 'union', from: 'west', ferry: across(1),
       units: [
-        { id: 'u_morgan', side: 'union', type: 'infantry', name: "Paine's 1st Brigade (Morgan)", leader: 'Col. James Morgan', x: 4, y: 7, hp: 75 },
-        { id: 'u_cumming', side: 'union', type: 'infantry', name: "Paine's 2nd Brigade (Cumming)", leader: 'Col. Gilbert Cumming', x: 4, y: 6, hp: 75 },
+        { id: 'u_morgan', side: 'union', type: 'infantry', name: "Paine's 1st Brigade (Morgan)", leader: 'Col. James Morgan', x: 4, y: 7 },
+        { id: 'u_cumming', side: 'union', type: 'infantry', name: "Paine's 2nd Brigade (Cumming)", leader: 'Col. Gilbert Cumming', x: 4, y: 6 },
         { id: 'u_matteson', side: 'union', type: 'sharpshooter', name: '64th Illinois Sharpshooters', leader: 'Maj. F. W. Matteson', x: 5, y: 6, hp: 60 },
       ],
     },
     {
       turn: 6, side: 'union', from: 'west', ferry: across(2),
       units: [
-        { id: 'u_groesbeck', side: 'union', type: 'infantry', name: "Stanley's 1st Brigade (Groesbeck)", leader: 'Col. John Groesbeck', x: 4, y: 5, hp: 75 },
-        { id: 'u_kirbysmith', side: 'union', type: 'infantry', name: "Stanley's 2nd Brigade (J. L. K. Smith)", leader: 'Col. J. L. Kirby Smith', x: 5, y: 5, hp: 75 },
-        { id: 'u_worthington', side: 'union', type: 'infantry', name: "Hamilton's 1st Brigade (Worthington)", leader: 'Col. William Worthington', x: 4, y: 7, hp: 70 },
-        { id: 'u_sands', side: 'union', type: 'artillery', name: '11th Ohio Battery (Sands)', leader: 'Capt. Frank Sands', x: 6, y: 6, hp: 70 },
+        { id: 'u_groesbeck', side: 'union', type: 'infantry', name: "Stanley's 1st Brigade (Groesbeck)", leader: 'Col. John Groesbeck', x: 4, y: 5 },
+        { id: 'u_kirbysmith', side: 'union', type: 'infantry', name: "Stanley's 2nd Brigade (J. L. K. Smith)", leader: 'Col. J. L. Kirby Smith', x: 5, y: 5 },
+        { id: 'u_worthington', side: 'union', type: 'infantry', name: "Hamilton's 1st Brigade (Worthington)", leader: 'Col. William Worthington', x: 4, y: 7 },
+        { id: 'u_sands', side: 'union', type: 'artillery', name: '11th Ohio Battery (Sands)', leader: 'Capt. Frank Sands', x: 6, y: 6 },
       ],
     },
     {
       turn: 7, side: 'union', from: 'west', ferry: across(3),
       units: [
-        { id: 'u_perczel', side: 'union', type: 'infantry', name: "Hamilton's 2nd Brigade (Perczel)", leader: 'Col. Miklós Perczel', x: 4, y: 6, hp: 70 },
-        { id: 'u_michigan', side: 'union', type: 'cavalry', name: 'Michigan Cavalry (Granger)', leader: 'Brig. Gen. Gordon Granger', x: 5, y: 6, hp: 75 },
+        { id: 'u_perczel', side: 'union', type: 'infantry', name: "Hamilton's 2nd Brigade (Perczel)", leader: 'Col. Miklós Perczel', x: 4, y: 6 },
+        { id: 'u_michigan', side: 'union', type: 'cavalry', name: 'Michigan Cavalry (Granger)', leader: 'Brig. Gen. Gordon Granger', x: 5, y: 6 },
       ],
     },
     { turn: 6, side: 'union', units: [{ id: 'u_bissell', side: 'union', type: 'engineer', name: 'Engineer Regiment of the West', leader: 'Col. Josiah Bissell', x: 4, y: 8, hp: 60 }] },
@@ -193,7 +193,7 @@ export const ISLAND_10: Scenario = {
       'It is dark until the end of turn 5. Until then, fire from more than one tile away does 40% less damage. Keep to the far side of the river from the batteries, and do not stop to argue with them.',
       "The Carondelet and the Pittsburg have coal barges and hay bales tied to their sides, and take 20% less damage. Flag Officer George Hollins's wooden Confederate gunboats are waiting below the island.",
       'VICTORY: If you capture Tiptonville, at the bottom left, with infantry (it takes two or more turns), then you have won. The garrison has nowhere to run, and will not break.',
-      'DEFEAT: If you fail to win within 20 turns, or if your force falls below 15% of its strength once your whole army is across, then you will lose.',
+      'DEFEAT: If you fail to win within 20 turns, or if your force falls below 20% of its strength once your whole army is across, then you will lose.',
     ],
     confederate: [
       'You are Brig. Gen. William Mackall, and you command Island No. 10 and the land in the bend of the river behind it. You have held the job for a few days, and it came with the previous owner\'s mistakes.',
@@ -201,7 +201,7 @@ export const ISLAND_10: Scenario = {
       'Sink the Union gunboats as they pass your batteries. It is dark until the end of turn 5, and until then fire from more than one tile away does 40% less damage.',
       "Flag Officer George Hollins's gunboats are wood, and most of the enemy's are covered in iron. The floating battery is moored below the island.",
       'If the Union army does get across, there is one road out, and Tiptonville, at the bottom left, is on it. Guard it with infantry. Behind you is Reelfoot Lake, which has trees in it and no bridge.',
-      'VICTORY: If you still hold Tiptonville after 20 turns, or if you reduce the Union army below 15% of its strength once all of it is across, then you have won.',
+      'VICTORY: If you still hold Tiptonville after 20 turns, or if you reduce the Union army below 20% of its strength once all of it is across, then you have won.',
       'DEFEAT: If the Union army captures Tiptonville, then you are cut off and you will lose. There is nowhere to run, so your men will not break.',
     ],
   },
@@ -314,7 +314,7 @@ export const ISLAND_10: Scenario = {
     },
     confederate: {
       text: 'Because the way to the gold fields of Colorado is open, nobody dares to call the river squadron away from the Mississippi: the Livingston stays below the island with the others.',
-      unit: { id: 'c_livingston', side: 'confederate', type: 'gunboat', name: 'CSS Livingston', leader: 'Cmdr. R. F. Pinkney', x: 2, y: 14, hp: 54, order: post(2, 10, 2) },
+      unit: { id: 'c_livingston', side: 'confederate', type: 'gunboat', name: 'CSS Livingston', leader: 'Cmdr. R. F. Pinkney', x: 2, y: 14, hp: 60, order: post(2, 10, 2) },
     },
   },
 

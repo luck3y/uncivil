@@ -74,36 +74,36 @@ export const FORT_SANDERS: Scenario = {
   turnLimitWinner: 'union',
   noRoutWhileWaiting: ['confederate'],
   dark: { until: 3, cut: 0.4 },
-  routThreshold: { union: 0.25, confederate: 0.3 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [{ id: 'sanders', name: 'Fort Sanders', x: 10, y: 7, owner: 'union', capturedBy: 'confederate' }],
   nightfall: 'General Longstreet has called off the attack. Fort Sanders has held, and so has Knoxville.',
 
   units: [
     // ---- Confederate: Wofford's brigade, under Ruff, on the left ----
-    { id: 'c_16ga', side: 'confederate', type: 'infantry', name: '16th Georgia', leader: 'Col. Henry P. Thomas', x: 7, y: 1, hp: 69 },
-    { id: 'c_18ga', side: 'confederate', type: 'infantry', name: '18th Georgia', leader: 'Col. Solon Ruff', x: 8, y: 1, hp: 65 },
-    { id: 'c_phillips', side: 'confederate', type: 'infantry', name: "Phillips's Georgia Legion", leader: 'Maj. Joseph Hamilton', x: 9, y: 0, hp: 65 },
-    { id: 'c_cobb', side: 'confederate', type: 'infantry', name: "Cobb's Georgia Legion", leader: 'Lt. Col. Luther Glenn', x: 8, y: 0, hp: 65 },
+    { id: 'c_16ga', side: 'confederate', type: 'infantry', name: '16th Georgia', leader: 'Col. Henry P. Thomas', x: 7, y: 1 },
+    { id: 'c_18ga', side: 'confederate', type: 'infantry', name: '18th Georgia', leader: 'Col. Solon Ruff', x: 8, y: 1 },
+    { id: 'c_phillips', side: 'confederate', type: 'infantry', name: "Phillips's Georgia Legion", leader: 'Maj. Joseph Hamilton', x: 9, y: 0 },
+    { id: 'c_cobb', side: 'confederate', type: 'infantry', name: "Cobb's Georgia Legion", leader: 'Lt. Col. Luther Glenn', x: 8, y: 0 },
     { id: 'c_3gass', side: 'confederate', type: 'sharpshooter', name: '3rd Georgia Sharpshooters', leader: 'Lt. Col. Nathan Hutchins', x: 6, y: 2, hp: 60 },
     // ---- Confederate: Humphreys's brigade, on the right ----
-    { id: 'c_13ms', side: 'confederate', type: 'infantry', name: '13th Mississippi', leader: 'Col. Kennon McElroy', x: 3, y: 5, hp: 69 },
-    { id: 'c_17ms', side: 'confederate', type: 'infantry', name: '17th Mississippi', leader: 'Lt. Col. John Fiser', x: 3, y: 6, hp: 69 },
-    { id: 'c_18ms', side: 'confederate', type: 'infantry', name: '18th Mississippi', leader: 'Capt. J. M. Adams', x: 2, y: 5, hp: 62 },
-    { id: 'c_21ms', side: 'confederate', type: 'infantry', name: '21st Mississippi', leader: 'Col. William Brandon', x: 2, y: 6, hp: 62 },
+    { id: 'c_13ms', side: 'confederate', type: 'infantry', name: '13th Mississippi', leader: 'Col. Kennon McElroy', x: 3, y: 5 },
+    { id: 'c_17ms', side: 'confederate', type: 'infantry', name: '17th Mississippi', leader: 'Lt. Col. John Fiser', x: 3, y: 6 },
+    { id: 'c_18ms', side: 'confederate', type: 'infantry', name: '18th Mississippi', leader: 'Capt. J. M. Adams', x: 2, y: 5 },
+    { id: 'c_21ms', side: 'confederate', type: 'infantry', name: '21st Mississippi', leader: 'Col. William Brandon', x: 2, y: 6 },
     // ---- Confederate: the guns ----
-    { id: 'c_parker', side: 'confederate', type: 'artillery', name: "Alexander's Artillery, Left Battery", leader: 'Lt. Col. E. Porter Alexander', x: 4, y: 1, hp: 60, order: guard(4, 2, 1) },
-    { id: 'c_moody', side: 'confederate', type: 'artillery', name: "Alexander's Artillery, Right Battery", leader: 'Maj. Frank Huger', x: 1, y: 8, hp: 60, order: guard(3, 8, 1) },
+    { id: 'c_parker', side: 'confederate', type: 'artillery', name: "Alexander's Artillery, Left Battery", leader: 'Lt. Col. E. Porter Alexander', x: 4, y: 1, order: guard(4, 2, 1) },
+    { id: 'c_moody', side: 'confederate', type: 'artillery', name: "Alexander's Artillery, Right Battery", leader: 'Maj. Frank Huger', x: 1, y: 8, order: guard(3, 8, 1) },
 
     // ---- Union: the garrison ----
-    { id: 'u_79right', side: 'union', type: 'infantry', name: '79th New York Highlanders, Right Companies', leader: 'Capt. William Montgomery', x: 8, y: 5, hp: 90, order: guard(8, 5) },
-    { id: 'u_79left', side: 'union', type: 'infantry', name: '79th New York Highlanders, Left Companies', leader: 'Sgt. Francis Judge', x: 7, y: 7, hp: 90, order: guard(7, 7) },
-    { id: 'u_benjamin', side: 'union', type: 'artillery', name: "Benjamin's Battery, 2nd U.S. Artillery", leader: 'Lt. Samuel Benjamin', x: 7, y: 5, hp: 90, order: guard(7, 5) },
-    { id: 'u_buckley', side: 'union', type: 'artillery', name: "Buckley's Battery, 1st Rhode Island Artillery", leader: 'Capt. William Buckley', x: 10, y: 5, hp: 85, order: guard(10, 5) },
-    { id: 'u_17mi', side: 'union', type: 'infantry', name: '17th Michigan, Four Companies', leader: 'Lt. Col. Frederick Swift', x: 9, y: 7, hp: 70, order: guard(9, 7, 2) },
-    { id: 'u_2mi', side: 'union', type: 'infantry', name: '2nd Michigan', leader: 'Capt. John Boughton', x: 7, y: 9, hp: 70, order: guard(7, 9) },
+    { id: 'u_79right', side: 'union', type: 'infantry', name: '79th New York Highlanders, Right Companies', leader: 'Capt. William Montgomery', x: 8, y: 5, order: guard(8, 5) },
+    { id: 'u_79left', side: 'union', type: 'infantry', name: '79th New York Highlanders, Left Companies', leader: 'Sgt. Francis Judge', x: 7, y: 7, order: guard(7, 7) },
+    { id: 'u_benjamin', side: 'union', type: 'artillery', name: "Benjamin's Battery, 2nd U.S. Artillery", leader: 'Lt. Samuel Benjamin', x: 7, y: 5, order: guard(7, 5) },
+    { id: 'u_buckley', side: 'union', type: 'artillery', name: "Buckley's Battery, 1st Rhode Island Artillery", leader: 'Capt. William Buckley', x: 10, y: 5, order: guard(10, 5) },
+    { id: 'u_17mi', side: 'union', type: 'infantry', name: '17th Michigan, Four Companies', leader: 'Lt. Col. Frederick Swift', x: 9, y: 7, hp: 80, under: 'only four companies', order: guard(9, 7, 2) },
+    { id: 'u_2mi', side: 'union', type: 'infantry', name: '2nd Michigan', leader: 'Capt. John Boughton', x: 7, y: 9, order: guard(7, 9) },
     // ---- Union: the lines on both sides of it ----
-    { id: 'u_100pa', side: 'union', type: 'infantry', name: '100th Pennsylvania', leader: 'Lt. Col. Matthew Dawson', x: 14, y: 5, hp: 75, order: line(14, 5) },
-    { id: 'u_11nh', side: 'union', type: 'infantry', name: '11th New Hampshire', leader: 'Lt. Col. Moses Collins', x: 11, y: 11, hp: 75, order: line(11, 11) },
+    { id: 'u_100pa', side: 'union', type: 'infantry', name: '100th Pennsylvania', leader: 'Lt. Col. Matthew Dawson', x: 14, y: 5, order: line(14, 5) },
+    { id: 'u_11nh', side: 'union', type: 'infantry', name: '11th New Hampshire', leader: 'Lt. Col. Moses Collins', x: 11, y: 11, order: line(11, 11) },
     { id: 'u_poe', side: 'union', type: 'engineer', name: "Poe's Engineers", leader: 'Capt. Orlando Poe', x: 13, y: 7, hp: 60, order: guard(13, 5, 0) },
   ],
 
@@ -111,26 +111,26 @@ export const FORT_SANDERS: Scenario = {
     {
       turn: 3, side: 'confederate',
       units: [
-        { id: 'c_51ga', side: 'confederate', type: 'infantry', name: '51st Georgia', leader: 'Lt. Col. Edward Ball', x: 4, y: 0, hp: 64 },
-        { id: 'c_53ga', side: 'confederate', type: 'infantry', name: '53rd Georgia', leader: 'Col. James Simms', x: 5, y: 0, hp: 64 },
-        { id: 'c_10ga', side: 'confederate', type: 'infantry', name: '10th and 50th Georgia', leader: 'Lt. Col. Willis Holt', x: 0, y: 6, hp: 64 },
+        { id: 'c_51ga', side: 'confederate', type: 'infantry', name: '51st Georgia', leader: 'Lt. Col. Edward Ball', x: 4, y: 0 },
+        { id: 'c_53ga', side: 'confederate', type: 'infantry', name: '53rd Georgia', leader: 'Col. James Simms', x: 5, y: 0 },
+        { id: 'c_10ga', side: 'confederate', type: 'infantry', name: '10th and 50th Georgia', leader: 'Lt. Col. Willis Holt', x: 0, y: 6 },
       ],
     },
     {
       turn: 4, side: 'union',
-      units: [{ id: 'u_29ma', side: 'union', type: 'infantry', name: '29th Massachusetts', leader: 'Maj. Charles Chipman', x: 19, y: 8, hp: 80, order: { kind: 'defend', x: 10, y: 7, radius: 2 } }],
+      units: [{ id: 'u_29ma', side: 'union', type: 'infantry', name: '29th Massachusetts', leader: 'Maj. Charles Chipman', x: 19, y: 8, order: { kind: 'defend', x: 10, y: 7, radius: 2 } }],
     },
     {
       turn: 5, side: 'confederate',
       units: [
-        { id: 'c_8ga', side: 'confederate', type: 'infantry', name: '7th and 8th Georgia', leader: 'Col. John Towers', x: 11, y: 0, hp: 64 },
-        { id: 'c_11ga', side: 'confederate', type: 'infantry', name: '9th and 11th Georgia', leader: 'Col. Francis Little', x: 12, y: 0, hp: 64 },
-        { id: 'c_59ga', side: 'confederate', type: 'infantry', name: '59th Georgia', leader: 'Lt. Col. Bolivar Gee', x: 13, y: 0, hp: 57 },
+        { id: 'c_8ga', side: 'confederate', type: 'infantry', name: '7th and 8th Georgia', leader: 'Col. John Towers', x: 11, y: 0 },
+        { id: 'c_11ga', side: 'confederate', type: 'infantry', name: '9th and 11th Georgia', leader: 'Col. Francis Little', x: 12, y: 0 },
+        { id: 'c_59ga', side: 'confederate', type: 'infantry', name: '59th Georgia', leader: 'Lt. Col. Bolivar Gee', x: 13, y: 0 },
       ],
     },
     {
       turn: 6, side: 'union',
-      units: [{ id: 'u_20mi', side: 'union', type: 'infantry', name: '20th Michigan', leader: 'Maj. Byron Cutcheon', x: 19, y: 7, hp: 75, order: { kind: 'defend', x: 10, y: 7, radius: 2 } }],
+      units: [{ id: 'u_20mi', side: 'union', type: 'infantry', name: '20th Michigan', leader: 'Maj. Byron Cutcheon', x: 19, y: 7, order: { kind: 'defend', x: 10, y: 7, radius: 2 } }],
     },
   ],
 
@@ -156,8 +156,8 @@ export const FORT_SANDERS: Scenario = {
       'Wire takes 2 moves to cross, and so does the ditch. Anyone down in the ditch takes 30% more damage from anyone who is not, and anyone caught in the wire 10% more. Guns cannot cross either.',
       'It is foggy and hardly light. Through turn 3, fire from more than one tile away does 40% less damage.',
       'Keep men on the wall, and some behind it. The 29th Massachusetts comes on turn 4 and the 20th Michigan on turn 6. More Confederates are coming too.',
-      'VICTORY: If you still hold Fort Sanders at the end of turn 11, or if you reduce the Confederates below 30% of their strength after turn 5, then you have won.',
-      'DEFEAT: If you lose Fort Sanders, or if your force falls below 25% of its strength, then Knoxville is open and you will lose.',
+      'VICTORY: If you still hold Fort Sanders at the end of turn 11, or if you reduce the Confederates below 20% of their strength after turn 5, then you have won.',
+      'DEFEAT: If you lose Fort Sanders, or if your force falls below 20% of its strength, then Knoxville is open and you will lose.',
     ],
     confederate: [
       'You are Maj. Gen. Lafayette McLaws, and you command the attack on Fort Sanders. If you capture it, Knoxville falls with it. Lt. Gen. James Longstreet, your commander, has looked at its ditch through his field glasses and says that it is nothing much.',
@@ -165,8 +165,8 @@ export const FORT_SANDERS: Scenario = {
       'There is telegraph wire in front of the ditch. It takes 2 moves to cross, and so does the ditch. Anyone caught in the wire takes 10% more damage, and anyone down in the ditch 30% more, so do not stop there to think.',
       'It is foggy and hardly light. Through turn 3, fire from more than one tile away does 40% less damage. Use it.',
       'Attack the top left corner of the fort and climb in together. The trenches beside the fort have fewer men in them, and the fort is open at the back.',
-      'VICTORY: If you capture Fort Sanders with infantry (it takes two or more turns) by the end of turn 11, or if you reduce the Union force below 25% of its strength, then you have won.',
-      'DEFEAT: If you have not captured the fort by then, or if your force falls below 30% of its strength after turn 5, then you will lose.',
+      'VICTORY: If you capture Fort Sanders with infantry (it takes two or more turns) by the end of turn 11, or if you reduce the Union force below 20% of its strength, then you have won.',
+      'DEFEAT: If you have not captured the fort by then, or if your force falls below 20% of its strength after turn 5, then you will lose.',
     ],
   },
 
@@ -300,11 +300,11 @@ export const FORT_SANDERS: Scenario = {
   edge: {
     union: {
       text: 'Because Chattanooga is saved, and General Sherman is on his way with 25,000 men, General Burnside does not have to keep a reserve in the town: the 36th Massachusetts is in the line from the start.',
-      unit: { id: 'u_36ma', side: 'union', type: 'infantry', name: '36th Massachusetts', leader: 'Maj. Arthur Goodell', x: 15, y: 6, hp: 62, order: line(16, 5) },
+      unit: { id: 'u_36ma', side: 'union', type: 'infantry', name: '36th Massachusetts', leader: 'Maj. Arthur Goodell', x: 15, y: 6, order: line(16, 5) },
     },
     confederate: {
       text: "Because General Bragg held on at Chattanooga, the men he has lent General Longstreet can be used, and General Archibald Gracie's Alabamians attack with the first wave.",
-      unit: { id: 'c_gracie', side: 'confederate', type: 'infantry', name: "Gracie's Alabamians", leader: 'Brig. Gen. Archibald Gracie', x: 10, y: 0, hp: 53 },
+      unit: { id: 'c_gracie', side: 'confederate', type: 'infantry', name: "Gracie's Alabamians", leader: 'Brig. Gen. Archibald Gracie', x: 10, y: 0 },
     },
   },
 

@@ -64,7 +64,7 @@ export const SPOTSYLVANIA: Scenario = {
   turnLimit: 14,
   turnLimitWinner: 'confederate',
   nights: [14],
-  routThreshold: { union: 0.1, confederate: 0.1 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   noRoutWhileWaiting: ['union'],
   // Real: Upton's men on May 10 and Barlow's on May 12 ran at the trench with nothing to fire, Gordon's threw them out of the Mule Shoe again,
   // and Lee had sent the guns at its tip away for the night. They came back just in time to be captured.
@@ -81,10 +81,10 @@ export const SPOTSYLVANIA: Scenario = {
 
   units: [
     // ---- Union: Warren's V Corps, in front of Laurel Hill ----
-    { id: 'u_ayres', side: 'union', type: 'infantry', name: "Griffin's 1st Brigade (Ayres)", leader: 'Brig. Gen. Romeyn Ayres', x: 3, y: 5, hp: 82 },
-    { id: 'u_bartlett', side: 'union', type: 'infantry', name: "Griffin's 3rd Brigade (Bartlett)", leader: 'Brig. Gen. Joseph Bartlett', x: 4, y: 5, hp: 82 },
-    { id: 'u_cutler', side: 'union', type: 'infantry', name: "Wadsworth's Iron Brigade (Cutler)", leader: 'Brig. Gen. Lysander Cutler', x: 2, y: 4, hp: 82 },
-    { id: 'u_wainwright', side: 'union', type: 'artillery', name: 'V Corps Guns (Wainwright)', leader: 'Col. Charles Wainwright', x: 3, y: 4, hp: 82 },
+    { id: 'u_ayres', side: 'union', type: 'infantry', name: "Griffin's 1st Brigade (Ayres)", leader: 'Brig. Gen. Romeyn Ayres', x: 3, y: 5, hp: 80, under: 'badly hurt in the Wilderness, days ago' },
+    { id: 'u_bartlett', side: 'union', type: 'infantry', name: "Griffin's 3rd Brigade (Bartlett)", leader: 'Brig. Gen. Joseph Bartlett', x: 4, y: 5, hp: 80, under: 'badly hurt in the Wilderness, days ago' },
+    { id: 'u_cutler', side: 'union', type: 'infantry', name: "Wadsworth's Iron Brigade (Cutler)", leader: 'Brig. Gen. Lysander Cutler', x: 2, y: 4, hp: 80, under: 'badly hurt in the Wilderness, days ago' },
+    { id: 'u_wainwright', side: 'union', type: 'artillery', name: 'V Corps Guns (Wainwright)', leader: 'Col. Charles Wainwright', x: 3, y: 4 },
     // ---- Union: Sedgwick's VI Corps ----
     { id: 'u_upton', side: 'union', type: 'infantry', name: "Wright's 2nd Brigade (Upton)", leader: 'Col. Emory Upton', x: 6, y: 3 },
     { id: 'u_edwards', side: 'union', type: 'infantry', name: "Getty's 4th Brigade (Edwards)", leader: 'Col. Oliver Edwards', x: 6, y: 4 },
@@ -92,27 +92,27 @@ export const SPOTSYLVANIA: Scenario = {
     { id: 'u_cowan', side: 'union', type: 'artillery', name: 'VI Corps Guns (Cowan)', leader: 'Capt. Andrew Cowan', x: 5, y: 2 },
 
     // ---- Confederate: Anderson's First Corps, on Laurel Hill ----
-    { id: 'c_henagan', side: 'confederate', type: 'infantry', name: "Kershaw's Brigade (Henagan)", leader: 'Col. John Henagan', x: 4, y: 8, hp: 98, order: { kind: 'defend', x: 4, y: 8, radius: 0 } },
-    { id: 'c_humphreys', side: 'confederate', type: 'infantry', name: "Kershaw's Mississippians (Humphreys)", leader: 'Brig. Gen. Benjamin Humphreys', x: 5, y: 8, hp: 98, order: { kind: 'defend', x: 5, y: 8, radius: 0 } },
-    { id: 'c_gregg', side: 'confederate', type: 'infantry', name: "Field's Texas Brigade (Gregg)", leader: 'Brig. Gen. John Gregg', x: 3, y: 8, hp: 98, order: { kind: 'defend', x: 3, y: 8, radius: 0 } },
-    { id: 'c_bratton', side: 'confederate', type: 'infantry', name: "Field's Division (Bratton)", leader: 'Col. John Bratton', x: 2, y: 8, hp: 98, order: { kind: 'defend', x: 2, y: 8, radius: 0 } },
-    { id: 'c_haskell', side: 'confederate', type: 'artillery', name: 'First Corps Guns (Haskell)', leader: 'Maj. John Haskell', x: 4, y: 9, hp: 98, order: { kind: 'defend', x: 4, y: 9, radius: 1 } },
-    { id: 'c_sharpshooters', side: 'confederate', type: 'sharpshooter', name: 'Laurel Hill Sharpshooters', leader: "Marksmen of Anderson's corps", x: 3, y: 9, hp: 59, order: { kind: 'defend', x: 3, y: 8, radius: 1 } },
+    { id: 'c_henagan', side: 'confederate', type: 'infantry', name: "Kershaw's Brigade (Henagan)", leader: 'Col. John Henagan', x: 4, y: 8, order: { kind: 'defend', x: 4, y: 8, radius: 0 } },
+    { id: 'c_humphreys', side: 'confederate', type: 'infantry', name: "Kershaw's Mississippians (Humphreys)", leader: 'Brig. Gen. Benjamin Humphreys', x: 5, y: 8, order: { kind: 'defend', x: 5, y: 8, radius: 0 } },
+    { id: 'c_gregg', side: 'confederate', type: 'infantry', name: "Field's Texas Brigade (Gregg)", leader: 'Brig. Gen. John Gregg', x: 3, y: 8, order: { kind: 'defend', x: 3, y: 8, radius: 0 } },
+    { id: 'c_bratton', side: 'confederate', type: 'infantry', name: "Field's Division (Bratton)", leader: 'Col. John Bratton', x: 2, y: 8, order: { kind: 'defend', x: 2, y: 8, radius: 0 } },
+    { id: 'c_haskell', side: 'confederate', type: 'artillery', name: 'First Corps Guns (Haskell)', leader: 'Maj. John Haskell', x: 4, y: 9, order: { kind: 'defend', x: 4, y: 9, radius: 1 } },
+    { id: 'c_sharpshooters', side: 'confederate', type: 'sharpshooter', name: 'Laurel Hill Sharpshooters', leader: "Marksmen of Anderson's corps", x: 3, y: 9, hp: 60, order: { kind: 'defend', x: 3, y: 8, radius: 1 } },
     // ---- Confederate: Ewell's Second Corps, in the Mule Shoe ----
-    { id: 'c_doles', side: 'confederate', type: 'infantry', name: "Rodes's Division (Doles)", leader: 'Brig. Gen. George Doles', x: 8, y: 6, hp: 98, order: { kind: 'defend', x: 8, y: 6, radius: 0 } },
-    { id: 'c_daniel', side: 'confederate', type: 'infantry', name: "Rodes's Division (Daniel)", leader: 'Brig. Gen. Junius Daniel', x: 8, y: 7, hp: 98, order: { kind: 'defend', x: 8, y: 7, radius: 0 } },
-    { id: 'c_ramseur', side: 'confederate', type: 'infantry', name: "Rodes's Division (Ramseur)", leader: 'Brig. Gen. Stephen Ramseur', x: 7, y: 8, hp: 98, order: { kind: 'defend', x: 7, y: 8, radius: 1 } },
-    { id: 'c_walker', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Walker)', leader: 'Brig. Gen. James Walker', x: 8, y: 4, hp: 98, order: { kind: 'defend', x: 8, y: 4, radius: 0 } },
-    { id: 'c_witcher', side: 'confederate', type: 'infantry', name: "Johnson's Division (Witcher)", leader: 'Col. William Witcher', x: 10, y: 3, hp: 98, order: { kind: 'defend', x: 10, y: 3, radius: 0 } },
-    { id: 'c_steuart', side: 'confederate', type: 'infantry', name: "Johnson's Division (Steuart)", leader: 'Brig. Gen. George Steuart', x: 11, y: 3, hp: 98, order: { kind: 'defend', x: 12, y: 4, radius: 1 } },
-    { id: 'c_page', side: 'confederate', type: 'artillery', name: 'Second Corps Guns (Page)', leader: 'Maj. Richard Page', x: 10, y: 4, hp: 98, order: { kind: 'defend', x: 10, y: 4, radius: 1 } },
-    { id: 'c_rjohnston', side: 'confederate', type: 'infantry', name: "Gordon's Division (R. Johnston)", leader: 'Brig. Gen. Robert Johnston', x: 10, y: 7, hp: 98, order: { kind: 'defend', x: 10, y: 6, radius: 2 } },
-    { id: 'c_evans', side: 'confederate', type: 'infantry', name: "Gordon's Georgians (Evans)", leader: 'Col. Clement Evans', x: 11, y: 8, hp: 98, order: { kind: 'defend', x: 11, y: 7, radius: 2 } },
-    { id: 'c_hoffman', side: 'confederate', type: 'infantry', name: "Gordon's Virginians (Hoffman)", leader: 'Col. John Hoffman', x: 9, y: 8, hp: 98, order: { kind: 'defend', x: 9, y: 7, radius: 2 } },
+    { id: 'c_doles', side: 'confederate', type: 'infantry', name: "Rodes's Division (Doles)", leader: 'Brig. Gen. George Doles', x: 8, y: 6, order: { kind: 'defend', x: 8, y: 6, radius: 0 } },
+    { id: 'c_daniel', side: 'confederate', type: 'infantry', name: "Rodes's Division (Daniel)", leader: 'Brig. Gen. Junius Daniel', x: 8, y: 7, order: { kind: 'defend', x: 8, y: 7, radius: 0 } },
+    { id: 'c_ramseur', side: 'confederate', type: 'infantry', name: "Rodes's Division (Ramseur)", leader: 'Brig. Gen. Stephen Ramseur', x: 7, y: 8, order: { kind: 'defend', x: 7, y: 8, radius: 1 } },
+    { id: 'c_walker', side: 'confederate', type: 'infantry', name: 'Stonewall Brigade (Walker)', leader: 'Brig. Gen. James Walker', x: 8, y: 4, order: { kind: 'defend', x: 8, y: 4, radius: 0 } },
+    { id: 'c_witcher', side: 'confederate', type: 'infantry', name: "Johnson's Division (Witcher)", leader: 'Col. William Witcher', x: 10, y: 3, order: { kind: 'defend', x: 10, y: 3, radius: 0 } },
+    { id: 'c_steuart', side: 'confederate', type: 'infantry', name: "Johnson's Division (Steuart)", leader: 'Brig. Gen. George Steuart', x: 11, y: 3, order: { kind: 'defend', x: 12, y: 4, radius: 1 } },
+    { id: 'c_page', side: 'confederate', type: 'artillery', name: 'Second Corps Guns (Page)', leader: 'Maj. Richard Page', x: 10, y: 4, order: { kind: 'defend', x: 10, y: 4, radius: 1 } },
+    { id: 'c_rjohnston', side: 'confederate', type: 'infantry', name: "Gordon's Division (R. Johnston)", leader: 'Brig. Gen. Robert Johnston', x: 10, y: 7, order: { kind: 'defend', x: 10, y: 6, radius: 2 } },
+    { id: 'c_evans', side: 'confederate', type: 'infantry', name: "Gordon's Georgians (Evans)", leader: 'Col. Clement Evans', x: 11, y: 8, order: { kind: 'defend', x: 11, y: 7, radius: 2 } },
+    { id: 'c_hoffman', side: 'confederate', type: 'infantry', name: "Gordon's Virginians (Hoffman)", leader: 'Col. John Hoffman', x: 9, y: 8, order: { kind: 'defend', x: 9, y: 7, radius: 2 } },
     // ---- Confederate: Early's Third Corps, in front of the court house ----
-    { id: 'c_lane', side: 'confederate', type: 'infantry', name: "Wilcox's Division (Lane)", leader: 'Brig. Gen. James Lane', x: 13, y: 7, hp: 98, order: { kind: 'defend', x: 13, y: 7, radius: 1 } },
-    { id: 'c_scales', side: 'confederate', type: 'infantry', name: "Wilcox's Division (Scales)", leader: 'Brig. Gen. Alfred Scales', x: 14, y: 9, hp: 98, order: { kind: 'defend', x: 14, y: 9, radius: 1 } },
-    { id: 'c_flee', side: 'confederate', type: 'cavalry', name: "F. Lee's Cavalry", leader: 'Maj. Gen. Fitzhugh Lee', x: 16, y: 8, hp: 98, order: { kind: 'defend', x: 16, y: 10, radius: 2 } },
+    { id: 'c_lane', side: 'confederate', type: 'infantry', name: "Wilcox's Division (Lane)", leader: 'Brig. Gen. James Lane', x: 13, y: 7, order: { kind: 'defend', x: 13, y: 7, radius: 1 } },
+    { id: 'c_scales', side: 'confederate', type: 'infantry', name: "Wilcox's Division (Scales)", leader: 'Brig. Gen. Alfred Scales', x: 14, y: 9, order: { kind: 'defend', x: 14, y: 9, radius: 1 } },
+    { id: 'c_flee', side: 'confederate', type: 'cavalry', name: "F. Lee's Cavalry", leader: 'Maj. Gen. Fitzhugh Lee', x: 16, y: 8, order: { kind: 'defend', x: 16, y: 10, radius: 2 } },
     // ---- the wounded ----
     { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ambulance Corps', leader: 'Surg. Thomas McParlin', x: 4, y: 2, order: { kind: 'hold', radius: 2 } },
     { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Infirmary Corps', leader: 'Surg. LaFayette Guild', x: 11, y: 10, order: { kind: 'hold', radius: 2 } },
@@ -144,11 +144,11 @@ export const SPOTSYLVANIA: Scenario = {
     {
       turn: 5, side: 'confederate',
       units: [
-        { id: 'c_mcgowan', side: 'confederate', type: 'infantry', name: "Wilcox's South Carolinians (McGowan)", leader: 'Brig. Gen. Samuel McGowan', x: 14, y: 14, hp: 98 },
-        { id: 'c_harris', side: 'confederate', type: 'infantry', name: "Mahone's Mississippians (Harris)", leader: 'Brig. Gen. Nathaniel Harris', x: 13, y: 14, hp: 98 },
+        { id: 'c_mcgowan', side: 'confederate', type: 'infantry', name: "Wilcox's South Carolinians (McGowan)", leader: 'Brig. Gen. Samuel McGowan', x: 14, y: 14 },
+        { id: 'c_harris', side: 'confederate', type: 'infantry', name: "Mahone's Mississippians (Harris)", leader: 'Brig. Gen. Nathaniel Harris', x: 13, y: 14 },
       ],
     },
-    { turn: 4, side: 'union', units: [{ id: 'u_coehorns', side: 'union', type: 'mortar', name: 'Coehorn Mortars', leader: '15th New York Heavy Artillery', x: 3, y: 1, hp: 51 }] },
+    { turn: 4, side: 'union', units: [{ id: 'u_coehorns', side: 'union', type: 'mortar', name: 'Coehorn Mortars', leader: '15th New York Heavy Artillery', x: 3, y: 1, hp: 50 }] },
   ],
 
   characters: [
@@ -181,16 +181,16 @@ export const SPOTSYLVANIA: Scenario = {
       "Maj. Gen. Gouverneur Warren's men, on the left of the map, are worn out from the Wilderness. Maj. Gen. Ambrose Burnside's corps comes down the Fredericksburg Road, on the right, on turn 2, and Maj. Gen. Winfield Hancock's from the north on turn 4.",
       "The Mule Shoe is the bulge in the middle of Lee's trench, and its tip can be attacked from three sides. One brigade alone may get in. It takes many to stay in.",
       "Col. Emory Upton's brigade charges on turns 5 and 6, without stopping to shoot, and two of General Hancock's do on turns 7 and 8. Lee's cannon in the Mule Shoe cannot fire on turns 5 to 7, because he is sending them away.",
-      'VICTORY: If your infantry captures Spotsylvania Court House (which takes two or more turns), or you break the Confederate army (reduce it below 10% strength), then you have won.',
-      'DEFEAT: If you lose Piney Branch Church, behind you at the top left of the map, or fail to win within 14 turns, or fall below 10% strength after turn 4, then you will lose.',
+      'VICTORY: If your infantry captures Spotsylvania Court House (which takes two or more turns), or you break the Confederate army (reduce it below 20% strength), then you have won.',
+      'DEFEAT: If you lose Piney Branch Church, behind you at the top left of the map, or fail to win within 14 turns, or fall below 20% strength after turn 4, then you will lose.',
     ],
     confederate: [
       "You are General Robert E. Lee. Your army got to Spotsylvania Court House first. Hold the trench in front of it, from Laurel Hill on the left of the map around the Mule Shoe, the bulge in the middle.",
       "Keep Brig. Gen. John Gordon's brigades in reserve inside the Mule Shoe, and send them to wherever the line breaks. Two more brigades come up the road from the south on turn 5.",
       "The cannon in the Mule Shoe cannot fire on turns 5 to 7, while they are on the road. Have Gordon's men close behind the trench then: on turns 8 and 9 two of his brigades charge with the bayonet.",
       "Do not forget the right side of the map. Maj. Gen. Ambrose Burnside's Union corps comes down the Fredericksburg Road on turn 2, and hardly anybody is there to stop it.",
-      "VICTORY: If you hold Spotsylvania Court House for 14 turns, or your infantry captures Piney Branch Church (which takes two or more turns), or you break the Union army (reduce it below 10% strength after turn 4), then you have won.",
-      'DEFEAT: If you lose Spotsylvania Court House, or fall below 10% strength, then Grant is between you and Richmond and you will lose.',
+      "VICTORY: If you hold Spotsylvania Court House for 14 turns, or your infantry captures Piney Branch Church (which takes two or more turns), or you break the Union army (reduce it below 20% strength after turn 4), then you have won.",
+      'DEFEAT: If you lose Spotsylvania Court House, or fall below 20% strength, then Grant is between you and Richmond and you will lose.',
     ],
   },
 
@@ -296,11 +296,11 @@ export const SPOTSYLVANIA: Scenario = {
   edge: {
     union: {
       text: "Because you won in the Wilderness, the army is less tired than Lee's: General Frank Wheaton's Pennsylvanians march with the Sixth Corps.",
-      unit: { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Getty's 1st Brigade (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 7, y: 3, hp: 82 },
+      unit: { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Getty's 1st Brigade (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 7, y: 3 },
     },
     confederate: {
       text: "Because you stopped General Grant in the Wilderness, you have an hour more to dig: General William Wofford's Georgians are in the trench too.",
-      unit: { id: 'c_wofford', side: 'confederate', type: 'infantry', name: "Kershaw's Georgians (Wofford)", leader: 'Brig. Gen. William Wofford', x: 8, y: 8, hp: 78, order: { kind: 'defend', x: 8, y: 8, radius: 1 } },
+      unit: { id: 'c_wofford', side: 'confederate', type: 'infantry', name: "Kershaw's Georgians (Wofford)", leader: 'Brig. Gen. William Wofford', x: 8, y: 8, order: { kind: 'defend', x: 8, y: 8, radius: 1 } },
     },
   },
 

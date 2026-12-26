@@ -1,0 +1,7 @@
+Tab of the boxes with pages
+===========================
+
+Made with PixelLab by Claude for luck3y, with create_image_pro_flash, seed 0. 128x40 with a transparent background. build_tabs.py makes the open and the closed one from it.
+
+Prompt:
+A single blank tab of an old paper file folder for a game menu, seen flat from the front, filling the whole picture edge to edge. Aged cream parchment paper, the two top corners cut at a slant, straight vertical sides, flat straight bottom edge with no border so that it joins the page below. A dark brown walnut wood frame about 4 pixels wide runs along the top, the two slanted corners and both sides, with one small round brass nail in each top corner. Left and right halves mirror each other. The middle is calm, plain, empty paper, because lettering will be placed there. Light from the top left, dark outline. Rustic American 1860s army camp. Chunky pixel art, hard edges. No text, no letters, no icons, no shadow.

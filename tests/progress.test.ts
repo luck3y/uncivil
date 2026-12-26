@@ -230,6 +230,17 @@ describe('campaigns', () => {
     expect(getCampaign()!.results['fort-sumter-1861'].winner).toBe('union');
     expect(getCampaign()!.order).toEqual(['fort-sumter-1861']);
   });
+
+  it('tell which veteran stars a battle won and cost, for its summary', () => {
+    startCampaign('potomac-2', 'union', false, ['veterans']);
+    const s = createGame(BATTLES.find((b) => b.id === 'antietam-1862')!, 1);
+    const brigade = s.units.find((u) => u.name.startsWith('Iron Brigade'))!;
+    s.dealt[brigade.id] = 40;
+    expect(recordBattle('antietam-1862', won('union'), s)).toContainEqual({ lineage: 'union:Iron Brigade', stars: 1 });
+    // fought again, and this time it is destroyed: it never had the star
+    s.units = s.units.filter((u) => u !== brigade);
+    expect(recordBattle('antietam-1862', won('union'), s).filter((v) => v.lineage === 'union:Iron Brigade')).toEqual([]);
+  });
 });
 
 describe('saved progress', () => {

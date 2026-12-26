@@ -82,7 +82,7 @@ export const FORT_HENRY: Scenario = {
   turnLimitWinner: 'confederate',
   nightfall: 'It is getting dark, and the flag is still up over Fort Henry.',
   noRoutWhileWaiting: ['union'],
-  routThreshold: { union: 0.15, confederate: 0.1 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [],
   exit: { side: 'confederate', x: 21, by: 'the east edge', need: 6, what: 'The garrison of Fort Henry' },
   flagship: { side: 'confederate', unit: 'c_taylor', name: "Fort Henry's guns", armor: 0.7, lost: 'Fort Henry has struck its flag.' },
@@ -92,7 +92,7 @@ export const FORT_HENRY: Scenario = {
   units: [
     // ---- Union: Foote's ironclads, abreast ----
     { id: 'u_essex', side: 'union', type: 'ironclad', name: 'USS Essex', leader: 'Cmdr. William D. Porter', x: 4, y: 1, hp: 70 },
-    { id: 'u_cincinnati', side: 'union', type: 'ironclad', name: 'USS Cincinnati', leader: 'Flag Officer Andrew Foote', x: 5, y: 1, hp: 100 },
+    { id: 'u_cincinnati', side: 'union', type: 'ironclad', name: 'USS Cincinnati', leader: 'Flag Officer Andrew Foote', x: 5, y: 1 },
     { id: 'u_carondelet', side: 'union', type: 'ironclad', name: 'USS Carondelet', leader: 'Cmdr. Henry Walke', x: 6, y: 1, hp: 95 },
     { id: 'u_stlouis', side: 'union', type: 'ironclad', name: 'USS St. Louis', leader: 'Lt. Leonard Paulding', x: 7, y: 1, hp: 95 },
     // ---- Union: Phelps's timberclads, astern ----
@@ -100,29 +100,29 @@ export const FORT_HENRY: Scenario = {
     { id: 'u_tyler', side: 'union', type: 'gunboat', name: 'USS Tyler', leader: 'Lt. William Gwin', x: 6, y: 0, hp: 80, order: astern(7, 5) },
     { id: 'u_lexington', side: 'union', type: 'gunboat', name: 'USS Lexington', leader: 'Lt. James Shirk', x: 7, y: 0, hp: 75, order: astern(5, 5) },
     // ---- Union: C. F. Smith, on the west bank ----
-    { id: 'u_mcarthur', side: 'union', type: 'infantry', name: "C. F. Smith's 1st Brigade (McArthur)", leader: 'Col. John McArthur', x: 2, y: 2, hp: 90 },
-    { id: 'u_richardson', side: 'union', type: 'artillery', name: "C. F. Smith's Guns (Richardson)", leader: 'Capt. Henry Richardson', x: 2, y: 1, hp: 80 },
+    { id: 'u_mcarthur', side: 'union', type: 'infantry', name: "C. F. Smith's 1st Brigade (McArthur)", leader: 'Col. John McArthur', x: 2, y: 2 },
+    { id: 'u_richardson', side: 'union', type: 'artillery', name: "C. F. Smith's Guns (Richardson)", leader: 'Capt. Henry Richardson', x: 2, y: 1 },
     // ---- Union: McClernand's cavalry, ahead of his division ----
-    { id: 'u_dickey', side: 'union', type: 'cavalry', name: '4th Illinois Cavalry (Dickey)', leader: 'Col. Lyle Dickey', x: 12, y: 0, hp: 80 },
+    { id: 'u_dickey', side: 'union', type: 'cavalry', name: '4th Illinois Cavalry (Dickey)', leader: 'Col. Lyle Dickey', x: 12, y: 0, hp: 80, under: 'a single regiment or less' },
 
     // ---- Confederate: the gunners who stay ----
-    { id: 'c_taylor', side: 'confederate', type: 'artillery', name: "Fort Henry's Guns (Taylor)", leader: 'Capt. Jesse Taylor', x: 7, y: 9, hp: 100, order: HOLD },
-    { id: 'c_columbiad', side: 'confederate', type: 'artillery', name: 'The Columbiad and the Rifle', leader: '1st Tennessee Artillery', x: 7, y: 8, hp: 90, order: HOLD },
-    { id: 'c_lower', side: 'confederate', type: 'artillery', name: 'The Upstream Guns', leader: '1st Tennessee Artillery', x: 7, y: 10, hp: 70, order: HOLD },
+    { id: 'c_taylor', side: 'confederate', type: 'artillery', name: "Fort Henry's Guns (Taylor)", leader: 'Capt. Jesse Taylor', x: 7, y: 9, order: HOLD },
+    { id: 'c_columbiad', side: 'confederate', type: 'artillery', name: 'The Columbiad and the Rifle', leader: '1st Tennessee Artillery', x: 7, y: 8, order: HOLD },
+    { id: 'c_lower', side: 'confederate', type: 'artillery', name: 'The Upstream Guns', leader: '1st Tennessee Artillery', x: 7, y: 10, hp: 70, under: 'only a few guns', order: HOLD },
     // ---- Confederate: scouts left at Fort Heiman ----
-    { id: 'c_hubbard', side: 'confederate', type: 'cavalry', name: 'Alabama Cavalry (Hubbard)', leader: 'Captain Hubbard', x: 2, y: 8, hp: 50, order: { kind: 'defend', x: 2, y: 7, radius: 2 } },
+    { id: 'c_hubbard', side: 'confederate', type: 'cavalry', name: 'Alabama Cavalry (Hubbard)', leader: 'Captain Hubbard', x: 2, y: 8, hp: 50, under: 'a single regiment or less', order: { kind: 'defend', x: 2, y: 7, radius: 2 } },
     // ---- Confederate: Heiman's brigade ----
-    { id: 'c_mcgavock', side: 'confederate', type: 'infantry', name: '10th Tennessee (McGavock)', leader: 'Lt. Col. Randal McGavock', x: 9, y: 7, hp: 85, order: GO },
-    { id: 'c_hughes', side: 'confederate', type: 'infantry', name: '27th Alabama (Hughes)', leader: 'Col. Adolphus Hughes', x: 8, y: 7, hp: 70, order: GO },
-    { id: 'c_voorhies', side: 'confederate', type: 'infantry', name: '48th Tennessee (Voorhies)', leader: 'Col. William Voorhies', x: 9, y: 8, hp: 70, order: GO },
-    { id: 'c_culbertson', side: 'confederate', type: 'artillery', name: "Culbertson's Battery", leader: 'Capt. Jacob Culbertson', x: 8, y: 8, hp: 60, order: GO },
-    { id: 'c_gantt', side: 'confederate', type: 'cavalry', name: "Gantt's Tennessee Cavalry", leader: 'Lt. Col. George Gantt', x: 12, y: 7, hp: 65, order: { kind: 'defend', x: 13, y: 6, radius: 1, untilTurn: 5 } },
+    { id: 'c_mcgavock', side: 'confederate', type: 'infantry', name: '10th Tennessee (McGavock)', leader: 'Lt. Col. Randal McGavock', x: 9, y: 7, order: GO },
+    { id: 'c_hughes', side: 'confederate', type: 'infantry', name: '27th Alabama (Hughes)', leader: 'Col. Adolphus Hughes', x: 8, y: 7, hp: 70, under: 'a single regiment or less', order: GO },
+    { id: 'c_voorhies', side: 'confederate', type: 'infantry', name: '48th Tennessee (Voorhies)', leader: 'Col. William Voorhies', x: 9, y: 8, hp: 70, under: 'a single regiment or less', order: GO },
+    { id: 'c_culbertson', side: 'confederate', type: 'artillery', name: "Culbertson's Battery", leader: 'Capt. Jacob Culbertson', x: 8, y: 8, hp: 60, under: 'only a few guns', order: GO },
+    { id: 'c_gantt', side: 'confederate', type: 'cavalry', name: "Gantt's Tennessee Cavalry", leader: 'Lt. Col. George Gantt', x: 12, y: 7, hp: 65, under: 'a single regiment or less', order: { kind: 'defend', x: 13, y: 6, radius: 1, untilTurn: 5 } },
     // ---- Confederate: Drake's brigade ----
-    { id: 'c_adaire', side: 'confederate', type: 'infantry', name: '4th Mississippi (Adaire)', leader: 'Maj. Thomas Adaire', x: 9, y: 10, hp: 85, order: GO },
-    { id: 'c_gee', side: 'confederate', type: 'infantry', name: '15th Arkansas (Gee)', leader: 'Col. James Gee', x: 9, y: 11, hp: 70, order: GO },
-    { id: 'c_browder', side: 'confederate', type: 'infantry', name: '51st Tennessee (Browder)', leader: 'Col. Bartholomew Browder', x: 8, y: 11, hp: 65, order: GO },
-    { id: 'c_garvin', side: 'confederate', type: 'infantry', name: '3rd Alabama Battalion (Garvin)', leader: 'Maj. John Garvin', x: 8, y: 10, hp: 65, order: GO },
-    { id: 'c_crain', side: 'confederate', type: 'artillery', name: "Crain's Battery", leader: 'Capt. Robert Crain', x: 9, y: 9, hp: 60, order: GO },
+    { id: 'c_adaire', side: 'confederate', type: 'infantry', name: '4th Mississippi (Adaire)', leader: 'Maj. Thomas Adaire', x: 9, y: 10, order: GO },
+    { id: 'c_gee', side: 'confederate', type: 'infantry', name: '15th Arkansas (Gee)', leader: 'Col. James Gee', x: 9, y: 11, hp: 70, under: 'a single regiment or less', order: GO },
+    { id: 'c_browder', side: 'confederate', type: 'infantry', name: '51st Tennessee (Browder)', leader: 'Col. Bartholomew Browder', x: 8, y: 11, hp: 65, under: 'a single regiment or less', order: GO },
+    { id: 'c_garvin', side: 'confederate', type: 'infantry', name: '3rd Alabama Battalion (Garvin)', leader: 'Maj. John Garvin', x: 8, y: 10, hp: 65, under: 'a single battalion', order: GO },
+    { id: 'c_crain', side: 'confederate', type: 'artillery', name: "Crain's Battery", leader: 'Capt. Robert Crain', x: 9, y: 9, hp: 60, under: 'only a few guns', order: GO },
     { id: 'u_engineers', side: 'union', type: 'engineer', name: 'Grant\'s Engineers', leader: 'Lt. Col. James B. McPherson', x: 13, y: 2, hp: 50 },
   ],
 
@@ -130,14 +130,14 @@ export const FORT_HENRY: Scenario = {
     {
       turn: 2, side: 'union',
       units: [
-        { id: 'u_oglesby', side: 'union', type: 'infantry', name: "McClernand's 1st Brigade (Oglesby)", leader: 'Col. Richard Oglesby', x: 12, y: 0, hp: 90 },
-        { id: 'u_schwartz', side: 'union', type: 'artillery', name: "McClernand's Guns (Schwartz)", leader: 'Capt. Adolph Schwartz', x: 13, y: 0, hp: 80 },
+        { id: 'u_oglesby', side: 'union', type: 'infantry', name: "McClernand's 1st Brigade (Oglesby)", leader: 'Col. Richard Oglesby', x: 12, y: 0 },
+        { id: 'u_schwartz', side: 'union', type: 'artillery', name: "McClernand's Guns (Schwartz)", leader: 'Capt. Adolph Schwartz', x: 13, y: 0 },
       ],
     },
     {
       turn: 3, side: 'union',
       units: [
-        { id: 'u_wallace', side: 'union', type: 'infantry', name: "McClernand's 2nd Brigade (W. Wallace)", leader: 'Col. W. H. L. Wallace', x: 12, y: 0, hp: 90 },
+        { id: 'u_wallace', side: 'union', type: 'infantry', name: "McClernand's 2nd Brigade (W. Wallace)", leader: 'Col. W. H. L. Wallace', x: 12, y: 0 },
       ],
     },
   ],
@@ -162,8 +162,8 @@ export const FORT_HENRY: Scenario = {
       'The garrison is leaving for Fort Donelson, twelve miles away, by the two roads to the right edge of the map. If enough of it gets there, you will meet it again next week.',
       "Colonel Dickey's cavalry can block the Dover Road, the upper of the two. The rest of Brig. Gen. John McClernand's division follows from the top on turns 2 and 3, over one bridge and one ford in Panther Creek.",
       "On the left bank of the map, Brig. Gen. Charles F. Smith's guns can fire into the fort from the hills of Fort Heiman.",
-      "VICTORY: If you destroy Fort Henry's Guns (Taylor), or reduce the garrison below 10% of its strength, then you have won.",
-      'DEFEAT: If 6 units of the garrison leave by the right edge of the map, if you fail to win within 12 turns, or if your force falls below 15% of its strength after turn 3, then you will lose.',
+      "VICTORY: If you destroy Fort Henry's Guns (Taylor), or reduce the garrison below 20% of its strength, then you have won.",
+      'DEFEAT: If 6 units of the garrison leave by the right edge of the map, if you fail to win within 12 turns, or if your force falls below 20% of its strength after turn 3, then you will lose.',
     ],
     confederate: [
       'You are Brig. Gen. Lloyd Tilghman, and you command Fort Henry, or the part of it that is above the water.',
@@ -171,8 +171,8 @@ export const FORT_HENRY: Scenario = {
       'The regiments leave by the right edge of the map, on the Dover Road or the Ridge Road below it. Flood water cuts both roads, with one ford on each. The rest is mud.',
       "Union cavalry is coming down from the top of the map to cut the roads. Gantt's cavalry can hold the bridge over Panther Creek for a while.",
       "Fire at one ironclad at a time, when it comes close. The Essex has the thinnest iron.",
-      'VICTORY: If 6 of your units leave by the right edge, if your guns hold out for 12 turns, or if you reduce the Union force below 15% of its strength after turn 3, then you have won.',
-      "DEFEAT: If you lose Fort Henry's Guns (Taylor), or if the garrison falls below 10% of its strength, then the fort will surrender and you will lose.",
+      'VICTORY: If 6 of your units leave by the right edge, if your guns hold out for 12 turns, or if you reduce the Union force below 20% of its strength after turn 3, then you have won.',
+      "DEFEAT: If you lose Fort Henry's Guns (Taylor), or if the garrison falls below 20% of its strength, then the fort will surrender and you will lose.",
     ],
   },
 
@@ -293,7 +293,7 @@ export const FORT_HENRY: Scenario = {
     },
     confederate: {
       text: "Your win in Missouri keeps General Halleck, who commands the Union armies in the West, looking the other way. Fort Donelson can lend you a regiment to hold the roads.",
-      unit: { id: 'c_head', side: 'confederate', type: 'infantry', name: '30th Tennessee (Head)', leader: 'Col. John Head', x: 14, y: 8, hp: 70, order: { kind: 'defend', x: 14, y: 8, radius: 2 } },
+      unit: { id: 'c_head', side: 'confederate', type: 'infantry', name: '30th Tennessee (Head)', leader: 'Col. John Head', x: 14, y: 8, hp: 70, under: 'a single regiment or less', order: { kind: 'defend', x: 14, y: 8, radius: 2 } },
     },
   },
 

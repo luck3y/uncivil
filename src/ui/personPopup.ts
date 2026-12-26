@@ -17,10 +17,10 @@ let card: Phaser.GameObjects.Container | null = null;
 export const popupOpen = () => !!card;
 
 /** Shows a page until it is closed. The keys work for nothing else while it is open. */
-function pop(scene: Phaser.Scene, make: (close: () => void) => Phaser.GameObjects.Container, close = () => card?.destroy()) {
+function pop(scene: Phaser.Scene, make: (close: () => void) => Phaser.GameObjects.Container, close = () => card?.destroy(), depth = depthIn(scene)) {
   sfx.play((s, t) => s.beep(t));
   const battle = scene.scene.key === 'battle';
-  card = make(close).setDepth(depthIn(scene));
+  card = make(close).setDepth(depth);
   if (onPhone() && !battle) enlarge(card, 1.25, CARD_MIDDLE);
   holdActions(true);
   const deaf = onAction(scene, ['back', 'next'], close, true);
@@ -43,7 +43,7 @@ export function popPlace(scene: Phaser.Scene, p: Place) {
 export const popPage = (scene: Phaser.Scene, who: Person | Place) => ('character' in who ? popPerson(scene, who) : popPlace(scene, who));
 
 /** Show somebody's page. A battle that is going on has its own way to do this, which stops the clock too. */
-export function popPerson(scene: Phaser.Scene, p: Person) {
+export function popPerson(scene: Phaser.Scene, p: Person, depth?: number) {
   if (card) return;
   const battle = scene.scene.key === 'battle';
   let song: Phaser.GameObjects.Container | null = null;
@@ -60,8 +60,8 @@ export function popPerson(scene: Phaser.Scene, p: Person) {
   pop(scene, () => personCard(scene, p, {
     close,
     sing: () => {
-      song = brevetSong(scene, p.character, close, battle ? () => {} : undefined).setDepth(depthIn(scene) + 1);
+      song = brevetSong(scene, p.character, close, battle ? () => {} : undefined).setDepth((depth ?? depthIn(scene)) + 1);
       if (onPhone() && !battle) enlarge(song, 1.19, CARD_MIDDLE);
     },
-  }), close);
+  }), close, depth);
 }

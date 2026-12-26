@@ -81,7 +81,7 @@ export function strain(state: GameState, side: Side): number {
 
 /**
  * Whether the battle hangs on this place now, as a king in check: it has been taken, or one more turn could take it, and
- * whoever wants it then holds all they need. To take it or to save it nothing costs too much (luck3y: "if you can mate the
+ * whoever wants it then holds all they need. To take it or to save it nothing costs too much ("if you can mate the
  * king it doesn't matter what it costs you").
  */
 export function decides(state: GameState, o: Objective): boolean {

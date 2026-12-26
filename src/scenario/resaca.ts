@@ -67,7 +67,7 @@ export const RESACA: Scenario = {
   turnLimit: 12,
   turnLimitWinner: 'confederate',
   nights: [12],
-  routThreshold: { union: 0.25, confederate: 0.3 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [
     { id: 'battery', name: "Corput's battery", x: 11, y: 9, owner: 'confederate', capturedBy: 'union' },
     { id: 'unionleft', name: 'the hill by the railroad', x: 17, y: 3, owner: 'union', capturedBy: 'confederate' },
@@ -76,48 +76,48 @@ export const RESACA: Scenario = {
 
   units: [
     // ---- Union: Howard's Fourth Corps, on the right ----
-    { id: 'u_willich', side: 'union', type: 'infantry', name: "Wood's 1st Brigade (Willich)", leader: 'Brig. Gen. August Willich', x: 5, y: 5, hp: 65 },
-    { id: 'u_hazen', side: 'union', type: 'infantry', name: "Hazen's Brigade", leader: 'Brig. Gen. William B. Hazen', x: 6, y: 5, hp: 67 },
-    { id: 'u_harker', side: 'union', type: 'infantry', name: "Newton's 3rd Brigade (Harker)", leader: 'Brig. Gen. Charles Harker', x: 7, y: 4, hp: 65 },
-    { id: 'u_bridges', side: 'union', type: 'artillery', name: "Howard's Guns", leader: 'Capt. Lyman Bridges', x: 6, y: 4, hp: 67 },
+    { id: 'u_willich', side: 'union', type: 'infantry', name: "Wood's 1st Brigade (Willich)", leader: 'Brig. Gen. August Willich', x: 5, y: 5 },
+    { id: 'u_hazen', side: 'union', type: 'infantry', name: "Hazen's Brigade", leader: 'Brig. Gen. William B. Hazen', x: 6, y: 5 },
+    { id: 'u_harker', side: 'union', type: 'infantry', name: "Newton's 3rd Brigade (Harker)", leader: 'Brig. Gen. Charles Harker', x: 7, y: 4 },
+    { id: 'u_bridges', side: 'union', type: 'artillery', name: "Howard's Guns", leader: 'Capt. Lyman Bridges', x: 6, y: 4 },
 
     // ---- Union: Hooker's Twentieth Corps: Butterfield and Geary in front of the battery ----
-    { id: 'u_ward', side: 'union', type: 'infantry', name: "Butterfield's 1st Brigade (Ward)", leader: 'Brig. Gen. William T. Ward', x: 11, y: 4, hp: 74 },
-    { id: 'u_coburn', side: 'union', type: 'infantry', name: "Butterfield's 2nd Brigade (Coburn)", leader: 'Col. John Coburn', x: 10, y: 3, hp: 70 },
-    { id: 'u_jwood', side: 'union', type: 'infantry', name: "Butterfield's 3rd Brigade (Wood)", leader: 'Col. James Wood', x: 9, y: 3, hp: 69 },
-    { id: 'u_candy', side: 'union', type: 'infantry', name: "Geary's 1st Brigade (Candy)", leader: 'Col. Charles Candy', x: 12, y: 3, hp: 67, order: until(12, 3, 4) },
-    { id: 'u_buschbeck', side: 'union', type: 'infantry', name: "Geary's 2nd Brigade (Buschbeck)", leader: 'Col. Adolphus Buschbeck', x: 12, y: 2, hp: 65, order: until(12, 2, 4) },
-    { id: 'u_ireland', side: 'union', type: 'infantry', name: "Geary's 3rd Brigade (Ireland)", leader: 'Col. David Ireland', x: 11, y: 2, hp: 65, order: until(11, 2, 4) },
+    { id: 'u_ward', side: 'union', type: 'infantry', name: "Butterfield's 1st Brigade (Ward)", leader: 'Brig. Gen. William T. Ward', x: 11, y: 4 },
+    { id: 'u_coburn', side: 'union', type: 'infantry', name: "Butterfield's 2nd Brigade (Coburn)", leader: 'Col. John Coburn', x: 10, y: 3 },
+    { id: 'u_jwood', side: 'union', type: 'infantry', name: "Butterfield's 3rd Brigade (Wood)", leader: 'Col. James Wood', x: 9, y: 3 },
+    { id: 'u_candy', side: 'union', type: 'infantry', name: "Geary's 1st Brigade (Candy)", leader: 'Col. Charles Candy', x: 12, y: 3, order: until(12, 3, 4) },
+    { id: 'u_buschbeck', side: 'union', type: 'infantry', name: "Geary's 2nd Brigade (Buschbeck)", leader: 'Col. Adolphus Buschbeck', x: 12, y: 2, order: until(12, 2, 4) },
+    { id: 'u_ireland', side: 'union', type: 'infantry', name: "Geary's 3rd Brigade (Ireland)", leader: 'Col. David Ireland', x: 11, y: 2, order: until(11, 2, 4) },
 
     // ---- Union: Williams's division, by the railroad, with nothing on its left but a river ----
-    { id: 'u_robinson', side: 'union', type: 'infantry', name: "Williams's 3rd Brigade (Robinson)", leader: 'Col. James S. Robinson', x: 17, y: 3, hp: 72, order: hold(17, 3) },
-    { id: 'u_ruger', side: 'union', type: 'infantry', name: "Williams's 2nd Brigade (Ruger)", leader: 'Brig. Gen. Thomas Ruger', x: 15, y: 4, hp: 70, order: hold(15, 4) },
-    { id: 'u_knipe', side: 'union', type: 'infantry', name: "Williams's 1st Brigade (Knipe)", leader: 'Brig. Gen. Joseph Knipe', x: 16, y: 4, hp: 70, order: hold(16, 4) },
-    { id: 'u_simonson', side: 'union', type: 'artillery', name: '5th Indiana Battery (Simonson)', leader: 'Capt. Peter Simonson', x: 17, y: 2, hp: 74, order: hold(17, 2) },
+    { id: 'u_robinson', side: 'union', type: 'infantry', name: "Williams's 3rd Brigade (Robinson)", leader: 'Col. James S. Robinson', x: 17, y: 3, order: hold(17, 3) },
+    { id: 'u_ruger', side: 'union', type: 'infantry', name: "Williams's 2nd Brigade (Ruger)", leader: 'Brig. Gen. Thomas Ruger', x: 15, y: 4, order: hold(15, 4) },
+    { id: 'u_knipe', side: 'union', type: 'infantry', name: "Williams's 1st Brigade (Knipe)", leader: 'Brig. Gen. Joseph Knipe', x: 16, y: 4, order: hold(16, 4) },
+    { id: 'u_simonson', side: 'union', type: 'artillery', name: '5th Indiana Battery (Simonson)', leader: 'Capt. Peter Simonson', x: 17, y: 2, order: hold(17, 2) },
 
     // ---- Confederate: Hindman's division, on the left of Hood's corps ----
-    { id: 'c_deas', side: 'confederate', type: 'infantry', name: "Deas's Alabamians", leader: 'Brig. Gen. Zachariah Deas', x: 5, y: 10, hp: 73, order: hold(5, 10) },
-    { id: 'c_manigault', side: 'confederate', type: 'infantry', name: "Manigault's Brigade", leader: 'Brig. Gen. Arthur Manigault', x: 6, y: 10, hp: 75, order: hold(6, 10) },
-    { id: 'c_tucker', side: 'confederate', type: 'infantry', name: "Tucker's Mississippians", leader: 'Brig. Gen. William Tucker', x: 7, y: 10, hp: 75, order: hold(7, 10) },
-    { id: 'c_walthall', side: 'confederate', type: 'infantry', name: "Walthall's Mississippians", leader: 'Brig. Gen. Edward Walthall', x: 8, y: 10, hp: 77, order: hold(8, 10) },
+    { id: 'c_deas', side: 'confederate', type: 'infantry', name: "Deas's Alabamians", leader: 'Brig. Gen. Zachariah Deas', x: 5, y: 10, order: hold(5, 10) },
+    { id: 'c_manigault', side: 'confederate', type: 'infantry', name: "Manigault's Brigade", leader: 'Brig. Gen. Arthur Manigault', x: 6, y: 10, order: hold(6, 10) },
+    { id: 'c_tucker', side: 'confederate', type: 'infantry', name: "Tucker's Mississippians", leader: 'Brig. Gen. William Tucker', x: 7, y: 10, order: hold(7, 10) },
+    { id: 'c_walthall', side: 'confederate', type: 'infantry', name: "Walthall's Mississippians", leader: 'Brig. Gen. Edward Walthall', x: 8, y: 10, order: hold(8, 10) },
 
     // ---- Confederate: Stevenson's division, and the battery in front of it ----
-    { id: 'c_corput', side: 'confederate', type: 'artillery', name: "Corput's Cherokee Battery", leader: 'Capt. Max Van Den Corput', x: 12, y: 9, hp: 80, order: hold(12, 9) },
-    { id: 'c_brown', side: 'confederate', type: 'infantry', name: "Brown's Tennesseans", leader: 'Brig. Gen. John C. Brown', x: 11, y: 9, hp: 81, order: hold(11, 9) },
-    { id: 'c_awreynolds', side: 'confederate', type: 'infantry', name: "Reynolds's Brigade", leader: 'Brig. Gen. Alexander W. Reynolds', x: 12, y: 10, hp: 79, order: hold(12, 10) },
-    { id: 'c_cumming', side: 'confederate', type: 'infantry', name: "Cumming's Georgians", leader: 'Brig. Gen. Alfred Cumming', x: 10, y: 10, hp: 77, order: hold(10, 10) },
-    { id: 'c_pettus', side: 'confederate', type: 'infantry', name: "Pettus's Alabamians", leader: 'Brig. Gen. Edmund Pettus', x: 12, y: 11, hp: 77, order: { kind: 'defend', x: 11, y: 10, radius: 1, reserveFor: 'battery' } },
+    { id: 'c_corput', side: 'confederate', type: 'artillery', name: "Corput's Cherokee Battery", leader: 'Capt. Max Van Den Corput', x: 12, y: 9, order: hold(12, 9) },
+    { id: 'c_brown', side: 'confederate', type: 'infantry', name: "Brown's Tennesseans", leader: 'Brig. Gen. John C. Brown', x: 11, y: 9, order: hold(11, 9) },
+    { id: 'c_awreynolds', side: 'confederate', type: 'infantry', name: "Reynolds's Brigade", leader: 'Brig. Gen. Alexander W. Reynolds', x: 12, y: 10, order: hold(12, 10) },
+    { id: 'c_cumming', side: 'confederate', type: 'infantry', name: "Cumming's Georgians", leader: 'Brig. Gen. Alfred Cumming', x: 10, y: 10, order: hold(10, 10) },
+    { id: 'c_pettus', side: 'confederate', type: 'infantry', name: "Pettus's Alabamians", leader: 'Brig. Gen. Edmund Pettus', x: 12, y: 11, order: { kind: 'defend', x: 11, y: 10, radius: 1, reserveFor: 'battery' } },
 
     // ---- Confederate: Stewart's division, on the right. It goes forward at four o'clock ----
-    { id: 'c_clayton', side: 'confederate', type: 'infantry', name: "Clayton's Alabamians", leader: 'Brig. Gen. Henry Clayton', x: 15, y: 10, hp: 83, order: until(15, 10, 5) },
-    { id: 'c_stovall', side: 'confederate', type: 'infantry', name: "Stovall's Georgians", leader: 'Brig. Gen. Marcellus Stovall', x: 16, y: 10, hp: 81, order: until(16, 10, 5) },
-    { id: 'c_baker', side: 'confederate', type: 'infantry', name: "Baker's Alabamians", leader: 'Brig. Gen. Alpheus Baker', x: 17, y: 11, hp: 79, order: until(17, 11, 5) },
-    { id: 'c_gibson', side: 'confederate', type: 'infantry', name: "Gibson's Louisianians", leader: 'Brig. Gen. Randall Gibson', x: 18, y: 11, hp: 79, order: until(18, 11, 6) },
-    { id: 'c_eldridge', side: 'confederate', type: 'artillery', name: "Eldridge's Guns", leader: 'Maj. J. W. Eldridge', x: 16, y: 11, hp: 77, order: hold(16, 11, 1) },
+    { id: 'c_clayton', side: 'confederate', type: 'infantry', name: "Clayton's Alabamians", leader: 'Brig. Gen. Henry Clayton', x: 15, y: 10, order: until(15, 10, 5) },
+    { id: 'c_stovall', side: 'confederate', type: 'infantry', name: "Stovall's Georgians", leader: 'Brig. Gen. Marcellus Stovall', x: 16, y: 10, order: until(16, 10, 5) },
+    { id: 'c_baker', side: 'confederate', type: 'infantry', name: "Baker's Alabamians", leader: 'Brig. Gen. Alpheus Baker', x: 17, y: 11, order: until(17, 11, 5) },
+    { id: 'c_gibson', side: 'confederate', type: 'infantry', name: "Gibson's Louisianians", leader: 'Brig. Gen. Randall Gibson', x: 18, y: 11, order: until(18, 11, 6) },
+    { id: 'c_eldridge', side: 'confederate', type: 'artillery', name: "Eldridge's Guns", leader: 'Maj. J. W. Eldridge', x: 16, y: 11, order: hold(16, 11, 1) },
 
     // ---- Confederate: Hardee's corps, facing Camp Creek ----
-    { id: 'c_lepolk', side: 'confederate', type: 'infantry', name: "Polk's Brigade", leader: 'Brig. Gen. Lucius Polk', x: 4, y: 11, hp: 75, order: hold(4, 11) },
-    { id: 'c_lowrey', side: 'confederate', type: 'infantry', name: "Lowrey's Brigade", leader: 'Brig. Gen. Mark P. Lowrey', x: 4, y: 12, hp: 77, order: hold(4, 12, 1) },
+    { id: 'c_lepolk', side: 'confederate', type: 'infantry', name: "Polk's Brigade", leader: 'Brig. Gen. Lucius Polk', x: 4, y: 11, order: hold(4, 11) },
+    { id: 'c_lowrey', side: 'confederate', type: 'infantry', name: "Lowrey's Brigade", leader: 'Brig. Gen. Mark P. Lowrey', x: 4, y: 12, order: hold(4, 12, 1) },
     { id: 'u_pontoniers', side: 'union', type: 'engineer', name: '58th Indiana, Pontoniers', leader: 'Col. George P. Buell', x: 8, y: 5, hp: 55 },
     { id: 'c_engineers', side: 'confederate', type: 'engineer', name: 'Engineer Troops', leader: 'Lt. Col. Stephen Presstman', x: 11, y: 12, hp: 55, order: { kind: 'defend', x: 11, y: 10, radius: 2 } },
   ],
@@ -127,8 +127,8 @@ export const RESACA: Scenario = {
       turn: 4,
       side: 'union',
       units: [
-        { id: 'u_mcquiston', side: 'union', type: 'infantry', name: "Hovey's Recruits (McQuiston)", leader: 'Col. John C. McQuiston', x: 18, y: 0, hp: 48, order: hold(18, 2, 1) },
-        { id: 'u_swaine', side: 'union', type: 'infantry', name: "Hovey's Recruits (Swaine)", leader: 'Col. Peter T. Swaine', x: 19, y: 0, hp: 48, order: hold(18, 3, 1) },
+        { id: 'u_mcquiston', side: 'union', type: 'infantry', name: "Hovey's Recruits (McQuiston)", leader: 'Col. John C. McQuiston', x: 18, y: 0, hp: 65, under: 'new recruits', order: hold(18, 2, 1) },
+        { id: 'u_swaine', side: 'union', type: 'infantry', name: "Hovey's Recruits (Swaine)", leader: 'Col. Peter T. Swaine', x: 19, y: 0, hp: 65, under: 'new recruits', order: hold(18, 3, 1) },
       ],
     },
     {
@@ -136,8 +136,8 @@ export const RESACA: Scenario = {
       side: 'confederate',
       from: 'south',
       units: [
-        { id: 'c_maney', side: 'confederate', type: 'infantry', name: "Maney's Tennesseans", leader: 'Brig. Gen. George Maney', x: 14, y: 13, hp: 79 },
-        { id: 'c_featherston', side: 'confederate', type: 'infantry', name: "Featherston's Mississippians", leader: 'Brig. Gen. Winfield Featherston', x: 15, y: 13, hp: 75 },
+        { id: 'c_maney', side: 'confederate', type: 'infantry', name: "Maney's Tennesseans", leader: 'Brig. Gen. George Maney', x: 14, y: 13 },
+        { id: 'c_featherston', side: 'confederate', type: 'infantry', name: "Featherston's Mississippians", leader: 'Brig. Gen. Winfield Featherston', x: 15, y: 13 },
       ],
     },
   ],
@@ -166,16 +166,16 @@ export const RESACA: Scenario = {
       "Their line has one weak place. Corput's battery, four cannon in the middle of the map, stands in front of their trenches. Maj. Gen. Joseph Hooker's men can reach it through the woods.",
       "Your own weak place is the hill by the railroad, at the top right. It was nearly lost yesterday. Brig. Gen. Alpheus Williams holds it now. Brig. Gen. Alvin Hovey's division comes to help on turn 4, but it has never been in a battle.",
       "Expect Lt. Gen. John Bell Hood to attack that hill about four o'clock (turn 6).",
-      "VICTORY: If you capture the place where Corput's battery stands, or if you reduce the Confederate army below 30% of its strength, then you have won.",
-      'DEFEAT: If the Confederates capture the hill by the railroad, if you fail to win before night (the end of turn 12), or if your army falls below 25% of its strength, then you will lose.',
+      "VICTORY: If you capture the place where Corput's battery stands, or if you reduce the Confederate army below 20% of its strength, then you have won.",
+      'DEFEAT: If the Confederates capture the hill by the railroad, if you fail to win before night (the end of turn 12), or if your army falls below 20% of its strength, then you will lose.',
     ],
     confederate: [
       "You are Gen. Joseph E. Johnston. Your army is dug in north of Resaca, Georgia. Behind you, at the bottom of the map, is one river, and on the right is another. It is a good position, as long as nobody has to leave it in a hurry.",
       "Maj. Gen. Carter Stevenson's division holds the middle, with the four cannon of Corput's battery in front of its trenches. They will be the first thing that the Yankees come for.",
       "The end of the enemy's line is the hill by the railroad, at the top right, and there is nothing beyond it. Maj. Gen. Alexander Stewart's four brigades are across from it. Two more brigades come up through Resaca on turn 5.",
       "You can stay in the trenches until dark and win, or capture that hill and win sooner. Lt. Gen. John Bell Hood has an opinion about that.",
-      'VICTORY: If you capture the hill by the railroad, if you still hold the place where Corput\'s battery stands when night falls (the end of turn 12), or if you reduce the Union army below 25% of its strength, then you have won.',
-      "DEFEAT: If the Union captures Corput's battery, or if your army falls below 30% of its strength, then you will lose.",
+      'VICTORY: If you capture the hill by the railroad, if you still hold the place where Corput\'s battery stands when night falls (the end of turn 12), or if you reduce the Union army below 20% of its strength, then you have won.',
+      "DEFEAT: If the Union captures Corput's battery, or if your army falls below 20% of its strength, then you will lose.",
     ],
   },
 
@@ -311,11 +311,11 @@ export const RESACA: Scenario = {
   edge: {
     union: {
       text: 'Because General Sigel won at New Market, General Grant has written to say that the news is good everywhere, and General Sherman has let General Hooker have one more brigade: General William Carlin\'s.',
-      unit: { id: 'u_carlin', side: 'union', type: 'infantry', name: "Carlin's Brigade", leader: 'Brig. Gen. William P. Carlin', x: 10, y: 2, hp: 69 },
+      unit: { id: 'u_carlin', side: 'union', type: 'infantry', name: "Carlin's Brigade", leader: 'Brig. Gen. William P. Carlin', x: 10, y: 2 },
     },
     confederate: {
       text: "Because General Breckinridge won at New Market, Richmond has asked General Johnston for nobody, and he has kept a brigade that was to go to Virginia: General John Jackson's Georgians.",
-      unit: { id: 'c_jkjackson', side: 'confederate', type: 'infantry', name: "Jackson's Georgians", leader: 'Brig. Gen. John K. Jackson', x: 15, y: 12, hp: 72 },
+      unit: { id: 'c_jkjackson', side: 'confederate', type: 'infantry', name: "Jackson's Georgians", leader: 'Brig. Gen. John K. Jackson', x: 15, y: 12 },
     },
   },
 

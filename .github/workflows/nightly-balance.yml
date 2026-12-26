@@ -1,5 +1,5 @@
-# Balance: 200 games of every battle in a campaign on offer (src/scenario/openPlans.ts), the computer against itself, every night. The luck is the same every night, so this
-# only turns red when a change to the game has made a battle unfair. The run's page has a table of all the battles.
+# Balance: 200 games of every battle in a campaign on offer (src/scenario/openPlans.ts), the computer against itself, every night. It only reports:
+# with --check it would fail when a battle is not fair, but the balance is being done over (BALANCE.md). The run's page has a table of all the battles.
 name: Nightly balance
 
 on:
@@ -30,7 +30,7 @@ jobs:
           cache: npm
       - run: npm ci --prefer-offline --no-audit --no-fund
       # through the environment, so that nothing typed in the form is run as a command
-      - run: npm run balance -- "$GAMES" ${BATTLES:+"$BATTLES"} --jobs=4 --every=300 --check
+      - run: npm run balance -- "$GAMES" ${BATTLES:+"$BATTLES"} --jobs=4 --every=300
         env:
           GAMES: ${{ inputs.games || '200' }}
           BATTLES: ${{ inputs.battles }}

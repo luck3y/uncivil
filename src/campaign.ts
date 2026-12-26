@@ -330,23 +330,31 @@ export const campaignRule = (c: Campaign, rule: AdvancedRule): boolean => c.adva
  * Note how a battle of the campaign ended, and what it did to the veterans and the generals. `state` is the battle
  * as it ended. The battle fought last can be fought again as if the first time had not happened. An older one fought
  * again only changes its result: its brigades and generals have been through other battles since.
+ * Returns the veteran stars that it won and cost.
  */
-export function recordBattle(id: string, result: BattleRecord, state?: GameState) {
+export function recordBattle(id: string, result: BattleRecord, state?: GameState): VeteranNews[] {
   const campaign = getCampaign();
-  if (!campaign) return;
+  if (!campaign) return [];
   const again = !!campaign.results[id];
   campaign.results[id] = result;
-  if (again && campaign.order.at(-1) !== id) return save();
+  if (again && campaign.order.at(-1) !== id) {
+    save();
+    return [];
+  }
   if (again && campaign.before?.battle === id) {
     campaign.veterans = { ...campaign.before.veterans };
     campaign.merit = { ...campaign.before.merit };
-  } else if (again) return save(); // a campaign from before this was kept: what it did can't be undone, so it isn't done twice
-  else campaign.before = { battle: id, veterans: { ...campaign.veterans }, merit: { ...campaign.merit } };
+  } else if (again) {
+    save();
+    return []; // a campaign from before this was kept: what it did can't be undone, so it isn't done twice
+  } else campaign.before = { battle: id, veterans: { ...campaign.veterans }, merit: { ...campaign.merit } };
   if (!again) campaign.order = [...campaign.order, id];
-  if (state && campaignRule(campaign, 'veterans')) campaign.veteranNews = updateVeterans(campaign, state);
+  const veterans = state && campaignRule(campaign, 'veterans') ? updateVeterans(campaign, state) : null;
+  if (veterans) campaign.veteranNews = veterans;
   if (state && campaignRule(campaign, 'generals')) campaign.careerNews = updateCareers(campaign, state);
   if (!nextBattle(campaign)) done = [...new Set([...done, campaign.plan])];
   save();
+  return veterans ?? [];
 }
 
 /** The lineages of every unit that fought in a battle: there from the start, or arrived by its end. */

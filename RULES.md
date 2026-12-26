@@ -321,7 +321,7 @@ Contested ground, One reprisal a turn and Dismounted cavalry are standard: on un
 - **Scouts' report** (against the computer): arrows show what the enemy units that your scouts can see will do next. Cavalry sees 5 tiles, Signal Corps on a hill or in a fort 4, any other unit 2.
 - **Annihilation:** no objectives, no clock and no breaking. The side that destroys the other wins.
 
-With Zones of control, Flanking or One reprisal a turn, many battles start one or both armies a little weaker, to keep them fair ([BALANCE.md](BALANCE.md)).
+The armies start with the same strength whichever of these rules are on.
 
 ## 12. Campaigns
 
@@ -352,66 +352,66 @@ First: who moves first, U for the Union and C for the Confederates.
 | Battle | First | Turns | Time runs out | Union breaks below | Confederates break below | Goals |
 | --- | --- | --- | --- | --- | --- | --- |
 | Fort Sumter | C | 10 | Union | 35% | 30% | Union: keep fewer than 5 fires burning |
-| First Bull Run | U | 14 | Confederates | 39% | 20% | Union: take Henry House Hill or Manassas Junction |
-| Wilson's Creek | U | 14 | Union | 15% | 15% | Union: take Price's headquarters; Confederates: take Bloody Hill |
-| Fort Henry | U | 12 | Confederates | 15% | 10% | Confederates: get 6 units off the map (The garrison of Fort Henry); Confederates: keep Fort Henry's guns |
-| Fort Donelson | C | 14 | Union | 15% | 15% | Union: take Fort Donelson; Confederates: take Forge Road |
-| Pea Ridge | C | 12 | whoever holds it | 10% | 10% | Both: hold Elkhorn Tavern at the end |
-| Hampton Roads | C | 12 | Union | 30% | 30% | Union: keep USS Minnesota |
+| First Bull Run | U | 14 | Confederates | 20% | 20% | Union: take Henry House Hill or Manassas Junction |
+| Wilson's Creek | U | 14 | Union | 20% | 20% | Union: take Price's headquarters; Confederates: take Bloody Hill |
+| Fort Henry | U | 12 | Confederates | 20% | 20% | Confederates: get 6 units off the map (The garrison of Fort Henry); Confederates: keep Fort Henry's guns |
+| Fort Donelson | C | 14 | Union | 20% | 20% | Union: take Fort Donelson; Confederates: take Forge Road |
+| Pea Ridge | C | 12 | whoever holds it | 20% | 20% | Both: hold Elkhorn Tavern at the end |
+| Hampton Roads | C | 12 | Union | 20% | 20% | Union: keep USS Minnesota |
 | Glorieta Pass | U | 13 | Union | 20% | 20% | Confederates: take Kozlowski's Ranch; Confederates: lose fewer than 4 wagons |
-| Island No. 10 | U | 20 | Confederates | 15% | never | Union: take Tiptonville |
-| Shiloh | C | 14 | Union | 15% | 28% | Confederates: take Pittsburg Landing |
+| Island No. 10 | U | 20 | Confederates | 20% | never | Union: take Tiptonville |
+| Shiloh | C | 14 | Union | 20% | 20% | Confederates: take Pittsburg Landing |
 | New Orleans | U | 12 | Confederates | never | never | Union: get 7 units off the map (Farragut's fleet) |
-| Plum Point Bend | C | 10 | Union | 35% | 30% | Union: keep USS Cincinnati |
-| First Winchester | C | 10 | Confederates | 12% | 15% | Union: get 4 units off the map (Banks's wagons) |
-| Seven Pines | C | 13 | Union | 25% | 25% | Confederates: take Savage's Station |
-| Memphis | U | 12 | Confederates | 35% | 30% | Break the enemy army |
-| Gaines's Mill | C | 14 | Union | 13% | 15% | Union: take Gaines's Mill; Confederates: take Turkey Hill |
-| Malvern Hill | C | 12 | whoever holds it | 10% | 10% | Both: hold The crest at the end |
-| Second Bull Run | C | 15 | Confederates | 15% | 22% | Union: take Deep Cut; Confederates: take Henry Hill |
-| Chantilly | U | 11 | whoever holds it | 10% | 10% | Both: hold The Ox Road at the end |
-| Antietam | U | 16 | Confederates | 15% | 12% | Union: take Sharpsburg |
-| Iuka | U | 11 | Union | 10% | 10% | Confederates: get 4 units off the map (Price's wagons) |
-| Corinth | C | 14 | Union | 15% | 20% | Confederates: take Corinth |
+| Plum Point Bend | C | 10 | Union | 20% | 20% | Union: keep USS Cincinnati |
+| First Winchester | C | 10 | Confederates | 20% | 20% | Union: get 4 units off the map (Banks's wagons) |
+| Seven Pines | C | 13 | Union | 20% | 20% | Confederates: take Savage's Station |
+| Memphis | U | 12 | Confederates | 20% | 20% | Break the enemy army |
+| Gaines's Mill | C | 14 | Union | 20% | 20% | Union: take Gaines's Mill; Confederates: take Turkey Hill |
+| Malvern Hill | C | 12 | whoever holds it | 20% | 20% | Both: hold The crest at the end |
+| Second Bull Run | C | 15 | Confederates | 20% | 20% | Union: take Deep Cut; Confederates: take Henry Hill |
+| Chantilly | U | 11 | whoever holds it | 20% | 20% | Both: hold The Ox Road at the end |
+| Antietam | U | 16 | Confederates | 20% | 20% | Union: take Sharpsburg |
+| Iuka | U | 11 | Union | 20% | 20% | Confederates: get 4 units off the map (Price's wagons) |
+| Corinth | C | 14 | Union | 20% | 20% | Confederates: take Corinth |
 | Perryville | C | 14 | Union | 20% | 20% | Union: take Perryville; Confederates: take Dixville Crossroads |
-| Prairie Grove | U | 12 | Confederates | 25% | 20% | Union: take the Borden house; Confederates: take the ford |
-| Fredericksburg | U | 18 | Confederates | 15% | 21% | Union: take Marye's Heights or Prospect Hill |
-| Stones River | C | 14 | Union | 8% | 6% | Union: take Murfreesboro; Confederates: take Nashville Pike |
-| Galveston | C | 10 | Union | 10% | 45% | Confederates: take Kuhn's Wharf |
-| Chancellorsville | U | 17 | Union | 14% | 14% | Confederates: take Chancellorsville |
-| Champion Hill | U | 15 | Confederates | 20% | 5% | Union: take Baker's Creek bridge |
-| Vicksburg | U | 13 | Confederates | 28% | 20% | Union: take Vicksburg or The depot |
-| Port Hudson | U | 14 | Confederates | 18% | 20% | Union: take Commissary Hill or Port Hudson |
-| Brandy Station | U | 14 | whoever holds it | 30% | 20% | Both: hold Fleetwood Hill at the end |
-| Gettysburg | C | 17 | Union | 21% | 17% | Confederates: take Cemetery Hill |
+| Prairie Grove | U | 12 | Confederates | 20% | 20% | Union: take the Borden house; Confederates: take the ford |
+| Fredericksburg | U | 18 | Confederates | 20% | 20% | Union: take Marye's Heights or Prospect Hill |
+| Stones River | C | 14 | Union | 20% | 20% | Union: take Murfreesboro; Confederates: take Nashville Pike |
+| Galveston | C | 10 | Union | 20% | 20% | Confederates: take Kuhn's Wharf |
+| Chancellorsville | U | 17 | Union | 20% | 20% | Confederates: take Chancellorsville |
+| Champion Hill | U | 15 | Confederates | 20% | 20% | Union: take Baker's Creek bridge |
+| Vicksburg | U | 13 | Confederates | 20% | 20% | Union: take Vicksburg or The depot |
+| Port Hudson | U | 14 | Confederates | 20% | 20% | Union: take Commissary Hill or Port Hudson |
+| Brandy Station | U | 14 | whoever holds it | 20% | 20% | Both: hold Fleetwood Hill at the end |
+| Gettysburg | C | 17 | Union | 20% | 20% | Confederates: take Cemetery Hill |
 | Williamsport | C | 15 | Union | never | 20% | Confederates: get 4 of 12 units off the map (The guns and the main body) |
-| Fort Wagner | U | 12 | Confederates | 15% | never | Union: take Battery Wagner |
-| Chickamauga | U | 17 | Union | 5% | 10% | Confederates: take Snodgrass Hill |
-| Chattanooga | U | 14 | Confederates | 30% | 15% | Union: hold Bragg's headquarters and Cravens house |
-| Fort Sanders | C | 11 | Union | 25% | 30% | Confederates: take Fort Sanders |
-| Olustee | U | 11 | whoever holds it | 10% | 10% | Both: hold The old field at the end |
-| The Wilderness | U | 16 | Union | 12% | 20% | Union: take Lee's headquarters; Confederates: take Brock Road crossroads |
-| Spotsylvania | U | 14 | Confederates | 10% | 10% | Union: take Spotsylvania Court House; Confederates: take Piney Branch Church |
-| New Market | C | 12 | Union | 18% | 22% | Confederates: take Bushong's Hill |
-| Resaca | U | 12 | Confederates | 25% | 30% | Union: take Corput's battery; Confederates: take the hill by the railroad |
-| Cold Harbor | C | 15 | Confederates | 10% | 13% | Union: take New Cold Harbor; Confederates: take Old Cold Harbor |
-| Petersburg | U | 12 | Confederates | 25% | 15% | Union: take the courthouse |
-| Kennesaw Mountain | U | 13 | Confederates | 32% | 20% | Union: take Pigeon Hill or Cheatham Hill |
-| Monocacy | C | 12 | Union | 12% | 22% | Confederates: take the Washington road |
-| Atlanta | C | 16 | Union | 26% | 12% | Confederates: take Bald Hill |
-| The Crater | U | 12 | Confederates | 28% | 20% | Union: take Blandford Church |
-| Mobile Bay | U | 12 | Confederates | 25% | never | Confederates: keep CSS Tennessee |
-| Jonesborough | U | 10 | Confederates | 35% | 25% | Union: take the angle |
-| Third Winchester | U | 11 | Confederates | 20% | 15% | Union: take the redoubt |
-| Cedar Creek | C | 16 | Union | 21% | 12% | Confederates: take Sheridan's line |
-| Westport | U | 11 | Confederates | 20% | 15% | Union: take the crossroads; Confederates: take Westport |
-| Franklin | C | 14 | Union | 10% | 10% | Union: take Winstead Hill; Confederates: take Carter House |
-| Nashville | U | 14 | Confederates | 10% | 20% | Union: take Shy's Hill; Confederates: take Fort Negley |
-| Second Fort Fisher | U | 12 | Confederates | 25% | 15% | Union: take the magazine |
-| Bentonville | U | 12 | whoever holds it | 10% | 10% | Both: hold the Morris farm at the end |
-| Five Forks | U | 14 | Confederates | 16% | 5% | Union: take Five Forks |
-| Sailor's Creek | C | 12 | Union | 10% | 42% | Confederates: get 8 units off the map (Lee's rear guard) |
-| Appomattox Court House | C | 9 | Union | 12% | 10% | Confederates: take the crossroads |
+| Fort Wagner | U | 12 | Confederates | 20% | never | Union: take Battery Wagner |
+| Chickamauga | U | 17 | Union | 20% | 20% | Confederates: take Snodgrass Hill |
+| Chattanooga | U | 14 | Confederates | 20% | 20% | Union: hold Bragg's headquarters and Cravens house |
+| Fort Sanders | C | 11 | Union | 20% | 20% | Confederates: take Fort Sanders |
+| Olustee | U | 11 | whoever holds it | 20% | 20% | Both: hold The old field at the end |
+| The Wilderness | U | 16 | Union | 20% | 20% | Union: take Lee's headquarters; Confederates: take Brock Road crossroads |
+| Spotsylvania | U | 14 | Confederates | 20% | 20% | Union: take Spotsylvania Court House; Confederates: take Piney Branch Church |
+| New Market | C | 12 | Union | 20% | 20% | Confederates: take Bushong's Hill |
+| Resaca | U | 12 | Confederates | 20% | 20% | Union: take Corput's battery; Confederates: take the hill by the railroad |
+| Cold Harbor | C | 15 | Confederates | 20% | 20% | Union: take New Cold Harbor; Confederates: take Old Cold Harbor |
+| Petersburg | U | 12 | Confederates | 20% | 20% | Union: take the courthouse |
+| Kennesaw Mountain | U | 13 | Confederates | 20% | 20% | Union: take Pigeon Hill or Cheatham Hill |
+| Monocacy | C | 12 | Union | 20% | 20% | Confederates: take the Washington road |
+| Atlanta | C | 16 | Union | 20% | 20% | Confederates: take Bald Hill |
+| The Crater | U | 12 | Confederates | 20% | 20% | Union: take Blandford Church |
+| Mobile Bay | U | 12 | Confederates | 20% | never | Confederates: keep CSS Tennessee |
+| Jonesborough | U | 10 | Confederates | 20% | 20% | Union: take the angle |
+| Third Winchester | U | 11 | Confederates | 20% | 20% | Union: take the redoubt |
+| Cedar Creek | C | 16 | Union | 20% | 20% | Confederates: take Sheridan's line |
+| Westport | U | 11 | Confederates | 20% | 20% | Union: take the crossroads; Confederates: take Westport |
+| Franklin | C | 14 | Union | 20% | 20% | Union: take Winstead Hill; Confederates: take Carter House |
+| Nashville | U | 14 | Confederates | 20% | 20% | Union: take Shy's Hill; Confederates: take Fort Negley |
+| Second Fort Fisher | U | 12 | Confederates | 20% | 20% | Union: take the magazine |
+| Bentonville | U | 12 | whoever holds it | 20% | 20% | Both: hold the Morris farm at the end |
+| Five Forks | U | 14 | Confederates | 20% | 20% | Union: take Five Forks |
+| Sailor's Creek | C | 12 | Union | 20% | 20% | Confederates: get 8 units off the map (Lee's rear guard) |
+| Appomattox Court House | C | 9 | Union | 20% | 20% | Confederates: take the crossroads |
 
 ### Conditions of single battles
 
@@ -555,4 +555,4 @@ For whoever makes the game follow this file:
 1. Run `npx vitest run tests/rulebook.test.ts`. It lists every table cell and number that differs from the code. For the text, see what changed with `git diff RULES.md`, or `git log -p RULES.md` if it was committed already.
 2. Change the code: units, damage and terrain are in `src/engine/data.ts`, the rest in `src/engine/`, and a battle's own numbers in its file in `src/scenario/`.
 3. Change what else tells of it: the help in the game, the README, the tutorial, and CHANGES.md if it is major. A sentence with a new number also stands in `tests/rulebook.ts`.
-4. Measure the balance if it could tip battles ([BALANCE.md](BALANCE.md), [LEVELS.md](LEVELS.md)), and tell luck3y if it does.
+4. Measure the balance if it could tip battles ([BALANCE.md](BALANCE.md), [LEVELS.md](LEVELS.md)), and say so if it does.

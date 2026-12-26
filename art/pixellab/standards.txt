@@ -1,0 +1,13 @@
+Flags of the Units screen
+=========================
+
+Made with PixelLab by Claude for luck3y, with create_image_pixen, one generation each. 128x96 with a transparent
+background, view side, single color black outline. build_standards.py puts them side by side in standards.png.
+The badges of the Union corps on the blank flag are drawn by the game (src/ui/standards.ts), so that their shapes are right.
+
+Every prompt ended: "on a dark wooden pole at the left, waving gently, seen flat from the side ... chunky pixel art, no text"
+standard-union.png        United States national flag of the Civil War: thirteen stripes, dark blue canton with rows of tiny stars
+standard-confederate.png  First National Flag of the Confederacy of 1861, the Stars and Bars: three wide bars, a circle of seven stars
+standard-irish.png        Green silk flag of the Irish Brigade: a golden harp, a wreath of shamrocks below it, gold fringe
+standard-texas.png        Lone Star flag of Texas
+standard-blank.png        Completely blank plain white cloth headquarters flag

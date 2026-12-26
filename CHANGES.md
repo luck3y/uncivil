@@ -2,6 +2,14 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.9.0
+
+- Balance starts over. The armies start with the strengths that each battle gives them. The hidden corrections for the rules that are on are gone, so many battles are harder or easier than before.
+- Every unit starts at full strength, unless history or the story gives a reason: a worn-down brigade, militia, a small detachment. Its card in the side panel says which.
+- The orders before a battle and the summary after it have a Units tab: both armies as a tree of commanders and their units, with about how many men each had, where that is known, and what is special about it.
+- A new Units screen under Intel lists every army, corps, division, brigade and unit in the game, with its commanders, battles, flag and history. The old one is now Unit types.
+- In nearly every battle both armies break below 20% of their strength. Before, it was anywhere from 5% to 45%.
+
 ## 0.8.0
 
 - The computer chooses its targets better: it weighs the damage, how dangerous the enemy is, whether its guns can stun him first, and the return fire. Your units on guard choose in the same way.

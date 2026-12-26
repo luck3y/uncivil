@@ -73,55 +73,55 @@ export const NEW_MARKET: Scenario = {
   turnLimitWinner: 'union',
   noRoutWhileWaiting: ['union'],
   storm: { from: 5, cut: 0.2 },
-  routThreshold: { union: 0.18, confederate: 0.22 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [{ id: 'bushong', name: "Bushong's Hill", x: 7, y: 3, owner: 'union', capturedBy: 'confederate' }],
   nightfall: "General Breckinridge is out of ammunition and out of daylight. General Sigel still has Bushong's Hill, and nobody is more surprised than he is.",
 
   units: [
     // ---- Confederate: Wharton's brigade, on the left ----
-    { id: 'c_51va', side: 'confederate', type: 'infantry', name: '51st Virginia', leader: 'Lt. Col. John Wolfe', x: 5, y: 13, hp: 98 },
-    { id: 'c_62va', side: 'confederate', type: 'infantry', name: '62nd Virginia, Dismounted', leader: 'Col. George Smith', x: 8, y: 13, hp: 92 },
+    { id: 'c_51va', side: 'confederate', type: 'infantry', name: '51st Virginia', leader: 'Lt. Col. John Wolfe', x: 5, y: 13 },
+    { id: 'c_62va', side: 'confederate', type: 'infantry', name: '62nd Virginia, Dismounted', leader: 'Col. George Smith', x: 8, y: 13 },
     { id: 'c_30va', side: 'confederate', type: 'sharpshooter', name: '30th Virginia Battalion, Sharpshooters', leader: 'Lt. Col. Lyle Clark', x: 7, y: 12, hp: 75 },
-    { id: 'c_missouri', side: 'confederate', type: 'sharpshooter', name: "Woodson's Missourians", leader: 'Capt. Charles Woodson', x: 9, y: 12, hp: 46 },
+    { id: 'c_missouri', side: 'confederate', type: 'sharpshooter', name: "Woodson's Missourians", leader: 'Capt. Charles Woodson', x: 9, y: 12, hp: 45 },
     // ---- Confederate: Echols's brigade, under Patton, along the pike ----
-    { id: 'c_22va', side: 'confederate', type: 'infantry', name: '22nd Virginia', leader: 'Col. George S. Patton', x: 10, y: 13, hp: 92 },
-    { id: 'c_23va', side: 'confederate', type: 'infantry', name: '23rd Virginia Battalion', leader: 'Lt. Col. Clarence Derrick', x: 14, y: 13, hp: 86 },
-    { id: 'c_26va', side: 'confederate', type: 'infantry', name: '26th Virginia Battalion', leader: 'Lt. Col. George Edgar', x: 6, y: 14, hp: 86 },
+    { id: 'c_22va', side: 'confederate', type: 'infantry', name: '22nd Virginia', leader: 'Col. George S. Patton', x: 10, y: 13 },
+    { id: 'c_23va', side: 'confederate', type: 'infantry', name: '23rd Virginia Battalion', leader: 'Lt. Col. Clarence Derrick', x: 14, y: 13 },
+    { id: 'c_26va', side: 'confederate', type: 'infantry', name: '26th Virginia Battalion', leader: 'Lt. Col. George Edgar', x: 6, y: 14 },
     // ---- Confederate: the cadets, kept back as long as possible ----
-    { id: 'c_vmi', side: 'confederate', type: 'infantry', name: 'VMI Cadets', leader: 'Lt. Col. Scott Shipp', x: 8, y: 14, hp: 69, order: guard(8, 10, 1, 6) },
+    { id: 'c_vmi', side: 'confederate', type: 'infantry', name: 'VMI Cadets', leader: 'Lt. Col. Scott Shipp', x: 8, y: 14, hp: 70, under: 'cadets from a military school', order: guard(8, 10, 1, 6) },
     // ---- Confederate: guns and horsemen ----
-    { id: 'c_chapman', side: 'confederate', type: 'artillery', name: "Chapman's Battery", leader: 'Capt. George Chapman', x: 11, y: 14, hp: 86 },
-    { id: 'c_blain', side: 'confederate', type: 'artillery', name: "Jackson's Battery and the VMI Guns", leader: 'Lt. Randolph Blain', x: 12, y: 14, hp: 81 },
+    { id: 'c_chapman', side: 'confederate', type: 'artillery', name: "Chapman's Battery", leader: 'Capt. George Chapman', x: 11, y: 14 },
+    { id: 'c_blain', side: 'confederate', type: 'artillery', name: "Jackson's Battery and the VMI Guns", leader: 'Lt. Randolph Blain', x: 12, y: 14 },
     { id: 'c_mcclanahan', side: 'confederate', type: 'horse', name: "McClanahan's Horse Artillery", leader: 'Capt. John McClanahan', x: 15, y: 14, hp: 75 },
-    { id: 'c_18cav', side: 'confederate', type: 'cavalry', name: '18th Virginia Cavalry', leader: 'Col. George Imboden', x: 16, y: 13, hp: 81 },
+    { id: 'c_18cav', side: 'confederate', type: 'cavalry', name: '18th Virginia Cavalry', leader: 'Col. George Imboden', x: 16, y: 13 },
 
     // ---- Union: Moor's advance guard, already too far forward ----
-    { id: 'u_18ct', side: 'union', type: 'infantry', name: '18th Connecticut', leader: 'Maj. Henry Peale', x: 6, y: 9, hp: 60, order: line(9, 4) },
-    { id: 'u_123oh', side: 'union', type: 'infantry', name: '123rd Ohio', leader: 'Maj. Horace Kellogg', x: 8, y: 10, hp: 60, order: line(11, 4) },
-    { id: 'u_wynkoop', side: 'union', type: 'cavalry', name: "Wynkoop's Cavalry", leader: 'Col. John Wynkoop', x: 14, y: 10, hp: 55, order: line(14, 4, 2) },
+    { id: 'u_18ct', side: 'union', type: 'infantry', name: '18th Connecticut', leader: 'Maj. Henry Peale', x: 6, y: 9, order: line(9, 4) },
+    { id: 'u_123oh', side: 'union', type: 'infantry', name: '123rd Ohio', leader: 'Maj. Horace Kellogg', x: 8, y: 10, order: line(11, 4) },
+    { id: 'u_wynkoop', side: 'union', type: 'cavalry', name: "Wynkoop's Cavalry", leader: 'Col. John Wynkoop', x: 14, y: 10, order: line(14, 4, 2) },
     // ---- Union: Thoburn's brigade on the hill ----
-    { id: 'u_34ma', side: 'union', type: 'infantry', name: '34th Massachusetts', leader: 'Col. George Wells', x: 5, y: 4, hp: 72, order: line(5, 4) },
-    { id: 'u_1wv', side: 'union', type: 'infantry', name: '1st West Virginia', leader: 'Lt. Col. Jacob Weddle', x: 7, y: 4, hp: 64, order: line(7, 4) },
-    { id: 'u_54pa', side: 'union', type: 'infantry', name: '54th Pennsylvania', leader: 'Col. Jacob Campbell', x: 10, y: 4, hp: 68, order: line(10, 4) },
-    { id: 'u_12wv', side: 'union', type: 'infantry', name: '12th West Virginia', leader: 'Col. William Curtis', x: 5, y: 2, hp: 60, order: line(6, 2) },
+    { id: 'u_34ma', side: 'union', type: 'infantry', name: '34th Massachusetts', leader: 'Col. George Wells', x: 5, y: 4, order: line(5, 4) },
+    { id: 'u_1wv', side: 'union', type: 'infantry', name: '1st West Virginia', leader: 'Lt. Col. Jacob Weddle', x: 7, y: 4, order: line(7, 4) },
+    { id: 'u_54pa', side: 'union', type: 'infantry', name: '54th Pennsylvania', leader: 'Col. Jacob Campbell', x: 10, y: 4, order: line(10, 4) },
+    { id: 'u_12wv', side: 'union', type: 'infantry', name: '12th West Virginia', leader: 'Col. William Curtis', x: 5, y: 2, order: line(6, 2) },
     // ---- Union: the guns ----
-    { id: 'u_carlin', side: 'union', type: 'artillery', name: "Carlin's Battery, West Virginia Artillery", leader: 'Capt. John Carlin', x: 3, y: 4, hp: 64, order: line(3, 4) },
-    { id: 'u_snow', side: 'union', type: 'artillery', name: "Snow's Battery, Maryland Artillery", leader: 'Capt. Alonzo Snow', x: 4, y: 3, hp: 64, order: line(4, 3) },
-    { id: 'u_kleiser', side: 'union', type: 'artillery', name: "Von Kleiser's Battery, New York Artillery", leader: 'Capt. Alfred von Kleiser', x: 8, y: 4, hp: 64, order: line(8, 4) },
-    { id: 'u_ewing', side: 'union', type: 'artillery', name: "Ewing's Battery, West Virginia Artillery", leader: 'Capt. Chatham Ewing', x: 13, y: 4, hp: 55, order: line(13, 3) },
+    { id: 'u_carlin', side: 'union', type: 'artillery', name: "Carlin's Battery, West Virginia Artillery", leader: 'Capt. John Carlin', x: 3, y: 4, order: line(3, 4) },
+    { id: 'u_snow', side: 'union', type: 'artillery', name: "Snow's Battery, Maryland Artillery", leader: 'Capt. Alonzo Snow', x: 4, y: 3, order: line(4, 3) },
+    { id: 'u_kleiser', side: 'union', type: 'artillery', name: "Von Kleiser's Battery, New York Artillery", leader: 'Capt. Alfred von Kleiser', x: 8, y: 4, order: line(8, 4) },
+    { id: 'u_ewing', side: 'union', type: 'artillery', name: "Ewing's Battery, West Virginia Artillery", leader: 'Capt. Chatham Ewing', x: 13, y: 4, order: line(13, 3) },
     // ---- Union: Stahel's cavalry, by the pike ----
-    { id: 'u_tibbits', side: 'union', type: 'cavalry', name: "Tibbits's New York Cavalry", leader: 'Col. William Tibbits', x: 14, y: 2, hp: 64, order: line(14, 3, 2) },
+    { id: 'u_tibbits', side: 'union', type: 'cavalry', name: "Tibbits's New York Cavalry", leader: 'Col. William Tibbits', x: 14, y: 2, order: line(14, 3, 2) },
     { id: 'u_signal', side: 'union', type: 'signal', name: 'Signal Station, Bushong\'s Hill', leader: 'Signal officers of the department', x: 4, y: 4, hp: 40, order: { kind: 'hold', radius: 0 } },
   ],
 
   reinforcements: [
     {
       turn: 7, side: 'union',
-      units: [{ id: 'u_dupont', side: 'union', type: 'artillery', name: "Du Pont's Battery, 5th U.S. Artillery", leader: 'Capt. Henry du Pont', x: 12, y: 0, hp: 72, order: line(10, 2) }],
+      units: [{ id: 'u_dupont', side: 'union', type: 'artillery', name: "Du Pont's Battery, 5th U.S. Artillery", leader: 'Capt. Henry du Pont', x: 12, y: 0, order: line(10, 2) }],
     },
     {
       turn: 9, side: 'union',
-      units: [{ id: 'u_116oh', side: 'union', type: 'infantry', name: '116th Ohio', leader: 'Col. James Washburn', x: 12, y: 0, hp: 68, order: guard(7, 3, 2) }],
+      units: [{ id: 'u_116oh', side: 'union', type: 'infantry', name: '116th Ohio', leader: 'Col. James Washburn', x: 12, y: 0, order: guard(7, 3, 2) }],
     },
   ],
 
@@ -145,8 +145,8 @@ export const NEW_MARKET: Scenario = {
       "Your cannon are on Bushong's Hill. In front of it is a plowed field after days of rain. It takes foot soldiers 2 moves to cross each tile of it, and there is no cover there at all.",
       'A thunderstorm breaks on turn 5. After that, fire from more than one tile away and all fire back at an attacker does 20% less damage.',
       "Capt. Henry du Pont's battery comes down the Valley Pike on turn 7, and the 116th Ohio on turn 9.",
-      "VICTORY: If you still hold Bushong's Hill at the end of turn 12, or if you reduce the Confederates below 22% of their strength, then you have won.",
-      "DEFEAT: If you lose Bushong's Hill, or if your army falls below 18% of its strength after turn 9, then you will lose.",
+      "VICTORY: If you still hold Bushong's Hill at the end of turn 12, or if you reduce the Confederates below 20% of their strength, then you have won.",
+      "DEFEAT: If you lose Bushong's Hill, or if your army falls below 20% of its strength after turn 9, then you will lose.",
     ],
     confederate: [
       'You are Maj. Gen. John C. Breckinridge, and you command what there is of a Confederate army in the Shenandoah Valley. General Lee needs the wheat that is growing here, and cannot send you anybody.',
@@ -154,8 +154,8 @@ export const NEW_MARKET: Scenario = {
       'In front of the hill is a plowed field after days of rain. It takes foot soldiers 2 moves to cross each tile of it, and there is no cover there at all. The orchard and the Bushong farm are the last cover before it.',
       'A thunderstorm breaks on turn 5. After that, fire from more than one tile away and all fire back at an attacker does 20% less damage. Get close.',
       'The cadets of the Virginia Military Institute are in reserve. Their average age is eighteen. You would rather not use them.',
-      "VICTORY: If you capture Bushong's Hill with infantry (it takes two or more turns) by the end of turn 12, or if you reduce the Union army below 18% of its strength after turn 9, then you have won.",
-      'DEFEAT: If you have not captured the hill by then, or if your army falls below 22% of its strength, then you will lose.',
+      "VICTORY: If you capture Bushong's Hill with infantry (it takes two or more turns) by the end of turn 12, or if you reduce the Union army below 20% of its strength after turn 9, then you have won.",
+      'DEFEAT: If you have not captured the hill by then, or if your army falls below 20% of its strength, then you will lose.',
     ],
   },
 
@@ -310,11 +310,11 @@ export const NEW_MARKET: Scenario = {
   edge: {
     union: {
       text: 'Because General Lee was beaten at Spotsylvania, nobody is watching the roads for him, and for once an order reaches everybody: the 28th Ohio is on Bushong\'s Hill from the start.',
-      unit: { id: 'u_28oh', side: 'union', type: 'infantry', name: '28th Ohio', leader: 'Lt. Col. Gottfried Becker', x: 9, y: 2, hp: 60, order: line(9, 3) },
+      unit: { id: 'u_28oh', side: 'union', type: 'infantry', name: '28th Ohio', leader: 'Lt. Col. Gottfried Becker', x: 9, y: 2, order: line(9, 3) },
     },
     confederate: {
       text: 'Because General Lee held on at Spotsylvania, he does not have to call for the last men in the Valley: the farmers of the Augusta and Rockingham Reserves are here with their own rifles.',
-      unit: { id: 'c_reserves', side: 'confederate', type: 'infantry', name: 'Augusta and Rockingham Reserves', leader: 'Col. William Harman', x: 15, y: 12, hp: 57 },
+      unit: { id: 'c_reserves', side: 'confederate', type: 'infantry', name: 'Augusta and Rockingham Reserves', leader: 'Col. William Harman', x: 15, y: 12, hp: 60, under: 'old men and boys' },
     },
   },
 

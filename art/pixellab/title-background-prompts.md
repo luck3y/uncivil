@@ -1,6 +1,6 @@
 # Title background: three candidates
 
-`title-background-a.png`, `-b.png` and `-c.png`, 320x180 each, for luck3y to choose from. They chose A, which is now `src/assets/menu/backdrop.png`. Unlike `title-background.png` they
+`title-background-a.png`, `-b.png` and `-c.png`, 320x180 each, to choose from. A was chosen, and is now `src/assets/menu/backdrop.png`. Unlike `title-background.png` they
 have their own sky, and they are drawn the right way round: `drawBackdrop` in `src/ui/menu.ts` must not mirror them.
 
 Made with PixelLab's `create_image_pro`, `no_background` off, seed 1. The style image was the `src/assets/menu/backdrop.png` of the time. Two reference images:

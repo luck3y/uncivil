@@ -71,51 +71,51 @@ export const THIRD_WINCHESTER: Scenario = {
   turnLimitWinner: 'confederate',
   nightfall: 'It is dark, and General Early is still in Winchester.',
   noRoutWhileWaiting: ['union', 'confederate'],
-  routThreshold: { union: 0.2, confederate: 0.15 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [{ id: 'redoubt', name: 'the redoubt', x: 5, y: 8, owner: 'confederate', capturedBy: 'union' }],
 
   units: [
     // ---- Union: Wright's Sixth Corps, across the Berryville Pike ----
-    { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Getty's 1st Brigade (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 16, y: 11, hp: 69 },
-    { id: 'u_warner', side: 'union', type: 'infantry', name: "Getty's Vermonters (Warner)", leader: 'Col. James Warner', x: 16, y: 10, hp: 71 },
-    { id: 'u_emerson', side: 'union', type: 'infantry', name: "Ricketts's 1st Brigade (Emerson)", leader: 'Col. William Emerson', x: 16, y: 9, hp: 67 },
-    { id: 'u_keifer', side: 'union', type: 'infantry', name: "Ricketts's 2nd Brigade (Keifer)", leader: 'Col. J. Warren Keifer', x: 16, y: 8, hp: 67 },
-    { id: 'u_tompkins', side: 'union', type: 'artillery', name: 'Sixth Corps Guns (Tompkins)', leader: 'Col. Charles Tompkins', x: 17, y: 9, hp: 71 },
-    { id: 'u_edwards', side: 'union', type: 'infantry', name: "Russell's 3rd Brigade (Edwards)", leader: 'Col. Oliver Edwards', x: 19, y: 9, hp: 74, order: until(19, 9, 3) },
-    { id: 'u_upton', side: 'union', type: 'infantry', name: "Russell's 2nd Brigade (Upton)", leader: 'Brig. Gen. Emory Upton', x: 19, y: 8, hp: 74, order: until(19, 8, 3) },
+    { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Getty's 1st Brigade (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 16, y: 11 },
+    { id: 'u_warner', side: 'union', type: 'infantry', name: "Getty's Vermonters (Warner)", leader: 'Col. James Warner', x: 16, y: 10 },
+    { id: 'u_emerson', side: 'union', type: 'infantry', name: "Ricketts's 1st Brigade (Emerson)", leader: 'Col. William Emerson', x: 16, y: 9 },
+    { id: 'u_keifer', side: 'union', type: 'infantry', name: "Ricketts's 2nd Brigade (Keifer)", leader: 'Col. J. Warren Keifer', x: 16, y: 8 },
+    { id: 'u_tompkins', side: 'union', type: 'artillery', name: 'Sixth Corps Guns (Tompkins)', leader: 'Col. Charles Tompkins', x: 17, y: 9 },
+    { id: 'u_edwards', side: 'union', type: 'infantry', name: "Russell's 3rd Brigade (Edwards)", leader: 'Col. Oliver Edwards', x: 19, y: 9, order: until(19, 9, 3) },
+    { id: 'u_upton', side: 'union', type: 'infantry', name: "Russell's 2nd Brigade (Upton)", leader: 'Brig. Gen. Emory Upton', x: 19, y: 8, order: until(19, 8, 3) },
 
     // ---- Union: Emory's Nineteenth Corps, in the First Woods ----
-    { id: 'u_sharpe', side: 'union', type: 'infantry', name: "Grover's 3rd Brigade (Sharpe)", leader: 'Col. Jacob Sharpe', x: 16, y: 7, hp: 62 },
-    { id: 'u_birge', side: 'union', type: 'infantry', name: "Grover's 1st Brigade (Birge)", leader: 'Brig. Gen. Henry Birge', x: 16, y: 6, hp: 64 },
-    { id: 'u_molineux', side: 'union', type: 'infantry', name: "Grover's 2nd Brigade (Molineux)", leader: 'Col. Edward Molineux', x: 16, y: 5, hp: 64 },
-    { id: 'u_beal', side: 'union', type: 'infantry', name: "Dwight's 1st Brigade (Beal)", leader: 'Col. George Beal', x: 18, y: 6, hp: 62 },
-    { id: 'u_mcmillan', side: 'union', type: 'infantry', name: "Dwight's 2nd Brigade (McMillan)", leader: 'Brig. Gen. James McMillan', x: 18, y: 5, hp: 62 },
+    { id: 'u_sharpe', side: 'union', type: 'infantry', name: "Grover's 3rd Brigade (Sharpe)", leader: 'Col. Jacob Sharpe', x: 16, y: 7 },
+    { id: 'u_birge', side: 'union', type: 'infantry', name: "Grover's 1st Brigade (Birge)", leader: 'Brig. Gen. Henry Birge', x: 16, y: 6 },
+    { id: 'u_molineux', side: 'union', type: 'infantry', name: "Grover's 2nd Brigade (Molineux)", leader: 'Col. Edward Molineux', x: 16, y: 5 },
+    { id: 'u_beal', side: 'union', type: 'infantry', name: "Dwight's 1st Brigade (Beal)", leader: 'Col. George Beal', x: 18, y: 6 },
+    { id: 'u_mcmillan', side: 'union', type: 'infantry', name: "Dwight's 2nd Brigade (McMillan)", leader: 'Brig. Gen. James McMillan', x: 18, y: 5 },
 
     // ---- Union: Wilson's cavalry, on the Senseny Road ----
-    { id: 'u_mcintosh', side: 'union', type: 'cavalry', name: "Wilson's 1st Brigade (McIntosh)", leader: 'Brig. Gen. John McIntosh', x: 17, y: 13, hp: 66 },
-    { id: 'u_chapman', side: 'union', type: 'cavalry', name: "Wilson's 2nd Brigade (Chapman)", leader: 'Brig. Gen. George Chapman', x: 18, y: 14, hp: 64 },
+    { id: 'u_mcintosh', side: 'union', type: 'cavalry', name: "Wilson's 1st Brigade (McIntosh)", leader: 'Brig. Gen. John McIntosh', x: 17, y: 13 },
+    { id: 'u_chapman', side: 'union', type: 'cavalry', name: "Wilson's 2nd Brigade (Chapman)", leader: 'Brig. Gen. George Chapman', x: 18, y: 14 },
 
     // ---- Confederate: Ramseur's division, which has held the pike alone since dawn ----
-    { id: 'c_rdjohnston', side: 'confederate', type: 'infantry', name: "Johnston's North Carolinians", leader: 'Brig. Gen. Robert Johnston', x: 11, y: 9, hp: 73, order: until(11, 9, 8, 1) },
-    { id: 'c_pegram', side: 'confederate', type: 'infantry', name: "Pegram's Virginians", leader: 'Brig. Gen. John Pegram', x: 11, y: 8, hp: 73, order: until(11, 8, 8, 1) },
-    { id: 'c_godwin', side: 'confederate', type: 'infantry', name: "Godwin's North Carolinians", leader: 'Brig. Gen. Archibald Godwin', x: 11, y: 10, hp: 73, order: until(11, 10, 8, 1) },
-    { id: 'c_nelson', side: 'confederate', type: 'artillery', name: "Nelson's Guns", leader: 'Lt. Col. William Nelson', x: 9, y: 9, hp: 82, order: hold(9, 9, 1) },
+    { id: 'c_rdjohnston', side: 'confederate', type: 'infantry', name: "Johnston's North Carolinians", leader: 'Brig. Gen. Robert Johnston', x: 11, y: 9, order: until(11, 9, 8, 1) },
+    { id: 'c_pegram', side: 'confederate', type: 'infantry', name: "Pegram's Virginians", leader: 'Brig. Gen. John Pegram', x: 11, y: 8, order: until(11, 8, 8, 1) },
+    { id: 'c_godwin', side: 'confederate', type: 'infantry', name: "Godwin's North Carolinians", leader: 'Brig. Gen. Archibald Godwin', x: 11, y: 10, order: until(11, 10, 8, 1) },
+    { id: 'c_nelson', side: 'confederate', type: 'artillery', name: "Nelson's Guns", leader: 'Lt. Col. William Nelson', x: 9, y: 9, order: hold(9, 9, 1) },
 
     // ---- Confederate: Gordon's division, in the Second Woods ----
-    { id: 'c_atkinson', side: 'confederate', type: 'infantry', name: "Evans's Georgians (Atkinson)", leader: 'Col. Edmund Atkinson', x: 12, y: 5, hp: 82, order: until(12, 5, 8, 1) },
-    { id: 'c_terry', side: 'confederate', type: 'infantry', name: "Terry's Virginians", leader: 'Brig. Gen. William Terry', x: 12, y: 6, hp: 80, order: until(12, 6, 8, 1) },
-    { id: 'c_york', side: 'confederate', type: 'infantry', name: "York's Louisianians", leader: 'Brig. Gen. Zebulon York', x: 12, y: 7, hp: 78, order: until(12, 7, 8, 1) },
-    { id: 'c_braxton', side: 'confederate', type: 'artillery', name: "Braxton's Guns, in the haystacks", leader: 'Lt. Col. Carter Braxton', x: 10, y: 6, hp: 82, order: hold(10, 6, 1) },
+    { id: 'c_atkinson', side: 'confederate', type: 'infantry', name: "Evans's Georgians (Atkinson)", leader: 'Col. Edmund Atkinson', x: 12, y: 5, order: until(12, 5, 8, 1) },
+    { id: 'c_terry', side: 'confederate', type: 'infantry', name: "Terry's Virginians", leader: 'Brig. Gen. William Terry', x: 12, y: 6, order: until(12, 6, 8, 1) },
+    { id: 'c_york', side: 'confederate', type: 'infantry', name: "York's Louisianians", leader: 'Brig. Gen. Zebulon York', x: 12, y: 7, order: until(12, 7, 8, 1) },
+    { id: 'c_braxton', side: 'confederate', type: 'artillery', name: "Braxton's Guns, in the haystacks", leader: 'Lt. Col. Carter Braxton', x: 10, y: 6, order: hold(10, 6, 1) },
 
     // ---- Confederate: Rodes's division, just come ----
-    { id: 'c_battle', side: 'confederate', type: 'infantry', name: "Battle's Alabamians", leader: 'Brig. Gen. Cullen Battle', x: 9, y: 7, hp: 88 },
-    { id: 'c_grimes', side: 'confederate', type: 'infantry', name: "Grimes's North Carolinians", leader: 'Brig. Gen. Bryan Grimes', x: 9, y: 8, hp: 88 },
-    { id: 'c_cook', side: 'confederate', type: 'infantry', name: "Cook's Georgians", leader: 'Brig. Gen. Philip Cook', x: 8, y: 7, hp: 84 },
+    { id: 'c_battle', side: 'confederate', type: 'infantry', name: "Battle's Alabamians", leader: 'Brig. Gen. Cullen Battle', x: 9, y: 7 },
+    { id: 'c_grimes', side: 'confederate', type: 'infantry', name: "Grimes's North Carolinians", leader: 'Brig. Gen. Bryan Grimes', x: 9, y: 8 },
+    { id: 'c_cook', side: 'confederate', type: 'infantry', name: "Cook's Georgians", leader: 'Brig. Gen. Philip Cook', x: 8, y: 7 },
 
     // ---- Confederate: cavalry on both ends ----
-    { id: 'c_wickham', side: 'confederate', type: 'cavalry', name: "Wickham's Virginians (Munford)", leader: 'Col. Thomas Munford', x: 11, y: 3, hp: 73, order: hold(11, 3, 1) },
-    { id: 'c_breathed', side: 'confederate', type: 'horse', name: "Breathed's Horse Artillery", leader: 'Maj. James Breathed', x: 12, y: 2, hp: 73, order: hold(12, 2, 1) },
-    { id: 'c_bjohnson', side: 'confederate', type: 'cavalry', name: "Lomax's Cavalry (Johnson)", leader: 'Brig. Gen. Bradley Johnson', x: 11, y: 13, hp: 69, order: hold(11, 13, 1) },
+    { id: 'c_wickham', side: 'confederate', type: 'cavalry', name: "Wickham's Virginians (Munford)", leader: 'Col. Thomas Munford', x: 11, y: 3, order: hold(11, 3, 1) },
+    { id: 'c_breathed', side: 'confederate', type: 'horse', name: "Breathed's Horse Artillery", leader: 'Maj. James Breathed', x: 12, y: 2, hp: 75, order: hold(12, 2, 1) },
+    { id: 'c_bjohnson', side: 'confederate', type: 'cavalry', name: "Lomax's Cavalry (Johnson)", leader: 'Brig. Gen. Bradley Johnson', x: 11, y: 13, order: hold(11, 13, 1) },
   ],
 
   reinforcements: [
@@ -123,17 +123,17 @@ export const THIRD_WINCHESTER: Scenario = {
       turn: 4,
       side: 'union',
       units: [
-        { id: 'u_wells', side: 'union', type: 'infantry', name: "Thoburn's 1st Brigade (Wells)", leader: 'Col. George Wells', x: 21, y: 6, hp: 69 },
-        { id: 'u_tharris', side: 'union', type: 'infantry', name: "Thoburn's 3rd Brigade (Harris)", leader: 'Col. Thomas Harris', x: 21, y: 7, hp: 67 },
+        { id: 'u_wells', side: 'union', type: 'infantry', name: "Thoburn's 1st Brigade (Wells)", leader: 'Col. George Wells', x: 21, y: 6 },
+        { id: 'u_tharris', side: 'union', type: 'infantry', name: "Thoburn's 3rd Brigade (Harris)", leader: 'Col. Thomas Harris', x: 21, y: 7 },
       ],
     },
     {
       turn: 4,
       side: 'union',
       units: [
-        { id: 'u_hayes', side: 'union', type: 'infantry', name: "Duval's 1st Brigade (Hayes)", leader: 'Col. Rutherford B. Hayes', x: 21, y: 2, hp: 71 },
-        { id: 'u_ddjohnson', side: 'union', type: 'infantry', name: "Duval's 2nd Brigade (Johnson)", leader: 'Col. Daniel Johnson', x: 21, y: 3, hp: 69 },
-        { id: 'u_dupont', side: 'union', type: 'artillery', name: "du Pont's Guns", leader: 'Capt. Henry A. du Pont', x: 20, y: 2, hp: 71 },
+        { id: 'u_hayes', side: 'union', type: 'infantry', name: "Duval's 1st Brigade (Hayes)", leader: 'Col. Rutherford B. Hayes', x: 21, y: 2 },
+        { id: 'u_ddjohnson', side: 'union', type: 'infantry', name: "Duval's 2nd Brigade (Johnson)", leader: 'Col. Daniel Johnson', x: 21, y: 3 },
+        { id: 'u_dupont', side: 'union', type: 'artillery', name: "du Pont's Guns", leader: 'Capt. Henry A. du Pont', x: 20, y: 2 },
       ],
     },
     {
@@ -141,10 +141,10 @@ export const THIRD_WINCHESTER: Scenario = {
       side: 'union',
       from: 'north',
       units: [
-        { id: 'u_custer', side: 'union', type: 'cavalry', name: "Merritt's 1st Brigade (Custer)", leader: 'Brig. Gen. George A. Custer', x: 5, y: 0, hp: 73 },
-        { id: 'u_devin', side: 'union', type: 'cavalry', name: "Merritt's 2nd Brigade (Devin)", leader: 'Brig. Gen. Thomas Devin', x: 7, y: 0, hp: 71 },
-        { id: 'u_lowell', side: 'union', type: 'cavalry', name: "Merritt's Reserve Brigade (Lowell)", leader: 'Col. Charles Russell Lowell', x: 8, y: 0, hp: 69 },
-        { id: 'u_schoonmaker', side: 'union', type: 'cavalry', name: "Averell's 1st Brigade (Schoonmaker)", leader: 'Col. James Schoonmaker', x: 3, y: 0, hp: 67 },
+        { id: 'u_custer', side: 'union', type: 'cavalry', name: "Merritt's 1st Brigade (Custer)", leader: 'Brig. Gen. George A. Custer', x: 5, y: 0 },
+        { id: 'u_devin', side: 'union', type: 'cavalry', name: "Merritt's 2nd Brigade (Devin)", leader: 'Brig. Gen. Thomas Devin', x: 7, y: 0 },
+        { id: 'u_lowell', side: 'union', type: 'cavalry', name: "Merritt's Reserve Brigade (Lowell)", leader: 'Col. Charles Russell Lowell', x: 8, y: 0 },
+        { id: 'u_schoonmaker', side: 'union', type: 'cavalry', name: "Averell's 1st Brigade (Schoonmaker)", leader: 'Col. James Schoonmaker', x: 3, y: 0 },
       ],
     },
     {
@@ -152,8 +152,8 @@ export const THIRD_WINCHESTER: Scenario = {
       side: 'confederate',
       from: 'north',
       units: [
-        { id: 'c_patton', side: 'confederate', type: 'infantry', name: "Wharton's Virginians (Patton)", leader: 'Col. George S. Patton', x: 4, y: 0, hp: 80 },
-        { id: 'c_forsberg', side: 'confederate', type: 'infantry', name: "Wharton's Virginians (Forsberg)", leader: 'Col. Augustus Forsberg', x: 4, y: 1, hp: 78 },
+        { id: 'c_patton', side: 'confederate', type: 'infantry', name: "Wharton's Virginians (Patton)", leader: 'Col. George S. Patton', x: 4, y: 0 },
+        { id: 'c_forsberg', side: 'confederate', type: 'infantry', name: "Wharton's Virginians (Forsberg)", leader: 'Col. Augustus Forsberg', x: 4, y: 1 },
       ],
     },
     {
@@ -161,10 +161,10 @@ export const THIRD_WINCHESTER: Scenario = {
       side: 'confederate',
       from: 'north',
       units: [
-        { id: 'c_payne', side: 'confederate', type: 'cavalry', name: "Payne's Virginians", leader: 'Col. William Payne', x: 4, y: 0, hp: 67 },
+        { id: 'c_payne', side: 'confederate', type: 'cavalry', name: "Payne's Virginians", leader: 'Col. William Payne', x: 4, y: 0 },
       ],
     },
-    { turn: 8, side: 'union', units: [{ id: 'u_horse', side: 'union', type: 'horse', name: 'Cavalry Corps Horse Artillery', leader: 'Horse batteries of Merritt\'s division', x: 6, y: 0, hp: 59 }] },
+    { turn: 8, side: 'union', units: [{ id: 'u_horse', side: 'union', type: 'horse', name: 'Cavalry Corps Horse Artillery', leader: 'Horse batteries of Merritt\'s division', x: 6, y: 0, hp: 60 }] },
   ],
 
   characters: [
@@ -193,7 +193,7 @@ export const THIRD_WINCHESTER: Scenario = {
       "Brig. Gen. David Russell's two brigades are behind the middle. Keep them to close that gap.",
       "Brig. Gen. George Crook's men come on turn 4, on both sides of Red Bud Run, the stream at the top. It can be crossed at the fords, and at its left end there is a swamp.",
       'Four brigades of cavalry come down the Martinsburg Pike on turn 6, at the top left, near Winchester.',
-      'VICTORY: If you capture the redoubt, the small fort in front of Winchester, or if you reduce the Confederate army below 15% of its strength once all of it has come, then you have won.',
+      'VICTORY: If you capture the redoubt, the small fort in front of Winchester, or if you reduce the Confederate army below 20% of its strength once all of it has come, then you have won.',
       'DEFEAT: If you fail to win before night (the end of turn 11), or if your army falls below 20% of its strength once all of it has come, then you will lose.',
     ],
     confederate: [
@@ -202,7 +202,7 @@ export const THIRD_WINCHESTER: Scenario = {
       "Maj. Gen. John C. Breckinridge's men come from the top left on turn 4. Something will be coming after them.",
       "The enemy has more than twice your numbers. Hit him now, while a third of him is still in the ravine. Then stand behind the stone walls in front of Winchester.",
       'VICTORY: If you still hold the redoubt, the small fort in front of Winchester, when night falls (the end of turn 11), or if you reduce the Union army below 20% of its strength once all of it has come, then you have won.',
-      'DEFEAT: If the Union captures the redoubt, or if your army falls below 15% of its strength once all of it has come, then you will lose.',
+      'DEFEAT: If the Union captures the redoubt, or if your army falls below 20% of its strength once all of it has come, then you will lose.',
     ],
   },
 
@@ -334,11 +334,11 @@ export const THIRD_WINCHESTER: Scenario = {
   edge: {
     union: {
       text: "Because General Sherman beat General Hardee at Jonesborough, Atlanta has fallen, the North has taken heart, and the ravine to Winchester has been cleared in time for one more brigade: Shunk's.",
-      unit: { id: 'u_shunk', side: 'union', type: 'infantry', name: "Grover's 4th Brigade (Shunk)", leader: 'Col. David Shunk', x: 17, y: 7, hp: 65 },
+      unit: { id: 'u_shunk', side: 'union', type: 'infantry', name: "Grover's 4th Brigade (Shunk)", leader: 'Col. David Shunk', x: 17, y: 7 },
     },
     confederate: {
       text: "Because General Hardee held at Jonesborough, General Lee needs fewer men in Virginia's trenches, and has not called everybody back from the Valley: General James Conner's South Carolinians are still with General Early.",
-      unit: { id: 'c_conner', side: 'confederate', type: 'infantry', name: "Kershaw's South Carolinians (Conner)", leader: 'Brig. Gen. James Conner', x: 7, y: 8, hp: 66, order: hold(6, 8, 1) },
+      unit: { id: 'c_conner', side: 'confederate', type: 'infantry', name: "Kershaw's South Carolinians (Conner)", leader: 'Brig. Gen. James Conner', x: 7, y: 8, order: hold(6, 8, 1) },
     },
   },
 

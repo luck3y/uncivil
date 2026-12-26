@@ -13,7 +13,7 @@ balanced is in [BALANCE.md](BALANCE.md).
 | Damage by the player's units | 2% more | as designed | as designed |
 | Wins for a side played as well as the computer plays | about 80% | about 50% | about 30% |
 
-**Easy is the default** (decided by luck3y, December 2026: not Normal yet).
+**Easy is the default** (December 2026: not Normal yet).
 
 - The wins are averages over every battle, from both sides. They come from computer-vs-computer games,
   and are older than some of the later changes to the battles. A person who plays better than the
@@ -60,7 +60,7 @@ played at. The level can be changed in the middle of a battle, and counts from t
 
 ## Goals
 
-To be settled with luck3y. A first proposal:
+Still to be settled. A first proposal:
 
 - **Easy:** a new player wins most battles, but can lose one by being careless.
 - **Normal:** an attentive player wins more often than not, and has to think about it.
@@ -73,5 +73,5 @@ the turn limit, or stars that ask for more.
 
 ## Notes from play
 
-- *December 2026, Easy, luck3y:* won Malvern Hill and Gaines' Mill, the latter at a cost of 86% of the
+- *December 2026, Easy:* won Malvern Hill and Gaines' Mill, the latter at a cost of 86% of the
   Confederates' strength. "i want it to be fun but not this fun".

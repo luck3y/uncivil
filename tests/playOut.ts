@@ -11,7 +11,6 @@ import { endOf, Recorder } from '../src/replay';
 import { replayOk } from '../src/replays';
 import { withClimate } from '../src/scenario/climate';
 import { annihilationVersion } from '../src/scenario/annihilation';
-import { ruledVersion } from '../src/scenario/ruleBalance';
 
 export type Kind = 'standard' | 'every rule' | 'annihilation';
 export const KINDS: Kind[] = ['standard', 'every rule', 'annihilation'];
@@ -21,7 +20,7 @@ const rulesOf = (kind: Kind): AdvancedRule[] => (kind === 'every rule' ? ADVANCE
 export function start(plain: Scenario, kind: Kind, seed: number, weather = true): GameState {
   const advanced = rulesOf(kind);
   const sc = weather ? withClimate(plain) : plain;
-  return createGame(kind === 'annihilation' ? { ...annihilationVersion(sc, true), advanced } : ruledVersion({ ...sc, advanced }), seed);
+  return createGame(kind === 'annihilation' ? { ...annihilationVersion(sc), advanced } : { ...sc, advanced }, seed);
 }
 
 /** What is wrong with a battle as it stands, or nothing. */

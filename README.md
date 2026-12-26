@@ -144,7 +144,7 @@ Other commands:
 
 The main menu is a column of buttons in two groups. First **Continue** (when a campaign is in progress), **Play game** (then called **Custom battle**) and **Options**.
 Then **Profile**, **Intel**, **Achievements**, **Full screen**, **Install**, **Report a bug**, **Feedback** (it goes to the same Google Form, marked `[FEEDBACK]`), **Get Crabby** (once the crab has been called) and, in the installed game, **Quit**. **Resume battle** is above them all when a battle was left unfinished.
-It opens a second column with **Tutorial**, **Campaigns** and **Select battle**, and **Intel** one with **Units**, **People**, **Places**, **Music**, **Newspapers** and **Replays**;
+It opens a second column with **Tutorial**, **Campaigns** and **Select battle**, and **Intel** one with **Units**, **Unit types**, **People**, **Places**, **Music**, **Newspapers** and **Replays**;
 **Back** or Esc returns. Point at a button to see what it does: it grows longer, and a note appears beside it.
 
 **Full screen** does what the device allows (`src/ui/fullscreen.ts`). On computers, Android and iPads it hides the browser, and on
@@ -163,6 +163,8 @@ Beat the computer in a battle and you earn a medal for it, in bronze, silver or 
 - **In a campaign:** you lead one side through the battles, with a short story before each. The Results tab beside the map lists every battle fought so far: who won, how, on which turn, the stars you won it with, how much of each army was left, and the points. A campaign that begins at Fort Sumter opens with an extra edition of April 11, 1861, the evening before Fort Sumter: the relief ships are at sea and Beauregard has asked for the fort, told by a Northern or a Southern paper (both when you watch). Win or lose, you go on to the next battle, but a win brings an extra brigade to the battle after it: the one you fight next. In a campaign with battles in both theaters (**The Navy and the Coast** and **Defenders of the Coast**) you pick, after each battle, whether to fight the next one in the East or the next in the West (`theaterOf` and `openBattles` in `src/campaign.ts`); in the others they come in date order. Progress is saved in your browser. A map of the war marks each battle where it was fought with crossed sabers: gold for the battles you can fight next and blue or red for who won. Hover over one for its name and date, and the stars you won it with, which are also drawn over it. Only battles fought and those you can fight next are shown, unless Show all campaign battles is on, which adds those still to come in gray. Scroll or use + and − to zoom, drag to move the map, or show the whole map, the East or the West. Where four or more battles crowd together, one marker counts them, with a ring in the winners' colors; click it to zoom in. A light ring marks the battle just fought, and a line in each theater follows the war from battle to battle. Click a finished battle to read its description again beside the map, with buttons for what the papers said and to fight it again; the latest result counts. Fighting the last battle again also replaces what it did to veteran brigades and generals' careers. An older battle fought again changes only its result. The overview notes any result that differs from the real battle's, and the one battle that nobody won. You can also watch the computer play both sides of the whole campaign; then each battle's winner gets the extra brigade for the next one.
   After the last battle, a report lists how every battle ended. A win is worth 3 points and a loss 1 (`WIN_POINTS` and `LOSS_POINTS` in `src/campaign.ts`), and the side with the higher total wins the campaign. The war medal is for winning every campaign of your side's armies, which is the whole war. If the points are level, it goes to the side that had more of its army left on average.
 - **Profile:** the button shows who is playing. The game asks for a name the first time, so that there is always a profile to save to. Up to 5 people can play in one browser, each with their own campaign, medals, battle in progress and options. What was done before there was a profile goes to the first one made. A battle saves itself to the profile after every order and at the start of every turn, so it can be resumed from the main menu after the page was closed or somebody else has played, until its owner starts another one. The tutorial isn't saved. Here too are **Save to a file** and **Load from a file**, for the one who is playing, as a backup or to move to another computer, **Rename**, **Reset this profile** and **Delete this profile**. The code is in `src/profiles.ts`, `src/saves.ts` and `src/ui/saveMenu.ts`.
+- **Units:** every named army, corps, division, brigade, battalion, regiment, battery and ship of all battles. The box at the top left picks the level to start from, the tabs show both sides or one, and the magnifying glass finds a name, a commander or a battle. A click on one opens what was directly under it in a list beside it, and so on down to the single unit; where a battle has no divisions, or no corps, the next real level comes instead. The panel on the right has its flag, commanders, battles, number of men where known, and some history. A Union corps flies the badge that its men wore, in the color of the division; where the real colors are not known there is the national flag. The same formation is one entry however many battles it fought in, and two that shared a name are kept apart (`NAMESAKES` in `src/scenario/orderOfBattle.ts`). The history is in `src/scenario/formationFacts.ts`: only what is well attested, so many have none.
+- **Unit types:** every kind of unit, with its stats, damage and tips.
 - **Newspapers:** every front page in the game, small, a row to each battle: how it is reported if either side wins, and what really happened. A click opens one, and the magnifying glass finds a battle (`archive` in `src/ui/newspaper.ts`, `src/scenes/NewspapersScene.ts`).
 - **Replays:** the last 30 battles that whoever is playing has finished, the newest first, with the map as it stood at the end, the outcome and the rules beside the list. The bar along the foot of the map shows how far a replay has come, with a mark for each turn (`src/ui/playBar.ts`): point at it, then click or drag it to go anywhere in the battle, or use its two buttons or the left and right arrow keys for a turn back or on. Watch one with pause and speeds of 1, 2, 4 and 10 times, and with **Dialog on** what was said in it too, with lines that move on by themselves (it is off at first; the crab and those who talk about it pick their words anew each time). Save it to a file, or load one. The box at the end of a battle has **Watch replay** too. A replay keeps the seed, the map, the armies at the start and every step, and is played through the game's own rules; it also keeps what each step did to every unit's strength, so an old replay still shows the fight that was fought after the rules, a battle or its map have changed. It takes about 3 to 6 KB when packed, and a bug report sent from the game carries the replay of the last battle as a code beginning with `MU1:`; a text file with that report in it can be loaded on the Replays screen. The tutorial and balance tests are not recorded. The code is in `src/replay.ts`, `src/replays.ts` and `src/scenes/ReplaysScene.ts`.
 - **Save as video:** on the Replays screen, on a computer. A box asks what the video is to show: how fast, which turns, the dialog (its lines move on by themselves, at reading speed whatever the battle's), a title, the side panel, the eval bar, the battle summary, the game's address, how loud the music, sounds and voices are, and the quality. It makes an MP4 in the browser, and nothing is sent anywhere. `src/ui/film.ts` steps the game from picture to picture, as fast as they can be drawn and compressed (WebCodecs), about four to six times faster than the video plays, even with another tab in front; meanwhile `src/audio/tape.ts` notes what is to be heard and when, and plays it into the file afterwards. `src/ui/mp4.ts` writes the file, and the box is in `src/ui/filmBox.ts`. The voices mumble, as the browser's reading voices cannot be recorded. Tested in Chrome only.
@@ -179,8 +181,7 @@ There are no objectives to capture, no turn limit and no routs: the first side t
 every enemy unit on the field wins, even if reinforcements are still on the way. Once the battle's normal turn limit has
 passed, computer units stop guarding their positions and come after you. A watched battle in
 historical mode follows the real movements first, then the computer fights it to the end.
-The larger army would nearly always win this way, so in most battles it starts a little weaker
-than usual (`HANDICAP`), with a further adjustment when One reprisal a turn is on (`WITH_REPRISAL`). With these, each side wins between about 30% and 70% of computer-vs-computer games. One percent can swing a battle a long way, so measure again after changing a battle's units or the damage rules. The tutorial is not affected. The code is in `src/scenario/annihilation.ts`.
+The larger army has the advantage. The tutorial is not affected. The code is in `src/scenario/annihilation.ts`.
 
 ## Advanced rules
 
@@ -193,7 +194,7 @@ The list also holds **Annihilation** (see Annihilation above).
 - **Zones of control:** a unit that steps next to an enemy that can fight must stop there. A unit that starts next to one may still move away. You can't slip through a gap in the enemy line.
 - **Contested ground** (on by default): an objective part way through being taken doesn't go straight back to being held when the attackers leave it. At the end of its owner's turn, a unit of theirs standing on it wins back its health in points, and with nobody on it it gets back 2. While an attacker stands on it, it gets back none. Without this rule, an objective goes straight back to being held. It doesn't count as an advanced rule, and neither do One reprisal a turn and Dismounted cavalry: these three are the standard rules (`STANDARD_RULES`). The computer sends its strongest unit in reach to take a place, and a worn-down unit makes way there for a much stronger one that can take over the same turn (`changePlaces` in `src/engine/ai.ts`).
 - **Flanking:** each other friendly unit next to the target adds 10% to the damage, up to 30% for three. It works both ways: a unit that charges into a pocket takes more return fire. The attack forecast shows the bonus.
-- **One reprisal a turn** (on by default): a unit fires back only at the first enemy that attacks it each turn. After that it is marked with a crossed-out circle until the turn ends, and attacks on it cost nothing. So it matters who goes first, and a unit alone is in trouble. Ships, and troops in a fort, earthworks or a sunken road, still fire back at everyone. So do the units of **Thomas**, **Chamberlain** and **Cleburne** while the general is on the field: they **stand firm**, and a white shield marks them (`firm` in `src/engine/bonus.ts`). In the battles that this would tip, one side starts slightly weaker (`src/scenario/reprisal.ts`). Guns and sharpshooters firing from where the target can't answer don't use its reprisal up.
+- **One reprisal a turn** (on by default): a unit fires back only at the first enemy that attacks it each turn. After that it is marked with a crossed-out circle until the turn ends, and attacks on it cost nothing. So it matters who goes first, and a unit alone is in trouble. Ships, and troops in a fort, earthworks or a sunken road, still fire back at everyone. So do the units of **Thomas**, **Chamberlain** and **Cleburne** while the general is on the field: they **stand firm**, and a white shield marks them (`firm` in `src/engine/bonus.ts`). Guns and sharpshooters firing from where the target can't answer don't use its reprisal up.
 - **Ammunition** (off by default): a unit carries 4 volleys, or 3 for guns, and each attack uses one; firing back is free. A turn of standing still without attacking brings one back, and starting a turn beside **Ordnance Wagons** brings them all. A unit that is out can only fight what is beside it, for half damage, and guns cannot fight at all. A cartridge on the unit marks its last volley, and one crossed out on yellow marks none; the side panel gives the number. Ships, and troops in a fort, never run out. The wagons come with the rule: `src/engine/ammo.ts` puts one to three behind each army of any size, and gives a large body of reinforcements its own, so no scenario has to list them. They cannot fight, and do not count toward an army's strength or toward getting away.
 - **Dismounted cavalry** (on by default): cavalry can **Dismount** after moving, and **Mount up** again later. Either one uses the unit's action for the turn. On foot it moves 3 tiles and can take objectives like infantry, but does about a quarter less damage than infantry, since one man in four holds the horses. It is drawn as a soldier in front of his horse, with a horseshoe beside him, and the side panel says whether a unit is mounted or on foot. Union and Confederate units, and the computer, do it alike: the computer dismounts at an objective that no infantry is near enough to take, and mounts up when there is nothing left to do there.
 - **Scouts' report** (off by default, and only against the computer): as your turn begins the computer settles its whole next turn, and arrows show the plans of the enemy units that your scouts can see: crossed swords for an attack, a flag for an objective, a dashed arrow for a march. Cavalry sees 5 tiles, a signal station on high ground 4 and any other unit 2, and moving closer during your turn uncovers more. A plan that has been seen is kept: the unit goes for the same target even if you moved it, or for the same place. If you make that impossible, its arrow disappears and it decides afresh on its turn, like the units nobody saw. A unit on the march still turns on an enemy that comes within its reach. Pointing at a unit says its plan in words. The code is in `src/engine/plans.ts`, `settlePlans` in `src/engine/ai.ts` and `src/ui/plans.ts`.
@@ -211,7 +212,7 @@ To add a rule, give it an id, a name and a description in `ADVANCED_RULES` in
 `src/engine/rules.ts`, then check `hasRule(state, id)` where it changes the game. It appears
 in the list by itself. Mark a campaign rule with `campaign: true`.
 
-Zones of control, Flanking and One reprisal a turn can tip a battle that is fair without them, so with any of them on, most battles start one or both armies a little weaker, by an amount measured for each battle and each mix of the three (`src/scenario/ruleBalance.ts`). A few still lean one way; BALANCE.md lists them. The tutorial and annihilation mode are not affected, and a replay in historical mode goes without Zones of control and One reprisal, so that every unit gets where it really went. The code of the rules is in `src/engine/rules.ts` (`enemyZone` and `flankFactor`).
+The rules can tip a battle one way or the other. The armies start with the same strength whichever are on. A replay in historical mode goes without Zones of control and One reprisal, so that every unit gets where it really went. The code of the rules is in `src/engine/rules.ts` (`enemyZone` and `flankFactor`).
 
 The eval bar plays the battle on: a worker (`src/engine/lookaheadWorker.ts`) has the computer finish the battle from where it stands, with other dice, up to 32 times or for 7 seconds, and the share a side wins is its chance (`src/engine/lookahead.ts`, `src/ui/outlook.ts`). `npx tsx scripts/lookahead.ts` measures it on computer-vs-computer battles: at one early, one middle and one late moment of 120 of them it pointed to the winner 88% of the time (80% early, 87% in the middle, 98% late), where the board's score alone managed 57%.
 
@@ -419,6 +420,8 @@ the network for the page first, so an installed game updates in the same way. Th
 - **Marching orders:** with a unit selected, point at a tile beyond its blue range. White boxes show how far it gets this turn, and dotted boxes show the rest of the way, each day numbered with the turn it should arrive. Click the tile and choose **March**: the unit goes as far as it can now, then marches on by itself each time you press End Turn, until it gets there. To choose the way yourself, click a place and then **Go via here**, as many times as you like, before clicking where the march ends; Esc takes back the last place. Infantry sent to an objective, or by way of one, stops to capture it and then marches on. Marching units don't hold up End Turn. Select one to see its route again; the side panel says how many turns it has left. Giving it any other order cancels the march. It halts, with a **Halt!** over it, as soon as enemy soldiers come within 3 tiles, or if the way is blocked or the enemy holds the ground ahead, and is then yours to command again.
 - Click an enemy unit to see how far it can move (red). It's a good way to see where you'll be exposed.
 - **Right-click** or **Esc** goes back a step. **E** ends your turn. **Undo**, beside End Turn, or **U** takes back the last order you gave, after asking: the unit goes back to where it was, with everything that came of the order. Only the last one can be taken back, and only until you end the turn; the tutorial has no Undo. The luck goes back with it, so the same attack made again ends the same way. On a phone the button is in the bar on top. **Space** or a click advances dialog.
+- **Tabs on the Orders and Battle summary boxes:** **Battle** has the orders or the summary, and **Units** both armies as a tree, the Union on the left and the Confederates on the right: every commander by rank, with face, stars and corps flag, over the units under him, with their health, veteran stars, the turn they arrive, and anything special about them. In the summary each unit says how it came out of the battle: "40% left" of what it started with, "Eliminated", "Got away" or "Never arrived", and in a campaign whether it gained a veteran star or lost those it had. After each name is about how many men it really had, "(approx 1,100 men)", or "(unknown)"; the summary scales that by what is left of it. The numbers are in `src/scenario/men.ts`, for the battles of the Potomac campaigns only, with a `~` on those that are rough. They change nothing in the rules.
+- **Why a unit starts below full strength** is the first note on its card in the side panel and in the Units tab: "Starts at 6/10: only half a brigade". The reasons are in the battles' files (`under`), and for kinds that are always small in `src/ui/unitRow.ts`.
 - **What a unit can do** is in a table in the side panel: its movement (a walking man), health (a cross), range (a crosshair), whether it can move and attack in one turn (a man at a bullseye; a green check mark or a red X), its veteran stars (a medal), its ammunition (a bullet, ∞ if it cannot run out) or medical supplies, and notes. Point at a heading to read what it means (`src/ui/unitTable.ts`).
 - **Find your units:** with nothing selected, the side panel lists them by kind, each kind behind its silhouette and the guns first, under a key to each side's corps. Point at a corps or a flag there to make all of its units glow, and click it to list them instead, for either side; a second click brings your own army back. Point at one, or at the silhouette of a kind, to make it glow on the map. Click a unit to select it, or a silhouette to keep all of that kind in the army glowing until you click the map. Click a commander's portrait in the panel, or an underlined name, to open their page from the People screen over the battle. The **battle log** at the bottom scrolls back with its bar, or with the mouse wheel over it. A unit that has acted is faded and ticked off. The two arrows over End Turn, or the **left and right arrow keys**, go through all your units one by one (`src/ui/roster.ts`). **Double-click** a unit, yours or the enemy's, to make all of that kind on its side glow. A phone has the arrows and the double tap, but not the list.
 - **On a touch screen** a tap does what a click does, and also shows what pointing shows, until the next tap. Nothing happens until the finger lifts, so you can slide it over the map just to look. An attack takes two taps: the first shows the forecast, the second gives the order. **Back**, at the top, goes back a step. Lists and long texts scroll by sliding them, and two fingers zoom the campaign map; there, the first tap on a battle shows its name and the second chooses it. The instructions say *tap* instead of *click* (`src/ui/touch.ts`).
@@ -477,36 +480,36 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 #### First Bull Run
 
 - **Union** wins by capturing Henry House Hill or Manassas Junction, or by breaking the Confederate army (below 20%).
-- **Confederates** win by holding both objectives through turn 14, or by breaking the Union army (below 39%).
+- **Confederates** win by holding both objectives through turn 14, or by breaking the Union army (below 20%).
 - Confederate reinforcements arrive on turns 2, 5 and 7; one Union brigade arrives on turn 4.
 - Tyler's engineers wait at the Stone Bridge, and can lay a bridge anywhere else on Bull Run. Alexander's signal station helps the Confederate guns, and both armies have ambulances.
 
 #### Seven Pines
 
-- **Confederates** win by capturing Savage's Station, or by breaking the Union army (below 25%).
-- **Union** wins by holding Savage's Station through turn 13, or by breaking the Confederate army (below 25%).
+- **Confederates** win by capturing Savage's Station, or by breaking the Union army (below 20%).
+- **Union** wins by holding Savage's Station through turn 13, or by breaking the Confederate army (below 20%).
 - Turns 1 to 8 are May 31, and 9 to 13 June 1. Both armies arrive in pieces: Kearny on turn 2, Whiting on turn 4, Sumner over the Grapevine Bridge from turn 5, and Huger on turn 7.
 - A Union working party can go on digging at Seven Pines. Both armies have ambulances, the Confederates' from the Richmond Ambulance Committee.
 
 #### Gaines's Mill
 
-- **Confederates** win by capturing Turkey Hill, or by breaking the Union army (below 13%).
-- **Union** wins by holding Turkey Hill through turn 14, by capturing Gaines's Mill, or by breaking the Confederate army (below 15%).
+- **Confederates** win by capturing Turkey Hill, or by breaking the Union army (below 20%).
+- **Union** wins by holding Turkey Hill through turn 14, by capturing Gaines's Mill, or by breaking the Confederate army (below 20%).
 - Reinforcements arrive for the Union on turns 5 and 12, and for the Confederates on turns 5 and 8. The Confederate army cannot be broken before then.
 - On turns 10 to 12 Hood's and Law's brigades charge with the bayonet (`charges` in the scenario): 1 tile farther, 25% more damage to the next tile, and no return fire from there.
 - Union engineers wait by the bridge, who can dig on Turkey Hill. Each side has a battery of horse artillery, Tidball's and Pelham's, and ambulances.
 
 #### Malvern Hill
 
-- **Union** wins by holding the crest (column 12, row 9, where the Quaker Road crosses it) at the end of turn 12, if nobody holds it then, or by breaking the Confederate army (below 10%).
-- **Confederates** win by holding the crest at the end of turn 12, or by breaking the Union army (below 10%).
+- **Union** wins by holding the crest (column 12, row 9, where the Quaker Road crosses it) at the end of turn 12, if nobody holds it then, or by breaking the Confederate army (below 20%).
+- **Confederates** win by holding the crest at the end of turn 12, or by breaking the Union army (below 20%).
 - The gunboats on the James fire over the hill (`blindFire`), up to 7 tiles. Beyond their usual 3 they do a quarter less damage, and don't fire back.
 - A signal station on the hill helps the Union guns and the gunboats. Both armies have ambulances.
 
 #### Second Bull Run
 
-- **Union** wins by capturing the Deep Cut, or by breaking the Confederate army (below 22%).
-- **Confederates** win by capturing Henry Hill, by holding the Deep Cut through turn 15, or by breaking the Union army (below 15%).
+- **Union** wins by capturing the Deep Cut, or by breaking the Confederate army (below 20%).
+- **Confederates** win by capturing Henry Hill, by holding the Deep Cut through turn 15, or by breaking the Union army (below 20%).
 - Union reinforcements arrive on turns 4, 5, 8 and 9, Confederate reinforcements on turns 5, 6 and 8. Neither army can be broken before its last men are up.
 - On turns 11 and 12 the four brigades of Jackson's own division, at the Deep Cut, are out of cartridges and throw rocks, at half strength (`rocks` in the scenario). That is the Union's best chance there, until Longstreet attacks.
 - Berdan's Sharpshooters arrive with Porter on turn 8. The Confederates have a signal station on Stony Ridge.
@@ -514,8 +517,8 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 
 #### Chantilly
 
-- **Union** wins by holding the Ox Road (column 15, row 11) at the end of turn 11, if nobody holds it then, or by breaking the Confederate army (below 10%).
-- **Confederates** win by holding the Ox Road at the end of turn 11, or by breaking the Union army (below 10%).
+- **Union** wins by holding the Ox Road (column 15, row 11) at the end of turn 11, if nobody holds it then, or by breaking the Confederate army (below 20%).
+- **Confederates** win by holding the Ox Road at the end of turn 11, or by breaking the Union army (below 20%).
 - A thunderstorm breaks on turn 4 (`storm`): from then on, fire from more than one tile away, and all fire back at an attacker, does 40% less damage.
 - Pelham's horse artillery comes with the Confederates on turn 3, and both armies have ambulances.
 
@@ -523,8 +526,8 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 
 #### Fort Henry
 
-- **Union** wins by destroying Fort Henry's Guns (Taylor), or by breaking the garrison (below 10%).
-- **Confederates** win by getting 6 units off the east edge, by holding the fort through turn 12, or by breaking the Union force (below 15%, after turn 3).
+- **Union** wins by destroying Fort Henry's Guns (Taylor), or by breaking the garrison (below 20%).
+- **Confederates** win by getting 6 units off the east edge, by holding the fort through turn 12, or by breaking the Union force (below 20%, after turn 3).
 - The two roads east each cross flood water at a ford. McClernand's infantry arrives on turns 2 and 3, and can cut them off.
 - Taylor's guns take 70% less damage behind thick earth walls.
 - Between two computer players it is a close race: nearly every game is decided on turn 8.
@@ -533,15 +536,15 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 
 #### Fort Donelson
 
-- **Confederates** win by capturing the Forge Road, or by breaking the Union army (below 15%).
-- **Union** wins by capturing Fort Donelson, by holding the Forge Road through turn 14, or by breaking the Confederate army (below 15%).
+- **Confederates** win by capturing the Forge Road, or by breaking the Union army (below 20%).
+- **Union** wins by capturing Fort Donelson, by holding the Forge Road through turn 14, or by breaking the Confederate army (below 20%).
 - A Union brigade arrives on turn 9. The Union army cannot be broken before then.
 - Birge's Western Sharpshooters are with C. F. Smith on the Union left. Confederate engineers can go on digging around the fort.
 
 #### Island No. 10
 
 - **Union** wins by capturing Tiptonville. The garrison has nowhere to run, and does not break.
-- **Confederates** win by holding Tiptonville through turn 20, or by breaking the Union army (below 15%) once all of it is across.
+- **Confederates** win by holding Tiptonville through turn 20, or by breaking the Union army (below 20%) once all of it is across.
 - Pope's army is on the wrong side of the river (`ferry`): it lands in three waves, one, two and three turns after a Union boat reaches Watson's Landing, below the island. The gunboats have to run past the batteries first.
 - It is dark through turn 5 (`dark`): until then, fire from more than one tile away does 40% less damage.
 - In annihilation mode the army crosses at once, and units that nobody on foot could reach (`cutOff`) start on the main bank.
@@ -549,20 +552,20 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 
 #### Shiloh
 
-- **Confederates** win by capturing Pittsburg Landing, or by breaking the Union army (below 15%).
-- **Union** wins by holding the landing through turn 14, or by breaking the Confederate army (below 28%).
+- **Confederates** win by capturing Pittsburg Landing, or by breaking the Union army (below 20%).
+- **Union** wins by holding the landing through turn 14, or by breaking the Confederate army (below 20%).
 - Confederate reinforcements arrive on turns 2 and 3; one Union brigade arrives on turn 10 and six more on turn 11.
 - Birge's sharpshooters are in the Union camps. The Confederates have an ambulance from the start, the Union one on turn 10, with Nelson.
 
 #### Plum Point Bend
 
-- **Union** wins if the Cincinnati is still afloat after 10 turns, or by breaking the River Defense Fleet (below 30%).
-- **Confederates** win by sinking the Cincinnati, or by breaking the Union flotilla (below 35%, from turn 5 on).
+- **Union** wins if the Cincinnati is still afloat after 10 turns, or by breaking the River Defense Fleet (below 20%).
+- **Confederates** win by sinking the Cincinnati, or by breaking the Union flotilla (below 20%, from turn 5 on).
 
 #### Memphis
 
-- **Union** wins by breaking the River Defense Fleet (below 30%) before turn 12 is over.
-- **Confederates** win by keeping it together through turn 12, or by breaking the Union squadron (below 35%).
+- **Union** wins by breaking the River Defense Fleet (below 20%) before turn 12 is over.
+- **Confederates** win by keeping it together through turn 12, or by breaking the Union squadron (below 20%).
 - A battle of ships. The rams (`rams` in the scenario) do double damage when they attack a ship right beside them. Ellet's rams have no guns (`unarmed`), so that is all they can do. Every boat has armor that takes off 45%.
 - Two more Union rams arrive on turn 6. In the real battle they misunderstood their orders and never came.
 
@@ -570,23 +573,23 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 
 #### Antietam
 
-- **Union** wins by capturing Sharpsburg, or by breaking the Confederate army (below 12%).
-- **Confederates** win by holding Sharpsburg through turn 16, or by breaking the Union army (below 15%).
+- **Union** wins by capturing Sharpsburg, or by breaking the Confederate army (below 20%).
+- **Confederates** win by holding Sharpsburg through turn 16, or by breaking the Union army (below 20%).
 - Union reinforcements arrive on turns 2, 3, 5 and 8; Confederate on turns 4, 6 and 10.
 - The Cornfield is standing corn, 2 stars of cover on each of its six tiles until somebody is hit there, and none after that.
 - The Union has a signal station on Elk Ridge, the U.S. Engineer Battalion by the Middle Bridge, who can lay another bridge over the creek, and the 2nd U.S. Sharpshooters at the Cornfield.
 
 #### Fredericksburg
 
-- **Union** wins by capturing Marye's Heights or Prospect Hill, or by breaking the Confederate army (below 21%).
-- **Confederates** win by holding both through turn 18, or by breaking the Union army (below 15%).
+- **Union** wins by capturing Marye's Heights or Prospect Hill, or by breaking the Confederate army (below 20%).
+- **Confederates** win by holding both through turn 18, or by breaking the Union army (below 20%).
 - It opens on December 11: two crews of Union engineers build bridges to the town (the dashed squares) while Mississippi riflemen shoot at them from the houses. The computer's riflemen leave on turn 4.
 - Franklin's wing crosses south of the town on turn 4, and more Union men come up on turns 9 and 11. The Union army cannot be broken before turn 11.
 
 #### Chancellorsville
 
-- **Confederates** win by capturing Chancellorsville, or by breaking the Union army (below 14%).
-- **Union** wins by holding Chancellorsville through turn 17, or by breaking the Confederate army (below 14%).
+- **Confederates** win by capturing Chancellorsville, or by breaking the Union army (below 20%).
+- **Union** wins by holding Chancellorsville through turn 17, or by breaking the Confederate army (below 20%).
 - Jackson's corps arrives in the west on turns 5, 6 and 7. More Confederates come on turns 9 and 10, and two Union brigades on turn 9.
 - Warren's engineers can dig a new line behind the crossroads, and Martin's horse artillery is with the cavalry at Hazel Grove.
 
@@ -594,22 +597,22 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 
 - A cavalry battle: Pleasonton's Union cavalry corps, with two brigades of infantry, against Stuart's cavalry.
 - **Union** wins by holding Fleetwood Hill at nightfall after turn 14, or by breaking the Confederate cavalry (below 20%).
-- **Confederates** win by holding the hill at nightfall, or by breaking the Union corps (below 30%).
+- **Confederates** win by holding the hill at nightfall, or by breaking the Union corps (below 20%).
 - Gregg's wing arrives at Kelly's Ford on turn 3 and Duffié's division on turn 4; Munford's brigade comes for the Confederates on turn 5. The Confederate cavalry cannot be broken before then.
 - Stuart's signal station is on Fleetwood Hill, and helps his guns as long as it stands.
 - Both sides have ambulances.
 
 #### Gettysburg
 
-- **Confederates** win by capturing Cemetery Hill, or by breaking the Union army (below 21%).
-- **Union** wins by holding Cemetery Hill through turn 17, or by breaking the Confederate army (below 17%).
+- **Confederates** win by capturing Cemetery Hill, or by breaking the Union army (below 20%).
+- **Union** wins by holding Cemetery Hill through turn 17, or by breaking the Confederate army (below 20%).
 - Union reinforcements arrive on turns 2, 3 and 7; Confederate on turns 2, 3, 4, 7 and 11. The Union army cannot be broken before turn 7.
 - Vincent's brigade, with the 20th Maine, charges with the bayonet on turns 9 and 10. On turns 12 and 13 the Confederate cannon reach 1 tile farther and stun whoever they hit (`cannonade` in the scenario), and Pickett's three brigades charge on turns 13 and 14.
 
 #### Williamsport
 
 - **Confederates** win by getting 4 of the 12 units with a star over the flooded Potomac before turn 15 is over. The Union army cannot be broken here. The units without a star are the rear guard: they may leave too, but do not count (`exit.units` in the scenario).
-- **Union** wins by keeping them from it, by destroying 9 of the 12, or by breaking the Confederate army (below 10%).
+- **Union** wins by keeping them from it, by destroying 9 of the 12, or by breaking the Confederate army (below 20%).
 - The only way over at first is a ferry (`raft` in the scenario). Engineers build a landing of two tiles out to it, a unit that ends its move there goes over, and the ferry is back three turns later. It leaves the engineers behind. A second crew can build a bridge of five tiles at Falling Waters, in nine turns. On turn 12 the river has fallen (`falls` turns water into a ford), and men can wade it at Williamsport.
 - Six brigades of Union cavalry are there from the start, the corps arrive on turns 2 to 5, and some militia on turn 8. The computer's Confederates hold the ridge, and send two at a time to the ferry.
 
@@ -617,20 +620,20 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 
 #### Iuka
 
-- **Confederates** win by getting four of Price's six wagons off the map by the Fulton Road (the last column, rows 11 to 13), or by breaking the Union army (below 10%).
-- **Union** wins by catching three wagons, by keeping them from getting away through turn 11, or by breaking the Confederate army (below 10%).
+- **Confederates** win by getting four of Price's six wagons off the map by the Fulton Road (the last column, rows 11 to 13), or by breaking the Union army (below 20%).
+- **Union** wins by catching three wagons, by keeping them from getting away through turn 11, or by breaking the Confederate army (below 20%).
 - The wagons leave Iuka on turns 5, 6 and 7. A scenario's `exit` can cover part of an edge (`rows`), and have a name (`by`).
 
 #### Corinth
 
-- **Confederates** win by capturing the railroad crossing in Corinth, or by breaking the Union army (below 15%).
+- **Confederates** win by capturing the railroad crossing in Corinth, or by breaking the Union army (below 20%).
 - **Union** wins by holding Corinth through turn 14, or by breaking the Confederate army (below 20%).
 - Two days: turns 1 to 7 and 8 to 14. The computer's Confederates stop for the night (`halt`), and Lovell's division starts late on the second day.
 - Prime's working parties, who dug the batteries, are engineers: they can dig more in front of the town.
 
 #### Champion Hill
 
-- **Union** wins by capturing the road at Baker's Creek bridge, or by breaking the Confederate army (below 5%).
+- **Union** wins by capturing the road at Baker's Creek bridge, or by breaking the Confederate army (below 20%).
 - **Confederates** win by holding the bridge through turn 15, or by breaking the Union army (below 20%).
 - Union reinforcements arrive on turns 5 and 6. The Union army cannot be broken before then.
 - Lockett's engineers, who rebuilt the bridge on the Raymond Road that week, hold the crossing in the south.
@@ -638,13 +641,13 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 #### Vicksburg
 
 - **Union** wins by capturing Vicksburg or the depot with infantry, or by breaking the garrison (below 20%).
-- **Confederates** win by holding both for 13 turns, or by breaking the Union army (below 28%).
+- **Confederates** win by holding both for 13 turns, or by breaking the Union army (below 20%).
 - Lockett's engineers can mend the Confederate line with new trenches.
 
 #### Port Hudson
 
 - **Union** wins by capturing Commissary Hill or Port Hudson, or by breaking the garrison (below 20%).
-- **Confederates** win by holding both through turn 14, or by breaking the Union army (below 18%).
+- **Confederates** win by holding both through turn 14, or by breaking the Union army (below 20%).
 - The computer attacks in three pieces, as Banks's generals did: the north at once, the Native Guards from turn 4, the east from turn 7.
 - Miles's three units have spare loaded rifles (`rifles`): they fire back at full strength, whatever the attack did to them.
 - Logan's cavalry arrives behind the Union army on turn 8. The Union mortar schooners are moored, and hit only the land.
@@ -661,74 +664,74 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 
 #### Stones River
 
-- **Confederates** win by capturing the Nashville Pike, or by breaking the Union army (below 8%).
-- **Union** wins by holding the Nashville Pike through turn 14, by capturing Murfreesboro, or by breaking the Confederate army (below 6%).
+- **Confederates** win by capturing the Nashville Pike, or by breaking the Union army (below 20%).
+- **Union** wins by holding the Nashville Pike through turn 14, by capturing Murfreesboro, or by breaking the Confederate army (below 20%).
 - A bridge party of the Pioneer Brigade stands at the ford, and both armies have ambulances.
 
 #### Chickamauga
 
-- **Confederates** win by capturing Snodgrass Hill, or by breaking the Union army (below 5%).
-- **Union** wins by holding Snodgrass Hill through turn 17, or by breaking the Confederate army (below 10%).
+- **Confederates** win by capturing Snodgrass Hill, or by breaking the Union army (below 20%).
+- **Union** wins by holding Snodgrass Hill through turn 17, or by breaking the Confederate army (below 20%).
 - Union reinforcements arrive on turns 2 to 6, and Granger's two brigades on turn 11. Confederates arrive every turn from 2 to 9.
 
 #### Chattanooga
 
-- **Union** wins by holding both Bragg's headquarters and the Cravens house on Lookout Mountain at once (`needsAll`), or by breaking the Confederate army (below 15%).
-- **Confederates** win by keeping or winning back either of them through turn 14, or by breaking the Union army (below 30%).
+- **Union** wins by holding both Bragg's headquarters and the Cravens house on Lookout Mountain at once (`needsAll`), or by breaking the Confederate army (below 20%).
+- **Confederates** win by keeping or winning back either of them through turn 14, or by breaking the Union army (below 20%).
 - Union reinforcements arrive on turns 2, 3, 4, 5, 7 and 8; Confederate on turns 2, 3, 6, 7 and 8.
 - The Confederate signal station is on Lookout Mountain, and Hooker brings engineers for the burned bridge over Chattanooga Creek.
 
 #### Fort Sanders
 
-- **Confederates** win by capturing Fort Sanders with infantry by the end of turn 11, or by breaking the garrison (below 25%).
-- **Union** wins by holding it until then, or by breaking the Confederates (below 30%) after turn 5.
+- **Confederates** win by capturing Fort Sanders with infantry by the end of turn 11, or by breaking the garrison (below 20%).
+- **Union** wins by holding it until then, or by breaking the Confederates (below 20%) after turn 5.
 - Telegraph wire (`wire` terrain) and the frozen ditch (`ditch`) each take 2 moves to cross, and guns can't cross them. Anyone down in the ditch takes 30% more damage from anyone who isn't, and anyone caught in the wire 10% more. Fire from beyond the next tile does 40% less through turn 3.
 
 ### Sherman and Thomas
 
 #### Resaca
 
-- **Union** wins by capturing Corput's battery, which sticks out in front of the Confederate line, or by breaking the Confederate army (below 30%).
-- **Confederates** win by capturing the end of the Union line, by the railroad, by holding the battery until night (the end of turn 12), or by breaking the Union army (below 25%).
+- **Union** wins by capturing Corput's battery, which sticks out in front of the Confederate line, or by breaking the Confederate army (below 20%).
+- **Confederates** win by capturing the end of the Union line, by the railroad, by holding the battery until night (the end of turn 12), or by breaking the Union army (below 20%).
 - Stewart's four brigades leave the trenches on turns 5 and 6 when the computer plays them. Hovey's recruits come on turn 4, and two Confederate brigades on turn 5.
 - The 58th Indiana, Sherman's bridge builders, and Presstman's Confederate engineers are there.
 
 #### Kennesaw Mountain
 
 - **Union** wins by capturing Pigeon Hill or Cheatham Hill with infantry, or by breaking the Confederate army (below 20%).
-- **Confederates** win by holding both hills for 13 turns, or by breaking the Union army (below 32%) after turn 4.
+- **Confederates** win by holding both hills for 13 turns, or by breaking the Union army (below 20%) after turn 4.
 - Two brigades of Stanley's division come up for the Union on turn 4, and two of Geary's on turn 5.
 - A Confederate signal station on the summit, and the 66th Illinois with their own Henry rifles as sharpshooters at the foot of it.
 
 #### Atlanta
 
-- **Confederates** win by capturing Bald Hill, or by breaking the Union army (below 26%).
-- **Union** wins by holding Bald Hill through turn 16, or by breaking the Confederate army (below 12%).
+- **Confederates** win by capturing Bald Hill, or by breaking the Union army (below 20%).
+- **Union** wins by holding Bald Hill through turn 16, or by breaking the Confederate army (below 20%).
 - Confederate reinforcements arrive on turns 2, 3 and 4; one Union brigade arrives on turn 10. The Confederate army cannot be broken before turn 4.
 - Reese's engineers work on Bald Hill.
 
 #### Jonesborough
 
-- **Union** wins by capturing the angle in Hardee's line, or by breaking the Confederate army (below 25%).
-- **Confederates** win by holding it until dark, the end of turn 10, or by breaking the Union army (below 35%).
+- **Union** wins by capturing the angle in Hardee's line, or by breaking the Confederate army (below 20%).
+- **Confederates** win by holding it until dark, the end of turn 10, or by breaking the Union army (below 20%).
 - The angle is the one place in the line where the men are not in trenches. Baird's other brigades arrive on turn 3 and Stanley's corps on turns 5 and 6, east of the railroad.
 
 #### Franklin
 
-- **Union** wins by holding the Carter House through turn 14, by capturing Winstead Hill, or by breaking the Confederate army (below 10%, after turn 8).
-- **Confederates** win by capturing the Carter House, or by breaking the Union army (below 10%).
+- **Union** wins by holding the Carter House through turn 14, by capturing Winstead Hill, or by breaking the Confederate army (below 20%, after turn 8).
+- **Confederates** win by capturing the Carter House, or by breaking the Union army (below 20%).
 - Twining's engineers, who mended the bridges over the Harpeth that day, can dig or lay a bridge.
 
 #### Nashville
 
 - **Union** wins by capturing Shy's Hill within 14 turns, or by breaking the Confederate army (below 20%).
-- **Confederates** win by holding Shy's Hill through turn 14, by capturing Fort Negley, or by breaking the Union army (below 10%).
+- **Confederates** win by holding Shy's Hill through turn 14, by capturing Fort Negley, or by breaking the Union army (below 20%).
 - Foster's engineers are at the unfinished redoubts on Hood's left.
 
 #### Bentonville
 
 - Whoever holds the Morris farm at the end of turn 12 wins.
-- Either side also wins by breaking the other army (below 10%).
+- Either side also wins by breaking the other army (below 20%).
 - Union reinforcements arrive on turns 3, 5 and 7, and Confederate ones on turns 3 and 4.
 - Hampton's horse artillery holds the gap in the Confederate line.
 
@@ -739,35 +742,35 @@ A gentle first battle. It can only be led as the Union, against the computer (`o
 Nobody won the real battle, so here either side can win by taking a place.
 
 - **Union** wins by capturing Lee's headquarters at the Tapp farm, by holding the Brock Road crossroads through turn 16, or by breaking the Confederate army (below 20%).
-- **Confederates** win by capturing the crossroads, or by breaking the Union army (below 12%).
+- **Confederates** win by capturing the crossroads, or by breaking the Union army (below 20%).
 - Union reinforcements arrive on turns 2, 4, 5, 6, 8 and 9; Confederate on turns 2, 8 and 9. Neither army can be broken before the last of its men arrive.
 - Union engineers near the Brock Road, and sharpshooters on both sides.
 
 #### Spotsylvania
 
-- **Union** wins by capturing Spotsylvania Court House, or by breaking the Confederate army (below 10%).
-- **Confederates** win by holding Spotsylvania Court House through turn 14, by capturing Piney Branch Church, or by breaking the Union army (below 10%, after turn 4).
+- **Union** wins by capturing Spotsylvania Court House, or by breaking the Confederate army (below 20%).
+- **Confederates** win by holding Spotsylvania Court House through turn 14, by capturing Piney Branch Church, or by breaking the Union army (below 20%, after turn 4).
 - Bayonet charges: Upton's brigade on turns 5 and 6, Miles's and Brooke's on 7 and 8, and Gordon's Georgians and Virginians on 8 and 9. The Confederate guns in the Mule Shoe cannot fire on turns 5 to 7 (`hitched` in the scenario), because Lee sent them away for a night.
 - Coehorn mortars come up with Hancock, and Confederate engineers can dig a second line behind the Mule Shoe.
 
 #### Cold Harbor
 
-- **Union** wins by capturing New Cold Harbor, or by breaking the Confederate army (below 13%).
-- **Confederates** win by holding New Cold Harbor through turn 15, by capturing Old Cold Harbor, or by breaking the Union army (below 10%, after turn 6).
+- **Union** wins by capturing New Cold Harbor, or by breaking the Confederate army (below 20%).
+- **Confederates** win by holding New Cold Harbor through turn 15, by capturing Old Cold Harbor, or by breaking the Union army (below 20%, after turn 6).
 - From turn 6 on, infantry of both sides can dig earthworks where it stands (`allDig` in the scenario).
 - Coehorn mortars come up with Hancock.
 
 #### Petersburg
 
-- **Union** wins by capturing the courthouse in Petersburg, or by breaking the Confederate army (below 15%, once all of it has come).
-- **Confederates** win by holding the courthouse until midnight (the end of turn 12), or by breaking the Union army (below 25%).
+- **Union** wins by capturing the courthouse in Petersburg, or by breaking the Confederate army (below 20%, once all of it has come).
+- **Confederates** win by holding the courthouse until midnight (the end of turn 12), or by breaking the Union army (below 20%).
 - The Union guns come on turn 4 and two of Hancock's brigades on turn 7. Hoke's three brigades come on turns 6, 7 and 8, the first of them on a train that is seen from turn 4 on.
 - Graham's battery is horse artillery, and both sides have ambulances.
 
 #### The Crater
 
 - **Union** wins by capturing Blandford Church on Cemetery Hill, or by breaking the Confederate army (below 20%).
-- **Confederates** win by holding the church through turn 12, or by breaking the IX Corps (below 28%).
+- **Confederates** win by holding the church through turn 12, or by breaking the IX Corps (below 20%).
 - The 48th Pennsylvania can fire the mine (`mine` in the scenario) from its mouth, once: 90% damage to whoever is on top of it, 25% to anyone beside it, and enemies within 3 tiles are stunned: they cannot fire back or do anything on their next turn. It turns three tiles of trench into a crater, which only men on foot can enter, at a cost of 3 moves. It has no cover, and units in it take 30% more damage from anyone outside it.
 - Ferrero's two brigades of U.S. Colored Troops arrive on turn 3 and Turner's men on turn 5. Mahone's brigades come for the Confederates on turns 4, 5 and 7.
 - Confederate Coehorn mortars stand behind the place where the mine goes off.
@@ -775,56 +778,56 @@ Nobody won the real battle, so here either side can win by taking a place.
 
 #### Five Forks
 
-- **Union** wins by capturing Five Forks, or by breaking the Confederate force (below 5%).
-- **Confederates** win by holding Five Forks through turn 14, or by breaking the Union force (below 16%).
+- **Union** wins by capturing Five Forks, or by breaking the Confederate force (below 20%).
+- **Confederates** win by holding Five Forks through turn 14, or by breaking the Union force (below 20%).
 - Union reinforcements arrive on turns 2, 5, 6 and 7. The Confederates get none. The Union force cannot be broken before the last of them arrive.
 - On turns 10 to 12 Pickett and Fitzhugh Lee are at the shad bake: every Confederate unit goes 1 tile less, and the two give no bonus (`leaderless` in the scenario).
 - Both sides have ambulances.
 
 #### Sailor's Creek
 
-- **Union** wins by keeping eight Confederate units from leaving by the west edge of the map until the end of turn 12, or by breaking the Confederate force (below 10%).
-- **Confederates** win by moving eight units off the west edge by then, or by breaking the Union force (below 10%).
+- **Union** wins by keeping eight Confederate units from leaving by the west edge of the map until the end of turn 12, or by breaking the Confederate force (below 20%).
+- **Confederates** win by moving eight units off the west edge by then, or by breaking the Union force (below 20%).
 - Union reinforcements arrive on turns 2, 3, 5 and 6, and Confederate ones on turns 2 to 4.
 
 #### Appomattox Court House
 
-- **Confederates** win by capturing the crossroads on the Lynchburg road, or by breaking the Union army (below 12%).
-- **Union** wins by holding it until the end of turn 9, when the white flags come out, or by breaking the Confederates (below 10%).
+- **Confederates** win by capturing the crossroads on the Lynchburg road, or by breaking the Union army (below 20%).
+- **Union** wins by holding it until the end of turn 9, when the white flags come out, or by breaking the Confederates (below 20%).
 - Fog lies over the field until the end of turn 2. Union infantry and cavalry arrive on turns 3 to 6, and nobody comes for the Confederates.
 
 ### Shenandoah Valley
 
 #### First Winchester
 
-- **Union** wins by getting four of Banks's six wagons off the west edge by the Martinsburg Pike before the end of turn 10, or by breaking the Confederates (below 15%). The wagons come out of the depot on turns 4, 5 and 7.
-- **Confederates** win by catching three of them, by keeping them there until then, or by breaking the Union army (below 12%).
+- **Union** wins by getting four of Banks's six wagons off the west edge by the Martinsburg Pike before the end of turn 10, or by breaking the Confederates (below 20%). The wagons come out of the depot on turns 4, 5 and 7.
+- **Confederates** win by catching three of them, by keeping them there until then, or by breaking the Union army (below 20%).
 - Fog lies over the field until the end of turn 3: fire from more than one tile away does 40% less damage. Abrams Creek can be crossed at its bridges and its shallow places.
 
 #### New Market
 
-- **Confederates** win by capturing Bushong's Hill with infantry by the end of turn 12, or by breaking the Union army (below 18%) after turn 9.
-- **Union** wins by holding the hill until then, or by breaking the Confederates (below 22%).
+- **Confederates** win by capturing Bushong's Hill with infantry by the end of turn 12, or by breaking the Union army (below 20%) after turn 9.
+- **Union** wins by holding the hill until then, or by breaking the Confederates (below 20%).
 - Deep mud (`mud` terrain) takes foot soldiers 2 moves and horses and guns 3, and gives no cover. A storm from turn 5 on cuts fire from beyond the next tile, and fire back at an attacker, by 20%.
 - A Union signal station stands on Bushong's Hill.
 
 #### Monocacy
 
-- **Confederates** win by capturing the Washington road with infantry by the end of turn 12, or by breaking the Union army (below 12%).
-- **Union** wins by holding the road until then, or by breaking the Confederates (below 22%).
+- **Confederates** win by capturing the Washington road with infantry by the end of turn 12, or by breaking the Union army (below 20%).
+- **Union** wins by holding the road until then, or by breaking the Confederates (below 20%).
 - The Union has engineers beside the covered bridge, who can burn it. Then the ways over the river are the railroad bridge, the stone bridge and the ford.
 
 #### Third Winchester
 
-- **Union** wins by capturing the redoubt in front of Winchester, or by breaking the Confederate army (below 15%, once all of it has come).
+- **Union** wins by capturing the redoubt in front of Winchester, or by breaking the Confederate army (below 20%, once all of it has come).
 - **Confederates** win by holding the redoubt until night (the end of turn 11), or by breaking the Union army (below 20%, once all of it has come).
 - Crook's men come on turn 4, and four brigades of Union cavalry from the north on turn 6. Breckinridge's two brigades come on turn 4, and Payne's cavalry on turn 5.
 - Horse artillery comes down the Martinsburg Pike with Merritt's cavalry.
 
 #### Cedar Creek
 
-- **Confederates** win by capturing Sheridan's line on the Valley Pike, or by breaking the Union army (below 21%).
-- **Union** wins by holding Sheridan's line through turn 16, or by breaking the Confederate army (below 12%).
+- **Confederates** win by capturing Sheridan's line on the Valley Pike, or by breaking the Union army (below 20%).
+- **Union** wins by holding Sheridan's line through turn 16, or by breaking the Confederate army (below 20%).
 - Union reinforcements arrive with Sheridan on turn 8.
 - Hotchkiss, whose map this attack is, has a signal party with Early.
 
@@ -832,8 +835,8 @@ Nobody won the real battle, so here either side can win by taking a place.
 
 #### Hampton Roads
 
-- **Union** wins by keeping the USS Minnesota afloat through turn 12, or by breaking the Confederate squadron (below 30%).
-- **Confederates** win by destroying the Minnesota, or by breaking the Union squadron (below 30%).
+- **Union** wins by keeping the USS Minnesota afloat through turn 12, or by breaking the Confederate squadron (below 20%).
+- **Confederates** win by destroying the Minnesota, or by breaking the Union squadron (below 20%).
 - A battle of ships, so boats count toward strength. The Minnesota is aground, and the shallows take 20% off every hit on her; the Virginia's armor takes off 60% and the Monitor's 50%. The Cumberland and the Congress are at anchor and cannot move.
 - Three Confederate gunboats come down the James on turn 3. The Monitor arrives on turn 6.
 
@@ -849,33 +852,33 @@ Nobody won the real battle, so here either side can win by taking a place.
 #### Galveston
 
 - **Confederates** win by capturing Kuhn's Wharf, or by destroying the 42nd Massachusetts on it.
-- **Union** wins by holding the wharf through turn 10, or by breaking the Confederate army (below 45%).
+- **Union** wins by holding the wharf through turn 10, or by breaking the Confederate army (below 20%).
 - Boats on both sides don't count toward an army's strength. The Westfield is aground and cannot move, and the only way onto the wharf is through the shallows where its planks were torn up.
 
 #### Fort Wagner
 
 - **Union** wins by capturing Battery Wagner with infantry by the end of turn 12. The garrison does not break.
-- **Confederates** win by holding it until then, or by breaking the Union army (below 15%) after turn 4.
+- **Confederates** win by holding it until then, or by breaking the Union army (below 20%) after turn 4.
 - It is dusk: fire from beyond the next tile does half the damage all battle. The 31st North Carolina stays in the bombproof until turn 5, so the sea bastion starts empty.
 - Siege mortars and the 1st New York Engineers join the Union side.
 
 #### Olustee
 
-- **Union** wins by holding the old field (column 11, row 7) at the end of turn 11, or by breaking the Confederate army (below 10%).
-- **Confederates** win by holding the field at the end of turn 11, if nobody holds it then, or by breaking the Union army (below 10%).
+- **Union** wins by holding the old field (column 11, row 7) at the end of turn 11, or by breaking the Confederate army (below 20%).
+- **Confederates** win by holding the field at the end of turn 11, if nobody holds it then, or by breaking the Union army (below 20%).
 - Both sides have ambulances.
 
 #### Mobile Bay
 
 - **Union** wins by sinking or taking the ironclad CSS Tennessee.
-- **Confederates** win by keeping her afloat through turn 12, or by breaking the Union force (below 25%).
+- **Confederates** win by keeping her afloat through turn 12, or by breaking the Union force (below 20%).
 - This is a battle of ships, so boats count toward an army's strength. The Tennessee's armor takes 55% off the damage of every hit.
 - A Union ship that stops among the torpedoes has 1 chance in 5 of striking one, which costs it 80% of its health. The open channel runs right under Fort Morgan.
 
 #### Second Fort Fisher
 
-- **Union** wins by capturing the magazine in the middle of the fort by the end of turn 12, or by breaking the garrison (below 15%, once all of it has come).
-- **Confederates** win by holding the magazine until ten at night (the end of turn 12), or by breaking the Union army (below 25%, once all of it has come).
+- **Union** wins by capturing the magazine in the middle of the fort by the end of turn 12, or by breaking the garrison (below 20%, once all of it has come).
+- **Confederates** win by holding the magazine until ten at night (the end of turn 12), or by breaking the Union army (below 20%, once all of it has come).
 - Bell's brigade comes on turn 3 and Abbott's on turn 6. A South Carolina regiment gets into the fort on turn 2. The ships' guns can reach most of the fort, but only infantry can capture it.
 - Curtis's axmen are engineers, and sixty of his men with Spencers are sharpshooters.
 
@@ -883,13 +886,13 @@ Nobody won the real battle, so here either side can win by taking a place.
 
 #### Wilson's Creek
 
-- **Union** wins by capturing Price's headquarters, by holding Bloody Hill through turn 14, or by breaking the Confederate army (below 15%).
-- **Confederates** win by capturing Bloody Hill, or by breaking the Union army (below 15%).
+- **Union** wins by capturing Price's headquarters, by holding Bloody Hill through turn 14, or by breaking the Confederate army (below 20%).
+- **Confederates** win by capturing Bloody Hill, or by breaking the Union army (below 20%).
 - There are no reinforcements, but Pearce's Arkansas troops wait until turns 7 to 9.
 
 #### Pea Ridge
 
-- Either side wins by holding Elkhorn Tavern after turn 12 (standing on it, or having more health within 2 tiles of it), or by breaking the enemy (below 10%).
+- Either side wins by holding Elkhorn Tavern after turn 12 (standing on it, or having more health within 2 tiles of it), or by breaking the enemy (below 20%).
 - Turns 1 to 7 are March 7, and 8 to 12 March 8. The rest of Price's and McCulloch's columns arrives on turns 2 and 3.
 - The computer's Texan and Cherokee cavalry stands still on turns 5 to 8: its generals have been killed, and nobody has told it who is in command.
 
@@ -903,13 +906,13 @@ Nobody won the real battle, so here either side can win by taking a place.
 #### Prairie Grove
 
 - **Union** wins by capturing the Borden house on the ridge, or by breaking the Confederate army (below 20%).
-- **Confederates** win by capturing the ford in the east, by holding the Borden house until night (the end of turn 12), or by breaking the Union army (below 25%, once all of it has come).
+- **Confederates** win by capturing the ford in the east, by holding the Borden house until night (the end of turn 12), or by breaking the Union army (below 20%, once all of it has come).
 - Blunt's division comes from the west: cavalry on turn 5, infantry on turn 6, and more guns on turn 7.
 - Both sides have ambulances.
 
 #### Westport
 
-- **Union** wins by capturing the crossroads that Price's wagons are using, or by breaking the Confederate army (below 15%).
+- **Union** wins by capturing the crossroads that Price's wagons are using, or by breaking the Confederate army (below 20%).
 - **Confederates** win by capturing Westport, by holding the crossroads until the wagons are gone (the end of turn 11), or by breaking the Union army (below 20%, once all of it has come).
 - Pleasonton's cavalry comes to Byram's Ford, in the east, on turns 2 and 4, and to the southern ford on turn 5. Blair's brigade comes to Westport on turn 3.
 
@@ -1072,9 +1075,7 @@ The main knobs are in `src/engine/data.ts` (`BASE_DAMAGE`, `DAMAGE_SCALE`,
 `SIMULTANEOUS_FIRE`, terrain stars and move costs). Each scenario also sets its
 `routThreshold`, `turnLimit`, reinforcement timing, and unit strengths.
 
-Computer-vs-computer results (200 games each, `npm run balance`, with the standard rules), as the share of games the Union wins:
-Fort Sumter 55%, Bull Run 50%, Wilson's Creek 58%, Fort Henry 32%, Fort Donelson 67%, Pea Ridge 68%, Hampton Roads 59%, Glorieta Pass 60%, Island No. 10 55%, Shiloh 40%, New Orleans 69%, Plum Point Bend 30%, First Winchester 46%, Seven Pines 45%, Memphis 50%, Gaines's Mill 65%, Malvern Hill 43%, Second Bull Run 58%, Chantilly 56%, Antietam 60%, Iuka 52%, Corinth 55%, Perryville 62%, Prairie Grove 57%, Fredericksburg 65%, Stones River 65%, Galveston 37%, Chancellorsville 60%, Champion Hill 48%, Vicksburg 55%, Port Hudson 50%, Brandy Station 55%, Gettysburg 54%, Williamsport 64%, Fort Wagner 50%, Chickamauga 64%, Chattanooga 52%, Fort Sanders 49%, Olustee 55%, the Wilderness 38%, Spotsylvania 43%, New Market 62%, Resaca 42%, Cold Harbor 40%, Petersburg 51%, Kennesaw Mountain 57%, Monocacy 64%, Atlanta 62%, the Crater 62%, Mobile Bay 49%, Jonesborough 58%, Third Winchester 52%, Cedar Creek 53%, Westport 54%, Franklin 57%, Nashville 50%, Second Fort Fisher 62%, Bentonville 57%, Five Forks 45%, Sailor's Creek 67% and Appomattox Court House 43%.
-Every battle should stay between 30% and 70%, so that neither side can be sure of winning.
+The balance is being done over from version 0.9.0, First Bull Run first, so there are no numbers to give yet ([BALANCE.md](BALANCE.md)).
 Also look at *when* the attacker wins:
 if most wins come on the last turn or two, the battle needs more turns. `noRoutWhileWaiting` keeps a side
 from being routed before its last reinforcements are up.

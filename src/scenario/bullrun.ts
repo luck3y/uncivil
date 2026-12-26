@@ -99,7 +99,7 @@ export const BULL_RUN: Scenario = {
   firstSide: 'union',
   turnLimit: 14,
   turnLimitWinner: 'confederate',
-  routThreshold: { union: 0.39, confederate: 0.2 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [
     { id: 'henry', name: 'Henry House Hill', x: HENRY.x, y: HENRY.y, owner: 'confederate', capturedBy: 'union' },
     { id: 'manassas', name: 'Manassas Junction', x: MANASSAS.x, y: MANASSAS.y, owner: 'confederate', capturedBy: 'union' },
@@ -107,30 +107,30 @@ export const BULL_RUN: Scenario = {
 
   units: [
     // ---- Union: Hunter's and Heintzelman's divisions, the flanking column ----
-    { id: 'u_burnside', side: 'union', type: 'infantry', name: '2nd Brigade (Burnside)', leader: 'Col. Ambrose Burnside', x: 9, y: 1, hp: 97 },
-    { id: 'u_porter', side: 'union', type: 'infantry', name: '1st Brigade (Porter)', leader: 'Col. Andrew Porter', x: 10, y: 1, hp: 97 },
-    { id: 'u_griffin', side: 'union', type: 'artillery', name: "Griffin's Battery", leader: 'Capt. Charles Griffin', x: 11, y: 1, hp: 97 },
-    { id: 'u_palmer', side: 'union', type: 'cavalry', name: 'Regular Cavalry Battalion', leader: 'Maj. Innis Palmer', x: 12, y: 1, hp: 97 },
-    { id: 'u_franklin', side: 'union', type: 'infantry', name: '1st Brigade (Franklin)', leader: 'Col. William B. Franklin', x: 13, y: 1, hp: 97 },
-    { id: 'u_willcox', side: 'union', type: 'infantry', name: '2nd Brigade (Willcox)', leader: 'Col. Orlando Willcox', x: 14, y: 1, hp: 97 },
-    { id: 'u_ricketts', side: 'union', type: 'artillery', name: "Ricketts' Battery", leader: 'Capt. James Ricketts', x: 15, y: 1, hp: 97 },
+    { id: 'u_burnside', side: 'union', type: 'infantry', name: '2nd Brigade (Burnside)', leader: 'Col. Ambrose Burnside', x: 9, y: 1 },
+    { id: 'u_porter', side: 'union', type: 'infantry', name: '1st Brigade (Porter)', leader: 'Col. Andrew Porter', x: 10, y: 1 },
+    { id: 'u_griffin', side: 'union', type: 'artillery', name: "Griffin's Battery", leader: 'Capt. Charles Griffin', x: 11, y: 1 },
+    { id: 'u_palmer', side: 'union', type: 'cavalry', name: 'Regular Cavalry Battalion', leader: 'Maj. Innis Palmer', x: 12, y: 1 },
+    { id: 'u_franklin', side: 'union', type: 'infantry', name: '1st Brigade (Franklin)', leader: 'Col. William B. Franklin', x: 13, y: 1 },
+    { id: 'u_willcox', side: 'union', type: 'infantry', name: '2nd Brigade (Willcox)', leader: 'Col. Orlando Willcox', x: 14, y: 1 },
+    { id: 'u_ricketts', side: 'union', type: 'artillery', name: "Ricketts' Battery", leader: 'Capt. James Ricketts', x: 15, y: 1 },
     // ---- Union: Tyler's division at the Stone Bridge ----
-    { id: 'u_sherman', side: 'union', type: 'infantry', name: '3rd Brigade (Sherman)', leader: 'Col. William T. Sherman', x: 13, y: 5, hp: 97,
+    { id: 'u_sherman', side: 'union', type: 'infantry', name: '3rd Brigade (Sherman)', leader: 'Col. William T. Sherman', x: 13, y: 5,
       order: { kind: 'hold', radius: 2, untilTurn: 3 } },
-    { id: 'u_keyes', side: 'union', type: 'infantry', name: '1st Brigade (Keyes)', leader: 'Col. Erasmus Keyes', x: 13, y: 6, hp: 97,
+    { id: 'u_keyes', side: 'union', type: 'infantry', name: '1st Brigade (Keyes)', leader: 'Col. Erasmus Keyes', x: 13, y: 6,
       order: { kind: 'hold', radius: 2, untilTurn: 3 } },
-    { id: 'u_schenck', side: 'union', type: 'infantry', name: '2nd Brigade (Schenck)', leader: 'Brig. Gen. Robert Schenck', x: 14, y: 5, hp: 97,
+    { id: 'u_schenck', side: 'union', type: 'infantry', name: '2nd Brigade (Schenck)', leader: 'Brig. Gen. Robert Schenck', x: 14, y: 5,
       order: { kind: 'hold', radius: 2, untilTurn: 3 } },
-    { id: 'u_carlisle', side: 'union', type: 'artillery', name: "Carlisle's Battery", leader: 'Capt. J. Howard Carlisle', x: 13, y: 4, hp: 97 },
+    { id: 'u_carlisle', side: 'union', type: 'artillery', name: "Carlisle's Battery", leader: 'Capt. J. Howard Carlisle', x: 13, y: 4 },
     // ---- Union: demonstration at Blackburn's Ford ----
     {
-      id: 'u_richardson', side: 'union', type: 'infantry', name: '4th Brigade (Richardson)', leader: 'Col. Israel Richardson', x: 21, y: 12, hp: 97,
+      id: 'u_richardson', side: 'union', type: 'infantry', name: '4th Brigade (Richardson)', leader: 'Col. Israel Richardson', x: 21, y: 12,
       order: { kind: 'hold', radius: 1, untilTurn: 8 },
     },
 
     // ---- Confederate: the left, near the Stone Bridge ----
     {
-      id: 'c_evans', side: 'confederate', type: 'infantry', name: "Evans' Demi-Brigade", leader: 'Col. Nathan Evans', x: 10, y: 5, hp: 60,
+      id: 'c_evans', side: 'confederate', type: 'infantry', name: "Evans' Demi-Brigade", leader: 'Col. Nathan Evans', x: 10, y: 5, hp: 60, under: 'only half a brigade',
       order: { kind: 'hold', radius: 1, untilTurn: 9 },
     },
     {
@@ -176,7 +176,7 @@ export const BULL_RUN: Scenario = {
       order: { kind: 'defend', x: 8, y: 7, radius: 1 },
     },
     {
-      id: 'c_garrison', side: 'confederate', type: 'infantry', name: 'Manassas Garrison', leader: 'Col. George Terrett', x: 10, y: 13, hp: 50,
+      id: 'c_garrison', side: 'confederate', type: 'infantry', name: 'Manassas Garrison', leader: 'Col. George Terrett', x: 10, y: 13, hp: 50, under: 'only the men left behind to guard the junction',
       order: { kind: 'hold', radius: 0 },
     },
     {
@@ -193,18 +193,18 @@ export const BULL_RUN: Scenario = {
     {
       turn: 2, side: 'confederate',
       units: [{
-        id: 'c_hampton', side: 'confederate', type: 'infantry', name: "Hampton's Legion", leader: 'Col. Wade Hampton', x: 10, y: 12, hp: 60,
+        id: 'c_hampton', side: 'confederate', type: 'infantry', name: "Hampton's Legion", leader: 'Col. Wade Hampton', x: 10, y: 12, hp: 60, under: 'only about 600 men',
         order: { kind: 'defend', x: 7, y: 6, radius: 2, untilTurn: 9 },
       }],
     },
     {
       turn: 4, side: 'union',
-      units: [{ id: 'u_howard', side: 'union', type: 'infantry', name: '3rd Brigade (Howard)', leader: 'Col. Oliver O. Howard', x: 21, y: 1, hp: 97 }],
+      units: [{ id: 'u_howard', side: 'union', type: 'infantry', name: '3rd Brigade (Howard)', leader: 'Col. Oliver O. Howard', x: 21, y: 1 }],
     },
     {
       // about 350 men, most of them a few weeks in uniform, sent up to the guns on Henry Hill
       turn: 8, side: 'union',
-      units: [{ id: 'u_marines', side: 'union', type: 'infantry', name: 'Marine Battalion (Reynolds)', leader: 'Maj. John G. Reynolds', x: 7, y: 1, hp: 24 }],
+      units: [{ id: 'u_marines', side: 'union', type: 'infantry', name: 'Marine Battalion (Reynolds)', leader: 'Maj. John G. Reynolds', x: 7, y: 1, hp: 25, under: 'only about 350 men, most of them recruits' }],
     },
     {
       // off the train at Manassas Junction: closer to the fight than the edge of the map, so a turn later than when they came from there
@@ -254,7 +254,7 @@ export const BULL_RUN: Scenario = {
         "Most of your army, the Second Division under Col. David Hunter and the Third under Col. Samuel Heintzelman, start at the top of the map. Cross the creek, Bull Run, at Sudley Ford and drive south, into the enemy's flank.",
         "The First Division, under Brig. Gen. Daniel Tyler, faces the Stone Bridge. Keep the Confederates there busy, or fight your way across.",
         'VICTORY: If your infantry captures Henry House Hill or Manassas Junction (which takes two or more turns), or you break the Confederate army, then you have won.',
-        'DEFEAT: If you fail to win within 14 turns, or lose 61% of your strength, then your army will flee the field and you will lose.',
+        'DEFEAT: If you fail to win within 14 turns, or lose 80% of your strength, then your army will flee the field and you will lose.',
         "Watch the railroad at the bottom of the map. Trains bring fresh Confederate brigades in from the left to Manassas Junction, on turns 2 and 6. One more brigade marches in from the bottom left on turn 7.",
       ],
     confederate:
@@ -262,7 +262,7 @@ export const BULL_RUN: Scenario = {
         'You command two Confederate armies: that of Brig. Gen. P. G. T. Beauregard, along Bull Run, and that of Brig. Gen. Joseph E. Johnston, which is still arriving from the Shenandoah Valley.',
         "The Union army is coming around the left end of your line, across Sudley Ford at the top of the map. Only Col. Nathan Evans's brigade, near the Stone Bridge, is there to meet it.",
         'The brigades of Brig. Gen. Barnard Bee, Col. Francis Bartow and Brig. Gen. Thomas Jackson wait in reserve. Others guard the fords further down Bull Run, far from the fight. Move them to the left of the map in time.',
-        'VICTORY: If you hold Henry House Hill and Manassas Junction for 14 turns, or break the Union army (reduce it below 39% strength), then you have won.',
+        'VICTORY: If you hold Henry House Hill and Manassas Junction for 14 turns, or break the Union army (reduce it below 20% strength), then you have won.',
         'DEFEAT: If you lose Henry House Hill or Manassas Junction, or fall below 20% strength, then your army will flee and you will lose.',
         'Reinforcements arrive by train at Manassas Junction on turns 2 and 6, and on foot from the bottom left on turn 7. A small garrison guards the junction itself.',
       ],
@@ -271,11 +271,11 @@ export const BULL_RUN: Scenario = {
   edge: {
     union: {
       text: 'Because you held Fort Sumter, every town in the North wants to see the men who did it. Captain Doubleday would sooner fight: he brings his company and its guns to McDowell.',
-      unit: { id: 'u_sumter', side: 'union', type: 'artillery', name: "Doubleday's Company", leader: 'Capt. Abner Doubleday', x: 16, y: 1, hp: 49 },
+      unit: { id: 'u_sumter', side: 'union', type: 'artillery', name: "Doubleday's Company", leader: 'Capt. Abner Doubleday', x: 16, y: 1, hp: 50, under: 'a single company' },
     },
     confederate: {
       text: 'Because you took Fort Sumter, the harbor batteries at Charleston have nothing left to aim at. Some of the gunners come north with Beauregard.',
-      unit: { id: 'c_charleston', side: 'confederate', type: 'artillery', name: 'Charleston Gunners', leader: 'From the harbor batteries', x: 11, y: 12, hp: 50, order: { kind: 'defend', x: 8, y: 9, radius: 1 } },
+      unit: { id: 'c_charleston', side: 'confederate', type: 'artillery', name: 'Charleston Gunners', leader: 'From the harbor batteries', x: 11, y: 12, hp: 50, under: 'only some of the gunners', order: { kind: 'defend', x: 8, y: 9, radius: 1 } },
     },
   },
 

@@ -92,6 +92,7 @@ export const WILLIAMSPORT: Scenario = {
   raft: { at: { x: 5, y: 3 }, landing: [{ x: 6, y: 3 }, { x: 5, y: 3 }], carries: 1, every: 3 },
   falls: { turn: 12, tiles: [1, 2, 3, 4, 5, 6].map((x) => ({ x, y: 3 })), to: 'ford', text: 'The Potomac is falling: men can wade it at Williamsport.' },
 
+  under: { union: 'heavy losses at Gettysburg, ten days ago', confederate: 'heavy losses at Gettysburg, ten days ago' },
   units: [
     // ---- Confederate: the bridge builders, and the pioneers in the line ----
     { id: 'c_harman', side: 'confederate', type: 'engineer', name: "Harman's Boat Builders", leader: 'Maj. John A. Harman', x: 7, y: 3, hp: 60, order: GO },
@@ -122,56 +123,56 @@ export const WILLIAMSPORT: Scenario = {
     { id: 'c_imboden', side: 'confederate', type: 'cavalry', name: "Imboden's Brigade", leader: 'Brig. Gen. John D. Imboden', x: 8, y: 3, hp: 60, order: line(9, 4, 11, 2) },
 
     // ---- Union: the cavalry, which has been here for a week ----
-    { id: 'u_custer', side: 'union', type: 'cavalry', name: "Kilpatrick's 2nd Brigade (Custer)", leader: 'Brig. Gen. George A. Custer', x: 19, y: 2, hp: 72 },
-    { id: 'u_richmond', side: 'union', type: 'cavalry', name: "Kilpatrick's 1st Brigade (Richmond)", leader: 'Col. Nathaniel Richmond', x: 20, y: 1, hp: 66 },
-    { id: 'u_gamble', side: 'union', type: 'cavalry', name: "Buford's 1st Brigade (Gamble)", leader: 'Col. William Gamble', x: 18, y: 11, hp: 66 },
-    { id: 'u_devin', side: 'union', type: 'cavalry', name: "Buford's 2nd Brigade (Devin)", leader: 'Col. Thomas Devin', x: 19, y: 12, hp: 66 },
+    { id: 'u_custer', side: 'union', type: 'cavalry', name: "Kilpatrick's 2nd Brigade (Custer)", leader: 'Brig. Gen. George A. Custer', x: 19, y: 2, hp: 65 },
+    { id: 'u_richmond', side: 'union', type: 'cavalry', name: "Kilpatrick's 1st Brigade (Richmond)", leader: 'Col. Nathaniel Richmond', x: 20, y: 1, hp: 60 },
+    { id: 'u_gamble', side: 'union', type: 'cavalry', name: "Buford's 1st Brigade (Gamble)", leader: 'Col. William Gamble', x: 18, y: 11, hp: 60 },
+    { id: 'u_devin', side: 'union', type: 'cavalry', name: "Buford's 2nd Brigade (Devin)", leader: 'Col. Thomas Devin', x: 19, y: 12, hp: 60 },
     { id: 'u_merritt', side: 'union', type: 'cavalry', name: "Buford's Reserve Brigade (Merritt)", leader: 'Brig. Gen. Wesley Merritt', x: 18, y: 8, hp: 70 },
     { id: 'u_huey', side: 'union', type: 'cavalry', name: "Gregg's 2nd Brigade (Huey)", leader: 'Col. Pennock Huey', x: 18, y: 4, hp: 60 },
-    { id: 'u_horse', side: 'union', type: 'horse', name: 'Horse Artillery', leader: 'Lt. Alexander Pennington', x: 20, y: 3, hp: 66 },
+    { id: 'u_horse', side: 'union', type: 'horse', name: 'Horse Artillery', leader: 'Lt. Alexander Pennington', x: 20, y: 3, hp: 60 },
     // ---- Union: Sedgwick's corps, at the head of the infantry ----
-    { id: 'u_wright', side: 'union', type: 'infantry', name: "Sedgwick's 1st Division (Wright)", leader: 'Brig. Gen. Horatio Wright', x: 19, y: 7, hp: 63 },
-    { id: 'u_howe', side: 'union', type: 'infantry', name: "Sedgwick's 2nd Division (Howe)", leader: 'Brig. Gen. Albion Howe', x: 20, y: 8, hp: 63 },
+    { id: 'u_wright', side: 'union', type: 'infantry', name: "Sedgwick's 1st Division (Wright)", leader: 'Brig. Gen. Horatio Wright', x: 19, y: 7, hp: 70 },
+    { id: 'u_howe', side: 'union', type: 'infantry', name: "Sedgwick's 2nd Division (Howe)", leader: 'Brig. Gen. Albion Howe', x: 20, y: 8, hp: 70 },
   ],
 
   reinforcements: [
     {
       turn: 2, side: 'union',
       units: [
-        { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Sedgwick's 3rd Division (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 21, y: 7, hp: 63 },
-        { id: 'u_griffin', side: 'union', type: 'infantry', name: "Sykes's 1st Division (Griffin)", leader: 'Brig. Gen. Charles Griffin', x: 21, y: 8, hp: 58 },
-        { id: 'u_ayres', side: 'union', type: 'infantry', name: "Sykes's 2nd Division (Ayres)", leader: 'Brig. Gen. Romeyn Ayres', x: 21, y: 9, hp: 50 },
-        { id: 'u_viguns', side: 'union', type: 'artillery', name: "Sedgwick's Guns", leader: 'Col. Charles Tompkins', x: 21, y: 6, hp: 58 },
+        { id: 'u_wheaton', side: 'union', type: 'infantry', name: "Sedgwick's 3rd Division (Wheaton)", leader: 'Brig. Gen. Frank Wheaton', x: 21, y: 7, hp: 70 },
+        { id: 'u_griffin', side: 'union', type: 'infantry', name: "Sykes's 1st Division (Griffin)", leader: 'Brig. Gen. Charles Griffin', x: 21, y: 8, hp: 65 },
+        { id: 'u_ayres', side: 'union', type: 'infantry', name: "Sykes's 2nd Division (Ayres)", leader: 'Brig. Gen. Romeyn Ayres', x: 21, y: 9, hp: 55 },
+        { id: 'u_viguns', side: 'union', type: 'artillery', name: "Sedgwick's Guns", leader: 'Col. Charles Tompkins', x: 21, y: 6, hp: 65 },
       ],
     },
     {
       turn: 3, side: 'union',
       units: [
-        { id: 'u_cutler', side: 'union', type: 'infantry', name: "Newton's 1st Division (Wadsworth)", leader: 'Brig. Gen. James S. Wadsworth', x: 21, y: 3, hp: 45 },
-        { id: 'u_robinson', side: 'union', type: 'infantry', name: "Newton's 2nd Division (Robinson)", leader: 'Brig. Gen. John C. Robinson', x: 21, y: 2, hp: 45 },
-        { id: 'u_schurz', side: 'union', type: 'infantry', name: "Howard's 3rd Division (Schurz)", leader: 'Maj. Gen. Carl Schurz', x: 21, y: 4, hp: 45 },
-        { id: 'u_reserve', side: 'union', type: 'artillery', name: 'Artillery Reserve', leader: 'Brig. Gen. Robert O. Tyler', x: 21, y: 7, hp: 63 },
+        { id: 'u_cutler', side: 'union', type: 'infantry', name: "Newton's 1st Division (Wadsworth)", leader: 'Brig. Gen. James S. Wadsworth', x: 21, y: 3, hp: 50 },
+        { id: 'u_robinson', side: 'union', type: 'infantry', name: "Newton's 2nd Division (Robinson)", leader: 'Brig. Gen. John C. Robinson', x: 21, y: 2, hp: 50 },
+        { id: 'u_schurz', side: 'union', type: 'infantry', name: "Howard's 3rd Division (Schurz)", leader: 'Maj. Gen. Carl Schurz', x: 21, y: 4, hp: 50 },
+        { id: 'u_reserve', side: 'union', type: 'artillery', name: 'Artillery Reserve', leader: 'Brig. Gen. Robert O. Tyler', x: 21, y: 7, hp: 70 },
       ],
     },
     {
       turn: 4, side: 'union',
       units: [
-        { id: 'u_caldwell', side: 'union', type: 'infantry', name: "Second Corps, 1st Division (Caldwell)", leader: 'Brig. Gen. John C. Caldwell', x: 21, y: 9, hp: 50 },
-        { id: 'u_ahays', side: 'union', type: 'infantry', name: 'Second Corps, 3rd Division (Hays)', leader: 'Brig. Gen. Alexander Hays', x: 21, y: 10, hp: 50 },
-        { id: 'u_mendell', side: 'union', type: 'engineer', name: 'U.S. Engineer Battalion', leader: 'Capt. George Mendell', x: 21, y: 7, hp: 36 },
+        { id: 'u_caldwell', side: 'union', type: 'infantry', name: "Second Corps, 1st Division (Caldwell)", leader: 'Brig. Gen. John C. Caldwell', x: 21, y: 9, hp: 55 },
+        { id: 'u_ahays', side: 'union', type: 'infantry', name: 'Second Corps, 3rd Division (Hays)', leader: 'Brig. Gen. Alexander Hays', x: 21, y: 10, hp: 55 },
+        { id: 'u_mendell', side: 'union', type: 'engineer', name: 'U.S. Engineer Battalion', leader: 'Capt. George Mendell', x: 21, y: 7, hp: 40 },
       ],
     },
     {
       turn: 5, side: 'union',
       units: [
-        { id: 'u_birney', side: 'union', type: 'infantry', name: "French's 1st Division (Birney)", leader: 'Maj. Gen. David B. Birney', x: 21, y: 7, hp: 45 },
-        { id: 'u_geary', side: 'union', type: 'infantry', name: "Slocum's 2nd Division (Geary)", leader: 'Brig. Gen. John W. Geary', x: 21, y: 11, hp: 58 },
-        { id: 'u_williams', side: 'union', type: 'infantry', name: "Slocum's 1st Division (Williams)", leader: 'Brig. Gen. Alpheus Williams', x: 21, y: 12, hp: 58 },
+        { id: 'u_birney', side: 'union', type: 'infantry', name: "French's 1st Division (Birney)", leader: 'Maj. Gen. David B. Birney', x: 21, y: 7, hp: 50 },
+        { id: 'u_geary', side: 'union', type: 'infantry', name: "Slocum's 2nd Division (Geary)", leader: 'Brig. Gen. John W. Geary', x: 21, y: 11, hp: 65 },
+        { id: 'u_williams', side: 'union', type: 'infantry', name: "Slocum's 1st Division (Williams)", leader: 'Brig. Gen. Alpheus Williams', x: 21, y: 12, hp: 65 },
       ],
     },
     {
       turn: 8, side: 'union', eventId: 'militia',
-      units: [{ id: 'u_militia', side: 'union', type: 'infantry', name: "W. F. Smith's Militia", leader: 'Brig. Gen. William F. Smith', x: 21, y: 3, hp: 36 }],
+      units: [{ id: 'u_militia', side: 'union', type: 'infantry', name: "W. F. Smith's Militia", leader: 'Brig. Gen. William F. Smith', x: 21, y: 3, hp: 40 }],
     },
   ],
 
@@ -354,7 +355,7 @@ export const WILLIAMSPORT: Scenario = {
   edge: {
     union: {
       text: 'Because you won at Gettysburg, no troops are held back at Harpers Ferry: General Washington Elliott brings its garrison up behind General William French\'s corps.',
-      unit: { id: 'u_elliott', side: 'union', type: 'infantry', name: "French's 3rd Division (Elliott)", leader: 'Brig. Gen. Washington Elliott', x: 21, y: 5, hp: 45 },
+      unit: { id: 'u_elliott', side: 'union', type: 'infantry', name: "French's 3rd Division (Elliott)", leader: 'Brig. Gen. Washington Elliott', x: 21, y: 5, hp: 50 },
     },
     confederate: {
       text: "Because you won at Gettysburg, the army comes back to the river in better order, and General Montgomery Corse's brigade is waiting at the crossing to help hold it.",

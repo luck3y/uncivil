@@ -69,7 +69,7 @@ export const PRAIRIE_GROVE: Scenario = {
   nights: [12],
   nightfall: 'It is dark, and General Hindman still has the ridge.',
   noRoutWhileWaiting: ['union'],
-  routThreshold: { union: 0.25, confederate: 0.2 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [
     { id: 'borden', name: 'the Borden house', x: 13, y: 8, owner: 'confederate', capturedBy: 'union' },
     { id: 'ford', name: 'the ford', x: 19, y: 5, owner: 'union', capturedBy: 'confederate' },
@@ -77,32 +77,32 @@ export const PRAIRIE_GROVE: Scenario = {
 
   units: [
     // ---- Union: Herron's division, which has walked here from Missouri ----
-    { id: 'u_orme', side: 'union', type: 'infantry', name: "Orme's Brigade", leader: 'Col. William Orme', x: 16, y: 6, hp: 81 },
-    { id: 'u_bertram', side: 'union', type: 'infantry', name: "Bertram's Brigade", leader: 'Lt. Col. Henry Bertram', x: 14, y: 5, hp: 81 },
-    { id: 'u_murphy', side: 'union', type: 'artillery', name: "Murphy's Missouri Battery", leader: 'Capt. David Murphy', x: 16, y: 5, hp: 91 },
-    { id: 'u_foust', side: 'union', type: 'artillery', name: "Foust's Missouri Battery", leader: 'Capt. Nicholas Foust', x: 14, y: 4, hp: 89 },
+    { id: 'u_orme', side: 'union', type: 'infantry', name: "Orme's Brigade", leader: 'Col. William Orme', x: 16, y: 6 },
+    { id: 'u_bertram', side: 'union', type: 'infantry', name: "Bertram's Brigade", leader: 'Lt. Col. Henry Bertram', x: 14, y: 5 },
+    { id: 'u_murphy', side: 'union', type: 'artillery', name: "Murphy's Missouri Battery", leader: 'Capt. David Murphy', x: 16, y: 5 },
+    { id: 'u_foust', side: 'union', type: 'artillery', name: "Foust's Missouri Battery", leader: 'Capt. Nicholas Foust', x: 14, y: 4 },
 
     // ---- Union: Huston's division, behind it ----
-    { id: 'u_jgclark', side: 'union', type: 'infantry', name: "Clark's Brigade (26th Indiana)", leader: 'Col. John G. Clark', x: 18, y: 5, hp: 76 },
-    { id: 'u_dye', side: 'union', type: 'infantry', name: "Dye's Brigade (37th Illinois)", leader: 'Col. William Dye', x: 18, y: 4, hp: 79 },
-    { id: 'u_mlharrison', side: 'union', type: 'cavalry', name: 'Loyal Arkansas Cavalry (Harrison)', leader: 'Col. M. La Rue Harrison', x: 18, y: 7, hp: 52 },
+    { id: 'u_jgclark', side: 'union', type: 'infantry', name: "Clark's Brigade (26th Indiana)", leader: 'Col. John G. Clark', x: 18, y: 5 },
+    { id: 'u_dye', side: 'union', type: 'infantry', name: "Dye's Brigade (37th Illinois)", leader: 'Col. William Dye', x: 18, y: 4 },
+    { id: 'u_mlharrison', side: 'union', type: 'cavalry', name: 'Loyal Arkansas Cavalry (Harrison)', leader: 'Col. M. La Rue Harrison', x: 18, y: 7, hp: 55, under: 'new to the war, and hardly armed' },
 
     // ---- Confederate: Shoup's division, on the ridge by the Borden house ----
-    { id: 'c_fagan', side: 'confederate', type: 'infantry', name: "Fagan's Arkansans", leader: 'Brig. Gen. James Fagan', x: 12, y: 8, hp: 83, order: until(12, 8, 4, 1) },
-    { id: 'c_mcrae', side: 'confederate', type: 'infantry', name: "McRae's Arkansans", leader: 'Brig. Gen. Dandridge McRae', x: 14, y: 9, hp: 79, order: until(14, 8, 4, 1) },
-    { id: 'c_blocher', side: 'confederate', type: 'artillery', name: "Blocher's Arkansas Battery", leader: 'Capt. William Blocher', x: 13, y: 8, hp: 73, order: hold(13, 8) },
-    { id: 'c_west', side: 'confederate', type: 'artillery', name: "West's Arkansas Battery", leader: 'Capt. Henry West', x: 10, y: 9, hp: 69, order: hold(10, 9, 1) },
+    { id: 'c_fagan', side: 'confederate', type: 'infantry', name: "Fagan's Arkansans", leader: 'Brig. Gen. James Fagan', x: 12, y: 8, order: until(12, 8, 4, 1) },
+    { id: 'c_mcrae', side: 'confederate', type: 'infantry', name: "McRae's Arkansans", leader: 'Brig. Gen. Dandridge McRae', x: 14, y: 9, order: until(14, 8, 4, 1) },
+    { id: 'c_blocher', side: 'confederate', type: 'artillery', name: "Blocher's Arkansas Battery", leader: 'Capt. William Blocher', x: 13, y: 8, order: hold(13, 8) },
+    { id: 'c_west', side: 'confederate', type: 'artillery', name: "West's Arkansas Battery", leader: 'Capt. Henry West', x: 10, y: 9, order: hold(10, 9, 1) },
 
     // ---- Confederate: Marmaduke's cavalry ----
-    { id: 'c_shelby', side: 'confederate', type: 'cavalry', name: "Shelby's Missourians", leader: 'Col. Joseph Shelby', x: 16, y: 8, hp: 85, order: until(16, 8, 4, 1) },
-    { id: 'c_macdonald', side: 'confederate', type: 'cavalry', name: "MacDonald's Missourians", leader: 'Col. Emmett MacDonald', x: 17, y: 9, hp: 71, order: until(17, 9, 4, 1) },
-    { id: 'c_bledsoe', side: 'confederate', type: 'horse', name: "Bledsoe's Missouri Guns", leader: 'Capt. Joseph Bledsoe', x: 15, y: 9, hp: 69, order: hold(15, 9, 1) },
+    { id: 'c_shelby', side: 'confederate', type: 'cavalry', name: "Shelby's Missourians", leader: 'Col. Joseph Shelby', x: 16, y: 8, order: until(16, 8, 4, 1) },
+    { id: 'c_macdonald', side: 'confederate', type: 'cavalry', name: "MacDonald's Missourians", leader: 'Col. Emmett MacDonald', x: 17, y: 9, order: until(17, 9, 4, 1) },
+    { id: 'c_bledsoe', side: 'confederate', type: 'horse', name: "Bledsoe's Missouri Guns", leader: 'Capt. Joseph Bledsoe', x: 15, y: 9, hp: 70, order: hold(15, 9, 1) },
 
     // ---- Confederate: Frost's division, facing the other way in case of Blunt ----
-    { id: 'c_parsons', side: 'confederate', type: 'infantry', name: "Parsons's Missourians", leader: 'Brig. Gen. Mosby Parsons', x: 8, y: 10, hp: 85, order: until(8, 10, 5, 1) },
-    { id: 'c_shaver', side: 'confederate', type: 'infantry', name: "Shaver's Arkansans", leader: 'Col. Robert Shaver', x: 6, y: 10, hp: 77, order: until(6, 10, 6, 1) },
-    { id: 'c_tilden', side: 'confederate', type: 'artillery', name: "Tilden's Missouri Battery", leader: 'Capt. Charles Tilden', x: 7, y: 10, hp: 73, order: hold(7, 10, 1) },
-    { id: 'c_roane', side: 'confederate', type: 'infantry', name: "Roane's Texans, dismounted", leader: 'Brig. Gen. John Roane', x: 8, y: 12, hp: 65, order: until(8, 12, 6, 1) },
+    { id: 'c_parsons', side: 'confederate', type: 'infantry', name: "Parsons's Missourians", leader: 'Brig. Gen. Mosby Parsons', x: 8, y: 10, order: until(8, 10, 5, 1) },
+    { id: 'c_shaver', side: 'confederate', type: 'infantry', name: "Shaver's Arkansans", leader: 'Col. Robert Shaver', x: 6, y: 10, order: until(6, 10, 6, 1) },
+    { id: 'c_tilden', side: 'confederate', type: 'artillery', name: "Tilden's Missouri Battery", leader: 'Capt. Charles Tilden', x: 7, y: 10, order: hold(7, 10, 1) },
+    { id: 'c_roane', side: 'confederate', type: 'infantry', name: "Roane's Texans, dismounted", leader: 'Brig. Gen. John Roane', x: 8, y: 12, order: until(8, 12, 6, 1) },
     { id: 'u_ambulance', side: 'union', type: 'ambulance', name: 'Ambulances of the Third Division', leader: 'Surgeons of the division', x: 18, y: 6, order: { kind: 'hold', radius: 2 } },
     { id: 'c_ambulance', side: 'confederate', type: 'ambulance', name: 'Field Hospital at the Church', leader: 'Surgeons of the corps', x: 9, y: 12, order: { kind: 'hold', radius: 2 } },
   ],
@@ -112,24 +112,24 @@ export const PRAIRIE_GROVE: Scenario = {
       turn: 5,
       side: 'union',
       units: [
-        { id: 'u_wickersham', side: 'union', type: 'cavalry', name: "Wickersham's Cavalry", leader: 'Col. Dudley Wickersham', x: 0, y: 3, hp: 85 },
+        { id: 'u_wickersham', side: 'union', type: 'cavalry', name: "Wickersham's Cavalry", leader: 'Col. Dudley Wickersham', x: 0, y: 3 },
       ],
     },
     {
       turn: 6,
       side: 'union',
       units: [
-        { id: 'u_weer', side: 'union', type: 'infantry', name: "Weer's Kansans", leader: 'Col. William Weer', x: 0, y: 3, hp: 87 },
-        { id: 'u_cloud', side: 'union', type: 'infantry', name: "Cloud's Kansans", leader: 'Col. William Cloud', x: 0, y: 4, hp: 87 },
-        { id: 'u_wattles', side: 'union', type: 'infantry', name: '1st Indian Home Guard (Wattles)', leader: 'Lt. Col. Stephen Wattles', x: 0, y: 5, hp: 74 },
-        { id: 'u_rabb', side: 'union', type: 'artillery', name: "Rabb's 2nd Indiana Battery", leader: 'Capt. John Rabb', x: 0, y: 2, hp: 91 },
+        { id: 'u_weer', side: 'union', type: 'infantry', name: "Weer's Kansans", leader: 'Col. William Weer', x: 0, y: 3 },
+        { id: 'u_cloud', side: 'union', type: 'infantry', name: "Cloud's Kansans", leader: 'Col. William Cloud', x: 0, y: 4 },
+        { id: 'u_wattles', side: 'union', type: 'infantry', name: '1st Indian Home Guard (Wattles)', leader: 'Lt. Col. Stephen Wattles', x: 0, y: 5 },
+        { id: 'u_rabb', side: 'union', type: 'artillery', name: "Rabb's 2nd Indiana Battery", leader: 'Capt. John Rabb', x: 0, y: 2 },
       ],
     },
     {
       turn: 7,
       side: 'union',
       units: [
-        { id: 'u_tenney', side: 'union', type: 'artillery', name: "Tenney's Kansas Battery", leader: 'Lt. Marcus Tenney', x: 0, y: 3, hp: 89 },
+        { id: 'u_tenney', side: 'union', type: 'artillery', name: "Tenney's Kansas Battery", leader: 'Lt. Marcus Tenney', x: 0, y: 3 },
       ],
     },
   ],
@@ -151,14 +151,14 @@ export const PRAIRIE_GROVE: Scenario = {
       "General Blunt's half comes from the left, by Rhea's Mill, from turn 5. Until then keep your men alive, and use your cannon. They shoot farther than the enemy's.",
       'Do not lose the ford over the Illinois River, at the right edge of the map. It is the only road home.',
       'VICTORY: If you capture the Borden house on the ridge, or if you reduce the Confederate army below 20% of its strength, then you have won.',
-      'DEFEAT: If the Confederates capture the ford, if you fail to win before night (the end of turn 12), or if your army falls below 25% of its strength once all of it has come, then you will lose.',
+      'DEFEAT: If the Confederates capture the ford, if you fail to win before night (the end of turn 12), or if your army falls below 20% of its strength once all of it has come, then you will lose.',
     ],
     confederate: [
       'You are Maj. Gen. Thomas Hindman. You command the Confederate army in Arkansas, which has bad shoes, bad food, and is exactly where you wanted it.',
       "Brig. Gen. Francis Herron's half of the Union army is in front of you, on the right, tired and alone. Brig. Gen. James Blunt's half will come from the left, from turn 5, and it will be neither.",
       'You may stay on the ridge until dark. Or you may go down, beat General Herron at the ford over the Illinois River, and be back in time for General Blunt. That was the plan.',
       "Brig. Gen. Daniel Frost's division is on the left of the map, watching for General Blunt. Move it when you dare.",
-      'VICTORY: If you capture the ford, if you still hold the Borden house when night falls (the end of turn 12), or if you reduce the Union army below 25% of its strength once all of it has come, then you have won.',
+      'VICTORY: If you capture the ford, if you still hold the Borden house when night falls (the end of turn 12), or if you reduce the Union army below 20% of its strength once all of it has come, then you have won.',
       'DEFEAT: If the Union captures the Borden house, or if your army falls below 20% of its strength, then you will lose.',
     ],
   },
@@ -291,11 +291,11 @@ export const PRAIRIE_GROVE: Scenario = {
   edge: {
     union: {
       text: "Because Perryville was won and Kentucky is safe, General Curtis can spare more men from Missouri: the 94th Illinois has caught up with General Herron.",
-      unit: { id: 'u_mcnulta', side: 'union', type: 'infantry', name: "94th Illinois (McNulta)", leader: 'Lt. Col. John McNulta', x: 17, y: 4, hp: 61 },
+      unit: { id: 'u_mcnulta', side: 'union', type: 'infantry', name: "94th Illinois (McNulta)", leader: 'Lt. Col. John McNulta', x: 17, y: 4 },
     },
     confederate: {
       text: "Because Perryville was won, the Union is looking the other way, and nobody missed the men at Reed's Mountain: Colonel James Monroe's Arkansas cavalry has come back to the ridge.",
-      unit: { id: 'c_monroe', side: 'confederate', type: 'cavalry', name: "Monroe's Arkansans", leader: 'Col. James Monroe', x: 11, y: 10, hp: 58 },
+      unit: { id: 'c_monroe', side: 'confederate', type: 'cavalry', name: "Monroe's Arkansans", leader: 'Col. James Monroe', x: 11, y: 10 },
     },
   },
 

@@ -11,7 +11,6 @@ import { annihilationVersion } from './scenario/annihilation';
 import { findBattle } from './scenario/index';
 import { withClimate } from './scenario/climate';
 import { beforeWeather, isRandomBattle } from './scenario/random';
-import { ruledVersion } from './scenario/ruleBalance';
 
 /** The nights of 0.3.6, where they were changed since. */
 const NIGHTS_BEFORE: Record<string, number[]> = { 'chickamauga-1863': [7, 14], 'atlanta-1864': [14] };
@@ -222,9 +221,8 @@ export class Player {
     const r = this.replay;
     let sc = findBattle(r.battle);
     if (!sc) return null;
-    if (r.annihilation) sc = annihilationVersion(sc, r.advanced.includes('reprisal'));
+    if (r.annihilation) sc = annihilationVersion(sc);
     if (r.advanced.length) sc = { ...sc, advanced: r.advanced };
-    if (!r.annihilation) sc = ruledVersion(sc);
     // a picture of the ground as it was then must not be taken for the one of today
     const moved = r.map.join() !== sc.map.join();
     if (moved) sc = { ...sc, map: r.map, width: r.map[0].length, height: r.map.length, labels: r.labels, objectives: r.objectives, trains: undefined, oldMap: stamp(r.map.join()) };

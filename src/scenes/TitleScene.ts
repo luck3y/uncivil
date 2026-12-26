@@ -17,6 +17,7 @@ import { loadEffects } from '../ui/effects';
 import { loadFlags } from '../ui/flags';
 import { loadSilhouettes } from '../ui/silhouettes';
 import { loadAttributes } from '../ui/unitTable';
+import { loadTabs } from '../ui/tabs';
 import { cameoShown, crabCameo, CRAB_FACE, loadCrab } from '../ui/crab';
 import { dreamWhenIdle } from '../ui/crabDream';
 import { crabSeen, getCrabby, watchCrabby } from '../ui/settings';
@@ -85,6 +86,7 @@ export class TitleScene extends Phaser.Scene {
     loadPortraits(this);
     loadBackdrop(this);
     loadInterface(this);
+    loadTabs(this);
   }
 
   /** Whether it is asking about the battle in progress. */
@@ -349,7 +351,8 @@ export class TitleScene extends Phaser.Scene {
       );
     } else if (which === 'intel') {
       items.push(
-        { label: 'Units', picture: 'kepi', hint: 'Every kind of unit on both sides: what it is good at, and its base stats.', go: () => start('units') },
+        { label: 'Units', picture: 'flag', hint: 'Every army, corps, division, brigade and battery in the game: what it was made up of, who led it and where it fought.', go: () => start('formations') },
+        { label: 'Unit types', picture: 'kepi', hint: 'Every kind of unit on both sides: what it is good at, and its base stats.', go: () => start('units') },
         { label: 'People', picture: 'portrait', hint: 'Everybody in the game: the commanders of both sides, politicians and others, with a page about each.', go: () => start('people') },
         { label: 'Places', picture: 'map', hint: 'The places on the battle maps, each with a picture, and what happened there.', go: () => start('places') },
         { label: 'Music', picture: 'bugle', hint: 'Every tune in the game, to listen to.', go: () => start('music') },

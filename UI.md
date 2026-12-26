@@ -1,7 +1,7 @@
 # How the interface looks and behaves
 
 Read this before adding or changing a screen, a box, a list or a button, so that new ones match the old. It says how things
-are now, and what luck3y has asked for along the way. What the text itself says is in [STYLE.md](STYLE.md). When something
+are now, and what was asked for along the way. What the text itself says is in [STYLE.md](STYLE.md). When something
 here changes, change it here in the same commit.
 
 ## The look
@@ -35,7 +35,7 @@ here changes, change it here in the same commit.
 
 - The main menu is a column under the sign. Pointing at a button makes it grow to the right, with a note beside it that says
   what it does. Every item needs such a note.
-- **Play game** and **Intel** open a second column with **Back** at the end. Intel is what there is to read: Units, People, Places,
+- **Play game** and **Intel** open a second column with **Back** at the end. Intel is what there is to read: Units (the order of battle), Unit types, People, Places,
   Music, Newspapers, Replays.
 - On a menu screen, **Main menu** is at the bottom left, **Options** at the top right, and the name of the screen at the top left, with its tabs and
   the magnifying glass after it.
@@ -76,6 +76,7 @@ here changes, change it here in the same commit.
 - Nothing flashes or flickers: some people cannot stand it, and some get ill from it. Light changes slowly and evenly, and lightning
   is only a sky that grows lighter. What should catch the eye uses `breathe` (`src/ui/breathe.ts`), which never goes fully dark.
 - Clicking a battle again that was already fought shows its description, not the newspaper; **What the papers said** opens that.
+- **A box with more than one page has tabs** standing on its top edge (`makeTabs`, `src/ui/tabs.ts`), each with a small picture and a name. The open one is lighter and underlined.
 - News of a changed rule is shown once, in the Changes box, only for something a player would notice.
 
 ## Campaigns
@@ -114,7 +115,8 @@ here changes, change it here in the same commit.
 
 ## Units and people
 
-- A new kind of unit goes on the Units screen and in the tutorial, and a new person on the People screen, in the same commit.
+- A new kind of unit goes on the Unit types screen and in the tutorial, and a new person on the People screen, in the same commit.
+- A list whose rows have something under them opens it in another list to its right, with a "›" on such rows, and the details of the last one chosen are at the far right. **Esc** closes the last list.
 - Statistics are in a table with a picture for each heading. Damage is a table by enemy, green for what it is good at and red for what it is bad at.
 - A place named on a new map goes in Places, with a picture.
 - Where a battle is chosen, a small picture of its place stands beside or in the corner of the text (`faceOf`, `placePicture`). A click on it, or on the battle's name, opens the place's page. The text runs around it (`flowAround`).

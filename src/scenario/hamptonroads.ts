@@ -78,7 +78,7 @@ export const HAMPTON_ROADS: Scenario = {
   turnLimitWinner: 'union',
   nights: [6],
   nightfall: 'The tide is falling, and the Virginia has gone back to Norfolk. The Minnesota is still there.',
-  routThreshold: { union: 0.3, confederate: 0.3 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [],
 
   units: [
@@ -89,14 +89,14 @@ export const HAMPTON_ROADS: Scenario = {
     { id: 'u_roanoke', side: 'union', type: 'gunboat', name: 'USS Roanoke', leader: 'Capt. John Marston', x: 18, y: 5, hp: 70, order: BY_THE_MINNESOTA },
     { id: 'u_stlawrence', side: 'union', type: 'gunboat', name: 'USS St. Lawrence', leader: 'Capt. Hugh Purviance', x: 20, y: 5, hp: 60, order: BY_THE_MINNESOTA },
     { id: 'u_zouave', side: 'union', type: 'gunboat', name: 'Tug Zouave', leader: 'Acting Master Henry Reaney', x: 6, y: 4, hp: 35 },
-    { id: 'u_battery1', side: 'union', type: 'artillery', name: 'Newport News Battery', leader: 'Union gunners', x: 4, y: 2, hp: 60, order: { kind: 'hold', radius: 0 } },
-    { id: 'u_battery2', side: 'union', type: 'infantry', name: 'Newport News Garrison', leader: 'Riflemen on the beach', x: 5, y: 3, hp: 60, order: { kind: 'hold', radius: 1 } },
+    { id: 'u_battery1', side: 'union', type: 'artillery', name: 'Newport News Battery', leader: 'Union gunners', x: 4, y: 2, order: { kind: 'hold', radius: 0 } },
+    { id: 'u_battery2', side: 'union', type: 'infantry', name: 'Newport News Garrison', leader: 'Riflemen on the beach', x: 5, y: 3, order: { kind: 'hold', radius: 1 } },
 
     // ---- Confederate: the Virginia and her two escorts, out of the Elizabeth River ----
     { id: 'c_virginia', side: 'confederate', type: 'ironclad', name: 'CSS Virginia', leader: 'Flag Officer Franklin Buchanan', x: 12, y: 13, order: SAILING_SHIPS_FIRST },
     { id: 'c_raleigh', side: 'confederate', type: 'gunboat', name: 'CSS Raleigh', leader: 'Lt. Joseph Alexander', x: 13, y: 14, hp: 45, order: SAILING_SHIPS_FIRST },
     { id: 'c_beaufort', side: 'confederate', type: 'gunboat', name: 'CSS Beaufort', leader: 'Lt. William Parker', x: 12, y: 14, hp: 45, order: SAILING_SHIPS_FIRST },
-    { id: 'c_sewells', side: 'confederate', type: 'artillery', name: "Sewell's Point Battery", leader: 'Heavy artillery', x: 16, y: 11, hp: 70, order: { kind: 'hold', radius: 0 } },
+    { id: 'c_sewells', side: 'confederate', type: 'artillery', name: "Sewell's Point Battery", leader: 'Heavy artillery', x: 16, y: 11, order: { kind: 'hold', radius: 0 } },
   ],
 
   reinforcements: [
@@ -136,16 +136,16 @@ export const HAMPTON_ROADS: Scenario = {
       'The Cumberland and the Congress, off Newport News, are sailing ships at anchor with no wind. The Minnesota has run aground. All three can fire, and none can move.',
       'The Confederate ironclad Virginia is coming out of the Elizabeth River, at the bottom of the map. Most of what you fire will bounce off her.',
       'Your own ironclad, the Monitor, arrives from New York on turn 6, from the right. She has only two guns, and has nearly sunk twice on the way. Put her between the Virginia and the Minnesota.',
-      'VICTORY: If the USS Minnesota is still afloat after turn 12, or if you reduce the Confederate squadron below 30% of its strength, then you have won.',
-      'DEFEAT: If you lose the Minnesota, or if your force falls below 30% of its strength, then the blockade is broken and you will lose. Ships count toward your strength.',
+      'VICTORY: If the USS Minnesota is still afloat after turn 12, or if you reduce the Confederate squadron below 20% of its strength, then you have won.',
+      'DEFEAT: If you lose the Minnesota, or if your force falls below 20% of its strength, then the blockade is broken and you will lose. Ships count toward your strength.',
     ],
     confederate: [
       'You are Flag Officer Franklin Buchanan. You command the ironclad Virginia, which was once the Union frigate Merrimack, and the gunboats that go with her. Today is her trial run. Her crew have never fired her guns.',
       'The Union ships Cumberland and Congress lie at anchor off Newport News, in the top left of the map, and cannot move. They are the easy ones.',
       'The Union frigate Minnesota has run aground, and is worth more than both. But the Virginia needs 22 feet of water, and cannot get close to her: every hit on the Minnesota does 20% less damage.',
       "Commander John Tucker's three gunboats come down the James River on turn 3.",
-      'VICTORY: If you destroy the USS Minnesota by the end of turn 12, or reduce the Union force below 30% of its strength, then you have won.',
-      'DEFEAT: If the Minnesota is still afloat after turn 12, or if your force falls below 30% of its strength, then you will lose. Ships count toward your strength.',
+      'VICTORY: If you destroy the USS Minnesota by the end of turn 12, or reduce the Union force below 20% of its strength, then you have won.',
+      'DEFEAT: If the Minnesota is still afloat after turn 12, or if your force falls below 20% of its strength, then you will lose. Ships count toward your strength.',
     ],
   },
 

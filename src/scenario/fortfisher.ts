@@ -73,45 +73,45 @@ export const FORT_FISHER: Scenario = {
   turnLimitWinner: 'confederate',
   nights: [6, 7, 8, 9, 10, 11, 12],
   noRoutWhileWaiting: ['union'],
-  routThreshold: { union: 0.25, confederate: 0.15 },
+  routThreshold: { union: 0.2, confederate: 0.2 },
   objectives: [{ id: 'fisher', name: 'the magazine', x: 15, y: 8, owner: 'confederate', capturedBy: 'union' }],
   nightfall: 'It is ten at night, and nobody on either side can stand up any more. Fort Fisher has held.',
 
   units: [
     // ---- Union: Porter's fleet, or the four ships of it that fit ----
-    { id: 'u_ironsides', side: 'union', type: 'ironclad', name: 'USS New Ironsides', leader: 'Commo. William Radford', x: 11, y: 2, hp: 50, order: hold(11, 3, 1) },
-    { id: 'u_monadnock', side: 'union', type: 'ironclad', name: 'USS Monadnock, with the monitors', leader: 'Cmdr. Enoch Parrott', x: 14, y: 2, hp: 44, order: hold(14, 3, 1) },
-    { id: 'u_wabash', side: 'union', type: 'gunboat', name: 'USS Wabash and the frigates', leader: 'Capt. Melancton Smith', x: 9, y: 1, hp: 53, order: hold(9, 2, 1) },
-    { id: 'u_brooklyn', side: 'union', type: 'gunboat', name: 'USS Brooklyn and the gunboats', leader: 'Capt. James Alden', x: 17, y: 1, hp: 53, order: hold(17, 2, 1) },
+    { id: 'u_ironsides', side: 'union', type: 'ironclad', name: 'USS New Ironsides', leader: 'Commo. William Radford', x: 11, y: 2, hp: 50, under: 'no iron on her bow and stern', order: hold(11, 3, 1) },
+    { id: 'u_monadnock', side: 'union', type: 'ironclad', name: 'USS Monadnock, with the monitors', leader: 'Cmdr. Enoch Parrott', x: 14, y: 2, hp: 45, under: 'few guns, and slow to load', order: hold(14, 3, 1) },
+    { id: 'u_wabash', side: 'union', type: 'gunboat', name: 'USS Wabash and the frigates', leader: 'Capt. Melancton Smith', x: 9, y: 1, hp: 55, order: hold(9, 2, 1) },
+    { id: 'u_brooklyn', side: 'union', type: 'gunboat', name: 'USS Brooklyn and the gunboats', leader: 'Capt. James Alden', x: 17, y: 1, hp: 55, order: hold(17, 2, 1) },
 
     // ---- Union: the navy's landing party, with cutlasses ----
-    { id: 'u_sailors', side: 'union', type: 'infantry', name: 'Sailors of the Landing Party', leader: 'Lt. Cmdr. K. Randolph Breese', x: 6, y: 3, hp: 55 },
-    { id: 'u_marines', side: 'union', type: 'infantry', name: 'Marines of the Landing Party', leader: 'Capt. Lucien Dawson', x: 5, y: 4, hp: 44 },
+    { id: 'u_sailors', side: 'union', type: 'infantry', name: 'Sailors of the Landing Party', leader: 'Lt. Cmdr. K. Randolph Breese', x: 6, y: 3, hp: 75, under: 'sailors, not used to fighting on land' },
+    { id: 'u_marines', side: 'union', type: 'infantry', name: 'Marines of the Landing Party', leader: 'Capt. Lucien Dawson', x: 5, y: 4, hp: 60, under: 'a small force of marines' },
 
     // ---- Union: Curtis's brigade, by the river road ----
-    { id: 'u_117ny', side: 'union', type: 'infantry', name: '117th New York', leader: 'Lt. Col. Francis Meyer', x: 6, y: 10, hp: 68 },
-    { id: 'u_142ny', side: 'union', type: 'infantry', name: '142nd New York', leader: 'Lt. Col. Albert Barney', x: 5, y: 9, hp: 68 },
-    { id: 'u_112ny', side: 'union', type: 'infantry', name: '112th and 3rd New York', leader: 'Col. John F. Smith', x: 4, y: 11, hp: 66 },
+    { id: 'u_117ny', side: 'union', type: 'infantry', name: '117th New York', leader: 'Lt. Col. Francis Meyer', x: 6, y: 10 },
+    { id: 'u_142ny', side: 'union', type: 'infantry', name: '142nd New York', leader: 'Lt. Col. Albert Barney', x: 5, y: 9 },
+    { id: 'u_112ny', side: 'union', type: 'infantry', name: '112th and 3rd New York', leader: 'Col. John F. Smith', x: 4, y: 11 },
 
     // ---- Union: Pennypacker's brigade, behind it ----
-    { id: 'u_97pa', side: 'union', type: 'infantry', name: '97th and 76th Pennsylvania', leader: 'Lt. John Wainwright', x: 2, y: 10, hp: 66 },
-    { id: 'u_203pa', side: 'union', type: 'infantry', name: '203rd Pennsylvania', leader: 'Col. John W. Moore', x: 2, y: 11, hp: 71 },
-    { id: 'u_47ny', side: 'union', type: 'infantry', name: '47th and 48th New York', leader: 'Capt. Joseph McDonald', x: 1, y: 9, hp: 62 },
+    { id: 'u_97pa', side: 'union', type: 'infantry', name: '97th and 76th Pennsylvania', leader: 'Lt. John Wainwright', x: 2, y: 10 },
+    { id: 'u_203pa', side: 'union', type: 'infantry', name: '203rd Pennsylvania', leader: 'Col. John W. Moore', x: 2, y: 11 },
+    { id: 'u_47ny', side: 'union', type: 'infantry', name: '47th and 48th New York', leader: 'Capt. Joseph McDonald', x: 1, y: 9 },
 
     // ---- Confederate: the garrison on the land face ----
-    { id: 'c_36nc', side: 'confederate', type: 'infantry', name: "36th North Carolina, Lamb's Own", leader: 'Maj. James M. Stevenson', x: 10, y: 6, hp: 97, order: hold(10, 6, 1) },
-    { id: 'c_40nc', side: 'confederate', type: 'infantry', name: '40th North Carolina', leader: 'Capt. George Buchan', x: 10, y: 9, hp: 92, order: hold(9, 9, 1) },
-    { id: 'c_1ncbn', side: 'confederate', type: 'infantry', name: '1st North Carolina Heavy Artillery, with Muskets', leader: 'Capt. John Dickson', x: 10, y: 8, hp: 83, order: hold(9, 8, 1) },
-    { id: 'c_13nc', side: 'confederate', type: 'artillery', name: 'Guns by the River Gate', leader: 'Capt. Zachariah Adams', x: 9, y: 10, hp: 83, order: hold(9, 10) },
-    { id: 'c_landguns', side: 'confederate', type: 'artillery', name: 'Guns of the Land Face', leader: 'Capt. Kinchen Braddy', x: 9, y: 7, hp: 95, order: hold(9, 7) },
-    { id: 'c_bastion', side: 'confederate', type: 'artillery', name: 'Guns of the Northeast Bastion', leader: 'Lt. William Mayo', x: 9, y: 4, hp: 95, order: hold(9, 4) },
-    { id: 'c_10nc', side: 'confederate', type: 'infantry', name: '10th North Carolina, by the Bastion', leader: 'Maj. James Reilly', x: 9, y: 5, hp: 90, order: hold(9, 5, 1) },
+    { id: 'c_36nc', side: 'confederate', type: 'infantry', name: "36th North Carolina, Lamb's Own", leader: 'Maj. James M. Stevenson', x: 10, y: 6, order: hold(10, 6, 1) },
+    { id: 'c_40nc', side: 'confederate', type: 'infantry', name: '40th North Carolina', leader: 'Capt. George Buchan', x: 10, y: 9, order: hold(9, 9, 1) },
+    { id: 'c_1ncbn', side: 'confederate', type: 'infantry', name: '1st North Carolina Heavy Artillery, with Muskets', leader: 'Capt. John Dickson', x: 10, y: 8, order: hold(9, 8, 1) },
+    { id: 'c_13nc', side: 'confederate', type: 'artillery', name: 'Guns by the River Gate', leader: 'Capt. Zachariah Adams', x: 9, y: 10, order: hold(9, 10) },
+    { id: 'c_landguns', side: 'confederate', type: 'artillery', name: 'Guns of the Land Face', leader: 'Capt. Kinchen Braddy', x: 9, y: 7, order: hold(9, 7) },
+    { id: 'c_bastion', side: 'confederate', type: 'artillery', name: 'Guns of the Northeast Bastion', leader: 'Lt. William Mayo', x: 9, y: 4, order: hold(9, 4) },
+    { id: 'c_10nc', side: 'confederate', type: 'infantry', name: '10th North Carolina, by the Bastion', leader: 'Maj. James Reilly', x: 9, y: 5, order: hold(9, 5, 1) },
 
     // ---- Confederate: the sea face, and the tip ----
-    { id: 'c_seaguns', side: 'confederate', type: 'artillery', name: 'Guns of the Sea Face', leader: 'Capt. William Swain', x: 13, y: 4, hp: 83, order: hold(13, 4) },
-    { id: 'c_mound', side: 'confederate', type: 'artillery', name: 'The Mound Battery', leader: 'Capt. Daniel Munn', x: 17, y: 4, hp: 80, order: hold(17, 4) },
-    { id: 'c_buchanan', side: 'confederate', type: 'artillery', name: 'Battery Buchanan, Confederate Navy', leader: 'Capt. Robert Chapman', x: 20, y: 9, hp: 80, order: hold(20, 9) },
-    { id: 'c_cmarines', side: 'confederate', type: 'infantry', name: 'Confederate Marines and Sailors', leader: 'Capt. Alfred Van Benthuysen', x: 14, y: 8, hp: 70, order: hold(15, 8, 1) },
+    { id: 'c_seaguns', side: 'confederate', type: 'artillery', name: 'Guns of the Sea Face', leader: 'Capt. William Swain', x: 13, y: 4, order: hold(13, 4) },
+    { id: 'c_mound', side: 'confederate', type: 'artillery', name: 'The Mound Battery', leader: 'Capt. Daniel Munn', x: 17, y: 4, order: hold(17, 4) },
+    { id: 'c_buchanan', side: 'confederate', type: 'artillery', name: 'Battery Buchanan, Confederate Navy', leader: 'Capt. Robert Chapman', x: 20, y: 9, order: hold(20, 9) },
+    { id: 'c_cmarines', side: 'confederate', type: 'infantry', name: 'Confederate Marines and Sailors', leader: 'Capt. Alfred Van Benthuysen', x: 14, y: 8, hp: 70, under: 'a small force of marines and sailors', order: hold(15, 8, 1) },
     { id: 'u_engineers', side: 'union', type: 'engineer', name: 'Curtis\'s Axmen', leader: 'Volunteers with axes', x: 6, y: 9, hp: 45 },
     { id: 'u_60sharps', side: 'union', type: 'sharpshooter', name: 'Curtis\'s Sharpshooters', leader: 'With Spencer repeaters', x: 7, y: 8, hp: 45 },
   ],
@@ -121,25 +121,25 @@ export const FORT_FISHER: Scenario = {
       turn: 2,
       side: 'confederate',
       units: [
-        { id: 'c_21sc', side: 'confederate', type: 'infantry', name: '21st South Carolina', leader: 'Col. Robert Graham', x: 21, y: 8, hp: 85, order: { kind: 'defend', x: 12, y: 8, radius: 2 } },
+        { id: 'c_21sc', side: 'confederate', type: 'infantry', name: '21st South Carolina', leader: 'Col. Robert Graham', x: 21, y: 8, order: { kind: 'defend', x: 12, y: 8, radius: 2 } },
       ],
     },
     {
       turn: 3,
       side: 'union',
       units: [
-        { id: 'u_169ny', side: 'union', type: 'infantry', name: '169th New York', leader: 'Col. Alonzo Alden', x: 0, y: 10, hp: 68 },
-        { id: 'u_13in', side: 'union', type: 'infantry', name: '13th Indiana and 115th New York', leader: 'Lt. Col. Samuel Zent', x: 0, y: 11, hp: 68 },
-        { id: 'u_4nh', side: 'union', type: 'infantry', name: '4th New Hampshire', leader: 'Capt. John Roberts', x: 0, y: 9, hp: 59 },
+        { id: 'u_169ny', side: 'union', type: 'infantry', name: '169th New York', leader: 'Col. Alonzo Alden', x: 0, y: 10 },
+        { id: 'u_13in', side: 'union', type: 'infantry', name: '13th Indiana and 115th New York', leader: 'Lt. Col. Samuel Zent', x: 0, y: 11 },
+        { id: 'u_4nh', side: 'union', type: 'infantry', name: '4th New Hampshire', leader: 'Capt. John Roberts', x: 0, y: 9 },
       ],
     },
     {
       turn: 6,
       side: 'union',
       units: [
-        { id: 'u_7nh', side: 'union', type: 'infantry', name: '7th and 3rd New Hampshire', leader: 'Lt. Col. Augustus Rollins', x: 0, y: 10, hp: 66 },
-        { id: 'u_6ct', side: 'union', type: 'infantry', name: '6th and 7th Connecticut', leader: 'Col. Alfred Rockwell', x: 0, y: 11, hp: 66 },
-        { id: 'u_27usct', side: 'union', type: 'infantry', name: '27th U.S. Colored Troops', leader: 'Brev. Brig. Gen. Albert Blackman', x: 0, y: 9, hp: 69 },
+        { id: 'u_7nh', side: 'union', type: 'infantry', name: '7th and 3rd New Hampshire', leader: 'Lt. Col. Augustus Rollins', x: 0, y: 10 },
+        { id: 'u_6ct', side: 'union', type: 'infantry', name: '6th and 7th Connecticut', leader: 'Col. Alfred Rockwell', x: 0, y: 11 },
+        { id: 'u_27usct', side: 'union', type: 'infantry', name: '27th U.S. Colored Troops', leader: 'Brev. Brig. Gen. Albert Blackman', x: 0, y: 9 },
       ],
     },
   ],
@@ -163,16 +163,16 @@ export const FORT_FISHER: Scenario = {
       "The fort is on the right. Sailors and marines attack it by the sea, at the Northeast bastion. The brigades of Bvt. Brig. Gen. N. Martin Curtis and Col. Galusha Pennypacker attack it by the river, at the River gate. Whoever gets less attention gets in.",
       "Col. Louis Bell's brigade comes on turn 3, and Col. Joseph Abbott's on turn 6.",
       'Once you are on the wall, go along it, one mound after another. It is slow. The night is long.',
-      'VICTORY: If you capture the magazine, the powder store inside the fort, by the end of turn 12, or if you reduce the garrison below 15% of its strength once all of it has come, then you have won.',
-      'DEFEAT: If you have not won by ten at night (the end of turn 12), or if your army falls below 25% of its strength once all of it has come, then you will lose.',
+      'VICTORY: If you capture the magazine, the powder store inside the fort, by the end of turn 12, or if you reduce the garrison below 20% of its strength once all of it has come, then you have won.',
+      'DEFEAT: If you have not won by ten at night (the end of turn 12), or if your army falls below 20% of its strength once all of it has come, then you will lose.',
     ],
     confederate: [
       'You are Col. William Lamb, and you command Fort Fisher, the largest fort in the Confederacy, with 1,900 men in it. As long as it stands, ships come in to Wilmington, North Carolina, and General Lee has breakfast.',
       'There are sixty Union ships off the shore, at the top of the map, and a great many soldiers on the left. There are also six thousand Confederates up the beach. Gen. Braxton Bragg is looking after them.',
       "One regiment from Brig. Gen. Johnson Hagood's brigade gets in by boat on turn 2. Do not expect any more.",
       'The attack by the sea, at the Northeast bastion, will be loud. Watch the River gate, at the other end of the wall.',
-      'VICTORY: If you still hold the magazine, the powder store inside the fort, at ten at night (the end of turn 12), or if you reduce the Union army below 25% of its strength once all of it has come, then you have won.',
-      'DEFEAT: If the Union captures the magazine, or if your garrison falls below 15% of its strength, then you will lose.',
+      'VICTORY: If you still hold the magazine, the powder store inside the fort, at ten at night (the end of turn 12), or if you reduce the Union army below 20% of its strength once all of it has come, then you have won.',
+      'DEFEAT: If the Union captures the magazine, or if your garrison falls below 20% of its strength, then you will lose.',
     ],
   },
 
@@ -292,11 +292,11 @@ export const FORT_FISHER: Scenario = {
   edge: {
     union: {
       text: 'Because General Hood was beaten at Nashville, General Grant can spare a few more men for the boats: the 16th New York Heavy Artillery is ashore with General Curtis, without its cannon.',
-      unit: { id: 'u_16nyha', side: 'union', type: 'infantry', name: '16th New York Heavy Artillery', leader: 'Maj. Frederick Prince', x: 3, y: 9, hp: 62 },
+      unit: { id: 'u_16nyha', side: 'union', type: 'infantry', name: '16th New York Heavy Artillery', leader: 'Maj. Frederick Prince', x: 3, y: 9 },
     },
     confederate: {
       text: 'Because General Hood won at Nashville, even General Bragg feels hopeful, and has let another regiment go: the 25th South Carolina is already in the fort.',
-      unit: { id: 'c_25sc', side: 'confederate', type: 'infantry', name: '25th South Carolina', leader: 'Capt. James Carson', x: 12, y: 9, hp: 66, order: hold(11, 9, 2) },
+      unit: { id: 'c_25sc', side: 'confederate', type: 'infantry', name: '25th South Carolina', leader: 'Capt. James Carson', x: 12, y: 9, order: hold(11, 9, 2) },
     },
   },
 

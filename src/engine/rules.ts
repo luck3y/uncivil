@@ -61,6 +61,7 @@ function makeUnit(spec: UnitSpec): Unit {
     y: spec.y,
     hp: spec.hp ?? 100,
     start: spec.hp ?? 100,
+    ...(spec.under && { under: spec.under }),
     moved: false,
     acted: false,
     order: spec.order ?? { kind: 'attack' },
