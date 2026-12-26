@@ -32,7 +32,7 @@ export function drawUnits(scene: Phaser.Scene, into: Phaser.GameObjects.Containe
   const g = phone ? 1.5 : 1;
   const px = (size: number) => Math.round(size * g);
   /** The list scrolls by lines of this height: a row takes two of them, and each note one more. */
-  const LINE = px(19);
+  const LINE = phone ? 26 : 19;
   const INDENT = px(16);
   const bar = phone ? 44 : 22; // the scrollbar
 
@@ -60,7 +60,8 @@ export function drawUnits(scene: Phaser.Scene, into: Phaser.GameObjects.Containe
       // the lines of the tree lie under everything else
       const tree = scene.add.graphics().lineStyle(1, 0x8a97bd, 0.8);
       list.add(tree);
-      for (const p of placed) if (p.at >= from && p.at + p.lines <= from + visible) drawRow(p, top + (p.at - from) * LINE, tree);
+      // the last one may have to leave out notes that don't fit
+      for (const p of placed) if (p.at >= from && p.at + 2 <= from + visible) drawRow({ ...p, lines: Math.min(p.lines, from + visible - p.at) }, top + (p.at - from) * LINE, tree);
     };
     const drawRow = ({ row, lines }: Placed, ry: number, tree: Phaser.GameObjects.Graphics) => {
       const mid = ry + LINE;
@@ -111,7 +112,7 @@ export function drawUnits(scene: Phaser.Scene, into: Phaser.GameObjects.Containe
       const leader = words(tx, mid + px(8), unit.leader, 12, GRAY, most);
       if (row.person) link(leader, row.person.id, 0, unit.leader.length);
       const below = [...row.notes.map((text) => ({ text, good: false })), ...(row.news ? [{ ...row.news, text: `★ ${row.news.text}` }] : [])];
-      below.forEach(({ text, good }, i) => words(start + px(34), ry + (2 + i) * LINE + LINE / 2 - 1, text, 12, good ? '#2f6b2a' : '#8f2a1c', end - start - px(34)));
+      below.slice(0, lines - 2).forEach(({ text, good }, i) => words(start + px(34), ry + (2 + i) * LINE + LINE / 2 - 1, text, 12, good ? '#2f6b2a' : '#8f2a1c', end - start - px(34)));
       if (lines > 2) tree.lineBetween(start + px(15), mid + px(15), start + px(15), ry + lines * LINE - LINE / 2).lineBetween(start + px(15), ry + lines * LINE - LINE / 2, start + px(28), ry + lines * LINE - LINE / 2);
     };
     show(0);

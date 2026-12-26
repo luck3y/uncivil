@@ -5286,6 +5286,8 @@ export class BattleScene extends Phaser.Scene {
       const x = (GAME_W - w) / 2;
       const y = (GAME_H - h) / 2 + (tutorial ? 0 : 20); // the tabs stand on top of it
       if (phone) layer.setData(ROOM, phone);
+      // a phone has the button on the lower edge of the box, as the title is on the upper one, and more room for what there is to read
+      const less = phone ? 54 : 0;
       layer.add(dialogPanel(this, x, y, w, h));
       const heading = tutorial ? `Tutorial: ${this.state.scenario.title}` : `Orders: ${SIDE_COLORS[side].name} Army`;
       layer.add(plaque(this, GAME_W / 2, y, heading, side === 'union' ? 'blue' : 'red', { size: 28, centred: true }));
@@ -5294,7 +5296,7 @@ export class BattleScene extends Phaser.Scene {
         const other = otherSide(side);
         const vs = this.controllers[other] === 'ai' && !tutorial ? 'The computer commands the ' + SIDE_COLORS[other].name + ' army.' : '';
         const top = y + 50;
-        const room = h - 158; // down to the button
+        const room = h - 158 + less; // down to the button
         const orders = this.add.text(x + 34, top, text, { ...lettering(20), color: INK, lineSpacing: 2 }).setWordWrapWidth(w - 68);
         for (const size of (phone ? [24, 23, 22, 21] : [24, 23, 22, 21, 20, 19, 18])) if (orders.setFontSize(size).height <= room) break;
         const names = this.add.container(0, 0);
@@ -5318,18 +5320,18 @@ export class BattleScene extends Phaser.Scene {
           page.add(makeScrollbar(this, x + w - 62, top, room, { total: lines, visible, onScroll: scrollTo, drag: w - 80 }));
         }
         // beside the button
-        page.add(this.add.text(x + 34, y + h - 72, vs, { ...lettering(17), color: '#55607f' }).setOrigin(0, 0.5).setWordWrapWidth(w / 2 - 160));
+        page.add(this.add.text(x + 34, y + h - (phone ? 25 : 72), vs, { ...lettering(phone ? 14 : 17), color: '#55607f' }).setOrigin(0, 0.5).setWordWrapWidth(w / 2 - (phone ? 146 : 160)));
       };
       if (tutorial) orderPage(layer);
       else {
         makeTabs(this, layer, x + 24, y, [
           { label: 'Battle', picture: 'sabers', page: orderPage },
-          { label: 'Units', picture: 'kepi', page: (page) => drawUnits(this, page, this.state, x + 34, y + 44, w - 68, h - 150, (p) => this.showPage(p), () => !!this.leaving) },
+          { label: 'Units', picture: 'kepi', page: (page) => drawUnits(this, page, this.state, x + 34, y + 44, w - 68, h - 150 + less, (p) => this.showPage(p), () => !!this.leaving) },
         ]);
       }
       layer.add(
         // clear of the frame below it
-        makeButton(this, GAME_W / 2 - 100, y + h - 96, 200, 48, this.playMode === 'watch' ? 'Continue' : tutorial ? 'Begin' : 'To battle', () => {
+        makeButton(this, GAME_W / 2 - 100, y + h - 96 + less, 200, 48, this.playMode === 'watch' ? 'Continue' : tutorial ? 'Begin' : 'To battle', () => {
           layer.destroy();
           resolve();
         }, { fontSize: 20, look: 'gold' }),

@@ -235,7 +235,7 @@ export class CampaignsScene extends Phaser.Scene {
     const c = progressOf(this.picked, this.side);
     const mine = battlesIn(this.picked);
     const out = [spanOf(this.picked), `${mine.length} battles`];
-    if (!c) return [...out, `A win is worth ${WIN_POINTS} points and a loss ${LOSS_POINTS}`];
+    if (!c) return [...out, `A win is worth ${WIN_POINTS} points and a loss ${LOSS_POINTS}.`];
     const { points } = standing(c);
     const fought = mine.filter((b) => c.results[b.id]).length;
     out.push(!fought ? 'None fought yet' : `${fought} fought${c.side ? `: ${victories(c, c.side)} won,\u00a0${fought - victories(c, c.side)}\u00a0lost` : ''}`);
