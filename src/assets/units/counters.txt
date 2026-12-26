@@ -1,6 +1,6 @@
 Unit counters
 =============
 
-Made with PixelLab. A row of 56x56 counters for the Traditional unit style: Union infantry, cavalry, artillery,
+Made with PixelLab. A row of 56x56 counters for the NATO counters of Army style: Union infantry, cavalry, artillery,
 horse artillery, sharpshooters, civilians and wagons, then the same seven for the Confederates.
 From art/pixellab/counters-sheet.png, cut by art/pixellab/build_counters.py. Shown at 42x42 on the map.

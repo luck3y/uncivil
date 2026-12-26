@@ -2,6 +2,10 @@
 
 The major changes to how the game plays, by version, the latest first. The main menu shows this list under **Changes**, beside the version. New ones go at the top, under the version that brings them. The first days of the game had no version numbers of their own: all of that is 0.1.0.
 
+## 0.14.0
+
+- Army style, in the options, has eleven new sets of units to choose from, from realistic to comical, and seven of them move. The original figures and the wargame counters are still there.
+
 ## 0.13.0
 
 - With a unit chosen, point at an enemy it can reach: the map shows the way, the tile it would strike from, and what the attack would do to both. Click, and it goes there and takes aim.

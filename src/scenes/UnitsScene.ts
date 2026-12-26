@@ -141,7 +141,7 @@ export class UnitsScene extends Phaser.Scene {
         sfx.play((s, t) => s.beep(t));
         this.choose(r.type);
       });
-      const fig = makeUnitFigure(this, r.type, 'union').setPosition(x + (big ? 38 : 26), y + LIST.row / 2).setScale(big ? 1.2 : 0.72);
+      const fig = makeUnitFigure(this, r.type, 'union', undefined, { boxed: true }).setPosition(x + (big ? 38 : 26), y + LIST.row / 2).setScale(big ? 1.2 : 0.72);
       c.add([back, fig, this.text(x + (big ? 82 : 54), y + LIST.row / 2, UNIT_STATS[r.type].label, big ? 24 : 18, INK, on ? 'bold' : '').setOrigin(0, 0.5)]);
     });
   }
@@ -164,7 +164,7 @@ export class UnitsScene extends Phaser.Scene {
     };
     const y0 = PHONE_TOP + 14;
     (['union', 'confederate'] as Side[]).forEach((side, k) => {
-      const fig = this.add.container(left + 50 + k * 112, y0 + 62, [makeUnitFigure(this, type, side)]);
+      const fig = this.add.container(left + 50 + k * 112, y0 + 62, [makeUnitFigure(this, type, side, undefined, { moves: true })]);
       addSideTag(this, fig, side);
       c.add(fig.setScale(2.1));
     });
@@ -294,7 +294,7 @@ export class UnitsScene extends Phaser.Scene {
     };
 
     (['union', 'confederate'] as Side[]).forEach((side, k) => {
-      const fig = this.add.container(left + 54 + k * 112, TOP + 66, [makeUnitFigure(this, type, side)]);
+      const fig = this.add.container(left + 54 + k * 112, TOP + 66, [makeUnitFigure(this, type, side, undefined, { moves: true })]);
       addSideTag(this, fig, side);
       c.add(fig.setScale(2));
       put(left + 54 + k * 112, TOP + 116, SIDE_COLORS[side].name, 13, FAINT).setOrigin(0.5, 0);

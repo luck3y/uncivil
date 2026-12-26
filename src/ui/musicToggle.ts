@@ -40,25 +40,22 @@ import {
   setSkipDialog,
   setSkipNotes,
   setTypeDialog,
-  setUnitStyle,
   setPhoneLayout,
   setVolume,
   type Difficulty,
   type DialogVoice,
-  type UnitStyle,
   type VolumeKind,
 } from './settings';
 import { canSpeak } from '../audio/speech';
 import { addColorChoice } from './colorChoice';
 import { openLabelBox, type LabelKinds } from './labelBox';
 import { labelKinds } from './labelKinds';
-import { UNIT_STATS } from '../engine/data';
 import { ADVANCED_RULES, CAMPAIGN_RULES, LOOSE_RULES, type AdvancedRule } from '../engine/rules';
-import type { Side, Unit, UnitType } from '../engine/types';
-import { makeUnitCounter } from './draw';
+import { STYLE_NAMES } from './armySets';
+import { openArmyStyle } from './armyStyle';
 import { VERSION_LABEL } from './bugReport';
 import { makeHelp } from './help';
-import { hasTouch, inWords, onPoint } from './touch';
+import { hasTouch, inWords } from './touch';
 import { wanted as phoneLayout } from './phoneSize';
 import { PHONE_H } from './phoneMenu';
 import { GAME_H, GAME_W, lettering, INK, PAPER, PAPER_DARK } from './theme';
@@ -187,7 +184,7 @@ const HELP: Record<string, string> = {
   Sounds: 'Tick to hear gunfire, cannon and other battle sounds (or press {sounds}), and slide to set how loud they are.',
   Speech: 'How loud the spoken dialog and shouted orders are.',
   'Dialog voices': 'Mumbling: each character speaks a made-up language. Speech: the browser reads the real line aloud. Press {voices} in a battle to switch.',
-  'Unit style': 'Modern shows soldiers, horsemen and guns. Traditional shows wargame counters with NATO-style symbols. Click Choose to see every unit.',
+  'Army style': 'How the units of both armies look: the original figures, eleven other sets from realistic to comical, or wargame counters with NATO-style symbols. Click to see every unit in each of them.',
   'Auto dialog': 'Dialog moves on by itself, without a click. A bar under the dialog box shows when the next line comes.',
   'Dialog speed': 'How long each line of dialog stays up when Auto dialog is on: 3 to 7 seconds.',
   'Dialog style': 'Typewriter: each line appears one letter at a time, and a click shows the rest of it. Instant: the whole line appears at once.',
@@ -391,45 +388,6 @@ function sidePanel(scene: Phaser.Scene, right: number, y: number, w: number, h: 
   return { layer, x };
 }
 
-/** Modern or traditional unit pictures, with every kind of unit on both sides to show what each looks like. */
-function openStyle(scene: Phaser.Scene, right: number, y: number, changed: () => void) {
-  const types = Object.keys(UNIT_STATS) as UnitType[];
-  const step = 56;
-  const w = Math.max(340, types.length * step + 64);
-  const h = 236;
-  const { layer, x } = sidePanel(scene, right, y, w, h, 'Unit style');
-  const caption = scene.add.text(x + w / 2, y + 80, '', { ...lettering(13), color: '#6b5d42' }).setOrigin(0.5);
-  layer.add(caption);
-  let preview: Phaser.GameObjects.Container | null = null;
-  const help = makeHelp(scene, layer); // the name of a unit, when the pointer is over it
-  const render = () => {
-    caption.setText(getUnitStyle() === 'modern' ? 'Soldiers, horsemen, guns and wagons.' : 'NATO-style wargame counters.');
-    preview?.destroy();
-    preview = scene.add.container(0, 0);
-    (['union', 'confederate'] as Side[]).forEach((side, row) => {
-      types.forEach((type, i) => {
-        const fake = { id: `style-${side}-${type}`, side, type, x: 0, y: 0, hp: 100, acted: false } as Unit;
-        const v = makeUnitCounter(scene, fake);
-        const cx = x + 32 + step / 2 + i * step;
-        const cy = y + 124 + row * 58;
-        v.setPosition(cx, cy);
-        const zone = scene.add.zone(cx, cy, 44, 44).setInteractive();
-        onPoint(zone, () => help.show(x - 10, cy, 'left', `${side === 'union' ? 'Union' : 'Confederate'} ${UNIT_STATS[type].label.toLowerCase()}`), help.hide);
-        preview!.add([v, zone]);
-      });
-    });
-    layer.add(preview);
-    help.raise();
-  };
-  pickWords<UnitStyle>(scene, layer, x + w / 2 - 110, y + 50, 110, [['modern', 'Modern'], ['traditional', 'Traditional']], getUnitStyle, (s) => {
-    setUnitStyle(s);
-    render();
-    changed();
-  });
-  render();
-  return layer;
-}
-
 /** Where the controls of a panel of options start, and the column of (i) icons, between them and the labels. */
 const SLIDER_X = 228;
 const INFO_X = 212;
@@ -595,7 +553,7 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
       despawnCrab();
     });
 
-  // the submenus, unit style and the advanced rules each open a panel beside this one; one at a time
+  // the submenus and the advanced rules each open a panel beside this one; one at a time
   let side: { name: string; layer: Phaser.GameObjects.Container } | null = null;
   const toggleSide = (name: string, open: () => Phaser.GameObjects.Container) => {
     const was = side?.name;
@@ -663,20 +621,15 @@ function openOptions(scene: Phaser.Scene, right: number, y: number, sampleSpeech
   const chooseButton = (cy: number, fn: () => void) => makeButton(scene, x + sliderX, cy - 13, 80, 26, 'Choose', fn, { fontSize: 13 });
 
   const styleValue = valueText(at.style);
-  const writeStyle = () => styleValue.setText(getUnitStyle() === 'modern' ? 'Modern' : 'Traditional');
+  const writeStyle = () => styleValue.setText(STYLE_NAMES[getUnitStyle()]);
   writeStyle();
-  layer.add([
-    label(at.style, 'Unit style'),
-    styleValue,
-    chooseButton(at.style, () =>
-      toggleSide('style', () =>
-        openStyle(scene, x - 10, y, () => {
-          writeStyle();
-          battle?.refresh();
-        }),
-      ),
-    ),
-  ]);
+  const chooseStyle = () => {
+    openArmyStyle(scene, layer, GAME_H, () => {
+      writeStyle();
+      battle?.refresh();
+    });
+  };
+  layer.add([label(at.style, 'Army style'), styleValue, chooseButton(at.style, chooseStyle)]);
 
   // this opens a window of its own
   buttonRow(at.controls, 'Controls', 'Choose keys', () => openControlsBox(ACTIONS, () => battle?.refresh()));
@@ -894,10 +847,15 @@ function openPhoneOptions(scene: Phaser.Scene, sampleSpeech: () => void, close: 
     Game: () => {
       words(row(0), 'Difficulty', DIFFICULTIES.map((d) => [d, difficultyName(d)] as [Difficulty, string]), getDifficulty, setDifficulty);
       words(row(1), 'Computer turns', TURN_CHOICES, getTurnSpeed, setTurnSpeed);
-      words<UnitStyle>(row(2), 'Unit style', [['modern', 'Modern'], ['traditional', 'Traditional']], getUnitStyle, (s) => {
-        setUnitStyle(s);
-        battle?.refresh();
-      });
+      label(row(2), 'Army style');
+      const chooseStyle = () => {
+        const box = openArmyStyle(scene, layer, H, () => {
+          show('Game'); // with the new name on its button, under the window
+          layer.bringToTop(box);
+          battle?.refresh();
+        });
+      };
+      page.add(makeButton(scene, control, row(2) - 28, right - control, 56, STYLE_NAMES[getUnitStyle()], chooseStyle, { fontSize: 19 }));
       flip(row(3), 'Screen shake', getScreenShake, setScreenShake);
       label(row(4), 'Color filter');
       label(row(5), 'Label colors');

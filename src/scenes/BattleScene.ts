@@ -117,7 +117,7 @@ import { makeMedal, makeStar } from '../ui/medal';
 import { makeMoment, SCENE_H, SCENE_W } from '../ui/storyScene';
 import { addAudioControls, addToggle, BTN_W } from '../ui/musicToggle';
 import { getTally, recordTest, resetTally, tallyDetail, tallyLine } from '../ui/balanceTest';
-import { centerX, centerY, clearFront, drawTerrain, drawUnitBoxes, makeArrivalArrow, makeGhostUnit, makeUnitCounter, makeUnitIcon, putInFront, tileX, tileY } from '../ui/draw';
+import { centerX, centerY, clearFront, drawTerrain, drawUnitBoxes, liftMarks, makeArrivalArrow, makeGhostUnit, makeUnitCounter, makeUnitIcon, putInFront, tileX, tileY } from '../ui/draw';
 import { frontPages, REALLY, type FrontPage } from '../ui/frontPages';
 import { loadPicture, loadPictures, showPapers } from '../ui/newspaper';
 import { CRAB_PRINT, PAPERS, realPicture } from '../scenario/papers';
@@ -125,7 +125,7 @@ import { hasChin, talkingAt } from '../ui/chins';
 import { cutOutMouth } from '../ui/cutoutMouth';
 import { CROP, makeNewspaper, makePortrait } from '../ui/portraits';
 import { shake } from '../ui/shake';
-import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getTurnSpeed, setTurnSpeed, inTime, TURN_SPEEDS, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, getUnitStyle, setDialogVoice, type UnitStyle } from '../ui/settings';
+import { getBalanceTest, watchCrabby, watchDespawn, getDifficulty, getAutoDialog, getDialogSeconds, getDialogVoice, getTurnSpeed, setTurnSpeed, inTime, TURN_SPEEDS, getHistorical, getSkipDialog, getSkipNotes, getTypeDialog, unitLook, setDialogVoice } from '../ui/settings';
 import { commandLine } from '../scenario/command';
 import { bonusFor, BONUS_EFFECT, commanderOf, PROMOTION_BONUS, standsFirm, chargeOf, isLeaderless } from '../engine/bonus';
 import { corpsLabel, corpsOf, makeCorpsFlag, type CorpsEntry } from '../ui/corps';
@@ -317,6 +317,9 @@ export class BattleScene extends Phaser.Scene {
   private overlay!: Phaser.GameObjects.Graphics;
   private showFlags!: (flags: ShownFlag[]) => void;
   private unitLayer!: Phaser.GameObjects.Container;
+  /** The letters, strengths and flags of the units, above all of their figures. */
+  private markLayer!: Phaser.GameObjects.Container;
+  private followMarks: (() => void)[] = [];
   private views = new Map<string, Phaser.GameObjects.Container>();
 
   private mode: InputMode = 'busy';
@@ -477,7 +480,7 @@ export class BattleScene extends Phaser.Scene {
   private showOptions: (right: number, top: number) => void = () => {};
   /** The "go back to the main menu?" question. The battle stands still while it is up. */
   private leaving: Phaser.GameObjects.Container | null = null;
-  private styleShown: UnitStyle = 'modern';
+  private styleShown = '';
   private labelsShown = 0;
 
   constructor() {
@@ -681,6 +684,11 @@ export class BattleScene extends Phaser.Scene {
     this.overlay = this.add.graphics();
     this.marchLabels = this.add.container(0, 0);
     this.unitLayer = this.add.container(0, 0);
+    this.markLayer = this.add.container(0, 0);
+    this.followMarks = [];
+    const moveMarks = () => this.followMarks.forEach((follow) => follow());
+    this.events.on(Phaser.Scenes.Events.PRE_RENDER, moveMarks);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off(Phaser.Scenes.Events.PRE_RENDER, moveMarks));
     this.arrivalLayer = this.add.container(0, 0).setDepth(6);
     this.planArrows = this.add.graphics().setDepth(6);
     this.buildTopBar();
@@ -961,7 +969,7 @@ export class BattleScene extends Phaser.Scene {
     this.voiceLabel?.setText(inWords(this.voiceLabelText()));
     this.lineMs = 0;
     this.repeatLine();
-    if (this.styleShown !== getUnitStyle() && this.mode === 'idle') this.rebuildUnits(); // otherwise the next move redraws them
+    if (this.styleShown !== unitLook() && this.mode === 'idle') this.rebuildUnits(); // otherwise the next move redraws them
   }
 
   // ---------------------------------------------------------------------------
@@ -2984,17 +2992,20 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private rebuildUnits() {
-    this.styleShown = getUnitStyle();
+    this.styleShown = unitLook();
     this.labelsShown = labelVersion();
     for (const v of this.views.values()) v.destroy();
     this.views.clear();
+    this.followMarks = [];
     for (const u of this.state.units) {
       const mine = u.side === this.state.active;
       const v = makeUnitCounter(this, u, mine, corpsOf(this.state).byUnit.get(u.id), mine, veteranStars(this.state, u), isKeyUnit(this.state, u), spent(this.state, u), hasRule(this.state, 'reprisal') && standsFirm(this.state, u), volleysLeft(this.state, u));
       this.unitLayer.add(v);
+      this.followMarks.push(liftMarks(v, this.markLayer));
       this.views.set(u.id, v);
       this.lastSeen.set(u.id, { x: u.x, y: u.y });
     }
+    this.unitLayer.sort('y'); // the larger figures reach into the tile above: whoever is nearer stands in front
     this.drawArrivals();
     const still = this.testing || this.instant();
     if (this.trains.update(this.state, still) && !this.player) sfx.play((s, t) => s.train(t));
@@ -4893,7 +4904,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.leaving) return;
     this.historyNote?.setVisible(!getSkipNotes());
     // the unit style changed in the options: redraw the units once nothing is moving or being said
-    if (this.styleShown !== getUnitStyle() && this.mode === 'idle' && !this.dialogResolve) this.rebuildUnits();
+    if (this.styleShown !== unitLook() && this.mode === 'idle' && !this.dialogResolve) this.rebuildUnits();
     if (this.labelsShown !== labelVersion() && this.mode === 'idle' && !this.dialogResolve) {
       this.plateKey = '';
       this.rosterKey = '';

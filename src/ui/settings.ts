@@ -7,6 +7,7 @@ import { DIFFICULTIES, USUAL_DIFFICULTY, setDifficulty as playAt, type Difficult
 import { ADVANCED_RULES, LOOSE_RULES, ruleList, STANDARD_RULES, type AdvancedRule } from '../engine/rules';
 
 import { own } from '../profiles';
+import { UNIT_STYLES, type UnitStyle } from './armySets';
 
 export { DIFFICULTIES, difficultyName, getDifficulty, type Difficulty } from '../engine/difficulty';
 
@@ -39,7 +40,7 @@ export function setDifficulty(d: Difficulty) {
   keep('difficulty', d);
 }
 
-export type UnitStyle = 'modern' | 'traditional';
+export type { UnitStyle } from './armySets';
 
 let unitStyle: UnitStyle = 'modern';
 
@@ -49,6 +50,19 @@ export function setUnitStyle(s: UnitStyle) {
   unitStyle = s;
   keep('unitStyle', s);
 }
+
+/** Whether the units of a set that can move do so. */
+let unitMotion = true;
+
+export const getUnitMotion = (): boolean => unitMotion;
+
+export function setUnitMotion(on: boolean) {
+  unitMotion = on;
+  keep('unitMotion', on);
+}
+
+/** All that the look of the units on the map depends on. */
+export const unitLook = (): string => `${unitStyle} ${unitMotion}`;
 
 /** Historical mode: clicking a unit shows what it really did next. */
 let historical = false;
@@ -338,7 +352,8 @@ export function reloadOptions() {
   const kept = readKept();
   const flag = (name: string, usual: boolean) => (typeof kept[name] === 'boolean' ? kept[name] : usual);
   playAt(DIFFICULTIES.find((d) => d === kept.difficulty) ?? USUAL_DIFFICULTY);
-  unitStyle = kept.unitStyle === 'traditional' ? 'traditional' : 'modern';
+  unitStyle = UNIT_STYLES.find((s) => s === kept.unitStyle) ?? 'modern';
+  unitMotion = flag('unitMotion', true);
   historical = flag('historical', false);
   annihilation = flag('annihilation', false);
   autoDialog = flag('autoDialog', false);

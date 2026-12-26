@@ -6,3 +6,7 @@ PixelLab's [terms of service](https://www.pixellab.ai/termsofservice) leave the 
 generated pictures with the person who made them.
 
 The full sheets are in [`art/pixellab`](../../../art/pixellab/README.md).
+
+## The sets of Army style
+
+`sets/` has one sheet for each of the other sets, made with PixelLab too, and `sets/sets.txt` says what is where on them.

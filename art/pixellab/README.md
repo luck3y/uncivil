@@ -217,3 +217,18 @@ their edges. It needs Python with Pillow.
 `standard-*.png` are the flags of the Units screen. `build_standards.py` puts them side by side in `src/assets/flags/standards.png`; the prompts are in
 `standards.txt`. `draw_standards.py` draws those with a known pattern on the cloth of `standard-blank.png` (`DESIGNS` there), and puts the emblems
 made with PixelLab on some of them (`EMBLEMS`). Run it first.
+
+## The sets of Army style
+
+[`sets`](sets/sets.txt) has the sources of the eleven sets that can be chosen instead of the original figures; `build_sets.py`
+cuts them. How each was made, so that another one comes out to one scale:
+
+1. All 16 Union pictures in one call of `create_1_direction_object` (size 64, side view, a line for each picture). The
+   description says: "One matching set ... STRICT SCALE: in every picture each person has the same head size, the same height
+   (half of the picture) and the same build; horses, wagons, guns and boats are scaled to fit those same people". Two or three
+   men in each picture keep them from filling it. Nine more styles were tried and left out, because they looked too much alike at the
+   size of the map.
+2. The Confederates by `edit_image` on the finished Union sheet: gray or butternut for blue, slouch hats for kepis, and the First
+   National flag. Size and pose stay the same.
+3. For a set that moves, `animate_image` on each whole tidied sheet (`build_sets.py --clean`), 8 frames, with the same sheet as
+   the first and the last frame. Say that nobody shoots.

@@ -1,0 +1,4 @@
+Made with PixelLab. The sources of the sets of Army style, cut by ../build_sets.py. <set>-union.png and <set>-confederate.png are
+4 by 4 pictures of 64x64, all facing right: infantry, cavalry, dismounted cavalry, artillery; horse artillery, sharpshooters,
+civilians, supply wagon; engineers, signal corps, ambulance, ordnance wagon; ironclad, gunboat, mortar, infantry with its flag.
+<set>-<side>-moving.png has the seven frames that follow the still one, side by side.

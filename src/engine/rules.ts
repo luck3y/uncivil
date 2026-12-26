@@ -319,6 +319,11 @@ export const GAME_NEWS: readonly { id: string; name: string; text: string }[] = 
     name: 'The computer has learned to aim',
     text: 'It chooses its targets better at every level. On Normal and Hard its units also attack together, and it is not so easily baited.',
   },
+  {
+    id: 'army-styles-2026-12-26',
+    name: 'New looks for the armies',
+    text: 'There are eleven new sets of units, from realistic to comical, and some of them move. Choose one under Army style in the Options.',
+  },
 ];
 
 /** Rules that may be changed between the battles of a campaign. */

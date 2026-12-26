@@ -6,6 +6,7 @@ import type { GameState, Side, Unit } from '../engine/types';
 import { makeCorpsFlag } from './corps';
 import { addSideTag, counterImage, drawUnitTile, makeUnitFigure } from './figures';
 import { addMap } from './mapart';
+import { isArmySet } from './armySets';
 import { getUnitStyle } from './settings';
 import { lettering, MAP_X, MAP_Y, SIDE_COLORS, TILE } from './theme';
 
@@ -118,8 +119,10 @@ export type CorpsMark = { color: number; mark: string };
  * `spent`: it has fired back this turn and cannot again (the One reprisal rule). `firm`: it fires back at everyone all the same.
  */
 export function makeUnitCounter(scene: Phaser.Scene, u: Unit, dimIfActed = true, corps?: CorpsMark, ready = false, stars = 0, key = false, spent = false, firm = false, volleys: number | null = null): Phaser.GameObjects.Container {
-  const c = getUnitStyle() === 'modern' ? makeModernUnit(scene, u, dimIfActed) : makeTraditionalUnit(scene, u, dimIfActed);
-  if (corps) c.add(makeCorpsFlag(scene, 21, -14, corps, 'right'));
+  const c = getUnitStyle() === 'traditional' ? makeTraditionalUnit(scene, u, dimIfActed) : makeModernUnit(scene, u, dimIfActed);
+  // the figures of the larger sets have their faces where the flag would be: it goes lower, unless the cartridge is there
+  const low = isArmySet(getUnitStyle()) && (volleys === null || volleys >= 2);
+  if (corps) c.add(makeCorpsFlag(scene, 22, low ? 1 : -14, corps, 'right'));
   if (u.stunned || u.shaken) {
     // dazed: three small stars over its head
     const g = scene.add.graphics();
@@ -216,7 +219,7 @@ export function makeUnitIcon(scene: Phaser.Scene, u: Unit, x: number, y: number,
   g.fillStyle(0x2b2419, 1).fillRoundedRect(-24, -24, 48, 48, 4);
   g.fillStyle(SIDE_COLORS[u.side].main, 1).fillRoundedRect(-22, -22, 44, 44, 3);
   g.fillStyle(u.side === 'union' ? 0xdceaff : 0xffe9d6, 1).fillRect(-19, -19, 38, 38);
-  return scene.add.container(x, y, [g, makeUnitFigure(scene, u.type, u.side, u.id).setScale(0.9)]).setScale(size / 48);
+  return scene.add.container(x, y, [g, makeUnitFigure(scene, u.type, u.side, u.id, { boxed: true }).setScale(0.9)]).setScale(size / 48);
 }
 
 /** Traditional style drawn by hand: the side's tile with a NATO-style symbol, for when the counter art is missing. */
@@ -306,6 +309,18 @@ export function clearFront(unit: Phaser.GameObjects.Container) {
   for (const thing of unit.getAll('name', IN_FRONT)) thing.destroy();
 }
 
+/**
+ * Moves all that is drawn over the figure of a unit (its letter, its strength, its flag and the rest) to `layer`, which is
+ * above every unit, so that a tall figure on the next tile never hides them. They go where the unit goes: call the
+ * function that comes back before each frame.
+ */
+export function liftMarks(unit: Phaser.GameObjects.Container, layer: Phaser.GameObjects.Container): () => void {
+  const marks = unit.scene.add.container(unit.x, unit.y, unit.list.slice(unit.getData(FRONT) as number));
+  layer.add(marks);
+  unit.once('destroy', () => marks.destroy());
+  return () => marks.setPosition(unit.x, unit.y).setScale(unit.scaleX, unit.scaleY).setAlpha(unit.alpha).setVisible(unit.visible);
+}
+
 function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phaser.GameObjects.Container {
   const c = scene.add.container(centerX(u.x), centerY(u.y));
   // the PixelLab counter; the drawn one below stands in if it did not load
@@ -328,10 +343,10 @@ function makeTraditionalUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean):
   return c;
 }
 
-/** Modern style: pictorial figure on a coloured base, strength badge in the corner. */
+/** Every style but the counters: a figure on the ground, strength badge in the corner. One that has acted stands still. */
 function makeModernUnit(scene: Phaser.Scene, u: Unit, dimIfActed: boolean): Phaser.GameObjects.Container {
   const c = scene.add.container(centerX(u.x), centerY(u.y));
-  c.add(makeUnitFigure(scene, u.type, u.side, u.id));
+  c.add(makeUnitFigure(scene, u.type, u.side, u.id, { moves: !(u.acted && dimIfActed) }));
   c.setData(FRONT, c.length);
   addSideTag(scene, c, u.side);
   const hp = displayHp(u);

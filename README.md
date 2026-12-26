@@ -240,26 +240,27 @@ making their own plans. Before a unit moves, a note says what it was doing. Note
 always move on by themselves, at the **Dialog speed** set under **Options**, **Dialog**; click or
 press **Space** to skip one. Who wins each exchange of fire is still up to the game.
 
-## Unit styles
+## Army styles
 
-In the Options window, click **Choose** beside **Unit style** to switch, with a preview of every
-kind of unit on both sides. It can be changed in the middle of a battle too:
+In the options, **Army style** chooses how the units look. Its window shows every kind of unit of both sides in the style
+chosen, and it can be changed in the middle of a battle too:
 
-- **Modern** (default): illustrated figures standing on the map with a shadow under them (soldiers with kepis and muskets, a cavalryman with a raised saber, a bronze Napoleon gun with its crew). Union figures face west, Confederates east.
-- **Traditional:** classic wargame counters with NATO-style branch symbols (infantry ✕, cavalry slash, artillery dot), blue for the Union and red for the Confederates.
+- **Original** (default): the figures the game began with, each unit in a pose of its own.
+- Eleven more sets: **Realistic**, **Big heads**, **Comic book**, **High contrast**, **Board game**, **Handheld**, **Storybook**, **Newspaper**, **Skeletons**, **Cats** and **Crabs**. Within a set everything is drawn to one scale, and both armies have the same figures in their own uniforms. Seven of the sets move while they wait for orders, and stand still once they have acted; **Units that move** turns that off.
+- **NATO counters:** classic wargame counters with NATO-style branch symbols (infantry ✕, cavalry slash, artillery dot), blue for the Union and red for the Confederates.
 
-You never need to tell colours apart to know whose unit is whose, in either style:
+You never need to tell colours apart to know whose unit is whose, in any style:
 
 | | Union | Confederate |
 | --- | --- | --- |
 | Letter tag | U | C |
-| Figures (Modern) | Face west | Face east |
+| Figures | Face west | Face east |
 | Objective flag | Plain | Swallow-tailed |
 | Colour | Blue | Red |
 
 Enemy ranges and attack targets are striped as well as red. The tiles you can move to are plain blue.
 
-The art is PixelLab's, in `src/assets/units/`. `src/ui/figures.ts` puts it on the map, and `makeUnitCounter` in `src/ui/draw.ts` adds the tags, flags and marks. If the art fails to load, both styles fall back to units drawn in code.
+The art is PixelLab's, in `src/assets/units/`. `src/ui/figures.ts` puts it on the map, and `makeUnitCounter` in `src/ui/draw.ts` adds the tags, flags and marks, which a battle draws above all the figures (`liftMarks`). The sets are listed in `src/ui/armySets.ts` and cut by `art/pixellab/build_sets.py`; each is loaded when it is first chosen. If the art fails to load, units are drawn in code.
 
 ## Options
 

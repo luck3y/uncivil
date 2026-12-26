@@ -1,0 +1,5 @@
+Made with PixelLab, cut by art/pixellab/build_sets.py. One sheet for each set of Army style: realistic, giants, comic, contrast,
+board, handheld, storybook, newspaper, skeletons, cats, crabs. 64x64 pictures in 16 columns: infantry, cavalry, dismounted
+cavalry, artillery, horse artillery, sharpshooters, civilians, supply wagon, engineers, signal corps, ambulance, ordnance wagon,
+ironclad, gunboat, mortar, infantry with its flag. The rows are the Union, facing left, then the Confederates, facing right: one
+row each for a set that stands still, eight each (the frames of its motion) for one that moves.

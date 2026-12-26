@@ -1,4 +1,4 @@
-// "Modern" unit style: small pictorial figures drawn with Phaser Graphics.
+// The figures of units: the original set, the other sets of Army style, and small ones drawn with Phaser Graphics.
 // Every figure is drawn facing right in a box roughly 44 px wide with the
 // ground line at y = +15; Union figures are mirrored to face left (west),
 // toward the enemy at Bull Run.
@@ -6,6 +6,8 @@
 import * as Phaser from 'phaser';
 import type { Side, UnitType } from '../engine/types';
 import { inkOn, labelColor } from './labelColors';
+import { isArmySet, SET_CELL, SET_COLUMNS, setColumn, type ArmySet } from './armySets';
+import { getUnitMotion, getUnitStyle } from './settings';
 import { SIDE_COLORS } from './theme';
 
 // Units that have a pixel art figure (see assets/units/CREDITS.md). The drawings below stand in if one does not load.
@@ -68,6 +70,84 @@ export function loadSoldiers(scene: Phaser.Scene) {
   // horse artillery has poses only
   for (const key of Object.keys(POSES)) if (!scene.textures.exists(`${key}-poses`)) scene.load.image(`${key}-poses`, POSES[key]);
   if (!scene.textures.exists(COUNTERS)) scene.load.image(COUNTERS, COUNTERS_URL);
+  const style = getUnitStyle();
+  if (isArmySet(style)) void loadSet(scene.game, style);
+}
+
+/** The sheets of the sets asked for so far. Each is fetched only once it is chosen; one that failed is tried again. */
+const sets = new Map<ArmySet, Promise<boolean>>();
+const setKey = (set: ArmySet) => `army-${set}`;
+/** A set's pictures are doubled with hard edges, for the same reason as the figures above. */
+const SET_STEPS = 2;
+/** How wide a set's picture is on the map, more than the tile it stands on, and the row of it that its feet are on. */
+const setSize = (set: ArmySet) => (set === 'giants' ? 60 : 56);
+const SET_GROUND = 61;
+/** How long each frame of a moving set stays, in ms. */
+const SET_BEAT = 170;
+
+function loadSet(game: Phaser.Game, set: ArmySet): Promise<boolean> {
+  let loading = sets.get(set);
+  if (!loading) {
+    loading = readSet(game, set).catch(() => {
+      sets.delete(set);
+      return false;
+    });
+    sets.set(set, loading);
+  }
+  return loading;
+}
+
+async function readSet(game: Phaser.Game, set: ArmySet): Promise<boolean> {
+  const image = new Image();
+  image.src = new URL(`../assets/units/sets/${set}.png`, import.meta.url).href;
+  await image.decode();
+  const px = SET_CELL * SET_STEPS;
+  const rows = image.height / SET_CELL;
+  const canvas = document.createElement('canvas');
+  canvas.width = px * SET_COLUMNS;
+  canvas.height = px * rows;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return false;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+  const texture = game.textures.addCanvas(setKey(set), canvas);
+  if (!texture) return false;
+  for (let i = 0; i < rows * SET_COLUMNS; i++) texture.add(i, 0, (i % SET_COLUMNS) * px, Math.floor(i / SET_COLUMNS) * px, px, px);
+  const frames = rows / 2;
+  if (frames > 1)
+    for (let i = 0; i < 2 * SET_COLUMNS; i++) {
+      const first = i < SET_COLUMNS ? i : i + (frames - 1) * SET_COLUMNS;
+      game.anims.create({
+        key: `${setKey(set)}-${i}`,
+        frames: Array.from({ length: frames }, (_, f) => ({ key: setKey(set), frame: first + f * SET_COLUMNS })),
+        frameRate: 1000 / SET_BEAT,
+        repeat: -1,
+      });
+    }
+  return true;
+}
+
+/** A unit's picture from a set that is loaded. */
+function setFigure(scene: Phaser.Scene, set: ArmySet, type: UnitType, side: Side, id: string | undefined, how: FigureLook): Phaser.GameObjects.Sprite {
+  const pick = id === undefined ? 1 : poseOf(id, 997);
+  const column = setColumn(type, pick);
+  const rows = scene.textures.get(setKey(set)).getSourceImage().height / (SET_CELL * SET_STEPS);
+  const across = side === 'union' ? 0 : 1;
+  const size = how.boxed ? 42 : setSize(set);
+  const y = how.boxed ? -1 : 15 - (SET_GROUND / SET_CELL - 0.5) * size;
+  const sprite = scene.add.sprite(0, y, setKey(set), column + ((across * rows) / 2) * SET_COLUMNS).setDisplaySize(size, size);
+  const motion = `${setKey(set)}-${column + across * SET_COLUMNS}`;
+  if (how.moves && getUnitMotion() && scene.anims.exists(motion)) {
+    // in step with the clock, so that a unit drawn anew goes on where it was, and not with its neighbors
+    sprite.play({ key: motion, startFrame: (Math.floor(performance.now() / SET_BEAT) + pick) % (rows / 2) });
+  }
+  return sprite;
+}
+
+/** How a figure is shown: `moves` if its set does, and `boxed` in a square as large as a tile, for lists and icons. */
+export interface FigureLook {
+  moves?: boolean;
+  boxed?: boolean;
 }
 
 /**
@@ -339,8 +419,26 @@ export function addSideTag(scene: Phaser.Scene, c: Phaser.GameObjects.Container,
  * Build a modern-style unit: the figure standing on the map with a shadow under it (or, if the art did not load,
  * a drawn figure on the side's tile). Returns the container; the caller adds the tag and strength badge.
  */
-export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, id?: string): Phaser.GameObjects.Container {
+export function makeUnitFigure(scene: Phaser.Scene, type: UnitType, side: Side, id?: string, how: FigureLook = {}): Phaser.GameObjects.Container {
   const c = scene.add.container(0, 0);
+  const style = getUnitStyle();
+  if (isArmySet(style)) {
+    const show = () => {
+      const shadow = scene.add.graphics();
+      if (!how.boxed) shadow.fillStyle(0x000000, 0.3).fillEllipse(0, 14, 40, 9);
+      c.add([shadow, setFigure(scene, style, type, side, id, how)]);
+    };
+    if (scene.textures.exists(setKey(style))) {
+      show();
+      return c;
+    }
+    // the original figure stands in until the set is there
+    void loadSet(scene.game, style).then((there) => {
+      if (!there || !c.active) return;
+      c.removeAll(true);
+      show();
+    });
+  }
   const sprite = spriteFigure(scene, type, side, id);
   if (sprite) {
     // the figure stands on the ground itself, with only a shadow under it
