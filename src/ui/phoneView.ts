@@ -392,9 +392,13 @@ export class PhoneView {
       [replay ? 'Back to the replay' : 'Back to the battle', 'cannon', () => {}],
     ];
     const w = 420;
-    const row = Math.min(88, Math.floor(540 / items.length));
-    const h = items.length * row - 12;
-    const x = (GAME_W - w) / 2;
+    // a replay has too many for one column under the plate; the way back is as wide as both
+    const columns = items.length > 5 ? 2 : 1;
+    const rows = Math.ceil((items.length - 1) / columns) + 1;
+    const row = 88;
+    const h = rows * row - 12;
+    const wide = columns * (w + 16) - 16;
+    const x = (GAME_W - wide) / 2;
     // the bar has no room for what battle this is and when, so it is said over the buttons
     const [pw, ph] = [640, 84];
     const y = (GAME_H - h + ph + 16) / 2;
@@ -409,14 +413,16 @@ export class PhoneView {
       return t.setScale(Math.min(1, (pw - 60) / t.width));
     };
     this.menu = scene.add.container(0, 0, [shade, plate, words(29, state.scenario.title, 30, '#ffe27a', true), words(60, inTime(momentInWords(state).filter(Boolean).join(', ')), 20, '#b4c3ea')]).setDepth(240);
-    items.forEach(([label, pic, act], i) =>
+    items.forEach(([label, pic, act], i) => {
+      const last = i === items.length - 1;
+      const at = last ? { x, y: y + (rows - 1) * row } : { x: x + (i % columns) * (w + 16), y: y + Math.floor(i / columns) * row };
       this.menu!.add(
-        makeButton(scene, x, y + i * row, w, row - 12, label, () => {
+        makeButton(scene, at.x, at.y, last ? wide : w, row - 12, label, () => {
           this.closeMenu();
           act();
-        }, { fontSize: 25, picture: pic, left: true, look: i === items.length - 1 ? 'gold' : undefined }),
-      ),
-    );
+        }, { fontSize: 25, picture: pic, left: true, look: last ? 'gold' : undefined }),
+      );
+    });
   }
 
   /** The whole battle log, large enough to read, open at its end. A stripe behind every other message tells them apart. */
